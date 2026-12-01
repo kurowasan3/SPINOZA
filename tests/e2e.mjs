@@ -13,7 +13,7 @@ const { chromium } = require('playwright');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
   '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
-let fakeDataVersion = null;
+let fakeDataVersion = null, fakeChunk = null;
 const mock = createMockSupabase({ key: 'sb_publishable_e2e' });   // 同期のテスト用（このサーバーの /mock/ で応える）   // Service Worker のテスト用：index.json の dataVersion を差し替える
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
@@ -35,6 +35,7 @@ export const SUPABASE_KEY = 'sb_publishable_e2e';`);
   }
   if (fakeDataVersion && p === '/data/index.json') {
     const d = JSON.parse(fs.readFileSync(path.join(root, p), 'utf8')); d.dataVersion = fakeDataVersion;
+    if (fakeChunk) d.bodies.chunks[fakeChunk] = 'changed000';
     res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify(d));
   }
   const f = path.join(root, p);
@@ -70,26 +71,34 @@ const fieldChip = (id) => `${FIELD[FIELD_OF[id]].subject}・${FIELD[FIELD_OF[id]
 const P1 = 'PM-08-001', P1_ANS = ['3', '2', '6'];      // (1) 3 (2) 2 (3) 6
 const P2 = 'PM-06-006', P2_ANS = ['-3', '1'];          // (1) a：-3 (2) 1
 const P3 = 'PM-08-002', P3_ANS = ['0', '3', '4'];      // (1) 0 (2) 3 (3) 4
-const P1_FILE = `data/f-${FIELD_OF[P1]}.json`;
+const P1_FILE = `data/f-${FIELD_OF[P1]}.json`;     // 前の版（塊になる前）のアプリが読んでいた分野ごとの本文ファイル（今はサーバーに無い）
 const FIXTURE = 'tests/fixtures/state-v0.6.json';       // v0.6 の記録（問題 ID をぶつりばのものに置き換えた版）
 const TECHS = JSON.parse(fs.readFileSync(path.join(root, 'data/techniques.json'), 'utf8')).techniques || [];
-const FIG_IDS = (() => {   // 問題の図（fg）がある問題（今は無い）
-  const out = [];
-  for (const f of fs.readdirSync(path.join(root, 'data')).filter(f => /^f-.*\.json$/.test(f))) {
-    const d = JSON.parse(fs.readFileSync(path.join(root, 'data', f), 'utf8'));
-    for (const [id, b] of Object.entries(d)) if (id !== '_meta' && b.fg) out.push({ id, fg: b.fg });
+const CHUNK_OF = (id) => { const m = /^(.+)-(\d+)$/.exec(id); return m ? `${m[1]}-${Math.floor(+m[2] / INDEX.bodies.size)}` : null; };   // js/catalog.js の bodyFile と同じ規則
+const P1_CHUNK = CHUNK_OF(P1);                          // P1 の本文の塊（data/b/<塊>.json）
+const BODIES = (() => {   // 本文の塊をすべて読む（問題の図 fg・答えの図 af の有無を調べる）
+  const out = {};
+  for (const f of fs.readdirSync(path.join(root, 'data/b')).filter(f => f.endsWith('.json'))) {
+    const d = JSON.parse(fs.readFileSync(path.join(root, 'data/b', f), 'utf8'));
+    for (const [id, b] of Object.entries(d)) if (id !== '_meta') out[id] = b;
   }
   return out;
 })();
+const FIG_IDS = Object.entries(BODIES).filter(([, b]) => b.fg).map(([id, b]) => ({ id, fg: b.fg }));   // 問題の図（fg）がある問題（今は無い）
+const AF_IDS = Object.entries(BODIES).filter(([, b]) => b.af).map(([id]) => id);                      // 答えの図（af）がある問題（今は無い）
 
 try {
   // 1. 起動・今日・入力採点・判定がおかしい？・3問目の分野チップ（ぶつりばに内蔵問題は無い）
   {
     const page = await newPage();
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
+    ok(await page.locator('#lv').count() === 0 && (await page.locator('#lvopen').innerText()).includes('出題の設定'), 'ホームの難易度は「出題の設定」の行にまとめる');
+    await page.click('#lvopen'); await page.waitForTimeout(300);
+    ok(await page.locator('.c-sheet [role="dialog"]').count() === 1 && await page.evaluate(() => document.activeElement.closest('#lv') !== null), '出題の設定のシートが開き、フォーカスがシートの中へ');
     ok(await page.locator('#lv button').count() === 5, '難易度ボタンが5つ（基礎〜院試難関）');
     ok((await page.locator('#lv button').allInnerTexts()).join() === '基礎,標準,演習,院試,院試難関', `難易度名（${await page.locator('#lv button').allInnerTexts()}）`);
-    ok((await page.locator('.kicker').first().innerText()).includes('ぶつりば · 大学物理'), 'ホームに「ぶつりば · 大学物理」');
+    await page.keyboard.press('Escape'); await page.waitForTimeout(200);
+    ok(await page.locator('.c-sheet').count() === 0 && await page.evaluate(() => document.activeElement.id) === 'lvopen', 'Esc でシートを閉じ、フォーカスが「出題の設定」に戻る');
     ok(await page.locator('.banner').count() === 0, '起動時に警告が出ない');
     await page.evaluate(`__lemma.open(['${P1}', '${P2}', '${P3}'])`); await page.waitForTimeout(800);
     ok((await page.locator('.chip').allInnerTexts()).some(t => t.includes('入力して採点')), '入力して採点のチップ');
@@ -121,10 +130,13 @@ try {
   {
     const page = await newPage();
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
-    // 基礎（data-l=0）だけを選んだ状態にする
+    // 出題の設定のシートで、基礎（data-l=0）だけを選んだ状態にする
+    await page.click('#lvopen'); await page.waitForTimeout(300);
     if (!(await page.locator('#lv button[data-l="0"].on').count())) await page.click('#lv button[data-l="0"]');
     for (const k of ['1', '2', '3', '4']) if (await page.locator(`#lv button[data-l="${k}"].on`).count()) await page.click(`#lv button[data-l="${k}"]`);
     ok((await page.locator('#lv button.on').allInnerTexts()).join() === '基礎', '難易度を基礎だけにできる');
+    ok((await page.locator('#lvopen').innerText()).includes('基礎・'), `シートで変えるとホームの要約も変わる（${await page.locator('#lvopen').innerText()}）`);
+    await page.click('#lvdone'); await page.waitForTimeout(200);
     await page.click('#todaygo'); await page.waitForTimeout(1200);
     ok((await page.locator('.chip').allInnerTexts()).includes('基礎'), '基礎だけ選ぶと基礎の問題が出る');
     await page.goto(U + '#drill'); await page.waitForTimeout(600);
@@ -163,16 +175,16 @@ try {
     ok(st.log.length === old.log.length + 1, '学習記録が続きに足される');
     ok(page.errors.length === 0, `ページのエラーなし ${page.errors}`);
   }
-  // 4. 一部の data/ だけ古い（P1 の本文ファイルの版が違う）
+  // 4. 一部の data/ だけ古い（P1 の本文の塊 b/<塊>.json の中身のハッシュが一覧と違う）
   {
-    const page = await newPage({ route: (p) => p.route('**/' + P1_FILE, async (r) => {
-      const res = await r.fetch(); const d = await res.json(); d._meta = { dataVersion: 'old000000000' };
+    const page = await newPage({ route: (p) => p.route(`**/data/b/${P1_CHUNK}.json*`, async (r) => {
+      const res = await r.fetch(); const d = await res.json(); d._meta = { h: 'old0000000' };
       await r.fulfill({ response: res, body: JSON.stringify(d) });
     }) });
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
     await page.evaluate(`__lemma.open(['${P1}'])`); await page.waitForTimeout(800);
     const b = page.locator('.banner');
-    ok(await b.count() === 1 && (await b.innerText()).includes(P1_FILE), `古い本文ファイル（${P1_FILE}）を読むと警告が出る`);
+    ok(await b.count() === 1 && (await b.innerText()).includes(`data/b/${P1_CHUNK}.json`), `古い本文ファイル（data/b/${P1_CHUNK}.json）を読むと警告が出る`);
     ok(await page.locator('#inputs input').count() > 0, '警告が出ても問題は解ける');
   }
   // 5. 自己採点の前に解答・解説が出る／設定に「問題データ」が無い
@@ -186,17 +198,32 @@ try {
     await page.click('#reveal'); await page.waitForTimeout(400);
     const order = await page.evaluate(() => { const a = document.querySelector('#solbox'), b = document.querySelector('#self'); return !!(a && b && (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)); });
     ok(order, '自己採点の問題で、解答・解説が「どうだった？」より前に出る');
-    await page.locator('#self button').first().click(); await page.waitForTimeout(300);
+    await page.locator('#self button[data-g="full"]').click(); await page.waitForTimeout(300);
     ok(await page.locator('#solbox').count() === 1, '採点後も解答・解説は1つだけ');
     await page.goto(U + '#settings'); await page.waitForTimeout(500);
     ok(!(await page.locator('#view').innerText()).includes('問題データ'), '設定に「問題データ」の項目が無い');
     ok(page.errors.length === 0, `ページのエラーなし ${page.errors}`);
   }
+  // 5a. 主ボタンの文字と背景のコントラスト（ライト・ダーク）：WCAG AA の 4.5:1 に近いこと
+  for (const scheme of ['light', 'dark']) {
+    const page = await newPage();
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto(U + '#today'); await page.waitForTimeout(1200);
+    const worst = await page.evaluate(() => {
+      const rgb = (s) => s.match(/[\d.]+/g).slice(0, 3).map(Number);
+      const lum = (c) => { const [r, g, b] = c.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+      const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+      return Math.min(...[...document.querySelectorAll('.hero:not(.alt), .btn.primary')].filter(e => e.offsetParent)
+        .map(e => { const s = getComputedStyle(e); return cr(rgb(s.color), rgb(s.backgroundColor)); }));
+    });
+    ok(worst >= (scheme === 'dark' ? 4.5 : 4.2), `主ボタンの文字が読める（${scheme}：最小コントラスト ${worst.toFixed(2)}:1）`);
+    await page.context().close();
+  }
   // 5b. 今日の学習（v0.16）：今日の演習・中断と再開・自信なしの正解は早めに復習・類題・検索の絞り込み
   {
     const page = await newPage();
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
-    ok((await page.locator('h1').innerText()).includes('今日の学習') && await page.locator('#todaygo').count() === 1, '今日の画面に「今日の演習を始める」');
+    ok((await page.locator('h1').innerText()).trim() === '今日' && await page.locator('#todaygo').count() === 1, '今日の画面に「今日の演習を始める」');
     ok(await page.locator('#resume').count() === 0, '中断した演習がなければ「前回の続き」は出ない');
     ok(await page.locator('.first-run #firstgo').count() === 1, '初めての利用では「まず8問解いてみる」');
     await page.click('#todaygo'); await page.waitForTimeout(1500);
@@ -213,7 +240,7 @@ try {
     ok(cur.i === 0 && cur.steps[0].pid === first, '再開すると1問目から');
     await page.locator('#conf button').nth(0).click();
     await page.click('#reveal'); await page.waitForTimeout(400);
-    await page.locator('#self button').first().click(); await page.waitForTimeout(400);
+    await page.locator('#self button[data-g="full"]').click(); await page.waitForTimeout(400);
     const g = await page.evaluate(() => JSON.parse(localStorage.getItem('lemma-physics.v1')).log.at(-1));
     ok(g.c === 'low' && g.ok && g.g === 2, `自信なしで正解 → 早めに復習（grade ${g.g}）`);
     ok((await page.locator('.conf-note').innerText()).includes('早めに復習'), '自信なしで正解したときの一言');
@@ -240,7 +267,7 @@ try {
     // 確実なのに不正解 → 注意
     await page.locator('#conf button').nth(2).click();
     await page.click('#reveal'); await page.waitForTimeout(400);
-    await page.locator('#self button').last().click(); await page.waitForTimeout(400);
+    await page.locator('#self button[data-g="none"]').click(); await page.waitForTimeout(400);
     ok((await page.locator('.conf-note.warn').count()) === 1, '確実なのに不正解のときは思い込みの確認を促す');
     // 検索の絞り込み：間違えた問題
     await page.click('#quit'); await page.waitForTimeout(600);
@@ -281,7 +308,7 @@ try {
     await page.locator('#conf button').nth(1).click(); await page.click('#reveal'); await page.waitForTimeout(600);
     const chips = await page.locator('.tech-chips a').allInnerTexts();
     ok(chips.some(t => t.includes(TN)), `解説に「この問題の解法」（${chips}）`);
-    await page.locator('#self button').last().click(); await page.waitForTimeout(400);
+    await page.locator('#self button[data-g="none"]').click(); await page.waitForTimeout(400);
     ok(await page.evaluate(() => JSON.parse(localStorage.getItem('lemma-physics.v1')).log.at(-1).k === 't'), '解法カードから解いた記録に k:t');
     await page.click('#quit'); await page.waitForTimeout(500);
     await page.goto(U + '#tech=' + T.id); await page.waitForTimeout(1500);
@@ -303,7 +330,7 @@ try {
     let asked = false;
     for (let k = 0; k < 8 && !asked; k++) {
       await page.locator('#conf button').nth(1).click(); await page.click('#reveal'); await page.waitForTimeout(500);
-      await page.locator('#self button').first().click(); await page.waitForTimeout(500);
+      await page.locator('#self button[data-g="full"]').click(); await page.waitForTimeout(500);
       if (await page.locator('#recall').count()) {
         asked = true;
         await page.locator('#recall [data-r="3"]').click(); await page.waitForTimeout(300);
@@ -363,7 +390,16 @@ try {
     const old = JSON.parse(fs.readFileSync(path.join(root, FIXTURE), 'utf8'));
     const page = await newPage({ state: old });
     await page.goto(U + '#today'); await page.waitForTimeout(1500);
-    ok(await page.locator('#sets .set-card').count() >= 3, '今日の画面に問題セット');
+    ok((await page.locator('#setslink').innerText()).includes('セット'), '今日の画面に問題セットの行（セットの数）');
+    await page.click('#setslink'); await page.waitForTimeout(1200);
+    ok(page.url().endsWith('#sets') && await page.locator('#sets .set-card').count() >= 3, '問題セットの一覧（#sets）');
+    await page.goto(U + '#today'); await page.waitForTimeout(1200);
+    await page.click('.subj-cell[data-s="力学"]'); await page.waitForTimeout(800);
+    ok(page.url().endsWith('#practice=' + encodeURIComponent('力学')) && await page.locator('.unit-row').count() >= 5, 'ホームの科目の格子から、その科目の分野の一覧へ');
+    await page.locator('.unit-row').first().click(); await page.waitForTimeout(1200);
+    ok(await page.locator('#conf button').count() === 3, '分野を1つ押すとすぐ演習が始まる（以前のホームと同じ）');
+    await page.click('#quit'); await page.waitForTimeout(400);
+    await page.goto(U + '#today'); await page.waitForTimeout(1200);
     await page.fill('#sq', 'ポテンシャル'); await page.press('#sq', 'Enter'); await page.waitForTimeout(1500);
     const n = await page.locator('.res-row').count();
     ok(n > 0 && (await page.locator('#sres').innerText()).includes('見つかりました'), `検索「ポテンシャル」で結果が出る（${n}件表示）`);
@@ -373,6 +409,25 @@ try {
     await page.selectOption('#ssort', 'hard'); await page.waitForTimeout(1200);
     const lv = await page.$$eval('.res-row .chip[class*="lv"]', els => els.map(x => +x.className.match(/lv(\d)/)[1]));
     ok(lv.length > 1 && lv.every((v, i) => !i || lv[i - 1] >= v), `難しい順に並べ替えられる（${lv.join('')}）`);
+    {
+      // 難易度を基礎〜演習に絞っても，問題番号で探せば院試難関の問題が出る。絞り込みで外れた数も示す
+      const LV4 = INDEX.problems.find(e => e.lv === 4).id, LV2 = INDEX.problems.find(e => e.lv === 2 && e.id !== LV4).id;
+      const pr0 = await page.evaluate(() => JSON.parse(localStorage.getItem('lemma-physics.v1')).practice.levels);
+      const offed = [];
+      for (const c of ['lv3', 'lv4']) if (await page.locator('.toolbar .tog.on.' + c).count()) { await page.locator('.toolbar .tog.' + c).first().click(); offed.push(c); await page.waitForTimeout(300); }
+      await page.goto(U + '#search=' + encodeURIComponent(LV4)); await page.waitForTimeout(1200);
+      ok(await page.locator(`.res-row[data-pid="${LV4}"]`).count() === 1, `難易度を絞っていても問題番号の検索で出る（${LV4}）`);
+      await page.selectOption('#ssort', 'easy'); await page.waitForTimeout(800);
+      await page.goto(U + '#search=' + encodeURIComponent('ポテンシャル')); await page.waitForTimeout(1200);
+      ok((await page.locator('#sres').innerText()).includes('選んでいない難易度に、ほかに'), '難易度で外れた問題の数を示す');
+      await page.goto(U + '#search=' + encodeURIComponent(LV2 + ' ')); await page.waitForTimeout(1200);
+      ok(await page.locator('.res-row').first().getAttribute('data-pid') === LV2, `並べ方を変えても問題番号の一致が先頭（${LV2}）`);
+      for (const c of offed) { await page.locator('.toolbar .tog.' + c).first().click(); await page.waitForTimeout(300); }
+      await page.selectOption('#ssort', 'rel'); await page.waitForTimeout(500);
+      ok(JSON.stringify(await page.evaluate(() => JSON.parse(localStorage.getItem('lemma-physics.v1')).practice.levels)) === JSON.stringify(pr0), `難易度の選択を元に戻した（${pr0}）`);
+      await page.goto(U + '#search=' + encodeURIComponent('ポテンシャル')); await page.waitForTimeout(1200);
+      await page.selectOption('#ssort', 'hard'); await page.waitForTimeout(800);
+    }
     await page.click('#sgo'); await page.waitForTimeout(1000);
     ok(await page.locator('#conf button').count() === 3, '検索結果から演習が始まる');
     const COL = JSON.parse(fs.readFileSync(path.join(root, 'data/collections.json'), 'utf8')).collections[0].id;
@@ -397,21 +452,106 @@ try {
     await page.evaluate(`__lemma.open(['${P1}'])`); await page.waitForTimeout(1200);
     const v = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).dataVersion;
     const keys = await page.evaluate(async () => caches.keys());
-    ok(keys.includes('lemma-data-' + v) && keys.some(k => k.startsWith('butsuriba-v')), `コード用とデータ用のキャッシュが分かれる ${keys}`);
-    ok(await page.evaluate(async (f) => !!(await caches.match(f)), P1_FILE), '開いた分野の本文がキャッシュされる');
+    ok(keys.includes('butsuriba-data-' + v) && keys.some(k => k.startsWith('butsuriba-v')), `コード用とデータ用のキャッシュが分かれる ${keys}`);
+    const chunkURL = `data/b/${P1_CHUNK}.json?h=${INDEX.bodies.chunks[P1_CHUNK]}`;
+    ok(keys.includes('butsuriba-chunks') && await page.evaluate(async (u) => !!(await (await caches.open('butsuriba-chunks')).match(u)), chunkURL), '開いた問題の本文の塊がキャッシュされる');
+    ok(!(await page.evaluate(async (f) => !!(await caches.match(f)), P1_FILE)), '分野ごとの本文ファイルは読まない');
+    // キャッシュの塊が壊れていたら（中身のハッシュが一覧と違う）：その項目を消して読み直す。警告は出さず，本文は正しい
+    await page.evaluate(async ([u, id]) => { const c = await caches.open('butsuriba-chunks'); const d = await (await c.match(u)).json(); d._meta.h = 'broken0000'; d[id].q = '<p>壊れた本文</p>'; await c.put(u, new Response(JSON.stringify(d), { headers: { 'Content-Type': 'application/json' } })); }, [chunkURL, P1]);
+    await page.goto(U + '#today'); await page.reload(); await page.waitForTimeout(1200);
+    await page.evaluate(`__lemma.open(['${P1}'])`); await page.waitForTimeout(1200);
+    ok(!(await page.locator('.qhtml').first().innerText()).includes('壊れた本文') && await page.locator('.banner').count() === 0, '壊れた塊のキャッシュは読み直して使う（警告なし）');
+    ok(await page.evaluate(async (u) => (await (await (await caches.open('butsuriba-chunks')).match(u)).json())._meta.h, chunkURL) === INDEX.bodies.chunks[P1_CHUNK], '読み直した塊でキャッシュが直る');
     await page.context().setOffline(true);
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
     await page.evaluate(`__lemma.open(['${P1}'])`); await page.waitForTimeout(1200);
     ok(await page.locator('#inputs input').count() === P1_ANS.length, 'オフラインでも開いた分野の問題が解ける');
+    // 前の版（塊になる前）のアプリが読む分野ごとの f-*.json：サーバーには無いので，Service Worker が塊から組み立てて返す
+    //   P1 の分野は2つの塊にまたがるので，オフラインで P1 の塊しか無いときは組み立てられない
+    const nField = INDEX.problems.filter(e => e.f === FIELD_OF[P1]).length;
+    ok(new Set(INDEX.problems.filter(e => e.f === FIELD_OF[P1]).map(e => CHUNK_OF(e.id))).size >= 2, `P1 の分野（${FIELD_OF[P1]}）は2つ以上の塊にまたがる（テストの前提）`);
+    const legacyOff = await page.evaluate(async (f) => { const r = await fetch(f); return r.ok ? Object.keys(await r.json()).filter(k => k !== '_meta') : r.status; }, P1_FILE).catch(() => 'error');
+    ok(legacyOff === 'error', `オフラインで塊がそろわないときは，一部だけの ${P1_FILE} を返さず失敗にする（${legacyOff}）`);
     await page.context().setOffline(false);
+    const legacy = await page.evaluate(async (f) => { const r = await fetch(f); const d = await r.json(); return [r.status, Object.keys(d).filter(k => k !== '_meta').length, d._meta && d._meta.dataVersion]; }, P1_FILE);
+    ok(legacy[0] === 200 && legacy[1] === nField && legacy[2] === v, `前の版のアプリが読む ${P1_FILE} を塊から組み立てて返す（${legacy[1]}/${nField}問）`);
     fakeDataVersion = 'e2enewversion';
     await page.goto(U + '#today'); await page.waitForTimeout(1500);
     await page.evaluate(async () => fetch('data/index.json', { cache: 'no-cache' }));
     await page.waitForTimeout(500);
     const keys2 = await page.evaluate(async () => caches.keys());
-    ok(keys2.includes('lemma-data-e2enewversion') && !keys2.includes('lemma-data-' + v), `データの版が変わると古いデータ用キャッシュを消す ${keys2}`);
-    ok(!(await page.evaluate(async (f) => !!(await caches.match(f)), P1_FILE)), '古い版の本文は残らない');
+    ok(keys2.includes('butsuriba-data-e2enewversion') && !keys2.includes('butsuriba-data-' + v), `データの版が変わると古いデータ用キャッシュを消す ${keys2}`);
+    ok(await page.evaluate(async (u) => !!(await (await caches.open('butsuriba-chunks')).match(u)), chunkURL), '中身の変わらない塊は，データの版が変わってもキャッシュに残る');
+    fakeChunk = P1_CHUNK;
+    await page.evaluate(async () => fetch('data/index.json', { cache: 'no-cache' }));
+    await page.waitForTimeout(500);
+    ok(!(await page.evaluate(async (u) => !!(await (await caches.open('butsuriba-chunks')).match(u)), chunkURL)), '中身が変わった塊の古いキャッシュは消す');
+    fakeChunk = null;
     fakeDataVersion = null;
+  }
+  // 7b. 本文の分割読み込み（v0.32）：必要な塊だけ・二重に読まない・失敗したら再試行・検索は全問題・戻る
+  {
+    const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8'));
+    const chunkOf = CHUNK_OF;   // ぶつりばに内蔵問題は無いので、すべての問題に本文の塊がある
+    const page = await newPage();
+    const got = [];
+    page.on('request', r => { const u = new URL(r.url()); if (u.pathname.includes('/data/')) got.push(u.pathname.split('/data/')[1]); });
+    await page.goto(U + '#today'); await page.waitForTimeout(1500);
+    ok(got.every(f => !f.startsWith('b/') && !f.startsWith('f-')), `起動時は本文を読まない（${got.join(' ')}）`);
+    got.length = 0;
+    await page.click('#firstgo'); await page.waitForTimeout(1500);
+    const sess = await page.evaluate(() => JSON.parse(localStorage.getItem('lemma-physics.session.v1') || 'null'));
+    const pids = (sess ? sess.steps : []).map(st => st.pid).filter(Boolean);
+    const want = new Set(pids.filter(id => idx.problems.some(e => e.id === id)).map(id => 'b/' + chunkOf(id) + '.json'));
+    const read = got.filter(f => f.startsWith('b/') || f.startsWith('f-'));
+    ok(pids.length === 8 && read.length && read.length <= 8, `初回の8問で読む本文ファイルは8個まで（${read.length}個）`);
+    ok(read.every(f => want.has(f)) && [...want].every(f => read.includes(f)), '読むのは出題する問題の塊だけ（全部そろう）');
+    ok(new Set(read).size === read.length, '同じ塊を二度読まない');
+    ok(!read.some(f => f.startsWith('f-')), '分野ごとの大きなファイルは読まない');
+    const fieldsMixed = new Set(pids.map(id => idx.problems.find(e => e.id === id)?.f).filter(Boolean)).size;
+    ok(fieldsMixed >= 3, `分野を混ぜた出題のまま（${fieldsMixed}分野）`);
+    const kb = (await Promise.all(read.map(f => fs.promises.stat(path.join(root, 'data', f)).then(x => x.size)))).reduce((a, b) => a + b, 0) / 1024;
+    const allKb = fs.readdirSync(path.join(root, 'data/b')).reduce((a, f) => a + fs.statSync(path.join(root, 'data/b', f)).size, 0) / 1024;
+    ok(kb < allKb / 20, `初回8問の本文は全体の1/20未満（${Math.round(kb)}KB / ${Math.round(allKb)}KB）`);
+    // 同じ問題をもう一度開いても読み直さない
+    got.length = 0;
+    await page.evaluate((ids) => __lemma.open(ids), pids.slice(0, 3)); await page.waitForTimeout(1000);
+    ok(!got.some(f => f.startsWith('b/')), '読み込み済みの問題は通信せずに開く');
+    await page.click('#quit').catch(() => {}); await page.waitForTimeout(400);
+    // 読み込みに失敗したら，理由と「もう一度読み込む」。押すと読み直して始まる（学習記録はそのまま）
+    const logBefore = await page.evaluate(() => ((JSON.parse(localStorage.getItem('lemma-physics.v1') || 'null') || { log: [] }).log || []).length);
+    // まだ読んでいない塊の問題を3つ（読み込みの失敗・オフライン・検索）。どれも別の塊
+    const usedChunks = new Set(pids.map(chunkOf));
+    const fresh = [];
+    for (const e of idx.problems) { const c = chunkOf(e.id); if (!usedChunks.has(c) && !fresh.some(x => chunkOf(x) === c)) fresh.push(e.id); if (fresh.length === 3) break; }
+    const [target, unread, SID] = fresh;
+    await page.route('**/data/b/' + chunkOf(target) + '.json*', r => r.abort());
+    await page.evaluate((id) => __lemma.open([id]), target); await page.waitForTimeout(1000);
+    ok(await page.locator('.load-failed #lretry').count() === 1 && (await page.locator('.load-failed').innerText()).includes('読み込めませんでした'), '読み込みの失敗を画面に出す（もう一度読み込む）');
+    await page.unroute('**/data/b/' + chunkOf(target) + '.json*');
+    await page.click('#lretry'); await page.waitForTimeout(1200);
+    ok(await page.locator('#conf button').count() === 3 && (await page.locator('.qhtml').first().innerText()).length > 10, '「もう一度読み込む」で問題が開く');
+    ok(await page.evaluate(() => ((JSON.parse(localStorage.getItem('lemma-physics.v1') || 'null') || { log: [] }).log || []).length) === logBefore, '失敗と再試行で学習記録は変わらない');
+    await page.click('#quit').catch(() => {}); await page.waitForTimeout(400);
+    // オフラインで，まだ読んでいない問題：オフラインと分かる表示。「今日の学習へ戻る」
+    await page.context().setOffline(true);
+    await page.evaluate((id) => __lemma.open([id]), unread); await page.waitForTimeout(1000);
+    ok((await page.locator('.load-failed').innerText()).includes('オフライン'), 'オフラインのときはそう表示する');
+    await page.click('#lback'); await page.waitForTimeout(800);
+    ok(await page.locator('#todaygo, #firstgo').count() >= 1, '「今日の学習へ戻る」で戻れる');
+    await page.context().setOffline(false);
+    page.errors.length = 0;   // 上でわざと起こした通信の失敗（コンソールの Failed to load resource）は数えない
+    // 検索：まだ本文を読んでいない問題も番号・科目名で見つかり，開くとその塊だけ読む
+    got.length = 0;
+    await page.goto(U + '#search=' + encodeURIComponent(SID)); await page.waitForTimeout(1500);
+    ok(await page.locator(`.res-row[data-pid="${SID}"]`).count() === 1 && !got.some(f => f.startsWith('b/')), `検索は本文を読まずに全問題から探す（軽い索引・${SID}）`);
+    await page.click(`.res-row[data-pid="${SID}"]`); await page.waitForTimeout(1200);
+    ok(got.filter(f => f.startsWith('b/')).join() === 'b/' + chunkOf(SID) + '.json', `検索結果から開くと，その問題の塊だけ読む（${got.filter(f => f.startsWith('b/'))}）`);
+    ok((await page.locator('.pid').first().innerText()).includes(SID), '検索結果から正しい問題が開く');
+    await page.goBack(); await page.waitForTimeout(1200);
+    ok(await page.locator(`.res-row[data-pid="${SID}"]`).count() === 1, 'ブラウザの戻るで検索結果に戻る');
+    ok(page.errors.length === 0, `ページのエラーなし ${page.errors}`);
+    await page.context().close();
   }
   // 8. アカウントと同期：2台の端末でログインすると記録が合わさる（にせ Supabase）
   {
@@ -434,10 +574,10 @@ try {
     const B = await newPage({ state: { ...old, log: old.log.slice(20) } });
     await login(B);
     ok(!A.asked && B.asked, 'ログイン時：アカウントにも端末にも記録があるときだけ、合わせるかを聞く');
-    const nB = await B.evaluate(() => JSON.parse(localStorage.getItem('lemma-physics.v1')).log.length);
+    const nB = await B.evaluate(() => ((JSON.parse(localStorage.getItem('lemma-physics.v1') || 'null') || { log: [] }).log || []).length);
     ok(nB === old.log.length, `端末B：両方の端末の記録が合わさる（${nB}件）`);
     await A.click('#acct-now'); await A.waitForTimeout(1500);
-    const nA = await A.evaluate(() => JSON.parse(localStorage.getItem('lemma-physics.v1')).log.length);
+    const nA = await A.evaluate(() => ((JSON.parse(localStorage.getItem('lemma-physics.v1') || 'null') || { log: [] }).log || []).length);
     ok(nA === old.log.length, '端末A：「今すぐ同期」で端末Bの記録も入る');
     // 解いたあとは自動で同期の予約が入る（ここでは画面を閉じたときの同期で確かめる）
     await A.evaluate(`__lemma.open(['${P3}'])`); await A.waitForTimeout(800);
@@ -452,7 +592,7 @@ try {
     await A.goto(U + '#settings'); await A.waitForTimeout(1200);
     await A.click('#acct-out'); await A.waitForTimeout(300);
     await A.click('.chooser [data-k="keep"]'); await A.waitForTimeout(1200);
-    ok(await A.locator('#acct-email').count() === 1 && (await A.evaluate(() => JSON.parse(localStorage.getItem('lemma-physics.v1')).log.length)) > 0, 'ログアウトしても端末の記録は残る');
+    ok(await A.locator('#acct-email').count() === 1 && (await A.evaluate(() => ((JSON.parse(localStorage.getItem('lemma-physics.v1') || 'null') || { log: [] }).log || []).length)) > 0, 'ログアウトしても端末の記録は残る');
     await B.goto(U + '#settings'); await B.waitForTimeout(1200);
     await B.click('#acct-del'); await B.waitForTimeout(1200);
     ok(mock.rows.size === 0 && mock.users.size === 0, '退会でサーバーの記録とアカウントが消える');
@@ -563,6 +703,27 @@ try {
       ok(await G.locator('.gsheet canvas').count() === 1, '答えになる図：答え合わせのあとは開ける');
       await G.click('.gsheet-close'); await G.waitForTimeout(200);
     }
+    // 答えの図（管理表の「答えの図」列）：ぶつりばには今は無い。無いときは答え合わせのあとも出ないことを確かめ、
+    // 入ったら元の検査（答え合わせの前は出ない・あとで解説の中に描く・「答」の枠には答えだけ）が働く
+    const afId = AF_IDS[0] || P1;
+    await G.goto(U + '#today'); await G.reload(); await G.waitForTimeout(1000);
+    await G.evaluate(`__lemma.open(['${afId}'])`); await G.waitForTimeout(1000);
+    ok(await G.locator('.afig').count() === 0, `答えの図：答え合わせの前は出ない（${afId}）`);
+    await G.locator('#conf button').nth(1).click();
+    if (await G.locator('#reveal').count()) await G.click('#reveal');
+    else {   // 入力して採点する形式：違う答えで一度判定してから「答えを見る」
+      const inp = G.locator('#inputs input');
+      for (let i = 0; i < await inp.count(); i++) await inp.nth(i).fill('0');
+      await G.click('#judge'); await G.waitForTimeout(400);
+      if (await G.locator('#giveup').count()) await G.click('#giveup');
+    }
+    await G.waitForTimeout(800);
+    if (AF_IDS.length) {
+      ok(await G.locator('.afig .afig-host canvas').count() >= 1, '答えの図：答え合わせのあと解説の中に描く');
+      ok((await G.locator('.ansrow').last().innerText()).replace(/\s/g, '').length < 20, '「答」の枠には答えだけ（途中の計算は入れない）');
+    } else {
+      ok(await G.locator('.afig').count() === 0 && await G.locator('#solbox').count() === 1, '答えの図が無い問題：答え合わせのあとも答えの図は出ない');
+    }
     ok(G.errors.length === 0, `ページのエラーなし ${G.errors}`);
     await G.evaluate(() => { const s = JSON.parse(localStorage.getItem('lemma-physics.v1')); s.graphMode = '2d'; localStorage.setItem('lemma-physics.v1', JSON.stringify(s)); });
   }
@@ -611,7 +772,7 @@ try {
     await P.waitForTimeout(400);
     await P.click('.chooser [data-k="merge"]'); await P.waitForTimeout(600);
     await P.click('.chooser [data-k="ok"]'); await P.waitForTimeout(400);
-    ok((await P.evaluate(() => JSON.parse(localStorage.getItem('lemma-physics.v1')).log.length)) === old.log.length, '読み込み：同じバックアップを合わせても記録は重複しない');
+    ok((await P.evaluate(() => ((JSON.parse(localStorage.getItem('lemma-physics.v1') || 'null') || { log: [] }).log || []).length)) === old.log.length, '読み込み：同じバックアップを合わせても記録は重複しない');
     // 控えの時点に戻す（設定の「自動の控え」）
     await P.goto(U + '#settings'); await P.waitForTimeout(800);
     ok(await P.locator('.snap-back').count() >= 1 && (await P.locator('.integrity summary').innerText()).includes('記録の点検'), '設定：記録の点検と自動の控えが見える');
@@ -634,7 +795,7 @@ try {
     ok(srvN() === 0, `消去：アカウントの記録も消える（${srvN()}件）`);
     await Q.goto(U + '#settings'); await Q.waitForTimeout(800);
     await Q.click('#acct-now'); await Q.waitForTimeout(1500);
-    const nQ = await Q.evaluate(() => JSON.parse(localStorage.getItem('lemma-physics.v1')).log.length);
+    const nQ = await Q.evaluate(() => ((JSON.parse(localStorage.getItem('lemma-physics.v1') || 'null') || { log: [] }).log || []).length);
     ok(nQ === 0 && srvN() === 0, `消去：ほかの端末の古い記録も、同期で消える（端末 ${nQ}件・サーバー ${srvN()}件）`);
     // ログイン時に「アカウントの記録だけを使う」：端末の記録は書き出してから消える
     await P.evaluate("__lemma.open(['PM-08-001'])"); await P.waitForTimeout(800);
@@ -655,7 +816,7 @@ try {
     await R.goto(U + '#settings'); await R.waitForTimeout(800);
     await R.click('#acct-out'); await R.waitForTimeout(300);
     await R.click('.chooser [data-k="wipe"]'); await R.waitForTimeout(1500);
-    const nR2 = await R.evaluate(() => JSON.parse(localStorage.getItem('lemma-physics.v1')).log.length);
+    const nR2 = await R.evaluate(() => ((JSON.parse(localStorage.getItem('lemma-physics.v1') || 'null') || { log: [] }).log || []).length);
     ok(nR2 === 0 && await R.locator('#acct-email').count() === 1, 'ログアウト時に端末の記録も消せる');
     // v0.23：保存されていた記録が壊れていても、上書きせずに退避する
     const BR = await newPage({ raw: '{"log":[{"p":"PM-08-001","t":1700000000000,"g":3}], こわれた' });
@@ -671,10 +832,10 @@ try {
     const solve = async (pg, pid) => {
       await pg.evaluate(`__lemma.open(['${pid}'])`); await pg.waitForTimeout(800);
       await pg.locator('#conf button').nth(1).click(); await pg.click('#reveal'); await pg.waitForTimeout(400);
-      await pg.locator('#self button').first().click(); await pg.waitForTimeout(300);
+      await pg.locator('#self button[data-g="full"]').click(); await pg.waitForTimeout(300);
     };
     await solve(T1, 'PM-08-002');
-    const t1n = await T1.evaluate(() => JSON.parse(localStorage.getItem('lemma-physics.v1')).log.length);
+    const t1n = await T1.evaluate(() => ((JSON.parse(localStorage.getItem('lemma-physics.v1') || 'null') || { log: [] }).log || []).length);
     await solve(T2, 'PM-08-003');
     const both = await T2.evaluate(() => JSON.parse(localStorage.getItem('lemma-physics.v1')).log.map(l => l.p));
     ok(t1n >= 1 && both.includes('PM-08-002') && both.includes('PM-08-003'), `2つのタブ：あとから保存したタブが、先のタブの記録を消さない（${both}）`);
@@ -685,7 +846,7 @@ try {
     ok((await NW.locator('.banner').innerText()).includes('保存も同期もしません'), '新しい schema：起動時に保存しないことを知らせる');
     await NW.evaluate("__lemma.open(['PM-08-002'])"); await NW.waitForTimeout(800);
     await NW.locator('#conf button').nth(1).click(); await NW.click('#reveal'); await NW.waitForTimeout(400);
-    await NW.locator('#self button').first().click(); await NW.waitForTimeout(400);
+    await NW.locator('#self button[data-g="full"]').click(); await NW.waitForTimeout(400);
     ok(await NW.evaluate(() => localStorage.getItem('lemma-physics.v1')) === newerRaw, '新しい schema：解いても保存された記録は書き換わらない');
     await NW.reload(); await NW.waitForTimeout(1200);
     ok(await NW.evaluate(() => localStorage.getItem('lemma-physics.v1')) === newerRaw, '新しい schema：再読み込みしても元の内容のまま');
@@ -701,7 +862,7 @@ try {
     await RF.evaluate("__lemma.open(['PM-08-002'])"); await RF.waitForTimeout(800);
     // 起動時に記録（設定の「自己採点」を含む）を読めていないので記述式で出る（ぶつりばの問題はすべて入力欄がある）。正しい答えを入れて判定する
     await RF.locator('#conf button').nth(1).click();
-    if (await RF.locator('#reveal').count()) { await RF.click('#reveal'); await RF.waitForTimeout(400); await RF.locator('#self button').first().click(); }
+    if (await RF.locator('#reveal').count()) { await RF.click('#reveal'); await RF.waitForTimeout(400); await RF.locator('#self button[data-g="full"]').click(); }
     else { for (let i = 0; i < P3_ANS.length; i++) await RF.locator('#inputs input').nth(i).fill(P3_ANS[i]); await RF.click('#judge'); }
     await RF.waitForTimeout(400);
     const rfLog = await RF.evaluate(() => JSON.parse(localStorage.getItem('lemma-physics.v1')).log.map(l => l.p));

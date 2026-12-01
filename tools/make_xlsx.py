@@ -59,6 +59,17 @@ def main():
             byid[pid] = r[head['作成日']]
             code, fno, n = pid.rsplit('-', 2)
             counter[(code, int(fno))] = max(counter.get((code, int(fno)), 0), int(n))
+    # 管理表が無いとき（新しい環境など）も、new/*.json の id と content/ の作成日で同じ ID・作成日を保つ
+    created = {}
+    for f in (HERE.parent / 'content' / 'problems').glob('*.json'):
+        for pr in json.loads(f.read_text(encoding='utf-8')):
+            created[pr['id']] = (pr.get('provenance') or {}).get('created')
+    for it in items:
+        pid = it.get('id')
+        if pid and pid not in byid:
+            byid[pid] = created.get(pid) or date.today().isoformat()
+            code, fno, n = pid.rsplit('-', 2)
+            counter[(code, int(fno))] = max(counter.get((code, int(fno)), 0), int(n))
     today = date.today().isoformat()
     # 参考元などの非公開の情報（private/sources.json、リポジトリには入れない）：tid → {source, method, memo, date, checks}
     sp = HERE.parent / 'private' / 'sources.json'
