@@ -710,7 +710,13 @@ try {
     await G.evaluate(`__lemma.open(['${afId}'])`); await G.waitForTimeout(1000);
     ok(await G.locator('.afig').count() === 0, `答えの図：答え合わせの前は出ない（${afId}）`);
     await G.locator('#conf button').nth(1).click();
-    if (await G.locator('#reveal').count()) await G.click('#reveal'); else await G.click('#giveup');
+    if (await G.locator('#reveal').count()) await G.click('#reveal');
+    else {   // 入力して採点する形式：違う答えで一度判定してから「答えを見る」
+      const inp = G.locator('#inputs input');
+      for (let i = 0; i < await inp.count(); i++) await inp.nth(i).fill('0');
+      await G.click('#judge'); await G.waitForTimeout(400);
+      if (await G.locator('#giveup').count()) await G.click('#giveup');
+    }
     await G.waitForTimeout(800);
     if (AF_IDS.length) {
       ok(await G.locator('.afig .afig-host canvas').count() >= 1, '答えの図：答え合わせのあと解説の中に描く');

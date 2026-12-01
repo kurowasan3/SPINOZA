@@ -46,8 +46,15 @@ export async function openPage(browser, { viewport = PHONE, scheme = 'light', se
 }
 
 const settle = (page, ms = 900) => page.waitForTimeout(ms);
-// 答え合わせ：自己採点の形式なら「解答・解説を見る」、入力して採点する形式なら「わからない」（ぶつりばの問題はすべて入力欄がある）
-async function reveal(page) { if (await page.locator('#reveal').count()) await page.click('#reveal'); else await page.click('#giveup'); }
+// 答え合わせ：自己採点の形式なら「答え合わせ」。入力して採点する形式（ぶつりばの問題はすべて入力欄がある）なら、
+// 違う答え（0）で一度判定して「答えを見る」（一度判定するまで「答えを見る」は出ない）
+async function reveal(page) {
+  if (await page.locator('#reveal').count()) { await page.click('#reveal'); return; }
+  const inp = page.locator('#inputs input');
+  for (let i = 0; i < await inp.count(); i++) await inp.nth(i).fill('0');
+  await page.click('#judge'); await page.waitForTimeout(400);
+  if (await page.locator('#giveup').count()) await page.click('#giveup');
+}
 async function quit(page) { if (await page.locator('#quit').count()) { await page.locator('#quit').click(); await settle(page, 300); } }
 
 // 主な画面。go(page, U) でその画面を出す。main：Phase 3 の完了条件の5画面
