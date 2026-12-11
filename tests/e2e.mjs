@@ -63,7 +63,7 @@ async function newPage({ state = null, raw = null, route = null, sw = false } = 
 }
 const next = (page) => page.locator('button:has-text("次")').first().click();
 
-// ぶつりばの問題データから、テストに使う問題（入力用の答えが単純なもの。data/f-*.json で確認済み）
+// SPINOZAの問題データから、テストに使う問題（入力用の答えが単純なもの。data/f-*.json で確認済み）
 const INDEX = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8'));
 const FIELD_OF = Object.fromEntries(INDEX.problems.map(p => [p.id, p.f]));
 const FIELD = Object.fromEntries(INDEX.fields.map(f => [f.key, f]));
@@ -72,7 +72,7 @@ const P1 = 'PM-08-001', P1_ANS = ['3', '2', '6'];      // (1) 3 (2) 2 (3) 6
 const P2 = 'PM-06-006', P2_ANS = ['-3', '1'];          // (1) a：-3 (2) 1
 const P3 = 'PM-08-002', P3_ANS = ['0', '3', '4'];      // (1) 0 (2) 3 (3) 4
 const P1_FILE = `data/f-${FIELD_OF[P1]}.json`;     // 前の版（塊になる前）のアプリが読んでいた分野ごとの本文ファイル（今はサーバーに無い）
-const FIXTURE = 'tests/fixtures/state-v0.6.json';       // v0.6 の記録（問題 ID をぶつりばのものに置き換えた版）
+const FIXTURE = 'tests/fixtures/state-v0.6.json';       // v0.6 の記録（問題 ID をSPINOZAのものに置き換えた版）
 const TECHS = JSON.parse(fs.readFileSync(path.join(root, 'data/techniques.json'), 'utf8')).techniques || [];
 const CHUNK_OF = (id) => { const m = /^(.+)-(\d+)$/.exec(id); return m ? `${m[1]}-${Math.floor(+m[2] / INDEX.bodies.size)}` : null; };   // js/catalog.js の bodyFile と同じ規則
 const P1_CHUNK = CHUNK_OF(P1);                          // P1 の本文の塊（data/b/<塊>.json）
@@ -88,7 +88,7 @@ const FIG_IDS = Object.entries(BODIES).filter(([, b]) => b.fg).map(([id, b]) => 
 const AF_IDS = Object.entries(BODIES).filter(([, b]) => b.af).map(([id]) => id);                      // 答えの図（af）がある問題（今は無い）
 
 try {
-  // 1. 起動・今日・入力採点・判定がおかしい？・3問目の分野チップ（ぶつりばに内蔵問題は無い）
+  // 1. 起動・今日・入力採点・判定がおかしい？・3問目の分野チップ（SPINOZAに内蔵問題は無い）
   {
     const page = await newPage();
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
@@ -188,7 +188,7 @@ try {
     ok(await page.locator('#inputs input').count() > 0, '警告が出ても問題は解ける');
   }
   // 5. 自己採点の前に解答・解説が出る／設定に「問題データ」が無い
-  //    ぶつりばの問題はすべて入力用の答えを持つので、解答の形式を「自己採点」にして確かめる
+  //    SPINOZAの問題はすべて入力用の答えを持つので、解答の形式を「自己採点」にして確かめる
   {
     const page = await newPage({ state: { settings: { answer: 'self' } } });
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
@@ -280,7 +280,7 @@ try {
     ok(page.errors.length === 0, `ページのエラーなし ${page.errors}`);
   }
   // 5c. 解法カード（v0.17）：一覧・カード・カードから演習・解説から解法へ・検索で解法が出る・定着度の解法ごとの習熟
-  //     ぶつりばの解法カードは今は 0 枚。カードが無いときは「無いときの正しい振る舞い」を確かめ、
+  //     SPINOZAの解法カードは今は 0 枚。カードが無いときは「無いときの正しい振る舞い」を確かめ、
   //     カードが入ったら（data/techniques.json の techniques が空でなくなったら）元の検査が働く
   if (TECHS.length) {
     const T = TECHS.slice().sort((a, b) => (b.main || []).length - (a.main || []).length)[0];   // 主な問題がいちばん多いカード
@@ -433,7 +433,7 @@ try {
     const COL = JSON.parse(fs.readFileSync(path.join(root, 'data/collections.json'), 'utf8')).collections[0].id;
     await page.goto(U + '#set=' + COL); await page.waitForTimeout(1500);
     ok(page.url().endsWith('#today') && await page.locator('#conf button').count() === 3, '#set= のリンクで問題セットが始まる');
-    await page.goto(U + `#ids=${P3},q01`); await page.waitForTimeout(1500);   // q01（受験数学版の内蔵問題）はぶつりばに無いので飛ばされる
+    await page.goto(U + `#ids=${P3},q01`); await page.waitForTimeout(1500);   // q01（受験数学版の内蔵問題）はSPINOZAに無いので飛ばされる
     ok((await page.locator('.chip').allInnerTexts()).some(t => t.includes(fieldChip(P3))), '#ids= のリンクで指定の問題が出る');
     ok(await page.evaluate(() => JSON.parse(localStorage.getItem('lemma-physics.session.v1')).steps.map(s => s.pid).join()) === P3, '#ids= の無い問題ID（q01）は飛ばす');
     await page.goto(U + '#map'); await page.waitForTimeout(800);
@@ -452,16 +452,16 @@ try {
     await page.evaluate(`__lemma.open(['${P1}'])`); await page.waitForTimeout(1200);
     const v = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).dataVersion;
     const keys = await page.evaluate(async () => caches.keys());
-    ok(keys.includes('butsuriba-data-' + v) && keys.some(k => k.startsWith('butsuriba-v')), `コード用とデータ用のキャッシュが分かれる ${keys}`);
+    ok(keys.includes('spinoza-data-' + v) && keys.some(k => k.startsWith('spinoza-v')), `コード用とデータ用のキャッシュが分かれる ${keys}`);
     const chunkURL = `data/b/${P1_CHUNK}.json?h=${INDEX.bodies.chunks[P1_CHUNK]}`;
-    ok(keys.includes('butsuriba-chunks') && await page.evaluate(async (u) => !!(await (await caches.open('butsuriba-chunks')).match(u)), chunkURL), '開いた問題の本文の塊がキャッシュされる');
+    ok(keys.includes('spinoza-chunks') && await page.evaluate(async (u) => !!(await (await caches.open('spinoza-chunks')).match(u)), chunkURL), '開いた問題の本文の塊がキャッシュされる');
     ok(!(await page.evaluate(async (f) => !!(await caches.match(f)), P1_FILE)), '分野ごとの本文ファイルは読まない');
     // キャッシュの塊が壊れていたら（中身のハッシュが一覧と違う）：その項目を消して読み直す。警告は出さず，本文は正しい
-    await page.evaluate(async ([u, id]) => { const c = await caches.open('butsuriba-chunks'); const d = await (await c.match(u)).json(); d._meta.h = 'broken0000'; d[id].q = '<p>壊れた本文</p>'; await c.put(u, new Response(JSON.stringify(d), { headers: { 'Content-Type': 'application/json' } })); }, [chunkURL, P1]);
+    await page.evaluate(async ([u, id]) => { const c = await caches.open('spinoza-chunks'); const d = await (await c.match(u)).json(); d._meta.h = 'broken0000'; d[id].q = '<p>壊れた本文</p>'; await c.put(u, new Response(JSON.stringify(d), { headers: { 'Content-Type': 'application/json' } })); }, [chunkURL, P1]);
     await page.goto(U + '#today'); await page.reload(); await page.waitForTimeout(1200);
     await page.evaluate(`__lemma.open(['${P1}'])`); await page.waitForTimeout(1200);
     ok(!(await page.locator('.qhtml').first().innerText()).includes('壊れた本文') && await page.locator('.banner').count() === 0, '壊れた塊のキャッシュは読み直して使う（警告なし）');
-    ok(await page.evaluate(async (u) => (await (await (await caches.open('butsuriba-chunks')).match(u)).json())._meta.h, chunkURL) === INDEX.bodies.chunks[P1_CHUNK], '読み直した塊でキャッシュが直る');
+    ok(await page.evaluate(async (u) => (await (await (await caches.open('spinoza-chunks')).match(u)).json())._meta.h, chunkURL) === INDEX.bodies.chunks[P1_CHUNK], '読み直した塊でキャッシュが直る');
     await page.context().setOffline(true);
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
     await page.evaluate(`__lemma.open(['${P1}'])`); await page.waitForTimeout(1200);
@@ -480,19 +480,19 @@ try {
     await page.evaluate(async () => fetch('data/index.json', { cache: 'no-cache' }));
     await page.waitForTimeout(500);
     const keys2 = await page.evaluate(async () => caches.keys());
-    ok(keys2.includes('butsuriba-data-e2enewversion') && !keys2.includes('butsuriba-data-' + v), `データの版が変わると古いデータ用キャッシュを消す ${keys2}`);
-    ok(await page.evaluate(async (u) => !!(await (await caches.open('butsuriba-chunks')).match(u)), chunkURL), '中身の変わらない塊は，データの版が変わってもキャッシュに残る');
+    ok(keys2.includes('spinoza-data-e2enewversion') && !keys2.includes('spinoza-data-' + v), `データの版が変わると古いデータ用キャッシュを消す ${keys2}`);
+    ok(await page.evaluate(async (u) => !!(await (await caches.open('spinoza-chunks')).match(u)), chunkURL), '中身の変わらない塊は，データの版が変わってもキャッシュに残る');
     fakeChunk = P1_CHUNK;
     await page.evaluate(async () => fetch('data/index.json', { cache: 'no-cache' }));
     await page.waitForTimeout(500);
-    ok(!(await page.evaluate(async (u) => !!(await (await caches.open('butsuriba-chunks')).match(u)), chunkURL)), '中身が変わった塊の古いキャッシュは消す');
+    ok(!(await page.evaluate(async (u) => !!(await (await caches.open('spinoza-chunks')).match(u)), chunkURL)), '中身が変わった塊の古いキャッシュは消す');
     fakeChunk = null;
     fakeDataVersion = null;
   }
   // 7b. 本文の分割読み込み（v0.32）：必要な塊だけ・二重に読まない・失敗したら再試行・検索は全問題・戻る
   {
     const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8'));
-    const chunkOf = CHUNK_OF;   // ぶつりばに内蔵問題は無いので、すべての問題に本文の塊がある
+    const chunkOf = CHUNK_OF;   // SPINOZAに内蔵問題は無いので、すべての問題に本文の塊がある
     const page = await newPage();
     const got = [];
     page.on('request', r => { const u = new URL(r.url()); if (u.pathname.includes('/data/')) got.push(u.pathname.split('/data/')[1]); });
@@ -615,7 +615,7 @@ try {
       const c = document.querySelector('.gp canvas'); const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
       let n = 0; for (let i = 0; i < d.length; i += 4) { const [r, g, b] = [d[i], d[i + 1], d[i + 2]]; if (Math.max(r, g, b) - Math.min(r, g, b) > 80) n++; } return n;
     });
-    // ぶつりばの例は物理用に差し替わっているので、名前で選ぶ（平面の例のあとに「ベクトル：…」が続く）
+    // SPINOZAの例は物理用に差し替わっているので、名前で選ぶ（平面の例のあとに「ベクトル：…」が続く）
     // アプリの不具合：平面の例「プランク分布」「フェルミ分布」は、温度のスライダー名 t が媒介変数 t と重なって何も描かれない（エラーも出ない）。直るまで外す
     const BROKEN_2D = [];
     const preIndex = async (name) => (await G.locator('.gpre button').allInnerTexts()).indexOf(name);
@@ -667,7 +667,7 @@ try {
     }
     ok((await G.locator('.expr-err.note').allInnerTexts()).some(t => /^= 4\.89/.test(t)), '空間ベクトル：|a×b| の値を表示');
     await G.click('.gmode button[data-m="2d"]'); await G.waitForTimeout(300);
-    // 問題の図：ぶつりばでは自動の図を作らない（content/figures.json は空）。図のある問題が無いときは、
+    // 問題の図：SPINOZAでは自動の図を作らない（content/figures.json は空）。図のある問題が無いときは、
     // 問題の画面に「問題の図」のボタンが出ないことを確かめる。図が入ったら元の検査（開く・直しても自分のグラフは変わらない・答えになる図は鍵）が働く
     const figPre = FIG_IDS.find(x => !x.fg.a), figAfter = FIG_IDS.find(x => x.fg.a);
     if (!FIG_IDS.length) {
@@ -703,7 +703,7 @@ try {
       ok(await G.locator('.gsheet canvas').count() === 1, '答えになる図：答え合わせのあとは開ける');
       await G.click('.gsheet-close'); await G.waitForTimeout(200);
     }
-    // 答えの図（管理表の「答えの図」列）：ぶつりばには今は無い。無いときは答え合わせのあとも出ないことを確かめ、
+    // 答えの図（管理表の「答えの図」列）：SPINOZAには今は無い。無いときは答え合わせのあとも出ないことを確かめ、
     // 入ったら元の検査（答え合わせの前は出ない・あとで解説の中に描く・「答」の枠には答えだけ）が働く
     const afId = AF_IDS[0] || P1;
     await G.goto(U + '#today'); await G.reload(); await G.waitForTimeout(1000);
@@ -747,7 +747,7 @@ try {
     await P.goto(U + '#settings'); await P.waitForTimeout(1000);
     await P.setInputFiles('#imp', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"hello":1}') });
     await P.waitForTimeout(400);
-    ok((await P.locator('.toast').innerText()).includes('ぶつりばの学習記録のファイルではありません'), '読み込み：別のファイルは断る');
+    ok((await P.locator('.toast').innerText()).includes('SPINOZAの学習記録のファイルではありません'), '読み込み：別のファイルは断る');
     await P.setInputFiles('#imp', { name: 'b.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(old)) });
     await P.waitForTimeout(400);
     const askedImp = await P.locator('.chooser [data-k="replace"]').count();
@@ -860,7 +860,7 @@ try {
     await RF.goto(U + '#today'); await RF.waitForTimeout(1200);
     ok((await RF.locator('.banner').innerText()).includes('読めませんでした'), '保存先を読めない：起動時に知らせる');
     await RF.evaluate("__lemma.open(['PM-08-002'])"); await RF.waitForTimeout(800);
-    // 起動時に記録（設定の「自己採点」を含む）を読めていないので記述式で出る（ぶつりばの問題はすべて入力欄がある）。正しい答えを入れて判定する
+    // 起動時に記録（設定の「自己採点」を含む）を読めていないので記述式で出る（SPINOZAの問題はすべて入力欄がある）。正しい答えを入れて判定する
     await RF.locator('#conf button').nth(1).click();
     if (await RF.locator('#reveal').count()) { await RF.click('#reveal'); await RF.waitForTimeout(400); await RF.locator('#self button[data-g="full"]').click(); }
     else { for (let i = 0; i < P3_ANS.length; i++) await RF.locator('#inputs input').nth(i).fill(P3_ANS[i]); await RF.click('#judge'); }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""new/*.json（検査済みの問題）→ ぶつりば問題管理表.xlsx
+"""new/*.json（検査済みの問題）→ SPINOZA問題管理表.xlsx
 
     python3 tools/make_xlsx.py [出力.xlsx]
 
@@ -29,7 +29,7 @@ SUBJ_ORDER = list(SUBJECTS)
 
 
 def main():
-    out = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / 'ぶつりば問題管理表.xlsx'
+    out = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / 'SPINOZA問題管理表.xlsx'
     items = []
     for f in sorted((HERE.parent / 'new').glob('*.json')):
         items += json.loads(f.read_text(encoding='utf-8'))
@@ -124,7 +124,7 @@ def main():
 
     wu = wb.create_sheet('使い方')
     lines = [
-        'ぶつりば 問題管理表',
+        'SPINOZA 問題管理表',
         '',
         '■ 列',
         '難易度：' + '・'.join(f'{k}={v}' for k, v in LEVELS.items()),
@@ -142,7 +142,7 @@ def main():
         '変数は1文字（＋添字）だけ。ab は a×b。e はネイピア数、E は変数。',
         '',
         '■ 取り込み',
-        'python3 tools/import_xlsx.py ぶつりば問題管理表.xlsx',
+        'python3 tools/import_xlsx.py SPINOZA問題管理表.xlsx',
         'node tools/check_answers.mjs data',
         'node tools/check_katex.cjs',
     ]

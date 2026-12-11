@@ -20,5 +20,5 @@ for mf in sorted(glob.glob(f'{out}/parts/*/manifest.json')):
             cur=p['field']; parent=w.add_outline_item(cur,pos[p['id']])
         w.add_outline_item(f"{p['id']}  {p['theme']}",pos[p['id']],parent=parent)
     w.page_mode='/UseOutlines'
-    dst=f"{out}/ぶつりば_{m['name']}.pdf"; w.write(dst)
+    dst=f"{out}/SPINOZA_{m['name']}.pdf"; w.write(dst)
     print(m['subject'],len(m['problems']),'問',base,'ページ',round(os.path.getsize(dst)/1e6,1),'MB')

@@ -1,13 +1,13 @@
--- ぶつりば：学習記録の同期用（Supabase の SQL Editor で1回だけ実行する）
+-- SPINOZA：学習記録の同期用（Supabase の SQL Editor で1回だけ実行する）
 --
 -- アカウントは Lemma（受験数学）と共通の Supabase プロジェクト「lemma」を使う（同じメールなら同じユーザー）。
--- 学習記録はアプリごとに別の表に分ける：Lemma は public.lemma_state、ぶつりばは public.butsuriba_state。
+-- 学習記録はアプリごとに別の表に分ける：Lemma は public.lemma_state、SPINOZAは public.butsuriba_state。
 -- 1人1行。各ユーザーは自分の行だけを読み書きできる（行単位のアクセス制限 RLS）。
 --
 -- 実行の順番（同じプロジェクトで Lemma の準備が済んでいる前提）：
 --   1. このファイル（表・RLS）
 --   2. supabase/guard.sql（サーバー側の検査。Lemma と同じ関数 lemma_private.lemma_state_guard を、この表にもつなぐ）
---      ※ Lemma 側で guard.sql の新しい版を適用済みなら、ぶつりばの guard.sql は末尾のトリガーの3行だけを実行する
+--      ※ Lemma 側で guard.sql の新しい版を適用済みなら、SPINOZAの guard.sql は末尾のトリガーの3行だけを実行する
 --        （古い版の関数で Lemma の新しい関数を上書きしないため。版は select lemma_private.guard_version(); で確かめる）
 
 create table if not exists public.butsuriba_state (

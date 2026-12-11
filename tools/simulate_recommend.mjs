@@ -66,7 +66,7 @@ export async function simulate(key, { days = 60, seed = 1, size = 8 } = {}) {
     if (!P.days(d)) continue;
     NOW = T0 + d * DAY;
     // 解法カードからの演習（cards）：同じ3つの解法を順に、その解法の問題を4問
-    // （ぶつりば：解法カードがまだ無いときは、この学習者も「今日の演習」だけを解く）
+    // （SPINOZA：解法カードがまだ無いときは、この学習者も「今日の演習」だけを解く）
     if (P.cards && TECH.list.length >= 3) {
       const ts = TECH.list.slice(0, 3).map(t => t.id);
       const t = TECH.byId.get(ts[d % 3]);

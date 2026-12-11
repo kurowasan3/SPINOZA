@@ -1,10 +1,10 @@
 // オフラインで動かすためのキャッシュ。
 //   コード用  … VERSION（アプリを更新したら上げる）。古い版は activate で消す
-//   データ用  … butsuriba-data-<dataVersion>（data/ の中身の版。data/index.json を取り直して版が変わったら、古い問題データを捨てる）
-//   本文の塊用 … butsuriba-chunks（data/b/<塊>.json?h=<中身のハッシュ>。URL が中身で決まるので「まずキャッシュ」。
+//   データ用  … spinoza-data-<dataVersion>（data/ の中身の版。data/index.json を取り直して版が変わったら、古い問題データを捨てる）
+//   本文の塊用 … spinoza-chunks（data/b/<塊>.json?h=<中身のハッシュ>。URL が中身で決まるので「まずキャッシュ」。
 //                 一覧（data/index.json）を取り直したときに，一覧に無くなった塊・古いハッシュの塊を消す）
 // 本文の塊以外は「まずネットワーク、つながらなければキャッシュ」なので、更新はすぐ反映される。
-const VERSION = 'butsuriba-v0.8.0';
+const VERSION = 'spinoza-v0.9.0';
 const FILES = [
   "./",
   "index.html",
@@ -54,8 +54,8 @@ const FILES = [
   "vendor/fonts/KaTeX_Typewriter-Regular.woff2",
 ];
 
-const DATA_PREFIX = 'butsuriba-data-';   // 同じオリジン（github.io）のほかのアプリのキャッシュと混ざらない名前
-const CHUNK_CACHE = 'butsuriba-chunks';
+const DATA_PREFIX = 'spinoza-data-';   // 同じオリジン（github.io）のほかのアプリのキャッシュと混ざらない名前
+const CHUNK_CACHE = 'spinoza-chunks';
 const isData = (url) => url.pathname.includes('/data/');
 const isChunk = (url) => url.pathname.includes('/data/b/') && url.searchParams.has('h');
 
@@ -148,7 +148,7 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((k) => k.startsWith('butsuriba-') && k !== VERSION && k !== CHUNK_CACHE && !k.startsWith(DATA_PREFIX)).map((k) => caches.delete(k))))
+    .then((keys) => Promise.all(keys.filter((k) => (k.startsWith('spinoza-') || k.startsWith('butsuriba-')) && k !== VERSION && k !== CHUNK_CACHE && !k.startsWith(DATA_PREFIX)).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 

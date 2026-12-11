@@ -38,7 +38,7 @@ process.exit(ok ? 0 : 1);`]],
   ['解法カードと問題の結びつき（参照先・循環・ID の消失・索引との整合）', py, ['tools/audit_techniques.py']],
   ['入力用の答え（読める・正解を入れると正解になる）', 'node', ['tools/check_answers.mjs', 'data']],
   ['選択式の選択肢（content/choices.json）が入力用の答えと合っている', 'node', ['tools/make_choices.mjs', 'content', '--check']],
-  // ぶつりば：自動の図（make_figures.mjs）は使わないので、figures.json と問題文の照合はしない（tests/figures.test.mjs が空であることを確かめる）
+  // SPINOZA：自動の図（make_figures.mjs）は使わないので、figures.json と問題文の照合はしない（tests/figures.test.mjs が空であることを確かめる）
   ['すべての数式を KaTeX で描画できる', 'node', ['tools/check_katex.cjs']],
   ['自動採点の回帰テスト', 'node', ['tests/answer.test.mjs']],
   ['catalog.js の単体テスト（getProblem・v0.6 の学習記録）', 'node', ['tests/catalog.test.mjs']],

@@ -132,7 +132,7 @@ try {
     await page.click('#lvopen'); await page.waitForTimeout(300);
     await check('難易度', '#lv button');
     await page.click('#lvdone');
-    // 自己採点のボタンを出すため、解答の形式を「自己採点」にする（ぶつりばの問題はすべて入力欄があり、既定では入力して採点）
+    // 自己採点のボタンを出すため、解答の形式を「自己採点」にする（SPINOZAの問題はすべて入力欄があり、既定では入力して採点）
     await page.goto(U + '#settings'); await page.waitForTimeout(900);
     await page.click('#amode [data-m="self"]'); await page.waitForTimeout(300);
     await page.goto(U + '#today'); await page.waitForTimeout(900);

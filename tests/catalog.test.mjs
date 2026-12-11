@@ -62,7 +62,7 @@ ok(Array.isArray(CAT.pickReview(st, { size: 5 })), 'pickReview()');
 // 解法カード（v0.17）：どのカードにも問題が結びつき、前提・関連の参照先がある。問題の8割以上がどれかの解法に結びつく
 {
   const T = await CAT.loadTechniques();
-  // ぶつりば：物理の解法カードはまだ作っていない（仕組みだけ）。カードができたら下の検査が働く
+  // SPINOZA：物理の解法カードはまだ作っていない（仕組みだけ）。カードができたら下の検査が働く
   if (T.list.length === 0) ok(T.byProblem.size === 0, '解法カードはまだない（0枚）');
   else {
   ok(T.list.length >= 60, `解法カードが ${T.list.length}枚`);
@@ -156,7 +156,7 @@ const ids = new Set([...Object.keys(st.pstat), ...Object.keys(st.problems), ...s
 const missing = [...ids].filter(i => !CAT.entryById.has(i));
 ok(missing.length === 0, `v0.6 の記録にある問題ID がすべてある（無い ${missing.slice(0, 5)}）`);
 ok(st.practice.fields.every(k => CAT.fieldByKey[k]), 'v0.6 の記録にある分野ID がすべてある');
-ok(CAT.fieldByKey['ME-07'].name === '質点の運動' && CAT.fieldByKey['QM-41'].name === '波動関数と1次元問題' && CAT.fieldByKey['CM-78'].name === '応力とひずみ', '分野ID の意味が ぶつりば v0.4 と同じ');
+ok(CAT.fieldByKey['ME-07'].name === '質点の運動' && CAT.fieldByKey['QM-41'].name === '波動関数と1次元問題' && CAT.fieldByKey['CM-78'].name === '応力とひずみ', '分野ID の意味が SPINOZA v0.4 と同じ');
 
 // 本文の分割読み込み（v0.32）：塊ごと・二重に読まない・同時に頼んでも1回・失敗したら次に読み直す
 {

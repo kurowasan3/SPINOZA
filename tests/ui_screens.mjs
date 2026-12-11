@@ -46,7 +46,7 @@ export async function openPage(browser, { viewport = PHONE, scheme = 'light', se
 }
 
 const settle = (page, ms = 900) => page.waitForTimeout(ms);
-// 答え合わせ：自己採点の形式なら「答え合わせ」。入力して採点する形式（ぶつりばの問題はすべて入力欄がある）なら、
+// 答え合わせ：自己採点の形式なら「答え合わせ」。入力して採点する形式（SPINOZAの問題はすべて入力欄がある）なら、
 // 違う答え（0）で一度判定して「答えを見る」（一度判定するまで「答えを見る」は出ない）
 async function reveal(page) {
   if (await page.locator('#reveal').count()) { await page.click('#reveal'); return; }

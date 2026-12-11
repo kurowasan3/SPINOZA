@@ -1,4 +1,4 @@
--- ぶつりば（Lemma v0.26 と同じ関数）：学習記録をサーバー側でも守る（schema.sql のあとに、Supabase の SQL Editor で実行する）
+-- SPINOZA（Lemma v0.26 と同じ関数）：学習記録をサーバー側でも守る（schema.sql のあとに、Supabase の SQL Editor で実行する）
 --   ・何度実行してもよい（関数は create or replace、トリガーは作り直すだけ）。表と既存の記録は変えない。
 --   ・適用前後の確認・戻し方は docs/data-integrity.md §6.3。
 --

@@ -3,16 +3,16 @@
 
 使い方：
     pip3 install openpyxl
-    python3 tools/import_xlsx.py ぶつりば問題管理表.xlsx            取り込む（content/ と data/ を作り直す）
-    python3 tools/import_xlsx.py ぶつりば問題管理表.xlsx --check    書き出さずに、今の content/・data/ と違うかだけ調べる
-    python3 tools/import_xlsx.py ぶつりば問題管理表.xlsx --new-fields   表に無い分野を taxonomy.json に足してから取り込む
-    python3 tools/import_xlsx.py ぶつりば問題管理表.xlsx --allow-loss   今の content/ にある項目が消える取り込みも通す（ふつうは止める）
+    python3 tools/import_xlsx.py SPINOZA問題管理表.xlsx            取り込む（content/ と data/ を作り直す）
+    python3 tools/import_xlsx.py SPINOZA問題管理表.xlsx --check    書き出さずに、今の content/・data/ と違うかだけ調べる
+    python3 tools/import_xlsx.py SPINOZA問題管理表.xlsx --new-fields   表に無い分野を taxonomy.json に足してから取り込む
+    python3 tools/import_xlsx.py SPINOZA問題管理表.xlsx --allow-loss   今の content/ にある項目が消える取り込みも通す（ふつうは止める）
 
 古い管理表からの取り込みを防ぐため、書き出す前に一度別の場所で取り込み、今の content/ と比べる：
     ・今ある問題が消える，または今ある項目（答えの図・解説など）が空になる問題があれば，何も書き換えずに中止する
       （本当に消すときだけ --allow-loss）
     ・内容が変わる問題の数と例を表示する（古い管理表だと，直したはずの解説が戻っていることに気づける）
-    python3 tools/import_xlsx.py ぶつりば問題管理表.xlsx 出力先 --legacy  v0.6 までの方法（Excel → data/ を直接）。戻すとき用
+    python3 tools/import_xlsx.py SPINOZA問題管理表.xlsx 出力先 --legacy  v0.6 までの方法（Excel → data/ を直接）。戻すとき用
 
 中で行うこと：
     1. tools/xlsx_to_content.py   Excel → content/problems/*.json（LaTeX のまま。分野ID は content/taxonomy.json）
@@ -36,7 +36,7 @@ except ImportError:
     sys.exit('openpyxl が必要です： pip3 install openpyxl')
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from physics_fields import SUBJECT_KEY  # noqa: E402  科目の一覧は physics_fields.py（ぶつりば）
+from physics_fields import SUBJECT_KEY  # noqa: E402  科目の一覧は physics_fields.py（SPINOZA）
 # 見出しの名前 → 内部の名前（列の順番が変わっても読めるように、見出しで探す）
 HEADERS = {'ID': 'id', '作成日': 'date', '科目': 'subject', '分野': 'field', '単元・テーマ': 'theme', '難易度': 'level',
            '想定時間(分)': 'minutes', '問題文（LaTeX）': 'q', '答え': 'answer', '解答・解説': 'solution',
@@ -170,7 +170,7 @@ def run(src, content, data, new_fields=False):
         notes.append('node が無いので内蔵問題（builtin.json）は更新していません')
     if node:
         subprocess.run([node, str(TOOLS / 'make_choices.mjs'), str(content)], check=True, capture_output=True)
-        # ぶつりば：問題文から自動で図を選ぶ機能（make_figures.mjs）は、物理の問題文では的外れな図が出やすいので使わない。
+        # SPINOZA：問題文から自動で図を選ぶ機能（make_figures.mjs）は、物理の問題文では的外れな図が出やすいので使わない。
         # 図が要る問題は管理表の「図の式」列に書く（build_app_data.py がそちらを使う）
     else:
         notes.append('node が無いので選択式の選択肢（choices.json）と問題の図（figures.json）は更新していません')

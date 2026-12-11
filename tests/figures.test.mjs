@@ -24,10 +24,10 @@ for (const [id, f] of Object.entries(figs)) {
   res.forEach((e, i) => { if (e) bad.push(`${id} ${f.exprs[i]}：${e}`); });
 }
 ok(bad.length === 0, `自動の図の式はすべて読める ${bad.slice(0, 5).join(' / ')}`);
-// ぶつりば：問題文から自動で図を選ぶ機能は使わない（tools/import_xlsx.py）。図は管理表の「図の式」列だけ
+// SPINOZA：問題文から自動で図を選ぶ機能は使わない（tools/import_xlsx.py）。図は管理表の「図の式」列だけ
 ok(Object.keys(figs).length === 0, `自動の図は作らない（content/figures.json は空） ${Object.keys(figs).length}問`);
 
-// 2. 代表的な問題（受験数学版の問題での確認。ぶつりばには該当する問題がないので省く）
+// 2. 代表的な問題（受験数学版の問題での確認。SPINOZAには該当する問題がないので省く）
 ok(Object.values(figs).every(f => f.exprs.every(s => !/\b[fgh]\s*\(/.test(s))), '関数記号 f(x) が残った式はない');
 
 // 3. 取り出し方（figure_candidates.py）

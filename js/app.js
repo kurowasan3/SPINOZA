@@ -27,7 +27,7 @@ import {
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 
 const VERSION = '0.34.0';
-const KEY = 'lemma-physics.v1';   // ぶつりばの記録（受験数学版 Lemma の lemma.v2 とは別の名前。同じサイトでも混ざらない）
+const KEY = 'lemma-physics.v1';   // SPINOZAの記録（受験数学版 Lemma の lemma.v2 とは別の名前。同じサイトでも混ざらない）
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
@@ -59,7 +59,7 @@ const SAVE_MSG = {
   invalid: '記録の形が正しくないため、保存を止めました（前に保存した記録は残っています）。設定から書き出しておいてください。',
   broken: '読めなかった記録を退避できなかったため、この端末への保存を止めています。設定から書き出しておいてください。',
   migrate: '記録を新しい形に移せなかったため、元の記録を守るよう保存を止めています。アプリを更新してから再読み込みしてください。',
-  newer: '新しい版のぶつりばで保存された記録なので、この版では保存しません（元の記録はそのまま）。ページを再読み込みしてアプリを更新してください。',
+  newer: '新しい版のSPINOZAで保存された記録なので、この版では保存しません（元の記録はそのまま）。ページを再読み込みしてアプリを更新してください。',
   serialize: '記録を保存できませんでした。設定から書き出しておいてください。',
 };
 const BIG = 3e6;   // 保存している記録がこの文字数を超えたら1回知らせる（localStorage は多くのブラウザで約500万文字）
@@ -123,7 +123,7 @@ async function firstSyncAfterLogin() {
       options: [{ key: 'merge', label: '合わせる（両方の記録を残す）', cls: 'primary' },
         { key: 'remote', label: 'アカウントの記録だけを使う（この端末の分は書き出してから消す）' }] });
     if (k === 'remote') {
-      download(`ぶつりば-この端末の記録-${dayKey()}.json`, JSON.stringify(makeBackup(state, VERSION), null, 1), 'application/json');
+      download(`SPINOZA-この端末の記録-${dayKey()}.json`, JSON.stringify(makeBackup(state, VERSION), null, 1), 'application/json');
       // 端末の記録を空にしてから同期すると、アカウントの記録だけになる（設定は端末のまま）
       //   fence：ほかのタブに残っている古い記録が、あとで持ち込まれないようにする
       const next = { ...freshState(), settings: state.settings, practice: state.practice, settingsAt: state.settingsAt, graphExprs: state.graphExprs, graph3Exprs: state.graph3Exprs, graphCExprs: state.graphCExprs, graphVExprs: state.graphVExprs };
@@ -456,7 +456,7 @@ function renderTechs(q = '') {
   const k = q.trim();
   const match = (t) => !k || (t.name + t.summary).includes(k);
   const kindName = Object.fromEntries(TECH.kinds.map(x => [x.id, x.name]));
-  // ぶつりば：物理の解法カードはまだ作っていない（仕組みだけ）
+  // SPINOZA：物理の解法カードはまだ作っていない（仕組みだけ）
   if (!TECH.list.length) {
     view.innerHTML = `<div class="fade-in"><a class="back" href="#today">‹ 今日</a><h1>解法から選ぶ</h1>
       <div class="panel"><p style="margin:0;line-height:1.8">物理の解法カード（エネルギー保存・次元解析・摂動論など、考え方の型ごとのカード）は準備中です。</p>
@@ -784,7 +784,7 @@ function renderToday() {
         <span class="bar"><div style="width:${Math.min(100, Math.round(doneN / Math.max(1, goal) * 100))}%"></div></span>
       </div>`}
       ${firstRun ? `<div class="panel first-run">
-        <p style="margin:0;line-height:1.8"><b>ぶつりばは、大学物理の問題を自力で立式して解きながら、考え方の型を身につけるアプリです。</b>解いた結果から、問題ごとに解き直す時期を記録し、次に解く問題を選びます。</p>
+        <p style="margin:0;line-height:1.8"><b>SPINOZAは、大学物理の問題を自力で立式して解きながら、考え方の型を身につけるアプリです。</b>解いた結果から、問題ごとに解き直す時期を記録し、次に解く問題を選びます。</p>
         <button class="hero" id="firstgo" style="margin-top:12px"><b>まず8問解いてみる</b><span>基礎〜演習の問題を、分野を混ぜて出します。紙と鉛筆を用意してください。</span></button>
         <p class="muted small" style="margin:8px 0 0">慣れてきたら、「出題の設定」で難易度と問題数を変えられます。問題セット（「基礎ひとまわり」など）や検索からも選べます。</p>
       </div>` : ''}
@@ -2727,7 +2727,7 @@ function idContext() {
   return { problemIds: new Set(ENTRIES.map(e => e.id)), cardIds: new Set(CARDS.map(c => c.id)) };
 }
 function backupFile() {
-  download(`ぶつりば-${dayKey()}.json`, JSON.stringify(makeBackup(state, VERSION), null, 1), 'application/json');
+  download(`SPINOZA-${dayKey()}.json`, JSON.stringify(makeBackup(state, VERSION), null, 1), 'application/json');
 }
 const REASON_LABEL = (r) => esc(r || '');
 // 読み込み・控えへの復帰の共通部分：今の記録の控えを残す → 新しい記録を保存 → 点検。失敗したら元のまま
@@ -2773,7 +2773,7 @@ function renderSettings() {
   const newCount = state.log.filter(l => l.t > since).length;
   view.innerHTML = `
     <div class="fade-in">
-      <div class="kicker">ぶつりば v0.8（エンジン v${VERSION}）</div>
+      <div class="kicker">SPINOZA v0.9（エンジン v${VERSION}）</div>
       <h1>設定</h1>
       ${sync ? '<h2>アカウントと同期</h2><div class="panel" id="acct"></div>' : ''}
       <h2>解答の形式</h2>
@@ -2838,7 +2838,7 @@ function renderSettings() {
     renderSettings();
   });
   const csv = (from) => {
-    download(`ぶつりば-テスト記録-${dayKey()}.csv`, testLogCSV(from), 'text/csv');
+    download(`SPINOZA-テスト記録-${dayKey()}.csv`, testLogCSV(from), 'text/csv');
     state.csvExportedAt = Date.now(); save(); renderSettings();
   };
   $('#csvnew').addEventListener('click', () => csv(since));
@@ -2879,7 +2879,7 @@ function renderSettings() {
   });
   $$('.broken-dl').forEach(b => b.addEventListener('click', () => {
     const v = store.get(b.dataset.k);
-    if (v) download(`ぶつりば-読めなかった記録-${b.dataset.k.slice(BROKEN_PREFIX.length)}.json`, v, 'application/json');
+    if (v) download(`SPINOZA-読めなかった記録-${b.dataset.k.slice(BROKEN_PREFIX.length)}.json`, v, 'application/json');
   }));
   $('#reset').addEventListener('click', async () => {
     const logged = sync && sync.loggedIn();
@@ -2941,7 +2941,7 @@ function bootWarn() {
   const msg = {
     broken: boot.quarantined ? `<b>保存されていた記録を読めませんでした</b>元の記録は消さずに退避してあります（${where}）。` : '<b>保存されていた記録を読めませんでした</b>元の記録を退避できなかったため、この端末への保存を止めています。新しく解いた記録は、この画面を閉じると残りません。',
     salvaged: `<b>記録の一部が壊れていました</b>壊れていた部分（${esc(boot.issues.map(i => i.key || i.code).join('・'))}）だけを初期値に戻し、ほかの記録はそのまま使います。元の記録は退避してあります（${where}）。`,
-    newer: '<b>新しい版のぶつりばで保存された記録です</b>この版のアプリは古いため、記録を守るよう<b>保存も同期もしません</b>（解いた結果は残りません）。ページを再読み込みしてアプリを更新してください。',
+    newer: '<b>新しい版のSPINOZAで保存された記録です</b>この版のアプリは古いため、記録を守るよう<b>保存も同期もしません</b>（解いた結果は残りません）。ページを再読み込みしてアプリを更新してください。',
     migrate_failed: `<b>記録を新しい形に移せませんでした</b>元の記録を守るため、この端末への保存を止めています（解いた結果は残りません）。アプリを更新してから再読み込みすると、もう一度移します。元の記録は退避もしてあります（${where}）。`,
     unavailable: '<b>この端末に保存した記録を読めませんでした</b>記録を上書きしないよう、保存を止めています。しばらくしてから再読み込みしてください（保存できるようになれば、保存されている記録と合わせてから保存します）。',
   }[boot.status] || (noStorage ? '<b>この環境では記録を保存できません</b>プライベートモードなどで、ブラウザの保存領域が使えません。解いた結果は画面を閉じると残りません。' : '');

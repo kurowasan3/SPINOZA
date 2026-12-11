@@ -66,7 +66,7 @@ def headers_text():
 """
 
 
-ROBOTS = """# ぶつりばのアプリ本体は検索・収集の対象にしない（利用規約 3. 禁止事項）
+ROBOTS = """# SPINOZAのアプリ本体は検索・収集の対象にしない（利用規約 3. 禁止事項）
 User-agent: *
 Disallow: /
 """

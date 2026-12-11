@@ -59,7 +59,7 @@ expect(spec_errors({'techniques': ['X']}, tn), '旧形式の techniques が誤�
 # 予約語をカードの名前に使ったら検査で誤り（一時フォルダでカードの名前を変えて確かめる）
 import audit_techniques as AT  # noqa: E402
 HAS_CARDS = bool(json.loads((ROOT / 'content/techniques.json').read_text()).get('techniques'))
-for word in ((NO_MAIN, NO_SUPPORT) if HAS_CARDS else ()):   # ぶつりば：解法カードがまだ無いときは省く
+for word in ((NO_MAIN, NO_SUPPORT) if HAS_CARDS else ()):   # SPINOZA：解法カードがまだ無いときは省く
     with tempfile.TemporaryDirectory() as d:
         d = Path(d)
         (d / 'content').mkdir(); (d / 'data').mkdir()
@@ -140,7 +140,7 @@ if openpyxl:
     got, err = import_rows([], [('T-1',)], existing=[{'id': 'T-9'}])
     expect(err is None and got == {'T-1': {}}, f'解法の列が無く明示の指定も無いときの取り込みが止まった：{err}')
 
-# ぶつりば：解法カードがまだ0枚のあいだは、受験数学版の記録（docs/audit の判定・照合）に依る 3〜6 を省く
+# SPINOZA：解法カードがまだ0枚のあいだは、受験数学版の記録（docs/audit の判定・照合）に依る 3〜6 を省く
 if not HAS_CARDS:
     for b in bad:
         print('✗', b)

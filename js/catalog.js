@@ -59,7 +59,7 @@ export async function loadCatalog() {
   ENTRIES = meta ? meta.problems.map(e => ({ ...e, kind: 'bank' })) : [];
   // 内蔵問題の単元 → 分野ID：データ側（taxonomy.json 由来の builtinUnits）を優先し、無ければ従来の対応表
   const units = (meta && meta.builtinUnits) || {};
-  // 受験数学版の内蔵問題（content.js）はぶつりばでは出さない
+  // 受験数学版の内蔵問題（content.js）はSPINOZAでは出さない
   for (const p of []) {
     const u = builtinUnit(p);
     const k = units[u] && FIELDS.some(f => f.key === units[u]) ? units[u] : keyOf(...BUILTIN_FIELD[u]);
@@ -99,7 +99,7 @@ export async function ensureBodies(ids) {
     return loaded.get(f.path);
   }));
 }
-// 1つの本文ファイルを読む。塊の中身のハッシュが一覧と違うとき：キャッシュ（Service Worker の butsuriba-chunks）が壊れているかもしれないので，
+// 1つの本文ファイルを読む。塊の中身のハッシュが一覧と違うとき：キャッシュ（Service Worker の spinoza-chunks）が壊れているかもしれないので，
 // その項目を消して一度だけ読み直す。それでも違えば「一部だけ古い」として警告に出す（本文は使う）
 async function loadBodyFile(f, retried = false) {
   let r;
@@ -110,7 +110,7 @@ async function loadBodyFile(f, retried = false) {
   const m = d._meta || {};
   const stale = f.h ? m.h !== f.h : (META.dataVersion && m.dataVersion !== META.dataVersion);
   if (stale && f.h && !retried && typeof caches !== 'undefined') {
-    try { if (await (await caches.open('butsuriba-chunks')).delete(f.url)) return loadBodyFile(f, true); } catch { /* キャッシュを使えない環境 */ }
+    try { if (await (await caches.open('spinoza-chunks')).delete(f.url)) return loadBodyFile(f, true); } catch { /* キャッシュを使えない環境 */ }
   }
   if (stale) staleData.add(f.path);
   for (const [id, b] of Object.entries(d)) if (id !== '_meta') bodies.set(id, b);

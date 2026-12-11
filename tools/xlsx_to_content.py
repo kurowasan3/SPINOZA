@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """問題管理表（.xlsx）→ 正規データ（content/problems/<分野ID>.json）
 
-    python3 tools/xlsx_to_content.py ぶつりば問題管理表.xlsx [content フォルダ] [--new-fields]
+    python3 tools/xlsx_to_content.py SPINOZA問題管理表.xlsx [content フォルダ] [--new-fields]
 
 - LaTeX は変換せずそのまま入れる（アプリ用 HTML は build_app_data.py が作る）。
 - 分野ID は content/taxonomy.json で決める。表に無い分野があると止まる。
@@ -23,7 +23,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from physics_fields import SUBJECT_KEY  # noqa: E402  科目の一覧は physics_fields.py（ぶつりば）
+from physics_fields import SUBJECT_KEY  # noqa: E402  科目の一覧は physics_fields.py（SPINOZA）
 # 見出しの名前 → 内部の名前（列の順番が変わっても読めるように、見出しで探す）
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_app_data import NO_MAIN, NO_SUPPORT  # noqa: E402

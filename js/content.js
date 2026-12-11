@@ -40,7 +40,7 @@ export const UNITS = [
 
 export const LEVELS = { 2: '標準', 3: '入試標準', 4: '数学探究' };
 
-// ぶつりばでは、受験数学版の内蔵問題（自動判定つきの61問）と、その解法カードは使わない。
+// SPINOZAでは、受験数学版の内蔵問題（自動判定つきの61問）と、その解法カードは使わない。
 // 問題はすべて問題管理表から（data/）。物理の解法カードは content/techniques.json に作る予定。
 export const CARDS = [];
 export const PROBLEMS = [];

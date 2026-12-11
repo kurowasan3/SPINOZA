@@ -1,4 +1,4 @@
-// ぶつりば：全問題の「問題 → 解答」PDF（科目ごと、1ページに1問）
+// SPINOZA：全問題の「問題 → 解答」PDF（科目ごと、1ページに1問）
 //   node tools/make_pdf.cjs data pdf [科目名…] のあと python3 tools/merge_pdf.py pdf
 const fs = require('fs');
 const path = require('path');
@@ -104,7 +104,7 @@ function build(subject) {
   if (!probs.length) return null;
   probs.sort((a, b) => forder(a.f) - forder(b.f) || a.lv - b.lv || a.id.localeCompare(b.id));
   const counts = fields.map((f) => [f.name, probs.filter((p) => p.f === f.key).length]).filter((x) => x[1]);
-  const cover = `<section class="cover"><div class="app">ぶつりば · 大学物理</div><h1>${esc(subject)}</h1>
+  const cover = `<section class="cover"><div class="app">SPINOZA · 大学物理</div><h1>${esc(subject)}</h1>
     <div class="sub">問題と解答（全 ${probs.length.toLocaleString()} 問）</div>
     <table>${counts.map(([n, c]) => `<tr><td>${esc(n)}</td><td class="n">${c}問</td></tr>`).join('')}</table>
     <div class="note">各ページに1問ずつ、問題・答え・解説の順に載せています（長い解説は次のページに続きます）。難易度は 基礎・標準・演習・院試・院試難関 の5段階。PDF のしおりから分野・問題に移動できます。</div></section>`;
@@ -133,7 +133,7 @@ function build(subject) {
     manifest.push({ id: p.id, field: f.name, theme: p.th || '', lv: LEVELS[p.lv], chunk: chunks.length - 1 });
     n++;
   }
-  const wrap = (body) => `<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>ぶつりば ${esc(subject)} 問題と解答</title>
+  const wrap = (body) => `<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>SPINOZA ${esc(subject)} 問題と解答</title>
     <link rel="stylesheet" href="file://${VENDOR}/katex.min.css"><style>${CSS}</style></head><body>${body}</body></html>`;
   return { chunks: chunks.map((c) => wrap(c.join('\n'))), manifest, n: probs.length };
 }
@@ -166,7 +166,7 @@ const CHUNK = 120;
       await page.pdf({
         path: pdf, format: 'A4', printBackground: true,
         displayHeaderFooter: true, headerTemplate: '<div></div>',
-        footerTemplate: `<div style="width:100%;font-size:8px;color:#888;text-align:center;font-family:'Noto Sans CJK JP'">ぶつりば　${s}</div>`,
+        footerTemplate: `<div style="width:100%;font-size:8px;color:#888;text-align:center;font-family:'Noto Sans CJK JP'">SPINOZA　${s}</div>`,
         margin: { top: '16mm', bottom: '18mm', left: '15mm', right: '15mm' }, timeout: 0,
       });
       await page.close();

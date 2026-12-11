@@ -1,7 +1,7 @@
-# ぶつりば（大学物理）
+# SPINOZA（大学物理）
 
-ぶつりばは、答えを見せるのではなく、自力で立式して解ける頭をつくる大学物理の演習アプリです（v0.8）。
-受験数学アプリ [Lemma](https://github.com/kurowasan3/lemma)（v0.34）と同じエンジン・同じ仕組み・同じデザインで動き、問題と画面の一部だけが物理用です。
+SPINOZA は、答えを見せるのではなく、自力で立式して解ける頭をつくる大学物理の演習アプリです（v0.9。v0.8 までの名前は「ぶつりば」）。
+受験数学アプリ [Lemma](https://github.com/kurowasan3/lemma)（v0.34）と同じエンジン・同じ仕組み・同じ画面の作りで動き、問題と画面の一部だけが物理用です。色は Lemma の紺と青に対して、深い青緑（主色 `#0b7565`、上部のバー `#163f39`）。
 iPhone・iPad のブラウザで動き、ホーム画面に追加するとアプリとして使えます（PWA）。
 
 **収録**：19科目＋融合・121分野・9,423問。v0.6 までの118分野は、基礎・標準・演習・院試・院試難関 がそれぞれ3問以上。
@@ -25,7 +25,7 @@ v0.7 で外部の問題管理表から 7,650問（演習書の類題）を取り
 - **定着度**（科目のレーダー図・分野の色分け）、**検索**（タグの別名もまとめて）、**問題セット**、**ブックマーク**
 - **アカウントと同期**（メールのコード。Lemma と共通のアカウント）、**記録の書き出し・読み込み・消去**、オフライン動作、ライト／ダーク
 
-### ぶつりばだけのもの
+### SPINOZA だけのもの
 
 - **物理の記号で答えを入力**：添字（`m_1`・`m1`・`ω_0`・`k_B`・`r_+`・`v_⊥`）、ダッシュ（`x'`）、ギリシャ文字（`omega` でも `ω` でも）、`hbar`／`ħ`、指数表記（`6.6e-34`）、`cot`・`sec`・`coth`・`sech`・`arsinh` など
 - **近似値の採点**：入力用の答えに `≈` を付けた数値は相対誤差 2% まで正解（`≈1.2e5 (5%)` で幅を指定）。選択式では誤答にも ≈ が付く
@@ -43,15 +43,15 @@ v0.7 で外部の問題管理表から 7,650問（演習書の類題）を取り
 
 ## 問題管理表から問題を取り込む
 
-問題は `ぶつりば問題管理表.xlsx`（問題一覧シート）で管理し、「正規データ `content/`」と「アプリ用データ `data/`」に変換します（形式は [docs/data-spec.md](docs/data-spec.md)）。
+問題は `SPINOZA問題管理表.xlsx`（問題一覧シート）で管理し、「正規データ `content/`」と「アプリ用データ `data/`」に変換します（形式は [docs/data-spec.md](docs/data-spec.md)）。
 
 ```sh
 pip3 install openpyxl jsonschema sympy antlr4-python3-runtime==4.11
-python3 tools/import_xlsx.py ぶつりば問題管理表.xlsx   # content/ と data/ を作り直す（選択式の選択肢も）
+python3 tools/import_xlsx.py SPINOZA問題管理表.xlsx   # content/ と data/ を作り直す（選択式の選択肢も）
 node tests/run.mjs                                   # 検査（全部 ✓ になればOK）
 ```
 
-- 分野ID（`ME-07` など）は `content/taxonomy.json` で固定。ぶつりば v0.4 までと同じ ID なので、前の学習記録がそのまま使える
+- 分野ID（`ME-07` など）は `content/taxonomy.json` で固定。SPINOZA v0.4 までと同じ ID なので、前の学習記録がそのまま使える
 - 問題ID（`ME-01-001` など）は変えない・消さない（`tests/golden/ids.txt` と照合）。出さない問題はタグに `非表示`
 - 新しい分野を足すときは `tools/physics_fields.py` の `EXTRA_FIELDS` に足し、`--new-fields` を付けて取り込む
 - 「頻出度」列（1〜3 または 低・中・高）は空欄なら `content/values.json` の判定を使う。「解法」列は解法カードを作ってから
@@ -76,7 +76,7 @@ node tests/run.mjs                                   # 検査（全部 ✓ に�
 
 ## アカウントと同期（Supabase）
 
-アカウントは Lemma と共通の Supabase プロジェクト「lemma」を使い、学習記録はアプリごとに別の表に保存します（Lemma は `lemma_state`、ぶつりばは `butsuriba_state`）。
+アカウントは Lemma と共通の Supabase プロジェクト「lemma」を使い、学習記録はアプリごとに別の表に保存します（Lemma は `lemma_state`、SPINOZAは `butsuriba_state`）。
 
 1. Supabase の SQL Editor で `supabase/schema.sql` を1回実行（表 `butsuriba_state` と RLS）
 2. 続けて `supabase/guard.sql` を実行（サーバー側の検査。Lemma と同じ関数をこの表にもつなぐ）。
@@ -85,13 +85,13 @@ node tests/run.mjs                                   # 検査（全部 ✓ に�
 
 - 同じメールアドレスなら Lemma と同じアカウントになる。退会するとアカウントごと消えるので、Lemma の記録も消える（画面とプライバシーポリシーに明記）
 - 認証メールの文面はプロジェクトで1つ。アプリ名を出さない共通の文面にしておく（`docs/architecture/mathel-integration.md` §2）
-- 端末の記録は `lemma-physics.v1` に保存（ぶつりば v0.4 までと同じ名前。同じ URL なら前の記録がそのまま使える）
+- 端末の記録は `lemma-physics.v1` に保存（SPINOZA v0.4 までと同じ名前。同じ URL なら前の記録がそのまま使える）
 
 ## 公開する
 
 `main` に push すると GitHub Actions が検査（`node tests/run.mjs --e2e`）を行い、通ったら配信用の `dist/`（アプリ本体と `data/` だけ）を配置します（`.github/workflows/ci.yml`）。
 
-- **GitHub Pages**（既定）：リポジトリの Settings → Pages → Source を「**GitHub Actions**」にする。`https://kurowasan3.github.io/butsuriba/` で開ける。
+- **GitHub Pages**（既定）：リポジトリの Settings → Pages → Source を「**GitHub Actions**」にする。`https://kurowasan3.github.io/SPINOZA/` で開ける。
   `content/`・`tools/`・`tests/` は配信されない
 - **Cloudflare Pages**（Lemma と同じ）：Variables `CF_PAGES_PROJECT`、Secrets `CLOUDFLARE_API_TOKEN`・`CLOUDFLARE_ACCOUNT_ID` を登録すると、GitHub Pages の代わりにこちらに配置する。
   `dist/_headers` の CSP などのセキュリティヘッダーは Cloudflare Pages でだけ効く
@@ -103,7 +103,7 @@ node tests/run.mjs                                   # 検査（全部 ✓ に�
 
 ## 構成
 
-Lemma と同じ（`js/`・`content/`・`data/`・`tools/`・`tests/`・`supabase/`・`docs/`）。ぶつりばで足した・変えたもの：
+Lemma と同じ（`js/`・`content/`・`data/`・`tools/`・`tests/`・`supabase/`・`docs/`）。SPINOZAで足した・変えたもの：
 
 ```
 tools/physics_fields.py   科目・分野・難易度の一覧（取り込みの入口）
@@ -116,7 +116,7 @@ js/parser.js・answer.js   物理の記号・近似値・単位
 js/drill.js・ui.js        計算トレーニング・猫のシュレ
 ```
 
-`docs/` は Lemma の設計書で、ぶつりばのエンジンと共通です（例は受験数学のもの）。
+`docs/` は Lemma の設計書で、SPINOZAのエンジンと共通です（例は受験数学のもの）。
 
 ## 設計の根拠
 

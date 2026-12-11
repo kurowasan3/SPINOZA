@@ -8,7 +8,7 @@
 import { review } from './scheduler.js';
 
 export const FILE_VERSION = '0.34.0';
-export const KEY = 'lemma-physics.v1';           // 学習記録の本体（ぶつりば。受験数学版 Lemma の lemma.v2 とは別）
+export const KEY = 'lemma-physics.v1';           // 学習記録の本体（SPINOZA。受験数学版 Lemma の lemma.v2 とは別）
 export const SNAP_KEY = 'lemma-physics.snap.v1';        // 自動で残す控え（最大 SNAP_MAX 件。同期しない）
 export const BROKEN_PREFIX = 'lemma-physics.v1.broken.'; // 読めなかった記録の退避先（キー名に時刻）
 export const SCHEMA = 4;                        // 記録の形の版（変えるときは MIGRATIONS に足す）
@@ -271,10 +271,10 @@ function checkSize(st) {
 //   旧形式（v0.22 までの書き出し＝記録そのもの）も読める（付帯情報が無いので、確認用の値による確認はできない）。
 export function readBackup(d, ctx = {}) {
   const now = ctx.now || Date.now();
-  if (!isObj(d)) throw new BackupError('ぶつりばの学習記録のファイルではありません', 'not_lemma');
+  if (!isObj(d)) throw new BackupError('SPINOZAの学習記録のファイルではありません', 'not_lemma');
   let st, meta, extra = [];
   if ('format' in d) {
-    if (d.format !== BACKUP_FORMAT) throw new BackupError('ぶつりばの学習記録のファイルではありません', 'not_lemma');
+    if (d.format !== BACKUP_FORMAT) throw new BackupError('SPINOZAの学習記録のファイルではありません', 'not_lemma');
     if (!Number.isInteger(d.version) || d.version < 1) throw new BackupError(`バックアップの形式の版 (version) が正しくありません：${JSON.stringify(d.version)}`, 'bad_version');
     if (d.version > BACKUP_VERSION) throw new BackupError(`新しい版のアプリで作ったバックアップです（形式 ${d.version}）。アプリを更新してから読み込んでください`, 'newer_version');
     if (!isObj(d.state)) throw new BackupError('バックアップに記録 (state) が入っていないか、形が正しくありません', 'bad_state');
@@ -285,7 +285,7 @@ export function readBackup(d, ctx = {}) {
     meta = { format: d.version, app: d.app, createdAt: d.createdAt, schema: d.schema };
   } else {
     st = d;
-    if (!Array.isArray(st.log) || !isObj(st.problems)) throw new BackupError('ぶつりばの学習記録のファイルではありません', 'not_lemma');
+    if (!Array.isArray(st.log) || !isObj(st.problems)) throw new BackupError('SPINOZAの学習記録のファイルではありません', 'not_lemma');
     checkSize(st);
     meta = { format: 0, app: '', createdAt: '', schema: st.schema };
   }
@@ -508,7 +508,7 @@ export function createStore(storage, { now = () => Date.now(), app = '' } = {}) 
     try { for (let i = 0; i < storage.length; i++) { const k = storage.key(i); if (k && k.startsWith(BROKEN_PREFIX)) out.push(k); } } catch { /* なし */ }
     return out.sort();
   }
-  // この端末でぶつりばが使っている保存領域（文字数）
+  // この端末でSPINOZAが使っている保存領域（文字数）
   function usage() {
     const size = (k) => { const v = get(k); return v ? v.length + k.length : 0; };
     const main = size(KEY), snaps = size(SNAP_KEY), broken = brokenKeys().reduce((a, k) => a + size(k), 0);
