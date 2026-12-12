@@ -4,6 +4,8 @@ r"""PHASE 1-2：物理の解法カードの残り 24 枚（A 法則・原理 4�
 最初の 12 枚（first12.py）の形と粒度を人が確認したあと（2026-12-12）、同じ形で書いた原稿。
 `python3 tools/cards/rest24.py` で content/techniques.json の同じ ID のカードを置き換える（人の確認 reviewed は上書きしない）。
 """
+# 注意：カードができたあとの正本は content/techniques.json。このスクリプトは最初の原稿で、再実行しても
+# 状態（status・review）・使い分け（compare）・結びつけ（tags・weak・autoLink）は content の値を残す。
 import json
 import sys
 from pathlib import Path
@@ -649,7 +651,7 @@ def main():
     for c in CARDS:
         o = old.get(c['id'], {})
         # 人の確認（reviewed・status・review）と、後から足した項目（compare・autoLink）は上書きしない
-        c = {**c, 'reviewed': bool(o.get('reviewed')), **{k: o[k] for k in ('status', 'review', 'compare', 'autoLink') if k in o}}
+        c = {**c, 'reviewed': bool(o.get('reviewed')), **{k: o[k] for k in ('status', 'review', 'compare', 'autoLink', 'tags', 'weak') if k in o}}
         if not c.get('notFor'):
             c.pop('notFor', None)
         new.append(c)

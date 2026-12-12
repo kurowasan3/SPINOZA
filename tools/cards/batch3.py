@@ -4,6 +4,8 @@ r"""解法カードの第 3 弾（2026-12-12）：不足の調査（docs/SPINOZA
 `python3 tools/cards/batch3.py` で content/techniques.json の同じ ID のカードを置き換える（status・review・compare・autoLink は残す）。
 新しいカードは status: draft。自動の検査が通ったら auto-checked にする（人の確認ではない）。
 """
+# 注意：カードができたあとの正本は content/techniques.json。このスクリプトは最初の原稿で、再実行しても
+# 状態（status・review）・使い分け（compare）・結びつけ（tags・weak・autoLink）は content の値を残す。
 import json
 import sys
 from pathlib import Path
@@ -148,7 +150,7 @@ def main():
     for c in CARDS:
         o = old.get(c['id'], {})
         c = {**c, 'compare': COMPARE.get(c['id'], []), 'status': o.get('status', 'draft'), 'reviewed': bool(o.get('reviewed')),
-             **{k: o[k] for k in ('review', 'autoLink') if k in o}}
+             **{k: o[k] for k in ('review', 'autoLink', 'tags', 'weak') if k in o}}
         if o.get('compare'):
             c['compare'] = o['compare']
         new.append(c)

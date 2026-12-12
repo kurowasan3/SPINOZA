@@ -5,6 +5,8 @@ content/techniques.json の正本はこのファイルではなく content/techn
 このファイルは最初の 12 枚を書き下ろしたときの原稿で、`python3 tools/cards/first12.py` を実行すると
 content/techniques.json のカード・groups・kinds を（同じ ID のものだけ）置き換える。人の確認（reviewed）は上書きしない。
 """
+# 注意：カードができたあとの正本は content/techniques.json。このスクリプトは最初の原稿で、再実行しても
+# 状態（status・review）・使い分け（compare）・結びつけ（tags・weak・autoLink）は content の値を残す。
 import json
 from pathlib import Path
 
@@ -343,7 +345,7 @@ def main():
     for c in CARDS:
         o = old.get(c['id'], {})
         # 人の確認（reviewed・status・review）と、後から足した項目（compare・autoLink）は上書きしない
-        c = {**c, 'reviewed': bool(o.get('reviewed')), **{k: o[k] for k in ('status', 'review', 'compare', 'autoLink') if k in o}}
+        c = {**c, 'reviewed': bool(o.get('reviewed')), **{k: o[k] for k in ('status', 'review', 'compare', 'autoLink', 'tags', 'weak') if k in o}}
         if not c.get('notFor'):
             c.pop('notFor', None)
         new.append(c)

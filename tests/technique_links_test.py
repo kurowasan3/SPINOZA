@@ -42,6 +42,11 @@ tn = {'X': 'X', 'Xの名前': 'X', 'Y': 'Y', 'Z': 'Z', 'W': 'W'}
 S = select_techniques
 expect(S(MISSING, MISSING, ['b', 'a'], t2t, tn) == ('auto', ['Y', 'X'], ['X'], []), '自動：weak 以外の最初が主、当たった解法すべてが結びつく')
 expect(S(MISSING, MISSING, ['b'], t2t, tn) == ('auto', ['Y'], [], []), '自動：weak だけなら主なし・補助あり（自動の主なし）')
+_sc = {'X': ({'ME'}, set()), 'Y': (set(), set())}
+expect(S(MISSING, MISSING, ['a', 'b'], t2t, tn, {'ME-01', 'ME'}, _sc) == ('auto', ['Y'], [], []), 'autoLink.exclude：その科目では結びつけない')
+_sc = {'X': (set(), {'ME-01'}), 'Y': (set(), set())}
+expect(S(MISSING, MISSING, ['a', 'b'], t2t, tn, {'ME-01', 'ME'}, _sc) == ('auto', ['X', 'Y'], [], []), 'autoLink.secondary：その分野では補助だけ')
+expect(S(MISSING, MISSING, ['a', 'b'], t2t, tn, {'EM-01', 'EM'}, _sc) == ('auto', ['X', 'Y'], ['X'], []), 'autoLink：ほかの分野では今まで通り')
 expect(S('Z', ['Xの名前', 'W'], ['b'], t2t, tn) == ('manual', ['Z', 'X', 'W'], ['Z'], []), '主あり・補助あり：書いた順、タグは使わない')
 expect(S('Z', [], ['a'], t2t, tn) == ('manual', ['Z'], ['Z'], []), '主あり・補助なし（明示）')
 expect(S(None, ['W', 'Y'], ['a'], t2t, tn) == ('none', ['W', 'Y'], [], []), '主なし・補助あり（明示）：タグの X を主にしない')
@@ -199,11 +204,14 @@ for t in cards:
     for tg in t['tags']:
         c = TG.to_canonical(tg, cmap)
         t2t.setdefault(c, []).append((t['id'], c in weak))
+# カードの autoLink（科目・分野で除く・補助だけにする）も規則に含める
+from build_app_data import auto_scope, places_of  # noqa: E402
+scope = {t['id']: auto_scope(t) for t in cards}
 n_auto = 0
 for i, p in probs.items():
     errs = spec_errors(p, tn)
     expect(not errs, f'{i}: 解法の指定の誤り {errs}')
-    how, ms, m, _ = select_techniques(*technique_spec(p), index[i].get('tg', []), t2t, tn)
+    how, ms, m, _ = select_techniques(*technique_spec(p), index[i].get('tg', []), t2t, tn, places_of(p['field']), scope)
     expect(main.get(i, []) == m, f'{i}: 主な解法が {main.get(i, [])}（規則では {m}・{how}）')
     expect(sorted(linked.get(i, [])) == sorted(ms), f'{i}: 結びつく解法が規則と違う')
     n_auto += how == 'auto'

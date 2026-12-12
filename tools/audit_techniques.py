@@ -191,7 +191,16 @@ def check(root=ROOT):
            'unlinked': unlinked, 'suspect': suspect, 'many': many, 'nomain': nomain,
            'per_problem': collections.Counter(len(v) for v in by_problem.values())}
     if suspect:
-        W['分野が外れている自動の結びつき（要確認）'] = len(suspect)
+        al = {t['id']: (t.get('autoLink') or {}) for t in ts}
+        okd = [(p, t) for p, t in suspect if pidx[p]['f'] in al.get(t, {}).get('aiOk', [])]
+        sec = [(p, t) for p, t in suspect if pidx[p]['f'] in al.get(t, {}).get('secondary', [])]
+        if len(suspect) - len(okd) - len(sec):
+            W['分野が外れている自動の結びつき（未判定）'] = len(suspect) - len(okd) - len(sec)
+        if okd:
+            W['分野が外れているが AI が妥当と判定した結びつき（人の確認待ち）'] = len(okd)
+        if sec:
+            W['分野が外れていて補助に下げた結びつき（人の確認待ち）'] = len(sec)
+        rep['suspect_ok'], rep['suspect_secondary'] = okd, sec
     if many:
         W['解法が5つ以上結びつく問題'] = len(many)
     return E, W, rep

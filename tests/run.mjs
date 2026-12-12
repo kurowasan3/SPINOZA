@@ -16,6 +16,7 @@ const steps = [
   ['データの監査（ID の重複・消えた ID・一覧と本文の一致）', py, ['tools/audit_data.py']],
   ['正規データの Schema', py, ['tools/check_schema.py']],
   ['出典・権利の監査（origin・rights の欠け・自作でないのに own）', py, ['tools/audit_rights.py']],
+  ['関連付けの監査の判定が反映済み（autoLink・外したタグ）', py, ['tools/linkage_verdicts.py', '--check']],
   ['content/ から data/ を作り直すと同じになる', py, ['-c', `
 import json, sys, subprocess
 sys.path.insert(0, 'tools')
