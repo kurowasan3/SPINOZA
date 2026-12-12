@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from latex_html import WARN, render  # noqa: E402
 import tags as TG  # noqa: E402
+import techreview as TR  # noqa: E402
 import re  # noqa: E402
 
 FORMAT = 'lemma.data/1'
@@ -178,7 +179,18 @@ def technique_spec(p):
     return p.get('technique_main', MISSING), p.get('technique_support', MISSING)
 
 
-def select_techniques(main, support, tags, tag2tech, tname):
+def auto_scope(t):
+    """カードの autoLink → (除く場所の集合, 補助だけにする場所の集合)。場所は科目の記号（ME）か分野キー（ME-02）"""
+    a = t.get('autoLink') or {}
+    return set(a.get('exclude', [])), set(a.get('secondary', []))
+
+
+def places_of(field):
+    """問題の分野キー → それが属する場所（分野キーそのものと科目の記号）"""
+    return {field, field.split('-')[0]}
+
+
+def select_techniques(main, support, tags, tag2tech, tname, places=frozenset(), scope=None):
     """1問の解法の結びつきを決める。戻り値：(how, 結びつく解法 ID（主が先、補助は書いた順）, 主な解法 ID（0か1個）, 誤りの一覧)
 
     main・support は content の technique_main・technique_support（項目が無ければ MISSING）、tags は正規名にしたタグ。
@@ -192,6 +204,9 @@ def select_techniques(main, support, tags, tag2tech, tname):
     誤りがあっても主は推測しない（main が名前として正しいときだけ主にする）。
     """
     hits = [h for t in tags for h in tag2tech.get(t, [])]
+    if scope:
+        # カードの autoLink：その科目・分野では結びつけない（exclude）か、補助としてだけ結ぶ（secondary）
+        hits = [(m, w or bool(scope[m][1] & places)) for m, w in hits if not (scope[m][0] & places)]
     if main is MISSING and support is MISSING:
         return 'auto', list(dict.fromkeys(m for m, _ in hits)), [m for m, w in hits if not w][:1], []
     errs = []
@@ -260,6 +275,7 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
         for tg in t['tags']:
             c = TG.to_canonical(tg, cmap)
             tag2tech.setdefault(c, []).append((t['id'], c in weak))
+    scope = {t['id']: auto_scope(t) for t in techs}
     tech_ids = {t['id']: [] for t in techs}
     tech_main = {t['id']: [] for t in techs}
     manual, nomain, bad_tech, links = [], [], [], {}
@@ -298,7 +314,7 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
         if v and v != 2:
             e['v'] = v
         # 解法：管理表の「主な解法」「補助の解法」列（select_techniques を参照）
-        how, ms, main, errs = select_techniques(*technique_spec(p), e.get('tg', []), tag2tech, tname)
+        how, ms, main, errs = select_techniques(*technique_spec(p), e.get('tg', []), tag2tech, tname, places_of(p['field']), scope)
         if 'techniques' in p:
             errs = ['旧形式の techniques が残っている（technique_main・technique_support に移す）'] + errs
         bad_tech += [f"{p['id']}: {x}" for x in errs]
@@ -359,7 +375,8 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
                 if a != b:
                     co[a][b] = co[a].get(b, 0) + 1
     srt = lambda ids: sorted(ids, key=lambda i: (lv[i], i))
-    tout = [{**{k: v for k, v in t.items() if k not in ('tags', 'weak')}, 'ids': srt(tech_ids[t['id']]), 'main': srt(tech_main[t['id']]),
+    tout = [{**{k: v for k, v in t.items() if k not in ('tags', 'weak', 'review', 'autoLink')},
+             **({'stale': TR.stale_fields(t)} if TR.stale_fields(t) else {}), 'ids': srt(tech_ids[t['id']]), 'main': srt(tech_main[t['id']]),
              'with': [[b, n] for b, n in sorted(co[t['id']].items(), key=lambda x: -x[1]) if n >= 5][:3]} for t in techs]
     (out / 'techniques.json').write_text(json.dumps({'dataVersion': version, 'groups': tdoc['groups'], 'kinds': tdoc.get('kinds', []),
                                                      'manual': sorted(manual), 'nomain': sorted(nomain), 'techniques': tout},

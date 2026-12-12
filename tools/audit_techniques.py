@@ -16,6 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_app_data import NO_MAIN, RESERVED  # noqa: E402
+import techreview as TR  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 GOLDEN = ROOT / 'tests' / 'golden' / 'techniques.txt'
@@ -98,6 +99,16 @@ def check(root=ROOT):
     places = ({s['id'] for s in tax.get('subjects', [])} | {f['key'] for f in tax['fields']} | {f.get('idPrefix') for f in tax['fields']}) if tax else None
     pids = {e['id'] for e in index}
     for t in ts:
+        E.extend(f'{t["id"]}: {x}' for x in TR.problems(t))
+        if TR.stale_fields(t):
+            W['人の確認のあとに変わった・増えた項目があるカード（要再確認）'] += 1
+        for x in t.get('compare', []):
+            if x['id'] not in idset or x['id'] == t['id']:
+                E.append(f'{t["id"]}: 使い分けの相手 {x["id"]} が無い（または自分自身）')
+        for k in ('exclude', 'secondary'):
+            for x in (t.get('autoLink') or {}).get(k, []):
+                if places is not None and x not in places:
+                    E.append(f'{t["id"]}: autoLink.{k} の {x} が科目・分野に無い')
         c = t.get('category')
         if c and gcat.get(t['group']) and c != gcat[t['group']]:
             E.append(f'{t["id"]}: category {c} が分類 {t["group"]} の category {gcat[t["group"]]} と違う')

@@ -13,6 +13,25 @@ function placeName(key, fields) {
 
 export function categoryName(t) { return CATEGORY[t.category] || ''; }
 
+// 確認の状態（tools/techreview.py）。status の無い旧形式は reviewed だけで判断する
+const STATUS = {
+  draft: '下書き：まだ自動の検査も通っていません。',
+  'auto-checked': '自動の検査（形式・参照・数式の描画）は通っていますが、物理・数学の内容はまだ人による確認を受けていません。',
+  'physics-reviewed': '物理・数学の内容は人が確認済みです（教育面の確認はまだ）。',
+  'pedagogy-reviewed': '物理・数学の内容と教育面を、人が確認済みです。',
+  published: '',
+};
+const FIELD_NAME = { compare: '使い分け', meaning: '物理的な意味', conditions: '使える条件', notFor: '使えない場合', steps: '手順',
+  formulas: '主な式', errors: 'よくある誤り', byField: '分野ごとの使い方', summary: '要約', essence: '核心', when: '使う場面', cue: '着眼点', caution: '注意点' };
+export function techStatusHTML(t, { esc }) {
+  const msg = t.status ? STATUS[t.status] : (t.reviewed ? '' : 'このカードの説明は、まだ人による確認を受けていません。');
+  const stale = (t.stale || []).map(k => FIELD_NAME[k] || k);
+  return [
+    msg ? `<p class="muted small tech-status" data-status="${esc(t.status || '')}">${esc(msg)}</p>` : '',
+    stale.length ? `<p class="muted small tech-status">確認のあとに追加・変更した項目（${esc(stale.join('・'))}）は、まだ人による確認を受けていません。</p>` : '',
+  ].join('');
+}
+
 // 核心・使う場面などの dl に足す行（物理的な意味・使える条件・使えない場合）
 export function techMeaningRows(t, { text, esc }) {
   const list = (xs) => `<ul class="tech-ul">${xs.map(x => `<li>${text(x)}</li>`).join('')}</ul>`;
@@ -24,7 +43,7 @@ export function techMeaningRows(t, { text, esc }) {
 }
 
 // 手順・主な式・よくある誤り・分野ごとの使い方・例題
-export function techDetailsHTML(t, { text, esc, fields, entryById, resRow }) {
+export function techDetailsHTML(t, { text, esc, fields, entryById, resRow, techName }) {
   const out = [];
   if (t.steps?.length) {
     out.push(`<h2>手順</h2><ol class="tech-steps">${t.steps.map(s => `<li>${text(s)}</li>`).join('')}</ol>`);
@@ -38,6 +57,10 @@ export function techDetailsHTML(t, { text, esc, fields, entryById, resRow }) {
       <p class="wrong"><span class="mark" aria-hidden="true">✗</span>${text(e.wrong)}</p>
       <p class="why"><span class="lbl">なぜ</span>${text(e.why)}</p>
       <p class="fix"><span class="mark" aria-hidden="true">✓</span>${text(e.fix)}</p></div>`).join('')}</div>`);
+  }
+  if (t.compare?.length) {
+    out.push(`<h2>使い分け</h2><dl class="tech-dl by-field">${t.compare.map(c =>
+      `<dt><a href="#tech=${esc(c.id)}">${techName ? techName(c.id) : esc(c.id)}</a></dt><dd>${text(c.how)}</dd>`).join('')}</dl>`);
   }
   const bf = Object.entries(t.byField || {});
   if (bf.length) {

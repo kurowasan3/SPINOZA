@@ -24,7 +24,7 @@ import {
   LEVELS, FIELDS, ENTRIES, META, fieldByKey, entryById, loadCatalog, ensureBodies, getBody,
   subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, pickToday, similarTo, loadTechniques,
 } from './catalog.js';
-import { techMeaningRows, techDetailsHTML, categoryName } from './techcard.js';
+import { techMeaningRows, techDetailsHTML, techStatusHTML, categoryName } from './techcard.js';
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 
 const VERSION = '0.34.0';
@@ -527,8 +527,8 @@ function renderTech(id) {
         ${t.caution ? `<dt>注意点</dt><dd>${techText(t.caution)}</dd>` : ''}
         ${techMeaningRows(t, { text: techText, esc })}
       </dl>
-      ${t.reviewed ? '' : '<p class="muted small">このカードの説明は、まだ人による確認を受けていません。</p>'}
-      ${techDetailsHTML(t, { text: techText, esc, fields: fieldByKey, entryById, resRow })}
+      ${techStatusHTML(t, { esc })}
+      ${techDetailsHTML(t, { text: techText, esc, fields: fieldByKey, entryById, resRow, techName: (id) => techText(techName(id)) })}
       ${t.pre.length + t.rec.length + next.length + alt.length + rel.length + withData.length ? `
       <h2>解法の位置づけ</h2>
       <dl class="tech-dl rel">

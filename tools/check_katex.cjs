@@ -27,6 +27,7 @@ if (fs.existsSync(path.join(dir, 'techniques.json'))) {
     (t.formulas || []).forEach((f, i) => { o[`formula${i}`] = '\\[' + f.tex + '\\]'; o[`formula${i}means`] = f.means; });
     (t.errors || []).forEach((e, i) => { o[`error${i}`] = [e.wrong, e.why, e.fix].join(' '); });
     Object.entries(t.byField || {}).forEach(([k, v]) => { o['byField:' + k] = v.how; });
+    (t.compare || []).forEach((c, i) => { o[`compare${i}`] = c.how; });
     for (const k of Object.keys(o)) if (typeof o[k] !== 'string') delete o[k];
     return o;
   };

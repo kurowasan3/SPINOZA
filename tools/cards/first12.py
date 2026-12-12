@@ -341,7 +341,9 @@ def main():
     doc['kinds'] = [k for k in KINDS_ADD if k['id'] not in kids] + doc['kinds']
     new = []
     for c in CARDS:
-        c = {**c, 'reviewed': bool(old.get(c['id'], {}).get('reviewed'))}   # 人の確認は上書きしない
+        o = old.get(c['id'], {})
+        # 人の確認（reviewed・status・review）と、後から足した項目（compare・autoLink）は上書きしない
+        c = {**c, 'reviewed': bool(o.get('reviewed')), **{k: o[k] for k in ('status', 'review', 'compare', 'autoLink') if k in o}}
         if not c.get('notFor'):
             c.pop('notFor', None)
         new.append(c)
