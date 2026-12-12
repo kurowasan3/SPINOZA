@@ -1,5 +1,9 @@
 # SPINOZA 総合監査（PHASE 0）
 
+> **この文書は PHASE 0（2026-12-12、v0.9）時点の記録で、数値は当時のもの**（解法カード 0 枚・物理図 0 枚・関連付けなし など）。
+> 現在の数値は README の表（`tools/gen_stats.py` が実データから生成）、解法カードは [SPINOZA_TECHNIQUE_AUDIT.md](SPINOZA_TECHNIQUE_AUDIT.md)、
+> 関連付けは [SPINOZA_LINKAGE_AUDIT.md](SPINOZA_LINKAGE_AUDIT.md)、変更の履歴は [SPINOZA_CHANGELOG.md](SPINOZA_CHANGELOG.md) を見る。
+
 調査日：2026-12-12　対象：`kurowasan3/SPINOZA` main（v0.9、エンジン v0.34.0、commit 3665a83）
 方針：この文書は現状の記録であり、アプリ本体は変更していない。数値はすべてリポジトリの実データから数えた（再現方法は各節に書く）。
 

@@ -7,10 +7,18 @@
 - [SPINOZA_DATA_MODEL.md](SPINOZA_DATA_MODEL.md)：追加するデータの形（既存の形との対応）
 - [SPINOZA_ROADMAP.md](SPINOZA_ROADMAP.md)：PHASE 1〜5 の作業・順序・コスト・完了条件
 
+## 解法・関連付け・内容（2026-12-12）
+
+- [SPINOZA_TECHNIQUE_AUDIT.md](SPINOZA_TECHNIQUE_AUDIT.md)：解法カードの評価・確認の状態・不足カード候補・改善結果
+- [SPINOZA_LINKAGE_AUDIT.md](SPINOZA_LINKAGE_AUDIT.md)：問題と解法カードの関連付けの監査（妥当・要確認・不適切）と残る疑義。CSV は `audit/linkage/`
+- [SPINOZA_CONTENT_ROADMAP.md](SPINOZA_CONTENT_ROADMAP.md)：今後追加する解法カード・分野別の不足・物理図の計画・優先順位
+- [SPINOZA_CHANGELOG.md](SPINOZA_CHANGELOG.md)：変更の履歴（データ・機能・テスト）
+- [techniques.md](techniques.md)：解法カードのデータの形と検査（SPINOZA の項目を含む）
+
 ## Lemma から引き継いだ設計書
 
 
-ここの設計書は、受験数学アプリ Lemma（v0.26）のものです。SPINOZAは Lemma と同じエンジンで動くので、
+ここの設計書は、受験数学アプリ Lemma（v0.26）のものです（techniques.md は SPINOZA の項目に書き直した）。SPINOZAは Lemma と同じエンジンで動くので、
 データの形式（data-spec.md）・学習記録の保全（data-integrity.md）・解法カード（techniques.md）・品質確認（quality.md）・
 Web サービス化の設計（architecture/）は、SPINOZAにもそのまま当てはまります。例に出てくる問題・分野は受験数学のものです。
 

@@ -1,40 +1,115 @@
-# 解法体系
+# 解法体系（SPINOZA）
 
-## データ：`content/techniques.json`（schema `lemma.techniques/2`）
+Lemma の解法カードの仕組み（`lemma.techniques/2`）を引き継ぎ、物理用に項目と検査を足したもの（`spinoza.techniques/1`）。
+カードの一覧・状態・結びつきの数は実データから生成する（`python3 tools/gen_stats.py`）。
+
+<!-- stats:techniques -->
+| 分類 | 解法カード | 状態 | 主な解法として結びつく問題 | 確認のあとに変わった項目 |
+|---|---|---|---|---|
+| A 法則・原理 | ガウスの法則（`gauss-law`） | 物理・数学を人が確認 | 271 | compare |
+| A 法則・原理 | ファラデーの法則（`faraday-law`） | 自動検査済み（人の確認待ち） | 145 | — |
+| A 法則・原理 | ビオ＝サバールの法則とアンペールの法則（`biot-savart-ampere`） | 自動検査済み（人の確認待ち） | 125 | — |
+| A 法則・原理 | 運動量保存（`momentum-conservation`） | 物理・数学を人が確認 | 175 | compare |
+| A 法則・原理 | エネルギー保存（`energy-conservation`） | 物理・数学を人が確認 | 230 | compare |
+| A 法則・原理 | 角運動量保存（`angular-momentum-conservation`） | 物理・数学を人が確認 | 94 | compare |
+| A 法則・原理 | 運動方程式の立て方（`equation-of-motion`） | 自動検査済み（人の確認待ち） | 322 | — |
+| A 法則・原理 | 最小作用の原理（`least-action`） | 自動検査済み（人の確認待ち） | 25 | — |
+| A 法則・原理 | 熱力学第1法則（状態量と過程量）（`first-law-thermo`） | 自動検査済み（人の確認待ち） | 152 | — |
+| B 問題解決 | 次元解析（`dimensional-analysis`） | 物理・数学を人が確認 | 40 | compare |
+| B 問題解決 | 極限・特殊な場合での検算（`limit-check`） | 物理・数学を人が確認 | 28 | compare |
+| B 問題解決 | 対称性で自由度を減らす（`symmetry-reduction`） | 物理・数学を人が確認 | 84 | compare |
+| B 問題解決 | 境界条件・初期条件（`boundary-conditions`） | 物理・数学を人が確認 | 192 | compare |
+| B 問題解決 | 系の切り出しと自由物体図（`free-body`） | 自動検査済み（人の確認待ち） | 121 | — |
+| B 問題解決 | 座標系の選択（`coordinate-choice`） | 自動検査済み（人の確認待ち） | 83 | — |
+| B 問題解決 | 拘束条件の処理（`constraints`） | 自動検査済み（人の確認待ち） | 92 | — |
+| B 問題解決 | 保存量を探す（`find-conserved`） | 自動検査済み（人の確認待ち） | 82 | — |
+| C 数学 | 摂動展開（`perturbation`） | 自動検査済み（人の確認待ち） | 141 | — |
+| C 数学 | 鞍点法・ラプラス法（`saddle-point`） | 自動検査済み（人の確認待ち） | 25 | — |
+| C 数学 | 線形化（微小振動）（`linearization`） | 物理・数学を人が確認 | 98 | compare |
+| C 数学 | 複素振幅（`complex-amplitude`） | 自動検査済み（人の確認待ち） | 228 | — |
+| C 数学 | 変数分離（`separation-of-variables`） | 自動検査済み（人の確認待ち） | 146 | — |
+| C 数学 | グリーン関数（`green-function`） | 自動検査済み（人の確認待ち） | 39 | — |
+| C 数学 | 常微分方程式の定数変化法（`variation-of-parameters`） | 自動検査済み（人の確認待ち） | 56 | — |
+| C 数学 | フーリエ解析（`fourier-analysis`） | 物理・数学を人が確認 | 62 | compare |
+| C 数学 | 基準振動（固有値問題に帰着）（`normal-modes`） | 物理・数学を人が確認 | 102 | compare |
+| C 数学 | ガウス積分（`gaussian-integral`） | 物理・数学を人が確認 | 42 | compare |
+| C 数学 | 変分法（`variational-method`） | 自動検査済み（人の確認待ち） | 102 | — |
+| C 数学 | ベクトル解析の積分定理（`integral-theorems`） | 自動検査済み（人の確認待ち） | 65 | — |
+| D 分野固有 | ラグランジアンから運動方程式（`lagrangian-eom`） | 自動検査済み（人の確認待ち） | 32 | — |
+| D 分野固有 | 正準変換・ハミルトン＝ヤコビ（`canonical-hj`） | 自動検査済み（人の確認待ち） | 122 | — |
+| D 分野固有 | 鏡像法（`image-method`） | 自動検査済み（人の確認待ち） | 163 | — |
+| D 分野固有 | 多重極展開（`multipole-expansion`） | 自動検査済み（人の確認待ち） | 119 | — |
+| D 分野固有 | 剛体の回転（慣性モーメント・オイラー方程式）（`rigid-body-rotation`） | 自動検査済み（人の確認待ち） | 139 | — |
+| D 分野固有 | 演算子法（生成消滅演算子）（`ladder-operators`） | 自動検査済み（人の確認待ち） | 68 | — |
+| D 分野固有 | 角運動量の合成（`angular-momentum-addition`） | 自動検査済み（人の確認待ち） | 101 | — |
+| D 分野固有 | ローレンツ変換と不変量（`lorentz-invariants`） | 自動検査済み（人の確認待ち） | 303 | — |
+| D 分野固有 | 散乱と断面積（`scattering-cross-section`） | 自動検査済み（人の確認待ち） | 127 | — |
+| D 分野固有 | 分配関数から熱力学量（`partition-function`） | 自動検査済み（人の確認待ち） | 139 | — |
+| D 分野固有 | 分散関係から群速度（`group-velocity`） | 自動検査済み（人の確認待ち） | 107 | — |
+<!-- /stats:techniques -->
+
+## データ：`content/techniques.json`（schema `spinoza.techniques/1`、形は `tools/schema/techniques.schema.json`）
+
+正本は `content/techniques.json`。`tools/cards/*.py` は最初の原稿で、再実行しても状態・使い分け・結びつけの項目は content の値を残す。
 
 | 項目 | 意味 |
 |---|---|
-| `id` | 解法 ID。変えない。改名・統合で ID を変えたら、移した先のカードの `former` に旧 ID を書く（URL を引き継ぐ。`tests/golden/techniques.txt` で消失を検査） |
-| `group` | 分野の分類（9つ）。`groups` を参照 |
-| `kind` | 種類：`basic` 基本の技法・`theorem` 定理・公式・`standard` 定石・`strategy` 問題解決の方針・`proof` 論証 |
-| `summary` / `essence` / `when` / `cue` / `caution` | 概要・核心・使う場面・着眼点・注意点（すべて必須。`$…$` の数式と `**強調**` が使える） |
-| `pre` | **必須の前提**：これを知らないと使えない解法（向きあり。循環は誤り） |
-| `rec` | **先に学ぶとよい**解法（向きあり。pre と合わせて循環は誤り） |
-| `rel` | **組み合わせて使う**解法（向きなし） |
-| `alt` | **同じ問題への別のアプローチ**（向きなし） |
-| `tags` | この解法を表すタグ。これらのタグをもつ問題が自動で結びつく |
-| `weak` | `tags` のうち、話題を表すだけのタグ。これらからは「補助」としてだけ結ぶ |
-| `reviewed` | 人が数学的な正確さを確認したら `true`（`false` の間はカードに「確認を受けていません」と出す） |
+| `id` | 解法 ID（kebab-case）。変えない。改名・統合で ID を変えたら、移した先のカードの `former` に旧 ID を書く（`tests/golden/techniques.txt` で消失を検査） |
+| `group`・`category` | 分類（`groups` を参照）と、その大分類：`principle` A 法則・原理／`technique` B 問題解決／`math` C 数学／`domain` D 分野固有。分類の `category` と一致させる |
+| `kind` | 種類：`law` 法則・原理・`basic` 基本の技法・`theorem` 定理・`standard` 定石・`strategy` 問題解決の方針・`proof` 論証 |
+| `level` | 初めて学ぶ目安の難易度（0〜4） |
+| `summary`・`essence`・`when`・`cue`・`caution` | 要約・核心・使う場面・着眼点・注意点（必須。`$…$` の数式と `**強調**` が使える） |
+| `meaning` | 物理的な意味（なぜ成り立つか・何を表すか） |
+| `conditions`・`notFor` | 使える条件（近似・理想化を含む）・使えない場合 |
+| `steps` | 解く手順 |
+| `formulas` | 主な式 `{tex, means}`（tex は表示数式として描く） |
+| `errors` | よくある誤り `{wrong, why, fix}` |
+| `compare` | 使い分け `{id, how}`：ほかのカードとどう選び分けるか |
+| `byField` | 分野ごとの使い方。キーは科目の記号（`ME`）か分野キー（`ME-02`） |
+| `examples` | 代表的な例題（問題 ID）。その解法に結びついていなければ警告 |
+| `pre`・`rec`・`rel`・`alt`・`see` | 必須の前提（向きあり・循環は誤り）・先に学ぶとよい・組み合わせて使う・同じ問題への別のアプローチ・参照 |
+| `concepts`・`sims` | 概念・シミュレーションへの参照（その層ができてから検査する） |
+| `tags`・`weak` | 結びつけるタグ。`weak` に挙げたタグからは「補助」としてだけ結ぶ |
+| `autoLink` | 自動の結びつきの範囲：`exclude` の科目・分野では結ばない、`secondary` では補助だけ、`aiOk` は AI が妥当と判定した分野（人の確認待ち。結びつきは変えない）。`docs/SPINOZA_LINKAGE_AUDIT.md` |
+| `status` | 確認の状態（下）。`reviewed` は physics-reviewed 以上と同じ値（Lemma との互換のため残す） |
+| `review` | 人の確認の記録 `{physics: {by, at, hash}, pedagogy: {by, at}}`。`hash` は確認した時点の項目ごとの指紋 |
 
-画面の「発展」は、他のカードの `pre`・`rec` から逆にたどったもの。「同じ問題によく出る」は、同じ問題に5問以上いっしょに結びつく解法（データから計算。手で書かない）。
+### 確認の状態（`tools/techreview.py`）
+
+| status | 意味 |
+|---|---|
+| `draft` | 書きかけ。自動の検査も通っていない |
+| `auto-checked` | 形・参照・数式の描画などの自動の検査が通った。**人は確認していない** |
+| `physics-reviewed` | 人が物理・数学の正確さを確認した（AI の確認だけではこの状態にしない。`--by` に AI の名前を書くと拒否） |
+| `pedagogy-reviewed` | さらに人が教育面（粒度・手順・誤りの例・使い分け）を確認した |
+| `published` | 両方の確認が済み、その後に変わった項目が無い |
+
+人が確認したあとで内容の項目が変わる・増えると、`techreview.py`・`audit_techniques.py`・カードの画面が「確認のあとに追加・変更した項目」として出す（状態は自動では下げない。再確認したら `python3 tools/techreview.py ID --physics --by 名前`）。
 
 ## 問題との結びつき（`tools/build_app_data.py`）
 
-- 管理表の「解法」列（名前か ID を読点区切り。旧 ID も可）があれば、それだけを使う。**先頭が主な解法**、残りは補助。
-- なければタグから自動で：`weak` 以外のタグで最初に当たった解法を**主な解法**、残りを**補助**とする（タグの並び順を使う推定）。
-- `data/techniques.json` に、カードごとの `ids`（すべて）・`main`（主な解法として結びつく問題）・`with`、管理表で指定した問題の一覧 `manual` を書き出す。
-- 画面では、主な解法を太字、自動で結びつけたものに「（自動）」と表示する。
+- 管理表の「主な解法」「補助の解法」列（`technique_main`・`technique_support`。列は `tools/xlsx_technique_columns.py` で足す）があれば、それだけを使う。主な解法が先、残りは補助。
+- なければタグから自動で：`weak` 以外のタグで最初に当たった解法を**主な解法**、残りを**補助**とする。カードの `autoLink` の範囲（除く・補助だけ）を当てはめる。
+- `data/techniques.json` に、カードごとの `ids`（すべて）・`main`（主な解法として結びつく問題）・`with`・`stale`（確認のあとに変わった項目）、管理表で指定した問題の一覧 `manual` を書き出す（`review`・`tags`・`weak`・`autoLink` は書き出さない）。
+- 関連の種類（Primary・Secondary・Alternative・Prerequisite）の数え方とレポートは `docs/SPINOZA_LINKAGE_AUDIT.md`（`tools/linkage_report.py`）。
 
 ## 検査（`python3 tools/audit_techniques.py`、テストで毎回実行）
 
-誤り：ID・名前・旧 ID の重複、参照先の欠け・自己参照、`pre`＋`rec` の循環、種類・分類の値、必須の文章の欠け、以前あった ID の消失、書き出したデータと索引の不整合、管理表の「解法」列の名前の誤り。
-警告（人が確認する一覧）：`--csv DIR` で `unlinked.csv`（結びつかない問題）・`suspect.csv`（その解法としては珍しい分野にある自動の結びつき）・`many.csv`（解法が5つ以上の問題）を書き出す。管理表の「解法」列で直す。
+誤り：ID・名前・旧 ID の重複、参照先の欠け・自己参照（pre・rec・rel・alt・see・compare・examples・byField・autoLink）、`pre`＋`rec` の循環、種類・分類の値と category の不一致、必須の文章の欠け、以前あった ID の消失、書き出したデータと索引の不整合、管理表の解法の列の名前の誤り、status と reviewed・review の矛盾、AI の名前での人の確認、文章の制御文字（文字列の逃がし忘れ）、数式の `\'`（KaTeX ではアクセント記号）。
+警告：確認のあとに変わった項目のあるカード、分野が外れている自動の結びつき（未判定／AI が妥当と判定／補助に下げた）、解法が5つ以上の問題など。`--csv DIR` で `unlinked.csv`・`suspect.csv`・`many.csv` を書き出す。
+数式はすべて `tools/check_katex.cjs` で描画できるか確かめる（カードの全項目と問題の本文）。
+
+## 段階的な解法のヒント（v0.11）
+
+問題を解いている途中（答えの前）に「解法のヒント」を3段階で開ける：1 種類（分類）だけ → 2 主な解法の名前と着眼点 → 3 要約と手順。
+2段階目以降を開いた回は、記録に `k: 't'`（解法を知らされて解いた。解法カードから始めた演習と同じ印）と `th`（開いた段階）を付け、「ヒントあり」と同じ採点にし、解答後の「解法は浮かんだか」は聞かない。解法カードから始めた演習では出さない。
 
 ## 解法の習熟（`js/mastery.js`）
 
 問題ごとの復習（`scheduler.js`：その問題をいつ解き直すか）とは別に、学習記録から解法ごとに判定する。記録の形は変えず、次の印を付けることがある（どちらも省略可。古い記録はそのまま読める）。
 
-- `k: 't'`：解法カードから始めた演習の回（解法を知らされて解いた）
+- `k: 't'`：解法カードから始めた演習の回、または解法のヒントで名前まで開いた回（解法を知らされて解いた）
+- `th`：開いた解法のヒントの段階（1〜3。v0.11）
 - `r`：解答後に任意で答える「解法は浮かんだか」。1=すぐ浮かんだ・2=考えるうちに気づいた・3=浮かばなかった／別の方法で解いた。**r が無い回は「未回答」で、想起の成功にも失敗にも数えない**（v0.19 では未回答を成功として扱っていたのを v0.20 で修正）
 
 1つの解法について、問題ごとに次を区別して表示する。

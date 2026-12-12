@@ -18,6 +18,7 @@ const steps = [
   ['出典・権利の監査（origin・rights の欠け・自作でないのに own）', py, ['tools/audit_rights.py']],
   ['関連付けの監査の判定が反映済み（autoLink・外したタグ）', py, ['tools/linkage_verdicts.py', '--check']],
   ['物理図が式から生成したものと一致', py, ['tools/make_diagrams.py', '--check']],
+  ['README・docs の数値が実データと一致', py, ['tools/gen_stats.py', '--check']],
   ['content/ から data/ を作り直すと同じになる', py, ['-c', `
 import json, sys, subprocess
 sys.path.insert(0, 'tools')

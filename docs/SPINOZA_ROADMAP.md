@@ -1,5 +1,19 @@
 # SPINOZA 改善ロードマップ（PHASE 0 で作成）
 
+**進み具合（2026-12-12 更新）**：✅ 済　🟡 一部　⬜ 未着手。数値の今は README の表（`tools/gen_stats.py`）。内容の追加計画は [SPINOZA_CONTENT_ROADMAP.md](SPINOZA_CONTENT_ROADMAP.md)。
+
+| 作業 | 状態 | 備考 |
+|---|---|---|
+| PHASE 0 監査・設計 | ✅ | 4 文書 |
+| 1-0 不整合の修正 | ✅ | 分類表の科目・idPrefix、演習の既定の段階、照合ツール |
+| 1-1 出典・権利 | ✅ | provenance の移行、`build_dist.py --commercial`、`audit_rights.py`。出典 34 件の許諾の確認は人の作業として未了 |
+| 1-2 解法カード | ✅（36 枚の完了条件）＋ 4 枚追加 | 確認の状態・使い分け・関連付けの監査（`SPINOZA_TECHNIQUE_AUDIT.md`・`SPINOZA_LINKAGE_AUDIT.md`）。人の確認は 12 枚（物理）、教育面は 0 枚 |
+| 1-3 概念（物理図鑑） | ⬜ | |
+| 1-4 品質監査の拡張 | ⬜ | |
+| 2-1 物理図 | 🟡 | 式から生成する模式図 7 枚と表示の仕組み（`content/diagrams.json`）。問題 200・100 問への付与は未着手 |
+| 2-2 シミュレーション | ⬜ | |
+| PHASE 3〜5 | ⬜ | 解法のヒント（段階的）だけ PHASE 4 の一部として先に入れた |
+
 根拠：`docs/SPINOZA_COMPREHENSIVE_AUDIT.md`（現状）、`docs/SPINOZA_ARCHITECTURE.md`（置き場所）、`docs/SPINOZA_DATA_MODEL.md`（データの形）。
 順序の考え方：**既存の器がある機能から中身を入れる**（解法カード・図は画面も検査もある）→ 新しい層（概念）→ 動く物（シミュレーション・計算）→ それらを使う学習の仕組み（ロードマップ・多軸評価）。
 コストは1人の開発（AI 支援あり）での目安：S＝1〜2日、M＝3〜7日、L＝2〜3週。
@@ -116,7 +130,7 @@
 | 9 | 4 学習システム | M | **中**（記録に `e` を足す。同期・ガードのテスト必須） |
 | 10 | 5 完成度向上 | M | **中**（`app.js` の分割。Lemma とのマージ手順に影響） |
 
-## PHASE 1 の最初の作業（次に着手する範囲）
+## PHASE 1 の最初の作業（2026-12-12 に完了。次は CONTENT_ROADMAP の優先順位）
 
 1. 1-0 の3件（taxonomy・記録の既定値・照合ツール）
 2. 1-1 の provenance の移行と `--commercial` ビルド
