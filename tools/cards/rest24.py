@@ -562,7 +562,7 @@ CARDS = [
         'id': 'lorentz-invariants', 'name': 'ローレンツ変換と不変量', 'group': 'domain-relativity', 'kind': 'standard', 'category': 'domain', 'level': 2,
         'examples': ['NU-04-024', 'PP-01-009'],
         'summary': r'慣性系の間の変換をローレンツ変換で書き、どの慣性系でも同じ値になる量（世界間隔・固有時・不変質量 $p^\mu p_\mu$）を使って、計算を楽な系で行う。',
-        'essence': r"$x\'=\gamma(x-vt)$、$t\'=\gamma(t-vx/c^2)$、$\gamma=1/\sqrt{1-v^2/c^2}$。$s^2=c^2t^2-|\boldsymbol x|^2$ と $p^\mu p_\mu=E^2/c^2-|\boldsymbol p|^2=m^2c^2$ はどの慣性系でも同じ。",
+        'essence': r"$x'=\gamma(x-vt)$、$t'=\gamma(t-vx/c^2)$、$\gamma=1/\sqrt{1-v^2/c^2}$。$s^2=c^2t^2-|\boldsymbol x|^2$ と $p^\mu p_\mu=E^2/c^2-|\boldsymbol p|^2=m^2c^2$ はどの慣性系でも同じ。",
         'meaning': '光速がどの慣性系でも同じことから、時間と空間が混ざる。不変量は、観測者によらない物理を表す。',
         'when': '時間の遅れ・ローレンツ収縮・同時刻の相対性、粒子の崩壊・衝突のしきい値（不変質量）、ドップラー効果、電磁場の変換。',
         'conditions': ['慣性系どうしの変換（加速度運動する系は、各瞬間の慣性系か固有時の積分で）'],

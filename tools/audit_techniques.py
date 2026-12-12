@@ -11,7 +11,7 @@ data/techniques.json の問題 ID が問題の索引にあるか、管理表の�
 報告すること（警告）：前提の多すぎる解法、問題の少ない解法、結びつかない問題、分野が外れている結びつき（要確認）、
 解法が5つ以上結びつく問題。
 """
-import json, sys, csv, collections
+import json, sys, csv, collections, re
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -100,6 +100,12 @@ def check(root=ROOT):
     pids = {e['id'] for e in index}
     for t in ts:
         E.extend(f'{t["id"]}: {x}' for x in TR.problems(t))
+        # 書き方の機械的な誤り：Python の文字列の逃がし忘れで入る制御文字（\b→後退など）、数式の中の \'（KaTeX ではアクセント記号になる）
+        raw = json.dumps({k: v for k, v in t.items() if k not in ('review',)}, ensure_ascii=False)
+        if any(ord(ch) < 32 for ch in json.dumps(t, ensure_ascii=False)) or re.search(r'[\x00-\x1f]', ''.join(str(v) for v in t.values())):
+            E.append(f'{t["id"]}: 文章に制御文字が入っている（文字列の \\ の逃がし忘れ）')
+        if "\\\\'" in raw:
+            E.append(f"{t['id']}: 数式に \\' がある（KaTeX ではアクセント記号。プライムは ' だけで書く）")
         if TR.stale_fields(t):
             W['人の確認のあとに変わった・増えた項目があるカード（要再確認）'] += 1
         for x in t.get('compare', []):
