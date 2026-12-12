@@ -14,33 +14,33 @@
 <!-- stats:techniques -->
 | 分類 | 解法カード | 状態 | 主な解法として結びつく問題 | 確認のあとに変わった項目 |
 |---|---|---|---|---|
-| A 法則・原理 | ガウスの法則（`gauss-law`） | 物理・数学を人が確認 | 271 | compare |
+| A 法則・原理 | ガウスの法則（`gauss-law`） | 物理・数学を人が確認 | 271 | — |
 | A 法則・原理 | ファラデーの法則（`faraday-law`） | 自動検査済み（人の確認待ち） | 145 | — |
 | A 法則・原理 | ビオ＝サバールの法則とアンペールの法則（`biot-savart-ampere`） | 自動検査済み（人の確認待ち） | 125 | — |
-| A 法則・原理 | 運動量保存（`momentum-conservation`） | 物理・数学を人が確認 | 175 | compare |
-| A 法則・原理 | エネルギー保存（`energy-conservation`） | 物理・数学を人が確認 | 230 | compare |
-| A 法則・原理 | 角運動量保存（`angular-momentum-conservation`） | 物理・数学を人が確認 | 94 | compare |
+| A 法則・原理 | 運動量保存（`momentum-conservation`） | 物理・数学を人が確認 | 175 | — |
+| A 法則・原理 | エネルギー保存（`energy-conservation`） | 物理・数学を人が確認 | 230 | — |
+| A 法則・原理 | 角運動量保存（`angular-momentum-conservation`） | 物理・数学を人が確認 | 94 | — |
 | A 法則・原理 | 運動方程式の立て方（`equation-of-motion`） | 自動検査済み（人の確認待ち） | 322 | — |
 | A 法則・原理 | 最小作用の原理（`least-action`） | 自動検査済み（人の確認待ち） | 25 | — |
 | A 法則・原理 | 熱力学第1法則（状態量と過程量）（`first-law-thermo`） | 自動検査済み（人の確認待ち） | 152 | — |
-| B 問題解決 | 次元解析（`dimensional-analysis`） | 物理・数学を人が確認 | 40 | compare |
-| B 問題解決 | 極限・特殊な場合での検算（`limit-check`） | 物理・数学を人が確認 | 28 | compare |
-| B 問題解決 | 対称性で自由度を減らす（`symmetry-reduction`） | 物理・数学を人が確認 | 84 | compare |
-| B 問題解決 | 境界条件・初期条件（`boundary-conditions`） | 物理・数学を人が確認 | 192 | compare |
+| B 問題解決 | 次元解析（`dimensional-analysis`） | 物理・数学を人が確認 | 40 | — |
+| B 問題解決 | 極限・特殊な場合での検算（`limit-check`） | 物理・数学を人が確認 | 28 | — |
+| B 問題解決 | 対称性で自由度を減らす（`symmetry-reduction`） | 物理・数学を人が確認 | 84 | — |
+| B 問題解決 | 境界条件・初期条件（`boundary-conditions`） | 物理・数学を人が確認 | 192 | — |
 | B 問題解決 | 系の切り出しと自由物体図（`free-body`） | 自動検査済み（人の確認待ち） | 121 | — |
 | B 問題解決 | 座標系の選択（`coordinate-choice`） | 自動検査済み（人の確認待ち） | 83 | — |
 | B 問題解決 | 拘束条件の処理（`constraints`） | 自動検査済み（人の確認待ち） | 92 | — |
 | B 問題解決 | 保存量を探す（`find-conserved`） | 自動検査済み（人の確認待ち） | 82 | — |
 | C 数学 | 摂動展開（`perturbation`） | 自動検査済み（人の確認待ち） | 141 | — |
 | C 数学 | 鞍点法・ラプラス法（`saddle-point`） | 自動検査済み（人の確認待ち） | 25 | — |
-| C 数学 | 線形化（微小振動）（`linearization`） | 物理・数学を人が確認 | 98 | compare |
+| C 数学 | 線形化（微小振動）（`linearization`） | 物理・数学を人が確認 | 98 | — |
 | C 数学 | 複素振幅（`complex-amplitude`） | 自動検査済み（人の確認待ち） | 228 | — |
 | C 数学 | 変数分離（`separation-of-variables`） | 自動検査済み（人の確認待ち） | 146 | — |
 | C 数学 | グリーン関数（`green-function`） | 自動検査済み（人の確認待ち） | 39 | — |
 | C 数学 | 常微分方程式の定数変化法（`variation-of-parameters`） | 自動検査済み（人の確認待ち） | 56 | — |
-| C 数学 | フーリエ解析（`fourier-analysis`） | 物理・数学を人が確認 | 62 | compare |
-| C 数学 | 基準振動（固有値問題に帰着）（`normal-modes`） | 物理・数学を人が確認 | 102 | compare |
-| C 数学 | ガウス積分（`gaussian-integral`） | 物理・数学を人が確認 | 42 | compare |
+| C 数学 | フーリエ解析（`fourier-analysis`） | 物理・数学を人が確認 | 62 | — |
+| C 数学 | 基準振動（固有値問題に帰着）（`normal-modes`） | 物理・数学を人が確認 | 102 | — |
+| C 数学 | ガウス積分（`gaussian-integral`） | 物理・数学を人が確認 | 42 | — |
 | C 数学 | 変分法（`variational-method`） | 自動検査済み（人の確認待ち） | 102 | — |
 | C 数学 | ベクトル解析の積分定理（`integral-theorems`） | 自動検査済み（人の確認待ち） | 65 | — |
 | D 分野固有 | ラグランジアンから運動方程式（`lagrangian-eom`） | 自動検査済み（人の確認待ち） | 32 | — |

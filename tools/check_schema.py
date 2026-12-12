@@ -29,6 +29,8 @@ def main():
     errs, n = [], 0
     check(validator('taxonomy'), json.loads((C / 'taxonomy.json').read_text(encoding='utf-8')), 'taxonomy.json', errs)
     check(validator('content-meta'), json.loads((C / 'meta.json').read_text(encoding='utf-8')), 'meta.json', errs)
+    if (C / 'link_reviews.json').exists():
+        check(validator('linkReviews'), json.loads((C / 'link_reviews.json').read_text(encoding='utf-8')), 'link_reviews.json', errs)
     if (C / 'diagrams.json').exists():
         check(validator('diagrams'), json.loads((C / 'diagrams.json').read_text(encoding='utf-8')), 'diagrams.json', errs)
     if (C / 'techniques.json').exists():

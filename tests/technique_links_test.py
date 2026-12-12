@@ -205,13 +205,15 @@ for t in cards:
         c = TG.to_canonical(tg, cmap)
         t2t.setdefault(c, []).append((t['id'], c in weak))
 # カードの autoLink（科目・分野で除く・補助だけにする）も規則に含める
-from build_app_data import auto_scope, places_of  # noqa: E402
+from build_app_data import auto_scope, places_of, load_link_reviews  # noqa: E402
 scope = {t['id']: auto_scope(t) for t in cards}
+human_links, _lr = load_link_reviews(ROOT / 'content', set(probs), {t['id'] for t in cards})
+expect(not _lr, f'link_reviews.json の誤り {_lr[:3]}')
 n_auto = 0
 for i, p in probs.items():
     errs = spec_errors(p, tn)
     expect(not errs, f'{i}: 解法の指定の誤り {errs}')
-    how, ms, m, _ = select_techniques(*technique_spec(p), index[i].get('tg', []), t2t, tn, places_of(p['field']), scope)
+    how, ms, m, _ = select_techniques(*technique_spec(p), index[i].get('tg', []), t2t, tn, places_of(p['field']), scope, human_links.get(i))
     expect(main.get(i, []) == m, f'{i}: 主な解法が {main.get(i, [])}（規則では {m}・{how}）')
     expect(sorted(linked.get(i, [])) == sorted(ms), f'{i}: 結びつく解法が規則と違う')
     n_auto += how == 'auto'

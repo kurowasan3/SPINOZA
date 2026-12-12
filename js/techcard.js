@@ -17,18 +17,25 @@ export function categoryName(t) { return CATEGORY[t.category] || ''; }
 const STATUS = {
   draft: '下書き：まだ自動の検査も通っていません。',
   'auto-checked': '自動の検査（形式・参照・数式の描画）は通っていますが、物理・数学の内容はまだ人による確認を受けていません。',
-  'physics-reviewed': '物理・数学の内容は人が確認済みです（教育面の確認はまだ）。',
-  'pedagogy-reviewed': '物理・数学の内容と教育面を、人が確認済みです。',
+  'physics-reviewed': '物理・数学の内容は人が確認済みです（ほかの観点はまだ）。',
+  'pedagogy-reviewed': '6 つの観点すべてを、人が確認済みです。',
   published: '',
 };
 const FIELD_NAME = { compare: '使い分け', meaning: '物理的な意味', conditions: '使える条件', notFor: '使えない場合', steps: '手順',
   formulas: '主な式', errors: 'よくある誤り', byField: '分野ごとの使い方', summary: '要約', essence: '核心', when: '使う場面', cue: '着眼点', caution: '注意点' };
+// 観点ごとの人の確認（tools/techreview.py。build が data に aspects として書き出す）
+const ASPECT_NAME = { physics: '物理', math: '数学', conditions: '適用条件', explanation: '説明', compare: '使い分け', pedagogy: '教育面' };
+const ASPECT_MARK = { ok: '✓', stale: '要再確認', ng: '要修正', hold: '保留', none: '未確認', ai: '未確認' };
 export function techStatusHTML(t, { esc }) {
   const msg = t.status ? STATUS[t.status] : (t.reviewed ? '' : 'このカードの説明は、まだ人による確認を受けていません。');
+  const asp = t.aspects ? Object.entries(t.aspects) : [];
+  const line = asp.length ? `<p class="muted small tech-status tech-aspects">人の確認：${asp.map(([k, v]) =>
+    `<span class="asp asp-${esc(v.state)}">${esc(ASPECT_NAME[k] || k)} ${esc(ASPECT_MARK[v.state] || v.state)}</span>`).join('・')}${t.lastReviewed ? `（最終確認 ${esc(t.lastReviewed)}）` : ''}</p>` : '';
   const stale = (t.stale || []).map(k => FIELD_NAME[k] || k);
   return [
     msg ? `<p class="muted small tech-status" data-status="${esc(t.status || '')}">${esc(msg)}</p>` : '',
-    stale.length ? `<p class="muted small tech-status">確認のあとに追加・変更した項目（${esc(stale.join('・'))}）は、まだ人による確認を受けていません。</p>` : '',
+    line,
+    stale.length ? `<p class="muted small tech-status">確認のあとに変わった項目（${esc(stale.join('・'))}）があるので、その観点の確認は無効になっています。</p>` : '',
   ].join('');
 }
 

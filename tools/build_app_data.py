@@ -190,7 +190,32 @@ def places_of(field):
     return {field, field.split('-')[0]}
 
 
-def select_techniques(main, support, tags, tag2tech, tname, places=frozenset(), scope=None):
+LINK_DECISIONS = ('appropriate', 'inappropriate', 'secondary', 'hold')
+
+
+def load_link_reviews(content, pids, tids):
+    """content/link_reviews.json（人による関連付けの判定）→ {問題 ID: {解法 ID: (判定, 種類)}}・誤りの一覧。
+    同じ組の判定が複数あれば、後に書いたもの（取り込んだ順）を使う。AI の名前の判定は使わない（誤り）"""
+    import techreview as TR
+    lp = Path(content) / 'link_reviews.json'
+    if not lp.exists():
+        return {}, []
+    doc = json.loads(lp.read_text(encoding='utf-8'))
+    out, errs = {}, []
+    for i, r in enumerate(doc.get('reviews', [])):
+        where = f'link_reviews.json の {i + 1} 件目（{r.get("problem")} × {r.get("technique")}）'
+        if r.get('decision') not in LINK_DECISIONS:
+            errs.append(f'{where}：判定「{r.get("decision")}」は {"・".join(LINK_DECISIONS)} のどれか')
+        elif TR.is_ai(r.get('by')):
+            errs.append(f'{where}：確認者「{r.get("by")}」は人の名前でない（AI の判定は使わない）')
+        elif r.get('problem') not in pids or r.get('technique') not in tids:
+            errs.append(f'{where}：問題か解法カードが無い')
+        else:
+            out.setdefault(r['problem'], {})[r['technique']] = (r['decision'], r.get('kind', 'link'))
+    return out, errs
+
+
+def select_techniques(main, support, tags, tag2tech, tname, places=frozenset(), scope=None, human=None):
     """1問の解法の結びつきを決める。戻り値：(how, 結びつく解法 ID（主が先、補助は書いた順）, 主な解法 ID（0か1個）, 誤りの一覧)
 
     main・support は content の technique_main・technique_support（項目が無ければ MISSING）、tags は正規名にしたタグ。
@@ -207,8 +232,18 @@ def select_techniques(main, support, tags, tag2tech, tname, places=frozenset(), 
     if scope:
         # カードの autoLink：その科目・分野では結びつけない（exclude）か、補助としてだけ結ぶ（secondary）
         hits = [(m, w or bool(scope[m][1] & places)) for m, w in hits if not (scope[m][0] & places)]
+    if human:
+        # 人の判定（content/link_reviews.json）：不適切は結ばない・補助は補助だけ。適切・保留は変えない
+        hits = [(m, w or human.get(m, ('',))[0] == 'secondary') for m, w in hits if human.get(m, ('',))[0] != 'inappropriate']
     if main is MISSING and support is MISSING:
-        return 'auto', list(dict.fromkeys(m for m, _ in hits)), [m for m, w in hits if not w][:1], []
+        ms, mn = list(dict.fromkeys(m for m, _ in hits)), [m for m, w in hits if not w][:1]
+        # 人が「適切」「補助」と判定した提案（kind=suggestion）は、自動の結びつきに無ければ足す（適切は主な解法が無いときだけ主に）
+        for t, (dec, kind) in (human or {}).items():
+            if kind == 'suggestion' and dec in ('appropriate', 'secondary') and t not in ms and t in set(tname.values()):
+                ms.append(t)
+                if dec == 'appropriate' and not mn:
+                    mn = [t]
+        return 'auto', ms, mn, []
     errs = []
     if main is MISSING or support is MISSING:
         errs.append('technique_main と technique_support は両方そろえて書く（片方だけは誤り）')
@@ -332,6 +367,9 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
             c = TG.to_canonical(tg, cmap)
             tag2tech.setdefault(c, []).append((t['id'], c in weak))
     scope = {t['id']: auto_scope(t) for t in techs}
+    human_links, lr_errs = load_link_reviews(content, {p['id'] for p in problems}, {t['id'] for t in techs})
+    if lr_errs:
+        sys.exit('\n'.join(lr_errs))
     tech_ids = {t['id']: [] for t in techs}
     tech_main = {t['id']: [] for t in techs}
     manual, nomain, bad_tech, links = [], [], [], {}
@@ -370,7 +408,7 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
         if v and v != 2:
             e['v'] = v
         # 解法：管理表の「主な解法」「補助の解法」列（select_techniques を参照）
-        how, ms, main, errs = select_techniques(*technique_spec(p), e.get('tg', []), tag2tech, tname, places_of(p['field']), scope)
+        how, ms, main, errs = select_techniques(*technique_spec(p), e.get('tg', []), tag2tech, tname, places_of(p['field']), scope, human_links.get(p['id']))
         if 'techniques' in p:
             errs = ['旧形式の techniques が残っている（technique_main・technique_support に移す）'] + errs
         bad_tech += [f"{p['id']}: {x}" for x in errs]
@@ -432,6 +470,8 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
                     co[a][b] = co[a].get(b, 0) + 1
     srt = lambda ids: sorted(ids, key=lambda i: (lv[i], i))
     tout = [{**{k: v for k, v in t.items() if k not in ('tags', 'weak', 'review', 'autoLink')},
+             'status': TR.derived_status(t), 'reviewed': TR.rank(TR.derived_status(t)) >= TR.rank('physics-reviewed'),
+             'aspects': TR.summary(t), **({'lastReviewed': TR.last_reviewed(t)} if TR.last_reviewed(t) else {}),
              **({'stale': TR.stale_fields(t)} if TR.stale_fields(t) else {}), 'ids': srt(tech_ids[t['id']]), 'main': srt(tech_main[t['id']]),
              'with': [[b, n] for b, n in sorted(co[t['id']].items(), key=lambda x: -x[1]) if n >= 5][:3]} for t in techs]
     write_diagrams(content, out, version, {e['id'] for e in index}, {t['id'] for t in techs})
