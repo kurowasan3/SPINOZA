@@ -298,6 +298,9 @@ try {
       await page.locator('.tech-dl a.chip.tech').first().click(); await page.waitForTimeout(800);
       ok(page.url().includes('#tech=') && !page.url().endsWith('#tech=' + T.id), '関連する解法へ移れる');
     }
+    // SPINOZA：物理図（式から生成した SVG）がカードに出る
+    await page.goto(U + '#tech=normal-modes'); await page.waitForTimeout(1800);
+    ok(await page.locator('#tdiag .diagram svg').count() >= 1 && (await page.locator('#tdiag').innerText()).includes('基準振動'), '解法カードに物理図');
     // SPINOZA：確認の状態・使い分け・問題の絞り込み
     await page.goto(U + '#tech=' + T.id); await page.waitForTimeout(1500);
     ok(await page.locator('.tech-status').count() >= 1 || T.status === 'published', `確認の状態を表示（${T.status}）`);

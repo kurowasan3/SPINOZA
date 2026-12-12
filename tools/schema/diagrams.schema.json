@@ -1,0 +1,136 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "物理図（spinoza.diagrams/1）",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "diagrams"
+ ],
+ "properties": {
+  "schema": {
+   "const": "spinoza.diagrams/1"
+  },
+  "note": {
+   "type": "string"
+  },
+  "diagrams": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "type",
+     "title",
+     "caption",
+     "vars",
+     "file",
+     "method",
+     "source",
+     "license",
+     "status",
+     "problems",
+     "techniques",
+     "concepts"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+     },
+     "type": {
+      "enum": [
+       "mechanics",
+       "vector",
+       "field",
+       "circuit",
+       "wave",
+       "mode",
+       "thermo-cycle",
+       "distribution",
+       "potential",
+       "interference",
+       "spacetime",
+       "other"
+      ]
+     },
+     "title": {
+      "type": "string",
+      "minLength": 1
+     },
+     "caption": {
+      "type": "string",
+      "minLength": 1
+     },
+     "vars": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "prefixItems": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "string"
+        }
+       ],
+       "minItems": 2,
+       "maxItems": 2
+      }
+     },
+     "file": {
+      "type": "string",
+      "pattern": "^diagrams/[a-z0-9-]+\\.svg$"
+     },
+     "method": {
+      "type": "string",
+      "minLength": 1
+     },
+     "source": {
+      "type": "string",
+      "minLength": 1
+     },
+     "license": {
+      "enum": [
+       "own",
+       "licensed",
+       "public-domain",
+       "cc-by",
+       "unverified"
+      ]
+     },
+     "status": {
+      "enum": [
+       "draft",
+       "auto-checked",
+       "physics-reviewed",
+       "published"
+      ]
+     },
+     "problems": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "uniqueItems": true
+     },
+     "techniques": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "uniqueItems": true
+     },
+     "concepts": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "uniqueItems": true
+     }
+    }
+   }
+  }
+ }
+}

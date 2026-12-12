@@ -247,6 +247,58 @@ def spec_errors(p, tname):
     return errs
 
 
+UNSAFE_SVG = re.compile(r'<\s*script|\bon[a-z]+\s*=|(?:href|src)\s*=\s*"(?!#)|<\s*foreignObject|javascript:', re.I)
+
+
+def diagram_errors(doc, svgs, pids, tids):
+    """物理図の検査：ID の重複・関連問題と解法カードの参照・SVG の安全性（スクリプト・外部参照なし）・大きさ"""
+    errs, seen = [], set()
+    for d in doc.get('diagrams', []):
+        i = d.get('id', '?')
+        if i in seen:
+            errs.append(f'物理図 {i}: ID が重複')
+        seen.add(i)
+        for x in d.get('problems', []):
+            if x not in pids:
+                errs.append(f'物理図 {i}: 関連問題 {x} が無い')
+        for x in d.get('techniques', []):
+            if x not in tids:
+                errs.append(f'物理図 {i}: 解法カード {x} が無い')
+        sv = svgs.get(i)
+        if sv is None:
+            errs.append(f'物理図 {i}: SVG のファイル {d.get("file")} が無い')
+            continue
+        if UNSAFE_SVG.search(sv):
+            errs.append(f'物理図 {i}: SVG にスクリプト・外部参照・イベント属性がある')
+        if not sv.lstrip().startswith('<svg') or 'viewBox=' not in sv:
+            errs.append(f'物理図 {i}: SVG の形が違う（<svg … viewBox> で始める）')
+        if len(sv) > 60000:
+            errs.append(f'物理図 {i}: SVG が大きすぎる（{len(sv)} 文字）')
+    return errs
+
+
+def write_diagrams(content, out, version, pids, tids):
+    """content/diagrams.json と SVG → data/diagrams.json（SVG を中に入れる。画面の色の変数をそのまま使えるように）"""
+    dp = Path(content) / 'diagrams.json'
+    target = out / 'diagrams.json'
+    if not dp.exists():
+        if target.exists():
+            target.unlink()
+        return
+    doc = json.loads(dp.read_text(encoding='utf-8'))
+    svgs = {}
+    for d in doc.get('diagrams', []):
+        f = Path(content) / d.get('file', '')
+        if f.is_file():
+            svgs[d['id']] = f.read_text(encoding='utf-8')
+    errs = diagram_errors(doc, svgs, pids, tids)
+    if errs:
+        sys.exit('\n'.join(errs))
+    items = [{k: d[k] for k in ('id', 'type', 'title', 'caption', 'vars', 'status', 'problems', 'techniques', 'license') if k in d} | {'svg': svgs[d['id']]}
+             for d in doc['diagrams'] if d.get('status') != 'draft']
+    target.write_text(json.dumps({'dataVersion': version, 'diagrams': items}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+
+
 def build(content=ROOT / 'content', out=ROOT / 'data'):
     content, out = Path(content), Path(out)
     tax, meta, problems, files = load_content(content)
@@ -378,6 +430,7 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
     tout = [{**{k: v for k, v in t.items() if k not in ('tags', 'weak', 'review', 'autoLink')},
              **({'stale': TR.stale_fields(t)} if TR.stale_fields(t) else {}), 'ids': srt(tech_ids[t['id']]), 'main': srt(tech_main[t['id']]),
              'with': [[b, n] for b, n in sorted(co[t['id']].items(), key=lambda x: -x[1]) if n >= 5][:3]} for t in techs]
+    write_diagrams(content, out, version, {e['id'] for e in index}, {t['id'] for t in techs})
     (out / 'techniques.json').write_text(json.dumps({'dataVersion': version, 'groups': tdoc['groups'], 'kinds': tdoc.get('kinds', []),
                                                      'manual': sorted(manual), 'nomain': sorted(nomain), 'techniques': tout},
                                                     ensure_ascii=False, separators=(',', ':')), encoding='utf-8')

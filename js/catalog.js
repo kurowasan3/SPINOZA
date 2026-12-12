@@ -392,6 +392,24 @@ export function loadTechniques() {
   return techniques;
 }
 
+// ---------- 物理図（data/diagrams.json を初めて使うときに読む。tools/make_diagrams.py が式から生成） ----------
+let diagrams = null;
+export function loadDiagrams() {
+  if (!diagrams) {
+    diagrams = fetch('data/diagrams.json').then(r => (r.ok ? r.json() : { diagrams: [] }))
+      .then(d => {
+        const byTech = new Map(), byProblem = new Map();
+        for (const g of d.diagrams || []) {
+          for (const t of g.techniques || []) { if (!byTech.has(t)) byTech.set(t, []); byTech.get(t).push(g); }
+          for (const p of g.problems || []) { if (!byProblem.has(p)) byProblem.set(p, []); byProblem.get(p).push(g); }
+        }
+        return { list: d.diagrams || [], byTech, byProblem };
+      })
+      .catch(() => { diagrams = null; return { list: [], byTech: new Map(), byProblem: new Map() }; });
+  }
+  return diagrams;
+}
+
 // ---------- 問題セット（data/collections.json） ----------
 let collections = null;
 export async function loadCollections() {

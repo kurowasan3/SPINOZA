@@ -22,9 +22,9 @@ import { CARDS, cardById, problemById, unitById, subjectById } from './content.j
 import { review, retrievability, dayKey } from './scheduler.js';
 import {
   LEVELS, FIELDS, ENTRIES, META, fieldByKey, entryById, loadCatalog, ensureBodies, getBody,
-  subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, pickToday, similarTo, loadTechniques,
+  subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, pickToday, similarTo, loadTechniques, loadDiagrams,
 } from './catalog.js';
-import { techMeaningRows, techDetailsHTML, techStatusHTML, categoryName } from './techcard.js';
+import { techMeaningRows, techDetailsHTML, techStatusHTML, categoryName, diagramHTML } from './techcard.js';
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 
 const VERSION = '0.34.0';
@@ -423,6 +423,16 @@ function ctxFor(t) { if (!CTX.has(t.id)) CTX.set(t.id, makeCtx(t, entryById, TEC
 function techM(t) { return techMastery(state, t, entryById, Date.now(), ctxFor(t)); }
 function candidates() { return techCandidates(state, TECH.list, entryById, Date.now(), ctxFor); }
 
+// 答えを見たあと：この問題に結びつけた物理図（data/diagrams.json の problems）。#pdiag が出たときだけ
+function mountProblemDiagrams(pid) {
+  loadDiagrams().then(D => {
+    const box = $('#pdiag'), gs = D.byProblem.get(pid) || [];
+    if (!box || !gs.length || box.dataset.done) return;
+    box.dataset.done = '1';
+    box.innerHTML = `<details class="pdiag"><summary>関連する図（${gs.length}）</summary>${gs.map(g => diagramHTML(g, { text: techText, esc })).join('')}</details>`;
+    math(box);
+  });
+}
 function techChipsHTML(pid) {
   const ts = TECH && TECH.byProblem.get(pid);
   if (!ts || !ts.length) return '';
@@ -528,6 +538,7 @@ function renderTech(id) {
         ${techMeaningRows(t, { text: techText, esc })}
       </dl>
       ${techStatusHTML(t, { esc })}
+      <div id="tdiag"></div>
       ${techDetailsHTML(t, { text: techText, esc, fields: fieldByKey, entryById, resRow, techName: (id) => techText(techName(id)) })}
       ${t.pre.length + t.rec.length + next.length + alt.length + rel.length + withData.length ? `
       <h2>解法の位置づけ</h2>
@@ -578,6 +589,13 @@ function renderTech(id) {
     go(pickFromIds(t.ids, { levels: [+b.dataset.lv], size: pr.size, main: t.main }));
   }));
   $$('.tech-page .res-row').forEach(b => b.addEventListener('click', () => openIds([b.dataset.pid])));
+  // 物理図（あれば。読み込みは初めて使うときだけ）
+  loadDiagrams().then(D => {
+    const gs = D.byTech.get(t.id) || [], box = $('#tdiag');
+    if (!gs.length || !box || !box.isConnected) return;
+    box.innerHTML = `<h2>図</h2>${gs.map(g => diagramHTML(g, { text: techText, esc })).join('')}`;
+    math(box);
+  });
   // 問題の絞り込み（語・問題番号・主に使う問題だけ）。絞り込み中は 61問目以降も対象にし、当たった難易度を開く
   const tfq = $('#tfq'), tfm = $('#tfmain');
   const applyFilter = () => {
@@ -2028,6 +2046,7 @@ function renderWritten(step, e) {
       <div id="after"></div>`;
     math(fb);
     mountAnswerFigures(fb);
+    mountProblemDiagrams(e.id);
     addDisputeButtons();
     $$('#self button').forEach(btn => btn.addEventListener('click', () => grade(btn.dataset.g)));
     if (spec && !selfParts.length) grade(null);
@@ -2039,7 +2058,7 @@ function renderWritten(step, e) {
         <div class="qhtml sol">${solutionSections(formatSolution(b.s)) || '（解説なし）'}</div>
         ${b.af ? answerFigureHTML(b.af) : ''}
         ${b.k ? `<div class="keypoint"><b>核となるアイデア</b>${b.k}</div>` : ''}
-        ${techChipsHTML(e.id)}
+        ${techChipsHTML(e.id)}<div id="pdiag"></div>
         ${e.th || e.tg ? `<div class="methods">${e.th ? `<span class="chip plain">${e.th}</span>` : ''}${(e.tg || []).map(t => `<span class="chip plain">${esc(t)}</span>`).join('')}</div>` : ''}
         ${glossaryHTML(b.q + b.s + b.k)}
       </div>`;
@@ -2142,7 +2161,7 @@ function renderWritten(step, e) {
         ${similarTo(state, e.id, session.steps.map(st => st.pid), TECH && TECH.byProblem) ? `<button class="btn" id="similar">類題を1問追加</button>` : ''}
         <button class="btn primary" id="next">${session.i + 1 < session.steps.length ? '次へ' : '結果を見る'}</button>
       </div>`;
-    math(after); mountAnswerFigures(after);
+    math(after); mountAnswerFigures(after); mountProblemDiagrams(e.id);
     $('#similar')?.addEventListener('click', (ev) => addSimilar(e.id, ev.currentTarget));
     bindRecall(e.id, sg);
     $$('#feel button').forEach(btn => btn.addEventListener('click', () => {

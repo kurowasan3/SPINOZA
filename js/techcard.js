@@ -73,3 +73,12 @@ export function techDetailsHTML(t, { text, esc, fields, entryById, resRow, techN
   }
   return out.join('');
 }
+
+// 物理図（data/diagrams.json の1枚）。SVG は生成したもの（スクリプト・外部参照は build で検査済み）
+const DIAGRAM_STATUS = { 'auto-checked': '式から自動で描いた図です（人による確認はまだ）。', 'physics-reviewed': '', published: '' };
+export function diagramHTML(g, { text, esc }) {
+  const vars = (g.vars || []).map(([s, m]) => `<span class="dg-var"><b>${esc(s)}</b> ${esc(m)}</span>`).join('');
+  return `<figure class="diagram" id="dg-${esc(g.id)}">${g.svg}
+    <figcaption><b>${esc(g.title)}</b><span>${text(g.caption)}</span>${vars ? `<span class="dg-vars">${vars}</span>` : ''}
+    ${DIAGRAM_STATUS[g.status] ? `<span class="muted small">${esc(DIAGRAM_STATUS[g.status])}</span>` : ''}</figcaption></figure>`;
+}
