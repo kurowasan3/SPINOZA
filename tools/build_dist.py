@@ -3,6 +3,7 @@
 
     python3 tools/build_dist.py            # dist/ を作り直す
     python3 tools/build_dist.py OUT        # 出力先を変える
+    python3 tools/build_dist.py --commercial [OUT]   # 商用版：権利を確かめた問題だけ（既定の出力先 dist-commercial/）
 
 リポジトリを非公開にしたあとは、GitHub Pages（リポジトリ全体が配信される）ではなく、
 この dist/ だけを Cloudflare Pages などに置く。content/（正規データ）・tools/・tests/・docs/・supabase/ は配信しない。
@@ -22,7 +23,34 @@ import build_app_data as BA  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ['index.html', 'privacy.html', 'terms.html', 'manifest.webmanifest', 'sw.js']
 DIRS = ['css', 'js', 'vendor', 'icons']
-FORBIDDEN = ['content', 'tools', 'tests', 'docs', 'supabase', '.github', 'README.md']
+FORBIDDEN = ['content', 'tools', 'tests', 'docs', 'supabase', '.github', 'README.md', 'private']
+# 商用版に出してよい権利（docs/SPINOZA_DATA_MODEL.md §6.3）。unverified・excluded・欠けているものは出さない
+COMMERCIAL_RIGHTS = {'own', 'licensed', 'public-domain', 'cc-by'}
+
+
+def commercial_content(content, dst):
+    """content/ を dst に写し、商用に出せない問題を除く。問題セットからも除き、空になったセットは消す。
+    戻り値：(残した問題数, 除いた問題数)"""
+    content, dst = Path(content), Path(dst)
+    shutil.copytree(content, dst)
+    keep, drop = set(), 0
+    for f in sorted((dst / 'problems').glob('*.json')):
+        items = json.loads(f.read_text(encoding='utf-8'))
+        ok = [p for p in items if f.name == 'builtin.json' or (p.get('provenance') or {}).get('rights') in COMMERCIAL_RIGHTS]
+        drop += len(items) - len(ok)
+        keep |= {p['id'] for p in ok}
+        if ok:
+            f.write_text(json.dumps(ok, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+        else:
+            f.unlink()
+    for f in sorted((dst / 'collections').glob('*.json')) if (dst / 'collections').is_dir() else []:
+        c = json.loads(f.read_text(encoding='utf-8'))
+        c['items'] = [x for x in c.get('items', []) if x.get('id') in keep]
+        if c['items']:
+            f.write_text(json.dumps(c, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+        else:
+            f.unlink()
+    return len(keep), drop
 
 
 def supabase_origin():
@@ -72,7 +100,7 @@ Disallow: /
 """
 
 
-def build(out):
+def build(out, commercial=False):
     out = Path(out)
     if out.exists():
         shutil.rmtree(out)
@@ -81,16 +109,42 @@ def build(out):
         shutil.copy2(ROOT / f, out / f)
     for d in DIRS:
         shutil.copytree(ROOT / d, out / d, ignore=shutil.ignore_patterns('.*', '__pycache__'))
-    (out / 'data').mkdir()
-    for f in sorted((ROOT / 'data').glob('*.json')):
-        shutil.copy2(f, out / 'data' / f.name)
-    if (ROOT / 'data' / 'b').is_dir():   # 本文の塊（v0.32〜）
-        (out / 'data' / 'b').mkdir()
-        for f in sorted((ROOT / 'data' / 'b').glob('*.json')):
-            shutil.copy2(f, out / 'data' / 'b' / f.name)
+    note = None
+    if commercial:
+        # 商用版：権利を確かめた問題だけで data/ を作り直す（元の data/ は使わない）
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            kept, dropped = commercial_content(ROOT / 'content', Path(tmp) / 'content')
+            BA.build(Path(tmp) / 'content', out / 'data')
+        note = f'商用版：{kept}問を入れ、権利が未確認などの {dropped}問を除きました'
+    else:
+        (out / 'data').mkdir()
+        for f in sorted((ROOT / 'data').glob('*.json')):
+            shutil.copy2(f, out / 'data' / f.name)
+        if (ROOT / 'data' / 'b').is_dir():   # 本文の塊（v0.32〜）
+            (out / 'data' / 'b').mkdir()
+            for f in sorted((ROOT / 'data' / 'b').glob('*.json')):
+                shutil.copy2(f, out / 'data' / 'b' / f.name)
     (out / '_headers').write_text(headers_text(), encoding='utf-8')
     (out / 'robots.txt').write_text(ROBOTS, encoding='utf-8')
-    return check(out)
+    r = check(out)
+    if commercial:
+        r['problems'] += commercial_leaks(out)
+    r['note'] = note
+    return r
+
+
+def commercial_leaks(out):
+    """商用版の data/ に、商用に出せない問題が1問も無いことを確かめる"""
+    allowed = set()
+    for f in (ROOT / 'content' / 'problems').glob('*.json'):
+        for p in json.loads(f.read_text(encoding='utf-8')):
+            if f.name == 'builtin.json' or (p.get('provenance') or {}).get('rights') in COMMERCIAL_RIGHTS:
+                allowed.add(p['id'])
+    idx = json.loads((Path(out) / 'data' / 'index.json').read_text(encoding='utf-8'))
+    ids = [p['id'] for p in idx.get('problems', [])]
+    bad = [i for i in ids if i not in allowed]
+    return [f'商用版に権利を確かめていない問題 {len(bad)}問（例 {", ".join(bad[:5])}）'] if bad else []
 
 
 def check(out):
@@ -118,8 +172,12 @@ def check(out):
 
 
 if __name__ == '__main__':
-    out = sys.argv[1] if len(sys.argv) > 1 else ROOT / 'dist'
-    r = build(out)
+    commercial = '--commercial' in sys.argv
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    out = args[0] if args else ROOT / ('dist-commercial' if commercial else 'dist')
+    r = build(out, commercial)
+    if r.get('note'):
+        print(r['note'])
     for b in r['problems']:
         print('✗', b)
     print(f"dist：{r['files']}ファイル・{r['bytes'] / 1e6:.1f} MB → {out}")

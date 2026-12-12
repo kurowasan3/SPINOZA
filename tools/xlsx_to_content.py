@@ -33,10 +33,37 @@ HEADERS = {'ID': 'id', '作成日': 'date', '科目': 'subject', '分野': 'fiel
            '核となるアイデア': 'idea', '参考元（非公開）': 'source', '作成方法': 'method', '検証:二重解答': 'v1',
            '検証:SymPy等': 'v2', '検証:人間確認': 'v3', '検証済み': 'verified', 'タグ': 'tags', 'メモ': 'memo',
            '入力用の答え': 'input', '図の式': 'figure', '答えの図': 'answer_figures', '頻出度': 'value', '教育的価値': 'value',
-           '主な解法': 'technique_main', '補助の解法': 'technique_support', '解法': 'legacy_techniques'}
+           '主な解法': 'technique_main', '補助の解法': 'technique_support', '解法': 'legacy_techniques',
+           '出自': 'origin', '権利': 'rights', '改変': 'changes'}
 PRIVATE = {'source', 'memo'}          # 決して書き出さない列
 INCLUDE_METHOD = False                # 「作成方法」を公開データに入れるか（未決定のため入れない）
 SCHEMA = 'lemma.problem/1'
+# 出典・権利の公開の要約（docs/SPINOZA_DATA_MODEL.md §6.2）。書名・問題番号は「参考元（非公開）」にだけ書く
+ORIGINS = ('original', 'derived', 'imported', 'public')
+RIGHTS = ('own', 'licensed', 'public-domain', 'cc-by', 'unverified', 'excluded')
+CHANGES = ('numbers', 'setting', 'questions', 'symbolic', 'wording', 'combined')
+
+
+def parse_rights(rec):
+    """出自・権利・改変の列 → (provenance に足す dict, エラーの一覧)。
+    空のときは、参考元があれば derived、なければ original。権利は空なら unverified（商用版に出さない側に倒す）"""
+    errs, out = [], {}
+    origin = str(rec.get('origin') or '').strip() or ('derived' if rec.get('_has_source') else 'original')
+    rights = str(rec.get('rights') or '').strip() or 'unverified'
+    if origin not in ORIGINS:
+        errs.append(f'出自「{origin}」は {"・".join(ORIGINS)} のどれか')
+    if rights not in RIGHTS:
+        errs.append(f'権利「{rights}」は {"・".join(RIGHTS)} のどれか')
+    if origin == 'original' and rec.get('_has_source'):
+        errs.append('参考元があるのに出自が original（自作）になっている')
+    changes = [c.strip() for c in re.split(r'[,，、\s]+', str(rec.get('changes') or '')) if c.strip()]
+    bad = [c for c in changes if c not in CHANGES]
+    if bad:
+        errs.append(f'改変「{"・".join(bad)}」は {"・".join(CHANGES)} から選ぶ')
+    out['origin'], out['rights'] = origin, rights
+    if changes:
+        out['changes'] = sorted(set(changes), key=CHANGES.index)
+    return out, errs
 
 
 class ImportFailure(Exception):
@@ -58,6 +85,8 @@ def read_sheet(src):
             continue
         rec = {k: None for k in HEADERS.values() if k not in PRIVATE}
         rec.update({k: v for k, v in zip(cols, r) if k and k not in PRIVATE})
+        # 参考元は中身を捨て、「あるかどうか」だけ残す（出自の既定値に使う）
+        rec['_has_source'] = any(k == 'source' and str(v or '').strip() for k, v in zip(cols, r))
         rec['_row'] = n
         rec['_cols'] = have
         recs.append(rec)
@@ -323,6 +352,7 @@ def to_problem(rec, key, issues):
         issues.append('date-unreadable')
     if INCLUDE_METHOD and rec['method']:
         prov['method'] = str(rec['method'])
+    prov.update(rec.get('_rights') or {})
     p['provenance'] = prov
     q = {'status': 'hidden' if '非表示' in raw_tags else 'published', 'checks': checks,
          'verified': rec['verified'] == '✓' or all(checks.values())}
@@ -350,6 +380,13 @@ def convert(src, content=ROOT / 'content', new_fields=False):
             raise ImportFailure(f'管理表に「主な解法」「補助の解法」の列がありません。取り込むと content の明示の指定 {len(have)}問'
                                 f'（{"・".join(have[:5])}{" など" if len(have) > 5 else ""}）が消えるので止めました。'
                                 '列のある管理表（tools/xlsx_technique_columns.py で作れます）で取り込んでください')
+    if recs and 'rights' not in recs[0]['_cols']:
+        # 権利の列が無い管理表で取り込むと、自作（own）の問題まで unverified になる。content に権利があれば止める
+        have = sum(1 for f in (content / 'problems').glob('*.json') if f.name != 'builtin.json'
+                   for p in json.loads(f.read_text(encoding='utf-8')) if (p.get('provenance') or {}).get('rights'))
+        if have:
+            raise ImportFailure(f'管理表に「出自」「権利」の列がありません。取り込むと content の権利の記入 {have}問が変わるので止めました。'
+                                'python3 tools/make_xlsx.py で列のある管理表を作り直してください')
     for rec in recs:
         pid = str(rec['id']).strip()
         where = f'{pid}（{rec["_row"]}行目）'
@@ -377,6 +414,11 @@ def convert(src, content=ROOT / 'content', new_fields=False):
             errors += [f'{where}: {x}' for x in terrs]
             continue
         rec['_tech'] = tech
+        rights, rerrs = parse_rights(rec)
+        if rerrs:
+            errors += [f'{where}: {x}' for x in rerrs]
+            continue
+        rec['_rights'] = rights
         issues = []
         out.setdefault(key, []).append(to_problem(rec, key, issues))
         if issues:

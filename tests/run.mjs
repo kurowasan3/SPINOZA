@@ -15,6 +15,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'lemma-'));
 const steps = [
   ['データの監査（ID の重複・消えた ID・一覧と本文の一致）', py, ['tools/audit_data.py']],
   ['正規データの Schema', py, ['tools/check_schema.py']],
+  ['出典・権利の監査（origin・rights の欠け・自作でないのに own）', py, ['tools/audit_rights.py']],
   ['content/ から data/ を作り直すと同じになる', py, ['-c', `
 import json, sys, subprocess
 sys.path.insert(0, 'tools')

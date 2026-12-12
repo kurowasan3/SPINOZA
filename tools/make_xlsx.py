@@ -21,7 +21,7 @@ from physics_fields import SUBJECTS, LEVELS, SHEET_ORDER  # noqa: E402
 
 COLS = ['ID', '作成日', '科目', '分野', '単元・テーマ', '難易度', '想定時間(分)', '問題文（LaTeX）', '答え', '解答・解説',
         '核となるアイデア', '参考元（非公開）', '作成方法', '検証:二重解答', '検証:SymPy等', '検証:人間確認', '検証済み', 'タグ', 'メモ',
-        '入力用の答え']
+        '入力用の答え', '出自', '権利', '改変']
 WIDTH = {'ID': 13, '作成日': 11, '科目': 12, '分野': 20, '単元・テーマ': 26, '難易度': 7, '想定時間(分)': 8,
          '問題文（LaTeX）': 60, '答え': 34, '解答・解説': 60, '核となるアイデア': 34, 'タグ': 18, '入力用の答え': 34}
 HEAD = PatternFill('solid', fgColor='1F3478')
@@ -60,10 +60,11 @@ def main():
             code, fno, n = pid.rsplit('-', 2)
             counter[(code, int(fno))] = max(counter.get((code, int(fno)), 0), int(n))
     # 管理表が無いとき（新しい環境など）も、new/*.json の id と content/ の作成日で同じ ID・作成日を保つ
-    created = {}
+    created, provs = {}, {}
     for f in (HERE.parent / 'content' / 'problems').glob('*.json'):
         for pr in json.loads(f.read_text(encoding='utf-8')):
             created[pr['id']] = (pr.get('provenance') or {}).get('created')
+            provs[pr['id']] = pr.get('provenance') or {}
     for it in items:
         pid = it.get('id')
         if pid and pid not in byid:
@@ -90,7 +91,10 @@ def main():
                '難易度': it['level'], '想定時間(分)': it['minutes'], '問題文（LaTeX）': it['q'], '答え': it['answer'],
                '解答・解説': it['solution'], '核となるアイデア': it['idea'], '参考元（非公開）': '', '作成方法': 'AI作成',
                '検証:二重解答': '', '検証:SymPy等': '✓', '検証:人間確認': '', '検証済み': '', 'タグ': it['tags'],
-               'メモ': '', '入力用の答え': it['input']}
+               'メモ': '', '入力用の答え': it['input'],
+               # 出典・権利の公開の要約（content にあればそれ、無ければ空＝取り込み時に参考元の有無から決まる）
+               '出自': provs.get(pid, {}).get('origin', ''), '権利': provs.get(pid, {}).get('rights', ''),
+               '改変': ', '.join(provs.get(pid, {}).get('changes', []))}
         pv = private.get(it.get('tid') or '')
         if pv:
             ck = pv.get('checks') or {}
@@ -110,6 +114,13 @@ def main():
                         error='難易度は 0〜4')
     ws.add_data_validation(dv)
     dv.add(f'F2:F{max(ws.max_row, 2000)}')
+    last = max(ws.max_row, 2000)
+    for col, opts in (('出自', 'original,derived,imported,public'),
+                      ('権利', 'own,licensed,public-domain,cc-by,unverified,excluded')):
+        letter = ws.cell(1, COLS.index(col) + 1).column_letter
+        v = DataValidation(type='list', formula1=f'"{opts}"', showErrorMessage=True, error=f'{col}は {opts} のどれか')
+        ws.add_data_validation(v)
+        v.add(f'{letter}2:{letter}{last}')
 
     wf = wb.create_sheet('分野一覧')
     wf.append(['科目', '分野', '科目記号', '分野番号', '問題数'])

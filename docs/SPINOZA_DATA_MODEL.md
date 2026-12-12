@@ -223,6 +223,13 @@ JSON Schema は `tools/schema/` に足し、`tools/check_schema.py` で検査す
 
 `tools/build_dist.py --commercial`：`rights` が `own`・`licensed`・`public-domain`・`cc-by` の問題だけを出す。`unverified` を商用版に出さない。今の 7,650問は `derived` かつ `unverified` から始める。
 
+### 6.4 実装（PHASE 1-1 で済）
+
+- `tools/migrate_provenance.py`：`private/sources.json` → `private/provenance.json`（出典 34件・出典のある問題 7,650問）。content の `provenance.origin`・`rights` を入れる（既にある値は上書きしない）。
+- 管理表に「出自」「権利」「改変」の列（`make_xlsx.py` が content から書き、`xlsx_to_content.py` が読む）。空なら、参考元があれば `derived`、なければ `original`。権利は空なら `unverified`。列の無い古い管理表は取り込みを止める。参考元の中身は読まず、「あるかどうか」だけ使う。
+- `tools/audit_rights.py`（テストに登録）・`tools/build_dist.py --commercial`（出力 `dist-commercial/`。今は 1,773問・118分野）。
+- 出典の許諾・商用の可否（`works[].license`・`commercialUse`）はすべて `unknown`。人が出典ごとに確かめて書き換える。
+
 ## 7. アプリ用の索引（`data/graph/`、新・遅延読み込み）
 
 | ファイル | 中身 | 読むとき |

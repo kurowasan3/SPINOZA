@@ -224,7 +224,39 @@
           "type": "string"
         },
         "rights": {
-          "type": "string"
+          "enum": [
+            "own",
+            "licensed",
+            "public-domain",
+            "cc-by",
+            "unverified",
+            "excluded"
+          ],
+          "description": "商用版（build_dist.py --commercial）に出すのは own・licensed・public-domain・cc-by だけ"
+        },
+        "origin": {
+          "enum": [
+            "original",
+            "derived",
+            "imported",
+            "public"
+          ],
+          "description": "original 自作／derived 類題・翻案／imported 他の教材そのまま／public 公開教材"
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "numbers",
+              "setting",
+              "questions",
+              "symbolic",
+              "wording",
+              "combined"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "元の問題からの改変（derived のとき）"
         }
       }
     },

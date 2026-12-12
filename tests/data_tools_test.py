@@ -189,6 +189,25 @@ edit_body(DIST / 'data', 'EM-02-374', 'q', lambda v: v + 'X', rehash=False)
 e = BD.check(DIST)['problems']
 ok(any('ハッシュ' in x for x in e), 'build_dist の検査：ハッシュの合わない塊を見つける')
 
+# ---------- build_dist --commercial：権利を確かめていない問題を出さない ----------
+own = sum(1 for f in (ROOT / 'content' / 'problems').glob('*.json') for p in json.loads(f.read_text(encoding='utf-8'))
+          if (p.get('provenance') or {}).get('rights') in BD.COMMERCIAL_RIGHTS)
+CD_ = TMP / 'dist-commercial'
+res = BD.build(CD_, commercial=True)
+ok(res['problems'] == [], f'build_dist --commercial：問題なし（{res["problems"][:3]}）')
+cidx = json.loads((CD_ / 'data' / 'index.json').read_text(encoding='utf-8'))
+ok(cidx['count'] == own and 0 < own < idx['count'], f'商用版は権利を確かめた {own}問だけ（全 {idx["count"]}問のうち）')
+cids = {p['id'] for p in cidx['problems']}
+for f in (CD_ / 'data').glob('collections.json'):
+    cols = json.loads(f.read_text(encoding='utf-8'))
+    items = [i for c in (cols if isinstance(cols, list) else cols.get('collections', [])) for i in c.get('items', c.get('ids', []))]
+    ok(all((i['id'] if isinstance(i, dict) else i) in cids for i in items), '商用版の問題セットに除いた問題が残っていない')
+# 漏れの検査が働くこと：除くべき問題を index に戻すと見つける
+first_bad = next(p['id'] for p in idx['problems'] if p['id'] not in cids)
+cidx['problems'].append({'id': first_bad})
+(CD_ / 'data' / 'index.json').write_text(json.dumps(cidx, ensure_ascii=False), encoding='utf-8')
+ok(any('権利を確かめていない' in x for x in BD.commercial_leaks(CD_)), '商用版の検査：権利が未確認の問題の混入を見つける')
+
 # ---------- validate_new：data/ が欠けていれば既存との照合をせずに中止 ----------
 new_item = TMP / 'new.json'
 new_item.write_text(json.dumps([{'subject': '数I', 'field': '2次関数', 'level': 0, 'theme': 't', 'minutes': 5, 'q': '$1+1$ を計算せよ。',
