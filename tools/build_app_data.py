@@ -292,10 +292,14 @@ def write_diagrams(content, out, version, pids, tids):
         if f.is_file():
             svgs[d['id']] = f.read_text(encoding='utf-8')
     errs = diagram_errors(doc, svgs, pids, tids)
-    if errs:
-        sys.exit('\n'.join(errs))
-    items = [{k: d[k] for k in ('id', 'type', 'title', 'caption', 'vars', 'status', 'problems', 'techniques', 'license') if k in d} | {'svg': svgs[d['id']]}
-             for d in doc['diagrams'] if d.get('status') != 'draft']
+    fatal = [x for x in errs if '関連問題' not in x and '解法カード' not in x]
+    if fatal:
+        sys.exit('\n'.join(fatal))
+    # 無い問題・カードへの参照は落として書き出す（一部の問題だけで作るときのため）。正規のデータでは make_diagrams.py --check が誤りにする
+    WARN.extend(x for x in errs if x not in fatal)
+    items = [{k: d[k] for k in ('id', 'type', 'title', 'caption', 'vars', 'status', 'license') if k in d}
+             | {'problems': [x for x in d.get('problems', []) if x in pids], 'techniques': [x for x in d.get('techniques', []) if x in tids], 'svg': svgs[d['id']]}
+             for d in doc['diagrams'] if d.get('status') != 'draft' and d['id'] in svgs]
     target.write_text(json.dumps({'dataVersion': version, 'diagrams': items}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 
 

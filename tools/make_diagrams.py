@@ -331,6 +331,10 @@ def build():
     return doc, files
 
 
+def files_by_id(doc, files):
+    return {d['id']: files[Path(d['file']).name] for d in doc['diagrams'] if Path(d['file']).name in files}
+
+
 def main():
     doc, files = build()
     out = json.dumps(doc, ensure_ascii=False, indent=1) + '\n'
@@ -340,6 +344,14 @@ def main():
             bad.append('diagrams.json')
         if bad:
             sys.exit(f'物理図が生成したものと違う：{bad} → python3 tools/make_diagrams.py')
+        # 参照先と SVG の検査（正規のデータに対して）
+        sys.path.insert(0, str(ROOT / 'tools'))
+        from build_app_data import diagram_errors
+        pids = {e['id'] for e in json.loads((ROOT / 'data' / 'index.json').read_text(encoding='utf-8'))['problems']}
+        tids = {t['id'] for t in json.loads((ROOT / 'content' / 'techniques.json').read_text(encoding='utf-8'))['techniques']}
+        errs = diagram_errors(doc, files_by_id(doc, files), pids, tids)
+        if errs:
+            sys.exit('\n'.join(errs))
         print(f'物理図 {len(files)}枚：生成したものと一致')
         return
     DIR.mkdir(parents=True, exist_ok=True)
