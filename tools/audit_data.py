@@ -145,6 +145,17 @@ def audit(xlsx=None):
         for n, c in names.items():
             if c > 1:
                 E.append(f'taxonomy.json に同じ分野名が2回ある: {n}')
+        snames = {s['name'] for s in tax.get('subjects', [])}
+        tfield = {f['key']: f for f in tax['fields']}
+        for f in tax['fields']:
+            if f['subject'] not in snames:
+                E.append(f'分野 {f["key"]} の科目「{f["subject"]}」が taxonomy.json の subjects にない')
+            if not f.get('idPrefix'):
+                E.append(f'分野 {f["key"]} に idPrefix がない')
+        for stem, p in content:
+            t = tfield.get(p['field'])
+            if stem != 'builtin' and t and t.get('idPrefix') and not p['id'].startswith(t['idPrefix'] + '-'):
+                E.append(f'{p["id"]}: 分野 {p["field"]} の idPrefix {t["idPrefix"]} と合わない')
         for f in idx['fields']:
             t = next((x for x in tax['fields'] if x['key'] == f['key']), None)
             if not t or (t['subject'], t['name']) != (f['subject'], f['name']):

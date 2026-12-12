@@ -23,7 +23,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from physics_fields import SUBJECT_KEY  # noqa: E402  科目の一覧は physics_fields.py（SPINOZA）
+from physics_fields import SUBJECT_KEY, SUBJECTS  # noqa: E402  科目の一覧は physics_fields.py（SPINOZA）
 # 見出しの名前 → 内部の名前（列の順番が変わっても読めるように、見出しで探す）
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_app_data import NO_MAIN, NO_SUPPORT  # noqa: E402
@@ -251,9 +251,19 @@ class Taxonomy:
         """新しい分野を末尾に足す。ID は「科目記号-通し番号」で、これまでの最大の次。消した番号は再利用しない。"""
         used = [int(f['key'].rsplit('-', 1)[1]) for f in self.data['fields']] + self.data.get('retiredNumbers', [])
         key = f'{SUBJECT_KEY[subject]}-{max(used) + 1:02d}'
-        f = {'key': key, 'subject': subject, 'name': field, 'idPrefix': None,
+        # 問題 ID の頭（make_xlsx.py と同じ規則：科目記号-科目の中での分野の番号）
+        try:
+            prefix = f"{SUBJECT_KEY[subject]}-{SUBJECTS[subject][1].index(field) + 1:02d}"
+        except (KeyError, ValueError):
+            prefix = None
+        f = {'key': key, 'subject': subject, 'name': field, 'idPrefix': prefix,
              'order': max(x['order'] for x in self.data['fields']) + 1}
         self.data['fields'].append(f)
+        # 新しい科目なら科目の一覧にも足す（v0.6 で生物物理学・場の量子論が漏れていた）
+        if not any(x['name'] == subject for x in self.data['subjects']):
+            subs = self.data['subjects']
+            at = next((i for i, x in enumerate(subs) if x['id'] == 'X'), len(subs))   # 「融合」は最後のまま
+            subs.insert(at, {'id': SUBJECT_KEY[subject], 'name': subject})
         self.by_name[(subject, field)] = f
         return key
 

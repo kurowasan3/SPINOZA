@@ -21,7 +21,7 @@ export function freshState() {
   return {
     cards: {}, problems: {}, pstat: {}, log: [], explains: {}, bookmarks: {},
     settings: { size: 6, newPerDay: 3 },
-    practice: { fields: null, levels: [0, 1, 2, 3, 4, 5], size: 8 }, lv0: 1,
+    practice: { fields: null, levels: [0, 1, 2, 3, 4], size: 8 }, lv0: 1,
     schema: SCHEMA,
     newIntroduced: null, streak: { last: null, count: 0 },
     graphExprs: null, graphCExprs: null, graphVExprs: null,
@@ -60,7 +60,7 @@ export const MIGRATIONS = [
   { from: 3, up: (s) => ({ ...s, practice: legacyPractice(s), schema: 4 }) },
 ];
 function legacyPractice(s) {
-  return { fields: null, levels: [0, 1, 2, 3, 4, 5], size: (isObj(s.practice) && Number.isInteger(s.practice.size) && s.practice.size) || 8 };
+  return { fields: null, levels: [0, 1, 2, 3, 4], size: (isObj(s.practice) && Number.isInteger(s.practice.size) && s.practice.size) || 8 };
 }
 export const PATCHES = [
   // v0.6 で「基礎」(0) を追加：全段階を選んでいた人は基礎も含める

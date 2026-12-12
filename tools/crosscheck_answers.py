@@ -24,7 +24,7 @@ from make_input_answers import split_answer, split_top  # noqa: E402
 GREEK_NAME = {'α': 'alpha', 'β': 'beta', 'γ': 'gamma', 'δ': 'delta', 'θ': 'theta', 'φ': 'phi', 'ω': 'omega',
               'λ': 'lambda_', 'μ': 'mu', 'ρ': 'rho', 'σ': 'sigma', 'τ': 'tau', 'ψ': 'psi', 'ξ': 'xi', 'η': 'eta',
               'ζ': 'zeta', 'ι': 'iota', 'κ': 'kappa', 'ν': 'nu', 'ε': 'epsilon', 'χ': 'chi',
-              'Γ': 'Gamma', 'Δ': 'Delta', 'Θ': 'Theta', 'Λ': 'Lambda', 'Σ': 'Sigma', 'Φ': 'Phi', 'Ψ': 'Psi', 'Ω': 'Omega'}
+              'π': 'pi', 'Γ': 'Gamma', 'Δ': 'Delta', 'Θ': 'Theta', 'Λ': 'Lambda', 'Σ': 'Sigma', 'Φ': 'Phi', 'Ψ': 'Psi', 'Ω': 'Omega'}
 TRANS = standard_transformations + (convert_xor, split_symbols, implicit_multiplication_application)
 
 
@@ -101,14 +101,17 @@ def clean_tex(t):
     t = re.sub(r'\\(,|;|\s)*\\(mathrm|text)\{\s*(?:[a-zA-Zμ°Ω/^\-0-9\s\\\{\}]*?)\}\s*$', '', t)   # 末尾の単位
     t = re.sub(r'(?:\\,|\\;|\\ |\s)+\\(?:mathrm|text)\{(?:[^{}]|\{[^{}]*\})*\}\s*$', '', t)   # 末尾の単位（括弧・\\, を含んでもよい）
     t = re.sub(r'\\mathrm\{([A-Za-z0-9]+)\}', r'\1', t)
-    t = re.sub(r'\\(left|right|bigl|bigr|Bigl|Bigr|displaystyle|boldsymbol|mathrm|,|;|!|quad|qquad)\b\s*', ' ', t)
+    t = re.sub(r'\\(left|right|[bB]igg?[lrm]?|displaystyle|boldsymbol|mathrm|quad|qquad)(?![a-zA-Z])\s*', ' ', t)
+    t = re.sub(r'\\[,;:!>]\s*', ' ', t)   # 細い空白（\, の「,」を区切りと読まない）
     t = re.sub(r'\\text\{[^}]*\}', ',', t)
     t = t.replace('\\ ', ' ').replace('\\dfrac', '\\frac').replace('\\tfrac', '\\frac')
     t = t.replace('\\leqq', '\\le').replace('\\geqq', '\\ge').replace('\\cdot', '\\times')
     t = re.sub(r'\^\s*\{?\\circ\}?\s*(\\mathrm\{C\}|\\mathrm\{K\})?', '', t)
     t = t.replace('\\{', '(').replace('\\}', ')')
     t = re.sub(r'\\(pi|varphi|phi|theta|vartheta|alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|kappa|lambda|mu|nu|xi|rho|sigma|tau|chi|psi|omega|hbar|Gamma|Delta|Theta|Lambda|Sigma|Phi|Psi|Omega)\s*\(', r'\\\1 \\times (', t)
-    t = re.sub(r'(?<![\\a-zA-Z])d(?![a-zA-Z_])', r'\\mathit{d}', t)   # 単独の d は微分記号でなく変数
+    # 単独の d・d の後に1文字（dx）は微分記号でなく変数の掛け算
+    t = re.sub(r'(?<![\\a-zA-Z])d(?=[a-zA-Z](?![a-zA-Z_{]))', r'\\mathit{d} ', t)
+    t = re.sub(r'(?<![\\a-zA-Z{])d(?![a-zA-Z_])', r'\\mathit{d}', t)
     # \sin^4(\theta/2) → (\sin(\theta/2))^4（parse_latex が読めない形を直す）
     t = re.sub(r'\\(sin|cos|tan|sinh|cosh|tanh|cot)\s*\^\s*\{?(\d+)\}?\s*\(([^()]*)\)', r'(\\\1(\3))^{\2}', t)
     t = paren_mul(t)   # n(n-1)、aT(L_1-L_0)、wx(L-x) は掛け算（\\sin( などの命令は除く）
