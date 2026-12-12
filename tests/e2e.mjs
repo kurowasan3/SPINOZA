@@ -298,8 +298,47 @@ try {
       await page.locator('.tech-dl a.chip.tech').first().click(); await page.waitForTimeout(800);
       ok(page.url().includes('#tech=') && !page.url().endsWith('#tech=' + T.id), '関連する解法へ移れる');
     }
+    // SPINOZA：確認の状態・使い分け・問題の絞り込み
+    await page.goto(U + '#tech=' + T.id); await page.waitForTimeout(1500);
+    ok(await page.locator('.tech-status').count() >= 1 || T.status === 'published', `確認の状態を表示（${T.status}）`);
+    if ((T.compare || []).length) ok(await page.locator('h2', { hasText: '使い分け' }).count() === 1, '使い分けの節');
+    if (await page.locator('#tfq').count()) {
+      const target = T.main[T.main.length - 1];
+      await page.fill('#tfq', target); await page.waitForTimeout(300);
+      const vis = await page.locator('.tech-lv .res-row:not([hidden])').count();
+      ok(vis === 1 && (await page.locator('#tfn').innerText()).includes('1問'), `問題番号で絞り込める（${vis}）`);
+      await page.fill('#tfq', ''); await page.check('#tfmain'); await page.waitForTimeout(300);
+      const sec = await page.locator('.tech-lv .res-row:not([hidden])[data-main="0"]').count();
+      ok(sec === 0, '「主に使う問題だけ」で補助の問題を隠す');
+    }
     await page.goto(U + '#settings'); await page.waitForTimeout(800);
     await page.click('#amode [data-m="self"]'); await page.waitForTimeout(300);
+    // 解法のヒント（答えの前に段階的に）：検索から1問だけ開く（解法カードからの演習ではない）
+    {
+      const hp = T.main[0];
+      const page = await newPage({ state: { settings: { answer: 'self' } } });   // 記録を分ける（下の「学習中」の検査に影響させない）
+      await page.goto(U + '#search=' + hp); await page.waitForTimeout(1500);
+      await page.locator('.res-row[data-pid="' + hp + '"]').first().click(); await page.waitForTimeout(1500);
+      const c0 = await page.locator('#thint').count();
+      ok(c0 === 1, `答えの前に「解法のヒント」のボタン（${hp}）`);
+      if (c0) {
+        await page.click('#thint'); await page.waitForTimeout(300);
+        const h1 = await page.locator('#hints').innerText();
+        ok(h1.includes('種類') && !h1.includes(TN), `ヒント1は種類だけで、解法の名前は出さない（${h1.slice(0, 40)}）`);
+        await page.click('#thint'); await page.waitForTimeout(300);
+        ok((await page.locator('#hints').innerText()).includes(TN), 'ヒント2で解法の名前');
+        await page.click('#thint'); await page.waitForTimeout(300);
+        ok(await page.locator('#thint').count() === 0, 'ヒント3で終わり');
+        await page.locator('#conf button').nth(1).click(); await page.click('#reveal'); await page.waitForTimeout(600);
+        await page.locator('#self button[data-g="full"]').click(); await page.waitForTimeout(500);
+        const last = await page.evaluate(() => JSON.parse(localStorage.getItem('lemma-physics.v1')).log.at(-1));
+        ok(last.k === 't' && last.th === 3 && last.h === 1, `解法の名前を見て解いた記録に k:t・th:3（${JSON.stringify(last)}）`);
+        ok(await page.locator('#recall').count() === 0, '解法のヒントを見た問題では、解法が浮かんだかを聞かない');
+        await page.click('#quit'); await page.waitForTimeout(500);
+      }
+      ok(page.errors.length === 0, `ページのエラーなし（解法のヒント） ${page.errors}`);
+      await page.close();
+    }
     await page.goto(U + '#tech=' + T.id); await page.waitForTimeout(1500);
     await page.click('#tgo'); await page.waitForTimeout(1500);
     const pid = await page.evaluate(() => JSON.parse(localStorage.getItem('lemma-physics.session.v1')).steps[0].pid);

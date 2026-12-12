@@ -555,14 +555,16 @@ function renderTech(id) {
         <p class="muted small" style="margin:8px 0 0">ホームで選んでいる難易度（${pr.levels.map(l => LEVELS[l]).join('・') || 'なし'}）の中から、この解法を主に使う問題を、まだ解いていないものからやさしい順に出します。ここから解いた結果は「解法を知らされて解いた」として記録し、習得の判定では区別します。</p>
       </div>
       <h2>この解法を使う問題</h2>
-      <p class="muted small" style="margin:-4px 0 6px">主に使う ${t.main.length}問・補助的に使う ${t.ids.length - t.main.length}問。${TECH.manual.size ? '' : '問題のタグから自動で結びつけています。'}</p>
+      <p class="muted small" style="margin:-4px 0 6px">主に使う ${t.main.length}問・補助的に使う ${t.ids.length - t.main.length}問。${TECH.manual.size ? '' : '問題のタグから自動で結びつけています（分野をまたぐ結びつきの一部は人の確認待ち）。'}</p>
+      ${t.ids.length > 8 ? `<div class="tech-filter"><input type="search" id="tfq" placeholder="この解法の問題を絞り込む（語・問題番号）" autocomplete="off" aria-label="この解法の問題を絞り込む">
+        <label class="small"><input type="checkbox" id="tfmain"> 主に使う問題だけ</label><span class="muted small" id="tfn"></span></div>` : ''}
       ${Object.keys(byLv).length ? Object.keys(byLv).map(Number).sort((a, b) => a - b).map(lv => {
         const es = byLv[lv];
         const solvedN = es.filter(e => state.problems[e.id]).length;
         return `<details class="tech-lv">
-          <summary><span class="chip lv${lv}">${LEVELS[lv]}</span> ${es.length}問<span class="muted small">（解いた ${solvedN}）</span><button class="btn small" data-lv="${lv}">解く</button></summary>
-          <div class="results">${es.slice(0, 60).map(e => resRow(e, mainSet.has(e.id) ? '' : '補助')).join('')}</div>
-          ${es.length > 60 ? `<p class="muted small">ほか ${es.length - 60}問（「解く」ではすべてから選びます）</p>` : ''}
+          <summary><span class="chip lv${lv}">${LEVELS[lv]}</span>${lv <= 1 ? '<span class="muted small">基礎</span>' : lv >= 3 ? '<span class="muted small">発展</span>' : ''} ${es.length}問<span class="muted small">（解いた ${solvedN}）</span><button class="btn small" data-lv="${lv}">解く</button></summary>
+          <div class="results">${es.map((e, i) => resRow(e, mainSet.has(e.id) ? '' : '補助').replace('<button class="res-row"', `<button class="res-row${i >= 60 ? ' tf-more' : ''}" data-main="${mainSet.has(e.id) ? 1 : 0}"${i >= 60 ? ' hidden' : ''}`)).join('')}</div>
+          ${es.length > 60 ? `<p class="muted small tf-morenote">ほか ${es.length - 60}問（絞り込むと全体から探します。「解く」ではすべてから選びます）</p>` : ''}
         </details>`;
       }).join('') : '<p class="muted">この解法に結びついた問題はまだありません。</p>'}
     </div>`;
@@ -576,6 +578,27 @@ function renderTech(id) {
     go(pickFromIds(t.ids, { levels: [+b.dataset.lv], size: pr.size, main: t.main }));
   }));
   $$('.tech-page .res-row').forEach(b => b.addEventListener('click', () => openIds([b.dataset.pid])));
+  // 問題の絞り込み（語・問題番号・主に使う問題だけ）。絞り込み中は 61問目以降も対象にし、当たった難易度を開く
+  const tfq = $('#tfq'), tfm = $('#tfmain');
+  const applyFilter = () => {
+    const q = (tfq.value || '').trim().toLowerCase(), onlyMain = tfm.checked, active = !!q || onlyMain;
+    let n = 0;
+    $$('.tech-lv').forEach(d => {
+      let hit = 0;
+      d.querySelectorAll('.res-row').forEach(r => {
+        const ok = (!q || r.textContent.toLowerCase().includes(q) || r.dataset.pid.toLowerCase().includes(q)) && (!onlyMain || r.dataset.main === '1');
+        r.hidden = active ? !ok : r.classList.contains('tf-more');
+        if (ok) hit++;
+      });
+      const note = d.querySelector('.tf-morenote');
+      if (note) note.hidden = active;
+      if (active) d.open = hit > 0;
+      n += hit;
+    });
+    $('#tfn').textContent = active ? `${n}問` : '';
+  };
+  tfq?.addEventListener('input', applyFilter);
+  tfm?.addEventListener('change', applyFilter);
 }
 
 // 想起の内訳（解法カード）。答えていない回は「未回答」として別に数える
@@ -1735,7 +1758,8 @@ function renderWritten(step, e) {
   const useChoice = mode === 'choice' && !!spec && Array.isArray(b.ch) && b.ch.some(Boolean);
   const t0 = Date.now();
   currentFigure = b.fg ? { fg: b.fg, revealed: () => !!a.revealed } : null;
-  const a = { conf: null, hint: false, revealed: false, sg: null, feel: null, log: null, min: null, attempts: 0, results: null, firstAllOk: null, disputes: [] };
+  const a = { conf: null, hint: false, techHint: 0, revealed: false, sg: null, feel: null, log: null, min: null, attempts: 0, results: null, firstAllOk: null, disputes: [] };
+  const tHint = techHintCard(e.id);   // 解法のヒント（段階的。答えの前だけ）
   // 入力欄の状態：fields[k] = { f, part, mode: 'plain'|'cases', text, rows }
   const fields = [];
   if (spec) spec.parts.forEach((p, pi) => p.fields.forEach(f => fields.push({ f, part: p.n, pi, mode: 'plain', text: '', rows: [{ cond: '', val: '' }, { cond: '', val: '' }] })));
@@ -1913,7 +1937,8 @@ function renderWritten(step, e) {
   function actions() {
     const box = $('#actions');
     if (a.revealed) { box.innerHTML = ''; return; }
-    const hintBtn = b.k && !a.hint ? `<button class="btn ghost" id="hint">${ICON.hint} ヒント：考え方</button>` : '';
+    const hintBtn = (b.k && !a.hint ? `<button class="btn ghost" id="hint">${ICON.hint} ヒント：考え方</button>` : '') +
+      (tHint && a.techHint < 3 ? `<button class="btn ghost" id="thint">${ICON.hint} ${TECH_HINT_LABEL[a.techHint]}</button>` : '');
     if (!spec) {
       box.innerHTML = `${hintBtn}<button class="btn primary" id="reveal" ${a.conf ? '' : 'disabled'}>答え合わせ</button>`;
       $('#reveal').addEventListener('click', () => reveal());
@@ -1929,6 +1954,16 @@ function renderWritten(step, e) {
       const h = document.createElement('div');
       h.className = 'hint fade-in';
       h.innerHTML = `<b>考え方</b>${b.k}`;
+      $('#hints').appendChild(h);
+      math(h);
+      actions();
+    });
+    $('#thint')?.addEventListener('click', () => {
+      a.techHint++;
+      if (a.techHint >= 2) a.hint = true;   // 解法の名前まで見たら「ヒントあり」と同じ扱い（記録には k:'t' も付ける）
+      const h = document.createElement('div');
+      h.className = 'hint fade-in';
+      h.innerHTML = techHintHTML(tHint, a.techHint);
       $('#hints').appendChild(h);
       math(h);
       actions();
@@ -2091,12 +2126,13 @@ function renderWritten(step, e) {
     a.prevStat = state.pstat[e.id];
     $$('#self button').forEach(x => { x.disabled = true; x.classList.toggle('on', x.dataset.g === selfSg); });
     play(sg === 'full' ? 'full' : sg === 'part' ? 'part' : 'wrong');
-    a.log = recordResult(e.id, gradeOf(sg), { h: a.hint ? 1 : 0, c: a.conf, ok: sg === 'full', sg, min: a.min, in: spec ? 1 : 0, md: useChoice ? 'choice' : spec ? 'input' : 'self', disp: a.disputes.length ? a.disputes.slice() : undefined });
+    a.log = recordResult(e.id, gradeOf(sg), { h: a.hint ? 1 : 0, c: a.conf, ok: sg === 'full', sg, min: a.min, in: spec ? 1 : 0, md: useChoice ? 'choice' : spec ? 'input' : 'self', disp: a.disputes.length ? a.disputes.slice() : undefined,
+      ...(a.techHint ? { th: a.techHint } : {}), ...(a.techHint >= 2 ? { k: 't' } : {}) });
     const after = $('#after');
     after.innerHTML = `
       <div class="verdict v-${sg} fade-in">${ICON[sg]}<b>${SELF.find(x => x.id === sg).label}</b></div>
       ${confNoteHTML(sg, a.conf, $('#solbox') ? '' : b.k)}
-      ${recallHTML(e.id)}
+      ${a.techHint >= 2 ? '' : recallHTML(e.id)}
       ${$('#solbox') ? '' : solutionHTML()}
       <div class="label">手応え（任意）</div>
       <div class="feel" id="feel">${FEEL.map(f => `<button data-k="${f.k}"><b>${f.k}</b><span>${f.label}</span></button>`).join('')}</div>
@@ -2140,6 +2176,21 @@ function recallMain(pid) {
   if (!TECH || (session && session.cfg && session.cfg.tech)) return null;
   const m = (TECH.byProblem.get(pid) || []).find(x => x.main);
   return m ? TECH.byId.get(m.id) : null;
+}
+// 解法のヒント（答えの前に段階的に開く）：1 分類だけ → 2 解法の名前 → 3 要約と手順。
+// 2 以上を開いた回は「解法を知らされて解いた」（k:'t'）として記録し、習得の判定で区別する。解法カードから始めた演習では出さない
+const TECH_HINT_LABEL = ['解法のヒント：種類', '解法のヒント：名前', '解法のヒント：手順'];
+function techHintCard(pid) {
+  if (!TECH || (session && session.cfg && session.cfg.tech)) return null;
+  const m = (TECH.byProblem.get(pid) || []).find(x => x.main);
+  return m ? TECH.byId.get(m.id) : null;
+}
+function techHintHTML(t, stage) {
+  const g = (TECH.groups.find(x => x.id === t.group) || {}).name || '';
+  const cat = categoryName(t);
+  if (stage === 1) return `<b>解法のヒント 1</b>使う考え方の種類：${esc(cat || '解法')}${g ? `（${esc(g)}）` : ''}`;
+  if (stage === 2) return `<b>解法のヒント 2</b>主な解法は「${techText(t.name)}」です。${t.cue ? `<br><span class="muted small">着眼点：${techText(t.cue)}</span>` : ''}`;
+  return `<b>解法のヒント 3</b>${techText(t.summary)}${t.steps?.length ? `<ol class="tech-steps">${t.steps.map(x => `<li>${techText(x)}</li>`).join('')}</ol>` : ''}`;
 }
 function recallHTML(pid) {
   const t = recallMain(pid);
