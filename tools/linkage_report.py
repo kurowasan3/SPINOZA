@@ -60,27 +60,18 @@ def build_report(root=ROOT):
             'offfield_ai_ok': ok[t['id']], 'offfield_secondary': sec[t['id']], 'excluded_fields': len(a.get('exclude', [])),
             'isolated': len(d['main']) < ISOLATED,
         })
-    # 主な解法の無い問題と、問題文・タグからの候補（カードの名前の主要部と tags が問題文・タグに出てくるか）
-    sp = root / 'data' / 'search.json'
-    search = {it[0]: it[1] for it in json.loads(sp.read_text(encoding='utf-8'))['items']} if sp.exists() else {}
-    keys = {}
-    for t in cards:
-        base = re.sub(r'[（(].*$', '', t['name'])
-        words = {base}   # 名前を「と」「・」で分けた断片（例：断面積）は別の意味にも当たるので使わない
-        words |= {x for x in t['tags'] if x not in set(t.get('weak', [])) and len(x) >= 3}
-        keys[t['id']] = sorted(words)
+    # 主な解法の無い問題と候補。候補の規則は suggestion_eval.py（根拠の種類・印つき）と共通にする（数が 1 つに揃う）
+    import suggestion_eval as SE
+    _, per_sugg, _, _ = SE.build()
     unlinked = []
     for e in idx['problems']:
         if e['id'] in primary_of:
             continue
-        # 分野名は検索用の文字列に入っているので外す（同じ分野だから、という理由では候補にしない）
-        text = search.get(e['id'], '').replace(fname.get(e['f'], '\0'), ' ') + ' ' + ' '.join(e.get('tg', []))
-        cand = [(tid, [w for w in ws if w in text]) for tid, ws in keys.items()]
-        cand = [(tid, ws) for tid, ws in cand if ws and e['f'] not in (C[tid].get('autoLink') or {}).get('exclude', [])]
-        cand.sort(key=lambda x: -len(x[1]))
+        cand = per_sugg.get(e['id'], {}).get('cands', [])
         linked_any = [x for x, d in data.items() if e['id'] in d['ids']]
         unlinked.append({'id': e['id'], 'field': e['f'], 'fieldName': fname.get(e['f'], ''), 'theme': e.get('th', ''), 'level': e.get('lv'),
-                         'secondaryOnly': linked_any, 'candidates': [f'{tid}（{"・".join(ws[:3])}）' for tid, ws in cand[:4]]})
+                         'secondaryOnly': linked_any,
+                         'candidates': [f'{c["id"]}（{c["evidence"]}・{"・".join(c["words"][:3])}）' for c in cand[:4]]})
     by_field = Counter(u['field'] for u in unlinked)
     fields = Counter(e['f'] for e in idx['problems'])
     summary = {
@@ -110,7 +101,7 @@ def main():
                        '分野外・AI妥当', '分野外・補助に下げた', '除いた分野数', '孤立に近い'],
       [[c['id'], c['name'], c['status'], c['linked'], c['primary'], c['secondary'], c['alternative'], c['prerequisite'],
         c['offfield_ai_ok'], c['offfield_secondary'], c['excluded_fields'], '○' if c['isolated'] else ''] for c in per_card])
-    w('unlinked.csv', ['問題ID', '分野', '分野名', 'テーマ', '難易度', '補助としてだけ結びつく解法', '候補（問題文・タグから。要確認）'],
+    w('unlinked.csv', ['問題ID', '分野', '分野名', 'テーマ', '難易度', '補助としてだけ結びつく解法', '候補（suggestions.csv と同じ。根拠の種類つき。要確認・未適用）'],
       [[u['id'], u['field'], u['fieldName'], u['theme'], u['level'], '、'.join(u['secondaryOnly']), '、'.join(u['candidates'])] for u in unlinked])
     w('field_mismatch.csv', ['問題ID', '分野', 'テーマ', '解法ID', '判定'],
       [[p, pidx[p]['f'], pidx[p].get('th', ''), t, '妥当（AI 判定・人の確認待ち）'] for p, t in rep.get('suspect_ok', [])] +
