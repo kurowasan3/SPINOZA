@@ -50,7 +50,9 @@ process.exit(ok ? 0 : 1);`]],
   ['品質監査（人の記入の検証・優先順）の単体テスト', py, ['tests/audit_problems_test.py']],
   ['自動検証（verify_math）の単体テスト', py, ['tests/verify_math_test.py']],
   ['答えの照合（crosscheck_answers）の単体テスト', py, ['tests/crosscheck_test.py']],
-  ['人による確認（観点・無効化・CSV の取り込み・関連付けの判定）', py, ['tests/review_test.py']],
+  ['人による確認（観点・無効化・CSV の取り込み・関連付けの判定・進み具合）', py, ['tests/review_test.py']],
+  ['確認ワークベンチのデータ（review/data.json）が今の内容と合っている', py, ['tools/make_review_data.py', '--check']],
+  ['提案の評価（docs/audit/linkage/suggestions.csv）が今のデータと合っている', py, ['tools/suggestion_eval.py', '--check']],
   ['管理表の「答えの図」列の読み取り', py, ['tests/answer_figures_test.py']],
   ['取り込みの安全装置（古い管理表で項目が消えるのを止める）', py, ['tests/import_guard_test.py']],
   ['本文の置き方と監査ツールの異常系（compare_data・check_answers・build_dist・validate_new）', py, ['tests/data_tools_test.py']],
@@ -67,7 +69,7 @@ process.exit(ok ? 0 : 1);`]],
   ['問題の図（自動で取り出した式・管理表の「図の式」）', 'node', ['tests/figures.test.mjs']],
   ['配信用の dist/（必要なファイルだけ・CSP・配信してはいけないものが無い）', py, ['tools/build_dist.py', path.join(tmp, 'dist')]],
 ];
-if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['画面の測定（コントラスト・フォーカス・aria-pressed。自動で測れる範囲だけ）', 'node', ['tests/e2e_ui.mjs']]);
+if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['確認ワークベンチ（人の名前だけ記録・CSV の往復・ライト／ダーク）', 'node', ['tests/e2e_review.mjs']], ['画面の測定（コントラスト・フォーカス・aria-pressed。自動で測れる範囲だけ）', 'node', ['tests/e2e_ui.mjs']]);
 
 let failed = 0;
 for (const [name, cmd, args] of steps) {

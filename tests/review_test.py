@@ -165,5 +165,30 @@ ok(S(['a'], {'W': ('appropriate', 'suggestion')}) == ('auto', ['X', 'W'], ['X'],
 ok(S(['a'], {'W': ('secondary', 'suggestion')}) == ('auto', ['X', 'W'], ['X'], []), '提案の補助：補助として足す')
 ok(S(['a'], {'W': ('inappropriate', 'suggestion')}) == S(['a']), '提案の不適切：何も足さない')
 
+# ---- 8. 進み具合（make_review_data.progress）：人の記録だけを数え、AI の判定と混ぜない
+import make_review_data as MR  # noqa: E402
+asp_ok = {a: {'state': 'ok'} for a in TR.ASPECTS}
+asp_mix = {**asp_ok, 'compare': {'state': 'stale'}, 'pedagogy': {'state': 'ai'}}
+pc = [{'status': 'pedagogy-reviewed', 'aspects': asp_ok}, {'status': 'physics-reviewed', 'aspects': asp_mix}]
+pl = [{'p': 'EM-01-001', 'human': {'decision': 'inappropriate'}}, {'p': 'EM-01-002', 'human': {'decision': 'hold'}},
+      {'p': 'QM-01-001', 'human': None}, {'p': 'QM-01-002', 'human': {'decision': 'secondary'}}]
+ps = [{'cands': [{'ai': 'main', 'human': None}, {'ai': 'wrong', 'human': {'decision': 'appropriate'}}]}]
+P = MR.progress(pc, pl, ps)
+H = P['human']
+ok(H['cards']['allAspectsOk'] == 1 and H['cards']['needReReview'] == 1, '進み具合：6 観点すべて確認済み・要再確認を数える')
+ok(H['cards']['aspects']['pedagogy'].get('ai') == 1 and H['cards']['aspects']['pedagogy'].get('ok') == 1, '進み具合：AI の名前の記録は確認済みに数えない')
+ok(H['links']['reviewed'] == 2 and H['links']['hold'] == 1 and H['links']['unreviewed'] == 1 and H['links']['inappropriate'] == 1, '進み具合：関連付け（保留は確認済みに入れない）')
+ok(H['links']['bySubject'] == {'EM': {'reviewed': 1, 'total': 2}, 'QM': {'reviewed': 1, 'total': 2}}, '進み具合：科目ごとの確認率')
+ok(H['suggestions']['judged'] == 1 and P['ai']['suggestionSample'] == {'main': 1, 'wrong': 1}, '進み具合：提案の人の判定と AI の標本判定を分ける')
+with tempfile.TemporaryDirectory() as tmp:
+    r = Path(tmp)
+    (r / 'content').mkdir()
+    (r / 'content' / 'link_reviews.json').write_text(json.dumps({'schema': 'spinoza.linkReviews/1', 'reviews': [
+        {'problem': 'A', 'technique': 'x', 'decision': 'appropriate', 'kind': 'link', 'by': '山田', 'at': '2026-12-01'},
+        {'problem': 'A', 'technique': 'x', 'decision': 'inappropriate', 'kind': 'link', 'by': '山田', 'at': '2026-12-02'},
+        {'problem': 'B', 'technique': 'x', 'decision': 'appropriate', 'kind': 'link', 'by': 'Claude', 'at': '2026-12-02'}]}), encoding='utf-8')
+    d = MR.link_decisions(r)
+    ok(d[('A', 'x')]['decision'] == 'inappropriate' and ('B', 'x') not in d, 'ワークベンチの人の記録：同じ組は最後の判定・AI の名前は数えない')
+
 print(f'review: {passed} 件合格' + (f'、{failed} 件失敗' if failed else ''))
 sys.exit(1 if failed else 0)

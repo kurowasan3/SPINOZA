@@ -23,6 +23,8 @@ import build_app_data as BA  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ['index.html', 'privacy.html', 'terms.html', 'manifest.webmanifest', 'sw.js']
 DIRS = ['css', 'js', 'vendor', 'icons']
+# 確認ワークベンチ（docs/SPINOZA_REVIEW_WORKFLOW.md）。通常版だけに入れる（アプリからはリンクしない・SW は保存しない）。商用版には入れない
+REVIEW_DIR = 'review'
 FORBIDDEN = ['content', 'tools', 'tests', 'docs', 'supabase', '.github', 'README.md', 'private']
 # 商用版に出してよい権利（docs/SPINOZA_DATA_MODEL.md §6.3）。unverified・excluded・欠けているものは出さない
 COMMERCIAL_RIGHTS = {'own', 'licensed', 'public-domain', 'cc-by'}
@@ -109,6 +111,8 @@ def build(out, commercial=False):
         shutil.copy2(ROOT / f, out / f)
     for d in DIRS:
         shutil.copytree(ROOT / d, out / d, ignore=shutil.ignore_patterns('.*', '__pycache__'))
+    if not commercial and (ROOT / REVIEW_DIR / 'data.json').exists():
+        shutil.copytree(ROOT / REVIEW_DIR, out / REVIEW_DIR, ignore=shutil.ignore_patterns('.*', '__pycache__'))
     note = None
     if commercial:
         # 商用版：権利を確かめた問題だけで data/ を作り直す（元の data/ は使わない）
@@ -130,6 +134,8 @@ def build(out, commercial=False):
     r = check(out)
     if commercial:
         r['problems'] += commercial_leaks(out)
+        if (out / REVIEW_DIR).exists():
+            r['problems'].append('商用版に確認ワークベンチ review/ が入っている')
     r['note'] = note
     return r
 

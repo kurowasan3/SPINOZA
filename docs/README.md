@@ -10,6 +10,8 @@
 ## 解法・関連付け・内容（2026-12-12）
 
 - [SPINOZA_TECHNIQUE_AUDIT.md](SPINOZA_TECHNIQUE_AUDIT.md)：解法カードの評価・確認の状態・不足カード候補・改善結果
+- [SPINOZA_REVIEW_WORKFLOW.md](SPINOZA_REVIEW_WORKFLOW.md)：人による確認の手順（6 観点・確認ワークベンチ `review/`・CSV の取り込み・進み具合）
+- [SPINOZA_LINKAGE_QUALITY.md](SPINOZA_LINKAGE_QUALITY.md)：人の確認待ちの結びつきと、提案の評価（AI の標本判定・新しいカードの候補）
 - [SPINOZA_LINKAGE_AUDIT.md](SPINOZA_LINKAGE_AUDIT.md)：問題と解法カードの関連付けの監査（妥当・要確認・不適切）と残る疑義。CSV は `audit/linkage/`
 - [SPINOZA_CONTENT_ROADMAP.md](SPINOZA_CONTENT_ROADMAP.md)：今後追加する解法カード・分野別の不足・物理図の計画・優先順位
 - [SPINOZA_CHANGELOG.md](SPINOZA_CHANGELOG.md)：変更の履歴（データ・機能・テスト）

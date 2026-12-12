@@ -2,6 +2,40 @@
 
 数値の今は README の表（`python3 tools/gen_stats.py` が実データから書く）。各項目のコミットは `git log` で追える。
 
+## v0.12（2026-12-12）人による確認のワークベンチと関連付けの評価
+
+### データ
+
+- **解法カードの確認を 6 観点に分けた**：物理的正確性・数学的正確性・適用条件・解法の説明・他の解法との使い分け・教育的な分かりやすさ。記録は `review.aspects`（観点ごとに確認者・日付・結果・対象項目の指紋）。状態（`status`）は記録から計算し、6 観点すべてが有効なときだけ pedagogy-reviewed。内容が変わった観点だけが要再確認になる。
+- 前の形の確認（12 枚、カード全体の `review.physics`）は、物理・数学の 2 観点に正確に移した（元の記録は `review.history`）。12 枚は physics-reviewed のまま、28 枚は auto-checked のまま。**新しく確認済みにしたものは無い。**
+- 関連付けへの人の判定 `content/link_reviews.json`（schema `spinoza.linkReviews/1`、適切・不適切・補助・保留）を読む仕組みを追加。**まだ判定は 0 件**で、結びつきは変わっていない。
+- `data/techniques.json` に `aspects`・`lastReviewed`・`stale` を追加（`status`・`reviewed` は前と同じ意味）。
+
+### 機能
+
+- **確認ワークベンチ** `review/`（通常版の `/review/`。アプリからはリンクしない・SW は保存しない・商用版には入れない）：解法カード 40 枚の 6 観点、AI が妥当とした分野外の結びつき 1,451 件、提案 1,623 問、進み具合。判定は端末に保存し CSV で書き出す。確認者が空・AI の名前では記録しない。ライト・ダーク。
+- 解法カードの画面：観点ごとの人の確認と最終確認日を表示。
+- 記録の形・同期・端末の保存名は変えていない。sw のキャッシュ名 `spinoza-v0.12.0`。
+
+### 道具・検査
+
+- `tools/import_reviews.py`：ワークベンチの CSV を取り込む（人の名前・日付・指紋を確かめ、1 行でも誤りがあれば何も書かない）
+- `tools/make_review_data.py`：ワークベンチのデータと進み具合（人の記録と AI の判定を分ける）。`--check` をテストに登録
+- `tools/suggestion_eval.py`：提案の規則の正本。根拠の種類（問題文・テーマ・タグだけ）と印、AI の標本判定 85 件。`linkage_report.py` も同じ規則を使う。`--check` をテストに登録
+- `tools/techreview.py`：6 観点・状態の計算・旧形式の移行。`gen_stats.py` に review・suggestions の表
+- テスト：`tests/review_test.py`（59 件）、`tests/e2e_review.mjs`（34 件：AI の名前の拒否・CSV の往復・読み込み・ライト／ダーク・CSP）、商用版に review/ が入らないこと
+
+### ドキュメント
+
+- 新規：`SPINOZA_REVIEW_WORKFLOW.md`・`SPINOZA_LINKAGE_QUALITY.md`、`docs/audit/linkage/suggestions.csv`・`suggestion_summary.json`
+- 更新：`SPINOZA_LINKAGE_AUDIT.md`（候補の数 1,500 → 1,623 と、その理由）・`techniques.md`・`SPINOZA_TECHNIQUE_AUDIT.md`（数値）
+
+### 既知の限界
+
+- 人の確認は進んでいない（6 観点すべて確認済みのカード 0 枚、関連付けと提案の人の判定 0 件）。この版は確認の**仕組み**まで。
+- 提案の評価は AI の標本判定（85 件）で、主として適切なのは 35%。提案は適用していない。
+- ワークベンチの判定はサーバーに保存しない（CSV を渡して取り込む）。物理図の確認はワークベンチに未対応。
+
 ## v0.11（2026-12-12）解法体系の品質・関連付けの精度・ドキュメントの整合
 
 ### データ

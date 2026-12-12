@@ -174,6 +174,8 @@ ok(rc == 1 and '本文が2つのファイルにある' in out, 'check_answers：
 DIST = TMP / 'dist'
 res = BD.build(DIST)
 ok(res['problems'] == [], f'build_dist：今のデータで問題なし（{res["problems"][:3]}）')
+ok((DIST / 'review' / 'index.html').exists() and (DIST / 'review' / 'data.json').exists(), '通常版には確認ワークベンチ review/ が入る')
+ok('review' not in (DIST / 'sw.js').read_text(encoding='utf-8'), '確認ワークベンチは Service Worker の保存対象にしない')
 nb = len(list((DIST / 'data' / 'b').glob('*.json')))
 ok(nb == len(idx['bodies']['chunks']) and not list((DIST / 'data').glob('f-*.json')), f'dist に塊が全部（{nb}個）・前の形のファイルは無い')
 ok(all((DIST / 'data' / 'b' / f.name).read_bytes() == f.read_bytes() for f in (DATA / 'b').glob('*.json')), 'dist の塊は data/ と同じバイト（ハッシュが保たれる）')
@@ -198,6 +200,7 @@ ok(res['problems'] == [], f'build_dist --commercial：問題なし（{res["probl
 cidx = json.loads((CD_ / 'data' / 'index.json').read_text(encoding='utf-8'))
 ok(cidx['count'] == own and 0 < own < idx['count'], f'商用版は権利を確かめた {own}問だけ（全 {idx["count"]}問のうち）')
 cids = {p['id'] for p in cidx['problems']}
+ok(not (CD_ / 'review').exists(), '商用版に確認ワークベンチ review/ が入っていない')
 for f in (CD_ / 'data').glob('collections.json'):
     cols = json.loads(f.read_text(encoding='utf-8'))
     items = [i for c in (cols if isinstance(cols, list) else cols.get('collections', [])) for i in c.get('items', c.get('ids', []))]

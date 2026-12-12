@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """主な解法の無い問題への「提案」（候補の解法カード）の評価（docs/SPINOZA_LINKAGE_QUALITY.md §3）
 
-    python3 tools/suggestion_eval.py     docs/audit/linkage/suggestions.csv・suggestion_summary.json を書く
+    python3 tools/suggestion_eval.py           docs/audit/linkage/suggestions.csv・suggestion_summary.json を書く
+    python3 tools/suggestion_eval.py --check   書き換えが要るかだけ確かめる（テスト用）
+    python3 tools/suggestion_eval.py --sample  評価用の標本を表示する
 
 提案の規則はここが正本で、linkage_report.py の unlinked.csv もこれを使う（カードの名前の全体と tags が、問題の文章・タグに出てくるか。分野名は使わない）で作る。
 ここでは各提案の**根拠の種類**を分けて記録し、機械的に見える弱さに印を付ける。**提案はどれも結びつきに使わない**（人が判定する）。
@@ -199,11 +201,12 @@ def sample_pool(per_problem, n=80, seed=20261212):
 
 def main():
     rows, per, probs, fname = build()
-    OUT.mkdir(parents=True, exist_ok=True)
-    with open(OUT / 'suggestions.csv', 'w', newline='', encoding='utf-8-sig') as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
-        w.writeheader()
-        w.writerows(rows)
+    import io
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=list(rows[0].keys()), lineterminator='\r\n')
+    w.writeheader()
+    w.writerows(rows)
+    files = {'suggestions.csv': '\ufeff' + buf.getvalue()}
     top = [v['cands'][0] for v in per.values()]
     flags = Counter(x for v in per.values() for x in v['flags'])
     sampled = [(pid, per[pid]['cands'][0]['id']) for pid in sample_pool(per)]
@@ -220,7 +223,16 @@ def main():
             # 候補が 1 つも無い（既存のカードの語が問題に出てこない）問題の多い分野。新しいカードが要るかの手がかり
             'no_candidate': sum(build.no_candidate.values()),
             'no_candidate_fields': [[f, fname.get(f, ''), n] for f, n in build.no_candidate.most_common(20)]}
-    (OUT / 'suggestion_summary.json').write_text(json.dumps(summ, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    files['suggestion_summary.json'] = json.dumps(summ, ensure_ascii=False, indent=1) + '\n'
+    if '--check' in sys.argv:
+        old = [n for n, s in files.items() if not (OUT / n).exists() or (OUT / n).read_bytes().decode('utf-8') != s]
+        if old:
+            sys.exit(f'{"・".join(old)} が古い：python3 tools/suggestion_eval.py')
+        print('提案の評価は最新')
+        return
+    OUT.mkdir(parents=True, exist_ok=True)
+    for n, s in files.items():
+        (OUT / n).write_text(s, encoding='utf-8', newline='')
     if '--sample' in sys.argv:
         for pid, tid in sampled:
             p = probs[pid]
