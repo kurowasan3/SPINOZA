@@ -306,6 +306,58 @@
   }
  },
  {
+  "id": "BP-05-016",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 1,
+  "minutes": 20,
+  "theme": "プロモーター占有率と競合結合",
+  "topic": "プロモーター占有率と競合結合",
+  "statement": {
+   "tex": "ある遺伝子のプロモーターには，活性化因子 X の二量体が結合するとき（そのときに限り）転写が起こる．X の濃度を $x$，抑制因子 Y の濃度を $y$ とし，結合・解離は転写より十分速く平衡にあるとする．X 二量体の結合の統計重みを $(x/K_1)^2$，Y 1分子の結合の統計重みを $y/K_3$ とする（空のプロモーターの重みを 1 とする）．\n・独立型：Y は X とは別の部位に結合し，Y が結合していると X が結合していても転写できない．\n・競合型：Y は X と同じ部位を奪い合い，X 二量体と Y は同時には結合できない．\n\\begin{enumerate}\n\\item それぞれの場合について，転写活性なプロモーターの割合 $f(x,y)$ を状態和から求めよ．\n\\item $x=K_1,\\ y=K_3$ の点で，対数感度 $\\partial\\ln f/\\partial\\ln x$ と $\\partial\\ln f/\\partial\\ln y$ を両方の型について求めよ．\n\\item 競合型の方が X に対して急峻に応答する理由を，状態の重みの観点から1〜2文で説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 独立型 $f=\\dfrac{x^2}{K_1^2+x^2}\\cdot\\dfrac{1}{1+y/K_3}$，競合型 $f=\\dfrac{(x/K_1)^2}{1+(x/K_1)^2+y/K_3}$　(2) 独立型：$1,\\ -1/2$；競合型：$4/3,\\ -1/3$　(3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 独立型：X 部位の状態（空：1，X$_2$：$u\\equiv(x/K_1)^2$）と Y 部位の状態（空：1，Y：$w\\equiv y/K_3$）が独立なので状態和は $Z=(1+u)(1+w)$．活性なのは「X$_2$ 結合かつ Y 非結合」で重み $u$．よって\n\\[ f_{\\rm ind}=\\frac{u}{(1+u)(1+w)}=\\frac{x^2}{K_1^2+x^2}\\cdot\\frac{1}{1+y/K_3}. \\]\n競合型：状態は空・X$_2$・Y の3つで $Z=1+u+w$，活性状態の重みは $u$：\n\\[ f_{\\rm comp}=\\frac{u}{1+u+w}. \\]\n(2) $\\ln f_{\\rm ind}=\\ln u-\\ln(1+u)-\\ln(1+w)$，$\\partial\\ln u/\\partial\\ln x=2$ より\n\\[ \\frac{\\partial\\ln f_{\\rm ind}}{\\partial\\ln x}=2-\\frac{2u}{1+u}=\\frac{2}{1+u},\\qquad \\frac{\\partial\\ln f_{\\rm ind}}{\\partial\\ln y}=-\\frac{w}{1+w}. \\]\n$u=w=1$ で $1$ と $-1/2$．\n\\[ \\frac{\\partial\\ln f_{\\rm comp}}{\\partial\\ln x}=2-\\frac{2u}{1+u+w}=\\frac{2(1+w)}{1+u+w},\\qquad \\frac{\\partial\\ln f_{\\rm comp}}{\\partial\\ln y}=-\\frac{w}{1+u+w}. \\]\n$u=w=1$ で $4/3$ と $-1/3$．\n(3) 競合型では，X が増えると活性状態が増えるだけでなく，競合する Y 結合状態（不活性）も同時に押しのけられるので，分母での $u$ の比重が相対的に小さく（$u/(1+u+w)$ の飽和が遅く）なり，同じ $x$ で感度が大きく残る．逆に Y への感度は X に席を取られる分だけ小さくなる．"
+   }
+  ],
+  "idea": {
+   "tex": "同じ「活性化×抑制」でも，結合部位が独立か競合かで状態和の構造が変わり，入力への対数感度が変わる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "プロモーター",
+   "統計重み",
+   "協同結合",
+   "抑制",
+   "対数感度"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "BP-05-007",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -453,6 +505,1450 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-017",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 2,
+  "minutes": 25,
+  "theme": "2サイト結合のヒル係数と協同性",
+  "topic": "2サイト結合のヒル係数と協同性",
+  "statement": {
+   "tex": "DNA 断片 D には転写因子 X の結合部位 A，B があり，状態は D，DX$_A$，DX$_B$，DX$_A$X$_B$ の4つである．会合定数を $[{\\rm DX_A}]=K_1[{\\rm D}]x$，$[{\\rm DX_AX_B}]=K_2[{\\rm DX_A}]x$，$[{\\rm DX_B}]=K_3[{\\rm D}]x$，$[{\\rm DX_AX_B}]=K_4[{\\rm DX_B}]x$（$x=[{\\rm X}]$）とする．部位の平均占有率を $\\theta=\\dfrac{[{\\rm DX_A}]+[{\\rm DX_B}]+2[{\\rm DX_AX_B}]}{2[{\\rm D}]_{\\rm tot}}$ とする．\n\\begin{enumerate}\n\\item 4つの定数の間の関係式を求め，$\\theta=1/2$ となる $x_{1/2}$ を求めよ．\n\\item ヒル係数を $n_H=\\dfrac{d\\ln[\\theta/(1-\\theta)]}{d\\ln x}\\Big|_{x=x_{1/2}}$ で定義する．$n_H$ を $K_1,K_2,K_3$ で表せ．\n\\item 2部位が対称（$K_1=K_3=K$）で，1つ目の結合が2つ目の結合定数を $c$ 倍する（$K_2=cK$）とき，$n_H$ を $c$ で表し，$c\\to\\infty$，$c=1$，$c\\to0$ の極限を述べよ．$n_H=1.5$ となる $c$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $K_1K_2=K_3K_4$，$x_{1/2}=1/\\sqrt{K_1K_2}$．　(2) $n_H=\\dfrac{2}{1+\\frac{K_1+K_3}{2\\sqrt{K_1K_2}}}$．　(3) $n_H=\\dfrac{2\\sqrt c}{1+\\sqrt c}$；$c\\to\\infty$ で2，$c=1$ で1，$c\\to0$ で0．$n_H=1.5$ は $c=9$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $[{\\rm DX_AX_B}]$ を2通りの経路で書くと $K_1K_2[{\\rm D}]x^2=K_3K_4[{\\rm D}]x^2$，よって $K_1K_2=K_3K_4$（詳細つり合い）．分配関数 $Z=1+(K_1+K_3)x+K_1K_2x^2$ を用いて\n\\[ \\theta=\\frac{(K_1+K_3)x+2K_1K_2x^2}{2Z},\\qquad 1-\\theta=\\frac{2+(K_1+K_3)x}{2Z}. \\]\n$\\theta=1-\\theta$ は $2K_1K_2x^2=2$，すなわち $x_{1/2}=1/\\sqrt{K_1K_2}$．\n\n(2) $s=K_1+K_3$，$P=K_1K_2$ とおくと $\\dfrac{\\theta}{1-\\theta}=\\dfrac{sx+2Px^2}{2+sx}$．\n\\[ n_H=x\\frac{d}{dx}\\Bigl[\\ln(sx+2Px^2)-\\ln(2+sx)\\Bigr]=\\frac{sx+4Px^2}{sx+2Px^2}-\\frac{sx}{2+sx}. \\]\n$x=1/\\sqrt P$ で $Px^2=1$，$sx=s/\\sqrt P\\equiv r$：$n_H=\\dfrac{r+4}{r+2}-\\dfrac{r}{2+r}=\\dfrac{4}{r+2}=\\dfrac{2}{1+\\frac{K_1+K_3}{2\\sqrt{K_1K_2}}}$．\n\n(3) $K_1+K_3=2K$，$\\sqrt{K_1K_2}=K\\sqrt c$ より $n_H=\\dfrac{2}{1+1/\\sqrt c}=\\dfrac{2\\sqrt c}{1+\\sqrt c}$．\n$c\\to\\infty$（強い正の協同性）で $n_H\\to2$（部位数が上限），$c=1$（独立）で $n_H=1$，$c\\to0$（負の協同性）で $n_H\\to0$．\n$\\dfrac{2\\sqrt c}{1+\\sqrt c}=\\dfrac32\\Rightarrow\\sqrt c=3$，$c=9$．ヒル係数1.5を得るには2つ目の結合を9倍も強める必要があり，$n_H$ は協同性 $c$ に対して $\\sqrt c$ でしか応答しない．"
+   }
+  ],
+  "idea": {
+   "tex": "詳細つり合いで独立な定数は3つ．半飽和点でのヒル係数は 2/(1+(K1+K3)/2√(K1K2)) と閉じた形になり，対称な場合は 2√c/(1+√c) と協同性の平方根で効く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "協同的結合",
+   "ヒル係数",
+   "詳細つり合い",
+   "転写因子",
+   "結合平衡"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-018",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 2,
+  "minutes": 25,
+  "theme": "細胞周期内の濃度振動と希釈",
+  "topic": "細胞周期内の濃度振動と希釈",
+  "statement": {
+   "tex": "1個の細胞の体積が細胞周期の間 $V(t)=V_0e^{\\gamma t}$（$0\\le t<T_D$，$\\gamma=\\ln2/T_D$）で成長し，$t=T_D$ で等しく2分裂して体積 $V_0$ に戻る．安定なタンパク質 X は細胞あたり一定の分子数速度 $k$（体積によらない）で合成され，分解されない．分裂時に分子は娘細胞に等分される．周期的定常状態を考える．\n\\begin{enumerate}\n\\item 周期のはじめの分子数 $n_0$ と，濃度 $c(t)=n(t)/V(t)$ を求めよ．\n\\item $c(t)$ が最大となる時刻 $t^*$ と，最大値と $c(0)$ の比を求めよ．\n\\item 周期平均 $\\bar c=\\frac{1}{T_D}\\int_0^{T_D}c\\,dt$ を $c(0)$ で表せ．また連続近似 $dc/dt=k/\\langle V\\rangle-\\gamma c$（$\\langle V\\rangle$ は周期平均の体積）の定常値と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $n_0=kT_D$，$c(t)=\\dfrac{k(T_D+t)}{V_0}e^{-\\gamma t}$．　(2) $t^*=T_D\\bigl(\\frac{1}{\\ln2}-1\\bigr)\\approx0.443T_D$，$c_{\\max}/c(0)=\\dfrac{2}{e\\ln2}\\approx1.061$．　(3) $\\bar c=\\dfrac{c(0)}{2(\\ln2)^2}\\approx1.041\\,c(0)$；連続近似は $c(0)$ を与え約4%過小．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $n(t)=n_0+kt$．分裂で $n(T_D)/2=n_0$ に戻るので $n_0+kT_D=2n_0$，$n_0=kT_D$．よって $c(t)=\\dfrac{k(T_D+t)}{V_0}e^{-\\gamma t}$，$c(0)=kT_D/V_0$．\n\n(2) $\\dfrac{d}{dt}\\bigl[(T_D+t)e^{-\\gamma t}\\bigr]=e^{-\\gamma t}\\bigl[1-\\gamma(T_D+t)\\bigr]=0\\Rightarrow T_D+t^*=1/\\gamma=T_D/\\ln2$，$t^*=T_D(1/\\ln2-1)\\approx0.443T_D$．\n\\[ \\frac{c(t^*)}{c(0)}=\\frac{(T_D/\\ln2)e^{-\\gamma t^*}}{T_D}=\\frac{1}{\\ln2}e^{-(1-\\ln2)}=\\frac{2}{e\\ln2}\\approx1.061. \\]\n（$e^{-\\gamma t^*}=e^{-1+\\ln2}=2/e$．）周期の後半では体積の成長が合成に勝ち濃度が下がる．\n\n(3) $u=\\gamma t$ とすると\n\\[ \\bar c=\\frac{k}{V_0T_D}\\int_0^{T_D}(T_D+t)e^{-\\gamma t}dt=\\frac{k}{V_0T_D\\gamma^2}\\int_0^{\\ln2}(\\ln2+u)e^{-u}du . \\]\n$\\int_0^{\\ln2}(\\ln2+u)e^{-u}du=\\bigl[-(\\ln2+u+1)e^{-u}\\bigr]_0^{\\ln2}=(\\ln2+1)-\\frac{2\\ln2+1}{2}=\\frac12$．よって $\\bar c=\\dfrac{k}{2V_0T_D\\gamma^2}=\\dfrac{kT_D}{2V_0(\\ln2)^2}=\\dfrac{c(0)}{2(\\ln2)^2}\\approx1.0407\\,c(0)$．\n連続近似：$\\langle V\\rangle=V_0\\frac{e^{\\gamma T_D}-1}{\\gamma T_D}=V_0/\\ln2$，定常値 $k/(\\gamma\\langle V\\rangle)=\\dfrac{kT_D\\ln2}{\\ln2\\cdot V_0}=c(0)$．真の周期平均より約4%小さい．希釈を「一様な減衰率 $\\gamma$」とみなす近似は，濃度と体積の周期内相関を無視するためにわずかにずれる．"
+   }
+  ],
+  "idea": {
+   "tex": "分解のないタンパク質でも成長と分裂による希釈が実効的減衰 γ=ln2/T_D を与えるが，周期内では濃度が鋸歯状に振動し，連続近似は平均を約4%過小評価する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "希釈",
+   "細胞周期",
+   "指数成長",
+   "タンパク質濃度",
+   "周期定常状態"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-019",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 2,
+  "minutes": 25,
+  "theme": "無次元化と双安定化の閾値",
+  "topic": "無次元化と双安定化の閾値",
+  "statement": {
+   "tex": "活性化因子 X（濃度 $x$）と抑制因子 Y（濃度 $y$）からなる回路\n\\[ \\frac{dx}{dt}=v_x+k_x\\frac{x^2}{A_1^2+x^2}\\frac{1}{1+y/A_3}-\\gamma_x x,\\qquad \\frac{dy}{dt}=v_y+\\frac{k_y}{A_2}\\,x-\\gamma_y y \\]\nを考える（Y の転写は X について線形領域にあるとした）．パラメータはすべて正．\n\\begin{enumerate}\n\\item $\\bar t=\\gamma_y t,\\ \\bar x=x/A_1,\\ \\bar y=y/A_3$ として無次元化し，現れる無次元パラメータをすべて元のパラメータで表せ．また，それ以上パラメータを減らせない理由を，時間・X の濃度・Y の濃度という3つの独立な単位の観点から説明せよ．\n\\item $v_x=v_y=0$ とする．$\\bar x>0$ の固定点が存在するための条件を，$b=k_x/(\\gamma_xA_1)$ と $d=k_yA_1/(A_2A_3\\gamma_y)$ を用いて「$b\\ge b_c(d)$」の形で表し，$b_c(0)$ を求めよ．\n\\item $d=1$ のとき $b_c$ を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\varepsilon=\\gamma_x/\\gamma_y,\\ a=v_x/(\\gamma_xA_1),\\ b=k_x/(\\gamma_xA_1),\\ c=v_y/(\\gamma_yA_3),\\ d=k_yA_1/(A_2A_3\\gamma_y)$ の5個　(2) $b_c(d)=\\min_{\\bar x>0}(1+\\bar x^2)(1+d\\bar x)/\\bar x$，$b_c(0)=2$　(3) $b_c(1)\\approx3.61$（$\\bar x\\approx0.657$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 代入すると\n\\[ \\frac{d\\bar x}{d\\bar t}=\\varepsilon\\left[a+b\\frac{\\bar x^2}{1+\\bar x^2}\\frac{1}{1+\\bar y}-\\bar x\\right],\\qquad \\frac{d\\bar y}{d\\bar t}=c+d\\,\\bar x-\\bar y, \\]\n\\[ \\varepsilon=\\frac{\\gamma_x}{\\gamma_y},\\ a=\\frac{v_x}{\\gamma_xA_1},\\ b=\\frac{k_x}{\\gamma_xA_1},\\ c=\\frac{v_y}{\\gamma_yA_3},\\ d=\\frac{k_yA_1}{A_2A_3\\gamma_y}. \\]\n元のパラメータは $v_x,k_x,\\gamma_x,A_1,A_3,v_y,\\gamma_y$ と組合せ $k_y/A_2$ の実質8個．独立な単位は時間・X の濃度・Y の濃度の3つ（X と Y は別の分子で濃度スケールを別々に選べる）なので，残る無次元量は $8-3=5$ 個．時間単位は $\\gamma_y$，濃度単位は Hill 項と抑制項のしきい値 $A_1,A_3$ に使い切っており，これ以上は消せない．\n(2) $\\bar y=d\\bar x$ を代入して $\\bar x>0$ で割ると\n\\[ b\\,\\frac{\\bar x}{(1+\\bar x^2)(1+d\\bar x)}=1\\iff b=\\phi(\\bar x)\\equiv\\frac{(1+\\bar x^2)(1+d\\bar x)}{\\bar x}. \\]\n$\\phi\\to\\infty$（$\\bar x\\to0,\\infty$）なので，解が存在する条件は $b\\ge b_c(d)=\\min_{\\bar x>0}\\phi$．$d=0$ では $\\phi=\\bar x+1/\\bar x\\ge2$（等号 $\\bar x=1$）なので $b_c(0)=2$．\n(3) $d=1$：$\\phi=1/\\bar x+1+\\bar x+\\bar x^2$，$\\phi'=-1/\\bar x^2+1+2\\bar x=0\\iff 2\\bar x^3+\\bar x^2-1=0$．正の実根は $\\bar x\\approx0.6573$，このとき $\\phi\\approx3.611$．よって $b_c(1)\\approx3.61$．抑制のフィードバック（$d$）があると，自己活性化だけで ON 状態を作るにはより大きな最大転写率が必要になる．"
+   }
+  ],
+  "idea": {
+   "tex": "次元解析で独立パラメータ数を数え，負のフィードバックが自己活性化の ON 状態出現閾値を押し上げることを定量化する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "無次元化",
+   "バッキンガムのΠ定理",
+   "自己活性化",
+   "サドルノード分岐",
+   "遺伝子回路"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-020",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 2,
+  "minutes": 20,
+  "theme": "待ち時間分布から隠れた段階を推定",
+  "topic": "待ち時間分布から隠れた段階を推定",
+  "statement": {
+   "tex": "1分子観察で，ある酵素反応のターンオーバー時間 $\\tau$（基質が結合してから生成物が放出されるまで）を多数測定した．反応が1段階のポアソン過程なら $\\tau$ は指数分布に従う．\n\\begin{enumerate}\n\\item 反応が不可逆な2段階 $\\mathrm{S}\\xrightarrow{r_1}\\mathrm{I}\\xrightarrow{r_2}\\mathrm{P}$（$r_1\\neq r_2$）からなるとき，$\\tau$ の確率密度 $p(\\tau)$ を求めよ．\n\\item 変動係数の2乗 $\\mathrm{CV}^2=\\mathrm{Var}(\\tau)/\\langle\\tau\\rangle^2$ が $1/2\\le \\mathrm{CV}^2<1$ を満たすことを示せ（等号は $r_1=r_2$ の極限）．\n\\item 測定で $\\langle\\tau\\rangle=10\\ \\mathrm{s}$，$\\mathrm{CV}^2=0.6$ が得られた．2段階モデルを仮定して2つの段階の平均滞在時間 $1/r_1,\\ 1/r_2$ を求めよ（どちらがどちらかは区別できない）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p(\\tau)=\\dfrac{r_1r_2}{r_2-r_1}\\left(e^{-r_1\\tau}-e^{-r_2\\tau}\\right)$　(2) 証明（解説参照）　(3) $5\\pm\\sqrt5\\ \\mathrm{s}$，すなわち約 $7.24\\ \\mathrm{s}$ と $2.76\\ \\mathrm{s}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 各段階の滞在時間 $\\tau_1,\\tau_2$ は独立にそれぞれ $r_ie^{-r_i\\tau_i}$ に従い，$\\tau=\\tau_1+\\tau_2$．畳み込みより\n\\[ p(\\tau)=\\int_0^\\tau r_1e^{-r_1s}\\,r_2e^{-r_2(\\tau-s)}ds=r_1r_2e^{-r_2\\tau}\\frac{e^{(r_2-r_1)\\tau}-1}{r_2-r_1}=\\frac{r_1r_2}{r_2-r_1}\\left(e^{-r_1\\tau}-e^{-r_2\\tau}\\right). \\]\n$p(0)=0$ で立ち上がりに遅れがあるのが1段階との違い．\n(2) 独立和なので平均と分散は加法的：$\\langle\\tau\\rangle=a+b$，$\\mathrm{Var}=a^2+b^2$（$a=1/r_1,b=1/r_2$，指数分布の分散は平均の2乗）．\n\\[ \\mathrm{CV}^2=\\frac{a^2+b^2}{(a+b)^2}=1-\\frac{2ab}{(a+b)^2}. \\]\n$0<2ab\\le (a+b)^2/2$ より $1/2\\le\\mathrm{CV}^2<1$，等号は $a=b$．したがって $\\mathrm{CV}^2<1$ は隠れた段階の存在を示し，$N$ 段階なら下限は $1/N$ になる．\n(3) $a+b=10$，$a^2+b^2=0.6\\times100=60$ より $ab=(100-60)/2=20$．$a,b$ は $z^2-10z+20=0$ の根 $z=5\\pm\\sqrt5$．よって平均滞在時間は約 $7.24\\ \\mathrm{s}$ と $2.76\\ \\mathrm{s}$．"
+   }
+  ],
+  "idea": {
+   "tex": "待ち時間分布の変動係数が1を下回ることから，観測できない中間段階の数と速度を逆算する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "待ち時間分布",
+   "ポアソン過程",
+   "畳み込み",
+   "変動係数",
+   "1分子計測"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 2,
+  "minutes": 25,
+  "theme": "活性化型・抑制型受容体の完全適応",
+  "topic": "活性化型・抑制型受容体の完全適応",
+  "statement": {
+   "tex": "細胞外シグナル分子の濃度 $c$ を感知する2種の受容体 A, I がある．適切な単位で，シグナルが結合した A, I の量 $a,i$ は\n\\[ \\frac{da}{dt}=k_A(c-a),\\qquad \\frac{di}{dt}=k_I(c-i)\\qquad(k_A\\gg k_I) \\]\nに従う．下流の酵素は「結合型 A が $n$ 分子集まると活性化，結合型 I が $n$ 分子集まると不活性化」される速い平衡にあり，活性型の割合は\n\\[ \\rho=\\frac{a^n}{a^n+\\beta i^n}\\qquad(\\beta>0) \\]\nで与えられる（$n=1$ または $2$）．\n\\begin{enumerate}\n\\item 一定の $c$ に対する定常状態の $\\rho$ が $c$ によらないこと（完全適応）を示せ．\n\\item 時刻 0 に $c$ を $c_0$ から $\\lambda c_0$ にステップ状に上げる．$k_A\\gg k_I$ の極限での $\\rho$ の最大値を求め，それが $c_0$ によらないことを示せ．$\\beta=1,\\ \\lambda=2$ のとき，$n=2$ と $n=1$ について基準値からの増加量を比べよ．\n\\item $\\lambda\\to1+\\delta$（$\\delta\\ll1$）のとき，ピークでの $\\rho$ の増加量を $\\delta$ の1次で求め，$n$ への依存性を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\rho_{\\rm ss}=1/(1+\\beta)$　(2) $\\rho_{\\max}=\\dfrac{\\lambda^n}{\\lambda^n+\\beta}$；$\\beta=1,\\lambda=2$ で $n=2$：$0.8$（増加 $0.3$），$n=1$：$2/3$（増加 $1/6$）　(3) $\\Delta\\rho\\approx\\dfrac{n\\beta}{(1+\\beta)^2}\\delta$（$n$ に比例）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 定常では $a=i=c$ なので $\\rho=\\dfrac{c^n}{c^n+\\beta c^n}=\\dfrac{1}{1+\\beta}$，$c$ によらない．\n(2) $k_A\\gg k_I$ では，ステップ直後に $a$ はすぐ $\\lambda c_0$ に追いつくが $i$ はまだ $c_0$ のまま．その後 $i$ が $\\lambda c_0$ に近づくにつれ $\\rho$ は単調に下がるので，最大値は\n\\[ \\rho_{\\max}=\\frac{(\\lambda c_0)^n}{(\\lambda c_0)^n+\\beta c_0^n}=\\frac{\\lambda^n}{\\lambda^n+\\beta}, \\]\n$c_0$ によらず倍率 $\\lambda$ だけで決まる（倍率検出）．$\\beta=1,\\lambda=2$：$n=2$ で $4/5=0.8$，$n=1$ で $2/3$．基準値 $1/2$ からの増加は $0.3$ と $1/6$ で，二量体による活性化は応答をほぼ2倍に強める．（有限の $k_A/k_I=100$ で数値積分すると，ピークは $n=2$ で $0.784$，$n=1$ で $0.656$ と少し小さくなる．）\n(3) $\\phi(\\lambda)=\\lambda^n/(\\lambda^n+\\beta)$，$\\phi'(1)=\\dfrac{n\\beta}{(1+\\beta)^2}$ より $\\Delta\\rho\\approx\\dfrac{n\\beta}{(1+\\beta)^2}\\delta$．小さな変化に対する感度は協同性 $n$ に比例し，$\\beta=1$ で最大（$n/4$）．"
+   }
+  ],
+  "idea": {
+   "tex": "速い活性化と遅い抑制が同じ入力を見る比型の回路は，定常値が入力に依存しない完全適応と倍率検出を示し，協同性が過渡応答を増幅する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "完全適応",
+   "倍率検出",
+   "受容体",
+   "協同性",
+   "シグナル伝達"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-022",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 2,
+  "minutes": 30,
+  "theme": "転写・翻訳の2段階モデルの応答と雑音",
+  "topic": "転写・翻訳の2段階モデルの応答と雑音",
+  "statement": {
+   "tex": "遺伝子から mRNA（数 $m$）が速度 $k_m$ で転写され，mRNA は速度定数 $\\gamma_m$ で分解し，各 mRNA からタンパク質（数 $p$）が速度 $k_p$ で翻訳され，タンパク質は速度定数 $\\gamma_p$ で除去される．\n\\begin{enumerate}\n\\item 時刻 0 に $m=p=0$ から転写を開始する．平均値の方程式を解き，$p(t)/p_{\\rm ss}$ を求めよ（$\\gamma_m\\neq\\gamma_p$）．\n\\item mRNA の半減期 3 分，タンパク質の実効半減期（分裂による希釈）30 分のとき，$p$ が定常値の半分に達する時刻を求めよ（数値で可）．タンパク質だけの1段階モデルの値と比べよ．\n\\item すべての反応を独立なポアソン過程として扱い，1次・2次モーメントの方程式を立てて，定常状態のタンパク質数のファノ因子が $1+\\dfrac{k_p}{\\gamma_m+\\gamma_p}$ になることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{p}{p_{\\rm ss}}=1-\\dfrac{\\gamma_me^{-\\gamma_pt}-\\gamma_pe^{-\\gamma_mt}}{\\gamma_m-\\gamma_p}$，$p_{\\rm ss}=\\dfrac{k_mk_p}{\\gamma_m\\gamma_p}$　(2) 約 $34.6$ 分（1段階なら $30$ 分）　(3) 証明（解説参照）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dot m=k_m-\\gamma_mm$，$\\dot p=k_pm-\\gamma_pp$．$m=\\dfrac{k_m}{\\gamma_m}(1-e^{-\\gamma_mt})$．$p$ の方程式を解くと\n\\[ p(t)=\\frac{k_mk_p}{\\gamma_m\\gamma_p}\\left[1-\\frac{\\gamma_me^{-\\gamma_pt}-\\gamma_pe^{-\\gamma_mt}}{\\gamma_m-\\gamma_p}\\right]. \\]\n（$t=0$ で $p=0,\\ \\dot p=0$ を満たす．）\n(2) $\\gamma_m=\\ln2/3\\ \\mathrm{min^{-1}}$，$\\gamma_p=\\ln2/30\\ \\mathrm{min^{-1}}$．$p/p_{\\rm ss}=1/2$ を数値的に解くと $t\\approx34.6$ 分．1段階なら半減期と同じ 30 分で，mRNA の蓄積に要する時間（およそ mRNA の平均寿命 $1/\\gamma_m\\approx4.3$ 分）だけ遅れる．\n(3) 母関数あるいは各反応による変化から，モーメントの式は\n\\[ \\frac{d\\langle m^2\\rangle}{dt}=k_m(2\\langle m\\rangle+1)+\\gamma_m(\\langle m\\rangle-2\\langle m^2\\rangle), \\]\n\\[ \\frac{d\\langle mp\\rangle}{dt}=k_m\\langle p\\rangle+k_p\\langle m^2\\rangle-(\\gamma_m+\\gamma_p)\\langle mp\\rangle, \\]\n\\[ \\frac{d\\langle p^2\\rangle}{dt}=k_p(2\\langle mp\\rangle+\\langle m\\rangle)+\\gamma_p(\\langle p\\rangle-2\\langle p^2\\rangle). \\]\n反応が線形なので閉じている．定常で $\\langle m\\rangle=k_m/\\gamma_m$，$\\mathrm{Var}(m)=\\langle m\\rangle$（ポアソン），\n$\\langle mp\\rangle=\\dfrac{k_m\\langle p\\rangle+k_p\\langle m^2\\rangle}{\\gamma_m+\\gamma_p}$ から $\\mathrm{Cov}(m,p)=\\dfrac{k_p\\langle m\\rangle}{\\gamma_m+\\gamma_p}$．第3式から\n\\[ \\mathrm{Var}(p)=\\frac{k_p\\mathrm{Cov}(m,p)}{\\gamma_p}+\\langle p\\rangle=\\langle p\\rangle\\left(1+\\frac{k_p}{\\gamma_m+\\gamma_p}\\right) \\]\n（$\\langle p\\rangle=k_p\\langle m\\rangle/\\gamma_p$ を使った）．$\\gamma_m\\gg\\gamma_p$ では $1+b$，$b=k_p/\\gamma_m$ は mRNA 1分子あたりの平均翻訳数（バーストサイズ）．"
+   }
+  ],
+  "idea": {
+   "tex": "mRNA を介する2段階では応答に遅れが生じ，雑音はバーストサイズだけポアソンを超える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "転写",
+   "翻訳",
+   "中心教義",
+   "ファノ因子",
+   "モーメント方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-023",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 2,
+  "minutes": 25,
+  "theme": "細胞周期内のタンパク質濃度変動",
+  "topic": "細胞周期内のタンパク質濃度変動",
+  "statement": {
+   "tex": "体積が $V(t)=V_0e^{\\gamma t}$（$\\gamma=\\ln2/T$）で成長し，時刻 $T$ で体積の等しい2細胞に分裂する細菌を考える．安定なタンパク質 X が細胞あたり一定速度 $k$（分子数/時間）で作られ，分裂時に分子は半分ずつ分配される．\n\\begin{enumerate}\n\\item 細胞周期が周期的定常状態にあるとき，周期の始め（$t=0$）の分子数 $n_0$ を求め，濃度 $c(t)=n(t)/V(t)$（$0\\le t\\le T$）を求めよ．\n\\item $c(t)$ が最大になる時刻と，$c_{\\max}/c(0)$ を求めよ．\n\\item 細胞周期で時間平均した濃度 $\\bar c$ を求め，連続希釈モデル $dc/dt=k/\\bar V-\\gamma c$（$\\bar V$ は周期内の体積の時間平均）の定常値と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $n_0=kT$，$c(t)=\\dfrac{k(T+t)}{V_0}e^{-\\gamma t}$　(2) $t=T(1/\\ln2-1)\\approx0.443T$，$c_{\\max}/c(0)=\\dfrac{1}{\\ln2}2^{-(1/\\ln2-1)}\\approx1.061$　(3) $\\bar c=\\dfrac{kT}{2(\\ln2)^2V_0}\\approx1.041\\dfrac{kT}{V_0}$；連続モデルは $kT/V_0$ で約4%小さい"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 周期内で $n(t)=n_0+kt$．分裂で半分になって元に戻る条件 $\\frac12(n_0+kT)=n_0$ より $n_0=kT$．よって\n\\[ c(t)=\\frac{k(T+t)}{V_0}e^{-\\gamma t}. \\]\n$c(T)=2kTe^{-\\ln2}/V_0=kT/V_0=c(0)$ で連続．\n(2) $\\dfrac{dc}{dt}\\propto e^{-\\gamma t}[1-\\gamma(T+t)]=0\\iff t=\\dfrac1\\gamma-T=T\\left(\\dfrac1{\\ln2}-1\\right)\\approx0.443T$．\n\\[ \\frac{c_{\\max}}{c(0)}=\\frac{T+t}{T}e^{-\\gamma t}=\\frac{1}{\\ln2}\\,2^{-(1/\\ln2-1)}\\approx1.443\\times0.736\\approx1.061. \\]\n細胞周期の中で濃度は約6%変動する．\n(3) $\\displaystyle\\bar c=\\frac{k}{V_0T}\\int_0^T(T+t)e^{-\\gamma t}dt$．部分積分で，$e^{-\\gamma T}=1/2$ を用いると\n\\[ \\int_0^T(T+t)e^{-\\gamma t}dt=\\Big[-\\frac{T+t}{\\gamma}e^{-\\gamma t}-\\frac{e^{-\\gamma t}}{\\gamma^2}\\Big]_0^T=\\Big(-\\frac{T}{\\gamma}-\\frac{1}{2\\gamma^2}\\Big)-\\Big(-\\frac{T}{\\gamma}-\\frac{1}{\\gamma^2}\\Big)=\\frac{1}{2\\gamma^2}. \\]\nよって $\\bar c=\\dfrac{k}{2\\gamma^2V_0T}=\\dfrac{kT}{2(\\ln2)^2V_0}\\approx1.041\\dfrac{kT}{V_0}$．一方 $\\bar V=\\dfrac{V_0}{T}\\int_0^Te^{\\gamma t}dt=\\dfrac{V_0}{\\ln2}$ なので，連続モデルの定常値は $\\dfrac{k}{\\gamma\\bar V}=\\dfrac{kT}{V_0}$．離散的な分裂を考えた周期平均は約4%大きい．"
+   }
+  ],
+  "idea": {
+   "tex": "成長による希釈を離散的な分裂と細胞あたり一定の合成で扱うと，濃度は周期内で振動し，連続希釈モデルとわずかにずれる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "成長による希釈",
+   "細胞周期",
+   "タンパク質濃度",
+   "指数成長"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-024",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 2,
+  "minutes": 25,
+  "theme": "詳細釣り合いと2部位結合のヒル係数",
+  "topic": "詳細釣り合いと2部位結合のヒル係数",
+  "statement": {
+   "tex": "DNA 上の2つの結合部位 A, B に転写因子 X が結合する．\n\\begin{enumerate}\n\\item 空の DNA への結合の解離定数が A で $10\\ \\mathrm{nM}$，B で $100\\ \\mathrm{nM}$，B が既に占有されているときの A への結合の解離定数が $1\\ \\mathrm{nM}$ であった．A が占有されているときの B への結合の解離定数を求め，その根拠となる原理を述べよ．\n\\item 2つの部位が同等（どちらも空の DNA への解離定数 $K$）で，両方占有された状態の統計重みが $\\omega(x/K)^2$（$x$ は X の濃度，$\\omega$ は協同性因子）とする．部位の平均占有率 $\\theta(x)$ を求めよ．\n\\item ヒル係数を $n_H=\\left.\\dfrac{d\\ln[\\theta/(1-\\theta)]}{d\\ln x}\\right|_{\\theta=1/2}$ で定義するとき，$n_H=\\dfrac{2\\sqrt\\omega}{1+\\sqrt\\omega}$ を示せ．$n_H=1.8$ に必要な $\\omega$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $10\\ \\mathrm{nM}$（詳細釣り合い：$K_AK_{B|A}=K_BK_{A|B}$）　(2) $\\theta=\\dfrac{x/K+\\omega x^2/K^2}{1+2x/K+\\omega x^2/K^2}$　(3) $\\omega=81$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 空 $\\to$ 両方占有 の平衡定数は経路によらない（状態関数，あるいは閉じた反応サイクルでの詳細釣り合い）ので $K_AK_{B|A}=K_BK_{A|B}$．$K_{B|A}=\\dfrac{100\\times1}{10}=10\\ \\mathrm{nM}$．どちらの順でも結合の協同性因子は $10$．\n(2) 状態の重み：空 $1$，A のみ $u$，B のみ $u$，両方 $\\omega u^2$（$u=x/K$）．占有された部位の数の平均を2で割って\n\\[ \\theta=\\frac{\\frac12(u+u+2\\omega u^2)}{1+2u+\\omega u^2}=\\frac{u+\\omega u^2}{1+2u+\\omega u^2}. \\]\n(3) $1-\\theta=\\dfrac{1+u}{1+2u+\\omega u^2}$ より $\\dfrac{\\theta}{1-\\theta}=\\dfrac{u(1+\\omega u)}{1+u}$．\n\\[ \\frac{d\\ln[\\theta/(1-\\theta)]}{d\\ln u}=1+\\frac{\\omega u}{1+\\omega u}-\\frac{u}{1+u}. \\]\n$\\theta=1/2\\iff u(1+\\omega u)=1+u\\iff u=1/\\sqrt\\omega$．代入して\n\\[ n_H=1+\\frac{\\sqrt\\omega}{1+\\sqrt\\omega}-\\frac{1}{1+\\sqrt\\omega}=\\frac{2\\sqrt\\omega}{1+\\sqrt\\omega}. \\]\n$n_H=1.8$：$2\\sqrt\\omega=1.8(1+\\sqrt\\omega)$，$\\sqrt\\omega=9$，$\\omega=81$．$\\omega\\to\\infty$ で $n_H\\to2$（部位数が上限），$\\omega<1$（負の協同性）では $n_H<1$．"
+   }
+  ],
+  "idea": {
+   "tex": "熱力学サイクルの拘束で解離定数の1つが決まり，2部位系のヒル係数は協同性因子の平方根だけで表される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $\\theta$：(x/K+ωx^2/K^2)/(1+2x/K+ωx^2/K^2)\n(3) $\\omega$：81"
+  },
+  "methods": [],
+  "tags": [
+   "詳細釣り合い",
+   "協同結合",
+   "ヒル係数",
+   "解離定数",
+   "転写因子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-025",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 2,
+  "minutes": 25,
+  "theme": "反応進行曲線からのミカエリス定数推定",
+  "topic": "反応進行曲線からのミカエリス定数推定",
+  "statement": {
+   "tex": "酵素反応 $\\mathrm{E+S}\\rightleftharpoons\\mathrm{ES}\\to\\mathrm{E+P}$ がミカエリス・メンテン型の速度 $v=V_{\\max}S/(K_m+S)$ に従うとする（準定常近似が成り立つとする）．\n\\begin{enumerate}\n\\item 初期基質濃度 $S_0$ から基質が半分になるまでの時間 $t_{1/2}$ が $S_0$ の1次関数になることを示し，その傾きと切片を $V_{\\max},K_m$ で表せ．\n\\item 同じ酵素量で，$S_0=1\\ \\mathrm{mM}$ のとき $t_{1/2}=60\\ \\mathrm s$，$S_0=3\\ \\mathrm{mM}$ のとき $t_{1/2}=110\\ \\mathrm s$ であった．$V_{\\max}$ と $K_m$ を求めよ．\n\\item 全酵素濃度が $1\\ \\mu\\mathrm M$ のとき触媒定数 $k_{\\rm cat}$ を求めよ．また，この準定常近似が妥当である根拠を，酵素濃度と $S_0+K_m$ の比から述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $t_{1/2}=\\dfrac{S_0}{2V_{\\max}}+\\dfrac{K_m\\ln2}{V_{\\max}}$（傾き $1/(2V_{\\max})$，切片 $K_m\\ln2/V_{\\max}$）　(2) $V_{\\max}=0.02\\ \\mathrm{mM/s}$，$K_m\\approx1.01\\ \\mathrm{mM}$　(3) $k_{\\rm cat}=20\\ \\mathrm{s^{-1}}$；$E_0/(S_0+K_m)\\sim5\\times10^{-4}\\ll1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{dS}{dt}=-\\dfrac{V_{\\max}S}{K_m+S}$ を変数分離して積分すると\n\\[ V_{\\max}t=(S_0-S)+K_m\\ln\\frac{S_0}{S}. \\]\n$S=S_0/2$ を代入して $t_{1/2}=\\dfrac{S_0}{2V_{\\max}}+\\dfrac{K_m\\ln2}{V_{\\max}}$．\n(2) 傾き $=\\dfrac{110-60}{3-1}=25\\ \\mathrm{s/mM}=\\dfrac{1}{2V_{\\max}}$ より $V_{\\max}=0.02\\ \\mathrm{mM/s}$．切片 $=60-25=35\\ \\mathrm s=\\dfrac{K_m\\ln2}{V_{\\max}}$ より $K_m=\\dfrac{35\\times0.02}{\\ln2}\\approx1.01\\ \\mathrm{mM}$．\n(3) $k_{\\rm cat}=V_{\\max}/E_0=0.02\\ \\mathrm{mM\\,s^{-1}}/10^{-3}\\ \\mathrm{mM}=20\\ \\mathrm{s^{-1}}$．準定常近似の妥当性の条件は，ES 複合体に取り込まれる基質が無視できること，$E_0/(S_0+K_m)\\ll1$ で，ここでは $10^{-3}/(1+1.01)\\approx5\\times10^{-4}$ と十分小さい．実際，$k_1=100\\ \\mathrm{mM^{-1}s^{-1}},\\ k_{-1}\\approx81\\ \\mathrm{s^{-1}},\\ k_2=20\\ \\mathrm{s^{-1}}$ として質量作用の式をそのまま数値積分すると，$t_{1/2}\\approx60.0\\ \\mathrm s,\\ 110.0\\ \\mathrm s$ が再現される．"
+   }
+  ],
+  "idea": {
+   "tex": "積分形のミカエリス・メンテン式では半減時間が初期濃度に線形となり，2回の測定だけで K_m と V_max が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ミカエリス・メンテン",
+   "準定常近似",
+   "積分速度式",
+   "酵素反応"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-026",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 2,
+  "minutes": 25,
+  "theme": "混合阻害とLineweaver–Burk交点・逆問題",
+  "topic": "混合阻害とLineweaver–Burk交点・逆問題",
+  "statement": {
+   "tex": "酵素 E は基質 S と結合して ES を作り（解離定数 $K_M$，準平衡近似），ES は速度定数 $k$ で生成物を出す．阻害剤 I（濃度 $I$，酵素量に比べ十分多い）は E にも ES にも基質とは別の部位で結合できる：\n\\[ \\mathrm{E+I}\\rightleftharpoons \\mathrm{EI}\\ (K_i),\\qquad \\mathrm{ES+I}\\rightleftharpoons \\mathrm{ESI}\\ (K_i'), \\]\nここで $K_i,K_i'$ は解離定数で，ESI と EI は生成物を作らない．また ESI は ES 経由でも EI 経由でも作られるが，詳細つり合いにより EI と S の解離定数は $K_M K_i'/K_i$ に決まるものとする．全酵素濃度を $E_t$，$V_{\\max}=kE_t$ とする．\n\\begin{enumerate}\n\\item 初速度が $V=\\dfrac{V_{\\max}S}{\\alpha K_M+\\alpha' S}$（$\\alpha=1+I/K_i$，$\\alpha'=1+I/K_i'$）となることを示せ．\n\\item $1/V$ を $1/S$ に対してプロットすると，$I$ の異なる直線群はすべて一点で交わる．$K_i\\ne K_i'$ のときの交点の座標 $(1/S,\\,1/V)$ を求めよ．交点が横軸より上にあるか下にあるかは何で決まるか．\n\\item 阻害剤なしで $V_{\\max}=100\\ \\mu\\mathrm{M/s}$，$K_M=2\\ \\mathrm{mM}$ であった．$I=1\\ \\mathrm{mM}$ を加えると，見かけの最大速度は $50\\ \\mu\\mathrm{M/s}$，見かけのミカエリス定数（半最大速度を与える $S$）は $3\\ \\mathrm{mM}$ になった．$K_i$，$K_i'$ を求め，(2) の交点の座標を数値で答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $\\left(-\\dfrac{K_i}{K_M K_i'},\\ \\dfrac{1-K_i/K_i'}{V_{\\max}}\\right)$．$K_i<K_i'$（E への結合の方が強い）なら横軸より上，$K_i>K_i'$ なら下．　(3) $K_i=0.5\\ \\mathrm{mM}$，$K_i'=1\\ \\mathrm{mM}$，交点 $(1/S,1/V)=(-0.25\\ \\mathrm{mM^{-1}},\\ 5\\times10^{-3}\\ \\mathrm{s/\\mu M})$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 準平衡より $[\\mathrm{ES}]=[\\mathrm E]S/K_M$，$[\\mathrm{EI}]=[\\mathrm E]I/K_i$，$[\\mathrm{ESI}]=[\\mathrm{ES}]I/K_i'=[\\mathrm E]SI/(K_MK_i')$．保存則\n\\[E_t=[\\mathrm E]\\Bigl(1+\\frac{S}{K_M}\\alpha'+\\frac{I}{K_i}\\Bigr)=\\frac{[\\mathrm E]}{K_M}\\bigl(\\alpha K_M+\\alpha' S\\bigr).\\]\nよって $V=k[\\mathrm{ES}]=kE_tS/(\\alpha K_M+\\alpha' S)$．（詳細つり合いがあるので，ESI をどちらの経路で数えても同じ式になる．）\n\n(2) \\[\\frac1V=\\frac{K_M}{V_{\\max}}\\Bigl(1+\\frac{I}{K_i}\\Bigr)\\frac1S+\\frac1{V_{\\max}}\\Bigl(1+\\frac{I}{K_i'}\\Bigr)\n=\\frac{1}{V_{\\max}}\\Bigl(\\frac{K_M}{S}+1\\Bigr)+\\frac{I}{V_{\\max}}\\Bigl(\\frac{K_M}{K_iS}+\\frac1{K_i'}\\Bigr).\\]\n$I$ に依存する項が消える点ではすべての直線が交わる：$\\frac{K_M}{K_iS}=-\\frac{1}{K_i'}$，すなわち $1/S=-K_i/(K_MK_i')$．このとき $1/V=\\frac{1}{V_{\\max}}\\bigl(1-\\frac{K_i}{K_i'}\\bigr)$．$K_i<K_i'$ なら正（第2象限），$K_i>K_i'$ なら負（第3象限），$K_i=K_i'$（純粋な非競合阻害）なら横軸上で $1/S=-1/K_M$ に交わる．競合阻害 ($K_i'\\to\\infty$) では交点は縦軸上に，不競合阻害 ($K_i\\to\\infty$) では平行線になり交点は無限遠へ行く．\n\n(3) 見かけの最大速度 $V_{\\max}/\\alpha'=50$ より $\\alpha'=2$，$K_i'=I=1\\ \\mathrm{mM}$．見かけの $K_M$ は $\\alpha K_M/\\alpha'=3$ より $\\alpha=3$，$K_i=I/2=0.5\\ \\mathrm{mM}$．交点は $1/S=-0.5/(2\\cdot1)=-0.25\\ \\mathrm{mM^{-1}}$，$1/V=(1-0.5)/100=5\\times10^{-3}\\ \\mathrm{s/\\mu M}$（横軸より上）．"
+   }
+  ],
+  "idea": {
+   "tex": "混合阻害では I 依存項が消える点で二重逆数プロットが一点に交わり，その位置から E と ES への親和性の大小が読める．見かけの定数2つから2つの解離定数が逆算できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "酵素反応",
+   "ミカエリス・メンテン",
+   "混合阻害",
+   "Lineweaver-Burk",
+   "逆問題"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-027",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 2,
+  "minutes": 25,
+  "theme": "分解を伴う転写のポアソン統計と検査パラドックス",
+  "topic": "分解を伴う転写のポアソン統計と検査パラドックス",
+  "statement": {
+   "tex": "ある遺伝子は速度 $\\beta=0.5\\ \\mathrm{min^{-1}}$ のポアソン過程で mRNA を転写し，各 mRNA は他と独立に速度 $\\gamma=0.1\\ \\mathrm{min^{-1}}$ で分解される（寿命は指数分布）．時刻 0 で mRNA は 0 個とする．\n\\begin{enumerate}\n\\item 時刻 $t$ における mRNA 数がポアソン分布に従うことを示し，その平均 $\\mu(t)$ を求めよ．\n\\item $t=4\\ \\mathrm{min}$ で mRNA が1つも存在しない確率を求め，分解がない場合と比較せよ．\n\\item 分解を無視し，転写イベントの時刻列だけを考える．十分時間が経った後，無作為に選んだ観測時刻を含む「転写イベント間の間隔」の長さの期待値を求めよ．平均間隔 $1/\\beta$ と異なる理由を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mu(t)=\\frac{\\beta}{\\gamma}(1-e^{-\\gamma t})$ のポアソン分布．　(2) $\\mu(4)=5(1-e^{-0.4})\\approx1.648$，$P_0=e^{-\\mu}\\approx0.192$（分解なしでは $e^{-2}\\approx0.135$）．　(3) $2/\\beta=4\\ \\mathrm{min}$（平均間隔 2 min の2倍）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $[0,t]$ の転写数 $K$ は平均 $\\beta t$ のポアソン分布，与えられた $K$ に対し各転写時刻は $[0,t]$ 上に独立一様に分布する．時刻 $s$ に作られた mRNA が $t$ で残る確率は $e^{-\\gamma(t-s)}$ なので，1つの mRNA が残る確率は\n\\[q=\\frac1t\\int_0^te^{-\\gamma(t-s)}ds=\\frac{1-e^{-\\gamma t}}{\\gamma t}.\\]\nポアソン数の各要素を確率 $q$ で独立に残す（間引き）とまたポアソン分布になり，平均は $\\beta tq=\\frac\\beta\\gamma(1-e^{-\\gamma t})$．（$\\langle e^{zN}\\rangle=\\exp[\\beta tq(e^z-1)]$ から確認できる．）$t\\to\\infty$ で平均 $\\beta/\\gamma=5$ のポアソン分布．\n\n(2) $\\mu(4)=5(1-e^{-0.4})=1.648$，$P_0=e^{-1.648}=0.192$．分解なしでは $\\mu=\\beta t=2$，$P_0=e^{-2}=0.135$．分解があると平均が減るので，空の確率が大きくなる．\n\n(3) 間隔 $\\tau$ の分布は $\\beta e^{-\\beta\\tau}$．無作為な時刻は長い間隔に入りやすく，その確率は長さに比例する．よって観測時刻を含む間隔の分布は $\\tau\\beta e^{-\\beta\\tau}/\\langle\\tau\\rangle=\\beta^2\\tau e^{-\\beta\\tau}$，期待値\n\\[\\int_0^\\infty\\tau\\cdot\\beta^2\\tau e^{-\\beta\\tau}d\\tau=\\frac{2}{\\beta}=4\\ \\mathrm{min}.\\]\n別解：無記憶性により，観測時刻から次のイベントまでも直前のイベントからも平均 $1/\\beta$ なので，合計 $2/\\beta$．長い間隔ほど選ばれやすい（長さで重み付けされたサンプリング）ため，平均間隔 $1/\\beta=2$ min の2倍になる（検査パラドックス）．"
+   }
+  ],
+  "idea": {
+   "tex": "ポアソン過程の間引きでポアソン性が保たれることと，無作為時刻を含む間隔は長さで重み付けされて平均の2倍になる検査パラドックス．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ポアソン過程",
+   "間引き",
+   "mRNA",
+   "指数分布",
+   "検査パラドックス"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-028",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 2,
+  "minutes": 25,
+  "theme": "競合反応と時間依存反応率の待ち時間生成",
+  "topic": "競合反応と時間依存反応率の待ち時間生成",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 独立な2つの反応がそれぞれ一定の速度 $r_1,r_2$ で起こるとき，どちらかが最初に起こるまでの待ち時間の分布と，それが反応1である確率を求めよ．\n\\item 反応速度が時間に依存して $r(t)=r_0(1+t/T)$（時刻 0 から測る）で増加するとき，次の反応までの待ち時間 $\\tau$ の生存関数 $S(\\tau)=P(\\tau'>\\tau)$ を求め，$(0,1)$ の一様乱数 $u$ から $\\tau$ を生成する式を導け．\n\\item $r_0=1$，$T=1$（同じ時間単位）のとき，平均待ち時間を求め，$1/r_0$ と比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 速度 $r_1+r_2$ の指数分布，確率 $r_1/(r_1+r_2)$．　(2) $S(\\tau)=\\exp[-r_0(\\tau+\\tau^2/2T)]$，$\\tau=T\\left(\\sqrt{1+\\frac{2\\ln(1/u)}{r_0T}}-1\\right)$．　(3) $\\sqrt{\\pi e/2}\\,\\mathrm{erfc}(1/\\sqrt2)\\approx0.656$（$1/r_0=1$ より短い）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 最初の反応までの時間 $\\tau=\\min(\\tau_1,\\tau_2)$ について $P(\\tau>s)=e^{-r_1s}e^{-r_2s}=e^{-(r_1+r_2)s}$．よって速度 $r_1+r_2$ の指数分布．反応1が先である確率は\n\\[\\int_0^\\infty r_1e^{-r_1s}e^{-r_2s}ds=\\frac{r_1}{r_1+r_2}.\\]\nこれが Gillespie 法（直接法）の根拠で，first-reaction 法と同じ統計を与える．\n\n(2) 非一様ポアソン過程では $S(\\tau)=\\exp\\left[-\\int_0^\\tau r(t)dt\\right]=\\exp\\left[-r_0\\left(\\tau+\\frac{\\tau^2}{2T}\\right)\\right]$．$U=S(\\tau)$ は一様分布に従う（$S$ は単調減少で，$P(S(\\tau)<u)=P(\\tau>S^{-1}(u))=u$）．$u=S(\\tau)$ を解くと $\\frac{\\tau^2}{2T}+\\tau-\\frac{\\ln(1/u)}{r_0}=0$ より\n\\[\\tau=T\\left(\\sqrt{1+\\frac{2\\ln(1/u)}{r_0T}}-1\\right).\\]\n$T\\to\\infty$ で $\\tau\\to\\frac{1}{r_0}\\ln\\frac1u$（一定速度の場合）に戻る．\n\n(3) $\\langle\\tau\\rangle=\\int_0^\\infty S(\\tau)d\\tau=\\int_0^\\infty e^{-\\tau-\\tau^2/2}d\\tau=e^{1/2}\\int_1^\\infty e^{-s^2/2}ds=\\sqrt{\\frac{\\pi e}{2}}\\,\\mathrm{erfc}\\!\\left(\\frac1{\\sqrt2}\\right)\\approx0.656$．速度が増えていくので，一定速度 $r_0$ の場合の平均 1 より短い．"
+   }
+  ],
+  "idea": {
+   "tex": "指数待ち時間の最小値は速度の和の指数分布になり（Gillespie 法の基礎），時間依存の反応率でも累積ハザードの逆関数で逆変換法が使える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Gillespie法",
+   "逆変換法",
+   "指数分布",
+   "非一様ポアソン過程",
+   "待ち時間"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-029",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 2,
+  "minutes": 20,
+  "theme": "負の自己制御の応答加速と論理近似",
+  "topic": "負の自己制御の応答加速と論理近似",
+  "statement": {
+   "tex": "タンパク質 $X$ の濃度 $x(t)$ が，論理（階段関数）近似した負の自己制御\n\\[ \\frac{dx}{dt}=\\beta\\,\\Theta(K-x)-\\alpha x \\]\nに従うとする（$\\Theta$ は階段関数，$\\beta,\\alpha,K>0$，$\\beta/\\alpha>K$）．応答時間を「始状態から終状態までの変化の半分に達する時間」と定義する．\n\\begin{enumerate}\n\\item $x(0)=0$ から誘導を開始したときの定常値と，ON 応答時間 $T_{\\rm on}$ を $r\\equiv\\beta/(\\alpha K)$ を用いて求めよ．\n\\item 同じ定常値 $K$ をもつ単純制御 $dx/dt=\\beta'-\\alpha x$（$\\beta'=\\alpha K$）の ON 応答時間との比 $T_{\\rm on}^{\\rm simple}/T_{\\rm on}$ を求め，$r=5$ での値を数値で答えよ．また $r\\to\\infty$ での $T_{\\rm on}$ の漸近形を示せ．\n\\item 定常状態から $t=0$ で生成を完全に止めた（$\\beta\\to0$）とき，OFF 応答時間を求め，負の自己制御が ON と OFF で非対称に働く理由を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 定常値 $K$，$T_{\\rm on}=\\alpha^{-1}\\ln\\frac{2r}{2r-1}$　(2) 比 $=\\ln2/\\ln\\frac{2r}{2r-1}$，$r=5$ で約 $6.58$；$T_{\\rm on}\\simeq K/(2\\beta)$　(3) $T_{\\rm off}=\\ln2/\\alpha$（自己制御は生成項にしか効かないため加速されない）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $x<K$ の間は $\\dot x=\\beta-\\alpha x$ なので $x(t)=\\frac{\\beta}{\\alpha}(1-e^{-\\alpha t})$．$\\beta/\\alpha>K$ だから $x$ は $K$ に到達し，そこで生成が止まり $x$ が下がると再び生成されるので $x=K$ に張り付く（定常値 $K$）．半分 $K/2$ に達する時刻は\n\\[ \\frac{\\beta}{\\alpha}(1-e^{-\\alpha T})=\\frac K2 \\ \\Rightarrow\\ T_{\\rm on}=\\frac1\\alpha\\ln\\frac{1}{1-\\frac{1}{2r}}=\\frac1\\alpha\\ln\\frac{2r}{2r-1}. \\]\n(2) 単純制御では $x=K(1-e^{-\\alpha t})$ なので $T^{\\rm simple}_{\\rm on}=\\ln2/\\alpha$．比は\n\\[ \\frac{T^{\\rm simple}_{\\rm on}}{T_{\\rm on}}=\\frac{\\ln 2}{\\ln\\frac{2r}{2r-1}}. \\]\n$r=5$ では $\\ln(10/9)=0.10536$ なので比 $\\approx 6.58$．$r\\to\\infty$ では $\\ln\\frac{2r}{2r-1}\\simeq\\frac{1}{2r}$ より $T_{\\rm on}\\simeq\\frac{1}{2r\\alpha}=\\frac{K}{2\\beta}$（初速 $\\beta$ で直線的に $K/2$ まで上がる時間）．\n(3) $\\beta\\to0$ では $\\dot x=-\\alpha x$，$x=Ke^{-\\alpha t}$ で $T_{\\rm off}=\\ln2/\\alpha$．これは単純制御と同じ．負の自己制御は「強い生成で素早く立ち上げ，閾値で止める」ことで ON を加速するが，OFF は分解・希釈 $\\alpha$ だけで決まるので速くならない．"
+   }
+  ],
+  "idea": {
+   "tex": "論理近似の負の自己制御では立ち上がりは最大生成速度で決まり、強い生成ほどON応答が速いが、OFFは分解率のみで決まる。"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "負の自己制御",
+   "応答時間",
+   "遺伝子回路",
+   "論理近似"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-030",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 2,
+  "minutes": 20,
+  "theme": "競合するPoisson反応の順序と待ち時間",
+  "topic": "競合するPoisson反応の順序と待ち時間",
+  "statement": {
+   "tex": "1分子の酵素が基質 S を速度 $k_1=10\\ \\mathrm{s^{-1}}$ で，基質 R を速度 $k_2=2\\ \\mathrm{s^{-1}}$ で（いずれも Poisson 過程として独立に）加水分解する．$t=0$ から観察する．\n\\begin{enumerate}\n\\item 最初に R が加水分解され，かつそれが $t=0.1\\ \\mathrm{s}$ 以内に起こる確率を求めよ．\n\\item 両方の反応が少なくとも1回ずつ起こるまでの平均時間を求めよ．\n\\item 基質が常に補充され反応が繰り返されるとき，最初の3回の反応のうち2回以上が R である確率を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac{k_2}{k_1+k_2}(1-e^{-1.2})\\approx0.1165$　(2) $\\frac1{k_1}+\\frac1{k_2}-\\frac1{k_1+k_2}\\approx0.517\\ \\mathrm s$　(3) $2/27\\approx0.0741$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 各反応の最初の時刻 $t_i$ は指数分布 $p_i(t)=k_ie^{-k_it}$．R が最初で時刻 $t$ に起こる確率密度は $k_2e^{-k_2t}\\cdot e^{-k_1t}$．\n\\[ P=\\int_0^{0.1}k_2e^{-(k_1+k_2)t}dt=\\frac{k_2}{k_1+k_2}\\bigl(1-e^{-(k_1+k_2)0.1}\\bigr)=\\frac16(1-e^{-1.2})\\approx0.1165. \\]\n(2) $\\langle\\max(t_1,t_2)\\rangle=\\langle t_1\\rangle+\\langle t_2\\rangle-\\langle\\min(t_1,t_2)\\rangle$ で，$\\min$ は速度 $k_1+k_2$ の指数分布．\n\\[ \\langle\\max\\rangle=\\frac1{10}+\\frac12-\\frac1{12}=0.5167\\ \\mathrm s. \\]\n(3) Poisson 過程の重ね合わせでは各反応が R である確率は独立に $q=k_2/(k_1+k_2)=1/6$．2回以上 R：$3q^2(1-q)+q^3=3\\cdot\\frac1{36}\\cdot\\frac56+\\frac1{216}=\\frac{16}{216}=\\frac2{27}\\approx0.074$．"
+   }
+  ],
+  "idea": {
+   "tex": "独立な指数待ち時間の min は速度の和、どちらが先かは速度比で決まり、max は包除で求まる。"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "指数分布",
+   "競合反応",
+   "Poisson過程",
+   "Gillespie"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-031",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 2,
+  "minutes": 20,
+  "theme": "厳密な結合平衡と半結合条件",
+  "topic": "厳密な結合平衡と半結合条件",
+  "statement": {
+   "tex": "分子 A と B が解離定数 $K$ で可逆に 1:1 結合する（$A+B\\rightleftharpoons AB$）．全濃度を $A_T,B_T$ とする（リガンド枯渇を無視しない）．\n\\begin{enumerate}\n\\item 複合体濃度 $x=[AB]$ を $A_T,B_T,K$ で表せ．$A_T=4K,\\ B_T=2K$ のとき A の結合割合 $x/A_T$ を求めよ．\n\\item $B_T=cK$ とする．A の半分が結合する $A_T$ を求め，そのような $A_T$ が存在するための $c$ の条件を述べよ．\n\\item $K\\to0$（強結合，滴定）極限で $x/A_T$ を $A_T/B_T$ の関数として求め，(2) の結果と整合することを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $x=\\frac{A_T+B_T+K-\\sqrt{(A_T+B_T+K)^2-4A_TB_T}}{2}$，$(7-\\sqrt{17})/8\\approx0.360$　(2) $A_T=2(c-1)K$，$c>1$　(3) $\\min(1,B_T/A_T)$；$K\\to0$ で $A_T^{1/2}\\to2B_T$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $K=\\frac{(A_T-x)(B_T-x)}{x}$ から $x^2-(A_T+B_T+K)x+A_TB_T=0$．$x\\le\\min(A_T,B_T)$ を満たすのは小さい方の根\n\\[ x=\\tfrac12\\Bigl[A_T+B_T+K-\\sqrt{(A_T+B_T+K)^2-4A_TB_T}\\Bigr]. \\]\n$A_T=4K,B_T=2K$：$x=\\frac{7K-\\sqrt{49-32}K}{2}=\\frac{7-\\sqrt{17}}2K$，割合 $\\frac{7-\\sqrt{17}}{8}\\approx0.360$．\n(2) $x=A_T/2$ なら自由 A も $A_T/2$，自由 B は $cK-A_T/2$．$K=\\frac{(A_T/2)(cK-A_T/2)}{A_T/2}=cK-A_T/2$ より $A_T=2(c-1)K$．$A_T>0$ には $c>1$．（結合割合は $A_T$ について単調減少で，$A_T\\to0$ の上限は $c/(1+c)$．これが $1/2$ を超えるのも $c>1$ のとき．）\n(3) $K\\to0$ では $x=\\min(A_T,B_T)$ なので $x/A_T=\\min(1,B_T/A_T)$．半結合は $A_T=2B_T$．(2) で $c=B_T/K\\to\\infty$ とすると $A_T=2(c-1)K\\to2B_T$ と一致．"
+   }
+  ],
+  "idea": {
+   "tex": "リガンド枯渇を含む二次方程式の解から、半結合条件が全濃度の簡単な関係に帰着する。"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $A_T$：2(c-1)K ; c>1\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "結合平衡",
+   "解離定数",
+   "滴定",
+   "リガンド枯渇"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-032",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 2,
+  "minutes": 20,
+  "theme": "負の自己制御による定常値のロバスト性",
+  "topic": "負の自己制御による定常値のロバスト性",
+  "statement": {
+   "tex": "タンパク質 $X$ が自身の転写を抑制する：\n\\[ \\frac{dx}{dt}=\\frac{\\alpha}{1+(x/K)^n}-\\beta x. \\]\n定常値 $x^*$ の生成速度 $\\alpha$ に対する感度を $S\\equiv\\dfrac{\\partial\\ln x^*}{\\partial\\ln\\alpha}$ と定義する．\n\\begin{enumerate}\n\\item $S=\\dfrac{1}{1+n\\phi}$，$\\phi\\equiv\\dfrac{(x^*/K)^n}{1+(x^*/K)^n}$ を示せ．自己制御のない場合（$n=0$ に相当）と比べて何がいえるか．\n\\item $n=2,\\ \\alpha/(\\beta K)=10$ のとき $x^*/K$ と $S$ を厳密に求めよ．\n\\item 論理近似（$x<K$ で生成 $\\alpha$，$x\\ge K$ で生成 0）では，$\\alpha/\\beta$ の大小に応じて $x^*$ はどうなるか．$\\alpha,\\beta,K$ のうちどれに定常値が鈍感になるか答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．$S<1$（単純制御では $S=1$）　(2) $x^*/K=2$，$S=5/13\\approx0.385$　(3) $\\alpha/\\beta>K$ なら $x^*=K$（$\\alpha,\\beta$ に依存しない），$\\alpha/\\beta\\le K$ なら $x^*=\\alpha/\\beta$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 定常条件 $\\ln\\alpha-\\ln(1+u^n)=\\ln\\beta+\\ln x^*$（$u=x^*/K$）を $\\ln\\alpha$ で微分する．$\\frac{d\\ln(1+u^n)}{d\\ln x^*}=\\frac{nu^n}{1+u^n}=n\\phi$ より\n\\[ 1-n\\phi S=S\\ \\Rightarrow\\ S=\\frac{1}{1+n\\phi}. \\]\n自己制御がなければ $x^*=\\alpha/\\beta$ で $S=1$．負の自己制御では $S<1$ となり，生成速度のゆらぎ（プラスミドのコピー数など）に対して定常値がロバストになる．強い抑制（$\\phi\\to1$）では $S\\to1/(1+n)$．\n(2) 無次元で $10/(1+u^2)=u$，$u^3+u-10=0$ の正根は $u=2$．$\\phi=4/5$，$S=1/(1+2\\cdot4/5)=5/13\\approx0.385$．\n(3) $\\alpha/\\beta>K$ なら $x$ は $K$ まで上昇して張り付き $x^*=K$（$\\alpha,\\beta$ に依存しない，$S=0$）．$\\alpha/\\beta\\le K$ なら閾値に届かず $x^*=\\alpha/\\beta$．したがって強い生成のもとでは定常値は $\\alpha$ と $\\beta$ の変化に鈍感で，$K$ のみで決まる．"
+   }
+  ],
+  "idea": {
+   "tex": "負の自己制御は定常値の生成速度への感度を1/(1+nφ)に下げ、論理近似の極限では完全に鈍感にする。"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "負の自己制御",
+   "ロバスト性",
+   "感度解析",
+   "Hill関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-033",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 2,
+  "minutes": 25,
+  "theme": "非整合型FFLによるパルス生成",
+  "topic": "非整合型FFLによるパルス生成",
+  "statement": {
+   "tex": "転写因子 $X$ が $t=0$ で活性化され，その後一定の活性を保つ．$X$ は $Y$ と $Z$ を活性化し，$Y$ は $Z$ を抑制する（非整合型 FFL）．論理近似で\n\\[ \\dot y=\\beta_y-\\alpha_yy,\\qquad \\dot z=\\begin{cases}\\beta_z-\\alpha_zz & (y<K)\\\\ \\beta_z/F-\\alpha_zz & (y\\ge K)\\end{cases} \\]\nとし，$y(0)=z(0)=0$，$F\\ge1$ は抑制の強さとする．\n\\begin{enumerate}\n\\item パルスが生じるための $\\beta_y,\\alpha_y,K$ の条件と，抑制が始まる時刻 $T$ を求めよ．\n\\item $\\beta_y=\\alpha_y=1,\\ K=1/2,\\ \\beta_z=1,\\ \\alpha_z=2$（任意単位）のとき $T$ とパルスの最大値 $z_{\\max}$ を求めよ．\n\\item (2) で $F=5$ のとき最終定常値 $z_\\infty$ と $z_{\\max}/z_\\infty$ を求め，$F=1$ だとどうなるかを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\beta_y/\\alpha_y>K$，$T=\\alpha_y^{-1}\\ln\\frac{1}{1-K\\alpha_y/\\beta_y}$　(2) $T=\\ln2$，$z_{\\max}=3/8$　(3) $z_\\infty=0.1$，比 $3.75$；$F=1$ では抑制が効かずパルスにならない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $y(t)=\\frac{\\beta_y}{\\alpha_y}(1-e^{-\\alpha_yt})$ が $K$ を超えなければ抑制は起きない．条件は $\\beta_y/\\alpha_y>K$．交差時刻は $1-e^{-\\alpha_yT}=K\\alpha_y/\\beta_y$ より $T=\\frac1{\\alpha_y}\\ln\\frac1{1-K\\alpha_y/\\beta_y}$．\n(2) $T=\\ln\\frac{1}{1-1/2}=\\ln2$．$t<T$ で $z=\\frac{\\beta_z}{\\alpha_z}(1-e^{-\\alpha_zt})$，$t>T$ では $z$ は低い定常値に向かって減少するので最大は $t=T$：\n\\[ z_{\\max}=\\tfrac12(1-e^{-2\\ln2})=\\tfrac12\\cdot\\tfrac34=\\tfrac38. \\]\n(3) $z_\\infty=\\beta_z/(F\\alpha_z)=1/10$，$z_{\\max}/z_\\infty=3.75$．$t>T$ では $z(t)=z_\\infty+(z_{\\max}-z_\\infty)e^{-\\alpha_z(t-T)}$．$F=1$ なら $Y$ による抑制が無効で $z$ は単調に $1/2$ に近づくだけでパルスにならない．"
+   }
+  ],
+  "idea": {
+   "tex": "非整合型FFLでは抑制因子の遅れた蓄積がパルスを作り、高さはZの応答時間と抑制開始時刻の比で決まる。"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "フィードフォワードループ",
+   "パルス生成",
+   "論理近似",
+   "遺伝子回路"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-034",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 2,
+  "minutes": 25,
+  "theme": "コスト・便益による最適タンパク質発現量",
+  "topic": "コスト・便益による最適タンパク質発現量",
+  "statement": {
+   "tex": "ある細菌は糖 $L$ を分解する酵素を量 $Z$ だけ発現する．増殖速度への寄与を\n\\[ f(Z)=\\delta(L)\\,Z-\\frac{\\eta_0 Z}{1-Z/M},\\qquad \\delta(L)=\\delta_{\\max}\\frac{L}{K+L} \\]\nとする（第1項は便益，第2項は発現の負担で，$M$ は細胞の最大発現容量）．$0\\le Z<M$．\n\\begin{enumerate}\n\\item 一定の $L$ のもとで $f$ を最大にする発現量 $Z^*$ と，そのときの $f(Z^*)$ を求めよ．\n\\item $\\eta_0=0.02$，$\\delta_{\\max}=0.17$（同じ単位）のとき，発現することが有利になる（$Z^*>0$）ための $L/K$ の最小値を求めよ．\n\\item 環境が変動し，時間の割合 $p$ では $L\\gg K$（飽和），残りでは $L=0$ であるとする．細胞が環境に応じて発現を調節できず一定の $Z$ を発現し続けるとき，時間平均の増殖速度を最大にする $Z$ を求め，発現が有利になる $p$ の最小値を (2) の数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $Z^*=M\\left(1-\\sqrt{\\eta_0/\\delta}\\right)$，$f(Z^*)=M\\left(\\sqrt{\\delta}-\\sqrt{\\eta_0}\\right)^2$　(2) $L/K>2/15\\approx0.133$　(3) $Z^*=M\\left(1-\\sqrt{\\eta_0/(p\\delta_{\\max})}\\right)$，$p>2/17\\approx0.118$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\delta=\\delta(L)$ と書く．\n\\[ f'(Z)=\\delta-\\frac{\\eta_0}{(1-Z/M)^2}=0\\ \\Rightarrow\\ 1-\\frac{Z^*}{M}=\\sqrt{\\frac{\\eta_0}{\\delta}},\\quad Z^*=M\\left(1-\\sqrt{\\frac{\\eta_0}{\\delta}}\\right). \\]\n$f''<0$ なので最大．代入すると $f(Z^*)=\\delta M(1-\\sqrt{\\eta_0/\\delta})-\\eta_0 M(\\sqrt{\\delta/\\eta_0}-1)=M(\\delta-2\\sqrt{\\delta\\eta_0}+\\eta_0)=M(\\sqrt\\delta-\\sqrt{\\eta_0})^2$．\n\n(2) $Z^*>0 \\iff \\delta(L)>\\eta_0$（$f'(0)=\\delta-\\eta_0>0$ と同値）．$\\delta_{\\max}\\frac{L}{K+L}>\\eta_0$ より\n\\[ \\frac{L}{K}>\\frac{\\eta_0}{\\delta_{\\max}-\\eta_0}=\\frac{0.02}{0.15}=\\frac{2}{15}\\approx0.133. \\]\n\n(3) 時間平均は $\\bar f(Z)=p\\,\\delta_{\\max}Z-\\eta_0Z/(1-Z/M)$ で，(1) の $\\delta$ を $p\\delta_{\\max}$ に置き換えたものになる．よって $Z^*=M(1-\\sqrt{\\eta_0/(p\\delta_{\\max})})$，有利な条件は $p\\delta_{\\max}>\\eta_0$，すなわち $p>\\eta_0/\\delta_{\\max}=2/17\\approx0.118$．糖が約12%未満の時間しか存在しない環境では，構成的発現は選択上不利になり，制御（誘導）が必要になる．"
+   }
+  ],
+  "idea": {
+   "tex": "負担関数の発散（容量限界）により最適発現量が平方根則で決まり，環境の存在頻度は便益を実効的に $p$ 倍するだけになる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "最適発現",
+   "コスト便益",
+   "適応度",
+   "lac オペロン",
+   "変動環境"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-035",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 2,
+  "minutes": 25,
+  "theme": "2部位結合の初通過時間と濃度依存性",
+  "topic": "2部位結合の初通過時間と濃度依存性",
+  "statement": {
+   "tex": "DNA 断片上の2つの結合部位にタンパク質 $X$（濃度 $X_0$）が順に結合し，両部位が埋まった時点で活性化される．状態を「空（0）」「1部位占有（1）」「2部位占有（2）」とし，遷移率を\n\\[ 0\\xrightarrow{\\ a=k_1X_0\\ }1,\\qquad 1\\xrightarrow{\\ b=k_2X_0\\ }2,\\qquad 1\\xrightarrow{\\ c\\ }0 \\]\nとする（状態2は吸収状態とみなす）．\n\\begin{enumerate}\n\\item 状態0から出発して初めて状態2に達するまでの平均時間 $T$ を $a,b,c$ で表せ．\n\\item $c=0$，$b=2a$ のとき，到達時間の確率密度 $P(t)$ を求め，その平均と最頻値（$P$ が最大になる時刻）を求めよ．\n\\item $c>0$ のとき，$T$ の $X_0$ 依存性を低濃度と高濃度の極限で求め，両者が入れ替わる濃度 $X_0^{\\rm c}$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T=\\dfrac{a+b+c}{ab}$　(2) $P(t)=2a\\left(e^{-at}-e^{-2at}\\right)$，平均 $\\dfrac{3}{2a}$，最頻値 $t=\\dfrac{\\ln2}{a}$　(3) 低濃度 $T\\simeq\\dfrac{c}{k_1k_2X_0^2}\\propto X_0^{-2}$，高濃度 $T\\simeq\\dfrac{k_1+k_2}{k_1k_2X_0}\\propto X_0^{-1}$，$X_0^{\\rm c}=\\dfrac{c}{k_1+k_2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 状態 $i$ からの平均到達時間を $T_i$ とする．\n\\[ T_0=\\frac1a+T_1,\\qquad T_1=\\frac{1}{b+c}+\\frac{c}{b+c}T_0. \\]\n代入して $T_0\\left(1-\\frac{c}{b+c}\\right)=\\frac1a+\\frac1{b+c}$，すなわち $T_0\\frac{b}{b+c}=\\frac{a+b+c}{a(b+c)}$．よって $T=T_0=\\dfrac{a+b+c}{ab}$．\n\n(2) $c=0$ では到達時間は独立な指数分布（率 $a$ と $2a$）の和．畳み込みで\n\\[ P(t)=\\int_0^t ae^{-as}\\,2a\\,e^{-2a(t-s)}ds=2a\\left(e^{-at}-e^{-2at}\\right). \\]\n平均は $1/a+1/(2a)=3/(2a)$（(1) で $c=0,b=2a$ としても同じ）．$P'(t)=2a(-ae^{-at}+2ae^{-2at})=0$ より $e^{-at}=1/2$，最頻値は $t=\\ln2/a$．$P(0)=0$ で，1段階反応の指数分布と違って立ち上がりが遅れる．\n\n(3) $T=\\dfrac{(k_1+k_2)X_0+c}{k_1k_2X_0^2}$．低濃度（$(k_1+k_2)X_0\\ll c$）では $T\\simeq c/(k_1k_2X_0^2)\\propto X_0^{-2}$：1分子目がいったん結合しても2分子目が来る前に外れることを繰り返すので，事実上2分子の同時到着が必要になる．高濃度では $T\\simeq(k_1+k_2)/(k_1k_2X_0)\\propto X_0^{-1}$ で，2つの逐次的な結合の待ち時間の和になる．両者は $(k_1+k_2)X_0=c$，すなわち $X_0^{\\rm c}=c/(k_1+k_2)$ で入れ替わる．"
+   }
+  ],
+  "idea": {
+   "tex": "解離がある2段階結合では，低濃度で到達時間が $X_0^{-2}$ に比例し，2分子協同性が動的な形で現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $T$：(a+b+c)/(ab)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "初通過時間",
+   "マルコフ連鎖",
+   "協同的結合",
+   "ガンマ分布",
+   "濃度依存性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-036",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 2,
+  "minutes": 20,
+  "theme": "予期的な遺伝子誘導の損得と喪失",
+  "topic": "予期的な遺伝子誘導の損得と喪失",
+  "statement": {
+   "tex": "腸内の細菌は，刺激 $S_1$（ある糖）が来るとしばらく後に確率 $p$ で刺激 $S_2$（別の糖）が来る環境にいる．$S_1$ の期間（長さ $\\tau_1$）に $S_2$ 用の遺伝子もあらかじめ誘導しておく「予期戦略」をとると，その間の増殖速度が $\\delta$ だけ下がる．$S_2$ が来たとき，準備のない細胞は時間 $\\tau_{\\rm lag}$ だけ増殖できず（その後は準備した細胞と同じ），準備した細胞はすぐに増殖速度 $g_2$ で増殖する．\n\\begin{enumerate}\n\\item 予期戦略が1周期あたりの対数増殖量で有利になる $p$ の条件を求め，$\\delta=0.1\\ \\mathrm{h^{-1}}$，$\\tau_1=2\\ \\mathrm h$，$g_2=0.5\\ \\mathrm{h^{-1}}$，$\\tau_{\\rm lag}=1\\ \\mathrm h$ での臨界値 $p_c$ を求めよ．\n\\item $S_2$ の後に $S_1$ が来ることは決してない環境では，$S_2$ の期間に $S_1$ 用の遺伝子を誘導する逆向きの予期はなぜ進化しないか．(1) の結果を用いて説明せよ．\n\\item この細菌を $S_1$ だけ（$S_2$ は来ない）の実験室環境で継代した．予期戦略をもつ細胞は1世代あたり $s=0.01$ の不利を負う．予期をやめる変異体が頻度 $1/N$（$N=10^8$）で現れたとき，頻度 $1/2$ に達するまでの世代数を求めよ．また500世代以内に半数を超えるには $s$ がいくら以上必要か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p\\,g_2\\tau_{\\rm lag}>\\delta\\tau_1$，$p_c=0.4$　(2) 逆向きでは $q=0$ なので利益が0でコストだけが残る　(3) $\\ln(N-1)/s\\approx1.8\\times10^3$ 世代．$s\\ge\\ln(N-1)/500\\approx0.037$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 予期戦略の対数増殖量の損失は $S_1$ 期間に $\\delta\\tau_1$．利益は $S_2$ が来た場合（確率 $p$）に遅滞時間 $\\tau_{\\rm lag}$ の間の増殖 $g_2\\tau_{\\rm lag}$．期待値で比べて\n\\[ p\\,g_2\\tau_{\\rm lag}>\\delta\\tau_1\\ \\Rightarrow\\ p>p_c=\\frac{\\delta\\tau_1}{g_2\\tau_{\\rm lag}}=\\frac{0.1\\times2}{0.5\\times1}=0.4. \\]\n\n(2) 逆向きの予期（$S_2$ 中に $S_1$ 用遺伝子を誘導する）について同じ式を書くと，$S_2$ の後に $S_1$ が来る確率は $q=0$ なので，利益 $q g_1\\tau'_{\\rm lag}=0$ に対してコスト $\\delta'\\tau_2>0$ が残る．よって選択されない．環境の時間順序の非対称性がそのまま制御の非対称性（$S_1$ は両方を誘導し，$S_2$ は自分の系だけを誘導する）に反映される．\n\n(3) 予期をやめた変異体の頻度 $x$ は $\\frac{d}{dt}\\ln\\frac{x}{1-x}=s$ に従うので，$x=1/N$ から $1/2$ までは\n\\[ t=\\frac1s\\ln(N-1)=\\frac{18.42}{0.01}\\approx1.8\\times10^3\\ \\text{世代}. \\]\n500世代以内に半数を超えるには $s\\ge\\ln(N-1)/500\\approx0.037$ が必要．予期の喪失を短期の進化実験で検出するには，予期のコストがかなり大きくなければならない（変異の出現を待つ時間は含めていない）．"
+   }
+  ],
+  "idea": {
+   "tex": "予期的誘導は「確率 × 回避できる遅滞」がコストを上回るときだけ有利で，環境の時間的非対称性が制御の非対称性を生む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "適応的予測",
+   "遺伝子制御",
+   "コスト便益",
+   "進化実験",
+   "選択的一掃"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-037",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 2,
+  "minutes": 25,
+  "theme": "負の自己制御と応答時間",
+  "topic": "負の自己制御と応答時間",
+  "statement": {
+   "tex": "タンパク質 $X$ の濃度 $x$ が，自分自身の転写を強く抑制する（負の自己制御）とする．抑制を急峻な階段関数で近似し\n\\[ \\frac{dx}{dt}=\\beta\\,\\Theta(K-x)-\\alpha x \\]\nとおく（$\\Theta$ は階段関数，$\\alpha$ は分解・希釈率，$\\beta>\\alpha K$）．時刻 $0$ で $x=0$ から合成を始める．\n\\begin{enumerate}\n\\item 定常濃度 $x_{\\rm st}$ と，$x$ が $x_{\\rm st}/2$ に達する時刻 $t_{1/2}$ を求めよ．$\\beta\\gg\\alpha K$ での主要項も示せ．\n\\item 自己制御のない単純制御 $\\dot x=\\beta'-\\alpha x$ で同じ定常濃度を実現したときの $t_{1/2}'$ を求め，比 $t_{1/2}/t_{1/2}'$ を $\\beta/(\\alpha K)$ で表せ．\n\\item 定常状態から時刻 $0$ に合成を完全に止めた（$\\beta\\to0$）とき，濃度が半分になる時間は自己制御の有無でどう違うか．減少を速める手段として何が有効か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $x_{\\rm st}=K$，$t_{1/2}=\\frac1\\alpha\\ln\\frac{\\beta}{\\beta-\\alpha K/2}\\simeq\\frac{K}{2\\beta}$　(2) $t_{1/2}'=\\ln2/\\alpha$，比 $=\\ln\\frac{\\beta}{\\beta-\\alpha K/2}/\\ln2\\simeq\\frac{\\alpha K}{2\\beta\\ln 2}$　(3) どちらも $\\ln2/\\alpha$ で同じ．分解率 $\\alpha$ を上げることだけが有効．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $x<K$ では $\\dot x=\\beta-\\alpha x$ で，$x$ は $\\beta/\\alpha>K$ に向かって増えるので必ず $K$ に達する．$x>K$ では $\\dot x=-\\alpha x<0$ なので押し戻され，$x$ は $K$ に張り付く．よって $x_{\\rm st}=K$．$x<K$ の区間では $x(t)=\\frac\\beta\\alpha(1-e^{-\\alpha t})$．$x=K/2$ とおくと\n\\[ t_{1/2}=\\frac1\\alpha\\ln\\frac{\\beta}{\\beta-\\alpha K/2}\\simeq \\frac{K}{2\\beta}\\quad(\\beta\\gg\\alpha K). \\]\n(2) 単純制御で $x_{\\rm st}=K$ にするには $\\beta'=\\alpha K$．$x=K(1-e^{-\\alpha t})$ より $t'_{1/2}=\\ln2/\\alpha$．比は\n\\[ \\frac{t_{1/2}}{t'_{1/2}}=\\frac{\\ln[\\beta/(\\beta-\\alpha K/2)]}{\\ln2}\\simeq\\frac{\\alpha K}{2\\beta\\ln2}, \\]\nすなわち最大合成速度を定常値より十分大きくしておく（強いプロモーター＋強い自己抑制）ことで立ち上がりはいくらでも速くなる．\n(3) 合成停止後はどちらも $\\dot x=-\\alpha x$ で，$t_{1/2}=\\ln2/\\alpha$ と同じ．負の自己制御は「オン」の応答だけを速め，「オフ」は分解・希釈の時間スケールで決まる．減少を速めるには能動的分解（分解タグなど）で $\\alpha$ を上げるしかない（ただし同じ定常値を保つには合成速度も上げる必要がある）．"
+   }
+  ],
+  "idea": {
+   "tex": "負の自己制御は高い最大合成速度で一気に立ち上げて定常値で止めるので立ち上がりが速いが，減衰は分解率だけで決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "負の自己制御",
+   "応答時間",
+   "遺伝子回路",
+   "ネットワークモチーフ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-038",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 2,
+  "minutes": 30,
+  "theme": "二分子結合の滴定と解離時間分布",
+  "topic": "二分子結合の滴定と解離時間分布",
+  "statement": {
+   "tex": "タンパク質 $X,Y$ が $X+Y\\rightleftharpoons XY$ で結合し，解離定数を $K$ とする．\n\\begin{enumerate}\n\\item $[X]_T=[Y]_T=c_T$ のとき，$X$ の結合割合が $f$ になる $c_T$ を $f,K$ で表せ．$f=1/2$ のとき $c_T$ はいくらか．\n\\item $[X]_T=2K$ に固定して $[Y]_T$ を少量加えていく．$[Y]_T\\to0$ での「$X$ の結合割合」の傾きと「$Y$ の結合割合」の値を求めよ．\n\\item 複合体の解離が2段階の連続する不可逆過程（各段階の速度定数 $2/{\\rm ms}$）で起こり，平均寿命は $1\\ {\\rm ms}$ とする．形成から $0.5\\ {\\rm ms}$ たってまだ解離していない複合体の，残りの寿命の期待値を求めよ．1段階（指数分布，平均 $1\\ {\\rm ms}$）の場合と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $c_T=fK/(1-f)^2$，$f=1/2$ で $c_T=2K$　(2) 傾き $1/(3K)$，$Y$ の結合割合 $2/3$　(3) $0.75\\ {\\rm ms}$（1段階なら $1\\ {\\rm ms}$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $[XY]=fc_T$，自由な $X,Y$ はともに $(1-f)c_T$．$K=(1-f)^2c_T^2/(fc_T)$ より $c_T=fK/(1-f)^2$．$f=1/2$ で $c_T=2K$．\n(2) $[Y]_T$ が少ないとき，$X$ はほぼ自由で $[X]\\approx2K$．$Y$ 1分子が結合している確率は $[X]/([X]+K)=2/3$．よって $Y$ の結合割合は $2/3$，$[XY]\\approx\\frac23[Y]_T$，$X$ の結合割合 $=[XY]/(2K)\\approx[Y]_T/(3K)$，傾き $1/(3K)$．\n(3) 2段階（各率 $\\lambda=2/{\\rm ms}$）の生存確率は $S(t)=e^{-\\lambda t}(1+\\lambda t)$（平均 $2/\\lambda=1\\ {\\rm ms}$）．年齢 $\\tau$ の複合体の残り寿命の期待値は\n\\[ \\frac{\\int_0^\\infty S(\\tau+t)dt}{S(\\tau)}=\\frac{e^{-\\lambda\\tau}(2+\\lambda\\tau)/\\lambda}{e^{-\\lambda\\tau}(1+\\lambda\\tau)}=\\frac{2+\\lambda\\tau}{\\lambda(1+\\lambda\\tau)}. \\]\n$\\lambda\\tau=1$ で $3/(2\\cdot2)=0.75\\ {\\rm ms}$．1段階なら無記憶性により $\\tau$ によらず $1\\ {\\rm ms}$．多段階では「年をとった」複合体ほど解離が近い．残り寿命の測定から解離の内部段階の有無が判定できる．"
+   }
+  ],
+  "idea": {
+   "tex": "結合平衡の滴定極限と，多段階解離では無記憶性が破れ残り寿命が年齢とともに短くなること．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "解離定数",
+   "滴定",
+   "無記憶性",
+   "ガンマ分布",
+   "反応速度論"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-039",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 2,
+  "minutes": 30,
+  "theme": "トグルスイッチの無次元化と双安定性",
+  "topic": "トグルスイッチの無次元化と双安定性",
+  "statement": {
+   "tex": "2つのリプレッサー $U,V$ が互いの転写を抑制する：\n\\[ \\frac{dU}{dt}=\\frac{\\beta}{1+(V/K)^n}-\\gamma U,\\qquad \\frac{dV}{dt}=\\frac{\\beta}{1+(U/K)^n}-\\gamma V. \\]\n\\begin{enumerate}\n\\item $u=U/K$，$v=V/K$，$\\tau=\\gamma t$ として無次元化し，現れる唯一のパラメータ $\\alpha$ を求めよ．$u=1$ と $\\tau=1$ はそれぞれ何を意味するか．\n\\item $n=2$ のとき，対称な固定点 $u=v$ が不安定化して双安定になる条件を $\\alpha$ で求めよ．\n\\item $n=1$ では双安定にならないことを示せ．また $U$ にのみ分解タグを付けて分解率を2倍にしたとき，$\\alpha_u$ はどう変わるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\alpha=\\beta/(\\gamma K)$；$u=1$ は抑制が半分効く濃度，$\\tau=1$ はタンパク質寿命　(2) $\\alpha>2$　(3) 証明（解説参照）；$\\alpha_u$ は半分になる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 代入すると $\\frac{du}{d\\tau}=\\frac{\\alpha}{1+v^n}-u$，$\\frac{dv}{d\\tau}=\\frac{\\alpha}{1+u^n}-v$，$\\alpha=\\beta/(\\gamma K)$（抑制がないときの定常濃度を $K$ 単位で測ったもの）．$u=1$ は $U=K$，すなわち相手の転写を半分に抑える濃度．時間の単位 $1/\\gamma$ はタンパク質の寿命（希釈時間）．\n(2) 対称固定点 $u=v=s$ は $s(1+s^2)=\\alpha$．ヤコビ行列は $\\begin{pmatrix}-1&-g\\\\-g&-1\\end{pmatrix}$，$g=\\frac{2\\alpha s}{(1+s^2)^2}$，固有値 $-1\\pm g$．不安定条件 $g>1$ に $\\alpha=s(1+s^2)$ を代入すると $\\frac{2s^2}{1+s^2}>1$，すなわち $s>1$，$\\alpha>2$．このとき対称点は鞍点となり，両側に安定点が2つ生じる（ピッチフォーク分岐）．\n(3) $n=1$ では $g=\\alpha/(1+s)^2$，$s(1+s)=\\alpha$ より $g=s/(1+s)<1$ で常に安定．また固定点は $u=\\alpha/(1+\\alpha/(1+u))$ の解で，右辺を整理すると $u^2+u-\\alpha=0$ と同値になり正の解は1つだけ．よって双安定にならない（協同性が必要）．$U$ の分解率を $2\\gamma$ にすると $u$ の式は $\\frac{du}{d\\tau}=2\\left[\\frac{\\alpha/2}{1+v^n}-u\\right]$ となり，実効パラメータ $\\alpha_u=\\beta/(2\\gamma K)$ は半分になる．"
+   }
+  ],
+  "idea": {
+   "tex": "相互抑制回路は無次元化で1パラメータになり，協同性 n≥2 と十分な合成強度で双安定になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) α>2\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "トグルスイッチ",
+   "双安定性",
+   "無次元化",
+   "ピッチフォーク分岐"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-040",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 2,
+  "minutes": 25,
+  "theme": "GC含量と偶然のORF長",
+  "topic": "GC含量と偶然のORF長",
+  "statement": {
+   "tex": "DNA の各塩基が独立に，$G,C$ がそれぞれ確率 $g/2$，$A,T$ がそれぞれ $(1-g)/2$ で現れる（$g$ は GC 含量）．終止コドンは TAA，TAG，TGA の3つ．\n\\begin{enumerate}\n\\item ランダムなコドンが終止コドンである確率 $p_s(g)$ を因数分解した形で求めよ．$g=1/2$ での値も示せ．\n\\item ランダム配列での終止コドン間の長さ（コドン数）の平均を $g=0.5$ と $g=0.7$ で求めよ．\n\\item 長さ $G=8\\times10^6$ 塩基のゲノムで6つの読み枠（両鎖×3）を考えるとき，偶然に長さ $L$ コドン以上の ORF が期待値1個現れる $L$ を $g=0.5,\\ 0.7$ で求めよ．高 GC ゲノムで遺伝子予測が難しくなる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p_s=\\frac{(1-g)^2(1+g)}{8}$，$g=1/2$ で $3/64$　(2) $g=0.5$：約21.3，$g=0.7$：約52.3 コドン　(3) $L=\\ln(2G)/[-\\ln(1-p_s)]$：$g=0.5$ で約346，$g=0.7$ で約859 コドン"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $P({\\rm TAA})=\\left(\\frac{1-g}2\\right)^3$，$P({\\rm TAG})=P({\\rm TGA})=\\left(\\frac{1-g}2\\right)^2\\frac g2$．和は\n\\[ p_s=\\left(\\frac{1-g}2\\right)^2\\left[\\frac{1-g}2+g\\right]=\\frac{(1-g)^2(1+g)}8. \\]\n$g=1/2$ で $\\frac{1}{4}\\cdot\\frac32\\cdot\\frac18=\\frac3{64}$．\n(2) 終止コドン間のコドン数は幾何分布で平均 $\\approx1/p_s$．$g=0.5$：$64/3\\approx21.3$．$g=0.7$：$p_s=0.09\\times1.7/8=0.019125$，$1/p_s\\approx52.3$．\n(3) 各読み枠に約 $G/3$ のコドン位置があり，6枠で計 $2G$ 個の開始位置がある．ある位置から $L$ コドン続けて非終止である確率は $(1-p_s)^L$ なので，長さ $L$ 以上の非終止区間の期待数は（オーダー評価として）$2G(1-p_s)^L$．これを1とおくと\n\\[ L=\\frac{\\ln(2G)}{-\\ln(1-p_s)}. \\]\n$\\ln(1.6\\times10^7)=16.59$．$g=0.5$：$-\\ln(61/64)=0.0480$ より $L\\approx346$．$g=0.7$：$-\\ln(1-0.019125)=0.01931$ より $L\\approx859$．高 GC ゲノムでは AT に富む終止コドンが稀になり，偶然の長い ORF が多い（非コード領域や逆鎖にも長い ORF ができる）ので，長さだけで遺伝子を判定できなくなる．"
+   }
+  ],
+  "idea": {
+   "tex": "終止コドンが AT に富むため，GC 含量が上がると偶然の ORF が指数的に長くなる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ORF",
+   "終止コドン",
+   "幾何分布",
+   "ゲノム統計",
+   "GC含量"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-041",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ORF長による遺伝子検出の閾値",
+  "topic": "ORF長による遺伝子検出の閾値",
+  "statement": {
+   "tex": "長さ $G=4.6\\times10^6$ 塩基のゲノムの片方の鎖の3つの読み枠で，終止コドンから次の終止コドンまでの区間（長さ $L$ コドン）を数える．非遺伝子部分はランダム配列（$p_s=3/64$）とみなし，遺伝子は 4300 個でその長さ（コドン数）は平均 300 の指数分布に従うと仮定する（遺伝子の区間はちょうど遺伝子長とする）．\n\\begin{enumerate}\n\\item ランダム部分で長さ $L$ 以上の区間の期待数 $N_{\\rm rand}(\\ge L)$ を書き，それが1になる $L_{\\rm cut}$ を求めよ．\n\\item $L\\ge L_{\\rm cut}$ を遺伝子と判定するとき，検出できる遺伝子の割合を求めよ．\n\\item 閾値を $L=150$ に下げたとき，(偽陽性の数)/(真の遺伝子の数) を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $N_{\\rm rand}(\\ge L)=Gp_s(1-p_s)^L$，$L_{\\rm cut}\\approx256$　(2) $e^{-256/300}\\approx0.43$　(3) 約 $0.06$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 3枠合計で約 $G$ 個のコドン位置があり，区間の数は終止コドンの数 $\\approx Gp_s$．各区間の長さは幾何分布で $P(\\ge L)=(1-p_s)^L$．よって $N_{\\rm rand}(\\ge L)=Gp_s(1-p_s)^L$．$=1$ とおくと\n\\[ L_{\\rm cut}=\\frac{\\ln(Gp_s)}{-\\ln(1-p_s)}=\\frac{\\ln(2.16\\times10^5)}{0.0480}\\approx256. \\]\n(2) 遺伝子長が $L_{\\rm cut}$ 以上の割合は $e^{-256/300}\\approx0.43$．偽陽性がほぼゼロになる閾値では，遺伝子の半分以上を見逃す．\n(3) $N_{\\rm rand}(\\ge150)=2.16\\times10^5\\times(61/64)^{150}\\approx161$．真の遺伝子数は $4300e^{-0.5}\\approx2608$．比は $\\approx0.062$．閾値を下げると6割強の遺伝子を拾えて偽陽性は約6\\%にとどまる．長さだけでなくコドン使用の偏りなどの情報を組み合わせる動機になる．"
+   }
+  ],
+  "idea": {
+   "tex": "ランダム配列の ORF 長は指数的に減衰するので，閾値の選択は検出率と偽陽性のトレードオフとして定量化できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ORF",
+   "遺伝子予測",
+   "偽陽性",
+   "幾何分布"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-042",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 2,
+  "minutes": 25,
+  "theme": "マルコフ連鎖配列の相関関数",
+  "topic": "マルコフ連鎖配列の相関関数",
+  "statement": {
+   "tex": "DNA 配列をプリン(R)/ピリミジン(Y)の2状態で見て，隣の塩基へ R→Y が確率 $a$，Y→R が確率 $b$ で移るマルコフ連鎖とみなす．距離 $n$ 離れた2塩基の相関を $c^{(n)}_{RR}=p^{(n)}_{RR}/(p_Rp_R)$ で定義する（$p^{(n)}_{RR}$ は両方が R の同時確率）．\n\\begin{enumerate}\n\\item 定常確率 $p_R$ と $c^{(n)}_{RR}$ を $a,b,n$ で求めよ．\n\\item 実測で $c^{(1)}_{RR}=1.2$，$c^{(2)}_{RR}=1.08$ であった．$a,b$ と相関長を求めよ．\n\\item $a+b>1$ のとき相関関数はどのようにふるまうか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p_R=\\frac{b}{a+b}$，$c^{(n)}_{RR}=1+\\frac ab(1-a-b)^n$　(2) $a=0.2$，$b=0.4$，相関長 $-1/\\ln0.4\\approx1.09$ 塩基　(3) 符号が交互に変わりながら減衰（R と Y が交互に並ぶ傾向）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 定常条件 $p_Ra=p_Yb$ より $p_R=b/(a+b)$．遷移行列の固有値は $1$ と $\\lambda=1-a-b$ で，$n$ ステップ後に R にとどまる確率は $T^n_{RR}=p_R+p_Y\\lambda^n$．$p^{(n)}_{RR}=p_RT^n_{RR}$ より\n\\[ c^{(n)}_{RR}=\\frac{T^n_{RR}}{p_R}=1+\\frac{p_Y}{p_R}\\lambda^n=1+\\frac ab(1-a-b)^n. \\]\n(2) $(c^{(2)}-1)/(c^{(1)}-1)=\\lambda=0.08/0.2=0.4$，$a/b=0.2/0.4=0.5$．$a+b=0.6$ と合わせて $a=0.2$，$b=0.4$．相関は $\\lambda^n=e^{-n/\\xi}$，$\\xi=-1/\\ln0.4\\approx1.09$ 塩基．\n(3) $\\lambda<0$ なので $\\lambda^n$ が符号を交互に変え，$c^{(n)}-1$ が正負に振動しながら減衰する．独立な配列（$c=1$）からのずれの符号が距離の偶奇で変わる．"
+   }
+  ],
+  "idea": {
+   "tex": "2状態マルコフ連鎖の相関は第2固有値のべきで減衰し，2点の相関値から遷移確率を逆算できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "マルコフ連鎖",
+   "相関関数",
+   "DNA配列",
+   "相関長"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-043",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 2,
+  "minutes": 25,
+  "theme": "アラインメントの数え上げとDelannoy数",
+  "topic": "アラインメントの数え上げとDelannoy数",
+  "statement": {
+   "tex": "長さ $m$ と $n$ の2つの配列のアラインメントを，各列が「対応（両方の文字）」「上だけ文字（下はギャップ）」「下だけ文字（上はギャップ）」のいずれかである並びとして数える（列の順序は区別する）．その数を $D(m,n)$ とする．\n\\begin{enumerate}\n\\item 漸化式 $D(m,n)=D(m-1,n)+D(m,n-1)+D(m-1,n-1)$ を示し，対応する列の数 $k$ で分類して $D(m,n)=\\sum_k\\dfrac{(m+n-k)!}{k!\\,(m-k)!\\,(n-k)!}$ を示せ．\n\\item $D(2,2)$ と $D(3,3)$ を求めよ．\n\\item $D(n,n)$ の指数的増大率 $\\lim_{n\\to\\infty}D(n,n)^{1/n}$ を求め，「ギャップの位置だけを区別する」数え方 $\\binom{2n}{n}$ の増大率 $4$ と比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) $D(2,2)=13$，$D(3,3)=63$　(3) $3+2\\sqrt2\\approx5.83$（$>4$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 漸化式：最後の列が「上だけ」「下だけ」「対応」のいずれかで場合分けすると，残りはそれぞれ $(m-1,n)$，$(m,n-1)$，$(m-1,n-1)$ のアラインメントになる．境界は $D(m,0)=D(0,n)=1$．和の式：アラインメントは格子点 $(0,0)$ から $(m,n)$ へのステップ $(1,0)$（上だけ），$(0,1)$（下だけ），$(1,1)$（対応）の列と1対1に対応する．対応列が $k$ 個なら，列の総数は $m+n-k$ で，そのうち $k$ 個が対応，$m-k$ 個が上だけ，$n-k$ 個が下だけ．その並べ方は多項係数 $\\frac{(m+n-k)!}{k!(m-k)!(n-k)!}$．$k=0,\\dots,\\min(m,n)$ で和をとる．\n(2) $D(2,2)=\\frac{4!}{2!2!}+\\frac{3!}{1!1!1!}+\\frac{2!}{2!}=6+6+1=13$．$D(3,3)=20+30+12+1=63$．（漸化式で表を作っても同じ．）\n(3) 母関数 $\\sum D(n,n)x^n=1/\\sqrt{1-6x+x^2}$ の特異点 $x=3-2\\sqrt2$ より，増大率は $1/(3-2\\sqrt2)=3+2\\sqrt2\\approx5.83$．（同値な表示 $D(n,n)=\\sum_k\\binom nk^22^k$ で鞍点 $k/n=1/\\sqrt2$ をとっても同じ値を得る．）$\\binom{2n}n\\sim4^n/\\sqrt{\\pi n}$ よりも指数的に多い．「対応」の列を「上だけ＋下だけ」の2列と区別して別のアラインメントとして数えるかどうかで，探索空間の大きさが指数的に変わる．"
+   }
+  ],
+  "idea": {
+   "tex": "アラインメント数は格子路の数え上げに帰着し，列の種類の数え方で増大率が4から3+2√2に変わる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "アラインメント",
+   "組合せ論",
+   "Delannoy数",
+   "格子路",
+   "母関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-044",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 2,
+  "minutes": 30,
+  "theme": "動的計画法とギャップペナルティの閾値",
+  "topic": "動的計画法とギャップペナルティの閾値",
+  "statement": {
+   "tex": "配列 $S_1=$ TACGGA と $S_2=$ TCGGAT を，一致 $+1.5$，不一致 $-1$，ギャップ1文字あたり $-g$ で比べる．\n\\begin{enumerate}\n\\item $g=2$ のとき，大域（Needleman–Wunsch）アラインメントの最適スコアと最適アラインメントを求めよ．\n\\item 同じ条件で局所（Smith–Waterman）アラインメントの最適スコアと領域を求めよ．\n\\item $g$ を大きくしていくと，大域最適アラインメントがギャップなしのものに切り替わる．その臨界値 $g_c$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) スコア $3.5$：TACGGA- / T-CGGAT　(2) スコア $6$：CGGA どうしの一致　(3) $g_c=4.25$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 動的計画法 $F(i,j)=\\max\\{F(i-1,j-1)+s(x_i,y_j),\\ F(i-1,j)-g,\\ F(i,j-1)-g\\}$，$F(i,0)=-gi$，$F(0,j)=-gj$ で表を埋めると $F(6,6)=3.5$．トレースバックで\n\\[ \\begin{array}{l}\\texttt{TACGGA-}\\\\\\texttt{T-CGGAT}\\end{array} \\]\n（一致5個で $7.5$，ギャップ2個で $-4$）が唯一の最適解．\n(2) 局所では $F$ を $0$ 以上に切り上げる．共通部分 CGGA（$S_1$ の3〜6文字目，$S_2$ の2〜5文字目）がギャップなしで4連続一致し，スコア $6$ が最大．\n(3) ギャップ2個のアラインメントのスコアは $7.5-2g$．ギャップなしは位置ごとに T/T, A/C, C/G, G/G, G/A, A/T で一致2・不一致4，スコア $3-4=-1$．（ギャップ数が2を超えると長さ差を考えても一致が増えないので，これら2つ以外が最適になることはない．）$7.5-2g=-1$ より $g_c=4.25$．$g>4.25$ では，1文字ずれた共通部分があっても，ギャップを入れるよりずらさない方が得になる．"
+   }
+  ],
+  "idea": {
+   "tex": "同じ配列対でもギャップペナルティの大小で最適アラインメントの構造が不連続に切り替わる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) $g_c$：4.25"
+  },
+  "methods": [],
+  "tags": [
+   "動的計画法",
+   "配列アラインメント",
+   "Needleman-Wunsch",
+   "Smith-Waterman"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false
@@ -614,6 +2110,1249 @@
   }
  },
  {
+  "id": "BP-05-045",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 3,
+  "minutes": 30,
+  "theme": "負の自己制御による雑音抑制",
+  "topic": "負の自己制御による雑音抑制",
+  "statement": {
+   "tex": "タンパク質 X の分子数 $n$ が，生成速度 $f(n)$，分解速度 $\\gamma n$ の1段階の生成消滅過程に従うとする（$\\gamma=1$）．\n\\[ \\text{構成的発現：}f(n)=A,\\qquad \\text{負の自己制御：}f(n)=\\frac{B}{1+Kn}. \\]\n\\begin{enumerate}\n\\item マスター方程式の定常解が詳細釣り合い $f(n)P(n)=\\gamma(n+1)P(n+1)$ を満たすことを用いて，構成的発現では $P(n)$ がポアソン分布になり，ファノ因子 $\\mathrm{Var}(n)/\\langle n\\rangle$ が1になることを示せ．\n\\item 線形雑音近似（固定点 $n^*$ のまわりでのガウス近似）では，ファノ因子が $F=\\gamma/(\\gamma-f'(n^*))$ となることを認めて，負の自己制御のとき $F=\\dfrac{1+Kn^*}{1+2Kn^*}$ となることを示せ．\n\\item $K=1/100$，平均がほぼ $100$ になるように $B$ を選ぶとき，$B$ と $F$ を求めよ．また，制御をいくら強くしても $F$ が $1/2$ を下回らないことを示し，その理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P(n)=e^{-A}A^n/n!$，$F=1$　(2) 解説参照　(3) $B\\approx200$，$F\\approx2/3$（厳密な定常分布でも $0.667$）；$Kn^*\\to\\infty$ で $F\\to1/2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $f=A$ なら $P(n+1)=\\dfrac{A}{n+1}P(n)$ より $P(n)=P(0)A^n/n!$，規格化して $P(n)=e^{-A}A^n/n!$（ポアソン）．平均も分散も $A$ なので $F=1$．\n(2) $f(n)=B/(1+Kn)$，$f'(n)=-BK/(1+Kn)^2$．固定点 $f(n^*)=n^*$ より $B=n^*(1+Kn^*)$ なので\n\\[ f'(n^*)=-\\frac{n^*(1+Kn^*)K}{(1+Kn^*)^2}=-\\frac{Kn^*}{1+Kn^*}. \\]\nよって\n\\[ F=\\frac{1}{1+\\frac{Kn^*}{1+Kn^*}}=\\frac{1+Kn^*}{1+2Kn^*}. \\]\n(3) $n^*=100,\\ K=0.01$：$B=100(1+1)=200$，$F=\\dfrac{2}{3}$．厳密な定常分布 $P(n)\\propto\\prod_{m=0}^{n-1}\\dfrac{B/(1+Km)}{m+1}$ を数値的に計算しても，平均 $100$ を与えるのは $B\\approx199.7$，ファノ因子 $\\approx0.667$ で一致する．$F=\\dfrac{1+Kn^*}{1+2Kn^*}$ は $Kn^*$ について単調減少で，$Kn^*\\to\\infty$ で $1/2$ に近づく．線形雑音近似では分散は（生成＋消滅の雑音）/（2×復元率）で，定常点では生成と消滅の雑音がそれぞれ $n^*$ ずつ寄与する．負のフィードバックは復元率を $\\gamma$ から高々 $2\\gamma$ にしか上げられない（$|f'|\\le f/n^*=\\gamma$）ので，分散は $n^*/2$ より小さくできない．"
+   }
+  ],
+  "idea": {
+   "tex": "負の自己制御は復元力を強めてファノ因子を下げるが，双曲線型の抑制では生成雑音そのものは消せず下限1/2がある．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "マスター方程式",
+   "生成消滅過程",
+   "ファノ因子",
+   "線形雑音近似",
+   "負の自己制御"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-046",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 3,
+  "minutes": 30,
+  "theme": "トグルスイッチの双安定化条件（一般Hill係数）",
+  "topic": "トグルスイッチの双安定化条件（一般Hill係数）",
+  "statement": {
+   "tex": "2つの抑制因子が互いの転写を抑える遺伝子トグルスイッチの無次元モデル\n\\[\\dot u=\\frac{\\alpha}{1+v^n}-u,\\qquad \\dot v=\\frac{\\alpha}{1+u^n}-v\\qquad(\\alpha>0,\\ n\\ge1)\\]\nを考える．\n\\begin{enumerate}\n\\item 対称固定点 $u=v=u_s$ は常にただ1つ存在することを示せ．その固定点の安定性が失われる条件を，$u_s$ と $n$ で表せ．\n\\item 双安定となる臨界値 $\\alpha_c(n)$ を求めよ．$n=2$ のときの値はいくつか．\n\\item $n=1$ では $\\alpha$ をどれほど大きくしても双安定にならないことを示せ．また $n\\to\\infty$ での $\\alpha_c$ の極限を求め，協同性の役割を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\alpha=u_s(1+u_s^n)$ は $u_s$ の単調増加関数なので解は1つ．不安定化条件 $\\dfrac{nu_s^n}{1+u_s^n}>1$．　(2) $\\alpha_c=\\dfrac{n}{n-1}(n-1)^{-1/n}$，$n=2$ で $\\alpha_c=2$．　(3) $n=1$ では $u_s/(1+u_s)<1$ が常に成り立つため不可能．$\\alpha_c\\to1$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $u=v$ と置くと $u_s(1+u_s^n)=\\alpha$．左辺は $u_s>0$ で狭義単調増加し $0\\to\\infty$ なので解はちょうど1つ．$f(w)=\\alpha/(1+w^n)$ とするとヤコビ行列は $\\begin{pmatrix}-1&f'\\\\f'&-1\\end{pmatrix}$，固有値は $-1\\pm f'(u_s)$．$f'<0$ なので $-1-f'(u_s)>0$，すなわち $|f'(u_s)|>1$ で不安定（鞍点）になる．\n\\[ |f'(u_s)|=\\frac{\\alpha n u_s^{n-1}}{(1+u_s^n)^2}=\\frac{n u_s^n}{1+u_s^n}\\quad(\\alpha=u_s(1+u_s^n)\\ \\text{を代入}). \\]\nよって条件は $\\dfrac{n u_s^n}{1+u_s^n}>1$．このとき対称固定点から非対称な2つの安定固定点がピッチフォーク分岐で生まれ，双安定になる．\n\n(2) 境界は $n u_s^n=1+u_s^n$，$u_s^n=1/(n-1)$．このとき\n\\[\\alpha_c=u_s(1+u_s^n)=(n-1)^{-1/n}\\cdot\\frac{n}{n-1}.\\]\n$u_s^n$ は $\\alpha$ について単調増加なので $\\alpha>\\alpha_c$ で双安定．$n=2$ では $u_s=1$，$\\alpha_c=2$．\n\n(3) $n=1$ では $\\dfrac{u_s}{1+u_s}<1$ がすべての $u_s$ で成り立つので不安定化しない．（実際 $n=1$ のとき固定点は対称なもの1つしかない．）$n\\to\\infty$ では $(n-1)^{-1/n}\\to1$，$n/(n-1)\\to1$ より $\\alpha_c\\to1$．協同性（Hill 係数 $n>1$）は応答曲線を急峻にして交差を3点にするために必須であり，$n$ が大きいほど小さな最大発現量で双安定が実現する．たとえば $n=3$ で $\\alpha_c\\approx1.19$，$n=4$ で $\\approx1.01$．"
+   }
+  ],
+  "idea": {
+   "tex": "対称固定点の固有値 $-1\\pm f'$ から，ピッチフォーク分岐の閾値が $nu^n/(1+u^n)=1$ という簡潔な条件にまとまり，任意の Hill 係数で閉じた式が得られる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "トグルスイッチ",
+   "双安定性",
+   "ピッチフォーク分岐",
+   "Hill関数",
+   "協同性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-047",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 3,
+  "minutes": 30,
+  "theme": "キネティック校正の誤り率とコスト",
+  "topic": "キネティック校正の誤り率とコスト",
+  "statement": {
+   "tex": "認識部位に正しい基質 C と誤った基質 D が同じ濃度・同じ結合速度で結合し，解離速度定数はそれぞれ $k_C<k_D$ である．\n\\begin{enumerate}\n\\item 複合体から速度定数 $W$ で生成物ができる単純な機構で，誤り率 $f$（誤った生成物と正しい生成物の生成速度比）を $W$ の関数として求めよ．$W\\to0$ での値 $f_0$ を書き，$f=2f_0$ となる $W$ を求めよ（$k_D>2k_C$ とする）．\n\\item 複合体が不可逆な活性化段階（速度定数 $m$，ATP 1個を消費）を経て中間体になり，中間体からは解離（$l_C$ または $l_D$，$l_D/l_C=k_D/k_C$）か生成物形成（$W$）が起こる機構を考える．活性化前の複合体からの解離は $k_C,k_D$ のままとする．誤り率を求め，$m\\ll k_C$，$W\\ll l_C$ で $f\\approx f_0^2$ となることを示せ．\n\\item $k_C=l_C=1\\ \\mathrm{s^{-1}}$，$k_D=l_D=100\\ \\mathrm{s^{-1}}$，$m=W=0.1\\ \\mathrm{s^{-1}}$ のとき，(2) の $f$ と，正しい生成物1個あたりに消費される ATP の平均個数を求めよ（誤基質の活性化による消費は無視せよ）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $f=\\dfrac{k_C+W}{k_D+W}$，$f_0=k_C/k_D$，$W=\\dfrac{k_Ck_D}{k_D-2k_C}$．　(2) $f=\\dfrac{k_C+m}{k_D+m}\\cdot\\dfrac{l_C+W}{l_D+W}\\to f_0^2$．　(3) $f\\approx1.21\\times10^{-4}$（$f_0^2=10^{-4}$），ATP 約 11 個．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 結合速度定数を $k_{\\rm on}$，基質濃度を $c$，空いた認識部位の濃度を $e$ とすると，定常状態で C 複合体の濃度は $k_{\\rm on}ce/(k_C+W)$，D 複合体は $k_{\\rm on}ce/(k_D+W)$．生成速度は $W[\\mathrm{C^*}]$ なので\n\\[f=\\frac{W k_{\\rm on}ce/(k_D+W)}{W k_{\\rm on}ce/(k_C+W)}=\\frac{k_C+W}{k_D+W}.\\]\n$W\\to0$ で $f_0=k_C/k_D$（平衡の識別限界）．$f=2f_0$：$(k_C+W)k_D=2k_C(k_D+W)$ より $W(k_D-2k_C)=k_Ck_D$，$W=k_Ck_D/(k_D-2k_C)$．$W$ を大きくする（速くする）ほど正確さが落ちる．\n\n(2) 結合した複合体が活性化される確率は $m/(m+k_X)$，中間体が生成物になる確率は $W/(W+l_X)$（$X=C,D$）．結合の頻度は C と D で等しいので\n\\[f=\\frac{\\frac{m}{m+k_D}\\frac{W}{W+l_D}}{\\frac{m}{m+k_C}\\frac{W}{W+l_C}}=\\frac{k_C+m}{k_D+m}\\cdot\\frac{l_C+W}{l_D+W}.\\]\n$m\\ll k_C$，$W\\ll l_C$ で $f\\approx\\frac{k_C}{k_D}\\frac{l_C}{l_D}=f_0^2$．不可逆段階（ATP 消費で詳細つり合いを破る）があるため，同じ親和性の差を2回使える．\n\n(3) $f=\\frac{1.1}{100.1}\\cdot\\frac{1.1}{100.1}=1.21\\times10^{-4}$．正しい中間体が生成物になる確率は $W/(W+l_C)=0.1/1.1=1/11$ なので，正しい生成物1個あたりの活性化（ATP 消費）は平均 $11$ 回．識別を $f_0$ から $f_0^2$ に上げる代償として，約 10 個の ATP を正しい基質の廃棄に使っている（さらに正しい基質の結合のうち生成物まで行くのは $\\frac{0.1}{1.1}\\cdot\\frac1{11}\\approx0.8\\%$ に過ぎず，速度も犠牲になる）．"
+   }
+  ],
+  "idea": {
+   "tex": "不可逆な（エネルギー消費を伴う）中間段階によって同じ解離速度の差を二度使い，誤り率を $f_0^2$ に下げられるが，その代償は廃棄に伴う ATP 消費と速度低下である．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "キネティック校正",
+   "Hopfield",
+   "誤り率",
+   "非平衡",
+   "エネルギーコスト"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-048",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 3,
+  "minutes": 30,
+  "theme": "バースト翻訳の負の二項分布とガンマ分布",
+  "topic": "バースト翻訳の負の二項分布とガンマ分布",
+  "statement": {
+   "tex": "1つの mRNA は寿命の間に翻訳を繰り返し，各段階で確率 $\\rho$ で分解，確率 $1-\\rho$ でタンパク質を1つ作る．したがって1つの mRNA が作るタンパク質数 $k$ は $P(k)=(1-\\rho)^k\\rho$（$k=0,1,\\dots$）に従う．\n\\begin{enumerate}\n\\item $m$ 個の mRNA（独立）から作られるタンパク質の総数の分布を厳密に求め（母関数を用いよ），平均と分散を求めよ．\n\\item $m=3$，$\\rho=1/11$ のとき，総数が 0 となる確率，平均，分散を求めよ．\n\\item タンパク質が分解・希釈されながら定常状態にあるとき，その数はガンマ分布 $p(x)=\\frac{x^{a-1}e^{-x/b}}{\\Gamma(a)b^a}$ でよく近似され，$a$ は細胞周期（タンパク質の寿命）あたりのバースト回数，$b$ は平均バーストサイズである．ある遺伝子のタンパク質数を細胞ごとに測ると，平均 400，標準偏差 200 であった．$a,b$ を推定し，ファノ因子を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 負の二項分布 $P(k)=\\binom{k+m-1}{m-1}(1-\\rho)^k\\rho^m$，平均 $m(1-\\rho)/\\rho$，分散 $m(1-\\rho)/\\rho^2$．　(2) $P(0)=\\rho^3\\approx7.5\\times10^{-4}$，平均 30，分散 330．　(3) $b=100$，$a=4$，ファノ因子 100．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 1つの mRNA の母関数 $G(z)=\\sum_k\\rho(1-\\rho)^kz^k=\\frac{\\rho}{1-(1-\\rho)z}$．独立和の母関数は積で $G(z)^m=\\rho^m(1-(1-\\rho)z)^{-m}$．展開 $(1-w)^{-m}=\\sum_k\\binom{k+m-1}{m-1}w^k$ より\n\\[P(k)=\\binom{k+m-1}{m-1}(1-\\rho)^k\\rho^m.\\]\n1つの mRNA の平均 $(1-\\rho)/\\rho$，分散 $(1-\\rho)/\\rho^2$ を $m$ 倍して，平均 $m(1-\\rho)/\\rho$，分散 $m(1-\\rho)/\\rho^2$．$\\rho\\ll1$ では $x$ を連続化して形状 $m$，尺度 $1/\\rho$ のガンマ分布に近づく．\n\n(2) $P(0)=\\rho^3=1/1331\\approx7.5\\times10^{-4}$．平均 $3\\cdot10=30$，分散 $3\\cdot(10/11)\\cdot121=330$．（ポアソンなら分散 30 なので，バーストによりノイズが約11倍大きい．）\n\n(3) ガンマ分布の平均 $ab$，分散 $ab^2$．よって $b=\\sigma^2/\\mu=40000/400=100$，$a=\\mu/b=4$．ファノ因子 $\\sigma^2/\\mu=b=100$．すなわち寿命あたり平均4回のバーストがあり，1回で平均100個のタンパク質が作られる．ファノ因子は平均バーストサイズを直接与え，$1/\\mathrm{CV}^2=a$ がバースト頻度を与える．"
+   }
+  ],
+  "idea": {
+   "tex": "幾何分布の独立和は負の二項分布になり，連続極限でガンマ分布になる．逆に平均と分散からバースト頻度とバーストサイズが分離して推定できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "翻訳バースト",
+   "幾何分布",
+   "負の二項分布",
+   "ガンマ分布",
+   "ファノ因子",
+   "遺伝子発現ノイズ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-049",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 3,
+  "minutes": 35,
+  "theme": "負の自己制御によるノイズ抑制（LNA）",
+  "topic": "負の自己制御によるノイズ抑制（LNA）",
+  "statement": {
+   "tex": "タンパク質 X の分子数 $x$ が，生成 $x\\to x+1$（速度 $f(x)=\\dfrac{BK}{K+x}$）と分解 $x\\to x-1$（速度 $\\gamma x$）からなる1ステップ過程に従う．$\\gamma=1$，$K=100$ とする．\n\\begin{enumerate}\n\\item 決定論的な定常値が $x^*=100$ となる $B$ を求めよ．また $x=50$ の状態で，次に起こる反応が分解である確率を求めよ．\n\\item 線形雑音近似（定常点のまわりで生成・分解速度を展開する）を用いると，定常分布の分散は\n\\[\\sigma^2=\\frac{f(x^*)+\\gamma x^*}{2(\\gamma-f'(x^*))}\\]\nで与えられる．このときのファノ因子 $\\sigma^2/x^*$ を $K$ と $x^*$ で表し，数値を求めよ．同じ平均をもつ構成的発現（$f=$ 一定）と比べよ．\n\\item 平均 $x^*$ を固定して $K\\to0$（強い抑制）としたときのファノ因子の極限を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $B=200$，確率 $3/11\\approx0.273$．　(2) $\\sigma^2/x^*=\\dfrac{K+x^*}{K+2x^*}=\\dfrac23$（構成的発現は 1）．　(3) $1/2$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $f(x^*)=\\gamma x^*$：$B\\cdot100/200=100$ より $B=200$．$x=50$ で $f=200\\cdot100/150=400/3$，分解速度 50．分解が先に起こる確率は $\\frac{50}{50+400/3}=\\frac{150}{550}=\\frac3{11}\\approx0.273$．（平均より下では生成が優勢で平均へ引き戻される．）\n\n(2) $f(x^*)=\\gamma x^*$ なので分子は $2\\gamma x^*$．$f'(x)=-\\dfrac{BK}{(K+x)^2}=-\\dfrac{f(x)}{K+x}$ より $f'(x^*)=-\\dfrac{\\gamma x^*}{K+x^*}$．よって\n\\[\\frac{\\sigma^2}{x^*}=\\frac{\\gamma}{\\gamma-f'(x^*)}=\\frac{1}{1+\\frac{x^*}{K+x^*}}=\\frac{K+x^*}{K+2x^*}.\\]\n$K=x^*=100$ で $2/3$，$\\sigma^2\\approx66.7$．構成的発現（$f'=0$）ではポアソン分布でファノ因子 1．負のフィードバックが平均からのずれを速く戻すためノイズが減る．（厳密な定常分布 $p(x)\\propto\\prod_{j=1}^x f(j-1)/(\\gamma j)$ を数値計算すると，平均 100.1，分散 66.7 で一致する．）\n\n(3) $K\\to0$ で $\\frac{K+x^*}{K+2x^*}\\to\\frac12$．線形雑音近似の範囲では，この形の負の自己制御はファノ因子を最大でも半分にしか下げられない．"
+   }
+  ],
+  "idea": {
+   "tex": "負の自己制御は生成速度の傾き $f'<0$ を通じて復元力を強め，ファノ因子を $\\gamma/(\\gamma-f')$ に下げるが，この形の抑制では下限 1/2 がある．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 1/2"
+  },
+  "methods": [],
+  "tags": [
+   "自己抑制",
+   "負のフィードバック",
+   "線形雑音近似",
+   "ファノ因子",
+   "マスター方程式",
+   "Gillespie"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-050",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ルリア–デルブリュック分布の統計",
+  "topic": "ルリア–デルブリュック分布の統計",
+  "statement": {
+   "tex": "$N_0$ 個の細菌から始めて同期的に $T$ 世代増殖させる．第 $k$ 世代（$k=1,\\dots,T$）では $N_0 2^{k-1}$ 個の細胞が分裂し，各分裂で確率 $\\alpha$ で娘細胞の一方が耐性変異体となる（第 $k$ 世代の新規変異体数は平均 $\\alpha N_02^{k-1}$ のポアソン分布に従い，世代間で独立）．耐性変異体の子孫はすべて耐性で，増殖速度は野生型と同じとする．$T$ 世代後の耐性細胞数を $m$ とする．\n\\begin{enumerate}\n\\item $m$ の平均と分散を求めよ．\n\\item ファノ因子 $\\mathrm{Var}(m)/\\langle m\\rangle$ が $\\alpha,N_0$ によらず $T$ だけで決まることを示し，$T=21$ での値を求めよ．耐性がファージ曝露時に各細胞独立に獲得されるという仮説の場合の値と比べよ．\n\\item $N_0=200,\\ T=21$ で多数の培養を行ったところ，耐性細胞が1つもない培養の割合が $0.43$ であった．$\\alpha$ を推定し，そのときの $\\langle m\\rangle$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\langle m\\rangle=\\alpha TN_02^{T-1}$，$\\mathrm{Var}(m)=\\alpha N_02^{2T-1}(1-2^{-T})$　(2) $(2^T-1)/T\\approx9.99\\times10^4$（獲得形質仮説ではポアソン分布で $1$）　(3) $\\alpha\\approx2.0\\times10^{-9}$，$\\langle m\\rangle\\approx8.9$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 第 $k$ 世代の新規変異体数 $X_k\\sim\\mathrm{Poisson}(\\lambda_k)$，$\\lambda_k=\\alpha N_02^{k-1}$．各変異体は残り $T-k$ 世代で $2^{T-k}$ 個になるので $m=\\sum_k 2^{T-k}X_k$．独立性とポアソン分布の性質（平均＝分散）より\n\\[ \\langle m\\rangle=\\sum_{k=1}^T\\alpha N_02^{k-1}2^{T-k}=\\alpha TN_02^{T-1}, \\]\n\\[ \\mathrm{Var}(m)=\\sum_{k=1}^T\\alpha N_02^{k-1}4^{T-k}=\\alpha N_02^{2T-1}\\sum_{k=1}^T2^{-k}=\\alpha N_02^{2T-1}(1-2^{-T}). \\]\n\n(2) \n\\[ \\frac{\\mathrm{Var}(m)}{\\langle m\\rangle}=\\frac{2^{2T-1}(1-2^{-T})}{T2^{T-1}}=\\frac{2^T-1}{T}. \\]\n$\\alpha,N_0$ が消える．$T=21$ で $(2^{21}-1)/21\\approx9.99\\times10^4$．獲得形質仮説では各細胞が独立に確率 $\\beta$ で耐性化するので $m$ は二項分布（$N$ 大でポアソン分布）に従い，ファノ因子は $\\approx1$．$10^5$ 倍もの差は，早い世代の変異が巨大なクローン（\"ジャックポット\"）を作るためで，両仮説を明確に区別できる．\n\n(3) 耐性細胞ゼロ $\\iff$ 全世代で $X_k=0$．その確率は\n\\[ p_0=\\exp\\Bigl(-\\sum_k\\lambda_k\\Bigr)=\\exp\\bigl(-\\alpha N_0(2^T-1)\\bigr). \\]\n$N_0(2^T-1)=200\\times2097151=4.194\\times10^8$ より $\\alpha=\\ln(1/0.43)/4.194\\times10^8\\approx2.01\\times10^{-9}$．このとき $\\langle m\\rangle=\\alpha\\cdot21\\cdot200\\cdot2^{20}\\approx8.9$．（$p_0$ 法は裾の重い分布の影響を受けにくい推定法である．）"
+   }
+  ],
+  "idea": {
+   "tex": "変異が早い世代ほど大きなクローンを作るため分散が $4^{T-k}$ で重み付けされ，ファノ因子は $(2^T-1)/T$ という普遍的な値になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ルリア–デルブリュック",
+   "ゆらぎテスト",
+   "ファノ因子",
+   "p0法",
+   "突然変異率"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-051",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 3,
+  "minutes": 30,
+  "theme": "予測的遺伝子発現の損得",
+  "topic": "予測的遺伝子発現の損得",
+  "statement": {
+   "tex": "時刻 $t=0$ に糖 S1 が現れる．確率 $p$ で時刻 $\\Delta t$ に糖 S2 が現れて時間 $T_2$ の間存在し（連動する場合），確率 $1-p$ では S2 は現れず S1 は時刻 $\\Delta t$ に消える（連動しない場合）．S2 の利用に必要な酵素の量 $Y$ は，誘導開始時刻 $t_{\\rm on}$ 以降 $Y=1-e^{-(t-t_{\\rm on})/\\tau}$ で立ち上がる．\n直接応答株（DR）は S2 が現れたとき（$t_{\\rm on}=\\Delta t$）に誘導し，予測応答株（CR）は S1 によって $t_{\\rm on}=0$ で誘導する．酵素の存在は増殖速度に $-\\eta Y$ のコストを与え，S2 が存在する間だけ $+\\kappa Y$ の利得を与える（$\\kappa>\\eta>0$）．S2 の消失時（連動する場合）または S1 の消失時（連動しない場合）に両株とも $Y=0$ に戻るとする．\n\\begin{enumerate}\n\\item 増殖速度の時間積分の差の期待値 $\\Delta F=F_{\\rm CR}-F_{\\rm DR}$ を求めよ．\n\\item $\\Delta t\\ll\\tau$ のとき，CR 株が有利になる $p$ の下限 $p_c$ の近似式を求めよ．\n\\item $\\kappa=0.17,\\ \\eta=0.045,\\ \\tau=1,\\ T_2=2$ とする．$p=0.5$ と $p=0.2$ のそれぞれで，CR 株が有利であるような $\\Delta t$ の上限を数値的に求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Delta F=p(\\kappa-\\eta)\\tau(1-e^{-T_2/\\tau})(1-e^{-\\Delta t/\\tau})-\\eta[\\Delta t-\\tau(1-e^{-\\Delta t/\\tau})]$　(2) $p_c\\approx\\dfrac{\\eta\\,\\Delta t}{2\\tau(\\kappa-\\eta)(1-e^{-T_2/\\tau})}$　(3) $p=0.5$：$\\Delta t<1.86$，$p=0.2$：$\\Delta t<0.84$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$A=1-e^{-T_2/\\tau}$，$B=1-e^{-\\Delta t/\\tau}$ とおく．\n\n(1) 連動する場合：$0<t<\\Delta t$ では CR だけがコスト $-\\eta Y_{\\rm CR}$ を払う：\n\\[ -\\eta\\int_0^{\\Delta t}(1-e^{-t/\\tau})dt=-\\eta(\\Delta t-\\tau B). \\]\n$\\Delta t<t<\\Delta t+T_2$ では両株とも $(\\kappa-\\eta)Y$ を得るので差は $(\\kappa-\\eta)(Y_{\\rm CR}-Y_{\\rm DR})$，\n\\[ Y_{\\rm CR}-Y_{\\rm DR}=e^{-(t-\\Delta t)/\\tau}-e^{-t/\\tau}=e^{-(t-\\Delta t)/\\tau}B, \\]\nその積分は $(\\kappa-\\eta)\\tau AB$．連動しない場合：CR だけが $[0,\\Delta t]$ でコストを払い $-\\eta(\\Delta t-\\tau B)$．期待値をとると\n\\[ \\Delta F=p(\\kappa-\\eta)\\tau AB-\\eta(\\Delta t-\\tau B). \\]\n（コスト項は両方の場合に共通なので $p$ がかからない．）\n\n(2) $\\Delta F>0\\iff p>p_c=\\dfrac{\\eta(\\Delta t-\\tau B)}{(\\kappa-\\eta)\\tau AB}$．$\\Delta t\\ll\\tau$ では $\\tau B\\approx\\Delta t-\\Delta t^2/(2\\tau)$ より $\\Delta t-\\tau B\\approx\\Delta t^2/(2\\tau)$，$\\tau B\\approx\\Delta t$ なので\n\\[ p_c\\approx\\frac{\\eta\\,\\Delta t}{2\\tau(\\kappa-\\eta)A}. \\]\n$\\Delta t\\to0$ で $p_c\\to0$：予測までの遅延が短ければ，信号の信頼性が低くても予測的発現が得になる．先行コストは $\\Delta t^2$ で，利得は $\\Delta t$ で効くからである．\n\n(3) $A=1-e^{-2}=0.8647$，$\\kappa-\\eta=0.125$．$\\Delta F(\\Delta t)=0$ を数値的に解くと $p=0.5$ で $\\Delta t_c\\approx1.86$，$p=0.2$ で $\\Delta t_c\\approx0.84$．この上限より遅延が長いと，CR 株は先行コストを回収できない．"
+   }
+  ],
+  "idea": {
+   "tex": "予測的発現の先行コストは遅延の2乗，利得は遅延の1乗で立ち上がるため，短い遅延なら低い信頼度の信号でも予測が有利になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "条件付け応答",
+   "予測的制御",
+   "遺伝子発現コスト",
+   "大腸菌",
+   "適応度"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-052",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 3,
+  "minutes": 30,
+  "theme": "負のフィードバック振動の閾値（Goodwin型）",
+  "topic": "負のフィードバック振動の閾値（Goodwin型）",
+  "statement": {
+   "tex": "無次元化した転写・翻訳の負のフィードバック回路を考える．\n\\begin{enumerate}\n\\item 2変数モデル $\\dot m=f(p)-m,\\ \\dot p=m-p$（$f$ は単調減少）の不動点はつねに安定で，自励振動（Hopf 分岐）が起こらないことを示せ．\n\\item 中間体 $q$ を1段加えた3変数モデル\n\\[ \\dot m=\\frac{\\beta}{1+p^n}-m,\\quad \\dot q=m-q,\\quad \\dot p=q-p \\]\nの不動点 $p^*$ で $g\\equiv|f'(p^*)|$ とおく．不動点が不安定化する条件が $g>8$ であることを示し，さらに $g=n(1-p^*/\\beta)$ を導いて，振動には $n>8$ が必要であることを示せ．\n\\item $n=12$ のとき振動が起こる $\\beta$ の臨界値 $\\beta_c$ と，分岐点での振動周期を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 固有値 $\\lambda=-1\\pm i\\sqrt{g}$（実部 $-1$）　(2) $(\\lambda+1)^3=-g$ の根の実部 $-1+g^{1/3}/2>0\\iff g>8$；$g<n$ より $n>8$ が必要　(3) $\\beta_c=3\\cdot2^{1/12}\\approx3.18$，周期 $2\\pi/\\sqrt3\\approx3.63$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ヤコビ行列 $\\begin{pmatrix}-1&-g\\\\1&-1\\end{pmatrix}$ の固有値は $(\\lambda+1)^2=-g$ より $\\lambda=-1\\pm i\\sqrt g$．実部はつねに $-1<0$ なので安定（減衰振動はあり得るが持続振動はない）．トレースが $-2$ に固定され，行列式 $1+g>0$ なので Hopf 分岐が起こらない．\n(2) ヤコビ行列は巡回的で，固有方程式は $(\\lambda+1)^3+g=0$，すなわち $\\lambda=-1+g^{1/3}e^{i\\pi(2k+1)/3}$．最大実部は $k=0$ の $-1+g^{1/3}\\cos(\\pi/3)=-1+g^{1/3}/2$．これが正 $\\iff g>8$．\n不動点では $\\beta/(1+p^{*n})=p^*$．$f'(p)=-n\\beta p^{n-1}/(1+p^n)^2$ なので\n\\[ g=\\frac{n\\beta p^{*n-1}}{(1+p^{*n})^2}=n\\frac{p^{*n}}{1+p^{*n}}\\cdot\\frac{\\beta}{(1+p^{*n})p^*}=n\\Bigl(1-\\frac{1}{1+p^{*n}}\\Bigr)=n\\Bigl(1-\\frac{p^*}{\\beta}\\Bigr). \\]\n$g<n$ なので $g>8$ には $n>8$ が必要．\n(3) $n=12$ で $g=8$ となるのは $p^*/\\beta=1/3$．このとき $1+p^{*12}=\\beta/p^*=3$ より $p^*=2^{1/12}$，$\\beta_c=3p^*=3\\cdot2^{1/12}\\approx3.178$．分岐点では $\\lambda=\\pm i\\,g^{1/3}\\sin(\\pi/3)=\\pm i\\sqrt3$ なので周期 $T=2\\pi/\\sqrt3\\approx3.63$（時間単位は分解率の逆数）．"
+   }
+  ],
+  "idea": {
+   "tex": "同じ分解率の3段負フィードバックでは振動に Hill 係数 8 超が必要（secant 条件）で、2段では決して振動しない。"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Goodwinモデル",
+   "Hopf分岐",
+   "線形安定性",
+   "負のフィードバック"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-053",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 3,
+  "minutes": 30,
+  "theme": "2段階遺伝子発現モデルのFano因子と逆問題",
+  "topic": "2段階遺伝子発現モデルのFano因子と逆問題",
+  "statement": {
+   "tex": "mRNA が速度 $k_m$ で転写され速度 $\\gamma_m$ で分解，各 mRNA から速度 $k_p$ でタンパク質が翻訳され，タンパク質は速度 $\\gamma_p$ で分解される確率モデルを考える．\n\\begin{enumerate}\n\\item 1次・2次モーメントの時間発展方程式を立て，定常状態でのタンパク質の平均 $\\langle p\\rangle$ と Fano 因子 $F_p=\\mathrm{Var}(p)/\\langle p\\rangle$ を求めよ．\n\\item 4つの速度定数がすべて等しいとき，$\\langle m\\rangle$，$\\langle p\\rangle$，$F_p$ を求めよ．\n\\item ある遺伝子で $\\langle p\\rangle=500$，$F_p=11$，$\\gamma_p=1\\ \\mathrm{h^{-1}}$，$\\gamma_m=10\\ \\mathrm{h^{-1}}$ と測定された．$k_p$ と $k_m$ を推定せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\langle p\\rangle=\\frac{k_mk_p}{\\gamma_m\\gamma_p}$，$F_p=1+\\frac{k_p}{\\gamma_m+\\gamma_p}$　(2) $\\langle m\\rangle=\\langle p\\rangle=1$，$F_p=3/2$　(3) $k_p=110\\ \\mathrm{h^{-1}}$，$k_m\\approx45.5\\ \\mathrm{h^{-1}}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) マスター方程式から\n\\[ \\tfrac{d}{dt}\\langle m\\rangle=k_m-\\gamma_m\\langle m\\rangle,\\quad \\tfrac{d}{dt}\\langle p\\rangle=k_p\\langle m\\rangle-\\gamma_p\\langle p\\rangle, \\]\n\\[ \\tfrac{d}{dt}\\langle m^2\\rangle=k_m(2\\langle m\\rangle+1)+\\gamma_m(\\langle m\\rangle-2\\langle m^2\\rangle), \\]\n\\[ \\tfrac{d}{dt}\\langle mp\\rangle=k_m\\langle p\\rangle+k_p\\langle m^2\\rangle-(\\gamma_m+\\gamma_p)\\langle mp\\rangle, \\]\n\\[ \\tfrac{d}{dt}\\langle p^2\\rangle=k_p(2\\langle mp\\rangle+\\langle m\\rangle)+\\gamma_p(\\langle p\\rangle-2\\langle p^2\\rangle). \\]\n定常では $\\langle m\\rangle=k_m/\\gamma_m$（Poisson なので $\\langle m^2\\rangle=\\langle m\\rangle^2+\\langle m\\rangle$），$\\langle p\\rangle=k_mk_p/(\\gamma_m\\gamma_p)$．$\\langle mp\\rangle=\\frac{k_m\\langle p\\rangle+k_p\\langle m^2\\rangle}{\\gamma_m+\\gamma_p}$ を代入して整理すると\n\\[ \\mathrm{Var}(p)=\\langle p\\rangle\\Bigl(1+\\frac{k_p}{\\gamma_m+\\gamma_p}\\Bigr). \\]\n(2) すべて $k$ とすると $\\langle m\\rangle=1$，$\\langle p\\rangle=1$，$F_p=1+k/(2k)=3/2$．\n(3) $F_p-1=k_p/(\\gamma_m+\\gamma_p)=10$ より $k_p=110\\ \\mathrm{h^{-1}}$．$\\langle p\\rangle=k_mk_p/(\\gamma_m\\gamma_p)$ より $k_m=500\\cdot10\\cdot1/110\\approx45.5\\ \\mathrm{h^{-1}}$．（平均 mRNA 数は約 $4.5$ で，1 mRNA あたり平均 $k_p/\\gamma_m=11$ 個のタンパク質を作るバースト的発現．）"
+   }
+  ],
+  "idea": {
+   "tex": "Fano因子からバーストサイズ（翻訳速度）が、平均からさらに転写速度が逆算できる。"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "確率的遺伝子発現",
+   "モーメント方程式",
+   "Fano因子",
+   "バースト"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-054",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 3,
+  "minutes": 25,
+  "theme": "翻訳バーストの検出漏れ補正と複合Poisson",
+  "topic": "翻訳バーストの検出漏れ補正と複合Poisson",
+  "statement": {
+   "tex": "1分子の mRNA は分解されるまでに確率 $\\rho$ で次のタンパク質を作る（翻訳か分解かの競合）．よって1 mRNA から作られるタンパク質数 $n$ は $P(n)=(1-\\rho)\\rho^n$（$n\\ge0$）に従う．\n\\begin{enumerate}\n\\item 1分子観察では $n\\ge1$ のバーストしか検出できない．検出されたバーストの平均サイズが $4.2$ であった．$\\rho$，真の平均バーストサイズ，検出されない mRNA の割合を求めよ．\n\\item 1細胞周期あたり mRNA が平均 $a=5$ 個の Poisson 分布で作られるとき，細胞周期あたりのタンパク質生成数 $N$ の母関数を求め，平均，分散，$P(N=0)$ を求めよ（$\\rho$ は (1) の値）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\rho=1-1/4.2\\approx0.762$，真の平均 $3.2$，検出されない割合 $\\approx0.238$　(2) $G(z)=\\exp\\!\\bigl[a\\bigl(\\tfrac{1-\\rho}{1-\\rho z}-1\\bigr)\\bigr]$，平均 $16$，分散 $\\approx118.4$，$P(0)=e^{-a\\rho}\\approx0.0222$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $n\\ge1$ に条件付けると $P(n\\mid n\\ge1)=(1-\\rho)\\rho^{n-1}$ で，平均 $1/(1-\\rho)$．よって $1/(1-\\rho)=4.2$，$\\rho=1-1/4.2=0.7619$．真の平均は $\\rho/(1-\\rho)=4.2-1=3.2$．検出されない（$n=0$）割合は $1-\\rho=0.238$．\n(2) 1 mRNA の母関数は $g(z)=\\sum(1-\\rho)\\rho^nz^n=\\frac{1-\\rho}{1-\\rho z}$．mRNA 数 $k\\sim\\mathrm{Poisson}(a)$ の複合分布なので\n\\[ G(z)=\\sum_k e^{-a}\\frac{a^k}{k!}g(z)^k=\\exp[a(g(z)-1)]. \\]\n平均 $=a\\,g'(1)=a\\rho/(1-\\rho)=5\\times3.2=16$．複合 Poisson の分散は $a\\langle n^2\\rangle=a\\frac{\\rho(1+\\rho)}{(1-\\rho)^2}=5\\times3.2\\times(1+0.7619)/0.2381\\approx118.4$．\n$P(N=0)=G(0)=\\exp[a(1-\\rho-1)]=e^{-a\\rho}=e^{-3.81}\\approx0.0222$．（分布は負の二項分布に近い強い過分散を示す．）"
+   }
+  ],
+  "idea": {
+   "tex": "幾何分布の切断平均から検出漏れを補正でき、Poisson個のバーストを足し合わせると複合Poisson（過分散）になる。"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "翻訳バースト",
+   "幾何分布",
+   "複合Poisson",
+   "母関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-055",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 3,
+  "minutes": 30,
+  "theme": "時間遅れ自己抑制の Hopf 分岐",
+  "topic": "時間遅れ自己抑制の Hopf 分岐",
+  "statement": {
+   "tex": "自己抑制タンパク質の濃度が，転写・翻訳・輸送による遅れ $\\tau$ を含む方程式\n\\[ \\frac{dx}{dt}=\\beta f\\bigl(x(t-\\tau)\\bigr)-\\alpha x(t)\\quad(f\\ \\text{単調減少}) \\]\nに従う．不動点 $x^*$ のまわりでループゲイン $g\\equiv\\beta|f'(x^*)|/\\alpha$ を定義する．\n\\begin{enumerate}\n\\item $\\tau=0$ では不動点が必ず安定であることを示せ．\n\\item 線形化方程式の特性方程式を書き，純虚根 $\\lambda=i\\omega$ をもつ条件から，振動が始まる臨界遅れ $\\tau_c$ と角振動数 $\\omega$ を $g,\\alpha$ で表せ．$g\\le1$ ではどうなるか．\n\\item $g=2$ のとき $\\alpha\\tau_c$ と分岐点での周期 $\\alpha T$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 固有値 $-\\alpha(1+g)<0$　(2) $\\lambda+\\alpha+\\alpha ge^{-\\lambda\\tau}=0$；$\\omega=\\alpha\\sqrt{g^2-1}$，$\\tau_c=\\arccos(-1/g)/\\omega$；$g\\le1$ では遅れによらず安定　(3) $\\alpha\\tau_c=\\frac{2\\pi/3}{\\sqrt3}\\approx1.209$，$\\alpha T=2\\pi/\\sqrt3\\approx3.63$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\delta x$ について $\\dot{\\delta x}=-\\alpha(1+g)\\delta x$ で減衰．\n(2) $\\delta x\\propto e^{\\lambda t}$ を代入して $\\lambda+\\alpha+\\alpha ge^{-\\lambda\\tau}=0$．$\\lambda=i\\omega$ とおいて実部・虚部：\n\\[ \\alpha+\\alpha g\\cos\\omega\\tau=0,\\quad \\omega-\\alpha g\\sin\\omega\\tau=0. \\]\nよって $\\cos\\omega\\tau=-1/g$，$\\sin\\omega\\tau=\\omega/(\\alpha g)$．二乗和から $\\omega^2=\\alpha^2(g^2-1)$．$g>1$ のときのみ解があり，$\\omega=\\alpha\\sqrt{g^2-1}$，$\\sin\\omega\\tau>0$ の最小解として\n\\[ \\tau_c=\\frac{\\arccos(-1/g)}{\\alpha\\sqrt{g^2-1}}. \\]\n$g\\le1$ では純虚根が存在せず，$\\tau=0$ で安定なので根が虚軸を横切れず，任意の $\\tau$ で安定．\n(3) $g=2$：$\\omega=\\sqrt3\\alpha$，$\\arccos(-1/2)=2\\pi/3$．$\\alpha\\tau_c=\\frac{2\\pi}{3\\sqrt3}\\approx1.209$，$\\alpha T=2\\pi/\\sqrt3\\approx3.63$．$\\tau>\\tau_c$ で持続振動が始まる．"
+   }
+  ],
+  "idea": {
+   "tex": "時間遅れは高次の中間段階の代わりとなり、ループゲインが1を超えれば十分な遅れで必ず振動する。"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "時間遅れ微分方程式",
+   "Hopf分岐",
+   "自己抑制",
+   "振動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-056",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 3,
+  "minutes": 25,
+  "theme": "核外輸送を含む翻訳バーストの統計",
+  "topic": "核外輸送を含む翻訳バーストの統計",
+  "statement": {
+   "tex": "転写された mRNA は，まず核内にあり速度 $k_e$ で細胞質へ輸送されるか速度 $\\delta_n$ で分解される．細胞質では速度 $r$ で翻訳されるか速度 $\\delta$ で分解される．\n\\begin{enumerate}\n\\item 1つの mRNA が細胞質に到達する確率 $q$ と，細胞質で1回翻訳される前に分解されない確率 $\\rho$ を書き，1 mRNA あたりのタンパク質数 $n$ の分布 $P(n)$ を求めよ．\n\\item $\\langle n\\rangle$ と Fano 因子 $F=\\mathrm{Var}(n)/\\langle n\\rangle$ を $q,\\rho$ で表し，$q=0.6,\\ \\rho=0.8$ の数値を求めよ．輸送段階がない場合（$q=1$）と比べよ．\n\\item $q=1,\\ \\rho=1/2$ のとき，独立な2つの mRNA から作られるタンパク質の総数 $N$ の分布を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $q=\\frac{k_e}{k_e+\\delta_n}$，$\\rho=\\frac{r}{r+\\delta}$；$P(0)=1-q\\rho$，$P(n)=q(1-\\rho)\\rho^n\\ (n\\ge1)$　(2) $\\langle n\\rangle=\\frac{q\\rho}{1-\\rho}=2.4$，$F=1+\\frac{\\rho(2-q)}{1-\\rho}=6.6$（$q=1$ では $F=5$）　(3) $P(N)=\\frac{N+1}{2^{N+2}}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 競合する指数過程では先に起こる確率は速度比なので $q=k_e/(k_e+\\delta_n)$，$\\rho=r/(r+\\delta)$．細胞質に着いた mRNA からは幾何分布 $(1-\\rho)\\rho^n$．よって\n\\[ P(0)=(1-q)+q(1-\\rho)=1-q\\rho,\\qquad P(n)=q(1-\\rho)\\rho^n\\ (n\\ge1). \\]\n(2) $\\langle n\\rangle=q\\frac{\\rho}{1-\\rho}$，$\\langle n^2\\rangle=q\\frac{\\rho(1+\\rho)}{(1-\\rho)^2}$．\n\\[ F=\\frac{\\langle n^2\\rangle-\\langle n\\rangle^2}{\\langle n\\rangle}=\\frac{1+\\rho-q\\rho}{1-\\rho}=1+\\frac{\\rho(2-q)}{1-\\rho}. \\]\n$q=0.6,\\rho=0.8$：$\\langle n\\rangle=0.6\\cdot4=2.4$，$F=1+0.8\\cdot1.4/0.2=6.6$．$q=1$ なら $F=1/(1-\\rho)=5$．輸送での損失（「全か無か」の追加ゆらぎ）が Fano 因子を大きくする．\n(3) 2つの幾何分布 $(1/2)^{n+1}$ の畳み込み：$P(N)=\\sum_{n=0}^N2^{-(n+1)}2^{-(N-n+1)}=\\frac{N+1}{2^{N+2}}$（負の二項分布）．"
+   }
+  ],
+  "idea": {
+   "tex": "翻訳と分解の競合から幾何分布が生じ、上流の全か無かの段階はゼロ過剰を生んでFano因子を増やす。"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) $P(N)$：(N+1)/2^(N+2)"
+  },
+  "methods": [],
+  "tags": [
+   "翻訳バースト",
+   "幾何分布",
+   "Fano因子",
+   "負の二項分布"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-057",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 3,
+  "minutes": 30,
+  "theme": "自己抑制の出生死滅マスター方程式",
+  "topic": "自己抑制の出生死滅マスター方程式",
+  "statement": {
+   "tex": "細胞内タンパク質数 $n$ が，生成速度 $\\lambda_n=\\dfrac{\\lambda_0}{1+n/K}$（自己抑制），1分子あたりの分解速度 $\\gamma$ の出生死滅過程に従う．$\\lambda_0=20\\ \\mathrm{min^{-1}},\\ K=10,\\ \\gamma=1\\ \\mathrm{min^{-1}}$ とする．\n\\begin{enumerate}\n\\item マスター方程式を書け．$t=0$ で $p_{20}=p_{21}=1/2$ のとき，$\\Delta t=0.01\\ \\mathrm{min}$ 後の分布を $\\Delta t$ の1次まで求めよ．\n\\item 定常分布で $p_{n+1}/p_n$ を求め，$p_{11}/p_{10}$ の値を示せ．決定論的な不動点 $n^*$ を求めよ．\n\\item 線形雑音近似で定常状態の Fano 因子を求め，Poisson（自己制御なし）と比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dot p_n=\\lambda_{n-1}p_{n-1}+\\gamma(n+1)p_{n+1}-(\\lambda_n+\\gamma n)p_n$；$p_{19}=0.100,\\ p_{20}\\approx0.4717,\\ p_{21}\\approx0.3961,\\ p_{22}\\approx0.0323$　(2) $p_{n+1}/p_n=\\frac{\\lambda_n}{\\gamma(n+1)}$，$p_{11}/p_{10}=10/11$；$n^*=10$　(3) $F=2/3$（ポアソンより小さい）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dot p_n=\\lambda_{n-1}p_{n-1}+\\gamma(n+1)p_{n+1}-(\\lambda_n+\\gamma n)p_n$．$\\lambda_{20}=20/3,\\ \\lambda_{21}=20/3.1=6.452$．$\\Delta t=0.01$ で\n\\[ p_{19}=\\tfrac12\\cdot20\\gamma\\Delta t=0.100,\\quad p_{22}=\\tfrac12\\lambda_{21}\\Delta t=0.0323, \\]\n\\[ p_{20}=\\tfrac12-\\tfrac12(\\lambda_{20}+20)\\Delta t+\\tfrac12\\cdot21\\Delta t\\approx0.4717, \\]\n\\[ p_{21}=\\tfrac12-\\tfrac12(\\lambda_{21}+21)\\Delta t+\\tfrac12\\lambda_{20}\\Delta t\\approx0.3961. \\]\n合計は 1．\n(2) 1次元出生死滅過程では定常で隣接状態間の流れが釣り合う（詳細釣り合い）：$\\lambda_np_n=\\gamma(n+1)p_{n+1}$．$p_{11}/p_{10}=\\lambda_{10}/(11\\gamma)=10/11$．決定論的には $\\lambda_0/(1+n/K)=\\gamma n$，$n^2+10n-200=0$ より $n^*=10$．\n(3) 線形雑音近似で $\\sigma^2=\\dfrac{\\lambda(n^*)+\\gamma n^*}{2(\\gamma-\\lambda'(n^*))}$．$\\lambda'(n)=-\\frac{\\lambda_0/K}{(1+n/K)^2}=-0.5$ なので $\\sigma^2=\\frac{20}{3}$，$F=\\sigma^2/n^*=2/3$．自己制御のない Poisson（$F=1$）より小さく，負の自己制御はノイズを抑える（厳密な定常分布でも平均 $\\approx10.1$，$F\\approx0.664$）．"
+   }
+  ],
+  "idea": {
+   "tex": "出生死滅過程は詳細釣り合いで厳密に解け、負のフィードバックは分布をポアソンより狭くする。"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) $F$：2/3"
+  },
+  "methods": [],
+  "tags": [
+   "マスター方程式",
+   "出生死滅過程",
+   "詳細釣り合い",
+   "線形雑音近似"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-058",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 3,
+  "minutes": 25,
+  "theme": "二量体化による実効協同性",
+  "topic": "二量体化による実効協同性",
+  "statement": {
+   "tex": "転写因子 $X$ は二量体化 $2X\\rightleftharpoons X_2$（解離定数 $K_X=[X]^2/[X_2]$）し，二量体だけがプロモーターに解離定数 $K_p$ で結合して遺伝子を発現させる（結合確率 $\\theta=[X_2]/(K_p+[X_2])$）．全濃度 $X_T=[X]+2[X_2]$（プロモーターへの結合による枯渇は無視）．\n\\begin{enumerate}\n\\item $[X_2]$ を $X_T$ の関数として求め，$X_T\\ll K_X$ と $X_T\\gg K_X$ の極限形を示せ．\n\\item 半最大発現点での実効 Hill 係数 $n_H\\equiv\\dfrac{d\\ln[\\theta/(1-\\theta)]}{d\\ln X_T}$ を $r=\\sqrt{K_p/K_X}$ で表せ．\n\\item $K_p=K_X$ のときの $n_H$ を求め，$r\\to0,\\ r\\to\\infty$ の極限を物理的に解釈せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $[X_2]=\\frac{4X_T+K_X-\\sqrt{K_X^2+8K_XX_T}}{8}$；$\\simeq X_T^2/K_X$，$\\simeq X_T/2$　(2) $n_H=\\frac{2(1+2r)}{1+4r}$　(3) $6/5$；$r\\to0$ で 2，$r\\to\\infty$ で 1"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $d=[X_2]$，$[X]=\\sqrt{K_Xd}$ より $X_T=\\sqrt{K_Xd}+2d$．$[X]$ について $2[X]^2/K_X+[X]-X_T=0$，$[X]=\\frac{K_X}{4}\\bigl(-1+\\sqrt{1+8X_T/K_X}\\bigr)$，\n\\[ d=\\frac{X_T-[X]}{2}=\\frac{4X_T+K_X-\\sqrt{K_X^2+8K_XX_T}}{8}. \\]\n$X_T\\ll K_X$：$[X]\\simeq X_T$ で $d\\simeq X_T^2/K_X$（2乗）．$X_T\\gg K_X$：$d\\simeq X_T/2$（線形）．\n(2) $\\ln[\\theta/(1-\\theta)]=\\ln(d/K_p)$ なので $n_H=\\frac{d\\ln d}{d\\ln X_T}=\\frac{X_T/d}{dX_T/dd}$．$dX_T/dd=\\frac12\\sqrt{K_X/d}+2$．半最大で $d=K_p$，$\\sqrt{K_X/K_p}=1/r$：\n\\[ n_H=\\frac{1/r+2}{1/(2r)+2}=\\frac{2(1+2r)}{1+4r}. \\]\n(3) $r=1$：$n_H=6/5$．$r\\to0$（$K_p\\ll K_X$）では半最大のとき大部分が単量体で $d\\propto X_T^2$，$n_H\\to2$（二量体化が協同性を生む）．$r\\to\\infty$ では二量体化が飽和しており $d\\propto X_T$，$n_H\\to1$ で協同性が失われる．"
+   }
+  ],
+  "idea": {
+   "tex": "二量体化はプロモーター結合が単量体領域で起こる場合にのみ実効Hill係数2を与え、一般にはrで1〜2を連続的に補間する。"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $n_H$：2(1+2r)/(1+4r)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "二量体化",
+   "協同性",
+   "Hill係数",
+   "転写制御"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-059",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 3,
+  "minutes": 25,
+  "theme": "M/M/∞待ち行列の過渡分散の最大",
+  "topic": "M/M/∞待ち行列の過渡分散の最大",
+  "statement": {
+   "tex": "客が率 $f=5\\ \\mathrm{h^{-1}}$ でランダムに来店し，各客は独立に率 $g=0.5\\ \\mathrm{h^{-1}}$ で退店する（mRNA の生成・分解と同じ過程）．$t=0$ で客はちょうど 20 人いた．\n\\begin{enumerate}\n\\item マスター方程式を書き，時刻 $t$ の客数の分布が「二項分布 $\\mathrm{Bin}(20,e^{-gt})$ と Poisson 分布の和」になることを説明して，平均 $\\langle n(t)\\rangle$ と分散 $\\sigma^2(t)$ を求めよ．\n\\item 分散が最大になる時刻 $t^*$ とその最大値を求めよ．平均が単調に減少するのに分散が一度定常値を超えるのはなぜか．\n\\item $t\\to\\infty$ の分布と，その分布で店が空である確率を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dot p_n=f(p_{n-1}-p_n)+g[(n+1)p_{n+1}-np_n]$；$\\langle n\\rangle=10+10e^{-gt}$，$\\sigma^2=10+10q-20q^2$（$q=e^{-gt}$）　(2) $t^*=\\ln4/g\\approx2.77\\ \\mathrm h$，$\\sigma^2_{\\max}=11.25$　(3) Poisson(10)，$e^{-10}\\approx4.5\\times10^{-5}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dot p_n=f(p_{n-1}-p_n)+g[(n+1)p_{n+1}-np_n]$．客は独立に振る舞うので，最初の 20 人のうち時刻 $t$ に残っている人数は各人の残存確率 $q=e^{-gt}$ の二項分布．新しく来た客は，時刻 $s$ に来た客が残る確率 $e^{-g(t-s)}$ で間引かれた Poisson 過程なので，残存数は平均 $\\int_0^tfe^{-g(t-s)}ds=\\frac fg(1-q)$ の Poisson 分布．両者は独立なので\n\\[ \\langle n\\rangle=20q+10(1-q)=10+10q, \\]\n\\[ \\sigma^2=20q(1-q)+10(1-q)=10+10q-20q^2. \\]\n(2) $q$ について最大化：$10-40q=0\\Rightarrow q=1/4$，$t^*=\\ln4/g=2.77\\ \\mathrm h$，$\\sigma^2_{\\max}=10+2.5-1.25=11.25$．初期の確定値 20 から出発すると，残存者の二項ゆらぎ $20q(1-q)$ が途中で最大になり，それに Poisson 部分が加わるため一時的に定常分散 10 を超える．\n(3) $q\\to0$ で Poisson 分布 $p_n=e^{-10}10^n/n!$（$f/g=10$）．空の確率 $e^{-10}\\approx4.5\\times10^{-5}$．"
+   }
+  ],
+  "idea": {
+   "tex": "独立粒子の出生死滅過程は二項＋Poisson に分解でき、確定初期値からの緩和では分散が非単調になる。"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "マスター方程式",
+   "M/M/∞",
+   "Poisson分布",
+   "二項分布"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-060",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 3,
+  "minutes": 30,
+  "theme": "トグルスイッチの分岐と臨界減速",
+  "topic": "トグルスイッチの分岐と臨界減速",
+  "statement": {
+   "tex": "2つの遺伝子が互いに抑制する無次元化モデル\n\\[ \\frac{du}{dt}=\\frac{\\alpha}{1+v^n}-u,\\qquad \\frac{dv}{dt}=\\frac{\\alpha}{1+u^n}-v\\qquad(\\alpha>0,\\ n\\ge1) \\]\nを考える．\n\\begin{enumerate}\n\\item $n=2$ のとき，$u\\ne v$ となる非対称な固定点を $\\alpha$ の式で求め，それが存在する $\\alpha$ の範囲を答えよ．\n\\item 一般の $n$ について，対称な固定点 $u=v$ が不安定化する（双安定性が生じる）$\\alpha$ の臨界値 $\\alpha_c(n)$ を求めよ．$n=1$ ではどうなるか．\n\\item $n=2$，$\\alpha<2$ のとき，対称な固定点への最も遅い緩和率 $\\lambda$ を対称な固定点の値 $u_s$ で表し，$\\alpha\\to2^-$ での $\\lambda$ の振る舞いを $\\alpha$ の1次まで求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(u,v)=\\left(\\dfrac{\\alpha\\pm\\sqrt{\\alpha^2-4}}{2},\\ \\dfrac{\\alpha\\mp\\sqrt{\\alpha^2-4}}{2}\\right)$，$\\alpha>2$　(2) $\\alpha_c=n(n-1)^{-(n+1)/n}$（$u_s=(n-1)^{-1/n}$）．$n=1$ では双安定にならない　(3) $\\lambda=\\dfrac{1-u_s^2}{1+u_s^2}$，$\\lambda\\simeq\\dfrac{2-\\alpha}{4}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 固定点では $u(1+v^2)=\\alpha$，$v(1+u^2)=\\alpha$．差をとると $u-v+uv(v-u)=0$，すなわち $(u-v)(1-uv)=0$．非対称解では $uv=1$．このとき $u+uv^2=u+v=\\alpha$．よって $u,v$ は $z^2-\\alpha z+1=0$ の2根：\n\\[ u,v=\\frac{\\alpha\\pm\\sqrt{\\alpha^2-4}}{2}. \\]\n実数で異なるのは $\\alpha>2$ のとき．$\\alpha=2$ で対称解 $u=v=1$ から分かれる（ピッチフォーク分岐）．\n\n(2) $g(w)=\\alpha/(1+w^n)$ とおくと，対称固定点 $u_s$ は $u_s(1+u_s^n)=\\alpha$ を満たし，ヤコビ行列は $\\begin{pmatrix}-1&g'\\\\ g'&-1\\end{pmatrix}$．固有値は $-1\\pm|g'(u_s)|$ で，反対称モード $(1,-1)$ の固有値 $-1+|g'|$ が0になると不安定化する．\n\\[ |g'(u_s)|=\\frac{\\alpha n u_s^{n-1}}{(1+u_s^n)^2}=\\frac{nu_s^n}{1+u_s^n}=1\\ \\Rightarrow\\ u_s^n=\\frac{1}{n-1}. \\]\nよって $u_s=(n-1)^{-1/n}$，$\\alpha_c=u_s(1+u_s^n)=\\dfrac{n}{n-1}(n-1)^{-1/n}=n(n-1)^{-(n+1)/n}$．$n=2$ で $\\alpha_c=2$（(1) と一致），$n=3$ で $\\approx1.19$．$n=1$ では $|g'|=u_s/(1+u_s)<1$ が常に成り立ち，協同性がないと双安定にならない．\n\n(3) $n=2$ では $|g'|=\\dfrac{2u_s^2}{1+u_s^2}$ なので $\\lambda=1-|g'|=\\dfrac{1-u_s^2}{1+u_s^2}$（$u_s^3+u_s=\\alpha$）．$\\alpha=2$ で $u_s=1$．$d\\alpha/du_s=3u_s^2+1=4$ より $u_s\\simeq1+(\\alpha-2)/4$．$\\lambda\\simeq-(u_s-1)=(2-\\alpha)/4$．分岐点に近づくと摂動からの回復率が線形に0へ向かい（臨界減速），回復時間 $1/\\lambda$ は $(2-\\alpha)^{-1}$ で発散する．"
+   }
+  ],
+  "idea": {
+   "tex": "相互抑制系の固定点条件は $(u-v)(1-uv)=0$ に因数分解でき，非対称解が閉じた形で求まる．分岐点では反対称モードの緩和率が線形に消える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "トグルスイッチ",
+   "双安定性",
+   "ピッチフォーク分岐",
+   "臨界減速",
+   "遺伝子回路"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-061",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 3,
+  "minutes": 30,
+  "theme": "バースト的発現と負の二項分布",
+  "topic": "バースト的発現と負の二項分布",
+  "statement": {
+   "tex": "タンパク質がバースト的に作られる．バーストはポアソン過程で頻度 $k$ で起こり，1回のバーストで作られる分子数 $m$ は幾何分布 $P(m)=(1-q)q^m\\ (m=0,1,\\dots)$ に従う．タンパク質は1分子あたり率 $\\gamma$ で分解する．\n\\begin{enumerate}\n\\item mRNA 1分子が寿命の間に翻訳され続け（翻訳率 $k_p$，mRNA分解率 $\\gamma_m$），分解か翻訳かの競争で終わるとすると，$m$ が幾何分布になることを示し，平均バーストサイズ $b$ を求めよ．\n\\item 定常状態の分子数の平均と分散を $a\\equiv k/\\gamma$ と $b$ で求めよ．\n\\item 細胞集団の測定で平均 $50$，分散 $550$ を得た．$a$ と $b$ を推定せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P(m)=\\left(\\frac{\\gamma_m}{k_p+\\gamma_m}\\right)\\left(\\frac{k_p}{k_p+\\gamma_m}\\right)^m$，$b=k_p/\\gamma_m$　(2) 平均 $ab$，分散 $ab(1+b)$　(3) $b=10$，$a=5$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) mRNA が存在する間，次に起こる事象が翻訳である確率は $q=k_p/(k_p+\\gamma_m)$，分解である確率は $1-q$．翻訳を $m$ 回続けてから分解する確率は $(1-q)q^m$ で幾何分布．平均 $b=q/(1-q)=k_p/\\gamma_m$．\n(2) 生成関数 $G(z,t)=\\sum_n P_n z^n$ を使う．バーストによる流入は $k[\\sum_m P(m)z^m-1]G$，分解は $\\gamma(1-z)\\partial_zG$ で，\n\\[ \\partial_tG=k\\left[\\frac{1-q}{1-qz}-1\\right]G-\\gamma(z-1)\\partial_zG. \\]\n$\\ln G$ について定常解を求めると $\\partial_z\\ln G=a\\,q/(1-qz)$，$G=\\left(\\frac{1-q}{1-qz}\\right)^a$（負の二項分布）．$\\langle n\\rangle=G'(1)=aq/(1-q)=ab$，$\\langle n(n-1)\\rangle=G''(1)=a(a+1)b^2$ より $\\sigma^2=a(a+1)b^2+ab-a^2b^2=ab(1+b)$．ファノ因子は $1+b$．\n(3) ファノ因子 $550/50=11=1+b$ より $b=10$，$a=50/10=5$．すなわちタンパク質寿命あたり平均5回のバーストで，1回10分子ずつ作られている．ゆらぎの大きさだけから個々のバーストを見ずに $a,b$ が読み取れる．"
+   }
+  ],
+  "idea": {
+   "tex": "翻訳と mRNA 分解の競争が幾何分布バーストを生み，定常分布は負の二項分布になってファノ因子からバーストサイズが分かる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) $b$：10 ; $a$：5"
+  },
+  "methods": [],
+  "tags": [
+   "バースト",
+   "負の二項分布",
+   "ガンマ分布",
+   "ファノ因子",
+   "マスター方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-062",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 3,
+  "minutes": 35,
+  "theme": "2状態分子集団のマスター方程式と相関",
+  "topic": "2状態分子集団のマスター方程式と相関",
+  "statement": {
+   "tex": "$N$ 個の分子がそれぞれ独立に，A 状態から B 状態へ率 $a$，B から A へ率 $b$ で移る．A 状態の数を $n$ とする．\n\\begin{enumerate}\n\\item 生成関数 $G(z,t)=\\sum_np(n,t)z^n$ の満たす偏微分方程式を書き，初期条件 $n(0)=n_0$ に対する解を求めよ．\n\\item 平均と分散を求めよ．$N=6$，$n_0=2$，$a=1.3$，$b=0.7$，$t=0.8$ で数値も示せ．\n\\item 定常状態での自己相関関数 $C(\\tau)=\\langle n(t)n(t+\\tau)\\rangle-\\langle n\\rangle^2$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\partial_tG=(1-z)[(a+bz)\\partial_zG-bNG]$；$G=[1-P_A+P_Az]^{n_0}[1-P_B+P_Bz]^{N-n_0}$　(2) 平均 $n_0P_A+(N-n_0)P_B\\approx2.080$，分散 $n_0P_A(1-P_A)+(N-n_0)P_B(1-P_B)\\approx1.305$　(3) $C(\\tau)=\\frac{Nab}{(a+b)^2}e^{-(a+b)\\tau}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) マスター方程式 $\\partial_tp(n)=a(n+1)p(n+1)+b(N-n+1)p(n-1)-[an+b(N-n)]p(n)$ に $z^n$ を掛けて和をとると\n\\[ \\partial_tG=a(1-z)\\partial_zG+b(z-1)(NG-z\\partial_zG)=(1-z)\\left[(a+bz)\\partial_zG-bNG\\right]. \\]\n分子は独立なので，1分子が時刻 $t$ に A にいる確率を，最初 A のとき $P_A(t)=\\frac{b}{s}+\\frac{a}{s}e^{-st}$，最初 B のとき $P_B(t)=\\frac bs(1-e^{-st})$（$s=a+b$）とすると\n\\[ G=[1-P_A+P_Az]^{n_0}\\,[1-P_B+P_Bz]^{N-n_0} \\]\n（2つの二項分布の畳み込み）．これが上の方程式を満たすことは，各因子 $g=1-P+Pz$ が $\\partial_tg=\\dot P(z-1)$，$\\dot P=b-sP$ を満たすことから直接確かめられる．\n(2) $\\langle n\\rangle=n_0P_A+(N-n_0)P_B$，${\\rm Var}=n_0P_A(1-P_A)+(N-n_0)P_B(1-P_B)$．数値：$s=2$，$e^{-1.6}=0.2019$，$P_A=0.35+0.65\\times0.2019=0.4812$，$P_B=0.35\\times0.7981=0.2793$．平均 $=0.9624+1.1173=2.080$，分散 $=2\\times0.2496+4\\times0.2013=1.305$．\n(3) 定常状態で $n(t)=m$ のとき，$\\tau$ 後の条件付き平均は (2) より $mP_A(\\tau)+(N-m)P_B(\\tau)=\\frac{Nb}s+\\left(m-\\frac{Nb}{s}\\right)e^{-s\\tau}$．よって $C(\\tau)={\\rm Var}_{\\rm st}\\,e^{-s\\tau}$，${\\rm Var}_{\\rm st}=N\\frac bs\\frac as$ で\n\\[ C(\\tau)=\\frac{Nab}{(a+b)^2}e^{-(a+b)\\tau}. \\]\n相関時間は $1/(a+b)$ で，1分子の緩和時間と同じ（回帰定理）．"
+   }
+  ],
+  "idea": {
+   "tex": "独立な分子の生成関数は1分子の確率の積になり，平均の緩和がそのまま定常ゆらぎの相関を決める（オンサーガーの回帰仮説）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "マスター方程式",
+   "生成関数",
+   "二項分布",
+   "自己相関",
+   "回帰定理"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-063",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ランダム一致スコアの統計と組成バイアス",
+  "topic": "ランダム一致スコアの統計と組成バイアス",
+  "statement": {
+   "tex": "ギャップなし局所アラインメントの最大スコア $S$ がランダム配列どうしで $S$ 以上になる期待数は $E=Kmne^{-\\lambda S}$（$m,n$ は配列長）で与えられ，$\\lambda$ は $\\sum_{a,b}p_ap_be^{\\lambda s(a,b)}=1$ の正の解である．DNA で一致 $+1$，不一致 $-1$ とする．\n\\begin{enumerate}\n\\item 4塩基が等頻度のとき $\\lambda$ を求めよ．\n\\item データベースが10倍に大きくなったとき，同じ $E$ を保つためにスコア閾値をどれだけ上げればよいか．\n\\item 実際の配列が GC 含量 $0.8$（$G,C$ 各 $0.4$，$A,T$ 各 $0.1$）であるときの真の $\\lambda$ を求めよ．等頻度を仮定した $\\lambda$ で $E$ を計算すると，偽の一致をどう誤評価するか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\lambda=\\ln3\\approx1.099$　(2) $\\Delta S=\\ln10/\\ln3\\approx2.10$　(3) $\\lambda\\approx0.663$；偽の一致を過小評価する（有意でない一致を有意と誤判定）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 一致確率 $1/4$，不一致 $3/4$．$\\frac14e^\\lambda+\\frac34e^{-\\lambda}=1$．$x=e^\\lambda$ で $x^2-4x+3=0$，$x=3$（$x=1$ は自明解）．$\\lambda=\\ln3$．\n(2) $E\\propto ne^{-\\lambda S}$ なので $n\\to10n$ で $e^{-\\lambda\\Delta S}=1/10$，$\\Delta S=\\ln10/\\lambda\\approx2.10$．\n(3) 一致確率 $q=\\sum p_a^2=2(0.16)+2(0.01)=0.34$．$0.34x^2-x+0.66=0$ の解 $x=\\frac{1\\pm\\sqrt{1-0.8976}}{0.68}=\\frac{1\\pm0.32}{0.68}$，自明でない解 $x\\approx1.941$，$\\lambda\\approx0.663$．真の $E$ は $e^{-0.663S}$ でしか減らないのに $e^{-1.099S}$ で計算すると，高スコアでの偽の一致の期待数を桁違いに過小評価する．例えば $S=20$ では $e^{(1.099-0.663)\\times20}\\approx6\\times10^3$ 倍の違い．組成の偏った（低複雑度・周期的な）配列で偽の相同性が報告されやすい理由であり，組成補正やマスキングが必要になる．"
+   }
+  ],
+  "idea": {
+   "tex": "ランダム一致の統計パラメータ λ はスコア期待値ゼロ点の釣り合いで決まり，組成が偏ると λ が小さくなって偽陽性が増える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "BLAST",
+   "Karlin-Altschul統計",
+   "極値統計",
+   "配列組成",
+   "E値"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-064",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 3,
+  "minutes": 30,
+  "theme": "対イオンのみを挟む2平板間の圧力",
+  "topic": "対イオンのみを挟む2平板間の圧力",
+  "statement": {
+   "tex": "距離 $L$ 離れた2枚の平行平板 $y=\\pm L/2$ が，それぞれ単位面積あたり $\\sigma$ 個の負の素電荷をもつ．平板間には価数 $z$ の対イオンのみが存在し（塩なし），全体は電気的に中性である．Bjerrum 長を $\\ell_B$ とし，平均場（Poisson–Boltzmann）近似で考える．\n\\begin{enumerate}\n\\item 対イオン数密度が $n(y)=\\dfrac{n_0}{\\cos^2(Ky)}$，$K^2=2\\pi\\ell_Bz^2n_0$ と書けることを示し，$K$ を決める条件\n\\[ \\frac{KL}{2}\\tan\\frac{KL}{2}=\\frac{L}{2\\mu},\\qquad \\mu=\\frac{1}{2\\pi\\ell_Bz\\sigma} \\]\nを導け．\n\\item 平板が受ける（単位面積あたりの）圧力が $P=k_BT\\,n_0$（中央面での対イオン密度）で与えられることを，平板間で $k_BT\\,n(y)-\\dfrac{\\varepsilon E^2}{8\\pi}$ が一定であることを示して導け（ガウス単位系，$\\varepsilon$ は誘電率）．\n\\item $L\\ll\\mu$ と $L\\gg\\mu$ の極限で $P$ を求めよ．$L\\gg\\mu$ では $\\mu/L$ の1次の補正まで求めよ．$\\ell_B=0.7$ nm，$z=1$，$\\sigma=0.5$ nm$^{-2}$，$L=20$ nm のとき $n_0$ と $P$（Pa）を見積もれ（$k_BT=4.1$ pN nm）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) 証明（解説参照）．\n(3) $L\\ll\\mu$：$P\\simeq\\dfrac{2\\sigma k_BT}{zL}$（理想気体）．$L\\gg\\mu$：$P\\simeq\\dfrac{\\pi k_BT}{2z^2\\ell_BL^2}\\left(1-\\dfrac{4\\mu}{L}\\right)$（$\\sigma$ によらない）．数値：$\\mu=0.455$ nm，$n_0\\approx5.1\\times10^{-3}$ nm$^{-3}$，$P\\approx2.1\\times10^4$ Pa．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\psi=\\beta ze\\phi$ とし中央で $\\psi(0)=0$ と選ぶ．対イオン密度は $n=n_0e^{-\\psi}$．Poisson 方程式 $\\phi''=-4\\pi zen/\\varepsilon$ より $\\psi''=-4\\pi\\ell_Bz^2n_0e^{-\\psi}$．$\\psi=\\ln\\cos^2(Ky)$ とおくと $\\psi''=-2K^2/\\cos^2(Ky)$，$e^{-\\psi}=1/\\cos^2(Ky)$ なので $2K^2=4\\pi\\ell_Bz^2n_0$，すなわち $K^2=2\\pi\\ell_Bz^2n_0$．中性条件は\n\\[ z\\int_{-L/2}^{L/2}\\frac{n_0\\,dy}{\\cos^2Ky}=\\frac{2zn_0}{K}\\tan\\frac{KL}{2}=2\\sigma\\ \\Rightarrow\\ \\tan\\frac{KL}{2}=\\frac{K\\sigma}{zn_0}=\\frac{2\\pi\\ell_Bz\\sigma}{K}=\\frac{1}{K\\mu}. \\]\n両辺に $KL/2$ を掛ければ与式．\n\n(2) $E=-\\phi'$，Gauss 則 $E'=4\\pi zen/\\varepsilon$，Boltzmann 分布から $n'=-\\beta ze\\phi'n=\\beta zeEn$．よって\n\\[ \\frac{d}{dy}\\left(k_BTn-\\frac{\\varepsilon E^2}{8\\pi}\\right)=zeEn-\\frac{\\varepsilon}{4\\pi}E\\cdot\\frac{4\\pi zen}{\\varepsilon}=0 . \\]\nこの量は各断面を横切る運動量流束（浸透圧 − Maxwell 応力）であり，平板の外側は空なので平板にかかる正味の圧力に等しい．中央面では対称性より $E=0$ なので $P=k_BTn_0$．\n\n(3) $x=KL/2$ とすると $x\\tan x=L/(2\\mu)$．\n・$L\\ll\\mu$：$x\\ll1$ で $x^2=L/(2\\mu)$，$K^2=2/(L\\mu)$，$n_0=\\dfrac{K^2}{2\\pi\\ell_Bz^2}=\\dfrac{2\\sigma}{zL}$．対イオンはほぼ一様で $P=2\\sigma k_BT/(zL)$（理想気体）．\n・$L\\gg\\mu$：$x=\\pi/2-\\epsilon$ とおくと $\\tan x\\simeq1/\\epsilon$，$\\frac{\\pi}{2\\epsilon}=\\frac{L}{2\\mu}$ より $\\epsilon=\\pi\\mu/L$．$K=\\frac{\\pi}{L}(1-\\frac{2\\mu}{L})$，\n\\[ P=k_BT\\frac{K^2}{2\\pi\\ell_Bz^2}\\simeq\\frac{\\pi k_BT}{2z^2\\ell_BL^2}\\left(1-\\frac{4\\mu}{L}\\right). \\]\n主要項は $\\sigma$ に依存しない（強く帯電した平板では対イオンが表面近くに凝縮し，中央の密度は $L$ と $\\ell_B$ だけで決まる）．\n数値：$\\mu=1/(2\\pi\\times0.7\\times0.5)=0.455$ nm，$L/\\mu=44$ なので後者．主要項 $\\pi/(2\\times0.7\\times400)=5.61\\times10^{-3}$ nm$^{-3}$，補正後 $5.10\\times10^{-3}$（超越方程式の数値解は $5.13\\times10^{-3}$）．$P=4.1\\times5.1\\times10^{-3}$ pN/nm$^2\\approx0.021$ pN/nm$^2=2.1\\times10^4$ Pa．"
+   }
+  ],
+  "idea": {
+   "tex": "塩のない対イオン系では平板間圧力は中央の対イオン密度で決まり（接触定理），大距離で表面電荷に依らない普遍形 $\\pi k_BT/(2z^2\\ell_BL^2)$ になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Poisson-Boltzmann",
+   "Gouy-Chapman長",
+   "浸透圧",
+   "接触定理",
+   "膜間力"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-065",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 3,
+  "minutes": 30,
+  "theme": "バースト的タンパク質合成の負の二項分布",
+  "topic": "バースト的タンパク質合成の負の二項分布",
+  "statement": {
+   "tex": "細胞内のタンパク質分子数 $n$ は，率 $\\lambda$ で起こる「バースト」で一度に $j$ 個（$j=1,2,\\dots$）生成され，その個数は確率 $P(j)=(1-q)q^{j-1}$（$0<q<1$）の幾何分布に従う．各分子は率 $\\beta$ で独立に分解する．$p_n(t)$ を確率，$\\phi(s,t)=\\sum_np_ns^n$ を母関数とする．\n\\begin{enumerate}\n\\item $p_n$ のマスター方程式を書き，$\\phi$ が $\\partial_t\\phi=\\lambda\\left[G(s)-1\\right]\\phi-\\beta(s-1)\\partial_s\\phi$（$G(s)=\\sum_jP(j)s^j$）に従うことを示せ．\n\\item 定常状態の $\\phi(s)$ を求め，定常分布が負の二項分布であることを示せ．\n\\item 定常状態の平均と Fano 因子 $\\sigma^2/\\langle n\\rangle$ を求めよ．平均が同じで1個ずつ生成される場合と比べ，ゆらぎの大きさが何で決まるかを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dot p_n=\\lambda\\sum_{j=1}^{n}P(j)p_{n-j}-\\lambda p_n+\\beta(n+1)p_{n+1}-\\beta np_n$　(2) $\\phi=\\left(\\dfrac{1-q}{1-qs}\\right)^{\\lambda/(\\beta q)}$（負の二項分布）　(3) $\\langle n\\rangle=\\dfrac{\\lambda}{\\beta(1-q)}$，Fano 因子 $=\\dfrac1{1-q}$（平均バーストサイズ）；1個ずつなら Poisson で Fano 因子 $1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 状態 $n$ へは $n-j$ からバーストで（率 $\\lambda P(j)$），$n+1$ から分解で（率 $\\beta(n+1)$）流入し，$n$ からはバースト（全率 $\\lambda$）と分解（率 $\\beta n$）で流出するので\n\\[ \\dot p_n=\\lambda\\sum_{j=1}^{n}P(j)p_{n-j}-\\lambda p_n+\\beta(n+1)p_{n+1}-\\beta np_n. \\]\n$s^n$ を掛けて和をとると，第1項は畳み込みなので $\\lambda G(s)\\phi$，分解項は $\\beta\\sum(n+1)p_{n+1}s^n-\\beta s\\sum np_ns^{n-1}=\\beta(1-s)\\partial_s\\phi$．よって $\\partial_t\\phi=\\lambda[G(s)-1]\\phi-\\beta(s-1)\\partial_s\\phi$．\n\n(2) $G(s)=\\dfrac{(1-q)s}{1-qs}$ より $G(s)-1=\\dfrac{s-1}{1-qs}$．定常では $(s-1)$ で割って\n\\[ \\frac{d\\ln\\phi}{ds}=\\frac{\\lambda}{\\beta}\\frac{1}{1-qs}\\ \\Rightarrow\\ \\ln\\phi=-\\frac{\\lambda}{\\beta q}\\ln(1-qs)+\\text{const}. \\]\n$\\phi(1)=1$ より $\\phi=\\left(\\dfrac{1-q}{1-qs}\\right)^{\\rho}$，$\\rho=\\lambda/(\\beta q)$．展開すると $p_n=\\dfrac{\\Gamma(n+\\rho)}{\\Gamma(\\rho)\\,n!}q^n(1-q)^{\\rho}$ で，これは負の二項分布である．\n\n(3) $\\ln\\phi(e^\\theta)=\\rho[\\ln(1-q)-\\ln(1-qe^\\theta)]$ を $\\theta$ で微分して $\\theta=0$ とおくと\n\\[ \\langle n\\rangle=\\frac{\\rho q}{1-q}=\\frac{\\lambda}{\\beta(1-q)},\\qquad\\sigma^2=\\frac{\\rho q}{(1-q)^2}. \\]\nFano 因子 $\\sigma^2/\\langle n\\rangle=\\dfrac{1}{1-q}=\\langle j\\rangle$（平均バーストサイズ）．1個ずつ（$q\\to0$）なら Poisson 分布で Fano 因子は $1$．平均が同じでも，ゆらぎは平均バーストサイズ倍だけ大きく，合成の“まとまり具合”で決まる．"
+   }
+  ],
+  "idea": {
+   "tex": "一括生成を幾何分布のバーストに一般化すると定常分布が負の二項分布で厳密に求まり，Fano 因子が平均バーストサイズに等しくなる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $\\phi$：((1-q)/(1-qs))^(λ/(βq))\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "マスター方程式",
+   "母関数",
+   "遺伝子発現",
+   "バースト",
+   "負の二項分布",
+   "Fano因子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-066",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 3,
+  "minutes": 25,
+  "theme": "一括流入の大きさのキュムラントからの推定",
+  "topic": "一括流入の大きさのキュムラントからの推定",
+  "statement": {
+   "tex": "個体が，率 $\\lambda_1$ で1個ずつ，率 $\\lambda_3$ で3個まとめて外部から流入し，各個体は率 $\\beta$ で独立に除去される．\n\\begin{enumerate}\n\\item 一般に大きさ $j$ の一括流入が率 $\\lambda_j$ で起こるとき，定常状態の母関数が $\\ln\\phi(s)=\\sum_j\\dfrac{\\lambda_j}{\\beta}\\sum_{i=1}^{j}\\dfrac{s^i-1}{i}$ となることを示し，$r$ 次キュムラントが $\\kappa_r=\\sum_j\\dfrac{\\lambda_j}{\\beta}\\sum_{i=1}^{j}i^{\\,r-1}$ であることを導け．\n\\item 大きさ $1$ と $3$ のみの場合，観測された平均 $\\mu$ と分散 $\\sigma^2$ から $\\lambda_1/\\beta$，$\\lambda_3/\\beta$ を求めよ．このモデルで実現可能な Fano 因子の範囲を述べよ．\n\\item $\\mu=10$，$\\sigma^2=15$ のとき $\\lambda_1/\\beta$，$\\lambda_3/\\beta$ と，モデルが予言する3次キュムラント $\\kappa_3=\\langle(n-\\mu)^3\\rangle$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) $\\lambda_1/\\beta=2\\mu-\\sigma^2$，$\\lambda_3/\\beta=(\\sigma^2-\\mu)/3$；$1\\le\\sigma^2/\\mu\\le2$　(3) $\\lambda_1/\\beta=5$，$\\lambda_3/\\beta=5/3$，$\\kappa_3=(11\\sigma^2-8\\mu)/3=85/3\\approx28.3$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) マスター方程式 $\\dot p_n=\\sum_j\\lambda_j(p_{n-j}-p_n)+\\beta[(n+1)p_{n+1}-np_n]$ から\n\\[ \\partial_t\\phi=\\sum_j\\lambda_j(s^j-1)\\phi-\\beta(s-1)\\partial_s\\phi. \\]\n定常で $(s-1)$ で割ると $\\dfrac{d\\ln\\phi}{ds}=\\sum_j\\dfrac{\\lambda_j}{\\beta}(1+s+\\dots+s^{j-1})$．$\\phi(1)=1$ として積分すると $\\ln\\phi=\\sum_j\\dfrac{\\lambda_j}{\\beta}\\sum_{i=1}^j\\dfrac{s^i-1}{i}$．$s=e^\\theta$ とおくとキュムラント母関数 $\\ln\\phi(e^\\theta)=\\sum_j\\frac{\\lambda_j}{\\beta}\\sum_i\\frac{e^{i\\theta}-1}{i}$ で，$\\theta^r/r!$ の係数から $\\kappa_r=\\sum_j\\frac{\\lambda_j}{\\beta}\\sum_{i=1}^j i^{r-1}$．\n\n(2) $\\kappa_1=\\mu=(\\lambda_1+3\\lambda_3)/\\beta$，$\\sum_{i=1}^3i=6$ より $\\kappa_2=\\sigma^2=(\\lambda_1+6\\lambda_3)/\\beta$．解いて\n\\[ \\frac{\\lambda_3}{\\beta}=\\frac{\\sigma^2-\\mu}{3},\\qquad\\frac{\\lambda_1}{\\beta}=2\\mu-\\sigma^2. \\]\n両方が非負であるためには $\\mu\\le\\sigma^2\\le2\\mu$，すなわち Fano 因子は $1$（全て1個ずつ）から $2$（全て3個ずつ）の間．\n\n(3) $\\lambda_1/\\beta=20-15=5$，$\\lambda_3/\\beta=5/3$．$\\kappa_3=\\lambda_1/\\beta+(1+4+9)\\lambda_3/\\beta=5+70/3=85/3$．一般式は $\\kappa_3=(2\\mu-\\sigma^2)+\\frac{14}{3}(\\sigma^2-\\mu)=\\frac{11\\sigma^2-8\\mu}{3}$．3次キュムラントを独立に測ればモデルの妥当性を検定できる．"
+   }
+  ],
+  "idea": {
+   "tex": "一括流入モデルのキュムラントを一般の大きさについて閉じた形で求め，平均と分散から流入率を逆推定し，3次キュムラントを予言として使う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "マスター方程式",
+   "母関数",
+   "キュムラント",
+   "一括流入",
+   "逆問題"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-067",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 3,
+  "minutes": 30,
+  "theme": "Fokker-Planck近似の限界と3次キュムラント",
+  "topic": "Fokker-Planck近似の限界と3次キュムラント",
+  "statement": {
+   "tex": "個体が率 $\\lambda$ で $M$ 個ずつまとめて流入し（$M$ は正の整数），各個体は率 $\\beta$ で除去される（全体で $\\beta n$）．\n\\begin{enumerate}\n\\item マスター方程式から，定常状態の $\\kappa_1,\\kappa_2,\\kappa_3$（平均・分散・3次キュムラント）を厳密に求めよ．\n\\item Kramers–Moyal 展開を2次で打ち切った Fokker–Planck 方程式 $\\partial_tP=-\\partial_n[A(n)P]+\\frac12\\partial_n^2[B(n)P]$ の $A(n)$，$B(n)$ を求め，その定常状態の $\\kappa_1,\\kappa_2,\\kappa_3$ を求めよ．\n\\item 両者の $\\kappa_3$ の比を求め，Fokker–Planck 近似がどんな場合に悪くなるかを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\kappa_r=\\dfrac{\\lambda}{\\beta}\\sum_{i=1}^Mi^{r-1}$：$\\kappa_1=\\dfrac{\\lambda M}{\\beta}$，$\\kappa_2=\\dfrac{\\lambda M(M+1)}{2\\beta}$，$\\kappa_3=\\dfrac{\\lambda M(M+1)(2M+1)}{6\\beta}$　(2) $A=\\lambda M-\\beta n$，$B=\\lambda M^2+\\beta n$；$\\kappa_1,\\kappa_2$ は厳密値と一致，$\\kappa_3^{\\rm FP}=\\kappa_2=\\dfrac{\\lambda M(M+1)}{2\\beta}$　(3) $\\kappa_3^{\\rm FP}/\\kappa_3=\\dfrac{3}{2M+1}$；$M$ が大きい（ジャンプが大きい）ほど悪い"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 母関数は $\\partial_t\\phi=\\lambda(s^M-1)\\phi-\\beta(s-1)\\partial_s\\phi$．定常で $\\dfrac{d\\ln\\phi}{ds}=\\dfrac\\lambda\\beta(1+s+\\dots+s^{M-1})$，よって $\\ln\\phi=\\dfrac\\lambda\\beta\\sum_{i=1}^M\\dfrac{s^i-1}{i}$．$s=e^\\theta$ とすると $\\kappa_r=\\dfrac\\lambda\\beta\\sum_{i=1}^Mi^{r-1}$．$\\sum i=M(M+1)/2$，$\\sum i^2=M(M+1)(2M+1)/6$ より答えを得る．\n\n(2) ジャンプのモーメント：$A(n)=\\sum(\\Delta n)\\times$率$=\\lambda M-\\beta n$，$B(n)=\\sum(\\Delta n)^2\\times$率$=\\lambda M^2+\\beta n$．FP 方程式から任意の $g(n)$ に対し $\\frac{d}{dt}\\langle g\\rangle=\\langle Ag'\\rangle+\\frac12\\langle Bg''\\rangle$．$\\delta n=n-\\langle n\\rangle$ について（$A$ は線形）\n\\[ \\dot\\kappa_1=\\lambda M-\\beta\\kappa_1,\\quad\\dot\\kappa_2=-2\\beta\\kappa_2+\\langle B\\rangle,\\quad\\dot\\kappa_3=-3\\beta\\kappa_3+3\\langle B\\,\\delta n\\rangle. \\]\n定常で $\\kappa_1=\\lambda M/\\beta$，$\\langle B\\rangle=\\lambda M^2+\\lambda M$ より $\\kappa_2=\\lambda M(M+1)/(2\\beta)$（厳密値と一致）．$\\langle B\\,\\delta n\\rangle=\\beta\\kappa_2$ より $\\kappa_3=\\kappa_2=\\lambda M(M+1)/(2\\beta)$．\n\n(3) 比は\n\\[ \\frac{\\kappa_3^{\\rm FP}}{\\kappa_3}=\\frac{\\lambda M(M+1)/(2\\beta)}{\\lambda M(M+1)(2M+1)/(6\\beta)}=\\frac{3}{2M+1}. \\]\n$M=1$（Poisson）では一致するが，$M$ が大きいと FP 近似は分布の歪み（右に長い裾）を大きく過小評価する．2次で打ち切った展開は3次のジャンプモーメント $\\sum(\\Delta n)^3\\times$率 $=\\lambda M^3-\\beta n$ を捨てており，これは一括流入が大きいほど重要になるためである．平均と分散は線形系なので打ち切っても正確だが，高次の統計（稀な大きなゆらぎ）には FP 近似は使えない．"
+   }
+  ],
+  "idea": {
+   "tex": "一括流入過程で厳密なキュムラントと Fokker–Planck 近似の結果を比較し，2次までは一致するが3次で $3/(2M+1)$ 倍のずれが出ることを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "マスター方程式",
+   "Fokker-Planck方程式",
+   "Kramers-Moyal展開",
+   "キュムラント",
+   "一括流入"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-068",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 3,
+  "minutes": 35,
+  "theme": "相互に増殖を促す2集団の共分散",
+  "topic": "相互に増殖を促す2集団の共分散",
+  "statement": {
+   "tex": "2種類の個体数 $(m,n)$ が次の率で変化する（$\\mu,\\lambda,\\beta>0$）：\n\\[ (m,n)\\to(m+1,n):\\ \\mu+\\lambda n,\\quad(m-1,n):\\ \\beta m,\\quad(m,n+1):\\ \\lambda m,\\quad(m,n-1):\\ \\beta n. \\]\n\\begin{enumerate}\n\\item $\\langle m\\rangle,\\langle n\\rangle$ の時間発展を求め，正の安定な固定点が存在する条件と固定点 $(m^*,n^*)$ を求めよ．\n\\item 固定点まわりの定常共分散行列 $C$ は $AC+CA^{\\mathsf T}+B=0$（$A$ はドリフトのヤコビ行列，$B$ は拡散行列）を満たす．$A,B$ を求めて $C$ を計算せよ．このモデルではこの結果が近似でなく厳密である理由を述べよ．\n\\item $m$ と $n$ の Fano 因子と相関係数を求め，$\\lambda\\to\\beta$ の極限での振る舞いを述べよ．また $\\mu=2$，$\\lambda=1/2$，$\\beta=1$ のとき $C$ を数値で与えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $m^*=\\dfrac{\\mu\\beta}{\\beta^2-\\lambda^2}$，$n^*=\\dfrac{\\mu\\lambda}{\\beta^2-\\lambda^2}$，条件 $\\beta>\\lambda$　(2) $C_{mm}=\\dfrac{\\mu(2\\beta^2-2\\beta\\lambda+\\lambda^2)}{2(\\beta-\\lambda)^2(\\beta+\\lambda)}$，$C_{mn}=\\dfrac{\\mu\\beta\\lambda}{2(\\beta-\\lambda)^2(\\beta+\\lambda)}$，$C_{nn}=\\dfrac{\\mu\\lambda(2\\beta-\\lambda)}{2(\\beta-\\lambda)^2(\\beta+\\lambda)}$　(3) $F_m=\\dfrac{2\\beta^2-2\\beta\\lambda+\\lambda^2}{2\\beta(\\beta-\\lambda)}$，$F_n=\\dfrac{2\\beta-\\lambda}{2(\\beta-\\lambda)}$，$\\rho=\\dfrac{\\beta\\sqrt\\lambda}{\\sqrt{(2\\beta-\\lambda)(2\\beta^2-2\\beta\\lambda+\\lambda^2)}}$；$\\lambda\\to\\beta$ で $F\\to\\infty$，$\\rho\\to1$．数値例 $C=\\begin{pmatrix}10/3&4/3\\\\4/3&2\\end{pmatrix}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) マスター方程式から，各量の平均の変化はジャンプ×率の平均：\n\\[ \\frac{d\\langle m\\rangle}{dt}=\\mu+\\lambda\\langle n\\rangle-\\beta\\langle m\\rangle,\\qquad\\frac{d\\langle n\\rangle}{dt}=\\lambda\\langle m\\rangle-\\beta\\langle n\\rangle. \\]\n固定点は $n^*=\\lambda m^*/\\beta$，$\\mu+\\lambda^2m^*/\\beta=\\beta m^*$ より $m^*=\\dfrac{\\mu\\beta}{\\beta^2-\\lambda^2}$，$n^*=\\dfrac{\\mu\\lambda}{\\beta^2-\\lambda^2}$．ヤコビ行列 $A=\\begin{pmatrix}-\\beta&\\lambda\\\\\\lambda&-\\beta\\end{pmatrix}$ の固有値は $-\\beta\\pm\\lambda$．正で安定な固定点には $\\beta>\\lambda$．\n\n(2) 拡散行列は $B=\\sum(\\text{率})\\Delta\\Delta^{\\mathsf T}$ を固定点で評価して\n\\[ B=\\mathrm{diag}\\left(\\mu+\\lambda n^*+\\beta m^*,\\ \\lambda m^*+\\beta n^*\\right)=\\mathrm{diag}(2\\beta m^*,\\ 2\\beta n^*) \\]\n（固定点条件 $\\mu+\\lambda n^*=\\beta m^*$，$\\lambda m^*=\\beta n^*$ を用いた）．$AC+CA^{\\mathsf T}+B=0$ を成分で書くと\n\\[ -2\\beta C_{mm}+2\\lambda C_{mn}+2\\beta m^*=0,\\quad -2\\beta C_{mn}+\\lambda(C_{mm}+C_{nn})=0,\\quad 2\\lambda C_{mn}-2\\beta C_{nn}+2\\beta n^*=0. \\]\n第1・3式から $C_{mm}=m^*+\\frac\\lambda\\beta C_{mn}$，$C_{nn}=n^*+\\frac\\lambda\\beta C_{mn}$．第2式に入れて $C_{mn}\\left(2\\beta-\\frac{2\\lambda^2}{\\beta}\\right)=\\lambda(m^*+n^*)$，すなわち $C_{mn}=\\dfrac{\\lambda\\beta(m^*+n^*)}{2(\\beta^2-\\lambda^2)}=\\dfrac{\\mu\\beta\\lambda}{2(\\beta-\\lambda)^2(\\beta+\\lambda)}$．これを戻して答えの $C_{mm},C_{nn}$ を得る．\n全ての遷移率が $m,n$ の1次式なので，1次・2次モーメントの方程式は高次モーメントを含まずに閉じる．したがって線形ノイズ近似（ドリフト線形・拡散を固定点で評価）による定常の平均と共分散は厳密に一致する（$B$ の平均値は固定点での値に等しい）．\n\n(3) $F_m=C_{mm}/m^*=\\dfrac{2\\beta^2-2\\beta\\lambda+\\lambda^2}{2\\beta(\\beta-\\lambda)}$，$F_n=C_{nn}/n^*=\\dfrac{2\\beta-\\lambda}{2(\\beta-\\lambda)}$，$\\rho=C_{mn}/\\sqrt{C_{mm}C_{nn}}$ は答えの式．$\\lambda\\to0$ では $F_m\\to1$（Poisson），$\\rho\\to0$．$\\lambda\\to\\beta$ では互いの増殖促進が除去と釣り合う臨界点に近づき，$F_m,F_n\\propto(\\beta-\\lambda)^{-1}$ で発散し（平均 $\\propto(\\beta-\\lambda)^{-1}$ より速く分散 $\\propto(\\beta-\\lambda)^{-2}$ が増える），$\\rho\\to\\beta^{3/2}/\\sqrt{\\beta\\cdot\\beta^2}=1$ と2集団は完全に連動してゆらぐ（遅い固有モード $(1,1)$ 方向にゆらぎが集中）．\n数値例：$m^*=2/0.75=8/3$，$n^*=4/3$，$C_{mm}=\\dfrac{2\\cdot1.25}{2\\cdot0.25\\cdot1.5}=\\dfrac{10}{3}$，$C_{mn}=\\dfrac{2\\cdot0.5}{0.75}=\\dfrac43$，$C_{nn}=\\dfrac{2\\cdot0.5\\cdot1.5}{0.75}=2$．"
+   }
+  ],
+  "idea": {
+   "tex": "線形な遷移率をもつ2集団の確率モデルで Lyapunov 方程式を解き，共分散が厳密に求まること，臨界点に近づくとゆらぎが発散し完全相関になることを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $C_{mm}$：μ(2β^2-2βλ+λ^2)/(2(β-λ)^2(β+λ)) ; $C_{mn}$：μβλ/(2(β-λ)^2(β+λ)) ; $C_{nn}$：μλ(2β-λ)/(2(β-λ)^2(β+λ))\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "マスター方程式",
+   "線形ノイズ近似",
+   "Lyapunov方程式",
+   "共分散",
+   "臨界ゆらぎ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "BP-05-013",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -764,6 +3503,162 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-069",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 4,
+  "minutes": 40,
+  "theme": "二分子分解X+X→Xの厳密定常分布",
+  "topic": "二分子分解X+X→Xの厳密定常分布",
+  "statement": {
+   "tex": "一定体積中でタンパク質 X が速度 $k$ で構成的に作られ，2分子が出会うと一方が分解される反応 $\\mathrm{X+X\\to X}$ が，分子の各対あたり速度 $\\gamma$ で起こる．分子数を $n$ とする．\n\\begin{enumerate}\n\\item マスター方程式を書き，平均 $\\langle n\\rangle$ の時間発展を $\\langle n\\rangle$ と分散 $V$ で表せ．定常状態で $\\langle n\\rangle$ と $V$ が満たす関係を求め，決定論的な定常値と比較せよ．\n\\item $n\\ge1$ の定常分布を厳密に求めよ（$n=0$ が定常状態で確率 0 となる理由も述べよ）．$\\lambda=2k/\\gamma$ として，定常平均を変形ベッセル関数 $I_0,I_1$ で表せ．\n\\item $\\lambda=100$ のとき，定常平均と分散（数値）を求め，決定論的予測および (1) の関係と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dot P_n=k(P_{n-1}-P_n)+\\frac\\gamma2[(n+1)nP_{n+1}-n(n-1)P_n]$，$\\frac{d\\langle n\\rangle}{dt}=k-\\frac\\gamma2(\\langle n\\rangle^2+V-\\langle n\\rangle)$，定常で $\\langle n\\rangle^2-\\langle n\\rangle+V=\\lambda$．決定論は $n^*=\\sqrt\\lambda$．　(2) $P_n\\propto\\dfrac{\\lambda^{n-1}}{n!(n-1)!}$，$\\langle n\\rangle=\\sqrt\\lambda\\,\\dfrac{I_0(2\\sqrt\\lambda)}{I_1(2\\sqrt\\lambda)}$．　(3) $\\langle n\\rangle\\approx10.26$，$V\\approx4.99$（ファノ因子約 0.49），決定論値 10 よりやや大きい．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $n$ 分子の対は $n(n-1)/2$ 個なので分解の総速度は $g_n=\\gamma n(n-1)/2$．\n\\[\\frac{dP_n}{dt}=kP_{n-1}-kP_n+g_{n+1}P_{n+1}-g_nP_n.\\]\n$\\frac{d\\langle n\\rangle}{dt}=k-\\langle g_n\\rangle=k-\\frac\\gamma2(\\langle n^2\\rangle-\\langle n\\rangle)=k-\\frac\\gamma2(\\langle n\\rangle^2+V-\\langle n\\rangle)$．分散が式に残り，平均だけでは閉じない．定常では $\\langle n\\rangle^2-\\langle n\\rangle+V=\\lambda$．決定論的方程式 $\\dot n=k-\\gamma n^2/2$ の定常値は $n^*=\\sqrt\\lambda$．$\\langle n\\rangle$ が $n^*$ に近いためには $V-\\langle n\\rangle$ が $\\lambda$ に比べて小さければよい．\n\n(2) $g_1=0$ なので $n=1$ からは分解できず，$n=0$ には戻れない．$0\\to1$ の流れがあるだけなので $P_0\\to0$．$n\\ge1$ では1ステップ過程の詳細つり合い $kP_{n-1}=g_nP_n$（$n\\ge2$）より\n\\[P_n=P_1\\prod_{j=2}^n\\frac{2k}{\\gamma j(j-1)}=P_1\\frac{\\lambda^{n-1}}{n!(n-1)!}.\\]\n規格化 $Z=\\sum_{n\\ge1}\\frac{\\lambda^{n-1}}{n!(n-1)!}=\\frac{I_1(2\\sqrt\\lambda)}{\\sqrt\\lambda}$（$I_\\nu(z)=\\sum_j\\frac{(z/2)^{2j+\\nu}}{j!(j+\\nu)!}$ を用いた）．\n\\[\\sum_{n\\ge1}n\\frac{\\lambda^{n-1}}{n!(n-1)!}=\\sum_{n\\ge1}\\frac{\\lambda^{n-1}}{[(n-1)!]^2}=I_0(2\\sqrt\\lambda)\\]\nより $\\langle n\\rangle=\\sqrt\\lambda\\,I_0(2\\sqrt\\lambda)/I_1(2\\sqrt\\lambda)$．\n\n(3) $\\lambda=100$：$\\langle n\\rangle=10\\,I_0(20)/I_1(20)\\approx10.26$．大きな $z$ で $I_0/I_1\\approx1+\\frac1{2z}$ なので $\\langle n\\rangle\\approx\\sqrt\\lambda+\\frac14$．分散は分布から数値計算して $V\\approx4.99$，ファノ因子 $\\approx0.49$（ポアソンの約半分；二分子消滅は大きなゆらぎを強く抑える）．確認：$\\langle n\\rangle^2-\\langle n\\rangle+V=105.27-10.26+4.99=100.0=\\lambda$ で (1) の関係を満たす．決定論的予測 10 からのずれ $\\approx0.26$ は，$V-\\langle n\\rangle\\approx-5.3$ と小さいことに対応する．"
+   }
+  ],
+  "idea": {
+   "tex": "非線形反応ではモーメント方程式が閉じないが，1ステップ過程の詳細つり合いから厳密解が得られ，平均がベッセル関数比で表される．二分子消滅はサブポアソン（ファノ≈1/2）になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "化学マスター方程式",
+   "二分子反応",
+   "モーメント閉包",
+   "ベッセル関数",
+   "サブポアソン"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-070",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 4,
+  "minutes": 40,
+  "theme": "双安定スイッチの確率的定常分布",
+  "topic": "双安定スイッチの確率的定常分布",
+  "statement": {
+   "tex": "自己活性化する遺伝子の産物 X の分子数 $n$ が，生成 $n\\to n+1$（速度 $f(n)=\\dfrac{v_0+v_1Kn^2}{1+Kn^2}$）と分解 $n\\to n-1$（速度 $\\gamma n$）の1ステップ過程に従う．$v_0=12.5$，$v_1=200$，$K=10^{-4}$，$\\gamma=1$ とする．\n\\begin{enumerate}\n\\item 決定論的方程式 $\\dot x=f(x)-\\gamma x$ の固定点をすべて厳密に求め，安定性を判定せよ．\n\\item 厳密な定常分布 $p(n)$ を積の形で書け．$p(n)$ が極大となる条件を $f$ と $\\gamma$ で表し，線形化により極大の位置が決定論的な安定固定点 $x^*$ から $1-\\dfrac{1}{1-f'(x^*)}$ だけずれることを示して，その位置を数値で求めよ．\n\\item (2) の分布を数値的に和をとって，系が高発現状態（$n>50$）にいる時間の割合を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $x=75-25\\sqrt5\\approx19.10$（安定），$50$（不安定），$75+25\\sqrt5\\approx130.90$（安定）．　(2) $p(n)=p(0)\\prod_{j=1}^n\\frac{f(j-1)}{\\gamma j}$，極大は $f(n-1)\\approx\\gamma n$．$f'(x^*)=2/3$ なのでずれは $-2$，極大はおよそ $n\\approx17.1,\\ 128.9$（整数では $n=17,128$）．　(3) 約 0.81．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $f(x)=\\gamma x$ に $K=10^{-4}$ を代入して整理すると\n\\[12.5+0.02x^2-x-10^{-4}x^3=-10^{-4}(x-50)(x^2-150x+2500)=0,\\]\nよって $x=50,\\ 75\\pm25\\sqrt5$．$f'(x)=\\dfrac{2K(v_1-v_0)x}{(1+Kx^2)^2}$ を計算すると $f'(75\\pm25\\sqrt5)=2/3<\\gamma$（安定），$f'(50)=1.2>\\gamma$（不安定）．\n\n(2) 1ステップ過程の定常状態では隣接状態間の確率の流れがつり合う：$f(n-1)p(n-1)=\\gamma np(n)$．よって\n\\[p(n)=p(0)\\prod_{j=1}^n\\frac{f(j-1)}{\\gamma j}.\\]\n$p(n)/p(n-1)=f(n-1)/(\\gamma n)$ が 1 を上から下へ横切るところが極大なので，条件は $f(n-1)\\approx\\gamma n$．$n=x^*+\\delta$ として $f(x^*+\\delta-1)\\approx\\gamma x^*+f'(x^*)(\\delta-1)=\\gamma(x^*+\\delta)$ より $(\\delta-1)f'=\\gamma\\delta$，$\\gamma=1$ で\n\\[\\delta=\\frac{-f'}{1-f'}=1-\\frac{1}{1-f'(x^*)}.\\]\n$f'=2/3$ なので $\\delta=-2$．極大は $19.10-2=17.1$ と $130.90-2=128.9$ 付近（厳密な $p(n)$ の整数上の極大は $n=17$ と $n=128$）．離散性（$f(n-1)$ と $\\gamma n$ の非対称）によって分布の頂上は決定論的固定点からずれる．\n\n(3) $\\ln p(n)=\\sum_{j=1}^n[\\ln f(j-1)-\\ln j]$ を $n=0,\\dots,600$ で計算し規格化すると，$\\sum_{n>50}p(n)\\approx0.81$．したがって約 81% の時間を高発現状態，約 19% を低発現状態で過ごす（全体の平均は約 104）．2つの決定論的安定点は同等ではなく，ゆらぎを含めた「ポテンシャル」の深さの差で占有率が決まる．"
+   }
+  ],
+  "idea": {
+   "tex": "1ステップ過程の詳細つり合いから双安定スイッチの厳密定常分布が得られ，各状態の占有率と，離散性による分布の頂点のずれが定量的に分かる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "双安定性",
+   "自己活性化",
+   "マスター方程式",
+   "定常分布",
+   "確率的スイッチ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-05-071",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-109",
+  "level": 4,
+  "minutes": 35,
+  "theme": "対消滅を伴う流入過程の厳密解",
+  "topic": "対消滅を伴う流入過程の厳密解",
+  "statement": {
+   "tex": "分子が率 $\\lambda$ で1個ずつ流入し，2分子が出会うと1分子が失われる反応が全体で率 $\\beta n(n-1)$ で起こる：\n\\[ \\dot p_n=\\lambda(p_{n-1}-p_n)+\\beta\\left[(n+1)n\\,p_{n+1}-n(n-1)p_n\\right]. \\]\n$r=\\lambda/\\beta$，$\\phi(s)=\\sum_np_ns^n$ とする．\n\\begin{enumerate}\n\\item 定常状態の $\\phi$ が $s\\phi''=r\\phi$ を満たすことを示し，変形 Bessel 関数を用いて $\\phi(s)$ を求めよ．定常分布 $p_n$ を書け．\n\\item 平均 $\\mu=\\langle n\\rangle$ を Bessel 関数で表し，分散が $\\sigma^2=r+\\mu-\\mu^2$ と書けることを示せ．\n\\item $r\\gg1$ で $\\mu\\simeq\\sqrt r+\\tfrac14$ を示し，Fano 因子の極限値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\phi(s)=\\dfrac{\\sqrt s\\,I_1(2\\sqrt{rs})}{I_1(2\\sqrt r)}$，$p_0=0$，$p_n=\\dfrac{r^{n-1/2}}{I_1(2\\sqrt r)\\,n!\\,(n-1)!}$ $(n\\ge1)$　(2) $\\mu=\\sqrt r\\,\\dfrac{I_0(2\\sqrt r)}{I_1(2\\sqrt r)}$，$\\sigma^2=r+\\mu-\\mu^2$　(3) Fano 因子 $\\to1/2$（$\\sigma^2\\simeq\\sqrt r/2$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $s^n$ を掛けて和をとると，消滅項は $\\beta\\left[\\sum_m m(m-1)p_ms^{m-1}-s^2\\phi''\\right]=\\beta s(1-s)\\phi''$ なので\n\\[ \\partial_t\\phi=\\lambda(s-1)\\phi+\\beta s(1-s)\\phi''. \\]\n定常で $(s-1)$ で割ると $s\\phi''=r\\phi$．$\\phi=\\sum a_ns^n$ を入れると $n(n-1)a_n=ra_{n-1}$．$n=1$ で $0=ra_0$ より $a_0=0$，以下 $a_n=a_1\\dfrac{r^{n-1}}{n!(n-1)!}$．これは $\\sqrt sI_1(2\\sqrt{rs})=\\sum_{m\\ge0}\\dfrac{r^{m+1/2}s^{m+1}}{m!(m+1)!}$ に比例する（もう一方の解 $\\sqrt sK_1$ は $s=0$ で正則でない）．$\\phi(1)=1$ より\n\\[ \\phi(s)=\\frac{\\sqrt s\\,I_1(2\\sqrt{rs})}{I_1(2\\sqrt r)},\\qquad p_n=\\frac{r^{n-1/2}}{I_1(2\\sqrt r)\\,n!(n-1)!}\\ (n\\ge1),\\quad p_0=0. \\]\n（$n=1$ からは消滅できず，$n=0$ は流入で必ず抜けるので $p_0=0$ は自然．）\n\n(2) $x=2\\sqrt{rs}$ とおき $\\ln\\phi=\\frac12\\ln s+\\ln I_1(x)+$const．$dx/ds=x/(2s)$ と $I_1'(x)=I_0(x)-I_1(x)/x$ より $s=1$ で\n\\[ \\mu=\\frac12+\\frac{x}{2}\\left(\\frac{I_0}{I_1}-\\frac1x\\right)=\\sqrt r\\,\\frac{I_0(2\\sqrt r)}{I_1(2\\sqrt r)}. \\]\nまた $\\phi''(1)=\\langle n(n-1)\\rangle$ で，$s\\phi''=r\\phi$ を $s=1$ で使うと $\\langle n(n-1)\\rangle=r$．よって $\\sigma^2=\\langle n^2\\rangle-\\mu^2=r+\\mu-\\mu^2$．\n\n(3) $x\\to\\infty$ で $I_\\nu(x)\\simeq\\dfrac{e^x}{\\sqrt{2\\pi x}}\\left(1-\\dfrac{4\\nu^2-1}{8x}\\right)$ より $\\dfrac{I_0}{I_1}\\simeq\\dfrac{1+1/(8x)}{1-3/(8x)}\\simeq1+\\dfrac{1}{2x}$．$x=2\\sqrt r$ で $\\mu\\simeq\\sqrt r\\left(1+\\dfrac1{4\\sqrt r}\\right)=\\sqrt r+\\dfrac14$．このとき $\\mu^2\\simeq r+\\dfrac{\\sqrt r}{2}+O(1)$ なので $\\sigma^2=r+\\mu-\\mu^2\\simeq\\dfrac{\\sqrt r}{2}+O(1)$，Fano 因子 $\\sigma^2/\\mu\\to\\dfrac12$．対消滅が数を強く抑えるため，Poisson（Fano 因子 $1$）より狭い分布になる．（例：$r=25$ で $\\mu=5.271$，$\\sigma^2=2.488$．なお $\\sigma^2\\ge0$ から $\\mu\\le(1+\\sqrt{1+4r})/2$ も従う．）"
+   }
+  ],
+  "idea": {
+   "tex": "2体消滅を含む非線形な出生死滅過程でも，定常母関数の方程式が Bessel 型になり厳密に解けることを示し，サブポアソン性（Fano 因子 1/2）を導く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "マスター方程式",
+   "母関数",
+   "対消滅",
+   "変形Bessel関数",
+   "サブポアソン"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false

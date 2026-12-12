@@ -1020,6 +1020,315 @@
   }
  },
  {
+  "id": "AM-02-043",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-18",
+  "level": 2,
+  "minutes": 25,
+  "theme": "作用は最小とは限らない（調和振動子）",
+  "topic": "作用は最小とは限らない（調和振動子）",
+  "statement": {
+   "tex": "質量 $m$，角振動数 $\\omega$ の調和振動子 $L=\\frac m2\\dot x^2-\\frac{m\\omega^2}{2}x^2$ について，端点 $x(0)=0$，$x(T)=X$ を固定する（$\\omega T\\ne n\\pi$）．\n\\begin{enumerate}\n\\item Euler–Lagrange 方程式の解（古典解）と，その作用 $S_{\\rm cl}$ を求めよ．\n\\item 古典解に端点で 0 となる変位 $\\delta x=\\varepsilon\\sin(n\\pi t/T)$（$n=1,2,\\dots$）を加えたときの作用の変化（$\\varepsilon^2$ の項）を求めよ．\n\\item $T>\\pi/\\omega$ のとき古典解の作用は極小でないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $x=X\\dfrac{\\sin\\omega t}{\\sin\\omega T}$，$S_{\\rm cl}=\\dfrac{m\\omega X^2}{2}\\cot\\omega T$．　(2) $\\delta^2S=\\dfrac{m\\varepsilon^2T}{4}\\left[\\left(\\dfrac{n\\pi}{T}\\right)^2-\\omega^2\\right]$．　(3) 証明（解説参照）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\ddot x=-\\omega^2x$，$x(0)=0$ より $x=X\\sin\\omega t/\\sin\\omega T$．部分積分で $S=\\frac m2[x\\dot x]_0^T-\\frac m2\\int x(\\ddot x+\\omega^2x)dt=\\frac m2X\\dot x(T)=\\frac{m\\omega X^2}{2}\\cot\\omega T$．\n(2) 作用は2次式なので $S[x_{\\rm cl}+\\delta x]=S_{\\rm cl}+(\\text{1次: 0})+S[\\delta x]$．\n\\[ S[\\delta x]=\\frac m2\\varepsilon^2\\int_0^T\\left[\\left(\\frac{n\\pi}{T}\\right)^2\\cos^2\\frac{n\\pi t}{T}-\\omega^2\\sin^2\\frac{n\\pi t}{T}\\right]dt=\\frac{m\\varepsilon^2T}{4}\\left[\\left(\\frac{n\\pi}T\\right)^2-\\omega^2\\right]. \\]\n(3) $n=1$ で $T>\\pi/\\omega$ なら $(\\pi/T)^2<\\omega^2$ で $S[\\delta x]<0$．よって作用を下げる方向が存在し，古典解は鞍点（停留点）であって極小ではない．$T<\\pi/\\omega$ ならすべての $n$ で正なので極小．境界 $T=\\pi/\\omega$ は共役点（最初の焦点）に対応する．"
+   }
+  ],
+  "idea": {
+   "tex": "最小作用の原理は実際は停留作用の原理であり，共役点を越えると作用が鞍点になることを具体的なモードで示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "最小作用の原理",
+   "変分法",
+   "調和振動子",
+   "共役点",
+   "第2変分"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-02-044",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-18",
+  "level": 2,
+  "minutes": 25,
+  "theme": "全微分の差とゲージ・保存量",
+  "topic": "全微分の差とゲージ・保存量",
+  "statement": {
+   "tex": "質量 $m$，電荷 $q>0$ の粒子が一様な磁場 $\\boldsymbol B=B\\hat{\\boldsymbol z}$ の中で $xy$ 平面内を運動する．ラグランジアン $L=\\frac m2\\dot{\\boldsymbol r}^2+q\\dot{\\boldsymbol r}\\cdot\\boldsymbol A$ において，ベクトルポテンシャルとして\n\\[ \\boldsymbol A_L=(-By,\\,0,\\,0),\\qquad \\boldsymbol A_S=\\left(-\\tfrac{By}{2},\\,\\tfrac{Bx}{2},\\,0\\right) \\]\nの 2 通りを考え，それぞれのラグランジアンを $L_L,L_S$ とする．\n\\begin{enumerate}\n\\item $L_S-L_L=\\dfrac{dF}{dt}$ を満たす $F(x,y)$ を求め，両者が同じ運動方程式を与えることを確かめよ．\n\\item $L_L$ では $x$ が循環座標である．保存する正準運動量 $p_x$ を，円運動の中心 $(X,Y)$ で表せ．\n\\item $L_S$ では回転対称性から正準角運動量 $\\ell_z=\\partial L_S/\\partial\\dot\\varphi$ が保存する．$\\ell_z$ を中心 $(X,Y)$ と円運動の半径 $\\rho$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $F=\\frac{qB}{2}xy$ (2) $p_x=m\\dot x-qBy=-qBY$ (3) $\\ell_z=\\frac{qB}{2}(X^2+Y^2-\\rho^2)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $L_S-L_L=q\\left[\\dot x\\left(-\\frac{By}2+By\\right)+\\dot y\\frac{Bx}2\\right]=\\frac{qB}{2}(\\dot xy+x\\dot y)=\\frac{d}{dt}\\left(\\frac{qB}{2}xy\\right)$．よって $F=\\frac{qB}2xy$．任意の $F(q,t)$ について $\\frac{\\partial}{\\partial q}\\frac{dF}{dt}=\\frac{d}{dt}\\frac{\\partial F}{\\partial q}$，$\\frac{\\partial}{\\partial\\dot q}\\frac{dF}{dt}=\\frac{\\partial F}{\\partial q}$ が成り立つので，$dF/dt$ のオイラー・ラグランジュ式は恒等的に 0 で，運動方程式は共通の $m\\ddot x=qB\\dot y$，$m\\ddot y=-qB\\dot x$ となる．\n(2) 解は $x=X+\\rho\\cos\\theta$，$y=Y+\\rho\\sin\\theta$，$\\theta=\\theta_0-\\omega_ct$（$\\omega_c=qB/m$）．$m\\dot x=m\\rho\\omega_c\\sin\\theta=qB(y-Y)$ だから\n\\[ p_x=m\\dot x-qBy=-qBY. \\]\n$x$ 方向の並進対称性に対応する保存量は，円運動の中心の $y$ 座標である．\n(3) $\\ell_z=m(x\\dot y-y\\dot x)+\\frac{qB}2(x^2+y^2)$．$x\\dot y-y\\dot x=-\\omega_c[\\rho^2+\\rho(X\\cos\\theta+Y\\sin\\theta)]$ を代入すると\n\\[ \\ell_z=-qB[\\rho^2+\\rho(X\\cos\\theta+Y\\sin\\theta)]+\\frac{qB}{2}[X^2+Y^2+\\rho^2+2\\rho(X\\cos\\theta+Y\\sin\\theta)]=\\frac{qB}{2}(X^2+Y^2-\\rho^2). \\]\n時間依存部分が打ち消し合い保存することが確かめられる．正準運動量は $p\\to p+\\partial F/\\partial q$ と変換される（ゲージ依存）ので，同じ運動に対しても「どの対称性に対応する保存量が見えるか」はゲージの選び方に依存する．一方，力学的運動量 $m\\dot{\\boldsymbol r}$ や $X,Y,\\rho$ はゲージによらない．"
+   }
+  ],
+  "idea": {
+   "tex": "全微分だけ異なるラグランジアンが同じ運動を与えることを，磁場中の 2 つのゲージの具体例で示し，それぞれのゲージで現れる保存量（案内中心座標）の物理的意味を読み解く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $F$：(qB/2)xy\n(2) $p_x$：-qBY\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "等価なラグランジアン",
+   "ゲージ変換",
+   "一様磁場",
+   "循環座標",
+   "案内中心"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-02-045",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-18",
+  "level": 2,
+  "minutes": 20,
+  "theme": "ラグランジアンの全微分不定性の判定",
+  "topic": "ラグランジアンの全微分不定性の判定",
+  "statement": {
+   "tex": "1自由度 $q(t)$ について，関数 $g(q,\\dot q,t)$ が何らかの $F(q,t)$ の全時間微分 $dF/dt$ で書けるかどうかを考える．\n\\begin{enumerate}\n\\item $g=dF/dt$ ならば，$g$ を $\\dot q$ の1次式 $A(q,t)\\dot q+B(q,t)$ として $\\partial A/\\partial t=\\partial B/\\partial q$ が成り立ち，かつ $g$ のオイラー–ラグランジュ式 $\\dfrac{\\partial g}{\\partial q}-\\dfrac{d}{dt}\\dfrac{\\partial g}{\\partial\\dot q}$ が恒等的に 0 になることを示せ．\n\\item $g=q^2\\dot q\\sin t+c\\,q^3\\cos t$ が全時間微分になる定数 $c$ と，そのときの $F$ を求めよ．\n\\item 2次元の荷電粒子（電荷 $e$）に一様磁場 $B\\hat z$ をかけたラグランジアンとして $L_1=\\tfrac12m(\\dot x^2+\\dot y^2)+\\tfrac{eB}{2}(x\\dot y-y\\dot x)$ と $L_2=\\tfrac12m(\\dot x^2+\\dot y^2)+eBx\\dot y$ がある．両者の差が全時間微分であることを示し，その $F$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) $c=1/3$，$F=\\tfrac13q^3\\sin t$　(3) $L_2-L_1=\\dfrac{d}{dt}\\left(\\dfrac{eB}{2}xy\\right)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $g=\\dfrac{dF}{dt}=\\dfrac{\\partial F}{\\partial q}\\dot q+\\dfrac{\\partial F}{\\partial t}$ より $A=\\partial_qF$，$B=\\partial_tF$，よって $\\partial_tA=\\partial_t\\partial_qF=\\partial_qB$．このとき $\\dfrac{\\partial g}{\\partial q}=\\partial_qA\\,\\dot q+\\partial_qB$，$\\dfrac{d}{dt}\\dfrac{\\partial g}{\\partial\\dot q}=\\dfrac{dA}{dt}=\\partial_qA\\,\\dot q+\\partial_tA$．差は $\\partial_qB-\\partial_tA=0$．（逆に $\\dot q$ の1次式で $\\partial_tA=\\partial_qB$ なら $F$ が局所的に存在する．）\n\n(2) $A=q^2\\sin t$，$B=cq^3\\cos t$．$\\partial_tA=q^2\\cos t$，$\\partial_qB=3cq^2\\cos t$ より $c=1/3$．$F=\\int A\\,dq=\\tfrac13q^3\\sin t$ で，$\\partial_tF=\\tfrac13q^3\\cos t=B$ を確かに満たす．（一般の $c$ ではオイラー–ラグランジュ式は $(3c-1)q^2\\cos t$ となり，$c=1/3$ でのみ恒等的に 0．）\n\n(3) $L_2-L_1=eBx\\dot y-\\tfrac{eB}{2}(x\\dot y-y\\dot x)=\\tfrac{eB}{2}(x\\dot y+y\\dot x)=\\dfrac{d}{dt}\\left(\\dfrac{eB}{2}xy\\right)$．よって $F=\\tfrac{eB}{2}xy$ で，両者は同じ運動方程式を与える（ベクトルポテンシャルのゲージ変換 $\\mathbf A\\to\\mathbf A+\\nabla(\\tfrac B2xy)$ に対応）．"
+   }
+  ],
+  "idea": {
+   "tex": "全微分項の判定は「$\\dot q$ について1次」と「可積分条件」に帰着し，電磁気のゲージ変換はその一例である．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 証明\n(2) $c$：1/3 ; $F$：(1/3)q^3 sin(t)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "全時間微分",
+   "ラグランジアンの不定性",
+   "ゲージ変換",
+   "オイラー–ラグランジュ方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-02-046",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-18",
+  "level": 2,
+  "minutes": 20,
+  "theme": "加速度系への変換と等価原理",
+  "topic": "加速度系への変換と等価原理",
+  "statement": {
+   "tex": "質量 $m$ の自由粒子（1次元，ラグランジアン $L=\\tfrac12m\\dot x^2$）を考える．\n\\begin{enumerate}\n\\item 一定速度 $u$ で動く系 $x'=x-ut$ に移ると，$L$ は $x'$ で書いたラグランジアン $\\tfrac12m\\dot x'^2$ と全時間微分だけ異なることを示し，その関数 $F(x,t)$ を求めよ．\n\\item 一定加速度 $a$ で動く系 $x'=x-\\tfrac12at^2$ に移るとき，$L$ を $x',\\dot x',t$ で表し，全時間微分を除くと $L'=\\tfrac12m\\dot x'^2-ma\\,x'$ と等価になることを示せ．この結果の物理的意味を述べよ．\n\\item 重力加速度 $g=9.8\\ \\mathrm{m/s^2}$ の地上で，上向きに $a=2.0\\ \\mathrm{m/s^2}$ で加速するエレベーター内の長さ $1.0\\ \\mathrm{m}$ の単振り子の小振動周期を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $F=mux-\\tfrac12mu^2t$（$\\tfrac12m\\dot x^2=\\tfrac12m\\dot x'^2+dF/dt$）　(2) 一様重力 $g_{\\rm eff}=a$ のポテンシャル（等価原理）　(3) $T\\approx1.83\\ \\mathrm{s}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dot x=\\dot x'+u$ より $\\tfrac12m\\dot x^2=\\tfrac12m\\dot x'^2+mu\\dot x'+\\tfrac12mu^2$．$mu\\dot x'+\\tfrac12mu^2=mu\\dot x-\\tfrac12mu^2=\\dfrac{d}{dt}\\left(mux-\\tfrac12mu^2t\\right)$．よって $F=mux-\\tfrac12mu^2t$ で，両者は同じ運動方程式（$\\ddot x'=0$）を与える．移動系も慣性系である．\n\n(2) $\\dot x=\\dot x'+at$ より $L=\\tfrac12m\\dot x'^2+mat\\dot x'+\\tfrac12ma^2t^2$．$mat\\dot x'=\\dfrac{d}{dt}(matx')-max'$，$\\tfrac12ma^2t^2=\\dfrac{d}{dt}\\left(\\tfrac16ma^2t^3\\right)$ だから\n\\[L=\\tfrac12m\\dot x'^2-max'+\\frac{d}{dt}\\left(matx'+\\tfrac16ma^2t^3\\right).\\]\n全微分を除けば $L'=\\tfrac12m\\dot x'^2-max'$．これは一様重力場 $a$（$x'$ の負の向き）中の粒子のラグランジアンと同じであり，加速度系の慣性力と一様重力は区別できない（等価原理）．\n\n(3) エレベーター系では実際の重力 $g$ と慣性力 $a$（いずれも下向き）が加わり $g_{\\rm eff}=g+a=11.8\\ \\mathrm{m/s^2}$．$T=2\\pi\\sqrt{l/g_{\\rm eff}}=2\\pi\\sqrt{1.0/11.8}\\approx1.83\\ \\mathrm{s}$．"
+   }
+  ],
+  "idea": {
+   "tex": "ガリレイ変換ではラグランジアンが全微分だけ変わるが，加速度系では全微分で除けない一次項が残り，それが一様重力と等価になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ガリレイ変換",
+   "慣性系",
+   "等価原理",
+   "全時間微分"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-02-047",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-18",
+  "level": 2,
+  "minutes": 25,
+  "theme": "放物運動の主関数（作用）とエネルギー・運動量",
+  "topic": "放物運動の主関数（作用）とエネルギー・運動量",
+  "statement": {
+   "tex": "一様重力 $g$（$-z$ 方向）中の質量 $m$ の粒子（$L=\\tfrac12m(\\dot x^2+\\dot z^2)-mgz$）が，時刻 $0$ に原点を出て，時刻 $\\tau$ に点 $(D,0)$ に到達する．\n\\begin{enumerate}\n\\item 実際の軌道 $x(t),z(t)$ と初速度を求めよ．\n\\item 実際の軌道に沿った作用 $S(D,\\tau)=\\displaystyle\\int_0^\\tau L\\,dt$ を求めよ．\n\\item $\\partial S/\\partial D$ が到着時の $x$ 方向運動量に，$-\\partial S/\\partial\\tau$ が力学的エネルギーに等しいことを確かめよ．また，端点を固定した任意の変形 $z\\to z+\\eta$（$\\eta(0)=\\eta(\\tau)=0$）に対し作用が増えることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $x=Dt/\\tau$，$z=\\tfrac12gt(\\tau-t)$，初速度 $(D/\\tau,\\ g\\tau/2)$ (2) $S=\\dfrac{mD^2}{2\\tau}-\\dfrac{mg^2\\tau^3}{24}$ (3) $\\partial_DS=mD/\\tau$，$-\\partial_\\tau S=\\tfrac12m(D^2/\\tau^2+g^2\\tau^2/4)=E$，$\\Delta S=\\tfrac12m\\int\\dot\\eta^2dt>0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 運動方程式 $\\ddot x=0$，$\\ddot z=-g$．境界条件から $x=Dt/\\tau$，$z=\\tfrac12gt(\\tau-t)$．初速度 $v_x=D/\\tau$，$v_z=g\\tau/2$．\n\n(2) $\\dot z=\\tfrac g2(\\tau-2t)$．\n\\[\\int_0^\\tau\\tfrac12m\\dot x^2dt=\\frac{mD^2}{2\\tau},\\quad\\int_0^\\tau\\tfrac12m\\dot z^2dt=\\frac{mg^2}{8}\\cdot\\frac{\\tau^3}{3}=\\frac{mg^2\\tau^3}{24},\\quad\\int_0^\\tau mgz\\,dt=\\frac{mg^2}{2}\\cdot\\frac{\\tau^3}{6}=\\frac{mg^2\\tau^3}{12}.\\]\nよって $S=\\dfrac{mD^2}{2\\tau}+\\dfrac{mg^2\\tau^3}{24}-\\dfrac{mg^2\\tau^3}{12}=\\dfrac{mD^2}{2\\tau}-\\dfrac{mg^2\\tau^3}{24}$．\n\n(3) $\\partial S/\\partial D=mD/\\tau=m\\dot x(\\tau)$．$-\\partial S/\\partial\\tau=\\dfrac{mD^2}{2\\tau^2}+\\dfrac{mg^2\\tau^2}{8}$．一方 $E=\\tfrac12m\\left(\\dfrac{D^2}{\\tau^2}+\\dfrac{g^2\\tau^2}{4}\\right)+mg\\cdot0$ で一致．\n変形した経路では $S[z+\\eta]-S[z]=\\displaystyle\\int_0^\\tau\\left(m\\dot z\\dot\\eta-mg\\eta\\right)dt+\\frac m2\\int_0^\\tau\\dot\\eta^2dt$．第1項は部分積分で $-\\int(m\\ddot z+mg)\\eta\\,dt=0$（境界項は $\\eta=0$ で消える）．よって $\\Delta S=\\tfrac m2\\int\\dot\\eta^2dt>0$（$\\eta\\not\\equiv0$）で，実際の軌道は作用の最小を与える．"
+   }
+  ],
+  "idea": {
+   "tex": "作用を端点の関数とみると，その偏微分が運動量とエネルギーを与える（ハミルトン–ヤコビの主関数）；ポテンシャルが1次なので2次変分は運動項だけで正．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $S$：mD^2/(2τ)-mg^2τ^3/24\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "作用",
+   "ハミルトンの主関数",
+   "放物運動",
+   "最小作用"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-02-048",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-18",
+  "level": 2,
+  "minutes": 25,
+  "theme": "境界にばねのある弦の基準振動",
+  "topic": "境界にばねのある弦の基準振動",
+  "statement": {
+   "tex": "長さ $a$，線密度 $\\sigma$，張力 $T$ の弦が $x=0$ で固定され，$x=a$ の端は横方向に滑らかに動ける輪につながれ，その輪はばね定数 $\\kappa$ のばねで平衡位置に引き戻される．横変位 $y(x,t)$ のラグランジアンは\n\\[ L=\\int_0^a dx\\Big[\\frac{\\sigma}{2}\\dot y^2-\\frac{T}{2}y'^2\\Big]-\\frac{\\kappa}{2}y(a,t)^2 \\]\nである（輪の質量は無視）．\n\\begin{enumerate}\n\\item 作用の変分から，運動方程式と $x=a$ での境界条件を導け．\n\\item 基準振動 $y=\\sin(kx)\\cos(\\omega t)$ の固有値条件を求め，$\\kappa\\to0$，$\\kappa\\to\\infty$ の極限で振動数がどうなるか述べよ．\n\\item $\\kappa=T/a$ のとき，最低3つの基準振動数を $\\omega_n=\\sqrt{T/\\sigma}\\,u_n/a$ の形で $u_n$ を数値で答えよ．また，異なる基準振動のモード関数が重み1で直交すること（$\\int_0^a\\sin k_mx\\sin k_nx\\,dx=0$）を示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\sigma\\ddot y=Ty''$，境界条件 $Ty'(a)+\\kappa y(a)=0$（と $y(0)=0$）．　(2) $\\tan(ka)=-\\dfrac{Tk}{\\kappa}$，$\\omega=\\sqrt{T/\\sigma}\\,k$；$\\kappa\\to0$ で $ka\\to(n-\\frac12)\\pi$，$\\kappa\\to\\infty$ で $ka\\to n\\pi$．　(3) $u_1\\approx2.029$，$u_2\\approx4.913$，$u_3\\approx7.979$；直交性は証明（解説参照）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\delta S=\\int dt\\Big\\{\\int_0^a\\big[\\sigma\\dot y\\delta\\dot y-Ty'\\delta y'\\big]dx-\\kappa y(a)\\delta y(a)\\Big\\}$．時間・空間で部分積分すると\n\\[ \\delta S=\\int dt\\Big\\{\\int_0^a\\big[-\\sigma\\ddot y+Ty''\\big]\\delta y\\,dx-\\big[Ty'\\delta y\\big]_0^a-\\kappa y(a)\\delta y(a)\\Big\\}. \\]\n$\\delta y(0)=0$，$\\delta y(a)$ は任意なので，$\\sigma\\ddot y=Ty''$ と $Ty'(a)+\\kappa y(a)=0$ を得る．\n\n(2) $y=\\sin kx\\cos\\omega t$ は $y(0)=0$ を満たし，波動方程式から $\\omega=\\sqrt{T/\\sigma}k$．境界条件 $Tk\\cos ka+\\kappa\\sin ka=0$ より $\\tan ka=-Tk/\\kappa$．\n$\\kappa\\to0$（自由端）：$\\cos ka=0$，$ka=(n-\\frac12)\\pi$．$\\kappa\\to\\infty$（固定端）：$\\sin ka=0$，$ka=n\\pi$．ばねは振動数をこの2つの間に連続的に移す．\n\n(3) $\\kappa=T/a$，$u=ka$ とすると $\\tan u=-u$，すなわち $\\sin u+u\\cos u=0$．各区間 $((n-\\frac12)\\pi,n\\pi)$ に1根があり，数値的に $u_1\\approx2.0288$，$u_2\\approx4.9132$，$u_3\\approx7.9787$．\n直交性：$\\phi_n=\\sin k_nx$ は $-\\phi_n''=k_n^2\\phi_n$ を満たす．$\\int_0^a(\\phi_m\\phi_n''-\\phi_n\\phi_m'')dx=[\\phi_m\\phi_n'-\\phi_n\\phi_m']_0^a$．$x=0$ で $\\phi=0$，$x=a$ で $\\phi'=-(\\kappa/T)\\phi$ なので $\\phi_m\\phi_n'-\\phi_n\\phi_m'=-(\\kappa/T)(\\phi_m\\phi_n-\\phi_n\\phi_m)=0$．よって $(k_m^2-k_n^2)\\int\\phi_m\\phi_n dx=0$ で，$k_m\\neq k_n$ なら直交する．このため $y=\\sum_n\\phi_n(x)q_n(t)$ と展開すれば（ばね項も含めて）$L$ は独立な調和振動子の和に分解する．"
+   }
+  ],
+  "idea": {
+   "tex": "境界項を含むラグランジアンの変分からロビン型境界条件が自然に出て，固有値は自由端と固定端の間を補間する．境界条件の自己共役性がモードの直交性を保証する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "弦の振動",
+   "境界条件",
+   "変分原理",
+   "基準振動",
+   "Sturm-Liouville"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "AM-02-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -1898,6 +2207,213 @@
   }
  },
  {
+  "id": "AM-02-049",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-18",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ポテンシャル場の最小エネルギーと無力場",
+  "topic": "ポテンシャル場の最小エネルギーと無力場",
+  "statement": {
+   "tex": "半径 $a$，長さ $L$ の円柱領域 $V$（側面 $r=a$，端面 $z=0,L$）の内部の磁場を考える．境界での法線成分が「端面で $B_z=B_0$（一様），側面で $B_r=0$」と指定されている．$E[\\boldsymbol B]=\\int_VB^2/(2\\mu_0)\\,dV$ とする．\n\\begin{enumerate}\n\\item 同じ法線成分をもつポテンシャル場 $\\boldsymbol B_{\\rm p}=-\\nabla\\chi$（$\\nabla^2\\chi=0$）に対し，同じ法線成分をもつ任意の $\\boldsymbol B$ について $E[\\boldsymbol B]=E[\\boldsymbol B_{\\rm p}]+E[\\boldsymbol B-\\boldsymbol B_{\\rm p}]$ が成り立つことを示せ．この $V$ でのポテンシャル場は何か．\n\\item ねじれ場 $\\boldsymbol B=B_0\\boldsymbol e_z+B_0qr\\,\\boldsymbol e_\\phi$ も同じ法線成分をもつ．ポテンシャル場からの余分なエネルギーと $E[\\boldsymbol B_{\\rm p}]$ の比を求めよ．\n\\item ヘリシティを固定してエネルギーを停留させる場は $\\nabla\\times\\boldsymbol B=\\alpha\\boldsymbol B$（$\\alpha$ 一定）を満たす．$\\boldsymbol B=B_0[J_0(\\alpha r)\\boldsymbol e_z+J_1(\\alpha r)\\boldsymbol e_\\phi]$ がこれを満たし，無力場であることを確かめよ．また，この場の軸方向の磁束を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．ポテンシャル場は一様場 $B_0\\boldsymbol e_z$．　(2) $q^2a^2/2$．　(3) 証明（解説参照）．磁束 $F=\\dfrac{2\\pi aB_0}{\\alpha}J_1(\\alpha a)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol b=\\boldsymbol B-\\boldsymbol B_{\\rm p}$ は $\\nabla\\cdot\\boldsymbol b=0$，境界で $b_n=0$．\n\\[ \\int_V\\boldsymbol B_{\\rm p}\\cdot\\boldsymbol b\\,dV=-\\int_V\\nabla\\chi\\cdot\\boldsymbol b\\,dV=-\\oint_S\\chi b_n\\,dS+\\int_V\\chi\\nabla\\cdot\\boldsymbol b\\,dV=0. \\]\nよって $\\int B^2=\\int B_{\\rm p}^2+\\int b^2$，$E[\\boldsymbol B]=E[\\boldsymbol B_{\\rm p}]+E[\\boldsymbol b]\\ge E[\\boldsymbol B_{\\rm p}]$．$\\chi=-B_0z$ は調和で $B_z=B_0$，$B_r=0$ を満たすので $\\boldsymbol B_{\\rm p}=B_0\\boldsymbol e_z$（一意）．\n(2) $\\boldsymbol b=B_0qr\\boldsymbol e_\\phi$（境界に接する）．$E[\\boldsymbol b]=\\frac{1}{2\\mu_0}\\int_0^aB_0^2q^2r^2\\,2\\pi rL\\,dr=\\frac{\\pi LB_0^2q^2a^4}{4\\mu_0}$，$E[\\boldsymbol B_{\\rm p}]=\\frac{\\pi a^2LB_0^2}{2\\mu_0}$．比は $q^2a^2/2$．\n(3) $B_r=0$，成分が $r$ のみに依存するので $(\\nabla\\times\\boldsymbol B)_r=-\\partial_zB_\\phi=0$，$(\\nabla\\times\\boldsymbol B)_\\phi=-\\partial_rB_z=-B_0\\alpha J_0'(\\alpha r)=\\alpha B_0J_1(\\alpha r)=\\alpha B_\\phi$，$(\\nabla\\times\\boldsymbol B)_z=\\frac1r\\partial_r(rB_\\phi)=\\alpha B_0J_0(\\alpha r)=\\alpha B_z$（$(xJ_1)'=xJ_0$）．よって $\\nabla\\times\\boldsymbol B=\\alpha\\boldsymbol B$，$\\boldsymbol J\\times\\boldsymbol B=\\frac{\\alpha}{\\mu_0}\\boldsymbol B\\times\\boldsymbol B=0$ で無力場．磁束 $F=\\int_0^aB_0J_0(\\alpha r)2\\pi r\\,dr=\\frac{2\\pi aB_0}{\\alpha}J_1(\\alpha a)$．（$\\alpha\\to0$ で $\\pi a^2B_0$ に戻る．）"
+   }
+  ],
+  "idea": {
+   "tex": "法線成分を固定するとポテンシャル場がエネルギー最小で，余分な場とのエネルギーは直交分解される．ヘリシティを追加で固定すると最小状態は線形無力場（ランドクイスト場）になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) q^2a^2/2\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "変分原理",
+   "ポテンシャル場",
+   "無力場",
+   "ベッセル関数",
+   "テイラー緩和",
+   "磁気エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-02-050",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-18",
+  "level": 3,
+  "minutes": 30,
+  "theme": "高階微分を含むラグランジアンとオストログラツキー不安定性",
+  "topic": "高階微分を含むラグランジアンとオストログラツキー不安定性",
+  "statement": {
+   "tex": "ラグランジアンが $\\ddot q$ にも依存する系 $L(q,\\dot q,\\ddot q)$ を考える．\n\\begin{enumerate}\n\\item 端点で $q$ と $\\dot q$ の両方を固定した変分から，運動方程式\n\\[\\frac{\\partial L}{\\partial q}-\\frac{d}{dt}\\frac{\\partial L}{\\partial\\dot q}+\\frac{d^2}{dt^2}\\frac{\\partial L}{\\partial\\ddot q}=0\\]\nを導け．\n\\item $L=\\tfrac12m\\dot q^2-\\tfrac12kq^2+\\tfrac12\\varepsilon\\ddot q^2$（$m,k,\\varepsilon>0$）の運動方程式を書き，$q\\propto e^{st}$ の解の $s^2$ を求めよ．\n\\item $\\varepsilon\\to0$ で，振動解の角振動数 $\\omega$ の $\\varepsilon$ の1次までの補正と，もう一方の解の成長率を求め，この系の安定性について述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 導出（解説参照）　(2) $\\varepsilon q^{(4)}-m\\ddot q-kq=0$，$s^2=\\dfrac{m\\pm\\sqrt{m^2+4\\varepsilon k}}{2\\varepsilon}$　(3) $\\omega^2\\simeq\\dfrac km-\\dfrac{\\varepsilon k^2}{m^3}$，成長率 $\\simeq\\sqrt{m/\\varepsilon}$ の指数増大解があり不安定"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\delta S=\\displaystyle\\int\\Big(\\frac{\\partial L}{\\partial q}\\delta q+\\frac{\\partial L}{\\partial\\dot q}\\delta\\dot q+\\frac{\\partial L}{\\partial\\ddot q}\\delta\\ddot q\\Big)dt$．第2項を1回，第3項を2回部分積分すると，境界項は $\\Big[\\dfrac{\\partial L}{\\partial\\dot q}\\delta q+\\dfrac{\\partial L}{\\partial\\ddot q}\\delta\\dot q-\\dfrac{d}{dt}\\dfrac{\\partial L}{\\partial\\ddot q}\\delta q\\Big]$ で，端点で $\\delta q=\\delta\\dot q=0$ なら消える．残りは $\\displaystyle\\int\\Big(\\frac{\\partial L}{\\partial q}-\\frac{d}{dt}\\frac{\\partial L}{\\partial\\dot q}+\\frac{d^2}{dt^2}\\frac{\\partial L}{\\partial\\ddot q}\\Big)\\delta q\\,dt=0$．任意の $\\delta q$ について成り立つので与式を得る．\n\n(2) $\\partial L/\\partial q=-kq$，$\\partial L/\\partial\\dot q=m\\dot q$，$\\partial L/\\partial\\ddot q=\\varepsilon\\ddot q$ より\n\\[-kq-m\\ddot q+\\varepsilon q^{(4)}=0 .\\]\n$q=e^{st}$ で $\\varepsilon s^4-ms^2-k=0$，$s^2=\\dfrac{m\\pm\\sqrt{m^2+4\\varepsilon k}}{2\\varepsilon}$．\n\n(3) 負の根 $s^2=-\\omega^2$：$\\omega^2=\\dfrac{\\sqrt{m^2+4\\varepsilon k}-m}{2\\varepsilon}=\\dfrac km-\\dfrac{\\varepsilon k^2}{m^3}+O(\\varepsilon^2)$（振動数がわずかに下がる）．正の根：$s^2=\\dfrac{m+\\sqrt{m^2+4\\varepsilon k}}{2\\varepsilon}\\simeq\\dfrac m\\varepsilon$，$s\\simeq\\pm\\sqrt{m/\\varepsilon}$．$+\\sqrt{m/\\varepsilon}$ の解は指数関数的に増大し，$\\varepsilon\\to0$ で成長率は発散する．エネルギーが下に有界でない（オストログラツキー不安定性）ため，高階微分を含むラグランジアンは一般に物理的に不安定な自由度を持ち込む．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\ddot q$ を含む作用では境界条件が2倍になり方程式が4階になる；新しい解は $\\varepsilon\\to0$ で非摂動的に増大するモードである．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "最小作用の原理",
+   "高階ラグランジアン",
+   "オストログラツキー",
+   "安定性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-02-051",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-18",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ゲージ変換と正準角運動量",
+  "topic": "ゲージ変換と正準角運動量",
+  "statement": {
+   "tex": "平面上の質点（質量 $m$）について2つのラグランジアン\n\\[L_1=\\tfrac12m(\\dot x^2+\\dot y^2)-\\lambda y\\dot x,\\qquad L_2=\\tfrac12m(\\dot x^2+\\dot y^2)+\\tfrac{\\lambda}{2}(x\\dot y-y\\dot x)\\]\nを考える（$\\lambda>0$ は定数）．\n\\begin{enumerate}\n\\item $L_2-L_1$ がある関数 $W(x,y)$ の時間全微分であることを示し，$W$ を求めよ．運動方程式の解は $x=-R\\cos(\\omega t+\\phi)+x_0$，$y=R\\sin(\\omega t+\\phi)+y_0$（$\\omega=\\lambda/m$）であることを確かめよ．\n\\item $L_2$ での正準角運動量 $J=xp_y-yp_x$ を求め，上の解に対し $J=\\dfrac{\\lambda}{2}(d^2-R^2)$（$d^2=x_0^2+y_0^2$）となることを示せ．\n\\item 原点から $+x$ 方向に速さ $v$ で出発した質点について，$J$ の値と円軌道の中心までの距離を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $W=\\tfrac{\\lambda}{2}xy$；解は運動方程式 $m\\ddot x=\\lambda\\dot y$，$m\\ddot y=-\\lambda\\dot x$ を満たす．　(2) $J=m(x\\dot y-y\\dot x)+\\tfrac\\lambda2(x^2+y^2)=\\tfrac\\lambda2(d^2-R^2)$．　(3) $J=0$，中心までの距離 $d=R=mv/\\lambda$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $L_2-L_1=\\tfrac\\lambda2(x\\dot y-y\\dot x)+\\lambda y\\dot x=\\tfrac\\lambda2(x\\dot y+y\\dot x)=\\dfrac{d}{dt}\\Big(\\tfrac\\lambda2xy\\Big)$．全微分の差は作用の端点項しか変えないので運動方程式は同じ．$L_1$ から $\\frac{d}{dt}(m\\dot x-\\lambda y)=0$，$m\\ddot y=-\\lambda\\dot x$，すなわち $m\\ddot x=\\lambda\\dot y$，$m\\ddot y=-\\lambda\\dot x$．与えられた解で $\\dot x=R\\omega\\sin\\Theta$，$\\dot y=R\\omega\\cos\\Theta$（$\\Theta=\\omega t+\\phi$），$\\ddot x=R\\omega^2\\cos\\Theta=\\omega\\dot y$，$\\ddot y=-R\\omega^2\\sin\\Theta=-\\omega\\dot x$ で満たされる．\n\n(2) $p_x=m\\dot x-\\tfrac\\lambda2y$，$p_y=m\\dot y+\\tfrac\\lambda2x$ より $J=m(x\\dot y-y\\dot x)+\\tfrac\\lambda2(x^2+y^2)$．$L_2$ は回転不変なので $J$ は保存．解を代入すると\n$m(x\\dot y-y\\dot x)=\\lambda R(-R+x_0\\cos\\Theta-y_0\\sin\\Theta)$，\n$\\tfrac\\lambda2(x^2+y^2)=\\tfrac\\lambda2(R^2+d^2-2Rx_0\\cos\\Theta+2Ry_0\\sin\\Theta)$．\n和は $\\tfrac\\lambda2(d^2-R^2)$（時間に依らない）．\n\n(3) 原点では $x=y=0$ なので $J=0$，よって $d=R$：円軌道は原点を通る．半径は速さと $\\omega$ から $R=v/\\omega=mv/\\lambda$．したがって中心までの距離は $mv/\\lambda$．\n（なお $L_1$ では $p_x=m\\dot x-\\lambda y=-\\lambda y_0$ が保存し，ゲージにより保存量の形が変わる．）"
+   }
+  ],
+  "idea": {
+   "tex": "一様磁場中の荷電粒子でゲージ（全微分項）を変えると見える対称性が変わり，対称ゲージの正準角運動量は案内中心の距離とラーモア半径の組み合わせになる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $J$：(λ/2)(d^2-R^2)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "速度依存ポテンシャル",
+   "ゲージ変換",
+   "一様磁場",
+   "正準運動量"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-02-052",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-18",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ゲージと正準運動量の物理的意味",
+  "topic": "ゲージと正準運動量の物理的意味",
+  "statement": {
+   "tex": "SI単位系で，電荷 $q>0$，質量 $m$ の粒子のラグランジアンを $L=\\frac12m\\dot{\\boldsymbol r}^2+q\\dot{\\boldsymbol r}\\cdot\\boldsymbol A-q\\phi$ とする．\n\\begin{enumerate}\n\\item ゲージ変換 $\\boldsymbol A\\to\\boldsymbol A+\\nabla\\Lambda$，$\\phi\\to\\phi-\\partial_t\\Lambda$ によって $L$ が時間の全微分だけ変わることを示し，正準運動量 $\\boldsymbol p$ がどう変わるか答えよ．\n\\item 一様磁場 $\\boldsymbol B=B\\hat{\\boldsymbol z}$ 中の $xy$ 面内の円運動を考える．ゲージ $\\boldsymbol A=(-By,0,0)$ では $p_x$ が保存する．$p_x$ を円軌道の中心（案内中心）$(X,Y)$ で表せ．\n\\item 対称ゲージ $\\boldsymbol A=\\frac12\\boldsymbol B\\times\\boldsymbol r$ では正準角運動量 $\\ell_z=(\\boldsymbol r\\times\\boldsymbol p)_z$ が保存する．軌道半径を $\\rho$ として，$\\ell_z$ を $X,Y,\\rho$ で表し，$\\ell_z$ の符号が何を意味するか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L\\to L+q\\,\\dfrac{d\\Lambda}{dt}$，$\\boldsymbol p\\to\\boldsymbol p+q\\nabla\\Lambda$\n(2) $p_x=-qBY$\n(3) $\\ell_z=\\dfrac{qB}{2}\\left(X^2+Y^2-\\rho^2\\right)$．正なら原点は軌道の外，負なら内側．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\delta L=q\\dot{\\boldsymbol r}\\cdot\\nabla\\Lambda+q\\partial_t\\Lambda=q\\,\\dfrac{d\\Lambda(\\boldsymbol r,t)}{dt}$．全微分の付加は運動方程式を変えない．$\\boldsymbol p=\\partial L/\\partial\\dot{\\boldsymbol r}=m\\dot{\\boldsymbol r}+q\\boldsymbol A$ なので $\\boldsymbol p\\to\\boldsymbol p+q\\nabla\\Lambda$（正準運動量はゲージ依存，運動学的運動量 $m\\dot{\\boldsymbol r}$ は不変）．\n(2) 運動方程式 $m\\ddot{\\boldsymbol r}=q\\dot{\\boldsymbol r}\\times\\boldsymbol B$ より $m\\ddot x=qB\\dot y$，$m\\ddot y=-qB\\dot x$．$q>0$ の粒子は $+z$ から見て時計回りに $\\omega=qB/m$ で回り，$x=X+\\rho\\cos\\omega t$，$y=Y-\\rho\\sin\\omega t$．$L$ は $x$ を含まないので $p_x=m\\dot x-qBy$ が保存し，代入すると\n\\[ p_x=-m\\rho\\omega\\sin\\omega t-qBY+qB\\rho\\sin\\omega t=-qBY. \\]\nすなわち保存量 $p_x$ は案内中心の $y$ 座標そのものを表す．\n(3) $\\boldsymbol A=\\frac B2(-y,x,0)$ で $\\ell_z=m(x\\dot y-y\\dot x)+\\frac{qB}{2}(x^2+y^2)$．上の軌道を代入：$x\\dot y-y\\dot x=-\\rho\\omega(X\\cos\\omega t-Y\\sin\\omega t)-\\rho^2\\omega$，$x^2+y^2=X^2+Y^2+\\rho^2+2\\rho(X\\cos\\omega t-Y\\sin\\omega t)$．$m\\omega=qB$ を使うと振動項が打ち消し合い\n\\[ \\ell_z=\\frac{qB}{2}\\left(X^2+Y^2-\\rho^2\\right). \\]\n$X^2+Y^2$ は原点から案内中心までの距離の2乗なので，$\\ell_z>0$ なら原点は円軌道の外，$\\ell_z<0$ なら内側，$\\ell_z=0$ なら軌道上．2つのゲージの保存量は，それぞれ並進と回転の対称性に対応する案内中心の情報を担う．"
+   }
+  ],
+  "idea": {
+   "tex": "ゲージ依存な正準運動量の保存量は，選んだゲージの対称性に応じて案内中心の位置や原点との位置関係という物理量を表す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $p_x$：-qBY\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ゲージ変換",
+   "正準運動量",
+   "一様磁場",
+   "サイクロトロン運動",
+   "ネーターの定理"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "AM-02-012",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -2046,6 +2562,58 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-02-053",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-18",
+  "level": 4,
+  "minutes": 35,
+  "theme": "オストログラツキー不安定性",
+  "topic": "オストログラツキー不安定性",
+  "statement": {
+   "tex": "2 階微分を含むラグランジアン\n\\[ L=\\frac m2\\dot q^2-\\frac k2q^2-\\frac\\varepsilon2\\ddot q^2\\qquad(m,k,\\varepsilon>0,\\ m^2>4\\varepsilon k) \\]\nを考える．変分では端点で $\\delta q$ と $\\delta\\dot q$ をともに 0 とする．\n\\begin{enumerate}\n\\item ハミルトンの原理から運動方程式を導き，$q=A\\cos\\omega t$ 型の解の角振動数 $\\omega_\\pm$ を求めよ．\n\\item $p_2=\\partial L/\\partial\\ddot q$，$p_1=\\partial L/\\partial\\dot q-\\dot p_2$ とし，$H=p_1\\dot q+p_2\\ddot q-L$ が運動方程式のもとで保存することを示せ．\n\\item 単一モード $q=A\\cos\\omega_\\pm t$ に対する $H$ の値を求め，$s=\\sqrt{m^2-4\\varepsilon k}$ を用いて表せ．一方のモードは $H<0$ となることを示し，$\\varepsilon\\to0$ の極限で何が起こるか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\varepsilon q^{(4)}+m\\ddot q+kq=0$，$\\omega_\\pm^2=\\frac{m\\pm s}{2\\varepsilon}$ (2) 証明（解説参照） (3) $H_\\pm=\\mp\\frac{A^2s(m\\pm s)}{4\\varepsilon}$；$H_+<0$，$\\varepsilon\\to0$ で $\\omega_+\\to\\infty$，$H_+\\to-\\infty$ 側（ゴースト），$H_-\\to\\frac12kA^2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\delta S=\\int\\left(\\frac{\\partial L}{\\partial q}\\delta q+\\frac{\\partial L}{\\partial\\dot q}\\delta\\dot q+\\frac{\\partial L}{\\partial\\ddot q}\\delta\\ddot q\\right)dt$ を部分積分（端点項は $\\delta q=\\delta\\dot q=0$ で消える）して\n\\[ \\frac{d^2}{dt^2}\\frac{\\partial L}{\\partial\\ddot q}-\\frac{d}{dt}\\frac{\\partial L}{\\partial\\dot q}+\\frac{\\partial L}{\\partial q}=0\\ \\Rightarrow\\ -\\varepsilon q^{(4)}-m\\ddot q-kq=0. \\]\n$q=A\\cos\\omega t$ を代入して $\\varepsilon\\omega^4-m\\omega^2+k=0$，$\\omega_\\pm^2=\\frac{m\\pm s}{2\\varepsilon}$．\n(2) $p_2=-\\varepsilon\\ddot q$，$p_1=m\\dot q+\\varepsilon\\dddot q$ で\n\\[ H=\\frac m2\\dot q^2+\\frac k2q^2+\\varepsilon\\dot q\\dddot q-\\frac\\varepsilon2\\ddot q^2. \\]\n$\\dot H=m\\dot q\\ddot q+kq\\dot q+\\varepsilon\\ddot q\\dddot q+\\varepsilon\\dot q q^{(4)}-\\varepsilon\\ddot q\\dddot q=\\dot q(\\varepsilon q^{(4)}+m\\ddot q+kq)=0$．\n(3) $q=A\\cos\\omega t$ のとき $\\dot q=-A\\omega\\sin$，$\\ddot q=-A\\omega^2\\cos$，$\\dddot q=A\\omega^3\\sin$．\n\\[ H=A^2\\left[\\sin^2\\omega t\\left(\\frac{m\\omega^2}{2}-\\varepsilon\\omega^4\\right)+\\cos^2\\omega t\\left(\\frac k2-\\frac{\\varepsilon\\omega^4}{2}\\right)\\right]. \\]\n$\\varepsilon\\omega^4=m\\omega^2-k$ を使うと両係数とも $k-\\frac{m\\omega^2}{2}$ に等しく，$H=A^2(k-m\\omega^2/2)$（時間によらない）．$\\omega_\\pm^2$ を代入し $4\\varepsilon k=m^2-s^2$ を使うと\n\\[ H_\\pm=\\frac{A^2}{4\\varepsilon}\\left(4\\varepsilon k-m^2\\mp ms\\right)=\\frac{A^2}{4\\varepsilon}(-s^2\\mp ms)=\\mp\\frac{A^2s(m\\pm s)}{4\\varepsilon}. \\]\n$s<m$ なので $H_->0$，$H_+<0$．2 つのモードの重ね合わせでも $H=H_++H_-$（交差項は保存則から消える）なので，エネルギーは下に有界でなく，相互作用を入れると正エネルギーモードと負エネルギーモードが同時に励起されて暴走しうる（オストログラツキー不安定性）．$\\varepsilon\\to0$ では $s\\to m-2\\varepsilon k/m$ より $H_-\\to\\frac12kA^2$（通常の調和振動子）に戻るが，$\\omega_+^2\\simeq m/\\varepsilon\\to\\infty$，$H_+\\simeq-\\frac{m^2A^2}{2\\varepsilon}$ となり，負エネルギーの高周波モード（ゴースト）は摂動の小ささと無関係に残る．"
+   }
+  ],
+  "idea": {
+   "tex": "高階微分ラグランジアンのオイラー・ラグランジュ方程式を導くだけでなく，オストログラツキーのハミルトニアンが一方のモードで負になること（ゴースト）を具体的に示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "高階微分",
+   "オストログラツキー",
+   "ハミルトニアン",
+   "ゴースト",
+   "変分原理"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false

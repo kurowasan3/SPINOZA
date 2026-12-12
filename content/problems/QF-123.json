@@ -1,0 +1,2910 @@
+[
+ {
+  "id": "QF-08-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 3,
+  "minutes": 30,
+  "theme": "暗いソリトンの負の有効質量",
+  "topic": "暗いソリトンの負の有効質量",
+  "statement": {
+   "tex": "1次元 GP 方程式（背景密度 $n_0$，音速 $c=\\sqrt{gn_0/m}$，回復長 $\\xi=\\hbar/mc$）の灰色ソリトン\n\\[ \\psi=\\sqrt{n_0}\\left[i\\frac uc+\\gamma\\tanh\\frac{\\gamma(x-ut)}{\\xi}\\right]e^{-i\\mu t},\\quad\\gamma=\\sqrt{1-u^2/c^2} \\]\nは，背景を差し引いたエネルギーと（位相の跳びを補正した）運動量\n\\[ E_s=\\frac43\\hbar cn_0\\gamma^3,\\qquad P_s=2\\hbar n_0\\left[\\arccos\\frac uc-\\frac uc\\gamma\\right] \\]\nをもつ．\n\\begin{enumerate}\n\\item $dE_s/dP_s=u$ を示せ．これはソリトンをどのような粒子とみなせることを意味するか．\n\\item 静止に近い $u\\ll c$ で $E_s\\simeq E_0+(P_s-\\pi\\hbar n_0)^2/(2m^*)$ と書けることを示し，有効質量 $m^*$ を求めよ．$m^*$ を，ソリトンが押しのけた原子数 $N_s=2n_0\\xi\\gamma$（$u=0$ での値）と $m$ で表せ．\n\\item 熱的な散逸などでソリトンのエネルギーがゆっくり失われると，ソリトンの速さと深さはどう変化するか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．群速度 $u$ をもつ準粒子（ハミルトン方程式 $\\dot X=\\partial E/\\partial P$） (2) $m^*=-4\\hbar n_0/c=-2mN_s$ (3) 速くなり浅くなる（$u\\to c$ で音波に溶ける）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\beta=u/c$ とおくと $dE_s/d\\beta=\\frac43\\hbar cn_0\\cdot3\\gamma^2\\cdot\\frac{-\\beta}{\\gamma}=-4\\hbar cn_0\\beta\\gamma$．\n$dP_s/d\\beta=2\\hbar n_0\\left[-\\frac1\\gamma-\\gamma+\\frac{\\beta^2}{\\gamma}\\right]=2\\hbar n_0\\left[-\\frac{1-\\beta^2}{\\gamma}-\\gamma\\right]=-4\\hbar n_0\\gamma$．\nよって $dE_s/dP_s=c\\beta=u$．ソリトンはエネルギー $E_s(P_s)$ をもつ準粒子で，その群速度が実際の移動速度に一致する．\n\n(2) $u\\ll c$ で $E_s\\simeq\\frac43\\hbar cn_0(1-\\frac32\\beta^2)=E_0-2\\hbar cn_0\\beta^2$，$P_s\\simeq2\\hbar n_0(\\frac\\pi2-\\beta-\\beta)=\\pi\\hbar n_0-4\\hbar n_0\\beta$．したがって $\\beta=-(P_s-\\pi\\hbar n_0)/(4\\hbar n_0)$ を代入し\n\\[ E_s\\simeq E_0-\\frac{2\\hbar cn_0}{16\\hbar^2n_0^2}(P_s-\\pi\\hbar n_0)^2=E_0+\\frac{(P_s-\\pi\\hbar n_0)^2}{2m^*},\\quad m^*=-\\frac{4\\hbar n_0}{c}. \\]\n$N_s(0)=2n_0\\xi=2n_0\\hbar/(mc)$ より $m^*=-2mN_s$．負の有効質量で，大きさは押しのけた原子の質量の2倍．\n\n(3) $E_s\\propto\\gamma^3$ は $u$ の減少関数なので，エネルギーを失うと $|u|$ が増え $\\gamma$ が減る．すなわちソリトンは加速しながら浅く（最小密度 $n_0u^2/c^2$ が上昇）なり，$u\\to c$ で $E_s,P_s\\to0$ となって音波に溶けて消える．負の有効質量のために，摩擦で「減速」ではなく「加速」する．"
+   }
+  ],
+  "idea": {
+   "tex": "暗いソリトンは E_s(P_s) をもつ準粒子で，有効質量が −2mN_s と負なので散逸で加速・浅化する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "暗いソリトン",
+   "有効質量",
+   "準粒子",
+   "1次元GP方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 3,
+  "minutes": 25,
+  "theme": "BPSTインスタントンの作用分布",
+  "topic": "BPSTインスタントンの作用分布",
+  "statement": {
+   "tex": "4次元ユークリッド空間の $SU(2)$ ゲージ場で，場の強さが\n\\[ F_{\\mu\\nu}=-\\frac{1}{g}\\frac{2\\rho^2}{(x^2+\\rho^2)^2}\\eta^a_{\\mu\\nu}\\sigma^a \\]\nで与えられる配位を考える．ここで $\\sigma^a$ はパウリ行列，$\\eta^a_{\\mu\\nu}$ は $\\eta^a_{ij}=\\epsilon_{aij}$（$i,j=1,2,3$），$\\eta^a_{i4}=\\delta_{ai}$，$\\eta^a_{4i}=-\\delta_{ai}$，$\\eta^a_{44}=0$ で定義される．作用は $S=\\tfrac12\\int d^4x\\,\\mathrm{Tr}(F_{\\mu\\nu}F_{\\mu\\nu})$ とする．\n\\begin{enumerate}\n\\item $\\sum_{a,\\mu,\\nu}(\\eta^a_{\\mu\\nu})^2$ を求め，作用密度と全作用 $S$ を求めよ．\n\\item 原点を中心とする半径 $R$ の4次元球内に含まれる作用の割合 $f(R)$ を求め，作用のちょうど半分を含む半径を答えよ．\n\\item $\\alpha=g^2/4\\pi=0.3$ のとき，1インスタントン過程の抑制因子 $e^{-S}$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $12$．作用密度 $\\dfrac{48\\rho^4}{g^2(x^2+\\rho^2)^4}$，$S=\\dfrac{8\\pi^2}{g^2}$．\n(2) $f(R)=\\dfrac{R^4(R^2+3\\rho^2)}{(R^2+\\rho^2)^3}$，半分を含む半径は $R=\\rho$．\n(3) $e^{-2\\pi/\\alpha}=e^{-20.9}\\approx8.0\\times10^{-10}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 各 $a$ について $\\eta^a$ の非零成分は $\\pm1$ が4個（$\\epsilon_{aij}$ の2個と $(i4),(4i)$ の2個）なので総和は $3\\times4=12$．$\\mathrm{Tr}(\\sigma^a\\sigma^b)=2\\delta^{ab}$ より\n\\[ \\mathrm{Tr}(F_{\\mu\\nu}F_{\\mu\\nu})=\\frac{4\\rho^4}{g^2(x^2+\\rho^2)^4}\\cdot2\\cdot12=\\frac{96\\rho^4}{g^2(x^2+\\rho^2)^4}, \\]\n作用密度はその半分 $\\frac{48\\rho^4}{g^2(x^2+\\rho^2)^4}$．$d^4x=2\\pi^2r^3dr$，$\\int_0^\\infty\\frac{r^3\\rho^4}{(r^2+\\rho^2)^4}dr=\\frac1{12}$（$u=r^2$ と置換）より $S=\\frac{48}{g^2}\\cdot2\\pi^2\\cdot\\frac1{12}=\\frac{8\\pi^2}{g^2}$．$\\rho$ に依らないのは古典的スケール不変性の反映．\n\n(2) $f(R)=12\\int_0^R\\frac{r^3\\rho^4}{(r^2+\\rho^2)^4}dr$．$u=r^2$，$\\int_0^{U}\\frac{u\\,du}{(u+\\rho^2)^4}=\\frac{1}{6\\rho^4}-\\frac{3u+\\rho^2}{6(u+\\rho^2)^3}\\Big|_{u=U}$ を用いて整理すると\n\\[ f(R)=\\frac{R^4(R^2+3\\rho^2)}{(R^2+\\rho^2)^3}. \\]\n$f(\\rho)=\\frac{\\rho^4\\cdot4\\rho^2}{8\\rho^6}=\\frac12$ なので，ちょうど $R=\\rho$ で半分．$\\rho$ はインスタントンの「大きさ」の意味を持つ．\n\n(3) $S=8\\pi^2/g^2=2\\pi/\\alpha=2\\pi/0.3=20.94$．$e^{-20.94}\\approx8.0\\times10^{-10}$．"
+   }
+  ],
+  "idea": {
+   "tex": "BPST 解の作用密度を動径積分すると全作用 8π²/g² とともに，作用の半分がちょうど半径 ρ 内に収まるという簡潔な性質が得られる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "インスタントン",
+   "BPST解",
+   "'t Hooft記号",
+   "ユークリッド作用",
+   "トンネル効果"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 3,
+  "minutes": 25,
+  "theme": "カイラルU(1)理論の電荷の決定",
+  "topic": "カイラルU(1)理論の電荷の決定",
+  "statement": {
+   "tex": "左巻きワイル・フェルミオン $N$ 個からなる $U(1)$ ゲージ理論を考え，電荷 $q_1,\\dots,q_N$ は0でない整数とする．ゲージ・アノマリーと重力との混合アノマリーの相殺条件は\n\\[ \\sum_i q_i^3=0,\\qquad \\sum_i q_i=0 \\]\nである．電荷の集合が $\\{q,-q\\}$ の対だけに分けられる理論をベクトル的，そうでない理論をカイラルと呼ぶ．\n\\begin{enumerate}\n\\item 恒等式 $(a+b+c)^3-a^3-b^3-c^3=3(a+b)(b+c)(c+a)$ を用いて，$N=3$ と $N=4$ では無矛盾なカイラル理論が存在しないことを示せ．\n\\item $N=5$ で電荷のうち3つが $1,5,-7$ であるとき，残り2つの電荷を求めよ．\n\\item $N=5$ の無矛盾なカイラル理論は，電荷 $q$ と $-q$ の対を含み得ないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $9$ と $-8$．\n(3) 証明（解説参照）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $N=3$：$c=-(a+b)$ を恒等式に代入すると左辺 $=-a^3-b^3-c^3$，右辺 $=3(-c)(-a)(-b)=-3abc$．よって $a^3+b^3+c^3=3abc\\ne0$（全電荷が非零）となり不可能．\n$N=4$：$d=-(a+b+c)$ とすると $a^3+b^3+c^3+d^3=-[(a+b+c)^3-a^3-b^3-c^3]=-3(a+b)(b+c)(c+a)$．これが0なので，ある2つの和が0，例えば $b=-a$．すると $c+d=0$ も従い，電荷は $\\{a,-a,c,-c\\}$ でベクトル的．\n\n(2) 残りを $x,y$ とすると $x+y=-(1+5-7)=1$，$x^3+y^3=-(1+125-343)=217$．$x^3+y^3=(x+y)^3-3xy(x+y)=1-3xy$ より $xy=-72$．$t^2-t-72=0$ の解 $t=9,-8$．実際 $1+5-7+9-8=0$，$1+125-343+729-512=0$．\n\n(3) 対 $\\{q,-q\\}$ を含むと，残り3つの電荷 $a,b,c$ が $a+b+c=0$，$a^3+b^3+c^3=0$ を満たす．(1)より $3abc=0$ となりどれかが0となって仮定に反する．よって対は含まれない（$N=5$ のカイラル解は5つの電荷がすべて絶対値の異なる非対の組である）．"
+   }
+  ],
+  "idea": {
+   "tex": "和が0の3数・4数の立方和を因数分解する恒等式がカイラル U(1) 理論の最小フェルミオン数を決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "カイラルアノマリー",
+   "U(1)ゲージ理論",
+   "重力アノマリー",
+   "ディオファントス方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 3,
+  "minutes": 30,
+  "theme": "離散カイラル対称性と真空の数",
+  "topic": "離散カイラル対称性と真空の数",
+  "statement": {
+   "tex": "$SU(N)$ ヤン・ミルズ理論に質量0のフェルミオンを結合する．表現 $R$ の左巻きワイル・フェルミオンは1インスタントン背景で $I(R)$ 個のゼロモードを持つ（基本表現で $I=1$，随伴 $2N$，2階対称 $N+2$，2階反対称 $N-2$）．理論は閉じ込めて質量ギャップを持ち，フェルミオン2体の凝縮が生じ，フェルミオン数 $(-1)^F$ は破れないと仮定する．\n\\begin{enumerate}\n\\item 複素表現 $R$ のディラック・フェルミオン（ワイル $\\psi\\in R$ と $\\tilde\\psi\\in\\bar R$）について，古典的な $U(1)_A:\\psi\\to e^{i\\alpha}\\psi,\\ \\tilde\\psi\\to e^{i\\alpha}\\tilde\\psi$ が量子論で残す部分群と，凝縮 $\\langle\\tilde\\psi\\psi\\rangle\\ne0$ による真空の数を $I(R)$ で表せ．\n\\item $R$ が2階対称表現（$N\\ge3$）および2階反対称表現（$N\\ge5$）の場合の真空の数を求めよ．また $SU(3)$ の2階反対称表現の場合を求め，それが既知のどの理論と同じかを述べて結果の妥当性を確かめよ．\n\\item 随伴表現のワイル・フェルミオン $\\lambda$ を1個だけ持つ理論（$\\mathcal{N}=1$ 超対称ヤン・ミルズ理論）で，$\\langle\\mathrm{tr}\\,\\lambda\\lambda\\rangle\\ne0$ による真空の数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $U(1)_A\\to\\mathbb{Z}_{2I(R)}$，真空の数 $I(R)$．\n(2) 対称：$N+2$，反対称：$N-2$．$SU(3)$ 反対称 $=\\bar{\\mathbf 3}$ で1個（1フレーバー QCD と同じで，破れる離散対称性が無い）．\n(3) $N$ 個．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $U(1)_A$ で回すと経路積分測度は $\\theta\\to\\theta-\\alpha\\,[I(R)+I(\\bar R)]=\\theta-2I(R)\\alpha$ のように変化する（ゼロモード数だけ位相を拾う）．$\\theta$ は $2\\pi$ 周期なので，対称性として残るのは $2I(R)\\alpha\\in2\\pi\\mathbb{Z}$，すなわち $\\mathbb{Z}_{2I(R)}$．凝縮 $\\tilde\\psi\\psi$ は電荷2を持ち $e^{2i\\alpha}$ で変換するので，$\\mathbb{Z}_{2I(R)}$ は $\\mathbb{Z}_2=(-1)^F$ に破れる．真空は $\\mathbb{Z}_{2I(R)}/\\mathbb{Z}_2$ の軌道で $I(R)$ 個．\n\n(2) 対称表現 $I=N+2$ で $N+2$ 個，反対称表現 $I=N-2$ で $N-2$ 個．\n$SU(3)$ の反対称表現は $\\bar{\\mathbf 3}$ で $I=1$．真空は1個．これは1フレーバーの QCD と同じ理論であり，$U(1)_A$ は $\\mathbb{Z}_2=(-1)^F$ にしか残らず，自発的に破れる離散対称性が無いので一意の真空を持つという既知の描像と整合する（$\\eta'$ に相当する粒子は質量を持つ）．\n（$N=4$ の反対称表現 $\\mathbf 6$ は実表現でフレーバー対称性が $SU(2)$ に拡大するので除外した．）\n\n(3) ワイル1個なので $\\lambda\\to e^{i\\alpha}\\lambda$ で $\\theta\\to\\theta-2N\\alpha$．残るのは $\\mathbb{Z}_{2N}$．$\\mathrm{tr}\\,\\lambda\\lambda$ は電荷2で $\\mathbb{Z}_{2N}\\to\\mathbb{Z}_2$ と破れ，真空は $N$ 個（ウィッテン指数 $\\mathrm{Tr}(-1)^F=N$ と一致）．大きな $N$ で対称・反対称表現の真空数 $N\\pm2$ とも一致し，オリエンティフォールド対応を示唆する．"
+   }
+  ],
+  "idea": {
+   "tex": "ゼロモード数 I(R) が U(1)_A の生き残る離散部分群とそれを破る凝縮による真空の数を一挙に決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ABJアノマリー",
+   "離散カイラル対称性",
+   "θ角",
+   "超対称ヤン・ミルズ",
+   "真空の縮退",
+   "ダインキン指数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 3,
+  "minutes": 25,
+  "theme": "自己双対形式の存在次元と自由度",
+  "topic": "自己双対形式の存在次元と自由度",
+  "statement": {
+   "tex": "$D=2n$ 次元時空で $n$ 形式 $F$ に対する Hodge 双対 $*$ は，$**F=(-1)^{n(D-n)}\\,s\\,F$ を満たす（$s$ は計量の符号：Lorentz 符号で $s=-1$，Euclid 符号で $s=+1$）．\n\\begin{enumerate}\n\\item 実の $n$ 形式で $*F=F$ が可能な $D$ を，Lorentz 符号と Euclid 符号それぞれについて求めよ．\n\\item Lorentz 符号で $F=dA$（$A$ は $(n-1)$ 形式）が自己双対のとき，$A$ の物理的自由度を $D$ の式で書き，$D=2,6,10$ について値を求めよ（質量ゼロの $p$ 形式の自由度は $\\binom{D-2}{p}$）．\n\\item $D=2$ の結果が半整数になることの物理的意味を述べよ．また $D=4$ Euclid で自己双対な2形式の場の強さが何を表すか答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) Lorentz：$D=4k+2$，Euclid：$D=4k$　(2) $\\frac12\\binom{D-2}{D/2-1}$；$D=2$：$\\frac12$，$D=6$：3，$D=10$：35　(3) $D=2$：カイラル（右向きのみ）ボソンで，通常のスカラーの半分；$D=4$ Euclid：自己双対な Yang-Mills 場の強さ＝インスタントン"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $D=2n$ では $n(D-n)=n^2$ で $(-1)^{n^2}=(-1)^n$．Lorentz では $**=(-1)^{n+1}$．$*F=F$ なら $**F=F$ が必要なので $**=+1$，すなわち $n$ が奇数，$D=2n=4k+2$．Euclid では $**=(-1)^n$ で $n$ 偶数，$D=4k$．（他の次元では $**=-1$ となり固有値 $\\pm i$ で，実の自己双対形式は存在しない．）\n(2) 自己双対条件は $\\binom{D-2}{n-1}$ 個の横方向成分を半分にする（$*$ が横方向 $SO(D-2)$ の $(n-1)$ 形式を自己双対・反自己双対に分ける）．よって自由度は $\\frac12\\binom{D-2}{D/2-1}$．$D=2$：$\\frac12\\binom00=\\frac12$，$D=6$：$\\frac12\\binom42=3$，$D=10$：$\\frac12\\binom84=35$（IIB 超重力の4形式）．\n(3) $D=2$ で $n=1$ の自己双対 $d\\phi=*d\\phi$ は $\\partial_-\\phi=0$ を意味し，$\\phi=\\phi(x^+)$ の片方向にのみ進む（カイラル）ボソン．通常のスカラーの左右進行波の片方だけなので「半分の自由度」である．$D=4$ Euclid の自己双対2形式 $F=*F$ は Yang-Mills 方程式を自動的に満たし（Bianchi 恒等式より），作用 $\\frac12\\int\\mathrm{tr}F\\wedge*F=\\frac12\\int\\mathrm{tr}F\\wedge F$ が位相不変量で決まるインスタントン解を表す．"
+   }
+  ],
+  "idea": {
+   "tex": "$**$ の符号は次元と計量の符号で決まり，自己双対は Lorentz では $4k+2$，Euclid では $4k$ 次元に限られる．自己双対条件は自由度を半分にする．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Hodge双対",
+   "自己双対",
+   "カイラルボソン",
+   "インスタントン",
+   "IIB"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 3,
+  "minutes": 25,
+  "theme": "φ^6キンクの非対称な裾とBogomolny限界",
+  "topic": "φ^6キンクの非対称な裾とBogomolny限界",
+  "statement": {
+   "tex": "1+1次元の実スカラー場 $\\phi$ のエネルギー $E=\\int dx\\left[\\frac12\\phi'^2+U(\\phi)\\right]$ で，\n\\[ U(\\phi)=\\frac12\\phi^2(1-\\phi^2)^2 \\]\nとする（真空は $\\phi=-1,0,1$）．\n\\begin{enumerate}\n\\item $U=\\frac12(W')^2$ となる $W(\\phi)$ を求め，$x\\to-\\infty$ で $\\phi\\to0$，$x\\to+\\infty$ で $\\phi\\to1$ となる静的キンクを Bogomolny 方程式から陽に求めよ．そのエネルギーも求めよ．\n\\item このキンクが両側の真空に近づく指数的な速さ（$|\\phi-\\phi_{\\rm vac}|\\propto e^{-\\kappa|x|}$ の $\\kappa$）を左右それぞれ求め，各真空での $\\sqrt{U''}$ と比べよ．\n\\item $\\phi(-\\infty)=-1$，$\\phi(+\\infty)=1$ を満たす静的解は存在しないことを「粒子の運動」の類推で説明せよ．また，この境界条件をもつ配位のエネルギーの下限を求めよ（単一の $W$ による $|W(1)-W(-1)|$ が何を与えるかにも注意せよ）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $W=\\frac{\\phi^2}{2}-\\frac{\\phi^4}{4}$，$\\phi(x)=(1+e^{-2(x-x_0)})^{-1/2}$，$E=\\frac14$　(2) 左（$\\phi\\to0$）：$\\kappa=1$，右（$\\phi\\to1$）：$\\kappa=2$；いずれも $\\sqrt{U''(\\phi_{\\rm vac})}$ に一致　(3) 存在しない（中間の山 $\\phi=0$ を有限時間で越えられない）；下限 $\\frac12$（$|W(1)-W(-1)|=0$ は自明な下限にすぎない）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $W'=\\phi(1-\\phi^2)$ とすれば $\\frac12W'^2=U$．$W=\\frac{\\phi^2}2-\\frac{\\phi^4}4$．Bogomolny 方程式 $\\phi'=W'=\\phi(1-\\phi^2)$ を $u=\\phi^2$ で書くと $u'=2u(1-u)$，解は $u=\\frac{1}{1+e^{-2(x-x_0)}}$．よって $\\phi=(1+e^{-2(x-x_0)})^{-1/2}$．エネルギーは $E=\\int\\phi'W'dx=W(1)-W(0)=\\frac12-\\frac14=\\frac14$．\n(2) $x\\to-\\infty$ で $\\phi\\simeq e^{x-x_0}$ なので $\\kappa=1$．$x\\to+\\infty$ で $1-\\phi\\simeq\\frac12e^{-2(x-x_0)}$ なので $\\kappa=2$．一方 $U''=(W'')^2=(1-3\\phi^2)^2$ は $\\phi=0$ で1，$\\phi=1$ で4 なので $\\sqrt{U''}=1,2$ と一致する（線形化 $\\delta\\phi''=U''\\delta\\phi$）．裾の長さが左右で異なる非対称なキンクである．\n(3) 静的方程式 $\\phi''=dU/d\\phi$ は，$x$ を時間とする逆さポテンシャル $-U$ 中の粒子の運動．境界条件はエネルギー $\\frac12\\phi'^2-U=0$ を意味する．$-1$ から出発した粒子は $-U$ の頂点 $\\phi=0$（$U=0$）に近づくと速度0に漸近し，無限の時間をかけてしか到達しないので，それを越えて $1$ に向かえない．したがって静的解は存在しない．\nエネルギーの下限：$\\phi$ が $0$ を通過する点で分け，各区間で $\\frac12(\\phi'\\mp W')^2\\ge0$ を用いると $E\\ge|W(0)-W(-1)|+|W(1)-W(0)|=\\frac14+\\frac14=\\frac12$．単一の $W$ では $W$ が偶関数なので $|W(1)-W(-1)|=0$ という意味のない下限しか得られない．下限 $\\frac12$ は「$-1\\to0$ キンクと $0\\to1$ キンクが無限に離れた配位」で達成されるが，到達されない（最小化列は存在するが最小点はない）．"
+   }
+  ],
+  "idea": {
+   "tex": "真空が3つある理論では隣接しない真空を結ぶ静的キンクは存在せず，エネルギー下限は区間ごとの Bogomolny 限界の和で与えられる．裾の速さは各真空の質量で決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "キンク",
+   "Bogomolny方程式",
+   "φ^6模型",
+   "粒子の類推",
+   "エネルギー下限"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 3,
+  "minutes": 25,
+  "theme": "高階微分項を含むDerrickの定理",
+  "topic": "高階微分項を含むDerrickの定理",
+  "statement": {
+   "tex": "1+1次元のスカラー場で，静的エネルギーが\n\\[ E[\\phi]=\\int dx\\left[\\frac12\\phi'^2+\\frac{\\epsilon}{2}\\phi''^2+U(\\phi)\\right],\\qquad U=\\frac12(1-\\phi^2)^2 \\]\nであるとする（$\\epsilon\\ge0$ は小さな定数）．$E_1=\\int\\frac12\\phi'^2$，$E_2=\\int U$，$E_3=\\int\\frac12\\phi''^2$ と書く．\n\\begin{enumerate}\n\\item 静的解 $\\phi(x)$ に対し $\\phi_\\mu(x)=\\phi(\\mu x)$ のエネルギーを $\\mu$ の関数として書き，$\\mu=1$ での停留条件から $E_1,E_2,E_3$ の間の関係（仮想定理）を導け．\n\\item $\\epsilon=0$ の解 $\\phi=\\tanh x$ について $E_1,E_2,E_3$ を求めよ．\n\\item 試行関数 $\\phi=\\tanh(\\mu x)$ で $E$ を $\\mu$ について最小化し，$\\epsilon$ の1次までで $\\mu$ とキンクの質量を求めよ．キンクは太るか細るか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E(\\mu)=\\mu E_1+\\mu^{-1}E_2+\\epsilon\\mu^3E_3$，$E_2=E_1+3\\epsilon E_3$　(2) $E_1=E_2=\\frac23$，$E_3=\\frac{8}{15}$　(3) $\\mu\\simeq1-\\frac65\\epsilon$（太る），$M\\simeq\\frac43+\\frac{8}{15}\\epsilon$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $y=\\mu x$ と変数変換すると $\\phi_\\mu'=\\mu\\phi'(y)$，$\\phi_\\mu''=\\mu^2\\phi''(y)$，$dx=dy/\\mu$ より\n\\[ E(\\mu)=\\mu E_1+\\frac{E_2}{\\mu}+\\epsilon\\mu^3E_3. \\]\n解はエネルギーの停留点なので $E'(1)=E_1-E_2+3\\epsilon E_3=0$，すなわち $E_2=E_1+3\\epsilon E_3$．$\\epsilon=0$ では Derrick の関係 $E_1=E_2$．\n(2) $\\phi'=\\mathrm{sech}^2x$，$\\int\\mathrm{sech}^4x\\,dx=\\frac43$ より $E_1=\\frac23$．$U=\\frac12\\mathrm{sech}^4x$ で $E_2=\\frac23$．$\\phi''=-2\\mathrm{sech}^2x\\tanh x$，$E_3=2\\int\\mathrm{sech}^4x\\tanh^2x\\,dx=2\\cdot\\frac{4}{15}=\\frac8{15}$．\n(3) $E(\\mu)=\\frac23\\mu+\\frac{2}{3\\mu}+\\frac{8}{15}\\epsilon\\mu^3$．$E'(\\mu)=\\frac23\\left(1-\\mu^{-2}\\right)+\\frac85\\epsilon\\mu^2=0$．$\\mu=1+\\delta$ として $\\frac43\\delta+\\frac85\\epsilon=0$，$\\delta=-\\frac65\\epsilon$．$\\mu<1$ なのでキンクの幅 $1/\\mu$ は増える（勾配の2乗の罰則が急峻な変化を嫌う）．質量は停留点なので1次では $\\mu$ のずれが効かず $M\\simeq E(1)=\\frac43+\\frac8{15}\\epsilon$．"
+   }
+  ],
+  "idea": {
+   "tex": "スケール変換に対する停留性から，各エネルギー項の次数に応じた仮想定理が得られ，摂動項によるキンクの幅と質量の変化を見積もれる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $E_1$：2/3 ; $E_3$：8/15\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Derrickの定理",
+   "仮想定理",
+   "キンク",
+   "変分法",
+   "高階微分"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-008",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 3,
+  "minutes": 30,
+  "theme": "二重サイン・ゴルドンのキンク質量",
+  "topic": "二重サイン・ゴルドンのキンク質量",
+  "statement": {
+   "tex": "1+1次元の実スカラー場で $E=\\int dx\\left[\\frac12\\phi'^2+U(\\phi)\\right]$，\n\\[ U(\\phi)=(1-\\cos\\phi)+\\eta(1-\\cos2\\phi),\\qquad\\eta>0 \\]\nとする（二重サイン・ゴルドン模型）．\n\\begin{enumerate}\n\\item 真空と小振動の質量 $m$ を求めよ．また $\\eta>\\frac14$ のとき $\\phi=\\pi$ が $U$ の極小（偽の真空）になることを示せ．\n\\item $\\phi=0$ から $2\\pi$ へのキンクの質量を Bogomolny の方法で閉じた形で求めよ（$\\int_0^1\\sqrt{1+b^2u^2}\\,du=\\frac12\\left[\\sqrt{1+b^2}+\\frac{\\sinh^{-1}b}{b}\\right]$）．$\\eta\\to0$ の極限を確かめよ．\n\\item $\\phi$ を周期 $2\\pi$ の角度変数とみなすとき，キンクとアンチキンクは何種類か．また $\\eta\\gg1$ でキンクはどのような構造をもつか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 真空 $\\phi=2\\pi n$，$m^2=1+4\\eta$；$U''(\\pi)=4\\eta-1>0$　(2) $M=4\\left[\\sqrt{1+4\\eta}+\\frac{\\sinh^{-1}(2\\sqrt\\eta)}{2\\sqrt\\eta}\\right]$，$\\eta\\to0$ で $8$　(3) 巻き数 $\\pm1$ の2種類（キンク・アンチキンク各1）；$\\eta\\gg1$ では偽真空 $\\phi=\\pi$ を挟んだ2つのサブキンクに分かれる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $U=2\\sin^2\\frac\\phi2+2\\eta\\sin^2\\phi=2\\sin^2\\frac\\phi2\\left(1+4\\eta\\cos^2\\frac\\phi2\\right)\\ge0$，等号は $\\phi=2\\pi n$ のみ．$U''(0)=1+4\\eta$ なので $m=\\sqrt{1+4\\eta}$．$\\phi=\\pi$ では $U'(\\pi)=\\sin\\pi+2\\eta\\sin2\\pi=0$，$U''(\\pi)=\\cos\\pi+4\\eta\\cos2\\pi=4\\eta-1$．$\\eta>\\frac14$ で正なので局所極小（$U(\\pi)=2>0$ の偽真空）．\n(2) $W'=\\sqrt{2U}=2\\sin\\frac\\phi2\\sqrt{1+4\\eta\\cos^2\\frac\\phi2}$．$M=\\int_0^{2\\pi}W'd\\phi$ で $u=\\cos\\frac\\phi2$（$du=-\\frac12\\sin\\frac\\phi2d\\phi$）とおくと\n\\[ M=4\\int_{-1}^{1}\\sqrt{1+4\\eta u^2}\\,du=8\\int_0^1\\sqrt{1+b^2u^2}\\,du,\\quad b=2\\sqrt\\eta, \\]\n\\[ M=4\\left[\\sqrt{1+4\\eta}+\\frac{\\sinh^{-1}(2\\sqrt\\eta)}{2\\sqrt\\eta}\\right]. \\]\n$\\eta\\to0$ で $4(1+1)=8$ となり，サイン・ゴルドンのキンク質量に一致．\n(3) 角度変数では真空は1点で，キンクは $\\phi$ が1周する（巻き数 $+1$）か逆向き（$-1$）の2種類．$\\eta\\gg1$ では $\\phi=\\pi$ の偽真空のエネルギー密度 $U(\\pi)=2$ は，障壁の高さ $\\sim2\\eta$ に比べ小さく，キンクは $0\\to\\pi$ と $\\pi\\to2\\pi$ の2つのサブキンク（各々ほぼ $\\eta(1-\\cos2\\phi)$ のキンク）が偽真空の領域で結ばれた構造になる．偽真空の領域の長さ $\\ell$ だけエネルギーが $2\\ell$ 増えるので，サブキンクは線形ポテンシャルで閉じ込められる．"
+   }
+  ],
+  "idea": {
+   "tex": "Bogomolny の方法は可積分でない模型でもキンク質量を厳密に与え，第2の周期項が偽真空を作るとキンクが閉じ込められたサブキンクに分裂する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "サイン・ゴルドン",
+   "二重サイン・ゴルドン",
+   "キンク質量",
+   "Bogomolny限界",
+   "偽真空"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-009",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 3,
+  "minutes": 30,
+  "theme": "サイン・ゴルドン・ブリーザーの導出とエネルギー",
+  "topic": "サイン・ゴルドン・ブリーザーの導出とエネルギー",
+  "statement": {
+   "tex": "サイン・ゴルドン方程式 $\\phi_{tt}-\\phi_{xx}+\\sin\\phi=0$ のキンク・アンチキンク解\n\\[ \\phi_{K\\bar K}(x,t)=4\\tan^{-1}\\left[\\frac{\\sinh(\\gamma vt)}{v\\cosh(\\gamma x)}\\right],\\qquad\\gamma=\\frac1{\\sqrt{1-v^2}} \\]\nを考える．\n\\begin{enumerate}\n\\item $v=iu$（$u>0$）と解析接続すると，実の解\n\\[ \\phi_B=4\\tan^{-1}\\left[\\frac{\\sqrt{1-\\omega^2}\\,\\sin\\omega t}{\\omega\\cosh(\\sqrt{1-\\omega^2}\\,x)}\\right] \\]\nが得られることを示し，$\\omega$ を $u$ で表せ．\n\\item エネルギー $E=\\int dx\\left[\\frac12\\phi_t^2+\\frac12\\phi_x^2+1-\\cos\\phi\\right]$ は保存する．$t=0$ で評価して $E(\\omega)$ を求めよ．\n\\item キンク質量 $M=8$ と比べて束縛エネルギーを求め，$\\omega\\to0$ と $\\omega\\to1$ の極限での振る舞いを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega=\\frac{u}{\\sqrt{1+u^2}}$　(2) $E=16\\sqrt{1-\\omega^2}$　(3) 束縛エネルギー $16(1-\\sqrt{1-\\omega^2})$；$\\omega\\to0$：$E\\to16=2M$（ほぼ自由なキンク対）；$\\omega\\to1$：$E\\to0$，振幅 $\\simeq4\\sqrt{1-\\omega^2}$ の小振幅の束縛振動（質量1の粒子に移行）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $v=iu$ で $\\gamma=\\frac1{\\sqrt{1+u^2}}$（実），$\\gamma v=\\frac{iu}{\\sqrt{1+u^2}}=i\\omega$ とおく．$\\sinh(i\\omega t)=i\\sin\\omega t$ より\n\\[ \\frac{\\sinh(\\gamma vt)}{v\\cosh\\gamma x}=\\frac{i\\sin\\omega t}{iu\\cosh\\gamma x}=\\frac{\\sin\\omega t}{u\\cosh\\gamma x}. \\]\n$\\omega^2=\\frac{u^2}{1+u^2}$ から $\\gamma=\\sqrt{1-\\omega^2}$，$\\frac1u=\\frac{\\sqrt{1-\\omega^2}}{\\omega}$．よって $\\phi_B$ が得られ，$\\omega=u/\\sqrt{1+u^2}\\in(0,1)$．方程式は $v$ の解析関数として満たされるので $\\phi_B$ も解（実関数）．\n(2) $t=0$ で $\\phi_B=0$（すべての $x$），したがって $\\phi_x=0$，$1-\\cos\\phi=0$．$\\phi_t|_{t=0}=4\\cdot\\frac{\\sqrt{1-\\omega^2}\\,\\omega}{\\omega\\cosh(\\sqrt{1-\\omega^2}x)}=\\frac{4\\sqrt{1-\\omega^2}}{\\cosh(\\sqrt{1-\\omega^2}x)}$．\n\\[ E=\\frac12\\cdot16(1-\\omega^2)\\int\\mathrm{sech}^2(\\sqrt{1-\\omega^2}x)dx=8(1-\\omega^2)\\cdot\\frac{2}{\\sqrt{1-\\omega^2}}=16\\sqrt{1-\\omega^2}. \\]\n(3) 束縛エネルギー $2M-E=16(1-\\sqrt{1-\\omega^2})>0$．$\\omega\\to0$ では周期が長くキンクとアンチキンクが大きく離れて振動し，$E\\to16=2M$．$\\omega\\to1$ では $\\phi_B\\simeq4\\sqrt{1-\\omega^2}\\,\\mathrm{sech}(\\sqrt{1-\\omega^2}x)\\sin t$ と小振幅・広がった波束になり，$E\\to0$：線形化した質量1の場の振動に連続的につながる．"
+   }
+  ],
+  "idea": {
+   "tex": "キンク・アンチキンク解の速度を虚数に解析接続すると，束縛状態であるブリーザーが得られ，エネルギーは運動エネルギーだけの瞬間で簡単に評価できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $\\omega$：u/sqrt(1+u^2)\n(2) $E$：16sqrt(1-ω^2)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "サイン・ゴルドン",
+   "ブリーザー",
+   "解析接続",
+   "キンク・アンチキンク",
+   "束縛エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-010",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 3,
+  "minutes": 25,
+  "theme": "べき型の裾をもつキンク",
+  "topic": "べき型の裾をもつキンク",
+  "statement": {
+   "tex": "1+1次元の実スカラー場で $E=\\int\\left[\\frac12\\phi'^2+U\\right]dx$，\n\\[ U_n(\\phi)=\\frac12\\phi^{2n}(1-\\phi^2)^2\\qquad(n=1,2,3,\\dots) \\]\nとする．\n\\begin{enumerate}\n\\item $\\phi=0$ から $\\phi=1$ へのキンクの質量 $M_n$ を求めよ．\n\\item $n\\ge2$ のとき，キンクが $x\\to-\\infty$ で真空 $\\phi=0$ に近づく振る舞いを求めよ（指数的か，べきか）．\n\\item $n=2$ のとき，キンクの陰関数表示 $x(\\phi)$ を求め，$x<-X$（$X\\gg1$）の裾の部分に含まれるエネルギーを $X$ の主要項で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $M_n=\\frac{2}{(n+1)(n+3)}$　(2) $\\phi\\simeq[(n-1)|x|]^{-1/(n-1)}$（べき的な裾）　(3) $x=-\\frac1\\phi+\\frac12\\ln\\frac{1+\\phi}{1-\\phi}+x_0$；裾のエネルギー $\\simeq\\frac{1}{3X^3}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $W'=\\phi^n(1-\\phi^2)$ で $U=\\frac12W'^2$．$M_n=W(1)-W(0)=\\frac1{n+1}-\\frac1{n+3}=\\frac{2}{(n+1)(n+3)}$（$n=1$：$\\frac14$，$n=2$：$\\frac2{15}$）．\n(2) Bogomolny 方程式 $\\phi'=\\phi^n(1-\\phi^2)$ は $\\phi\\to0$ で $\\phi'\\simeq\\phi^n$．$U''(0)=0$（$n\\ge2$）で質量ゼロなので指数的ではない．$\\phi^{-n}d\\phi=dx$ を積分して $\\frac{\\phi^{1-n}}{1-n}=x+{\\rm const}$，$x\\to-\\infty$ で $\\phi\\simeq[(n-1)|x|]^{-1/(n-1)}$．$n=2$ では $\\phi\\simeq1/|x|$．一方 $\\phi\\to1$ 側は $U''(1)=4$ で $1-\\phi\\propto e^{-2x}$ と指数的．\n(3) $\\frac{dx}{d\\phi}=\\frac{1}{\\phi^2(1-\\phi^2)}=\\frac1{\\phi^2}+\\frac12\\left(\\frac1{1-\\phi}+\\frac1{1+\\phi}\\right)$ を積分して $x=-\\frac1\\phi+\\frac12\\ln\\frac{1+\\phi}{1-\\phi}+x_0$．裾では $\\phi\\simeq-1/x$，エネルギー密度は Bogomolny 解で $\\phi'^2\\simeq\\phi^4\\simeq x^{-4}$．よって\n\\[ \\int_{-\\infty}^{-X}\\phi'^2dx\\simeq\\int_X^\\infty\\frac{dy}{y^4}=\\frac{1}{3X^3}. \\]\n（厳密には $W(\\phi(-X))=\\frac{\\phi^3}{3}-\\frac{\\phi^5}{5}$，$\\phi\\simeq1/X$ で一致．）べき的な裾のため，このようなキンク同士はべき的な長距離力で相互作用する．"
+   }
+  ],
+  "idea": {
+   "tex": "真空での質量がゼロ（$U''=0$）だとキンクの裾は指数ではなくべきで減衰し，エネルギーが遠方まで広がる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $M_n$：2/((n+1)(n+3))\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "キンク",
+   "φ^8模型",
+   "べき的裾",
+   "Bogomolny方程式",
+   "長距離力"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-011",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 3,
+  "minutes": 30,
+  "theme": "渦の巻き数・磁束と特異ゲージ変換",
+  "topic": "渦の巻き数・磁束と特異ゲージ変換",
+  "statement": {
+   "tex": "平面上のアーベル・ヒッグス模型で，複素スカラー $\\phi$ と共変微分 $D_i\\phi=\\partial_i\\phi-ia_i\\phi$ を考える．有限エネルギーの配位では無限遠で $|\\phi|\\to1$，$D_i\\phi\\to0$ とし，無限遠の円上の $\\phi_\\infty(\\theta)$ の巻き数を $N$ とする．\n\\begin{enumerate}\n\\item 次の $\\phi_\\infty$ の巻き数を求めよ（規格化は無視してよい）：(a) $2e^{2i\\theta}-e^{-i\\theta}$，(b) $e^{2i\\theta}-2e^{-i\\theta}$．\n\\item 有限エネルギー条件から全磁束 $\\int B\\,d^2x=\\oint_\\infty a_i\\,dx^i$ を $N$ で表せ（$B=\\partial_1a_2-\\partial_2a_1$）．\n\\item 原点で特異なゲージ変換 $\\phi\\to e^{i\\theta}\\phi$，$a\\to a+d\\theta$ を行うと，$N$ と $\\oint_\\infty a$ はどう変わるか．滑らかな部分の磁束が変わらないことと矛盾しない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) (a) $N=2$，(b) $N=-1$　(2) $\\int B\\,d^2x=2\\pi N$　(3) $N\\to N+1$，$\\oint_\\infty a\\to\\oint_\\infty a+2\\pi$；新たな磁束は原点のデルタ関数 $2\\pi\\delta^2(x)$（Dirac 弦）として入り，物理的に観測できない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 巻き数は $\\phi_\\infty$ の位相の1周あたりの増分 $/2\\pi$．係数の絶対値が大きい項が支配し（Rouché の定理），他方の項で相殺されない．(a) $|2e^{2i\\theta}|>|e^{-i\\theta}|$ なので $N=2$．(b) $|2e^{-i\\theta}|>|e^{2i\\theta}|$ なので $N=-1$．\n(2) $\\phi_\\infty=e^{i\\chi(\\theta)}$ とすると $D_\\theta\\phi\\to0$ より $a_\\theta=\\partial_\\theta\\chi$（角度成分），$\\oint_\\infty a_idx^i=\\oint\\partial_\\theta\\chi\\,d\\theta=2\\pi N$．Stokes の定理で $\\int B\\,d^2x=2\\pi N$．（磁束は量子化され，滑らかなゲージ変換は $\\chi$ を周期関数分だけ変えるので $N$ を変えない．）\n(3) $\\phi\\to e^{i\\theta}\\phi$ で $\\phi_\\infty$ の位相が $\\theta$ だけ増えるので $N\\to N+1$．$a\\to a+d\\theta$ で $\\oint_\\infty a$ は $2\\pi$ 増え，(2) の関係は保たれる．一方 $d\\theta$ は原点以外で閉形式なので，原点外の $B$ は不変．Stokes の定理と矛盾しないのは $d(d\\theta)=2\\pi\\delta^2(x)\\,d^2x$ だから：原点に観測できない磁束 $2\\pi$ の Dirac 弦が加わる．ゲージ変換 $e^{i\\theta}$ は原点で連続でないので「滑らかなゲージ変換は $N$ を変えない」という主張とは矛盾しない．"
+   }
+  ],
+  "idea": {
+   "tex": "巻き数は滑らかなゲージ変換で不変で，有限エネルギー条件が巻き数と磁束を結びつける．特異ゲージ変換は巻き数を変えるが，その差は観測不能な Dirac 弦に押し込まれる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "アーベル・ヒッグス模型",
+   "巻き数",
+   "磁束量子化",
+   "ゲージ変換",
+   "Dirac弦"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-012",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 3,
+  "minutes": 30,
+  "theme": "サイン・ゴルドン方程式のキンク・反キンク散乱とブリーザー",
+  "topic": "サイン・ゴルドン方程式のキンク・反キンク散乱とブリーザー",
+  "statement": {
+   "tex": "$1+1$ 次元のサイン・ゴルドン方程式 $\\varphi_{tt}-\\varphi_{xx}+\\sin\\varphi=0$（エネルギー密度 $\\tfrac12\\varphi_t^2+\\tfrac12\\varphi_x^2+1-\\cos\\varphi$，光速 $1$）を考える．$0<v<1$，$\\gamma=(1-v^2)^{-1/2}$ として\n\\[ \\varphi(x,t)=4\\tan^{-1}\\!\\left(\\frac{\\sinh(\\gamma v t)}{v\\cosh(\\gamma x)}\\right) \\]\nは厳密解である（これは仮定してよい）．\n\\begin{enumerate}\n\\item $t\\to\\pm\\infty$ で $\\varphi$ は 2 つの局在した遷移領域（キンクと反キンク）をもつ．各遷移の中心（$|\\varphi|=\\pi$ となる点）の漸近軌道を求め，左から来た物体が衝突後に右へ抜けていくと解釈したとき，自由運動 $x=vt+\\text{const}$ に比べて空間的にどれだけ前方へずれるか（位置のずれ $\\delta$）を $v$ の関数で求めよ．$v\\to 0$ でのふるまいについても述べよ．\n\\item $v$ を純虚数 $v=iu$（$u>0$）に解析接続し，$\\gamma u=\\omega$ とおくことで，実数値で時間的に周期的な解（ブリーザー）が得られることを示し，その周期と空間的な幅を $\\omega\\ (0<\\omega<1)$ で表せ．\n\\item ブリーザーの全エネルギー $E_B$ を求め，静止したキンク 2 個分のエネルギーとの差（束縛エネルギー）を求めよ．ただし静止キンク $4\\tan^{-1}e^{x}$ のエネルギーは $8$ である．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $|x|\\simeq v|t|+\\gamma^{-1}\\ln(1/v)$（$t\\to\\pm\\infty$），前方へのずれ $\\delta=\\dfrac{2}{\\gamma}\\ln\\dfrac1v=2\\sqrt{1-v^2}\\ln\\dfrac1v>0$（$v\\to0$ で対数発散）．\n(2) $\\varphi_B=4\\tan^{-1}\\!\\left(\\dfrac{\\sqrt{1-\\omega^2}\\,\\sin\\omega t}{\\omega\\cosh(\\sqrt{1-\\omega^2}\\,x)}\\right)$，周期 $2\\pi/\\omega$，幅 $\\sim 1/\\sqrt{1-\\omega^2}$．\n(3) $E_B=16\\sqrt{1-\\omega^2}$，束縛エネルギー $16(1-\\sqrt{1-\\omega^2})$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $t\\to+\\infty$ では $\\sinh(\\gamma vt)\\simeq\\tfrac12 e^{\\gamma vt}$，$|x|$ が大きい所では $\\cosh\\gamma x\\simeq \\tfrac12 e^{\\gamma|x|}$ なので，引数は $v^{-1}e^{\\gamma(vt-|x|)}$．$\\varphi=\\pm\\pi$ となるのは引数の絶対値が $1$ のときで，\n\\[ |x|=vt-\\frac{\\ln v}{\\gamma}=vt+\\frac1\\gamma\\ln\\frac1v . \\]\n$t\\to-\\infty$ でも同様に $|x|=v|t|+\\gamma^{-1}\\ln(1/v)$．左側の物体は $t\\to-\\infty$ で $x=vt-\\Delta$（$\\Delta=\\gamma^{-1}\\ln(1/v)$），$t\\to+\\infty$ では右側に $x=vt+\\Delta$ として現れる．自由運動ならば $x=vt-\\Delta$ のままのはずなので，前方へのずれは\n\\[ \\delta=2\\Delta=\\frac{2}{\\gamma}\\ln\\frac1v>0 . \\]\nキンクと反キンクは引き合うので，衝突中に加速され前方へずれる．$v\\to0$ では $\\delta\\simeq 2\\ln(1/v)\\to\\infty$（遅い衝突ほど長時間引力を受ける）．\n\n(2) $v=iu$ とおくと $\\gamma=(1+u^2)^{-1/2}$ は実数で，$\\sinh(\\gamma vt)=i\\sin(\\gamma ut)$，$v\\cosh\\gamma x=iu\\cosh\\gamma x$ だから $i$ が相殺し，引数は実数\n\\[ \\frac{\\sin(\\gamma u t)}{u\\cosh\\gamma x}. \\]\n$\\omega=\\gamma u=u/\\sqrt{1+u^2}\\in(0,1)$ とおくと $\\gamma=\\sqrt{1-\\omega^2}$，$u=\\omega/\\sqrt{1-\\omega^2}$ なので\n\\[ \\varphi_B=4\\tan^{-1}\\!\\left(\\frac{\\sqrt{1-\\omega^2}\\sin\\omega t}{\\omega\\cosh(\\sqrt{1-\\omega^2}x)}\\right). \\]\nサイン・ゴルドン方程式は $v$ について解析的な恒等式として満たされているので，接続後も解である．周期は $2\\pi/\\omega$，空間的な幅は $1/\\sqrt{1-\\omega^2}$ の程度．\n\n(3) 元の解のエネルギーは，$t\\to\\infty$ で速さ $v$ のキンクと反キンクに分かれることから $E=2\\cdot 8\\gamma=16/\\sqrt{1-v^2}$（保存量なので任意時刻で同じ）．これを $v=iu$ に接続すると $E=16/\\sqrt{1+u^2}=16\\sqrt{1-\\omega^2}$．直接確かめるには $t=\\pi/(2\\omega)$（$\\varphi_t=0$ の瞬間）で静的エネルギーを積分すればよい．したがって\n\\[ E_B=16\\sqrt{1-\\omega^2},\\qquad 2\\cdot 8-E_B=16\\bigl(1-\\sqrt{1-\\omega^2}\\bigr)>0 . \\]\n$\\omega\\to1$ で $E_B\\to0$（小振幅の線形波に近づく），$\\omega\\to0$ で緩く束縛されたキンク・反キンク対となる．"
+   }
+  ],
+  "idea": {
+   "tex": "キンク・反キンク解の漸近軌道から引力による位相のずれを読み取り，速度を虚数に解析接続してブリーザーとそのエネルギーを得る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "サイン・ゴルドン",
+   "キンク",
+   "ブリーザー",
+   "ソリトン散乱",
+   "位相のずれ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-013",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 3,
+  "minutes": 25,
+  "theme": "アーベル・ヒッグス渦の巻き数・磁束とゲージ固定",
+  "topic": "アーベル・ヒッグス渦の巻き数・磁束とゲージ固定",
+  "statement": {
+   "tex": "平面 $\\mathbb R^2$ 上のアーベル・ヒッグス模型（共変微分 $D_j\\varphi=\\partial_j\\varphi-ia_j\\varphi$，磁場 $B=\\partial_1a_2-\\partial_2a_1$）の有限エネルギー静的配位を考える．有限エネルギーのため，十分遠方で $|\\varphi|\\to1$ かつ $D_j\\varphi\\to0$ とする．極座標 $(r,\\theta)$ で $a=a_r\\,dr+a_\\theta\\,d\\theta$ と書く．\n\\begin{enumerate}\n\\item 遠方の円周上で $\\varphi\\simeq e^{i\\chi(\\theta)}$ と書けるとき，全磁束 $\\Phi=\\int B\\,d^2x$ が $2\\pi N$（$N$ は $\\chi$ の巻き数）に等しいことを示せ．また，遠方での $\\varphi$ が\n\\[ \\varphi_\\infty(\\theta)=\\frac{P(e^{i\\theta})}{|P(e^{i\\theta})|},\\qquad P(w)=\\bar w\\,(w-\\tfrac12)^2\\,(w+\\tfrac{i}{3})\\,(w-3) \\]\n（$w=e^{i\\theta}$，$\\bar w=e^{-i\\theta}$）で与えられるとき，$\\Phi$ を求めよ．\n\\item 滑らかなゲージ変換で $a_r=0$ とできることを示し，そのゲージで磁場が回転対称 $B(r)=2N e^{-r^2}$ のとき $a_\\theta(r)$ を求めよ（原点での正則性を課す）．\n\\item $N\\neq0$ のとき，平面全体で滑らかなゲージ変換によって $a_\\theta\\equiv0$ とすることはできないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Phi=\\oint a_\\theta d\\theta=\\oint\\chi'\\,d\\theta=2\\pi N$．与えられた $\\varphi_\\infty$ では $N=2$，$\\Phi=4\\pi$．\n(2) $\\alpha(r,\\theta)=-\\int_0^r a_r\\,dr'$ で $a_r\\to0$；$a_\\theta(r)=N(1-e^{-r^2})$．\n(3) 証明（解説参照）：$a_\\theta\\equiv0$ なら半径 $R$ の円板の磁束が $0$ となり $2\\pi N$ と矛盾．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 遠方で $D_\\theta\\varphi=\\partial_\\theta\\varphi-ia_\\theta\\varphi\\to0$ と $\\varphi=e^{i\\chi}$ から $i\\chi'-ia_\\theta=0$，すなわち $a_\\theta\\to\\chi'(\\theta)$．ストークスの定理より\n\\[ \\Phi=\\int B\\,d^2x=\\lim_{R\\to\\infty}\\oint_{r=R}a_\\theta\\,d\\theta=\\oint\\chi'\\,d\\theta=2\\pi N . \\]\nゲージ変換 $\\varphi\\to e^{i\\alpha}\\varphi$，$a\\to a+d\\alpha$ で $\\alpha$ が滑らか（一価）なら原点を含む円板上で $\\oint d\\alpha=0$ なので $N$ はゲージ不変．\n与えられた $\\varphi_\\infty$ の巻き数は $P(w)$ の偏角の増分を数えればよい．$|w|=1$ 上で，因子 $w-a$ は $|a|<1$ なら巻き数 $1$，$|a|>1$ なら $0$．$\\bar w=w^{-1}$ は $-1$．したがって\n\\[ N=2\\,(w-\\tfrac12)+1\\,(w+\\tfrac i3)+0\\,(w-3)-1=2,\\qquad \\Phi=4\\pi . \\]\n\n(2) $\\alpha(r,\\theta)=-\\int_0^r a_r(r',\\theta)\\,dr'$ とすると $a_r+\\partial_r\\alpha=0$．$a_r\\,dr$ は原点で滑らかな $1$ 形式の成分なので $\\alpha$ は滑らかで一価（$\\alpha(0,\\theta)=0$）．このゲージで $B=\\frac1r\\partial_r a_\\theta$（$a_r=0$）なので\n\\[ a_\\theta(r)=\\int_0^r B(r')\\,r'\\,dr'=\\int_0^r 2Ne^{-r'^2}r'\\,dr'=N\\bigl(1-e^{-r^2}\\bigr). \\]\n原点で $a_\\theta=O(r^2)$ となり正則．$r\\to\\infty$ で $a_\\theta\\to N$ で (1) と整合（$\\chi=N\\theta$）し，$\\Phi=2\\pi N$．\n\n(3) もし平面全体で $a_\\theta\\equiv0$ となる滑らかなゲージがあれば，任意の $R$ について $\\int_{r<R}B\\,d^2x=\\oint_{r=R}a_\\theta\\,d\\theta=0$．しかし磁束はゲージ不変で $R\\to\\infty$ で $2\\pi N\\ne0$ に近づくので矛盾．（$a_\\theta$ を消すには $\\alpha=-\\int^\\theta a_\\theta\\,d\\theta'$ が必要だが，$\\oint a_\\theta d\\theta\\neq0$ のため $\\alpha$ は一価にならない．）"
+   }
+  ],
+  "idea": {
+   "tex": "有限エネルギー条件から遠方のゲージ場が純ゲージになり，磁束が巻き数で量子化される．ゲージ固定の可否は磁束（ホロノミー）で決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "アーベル・ヒッグス模型",
+   "渦",
+   "巻き数",
+   "磁束量子化",
+   "ゲージ固定"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-014",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ボゴモルニイ限界とコンパクト面上のブラッドロー限界",
+  "topic": "ボゴモルニイ限界とコンパクト面上のブラッドロー限界",
+  "statement": {
+   "tex": "2 次元面上のアーベル・ヒッグス模型の静的エネルギー（臨界結合）\n\\[ E=\\int\\Bigl[\\tfrac12 B^2+\\tfrac12\\overline{D_j\\varphi}\\,D_j\\varphi+\\tfrac18(1-|\\varphi|^2)^2\\Bigr]dA ,\\qquad D_j=\\partial_j-ia_j \\]\nを考える（局所的には平坦な等温座標で書いてよい）．\n\\begin{enumerate}\n\\item 恒等式 $|D_1\\varphi+iD_2\\varphi|^2=|D_j\\varphi|^2+i\\bigl(\\overline{D_1\\varphi}D_2\\varphi-\\overline{D_2\\varphi}D_1\\varphi\\bigr)$ と，$[D_1,D_2]\\varphi=-iB\\varphi$ を用いて，$i(\\overline{D_1\\varphi}D_2\\varphi-\\overline{D_2\\varphi}D_1\\varphi)=-B|\\varphi|^2+(\\text{全微分})$ を示し，巻き数 $N\\ge0$ の配位に対して $E\\ge\\pi N$ を導け．等号条件（ボゴモルニイ方程式）も書け．\n\\item 面積 $A$ の閉曲面上で，ボゴモルニイ方程式を満たす $N$ 渦解が存在するためには $A\\ge4\\pi N$ が必要であることを示せ．また，そのとき $\\int|\\varphi|^2dA$ を $A,N$ で表せ．\n\\item 半径 $\\rho$ の球面上に $N$ 渦解が存在するための $\\rho$ の条件を求め，$A=4\\pi N$ ちょうどのとき解がどうなるかを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E=\\int[\\tfrac12(B-\\tfrac12(1-|\\varphi|^2))^2+\\tfrac12|D_1\\varphi+iD_2\\varphi|^2]dA+\\tfrac12\\int B\\,dA\\ge\\pi N$．等号：$D_1\\varphi+iD_2\\varphi=0$，$B=\\tfrac12(1-|\\varphi|^2)$．\n(2) $A\\ge4\\pi N$，$\\int|\\varphi|^2dA=A-4\\pi N$．\n(3) $\\rho\\ge\\sqrt N$．$A=4\\pi N$ では $\\varphi\\equiv0$，$B\\equiv\\tfrac12$ の一様磁場（渦が溶けた状態）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $X=\\overline{D_1\\varphi}D_2\\varphi-\\overline{D_2\\varphi}D_1\\varphi$ とおく．共変ライプニッツ則 $\\partial_j(\\bar\\varphi D_k\\varphi)=\\overline{D_j\\varphi}D_k\\varphi+\\bar\\varphi D_jD_k\\varphi$（$a$ が実なので成立）を使うと\n\\[ \\partial_1(\\bar\\varphi D_2\\varphi)-\\partial_2(\\bar\\varphi D_1\\varphi)=X+\\bar\\varphi[D_1,D_2]\\varphi=X-iB|\\varphi|^2 . \\]\nよって $iX=-B|\\varphi|^2+i\\,\\epsilon_{jk}\\partial_j(\\bar\\varphi D_k\\varphi)$．平方完成すると\n\\[ E=\\int\\Bigl[\\tfrac12\\bigl(B-\\tfrac12(1-|\\varphi|^2)\\bigr)^2+\\tfrac12|D_1\\varphi+iD_2\\varphi|^2\\Bigr]dA+\\tfrac12\\int B\\,dA-\\tfrac{i}{2}\\int\\epsilon_{jk}\\partial_j(\\bar\\varphi D_k\\varphi)\\,dA . \\]\n実際，交差項 $\\tfrac12B(1-|\\varphi|^2)$ と $-\\tfrac12 iX=\\tfrac12B|\\varphi|^2+\\dots$ の和が $\\tfrac12 B$ になる．最後の項は境界で $D_k\\varphi\\to0$（閉曲面なら境界なし）なので消える．$\\int B\\,dA=2\\pi N$ より\n\\[ E\\ge\\pi N , \\]\n等号は $D_1\\varphi+iD_2\\varphi=0$ かつ $B=\\tfrac12(1-|\\varphi|^2)$（曲面上では $B$ は面積要素あたりの磁場）．\n\n(2) 第 2 式を曲面上で積分すると\n\\[ 2\\pi N=\\int B\\,dA=\\tfrac12\\int(1-|\\varphi|^2)dA=\\tfrac12\\Bigl(A-\\int|\\varphi|^2dA\\Bigr). \\]\nしたがって $\\int|\\varphi|^2dA=A-4\\pi N\\ge0$，すなわち $A\\ge4\\pi N$．\n\n(3) $A=4\\pi\\rho^2\\ge4\\pi N$ より $\\rho\\ge\\sqrt N$．$A=4\\pi N$ ちょうどでは $\\int|\\varphi|^2dA=0$ より $\\varphi\\equiv0$，$B=\\tfrac12$（一様）となり，全磁束 $\\tfrac12A=2\\pi N$ を一様に担う．渦の位置というモジュライは失われる．"
+   }
+  ],
+  "idea": {
+   "tex": "ボゴモルニイ平方完成で得られる第2式を閉曲面上で積分すると，面積に対する渦の数の上限（ブラッドロー限界）が得られる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) A>=4πN ; $\\int|\\varphi|^2dA$：A-4πN\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ボゴモルニイ限界",
+   "BPS",
+   "アーベル・ヒッグス",
+   "ブラッドロー限界",
+   "渦"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-015",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 3,
+  "minutes": 30,
+  "theme": "巻き数Nの回転対称渦の動径方程式と漸近形",
+  "topic": "巻き数Nの回転対称渦の動径方程式と漸近形",
+  "statement": {
+   "tex": "平面上のアーベル・ヒッグス模型の静的エネルギー\n\\[ E=\\int\\Bigl[\\tfrac12B^2+\\tfrac12|D_j\\varphi|^2+\\tfrac{\\lambda}{8}(1-|\\varphi|^2)^2\\Bigr]d^2x \\]\nに，巻き数 $N\\ (\\ge1)$ の回転対称な仮定 $a_r=0$，$a_\\theta=N f(r)$，$\\varphi=h(r)e^{iN\\theta}$ を代入する（$a=a_r dr+a_\\theta d\\theta$）．\n\\begin{enumerate}\n\\item $E=2\\pi\\int_0^\\infty\\mathcal{E}\\,r\\,dr$ の被積分関数 $\\mathcal E$ を $f,h$ で表し，オイラー・ラグランジュ方程式を導け．\n\\item 原点近傍での正則性から $h\\sim c\\,r^{p}$，$f\\sim d\\,r^{q}$ のべきを決めよ．\n\\item 遠方で $h=1-\\eta$，$f=1-g$ と線形化し，$\\eta,g$ の減衰を求めよ（$0<\\lambda<4$ とする）．スカラーとベクトルの「質量」を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathcal E=\\dfrac{N^2f'^2}{2r^2}+\\dfrac{h'^2}{2}+\\dfrac{N^2(1-f)^2h^2}{2r^2}+\\dfrac\\lambda8(1-h^2)^2$；\n$h''+\\frac1rh'-\\frac{N^2}{r^2}(1-f)^2h+\\frac\\lambda2(1-h^2)h=0$，$f''-\\frac1rf'+(1-f)h^2=0$．\n(2) $p=N$，$q=2$．\n(3) $\\eta\\propto K_0(\\sqrt\\lambda\\,r)\\sim e^{-\\sqrt\\lambda r}/\\sqrt r$，$g\\propto rK_1(r)\\sim\\sqrt r\\,e^{-r}$；スカラー質量 $\\sqrt\\lambda$，ベクトル質量 $1$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $a_r=0$ で $B=\\frac1r\\partial_ra_\\theta=Nf'/r$．$D_r\\varphi=h'e^{iN\\theta}$，$\\frac1rD_\\theta\\varphi=\\frac{i}{r}(N-Nf)he^{iN\\theta}$ なので\n\\[ \\mathcal E=\\frac{N^2f'^2}{2r^2}+\\frac{h'^2}{2}+\\frac{N^2(1-f)^2h^2}{2r^2}+\\frac\\lambda8(1-h^2)^2 . \\]\n$r\\mathcal E$ を $h$ で変分：$-(rh')'+\\frac{N^2(1-f)^2h}{r}-\\frac{\\lambda}{2}r(1-h^2)h=0$，$r$ で割って\n\\[ h''+\\frac1rh'-\\frac{N^2}{r^2}(1-f)^2h+\\frac\\lambda2(1-h^2)h=0 . \\]\n$f$ で変分：$-\\bigl(\\frac{N^2f'}{r}\\bigr)'-\\frac{N^2(1-f)h^2}{r}=0$，$-r/N^2$ を掛けて\n\\[ f''-\\frac1rf'+(1-f)h^2=0 . \\]\n（$N$ は第 2 式から消える．）\n\n(2) 原点で $\\varphi$ が滑らかであるには $h e^{iN\\theta}\\propto (x+iy)^N$ 型，すなわち $h\\sim cr^N$．実際，小さい $r$ で第 1 式の主要部 $h''+h'/r-N^2h/r^2=0$ の正則解は $r^N$．$a_\\theta=Nf$ が滑らかな 1 形式であるには $a_\\theta=O(r^2)$ が必要で，第 2 式で $h\\to0$ とすると $f''-f'/r=0$ の解 $f=d r^2$（$1$ は除外）．よって $p=N$，$q=2$．\n\n(3) 線形化：$(1-h^2)h\\simeq2\\eta$，$(1-f)^2h$ の項は $g^2$ で 2 次なので\n\\[ \\eta''+\\frac1r\\eta'-\\lambda\\eta=0\\ \\Rightarrow\\ \\eta\\propto K_0(\\sqrt\\lambda r)\\sim\\sqrt{\\tfrac{\\pi}{2\\sqrt\\lambda r}}e^{-\\sqrt\\lambda r}. \\]\n$g''-\\frac1rg'-g=0$ は $g=rk(r)$ とおくと $k''+\\frac1rk'-(1+\\frac1{r^2})k=0$ で $k=K_1(r)$，$g\\propto rK_1(r)\\sim\\sqrt{\\pi r/2}\\,e^{-r}$．スカラー質量 $\\sqrt\\lambda$，ベクトル質量 $1$．（$\\lambda>4$ では非線形項 $g^2$ が $e^{-2r}$ を生み $\\eta$ の減衰を支配する．）"
+   }
+  ],
+  "idea": {
+   "tex": "回転対称仮定でエネルギーを1次元化して動径方程式を導き，原点・無限遠の線形解析から渦の芯と質量スケールを読み取る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $p$：N ; $q$：2\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "アーベル・ヒッグス",
+   "渦",
+   "動径方程式",
+   "漸近形",
+   "ベッセル関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-016",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 3,
+  "minutes": 25,
+  "theme": "BPS渦の動径タウベス方程式と原点近傍展開",
+  "topic": "BPS渦の動径タウベス方程式と原点近傍展開",
+  "statement": {
+   "tex": "巻き数 $N\\ (\\ge1)$ の回転対称渦（$a_\\theta=Nf(r)$，$\\varphi=h(r)e^{iN\\theta}$，$a_r=0$）について，臨界結合 $\\lambda=1$ のボゴモルニイ方程式\n\\[ h'=\\frac{N(1-f)h}{r},\\qquad Nf'=\\frac r2(1-h^2) \\]\nを考える．\n\\begin{enumerate}\n\\item これらを満たす $(h,f)$ が 2 階の動径方程式 $h''+\\frac1rh'-\\frac{N^2}{r^2}(1-f)^2h+\\frac12(1-h^2)h=0$，$f''-\\frac1rf'+(1-f)h^2=0$ を満たすことを示せ．\n\\item $u=2\\log h$ とおいて $f$ を消去し，$u$ の満たす方程式を求めよ．\n\\item 原点近傍で $u=2N\\log r+b+\\alpha r^2+o(r^2)$ と書けるとき $\\alpha$ を求め，$h$ と $f$ の原点近傍の主要形を $c=e^{b/2}$ を用いて表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $u''+\\frac1ru'+1-e^u=0$（$r>0$），$u\\sim2N\\log r$．\n(3) $\\alpha=-\\tfrac14$；$h\\simeq c\\,r^N\\bigl(1-\\tfrac{r^2}{8}\\bigr)$，$f\\simeq\\dfrac{r^2}{4N}$．（$N=1$ の数値解では $c\\approx0.603$．）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 第 1 式を微分して $h'$，$f'$ を代入：\n\\[ h''=N\\Bigl(\\frac{-f'h}{r}+\\frac{(1-f)h'}{r}-\\frac{(1-f)h}{r^2}\\Bigr)=-\\frac{(1-h^2)h}{2}+\\frac{N^2(1-f)^2h}{r^2}-\\frac{N(1-f)h}{r^2}. \\]\n最後の項は $-h'/r$ なので $h''+\\frac1rh'-\\frac{N^2}{r^2}(1-f)^2h+\\frac12(1-h^2)h=0$．\n第 2 式から $f'=\\frac{r}{2N}(1-h^2)$，$f''=\\frac{1}{2N}(1-h^2)-\\frac{r}{N}hh'=\\frac{f'}{r}-(1-f)h^2$．よって $f''-\\frac1rf'+(1-f)h^2=0$．\n\n(2) $h'/h=N(1-f)/r$ より $\\frac{u'}{2}=\\frac{N(1-f)}{r}$，すなわち $r u'=2N(1-f)$．微分して $(ru')'=-2Nf'=-r(1-h^2)=-r(1-e^u)$．$r$ で割ると\n\\[ u''+\\frac1ru'+1-e^u=0 . \\]\n（2 次元ではこれが $\\nabla^2u+1-e^u=0$ の回転対称版．原点のソース $4\\pi N\\delta^2$ は $u\\sim2N\\log r$ として境界条件に入る．）\n\n(3) 代入すると $2N\\log r$ は調和なので消え，$(\\alpha r^2)''+\\frac1r(\\alpha r^2)'=4\\alpha$．$e^u=O(r^{2N})$ は $N\\ge1$ で $r\\to0$ で消えるので，$r^0$ の項から $4\\alpha+1=0$，$\\alpha=-\\tfrac14$．したがって\n\\[ h^2=e^u\\simeq c^2r^{2N}e^{-r^2/4}\\ \\Rightarrow\\ h\\simeq c\\,r^N\\Bigl(1-\\frac{r^2}{8}\\Bigr). \\]\n$f=1-\\frac{ru'}{2N}=1-\\frac{1}{2N}(2N+2\\alpha r^2)=\\frac{r^2}{4N}$．（$e^u$ の寄与は $O(r^{2N+2})$．）定数 $c$ は無限遠の境界条件 $h\\to1$ から決まる大域的な量で，局所展開では決まらない．"
+   }
+  ],
+  "idea": {
+   "tex": "ボゴモルニイ方程式から1変数のタウベス方程式を導き，原点の局所展開ではソース項と非線形項の次数差から係数が普遍的に決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ボゴモルニイ方程式",
+   "タウベス方程式",
+   "渦",
+   "BPS",
+   "級数展開"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-017",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 3,
+  "minutes": 30,
+  "theme": "複素座標によるBPS方程式と逆問題（共形因子の決定）",
+  "topic": "複素座標によるBPS方程式と逆問題（共形因子の決定）",
+  "statement": {
+   "tex": "平面 $z=y_1+iy_2$ 上で $\\partial_z=\\tfrac12(\\partial_1-i\\partial_2)$，$a_{\\bar z}=\\tfrac12(a_1+ia_2)$，$a_z=\\tfrac12(a_1-ia_2)$，$D_{\\bar z}\\varphi=(\\partial_{\\bar z}-ia_{\\bar z})\\varphi$，$B=\\partial_1a_2-\\partial_2a_1$ とする（$a_j$ は実）．\n\\begin{enumerate}\n\\item $f_{z\\bar z}=\\partial_za_{\\bar z}-\\partial_{\\bar z}a_z$ を $B$ で表せ．\n\\item 第 1 ボゴモルニイ方程式 $D_{\\bar z}\\varphi=0$ から，$\\varphi$ の零点の外で $B=-\\tfrac12\\nabla^2\\log|\\varphi|^2$ が成り立つことを示せ．\n\\item 回転対称な配位 $|\\varphi|^2=\\dfrac{r^2}{r^2+c}$（$c>0$）が $D_{\\bar z}\\varphi=0$ を満たすようにゲージ場を選ぶ．$B$ と全磁束を求めよ．さらに，この配位が計量 $\\Omega(dy_1^2+dy_2^2)$ の曲面上の第 2 ボゴモルニイ方程式 $B=\\tfrac\\Omega2(1-|\\varphi|^2)$ の厳密解となるような共形因子 $\\Omega(r)$ とその曲面のガウス曲率 $K=-\\frac{1}{2\\Omega}\\nabla^2\\log\\Omega$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $f_{z\\bar z}=\\tfrac{i}{2}B$．\n(2) 証明（解説参照）．\n(3) $B=\\dfrac{2c}{(r^2+c)^2}$，全磁束 $2\\pi$；$\\Omega=\\dfrac{4}{r^2+c}$，$K=\\dfrac{c}{2(r^2+c)}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $f_{z\\bar z}=\\tfrac14\\bigl[(\\partial_1-i\\partial_2)(a_1+ia_2)-(\\partial_1+i\\partial_2)(a_1-ia_2)\\bigr]=\\tfrac14(2i\\partial_1a_2-2i\\partial_2a_1)=\\tfrac i2B$．\n\n(2) 零点の外で $D_{\\bar z}\\varphi=0$ より $a_{\\bar z}=-i\\partial_{\\bar z}\\log\\varphi$．$a$ が実なので $a_z=\\overline{a_{\\bar z}}=i\\partial_z\\log\\bar\\varphi$．\n\\[ f_{z\\bar z}=-i\\partial_z\\partial_{\\bar z}\\log\\varphi-i\\partial_{\\bar z}\\partial_z\\log\\bar\\varphi=-i\\partial_z\\partial_{\\bar z}\\log|\\varphi|^2=-\\tfrac i4\\nabla^2\\log|\\varphi|^2 . \\]\n(1) と比べて $B=-\\tfrac12\\nabla^2\\log|\\varphi|^2$．\n\n(3) $\\log|\\varphi|^2=\\log r^2-\\log(r^2+c)$．$\\log r^2$ は原点の外で調和（原点で $4\\pi\\delta^2$ だが，$\\varphi$ の零点では磁場はこの公式でなく滑らかに定まる）．$\\nabla^2\\log(r^2+c)=\\frac1r\\bigl(\\frac{2r^2}{r^2+c}\\bigr)'=\\frac{4c}{(r^2+c)^2}$ なので\n\\[ B=\\frac{2c}{(r^2+c)^2},\\qquad \\int B\\,d^2y=\\int_0^\\infty\\frac{2c}{(r^2+c)^2}2\\pi r\\,dr=2\\pi . \\]\n（巻き数 $1$ と整合．$B$ は原点でも滑らか．）\n平面上の第 2 式 $B=\\frac12(1-|\\varphi|^2)=\\frac{c}{2(r^2+c)}$ とは一致しないので平面では解でない．曲面上では\n\\[ \\Omega=\\frac{2B}{1-|\\varphi|^2}=\\frac{2\\cdot2c/(r^2+c)^2}{c/(r^2+c)}=\\frac{4}{r^2+c}. \\]\n$\\nabla^2\\log\\Omega=-\\frac{4c}{(r^2+c)^2}$ より $K=\\frac{r^2+c}{8}\\cdot\\frac{4c}{(r^2+c)^2}=\\frac{c}{2(r^2+c)}$．正の曲率で原点で $\\tfrac12$，遠方で $0$ に近づく（面積は対数発散）．"
+   }
+  ],
+  "idea": {
+   "tex": "第1ボゴモルニイ方程式はゲージ場を|φ|で決めるので，|φ|を与えて第2式から計量を逆算でき，任意の動径配位がある曲面上の厳密なBPS渦になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "複素座標",
+   "ボゴモルニイ方程式",
+   "逆問題",
+   "共形因子",
+   "ガウス曲率"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-018",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 3,
+  "minutes": 30,
+  "theme": "O(3)シグマ模型のランプ解とそのサイズ不定性",
+  "topic": "O(3)シグマ模型のランプ解とそのサイズ不定性",
+  "statement": {
+   "tex": "2 次元平面上の静的 O(3) シグマ模型 $E=\\tfrac12\\int\\partial_i\\boldsymbol\\phi\\cdot\\partial_i\\boldsymbol\\phi\\,d^2x$（$\\boldsymbol\\phi\\cdot\\boldsymbol\\phi=1$）を考える．立体射影 $W=\\dfrac{\\phi_1+i\\phi_2}{1+\\phi_3}$ を用いる．\n\\begin{enumerate}\n\\item ラグランジュ未定乗数を用いて静的場の方程式 $\\nabla^2\\boldsymbol\\phi+(\\partial_i\\boldsymbol\\phi\\cdot\\partial_i\\boldsymbol\\phi)\\boldsymbol\\phi=0$ を導け．\n\\item $W$ が $z=x_1+ix_2$ の正則関数のとき，エネルギー密度が $\\dfrac{4|W'(z)|^2}{(1+|W|^2)^2}$ となることを用いて，$W=z/\\lambda$（$\\lambda>0$）のエネルギーを求め，$\\lambda$ によらないことの物理的意味を述べよ．\n\\item この解のエネルギー密度の 2 次モーメント $\\int r^2\\,\\mathcal E\\,d^2x$ を半径 $L$ で切断して評価し，$L\\to\\infty$ でのふるまいを求めよ．これから，量子化や外部摂動がない限り「ランプの大きさ」がどう扱われるかを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照），乗数 $\\mu=\\partial_i\\boldsymbol\\phi\\cdot\\partial_i\\boldsymbol\\phi$．\n(2) $E=4\\pi$（スケール不変：大きさ $\\lambda$ はゼロモード）．\n(3) $8\\pi\\lambda^2\\bigl[\\log(L/\\lambda)-\\tfrac12\\bigr]+O(\\lambda^4/L^2)\\to\\infty$（対数発散）．大きさのゼロモードは規格化不能．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $E_\\mu=\\int\\bigl[\\tfrac12\\partial_i\\boldsymbol\\phi\\cdot\\partial_i\\boldsymbol\\phi-\\tfrac12\\mu(\\boldsymbol\\phi\\cdot\\boldsymbol\\phi-1)\\bigr]d^2x$ を変分して $-\\nabla^2\\boldsymbol\\phi-\\mu\\boldsymbol\\phi=0$．$\\boldsymbol\\phi\\cdot\\boldsymbol\\phi=1$ を 2 回微分すると $\\boldsymbol\\phi\\cdot\\nabla^2\\boldsymbol\\phi=-\\partial_i\\boldsymbol\\phi\\cdot\\partial_i\\boldsymbol\\phi$．方程式と $\\boldsymbol\\phi$ の内積から $\\mu=\\partial_i\\boldsymbol\\phi\\cdot\\partial_i\\boldsymbol\\phi$，よって $\\nabla^2\\boldsymbol\\phi+(\\partial_i\\boldsymbol\\phi\\cdot\\partial_i\\boldsymbol\\phi)\\boldsymbol\\phi=0$．\n\n(2) $W=z/\\lambda$，$W'=1/\\lambda$ より\n\\[ E=\\int_0^\\infty\\frac{4/\\lambda^2}{(1+r^2/\\lambda^2)^2}2\\pi r\\,dr=4\\pi\\int_0^\\infty\\frac{2s\\,ds}{(1+s^2)^2}=4\\pi . \\]\nこれはトポロジカル下限 $E\\ge4\\pi|N|$（$N=1$）の飽和．2 次元のディリクレ型エネルギーはスケール変換 $x\\to x/\\lambda$ で不変なので（デリックの議論で $E\\to\\lambda^0E$），解の大きさ $\\lambda$ はエネルギーを変えない平坦方向（ゼロモード）となる．\n\n(3) \n\\[ \\int_{r<L}r^2\\mathcal E\\,d^2x=8\\pi\\lambda^2\\int_0^{L/\\lambda}\\frac{s^3ds}{(1+s^2)^2}=4\\pi\\lambda^2\\Bigl[\\log(1+s^2)+\\frac{1}{1+s^2}\\Bigr]_0^{L/\\lambda} \\]\n\\[ =4\\pi\\lambda^2\\Bigl[\\log\\Bigl(1+\\frac{L^2}{\\lambda^2}\\Bigr)+\\frac{1}{1+L^2/\\lambda^2}-1\\Bigr]\\simeq8\\pi\\lambda^2\\Bigl[\\log\\frac L\\lambda-\\frac12\\Bigr]. \\]\n対数発散する．密度の裾が $\\mathcal E\\sim4\\lambda^2/r^4$ と遅いため．同じ理由で大きさ方向の運動エネルギー（$\\dot\\lambda^2$ の係数，$\\int|\\partial_\\lambda\\boldsymbol\\phi|^2d^2x$）も対数発散し，大きさのゼロモードは規格化できない．したがって $\\lambda$ は力学的自由度として扱えず，系の大きさ $L$ による切断や，スカーム型の高次項・ポテンシャル項による安定化が必要になる．"
+   }
+  ],
+  "idea": {
+   "tex": "2次元シグマ模型はスケール不変なのでBPSランプの大きさはゼロモードだが，代数的に遅い裾のためにその慣性が対数発散する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $E$：4π\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "O(3)シグマ模型",
+   "ランプ",
+   "ラグランジュ乗数",
+   "スケール不変性",
+   "ゼロモード"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-019",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 3,
+  "minutes": 30,
+  "theme": "質量項付きスカーム模型の線形化とヘッジホッグの裾",
+  "topic": "質量項付きスカーム模型の線形化とヘッジホッグの裾",
+  "statement": {
+   "tex": "SU(2) 値の場 $U$ に対するスカーム模型（計量 $(+,-,-,-)$，$R_\\mu=U^\\dagger\\partial_\\mu U$）\n\\[ L=\\int\\Bigl[-\\tfrac12\\mathrm{Tr}(R_\\mu R^\\mu)-\\tfrac1{16}\\mathrm{Tr}([R_\\mu,R_\\nu][R^\\mu,R^\\nu])+m^2\\,\\mathrm{Tr}(U-1_2)\\Bigr]d^3x \\]\nを考える．\n\\begin{enumerate}\n\\item $U=\\exp(i\\boldsymbol\\pi\\cdot\\boldsymbol\\tau)$ として $\\boldsymbol\\pi$ の 2 次まででラグランジアン密度を求め，線形化された場の方程式とパイ中間子の質量を求めよ．\n\\item ヘッジホッグ $U=\\exp\\bigl(if(r)\\,\\hat{\\boldsymbol x}\\cdot\\boldsymbol\\tau\\bigr)$ の遠方（$f\\ll1$）で，静的な線形化方程式から $f$ の方程式を導き，$r\\to\\infty$ で減衰する解を求めよ．\n\\item $m\\to0$ の極限で裾がどうなるかを示し，その場が 3 次元の点双極子（パイ中間子場の）と同型であることを説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathcal L\\simeq\\partial_\\mu\\boldsymbol\\pi\\cdot\\partial^\\mu\\boldsymbol\\pi-m^2\\boldsymbol\\pi^2$，$(\\partial_\\mu\\partial^\\mu+m^2)\\boldsymbol\\pi=0$，質量 $m$．\n(2) $f''+\\frac2rf'-\\frac2{r^2}f-m^2f=0$，$f\\propto\\dfrac{(1+mr)e^{-mr}}{r^2}$．\n(3) $f\\to C/r^2$；$\\boldsymbol\\pi=C\\hat{\\boldsymbol x}/r^2=-C\\nabla(1/r)$ は各同位体成分が双極子場．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $U=\\cos|\\boldsymbol\\pi|+i\\hat{\\boldsymbol\\pi}\\cdot\\boldsymbol\\tau\\sin|\\boldsymbol\\pi|\\simeq1+i\\boldsymbol\\pi\\cdot\\boldsymbol\\tau-\\tfrac12\\boldsymbol\\pi^2$．1 次で $R_\\mu\\simeq i\\tau_a\\partial_\\mu\\pi_a$，$\\mathrm{Tr}(\\tau_a\\tau_b)=2\\delta_{ab}$ より $-\\tfrac12\\mathrm{Tr}(R_\\mu R^\\mu)\\simeq\\partial_\\mu\\boldsymbol\\pi\\cdot\\partial^\\mu\\boldsymbol\\pi$．スカーム項は 4 次．$m^2\\mathrm{Tr}(U-1)=2m^2(\\cos|\\boldsymbol\\pi|-1)\\simeq-m^2\\boldsymbol\\pi^2$．よって\n\\[ \\mathcal L\\simeq\\partial_\\mu\\boldsymbol\\pi\\cdot\\partial^\\mu\\boldsymbol\\pi-m^2\\boldsymbol\\pi^2\\ \\Rightarrow\\ (\\partial_\\mu\\partial^\\mu+m^2)\\pi_a=0 , \\]\nクライン・ゴルドン方程式で質量 $m$．\n\n(2) 遠方で $\\boldsymbol\\pi=f(r)\\hat{\\boldsymbol x}$．静的方程式 $\\nabla^2\\boldsymbol\\pi=m^2\\boldsymbol\\pi$．$f(r)\\hat x_a$ は $l=1$ の成分なので $\\nabla^2(f\\hat x_a)=\\bigl(f''+\\frac2rf'-\\frac{2}{r^2}f\\bigr)\\hat x_a$．\n\\[ f''+\\frac2rf'-\\frac2{r^2}f-m^2f=0 . \\]\nこれは変形球ベッセル方程式（$l=1$）で，減衰解は $k_1(mr)\\propto\\frac{e^{-mr}}{mr}\\bigl(1+\\frac1{mr}\\bigr)$，すなわち\n\\[ f=C\\frac{(1+mr)e^{-mr}}{r^2}. \\]\n（代入すると恒等的に $0$ になることが確かめられる．）\n\n(3) $m\\to0$ で $f\\to C/r^2$（$r^s$ 型で $s^2+s-2=0$ の減衰解 $s=-2$）．このとき $\\pi_a=Cx_a/r^3=-C\\partial_a(1/r)$ で，各成分 $\\pi_a$ は方向 $a$ を向いた点双極子のポテンシャル（ラプラス方程式の $l=1$ 解）．スカーミオンは遠方から見ると 3 つの直交する双極子（スピンと同位体スピンの方向が固定された）として振る舞い，2 つのスカーミオンの漸近相互作用は双極子間相互作用（$\\propto1/R^3$，$m>0$ では湯川型に指数減衰）で与えられる．"
+   }
+  ],
+  "idea": {
+   "tex": "スカーム場を真空まわりで線形化するとパイ中間子のクライン・ゴルドン方程式になり，ヘッジホッグの裾はl=1の湯川型（m→0で双極子）になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "スカーム模型",
+   "パイ中間子",
+   "線形化",
+   "ヘッジホッグ",
+   "湯川ポテンシャル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-020",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 3,
+  "minutes": 25,
+  "theme": "高次項・質量項を含むデリックの定理とビリアル関係",
+  "topic": "高次項・質量項を含むデリックの定理とビリアル関係",
+  "statement": {
+   "tex": "3 次元の静的エネルギーが $E=E_2+E_4+E_6+E_0$ と分解される場の理論を考える．$E_2$ は 2 階微分項，$E_4$ は 4 階微分項（スカーム項），$E_6$ は 6 階微分項，$E_0$ は微分を含まないポテンシャル項で，いずれも非負とする．\n\\begin{enumerate}\n\\item 静的解に対して $\\boldsymbol x\\to\\boldsymbol x/\\ell$ のスケール変換を考え，各項の $\\ell$ 依存性から解の満たすビリアル関係式を導け．\n\\item $E_6=0$ とし，ある試行関数族で $E_2=a\\ell$，$E_4=b/\\ell$，$E_0=c\\ell^3$（$a,b,c>0$）と書けたとする．$c$ が小さいとき，エネルギー最小の $\\ell_*$ と最小エネルギー $E_*$ を $c$ の 1 次まで求めよ．\n\\item $a=1$，$b=2$，$c=0.01$ のとき (2) の近似値を求め，厳密な数値最小化の結果と比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_2-E_4-3E_6+3E_0=0$．\n(2) $\\ell_*\\simeq\\sqrt{b/a}\\bigl(1-\\frac{3bc}{2a^2}\\bigr)$，$E_*\\simeq2\\sqrt{ab}+c\\,(b/a)^{3/2}$．\n(3) 近似 $\\ell_*\\approx1.3718$，$E_*\\approx2.8567$；厳密 $\\ell_*\\approx1.3757$，$E_*\\approx2.8555$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol\\phi_\\ell(\\boldsymbol x)=\\boldsymbol\\phi(\\boldsymbol x/\\ell)$ とすると $d^3x$ から $\\ell^3$，各微分から $\\ell^{-1}$ が出るので\n\\[ E(\\ell)=\\ell E_2+\\ell^{-1}E_4+\\ell^{-3}E_6+\\ell^3E_0 . \\]\n解はあらゆる変分に対して停留なので $dE/d\\ell|_{\\ell=1}=0$：\n\\[ E_2-E_4-3E_6+3E_0=0 . \\]\n（$E_6=E_0=0$ なら $E_2=E_4$．$E_4=E_6=0$ では非自明解は存在しない．）\n\n(2) $E(\\ell)=a\\ell+b/\\ell+c\\ell^3$．$E'(\\ell)=a-b/\\ell^2+3c\\ell^2=0$．$\\ell=\\ell_0(1+\\epsilon)$，$\\ell_0=\\sqrt{b/a}$ とし $c$ の 1 次で $a-a(1-2\\epsilon)+3c\\ell_0^2=0$ より $\\epsilon=-\\frac{3bc}{2a^2}$．最小値は停留点なので 1 次の $\\ell$ のずれは寄与せず\n\\[ E_*=E(\\ell_0)+O(c^2)=2\\sqrt{ab}+c\\Bigl(\\frac ba\\Bigr)^{3/2}. \\]\n質量項は解を縮める（$\\ell_*<\\ell_0$）．\n\n(3) $\\ell_0=\\sqrt2=1.41421$，$\\epsilon=-0.03$ で $\\ell_*\\approx1.3718$；$E_*\\approx2\\sqrt2+0.01\\cdot2^{3/2}=2.82843+0.02828=2.8567$．数値最小化では $\\ell_*=1.3757$，$E_*=2.8555$．エネルギーの誤差は $O(c^2)$ の $10^{-3}$ 程度，$\\ell_*$ の誤差は $O(c^2)$ の $4\\times10^{-3}$ 程度で整合している．"
+   }
+  ],
+  "idea": {
+   "tex": "スケール変換に対する停留性から各項の比が決まり（デリック），試行関数族では質量項による解の収縮を摂動的に評価できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "デリックの定理",
+   "ビリアル定理",
+   "スカーム模型",
+   "スケール変換",
+   "摂動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 3,
+  "minutes": 30,
+  "theme": "O(3)シグマ模型のランプのエネルギー分布",
+  "topic": "O(3)シグマ模型のランプのエネルギー分布",
+  "statement": {
+   "tex": "平面 $\\mathbb{R}^2$（複素座標 $z=x_1+ix_2$, $r=|z|$）から単位球面 $S^2$ への写像 $\\boldsymbol{\\phi}$ を，立体射影座標 $u(z,\\bar z)$ を用いて\n\\[ \\phi^1+i\\phi^2=\\frac{2u}{1+|u|^2},\\qquad \\phi^3=\\frac{1-|u|^2}{1+|u|^2} \\]\nと表す．静的エネルギーは $E=\\frac12\\int\\partial_j\\phi^a\\partial_j\\phi^a\\,d^2x$ である．\n\\begin{enumerate}\n\\item $u$ が $z$ の正則関数のとき，エネルギー密度が $\\mathcal{E}=\\dfrac{4|u'(z)|^2}{(1+|u|^2)^2}$ となることを示せ．\n\\item $u=c\\,z^k$（$c>0$, $k$ は正の整数）とする．原点中心の半径 $R$ の円板内のエネルギー $E(R)$ を求め，全エネルギーと，全エネルギーのちょうど半分を含む半径 $R_{1/2}$ を求めよ．\n\\item 同じ $u=cz^k$ について，$S^2$ 上の一般の点の逆像の個数から写像度 $N$ を求め，$E=4\\pi N$ が成り立つことを確かめよ．また $k$ を固定して $c\\to\\infty$ としたとき，エネルギー密度がどうなるかを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathcal{E}=4|u'|^2/(1+|u|^2)^2$．　(2) $E(R)=\\dfrac{4\\pi k\\,c^2R^{2k}}{1+c^2R^{2k}}$，全エネルギー $4\\pi k$，$R_{1/2}=c^{-1/k}$．　(3) $N=k$，$E=4\\pi k$．$c\\to\\infty$ で $R_{1/2}\\to0$ となり，エネルギーは原点に集中（全エネルギーは不変）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol{\\phi}$ は $u$ の関数で，$S^2$ 上の誘導計量は立体射影で $ds^2=\\dfrac{4\\,du\\,d\\bar u}{(1+|u|^2)^2}$ である．したがって\n\\[ \\partial_j\\phi^a\\partial_j\\phi^a=\\frac{4}{(1+|u|^2)^2}\\,\\partial_ju\\,\\partial_j\\bar u . \\]\n$u$ が正則なら $\\partial_1u=u'$, $\\partial_2u=iu'$ なので $\\partial_ju\\partial_j\\bar u=|u'|^2+|iu'|^2=2|u'|^2$．よって $\\mathcal{E}=\\frac12\\cdot\\frac{8|u'|^2}{(1+|u|^2)^2}=\\frac{4|u'|^2}{(1+|u|^2)^2}$．\n(2) $u'=ckz^{k-1}$ より $\\mathcal{E}=\\dfrac{4c^2k^2r^{2k-2}}{(1+c^2r^{2k})^2}$．$w=c^2r^{2k}$ と置くと $dw=2kc^2r^{2k-1}dr$ なので\n\\[ E(R)=\\int_0^R2\\pi r\\,\\mathcal{E}\\,dr=4\\pi k\\int_0^{c^2R^{2k}}\\frac{dw}{(1+w)^2}=\\frac{4\\pi k\\,c^2R^{2k}}{1+c^2R^{2k}} . \\]\n$R\\to\\infty$ で $E=4\\pi k$．$E(R_{1/2})=2\\pi k$ より $c^2R_{1/2}^{2k}=1$，すなわち $R_{1/2}=c^{-1/k}$．\n(3) $S^2$ 上の一般の点（$u=w_0\\neq0,\\infty$）の逆像は $cz^k=w_0$ の解で $k$ 個．正則写像は向きを保つので各逆像の符号は $+1$，$N=k$．よって $E=4\\pi k=4\\pi N$（ボゴモリニー下限の飽和）．$c\\to\\infty$ では $R_{1/2}=c^{-1/k}\\to0$ でランプは原点に縮み，密度のピーク $\\sim c^{2/k}$ が発散するが全エネルギー $4\\pi k$ は変わらない（スケール不変性によるモジュライ）．"
+   }
+  ],
+  "idea": {
+   "tex": "立体射影の計量でエネルギー密度が書け，変数変換で円板内エネルギーが閉じた形になる．半分を含む半径がスケールモジュライそのもの．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "O(3)シグマ模型",
+   "ランプ",
+   "ボゴモリニー",
+   "写像度",
+   "スケールモジュライ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-022",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 3,
+  "minutes": 25,
+  "theme": "インスタントン数と作用の半径分布",
+  "topic": "インスタントン数と作用の半径分布",
+  "statement": {
+   "tex": "$\\mathbb{R}^4$ 上の $SU(2)$ 反自己双対ゲージ場で，作用密度が\n\\[ \\sum_{a,b}\\mathrm{Tr}(F_{ab}F_{ab})=-\\frac{96\\,\\rho^4}{(r^2+\\rho^2)^4}\\qquad(r=|x|,\\ \\rho>0) \\]\nとなるものを考える（$F=\\frac12F_{ab}dx^a\\wedge dx^b$，$\\varepsilon_{1234}=1$）．\n\\begin{enumerate}\n\\item $\\mathrm{Tr}(F\\wedge F)$ を $\\sum\\mathrm{Tr}(F_{ab}F_{ab})$ と体積形式で表し，$k=\\dfrac{1}{8\\pi^2}\\displaystyle\\int_{\\mathbb{R}^4}\\mathrm{Tr}(F\\wedge F)$ を陽な積分で求めよ．$\\rho$ に依存するか．\n\\item 半径 $R$ の球内に含まれる作用の割合 $f(R)$ を求めよ．\n\\item 作用のちょうど半分を含む半径を求めよ．また $R=3\\rho$ のとき $f$ はいくらか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathrm{Tr}(F\\wedge F)=-\\frac12\\sum\\mathrm{Tr}(F_{ab}F_{ab})\\,d^4x$，$k=1$（$\\rho$ に依らない）．　(2) $f(R)=\\dfrac{R^4(R^2+3\\rho^2)}{(R^2+\\rho^2)^3}$．　(3) $R_{1/2}=\\rho$；$f(3\\rho)=\\dfrac{81\\cdot12}{1000}=0.972$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 一般に $F\\wedge{*F}=\\frac12F_{ab}F_{ab}\\,d^4x$（成分の積として）．反自己双対 ${*F}=-F$ より\n\\[ \\mathrm{Tr}(F\\wedge F)=-\\mathrm{Tr}(F\\wedge{*F})=-\\tfrac12\\textstyle\\sum\\mathrm{Tr}(F_{ab}F_{ab})\\,d^4x=\\dfrac{48\\rho^4}{(r^2+\\rho^2)^4}d^4x . \\]\n$d^4x=2\\pi^2r^3dr$（$\\mathrm{Vol}(S^3)=2\\pi^2$）．$u=r^2$ として $\\int_0^\\infty\\frac{r^3dr}{(r^2+\\rho^2)^4}=\\frac12\\int_0^\\infty\\frac{u\\,du}{(u+\\rho^2)^4}=\\frac12\\cdot\\frac{\\Gamma(2)\\Gamma(2)}{\\Gamma(4)}\\rho^{-4}=\\frac{1}{12\\rho^4}$．よって\n\\[ \\int\\mathrm{Tr}(F\\wedge F)=2\\pi^2\\cdot48\\rho^4\\cdot\\frac{1}{12\\rho^4}=8\\pi^2,\\qquad k=1 . \\]\n$\\rho$ には依らない（位相不変量；$\\rho$ はスケールモジュライ）．\n(2) $f(R)=12\\rho^4\\int_0^R\\frac{r^3dr}{(r^2+\\rho^2)^4}$．$u=r^2$ で $6\\rho^4\\int_0^{R^2}\\frac{u\\,du}{(u+\\rho^2)^4}$，$\\int\\frac{u\\,du}{(u+a)^4}=-\\frac{1}{2(u+a)^2}+\\frac{a}{3(u+a)^3}$ を用いて整理すると\n\\[ f(R)=\\frac{R^4(R^2+3\\rho^2)}{(R^2+\\rho^2)^3}. \\]\n(3) $R=\\rho$ で $f=\\frac{1\\cdot4}{8}=\\frac12$．よって $R_{1/2}=\\rho$．$R=3\\rho$ では $f=\\frac{81\\cdot12}{10^3}=0.972$．（作用は $r^{-8}$ で減衰し $\\rho$ の数倍内にほぼ収まる．）"
+   }
+  ],
+  "idea": {
+   "tex": "インスタントン数がサイズ ρ に依らないことを陽に確認し，作用の半分を含む半径がちょうど ρ になるという具体的な描像を得る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "インスタントン数",
+   "第2チャーン数",
+   "BPST",
+   "作用密度",
+   "スケールモジュライ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-023",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 3,
+  "minutes": 30,
+  "theme": "B・L・B−Lの異常とB−Lのゲージ化条件",
+  "topic": "B・L・B−Lの異常とB−Lのゲージ化条件",
+  "statement": {
+   "tex": "標準模型の1世代を左巻きワイル場 $Q(3,2)_{1/6}$，$u^c(\\bar3,1)_{-2/3}$，$d^c(\\bar3,1)_{1/3}$，$L(1,2)_{-1/2}$，$e^c(1,1)_{1}$（下付きは超電荷 $Y$）で書く．必要なら右巻きニュートリノ $\\nu^c(1,1)_0$ を加える．バリオン数は $Q:\\frac13,\\ u^c,d^c:-\\frac13$，レプトン数は $L:1,\\ e^c,\\nu^c:-1$．\n\\begin{enumerate}\n\\item 大域的カレント $B^\\mu$，$L^\\mu$，$(B-L)^\\mu$ について，$SU(2)_L^2$ および $U(1)_Y^2$ との混合異常の係数を1世代あたり求め，どれが異常をもつか答えよ．$SU(2)$ インスタントン1個（3世代）で $B$ と $L$ はいくら変化するか．\n\\item $U(1)_{B-L}$ をゲージ化するには，さらに $[U(1)_{B-L}]^3$，重力$^2\\times U(1)_{B-L}$，$U(1)_Y\\times U(1)_{B-L}^2$ の異常が消える必要がある．$\\nu^c$ がない場合とある場合でこれらを計算せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $SU(2)^2$：$B$ も $L$ も $\\frac12$，$B-L$ は0．$U(1)_Y^2$：$B$ も $L$ も $-\\frac12$，$B-L$ は0．$B,L$ は異常をもち $B-L$ は異常なし．インスタントン1個で $\\Delta B=\\Delta L=3$．\n(2) $\\nu^c$ なし：$[B-L]^3=-1$，重力 $=-1$，$Y(B-L)^2=0$（1世代あたり）．$\\nu^c$ あり：すべて0．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $SU(2)^2X$ 異常は二重項について $\\sum T(\\mathbf 2)X=\\frac12\\sum X$（色の多重度を含む）．$B$：$Q$ のみ，$3\\times\\frac12\\times\\frac13=\\frac12$．$L$：$L$ のみ，$\\frac12\\times1=\\frac12$．$B-L$：$\\frac12-\\frac12=0$．\n$U(1)_Y^2X$ 異常は $\\sum(\\text{次元})Y^2X$．$B$：$6\\cdot\\frac1{36}\\cdot\\frac13+3\\cdot\\frac49\\cdot(-\\frac13)+3\\cdot\\frac19\\cdot(-\\frac13)=\\frac1{18}-\\frac49-\\frac19=-\\frac12$．$L$：$2\\cdot\\frac14\\cdot1+1\\cdot1\\cdot(-1)=-\\frac12$．$B-L$：0．$SU(3)^2$ との異常は $B$ について $Q$ と $u^c,d^c$ が打ち消し，$L$ は色をもたないので0．\nよって $B$ と $L$ は同じ異常をもち，$\\partial_\\mu B^\\mu=\\partial_\\mu L^\\mu\\propto n_g\\,\\mathrm{tr}W\\tilde W$，$B-L$ は保存する．インスタントン（巻き付き数1）は各 $SU(2)$ 二重項（$Q$ の3色と $L$）に1個ずつゼロモードを作るので，1世代あたり $\\Delta B=3\\times\\frac13=1$，$\\Delta L=1$．3世代で $\\Delta B=\\Delta L=3$（$\\Delta(B-L)=0$）．\n\n\\textbf{(2)} $X=B-L$：$Q:\\frac13$（6成分），$u^c,d^c:-\\frac13$（各3），$L:-1$（2），$e^c:1$，$\\nu^c:1$．\n$\\nu^c$ なし：$[X]^3=6\\cdot\\frac1{27}-6\\cdot\\frac1{27}-2+1=-1$，重力 $=\\sum X=2-2-2+1=-1$，$\\sum YX^2=6\\cdot\\frac16\\cdot\\frac19+3(-\\frac23)\\frac19+3\\cdot\\frac13\\cdot\\frac19+2(-\\frac12)\\cdot1+1\\cdot1\\cdot1=\\frac19-\\frac29+\\frac19-1+1=0$．\n$\\nu^c$（$Y=0$，$X=1$）を加えると $[X]^3$ と重力に $+1$ ずつ加わり，すべて0になる．したがって $B-L$ は大域的には（$SU(2),U(1)_Y$ に対して）常に異常がないが，ゲージ化するには右巻きニュートリノが各世代に1個必要である．これは $SO(10)$ の16次元表現にちょうど $\\nu^c$ が含まれることと整合する．"
+   }
+  ],
+  "idea": {
+   "tex": "B と L は SU(2)・U(1)_Y に対して同一の異常をもつので B−L だけが保存し，B−L のゲージ化は右巻きニュートリノの存在を要求する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "量子異常",
+   "バリオン数",
+   "レプトン数",
+   "B-L",
+   "右巻きニュートリノ",
+   "インスタントン"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-024",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 3,
+  "minutes": 30,
+  "theme": "π0→γγ の色数依存性と η8→γγ",
+  "topic": "π0→γγ の色数依存性と η8→γγ",
+  "statement": {
+   "tex": "軸性異常の整合から，中性擬スカラー $P$ と光子の有効結合は\n\\[ \\mathcal L=\\frac{c_P}{4}P\\,F_{\\mu\\nu}\\tilde F^{\\mu\\nu},\\quad\\tilde F^{\\mu\\nu}=\\frac12\\epsilon^{\\mu\\nu\\rho\\sigma}F_{\\rho\\sigma},\\quad c_P=\\frac{\\alpha}{\\pi f}\\mathcal A_P,\\quad\\mathcal A_P=N_c\\,\\mathrm{tr}(Q^2t_P) \\]\nで与えられる（$f\\approx92$ MeV，$Q$ はクォーク電荷行列，$\\pi^0$ では $t_P=\\mathrm{diag}(1,-1,0)$，$\\eta_8$ では $t_P=\\mathrm{diag}(1,1,-2)/\\sqrt3$）．\n\\begin{enumerate}\n\\item $\\Gamma(P\\to\\gamma\\gamma)=c_P^2m_P^3/(64\\pi)$ を示し，$\\pi^0$ について数値を求めよ（$m_\\pi=134.98$ MeV，$f=92.07$ MeV）．\n\\item 色数 $N_c$ を一般にしたとき，ゲージ異常の相殺と整合する電荷は $Q_u=\\frac12(1+\\frac1{N_c})$，$Q_d=\\frac12(-1+\\frac1{N_c})$ である．このとき $\\mathcal A_{\\pi^0}$ を計算せよ．電荷を $2/3,-1/3$ に固定した場合と比べ，$\\pi^0\\to\\gamma\\gamma$ が「色数を数える」証拠と言えるか議論せよ．\n\\item $\\Gamma(\\eta_8\\to\\gamma\\gamma)/\\Gamma(\\pi^0\\to\\gamma\\gamma)$ を求め，$m_\\eta=547.86$ MeV で数値を示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Gamma=\\dfrac{\\alpha^2m_\\pi^3}{64\\pi^3f^2}\\mathcal A^2$，$\\mathcal A=1$ で $\\approx7.8$ eV．\n(2) $\\mathcal A_{\\pi^0}=N_c(Q_u^2-Q_d^2)=N_c(Q_u+Q_d)(Q_u-Q_d)=1$（$N_c$ によらない）．固定電荷なら $N_c/3$．よって単独では色数の証拠にならない．\n(3) $\\dfrac13\\Big(\\dfrac{m_\\eta}{m_\\pi}\\Big)^3\\approx22.3$（$\\Gamma(\\eta_8)\\approx0.17$ keV）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $\\frac{c}{4}PF\\tilde F=\\frac c8P\\epsilon^{\\mu\\nu\\rho\\sigma}F_{\\mu\\nu}F_{\\rho\\sigma}=\\frac c2P\\epsilon^{\\mu\\nu\\rho\\sigma}\\partial_\\mu A_\\nu\\partial_\\rho A_\\sigma$．2つの光子の割り当てで2倍になり $|\\mathcal M|=c\\,|\\epsilon^{\\mu\\nu\\rho\\sigma}k_{1\\mu}\\varepsilon^*_{1\\nu}k_{2\\rho}\\varepsilon^*_{2\\sigma}|$．偏極和は $\\sum|\\epsilon k_1\\varepsilon_1k_2\\varepsilon_2|^2=2(k_1\\cdot k_2)^2=m_P^4/2$．同種粒子の因子 $\\frac12$ を含め\n\\[ \\Gamma=\\frac12\\cdot\\frac{1}{2m_P}\\cdot\\frac{1}{8\\pi}\\cdot c^2\\frac{m_P^4}{2}=\\frac{c^2m_P^3}{64\\pi}=\\frac{\\alpha^2m_P^3}{64\\pi^3f^2}\\mathcal A_P^2 . \\]\n$\\pi^0$：$\\mathcal A=3(\\frac49-\\frac19)=1$．$\\alpha=1/137.036$ で $\\Gamma=7.78$ eV（実験値約 7.8 eV とよく一致）．\n\n\\textbf{(2)} $Q_u+Q_d=\\frac1{N_c}$，$Q_u-Q_d=1$ より $\\mathcal A_{\\pi^0}=N_c\\cdot\\frac1{N_c}\\cdot1=1$．$N_c$ によらない．電荷を $\\frac23,-\\frac13$ に固定すると $\\mathcal A=N_c/3$ で $\\Gamma\\propto N_c^2$ となり，実験との一致は $N_c=3$ を支持するように見える．しかし，標準模型を一般の $N_c$ で異常のない理論にすると電荷自体が $N_c$ に依存し（例えば $N_c$ 個のクォークからなる陽子 $\\frac{N_c+1}{2}u+\\frac{N_c-1}{2}d$ の電荷はちょうど1になる），$N_c$ 依存性が完全に打ち消し合う．したがって $\\pi^0\\to\\gamma\\gamma$ 単独では色数の証拠にならない．\n\n\\textbf{(3)} $\\mathcal A_{\\eta_8}=\\frac{N_c}{\\sqrt3}(Q_u^2+Q_d^2-2Q_s^2)=\\frac{3}{\\sqrt3}\\cdot\\frac{4+1-2}{9}=\\frac1{\\sqrt3}$（$Q_s=Q_d$ の一般 $N_c$ 電荷でも $\\frac{N_c(Q_u^2-Q_d^2)}{\\sqrt3}=\\frac1{\\sqrt3}$）．$f_\\eta=f_\\pi$ とすれば\n\\[ \\frac{\\Gamma(\\eta_8)}{\\Gamma(\\pi^0)}=\\frac13\\Big(\\frac{m_\\eta}{m_\\pi}\\Big)^3=\\frac13(4.059)^3=22.3 . \\]\n$\\Gamma(\\eta)\\approx0.17$ keV となり，実験値約 0.52 keV より小さい．これは $\\eta$--$\\eta'$ 混合（$\\eta$ に1重項成分が混ざる）と $f_8\\ne f_\\pi$ の効果であり，1重項の異常（$U(1)_A$ 問題）とも関係する．"
+   }
+  ],
+  "idea": {
+   "tex": "π0→γγ の振幅は異常係数 N_c(Q_u^2-Q_d^2) で決まるが，ゲージ異常相殺と整合する電荷を使うと N_c 依存性が消える．η8 との比はフレーバー構造だけで決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "π0→γγ",
+   "軸性異常",
+   "色数",
+   "η中間子",
+   "異常整合"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-025",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 3,
+  "minutes": 25,
+  "theme": "インスタントンの作用密度分布",
+  "topic": "インスタントンの作用密度分布",
+  "statement": {
+   "tex": "ユークリッド 4 次元の $SU(2)$ インスタントン（大きさ $\\rho$）の場の強さは\n\\[ F^a_{\\mu\\nu}=-\\frac{4}{g}\\frac{\\rho^2\\,\\eta^a_{\\mu\\nu}}{(x^2+\\rho^2)^2} \\]\nで与えられる（$\\eta^a_{\\mu\\nu}$ は 't Hooft 記号，$\\eta^a_{\\mu\\nu}\\eta^b_{\\mu\\nu}=4\\delta^{ab}$）．作用は $S=\\frac14\\int d^4x\\,F^a_{\\mu\\nu}F^a_{\\mu\\nu}$ とする．\n\\begin{enumerate}\n\\item 作用密度 $s(r)$（$r=|x|$）を求め，$S=8\\pi^2/g^2$ を確かめよ．\n\\item 半径 $R$ の 4 次元球内に含まれる作用の割合 $F(R)$ を求め，作用のちょうど半分が $R=\\rho$ の内側にあることを示せ．\n\\item 作用密度で重みをつけた平均 $\\langle r^2\\rangle$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $s(r)=\\dfrac{48\\rho^4}{g^2(r^2+\\rho^2)^4}$，$S=8\\pi^2/g^2$．　(2) $F(R)=\\dfrac{R^4(R^2+3\\rho^2)}{(R^2+\\rho^2)^3}$，$F(\\rho)=1/2$．　(3) $\\langle r^2\\rangle=2\\rho^2$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $F^aF^a=\\frac{16\\rho^4}{g^2(x^2+\\rho^2)^4}\\eta^a_{\\mu\\nu}\\eta^a_{\\mu\\nu}=\\frac{16\\cdot12\\rho^4}{g^2(x^2+\\rho^2)^4}$ なので $s=\\frac{48\\rho^4}{g^2(r^2+\\rho^2)^4}$．$d^4x=2\\pi^2r^3dr$ で，$\\int_0^\\infty\\frac{r^3dr}{(r^2+\\rho^2)^4}=\\frac12\\int_0^\\infty\\frac{t\\,dt}{(t+\\rho^2)^4}=\\frac{1}{12\\rho^4}$．よって $S=\\frac{48}{g^2}\\cdot2\\pi^2\\cdot\\frac1{12}=\\frac{8\\pi^2}{g^2}$．\n\n(2) $t=r^2$ として $\\int_0^{R^2}\\frac{t\\,dt}{(t+\\rho^2)^4}=\\left[-\\frac{1}{2(t+\\rho^2)^2}+\\frac{\\rho^2}{3(t+\\rho^2)^3}\\right]_0^{R^2}$．全体の $\\frac{1}{6\\rho^4}$ で割って整理すると\n\\[ F(R)=1-\\frac{3\\rho^4}{(R^2+\\rho^2)^2}+\\frac{2\\rho^6}{(R^2+\\rho^2)^3}=\\frac{R^4(R^2+3\\rho^2)}{(R^2+\\rho^2)^3}. \\]\n$R=\\rho$ で $F=\\frac{1\\cdot4}{8}=\\frac12$．\n\n(3) $\\langle r^2\\rangle=\\frac{\\int r^5(r^2+\\rho^2)^{-4}dr}{\\int r^3(r^2+\\rho^2)^{-4}dr}$．$\\int_0^\\infty\\frac{t^2dt}{2(t+\\rho^2)^4}=\\frac{1}{6\\rho^2}$ と $\\frac{1}{12\\rho^4}$ の比で $\\langle r^2\\rangle=2\\rho^2$．$s\\propto r^{-8}$ の速い減衰のため有限となる．"
+   }
+  ],
+  "idea": {
+   "tex": "インスタントンの作用密度は (x^2+ρ^2)^{-4} 型で，ρ がちょうど作用の半分を含む半径という明確な「大きさ」の意味を持つ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $s(r)$：48ρ^4/(g^2(r^2+ρ^2)^4) ; $S$：8π^2/g^2\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "インスタントン",
+   "ヤン・ミルズ理論",
+   "'t Hooft記号",
+   "作用密度"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-026",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 3,
+  "minutes": 30,
+  "theme": "カイラルU(1)理論の異常相殺と質量獲得",
+  "topic": "カイラルU(1)理論の異常相殺と質量獲得",
+  "statement": {
+   "tex": "$N$ 個の左巻き Weyl フェルミオン（整数電荷 $q_i\\neq0$）をもつ $U(1)$ ゲージ理論を考える．ゲージ異常と混合重力異常が消えるには $\\sum_iq_i^3=0$，$\\sum_iq_i=0$ が必要である．「カイラル」とは，$q$ と $-q$ の組（ベクトル的な対）を一つも含まないこととする．\n\\begin{enumerate}\n\\item $N=3$ および $N=4$ ではカイラルな解が存在しないことを示せ．\n\\item $N=5$ の電荷 $(1,5,-7,-8,9)$ が両条件を満たすカイラルな解であることを確かめよ．\n\\item この理論に電荷 $2$ の複素スカラー $\\varphi$ を加え，$\\langle\\varphi\\rangle\\neq0$ とする．ゲージ不変な湯川結合 $\\varphi\\psi_i\\psi_j$，$\\bar\\varphi\\psi_i\\psi_j$ によって質量を得られないフェルミオンは何個残るか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $N=3$：$\\sum q^3=3q_1q_2q_3=0$ で必ずどれかが 0．$N=4$：$\\sum q^3=-3(q_1+q_2)(q_2+q_3)(q_3+q_1)$ で必ずベクトル的な対ができる．　(2) 和 0，3 乗和 $1+125-343-512+729=0$．　(3) 2 個．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $N=3$：$q_3=-(q_1+q_2)$ を代入すると $q_1^3+q_2^3-(q_1+q_2)^3=-3q_1q_2(q_1+q_2)=3q_1q_2q_3$．これが 0 ならある $q_i=0$ で仮定に反する．\n$N=4$：$q_4=-(q_1+q_2+q_3)$ で $q_1^3+q_2^3+q_3^3-(q_1+q_2+q_3)^3=-3(q_1+q_2)(q_2+q_3)(q_3+q_1)$．0 なら例えば $q_1=-q_2$，すると $q_3=-q_4$ で全体がベクトル的．\n\n(2) $1+5-7-8+9=0$，$1+125-343-512+729=0$．$\\pm$ の組 $\\{1,5,7,8,9\\}$ に重複が無いのでカイラル（実はこれが最大電荷を最小にする $N=5$ の解である）．\n\n(3) 2 つの左巻きフェルミオンのローレンツ不変な積 $\\psi_i\\psi_j$ は電荷 $q_i+q_j$ をもつので，$\\varphi$（電荷 2）と組めるのは $q_i+q_j=-2$，$\\bar\\varphi$ と組めるのは $q_i+q_j=2$ の組．該当するのは $(1,1)$：和 2，$(-7,9)$：和 2，$(5,-7)$：和 $-2$ のみ．質量行列（基底 $\\psi_1,\\psi_5,\\psi_{-7},\\psi_{-8},\\psi_9$）は\n\\[ \\begin{pmatrix}m_1&0&0&0&0\\\\0&0&a&0&0\\\\0&a&0&0&b\\\\0&0&0&0&0\\\\0&0&b&0&0\\end{pmatrix} \\]\nで階数 3．$\\psi_{-8}$ と，$\\{\\psi_5,\\psi_9\\}$ のうち $b\\psi_5-a\\psi_9$ 方向の組合せが質量 0 で残り，計 2 個．"
+   }
+  ],
+  "idea": {
+   "tex": "カイラルな異常フリー U(1) 理論は N=5 で初めて現れる．荷電スカラーによるヒッグス化で質量を得るかどうかは電荷の和の組合せで決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 2個"
+  },
+  "methods": [],
+  "tags": [
+   "ゲージ異常",
+   "重力異常",
+   "カイラル理論",
+   "湯川結合"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-027",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 3,
+  "minutes": 30,
+  "theme": "バリオン数・レプトン数の異常とスファレロン",
+  "topic": "バリオン数・レプトン数の異常とスファレロン",
+  "statement": {
+   "tex": "$N_g$ 世代の標準模型（右巻きニュートリノなし）は古典的に $U(1)_B$ と各世代のレプトン数 $U(1)_{L_i}$（$i=1,\\dots,N_g$）の大域対称性をもつ（クォークの $B=1/3$）．異常係数を，左巻き Weyl 場の和から右巻き Weyl 場の和を引いたものとして定義する．\n\\begin{enumerate}\n\\item $SU(2)^2$-$U(1)_X$ 異常 $\\sum_{\\text{二重項}}X\\,T(F)$（$T(F)=1/2$）と $U(1)_Y^2$-$U(1)_X$ 異常 $\\sum XY^2$ を，$X=B$ および $X=L_i$ について求めよ．\n\\item $aB+\\sum_ib_iL_i$ が異常をもたない条件を求め，量子論で生き残る連続な大域 $U(1)$ 対称性の数を答えよ．\n\\item $SU(2)$ インスタントン 1 個の過程での $\\Delta B$ と $\\Delta L_i$ を求め（$N_g=3$），陽子崩壊 $p\\to e^+\\pi^0$ がこの非摂動効果で起こりうるかを判定せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $SU(2)^2B=N_g/2$，$SU(2)^2L_i=1/2$；$Y^2B=-N_g/2$，$Y^2L_i=-1/2$．　(2) $aN_g+\\sum_ib_i=0$；$N_g$ 個（例：$B-L$，$L_i-L_j$）．　(3) $\\Delta B=3$，$\\Delta L_e=\\Delta L_\\mu=\\Delta L_\\tau=1$（反インスタントンで符号反転）．$\\Delta B=1$ の陽子崩壊は起こらない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $SU(2)^2$：二重項は $Q_L$（色 $N_c=3$ 個，$B=1/3$）と $L_L$．1 世代あたり $B$：$3\\cdot\\frac13\\cdot\\frac12=\\frac12$，$N_g$ 世代で $N_g/2$．$L_i$：$1\\cdot\\frac12=\\frac12$．\n$Y^2$：1 世代で $B$：$Q_L$ $6\\cdot\\frac13\\cdot\\frac1{36}=\\frac1{18}$，$u_R$ $-3\\cdot\\frac13\\cdot\\frac49=-\\frac49$，$d_R$ $-3\\cdot\\frac13\\cdot\\frac19=-\\frac19$．合計 $\\frac{1}{18}-\\frac{10}{18}=-\\frac12$．$L_i$：$L_L$ $2\\cdot\\frac14=\\frac12$，$e_R$ $-1$．合計 $-\\frac12$．\n\n(2) 両異常とも $aN_g+\\sum b_i$ に比例するので条件は $aN_g+\\sum_ib_i=0$．$N_g+1$ 個の生成子に 1 本の条件で $N_g$ 個（$B-L$ と $L_i-L_j$ など，$B/N_g-L_i$ と書いてもよい）．$U(1)_Y$ にはインスタントンが無いので実際の非保存は $SU(2)$ 異常から来るが，$Y^2$ 異常も同じ組合せで消えるので $B-L$ はゲージ化も可能．\n\n(3) インスタントン 1 個で各 $SU(2)$ 二重項（Weyl）に 1 個のゼロモードがあり，'t Hooft 頂点は $N_cN_g=9$ 個のクォークと $N_g=3$ 個のレプトンを含む．$\\Delta B=9\\cdot\\frac13=3=2\\times\\frac{N_g}2$，$\\Delta L_i=1$．$\\Delta B$ は 3 の倍数（$\\Delta B=\\Delta L$，かつ各世代で $\\Delta L_i$ 等しい）なので，$\\Delta B=1$，$\\Delta L_e=-1$ の $p\\to e^+\\pi^0$ は起こらない．起こりうるのは例えば 3 バリオン → 3 反レプトン（各世代 1 個）型の過程．"
+   }
+  ],
+  "idea": {
+   "tex": "B と L は SU(2) 異常で個別には破れるが，B-L と世代間レプトン数差は保存し，インスタントン過程は ΔB=ΔL_i×N_g の選択則に従う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "バリオン数",
+   "レプトン数",
+   "カイラル異常",
+   "スファレロン",
+   "'t Hooft頂点"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-028",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 3,
+  "minutes": 30,
+  "theme": "アーベル型カイラルゲージ理論の異常相殺",
+  "topic": "アーベル型カイラルゲージ理論の異常相殺",
+  "statement": {
+   "tex": "$U(1)$ ゲージ場に，整数電荷 $q_1,\\dots,q_N$（すべて非零）の左巻き Weyl フェルミオンを結合させる．ゲージ異常の相殺 $\\sum q_i^3=0$ と，重力との混合異常の相殺 $\\sum q_i=0$ の両方を課す．電荷の集合が $\\{q\\}=\\{-q\\}$（多重集合として）のとき「ベクトル的」と呼ぶ．\n\\begin{enumerate}\n\\item $N=3$ で両条件を満たす解は存在しないことを，Fermat の定理を使わずに示せ．（ヒント：$a^3+b^3-(a+b)^3$ を因数分解せよ．）\n\\item $N=4$ で両条件を満たす解はすべてベクトル的であることを示せ．\n\\item $N=5$ で両条件を満たす非ベクトル的な解のうち $\\max|q_i|$ が最小のものを求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $q_3=-(q_1+q_2)$ で $\\sum q^3=-3q_1q_2(q_1+q_2)=0$ となり，どれかの電荷が0となって矛盾．\n(2) $\\sum q^3=-3(a+b)(a+c)(b+c)$（$d=-(a+b+c)$）より，ある2つの和が0，残り2つの和も0でベクトル的．\n(3) $\\{1,5,-7,-8,9\\}$（全体の符号反転を除き一意，$\\max|q|=9$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\sum q=0$ より $q_3=-(q_1+q_2)$．$q_1^3+q_2^3-(q_1+q_2)^3=-3q_1q_2(q_1+q_2)=3q_1q_2q_3$．これが0なら $q_1,q_2,q_3$ のどれかが0で仮定に反する．（$\\sum q$ を課さず $\\sum q^3=0$ だけなら Fermat の $n=3$ の場合が必要になるが，重力条件を課すと初等的になる．）\n\n(2) $d=-(a+b+c)$ とおくと\n\\[a^3+b^3+c^3-(a+b+c)^3=-3(a+b)(b+c)(c+a).\\]\nよってある対の和が0，例えば $a+b=0$．すると $c+d=0$．電荷は $\\{a,-a,c,-c\\}$ でベクトル的（Dirac フェルミオン2個と同等で，ゲージ不変な質量項が書ける）．\n\n(3) $|q_i|\\le M$ の非零整数5個の組を $M=1,2,\\dots$ と順に全探索すると，$M\\le8$ では両条件を満たすものはすべてベクトル的であり，$M=9$ で初めて\n\\[\\{1,5,-7,-8,9\\}:\\ 1+5-7-8+9=0,\\quad 1+125-343-512+729=0\\]\nとその符号反転 $\\{-1,-5,7,8,-9\\}$ が現れる．これは対にならない（$\\{q\\}\\neq\\{-q\\}$）ので真にカイラルで，重力とも結合できる最も単純な $U(1)$ カイラルゲージ理論の例となる．"
+   }
+  ],
+  "idea": {
+   "tex": "重力異常の線形条件を課すと3次式が積に因数分解され，N=3,4ではカイラル解が初等的に排除される．真にカイラルな解はN=5で初めて現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ゲージ異常",
+   "重力異常",
+   "カイラルゲージ理論",
+   "ディオファントス方程式",
+   "異常相殺"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-029",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 3,
+  "minutes": 35,
+  "theme": "BPST インスタントンの作用密度と，半径 ρ 内のトポロジカル電荷 1/2",
+  "topic": "BPST インスタントンの作用密度と，半径 ρ 内のトポロジカル電荷 1/2",
+  "statement": {
+   "tex": "大きさ $\\rho$ のインスタントンの作用密度は $\\frac{48\\rho^4}{(r^2+\\rho^2)^4}$ である（全作用 $8\\pi^2k$）．\n\\begin{enumerate}\n\\item 全作用を計算し $k=1$ を確かめよ．\n\\item 半径 $\\rho$ の球の内側に含まれる割合を求めよ．\n\\item $\\rho\\to0$ の極限について述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $48\\cdot2\\pi^2\\cdot\\frac1{12}=8\\pi^2$　(2) $\\frac12$　(3) 作用は一定のまま原点に集中する（デルタ関数）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\int_0^\\infty\\frac{r^3dr}{(r^2+1)^4}=\\frac1{12}$．\n\n(2) $12\\int_0^1\\frac{r^3dr}{(r^2+1)^4}=\\frac12$．"
+   }
+  ],
+  "idea": {
+   "tex": "インスタントンの大きさは自由なモジュライである．原題の解の確認を，作用の分布に変えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 1/2\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "インスタントン",
+   "作用密度",
+   "チャーン数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-030",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 4,
+  "minutes": 35,
+  "theme": "トラップ中暗いソリトンの運動方程式",
+  "topic": "トラップ中暗いソリトンの運動方程式",
+  "statement": {
+   "tex": "1次元の緩やかなポテンシャル $V(x)$ 中の凝縮体（化学ポテンシャル $\\mu$，結合定数 $g$）を考える．背景はトーマス・フェルミ分布 $n(x)=(\\mu-V(x))/g$，局所音速 $c(x)=\\sqrt{gn(x)/m}$ とする．暗いソリトン（位置 $X(t)$，速さ $u=\\dot X$）のエネルギーは局所的に $E_s=\\frac43\\hbar n(X)c(X)\\left(1-u^2/c(X)^2\\right)^{3/2}$ で与えられ，ゆっくりした運動の間これが保存されると仮定する．\n\\begin{enumerate}\n\\item ソリトンの運動が，質量 $2m$ の古典粒子がポテンシャル $V(x)$ 中を運動する方程式 $\\frac12(2m)\\dot X^2+V(X)=\\text{一定}$ と等価であることを示せ．\n\\item $V=\\frac12m\\omega^2x^2$ のとき，ソリトンの振動の角振動数を求めよ．また，中心を速さ $u_0$ で通過するソリトンの振幅を TF 半径 $R$ と中心音速 $c_0$ で表せ．\n\\item 静止した黒いソリトン（$u=0$）を中心から $x_0$ の位置に置いたときの運動を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照） (2) $\\omega/\\sqrt2$，振幅 $Ru_0/c_0$ (3) $\\pm x_0$ の間を角振動数 $\\omega/\\sqrt2$ で振動（$x_0$ は折り返し点）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $n\\propto c^2$ なので $E_s=\\frac43\\frac{\\hbar m}{g}c^3\\left(1-\\frac{u^2}{c^2}\\right)^{3/2}=\\frac43\\frac{\\hbar m}{g}(c^2-u^2)^{3/2}$．これが一定なので $c(X)^2-u^2=K$（定数）．$mc^2=gn=\\mu-V$ を代入して $\\frac{\\mu-V(X)}{m}-\\dot X^2=K$，すなわち\n\\[ \\frac12(2m)\\dot X^2+V(X)=\\mu-mK=\\text{一定}. \\]\nこれは質量 $2m$ の粒子のエネルギー保存で，運動方程式は $2m\\ddot X=-V'(X)$．ソリトンは「質量 $2m$ でポテンシャルの低い方に引かれる粒子」として振る舞う．\n\n(2) $2m\\ddot X=-m\\omega^2X$ より角振動数 $\\omega/\\sqrt2$（周期はトラップ周期の $\\sqrt2$ 倍）．$c(x)^2=c_0^2(1-x^2/R^2)$（$R^2=2\\mu/m\\omega^2$）と $c^2-u^2=$ 一定 より，中心での $c_0^2-u_0^2$ が折り返し点 $u=0$ での $c(X_{\\max})^2=c_0^2(1-X_{\\max}^2/R^2)$ に等しい．よって $X_{\\max}=Ru_0/c_0$．\n\n(3) $u=0$ で置かれた点は折り返し点で，そこから中心に向かって動き出し，$-x_0$ との間を角振動数 $\\omega/\\sqrt2$ で振動する（中心通過時の速さ $u_0=c_0x_0/R$）．"
+   }
+  ],
+  "idea": {
+   "tex": "局所エネルギー保存 c²−u²=一定 から，暗いソリトンは質量 2m の粒子としてポテンシャル中を運動し，調和トラップでは ω/√2 で振動する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "暗いソリトン",
+   "局所密度近似",
+   "調和トラップ",
+   "振動数ω/√2"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-031",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 4,
+  "minutes": 40,
+  "theme": "反対称表現カイラル理論とトフーフト整合",
+  "topic": "反対称表現カイラル理論とトフーフト整合",
+  "statement": {
+   "tex": "$SU(N)$（$N\\ge5$）ゲージ理論に，2階反対称表現の左巻きワイル・フェルミオン $\\chi^{[ab]}$ を1個と，反基本表現の左巻きワイル・フェルミオン $\\psi_a^{\\,i}$（$i=1,\\dots,p$）を結合する．$SU(N)$ の表現の量は（基本表現で1と規格化して）\n反対称表現：$I=N-2$，$A=N-4$，$\\dim=N(N-1)/2$；反基本表現：$I=1$，$A=-1$ である．$\\psi^i$ は大域的 $SU(p)$ の基本表現をなす．\n\\begin{enumerate}\n\\item ゲージ・アノマリーが消える $p$ を求めよ．また $\\chi\\to e^{iq_\\chi\\alpha}\\chi$，$\\psi\\to e^{iq_\\psi\\alpha}\\psi$ のうち $SU(N)^2$ との混合アノマリーを持たない $U(1)$ の電荷比 $q_\\chi:q_\\psi$ を求めよ．\n\\item この $U(1)$ について，紫外理論のトフーフト・アノマリー $U(1)^3$，$U(1)$–重力，$SU(p)^3$，$SU(p)^2U(1)$ を求めよ．\n\\item 理論が閉じ込め，ゲージ一重項の複合フェルミオン $\\lambda^{ij}\\sim\\chi\\psi^i\\psi^j$ だけが無質量で残ると仮定する．$\\lambda$ が $SU(p)$ の2階対称表現と2階反対称表現のどちらであるかを，トフーフト・アノマリー整合で決定せよ（$SU(p)$ の2階対称表現の $A=p+4$，$I=p+2$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p=N-4$．$q_\\chi:q_\\psi=(N-4):(-(N-2))$．\n(2) $q_\\chi=N-4$，$q_\\psi=-(N-2)$ として $U(1)^3=-\\tfrac12N^3(N-4)(N-3)$，$U(1)$–重力 $=-\\tfrac12N(N-4)(N-3)$，$SU(p)^3=N$，$SU(p)^2U(1)=-N(N-2)$．\n(3) 2階対称表現（電荷 $-N$）．反対称表現では $U(1)^3$ が $-N^3(N-4)$ だけずれる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $SU(N)^3$：$A(\\mathrm{Asym})+pA(\\bar{\\mathbf N})=(N-4)-p=0$ より $p=N-4$．\n$SU(N)^2U(1)$：$q_\\chi I(\\mathrm{Asym})+p\\,q_\\psi I(\\bar{\\mathbf N})=q_\\chi(N-2)+(N-4)q_\\psi=0$ より $q_\\chi:q_\\psi=(N-4):(-(N-2))$．\n\n(2) $q_\\chi=N-4$，$q_\\psi=-(N-2)$ とする．\n$U(1)^3$：$\\frac{N(N-1)}{2}(N-4)^3+N(N-4)\\left(-(N-2)\\right)^3=-\\frac{N^3(N-4)(N-3)}{2}$．\n$U(1)$–重力：$\\frac{N(N-1)}{2}(N-4)-N(N-4)(N-2)=\\frac{N(N-4)}{2}[(N-1)-2(N-2)]=-\\frac{N(N-4)(N-3)}{2}$．\n$SU(p)^3$：$\\psi$ はゲージの色 $N$ 個分の $SU(p)$ 基本表現なので $N\\cdot1=N$．\n$SU(p)^2U(1)$：$N\\cdot I(\\mathbf p)\\cdot q_\\psi=-N(N-2)$．\n\n(3) $\\lambda$ の電荷は $q_\\chi+2q_\\psi=(N-4)-2(N-2)=-N$．\n対称表現（$\\dim=p(p+1)/2=(N-4)(N-3)/2$）なら\n$U(1)^3$：$\\frac{(N-4)(N-3)}{2}(-N)^3$，$U(1)$–重力：$\\frac{(N-4)(N-3)}{2}(-N)$，$SU(p)^3$：$A=p+4=N$，$SU(p)^2U(1)$：$(p+2)(-N)=-N(N-2)$．\nすべて (2) と一致する．反対称表現（$\\dim=(N-4)(N-5)/2$）では $U(1)^3$ が $\\frac{(N-4)(N-5)}{2}(-N^3)$ となり，差は $-N^3(N-4)\\ne0$ で整合しない．よって $\\lambda$ は2階対称表現．\n（$N=5$ では $p=1$ で，$SU(5)$ の $\\mathbf{10}\\oplus\\bar{\\mathbf 5}$ 理論となり，無質量複合粒子は電荷 $-5$ の一重項1個．$U(1)^3=-125=(-5)^3$，重力 $-5$ が一致する．）"
+   }
+  ],
+  "idea": {
+   "tex": "対称表現版の双子として反対称表現＋N−4 個の反基本表現の理論を作り，複合フェルミオンのフレーバー表現をアノマリー整合から逆に決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "カイラルゲージ理論",
+   "トフーフトアノマリー整合",
+   "閉じ込め",
+   "ABJアノマリー",
+   "複合フェルミオン"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-032",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 4,
+  "minutes": 40,
+  "theme": "0次元φ⁴の大次数挙動とインスタントン",
+  "topic": "0次元φ⁴の大次数挙動とインスタントン",
+  "statement": {
+   "tex": "$\\lambda>0$ に対し $Z(\\lambda)=\\dfrac{1}{\\sqrt{2\\pi}}\\displaystyle\\int_{\\mathbb R}dx\\,e^{-x^2/2-\\lambda x^4/24}$ を考える．摂動展開は $Z\\sim\\sum_\\ell a_\\ell\\lambda^\\ell$，\n\\[ a_\\ell=(-1)^\\ell\\frac{(4\\ell)!}{96^\\ell(2\\ell)!\\,\\ell!} \\]\nである．\n\\begin{enumerate}\n\\item $\\lambda=-g$（$g>0$ 小）に解析接続すると $Z$ は虚部をもつ．$S(x)=x^2/2-gx^4/24$ の非自明な鞍点とその作用を求め，鞍点近似で $|\\mathrm{Im}\\,Z(-g\\pm i0)|\\simeq\\frac{1}{\\sqrt2}e^{-3/(2g)}$ を示せ．\n\\item $Z(\\lambda)$ が負の実軸に沿った切断をもつ以外は正則で，$|\\lambda|\\to\\infty$ で減衰することを認めて，分散関係から\n\\[ a_\\ell\\simeq(-1)^\\ell\\frac{1}{\\pi\\sqrt2}\\left(\\frac23\\right)^\\ell\\Gamma(\\ell)\\qquad(\\ell\\to\\infty) \\]\nを導け．\n\\item 上の $a_\\ell$ の厳密な式に Stirling の公式を適用して (2) を確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $x_*^2=6/g$，$S_*=3/(2g)$，$S''(x_*)=-2$ で $|\\mathrm{Im}Z|\\simeq e^{-3/2g}/\\sqrt2$．　(2) $a_\\ell\\simeq(-1)^\\ell(2/3)^\\ell\\Gamma(\\ell)/(\\pi\\sqrt2)$．　(3) 一致（解説参照）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $S'(x)=x-gx^3/6=0$ より $x_*=\\pm\\sqrt{6/g}$．$S_*=\\frac{3}{g}-\\frac{g}{24}\\frac{36}{g^2}=\\frac{3}{2g}$，$S''(x_*)=1-\\frac{g}{2}x_*^2=-2<0$．$\\lambda$ を負の軸に回すと積分路が回転し，鞍点 $x_*$ を通る急降下路の半分が虚部に寄与する．各鞍点の寄与は\n\\[ \\frac12\\cdot\\frac{1}{\\sqrt{2\\pi}}\\sqrt{\\frac{2\\pi}{|S''|}}e^{-S_*}=\\frac{1}{2\\sqrt2}e^{-3/(2g)}, \\]\n2 つの鞍点で $|\\mathrm{Im}Z|\\simeq e^{-3/(2g)}/\\sqrt2$．符号は接近方向で反転し，$\\mathrm{Im}Z(-g+i0)<0$．\n\n(2) Cauchy の定理を原点まわりの円に適用し，大円の寄与を落とすと\n\\[ a_\\ell=\\frac{1}{2\\pi i}\\int_{-\\infty}^0\\frac{\\mathrm{disc}\\,Z(\\lambda')}{\\lambda'^{\\ell+1}}d\\lambda'=\\frac1\\pi\\int_{-\\infty}^0\\frac{\\mathrm{Im}Z(\\lambda'+i0)}{\\lambda'^{\\ell+1}}d\\lambda'. \\]\n$\\lambda'=-g$，$\\mathrm{Im}Z(-g+i0)\\simeq-e^{-3/2g}/\\sqrt2$ とすると\n\\[ a_\\ell\\simeq\\frac{(-1)^\\ell}{\\pi\\sqrt2}\\int_0^\\infty g^{-\\ell-1}e^{-3/(2g)}dg=\\frac{(-1)^\\ell}{\\pi\\sqrt2}\\left(\\frac23\\right)^\\ell\\Gamma(\\ell). \\]\n大きな $\\ell$ では積分が小さい $g$ に集中するので，鞍点近似が正当化される．\n\n(3) $n!\\simeq\\sqrt{2\\pi n}(n/e)^n$ より\n\\[ \\frac{(4\\ell)!}{(2\\ell)!\\,\\ell!}\\simeq\\frac{\\sqrt{8\\pi\\ell}}{\\sqrt{4\\pi\\ell}\\sqrt{2\\pi\\ell}}\\frac{(4\\ell)^{4\\ell}}{(2\\ell)^{2\\ell}\\ell^\\ell}e^{-\\ell}=\\frac{1}{\\sqrt{\\pi\\ell}}\\,64^\\ell\\,\\ell^\\ell e^{-\\ell}. \\]\n$\\ell^\\ell e^{-\\ell}\\simeq\\ell!/\\sqrt{2\\pi\\ell}=\\ell\\Gamma(\\ell)/\\sqrt{2\\pi\\ell}$ を使うと $|a_\\ell|\\simeq(64/96)^\\ell\\Gamma(\\ell)/(\\pi\\sqrt2)$ で (2) と一致する．摂動級数の発散の速さと定数まで，負結合での非自明な鞍点（インスタントン）が決めている．"
+   }
+  ],
+  "idea": {
+   "tex": "摂動係数の階乗的な発散は，負の結合定数での非自明な鞍点が与える虚部と分散関係で結ばれ，定数因子まで一致する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "漸近級数",
+   "大次数挙動",
+   "インスタントン",
+   "分散関係",
+   "Borel和"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-033",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 4,
+  "minutes": 35,
+  "theme": "キンク格子の圧力とキンク間斥力",
+  "topic": "キンク格子の圧力とキンク間斥力",
+  "statement": {
+   "tex": "1+1次元（$\\eta=\\mathrm{diag}(1,-1)$）で $\\mathcal L=\\frac12\\partial_\\mu\\phi\\partial^\\mu\\phi-U(\\phi)$，$U=1-\\cos\\phi$ のサイン・ゴルドン模型を考える．エネルギー運動量テンソルを $T^{\\mu\\nu}=\\partial^\\mu\\phi\\,\\partial^\\nu\\phi-\\eta^{\\mu\\nu}\\mathcal L$ とする．\n\\begin{enumerate}\n\\item 静的配位に対し $T^{00}$，$T^{11}$ を書き，静的な解では $T^{11}$ が $x$ によらない定数 $c$ であることを示せ．単一のキンクでは $c=0$ であることを確認せよ．\n\\item $c>0$ の静的解は，$\\phi$ が単調増加して周期 $L$ ごとに $2\\pi$ 増える「キンク格子」である．$L$ を $c$ の積分で表せ．\n\\item $L\\gg1$（$c\\ll1$）で $c\\simeq Ae^{-L}$ となる $A$ を求め，$c$ の物理的意味（隣接するキンク間の力）を述べよ．必要なら $K(k)\\simeq\\ln(4/k')$（$k'=\\sqrt{1-k^2}\\to0$）を用いよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T^{00}=\\frac12\\phi'^2+U$，$T^{11}=\\frac12\\phi'^2-U=c$（定数）；単一キンクは無限遠で真空なので $c=0$　(2) $L=\\int_0^{2\\pi}\\frac{d\\phi}{\\sqrt{2(1-\\cos\\phi)+2c}}$　(3) $A=32$；$c$ は格子の圧力で，距離 $L$ 離れた同種キンク間の斥力 $32e^{-L}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 静的では $\\partial^0\\phi=0$，$\\partial^1\\phi=-\\phi'$，$\\mathcal L=-\\frac12\\phi'^2-U$．\n\\[ T^{00}=0-\\mathcal L=\\frac12\\phi'^2+U,\\qquad T^{11}=\\phi'^2+\\mathcal L=\\frac12\\phi'^2-U. \\]\n$\\partial_xT^{11}=\\phi'(\\phi''-U'(\\phi))=0$（静的な場の方程式 $\\phi''=U'$）より $T^{11}=c$ は定数．単一キンク（Bogomolny 方程式 $\\phi'=\\pm\\sqrt{2U}$）では恒等的に $c=0$ で，キンクの各部分に働く力はつり合っている．\n(2) $\\frac12\\phi'^2=U+c$ より $\\phi'=\\sqrt{2(1-\\cos\\phi)+2c}>0$．$\\phi$ が $2\\pi$ 増える区間の長さが周期：\n\\[ L(c)=\\int_0^{2\\pi}\\frac{d\\phi}{\\sqrt{2(1-\\cos\\phi)+2c}}=2\\int_0^{\\pi/2}\\frac{ds}{\\sqrt{\\sin^2s+c/2}}. \\]\n（$s=\\phi/2$，$\\sin s$ の対称性を用いた．）\n(3) $a^2=c/2$ とおき $s=\\frac\\pi2-u$ とすると $L=\\frac{2}{\\sqrt{1+a^2}}K(k)$，$k^2=\\frac1{1+a^2}$，$k'\\simeq a$．$K\\simeq\\ln(4/a)$ より $L\\simeq2\\ln\\frac{4}{a}=2\\ln\\frac{4\\sqrt2}{\\sqrt c}$，すなわち\n\\[ c\\simeq32e^{-L}. \\]\n$T^{11}$ は $x$ 方向の運動量流束（圧力）である．$c>0$ は，ある点の左側の場が右側の場を押していること，すなわち格子が膨張しようとすることを意味する．周期 $L$ の格子では各キンクは隣のキンクから $L$ の距離で押されるので，同符号キンク間の斥力の大きさは $F(L)\\simeq32e^{-L}$（相互作用エネルギー $32e^{-L}$ に対応）である．"
+   }
+  ],
+  "idea": {
+   "tex": "静的解では応力 $T^{11}$ が一様であり，孤立キンクでは0だが，周期解では有限の圧力になる．その漸近形からキンク間力 $32e^{-L}$ が読み取れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "エネルギー運動量テンソル",
+   "キンク",
+   "サイン・ゴルドン",
+   "楕円積分",
+   "キンク間力"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-034",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 4,
+  "minutes": 40,
+  "theme": "Ising壁の不安定化とBloch壁",
+  "topic": "Ising壁の不安定化とBloch壁",
+  "statement": {
+   "tex": "1+1次元の複素スカラー場 $\\phi=u+iw$ に対し\n\\[ \\mathcal L=\\frac12|\\partial_t\\phi|^2-\\frac12|\\partial_x\\phi|^2-\\frac{\\lambda^2}{2}(a^2-|\\phi|^2)^2-\\frac{\\mu^2}{2}w^2\\qquad(\\lambda,a,\\mu>0) \\]\nとする．真空は $\\phi=\\pm a$ の2点である．\n\\begin{enumerate}\n\\item 実のキンク（Ising 壁）$u_0=a\\tanh(\\lambda ax)$，$w=0$ が解であることを確かめ，虚部の摂動 $w=\\mathrm{sech}(\\lambda ax)e^{\\Omega t}$ に対する $\\Omega^2$ を求めよ．Ising 壁が不安定になる条件を求めよ．\n\\item $u=a\\tanh(kx)$，$w=b\\,\\mathrm{sech}(kx)$ の形の解（Bloch 壁）を探し，$k,b$ を求めよ．存在条件は何か．\n\\item Ising 壁のエネルギー $E_I$ と Bloch 壁のエネルギー $E_B=2\\mu a^2-\\frac{2\\mu^3}{3\\lambda^2}$ を比べ，(1) の結果と整合することを示せ（$E_I$ は自分で求めよ）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Omega^2=\\lambda^2a^2-\\mu^2$；$\\mu<\\lambda a$ で不安定　(2) $k=\\mu$，$b=\\pm\\sqrt{a^2-\\mu^2/\\lambda^2}$；$\\mu<\\lambda a$　(3) $E_I=\\frac43\\lambda a^3$，$E_I-E_B=\\frac{2}{3\\lambda^2}(\\lambda a-\\mu)^2(2\\lambda a+\\mu)\\ge0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ポテンシャル $V=\\frac{\\lambda^2}{2}(a^2-u^2-w^2)^2+\\frac{\\mu^2}2w^2$．$w=0$ で $u''=\\partial_uV=-2\\lambda^2(a^2-u^2)u$．$u_0=a\\tanh(\\lambda ax)$ では $u_0''=-2\\lambda^2a^3\\mathrm{sech}^2\\tanh$，右辺も $-2\\lambda^2(a^2\\mathrm{sech}^2)(a\\tanh)$ で一致．$w$ の線形化方程式は $\\partial_w^2V|_{w=0}=-2\\lambda^2(a^2-u_0^2)+\\mu^2$ より\n\\[ w_{tt}-w_{xx}-2\\lambda^2a^2\\mathrm{sech}^2(\\lambda ax)\\,w+\\mu^2w=0. \\]\n$w=\\mathrm{sech}(\\lambda ax)e^{\\Omega t}$ では $-w''-2\\lambda^2a^2\\mathrm{sech}^2w=-\\lambda^2a^2w$ なので $\\Omega^2-\\lambda^2a^2+\\mu^2=0$，$\\Omega^2=\\lambda^2a^2-\\mu^2$．$\\mu<\\lambda a$ で $\\Omega>0$ の成長モードがあり不安定．真空は2点で Ising 壁は位相的に非自明な区画にあるが，それでも不安定になりうる．\n(2) $a^2-u^2-w^2=(a^2-b^2)\\mathrm{sech}^2kx$．$u$ の方程式：$-2ak^2\\mathrm{sech}^2\\tanh=-2\\lambda^2(a^2-b^2)a\\,\\mathrm{sech}^2\\tanh$ より $k^2=\\lambda^2(a^2-b^2)$．$w$ の方程式：$(\\mathrm{sech}\\,kx)''=k^2(\\mathrm{sech}-2\\mathrm{sech}^3)$ より $bk^2(\\mathrm{sech}-2\\mathrm{sech}^3)=-2\\lambda^2(a^2-b^2)b\\,\\mathrm{sech}^3+\\mu^2b\\,\\mathrm{sech}$．係数比較で $k^2=\\mu^2$，$2k^2=2\\lambda^2(a^2-b^2)$．よって $k=\\mu$，$b^2=a^2-\\mu^2/\\lambda^2$．実の $b\\ne0$ は $\\mu<\\lambda a$ のときのみ存在（$\\phi$ は複素平面で $-a$ から $a$ へ半楕円を描く）．\n(3) Ising 壁は $u'=\\lambda(a^2-u^2)$ を満たすので $E_I=\\int_{-a}^{a}\\lambda(a^2-u^2)du=\\frac43\\lambda a^3$．\n\\[ E_I-E_B=\\frac{2}{3\\lambda^2}\\left(2\\lambda^3a^3-3\\lambda^2a^2\\mu+\\mu^3\\right)=\\frac{2}{3\\lambda^2}(\\lambda a-\\mu)^2(2\\lambda a+\\mu)\\ge0. \\]\n$\\mu<\\lambda a$ では Bloch 壁の方がエネルギーが低く，Ising 壁は同じ位相的区画内で Bloch 壁（2つの向き $b=\\pm$）へ崩壊する．$\\mu\\to\\lambda a$ で $b\\to0$ となり両者は一致し，$\\Omega=0$ のゼロモードと対応する（分岐）．"
+   }
+  ],
+  "idea": {
+   "tex": "位相的に保護された区画でも，より低エネルギーの別の壁（Bloch 壁）が存在すれば実のキンクは不安定になり，その境界は線形化スペクトルのゼロモードで決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "キンク",
+   "安定性",
+   "Pöschl-Teller",
+   "Bloch壁",
+   "分岐"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-035",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 4,
+  "minutes": 40,
+  "theme": "渦のBogomolny限界と非臨界結合",
+  "topic": "渦のBogomolny限界と非臨界結合",
+  "statement": {
+   "tex": "平面上のアーベル・ヒッグス模型の静的エネルギーを\n\\[ E_\\lambda=\\int d^2x\\left[\\frac12|D_i\\phi|^2+\\frac12B^2+\\frac{\\lambda}{8}(1-|\\phi|^2)^2\\right],\\quad D_i=\\partial_i-ia_i,\\ B=\\partial_1a_2-\\partial_2a_1 \\]\nとする．巻き数を $N>0$ とすると $\\int B\\,d^2x=2\\pi N$ である．\n\\begin{enumerate}\n\\item $\\lambda=1$ のとき，$|D_1\\phi+iD_2\\phi|^2$ の展開と $[D_1,D_2]\\phi=-iB\\phi$ を用いて，$E_1\\ge\\pi N$ を示し，等号条件（Bogomolny 方程式）を書け．\n\\item $\\phi=f(r)e^{i\\theta}$，$a_idx^i=a(r)d\\theta$ として $N=1$ の Bogomolny 方程式を $f,a$ の常微分方程式に書き，境界条件を述べよ．その解のエネルギーが $\\pi$ になることを数値的に確かめる方法を述べよ．\n\\item $\\lambda\\neq1$ のとき $E_\\lambda\\ge\\min(1,\\lambda)\\,\\pi N$ を示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_1=\\int\\left[\\frac12|D_1\\phi+iD_2\\phi|^2+\\frac12\\left(B-\\frac12(1-|\\phi|^2)\\right)^2\\right]+\\pi N\\ge\\pi N$；等号は $D_1\\phi+iD_2\\phi=0$，$B=\\frac12(1-|\\phi|^2)$　(2) $f'=\\frac{(1-a)f}{r}$，$\\frac{a'}{r}=\\frac12(1-f^2)$；$f(0)=a(0)=0$，$f,a\\to1$（$r\\to\\infty$）；数値解で $E=\\pi$　(3) 証明（解説参照）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $|D_1\\phi+iD_2\\phi|^2=|D_1\\phi|^2+|D_2\\phi|^2+i[(D_1\\phi)^*D_2\\phi-(D_2\\phi)^*D_1\\phi]$．共変 Leibniz 則 $\\partial_i(\\phi^*D_j\\phi)=(D_i\\phi)^*D_j\\phi+\\phi^*D_iD_j\\phi$ より\n\\[ (D_1\\phi)^*D_2\\phi-(D_2\\phi)^*D_1\\phi=\\partial_1(\\phi^*D_2\\phi)-\\partial_2(\\phi^*D_1\\phi)-\\phi^*[D_1,D_2]\\phi, \\]\n$[D_1,D_2]\\phi=-iB\\phi$ なので最後の項は $+iB|\\phi|^2$．よって $|D_i\\phi|^2=|D_1\\phi+iD_2\\phi|^2+B|\\phi|^2+(\\text{全微分})$．また $\\frac12B^2+\\frac18(1-|\\phi|^2)^2=\\frac12\\left(B-\\frac12(1-|\\phi|^2)\\right)^2+\\frac12B(1-|\\phi|^2)$．合計すると\n\\[ E_1=\\int\\left[\\frac12|D_1\\phi+iD_2\\phi|^2+\\frac12\\left(B-\\tfrac12(1-|\\phi|^2)\\right)^2+\\frac12B\\right]+\\oint(\\cdots). \\]\n境界項は無限遠で $D_i\\phi\\to0$ より0．$\\frac12\\int B=\\pi N$ なので $E_1\\ge\\pi N$．等号は $D_1\\phi+iD_2\\phi=0$，$B=\\frac12(1-|\\phi|^2)$．\n(2) 極座標で $D_r\\phi=f'e^{i\\theta}$，$\\frac1rD_\\theta\\phi=\\frac{i(1-a)f}{r}e^{i\\theta}$，$B=a'/r$．$D_1+iD_2$ は $e^{i\\theta}(D_r+\\frac irD_\\theta)$ に比例するので\n\\[ f'=\\frac{(1-a)f}{r},\\qquad\\frac{a'}{r}=\\frac12(1-f^2). \\]\n原点での正則性から $f(0)=0$，$a(0)=0$．有限エネルギーから $r\\to\\infty$ で $f\\to1$，$a\\to1$（$D_\\theta\\phi\\to0$）．数値的には，例えば $a(0)=0$，$f(R_{\\max})=1$ の境界値問題を解き，\n$E=2\\pi\\int_0^\\infty rdr\\left[\\frac12f'^2+\\frac{(1-a)^2f^2}{2r^2}+\\frac12\\left(\\frac{a'}{r}\\right)^2+\\frac18(1-f^2)^2\\right]$ を積分すると $\\pi$（$=3.14159\\ldots$）になる．\n(3) $\\lambda\\ge1$：ポテンシャル項が大きくなるだけなので $E_\\lambda\\ge E_1\\ge\\pi N$．$\\lambda<1$：各項の係数 $1,1,\\lambda$ はすべて $\\lambda$ 以上なので $E_\\lambda\\ge\\lambda E_1\\ge\\lambda\\pi N$．まとめて $E_\\lambda\\ge\\min(1,\\lambda)\\pi N$．（$\\lambda\\ne1$ では等号は成り立たず，$\\lambda<1$ の渦は引き合い I 型，$\\lambda>1$ は斥け合う II 型超伝導体に対応する．）"
+   }
+  ],
+  "idea": {
+   "tex": "共変 Leibniz 則と交換子で勾配項を完全平方と磁束に書き換えると位相的下限が得られ，臨界結合からずれても係数比較だけで弱い下限が従う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "アーベル・ヒッグス模型",
+   "渦",
+   "Bogomolny限界",
+   "臨界結合",
+   "超伝導"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-036",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 4,
+  "minutes": 40,
+  "theme": "B=1スカーミオンの動径方程式・原点展開・エネルギー",
+  "topic": "B=1スカーミオンの動径方程式・原点展開・エネルギー",
+  "statement": {
+   "tex": "質量ゼロのスカーム模型（スカーム単位）で，$B=1$ ヘッジホッグのエネルギーは\n\\[ E=4\\pi\\int_0^\\infty\\Bigl[r^2f'^2+2\\sin^2f\\,(1+f'^2)+\\frac{\\sin^4f}{r^2}\\Bigr]dr,\\qquad f(0)=\\pi,\\ f(\\infty)=0 \\]\nで与えられる．この規格化ではファディーエフ・ボゴモルニイ限界は $E\\ge12\\pi^2$ である．\n\\begin{enumerate}\n\\item オイラー・ラグランジュ方程式を導け．\n\\item 原点近傍で $f=\\pi-ar+br^3+O(r^5)$ とおき，$b$ を $a$ で表せ．\n\\item 遠方で $f\\simeq C/r^2$ となることを示せ．さらに，(1) を $f(0)=\\pi$ から数値的に積分し，遠方で $f\\to0$ となるように $a$ を射撃法で決めると $a\\approx2.008$ となる．このときのエネルギーが $E\\approx1.232\\times12\\pi^2$ になることを，計算の方針とともに述べよ（数値計算を実行して確かめてよい）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(r^2+2\\sin^2f)f''+2rf'+\\sin2f\\,f'^2-\\sin2f-\\dfrac{\\sin2f\\sin^2f}{r^2}=0$．\n(2) $b=\\dfrac{a^3(a^2+2)}{15(2a^2+1)}$．\n(3) 線形化 $r^2f''+2rf'-2f=0$ の減衰解 $f\\propto r^{-2}$；数値的に $a\\approx2.0078$，$E/12\\pi^2\\approx1.2315$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 被積分関数 $\\mathcal L=r^2f'^2+2\\sin^2f(1+f'^2)+\\sin^4f/r^2$．\n$\\partial\\mathcal L/\\partial f'=2(r^2+2\\sin^2f)f'$，その $r$ 微分は $2(r^2+2\\sin^2f)f''+4rf'+4\\sin2f\\,f'^2$．\n$\\partial\\mathcal L/\\partial f=2\\sin2f(1+f'^2)+\\frac{2\\sin2f\\sin^2f}{r^2}$．差を 2 で割ると\n\\[ (r^2+2\\sin^2f)f''+2rf'+\\sin2f\\,f'^2-\\sin2f-\\frac{\\sin2f\\sin^2f}{r^2}=0 . \\]\n\n(2) $f=\\pi-g$，$g=ar-br^3$ とすると $\\sin f=\\sin g$，$\\sin2f=-\\sin2g$．代入して $r$ のべきで展開すると，$r^1$ の項は恒等的に消え（$f''$ の $O(r)$ 項，$-\\sin2f\\simeq 2ar$，$2rf'=-2ar$，$\\sin2f\\,f'^2\\simeq-2a^3r$，最後の項 $\\simeq 2a^3r$ が相殺），$r^3$ の係数から\n\\[ a^5+2a^3-30a^2b-15b=0\\ \\Rightarrow\\ b=\\frac{a^3(a^2+2)}{15(2a^2+1)} . \\]\n（$a$ 自体は局所展開では決まらず，遠方の境界条件で決まる．$a\\approx2.008$ なら $b\\approx0.32$．）\n\n(3) $f\\ll1$ で $\\sin f\\simeq f$，$r^2\\gg 2\\sin^2f$，非線形項は高次なので $r^2f''+2rf'-2f=0$．$f=r^s$ で $s^2+s-2=0$，$s=1,-2$．減衰解 $f\\simeq C/r^2$．\n数値計算：(1) を $f''$ について解き，$r_0=10^{-3}$ で $f=\\pi-ar_0$，$f'=-a$ から積分．$a$ が大きすぎると $f$ が有限の $r$ で $0$ を下回り，小さすぎると $f$ が増加に転じる（$f'=0$）．この 2 つの振る舞いの境界を二分法で求めると $a\\approx2.0078$．その解でエネルギーを積分すると $E\\approx145.8$，すなわち $E/12\\pi^2\\approx1.2315$．BPS 限界を約 23\\% 上回る（スカーム模型の解は限界を飽和しない）．"
+   }
+  ],
+  "idea": {
+   "tex": "ヘッジホッグ方程式の原点展開では高次係数が初期勾配で決まり，勾配そのものは遠方の境界条件で射撃法により決まる．得られる質量はBPS限界より23%大きい．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $b$：a^3(a^2+2)/(15(2a^2+1))\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "スカーミオン",
+   "ヘッジホッグ",
+   "射撃法",
+   "級数展開",
+   "ファディーエフ限界"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-037",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 4,
+  "minutes": 35,
+  "theme": "有理写像近似の角積分と軸対称写像の評価",
+  "topic": "有理写像近似の角積分と軸対称写像の評価",
+  "statement": {
+   "tex": "有理写像近似では，次数 $B$ のスカーミオンの質量ゼロでのエネルギーが\n\\[ E=4\\pi\\int_0^\\infty\\Bigl[r^2f'^2+2B\\sin^2f\\,(f'^2+1)+\\mathcal I\\,\\frac{\\sin^4f}{r^2}\\Bigr]dr,\\qquad \n\\mathcal I=\\frac1{4\\pi}\\int\\left(\\frac{1+|z|^2}{1+|R|^2}\\Bigl|\\frac{dR}{dz}\\Bigr|\\right)^4\\frac{2i\\,dz\\,d\\bar z}{(1+|z|^2)^2} \\]\nで与えられる．\n\\begin{enumerate}\n\\item コーシー・シュワルツの不等式と，伸縮因子の全積分が $4\\pi B$ であることを用いて，$\\mathcal I\\ge B^2$ を示せ．\n\\item 軸対称写像 $R=z^B$ について $\\mathcal I$ を $B=1,2,3$ で計算せよ．\n\\item $B=3$ で $\\mathcal I/B^2$ を求め，等号 $\\mathcal I=B^2$ が $B\\ge2$ では実現しない理由を述べよ．また $\\mathcal I$ を小さくするにはどのような写像が望ましいか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $\\mathcal I_1=1$，$\\mathcal I_2=\\pi+\\tfrac83\\approx5.808$，$\\mathcal I_3=9+\\tfrac{16\\sqrt3}{9}\\pi\\approx18.67$．\n(3) $\\mathcal I_3/9\\approx2.07$．等号には伸縮因子が一定（等長的な被覆）である必要があり，臨界点で $0$ になるため不可能．臨界点を球面上に一様に散らした（多面体対称の）写像が望ましい．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 伸縮因子 $\\mathcal J=\\bigl(\\frac{(1+|z|^2)|R'|}{1+|R|^2}\\bigr)^2$ について，前問と同様に $\\int\\mathcal J\\,dA=4\\pi B$．$\\mathcal I=\\frac1{4\\pi}\\int\\mathcal J^2dA$．コーシー・シュワルツより\n\\[ \\Bigl(\\int\\mathcal J\\,dA\\Bigr)^2\\le\\int dA\\int\\mathcal J^2dA=4\\pi\\cdot4\\pi\\mathcal I , \\]\n$(4\\pi B)^2\\le16\\pi^2\\mathcal I$，すなわち $\\mathcal I\\ge B^2$．等号は $\\mathcal J$ が一定のとき．\n\n(2) $R=z^B$，$|z|=\\rho$．$\\mathcal J=\\frac{B^2\\rho^{2B-2}(1+\\rho^2)^2}{(1+\\rho^{2B})^2}$，$dA=\\frac{4\\cdot2\\pi\\rho\\,d\\rho}{(1+\\rho^2)^2}$．\n\\[ \\mathcal I=\\frac{1}{4\\pi}\\int_0^\\infty\\mathcal J^2\\frac{8\\pi\\rho\\,d\\rho}{(1+\\rho^2)^2}=2\\int_0^\\infty\\frac{B^4\\rho^{4B-3}(1+\\rho^2)^2}{(1+\\rho^{2B})^4}d\\rho . \\]\n$B=1$：$\\mathcal J=1$，$\\mathcal I=1$．$B=2$：$\\mathcal I=32\\int_0^\\infty\\frac{\\rho^5(1+\\rho^2)^2}{(1+\\rho^4)^4}d\\rho=\\pi+\\frac83\\approx5.808$．$B=3$：$\\mathcal I=9+\\frac{16\\sqrt3}{9}\\pi\\approx18.67$．（$t=\\rho^2$ などの置換で初等的に積分できる．）\n\n(3) $\\mathcal I_3/B^2\\approx18.67/9\\approx2.07$．$B\\ge2$ の写像は $2B-2$ 個の臨界点をもち，そこで $\\mathcal J=0$ となるので $\\mathcal J$ は定数になりえず，等号は成立しない．$z^B$ では臨界点が北極と南極に $B-1$ 重ずつ集中し，赤道付近が強く引き伸ばされるため $\\mathcal I$ が大きい．$\\mathcal J$ をなるべく一様にするには臨界点を球面上に一様に配置した写像，すなわち正四面体・正八面体などの対称性をもつ写像が有利で，実際 $B=3$ の最小は正四面体対称な写像（$\\mathcal I\\approx13.6$）で達成される．"
+   }
+  ],
+  "idea": {
+   "tex": "角積分Iは伸縮因子の2乗平均であり，その1乗平均が次数Bで固定されるためI≥B²．臨界点の配置が一様なほどIは小さい．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "有理写像近似",
+   "スカーミオン",
+   "コーシー・シュワルツ",
+   "角積分",
+   "臨界点"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-038",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 4,
+  "minutes": 35,
+  "theme": "B=2スカーミオンの対称性と許される量子数（重陽子）",
+  "topic": "B=2スカーミオンの対称性と許される量子数（重陽子）",
+  "statement": {
+   "tex": "バリオン数 2 のスカーミオン（トーラス状）を剛体回転子として量子化する．空間回転の角運動量を $\\boldsymbol L$（物体固定系），同位体回転を $\\boldsymbol K$（物体固定系）とし，状態は $|J,L_3\\rangle\\otimes|I,K_3\\rangle$ の線形結合で表す．古典解は次の対称性をもつ：\n・$x_3$ 軸まわりの任意角 $\\alpha$ の空間回転と，同位体 3 軸まわりの角 $2\\alpha$ の回転の組．\n・$x_1$ 軸まわりの $\\pi$ 回転と，同位体 1 軸まわりの $\\pi$ 回転の組．\n対称操作 $g$ に対する量子化条件は $e^{i\\theta\\,\\hat{\\boldsymbol n}\\cdot\\boldsymbol L}e^{i\\theta'\\hat{\\boldsymbol n}'\\cdot\\boldsymbol K}\\Psi=\\chi_{FR}(g)\\Psi$ で，$\\chi_{FR}=\\pm1$ は配位空間内の閉曲線が収縮可能なら $+1$，不可能なら $-1$ である．\n\\begin{enumerate}\n\\item 第 1 の対称性について，$\\alpha=2\\pi$ の閉曲線の FR 符号は $(-1)^B$ で与えられる．このことから $L_3$ と $K_3$ の関係を導け．\n\\item 第 2 の対称性の FR 符号は $-1$ である．2 つの十分離れた $B=1$ スカーミオンの描像を用いてその理由を説明せよ．\n\\item 同位体スピン $I=0$ のとき許されるスピン $J$ を決め，最低状態を求めよ．また $(J,I)=(0,1)$，$(1,1)$，$(0,0)$ が許されるか判定し，核子 2 体系の S 波状態と比較せよ．ただし $e^{i\\pi L_1}|J,0\\rangle=(-1)^J|J,0\\rangle$ を用いてよい．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L_3+2K_3=0$．\n(2) 2 個の $B=1$ を交換する $\\pi$ 回転は 1 個の $2\\pi$ 回転とホモトープで，非収縮的．\n(3) $I=0$：$J$ は奇数，最低は $J=1$（重陽子）．$(0,1)$ は許される，$(1,1)$・$(0,0)$ は禁止．核子 2 体の S 波（$^3S_1$：$I=0$，$^1S_0$：$I=1$）と一致．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\alpha=2\\pi$ の閉曲線は空間 $2\\pi$ 回転と同位体 $4\\pi$ 回転．FR 符号は $(-1)^B=+1$（$B=2$）．一般の $\\alpha$ の連続対称性から，生成子について $(L_3+2K_3)\\Psi=0$．$\\alpha=2\\pi$ で $e^{2\\pi i(L_3+2K_3)}=+1$ とも整合（$B$ 偶数なので $J,I$ は整数）．\n\n(2) トーラスを 2 つの $B=1$ スカーミオンに分離して変形する．$x_1$ 軸（2 粒子を結ぶ方向に垂直）まわりの $\\pi$ 回転は 2 粒子の位置を入れ替え，同時にそれぞれの向きも適切に回る．FR の結果により，同一スカーミオンの交換の閉曲線は一方を $2\\pi$ 回転させる閉曲線とホモトープであり，$B=1$ の $2\\pi$ 回転は非収縮的（スカーミオンはフェルミオン）．よって符号は $-1$．\n\n(3) 第 2 の条件：$e^{i\\pi L_1}e^{i\\pi K_1}\\Psi=-\\Psi$．\n・$I=0$：$K=0$ で $K_3=0$，(1) より $L_3=0$．$e^{i\\pi L_1}|J,0\\rangle=(-1)^J|J,0\\rangle$ なので $(-1)^J=-1$，$J$ 奇数．最低は $J=1$，$I=0$：重陽子の量子数．\n・$(J,I)=(0,1)$：$J=0$ なので $L_3=0$，ゆえに $K_3=0$．$e^{i\\pi K_1}|1,0\\rangle=(-1)^1|1,0\\rangle$ なので積は $(+1)(-1)=-1$．許される．\n・$(1,1)$：$J=1$ では $|L_3|\\le1$ で $L_3=-2K_3$ を満たすのは $L_3=K_3=0$ のみ．符号は $(-1)(-1)=+1\\neq-1$．禁止．\n・$(0,0)$：$(+1)(+1)=+1$ で禁止．\n核子 2 体系では，S 波（空間対称）ではパウリ原理によりスピン・同位体スピンの組が $(S,T)=(1,0),(0,1)$ に限られ，$(1,1),(0,0)$ は禁止される．スカーミオンの量子化はこれを再現する．"
+   }
+  ],
+  "idea": {
+   "tex": "古典解の対称性とFR符号が量子状態に課す拘束は，B=2では核子2体系のパウリ原理と同じ選択則を与え，最低状態として重陽子を導く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "スカーミオン",
+   "FR拘束",
+   "剛体回転子量子化",
+   "重陽子",
+   "パウリ原理"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-039",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 4,
+  "minutes": 40,
+  "theme": "B=4立方体スカーミオンの対称性と最低励起スピン",
+  "topic": "B=4立方体スカーミオンの対称性と最低励起スピン",
+  "statement": {
+   "tex": "立体射影座標 $z$ で，次の次数 4 の有理写像を考える．\n\\[ R_4(z)=\\frac{z^4+2\\sqrt3\\,iz^2+1}{z^4-2\\sqrt3\\,iz^2+1} \\]\n\\begin{enumerate}\n\\item $(1,1,1)$ 軸まわりの $120^\\circ$ 回転は $z\\mapsto T(z)=\\dfrac{i-z}{z+i}$ で表される（$z=0\\to1\\to i\\to0$）．$R_4(T(z))$ を $R_4(z)$ で表せ．また $x_3$ 軸まわりの $90^\\circ$ 回転 $z\\mapsto iz$ に対して $R_4(iz)$ を $R_4(z)$ で表せ．それぞれ像の球面上のどのような回転（同位体回転）が伴うか述べよ．\n\\item 量子化で FR 符号がいずれも $+1$ のとき，同位体スピン $I=0$ の状態では空間波動関数（$|J,L_3\\rangle$ の結合）が立方体の回転群 $O$（位数 24）の全元で不変であることを要する．$J$ 表現の中の $O$ 不変ベクトルの数を指標の公式\n\\[ n_J=\\frac1{24}\\sum_{g\\in O}\\chi_J(g),\\qquad \\chi_J(\\theta)=\\frac{\\sin(J+\\frac12)\\theta}{\\sin(\\theta/2)} \\]\nで求め，$J=0,\\dots,10$ について計算せよ．\n\\item $I=0$ の基底状態の次に許される最低のスピンを答え，それを $\\alpha$ 粒子の励起状態と比べて論ぜよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R_4(T(z))=e^{2\\pi i/3}R_4(z)$（像の 3 軸まわり $120^\\circ$ 同位体回転），$R_4(iz)=1/R_4(z)$（像の 1 軸まわり $180^\\circ$ 同位体回転）．\n(2) $n_J=1,0,0,0,1,0,1,0,1,1,1$（$J=0,\\dots,10$）．\n(3) $J=4$（$J^P=4^+$ 型）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $T(z)=\\frac{i-z}{z+i}$ を代入し，分子分母に $(z+i)^4$ を掛けて整理すると\n\\[ R_4(T(z))=\\omega R_4(z),\\qquad\\omega=e^{2\\pi i/3}=-\\tfrac12+\\tfrac{\\sqrt3}{2}i . \\]\nこれは像の球面の $3$ 軸まわり $120^\\circ$ 回転（$R\\to e^{i\\cdot2\\pi/3}R$）．\n$z\\to iz$ では $z^2\\to-z^2$ で $2\\sqrt3iz^2$ の符号が反転するので，分子と分母が入れ替わり $R_4(iz)=1/R_4(z)$．$R\\to1/R$ は像の 1 軸まわり $\\pi$ 回転．よって空間の $90^\\circ$ 回転には同位体 $180^\\circ$ 回転が伴う．\n\n(2) $O$ の共役類：恒等（1 個，$\\theta=0$），3 回軸の $\\pm120^\\circ$（8 個），座標軸まわり $180^\\circ$（3 個），座標軸まわり $\\pm90^\\circ$（6 個），辺中点軸まわり $180^\\circ$（6 個）．\n\\[ n_J=\\frac1{24}\\Bigl[(2J+1)+8\\chi_J(\\tfrac{2\\pi}3)+9\\chi_J(\\pi)+6\\chi_J(\\tfrac\\pi2)\\Bigr]. \\]\n$\\chi_J(\\pi)=(-1)^J$，$\\chi_J(2\\pi/3)$ は $J\\bmod3=0,1,2$ で $1,0,-1$，$\\chi_J(\\pi/2)$ は $J\\bmod4=0,1,2,3$ で $1,1,-1,-1$．計算すると\n\\[ (n_0,\\dots,n_{10})=(1,0,0,0,1,0,1,0,1,1,1). \\]\n例：$J=4$ では $\\chi_4(2\\pi/3)=0$，$\\chi_4(\\pi)=1$，$\\chi_4(\\pi/2)=1$ なので $n_4=(9+0+9+6)/24=1$．$J=2$：$(5-8+9-6)/24=0$．\n\n(3) $I=0$ では $\\boldsymbol K$ の作用は自明なので，条件は空間回転についての不変性のみ．基底 $J=0$ の次に許されるのは $J=4$（$J=1,2,3$ は $O$ 不変ベクトルをもたない）．立方体対称の剛体回転子としては，最低の回転励起が $4^+$ で $2^+$ の回転状態は現れないと予言される．${}^4$He の低い励起状態に $2^+$ の回転状態が見られないことと定性的に整合するが，実際の低い励起（$0^+$ など）の説明には振動モードなど剛体回転以外の自由度が必要になる．"
+   }
+  ],
+  "idea": {
+   "tex": "有理写像の対称性から空間回転と同位体回転の対応を読み取り，I=0では空間波動関数が正八面体群不変であることを要求すると，指標の公式で許されるスピンが決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) $J$：4"
+  },
+  "methods": [],
+  "tags": [
+   "スカーミオン",
+   "有理写像",
+   "正八面体群",
+   "指標",
+   "FR拘束",
+   "アルファ粒子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-040",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 4,
+  "minutes": 40,
+  "theme": "'t Hooft 仮設と反自己双対条件",
+  "topic": "'t Hooft 仮設と反自己双対条件",
+  "statement": {
+   "tex": "問題の記号として，$T_\\alpha=\\frac i2\\sigma_\\alpha$, $\\sigma_{\\alpha\\beta}=\\varepsilon_{\\alpha\\beta\\gamma}T_\\gamma$, $\\sigma_{\\alpha4}=-\\sigma_{4\\alpha}=T_\\alpha$ とする（$\\sigma_{ab}$ は自己双対：$\\sigma_{ab}=\\frac12\\varepsilon_{abcd}\\sigma_{cd}$，$\\varepsilon_{1234}=1$）．交換関係\n\\[ [\\sigma_{ac},\\sigma_{bd}]=-(\\delta_{ab}\\sigma_{cd}-\\delta_{ad}\\sigma_{cb}-\\delta_{cb}\\sigma_{ad}+\\delta_{cd}\\sigma_{ab}) \\]\nを用いてよい．正の関数 $V(x)$（$x\\in\\mathbb{R}^4$）に対しゲージ場を $A_a=\\sigma_{ab}\\,\\partial_b\\ln V$ とおく．\n\\begin{enumerate}\n\\item 場の強さが $F_{ab}=\\sigma_{bc}M_{ac}-\\sigma_{ac}M_{bc}-\\dfrac{|\\nabla V|^2}{V^2}\\sigma_{ab}$，$M_{ac}=\\dfrac{\\partial_a\\partial_cV}{V}-\\dfrac{2\\,\\partial_aV\\partial_cV}{V^2}$ となることを示し，$F$ の自己双対部分が $-\\dfrac{\\Box V}{2V}\\sigma_{ab}$ であることを示せ（$\\Box=\\partial_a\\partial_a$）．したがって $F$ が反自己双対 $\\iff$ $\\Box V=0$．\n\\item $V=1+\\sum_{i=1}^N\\dfrac{\\rho_i^2}{|x-a_i|^2}$ が反自己双対解を与えることを示せ．一方，$V=\\rho^2/r^2$（定数 $1$ を除いたもの）では $F\\equiv0$ となることを示せ．\n\\item $V=1+\\rho^2/r^2$ のとき，$A$ は $r=0$ で特異である．ゲージ不変量 $\\sum_{a,b}\\mathrm{Tr}(F_{ab}F_{ab})$ を求め，$r=0$ での特異性がゲージの見かけのものであることを論ぜよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）；自己双対部分 $=-\\frac{\\Box V}{2V}\\sigma_{ab}$．　(2) $r^{-2}$ は $\\mathbb{R}^4\\setminus\\{0\\}$ で調和なので反自己双対；$V=\\rho^2/r^2$ では $F=0$（純ゲージ）．　(3) $\\sum\\mathrm{Tr}F_{ab}F_{ab}=-\\dfrac{96\\rho^4}{(r^2+\\rho^2)^4}$，$r=0$ で有限（$-96/\\rho^4$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $W_c=\\partial_c\\ln V$ とおくと $A_a=\\sigma_{ac}W_c$．微分項は $\\partial_aA_b-\\partial_bA_a=\\sigma_{bc}\\partial_aW_c-\\sigma_{ac}\\partial_bW_c$．交換子は与えられた公式から\n\\[ [A_a,A_b]=W_cW_d[\\sigma_{ac},\\sigma_{bd}]=-W_a\\sigma_{bc}W_c+W_b\\sigma_{ac}W_c-|W|^2\\sigma_{ab}. \\]\n合わせて $F_{ab}=\\sigma_{bc}(\\partial_aW_c-W_aW_c)-\\sigma_{ac}(\\partial_bW_c-W_bW_c)-|W|^2\\sigma_{ab}$．$\\partial_aW_c-W_aW_c=V_{ac}/V-2V_aV_c/V^2=M_{ac}$，$|W|^2=|\\nabla V|^2/V^2$．\n$M=\\hat M+\\frac{\\mathrm{tr}M}{4}\\delta$（$\\hat M$ は対称トレースレス）と分ける．$\\sigma_{bc}\\hat M_{ac}-\\sigma_{ac}\\hat M_{bc}$ は自己双対 $\\sigma$ に対称トレースレス行列（$\\mathfrak{so}(4)$ の $(1,1)$ 表現）を作用させたもので反自己双対．トレース部分は $\\frac{\\mathrm{tr}M}{4}(\\sigma_{ba}-\\sigma_{ab})=-\\frac{\\mathrm{tr}M}{2}\\sigma_{ab}$．$\\mathrm{tr}M=\\Box V/V-2|\\nabla V|^2/V^2$ だから自己双対部分は\n\\[ -\\Big(\\frac{\\mathrm{tr}M}{2}+\\frac{|\\nabla V|^2}{V^2}\\Big)\\sigma_{ab}=-\\frac{\\Box V}{2V}\\sigma_{ab}. \\]\n(2) $\\mathbb{R}^4$ で $f=r^{-2}$ は $\\Box f=f''+\\frac3rf'=6r^{-4}-6r^{-4}=0$．よって $V=1+\\sum\\rho_i^2|x-a_i|^{-2}$ は特異点以外で調和で，$F$ は反自己双対．$V=\\rho^2/r^2$ も調和だが，このとき $\\ln V=\\ln\\rho^2-2\\ln r$ で $W_c=-2x_c/r^2$，$V_a=-2\\rho^2x_a/r^4$，$V_{ac}=\\rho^2(-2\\delta_{ac}/r^4+8x_ax_c/r^6)$ より\n\\[ M_{ac}=-\\frac{2\\delta_{ac}}{r^2}+\\frac{8x_ax_c}{r^4}-\\frac{8x_ax_c}{r^4}=-\\frac{2\\delta_{ac}}{r^2},\\qquad F_{ab}=-\\frac{2}{r^2}(\\sigma_{ba}-\\sigma_{ab})-\\frac{4}{r^2}\\sigma_{ab}=0 . \\]\n（純ゲージ．定数 1 がインスタントンの非自明性を担う．）\n(3) (1) の公式に $V=(r^2+\\rho^2)/r^2$ を代入して直接計算すると\n\\[ \\sum_{a,b}\\mathrm{Tr}(F_{ab}F_{ab})=-\\frac{96\\,\\rho^4}{(r^2+\\rho^2)^4} \\]\nで，$r\\to0$ で $-96/\\rho^4$ に有限にとどまり滑らか．$A$ 自体は $r=0$ 近傍で $A_a\\simeq-2\\sigma_{ab}x_b/r^2$（(2) で見た純ゲージ $h^{-1}dh$ 型）と振る舞い，これは $r=0$ を除いて定義された $SU(2)$ 値関数 $h(x)$ によるゲージ変換で取り除ける．したがって $r=0$ の特異性はゲージ選択（特異ゲージ）によるもので，曲率の不変量には現れない．"
+   }
+  ],
+  "idea": {
+   "tex": "'t Hooft 仮設で F の自己双対部分が □V に比例することを示し，調和関数がそのまま多中心インスタントンを生む．V から定数1を抜くと純ゲージになる点が捻り．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "インスタントン",
+   "'t Hooft仮設",
+   "反自己双対",
+   "調和関数",
+   "特異ゲージ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-041",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 4,
+  "minutes": 35,
+  "theme": "θ 角の物理的組合せと真空エネルギー",
+  "topic": "θ 角の物理的組合せと真空エネルギー",
+  "statement": {
+   "tex": "$N_f$ 種類のクォークをもつ QCD を考える．ラグランジアンに $\\theta\\frac{g^2}{32\\pi^2}G\\tilde G$ 項と質量項 $-\\sum_f(m_f\\bar\\psi_{fL}\\psi_{fR}+\\text{h.c.})$（$m_f=|m_f|e^{i\\varphi_f}$）がある．量子異常により，1つのフレーバーについて $\\psi_{fR}\\to e^{i\\alpha}\\psi_{fR}$（$\\psi_{fL}$ は不変）とすると $\\theta\\to\\theta-\\alpha$ と変化するとしてよい．\n\\begin{enumerate}\n\\item $\\bar\\theta\\equiv\\theta+\\arg\\det M$（$M=\\mathrm{diag}(m_f)$）が，任意のカイラル回転 $\\psi_R\\to R\\psi_R$，$\\psi_L\\to L\\psi_L$（$R,L\\in U(N_f)$）で不変であることを示せ．\n\\item 2フレーバー（$u,d$，$|m_u|,|m_d|>0$）の低エネルギー有効理論では，真空エネルギーは $V=-\\Lambda^3[\\,|m_u|\\cos\\phi_u+|m_d|\\cos\\phi_d\\,]$（$\\Lambda^3>0$ は定数）と書け，位相は $\\phi_u+\\phi_d=\\bar\\theta$ で拘束される．$V$ を最小化して真空エネルギー $E(\\bar\\theta)$ を求めよ．\n\\item トポロジカル感受率 $\\chi\\equiv d^2E/d\\bar\\theta^2|_{\\bar\\theta=0}$ を求めよ．$m_u\\to0$ の極限で $E(\\bar\\theta)$ はどうなり，それが強い CP 問題にとって何を意味するか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $E(\\bar\\theta)=-\\Lambda^3\\sqrt{|m_u|^2+|m_d|^2+2|m_u||m_d|\\cos\\bar\\theta}$．\n(3) $\\chi=\\Lambda^3\\dfrac{|m_u||m_d|}{|m_u|+|m_d|}$．$m_u\\to0$ で $E$ は $\\bar\\theta$ によらず，$\\bar\\theta$ は非物理的になる（強い CP 問題が消える）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $M$ は $\\bar\\psi_LM\\psi_R$ に現れるので，$\\psi_L\\to L\\psi_L$，$\\psi_R\\to R\\psi_R$ で $M\\to L^\\dagger MR$ と変換すれば理論は同じ形に保たれる．$\\arg\\det(L^\\dagger MR)=\\arg\\det M+\\arg\\det R-\\arg\\det L$．\n異常による $\\theta$ の変化：$U(N_f)$ の行列の $SU(N_f)$ 部分は行列式 $1$ で異常に寄与せず，$U(1)$ 部分だけが効く．与えられた規則（右巻き1フレーバーの位相 $\\alpha$ で $\\theta\\to\\theta-\\alpha$）を対角化した各固有値に適用し，左巻きの回転は逆符号（$\\psi_L\\to e^{i\\beta}\\psi_L$ で $\\theta\\to\\theta+\\beta$．$\\psi_L,\\psi_R$ を同時に回すベクトル変換は異常をもたないため）とすると $\\theta\\to\\theta-\\arg\\det R+\\arg\\det L$．よって $\\bar\\theta=\\theta+\\arg\\det M$ の変化は $(-\\arg\\det R+\\arg\\det L)+(\\arg\\det R-\\arg\\det L)=0$ で不変．\n(2) $\\phi_d=\\bar\\theta-\\phi_u$ を代入し $f(\\phi_u)=|m_u|\\cos\\phi_u+|m_d|\\cos(\\bar\\theta-\\phi_u)$ を最大化する．$f=\\mathrm{Re}[e^{i\\phi_u}(|m_u|+|m_d|e^{-i\\bar\\theta})]$ なので最大値は $\\left||m_u|+|m_d|e^{-i\\bar\\theta}\\right|=\\sqrt{|m_u|^2+|m_d|^2+2|m_u||m_d|\\cos\\bar\\theta}$．よって\n\\[ E(\\bar\\theta)=-\\Lambda^3\\sqrt{|m_u|^2+|m_d|^2+2|m_u||m_d|\\cos\\bar\\theta}. \\]\n$\\bar\\theta=0$ で最小（CP 保存の真空が最もエネルギーが低い）．\n(3) $\\cos\\bar\\theta\\simeq1-\\bar\\theta^2/2$ を代入：$E\\simeq-\\Lambda^3(|m_u|+|m_d|)\\sqrt{1-\\frac{|m_u||m_d|\\bar\\theta^2}{(|m_u|+|m_d|)^2}}\\simeq E(0)+\\frac{\\Lambda^3|m_u||m_d|}{2(|m_u|+|m_d|)}\\bar\\theta^2$．よって $\\chi=\\Lambda^3\\frac{|m_u||m_d|}{|m_u|+|m_d|}$（$m_\\pi^2f_\\pi^2\\propto\\Lambda^3(m_u+m_d)$ を用いると $\\chi\\propto m_\\pi^2f_\\pi^2\\frac{m_um_d}{(m_u+m_d)^2}$）．\n$m_u\\to0$ では $E=-\\Lambda^3|m_d|$ で $\\bar\\theta$ に依存しない．質量0のクォークがあれば，その右巻き場の位相回転で $\\theta$ を任意に消せる（質量項が変化しない）ため $\\bar\\theta$ は物理的意味を失い，強い CP 問題は生じない．ただし格子計算等から $m_u\\neq0$ とされており，この解は支持されていない．"
+   }
+  ],
+  "idea": {
+   "tex": "異常による $\\theta$ の変化と質量行列の位相の変化が打ち消し合い，$\\bar\\theta=\\theta+\\arg\\det M$ だけが物理的．真空エネルギーの $\\bar\\theta$ 依存性は最も軽いクォーク質量で決まり，質量0のクォークがあれば消える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "θ真空",
+   "カイラル異常",
+   "強いCP問題",
+   "トポロジカル感受率",
+   "カイラル摂動論",
+   "arg det M"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-042",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 4,
+  "minutes": 35,
+  "theme": "2次元QEDの真空偏極・軸性異常と光子質量",
+  "topic": "2次元QEDの真空偏極・軸性異常と光子質量",
+  "statement": {
+   "tex": "2次元の質量0の QED（シュウィンガー模型）$\\mathcal L=\\bar\\psi i\\gamma^\\mu(\\partial_\\mu+ieA_\\mu)\\psi-\\frac14F_{\\mu\\nu}F^{\\mu\\nu}$ を考える．$\\gamma^0=\\sigma^2$，$\\gamma^1=i\\sigma^1$，$\\gamma^5=\\gamma^0\\gamma^1$，$\\epsilon^{01}=+1$ とし，$j^\\mu=\\bar\\psi\\gamma^\\mu\\psi$，$j^{\\mu5}=\\bar\\psi\\gamma^\\mu\\gamma^5\\psi$ とする．\n\\begin{enumerate}\n\\item 次元正則化で1ループの真空偏極 $i\\Pi^{\\mu\\nu}=i(q^2g^{\\mu\\nu}-q^\\mu q^\\nu)\\Pi(q^2)$ を計算し，光子が質量 $m_\\gamma=e/\\sqrt\\pi$ を得ることを示せ．\n\\item $\\gamma^\\mu\\gamma^5=-\\epsilon^{\\mu\\nu}\\gamma_\\nu$ を確かめ，(1) の結果から軸性異常 $\\partial_\\mu j^{\\mu5}=\\frac{e}{2\\pi}\\epsilon^{\\mu\\nu}F_{\\mu\\nu}$ を導け．\n\\item 同じ電荷 $e$ のフェルミオンが $N$ 種あるとき，光子質量はどうなるか．また，フレーバーについて非1重項の軸性カレント（例えば $j^{\\mu5}_1-j^{\\mu5}_2$）の異常はどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Pi(q^2)=\\dfrac{e^2}{\\pi q^2}$，伝播関数 $\\dfrac{-ig_{\\mu\\nu}}{q^2-e^2/\\pi}$ より $m_\\gamma^2=e^2/\\pi$．\n(2) $\\langle j_\\nu\\rangle=-\\frac e\\pi\\big(g_{\\nu\\lambda}-\\frac{q_\\nu q_\\lambda}{q^2}\\big)A^\\lambda$ と $j^{\\mu5}=-\\epsilon^{\\mu\\nu}j_\\nu$ から $\\partial_\\mu j^{\\mu5}=\\frac e\\pi\\epsilon^{\\mu\\nu}\\partial_\\mu A_\\nu=\\frac{e}{2\\pi}\\epsilon^{\\mu\\nu}F_{\\mu\\nu}$．\n(3) $m_\\gamma^2=Ne^2/\\pi$．非1重項の異常は打ち消し合って0．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} 4次元の計算と同じく，ファインマンパラメータを用いて\n\\[ \\Pi(q^2)=-\\frac{4e^2}{(4\\pi)^{d/2}}\\int_0^1dx\\,x(1-x)\\frac{\\Gamma(2-d/2)}{\\Delta^{2-d/2}},\\qquad\\Delta=-x(1-x)q^2 . \\]\n（4次元の式の係数8は $\\mathrm{tr}\\,\\mathbf 1=4$ から来ており，2次元では $\\mathrm{tr}\\,\\mathbf 1=2$ なので4．）$d=2$ では $\\Gamma(1)=1$ で発散がなく\n\\[ \\Pi(q^2)=-\\frac{e^2}{\\pi}\\int_0^1dx\\frac{x(1-x)}{-x(1-x)q^2}=\\frac{e^2}{\\pi q^2}. \\]\n$x(1-x)$ が約分されて $q^2=0$ に極が残るのが2次元の特徴である．全伝播関数 $\\frac{-ig_{\\mu\\nu}}{q^2(1-\\Pi)}=\\frac{-ig_{\\mu\\nu}}{q^2-e^2/\\pi}$（ゲージ項を除く）より $m_\\gamma^2=e^2/\\pi$．\n\n\\textbf{(2)} 与えられた表示で $\\gamma^5=\\mathrm{diag}(1,-1)$，$\\gamma^0\\gamma^5=\\gamma^1$，$\\gamma^1\\gamma^5=\\gamma^0$．$\\mu=0$：$-\\epsilon^{01}\\gamma_1=\\gamma^1$ ✓．$\\mu=1$：$-\\epsilon^{10}\\gamma_0=\\gamma^0$ ✓．よって $j^{\\mu5}=-\\epsilon^{\\mu\\nu}j_\\nu$．\n真空偏極による有効作用は $\\frac12A_\\mu\\Pi^{\\mu\\nu}A_\\nu=\\frac12\\frac{e^2}{\\pi}A_\\mu\\big(g^{\\mu\\nu}-\\frac{q^\\mu q^\\nu}{q^2}\\big)A_\\nu$．相互作用が $-eA_\\mu j^\\mu$ なので $-e\\langle j^\\mu\\rangle=\\delta\\Gamma/\\delta A_\\mu$，すなわち\n\\[ \\langle j^\\mu\\rangle=-\\frac e\\pi\\Big(g^{\\mu\\nu}-\\frac{q^\\mu q^\\nu}{q^2}\\Big)A_\\nu . \\]\nすると\n\\[ \\partial_\\mu j^{\\mu5}=-\\epsilon^{\\mu\\nu}\\partial_\\mu\\langle j_\\nu\\rangle=\\frac e\\pi\\epsilon^{\\mu\\nu}\\partial_\\mu A_\\nu=\\frac{e}{2\\pi}\\epsilon^{\\mu\\nu}F_{\\mu\\nu} \\]\n（縦成分 $q_\\nu q^\\lambda A_\\lambda$ は $\\epsilon^{\\mu\\nu}q_\\mu q_\\nu=0$ で消える）．ベクトル電流を保存するように正則化したため（$q_\\mu\\Pi^{\\mu\\nu}=0$），軸性カレントの保存が破れる．\n\n\\textbf{(3)} 各フレーバーのループが加わり $\\Pi\\to N\\frac{e^2}{\\pi q^2}$，$m_\\gamma^2=Ne^2/\\pi$．各フレーバーの軸性カレントは同じ異常 $\\frac{e}{2\\pi}\\epsilon F$ をもつので，差 $j^{\\mu5}_1-j^{\\mu5}_2$ の異常は打ち消し合い保存される（異常は電荷の2乗の和に比例し，フレーバー1重項成分にのみ現れる）．"
+   }
+  ],
+  "idea": {
+   "tex": "2次元では γ^μγ^5 が γ_ν の ε 回転なので，軸性異常は真空偏極の 1/q^2 極そのものであり，同じ極が光子に質量 e/√π を与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "軸性異常",
+   "シュウィンガー模型",
+   "真空偏極",
+   "次元正則化",
+   "光子質量"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-043",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 4,
+  "minutes": 40,
+  "theme": "BPSTインスタントンの自己双対性・位相電荷・作用",
+  "topic": "BPSTインスタントンの自己双対性・位相電荷・作用",
+  "statement": {
+   "tex": "ユークリッド4次元の $SU(2)$ ゲージ理論で，$D_\\mu=\\partial_\\mu-iA_\\mu$，$G_{\\mu\\nu}=\\partial_\\mu A_\\nu-\\partial_\\nu A_\\mu-i[A_\\mu,A_\\nu]$，作用 $S=\\frac{1}{2g^2}\\int d^4x\\,\\mathrm{tr}\\,G_{\\mu\\nu}G_{\\mu\\nu}$，$\\tilde G_{\\mu\\nu}=\\frac12\\epsilon_{\\mu\\nu\\alpha\\beta}G_{\\alpha\\beta}$，位相電荷 $Q=\\frac{1}{16\\pi^2}\\int d^4x\\,\\mathrm{tr}\\,G_{\\mu\\nu}\\tilde G_{\\mu\\nu}$ とする．$r^2=x_\\mu x_\\mu$，$U(x)=(x_4+i\\boldsymbol x\\cdot\\boldsymbol\\sigma)/r$ とおき\n\\[ A_\\mu=\\frac{r^2}{r^2+\\rho^2}\\,(-i)(\\partial_\\mu U)U^\\dagger \\]\nを考える．\n\\begin{enumerate}\n\\item $A^{\\rm p}_\\mu=-i(\\partial_\\mu U)U^\\dagger$ が純ゲージ（場の強さ0）であることを用い，$A_\\mu=h(r)A^{\\rm p}_\\mu$ に対する $G_{\\mu\\nu}$ を $h$ と $A^{\\rm p}$ で表せ．さらにこの配位は自己双対 $G=\\tilde G$ で，$\\mathrm{tr}\\,G_{\\mu\\nu}G_{\\mu\\nu}=\\dfrac{96\\rho^4}{(r^2+\\rho^2)^4}$ となることを用いて，$Q$ と $S$ を求めよ．\n\\item 自己双対性から運動方程式 $D_\\mu G_{\\mu\\nu}=0$ が従うことを示し，$S\\ge\\frac{8\\pi^2}{g^2}|Q|$ を導け．\n\\item 弱い相互作用（$\\alpha_W=g^2/4\\pi=1/30$）でインスタントンが引き起こすトンネル確率の抑制因子 $e^{-2S}$ を数値で見積もれ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $G_{\\mu\\nu}=(\\partial_\\mu h)A^{\\rm p}_\\nu-(\\partial_\\nu h)A^{\\rm p}_\\mu+ih(1-h)[A^{\\rm p}_\\mu,A^{\\rm p}_\\nu]$．$\\int\\mathrm{tr}\\,GG=16\\pi^2$ より $Q=1$，$S=8\\pi^2/g^2$（$\\rho$ によらない）．\n(2) ビアンキ恒等式 $D_\\mu\\tilde G_{\\mu\\nu}=0$ から．$\\int\\mathrm{tr}(G\\mp\\tilde G)^2\\ge0$ より $S\\ge\\frac{8\\pi^2}{g^2}|Q|$．\n(3) $e^{-16\\pi^2/g^2}=e^{-4\\pi/\\alpha_W}=e^{-377}\\approx10^{-164}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} 純ゲージでは $\\partial_\\mu A^{\\rm p}_\\nu-\\partial_\\nu A^{\\rm p}_\\mu=i[A^{\\rm p}_\\mu,A^{\\rm p}_\\nu]$．$A=hA^{\\rm p}$ を代入して\n\\[ G_{\\mu\\nu}=(\\partial_\\mu h)A^{\\rm p}_\\nu-(\\partial_\\nu h)A^{\\rm p}_\\mu+i(h-h^2)[A^{\\rm p}_\\mu,A^{\\rm p}_\\nu]. \\]\n$h=r^2/(r^2+\\rho^2)$ なら $h(1-h)=\\frac{r^2\\rho^2}{(r^2+\\rho^2)^2}$，$\\partial_\\mu h=\\frac{2\\rho^2x_\\mu}{(r^2+\\rho^2)^2}$ で，両項とも $\\rho^2/(r^2+\\rho^2)^2$ に比例する（原点付近では $A^{\\rm p}\\sim1/r$ を $h\\sim r^2$ が打ち消し正則）．これを具体的に計算すると自己双対で，与えられた密度になる．\n\\[ \\int d^4x\\,\\mathrm{tr}\\,GG=2\\pi^2\\int_0^\\infty r^3dr\\frac{96\\rho^4}{(r^2+\\rho^2)^4}=192\\pi^2\\rho^4\\cdot\\frac{1}{12\\rho^4}=16\\pi^2 \\]\n（$\\int_0^\\infty\\frac{r^3dr}{(r^2+\\rho^2)^4}=\\frac{1}{12\\rho^4}$）．自己双対なので $\\mathrm{tr}\\,G\\tilde G=\\mathrm{tr}\\,GG$，よって $Q=1$，$S=\\frac{16\\pi^2}{2g^2}=\\frac{8\\pi^2}{g^2}$．$\\rho$ に依存しないのは古典的スケール不変性の表れで，大きさ $\\rho$ の積分は量子補正（結合の走り）で初めて決まる．$Q$ は $\\mathrm{tr}\\,G\\tilde G=\\partial_\\mu K_\\mu$（チャーン--サイモンズカレント）の表面積分で，無限遠で $A\\to A^{\\rm p}$ なので写像 $U:S^3\\to SU(2)$ の巻き付き数（$U$ は恒等写像で1）に等しい．\n\n\\textbf{(2)} $G=\\tilde G$ なら $D_\\mu G_{\\mu\\nu}=D_\\mu\\tilde G_{\\mu\\nu}=\\frac12\\epsilon_{\\mu\\nu\\alpha\\beta}D_\\mu G_{\\alpha\\beta}=0$（ビアンキ恒等式 $D_{[\\mu}G_{\\alpha\\beta]}=0$）．また $\\tilde G_{\\mu\\nu}\\tilde G_{\\mu\\nu}=G_{\\mu\\nu}G_{\\mu\\nu}$ より\n\\[ 0\\le\\int\\mathrm{tr}(G\\mp\\tilde G)^2=2\\int\\mathrm{tr}\\,GG\\mp2\\int\\mathrm{tr}\\,G\\tilde G\\ \\Rightarrow\\ \\int\\mathrm{tr}\\,GG\\ge16\\pi^2|Q|, \\]\nすなわち $S\\ge\\frac{8\\pi^2}{g^2}|Q|$．等号は（反）自己双対のときで，インスタントンは各位相セクターの作用最小配位である．\n\n\\textbf{(3)} 振幅 $\\propto e^{-S}$，確率 $\\propto e^{-2S}=e^{-16\\pi^2/g^2}=e^{-4\\pi/\\alpha_W}$．$4\\pi\\times30=377$ より $e^{-377}\\approx1.9\\times10^{-164}$．(電弱理論のインスタントンは $B+L$ を破るが，常温ではこの抑制のため事実上起こらない．)"
+   }
+  ],
+  "idea": {
+   "tex": "BPST解は自己双対で作用が下限 8π²/g² を飽和し，位相電荷は無限遠でのゲージ変換の巻き付き数に等しい．大きさ ρ によらない作用はスケール不変性の帰結である．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "インスタントン",
+   "自己双対",
+   "位相電荷",
+   "BPST解",
+   "θ真空",
+   "トンネル効果"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-044",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 4,
+  "minutes": 25,
+  "theme": "電弱インスタントンによるB+L非保存",
+  "topic": "電弱インスタントンによるB+L非保存",
+  "statement": {
+   "tex": "標準模型の $SU(2)_L$ ゲージ場の配位がチャーン–サイモンス数を $\\Delta N_{\\rm CS}$ だけ変えるとき，左巻き二重項1個あたりのフェルミオン数が $\\Delta N_{\\rm CS}$ だけ変化する（各二重項に1個のゼロモード）．世代数を $N_g$，色数を $N_c=3$ とする．\n\\begin{enumerate}\n\\item $\\Delta N_{\\rm CS}=1$ のとき，$\\Delta B$，$\\Delta L$，$\\Delta(B-L)$ を $N_g$ で表せ．$N_g=3$ で 't Hooft 頂点に現れるフェルミオンの個数（クォーク・レプトン別）を答え，単一の陽子崩壊が起こらない理由を述べよ．\n\\item 1世代あたりの $SU(2)$ 二重項の数を数え，理論が大域的（ウィッテン）$SU(2)$ アノマリーを免れていることを確かめよ．仮に色数が $N_c=2$ だったら何が起こるか．\n\\item ゼロ温度でのトンネル振幅は $e^{-8\\pi^2/g^2}$ に比例する．$\\alpha_W=g^2/4\\pi=1/30$ として確率の抑制因子 $e^{-16\\pi^2/g^2}$ を10のべきで表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Delta B=\\Delta L=N_g$，$\\Delta(B-L)=0$；$N_g=3$ で $9$ 個のクォーク＋$3$ 個のレプトン（計12）．$|\\Delta B|=3$ が必要で単一核子の崩壊は不可．　(2) 1世代あたり $N_c+1=4$（偶数）でアノマリーなし；$N_c=2$ なら1世代3個（奇数）で，世代数が奇数だと理論が矛盾．　(3) $e^{-4\\pi/\\alpha_W}=e^{-377}\\approx10^{-164}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 各世代の左巻き二重項は $Q$（色 $N_c$ 個）と $L$（1個）．$\\Delta N_{\\rm CS}=1$ で各二重項から1個ずつフェルミオンが生成（あるいは消滅）される．バリオン数は各クォーク $\\frac13$ なので $\\Delta B=N_g\\cdot N_c\\cdot\\frac13=N_g$，$\\Delta L=N_g\\cdot1=N_g$．よって $\\Delta(B+L)=2N_g$，$\\Delta(B-L)=0$．アノマリー方程式としては $\\partial_\\mu J_B^\\mu=\\partial_\\mu J_L^\\mu=N_g\\frac{g^2}{32\\pi^2}W\\tilde W$．$N_g=3$ では $3\\times3=9$ 個のクォークと3個のレプトン（各世代1個ずつ，$e,\\mu,\\tau$ 系列それぞれから）の12フェルミオン頂点．例えば $uud\\to\\cdots$ のような1核子過程では $\\Delta B=-1$ にしかならず，$\\Delta B=\\pm3$ が必要なので単一陽子崩壊は起こらない（3核子が同時に反レプトン3個に変わるような過程のみ）．\n(2) 1世代：$Q$ が $N_c=3$ 個，$L$ が1個で計4個の二重項．$SU(2)$ の大域的アノマリーは二重項（ワイル）の総数が奇数のとき生じ，$\\pi_4(SU(2))=\\mathbb Z_2$ によってフェルミオン積分の符号が不定になり理論が矛盾する．4は偶数なので問題ない．$N_c=2$ なら1世代3個で，世代数が奇数のとき総数が奇数となり矛盾する．\n(3) $\\frac{16\\pi^2}{g^2}=\\frac{16\\pi^2}{4\\pi\\alpha_W}=\\frac{4\\pi}{\\alpha_W}=120\\pi=377.0$．$e^{-377}=10^{-377/\\ln10}=10^{-163.7}\\approx2\\times10^{-164}$．ゼロ温度では観測不能だが，高温ではスファレロン遷移として非抑制となり，宇宙初期のバリオン非対称生成（レプトジェネシス等）に効く．"
+   }
+  ],
+  "idea": {
+   "tex": "SU(2)アノマリーはB+Lを世代数単位で破りB−Lを保存，二重項の数の偶奇が理論の整合性を決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "電弱インスタントン",
+   "スファレロン",
+   "B+L非保存",
+   "ウィッテンアノマリー",
+   "'t Hooft頂点"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-045",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 4,
+  "minutes": 40,
+  "theme": "10次元重力アノマリー相殺",
+  "topic": "10次元重力アノマリー相殺",
+  "statement": {
+   "tex": "10 次元で重力アノマリー多項式の 12 形式部分を考える．曲率 2 形式の歪固有値 $x_i$（$i=1,\\dots,5$）を用い，$p_k=\\sum_i x_i^{2k}$ とおく．Weyl スピノル，Weyl グラビティーノ，自己双対 4 形式の寄与は，共通の規格化で\n\\[ I_{1/2}=\\Big[\\prod_i\\frac{x_i/2}{\\sinh(x_i/2)}\\Big]_{12},\\quad I_{3/2}=\\Big[\\prod_i\\frac{x_i/2}{\\sinh(x_i/2)}\\Big(\\sum_i2\\cosh x_i-1\\Big)\\Big]_{12},\\quad I_A=-\\frac14\\Big[\\prod_i\\frac{x_i}{\\tanh(x_i/2)}\\Big]_{12} \\]\nで与えられる（$[\\ ]_{12}$ は 12 次部分，カイラリティが逆なら符号反転）．\n\\begin{enumerate}\n\\item $I_{1/2}$ を $p_1^3,\\ p_1p_2,\\ p_3$ で展開せよ．\n\\item 10 次元 $\\mathcal N=1$ 超重力（グラビティーノと逆カイラリティのディラティーノ）に，グラビティーノと同じカイラリティのゲージーノ $n$ 個を加える．既約項 $p_3$ が消える $n$ を求め，残りが $p_1\\times(\\cdots)$ と因数分解する（Green–Schwarz 機構が使える）ことを示せ．\n\\item $I_{3/2}-I_{1/2}+I_A=0$ が 3 つの係数すべてで成り立つことを示し，これが 2 種類のカイラル 10 次元超重力のうちどちらに対応するかを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $I_{1/2}=-\\frac{p_1^3}{82944}-\\frac{p_1p_2}{69120}-\\frac{p_3}{181440}$　(2) $n=496$，残り $-\\frac{1}{192}p_1(p_1^2+2p_2)$　(3) 成り立つ；IIB 型（同カイラリティのグラビティーノ対，逆カイラリティのディラティーノ対，自己双対 4 形式）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\log\\frac{y/2}{\\sinh(y/2)}=-\\frac{y^2}{24}+\\frac{y^4}{2880}-\\frac{y^6}{181440}+\\cdots$ より $\\hat A=\\exp\\big(-\\frac{p_1}{24}+\\frac{p_2}{2880}-\\frac{p_3}{181440}\\big)$．12 次部分は\n\\[ I_{1/2}=-\\frac{p_3}{181440}+\\Big(-\\frac1{24}\\Big)\\frac1{2880}p_1p_2+\\frac1{6}\\Big(-\\frac1{24}\\Big)^3p_1^3=-\\frac{p_3}{181440}-\\frac{p_1p_2}{69120}-\\frac{p_1^3}{82944}. \\]\n(2) 同様に $\\sum2\\cosh x_i-1=9+p_1+\\frac{p_2}{12}+\\frac{p_3}{360}+\\cdots$ を掛けて $I_{3/2}=\\frac{11p_3}{4032}-\\frac{5p_1p_2}{1536}+\\frac{7p_1^3}{9216}$．全アノマリー $I_{3/2}-I_{1/2}+nI_{1/2}$ の $p_3$ 係数は\n\\[ \\frac{11}{4032}+\\frac{n-1}{-181440}=0\\ \\Rightarrow\\ n-1=\\frac{11\\cdot181440}{4032}=495,\\quad n=496. \\]\nこのとき残りは $-\\frac1{192}p_1(p_1^2+2p_2)$ と $p_1\\propto\\mathrm{tr}R^2$ を因子に持ち，$B$ 場の変換で相殺できる．$496=\\dim SO(32)=\\dim(E_8\\times E_8)$．\n(3) $\\prod\\frac{x}{\\tanh(x/2)}$ の 12 次部分は $\\frac{31p_3}{2835}-\\frac{7p_1p_2}{540}+\\frac{p_1^3}{324}$．よって $I_A=-\\frac{31p_3}{11340}+\\frac{7p_1p_2}{2160}-\\frac{p_1^3}{1296}$．\n$p_3$：$\\frac{11}{4032}+\\frac1{181440}-\\frac{31}{11340}=\\frac{495+1-496}{181440}=0$．\n$p_1p_2$：$-\\frac5{1536}+\\frac1{69120}+\\frac7{2160}=0$，$p_1^3$：$\\frac7{9216}+\\frac1{82944}-\\frac1{1296}=0$（通分して確認）．3 つの独立な条件が自動的に満たされるのは非自明で，これは IIB 型超重力（グラビティーノ 2 個は同じカイラリティ＝Weyl 1 個分，ディラティーノは逆，自己双対 4 形式）のアノマリー相殺である．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\hat A$ 種数を冪和で指数表示し，既約項 $\\mathrm{tr}R^6$ の消去から 496 を，自己双対形式との組合せから IIB の相殺を導く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力アノマリー",
+   "Green-Schwarz",
+   "496",
+   "IIB",
+   "指数定理"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-046",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 4,
+  "minutes": 40,
+  "theme": "6次元重力アノマリーとテンソル多重項数",
+  "topic": "6次元重力アノマリーとテンソル多重項数",
+  "statement": {
+   "tex": "6 次元の重力アノマリー 8 形式を，曲率の歪固有値 $x_1,x_2,x_3$ と $p_k=\\sum_ix_i^{2k}$ で表す．Weyl スピノル，Weyl グラビティーノ，自己双対 2 形式の寄与を共通規格化で\n\\[ I_{1/2}=\\Big[\\prod_i\\frac{x_i/2}{\\sinh(x_i/2)}\\Big]_8,\\quad I_{3/2}=\\Big[\\prod_i\\frac{x_i/2}{\\sinh(x_i/2)}\\Big(\\sum_i2\\cosh x_i-1\\Big)\\Big]_8,\\quad I_A=-\\frac14\\Big[\\prod_i\\frac{x_i}{\\tanh(x_i/2)}\\Big]_8 \\]\nとする（逆カイラリティ・反自己双対は符号反転）．\n\\begin{enumerate}\n\\item $I_{1/2},I_{3/2},I_A$ を $p_1^2,p_2$ で表せ．\n\\item $(2,0)$ 超重力（グラビティーノ Weyl 2 個分，自己双対 2 形式 5 個）に $n$ 個のテンソル多重項（反自己双対 2 形式 1 個，逆カイラリティの Weyl フェルミオン 2 個）を加える．アノマリーが $p_2$, $p_1^2$ の両方で消える $n$ を求めよ．\n\\item $(1,0)$ 超重力（グラビティーノ 1，自己双対 2 形式 1）に，テンソル多重項 $T$ 個（反自己双対 1，逆カイラリティのフェルミオン 1），ベクトル多重項 $V$ 個（ゲージーノ：グラビティーノと同カイラリティ），ハイパー多重項 $H$ 個（逆カイラリティ）を加える．$p_2$ 項が消える条件と，そのとき残る $p_1^2$ 項の係数を求め，$T=9$ のとき何が起きるか述べよ．また $T=1$ のとき $H-V$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $I_{1/2}=\\frac{p_1^2}{1152}+\\frac{p_2}{2880}$，$I_{3/2}=-\\frac{43p_1^2}{1152}+\\frac{49p_2}{576}$，$I_A=-\\frac{p_1^2}{144}+\\frac{7p_2}{720}$　(2) $n=21$　(3) $H-V+29T=273$，残り $\\frac{T-9}{32}p_1^2$；$T=9$ で重力アノマリーが完全に消える；$T=1$ で $H-V=244$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\log\\frac{y/2}{\\sinh(y/2)}=-\\frac{y^2}{24}+\\frac{y^4}{2880}+\\cdots$ より $\\hat A=1-\\frac{p_1}{24}+\\frac{p_2}{2880}+\\frac{p_1^2}{1152}+\\cdots$．$\\sum2\\cosh x_i-1=5+p_1+\\frac{p_2}{12}+\\cdots$ を掛け 8 次部分をとると $I_{3/2}=5\\big(\\frac{p_1^2}{1152}+\\frac{p_2}{2880}\\big)-\\frac{p_1^2}{24}+\\frac{p_2}{12}=-\\frac{43p_1^2}{1152}+\\frac{49p_2}{576}$．$\\frac{y}{\\tanh(y/2)}=2\\big(1+\\frac{y^2}{12}-\\frac{y^4}{720}+\\cdots\\big)$ より $\\log\\frac{y}{2\\tanh(y/2)}=\\frac{y^2}{12}-\\Big(\\frac1{720}+\\frac1{288}\\Big)y^4=\\frac{y^2}{12}-\\frac{7y^4}{1440}$．よって $\\prod=8\\exp\\big(\\frac{p_1}{12}-\\frac{7p_2}{1440}\\big)$ で，8 次部分は $8\\big(\\frac{p_1^2}{288}-\\frac{7p_2}{1440}\\big)=\\frac{p_1^2}{36}-\\frac{7p_2}{180}$．よって $I_A=-\\frac{p_1^2}{144}+\\frac{7p_2}{720}$．\n(2) $\\mathcal I=2I_{3/2}+5I_A-n(I_A+2I_{1/2})$．\n$p_2$：$\\frac{98}{576}+\\frac{35}{720}-n\\big(\\frac7{720}+\\frac2{2880}\\big)=\\frac{7}{32}-\\frac{n}{96}=0\\Rightarrow n=21$．\n$p_1^2$：$-\\frac{86}{1152}-\\frac5{144}-n\\big(-\\frac1{144}+\\frac2{1152}\\big)=-\\frac7{64}+\\frac n{192}=0\\Rightarrow n=21$．\n2 つの独立な条件が同じ $n=21$ を与える（IIB 型理論を K3 にコンパクト化した理論）．\n(3) $\\mathcal I=I_{3/2}+I_A-T(I_A+I_{1/2})+(V-H)I_{1/2}$．\n$p_2$ 係数：$\\frac{91}{960}-\\frac{29T}{2880}-\\frac{H-V}{2880}=0\\iff H-V+29T=273$．\n$p_1^2$ 係数：$\\frac{-51+7T-(H-V)}{1152}$ に代入して $\\frac{36T-324}{1152}=\\frac{T-9}{32}$．$T\\ne9$ なら残りは $(\\mathrm{tr}R^2)^2$ 型で Green–Schwarz 機構で相殺でき，$T=9$ では重力アノマリーが単独で消える．$T=1$（ヘテロ弦の K3 コンパクト化）で $H-V=273-29=244$．"
+   }
+  ],
+  "idea": {
+   "tex": "6 次元では $\\mathrm{tr}R^4$ の消去が多重項数の拘束を与え，$(2,0)$ では 2 条件が同時に $n=21$ を選ぶ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $n$：21\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力アノマリー",
+   "6次元超重力",
+   "テンソル多重項",
+   "K3",
+   "H-V+29T=273"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-047",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 4,
+  "minutes": 30,
+  "theme": "SO(N)インスタントンのADHM構成",
+  "topic": "SO(N)インスタントンのADHM構成",
+  "statement": {
+   "tex": "$\\mathbb R^4$ 上の $SO(N)$ ゲージ群の $k$ インスタントンのモジュライ空間は，8 個の超電荷をもつ次のゲージ理論の Higgs ブランチとして得られる：ゲージ群 $Sp(k)$（$\\dim=k(2k+1)$），$Sp(k)$ の反対称 2 階テンソル表現（次元 $k(2k-1)$，可約で 1 つの一重項を含む）のハイパー 1 個，および $Sp(k)\\times SO(N)$ の双基本 $(\\mathbf{2k},\\mathbf N)$ の半ハイパー．\n\\begin{enumerate}\n\\item Higgs ブランチの四元数次元を求め，$h^\\vee(SO(N))$ を読み取れ．\n\\item ADHM 方程式を複素モーメント写像 $\\mu_{\\mathbb C}=0$ と見て，Higgs ブランチを「ハイパーの複素スカラー全体 $\\to$ $\\mu_{\\mathbb C}=0$ で切る $\\to$ 複素化ゲージ群 $Sp(k,\\mathbb C)$ で割る」と数えたときの複素次元が，(1) の結果の 2 倍に一致することを示せ．\n\\item $N=6$ と $N=4$ の場合を，$SO(6)\\cong SU(4)/\\mathbb Z_2$，$SO(4)\\cong(SU(2)\\times SU(2))/\\mathbb Z_2$ を用いて $U(k)$ 型 ADHM（$SU(m)$ の $k$ インスタントンの四元数次元 $km$）の結果と照合せよ（$SO(4)$ では一方の $SU(2)$ にのみインスタントンがあるとする）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $k(N-2)$，$h^\\vee(SO(N))=N-2$．　(2) $2k(2k-1)+2kN-2\\cdot k(2k+1)=2k(N-2)$．　(3) $N=6$: $4k=k\\cdot4$（$SU(4)$）で一致；$N=4$: $2k=k\\cdot 2$（$SU(2)$）で一致．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 反対称テンソル $k(2k-1)$，半ハイパー $(\\mathbf{2k},\\mathbf N)$ は $2kN$ 複素スカラー $=kN$ 四元数次元．ゲージ群次元を引いて\n\\[ \\dim_{\\mathbb H}\\mathcal M_H=k(2k-1)+kN-k(2k+1)=k(N-2). \\]\nよって実次元 $4k(N-2)=4kh^\\vee$ から $h^\\vee(SO(N))=N-2$．\n\n(2) ハイパーの複素スカラーは $2k(2k-1)+2kN$ 個．$\\mu_{\\mathbb C}$ は $Sp(k)$ の随伴表現に値をとるので複素 $k(2k+1)$ 本の方程式，さらに $Sp(k,\\mathbb C)$（複素次元 $k(2k+1)$）で割る．generic な点で作用が自由なら\n\\[ \\dim_{\\mathbb C}=2k(2k-1)+2kN-2k(2k+1)=2k(N-2), \\]\nこれは (1) の四元数次元の 2 倍で一致する（実モーメント写像 $+U$ 群での商 と 複素モーメント写像 $+$ 複素化群での商 の等価性）．\n\n(3) $N=6$：$k(6-2)=4k$．$SU(4)$ の $k$ インスタントンは $U(k)$ ADHM で $km=4k$．$SO(6)$ のベクトル表現は $SU(4)$ の反対称 $\\mathbf 6$ で，$T(\\mathbf 6)=1=2T(\\mathbf 4)$ なので $SO$ 規格化での $k$ は $SU(4)$ 規格化でも $k$ となり一致．\n$N=4$：$k(4-2)=2k$．$SO(4)$ のベクトル $\\mathbf 4=(\\mathbf2,\\mathbf2)$ は一方の $SU(2)$ から見ると $\\mathbf 2$ が 2 個で $T=2\\cdot\\frac12=1$ なので，インスタントン数は保たれ，$SU(2)$ の $k$ インスタントン $2k$ と一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "Sp(k) 型 ADHM の四元数次元と複素モーメント写像による次元勘定を対応させ，低ランクの同型 SO(6)~SU(4), SO(4)~SU(2)^2 で整合性を検証する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ADHM構成",
+   "インスタントン",
+   "Higgsブランチ",
+   "双対コクセター数",
+   "SO(N)"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-048",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 4,
+  "minutes": 30,
+  "theme": "Sp(N)+反対称の6次元ゲージアノマリー相殺",
+  "topic": "Sp(N)+反対称の6次元ゲージアノマリー相殺",
+  "statement": {
+   "tex": "6 次元 $(1,0)$ 超対称 $Sp(N)$ ゲージ理論（基本表現 $\\mathbf{2N}$）に，反対称 2 階テンソル表現のハイパー 1 個と基本表現のハイパー $n_f$ 個を結合させる．基本表現でのトレースを $\\mathrm{tr}$ とすると\n\\[ \\mathrm{tr}_{\\rm adj}F^4=(2N+8)\\,\\mathrm{tr}F^4+3(\\mathrm{tr}F^2)^2,\\qquad \\mathrm{tr}_{A}F^4=(2N-8)\\,\\mathrm{tr}F^4+3(\\mathrm{tr}F^2)^2 \\]\nが成り立つ．ゲージアノマリーはベクトル多重項から $\\mathrm{tr}_{\\rm adj}F^4$，ハイパーから $-\\sum\\mathrm{tr}_RF^4$ の寄与をもつ．\n\\begin{enumerate}\n\\item 既約な $\\mathrm{tr}F^4$ 項が消える $n_f$ を求め，$N$ によらないことを示せ．このとき $(\\mathrm{tr}F^2)^2$ 項の係数はいくらか．\n\\item ハイパー多重項の総数 $H$ とベクトル多重項の総数 $V$ について $H-V$ を求め，$SO(32)$ の 1 インスタントンのモジュライの四元数次元 $h^\\vee(SO(32))=30$ と比較して解釈せよ．\n\\item $Sp(2)\\cong Spin(5)$ を用いて，「$SO(5)$ ゲージ理論にベクトル表現のハイパー 1 個とスピノル表現のハイパーを結合させた理論」のスピノル・ハイパー数を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $n_f=16$（$N$ によらない），$(\\mathrm{tr}F^2)^2$ の係数は $3-3=0$．　(2) $H-V=30N$：小さいインスタントン 1 個あたり 30 個のハイパー（=1 インスタントンモジュライ）．　(3) 16 個．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) アノマリーの $\\mathrm{tr}F^4$ 係数：\n\\[ (2N+8)-n_f-(2N-8)=16-n_f=0\\ \\Rightarrow\\ n_f=16. \\]\n基本表現の $\\mathrm{tr}_{\\mathbf{2N}}F^4=\\mathrm{tr}F^4$ は $(\\mathrm{tr}F^2)^2$ を含まない．$(\\mathrm{tr}F^2)^2$ の係数は $3-3=0$ で，ゲージ部分のアノマリーは Green–Schwarz 機構なしで完全に消える．\n\n(2) $H=16\\cdot2N+N(2N-1)=2N^2+31N$，$V=\\dim Sp(N)=N(2N+1)=2N^2+N$．よって $H-V=30N$．\nこれはタイプ I 弦（$SO(32)$）の $N$ 個の小さいインスタントン（D5 ブレーン）の理論で，16 個の基本ハイパーは D5–D9 弦（$SO(32)$ の $\\mathbf{32}$ に対する半ハイパー $(\\mathbf{2N},\\mathbf{32})$）である．Higgs ブランチの次元 $H-V=30N=N\\,h^\\vee(SO(32))$ は $N$ 個の $SO(32)$ インスタントンのモジュライの四元数次元と一致し，小さいインスタントンが大きくなる（Higgs 相に移る）過程を表す．\n\n(3) $Sp(2)$ の基本 $\\mathbf 4$ は $Spin(5)$ のスピノル，反対称 $\\mathbf 6=\\mathbf 5\\oplus\\mathbf 1$ はベクトル $\\mathbf 5$ と一重項．一重項はアノマリーに寄与しないので (1) より $n_f=16$ 個のスピノル・ハイパー．"
+   }
+  ],
+  "idea": {
+   "tex": "Sp(N) のトレース恒等式から 4 次カシミール条件を解くと n_f=16 が N に依らず決まり，H−V=30N がヘテロ/タイプI の小さいインスタントンの次元と一致する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 16個"
+  },
+  "methods": [],
+  "tags": [
+   "6次元アノマリー",
+   "Sp(N)",
+   "小さいインスタントン",
+   "タイプI弦",
+   "SO(32)"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-049",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 4,
+  "minutes": 30,
+  "theme": "ミラー・クイバーの次元と平衡ノード",
+  "topic": "ミラー・クイバーの次元と平衡ノード",
+  "statement": {
+   "tex": "3 次元 $\\mathcal N=4$ ゲージ理論で，Higgs ブランチの四元数次元は（ハイパーの四元数次元）$-$（ゲージ群の次元，ただし作用しない部分を除く），Coulomb ブランチの四元数次元はゲージ群のランクである．ユニタリ・クイバーのノード $i$（$U(N_i)$）は，隣接ノードのランク和と基本ハイパー数の和を $N_{f,i}$ として $N_{f,i}=2N_i$ のとき「平衡」と呼び，平衡ノードが Dynkin 図 $\\Gamma$ をなすとき Coulomb ブランチの対称性は $\\Gamma$ に対応する群に拡大する．\n\\begin{enumerate}\n\\item 理論 $T$：$U(2)$＋基本ハイパー $n$ 個（$n\\ge4$）．ミラー $T^\\vee$：$n-1$ 個のノードの直線クイバーで，ランクが $(1,2,2,\\dots,2,1)$，左から 2 番目と右から 2 番目のノードに基本ハイパーを 1 個ずつ付けたもの（$n=4$ では中央のノードに 2 個）．$T$ と $T^\\vee$ の両ブランチの次元を求め，ミラー対称性と整合することを確かめよ．\n\\item $T^\\vee$ の全ノードが平衡であることを示し，$T^\\vee$ の Coulomb ブランチ対称性と $T$ の Higgs ブランチのフレーバー対称性を比べよ．\n\\item アフィン $E_8$ Dynkin 図の各ノードにマーク（1,2,3,4,5,6,4,2,3：分岐点のマークが 6）と同じランクのユニタリ群を置いたクイバー（全体の $U(1)$ は作用しないので除く）について，全ノードが平衡であることを確かめ，Coulomb ブランチの次元を求めよ．$E_8$ の中心化された 1 インスタントンのモジュライの四元数次元 $h^\\vee-1$ と比較して $h^\\vee(E_8)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T$：Higgs $2n-4$，Coulomb $2$；$T^\\vee$：Coulomb $2n-4$，Higgs $2$．入れ替わって一致．　(2) 平衡ノード $n-1$ 個が $A_{n-1}$ をなし $SU(n)$，$T$ の Higgs ブランチのフレーバー対称性 $SU(n)$ と一致．　(3) 全ノード平衡，Coulomb 次元 $30-1=29$，$h^\\vee(E_8)=30$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $T$：Higgs $=2n-4$（ハイパー $2n$，$U(2)$ の次元 4），Coulomb $=\\mathrm{rank}\\,U(2)=2$．\n$T^\\vee$：ランク和 $=1+2(n-3)+1=2n-4$ が Coulomb 次元．ハイパー：隣接ノード間の双基本が $1\\cdot2+4(n-4)+2\\cdot1=4n-12$，基本ハイパーが $2+2=4$，計 $4n-8$．ゲージ群次元は $1+4(n-3)+1=4n-10$（基本ハイパーがあるので全体の $U(1)$ も作用する）．Higgs $=4n-8-(4n-10)=2$．\nよって $\\mathcal M_H(T)$ と $\\mathcal M_C(T^\\vee)$ がともに $2n-4$，$\\mathcal M_C(T)$ と $\\mathcal M_H(T^\\vee)$ がともに $2$ で整合．\n\n(2) 端のノード（$U(1)$）：隣接ランク 2 で $N_f=2=2\\cdot1$．左から 2 番目（$U(2)$）：隣接 $1+2$＋基本 1 で $4=2\\cdot2$（$n=4$ では隣接 $1+1$＋基本 2 で 4）．中間の $U(2)$：$2+2=4$．全 $n-1$ ノードが平衡で直線状に並ぶので $A_{n-1}$，Coulomb ブランチ対称性は $SU(n)$（各ノードの位相的 $U(1)$ が $U(1)^{n-1}$ から拡大）．$T$ の Higgs ブランチは $n$ 個の基本ハイパーの $SU(n)$ フレーバー対称性をもち一致する．\n\n(3) 平衡条件 $N_{f,i}=2N_i$ はマークのベクトル $m$ がアフィン Cartan 行列 $\\hat C$ の零ベクトルであること $\\hat Cm=0$ と同値．例えば分岐点（ランク 6）は隣接 $5+4+3=12=2\\cdot6$，マーク 2 の端（ノード 7 の先）は隣接 4 で $4=2\\cdot2$，マーク 3 のノードは隣接 6 で $6=2\\cdot3$，鎖の $1\\to2\\to\\cdots\\to5$ も $2=2\\cdot1,\\ 1+3=4,\\ \\dots,4+6=10$ と全て成立．\nCoulomb 次元 $=\\sum m_i-1=30-1=29$（全体の $U(1)$ を除く）．これが $h^\\vee-1$ に等しいので $h^\\vee(E_8)=\\sum m_i=30$．平衡ノードはアフィン $E_8$ 図から 1 個を除いた $E_8$ を含み，Coulomb ブランチの対称性は $E_8$ で，ミラー側の Higgs ブランチが $E_8$ の 1 インスタントンのモジュライ（$E_8$ 小さいインスタントン）に対応する．"
+   }
+  ],
+  "idea": {
+   "tex": "ミラー双対なクイバーで Higgs/Coulomb の次元が入れ替わることを数え上げ，平衡ノードの Dynkin 図から対称性の拡大と双対コクセター数（マークの和）を読み取る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "3次元ミラー対称性",
+   "クイバー",
+   "Coulombブランチ",
+   "平衡ノード",
+   "E8インスタントン"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-050",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 4,
+  "minutes": 40,
+  "theme": "反対称テンソル模型の't Hooft異常整合",
+  "topic": "反対称テンソル模型の't Hooft異常整合",
+  "statement": {
+   "tex": "$SU(N)$ ゲージ理論（$N\\ge5$）に，反対称 2 階テンソル表現の左巻き Weyl フェルミオン $\\chi$ 1 個と，反基本表現の左巻き Weyl フェルミオン $\\psi_i$（$i=1,\\dots,p$）を結合させる．3 次異常係数は $A(\\text{反対称})=N-4$，$A(\\bar F)=-1$，Dynkin 指数は $I(\\text{反対称})=N-2$，$I(F)=1$（$SU(p)$ の対称表現は $A=p+4$，$I=p+2$）．\n\\begin{enumerate}\n\\item ゲージ異常が消える $p$ を求め，$N=5$ の場合の物理的意味を述べよ．\n\\item $\\chi\\to e^{iq_\\chi\\alpha}\\chi$，$\\psi\\to e^{iq_\\psi\\alpha}\\psi$ のうち $U(1)$-$SU(N)^2$ 異常をもたない組合せ $(q_\\chi,q_\\psi)$ を求めよ．\n\\item この理論が閉じ込めを起こし，低エネルギーでゲージ一重項の複合フェルミオン $\\lambda^{(ij)}\\sim\\psi^i\\chi\\psi^j$（$SU(p)$ の対称 2 階テンソル表現）だけが質量 0 で残ると仮定する．$\\lambda$ の $U(1)$ 電荷を求め，$SU(p)^3$，$SU(p)^2U(1)$，$U(1)^3$，$U(1)$-重力の 't Hooft 異常が一致することを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p=N-4$．$N=5$ では $\\mathbf{10}\\oplus\\bar{\\mathbf 5}$，すなわち $SU(5)$ 大統一理論の 1 世代．　(2) $(q_\\chi,q_\\psi)=(N-4,\\,-(N-2))$（定数倍を除く）．　(3) $q_\\lambda=-N$．$SU(p)^3$：$N$，$SU(p)^2U(1)$：$-N(N-2)$，$U(1)$-重力：$-N(N-4)(N-3)/2$，$U(1)^3$：$-N^3(N-4)(N-3)/2$ で両側一致．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $SU(N)^3$：$(N-4)\\cdot1+p\\cdot(-1)=0$ より $p=N-4$．$N=5$ では反対称表現は $\\mathbf{10}$，$p=1$ で $\\bar{\\mathbf5}$ が 1 個となり，ジョージ・グラショウの $SU(5)$ 模型の 1 世代と同じ物質場になる．\n\n(2) $U(1)$-$SU(N)^2$ 異常：$q_\\chi I(\\text{反対称})+p\\,q_\\psi I(\\bar F)=(N-2)q_\\chi+(N-4)q_\\psi=0$．よって $(q_\\chi,q_\\psi)\\propto(N-4,-(N-2))$．\n\n(3) $q_\\lambda=2q_\\psi+q_\\chi=-2(N-2)+(N-4)=-N$．各異常（左辺：素粒子，右辺：複合粒子）：\n・$SU(p)^3$：$\\psi$ は $SU(p)$ の基本表現が色の数 $N$ 個 → $N$．複合：$A(\\text{対称})=p+4=N$．一致．\n・$SU(p)^2U(1)$：$N\\cdot q_\\psi\\cdot I(F)=-N(N-2)$．複合：$I(\\text{対称})q_\\lambda=(p+2)(-N)=-(N-2)N$．一致．\n・$U(1)$-重力：$\\frac{N(N-1)}2(N-4)-Np(N-2)=N(N-4)\\left[\\frac{N-1}2-(N-2)\\right]=-\\frac{N(N-4)(N-3)}2$．複合：$\\frac{p(p+1)}2(-N)=-\\frac{N(N-4)(N-3)}2$．一致．\n・$U(1)^3$：$\\frac{N(N-1)}2(N-4)^3-N(N-4)(N-2)^3$．$(N-4)$ でくくると $N(N-4)\\left[\\frac{(N-1)(N-4)^2}{2}-(N-2)^3\\right]=N(N-4)\\cdot\\frac{-N^2(N-3)}{2}$（展開すると $\\frac{(N-1)(N^2-8N+16)-2(N^3-6N^2+12N-8)}{2}=\\frac{-N^3+3N^2}{2}$）．複合：$\\frac{(N-4)(N-3)}2(-N)^3$．一致．\nしたがって大域対称性を破らない閉じ込め相が異常整合と矛盾しない．"
+   }
+  ],
+  "idea": {
+   "tex": "反対称テンソル＋(N-4)個の反基本表現のカイラル模型では，対称表現の複合バリオンがすべての 't Hooft 異常を整合させ，N=5 は SU(5) GUT の 1 世代そのものになる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "'t Hooft異常整合",
+   "カイラルゲージ理論",
+   "閉じ込め",
+   "SU(5)"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-051",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 4,
+  "minutes": 35,
+  "theme": "右巻きν入り超電荷の異常相殺解の全分類",
+  "topic": "右巻きν入り超電荷の異常相殺解の全分類",
+  "statement": {
+   "tex": "1 世代の標準模型に右巻きニュートリノ $\\nu_R$ を加える．左巻き Weyl 場として $Q_L:(3,2)_q$，$L_L:(1,2)_l$，右巻き Weyl 場として $u_R:(3,1)_u$，$d_R:(3,1)_d$，$e_R:(1,1)_x$，$\\nu_R:(1,1)_n$ とし，超電荷は任意の実数とする．異常相殺条件は\n\\[ 2q-u-d=0,\\quad 3q+l=0,\\quad 6q+2l-3u-3d-x-n=0,\\quad 6q^3+2l^3-3u^3-3d^3-x^3-n^3=0 \\]\nである．\n\\begin{enumerate}\n\\item 解の全体が 3 枚の平面（2 パラメータ族）の和集合であることを示し，それぞれを具体的に書け．\n\\item $\\nu_R$ のマヨラナ質量項 $\\nu_R\\nu_R$ がゲージ不変（$n=0$）であることを要求すると，解はどうなるか．標準模型の超電荷が（規格化を除き）再現されることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $u=q+t,\\ d=q-t$ とおくと $l=-3q$，$x+n=-6q$，3 次条件は $q\\,[(3q+x)^2-t^2]=0$．解は平面 I：$t=-(3q+x)$，平面 II：$t=3q+x$（I の $u\\leftrightarrow d$），平面 III：$q=l=0,\\ u=-d,\\ n=-x$．平面 I は $Y$ と $B-L$ の線形結合 $aY+b(B-L)$ に一致．　(2) $q=1/6$ と規格化すると $(l,u,d,x)=(-1/2,2/3,-1/3,-1)$（または $u\\leftrightarrow d$），他に $q=0$ の例外解 $u=-d$，$x=n=0$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 線形条件から $l=-3q$，$u+d=2q$，$x+n=6q+2l-6q=-6q$．$u=q+t$，$d=q-t$ とおくと\n\\[ 6q^3+2l^3-3(u^3+d^3)=6q^3-54q^3-6q^3-18qt^2=-54q^3-18qt^2. \\]\nまた $x^3+n^3=(x+n)^3-3xn(x+n)=-216q^3+18qxn$．3 次条件は $-54q^3-18qt^2+216q^3-18qxn=18q(9q^2-t^2-xn)=0$．$n=-6q-x$ を代入すると $9q^2+6qx+x^2-t^2=(3q+x)^2-t^2$．よって\n・平面 I：$t=-(3q+x)$，・平面 II：$t=3q+x$，・平面 III：$q=0$（このとき $l=0$, $u=-d=t$, $n=-x$，$t,x$ 任意）．\n平面 I をパラメータ $(a,b)$ で $q=\\frac a6+\\frac b3$，$x=-a-b$ と書くと $t=-(3q+x)=\\frac a2$，$u=\\frac{2a}3+\\frac b3$，$d=-\\frac a3+\\frac b3$，$l=-\\frac a2-b$，$n=-b$．これは $a\\,Y+b\\,(B-L)$（$Y$：$(q,l,u,d,x,n)=(\\frac16,-\\frac12,\\frac23,-\\frac13,-1,0)$，$B-L$：$(\\frac13,-1,\\frac13,\\frac13,-1,-1)$）そのもの．平面 II は $u_R$ と $d_R$ の名前の入れ替え．\n\n(2) $n=0$ で平面 I では $b=0$，すなわち $x=-6q$, $u=4q$, $d=-2q$, $l=-3q$．$q=1/6$ で標準模型の超電荷．平面 II は名前の入れ替えで同じ物理．平面 III では $x=0$ となり $(0,0,t,-t,0,0)$ というレプトンが中性の例外解が残る（電子の湯川結合 $\\bar L He_R$ などを要求すれば排除される）．マヨラナ質量の要求が電荷の量子化（$B-L$ 方向の自由度の除去）を導く．"
+   }
+  ],
+  "idea": {
+   "tex": "ν_R を加えると異常相殺解は Y と B-L で張られる平面に広がるが，ν_R のマヨラナ質量を許すと B-L 方向が消え，標準模型の超電荷が一意に戻る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "異常相殺",
+   "超電荷",
+   "右巻きニュートリノ",
+   "B-L",
+   "電荷の量子化"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-052",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 4,
+  "minutes": 35,
+  "theme": "一般の色数での超電荷とフェルマーの定理",
+  "topic": "一般の色数での超電荷とフェルマーの定理",
+  "statement": {
+   "tex": "色の数を $N_c$ とした 1 世代の標準模型 $Q_L:(N_c,2)_q$，$L_L:(1,2)_l$，$u_R:(N_c,1)_u$，$d_R:(N_c,1)_d$，$e_R:(1,1)_x$（右巻きニュートリノなし）を考え，超電荷は有理数とする．重力との結合は要求せず，ゲージ異常\n\\[ 2q-u-d=0,\\quad N_cq+l=0,\\quad 2N_cq^3+2l^3-N_cu^3-N_cd^3-x^3=0 \\]\nのみを課す．\n\\begin{enumerate}\n\\item $q\\ne0$ とし，$u-d=2t$，$q=1$ と規格化したうえで $x=-\\frac{2N_c}{v+w}$，$t=\\frac{N_c(v-w)}{v+w}$ と変数変換すると 3 次条件が $v^3+w^3=1$ になることを示せ．\n\\item 有理数解はどうなるか．混合重力異常 $2N_cq+2l-N_c(u+d)-x=0$ が自動的に満たされることを示せ．$q=0$ の場合も調べよ．\n\\item $l=-1/2$ と規格化して $u_R$，$d_R$ の電荷を $N_c$ で表し，$N_c$ が奇数のとき「$(N_c+1)/2$ 個の $u$ と $(N_c-1)/2$ 個の $d$」からなるバリオンの電荷を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) フェルマーの最終定理（$n=3$）より $(v,w)=(1,0),(0,1)$，よって $x=-2N_cq$，$u-d=\\pm2N_cq$ で重力異常は自動的に 0．$q=0$ なら $l=x=0$，$u=-d$ でやはり満たす．　(3) $u=\\frac{N_c+1}{2N_c}$，$d=\\frac{1-N_c}{2N_c}$（または入れ替え），バリオンの電荷は $1$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $l=-N_cq$，$u=q+t$，$d=q-t$ を代入すると\n\\[ 2N_cq^3-2N_c^3q^3-N_c(2q^3+6qt^2)-x^3=-2N_c^3q^3-6N_cqt^2-x^3=0. \\]\n$q=1$ で $x^3=-2N_c^3-6N_ct^2$．変数変換を代入して $(v+w)^3$ をかけると\n\\[ -8N_c^3=-2N_c^3(v+w)^3-6N_c^3(v-w)^2(v+w), \\]\nすなわち $4=(v+w)[(v+w)^2+3(v-w)^2]=(v+w)\\cdot4(v^2-vw+w^2)=4(v^3+w^3)$．よって $v^3+w^3=1$．\n\n(2) 逆変換 $v+w=-2N_c/x$，$v-w=t(v+w)/N_c$ は有理的なので，$x,t$ が有理数なら $v,w$ も有理数．$v^3+w^3=1$ の有理数解は（分母を払えば $a^3+b^3=c^3$ となるので）フェルマーの定理により $vw=0$ のみ．$(v,w)=(1,0),(0,1)$ で $x=-2N_c$，$t=\\pm N_c$（一般の $q$ では $x=-2N_cq$，$t=\\pm N_cq$）．重力異常：$2N_cq+2l-N_c(u+d)-x=2N_cq-2N_cq-2N_cq-x=-2N_cq-x=0$．自動的に満たされる．\n$q=0$ の場合：$l=0$，$u=-d$，3 次条件は $x^3=0$ で $x=0$，重力異常 $-x=0$ も満たす．\n\n(3) $l=-\\frac12$ から $q=\\frac1{2N_c}$，$x=-1$，$u=q+N_cq=\\frac{N_c+1}{2N_c}$，$d=\\frac{1-N_c}{2N_c}$（右巻き場の超電荷＝電荷）．バリオン電荷は\n\\[ \\frac{N_c+1}{2}\\cdot\\frac{N_c+1}{2N_c}+\\frac{N_c-1}{2}\\cdot\\frac{1-N_c}{2N_c}=\\frac{(N_c+1)^2-(N_c-1)^2}{4N_c}=1. \\]\n$N_c=3$ で $u=2/3$, $d=-1/3$, 陽子電荷 1 を再現し，任意の奇数 $N_c$ で陽子型バリオンの電荷は厳密に 1 となる．"
+   }
+  ],
+  "idea": {
+   "tex": "SM の 3 次異常条件は任意の色数でフェルマー曲線 v^3+w^3=1 に帰着し，整数（有理）超電荷なら重力異常の相殺と電荷量子化が自動的に従う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "異常相殺",
+   "電荷の量子化",
+   "フェルマーの最終定理",
+   "色の数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-053",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 4,
+  "minutes": 35,
+  "theme": "随伴QCDの離散カイラル対称性と真空",
+  "topic": "随伴QCDの離散カイラル対称性と真空",
+  "statement": {
+   "tex": "$SU(N)$ ヤン・ミルズ理論に，随伴表現の質量 0 の左巻き Weyl フェルミオン $\\lambda^f$（$f=1,\\dots,n_f$）を結合させる（$I(\\mathrm{adj})=2N$，$I(F)=1$ の規格化）．\n\\begin{enumerate}\n\\item 古典的な大域対称性 $U(n_f)$ のうち，量子論で残る部分を求めよ．$U(1)$ 部分の生き残る離散部分群の位数を答えよ．\n\\item 凝縮 $\\langle\\mathrm{Tr}\\,\\lambda^f\\lambda^g\\rangle\\propto\\Lambda^3\\delta^{fg}$ が生じると仮定する．連続対称性の破れ方と南部ゴールドストーン粒子の数を求めよ．\n\\item 真空多様体の連結成分の数を求めよ（$n_f=1$ の場合と比較せよ）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $SU(n_f)\\times\\mathbb Z_{2Nn_f}$（両者の共通部分 $\\mathbb Z_{n_f}$ で割ったもの）．離散部分群の位数 $2Nn_f$．　(2) $SU(n_f)\\to SO(n_f)$，ゴールドストーン粒子 $\\frac{n_f(n_f+1)}{2}-1$ 個．　(3) $N$ 個（$n_f=1$ で超対称ヤン・ミルズの $N$ 個の真空と一致）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $U(1)$：$\\lambda\\to e^{i\\alpha}\\lambda$ は異常により $\\theta\\to\\theta+\\alpha\\,n_fI(\\mathrm{adj})=\\theta+2Nn_f\\alpha$ とずらす（インスタントン 1 個で $\\lambda$ のゼロモードが $2Nn_f$ 個）．$\\theta$ が $2\\pi$ 周期なので $\\alpha\\in\\frac{2\\pi}{2Nn_f}\\mathbb Z$，すなわち $\\mathbb Z_{2Nn_f}$ が残る．$SU(n_f)$ は異常なし．$e^{2\\pi ik/n_f}\\mathbf 1\\in SU(n_f)$ が $\\mathbb Z_{2Nn_f}$ の要素とも重なるので，対称性は $(SU(n_f)\\times\\mathbb Z_{2Nn_f})/\\mathbb Z_{n_f}$．\n\n(2) 凝縮 $\\Sigma^{fg}=\\langle\\mathrm{Tr}\\lambda^f\\lambda^g\\rangle$ は $f,g$ について対称で，$U\\in U(n_f)$ のもと $\\Sigma\\to U\\Sigma U^T$．$\\Sigma\\propto\\mathbf 1$ を保つのは $UU^T=1$ のユニタリ行列，すなわち実直交群 $O(n_f)$．連続部分は $SU(n_f)\\to SO(n_f)$ で，ゴールドストーン粒子は $(n_f^2-1)-\\frac{n_f(n_f-1)}2=\\frac{n_f(n_f+1)}2-1$ 個（$X\\in su(n_f)$ の変化 $X+X^T=2iB$，$B$ は実対称トレースレスの次元に一致）．\n\n(3) 真空は $\\Sigma=e^{2i\\alpha}UU^T$（$U\\in SU(n_f)$，$\\alpha\\in\\frac{2\\pi}{2Nn_f}\\mathbb Z$）．$\\det\\Sigma=e^{2i\\alpha n_f}=e^{2\\pi ik/N}$ は $SU(n_f)$ で変わらない不変量で $N$ 通りの値をとる．$\\det$ が等しい対称ユニタリ行列は $WW^T$（$W\\in SU(n_f)$）の形に書けるので連結．よって $N$ 個の連結成分（各成分は $SU(n_f)/SO(n_f)$）．$n_f=1$ では $\\mathbb Z_{2N}\\to\\mathbb Z_2$ の破れで $N$ 個の孤立真空となり，超対称ヤン・ミルズ理論の結果と一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "随伴フェルミオンの U(1) は異常で Z_{2N n_f} に落ち，凝縮によって連続部分 SU(n_f)→SO(n_f) と離散部分の破れが同時に起こり，真空は N 個の成分に分かれる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "カイラル異常",
+   "離散対称性",
+   "随伴QCD",
+   "超対称ヤン・ミルズ",
+   "真空の数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-054",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 4,
+  "minutes": 40,
+  "theme": "反対称表現カイラル理論の't Hooft整合",
+  "topic": "反対称表現カイラル理論の't Hooft整合",
+  "statement": {
+   "tex": "$SU(N)$（$N\\ge5$）ゲージ理論に，2階反対称表現の左巻き Weyl フェルミオン $A$ を1個と，反基本表現の左巻き Weyl フェルミオン $\\psi_i$（$i=1,\\dots,p$）を結合させる（超対称性なし）．表現の指数と3次異常係数を，基本表現で $I(\\square)=A(\\square)=1$ と規格化し，反対称表現で $I=N-2$，$A=N-4$，共役表現で $I(\\bar R)=I(R)$，$A(\\bar R)=-A(R)$ とする．\n\\begin{enumerate}\n\\item ゲージ異常が相殺する $p$ を求めよ．\n\\item 古典的大域対称性 $SU(p)\\times U(1)_A\\times U(1)_\\psi$ のうち，$SU(N)$ インスタントンで破れない $U(1)$ の線形結合（$A$ の電荷 $a$，$\\psi$ の電荷 $b$）を求めよ．\n\\item 強結合で閉じ込めが起き，大域対称性は破れず，無質量の合成フェルミオンが $SU(p)$ の2階対称表現に属する $\\lambda^{(ij)}\\sim\\psi^{(i}(A\\psi^{j)})$ だけであると仮定する．$\\lambda$ の $U(1)$ 電荷を求め，$SU(p)^3$，$SU(p)^2U(1)$，$U(1)$–重力，$U(1)^3$ の 't Hooft 異常が紫外と赤外で一致することを確かめよ（$SU(p)$ の2階対称表現は $I=p+2$，$A=p+4$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p=N-4$．\n(2) $(a,b)\\propto(N-4,\\,-(N-2))$．\n(3) $\\lambda$ の電荷 $a+2b=-N$．$SU(p)^3$：$N$，$SU(p)^2U(1)$：$-N(N-2)$，$U(1)$–重力：$-\\frac12N(N-3)(N-4)$，$U(1)^3$：$-\\frac12N^3(N-3)(N-4)$ で紫外・赤外が一致．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $A(\\mathrm{antisym})+p\\,A(\\bar\\square)=(N-4)-p=0$ より $p=N-4$．\n\n(2) インスタントン背景での $U(1)$ の破れは $\\sum(\\text{電荷})\\times I(R)$ に比例：$a\\,I(\\mathrm{antisym})+b\\,p\\,I(\\bar\\square)=a(N-2)+b(N-4)=0$．よって $(a,b)\\propto(N-4,-(N-2))$．以下この規格化を用いる．\n\n(3) $\\lambda$ は $\\psi$ 2個と $A$ 1個の積なので電荷 $a+2b=(N-4)-2(N-2)=-N$．次元は $\\frac12p(p+1)$．紫外では $\\psi$ は $SU(p)$ の基本表現を $N$ 個（色の数）含む．\n・$SU(p)^3$：紫外 $N\\cdot A(\\square_p)=N$；赤外 $A(\\mathrm{sym}_p)=p+4=N$．一致．\n・$SU(p)^2U(1)$：紫外 $N\\cdot I(\\square_p)\\cdot b=-N(N-2)$；赤外 $I(\\mathrm{sym}_p)(a+2b)=(p+2)(-N)=-N(N-2)$．一致．\n・$U(1)$–重力：紫外 $a\\frac{N(N-1)}2+b\\,Np=\\frac{N(N-4)(N-1)}2-N(N-2)(N-4)=-\\frac12N(N-3)(N-4)$；赤外 $(-N)\\frac{p(p+1)}2=-\\frac12N(N-4)(N-3)$．一致．\n・$U(1)^3$：紫外 $a^3\\frac{N(N-1)}2+b^3Np=\\frac{N(N-1)(N-4)^3}2-N(N-4)(N-2)^3=-\\frac12N^3(N-3)(N-4)$（展開して整理）；赤外 $(-N)^3\\frac{(N-4)(N-3)}2=-\\frac12N^3(N-3)(N-4)$．一致．\nすべての 't Hooft 異常が整合するので，対称性を破らない閉じ込め相という仮定は異常整合と矛盾しない．"
+   }
+  ],
+  "idea": {
+   "tex": "対称表現版の模型を反対称表現に置き換えても，異常相殺の数え方と't Hooft異常整合が対称表現の合成フェルミオンで成立することを確かめる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $p$：N-4\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "'t Hooft異常整合",
+   "カイラルゲージ理論",
+   "ABJ異常",
+   "閉じ込め",
+   "Georgi-Glashow型模型"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-055",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 4,
+  "minutes": 35,
+  "theme": "BPSTインスタントンの作用分布",
+  "topic": "BPSTインスタントンの作用分布",
+  "statement": {
+   "tex": "4次元 Euclid 空間の $SU(2)$ ゲージ場を，'t Hooft 記号 $\\eta^a_{\\mu\\nu}$（$\\eta^a_{bc}=\\epsilon_{abc}$，$\\eta^a_{b4}=\\delta_{ab}$，$\\eta^a_{4b}=-\\delta_{ab}$，$\\eta^a_{44}=0$；$a,b,c=1,2,3$）を用いて\n\\[A_\\mu=k\\,\\frac{\\eta^a_{\\mu\\nu}x_\\nu\\sigma^a}{x^2+\\rho^2}\\qquad(k\\neq0)\\]\nとおく．$F_{\\mu\\nu}=\\partial_\\mu A_\\nu-\\partial_\\nu A_\\mu-i[A_\\mu,A_\\nu]$．\n\\begin{enumerate}\n\\item $F_{\\mu\\nu}$ が $\\eta^a_{\\mu\\nu}\\sigma^a$ に比例する（したがって自己双対となる）ための $k$ を求め，そのときの $F_{\\mu\\nu}$ を求めよ．\n\\item 作用 $S=\\frac1{2g^2}\\int d^4x\\,\\mathrm{Tr}F_{\\mu\\nu}F_{\\mu\\nu}$ を計算せよ（$\\eta^a_{\\mu\\nu}\\eta^b_{\\mu\\nu}=4\\delta^{ab}$）．\n\\item 作用密度が原点を中心とする半径 $R$ の球内に半分含まれるような $R$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $k=1$，$F_{\\mu\\nu}=-\\dfrac{2\\rho^2}{(x^2+\\rho^2)^2}\\eta^a_{\\mu\\nu}\\sigma^a$．\n(2) $S=\\dfrac{8\\pi^2}{g^2}$．\n(3) $R=\\rho$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\partial_\\mu A_\\nu-\\partial_\\nu A_\\mu$ は $k$ に1次，交換子は $k^2$ に比例する．計算すると $\\eta\\sigma$ に比例しない成分（例えば $F_{12}$ の非対角成分）は $2k(k-1)\\frac{(x_1-ix_2)(x_3-ix_4)}{(x^2+\\rho^2)^2}$ の形をとり，$k\\neq0$ で消えるのは $k=1$ のみ．$k=1$ のとき，線形項 $\\partial_\\mu A_\\nu-\\partial_\\nu A_\\mu=\\frac{2\\eta^a_{\\nu\\mu}\\sigma^a}{x^2+\\rho^2}-\\frac{2(x_\\mu\\eta^a_{\\nu\\lambda}-x_\\nu\\eta^a_{\\mu\\lambda})x_\\lambda\\sigma^a}{(x^2+\\rho^2)^2}$ と，$[\\sigma^a,\\sigma^b]=2i\\epsilon^{abc}\\sigma^c$ を用いた2次項の $x_\\mu x_\\lambda$ を含む部分が打ち消し合い，\n\\[F_{\\mu\\nu}=-\\frac{2\\rho^2}{(x^2+\\rho^2)^2}\\eta^a_{\\mu\\nu}\\sigma^a.\\]\n$\\eta^a$ は自己双対（$\\frac12\\epsilon_{\\mu\\nu\\rho\\sigma}\\eta^a_{\\rho\\sigma}=\\eta^a_{\\mu\\nu}$）なので $F={}^\\star F$ で，Bianchi 恒等式から運動方程式も満たす．\n\n(2) $\\mathrm{Tr}F_{\\mu\\nu}F_{\\mu\\nu}=\\frac{4\\rho^4}{(x^2+\\rho^2)^4}\\eta^a_{\\mu\\nu}\\eta^b_{\\mu\\nu}\\mathrm{Tr}\\sigma^a\\sigma^b=\\frac{4\\rho^4}{(x^2+\\rho^2)^4}\\cdot4\\cdot2\\cdot3=\\frac{96\\rho^4}{(x^2+\\rho^2)^4}$．$d^4x=2\\pi^2r^3dr$，$\\int_0^\\infty\\frac{r^3dr}{(r^2+\\rho^2)^4}=\\frac12\\int_0^\\infty\\frac{u\\,du}{(u+\\rho^2)^4}=\\frac1{12\\rho^4}$．よって $\\int\\mathrm{Tr}FF=96\\cdot2\\pi^2/12=16\\pi^2$，$S=\\frac{16\\pi^2}{2g^2}=\\frac{8\\pi^2}{g^2}$．\n\n(3) $a=\\rho^2$，$U=R^2$ とすると\n\\[\\frac{\\int_0^U\\frac{u\\,du}{(u+a)^4}}{\\int_0^\\infty\\frac{u\\,du}{(u+a)^4}}=1-3s^2+2s^3,\\quad s=\\frac{a}{U+a}.\\]\n（$\\int\\frac{u\\,du}{(u+a)^4}=-\\frac1{2(u+a)^2}+\\frac a{3(u+a)^3}$，全体は $\\frac1{6a^2}$．）$1-3s^2+2s^3=\\frac12$ の $0<s<1$ の解は $s=\\frac12$（$2s^3-3s^2+\\frac12=(s-\\frac12)(2s^2-2s-1)$）．よって $U+a=2a$，$R=\\rho$：作用のちょうど半分が半径 $\\rho$ の球内にある．"
+   }
+  ],
+  "idea": {
+   "tex": "ansatzの係数を自己双対性で決め，作用8π²/g²を出したあと，作用密度の半分がちょうど半径ρ内に収まるという定量的な広がりを求める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $S$：8π^2/g^2\n(3) $R$：ρ"
+  },
+  "methods": [],
+  "tags": [
+   "インスタントン",
+   "BPST解",
+   "自己双対",
+   "'t Hooft記号",
+   "インスタントン作用"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-08-056",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-123",
+  "level": 4,
+  "minutes": 30,
+  "theme": "離散カイラル対称性と真空数",
+  "topic": "離散カイラル対称性と真空数",
+  "statement": {
+   "tex": "$SU(N)$（$N>2$）ゲージ理論の1インスタントン背景で，表現 $R$ の Weyl フェルミオン1個は $I(R)$ 個のゼロモードを持つとする（$I(\\square)=1$，2階対称表現 $I=N+2$，2階反対称表現 $I=N-2$）．\n\\begin{enumerate}\n\\item 2階対称表現の Dirac フェルミオンを $N_f$ 個持つ理論で，軸性 $U(1)$ のうち量子的に残る離散部分群を求めよ．\n\\item 閉じ込めとともにフレーバー対角な凝縮 $\\langle\\bar\\psi_i\\psi_j\\rangle\\propto\\delta_{ij}$ が生じると仮定する．$SU(N_f)_L\\times SU(N_f)_R$ と (1) の離散群で生成される真空の集合は互いに連続的につながらない成分をいくつ持つか．\n\\item 代わりに対称表現の Dirac フェルミオン1個と反対称表現の Dirac フェルミオン1個を持つ理論を考える．両方が凝縮すると仮定すると，低エネルギーに質量ゼロの粒子は残るか．理由とともに答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathbb Z_{2N_f(N+2)}$．\n(2) $N+2$ 個（$N_f$ によらない）．\n(3) 残る．2つの軸性 $U(1)$ の組合せ $(\\alpha_S,\\alpha_A)\\propto(N-2,-(N+2))$ が無異常な連続対称性で，凝縮で自発的に破れて南部–Goldstone ボソンが1個生じる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) Dirac フェルミオン1個は $R$ と $\\bar R$ の Weyl 2個．軸性回転 $\\psi\\to e^{i\\alpha}\\psi$（両 Weyl に同じ位相）でインスタントンの 't Hooft 頂点は $e^{i\\alpha\\cdot2N_fI(\\mathrm{sym})}=e^{2i\\alpha N_f(N+2)}$ を得る．不変なのは $\\alpha=2\\pi k/(2N_f(N+2))$，すなわち $\\mathbb Z_{2N_f(N+2)}$．\n\n(2) 凝縮を $N_f\\times N_f$ 行列 $U$ で表すと $\\langle\\bar\\psi\\psi\\rangle\\propto U$，$SU(N_f)_L\\times SU(N_f)_R$ で $U\\to LUR^\\dagger$，軸性回転で $U\\to e^{2i\\alpha}U$．$\\mathbf 1$ の $SU\\times SU$ 軌道は $\\{U\\in U(N_f):\\det U=1\\}$（連結）．離散回転で $\\det U=e^{2i\\alpha N_f}=e^{2\\pi ik/(N+2)}$．$k$ を動かすと $\\det U$ は $N+2$ 個の値をとり，$\\det$ は連続変形で不変なので成分は $N+2$ 個．（$k$ のうち $\\mathbb Z_{2N_f}$ 部分は $SU(N_f)$ の中心と $(-1)^F$ に吸収される．$N_f=1$ で「$N+2$ 個の真空」に帰着．）\n\n(3) 軸性回転 $\\psi_S\\to e^{i\\alpha_S}\\psi_S$，$\\psi_A\\to e^{i\\alpha_A}\\psi_A$ の異常は $2(N+2)\\alpha_S+2(N-2)\\alpha_A$ に比例．$\\alpha_S=(N-2)t$，$\\alpha_A=-(N+2)t$ の1パラメータ族はこれを0にするので，$t$ について連続 $U(1)$ が量子的に厳密に残る．凝縮 $\\langle\\bar\\psi_S\\psi_S\\rangle$ は位相 $e^{2i\\alpha_S}$ で変わり（$\\langle\\bar\\psi_A\\psi_A\\rangle$ も同様），この $U(1)$ を自発的に破るので，Goldstone の定理により無質量ボソンが1個現れ，質量ギャップはない．"
+   }
+  ],
+  "idea": {
+   "tex": "インスタントンのゼロモード数から残る離散軸性対称性を求め，凝縮の行列式の位相で真空成分を数える．表現を2種類にすると無異常な連続U(1)が残り質量ゼロの粒子が出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "カイラル対称性",
+   "ABJ異常",
+   "離散対称性",
+   "真空の縮退",
+   "南部-Goldstoneボソン"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

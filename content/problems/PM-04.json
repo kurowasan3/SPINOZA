@@ -100,6 +100,56 @@
   }
  },
  {
+  "id": "PM-04-099",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 0,
+  "minutes": 15,
+  "theme": "3次の調和多項式 Φ = a(x³ − 3xy²) + d(y³ − 3x²y) = Re[(a + id)z³]：60° の角の流れ",
+  "topic": "3次の調和多項式 Φ = a(x³ − 3xy²) + d(y³ − 3x²y) = Re[(a + id)z³]：60° の角の流れ",
+  "statement": {
+   "tex": "$\\Phi=ax^3+bx^2y+cxy^2+dy^3$ とする．\n\\begin{enumerate}\n\\item ラプラス方程式を満たす条件を求めよ．\n\\item 複素速度ポテンシャルを求めよ．\n\\item $d=0$ のとき，どんな角の流れになるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $c=-3a$，$b=-3d$　(2) $F=(a+id)z^3$　(3) $\\Psi=a(3x^2y-y^3)$ が $0$ になる $\\theta=0,\\pi/3$ の壁にはさまれた $60^\\circ$ の角の流れ"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\nabla^2\\Phi=(6a+2c)x+(2b+6d)y$．"
+   }
+  ],
+  "idea": {
+   "tex": "$z^n$ の流れは角度 $\\pi/n$ の角の流れ．原題の2次を3次にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $c$：-3a ; $b$：-3d\n(2) $F$：(a+id)z^3\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "調和関数",
+   "複素速度ポテンシャル",
+   "角の流れ"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "PM-04-008",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -550,6 +600,208 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-100",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 1,
+  "minutes": 20,
+  "theme": "位相因子の和と多スリット干渉",
+  "topic": "位相因子の和と多スリット干渉",
+  "statement": {
+   "tex": "$N$ を正の整数とし，$S_N(\\phi)\\equiv\\displaystyle\\sum_{k=0}^{N-1}e^{ik\\phi}$ とする．\n\\begin{enumerate}\n\\item $S_N(\\phi)$ を閉じた形で求め，$|S_N(\\phi)|^2=\\dfrac{\\sin^2(N\\phi/2)}{\\sin^2(\\phi/2)}$ を示せ（$\\phi\\notin2\\pi\\mathbb Z$）．これは等間隔の $N$ 本のスリットによる干渉強度である．主極大 $\\phi=0$ から最初に強度が 0 になる $\\phi$ を答えよ．\n\\item $N\\ge3$ のとき $\\displaystyle\\sum_{k=0}^{N-1}\\cos^2\\frac{2\\pi k}{N}=\\frac N2$ を示せ．$N=1,2$ ではどうなるか．\n\\item $\\displaystyle\\sum_{k=0}^{N-1}\\cos^4\\frac{2\\pi k}{N}$ を求めよ．ただし一般の式が成り立たない $N$ があれば，その $N$ と値も答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $S_N=\\dfrac{e^{iN\\phi}-1}{e^{i\\phi}-1}=e^{i(N-1)\\phi/2}\\dfrac{\\sin(N\\phi/2)}{\\sin(\\phi/2)}$；最初の零点 $\\phi=2\\pi/N$．\n(2) 証明（解説参照）．$N=1$：1，$N=2$：2．\n(3) $N\\ge3$，$N\\ne4$ で $3N/8$；$N=4$ では $2$（$N=1$：1，$N=2$：2）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 等比数列の和で $S_N=\\frac{e^{iN\\phi}-1}{e^{i\\phi}-1}$．$e^{i\\theta}-1=e^{i\\theta/2}\\cdot2i\\sin(\\theta/2)$ を分子・分母に使うと\n\\[ S_N=\\frac{e^{iN\\phi/2}\\,2i\\sin(N\\phi/2)}{e^{i\\phi/2}\\,2i\\sin(\\phi/2)}=e^{i(N-1)\\phi/2}\\frac{\\sin(N\\phi/2)}{\\sin(\\phi/2)}, \\]\nよって $|S_N|^2=\\sin^2(N\\phi/2)/\\sin^2(\\phi/2)$（$\\phi\\to0$ で $N^2$）．分子が初めて 0 になるのは $N\\phi/2=\\pi$，すなわち $\\phi=2\\pi/N$（分母は 0 でない）．主極大の幅は $1/N$ に比例して狭くなる．\n\n(2) $\\phi=2\\pi m/N$ のとき $e^{iN\\phi}=1$ なので，$m$ が $N$ の倍数でなければ $S_N=0$，倍数なら $S_N=N$．$\\cos^2x=\\frac12(1+\\cos2x)$ より\n\\[ \\sum_k\\cos^2\\frac{2\\pi k}{N}=\\frac N2+\\frac12\\mathrm{Re}\\,S_N\\left(\\frac{4\\pi}{N}\\right). \\]\n$S_N(4\\pi/N)$ は $N\\mid2$ のとき $N$，それ以外 0．よって $N\\ge3$ で $N/2$．$N=1$ では $\\cos^20=1$，$N=2$ では $\\cos^20+\\cos^2\\pi=2$（いずれも $\\frac N2+\\frac N2=N$）．\n\n(3) $\\cos^4x=\\frac18(3+4\\cos2x+\\cos4x)$ より\n\\[ \\sum_k\\cos^4\\frac{2\\pi k}{N}=\\frac{3N}{8}+\\frac12\\mathrm{Re}\\,S_N\\!\\left(\\frac{4\\pi}{N}\\right)+\\frac18\\mathrm{Re}\\,S_N\\!\\left(\\frac{8\\pi}{N}\\right). \\]\n第 2 項は $N\\mid2$ のとき $N/2$，第 3 項は $N\\mid4$ のとき $N/8$ で，それ以外は 0．したがって\n・$N\\ge3$ かつ $N\\ne4$：$3N/8$．\n・$N=4$：$\\frac{12}{8}+\\frac48=2$（直接：$1+0+1+0=2$）．\n・$N=1$：$1$，$N=2$：$2$．\n$N=4$ が例外になるのは，$\\cos4x$ の周期の中に $N$ 個の点がちょうど同位相で並ぶ（$e^{i\\cdot4\\cdot2\\pi k/4}=1$）ためである．"
+   }
+  ],
+  "idea": {
+   "tex": "位相因子の和は 1 の N 乗根の和に帰着し，cos のべき乗和は N が倍角の次数を割り切るときだけ例外値をとる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "複素数",
+   "オイラーの公式",
+   "等比級数",
+   "干渉",
+   "1のべき根"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-101",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 1,
+  "minutes": 20,
+  "theme": "w = eᶻ は幅 π の帯を上半平面に写す：上半平面の原点の湧き出しは帯の中の一様流 m/π になる",
+  "topic": "w = eᶻ は幅 π の帯を上半平面に写す：上半平面の原点の湧き出しは帯の中の一様流 m/π になる",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $w=e^z$ が帯 $0<\\operatorname{Im}z<\\pi$ をどこに写すか述べよ．\n\\item $w$ 面の上半平面で原点から強さ $m$（上半平面に出る量）の湧き出しの複素速度ポテンシャルを書け．\n\\item これを $z$ 面に戻すとどんな流れか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 上半平面（$\\operatorname{Im}z=0\\to$ 正の実軸，$\\pi\\to$ 負の実軸）　(2) $\\frac m\\pi\\log w$　(3) $\\frac m\\pi z$：帯の中の速さ $m/\\pi$ の一様流"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) 帯の幅 $\\pi$ を通る流量は $m$．"
+   }
+  ],
+  "idea": {
+   "tex": "写像で流れの型が入れかわる．原題のくさびを帯にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) (m/π) log(w)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "等角写像",
+   "湧き出し",
+   "帯領域"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-102",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 1,
+  "minutes": 15,
+  "theme": "湧き出しと渦の組 F = (m − iκ)/(2π) log z の流線は対数らせん r = Ce^{(m/κ)θ}，半径となす角 tanφ = κ/m",
+  "topic": "湧き出しと渦の組 F = (m − iκ)/(2π) log z の流線は対数らせん r = Ce^{(m/κ)θ}，半径となす角 tanφ = κ/m",
+  "statement": {
+   "tex": "$F=\\frac{m-i\\kappa}{2\\pi}\\log z$ とする．\n\\begin{enumerate}\n\\item 流れ関数を求めよ．\n\\item 流線の式を求めよ．\n\\item 流線が半径方向となす角を求め，排水口の渦の形と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Psi=\\frac1{2\\pi}(m\\theta-\\kappa\\ln r)$　(2) $r=Ce^{(m/\\kappa)\\theta}$　(3) $\\tan\\varphi=\\frac{v_\\theta}{v_r}=\\frac\\kappa m$（一定）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $v_r=\\frac m{2\\pi r}$，$v_\\theta=\\frac\\kappa{2\\pi r}$．"
+   }
+  ],
+  "idea": {
+   "tex": "複素数の指数がらせんを作る．原題の渦面の問題を対数らせんにした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $r$：Ce^((m/κ)θ)\n(3) $\\tan\\varphi$：κ/m"
+  },
+  "methods": [],
+  "tags": [
+   "対数らせん",
+   "渦巻き",
+   "流れ関数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-103",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 1,
+  "minutes": 20,
+  "theme": "楕円座標 x + iy = c cosh(ξ + iη)：ξ = 一定は共焦点の楕円，η = 一定は双曲線で，ξ → 0 は長さ 2c の切れ目",
+  "topic": "楕円座標 x + iy = c cosh(ξ + iη)：ξ = 一定は共焦点の楕円，η = 一定は双曲線で，ξ → 0 は長さ 2c の切れ目",
+  "statement": {
+   "tex": "$x+iy=c\\cosh(\\xi+i\\eta)$ を考える．\n\\begin{enumerate}\n\\item $\\xi=$ 一定と $\\eta=$ 一定の曲線を求めよ．\n\\item $\\xi\\to0$ の曲線を述べよ．\n\\item $\\eta=\\eta_0$ の双曲線の頂点の曲率半径を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 楕円 $\\frac{x^2}{c^2\\cosh^2\\xi}+\\frac{y^2}{c^2\\sinh^2\\xi}=1$，双曲線 $\\frac{x^2}{c^2\\cos^2\\eta}-\\frac{y^2}{c^2\\sin^2\\eta}=1$　(2) $-c\\le x\\le c$ の線分　(3) $\\frac{c\\sin^2\\eta_0}{\\cos\\eta_0}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) 双曲線の頂点の曲率半径 $b^2/a$．"
+   }
+  ],
+  "idea": {
+   "tex": "原題は双曲線の境界の板を解いた．座標の性質を問う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "楕円座標",
+   "双曲線の境界",
+   "き裂"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
    "origin": "derived",
    "rights": "unverified"
   },
@@ -3421,6 +3673,1377 @@
   }
  },
  {
+  "id": "PM-04-104",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 2,
+  "minutes": 20,
+  "theme": "重根の分裂と特異摂動の根",
+  "topic": "重根の分裂と特異摂動の根",
+  "statement": {
+   "tex": "$0<\\epsilon\\ll1$ として，3次方程式\n\\[ \\epsilon x^3+x^2-2x+1=0 \\]\nの3つの根を考える．\n\\begin{enumerate}\n\\item $\\epsilon=0$ のときの根の重なりに注意して，$x=O(1)$ の2根の適切な展開パラメータを決め，それぞれ最初の2つの非自明な項（$1$ を除く）まで求めよ．\n\\item 残り1根の大きさのスケーリングを決め，最初の2項を求めよ．\n\\item 3根の和を根と係数の関係と比べて，(1)(2) の結果が整合的であることを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $x=1\\pm i\\epsilon^{1/2}-\\frac32\\epsilon+O(\\epsilon^{3/2})$\n(2) $x=-\\dfrac1\\epsilon-2+O(\\epsilon)$\n(3) 3根の和 $=-1/\\epsilon+O(\\epsilon)$ となり，根と係数の関係による値 $-1/\\epsilon$ と $O(1)$ まで一致"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\epsilon=0$ では $(x-1)^2=0$ の重根．$x=1+\\delta$ とおくと $\\epsilon(1+\\delta)^3+\\delta^2=0$．主要バランスは $\\delta^2\\sim-\\epsilon$ なので $\\delta=O(\\epsilon^{1/2})$ で，展開は $\\epsilon^{1/2}$ のべきになる．$\\delta=\\delta_1\\epsilon^{1/2}+\\delta_2\\epsilon+\\cdots$ を $\\epsilon+3\\epsilon\\delta+\\delta^2+O(\\epsilon^2)=0$ に代入：\n$O(\\epsilon)$：$1+\\delta_1^2=0\\Rightarrow\\delta_1=\\pm i$．\n$O(\\epsilon^{3/2})$：$3\\delta_1+2\\delta_1\\delta_2=0\\Rightarrow\\delta_2=-\\frac32$．\nよって $x=1\\pm i\\epsilon^{1/2}-\\frac32\\epsilon+\\cdots$（複素共役対）．\n(2) 残りの根は $\\epsilon x^3$ と $x^2$ が釣り合う $x=O(1/\\epsilon)$．$x=X/\\epsilon$ とおくと $X^3+X^2-2\\epsilon X+\\epsilon^2=0$．$X=-1+c\\epsilon$ とすると $O(\\epsilon)$ で $(3X^2+2X)c\\epsilon-2\\epsilon X=0$，$X=-1$ で $c+2=0$．よって $x=-1/\\epsilon-2+O(\\epsilon)$．\n(3) 根と係数の関係から3根の和は $-1/\\epsilon$．(1)(2) の和は $\\left(2-3\\epsilon\\right)+\\left(-1/\\epsilon-2\\right)=-1/\\epsilon-3\\epsilon$ で，$O(1)$ の項 $2$ と $-2$ が打ち消し合い $-1/\\epsilon$ と一致する．残る $-3\\epsilon$ は大きな根の次の項 $+3\\epsilon$ と打ち消す（実際 $X$ の展開を1次進めると $x=-1/\\epsilon-2+3\\epsilon+\\cdots$）．実際 $\\epsilon=10^{-3}$ で数値解は $0.99850\\pm0.03154i$，$-1001.997$ で，展開 $0.9985\\pm0.0316i$，$-1002$ とよく合う．"
+   }
+  ],
+  "idea": {
+   "tex": "非摂動方程式の重根は $\\epsilon^{1/2}$ のべきで分裂し，最高次の係数が小さいことによる大きな根は別のスケーリング $x\\sim1/\\epsilon$ で拾う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $x$：-1/ε-2+Oε\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "漸近展開",
+   "根の摂動",
+   "特異摂動",
+   "重根"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-105",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ワトソンの補題による完全な漸近級数",
+  "topic": "ワトソンの補題による完全な漸近級数",
+  "statement": {
+   "tex": "$x>0$ に対し\n\\[ G(x)=\\int_1^\\infty\\frac{e^{-xt}}{\\sqrt{t(t-1)}}\\,dt \\]\nとする．\n\\begin{enumerate}\n\\item ワトソンの補題を用いて，$x\\to\\infty$ での完全な漸近級数 $G(x)\\sim e^{-x}\\sqrt{\\pi/x}\\sum_{k\\ge0}c_kx^{-k}$ の係数 $c_k$ を求め，$c_0,c_1,c_2$ を具体的に書け．\n\\item 置換 $t=\\frac12(1+\\cosh u)$ により，$G(x)=e^{-x/2}K_0(x/2)$ を示せ．（$K_0(z)=\\int_0^\\infty e^{-z\\cosh u}du$．）\n\\item (1)(2) から $K_0(z)$ の $z\\to\\infty$ の漸近級数の最初の3項を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $c_k=\\binom{-1/2}{k}\\dfrac{\\Gamma(k+\\frac12)}{\\sqrt\\pi}=(-1)^k\\dfrac{[(2k-1)!!]^2}{2^{2k}k!}$；$c_0=1,\\ c_1=-\\frac14,\\ c_2=\\frac9{32}$\n(2) 証明（解説参照）\n(3) $K_0(z)\\sim\\sqrt{\\dfrac{\\pi}{2z}}e^{-z}\\left(1-\\dfrac1{8z}+\\dfrac9{128z^2}-\\cdots\\right)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $t=1+s$ とすると $G=e^{-x}\\int_0^\\infty e^{-xs}s^{-1/2}(1+s)^{-1/2}ds$．$(1+s)^{-1/2}=\\sum_k\\binom{-1/2}{k}s^k$ を項別に積分し（ワトソンの補題），$\\int_0^\\infty s^{k-1/2}e^{-xs}ds=\\Gamma(k+\\frac12)x^{-k-1/2}$ より\n\\[ G\\sim e^{-x}\\sum_{k\\ge0}\\binom{-1/2}{k}\\frac{\\Gamma(k+\\frac12)}{x^{k+1/2}}=e^{-x}\\sqrt{\\frac\\pi x}\\sum_kc_kx^{-k}. \\]\n$\\binom{-1/2}{k}=(-1)^k\\frac{(2k-1)!!}{2^kk!}$，$\\Gamma(k+\\frac12)=\\sqrt\\pi\\frac{(2k-1)!!}{2^k}$ から $c_k=(-1)^k\\frac{[(2k-1)!!]^2}{4^kk!}$．$c_0=1$，$c_1=-\\frac14$，$c_2=\\frac{9}{32}$．$|c_{k+1}/c_k|\\sim k/1$ なので級数は発散する（漸近級数）．\n(2) $t=\\frac12(1+\\cosh u)$ で $t-1=\\frac12(\\cosh u-1)$，$t(t-1)=\\frac14\\sinh^2u$，$dt=\\frac12\\sinh u\\,du$．よって\n\\[ G=\\int_0^\\infty e^{-x(1+\\cosh u)/2}du=e^{-x/2}K_0(x/2). \\]\n(3) $z=x/2$ とおくと $K_0(z)=e^{z}G(2z)\\sim e^{-z}\\sqrt{\\frac{\\pi}{2z}}\\left(1-\\frac1{4\\cdot2z}+\\frac{9}{32\\cdot4z^2}\\right)=\\sqrt{\\frac{\\pi}{2z}}e^{-z}\\left(1-\\frac1{8z}+\\frac9{128z^2}\\right)$．これは既知の展開 $\\sqrt{\\pi/(2z)}e^{-z}\\sum_k\\frac{(-1)^k[(2k-1)!!]^2}{8^kk!z^k}$ に一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "端点近傍の展開を全項積分するワトソンの補題で完全な漸近級数が得られ，変数変換で $K_0$ の既知の展開と同一視できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ワトソンの補題",
+   "漸近級数",
+   "変形ベッセル関数",
+   "ラプラス積分"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-106",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 2,
+  "minutes": 25,
+  "theme": "境界層と第一積分による高次補正",
+  "topic": "境界層と第一積分による高次補正",
+  "statement": {
+   "tex": "$0<\\epsilon\\ll1$ とし，$0\\le x\\le1$ で\n\\[ \\epsilon y''+(1+x)y'+y=0,\\qquad y(0)=0,\\quad y(1)=1 \\]\nを考える．\n\\begin{enumerate}\n\\item 外部解の主要項と，$x=0$ 近傍の境界層での内部解の主要項を求めてマッチングし，一様に有効な合成解を作れ．\n\\item 方程式が一度積分できることに注目して，$y'(0)$ を $\\epsilon^{-1}$ の項と $\\epsilon^{0}$ の項の2項まで求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $y\\simeq\\dfrac{2}{1+x}-2e^{-x/\\epsilon}$．　(2) $y'(0)=\\dfrac{2}{\\epsilon}-\\dfrac12+O(\\epsilon)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 外部：$\\epsilon\\to0$ で $(1+x)y'+y=\\big((1+x)y\\big)'=0$，よって $y_0=C/(1+x)$．$y$ の係数 $1+x>0$ なので境界層は $x=0$ 側にでき，外部解は $y(1)=1$ を満たす：$y_0=\\dfrac{2}{1+x}$．\n\n内部：$X=x/\\epsilon$ とおくと $Y''+(1+\\epsilon X)Y'+\\epsilon Y=0$，主要項 $Y''+Y'=0$，$Y(0)=0$ から $Y_0=A(1-e^{-X})$．マッチング $\\lim_{X\\to\\infty}Y_0=\\lim_{x\\to0}y_0=2$ より $A=2$．合成解は（共通部分 2 を引いて）\n\\[ y_c=\\frac{2}{1+x}+2(1-e^{-x/\\epsilon})-2=\\frac{2}{1+x}-2e^{-x/\\epsilon}. \\]\n\n(2) $\\epsilon y''+(1+x)y'+y=\\dfrac{d}{dx}\\big[\\epsilon y'+(1+x)y\\big]$ なので，厳密に\n\\[ \\epsilon y'+(1+x)y=C\\quad(\\text{定数}). \\]\n$x=0$ で $y(0)=0$ より $\\epsilon y'(0)=C$．$C$ は外部領域で決まる．外部では $y=\\dfrac{C-\\epsilon y'}{1+x}$ を反復すると\n\\[ y=\\frac{C}{1+x}+\\frac{\\epsilon C}{(1+x)^3}+O(\\epsilon^2) \\]\n（$y'\\simeq -C/(1+x)^2$ を代入）．境界層の寄与は $x=1$ で指数関数的に小さいので，$y(1)=1$ を課して\n\\[ C\\left(\\frac12+\\frac{\\epsilon}{8}\\right)=1\\ \\Rightarrow\\ C=\\frac{2}{1+\\epsilon/4}=2-\\frac{\\epsilon}{2}+O(\\epsilon^2). \\]\nしたがって $y'(0)=C/\\epsilon=\\dfrac{2}{\\epsilon}-\\dfrac12+O(\\epsilon)$．主要項 $2/\\epsilon$ は (1) の合成解の傾きと一致し，$-1/2$ は外部解の $O(\\epsilon)$ 補正が境界層を通じて壁の傾きに伝わったものである．"
+   }
+  ],
+  "idea": {
+   "tex": "境界層問題で方程式が完全微分形になっていると，壁での傾きが外部領域の積分定数と厳密に結びつき，内部の高次展開なしに y'(0) の補正項が得られる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "境界層",
+   "マッチド漸近展開",
+   "合成解",
+   "第一積分"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-107",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 2,
+  "minutes": 25,
+  "theme": "半整数べきのゲージ関数の出現",
+  "topic": "半整数べきのゲージ関数の出現",
+  "statement": {
+   "tex": "$0<\\epsilon\\ll1$ とし，$0\\le x\\le1$ で\n\\[ (\\epsilon+x^2)\\,y'=\\epsilon y,\\qquad y(1)=1 \\]\nを考える．\n\\begin{enumerate}\n\\item 外部展開を $O(\\epsilon)$ まで求め，非一様になる $x$ の尺度を求めよ．\n\\item 内部解を求め，外部解とマッチングすることで $y(0)$ を $O(\\epsilon)$ まで（途中に現れる項も含めて）求めよ．方程式は $\\epsilon$ の整数べきしか含まないのに，答えには何が現れるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $y=1+\\epsilon\\left(1-\\dfrac1x\\right)+\\cdots$，非一様は $x=O(\\epsilon^{1/2})$．　(2) $y(0)=1-\\dfrac{\\pi}{2}\\epsilon^{1/2}+\\left(1+\\dfrac{\\pi^2}{8}\\right)\\epsilon+O(\\epsilon^{3/2})$（$\\epsilon^{1/2}$ の項が現れる）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $y=y_0+\\epsilon y_1$：$x^2y_0'=0$ より $y_0=1$．$x^2y_1'=y_0=1$ より $y_1=-\\dfrac1x+c$，$y_1(1)=0$ から $y_1=1-\\dfrac1x$．$\\epsilon y_1\\sim\\epsilon/x$ は $y_0$ と比べ $x\\to0$ で大きくなるが，方程式の $\\epsilon$ と $x^2$ が同程度になるのは $x=O(\\epsilon^{1/2})$ であり，そこが内部領域．\n\n(2) $x=\\epsilon^{1/2}X$：$(1+X^2)Y'=\\epsilon^{1/2}Y$．厳密に解けて\n\\[ Y=A\\exp\\!\\left(\\epsilon^{1/2}\\arctan X\\right). \\]\n$X\\to\\infty$ で $\\arctan X=\\dfrac\\pi2-\\dfrac1X+O(X^{-3})$ なので\n\\[ Y\\simeq Ae^{\\pi\\epsilon^{1/2}/2}\\left(1-\\frac{\\epsilon^{1/2}}{X}+\\cdots\\right). \\]\n外部解を内部変数で書くと $1+\\epsilon-\\dfrac{\\epsilon^{1/2}}{X}+\\cdots$．定数部分を比べて $Ae^{\\pi\\epsilon^{1/2}/2}=1+\\epsilon+O(\\epsilon^{3/2})$（$\\epsilon^{1/2}/X$ の項は自動的に一致）．よって\n\\[ y(0)=A=(1+\\epsilon)e^{-\\pi\\epsilon^{1/2}/2}=1-\\frac\\pi2\\epsilon^{1/2}+\\left(1+\\frac{\\pi^2}{8}\\right)\\epsilon+O(\\epsilon^{3/2}). \\]\n方程式には $\\epsilon$ の整数べきしかないが，内部尺度 $\\epsilon^{1/2}$ を通じて半整数べきのゲージ関数 $\\epsilon^{1/2}$ が答えに現れる．\n（検算：厳密解 $y=\\exp\\{\\epsilon^{1/2}[\\arctan(x/\\epsilon^{1/2})-\\arctan(\\epsilon^{-1/2})]\\}$ より $y(0)=\\exp[-\\epsilon^{1/2}(\\tfrac\\pi2-\\epsilon^{1/2}+\\cdots)]$ で一致．）"
+   }
+  ],
+  "idea": {
+   "tex": "内部尺度が ε^{1/2} になるため，整数べきしか含まない方程式でも端点値の展開に ε^{1/2} が現れる（ゲージ関数は問題が決める）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $y(0)$：1-(π/2)ε^(1/2)+(1+π^2/8)ε+Oε^(3/2)"
+  },
+  "methods": [],
+  "tags": [
+   "マッチド漸近展開",
+   "ゲージ関数",
+   "内部尺度",
+   "厳密解との比較"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-108",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 2,
+  "minutes": 25,
+  "theme": "Jordanの補題と条件収束積分の符号関数",
+  "topic": "Jordanの補題と条件収束積分の符号関数",
+  "statement": {
+   "tex": "$a>0$ とし，上半平面の半円弧 $C_R=\\{Re^{i\\theta}:0\\le\\theta\\le\\pi\\}$ を考える．\n\\begin{enumerate}\n\\item $\\sin\\theta\\ge 2\\theta/\\pi\\ (0\\le\\theta\\le\\pi/2)$ を用いて $R\\displaystyle\\int_0^\\pi e^{-aR\\sin\\theta}d\\theta\\le\\frac{\\pi}{a}\\left(1-e^{-aR}\\right)$ を示せ．これより，$M(R)=\\max_{C_R}|g|\\to0$ ならば $\\int_{C_R}e^{iaz}g(z)\\,dz\\to0$ となることを示せ．単純な評価 $|\\int_{C_R}|\\le\\pi R\\,M(R)$ では $g\\sim1/z$ のとき結論が得られないことに注意せよ．\n\\item $b>0$ として $I(a)=\\displaystyle\\int_{-\\infty}^{\\infty}\\frac{x\\sin ax}{x^2+b^2}dx$ を求めよ．\n\\item $I(a)$ を実数 $a$ 全体の関数として図示し，$a=0$ で不連続であることを示せ．被積分関数は $a$ について連続なのに積分が不連続になる理由を，被積分関数の $|x|\\to\\infty$ での振る舞いから説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $I(a)=\\pi e^{-ab}$（$a>0$）．　(3) $I(a)=\\pi\\,\\mathrm{sgn}(a)\\,e^{-|a|b}$，$I(0)=0$ で $a\\to0^\\pm$ の極限 $\\pm\\pi$ と一致しない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 被積分関数は $\\theta=\\pi/2$ について対称なので $R\\int_0^\\pi=2R\\int_0^{\\pi/2}$．$\\sin\\theta$ は $[0,\\pi/2]$ で上に凸なので弦 $2\\theta/\\pi$ より上にあり，\n\\[ 2R\\int_0^{\\pi/2}e^{-aR\\sin\\theta}d\\theta\\le2R\\int_0^{\\pi/2}e^{-2aR\\theta/\\pi}d\\theta=\\frac{\\pi}{a}\\left(1-e^{-aR}\\right). \\]\n$z=Re^{i\\theta}$ で $|e^{iaz}|=e^{-aR\\sin\\theta}$，$|dz|=Rd\\theta$ より\n\\[ \\left|\\int_{C_R}e^{iaz}g\\,dz\\right|\\le M(R)\\,R\\int_0^\\pi e^{-aR\\sin\\theta}d\\theta\\le\\frac{\\pi}{a}M(R)\\to0 . \\]\n単純な評価では $\\pi RM(R)$ となり，$g\\sim1/z$ なら $RM(R)\\to$ 有限値で 0 にならない．指数因子が $\\theta=0,\\pi$ 付近以外で強く減衰することが本質．\n\n(2) $I(a)=\\mathrm{Im}\\int_{-\\infty}^\\infty\\frac{xe^{iax}}{x^2+b^2}dx$．$g(z)=\\frac{z}{z^2+b^2}$ は $M(R)\\sim1/R\\to0$ なので (1) により上半平面の弧の寄与は消える．上半平面の極 $z=ib$ の留数は $\\frac{ib\\,e^{-ab}}{2ib}=\\frac{e^{-ab}}{2}$．よって $\\int\\frac{xe^{iax}}{x^2+b^2}dx=2\\pi i\\cdot\\frac{e^{-ab}}2=i\\pi e^{-ab}$，$I(a)=\\pi e^{-ab}$．\n\n(3) $I$ は $a$ の奇関数なので $a<0$ で $I=-\\pi e^{-|a|b}$，$a=0$ で $I=0$．まとめて $I(a)=\\pi\\,\\mathrm{sgn}(a)e^{-|a|b}$．$a\\to0^+$ で $\\pi$，$a\\to0^-$ で $-\\pi$，$I(0)=0$ なので不連続．\n理由：$|x|\\to\\infty$ で被積分関数は $\\frac{\\sin ax}{x}$ のように振る舞い，絶対収束しない（条件収束）．$\\int\\frac{\\sin ax}{x}dx=\\pi\\,\\mathrm{sgn}(a)$ 自体が $a=0$ で跳びをもつ．$a\\to0$ で振動の周期 $2\\pi/a$ が無限に長くなり，積分の主要な寄与が $|x|\\sim1/a\\to\\infty$ に逃げるため，極限と積分の交換（優収束定理）が使えない．実際 $I(a)-\\pi\\,\\mathrm{sgn}(a)=-b^2\\int\\frac{\\sin ax}{x(x^2+b^2)}dx$ の部分は絶対収束し $a$ について連続である．"
+   }
+  ],
+  "idea": {
+   "tex": "Jordan の補題は 1/z 程度の遅い減衰でも弧の寄与を消せる．条件収束積分はパラメータについて不連続になり得る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 証明\n(2) $I(a)$：πe^(-ab)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "物理数学",
+   "複素解析",
+   "Jordanの補題",
+   "留数定理",
+   "条件収束"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-109",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 2,
+  "minutes": 25,
+  "theme": "2位の零点での留数公式と中心二項係数",
+  "topic": "2位の零点での留数公式と中心二項係数",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $f,g$ が $z_0$ の近傍で正則で，$g$ が $z_0$ に2位の零点をもつ（$g(z_0)=g'(z_0)=0$，$g''(z_0)\\ne0$）とき，\n\\[ \\mathrm{Res}_{z=z_0}\\frac{f}{g}=\\frac{2f'(z_0)}{g''(z_0)}-\\frac{2f(z_0)g'''(z_0)}{3g''(z_0)^2} \\]\nを示せ．これを用いて $\\mathrm{Res}_{z=0}\\dfrac{e^z}{\\sin^2z}$ と $\\mathrm{Res}_{z=0}\\dfrac{z}{1-\\cos z}$ を求めよ．\n\\item 非負整数 $N$ に対し，$N+1$ 位の極の留数公式を用いて\n\\[ \\int_{-\\infty}^{\\infty}\\frac{dx}{(x^2+1)^{N+1}}=\\frac{\\pi}{4^N}\\binom{2N}{N} \\]\nを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．$\\mathrm{Res}\\frac{e^z}{\\sin^2z}=1$，$\\mathrm{Res}\\frac{z}{1-\\cos z}=2$．　(2) 証明（解説参照）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $w=z-z_0$ として $g=\\frac{g_2}{2}w^2+\\frac{g_3}{6}w^3+O(w^4)$，$f=f_0+f_1w+O(w^2)$（$g_n=g^{(n)}(z_0)$ 等）．\n\\[ \\frac fg=\\frac{2}{g_2w^2}\\cdot\\frac{f_0+f_1w+\\cdots}{1+\\frac{g_3}{3g_2}w+\\cdots}=\\frac{2}{g_2w^2}\\left[f_0+\\left(f_1-\\frac{f_0g_3}{3g_2}\\right)w+O(w^2)\\right]. \\]\n$w^{-1}$ の係数が留数で $\\frac{2f_1}{g_2}-\\frac{2f_0g_3}{3g_2^2}$．\n・$f=e^z$，$g=\\sin^2z$：$g''(0)=2$，$g'''(0)=0$（$\\sin^2z=z^2-\\frac{z^4}{3}+\\cdots$ は偶関数），$f'(0)=1$ より留数 $=1$．\n・$f=z$，$g=1-\\cos z$：$g''(0)=1$，$g'''(0)=0$，$f(0)=0$，$f'(0)=1$ より留数 $=2$．\n\n(2) 被積分関数は $\\frac{1}{(z-i)^{N+1}(z+i)^{N+1}}$．上半平面の大円弧の寄与は $O(R^{-2N-1})\\to0$．$z=i$ での留数は\n\\[ \\frac{1}{N!}\\frac{d^N}{dz^N}(z+i)^{-N-1}\\Big|_{z=i}=\\frac{1}{N!}(-1)^N\\frac{(2N)!}{N!}(2i)^{-2N-1}. \\]\n$(2i)^{-2N-1}=\\frac{1}{2^{2N+1}i^{2N+1}}=\\frac{(-1)^N}{2^{2N+1}i}$ より留数 $=\\frac{(2N)!}{(N!)^2}\\frac{1}{2^{2N+1}i}$．$2\\pi i$ を掛けて\n\\[ \\int_{-\\infty}^\\infty\\frac{dx}{(x^2+1)^{N+1}}=\\frac{\\pi}{2^{2N}}\\binom{2N}{N}. \\]\n$N=0$ で $\\pi$，$N=1$ で $\\pi/2$ と既知の値を再現する．"
+   }
+  ],
+  "idea": {
+   "tex": "Laurent 展開を直接扱えば2位零点の留数公式が得られ，高次極の公式は中心二項係数を生む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "物理数学",
+   "複素解析",
+   "留数",
+   "高次の極",
+   "Laurent展開"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-110",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 2,
+  "minutes": 30,
+  "theme": "Poisson核の積分と2次元のシェル定理",
+  "topic": "Poisson核の積分と2次元のシェル定理",
+  "statement": {
+   "tex": "実数 $a>0$，$a\\ne1$，非負整数 $n$ に対し\n\\[ I_n(a)=\\int_0^{2\\pi}\\frac{\\cos n\\theta}{1-2a\\cos\\theta+a^2}d\\theta \\]\nとする．\n\\begin{enumerate}\n\\item $z=e^{i\\theta}$ と置いて留数定理で $I_n(a)$ を求め，$0<a<1$ と $a>1$ の結果を1つの式 $I_n=\\dfrac{2\\pi\\,\\mu^n}{|1-a^2|}$（$\\mu=\\min(a,1/a)$）にまとめよ．\n\\item $0<a<1$ のとき $\\dfrac{1-a^2}{1-2a\\cos\\theta+a^2}=1+2\\displaystyle\\sum_{n\\ge1}a^n\\cos n\\theta$ を (1) から導け．\n\\item $L(a)=\\displaystyle\\int_0^{2\\pi}\\ln(1-2a\\cos\\theta+a^2)\\,d\\theta$ を求めよ（$0<a<1$ と $a>1$）．これを，原点から距離 $a$ にある単位線電荷が半径1の円周上に作る2次元静電ポテンシャル $\\propto\\ln|\\,\\cdot\\,|$ の円周平均と解釈し，2次元における「シェル定理」として物理的に説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $I_n=\\dfrac{2\\pi a^n}{1-a^2}$（$a<1$），$\\dfrac{2\\pi a^{-n}}{a^2-1}$（$a>1$）．　(2) 証明（解説参照）．　(3) $L=0$（$a<1$），$L=4\\pi\\ln a$（$a>1$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\cos\\theta=\\frac{z+z^{-1}}2$，$d\\theta=\\frac{dz}{iz}$ で $1-2a\\cos\\theta+a^2=-\\frac{a}{z}(z-a)(z-a^{-1})$．$\\cos n\\theta$ の代わりに $z^n$ を用いると\n\\[ J_n=\\oint_{|z|=1}\\frac{z^n}{-\\frac az(z-a)(z-a^{-1})}\\frac{dz}{iz}=\\frac{i}{a}\\oint\\frac{z^n\\,dz}{(z-a)(z-a^{-1})}. \\]\n$n\\ge0$ では $z=0$ に極はない．単位円内の極は $z_*=\\mu=\\min(a,a^{-1})$ のみ．$a<1$：留数 $\\frac{a^n}{a-a^{-1}}$，$J_n=\\frac ia\\cdot2\\pi i\\frac{a^n}{a-a^{-1}}=\\frac{2\\pi a^n}{1-a^2}$．$a>1$：留数 $\\frac{a^{-n}}{a^{-1}-a}$，$J_n=\\frac{2\\pi a^{-n}}{a^2-1}$．$J_n$ は実数で，$\\sin n\\theta$ の部分は奇関数で消えるので $I_n=J_n=\\frac{2\\pi\\mu^n}{|1-a^2|}$．\n\n(2) $P(\\theta)=\\frac{1-a^2}{1-2a\\cos\\theta+a^2}$ は偶で滑らかな周期関数なので $P=\\frac{c_0}{2}+\\sum c_n\\cos n\\theta$，$c_n=\\frac1\\pi\\int_0^{2\\pi}P\\cos n\\theta\\,d\\theta=\\frac{1-a^2}{\\pi}I_n=2a^n$．よって $P=1+2\\sum_{n\\ge1}a^n\\cos n\\theta$．\n\n(3) $a<1$：$\\ln(1-2a\\cos\\theta+a^2)=\\ln|1-ae^{i\\theta}|^2=2\\,\\mathrm{Re}\\ln(1-ae^{i\\theta})=-2\\sum_{n\\ge1}\\frac{a^n}{n}\\cos n\\theta$．各項の積分は 0 なので $L=0$．$a>1$：$1-2a\\cos\\theta+a^2=a^2(1-2a^{-1}\\cos\\theta+a^{-2})$ より $L=2\\pi\\ln a^2+0=4\\pi\\ln a$．（別法：$L'(a)=\\int\\frac{2a-2\\cos\\theta}{1-2a\\cos\\theta+a^2}d\\theta$ を (1) で計算しても同じ．）\n解釈：$\\ln(1-2a\\cos\\theta+a^2)=2\\ln|\\mathbf r-\\mathbf r_0|$ は，点 $\\mathbf r_0$（$|\\mathbf r_0|=a$）の線電荷の2次元ポテンシャル（$\\propto-\\ln|\\mathbf r-\\mathbf r_0|$）に比例する．円周上の平均 $\\frac{1}{2\\pi}\\int\\ln|\\mathbf r-\\mathbf r_0|d\\theta=\\ln\\max(1,a)$．逆に見ると，円周上に一様に分布した電荷が点 $\\mathbf r_0$ に作るポテンシャルであり，円の外（$a>1$）では全電荷が中心に集まった場合 $\\ln a$ に等しく，内部（$a<1$）では一定（$\\ln1=0$）で電場 0 となる．これは3次元の球殻定理の2次元版（Gauss の法則と調和関数の平均値定理）である．"
+   }
+  ],
+  "idea": {
+   "tex": "単位円上の留数計算で Poisson 核の Fourier 係数が得られ，対数積分は2次元の殻定理（平均値の性質）を表す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $I_n$：2πa^n/(1-a^2) ; 2πa^(-n)/(a^2-1)\n(2) 証明\n(3) $L$：{0, 4π log(a)}"
+  },
+  "methods": [],
+  "tags": [
+   "物理数学",
+   "留数定理",
+   "Poisson核",
+   "2次元静電場",
+   "平均値定理"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-111",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 2,
+  "minutes": 30,
+  "theme": "停留位相とガウス積分による振幅評価",
+  "topic": "停留位相とガウス積分による振幅評価",
+  "statement": {
+   "tex": "パラメータ $\\lambda$ をもつ積分\n\\[ f(\\lambda)=\\int_{-\\infty}^{\\infty}dx\\,e^{-b(x-2)^2}e^{i\\phi(\\lambda,x)},\\qquad \\phi(\\lambda,x)=c\\left(x-\\frac{\\lambda x^3}{12}\\right),\\quad b=100,\\ c=50 \\]\nを考える．\n\\begin{enumerate}\n\\item ガウス因子の中心 $x=2$ で位相が停留する $\\lambda=\\lambda^*$ を求め，$\\phi$ を $u=x-2$ について2次まで展開せよ（一般の $\\lambda$ で）．3次の項が無視できることも評価せよ．\n\\item 2次までの展開でガウス積分を実行し，$|f(\\lambda)|$ の近似式を求めよ．$f(\\lambda^*)$ の絶対値と位相（$(-\\pi,\\pi]$ に還元）を数値で求めよ．\n\\item $|f(\\lambda)|$ の $\\lambda$ についての半値全幅を見積もれ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\lambda^*=1$；$\\phi\\simeq c(2-\\tfrac{2\\lambda}{3})+c(1-\\lambda)u-\\tfrac{c\\lambda}{2}u^2$．3次項 $\\sim(c\\lambda/12)u^3\\sim10^{-3}$ rad．　(2) $|f|\\simeq\\sqrt{\\pi}\\,|A|^{-1/2}\\exp\\!\\left[-\\dfrac{b\\,c^2(1-\\lambda)^2}{4|A|^2}\\right]$，$A=b+\\tfrac{ic\\lambda}{2}$；$|f(1)|=\\sqrt\\pi/(10625)^{1/4}\\simeq0.1746$，位相 $\\simeq-2.571$ rad．　(3) $\\Delta\\lambda\\simeq0.69$（数値積分で約 $0.68$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\partial_x\\phi=c(1-\\lambda x^2/4)$ が $x=2$ で $0$ となるのは $\\lambda^*=1$．$\\phi(\\lambda,2)=c(2-2\\lambda/3)$，$\\partial_x\\phi(2)=c(1-\\lambda)$，$\\partial_x^2\\phi=-c\\lambda x/2\\to-c\\lambda$，$\\partial_x^3\\phi=-c\\lambda/2$．\n\\[ \\phi\\simeq c\\left(2-\\frac{2\\lambda}{3}\\right)+c(1-\\lambda)u-\\frac{c\\lambda}{2}u^2-\\frac{c\\lambda}{12}u^3. \\]\nガウス因子の幅 $u\\sim1/\\sqrt{2b}\\simeq0.07$ で3次項は $\\frac{50}{12}(0.07)^3\\simeq1.5\\times10^{-3}$ rad と無視できる．\n\n(2) $A=b+ic\\lambda/2$，$B=c(1-\\lambda)$ とおくと\n\\[ f\\simeq e^{ic(2-2\\lambda/3)}\\int du\\,e^{-Au^2+iBu}=e^{ic(2-2\\lambda/3)}\\sqrt{\\frac{\\pi}{A}}\\,e^{-B^2/4A}. \\]\n$\\mathrm{Re}(1/A)=b/|A|^2$ より $|f|\\simeq\\sqrt\\pi|A|^{-1/2}\\exp[-bB^2/(4|A|^2)]$．\n$\\lambda=1$：$A=100+25i$，$|A|^2=10625$，$|f|=\\sqrt\\pi/10625^{1/4}\\simeq0.1746$．位相は $200/3-\\frac12\\arctan\\frac14\\simeq66.667-0.1225$，$2\\pi$ の整数倍を引いて $\\simeq3.712$，すなわち $-2.571$ rad．\n\n(3) $|A|$ の $\\lambda$ 依存を無視すると $|f|\\propto\\exp[-bc^2(1-\\lambda)^2/(4|A|^2)]$．半値条件 $bc^2(1-\\lambda)^2/(4|A|^2)=\\ln2$ より\n\\[ \\Delta\\lambda_{\\rm FWHM}\\simeq2\\sqrt{\\frac{4\\ln2\\,|A|^2}{bc^2}}=2\\sqrt{\\frac{4\\times0.693\\times10625}{100\\times2500}}\\simeq0.69. \\]\n$\\lambda^*$ からずれると線形位相 $B u$ がガウス窓の中で振動して打ち消し合うのが幅の起源である．"
+   }
+  ],
+  "idea": {
+   "tex": "位相の停留点をガウス窓の中心に合わせると振幅が最大になり，ずれの許容幅は線形位相がガウス幅の中で1ラジアン程度回る条件で決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "停留位相法",
+   "ガウス積分",
+   "複素ガウス",
+   "振動積分"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-112",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 2,
+  "minutes": 30,
+  "theme": "直交射影による最良近似とテイラー展開",
+  "topic": "直交射影による最良近似とテイラー展開",
+  "statement": {
+   "tex": "区間 $[-\\pi,\\pi]$ 上の実関数に内積 $(f,g)=\\int_{-\\pi}^{\\pi}f(x)g(x)\\,dx$ を入れる．\n\\begin{enumerate}\n\\item 部分空間 $U$ と $v$ に対し，直交射影 $P_Uv$ が $\\|v-u\\|$（$u\\in U$）を最小にすることを示せ．\n\\item $U=\\mathrm{span}\\{x,x^3\\}$ における $\\sin x$ の最良近似 $c_1x+c_3x^3$ を求めよ（係数は $\\pi$ を含む厳密形と小数4桁）．なぜ偶関数の基底を加えても近似が改善しないか説明せよ．\n\\item 最良近似の誤差ノルム $\\|\\sin x-c_1x-c_3x^3\\|$ と，3次のテイラー多項式 $x-x^3/6$ の誤差ノルムを数値で比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) $c_1=\\frac{15(21-\\pi^2)}{2\\pi^4}\\approx0.8570$，$c_3=\\frac{35(\\pi^2-15)}{2\\pi^6}\\approx-0.09339$　(3) 最良近似 $\\approx0.166$，テイラー $\\approx1.587$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $v-u=(v-P_Uv)+(P_Uv-u)$ で，第1項は $U$ に直交，第2項は $U$ の元．ピタゴラスの定理より $\\|v-u\\|^2=\\|v-P_Uv\\|^2+\\|P_Uv-u\\|^2\\ge\\|v-P_Uv\\|^2$．等号は $u=P_Uv$ のみ．\n\n(2) 正規方程式 $\\sum_k(x^j,x^k)c_k=(x^j,\\sin x)$．必要な積分：\n$(x,x)=\\frac{2\\pi^3}3$，$(x,x^3)=\\frac{2\\pi^5}5$，$(x^3,x^3)=\\frac{2\\pi^7}7$，$(x,\\sin x)=2\\pi$，$(x^3,\\sin x)=2\\pi^3-12\\pi$．\n\\[ \\begin{pmatrix}\\frac{2\\pi^3}{3}&\\frac{2\\pi^5}{5}\\\\\\frac{2\\pi^5}{5}&\\frac{2\\pi^7}{7}\\end{pmatrix}\\begin{pmatrix}c_1\\\\c_3\\end{pmatrix}=\\begin{pmatrix}2\\pi\\\\2\\pi^3-12\\pi\\end{pmatrix} \\]\nを解くと $c_1=\\frac{15(21-\\pi^2)}{2\\pi^4}\\approx0.8570$，$c_3=\\frac{35(\\pi^2-15)}{2\\pi^6}\\approx-0.09339$．\n$\\sin x$ は奇関数で，偶関数とは内積が $0$．偶関数の基底を加えても $\\sin x$ への射影成分は $0$ なので近似は変わらない（奇・偶の部分空間は直交する）．\n\n(3) 最良近似の誤差：$\\|\\sin x\\|^2-(c_1(x,\\sin x)+c_3(x^3,\\sin x))=\\pi-\\frac{20}{\\pi}+\\frac{420}{\\pi^3}-\\frac{3150}{\\pi^5}\\approx0.02758$，ノルム $\\approx0.166$．テイラー多項式 $x-x^3/6$ の誤差ノルムは数値積分で $\\approx1.587$．テイラー展開は $x=0$ 近傍での一致を優先するため $|x|\\sim\\pi$ で大きくずれる（$x=\\pi$ で $\\pi-\\pi^3/6\\approx-2.03$）のに対し，$L^2$ 最良近似は区間全体の誤差を均すので約 $1/10$ の誤差になる．係数 $c_1<1$ となり，原点での傾きは犠牲にしている．"
+   }
+  ],
+  "idea": {
+   "tex": "直交射影＝最小二乗の最良近似を奇関数の部分空間で計算し，局所的なテイラー近似との大域誤差の違いを定量化する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "直交射影",
+   "最小二乗",
+   "グラム・シュミット",
+   "テイラー展開",
+   "L2ノルム"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-113",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 2,
+  "minutes": 20,
+  "theme": "複素スケールの同一視とトーラスのモジュラス",
+  "topic": "複素スケールの同一視とトーラスのモジュラス",
+  "statement": {
+   "tex": "原点を除いた複素平面 $\\mathbb C^\\times$ で，$\\lambda=2e^{i\\alpha}$（$0\\le\\alpha<2\\pi$）として同一視 $z\\sim\\lambda z$ を考える．\n\\begin{enumerate}\n\\item 基本領域を1つ示し，得られる空間がトーラスであることを $w=\\ln z$ を用いて示せ．\n\\item 計量 $ds^2=|dz|^2/|z|^2$ がこの同一視で不変かつ平坦であることを示せ．この計量でのトーラスの2つの周期の比 $\\tau$（$\\mathrm{Im}\\,\\tau>0$ となるようにとる）を $\\alpha$ で表せ．\n\\item $z\\sim2z$ と $z\\sim-2z$ で得られるトーラスを比較し，前者は長方形トーラス，後者はそうでないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 円環 $1\\le|z|<2$（内周を角度 $\\alpha$ 回転させて外周に貼る）；$w$ 平面の格子 $\\{\\ln2+i\\alpha,\\ 2\\pi i\\}$ による商でトーラス　(2) $\\tau=\\dfrac{2\\pi i}{\\ln2+i\\alpha}=\\dfrac{2\\pi(\\alpha+i\\ln2)}{(\\ln2)^2+\\alpha^2}$　(3) $z\\sim2z$：$\\tau=\\dfrac{2\\pi i}{\\ln2}$（純虚，長方形）；$z\\sim-2z$：簡約した周期比が $\\tau'=\\tfrac12+\\dfrac{i\\pi}{2\\ln2}$（$\\mathrm{Re}\\,\\tau'=\\tfrac12$）の菱形（中心付き長方形）格子で，長方形でない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 円環 $1\\le|z|<2$ はすべての軌道 $\\{\\lambda^kz\\}$ とちょうど1回交わるので基本領域．境界 $|z|=1$ の点 $z$ は外周の点 $\\lambda z$（偏角が $\\alpha$ ずれた点）と貼り合わされる．$w=\\ln z=\\ln|z|+i\\arg z$ とすると $\\arg$ の多価性から $w\\sim w+2\\pi i$，同一視から $w\\sim w+\\ln2+i\\alpha$．2つのベクトルは実線形独立なので，空間は $\\mathbb C/(\\omega_1\\mathbb Z+\\omega_2\\mathbb Z)$，$\\omega_1=\\ln2+i\\alpha$，$\\omega_2=2\\pi i$ でトーラス．\n\n(2) $z\\to\\lambda z$ で $|dz|^2/|z|^2$ は $|\\lambda|^2$ が分子分母で打ち消し不変．$dw=dz/z$ より $ds^2=|dw|^2$ で平坦．周期の比は\n\\[ \\tau=\\frac{\\omega_2}{\\omega_1}=\\frac{2\\pi i}{\\ln2+i\\alpha}=\\frac{2\\pi(\\alpha+i\\ln2)}{(\\ln2)^2+\\alpha^2},\\qquad \\mathrm{Im}\\,\\tau>0. \\]\n\n(3) $\\alpha=0$：$\\tau=2\\pi i/\\ln2$ は純虚数で，格子の基底 $\\ln2$，$2\\pi i$ が直交する長方形トーラス．\n$\\alpha=\\pi$：格子は $\\omega_1=\\ln2+i\\pi$，$\\omega_2=2\\pi i$ で生成され，$2\\omega_1-\\omega_2=2\\ln2$ を含む．最短ベクトルは $v_1=2\\ln2$（長さ $1.39$），$v_1$ と独立な最短ベクトルは $v_2=\\ln2+i\\pi$（長さ $3.22$）で，$\\{v_1,v_2\\}$ は簡約基底．$\\tau'=v_2/v_1=\\frac12+\\frac{i\\pi}{2\\ln2}$ で $\\mathrm{Re}\\,\\tau'=\\frac12$ なので，これは菱形（中心付き長方形）格子である．格子が長方形であることは簡約基底が直交すること（簡約した $\\tau'$ が純虚数）と同値であり，$|\\tau'|\\ne1$ で正方格子でもないので長方形にならない．よって $z\\sim2z$ と $z\\sim-2z$ は（平坦計量のもとで）異なる形のトーラスを与える．"
+   }
+  ],
+  "idea": {
+   "tex": "スケール変換の同一視は対数座標で並進の同一視になり，回転部分 $\\alpha$ がトーラスのねじれ（$\\mathrm{Re}\\,\\tau$）を生む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "同一視",
+   "基本領域",
+   "トーラス",
+   "モジュラス",
+   "共形写像"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-114",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 2,
+  "minutes": 20,
+  "theme": "相関係数の三角不等式",
+  "topic": "相関係数の三角不等式",
+  "statement": {
+   "tex": "3つの確率変数 $x,y,z$ の相関係数を $r_{xy},r_{yz},r_{xz}$ とする．\n\\begin{enumerate}\n\\item 相関行列 $R=\\begin{pmatrix}1&r_{xy}&r_{xz}\\\\ r_{xy}&1&r_{yz}\\\\ r_{xz}&r_{yz}&1\\end{pmatrix}$ が半正定値であることを示し，そこから\n\\[ r_{xy}r_{yz}-\\sqrt{(1-r_{xy}^2)(1-r_{yz}^2)}\\le r_{xz}\\le r_{xy}r_{yz}+\\sqrt{(1-r_{xy}^2)(1-r_{yz}^2)} \\]\nを導け．\n\\item $r_{xy}=r_{yz}=0.8$ のとき $r_{xz}$ の取りうる最小値を求めよ．\n\\item $r_{xy}=r_{yz}=r>0$ のとき，$x$ と $z$ が必ず正の相関を持つための $r$ の条件を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $0.28$．\n(3) $r>1/\\sqrt2$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} 標準化変数 $\\tilde x=(x-\\bar x)/\\sigma_x$ などを用いると $R_{ab}=\\mathbb E[\\tilde a\\tilde b]$．任意の実ベクトル $c$ について $c^TRc=\\mathbb E[(c_1\\tilde x+c_2\\tilde y+c_3\\tilde z)^2]\\ge0$．よって $R$ は半正定値で $\\det R\\ge0$：\n\\[ 1-r_{xy}^2-r_{yz}^2-r_{xz}^2+2r_{xy}r_{yz}r_{xz}\\ge0 . \\]\n$r_{xz}$ の2次式とみて $r_{xz}^2-2r_{xy}r_{yz}r_{xz}+r_{xy}^2+r_{yz}^2-1\\le0$．根は $r_{xy}r_{yz}\\pm\\sqrt{r_{xy}^2r_{yz}^2-r_{xy}^2-r_{yz}^2+1}=r_{xy}r_{yz}\\pm\\sqrt{(1-r_{xy}^2)(1-r_{yz}^2)}$ なので題意の不等式を得る．（2×2の主小行列式は $|r|\\le1$ を与え，これは常に満たされる．）\n\n\\textbf{(2)} $0.64-\\sqrt{0.36\\times0.36}=0.64-0.36=0.28$．\n\n\\textbf{(3)} 下限は $r^2-(1-r^2)=2r^2-1$．これが正 $\\iff r>1/\\sqrt2\\approx0.707$．$r\\le1/\\sqrt2$ なら，$x$ と $y$，$y$ と $z$ がともに相関していても，$x$ と $z$ が無相関や負相関になりうる．（$r=\\cos\\alpha$ とすると，相関は標準化ベクトルの角の余弦であり，$x,z$ の角が最大 $2\\alpha$ になることに対応する．）"
+   }
+  ],
+  "idea": {
+   "tex": "相関係数は標準化変数の内積なので，3変数では相関行列の半正定値性（角度の三角不等式）が組合せに制約を課す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 証明\n(2) 0.28\n(3) r>1/sqrt(2)"
+  },
+  "methods": [],
+  "tags": [
+   "相関係数",
+   "コーシー・シュワルツ",
+   "半正定値",
+   "相関行列"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-115",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 2,
+  "minutes": 25,
+  "theme": "正則関数の等位線と臨界点での交角",
+  "topic": "正則関数の等位線と臨界点での交角",
+  "statement": {
+   "tex": "$f(z)=\\phi(x,y)+i\\psi(x,y)$（$z=x+iy$）を正則関数とする．\n\\begin{enumerate}\n\\item $f'(z_0)\\neq0$ の点では，$\\phi=$一定 の曲線と $\\psi=$一定 の曲線が直交することを示せ．\n\\item $f(z)=ze^z$ について $\\phi,\\psi$ を $x,y$ で表し，$f'(z_0)=0$ となる点 $z_0$ を求めよ．\n\\item (2)の $z_0$ を通る等位線 $\\phi=\\phi(z_0)$ は $z_0$ で2本の枝が交わる．枝どうしのなす角と，$\\phi=\\phi(z_0)$ の枝と $\\psi=\\psi(z_0)$ の枝のなす角を求めよ．さらに一般に，$f'(z_0)=\\dots=f^{(m-1)}(z_0)=0,\\ f^{(m)}(z_0)\\neq0$ のとき隣り合う $\\phi$ の枝のなす角を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $\\phi=e^x(x\\cos y-y\\sin y)$，$\\psi=e^x(x\\sin y+y\\cos y)$，$z_0=-1$．　(3) $\\phi$ の枝どうし $\\pi/2$，$\\phi$ と $\\psi$ の枝 $\\pi/4$．一般に $\\pi/m$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) Cauchy–Riemann $\\phi_x=\\psi_y,\\ \\phi_y=-\\psi_x$ より $\\nabla\\phi\\cdot\\nabla\\psi=\\phi_x\\psi_x+\\phi_y\\psi_y=\\phi_x\\psi_x-\\psi_x\\phi_x=0$．$|\\nabla\\phi|=|\\nabla\\psi|=|f'|\\neq0$ なので両勾配は零でなく直交し，その法線をもつ等位線も直交する．\\\\\n(2) $ze^z=(x+iy)e^x(\\cos y+i\\sin y)$ より $\\phi=e^x(x\\cos y-y\\sin y)$，$\\psi=e^x(x\\sin y+y\\cos y)$．$f'=(1+z)e^z=0$ より $z_0=-1$．\\\\\n(3) $f''(z)=(2+z)e^z$，$f''(-1)=e^{-1}\\neq0$．$w=z+1$ として $f=-e^{-1}+\\frac{1}{2e}w^2+O(w^3)$．$w=\\rho e^{i\\alpha}$ とすると $\\phi-\\phi(z_0)\\approx\\frac{\\rho^2}{2e}\\cos2\\alpha$，$\\psi-\\psi(z_0)\\approx\\frac{\\rho^2}{2e}\\sin2\\alpha$．$\\phi=\\phi(z_0)$ の枝は $\\cos2\\alpha=0$：$\\alpha=\\pm\\pi/4,\\pm3\\pi/4$（直線 $y=\\pm(x+1)$ に接する2本）で，なす角 $\\pi/2$．$\\psi=\\psi(z_0)$ の枝は $\\sin2\\alpha=0$：$\\alpha=0,\\pi/2,\\dots$ で，$\\phi$ の枝と $\\pi/4$ をなす．（実際 $\\psi=0$ の実軸 $y=0$ は $z_0$ を通る．）\\\\\n一般に $f-f(z_0)\\approx Cw^m$ なら $\\phi$ の枝は $\\cos(m\\alpha+\\arg C)=0$ で決まり，隣り合う枝の間隔は $\\pi/m$．等角性は $f'=0$ で崩れ，角が $m$ 倍に拡大されるため．"
+   }
+  ],
+  "idea": {
+   "tex": "正則関数の等位線の直交性は f'≠0 でのみ成り立ち，臨界点では局所的に w^m となって等位線が π/m の角で交差する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 証明\n(2) $\\phi$：e^x(x cos(y)-y sin(y)) ; $\\psi$：e^x(x sin(y)+y cos(y)) ; $z_0$：-1\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正則関数",
+   "Cauchy-Riemann",
+   "調和関数",
+   "等角写像",
+   "臨界点"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-116",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 2,
+  "minutes": 25,
+  "theme": "Laplace法によるStirling補正項",
+  "topic": "Laplace法によるStirling補正項",
+  "statement": {
+   "tex": "$N! = \\int_0^\\infty x^N e^{-x}\\,dx$ を考える．$x = N(1+t)$ と置換すると\n\\[ N! = N^{N+1}e^{-N}\\int_{-1}^{\\infty} e^{-N g(t)}\\,dt,\\qquad g(t) = t-\\ln(1+t) \\]\nとなる．\n\\begin{enumerate}\n\\item $g(t)$ を $t^4$ の項まで展開し，$s=\\sqrt{N}\\,t$ とおいて被積分関数を $1/N$ の1次まで展開することで，\n\\[ N! \\simeq \\sqrt{2\\pi N}\\,N^N e^{-N}\\left(1+\\frac{c}{N}\\right) \\]\nの係数 $c$ を求めよ（ガウス積分の積分範囲は全実軸に広げてよい）．\n\\item 上の結果を用いて，中心二項係数 $\\binom{2N}{N}$ の漸近形を $1/N$ の補正まで含めて求めよ．\n\\item $N=5$ のとき，補正なしのStirling近似と(1)の補正つき近似による $5!$ の値をそれぞれ有効数字4桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $c=\\dfrac{1}{12}$　(2) $\\dbinom{2N}{N}\\simeq\\dfrac{4^N}{\\sqrt{\\pi N}}\\left(1-\\dfrac{1}{8N}\\right)$　(3) 補正なし $118.0$，補正つき $120.0$（真値 120）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $g(t)=\\frac{t^2}{2}-\\frac{t^3}{3}+\\frac{t^4}{4}-\\cdots$．$s=\\sqrt N t$ とすると\n\\[ -Ng = -\\frac{s^2}{2}+\\frac{s^3}{3\\sqrt N}-\\frac{s^4}{4N}+O(N^{-3/2}). \\]\n指数の後ろ2項を展開して\n\\[ e^{-Ng}\\simeq e^{-s^2/2}\\left[1+\\frac{s^3}{3\\sqrt N}+\\frac{1}{N}\\left(\\frac{s^6}{18}-\\frac{s^4}{4}\\right)\\right]. \\]\n$dt = ds/\\sqrt N$．ガウス平均 $\\langle s^4\\rangle=3$，$\\langle s^6\\rangle=15$（奇数次は0）を用いると\n\\[ \\int e^{-Ng}dt\\simeq\\sqrt{\\frac{2\\pi}{N}}\\left[1+\\frac1N\\left(\\frac{15}{18}-\\frac34\\right)\\right]=\\sqrt{\\frac{2\\pi}{N}}\\left(1+\\frac{1}{12N}\\right). \\]\nよって $N!\\simeq\\sqrt{2\\pi N}N^Ne^{-N}(1+\\frac{1}{12N})$，$c=1/12$．\n\n(2) $\\binom{2N}{N}=\\frac{(2N)!}{(N!)^2}$ に代入すると主要部は\n\\[ \\frac{\\sqrt{4\\pi N}(2N)^{2N}e^{-2N}}{2\\pi N\\,N^{2N}e^{-2N}}=\\frac{4^N}{\\sqrt{\\pi N}}, \\]\n補正因子は $\\dfrac{1+\\frac{1}{24N}}{(1+\\frac{1}{12N})^2}\\simeq1+\\frac{1}{24N}-\\frac{1}{6N}=1-\\frac{1}{8N}$．\n\n(3) $\\sqrt{10\\pi}\\,5^5e^{-5}\\approx118.02$．補正因子 $1+1/60$ を掛けて $\\approx119.99$．相対誤差は約 $1.7\\%$ から約 $0.01\\%$ に改善する．"
+   }
+  ],
+  "idea": {
+   "tex": "鞍点まわりの非ガウス補正（3次の2乗と4次）を拾うとStirlingの1/(12N)が出る．同じ補正を組合せ数に伝播させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $c$：1/12\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Stirling",
+   "Laplace法",
+   "鞍点法",
+   "漸近展開",
+   "二項係数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-117",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 2,
+  "minutes": 30,
+  "theme": "留数定理による3つの実積分：5π/288，πe^{−2}，π",
+  "topic": "留数定理による3つの実積分：5π/288，πe^{−2}，π",
+  "statement": {
+   "tex": "次を示せ．\n\\begin{enumerate}\n\\item $\\displaystyle\\int_0^\\infty\\frac{dx}{(x^2+1)(x^2+4)^2}=\\frac{5\\pi}{288}$\n\\item $\\displaystyle\\int_{-\\infty}^\\infty\\frac{x\\sin x}{x^2+4}dx=\\pi e^{-2}$\n\\item $\\displaystyle\\int_{-\\infty}^\\infty\\frac{1-\\cos x}{x^2}dx=\\pi$\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.05454$　(2) $0.4252$　(3) $3.1416$（いずれも数値積分と一致）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 上半面の極 $i$（1位）と $2i$（2位）の留数．\n\n(2) $\\frac{ze^{iz}}{z^2+4}$ の $2i$ での留数 $\\frac{e^{-2}}2$．\n\n(3) $\\frac{1-e^{iz}}{z^2}$ を原点を避ける半円で．"
+   }
+  ],
+  "idea": {
+   "tex": "留数定理の典型を3通り使う．原題の被積分関数を変え，2位の極と原点を避ける路を含めた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 0.05454\n(2) 0.4252\n(3) 3.1416"
+  },
+  "methods": [],
+  "tags": [
+   "留数定理",
+   "実積分",
+   "ジョルダンの補題"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-118",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 2,
+  "minutes": 20,
+  "theme": "e^{−z³} の半直線積分と x^β/(1+x²) の収束域",
+  "topic": "e^{−z³} の半直線積分と x^β/(1+x²) の収束域",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $\\int_\\gamma e^{-z^3}dz$，$\\gamma:z=se^{i\\alpha}$（$0\\le s<\\infty$）が収束する $\\alpha$ の範囲を $(-\\pi,\\pi]$ で求めよ．\n\\item $\\int_0^\\infty\\frac{x^\\beta}{1+x^2}dx$ が収束する $\\beta$ の範囲を求めよ．\n\\item $\\int_\\gamma e^{-1/z}dz$，$\\gamma:z=se^{i\\alpha}$（$0<s\\le1$）の収束する $\\alpha$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $|\\alpha|<\\frac\\pi6$，$\\frac\\pi2<|\\alpha|<\\frac{5\\pi}6$（$\\cos3\\alpha>0$）　(2) $-1<\\mathrm{Re}\\,\\beta<1$　(3) $|\\alpha|\\le\\frac\\pi2$（$\\mathrm{Re}(1/z)\\ge0$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $|e^{-z^3}|=e^{-s^3\\cos3\\alpha}$．\n\n(3) $\\mathrm{Re}(1/z)=\\cos\\alpha/s$；$\\cos\\alpha=0$ では $|e^{-1/z}|=1$ で有界．"
+   }
+  ],
+  "idea": {
+   "tex": "収束の範囲は指数の実部で決まる．原題の $e^{z^2}$ を $e^{-z^3}$ にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) |α|<=π/2"
+  },
+  "methods": [],
+  "tags": [
+   "複素積分",
+   "収束",
+   "鞍点"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-119",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 2,
+  "minutes": 25,
+  "theme": "調和関数から正則関数を作る公式：e^x cos y と log r",
+  "topic": "調和関数から正則関数を作る公式：e^x cos y と log r",
+  "statement": {
+   "tex": "$f(z)=2\\phi\\left(\\frac{z+1}2,\\frac{z-1}{2i}\\right)-\\phi(1,0)+ic$ とする．\n\\begin{enumerate}\n\\item $\\phi=e^x\\cos y$ から $f$ を求めよ．\n\\item $\\phi=\\frac12\\log(x^2+y^2)$ から $f$ を求めよ．\n\\item この公式が $(1,0)$ を基点にしている理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $e^z$　(2) $\\log z$　(3) $\\phi$ が $(0,0)$ で定義されない場合にも使えるように"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $2e^{(z+1)/2}\\cos\\frac{z-1}{2i}=e^z+e$，$\\phi(1,0)=e$．"
+   }
+  ],
+  "idea": {
+   "tex": "実部から正則関数を形式的に復元できる．原題の例を別の関数にして確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) e^z\n(2) log(z)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "調和関数",
+   "正則関数",
+   "解析接続"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-120",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 2,
+  "minutes": 25,
+  "theme": "(z² + 1)^{1/2} の虚軸上の切断による分枝：奇関数となる分枝",
+  "topic": "(z² + 1)^{1/2} の虚軸上の切断による分枝：奇関数となる分枝",
+  "statement": {
+   "tex": "$f(z)=(z^2+1)^{1/2}$ を $i$ と $-i$ を結ぶ線分で切り，$z\\to\\infty$ で $f\\approx z$ となる分枝をとる．\n\\begin{enumerate}\n\\item $f(1)$，$f(-1)$ を求めよ．\n\\item $f(-z)=-f(z)$ を示せ．\n\\item 切断の両側で $z=0$ に近づいたときの値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\sqrt2$，$-\\sqrt2$　(2) $f=z\\sqrt{1+z^{-2}}$ で $\\sqrt{1+z^{-2}}$ は偶　(3) 右から $1$，左から $-1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) 実軸上で $f(x)=\\mathrm{sgn}(x)\\sqrt{x^2+1}$．"
+   }
+  ],
+  "idea": {
+   "tex": "切断の位置で分枝の対称性が変わる．原題の $(z^2-1)^{1/2}$ を虚軸上の切断にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "分枝",
+   "分岐切断",
+   "多価関数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-121",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 2,
+  "minutes": 20,
+  "theme": "偏角の原理とルーシェの定理：z⁵ + 3z + 1 は単位円内に根を1つもつ",
+  "topic": "偏角の原理とルーシェの定理：z⁵ + 3z + 1 は単位円内に根を1つもつ",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $\\frac1{2\\pi i}\\oint\\frac{P'}{P}dz$ が内部の根の数を与えることを述べよ．\n\\item $P=z^5+3z+1$ の $|z|<1$ の根の数をルーシェの定理で求めよ．\n\\item 数値で確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 各根で留数 $1$　(2) $|z^5+1|\\le2<3=|3z|$ より $1$ 個　(3) $1$ 個"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $3z$ と同じ根の数．"
+   }
+  ],
+  "idea": {
+   "tex": "偏角の原理から根の数え上げの道具が得られる．原題の証明を，具体的な多項式に使わせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 1個"
+  },
+  "methods": [],
+  "tags": [
+   "偏角の原理",
+   "ルーシェの定理",
+   "多項式の根"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-122",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 2,
+  "minutes": 20,
+  "theme": "主値積分 P∫ e^{ix}/(x − 1) dx = iπe^{i}",
+  "topic": "主値積分 P∫ e^{ix}/(x − 1) dx = iπe^{i}",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $P\\int_{-\\infty}^\\infty\\frac{e^{ix}}{x-1}dx$ を求めよ．\n\\item $P\\int\\frac{\\cos x}{x-1}dx$ と $P\\int\\frac{\\sin x}{x-1}dx$ を求めよ．\n\\item 後者を数値で確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $i\\pi e^{i}$　(2) $-\\pi\\sin1$，$\\pi\\cos1$　(3) $1.6974$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $x=u+1$ で $e^iP\\int\\frac{e^{iu}}u du=i\\pi e^i$．"
+   }
+  ],
+  "idea": {
+   "tex": "実軸上の極は半分の留数を与える．原題の極を原点からずらした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 1.6974"
+  },
+  "methods": [],
+  "tags": [
+   "主値積分",
+   "ジョルダンの補題",
+   "半留数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-123",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 2,
+  "minutes": 25,
+  "theme": "sin⁻¹ z を積分で定義し，直線の路で 1/2，2i，1 + i の値を求める",
+  "topic": "sin⁻¹ z を積分で定義し，直線の路で 1/2，2i，1 + i の値を求める",
+  "statement": {
+   "tex": "$\\sin^{-1}z=\\int_0^z\\frac{dt}{\\sqrt{1-t^2}}$（$[-1,1]$ に切断，原点で上側の値 $+1$，路は直線）とする．\n\\begin{enumerate}\n\\item $\\sin^{-1}\\frac12$ を求めよ．\n\\item $\\sin^{-1}(2i)$ を求めよ．\n\\item $\\sin^{-1}(1+i)$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac\\pi6$　(2) $i\\,\\mathrm{arsinh}\\,2\\approx1.4436i$　(3) $0.6662+1.0613i$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $t=is$ で $\\int_0^2\\frac{i\\,ds}{\\sqrt{1+s^2}}$．"
+   }
+  ],
+  "idea": {
+   "tex": "積分で定義した関数は路と分枝で値が決まる．原題の大域的な性質の代わりに，具体的な値を計算させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) π/6\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "逆三角関数",
+   "分枝",
+   "複素積分"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-124",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ベータ関数の三角積分 ∫₀^{π/2} sin⁴θ cos²θ dθ = π/32 と倍角公式",
+  "topic": "ベータ関数の三角積分 ∫₀^{π/2} sin⁴θ cos²θ dθ = π/32 と倍角公式",
+  "statement": {
+   "tex": "$B(p,q)=2\\int_0^{\\pi/2}\\sin^{2p-1}\\theta\\cos^{2q-1}\\theta\\,d\\theta$ を用いる．\n\\begin{enumerate}\n\\item $\\int_0^{\\pi/2}\\sin^4\\theta\\cos^2\\theta\\,d\\theta$ を求めよ．\n\\item $B(z,z)=2^{1-2z}B(z,\\frac12)$ を $z=\\frac32$ で確かめよ．\n\\item この関係が成り立つ $z$ を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac12B(\\tfrac52,\\tfrac32)=\\frac\\pi{32}$　(2) どちらも $\\frac\\pi8$　(3) $\\mathrm{Re}\\,z>0$（解析接続で極以外）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $B(\\tfrac32,\\tfrac32)=\\frac{\\Gamma(3/2)^2}{\\Gamma(3)}=\\frac\\pi8$，$2^{-2}B(\\tfrac32,\\tfrac12)=\\frac14\\cdot\\frac\\pi2$．"
+   }
+  ],
+  "idea": {
+   "tex": "ベータ関数で三角積分が機械的に求まる．原題の証明を数値で確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ベータ関数",
+   "三角関数の積分",
+   "倍角公式"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-125",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ガウスの乗法公式 m = 3 を z = 0.3 で確かめる",
+  "topic": "ガウスの乗法公式 m = 3 を z = 0.3 で確かめる",
+  "statement": {
+   "tex": "$\\Gamma(z)\\Gamma(z+\\tfrac1m)\\cdots\\Gamma(z+\\tfrac{m-1}m)=m^{1/2-mz}(2\\pi)^{(m-1)/2}\\Gamma(mz)$ を考える．\n\\begin{enumerate}\n\\item $m=2$ で倍角公式に一致することを示せ．\n\\item $m=3$，$z=0.3$ で両辺を計算せよ．\n\\item $z=\\frac13$ とおいて $\\Gamma(\\tfrac13)\\Gamma(\\tfrac23)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Gamma(z)\\Gamma(z+\\frac12)=2^{1-2z}\\sqrt\\pi\\,\\Gamma(2z)$　(2) どちらも $4.3267$　(3) $\\frac{2\\pi}{\\sqrt3}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $\\Gamma(\\tfrac13)\\Gamma(\\tfrac23)\\Gamma(1)=3^{-1/2}(2\\pi)$．相反公式とも一致．"
+   }
+  ],
+  "idea": {
+   "tex": "乗法公式は相反公式と整合する．原題の証明を数値と特殊値で確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 2π/sqrt(3)"
+  },
+  "methods": [],
+  "tags": [
+   "ガンマ関数",
+   "乗法公式",
+   "倍角公式"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-126",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 2,
+  "minutes": 25,
+  "theme": "オイラーの積公式で Γ(1/2) を近似する：n = 1000 の誤差",
+  "topic": "オイラーの積公式で Γ(1/2) を近似する：n = 1000 の誤差",
+  "statement": {
+   "tex": "$\\Gamma(z)=\\lim_{n\\to\\infty}\\frac{n!\\,n^z}{z(z+1)\\cdots(z+n)}$ を考える．\n\\begin{enumerate}\n\\item $z=\\frac12$，$n=1000$ の値を求め，$\\sqrt\\pi$ と比べよ．\n\\item 相対誤差がおよそ $\\frac{z(z+1)}{2n}$ であることを確かめよ．\n\\item この式からウォリスの公式が出ることを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.77179$（$\\sqrt\\pi=1.77245$）　(2) $\\frac{0.75}{2000}=3.75\\times10^{-4}$，実際 $3.7\\times10^{-4}$　(3) $z=\\frac12$ の積を整理すると $\\frac\\pi2=\\prod\\frac{4k^2}{4k^2-1}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\frac{\\Gamma(n+1)n^z}{\\Gamma(n+z+1)}\\approx1-\\frac{z(z+1)}{2n}$．"
+   }
+  ],
+  "idea": {
+   "tex": "無限積の収束の遅さを数値で見る．原題の導出に，近似の精度を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 1.77179\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ガンマ関数",
+   "オイラーの積公式",
+   "収束"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-127",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 2,
+  "minutes": 25,
+  "theme": "オイラー型方程式のモノドロミー e^{±2πiν} と ν = 0 の対数解",
+  "topic": "オイラー型方程式のモノドロミー e^{±2πiν} と ν = 0 の対数解",
+  "statement": {
+   "tex": "$w''+\\frac1zw'-\\frac{\\nu^2}{z^2}w=0$ を考える．\n\\begin{enumerate}\n\\item 解 $z^{\\pm\\nu}$ の，原点を1周する解析接続によるモノドロミー行列を求めよ．\n\\item $\\nu=0$ の2つの解を求め，モノドロミー行列を求めよ．\n\\item $z^\\alpha\\sum c_nz^n$ 型の解が少なくとも1つある理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathrm{diag}(e^{2\\pi i\\nu},e^{-2\\pi i\\nu})$　(2) $1$，$\\log z$；$\\begin{pmatrix}1&2\\pi i\\\\0&1\\end{pmatrix}$　(3) モノドロミー行列は必ず固有ベクトルをもつ"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\log z\\to\\log z+2\\pi i$．"
+   }
+  ],
+  "idea": {
+   "tex": "モノドロミーが対角化できないと対数が現れる．原題の一般論を，最も簡単な方程式で確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "モノドロミー",
+   "確定特異点",
+   "対数解"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-128",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 2,
+  "minutes": 25,
+  "theme": "パフ変換で F(1,1;2;−3) = ln4/3 を計算する",
+  "topic": "パフ変換で F(1,1;2;−3) = ln4/3 を計算する",
+  "statement": {
+   "tex": "$F(a,b;c;z)=(1-z)^{-a}F\\left(a,c-b;c;\\frac z{z-1}\\right)$ を用いる．\n\\begin{enumerate}\n\\item $F(1,1;2;-3)$ を，$|z|<1$ の値から計算せよ．\n\\item 前問の閉じた形と一致することを確かめよ．\n\\item オイラー変換 $F(a,b;c;z)=(1-z)^{c-a-b}F(c-a,c-b;c;z)$ を $a=b=1$，$c=2$ で確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac14F(1,1;2;\\frac34)=\\frac{\\ln4}3\\approx0.4621$　(2) $-\\frac{\\log4}{-3}$ で一致　(3) $F(1,1;2;z)=F(1,1;2;z)$（自明）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\frac z{z-1}=\\frac34$，$F(1,1;2;\\tfrac34)=\\frac{\\ln4}{3/4}$．"
+   }
+  ],
+  "idea": {
+   "tex": "変換公式で収束域の外の値が計算できる．原題の証明を，具体的な値で使わせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "超幾何関数",
+   "パフ変換",
+   "オイラー変換",
+   "解析接続"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-129",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 2,
+  "minutes": 20,
+  "theme": "ガウス積分 ∫₀^∞ e^{−x²} cos 2bx dx = (√π/2)e^{−b²} を微分方程式で導く",
+  "topic": "ガウス積分 ∫₀^∞ e^{−x²} cos 2bx dx = (√π/2)e^{−b²} を微分方程式で導く",
+  "statement": {
+   "tex": "$I(b)=\\int_0^\\infty e^{-x^2}\\cos2bx\\,dx$ とする．\n\\begin{enumerate}\n\\item $I'(b)=-2bI(b)$ を示せ．\n\\item $I(b)$ を求めよ．\n\\item $b=1$ の値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 部分積分　(2) $\\frac{\\sqrt\\pi}2e^{-b^2}$　(3) $0.326$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $I'=-\\int2xe^{-x^2}\\sin2bx\\,dx$ を部分積分．"
+   }
+  ],
+  "idea": {
+   "tex": "パラメータ微分で積分が微分方程式になる．原題の1888年の問題の別解を求めさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) (sqrt(π)/2)e^(-b^2)\n(3) 0.326"
+  },
+  "methods": [],
+  "tags": [
+   "ガウス積分",
+   "パラメータ微分",
+   "フーリエ変換"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-130",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 2,
+  "minutes": 30,
+  "theme": "正三角形断面の棒のねじれ関数：f = iz³/(6c) で境界 (x + c)[(x − 2c)² − 3y²] = 0 が得られる",
+  "topic": "正三角形断面の棒のねじれ関数：f = iz³/(6c) で境界 (x + c)[(x − 2c)² − 3y²] = 0 が得られる",
+  "statement": {
+   "tex": "複素ねじれ関数 $f(z)=\\frac{iz^3}{6c}$ を考える．\n\\begin{enumerate}\n\\item $\\psi=\\operatorname{Im}f$ を求めよ．\n\\item $\\psi=\\frac12(x^2+y^2)-\\frac23c^2$ となる曲線が正三角形であることを示せ．\n\\item 断面の凹凸 $\\phi(x,y)$ を求め，凸と凹が交互に $3$ つずつ並ぶことを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac{x^3-3xy^2}{6c}$　(2) 整理すると $(x+c)[(x-2c)^2-3y^2]=0$，頂点 $(2c,0)$，$(-c,\\pm\\sqrt3c)$　(3) $-\\frac{3x^2y-y^3}{6c}$，$\\sin3\\theta$ に比例"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $x^3-3xy^2-3c(x^2+y^2)+4c^3$ を因数分解．"
+   }
+  ],
+  "idea": {
+   "tex": "解析関数から断面の形が決まる．原題の $z^3$ が正三角形になることを示させた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) (x^3-3xy^2)/(6c)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ねじり",
+   "複素ねじれ関数",
+   "正三角形断面"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "PM-04-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -4825,6 +6448,1734 @@
   }
  },
  {
+  "id": "PM-04-131",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 30,
+  "theme": "スティルチェス関数の最適打切りと指数的に小さい量",
+  "topic": "スティルチェス関数の最適打切りと指数的に小さい量",
+  "statement": {
+   "tex": "$x>0$ に対し $S(x)=\\displaystyle\\int_0^\\infty\\frac{e^{-t}}{1+xt}\\,dt$ とする．\n\\begin{enumerate}\n\\item $x\\to0^+$ での漸近級数 $S(x)\\sim\\sum_{n=0}^{N-1}a_nx^n$ を求め，剰余 $R_N(x)$ が $|R_N|\\le N!\\,x^N$ を満たすことを示せ．この級数は収束するか．\n\\item 剰余の評価が最小となる $N$ を $x$ で表し，そのときの最小誤差の大きさをスターリングの公式で評価せよ．$x=0.1$ では誤差はおよそいくらか．\n\\item 被積分関数の $x$ を負の実軸の上下から近づけた $S(-|x|\\pm i0)$ の虚部を求め，(2) の最小誤差と比べて何が言えるか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $a_n=(-1)^nn!$，収束半径 $0$（発散）\n(2) $N\\approx1/x$，最小誤差 $\\sim\\sqrt{2\\pi/x}\\,e^{-1/x}$（$x=0.1$ で $\\sim4\\times10^{-4}$，実際は約その半分 $1.8\\times10^{-4}$）\n(3) $\\mathrm{Im}\\,S=\\pm\\dfrac{\\pi}{|x|}e^{-1/|x|}$．最小誤差と同じ指数因子 $e^{-1/x}$ をもち，級数からは原理的に決められない量である"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{1}{1+xt}=\\sum_{n=0}^{N-1}(-xt)^n+\\dfrac{(-xt)^N}{1+xt}$ を代入して $\\int_0^\\infty t^ne^{-t}dt=n!$ を使うと\n\\[ S=\\sum_{n=0}^{N-1}(-1)^nn!\\,x^n+R_N,\\qquad R_N=(-x)^N\\int_0^\\infty\\frac{t^Ne^{-t}}{1+xt}dt. \\]\n$1+xt\\ge1$ より $|R_N|\\le x^NN!$．$|R_N|=O(x^N)$ なので漸近級数だが，$|a_{n+1}/a_n|=n+1\\to\\infty$ で収束半径は $0$．\n(2) $N!x^N$ は $(N+1)x<1$ である限り $N$ と共に減るので，最小は $N\\approx1/x$．スターリングの公式 $N!\\approx\\sqrt{2\\pi N}(N/e)^N$ に $N=1/x$ を入れると\n\\[ N!\\,x^N\\approx\\sqrt{2\\pi/x}\\;e^{-1/x}. \\]\n$x=0.1$ では $\\sqrt{20\\pi}e^{-10}\\approx3.6\\times10^{-4}$．（交代級数なので実際の誤差は最初に捨てた項の約半分，数値的には $N=10$ で $1.77\\times10^{-4}$．）\n(3) $x=-s\\ (s>0)$ では $1-st$ が $t=1/s$ で零になる．$\\dfrac{1}{u\\mp i0}=P\\dfrac1u\\pm i\\pi\\delta(u)$ と $\\delta(1-st)=\\delta(t-1/s)/s$ より\n\\[ \\mathrm{Im}\\,S(-s\\pm i0)=\\pm\\frac{\\pi}{s}e^{-1/s}. \\]\n負の側の実部（主値）の漸近級数は同じ $\\sum n!\\,s^n$ で，上下どちらから近づくかで $e^{-1/s}$ の項だけが異なる．すなわち最適打切りで残る誤差 $\\sim e^{-1/x}$ は，級数自身では区別できない指数的に小さい寄与（ボレル和の曖昧さ）と同じ大きさであり，漸近級数の精度の本質的な限界を表している．"
+   }
+  ],
+  "idea": {
+   "tex": "発散漸近級数の最適打切り誤差 $e^{-1/x}$ は，ボレル積分の極による虚部（曖昧さ）と同じ指数因子をもつ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "漸近級数",
+   "最適打切り",
+   "スターリングの公式",
+   "ボレル和",
+   "ストークス現象"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-132",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 30,
+  "theme": "領域分割による積分の2極限展開",
+  "topic": "領域分割による積分の2極限展開",
+  "statement": {
+   "tex": "$r>0$ に対し\n\\[ I(r)=\\int_0^\\infty\\frac{dx}{\\sqrt{x^2+r^2}\\,(1+x)} \\]\nとする．\n\\begin{enumerate}\n\\item 積分変数の変換により，$I(r)=\\dfrac1r I\\!\\left(\\dfrac1r\\right)$ を示せ．\n\\item $r\\to0$ で，積分を $0<x<\\delta$ と $\\delta<x<\\infty$（$r\\ll\\delta\\ll1$）に分けて，$I(r)$ の最初の2項を求めよ．\n\\item (1)(2) を用いて $r\\to\\infty$ での最初の2項を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照，$x=1/u$）\n(2) $I\\sim\\ln\\dfrac2r+r$\n(3) $I\\sim\\dfrac{\\ln(2r)}{r}+\\dfrac1{r^2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $x=1/u$ とおくと $dx=-du/u^2$，$\\sqrt{x^2+r^2}=\\sqrt{1+r^2u^2}/u$，$1+x=(1+u)/u$ より\n\\[ I(r)=\\int_0^\\infty\\frac{du}{\\sqrt{1+r^2u^2}\\,(1+u)}=\\frac1r\\int_0^\\infty\\frac{du}{\\sqrt{u^2+r^{-2}}\\,(1+u)}=\\frac1rI(1/r). \\]\n(2) 内側 $0<x<\\delta$：$x\\ll1$ なので $\\frac1{1+x}=1-x+O(x^2)$．\n\\[ \\int_0^\\delta\\frac{dx}{\\sqrt{x^2+r^2}}-\\int_0^\\delta\\frac{x\\,dx}{\\sqrt{x^2+r^2}}=\\sinh^{-1}\\frac\\delta r-\\left(\\sqrt{\\delta^2+r^2}-r\\right)=\\ln\\frac{2\\delta}r-\\delta+r+\\cdots \\]\n外側 $\\delta<x$：$x\\gg r$ なので $\\frac1{\\sqrt{x^2+r^2}}=\\frac1x+O(r^2/x^3)$．\n\\[ \\int_\\delta^\\infty\\frac{dx}{x(1+x)}=\\ln\\frac{1+\\delta}{\\delta}=\\ln\\frac1\\delta+\\delta+\\cdots \\]\n$O(r^2/\\delta^2)$，$O(\\delta^2)$ の誤差を除いて和をとると $\\delta$ が消え，$I\\sim\\ln\\dfrac2r+r$．\n(3) $I(r)=\\frac1rI(1/r)$ に (2) を $1/r\\to0$ として使うと $I(r)\\sim\\frac1r\\left(\\ln(2r)+\\frac1r\\right)=\\frac{\\ln(2r)}r+\\frac1{r^2}$．数値的に $r=10^{-3}$ で $I=7.601899$，$\\ln2000+10^{-3}=7.601902$ と一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "対数的に発散する寄与は中間スケール $\\delta$ を介した重なり領域で打ち消され，$x\\to1/x$ の対称性で一方の極限から他方が得られる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "漸近展開",
+   "積分の分割",
+   "対数項",
+   "中間領域"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-133",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 30,
+  "theme": "非解析的な λlnλ 項をもつ積分",
+  "topic": "非解析的な λlnλ 項をもつ積分",
+  "statement": {
+   "tex": "$\\lambda>0$ に対し\n\\[ J(\\lambda)=\\int_0^\\infty\\exp\\!\\left(-t-\\frac{\\lambda}{t}\\right)dt \\]\nとする．\n\\begin{enumerate}\n\\item $J(\\lambda)$ をテイラー展開しようとして $e^{-\\lambda/t}=1-\\lambda/t+\\cdots$ を代入すると何が起こるか述べよ．\n\\item $\\lambda\\to0^+$ で $J(\\lambda)=1+\\lambda\\ln\\lambda+c\\lambda+o(\\lambda)$ となることを示し，定数 $c$ をオイラー定数 $\\gamma$ で表せ．（$\\int_0^\\infty\\ln t\\,e^{-t}dt=-\\gamma$ を用いてよい．）\n\\item $J(\\lambda)=2\\sqrt\\lambda\\,K_1(2\\sqrt\\lambda)$ であることを用い，変形ベッセル関数の小さな引数での展開と照合せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $O(\\lambda)$ の係数 $-\\int_0^\\infty e^{-t}/t\\,dt$ が $t=0$ で対数発散し，展開が破綻する\n(2) $c=2\\gamma-1$\n(3) $zK_1(z)=1+\\frac{z^2}2\\ln\\frac z2+\\frac{z^2}4(2\\gamma-1)+\\cdots$ に $z=2\\sqrt\\lambda$ を代入して一致"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $J=\\int e^{-t}dt-\\lambda\\int_0^\\infty\\frac{e^{-t}}{t}dt+\\cdots$ で第2項が $t\\to0$ で発散する．$t\\lesssim\\lambda$ では $\\lambda/t$ が小さくないので，その領域を別に扱う必要があり，非解析的な $\\lambda\\ln\\lambda$ が現れる．\n(2) $J(\\lambda)-1=\\int_0^\\infty e^{-t}\\left(e^{-\\lambda/t}-1\\right)dt$．$J'(\\lambda)=-\\int_0^\\infty\\frac{e^{-t-\\lambda/t}}{t}dt$ を，分割 $t<\\delta$，$t>\\delta$（$\\lambda\\ll\\delta\\ll1$）で評価する．\n$t>\\delta$：$-\\int_\\delta^\\infty\\frac{e^{-t}}tdt=-E_1(\\delta)=\\ln\\delta+\\gamma+O(\\delta)$．\n$t<\\delta$：$e^{-t}\\approx1$ で $-\\int_0^\\delta\\frac{e^{-\\lambda/t}}tdt=-E_1(\\lambda/\\delta)=\\ln(\\lambda/\\delta)+\\gamma+O(\\lambda/\\delta)$．\nよって $J'(\\lambda)=\\ln\\lambda+2\\gamma+o(1)$．$J(0)=1$ から積分して\n\\[ J(\\lambda)=1+\\lambda\\ln\\lambda-\\lambda+2\\gamma\\lambda+o(\\lambda)=1+\\lambda\\ln\\lambda+(2\\gamma-1)\\lambda+\\cdots. \\]\n（$E_1(\\epsilon)=-\\gamma-\\ln\\epsilon+O(\\epsilon)$ は $\\int_0^\\infty\\ln t\\,e^{-t}dt=-\\gamma$ から部分積分で得られる．）\n(3) $K_1(z)=\\frac1z+\\frac z2\\ln\\frac z2+\\frac z4(2\\gamma-1)+O(z^3\\ln z)$ より $zK_1(z)=1+\\frac{z^2}2\\ln\\frac z2+\\frac{z^2}{4}(2\\gamma-1)+\\cdots$．$z=2\\sqrt\\lambda$ で $\\frac{z^2}2\\ln\\frac z2=2\\lambda\\cdot\\frac12\\ln\\lambda=\\lambda\\ln\\lambda$，$\\frac{z^2}4=\\lambda$ となり (2) と一致．数値的にも $\\lambda=10^{-4}$ で $J=0.9990943563$，展開 $0.9990944091$（差 $5\\times10^{-8}=O(\\lambda^2\\ln\\lambda)$）．"
+   }
+  ],
+  "idea": {
+   "tex": "$t\\sim\\lambda$ と $t\\sim1$ の二つのスケールの寄与が重なり領域で対数的につながり，非解析的な $\\lambda\\ln\\lambda$ とオイラー定数を含む係数を生む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $c$：2γ-1\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "漸近展開",
+   "対数項",
+   "オイラー定数",
+   "変形ベッセル関数",
+   "積分の分割"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-134",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 30,
+  "theme": "端点寄与と動く鞍点のラプラス積分",
+  "topic": "端点寄与と動く鞍点のラプラス積分",
+  "statement": {
+   "tex": "$x\\to+\\infty$ での次の積分の漸近挙動を求めよ．\n\\begin{enumerate}\n\\item $A(x)=\\displaystyle\\int_0^1\\frac{e^{-x\\sin^3t}}{1+t}\\,dt$ について，最初の2項．どの項から $\\sin^3t$ の $t^3$ からのずれが効いてくるかも述べよ．\n\\item $B(x)=\\displaystyle\\int_0^\\infty\\exp\\!\\left(-xt-\\frac1{t^2}\\right)dt$ の主要項．（指数の最小点が $x$ とともに動くことに注意せよ．）\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $A\\sim\\Gamma(\\frac43)x^{-1/3}-\\frac13\\Gamma(\\frac23)x^{-2/3}$（$\\sin^3t$ の補正は $O(x^{-1})$ から）\n(2) $B\\sim\\sqrt{\\dfrac\\pi3}\\left(\\dfrac2x\\right)^{2/3}\\exp\\!\\left(-3\\cdot2^{-2/3}x^{2/3}\\right)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 寄与は $t=O(x^{-1/3})$ の端点近傍から来る．$\\sin^3t=t^3-\\frac12t^5+\\cdots$，$\\frac1{1+t}=1-t+t^2-\\cdots$．\n\\[ \\int_0^\\infty t^me^{-xt^3}dt=\\frac13\\Gamma\\!\\left(\\frac{m+1}3\\right)x^{-(m+1)/3} \\]\nより，$m=0$：$\\Gamma(\\frac43)x^{-1/3}$，$m=1$：$-\\frac13\\Gamma(\\frac23)x^{-2/3}$．\n$\\sin^3t$ のずれは $e^{-x\\sin^3t}\\approx e^{-xt^3}(1+\\frac x2t^5)$ で，$\\frac x2\\int t^5e^{-xt^3}dt=\\frac x2\\cdot\\frac13\\Gamma(2)x^{-2}=\\frac1{6x}$ と $O(x^{-1})$ から効く（同じ次数に $t^2$ 項の $\\frac1{3x}$ も加わり，第3項は $\\frac1{2x}$）．上端 $t=1$ の寄与は指数的に小さい．\n(2) $\\phi(t)=xt+t^{-2}$ の最小点は $\\phi'=x-2t^{-3}=0$ より $t_0=(2/x)^{1/3}\\to0$．$t=t_0s$ とすると $\\phi=x^{2/3}2^{-2/3}(2s+s^{-2})$ となり，大きなパラメータ $x^{2/3}$ をもつ通常のラプラス積分になる．\n$\\phi(t_0)=xt_0+t_0^{-2}=2^{1/3}x^{2/3}+2^{-2/3}x^{2/3}=3\\cdot2^{-2/3}x^{2/3}$，$\\phi''(t_0)=6t_0^{-4}=6(x/2)^{4/3}$．\n\\[ B\\sim\\sqrt{\\frac{2\\pi}{\\phi''(t_0)}}e^{-\\phi(t_0)}=\\sqrt{\\frac\\pi3}\\left(\\frac2x\\right)^{2/3}\\exp\\!\\left(-3\\cdot2^{-2/3}x^{2/3}\\right). \\]\n数値的に，比 $B/(\\text{主要項})$ は $x=10^2$ で $1.010$，$x=10^4$ で $1.003$ と $1$ に近づく．"
+   }
+  ],
+  "idea": {
+   "tex": "端点型では被積分関数の端点での展開の次数が展開の階層を決め，動く鞍点型ではスケール変換で大パラメータ $x^{2/3}$ をもつ標準形に直す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラプラス法",
+   "端点寄与",
+   "動く鞍点",
+   "ガンマ関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-135",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 25,
+  "theme": "漸近級数の最適打ち切りと剰余",
+  "topic": "漸近級数の最適打ち切りと剰余",
+  "statement": {
+   "tex": "$x>0$ に対して\n\\[ I(x)=\\int_0^\\infty \\frac{e^{-xt}}{1+t}\\,dt \\]\nを考える．\n\\begin{enumerate}\n\\item $\\dfrac{1}{1+t}$ を有限項の等比級数と剰余に分けることで，$x\\to\\infty$ での漸近級数 $I(x)\\sim\\sum_{n=0}^{\\infty}\\dfrac{(-1)^n n!}{x^{n+1}}$ を導き，$N$ 項で打ち切ったときの剰余 $R_N(x)$ を積分で正確に表せ．\n\\item 大きな $x$ が与えられたとき，項の絶対値が最小になる $N$ を求め，その最小項の大きさを Stirling の公式 $n!\\simeq\\sqrt{2\\pi n}\\,n^n e^{-n}$ で評価せよ．\n\\item $x$ を整数とし，$N$ を (2) の値に選ぶ．このとき $R_N$ は最小項の何倍に漸近するか．$R_N$ の被積分関数が最大になる $t$ の位置に着目して答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R_N=(-1)^N\\displaystyle\\int_0^\\infty\\frac{t^N e^{-xt}}{1+t}dt$．　(2) $N\\simeq x$，最小項 $\\simeq\\sqrt{2\\pi/x}\\,e^{-x}$．　(3) 最小項（符号 $(-1)^N$ 付き）のちょうど $\\tfrac12$ 倍：$R_N\\simeq(-1)^N\\sqrt{\\pi/(2x)}\\,e^{-x}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 恒等式 $\\dfrac{1}{1+t}=\\sum_{n=0}^{N-1}(-t)^n+\\dfrac{(-t)^N}{1+t}$ を代入し，$\\int_0^\\infty t^n e^{-xt}dt=n!/x^{n+1}$ を使うと\n\\[ I(x)=\\sum_{n=0}^{N-1}\\frac{(-1)^n n!}{x^{n+1}}+R_N,\\qquad R_N=(-1)^N\\int_0^\\infty\\frac{t^Ne^{-xt}}{1+t}dt. \\]\n$0<\\frac{1}{1+t}\\le1$ より $|R_N|\\le N!/x^{N+1}$ なので，固定した $N$ で $R_N=O(x^{-N-1})$ となり漸近級数である．\n\n(2) 隣接項の比は $\\left|\\dfrac{(n+1)!/x^{n+2}}{n!/x^{n+1}}\\right|=\\dfrac{n+1}{x}$．これは $n+1<x$ で 1 より小さく，$n+1>x$ で 1 より大きいので，最小項は $N\\simeq x$．Stirling の公式で\n\\[ \\frac{N!}{x^{N+1}}\\Big|_{N=x}\\simeq\\frac{\\sqrt{2\\pi x}\\,x^xe^{-x}}{x^{x+1}}=\\sqrt{\\frac{2\\pi}{x}}\\,e^{-x}. \\]\n誤差は $x$ のどんなべきよりも速く小さい（指数関数的に小さい）．\n\n(3) $R_N$ の被積分関数のうち $t^Ne^{-xt}=\\exp(N\\ln t-xt)$ は $t_*=N/x=1$ で鋭い最大をとり，その幅は $\\Delta t\\sim 1/\\sqrt{x}$ である（$\\frac{d^2}{dt^2}(N\\ln t-xt)=-N/t^2=-x$）．この幅の中では $\\frac{1}{1+t}\\simeq\\frac{1}{1+t_*}=\\frac12$ と置けるから（Laplace 法）\n\\[ R_N\\simeq(-1)^N\\frac12\\int_0^\\infty t^Ne^{-xt}dt=(-1)^N\\frac12\\frac{N!}{x^{N+1}}\\simeq(-1)^N\\sqrt{\\frac{\\pi}{2x}}\\,e^{-x}\\left(1+O(x^{-1})\\right). \\]\nすなわち最適打ち切りでの誤差は「最小項の半分」で，符号は最初に捨てた項と同じである．（数値例：$x=10,20,40$ で $R_N/[(-1)^N\\sqrt{\\pi/2x}\\,e^{-x}]=0.984,\\,0.992,\\,0.996$．）"
+   }
+  ],
+  "idea": {
+   "tex": "最適打ち切り点 N≈x では剰余の被積分関数の鞍点が t=1 に来るため，因子 1/(1+t) が 1/2 に固定され，誤差は最小項のちょうど半分になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "漸近級数",
+   "最適打ち切り",
+   "Stirlingの公式",
+   "Laplace法",
+   "Stieltjes積分"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-136",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 30,
+  "theme": "非整数べき係数の境界層厚さ",
+  "topic": "非整数べき係数の境界層厚さ",
+  "statement": {
+   "tex": "$0<\\alpha<1$，$0<\\epsilon\\ll1$ とし，$0\\le x\\le1$ で\n\\[ \\epsilon y''+x^{\\alpha}y'+y=0,\\qquad y(0)=0,\\quad y(1)=1 \\]\nを考える．境界層は $x=0$ 近傍に生じるとしてよい．\n\\begin{enumerate}\n\\item 境界層の厚さ $\\delta(\\epsilon)$ を求めよ．\n\\item 外部解と内部解の主要項を求め，マッチングせよ．内部解は積分の形で残してよい．\n\\item $\\alpha=\\tfrac13$ のとき，$y'(0)$ の主要項を $\\epsilon$ のべきと数係数（ガンマ関数を用いてよい）で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\delta=\\epsilon^{1/(1+\\alpha)}$．　(2) 外部 $y_0=\\exp\\!\\big[\\frac{1-x^{1-\\alpha}}{1-\\alpha}\\big]$，内部 $Y_0=A\\int_0^{X}e^{-s^{\\beta}/\\beta}ds$（$\\beta=1+\\alpha$，$X=x/\\delta$），$A=\\dfrac{e^{1/(1-\\alpha)}}{\\beta^{1/\\beta-1}\\Gamma(1/\\beta)}$．　(3) $y'(0)\\simeq\\dfrac{(4/3)^{1/4}e^{3/2}}{\\Gamma(3/4)}\\epsilon^{-3/4}\\approx3.93\\,\\epsilon^{-3/4}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $x=\\delta X$ とおくと\n\\[ \\frac{\\epsilon}{\\delta^2}Y''+\\delta^{\\alpha-1}X^{\\alpha}Y'+Y=0. \\]\n$\\alpha<1$ なので $\\delta^{\\alpha-1}\\gg1$ であり，$Y$ の項は落ちる．2階微分と移流項の釣り合い $\\epsilon/\\delta^2=\\delta^{\\alpha-1}$ から $\\delta=\\epsilon^{1/(1+\\alpha)}$．\n\n(2) 外部：$x^{\\alpha}y'=-y$ より $\\ln y=-\\dfrac{x^{1-\\alpha}}{1-\\alpha}+\\text{const}$．$y(1)=1$ から\n\\[ y_0=\\exp\\!\\left[\\frac{1-x^{1-\\alpha}}{1-\\alpha}\\right],\\qquad y_0(0^+)=e^{1/(1-\\alpha)}. \\]\n（$\\alpha<1$ なので $x\\to0$ で有限．）\n\n内部：$Y''+X^{\\alpha}Y'=0$，$\\beta=1+\\alpha$ として $Y'=A\\exp(-X^{\\beta}/\\beta)$，$Y(0)=0$ より $Y_0=A\\int_0^Xe^{-s^\\beta/\\beta}ds$．$u=s^\\beta/\\beta$ と置換すると\n\\[ \\int_0^\\infty e^{-s^\\beta/\\beta}ds=\\beta^{1/\\beta-1}\\Gamma(1/\\beta). \\]\nマッチング $Y_0(\\infty)=y_0(0^+)$ より $A=\\dfrac{e^{1/(1-\\alpha)}}{\\beta^{1/\\beta-1}\\Gamma(1/\\beta)}$．\n\n(3) $y'(0)=\\delta^{-1}Y_0'(0)=A\\,\\epsilon^{-1/\\beta}$．$\\alpha=1/3$ では $\\beta=4/3$，$1/\\beta=3/4$，$e^{1/(1-\\alpha)}=e^{3/2}$，$\\beta^{1/\\beta-1}=(4/3)^{-1/4}$ なので\n\\[ y'(0)\\simeq\\frac{(4/3)^{1/4}e^{3/2}}{\\Gamma(3/4)}\\,\\epsilon^{-3/4}\\approx3.93\\,\\epsilon^{-3/4}. \\]\n相対補正は内部方程式で落とした項の大きさ $\\delta^{1-\\alpha}=\\epsilon^{(1-\\alpha)/(1+\\alpha)}=\\epsilon^{1/2}$ の程度である．"
+   }
+  ],
+  "idea": {
+   "tex": "係数が x^α で消える点の境界層は厚さが ε^{1/(1+α)} となり，内部解は伸張指数関数の積分で表されて壁での傾きにガンマ関数が現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $\\delta$：ε^(1/(1+α))\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "境界層",
+   "境界層の厚さ",
+   "ガンマ関数",
+   "マッチング"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-137",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 30,
+  "theme": "素朴な展開が誤る端点値",
+  "topic": "素朴な展開が誤る端点値",
+  "statement": {
+   "tex": "$0<\\epsilon\\ll1$ とし，$0\\le x\\le1$ で\n\\[ (x+\\epsilon y)\\,y'+y=2x,\\qquad y(1)=1 \\]\nを考える（解は $x+\\epsilon y>0$，$y>0$ を保つ枝をとる）．\n\\begin{enumerate}\n\\item 正則展開 $y=y_0(x)+\\epsilon y_1(x)+\\cdots$ の2項を求めよ．この展開から素朴に予想される $y(0)$ の値は何か．\n\\item 方程式が厳密に積分できることを示し，$y(0)$ を求めよ．\n\\item $x\\to0$ で $x$ と $\\epsilon y$ が同程度になる内部領域の尺度を求め，内部解の主要項を求めて (1) の外部展開とマッチすることを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $y_0=x$，$y_1=\\dfrac{1-x^2}{2x}$；素朴には $y(0)\\approx0$．　(2) $xy+\\tfrac{\\epsilon}{2}y^2=x^2+\\tfrac{\\epsilon}{2}$ より $y(0)=1$（$\\epsilon$ によらず厳密）．　(3) $x=\\epsilon\\xi$，$Y_0=\\sqrt{1+\\xi^2}-\\xi$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $O(1)$：$xy_0'+y_0=(xy_0)'=2x$ より $xy_0=x^2+c_0$，$y_0(1)=1$ から $c_0=0$，$y_0=x$．\n$O(\\epsilon)$：$(xy_1)'+y_0y_0'=0$ より $xy_1=-\\tfrac{x^2}{2}+c_1$，$y_1(1)=0$ から $c_1=\\tfrac12$，$y_1=\\dfrac{1-x^2}{2x}$．\n$y_1$ は $x\\to0$ で発散するので展開は端点で破綻する．主要項だけを見ると $y(0)\\approx y_0(0)=0$ と予想される．\n\n(2) $(x+\\epsilon y)y'+y=(xy)'+\\epsilon\\left(\\tfrac{y^2}{2}\\right)'$ なので\n\\[ xy+\\frac{\\epsilon}{2}y^2=x^2+C. \\]\n$x=1,\\ y=1$ から $C=\\epsilon/2$．$x=0$ を代入すると $\\tfrac{\\epsilon}{2}y(0)^2=\\tfrac{\\epsilon}{2}$，正の枝で $y(0)=1$．陽に解けば\n\\[ y=\\frac{-x+\\sqrt{(1+2\\epsilon)x^2+\\epsilon^2}}{\\epsilon} \\]\nで，これは $x=1$ で 1，$x=0$ で 1 を与える．$\\epsilon\\to0$ の極限でも $y(0)=1$ であり，素朴な予想 0 は誤りである．\n\n(3) 外部展開から $x\\to0$ で $y\\simeq\\epsilon/(2x)$ が支配的になる．係数 $x+\\epsilon y$ で $x\\sim\\epsilon y\\sim\\epsilon^2/x$ となるのは $x=O(\\epsilon)$，そのとき $y=O(1)$．$x=\\epsilon\\xi$，$y=Y(\\xi)$ とおくと\n\\[ (\\xi+Y)Y'+\\epsilon Y=2\\epsilon\\xi \\ \\Rightarrow\\ (\\xi+Y_0)Y_0'+Y_0=0+O(\\epsilon). \\]\nこれは $(\\xi Y_0+\\tfrac12Y_0^2)'=0$，$Y_0(0)=1$ を使うと $\\xi Y_0+\\tfrac12Y_0^2=\\tfrac12$，よって $Y_0=\\sqrt{1+\\xi^2}-\\xi$（厳密解で $x=\\epsilon\\xi$ として $\\epsilon\\to0$ としたものと一致）．\nマッチング：$\\xi\\to\\infty$ で $Y_0\\simeq\\dfrac{1}{2\\xi}=\\dfrac{\\epsilon}{2x}$，これは外部展開の $\\epsilon y_1\\simeq\\epsilon/(2x)$（$x\\to0$）と一致する．外部の主要項 $y_0=x=\\epsilon\\xi$ は内部では $O(\\epsilon)$ の高次項に回る．つまり端点の値を決めているのは外部の「補正項」$\\epsilon y_1$ の方であった．"
+   }
+  ],
+  "idea": {
+   "tex": "外部の主要項が端点で消えても，発散する補正項 ε/(2x) が内部領域 x=O(ε) で O(1) になり，端点値を決める．厳密積分で y(0)=1 が ε に依らないことが分かる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) $x$：εξ ; $Y_0$：sqrt(1+ξ^2)-ξ"
+  },
+  "methods": [],
+  "tags": [
+   "特異摂動",
+   "正則展開の破綻",
+   "厳密積分",
+   "マッチング"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-138",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 35,
+  "theme": "内部衝撃層の位置と構造",
+  "topic": "内部衝撃層の位置と構造",
+  "statement": {
+   "tex": "$0<\\epsilon\\ll1$ とし，$0\\le x\\le1$ で\n\\[ \\epsilon y''+yy'-y=0,\\qquad y(0)=-1,\\quad y(1)=\\tfrac32 \\]\nを考える．\n\\begin{enumerate}\n\\item $y\\neq0$ の外部解の形を求めよ．境界層が端点ではなく内部の点 $x_0$ に生じると仮定し，内部方程式の第一積分から $x_0$ と層をはさむ $y$ の跳びを求めよ．\n\\item 内部層での解の主要項と，$y'(x_0)$ の主要項を求めよ．\n\\item 一般に $y(0)=-A$，$y(1)=B$（$A,B>0$）のとき，内部層の位置 $x_0$ を $A,B$ で表し，$0<x_0<1$ に内部層ができるための条件を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 外部解 $y=x+c$；左側 $y=x-1$，右側 $y=x+\\tfrac12$，$x_0=\\tfrac14$，$y$ は $-\\tfrac34$ から $\\tfrac34$ へ跳ぶ．　(2) $y\\simeq\\tfrac34\\tanh\\!\\big(\\tfrac{3(x-1/4)}{8\\epsilon}\\big)$，$y'(x_0)\\simeq\\dfrac{9}{32\\epsilon}$．　(3) $x_0=\\dfrac{1+A-B}{2}$，条件 $A+B>1$ かつ $|A-B|<1$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\epsilon\\to0$ で $y(y'-1)=0$．$y\\ne0$ なら $y'=1$，すなわち $y=x+c$．左端の条件から左側の外部解 $y_L=x-1$，右端から $y_R=x+\\tfrac12$．\n\n内部層 $x=x_0+\\epsilon X$ では $Y''+YY'=\\epsilon Y$ で，主要項 $Y''+YY'=0$．一度積分して\n\\[ Y'=\\frac{M^2-Y^2}{2}. \\]\n$X\\to\\pm\\infty$ で $Y'\\to0$ となるには $Y\\to\\pm M$ でなければならず，$Y$ は $-M$ から $+M$ へ単調に増える．したがって層の両側の外部解は大きさが等しく符号が逆：\n\\[ y_L(x_0)=-y_R(x_0)\\ \\Rightarrow\\ x_0-1=-(x_0+\\tfrac12)\\ \\Rightarrow\\ x_0=\\tfrac14,\\quad M=\\tfrac34. \\]\n（端点に層を置くと，例えば $x=0$ では $Y(0)=-1$ から外部値 $y_R(0)=\\tfrac12$ へ向かう必要があるが，$|Y|>M$ の領域では $Y'<0$ なので $Y$ は減少して発散し，接続できない．$x=1$ 側も同様に不可能．）\n\n(2) $Y'=\\tfrac12(M^2-Y^2)$ を解くと $Y=M\\tanh\\!\\big(\\tfrac{M}{2}(X-X_0)\\big)$．主要次では $X_0$ を $x_0$ に吸収して\n\\[ y\\simeq\\frac34\\tanh\\!\\left(\\frac{3(x-\\tfrac14)}{8\\epsilon}\\right),\\qquad y'(x_0)=\\frac{1}{\\epsilon}\\frac{M^2}{2}=\\frac{9}{32\\epsilon}. \\]\n\n(3) $y_L=x-A$，$y_R=x+B-1$，$y_L(x_0)=-y_R(x_0)$ から $x_0=\\dfrac{1+A-B}{2}$，$M=\\dfrac{A+B-1}{2}$．必要条件は $0<x_0<1$（$B-1<A<B+1$，すなわち $|A-B|<1$），かつ層の左で $y_L<0$，右で $y_R>0$（どちらも $x_0<A$ と $x_0>1-B$ に帰着し，$A+B>1$ と同値）．よって条件は $A+B>1$ かつ $|A-B|<1$．"
+   }
+  ],
+  "idea": {
+   "tex": "Burgers 型の内部層は両側の外部解が逆符号で等しい大きさの点（衝撃条件）に置かれ，その構造は tanh 型で最大傾き M²/(2ε) を持つ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "内部層",
+   "衝撃層",
+   "Burgers方程式",
+   "マッチド漸近展開"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-139",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 35,
+  "theme": "球状障害物まわりの秩序変数",
+  "topic": "球状障害物まわりの秩序変数",
+  "statement": {
+   "tex": "$0<\\epsilon\\ll1$ とし，$r>1$ で\n\\[ f''+\\frac{2}{r}f'+\\epsilon^2 f(1-f^2)=0,\\qquad f(1)=0,\\quad f(r)\\to1\\ (r\\to\\infty) \\]\nを考える（球状の障害物の表面で秩序変数が 0 に抑えられ，遠方で 1 に回復する Ginzburg--Landau 型の問題）．\n\\begin{enumerate}\n\\item $r$ を固定した内部展開の主要項 $f_0(r)$ と，$\\rho=\\epsilon r$ を固定した外部展開 $f=1+\\epsilon F_1(\\rho)+\\cdots$ の $F_1$ を求め，マッチングせよ．\n\\item 一様に有効な合成解を書け．\n\\item 内部展開の次の項 $\\epsilon f_1(r)$ をマッチングで決め，壁での傾き $f'(1)$ を $O(\\epsilon)$ まで求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $f_0=1-\\dfrac1r$，$F_1=-\\dfrac{e^{-\\sqrt2\\rho}}{\\rho}$．　(2) $f\\simeq1-\\dfrac{e^{-\\sqrt2\\,\\epsilon r}}{r}$．　(3) $f_1=\\sqrt2\\left(1-\\dfrac1r\\right)$，$f'(1)=1+\\sqrt2\\,\\epsilon+o(\\epsilon)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 内部：$\\epsilon\\to0$ で $f_0''+\\frac2rf_0'=0$，$f_0=a+b/r$．$f_0(1)=0$ より $f_0=a(1-1/r)$．\n外部：$f=1+\\epsilon F_1(\\rho)$ を代入すると $f''=\\epsilon^3F_1''$（$\\rho$ 微分），$f(1-f^2)\\simeq-2\\epsilon F_1$ なので $O(\\epsilon^3)$ で\n\\[ F_1''+\\frac2\\rho F_1'-2F_1=0\\ \\Rightarrow\\ F_1=-B\\frac{e^{-\\sqrt2\\rho}}{\\rho}\\quad(\\rho\\to\\infty\\text{ で減衰}). \\]\nマッチング：外部解を $\\rho\\to0$ で展開すると $1-\\epsilon B/\\rho+\\cdots=1-B/r$，内部解は $r\\to\\infty$ で $a-a/r$．よって $a=1$，$B=1$．\n\n(2) 共通部分 $1-1/r$ を引いて\n\\[ f_c=\\left(1-\\frac1r\\right)+\\left(1-\\frac{e^{-\\sqrt2\\epsilon r}}{r}\\right)-\\left(1-\\frac1r\\right)=1-\\frac{e^{-\\sqrt2\\,\\epsilon r}}{r}. \\]\n\n(3) 外部解の $\\rho\\to0$ 展開の次の項：$-\\epsilon\\dfrac{1-\\sqrt2\\rho+\\cdots}{\\rho}=-\\dfrac1r+\\sqrt2\\,\\epsilon+O(\\epsilon^2r)$．内部 $O(\\epsilon)$：$f_1''+\\frac2rf_1'=0$（非線形項は $O(\\epsilon^2)$），$f_1(1)=0$ より $f_1=c(1-1/r)$．$r\\to\\infty$ で $f_1\\to c$ を外部の定数項 $\\sqrt2$ と合わせて $c=\\sqrt2$．よって\n\\[ f'(1)=f_0'(1)+\\epsilon f_1'(1)=1+\\sqrt2\\,\\epsilon+o(\\epsilon). \\]\n次の補正は $\\epsilon^2\\ln(1/\\epsilon)$ の程度である（内部で $\\epsilon^2 f_0(1-f_0^2)$ を源とする項が $r\\to\\infty$ で $\\ln r$ を生むため）．"
+   }
+  ],
+  "idea": {
+   "tex": "遠方の遮蔽長 1/(√2ε) が壁から見ると定数シフト √2ε として内部解に入り込み，壁での傾きに O(ε) 補正を与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $f_0$：1-1/r ; $F_1$：-e^(-sqrt(2)ρ)/ρ\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "マッチド漸近展開",
+   "Ginzburg-Landau",
+   "遮蔽",
+   "合成解",
+   "球対称"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-140",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 30,
+  "theme": "Lighthill の座標変形法",
+  "topic": "Lighthill の座標変形法",
+  "statement": {
+   "tex": "$0<\\epsilon\\ll1$ とし，$0\\le x\\le1$ で\n\\[ (x+\\epsilon z)\\,z'+2z=0,\\qquad z(1)=1 \\]\nを考える．\n\\begin{enumerate}\n\\item 正則展開 $z=z_0+\\epsilon z_1+\\cdots$ の2項を求め，展開が非一様になる $x$ の尺度を求めよ．\n\\item $z=s^{-2}+\\epsilon Z_1(s)+\\cdots$，$x=s+\\epsilon x_1(s)+\\cdots$ と独立変数も展開し（座標変形法），$Z_1\\equiv0$ となるように $x_1(s)$ を選べ．これを用いて $z(0)$ を $(3/\\epsilon)^{2/3}(1+c\\,\\epsilon+\\cdots)$ の形で求めよ．\n\\item $z'(0)$ は $\\epsilon$ について厳密に求まることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $z_0=x^{-2}$，$z_1=\\tfrac23(x^{-2}-x^{-5})$，非一様は $x=O(\\epsilon^{1/3})$．　(2) $x_1=\\dfrac s3-\\dfrac{1}{3s^2}$，$z(0)=\\left(\\dfrac{3+\\epsilon}{\\epsilon}\\right)^{2/3}=\\left(\\dfrac3\\epsilon\\right)^{2/3}\\left(1+\\dfrac{2\\epsilon}{9}+\\cdots\\right)$．　(3) $z'(0)=-\\dfrac{2}{\\epsilon}$（厳密）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $O(1)$：$xz_0'+2z_0=0$，$z_0=x^{-2}$．$O(\\epsilon)$：$xz_1'+2z_1=-z_0z_0'=2x^{-5}$，すなわち $(x^2z_1)'=2x^{-4}$，$x^2z_1=-\\tfrac23x^{-3}+c$，$z_1(1)=0$ より $z_1=\\tfrac23(x^{-2}-x^{-5})$．$\\epsilon z_1/z_0\\sim\\epsilon x^{-3}$ なので $x=O(\\epsilon^{1/3})$ で非一様．\n\n(2) $s$ をパラメータとして方程式は $(x+\\epsilon z)\\dfrac{dz}{ds}+2z\\dfrac{dx}{ds}=0$．$O(1)$ は $s\\cdot(-2s^{-3})+2s^{-2}=0$ で成立．$O(\\epsilon)$ で $Z_1=0$ とおくと\n\\[ (x_1+s^{-2})(-2s^{-3})+2s^{-2}x_1'=0\\ \\Rightarrow\\ \\left(\\frac{x_1}{s}\\right)'=\\frac{1}{s^4}\\ \\Rightarrow\\ x_1=-\\frac{1}{3s^2}+cs. \\]\n$x=1$ で $z=1$，すなわち $s=1$ で $x_1(1)=0$ より $c=\\tfrac13$：\n\\[ x=\\left(1+\\frac\\epsilon3\\right)s-\\frac{\\epsilon}{3s^2},\\qquad z=s^{-2}. \\]\n（実はこれは厳密解である：$x$ を $z$ の関数と見ると $\\frac{dx}{dz}+\\frac{x}{2z}=-\\frac\\epsilon2$ の線形方程式で，解 $x=(1+\\tfrac\\epsilon3)z^{-1/2}-\\tfrac\\epsilon3z$ に一致．）\n$x=0$ では $s^3=\\dfrac{\\epsilon}{3+\\epsilon}$，よって\n\\[ z(0)=s^{-2}=\\left(\\frac{3+\\epsilon}{\\epsilon}\\right)^{2/3}=\\left(\\frac3\\epsilon\\right)^{2/3}\\left(1+\\frac{2\\epsilon}{9}+O(\\epsilon^2)\\right). \\]\n正則展開では $z(0)=\\infty$ だったが，座標を $O(\\epsilon)$ だけずらすことで有限値 $\\propto\\epsilon^{-2/3}$ が得られる．\n\n(3) 方程式を $x=0$ で評価すると $\\epsilon z(0)z'(0)+2z(0)=0$，$z(0)\\ne0$ なので $z'(0)=-2/\\epsilon$．これは $z(0)$ の値に依らず厳密に成り立つ．"
+   }
+  ],
+  "idea": {
+   "tex": "正則展開の特異点の位置を座標の O(ε) の変形で吸収すると端点値が有限の ε^{-2/3} になる．端点での傾きは方程式自身から厳密に決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "座標変形法",
+   "Lighthill法",
+   "正則展開の破綻",
+   "特異摂動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-141",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 25,
+  "theme": "有理写像による球面面積の引き戻しと次数",
+  "topic": "有理写像による球面面積の引き戻しと次数",
+  "statement": {
+   "tex": "リーマン球面の座標 $z$ で標準計量 $ds^2=\\dfrac{4\\,dz\\,d\\bar z}{(1+|z|^2)^2}$ を考える．有理写像 $w=R(z)$ による $w$ 球面の面積形式 $dA_w$ の引き戻しを考える．\n\\begin{enumerate}\n\\item $R^*dA_w=\\mathcal J(z)\\,dA_z$ と書くとき，伸縮因子 $\\mathcal J(z)$ を求め，$\\mathcal J\\ge0$ から $R$ が向きを保つことを示せ．\n\\item 次数 $d$ の有理写像について $\\displaystyle\\frac{1}{4\\pi}\\int\\mathcal J\\,dA_z=d$ となる理由を説明し，$R(z)=\\dfrac{2z^3+1}{z^2-z+3}$ に対してこの積分の値を答えよ．\n\\item $R(z)=z^2$ のとき $\\mathcal J$ が最大となる点と最大値，および $\\mathcal J=0$ となる点を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathcal J=\\left(\\dfrac{(1+|z|^2)|R'(z)|}{1+|R|^2}\\right)^2\\ge0$．\n(2) 一般の $w$ の逆像は $d$ 点で各々向きを保つ被覆なので面積 $4\\pi d$．与えられた $R$ は次数 $3$，積分値 $3$．\n(3) $\\mathcal J=\\dfrac{4|z|^2(1+|z|^2)^2}{(1+|z|^4)^2}$，最大は $|z|=1$（赤道）で $\\mathcal J=4$；$\\mathcal J=0$ は $z=0,\\infty$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $dA_w=\\frac{2i\\,dw\\wedge d\\bar w}{(1+|w|^2)^2}$．$dw=R'dz$ を代入すると $dw\\wedge d\\bar w=|R'|^2dz\\wedge d\\bar z$ なので\n\\[ R^*dA_w=\\frac{|R'|^2(1+|z|^2)^2}{(1+|R|^2)^2}\\,dA_z . \\]\n$\\mathcal J\\ge0$（等号は臨界点 $R'=0$ のみ）なので面積形式の向きは保たれ，正則写像は向きを保つ．\n\n(2) $\\int R^*dA_w$ は写像度 $\\times\\int dA_w$．臨界値以外の $w$ では方程式 $p(z)-wq(z)=0$ がちょうど $d$ 個の解をもち，各点で $\\mathcal J>0$（向き保存）なので局所的に面積を $+1$ 回ずつ覆う．よって $\\int\\mathcal J\\,dA_z=4\\pi d$．$R=\\frac{2z^3+1}{z^2-z+3}$ では分子と分母が共通根をもたない（分母の根 $z=\\frac{1\\pm i\\sqrt{11}}2$ で分子 $\\neq0$）ので $d=\\max(3,2)=3$，積分値 $3$．\n\n(3) $R'=2z$，$|R|^2=|z|^4$．$s=|z|^2$ として\n\\[ \\mathcal J=\\frac{4s(1+s)^2}{(1+s^2)^2}. \\]\n$s\\to1/s$ で不変．$\\frac{d}{ds}\\log\\mathcal J=\\frac1s+\\frac{2}{1+s}-\\frac{4s}{1+s^2}$ は $s=1$ で $1+1-2=0$，最大値 $\\mathcal J(1)=\\frac{4\\cdot4}{4}=4$．零点は $z=0$ と $z=\\infty$（臨界点）．赤道付近は 4 倍に引き伸ばされ，極付近は潰される．"
+   }
+  ],
+  "idea": {
+   "tex": "正則写像の面積引き戻しは非負の伸縮因子で表され，その全積分が写像の次数（トポロジカル数）を与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "有理写像",
+   "リーマン球面",
+   "写像度",
+   "面積形式",
+   "引き戻し"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-142",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 35,
+  "theme": "正八面体群の不変多項式とクラインの関係式",
+  "topic": "正八面体群の不変多項式とクラインの関係式",
+  "statement": {
+   "tex": "単位球面上の点 $(x_1,x_2,x_3)$ を立体射影座標 $z=\\dfrac{x_1+ix_2}{1+x_3}$ で表す．頂点 $(\\pm1,\\pm1,\\pm1)/\\sqrt3$ の立方体を考える．\n\\begin{enumerate}\n\\item 立方体の 6 つの面の中心（$(\\pm1,0,0)$ など）の $z$ を求め，$z=\\infty$ を含む点を除いた有限の点を零点とする多項式 $V(z)$（最高次係数 1）を求めよ．\n\\item 立方体の 12 本の辺の中点を球面へ射影した点の $z$ を求め，それらを零点とするモニック 12 次多項式 $T(z)$ を求めよ．\n\\item 8 頂点を零点とする多項式は $W(z)=z^8+14z^4+1$ である（これは仮定してよい）．定数 $k$ を適切に選ぶと $T^2=W^3-kV^4$ が恒等的に成り立つ．$k$ を求めよ．さらに，この関係式が「有理関数 $W^3/V^4$ が次数 24 で，臨界値が $\\infty$，$k$，$0$ の 3 つのみ」であることと整合することを説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $z=\\pm1,\\pm i,0,\\infty$；$V=z(z^4-1)=z^5-z$．\n(2) $T=z^{12}-33z^8-33z^4+1$．\n(3) $k=108$（$T^2=W^3-108V^4$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(\\pm1,0,0)\\mapsto\\pm1$，$(0,\\pm1,0)\\mapsto\\pm i$，$(0,0,1)\\mapsto0$，$(0,0,-1)\\mapsto\\infty$．有限の零点から $V=z(z-1)(z+1)(z-i)(z+i)=z^5-z$（次数 $6$ の形式として無限遠に 1 つ零点をもつ）．\n\n(2) 辺の中点は $(\\pm1,\\pm1,0)/\\sqrt2$，$(\\pm1,0,\\pm1)/\\sqrt2$，$(0,\\pm1,\\pm1)/\\sqrt2$．\n・$x_3=0$ の 4 点：$z=(\\pm1\\pm i)/\\sqrt2$，すなわち $z^4=-1$．\n・$(\\pm1,0,\\pm1)/\\sqrt2$：$z=\\pm\\frac{1}{\\sqrt2+1}=\\pm(\\sqrt2-1)$（$x_3>0$），$\\pm(\\sqrt2+1)$（$x_3<0$）．\n・$(0,\\pm1,\\pm1)/\\sqrt2$：$z=\\pm i(\\sqrt2-1)$，$\\pm i(\\sqrt2+1)$．\n後の 8 点は $z^4=(\\sqrt2\\mp1)^4$，すなわち $z^4=t$ で $t=17\\mp12\\sqrt2$．これらは $t^2-34t+1=0$ の根．よって\n\\[ T=(z^4+1)(z^8-34z^4+1)=z^{12}-33z^8-33z^4+1 . \\]\n\n(3) $s=z^4$ として $W=s^2+14s+1$，$T=s^3-33s^2-33s+1$，$V^4=z^4(s-1)^4=s(s-1)^4$．\n\\[ W^3-T^2=\\bigl(s^6+42s^5+591s^4+2828s^3+591s^2+42s+1\\bigr)-\\bigl(s^6-66s^5+1023s^4+2180s^3+1023s^2-66s+1\\bigr) \\]\n\\[ =108s^5-432s^4+648s^3-432s^2+108s=108\\,s(s-1)^4 . \\]\nよって $k=108$．\n整合性：$\\Phi=W^3/(108V^4)$ は次数 $24$（$=|O|$）の有理関数で，$\\Phi=\\infty$ の逆像は $V$ の 6 零点（各 4 重），$\\Phi=0$ の逆像は $W$ の 8 零点（各 3 重），$\\Phi=1$ の逆像は $T^2=0$ の 12 点（各 2 重）．臨界点の総数は $6\\cdot3+8\\cdot2+12\\cdot1=46=2\\cdot24-2$ でリーマン・フルヴィッツの公式を満たし，他に臨界点はない．$k=108$ は $W^3/V^4$ の第 3 の臨界値．"
+   }
+  ],
+  "idea": {
+   "tex": "多面体の頂点・面心・辺中点を零点とする不変多項式の間には，商写像 S²→S²/O が3点分岐被覆であることを反映した一つの関係式が成り立つ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $T$：z^12-33z^8-33z^4+1\n(3) $k$：108"
+  },
+  "methods": [],
+  "tags": [
+   "立体射影",
+   "正八面体群",
+   "不変多項式",
+   "クライン",
+   "リーマン・フルヴィッツ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-143",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 30,
+  "theme": "有理写像のロンスキアンの判別式と終結式",
+  "topic": "有理写像のロンスキアンの判別式と終結式",
+  "statement": {
+   "tex": "$R=p/q$（$p,q$ は互いに素な多項式，$\\max(\\deg p,\\deg q)=d$）に対してロンスキアン $W=p'q-q'p$ を考える．\n\\begin{enumerate}\n\\item 定義域のメビウス変換 $z=\\dfrac{\\alpha\\zeta+\\beta}{\\gamma\\zeta+\\delta}$ のもとで，$\\tilde p(\\zeta)=(\\gamma\\zeta+\\delta)^dp(z)$，$\\tilde q(\\zeta)=(\\gamma\\zeta+\\delta)^dq(z)$ とおくと，$\\tilde W(\\zeta)=(\\alpha\\delta-\\beta\\gamma)(\\gamma\\zeta+\\delta)^{2d-2}W(z)$ となることを示せ．これを用いて，$\\deg W<2d-2$ のとき欠けた零点が $z=\\infty$ の臨界点に対応することを説明せよ．\n\\item $d=2$ で $p=a_2z^2+a_1z+a_0$，$q=b_2z^2+b_1z+b_0$ とする．$W$ の判別式が $p,q$ の終結式 $\\mathrm{Res}(p,q)$ の定数倍であることを示し，その定数を求めよ（$\\mathrm{Res}$ は通常のシルベスター行列式で定義する）．これから，真に次数 2 の有理写像の 2 つの臨界点は必ず相異なることを結論せよ．\n\\item $R(z)=\\dfrac{z^2}{z-t}$（$t\\in\\mathbb C$）の臨界点をすべて求め，$t\\to0$ で何が起こるかを (2) と関連づけて述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $W=(a_2b_1-a_1b_2)z^2+2(a_2b_0-a_0b_2)z+(a_1b_0-a_0b_1)$，$\\mathrm{disc}\\,W=4\\,\\mathrm{Res}(p,q)$；互いに素なら $\\mathrm{Res}\\ne0$ より重根なし．\n(3) $W=z^2-2tz$，臨界点 $z=0,\\ 2t$（$t\\neq0$）．$t\\to0$ で 2 点が合流するが同時に $\\mathrm{Res}=t^2\\to0$ で $R\\to z$（次数 1）に退化する．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $z'(\\zeta)=\\frac{\\alpha\\delta-\\beta\\gamma}{(\\gamma\\zeta+\\delta)^2}$．$\\tilde p=(\\gamma\\zeta+\\delta)^dp$ から\n\\[ \\tilde p'=d\\gamma(\\gamma\\zeta+\\delta)^{d-1}p+(\\gamma\\zeta+\\delta)^{d}p'(z)z'(\\zeta), \\]\n$\\tilde q'$ も同様．$\\tilde p'\\tilde q-\\tilde q'\\tilde p$ で $d\\gamma$ の項は相殺し\n\\[ \\tilde W=(\\gamma\\zeta+\\delta)^{2d}z'(\\zeta)(p'q-q'p)=(\\alpha\\delta-\\beta\\gamma)(\\gamma\\zeta+\\delta)^{2d-2}W(z). \\]\nすなわち $W$ は次数 $2d-2$ の 2 変数形式として共変．$\\deg W=2d-2-m$ のとき，$z=\\infty$ を有限の点へ移すメビウス変換（$\\gamma\\ne0$）を施すと，$\\tilde W$ は $\\zeta=-\\delta/\\gamma$（$z=\\infty$ の像）に因子 $(\\gamma\\zeta+\\delta)^{m}$ をもつ．よって欠けた $m$ 個の零点は $z=\\infty$ の臨界点（重複度込み）である．\n\n(2) 直接計算で\n\\[ W=(a_2b_1-a_1b_2)z^2+2(a_2b_0-a_0b_2)z+(a_1b_0-a_0b_1). \\]\n判別式 $D=4(a_2b_0-a_0b_2)^2-4(a_2b_1-a_1b_2)(a_1b_0-a_0b_1)$．一方\n\\[ \\mathrm{Res}(p,q)=(a_2b_0-a_0b_2)^2-(a_2b_1-a_1b_2)(a_1b_0-a_0b_1) \\]\n（2 次式同士の終結式のベズー形）なので $D=4\\,\\mathrm{Res}(p,q)$．$p,q$ が互いに素（真に次数 2）なら $\\mathrm{Res}\\ne0$，ゆえに $W$ は重根をもたない．$W$ の最高次係数が $0$ の場合も，(1) の共変性により $\\infty$ を含めて 2 臨界点が相異なることがいえる．したがって次数 2 の写像は分岐指数 2 の点をちょうど 2 個もつ．\n\n(3) $p=z^2$，$q=z-t$：$W=2z(z-t)-z^2=z^2-2tz$．$t\\ne0$ では臨界点 $z=0$（$R(0)=0$），$z=2t$（$R(2t)=4t$）．$\\deg W=2=2d-2$ なので無限遠は臨界点でない．$\\mathrm{Res}(z^2,z-t)=t^2$ で，$D=4t^2=4\\,\\mathrm{Res}$ と整合．$t\\to0$ では 2 臨界点が合流するが，そのとき $R=z$ となって分子分母が共通因子 $z$ をもち次数 1 に落ちる．すなわち真の次数 2 写像のままでは臨界点は合流できない．"
+   }
+  ],
+  "idea": {
+   "tex": "ロンスキアンは次数2d-2の共変形式であり，d=2ではその判別式が終結式に比例するため，臨界点の合流は写像の次数低下と同値になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "有理写像",
+   "ロンスキアン",
+   "臨界点",
+   "終結式",
+   "判別式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-144",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 25,
+  "theme": "鞍点法の次の補正とスターリング公式",
+  "topic": "鞍点法の次の補正とスターリング公式",
+  "statement": {
+   "tex": "1 変数の積分 $I(\\hbar)=\\int dy\\,e^{-S(y)/\\hbar}$ を考え，$S$ は $y=0$ に唯一の非退化な極小を持つとする．$S_n\\equiv S^{(n)}(0)$ と書く．\n\\begin{enumerate}\n\\item $\\hbar\\to0$ で $I=e^{-S_0/\\hbar}\\sqrt{\\dfrac{2\\pi\\hbar}{S_2}}\\,\\big[1+c_1\\hbar+O(\\hbar^2)\\big]$ と書くとき，$c_1$ を $S_2,S_3,S_4$ で表せ．3 次の項の寄与が消えないことに注意せよ．\n\\item $\\Gamma(N+1)=\\int_0^\\infty dt\\,t^Ne^{-t}$ に適用して，スターリング公式の第 1 補正 $N!\\simeq\\sqrt{2\\pi N}N^Ne^{-N}(1+a/N)$ の $a$ を求めよ．\n\\item $K_0(z)=\\int_0^\\infty dy\\,e^{-z\\cosh y}$ に適用し，$z\\to\\infty$ の漸近形を $1/z$ の補正まで求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $c_1=\\dfrac{5S_3^2}{24S_2^3}-\\dfrac{S_4}{8S_2^2}$\n(2) $a=\\dfrac1{12}$\n(3) $K_0(z)\\simeq\\sqrt{\\dfrac{\\pi}{2z}}\\,e^{-z}\\Big(1-\\dfrac1{8z}\\Big)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $S=S_0+\\frac{S_2}{2}y^2+\\frac{S_3}{6}y^3+\\frac{S_4}{24}y^4+\\cdots$．指数を展開し，分散 $\\hbar/S_2$ のガウス平均 $\\langle y^{2k}\\rangle=(2k-1)!!(\\hbar/S_2)^k$ を取る．$O(\\hbar)$ の寄与は\n\\[ -\\frac{S_4}{24\\hbar}\\langle y^4\\rangle+\\frac{1}{2}\\frac{S_3^2}{36\\hbar^2}\\langle y^6\\rangle=-\\frac{S_4}{24\\hbar}\\frac{3\\hbar^2}{S_2^2}+\\frac{S_3^2}{72\\hbar^2}\\frac{15\\hbar^3}{S_2^3}. \\]\n$y^3$ の 1 次は奇関数で消えるが，その 2 乗は $y\\sim\\sqrt\\hbar$ のスケーリングで 4 次項と同じ $O(\\hbar)$ を与える．よって $c_1=\\frac{5S_3^2}{24S_2^3}-\\frac{S_4}{8S_2^2}$．\n\n(2) $t=Nu$ とすると $\\Gamma(N+1)=N^{N+1}\\int_0^\\infty du\\,e^{-N(u-\\ln u)}$．$\\hbar=1/N$，$S(u)=u-\\ln u$，極小 $u=1$ で $S_0=1$，$S_2=1$，$S_3=-2$，$S_4=6$．したがって\n\\[ c_1=\\frac{5\\cdot4}{24}-\\frac{6}{8}=\\frac{5}{6}-\\frac34=\\frac1{12},\\qquad N!\\simeq N^{N+1}e^{-N}\\sqrt{\\frac{2\\pi}{N}}\\Big(1+\\frac{1}{12N}\\Big). \\]\n（数値：$N=50$ で $(N!/\\text{Stirling}-1)N=0.0834$．）\n\n(3) $\\hbar=1/z$，$S=\\cosh y$ は偶関数で $S_0=1,S_2=1,S_3=0,S_4=1$．$\\int_0^\\infty$ は全実軸の半分なので\n\\[ K_0(z)\\simeq\\frac12e^{-z}\\sqrt{\\frac{2\\pi}{z}}\\Big(1-\\frac{1}{8z}\\Big)=\\sqrt{\\frac{\\pi}{2z}}e^{-z}\\Big(1-\\frac1{8z}\\Big). \\]\nこれは既知の $K_\\nu$ の漸近展開（$\\nu=0$ で $1-\\frac{1}{8z}$）と一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "鞍点近似の誤差評価で「3次は奇関数だから消える」で止めず，3次項の2乗が4次項と同じ次数で効くことを示し，スターリングの1/12やベッセル関数の漸近補正を一つの公式から出す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $a$：1/12\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "鞍点法",
+   "ループ展開",
+   "スターリング公式",
+   "漸近展開",
+   "ベッセル関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-145",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 25,
+  "theme": "退化停留点とJ_n'(n)の漸近形",
+  "topic": "退化停留点とJ_n'(n)の漸近形",
+  "statement": {
+   "tex": "整数 $n$ に対してベッセル関数は\n\\[ J_n(x)=\\frac1\\pi\\int_0^\\pi \\cos(x\\sin t-nt)\\,dt \\]\nと表される．\n\\begin{enumerate}\n\\item $J_n'(n)=\\left.\\dfrac{dJ_n}{dx}\\right|_{x=n}$ を積分で表し，$t=0$ 付近の寄与を評価する停留位相法により，$n\\to\\infty$ での主要項 $J_n'(n)\\simeq C\\,n^{-2/3}$ の係数 $C$ をガンマ関数を用いて求めよ．\n\\item $J_n(n)\\simeq \\dfrac{\\Gamma(1/3)}{2^{2/3}3^{1/6}\\pi\\, n^{1/3}}$ を用いて，$\\displaystyle\\lim_{n\\to\\infty} n^{1/3}\\frac{J_n'(n)}{J_n(n)}$ を求め，数値を小数第3位まで答えよ．\n\\item 通常の停留位相法では積分は $n^{-1/2}$ で減衰するのに，ここで $n^{-1/3},\\,n^{-2/3}$ が現れる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $C=\\dfrac{3^{1/6}\\Gamma(2/3)}{2^{1/3}\\pi}$．　(2) $\\dfrac{6^{1/3}\\Gamma(2/3)}{\\Gamma(1/3)}\\approx 0.918$．　(3) 位相 $\\sin t-t$ の停留点 $t=0$ で2階微分も消え，位相が $-t^3/6$ と3次で始まるため．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $x$ で微分して $x=n$ とおくと\n\\[ J_n'(n) = -\\frac1\\pi\\int_0^\\pi \\sin t\\,\\sin\\big(n(\\sin t-t)\\big)dt = -\\frac1\\pi\\,\\mathrm{Im}\\int_0^\\pi \\sin t\\, e^{in(\\sin t-t)}dt. \\]\n$n\\to\\infty$ では位相の停留点 $t=0$ 近傍が支配する．$\\sin t-t\\simeq -t^3/6$, $\\sin t\\simeq t$ とし，上端を $\\infty$ に延ばす（$t=\\pi$ の端点寄与は $O(1/n)$ で低次）：\n\\[ I=\\int_0^\\infty t\\,e^{-int^3/6}dt. \\]\n$u=nt^3/6$ と置くと $t\\,dt=\\tfrac13(6/n)^{2/3}u^{-1/3}du$ で，$\\int_0^\\infty u^{-1/3}e^{-iu}du=\\Gamma(2/3)e^{-i\\pi/3}$（積分路を回転）より\n\\[ I=\\frac13\\Big(\\frac6n\\Big)^{2/3}\\Gamma(2/3)\\,e^{-i\\pi/3},\\qquad \\mathrm{Im}\\,I = -\\frac{\\sqrt3}{6}\\Big(\\frac6n\\Big)^{2/3}\\Gamma(2/3). \\]\nしたがって\n\\[ J_n'(n)\\simeq \\frac{\\sqrt3}{6\\pi}\\,6^{2/3}\\,\\Gamma(2/3)\\,n^{-2/3} = \\frac{3^{1/6}\\Gamma(2/3)}{2^{1/3}\\pi}\\,n^{-2/3}. \\]\n(2) 比をとると\n\\[ n^{1/3}\\frac{J_n'(n)}{J_n(n)}\\to \\frac{3^{1/6}\\Gamma(2/3)}{2^{1/3}}\\cdot\\frac{2^{2/3}3^{1/6}}{\\Gamma(1/3)} = \\frac{6^{1/3}\\Gamma(2/3)}{\\Gamma(1/3)} \\approx \\frac{1.8171\\times1.3541}{2.6789}\\approx 0.918. \\]\n（$n=10^4$ での数値は $0.9181$．）\n\n(3) 通常は停留点で位相が $\\tfrac12 f''(t_0)(t-t_0)^2$ と2次で振る舞い，有効幅が $n^{-1/2}$ になる．ここでは $f(t)=\\sin t-t$ が $f'(0)=f''(0)=0$ を満たす退化停留点で，位相は $-t^3/6$ から始まるので有効幅は $n^{-1/3}$ になる．被積分関数が $1$ なら $n^{-1/3}$，$t$ に比例する因子 $\\sin t$ が付けばさらに $n^{-1/3}$ が掛かって $n^{-2/3}$ となる（$x=n$ は回帰点で，エアリー関数型の遷移領域にあたる）．"
+   }
+  ],
+  "idea": {
+   "tex": "x=n はベッセル関数の回帰点で，位相が3次の退化停留点を持つためエアリー型スケーリングになる．微分を取ると被積分関数に t が掛かり指数がさらに 1/3 ずれる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "停留位相法",
+   "ベッセル関数",
+   "漸近展開",
+   "エアリー関数",
+   "ガンマ関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-146",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ラグランジュの反転公式で w = z − z² を解く：係数はカタラン数",
+  "topic": "ラグランジュの反転公式で w = z − z² を解く：係数はカタラン数",
+  "statement": {
+   "tex": "$b_n=\\frac1{n!}\\lim_{t\\to0}\\frac{d^{n-1}}{dt^{n-1}}\\left(\\frac t{f(t)}\\right)^n$ で $z=\\sum b_nw^n$ が得られる．$f(z)=z-z^2$ とする．\n\\begin{enumerate}\n\\item $b_1,\\ldots,b_5$ を求めよ．\n\\item 級数の和を閉じた形で求め，収束半径を求めよ．\n\\item $w=z e^{z}$ の場合の $b_n$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1,1,2,5,14$（カタラン数 $C_{n-1}$）　(2) $z=\\frac{1-\\sqrt{1-4w}}2$，$|w|<\\frac14$　(3) $\\frac{(-n)^{n-1}}{n!}$（$|w|<1/e$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(t/f)^n=(1-t)^{-n}$ の $t^{n-1}$ の係数 $\\binom{2n-2}{n-1}$ を $n$ で割る．"
+   }
+  ],
+  "idea": {
+   "tex": "反転公式は組合せ論の数を生む．原題の $ze^{-z}$ を2次式に変え，閉じた形と比べさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $z$：(1-sqrt(1-4w))/2 ; |w|<1/4\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラグランジュの反転公式",
+   "留数",
+   "カタラン数",
+   "級数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-147",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 30,
+  "theme": "∫₀^∞ (ln x)²/(x² + 4) dx をスケーリングで求める",
+  "topic": "∫₀^∞ (ln x)²/(x² + 4) dx をスケーリングで求める",
+  "statement": {
+   "tex": "$\\int_0^\\infty\\frac{\\ln x}{x^2+1}dx=0$，$\\int_0^\\infty\\frac{(\\ln x)^2}{x^2+1}dx=\\frac{\\pi^3}8$ を用いる．\n\\begin{enumerate}\n\\item $x=2u$ と置換して $\\int_0^\\infty\\frac{(\\ln x)^2}{x^2+4}dx$ を求めよ．\n\\item 数値で確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac12\\left(\\frac\\pi2\\ln^22+\\frac{\\pi^3}8\\right)$　(2) $2.3152$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\frac12\\int\\frac{(\\ln2+\\ln u)^2}{u^2+1}du$ で交差項は $0$．"
+   }
+  ],
+  "idea": {
+   "tex": "既知の積分からスケーリングで新しい積分が得られる．原題の結果を利用させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 2.3152"
+  },
+  "methods": [],
+  "tags": [
+   "対数を含む積分",
+   "留数定理",
+   "鍵穴路"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-148",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 30,
+  "theme": "∫₀^∞ x^{m−1}/(x³ + 1) dx = π/(3 sin(mπ/3))（0 < m < 3）",
+  "topic": "∫₀^∞ x^{m−1}/(x³ + 1) dx = π/(3 sin(mπ/3))（0 < m < 3）",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 扇形 $0\\le\\arg z\\le\\frac{2\\pi}3$ の路で $\\int_0^\\infty\\frac{x^{m-1}}{x^3+1}dx$ を求めよ．\n\\item $m$ の範囲が必要な理由を述べよ．\n\\item $m=1$ と $m=1.5$ で値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac{\\pi}{3\\sin(m\\pi/3)}$　(2) $0$ と $\\infty$ での収束　(3) $\\frac{2\\pi}{3\\sqrt3}\\approx1.209$；$\\frac\\pi3\\approx1.047$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 扇形の中の極 $e^{i\\pi/3}$ の留数．$(1-e^{2\\pi im/3})I=2\\pi i\\cdot\\frac{e^{i\\pi(m-1)/3}}{3e^{2i\\pi/3}}$ を整理．"
+   }
+  ],
+  "idea": {
+   "tex": "扇形の路で $x^n+1$ 型の積分が統一的に求まる．原題の $x^2+1$ を $x^3+1$ にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) π/(3sin(mπ/3))\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "鍵穴路",
+   "留数定理",
+   "ベータ関数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-149",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 30,
+  "theme": "G(z) = ∫ e^{uz}/(1 + e^u)² du = π(1 − z)/sin πz",
+  "topic": "G(z) = ∫ e^{uz}/(1 + e^u)² du = π(1 − z)/sin πz",
+  "statement": {
+   "tex": "$F(z)=\\int_{-\\infty}^\\infty\\frac{e^{uz}}{1+e^u}du=\\frac\\pi{\\sin\\pi z}$（$0<\\mathrm{Re}\\,z<1$）を用いる．\n\\begin{enumerate}\n\\item $G(z)=\\int\\frac{e^{uz}}{(1+e^u)^2}du$ の収束域を求めよ．\n\\item 部分積分で $G(z)$ を $F$ で表し，閉じた形を求めよ．\n\\item $z=1$ での値を求め，直接計算と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0<\\mathrm{Re}\\,z<2$　(2) $G(z)=(z-1)F(z-1)=\\frac{\\pi(1-z)}{\\sin\\pi z}$　(3) $1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\frac{e^u}{(1+e^u)^2}=\\frac d{du}\\left(-\\frac1{1+e^u}\\right)$．\n\n(3) $\\int\\frac{e^u}{(1+e^u)^2}du=1$．数値でも $z=0.5,1.5$ で $\\frac\\pi2$．"
+   }
+  ],
+  "idea": {
+   "tex": "部分積分は帯状の収束域をずらす．原題の積分から新しい積分を導かせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $G(z)$：π(1-z)/sin(πz)\n(3) 1"
+  },
+  "methods": [],
+  "tags": [
+   "解析接続",
+   "部分積分",
+   "ガンマ関数の反射公式"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-150",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 30,
+  "theme": "g(z) = ∫₀^∞ e^{−zt}/(1 + t) dt = e^z E₁(z) と積分路の回転による解析接続",
+  "topic": "g(z) = ∫₀^∞ e^{−zt}/(1 + t) dt = e^z E₁(z) と積分路の回転による解析接続",
+  "statement": {
+   "tex": "$g(z)=\\int_0^\\infty\\frac{e^{-zt}}{1+t}dt$（$\\mathrm{Re}\\,z>0$）とする．\n\\begin{enumerate}\n\\item $g(1)$ を求めよ．\n\\item 積分路を $t=se^{-i\\theta}$ に回転して，$g$ を $-\\frac\\pi2-\\theta<\\arg z<\\frac\\pi2-\\theta$ に接続できることを示せ．回転できる $\\theta$ の範囲を述べよ．\n\\item $g$ が定義される最大の $\\arg z$ の範囲を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $eE_1(1)\\approx0.5963$　(2) $|\\theta|<\\pi$（極 $t=-1$ を越えない）　(3) $|\\arg z|<\\frac{3\\pi}2$（多価：$z=0$ に分岐点）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $e^{-zt}$ の減衰は $\\mathrm{Re}(zse^{-i\\theta})>0$．"
+   }
+  ],
+  "idea": {
+   "tex": "積分路を回すと定義域が広がり，リーマン面が見えてくる．原題の $1+t^2$ を $1+t$ にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) |θ|<π\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "解析接続",
+   "指数積分",
+   "積分路の回転"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-151",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 30,
+  "theme": "Φ₊ − Φ₋ = sin x / x のリーマン＝ヒルベルト問題",
+  "topic": "Φ₊ − Φ₋ = sin x / x のリーマン＝ヒルベルト問題",
+  "statement": {
+   "tex": "上半面・下半面で正則で，無限遠で $O(1/z)$ となる $\\Phi_\\pm$ で $\\Phi_+(x)-\\Phi_-(x)=\\frac{\\sin x}x$ を満たすものを求めよ．\n\\begin{enumerate}\n\\item $\\Phi_+$ と $\\Phi_-$ を求めよ．\n\\item $z=0$ が除去可能な特異点であることを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Phi_+=\\frac{e^{iz}-1}{2iz}$，$\\Phi_-=\\frac{e^{-iz}-1}{2iz}$　(2) どちらも $z\\to0$ で $\\pm\\frac12$ に収束"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $e^{iz}$ は上半面で，$e^{-iz}$ は下半面で有界．$-1$ を加えて原点の極を消す．"
+   }
+  ],
+  "idea": {
+   "tex": "右辺を上と下で減衰する部分に分ける．原題の $1-\\cos x$ を $\\sin x$ にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "リーマン＝ヒルベルト問題",
+   "上半面",
+   "下半面"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-152",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 35,
+  "theme": "特異積分方程式 φ + (α/iπ)P∫φ(ξ)/(ξ − x)dξ = sin x / x の解",
+  "topic": "特異積分方程式 φ + (α/iπ)P∫φ(ξ)/(ξ − x)dξ = sin x / x の解",
+  "statement": {
+   "tex": "$\\varphi=\\Phi_+-\\Phi_-$，$\\frac1{i\\pi}P\\int\\frac{\\varphi(\\xi)}{\\xi-x}d\\xi=\\Phi_++\\Phi_-$ を用いる（$\\alpha\\ne\\pm1$）．\n\\begin{enumerate}\n\\item 方程式を $(1+\\alpha)\\Phi_+-(1-\\alpha)\\Phi_-=G_+-G_-$ に書き換えよ．\n\\item 前問の $G_\\pm$ を用いて $\\varphi$ を求めよ．\n\\item $\\alpha=0$ で元に戻ることを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 代入　(2) $\\varphi=\\frac{e^{ix}-1}{2ix(1+\\alpha)}-\\frac{e^{-ix}-1}{2ix(1-\\alpha)}$　(3) $\\frac{\\sin x}x$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\Phi_+=\\frac{G_+}{1+\\alpha}$，$\\Phi_-=\\frac{G_-}{1-\\alpha}$．"
+   }
+  ],
+  "idea": {
+   "tex": "特異積分方程式は境界値問題に帰着する．原題の右辺を変えて解かせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $\\varphi$：(e^(ix)-1)/(2ix(1+α))-(e^(-ix)-1)/(2ix(1-α))\n(3) sin(x)/x"
+  },
+  "methods": [],
+  "tags": [
+   "特異積分方程式",
+   "ヒルベルト変換",
+   "リーマン＝ヒルベルト問題"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-153",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 35,
+  "theme": "エアリー関数の積分表示から Ai(0) = (√3/2π)3^{−2/3}Γ(1/3)",
+  "topic": "エアリー関数の積分表示から Ai(0) = (√3/2π)3^{−2/3}Γ(1/3)",
+  "statement": {
+   "tex": "$\\mathrm{Ai}(z)=\\frac1{2\\pi i}\\int_\\gamma e^{zt-t^3/3}dt$，$\\gamma$ は $\\infty e^{-i\\pi/3}$ から $\\infty e^{i\\pi/3}$ への路とする．\n\\begin{enumerate}\n\\item これがエアリー方程式 $w''=zw$ を満たすことを示せ．\n\\item $\\gamma$ を原点を通る2本の半直線にとり，$\\mathrm{Ai}(0)$ をガンマ関数で表せ．\n\\item 数値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\int\\frac d{dt}e^{zt-t^3/3}dt=0$　(2) $\\frac{\\sqrt3}{2\\pi}3^{-2/3}\\Gamma(\\tfrac13)=\\frac1{3^{2/3}\\Gamma(2/3)}$　(3) $0.35503$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\int_0^\\infty e^{-s^3/3}ds=3^{-2/3}\\Gamma(\\tfrac13)$，2本の半直線の寄与 $e^{i\\pi/3}-e^{-i\\pi/3}=i\\sqrt3$．"
+   }
+  ],
+  "idea": {
+   "tex": "ラプラス型の積分表示は積分路の選び方で独立な解を与える．原題の規格化を標準のエアリー関数で確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $\\int\\frac d{dt}e^{zt-t^3/3}dt$：0\n(2) 記述\n(3) 0.35503"
+  },
+  "methods": [],
+  "tags": [
+   "エアリー関数",
+   "積分表示",
+   "ガンマ関数",
+   "積分路"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-154",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 30,
+  "theme": "合流型超幾何方程式 a = 1, c = 2 の2つの解 (e^z − 1)/z と 1/z",
+  "topic": "合流型超幾何方程式 a = 1, c = 2 の2つの解 (e^z − 1)/z と 1/z",
+  "statement": {
+   "tex": "$zw''+(c-z)w'-aw=0$ の解 $w=\\int_\\gamma t^{a-1}(1-t)^{c-a-1}e^{tz}dt$（$[t^a(1-t)^{c-a}e^{tz}]_\\gamma=0$）を $a=1$，$c=2$，$\\mathrm{Re}\\,z>0$ で考える．\n\\begin{enumerate}\n\\item 端点条件を満たす2つの路を挙げよ．\n\\item それぞれの解を求めよ．\n\\item 方程式を満たすことを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $[0,1]$ と $(-\\infty,0]$　(2) $\\frac{e^z-1}z$；$\\frac1z$　(3) 成り立つ"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $t(1-t)e^{tz}$ は $t=0,1$ で $0$，$t\\to-\\infty$ でも $0$．"
+   }
+  ],
+  "idea": {
+   "tex": "積分路の端点条件から独立な解が得られる．原題の一般の場合を，初等関数で書ける場合にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "合流型超幾何関数",
+   "ラプラス変換",
+   "積分路"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-155",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 35,
+  "theme": "正方格子のワイエルシュトラスの ℘：g₃ = 0 と g₂ = Γ(1/4)⁸/(16π²)",
+  "topic": "正方格子のワイエルシュトラスの ℘：g₃ = 0 と g₂ = Γ(1/4)⁸/(16π²)",
+  "statement": {
+   "tex": "$\\omega_{m,n}=m+ni$ の正方格子で $g_2=60\\sum'\\omega^{-4}$，$g_3=140\\sum'\\omega^{-6}$ とする．\n\\begin{enumerate}\n\\item $g_3=0$ を対称性から示せ．\n\\item 格子和を数値で計算し $g_2$ を求めよ．\n\\item $(\\wp')^2=4\\wp^3-g_2\\wp$ となることを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega\\to i\\omega$ で $\\omega^{-6}\\to-\\omega^{-6}$　(2) $g_2\\approx189.07=\\frac{\\Gamma(1/4)^8}{16\\pi^2}$　(3) $g_3=0$ を代入"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $|m|,|n|\\le400$ で $189.0726$．"
+   }
+  ],
+  "idea": {
+   "tex": "格子の対称性が係数を決める．原題の一般論を，正方格子で数値と閉じた形にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ワイエルシュトラスの楕円関数",
+   "格子和",
+   "レムニスケート"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-156",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 30,
+  "theme": "∫₀^∞ t^{z−1}e^{−it}dt から ∫cos t/t^{1/3} と ∫sin t/t^{3/2}",
+  "topic": "∫₀^∞ t^{z−1}e^{−it}dt から ∫cos t/t^{1/3} と ∫sin t/t^{3/2}",
+  "statement": {
+   "tex": "$\\int_0^\\infty t^{z-1}e^{-it}dt=e^{-i\\pi z/2}\\Gamma(z)$（$0<\\mathrm{Re}\\,z<1$）を用いる．\n\\begin{enumerate}\n\\item $\\int_0^\\infty t^{z-1}\\cos t\\,dt$ と $\\int_0^\\infty t^{z-1}\\sin t\\,dt$ を求めよ．\n\\item $\\int_0^\\infty\\frac{\\cos t}{t^{1/3}}dt$ を求めよ．\n\\item $\\int_0^\\infty\\frac{\\sin t}{t^{3/2}}dt$ を，$\\sin$ の式の解析接続で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Gamma(z)\\cos\\frac{\\pi z}2$，$\\Gamma(z)\\sin\\frac{\\pi z}2$　(2) $\\frac12\\Gamma(\\tfrac23)\\approx0.6771$　(3) $\\Gamma(-\\tfrac12)\\sin(-\\tfrac\\pi4)=\\sqrt{2\\pi}\\approx2.5066$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $\\sin$ の積分は $-1<\\mathrm{Re}\\,z<1$ で収束．$\\Gamma(-\\frac12)=-2\\sqrt\\pi$．"
+   }
+  ],
+  "idea": {
+   "tex": "積分路を回すとガンマ関数で振動積分が求まる．原題の指数を変えて計算させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ガンマ関数",
+   "積分路の回転",
+   "フレネル型積分"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-157",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 30,
+  "theme": "∫₀¹ dx/√(1 − x³) = B(1/3, 1/2)/3 と K(1/√2) = Γ(1/4)²/(4√π)",
+  "topic": "∫₀¹ dx/√(1 − x³) = B(1/3, 1/2)/3 と K(1/√2) = Γ(1/4)²/(4√π)",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $x^3=u$ と置換して $\\int_0^1\\frac{dx}{\\sqrt{1-x^3}}$ をベータ関数で表し，数値を求めよ．\n\\item $K(1/\\sqrt2)=\\frac{\\Gamma(1/4)^2}{4\\sqrt\\pi}$ を数値で確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac13B(\\tfrac13,\\tfrac12)\\approx1.4022$　(2) $1.8541$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $dx=\\frac13u^{-2/3}du$．"
+   }
+  ],
+  "idea": {
+   "tex": "置換でベータ関数に帰着する．原題の4次を3次にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 1.8541"
+  },
+  "methods": [],
+  "tags": [
+   "ベータ関数",
+   "楕円積分",
+   "ガンマ関数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-158",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ディガンマの積分表示から ψ(1/2) = −γ − 2 ln 2",
+  "topic": "ディガンマの積分表示から ψ(1/2) = −γ − 2 ln 2",
+  "statement": {
+   "tex": "$\\frac{\\Gamma'(z)}{\\Gamma(z)}=\\int_0^\\infty\\left(e^{-\\tau}-\\frac1{(1+\\tau)^z}\\right)\\frac{d\\tau}\\tau$ を用いる．\n\\begin{enumerate}\n\\item $z=1$ で $\\gamma$ の積分表示を書け．\n\\item $z=\\frac12$ の値を数値積分で求め，$-\\gamma-2\\ln2$ と比べよ．\n\\item $\\psi(z+1)=\\psi(z)+\\frac1z$ から $\\psi(\\frac32)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-\\gamma=\\int_0^\\infty\\left(e^{-\\tau}-\\frac1{1+\\tau}\\right)\\frac{d\\tau}\\tau$　(2) $-1.9635$　(3) $2-\\gamma-2\\ln2\\approx0.0365$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\gamma=0.5772$，$2\\ln2=1.3863$．"
+   }
+  ],
+  "idea": {
+   "tex": "積分表示から特殊値が数値で確かめられる．原題の $\\gamma$ の導出を，別の点に広げた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) -1.9635\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ディガンマ関数",
+   "オイラー定数",
+   "積分表示"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-159",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ゼータ関数の負の整数値 ζ(−5) = −1/252，ζ(−7) = 1/240",
+  "topic": "ゼータ関数の負の整数値 ζ(−5) = −1/252，ζ(−7) = 1/240",
+  "statement": {
+   "tex": "ハンケル路の表示から $\\zeta(-n)$ はベルヌーイ数で表される．\n\\begin{enumerate}\n\\item $\\zeta(-n)$ を $B_{n+1}$ で表せ（$n\\ge1$）．\n\\item $B_6=\\frac1{42}$，$B_8=-\\frac1{30}$ から $\\zeta(-5)$，$\\zeta(-7)$ を求めよ．\n\\item 負の偶数で $0$ になる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\zeta(-n)=-\\frac{B_{n+1}}{n+1}$　(2) $-\\frac1{252}$，$\\frac1{240}$　(3) $B_{2m+1}=0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ハンケル路の積分が原点の留数だけになる．"
+   }
+  ],
+  "idea": {
+   "tex": "解析接続されたゼータ関数の値はベルヌーイ数で決まる．原題の一般式から具体的な値を求めさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) $B_{2m+1}$：0"
+  },
+  "methods": [],
+  "tags": [
+   "リーマンゼータ関数",
+   "ベルヌーイ数",
+   "解析接続",
+   "ハンケル路"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-160",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 30,
+  "theme": "E₁(k) の小さな k の展開を k³/18 まで進め k = 0.1 で確かめる",
+  "topic": "E₁(k) の小さな k の展開を k³/18 まで進め k = 0.1 で確かめる",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $E_1(k)=-\\gamma-\\ln k-\\sum_{n\\ge1}\\frac{(-k)^n}{n\\cdot n!}$ を示せ．\n\\item $k^3$ の項を求めよ．\n\\item $k=0.1$ で $k^3$ までの近似と真の値を比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\int_k^\\infty\\frac{e^{-t}}tdt=\\int_k^1\\frac{dt}t+\\ldots$ を項別に　(2) $+\\frac{k^3}{18}$　(3) 近似 $1.822925$，真 $1.822924$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $e^{-t}=\\sum\\frac{(-t)^n}{n!}$ を $0$ から $k$ まで積分して引く．"
+   }
+  ],
+  "idea": {
+   "tex": "収束級数としての展開は高次まで求まる．原題の2次までを3次に延ばし，数値で確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) k^3/18\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "指数積分",
+   "漸近展開",
+   "オイラー定数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-161",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 35,
+  "theme": "w″ + (1/4 + 0.1 cos x)w = 0 のモノドロミーのトレース：パラメトリック共鳴",
+  "topic": "w″ + (1/4 + 0.1 cos x)w = 0 のモノドロミーのトレース：パラメトリック共鳴",
+  "statement": {
+   "tex": "$w''+(a+\\varepsilon\\cos x)w=0$ の周期 $2\\pi$ のモノドロミー行列 $M$ を考える．\n\\begin{enumerate}\n\\item $\\det M=1$ を示し，$|\\mathrm{tr}\\,M|>2$ なら指数的に増える解があることを示せ．\n\\item $\\varepsilon=0$，$a=\\frac14$ のとき $\\mathrm{tr}\\,M$ を求めよ．\n\\item $a=\\frac14$，$\\varepsilon=0.1$ と $a=0.4$，$\\varepsilon=0.1$ の $\\mathrm{tr}\\,M$ を数値で求め，安定性を判定せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) ロンスキアン一定；固有値 $\\mu$，$1/\\mu$　(2) $2\\cos\\pi=-2$　(3) $-2.099$（不安定），$-1.408$（安定）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) 2つの初期値から1周期積分して $M$ を作る．$a=\\frac14$ は第1共鳴．"
+   }
+  ],
+  "idea": {
+   "tex": "周期係数の方程式は $e^{az}\\times$ 周期関数の解をもつ．原題の存在論を，共鳴の判定に使わせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "フロケ理論",
+   "モノドロミー",
+   "パラメトリック共鳴",
+   "マシュー方程式"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-162",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 30,
+  "theme": "特異点 1 と −1 だけの方程式：A = 3, B = 2 の解 ((z−1)/(z+1))^α",
+  "topic": "特異点 1 と −1 だけの方程式：A = 3, B = 2 の解 ((z−1)/(z+1))^α",
+  "statement": {
+   "tex": "$w''+\\left[\\frac{1-A}{z-a}+\\frac{1+A}{z-b}\\right]w'+\\frac{B(a-b)^2}{(z-a)^2(z-b)^2}w=0$ を考える．\n\\begin{enumerate}\n\\item $a=0$，$b=\\infty$ の形 $z^2w''+(1-A)zw'+Bw=0$ の指数方程式を求めよ．\n\\item $A=3$，$B=2$ の解を求めよ．\n\\item $a=1$，$b=-1$ の場合の一般解を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\alpha^2-A\\alpha+B=0$　(2) $c_1z+c_2z^2$　(3) $c_1\\frac{z-1}{z+1}+c_2\\left(\\frac{z-1}{z+1}\\right)^2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $\\zeta=\\frac{z-a}{z-b}$ で(1)の形になる．"
+   }
+  ],
+  "idea": {
+   "tex": "2つの確定特異点しかない方程式はべきで解ける．原題の一般論を具体的な数で解かせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "確定特異点",
+   "メビウス変換",
+   "オイラー型方程式"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-163",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 30,
+  "theme": "オイラー積分とガウスの公式：F(1/2, 1/2; 2; 1) = 4/π",
+  "topic": "オイラー積分とガウスの公式：F(1/2, 1/2; 2; 1) = 4/π",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $a=b=1$，$c=2$ のオイラー積分 $\\int_0^1(1-tz)^{-1}dt$ を求め，$F(1,1;2;z)$ を閉じた形で表せ．\n\\item その関数が定義される領域を述べよ．\n\\item $F(a,b;c;1)=\\frac{\\Gamma(c)\\Gamma(c-a-b)}{\\Gamma(c-a)\\Gamma(c-b)}$ で $F(\\tfrac12,\\tfrac12;2;1)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-\\frac{\\log(1-z)}z$　(2) $[1,\\infty)$ を除く全平面　(3) $\\frac4\\pi\\approx1.2732$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $\\frac{\\Gamma(2)\\Gamma(1)}{\\Gamma(3/2)^2}=\\frac1{\\pi/4}$．条件 $\\mathrm{Re}(c-a-b)>0$．"
+   }
+  ],
+  "idea": {
+   "tex": "積分表示は級数の外への解析接続を与える．原題の一般論を初等関数の場合で確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) -log(1-z)/z\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "超幾何関数",
+   "オイラー積分",
+   "ガウスの和公式"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-164",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 3,
+  "minutes": 30,
+  "theme": "c = 0 の超幾何方程式で w(0) = 1 の正則解はあるか",
+  "topic": "c = 0 の超幾何方程式で w(0) = 1 の正則解はあるか",
+  "statement": {
+   "tex": "超幾何方程式で $c=0$ とする（指数は $0$ と $1$）．\n\\begin{enumerate}\n\\item 級数 $\\sum a_nz^n$，$a_0=1$ の漸化式で $a_1$ を求めよ．\n\\item $ab\\ne0$ のとき $w(0)=1$ の正則解が存在しない理由を述べよ．\n\\item $a=0$ のとき $w(0)=1$ の正則解は一意か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $a_1=\\frac{ab}{c}$（$c=0$ で発散）　(2) 漸化式が $n=0\\to1$ で破綻し，対数解になる　(3) 一意でない：$1+\\lambda zF(1,b+1;2;z)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) 指数 $1$ の解 $zF(a+1,b+1;2;z)$ を任意に加えられる．"
+   }
+  ],
+  "idea": {
+   "tex": "指数の差が整数のとき，解の存在と一意性が微妙になる．原題の問いを具体的な $c$ で答えさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $a_1$：ab/c\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "超幾何方程式",
+   "フロベニウス法",
+   "確定特異点"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "PM-04-012",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -4973,6 +8324,263 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-165",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 4,
+  "minutes": 35,
+  "theme": "ベッセル関数の転移領域とエアリー関数",
+  "topic": "ベッセル関数の転移領域とエアリー関数",
+  "statement": {
+   "tex": "整数 $n$ のベッセル関数 $J_n(x)=\\dfrac1\\pi\\displaystyle\\int_0^\\pi\\cos(x\\sin t-nt)\\,dt$ について，$n\\to\\infty$ で $x=n+\\tau n^{1/3}$（$\\tau=O(1)$）とする．\n\\begin{enumerate}\n\\item 位相 $x\\sin t-nt$ を $t=0$ のまわりで展開し，\n\\[ J_n(n+\\tau n^{1/3})\\sim\\left(\\frac2n\\right)^{1/3}\\mathrm{Ai}\\!\\left(-2^{1/3}\\tau\\right) \\]\nを示せ．ここで $\\mathrm{Ai}(z)=\\frac1\\pi\\int_0^\\infty\\cos(\\frac{s^3}3+zs)\\,ds$．\n\\item $\\tau=0$ として $J_n(n)$ の主要項を $\\Gamma(\\frac13)$ を用いた実数の式で表せ．\n\\item $J_n(x)$ の最初の正の零点 $j_{n,1}$ の $n\\to\\infty$ での最初の2項を，$\\mathrm{Ai}$ の最初の零点 $a_1\\approx-2.338$ を用いて求めよ．$n=100$ での値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）\n(2) $J_n(n)\\sim\\dfrac{\\Gamma(1/3)}{2^{2/3}3^{1/6}\\pi\\,n^{1/3}}\\approx\\dfrac{0.4473}{n^{1/3}}$\n(3) $j_{n,1}\\approx n+2^{-1/3}|a_1|n^{1/3}\\approx n+1.856n^{1/3}$；$n=100$ で約 $108.6$（真値 $108.84$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $n$ が大きいとき，位相が停留するのは $t$ が小さい所（$x\\approx n$ で $\\cos t\\approx1$）．$\\sin t=t-t^3/6+\\cdots$ より\n\\[ x\\sin t-nt=\\tau n^{1/3}t-\\frac n6t^3+O(n^{1/3}t^3,\\,nt^5). \\]\n$t=(2/n)^{1/3}s$ とおくと $\\frac n6t^3=\\frac{s^3}3$，$\\tau n^{1/3}t=2^{1/3}\\tau s$．よって\n\\[ J_n\\sim\\frac1\\pi\\left(\\frac2n\\right)^{1/3}\\int_0^\\infty\\cos\\!\\left(\\frac{s^3}3-2^{1/3}\\tau s\\right)ds=\\left(\\frac2n\\right)^{1/3}\\mathrm{Ai}(-2^{1/3}\\tau). \\]\n（$t=O(1)$ の寄与は位相が速く振動して高次．上限を $\\infty$ に延ばす誤差も高次．）\n(2) $\\mathrm{Ai}(0)=\\dfrac{1}{3^{2/3}\\Gamma(2/3)}$ と相反公式 $\\Gamma(\\frac13)\\Gamma(\\frac23)=\\frac{2\\pi}{\\sqrt3}$ より $\\mathrm{Ai}(0)=\\dfrac{\\Gamma(1/3)\\sqrt3}{2\\pi\\,3^{2/3}}=\\dfrac{\\Gamma(1/3)}{2\\pi\\,3^{1/6}}$．よって\n\\[ J_n(n)\\sim\\frac{2^{1/3}}{n^{1/3}}\\frac{\\Gamma(1/3)}{2\\pi\\,3^{1/6}}=\\frac{\\Gamma(1/3)}{2^{2/3}3^{1/6}\\pi n^{1/3}}. \\]\n$n=100$ で $0.096369$，真値 $0.096367$．\n(3) $J_n$ の最初の零点は $\\mathrm{Ai}$ の最初の零点 $-2^{1/3}\\tau=a_1$，すなわち $\\tau=2^{-1/3}|a_1|\\approx1.8558$ に対応する．よって $j_{n,1}\\approx n+1.856\\,n^{1/3}$．$n=100$ で $100+1.8558\\times4.6416\\approx108.61$．数値解 $108.836$ との差 $0.22$ は次の項 $O(n^{-1/3})$（約 $1.03n^{-1/3}\\approx0.22$）で説明される．"
+   }
+  ],
+  "idea": {
+   "tex": "引数が次数に近い転移領域では停留点が2重化（3次の停留点）し，$n^{1/3}$ のスケールでエアリー関数が普遍的に現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ベッセル関数",
+   "エアリー関数",
+   "停留位相法",
+   "転移領域",
+   "漸近解析"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-166",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 4,
+  "minutes": 40,
+  "theme": "最急降下法で振動領域のベッセル関数",
+  "topic": "最急降下法で振動領域のベッセル関数",
+  "statement": {
+   "tex": "$J_\\nu(z)=\\dfrac{1}{2\\pi i}\\displaystyle\\int_{\\infty-i\\pi}^{\\infty+i\\pi}e^{z\\sinh t-\\nu t}\\,dt$（$\\mathrm{Re}\\,z>0$）を用い，$\\nu\\to\\infty$ で $z=\\nu\\sec\\beta$（$0<\\beta<\\pi/2$ 固定）の場合を考える．\n\\begin{enumerate}\n\\item 位相 $\\phi(t)=\\sec\\beta\\,\\sinh t-t$ の鞍点で積分路上に関係するものを求め，各鞍点での $\\phi$ と $\\phi''$ を求めよ．\n\\item 最急降下法により\n\\[ J_\\nu(\\nu\\sec\\beta)\\sim\\sqrt{\\frac{2}{\\pi\\nu\\tan\\beta}}\\cos\\!\\left(\\nu(\\tan\\beta-\\beta)-\\frac\\pi4\\right) \\]\nを導け．\n\\item $\\nu$ を固定して $z\\to\\infty$ とした通常の漸近形と，(2) が $\\beta\\to\\pi/2$ でどのように整合するかを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $t_\\pm=\\pm i\\beta$，$\\phi(\\pm i\\beta)=\\pm i(\\tan\\beta-\\beta)$，$\\phi''(\\pm i\\beta)=\\pm i\\tan\\beta$\n(2) 導出（解説参照）\n(3) $\\nu(\\tan\\beta-\\beta)\\approx z-\\nu\\pi/2+\\nu^2/(2z)$，$\\nu\\tan\\beta\\approx z$ より $J_\\nu(z)\\sim\\sqrt{2/(\\pi z)}\\cos(z-\\nu\\pi/2-\\pi/4)$ に移行"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\phi'(t)=\\sec\\beta\\cosh t-1=0$ より $\\cosh t=\\cos\\beta$，$t=\\pm i\\beta+2\\pi ik$．帯 $|\\mathrm{Im}\\,t|<\\pi$ にある $t_\\pm=\\pm i\\beta$ が関係する．$\\phi(\\pm i\\beta)=\\sec\\beta\\cdot(\\pm i\\sin\\beta)\\mp i\\beta=\\pm i(\\tan\\beta-\\beta)$，$\\phi''(\\pm i\\beta)=\\sec\\beta\\sinh(\\pm i\\beta)=\\pm i\\tan\\beta$．\n(2) 積分路は $\\infty-i\\pi$ から $t_-$，$t_+$ を経て $\\infty+i\\pi$ へ変形できる（両端は $\\mathrm{Re}\\,\\phi\\to-\\infty$ の谷）．どちらの鞍点でも $\\mathrm{Re}\\,\\phi=0$ なので両方が同程度に寄与する．$t_+$ 付近で $\\phi\\approx\\phi_++\\frac12i\\tan\\beta\\,(t-t_+)^2$．最急降下方向は $i(t-t_+)^2$ が負実数，すなわち $t-t_+=e^{i\\pi/4}u$（積分路が虚軸の上向きに進む向きと整合）．\n\\[ \\frac{1}{2\\pi i}\\int e^{\\nu\\phi}dt\\Big|_{+}\\approx\\frac{e^{i\\pi/4}}{2\\pi i}e^{i\\nu(\\tan\\beta-\\beta)}\\sqrt{\\frac{2\\pi}{\\nu\\tan\\beta}}. \\]\n$t_-$ はその複素共役（向きも含めて）で，和は\n\\[ J_\\nu\\sim\\frac{1}{2\\pi}\\sqrt{\\frac{2\\pi}{\\nu\\tan\\beta}}\\cdot2\\,\\mathrm{Re}\\!\\left[-ie^{i\\pi/4}e^{i\\nu(\\tan\\beta-\\beta)}\\right]=\\sqrt{\\frac{2}{\\pi\\nu\\tan\\beta}}\\cos\\!\\left(\\nu(\\tan\\beta-\\beta)-\\frac\\pi4\\right). \\]\n数値的に $\\beta=0.8$，$\\nu=200$ で $J_\\nu=0.022282$，近似 $0.022203$．\n(3) $\\beta=\\pi/2-\\eta$ とすると $\\tan\\beta=\\cot\\eta\\approx\\frac1\\eta-\\frac\\eta3$，$z=\\nu\\sec\\beta=\\nu/\\sin\\eta\\approx\\frac\\nu\\eta+\\frac{\\nu\\eta}6$．よって $\\nu\\tan\\beta\\approx z$，$\\nu(\\tan\\beta-\\beta)\\approx z-\\frac{\\nu\\eta}{6}-\\frac{\\nu\\eta}3-\\frac{\\nu\\pi}2+\\nu\\eta=z-\\frac{\\nu\\pi}{2}+\\frac{\\nu\\eta}2\\approx z-\\frac{\\nu\\pi}2+\\frac{\\nu^2}{2z}$ で，$\\nu^2/z\\to0$（$z\\gg\\nu^2$）なら $J_\\nu(z)\\sim\\sqrt{\\frac2{\\pi z}}\\cos(z-\\frac{\\nu\\pi}2-\\frac\\pi4)$ に一致する．$\\beta\\to0$ では2鞍点が合体し (2) は破綻し，エアリー型の転移領域につながる．"
+   }
+  ],
+  "idea": {
+   "tex": "$z>\\nu$ では鞍点が虚軸上の共役対 $\\pm i\\beta$ となり，等しい大きさの2つの寄与が干渉して振動するデバイ型の漸近形を作る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "最急降下法",
+   "鞍点法",
+   "ベッセル関数",
+   "デバイ漸近形"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-167",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 4,
+  "minutes": 35,
+  "theme": "スコーラー型積分の微分方程式と両側漸近形",
+  "topic": "スコーラー型積分の微分方程式と両側漸近形",
+  "statement": {
+   "tex": "実数 $x$ に対し\n\\[ h(x)=\\int_0^\\infty\\exp\\!\\left(-xt-\\frac{t^3}3\\right)dt \\]\nとする．\n\\begin{enumerate}\n\\item $h$ が非斉次微分方程式 $h''+xh=1$ を満たすことを示せ．\n\\item $x\\to+\\infty$ での漸近級数 $h\\sim\\sum_{k\\ge0}a_kx^{-3k-1}$ を，(i) 端点展開から，(ii) 微分方程式に代入して係数の漸化式から，の2通りで求め，一致を確かめよ．$a_0,a_1,a_2$ を具体的に書け．\n\\item $x\\to-\\infty$ での主要項を求めよ．このとき (2) の型の寄与はどうなっているか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）\n(2) $a_k=(-1)^k\\dfrac{(3k)!}{3^kk!}$，漸化式 $a_{k+1}=-(3k+1)(3k+2)a_k$；$a_0=1,\\ a_1=-2,\\ a_2=40$\n(3) $x=-s$ として $h\\sim\\sqrt\\pi\\,s^{-1/4}\\exp\\!\\left(\\frac23s^{3/2}\\right)$．端点からの寄与 $\\sim-1/x=1/s$ は指数的に劣位"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $h''=\\int_0^\\infty t^2e^{-xt-t^3/3}dt$ より\n\\[ h''+xh=\\int_0^\\infty(t^2+x)e^{-xt-t^3/3}dt=\\left[-e^{-xt-t^3/3}\\right]_0^\\infty=1. \\]\n(2)(i) $x\\to\\infty$ では $t=O(1/x)$ の端点近傍が支配的．$e^{-t^3/3}=\\sum_k\\frac{(-1)^kt^{3k}}{3^kk!}$ を項別に積分すると $\\int_0^\\infty t^{3k}e^{-xt}dt=(3k)!/x^{3k+1}$ より $a_k=(-1)^k\\frac{(3k)!}{3^kk!}$．\n(ii) $h=\\sum a_kx^{-3k-1}$ を代入すると $h''=\\sum a_k(3k+1)(3k+2)x^{-3k-3}$，$xh=\\sum a_kx^{-3k}$．$x^0$：$a_0=1$．$x^{-3k-3}$：$a_k(3k+1)(3k+2)+a_{k+1}=0$．(i) の式で $a_{k+1}/a_k=-\\frac{(3k+3)(3k+2)(3k+1)}{3(k+1)}=-(3k+1)(3k+2)$ となり一致．$a_0=1,a_1=-2,a_2=40$．数値的に $x=10$ で $h=0.0998038$，3項で $0.099804$．\n(3) $x=-s\\ (s\\to\\infty)$ では $\\psi(t)=st-t^3/3$ が $t_0=\\sqrt s$ で最大となり内部の鞍点が支配する．$\\psi(t_0)=\\frac23s^{3/2}$，$\\psi''(t_0)=-2\\sqrt s$ より\n\\[ h\\sim\\sqrt{\\frac{2\\pi}{2\\sqrt s}}e^{\\frac23s^{3/2}}=\\sqrt\\pi\\,s^{-1/4}e^{\\frac23s^{3/2}}. \\]\n端点 $t=0$ の寄与は依然として $\\sum a_kx^{-3k-1}\\approx1/s$ と代数的で，鞍点の指数的に大きな寄与に比べ無視できる（$x>0$ では逆に端点だけが残る）．数値的に $s=10$ で比 $1.003$．なお $h(x)=\\pi\\,\\mathrm{Hi}(-x)$（スコーラー関数）である．"
+   }
+  ],
+  "idea": {
+   "tex": "同じ積分でも $x$ の符号で端点寄与（代数的）と内部鞍点（指数的）の支配が入れ替わり，端点の漸近級数は非斉次エアリー方程式の特解の展開として再現される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "エアリー方程式",
+   "スコーラー関数",
+   "端点寄与",
+   "鞍点法",
+   "漸近級数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-168",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 4,
+  "minutes": 35,
+  "theme": "次数3有理写像族の臨界点の合流と分類",
+  "topic": "次数3有理写像族の臨界点の合流と分類",
+  "statement": {
+   "tex": "複素パラメータ $c$ をもつ次数 3 の有理写像の族\n\\[ R_c(z)=\\frac{c\\,z^2-1}{z\\,(z^2-c)} \\]\nを考える．$W=p'q-q'p$ をそのロンスキアンとする．\n\\begin{enumerate}\n\\item $W$ を求め，$c=\\pm\\sqrt3\\,i$ のとき $W$ の零点が正四面体の頂点（立体射影）となることを，$W\\propto z^4\\pm2\\sqrt3\\,i z^2+1$ の形から確かめよ．\n\\item $W$ が（$z=\\infty$ も含めて）重複した零点をもつ $c$ の値をすべて求め，それぞれについて「$R_c$ の次数が下がる退化」か「真に次数 3 の写像で臨界点が合流する」かを分類せよ．\n\\item $c=3$ のとき，$z=i$ の近傍で $R_3(z)-R_3(i)$ の主要項を求め，$z=i$ が分岐指数 3 の点であることを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $W=-cz^4+(3-c^2)z^2-c$；$c=\\sqrt3 i$ で $W=-\\sqrt3 i(z^4+2\\sqrt3iz^2+1)$（$c=-\\sqrt3i$ では符号反転）．\n(2) $c=\\pm1$：分子分母に共通因子 $z^2-1$ があり次数 1 に退化．$c=\\pm3$：真の次数 3 で，$c=3$ は $z=\\pm i$，$c=-3$ は $z=\\pm1$ でそれぞれ 2 組の臨界点が合流．$c=0$：$R=-1/z^3$ で臨界点は $0,\\infty$ に 2 重ずつ．\n(3) $R_3(z)\\simeq -i-\\tfrac14(z-i)^3$，分岐指数 3．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $p=cz^2-1$，$q=z^3-cz$．$p'q=2cz(z^3-cz)=2cz^4-2c^2z^2$，$q'p=(3z^2-c)(cz^2-1)=3cz^4-(3+c^2)z^2+c$．\n\\[ W=-cz^4+(3-c^2)z^2-c . \\]\n$c=\\sqrt3i$：$3-c^2=6$ で $W=-\\sqrt3iz^4+6z^2-\\sqrt3i=-\\sqrt3i\\bigl(z^4+2\\sqrt3iz^2+1\\bigr)$．$z^4+2\\sqrt3iz^2+1$ の零点は $z^2=-i(\\sqrt3\\pm2)$ で，$\\pm\\frac{1+i}{\\sqrt3+1}$，$\\pm\\frac{1-i}{\\sqrt3-1}$ になる．これらは $(1,1,1)$，$(-1,-1,1)$，$(1,-1,-1)$，$(-1,1,-1)$（$/\\sqrt3$）の立体射影で，正四面体の頂点．\n\n(2) $\\deg W=4=2d-2$（$c\\neq0$）．$W$ は $s=z^2$ の 2 次式なので，重根は (a) $s$ についての重根，または (b) $s=0$ が根（$z=0$ が二重根）のとき．(b) は $W(0)=-c=0$．(a) は $(3-c^2)^2-4c^2=0$，すなわち $c^2\\pm2c-3=0$，$c\\in\\{1,-3,-1,3\\}$．実際 $\\mathrm{disc}_z W=16c^2(c-1)^2(c+1)^2(c-3)^2(c+3)^2$．\n一方 $\\mathrm{Res}(p,q)=-(c-1)^2(c+1)^2$ なので，\n・$c=\\pm1$：$c=1$ で $p=z^2-1$，$q=z(z^2-1)$ が共通因子をもち $R=1/z$（次数 1）に退化．$c=-1$ も $R=-1/z$．\n・$c=3$：$W=-3(z^2+1)^2$，$\\mathrm{Res}\\ne0$ なので真の次数 3 写像で $z=\\pm i$ に臨界点が 2 個ずつ合流．\n・$c=-3$：$W=3(z^2-1)^2$，$z=\\pm1$ で同様．\n・$c=0$：$R=-1/z^3$，$W=3z^2$ で $\\deg W=2$，原点に 2 重，(1) の共変性から $z=\\infty$ に 2 重の臨界点．\n\n(3) $R_3=\\frac{3z^2-1}{z(z^2-3)}$，$R_3(i)=\\frac{-4}{i(-4)}=\\frac1i=-i$．$z=i$ が $W$ の 2 重根なので $R_3'(i)=R_3''(i)=0$．$z=i+\\epsilon$ で展開すると\n\\[ R_3(z)=-i-\\tfrac14\\epsilon^3+O(\\epsilon^4). \\]\nしたがって $z=i$ の近傍で写像は局所的に $\\epsilon\\mapsto\\epsilon^3$ 型で，分岐指数 3．（臨界点の総数：$2+2=4=2d-2$ と整合．）"
+   }
+  ],
+  "idea": {
+   "tex": "1パラメータ族のロンスキアンの判別式を終結式と比較すると，臨界点の合流が写像の退化によるものか，真の高次分岐によるものかを判別できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "有理写像",
+   "ロンスキアン",
+   "正四面体対称性",
+   "判別式",
+   "分岐"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-04-169",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-04",
+  "level": 4,
+  "minutes": 40,
+  "theme": "メリン＝バーンズ積分による F(1/2, 1/3; 1; −5) の解析接続",
+  "topic": "メリン＝バーンズ積分による F(1/2, 1/3; 1; −5) の解析接続",
+  "statement": {
+   "tex": "$|z|>1$ での接続公式 $F(a,b;c;z)=\\frac{\\Gamma(b-a)\\Gamma(c)}{\\Gamma(c-a)\\Gamma(b)}(-z)^{-a}F(a,1-c+a;1-b+a;\\tfrac1z)+(a\\leftrightarrow b)$ を考える．\n\\begin{enumerate}\n\\item $a=\\frac12$，$b=\\frac13$，$c=1$，$z=-5$ で右辺を計算せよ．\n\\item 別の方法（数値の解析接続）と比べよ．\n\\item $a-b$ が整数のとき公式が使えない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.71016$　(2) 一致　(3) $\\Gamma(a-b)$ または $\\Gamma(b-a)$ の極（積分の極が重なり2位になる）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) 左半面の極 $t=-a-n$ と $t=-b-m$ が一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "メリン＝バーンズ積分は $|z|>1$ への接続を与える．原題の導出を数値で確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 0.71016\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "メリン＝バーンズ積分",
+   "超幾何関数",
+   "解析接続"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false

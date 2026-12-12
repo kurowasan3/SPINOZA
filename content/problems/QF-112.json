@@ -307,6 +307,58 @@
   }
  },
  {
+  "id": "QF-01-029",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-112",
+  "level": 1,
+  "minutes": 20,
+  "theme": "古典場になれる場となれない場",
+  "topic": "古典場になれる場となれない場",
+  "statement": {
+   "tex": "古典的な電磁場は多数の光子のコヒーレント状態とみなせるが，電子場に対応する古典場は日常に現れない．この違いを定量的に考える．（$h=6.63\\times10^{-34}\\,\\mathrm{J\\,s}$，$c=3.00\\times10^8\\,\\mathrm{m/s}$）\n\\begin{enumerate}\n\\item 周波数 $100\\,\\mathrm{MHz}$，強度 $1\\,\\mathrm{W/m^2}$ の電波について，一辺が波長 $\\lambda$ の立方体中の光子数 $N$ を見積もり，コヒーレント状態での相対揺らぎ $\\Delta N/N$ を求めよ．\n\\item ボソンのコヒーレント状態 $|\\alpha\\rangle$ では $\\langle a\\rangle=\\alpha$ となるが，フェルミオンでは同じモードの占有数は 0 か 1 に限られる．フェルミオン数の偶奇 $(-1)^F$ が定まった任意の状態で，フェルミオン場の期待値 $\\langle\\psi\\rangle$ が 0 になることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $N\\approx1.4\\times10^{18}$，$\\Delta N/N=1/\\sqrt N\\approx8.6\\times10^{-10}$．　(2) 証明（解説参照）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) エネルギー密度 $u=I/c=3.3\\times10^{-9}\\,\\mathrm{J/m^3}$．$\\lambda=c/f=3.0\\,\\mathrm m$，$\\lambda^3=27\\,\\mathrm{m^3}$．光子1個のエネルギー $hf=6.6\\times10^{-26}\\,\\mathrm J$．\n\\[ N=\\frac{u\\lambda^3}{hf}\\approx\\frac{3.3\\times10^{-9}\\times27}{6.6\\times10^{-26}}\\approx1.4\\times10^{18}. \\]\nコヒーレント状態の光子数は Poisson 分布なので $\\Delta N=\\sqrt N$，$\\Delta N/N\\approx8.6\\times10^{-10}$．同じモードに巨大な数の量子が入り，揺らぎが無視できるので，場の演算子を古典的な数 $\\langle\\hat{\\mathbf E}\\rangle$ で置き換えられる．\n(2) $\\psi$ はフェルミオン数を $\\pm1$ 変えるので $(-1)^F\\psi(-1)^F=-\\psi$．状態 $|s\\rangle$ が $(-1)^F|s\\rangle=\\eta|s\\rangle$（$\\eta=\\pm1$）を満たすとき\n\\[ \\langle s|\\psi|s\\rangle=\\langle s|(-1)^F(-1)^F\\psi(-1)^F(-1)^F|s\\rangle=\\eta^2\\langle s|(-1)^F\\psi(-1)^F|s\\rangle=-\\langle s|\\psi|s\\rangle, \\]\nよって $\\langle\\psi\\rangle=0$．さらに Pauli 原理で各モードの占有数は1以下なので，マクロな振幅を持つ1つのモードを作れない．したがってフェルミオン場は古典的な場として観測されず，その古典極限は「粒子」として現れる．"
+   }
+  ],
+  "idea": {
+   "tex": "古典場はモードあたりの巨大な占有数とコヒーレンスを必要とし，フェルミオンはPauli原理とフェルミオン数偶奇の超選択則によりそれを持てない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "古典極限",
+   "コヒーレント状態",
+   "Pauli原理",
+   "超選択則",
+   "場の概念"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "QF-01-007",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -709,6 +761,265 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-01-030",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-112",
+  "level": 2,
+  "minutes": 25,
+  "theme": "複素スカラー場の U(1) 電荷と化学ポテンシャル",
+  "topic": "複素スカラー場の U(1) 電荷と化学ポテンシャル",
+  "statement": {
+   "tex": "$\\mathcal L=\\partial_\\mu\\psi^*\\partial^\\mu\\psi-m^2\\psi^*\\psi-\\frac\\lambda2(\\psi^*\\psi)^2$（$\\lambda>0$）を考える．\n\\begin{enumerate}\n\\item 位相変換 $\\psi\\to e^{i\\alpha}\\psi$ に対応するネーター電流を $j^\\mu=i(\\psi^*\\partial^\\mu\\psi-\\psi\\partial^\\mu\\psi^*)$ の形に規格化する．空間一様な解 $\\psi=Ae^{-i\\mu t}$（$A>0$）が存在するための $\\mu$ を求め，電荷密度 $\\rho=j^0$ とエネルギー密度 $\\varepsilon$ を $A$ で表せ．\n\\item (1) の解の族について $d\\varepsilon/d\\rho=\\mu$ が成り立つことを示し，$\\mu$ の物理的意味を述べよ．\n\\item $\\mathcal L$ に $U(1)$ を破る項 $-\\frac\\epsilon2(\\psi^2+\\psi^{*2})$（$\\epsilon$ は実定数）を加えると，運動方程式を用いて $\\partial_\\mu j^\\mu$ はどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mu^2=m^2+\\lambda A^2$，$\\rho=2\\mu A^2$，$\\varepsilon=2m^2A^2+\\frac32\\lambda A^4$．　(2) $\\mu$ は電荷を1単位増やすのに要するエネルギー（化学ポテンシャル）．　(3) $\\partial_\\mu j^\\mu=i\\epsilon(\\psi^2-\\psi^{*2})=-2\\epsilon\\,\\mathrm{Im}(\\psi^2)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "運動方程式は $\\psi^*$ での変分から $\\partial^2\\psi+m^2\\psi+\\lambda|\\psi|^2\\psi=0$（$\\psi^*$ についても共役）．\n(1) $\\psi=Ae^{-i\\mu t}$ を代入すると $-\\mu^2+m^2+\\lambda A^2=0$，$\\mu^2=m^2+\\lambda A^2$．$\\rho=i(\\psi^*\\dot\\psi-\\psi\\dot\\psi^*)=i(-i\\mu-i\\mu)A^2=2\\mu A^2$．エネルギー密度は $\\varepsilon=|\\dot\\psi|^2+|\\nabla\\psi|^2+m^2|\\psi|^2+\\frac\\lambda2|\\psi|^4=\\mu^2A^2+m^2A^2+\\frac\\lambda2A^4=2m^2A^2+\\frac32\\lambda A^4$．\n(2) $\\frac{d\\varepsilon}{dA}=4m^2A+6\\lambda A^3$．$\\mu\\frac{d\\mu}{dA}=\\lambda A$ より $\\frac{d\\rho}{dA}=4\\mu A+2A^2\\frac{\\lambda A}{\\mu}=\\frac{4\\mu^2A+2\\lambda A^3}{\\mu}=\\frac{4m^2A+6\\lambda A^3}{\\mu}$．よって $\\frac{d\\varepsilon}{d\\rho}=\\mu$．$\\mu$ は一定体積で電荷を増やすときのエネルギー増加率，すなわち化学ポテンシャルであり，$\\lambda>0$ の斥力のため電荷密度とともに $m$ から増加する（$\\rho\\to0$ で $\\mu\\to m$：1粒子の静止エネルギー）．\n(3) 新しい運動方程式は $\\partial^2\\psi+m^2\\psi+\\lambda|\\psi|^2\\psi+\\epsilon\\psi^*=0$．$\\partial_\\mu j^\\mu=i(\\psi^*\\partial^2\\psi-\\psi\\partial^2\\psi^*)$（$\\partial\\psi^*\\cdot\\partial\\psi$ の項は打ち消す）に代入すると $m^2,\\lambda$ の項は消え，$\\partial_\\mu j^\\mu=i(-\\epsilon\\psi^{*2}+\\epsilon\\psi^2)=-2\\epsilon\\,\\mathrm{Im}(\\psi^2)$．これは $\\delta\\psi=i\\alpha\\psi$ に対する $\\delta\\mathcal L=-\\frac\\epsilon2\\cdot2i\\alpha(\\psi^2-\\psi^{*2})$ と，ネーターの恒等式 $\\partial_\\mu j^\\mu\\propto\\delta\\mathcal L/\\alpha$ に一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "ネーター電荷を用いて一様回転解の化学ポテンシャル関係 dε/dρ=μ を示し，対称性を破る項による電流非保存を計算する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ネーターの定理",
+   "U(1)対称性",
+   "複素スカラー場",
+   "化学ポテンシャル",
+   "保存電流"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-01-031",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-112",
+  "level": 2,
+  "minutes": 25,
+  "theme": "SO(3) 三重項の電荷と質量差による明示的破れ",
+  "topic": "SO(3) 三重項の電荷と質量差による明示的破れ",
+  "statement": {
+   "tex": "実3成分場 $\\phi_a$（$a=1,2,3$）の $\\mathcal L=\\frac12\\partial_\\mu\\phi_a\\partial^\\mu\\phi_a-\\frac12\\sum_a m_a^2\\phi_a^2$ を考える．\n\\begin{enumerate}\n\\item $m_1=m_2=m_3$ のとき，無限小回転 $\\delta\\phi_a=\\theta\\,\\epsilon_{abc}\\eta_b\\phi_c$ に対するネーター電流 $j^\\mu_a$ を求め，電荷 $Q_a=\\int d^3x\\,\\epsilon_{abc}\\dot\\phi_b\\phi_c$ が保存することを場の方程式から直接示せ．\n\\item $m_1=m_2=m\\ne m_3=M$ のとき，$dQ_a/dt$ を場の積分で表し，保存する電荷を答えよ．\n\\item (2) の場合に空間一様な解 $\\phi=(0,\\,b\\cos mt,\\,c\\cos Mt)$ を考え，$Q_1(t)$ を求めて $dQ_1/dt$ が (2) の結果と一致することを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $j^\\mu_a=\\epsilon_{abc}(\\partial^\\mu\\phi_b)\\phi_c$（定数倍を除く），$\\dot Q_a=0$．　(2) $\\dot Q_a=-\\int\\epsilon_{abc}m_b^2\\phi_b\\phi_c$：$\\dot Q_1=(M^2-m^2)\\int\\phi_2\\phi_3$，$\\dot Q_2=-(M^2-m^2)\\int\\phi_1\\phi_3$，$\\dot Q_3=0$．保存するのは $Q_3$ のみ．　(3) $Q_1=bc[M\\cos mt\\sin Mt-m\\sin mt\\cos Mt]$（体積当たり）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\delta\\phi_a=\\theta\\epsilon_{abc}\\eta_b\\phi_c$ で $\\phi_a\\phi_a$，$\\partial\\phi_a\\partial\\phi_a$ はともに $\\epsilon_{abc}$ の反対称性により1次で不変．$j^\\mu=\\frac{\\partial\\mathcal L}{\\partial(\\partial_\\mu\\phi_a)}\\frac{\\delta\\phi_a}{\\theta}=\\partial^\\mu\\phi_a\\epsilon_{abc}\\eta_b\\phi_c=\\eta_b\\,\\epsilon_{bca}(\\partial^\\mu\\phi_a)\\phi_c$．$\\eta_b$ の係数をとり添字を付け替えると $j^\\mu_a\\propto\\epsilon_{abc}(\\partial^\\mu\\phi_b)\\phi_c$，$Q_a=\\int j^0_a=\\int\\epsilon_{abc}\\dot\\phi_b\\phi_c$．時間微分すると $\\epsilon_{abc}\\dot\\phi_b\\dot\\phi_c=0$ なので $\\dot Q_a=\\int\\epsilon_{abc}\\ddot\\phi_b\\phi_c$．場の方程式 $\\ddot\\phi_b=\\nabla^2\\phi_b-m_b^2\\phi_b$ を代入すると，$\\int\\epsilon_{abc}(\\nabla^2\\phi_b)\\phi_c=-\\int\\epsilon_{abc}\\nabla\\phi_b\\cdot\\nabla\\phi_c=0$（部分積分，表面項は無視），質量項も $m_b$ が共通なら反対称性で $0$．\n(2) 同じ計算で $\\dot Q_a=-\\int\\epsilon_{abc}m_b^2\\phi_b\\phi_c$．$a=1$：$-(m_2^2\\phi_2\\phi_3-m_3^2\\phi_3\\phi_2)=(M^2-m^2)\\phi_2\\phi_3$．$a=2$：$-(m_3^2\\phi_3\\phi_1-m_1^2\\phi_1\\phi_3)=-(M^2-m^2)\\phi_1\\phi_3$．$a=3$：$-(m_1^2-m_2^2)\\phi_1\\phi_2=0$．残る対称性は 1-2 平面内の回転 $SO(2)$ だけで，保存電荷は $Q_3$．\n(3) $Q_1=\\dot\\phi_2\\phi_3-\\dot\\phi_3\\phi_2=-bm\\sin mt\\cdot c\\cos Mt+cM\\sin Mt\\cdot b\\cos mt$．微分すると $\\dot Q_1=bc[-m^2\\cos mt\\cos Mt+mM\\sin mt\\sin Mt+M^2\\cos Mt\\cos mt-mM\\sin Mt\\sin mt]=(M^2-m^2)\\,b\\cos mt\\cdot c\\cos Mt=(M^2-m^2)\\phi_2\\phi_3$ で一致．$Q_1$ は平均ゼロのまわりでうなり振動する．"
+   }
+  ],
+  "idea": {
+   "tex": "内部回転のネーター電荷を場の方程式で直接確認し，質量差による明示的破れで残る部分群と電荷の非保存率を求める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ネーターの定理",
+   "SO(3)",
+   "内部対称性",
+   "明示的対称性の破れ",
+   "保存電荷"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-01-032",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-112",
+  "level": 2,
+  "minutes": 25,
+  "theme": "質量差による U(1) 電荷の振動",
+  "topic": "質量差による U(1) 電荷の振動",
+  "statement": {
+   "tex": "$D$ 次元 Minkowski 時空（計量 $\\eta=\\mathrm{diag}(-1,+1,\\dots,+1)$）の 2 つの実スカラー場 $A,B$ を考える：\n\\[ \\mathcal L=-\\tfrac12\\eta^{\\alpha\\beta}\\partial_\\alpha A\\,\\partial_\\beta A-\\tfrac12\\eta^{\\alpha\\beta}\\partial_\\alpha B\\,\\partial_\\beta B-\\tfrac12 m_A^2A^2-\\tfrac12 m_B^2B^2 . \\]\n\\begin{enumerate}\n\\item $m_A=m_B$ のとき，$A,B$ の微小回転 $\\delta A=-\\epsilon B,\\ \\delta B=\\epsilon A$ に対する Noether カレントが $j^\\alpha=A\\,\\partial^\\alpha B-B\\,\\partial^\\alpha A$ に比例することを示せ．また複素場 $\\phi=A+iB$ を用いて $j^\\alpha$ を表せ．\n\\item $m_A\\neq m_B$ のとき，同じ $j^\\alpha$ について運動方程式を用いて $\\partial_\\alpha j^\\alpha$ を計算せよ．\n\\item 空間的に一様な解で，$t=0$ に $A=a,\\ \\dot A=0,\\ B=0,\\ \\dot B=v$ とする．電荷密度 $q(t)\\equiv A\\dot B-B\\dot A$ を求め，$m_A$ と $m_B$ が近いとき $q$ がゆっくり振動する（うなり）ことを示し，その周期を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $j^\\alpha\\propto A\\partial^\\alpha B-B\\partial^\\alpha A=\\mathrm{Im}(\\phi^*\\partial^\\alpha\\phi)$．　(2) $\\partial_\\alpha j^\\alpha=(m_B^2-m_A^2)AB$．　(3) $q(t)=\\frac{av}{2}\\left[(1+r)\\cos(m_A-m_B)t+(1-r)\\cos(m_A+m_B)t\\right]$，$r=m_A/m_B$．うなり周期 $2\\pi/|m_A-m_B|$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\delta\\mathcal L$：運動項は回転で不変，質量項の変化は $-\\tfrac12(m_A^2\\cdot 2A\\delta A+m_B^2\\cdot 2B\\delta B)=\\epsilon(m_A^2-m_B^2)AB$ で，$m_A=m_B$ なら 0．Noether カレントは\n\\[ \\epsilon\\, j_N^\\alpha=\\frac{\\partial\\mathcal L}{\\partial(\\partial_\\alpha A)}\\delta A+\\frac{\\partial\\mathcal L}{\\partial(\\partial_\\alpha B)}\\delta B=-\\partial^\\alpha A(-\\epsilon B)-\\partial^\\alpha B(\\epsilon A)=-\\epsilon(A\\partial^\\alpha B-B\\partial^\\alpha A), \\]\nよって $j^\\alpha=A\\partial^\\alpha B-B\\partial^\\alpha A$ に比例．$\\phi^*\\partial^\\alpha\\phi=(A-iB)(\\partial^\\alpha A+i\\partial^\\alpha B)$ の虚部は $A\\partial^\\alpha B-B\\partial^\\alpha A$ なので $j^\\alpha=\\mathrm{Im}(\\phi^*\\partial^\\alpha\\phi)=\\frac{1}{2i}(\\phi^*\\partial^\\alpha\\phi-\\phi\\partial^\\alpha\\phi^*)$．\n\n(2) 運動方程式は $\\Box A=m_A^2A,\\ \\Box B=m_B^2B$（$\\Box=\\eta^{\\alpha\\beta}\\partial_\\alpha\\partial_\\beta$）．\n\\[ \\partial_\\alpha j^\\alpha=\\partial_\\alpha A\\partial^\\alpha B+A\\Box B-\\partial_\\alpha B\\partial^\\alpha A-B\\Box A=(m_B^2-m_A^2)AB. \\]\n対称性が質量差で破れ，電荷は保存しない．\n\n(3) 一様解は $\\ddot A=-m_A^2A,\\ \\ddot B=-m_B^2B$ より $A=a\\cos m_At,\\ B=(v/m_B)\\sin m_Bt$．\n\\[ q=a v\\cos m_At\\cos m_Bt+\\frac{a v m_A}{m_B}\\sin m_At\\sin m_Bt=\\frac{av}{2}\\big[(1+r)\\cos(m_A-m_B)t+(1-r)\\cos(m_A+m_B)t\\big]. \\]\n$m_A\\approx m_B$ では $r\\approx1$ で第 2 項は小さく，$q\\approx av\\cos(m_A-m_B)t$．電荷は $+av$ から $-av$ まで周期 $2\\pi/|m_A-m_B|$ でゆっくり反転する（ニュートリノ振動と同型の「電荷振動」）．$m_A=m_B$ なら $q=av$ で一定（(2) と整合）．"
+   }
+  ],
+  "idea": {
+   "tex": "複素スカラーの U(1) 対称性を質量差で破ると Noether 電荷が湧き出し，一様解では電荷がうなりとして振動する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Noether カレント",
+   "U(1)対称性",
+   "複素スカラー場",
+   "対称性の破れ",
+   "振動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-01-033",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-112",
+  "level": 2,
+  "minutes": 25,
+  "theme": "定在波のエネルギー運動量テンソル",
+  "topic": "定在波のエネルギー運動量テンソル",
+  "statement": {
+   "tex": "$\\eta_{\\mu\\nu}={\\rm diag}(-1,1,1,1)$ とし，自由な複素スカラー場 $\\mathcal L=-\\partial_\\mu\\phi^*\\partial^\\mu\\phi-m^2\\phi^*\\phi$ を考える．対称化したエネルギー運動量テンソル\n\\[ T^{\\mu\\nu}=\\partial^\\mu\\phi^*\\partial^\\nu\\phi+\\partial^\\nu\\phi^*\\partial^\\mu\\phi+\\eta^{\\mu\\nu}\\mathcal L \\]\nと電荷密度 $\\rho=i(\\phi^*\\dot\\phi-\\phi\\dot\\phi^*)$ を用いる．1次元方向 $x$ の解だけを扱い，$\\omega=\\sqrt{k^2+m^2}$（$k>0$），$A>0$ とする．\n\\begin{enumerate}\n\\item 平面波 $\\phi=Ae^{i(kx-\\omega t)}$ について $T^{00},T^{0x},\\rho$ を求めよ．比 $T^{00}/\\rho$ と $T^{0x}/\\rho$ の物理的意味を述べよ．\n\\item 定在波 $\\phi=Ae^{-i\\omega t}\\cos kx$ について $T^{00}(x)$，$T^{0x}(x)$，$T^{xx}(x)$ を求めよ．\n\\item (2)ではエネルギー密度が $x$ に依存するのに $T^{xx}$ は一様になる．これを保存則から説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T^{00}=2\\omega^2A^2$，$T^{0x}=2\\omega kA^2$，$\\rho=2\\omega A^2$．$T^{00}/\\rho=\\omega$，$T^{0x}/\\rho=k$ で，1量子あたりのエネルギーと運動量を表す．\n(2) $T^{00}=A^2[(\\omega^2+m^2)\\cos^2kx+k^2\\sin^2kx]$，$T^{0x}=0$，$T^{xx}=k^2A^2$（一様）．\n(3) $\\partial_tT^{0x}+\\partial_xT^{xx}=0$ と $T^{0x}\\equiv0$ から $\\partial_xT^{xx}=0$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$\\partial^0=-\\partial_t$，$\\partial^x=\\partial_x$ より\n\\[ T^{00}=2|\\dot\\phi|^2-\\mathcal L=|\\dot\\phi|^2+|\\partial_x\\phi|^2+m^2|\\phi|^2,\\quad T^{0x}=-(\\dot\\phi^*\\partial_x\\phi+\\dot\\phi\\,\\partial_x\\phi^*), \\]\n\\[ T^{xx}=2|\\partial_x\\phi|^2+\\mathcal L=|\\partial_x\\phi|^2+|\\dot\\phi|^2-m^2|\\phi|^2 . \\]\n(1) $\\dot\\phi=-i\\omega\\phi$，$\\partial_x\\phi=ik\\phi$．$T^{00}=(\\omega^2+k^2+m^2)A^2=2\\omega^2A^2$．$\\dot\\phi^*\\partial_x\\phi=(i\\omega)(ik)A^2=-\\omega kA^2$ で，その複素共役も同じ値なので $T^{0x}=2\\omega kA^2$．$\\rho=i(-i\\omega-i\\omega)A^2=2\\omega A^2$．したがって $T^{00}/\\rho=\\omega$，$T^{0x}/\\rho=k$．量子化すると $\\rho$ は粒子数密度に対応するので，1粒子が $(\\omega,k)$ を運ぶことを表す．\n(2) $\\dot\\phi=-i\\omega Ae^{-i\\omega t}\\cos kx$，$\\partial_x\\phi=-kAe^{-i\\omega t}\\sin kx$．\n\\[ T^{00}=A^2\\left[(\\omega^2+m^2)\\cos^2kx+k^2\\sin^2kx\\right]. \\]\n$\\dot\\phi^*\\partial_x\\phi=(i\\omega A\\cos kx)(-kA\\sin kx)$ は純虚数で，複素共役と足すと $0$．よって $T^{0x}=0$．\n\\[ T^{xx}=k^2A^2\\sin^2kx+(\\omega^2-m^2)A^2\\cos^2kx=k^2A^2(\\sin^2kx+\\cos^2kx)=k^2A^2 . \\]\n空間平均は $\\overline{T^{00}}=\\frac{A^2}{2}(\\omega^2+m^2+k^2)=\\omega^2A^2$．これは(1)の進行波2本分（振幅 $A/2$ ずつ）のエネルギー密度の和 $2\\cdot2\\omega^2(A/2)^2$ に一致する．\n(3) 保存則 $\\partial_\\mu T^{\\mu x}=0$ は $\\partial_tT^{0x}+\\partial_xT^{xx}=0$．定在波では運動量密度 $T^{0x}$ が恒等的に $0$ なので $\\partial_xT^{xx}=0$ となる．エネルギーが節と腹の間で不均一でも，力のつり合いのため応力（圧力）は一様でなければならない．"
+   }
+  ],
+  "idea": {
+   "tex": "定在波では運動量流束が0なので，運動量保存から応力 $T^{xx}$ が一様になる．エネルギー密度は一様でない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "エネルギー運動量テンソル",
+   "複素スカラー場",
+   "定在波",
+   "保存則"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-01-034",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-112",
+  "level": 2,
+  "minutes": 25,
+  "theme": "質量分裂による SO(3)→SO(2) の破れ",
+  "topic": "質量分裂による SO(3)→SO(2) の破れ",
+  "statement": {
+   "tex": "3 つの実スカラー場 $\\phi_a$（$a=1,2,3$）のラグランジアン密度\n\\[ \\mathcal L=\\tfrac12\\partial_\\mu\\phi_a\\partial^\\mu\\phi_a-\\tfrac12m^2(\\phi_1^2+\\phi_2^2)-\\tfrac12M^2\\phi_3^2 \\]\nを考える（計量 $(+,-,-,-)$）．$Q_a=\\int d^3x\\,\\varepsilon_{abc}\\dot\\phi_b\\phi_c$ とする．\n\\begin{enumerate}\n\\item 場の方程式を用いて $dQ_a/dt$ を計算し，$M\\ne m$ のとき保存するのは $Q_3$ だけであることを示せ．\n\\item 空間的に一様な配位 $\\phi_1=0$，$\\phi_2=A\\cos mt$，$\\phi_3=A\\cos Mt$（単位体積あたり）に対する $Q_1(t)$ を求め，(1) の結果と整合することを確かめよ．\n\\item $Q_3$ の保存に対応して $\\Phi=(\\phi_1+i\\phi_2)/\\sqrt2$ を導入すると，理論は質量 $m$ の複素スカラーと質量 $M$ の実スカラーに分かれることを示し，$Q_3$ を $\\Phi$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{dQ_a}{dt}=-\\int d^3x\\,\\varepsilon_{abc}m_b^2\\phi_b\\phi_c$．$\\dfrac{dQ_1}{dt}=-(m^2-M^2)\\!\\int\\!\\phi_2\\phi_3$，$\\dfrac{dQ_2}{dt}=+(m^2-M^2)\\!\\int\\!\\phi_1\\phi_3$，$dQ_3/dt=0$．　(2) $Q_1=A^2\\big(M\\sin Mt\\cos mt-m\\sin mt\\cos Mt\\big)$．　(3) $\\mathcal L=\\partial\\Phi^*\\partial\\Phi-m^2|\\Phi|^2+\\tfrac12(\\partial\\phi_3)^2-\\tfrac12M^2\\phi_3^2$，$Q_3=i\\int(\\dot\\Phi^*\\Phi-\\dot\\Phi\\Phi^*)\\,d^3x$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 場の方程式 $\\ddot\\phi_b=\\nabla^2\\phi_b-m_b^2\\phi_b$（$m_1=m_2=m$，$m_3=M$）．\n\\[ \\frac{dQ_a}{dt}=\\int\\varepsilon_{abc}(\\ddot\\phi_b\\phi_c+\\dot\\phi_b\\dot\\phi_c)=\\int\\varepsilon_{abc}\\ddot\\phi_b\\phi_c \\]\n（第 2 項は反対称×対称で $0$）．$\\nabla^2$ の項は部分積分で $-\\int\\varepsilon_{abc}\\nabla\\phi_b\\cdot\\nabla\\phi_c=0$．残りは $-\\int\\varepsilon_{abc}m_b^2\\phi_b\\phi_c$．\n$a=3$：$-(m_1^2-m_2^2)\\int\\phi_1\\phi_2=0$．$a=1$：$-\\int(m_2^2\\phi_2\\phi_3-m_3^2\\phi_3\\phi_2)=-(m^2-M^2)\\int\\phi_2\\phi_3$．$a=2$：$-\\int(\\varepsilon_{231}m_3^2\\phi_3\\phi_1+\\varepsilon_{213}m_1^2\\phi_1\\phi_3)=-(M^2-m^2)\\int\\phi_1\\phi_3$．よって $M\\ne m$ で保存するのは $Q_3$ のみ（$SO(3)$ が $\\phi_3$ 軸まわりの $SO(2)$ に破れる）．\n\n(2) $Q_1=\\dot\\phi_2\\phi_3-\\dot\\phi_3\\phi_2=-mA^2\\sin mt\\cos Mt+MA^2\\sin Mt\\cos mt$．微分すると\n$\\dot Q_1=A^2[-m^2\\cos mt\\cos Mt+M^2\\cos Mt\\cos mt]+A^2[mM\\sin mt\\sin Mt-Mm\\sin Mt\\sin mt]=-(m^2-M^2)\\phi_2\\phi_3$ で (1) と一致．$M=m$ なら $Q_1=0$ で一定．\n\n(3) $\\phi_1^2+\\phi_2^2=2|\\Phi|^2$，$\\tfrac12(\\partial\\phi_1)^2+\\tfrac12(\\partial\\phi_2)^2=\\partial\\Phi^*\\partial\\Phi$ より上式．$Q_3=\\int(\\dot\\phi_1\\phi_2-\\dot\\phi_2\\phi_1)$．$\\phi_1=(\\Phi+\\Phi^*)/\\sqrt2$，$\\phi_2=(\\Phi-\\Phi^*)/(\\sqrt2i)$ を代入すると $\\dot\\phi_1\\phi_2-\\dot\\phi_2\\phi_1=i(\\dot\\Phi^*\\Phi-\\dot\\Phi\\Phi^*)$．量子化すると $Q_3$ は粒子数と反粒子数の差（電荷 $\\pm1$ の 2 重項）となり，$\\phi_3$ は電荷 $0$ の 1 重項．"
+   }
+  ],
+  "idea": {
+   "tex": "質量項の対称性が保存電荷を選び出し，破れた生成子の電荷は質量差に比例した速さで振動する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $Q_1$：A^2(M sin(Mt) cos(mt)-m sin(mt) cos(Mt))\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ネーターの定理",
+   "SO(3)",
+   "対称性の破れ",
+   "保存電荷",
+   "複素スカラー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
    "origin": "derived",
    "rights": "unverified"
   },
@@ -1245,6 +1556,836 @@
   }
  },
  {
+  "id": "QF-01-035",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-112",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ブースト電荷とエネルギー中心の等速運動",
+  "topic": "ブースト電荷とエネルギー中心の等速運動",
+  "statement": {
+   "tex": "$d+1$ 次元時空の場の理論で，エネルギー運動量テンソル $T^{\\mu\\nu}$ が保存し（$\\partial_\\mu T^{\\mu\\nu}=0$）対称（$T^{\\mu\\nu}=T^{\\nu\\mu}$）であるとする．場は無限遠で十分速く減衰するとする．\n\\begin{enumerate}\n\\item ローレンツブーストに対応する保存電荷が $K^i=tP^i-\\int d^dx\\,x^iT^{00}$（$P^i=\\int T^{0i}$）であることを，$\\frac{d}{dt}\\int x^iT^{00}d^dx=P^i$ を示すことで確かめよ．これから「エネルギー中心」$X^i=\\frac1E\\int x^iT^{00}$（$E=\\int T^{00}$）の速度を求めよ．\n\\item 1+1次元の質量ゼロ実スカラー場 $\\mathcal L=\\frac12(\\partial_t\\phi)^2-\\frac12(\\partial_x\\phi)^2$ で，$\\phi(t,x)=f(x-t)+h(x+t)$，$f(\\xi)=A\\,e^{-\\xi^2/w_1^2}$，$h(\\xi)=B\\,e^{-(\\xi-\\ell)^2/w_2^2}$ とする．$T^{00}$，$T^{01}$ を $f',h'$ で表し，$E,P$ を求めよ．\n\\item (2) の配位でエネルギー中心の速度を求め，$|\\dot X|<1$ であることを確かめよ．また時刻 $t=0$ の $X$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dot X^i=P^i/E$．　(2) $T^{00}=f'^2+h'^2$，$T^{01}=f'^2-h'^2$；$E_R=\\sqrt{\\pi/2}\\,A^2/w_1$，$E_L=\\sqrt{\\pi/2}\\,B^2/w_2$，$E=E_R+E_L$，$P=E_R-E_L$．　(3) $\\dot X=\\dfrac{A^2/w_1-B^2/w_2}{A^2/w_1+B^2/w_2}$，$X(0)=\\dfrac{E_L\\,\\ell}{E_R+E_L}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\frac{d}{dt}\\int x^iT^{00}=\\int x^i\\partial_0T^{00}=-\\int x^i\\partial_jT^{j0}=\\int\\delta^i_jT^{j0}=\\int T^{i0}=P^i$（部分積分，表面項ゼロ，対称性 $T^{i0}=T^{0i}$）．よって $\\dot K^i=P^i-P^i=0$．（$K^i$ はネーター電流 $M^{\\mu\\nu\\rho}=x^\\nu T^{\\mu\\rho}-x^\\rho T^{\\mu\\nu}$ の $\\nu=0,\\rho=i$ 成分の電荷．）$E,P^i$ は保存するので $\\dot X^i=P^i/E$ は一定：エネルギー中心は等速直線運動する（相対論的な重心定理）．\n(2) $T^{\\mu\\nu}=\\partial^\\mu\\phi\\partial^\\nu\\phi-\\eta^{\\mu\\nu}\\mathcal L$．$\\dot\\phi=-f'+h'$，$\\phi'=f'+h'$ より $T^{00}=\\frac12(\\dot\\phi^2+\\phi'^2)=f'^2+h'^2$（交差項は打ち消す），$T^{01}=\\partial^0\\phi\\,\\partial^1\\phi=-\\dot\\phi\\phi'=(f'-h')(f'+h')=f'^2-h'^2$．$\\int f'^2d\\xi=\\frac{4A^2}{w_1^4}\\int\\xi^2e^{-2\\xi^2/w_1^2}d\\xi=\\frac{4A^2}{w_1^4}\\cdot\\frac{w_1^3}{4}\\sqrt{\\frac\\pi2}=\\sqrt{\\frac\\pi2}\\frac{A^2}{w_1}$．同様に $E_L=\\sqrt{\\pi/2}B^2/w_2$．$E=E_R+E_L$，$P=E_R-E_L$（右向き波が正の運動量）．\n(3) $\\dot X=P/E=\\frac{A^2/w_1-B^2/w_2}{A^2/w_1+B^2/w_2}$，$E_R,E_L>0$ より $|\\dot X|<1$（どちらか一方だけなら光速 $\\pm1$）．$t=0$ で $f'^2$ は $\\xi=0$ に，$h'^2$ は $\\xi=\\ell$ に関して対称に分布するので $X(0)=\\frac{0\\cdot E_R+\\ell E_L}{E}$．実際，右向き塊の中心は $t$，左向き塊は $\\ell-t$ にあり，$X(t)=\\frac{E_Rt+E_L(\\ell-t)}{E}=X(0)+\\frac{P}{E}t$ で (1) と一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "ブーストのネーター電荷の保存がエネルギー中心の等速運動と等価であることを示し，左右に進む波束の具体例で光速未満の重心速度を確かめる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ネーターの定理",
+   "ローレンツブースト",
+   "エネルギー運動量テンソル",
+   "重心定理",
+   "波束"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-01-036",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-112",
+  "level": 3,
+  "minutes": 25,
+  "theme": "対称化エネルギー運動量テンソルとトレースの次元依存性",
+  "topic": "対称化エネルギー運動量テンソルとトレースの次元依存性",
+  "statement": {
+   "tex": "$D$ 次元時空（計量 $\\mathrm{diag}(1,-1,\\dots,-1)$）のマクスウェル理論 $\\mathcal L=-\\frac14F_{\\mu\\nu}F^{\\mu\\nu}$ を考え，ゲージ不変な対称テンソル\n\\[ \\Theta^{\\mu\\nu}=F^{\\mu\\rho}F_\\rho{}^{\\nu}+\\frac14\\eta^{\\mu\\nu}F_{\\rho\\sigma}F^{\\rho\\sigma} \\]\nを用いる．\n\\begin{enumerate}\n\\item $D=4$ で $A^\\mu=(\\varphi,\\mathbf A)$，$\\mathbf E=-\\nabla\\varphi-\\partial_t\\mathbf A$，$\\mathbf B=\\nabla\\times\\mathbf A$ とするとき，$\\Theta^{00}$ と $\\Theta^{0i}$ を $\\mathbf E,\\mathbf B$ で表せ．\n\\item 一般の $D$ でトレース $\\Theta^\\mu{}_\\mu$ を $F_{\\rho\\sigma}F^{\\rho\\sigma}$ で表し，トレースが恒等的に消えるのは $D=4$ に限ることを示せ．これは何の対称性に関係するか．\n\\item $D=4$ の単色平面波（$\\mathbf k\\parallel\\hat z$，$|\\mathbf E|=|\\mathbf B|$，$\\mathbf E\\perp\\mathbf B\\perp\\mathbf k$）で，ある瞬間・ある点の $\\Theta^{\\mu\\nu}$ が $\\Theta^{\\mu\\nu}=u\\,n^\\mu n^\\nu$（$n^\\mu=(1,0,0,1)$）の形になることを示し，$u$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Theta^{00}=\\frac12(E^2+B^2)$，$\\Theta^{0i}=(\\mathbf E\\times\\mathbf B)^i$．　(2) $\\Theta^\\mu{}_\\mu=\\frac{D-4}{4}F_{\\rho\\sigma}F^{\\rho\\sigma}$；共形（スケール）不変性．　(3) $u=E^2$（$=\\Theta^{00}$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $F^{i0}=E^i$，$F^{ij}=-\\epsilon_{ijk}B^k$，$F_{\\rho\\sigma}F^{\\rho\\sigma}=2(B^2-E^2)$．$\\Theta^{00}=F^{0i}F_i{}^0+\\frac14\\cdot2(B^2-E^2)$．$F^{0i}=-E^i$，$F_i{}^0=-F^{i0}=-E^i$ なので第1項は $E^2$．よって $\\Theta^{00}=E^2+\\frac12(B^2-E^2)=\\frac12(E^2+B^2)$．$\\Theta^{0i}=F^{0j}F_j{}^i=(-E^j)(-F^{ji})=E^jF^{ji}=-\\epsilon_{jik}E^jB^k=(\\mathbf E\\times\\mathbf B)^i$（ポインティングベクトル）．\n(2) $\\Theta^\\mu{}_\\mu=F^{\\mu\\rho}F_{\\rho\\mu}+\\frac D4F^2=-F^{\\mu\\rho}F_{\\mu\\rho}+\\frac D4F^2=\\frac{D-4}{4}F_{\\rho\\sigma}F^{\\rho\\sigma}$．$F^2$ は一般にゼロでないので，恒等的に消えるのは $D=4$ のみ．対称でトレースレスな保存テンソルがあると，スケール変換（さらに共形変換）の電流 $x_\\nu\\Theta^{\\mu\\nu}$ が保存する．作用 $\\int d^Dx\\,F^2$ が $A_\\mu$ のスケーリング次元 $(D-2)/2$ で不変になる一方，ゲージ場としての次元 $1$ と一致するのは $D=4$ だけであることの反映．\n(3) $\\mathbf E=E\\hat x$，$\\mathbf B=E\\hat y$ とすると $F^2=0$．$\\Theta^{00}=E^2$，$\\Theta^{03}=(\\mathbf E\\times\\mathbf B)_z=E^2$，$\\Theta^{ij}$ はマクスウェル応力 $-(E^iE^j+B^iB^j)+\\frac12\\delta^{ij}(E^2+B^2)$ で，$\\Theta^{11}=-E^2+E^2=0$，$\\Theta^{22}=0$，$\\Theta^{33}=E^2$，非対角は $0$．よって $\\Theta^{\\mu\\nu}=E^2n^\\mu n^\\nu$，$u=E^2$．$n$ は光的なのでトレース $u\\,n\\cdot n=0$ とも整合．"
+   }
+  ],
+  "idea": {
+   "tex": "改良エネルギー運動量テンソルの成分を電磁場で表し，トレース (D-4)F²/4 から共形不変性が4次元特有であることを導く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) $u$：E^2"
+  },
+  "methods": [],
+  "tags": [
+   "マクスウェル理論",
+   "エネルギー運動量テンソル",
+   "ポインティングベクトル",
+   "共形不変性",
+   "ゲージ不変性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-01-037",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-112",
+  "level": 3,
+  "minutes": 35,
+  "theme": "プロカ場のハミルトニアンと縦波モードの消失",
+  "topic": "プロカ場のハミルトニアンと縦波モードの消失",
+  "statement": {
+   "tex": "プロカ場 $\\mathcal L=-\\frac14F_{\\mu\\nu}F^{\\mu\\nu}+\\frac12m^2C_\\mu C^\\mu$，$F_{\\mu\\nu}=\\partial_\\mu C_\\nu-\\partial_\\nu C_\\mu$（計量 $\\mathrm{diag}(1,-1,-1,-1)$）を考える．以下 $C_i$ は下付き空間成分，$\\partial_i=\\partial/\\partial x^i$ とする．\n\\begin{enumerate}\n\\item $C_i$ に共役な運動量を $\\Pi_i=\\partial\\mathcal L/\\partial\\dot C_i$ とし，$\\Pi_i$ を $C_\\mu$ で表せ．運動方程式の $\\nu=0$ 成分から $C_0$ を $\\Pi_i$ で表す拘束条件を求めよ．\n\\item $C_0$ を消去したハミルトン密度が\n\\[ \\mathcal H=\\frac12\\Pi_i\\Pi_i+\\frac14F_{ij}F_{ij}+\\frac12m^2C_iC_i+\\frac{(\\partial_i\\Pi_i)^2}{2m^2} \\]\n（全微分を除く）となり，正定値であることを示せ．\n\\item 縦波 $C_1=a\\cos(kx-\\omega t)$，$C_2=C_3=0$（$\\omega^2=k^2+m^2$，$x=x^1$）について $C_0$ と $\\Pi_1$ を求め，$\\mathcal H$ の時間平均を計算せよ．振幅 $a$ を固定して $m\\to0$ としたときの振る舞いを，横波（エネルギー密度の時間平均 $\\frac12\\omega^2a^2$）と比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Pi_i=\\dot C_i-\\partial_iC_0$，$C_0=-\\partial_i\\Pi_i/m^2$．　(2) 証明（解説参照）．　(3) $C_0=-\\frac{ak}{\\omega}\\cos(kx-\\omega t)$，$\\Pi_1=\\frac{am^2}{\\omega}\\sin(kx-\\omega t)$，$\\langle\\mathcal H\\rangle=\\frac12m^2a^2$；$m\\to0$ で $0$ になり，縦波は横波と結合しなくなる（エネルギーが $m^2/\\omega^2$ 倍に抑制）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $F_{0i}=\\dot C_i-\\partial_iC_0$．$-\\frac14F_{\\mu\\nu}F^{\\mu\\nu}\\supset-\\frac12F_{0i}F^{0i}=\\frac12F_{0i}F_{0i}$ より $\\Pi_i=F_{0i}=\\dot C_i-\\partial_iC_0$．$\\dot C_0$ は現れないので $C_0$ の共役運動量はゼロ．運動方程式 $\\partial_\\mu F^{\\mu\\nu}+m^2C^\\nu=0$ の $\\nu=0$ は $\\partial_iF^{i0}+m^2C_0=0$，$F^{i0}=F_{0i}=\\Pi_i$ より $C_0=-\\partial_i\\Pi_i/m^2$（時間微分を含まない拘束）．\n(2) $\\dot C_i=\\Pi_i+\\partial_iC_0$．$\\mathcal H=\\Pi_i\\dot C_i-\\mathcal L=\\Pi_i^2+\\Pi_i\\partial_iC_0-\\left[\\frac12\\Pi_i^2-\\frac14F_{ij}F_{ij}+\\frac12m^2(C_0^2-C_iC_i)\\right]$\n$=\\frac12\\Pi_i^2+\\Pi_i\\partial_iC_0+\\frac14F_{ij}F_{ij}+\\frac12m^2C_iC_i-\\frac12m^2C_0^2$．部分積分で $\\Pi_i\\partial_iC_0\\to-C_0\\partial_i\\Pi_i=m^2C_0^2$．よって $\\mathcal H=\\frac12\\Pi^2+\\frac14F_{ij}F_{ij}+\\frac12m^2C_iC_i+\\frac12m^2C_0^2$，$C_0$ を代入して与式．各項は2乗の和で非負（$F_{ij}F_{ij}=2|\\nabla\\times\\mathbf C|^2$），全項がゼロなら $C_i=\\Pi_i=0$ なので正定値．\n(3) ローレンツ条件 $\\partial_\\mu C^\\mu=\\dot C_0-\\partial_iC_i=0$ より $\\dot C_0=\\partial_1C_1=-ak\\sin\\theta$（$\\theta=kx-\\omega t$）．$C_0=-\\frac{ak}{\\omega}\\cos\\theta$．$\\Pi_1=\\dot C_1-\\partial_1C_0=a\\omega\\sin\\theta-\\frac{ak^2}{\\omega}\\sin\\theta=\\frac{am^2}{\\omega}\\sin\\theta$（拘束 $\\partial_1\\Pi_1+m^2C_0=0$ も満たす）．$F_{ij}=0$ なので\n$\\mathcal H=\\frac{a^2m^4}{2\\omega^2}\\sin^2\\theta+\\frac12m^2a^2\\cos^2\\theta+\\frac{m^2a^2k^2}{2\\omega^2}\\cos^2\\theta$．時間平均で $\\frac{m^2a^2}{4}\\left(\\frac{m^2+k^2}{\\omega^2}+1\\right)=\\frac12m^2a^2$．横波は $\\frac12\\omega^2a^2$ なので比は $m^2/\\omega^2$．$a$ 固定で $m\\to0$ とすると縦波のエネルギーは消え，同じエネルギーを持たせるには $a\\propto\\omega/m$ と発散させねばならない．縦波は $m\\to0$ で物理的自由度として切り離され（ゲージ自由度に移行し），自由度は $3\\to2$ に減る．"
+   }
+  ],
+  "idea": {
+   "tex": "プロカ場の拘束を解いて正定値ハミルトニアンを得たうえで，縦波のエネルギーが m² に比例し質量ゼロ極限で消えることを具体的に示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "プロカ場",
+   "拘束系",
+   "ハミルトン形式",
+   "縦波",
+   "自由度"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-01-038",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-112",
+  "level": 3,
+  "minutes": 30,
+  "theme": "d 次元のスケール不変性と拡張電流の発散",
+  "topic": "d 次元のスケール不変性と拡張電流の発散",
+  "statement": {
+   "tex": "$d$ 次元時空（$d\\ge3$）の実スカラー場 $S=\\int d^dx\\left[\\frac12\\partial_\\mu\\phi\\partial^\\mu\\phi-\\frac12m^2\\phi^2-g\\phi^p\\right]$ と，スケール変換 $x\\to\\lambda x$，$\\phi'(x)=\\lambda^{-\\Delta}\\phi(\\lambda^{-1}x)$ を考える．\n\\begin{enumerate}\n\\item 運動項が不変となる $\\Delta$ を求め，$m=0$ のもとで相互作用項も不変となる $p$ を $d$ の関数として求めよ．$p$ が整数になる $d$ をすべて答えよ．\n\\item 拡張電流を $D^\\mu=T^{\\mu\\nu}x_\\nu+\\Delta\\,\\phi\\,\\partial^\\mu\\phi$（$T^{\\mu\\nu}=\\partial^\\mu\\phi\\partial^\\nu\\phi-\\eta^{\\mu\\nu}\\mathcal L$，$\\Delta$ は (1) の値）と定義する．運動方程式を用いて，一般の $m,g,p$ に対して $\\partial_\\mu D^\\mu$ を $\\phi$ の多項式で表せ．\n\\item (2) の結果から，(1) の条件のときに限り $D^\\mu$ が保存することを確かめよ．また $d=4$，$p=4$，$m\\neq0$ のとき $\\partial_\\mu D^\\mu$ は何になるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Delta=\\frac{d-2}{2}$，$p=\\frac{2d}{d-2}$；整数となるのは $d=3\\,(p=6)$，$d=4\\,(p=4)$，$d=6\\,(p=3)$．　(2) $\\partial_\\mu D^\\mu=m^2\\phi^2+\\left[d-\\frac{(d-2)p}{2}\\right]g\\phi^p$．　(3) $m=0$ かつ $p=2d/(d-2)$ で $0$；$d=4,p=4$ では $\\partial_\\mu D^\\mu=m^2\\phi^2$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $x'=\\lambda x$ で $d^dx'=\\lambda^dd^dx$，$\\partial'=\\lambda^{-1}\\partial$．運動項は $\\lambda^{d-2-2\\Delta}$ 倍なので $\\Delta=(d-2)/2$．質量項は $\\lambda^{d-2\\Delta}=\\lambda^2$ 倍で $m=0$ が必要．$\\phi^p$ 項は $\\lambda^{d-p\\Delta}$ 倍で $p=\\frac{d}{\\Delta}=\\frac{2d}{d-2}=2+\\frac{4}{d-2}$．整数となるのは $d-2\\in\\{1,2,4\\}$，すなわち $d=3,4,6$ で $p=6,4,3$．\n(2) $\\partial_\\mu(T^{\\mu\\nu}x_\\nu)=(\\partial_\\mu T^{\\mu\\nu})x_\\nu+T^\\mu{}_\\mu=T^\\mu{}_\\mu$（運動方程式で $\\partial_\\mu T^{\\mu\\nu}=0$）．$X=\\partial\\phi\\cdot\\partial\\phi$ として $T^\\mu{}_\\mu=X-d\\mathcal L=(1-\\frac d2)X+\\frac d2m^2\\phi^2+dg\\phi^p$．運動方程式 $\\partial^2\\phi=-m^2\\phi-pg\\phi^{p-1}$ より $\\partial_\\mu(\\phi\\partial^\\mu\\phi)=X-m^2\\phi^2-pg\\phi^p$．合わせると\n\\[ \\partial_\\mu D^\\mu=\\left(1-\\tfrac d2+\\Delta\\right)X+\\left(\\tfrac d2-\\Delta\\right)m^2\\phi^2+(d-\\Delta p)g\\phi^p=m^2\\phi^2+\\left[d-\\tfrac{(d-2)p}{2}\\right]g\\phi^p. \\]\n（$X$ の係数は $\\Delta=(d-2)/2$ により消える．）\n(3) $m=0$ かつ $p=2d/(d-2)$ なら両項とも消え $D^\\mu$ は保存，これは (1) の条件と一致する．$d=4,p=4$ では $g$ の係数 $4-4=0$ で，$\\partial_\\mu D^\\mu=m^2\\phi^2$：質量がスケール不変性を明示的に破る唯一の源となる．"
+   }
+  ],
+  "idea": {
+   "tex": "スケール不変性の条件を任意次元で求め，拡張電流の発散を運動方程式で計算して対称性の破れの大きさを各項の『次元のずれ』として読み取る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "スケール不変性",
+   "拡張電流",
+   "ネーターの定理",
+   "スケーリング次元",
+   "共形対称性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-01-039",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-112",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ネーター電荷の代数と2粒子状態の既約分解",
+  "topic": "ネーター電荷の代数と2粒子状態の既約分解",
+  "statement": {
+   "tex": "$N$ 成分の自由実スカラー場 $\\mathcal{L}=-\\frac12\\partial^\\mu\\phi_i\\partial_\\mu\\phi_i-\\frac12m^2\\phi_i\\phi_i$（計量 $(-,+,+,+)$）は $\\delta\\phi_i=-i\\theta^a(T^a)_{ij}\\phi_j$（$T^a$ は純虚・反対称・エルミート）の下で不変である．\n\\begin{enumerate}\n\\item ネーター電荷 $Q^a$ を正準運動量 $\\pi_i=\\dot\\phi_i$ で表し，$[\\phi_i(\\mathbf{x}),Q^a]=(T^a)_{ij}\\phi_j(\\mathbf{x})$ を示せ．\n\\item 場を生成消滅演算子 $a_i(\\mathbf{k})$ で展開すると $Q^a=\\int\\widetilde{dk}\\,a_i^\\dagger(\\mathbf{k})(T^a)_{ij}a_j(\\mathbf{k})$（$\\widetilde{dk}$ はローレンツ不変測度）となることを示せ（定数項の順序の問題は無視してよい）．これを用いて $[Q^a,Q^b]=if^{abc}Q^c$ を確かめよ．\n\\item $N=3$，$(T^a)_{ij}=-i\\varepsilon_{aij}$ とする．同じ運動量 $\\mathbf{k}$ をもつ2粒子状態 $a_i^\\dagger(\\mathbf{k})a_j^\\dagger(\\mathbf{k})|0\\rangle$ の張る空間で $\\mathbf{Q}^2=\\sum_aQ^aQ^a$ の固有値と縮退度を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $Q^a=-i(T^a)_{ij}\\int d^3x\\,\\pi_i\\phi_j$，証明（解説参照）　(2) 証明（解説参照）　(3) 固有値 $6$（5重），$0$（1重）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item ネーターカレント $j^{a\\mu}=\\frac{\\partial\\mathcal{L}}{\\partial(\\partial_\\mu\\phi_i)}\\frac{\\delta\\phi_i}{\\theta^a}=i\\,\\partial^\\mu\\phi_i(T^a)_{ij}\\phi_j$（全体の符号は規約）．$\\partial^0=-\\partial_0$ に注意して $Q^a=\\int d^3x\\,j^{a0}=-i(T^a)_{ij}\\int d^3x\\,\\pi_i\\phi_j$．同時刻交換関係 $[\\phi_k(\\mathbf{x}),\\pi_i(\\mathbf{y})]=i\\delta_{ki}\\delta^3(\\mathbf{x}-\\mathbf{y})$ より\n\\[ [\\phi_k(\\mathbf{x}),Q^a]=-i(T^a)_{ij}\\int d^3y\\,[\\phi_k(\\mathbf{x}),\\pi_i(\\mathbf{y})]\\phi_j(\\mathbf{y})=(T^a)_{kj}\\phi_j(\\mathbf{x}). \\]\n\\item $\\phi_i=\\int\\widetilde{dk}\\,(a_ie^{ikx}+a_i^\\dagger e^{-ikx})$，$\\pi_i=\\int\\widetilde{dk}\\,(-i\\omega)(a_ie^{ikx}-a_i^\\dagger e^{-ikx})$ を代入すると，$aa$，$a^\\dagger a^\\dagger$ の項は $(T^a)_{ij}$ が反対称で $a_i(\\mathbf{k})a_j(-\\mathbf{k})$ が $i\\leftrightarrow j,\\ \\mathbf{k}\\to-\\mathbf{k}$ で対称なため消える．残りは $Q^a=\\frac{1}{2}\\int\\widetilde{dk}\\,(T^a)_{ij}(a_i^\\dagger a_j-a_ia_j^\\dagger)=\\int\\widetilde{dk}\\,a_i^\\dagger(T^a)_{ij}a_j$（反対称性で $-a_ia_j^\\dagger$ 項を書き換え，$\\operatorname{tr}T^a=0$ で定数は消える）．$[a_i^\\dagger Aa,a^\\dagger Ba]=a^\\dagger[A,B]a$（ボソンの双線形の交換子）より $[Q^a,Q^b]=\\int a^\\dagger[T^a,T^b]a=if^{abc}Q^c$．\n\\item 1粒子状態上で $Q^a$ は $T^a$ として，2粒子状態上では $T^a\\otimes1+1\\otimes T^a$ として働く．同じ $\\mathbf{k}$ の2つのボソンの状態は $i,j$ について対称なので，$\\mathbf{3}\\otimes\\mathbf{3}=\\mathbf{5}\\oplus\\mathbf{3}\\oplus\\mathbf{1}$ のうち対称部分 $\\mathbf{5}\\oplus\\mathbf{1}$（6状態）が残る．$(T^a)_{ij}=-i\\varepsilon_{aij}$ は角運動量1の表現で $\\mathbf{Q}^2=l(l+1)$：$l=2$ で $6$（5重），$l=0$ で $0$（1重）．$l=0$ の状態は $\\sum_ia_i^\\dagger a_i^\\dagger|0\\rangle$，反対称な $l=1$ はボース統計のため現れない．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "ネーター電荷を生成消滅演算子の双線形で書くと，電荷代数が行列の交換子にそのまま写る（シュウィンガー表現）．さらにボース統計が多粒子状態の既約分解を制限することを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ネーターの定理",
+   "電荷代数",
+   "シュウィンガー表現",
+   "O(N)模型",
+   "ボース統計"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-01-040",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-112",
+  "level": 3,
+  "minutes": 30,
+  "theme": "U(1)を破る3次項と電荷の非保存",
+  "topic": "U(1)を破る3次項と電荷の非保存",
+  "statement": {
+   "tex": "$\\eta_{\\mu\\nu}={\\rm diag}(-1,1,1,1)$ とする．複素スカラー場 $\\phi$ の作用\n\\[ S=\\int d^4x\\left[-\\partial_\\mu\\phi^*\\partial^\\mu\\phi-m^2\\phi^*\\phi-g\\left(\\phi^3+\\phi^{*3}\\right)\\right]\\quad(g\\text{ は実定数}) \\]\nを考え，$\\phi,\\phi^*$ を独立変数として扱う．密度と流れを\n\\[ \\rho=i(\\phi^*\\dot\\phi-\\phi\\dot\\phi^*),\\qquad \\boldsymbol J=-i(\\phi^*\\nabla\\phi-\\phi\\nabla\\phi^*) \\]\nとおく（$g=0$ のときの $U(1)$ Noether電荷密度と流れ）．\n\\begin{enumerate}\n\\item $\\phi$ の運動方程式を求めよ．\n\\item 運動方程式を用いて $\\partial_t\\rho+\\nabla\\cdot\\boldsymbol J$ を $\\phi,\\phi^*$ で表せ．この作用に残っている連続または離散の位相回転対称性を求めよ．\n\\item 空間的に一様な場 $\\phi=r e^{i\\theta}$（$r>0$）の瞬間を考える．$d\\rho/dt$ を $r,\\theta$ で表し，$d\\rho/dt=0$ となる $\\theta$ をすべて求めよ．また，対称変換で $d\\rho/dt$ が不変であることを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\ddot\\phi-\\nabla^2\\phi+m^2\\phi+3g\\phi^{*2}=0$．\n(2) $\\partial_t\\rho+\\nabla\\cdot\\boldsymbol J=3ig(\\phi^3-\\phi^{*3})$．残る対称性は $\\mathbb Z_3$：$\\phi\\to e^{2\\pi i n/3}\\phi$．\n(3) $d\\rho/dt=-6g r^3\\sin3\\theta$，$\\theta=n\\pi/3$（$n=0,\\dots,5$）で $0$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ラグランジアン密度は $\\mathcal L=|\\dot\\phi|^2-|\\nabla\\phi|^2-m^2|\\phi|^2-g(\\phi^3+\\phi^{*3})$．$\\phi^*$ について変分すると $\\partial\\mathcal L/\\partial\\phi^*=-m^2\\phi-3g\\phi^{*2}$，$\\partial_t(\\partial\\mathcal L/\\partial\\dot\\phi^*)=\\ddot\\phi$，$\\nabla\\cdot(\\partial\\mathcal L/\\partial\\nabla\\phi^*)=-\\nabla^2\\phi$．Euler–Lagrange方程式は\n\\[ \\ddot\\phi-\\nabla^2\\phi+m^2\\phi+3g\\phi^{*2}=0. \\]\n$\\phi$ について変分すると複素共役の式が得られる．\n(2) $\\partial_t\\rho=i(\\phi^*\\ddot\\phi-\\phi\\ddot\\phi^*)$，$\\nabla\\cdot\\boldsymbol J=-i(\\phi^*\\nabla^2\\phi-\\phi\\nabla^2\\phi^*)$ だから\n\\[ \\partial_t\\rho+\\nabla\\cdot\\boldsymbol J=i\\left[\\phi^*(\\ddot\\phi-\\nabla^2\\phi)-\\phi(\\ddot\\phi^*-\\nabla^2\\phi^*)\\right]. \\]\n運動方程式を代入すると，$m^2$ 項は打ち消し合い\n\\[ =i\\left[\\phi^*(-m^2\\phi-3g\\phi^{*2})-\\phi(-m^2\\phi^*-3g\\phi^2)\\right]=3ig(\\phi^3-\\phi^{*3}). \\]\n$\\phi\\to e^{i\\alpha}\\phi$ で $\\phi^3\\to e^{3i\\alpha}\\phi^3$ なので，作用が不変になるのは $e^{3i\\alpha}=1$，すなわち $\\alpha=2\\pi n/3$ に限る．連続な $U(1)$ は $\\mathbb Z_3$ に破れ，(2)の右辺がその破れを表す．\n(3) $\\phi^3-\\phi^{*3}=r^3(e^{3i\\theta}-e^{-3i\\theta})=2ir^3\\sin3\\theta$ なので，一様場（$\\nabla\\cdot\\boldsymbol J=0$）では\n\\[ \\frac{d\\rho}{dt}=3ig\\cdot2ir^3\\sin3\\theta=-6gr^3\\sin3\\theta. \\]\nこれが $0$ になるのは $\\sin3\\theta=0$，すなわち $\\theta=n\\pi/3$（6方向）．$\\mathbb Z_3$ 変換 $\\theta\\to\\theta+2\\pi/3$ で $\\sin3\\theta$ は不変なので $d\\rho/dt$ も不変である．$\\rho$ 自身も $\\phi\\to e^{i\\alpha}\\phi$ で不変だから，これは対称性と整合している．"
+   }
+  ],
+  "idea": {
+   "tex": "Noether電荷の保存は運動方程式と対称性の両方に依存する．明示的な破れ項があると $\\partial_\\mu j^\\mu$ は破れ項に比例し，残る離散対称性で制約される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Noetherの定理",
+   "複素スカラー場",
+   "対称性の破れ",
+   "Z3対称性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-01-041",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-112",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ブースト電荷とエネルギー重心の運動",
+  "topic": "ブースト電荷とエネルギー重心の運動",
+  "statement": {
+   "tex": "実スカラー場 $\\mathcal L=-\\frac12\\partial_\\mu\\phi\\partial^\\mu\\phi-\\frac12m^2\\phi^2$（$\\eta={\\rm diag}(-1,1,1,1)$）の $T^{\\mu\\nu}=\\partial^\\mu\\phi\\partial^\\nu\\phi+\\eta^{\\mu\\nu}\\mathcal L$ と，Lorentz対称性の保存電荷\n\\[ M^{\\lambda\\nu}=\\int d^3x\\left(x^\\lambda T^{0\\nu}-x^\\nu T^{0\\lambda}\\right) \\]\nを考える．エネルギー $H=\\int T^{00}d^3x$，運動量 $P^i=\\int T^{0i}d^3x$，エネルギー重心 $X_E^i(t)=\\frac1H\\int x^iT^{00}d^3x$ とする．\n\\begin{enumerate}\n\\item $M^{0i}$ の保存から $dX_E^i/dt=P^i/H$ を導け．\n\\item 1+1次元で初期条件 $\\phi(x,0)=f(x)$，$\\dot\\phi(x,0)=-v f'(x)$（$0<v<1$，$f$ は局在した実関数）を与える．エネルギー重心の速度 $V_E$ を $v,m$ と $I_0=\\int f^2dx$，$I_1=\\int f'^2dx$ で表せ．\n\\item $m=0$ のとき $V_E$ を求め，それが $v$ と異なる理由を，解を右進波と左進波に分解して説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $M^{0i}=tP^i-HX_E^i$ が一定なので $dX_E^i/dt=P^i/H$．\n(2) $V_E=\\dfrac{2vI_1}{(1+v^2)I_1+m^2I_0}$．\n(3) $V_E=\\dfrac{2v}{1+v^2}$．右進成分の振幅 $(1+v)f/2$ と左進成分 $(1-v)f/2$ のエネルギー比で決まる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $x^0=t$ なので $M^{0i}=\\int(tT^{0i}-x^iT^{00})d^3x=tP^i-HX_E^i$．$M^{0i}$，$H$，$P^i$ はすべて保存するので，時間微分して $0=P^i-H\\dot X_E^i$．よって $\\dot X_E^i=P^i/H$ で，エネルギー重心は等速直線運動する．これはブースト電荷が陽に時間に依存するにもかかわらず保存することの物理的内容である．\n(2) $T^{00}=\\frac12(\\dot\\phi^2+\\phi'^2+m^2\\phi^2)$，$T^{0x}=\\partial^0\\phi\\,\\partial^x\\phi=-\\dot\\phi\\phi'$．$t=0$ で\n\\[ H=\\frac12\\left(v^2I_1+I_1+m^2I_0\\right),\\qquad P=\\int vf'^2dx=vI_1. \\]\nしたがって\n\\[ V_E=\\frac PH=\\frac{2vI_1}{(1+v^2)I_1+m^2I_0}. \\]\n(3) $m=0$ では $V_E=2v/(1+v^2)$．一般解は $\\phi=F(x-t)+G(x+t)$．初期条件 $F+G=f$，$-F'+G'=-vf'$ から $F=\\frac{1+v}{2}f$，$G=\\frac{1-v}{2}f$．右進波・左進波はそれぞれ速さ $\\pm1$ で形を変えずに進み，エネルギーは振幅の2乗に比例して $(1+v)^2:(1-v)^2$ に分かれる．よって\n\\[ V_E=\\frac{(1+v)^2-(1-v)^2}{(1+v)^2+(1-v)^2}=\\frac{2v}{1+v^2}. \\]\n初期データ $\\dot\\phi=-vf'$ は「速度 $v$ で動く形」を表すように見えるが，質量0の波は速さ1でしか進めない．そのため実際には左右に分裂し，重心速度は $v$ ではなく $2v/(1+v^2)$ になる．"
+   }
+  ],
+  "idea": {
+   "tex": "ブースト電荷 $M^{0i}=tP-HX_E$ の保存は，エネルギー重心が速度 $P/H$ で等速運動することと同値である．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Lorentz対称性",
+   "ブースト電荷",
+   "Noether電荷",
+   "エネルギー重心"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-01-042",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-112",
+  "level": 3,
+  "minutes": 25,
+  "theme": "d 次元のマクスウェル場の応力テンソルのトレース",
+  "topic": "d 次元のマクスウェル場の応力テンソルのトレース",
+  "statement": {
+   "tex": "$d$ 次元時空（計量 $(+,-,\\dots,-)$）の自由マクスウェル場 $\\mathcal L=-\\tfrac14F_{\\mu\\nu}F^{\\mu\\nu}$ を考える．\n\\begin{enumerate}\n\\item 変換 $\\delta A_\\mu=a^\\nu F_{\\nu\\mu}$（$a^\\nu$ は定数）が，並進 $\\delta A_\\mu=a^\\nu\\partial_\\nu A_\\mu$ とゲージ変換の和であることを示し，そのゲージ関数を求めよ．\n\\item この変換のネーター流から得られる対称エネルギー運動量テンソル $T^{\\mu\\nu}=F^{\\mu\\lambda}F_\\lambda{}^{\\nu}+\\tfrac14\\eta^{\\mu\\nu}F_{\\alpha\\beta}F^{\\alpha\\beta}$ のトレース $T^\\mu{}_\\mu$ を $F_{\\alpha\\beta}F^{\\alpha\\beta}$ で表せ．トレースが消える次元を答え，その次元でマクスウェル理論がスケール不変であることと関連づけよ．\n\\item $d=4$ の平面波 $\\vec E=E_0\\hat x\\cos(\\omega(t-z))$，$\\vec B=E_0\\hat y\\cos(\\omega(t-z))$ について $T^{00}$ と $T^{03}$ を求め，$T^{\\mu\\nu}$ のトレースが $0$ であることを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $a^\\nu F_{\\nu\\mu}=a^\\nu\\partial_\\nu A_\\mu-\\partial_\\mu(a^\\nu A_\\nu)$，ゲージ関数 $\\Lambda=-a^\\nu A_\\nu$．　(2) $T^\\mu{}_\\mu=\\big(\\tfrac d4-1\\big)F_{\\alpha\\beta}F^{\\alpha\\beta}$，$d=4$ でのみ $0$．　(3) $T^{00}=T^{03}=E_0^2\\cos^2(\\omega(t-z))$，$F^2=0$ でトレース $0$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $a^\\nu F_{\\nu\\mu}=a^\\nu(\\partial_\\nu A_\\mu-\\partial_\\mu A_\\nu)=a^\\nu\\partial_\\nu A_\\mu-\\partial_\\mu(a^\\nu A_\\nu)$（$a$ は定数）．第 1 項が並進，第 2 項がゲージ関数 $\\Lambda=-a^\\nu A_\\nu$ のゲージ変換．$F$ はゲージ不変なので作用は不変．ネーター流は正準テンソルにゲージ不変化の全微分項 $\\partial_\\lambda(F^{\\mu\\lambda}A^\\nu)$ が加わった形となり，運動方程式を用いて上の対称テンソルが得られる．\n\n(2) $T^\\mu{}_\\mu=F^{\\mu\\lambda}F_{\\lambda\\mu}+\\tfrac d4F^2=-F^2+\\tfrac d4F^2=\\big(\\tfrac d4-1\\big)F^2$（$F_{\\lambda\\mu}=-F_{\\mu\\lambda}$）．$d=4$ でのみ恒等的に $0$．\nスケール変換 $x\\to\\lambda x$ で作用 $\\int d^dx\\,F^2$ が不変であるためには $A_\\mu$ の次元が $(d-2)/2$ でなければならないが，ゲージ不変性（$\\partial_\\mu+ieA_\\mu$ の形）は $A$ の次元を $1$ に固定する．両者が一致するのは $d=4$ のみで，このときスケール（さらに共形）不変となり，その帰結がトレースの消滅 $T^\\mu{}_\\mu=0$ である．\n\n(3) $T^{00}=\\tfrac12(E^2+B^2)=E_0^2\\cos^2\\varphi$，$T^{0i}=(\\vec E\\times\\vec B)^i$ で $\\hat x\\times\\hat y=\\hat z$ より $T^{03}=E_0^2\\cos^2\\varphi$（$\\varphi=\\omega(t-z)$）．$F^2=2(B^2-E^2)=0$ なので (2) の式からもトレース $0$．実際 $T^{\\mu\\nu}$ は $k^\\mu k^\\nu$（$k=\\omega(1,0,0,1)$）に比例し，$k^2=0$ でトレースが消える．"
+   }
+  ],
+  "idea": {
+   "tex": "並進とゲージ変換を組み合わせた変換のネーター流がゲージ不変な応力テンソルを与え，そのトレースは d=4 でのみ消える（スケール不変性）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "エネルギー運動量テンソル",
+   "ネーターの定理",
+   "ゲージ変換",
+   "スケール不変性",
+   "マクスウェル場"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-01-043",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-112",
+  "level": 3,
+  "minutes": 25,
+  "theme": "ブースト電荷とエネルギー中心の等速運動",
+  "topic": "ブースト電荷とエネルギー中心の等速運動",
+  "statement": {
+   "tex": "実スカラー場の対称エネルギー運動量テンソル $T^{\\mu\\nu}$ を用いると，ローレンツ変換のネーター流は $j^{\\mu\\lambda\\sigma}=x^\\lambda T^{\\mu\\sigma}-x^\\sigma T^{\\mu\\lambda}$ である（計量 $(+,-,\\dots)$）．\n\\begin{enumerate}\n\\item $\\partial_\\mu j^{\\mu\\lambda\\sigma}=0$ を $T^{\\mu\\nu}$ の保存と対称性から示せ．\n\\item ブースト電荷 $K^i=\\int d^3x\\,(x^0T^{0i}-x^iT^{00})$ が（$t$ を陽に含むのに）保存することから，エネルギー中心 $X_E^i=\\frac1E\\int x^iT^{00}d^3x$ が $\\dfrac{dX_E^i}{dt}=\\dfrac{P^i}{E}$ で等速運動することを示せ．\n\\item 1+1 次元の質量ゼロ場 $\\phi=f(x-t)+g(x+t)$（$f,g$ は局在した関数）で，右向き・左向きのエネルギー $E_R=\\int f'^2dx$，$E_L=\\int g'^2dx$ を用いてエネルギー中心の速度を表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）：$\\partial_\\mu j^{\\mu\\lambda\\sigma}=T^{\\lambda\\sigma}-T^{\\sigma\\lambda}=0$．　(2) 証明（解説参照）．　(3) $v_E=\\dfrac{E_R-E_L}{E_R+E_L}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\partial_\\mu(x^\\lambda T^{\\mu\\sigma})=\\delta^\\lambda_\\mu T^{\\mu\\sigma}+x^\\lambda\\partial_\\mu T^{\\mu\\sigma}=T^{\\lambda\\sigma}$（$\\partial_\\mu T^{\\mu\\sigma}=0$）．同様に第 2 項は $T^{\\sigma\\lambda}$．差は $T$ の対称性で $0$．\n\n(2) $\\lambda=0,\\sigma=i$ の電荷 $K^i=\\int(x^0T^{0i}-x^iT^{00})d^3x=tP^i-\\int x^iT^{00}d^3x$．$dK^i/dt=0$ と $P^i$ の保存より $\\dfrac{d}{dt}\\int x^iT^{00}=P^i$．$E$ は保存するので $\\dfrac{dX_E^i}{dt}=P^i/E$，すなわち $X_E^i(t)=X_E^i(0)+(P^i/E)t$．ブースト不変性は「エネルギー中心の慣性運動」を意味し，回転不変性（角運動量）と対をなす保存則である．\n\n(3) $\\phi_t=-f'+g'$，$\\phi_x=f'+g'$．$T^{00}=\\tfrac12(\\phi_t^2+\\phi_x^2)=f'^2+g'^2$，運動量密度 $T^{01}=\\partial^0\\phi\\,\\partial^1\\phi=-\\phi_t\\phi_x=-(-f'+g')(f'+g')=f'^2-g'^2$．交差項は $T^{00}$ では $-2f'g'+2f'g'=0$ と打ち消し，$T^{01}$ にも現れない．よって $E=E_R+E_L$，$P=E_R-E_L$（いずれも時間によらない）で，$v_E=P/E=\\dfrac{E_R-E_L}{E_R+E_L}$．各パルスは光速で動くが，エネルギー中心は $|v_E|\\le1$ の等速運動をする．"
+   }
+  ],
+  "idea": {
+   "tex": "ブースト生成子の保存はエネルギー中心の等速直線運動と同値であり，光速で動くパルスの組でもエネルギー中心は亜光速になりうる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ローレンツ不変性",
+   "ネーターの定理",
+   "ブースト",
+   "エネルギー中心",
+   "エネルギー運動量テンソル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-01-044",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-112",
+  "level": 3,
+  "minutes": 25,
+  "theme": "等質量複素スカラーの隠れたO(2N)対称性",
+  "topic": "等質量複素スカラーの隠れたO(2N)対称性",
+  "statement": {
+   "tex": "$N$ 個の複素スカラー場 $\\phi_a$（$a=1,\\dots,N$）がすべて同じ質量 $m$ をもつ自由理論\n\\[ \\mathcal{L}=\\sum_{a=1}^{N}\\left(\\partial_\\mu\\phi_a^*\\partial^\\mu\\phi_a-m^2\\phi_a^*\\phi_a\\right) \\]\nを考える．$U(N)$ 変換 $\\phi_a\\to U_{ab}\\phi_b$ が対称性であることは明らかだが，実はこれより大きな対称性がある．\n\\begin{enumerate}\n\\item この理論の（時空に依存しない）連続な内部対称性の群を特定し，独立な保存カレントの個数を $N$ で表せ．それが $U(N)$ の生成子の個数 $N^2$ を上回ることを示せ．\n\\item $N=2$ のとき，複素無限小パラメータ $\\varepsilon$ による変換 $\\delta\\phi_1=\\varepsilon\\phi_2^*,\\ \\delta\\phi_2=-\\varepsilon\\phi_1^*$ がラグランジアンを不変に保つことを示し，$\\varepsilon$ の係数として得られるネーターカレント $J^\\mu$ を求めよ．さらに運動方程式を用いて $\\partial_\\mu J^\\mu=0$ を確かめよ．\n\\item $N=2$ で質量が $m_1\\neq m_2$ と異なる場合，独立な保存カレントは何個か．また等質量のまま相互作用 $V=\\lambda(\\phi_1^*\\phi_1+\\phi_2^*\\phi_2)^2$ を加えたとき，(1) の対称性のうちどれだけが残るか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $O(2N)$，$N(2N-1)$ 個（$N=2$ なら 6 個 $>4$）．　(2) $J^\\mu=\\phi_2^*\\partial^\\mu\\phi_1^*-\\phi_1^*\\partial^\\mu\\phi_2^*$（とその複素共役）．　(3) 質量が異なると 2 個．$\\lambda(\\phi^\\dagger\\phi)^2$ を加えても $O(4)$ 全体（6 個）が残る．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\phi_a=(\\varphi_{2a-1}+i\\varphi_{2a})/\\sqrt2$ と $2N$ 個の実場に分けると\n\\[ \\mathcal{L}=\\sum_{i=1}^{2N}\\left(\\tfrac12\\partial_\\mu\\varphi_i\\partial^\\mu\\varphi_i-\\tfrac12 m^2\\varphi_i^2\\right) \\]\nで，$2N$ 成分ベクトル $\\varphi$ の実直交回転 $O(2N)$ で不変である．連続部分 $SO(2N)$ の生成子は反対称実行列の数 $\\frac{2N(2N-1)}{2}=N(2N-1)$ 個で，これが保存カレントの数．$N(2N-1)-N^2=N(N-1)\\ge 0$ で，$N\\ge2$ なら $U(N)$ より真に大きい．$U(N)$ は $\\phi\\to U\\phi$ の形（$\\phi$ と $\\phi^*$ を混ぜない）の部分群に過ぎず，残りは $\\phi$ と $\\phi^*$ を混ぜる変換である．\n\n(2) $\\delta\\phi_1^*=\\varepsilon^*\\phi_2,\\ \\delta\\phi_2^*=-\\varepsilon^*\\phi_1$．運動項の変化は\n\\[ \\partial\\phi_1^*\\cdot\\varepsilon\\partial\\phi_2^*+\\varepsilon^*\\partial\\phi_2\\cdot\\partial\\phi_1+\\partial\\phi_2^*\\cdot(-\\varepsilon\\partial\\phi_1^*)+(-\\varepsilon^*\\partial\\phi_1)\\cdot\\partial\\phi_2=0 \\]\nで，質量項も同様に $\\varepsilon\\phi_1^*\\phi_2^*-\\varepsilon\\phi_2^*\\phi_1^*+\\text{c.c.}=0$．よって $\\delta\\mathcal{L}=0$．ネーターカレントは\n\\[ j^\\mu=\\sum_a\\left(\\frac{\\partial\\mathcal{L}}{\\partial(\\partial_\\mu\\phi_a)}\\delta\\phi_a+\\frac{\\partial\\mathcal{L}}{\\partial(\\partial_\\mu\\phi_a^*)}\\delta\\phi_a^*\\right)=\\varepsilon\\left(\\phi_2^*\\partial^\\mu\\phi_1^*-\\phi_1^*\\partial^\\mu\\phi_2^*\\right)+\\text{c.c.} \\]\nなので $J^\\mu=\\phi_2^*\\partial^\\mu\\phi_1^*-\\phi_1^*\\partial^\\mu\\phi_2^*$（実部・虚部が 2 個の実カレント）．発散は\n\\[ \\partial_\\mu J^\\mu=\\partial\\phi_2^*\\cdot\\partial\\phi_1^*+\\phi_2^*\\Box\\phi_1^*-\\partial\\phi_1^*\\cdot\\partial\\phi_2^*-\\phi_1^*\\Box\\phi_2^*=\\phi_2^*(-m^2\\phi_1^*)-\\phi_1^*(-m^2\\phi_2^*)=0 \\]\n（$\\Box\\phi_a^*=-m^2\\phi_a^*$ を使用）．$U(2)$ の 4 個と合わせ計 6 個で (1) と一致する．\n\n(3) $m_1\\ne m_2$ のとき，同じ質量の実場は各 2 個ずつなので対称性は $O(2)\\times O(2)$，保存カレントは 2 個（各複素場の位相回転）．(2) の変換は質量項 $m_1^2|\\phi_1|^2+m_2^2|\\phi_2|^2$ を $\\varepsilon(m_1^2-m_2^2)\\phi_1^*\\phi_2^*+\\text{c.c.}$ だけ変えるので壊れる．一方 $\\phi_1^*\\phi_1+\\phi_2^*\\phi_2=\\frac12\\sum_{i=1}^4\\varphi_i^2$ は $O(4)$ 不変なので，$\\lambda(\\phi^\\dagger\\phi)^2$ を加えても 6 個すべて残る（$U(2)$ 不変なポテンシャルは自動的に $O(4)$ 不変になる：$SU(2)$ が $\\mathbb{C}^2$ の単位球面 $S^3$ 上に推移的に作用するため，不変関数は $|\\phi|$ のみに依存する）．"
+   }
+  ],
+  "idea": {
+   "tex": "等質量の N 個の複素場は 2N 個の実場とみなせ，U(N) より大きい O(2N) 対称性をもつ．φ と φ* を混ぜる変換が余分のカレントを与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ネーターの定理",
+   "内部対称性",
+   "O(2N)",
+   "複素スカラー場",
+   "カストディアル対称性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-01-045",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-112",
+  "level": 3,
+  "minutes": 30,
+  "theme": "質量差で破れたSU(2)と荷電代数",
+  "topic": "質量差で破れたSU(2)と荷電代数",
+  "statement": {
+   "tex": "2種類のディラック場 $\\Psi=(\\psi_1,\\psi_2)^T$ のラグランジアン\n\\[ \\mathcal L=\\bar\\Psi(i\\gamma^\\mu\\partial_\\mu-M)\\Psi,\\quad M=\\mathrm{diag}(m_1,m_2) \\]\nを考える．$T^a=\\sigma^a/2$（$\\sigma^a$ はフレーバー空間のパウリ行列）とし，$J^{a\\mu}=\\bar\\Psi\\gamma^\\mu T^a\\Psi$，$Q^a=\\int d^3x\\,\\Psi^\\dagger T^a\\Psi$ と定義する．\n\\begin{enumerate}\n\\item 運動方程式を用いて $\\partial_\\mu J^{a\\mu}$（$a=1,2,3$）を求めよ．\n\\item 同時刻反交換関係 $\\{\\psi_{\\alpha}(\\boldsymbol x),\\psi^\\dagger_{\\beta}(\\boldsymbol y)\\}=\\delta_{\\alpha\\beta}\\delta^3(\\boldsymbol x-\\boldsymbol y)$（$\\alpha,\\beta$ はフレーバーとスピノルの添字をまとめたもの）から，$m_1\\ne m_2$ でも同時刻で $[Q^a,Q^b]=i\\epsilon^{abc}Q^c$ が成り立つことを示せ．\n\\item $m_1\\ne m_2$ のとき保存する荷を答え，(1)(2) から「代数は残るが対称性は破れている」ことの意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\partial_\\mu J^{1\\mu}=-\\tfrac{m_1-m_2}{2}\\bar\\Psi\\sigma^2\\Psi$，$\\partial_\\mu J^{2\\mu}=\\tfrac{m_1-m_2}{2}\\bar\\Psi\\sigma^1\\Psi$，$\\partial_\\mu J^{3\\mu}=0$．　(2) 証明（解説参照）．　(3) $Q^3$ と全粒子数 $\\int\\Psi^\\dagger\\Psi$ が保存（$U(1)\\times U(1)$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 運動方程式は $i\\gamma^\\mu\\partial_\\mu\\Psi=M\\Psi$，共役は $-i\\partial_\\mu\\bar\\Psi\\gamma^\\mu=\\bar\\Psi M$．よって $\\gamma^\\mu\\partial_\\mu\\Psi=-iM\\Psi$，$\\partial_\\mu\\bar\\Psi\\gamma^\\mu=i\\bar\\Psi M$ で\n\\[ \\partial_\\mu J^{a\\mu}=(\\partial_\\mu\\bar\\Psi\\gamma^\\mu)T^a\\Psi+\\bar\\Psi T^a\\gamma^\\mu\\partial_\\mu\\Psi=i\\bar\\Psi[M,T^a]\\Psi. \\]\n$M=\\tfrac{m_1+m_2}2+\\tfrac{m_1-m_2}2\\sigma^3$ より $[M,T^a]=\\tfrac{m_1-m_2}4[\\sigma^3,\\sigma^a]$．$[\\sigma^3,\\sigma^1]=2i\\sigma^2$，$[\\sigma^3,\\sigma^2]=-2i\\sigma^1$ なので\n\\[ \\partial_\\mu J^{1\\mu}=-\\tfrac{m_1-m_2}2\\bar\\Psi\\sigma^2\\Psi,\\quad \\partial_\\mu J^{2\\mu}=\\tfrac{m_1-m_2}2\\bar\\Psi\\sigma^1\\Psi,\\quad\\partial_\\mu J^{3\\mu}=0. \\]\n(2) 任意の行列 $A,B$ について $\\hat A=\\int\\Psi^\\dagger A\\Psi$ とすると，恒等式 $[ab,cd]=a\\{b,c\\}d-ac\\{b,d\\}+\\{a,c\\}db-c\\{a,d\\}b$ と反交換関係（$\\{\\psi,\\psi\\}=\\{\\psi^\\dagger,\\psi^\\dagger\\}=0$）から\n\\[ [\\Psi^\\dagger_\\alpha A_{\\alpha\\beta}\\Psi_\\beta,\\ \\Psi^\\dagger_\\gamma B_{\\gamma\\delta}\\Psi_\\delta]=\\Psi^\\dagger_\\alpha A_{\\alpha\\beta}\\delta_{\\beta\\gamma}B_{\\gamma\\delta}\\Psi_\\delta-\\Psi^\\dagger_\\gamma B_{\\gamma\\delta}\\delta_{\\delta\\alpha}A_{\\alpha\\beta}\\Psi_\\beta, \\]\nすなわち $[\\hat A,\\hat B]=\\widehat{[A,B]}$（空間積分はデルタ関数で一つになる）．$[T^a,T^b]=i\\epsilon^{abc}T^c$ より $[Q^a,Q^b]=i\\epsilon^{abc}Q^c$．この計算は同時刻の反交換関係しか使わず，ハミルトニアン（質量）に依らない．（4モードのフェルミオン系をジョルダン・ウィグナー変換で行列化して数値確認できる．）\n\n(3) $\\partial_\\mu J^{3\\mu}=0$ より $Q^3$ が保存，また $\\Psi^\\dagger\\Psi$ に対応する全粒子数も $[M,\\mathbf1]=0$ で保存：残る対称性は $\\psi_1,\\psi_2$ の独立な位相変換 $U(1)\\times U(1)$．$Q^{1,2}$ は $dQ^1/dt=-\\tfrac{m_1-m_2}2\\int d^3x\\,\\bar\\Psi\\sigma^2\\Psi\\ne0$ で保存しないが，各時刻で $SU(2)$ 代数を満たす．すなわち $Q^a$ はヒルベルト空間に作用する $SU(2)$ の生成子として存在し続けるが，$[H,Q^{1,2}]\\ne0$ なのでエネルギー固有状態を $SU(2)$ 多重項にまとめることはできない（$Q^\\pm=Q^1\\pm iQ^2$ は $\\psi_1$ と $\\psi_2$ を入れ替え，エネルギーを変える）．"
+   }
+  ],
+  "idea": {
+   "tex": "荷電代数は同時刻反交換関係だけで決まり，ハミルトニアンが対称性を破っても成り立つ．保存則と代数構造を区別する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ネーターの定理",
+   "SU(2)",
+   "保存カレント",
+   "荷電代数",
+   "対称性の破れ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-01-046",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-112",
+  "level": 3,
+  "minutes": 30,
+  "theme": "2種の複素スカラー場と破れたU(1)",
+  "topic": "2種の複素スカラー場と破れたU(1)",
+  "statement": {
+   "tex": "2つの複素スカラー場 $\\phi_1,\\phi_2$ のラグランジアン密度\n\\[ \\mathcal L=\\sum_{a=1,2}\\left(\\partial_\\mu\\phi_a^*\\partial^\\mu\\phi_a-m^2\\phi_a^*\\phi_a\\right)-\\lambda\\left[(\\phi_1^*\\phi_2)^2+(\\phi_2^*\\phi_1)^2\\right] \\]\nを考える（$\\lambda$ は実定数，計量は $(+,-,-,-)$）．\n\\begin{enumerate}\n\\item 位相変換 $\\phi_1\\to e^{i\\alpha_1}\\phi_1$，$\\phi_2\\to e^{i\\alpha_2}\\phi_2$（$\\alpha_1,\\alpha_2$ は定数）のうち $\\mathcal L$ を不変に保つものをすべて求めよ．連続対称性はいくつ残るか．\n\\item 各場ごとのカレント $J_a^\\mu=i(\\phi_a^*\\partial^\\mu\\phi_a-\\phi_a\\partial^\\mu\\phi_a^*)$ について，運動方程式を用いて $\\partial_\\mu J_1^\\mu$ と $\\partial_\\mu J_2^\\mu$ を計算し，保存するカレントを答えよ．$J_1^\\mu$ が保存しないことを粒子数の変化する過程の言葉で説明せよ．\n\\item $\\lambda=0$ の自由場の平面波解 $\\phi_1=A\\,e^{-i(\\omega t-kx)}$（$A>0$，$\\omega=\\sqrt{k^2+m^2}$）の電荷密度 $J_1^0$ を求めよ．負の振動数解 $A\\,e^{+i(\\omega t-kx)}$ ではどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\alpha_2-\\alpha_1\\in\\{0,\\pi\\}\\ (\\mathrm{mod}\\ 2\\pi)$．連続対称性は $\\alpha_1=\\alpha_2$ の1つ（＋離散的な $\\phi_2\\to-\\phi_2$）　(2) $\\partial_\\mu J_1^\\mu=2i\\lambda(\\phi_1^2\\phi_2^{*2}-\\phi_1^{*2}\\phi_2^2)=-\\partial_\\mu J_2^\\mu$，保存するのは $J_1^\\mu+J_2^\\mu$　(3) $J_1^0=2\\omega A^2$，負の振動数解では $-2\\omega A^2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 運動項と質量項は各場ごとに位相不変．相互作用項は $(\\phi_1^*\\phi_2)^2\\to e^{2i(\\alpha_2-\\alpha_1)}(\\phi_1^*\\phi_2)^2$（第2項はその複素共役）なので，不変となる条件は $e^{2i(\\alpha_2-\\alpha_1)}=1$，すなわち $\\alpha_2-\\alpha_1=0$ または $\\pi$．連続な1パラメータ族は $\\alpha_1=\\alpha_2$（全体の U(1)）のみで，残りは離散的な $\\mathbb Z_2$（$\\phi_2\\to-\\phi_2$）．$\\lambda=0$ にあった U(1)$\\times$U(1) が相互作用で1つに減る．\n\\item 運動方程式は $\\Box\\phi_1+m^2\\phi_1+\\partial V/\\partial\\phi_1^*=0$，$V=\\lambda[(\\phi_1^*)^2\\phi_2^2+\\phi_1^2(\\phi_2^*)^2]$ で $\\partial V/\\partial\\phi_1^*=2\\lambda\\phi_1^*\\phi_2^2$，$\\partial V/\\partial\\phi_1=2\\lambda\\phi_1\\phi_2^{*2}$．\n\\[ \\partial_\\mu J_1^\\mu=i(\\phi_1^*\\Box\\phi_1-\\phi_1\\Box\\phi_1^*)=i(-2\\lambda\\phi_1^{*2}\\phi_2^2+2\\lambda\\phi_1^2\\phi_2^{*2})=2i\\lambda(\\phi_1^2\\phi_2^{*2}-\\phi_1^{*2}\\phi_2^2). \\]\n（$m^2$ の項は打ち消し合う．）同様に $\\partial_\\mu J_2^\\mu=2i\\lambda(\\phi_2^2\\phi_1^{*2}-\\phi_2^{*2}\\phi_1^2)=-\\partial_\\mu J_1^\\mu$．よって $J^\\mu=J_1^\\mu+J_2^\\mu$ が保存（これは (1) の $\\alpha_1=\\alpha_2$ に対するネーターカレントに一致）．相互作用項は $\\phi_1$ 粒子2個を消して $\\phi_2$ 粒子2個を作る過程（$11\\to22$ やその逆）を起こすので，$N_1$ と $N_2$ は別々には保存せず，和だけが保存する．離散対称性 $\\phi_2\\to-\\phi_2$ からは $N_2$ の偶奇（$(-1)^{N_2}$）の保存が従う．\n\\item $\\partial_t\\phi_1=-i\\omega\\phi_1$ より $J_1^0=i(\\phi_1^*(-i\\omega)\\phi_1-\\phi_1(i\\omega)\\phi_1^*)=2\\omega A^2>0$．負の振動数解では $\\partial_t\\phi_1=+i\\omega\\phi_1$ なので $J_1^0=-2\\omega A^2$．保存電荷が負になる解は反粒子に対応し，$J^0$ は確率密度ではなく電荷密度と解釈される．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "相互作用項の位相変換性から残る対称性を数え，運動方程式を用いて各カレントの発散を直接計算する．保存しないカレントの発散は粒子数を変える過程を表す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ネーターの定理",
+   "複素スカラー場",
+   "U(1)対称性",
+   "保存カレント",
+   "反粒子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-01-047",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-112",
+  "level": 3,
+  "minutes": 30,
+  "theme": "U(1)Noether電荷と一様振動解の dE/dQ=ω",
+  "topic": "U(1)Noether電荷と一様振動解の dE/dQ=ω",
+  "statement": {
+   "tex": "複素スカラー場のラグランジアン密度\n\\[ \\mathcal{L}=\\partial_\\mu\\psi^*\\partial^\\mu\\psi-m^2\\psi^*\\psi-\\frac{\\lambda}{2}(\\psi^*\\psi)^2\\qquad(\\lambda>0) \\]\nを考える（$\\eta=\\mathrm{diag}(1,-1,-1,-1)$）．\n\\begin{enumerate}\n\\item 位相変換 $\\psi\\to e^{i\\alpha}\\psi$ に対する Noether 電流を $j^\\mu=i(\\psi^*\\partial^\\mu\\psi-\\psi\\partial^\\mu\\psi^*)$ の符号規約（または全体の符号を反転したもの）で求め，運動方程式を用いて $\\partial_\\mu j^\\mu=0$ を確かめよ．\n\\item 空間的に一様な解 $\\psi=Ae^{-i\\omega t}$（$A>0$ 実定数）を求め，$\\omega$ と $A$ の関係を示せ．このときの電荷密度 $\\rho_Q=j^0$ とエネルギー密度 $\\varepsilon$ を $A$ と $m,\\lambda$ で表せ．\n\\item 一様解の族に沿って $\\dfrac{d\\varepsilon}{d\\rho_Q}=\\omega$ が成り立つことを示し，その意味（化学ポテンシャル）を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\partial_\\mu j^\\mu=0$（解説参照）．　(2) $\\omega^2=m^2+\\lambda A^2$，$\\rho_Q=2\\omega A^2$，$\\varepsilon=2m^2A^2+\\frac32\\lambda A^4$．　(3) 証明（解説参照）：$\\omega$ は電荷あたりのエネルギーの増分，すなわち化学ポテンシャル．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 無限小変換 $\\delta\\psi=i\\alpha\\psi$，$\\delta\\psi^*=-i\\alpha\\psi^*$ で $\\mathcal L$ は不変．Noether 電流は\n\\[ \\alpha\\tilde j^\\mu=\\frac{\\partial\\mathcal L}{\\partial(\\partial_\\mu\\psi)}\\delta\\psi+\\frac{\\partial\\mathcal L}{\\partial(\\partial_\\mu\\psi^*)}\\delta\\psi^*=\\partial^\\mu\\psi^*(i\\alpha\\psi)+\\partial^\\mu\\psi(-i\\alpha\\psi^*) \\]\nで，$\\tilde j^\\mu=i(\\psi\\partial^\\mu\\psi^*-\\psi^*\\partial^\\mu\\psi)$．全体の符号を反転したものを\n\\[ j^\\mu=i(\\psi^*\\partial^\\mu\\psi-\\psi\\partial^\\mu\\psi^*) \\]\nとする（全体の符号は規約）．運動方程式は $\\partial^2\\psi+m^2\\psi+\\lambda(\\psi^*\\psi)\\psi=0$ とその複素共役．\n\\[ \\partial_\\mu j^\\mu=i(\\psi^*\\partial^2\\psi-\\psi\\partial^2\\psi^*)=i\\big[\\psi^*(-m^2-\\lambda|\\psi|^2)\\psi-\\psi(-m^2-\\lambda|\\psi|^2)\\psi^*\\big]=0. \\]\n\n(2) $\\psi=Ae^{-i\\omega t}$ で $\\partial^2\\psi=-\\omega^2\\psi$．運動方程式から $-\\omega^2+m^2+\\lambda A^2=0$，$\\omega^2=m^2+\\lambda A^2$．\n$j^0=i(\\psi^*\\dot\\psi-\\psi\\dot\\psi^*)=i(-i\\omega-i\\omega)A^2=2\\omega A^2$．\nエネルギー密度 $\\varepsilon=|\\dot\\psi|^2+|\\nabla\\psi|^2+m^2|\\psi|^2+\\frac\\lambda2|\\psi|^4=\\omega^2A^2+m^2A^2+\\frac\\lambda2A^4=2m^2A^2+\\frac32\\lambda A^4$．\n\n(3) $A^2\\equiv N$ をパラメータとすると $\\frac{d\\varepsilon}{dN}=2m^2+3\\lambda N$．$\\frac{d\\omega}{dN}=\\frac{\\lambda}{2\\omega}$ より\n\\[ \\frac{d\\rho_Q}{dN}=2\\omega+2N\\frac{\\lambda}{2\\omega}=\\frac{2\\omega^2+\\lambda N}{\\omega}=\\frac{2m^2+3\\lambda N}{\\omega}. \\]\nよって $\\frac{d\\varepsilon}{d\\rho_Q}=\\omega$．一様凝縮に電荷を1単位加えるのに要するエネルギーが振動数 $\\omega$ に等しく，$\\omega$ は（ボース凝縮の）化学ポテンシャルの役割を果たす．$\\lambda>0$ では $\\omega>m$ となり，相互作用の斥力で電荷あたりのエネルギーが上がる．"
+   }
+  ],
+  "idea": {
+   "tex": "U(1)電荷をもつ一様振動解では，相互作用があっても dE/dQ=ω が成り立ち，振動数が化学ポテンシャルと同一視される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Noetherの定理",
+   "U(1)対称性",
+   "複素スカラー場",
+   "化学ポテンシャル",
+   "ボース凝縮"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-01-048",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-112",
+  "level": 3,
+  "minutes": 30,
+  "theme": "質量分裂によるSO(3)破れと電荷の振動",
+  "topic": "質量分裂によるSO(3)破れと電荷の振動",
+  "statement": {
+   "tex": "3成分の実スカラー場 $\\phi_a$（$a=1,2,3$）が\n\\[ \\mathcal L=\\frac12\\partial_\\mu\\phi_a\\partial^\\mu\\phi_a-\\frac12\\sum_a m_a^2\\phi_a^2 \\]\nに従う．$m_1=m_2=m_3$ なら SO(3) 対称で，$Q_a=\\int d^3x\\,\\epsilon_{abc}\\dot\\phi_b\\phi_c$ が保存する．\n\\begin{enumerate}\n\\item 一般の $m_a$ に対し，運動方程式を用いて $\\dfrac{dQ_1}{dt}$ を $m_2,m_3$ と場の積分で表せ（場は無限遠で十分速く減衰するとする）．どの $Q_a$ が保存されるための条件は何か．\n\\item $m_1=m_2=m$，$m_3=m+\\varepsilon$（$0<\\varepsilon\\ll m$）とし，空間的に一様な解 $\\phi_2=A\\cos mt$，$\\phi_3=A\\frac{m}{m_3}\\sin m_3t$，$\\phi_1=0$ を考える．単位体積あたりの $Q_1$ を $t$ の関数として求めよ．\n\\item (2) で $Q_1$ が初めて零になる時刻を $\\varepsilon$ の主要次数で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{dQ_1}{dt}=(m_3^2-m_2^2)\\displaystyle\\int d^3x\\,\\phi_2\\phi_3$；$Q_a$ が保存する条件は残り2成分の質量が等しいこと（$Q_1$ なら $m_2=m_3$）．　(2) $Q_1/V=-mA^2\\Big[\\cos mt\\cos m_3t+\\dfrac{m}{m_3}\\sin mt\\sin m_3t\\Big]$．　(3) $t\\simeq\\dfrac{\\pi}{2\\varepsilon}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\frac{dQ_1}{dt}=\\int\\epsilon_{1bc}(\\ddot\\phi_b\\phi_c+\\dot\\phi_b\\dot\\phi_c)$．第2項は反対称×対称で零．運動方程式 $\\ddot\\phi_b=\\nabla^2\\phi_b-m_b^2\\phi_b$ を代入すると，$\\int\\epsilon_{1bc}\\nabla^2\\phi_b\\phi_c=-\\int\\epsilon_{1bc}\\nabla\\phi_b\\cdot\\nabla\\phi_c=0$．残りは\n\\[ \\frac{dQ_1}{dt}=-\\int\\epsilon_{1bc}m_b^2\\phi_b\\phi_c=-\\int(m_2^2\\phi_2\\phi_3-m_3^2\\phi_3\\phi_2)=(m_3^2-m_2^2)\\int\\phi_2\\phi_3. \\]\n同様に $\\dot Q_2\\propto(m_1^2-m_3^2)$，$\\dot Q_3\\propto(m_2^2-m_1^2)$．$Q_a$ が保存するのは，$a$ 軸まわりの回転で混ざる2成分の質量が等しいとき（残る対称性 SO(2) の電荷）．\n\n(2) $\\dot\\phi_2=-mA\\sin mt$，$\\dot\\phi_3=mA\\cos m_3t$．$Q_1/V=\\epsilon_{123}\\dot\\phi_2\\phi_3+\\epsilon_{132}\\dot\\phi_3\\phi_2=\\dot\\phi_2\\phi_3-\\dot\\phi_3\\phi_2$ より\n\\[ \\frac{Q_1}{V}=-mA^2\\Big[\\frac{m}{m_3}\\sin mt\\sin m_3t+\\cos mt\\cos m_3t\\Big]. \\]\n$t=0$ で $-mA^2$（2-3 平面内の「回転」状態）．検算：$\\frac{d}{dt}(Q_1/V)=(m_3^2-m^2)\\phi_2\\phi_3$ を満たす．\n\n(3) $m/m_3=1+O(\\varepsilon)$ として，主要次数で $\\cos mt\\cos m_3t+\\sin mt\\sin m_3t=\\cos(\\varepsilon t)$．よって $Q_1/V\\simeq-mA^2\\cos\\varepsilon t$ で，初めて零になるのは $t\\simeq\\frac{\\pi}{2\\varepsilon}$．以後符号を反転し，電荷は周期 $2\\pi/\\varepsilon$ でうなりのように振動する（$O(\\varepsilon/m)$ の速い小振動が重なる）．"
+   }
+  ],
+  "idea": {
+   "tex": "質量分裂は対応する回転生成子の電荷を破り，その時間変化は (m_3²−m_2²)∫φ_2φ_3 で与えられる．一様解では電荷が質量差のうなりで振動する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Noetherの定理",
+   "SO(3)",
+   "対称性の破れ",
+   "保存電荷",
+   "うなり"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-01-049",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-112",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ブースト電荷とエネルギー重心・広がり",
+  "topic": "ブースト電荷とエネルギー重心・広がり",
+  "statement": {
+   "tex": "スカラー場のエネルギー運動量テンソル $T^{\\mu\\nu}$ が保存則 $\\partial_\\mu T^{\\mu\\nu}=0$ を満たし，場は無限遠で十分速く減衰するとする．$E=\\int d^3x\\,T^{00}$，$P^i=\\int d^3x\\,T^{0i}$ とする．\n\\begin{enumerate}\n\\item ブーストに対応する保存量 $K^i=tP^i-\\int d^3x\\,x^iT^{00}$ が時間によらないことを示し，エネルギー重心 $X^i=\\frac1E\\int x^iT^{00}d^3x$ の速度を求めよ．\n\\item 2次モーメント $I(t)=\\int d^3x\\,|\\boldsymbol{x}|^2T^{00}$ について $\\ddot I=2\\int d^3x\\,T^{ii}$（和をとる）を示せ．\n\\item 1+1次元の質量ゼロ自由場 $\\mathcal L=\\frac12(\\dot\\phi^2-\\phi'^2)$ で，初期条件 $\\phi(0,x)=e^{-x^2/2a^2}$，$\\dot\\phi(0,x)=0$ とする．エネルギー分布の広がり $R^2(t)=\\frac1E\\int x^2T^{00}dx$ を厳密に求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dot K^i=0$，$\\dot X^i=P^i/E$．　(2) 証明（解説参照）．　(3) $R^2(t)=\\dfrac32a^2+t^2$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\frac{d}{dt}\\int x^iT^{00}=\\int x^i\\partial_0T^{00}=-\\int x^i\\partial_jT^{j0}=\\int\\delta^i_jT^{j0}=P^i$（部分積分，表面項は零）．$P^i$ は保存するので $\\dot K^i=P^i-P^i=0$．したがって $\\frac{d}{dt}(EX^i)=P^i$，$\\dot X^i=P^i/E$：エネルギーの重心は等速直線運動する（相対論的な重心定理）．\n\n(2) $\\dot I=\\int|\\boldsymbol x|^2\\partial_0T^{00}=-\\int|\\boldsymbol x|^2\\partial_jT^{j0}=2\\int x^jT^{j0}$．$T^{0j}=T^{j0}$（スカラー場の正準テンソルは対称）を用いて\n\\[ \\ddot I=2\\int x^j\\partial_0T^{0j}=-2\\int x^j\\partial_kT^{kj}=2\\int\\delta^j_kT^{kj}=2\\int T^{ii}. \\]\n\n(3) 解はダランベール解 $\\phi=\\frac12[f(x-t)+f(x+t)]$，$f(x)=e^{-x^2/2a^2}$．$T^{00}=\\frac12(\\dot\\phi^2+\\phi'^2)$ で，$\\dot\\phi=\\frac12[-f'(x-t)+f'(x+t)]$，$\\phi'=\\frac12[f'(x-t)+f'(x+t)]$ より交差項が消え\n\\[ T^{00}=\\frac14\\big[f'(x-t)^2+f'(x+t)^2\\big]. \\]\n$E=\\frac12\\int f'^2dx=\\frac{\\sqrt\\pi}{4a}$．$\\int x^2f'(x\\mp t)^2dx=\\int(u\\pm t)^2f'(u)^2du=\\int u^2f'^2du+t^2\\int f'^2du$（$f'^2$ は偶関数）．$\\int u^2f'^2du\\big/\\int f'^2du=\\frac{3}{2}a^2$（$f'^2=\\frac{u^2}{a^4}e^{-u^2/a^2}$ のモーメント比）．よって\n\\[ R^2(t)=\\frac32a^2+t^2. \\]\n(2) の検算：1+1次元の質量ゼロ場では $T^{11}=T^{00}$ なので $\\ddot I=2E$，$I=E(R_0^2+t^2)$ と一致．$\\dot I(0)=2\\int xT^{01}=0$（$\\dot\\phi=0$）．"
+   }
+  ],
+  "idea": {
+   "tex": "ブースト電荷の保存は重心定理そのもので，さらに2次モーメントの2階微分が応力の積分に等しい（ビリアル型）ことから，無質量場の広がりは光速で厳密に増える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Noetherの定理",
+   "ブースト",
+   "エネルギー運動量テンソル",
+   "重心定理",
+   "ビリアル定理"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-01-050",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-112",
+  "level": 3,
+  "minutes": 30,
+  "theme": "スケール対称性の次元依存と膨張流の発散",
+  "topic": "スケール対称性の次元依存と膨張流の発散",
+  "statement": {
+   "tex": "$d$ 次元時空のスカラー場の作用 $S=\\int d^dx\\big[\\frac12\\partial_\\mu\\phi\\partial^\\mu\\phi-\\frac12m^2\\phi^2-g\\phi^p\\big]$ と，スケール変換 $x\\to\\lambda x$，$\\phi'(x)=\\lambda^{-\\Delta}\\phi(\\lambda^{-1}x)$ を考える．\n\\begin{enumerate}\n\\item 運動項が不変となる $\\Delta$ を求め，$m=0$ のもとで相互作用項も不変となる $p$ を $d$ で表せ．$p$ が2以上の整数になる $d\\,(\\ge3)$ をすべて求めよ．\n\\item $d=4$，$\\Delta=1$ とし，$D^\\mu=T^{\\mu\\nu}x_\\nu+\\phi\\,\\partial^\\mu\\phi$（$T^{\\mu\\nu}=\\partial^\\mu\\phi\\partial^\\nu\\phi-\\eta^{\\mu\\nu}\\mathcal L$）を定義する．運動方程式を用いて，$m$ と $g,p$ が一般のとき\n\\[ \\partial_\\mu D^\\mu=m^2\\phi^2+(4-p)g\\phi^p \\]\nとなることを示せ．\n\\item (2) の結果から，スケール対称性の「破れ」の大きさが何で決まるかを述べ，$m=0$，$p=4$ で $D^\\mu$ が保存することを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Delta=\\frac{d-2}{2}$，$p=\\frac{2d}{d-2}$；整数となるのは $d=3$（$p=6$），$d=4$（$p=4$），$d=6$（$p=3$）．　(2) 証明（解説参照）．　(3) 破れは質量項と次元をもつ結合 $(4-p)g$ で決まり，$m=0,p=4$ で $\\partial_\\mu D^\\mu=0$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $d^dx\\to\\lambda^dd^dx$，$\\partial\\phi'\\to\\lambda^{-\\Delta-1}\\partial\\phi$ なので運動項は $\\lambda^{d-2\\Delta-2}$．不変性から $\\Delta=\\frac{d-2}{2}$．相互作用項は $\\lambda^{d-p\\Delta}$ で，$p=\\frac{d}{\\Delta}=\\frac{2d}{d-2}$．質量項は $\\lambda^{d-2\\Delta}=\\lambda^2$ なので $m=0$ が必要．\n$p=2+\\frac{4}{d-2}$ が整数となるのは $d-2\\in\\{1,2,4\\}$，すなわち $d=3\\,(p=6)$，$d=4\\,(p=4)$，$d=6\\,(p=3)$．\n\n(2) $\\partial_\\mu(T^{\\mu\\nu}x_\\nu)=(\\partial_\\mu T^{\\mu\\nu})x_\\nu+T^\\mu{}_\\mu$．運動方程式 $\\Box\\phi=-m^2\\phi-pg\\phi^{p-1}$ のもとで $\\partial_\\mu T^{\\mu\\nu}=0$．\n\\[ T^\\mu{}_\\mu=(\\partial\\phi)^2-4\\mathcal L=(\\partial\\phi)^2-2(\\partial\\phi)^2+2m^2\\phi^2+4g\\phi^p=-(\\partial\\phi)^2+2m^2\\phi^2+4g\\phi^p. \\]\n\\[ \\partial_\\mu(\\phi\\partial^\\mu\\phi)=(\\partial\\phi)^2+\\phi\\Box\\phi=(\\partial\\phi)^2-m^2\\phi^2-pg\\phi^p. \\]\n和をとると $\\partial_\\mu D^\\mu=m^2\\phi^2+(4-p)g\\phi^p$．\n\n(3) 破れは，4次元で質量次元が0でないパラメータ（$m^2$：次元2，$g$：次元 $4-p$）に，その次元を掛けたもので与えられる（$\\partial\\cdot D=\\sum(\\text{パラメータの質量次元})\\times(\\text{その演算子})$ の形）．$m=0$，$p=4$ なら右辺は零で，$D^\\mu$ は保存するスケール流（dilatation current）になる．"
+   }
+  ],
+  "idea": {
+   "tex": "スケール流の発散は各パラメータの質量次元×演算子という一般則で与えられ，φ^p のスケール不変性は d=3,4,6 でのみ整数の p を許す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "スケール不変性",
+   "Noetherの定理",
+   "dilatation流",
+   "スケーリング次元",
+   "共形対称性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "QF-01-013",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -1440,6 +2581,58 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-01-051",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-112",
+  "level": 4,
+  "minutes": 35,
+  "theme": "1+1次元ブースト生成子の生成消滅演算子表示",
+  "topic": "1+1次元ブースト生成子の生成消滅演算子表示",
+  "statement": {
+   "tex": "1+1 次元の質量 $m$ の実スカラー場を考える．$t=0$ で\n\\[ \\phi(x)=\\int\\frac{dp}{2\\pi}\\frac{1}{\\sqrt{2E_p}}\\left(a_pe^{ipx}+a_p^\\dagger e^{-ipx}\\right),\\quad \\pi(x)=\\int\\frac{dp}{2\\pi}(-i)\\sqrt{\\frac{E_p}{2}}\\left(a_pe^{ipx}-a_p^\\dagger e^{-ipx}\\right), \\]\n$[a_p,a_q^\\dagger]=2\\pi\\delta(p-q)$，$E_p=\\sqrt{p^2+m^2}$ とする．ブースト生成子を $t=0$ で\n\\[ K=\\int dx\\,x\\,T^{00}(x),\\qquad T^{00}=\\tfrac12\\left(\\pi^2+(\\partial_x\\phi)^2+m^2\\phi^2\\right) \\]\nと定義する．\n\\begin{enumerate}\n\\item 正準交換関係から $[K,\\phi(y)]$ と $[K,\\pi(y)]$ を求めよ．\n\\item $[K,a_p^\\dagger]=-i\\left(E_p\\dfrac{\\partial}{\\partial p}+\\dfrac{p}{2E_p}\\right)a_p^\\dagger$ を示せ．\n\\item 相対論的規格化 $|p\\rangle=\\sqrt{2E_p}\\,a_p^\\dagger|0\\rangle$ とラピディティ $p=m\\sinh\\theta$ を用いると $K|\\theta\\rangle=-i\\,\\partial_\\theta|\\theta\\rangle$ と書けることを示し，有限変換 $e^{-i\\eta K}$ が 1 粒子状態に与える作用を述べよ．(2) の余分な項 $p/(2E_p)$ の意味も説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $[K,\\phi(y)]=-iy\\,\\pi(y)$，$[K,\\pi(y)]=-i\\left(\\partial_y\\phi+y\\partial_y^2\\phi-m^2y\\phi\\right)$．　(2) 証明（解説参照）．　(3) $e^{-i\\eta K}|\\theta\\rangle=|\\theta-\\eta\\rangle$（ラピディティの平行移動）．$p/2E_p$ は規格化因子 $\\sqrt{2E_p}$ の微分から来る項で，相対論的規格化で消える．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $[\\phi(x),\\pi(y)]=i\\delta(x-y)$ より\n\\[ [K,\\phi(y)]=\\int dx\\,x\\,\\tfrac12[\\pi(x)^2,\\phi(y)]=\\int dx\\,x\\,\\pi(x)(-i)\\delta(x-y)=-iy\\,\\pi(y). \\]\n\\[ [K,\\pi(y)]=\\int dx\\,x\\left(\\partial_x\\phi\\,\\partial_x(i\\delta(x-y))+m^2\\phi\\,i\\delta(x-y)\\right)=-i\\left(\\partial_y(y\\partial_y\\phi)-m^2y\\phi\\right). \\]\n\n(2) 逆変換 $a_p^\\dagger=\\int dy\\,e^{ipy}\\left(\\sqrt{E/2}\\,\\phi(y)-\\frac{i}{\\sqrt{2E}}\\pi(y)\\right)$ を用いる．(1) より\n\\[ [K,a_p^\\dagger]=\\int dy\\,e^{ipy}\\left[-i\\sqrt{\\tfrac E2}\\,y\\pi-\\tfrac{1}{\\sqrt{2E}}\\left(\\partial_y(y\\partial_y\\phi)-m^2y\\phi\\right)\\right]. \\]\n部分積分で $\\int e^{ipy}\\partial_y(y\\partial_y\\phi)=\\int e^{ipy}(ip-p^2y)\\phi$ なので，第 2 項は $-\\frac{1}{\\sqrt{2E}}\\int e^{ipy}(ip\\,\\phi-E^2y\\phi)$．よって\n\\[ [K,a_p^\\dagger]=\\int dy\\,e^{ipy}\\left[E\\sqrt{\\tfrac E2}\\,y\\phi-i\\sqrt{\\tfrac E2}\\,y\\pi\\right]-\\frac{ip}{\\sqrt{2E}}\\int dy\\,e^{ipy}\\phi. \\]\n一方 $-iE\\partial_pa_p^\\dagger$ は，$e^{ipy}$ の微分から $y$ を含む項 $E\\sqrt{E/2}\\,y\\phi-i\\sqrt{E/2}\\,y\\pi$ をちょうど与え，係数の微分から $-\\frac{ip}{2\\sqrt{2E}}\\phi+\\frac{p}{(2E)^{3/2}}\\pi$ を与える．差は\n\\[ [K,a_p^\\dagger]+iE\\partial_pa_p^\\dagger=-\\frac{ip}{2\\sqrt{2E}}\\int dy\\,e^{ipy}\\left(\\phi-\\frac{i}{E}\\pi\\right)=-\\frac{ip}{2E}a_p^\\dagger \\]\n（$\\phi-i\\pi/E=\\sqrt{2/E}\\,(\\sqrt{E/2}\\phi-i\\pi/\\sqrt{2E})$ を使った）．よって $[K,a_p^\\dagger]=-i(E\\partial_p+p/2E)a_p^\\dagger$．\n\n(3) $b_p^\\dagger=\\sqrt{2E}\\,a_p^\\dagger$ とおくと $\\partial_p\\sqrt{2E}=p/(E\\sqrt{2E})$ より $E\\partial_pb_p^\\dagger=\\sqrt{2E}\\,(E\\partial_p+p/2E)a_p^\\dagger$．したがって $K|0\\rangle=0$（$K$ のエネルギー密度は正規順序とする）と合わせ $K|p\\rangle=-iE\\partial_p|p\\rangle$．$p=m\\sinh\\theta,\\ E=m\\cosh\\theta$ なら $\\partial_\\theta=E\\partial_p$ なので $K|\\theta\\rangle=-i\\partial_\\theta|\\theta\\rangle$．よって $e^{-i\\eta K}|\\theta\\rangle=e^{-\\eta\\partial_\\theta}|\\theta\\rangle=|\\theta-\\eta\\rangle$ で，ブーストはラピディティの平行移動として働く．$p/2E$ の項は非相対論的規格化 $[a_p,a_q^\\dagger]=2\\pi\\delta(p-q)$ がローレンツ不変でない（不変測度は $dp/2E$）ために現れる．"
+   }
+  ],
+  "idea": {
+   "tex": "ブースト生成子を a, a† で表すと運動量空間の微分演算子になり，相対論的規格化ではラピディティ平行移動 −i∂_θ にまとまる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ブースト",
+   "ローレンツ生成子",
+   "ネーターの定理",
+   "ラピディティ",
+   "生成消滅演算子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
    "origin": "derived",
    "rights": "unverified"
   },

@@ -405,6 +405,56 @@
   }
  },
  {
+  "id": "PM-06-063",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 1,
+  "minutes": 20,
+  "theme": "可換な零曲率条件のゲージ変換：U → U + ∂_ρχ",
+  "topic": "可換な零曲率条件のゲージ変換：U → U + ∂_ρχ",
+  "statement": {
+   "tex": "$U,V$ をスカラー関数とし，$\\partial_\\tau U-\\partial_\\rho V=0$ を考える．\n\\begin{enumerate}\n\\item $g=e^\\chi$ のゲージ変換で $\\tilde U,\\tilde V$ を求め，条件が保たれることを示せ．\n\\item 線形問題 $\\Psi_\\rho=U\\Psi$，$\\Psi_\\tau=V\\Psi$ の解の変換を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\tilde U=U+\\chi_\\rho$，$\\tilde V=V+\\chi_\\tau$；$\\chi_{\\rho\\tau}$ が打ち消す　(2) $\\tilde\\Psi=e^\\chi\\Psi$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\tilde\\Psi_\\rho=(\\chi_\\rho+U)\\tilde\\Psi$．"
+   }
+  ],
+  "idea": {
+   "tex": "零曲率条件はゲージ変換で不変である．原題の行列の場合を，可換で直接確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "零曲率条件",
+   "ゲージ変換",
+   "線形問題"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "PM-06-009",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -2204,6 +2254,713 @@
   }
  },
  {
+  "id": "PM-06-064",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 2,
+  "minutes": 20,
+  "theme": "n次元動径ラプラシアンと平均値",
+  "topic": "n次元動径ラプラシアンと平均値",
+  "statement": {
+   "tex": "$\\mathbb R^n$ で $r=|\\boldsymbol x|$ のみに依存する関数 $\\psi(r)$ を考える．\n\\begin{enumerate}\n\\item 添字計算により $\\nabla^2\\psi=\\psi''+\\dfrac{n-1}{r}\\psi'$ を示せ．\n\\item 半径 $R$ の $n$ 次元球内で $\\nabla^2\\psi=-1$，境界で $\\psi(R)=0$ を満たす，原点で正則な球対称解を求めよ．\n\\item (2)の解の球内での平均値 $\\langle\\psi\\rangle$ を求めよ．とくに $n=1,2,3$ の値を書け．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $\\psi=\\dfrac{R^2-r^2}{2n}$．　(3) $\\langle\\psi\\rangle=\\dfrac{R^2}{n(n+2)}$；$n=1,2,3$ で $R^2/3,\\ R^2/8,\\ R^2/15$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\partial_ir=x_i/r$ より $\\partial_i\\psi=\\psi'x_i/r$．さらに\n\\[ \\partial_i\\partial_i\\psi=\\psi''\\frac{x_ix_i}{r^2}+\\psi'\\left(\\frac{\\delta_{ii}}{r}-\\frac{x_ix_i}{r^3}\\right)=\\psi''+\\psi'\\frac{n-1}{r}. \\]\n(2) $\\frac{1}{r^{n-1}}(r^{n-1}\\psi')'=-1$ より $r^{n-1}\\psi'=-r^n/n+C_1$．原点で正則なら $C_1=0$，$\\psi'=-r/n$，$\\psi=C_2-r^2/(2n)$．$\\psi(R)=0$ から $\\psi=(R^2-r^2)/(2n)$．\\\\\n(3) 体積要素は $r^{n-1}dr$ に比例するので\n\\[ \\langle\\psi\\rangle=\\frac{\\int_0^R\\frac{R^2-r^2}{2n}r^{n-1}dr}{\\int_0^Rr^{n-1}dr}=\\frac{n}{R^n}\\cdot\\frac1{2n}\\left(\\frac{R^{n+2}}{n}-\\frac{R^{n+2}}{n+2}\\right)=\\frac{R^2}{n(n+2)}. \\]\n$n=1$：$R^2/3$，$n=2$：$R^2/8$（円管内Poiseuille流の平均速度と最大速度 $R^2/4$ の比が $1/2$ になることに対応），$n=3$：$R^2/15$．"
+   }
+  ],
+  "idea": {
+   "tex": "次元 n を一般にすると動径ラプラシアンの係数と解の平均値が n で統一的に書け，2次元はPoiseuille流の平均流速になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 証明\n(2) $\\psi$：(R^2-r^2)/(2n)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラプラシアン",
+   "球対称",
+   "Poisson方程式",
+   "n次元",
+   "Poiseuille流"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-065",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 2,
+  "minutes": 25,
+  "theme": "Robin境界条件と一意性の破れ",
+  "topic": "Robin境界条件と一意性の破れ",
+  "statement": {
+   "tex": "単位球 $V=\\{|\\boldsymbol x|\\le1\\}$ で $\\nabla^2\\psi=0$，境界 $|\\boldsymbol x|=1$ で\n\\[ g\\,\\partial_n\\psi+\\psi=f \\]\nを考える（$\\partial_n=\\partial_r$）．\n\\begin{enumerate}\n\\item $g\\ge0$（定数でなくてもよい）なら解は存在すれば一意であることを示せ．\n\\item $g\\equiv-c$（$c>0$ 定数），$f=0$ とする．非零解が存在する $c$ の値をすべて求め，各 $c$ に対する解空間の次元を答えよ．\n\\item $c$ が(2)の値のうち $c=1/2$ の場合に，非零解を1つ具体的に（直交座標の多項式で）与え，境界条件を満たすことを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $c=1/l$（$l=1,2,3,\\dots$），次元 $2l+1$．　(3) 例：$\\psi=3z^2-(x^2+y^2+z^2)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 2解の差 $u$ は $\\nabla^2u=0$，境界で $g\\,\\partial_nu+u=0$．$\\int_V|\\nabla u|^2dV=\\oint u\\,\\partial_nu\\,dS$．境界のうち $g>0$ の点では $u=-g\\partial_nu$ より $u\\,\\partial_nu=-g(\\partial_nu)^2\\le0$，$g=0$ の点では $u=0$ で $u\\partial_nu=0$．よって $\\int_V|\\nabla u|^2dV\\le0$，$\\nabla u=0$ で $u$ は定数．$g=0$ の点があればそこで0，そうでなくとも $u=-g\\partial_nu=0$ が境界で成り立つから $u\\equiv0$．\\\\\n(2) 球内で正則な調和関数は斉次調和多項式 $r^lY_{lm}(\\theta,\\phi)$ の和に展開できる．$\\partial_r(r^lY_{lm})=l\\,r^{l-1}Y_{lm}$ なので $r=1$ で境界条件は各成分ごとに $(-cl+1)Y_{lm}=0$．非零となるのは $c=1/l$（$l\\ge1$；$l=0$ は $1=0$ で不可）．そのとき解は次数 $l$ の斉次調和多項式全体で，次元は $2l+1$．\\\\\n(3) $c=1/2$ は $l=2$．$\\psi=3z^2-r^2$ は $\\nabla^2\\psi=6-6=0$ で斉次2次．$\\partial_r\\psi=\\frac1r\\boldsymbol x\\cdot\\nabla\\psi=\\frac{2}{r}\\psi$（Eulerの斉次関数定理）なので $r=1$ で $-\\frac12\\partial_n\\psi+\\psi=-\\psi+\\psi=0$．"
+   }
+  ],
+  "idea": {
+   "tex": "Robin条件の係数 g の符号が一意性を左右し，g<0 では斉次調和多項式の次数 l と g=-1/l の共鳴で非自明解が現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Robin境界条件",
+   "一意性",
+   "調和関数",
+   "球面調和関数",
+   "Eulerの定理"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-066",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 2,
+  "minutes": 25,
+  "theme": "2つのモードを含む熱方程式の解と減衰の速さ",
+  "topic": "2つのモードを含む熱方程式の解と減衰の速さ",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $u_t=ku_{xx}$，$u(0,t)=u(1,t)=0$，$u(x,0)=\\sin\\pi x+\\frac12\\sin3\\pi x$ を解け．\n\\item 第2項が第1項の1\\% になる時刻を求めよ．\n\\item 波動方程式 $u_{tt}=c^2u_{xx}$ で $u(x,0)=e^{-x^2}$，$u_t(x,0)=0$ の解を書け．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $u=e^{-k\\pi^2t}\\sin\\pi x+\\frac12e^{-9k\\pi^2t}\\sin3\\pi x$　(2) $t=\\dfrac{\\ln50}{8k\\pi^2}$　(3) $\\frac12[e^{-(x-ct)^2}+e^{-(x+ct)^2}]$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\frac12e^{-8k\\pi^2t}=0.01$．"
+   }
+  ],
+  "idea": {
+   "tex": "熱方程式では高次のモードが速く減衰する．原題の確認問題を，減衰の比較にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $u$：e^(-kπ^2t) sin(πx)+(1/2)e^(-9kπ^2t) sin(3πx)\n(2) $t$：log(50)/(8kπ^2)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱方程式",
+   "変数分離",
+   "フーリエ級数",
+   "ダランベールの解"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-067",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 2,
+  "minutes": 25,
+  "theme": "φ⁶ 模型のキンクの裾：真空 0 には e^{x}，真空 1 には e^{−2x} で近づく",
+  "topic": "φ⁶ 模型のキンクの裾：真空 0 には e^{x}，真空 1 には e^{−2x} で近づく",
+  "statement": {
+   "tex": "$U=\\frac12\\phi^2(1-\\phi^2)^2$ の静的方程式 $\\phi_{xx}=U'(\\phi)$ を「時間」$x$ の運動とみなす．\n\\begin{enumerate}\n\\item 真空 $\\phi=0$ と $\\phi=1$ の近くでの $\\phi(x)$ の近づき方を求めよ．\n\\item $-1$ から $1$ への静的キンクがない理由を，ポテンシャル $-U$ の中の運動で説明せよ．\n\\item 前問のキンク $\\phi=(1+e^{-2x})^{-1/2}$ で(1)を確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0$ へ：$\\phi\\propto e^{x}$（$x\\to-\\infty$）；$1$ へ：$1-\\phi\\propto e^{-2x}$　(2) $-U$ の山 $0$ で止まってしまう（エネルギー $0$ の運動は山の頂上に無限の時間をかけて近づく）　(3) $\\phi\\approx e^x$，$1-\\phi\\approx\\frac12e^{-2x}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $U''(0)=1$，$U''(1)=4$．"
+   }
+  ],
+  "idea": {
+   "tex": "キンクの裾の長さは真空での質量で決まる．原題の一般論を，具体的な模型の値で確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "キンク",
+   "ニュートン力学の類推",
+   "真空",
+   "漸近形"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-068",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 2,
+  "minutes": 25,
+  "theme": "サイン・ゴルドンのキンクのモジュライ近似と厳密な運動エネルギーの比較",
+  "topic": "サイン・ゴルドンのキンクのモジュライ近似と厳密な運動エネルギーの比較",
+  "statement": {
+   "tex": "サイン・ゴルドンのキンク $\\phi=4\\arctan e^{x-c}$ を考える．\n\\begin{enumerate}\n\\item $c\\to c(t)$ として運動エネルギー $\\frac12M\\dot c^2$ の $M$ を求めよ．\n\\item 厳密なローレンツブーストしたキンクのエネルギーを $v$ で表せ．\n\\item $v=0.3$ でモジュライ近似 $M+\\frac12Mv^2$ と厳密な値の差を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $M=8$　(2) $E=\\frac{8}{\\sqrt{1-v^2}}$　(3) 近似 $8.360$，厳密 $8.386$，差 $0.026$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\int\\phi_x^2dx=\\int4\\,\\mathrm{sech}^2x\\,dx=8$．\n\n(3) 差は $\\frac38Mv^4$ 程度．"
+   }
+  ],
+  "idea": {
+   "tex": "モジュライ近似は遅い運動の非相対論的極限である．原題の φ⁴ をサイン・ゴルドンにし，誤差を数値で見積もらせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $M$：8\n(2) $E$：8/sqrt(1-v^2)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "モジュライ空間",
+   "キンク",
+   "ローレンツ変換",
+   "質量"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-069",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 2,
+  "minutes": 25,
+  "theme": "KdV の振幅 8 のソリトン：速さ 16 と幅",
+  "topic": "KdV の振幅 8 のソリトン：速さ 16 と幅",
+  "statement": {
+   "tex": "$u_t-6uu_x+u_{xxx}=0$ の1ソリトン $u=-\\frac c2\\mathrm{sech}^2\\left(\\frac{\\sqrt c}2(x-ct)\\right)$ を考える．\n\\begin{enumerate}\n\\item 進行波の方程式 $\\frac12f'^2=f^3+\\frac c2f^2$ を導け．\n\\item 最小値が $-8$ のソリトンの速さと式を求めよ．\n\\item 振幅を2倍にすると速さと幅はどう変わるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 2回積分（境界条件で定数 $0$）　(2) $c=16$，$u=-8\\,\\mathrm{sech}^2(2(x-16t))$　(3) 速さ2倍，幅 $1/\\sqrt2$ 倍"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 代入して残差 $0$ を確かめる．"
+   }
+  ],
+  "idea": {
+   "tex": "ソリトンは高いほど速く細い．原題の構成を，具体的な振幅から決めさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "KdV方程式",
+   "ソリトン",
+   "進行波"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-070",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 2,
+  "minutes": 25,
+  "theme": "リウヴィル方程式 u_xt = e^u の解 u = 2 log(−√2/(x + e^t)) + t",
+  "topic": "リウヴィル方程式 u_xt = e^u の解 u = 2 log(−√2/(x + e^t)) + t",
+  "statement": {
+   "tex": "$u=2\\log\\frac{-\\sqrt2}{\\int^xe^{-f}+\\int^te^{g}}+g(t)-f(x)$ を考える．\n\\begin{enumerate}\n\\item $f=g=0$ の解を求め，$u_{xt}=e^u$ を確かめよ．\n\\item $f=0$，$g=t$ の解を求め，確かめよ．\n\\item 解が定義される領域を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $u=\\log2-2\\log(-(x+t))$　(2) $u=\\log2-2\\log(-(x+e^t))+t$　(3) $x+t<0$；$x+e^t<0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $u_x=-\\frac2{x+e^t}$，$u_{xt}=\\frac{2e^t}{(x+e^t)^2}=e^u$．"
+   }
+  ],
+  "idea": {
+   "tex": "一般解の公式から具体的な解を作る．原題の導出を，関数を選んで確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $u$：log(2)-2log(-(x+t))\n(2) $u$：log(2)-2log(-(x+e^t))+t\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "リウヴィル方程式",
+   "ベックルンド変換",
+   "厳密解"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-071",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 2,
+  "minutes": 25,
+  "theme": "KdV のラックス対：[L, A] を試験関数に作用させて計算する",
+  "topic": "KdV のラックス対：[L, A] を試験関数に作用させて計算する",
+  "statement": {
+   "tex": "$L=-\\partial_x^2+u$，$A=4\\partial_x^3-3(u\\partial_x+\\partial_xu)$ とする．\n\\begin{enumerate}\n\\item $[L,A]f$ を計算し，掛け算演算子になることを示せ．\n\\item $L_t=[L,A]$ が与える方程式を書け．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $[L,A]f=(6uu_x-u_{xxx})f$　(2) $u_t=6uu_x-u_{xxx}$（KdV）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 微分演算子の項はすべて打ち消す．"
+   }
+  ],
+  "idea": {
+   "tex": "ラックス対の核心は交換子が掛け算になることである．原題の証明を具体的な計算で確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラックス対",
+   "KdV方程式",
+   "演算子の交換子"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-072",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 2,
+  "minutes": 25,
+  "theme": "u = −2sech²x の E = −1 の2つの解とロンスキアン 2",
+  "topic": "u = −2sech²x の E = −1 の2つの解とロンスキアン 2",
+  "statement": {
+   "tex": "$L=-\\partial_x^2-2\\,\\mathrm{sech}^2x$ の $E=-1$ の解を考える．\n\\begin{enumerate}\n\\item $\\psi_1=\\mathrm{sech}\\,x$ と $\\psi_2=\\sinh x+x\\,\\mathrm{sech}\\,x$ が解であることを示せ．\n\\item ロンスキアン $W(\\psi_1,\\psi_2)$ を求めよ．\n\\item $\\psi_2$ が束縛状態でない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 成り立つ　(2) $2$　(3) $x\\to\\pm\\infty$ で指数的に増える"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $W$ は定数なので $x=0$ で計算：$\\psi_1=1$，$\\psi_2'=2$，$\\psi_1'=\\psi_2=0$．"
+   }
+  ],
+  "idea": {
+   "tex": "ロンスキアンが $0$ でないことが束縛状態の一意性を与える．原題の一般論を具体的な解で確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 証明\n(2) 2\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ロンスキアン",
+   "束縛状態",
+   "シュレーディンガー方程式"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-073",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 2,
+  "minutes": 25,
+  "theme": "1ソリトンの束縛状態の散乱データ b(t) = √(2χ) e^{4χ³t}",
+  "topic": "1ソリトンの束縛状態の散乱データ b(t) = √(2χ) e^{4χ³t}",
+  "statement": {
+   "tex": "$u=-2\\chi^2\\mathrm{sech}^2(\\chi(x-4\\chi^2t))$ の規格化された束縛状態 $\\psi=\\sqrt{\\chi/2}\\,\\mathrm{sech}(\\chi(x-4\\chi^2t))$ を考える．\n\\begin{enumerate}\n\\item $x\\to\\infty$ で $\\psi\\approx b(t)e^{-\\chi x}$ の $b(t)$ を求めよ．\n\\item 一般の時間発展 $b(t)=b(0)e^{4\\chi^3t}$ と一致することを確かめよ．\n\\item $\\chi=1$ の $b(1)/b(0)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\sqrt{2\\chi}\\,e^{4\\chi^3t}$　(2) 一致　(3) $e^4\\approx54.6$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathrm{sech}\\,y\\approx2e^{-y}$．"
+   }
+  ],
+  "idea": {
+   "tex": "散乱データの時間発展は線形で簡単である．原題の一般論を，1ソリトンで確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "逆散乱法",
+   "散乱データ",
+   "KdV方程式"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-074",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 2,
+  "minutes": 25,
+  "theme": "非線形シュレーディンガー方程式の動くソリトン",
+  "topic": "非線形シュレーディンガー方程式の動くソリトン",
+  "statement": {
+   "tex": "$i\\varphi_\\tau+\\varphi_{\\rho\\rho}+2|\\varphi|^2\\varphi=0$ を考える．\n\\begin{enumerate}\n\\item $\\varphi=a\\,\\mathrm{sech}(a\\rho)e^{ia^2\\tau}$ が解であることを示せ．\n\\item 速さ $v$ で動く解 $a\\,\\mathrm{sech}(a(\\rho-v\\tau))e^{i(v\\rho/2+\\omega\\tau)}$ の $\\omega$ を求めよ．\n\\item 振幅と幅の関係を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 成り立つ　(2) $\\omega=a^2-\\frac{v^2}4$　(3) 振幅 $a$ と幅 $1/a$ が反比例"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) ガリレイ変換で位相に $v\\rho/2-v^2\\tau/4$ が加わる．"
+   }
+  ],
+  "idea": {
+   "tex": "零曲率条件の確認に代えて，具体的な解を作らせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 証明\n(2) $\\omega$：a^2-v^2/4\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "非線形シュレーディンガー方程式",
+   "ソリトン",
+   "ガリレイ変換"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-075",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 2,
+  "minutes": 25,
+  "theme": "スケーリング対称性で x²u′ = (xu)² を解く：u = C/(1 − Cx)",
+  "topic": "スケーリング対称性で x²u′ = (xu)² を解く：u = C/(1 − Cx)",
+  "statement": {
+   "tex": "$V=x\\partial_x-u\\partial_u$ を考える．\n\\begin{enumerate}\n\\item $V(s)=1$，$V(g)=0$ となる $s,g$ を求めよ．\n\\item $x^2u'=F(xu)$ を $s,g$ で書き換えよ．\n\\item $F(y)=y^2$ のとき解け．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $s=\\log x$，$g=xu$　(2) $\\frac{dg}{ds}=g+F(g)$　(3) $u=\\frac C{1-Cx}$（および $u=0$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $\\frac{dg}{g(1+g)}=ds$ から $\\frac g{1+g}=Cx$．"
+   }
+  ],
+  "idea": {
+   "tex": "対称性で方程式を求積できる．原題の一般の $F$ を具体的な関数にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $s$：log(x) ; $g$：xu\n(2) 記述\n(3) $u$：C/(1-Cx)"
+  },
+  "methods": [],
+  "tags": [
+   "リー対称性",
+   "不変座標",
+   "常微分方程式"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-076",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 2,
+  "minutes": 20,
+  "theme": "アーベル群のヤンの K 方程式は波動方程式：平面波の条件",
+  "topic": "アーベル群のヤンの K 方程式は波動方程式：平面波の条件",
+  "statement": {
+   "tex": "$\\partial_z\\partial_{\\tilde z}K-\\partial_w\\partial_{\\tilde w}K+[\\partial_wK,\\partial_zK]=0$ を考える．\n\\begin{enumerate}\n\\item ゲージ群がアーベルのとき，方程式が線形になることを示せ．\n\\item $K=\\exp(k_zz+k_{\\tilde z}\\tilde z+k_ww+k_{\\tilde w}\\tilde w)$ が解となる条件を求めよ．\n\\item 残るゲージの自由度を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 交換子が $0$　(2) $k_zk_{\\tilde z}=k_wk_{\\tilde w}$　(3) $K\\to K+\\alpha(w,z)$ など（$A$ を変えない）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 代入すると $(k_zk_{\\tilde z}-k_wk_{\\tilde w})K=0$．"
+   }
+  ],
+  "idea": {
+   "tex": "非可換の項を落とすと波動方程式になる．原題の導出に，最も簡単な解を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "反自己双対ヤン＝ミルズ方程式",
+   "ヤンの方程式",
+   "波動方程式"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-077",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 2,
+  "minutes": 25,
+  "theme": "第1延長：u のスケーリングとガリレイ型の変換",
+  "topic": "第1延長：u のスケーリングとガリレイ型の変換",
+  "statement": {
+   "tex": "$\\mathrm{pr}^{(1)}V=V+\\phi^x\\partial_{u_x}$，$\\phi^x=D_x\\eta-u_xD_x\\xi$ とする．\n\\begin{enumerate}\n\\item $(x,u)\\mapsto(x,e^su)$ の生成子と第1延長を求めよ．\n\\item $(x,u)\\mapsto(x,u+sx)$ の生成子と第1延長を求めよ．\n\\item 回転 $(x\\cos s-u\\sin s,x\\sin s+u\\cos s)$ の第1延長を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $u\\partial_u+u_x\\partial_{u_x}$　(2) $x\\partial_u+\\partial_{u_x}$　(3) $-u\\partial_x+x\\partial_u+(1+u_x^2)\\partial_{u_x}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $\\xi=-u$，$\\eta=x$：$\\phi^x=1+u_x\\cdot u_x$．"
+   }
+  ],
+  "idea": {
+   "tex": "延長公式を自分で使う．原題の3つの例を別の変換に変えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "延長",
+   "リー対称性",
+   "ベクトル場"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "PM-06-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -2933,6 +3690,924 @@
   }
  },
  {
+  "id": "PM-06-078",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 3,
+  "minutes": 25,
+  "theme": "周回積分による平面波型特解と積分路半径",
+  "topic": "周回積分による平面波型特解と積分路半径",
+  "statement": {
+   "tex": "$x\\in\\mathbb{R}^n$，単位ベクトル $\\lambda\\in S^{n-1}$，$c\\in\\mathbb{R}$，$m>0$ とし，$L=\\Delta-m^2=P(\\partial)$，$P(\\xi)=|\\xi|^2-m^2$ とする．$R>0$ に対し\n\\[ u_R(x)=\\frac1{2\\pi i}\\oint_{|z|=R}\\frac{e^{z(x\\cdot\\lambda-c)}}{z\\,P(z\\lambda)}\\,dz \\]\n（反時計回り）とおく．\n\\begin{enumerate}\\item $R>m$ のとき $u_R$ を $s=x\\cdot\\lambda-c$ の関数として具体的に求めよ．\\item $R>m$ のとき $Lu_R=1$ であり，超平面 $s=0$ 上で $u_R=0$ かつ $\\partial u_R/\\partial s=0$ となることを，具体形を使わずに周回積分から一般的に示せ．\\item $0<R<m$ のとき $u_R$ を求め，(2) のどの性質が失われるか述べよ．\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $u_R=\\dfrac{\\cosh(ms)-1}{m^2}$ (2) 証明（解説参照） (3) $u_R=-1/m^2$．$Lu_R=1$ は保たれるが超平面上で $u_R=0$ が成り立たない（$R$ は $P(z\\lambda)$ の全零点を囲む必要がある）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $P(z\\lambda)=z^2-m^2$ なので被積分関数 $\\frac{e^{zs}}{z(z^2-m^2)}$ の極は $0,\\pm m$．留数は $z=0$：$-\\frac1{m^2}$，$z=m$：$\\frac{e^{ms}}{2m^2}$，$z=-m$：$\\frac{e^{-ms}}{2m^2}$．$R>m$ では全部囲むので $u_R=\\frac{\\cosh ms-1}{m^2}$．\n(2) $L e^{z(x\\cdot\\lambda-c)}=P(z\\lambda)e^{zs}$ なので積分記号下で微分して\n\\[ Lu_R=\\frac1{2\\pi i}\\oint\\frac{e^{zs}}{z}dz=1 . \\]\n$s=0$ では $u_R=\\frac1{2\\pi i}\\oint\\frac{dz}{zP(z\\lambda)}$．$R$ が全ての極を囲むとき，これは留数の総和で，$\\infty$ での留数の符号反転に等しい．被積分関数は $|z|\\to\\infty$ で $O(z^{-3})$ なので $\\infty$ の留数は0，よって $u_R=0$．同様に $\\partial_s u_R|_{s=0}=\\frac1{2\\pi i}\\oint\\frac{dz}{P(z\\lambda)}$ で被積分関数は $O(z^{-2})$ だから0．（一般の $N$ 次楕円型作用素では $\\partial_s^ku_R|_{s=0}=0\\ (k\\le N-1)$ が同じ理由で成り立つ．）\n(3) $R<m$ では $z=0$ の極だけを囲むので $u_R=-\\frac1{m^2}$．$Lu_R=m^2/m^2=1$ は成り立つが $s=0$ で $u_R=-1/m^2\\neq0$．(2) の議論は $z P(z\\lambda)$ の全零点を囲むことを使っており，必要十分な条件は $R>\\max_{|\\lambda|=1}\\{|z|:P(z\\lambda)=0\\}=m$ である（$P$ が楕円型なので主部 $|\\xi|^2$ が非退化で零点の絶対値が一様に有界）．"
+   }
+  ],
+  "idea": {
+   "tex": "周回積分で全零点を囲めば，無限遠留数が0になることから超平面上の Cauchy データが自動的に0になる．半径が足りないと境界条件だけが壊れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $u_R$：(cosh(ms)-1)/m^2\n(2) 証明\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "楕円型作用素",
+   "周回積分",
+   "留数",
+   "Cauchy問題",
+   "平面波解"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-079",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 3,
+  "minutes": 30,
+  "theme": "零ベクトル冪と調和多項式",
+  "topic": "零ベクトル冪と調和多項式",
+  "statement": {
+   "tex": "複素ベクトル $\\mathbf c$ が $\\mathbf c\\cdot\\mathbf c=0$（$\\mathbf c\\ne0$）を満たすとする．$\\mathbf x=(x,y,z)$，$r=|\\mathbf x|$，$\\cos\\theta=z/r$．\n\\begin{enumerate}\n\\item $(\\mathbf c\\cdot\\mathbf x)^l$ が調和関数であることを示せ．また $\\mathbf c=\\hat x+i\\hat y$ とすると，これが $r^lY_{ll}$ に比例することを示せ．\n\\item $\\mathbf c(\\psi)=\\hat z+i(\\cos\\psi\\,\\hat x+\\sin\\psi\\,\\hat y)$ について $(\\mathbf c\\cdot\\mathbf x)^l$ を $\\psi$ について平均することで，\n\\[ P_l(\\cos\\theta)=\\frac1\\pi\\int_0^\\pi(\\cos\\theta+i\\sin\\theta\\cos\\psi)^l\\,d\\psi \\]\nを導け．\n\\item $\\hat z$ の $l$ 個のテンソル積のトレースレス対称部分を $\\{\\hat z\\cdots\\hat z\\}$ と書くと $\\{\\hat z\\cdots\\hat z\\}_{i_1\\cdots i_l}\\hat n_{i_1}\\cdots\\hat n_{i_l}=\\kappa_lP_l(\\cos\\theta)$ となる．$l=4$ についてトレースレス条件から左辺を具体的に求め，$\\kappa_4$ を決定せよ．一般の $\\kappa_l$ も予想して答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\nabla^2(\\mathbf c\\cdot\\mathbf x)^l=l(l-1)(\\mathbf c\\cdot\\mathbf c)(\\mathbf c\\cdot\\mathbf x)^{l-2}=0$；$(x+iy)^l=r^l\\sin^l\\theta e^{il\\varphi}\\propto r^lY_{ll}$．　(2) 証明（解説参照）．　(3) $n_z^4-\\frac67n_z^2+\\frac3{35}$，$\\kappa_4=\\frac8{35}$；一般に $\\kappa_l=\\dfrac{2^l(l!)^2}{(2l)!}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\partial_i(\\mathbf c\\cdot\\mathbf x)^l=lc_i(\\mathbf c\\cdot\\mathbf x)^{l-1}$，$\\partial_i\\partial_i(\\mathbf c\\cdot\\mathbf x)^l=l(l-1)c_ic_i(\\mathbf c\\cdot\\mathbf x)^{l-2}=0$．$\\mathbf c=\\hat x+i\\hat y$ で $(x+iy)^l=r^l\\sin^l\\theta\\,e^{il\\varphi}$ であり，$Y_{ll}\\propto\\sin^l\\theta e^{il\\varphi}$ だから比例する．\n(2) $\\mathbf c(\\psi)\\cdot\\mathbf c(\\psi)=1-1=0$ なので各 $\\psi$ で $(\\mathbf c\\cdot\\mathbf x)^l=(z+i\\rho\\cos(\\varphi-\\psi))^l$（$\\rho=\\sqrt{x^2+y^2}$）は調和．$\\psi$ について $[0,2\\pi]$ で平均した $F(\\mathbf x)=\\frac1{2\\pi}\\int_0^{2\\pi}(z+i\\rho\\cos(\\varphi-\\psi))^ld\\psi$ も調和で，$\\varphi$ によらず（軸対称），$l$ 次同次多項式である．軸対称な $l$ 次の調和同次多項式は $r^lP_l(\\cos\\theta)$ の定数倍しかない．$\\theta=0$ ($\\rho=0$) で $F=z^l=r^l$ だから定数は $1$．よって $P_l(\\cos\\theta)=\\frac1{2\\pi}\\int_0^{2\\pi}(\\cos\\theta+i\\sin\\theta\\cos\\psi)^ld\\psi=\\frac1\\pi\\int_0^\\pi(\\cdots)^ld\\psi$（$\\cos\\psi$ の $\\psi\\to2\\pi-\\psi$ 対称性）．例：$l=2$ で $\\cos^2\\theta-\\frac12\\sin^2\\theta=P_2$．\n(3) $\\{\\hat z^{\\otimes4}\\}\\cdot\\hat n^{\\otimes4}$ は $n_z$ と $n\\cdot n=1$ の多項式で，対応する同次多項式 $p=z^4+\\alpha z^2r^2+\\beta r^4$ が調和（トレースレス $\\iff$ 調和）．$\\nabla^2(z^4)=12z^2$，$\\nabla^2(z^2r^2)=2r^2+14z^2$，$\\nabla^2(r^4)=20r^2$ より $12+14\\alpha=0$，$2\\alpha+20\\beta=0$．$\\alpha=-\\frac67$，$\\beta=\\frac3{35}$．よって左辺 $=n_z^4-\\frac67n_z^2+\\frac3{35}$．$P_4=\\frac18(35x^4-30x^2+3)$ と比べて $\\kappa_4=\\frac8{35}$．同様に $\\kappa_2=\\frac23$，$\\kappa_3=\\frac25$（$n_z^3-\\frac35n_z=\\frac25P_3$）．最高次係数の比から $\\kappa_l=1/(\\text{$P_l$ の $x^l$ 係数})=\\dfrac{2^l(l!)^2}{(2l)!}$．"
+   }
+  ],
+  "idea": {
+   "tex": "零ノルム複素ベクトルの冪は自動的に調和で，それを回転平均すると軸対称調和多項式すなわちルジャンドル多項式の積分表示（ラプラスの第一積分）が得られる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "球面調和関数",
+   "トレースレス対称テンソル",
+   "ルジャンドル多項式",
+   "ラプラス積分",
+   "調和多項式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-080",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 3,
+  "minutes": 25,
+  "theme": "楔形領域のLaplace方程式と角の特異性",
+  "topic": "楔形領域のLaplace方程式と角の特異性",
+  "statement": {
+   "tex": "2次元極座標 $(r,\\theta)$ で，開き角 $\\alpha$（$0<\\alpha<2\\pi$）の扇形領域 $D=\\{0<r<R,\\ 0<\\theta<\\alpha\\}$ における Laplace 方程式 $\\nabla^2\\psi=0$ を考える．境界条件は\n\\[ \\psi(r,0)=\\psi(r,\\alpha)=0,\\qquad\\psi(R,\\theta)=\\lambda\\sin\\frac{\\pi\\theta}{\\alpha} \\]\n（$\\lambda$ は定数）であり，$\\psi$ は原点で有界とする．\n\\begin{enumerate}\n\\item 解 $\\psi$ を求めよ．\n\\item $|\\nabla\\psi|$ を求め，$r\\to0$ で $|\\nabla\\psi|$ が発散する $\\alpha$ の範囲を求めよ．\n\\item 電位 $\\psi$ と考えて，$\\alpha=3\\pi/2$（L字型に食い込んだ導体の角）の場合の電場の強さの $r\\to0$ でのべき依存性を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\psi=\\lambda\\left(\\dfrac rR\\right)^{\\pi/\\alpha}\\sin\\dfrac{\\pi\\theta}{\\alpha}$．　(2) $|\\nabla\\psi|=\\dfrac{\\pi\\lambda}{\\alpha R}\\left(\\dfrac rR\\right)^{\\pi/\\alpha-1}$，発散は $\\pi<\\alpha<2\\pi$．　(3) $|\\boldsymbol E|\\propto r^{-1/3}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\nabla^2=\\partial_r^2+\\frac1r\\partial_r+\\frac1{r^2}\\partial_\\theta^2$ に $\\psi=r^\\mu\\sin\\nu\\theta$ を代入すると $(\\mu^2-\\nu^2)r^{\\mu-2}\\sin\\nu\\theta=0$ より $\\mu=\\pm\\nu$．$\\theta=\\alpha$ で0になるには $\\nu=k\\pi/\\alpha$，原点で有界なら $\\mu=+\\nu$．$r=R$ の条件は $k=1$ の項だけで満たされるので\n\\[ \\psi=\\lambda\\left(\\frac rR\\right)^{\\pi/\\alpha}\\sin\\frac{\\pi\\theta}{\\alpha}. \\]\n（Laplace方程式のDirichlet問題の一意性からこれが唯一の解．）\\\\\n(2) $\\partial_r\\psi=\\frac{\\pi}{\\alpha r}\\psi$，$\\frac1r\\partial_\\theta\\psi=\\frac{\\pi\\lambda}{\\alpha r}\\left(\\frac rR\\right)^{\\pi/\\alpha}\\cos\\frac{\\pi\\theta}\\alpha$．よって\n\\[ |\\nabla\\psi|=\\frac{\\pi\\lambda}{\\alpha r}\\left(\\frac rR\\right)^{\\pi/\\alpha}=\\frac{\\pi\\lambda}{\\alpha R}\\left(\\frac rR\\right)^{\\pi/\\alpha-1}. \\]\n$r\\to0$ で発散するのは $\\pi/\\alpha-1<0$，すなわち $\\alpha>\\pi$（凹んだ角，$\\pi<\\alpha<2\\pi$）．$\\alpha=\\pi$ では一定，$\\alpha<\\pi$ では0に近づく．\\\\\n(3) $\\alpha=3\\pi/2$ では $\\pi/\\alpha-1=-1/3$ なので $|\\boldsymbol E|=|\\nabla\\psi|\\propto r^{-1/3}$．導体の内側に食い込んだ角（電場側から見て凹）で電場が発散する．"
+   }
+  ],
+  "idea": {
+   "tex": "扇形の角での変数分離解 r^{π/α} から，開き角がπを超える凹角で勾配が r^{π/α-1} で発散することが分かる（尖端放電・応力集中の数理）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $\\psi$：λ(r/R)^(π/α) sin(πθ/α)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Laplace方程式",
+   "変数分離",
+   "極座標",
+   "角の特異性",
+   "電場集中"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-081",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 3,
+  "minutes": 30,
+  "theme": "Helmholtz型Neumann問題の一意性の破れ",
+  "topic": "Helmholtz型Neumann問題の一意性の破れ",
+  "statement": {
+   "tex": "有界領域 $V$ で\n\\[ -\\nabla^2\\psi+\\kappa\\psi=\\rho(\\boldsymbol x)\\quad(V\\text{ 内}),\\qquad\\boldsymbol n\\cdot\\nabla\\psi=f(\\boldsymbol x)\\quad(\\partial V\\text{ 上}) \\]\nを考える（$\\kappa$ は実定数）．\n\\begin{enumerate}\n\\item $\\kappa>0$ なら解は（存在すれば）一意であることを示せ．$\\kappa=0$ ではどうなるか．\n\\item $V$ を一辺 $L$ の立方体 $[0,L]^3$ とする．一意性が破れる $\\kappa<0$ の値をすべて求め，そのうち0に最も近いものを答えよ．\n\\item $V$ を単位球とする．一意性が破れる $\\kappa<0$ のうち0に最も近い値は $\\kappa=-k^2$，$k$ は $\\tan k=\\dfrac{2k}{2-k^2}$ の最小正根で与えられることを示し，数値（有効数字3桁）を求めよ．球面ベッセル関数 $j_1(k r)=\\dfrac{\\sin kr}{(kr)^2}-\\dfrac{\\cos kr}{kr}$ を用いてよい．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．$\\kappa=0$ では定数の差を除いて一意．　(2) $\\kappa=-\\pi^2(l^2+m^2+n^2)/L^2$（$l,m,n$ は0以上の整数で全部0ではない），最も0に近いのは $-\\pi^2/L^2$．　(3) $k\\approx2.08$，$\\kappa\\approx-4.33$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 2解の差 $u$ は $-\\nabla^2u+\\kappa u=0$，$\\partial_nu=0$．$u$ を掛けて積分し，$\\int_Vu\\nabla^2u\\,dV=\\oint u\\,\\partial_nu\\,dS-\\int_V|\\nabla u|^2dV$ を使うと\n\\[ \\int_V\\left(|\\nabla u|^2+\\kappa u^2\\right)dV=0. \\]\n$\\kappa>0$ なら両項非負なので $u\\equiv0$．$\\kappa=0$ では $\\nabla u=0$ で $u$ は定数となり，解は定数の差を除いて一意（このとき解の存在には $\\int_V\\rho\\,dV=-\\oint f\\,dS$ が必要）．\\\\\n(2) 一意性が破れるのは，$\\nabla^2u=\\kappa u=-k^2u$，$\\partial_nu=0$ が非自明解をもつとき，すなわち $-\\kappa$ が Neumann ラプラシアンの固有値のとき．立方体では変数分離で $u=\\cos\\frac{l\\pi x}L\\cos\\frac{m\\pi y}L\\cos\\frac{n\\pi z}L$，$k^2=\\pi^2(l^2+m^2+n^2)/L^2$．$\\kappa<0$ では $(l,m,n)\\ne(0,0,0)$．最も0に近いのは $(1,0,0)$ などで $\\kappa=-\\pi^2/L^2$．\\\\\n(3) 単位球の Neumann 固有関数は $u=j_l(kr)Y_{lm}$ で条件 $j_l'(k)=0$．$l=0$：$j_0'=-j_1$ の最小正零点は $\\tan k=k$ の根 $k\\approx4.493$．$l=1$：$j_1(x)=\\sin x/x^2-\\cos x/x$ を微分して\n\\[ j_1'(x)=\\frac{\\cos x}{x^2}-\\frac{2\\sin x}{x^3}+\\frac{\\sin x}{x}+\\frac{\\cos x}{x^2}=\\frac{x^2\\sin x+2x\\cos x-2\\sin x}{x^3}, \\]\n$j_1'(k)=0\\iff(k^2-2)\\sin k+2k\\cos k=0\\iff\\tan k=\\frac{2k}{2-k^2}$．最小正根は $k\\approx2.0816$．$l=2$ の最小零点は $\\approx3.342$ でより大きく，$l$ が大きいほど零点は大きくなるので，0に最も近い値は $\\kappa=-k^2\\approx-4.33$．"
+   }
+  ],
+  "idea": {
+   "tex": "エネルギー積分で一意性を示す議論は κ>0 で成立し，κ<0 では Neumann 固有値に一致したとき非自明解が現れ一意性が破れる（共鳴）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "一意性",
+   "Neumann境界条件",
+   "Helmholtz方程式",
+   "固有値",
+   "球面ベッセル関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-082",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 3,
+  "minutes": 30,
+  "theme": "平均値性質と調和関数の増大度",
+  "topic": "平均値性質と調和関数の増大度",
+  "statement": {
+   "tex": "$\\mathbb R^3$ の調和関数 $\\psi$ について，任意の点 $\\boldsymbol a$ と半径 $r$ の球面 $S_r(\\boldsymbol a)$ 上の平均値が $\\psi(\\boldsymbol a)$ に等しいこと（球面平均値性質）は既知とする．\n\\begin{enumerate}\n\\item 球 $B_r(\\boldsymbol a)$ 上の体積平均も $\\psi(\\boldsymbol a)$ に等しいことを示し，さらに\n\\[ \\nabla\\psi(\\boldsymbol a)=\\frac{3}{4\\pi r^3}\\oint_{S_r(\\boldsymbol a)}\\psi\\,\\boldsymbol n\\,dS \\]\nを示せ．これから $|\\nabla\\psi(\\boldsymbol a)|\\le\\dfrac3r\\sup_{S_r(\\boldsymbol a)}|\\psi|$ を導け．\n\\item ある $C>0$ と $0\\le\\beta<1$ について $|\\psi(\\boldsymbol x)|\\le C(1+|\\boldsymbol x|)^\\beta$ が全空間で成り立つなら，$\\psi$ は定数であることを示せ．\n\\item $\\beta=1$ では(2)の結論が成り立たないことを例で示せ．また $\\psi=x^2-y^2+z$，$\\boldsymbol a=(0.2,0.1,0.3)$ の場合に(1)の積分公式が正しい勾配を与えることを確かめよ（$\\nabla\\psi(\\boldsymbol a)$ の値を答えよ）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) 証明（解説参照）．　(3) 例：$\\psi=z$（$\\beta=1$ で満たすが非定数）；$\\nabla\\psi(\\boldsymbol a)=(0.4,-0.2,1)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 球面平均 $\\psi(\\boldsymbol a)=\\frac1{4\\pi s^2}\\oint_{S_s}\\psi\\,dS$ に $4\\pi s^2$ を掛けて $s$ について0から $r$ まで積分すると $\\frac{4\\pi r^3}{3}\\psi(\\boldsymbol a)=\\int_{B_r}\\psi\\,dV$．\\\\\n各 $\\partial_i\\psi$ も調和なので，体積平均性質と発散定理より\n\\[ \\partial_i\\psi(\\boldsymbol a)=\\frac{3}{4\\pi r^3}\\int_{B_r}\\partial_i\\psi\\,dV=\\frac{3}{4\\pi r^3}\\oint_{S_r}\\psi\\,n_i\\,dS. \\]\n$\\boldsymbol e$ を任意の単位ベクトルとして $|\\boldsymbol e\\cdot\\nabla\\psi|\\le\\frac3{4\\pi r^3}\\sup|\\psi|\\cdot4\\pi r^2=\\frac3r\\sup_{S_r}|\\psi|$．$\\boldsymbol e$ を勾配方向にとれば結論．\\\\\n(2) 任意の $\\boldsymbol a$ と $r>0$ で，$S_r(\\boldsymbol a)$ 上 $|\\boldsymbol x|\\le|\\boldsymbol a|+r$ より\n\\[ |\\nabla\\psi(\\boldsymbol a)|\\le\\frac3rC(1+|\\boldsymbol a|+r)^\\beta\\xrightarrow{r\\to\\infty}0\\quad(\\beta<1). \\]\nよって $\\nabla\\psi\\equiv\\boldsymbol0$，$\\psi$ は定数（Liouvilleの定理の一般化；$\\beta=0$ が有界の場合）．\\\\\n(3) $\\psi=z$ は調和で $|z|\\le1+|\\boldsymbol x|$（$\\beta=1$）だが定数でない．このとき評価は $\\frac3r(1+|\\boldsymbol a|+r)\\to3$ で0に近づかない．\\\\\n確認：$\\psi=x^2-y^2+z$ は調和で $\\nabla\\psi=(2x,-2y,1)$，$\\boldsymbol a$ で $(0.4,-0.2,1)$．$\\boldsymbol x=\\boldsymbol a+r\\boldsymbol n$ を代入すると，$\\oint\\psi n_i\\,dS$ で残るのは $\\boldsymbol n$ の1次の項だけで，$\\psi$ の1次部分 $r\\,\\boldsymbol n\\cdot\\nabla\\psi(\\boldsymbol a)$ から $\\oint n_in_j\\,dS=\\frac{4\\pi r^2}{3}\\delta_{ij}$ により $\\frac{4\\pi r^3}{3}\\partial_i\\psi(\\boldsymbol a)$（2次項 $r^2(n_x^2-n_y^2)$ は $n_i$ と掛けて奇関数で0）．$\\frac3{4\\pi r^3}$ を掛けて $(0.4,-0.2,1)$ を得る．"
+   }
+  ],
+  "idea": {
+   "tex": "平均値性質を微分すると勾配の積分表示と 3/r の評価が得られ，有界性より弱い劣線形増大でも調和関数は定数になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "調和関数",
+   "平均値の定理",
+   "Liouvilleの定理",
+   "勾配評価"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-083",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 3,
+  "minutes": 30,
+  "theme": "φ⁶ 模型のキンク：ボゴモルニ方程式で解とエネルギー 1/4 を求める",
+  "topic": "φ⁶ 模型のキンク：ボゴモルニ方程式で解とエネルギー 1/4 を求める",
+  "statement": {
+   "tex": "$\\mathcal L=\\frac12(\\phi_t^2-\\phi_x^2)-U(\\phi)$，$U=\\frac12\\phi^2(1-\\phi^2)^2$ を考える．\n\\begin{enumerate}\n\\item $U=\\frac12(W')^2$ となる $W(\\phi)$ を求めよ．\n\\item ボゴモルニ方程式 $\\phi_x=W'$ を解き，$0$ から $1$ へのキンクを求めよ．\n\\item キンクのエネルギーを求め，何種類のキンクがあるかを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $W=\\frac{\\phi^2}2-\\frac{\\phi^4}4$　(2) $\\phi=\\frac{1}{\\sqrt{1+e^{-2(x-c)}}}$　(3) $E=W(1)-W(0)=\\frac14$；$0\\to\\pm1$ と逆向きの計4種類"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\frac{d\\phi}{\\phi(1-\\phi^2)}=dx$ を部分分数で積分．\n\n(3) $E\\ge|W(\\phi(\\infty))-W(\\phi(-\\infty))|$．$-1\\to1$ を直接結ぶ静的解はない．"
+   }
+  ],
+  "idea": {
+   "tex": "ボゴモルニの方法はポテンシャルの形によらない．原題のサイン・ゴルドンを，真空が3つある φ⁶ 模型にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $W$：φ^2/2-φ^4/4\n(2) $\\phi$：1/sqrt(1+e^(-2(x-c)))\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "キンク",
+   "ボゴモルニ不等式",
+   "φ6模型",
+   "トポロジカル電荷"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-084",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 3,
+  "minutes": 30,
+  "theme": "複素スカラーの実キンクは虚方向に不安定：成長率 λa",
+  "topic": "複素スカラーの実キンクは虚方向に不安定：成長率 λa",
+  "statement": {
+   "tex": "$\\mathcal L=\\frac12|\\phi_t|^2-\\frac12|\\phi_x|^2-\\frac12\\lambda^2(a^2-|\\phi|^2)^2$，$\\phi_0=a\\tanh(\\lambda ax)$ とする．\n\\begin{enumerate}\n\\item $\\phi=\\phi_0+i\\eta$ の $\\eta$ の線形方程式を求めよ．\n\\item $\\eta=\\mathrm{sech}(\\alpha x)e^{\\omega t}$ が解となる $\\alpha,\\omega$ を求めよ．\n\\item $a=2$，$\\lambda=1/2$ で成長率を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\eta_{tt}-\\eta_{xx}=2\\lambda^2a^2\\,\\mathrm{sech}^2(\\lambda ax)\\,\\eta$　(2) $\\alpha=\\omega=\\lambda a$　(3) $1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $(\\mathrm{sech}\\,\\alpha x)''=\\alpha^2\\mathrm{sech}-2\\alpha^2\\mathrm{sech}^3$ を代入し，$\\mathrm{sech}$ と $\\mathrm{sech}^3$ の係数を比べる．"
+   }
+  ],
+  "idea": {
+   "tex": "実キンクは複素方向に「ほどける」．原題の不安定性を，成長率の具体的な値まで求めさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $\\alpha$：λa ; $\\omega$：λa\n(3) 1"
+  },
+  "methods": [],
+  "tags": [
+   "キンク",
+   "線形安定性",
+   "ペシュル＝テラーポテンシャル"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-085",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ベックルンド変換 b = 2 のキンクの速さ 3/5 と，キンク・反キンク解の確認",
+  "topic": "ベックルンド変換 b = 2 のキンクの速さ 3/5 と，キンク・反キンク解の確認",
+  "statement": {
+   "tex": "$\\phi_{xx}-\\phi_{tt}=\\sin\\phi$，$\\tau=\\frac{x+t}2$，$\\rho=\\frac{x-t}2$ のベックルンド変換 $\\partial_\\rho(\\phi_1-\\phi_0)=2b\\sin\\frac{\\phi_1+\\phi_0}2$，$\\partial_\\tau(\\phi_1+\\phi_0)=\\frac2b\\sin\\frac{\\phi_1-\\phi_0}2$ を考える．\n\\begin{enumerate}\n\\item $\\phi_0=0$ から $\\phi_1$ を求め，速さ $v$ とローレンツ因子を $b$ で表せ．\n\\item $b=2$ のときの $v$ を求めよ．\n\\item $\\phi=4\\arctan\\frac{v\\cosh(\\gamma x)}{\\sinh(\\gamma vt)}$（$\\gamma=(1-v^2)^{-1/2}$）が $v=1/2$ で方程式を満たすことを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\phi_1=4\\arctan\\exp(b\\rho+\\tau/b)$，$v=\\frac{b^2-1}{b^2+1}$，$\\gamma=\\frac12(b+b^{-1})$　(2) $v=\\frac35$（$\\gamma=\\frac54$）　(3) 残差 $0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 指数 $=\\frac{b+b^{-1}}2x-\\frac{b-b^{-1}}2t=\\gamma(x-vt)$．"
+   }
+  ],
+  "idea": {
+   "tex": "ベックルンド変換のパラメータはソリトンの速さを決める．原題の構成から，速さと $b$ の関係を読み取らせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $v$：3/5\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ベックルンド変換",
+   "サイン・ゴルドン方程式",
+   "ソリトン",
+   "ローレンツ因子"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-086",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 3,
+  "minutes": 30,
+  "theme": "O(3) σ模型のランプ u = (z²+1)/(z−2) の次数とエネルギー 8π",
+  "topic": "O(3) σ模型のランプ u = (z²+1)/(z−2) の次数とエネルギー 8π",
+  "statement": {
+   "tex": "$\\phi:\\mathbb R^2\\to S^2$ を立体射影の座標 $u(z)$ で表すと，正則な $u$ のエネルギーは $E=\\int\\frac{4|u'|^2}{(1+|u|^2)^2}d^2x$ である．\n\\begin{enumerate}\n\\item $u=\\frac{z^2+1}{z-2}$ の写像度を，$u=w$ の逆像の数から求めよ．\n\\item $E=4\\pi N$ から $E$ を求めよ．\n\\item $u=\\bar z$ のときの写像度とエネルギーを求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2$　(2) $8\\pi$（数値積分 $E/4\\pi=1.99997$）　(3) $-1$，$4\\pi$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $z^2+1=w(z-2)$ は一般の $w$ で2つの解．有理関数の次数は分子・分母の次数の大きい方．"
+   }
+  ],
+  "idea": {
+   "tex": "正則写像のエネルギーは写像度だけで決まる．原題の多項式を有理関数にし，数値積分で確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 2\n(2) 8π\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "シグマ模型",
+   "ランプ",
+   "正則写像",
+   "写像度"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-087",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 3,
+  "minutes": 30,
+  "theme": "mKdV のキンク v = k tanh k(x + 2k²t) を2通りのミウラ変換で KdV に送る",
+  "topic": "mKdV のキンク v = k tanh k(x + 2k²t) を2通りのミウラ変換で KdV に送る",
+  "statement": {
+   "tex": "$v_t-6v^2v_x+v_{xxx}=0$ を考える．\n\\begin{enumerate}\n\\item $v=k\\tanh(k(x+2k^2t))$ が解であることを示せ．\n\\item $u=v^2+v_x$ と $u=v^2-v_x$ を求めよ．\n\\item それぞれが KdV の解であることを確かめ，物理的に解釈せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 成り立つ　(2) $k^2$；$k^2(1-2\\,\\mathrm{sech}^2(k(x+2k^2t)))$　(3) 定数解と，背景 $k^2$ 上のソリトン"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) 背景 $k^2$ のガリレイ変換で，速さ $4k^2$ のソリトンが $-2k^2$ だけずれて見える．"
+   }
+  ],
+  "idea": {
+   "tex": "ミウラ変換の符号の選び方で異なる解が出る．原題の一般の証明を，具体例で比べさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ミウラ変換",
+   "mKdV方程式",
+   "KdV方程式",
+   "ソリトン"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-088",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 3,
+  "minutes": 35,
+  "theme": "χ₁ = 2, χ₂ = 1 の2ソリトンの衝突による位置のずれ (1/χ₁)log 3",
+  "topic": "χ₁ = 2, χ₂ = 1 の2ソリトンの衝突による位置のずれ (1/χ₁)log 3",
+  "statement": {
+   "tex": "$u=-2\\partial_x^2\\log\\tau$，$\\tau=1+e^{\\eta_1}+e^{\\eta_2}+\\alpha_{12}e^{\\eta_1+\\eta_2}$，$\\eta_i=2\\chi_ix-8\\chi_i^3t$，$\\alpha_{12}=\\left(\\frac{\\chi_1-\\chi_2}{\\chi_1+\\chi_2}\\right)^2$ とする．$\\chi_1=2$，$\\chi_2=1$．\n\\begin{enumerate}\n\\item $t\\to-\\infty$ と $t\\to+\\infty$ で速いソリトンの中心 $x-16t$ を求めよ．\n\\item 衝突による位置のずれを求めよ．\n\\item 遅いソリトンのずれの向きを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0$；$\\frac1{2\\chi_1}\\log\\frac1{\\alpha_{12}}=\\frac{\\log3}2$　(2) 前方に $\\frac1{\\chi_1}\\log\\frac{\\chi_1+\\chi_2}{\\chi_1-\\chi_2}=0.549$　(3) 後方"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $t\\to+\\infty$ で $e^{\\eta_2}$ が支配し，$\\tau\\approx e^{\\eta_2}(1+\\alpha_{12}e^{\\eta_1})$．数値でも $0.549$．"
+   }
+  ],
+  "idea": {
+   "tex": "ソリトンは形を保って通り抜けるが位置がずれる．原題の一般式を数値で確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "2ソリトン解",
+   "位相のずれ",
+   "KdV方程式"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-089",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 3,
+  "minutes": 30,
+  "theme": "−12 sech²x の束縛状態 −9, −4, −1：因数分解の繰り返し",
+  "topic": "−12 sech²x の束縛状態 −9, −4, −1：因数分解の繰り返し",
+  "statement": {
+   "tex": "$V_\\ell=-\\ell(\\ell+1)\\mathrm{sech}^2x$ を考える．\n\\begin{enumerate}\n\\item $\\ell=3$ の束縛状態のエネルギーを求めよ．\n\\item 基底状態の波動関数を求めよ．\n\\item 数値対角化で確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-9,-4,-1$　(2) $\\mathrm{sech}^3x$　(3) $-9.000,-4.000,-1.000$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $C=\\partial_x+3\\tanh x$ で $C^\\dagger C=-\\partial_x^2-12\\,\\mathrm{sech}^2x+9$．$CC^\\dagger$ は $V_2$ に $+9-4$ を足したもの．"
+   }
+  ],
+  "idea": {
+   "tex": "因数分解を繰り返すと反射のないポテンシャルの束縛状態がすべて求まる．原題の $\\ell=2$ を $\\ell=3$ にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "反射のないポテンシャル",
+   "因数分解法",
+   "束縛状態",
+   "超対称量子力学"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-090",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 3,
+  "minutes": 30,
+  "theme": "リッカチの漸化式で S₅ を求め，ソリトンの ∫S₃ を計算する",
+  "topic": "リッカチの漸化式で S₅ を求め，ソリトンの ∫S₃ を計算する",
+  "statement": {
+   "tex": "$S_1=-u$，$S_{n+1}=S_n'+\\sum_{m=1}^{n-1}S_mS_{n-m}$ とする．\n\\begin{enumerate}\n\\item $S_5$ を求めよ．\n\\item $u=-2\\,\\mathrm{sech}^2x$ で $\\int S_3dx$ を求めよ．\n\\item $\\int S_2dx$ と $\\int S_4dx$ が自明な理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $S_5=-u_{xxxx}+6uu_{xx}+5u_x^2-2u^3$　(2) $\\int u^2dx=\\frac{16}3$　(3) 全微分なので $0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\int\\mathrm{sech}^4x\\,dx=\\frac43$．"
+   }
+  ],
+  "idea": {
+   "tex": "奇数番目だけが非自明な保存量を与える．原題の漸化式を一段進め，具体的な値を求めさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $\\int u^2dx$：16/3\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "保存量",
+   "リッカチ方程式",
+   "KdV方程式"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-091",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 3,
+  "minutes": 35,
+  "theme": "KdV のクノイダル波の周期 2√2 K(m)/√(e₁ − e₃)",
+  "topic": "KdV のクノイダル波の周期 2√2 K(m)/√(e₁ − e₃)",
+  "statement": {
+   "tex": "進行波 $f'^2=2(f-e_1)(f-e_2)(f-e_3)$（$e_3<e_2<e_1$）を考える．\n\\begin{enumerate}\n\\item $f$ が振動する範囲を述べよ．\n\\item 周期を楕円積分 $K(m)$ で表せ．\n\\item $e_1=1$，$e_2=0$，$e_3=-2$ で周期を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $e_3\\le f\\le e_2$　(2) $\\frac{2\\sqrt2K(m)}{\\sqrt{e_1-e_3}}$，$m=\\frac{e_2-e_3}{e_1-e_3}$　(3) $3.313$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $2\\int_{e_3}^{e_2}\\frac{df}{\\sqrt{2(e_1-f)(e_2-f)(f-e_3)}}$．$e_2\\to e_1$ で周期が発散しソリトンになる．"
+   }
+  ],
+  "idea": {
+   "tex": "静止解の積分は楕円関数を与える．原題の一般論を周期の公式にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 3.313"
+  },
+  "methods": [],
+  "tags": [
+   "有限帯域解",
+   "クノイダル波",
+   "楕円積分",
+   "KdV方程式"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-092",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 3,
+  "minutes": 30,
+  "theme": "u_t + uu_x + u_xxx = 0 のリー点対称性と交換関係",
+  "topic": "u_t + uu_x + u_xxx = 0 のリー点対称性と交換関係",
+  "statement": {
+   "tex": "$u_t+uu_x+u_{xxx}=0$ と $V_1=\\partial_x$，$V_2=\\partial_t$，$V_3=\\partial_u+\\alpha t\\partial_x$，$V_4=\\beta x\\partial_x+\\gamma t\\partial_t+\\delta u\\partial_u$ を考える．\n\\begin{enumerate}\n\\item 対称性となる $\\alpha$ と $(\\beta,\\gamma,\\delta)$（$\\beta=1$）を求めよ．\n\\item 交換子をすべて求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\alpha=1$；$(1,3,-2)$　(2) $[V_1,V_4]=V_1$，$[V_2,V_4]=3V_2$，$[V_3,V_4]=-2V_3$，$[V_2,V_3]=V_1$，$[V_1,V_2]=[V_1,V_3]=0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\tilde u(x,t)=u(x-\\varepsilon t,t)+\\varepsilon$ が解．$x\\to cx$，$t\\to c^3t$，$u\\to c^{-2}u$．"
+   }
+  ],
+  "idea": {
+   "tex": "係数の符号が変わるとガリレイ変換の向きも変わる．原題の KdV を別の規格化にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $\\alpha$：1 ; (1, 3, -2)\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "リー点対称性",
+   "KdV方程式",
+   "ガリレイ変換",
+   "スケーリング"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-093",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 3,
+  "minutes": 35,
+  "theme": "収束型 mKdV v_t + 6v²v_x + v_xxx = 0 から第2パンルヴェ方程式",
+  "topic": "収束型 mKdV v_t + 6v²v_x + v_xxx = 0 から第2パンルヴェ方程式",
+  "statement": {
+   "tex": "$v_t+6v^2v_x+v_{xxx}=0$ を考える．\n\\begin{enumerate}\n\\item スケーリング対称性 $(c^\\alpha v,c^\\beta x,c^\\gamma t)$ を求めよ．\n\\item $v=(3t)^{-1/3}w(z)$，$z=x(3t)^{-1/3}$ を代入して $w$ の3階の方程式を求めよ．\n\\item 1回積分してパンルヴェ方程式を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(\\alpha,\\beta,\\gamma)=(-1,1,3)$　(2) $w^{(3)}+6w^2w'-zw'-w=0$　(3) $w''=-2w^3+zw+\\text{定数}$（第2パンルヴェ）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $zw'+w=(zw)'$．"
+   }
+  ],
+  "idea": {
+   "tex": "相似解はパンルヴェ方程式を与える．原題の符号を変え，2w³ の符号の違いを確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $(\\alpha,\\beta,\\gamma)$：(-1, 1, 3)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "パンルヴェ方程式",
+   "mKdV方程式",
+   "相似解"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-094",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 3,
+  "minutes": 30,
+  "theme": "サイン・ゴルドンの相似解 zF″ + F′ = sin F と小振幅のベッセル解",
+  "topic": "サイン・ゴルドンの相似解 zF″ + F′ = sin F と小振幅のベッセル解",
+  "statement": {
+   "tex": "$\\varphi_{\\rho\\tau}=\\sin\\varphi$ で $\\varphi=F(z)$，$z=\\rho\\tau$ とする．\n\\begin{enumerate}\n\\item $F$ の方程式を求めよ．\n\\item $|F|\\ll1$ で線形化し，$z=0$ で正則な解を求めよ．\n\\item $w=e^{iF}$ とおくと何型のパンルヴェ方程式になるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $zF''+F'=\\sin F$　(2) $F=cI_0(2\\sqrt z)$　(3) 第3パンルヴェ"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $zF''+F'-F=0$ は $s=2\\sqrt z$ で変形ベッセル方程式．"
+   }
+  ],
+  "idea": {
+   "tex": "相似解は小振幅でベッセル関数になる．原題の帰着に，線形化した解を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "サイン・ゴルドン方程式",
+   "相似解",
+   "パンルヴェ方程式",
+   "ベッセル関数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-095",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 3,
+  "minutes": 30,
+  "theme": "u″ = 0 の射影的対称性 x²∂ₓ + xu∂ᵤ を第2延長で確かめる",
+  "topic": "u″ = 0 の射影的対称性 x²∂ₓ + xu∂ᵤ を第2延長で確かめる",
+  "statement": {
+   "tex": "$V=\\xi\\partial_x+\\eta\\partial_u$ とする．\n\\begin{enumerate}\n\\item 第2延長の係数 $\\phi^{xx}=D_x\\phi^x-u_{xx}D_x\\xi$ を書け．\n\\item $\\xi=x^2$，$\\eta=xu$ が $u''=0$ の対称性であることを示せ．\n\\item $u''=0$ の対称性の全8個の生成子を挙げよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 公式通り　(2) $u_{xx}=0$ で $\\phi^{xx}=0$　(3) $\\partial_x,\\partial_u,x\\partial_x,u\\partial_x,x\\partial_u,u\\partial_u,x^2\\partial_x+xu\\partial_u,xu\\partial_x+u^2\\partial_u$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\phi^x=u+xu_x-2xu_x=u-xu_x$，$D_x\\phi^x=u_x-u_x-xu_{xx}$．"
+   }
+  ],
+  "idea": {
+   "tex": "直線を直線に写す射影変換が対称性になる．原題の一般論を，1つの生成子で確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "リー点対称性",
+   "延長",
+   "射影変換",
+   "sl(3)"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "PM-06-012",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -3083,6 +4758,57 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-06-096",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-06",
+  "level": 4,
+  "minutes": 40,
+  "theme": "ワームホール上のサイン・ゴルドンの静的キンク：φ(0) = π の傾きを射撃法で求める",
+  "topic": "ワームホール上のサイン・ゴルドンの静的キンク：φ(0) = π の傾きを射撃法で求める",
+  "statement": {
+   "tex": "$ds^2=dt^2-dr^2-(r^2+a^2)d\\omega^2$ 上の静的な方程式 $\\phi''+\\frac{2r}{r^2+a^2}\\phi'-\\sin\\phi=0$ を考える．\n\\begin{enumerate}\n\\item $\\phi(r)$ が解なら $2\\pi-\\phi(-r)$ も解であることを示せ．\n\\item $\\phi(0)=\\pi$，$\\phi(\\infty)=2\\pi$ のキンクの $\\phi'(0)$ を，$a=1$ で射撃法により求めよ．\n\\item $a\\to\\infty$ の極限の値を求め，$a=3$ の数値と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $r\\to-r$ で摩擦項の符号が反転し，$\\sin(2\\pi-\\phi)=-\\sin\\phi$ で打ち消す　(2) $\\phi'(0)\\approx3.38$　(3) $2$（平らなキンク $4\\arctan e^r$）；$a=3$ で $2.26$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $r>0$ では摩擦でエネルギーを失うので，平らな場合より大きな初速が要る．"
+   }
+  ],
+  "idea": {
+   "tex": "ワームホールの喉では摩擦の向きが変わり，キンクが存在できる．原題の存在の議論を，射撃法で具体的に求めさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "サイン・ゴルドン方程式",
+   "ワームホール",
+   "射撃法",
+   "キンク"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false

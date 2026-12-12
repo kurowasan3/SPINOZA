@@ -510,6 +510,471 @@
   }
  },
  {
+  "id": "GR-04-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 2,
+  "minutes": 30,
+  "theme": "非対称なばね振動子からの四重極放射",
+  "topic": "非対称なばね振動子からの四重極放射",
+  "statement": {
+   "tex": "質量 $m_1,m_2$ の2質点がばねでつながれ，$x$ 軸上で振動している．重心は静止し，質点間距離は $d(t)=D+a\\cos\\omega t$（$0<a<D$）である．四重極公式\n\\[ P=\\frac{G}{5c^5}\\Big\\langle\\dddot{Q}_{ij}\\dddot{Q}_{ij}\\Big\\rangle,\\qquad Q_{ij}=\\int\\rho\\Big(x_ix_j-\\frac13\\delta_{ij}r^2\\Big)d^3x \\]\nを用いる（$\\langle\\ \\rangle$ は時間平均）．換算質量を $\\mu=m_1m_2/(m_1+m_2)$ とする．\n\\begin{enumerate}\n\\item 平均放射パワー $P$ を求めよ．\n\\item 放射のうち角振動数 $\\omega$ の成分と $2\\omega$ の成分のパワー比を求めよ．\n\\item 1周期で失われる振動エネルギーの割合 $\\Delta E/E$（$E=\\frac12\\mu a^2\\omega^2$）を求め，$\\mu=1.0\\times10^3$ kg，$D=1.0$ m，$a=0.10$ m，$\\omega=2\\pi\\times10$ s$^{-1}$ での値と，エネルギーの減衰時間 $E/P$ を見積もれ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P=\\dfrac{4G}{15c^5}\\mu^2a^2\\omega^6(D^2+4a^2)$．\n(2) $(2\\omega\\text{成分}):(\\omega\\text{成分})=4a^2:D^2$．\n(3) $\\dfrac{\\Delta E}{E}=\\dfrac{16\\pi}{15}\\dfrac{G\\mu\\omega^3}{c^5}(D^2+4a^2)\\approx2.4\\times10^{-44}$，$E/P\\approx4\\times10^{42}$ s（約 $10^{35}$ 年）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 重心系で $x_1=\\frac{m_2}{M}d,\\ x_2=-\\frac{m_1}{M}d$ なので $I_{xx}=m_1x_1^2+m_2x_2^2=\\mu d^2$，他の $I_{ij}=0$．$Q_{xx}=\\frac23\\mu d^2$，$Q_{yy}=Q_{zz}=-\\frac13\\mu d^2$ より $\\dddot Q_{ij}\\dddot Q_{ij}=\\big(\\frac49+\\frac19+\\frac19\\big)\\mu^2\\big(\\dddot{d^2}\\big)^2=\\frac23\\mu^2\\big(\\dddot{d^2}\\big)^2$．\n$d^2=D^2+\\frac{a^2}{2}+2Da\\cos\\omega t+\\frac{a^2}{2}\\cos2\\omega t$ より\n\\[ \\dddot{d^2}=2Da\\omega^3\\sin\\omega t+4a^2\\omega^3\\sin2\\omega t,\\qquad \\Big\\langle\\big(\\dddot{d^2}\\big)^2\\Big\\rangle=2D^2a^2\\omega^6+8a^4\\omega^6. \\]\n$P=\\frac{G}{5c^5}\\cdot\\frac23\\mu^2\\cdot2a^2\\omega^6(D^2+4a^2)=\\frac{4G}{15c^5}\\mu^2a^2\\omega^6(D^2+4a^2)$．\n\n(2) 交差項は平均で消えるので，$\\omega$ 成分 $\\propto\\frac12(2Da)^2=2D^2a^2$，$2\\omega$ 成分 $\\propto\\frac12(4a^2)^2=8a^4$．比は $8a^4:2D^2a^2=4a^2:D^2$．振幅が $D/2$ を超えると倍振動の放射が優勢になる．\n\n(3) $\\frac{\\Delta E}{E}=\\frac{P\\cdot2\\pi/\\omega}{\\frac12\\mu a^2\\omega^2}=\\frac{16\\pi}{15}\\frac{G\\mu\\omega^3}{c^5}(D^2+4a^2)$．（等質量 $m_1=m_2=M_0$ では $\\mu=M_0/2$ となり既知の結果に一致．）\n数値：$\\omega^3=(62.8)^3\\approx2.48\\times10^5$，$c^5\\approx2.43\\times10^{42}$，$D^2+4a^2=1.04$ より\n\\[ \\frac{\\Delta E}{E}\\approx\\frac{16\\pi}{15}\\times\\frac{6.67\\times10^{-11}\\times10^3\\times2.48\\times10^5}{2.43\\times10^{42}}\\times1.04\\approx2.4\\times10^{-44}. \\]\n$E=\\frac12\\mu a^2\\omega^2\\approx2.0\\times10^4$ J，$P\\approx4.7\\times10^{-39}$ W，$E/P\\approx4\\times10^{42}$ s $\\approx1\\times10^{35}$ 年．実験室の振動子からの重力放射は全く無視できる．"
+   }
+  ],
+  "idea": {
+   "tex": "非対称な2体振動子でも四重極は換算質量だけで決まり，振幅に比例した倍振動成分が放射に現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $P$：(4G/(15c^5))μ^2a^2ω^6(D^2+4a^2)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力波",
+   "四重極公式",
+   "振動子",
+   "換算質量",
+   "放射パワー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-022",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 2,
+  "minutes": 25,
+  "theme": "中性子星のX線線と落下観測者",
+  "topic": "中性子星のX線線と落下観測者",
+  "statement": {
+   "tex": "質量 $M$，半径 $R$ の中性子星表面の鉄原子がその場でエネルギー $E_0$ の X 線を動径外向きに放出する．\n\\begin{enumerate}\n\\item 遠方で観測された線のエネルギーが $E_\\infty=0.77E_0$ であった．コンパクトネス $2GM/(Rc^2)$ を求め，$M=1.4M_\\odot$（$2GM_\\odot/c^2=2.95\\,\\mathrm{km}$）なら $R$ はいくらか．\n\\item 無限遠で静止状態から動径方向に自由落下してくる観測者が，半径 $r$ でこの X 線を受け取るときのエネルギーが\n\\[ E_{\\rm ff}(r)=\\frac{E_0\\sqrt{1-2GM/(Rc^2)}}{1-\\sqrt{2GM/(rc^2)}} \\]\nとなることを示せ．\n\\item $M=1.4M_\\odot$，$R=12\\,\\mathrm{km}$，$E_0=6.4\\,\\mathrm{keV}$ のとき，$E_\\infty$，$E_{\\rm ff}(2R)$，$E_{\\rm ff}(R)$（表面直前）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.407$，$R\\approx10.2\\,\\mathrm{km}$．　(2) 証明（解説参照）．　(3) $E_\\infty\\approx5.18$ keV，$E_{\\rm ff}(2R)\\approx8.86$ keV，$E_{\\rm ff}(R)\\approx12.5$ keV．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $E_\\infty=E_0\\sqrt{1-2GM/Rc^2}$ より $2GM/(Rc^2)=1-0.77^2=0.407$．$R=1.4\\times2.95/0.407\\approx10.2$ km．\n(2) 半径 $r$ の静止（シェル）観測者が受け取るエネルギーは $E_{\\rm sh}=E_0\\sqrt{\\frac{1-2GM/Rc^2}{1-2GM/rc^2}}$．落下観測者はシェル観測者に対し内向きに速さ $v$ で動く．$E/m=1$ の落下では $E/m=\\gamma\\sqrt{1-2GM/rc^2}=1$ から $v=\\sqrt{2GM/rc^2}\\equiv\\beta$．外向きの光子を正面から受けるので Doppler 青方偏移 $\\sqrt{(1+\\beta)/(1-\\beta)}$．$1-2GM/rc^2=(1-\\beta)(1+\\beta)$ より\n\\[ E_{\\rm ff}=E_0\\frac{\\sqrt{1-2GM/Rc^2}}{\\sqrt{(1-\\beta)(1+\\beta)}}\\sqrt{\\frac{1+\\beta}{1-\\beta}}=\\frac{E_0\\sqrt{1-2GM/Rc^2}}{1-\\beta}. \\]\n(3) $2GM/c^2=4.135$ km，$2GM/(Rc^2)=0.3446$．$E_\\infty=6.4\\sqrt{0.6554}=5.18$ keV．$r=2R$：$\\beta=\\sqrt{0.1723}=0.4151$，$E_{\\rm ff}=5.18/0.5849=8.86$ keV．$r=R$：$\\beta=0.5870$，$E_{\\rm ff}=5.18/0.4130=12.5$ keV（$=E_0\\sqrt{(1+\\beta)/(1-\\beta)}$ と一致）．"
+   }
+  ],
+  "idea": {
+   "tex": "重力赤方偏移の逆問題でコンパクトネスを決め，さらに落下観測者ではDoppler因子と重力因子がきれいに1/(1−β)にまとまることを発見させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力赤方偏移",
+   "中性子星",
+   "Doppler効果",
+   "シェル観測者",
+   "自由落下"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-023",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 2,
+  "minutes": 25,
+  "theme": "点質量レンズの増光率",
+  "topic": "点質量レンズの増光率",
+  "statement": {
+   "tex": "点質量の重力レンズのレンズ方程式 $\\beta=\\theta-\\theta_E^2/\\theta$（$\\beta$：光源の真の角位置，$\\theta$：像の角位置，$\\theta_E$：Einstein 角）を考える．$u\\equiv\\beta/\\theta_E$ とする．\n\\begin{enumerate}\n\\item 2つの像の位置 $\\theta_\\pm$ を求めよ．\n\\item 軸対称レンズの増光率は $\\mu=\\dfrac{\\theta}{\\beta}\\dfrac{d\\theta}{d\\beta}$ である．$\\mu_\\pm=\\left[1-(\\theta_E/\\theta_\\pm)^4\\right]^{-1}$ を示し，$\\mu_++\\mu_-=1$ を示せ．\n\\item 全増光率 $|\\mu_+|+|\\mu_-|$ を $u$ で表し，$u=0.5$ での値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\theta_\\pm=\\dfrac{\\beta\\pm\\sqrt{\\beta^2+4\\theta_E^2}}{2}$．　(2) 証明（解説参照）．　(3) $\\mu_{\\rm tot}=\\dfrac{u^2+2}{u\\sqrt{u^2+4}}$，$u=0.5$ で約 2.18．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\theta^2-\\beta\\theta-\\theta_E^2=0$ より $\\theta_\\pm=\\frac12(\\beta\\pm\\sqrt{\\beta^2+4\\theta_E^2})$．$\\theta_+\\theta_-=-\\theta_E^2$（反対側に像）．\n(2) $d\\beta/d\\theta=1+\\theta_E^2/\\theta^2$，$\\beta/\\theta=1-\\theta_E^2/\\theta^2$．$\\mu=\\left[\\frac{\\beta}{\\theta}\\frac{d\\beta}{d\\theta}\\right]^{-1}=\\left[1-\\theta_E^4/\\theta^4\\right]^{-1}$．\n$x_\\pm\\equiv(\\theta_\\pm/\\theta_E)^2$ とおくと $x_+x_-=1$．$\\mu_\\pm=\\frac{x_\\pm^2}{x_\\pm^2-1}$．$\\mu_-=\\frac{1/x_+^2}{1/x_+^2-1}=\\frac{1}{1-x_+^2}$．よって $\\mu_++\\mu_-=\\frac{x_+^2-1}{x_+^2-1}=1$．\n(3) $\\mu_-<0$（反転像）なので $|\\mu_+|+|\\mu_-|=\\mu_+-\\mu_-=2\\mu_+-1$．$x_+=\\left(\\frac{u+\\sqrt{u^2+4}}{2}\\right)^2$ を入れて整理すると\n\\[ \\mu_{\\rm tot}=\\frac{u^2+2}{u\\sqrt{u^2+4}}. \\]\n$u=0.5$：$\\frac{2.25}{0.5\\times2.0616}=2.18$（$\\mu_+=1.591$，$\\mu_-=-0.591$）．"
+   }
+  ],
+  "idea": {
+   "tex": "像位置から増光率を求め，2像の符号付き増光率の和が常に1という意外な恒等式と全増光率の公式を導く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力レンズ",
+   "Einstein角",
+   "増光率",
+   "マイクロレンズ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-024",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 2,
+  "minutes": 25,
+  "theme": "Shapiro遅延（レーダーエコー）",
+  "topic": "Shapiro遅延（レーダーエコー）",
+  "statement": {
+   "tex": "太陽（$GM_\\odot=1.327\\times10^{20}\\,\\mathrm{m^3/s^2}$）のまわりで，光の座標速度を（等方座標での弱い場の近似として）\n\\[ c_{\\rm eff}(r)=c\\left(1-\\frac{2GM_\\odot}{rc^2}\\right) \\]\nとみなす．光は太陽中心から距離 $b$ の直線に沿って進むとする（$c=2.998\\times10^8$ m/s）．\n\\begin{enumerate}\n\\item 直線上で最接近点から距離 $x_1$ 手前の点から $x_2$ 先の点まで進むとき，平坦時空に比べた余分な時間 $\\Delta t$ を $GM/c^3$ の1次まで求めよ．\n\\item $x_1,x_2\\gg b$ の近似式を書け．\n\\item 地球（$1.496\\times10^{11}$ m）から合の位置にある火星（$2.279\\times10^{11}$ m）へ太陽の縁（$b=6.96\\times10^8$ m）をかすめるレーダー信号を送り，反射して戻るときの往復の遅延を $\\mu$s で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Delta t=\\dfrac{2GM}{c^3}\\ln\\dfrac{(x_1+\\sqrt{x_1^2+b^2})(x_2+\\sqrt{x_2^2+b^2})}{b^2}$．　(2) $\\Delta t\\simeq\\dfrac{2GM}{c^3}\\ln\\dfrac{4x_1x_2}{b^2}$．　(3) 約 $247\\,\\mu$s．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $dt=\\frac{dx}{c_{\\rm eff}}\\simeq\\frac{dx}{c}\\left(1+\\frac{2GM}{rc^2}\\right)$，$r=\\sqrt{x^2+b^2}$．余分な時間\n\\[ \\Delta t=\\frac{2GM}{c^3}\\int_{-x_1}^{x_2}\\frac{dx}{\\sqrt{x^2+b^2}}=\\frac{2GM}{c^3}\\left[\\sinh^{-1}\\frac{x_2}{b}+\\sinh^{-1}\\frac{x_1}{b}\\right], \\]\nすなわち $\\frac{2GM}{c^3}\\ln\\frac{(x_1+\\sqrt{x_1^2+b^2})(x_2+\\sqrt{x_2^2+b^2})}{b^2}$．\n(2) $x\\gg b$ で $x+\\sqrt{x^2+b^2}\\simeq2x$ より $\\Delta t\\simeq\\frac{2GM}{c^3}\\ln\\frac{4x_1x_2}{b^2}$．\n(3) $b\\ll$ 距離なので $x_1\\simeq1.496\\times10^{11}$，$x_2\\simeq2.279\\times10^{11}$ m．$\\frac{4x_1x_2}{b^2}=\\frac{4\\times1.496\\times2.279\\times10^{22}}{4.844\\times10^{17}}=2.815\\times10^5$，$\\ln=12.55$．$2GM/c^3=9.85\\,\\mu$s．片道 $123.6\\,\\mu$s，往復約 $247\\,\\mu$s．"
+   }
+  ],
+  "idea": {
+   "tex": "重力ポテンシャルによる実効光速の低下を直線経路で積分し，惑星レーダーでの往復遅延を数値化する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Shapiro遅延",
+   "重力による時間遅れ",
+   "レーダーエコー",
+   "太陽系での検証"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-025",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 2,
+  "minutes": 20,
+  "theme": "幾何化単位での光度と中性子星の評価",
+  "topic": "幾何化単位での光度と中性子星の評価",
+  "statement": {
+   "tex": "$G=c=1$ の幾何化単位を考える．$G=6.67\\times10^{-8}\\ \\mathrm{cm^3\\,g^{-1}\\,s^{-2}}$，$c=3.00\\times10^{10}\\ \\mathrm{cm/s}$，$M_\\odot=1.99\\times10^{33}\\ \\mathrm g$ を用いよ．\n\\begin{enumerate}\n\\item 幾何化単位では光度（単位時間あたりのエネルギー）が無次元になることを示し，その単位量 $c^5/G$ を erg/s で求めよ．\n\\item 太陽質量の 3 倍の静止エネルギーが 0.02 s の間に重力波として放射されたとき，平均光度を erg/s および $c^5/G$ を単位として求めよ．等方光度 $10^{53}$ erg/s のガンマ線バーストは $c^5/G$ の何倍か．\n\\item 半径 $R=10$ km，平均密度 $\\bar\\rho=10^{15}\\ \\mathrm{g/cm^3}$，中心圧力 $\\bar P=10^{34}\\ \\mathrm{dyn/cm^2}$ の中性子星について，無次元量 $G\\bar\\rho R^2/c^2$ と $G\\bar PR^2/c^4$ を求めよ．比 $\\bar P/(\\bar\\rho c^2)$ から，圧力が重力源として効く程度を論じよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $c^5/G\\approx3.64\\times10^{59}$ erg/s．　(2) $2.7\\times10^{56}$ erg/s $\\approx7.4\\times10^{-4}\\,c^5/G$；GRB は $2.7\\times10^{-7}\\,c^5/G$．　(3) $G\\bar\\rho R^2/c^2\\approx7.4\\times10^{-2}$，$G\\bar PR^2/c^4\\approx8.2\\times10^{-4}$，$\\bar P/\\bar\\rho c^2\\approx1.1\\times10^{-2}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $G=c=1$ では長さ・時間・質量が同じ単位になる（$M\\to GM/c^2$ [cm]，$t\\to ct$ [cm]）．エネルギー $E\\to GE/c^4$ [cm]，時間 $t\\to ct$ [cm] なので光度 $L=E/t\\to GL/c^5$ は無次元．単位量は\n\\[ \\frac{c^5}{G}=\\frac{(3.00\\times10^{10})^5}{6.67\\times10^{-8}}=3.64\\times10^{59}\\ \\mathrm{erg/s}\\ (=3.64\\times10^{52}\\ \\mathrm W). \\]\n\n(2) $E=3M_\\odot c^2=3\\times1.99\\times10^{33}\\times9.00\\times10^{20}=5.37\\times10^{54}$ erg．$L=E/0.02\\ \\mathrm s=2.69\\times10^{56}$ erg/s，$L/(c^5/G)=7.4\\times10^{-4}$．GRB：$10^{53}/3.64\\times10^{59}=2.7\\times10^{-7}$．重力波の合体は「光度の自然な上限」$c^5/G$ の 0.1% 近くに達し，GRB より 3 桁以上明るい．\n\n(3) $G\\bar\\rho/c^2=6.67\\times10^{-8}\\times10^{15}/9.00\\times10^{20}=7.41\\times10^{-14}\\ \\mathrm{cm^{-2}}$，$R^2=10^{12}\\ \\mathrm{cm^2}$ より $G\\bar\\rho R^2/c^2=7.4\\times10^{-2}$．$G\\bar P/c^4=6.67\\times10^{-8}\\times10^{34}/8.10\\times10^{41}=8.23\\times10^{-16}\\ \\mathrm{cm^{-2}}$，$G\\bar PR^2/c^4=8.2\\times10^{-4}$．\n比 $\\bar P/(\\bar\\rho c^2)\\approx1.1\\times10^{-2}$．TOV 方程式では重力源は $\\rho+P$ や $m+4\\pi r^3P$ の形で圧力が入るので，この値なら圧力の寄与は 1% 程度の補正である．一方 $G\\bar\\rho R^2/c^2\\sim0.07$（$\\frac{4\\pi}{3}$ 倍すると $GM/Rc^2\\sim0.3$）は 1 に比べて無視できず，中性子星では一般相対論的効果が本質的である．"
+   }
+  ],
+  "idea": {
+   "tex": "幾何化単位では光度が無次元で c^5/G が自然な単位．中性子星では GM/Rc² が O(0.1) だが P/ρc² は 1% 程度，と相対論的効果の大小を次元解析で見積もる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "幾何化単位",
+   "プランク光度",
+   "重力波",
+   "中性子星",
+   "次元解析"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-026",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 2,
+  "minutes": 25,
+  "theme": "マイクロレンズの時間尺度と質量推定",
+  "topic": "マイクロレンズの時間尺度と質量推定",
+  "statement": {
+   "tex": "距離 $D_S$ の光源星の前を，距離 $D_L=xD_S$（$0<x<1$）にある暗い点質量 $M$ のレンズ天体が，視線に垂直な相対速度 $v$ で横切る．光源の像は分離できず，2像の合計の明るさだけが観測される．アインシュタイン半径（レンズ面上）は\n\\[ R_E=\\sqrt{\\frac{4GM}{c^2}\\frac{D_LD_{LS}}{D_S}},\\qquad D_{LS}=D_S-D_L \\]\nであり，光源とレンズの見かけの離角をアインシュタイン角で割った量を $u$ とすると，増光率は $A(u)=\\dfrac{u^2+2}{u\\sqrt{u^2+4}}$ である．\n\\begin{enumerate}\n\\item $M,D_S$ を固定したとき $R_E$ を最大にする $x$ を求めよ．また，$u=1$ のときの増光率を求めよ．\n\\item $D_S=50\\ {\\rm kpc}$，$x=1/2$，$M=M_\\odot$，$v=200\\ {\\rm km/s}$ のとき，アインシュタイン時間 $t_E=R_E/v$ を日単位で求めよ．\n\\item 同じ $D_S,x,v$ で $t_E=70$ 日の事象が観測された．レンズ質量を推定せよ．\n\\end{enumerate}\n（$G=6.674\\times10^{-11}$ SI，$c=2.998\\times10^8\\ {\\rm m/s}$，$M_\\odot=1.989\\times10^{30}\\ {\\rm kg}$，$1\\ {\\rm kpc}=3.086\\times10^{19}\\ {\\rm m}$）"
+  },
+  "answer": {
+   "tex": "(1) $x=1/2$，$A(1)=3/\\sqrt5\\approx1.34$\n(2) $R_E\\approx10\\ {\\rm AU}$，$t_E\\approx87$ 日\n(3) $M\\approx0.64\\,M_\\odot$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $D_LD_{LS}/D_S=D_Sx(1-x)$ なので $R_E\\propto\\sqrt{x(1-x)}$．$x(1-x)$ は $x=1/2$ で最大（値 $1/4$）．$A(1)=\\dfrac{3}{1\\cdot\\sqrt5}=1.342$．つまり光源がアインシュタイン円の内側に入ると約34\\%以上明るくなり，$t_E$ はこの明るくなる時間の目安になる．\n\n\\textbf{(2)} $R_E=\\sqrt{\\dfrac{4GM_\\odot}{c^2}\\cdot\\dfrac{D_S}{4}}=\\sqrt{5.91\\times10^3\\ {\\rm m}\\times3.86\\times10^{20}\\ {\\rm m}}\\approx1.51\\times10^{12}\\ {\\rm m}\\approx10\\ {\\rm AU}$．\n$t_E=R_E/v=1.51\\times10^{12}/2\\times10^5\\ {\\rm s}=7.5\\times10^6\\ {\\rm s}\\approx87$ 日．\n\n\\textbf{(3)} $t_E\\propto R_E\\propto\\sqrt M$ だから $M=M_\\odot(70/87.4)^2\\approx0.64\\,M_\\odot$．\n（$x$ や $v$ が未知だと $t_E$ だけからは $M$ が一意に決まらない縮退があり，実際の推定は統計的になる．）"
+   }
+  ],
+  "idea": {
+   "tex": "アインシュタイン半径は x(1−x) の平方根に比例しレンズが中間にあるとき最大．時間尺度は √M に比例するので観測時間から質量を逆算できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力レンズ",
+   "マイクロレンズ",
+   "アインシュタイン半径",
+   "増光率",
+   "質量推定"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-027",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 2,
+  "minutes": 25,
+  "theme": "TTゲージへの具体的変換",
+  "topic": "TTゲージへの具体的変換",
+  "statement": {
+   "tex": "平面重力波 $\\bar h_{\\mu\\nu}=\\mathrm{Re}[\\bar H_{\\mu\\nu}e^{ik\\cdot x}]$，$k^\\mu=\\omega(1,0,0,1)$ を考える（$\\eta=\\mathrm{diag}(-1,1,1,1)$）．ド・ドンデ条件は $k^\\mu\\bar H_{\\mu\\nu}=0$ である．ゲージ変換 $\\xi_\\mu=\\mathrm{Re}[-i\\Xi_\\mu e^{ik\\cdot x}]$ により $\\delta\\bar H_{\\mu\\nu}=k_\\mu\\Xi_\\nu+k_\\nu\\Xi_\\mu-\\eta_{\\mu\\nu}(k\\cdot\\Xi)$ と変化する．\n\\begin{enumerate}\n\\item ド・ドンデ条件を満たす $\\bar H_{\\mu\\nu}$ が6個の複素パラメータ $A,B,C,p,q,s$ を用いて $\\bar H_{00}=A$，$\\bar H_{01}=B$，$\\bar H_{02}=C$，$\\bar H_{11}=p$，$\\bar H_{22}=q$，$\\bar H_{12}=s$ と残りが決まる形に書けることを示し，残りの成分を求めよ．また上のゲージ変換がド・ドンデ条件を保つ理由を述べよ．\n\\item $\\bar H_{0\\mu}=0$ かつ $\\bar H^\\mu{}_\\mu=0$ となる $\\Xi_\\mu$ を求め，変換後の $\\bar H_{\\mu\\nu}$ を書け．\n\\item $\\bar H_{11}-\\bar H_{22}$ と $\\bar H_{12}$ が任意の $\\Xi$ による変換で不変であることを示し，物理的な偏極を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\bar H_{3\\nu}=-\\bar H_{0\\nu}$：$\\bar H_{03}=-A$，$\\bar H_{13}=-B$，$\\bar H_{23}=-C$，$\\bar H_{33}=A$．$k^2=0$ のため\n(2) $\\Xi_0=\\frac{2A+p+q}{4\\omega}$，$\\Xi_1=\\frac B\\omega$，$\\Xi_2=\\frac C\\omega$，$\\Xi_3=\\frac{p+q-2A}{4\\omega}$．変換後は $\\bar H_{11}=-\\bar H_{22}=\\frac{p-q}{2}$，$\\bar H_{12}=s$，他は $0$\n(3) $H_+=\\frac{p-q}{2}$，$H_\\times=s$ の2偏極"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $k^\\mu\\bar H_{\\mu\\nu}=\\omega(\\bar H_{0\\nu}+\\bar H_{3\\nu})=0$ より $\\bar H_{3\\nu}=-\\bar H_{0\\nu}$．$\\nu=0,1,2$ から $\\bar H_{30}=-A$，$\\bar H_{31}=-B$，$\\bar H_{32}=-C$，$\\nu=3$ から $\\bar H_{33}=-\\bar H_{03}=A$．独立なのは $A,B,C,p,q,s$ の6個．\nゲージ変換で $\\partial^\\mu\\delta\\bar h_{\\mu\\nu}=\\Box\\xi_\\nu$，平面波では $\\propto k^2\\Xi_\\nu=0$（$k$ が光的）なのでド・ドンデ条件は保たれる．\n(2) $k_\\mu=\\omega(-1,0,0,1)$，$k\\cdot\\Xi=\\omega(\\Xi_0+\\Xi_3)$．条件を書くと\n・$\\bar H_{00}$：$A-2\\omega\\Xi_0+\\omega(\\Xi_0+\\Xi_3)=0$\n・$\\bar H_{01}$：$B-\\omega\\Xi_1=0$，$\\bar H_{02}$：$C-\\omega\\Xi_2=0$\n・$\\bar H_{03}$：$-A-\\omega\\Xi_3+\\omega\\Xi_0=0$\n・トレース：$(p+q)-2\\omega(\\Xi_0+\\Xi_3)=0$（$\\delta\\bar H^\\mu{}_\\mu=2k\\cdot\\Xi-4k\\cdot\\Xi$）\nこれを解いて $\\Xi_0=\\frac{2A+p+q}{4\\omega}$，$\\Xi_3=\\frac{p+q-2A}{4\\omega}$，$\\Xi_1=B/\\omega$，$\\Xi_2=C/\\omega$．$\\delta\\bar H_{11}=\\delta\\bar H_{22}=-k\\cdot\\Xi=-\\frac{p+q}{2}$ なので $\\bar H_{11}=\\frac{p-q}2$，$\\bar H_{22}=-\\frac{p-q}2$，$\\bar H_{12}=s$ 不変，$\\bar H_{3\\nu}$ も $0$ になる．トレース $0$ なので $\\bar H=H$ で，これがTTゲージ．\n(3) $k_1=k_2=0$ なので $\\delta\\bar H_{11}=\\delta\\bar H_{22}=-k\\cdot\\Xi$，$\\delta\\bar H_{12}=0$．よって $\\bar H_{11}-\\bar H_{22}$，$\\bar H_{12}$ はゲージ不変．これらは曲率 $R_{0i0j}$ に現れる量で，物理的な偏極は $H_+=\\frac{p-q}2$，$H_\\times=s$ の2つ．"
+   }
+  ],
+  "idea": {
+   "tex": "残留ゲージの存在を抽象的に示すだけでなく，一般のド・ドンデ偏極からTTゲージへ移すゲージパラメータを具体的に求め，ゲージ不変量を特定する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力波",
+   "TTゲージ",
+   "ド・ドンデ・ゲージ",
+   "残留ゲージ",
+   "偏極"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-028",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 2,
+  "minutes": 25,
+  "theme": "チャープからの距離決定（標準サイレン）",
+  "topic": "チャープからの距離決定（標準サイレン）",
+  "statement": {
+   "tex": "質量 $m_1,m_2$（全質量 $M$，換算質量 $\\mu$）の連星が半径 $a$ の円軌道を回り，重力波放射でエネルギーを失う．軌道エネルギー $E=-GM\\mu/(2a)$，放射率\n\\[ \\frac{dE}{dt}=-\\frac{32}{5}\\frac{G^4\\mu^2M^3}{c^5a^5}, \\]\nケプラーの法則 $\\omega_{\\rm orb}^2=GM/a^3$，重力波周波数 $f=2f_{\\rm orb}=\\omega_{\\rm orb}/\\pi$ とする．チャープ質量を $\\mathcal M=\\mu^{3/5}M^{2/5}$ と定義し，距離 $d$ での歪み振幅を $h_0=\\dfrac{4(G\\mathcal M)^{5/3}(\\pi f)^{2/3}}{c^4d}$ とする．\n\\begin{enumerate}\n\\item $\\dot f=\\dfrac{96}{5}\\pi^{8/3}\\left(\\dfrac{G\\mathcal M}{c^3}\\right)^{5/3}f^{11/3}$ を示せ．\n\\item $f,\\dot f,h_0$ の3つの観測量だけから，距離 $d$ と合体までの時間 $\\tau$（$f\\to\\infty$ までの時間）が質量によらず決まることを示し，それらの式を求めよ．\n\\item $f=100\\ \\mathrm{Hz}$，$\\dot f=16.9\\ \\mathrm{Hz/s}$，$h_0=8.68\\times10^{-23}$ が観測された．$\\mathcal M$（太陽質量単位），$d$（Mpc），$\\tau$ を求めよ．$G=6.674\\times10^{-11}$，$c=2.998\\times10^8$（SI），$M_\\odot=1.989\\times10^{30}\\ \\mathrm{kg}$，$1\\ \\mathrm{Mpc}=3.086\\times10^{22}\\ \\mathrm{m}$．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) $d=\\dfrac{5c\\dot f}{24\\pi^2f^3h_0}$，$\\tau=\\dfrac{3f}{8\\dot f}$　(3) $\\mathcal M\\approx1.20M_\\odot$，$d\\approx40\\ \\mathrm{Mpc}$，$\\tau\\approx2.2\\ \\mathrm{s}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dot a=\\dfrac{dE/dt}{dE/da}=-\\dfrac{32}{5}\\dfrac{G^4\\mu^2M^3}{c^5a^5}\\cdot\\dfrac{2a^2}{GM\\mu}=-\\dfrac{64}{5}\\dfrac{G^3\\mu M^2}{c^5a^3}$．$f=\\frac1\\pi\\sqrt{GM}a^{-3/2}$ より $\\dot f=-\\frac32\\frac{f}{a}\\dot a=\\frac{96}{5}\\frac{G^3\\mu M^2}{c^5a^4}f$．$a=(GM)^{1/3}(\\pi f)^{-2/3}$ を代入すると\n\\[ \\dot f=\\frac{96}{5}\\frac{G^{5/3}\\mu M^{2/3}}{c^5}\\pi^{8/3}f^{11/3}=\\frac{96}{5}\\pi^{8/3}\\left(\\frac{G\\mathcal M}{c^3}\\right)^{5/3}f^{11/3}\\quad(\\mu M^{2/3}=\\mathcal M^{5/3}). \\]\n(2) (1) から $(G\\mathcal M/c^3)^{5/3}=\\dfrac{5\\dot f}{96\\pi^{8/3}f^{11/3}}$．$h_0=\\dfrac{4c}{d}\\left(\\dfrac{G\\mathcal M}{c^3}\\right)^{5/3}(\\pi f)^{2/3}$ に代入して\n\\[ d=\\frac{4c(\\pi f)^{2/3}}{h_0}\\cdot\\frac{5\\dot f}{96\\pi^{8/3}f^{11/3}}=\\frac{5c\\dot f}{24\\pi^2f^3h_0}. \\]\nまた $\\dot f=Kf^{11/3}$ を積分すると $\\tau=\\int_f^\\infty\\frac{df'}{Kf'^{11/3}}=\\frac{3}{8Kf^{8/3}}=\\frac{3f}{8\\dot f}$．どちらもチャープ質量を経由せず観測量だけで決まる（重力波源は距離の「標準サイレン」になる）．\n(3) $\\mathcal M=\\dfrac{c^3}{G}\\left(\\dfrac{5\\dot f}{96\\pi^{8/3}f^{11/3}}\\right)^{3/5}=2.39\\times10^{30}\\ \\mathrm{kg}=1.20M_\\odot$．\n$d=\\dfrac{5(2.998\\times10^8)(16.9)}{24\\pi^2(10^6)(8.68\\times10^{-23})}=1.23\\times10^{24}\\ \\mathrm{m}=40\\ \\mathrm{Mpc}$．$\\tau=3(100)/(8\\times16.9)=2.2\\ \\mathrm{s}$．"
+   }
+  ],
+  "idea": {
+   "tex": "チャープ率がチャープ質量を決め，振幅が質量と距離の組合せを決めるので，両者から距離が質量によらず求まる（標準サイレン）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力波",
+   "チャープ質量",
+   "四重極放射",
+   "標準サイレン",
+   "連星"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-029",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 2,
+  "minutes": 25,
+  "theme": "重力波の振幅 h ≈ (4/d)(GM_c/c²)^{5/3}(πf/c)^{2/3}：中性子星連星 100 Mpc で 3.6×10⁻²³",
+  "topic": "重力波の振幅 h ≈ (4/d)(GM_c/c²)^{5/3}(πf/c)^{2/3}：中性子星連星 100 Mpc で 3.6×10⁻²³",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item GW150914（$36$ と $29M_\\odot$，$100$ Hz，$440$ Mpc）のチャープ質量とひずみを求めよ．\n\\item $1.4M_\\odot$ の中性子星の連星（$100$ Hz，$100$ Mpc）のひずみを求めよ．\n\\item (2) で腕の長さ $4$ km の変化を求め，陽子の大きさと比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $28.1M_\\odot$，$1.5\\times10^{-21}$　(2) $3.6\\times10^{-23}$　(3) $1.4\\times10^{-19}$ m（陽子の約 $10^{-4}$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $M_c=\\frac{(m_1m_2)^{3/5}}{(m_1+m_2)^{1/5}}$．"
+   }
+  ],
+  "idea": {
+   "tex": "重力波の検出には驚くべき精度が要る．原題の4つの源に，連星中性子星の遠方の場合を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 3.6*10^(-23)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力波",
+   "チャープ質量",
+   "ひずみ",
+   "干渉計"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "GR-04-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -817,6 +1282,992 @@
   }
  },
  {
+  "id": "GR-04-030",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 3,
+  "minutes": 30,
+  "theme": "連星パルサーの公転周期減少率",
+  "topic": "連星パルサーの公転周期減少率",
+  "statement": {
+   "tex": "$c=G=1$ の単位で，質量 $m_1,m_2$（$M=m_1+m_2$）の連星が長半径 $a$，離心率 $e$ のケプラー軌道を運動しているとする．軌道エネルギーは $E=-\\frac{m_1m_2}{2a}$，重力波による 1 周期平均の放射電力は\n\\[ \\langle P\\rangle=\\frac{32}{5}\\frac{m_1^2m_2^2M}{a^5}f(e),\\qquad f(e)=\\frac{1+\\frac{73}{24}e^2+\\frac{37}{96}e^4}{(1-e^2)^{7/2}} \\]\nである．\n\\begin{enumerate}\n\\item 公転周期 $P_b=2\\pi\\sqrt{a^3/M}$ の変化率が\n\\[ \\dot P_b=-\\frac{192\\pi}{5}\\Bigl(\\frac{2\\pi}{P_b}\\Bigr)^{5/3}\\frac{m_1m_2}{M^{1/3}}f(e) \\]\nとなることを示せ（$\\dot P_b$ は無次元量）．\n\\item 物理単位では質量を $T_\\odot=GM_\\odot/c^3=4.925\\times10^{-6}\\,\\mathrm s$ を用いて時間に換算する．$m_1=1.44M_\\odot$，$m_2=1.39M_\\odot$，$P_b=7.75$ 時間，$e=0.617$ の連星について $f(e)$ と $\\dot P_b$ を有効数字 2 桁で求めよ．\n\\item 同じ質量と周期で $e=0$ だったとすると $\\dot P_b$ は何倍になるか．離心率が大きいと放射が強まる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $f(e)\\approx 11.8$，$\\dot P_b\\approx-2.4\\times10^{-12}$（1 年あたり約 $76\\,\\mu\\mathrm s$ の短縮）．\n(3) 約 $1/12$ 倍（$1/f(e)\\approx0.084$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dot E=\\frac{m_1m_2}{2a^2}\\dot a=-\\langle P\\rangle$ より\n\\[ \\frac{\\dot a}{a}=-\\frac{2a\\langle P\\rangle}{m_1m_2}=-\\frac{64}{5}\\frac{m_1m_2M}{a^4}f(e). \\]\n$P_b\\propto a^{3/2}$ なので $\\frac{\\dot P_b}{P_b}=\\frac32\\frac{\\dot a}{a}=-\\frac{96}{5}\\frac{m_1m_2M}{a^4}f(e)$．$a=\\bigl(\\frac{MP_b^2}{4\\pi^2}\\bigr)^{1/3}$ を代入して\n\\[ \\dot P_b=-\\frac{96}{5}m_1m_2Mf(e)P_b\\Bigl(\\frac{4\\pi^2}{MP_b^2}\\Bigr)^{4/3}=-\\frac{96}{5}(2\\pi)^{8/3}\\frac{m_1m_2}{M^{1/3}}P_b^{-5/3}f(e)=-\\frac{192\\pi}{5}\\Bigl(\\frac{2\\pi}{P_b}\\Bigr)^{5/3}\\frac{m_1m_2}{M^{1/3}}f(e). \\]\n（ここで離心率の時間変化は 1 周期平均の $E$ の変化に影響しないことを用いた：$E$ は $a$ だけで決まる．）\n\n(2) $e^2=0.3807$，$e^4=0.1449$ より分子 $=1+1.1579+0.0558=2.2137$，$(1-e^2)^{7/2}=0.6193^{3.5}=0.1869$，$f(e)\\approx11.8$．\n質量を秒に換算し $\\frac{m_1m_2}{M^{1/3}}=\\frac{1.44\\times1.39}{2.83^{1/3}}T_\\odot^{5/3}$，$\\frac{2\\pi}{P_b}=\\frac{2\\pi}{27900\\,\\mathrm s}$．\n\\[ \\Bigl(\\frac{2\\pi T_\\odot}{P_b}\\Bigr)^{5/3}=(1.109\\times10^{-9})^{5/3}\\approx1.19\\times10^{-15},\\qquad \\frac{1.44\\times1.39}{1.414}=1.415, \\]\n\\[ \\dot P_b\\approx-120.6\\times1.19\\times10^{-15}\\times1.415\\times11.8\\approx-2.4\\times10^{-12}. \\]\n1 年（$3.16\\times10^7$ s）あたり $\\approx 76\\,\\mu$s 周期が短くなる．\n\n(3) $\\dot P_b\\propto f(e)$ なので $e=0$ では $1/f(0.617)\\approx0.084$ 倍（約 $1/12$）．放射電力は距離の $-5$ 乗程度で強く効く（瞬間電力は近点で $\\propto(1+e)^6/p^5$ 程度）ため，近点で接近する効果が遠点での減少を大きく上回る．"
+   }
+  ],
+  "idea": {
+   "tex": "エネルギー収支から長半径の減少を出し，ケプラーの第 3 法則で周期の変化率に読み替える．離心率因子 $f(e)$ が観測値を一桁押し上げる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力波",
+   "連星パルサー",
+   "公転周期変化",
+   "四重極放射",
+   "離心率"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-031",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 3,
+  "minutes": 30,
+  "theme": "チャープ信号の残り時間とサイクル数",
+  "topic": "チャープ信号の残り時間とサイクル数",
+  "statement": {
+   "tex": "$c=G=1$．円軌道の連星（チャープ質量 $\\mathcal M=(m_1m_2)^{3/5}/(m_1+m_2)^{1/5}$）が放つ重力波の周波数 $f$（公転周波数の 2 倍）は\n\\[ \\dot f=\\frac{96}{5}\\pi^{8/3}\\mathcal M^{5/3}f^{11/3} \\]\nに従う．\n\\begin{enumerate}\n\\item 周波数 $f$ から合体（$f\\to\\infty$ とみなす）までの残り時間 $\\tau(f)$ を求めよ．\n\\item 周波数が $f_1$ から $f_2$ まで上がる間に観測される重力波のサイクル数 $N$ を求めよ．\n\\item 最内安定円軌道に対応する周波数を $f_{\\rm ISCO}=1/(6^{3/2}\\pi M)$（$M=m_1+m_2$）とする．$T_\\odot=GM_\\odot/c^3=4.925\\times10^{-6}$ s を用いて，(a) $30M_\\odot+30M_\\odot$ のブラックホール連星，(b) $1.4M_\\odot+1.4M_\\odot$ の中性子星連星について，$f_1=20$ Hz からの $\\tau$ と，$f_1$ から $f_{\\rm ISCO}$ までのサイクル数 $N$ を有効数字 2 桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\tau=\\dfrac{5}{256}(\\pi f)^{-8/3}\\mathcal M^{-5/3}$．\n(2) $N=\\dfrac{f_1^{-5/3}-f_2^{-5/3}}{32\\pi^{8/3}\\mathcal M^{5/3}}$．\n(3) (a) $\\mathcal M\\approx26M_\\odot$，$f_{\\rm ISCO}\\approx73$ Hz，$\\tau\\approx0.95$ s，$N\\approx27$．(b) $\\mathcal M\\approx1.22M_\\odot$，$f_{\\rm ISCO}\\approx1.6$ kHz，$\\tau\\approx1.6\\times10^2$ s，$N\\approx5.0\\times10^3$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $dt=df/\\dot f$ を積分して\n\\[ \\tau(f)=\\int_f^\\infty\\frac{df'}{\\frac{96}{5}\\pi^{8/3}\\mathcal M^{5/3}f'^{11/3}}=\\frac{5}{96}\\pi^{-8/3}\\mathcal M^{-5/3}\\cdot\\frac38f^{-8/3}=\\frac{5}{256}(\\pi f)^{-8/3}\\mathcal M^{-5/3}. \\]\n\n(2) \\[ N=\\int f\\,dt=\\int_{f_1}^{f_2}\\frac{f}{\\dot f}df=\\frac{5}{96\\pi^{8/3}\\mathcal M^{5/3}}\\int_{f_1}^{f_2}f^{-8/3}df=\\frac{5}{96\\pi^{8/3}\\mathcal M^{5/3}}\\cdot\\frac35\\bigl(f_1^{-5/3}-f_2^{-5/3}\\bigr)=\\frac{f_1^{-5/3}-f_2^{-5/3}}{32\\pi^{8/3}\\mathcal M^{5/3}}.\\]\n\n(3) (a) $\\mathcal M=30\\cdot2^{-1/5}M_\\odot=26.1M_\\odot=1.286\\times10^{-4}$ s．$M=60M_\\odot=2.955\\times10^{-4}$ s で $f_{\\rm ISCO}=1/(14.70\\pi\\times2.955\\times10^{-4})\\approx73$ Hz．\n$\\tau=\\frac{5}{256}(20\\pi)^{-8/3}(1.286\\times10^{-4})^{-5/3}\\approx0.95$ s．\n$N=\\frac{20^{-5/3}-73.3^{-5/3}}{32\\pi^{8/3}(1.286\\times10^{-4})^{5/3}}\\approx27$．\n(b) $\\mathcal M=1.4\\cdot2^{-1/5}M_\\odot=1.219M_\\odot=6.00\\times10^{-6}$ s，$f_{\\rm ISCO}\\approx1.57$ kHz．\n$\\tau\\approx1.6\\times10^2$ s（約 2.6 分），$N\\approx5.0\\times10^3$．\n$\\tau\\propto\\mathcal M^{-5/3}$，$N\\propto\\mathcal M^{-5/3}$ なので，軽い連星ほど検出器の帯域に長く留まり多数のサイクルを残す．多数のサイクルにわたる位相の積算が $\\mathcal M$ の精密決定を可能にする．"
+   }
+  ],
+  "idea": {
+   "tex": "周波数の時間発展則を逆に積分すると，残り時間とサイクル数がチャープ質量だけで決まり，いずれも $\\mathcal M^{-5/3}$ に比例する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力波",
+   "チャープ質量",
+   "連星合体",
+   "サイクル数",
+   "LIGO"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-032",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 3,
+  "minutes": 30,
+  "theme": "回転球による慣性系の引きずり",
+  "topic": "回転球による慣性系の引きずり",
+  "statement": {
+   "tex": "弱い重力場・遅い運動の近似（$G=c=1$）で，重力磁気ベクトルポテンシャルを\n\\[ \\boldsymbol A(\\boldsymbol x)=\\int\\frac{\\rho(\\boldsymbol x')\\boldsymbol v(\\boldsymbol x')}{|\\boldsymbol x-\\boldsymbol x'|}d^3x',\\qquad \\boldsymbol B=\\nabla\\times\\boldsymbol A \\]\nと定める．静止したジャイロスコープのスピンは $d\\boldsymbol S/dt=\\boldsymbol\\Omega\\times\\boldsymbol S$，$\\boldsymbol\\Omega=2\\boldsymbol B$ に従って歳差運動する．\n\\begin{enumerate}\n\\item 質量 $M$，半径 $R$ の薄い球殻が角速度 $\\boldsymbol\\omega$ で剛体回転するとき，内部で $\\boldsymbol A=\\frac{M}{3R}\\boldsymbol\\omega\\times\\boldsymbol x$ となることを示し，内部の $\\boldsymbol\\Omega$ を求めよ．\n\\item 質量 $M$，半径 $R$ の一様密度の球が角速度 $\\boldsymbol\\omega$ で剛体回転するとき，中心での $\\boldsymbol\\Omega$ を求めよ．\n\\item (2) の結果を $G,c$ を復活させて書き，地球（$M=5.97\\times10^{24}$ kg，$R=6.37\\times10^6$ m，$\\omega=7.29\\times10^{-5}$ s$^{-1}$）を一様球とみなしたときの中心での $\\Omega$ を見積もれ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\boldsymbol\\Omega=\\dfrac{4M}{3R}\\boldsymbol\\omega$．\n(2) $\\boldsymbol\\Omega=\\dfrac{2M}{R}\\boldsymbol\\omega$（同じ $M,R$ の球殻の $3/2$ 倍）．\n(3) $\\boldsymbol\\Omega=\\dfrac{2GM}{Rc^2}\\boldsymbol\\omega$，$\\Omega\\approx1.0\\times10^{-13}$ rad/s．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 球殻の面密度 $\\sigma=M/(4\\pi R^2)$，$\\boldsymbol v=\\boldsymbol\\omega\\times\\boldsymbol x'$．$\\boldsymbol A=\\boldsymbol\\omega\\times\\sigma\\int\\frac{\\boldsymbol x'}{|\\boldsymbol x-\\boldsymbol x'|}dA'$．$|\\boldsymbol x|=r<R$ で $\\frac{1}{|\\boldsymbol x-\\boldsymbol x'|}=\\sum_l\\frac{r^l}{R^{l+1}}P_l(\\hat{\\boldsymbol x}\\cdot\\hat{\\boldsymbol n}')$，$\\boldsymbol x'=R\\hat{\\boldsymbol n}'$ で，$\\hat{\\boldsymbol n}'$ との積分で残るのは $l=1$ のみ：\n\\[ \\sigma\\int R\\hat{\\boldsymbol n}'\\,\\frac{r}{R^2}(\\hat{\\boldsymbol x}\\cdot\\hat{\\boldsymbol n}')R^2d\\Omega'=\\sigma Rr\\cdot\\frac{4\\pi}{3}\\hat{\\boldsymbol x}=\\frac{M}{3R}\\boldsymbol x \\]\n（$\\int n'_in'_jd\\Omega'=\\frac{4\\pi}{3}\\delta_{ij}$）．よって $\\boldsymbol A=\\frac{M}{3R}\\boldsymbol\\omega\\times\\boldsymbol x$，$\\nabla\\times(\\boldsymbol\\omega\\times\\boldsymbol x)=2\\boldsymbol\\omega$ より $\\boldsymbol B=\\frac{2M}{3R}\\boldsymbol\\omega$（内部で一様），$\\boldsymbol\\Omega=\\frac{4M}{3R}\\boldsymbol\\omega$．\n\n(2) 一様球を半径 $r'$，厚さ $dr'$ の殻に分ける．殻の質量 $dM=\\frac{3M}{R^3}r'^2dr'$．中心はすべての殻の内部にあるので (1) より各殻の寄与は $d\\boldsymbol B=\\frac{2\\,dM}{3r'}\\boldsymbol\\omega$：\n\\[ \\boldsymbol B=\\frac{2}{3}\\boldsymbol\\omega\\int_0^R\\frac{3M}{R^3}r'\\,dr'=\\frac{M}{R}\\boldsymbol\\omega,\\qquad \\boldsymbol\\Omega=\\frac{2M}{R}\\boldsymbol\\omega. \\]\n内側の殻ほど $1/r'$ で強く効くため，同じ $M,R$ の球殻の $\\frac{4}{3}$ に対し $2$ と $3/2$ 倍になる．\n\n(3) $M\\to GM/c^2$ で $\\boldsymbol\\Omega=\\frac{2GM}{Rc^2}\\boldsymbol\\omega$．$\\frac{GM}{Rc^2}=\\frac{6.67\\times10^{-11}\\times5.97\\times10^{24}}{6.37\\times10^6\\times(3.00\\times10^8)^2}\\approx6.96\\times10^{-10}$，よって $\\Omega\\approx2\\times6.96\\times10^{-10}\\times7.29\\times10^{-5}\\approx1.0\\times10^{-13}$ rad/s（年に約 $0.66''$）．"
+   }
+  ],
+  "idea": {
+   "tex": "回転殻の内部では重力磁場が一様になることを使い，殻の重ね合わせで一様球中心の引きずり角速度を求める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力磁気",
+   "フレームドラッグ",
+   "Lense-Thirring",
+   "線形化重力",
+   "ジャイロスコープ歳差"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-033",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 3,
+  "minutes": 30,
+  "theme": "面積分エネルギーのゲージ不変性",
+  "topic": "面積分エネルギーのゲージ不変性",
+  "statement": {
+   "tex": "線形化重力 $g_{ab}=\\eta_{ab}+\\gamma_{ab}$ で，物質を囲む大きな球面 $S$ 上の面積分\n\\[ E=\\frac{1}{16\\pi}\\oint_S\\big(\\partial_j\\gamma_{ij}-\\partial_i\\gamma_{jj}\\big)n^i\\,dS \\]\nを考える（$i,j$ は空間添字で和をとる）．線形化アインシュタイン方程式の $00$ 成分は $\\frac12(\\partial_i\\partial_j\\gamma_{ij}-\\nabla^2\\gamma_{jj})=8\\pi T_{00}$ である．\n\\begin{enumerate}\n\\item $E=\\int T_{00}\\,d^3x$ を示せ．\n\\item ゲージ変換 $\\gamma_{ab}\\to\\gamma_{ab}+\\partial_a\\xi_b+\\partial_b\\xi_a$ で $E$ が変わらないことを，$\\xi$ がコンパクトな台をもつとは限らない場合（$S$ 上で滑らかでありさえすればよい）について示せ．\n\\item 点質量の外部場の2つの表示 (a) $\\gamma_{ij}=\\frac{2M}{r}\\delta_{ij}$，(b) $\\gamma_{ij}=\\frac{2M}{r}\\frac{x_ix_j}{r^2}$ について $E$ を計算せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 発散定理と $00$ 成分の式から（解説参照）．\n(2) 変化分の被積分関数は $-[\\nabla\\times(\\nabla\\times\\boldsymbol\\xi)]_i$ で，閉曲面上の回転の流束は0．\n(3) どちらも $E=M$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 発散定理より $\\oint_S(\\partial_j\\gamma_{ij}-\\partial_i\\gamma_{jj})n^idS=\\int(\\partial_i\\partial_j\\gamma_{ij}-\\nabla^2\\gamma_{jj})d^3x=\\int16\\pi T_{00}d^3x$．よって $E=\\int T_{00}d^3x$．\n\n(2) $\\gamma_{ij}$ の変化は $\\partial_i\\xi_j+\\partial_j\\xi_i$（$\\xi_0$ は $\\gamma_{ij}$ に入らないので無関係）．被積分関数の変化は\n\\[ \\partial_j(\\partial_i\\xi_j+\\partial_j\\xi_i)-\\partial_i(2\\partial_j\\xi_j)=\\nabla^2\\xi_i-\\partial_i(\\nabla\\cdot\\boldsymbol\\xi)=-[\\nabla\\times(\\nabla\\times\\boldsymbol\\xi)]_i. \\]\n$\\boldsymbol W=\\nabla\\times\\boldsymbol\\xi$ とおくと $\\oint_S(\\nabla\\times\\boldsymbol W)\\cdot\\boldsymbol n\\,dS$ は境界のない閉曲面上のストークスの定理により0（$S$ を2つの半球に分ければ境界の線積分が打ち消す）．内部での $\\xi$ の振る舞いや無限遠での減衰は不要で，$S$ 上で滑らかであればよい．\n\n(3) (a) $\\partial_j\\gamma_{ij}=\\partial_i\\frac{2M}{r}=-\\frac{2Mx_i}{r^3}$，$\\gamma_{jj}=\\frac{6M}{r}$，$\\partial_i\\gamma_{jj}=-\\frac{6Mx_i}{r^3}$．差は $\\frac{4Mx_i}{r^3}$，$n^i=x_i/r$ と縮約して $\\frac{4M}{r^2}$．$E=\\frac{1}{16\\pi}\\cdot4\\pi r^2\\cdot\\frac{4M}{r^2}=M$．\n(b) $\\partial_j\\big(\\frac{x_ix_j}{r^3}\\big)=\\frac{x_i}{r^3}\\cdot\\partial_jx_j+x_j\\partial_j\\frac{x_i}{r^3}=\\frac{3x_i}{r^3}-\\frac{2x_i}{r^3}=\\frac{x_i}{r^3}$（$x_j\\partial_j$ は次数 $-2$ の同次関数に $-2$ を掛ける）．よって $\\partial_j\\gamma_{ij}=\\frac{2Mx_i}{r^3}$．$\\gamma_{jj}=\\frac{2M}{r}$，$\\partial_i\\gamma_{jj}=-\\frac{2Mx_i}{r^3}$．差は $\\frac{4Mx_i}{r^3}$ で (a) と同じく $E=M$．(b) は線形化したシュヴァルツシルト座標 $g_{rr}\\approx1+2M/r$ の表示であり，(a) の等方座標とは非コンパクトなゲージ変換で結ばれるが，$E$ は一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "線形化重力のエネルギーを面積分で表すとゲージ変換による変化は回転の回転の流束になり，閉曲面上で恒等的に消える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "線形化重力",
+   "ゲージ不変性",
+   "ADMエネルギー",
+   "面積分",
+   "シュヴァルツシルト"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-034",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 3,
+  "minutes": 30,
+  "theme": "連星のチャープと合体までの時間",
+  "topic": "連星のチャープと合体までの時間",
+  "statement": {
+   "tex": "質量 $m_1,m_2$（全質量 $M$，換算質量 $\\mu$）の2天体がニュートン的な円軌道（軌道角振動数 $\\omega$，相対距離 $r$）を回っている．重力波放射を四重極公式 $P=\\frac{G}{5c^5}\\langle\\dddot Q_{ij}\\dddot Q_{ij}\\rangle$ で評価する．\n\\begin{enumerate}\n\\item $P=\\dfrac{32G}{5c^5}\\mu^2r^4\\omega^6$ を示し，軌道エネルギーの減少から\n\\[ \\dot\\omega=\\frac{96}{5}\\Big(\\frac{G\\mathcal M}{c^3}\\Big)^{5/3}\\omega^{11/3},\\qquad \\mathcal M=\\mu^{3/5}M^{2/5} \\]\nを導け．\n\\item 角振動数 $\\omega$ の時点から合体（$\\omega\\to\\infty$ とみなす）までの時間 $t_c$ を求めよ．\n\\item $\\mathcal M=30M_\\odot$（$M_\\odot=1.99\\times10^{30}$ kg），重力波の振動数 $f_{\\rm GW}=35$ Hz の時点での $t_c$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $t_c=\\dfrac{5}{256}\\Big(\\dfrac{G\\mathcal M}{c^3}\\Big)^{-5/3}\\omega^{-8/3}$．\n(3) $\\omega=\\pi f_{\\rm GW}$ として $t_c\\approx0.17$ s．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 相対座標 $\\boldsymbol x=r(\\cos\\omega t,\\sin\\omega t,0)$，$I_{ij}=\\mu x_ix_j$：\n$I_{xx}=\\frac{\\mu r^2}{2}(1+\\cos2\\omega t)$，$I_{yy}=\\frac{\\mu r^2}{2}(1-\\cos2\\omega t)$，$I_{xy}=\\frac{\\mu r^2}{2}\\sin2\\omega t$．トレースは定数なので $\\dddot Q_{ij}=\\dddot I_{ij}$：\n$\\dddot I_{xx}=4\\mu r^2\\omega^3\\sin2\\omega t=-\\dddot I_{yy}$，$\\dddot I_{xy}=-4\\mu r^2\\omega^3\\cos2\\omega t$．\n$\\dddot I_{ij}\\dddot I_{ij}=16\\mu^2r^4\\omega^6(2\\sin^2+2\\cos^2)=32\\mu^2r^4\\omega^6$（時間によらない）．よって $P=\\frac{32G}{5c^5}\\mu^2r^4\\omega^6$．\nケプラーの法則 $r^3=GM/\\omega^2$，$E=-\\frac{GM\\mu}{2r}=-\\frac{\\mu}{2}(GM\\omega)^{2/3}$ より $\\frac{dE}{d\\omega}=-\\frac{\\mu}{3}(GM)^{2/3}\\omega^{-1/3}$．$\\dot E=-P$ から\n\\[ \\dot\\omega=\\frac{P}{\\frac\\mu3(GM)^{2/3}\\omega^{-1/3}}=\\frac{96G}{5c^5}\\mu\\frac{r^4\\omega^{19/3}}{(GM)^{2/3}}=\\frac{96}{5}\\frac{G^{5/3}}{c^5}\\mu M^{2/3}\\omega^{11/3}, \\]\n$\\mu M^{2/3}=\\mathcal M^{5/3}$ より与式．（等質量 $m$ で間隔 $2R$ なら $\\dot\\omega=\\frac{6}{5}\\frac{G^{7/2}m^{7/2}}{c^5R^{11/2}}$．）\n\n(2) $\\omega^{-11/3}d\\omega=k\\,dt$（$k=\\frac{96}{5}(G\\mathcal M/c^3)^{5/3}$）を $\\omega$ から $\\infty$ まで積分：$\\frac38\\omega^{-8/3}=k\\,t_c$．\n\\[ t_c=\\frac{3}{8k}\\omega^{-8/3}=\\frac{5}{256}\\Big(\\frac{G\\mathcal M}{c^3}\\Big)^{-5/3}\\omega^{-8/3}. \\]\n\n(3) 四重極放射の振動数は軌道の2倍なので $\\omega=\\pi f_{\\rm GW}=110$ s$^{-1}$．$\\frac{G\\mathcal M}{c^3}=\\frac{6.67\\times10^{-11}\\times5.97\\times10^{31}}{(3.00\\times10^8)^3}\\approx1.48\\times10^{-4}$ s．\n\\[ t_c=\\frac{5}{256}(1.48\\times10^{-4})^{-5/3}(110)^{-8/3}\\approx0.17\\ \\text{s}. \\]\n重力波干渉計の帯域に入ってから合体まで1秒に満たない．"
+   }
+  ],
+  "idea": {
+   "tex": "円軌道連星の放射パワーとケプラー則から周波数の時間変化がチャープ質量だけで決まることを導き，合体までの時間を見積もる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力波",
+   "連星",
+   "チャープ質量",
+   "四重極公式",
+   "軌道減衰",
+   "合体時間"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-035",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 3,
+  "minutes": 30,
+  "theme": "光を180°曲げる衝突径数",
+  "topic": "光を180°曲げる衝突径数",
+  "statement": {
+   "tex": "幾何単位系 $G=c=1$．質量 $M$ のシュワルツシルト・ブラックホールのそばを，無限遠から衝突径数 $b$ で光が通過する．$u=1/r$ とすると光の軌道は\n\\[ \\Big(\\frac{du}{d\\varphi}\\Big)^2=\\frac{1}{b^2}-u^2+2Mu^3 \\]\nに従う．\n\\begin{enumerate}\n\\item 最近接半径 $r_0$ と $b$ の関係を求め，偏向角 $\\alpha(b)$ を積分で表せ．光が捕獲されない条件を述べよ．\n\\item 弱場近似 $\\alpha\\approx4M/b$ をそのまま使って $\\alpha=90^\\circ$ となる $b$ を求めよ．この値が (1) の捕獲条件とどう関係するか述べ，厳密な数値計算で $\\alpha=90^\\circ$ となる $b$ と比べよ．\n\\item 光がちょうど $180^\\circ$ 曲げられ，来た方向へ戻っていく（後方散乱）ときの $b$ と $r_0$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $b=r_0/\\sqrt{1-2M/r_0}$，$\\alpha=2\\displaystyle\\int_0^{u_0}\\frac{du}{\\sqrt{1/b^2-u^2+2Mu^3}}-\\pi$（$u_0=1/r_0$）．捕獲されない条件は $b>3\\sqrt3M$．\n(2) $b=8M/\\pi\\approx2.55M<3\\sqrt3M$ で，近似では捕獲される領域になり破綻．厳密には $b\\approx6.17M$（$r_0\\approx4.66M$）．\n(3) $b\\approx5.357M$，$r_0\\approx3.521M$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 最近接点では $du/d\\varphi=0$：$1/b^2=u_0^2-2Mu_0^3$，すなわち $b=r_0/\\sqrt{1-2M/r_0}$．入射から最近接点まで $\\varphi$ は $\\displaystyle\\int_0^{u_0}\\frac{du}{\\sqrt{1/b^2-u^2+2Mu^3}}$ 進み，対称性から全変化はその2倍．直進なら $\\pi$ なので $\\alpha=2\\int(\\cdots)-\\pi$．$1/b^2$ が $u^2-2Mu^3$ の最大値 $1/(27M^2)$（$u=1/3M$）より大きいと転回点がなく光は捕獲される．よって条件は $b>3\\sqrt3M\\approx5.196M$．\n(2) $4M/b=\\pi/2$ より $b=8M/\\pi\\approx2.55M$．これは $3\\sqrt3M$ より小さく，実際には光は捕獲される．大きな偏向角では弱場近似は使えない．(1) の積分を $u=u_0-t^2$ と置換して端点の特異性を除き数値計算すると，$\\alpha=\\pi/2$ は $b\\approx6.168M$，$r_0\\approx4.660M$．\n(3) $\\alpha=\\pi$ を満たす $b$ を同じ数値積分と求根で求めると\n\\[ b\\approx5.357M,\\qquad r_0\\approx3.521M. \\]\n$b$ が $3\\sqrt3M$ に近づくと $\\alpha$ は対数的に発散し，光は光子球 $r=3M$ の近くを何周もできる．$180^\\circ$ 偏向はまだ $3\\sqrt3M$ からかなり離れた所で起こる．"
+   }
+  ],
+  "idea": {
+   "tex": "偏向角積分を数値的に解いて大角度偏向（後方散乱）を求め，弱場近似を大角度に外挿すると捕獲領域に入ってしまうことを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力レンズ",
+   "光の偏向",
+   "数値積分",
+   "光子球",
+   "後方散乱"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-036",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 3,
+  "minutes": 30,
+  "theme": "速度比から離心率と近星点移動",
+  "topic": "速度比から離心率と近星点移動",
+  "statement": {
+   "tex": "見えない伴星と連星をなすパルサーがある．パルス到着時刻の解析から，公転周期 $P=7.75\\,\\mathrm h$，全質量 $M=2.83M_\\odot$，パルサーの軌道上の速さの最大値と最小値の比が $v_{\\max}/v_{\\min}=4.20$ と求まった．$GM_\\odot=1.327\\times10^{20}\\,\\mathrm{m^3/s^2}$，$c=3.00\\times10^8\\,\\mathrm{m/s}$ とする．\n\\begin{enumerate}\n\\item 軌道の離心率 $e$ を求めよ．\n\\item 相対軌道の長半径 $a$ と，2星の最接近距離・最遠距離を求めよ（$R_\\odot=6.96\\times10^8\\,\\mathrm m$ と比較せよ）．\n\\item 一般相対論による近星点移動の率 $\\dot\\omega=\\dfrac{3}{1-e^2}\\left(\\dfrac{2\\pi}{P}\\right)^{5/3}\\left(\\dfrac{GM}{c^3}\\right)^{2/3}$ を度/年で求めよ．同じ式を水星（$P=88\\,\\mathrm d$，$e=0.206$，$M=M_\\odot$）に適用した値（秒角/世紀）と比べ，比を見積もれ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $e=(4.2-1)/(4.2+1)\\approx0.615$．　(2) $a\\approx1.95\\times10^9\\,\\mathrm m\\approx2.8R_\\odot$，最接近 $7.5\\times10^8\\,\\mathrm m\\approx1.1R_\\odot$，最遠 $3.15\\times10^9\\,\\mathrm m\\approx4.5R_\\odot$．　(3) $\\dot\\omega\\approx4.2^\\circ/\\mathrm{yr}$；水星は約 $43''/$世紀で，比は約 $3.5\\times10^4$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 角運動量保存より近点・遠点で $r_pv_p=r_av_a$．相対軌道でもパルサー単独の重心軌道でも比は同じ（相似形）なので $v_{\\max}/v_{\\min}=r_a/r_p=(1+e)/(1-e)$．\n\\[ e=\\frac{4.2-1}{4.2+1}=0.615. \\]\n(2) $a=\\left(GMP^2/4\\pi^2\\right)^{1/3}$，$GM=3.756\\times10^{20}$，$P=2.79\\times10^4\\,\\mathrm s$：$a=1.95\\times10^9\\,\\mathrm m=2.80R_\\odot$．$r_p=a(1-e)=7.5\\times10^8\\,\\mathrm m$，$r_a=a(1+e)=3.15\\times10^9\\,\\mathrm m$．最接近時は太陽半径程度しか離れておらず，伴星は通常の恒星ではありえない（中性子星などのコンパクト天体）．\n\n(3) $n=2\\pi/P=2.25\\times10^{-4}\\,\\mathrm{s^{-1}}$，$GM/c^3=1.39\\times10^{-5}\\,\\mathrm s$．\n\\[ \\dot\\omega=\\frac{3}{1-0.379}(2.25\\times10^{-4})^{5/3}(1.39\\times10^{-5})^{2/3}=1.34\\times10^{-9}\\,\\mathrm{rad/s}=4.2^\\circ/\\mathrm{yr}. \\]\n水星：$n=8.26\\times10^{-7}\\,\\mathrm{s^{-1}}$，$GM_\\odot/c^3=4.92\\times10^{-6}\\,\\mathrm s$ で $\\dot\\omega=6.6\\times10^{-14}\\,\\mathrm{rad/s}\\approx43''/$世紀$=0.0119^\\circ$/世紀．比は $4.2\\times100/0.0119\\approx3.5\\times10^4$．$\\dot\\omega\\propto P^{-5/3}M^{2/3}$ で，周期が約2700倍短いことが主因．"
+   }
+  ],
+  "idea": {
+   "tex": "速度比から離心率を出し，ケプラー則で軌道を決め，GRの近星点移動が水星の数万倍になることを確認する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連星パルサー",
+   "離心率",
+   "ケプラーの第3法則",
+   "近星点移動",
+   "一般相対論"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-037",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 3,
+  "minutes": 30,
+  "theme": "PPNパラメータと等温球による光の曲がり",
+  "topic": "PPNパラメータと等温球による光の曲がり",
+  "statement": {
+   "tex": "弱い静的重力場の計量を，パラメータ $\\gamma$ を含む形\n\\[ ds^2=-(1+2\\Phi)dt^2+(1-2\\gamma\\Phi)(dx^2+dy^2+dz^2)\\qquad(|\\Phi|\\ll1,\\ c=1) \\]\nで書く（$\\Phi$ はニュートンポテンシャル，一般相対論では $\\gamma=1$）．\n\\begin{enumerate}\n\\item はじめ $+x$ 方向に，$y=b$ を通って進む光線について，測地線方程式 $\\dfrac{dp_\\mu}{d\\lambda}=\\frac12\\partial_\\mu g_{\\alpha\\beta}p^\\alpha p^\\beta$ を $\\Phi$ の 1 次で積分し，曲がり角が\n\\[ \\alpha=(1+\\gamma)\\int_{-\\infty}^{\\infty}\\frac{\\partial\\Phi}{\\partial y}\\Big|_{y=b}dx \\]\nで与えられることを示せ．\n\\item 点質量 $M$ のとき $\\alpha$ を求めよ．\n\\item 密度 $\\rho(r)=\\dfrac{\\sigma^2}{2\\pi Gr^2}$ の特異等温球では $\\Phi=2\\sigma^2\\ln r+$定数 であることを確かめ，$\\alpha$ を求めよ．$\\gamma=1$，$\\sigma=200\\ \\mathrm{km/s}$ のとき秒角で評価せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $\\alpha=2(1+\\gamma)GM/b$（GR で $4GM/b$）．　(3) $\\alpha=2(1+\\gamma)\\pi\\sigma^2/c^2$（$b$ によらない）；GR で $4\\pi\\sigma^2/c^2\\approx5.6\\times10^{-6}\\ \\mathrm{rad}\\approx1.15''$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 0 次の光線は $p^\\alpha=E(1,1,0,0)$，$x=E\\lambda$．$y$ 成分について\n\\[ \\frac{dp_y}{d\\lambda}=\\frac12\\big(\\partial_yg_{tt}(p^t)^2+\\partial_yg_{xx}(p^x)^2\\big)=\\frac{E^2}{2}\\big(-2\\partial_y\\Phi-2\\gamma\\partial_y\\Phi\\big)=-(1+\\gamma)E^2\\partial_y\\Phi . \\]\n$d\\lambda=dx/E$ として積分すると $\\Delta p_y=-(1+\\gamma)E\\int\\partial_y\\Phi\\,dx$．遠方で $\\Phi\\to0$ なので $p^y=p_y$，曲がり角は $\\alpha=|\\Delta p^y|/p^x=(1+\\gamma)\\int\\partial_y\\Phi\\,dx$（質量側へ曲がる）．時間成分の寄与 1 と空間曲率の寄与 $\\gamma$ が足し合わされる．\n\n(2) $\\Phi=-GM/r$，$\\partial_y\\Phi=GMb/(x^2+b^2)^{3/2}$．$\\int_{-\\infty}^\\infty\\frac{b\\,dx}{(x^2+b^2)^{3/2}}=\\frac2b$ より $\\alpha=2(1+\\gamma)GM/b$．\n\n(3) $M(r)=\\int_0^r4\\pi r'^2\\rho\\,dr'=2\\sigma^2r/G$，$d\\Phi/dr=GM(r)/r^2=2\\sigma^2/r$，よって $\\Phi=2\\sigma^2\\ln r+$定数．$\\partial_y\\Phi=2\\sigma^2b/(x^2+b^2)$，$\\int_{-\\infty}^\\infty\\frac{b\\,dx}{x^2+b^2}=\\pi$ より\n\\[ \\alpha=2(1+\\gamma)\\pi\\sigma^2\\quad(\\text{通常単位で }/c^2). \\]\n衝突パラメータによらない一定の角度で曲げる（だからこそ Einstein リングの半径が速度分散で決まる）．$\\gamma=1$，$\\sigma/c=200/(3\\times10^5)$ で $\\alpha=4\\pi(6.67\\times10^{-4})^2=5.59\\times10^{-6}$ rad $\\approx1.15''$．"
+   }
+  ],
+  "idea": {
+   "tex": "光の曲がりは時間成分と空間成分の寄与の和 (1+γ) で，任意のポテンシャルについて横方向の力の線積分になる．等温球では偏向角が b によらない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 証明\n(2) $\\alpha$：2(1+γ)GM/b\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "光の曲がり",
+   "重力レンズ",
+   "PPN",
+   "特異等温球",
+   "測地線"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-038",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 3,
+  "minutes": 30,
+  "theme": "回転球殻の慣性系の引きずり",
+  "topic": "回転球殻の慣性系の引きずり",
+  "statement": {
+   "tex": "質量 $M$，半径 $R$ の薄い球殻が $z$ 軸のまわりに一定の角速度 $\\boldsymbol\\Omega=\\Omega\\hat{\\boldsymbol z}$ でゆっくり剛体回転している（$GM/R\\ll1$，$\\Omega R\\ll1$，$c=1$）．計量の符号は $(-,+,+,+)$ とし，静的な線形化アインシュタイン方程式（ローレンツゲージ）\n\\[ \\nabla^2\\bar h_{\\mu\\nu}=-16\\pi G\\,T_{\\mu\\nu} \\]\nを用いる．圧力と $\\Omega$ の2次以上の効果は無視する．\n\\begin{enumerate}\n\\item 球殻の内部（$r<R$）と外部（$r>R$）で $h_{0i}$ を求めよ．外部の結果は球殻の角運動量ベクトル $\\boldsymbol S$ を用いて表せ．\n\\item 軸対称・定常な計量では，角運動量ゼロの観測者は角速度 $\\omega=-g_{t\\phi}/g_{\\phi\\phi}$ で回転する．これを局所慣性系（ジャイロスコープの向きの基準）が無限遠に対して回転する角速度とみなして，球殻内部の $\\omega$ を求めよ．内部のどこでも同じ値になるか．\n\\item 同じ $M,R,\\Omega$ をもつ一様密度の剛体球について，中心での $\\omega$ を求め，(2) の値との比を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 内部 $h_{0i}=-\\dfrac{4GM}{3R}(\\boldsymbol\\Omega\\times\\boldsymbol x)_i$，外部 $h_{0i}=-\\dfrac{2G}{r^3}(\\boldsymbol S\\times\\boldsymbol x)_i$（$S=\\frac23MR^2\\Omega$）\n(2) $\\omega=\\dfrac{4GM\\Omega}{3R}$（$c$ を戻すと $4GM\\Omega/(3Rc^2)$），内部のどこでも一定で $\\boldsymbol\\Omega$ と同じ向き\n(3) $\\omega(0)=\\dfrac{2GM\\Omega}{R}$，比は $3/2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} 源の速度は $\\boldsymbol v=\\boldsymbol\\Omega\\times\\boldsymbol x$，$T^{0i}=\\rho v^i$ で，添字を下げると $T_{0i}=-\\rho v_i$．$h_{0i}=\\bar h_{0i}$ なので\n\\[ \\nabla^2h_{0i}=16\\pi G\\rho v_i\\ \\Rightarrow\\ h_{0i}(\\boldsymbol x)=-4G\\int\\frac{\\rho(\\boldsymbol x')v_i(\\boldsymbol x')}{|\\boldsymbol x-\\boldsymbol x'|}d^3x' . \\]\n球殻では $\\rho\\,d^3x'\\to\\sigma\\,dA'$，$\\sigma=M/(4\\pi R^2)$．$\\boldsymbol v$ は $\\boldsymbol x'$ について1次なので，$1/|\\boldsymbol x-\\boldsymbol x'|=\\sum_l r_<^l r_>^{-l-1}P_l(\\hat{\\boldsymbol x}\\cdot\\hat{\\boldsymbol x}')$ のうち $l=1$ 項だけが残る．$\\int\\hat x'_j\\hat x'_k\\,d\\Omega'=\\frac{4\\pi}{3}\\delta_{jk}$ を使うと\n\\[ \\int\\sigma\\,\\boldsymbol x'\\frac{r_<}{r_>^2}(\\hat{\\boldsymbol x}\\cdot\\hat{\\boldsymbol x}')\\,dA'=\\frac{4\\pi}{3}\\sigma R^3\\frac{r_<}{r_>^2}\\hat{\\boldsymbol x}\n=\\begin{cases}\\dfrac{M}{3R}\\boldsymbol x & (r<R)\\\\[2mm] \\dfrac{MR^2}{3}\\dfrac{\\boldsymbol x}{r^3} & (r>R)\\end{cases} \\]\nしたがって内部 $h_{0i}=-\\frac{4GM}{3R}(\\boldsymbol\\Omega\\times\\boldsymbol x)_i$，外部 $h_{0i}=-\\frac{4GMR^2}{3r^3}(\\boldsymbol\\Omega\\times\\boldsymbol x)_i=-\\frac{2G}{r^3}(\\boldsymbol S\\times\\boldsymbol x)_i$．ここで球殻の慣性モーメント $I=\\frac23MR^2$，$\\boldsymbol S=I\\boldsymbol\\Omega$．$r=R$ で両者は連続．\n\n\\textbf{(2)} $\\partial\\boldsymbol x/\\partial\\phi=\\hat{\\boldsymbol z}\\times\\boldsymbol x$ より $g_{t\\phi}=h_{0i}\\,\\partial x^i/\\partial\\phi$．$(\\boldsymbol\\Omega\\times\\boldsymbol x)\\cdot(\\hat{\\boldsymbol z}\\times\\boldsymbol x)=\\Omega r^2\\sin^2\\theta$ なので\n\\[ g_{t\\phi}=-\\frac{4GM\\Omega}{3R}r^2\\sin^2\\theta,\\qquad g_{\\phi\\phi}\\simeq r^2\\sin^2\\theta \\]\nよって $\\omega=4GM\\Omega/(3R)$ で，位置によらず一定（内部の局所慣性系は一様に $\\boldsymbol\\Omega$ の向きに引きずられる）．なお外部では $g_{t\\phi}=-2GS\\sin^2\\theta/r$ となり，カー計量の遠方形と一致する．\n\n\\textbf{(3)} 剛体球を半径 $r'$，質量 $dM=3Mr'^2dr'/R^3$ の球殻の重ね合わせとみる．中心はすべての殻の内部にあるので (2) を足し合わせて\n\\[ \\omega(0)=\\int_0^R\\frac{4G\\Omega}{3r'}\\frac{3Mr'^2}{R^3}dr'=\\frac{4G\\Omega M}{R^3}\\cdot\\frac{R^2}{2}=\\frac{2GM\\Omega}{R}. \\]\n比は $\\dfrac{2}{4/3}=\\dfrac32$．内側の殻ほど $1/r'$ で強く効くため，質量を内側に分布させた方が中心での引きずりは大きい．"
+   }
+  ],
+  "idea": {
+   "tex": "回転源の重力磁気ポテンシャルは静磁気のベクトルポテンシャルと同型で，球殻内部では一様な慣性系の引きずり 4GMΩ/(3R) が生じる．剛体球は殻の重ね合わせで求まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力磁気",
+   "線形化重力",
+   "レンズ・ティリング効果",
+   "慣性系の引きずり",
+   "回転球殻"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-039",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 3,
+  "minutes": 30,
+  "theme": "重力磁気ソレノイドと粒子運動",
+  "topic": "重力磁気ソレノイドと粒子運動",
+  "statement": {
+   "tex": "弱い重力場の計量を（$c=1$）\n\\[ ds^2=-(1+2\\Phi)dt^2+2h_{0i}\\,dx^i dt+(1-2\\Phi)\\delta_{ij}dx^idx^j \\]\nと書き，$\\boldsymbol g\\equiv-\\nabla\\Phi$，$\\beta_i\\equiv-h_{0i}$，$\\boldsymbol H\\equiv\\nabla\\times\\boldsymbol\\beta$ と定義する．場は時間によらないとする．\n\\begin{enumerate}\n\\item 速さ $v\\ll1$ の自由粒子の測地線方程式を $v$ の1次まで書くと $\\ddot{\\boldsymbol x}=\\boldsymbol g-\\boldsymbol v\\times\\boldsymbol H$ となることを示せ．また，質量密度 $\\rho$，速度場 $\\boldsymbol u$（$u\\ll1$）の定常な源に対し，ローレンツゲージで $\\nabla\\times\\boldsymbol H=16\\pi G\\rho\\boldsymbol u$ が成り立つことを示せ．\n\\item 単位長さあたりの質量 $\\lambda$，半径 $R$ の無限に長い薄い円筒殻が，中心軸（$z$ 軸）のまわりに角速度 $\\Omega$（$>0$，上から見て反時計回り）で剛体回転している．円筒の内部と外部で $\\boldsymbol g$ と $\\boldsymbol H$ を求めよ．\n\\item 円筒内部で $z$ 軸に垂直な初速度 $v_0$ で放たれた粒子の，この座標系から見た運動を求めよ（回転の向き，角振動数，軌道半径）．さらに，局所慣性系が座標系に対して回転する角速度をコリオリ力との比較から求め，粒子の円運動の角振動数との比を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）\n(2) 内部：$\\boldsymbol g=0$，$\\boldsymbol H=8G\\lambda\\Omega\\,\\hat{\\boldsymbol z}$（一様）．外部：$\\boldsymbol g=-\\dfrac{2G\\lambda}{\\varpi}\\hat{\\boldsymbol\\varpi}$（$\\varpi$ は軸からの距離），$\\boldsymbol H=0$\n(3) 上から見て反時計回り（$\\Omega$ と同じ向き）の等速円運動，角振動数 $8G\\lambda\\Omega$，半径 $v_0/(8G\\lambda\\Omega)$．局所慣性系は $4G\\lambda\\Omega$ で $\\Omega$ の向きに回転し，円運動の角振動数はその2倍．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $h_{00}=-2\\Phi$．静的なので $\\Gamma^i{}_{00}=-\\frac12\\partial_ih_{00}=\\partial_i\\Phi$，\n\\[ \\Gamma^i{}_{0j}=\\tfrac12(\\partial_jh_{i0}-\\partial_ih_{0j})=-\\tfrac12(\\partial_j\\beta_i-\\partial_i\\beta_j). \\]\n$\\ddot x^i\\simeq-\\Gamma^i{}_{00}-2\\Gamma^i{}_{0j}v^j=-\\partial_i\\Phi+(\\partial_j\\beta_i-\\partial_i\\beta_j)v^j$．一方 $[\\boldsymbol v\\times(\\nabla\\times\\boldsymbol\\beta)]_i=v^j\\partial_i\\beta_j-v^j\\partial_j\\beta_i$ なので $\\ddot{\\boldsymbol x}=\\boldsymbol g-\\boldsymbol v\\times\\boldsymbol H$．\n源については $T^{0i}=\\rho u^i$ より $T_{0i}=-\\rho u_i$，$\\bar h_{0i}=h_{0i}$ だから $\\nabla^2h_{0i}=16\\pi G\\rho u_i$，すなわち $\\nabla^2\\boldsymbol\\beta=-16\\pi G\\rho\\boldsymbol u$．静的なローレンツゲージ条件 $\\partial_i\\bar h^{i0}=0$ は $\\nabla\\cdot\\boldsymbol\\beta=0$ を与えるので\n\\[ \\nabla\\times\\boldsymbol H=\\nabla(\\nabla\\cdot\\boldsymbol\\beta)-\\nabla^2\\boldsymbol\\beta=16\\pi G\\rho\\boldsymbol u. \\]\n（$\\nabla\\cdot\\boldsymbol g=-4\\pi G\\rho$，$\\nabla\\cdot\\boldsymbol H=0$ も成り立ち，静電磁気学と同じ形になる．）\n\n\\textbf{(2)} $\\boldsymbol g$：ガウスの法則より，内部には質量がないので $\\boldsymbol g=0$，外部は $\\boldsymbol g=-2G\\lambda\\hat{\\boldsymbol\\varpi}/\\varpi$．\n$\\boldsymbol H$：面質量流 $\\boldsymbol K=\\sigma\\Omega R\\,\\hat{\\boldsymbol\\phi}=\\frac{\\lambda\\Omega}{2\\pi}\\hat{\\boldsymbol\\phi}$（$\\sigma=\\lambda/2\\pi R$）．ソレノイドと同様に $\\boldsymbol H$ は $z$ 成分のみで $\\varpi$ の区間ごとに一定．アンペールの法則の類似 $\\oint\\boldsymbol H\\cdot d\\boldsymbol l=16\\pi G\\times(\\text{貫く質量流})$ を，壁をまたぐ長方形の経路に適用すると $H_{\\rm in}-H_{\\rm out}=16\\pi GK$．遠方で $H\\to0$ だから $H_{\\rm out}=0$，\n\\[ \\boldsymbol H_{\\rm in}=16\\pi G\\frac{\\lambda\\Omega}{2\\pi}\\hat{\\boldsymbol z}=8G\\lambda\\Omega\\,\\hat{\\boldsymbol z}. \\]\n\n\\textbf{(3)} 内部では $\\dot{\\boldsymbol v}=-\\boldsymbol v\\times\\boldsymbol H=\\boldsymbol H\\times\\boldsymbol v$．これは速度ベクトルが角速度ベクトル $\\boldsymbol H$ で回転することを表すので，粒子は $\\hat{\\boldsymbol z}$ のまわりに反時計回りに角振動数 $\\omega_c=8G\\lambda\\Omega$ の等速円運動をし，半径は $v_0/\\omega_c=v_0/(8G\\lambda\\Omega)$．\n角速度 $\\boldsymbol\\omega_f$ で回転する系でのコリオリ加速度は $-2\\boldsymbol\\omega_f\\times\\boldsymbol v$．$\\boldsymbol H\\times\\boldsymbol v=-2\\boldsymbol\\omega_f\\times\\boldsymbol v$ より $\\boldsymbol\\omega_f=-\\boldsymbol H/2$：座標系は局所慣性系に対し $-\\boldsymbol H/2$ で回っている．逆に言えば局所慣性系は座標系（無限遠）に対し $\\boldsymbol H/2=4G\\lambda\\Omega\\,\\hat{\\boldsymbol z}$ で回転，すなわち $\\Omega$ の向きに引きずられる．円運動の角振動数 $\\omega_c$ はこの引きずり角速度のちょうど2倍で，磁場中の荷電粒子のサイクロトロン振動数がラーモア振動数の2倍であることに対応する．（$c$ を戻すと $\\omega_c=8G\\lambda\\Omega/c^2$．）"
+   }
+  ],
+  "idea": {
+   "tex": "重力磁気方程式を回転円筒殻（重力のソレノイド）に適用すると内部に一様な H が生じ，自由粒子はサイクロトロン運動をし，その角振動数は慣性系の引きずり角速度の2倍になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力磁気",
+   "線形化重力",
+   "ソレノイド",
+   "慣性系の引きずり",
+   "ラーモアの定理"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-040",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 3,
+  "minutes": 30,
+  "theme": "四重極公式のトレース部分と放射",
+  "topic": "四重極公式のトレース部分と放射",
+  "statement": {
+   "tex": "原点に中心をもつ一様密度の球（質量 $M$，半径 $R(t)$ は任意に時間変化してよい）と，$z$ 軸上の2個の点質量 $m$（位置 $z=\\pm(d+\\varepsilon\\cos\\omega t)$，$\\varepsilon\\ll d$）からなる系がある．系は非相対論的で，遠方の重力波は\n\\[ h^{TT}_{ij}=\\frac{2G}{c^4r}\\Lambda_{ij,kl}(\\boldsymbol n)\\,\\ddot I_{kl}(t'),\\qquad I_{kl}=\\int\\rho\\,x_kx_l\\,d^3x,\\quad t'=t-\\frac rc \\]\nで与えられる．ここで $\\Lambda_{ij,kl}=P_{ik}P_{jl}-\\frac12P_{ij}P_{kl}$，$P_{ij}=\\delta_{ij}-n_in_j$．\n\\begin{enumerate}\n\\item $I_{kl}$ をトレースレス部分 $\\tilde I_{kl}=I_{kl}-\\frac13\\delta_{kl}I_{mm}$ に置き換えても $h^{TT}_{ij}$ が変わらないことを示し，球の脈動 $R(t)$ が重力波を出さないことを結論せよ．\n\\item $z$ 軸と角 $\\theta$ をなす方向 $\\boldsymbol n=(\\sin\\theta,0,\\cos\\theta)$ で，偏極基底 $\\boldsymbol e_\\theta=(\\cos\\theta,0,-\\sin\\theta)$，$\\boldsymbol e_\\phi=(0,1,0)$ に関する $h_+=\\frac12(h_{\\theta\\theta}-h_{\\phi\\phi})$，$h_\\times=h_{\\theta\\phi}$ を $\\varepsilon$ について厳密に求めよ．\n\\item $\\varepsilon$ の最低次で，時間平均した全放射パワー $P$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．$\\Lambda_{ij,kl}\\delta_{kl}=0$ なので純トレースの球の寄与は消える\n(2) $h_+=\\dfrac{G\\sin^2\\theta}{c^4r}\\ddot I_{zz}=-\\dfrac{4Gm\\varepsilon\\omega^2\\sin^2\\theta}{c^4r}\\left(d\\cos\\omega t'+\\varepsilon\\cos2\\omega t'\\right)$，$h_\\times=0$\n(3) $P=\\dfrac{16G}{15c^5}m^2d^2\\varepsilon^2\\omega^6$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $P_{ij}$ は射影なので $P_{ik}P_{kj}=P_{ij}$，$P_{kk}=2$．よって\n\\[ \\Lambda_{ij,kl}\\delta_{kl}=P_{ik}P_{jk}-\\tfrac12P_{ij}P_{kk}=P_{ij}-P_{ij}=0. \\]\n$I_{kl}-\\tilde I_{kl}=\\frac13\\delta_{kl}I_{mm}$ は $\\Lambda$ で消されるので $h^{TT}_{ij}$ は変わらない．一様な球は $I_{kl}=\\frac15MR^2\\delta_{kl}$ と純トレースなので，$R(t)$ がどう変化しても寄与しない（球対称な脈動は放射しない：バーコフの定理と整合）．\n\n\\textbf{(2)} 寄与するのは点質量の $I_{zz}=2m(d+\\varepsilon\\cos\\omega t)^2$ のみ．$Q_{kl}=\\ddot I_{zz}\\hat z_k\\hat z_l$ とおくと，$\\Lambda Q$ の横成分は $e_a\\cdot Q\\cdot e_b-\\frac12\\delta_{ab}\\,{\\rm tr}_PQ$（$a,b=\\theta,\\phi$）．$\\boldsymbol e_\\theta\\cdot\\hat{\\boldsymbol z}=-\\sin\\theta$，$\\boldsymbol e_\\phi\\cdot\\hat{\\boldsymbol z}=0$，${\\rm tr}_PQ=P_{zz}\\ddot I_{zz}=\\sin^2\\theta\\,\\ddot I_{zz}$ だから\n\\[ h_{\\theta\\theta}=\\frac{2G}{c^4r}\\Bigl(\\sin^2\\theta-\\tfrac12\\sin^2\\theta\\Bigr)\\ddot I_{zz},\\quad h_{\\phi\\phi}=-\\frac{G}{c^4r}\\sin^2\\theta\\,\\ddot I_{zz},\\quad h_{\\theta\\phi}=0. \\]\nよって $h_+=\\frac{G\\sin^2\\theta}{c^4r}\\ddot I_{zz}$，$h_\\times=0$．\n\\[ \\ddot I_{zz}=4m(\\dot z^2+z\\ddot z)=-4m\\varepsilon\\omega^2\\left(d\\cos\\omega t+\\varepsilon\\cos2\\omega t\\right). \\]\n\n\\textbf{(3)} 最低次では $\\ddot I_{zz}=-4md\\varepsilon\\omega^2\\cos\\omega t$．$dP/d\\Omega=\\frac{c^3r^2}{16\\pi G}\\langle\\dot h_+^2+\\dot h_\\times^2\\rangle$，$\\langle\\sin^2\\rangle=\\frac12$，$\\int\\sin^4\\theta\\,d\\Omega=\\frac{32\\pi}{15}$ より\n\\[ P=\\frac{c^3}{16\\pi G}\\cdot\\frac{G^2}{c^8}(4md\\varepsilon\\omega^3)^2\\cdot\\frac12\\cdot\\frac{32\\pi}{15}=\\frac{16G}{15c^5}m^2d^2\\varepsilon^2\\omega^6. \\]\n検算：$\\tilde I={\\rm diag}(-1,-1,2)\\,I_{zz}/3$ より $\\tilde I_{ij}\\tilde I_{ij}=\\frac23I_{zz}^2$，$P=\\frac{G}{5c^5}\\langle\\dddot{\\tilde I}_{ij}\\dddot{\\tilde I}_{ij}\\rangle=\\frac{G}{5c^5}\\cdot\\frac23\\cdot16m^2d^2\\varepsilon^2\\omega^6\\cdot\\frac12$ で一致．"
+   }
+  ],
+  "idea": {
+   "tex": "TT射影は δ_kl を消すので四重極のトレース（球対称な脈動）は放射しない．軸対称な振動子では h_+ ∝ sin²θ Ï_zz だけが残る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) $P$：(16G/(15c^5))m^2d^2ε^2ω^6"
+  },
+  "methods": [],
+  "tags": [
+   "重力波",
+   "四重極公式",
+   "TT射影",
+   "トレースレス",
+   "放射パワー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-041",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 3,
+  "minutes": 30,
+  "theme": "チャープ信号からの逆問題",
+  "topic": "チャープ信号からの逆問題",
+  "statement": {
+   "tex": "全質量 $M$，換算質量 $\\mu$ の連星が円軌道（半径 $r$）上をニュートン力学に従って運動し，四重極放射\n\\[ P_{\\rm GW}=\\frac{32}{5}\\frac{G^4\\mu^2M^3}{c^5r^5} \\]\nによって軌道エネルギーを失いながらゆっくり近づいていく．重力波の振動数 $f$ は軌道角振動数 $\\Omega$ の2倍（$f=\\Omega/\\pi$）である．\n\\begin{enumerate}\n\\item $\\displaystyle \\dot f=\\frac{96}{5}\\pi^{8/3}\\left(\\frac{G\\mathcal M}{c^3}\\right)^{5/3}f^{11/3}$（$\\mathcal M=\\mu^{3/5}M^{2/5}$）を導け．\n\\item ある観測で $f=50\\ {\\rm Hz}$ のとき $\\dot f=20\\ {\\rm Hz/s}$ であった．$\\mathcal M$ を太陽質量単位で求めよ（$G=6.674\\times10^{-11}$ SI，$c=2.998\\times10^8\\ {\\rm m/s}$，$M_\\odot=1.989\\times10^{30}\\ {\\rm kg}$）．\n\\item 合体（$f\\to\\infty$ とみなす）までの残り時間 $\\tau$ と，$f$ が $f_0$ から $f_1$ まで上がる間の重力波の周期数 $N$ が，質量を使わず観測量 $f_0,\\dot f_0$ だけで書けることを示せ．(2) の観測について $\\tau$ と，$50\\ {\\rm Hz}\\to500\\ {\\rm Hz}$ の $N$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 導出（解説参照）\n(2) $\\mathcal M\\approx6.1\\,M_\\odot$\n(3) $\\tau=\\dfrac{3f_0}{8\\dot f_0}=0.94\\ {\\rm s}$，$N=\\dfrac{3f_0^2}{5\\dot f_0}\\left[1-(f_0/f_1)^{5/3}\\right]\\approx73$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $E=-\\frac{G\\mu M}{2r}$，$\\dot E=-P_{\\rm GW}$ より\n\\[ \\dot r=-\\frac{P_{\\rm GW}}{dE/dr}=-\\frac{64}{5}\\frac{G^3\\mu M^2}{c^5r^3}. \\]\nケプラーの法則 $\\Omega^2=GM/r^3$ から $f\\propto r^{-3/2}$，$\\dot f/f=-\\frac32\\dot r/r=\\frac{96}{5}\\frac{G^3\\mu M^2}{c^5r^4}$．$r=(GM)^{1/3}(\\pi f)^{-2/3}$ を代入すると\n\\[ \\dot f=\\frac{96}{5}\\frac{G^{5/3}\\mu M^{2/3}}{c^5}\\pi^{8/3}f^{11/3}=\\frac{96}{5}\\pi^{8/3}\\left(\\frac{G\\mathcal M}{c^3}\\right)^{5/3}f^{11/3}\\quad(\\mathcal M^{5/3}=\\mu M^{2/3}). \\]\n\n\\textbf{(2)} (1) を解いて\n\\[ \\mathcal M=\\frac{c^3}{G}\\left[\\frac{5}{96}\\pi^{-8/3}f^{-11/3}\\dot f\\right]^{3/5}\\approx1.21\\times10^{31}\\ {\\rm kg}\\approx6.1\\,M_\\odot. \\]\n\n\\textbf{(3)} $\\dot f=Kf^{11/3}$ とおくと $K=\\dot f_0f_0^{-11/3}$ は観測量で決まる．\n\\[ \\tau=\\int_{f_0}^\\infty\\frac{df}{Kf^{11/3}}=\\frac{3}{8K}f_0^{-8/3}=\\frac{3f_0}{8\\dot f_0}=\\frac{3\\times50}{8\\times20}=0.9375\\ {\\rm s}. \\]\n\\[ N=\\int f\\,dt=\\int_{f_0}^{f_1}\\frac{f}{\\dot f}df=\\frac1K\\int_{f_0}^{f_1}f^{-8/3}df=\\frac{3}{5K}\\left(f_0^{-5/3}-f_1^{-5/3}\\right)=\\frac{3f_0^2}{5\\dot f_0}\\left[1-\\left(\\frac{f_0}{f_1}\\right)^{5/3}\\right] \\]\n数値は $\\frac{3\\cdot2500}{100}(1-10^{-5/3})=75\\times0.978\\approx73$．$\\dot f\\propto f^{11/3}$ という冪の形だけで決まるので，質量は不要である（質量の情報は $K$ に吸収されている）．"
+   }
+  ],
+  "idea": {
+   "tex": "チャープ則 ḟ∝f^{11/3} からチャープ質量を逆算でき，合体までの時間と周期数は質量によらず f と ḟ だけで決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力波",
+   "連星",
+   "チャープ質量",
+   "四重極放射",
+   "逆問題"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-042",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ゲージ固定なし平面波の曲率",
+  "topic": "ゲージ固定なし平面波の曲率",
+  "statement": {
+   "tex": "平坦時空 $\\eta_{\\mu\\nu}={\\rm diag}(-1,1,1,1)$ 上の線形摂動として，10個の成分すべてが $u=t-z$ だけの任意関数である $h_{\\mu\\nu}(u)$ を考える（ゲージは固定しない）．線形化したリーマンテンソルは\n\\[ R_{\\alpha\\beta\\mu\\nu}=\\tfrac12\\left(\\partial_\\alpha\\partial_\\nu h_{\\beta\\mu}+\\partial_\\beta\\partial_\\mu h_{\\alpha\\nu}-\\partial_\\alpha\\partial_\\mu h_{\\beta\\nu}-\\partial_\\beta\\partial_\\nu h_{\\alpha\\mu}\\right) \\]\nである．$'$ は $u$ 微分を表し，添字 $0,x,y,z$ を用いる．\n\\begin{enumerate}\n\\item $R_{i0j0}$（$i,j=x,y,z$）の全成分を $h''_{\\mu\\nu}$ で表せ．\n\\item 真空のアインシュタイン方程式 $R_{\\mu\\nu}=0$ が $h''_{\\mu\\nu}$ に課す条件をすべて求め，真空では $R_{i0j0}$ の非零成分が $R_{x0x0}=-R_{y0y0}$ と $R_{x0y0}$ だけになることを示せ．$R_{x0x0}=-\\frac12h_+''$，$R_{x0y0}=-\\frac12h_\\times''$ で定めた $h_+,h_\\times$ を $h_{\\mu\\nu}$ で表せ．\n\\item $h_+=A\\cos\\omega u$，$h_\\times=B\\cos\\omega u$（$A,B$ は実定数）の波を，$z$ 軸まわりに角 $\\theta$ 回転した座標（$x'+iy'=(x+iy)e^{-i\\theta}$）で見ると $h'_++ih'_\\times=(h_++ih_\\times)e^{-2i\\theta}$ となる．$h'_\\times\\equiv0$ となる $\\theta$ とそのときの $h'_+$ の振幅を求めよ．また円偏光 $h_+=A\\cos\\omega u$，$h_\\times=A\\sin\\omega u$ では，座標の回転が $u$ の平行移動と同じ効果をもつことを示し，その移動量を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R_{x0x0}=-\\frac12h_{xx}''$，$R_{y0y0}=-\\frac12h_{yy}''$，$R_{x0y0}=-\\frac12h_{xy}''$，$R_{x0z0}=-\\frac12(h_{0x}''+h_{xz}'')$，$R_{y0z0}=-\\frac12(h_{0y}''+h_{yz}'')$，$R_{z0z0}=-\\frac12(h_{00}''+2h_{0z}''+h_{zz}'')$\n(2) $h_{xx}''+h_{yy}''=0$，$h_{0x}''+h_{xz}''=0$，$h_{0y}''+h_{yz}''=0$，$h_{00}''+2h_{0z}''+h_{zz}''=0$．$h_+=\\frac12(h_{xx}-h_{yy})$，$h_\\times=h_{xy}$（$u$ の1次式の差を除く）\n(3) $\\tan2\\theta=B/A$（$\\theta=\\frac12{\\rm atan2}(B,A)$），振幅 $\\sqrt{A^2+B^2}$．円偏光では $u\\to u-2\\theta/\\omega$ の平行移動に等しい"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $h$ は $u$ のみの関数なので $\\partial_0=d/du$，$\\partial_z=-d/du$，$\\partial_x=\\partial_y=0$．$R_{i0j0}=\\frac12(\\partial_i\\partial_0h_{0j}+\\partial_0\\partial_jh_{i0}-\\partial_i\\partial_jh_{00}-\\partial_0^2h_{ij})$．\n$i,j\\in\\{x,y\\}$ では最後の項だけが残り $R_{i0j0}=-\\frac12h_{ij}''$．$i=x,j=z$：$\\partial_0\\partial_zh_{x0}=-h_{0x}''$ なので $R_{x0z0}=-\\frac12(h_{0x}''+h_{xz}'')$（$y$ も同様）．$i=j=z$：$\\partial_z\\partial_0h_{0z}\\times2=-2h_{0z}''$，$-\\partial_z^2h_{00}=-h_{00}''$ より $R_{z0z0}=-\\frac12(h_{00}''+2h_{0z}''+h_{zz}'')$．\n\n\\textbf{(2)} $R_{\\mu\\nu}=\\eta^{\\alpha\\beta}R_{\\alpha\\mu\\beta\\nu}$ を計算すると，非零成分は\n\\[ R_{00}=-\\tfrac12(h_{00}''+2h_{0z}''+h_{zz}'')-\\tfrac12(h_{xx}''+h_{yy}''),\\quad R_{0z}=\\tfrac12(h_{xx}''+h_{yy}''), \\]\n\\[ R_{0x}=-\\tfrac12(h_{0x}''+h_{xz}'')=-R_{xz},\\quad R_{0y}=-\\tfrac12(h_{0y}''+h_{yz}'')=-R_{yz},\\quad R_{zz}=\\tfrac12(h_{00}''+2h_{0z}''+h_{zz}'')-\\tfrac12(h_{xx}''+h_{yy}'') \\]\n（$R_{xx}=R_{yy}=R_{xy}=0$）．$R_{\\mu\\nu}=0$ から上の4条件が出る．これを (1) に入れると $R_{x0z0}=R_{y0z0}=R_{z0z0}=0$，$R_{y0y0}=-R_{x0x0}$．よって独立な曲率は2つで，\n\\[ R_{x0x0}=-\\tfrac14(h_{xx}-h_{yy})''\\Rightarrow h_+=\\tfrac12(h_{xx}-h_{yy}),\\qquad h_\\times=h_{xy}. \\]\nこれらはゲージ変換 $\\delta h_{\\mu\\nu}=\\partial_\\mu\\xi_\\nu+\\partial_\\nu\\xi_\\mu$（$\\xi=\\xi(u)$）で $h_{xx},h_{yy},h_{xy}$ が変わらないのでゲージ不変．$h_{0\\mu}$，$h_{zz}$ などは曲率に現れない純ゲージ成分である．\n\n\\textbf{(3)} $h'_++ih'_\\times=(A+iB)e^{-2i\\theta}\\cos\\omega u$．$h'_\\times=(B\\cos2\\theta-A\\sin2\\theta)\\cos\\omega u=0$ より $\\tan2\\theta=B/A$．このとき $A+iB=\\sqrt{A^2+B^2}e^{2i\\theta}$ なので $h'_+=\\sqrt{A^2+B^2}\\cos\\omega u$．\n円偏光では $h_++ih_\\times=Ae^{i\\omega u}$，回転後は $Ae^{i(\\omega u-2\\theta)}=Ae^{i\\omega(u-2\\theta/\\omega)}$．すなわち角 $\\theta$ の回転は $u\\to u-2\\theta/\\omega$ の平行移動と同じで，回転角の2倍が位相に現れる（ヘリシティ2）．"
+   }
+  ],
+  "idea": {
+   "tex": "ゲージを固定しない一般の平面波でも曲率に現れるのは h_xx−h_yy と h_xy だけで，残りは真空方程式で消える純ゲージ成分．偏極は回転で2θの位相を受けるスピン2として振る舞う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力波",
+   "線形化リーマンテンソル",
+   "ゲージ不変量",
+   "偏極",
+   "ヘリシティ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-043",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 3,
+  "minutes": 30,
+  "theme": "高次元時空の点質量と光の偏向",
+  "topic": "高次元時空の点質量と光の偏向",
+  "statement": {
+   "tex": "$D=n+1$ 次元時空（$n\\ge3$ は空間次元）の線形化重力を考える．ド・ドンデ・ゲージでトレース反転した摂動 $\\bar h_{\\mu\\nu}$ は $\\Box\\bar h_{\\mu\\nu}=-16\\pi G\\,T_{\\mu\\nu}$ を満たし，$h_{\\mu\\nu}=\\bar h_{\\mu\\nu}-\\frac{1}{D-2}\\eta_{\\mu\\nu}\\bar h$（$\\bar h=\\eta^{\\mu\\nu}\\bar h_{\\mu\\nu}$）である．原点に静止した質量 $M$ の点質量（$T_{00}=M\\delta^n(\\mathbf x)$，他は $0$）を考える．$\\Omega_{n-1}$ は単位 $(n-1)$ 次元球面の面積とする．\n\\begin{enumerate}\n\\item $\\bar h_{00}$，$h_{00}$，$h_{ij}$ を求めよ．\n\\item $h_{ij}=\\gamma\\,h_{00}\\,\\delta_{ij}$ で定義される $\\gamma$ を $D$ の関数として求めよ．小角近似で，光の偏向角は「光速で運動するニュートン粒子」の偏向角の $(1+\\gamma)$ 倍である．$D=4,5$ でこの比を求めよ．\n\\item 線形近似が有効な $r$ の範囲を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\bar h_{00}=\\dfrac{16\\pi GM}{(n-2)\\Omega_{n-1}r^{n-2}}$，$h_{00}=\\dfrac{D-3}{D-2}\\bar h_{00}$，$h_{ij}=\\dfrac{1}{D-2}\\bar h_{00}\\delta_{ij}$\n(2) $\\gamma=\\dfrac{1}{D-3}$，比 $1+\\gamma=\\dfrac{D-2}{D-3}$：$D=4$ で $2$，$D=5$ で $3/2$\n(3) $\\bar h_{00}\\ll1$，すなわち $r^{D-3}\\gg\\dfrac{16\\pi GM}{(D-3)\\Omega_{D-2}}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 静的なので $\\nabla^2\\bar h_{00}=-16\\pi GM\\delta^n$，他の成分は $0$．$n$ 次元で $\\nabla^2r^{2-n}=0$（$r\\ne0$）で，ガウスの定理より $\\oint\\nabla r^{2-n}\\cdot d\\mathbf S=-(n-2)\\Omega_{n-1}$，すなわち $\\nabla^2r^{2-n}=-(n-2)\\Omega_{n-1}\\delta^n$．よって\n\\[ \\bar h_{00}=\\frac{16\\pi GM}{(n-2)\\Omega_{n-1}}\\frac{1}{r^{n-2}}. \\]\n$\\bar h=\\eta^{00}\\bar h_{00}=-\\bar h_{00}$ なので\n\\[ h_{00}=\\bar h_{00}-\\frac{1}{D-2}(-1)(-\\bar h_{00})=\\frac{D-3}{D-2}\\bar h_{00},\\qquad h_{ij}=-\\frac{1}{D-2}\\delta_{ij}(-\\bar h_{00})=\\frac{\\bar h_{00}}{D-2}\\delta_{ij}. \\]\n（$D=4$ では $\\bar h_{00}=4GM/r$，$h_{00}=h_{ii}=2GM/r$ を再現．）\n(2) $\\gamma=\\dfrac{1/(D-2)}{(D-3)/(D-2)}=\\dfrac{1}{D-3}$．$z$ 方向に進む光の偏向角は $\\alpha=\\frac12\\int\\partial_b(h_{00}+h_{zz})dz$，ニュートン粒子（$v=1$）は $\\int\\partial_b(h_{00}/2)dz$ なので比は $(h_{00}+h_{zz})/h_{00}=1+\\gamma=\\frac{D-2}{D-3}$．$D=4$ で $2$（アインシュタインの「ニュートンの2倍」），$D=5$ で $3/2$ にしかならない．空間曲率の寄与の相対的大きさが次元に依存する．\n(3) 線形近似には $|h_{\\mu\\nu}|\\ll1$ が必要で，$\\bar h_{00}\\ll1$，すなわち $r^{D-3}\\gg\\frac{16\\pi GM}{(D-3)\\Omega_{D-2}}$（$n-2=D-3$）．おおよそ $r\\gg(GM)^{1/(D-3)}$，シュヴァルツシルト・タンゲルリーニ半径より十分外側．"
+   }
+  ],
+  "idea": {
+   "tex": "点質量の線形化解を任意次元で求め，トレース反転の係数1/(D-2)からPPNγ=1/(D−3)と光の偏向の「2倍」が4次元特有であることを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "線形化重力",
+   "点質量",
+   "高次元",
+   "光の偏向",
+   "トレース反転"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-044",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 3,
+  "minutes": 30,
+  "theme": "宇宙ひもの欠損角と重力レンズ",
+  "topic": "宇宙ひもの欠損角と重力レンズ",
+  "statement": {
+   "tex": "$z$ 軸に沿った直線状の宇宙ひものエネルギー運動量テンソル $T^{\\mu\\nu}=\\mu\\,\\delta(x)\\delta(y)\\,\\mathrm{diag}(1,0,0,-1)$（$\\mu>0$）を考える（$c=1$）．線形化方程式は $R^{(1)}_{\\mu\\nu}=8\\pi G\\big(T_{\\mu\\nu}-\\frac12\\eta_{\\mu\\nu}T\\big)$ である．\n\\begin{enumerate}\n\\item 右辺の0でない成分を求めよ．計量を $ds^2=-dt^2+dz^2+(1-\\lambda(r))(dx^2+dy^2)$（$r=\\sqrt{x^2+y^2}$）とおき，$(x,y)$ 面のガウス曲率が1次で $K\\simeq\\frac12\\nabla^2\\lambda$ であることを用いて $\\lambda$ を求めよ．\n\\item 座標変換を使わずにガウス・ボネの定理を用いて，ひもを囲む円の幾何から欠損角 $\\Delta$ を求めよ．ひもから固有距離 $\\varrho$ の円周の長さはいくらか．\n\\item ひもの背後の距離 $\\ell$ にある光源を，ひもの手前の距離 $d$ から観測する（視線はひもに垂直）．二重像の角度間隔を求め，$G\\mu=10^{-6}$，$\\ell=d$ のとき秒角で評価せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $8\\pi G(T_{xx}-\\frac12\\eta_{xx}T)=8\\pi G(T_{yy}-\\cdots)=8\\pi G\\mu\\,\\delta(x)\\delta(y)$，他は $0$．$\\lambda=8G\\mu\\ln(r/r_0)$\n(2) $\\Delta=8\\pi G\\mu$，円周 $2\\pi\\varrho(1-4G\\mu)$\n(3) $\\delta\\theta=8\\pi G\\mu\\,\\ell/(\\ell+d)\\approx1.26\\times10^{-5}\\ \\mathrm{rad}\\approx2.6''$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $T=\\eta_{\\mu\\nu}T^{\\mu\\nu}=-2\\mu\\delta\\delta$．$T_{00}-\\frac12(-1)T=\\mu-\\mu=0$，$T_{zz}-\\frac12T=-\\mu+\\mu=0$，$T_{xx}-\\frac12T=\\mu\\delta\\delta$（$yy$ も同じ）．\n計量は平坦な $(t,z)$ と2次元計量 $e^{2\\sigma}(dx^2+dy^2)$，$\\sigma=\\frac12\\ln(1-\\lambda)\\simeq-\\lambda/2$ の直積で，2次元では $R_{ij}=Kg_{ij}$，$K=-e^{-2\\sigma}\\nabla^2\\sigma\\simeq\\frac12\\nabla^2\\lambda$．$R_{tt}=R_{zz}=0$ は自動的に満たされ，$R_{xx}\\simeq K=\\frac12\\nabla^2\\lambda=8\\pi G\\mu\\delta\\delta$．$\\nabla^2\\ln r=2\\pi\\delta(x)\\delta(y)$ より $\\lambda=8G\\mu\\ln(r/r_0)$．\n(2) ひもを囲む円板 $\\mathcal D$ にガウス・ボネを適用：$\\oint_{\\partial\\mathcal D}k_g\\,ds+\\int_{\\mathcal D}K\\,dA=2\\pi$．$\\int K\\,dA=\\frac12\\int\\nabla^2\\lambda\\,d^2x=8\\pi G\\mu$（$dA$ と $d^2x$ の差は高次）．よって境界の全測地曲率は $2\\pi-8\\pi G\\mu$．ひもの外では $K=0$ なので空間は円錐で，欠損角 $\\Delta=8\\pi G\\mu$．円錐上の半径 $\\varrho$ の円周は $(2\\pi-\\Delta)\\varrho=2\\pi\\varrho(1-4G\\mu)$．\n(3) 円錐を切り開いて平面に展開すると，光源はひもを中心に $\\pm\\Delta/2$ だけ回転した2か所に現れる．各像の横ずれは $\\ell\\sin(\\Delta/2)\\simeq\\ell\\Delta/2$，観測者からの距離は $\\simeq\\ell+d$ なので，角度間隔 $\\delta\\theta=\\Delta\\,\\ell/(\\ell+d)=8\\pi G\\mu\\,\\ell/(\\ell+d)$．$G\\mu=10^{-6}$，$\\ell=d$ で $\\delta\\theta=4\\pi\\times10^{-6}=1.26\\times10^{-5}$ rad $=2.6''$．像は歪まず同じ明るさになる（局所的に平坦なため）．"
+   }
+  ],
+  "idea": {
+   "tex": "座標変換の代わりにガウス・ボネで曲率の積分＝欠損角を直接示し，展開図から二重像の角距離を定量化する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "宇宙ひも",
+   "欠損角",
+   "ガウス・ボネの定理",
+   "重力レンズ",
+   "線形化重力"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-045",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 3,
+  "minutes": 35,
+  "theme": "回転球の慣性系の引きずり",
+  "topic": "回転球の慣性系の引きずり",
+  "statement": {
+   "tex": "ゆっくり回転する物体の線形化重力を考える（$c=1$）．静的なド・ドンデ・ゲージで，計量の $h_{0i}$ 成分は\n\\[ \\nabla^2h_{0i}=16\\pi G\\rho\\,v_i \\]\nを満たす（$\\rho$ は質量密度，$v_i$ は速度場）．また $h_{0i}=f\\,(y,-x,0)$（$f$ 定数）の領域では，遅い自由粒子は $\\ddot{\\mathbf x}=2\\boldsymbol\\omega\\times\\dot{\\mathbf x}$，$\\boldsymbol\\omega=(0,0,f)$ に従い，局所慣性系は遠方の座標系に対して角速度 $f$ で回転する．\n質量 $M$，半径 $R$ の一様密度の球が，$z$ 軸のまわりに角速度 $\\Omega$ で剛体回転している（$v=\\Omega(-y,x,0)$）．\n\\begin{enumerate}\n\\item $h_{0x}=f(r)y$，$h_{0y}=-f(r)x$，$h_{0z}=0$ とおくと，$f''+\\frac4rf'=-16\\pi G\\rho\\Omega$（$r<R$），$=0$（$r>R$）となることを示せ．\n\\item $r=0$ で正則，$r\\to\\infty$ で $0$ となり，$r=R$ で $f,f'$ が連続な解を求めよ．球の中心での引きずりの角速度を，同じ $M,R,\\Omega$ の薄い球殻の値 $4GM\\Omega/(3R)$ と比べよ．\n\\item 外部解が $h_{0i}=\\frac{2GJ}{r^3}(y,-x,0)$（$J$ は角運動量）の形に書けることを示し，球殻でも同じ形になることを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）\n(2) $f_{\\rm in}=\\dfrac{GM\\Omega}{R}\\Big(2-\\dfrac65\\dfrac{r^2}{R^2}\\Big)$，$f_{\\rm out}=\\dfrac45\\dfrac{GM\\Omega R^2}{r^3}$．中心で $2GM\\Omega/R$（球殻の $3/2$ 倍）\n(3) $J=\\frac25MR^2\\Omega$ で $f_{\\rm out}r^3=2GJ$．球殻は $J=\\frac23MR^2\\Omega$，$f_{\\rm out}r^3=\\frac43GM\\Omega R^2=2GJ$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\nabla^2[f(r)y]=y\\,\\nabla^2f+2\\nabla f\\cdot\\nabla y=y(f''+\\frac2rf')+2f'\\frac{y}{r}=y\\big(f''+\\frac4rf'\\big)$．右辺は $16\\pi G\\rho v_x=-16\\pi G\\rho\\Omega y$（$h_{0y}$ も同様）なので $f''+\\frac4rf'=-16\\pi G\\rho\\Omega$（内部），$0$（外部）．\n(2) 斉次解は $1$ と $r^{-3}$，特解は $r^2$（$2+8=10$ より $f=-\\frac{16\\pi}{10}G\\rho\\Omega r^2$）．よって $f_{\\rm in}=C-\\frac85\\pi G\\rho\\Omega r^2$，$f_{\\rm out}=D/r^3$．接続条件：\n\\[ f'(R):\\ -\\tfrac{16}{5}\\pi G\\rho\\Omega R=-\\tfrac{3D}{R^4}\\Rightarrow D=\\tfrac{16}{15}\\pi G\\rho\\Omega R^5,\\qquad C=\\tfrac{D}{R^3}+\\tfrac85\\pi G\\rho\\Omega R^2=\\tfrac83\\pi G\\rho\\Omega R^2. \\]\n$\\rho=3M/(4\\pi R^3)$ を代入すると $C=2GM\\Omega/R$，$D=\\frac45GM\\Omega R^2$，$f_{\\rm in}=\\frac{GM\\Omega}{R}(2-\\frac65\\frac{r^2}{R^2})$．中心の引きずり角速度は $2GM\\Omega/R$ で，球殻の $\\frac{4GM\\Omega}{3R}$ の $\\frac32$ 倍（質量が中心に近いほど $1/s$ の重みで効く：半径 $s$ の殻の寄与 $\\frac{4G\\,dM\\,\\Omega}{3s}$ を積分しても同じ結果）．内部では $f$ が $r$ に依存するので引きずりは一様でない．\n(3) 一様球の慣性モーメントは $\\frac25MR^2$，$J=\\frac25MR^2\\Omega$ なので $D=\\frac45GM\\Omega R^2=2GJ$．球殻では外部が $\\omega R^3/r^3$，$\\omega=\\frac{4GM\\Omega}{3R}$ で $D=\\frac43GM\\Omega R^2$，$J=\\frac23MR^2\\Omega$ より $D=2GJ$．外部の重力磁場は角運動量だけで決まる（電磁気の磁気双極子と同じ構造）．"
+   }
+  ],
+  "idea": {
+   "tex": "薄い球殻の慣性系の引きずりを一様球に拡張し，内部の非一様性と外部場が角運動量のみで決まることを導く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "慣性系の引きずり",
+   "レンズ・ティリング効果",
+   "重力磁気",
+   "線形化重力",
+   "角運動量"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-046",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 3,
+  "minutes": 30,
+  "theme": "チャープ信号から質量と合体時刻",
+  "topic": "チャープ信号から質量と合体時刻",
+  "statement": {
+   "tex": "質量 $m_1,m_2$（$M=m_1+m_2$）の連星が距離 $R$ の円軌道を回り，四重極放射でエネルギーを失う（$c=1$）．放射パワー $P=\\frac{32}{5}\\frac{G^4m_1^2m_2^2M}{R^5}$，軌道エネルギー $E=-\\frac{Gm_1m_2}{2R}$，ケプラーの法則 $\\omega^2=GM/R^3$（$\\omega$ は軌道角振動数）を用いてよい．重力波の振動数は $f=\\omega/\\pi$ である．\n\\begin{enumerate}\n\\item $\\dot\\omega=\\frac{96}{5}(G\\mathcal M)^{5/3}\\omega^{11/3}$ を示せ．ただし $\\mathcal M=(m_1m_2)^{3/5}/M^{1/5}$ はチャープ質量．\n\\item ある時刻で観測された $f$ と $\\dot f$ だけを用いて，合体（$f\\to\\infty$）までの時間 $\\tau$ と，それまでに観測される重力波の周期数 $N$ を表せ．\n\\item $f=50\\ \\mathrm{Hz}$，$\\dot f=300\\ \\mathrm{Hz/s}$ が観測された．$c$ を復活させた式 $\\dot f=\\frac{96}{5}\\pi^{8/3}(G\\mathcal M/c^3)^{5/3}f^{11/3}$ を用いて，$\\mathcal M$（太陽質量単位），$\\tau$，$N$ を求めよ．$G=6.674\\times10^{-11}$，$c=2.998\\times10^8$，$M_\\odot=1.989\\times10^{30}$（SI）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）\n(2) $\\tau=\\dfrac38\\dfrac{f}{\\dot f}$，$N=\\dfrac35\\dfrac{f^2}{\\dot f}$\n(3) $\\mathcal M\\approx31M_\\odot$，$\\tau\\approx0.063\\ \\mathrm s$，$N\\approx5$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dot E=\\frac{Gm_1m_2}{2R^2}\\dot R=-P$ より $\\dot R=-\\frac{64}{5}\\frac{G^3m_1m_2M}{R^3}$．$\\omega\\propto R^{-3/2}$ なので\n\\[ \\dot\\omega=-\\frac32\\frac{\\omega}{R}\\dot R=\\frac{96}{5}\\frac{G^3m_1m_2M\\,\\omega}{R^4}. \\]\n$R=(GM/\\omega^2)^{1/3}$，$R^4=(GM)^{4/3}\\omega^{-8/3}$ を代入すると $\\dot\\omega=\\frac{96}{5}G^{5/3}m_1m_2M^{-1/3}\\omega^{11/3}=\\frac{96}{5}(G\\mathcal M)^{5/3}\\omega^{11/3}$（$\\mathcal M^{5/3}=m_1m_2M^{-1/3}$）．\n(2) $f=\\omega/\\pi$ でも $\\dot f=Kf^{11/3}$ の形（$K$ 定数）．$df/dt=Kf^{11/3}$ を積分すると，$f\\to\\infty$ までの時間は\n\\[ \\tau=\\int_f^\\infty\\frac{df'}{Kf'^{11/3}}=\\frac{3}{8K}f^{-8/3}=\\frac38\\frac{f}{\\dot f}. \\]\n周期数は $N=\\int f\\,dt=\\int_f^\\infty\\frac{f'df'}{Kf'^{11/3}}=\\frac{3}{5K}f^{-5/3}=\\frac35\\frac{f^2}{\\dot f}$．どちらも個々の質量によらない．\n(3) $\\dot f$ の式を解いて\n\\[ \\frac{G\\mathcal M}{c^3}=\\Big(\\frac{5\\dot f}{96\\pi^{8/3}f^{11/3}}\\Big)^{3/5}\\approx1.52\\times10^{-4}\\ \\mathrm s,\\qquad\\mathcal M\\approx\\frac{1.53\\times10^{-4}\\times(2.998\\times10^8)^3}{6.674\\times10^{-11}\\times1.989\\times10^{30}}\\approx31M_\\odot. \\]\n$\\tau=\\frac38\\cdot\\frac{50}{300}=0.0625\\ \\mathrm s$，$N=\\frac35\\cdot\\frac{2500}{300}=5.0$．実際には合体直前に点質量近似が破れるが，観測量 $f,\\dot f$ だけでチャープ質量と残り時間が分かる．"
+   }
+  ],
+  "idea": {
+   "tex": "四重極公式から振動数の時間発展を導き，観測量f,ḟだけで合体時間・周期数・チャープ質量が決まることを示して実データ風の数値に適用する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力波",
+   "連星合体",
+   "チャープ質量",
+   "四重極公式",
+   "観測"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-047",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 3,
+  "minutes": 30,
+  "theme": "重力波による光の周波数の変化：z 方向の + 偏極で Δν/ν = h₊(1 − cos θ)/2",
+  "topic": "重力波による光の周波数の変化：z 方向の + 偏極で Δν/ν = h₊(1 − cos θ)/2",
+  "statement": {
+   "tex": "$\\frac{\\Delta\\nu}{\\nu}=\\frac{\\hat n^i\\hat n^j\\Delta h_{ij}}{2(1+\\hat\\Omega\\cdot\\hat n)}$ とする．重力波は $z$ 方向，+ 偏極 $h_{xx}=-h_{yy}=h_+$，光は $\\hat n=(\\sin\\theta,0,\\cos\\theta)$．\n\\begin{enumerate}\n\\item $\\Delta\\nu/\\nu$ を $\\theta$ で表せ．\n\\item $\\theta=0,\\frac\\pi2,\\pi$ の値を求めよ．\n\\item $\\theta=0$ で $0$ になる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac{\\Delta h_+\\sin^2\\theta}{2(1+\\cos\\theta)}=\\frac{\\Delta h_+(1-\\cos\\theta)}2$　(2) $0$，$\\frac{\\Delta h_+}2$，$\\Delta h_+$　(3) 横波なので進行方向の成分がない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\sin^2\\theta=(1-\\cos\\theta)(1+\\cos\\theta)$．"
+   }
+  ],
+  "idea": {
+   "tex": "角度依存性は簡単な形にまとまる．原題の一般式を具体的な配置で整理させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力波",
+   "周波数の変化",
+   "TTゲージ",
+   "パルサータイミング"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-048",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 3,
+  "minutes": 35,
+  "theme": "中性子星連星の重力波：30 Hz から 60 Hz までの時間 47 s からチャープ質量 1.19 M☉，400 Hz での間隔 61 km",
+  "topic": "中性子星連星の重力波：30 Hz から 60 Hz までの時間 47 s からチャープ質量 1.19 M☉，400 Hz での間隔 61 km",
+  "statement": {
+   "tex": "円軌道の連星の重力波の周波数は $f^{-8/3}=\\frac{256}{5}\\pi^{8/3}\\left(\\frac{GM_c}{c^3}\\right)^{5/3}(t_0-t)$ に従う（$M_c=\\mu^{3/5}M^{2/5}$）．\n\\begin{enumerate}\n\\item 重力波の周波数が $30$ Hz から $60$ Hz になるまでに $47.1$ s かかった．$M_c$ を求めよ．\n\\item 等しい質量のとき全質量 $M$ を求めよ．\n\\item 重力波が $400$ Hz のときの軌道の間隔と，各星の速さを求めよ．中性子星の半径の上限について何が言えるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.19M_\\odot$　(2) $M=4^{3/5}M_c=2.73M_\\odot$　(3) $61$ km，$0.13c$；半径は約 $31$ km 未満"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $f_1^{-8/3}-f_2^{-8/3}$ の差から．(3) 軌道の角速度は $\\pi f$，ケプラーの法則 $L^3=GM/\\Omega^2$．"
+   }
+  ],
+  "idea": {
+   "tex": "周波数の上がり方だけで質量の組み合わせが決まる．原題のブラックホールを中性子星にし，2点の時刻から求めさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力波",
+   "チャープ質量",
+   "四重極放射"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "GR-04-013",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -916,6 +2367,320 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-049",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 4,
+  "minutes": 30,
+  "theme": "平面重力波の2次のリッチテンソルと局所エネルギーの非正値性",
+  "topic": "平面重力波の2次のリッチテンソルと局所エネルギーの非正値性",
+  "statement": {
+   "tex": "$c=G=1$ とし，計量\n\\[ ds^2=-dt^2+(1+\\epsilon A\\cos\\omega u)\\,dx^2+(1-\\epsilon A\\cos\\omega u)\\,dy^2+dz^2,\\qquad u=t-z \\]\nを考える（$\\epsilon$ は展開の小パラメータ）．計量 $ds^2=-du\\,dv+p(u)^2dx^2+q(u)^2dy^2$（$v=t+z$）のリッチテンソルは，0 でない成分が\n\\[ R_{uu}=-\\Bigl(\\frac{p''}{p}+\\frac{q''}{q}\\Bigr) \\]\nのみであることを用いてよい（$'=d/du$）．\n\\begin{enumerate}\n\\item $R_{ab}$ を $\\epsilon$ について展開し，1 次の項 $R^{(1)}_{ab}$ が 0 であること，および 2 次の項 $R^{(2)}_{tt},R^{(2)}_{tz},R^{(2)}_{zz}$ を求めよ．\n\\item 1 波長・1 周期にわたる平均 $\\langle R^{(2)}_{ab}\\rangle$ を求め，有効エネルギー運動量テンソル $t_{ab}=-\\frac{1}{8\\pi}\\langle R^{(2)}_{ab}-\\frac12\\eta_{ab}R^{(2)}\\rangle$ のエネルギー密度 $t_{tt}$ を $A,\\omega,\\epsilon$ で表せ．\n\\item 平均をとらずに $-R^{(2)}_{tt}/(8\\pi)$ を「局所エネルギー密度」とみなすとどのような不都合が生じるか，その最小値を求めて論ぜよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R^{(1)}_{ab}=0$．$R^{(2)}_{tt}=R^{(2)}_{zz}=-R^{(2)}_{tz}=-\\dfrac{A^2\\omega^2}{4}(1+3\\cos2\\omega u)$（$\\epsilon^2$ の係数）．\n(2) $\\langle R^{(2)}_{tt}\\rangle=-\\dfrac{A^2\\omega^2}{4}$，$t_{tt}=\\dfrac{\\epsilon^2A^2\\omega^2}{32\\pi}$．\n(3) 最小値 $-\\dfrac{\\epsilon^2A^2\\omega^2}{16\\pi}$ で負になりうる（局所的なエネルギー密度は定義できない）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $f(u)=\\epsilon A\\cos\\omega u$ とおくと $p=\\sqrt{1+f}$，$q=\\sqrt{1-f}$．\n\\[ \\frac{p''}{p}=\\frac{f''}{2(1+f)}-\\frac{f'^2}{4(1+f)^2},\\qquad \\frac{q''}{q}=-\\frac{f''}{2(1-f)}-\\frac{f'^2}{4(1-f)^2}. \\]\n和をとると $\\epsilon$ の 1 次の項 $\\pm f''/2$ は打ち消し合い（$R^{(1)}_{ab}=0$：線形化真空方程式を満たす TT 平面波），2 次までで\n\\[ \\frac{p''}{p}+\\frac{q''}{q}\\simeq -ff''-\\frac12f'^2=\\epsilon^2A^2\\omega^2\\Bigl(\\cos^2\\omega u-\\frac12\\sin^2\\omega u\\Bigr)=\\frac{\\epsilon^2A^2\\omega^2}{4}(1+3\\cos2\\omega u). \\]\nよって $R_{uu}=-\\frac{\\epsilon^2A^2\\omega^2}{4}(1+3\\cos2\\omega u)$．$u=t-z$ より $R_{tt}=R_{uu}$，$R_{tz}=-R_{uu}$，$R_{zz}=R_{uu}$，他は 0．$\\epsilon^2$ の係数が $R^{(2)}$ である．\n\n(2) $\\langle\\cos2\\omega u\\rangle=0$ より $\\langle R^{(2)}_{tt}\\rangle=-\\frac{A^2\\omega^2}{4}$．$R^{(2)}=\\eta^{ab}R^{(2)}_{ab}=-R^{(2)}_{tt}+R^{(2)}_{zz}=0$ なので\n\\[ t_{tt}=-\\frac{\\epsilon^2}{8\\pi}\\langle R^{(2)}_{tt}\\rangle=\\frac{\\epsilon^2A^2\\omega^2}{32\\pi}. \\]\n同様に $t_{zz}=t_{tt}$，$t_{tz}=-t_{tt}$ で，$+z$ 方向に光速で運ばれるヌル流体の形 $t_{ab}\\propto k_ak_b$ になる．これは $h_+=\\epsilon A\\cos\\omega u$ に対する標準式 $t_{tt}=\\frac1{16\\pi}\\langle\\dot h_+^2\\rangle$ と一致する．\n\n(3) 平均しない量は\n\\[ -\\frac{\\epsilon^2R^{(2)}_{tt}}{8\\pi}=\\frac{\\epsilon^2A^2\\omega^2}{32\\pi}(1+3\\cos2\\omega u) \\]\nで，$\\cos2\\omega u=-1$ のとき最小値 $-\\frac{\\epsilon^2A^2\\omega^2}{16\\pi}$ をとり負になる．また $\\epsilon^2$ の振動部分は座標変換（ゲージ）で変えられる．等価原理により重力場のエネルギーは一点では定義できず，波長より十分大きな領域で平均した量だけが意味をもつ（アイザックソンの短波長平均）．"
+   }
+  ],
+  "idea": {
+   "tex": "TT 平面波は 1 次では真空方程式を満たすが，2 次のリッチテンソルが残り，その平均がヌル流体型の有効エネルギー運動量を与える．平均前の値は負にもなりうるので，平均操作が本質的である．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力波",
+   "2次摂動",
+   "アイザックソン",
+   "有効エネルギー運動量テンソル",
+   "ローゼン形式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-050",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 4,
+  "minutes": 35,
+  "theme": "有効エネルギー運動量テンソルのゲージ不変性と対向波",
+  "topic": "有効エネルギー運動量テンソルのゲージ不変性と対向波",
+  "statement": {
+   "tex": "$c=G=1$．ローレンツゲージ $\\partial^a\\bar h_{ab}=0$ のトレース反転摂動 $\\bar h_{ab}$ に対する平均化された有効エネルギー運動量テンソルを\n\\[ \\langle t_{ab}\\rangle=\\frac{1}{32\\pi}\\Bigl\\langle\\partial_a\\bar h_{cd}\\,\\partial_b\\bar h^{cd}-\\alpha\\,\\partial_a\\bar h\\,\\partial_b\\bar h-2\\,\\partial_c\\bar h^{cd}\\,\\partial_{(a}\\bar h_{b)d}\\Bigr\\rangle \\]\nと書く（$\\bar h=\\eta^{ab}\\bar h_{ab}$，$\\alpha$ は定数）．$\\langle\\ \\rangle$ は 1 周期・1 波長にわたる平均．\n\\begin{enumerate}\n\\item 純ゲージ摂動 $\\bar h^{\\rm g}_{ab}=\\partial_a\\xi_b+\\partial_b\\xi_a-\\eta_{ab}\\partial^c\\xi_c$，$\\xi_a=C\\ell_a\\sin(k_cx^c)$（$k_a$ はヌル，$\\ell_a$ は定ベクトル）がローレンツゲージを保つことを示し，これを TT 平面波に加えても $\\langle t_{ab}\\rangle$ が変わらないための $\\alpha$ の値を決定せよ．\n\\item $\\bar h_{xx}=-\\bar h_{yy}=A\\cos\\omega(t-z)$ と $\\bar h_{xy}=\\bar h_{yx}=B\\cos\\omega(t+z)$ の重ね合わせ（対向する 2 つの波）について，$\\langle t_{tt}\\rangle$ と $\\langle t_{tz}\\rangle$ を求めよ．\n\\item (2) の結果から，正味の運動量流束が 0 になる条件と，そのときのエネルギー密度を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\alpha=1/2$．\n(2) $\\langle t_{tt}\\rangle=\\dfrac{\\omega^2(A^2+B^2)}{32\\pi}$，$\\langle t_{tz}\\rangle=\\dfrac{\\omega^2(B^2-A^2)}{32\\pi}$．\n(3) $A=B$ のとき．エネルギー密度 $\\dfrac{\\omega^2A^2}{16\\pi}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 位相 $\\varphi=k_cx^c$ として $\\partial_a\\xi_b=C\\ell_bk_a\\cos\\varphi$，$s\\equiv k^c\\ell_c$ とおくと\n\\[ \\bar h^{\\rm g}_{ab}=C\\cos\\varphi\\,(k_a\\ell_b+k_b\\ell_a-\\eta_{ab}s). \\]\n$\\partial^a\\bar h^{\\rm g}_{ab}=\\Box\\xi_b+\\partial_b\\partial^a\\xi_a-\\partial_b\\partial^c\\xi_c=\\Box\\xi_b=-k^2\\xi_b=0$（$k$ はヌル）なのでローレンツゲージを保つ．トレースは $\\bar h^{\\rm g}=C\\cos\\varphi(2s-4s)=-2Cs\\cos\\varphi$．\n\nTT 波 $\\bar h^{\\rm TT}$ は横波（$k^a\\bar h^{\\rm TT}_{ab}=0$，ここで同じ $k$ をもつ）かつトレースレスなので，交差項 $\\bar h^{\\rm TT}_{cd}\\bar h^{{\\rm g}\\,cd}\\propto 2\\bar h^{\\rm TT}_{cd}k^c\\ell^d-s\\,\\bar h^{\\rm TT}=0$．また第 3 項はローレンツゲージで 0．よって変化はゲージ部分の 2 乗だけ：\n\\[ X_{cd}\\equiv k_c\\ell_d+k_d\\ell_c-\\eta_{cd}s,\\qquad X_{cd}X^{cd}=2s^2-4s^2+4s^2=2s^2, \\]\n$\\langle\\sin^2\\varphi\\rangle=\\frac12$ を用いて\n\\[ \\langle\\partial_a\\bar h^{\\rm g}_{cd}\\partial_b\\bar h^{{\\rm g}\\,cd}\\rangle=\\tfrac12C^2k_ak_b\\cdot2s^2=C^2s^2k_ak_b,\\qquad \\langle\\partial_a\\bar h^{\\rm g}\\partial_b\\bar h^{\\rm g}\\rangle=\\tfrac12\\cdot4C^2s^2k_ak_b=2C^2s^2k_ak_b. \\]\nしたがって $\\Delta\\langle t_{ab}\\rangle=\\frac{C^2s^2}{32\\pi}(1-2\\alpha)k_ak_b$．任意の $\\ell$ について 0 となるのは $\\alpha=\\frac12$．（$\\bar h=-h$ に注意すると，これは $h$ で書いた式 $\\partial_ah_{cd}\\partial_bh^{cd}-\\frac12\\partial_ah\\partial_bh$ と同じ形である．）\n\n(2) 両波ともトレースレスでローレンツゲージを満たすので第 1 項だけが効く．$+z$ 波：$\\partial_t\\bar h_{xx}=-A\\omega\\sin\\omega(t-z)$，$\\partial_z\\bar h_{xx}=+A\\omega\\sin\\omega(t-z)$．$-z$ 波：$\\partial_t\\bar h_{xy}=-B\\omega\\sin\\omega(t+z)$，$\\partial_z\\bar h_{xy}=-B\\omega\\sin\\omega(t+z)$．$\\bar h_{cd}\\bar h^{cd}$ には $xx,yy$ 成分（計 2 個）と $xy,yx$ 成分（計 2 個）が寄与し，異なる波の積は平均で 0（偏極も直交）なので\n\\[ \\langle t_{tt}\\rangle=\\frac{1}{32\\pi}\\Bigl(2\\cdot\\frac{A^2\\omega^2}{2}+2\\cdot\\frac{B^2\\omega^2}{2}\\Bigr)=\\frac{\\omega^2(A^2+B^2)}{32\\pi}, \\]\n\\[ \\langle t_{tz}\\rangle=\\frac{1}{32\\pi}\\Bigl(2\\cdot\\frac{-A^2\\omega^2}{2}+2\\cdot\\frac{B^2\\omega^2}{2}\\Bigr)=\\frac{\\omega^2(B^2-A^2)}{32\\pi}. \\]\n\n(3) 運動量密度 $t^{tz}=-t_{tz}=\\frac{\\omega^2(A^2-B^2)}{32\\pi}$ が 0 となるのは $A=B$（偏極が異なっていても振幅が等しければよい）．そのときエネルギー密度は $\\frac{\\omega^2A^2}{16\\pi}$ で，各波の寄与の単純和になる（短波長平均では異なる方向の波は干渉しない）．"
+   }
+  ],
+  "idea": {
+   "tex": "短波長平均したアイザックソンテンソルのゲージ不変性は，トレース項の係数を 1/2 に固定する．異なる方向の波の寄与は平均で加算的になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $\\alpha$：1/2\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力波",
+   "アイザックソンテンソル",
+   "ゲージ不変性",
+   "ローレンツゲージ",
+   "定在波"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-051",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 4,
+  "minutes": 40,
+  "theme": "放物線軌道の近接遭遇で放射されるエネルギーと重力捕獲",
+  "topic": "放物線軌道の近接遭遇で放射されるエネルギーと重力捕獲",
+  "statement": {
+   "tex": "$c=G=1$．質量 $m_1,m_2$（$M=m_1+m_2$，換算質量 $\\mu=m_1m_2/M$）の 2 体が，相対座標でニュートン軌道\n\\[ r(\\psi)=\\frac{p}{1+e\\cos\\psi},\\qquad \\dot\\psi=\\frac{\\sqrt{Mp}}{r^2} \\]\n（$p$ は半直弦，$e$ は離心率）を描くとする．四重極公式 $P=\\frac15\\dddot Q_{ij}\\dddot Q_{ij}$（$Q_{ij}=\\mu(x_ix_j-\\frac13\\delta_{ij}r^2)$，$x_i$ は相対座標）を用いる．\n\\begin{enumerate}\n\\item 瞬間的な放射電力が\n\\[ P(\\psi)=\\frac{8\\mu^2M^3}{15p^5}(1+e\\cos\\psi)^4\\bigl[12(1+e\\cos\\psi)^2+e^2\\sin^2\\psi\\bigr] \\]\nとなることを示せ（成分計算の方針と主要な途中式を示せばよい）．\n\\item 放物線軌道（$e=1$，近点距離 $r_p=p/2$）の 1 回の通過で放射される全エネルギー $\\Delta E$ を求めよ．\n\\item 無限遠での相対速度 $v_\\infty\\ (\\ll1)$ でほぼ放物線的に接近する 2 つのブラックホールが重力波放射によって束縛される（捕獲される）ための近点距離の条件を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $\\Delta E=\\dfrac{85\\pi}{12\\sqrt2}\\dfrac{\\mu^2M^{5/2}}{r_p^{7/2}}$．\n(3) $r_p<\\Bigl(\\dfrac{85\\pi}{6\\sqrt2}\\dfrac{\\mu M^{5/2}}{v_\\infty^2}\\Bigr)^{2/7}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 時間微分は $\\frac{d}{dt}=\\dot\\psi\\frac{d}{d\\psi}=\\frac{\\sqrt{Mp}}{r^2}\\frac{d}{d\\psi}$．$x=r\\cos\\psi$，$y=r\\sin\\psi$ と $\\frac{d}{d\\psi}\\bigl(\\frac1r\\bigr)=-\\frac{e\\sin\\psi}{p}$ から\n\\[ \\dot x=-\\sqrt{\\tfrac Mp}\\sin\\psi,\\qquad \\dot y=\\sqrt{\\tfrac Mp}(e+\\cos\\psi). \\]\n$I_{ij}=\\mu x_ix_j$ をさらに微分していく（$\\ddot x_i=-Mx_i/r^3$ を使うと速い）と，$K\\equiv\\frac{2\\mu M}{r^2}\\sqrt{\\frac Mp}$ として\n\\[ \\dddot I_{xx}=K(2\\sin2\\psi+3e\\sin\\psi\\cos^2\\psi),\\qquad \\dddot I_{yy}=-K(2\\sin2\\psi+e\\sin\\psi+3e\\sin\\psi\\cos^2\\psi), \\]\n\\[ \\dddot I_{xy}=-K(2\\cos2\\psi-e\\cos\\psi+3e\\cos^3\\psi),\\qquad \\dddot I_{zz}=\\dddot I_{xz}=\\dddot I_{yz}=0. \\]\n$\\dddot Q_{ij}\\dddot Q_{ij}=\\dddot I_{ij}\\dddot I_{ij}-\\frac13(\\dddot I_{kk})^2$，$\\dddot I_{kk}=-Ke\\sin\\psi$ を用いて整理すると\n\\[ \\dddot Q_{ij}\\dddot Q_{ij}=\\frac{2K^2}{3}\\bigl[12(1+e\\cos\\psi)^2+e^2\\sin^2\\psi\\bigr], \\]\n$K^2=\\frac{4\\mu^2M^3}{p\\,r^4}=\\frac{4\\mu^2M^3}{p^5}(1+e\\cos\\psi)^4$ を代入して $\\frac15$ 倍すれば与式を得る（ピーターズ-マシューズの公式）．\n\n(2) $dt=\\frac{d\\psi}{\\dot\\psi}=\\frac{p^{3/2}}{\\sqrt M(1+e\\cos\\psi)^2}d\\psi$．$e=1$，$c=\\cos\\psi$ とすると\n\\[ \\Delta E=\\int_{-\\pi}^{\\pi}P\\frac{dt}{d\\psi}d\\psi=\\frac{8\\mu^2M^{5/2}}{15p^{7/2}}\\int_{-\\pi}^{\\pi}(1+c)^2\\bigl[12(1+c)^2+1-c^2\\bigr]d\\psi . \\]\n被積分関数は $(1+c)^3(13+11c)=13+50c+72c^2+46c^3+11c^4$．$\\int_{-\\pi}^{\\pi}c\\,d\\psi=\\int c^3d\\psi=0$，$\\int c^2d\\psi=\\pi$，$\\int c^4d\\psi=\\frac{3\\pi}{4}$ より積分は $13\\cdot2\\pi+72\\pi+\\frac{33\\pi}{4}=\\frac{425\\pi}{4}$．$p=2r_p$ として\n\\[ \\Delta E=\\frac{8}{15}\\cdot\\frac{425\\pi}{4}\\cdot\\frac{\\mu^2M^{5/2}}{(2r_p)^{7/2}}=\\frac{170\\pi}{3}\\cdot\\frac{\\mu^2M^{5/2}}{8\\sqrt2\\,r_p^{7/2}}=\\frac{85\\pi}{12\\sqrt2}\\frac{\\mu^2M^{5/2}}{r_p^{7/2}}. \\]\n（検算：同じ $P(\\psi)$ を楕円軌道で 1 周期平均すると $\\langle P\\rangle=\\frac{32}{5}\\frac{\\mu^2M^3}{a^5}\\frac{1+\\frac{73}{24}e^2+\\frac{37}{96}e^4}{(1-e^2)^{7/2}}$ が再現される．）\n\n(3) 遠方での相対運動の運動エネルギーは $\\frac12\\mu v_\\infty^2$．1 回の近点通過で $\\Delta E>\\frac12\\mu v_\\infty^2$ を失えば全エネルギーが負になり束縛される（$v_\\infty\\ll1$ なので軌道はほぼ放物線で (2) が使える）．\n\\[ \\frac{85\\pi}{12\\sqrt2}\\frac{\\mu^2M^{5/2}}{r_p^{7/2}}>\\frac12\\mu v_\\infty^2\\iff r_p<\\Bigl(\\frac{85\\pi}{6\\sqrt2}\\frac{\\mu M^{5/2}}{v_\\infty^2}\\Bigr)^{2/7}. \\]\n$r_p\\propto v_\\infty^{-4/7}$ と弱くしか依存しない．この条件は高密度星団中での重力波捕獲による連星形成の断面積評価に使われる．"
+   }
+  ],
+  "idea": {
+   "tex": "楕円軌道の放射電力を位相の関数として求めれば，放物線軌道でも 1 回の通過あたりの放射エネルギーが有限に求まり，それと遠方の運動エネルギーとの比較で重力波捕獲の条件が得られる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力波",
+   "四重極公式",
+   "ケプラー運動",
+   "放物線軌道",
+   "重力捕獲",
+   "ピーターズ-マシューズ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-052",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 4,
+  "minutes": 35,
+  "theme": "2次のリッチテンソルと重力波の有効エネルギー",
+  "topic": "2次のリッチテンソルと重力波の有効エネルギー",
+  "statement": {
+   "tex": "計量\n\\[ ds^2=-dt^2+\\big(1+\\epsilon h(u)\\big)dx^2+\\big(1-\\epsilon h(u)\\big)dy^2+dz^2,\\qquad u=t-z \\]\n（$\\epsilon\\ll1$，$h$ は滑らかな関数）を考える．$R_{ab}=\\epsilon R^{(1)}_{ab}+\\epsilon^2R^{(2)}_{ab}+O(\\epsilon^3)$ と展開し，重力波の有効エネルギー運動量を $t_{ab}=-\\frac{\\epsilon^2}{8\\pi}\\big(R^{(2)}_{ab}-\\frac12\\eta_{ab}\\eta^{cd}R^{(2)}_{cd}\\big)$ で定義する．\n\\begin{enumerate}\n\\item 座標 $u=t-z,\\ v=t+z$ を用いて，計量 $-du\\,dv+g_{xx}(u)dx^2+g_{yy}(u)dy^2$ のリッチテンソルの非零成分が $R_{uu}=-\\sum_{i=x,y}e_i''/e_i$（$g_{ii}=e_i^2$）だけであることを示せ．\n\\item $R^{(1)}_{ab}=0$ を示し，$R^{(2)}_{tt},R^{(2)}_{tz},R^{(2)}_{zz}$ を $h$ で表せ．\n\\item $h=\\cos\\omega u$ のとき，局所的な $t_{tt}$ と，その1周期平均 $\\langle t_{tt}\\rangle$ を求めよ．局所的な値が負になる位相があることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $R^{(2)}_{tt}=-R^{(2)}_{tz}=R^{(2)}_{zz}=hh''+\\frac12h'^2$．\n(3) $t_{tt}=\\frac{\\epsilon^2\\omega^2}{8\\pi}\\big(\\cos^2\\omega u-\\frac12\\sin^2\\omega u\\big)$，$\\langle t_{tt}\\rangle=\\frac{\\epsilon^2\\omega^2}{32\\pi}$．$\\tan^2\\omega u>2$ で負．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $g_{uv}=-\\frac12$，$g^{uv}=-2$．非零のクリストッフェル記号は $\\Gamma^i{}_{ui}=\\frac{g_{ii}'}{2g_{ii}}=\\frac{e_i'}{e_i}$，$\\Gamma^v{}_{ii}=-\\frac12g^{vu}\\partial_ug_{ii}=g_{ii}'$．$u$ で微分できるのは $u$ 依存の量だけで，$\\Gamma^u{}_{\\cdot\\cdot}=0$．\n\\[ R_{uu}=\\partial_c\\Gamma^c{}_{uu}-\\partial_u\\Gamma^c{}_{cu}+\\Gamma^c{}_{cd}\\Gamma^d{}_{uu}-\\Gamma^c{}_{ud}\\Gamma^d{}_{cu}=-\\sum_i\\Big[\\Big(\\frac{e_i'}{e_i}\\Big)'+\\Big(\\frac{e_i'}{e_i}\\Big)^2\\Big]=-\\sum_i\\frac{e_i''}{e_i}. \\]\n他の成分（$R_{ii},R_{uv}$ など）は $\\Gamma^v{}_{ii}$ を含む項が $\\Gamma^u=0$ のため打ち消し合い0になる．\n\n(2) $e_x=\\sqrt{1+\\epsilon h}=1+\\frac{\\epsilon h}2-\\frac{\\epsilon^2h^2}{8}+\\cdots$ より\n\\[ \\frac{e_x''}{e_x}=\\frac{\\epsilon h''}{2}-\\frac{\\epsilon^2}{4}(2hh''+h'^2)+O(\\epsilon^3), \\]\n$e_y$ は $\\epsilon\\to-\\epsilon$．和をとると1次は打ち消し $R_{uu}=\\frac{\\epsilon^2}{2}(2hh''+h'^2)$．よって $R^{(1)}=0$（線形化真空方程式を満たす TT 平面波），$R^{(2)}_{uu}=hh''+\\frac12h'^2$．$t=\\frac{u+v}{2}$ 等より $R_{tt}=R_{uu},\\ R_{tz}=-R_{uu},\\ R_{zz}=R_{uu}$．\n\n(3) $\\eta^{cd}R^{(2)}_{cd}=-R_{tt}+R_{zz}=0$ なので $t_{tt}=-\\frac{\\epsilon^2}{8\\pi}R^{(2)}_{tt}$．$h=\\cos\\omega u$：$hh''=-\\omega^2\\cos^2$，$h'^2=\\omega^2\\sin^2$．\n\\[ t_{tt}=-\\frac{\\epsilon^2}{8\\pi}\\Big(-\\omega^2\\cos^2\\omega u+\\frac{\\omega^2}{2}\\sin^2\\omega u\\Big)=\\frac{\\epsilon^2\\omega^2}{8\\pi}\\Big(\\cos^2\\omega u-\\frac12\\sin^2\\omega u\\Big). \\]\n$\\tan^2\\omega u>2$ では負．平均：$\\langle\\cos^2\\rangle=\\langle\\sin^2\\rangle=\\frac12$ より $\\langle t_{tt}\\rangle=\\frac{\\epsilon^2\\omega^2}{8\\pi}\\cdot\\frac14=\\frac{\\epsilon^2\\omega^2}{32\\pi}>0$．これは $h_+=\\epsilon\\cos\\omega u$ に対する $\\frac{1}{16\\pi}\\langle\\dot h_+^2\\rangle$ と一致する．局所的なエネルギー密度は意味をもたず，波長にわたる平均だけが正定値の物理量になる．"
+   }
+  ],
+  "idea": {
+   "tex": "平面重力波の2次のリッチテンソルを厳密に計算し，有効エネルギー密度は局所的には負にもなるが平均すると正になることを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力波",
+   "2次摂動",
+   "有効エネルギー運動量",
+   "Isaacson",
+   "リッチテンソル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-053",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 4,
+  "minutes": 35,
+  "theme": "離心連星の重力波による周期減少",
+  "topic": "離心連星の重力波による周期減少",
+  "statement": {
+   "tex": "質量 $m_1,m_2$ の連星パルサーが重力波放射で公転周期 $P_b$ を減らしている．円軌道の四重極公式では\n\\[ \\dot P_b^{\\rm (circ)}=-\\frac{192\\pi}{5c^5}\\left(\\frac{2\\pi G}{P_b}\\right)^{5/3}\\frac{m_1m_2}{(m_1+m_2)^{1/3}} \\]\nであり，離心率 $e$ の軌道ではこれに因子 $f(e)=\\dfrac{1+\\frac{73}{24}e^2+\\frac{37}{96}e^4}{(1-e^2)^{7/2}}$ がかかる．\n\\begin{enumerate}\n\\item 円軌道の場合，$\\dot P_b\\propto-P_b^{-5/3}$ を積分して，合体までの時間が $t_{\\rm m}=\\frac38\\,P_b/|\\dot P_b|$ となることを示せ．\n\\item $m_1=1.441M_\\odot$，$m_2=1.387M_\\odot$，$P_b=7.752$ h，$e=0.617$ として $f(e)$ と $\\dot P_b$ を計算せよ．\n\\item この系を誤って円軌道として扱うと $\\dot P_b$ を何倍過小評価するか．また円軌道の公式で (1) を使った合体時間を年単位で求めよ．\n\\end{enumerate}\n$G=6.674\\times10^{-8}$，$c=2.998\\times10^{10}$ (cgs)，$M_\\odot=1.989\\times10^{33}$ g，1 yr $=3.156\\times10^7$ s．"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照） (2) $f\\simeq11.8$，$\\dot P_b\\simeq-2.40\\times10^{-12}$ (3) 約 11.8 倍過小，$t_{\\rm m}^{\\rm (circ)}\\simeq1.6\\times10^9$ yr"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dot P=-kP^{-5/3}$ より $P^{5/3}dP=-k\\,dt$，$\\frac38P^{8/3}=k\\,t_{\\rm m}$．$k=|\\dot P|P^{5/3}$ を代入して $t_{\\rm m}=\\frac38P/|\\dot P|$．\n\n(2) $f(0.617)=\\frac{1+3.0417\\times0.3807+0.3854\\times0.1449}{(1-0.3807)^{3.5}}=\\frac{2.214}{0.1870}=11.84$．円軌道の値は $\\dot P^{\\rm (circ)}=-2.03\\times10^{-13}$，よって $\\dot P_b=-2.40\\times10^{-12}$．（観測値 $-2.42\\times10^{-12}$ 程度とよく合う．）\n\n(3) 因子 $f=11.8$ 倍の過小評価．$t_{\\rm m}^{\\rm (circ)}=\\frac38\\times\\frac{2.791\\times10^4\\,{\\rm s}}{2.03\\times10^{-13}}=5.2\\times10^{16}$ s $=1.6\\times10^9$ yr．実際は離心率のため放射が近点付近に集中して効率が大幅に上がり，合体はこれよりずっと早い（約 $3\\times10^8$ 年）．"
+   }
+  ],
+  "idea": {
+   "tex": "同質量・円軌道の近似では観測値より一桁小さい周期変化しか出ず，離心率の増幅因子 f(e)≈12 が決定的であることを数値で見る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力波",
+   "連星パルサー",
+   "四重極公式",
+   "Peters-Mathews",
+   "離心率"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-04-054",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-73",
+  "level": 4,
+  "minutes": 40,
+  "theme": "重力波による光の振動数シフトと天球平均",
+  "topic": "重力波による光の振動数シフトと天球平均",
+  "statement": {
+   "tex": "平坦時空に弱い平面重力波がある：$ds^2=-c^2dt^2+(\\delta_{ij}+h_{ij})dx^idx^j$，$h_{ij}=h_{ij}(t-\\hat{\\boldsymbol\\Omega}\\cdot\\boldsymbol x/v)$．$h_{ij}$ は横波・トレースレス（$\\Omega^ih_{ij}=0,\\ h_{ii}=0$）で $|h|\\ll1$，$v$ は重力波の伝播速度．静止した光源から静止した観測者へ光が届く．光源への方向（観測者から見た単位ベクトル）を $\\hat{\\boldsymbol n}$ とし，光源と観測者は十分離れているとする．\n\\begin{enumerate}\n\\item $v=c$ のとき，$h$ の 1 次で\n\\[\\frac{\\nu_{\\rm obs}-\\nu_{\\rm em}}{\\nu_{\\rm em}}=\\frac{\\hat n^i\\hat n^j\\left[h_{ij}(\\text{放出事象})-h_{ij}(\\text{受信事象})\\right]}{2(1+\\hat{\\boldsymbol\\Omega}\\cdot\\hat{\\boldsymbol n})}\\]\nを，計量の対称性（キリングベクトル）を使って導け．\n\\item 重力波が $+z$ 方向に進み $+$ 偏極のみ（$h_{xx}=-h_{yy}=h_+$）のとき，(1) の右辺を $F(\\theta,\\phi)\\,\\Delta h_+$（$\\hat{\\boldsymbol n}$ の極角 $\\theta$，方位角 $\\phi$）と書く．$F$ を求め，光源が天球上に一様に分布するときの $\\langle F^2\\rangle$ を求めよ．\n\\item $v=c_sc$（$c_s\\ne1$）のとき (1) の結果はどう変わるか．$c_s<1$ のとき $F$ が発散する方向を求め，その物理的意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $F=\\tfrac12(1-\\cos\\theta)\\cos2\\phi$，$\\langle F^2\\rangle=1/6$．　(3) 分母が $2(1+\\hat{\\boldsymbol\\Omega}\\cdot\\hat{\\boldsymbol n}/c_s)$ に変わる．$\\cos\\theta=-c_s$ で発散（光の重力波方向の速度成分が重力波の速さに等しく，光が波と同位相で進む共鳴）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$c=1$ の単位で書く．$u=t-\\hat{\\boldsymbol\\Omega}\\cdot\\boldsymbol x/v$．\n\\begin{enumerate}\n\\item 計量は $u$ だけに依存するので，$\\xi(u)=0$ を満たす定ベクトル場 $\\xi$ はキリングベクトル．$\\xi_1=\\partial_t+v\\,\\Omega^k\\partial_k$ と，$\\hat{\\boldsymbol\\Omega}$ に垂直な空間並進 $\\xi_\\perp$ である．光子の共変運動量 $p_\\mu$ について $p_t+v\\,\\hat{\\boldsymbol\\Omega}\\cdot\\boldsymbol p$ と $\\boldsymbol p_\\perp$ が保存．静止観測者（$g_{tt}=-1,g_{ti}=0$）が測る振動数は $\\nu=-p_t$．零条件 $p_t^2=(\\delta^{ij}-h^{ij})p_ip_j$．$\\boldsymbol p=\\nu_0\\boldsymbol k+\\delta\\boldsymbol p$（$\\boldsymbol k=-\\hat{\\boldsymbol n}$ は伝播方向）と展開すると $\\boldsymbol p_\\perp$ 保存より $\\delta\\boldsymbol p=\\delta p_\\parallel\\hat{\\boldsymbol\\Omega}$，また $\\delta p_\\parallel=\\delta\\nu/v$．1 次で\n\\[2\\nu_0\\delta\\nu=2\\nu_0\\boldsymbol k\\cdot\\delta\\boldsymbol p-\\nu_0^2k^ik^jh_{ij}=2\\nu_0(\\hat{\\boldsymbol\\Omega}\\cdot\\boldsymbol k)\\frac{\\delta\\nu}{v}-\\nu_0^2\\hat n^i\\hat n^jh_{ij}.\\]\nよって各事象で $\\nu=\\nu_c-\\dfrac{\\nu_0\\,\\hat n^i\\hat n^jh_{ij}}{2(1+\\hat{\\boldsymbol\\Omega}\\cdot\\hat{\\boldsymbol n}/v)}$（$\\nu_c$ は経路に沿って一定）．受信と放出の差をとり，$v=1$ で与式を得る．\n\\item $\\hat{\\boldsymbol n}=(\\sin\\theta\\cos\\phi,\\sin\\theta\\sin\\phi,\\cos\\theta)$，$\\hat n^i\\hat n^jh_{ij}=h_+\\sin^2\\theta\\cos2\\phi$．$\\hat{\\boldsymbol\\Omega}\\cdot\\hat{\\boldsymbol n}=\\cos\\theta$ より\n\\[F=\\frac{\\sin^2\\theta\\cos2\\phi}{2(1+\\cos\\theta)}=\\frac{(1-\\cos\\theta)\\cos2\\phi}{2}.\\]\n天球平均：$\\langle\\cos^22\\phi\\rangle=\\frac12$，$\\langle(1-\\cos\\theta)^2\\rangle=\\frac12\\int_{-1}^1(1-x)^2dx=\\frac43$．$\\langle F^2\\rangle=\\frac14\\cdot\\frac12\\cdot\\frac43=\\frac16$（rms 応答 $1/\\sqrt6$）．光源が重力波の進む向きにある（$\\theta=0$）と応答 0，光が波と同じ向きに進む（$\\theta\\to\\pi$）と最大．\n\\item (1) の導出で $v=c_s$ を残すと分母は $2(1+\\cos\\theta/c_s)$ で，$F=\\dfrac{\\sin^2\\theta\\cos2\\phi}{2(1+\\cos\\theta/c_s)}$．$c_s<1$ では $\\cos\\theta=-c_s$ で分母が 0 になるが分子は 0 にならないので発散する．このとき光の伝播方向 $-\\hat{\\boldsymbol n}$ の $\\hat{\\boldsymbol\\Omega}$ 成分が $c_s$，すなわち光の波面に沿った進み方が重力波の位相速度と一致し，光は常に同じ位相の $h$ を感じ続けて効果が経路長に比例して蓄積する（線形近似の破綻，チェレンコフ型の共鳴）．$c_s>1$ では分母は正のままで発散しない．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "平面波計量のキリングベクトルから光子の保存量を作ると振動数シフトが端点の h だけで決まる．応答関数の天球平均や伝播速度の変更による共鳴が導ける．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力波",
+   "パルサータイミング",
+   "キリングベクトル",
+   "測地線",
+   "振動数シフト",
+   "TTゲージ"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false

@@ -100,6 +100,56 @@
   }
  },
  {
+  "id": "NU-01-061",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-59",
+  "level": 0,
+  "minutes": 10,
+  "theme": "重陽子の結合エネルギー：陽子 938.272 MeV と中性子 939.565 MeV の和から重陽子 1875.613 MeV を引いて 2.224 MeV",
+  "topic": "重陽子の結合エネルギー：陽子 938.272 MeV と中性子 939.565 MeV の和から重陽子 1875.613 MeV を引いて 2.224 MeV",
+  "statement": {
+   "tex": "陽子 $938.272$ MeV，中性子 $939.565$ MeV，重陽子 $1875.613$ MeV の静止エネルギーがある．\n\\begin{enumerate}\n\\item 重陽子の結合エネルギーを求めよ．\n\\item 質量欠損を原子質量単位（$931.5$ MeV）で表せ．\n\\item 重陽子を分解するガンマ線の最小の波長を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2.224$ MeV　(2) $0.00239$ u　(3) $5.6\\times10^{-13}$ m"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $\\lambda=\\frac{hc}E=\\frac{1240\\ \\mathrm{MeV\\,fm}}{2.224}$．"
+   }
+  ],
+  "idea": {
+   "tex": "原題は静止エネルギーを求めた．差から結合エネルギーにした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "静止エネルギー",
+   "結合エネルギー",
+   "質量欠損"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "NU-01-008",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -2325,6 +2375,267 @@
   }
  },
  {
+  "id": "NU-01-062",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-59",
+  "level": 2,
+  "minutes": 25,
+  "theme": "形状因子の回折極小から核半径",
+  "topic": "形状因子の回折極小から核半径",
+  "statement": {
+   "tex": "高エネルギー電子の原子核による弾性散乱では，Born 近似の断面積は点電荷（Mott）断面積に $|F(q)|^2$ を掛けたもので，$F(q)=\\frac{1}{Ze}\\int\\rho(\\boldsymbol r)e^{-i\\boldsymbol q\\cdot\\boldsymbol r}d^3r$（$\\hbar=1$，$q=2k\\sin(\\theta/2)$，$k\\simeq E/\\hbar c$）である．\n\\begin{enumerate}\n\\item 半径 $R$ の一様球の $F(q)$ を求め，$q\\to0$ の展開から平均二乗半径 $\\langle r^2\\rangle$ を読み取れ．\n\\item 500 MeV の電子で，断面積の最初の極小が $\\theta=15.0^\\circ$ に見えた．一様球とみなして $R$ を求め，$R=1.2A^{1/3}\\,$fm から質量数を推定せよ．次の極小の角度も予言せよ（$\\hbar c=197.3\\,$MeV fm，$\\tan x=x$ の正の根は $4.493,\\,7.725$）．\n\\item 同じ $\\langle r^2\\rangle$ をもつガウス分布 $F=e^{-q^2\\langle r^2\\rangle/6}$ の場合，(2) の角度での $|F|^2$ を求め，回折極小の存在が何を意味するか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $F=\\dfrac{3(\\sin qR-qR\\cos qR)}{(qR)^3}=1-\\dfrac{q^2R^2}{10}+\\cdots$，$\\langle r^2\\rangle=\\frac35R^2$．\n(2) $q=0.661\\,$fm$^{-1}$，$R\\approx6.8\\,$fm，$A\\approx180$．次の極小 $\\theta\\approx26^\\circ$．\n(3) $|F|^2\\approx0.018$（零点なし）．極小は電荷分布の鋭い表面を示す．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $F=\\frac{3}{4\\pi R^3}\\int_0^R4\\pi r^2\\frac{\\sin qr}{qr}dr=\\frac{3}{(qR)^3}(\\sin qR-qR\\cos qR)=\\frac{3j_1(qR)}{qR}$．展開 $\\frac{\\sin x}{x}\\simeq1-\\frac{x^2}{6}$ を一般の分布に使うと $F\\simeq1-\\frac{q^2\\langle r^2\\rangle}{6}$．一様球では $1-\\frac{q^2R^2}{10}$ なので $\\langle r^2\\rangle=\\frac35R^2$．\n(2) 零点は $\\tan qR=qR$，最初が $qR=4.493$．$k=500/197.3=2.534\\,$fm$^{-1}$，$q=2k\\sin7.5^\\circ=0.661\\,$fm$^{-1}$，$R=4.493/0.661=6.79\\,$fm．$A=(6.79/1.2)^3\\approx181$．次の零点 $qR=7.725$：$\\sin(\\theta/2)=7.725/(6.79\\cdot2\\cdot2.534)=0.2245$，$\\theta\\approx25.9^\\circ$．\n(3) $\\langle r^2\\rangle=\\frac35(6.79)^2=27.7\\,$fm$^2$．$q^2\\langle r^2\\rangle/6=0.4375\\cdot27.7/6=2.02$，$|F|^2=e^{-4.04}\\approx0.018$．ガウス分布は単調減少で零点を持たない．観測される回折極小は，電荷分布が端で急に落ちる（表面の厚さが $R$ より十分小さい）ことの証拠であり，$q\\to0$ の傾き（rms 半径）だけでは分布の形は決まらない．"
+   }
+  ],
+  "idea": {
+   "tex": "形状因子の回折極小の位置から核半径を逆算し，同じ rms 半径でも分布の形で極小の有無が変わることを見る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "電子散乱",
+   "形状因子",
+   "核半径",
+   "回折極小",
+   "一様球"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-01-063",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-59",
+  "level": 2,
+  "minutes": 20,
+  "theme": "放射捕獲と光分解の閾値の差",
+  "topic": "放射捕獲と光分解の閾値の差",
+  "statement": {
+   "tex": "$m_p=938.272\\,\\mathrm{MeV}$，$m_n=939.565\\,\\mathrm{MeV}$，$m_d=1875.613\\,\\mathrm{MeV}$ とする（$c=1$）．\n\\begin{enumerate}\n\\item 静止した陽子と中性子の放射捕獲 $p+n\\to d+\\gamma$ で放出される光子のエネルギー $E_c$ を厳密に求めよ．\n\\item 静止した重陽子の光分解 $\\gamma+d\\to p+n$ の閾値光子エネルギー $E_{\\rm th}$ を厳密に求めよ．\n\\item $E_{\\rm th}-E_c\\approx B^2/m_d$（$B$ は結合エネルギー）を示し，その値を keV で求めよ．捕獲で出た光子が別の静止重陽子を分解できるかを答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_c=\\dfrac{(m_p+m_n)^2-m_d^2}{2(m_p+m_n)}\\approx2.2227\\,\\mathrm{MeV}$ (2) $E_{\\rm th}=\\dfrac{(m_p+m_n)^2-m_d^2}{2m_d}\\approx2.2253\\,\\mathrm{MeV}$ (3) 約 $2.6\\,\\mathrm{keV}$．分解できない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$M=m_p+m_n=1877.837\\,\\mathrm{MeV}$，$B=M-m_d=2.224\\,\\mathrm{MeV}$．\n\n(1) 始状態の不変質量は $M$．二体崩壊の公式で $E_c=\\dfrac{M^2-m_d^2}{2M}=B\\left(1-\\dfrac{B}{2M}\\right)=2.2227\\,\\mathrm{MeV}$．反跳エネルギーは約 $1.3\\,\\mathrm{keV}$．\n\n(2) $s=m_d^2+2m_dE=M^2$ より $E_{\\rm th}=\\dfrac{M^2-m_d^2}{2m_d}=B\\left(1+\\dfrac{B}{2m_d}\\right)=2.2253\\,\\mathrm{MeV}$．\n\n(3) $E_{\\rm th}-E_c=\\dfrac{M^2-m_d^2}{2}\\left(\\dfrac1{m_d}-\\dfrac1M\\right)=\\dfrac{(M+m_d)B^2}{2m_dM}\\approx\\dfrac{B^2}{m_d}=2.64\\,\\mathrm{keV}$．\n捕獲光子は閾値より約 $2.6\\,\\mathrm{keV}$（捕獲時と分解時の反跳それぞれ約 $1.3\\,\\mathrm{keV}$ の和）足りないので，静止した重陽子は分解できない．反跳を無視すると両者は等しく見えるが，厳密には逆過程は閾値以下になる．"
+   }
+  ],
+  "idea": {
+   "tex": "同じ結合エネルギーでも，放出と吸収それぞれで反跳がエネルギーを奪うため，捕獲光子は逆過程の閾値に B²/m_d だけ届かない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重陽子",
+   "放射捕獲",
+   "光分解",
+   "閾値",
+   "反跳"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-01-064",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-59",
+  "level": 2,
+  "minutes": 25,
+  "theme": "結合エネルギー最大核と質量最小核",
+  "topic": "結合エネルギー最大核と質量最小核",
+  "statement": {
+   "tex": "原子質量（電子を含む）が次のように与えられている．\n\\[ M(^{56}\\mathrm{Fe})=55.934936\\,\\mathrm{u},\\quad M(^{58}\\mathrm{Fe})=57.933274\\,\\mathrm{u},\\quad M(^{62}\\mathrm{Ni})=61.928345\\,\\mathrm{u} \\]\n水素原子の質量 $M_{\\mathrm H}=1.007825\\,\\mathrm{u}$，中性子の質量 $m_n=1.008665\\,\\mathrm{u}$，$1\\,\\mathrm{u}=931.494\\,\\mathrm{MeV}/c^2$ とする．電子の結合エネルギーは無視する．\n\\begin{enumerate}\n\\item 3つの核種について核子1個あたりの結合エネルギー $B/A$ を MeV 単位で有効数字4桁まで求め，最大のものを答えよ．\n\\item 核子1個あたりの原子質量 $M/A$ を比較し，最小のものを答えよ．\n\\item (1) と (2) で「最も安定」に見える核種が食い違う理由を，$M/A$ を $B/A$ と中性子の割合 $N/A$ で表す式を導いて説明せよ．さらに $^{62}\\mathrm{Ni}$ の $M/A$ が $^{56}\\mathrm{Fe}$ を下回るには，$^{62}\\mathrm{Ni}$ の $B/A$ が実際より少なくとも何 keV 大きければよいか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $^{56}$Fe: 8.790，$^{58}$Fe: 8.792，$^{62}$Ni: 8.795 MeV．最大は $^{62}$Ni．　(2) $M/A$ は $^{56}$Fe 0.998838 u，$^{62}$Ni 0.998844 u，$^{58}$Fe 0.998850 u で最小は $^{56}$Fe．　(3) $M/A=M_{\\mathrm H}+\\frac{N}{A}(m_n-M_{\\mathrm H})-\\frac{B/A}{c^2}$．中性子が水素原子より 0.782 MeV 重いため，中性子の割合が大きい $^{62}$Ni は不利になる．あと約 5.7 keV 必要．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $Z$ 個の水素原子と $N=A-Z$ 個の中性子の質量から原子質量を引けば結合エネルギーが得られる（電子の質量は $M_{\\mathrm H}$ と $M$ の両方に含まれて打ち消す）．\n\\[ B=\\left[ZM_{\\mathrm H}+Nm_n-M\\right]c^2 . \\]\n・$^{56}$Fe（$Z=26,N=30$）：$26M_{\\mathrm H}+30m_n=56.463400\\,\\mathrm u$，$\\Delta m=0.528464\\,\\mathrm u$，$B=492.26\\,\\mathrm{MeV}$，$B/A=8.790\\,\\mathrm{MeV}$．\n・$^{58}$Fe（$Z=26,N=32$）：$58.480730-57.933274=0.547456\\,\\mathrm u$，$B=509.95\\,\\mathrm{MeV}$，$B/A=8.792\\,\\mathrm{MeV}$．\n・$^{62}$Ni（$Z=28,N=34$）：$62.513710-61.928345=0.585365\\,\\mathrm u$，$B=545.26\\,\\mathrm{MeV}$，$B/A=8.795\\,\\mathrm{MeV}$．\nよって $B/A$ が最大なのは $^{62}$Ni である（$^{56}$Fe ではない）．\n\n(2) $M/A$ はそれぞれ $55.934936/56=0.9988382$，$57.933274/58=0.9988496$，$61.928345/62=0.9988443$（u）．最小は $^{56}$Fe である．\n\n(3) 結合エネルギーの定義を $A$ で割ると\n\\[ \\frac{M}{A}=\\frac{Z}{A}M_{\\mathrm H}+\\frac{N}{A}m_n-\\frac{B/A}{c^2}=M_{\\mathrm H}+\\frac{N}{A}(m_n-M_{\\mathrm H})-\\frac{B/A}{c^2}. \\]\n$(m_n-M_{\\mathrm H})c^2=0.000840\\,\\mathrm u\\times931.494=0.782\\,\\mathrm{MeV}$ なので，中性子の割合が大きい核ほど，同じ $B/A$ でも核子あたりの質量が重くなる．$N/A$ は $^{56}$Fe で $30/56=0.5357$，$^{62}$Ni で $34/62=0.5484$．第2項の差は\n\\[ \\Delta\\!\\left(\\frac{N}{A}\\right)(m_n-M_{\\mathrm H})c^2=0.01267\\times0.782\\,\\mathrm{MeV}=9.91\\,\\mathrm{keV}. \\]\n一方，$B/A$ の差は $8.7945-8.7903=0.0042\\,\\mathrm{MeV}=4.2\\,\\mathrm{keV}$ しかないので，$^{62}$Ni の $M/A$ の方が $9.91-4.20=5.7\\,\\mathrm{keV}/c^2$ だけ大きい．したがって $^{62}$Ni の $B/A$ があと約 $5.7\\,\\mathrm{keV}$ 大きければ順序が入れ替わる．\n「最も強く束縛された核」（$^{62}$Ni）と「核子あたり最も軽い核」（$^{56}$Fe）は別物であり，核融合・崩壊で質量を最小にする終着点として $^{56}$Fe 付近がしばしば挙げられるのは後者の意味である．"
+   }
+  ],
+  "idea": {
+   "tex": "B/A 最大は 62Ni だが M/A 最小は 56Fe．中性子と水素原子の質量差が中性子過剰核に罰則を与えるため順序が逆転する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "結合エネルギー",
+   "質量欠損",
+   "鉄56",
+   "ニッケル62",
+   "核子あたり質量"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-01-065",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-59",
+  "level": 2,
+  "minutes": 25,
+  "theme": "原子質量単位のエネルギー換算と結合エネルギー・pp連鎖のQ値",
+  "topic": "原子質量単位のエネルギー換算と結合エネルギー・pp連鎖のQ値",
+  "statement": {
+   "tex": "$1\\ \\mathrm u=1.66054\\times10^{-27}\\ \\mathrm{kg}$，$c=2.99792\\times10^8\\ \\mathrm{m/s}$，$e=1.60218\\times10^{-19}\\ \\mathrm C$ とする．原子（中性原子）の質量は ${}^1\\mathrm H$：$1.007825\\ \\mathrm u$，${}^4\\mathrm{He}$：$4.002603\\ \\mathrm u$，中性子：$1.008665\\ \\mathrm u$，電子：$0.000549\\ \\mathrm u$ とする．\n\\begin{enumerate}\n\\item $1\\ \\mathrm u$ の静止エネルギーを MeV 単位で求めよ．\n\\item ${}^4\\mathrm{He}$ 核の結合エネルギーと核子1個あたりの結合エネルギーを求めよ．核の質量ではなく中性原子の質量を用いてよい理由も述べよ．\n\\item 恒星内で正味 $4\\,{}^1\\mathrm H\\to{}^4\\mathrm{He}+2e^++2\\nu_e$ が起き，生じた陽電子が周囲の電子と対消滅するとき，放出される全エネルギーは $(4M({}^1\\mathrm H)-M({}^4\\mathrm{He}))c^2$ に等しいことを示し，その値と静止質量のうちエネルギーに変わる割合を求めよ（ニュートリノの質量は無視）．対消滅を含めない場合の値も求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $931.5\\ \\mathrm{MeV}$　(2) $28.3\\ \\mathrm{MeV}$，$7.07\\ \\mathrm{MeV}$/核子　(3) $26.7\\ \\mathrm{MeV}$，約 $0.71\\%$；対消滅を除くと $24.7\\ \\mathrm{MeV}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $E=mc^2=1.66054\\times10^{-27}\\times(2.99792\\times10^8)^2\\ \\mathrm J=1.49242\\times10^{-10}\\ \\mathrm J$．$e$ で割って $9.315\\times10^8\\ \\mathrm{eV}=931.5\\ \\mathrm{MeV}$．\n\n(2) 原子質量を $M$ とすると核の質量は $M-Zm_e$（電子の束縛エネルギーは eV 程度で無視）．$Zm_p+Nm_n-M_{\\text{核}}=Z(M({}^1\\mathrm H)-m_e)+Nm_n-(M-Zm_e)=ZM({}^1\\mathrm H)+Nm_n-M$ で電子質量が打ち消し合うので原子質量で計算できる．\n\\[ \\Delta M=2(1.007825)+2(1.008665)-4.002603=0.030377\\ \\mathrm u \\]\n$B=0.030377\\times931.5\\approx28.3\\ \\mathrm{MeV}$，核子あたり $7.07\\ \\mathrm{MeV}$．\n\n(3) 核反応の Q 値は核質量で $Q_0=[4(M_H-m_e)-(M_{He}-2m_e)-2m_e]c^2=(4M_H-M_{He}-4m_e)c^2$．さらに 2 個の陽電子が 2 個の電子と対消滅して $4m_ec^2$ を放出するので，合計は\n\\[ Q=(4M_H-M_{He})c^2=0.028697\\times931.5\\approx26.7\\ \\mathrm{MeV} \\]\n割合は $0.028697/(4\\times1.007825)\\approx0.71\\%$．対消滅を含めないと $Q_0=(0.028697-0.002196)\\times931.5\\approx24.7\\ \\mathrm{MeV}$．中性原子質量の差を使うと対消滅分が自動的に含まれる点が要点である（実際にはこのうち一部をニュートリノが持ち去る）．"
+   }
+  ],
+  "idea": {
+   "tex": "質量・エネルギー換算を原子質量の計算に適用し，原子質量を使うと電子の質量の勘定や陽電子の対消滅分が自動的に処理されることを見抜く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "原子質量単位",
+   "質量欠損",
+   "結合エネルギー",
+   "pp連鎖",
+   "Q値",
+   "対消滅"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-01-066",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-59",
+  "level": 2,
+  "minutes": 35,
+  "theme": "重陽子の井戸型模型と束縛の広がり",
+  "topic": "重陽子の井戸型模型と束縛の広がり",
+  "statement": {
+   "tex": "重陽子（陽子と中性子の束縛状態，$l=0$）を，相対座標 $r$ についての球形井戸 $V(r)=-V_0\\ (r<a)$，$V(r)=0\\ (r>a)$ で記述する．$a=2.1\\,\\mathrm{fm}$，束縛エネルギー $B=2.2246\\,\\mathrm{MeV}$，$m_pc^2=938.27\\,\\mathrm{MeV}$，$m_nc^2=939.57\\,\\mathrm{MeV}$，$\\hbar c=197.33\\,\\mathrm{MeV\\,fm}$ とする．\n\\begin{enumerate}\n\\item 換算質量 $\\mu c^2$ と，外側の減衰定数 $\\kappa$ について $\\kappa a$ を求めよ．\n\\item 井戸の深さ $V_0$ を MeV 単位で求めよ．\n\\item 陽子と中性子の距離が力の到達距離 $a$ を超えている確率を求めよ．\n\\item この模型で重陽子に励起束縛状態（$l=0$ の第2準位，または $l=1$ の状態）が存在しないことを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mu c^2\\approx469.46\\,\\mathrm{MeV}$，$\\kappa a\\approx0.486$．　(2) $V_0\\approx33.7\\,\\mathrm{MeV}$．　(3) 約 $0.63$．　(4) $z_0\\approx1.89<\\pi$（$l=1$ のしきい値）$<3\\pi/2$ なので無い．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $\\mu c^2=\\dfrac{938.27\\times939.57}{938.27+939.57}\\approx469.46\\,\\mathrm{MeV}$．$\\kappa=\\sqrt{2\\mu c^2B}/(\\hbar c)=\\sqrt{2(469.46)(2.2246)}/197.33\\approx0.2316\\,\\mathrm{fm^{-1}}$，$\\kappa a\\approx0.486$．\n\\item $\\chi=rR$ は内側 $\\sin(\\xi r/a)$，外側 $e^{-\\kappa r}$ で，接続条件 $\\xi\\cot\\xi=-\\kappa a$．数値的に解くと $\\xi\\approx1.8305$（$\\pi/2<\\xi<\\pi$）．$z_0^2=\\xi^2+(\\kappa a)^2\\approx3.587$，\n\\[ V_0=\\frac{(\\hbar c)^2z_0^2}{2\\mu c^2a^2}\\approx\\frac{(197.33)^2(3.587)}{2(469.46)(2.1)^2}\\approx33.7\\,\\mathrm{MeV}. \\]\n\\item $\\chi=\\sin(\\xi r/a)\\ (r<a)$，$\\chi=\\sin\\xi\\,e^{-\\kappa(r-a)}\\ (r>a)$ として\n\\[ \\int_0^a\\chi^2dr=a\\Bigl(\\frac12-\\frac{\\sin2\\xi}{4\\xi}\\Bigr),\\qquad\\int_a^\\infty\\chi^2dr=\\frac{\\sin^2\\xi}{2\\kappa}. \\]\n数値を入れると $P(r>a)\\approx0.63$．重陽子は束縛エネルギーが小さく（$B\\ll V_0$），その大部分の時間，核力の届かない古典的禁止領域にいる「ゆるい」系である．\n\\item $z_0\\approx1.894$．$l=0$ の第2準位は $z_0>3\\pi/2\\approx4.71$，$l=1$ の束縛状態は $z_0>\\pi$ が必要だが，どちらも満たさない．よって重陽子は（この模型で）ただ1つの束縛状態しかもたない．これは実際に重陽子に励起状態がないことと整合する．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "束縛エネルギーと到達距離から井戸の深さを逆算すると，$V_0\\gg B$ で系の大部分が井戸の外に広がる「ゆるい束縛」であり，励起状態も存在しないことがわかる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重陽子",
+   "球形井戸",
+   "核力",
+   "換算質量",
+   "束縛の広がり"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "NU-01-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -2843,6 +3154,267 @@
   }
  },
  {
+  "id": "NU-01-067",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-59",
+  "level": 3,
+  "minutes": 30,
+  "theme": "結合エネルギーから見積もる重陽子の大きさ",
+  "topic": "結合エネルギーから見積もる重陽子の大きさ",
+  "statement": {
+   "tex": "重陽子の結合エネルギーを $B=2.2246\\,\\mathrm{MeV}$，換算質量を $\\mu=m_pm_n/(m_p+m_n)=469.46\\,\\mathrm{MeV}$，$\\hbar c=197.33\\,\\mathrm{MeV\\,fm}$ とする．核力を半径 $a=2.0\\,\\mathrm{fm}$，深さ $V_0$ の3次元井戸型ポテンシャルで表し，$s$ 波の束縛状態を考える．\n\\begin{enumerate}\n\\item 井戸の外での波動関数 $u(r)=r\\psi(r)$ の減衰長 $1/\\kappa$ を求めよ．\n\\item 束縛条件から $V_0$ を数値的に求めよ．束縛エネルギー $0$ の極限の深さ $V_c=\\pi^2\\hbar^2/(8\\mu a^2)$ と比較せよ．\n\\item 陽子と中性子が井戸の外（$r>a$）に見出される確率を求め，重陽子が「ゆるく結合した系」であることを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1/\\kappa=\\hbar c/\\sqrt{2\\mu B}\\approx4.32\\,\\mathrm{fm}$ (2) $V_0\\approx36.6\\,\\mathrm{MeV}$（$V_c\\approx25.6\\,\\mathrm{MeV}$） (3) 約 $64\\%$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $r>a$ で $u''=\\kappa^2u$，$\\kappa=\\sqrt{2\\mu B}/\\hbar$．$1/\\kappa=197.33/\\sqrt{2\\times469.46\\times2.2246}=4.32\\,\\mathrm{fm}$．井戸の半径の2倍以上．\n\n(2) 内部で $u=\\sin kr$，$k=\\sqrt{2\\mu(V_0-B)}/\\hbar$．外部で $u\\propto e^{-\\kappa r}$．対数微分の接続：$k\\cot ka=-\\kappa$．これを数値的に解くと $V_0=36.6\\,\\mathrm{MeV}$（$ka\\approx1.85$，$\\pi/2$ よりやや大きい）．$B\\to0$ では $ka=\\pi/2$ で $V_c=\\pi^2(\\hbar c)^2/(8\\mu a^2)=25.6\\,\\mathrm{MeV}$．束縛エネルギーは井戸深さに比べ一桁以上小さく，ぎりぎり束縛されている．\n\n(3) 規格化前の確率：内部 $I_{\\rm in}=\\int_0^a\\sin^2kr\\,dr$，外部 $I_{\\rm out}=\\sin^2ka\\int_a^\\infty e^{-2\\kappa(r-a)}dr=\\sin^2ka/(2\\kappa)$．数値的に $P_{\\rm out}=I_{\\rm out}/(I_{\\rm in}+I_{\\rm out})\\approx0.64$．核子は大半の時間を力の届く範囲の外で過ごしており，重陽子は大きく広がった弱い束縛系である．"
+   }
+  ],
+  "idea": {
+   "tex": "浅い束縛状態の大きさは井戸の詳細ではなく結合エネルギーだけで決まる減衰長 ħ/√(2μB) で支配され，粒子は多くの時間を古典的禁止領域で過ごす．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重陽子",
+   "結合エネルギー",
+   "井戸型ポテンシャル",
+   "束縛状態",
+   "トンネル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-01-068",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-59",
+  "level": 3,
+  "minutes": 35,
+  "theme": "井戸型ポテンシャルで見る重陽子と二中性子",
+  "topic": "井戸型ポテンシャルで見る重陽子と二中性子",
+  "statement": {
+   "tex": "核子間の力を，半径 $b=2.0\\,\\mathrm{fm}$，深さ $V_0$ の3次元井戸型ポテンシャル（$r<b$ で $-V_0$，$r>b$ で $0$）で表し，$s$ 波だけを考える．核子の質量は $m_Nc^2=938.9\\,\\mathrm{MeV}$（換算質量 $\\mu=m_N/2$），$\\hbar c=197.33\\,\\mathrm{MeV\\,fm}$ とする．\n\\begin{enumerate}\n\\item 束縛状態が1つ存在するための最小の深さ $V_{\\min}$ を式と数値で求めよ．\n\\item 重陽子（スピン三重項）の束縛エネルギー $2.224\\,\\mathrm{MeV}$ を再現する深さ $V_t$ を求めよ．\n\\item スピン一重項の2中性子系では，ゼロエネルギーでの散乱長が $a=-18.9\\,\\mathrm{fm}$ と測定されている．散乱長が $a=b\\left(1-\\dfrac{\\tan Kb}{Kb}\\right)$（$K=\\sqrt{2\\mu V_0}/\\hbar$）で与えられることを用いて一重項の深さ $V_s$ を求め，$V_{\\min}$ と比べよ．荷電独立性を仮定したとき，この結果から核力について何が言えるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $V_{\\min}=\\dfrac{\\pi^2\\hbar^2}{8\\mu b^2}=\\dfrac{\\pi^2(\\hbar c)^2}{4m_Nc^2b^2}\\approx25.6\\,\\mathrm{MeV}$．　(2) $V_t\\approx36.6\\,\\mathrm{MeV}$．　(3) $V_s\\approx23.6\\,\\mathrm{MeV}=0.92V_{\\min}$．一重項はわずか約8%浅いため束縛されない（大きな負の散乱長はほぼ束縛された仮想状態を意味する）．三重項と一重項で深さが約13 MeV違うので核力はスピンに依存する．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $u(r)=r\\psi$ は $r<b$ で $u=\\sin kr$（$k=\\sqrt{2\\mu(V_0-B)}/\\hbar$），$r>b$ で $u=e^{-\\kappa r}$（$\\kappa=\\sqrt{2\\mu B}/\\hbar$）．接続条件は\n\\[ k\\cot kb=-\\kappa . \\]\n束縛エネルギー $B\\to0$ で $\\kappa\\to0$ となるのは $kb=\\pi/2$ のときなので，\n\\[ V_{\\min}=\\frac{\\pi^2\\hbar^2}{8\\mu b^2}=\\frac{\\pi^2(\\hbar c)^2}{4m_Nc^2b^2}=\\frac{9.870\\times38938}{4\\times938.9\\times4.0}=25.6\\,\\mathrm{MeV}. \\]\n\n(2) $\\kappa=\\sqrt{m_Nc^2\\times2.224}/\\hbar c=\\sqrt{938.9\\times2.224}/197.33=0.2316\\,\\mathrm{fm^{-1}}$．$k\\cot kb=-\\kappa$ を $V_0$ について数値的に解くと $V_t=36.6\\,\\mathrm{MeV}$（このとき $kb=1.82$，$\\pi/2$ よりやや大きい）．$V_t/V_{\\min}=1.43$．\n\n(3) ゼロエネルギーでは $u=\\sin Kr$（内部），$u\\propto(r-a)$（外部）で，$r=b$ での対数微分の一致 $K\\cot Kb=1/(b-a)$ から与式が出る．$a=-18.9\\,\\mathrm{fm}$ を満たす $V_0$ を $V_0<V_{\\min}$（$Kb<\\pi/2$）の範囲で解くと\n\\[ V_s=23.6\\,\\mathrm{MeV},\\qquad Kb=1.507,\\qquad V_s/V_{\\min}=0.921 . \\]\n$V_s<V_{\\min}$ なので2中性子の一重項は束縛されない．ただし $V_0\\to V_{\\min}^-$ で $a\\to-\\infty$ となるから，$|a|\\gg b$ は「あと約 8% 深ければ束縛される」ほどの仮想状態にあることを示している．\n2中性子（や2陽子）はパウリ原理により $s$ 波ではスピン一重項しか取れない．荷電独立性により nn 一重項と np 一重項の力は同じだから，np 系も一重項では束縛されず，重陽子が三重項でのみ束縛されることと合わせて，三重項の井戸（$36.6\\,\\mathrm{MeV}$）が一重項（$23.6\\,\\mathrm{MeV}$）より約 $13\\,\\mathrm{MeV}$ 深い，すなわち核力がスピンに強く依存することが結論される．"
+   }
+  ],
+  "idea": {
+   "tex": "井戸型模型で束縛限界の深さを基準に，三重項（重陽子）と一重項（散乱長）を比べると，一重項は限界のわずかに下にあり，二中性子不在とスピン依存性が定量化される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重陽子",
+   "核力",
+   "スピン依存性",
+   "散乱長",
+   "井戸型ポテンシャル",
+   "仮想状態"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-01-069",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-59",
+  "level": 3,
+  "minutes": 30,
+  "theme": "重陽子の留数・波動関数・荷電半径",
+  "topic": "重陽子の留数・波動関数・荷電半径",
+  "statement": {
+   "tex": "パイオンを含まない有効理論の ${}^3S_1$ チャネルで，バブル和の振幅は\n\\[ \\mathcal A(E)=-\\frac{1}{1/C_0+I(E)},\\qquad I(E)=\\frac{M}{4\\pi}\\Big(\\mu-\\sqrt{-ME-i\\epsilon}\\Big) \\]\nである．$1/C_0+M\\mu/4\\pi=M\\gamma/4\\pi$ と選ぶと，束縛エネルギー $B=\\gamma^2/M$ の浅い束縛状態（重陽子）ができる．\n\\begin{enumerate}\n\\item $\\mathcal A$ の極 $E=-B$ での留数 $Z$（$\\mathcal A\\simeq Z/(E+B)$）を求め，$Z=-1/I'(-B)$ であることを確かめよ．\n\\item 運動量空間の束縛状態波動関数を $\\tilde\\psi(k)=g\\,M/(k^2+\\gamma^2)$ とおく．規格化条件から $g^2$ を求め，$|Z|$ と一致することを示せ．また座標表示 $\\psi(r)$ を書け．\n\\item 重陽子の電荷形状因子（点状核子，陽子の座標は重心から $\\boldsymbol r/2$）$F_C(q)=\\int d^3r\\,|\\psi(r)|^2e^{i\\boldsymbol q\\cdot\\boldsymbol r/2}$ を求め，平均二乗半径を $\\gamma$ で表せ．$B=2.2246$ MeV，$M=938.92$ MeV での値［fm］と，有効到達距離による補正 $\\langle r^2\\rangle\\to\\langle r^2\\rangle/(1-\\gamma\\rho)$（$\\rho=1.75$ fm）を入れた値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $Z=-8\\pi\\gamma/M^2$．　(2) $g^2=8\\pi\\gamma/M^2=|Z|$，$\\psi(r)=\\sqrt{\\gamma/2\\pi}\\,e^{-\\gamma r}/r$．　(3) $F_C=\\dfrac{4\\gamma}{q}\\arctan\\dfrac{q}{4\\gamma}$，$\\langle r^2\\rangle=1/(8\\gamma^2)$．$\\gamma=45.70$ MeV で $\\sqrt{\\langle r^2\\rangle}\\approx1.53$ fm，補正後は $\\approx1.98$ fm．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathcal A=-\\dfrac{4\\pi}{M}\\dfrac{1}{\\gamma-\\sqrt{-ME}}$ である．$E=-B+\\delta$ とすると $\\sqrt{-ME}=\\sqrt{\\gamma^2-M\\delta}\\simeq\\gamma-\\dfrac{M\\delta}{2\\gamma}$ なので\n\\[ \\mathcal A\\simeq-\\frac{4\\pi}{M}\\frac{2\\gamma}{M\\delta}=\\frac{-8\\pi\\gamma/M^2}{E+B} \\]\nとなり，$Z=-8\\pi\\gamma/M^2$ である．また $I'(E)=\\dfrac{M}{4\\pi}\\dfrac{M}{2\\sqrt{-ME}}$ から $I'(-B)=M^2/(8\\pi\\gamma)$ なので，$Z=-1/I'(-B)$ である．これは LSZ で束縛状態の繰り込み因子が既約2点関数の $E$ 微分の逆数になることの具体例である．\n(2) 規格化条件は\n\\[ 1=\\int\\frac{d^3k}{(2\\pi)^3}\\frac{g^2M^2}{(k^2+\\gamma^2)^2}=\\frac{g^2M^2}{2\\pi^2}\\cdot\\frac{\\pi}{4\\gamma}=\\frac{g^2M^2}{8\\pi\\gamma} \\]\nとなるので，$g^2=8\\pi\\gamma/M^2=|Z|$ である．つまり振幅の留数は「重陽子－核子対」結合の二乗に等しい．フーリエ変換すると $\\psi(r)=g M\\,e^{-\\gamma r}/(4\\pi r)=\\sqrt{\\gamma/2\\pi}\\,e^{-\\gamma r}/r$ となる．\n(3) 角度積分で $e^{i\\boldsymbol q\\cdot\\boldsymbol r/2}\\to\\sin(qr/2)/(qr/2)$ となるので\n\\[ F_C=\\int_0^\\infty dr\\,4\\pi r^2\\frac{\\gamma}{2\\pi}\\frac{e^{-2\\gamma r}}{r^2}\\frac{\\sin(qr/2)}{qr/2}=\\frac{4\\gamma}{q}\\arctan\\frac{q}{4\\gamma} \\]\nである．$\\arctan x/x=1-x^2/3+\\cdots$ より $F_C=1-q^2/(48\\gamma^2)+\\cdots$ となる．$F_C=1-q^2\\langle r^2\\rangle/6$ と比べて $\\langle r^2\\rangle=1/(8\\gamma^2)$ を得る．\n$\\gamma=\\sqrt{MB}=45.70$ MeV $=0.2316$ fm$^{-1}$ より $\\sqrt{\\langle r^2\\rangle}=1/(2\\sqrt2\\gamma)\\approx1.53$ fm である．$\\gamma\\rho=0.405$ なので補正後は $1.53/\\sqrt{0.595}\\approx1.98$ fm となる．これは重陽子の点状核子の荷電半径の現象論値（約 1.97 fm）に近い．浅い束縛状態の大きさは，ほぼ $1/\\gamma$ と漸近規格化だけで決まる．"
+   }
+  ],
+  "idea": {
+   "tex": "バブル和の極の留数・束縛状態波動関数の規格化・漸近規格化定数がすべて同じ量 8πγ/M² であることを示し，そこから荷電半径を出す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $Z$：-8πγ/M^2\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重陽子",
+   "形状因子",
+   "LSZ",
+   "束縛状態",
+   "有効到達距離",
+   "荷電半径"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-01-070",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-59",
+  "level": 3,
+  "minutes": 30,
+  "theme": "群論によるバリオン接触項の数え上げ",
+  "topic": "群論によるバリオン接触項の数え上げ",
+  "statement": {
+   "tex": "微分を含まない $k$ 体の接触相互作用 $(B^k)^\\dagger(B^k)$ を考える．フェルミ統計により $B^k$ は1粒子状態空間 $V$ の反対称積 $\\Lambda^kV$ に属する．対称性群 $G$ のもとで $\\Lambda^kV=\\bigoplus_i m_i R_i$ と既約分解されるとき，独立な接触項の数は $\\sum_i m_i^2$ である．\n\\begin{enumerate}\n\\item バリオン八重項（スピン $\\tfrac12$，フレーバー SU(3) の $\\mathbf 8$，$V=\\mathbf2\\otimes\\mathbf8$，$G=\\mathrm{SU(2)_{spin}}\\times\\mathrm{SU(3)}$）の2体接触項の数を求めよ．公式 $\\Lambda^2(A\\otimes B)=(S^2A\\otimes\\Lambda^2B)\\oplus(\\Lambda^2A\\otimes S^2B)$ と $\\mathbf8\\otimes\\mathbf8$ の分解を使い，${}^1S_0$ と ${}^3S_1$ に分けて答えよ．\n\\item 核子（$V=\\mathbf2_{\\rm spin}\\otimes\\mathbf2_{\\rm iso}=\\mathbf4$）の3体と4体の接触項の数を求めよ．\n\\item 核子の2体接触項 $C_S(N^\\dagger N)^2+C_T(N^\\dagger\\boldsymbol\\sigma N)^2$ について，SU(4)（Wigner）対称性を課すと独立な結合はいくつになるか．また ${}^1S_0$ と ${}^3S_1$ の散乱長について何がいえるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 6 個（${}^1S_0$：$\\mathbf1,\\mathbf8_s,\\mathbf{27}$ の3個，${}^3S_1$：$\\mathbf8_a,\\mathbf{10},\\overline{\\mathbf{10}}$ の3個）．　(2) 3体 1 個，4体 1 個．　(3) 1 個（$C_T=0$）．両チャネルの LO の結合が等しく，散乱長は等しくなる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) スピンでは $S^2\\mathbf2=\\mathbf3$（$S=1$），$\\Lambda^2\\mathbf2=\\mathbf1$（$S=0$）である．フレーバーでは $(\\mathbf8\\otimes\\mathbf8)_S=\\mathbf1\\oplus\\mathbf8_s\\oplus\\mathbf{27}$，$(\\mathbf8\\otimes\\mathbf8)_A=\\mathbf8_a\\oplus\\mathbf{10}\\oplus\\overline{\\mathbf{10}}$ である．よって\n\\[ \\Lambda^2(\\mathbf2\\otimes\\mathbf8)=(\\mathbf3,\\ \\mathbf8_a\\oplus\\mathbf{10}\\oplus\\overline{\\mathbf{10}})\\oplus(\\mathbf1,\\ \\mathbf1\\oplus\\mathbf8_s\\oplus\\mathbf{27}) \\]\nとなる．6 個の既約表現はすべて多重度 1 なので，接触項は $\\sum m_i^2=6$ 個である．微分がないので S 波で，スピン1重項（${}^1S_0$）が $\\mathbf1,\\mathbf8_s,\\mathbf{27}$ の3個，スピン3重項（${}^3S_1$）が $\\mathbf8_a,\\mathbf{10},\\overline{\\mathbf{10}}$ の3個である．次元の確認：$3\\times28+1\\times36=120=\\binom{16}{2}$．\n(2) SU(4) の基本表現 $\\mathbf4$ について $\\Lambda^3\\mathbf4=\\bar{\\mathbf4}$ で，SU(2)$\\times$SU(2) のもとでは $(\\tfrac12,\\tfrac12)$ の1個の既約表現である（$S=\\tfrac12,\\ T=\\tfrac12$ の3核子 S 波）．よって3体接触項は 1 個である．$\\Lambda^4\\mathbf4=\\mathbf1$（4つのスピン・アイソスピン状態をすべて1つずつ占める）なので，4体も 1 個である．この演算子は0にならない（Pauli 原理で禁止されない）．\n(3) $\\Lambda^2\\mathbf4=\\mathbf6$ は SU(4) の既約表現1個なので，SU(4) 不変な接触項は1個である．実際 $N^\\dagger N$ は SU(4) 1重項なので $(N^\\dagger N)^2$ は不変で，$C_T=0$ が対称性の帰結となる．SU(4) の $\\mathbf6$ は SU(2)$\\times$SU(2) のもとで $(S,T)=(0,1)\\oplus(1,0)$，すなわち ${}^1S_0$ と ${}^3S_1$ を同じ多重項に含む．Fierz 変換すると ${}^1S_0$ の結合は $C_S-3C_T$，${}^3S_1$ の結合は $C_S+C_T$ であり，$C_T=0$ のとき等しい．よって LO では両チャネルの散乱長が等しい（現実には $a({}^1S_0)\\approx-23.7$ fm，$a({}^3S_1)\\approx5.4$ fm で，どちらも自然な大きさより非常に大きいという意味で近似的に成り立つ）．"
+   }
+  ],
+  "idea": {
+   "tex": "フェルミ統計による反対称化と Schur–Weyl 型の分解で，接触項の独立な数を表現論だけから数える．核子から SU(3) 八重項バリオンへ拡張し，Wigner 対称性の帰結まで見る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "群論",
+   "接触項",
+   "バリオン間相互作用",
+   "SU(3)",
+   "SU(4)Wigner対称性",
+   "フェルミ統計"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-01-071",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-59",
+  "level": 3,
+  "minutes": 35,
+  "theme": "詰め込んだ核子の模型：面心立方の充填率 0.74，3つに割れる方が2つより Q 値が大きい（A = 240 で 340 MeV と 323 MeV）",
+  "topic": "詰め込んだ核子の模型：面心立方の充填率 0.74，3つに割れる方が2つより Q 値が大きい（A = 240 で 340 MeV と 323 MeV）",
+  "statement": {
+   "tex": "核子（半径 $0.85$ fm）を詰めた模型で，$E_b=a_VA-a_SA^{2/3}-a_C\\frac{Z(Z-1)}{A^{1/3}}$，$Z=A/2$，$a_V=15.8$ MeV とする．\n\\begin{enumerate}\n\\item 単純立方，体心立方，面心立方の充填率を求めよ．\n\\item 単純立方で，表面の層（厚さ $2r_N$）の核子が $a_V/2$ を失うとして $a_S$ を，一様な球のクーロンエネルギーから $a_C$ を求めよ．\n\\item 2つに等分するとき $Q>0$ になる $A$ を求めよ．\n\\item $A=240$ で2つと3つに等分するときの $Q$ を比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac\\pi6=0.524$，$0.680$，$0.740$　(2) $a_S=3f^{1/3}a_V=38.2$ MeV，$a_C=0.819$ MeV　(3) $A>130$　(4) $323$ MeV と $340$ MeV"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 表面の核子数 $6f^{1/3}A^{2/3}$，$R=r_N(A/f)^{1/3}$．(3)(4) 数値で解く．"
+   }
+  ],
+  "idea": {
+   "tex": "エネルギーだけなら3つに割れる方が得だが，実際には障壁で起こりにくい．原題の2分裂を3分裂と比べさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) A>130\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "液滴模型",
+   "充填率",
+   "核分裂"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "NU-01-012",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -2990,6 +3562,58 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-01-072",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-59",
+  "level": 4,
+  "minutes": 35,
+  "theme": "PDS での C0・C2 の厳密な走り",
+  "topic": "PDS での C0・C2 の厳密な走り",
+  "statement": {
+   "tex": "パイオンを含まない核子有効場理論で，S 波の接触結合 $C_0(\\mu)$ と運動量2次の結合 $C_2(\\mu)$ を考える．PDS スキームでバブル図を足し上げ，$C_2$ は1次まで扱うと，重心系運動量 $p$ の on-shell 振幅は\n\\[ \\frac{1}{\\mathcal A(p)}=-\\frac{1}{C_0}+\\frac{C_2\\,p^2}{C_0^2}-\\frac{M}{4\\pi}(\\mu+ip) \\]\nとなる（$M$ は核子質量）．一方，有効到達距離展開は $\\mathcal A=\\dfrac{4\\pi}{M}\\dfrac{1}{p\\cot\\delta-ip}$，$p\\cot\\delta=-\\dfrac1a+\\dfrac{r_0}{2}p^2+\\cdots$ である．\n\\begin{enumerate}\n\\item $\\mu$ によらない「裸の結合」$C_B$ を $1/C_B=1/C_0(\\mu)+M\\mu/4\\pi$ で定義する．$C_B$ を $C_0$ で展開して $n$ ループの対抗項 $\\delta_nC_0$ を求めよ．また，$\\beta$ 関数 $\\mu\\,dC_0/d\\mu$ を厳密に求め，1ループの対抗項の陽な $\\mu$ 依存だけから $\\beta$ 関数を求める手続きが2ループでも矛盾しないことを示せ．\n\\item $C_2$ の $\\beta$ 関数を求め，$C_0(\\mu)$ と $C_2(\\mu)$ を $a,r_0$ で表せ．\n\\item np の ${}^1S_0$ 状態（$a=-23.71$ fm，$r_0=2.73$ fm，$M=938.9$ MeV，$\\hbar c=197.33$ MeV fm）について，$\\mu=m_\\pi=139.6$ MeV での $C_0$［fm$^2$］と $C_2$［fm$^4$］を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\delta_nC_0=(-M\\mu/4\\pi)^nC_0^{\\,n+1}$，$\\beta_{C_0}=\\dfrac{M\\mu}{4\\pi}C_0^2$（全次数で厳密）．　(2) $\\beta_{C_2}=\\dfrac{M\\mu}{2\\pi}C_0C_2$，$C_0=\\dfrac{4\\pi}{M}\\dfrac{1}{1/a-\\mu}$，$C_2=\\dfrac{4\\pi}{M}\\dfrac{r_0/2}{(1/a-\\mu)^2}$．　(3) $C_0\\approx-3.52$ fm$^2$，$C_2\\approx6.42$ fm$^4$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $x\\equiv M\\mu/4\\pi$ とおくと $C_B=C_0/(1+xC_0)=C_0-xC_0^2+x^2C_0^3-\\cdots$ なので，$\\delta_nC_0=(-x)^nC_0^{n+1}$ である．$\\mu\\,dC_B/d\\mu=0$ から\n\\[ \\frac{d}{d\\ln\\mu}\\Big(\\frac1{C_0}+x\\Big)=0\\ \\Rightarrow\\ \\beta_{C_0}=x\\,C_0^2=\\frac{M\\mu}{4\\pi}C_0^2 \\]\nとなり，高次の項はない．2ループで確かめる．$C_B=C_0-xC_0^2+x^2C_0^3+O(C_0^4)$ を $\\ln\\mu$ で微分すると $(dx/d\\ln\\mu=x)$\n\\[ \\beta-xC_0^2-2xC_0\\beta+2x^2C_0^3+O(C_0^4)=0 \\]\nである．$\\beta=xC_0^2$ を入れると，$O(C_0^3)$ の項 $-2x^2C_0^3+2x^2C_0^3$ が打ち消し合う．つまり2ループ対抗項の陽な $\\mu$ 依存（$+2x^2C_0^3$）は，1ループ対抗項に $C_0$ を通じて隠れた $\\mu$ 依存（$-2xC_0\\beta$）とちょうど相殺する．このため，1ループの陽な $\\mu$ 依存だけから得た $\\beta$ が厳密になる．同様の相殺は全次数で起きる．\n(2) 振幅の $\\mu$ 非依存性を $p^2$ の係数について課すと $d(C_2/C_0^2)/d\\ln\\mu=0$，すなわち\n\\[ \\beta_{C_2}=2C_2\\frac{\\beta_{C_0}}{C_0}=\\frac{M\\mu}{2\\pi}C_0C_2 \\]\nとなる．有効到達距離展開と比べると，$p^0$ の項から $-(4\\pi/M)(1/C_0+M\\mu/4\\pi)=-1/a$，つまり $C_0=\\dfrac{4\\pi}{M}\\dfrac1{1/a-\\mu}$ である．$p^2$ の項から $\\dfrac{4\\pi}{M}\\dfrac{C_2}{C_0^2}=\\dfrac{r_0}{2}$，つまり $C_2=\\dfrac{4\\pi}{M}\\dfrac{r_0/2}{(1/a-\\mu)^2}$ である．これを微分すると，上の $\\beta_{C_2}$ を満たすことが確かめられる．\n(3) $M=938.9/197.33=4.758$ fm$^{-1}$，$\\mu=0.7075$ fm$^{-1}$，$1/a=-0.0422$ fm$^{-1}$ より $1/a-\\mu=-0.7497$ fm$^{-1}$ である．\n\\[ C_0=\\frac{4\\pi}{4.758\\times(-0.7497)}\\approx-3.52\\ \\mathrm{fm}^2,\\qquad C_2=\\frac{2.641\\times1.365}{0.5620}\\approx6.42\\ \\mathrm{fm}^4 \\]\nとなる．$C_2/C_0\\approx-1.8$ fm$^2\\sim r_0/(2\\mu)$ 程度で，$\\mu\\sim m_\\pi$ の PDS 計数（$C_{2n}\\sim 4\\pi/(M\\Lambda^n\\mu^{n+1})$）と整合する．"
+   }
+  ],
+  "idea": {
+   "tex": "PDS の対抗項は幾何級数で，2ループ以上の陽な μ 依存は下位の対抗項の暗黙の μ 依存と正確に相殺する．これを有効到達距離 C2 まで拡張し，実際の 1S0 の値を出す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "核子有効場理論",
+   "PDSスキーム",
+   "ベータ関数",
+   "有効到達距離展開",
+   "散乱長"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false

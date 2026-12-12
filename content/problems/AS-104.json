@@ -153,6 +153,213 @@
   }
  },
  {
+  "id": "AS-04-018",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 1,
+  "minutes": 20,
+  "theme": "回転曲線とビリアル定理による質量推定",
+  "topic": "回転曲線とビリアル定理による質量推定",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item ある渦巻銀河の回転速度が，中心から十分離れた領域で半径によらず $v_0=220\\ \\mathrm{km/s}$ で一定であった．球対称を仮定して，この領域の質量密度 $\\rho(r)$ と半径 $r$ 以内の質量 $M(r)$ を求めよ．$r=50\\ \\mathrm{kpc}$ での $M$ を太陽質量単位で求めよ．質量が中心に集中していた場合の $v(r)$ の振る舞いと対比せよ．\n\\item 銀河団を半径 $R$ の一様密度球とみなし，ビリアル平衡 $2\\langle K\\rangle+\\langle U\\rangle=0$ にあるとする．構成銀河の視線方向速度分散を $\\sigma$ とし，速度は等方的とする．全質量 $M$ を $R,\\sigma,G$ で表し，$R=1\\ \\mathrm{Mpc}$，$\\sigma=1000\\ \\mathrm{km/s}$ で数値を求めよ．\n\\end{enumerate}\n$G=6.674\\times10^{-11}$ SI，$M_\\odot=1.989\\times10^{30}\\ \\mathrm{kg}$，$1\\ \\mathrm{kpc}=3.086\\times10^{19}\\ \\mathrm{m}$ とする．"
+  },
+  "answer": {
+   "tex": "(1) $M(r)=v_0^2r/G$，$\\rho=\\frac{v_0^2}{4\\pi Gr^2}$，$M(50\\,\\mathrm{kpc})\\approx5.6\\times10^{11}M_\\odot$．集中質量なら $v\\propto r^{-1/2}$．　(2) $M=5R\\sigma^2/G\\approx1.2\\times10^{15}M_\\odot$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 円運動 $v^2/r=GM(r)/r^2$ より $M(r)=v_0^2r/G$．$dM/dr=4\\pi r^2\\rho$ から $\\rho=\\frac{v_0^2}{4\\pi Gr^2}$．\n数値：$M=\\frac{(2.2\\times10^5)^2\\times50\\times3.086\\times10^{19}}{6.674\\times10^{-11}}=1.12\\times10^{42}\\ \\mathrm{kg}=5.6\\times10^{11}M_\\odot$．\n質量が光っている星の領域（中心）に集中していれば，外側では $M$ 一定で $v=\\sqrt{GM/r}\\propto r^{-1/2}$（ケプラー的減少）．平坦な回転曲線は，$r$ に比例して増える見えない質量を示す．\n\n(2) 一様密度球の重力エネルギー $U=-\\frac35\\frac{GM^2}{R}$．運動エネルギー $K=\\frac12M\\langle v^2\\rangle$，等方性から $\\langle v^2\\rangle=3\\sigma^2$．ビリアル定理 $M\\cdot3\\sigma^2=\\frac35\\frac{GM^2}{R}$ より\n\\[M=\\frac{5R\\sigma^2}{G}=\\frac{5\\times3.086\\times10^{22}\\times10^{12}}{6.674\\times10^{-11}}\\ \\mathrm{kg}=2.31\\times10^{45}\\ \\mathrm{kg}=1.2\\times10^{15}M_\\odot.\\]"
+   }
+  ],
+  "idea": {
+   "tex": "平坦な回転曲線は M∝r の暗黒ハローを意味し，ビリアル定理は速度分散から動力学質量を与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回転曲線",
+   "暗黒物質",
+   "ビリアル定理",
+   "銀河団"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-019",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 1,
+  "minutes": 15,
+  "theme": "見かけの扁平率からの傾斜角と大きさ",
+  "topic": "見かけの扁平率からの傾斜角と大きさ",
+  "statement": {
+   "tex": "渦巻銀河の円盤を，固有の厚さと直径の比が $q_0=0.10$ の扁平な回転楕円体とみなす．ある銀河の見かけの短軸/長軸比は $q=0.15$，長軸の角直径は $16'$，距離は $12\\,\\mathrm{Mpc}$ である．\n\\begin{enumerate}\n\\item 見かけの軸比と傾斜角 $i$（$i=90^\\circ$ で真横）の関係 $\\cos^2i=\\dfrac{q^2-q_0^2}{1-q_0^2}$ を導き，$i$ を求めよ．\n\\item 円盤を無限に薄い（$q_0=0$）とみなした場合の $i$ と比べよ．\n\\item 円盤の直径を kpc 単位で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $i\\approx83.5^\\circ$ \\quad (2) $\\cos i=q$ で $81.4^\\circ$（約 $2^\\circ$ 過小） \\quad (3) 約 $56\\,\\mathrm{kpc}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 軸の長さ $1,1,q_0$ の扁平楕円体を傾けて投影すると，長軸は $1$，短軸は $\\sqrt{\\cos^2i+q_0^2\\sin^2i}$．よって $q^2=\\cos^2i+q_0^2(1-\\cos^2i)$，$\\cos^2i=(q^2-q_0^2)/(1-q_0^2)$．$=(0.0225-0.01)/0.99=0.01263$，$\\cos i=0.1124$，$i=83.5^\\circ$．\n\\item $q_0=0$ なら $\\cos i=0.15$，$i=81.4^\\circ$．ほぼ真横の銀河では厚さを無視すると傾斜角を系統的に小さく見積もる．\n\\item $D=12\\times10^3\\,\\mathrm{kpc}\\times(16/60)^\\circ\\times\\pi/180=55.9\\,\\mathrm{kpc}$．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "真横に近い円盤では見かけの軸比が固有の厚さに支配され，薄い円盤近似は傾斜角を偏らせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "渦巻銀河",
+   "傾斜角",
+   "円盤の厚さ",
+   "角直径"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-020",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 1,
+  "minutes": 25,
+  "theme": "銀河座標と赤道座標の回転変換",
+  "topic": "銀河座標と赤道座標の回転変換",
+  "statement": {
+   "tex": "銀河座標 $(\\ell,b)$ から赤道座標 $(\\alpha,\\delta)$（1950年分点）への変換は\n\\[ \\sin\\delta=\\cos b\\sin(\\ell-33^\\circ)\\sin62.6^\\circ+\\sin b\\cos62.6^\\circ, \\]\n\\[ \\cos\\delta\\sin(\\alpha-282.25^\\circ)=\\cos b\\sin(\\ell-33^\\circ)\\cos62.6^\\circ-\\sin b\\sin62.6^\\circ, \\]\n\\[ \\cos\\delta\\cos(\\alpha-282.25^\\circ)=\\cos b\\cos(\\ell-33^\\circ) \\]\nで与えられる（$282.25^\\circ=18^{\\rm h}49^{\\rm m}$）．\n\\begin{enumerate}\n\\item この変換が，ある軸のまわりの回転であることに注意し，北銀極（$b=+90^\\circ$）の赤道座標を求めよ．\n\\item 銀河中心（$\\ell=0^\\circ,b=0^\\circ$）の赤経・赤緯を求めよ（赤経は時・分で）．\n\\item 逆に，天の北極（$\\delta=+90^\\circ$）の銀河座標 $(\\ell,b)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\alpha=192.25^\\circ=12^{\\rm h}49^{\\rm m}$，$\\delta=+27.4^\\circ$．　(2) $\\alpha\\approx265.6^\\circ=17^{\\rm h}42.4^{\\rm m}$，$\\delta\\approx-28.9^\\circ$．　(3) $\\ell=123^\\circ$，$b=+27.4^\\circ$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $b=90^\\circ$ を代入すると $\\sin\\delta=\\cos62.6^\\circ$ で $\\delta=27.4^\\circ$．$\\cos\\delta\\sin(\\alpha-282.25^\\circ)=-\\sin62.6^\\circ=-\\cos\\delta$，$\\cos\\delta\\cos(\\alpha-282.25^\\circ)=0$ より $\\alpha-282.25^\\circ=-90^\\circ$，$\\alpha=192.25^\\circ=12^{\\rm h}49^{\\rm m}$．\n\n(2) $\\ell=0,b=0$：$\\sin\\delta=\\sin(-33^\\circ)\\sin62.6^\\circ=-0.5446\\times0.8878=-0.4835$ より $\\delta=-28.9^\\circ$．$\\cos\\delta\\sin(\\alpha-282.25^\\circ)=-0.5446\\times0.4602=-0.2506$，$\\cos\\delta\\cos(\\alpha-282.25^\\circ)=\\cos33^\\circ=0.8387$ より $\\alpha-282.25^\\circ=\\arctan(-0.2506/0.8387)=-16.64^\\circ$（余弦が正なので第4象限）．$\\alpha=265.61^\\circ=17^{\\rm h}42.4^{\\rm m}$．いて座の方向である．\n\n(3) $\\delta=90^\\circ$ には $\\sin\\delta=1$ が必要．$\\cos b\\sin(\\ell-33^\\circ)\\sin62.6^\\circ+\\sin b\\cos62.6^\\circ$ は単位ベクトル $(\\cos b\\sin(\\ell-33^\\circ),\\sin b)$ 方向成分と $(\\sin62.6^\\circ,\\cos62.6^\\circ)$ の内積の形で，これが $1$ になるのは $\\cos(\\ell-33^\\circ)=0$ かつ $\\cos b\\sin(\\ell-33^\\circ)=\\sin62.6^\\circ$，$\\sin b=\\cos62.6^\\circ$ のとき．よって $b=27.4^\\circ$，$\\ell-33^\\circ=90^\\circ$，$\\ell=123^\\circ$．（2つの極の間の角距離は両座標系で同じ $90^\\circ-27.4^\\circ=62.6^\\circ$ で，これが銀河面と天の赤道のなす角である．）"
+   }
+  ],
+  "idea": {
+   "tex": "与えられた変換式を回転として読み解き，銀極・銀河中心・天の北極という特別な点の座標を両方向に求め，傾き62.6°の幾何学的意味を把握する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "座標変換",
+   "銀河座標",
+   "赤道座標",
+   "球面三角法",
+   "銀河中心",
+   "回転"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 1,
+  "minutes": 20,
+  "theme": "線比による輝線同定と距離",
+  "topic": "線比による輝線同定と距離",
+  "statement": {
+   "tex": "ある銀河のスペクトルに3本の輝線が観測波長 $5169.5$，$5324.2$，$6978.9$ Å に見られた．候補となる静止波長は Hβ 4861.3，[O III] 4958.9，[O III] 5006.8，Hα 6562.8，[N II] 6583.5，[S II] 6716.4 Å である．\n\\begin{enumerate}\n\\item 赤方偏移で変わらない量を用いて3本の線を同定し，赤方偏移 $z$ を求めよ．\n\\item 後退速度 $v=cz$ とハッブル定数 $H_0=70$ km/s/Mpc から距離を求め，見かけの半光度半径 5.0 秒角の物理的大きさを kpc で求めよ（宇宙論的補正は無視）．\n\\item 特殊相対論的ドップラー公式で解釈した場合の速度を求め，$cz$ との差を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) Hβ，[O III] 5007，Hα；$z=0.0634$ (2) $d\\simeq272$ Mpc，約 6.6 kpc (3) 約 $1.84\\times10^4$ km/s（$cz=1.90\\times10^4$ km/s より約 3\\% 小さい）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 波長比は $1+z$ によらない．観測比 $5324.2/5169.5=1.02993$，$6978.9/5169.5=1.35001$．候補の組で $5006.8/4861.3=1.02993$，$6562.8/4861.3=1.35001$ が一致するので Hβ，[O III] 5007，Hα．$z=5169.5/4861.3-1=0.0634$（3本平均 $0.06340$）．\n\n(2) $v=cz=1.90\\times10^4$ km/s，$d=v/H_0=272$ Mpc．$5.0''=2.42\\times10^{-5}$ rad，大きさ $=272\\times10^3\\times2.42\\times10^{-5}=6.6$ kpc．\n\n(3) $1+z=\\sqrt{(1+\\beta)/(1-\\beta)}$ より $\\beta=\\frac{(1+z)^2-1}{(1+z)^2+1}=0.0614$，$v=1.84\\times10^4$ km/s．差は約 3\\%．宇宙論的赤方偏移は本来どちらでもなく，低 $z$ では $cz$ が距離指標として用いられる．"
+   }
+  ],
+  "idea": {
+   "tex": "赤方偏移に不変な波長比を使った輝線同定という，分光データ解析の第一歩を逆問題として問う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "赤方偏移",
+   "輝線同定",
+   "ハッブルの法則",
+   "ドップラー効果",
+   "銀河分光"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "AS-04-004",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -408,6 +615,1810 @@
   }
  },
  {
+  "id": "AS-04-022",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 25,
+  "theme": "銀河団ガスの流体近似の妥当性",
+  "topic": "銀河団ガスの流体近似の妥当性",
+  "statement": {
+   "tex": "完全電離した水素プラズマで，電子・陽子間の大角度クーロン散乱の実効断面積を $\\sigma\\approx1\\times10^{-4}\\,(T/\\mathrm K)^{-2}\\ \\mathrm{cm^2}$ とする（cgs 単位，$k=1.38\\times10^{-16}\\ \\mathrm{erg/K}$，$e=4.80\\times10^{-10}\\ \\mathrm{esu}$）．\n\\begin{enumerate}\n\\item クーロン位置エネルギー $e^2/b$ が熱エネルギー $kT$ に等しくなる衝突パラメータ $b_0$ を用いて $\\pi b_0^2$ を求め，$T$ 依存性と数係数を与えよ．与えられた $\\sigma$ との数倍の差は主に何に由来するか．\n\\item 銀河団の高温ガス（$n=10^{-3}\\ \\mathrm{cm^{-3}}$，$T=10^8\\ \\mathrm K$，半径 $1\\ \\mathrm{Mpc}=3.09\\times10^{24}\\ \\mathrm{cm}$）について，平均自由行程 $\\lambda=1/(n\\sigma)$，電子の衝突時間 $\\lambda/v_{\\rm th}$（$v_{\\rm th}=\\sqrt{kT/m_e}$），音波の横断時間（$c_s=\\sqrt{\\gamma kT/(\\mu m_p)}$，$\\gamma=5/3$，$\\mu=0.6$）を求め，流体近似の妥当性を論ぜよ．\n\\item 圧力一定 $nT=10^5\\ \\mathrm{K\\,cm^{-3}}$ のもとでは $\\lambda$ は $T$ の何乗に比例するか．$\\lambda=10\\ \\mathrm{kpc}$（$3.09\\times10^{22}\\ \\mathrm{cm}$）となる温度を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $b_0=e^2/kT$，$\\pi b_0^2\\approx8.8\\times10^{-6}\\,T^{-2}\\ \\mathrm{cm^2}$．差は多数の遠隔小角散乱の累積（クーロン対数）による．　(2) $\\lambda\\approx1\\times10^{23}\\ \\mathrm{cm}\\approx32\\ \\mathrm{kpc}$，衝突時間 $\\approx2.6\\times10^{13}\\ \\mathrm s\\approx0.8\\ \\mathrm{Myr}$，横断時間 $\\approx2\\times10^{16}\\ \\mathrm s\\approx650\\ \\mathrm{Myr}$．全体スケールでは流体近似可（$\\lambda/R\\approx0.03$）だが数十 kpc 以下の構造では破れる．　(3) $\\lambda\\propto T^3$，$T\\approx6.8\\times10^7\\ \\mathrm K$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $e^2/b_0=kT$ より $b_0=e^2/(kT)=(4.80\\times10^{-10})^2/(1.38\\times10^{-16}T)=1.67\\times10^{-3}/T\\ \\mathrm{cm}$．$\\pi b_0^2\\approx8.8\\times10^{-6}\\,T^{-2}\\ \\mathrm{cm^2}$．$b_0\\propto1/T$ なので断面積は $T^{-2}$．与えられた $\\sigma$ が1桁程度大きいのは，$b>b_0$ の多数の小角散乱が累積して大角度偏向と同等の効果を持つため（因子 $\\sim\\ln\\Lambda\\sim10$–$40$ 程度の寄与）．\n(2) $\\sigma=10^{-4}\\times10^{-16}=10^{-20}\\ \\mathrm{cm^2}$，$\\lambda=1/(10^{-3}\\cdot10^{-20})=10^{23}\\ \\mathrm{cm}\\approx32\\ \\mathrm{kpc}$．$v_{\\rm th}=\\sqrt{1.38\\times10^{-16}\\cdot10^8/9.11\\times10^{-28}}\\approx3.9\\times10^9\\ \\mathrm{cm/s}$，衝突時間 $\\lambda/v_{\\rm th}\\approx2.6\\times10^{13}\\ \\mathrm s\\approx0.8\\ \\mathrm{Myr}$．$c_s=\\sqrt{(5/3)(1.38\\times10^{-16})(10^8)/(0.6\\cdot1.67\\times10^{-24})}\\approx1.5\\times10^8\\ \\mathrm{cm/s}$，横断時間 $3.09\\times10^{24}/1.5\\times10^8\\approx2.0\\times10^{16}\\ \\mathrm s\\approx650\\ \\mathrm{Myr}$．$\\lambda/R\\approx0.03$，衝突時間/力学時間 $\\sim10^{-3}$ なので銀河団全体の静水圧平衡などは流体として扱えるが，平均自由行程は数十 kpc あり，衝撃波面やコールドフロントのような $\\lesssim30$ kpc の構造や熱伝導・粘性の扱いでは非衝突的効果が重要になる．\n(3) $\\lambda=1/(n\\sigma)=T^2/(10^{-4}n)$ で $n=10^5/T$ より $\\lambda=T^3/10\\ \\mathrm{cm}\\propto T^3$．$T^3=3.09\\times10^{23}$ より $T\\approx6.8\\times10^7\\ \\mathrm K$．これより高温では $\\lambda>10$ kpc．"
+   }
+  ],
+  "idea": {
+   "tex": "クーロン断面積は $T^{-2}$ に比例するため高温希薄プラズマでは平均自由行程が急増し，等圧では $\\lambda\\propto T^3$ となる．銀河団ガスは流体近似の境界にある．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "平均自由行程",
+   "クーロン衝突",
+   "銀河団",
+   "流体近似",
+   "オーダー評価"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-023",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 25,
+  "theme": "恒星軌道によるブラックホール質量と相対論的歳差",
+  "topic": "恒星軌道によるブラックホール質量と相対論的歳差",
+  "statement": {
+   "tex": "銀河中心（距離 $d=8.0\\,\\mathrm{kpc}$）の近くを回る恒星の軌道が赤外線観測で得られた．周期 $P=16.0\\,\\mathrm{yr}$，軌道長半径の見かけの角度 $0.125''$，離心率 $e=0.88$ である（恒星の質量は無視）．\n\\begin{enumerate}\n\\item 中心天体の質量を $M_\\odot$ 単位で求めよ．\n\\item 中心からのX線強度が約10分で数倍変動した．放射領域の大きさの上限を中心天体のシュワルツシルト半径 $R_s$ を単位として求めよ．\n\\item この恒星の近点距離（AU）と近点での速さ，および一般相対論による近点移動 $\\Delta\\phi=\\frac{6\\pi GM}{c^2a(1-e^2)}$ を1周あたり分角で求めよ．\n\\end{enumerate}\n$1\\,\\mathrm{pc}=2.063\\times10^5\\,\\mathrm{AU}$ ($1''$ は $1\\,\\mathrm{pc}$ の距離で $1\\,\\mathrm{AU}$)，$1\\,\\mathrm{AU}=1.496\\times10^{11}\\,\\mathrm{m}$，$GM_\\odot=1.327\\times10^{20}\\,\\mathrm{m^3s^{-2}}$，$c=2.998\\times10^8\\,\\mathrm{m/s}$．"
+  },
+  "answer": {
+   "tex": "(1) $a=1000\\,\\mathrm{AU}$，$M\\approx3.9\\times10^6M_\\odot$　(2) $\\approx16R_s$　(3) 近点 $120\\,\\mathrm{AU}$，$\\approx7.4\\times10^3\\,\\mathrm{km/s}$（$\\approx0.025c$），$\\Delta\\phi\\approx11'$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $a=0.125\\times8000\\,\\mathrm{AU}=1000\\,\\mathrm{AU}$．太陽質量・AU・年の単位でケプラーの第三法則 $M=a^3/P^2=10^9/256\\approx3.9\\times10^{6}M_\\odot$．\n(2) 放射領域の各部分からの光の到着時刻のばらつきより，変動時間 $\\Delta t$ の間に光が進む距離以下の大きさでなければならない：$R\\lesssim c\\Delta t=3\\times10^8\\times600\\,\\mathrm{m}=1.8\\times10^{11}\\,\\mathrm{m}$．$R_s=2GM/c^2=3.9\\times10^6\\times2.95\\,\\mathrm{km}=1.15\\times10^{10}\\,\\mathrm{m}$（$2GM_\\odot/c^2=2.95\\,\\mathrm{km}$）．よって $R\\lesssim16R_s$：放射源は事象の地平線のすぐ近く．\n(3) 近点 $r_p=a(1-e)=120\\,\\mathrm{AU}$．活力方程式より $v_p=\\sqrt{\\frac{GM(1+e)}{a(1-e)}}=\\sqrt{\\frac{1.327\\times10^{20}\\times3.9\\times10^6\\times1.88}{1.8\\times10^{13}}}\\,\\mathrm{m/s}\\approx7.4\\times10^{6}\\,\\mathrm{m/s}$（$\\approx0.025c$）．\n$\\Delta\\phi=\\frac{6\\pi GM}{c^2a(1-e^2)}=\\frac{6\\pi\\times5.76\\times10^{9}\\,\\mathrm{m}}{1.496\\times10^{14}\\times0.2256\\,\\mathrm{m}}=3.2\\times10^{-3}\\,\\mathrm{rad}\\approx11'$（$GM/c^2=5.76\\times10^9\\,\\mathrm{m}$）．周期16年で1周ごとに約11分角，現代の観測で検出可能な大きさである．"
+   }
+  ],
+  "idea": {
+   "tex": "恒星の見かけの軌道からケプラーの法則で質量を決め，光度変動時間による大きさの上限と相対論的近点移動の大きさを見積もる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "銀河中心",
+   "超大質量ブラックホール",
+   "ケプラーの法則",
+   "光度変動",
+   "近点移動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-024",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 30,
+  "theme": "一様球銀河のオールト定数と周転円",
+  "topic": "一様球銀河のオールト定数と周転円",
+  "statement": {
+   "tex": "銀河を質量 $M=1.0\\times10^{11}M_\\odot$，半径 $R=4\\,\\mathrm{kpc}$ の一様密度球でモデル化する（外側は点質量と同じ重力）．$G=4.30\\times10^{-6}\\,\\mathrm{kpc\\,(km/s)^2}/M_\\odot$，$1\\,\\mathrm{kpc}=3.086\\times10^{16}\\,\\mathrm{km}$．\n\\begin{enumerate}\n\\item 円運動の速さ $v(r)$ を $r<R$，$r>R$ で求め，$r=2,4,8\\,\\mathrm{kpc}$ での値を求めよ．\n\\item オールト定数 $A=\\tfrac12\\left(\\dfrac vr-\\dfrac{dv}{dr}\\right)$，$B=-\\tfrac12\\left(\\dfrac vr+\\dfrac{dv}{dr}\\right)$ を $r=2\\,\\mathrm{kpc}$ と $r=8\\,\\mathrm{kpc}$ で求めよ．$r=2\\,\\mathrm{kpc}$ の観測者からは，近傍の星の視線速度にどんな特徴が見えるか．\n\\item ほぼ円軌道の星の動径振動の角振動数（周転円振動数）$\\kappa$ は $\\kappa^2=-4B\\Omega$（$\\Omega=v/r$）で与えられる．$r<R$ と $r>R$ で $\\kappa/\\Omega$ を求め，軌道の形（閉じるか，何回振動するか）を述べよ．また $r<R$ での動径振動の周期を Myr で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $r<R$: $v=\\sqrt{GM/R^3}\\,r\\approx82.0\\,r$，$r>R$: $v=\\sqrt{GM/r}$；$v(2)=164$，$v(4)=328$，$v(8)=232\\,\\mathrm{km/s}$．　(2) $r=2$: $A=0$，$B\\approx-82\\,\\mathrm{km/s/kpc}$；$r=8$: $A\\approx21.7$，$B\\approx-7.2\\,\\mathrm{km/s/kpc}$．$A=0$ なので差動回転による視線速度パターンが消える．　(3) 内部 $\\kappa=2\\Omega$（中心を中心とする閉じた楕円，1周で2回振動），外部 $\\kappa=\\Omega$（ケプラー楕円，1回）．周期約 $37\\,\\mathrm{Myr}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 内部の質量 $M(r)=M(r/R)^3$ より $v^2=GM(r)/r=GMr^2/R^3$，$v=\\sqrt{GM/R^3}\\,r$．$\\sqrt{4.30\\times10^5/64}=82.0\\,\\mathrm{km/s/kpc}$．外部は $v=\\sqrt{GM/r}$．$v(2)=164$，$v(4)=328$，$v(8)=\\sqrt{4.30\\times10^5/8}=232\\,\\mathrm{km/s}$．\n\n(2) 内部は剛体回転 $v\\propto r$ で $dv/dr=v/r$：$A=0$，$B=-v/r=-82.0\\,\\mathrm{km/s/kpc}$．\n外部 $v\\propto r^{-1/2}$ で $dv/dr=-v/2r$：$A=\\tfrac34 v/r=\\tfrac34\\times29.0=21.7$，$B=-\\tfrac14 v/r=-7.2\\,\\mathrm{km/s/kpc}$．\n近傍の星の視線速度は $v_r\\approx A d\\sin2l$ なので，剛体回転領域の観測者には銀経による視線速度の二重正弦波パターンが現れない（全体が一緒に回るので相対運動がない）．固有運動には $B$ による一様な回転成分だけが残る．\n\n(3) $\\kappa^2=-4B\\Omega$．内部 $B=-\\Omega$ より $\\kappa=2\\Omega$．調和ポテンシャル中の軌道は中心を中心とする閉じた楕円で，1周の間に $r$ が2回最大になる．外部 $B=-\\Omega/4$ より $\\kappa=\\Omega$：焦点を中心とするケプラー楕円で1周に1回．どちらも軌道は閉じる（ベルトランの定理の2例）．\n動径振動周期 $2\\pi/\\kappa=\\pi/\\Omega$，$\\Omega=82.0\\,\\mathrm{km/s/kpc}=2.66\\times10^{-15}\\,\\mathrm{s^{-1}}$．$\\pi/\\Omega=1.18\\times10^{15}\\,\\mathrm s=37\\,\\mathrm{Myr}$．"
+   }
+  ],
+  "idea": {
+   "tex": "一様球の内部は剛体回転でA=0，κ=2Ω（調和振動子），外部はκ=Ω（ケプラー）．回転曲線から局所運動学と軌道の閉じ方が分かる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回転曲線",
+   "オールト定数",
+   "周転円振動数",
+   "一様球",
+   "ベルトランの定理"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-025",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 20,
+  "theme": "銀河円盤の吸収と銀河計数の回避帯",
+  "topic": "銀河円盤の吸収と銀河計数の回避帯",
+  "statement": {
+   "tex": "太陽は厚さ $500\\,\\mathrm{pc}$ の一様な吸収層（銀河円盤）の中央面にあり，層内の可視光の吸収率は一様に $a=1.0\\,\\mathrm{mag/kpc}$ とする．\n\\begin{enumerate}\n\\item 円盤の外にある遠方の天体を銀緯 $b$ の方向に見るときの全吸収 $A(b)$ を求め，$b=90^\\circ$ と $b=10^\\circ$ での値を求めよ．\n\\item 一様に分布する銀河（ユークリッド空間）の，見かけの等級が $m$ より明るいものの個数は $N(<m)\\propto10^{0.6m}$ に従う．吸収のため，単位立体角あたりの銀河の計数が銀河極方向の $1/10$ に減る銀緯 $b$ を求めよ．\n\\item 円盤内の吸収がまったく同じでも，銀河円盤内にある距離 $1\\,\\mathrm{kpc}$ の恒星を $b=10^\\circ$ で見るときの吸収は (1) の値と異なる．その値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $A(b)=0.25/\\sin|b|$ mag；$A(90^\\circ)=0.25$，$A(10^\\circ)\\approx1.44$．　(2) $\\sin b=1/7.67$，$b\\approx7.5^\\circ$．　(3) 経路長 $d\\sin b=174\\,\\mathrm{pc}<250\\,\\mathrm{pc}$ なので $1\\,\\mathrm{kpc}$ 全部が層内：$A=1.0\\,\\mathrm{mag}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 半厚さ $h=0.25\\,\\mathrm{kpc}$．層内の視線長は $h/\\sin|b|$ なので $A(b)=ah/\\sin|b|=0.25/\\sin|b|$ mag．$A(90^\\circ)=0.25$，$A(10^\\circ)=0.25/0.1736=1.44$ mag．\n\n(2) 吸収 $A$ があると見かけの等級が $A$ だけ暗くなるので，$m$ より明るく見える銀河は吸収なしで $m-A$ より明るいもの：$N\\propto10^{0.6(m-A)}$．極方向との比\n\\[ \\frac{N(b)}{N(90^\\circ)}=10^{-0.6[A(b)-A(90^\\circ)]}=\\frac1{10}\\iff0.25\\left(\\frac1{\\sin b}-1\\right)=\\frac1{0.6}. \\]\n$1/\\sin b=1+6.667=7.667$，$b=7.5^\\circ$．吸収がわずか1.7等増えるだけで計数が1桁落ち，低銀緯に銀河の「回避帯」ができる（計数の $10^{0.6m}$ 依存性が吸収の効果を増幅）．\n\n(3) 恒星の高さは $d\\sin b=1000\\times0.1736=174\\,\\mathrm{pc}<250\\,\\mathrm{pc}$．したがって視線全体が層内にあり $A=a d=1.0$ mag．円盤外天体の $1.44$ mag より小さい（層の外まで通り抜けていないため）．"
+   }
+  ],
+  "idea": {
+   "tex": "平板層の吸収∝cosec bを，銀河数計数の10^{0.6m}則と組み合わせて回避帯の銀緯を定量化する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "星間吸収",
+   "銀緯",
+   "回避帯",
+   "銀河計数",
+   "平板モデル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-026",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 25,
+  "theme": "平坦回転曲線のハローと脱出速度",
+  "topic": "平坦回転曲線のハローと脱出速度",
+  "statement": {
+   "tex": "渦巻銀河の回転曲線が半径によらず一定 $v_0=220\\,\\mathrm{km/s}$ であり，これは球対称な暗黒ハローによるとする．$G=4.30\\times10^{-3}\\,\\mathrm{pc\\,(km/s)^2}/M_\\odot$．\n\\begin{enumerate}\n\\item 一般に回転曲線が $v(r)=v_0(r/r_0)^\\alpha$ のとき，球対称密度 $\\rho(r)$ を求めよ．$\\alpha=0$ の場合を書け．$\\alpha$ がどの範囲なら $\\rho\\ge0$ か．\n\\item $\\alpha=0$ のとき，$r=8.5\\,\\mathrm{kpc}$ でのハロー密度を $M_\\odot/\\mathrm{pc^3}$ で求めよ．\n\\item ハローが $r_t=100\\,\\mathrm{kpc}$ で切れていて外側に質量がないとき，$r=8.5\\,\\mathrm{kpc}$ での脱出速度を求めよ．$v_{\\mathrm{esc}}/v_0$ は $r_t\\to\\infty$ でどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\rho=\\dfrac{(1+2\\alpha)v_0^2}{4\\pi Gr_0^2}\\left(\\dfrac r{r_0}\\right)^{2\\alpha-2}$；$\\alpha=0$ で $\\rho=v_0^2/(4\\pi Gr^2)$；$\\alpha\\ge-1/2$．　(2) $\\rho\\approx1.2\\times10^{-2}M_\\odot/\\mathrm{pc^3}$．　(3) $v_{\\mathrm{esc}}=v_0\\sqrt{2(1+\\ln(r_t/r))}\\approx579\\,\\mathrm{km/s}$；$r_t\\to\\infty$ で対数発散．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 円運動 $v^2/r=GM(r)/r^2$ より $M(r)=v^2r/G=\\dfrac{v_0^2r_0}{G}(r/r_0)^{1+2\\alpha}$．$\\rho=\\dfrac1{4\\pi r^2}\\dfrac{dM}{dr}=\\dfrac{(1+2\\alpha)v_0^2}{4\\pi Gr_0^2}(r/r_0)^{2\\alpha-2}$．\n$\\alpha=0$ で $\\rho=v_0^2/(4\\pi Gr^2)$（特異等温球，$n=2$）．$M(r)$ が増加関数であるには $1+2\\alpha\\ge0$（ケプラー減少 $\\alpha=-1/2$ が下限で，その時 $\\rho=0$）．\n\n(2) $\\rho=\\dfrac{220^2}{4\\pi\\times4.30\\times10^{-3}\\times(8500)^2}=\\dfrac{48400}{3.904\\times10^6}=1.24\\times10^{-2}M_\\odot/\\mathrm{pc^3}$．\n\n(3) $r_t$ の外では $\\Phi=-GM(r_t)/r=-v_0^2r_t/r$ なので $\\Phi(r_t)=-v_0^2$．内部では $d\\Phi/dr=v_0^2/r$ より $\\Phi(r)=-v_0^2[1+\\ln(r_t/r)]$．\n\\[ v_{\\mathrm{esc}}=\\sqrt{-2\\Phi}=v_0\\sqrt{2\\left(1+\\ln\\frac{r_t}{r}\\right)}=220\\sqrt{2(1+\\ln11.76)}=220\\times2.632=579\\,\\mathrm{km/s}. \\]\n$r_t\\to\\infty$ では $\\ln r_t$ で発散し，無限に広がった平坦回転曲線ハローからは脱出できない．逆に近傍の高速度星の最大速度から $v_{\\mathrm{esc}}$ を測れば，ハローの広がり $r_t$（総質量）が対数的感度で推定できる．"
+   }
+  ],
+  "idea": {
+   "tex": "平坦回転曲線から1/r²密度を導き，切断半径つきの対数ポテンシャルで脱出速度を求める（ハローの広がりの指標）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回転曲線",
+   "暗黒物質",
+   "等温球",
+   "脱出速度",
+   "対数ポテンシャル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-027",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 25,
+  "theme": "接点法による回転曲線とその系統誤差",
+  "topic": "接点法による回転曲線とその系統誤差",
+  "statement": {
+   "tex": "銀河面内で円運動する星間ガスを考える．銀河中心から太陽までの距離を $R_0$，半径 $R$ での回転速度を $v(R)$，角速度を $\\omega(R)=v(R)/R$ とする．銀経 $l$（$0<l<90^\\circ$）の視線上にあるガスの視線速度は\n\\[ v_r = R_0\\,[\\omega(R)-\\omega(R_0)]\\sin l \\]\nで与えられる．視線上で $R$ が最小になる点を接点と呼ぶ．\n\\begin{enumerate}\n\\item 回転曲線が $v(R)=V(R/R_0)^{\\alpha}$ のとき，各視線上の最大視線速度 $v_{r,\\max}$ が接点で実現されるための $\\alpha$ の条件を求めよ．またそのとき $v(R_0\\sin l)=v_{r,\\max}+v_\\odot\\sin l$（$v_\\odot=v(R_0)$）となることを示せ．\n\\item 真の回転曲線は平坦で $v(R)=V$ であるが，観測者は太陽の回転速度を誤って $V+\\delta$ と仮定し，(1) の式で回転曲線を再構成した．再構成された回転曲線 $v_{\\rm inf}(R)$ を $R$ の関数として求めよ．\n\\item $V=220\\ \\mathrm{km\\,s^{-1}}$，$\\delta=20\\ \\mathrm{km\\,s^{-1}}$ のとき，$R=0.5R_0$ での $v_{\\rm inf}$ と，$R=R_0$ での見かけの対数勾配 $d\\ln v_{\\rm inf}/d\\ln R$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\alpha<1$（$\\omega$ が $R$ の減少関数）．関係式は証明（解説参照）．　(2) $v_{\\rm inf}(R)=V+\\delta\\,R/R_0$．　(3) $230\\ \\mathrm{km\\,s^{-1}}$，勾配 $\\delta/(V+\\delta)=1/12\\approx0.083$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 視線上の点の銀河中心距離は $R\\ge R_0\\sin l$ で，最小値 $R_t=R_0\\sin l$ は接点で実現される．$v_r=R_0\\sin l\\,[\\omega(R)-\\omega_0]$ で $R_0\\sin l>0$ は視線上一定だから，$v_r$ の最大は $\\omega(R)$ の最大と一致する．$\\omega(R)=V R_0^{-\\alpha}R^{\\alpha-1}$ は $\\alpha<1$ のとき $R$ の単調減少関数なので，$\\omega$ は $R$ 最小の接点で最大になる．したがって条件は $\\alpha<1$．このとき\n\\[ v_{r,\\max}=R_0\\sin l\\,\\frac{v(R_t)}{R_t}-R_0\\sin l\\,\\frac{v_\\odot}{R_0}=v(R_t)-v_\\odot\\sin l \\]\n（$R_0\\sin l=R_t$ を使った）．よって $v(R_0\\sin l)=v_{r,\\max}+v_\\odot\\sin l$．\n\\\\(2) 真の曲線では $v_{r,\\max}=V-V\\sin l$．観測者は $v_{\\rm inf}=v_{r,\\max}+(V+\\delta)\\sin l=V+\\delta\\sin l$ を得る．$\\sin l=R/R_0$ なので\n\\[ v_{\\rm inf}(R)=V+\\delta\\frac{R}{R_0}. \\]\nすなわち $v_\\odot$ の誤差は剛体回転成分 $\\propto R$ を偽って付け加え，平坦な曲線が上昇して見える．\n\\\\(3) $v_{\\rm inf}(0.5R_0)=220+20\\times0.5=230\\ \\mathrm{km\\,s^{-1}}$．\n\\[ \\frac{d\\ln v_{\\rm inf}}{d\\ln R}\\Big|_{R_0}=\\frac{\\delta R/R_0}{V+\\delta R/R_0}\\Big|_{R_0}=\\frac{20}{240}=\\frac1{12}\\approx0.083. \\]"
+   }
+  ],
+  "idea": {
+   "tex": "接点法は ω が外側で減少するときにのみ成立し，v_⊙ の仮定誤差は回転曲線に剛体回転成分 δR/R0 を偽造する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回転曲線",
+   "接点法",
+   "銀河回転",
+   "系統誤差",
+   "21cm線"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-028",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 25,
+  "theme": "オールト定数と周転円振動数",
+  "topic": "オールト定数と周転円振動数",
+  "statement": {
+   "tex": "銀河円盤の回転を角速度 $\\omega(R)$ で表し，太陽位置 $R_0$ でのオールト定数を\n\\[ A=-\\frac{R_0}{2}\\frac{d\\omega}{dR}\\Big|_{R_0},\\qquad B=A-\\omega_0\\quad(\\omega_0=\\omega(R_0)) \\]\nと定義する．回転曲線はべき乗則 $v(R)\\propto R^{\\alpha}$ に従うとする．\n\\begin{enumerate}\n\\item $A/B$ を $\\alpha$ で表せ．中心に質量が集中した場合と平坦な回転曲線の場合の値も示せ．\n\\item 観測値 $A=15.3\\ \\mathrm{km\\,s^{-1}\\,kpc^{-1}}$，$B=-11.9\\ \\mathrm{km\\,s^{-1}\\,kpc^{-1}}$，$R_0=8.2\\ \\mathrm{kpc}$ から $\\omega_0$，太陽の回転速度 $v_0$，および $\\alpha$ を求めよ．\n\\item 円軌道からわずかにずれた星は周転円振動数 $\\kappa$，$\\kappa^2=\\dfrac{2\\omega}{R}\\dfrac{d}{dR}(R^2\\omega)$ で動径振動する．$\\kappa/\\omega_0$ を $\\alpha$ で表し，(2) の値で評価せよ．また軌道が閉じる（$\\kappa/\\omega$ が 1 または 2）のはどのような回転曲線か答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $A/B=-(1-\\alpha)/(1+\\alpha)$；ケプラー $-3$，平坦 $-1$．　(2) $\\omega_0=27.2\\ \\mathrm{km\\,s^{-1}kpc^{-1}}$，$v_0\\approx223\\ \\mathrm{km\\,s^{-1}}$，$\\alpha=-0.125$．　(3) $\\kappa/\\omega_0=\\sqrt{2(1+\\alpha)}\\approx1.32$；$\\kappa=\\omega$ はケプラー回転（$\\alpha=-1/2$），$\\kappa=2\\omega$ は剛体回転（$\\alpha=1$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\omega\\propto R^{\\alpha-1}$ より $d\\omega/dR=(\\alpha-1)\\omega/R$．よって $A=\\frac{1-\\alpha}{2}\\omega_0$，$B=A-\\omega_0=-\\frac{1+\\alpha}{2}\\omega_0$，\n\\[ \\frac AB=-\\frac{1-\\alpha}{1+\\alpha}. \\]\n中心集中（ケプラー，$\\alpha=-1/2$）で $-3$，平坦（$\\alpha=0$）で $-1$．\n\\\\(2) $\\omega_0=A-B=27.2\\ \\mathrm{km\\,s^{-1}kpc^{-1}}$，$v_0=\\omega_0R_0=223\\ \\mathrm{km\\,s^{-1}}$．$A/B=-1.286$ より $(1-\\alpha)/(1+\\alpha)=1.286$，$\\alpha=(1-1.286)/(1+1.286)=-0.125$．（$A=(1-\\alpha)\\omega_0/2=0.5625\\times27.2=15.3$ と整合．）\n\\\\(3) $R^2\\omega\\propto R^{\\alpha+1}$ より $\\frac{d}{dR}(R^2\\omega)=(1+\\alpha)R\\omega$，$\\kappa^2=2(1+\\alpha)\\omega^2$．したがって\n\\[ \\frac{\\kappa}{\\omega_0}=\\sqrt{2(1+\\alpha)}=\\sqrt{1.75}\\approx1.32. \\]\nこれは $\\kappa^2=-4B(A-B)=-4B\\omega_0$ とも一致する（$-4\\times(-11.9)\\times27.2=1295$，$\\sqrt{1295}/27.2=1.32$）．比が有理数でないため銀河内の星の軌道は一般に閉じずロゼット状になる．$\\kappa/\\omega=1$ となるのは $\\alpha=-1/2$（ケプラー回転：閉じた楕円），$\\kappa/\\omega=2$ となるのは $\\alpha=1$（剛体回転：中心を持つ楕円＝調和振動子）．"
+   }
+  ],
+  "idea": {
+   "tex": "べき乗則回転曲線でのオールト定数の比と，−4B(A−B)=κ² を通じた軌道の閉じ方（ケプラー/剛体）との結びつき．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "オールト定数",
+   "回転曲線",
+   "周転円近似",
+   "κ",
+   "銀河力学"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-029",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 25,
+  "theme": "運動学的距離と近遠の不定性",
+  "topic": "運動学的距離と近遠の不定性",
+  "statement": {
+   "tex": "銀河の回転曲線は平坦で $v_0=220\\ \\mathrm{km\\,s^{-1}}$，太陽の銀河中心距離は $R_0=8.0\\ \\mathrm{kpc}$ とする．銀経 $l=30^\\circ$ の方向に，視線速度 $v_r$ をもつガス雲が観測された．視線速度は $v_r=R_0[\\omega(R)-\\omega(R_0)]\\sin l$ で与えられる．\n\\begin{enumerate}\n\\item この方向で観測されうる最大の $v_r$ を求めよ．\n\\item $v_r=-20\\ \\mathrm{km\\,s^{-1}}$ の雲の太陽からの距離 $d$ を求めよ．距離が一意に決まる理由も述べよ．\n\\item $v_r=+50\\ \\mathrm{km\\,s^{-1}}$ の雲について，可能な距離をすべて求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $110\\ \\mathrm{km\\,s^{-1}}$．　(2) $R=9.78\\ \\mathrm{kpc}>R_0$，$d\\approx15.9\\ \\mathrm{kpc}$（一意）．　(3) $R=5.5\\ \\mathrm{kpc}$，$d\\approx3.15\\ \\mathrm{kpc}$ または $10.7\\ \\mathrm{kpc}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "平坦な回転曲線では $v_r=v_0\\sin l\\,(R_0/R-1)$，よって\n\\[ R=\\frac{v_0R_0\\sin l}{v_r+v_0\\sin l}. \\]\nまた余弦定理 $R^2=d^2+R_0^2-2dR_0\\cos l$ より $d=R_0\\cos l\\pm\\sqrt{R^2-R_0^2\\sin^2l}$．\n\\\\(1) $R$ 最小の接点 $R=R_0\\sin l=4\\ \\mathrm{kpc}$ で最大：$v_{r,\\max}=v_0(1-\\sin l)=110\\ \\mathrm{km\\,s^{-1}}$．\n\\\\(2) $v_0\\sin l=110$ より $R=220\\times8\\times0.5/(−20+110)=9.78\\ \\mathrm{kpc}$．$R>R_0$ では $\\sqrt{R^2-R_0^2\\sin^2l}>R_0\\cos l$ なので負号の解は $d<0$ となり不適．よって\n\\[ d=6.93+\\sqrt{9.78^2-16}=6.93+8.92=15.9\\ \\mathrm{kpc}. \\]\n第1象限で $v_r<0$ は太陽円の外側（$R>R_0$）を意味し，視線は太陽円の外側の領域を1回しか横切らないので一意に決まる．\n\\\\(3) $R=880/(50+110)=5.5\\ \\mathrm{kpc}<R_0$．$\\sqrt{5.5^2-16}=3.77$ より $d=6.93\\pm3.77$，すなわち $3.15\\ \\mathrm{kpc}$（近い解）と $10.7\\ \\mathrm{kpc}$（遠い解）．太陽円の内側では視線が同じ $R$ の円を2回横切るため不定性が生じる．"
+   }
+  ],
+  "idea": {
+   "tex": "運動学的距離では太陽円の内側で近遠の二重解が生じ，外側（第1象限で負の視線速度）では一意に決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "運動学的距離",
+   "回転曲線",
+   "近遠不定性",
+   "銀河構造"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-030",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 25,
+  "theme": "平坦な回転曲線と脱出速度からハロー半径",
+  "topic": "平坦な回転曲線と脱出速度からハロー半径",
+  "statement": {
+   "tex": "銀河系の回転曲線は太陽の位置 $R_0=8\\,\\mathrm{kpc}$ から外側の半径 $R_h$ まで一定の $v_c=230\\,\\mathrm{km\\,s^{-1}}$ であり，ハロー質量は $R_h$ より外にはないとする（質量分布は球対称とみなす）．\n\\begin{enumerate}\n\\item $R_0$ 以内の質量を $M_\\odot$ 単位で求めよ．\n\\item 重力ポテンシャル $\\Phi(R_0)$ を $v_c,R_0,R_h$ で表せ（$\\Phi(\\infty)=0$）．\n\\item 太陽近傍の星の脱出速度が $v_{\\rm esc}=550\\,\\mathrm{km\\,s^{-1}}$ と測られた．$R_h$ と全質量を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 約 $9.8\\times10^{10}M_\\odot$ \\quad (2) $\\Phi(R_0)=-v_c^2[1+\\ln(R_h/R_0)]$ \\quad (3) $R_h=R_0e^{v_{\\rm esc}^2/2v_c^2-1}\\approx51\\,\\mathrm{kpc}$，$M\\approx6.3\\times10^{11}M_\\odot$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $M(<R_0)=R_0v_c^2/G=\\dfrac{2.47\\times10^{22}\\times(2.3\\times10^7)^2}{6.67\\times10^{-8}}=1.96\\times10^{44}\\,\\mathrm{g}\\approx9.8\\times10^{10}M_\\odot$．\n\\item $R_0\\le R\\le R_h$ では $M(R)=Rv_c^2/G$，$R>R_h$ では $M=R_hv_c^2/G$．$\\Phi(R_h)=-GM(R_h)/R_h=-v_c^2$．内側では $d\\Phi/dR=GM/R^2=v_c^2/R$ より $\\Phi(R_0)=\\Phi(R_h)-v_c^2\\ln(R_h/R_0)=-v_c^2[1+\\ln(R_h/R_0)]$．\n\\item $v_{\\rm esc}^2=-2\\Phi(R_0)$ より $\\ln(R_h/R_0)=v_{\\rm esc}^2/(2v_c^2)-1=302500/105800-1=1.859$，$R_h=8\\times6.42\\approx51\\,\\mathrm{kpc}$．全質量 $M=R_hv_c^2/G\\approx6.3\\times10^{11}M_\\odot$（$R_0$ 以内の約6.4倍）．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "回転速度は内側の質量しか測らないが，脱出速度は外側の質量にも敏感で，ハローの広がりを対数的に決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回転曲線",
+   "ダークマターハロー",
+   "脱出速度",
+   "重力ポテンシャル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-031",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 20,
+  "theme": "オールト定数から回転曲線の傾きと周転円振動数",
+  "topic": "オールト定数から回転曲線の傾きと周転円振動数",
+  "statement": {
+   "tex": "銀河円盤の回転速度が局所的に $v(R)\\propto R^{\\alpha}$ と書けるとする．オールト定数は $A=-\\frac{R}{2}\\frac{d\\omega}{dR}$，$B=A-\\omega$（$\\omega=v/R$）で定義される．\n\\begin{enumerate}\n\\item $A/\\omega$，$B/\\omega$ を $\\alpha$ で表せ．\n\\item 太陽近傍で $A=15.3$，$B=-11.9\\,\\mathrm{km\\,s^{-1}\\,kpc^{-1}}$ が測られた．$\\alpha$ と $dv/dR$ を求めよ．\n\\item 円軌道からわずかにずれた星は周転円振動数 $\\kappa$，$\\kappa^2=-4B(A-B)$ で動径振動する．$\\kappa$ と $\\kappa/\\omega$ を求め，太陽近傍の星の動径振動が1周の間に何回起こるか答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $A/\\omega=(1-\\alpha)/2$，$B/\\omega=-(1+\\alpha)/2$ \\quad (2) $\\alpha=-0.125$，$dv/dR=-(A+B)=-3.4\\,\\mathrm{km\\,s^{-1}\\,kpc^{-1}}$ \\quad (3) $\\kappa\\approx36\\,\\mathrm{km\\,s^{-1}\\,kpc^{-1}}$，$\\kappa/\\omega\\approx1.32$（1周で約1.3回）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $\\omega\\propto R^{\\alpha-1}$ より $d\\omega/dR=(\\alpha-1)\\omega/R$，$A=(1-\\alpha)\\omega/2$，$B=A-\\omega=-(1+\\alpha)\\omega/2$．\n\\item $A-B=\\omega$，$A+B=-\\alpha\\omega$ より $\\alpha=-(A+B)/(A-B)=-3.4/27.2=-0.125$．$dv/dR=\\alpha v/R=\\alpha\\omega=-(A+B)=-3.4\\,\\mathrm{km\\,s^{-1}\\,kpc^{-1}}$（わずかに下降する回転曲線）．\n\\item $\\kappa^2=4\\times11.9\\times27.2=1295$，$\\kappa=36.0\\,\\mathrm{km\\,s^{-1}\\,kpc^{-1}}$．$\\kappa/\\omega=36.0/27.2=1.32$．（一般に $\\kappa/\\omega=\\sqrt{2(1+\\alpha)}$：剛体回転 $\\alpha=1$ で2，ケプラー $\\alpha=-1/2$ で1．）よって1公転の間に約1.3回動径振動し，周転円軌道は閉じない．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "A と B の和と差が回転曲線の局所的な傾きと角速度を分けて与え，周転円振動数も決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "オールト定数",
+   "回転曲線",
+   "周転円近似"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-032",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 25,
+  "theme": "接点法と運動学的距離の二重解",
+  "topic": "接点法と運動学的距離の二重解",
+  "statement": {
+   "tex": "銀河面内で銀経 $l$（$0<l<90^\\circ$）の方向を 21 cm 線で観測する．ガス雲は円運動し，太陽の銀河中心距離 $R_0=8.0\\,\\mathrm{kpc}$，太陽の回転速度 $v_0=220\\,\\mathrm{km\\,s^{-1}}$ とする．銀河中心距離 $R$ のガスの視線速度は $v_r=\\left(\\dfrac{v(R)}{R}-\\dfrac{v_0}{R_0}\\right)R_0\\sin l$ である．\n\\begin{enumerate}\n\\item 視線上で $v_r$ が最大になる点（接点）の $R$ と太陽からの距離を $l$ で表せ．$l=30^\\circ$ で最大視線速度 $125\\,\\mathrm{km\\,s^{-1}}$，$l=60^\\circ$ で $30\\,\\mathrm{km\\,s^{-1}}$ が得られたとき，対応する $R$ での $v(R)$ を求めよ．\n\\item 回転曲線を $v=220\\,\\mathrm{km\\,s^{-1}}$ で一定と仮定する．$l=30^\\circ$ で $v_r=+60\\,\\mathrm{km\\,s^{-1}}$ の雲の $R$ と，太陽からの距離の候補をすべて求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R=R_0\\sin l$，距離 $R_0\\cos l$；$v(4.0\\,\\mathrm{kpc})=235$，$v(6.93\\,\\mathrm{kpc})\\approx221\\,\\mathrm{km\\,s^{-1}}$ \\quad (2) $R\\approx5.18\\,\\mathrm{kpc}$，距離 $3.64$ または $10.2\\,\\mathrm{kpc}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $\\omega(R)$ は $R$ の減少関数なので，$v_r$ は視線上で $R$ が最小となる点で最大となる．視線と銀河中心の最短距離は $R_0\\sin l$，その点までの距離は $R_0\\cos l$．そこで $v_r^{\\max}=v(R)-v_0\\sin l$，すなわち $v(R_0\\sin l)=v_r^{\\max}+v_0\\sin l$．$l=30^\\circ$：$R=4.0\\,\\mathrm{kpc}$，$v=125+110=235\\,\\mathrm{km\\,s^{-1}}$．$l=60^\\circ$：$R=6.93\\,\\mathrm{kpc}$，$v=30+190.5\\approx221\\,\\mathrm{km\\,s^{-1}}$．\n\\item $v$ 一定なら $v_r=v_0R_0\\sin l(1/R-1/R_0)$．$60=220\\times8\\times0.5(1/R-1/8)$ より $220/R=42.5$，$R=5.18\\,\\mathrm{kpc}$．視線上の距離 $s$ は $R^2=R_0^2+s^2-2R_0s\\cos l$ の解：$s=R_0\\cos l\\pm\\sqrt{R^2-R_0^2\\sin^2l}=6.93\\pm3.28$，すなわち $3.64\\,\\mathrm{kpc}$ と $10.2\\,\\mathrm{kpc}$．太陽円の内側では1つの視線速度に接点を挟んで2つの距離が対応し（近距離・遠距離の不定性），接点でだけ一意に決まる．だからこそ回転曲線の導出には接点を使う．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "視線速度の最大値は接点に対応し距離不定性なく回転速度を与えるが，他の点では近・遠の二重解が生じる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "21cm線",
+   "回転曲線",
+   "接点法",
+   "運動学的距離"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-033",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 25,
+  "theme": "指数円盤の質量と力学的質量の比較",
+  "topic": "指数円盤の質量と力学的質量の比較",
+  "statement": {
+   "tex": "銀河円盤の面密度を指数関数 $\\Sigma(R)=\\Sigma_0e^{-R/R_d}$ で近似する．太陽の位置 $R_0=8\\,\\mathrm{kpc}$ での面密度は $\\Sigma(R_0)=50M_\\odot\\,\\mathrm{pc^{-2}}$，スケール長 $R_d=3\\,\\mathrm{kpc}$ とする．太陽の公転速度は $220\\,\\mathrm{km\\,s^{-1}}$．\n\\begin{enumerate}\n\\item 円盤の全質量と，$R_0$ 以内の円盤質量を求めよ．\n\\item 太陽の円運動から，球対称を仮定して $R_0$ 以内の力学的質量を見積もれ．\n\\item 両者の比較から，$R_0$ 以内に円盤以外（バルジ・ハロー）の質量はどれだけの割合で必要か．円盤を球対称とみなす近似の限界についても一言述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 全質量 $\\approx4.1\\times10^{10}M_\\odot$，$R_0$ 以内 $\\approx3.0\\times10^{10}M_\\odot$ \\quad (2) $\\approx9.0\\times10^{10}M_\\odot$ \\quad (3) 約 $66\\%$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $\\Sigma_0=50e^{8/3}=720M_\\odot\\,\\mathrm{pc^{-2}}$．全質量 $M_d=2\\pi\\Sigma_0R_d^2=2\\pi\\times720\\times(3000)^2=4.07\\times10^{10}M_\\odot$．$R$ 以内は $M_d[1-(1+x)e^{-x}]$，$x=R/R_d=8/3$ で $1-3.667\\times0.0695=0.745$，よって $3.0\\times10^{10}M_\\odot$．\n\\item $M=R_0v^2/G=\\dfrac{8\\times3.086\\times10^{21}\\times(2.2\\times10^7)^2}{6.67\\times10^{-8}}=1.79\\times10^{44}\\,\\mathrm{g}=9.0\\times10^{10}M_\\odot$．\n\\item $1-3.0/9.0\\approx0.66$．約3分の2が円盤以外の成分．ただし平たい円盤は同じ質量の球より $R_0$ 付近で強い引力を与えうる（指数円盤の回転曲線は球の値より最大で十数 \\% 大きい）ので，この見積もりは目安である．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "観測される円盤質量では回転速度を説明できず，力学的質量との差がバルジ・ハローの存在を示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "銀河円盤",
+   "回転速度",
+   "力学的質量",
+   "ダークマター"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-034",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 25,
+  "theme": "一様スラブを貫く星の鉛直振動",
+  "topic": "一様スラブを貫く星の鉛直振動",
+  "statement": {
+   "tex": "厚さ $2h$，密度 $\\rho_0$ の一様な無限平板（$|z|<h$）の外側は真空である．星が平板の面に垂直に運動する（面内の運動は無視）．\n\\begin{enumerate}\n\\item 平板内外の鉛直方向の重力加速度 $g_z(z)$ を求め，$|z|<h$ での小振動の周期を求めよ．\n\\item 星が $z=Z=2h$ で静止した状態から落下するとき，振動の周期を $\\omega=\\sqrt{4\\pi G\\rho_0}$ を用いて表し，小振動の周期との比を求めよ．\n\\item 太陽近傍の円盤の密度を $\\rho_0=0.1M_\\odot\\,\\mathrm{pc^{-3}}$ として，小振動の周期を Myr 単位で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $|z|<h$：$g_z=-4\\pi G\\rho_0z$，外：$g_z=-4\\pi G\\rho_0h\\,\\mathrm{sgn}\\,z$；周期 $2\\pi/\\omega=\\sqrt{\\pi/(G\\rho_0)}$ \\quad (2) $T=\\dfrac4\\omega\\left[\\arcsin\\dfrac1{\\sqrt3}+\\sqrt2\\right]\\approx8.12/\\omega$，比 $\\approx1.29$ \\quad (3) 約 $84\\,\\mathrm{Myr}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 中央面に対称な断面積 $S$ の円柱にガウスの法則を適用：$2g S=4\\pi G\\rho_0\\cdot2|z|S$（内側）より $|g|=4\\pi G\\rho_0|z|$，外側では $|g|=4\\pi G\\rho_0h$ で一定．いずれも中央面向き．内側では $\\ddot z=-\\omega^2z$，$\\omega^2=4\\pi G\\rho_0$，周期 $2\\pi/\\omega=\\sqrt{\\pi/(G\\rho_0)}$．\n\\item 外側では一定加速度 $g_0=\\omega^2h$．$Z$ から $h$ まで落ちる時間 $t_{\\rm out}=\\sqrt{2(Z-h)/g_0}=\\sqrt2/\\omega$，そのときの速さ $v_h=\\sqrt{2g_0(Z-h)}=\\sqrt2\\,\\omega h$．内側の運動 $z=A\\sin\\omega t$ で $A^2=h^2+v_h^2/\\omega^2=3h^2$．$0$ から $h$ までの時間 $t_{\\rm in}=\\arcsin(h/A)/\\omega=\\arcsin(1/\\sqrt3)/\\omega=0.6155/\\omega$．周期 $T=4(t_{\\rm in}+t_{\\rm out})=4(0.6155+1.4142)/\\omega=8.12/\\omega$．小振動の $2\\pi/\\omega$ との比は $1.29$（振幅が大きいと周期が延びる非調和振動）．\n\\item $\\rho_0=0.1\\times1.99\\times10^{33}/(3.086\\times10^{18})^3=6.8\\times10^{-24}\\,\\mathrm{g\\,cm^{-3}}$．$\\sqrt{\\pi/(G\\rho_0)}=2.6\\times10^{15}\\,\\mathrm{s}\\approx84\\,\\mathrm{Myr}$．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "スラブ内は調和，外は一定力のため，振幅が板厚を超えると周期が延びる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ガウスの法則",
+   "重力",
+   "鉛直振動",
+   "銀河円盤"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-035",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 20,
+  "theme": "オールト定数と遠方星の固有運動",
+  "topic": "オールト定数と遠方星の固有運動",
+  "statement": {
+   "tex": "太陽近傍でオールト定数 $A=14$，$B=-12\\,\\mathrm{km\\,s^{-1}\\,kpc^{-1}}$ が得られている．銀河面内の近傍の星の銀経方向の固有運動は，円運動のもとで\n\\[ \\mu_l=\\frac{A\\cos2l+B}{k},\\qquad k=4.74\\,\\mathrm{km\\,s^{-1}}/(\\mathrm{AU\\,yr^{-1}}) \\]\nと書ける（太陽の特異運動は除去済み）．\n\\begin{enumerate}\n\\item 太陽の回転速度を $v_0=220\\,\\mathrm{km\\,s^{-1}}$ とするとき，銀河中心距離 $R_0$ と回転曲線の対数傾き $d\\ln v/d\\ln R$ を求めよ．\n\\item 星の固有運動 $\\mu_l$ の最大値と最小値を $\\mathrm{mas\\,yr^{-1}}$ 単位で求め，それが星までの距離によらない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R_0=v_0/(A-B)\\approx8.5\\,\\mathrm{kpc}$，$d\\ln v/d\\ln R=-(A+B)/(A-B)\\approx-0.077$ \\quad (2) 最大 $+0.42$（$l=0^\\circ,180^\\circ$），最小 $-5.5\\,\\mathrm{mas\\,yr^{-1}}$（$l=90^\\circ,270^\\circ$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $A-B=\\omega_0=v_0/R_0$ より $R_0=220/26=8.5\\,\\mathrm{kpc}$．$A+B=-dv/dR$ だから $d\\ln v/d\\ln R=(R_0/v_0)dv/dR=-(A+B)/(A-B)=-2/26=-0.077$．\n\\item $1\\,\\mathrm{km\\,s^{-1}\\,kpc^{-1}}=1/4.74\\,\\mathrm{mas\\,yr^{-1}}$（$1\\,\\mathrm{kpc}$ で $1\\,\\mathrm{mas}$ は $1\\,\\mathrm{AU}$）．最大は $\\cos2l=1$ で $(14-12)/4.74=0.42\\,\\mathrm{mas\\,yr^{-1}}$，最小は $\\cos2l=-1$ で $(-14-12)/4.74=-5.5\\,\\mathrm{mas\\,yr^{-1}}$．近傍では相対速度が距離に比例する（差動回転の1次展開）ため，角速度＝速度/距離が距離に依存しない．特に平均値 $B/k$ は，遠方クェーサーなどの慣性系に対する固有運動から $B$ を直接測れることを意味する．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "差動回転の1次展開では接線速度が距離に比例するので，固有運動は距離に依存せず A と B を直接与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "オールト定数",
+   "固有運動",
+   "差動回転"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-036",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 25,
+  "theme": "無限平板からは脱出できない",
+  "topic": "無限平板からは脱出できない",
+  "statement": {
+   "tex": "厚さ $2H$，密度 $\\rho$ の一様な無限平板（$|z|<H$）の外側は真空である．中央面から鉛直に星を打ち出す．$\\omega=\\sqrt{4\\pi G\\rho}$ とする．\n\\begin{enumerate}\n\\item 高さ $z=3H$ まで到達するのに必要な初速度 $v_0$ を求めよ．\n\\item どんなに大きな初速度でも星は平板から無限遠に逃げられないことを示せ．現実の有限半径の円盤ではこの結論はどう変わるか．\n\\item (1) の初速度で打ち出した星が $z=3H$ に達するまでの時間を $\\omega$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $v_0=\\sqrt{20\\pi G\\rho}\\,H=\\sqrt5\\,\\omega H$ \\quad (2) ポテンシャルが $|z|$ に比例して増え続けるため；有限円盤では遠方で $-GM/r$ となり脱出可能 \\quad (3) $[\\arcsin(1/\\sqrt5)+2]/\\omega\\approx2.46/\\omega$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 内部 $g=4\\pi G\\rho|z|$，外部 $g=4\\pi G\\rho H$．ポテンシャル差：$\\Phi(H)-\\Phi(0)=2\\pi G\\rho H^2$，$\\Phi(3H)-\\Phi(H)=4\\pi G\\rho H\\cdot2H=8\\pi G\\rho H^2$．$\\frac12v_0^2=10\\pi G\\rho H^2$ より $v_0=\\sqrt{20\\pi G\\rho}\\,H=\\sqrt5\\,\\omega H$．\n\\item 外側では力が一定なので $\\Phi(z)-\\Phi(H)=4\\pi G\\rho H(|z|-H)$ が上限なく増え，任意の有限エネルギーの星は必ず戻る．無限平板は無限の質量をもつためである．現実の半径 $R_d$ の円盤では $|z|\\gg R_d$ で点質量的な $-GM/r$ に移り，ポテンシャルは有限にとどまるので脱出速度が存在する．\n\\item 内部：$z=(v_0/\\omega)\\sin\\omega t$，振幅 $\\sqrt5H$．$z=H$ までの時間 $t_1=\\arcsin(1/\\sqrt5)/\\omega=0.464/\\omega$．そこでの速さ $v_H=\\sqrt{v_0^2-\\omega^2H^2}=2\\omega H$．外部：一定減速度 $\\omega^2H$ で速さ0になる時間 $t_2=2\\omega H/(\\omega^2H)=2/\\omega$（その間の上昇は $(2\\omega H)^2/(2\\omega^2H)=2H$ で $z=3H$ に一致）．合計 $2.46/\\omega$．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "無限平板のポテンシャルは線形に発散し脱出速度が定義できない；運動は内部の調和振動と外部の等加速度運動のつなぎ合わせ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ガウスの法則",
+   "重力ポテンシャル",
+   "脱出速度",
+   "銀河円盤"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-037",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 25,
+  "theme": "回転曲線から密度分布を復元",
+  "topic": "回転曲線から密度分布を復元",
+  "statement": {
+   "tex": "球対称な銀河の回転曲線が\n\\[ v(r)=v_0\\frac{x}{(1+x)^{3/2}},\\qquad x=r/r_0 \\]\nで与えられる．\n\\begin{enumerate}\n\\item 回転速度が最大になる半径とその最大値を求めよ．\n\\item 半径 $r$ 内の質量 $M(r)$ と全質量を求めよ．\n\\item 密度分布 $\\rho(r)$ を求め，中心付近と遠方でのふるまいを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $r=2r_0$，$v_{\\max}=\\frac{2}{3\\sqrt3}v_0\\approx0.385v_0$ \\quad (2) $M=\\dfrac{v_0^2r_0}{G}\\dfrac{x^3}{(1+x)^3}$，全質量 $v_0^2r_0/G$ \\quad (3) $\\rho=\\dfrac{3v_0^2}{4\\pi Gr_0^2}(1+x)^{-4}$：中心で有限（コア），遠方で $r^{-4}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $\\dfrac{d}{dx}\\left[x(1+x)^{-3/2}\\right]=(1+x)^{-5/2}\\left[(1+x)-\\tfrac32x\\right]=0$ より $x=2$．$v_{\\max}=v_0\\cdot2/3^{3/2}=0.385v_0$．\n\\item $GM/r=v^2$ より $M=rv^2/G=\\dfrac{v_0^2r_0}{G}\\dfrac{x^3}{(1+x)^3}$．$x\\to\\infty$ で $v_0^2r_0/G$ に収束し，全質量は有限．\n\\item $\\rho=\\dfrac{1}{4\\pi r^2}\\dfrac{dM}{dr}=\\dfrac{1}{4\\pi r_0^3x^2}\\dfrac{v_0^2r_0}{G}\\dfrac{3x^2}{(1+x)^4}=\\dfrac{3v_0^2}{4\\pi Gr_0^2}(1+x)^{-4}$．中心で一定値（コア），遠方で $\\rho\\propto r^{-4}$ と急に落ちるので，遠方では回転曲線はケプラー的 $v\\propto r^{-1/2}$ に戻る．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "回転曲線から M(r)=rv²/G，ρ=M'/(4πr²) と逆にたどれば質量分布が復元できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回転曲線",
+   "質量分布",
+   "球対称",
+   "密度プロファイル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-038",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 20,
+  "theme": "ほぼ正面向き銀河の回転速度と距離誤差",
+  "topic": "ほぼ正面向き銀河の回転速度と距離誤差",
+  "statement": {
+   "tex": "ほぼ正面から見た渦巻銀河の角直径は $28.8'$，距離は $7\\,\\mathrm{Mpc}$ である．21 cm 線の線幅から視線方向の回転速度 $v_{\\rm obs}=v_{\\rm rot}\\sin i$ を測り，傾斜角は形から $i=20^\\circ\\pm3^\\circ$ と推定された．\n\\begin{enumerate}\n\\item 銀河の直径を kpc 単位で求めよ．\n\\item $v_{\\rm rot}$ の相対誤差を求めよ．\n\\item 回転速度と光度の関係（タリー・フィッシャー関係）$L\\propto v_{\\rm rot}^4$ を使ってこの銀河の距離を求めると，距離の相対誤差はいくらになるか．正面向きの銀河がこの方法に向かない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 約 $59\\,\\mathrm{kpc}$ \\quad (2) $\\cot i\\,\\delta i\\approx14\\%$ \\quad (3) $\\delta d/d=2\\cot i\\,\\delta i\\approx29\\%$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $D=7000\\,\\mathrm{kpc}\\times(28.8/60)^\\circ\\times\\pi/180=58.6\\,\\mathrm{kpc}$．\n\\item $v_{\\rm rot}=v_{\\rm obs}/\\sin i$，$\\delta v/v=\\cot i\\,\\delta i=2.75\\times0.0524=0.144$．\n\\item $L\\propto v^4$ で $\\delta L/L=4\\times0.144=0.58$．距離は $d\\propto L^{1/2}$（見かけの明るさは測られている）なので $\\delta d/d=2\\times0.144\\approx0.29$．$\\cot i$ は $i\\to0$ で発散し，わずかな傾斜角の誤差が大きな速度誤差になる．タリー・フィッシャー法では $i\\gtrsim45^\\circ$ の銀河が選ばれる．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "sin i 補正は正面向きで誤差を増幅し，速度の4乗則を通して距離誤差がさらに増える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "渦巻銀河",
+   "タリー・フィッシャー関係",
+   "傾斜角",
+   "誤差伝播"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-039",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 25,
+  "theme": "平坦な回転曲線＋中心ブラックホールのオールト定数",
+  "topic": "平坦な回転曲線＋中心ブラックホールのオールト定数",
+  "statement": {
+   "tex": "銀河中心部の質量分布が，密度 $\\rho=\\rho_0(r_0/r)^2$ の球対称な等温ハローと中心の点質量 $M_\\bullet$ からなるとする．\n\\begin{enumerate}\n\\item 円運動速度 $v(r)$ を $v_0=\\sqrt{4\\pi G\\rho_0}\\,r_0$ と影響半径 $r_i=GM_\\bullet/v_0^2$ で表せ．\n\\item $r=r_i$ におけるオールト定数 $A$，$B$ を $v_0/r_i$ の倍数で求めよ．\n\\item $v_0=200\\,\\mathrm{km\\,s^{-1}}$，$M_\\bullet=4\\times10^6M_\\odot$ のとき $r_i$ を pc 単位で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $v=v_0\\sqrt{1+r_i/r}$ \\quad (2) $A=\\frac{5\\sqrt2}{8}\\frac{v_0}{r_i}\\approx0.884\\frac{v_0}{r_i}$，$B=-\\frac{3\\sqrt2}{8}\\frac{v_0}{r_i}\\approx-0.530\\frac{v_0}{r_i}$ \\quad (3) 約 $0.43\\,\\mathrm{pc}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item ハローの質量 $M_h(r)=\\int_0^r4\\pi r'^2\\rho_0r_0^2/r'^2dr'=4\\pi\\rho_0r_0^2r$．$v^2=G(M_h+M_\\bullet)/r=4\\pi G\\rho_0r_0^2+GM_\\bullet/r=v_0^2(1+r_i/r)$．\n\\item $A=\\frac12\\left(\\frac vr-\\frac{dv}{dr}\\right)$，$B=-\\frac12\\left(\\frac vr+\\frac{dv}{dr}\\right)$．$r=r_i$ で $v=\\sqrt2v_0$，$\\dfrac{dv}{dr}=-\\dfrac{v_0r_i}{2r^2\\sqrt{1+r_i/r}}=-\\dfrac{v_0}{2\\sqrt2r_i}$．よって $A=\\frac12\\left(\\sqrt2+\\frac1{2\\sqrt2}\\right)\\frac{v_0}{r_i}=\\frac{5}{4\\sqrt2}\\frac{v_0}{r_i}=0.884\\frac{v_0}{r_i}$，$B=-\\frac12\\left(\\sqrt2-\\frac1{2\\sqrt2}\\right)\\frac{v_0}{r_i}=-\\frac{3}{4\\sqrt2}\\frac{v_0}{r_i}=-0.530\\frac{v_0}{r_i}$．（比較：平坦部のみなら $A=-B=v_0/2r$，ケプラーなら $A/|B|=3$．ここでは $A/|B|=5/3$ と中間．）\n\\item $r_i=\\dfrac{6.67\\times10^{-8}\\times7.96\\times10^{39}}{(2\\times10^7)^2}=1.33\\times10^{18}\\,\\mathrm{cm}=0.43\\,\\mathrm{pc}$．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "ρ∝r^{-2} は平坦な回転曲線を作り，中心質量が加わると影響半径の内側でケプラー的に移行する．オールト定数の比がその移行を示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回転曲線",
+   "オールト定数",
+   "等温ハロー",
+   "ブラックホールの影響半径"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-040",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ビリアル半径と星団の蒸発・CMB光子数",
+  "topic": "ビリアル半径と星団の蒸発・CMB光子数",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 質量 $m=0.5M_\\odot$ の星 $N=10^6$ 個からなる一様密度球状の星団があり，星の3次元二乗平均速さは $v_{\\rm rms}=10\\ \\mathrm{km\\,s^{-1}}$ である．ビリアル定理から星団の半径を pc 単位で求めよ（一様球の重力エネルギー $-\\tfrac35GM^2/R$ を用いよ）．\n\\item この星団の表面からの脱出速度 $v_{\\rm esc}$ と $v_{\\rm rms}$ の比を求めよ．さらに星の速度分布を，3次元速度分散 $v_{\\rm rms}^2$ のマクスウェル分布と仮定したとき，$v>v_{\\rm esc}$ の星の割合を求め，この結果が星団の長期進化について何を示唆するか述べよ．\n\\item 宇宙マイクロ波背景放射（温度 $T_0=2.725$ K の黒体放射）の光子数密度を求めよ．また，この放射が物質と分離した時期（$1+z\\approx1100$）の光子数密度はいくらか．$\\int_0^\\infty x^2/(e^x-1)\\,dx=2\\zeta(3)$，$\\zeta(3)=1.202$．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R=\\dfrac{3GNm}{5v_{\\rm rms}^2}\\approx13$ pc．　(2) $v_{\\rm esc}/v_{\\rm rms}=\\sqrt{10/3}\\approx1.83$，割合 $\\approx1.9\\%$．星は2体緩和で高速の尾を補充されつづけ，星団は徐々に蒸発する．　(3) $n_0\\approx4.1\\times10^2\\ \\mathrm{cm^{-3}}$，$z\\approx1100$ で $\\approx5.5\\times10^{11}\\ \\mathrm{cm^{-3}}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $2K+U=0$ で $K=\\tfrac12Nmv_{\\rm rms}^2$，$U=-\\tfrac35G(Nm)^2/R$ だから $Nmv_{\\rm rms}^2=\\tfrac35G(Nm)^2/R$，\n\\[ R=\\frac{3GNm}{5v_{\\rm rms}^2}=\\frac{3\\times6.67\\times10^{-8}\\times10^6\\times9.95\\times10^{32}}{5\\times10^{12}}\\approx4.0\\times10^{19}\\ \\mathrm{cm}\\approx13\\ \\mathrm{pc}. \\]\n\n(2) $v_{\\rm esc}^2=2GNm/R=\\tfrac{10}{3}v_{\\rm rms}^2$ より $v_{\\rm esc}/v_{\\rm rms}=\\sqrt{10/3}=1.83$．1次元分散 $s^2=v_{\\rm rms}^2/3$ のマクスウェル分布で $x=v_{\\rm esc}/s=\\sqrt{10}=3.16$ とすると\n\\[ P(v>v_{\\rm esc})=1-\\mathrm{erf}\\!\\left(\\frac{x}{\\sqrt2}\\right)+\\sqrt{\\frac{2}{\\pi}}\\,x\\,e^{-x^2/2}\\approx0.019. \\]\n約 $2\\%$ の星が脱出速度を超える．実際には星どうしの遭遇（2体緩和）が速度分布をマクスウェル分布に戻すたびに高速の尾が補充されるので，緩和時間ごとにこの程度の割合が失われ，星団は時間とともに蒸発する．\n\n(3) 光子数密度は\n\\[ n=\\frac{1}{\\pi^2}\\left(\\frac{kT}{\\hbar c}\\right)^3\\int_0^\\infty\\frac{x^2dx}{e^x-1}=\\frac{2\\zeta(3)}{\\pi^2}\\left(\\frac{kT}{\\hbar c}\\right)^3. \\]\n$kT_0/\\hbar c=1.19\\ \\mathrm{cm^{-1}}$ より $n_0\\approx411\\ \\mathrm{cm^{-3}}$．光子数は保存し体積は $(1+z)^3$ 倍小さかったから，$n=n_0(1+z)^3\\approx411\\times1100^3\\approx5.5\\times10^{11}\\ \\mathrm{cm^{-3}}$（温度は $T=T_0(1+z)\\approx3000$ K）．"
+   }
+  ],
+  "idea": {
+   "tex": "ビリアル定理から脱出速度/rms速度が普遍比√(10/3)になることを導き，マクスウェル分布の尾の割合として星団の蒸発を定量化する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ビリアル定理",
+   "球状星団",
+   "脱出速度",
+   "マクスウェル分布",
+   "蒸発",
+   "宇宙背景放射"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-041",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 25,
+  "theme": "HI 21cm線による距離・回転速度・力学質量",
+  "topic": "HI 21cm線による距離・回転速度・力学質量",
+  "statement": {
+   "tex": "渦巻銀河の中性水素 21 cm 線（静止周波数 $f_0=1420.406$ MHz）が，中心周波数 $f=1380.0$ MHz，全幅 $\\Delta f=2.40$ MHz の二山型プロファイルとして観測された．可視光像は長軸と短軸の比が $2:1$ の楕円で，HI 円盤の長軸方向の角直径は $2.0$ 分角である．円盤は厚さの無視できる円形とし，$H_0=70\\ \\mathrm{km\\,s^{-1}\\,Mpc^{-1}}$．\n\\begin{enumerate}\n\\item 赤方偏移 $z$ を正しく求めよ．$(f_0-f)/f_0$ で計算した値との違いを説明せよ．距離 $d=cz/H_0$ を求めよ．\n\\item 円盤の傾斜角 $i$ を求め，回転速度 $v_{\\rm rot}$ を求めよ（速度幅への変換では観測周波数を用いること）．\n\\item HI 円盤の外縁半径（kpc）と，その内側の力学質量を求めよ（球対称近似）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $z=f_0/f-1\\approx0.0293$（$(f_0-f)/f_0=0.0284$ は $z/(1+z)$ に相当），$d\\approx125$ Mpc．　(2) $i=60^\\circ$，$\\Delta v\\approx521\\ \\mathrm{km\\,s^{-1}}$，$v_{\\rm rot}\\approx301\\ \\mathrm{km\\,s^{-1}}$．　(3) $r\\approx36.5$ kpc，$M\\approx7.7\\times10^{11}M_\\odot$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $1+z=\\lambda_{\\rm obs}/\\lambda_0=f_0/f$ より $z=1420.406/1380.0-1=0.02928$．$(f_0-f)/f_0=1-1/(1+z)=z/(1+z)=0.02845$ であり，周波数で書くと分母が観測値と静止値で入れ替わることに注意．$d=cz/H_0=2.998\\times10^5\\times0.02928/70\\approx125$ Mpc．\n\n(2) 円盤の見かけの軸比は $\\cos i$ なので $\\cos i=1/2$，$i=60^\\circ$．銀河静止系での速度 $v$ の成分の観測周波数は $f_{\\rm obs}=f_0/[(1+z)(1+v/c)]$ なので $|df/f|=dv/c$，全速度幅 $\\Delta v=c\\Delta f/f=2.998\\times10^5\\times2.40/1380=521\\ \\mathrm{km\\,s^{-1}}$．二山の間隔は $2v_{\\rm rot}\\sin i$ なので\n\\[ v_{\\rm rot}=\\frac{\\Delta v}{2\\sin i}=\\frac{521}{2\\times0.866}\\approx301\\ \\mathrm{km\\,s^{-1}}. \\]\n\n(3) 角半径 $1.0'=2.91\\times10^{-4}$ rad より $r=d\\theta=125.5\\ \\mathrm{Mpc}\\times2.91\\times10^{-4}=36.5$ kpc．$M=v_{\\rm rot}^2r/G=\\frac{(3.01\\times10^7)^2\\times1.13\\times10^{23}}{6.67\\times10^{-8}}\\approx1.5\\times10^{45}\\ \\mathrm{g}\\approx7.7\\times10^{11}M_\\odot$．"
+   }
+  ],
+  "idea": {
+   "tex": "周波数で書いた赤方偏移の正しい定義と速度幅の変換を押さえたうえで，軸比から傾斜角を補正して回転速度を求め，角サイズと合わせて力学質量まで導く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "21cm線",
+   "赤方偏移",
+   "ハッブルの法則",
+   "回転速度",
+   "傾斜角",
+   "力学質量"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-042",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 25,
+  "theme": "天球上の銀河面の軌跡と地平線",
+  "topic": "天球上の銀河面の軌跡と地平線",
+  "statement": {
+   "tex": "銀河座標から赤道座標への変換を\n\\[ \\sin\\delta=\\cos b\\sin(\\ell-33^\\circ)\\sin62.6^\\circ+\\sin b\\cos62.6^\\circ, \\]\n\\[ \\cos\\delta\\sin(\\alpha-282.25^\\circ)=\\cos b\\sin(\\ell-33^\\circ)\\cos62.6^\\circ-\\sin b\\sin62.6^\\circ, \\]\n\\[ \\cos\\delta\\cos(\\alpha-282.25^\\circ)=\\cos b\\cos(\\ell-33^\\circ) \\]\nとする．赤経を横軸，赤緯を縦軸とした全天図に銀河面（$b=0$）を描くことを考える．\n\\begin{enumerate}\n\\item 銀河面が天の赤道と交わる2点の赤経（時・分）と銀経を求めよ．また交点で銀河面が赤道となす角を求めよ．\n\\item 銀河面上で赤緯が最大・最小になる点の銀経と赤道座標を求めよ．\n\\item ある緯度 $\\phi$ の観測地では，ある瞬間に銀河面全体が地平線と一致する．そのような $\\phi$ をすべて求め，北半球の場合にそれが起こる地方恒星時を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\ell=33^\\circ$ で $\\alpha=18^{\\rm h}49^{\\rm m}$，$\\ell=213^\\circ$ で $\\alpha=6^{\\rm h}49^{\\rm m}$；交角 $62.6^\\circ$．　(2) $\\ell=123^\\circ$：$\\alpha=0^{\\rm h}49^{\\rm m}$，$\\delta=+62.6^\\circ$；$\\ell=303^\\circ$：$\\alpha=12^{\\rm h}49^{\\rm m}$，$\\delta=-62.6^\\circ$．　(3) $\\phi=\\pm27.4^\\circ$；北半球（$\\phi=+27.4^\\circ$）では地方恒星時 $12^{\\rm h}49^{\\rm m}$（北銀極が天頂）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $b=0$ では $\\sin\\delta=\\sin(\\ell-33^\\circ)\\sin62.6^\\circ$．$\\delta=0$ となるのは $\\ell=33^\\circ,213^\\circ$．$\\ell=33^\\circ$：$\\sin(\\alpha-282.25^\\circ)=0$，$\\cos(\\alpha-282.25^\\circ)=1$ で $\\alpha=282.25^\\circ=18^{\\rm h}49^{\\rm m}$．$\\ell=213^\\circ$：$\\cos(\\alpha-282.25^\\circ)=-1$ で $\\alpha=102.25^\\circ=6^{\\rm h}49^{\\rm m}$．交点付近で $\\ell=33^\\circ+s$ とすると $\\delta\\simeq s\\sin62.6^\\circ$，$\\alpha-282.25^\\circ\\simeq s\\cos62.6^\\circ$（$\\cos\\delta\\approx1$）なので，赤道に対する傾きは $\\tan^{-1}(\\tan62.6^\\circ)=62.6^\\circ$．\n\n(2) $\\sin\\delta=\\sin(\\ell-33^\\circ)\\sin62.6^\\circ$ が最大となるのは $\\ell=123^\\circ$ で $\\delta=+62.6^\\circ$，このとき $\\cos\\delta\\sin(\\alpha-282.25^\\circ)=\\cos62.6^\\circ=\\cos\\delta$，$\\cos(\\alpha-282.25^\\circ)=0$ で $\\alpha-282.25^\\circ=90^\\circ$，$\\alpha=12.25^\\circ=0^{\\rm h}49^{\\rm m}$（カシオペヤ座付近）．最小は $\\ell=303^\\circ$ で $\\delta=-62.6^\\circ$，$\\alpha=192.25^\\circ=12^{\\rm h}49^{\\rm m}$（みなみじゅうじ座付近）．\n\n(3) 銀河面が地平線と一致するのは，銀極が天頂（または天底）にあるとき．天頂の赤緯は観測地の緯度 $\\phi$ に等しいので，北銀極（$\\delta=+27.4^\\circ$）か南銀極（$\\delta=-27.4^\\circ$）が天頂に来られる $\\phi=\\pm27.4^\\circ$ に限られる．北半球 $\\phi=+27.4^\\circ$ では北銀極（$\\alpha=12^{\\rm h}49^{\\rm m}$）が南中する瞬間，すなわち地方恒星時 $12^{\\rm h}49^{\\rm m}$．（南半球 $\\phi=-27.4^\\circ$ では南銀極 $\\alpha=0^{\\rm h}49^{\\rm m}$ が南中する恒星時 $0^{\\rm h}49^{\\rm m}$．）このとき天の川は地平線に沿って見え，空にはほとんど現れない．"
+   }
+  ],
+  "idea": {
+   "tex": "銀河面の天球上の軌跡を交点（赤経18h49m・6h49m）と極値（±62.6°）で特徴づけ，銀極を天頂に持つ緯度±27.4°でだけ天の川が地平線と一致するという観測的帰結を導く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "銀河面",
+   "天の川",
+   "赤道座標",
+   "恒星時",
+   "天頂",
+   "球面天文学"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-043",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 25,
+  "theme": "メステル円盤と平坦回転曲線",
+  "topic": "メステル円盤と平坦回転曲線",
+  "statement": {
+   "tex": "無限に薄い軸対称円盤で，面密度 $\\Sigma(r)=\\dfrac{\\Sigma_0r_0}{r}$ のもの（メステル円盤）を考える．円盤面内の円運動速度は $r$ によらず一定値 $v_c$ になることが知られている．\n\\begin{enumerate}\n\\item 半径 $r$ 内の円盤質量 $M_d(<r)$ を求め，$v_c$ を用いて $\\Sigma(r)=\\dfrac{v_c^2}{2\\pi Gr}$ であることが，「同じ $M(<r)$ を球対称に分布させたときの円運動速度」とちょうど一致する関係 $v_c^2=GM(<r)/r$ と両立することを示せ．（この一致は円盤一般には成り立たない．）\n\\item $v_c=220\\ \\mathrm{km\\,s^{-1}}$，$r=8\\ \\mathrm{kpc}$ でこの円盤が回転曲線をすべて担うとき，$\\Sigma$ を $M_\\odot\\,\\mathrm{pc^{-2}}$ 単位で求め，$8\\ \\mathrm{kpc}$ 内の円盤質量を求めよ（$G=4.301\\times10^{-3}\\ \\mathrm{pc\\,(km/s)^2}\\,M_\\odot^{-1}$）．\n\\item 太陽近傍の円盤の面密度の実測値を $\\Sigma_{\\rm obs}=70\\ M_\\odot\\,\\mathrm{pc^{-2}}$ とする．この面密度をもつメステル円盤が担える回転速度の2乗 $v_c^2$ の割合と，そのときの円盤だけによる回転速度を求めよ．残りは何で説明されると考えられるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $M_d(<r)=2\\pi\\Sigma_0r_0r$．$\\Sigma=v_c^2/(2\\pi Gr)$ なら $M_d(<r)=v_c^2r/G$，すなわち $v_c^2=GM_d(<r)/r$（証明は解説参照）．\n(2) $\\Sigma\\approx2.2\\times10^2\\ M_\\odot\\,\\mathrm{pc^{-2}}$，$M_d(<8\\,\\mathrm{kpc})\\approx9.0\\times10^{10}M_\\odot$．\n(3) 約 $31\\%$，$v\\approx123\\ \\mathrm{km\\,s^{-1}}$．残りは（ほぼ球状の）ダークマターハローで説明される．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $M_d(<r)=\\int_0^r2\\pi r'\\Sigma\\,dr'=2\\pi\\Sigma_0r_0r$．メステル円盤の回転速度は，円盤面上のポテンシャル $\\Phi=v_c^2\\ln r+\\text{const}$ と，ガウスの法則（薄い円盤の上下で $\\partial\\Phi/\\partial z$ が $4\\pi G\\Sigma$ だけ跳ぶ）を組み合わせて得られる既知の結果 $v_c^2=2\\pi G\\Sigma_0r_0$ をもつ．これを書き換えると $\\Sigma(r)=\\Sigma_0r_0/r=v_c^2/(2\\pi Gr)$，また $M_d(<r)=2\\pi\\Sigma_0r_0r=v_c^2r/G$ なので $v_c^2=GM_d(<r)/r$．すなわち，平面に配置しているにもかかわらず，内側の質量を球対称とみなしたときと同じ回転速度になる（外側の質量の引力と内側の非球対称性の効果が打ち消し合う，メステル円盤特有の性質）．\n(2) $\\Sigma=\\dfrac{220^2}{2\\pi\\times4.301\\times10^{-3}\\times8000}=\\dfrac{48400}{216.2}=2.24\\times10^2\\ M_\\odot\\,\\mathrm{pc^{-2}}$．\n$M_d=v_c^2r/G=48400\\times8000/4.301\\times10^{-3}=9.0\\times10^{10}M_\\odot$．\n(3) メステル円盤では $v_c^2\\propto\\Sigma$ なので割合は $70/224=0.31$．$v=220\\sqrt{0.313}=123\\ \\mathrm{km\\,s^{-1}}$．円盤だけでは平坦回転曲線を説明できず，速度2乗の約7割をダークマターハローが担う必要がある．"
+   }
+  ],
+  "idea": {
+   "tex": "メステル円盤では面密度と平坦回転速度が Σ=v_c²/(2πGr) で結ばれ，しかも球対称の M(<r) と同じ回転速度を与えるという特異性を確認し，太陽近傍の実測面密度と比べてハローの必要性を定量化する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "メステル円盤",
+   "回転曲線",
+   "面密度",
+   "ダークマター",
+   "銀河円盤"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-044",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 30,
+  "theme": "球座標の運動方程式と角運動量の非保存",
+  "topic": "球座標の運動方程式と角運動量の非保存",
+  "statement": {
+   "tex": "一般の（球対称とは限らない）重力ポテンシャル $\\Phi(r,\\theta,\\phi)$ 中を運動する単位質量の星を考える．球座標の正規直交基底に沿った速度成分を $v_r=\\dot r$，$v_\\theta=r\\dot\\theta$，$v_\\phi=r\\sin\\theta\\,\\dot\\phi$ とする．\n\\begin{enumerate}\n\\item ラグランジアン $L=\\frac12(\\dot r^2+r^2\\dot\\theta^2+r^2\\sin^2\\theta\\,\\dot\\phi^2)-\\Phi$ から，$\\dot v_\\theta$ と $\\dot v_\\phi$ を $v_r,v_\\theta,v_\\phi,r,\\theta$ と $\\Phi$ の偏微分で表せ．\n\\item 角運動量の大きさの2乗 $L^2=r^2(v_\\theta^2+v_\\phi^2)$ と $L_z=r\\sin\\theta\\,v_\\phi$ の時間変化率を求めよ．「$E,L^2,L_z$ の保存則を微分して $\\dot v_\\theta,\\dot v_\\phi$ を求める」方法が一般のポテンシャルでは誤りになる理由を，この結果から説明せよ．\n\\item 軸対称ポテンシャル $\\Phi(r,\\theta)$ の中で，赤道面 $\\theta=\\pi/2$ に対して傾いた円軌道（$v_r=0$，$r$ 一定）が存在するための条件を，(2) の結果を用いて論ぜよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dot v_\\theta=-\\dfrac{v_rv_\\theta}{r}+\\dfrac{v_\\phi^2\\cot\\theta}{r}-\\dfrac1r\\dfrac{\\partial\\Phi}{\\partial\\theta}$，$\\dot v_\\phi=-\\dfrac{v_rv_\\phi}{r}-\\dfrac{v_\\theta v_\\phi\\cot\\theta}{r}-\\dfrac{1}{r\\sin\\theta}\\dfrac{\\partial\\Phi}{\\partial\\phi}$\n(2) $\\dfrac{dL^2}{dt}=-2r\\left(v_\\theta\\dfrac{\\partial\\Phi}{\\partial\\theta}+\\dfrac{v_\\phi}{\\sin\\theta}\\dfrac{\\partial\\Phi}{\\partial\\phi}\\right)$，$\\dfrac{dL_z}{dt}=-\\dfrac{\\partial\\Phi}{\\partial\\phi}$．非球対称なら $L^2$ が保存しないため．\n(3) 軌道が $v_\\theta\\neq0$ の点を通る限り $\\partial\\Phi/\\partial\\theta=0$ が必要，すなわち（その半径で）$\\Phi$ が $\\theta$ によらない場合に限る．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) オイラー・ラグランジュ方程式より\n\\[ \\frac{d}{dt}(r^2\\dot\\theta)=r^2\\sin\\theta\\cos\\theta\\,\\dot\\phi^2-\\frac{\\partial\\Phi}{\\partial\\theta},\\qquad \\frac{d}{dt}(r^2\\sin^2\\theta\\,\\dot\\phi)=-\\frac{\\partial\\Phi}{\\partial\\phi}. \\]\n第1式で $r^2\\dot\\theta=rv_\\theta$ だから $\\frac{d}{dt}(rv_\\theta)=v_rv_\\theta+r\\dot v_\\theta$．右辺は $v_\\phi^2\\cot\\theta-\\partial_\\theta\\Phi$．よって\n\\[ \\dot v_\\theta=-\\frac{v_rv_\\theta}{r}+\\frac{v_\\phi^2\\cot\\theta}{r}-\\frac1r\\partial_\\theta\\Phi. \\]\n第2式で $r^2\\sin^2\\theta\\,\\dot\\phi=r\\sin\\theta\\,v_\\phi$ であり，$\\frac{d}{dt}(r\\sin\\theta\\,v_\\phi)=\\sin\\theta\\,v_rv_\\phi+\\cos\\theta\\,v_\\theta v_\\phi+r\\sin\\theta\\,\\dot v_\\phi$（$r\\dot\\theta=v_\\theta$ を用いた）．これを $-\\partial_\\phi\\Phi$ に等しいとおいて\n\\[ \\dot v_\\phi=-\\frac{v_rv_\\phi}{r}-\\frac{v_\\theta v_\\phi\\cot\\theta}{r}-\\frac{1}{r\\sin\\theta}\\partial_\\phi\\Phi. \\]\n(2) $L_z=r\\sin\\theta\\,v_\\phi$ については上の第2式そのもので $\\dot L_z=-\\partial_\\phi\\Phi$．\n$L^2=r^2(v_\\theta^2+v_\\phi^2)$ を微分し，$\\dot r=v_r$ と (1) を代入すると，$v_r$ を含む項は $2rv_r(v_\\theta^2+v_\\phi^2)-2r^2(v_rv_\\theta^2+v_rv_\\phi^2)/r=0$，$\\cot\\theta$ の項は $2r^2(v_\\theta v_\\phi^2-v_\\phi v_\\theta v_\\phi)\\cot\\theta/r=0$ で消え，\n\\[ \\frac{dL^2}{dt}=-2r\\left(v_\\theta\\,\\partial_\\theta\\Phi+\\frac{v_\\phi}{\\sin\\theta}\\partial_\\phi\\Phi\\right). \\]\nこれはトルク $\\boldsymbol\\tau=-\\boldsymbol r\\times\\nabla\\Phi$ を用いた $dL^2/dt=2\\boldsymbol L\\cdot\\boldsymbol\\tau$ に一致する．保存則を微分する方法は $\\dot L^2=0$，$\\dot L_z=0$ を仮定するので，右辺の $\\partial_\\theta\\Phi$，$\\partial_\\phi\\Phi$ の項を初めから落としてしまう．$\\Phi$ が球対称のときだけ正しい．\n(3) 円軌道では $L^2=r^2(v_\\theta^2+v_\\phi^2)=r^2v^2$ が一定（$r$ 一定かつ $v_r=0$ を保つにはエネルギー保存から速さも一定でなければならない：$E=\\frac12v^2+\\Phi$ で，軸対称なら $\\Phi(r,\\theta)$ が $\\theta$ に依存すると $v$ も変わる）．(2) で $\\partial_\\phi\\Phi=0$ とすると $\\dot L^2=-2rv_\\theta\\partial_\\theta\\Phi$．傾いた軌道は $v_\\theta\\neq0$ の点を必ず通るので，そこで $\\partial_\\theta\\Phi=0$ が必要．軌道は半径 $r$ の大円上のすべての $\\theta\\in[\\pi/2-i,\\pi/2+i]$ を通るから，その範囲で $\\partial_\\theta\\Phi(r,\\theta)=0$，すなわち $\\Phi$ がその半径で $\\theta$ によらないことが必要十分（このとき軌道は通常のケプラー的円軌道）．扁平なポテンシャルでは傾いた円軌道は存在せず，軌道面は歳差する．"
+   }
+  ],
+  "idea": {
+   "tex": "球座標の加速度はラグランジアンから導く．保存量を微分する方法は球対称でのみ正しく，その差はトルク項として現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ボルツマン方程式",
+   "球座標",
+   "ラグランジュ方程式",
+   "角運動量",
+   "トルク"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-045",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 25,
+  "theme": "等温自己重力シートとトレーサー分布",
+  "topic": "等温自己重力シートとトレーサー分布",
+  "statement": {
+   "tex": "$z$ 方向にのみ構造をもつ無限に広い自己重力円盤（平行平板系）を考える．星の質量密度 $\\rho(z)$ は $z$ によらない鉛直速度分散 $\\sigma$ をもち，ジーンズ方程式とポアソン方程式から\n\\[ \\sigma^2\\frac{d^2\\ln\\rho}{dz^2}=-4\\pi G\\rho \\]\nを満たす．解は $\\rho=\\rho_0\\,\\mathrm{sech}^2\\!\\left(\\dfrac{z}{2z_0}\\right)$，$z_0=\\dfrac{\\sigma}{\\sqrt{8\\pi G\\rho_0}}$ である（既知としてよい）．\n\\begin{enumerate}\n\\item 面密度 $\\Sigma=\\int_{-\\infty}^{\\infty}\\rho\\,dz$ を求め，$z_0$ を $\\sigma$ と $\\Sigma$ だけで表せ．また，$|z|\\gg z_0$ での重力ポテンシャル $\\Phi(z)$（$\\Phi(0)=0$）の振る舞いを求め，無限平板のガウスの法則と整合することを確かめよ．\n\\item この円盤の重力場の中に，質量の無視できる別の星の種族（鉛直速度分散 $\\sigma_t$，$z$ によらない）が分布している．その数密度 $\\nu_t(z)$ が $\\mathrm{sech}^{2q}(z/2z_0)$ に比例することを示し，$q$ を求めよ．\n\\item $\\sigma_t=\\sigma/2$ のとき，トレーサーの $\\langle z^2\\rangle^{1/2}$ は円盤自身の $\\langle z^2\\rangle^{1/2}$ の何倍か．ただし $\\int_{-\\infty}^{\\infty}u^2\\mathrm{sech}^2u\\,du=\\pi^2/6$，$\\int_{-\\infty}^\\infty\\mathrm{sech}^8u\\,du=32/35$，$\\int_{-\\infty}^\\infty u^2\\mathrm{sech}^8u\\,du$ は数値で求めてよい．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Sigma=4\\rho_0z_0$，$z_0=\\dfrac{\\sigma^2}{2\\pi G\\Sigma}$；$\\Phi=2\\sigma^2\\ln\\cosh(z/2z_0)\\to 2\\pi G\\Sigma|z|$．\n(2) $q=\\sigma^2/\\sigma_t^2$．\n(3) $q=4$．$\\langle z^2\\rangle_t/\\langle z^2\\rangle_\\star\\approx0.1419/0.8225$ より約 $0.415$ 倍．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $u=z/2z_0$ とおくと $\\int\\mathrm{sech}^2u\\,du=[\\tanh u]_{-\\infty}^{\\infty}=2$ なので $\\Sigma=\\rho_0\\cdot2z_0\\cdot2=4\\rho_0z_0$．$z_0^2=\\sigma^2/(8\\pi G\\rho_0)$ に $\\rho_0=\\Sigma/(4z_0)$ を代入して $z_0^2=\\sigma^2z_0/(2\\pi G\\Sigma)$，すなわち $z_0=\\sigma^2/(2\\pi G\\Sigma)$．\n等温平衡では $\\rho\\propto e^{-\\Phi/\\sigma^2}$ なので $\\Phi=-\\sigma^2\\ln(\\rho/\\rho_0)=2\\sigma^2\\ln\\cosh(z/2z_0)$．実際 $\\Phi''=\\sigma^2\\,\\mathrm{sech}^2(z/2z_0)/(2z_0^2)=4\\pi G\\rho$ となりポアソン方程式を満たす．$|z|\\gg z_0$ で $\\ln\\cosh x\\to|x|-\\ln2$ より $\\Phi\\to\\sigma^2|z|/z_0=2\\pi G\\Sigma|z|$．すなわち $|g|=2\\pi G\\Sigma$ で，面密度 $\\Sigma$ の無限平板に対するガウスの法則（$2g=4\\pi G\\Sigma$）と一致する．\n(2) トレーサーのジーンズ方程式 $\\sigma_t^2\\,d\\nu_t/dz=-\\nu_t\\,d\\Phi/dz$ より $\\nu_t\\propto e^{-\\Phi/\\sigma_t^2}=\\cosh^{-2\\sigma^2/\\sigma_t^2}(z/2z_0)$．よって $q=\\sigma^2/\\sigma_t^2$．\n(3) $q=4$．$u=z/2z_0$ を用いると，円盤自身は $\\langle u^2\\rangle=\\frac{\\int u^2\\mathrm{sech}^2u}{\\int\\mathrm{sech}^2u}=\\frac{\\pi^2/6}{2}=\\pi^2/12\\approx0.8225$．トレーサーは数値積分で $\\int u^2\\mathrm{sech}^8u\\,du\\approx0.12974$，$\\int\\mathrm{sech}^8u\\,du=32/35$ より $\\langle u^2\\rangle\\approx0.1419$．比の平方根は $\\sqrt{0.1419/0.8225}\\approx0.415$．単純な「厚さ $\\propto\\sigma_t^2$」の見積もり（$1/4$）より大きいのは，トレーサーが円盤中心の調和的なポテンシャル（厚さ $\\propto\\sigma_t$）に閉じ込められるためである（$q\\to\\infty$ で比 $\\to\\sigma_t/\\sigma\\times$ 定数）．"
+   }
+  ],
+  "idea": {
+   "tex": "等温シートの厚さは面密度で決まり，外側ではガウスの法則に帰着する．冷たいトレーサーは同じポテンシャル中で sech^{2q} 分布になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ジーンズ方程式",
+   "等温シート",
+   "銀河円盤",
+   "スケールハイト",
+   "トレーサー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-046",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 20,
+  "theme": "ジーンズ方程式と質量-異方性縮退",
+  "topic": "ジーンズ方程式と質量-異方性縮退",
+  "statement": {
+   "tex": "銀河ハローのトレーサー星の数密度が $\\nu\\propto r^{-\\gamma}$，動径速度分散 $\\sigma_r$ が半径によらず，速度異方性 $\\beta=1-\\sigma_t^2/\\sigma_r^2$（$\\sigma_t$ は接線方向1成分の分散）も一定とする．球対称定常系の動径ジーンズ方程式\n\\[ \\frac{d(\\nu\\sigma_r^2)}{dr}+\\frac{2\\beta\\nu\\sigma_r^2}{r}=-\\nu\\frac{GM(<r)}{r^2} \\]\nを用いる．$G=4.30\\times10^{-6}\\ \\mathrm{kpc\\,(km/s)^2}/M_\\odot$．\n\\begin{enumerate}\n\\item $M(<r)$ を $\\gamma,\\beta,\\sigma_r,r$ で表し，ハローの円速度 $v_c$ が半径によらないことを示せ．\n\\item $\\gamma=3.5$，$\\sigma_r=100$ km/s，$r=50$ kpc とする．$\\beta$ が $-0.5\\le\\beta\\le1$ の範囲で不明なとき，$M(<50\\ \\mathrm{kpc})$ の取りうる範囲を求めよ．\n\\item 別の観測からこのハローの円速度が $v_c=200$ km/s とわかった．トレーサーの $\\beta$ を求め，その軌道が動径的か接線的かを答えよ．また $\\beta$ がある値を超えるとジーンズ方程式の解が非物理的になることを示し，その上限を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $M=\\dfrac{r\\sigma_r^2(\\gamma-2\\beta)}{G}$，$v_c^2=\\sigma_r^2(\\gamma-2\\beta)$（一定）．\n(2) $1.7\\times10^{11}M_\\odot\\le M\\le5.2\\times10^{11}M_\\odot$．\n(3) $\\beta=-0.25$（接線的）．$M>0$ より $\\beta<\\gamma/2$ だが，$\\sigma_t^2\\ge0$ より $\\beta\\le1$ も必要；$\\gamma=3.5$ では上限 $\\beta=1$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\sigma_r$ 一定なら $d(\\nu\\sigma_r^2)/dr=-\\gamma\\nu\\sigma_r^2/r$．代入して\n\\[ -\\frac{\\gamma\\nu\\sigma_r^2}{r}+\\frac{2\\beta\\nu\\sigma_r^2}{r}=-\\frac{\\nu GM}{r^2}\\ \\Rightarrow\\ M(<r)=\\frac{r\\sigma_r^2(\\gamma-2\\beta)}{G}. \\]\n$v_c^2=GM/r=\\sigma_r^2(\\gamma-2\\beta)$ は $r$ によらない（特異等温球）．\n(2) $r\\sigma_r^2/G=50\\times10^4/4.30\\times10^{-6}=1.163\\times10^{11}M_\\odot$．$\\gamma-2\\beta$ は $\\beta=1$ で $1.5$，$\\beta=-0.5$ で $4.5$．よって $1.74\\times10^{11}\\le M\\le5.23\\times10^{11}M_\\odot$．同じ観測量から質量が3倍も変わる（質量-異方性縮退）．\n(3) $v_c^2/\\sigma_r^2=4=3.5-2\\beta$ より $\\beta=-0.25$．$\\beta<0$ なので $\\sigma_t>\\sigma_r$，接線方向に偏った軌道．\n質量が正であるには $\\gamma-2\\beta>0$，すなわち $\\beta<\\gamma/2=1.75$．しかし $\\beta>1$ では $\\sigma_t^2=(1-\\beta)\\sigma_r^2<0$ となり非物理的．したがって $\\gamma>2$ の分布では物理的な上限は $\\beta=1$（完全動径軌道），$\\gamma<2$ では $\\beta<\\gamma/2$ がより厳しい上限となる．"
+   }
+  ],
+  "idea": {
+   "tex": "べき分布トレーサーのジーンズ方程式は v_c^2=σ_r^2(γ−2β) を与え，異方性の不定性がそのまま質量の不定性になる．逆に v_c が分かれば β が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ジーンズ方程式",
+   "銀河ハロー",
+   "速度異方性",
+   "質量推定"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-047",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 35,
+  "theme": "等温球の特異解と円速度の最大",
+  "topic": "等温球の特異解と円速度の最大",
+  "statement": {
+   "tex": "等温球の無次元方程式\n\\[ \\frac{1}{\\xi^2}\\frac{d}{d\\xi}\\left(\\xi^2\\frac{d\\psi}{d\\xi}\\right)=e^{-\\psi},\\qquad \\rho=\\rho_c e^{-\\psi},\\quad \\xi=\\frac{r}{\\sqrt{\\sigma^2/(4\\pi G\\rho_c)}} \\]\nを考える（$\\sigma$ は1次元速度分散）．正則解は $\\psi(0)=\\psi'(0)=0$ を満たす．\n\\begin{enumerate}\n\\item 円速度 $v_c^2=GM(<r)/r$ が $v_c^2/\\sigma^2=\\xi\\psi'(\\xi)$ と書けることを示せ．\n\\item $\\psi=\\ln(A\\xi^2)$ の形の（中心で特異な）解を求め，そのときの $v_c/\\sigma$ を求めよ．\n\\item 正則解を数値的に積分し，(a) 密度が中心の半分になる $\\xi$，(b) $v_c/\\sigma$ が初めて (2) の値に達する $\\xi$，(c) $v_c/\\sigma$ の最大値とそのときの $\\xi$ を求めよ．正則解の $v_c$ が単調に (2) の値へ近づかない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $A=1/2$，$\\rho=2\\rho_c/\\xi^2$，$v_c/\\sigma=\\sqrt2$．\n(3) (a) $\\xi\\approx2.27$ (b) $\\xi\\approx4.07$ (c) 最大 $v_c/\\sigma\\approx1.587$（$\\xi\\approx9.0$）．正則解は特異解のまわりを減衰振動しながら近づくため．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ポアソン方程式 $\\frac{1}{r^2}\\frac{d}{dr}(r^2\\frac{d\\Phi}{dr})=4\\pi G\\rho$ と等温平衡 $\\rho=\\rho_ce^{-(\\Phi-\\Phi_0)/\\sigma^2}$ から $\\psi=(\\Phi-\\Phi_0)/\\sigma^2$．$GM(<r)/r^2=d\\Phi/dr$ なので $v_c^2=r\\,d\\Phi/dr=\\sigma^2\\xi\\,d\\psi/d\\xi$．\n(2) $\\psi=\\ln A+2\\ln\\xi$ で $\\xi^2\\psi'=2\\xi$，左辺 $=2/\\xi^2$．右辺 $e^{-\\psi}=1/(A\\xi^2)$．よって $A=1/2$，$\\rho=\\rho_c e^{-\\psi}=2\\rho_c/\\xi^2$（特異等温球）．$v_c^2/\\sigma^2=\\xi\\cdot2/\\xi=2$，$v_c=\\sqrt2\\sigma$．\n(3) 原点付近では級数 $\\psi\\approx\\xi^2/6$ から出発して数値積分（例：$\\xi_0=10^{-6}$，相対誤差 $10^{-11}$）．\n(a) $e^{-\\psi}=1/2$ となる $\\xi\\approx2.27$．\n(b) $\\xi\\psi'=2$ となる最初の $\\xi\\approx4.07$．\n(c) $\\xi\\psi'$ は $\\xi\\approx9.0$ で最大値 $\\approx2.517$，$v_c/\\sigma\\approx1.587$．その後 $\\sqrt2$ のまわりを振動しつつ減衰（例えば $\\xi=200$ で $v_c^2/\\sigma^2\\approx1.90$）．\n理由：$\\psi=\\ln(\\xi^2/2)+u$，$s=\\ln\\xi$ とおいて線形化すると $u''+u'+2u=0$ となり，特性根 $(-1\\pm i\\sqrt7)/2$ が複素数なので，正則解は特異解に向かって $\\xi^{-1/2}$ で減衰しつつ $\\ln\\xi$ について振動する．このため回転曲線は一度オーバーシュートする．"
+   }
+  ],
+  "idea": {
+   "tex": "等温球の正則解は特異等温球 ρ∝r^{-2} に対数振動しながら近づき，回転曲線は √2σ を超えて最大 1.59σ をとる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "等温球",
+   "Lane-Emden方程式",
+   "回転曲線",
+   "数値積分",
+   "特異等温球"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-048",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 25,
+  "theme": "プラマー球の自己無撞着な速度分散",
+  "topic": "プラマー球の自己無撞着な速度分散",
+  "statement": {
+   "tex": "球対称な恒星系の星の数密度が\n\\[ n(r)=n_0\\left(1+\\frac{r^2}{b^2}\\right)^{-5/2} \\]\nで与えられ，各星の質量は $m$，速度分布は等方的とする．等方ジーンズ方程式 $\\dfrac{d(n\\sigma^2)}{dr}=-n\\dfrac{GM(<r)}{r^2}$ を用いる（$\\sigma$ は1次元速度分散）．\n\\begin{enumerate}\n\\item 系が自己重力系（質量はすべて星が担う）であるとき，$M(<r)$ と全質量 $M_{\\rm tot}$ を求めよ．\n\\item $\\sigma^2(\\infty)=0$ として $\\sigma^2(r)$ を求め，中心の分散 $\\sigma_0^2$ を $G,M_{\\rm tot},b$ で表せ．\n\\item 同じ $n(r)$ をもつ星が，実は $\\sigma^2=\\sigma_0^2$（半径によらない）で観測されたとする．この星が感じている $M(<r)$ を求め，$r\\to\\infty$ での振る舞いから，星以外の質量（暗黒物質）の存在が結論されることを示せ．$r=3b$ での暗黒物質の質量と星の質量の比を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $M(<r)=\\dfrac{4\\pi}{3}mn_0\\dfrac{r^3}{(1+r^2/b^2)^{3/2}}$，$M_{\\rm tot}=\\dfrac{4\\pi}{3}mn_0b^3$．\n(2) $\\sigma^2=\\dfrac{GM_{\\rm tot}}{6\\sqrt{r^2+b^2}}$，$\\sigma_0^2=\\dfrac{GM_{\\rm tot}}{6b}$．\n(3) $M(<r)=\\dfrac{5\\sigma_0^2r^3}{G(b^2+r^2)}\\to\\dfrac{5\\sigma_0^2r}{G}$（発散）．$r=3b$ で暗黒物質/星 $\\approx1.63$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $M(<r)=\\int_0^r4\\pi s^2mn(s)ds$．$s=b\\tan\\chi$ とおくと $\\int_0^r\\frac{s^2ds}{(1+s^2/b^2)^{5/2}}=b^3\\int\\sin^2\\chi\\cos\\chi\\,d\\chi=\\frac{b^3}{3}\\sin^3\\chi=\\frac{r^3}{3(1+r^2/b^2)^{3/2}}$．よって $M(<r)=\\frac{4\\pi}{3}mn_0r^3(1+r^2/b^2)^{-3/2}$，$r\\to\\infty$ で $M_{\\rm tot}=\\frac{4\\pi}{3}mn_0b^3$．$M(<r)=M_{\\rm tot}r^3/(r^2+b^2)^{3/2}$ と書ける．\n(2) $n\\sigma^2=\\int_r^\\infty nGM/s^2\\,ds$．$n\\propto(s^2+b^2)^{-5/2}$，$GM/s^2=GM_{\\rm tot}s(s^2+b^2)^{-3/2}$ より被積分関数 $\\propto s(s^2+b^2)^{-4}$ で，$\\int_r^\\infty s(s^2+b^2)^{-4}ds=\\frac{1}{6}(r^2+b^2)^{-3}$．$n$ で割ると\n\\[ \\sigma^2=\\frac{GM_{\\rm tot}}{6\\sqrt{r^2+b^2}},\\qquad\\sigma_0^2=\\frac{GM_{\\rm tot}}{6b}. \\]\n(3) $\\sigma^2$ 一定なら $M=-\\frac{r\\sigma_0^2}{G}\\frac{d\\ln n}{d\\ln r}$．$\\frac{d\\ln n}{d\\ln r}=-\\frac{5r^2}{b^2+r^2}$ より $M(<r)=\\frac{5\\sigma_0^2r^3}{G(b^2+r^2)}$，大きな $r$ で $5\\sigma_0^2r/G$ と発散し，有限の星の質量では説明できない．\n(2) の自己無撞着な星の質量で $\\sigma_0^2=GM_\\star/(6b)$ を用いると，星の質量 $M_\\star(<r)=M_\\star r^3/(r^2+b^2)^{3/2}$ に対し，必要な全質量は $M(<r)=\\frac{5}{G}\\cdot\\frac{GM_\\star}{6b}\\cdot\\frac{r^3}{r^2+b^2}=\\frac{5M_\\star}{6b}\\frac{r^3}{r^2+b^2}$．$r=3b$ で $M=\\frac{5M_\\star}{6b}\\cdot\\frac{27b^3}{10b^2}=2.25M_\\star$，星の分は $M_\\star\\cdot27/10^{3/2}=0.854M_\\star$．暗黒物質は $2.25-0.854=1.40M_\\star$ で，比は $1.40/0.854\\approx1.63$．"
+   }
+  ],
+  "idea": {
+   "tex": "プラマー分布は自己重力系なら σ^2∝(r^2+b^2)^{-1/2} となる．同じ密度で σ が一定なら質量は r に比例して増え，見えない質量が必要になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "プラマー模型",
+   "ジーンズ方程式",
+   "速度分散",
+   "暗黒物質"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-049",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 30,
+  "theme": "表面輝度則と中心輝度の差",
+  "topic": "表面輝度則と中心輝度の差",
+  "statement": {
+   "tex": "銀河の表面輝度分布として，指数関数則 $I(r)=I_0^{\\rm e}e^{-r/r_s}$ とド・ボークルール則 $I(r)=I_0^{\\rm d}\\exp[-b(r/r_e)^{1/4}]$ を考える（$r$ は天球面上の半径）．\n\\begin{enumerate}\n\\item ド・ボークルール則の全光度が $L=\\frac{8\\pi\\,7!}{b^8}I_0^{\\rm d}r_e^2$ であることを示し，$r_e$ が半光度半径となるための $b$ の条件を不完全ガンマ関数で書け．その解が $b\\simeq7.67$ であることを数値的に確かめよ．\n\\item 指数関数則の半光度半径 $r_{1/2}$ を $r_s$ の何倍か求めよ．\n\\item 全光度と半光度半径が等しい2つの銀河（一方は指数関数則，他方はド・ボークルール則）がある．中心表面輝度の比 $I_0^{\\rm d}/I_0^{\\rm e}$ を求め，等級差（mag/arcsec$^2$）に直せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\gamma(8,b)/\\Gamma(8)=1/2$，$b=7.669$ (2) $r_{1/2}\\simeq1.678r_s$ (3) 比 $\\simeq211$，中心が約 5.8 mag/arcsec$^2$ 明るい"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $L=\\int_0^\\infty I\\,2\\pi r\\,dr$．$r=r_ex$，$x=u^4$ とすると $L=2\\pi I_0^{\\rm d}r_e^2\\int_0^\\infty 4u^7e^{-bu}du=2\\pi I_0^{\\rm d}r_e^2\\cdot\\frac{4\\cdot7!}{b^8}=\\frac{8\\pi\\,7!}{b^8}I_0^{\\rm d}r_e^2$．$r_e$ 内の光度は $u\\le1$ までの積分なので，条件は $\\gamma(8,b)/\\Gamma(8)=1/2$．数値的に解くと $b=7.669$．\n\n(2) $L(<r)/L=1-(1+y)e^{-y}$，$y=r/r_s$．$=1/2$ を解いて $y=1.678$．\n\n(3) 共通の $L$，$r_e$ に対し $I_0^{\\rm d}=\\frac{Lb^8}{8\\pi\\,7!\\,r_e^2}$，$I_0^{\\rm e}=\\frac{L}{2\\pi r_s^2}=\\frac{L\\,(1.678)^2}{2\\pi r_e^2}$．比 $=\\frac{b^8}{4\\cdot7!\\cdot1.678^2}=211$．$2.5\\log_{10}211=5.81$ mag．一方 $r=r_e$ での表面輝度の比は $0.53$ で，ド・ボークルール則はむしろ暗い．すなわち同じ全光度・サイズでも光の集中度がまったく違う．"
+   }
+  ],
+  "idea": {
+   "tex": "2つの経験則を全光度と半光度半径で規格化して比較すると，中心で約6等も違う『集中度』の差が浮かび上がる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "表面輝度",
+   "ド・ボークルール則",
+   "指数円盤",
+   "半光度半径",
+   "不完全ガンマ関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-050",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 20,
+  "theme": "速度分散の二乗差と誤差増幅",
+  "topic": "速度分散の二乗差と誤差増幅",
+  "statement": {
+   "tex": "楕円銀河の Ca II 吸収線（$\\lambda\\simeq8740$ Å）にガウス関数を当てはめると幅 $\\sigma_\\lambda=4.2$ Å を得た．同じ分光器で測った近傍の恒星の線幅は（装置と恒星大気の寄与を合わせて）$\\sigma_0=95$ km/s である．各寄与はガウス分布で二乗和で合成されるとする．\n\\begin{enumerate}\n\\item 銀河の恒星の軌道運動による速度分散 $\\sigma_{\\rm orb}$ を求めよ．誤って幅を線形に引き算した場合の値も示せ．\n\\item 観測幅 $\\sigma_{\\rm obs}$ の相対誤差 $\\delta$ が $\\sigma_{\\rm orb}$ の相対誤差に何倍に増幅されるか，一般式と本問の値を求めよ．\n\\item 力学質量を $M=5\\sigma_{\\rm orb}^2r_e/G$（$r_e=4$ kpc）で見積もり，線形引き算の場合と比較せよ．\n\\end{enumerate}\n$c=2.998\\times10^5$ km/s，$G=6.674\\times10^{-8}$ cgs，1 kpc $=3.086\\times10^{21}$ cm，$M_\\odot=1.989\\times10^{33}$ g．"
+  },
+  "answer": {
+   "tex": "(1) $\\sigma_{\\rm orb}\\simeq108$ km/s（線形引き算では 49 km/s） (2) $\\sigma_{\\rm obs}^2/\\sigma_{\\rm orb}^2\\simeq1.77$ 倍 (3) $M\\simeq5.5\\times10^{10}M_\\odot$（線形引き算では約 $1.1\\times10^{10}M_\\odot$，5倍の過小評価）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\sigma_{\\rm obs}=c\\sigma_\\lambda/\\lambda=144.1$ km/s．$\\sigma_{\\rm orb}=\\sqrt{144.1^2-95^2}=108.3$ km/s．線形なら $144.1-95=49.1$ km/s．\n\n(2) $\\sigma_{\\rm orb}^2=\\sigma_{\\rm obs}^2-\\sigma_0^2$ を微分して $\\frac{d\\sigma_{\\rm orb}}{\\sigma_{\\rm orb}}=\\frac{\\sigma_{\\rm obs}^2}{\\sigma_{\\rm orb}^2}\\frac{d\\sigma_{\\rm obs}}{\\sigma_{\\rm obs}}$．$144.1^2/108.3^2=1.77$ 倍．$\\sigma_{\\rm obs}\\to\\sigma_0$ では発散し，装置幅に近い分散は測れない．\n\n(3) $M=5\\times(1.083\\times10^7)^2\\times1.234\\times10^{22}/G=1.08\\times10^{44}$ g $=5.5\\times10^{10}M_\\odot$．線形引き算では $(49.1/108.3)^2$ 倍の $1.1\\times10^{10}M_\\odot$ となり，約5倍過小評価になる．"
+   }
+  ],
+  "idea": {
+   "tex": "ガウス幅の二乗和合成を正しく扱うこと，装置幅に近いときの誤差増幅，そしてそれが質量推定に二乗で効くことを定量化する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "速度分散",
+   "線幅",
+   "ビリアル質量",
+   "誤差伝播",
+   "楕円銀河"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-051",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 30,
+  "theme": "固有運動からオールト定数と回転曲線",
+  "topic": "固有運動からオールト定数と回転曲線",
+  "statement": {
+   "tex": "銀河円盤の太陽近傍の星の運動を考える．オールト定数を $A=\\frac12\\left(\\frac{v_c}{R}-\\frac{dv_c}{dR}\\right)_{R_0}$，$B=-\\frac12\\left(\\frac{v_c}{R}+\\frac{dv_c}{dR}\\right)_{R_0}$ とし，太陽から距離 $d\\ll R_0$，銀経 $l$ の星の接線方向相対速度は $v_T=d\\,(A\\cos2l+B)$ である．$A=15.3$，$B=-11.9$ km/s/kpc とする．\n\\begin{enumerate}\n\\item 固有運動 $\\mu_l$（mas/yr）が星の距離によらず $\\mu_l=(A\\cos2l+B)/4.74$（$A,B$ は km/s/kpc 単位）となることを示せ．全銀経で平均した $\\langle\\mu_l\\rangle$ を求めよ．\n\\item 近傍の回転曲線を $v_c\\propto R^\\beta$ と近似したとき $\\beta$ を $A,B$ で表し，数値を求めよ．\n\\item エピサイクル振動数と角速度の比 $\\kappa/\\Omega$，および円盤星の速度分散の比 $\\sigma_\\phi^2/\\sigma_R^2=\\kappa^2/(4\\Omega^2)$ を $A,B$ で表し，数値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\langle\\mu_l\\rangle=B/4.74\\simeq-2.51$ mas/yr (2) $\\beta=-\\frac{A+B}{A-B}\\simeq-0.125$ (3) $\\kappa/\\Omega=2\\sqrt{-B/(A-B)}\\simeq1.32$，$\\sigma_\\phi^2/\\sigma_R^2=-B/(A-B)\\simeq0.44$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mu_l=v_T/d=A\\cos2l+B$（角速度）．1 km/s/kpc $=0.211$ mas/yr なので $\\mu_l=(A\\cos2l+B)/4.74$ mas/yr で距離によらない．$\\cos2l$ の平均は 0 だから $\\langle\\mu_l\\rangle=B/4.74=-2.51$ mas/yr．距離を知らずに $B$ が測れる．\n\n(2) $\\frac{dv_c}{dR}=\\beta\\frac{v_c}{R}$ より $A=\\frac{\\Omega}{2}(1-\\beta)$，$B=-\\frac{\\Omega}{2}(1+\\beta)$．$\\frac{A+B}{A-B}=\\frac{-\\beta\\Omega}{\\Omega}=-\\beta$．$\\beta=-\\frac{3.4}{27.2}=-0.125$（わずかに下降する回転曲線）．\n\n(3) $\\Omega=A-B$，$\\kappa^2=-4B(A-B)$ より $\\kappa/\\Omega=2\\sqrt{-B/(A-B)}=2\\sqrt{11.9/27.2}=1.32$．$\\sigma_\\phi^2/\\sigma_R^2=\\kappa^2/4\\Omega^2=-B/(A-B)=0.44$．平坦な回転曲線（$A=-B$）なら $\\kappa/\\Omega=\\sqrt2$，比 0.5 になる．"
+   }
+  ],
+  "idea": {
+   "tex": "オールト定数を距離を介さず固有運動の平均から得られること，さらに局所回転曲線の傾き・エピサイクル・速度楕円体の形がすべて A, B だけで決まることを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "オールト定数",
+   "固有運動",
+   "回転曲線",
+   "エピサイクル振動数",
+   "速度楕円体"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-052",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 25,
+  "theme": "プラマー球のビリアル速度とスピッツァーの関係",
+  "topic": "プラマー球のビリアル速度とスピッツァーの関係",
+  "statement": {
+   "tex": "質量 $M$，スケール長 $b$ のプラマー球 $\\rho(r)=\\dfrac{3M}{4\\pi b^3}\\left(1+\\dfrac{r^2}{b^2}\\right)^{-5/2}$ を平衡状態の恒星系とする．\\begin{enumerate}\\item 重力エネルギー $W=-\\dfrac{3\\pi}{32}\\dfrac{GM^2}{b}$ を導き，スカラービリアル定理から恒星の平均2乗速度 $\\langle v^2\\rangle$ を求めよ．\\item 3次元の半質量半径 $r_h$ を求め，$\\langle v^2\\rangle=\\alpha\\,GM/r_h$ の係数 $\\alpha$ を求めよ．また $r_h$ での円運動速度 $v_c$ との比 $\\sqrt{\\langle v^2\\rangle}/v_c(r_h)$ を求めよ．\\item $M=10^{12}M_\\odot$，$r_h=100$ kpc のとき，$\\sqrt{\\langle v^2\\rangle}$ と1次元速度分散を求めよ（$G=4.30\\times10^{-6}\\ \\mathrm{kpc\\,(km/s)^2}/M_\\odot$）．\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\langle v^2\\rangle=\\dfrac{3\\pi}{32}\\dfrac{GM}{b}\\approx0.295\\,GM/b$　(2) $r_h=b/\\sqrt{2^{2/3}-1}\\approx1.305b$，$\\alpha\\approx0.384$，比 $\\approx0.88$　(3) $\\approx129$ km/s，1次元 $\\approx74$ km/s"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $M(r)=\\dfrac{Mr^3}{(r^2+b^2)^{3/2}}$．$W=-\\int_0^\\infty\\dfrac{GM(r)}{r}4\\pi r^2\\rho\\,dr=-3GM^2b^2\\int_0^\\infty\\dfrac{r^4\\,dr}{(r^2+b^2)^{4}}$．$r=bx$，さらに $x=\\tan\\theta$ とおくと $\\int_0^\\infty\\frac{x^4dx}{(1+x^2)^4}=\\int_0^{\\pi/2}\\sin^4\\theta\\cos^2\\theta\\,d\\theta=\\frac{\\pi}{32}$ なので， $W=-\\dfrac{3\\pi GM^2}{32b}$．$2K+W=0$，$K=\\tfrac12M\\langle v^2\\rangle$ より $\\langle v^2\\rangle=-W/M=\\dfrac{3\\pi}{32}\\dfrac{GM}{b}=0.2945\\,GM/b$．\n(2) $M(r_h)=M/2$：$r_h^3/(r_h^2+b^2)^{3/2}=1/2$ より $r_h^2/(r_h^2+b^2)=2^{-2/3}$，$r_h=b/\\sqrt{2^{2/3}-1}=1.3048b$．$\\alpha=0.2945\\times1.3048=0.384$（「$\\langle v^2\\rangle\\approx0.4GM/r_h$」というスピッツァーの経験則）．$v_c^2(r_h)=GM(r_h)/r_h=0.5GM/r_h$ なので比は $\\sqrt{0.384/0.5}=0.877$．\n(3) $\\langle v^2\\rangle=0.384\\times4.30\\times10^{-6}\\times10^{12}/100=1.653\\times10^4\\ \\mathrm{(km/s)^2}$，$\\sqrt{\\langle v^2\\rangle}=129$ km/s，等方的なら1次元分散 $129/\\sqrt3=74$ km/s．"
+   }
+  ],
+  "idea": {
+   "tex": "ビリアル定理と半質量半径を組み合わせると，密度分布の詳細によらずほぼ $\\langle v^2\\rangle\\approx0.4GM/r_h$ が成り立つ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ビリアル定理",
+   "プラマー球",
+   "速度分散",
+   "半質量半径",
+   "重力エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-053",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 20,
+  "theme": "恒星同士の強い遭遇の頻度",
+  "topic": "恒星同士の強い遭遇の頻度",
+  "statement": {
+   "tex": "質量 $m$ の恒星が数密度 $n$ で分布し，相対速度 $v$ で互いにすれ違う．\\begin{enumerate}\\item 2星の遭遇で相対速度が大きく（約 $90^\\circ$）曲げられる「強い遭遇」の衝突径数 $r_s$ を，運動エネルギーとポテンシャルエネルギーが同程度になる条件から見積もり，$r_s\\simeq2Gm/v^2$ を示せ．\\item 太陽近傍（$m=1M_\\odot$，$n=0.1\\ \\mathrm{pc^{-3}}$，$v=40$ km/s）で，ある星が強い遭遇を1回経験するまでの平均時間 $t_s=1/(n\\pi r_s^2v)$ を求め，宇宙年齢と比べよ．\\item 球状星団の中心核（$m=0.5M_\\odot$，$n=10^5\\ \\mathrm{pc^{-3}}$，$v=10$ km/s）で同じ量を求め，100億年の間に1つの星が経験する強い遭遇の回数を求めよ（$G=4.30\\times10^{-3}\\ \\mathrm{pc\\,(km/s)^2}/M_\\odot$，$1\\ \\mathrm{pc}=3.086\\times10^{13}$ km）．\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) $r_s\\approx5.4\\times10^{-6}$ pc（約1 au），$t_s\\approx3\\times10^{15}$ 年（宇宙年齢の約 $2\\times10^5$ 倍）　(3) $r_s\\approx9$ au，$t_s\\approx1.7\\times10^8$ 年，約60回"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 換算質量 $\\mu=m/2$ の相対運動で，運動エネルギー $\\tfrac12\\mu v^2=\\tfrac14mv^2$ が最接近付近のポテンシャルエネルギー $Gm^2/b$ と同程度なら軌道は大きく曲がる．$\\tfrac14mv^2=Gm^2/r_s$ より $r_s=4Gm/v^2$ だが，正確にはケプラー双曲線の偏向角 $\\tan(\\theta/2)=G(2m)/(bv^2)$ が $\\theta=90^\\circ$ となる $b=2Gm/v^2$ を $r_s$ と定義する（両者は因子2の違いで同じ見積もり）．\n(2) $r_s=2\\times4.30\\times10^{-3}\\times1/1600=5.38\\times10^{-6}$ pc $=1.1$ au．$n\\pi r_s^2v=0.1\\times\\pi\\times(5.38\\times10^{-6})^2\\times40/(3.086\\times10^{13})$ s$^{-1}$ $=1.18\\times10^{-23}$ s$^{-1}$，$t_s=8.5\\times10^{22}$ s $=2.7\\times10^{15}$ 年．宇宙年齢 $1.4\\times10^{10}$ 年の約 $2\\times10^5$ 倍で，銀河円盤の星はほぼ強い遭遇を経験しない（銀河は無衝突系）．\n(3) $r_s=2\\times4.30\\times10^{-3}\\times0.5/100=4.30\\times10^{-5}$ pc $=8.9$ au．$t_s=\\dfrac{3.086\\times10^{13}}{10^5\\pi(4.30\\times10^{-5})^2\\times10}$ s $=5.3\\times10^{15}$ s $=1.7\\times10^8$ 年．$10^{10}/1.7\\times10^8\\approx60$ 回．密度が $10^6$ 倍，速度が $1/4$ になると $t_s\\propto v^3/(nm^2)$ で約 $10^7$ 倍短くなり，星団中心核では強い遭遇（連星形成・破壊，衝突）が重要になる．"
+   }
+  ],
+  "idea": {
+   "tex": "強い遭遇の時間は $t_s\\propto v^3/(nm^2)$ で，低密度・高速の銀河円盤と高密度・低速の星団中心核で $10^7$ 倍も異なる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "強い遭遇",
+   "衝突径数",
+   "無衝突系",
+   "球状星団",
+   "恒星密度"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-054",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 25,
+  "theme": "回転曲線から局所暗黒物質密度とPBH質量",
+  "topic": "回転曲線から局所暗黒物質密度とPBH質量",
+  "statement": {
+   "tex": "銀河中心から距離 $r=8.0\\,{\\rm kpc}$ の位置で，円運動速度の観測値は $v=220\\,{\\rm km/s}$，見える物質だけから計算される円運動速度は $v_{\\rm lum}=150\\,{\\rm km/s}$ である．暗黒物質は球対称に分布し，その寄与 $v_{\\rm d}^2=v^2-v_{\\rm lum}^2$ が $r$ によらない（平坦な回転曲線）とする．$G=6.67\\times10^{-11}\\,{\\rm m^3kg^{-1}s^{-2}}$，$1\\,{\\rm kpc}=3.09\\times10^{19}\\,{\\rm m}$，$1\\,{\\rm GeV}/c^2=1.78\\times10^{-27}\\,{\\rm kg}$，$M_\\odot=1.99\\times10^{30}\\,{\\rm kg}$，$1\\,{\\rm AU}=1.50\\times10^{11}\\,{\\rm m}$，$1\\,{\\rm yr}=3.16\\times10^7\\,{\\rm s}$．\n\\begin{enumerate}\n\\item 半径 $r$ の位置での暗黒物質の局所密度 $\\rho(r)$ を求め，${\\rm GeV}/c^2\\,{\\rm cm^{-3}}$ 単位で答えよ．また半径 $r$ 内の平均密度との比を答えよ．\n\\item 暗黒物質がすべて同じ質量 $M$ の小さなブラックホールからなり，太陽に対する相対速さ $u=250\\,{\\rm km/s}$ で一様等方でなく一方向に流れているとみなす．太陽から $1\\,{\\rm AU}$ 以内を通過するものが平均して 10 年に 1 個であるとき，$M$ を太陽質量単位で求めよ（重力による軌道の曲がりは無視）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\rho=\\dfrac{v^2-v_{\\rm lum}^2}{4\\pi Gr^2}\\approx0.28\\,{\\rm GeV}/c^2\\,{\\rm cm^{-3}}$，平均密度の $1/3$ (2) $M\\approx1.4\\times10^{-15}M_\\odot$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 暗黒物質の質量は $M_{\\rm d}(r)=v_{\\rm d}^2r/G$（$v_{\\rm d}$ 一定）．$\\rho=\\frac{1}{4\\pi r^2}\\frac{dM_{\\rm d}}{dr}=\\dfrac{v_{\\rm d}^2}{4\\pi Gr^2}$．\n$v_{\\rm d}^2=(2.2^2-1.5^2)\\times10^{10}=2.59\\times10^{10}\\,{\\rm m^2/s^2}$，$r=2.47\\times10^{20}\\,{\\rm m}$，$r^2=6.09\\times10^{40}$．\n$\\rho=\\frac{2.59\\times10^{10}}{4\\pi\\times6.67\\times10^{-11}\\times6.09\\times10^{40}}=5.07\\times10^{-22}\\,{\\rm kg/m^3}$．\n$=5.07\\times10^{-28}\\,{\\rm kg/cm^3}\\div1.78\\times10^{-27}=0.28\\,{\\rm GeV}/c^2\\,{\\rm cm^{-3}}$．\n平均密度は $\\bar\\rho=\\frac{3M_{\\rm d}}{4\\pi r^3}=\\frac{3v_{\\rm d}^2}{4\\pi Gr^2}=3\\rho$，比 $\\rho/\\bar\\rho=1/3$（$\\rho\\propto r^{-2}$ のため）．\n\n(2) 数密度 $n=\\rho/M$．流れに垂直な断面積 $\\pi b^2$（$b=1\\,{\\rm AU}$）を単位時間に通過する数は $\\Gamma=n\\pi b^2u$．$\\Gamma=1/T$（$T=10\\,{\\rm yr}$）とおくと\n\\[ M=\\rho\\pi b^2uT=5.07\\times10^{-22}\\times\\pi\\times(1.50\\times10^{11})^2\\times2.5\\times10^5\\times3.16\\times10^8. \\]\n$\\pi b^2=7.07\\times10^{22}$ より $M=5.07\\times10^{-22}\\times7.07\\times10^{22}\\times7.9\\times10^{13}=2.8\\times10^{15}\\,{\\rm kg}=1.4\\times10^{-15}M_\\odot$．（小惑星程度の質量であり，この程度の天体なら太陽系を頻繁に通過していても気付きにくい．）"
+   }
+  ],
+  "idea": {
+   "tex": "平坦な回転曲線は ρ∝r^{-2} を意味し局所密度は平均の1/3．暗黒物質の通過頻度から構成粒子の質量を逆算する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回転曲線",
+   "暗黒物質",
+   "原始ブラックホール",
+   "オーダー評価"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-055",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 20,
+  "theme": "平坦な回転曲線の暗黒物質密度：太陽の位置で 0.53 GeV/cm³",
+  "topic": "平坦な回転曲線の暗黒物質密度：太陽の位置で 0.53 GeV/cm³",
+  "statement": {
+   "tex": "回転速度が半径によらず $v$ となる球対称のハローを考える．\n\\begin{enumerate}\n\\item 密度分布を求めよ．\n\\item $v=220$ km/s，$r=8.0$ kpc の値を GeV/cm$^3$ で求めよ．\n\\item 半径 $r$ 内の平均密度との比を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\rho=\\frac{v^2}{4\\pi Gr^2}$　(2) $0.53$ GeV/cm$^3$　(3) $\\frac13$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $M(r)=v^2r/G$ を微分．"
+   }
+  ],
+  "idea": {
+   "tex": "平坦な回転曲線は $r^{-2}$ の密度を意味する．原題の平均密度を局所密度にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $\\rho$：v^2/(4πGr^2)\n(2) 記述\n(3) 1/3"
+  },
+  "methods": [],
+  "tags": [
+   "暗黒物質",
+   "回転曲線",
+   "等温球"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-056",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 2,
+  "minutes": 25,
+  "theme": "平坦な回転曲線での 21 cm 線の視線速度から距離：ℓ = 45°，v_r = +50 km/s で R = 6.05 kpc",
+  "topic": "平坦な回転曲線での 21 cm 線の視線速度から距離：ℓ = 45°，v_r = +50 km/s で R = 6.05 kpc",
+  "statement": {
+   "tex": "回転速度が一定 $v_\\odot=220$ km/s，太陽の半径 $R_\\odot=8.0$ kpc とする．銀経 $\\ell$ の方向の天体の視線速度は $v_r=v_\\odot\\sin\\ell\\left(\\frac{R_\\odot}R-1\\right)$ である．\n\\begin{enumerate}\n\\item $\\ell=45^\\circ$，$v_r=+50$ km/s の天体の銀河中心からの距離 $R$ を求めよ．\n\\item 太陽からの距離の2つの候補を求めよ．\n\\item 2つの候補が生じる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R=\\frac{R_\\odot v_\\odot\\sin\\ell}{v_r+v_\\odot\\sin\\ell}=6.05$ kpc　(2) $3.50$ kpc，$7.81$ kpc　(3) 視線が半径 $R$ の円と2回交わる（近距離・遠距離の不定性）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $d=R_\\odot\\cos\\ell\\pm\\sqrt{R^2-R_\\odot^2\\sin^2\\ell}$．"
+   }
+  ],
+  "idea": {
+   "tex": "銀河の内側から地図を作る方法である．原題の観測値を変えて計算させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "銀河の回転",
+   "視線速度",
+   "銀経",
+   "運動学的距離"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "AS-04-007",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -555,6 +2566,889 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-057",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 3,
+  "minutes": 30,
+  "theme": "扁平中心星と伴星による歳差の競合",
+  "topic": "扁平中心星と伴星による歳差の競合",
+  "statement": {
+   "tex": "赤道面 $z=0$ について対称な軸対称ポテンシャル $\\Phi(r,z)$ 中の，ほぼ円形の軌道を考える．中面の円軌道の角速度 $\\Omega$，動径方向（エピサイクル）振動数 $\\Omega_r$，鉛直振動数 $\\Omega_z$ を\n\\[ \\Omega^2=\\frac1r\\frac{\\partial\\Phi}{\\partial r},\\qquad \\Omega_r^2=\\frac{1}{r^3}\\frac{d}{dr}(r^4\\Omega^2),\\qquad \\Omega_z^2=\\frac{\\partial^2\\Phi}{\\partial z^2} \\quad (z=0) \\]\nで定義する．\n\\begin{enumerate}\n\\item 質量 $M$，赤道半径 $R$ の扁平な星の外部ポテンシャルを $\\Phi=-\\dfrac{GM}{s}\\left[1-J_2\\dfrac{R^2}{s^2}P_2\\!\\left(\\dfrac{z}{s}\\right)\\right]$（$s=\\sqrt{r^2+z^2}$，$P_2(\\mu)=(3\\mu^2-1)/2$，$J_2\\ll1$）とする．$\\Omega^2,\\Omega_r^2,\\Omega_z^2$ を $J_2$ の1次まで求め，$\\Omega_r^2+\\Omega_z^2=2\\Omega^2$ を確かめよ．さらに近点歳差率 $\\Omega-\\Omega_r$ と昇交点歳差率 $\\Omega-\\Omega_z$ を $\\Omega_K=\\sqrt{GM/r^3}$ を用いて表せ．\n\\item なぜ一般に（質量のない領域で）$\\Omega_r^2+\\Omega_z^2=2\\Omega^2$ が成り立つのか説明し，それが2種類の歳差の向きについて何を意味するか述べよ．\n\\item この星（質量 $M_1=M$）の周りに，距離 $a$ で質量 $M_2$ の伴星が回っている．伴星の軌道平均ポテンシャルは $r,|z|\\ll a$ で $-\\dfrac{GM_2}{a}\\left[1+\\dfrac{r^2-2z^2}{4a^2}\\right]$ と近似できる．扁平さと伴星の両方を考慮したとき，近点歳差率 $\\Omega-\\Omega_r$ が最小となる半径 $r_*$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Omega^2=\\Omega_K^2(1+\\tfrac32J_2R^2/r^2)$，$\\Omega_r^2=\\Omega_K^2(1-\\tfrac32J_2R^2/r^2)$，$\\Omega_z^2=\\Omega_K^2(1+\\tfrac92J_2R^2/r^2)$．$\\Omega-\\Omega_r\\simeq+\\tfrac32J_2(R/r)^2\\Omega_K$，$\\Omega-\\Omega_z\\simeq-\\tfrac32J_2(R/r)^2\\Omega_K$．\n(2) 中面上で $\\nabla^2\\Phi=0$ が $\\Omega_r^2+\\Omega_z^2-2\\Omega^2=0$ と同値．両歳差は常に逆向き（近点前進なら交点後退）．\n(3) $r_*^5=\\dfrac{14}{3}\\dfrac{M_1}{M_2}J_2R^2a^3$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 中面では $\\Phi(r,0)=-\\dfrac{GM}{r}-\\dfrac{GMJ_2R^2}{2r^3}$．\n\\[ \\Omega^2=\\frac1r\\partial_r\\Phi=\\frac{GM}{r^3}+\\frac{3GMJ_2R^2}{2r^5}. \\]\n$r^4\\Omega^2=GMr+\\tfrac32GMJ_2R^2/r$ より\n\\[ \\Omega_r^2=\\frac{1}{r^3}\\left(GM-\\frac{3GMJ_2R^2}{2r^2}\\right)=\\Omega_K^2\\left(1-\\frac32J_2\\frac{R^2}{r^2}\\right). \\]\n$\\Phi=-GM/s+GMJ_2R^2(3z^2-s^2)/(2s^5)$ を $z$ で2回微分して $z=0$ とおくと\n\\[ \\Omega_z^2=\\Omega_K^2\\left(1+\\frac92J_2\\frac{R^2}{r^2}\\right). \\]\n和は $\\Omega_r^2+\\Omega_z^2=\\Omega_K^2(2+3J_2R^2/r^2)=2\\Omega^2$．\n$\\sqrt{1+\\epsilon}\\simeq1+\\epsilon/2$ より\n\\[ \\Omega-\\Omega_r\\simeq\\Omega_K\\left(\\tfrac34+\\tfrac34\\right)J_2\\frac{R^2}{r^2}=\\frac32J_2\\frac{R^2}{r^2}\\Omega_K,\\quad\n\\Omega-\\Omega_z\\simeq\\Omega_K\\left(\\tfrac34-\\tfrac94\\right)J_2\\frac{R^2}{r^2}=-\\frac32J_2\\frac{R^2}{r^2}\\Omega_K. \\]\n\n(2) 軸対称で中面対称なポテンシャルのラプラシアンは $z=0$ で\n\\[ \\nabla^2\\Phi=\\frac1r\\partial_r(r\\partial_r\\Phi)+\\partial_z^2\\Phi = \\frac1r\\frac{d}{dr}(r^2\\Omega^2)+\\Omega_z^2. \\]\n一方 $\\Omega_r^2=\\frac1{r^3}\\frac{d}{dr}(r^4\\Omega^2)=2\\Omega^2+\\frac1r\\frac{d}{dr}(r^2\\Omega^2)$ なので $\\nabla^2\\Phi=\\Omega_r^2+\\Omega_z^2-2\\Omega^2$．質量のない領域では $\\nabla^2\\Phi=0$ だから和の関係が成立する．すると $\\Omega_r<\\Omega$（近点前進）なら $\\Omega_z>\\Omega$（交点後退），逆も同様で，2つの歳差は必ず逆向き（大きさは1次で等しい）．\n\n(3) 伴星項の中面値 $-GM_2r^2/(4a^3)$ から $\\Omega^2$ への寄与は $-GM_2/(2a^3)$，$\\Omega_r^2$ への寄与は $\\frac{1}{r^3}\\frac{d}{dr}\\left(-\\frac{GM_2r^4}{2a^3}\\right)=-\\frac{2GM_2}{a^3}$．よって\n\\[ \\delta(\\Omega-\\Omega_r)\\simeq\\frac{\\delta\\Omega^2-\\delta\\Omega_r^2}{2\\Omega_K}=\\frac{3GM_2}{4a^3\\Omega_K}=\\frac34\\frac{M_2}{M_1}\\frac{r^3}{a^3}\\Omega_K. \\]\n合計 $f(r)=\\frac32J_2R^2\\sqrt{GM_1}\\,r^{-7/2}+\\frac34\\frac{M_2}{M_1}\\frac{\\sqrt{GM_1}}{a^3}r^{3/2}$．$f'(r)=0$ より\n\\[ -\\frac72\\cdot\\frac32J_2R^2r^{-9/2}+\\frac32\\cdot\\frac34\\frac{M_2}{M_1}\\frac{r^{1/2}}{a^3}=0 \\Rightarrow r_*^5=\\frac{14}{3}\\frac{M_1}{M_2}J_2R^2a^3. \\]\n内側では扁平さ，外側では伴星の潮汐が近点歳差を支配し，その中間で歳差が最も遅くなる．"
+   }
+  ],
+  "idea": {
+   "tex": "中面での Laplace 方程式が Ω_r^2+Ω_z^2=2Ω^2 を与え，近点歳差と交点歳差は常に逆向き．J2 項と伴星潮汐の寄与は半径依存性が逆で，中間に最小がある．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "エピサイクル振動数",
+   "歳差",
+   "J2",
+   "潮汐",
+   "ラプラス方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-058",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 3,
+  "minutes": 30,
+  "theme": "プラマー球の閉じた軌道",
+  "topic": "プラマー球の閉じた軌道",
+  "statement": {
+   "tex": "全質量 $M_0$ の球状星団の質量密度が\n\\[ \\rho(r)=\\frac{3M_0}{4\\pi r_s^3}\\left(1+\\frac{r^2}{r_s^2}\\right)^{-5/2} \\]\nで与えられる（$r_s$ は定数）．この中を運動する1つの星（質量は無視できる）の，ほぼ円軌道の運動を考える．\n\\begin{enumerate}\n\\item 半径 $r$ の内側の質量 $M(r)$ を求め，半径 $r$ の円軌道の角速度 $\\Omega(r)$ を求めよ．\n\\item 円軌道まわりの動径方向の振動の角振動数 $\\kappa$ が $\\kappa^2=\\dfrac{1}{r^3}\\dfrac{d}{dr}(r^4\\Omega^2)$ で与えられることを用いて $\\kappa^2/\\Omega^2$ を求め，$1\\le\\kappa/\\Omega\\le2$ であることを示せ．それぞれの極限は何に対応するか．\n\\item 近点から次の近点までに星が回る角度 $\\Delta\\varphi=2\\pi\\Omega/\\kappa$ を求め，軌道が「2回公転する間に3回動径振動して閉じる」円軌道の半径を求めよ．そのとき軌道はどのような形か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $M(r)=\\dfrac{M_0r^3}{(r^2+r_s^2)^{3/2}}$，$\\Omega=\\dfrac{\\sqrt{GM_0}}{(r^2+r_s^2)^{3/4}}$　(2) $\\dfrac{\\kappa^2}{\\Omega^2}=\\dfrac{r^2+4r_s^2}{r^2+r_s^2}$（$r\\to0$ で2：調和振動子，$r\\to\\infty$ で1：ケプラー）　(3) $\\Delta\\varphi=2\\pi\\sqrt{\\dfrac{r^2+r_s^2}{r^2+4r_s^2}}$，$r=\\sqrt{7/5}\\,r_s$．近点が $240^\\circ$ ごとに現れ，3つの近点をもつ三つ葉状の閉じた軌道．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $r=r_s\\tan\\chi$ とおくと\n\\[ M(r)=\\int_0^r4\\pi r'^2\\rho\\,dr'=\\frac{3M_0}{r_s^3}\\int_0^r\\frac{r'^2\\,dr'}{(1+r'^2/r_s^2)^{5/2}}=3M_0\\int_0^{\\chi}\\sin^2\\chi'\\cos\\chi'\\,d\\chi'=M_0\\sin^3\\chi=\\frac{M_0r^3}{(r^2+r_s^2)^{3/2}}. \\]\n円軌道では $\\Omega^2=GM(r)/r^3=\\dfrac{GM_0}{(r^2+r_s^2)^{3/2}}$．\n\\item $r^4\\Omega^2=\\dfrac{GM_0r^4}{(r^2+r_s^2)^{3/2}}$ を微分すると\n\\[ \\frac{d}{dr}(r^4\\Omega^2)=GM_0\\left[\\frac{4r^3}{(r^2+r_s^2)^{3/2}}-\\frac{3r^5}{(r^2+r_s^2)^{5/2}}\\right]=\\frac{GM_0r^3(r^2+4r_s^2)}{(r^2+r_s^2)^{5/2}}, \\]\nよって $\\kappa^2=\\dfrac{GM_0(r^2+4r_s^2)}{(r^2+r_s^2)^{5/2}}$，$\\dfrac{\\kappa^2}{\\Omega^2}=\\dfrac{r^2+4r_s^2}{r^2+r_s^2}=1+\\dfrac{3r_s^2}{r^2+r_s^2}$．これは $r$ について単調減少で，$r\\to0$ で4，$r\\to\\infty$ で1．したがって $1\\le\\kappa/\\Omega\\le2$．中心付近は密度一様で調和振動子ポテンシャル（楕円軌道の中心が力の中心，1周で2回の動径振動，$\\kappa=2\\Omega$），遠方は点質量のケプラー問題（$\\kappa=\\Omega$）に対応する．\n\\item $\\Delta\\varphi=2\\pi\\Omega/\\kappa=2\\pi\\sqrt{(r^2+r_s^2)/(r^2+4r_s^2)}$ で $\\pi<\\Delta\\varphi<2\\pi$（ケプラーより小さいので近点は公転と逆向きに後退する）．「2公転で3回の動径振動」は $\\kappa/\\Omega=3/2$：\n\\[ \\frac{r^2+4r_s^2}{r^2+r_s^2}=\\frac94\\iff4r^2+16r_s^2=9r^2+9r_s^2\\iff r^2=\\frac75r_s^2. \\]\nこのとき $\\Delta\\varphi=4\\pi/3=240^\\circ$ で，近点が $0^\\circ,240^\\circ,480^\\circ(=120^\\circ)$ に現れ，3回目で元に戻る．軌道は中心のまわりを2周しながら3つの近点・遠点をもつ閉曲線（三つ葉状のロゼット）になる．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "質量分布の広がりが動径振動数と公転角速度の比をケプラー値1から調和値2まで連続的に変え，比が有理数になる半径で閉じた軌道が生じる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "プラマーモデル",
+   "エピサイクル振動数",
+   "閉じた軌道",
+   "ロゼット軌道",
+   "ベルトランの定理",
+   "球状星団"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-059",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 3,
+  "minutes": 30,
+  "theme": "膨張する惑星状星雲の電離構造の遷移",
+  "topic": "膨張する惑星状星雲の電離構造の遷移",
+  "statement": {
+   "tex": "中心星（半径 $R_*=1.5\\times10^9\\,\\mathrm{cm}$，表面温度 $T_*=1.0\\times10^5\\,\\mathrm{K}$ の黒体）が，純水素のガス球を電離している．ガス球は全質量 $M=0.2M_\\odot$，半径 $R(t)=vt$（$v=20\\,\\mathrm{km\\,s^{-1}}$）で一様に膨張し，内部の密度は一様とする．再結合係数 $\\alpha_B=2.6\\times10^{-13}\\,\\mathrm{cm^3s^{-1}}$，水素の電離エネルギー $\\chi=13.6\\,\\mathrm{eV}$，$m_H=1.67\\times10^{-24}\\,\\mathrm{g}$ とする．\n\\begin{enumerate}\n\\item 黒体表面の単位面積から単位時間に出る $h\\nu>\\chi$ の光子数は $\\dfrac{2\\pi}{c^2}\\left(\\dfrac{kT_*}{h}\\right)^3\\displaystyle\\int_{x_0}^\\infty\\frac{x^2}{e^x-1}dx$（$x_0=\\chi/kT_*$）である．中心星が毎秒出す電離光子数 $Q$ を求めよ．\n\\item 膨張初期には電離領域（ストレームグレン球）がガス球の内側に収まるが，やがてガス全体が電離される．ストレームグレン半径 $R_S$ とガス球半径 $R$ の比が $t$ のどんなべきで増えるかを示し，両者が等しくなる時刻 $t_c$ の式を求めよ．\n\\item $t_c$ とそのときの $R$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $x_0\\approx1.58$，積分 $\\approx1.69$，$Q\\approx3.0\\times10^{45}\\,\\mathrm{s^{-1}}$　(2) $R_S/R\\propto t$，$t_c=\\dfrac1v\\left(\\dfrac{3\\alpha_BM^2}{4\\pi m_H^2Q}\\right)^{1/3}$　(3) $t_c\\approx1.7\\times10^4\\,\\mathrm{yr}$，$R\\approx1.05\\times10^{18}\\,\\mathrm{cm}\\approx0.34\\,\\mathrm{pc}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $x_0=13.6\\times1.602\\times10^{-12}/(1.381\\times10^{-16}\\times10^5)=1.58$．数値積分で $\\int_{1.58}^\\infty x^2/(e^x-1)dx\\approx1.69$（全範囲の値 $2\\zeta(3)=2.40$ の約 70%）．\n\\[ Q=4\\pi R_*^2\\cdot\\frac{2\\pi}{c^2}\\left(\\frac{kT_*}{h}\\right)^3\\times1.69\\approx3.0\\times10^{45}\\,\\mathrm{s^{-1}}. \\]\n(2) 数密度は $n=\\dfrac{3M}{4\\pi m_HR^3}\\propto t^{-3}$．電離と再結合の釣り合い $Q=\\dfrac{4\\pi}{3}R_S^3n^2\\alpha_B$ より $R_S\\propto n^{-2/3}\\propto t^{2}$．よって $R_S/R\\propto t$ で，最初は $R_S<R$（電離限界型），時間とともに追いつく．$R_S=R$ の条件は\n\\[ Q=\\frac{4\\pi}{3}R^3\\alpha_B\\left(\\frac{3M}{4\\pi m_HR^3}\\right)^2=\\frac{3\\alpha_BM^2}{4\\pi m_H^2R^3} \\]\nなので $R_c^3=\\dfrac{3\\alpha_BM^2}{4\\pi m_H^2Q}$，$t_c=R_c/v$．以後はガス全体が電離され（密度限界型），電離光子の一部は星雲外へ漏れ出す．\n(3) $M=3.98\\times10^{32}\\,\\mathrm{g}$ を代入して $R_c^3=1.16\\times10^{54}\\,\\mathrm{cm^3}$，$R_c\\approx1.05\\times10^{18}\\,\\mathrm{cm}\\approx0.34\\,\\mathrm{pc}$．$t_c=R_c/v=5.3\\times10^{11}\\,\\mathrm{s}\\approx1.7\\times10^4\\,\\mathrm{yr}$．"
+   }
+  ],
+  "idea": {
+   "tex": "密度が t^{-3} で下がるとストレームグレン半径は t^2 で伸び，膨張速度 t を追い越す．電離限界型から密度限界型への遷移時刻が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "惑星状星雲",
+   "ストレームグレン球",
+   "電離平衡",
+   "黒体放射",
+   "電離光子数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-060",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 3,
+  "minutes": 30,
+  "theme": "自己重力等温シートとオールト限界",
+  "topic": "自己重力等温シートとオールト限界",
+  "statement": {
+   "tex": "銀河円盤を，鉛直速度分散 $\\sigma$ が一定の自己重力的な等温の星の層（無限平板）とみなす．鉛直方向の密度 $\\rho(z)$ はボルツマン分布 $\\rho\\propto e^{-\\Phi/\\sigma^2}$ とポアソン方程式 $d^2\\Phi/dz^2=4\\pi G\\rho$ を満たす．\n\\begin{enumerate}\n\\item $\\rho(z)=\\rho_0\\,\\mathrm{sech}^2(z/z_0)$ が解であることを示し，$z_0$ を $\\sigma,\\rho_0$ で表せ．\n\\item $\\sigma=20\\,\\mathrm{km\\,s^{-1}}$，$z_0=300\\,\\mathrm{pc}$ のとき，中央面密度 $\\rho_0$（$M_\\odot\\,\\mathrm{pc^{-3}}$）と面密度 $\\Sigma=\\int\\rho\\,dz$（$M_\\odot\\,\\mathrm{pc^{-2}}$）を求めよ．\n\\item 恒星やガスの観測から見積もられる中央面密度が $0.10M_\\odot\\,\\mathrm{pc^{-3}}$ であったとすると，この結果は何を示唆するか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $z_0=\\sigma/\\sqrt{2\\pi G\\rho_0}$ \\quad (2) $\\rho_0\\approx0.16M_\\odot\\,\\mathrm{pc^{-3}}$，$\\Sigma=2\\rho_0z_0\\approx99M_\\odot\\,\\mathrm{pc^{-2}}$ \\quad (3) 見えない物質（局所のダークマター等）が約 $0.06M_\\odot\\,\\mathrm{pc^{-3}}$ 必要"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $\\Phi=-\\sigma^2\\ln(\\rho/\\rho_0)$ をポアソン方程式に代入すると $-\\sigma^2\\dfrac{d^2}{dz^2}\\ln\\rho=4\\pi G\\rho$．$\\ln\\rho=\\ln\\rho_0-2\\ln\\cosh(z/z_0)$ なら $\\dfrac{d^2\\ln\\rho}{dz^2}=-\\dfrac{2}{z_0^2}\\mathrm{sech}^2(z/z_0)$．よって $\\dfrac{2\\sigma^2}{z_0^2}\\mathrm{sech}^2=4\\pi G\\rho_0\\mathrm{sech}^2$ となり，$z_0^2=\\sigma^2/(2\\pi G\\rho_0)$ で成り立つ．\n\\item $\\rho_0=\\sigma^2/(2\\pi Gz_0^2)=\\dfrac{(2\\times10^6)^2}{2\\pi\\times6.67\\times10^{-8}\\times(9.26\\times10^{20})^2}=1.11\\times10^{-23}\\,\\mathrm{g\\,cm^{-3}}=0.16M_\\odot\\,\\mathrm{pc^{-3}}$．$\\int_{-\\infty}^\\infty\\mathrm{sech}^2(z/z_0)dz=2z_0$ より $\\Sigma=2\\rho_0z_0=99M_\\odot\\,\\mathrm{pc^{-2}}$．\n\\item 力学的に必要な密度（オールト限界）$0.16$ が見える物質 $0.10$ を上回るので，差の約 $0.06M_\\odot\\,\\mathrm{pc^{-3}}$ を見えない成分が担う必要がある．（実際の解析ではガスや速度分散の高度依存，ハローの寄与を分けて扱う．）\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "速度分散と厚みから自己重力平衡で必要な密度が決まり，見える物質と比べて局所的な見えない質量を測れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "オールト限界",
+   "等温シート",
+   "ポアソン方程式",
+   "ダークマター"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-061",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 3,
+  "minutes": 35,
+  "theme": "指数型回転曲線の密度・オールト定数",
+  "topic": "指数型回転曲線の密度・オールト定数",
+  "statement": {
+   "tex": "ある円盤銀河の回転速度が\n\\[ v(R)=v_0\\left(1-e^{-R/R_0}\\right),\\qquad v_0=200\\ \\mathrm{km\\,s^{-1}},\\ R_0=4\\ \\mathrm{kpc} \\]\nで表される．質量分布は球対称とみなす．\n\\begin{enumerate}\n\\item 密度 $\\rho(R)$ を $v_0,R_0,G$ で表し，中心での値 $\\rho(0)$ と $R\\gg R_0$ での振る舞いを求めよ．また半径 $16$ kpc 内の質量を $M_\\odot$ 単位で求めよ．\n\\item 太陽に相当する半径 $R=8$ kpc でのオールト定数 $A=\\tfrac12\\left(\\frac{v}{R}-\\frac{dv}{dR}\\right)$，$B=-\\tfrac12\\left(\\frac{v}{R}+\\frac{dv}{dR}\\right)$ を $\\mathrm{km\\,s^{-1}\\,kpc^{-1}}$ 単位で求めよ．\n\\item 同じ半径での周転円振動数 $\\kappa$（$\\kappa^2=-4B(A-B)$）と角速度 $\\Omega$ の比 $\\kappa/\\Omega$ を求めよ．剛体回転と平坦な回転曲線での値（それぞれ $2$ と $\\sqrt2$）と比べて論ぜよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\rho=\\dfrac{1}{4\\pi GR^2}\\dfrac{d(Rv^2)}{dR}=\\dfrac{v_0^2(1-e^{-R/R_0})\\left[2Re^{-R/R_0}+R_0(1-e^{-R/R_0})\\right]}{4\\pi GR_0R^2}$，$\\rho(0)=\\dfrac{3v_0^2}{4\\pi GR_0^2}$，$R\\gg R_0$ で $\\rho\\simeq v_0^2/(4\\pi GR^2)$．$M(16\\,\\mathrm{kpc})\\approx1.4\\times10^{11}M_\\odot$．　(2) $A\\approx7.4$，$B\\approx-14.2\\ \\mathrm{km\\,s^{-1}\\,kpc^{-1}}$．　(3) $\\kappa/\\Omega\\approx1.62$（$\\sqrt2<1.62<2$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 球対称では $v^2=GM(R)/R$，$dM/dR=4\\pi R^2\\rho$ なので\n\\[ \\rho=\\frac{1}{4\\pi GR^2}\\frac{d(Rv^2)}{dR}=\\frac{v^2+2Rvv'}{4\\pi GR^2}. \\]\n$v'=(v_0/R_0)e^{-R/R_0}$ を代入して答えの式を得る．$R\\to0$ では $v\\simeq v_0R/R_0$（$\\Omega=v_0/R_0$ 一定の剛体回転），$Rv^2\\simeq v_0^2R^3/R_0^2$ より $\\rho(0)=3v_0^2/(4\\pi GR_0^2)$．$R\\gg R_0$ では $v\\to v_0$ で $\\rho\\to v_0^2/(4\\pi GR^2)\\propto R^{-2}$（平坦な回転曲線を与える等温球）．\n$M(16)=v^2R/G$ で $v(16)=200(1-e^{-4})=196.3\\ \\mathrm{km\\,s^{-1}}$，$R=4.94\\times10^{22}$ cm より $M=2.85\\times10^{44}\\ \\mathrm{g}\\approx1.4\\times10^{11}M_\\odot$．\n\n(2) $R=8$ kpc：$v=200(1-e^{-2})=172.9\\ \\mathrm{km\\,s^{-1}}$，$v/R=21.62$，$dv/dR=50e^{-2}=6.77\\ \\mathrm{km\\,s^{-1}\\,kpc^{-1}}$．\n\\[ A=\\tfrac12(21.62-6.77)=7.42,\\qquad B=-\\tfrac12(21.62+6.77)=-14.19. \\]\n\n(3) $\\Omega=A-B=21.62$，$\\kappa^2=-4B(A-B)=4\\times14.19\\times21.62$ より $\\kappa=35.0$，$\\kappa/\\Omega=1.62$．一般に $\\kappa^2/\\Omega^2=2(1+d\\ln v/d\\ln R)$ で，剛体回転（$d\\ln v/d\\ln R=1$）は $2$，平坦（$=0$）は $\\sqrt2$．$R=8$ kpc では $d\\ln v/d\\ln R=6.77/21.62=0.31$ で両者の中間になっている．周転円の周期は円運動の周期より短く，比が有理数にならないため星の軌道は閉じないロゼット軌道となる．"
+   }
+  ],
+  "idea": {
+   "tex": "回転曲線から球対称密度を逆に求め，中心の一定密度と外側の等温球的振る舞いを導く．さらに局所の勾配からオールト定数と周転円振動数を計算し，剛体回転と平坦回転の中間であることを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回転曲線",
+   "銀河",
+   "オールト定数",
+   "周転円振動数",
+   "密度分布",
+   "暗黒物質"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-062",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 3,
+  "minutes": 30,
+  "theme": "NFWハローの回転曲線と最大速度",
+  "topic": "NFWハローの回転曲線と最大速度",
+  "statement": {
+   "tex": "暗黒物質ハローの密度分布を\n\\[ \\rho(r)=\\frac{\\rho_0}{(r/r_s)(1+r/r_s)^2} \\]\nとする（$\\rho_0,r_s$ は定数）．可視物質の質量は無視する．\n\\begin{enumerate}\n\\item 半径 $r$ 内の質量 $M(r)$ と円運動速度 $v(r)$ を $x=r/r_s$ を用いて求めよ．\n\\item $r\\ll r_s$ と $r\\gg r_s$ での $v(r)$ の振る舞いを求めよ．ハローの全質量はどうなるか．\n\\item 回転速度が最大となる $x_{\\max}$ を決める方程式を導いて数値的に解き，$v_{\\max}$ を $\\sqrt{4\\pi G\\rho_0r_s^2}$ の何倍か求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $M=4\\pi\\rho_0r_s^3\\left[\\ln(1+x)-\\dfrac{x}{1+x}\\right]$，$v^2=4\\pi G\\rho_0r_s^2\\,\\dfrac{\\ln(1+x)-x/(1+x)}{x}$．　(2) $x\\ll1$：$v\\propto r^{1/2}$；$x\\gg1$：$v^2\\propto\\ln x/x$ で緩やかに減少．全質量は対数発散．　(3) $\\ln(1+x)=\\dfrac{x(1+2x)}{(1+x)^2}$，$x_{\\max}\\approx2.163$，$v_{\\max}\\approx0.465\\sqrt{4\\pi G\\rho_0r_s^2}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $M(r)=4\\pi\\rho_0r_s^3\\int_0^x\\frac{x'\\,dx'}{(1+x')^2}$．$\\int\\frac{x}{(1+x)^2}dx=\\ln(1+x)+\\frac{1}{1+x}$ より $\\int_0^x=\\ln(1+x)-\\frac{x}{1+x}$．$v^2=GM/r$ で答えの式を得る．\n\n(2) $x\\ll1$：$\\ln(1+x)-x/(1+x)=x^2/2+O(x^3)$ なので $v^2\\simeq2\\pi G\\rho_0r_s^2x$，$v\\propto r^{1/2}$（中心で $\\rho\\propto r^{-1}$ のカスプ）．$x\\gg1$：括弧内 $\\simeq\\ln x-1$ なので $v^2\\propto(\\ln x)/x$，ゆっくり減少する．$M\\propto\\ln x$ で $r\\to\\infty$ で対数発散するので，現実にはどこかで打ち切る（ビリアル半径など）．\n\n(3) $g(x)=[\\ln(1+x)-x/(1+x)]/x$ の極大条件 $g'(x)=0$ は $x\\mu'(x)=\\mu(x)$（$\\mu$ は括弧内），$\\mu'=x/(1+x)^2$ より\n\\[ \\frac{x^2}{(1+x)^2}=\\ln(1+x)-\\frac{x}{1+x}\\ \\Leftrightarrow\\ \\ln(1+x)=\\frac{x(1+2x)}{(1+x)^2}. \\]\nニュートン法で $x_{\\max}=2.1626$．$g(x_{\\max})=0.2162$ より $v_{\\max}=\\sqrt{0.2162}\\sqrt{4\\pi G\\rho_0r_s^2}=0.465\\sqrt{4\\pi G\\rho_0r_s^2}$．"
+   }
+  ],
+  "idea": {
+   "tex": "NFW型ハローで質量・回転曲線を導いたうえで，内外の漸近形と全質量の対数発散，回転速度最大となる半径の超越方程式（x≈2.16）を求める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "暗黒物質",
+   "NFWプロファイル",
+   "回転曲線",
+   "最大回転速度",
+   "カスプ",
+   "数値解"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-063",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 3,
+  "minutes": 35,
+  "theme": "自己重力円柱と等温フィラメントの線密度",
+  "topic": "自己重力円柱と等温フィラメントの線密度",
+  "statement": {
+   "tex": "無限に長い軸対称の自己重力ガス円柱を考える．軸からの距離 $r$ 以内の単位長さあたりの質量を $\\mu(r)=\\int_0^r2\\pi r'\\rho\\,dr'$ とすると，単位質量にはたらく重力は $-2G\\mu(r)/r$ である．\n\\begin{enumerate}\n\\item 状態方程式が $P=K\\rho^{1+1/n}$ のとき，$\\rho=\\rho_c\\theta^n$，$r=b\\xi$ とおいて円柱版レーン＝エムデン方程式 $\\dfrac{1}{\\xi}\\dfrac{d}{d\\xi}\\left(\\xi\\dfrac{d\\theta}{d\\xi}\\right)=-\\theta^n$ を導き，$b$ を求めよ．また，$\\theta$ が初めて0になる $\\xi_1$ までの線密度 $\\mu$ が $\\rho_c^{1/n}$ に比例し，有限の $n$ では中心密度によらない線密度は存在しないことを示せ．\n\\item 等温（$P=c_s^2\\rho$，$n\\to\\infty$）の場合，$\\rho(r)=\\rho_c\\left(1+\\dfrac{r^2}{8H^2}\\right)^{-2}$，$H^2=\\dfrac{c_s^2}{4\\pi G\\rho_c}$ が解であることを確かめ，全線密度 $\\mu(\\infty)$ が中心密度によらない値 $2c_s^2/G$ となることを示せ．\n\\item 温度 $10\\,\\text{K}$，平均分子量 $2.33$ の分子雲フィラメントについて，$2c_s^2/G$ を $M_\\odot/\\text{pc}$ 単位で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $b^2=\\dfrac{(n+1)K\\rho_c^{1/n-1}}{4\\pi G}$，$\\mu=2\\pi\\rho_cb^2\\xi_1|\\theta'_1|\\propto\\rho_c^{1/n}$．　(2) 証明（解説参照），$\\mu(\\infty)=2c_s^2/G$．　(3) 約 $16.6\\,M_\\odot/\\text{pc}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 静水圧平衡 $\\dfrac{1}{\\rho}\\dfrac{dP}{dr}=-\\dfrac{2G\\mu}{r}$ に $r$ を掛けて微分し，$d\\mu/dr=2\\pi r\\rho$ を使うと $\\dfrac1r\\dfrac{d}{dr}\\left(\\dfrac{r}{\\rho}\\dfrac{dP}{dr}\\right)=-4\\pi G\\rho$．$P=K\\rho_c^{1+1/n}\\theta^{n+1}$ より $\\dfrac1\\rho\\dfrac{dP}{dr}=(n+1)K\\rho_c^{1/n}\\dfrac{d\\theta}{dr}$．代入して $\\dfrac{(n+1)K\\rho_c^{1/n-1}}{4\\pi G}\\dfrac1r\\dfrac{d}{dr}\\left(r\\dfrac{d\\theta}{dr}\\right)=-\\theta^n$．よって $b^2=(n+1)K\\rho_c^{1/n-1}/(4\\pi G)$．\n線密度は $\\mu=2\\pi\\rho_cb^2\\int_0^{\\xi_1}\\theta^n\\xi d\\xi=2\\pi\\rho_cb^2\\xi_1|\\theta'_1|$．$\\rho_cb^2\\propto\\rho_c^{1/n}$ なので，$\\mu$ が $\\rho_c$ によらないのは $1/n\\to0$（等温）の場合のみ．\n(2) $\\ln\\rho=\\ln\\rho_c-2\\ln(1+r^2/8H^2)$．$r\\,\\dfrac{d\\ln\\rho}{dr}=-\\dfrac{4r^2/(8H^2)}{1+r^2/8H^2}$ なので $\\dfrac{c_s^2}{r}\\dfrac{d}{dr}\\left(r\\dfrac{d\\ln\\rho}{dr}\\right)=-\\dfrac{c_s^2}{H^2}\\dfrac{1}{(1+r^2/8H^2)^2}=-4\\pi G\\rho$ となり，等温の方程式 $\\dfrac{c_s^2}{r}(r(\\ln\\rho)')'=-4\\pi G\\rho$ を満たす．$\\mu(\\infty)=\\int_0^\\infty\\dfrac{2\\pi r\\rho_c\\,dr}{(1+r^2/8H^2)^2}=8\\pi\\rho_cH^2=\\dfrac{2c_s^2}{G}$．\n(3) $c_s^2=kT/(\\mu m_u)=1.381\\times10^{-16}\\times10/(2.33\\times1.661\\times10^{-24})=3.57\\times10^8\\,\\text{cm}^2/\\text{s}^2$（$c_s=0.19\\,\\text{km/s}$）．$2c_s^2/G=1.07\\times10^{16}\\,\\text{g/cm}$．$1\\,\\text{pc}=3.086\\times10^{18}\\,\\text{cm}$，$M_\\odot=1.989\\times10^{33}\\,\\text{g}$ で $16.6\\,M_\\odot/\\text{pc}$．これを超える線密度のフィラメントは静水圧平衡になれず，径方向に収縮する．"
+   }
+  ],
+  "idea": {
+   "tex": "円柱ポリトロープの線密度は ρc^{1/n} に比例し，等温極限でのみ臨界線密度 2cs²/G が現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "自己重力円柱",
+   "レーン＝エムデン方程式",
+   "等温フィラメント",
+   "臨界線密度"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-064",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 3,
+  "minutes": 40,
+  "theme": "対数ポテンシャル中のロゼット軌道",
+  "topic": "対数ポテンシャル中のロゼット軌道",
+  "statement": {
+   "tex": "球対称な対数ポテンシャル $\\Phi(r)=v_c^2\\ln(r/r_0)$ の中の星の軌道を考える．遠点（最大半径）$r_a$ での速度を $v_a$ とし，$\\zeta=r/r_a$，$\\tau=v_ct/r_a$，$k=v_a/v_c$（$0<k\\le1$）とおく．\n\\begin{enumerate}\n\\item エネルギーと角運動量の保存から $\\left(d\\zeta/d\\tau\\right)^2$ を $\\zeta,k$ で表し，近点 $\\zeta_p$ を決める式を書け．$k=0.451$ のとき $\\zeta_p$ と遠点・近点比 $r_a/r_p$ を求めよ．\n\\item 純粋な動径軌道（$k\\to0$）で，遠点から次の遠点までの時間（動径周期）$\\tau_r$ を閉じた形で求めよ．\n\\item 遠点から次の遠点までに進む方位角 $\\Delta\\phi$ を積分で表し，$k=0.451$ について数値で求めよ．また，円軌道に近い極限 $k\\to1$ と動径軌道の極限 $k\\to0$ での $\\Delta\\phi$ を求め，$k=0.451$ の値がその間にあることを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\left(\\dfrac{d\\zeta}{d\\tau}\\right)^2=k^2-2\\ln\\zeta-\\dfrac{k^2}{\\zeta^2}$；近点は $k^2-2\\ln\\zeta_p-k^2/\\zeta_p^2=0$（$\\zeta_p<1$）．$k=0.451$ で $\\zeta_p\\approx0.268$，$r_a/r_p\\approx3.74$．\n(2) $\\tau_r=\\sqrt{2\\pi}\\approx2.51$．\n(3) $\\Delta\\phi=2\\displaystyle\\int_{\\zeta_p}^1\\frac{k\\,d\\zeta}{\\zeta^2\\sqrt{k^2-2\\ln\\zeta-k^2/\\zeta^2}}\\approx4.30\\ \\mathrm{rad}\\approx246^\\circ$．$k\\to1$ で $2\\pi/\\sqrt2\\approx254.6^\\circ$，$k\\to0$ で $180^\\circ$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 単位質量あたり $E=\\tfrac12(\\dot r^2+r^2\\dot\\phi^2)+v_c^2\\ln(r/r_0)$，$\\ell=r^2\\dot\\phi=r_av_a$．遠点では $\\dot r=0$ なので $E=\\tfrac12v_a^2+v_c^2\\ln(r_a/r_0)$．差をとって $v_c^2$ で割ると\n\\[ \\left(\\frac{d\\zeta}{d\\tau}\\right)^2=k^2-2\\ln\\zeta-\\frac{k^2}{\\zeta^2},\\qquad \\frac{d\\phi}{d\\tau}=\\frac{k}{\\zeta^2}. \\]\n$\\zeta=1$ は自明な根（遠点）．もう一つの根を $k=0.451$ で数値的に解くと $\\zeta_p=0.2676$，$r_a/r_p=3.74$．\n(2) $k\\to0$ で $(d\\zeta/d\\tau)^2=-2\\ln\\zeta$．\n\\[ \\tau_r=2\\int_0^1\\frac{d\\zeta}{\\sqrt{-2\\ln\\zeta}} \\]\nで $\\zeta=e^{-u^2/2}$ とおくと $d\\zeta=-u e^{-u^2/2}du$，$\\sqrt{-2\\ln\\zeta}=u$ より $\\tau_r=2\\int_0^\\infty e^{-u^2/2}du=2\\sqrt{\\pi/2}=\\sqrt{2\\pi}$．（数値積分でも $k=0.001$ で $\\tau_r=2.5067$．）\n(3) $d\\phi/d\\zeta=(d\\phi/d\\tau)/(d\\zeta/d\\tau)$ より\n\\[ \\Delta\\phi=2\\int_{\\zeta_p}^{1}\\frac{k\\,d\\zeta}{\\zeta^2\\sqrt{k^2-2\\ln\\zeta-k^2/\\zeta^2}}. \\]\n$k=0.451$ で数値積分（あるいは運動方程式 $d^2\\zeta/d\\tau^2=-1/\\zeta+k^2/\\zeta^3$ をルンゲ・クッタ法で積分）すると $\\Delta\\phi=4.298\\ \\mathrm{rad}=246.2^\\circ$．このとき動径周期は $\\tau_r=2.90$．\n$k\\to1$：円軌道近傍の小振動．$\\Omega^2=v_c^2/r^2$，エピサイクル振動数 $\\kappa^2=R\\,d\\Omega^2/dR+4\\Omega^2=2\\Omega^2$ より $\\Delta\\phi=2\\pi\\Omega/\\kappa=2\\pi/\\sqrt2=254.6^\\circ$．\n$k\\to0$：星はほぼ中心を通過し，中心付近で向きを反転して反対側へ抜けるので，1回の動径振動で方位角は $\\pi$ 進む（$180^\\circ$）．ただし収束は遅く，$k=0.01$ で $201^\\circ$，$k=0.001$ で $193^\\circ$．\nよって $180^\\circ<246.2^\\circ<254.6^\\circ$．$\\Delta\\phi/2\\pi=0.684$ は有理数ではないので軌道は閉じず，ロゼットを描く（ケプラー軌道の $360^\\circ$ と違い，遠点は1周あたり逆行方向に約 $114^\\circ$ ずれる）．"
+   }
+  ],
+  "idea": {
+   "tex": "対数ポテンシャルの軌道方程式を無次元化し，近点・動径周期（k→0でガウス積分 √(2π)）・アプシス角を求め，エピサイクル極限 2π/√2 と動径極限 π の間に収まることで数値結果を検証する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "銀河力学",
+   "対数ポテンシャル",
+   "ロゼット軌道",
+   "エピサイクル",
+   "ルンゲ・クッタ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-065",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 3,
+  "minutes": 35,
+  "theme": "局所銀河群のタイミング法による質量推定",
+  "topic": "局所銀河群のタイミング法による質量推定",
+  "statement": {
+   "tex": "2つの銀河A，Bを質点とみなし，全質量 $M$ のケプラー運動を離心率1の直線軌道（動径軌道）で行っているとする．宇宙のはじまり $t=0$ に両者の距離は0で，いったん離れたのち，現在 $t_0$ には距離 $d$ で互いに速さ $v$ で接近中である．相対距離は媒介変数 $\\eta$ を用いて\n\\[ r=a(1-\\cos\\eta),\\qquad t=\\sqrt{\\frac{a^3}{GM}}(\\eta-\\sin\\eta) \\]\nと書ける（$a$ は最大距離の半分）．\n\\begin{enumerate}\n\\item 現在の値 $\\eta_0$ が満たす方程式が $\\dfrac{vt_0}{d}=-\\dfrac{\\sin\\eta_0(\\eta_0-\\sin\\eta_0)}{(1-\\cos\\eta_0)^2}$（$\\pi<\\eta_0<2\\pi$）となることを示せ．\n\\item $d=770$ kpc，$v=110$ km/s，$t_0=13.8$ Gyr として $\\eta_0$ を数値的に求め，最大距離 $2a$，全質量 $M$（太陽質量単位），および現在から衝突（$r=0$）までの時間を求めよ．1 kpc $=3.086\\times10^{19}$ m，1 Gyr $=3.156\\times10^{16}$ s，$G=6.674\\times10^{-11}$ SI，$M_\\odot=1.989\\times10^{30}$ kg．\n\\item 2銀河の明るさから見積もった星の質量の和は約 $10^{11}M_\\odot$ である．(2) の結果から何がいえるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $\\eta_0\\approx4.21$，$2a\\approx1.04$ Mpc，$M\\approx4.2\\times10^{12}M_\\odot$，衝突まで約 $3.3$ Gyr．\n(3) 力学質量が星の質量の約40倍で，局所銀河群は暗黒物質に支配されている．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dot r=\\frac{dr/d\\eta}{dt/d\\eta}=\\sqrt{\\frac{GM}{a}}\\frac{\\sin\\eta}{1-\\cos\\eta}$．$t_0$ と $d$ の式から $\\sqrt{GM/a^3}=(\\eta_0-\\sin\\eta_0)/t_0$，$a=d/(1-\\cos\\eta_0)$．よって\n\\[ \\dot r=a\\sqrt{\\frac{GM}{a^3}}\\frac{\\sin\\eta_0}{1-\\cos\\eta_0}=\\frac{d}{t_0}\\frac{\\sin\\eta_0(\\eta_0-\\sin\\eta_0)}{(1-\\cos\\eta_0)^2}. \\]\n接近中なので $\\dot r=-v<0$，すなわち $\\sin\\eta_0<0$（$\\pi<\\eta_0<2\\pi$）で与式を得る．\n(2) $vt_0/d=110\\times10^3\\times13.8\\times3.156\\times10^{16}/(770\\times3.086\\times10^{19})\\approx2.016$．右辺は $\\eta_0\\to\\pi^+$ で0，$\\eta_0\\to2\\pi^-$ で $+\\infty$ に単調に増加するので解は一意で，数値的に $\\eta_0\\approx4.206$．\n$a=d/(1-\\cos\\eta_0)\\approx770/1.485\\approx518.6$ kpc，最大距離 $2a\\approx1.04$ Mpc．\n$M=\\frac{a^3}{G}\\left(\\frac{\\eta_0-\\sin\\eta_0}{t_0}\\right)^2\\approx8.4\\times10^{42}$ kg $\\approx4.2\\times10^{12}M_\\odot$．\n衝突は $\\eta=2\\pi$．残り時間 $\\Delta t=\\sqrt{a^3/GM}\\,[(2\\pi-\\eta_0)+\\sin\\eta_0]=\\frac{t_0}{\\eta_0-\\sin\\eta_0}(2\\pi-\\eta_0+\\sin\\eta_0)\\approx13.8\\times\\frac{1.207}{5.084}\\approx3.3$ Gyr．\n(3) 力学的に必要な質量 $\\sim4\\times10^{12}M_\\odot$ は星の質量の約40倍．2銀河の間（あるいは周囲）に光らない質量が大量に存在する．ただし宇宙項（加速膨張）や他の銀河の影響を無視している点に注意．"
+   }
+  ],
+  "idea": {
+   "tex": "動径ケプラー軌道に宇宙年齢と現在の距離・接近速度を課すと全質量が決まる（タイミング法）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "タイミング法",
+   "ケプラー運動",
+   "局所銀河群",
+   "暗黒物質",
+   "サイクロイド解"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-066",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 3,
+  "minutes": 30,
+  "theme": "分散測度とファラデー回転で磁場",
+  "topic": "分散測度とファラデー回転で磁場",
+  "statement": {
+   "tex": "電子数密度 $n_e$ の冷たい星間プラズマ中を伝わる電波（周波数 $\\nu$，プラズマ周波数 $\\nu_p=\\sqrt{e^2n_e/(\\pi m_e)}$，ガウス単位）を考える．群速度は $v_g=c\\sqrt{1-\\nu_p^2/\\nu^2}$ である．\n\\begin{enumerate}\n\\item 距離 $L$ を伝わる到着時刻の遅れを $\\nu_p/\\nu$ の4次まで展開し，主項が $\\Delta t=\\frac{e^2}{2\\pi m_ec}\\frac{\\mathrm{DM}}{\\nu^2}$（$\\mathrm{DM}=\\int n_e\\,dl$）となること，および次の項と主項の比が $\\frac34(\\nu_p/\\nu)^2$ であることを示せ．$n_e=0.03$ cm$^{-3}$，$\\nu=400$ MHz でこの比を評価せよ．\n\\item $\\mathrm{DM}=50$ pc cm$^{-3}$ のパルサーで，400 MHz と 1400 MHz のパルス到着時刻差を求めよ．\n\\item 同じパルサーの偏波面の回転量が $\\mathrm{RM}=-30$ rad m$^{-2}$ と測定された．$\\mathrm{RM}=\\frac{e^3}{2\\pi m_e^2c^4}\\int n_eB_\\parallel\\,dl$ を用いて，電子密度で重みづけた視線方向平均磁場 $\\langle B_\\parallel\\rangle$ を $\\mu$G で求めよ．\n\\end{enumerate}\n定数：$e=4.803\\times10^{-10}$ esu，$m_e=9.109\\times10^{-28}$ g，$c=2.998\\times10^{10}$ cm/s，1 pc $=3.086\\times10^{18}$ cm．"
+  },
+  "answer": {
+   "tex": "(1) 比 $\\approx1.1\\times10^{-11}$ (2) 約 $1.19$ s（400 MHz が遅れる） (3) $\\langle B_\\parallel\\rangle\\simeq-0.74\\,\\mu$G（観測者から遠ざかる向き）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $1/v_g=\\frac1c(1-x)^{-1/2}=\\frac1c\\left(1+\\frac x2+\\frac38x^2+\\cdots\\right)$，$x=\\nu_p^2/\\nu^2$．遅れは $\\frac1c\\int\\left(\\frac x2+\\frac38x^2\\right)dl$．主項 $\\frac{1}{2c\\nu^2}\\int\\frac{e^2n_e}{\\pi m_e}dl=\\frac{e^2}{2\\pi m_ec}\\frac{\\rm DM}{\\nu^2}$．比は $\\frac{3x^2/8}{x/2}=\\frac34x$．$n_e=0.03$ で $\\nu_p=1.56$ kHz，$\\frac34(1.56\\times10^3/4\\times10^8)^2=1.1\\times10^{-11}$ で全く無視できる．\n\n(2) $\\frac{e^2}{2\\pi m_ec}=8.06\\times10^{-3}$ cgs，pc と MHz 単位にすると $4.149\\times10^{3}$ s MHz$^2$ pc$^{-1}$ cm$^3$．$\\Delta t=4149\\times50\\times(400^{-2}-1400^{-2})=1.19$ s．\n\n(3) $\\langle B_\\parallel\\rangle=\\frac{\\int n_eB_\\parallel dl}{\\int n_e dl}=\\frac{2\\pi m_e^2c^4}{e^3}\\frac{\\rm RM}{\\rm DM}$．係数を実用単位にすると $\\mathrm{RM}=0.812\\int n_e[\\mathrm{cm^{-3}}]B_\\parallel[\\mu\\mathrm G]dl[\\mathrm{pc}]$ rad m$^{-2}$ なので $\\langle B_\\parallel\\rangle=1.232\\,\\frac{\\rm RM}{\\rm DM}\\,\\mu$G $=1.232\\times(-30/50)=-0.74\\,\\mu$G．負号は磁場が観測者から遠ざかる向き．"
+   }
+  ],
+  "idea": {
+   "tex": "分散（群遅延）とファラデー回転がともに n_e の線積分を含むことを使い，比 RM/DM から距離や密度を知らずに平均磁場を取り出す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "分散測度",
+   "ファラデー回転",
+   "プラズマ周波数",
+   "群速度",
+   "銀河磁場"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-067",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 3,
+  "minutes": 40,
+  "theme": "対数ポテンシャル中のロゼット軌道",
+  "topic": "対数ポテンシャル中のロゼット軌道",
+  "statement": {
+   "tex": "球対称な対数ポテンシャル $\\Phi(r)=v_c^2\\ln(r/r_{\\rm ref})$ の中で，星が遠点 $r_a$ で速さ $v_a=v_c/2$（動径速度0）をもつ．単位を $v_c=r_a=1$ にとる．\n\\begin{enumerate}\n\\item 近点距離 $x=r_p/r_a$ が満たす方程式を導き，数値的に解け．\n\\item 遠点から次の遠点までに進む方位角 $\\Delta\\phi$ を積分で表し，数値的に求めよ．また円軌道に近い極限での $\\Delta\\phi$（エピサイクル近似）を求め，比較せよ．\n\\item 動径周期 $T_r$ を $r_a/v_c$ 単位で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac18(1-x^{-2})=\\ln x$，$x\\simeq0.311$ (2) $\\Delta\\phi\\simeq247.9^\\circ$；円軌道極限 $2\\pi/\\sqrt2\\simeq254.6^\\circ$ (3) $T_r\\simeq2.98\\,r_a/v_c$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $L=r_av_a=1/2$，$E=\\frac18$（$\\ln r_a=0$ ととる）．近点で $\\frac{L^2}{2r_p^2}+\\ln r_p=E$ より $\\frac{1}{8x^2}+\\ln x=\\frac18$，すなわち $\\frac18(1-x^{-2})=\\ln x$．$0<x<1$ の解は $x=0.3109$．\n\n(2) $\\dot r^2=2(E-\\ln r)-L^2/r^2$，$\\dot\\phi=L/r^2$ より\n\\[ \\Delta\\phi=2\\int_{r_p}^{r_a}\\frac{L/r^2}{\\sqrt{2(E-\\ln r)-L^2/r^2}}dr\\simeq4.326\\ {\\rm rad}=247.9^\\circ . \\]\n円軌道近くでは $\\kappa^2=R\\,d\\Omega^2/dR+4\\Omega^2$ で $\\Omega=v_c/R$ より $\\kappa=\\sqrt2\\Omega$，$\\Delta\\phi=2\\pi\\Omega/\\kappa=2\\pi/\\sqrt2=254.6^\\circ$．偏心の大きい本問では少し小さい．いずれもケプラー（$360^\\circ$）と調和振動子（$180^\\circ$）の間にあり，軌道は閉じないロゼットになる．\n\n(3) $T_r=2\\int_{r_p}^{r_a}\\frac{dr}{\\sqrt{2(E-\\ln r)-L^2/r^2}}\\simeq2.98$．運動方程式を直接数値積分すると遠点通過が $t=2.985,5.970$，その方位角が $247.9^\\circ,495.8^\\circ$ となり一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "数値積分によるプロットを，近点距離・近点移動角・動径周期という定量的な不変量の問題に置き換え，エピサイクル近似との差まで見る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "対数ポテンシャル",
+   "軌道",
+   "エピサイクル",
+   "ロゼット軌道",
+   "数値積分"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-068",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 3,
+  "minutes": 30,
+  "theme": "メステル円盤の面密度と鉛直振動",
+  "topic": "メステル円盤の面密度と鉛直振動",
+  "statement": {
+   "tex": "球座標 $(r,\\theta)$ で与えられるポテンシャル\n\\[ \\Phi=v_c^2\\left[\\ln\\frac{r}{r_{\\rm ref}}+\\ln\\frac{1+|\\cos\\theta|}{2}\\right] \\]\nを考える．円筒座標を $(R,z)$ とする．\n\\begin{enumerate}\n\\item $\\theta\\ne\\pi/2$ で $\\nabla^2\\Phi=0$ を示し，$z=0$ の面を挟んだ $\\partial\\Phi/\\partial z$ の跳びから面密度 $\\Sigma(R)$ を求めよ．\n\\item 半径 $R$ 以内の円盤質量を求め，同じ $v_c$ をもつ特異等温球の半径 $R$ 内の質量 $v_c^2R/G$ と比較せよ．\n\\item 円盤面のすぐ近く（$|z|\\ll R$）で鉛直方向の力を求め，振幅 $z_0$ の小さな鉛直振動の周期 $T_z$ を求めよ．$T_z$ は $z_0$ にどう依存するか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Sigma=\\frac{v_c^2}{2\\pi GR}$ (2) $M(<R)=v_c^2R/G$ で等温球と同じ (3) $F_z=-\\frac{v_c^2}{R}{\\rm sgn}(z)$，$T_z=\\frac{4\\sqrt{2z_0R}}{v_c}\\propto\\sqrt{z_0}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 上半空間で $\\Phi=v_c^2[\\ln r+\\ln(1+\\cos\\theta)]+$const．$\\frac1{r^2}\\partial_r(r^2\\partial_r\\Phi)=v_c^2/r^2$，角度部分は $\\frac{1}{r^2\\sin\\theta}\\partial_\\theta\\left(\\sin\\theta\\frac{-\\sin\\theta}{1+\\cos\\theta}\\right)v_c^2=\\frac{v_c^2}{r^2\\sin\\theta}\\partial_\\theta(\\cos\\theta-1)=-\\frac{v_c^2}{r^2}$．和は 0．下半空間も対称．$z=0^+$ で $\\Phi\\simeq v_c^2[\\ln R-\\ln2+z/R]$ より $\\partial_z\\Phi=v_c^2/R$，$z=0^-$ で $-v_c^2/R$．ガウスの法則 $\\Delta(\\partial_z\\Phi)=4\\pi G\\Sigma$ から $\\Sigma=\\frac{2v_c^2/R}{4\\pi G}=\\frac{v_c^2}{2\\pi GR}$．\n\n(2) $M(<R)=\\int_0^R2\\pi R'\\Sigma dR'=v_c^2R/G$．球と円盤で質量分布はまったく違うのに，同じ平坦な回転曲線と同じ囲む質量を与える（ただし円盤では $v_c^2=GM(<R)/R$ は偶然の一致で，一般の円盤では成り立たない）．\n\n(3) $|z|\\ll R$ で $\\Phi\\simeq{\\rm const}+v_c^2|z|/R$，$F_z=-\\frac{v_c^2}{R}{\\rm sgn}(z)$（一定の大きさ $g=v_c^2/R=2\\pi G\\Sigma$）．$z_0$ から $0$ まで $\\sqrt{2z_0/g}$ かかるので $T_z=4\\sqrt{2z_0/g}=\\frac{4\\sqrt{2z_0R}}{v_c}$．調和振動ではなく，$T_z\\propto\\sqrt{z_0}$ で振幅が小さいほど短い．"
+   }
+  ],
+  "idea": {
+   "tex": "無限に薄い円盤のポテンシャルの折れ目をガウスの法則で読み，さらにその折れ目が円盤近傍の鉛直運動を非調和（周期∝√振幅）にすることを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "メステル円盤",
+   "ポアソン方程式",
+   "面密度",
+   "平坦な回転曲線",
+   "鉛直振動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-069",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 3,
+  "minutes": 35,
+  "theme": "タイミング法による銀河対の質量",
+  "topic": "タイミング法による銀河対の質量",
+  "statement": {
+   "tex": "互いに接近しつつある2つの大型銀河の対を，ビッグバン時に間隔0から出発した動径方向のケプラー運動（全質量 $M$）とみなす．相対距離は \\[r=A(1-\\cos\\eta),\\qquad t=B(\\eta-\\sin\\eta)\\] で表される．現在 $t_0=13.8$ Gyr，$r_0=780$ kpc，相対速度 $v_0=-110\\ \\mathrm{km/s}$（接近）とする（$1\\ \\mathrm{km/s}=1.023\\ \\mathrm{kpc/Gyr}$，$G=4.50\\times10^{-6}\\ \\mathrm{kpc^3\\,Gyr^{-2}}M_\\odot^{-1}$）．\\begin{enumerate}\\item $\\dfrac{v t}{r}=\\dfrac{\\sin\\eta(\\eta-\\sin\\eta)}{(1-\\cos\\eta)^2}$ および $GM=\\dfrac{A^3}{B^2}=\\dfrac{r^3(\\eta-\\sin\\eta)^2}{t^2(1-\\cos\\eta)^3}$ を示せ．\\item 現在の $\\eta$，全質量 $M$，最大離隔距離とその時刻，衝突（$r=0$）までの残り時間を求めよ．\\item $r_0,t_0$ を固定し，接近速度 $|v_0|$ をさまざまに変えるとき（$v_0\\le0$），推定質量の下限が $GM_{\\min}=\\pi^2r_0^3/(8t_0^2)$ であることを示し，数値を求めよ．\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) $\\eta\\approx4.20$ rad，$M\\approx4.3\\times10^{12}M_\\odot$，$r_{\\max}\\approx1.05$ Mpc（$t\\approx8.5$ Gyr），衝突まで約 3.3 Gyr　(3) $M_{\\min}\\approx6.8\\times10^{11}M_\\odot$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $v=\\dfrac{dr/d\\eta}{dt/d\\eta}=\\dfrac{A\\sin\\eta}{B(1-\\cos\\eta)}$．$A=r/(1-\\cos\\eta)$，$B=t/(\\eta-\\sin\\eta)$ を代入すれば $vt/r=\\sin\\eta(\\eta-\\sin\\eta)/(1-\\cos\\eta)^2$．エネルギー保存 $\\tfrac12v^2-GM/r=-GM/r_{\\max}$，$r_{\\max}=2A$ に代入すると $\\dfrac{A^2\\sin^2\\eta}{2B^2(1-\\cos\\eta)^2}=\\dfrac{GM}{A}\\left(\\dfrac{1}{1-\\cos\\eta}-\\dfrac12\\right)=\\dfrac{GM(1+\\cos\\eta)}{2A(1-\\cos\\eta)}$．$\\sin^2\\eta=(1-\\cos\\eta)(1+\\cos\\eta)$ を使うと $GM=A^3/B^2$．再び $A,B$ を代入して与式を得る．\n(2) $v_0t_0/r_0=(-110\\times1.023)(13.8)/780=-1.990$．接近中なので $\\pi<\\eta<2\\pi$．この区間で右辺は $0$ から $-\\infty$ へ単調減少し，数値解は $\\eta=4.200$（$\\sin\\eta=-0.8716$，$\\cos\\eta=-0.4903$）．$(\\eta-\\sin\\eta)^2/(1-\\cos\\eta)^3=7.771$ より $GM=7.771\\,r_0^3/t_0^2=1.94\\times10^7\\ \\mathrm{kpc^3Gyr^{-2}}$，$M=4.3\\times10^{12}M_\\odot$．$A=r_0/(1-\\cos\\eta)=523$ kpc，$B=t_0/(\\eta-\\sin\\eta)=2.721$ Gyr．最大離隔 $r_{\\max}=2A=1.05$ Mpc は $t=\\pi B=8.55$ Gyr，衝突は $t=2\\pi B=17.10$ Gyr で，残り $3.3$ Gyr．\n(3) $GM=r_0^3h(\\eta)/t_0^2$，$h=(\\eta-\\sin\\eta)^2/(1-\\cos\\eta)^3$．$v_0\\le0$ は $\\pi\\le\\eta<2\\pi$ に対応し，この区間で $h$ は単調増加（$\\eta\\to2\\pi$ で発散）なので，最小は $\\eta=\\pi$（ちょうど最大離隔，$v_0=0$）で $h(\\pi)=\\pi^2/8$．よって $GM_{\\min}=\\pi^2r_0^3/(8t_0^2)$，数値は $M_{\\min}=6.8\\times10^{11}M_\\odot$．接近しているという事実だけで，この質量以上が束縛に必要であり，実測の接近速度はさらに約6倍の質量を要求する．"
+   }
+  ],
+  "idea": {
+   "tex": "Birkhoff の定理で銀河対を閉じた小宇宙とみなすと，現在の距離・速度・宇宙年齢から質量が決まり，接近しているだけで質量に下限が付く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "タイミング法",
+   "局所群",
+   "ケプラー運動",
+   "サイクロイド",
+   "暗黒物質"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-070",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 3,
+  "minutes": 30,
+  "theme": "流出を伴う箱モデルとG型矮星問題",
+  "topic": "流出を伴う箱モデルとG型矮星問題",
+  "statement": {
+   "tex": "初期に金属量0のガス $M_{g0}$ だけからなる系で星が形成される．瞬時リサイクル近似を用い，正味に星へ固定される質量を $dM_s$，その際に新たに放出される金属を $y\\,dM_s$（収率 $y$ 一定）とする．さらに星形成に比例したガス流出 $\\eta\\,dM_s$（流出ガスの金属量は現在のガスと同じ）があり，ガスの流入は無い．\\begin{enumerate}\\item ガスの金属量が $Z=\\dfrac{y}{1+\\eta}\\ln\\dfrac{M_{g0}}{M_g}$ となることを示せ．\\item 現在のガス金属量を $Z_0$ とし，金属量 $Z$ 未満の星の割合 $M_s(<Z)/M_s(<Z_0)$ を求めよ．また $dM_s/d\\log Z$ が最大となる $Z$ を求めよ（$Z_0$ は十分大きいとする）．\\item 閉じた箱（$\\eta=0$）で $Z_0=y$ のとき，および $\\eta=1.5$ で $Z_0=y$ のとき，$Z<Z_0/4$ の星の割合を求めよ．流出によって「金属量の低い長寿命星が多すぎる」問題は緩和されるか．\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) $\\dfrac{1-e^{-Z/y_{\\rm eff}}}{1-e^{-Z_0/y_{\\rm eff}}}$，$y_{\\rm eff}=y/(1+\\eta)$；最大は $Z=y_{\\rm eff}$　(3) 閉じた箱 0.35，$\\eta=1.5$ で 0.51；緩和されない（むしろ悪化）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ガス質量：$dM_g=-(1+\\eta)dM_s$．ガス中の金属：$d(ZM_g)=y\\,dM_s-Z\\,dM_s-\\eta Z\\,dM_s$．左辺 $=M_gdZ+Z\\,dM_g=M_gdZ-(1+\\eta)Z\\,dM_s$ なので $M_gdZ=y\\,dM_s=-\\dfrac{y}{1+\\eta}dM_g$．積分して $Z=\\dfrac{y}{1+\\eta}\\ln\\dfrac{M_{g0}}{M_g}$．\n(2) 金属量 $Z$ に達するまでにできた星は $M_s(<Z)=\\dfrac{M_{g0}-M_g}{1+\\eta}=\\dfrac{M_{g0}}{1+\\eta}\\left(1-e^{-Z/y_{\\rm eff}}\\right)$（星の金属量は形成時のガス金属量）．よって比は $\\dfrac{1-e^{-Z/y_{\\rm eff}}}{1-e^{-Z_0/y_{\\rm eff}}}$．$\\dfrac{dM_s}{d\\ln Z}=Z\\dfrac{dM_s}{dZ}\\propto Ze^{-Z/y_{\\rm eff}}$ は $Z=y_{\\rm eff}$ で最大．\n(3) 閉じた箱：$y_{\\rm eff}=y$，$Z_0/y_{\\rm eff}=1$ で割合 $=\\dfrac{1-e^{-1/4}}{1-e^{-1}}=0.35$（現在のガス割合 $\\mu=e^{-1}=0.37$）．流出あり：$y_{\\rm eff}=0.4y$，$Z_0/y_{\\rm eff}=2.5$ で割合 $=\\dfrac{1-e^{-0.625}}{1-e^{-2.5}}=0.51$．太陽近傍で観測される低金属量の長寿命星の割合は数\\%程度なので，どちらも過大である．流出は実効収率を下げ，同じ $Z_0$ に達するのにより多くのガスを消費するため分布の低金属側をむしろ増やす．問題の解決には金属量の低いガスの流入（降着）や前もった金属汚染が必要である．"
+   }
+  ],
+  "idea": {
+   "tex": "比例流出は実効収率 $y/(1+\\eta)$ を下げるだけで分布の形を変えず，G型矮星問題を解かない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "化学進化",
+   "閉じた箱モデル",
+   "実効収率",
+   "G型矮星問題",
+   "金属量分布"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-071",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 3,
+  "minutes": 25,
+  "theme": "2体緩和時間と重い摂動体の上限",
+  "topic": "2体緩和時間と重い摂動体の上限",
+  "statement": {
+   "tex": "全質量 $M=10^{11}M_\\odot$，半径 $R=10$ kpc，典型速度 $v=200$ km/s の球状の恒星系を考える．2体緩和時間を $t_{\\rm relax}\\simeq\\dfrac{N}{8\\ln N}t_{\\rm cross}$（$N$ は構成粒子数，$t_{\\rm cross}=R/v$）で見積もる．\\begin{enumerate}\\item 系を構成する粒子が (a) $1M_\\odot$ の恒星，(b) $10^6M_\\odot$ の球状星団 のそれぞれについて $t_{\\rm relax}$ を求め，どちらが速く緩和するか，その理由を述べよ．\\item 系の質量の大部分（暗黒物質）が質量 $m$ の重い天体（例：ブラックホール）でできているとする．宇宙年齢 $13.8$ Gyr の間に系が2体緩和しないためには，$m$ はおよそいくら以下でなければならないか．\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $t_{\\rm cross}\\approx49$ Myr；(a) $\\approx2\\times10^{16}$ 年，(b) $\\approx53$ Gyr．星団からなる系の方が速く緩和する　(2) $m\\lesssim4\\times10^6M_\\odot$（$N\\gtrsim2\\times10^4$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $1$ km/s $=1.023$ pc/Myr より $t_{\\rm cross}=10^4\\ \\mathrm{pc}/(204.5\\ \\mathrm{pc/Myr})=48.9$ Myr．(a) $N=10^{11}$，$8\\ln N=202.6$，$t_{\\rm relax}=4.94\\times10^8\\times48.9$ Myr $=2.4\\times10^{16}$ 年．(b) $N=10^5$，$8\\ln N=92.1$，$t_{\\rm relax}=1086\\times48.9$ Myr $=53$ Gyr．全質量と大きさが同じなら速度（軌道の時間尺度）は同じだが，1回の遭遇による速度変化は摂動体の質量 $m$ に比例し，その2乗和は $Nm^2\\propto Mm$ に比例する．したがって粒子が重く少ないほど速く緩和する（$t_{\\rm relax}/t_{\\rm cross}\\propto N/\\ln N$）．\n(2) $\\dfrac{N}{8\\ln N}\\cdot48.9\\ \\mathrm{Myr}=13.8$ Gyr，すなわち $N/\\ln N=2258$ を解くと $N=2.26\\times10^4$，$m=M/N=4.4\\times10^6M_\\odot$．これより重い天体が暗黒物質の主成分なら，宇宙年齢の間に恒星円盤などが加熱・緩和されてしまうので，銀河の構造から暗黒物質粒子（天体）の質量に上限が付く．"
+   }
+  ],
+  "idea": {
+   "tex": "緩和時間は構成粒子数 $N$ だけで $t_{\\rm cross}$ に対して決まり，逆に緩和していないという事実から暗黒物質を担う天体の質量に上限が付く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "2体緩和",
+   "緩和時間",
+   "球状星団",
+   "暗黒物質",
+   "クーロン対数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-072",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 3,
+  "minutes": 35,
+  "theme": "ガン・ピーターソン光学的深さの赤方偏移依存",
+  "topic": "ガン・ピーターソン光学的深さの赤方偏移依存",
+  "statement": {
+   "tex": "クエーサーのスペクトル中で，銀河間の中性水素がライマン $\\alpha$ 線（静止系振動数 $\\nu_\\alpha$，波長 $121.6$ nm）を共鳴吸収する．吸収断面積を $\\sigma(\\nu)=\\sigma_\\alpha\\delta(\\nu-\\nu_\\alpha)$（$\\sigma_\\alpha=\\pi e^2 f_\\alpha/(m_ec)$，cgs，$f_\\alpha=0.416$）とし，固有速度は無視する．宇宙論パラメータは平坦 ΛCDM で $\\Omega_m=0.3$, $\\Omega_\\Lambda=0.7$, $h=0.7$, $\\Omega_bh^2=0.022$，ヘリウム質量比 $Y=0.24$ とする．\n\\begin{enumerate}\n\\item 観測振動数 $\\nu_0=\\nu_\\alpha/(1+z)$ での光学的深さが $\\tau(z)=\\dfrac{\\sigma_\\alpha c\\,n_{\\rm HI}(z)}{\\nu_\\alpha H(z)}$ となることを導け．さらに，銀河間水素がすべて中性だった場合の $\\tau$ を $z=6$ で数値評価せよ．\n\\item 銀河間ガスが一様な紫外背景で光電離され，光電離率 $\\Gamma$ と温度 $T$ が一定のまま光電離平衡（ほぼ完全電離）にあるとする．このとき $\\tau\\propto(1+z)^6/H(z)$ となることを示せ．\n\\item $z=3$ で $\\tau=1$ であったとする．(a) $z=3$ での中性水素の割合 $x_{\\rm HI}=n_{\\rm HI}/n_{\\rm H}$ を求めよ．(b) $\\Gamma, T$ が一定のままなら $\\tau=5$ になる赤方偏移を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\tau_{\\rm GP}(z=6)\\approx3.7\\times10^5$．　(2) 証明（解説参照）．　(3)(a) $x_{\\rm HI}\\approx6.3\\times10^{-6}$，(b) $z\\approx4.7$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 光子が時刻 $t$ に持つ振動数は $\\nu=\\nu_0(1+z(t))$．光学的深さは\n\\[ \\tau=\\int n_{\\rm HI}\\,\\sigma_\\alpha\\,\\delta(\\nu_0(1+z)-\\nu_\\alpha)\\,c\\,dt,\\qquad dt=-\\frac{dz}{(1+z)H(z)}. \\]\n$\\delta(\\nu_0(1+z)-\\nu_\\alpha)=\\delta(z-z_\\alpha)/\\nu_0$（$1+z_\\alpha=\\nu_\\alpha/\\nu_0$）を使うと\n\\[ \\tau=\\frac{n_{\\rm HI}\\sigma_\\alpha c}{\\nu_0(1+z)H(z)}=\\frac{\\sigma_\\alpha c\\,n_{\\rm HI}(z)}{\\nu_\\alpha H(z)} . \\]\n数値：$\\sigma_\\alpha=0.0110\\ {\\rm cm^2\\,Hz}$，$\\nu_\\alpha=2.47\\times10^{15}$ Hz．水素数密度は $n_{\\rm H}(z)=(1-Y)\\Omega_b\\rho_c/m_{\\rm H}\\,(1+z)^3=1.88\\times10^{-7}(1+z)^3\\ {\\rm cm^{-3}}$．$H(z)=H_0\\sqrt{\\Omega_m(1+z)^3+\\Omega_\\Lambda}$，$H_0=2.27\\times10^{-18}\\,{\\rm s^{-1}}$．$z=6$ では $n_{\\rm H}=6.4\\times10^{-5}\\ {\\rm cm^{-3}}$，$H=2.3\\times10^{-17}\\,{\\rm s^{-1}}$ となり\n\\[ \\tau_{\\rm GP}(6)\\approx3.7\\times10^5 . \\]\n完全中性なら吸収は飽和する．\n\n(2) 平衡条件は $\\Gamma n_{\\rm HI}=\\alpha(T)n_en_p\\simeq\\alpha(T)n_{\\rm H}^2$（ほぼ完全電離で $n_e\\simeq n_p\\simeq n_{\\rm H}$，ヘリウムの電子は定数因子として吸収）．よって $n_{\\rm HI}\\propto n_{\\rm H}^2\\alpha(T)/\\Gamma\\propto(1+z)^6$．(1) の結果に入れると $\\tau\\propto(1+z)^6/H(z)$．物質優勢の高赤方偏移では $H\\propto(1+z)^{3/2}$ なので $\\tau\\propto(1+z)^{4.5}$．\n\n(3)(a) $\\tau=x_{\\rm HI}\\,\\tau_{\\rm GP}$ で，$z=3$ では $\\tau_{\\rm GP}(3)=1.59\\times10^5$．よって $x_{\\rm HI}=1/\\tau_{\\rm GP}(3)\\approx6.3\\times10^{-6}$．\n(b) $\\dfrac{(1+z)^6/H(z)}{4^6/H(3)}=5$ を数値的に解くと $z\\approx4.71$（$(1+z)^{4.5}$ 近似でも $1+z=4\\cdot5^{1/4.5}$，$z\\approx4.72$）．中性水素の割合がごく小さくても吸収は急速に強くなり，$z\\sim6$ 付近で「ガン・ピーターソンの谷」が現れることがわかる．"
+   }
+  ],
+  "idea": {
+   "tex": "光学的深さを $n_{\\rm HI}/H$ で表し，光電離平衡での $(1+z)^6/H$ スケーリングから，わずかな中性割合でも高赤方偏移で吸収が急増することを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ガン・ピーターソン効果",
+   "ライマンα",
+   "光電離平衡",
+   "銀河間物質",
+   "再電離"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-073",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 3,
+  "minutes": 35,
+  "theme": "NFW 型のダークマターハロー：回転速度は r = 2.16β で最大，β = 20 kpc，v_max = 200 km/s なら 100 kpc 内に 8×10¹¹ M☉",
+  "topic": "NFW 型のダークマターハロー：回転速度は r = 2.16β で最大，β = 20 kpc，v_max = 200 km/s なら 100 kpc 内に 8×10¹¹ M☉",
+  "statement": {
+   "tex": "ハローの密度が $\\rho(r)=\\frac{\\alpha}{r(\\beta+r)^2}$ である．\n\\begin{enumerate}\n\\item 半径 $r$ 内の質量 $m(r)$ を求めよ．\n\\item 円運動の速さが最大になる $r$ を $\\beta$ で表せ．\n\\item $\\beta=20$ kpc，最大の速さ $200$ km/s のとき，$\\alpha$ と $100$ kpc 内の質量を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $4\\pi\\alpha\\left[\\ln\\left(1+\\frac r\\beta\\right)-\\frac r{r+\\beta}\\right]$　(2) $r=2.163\\beta$　(3) $\\alpha=1.36\\times10^{41}$ kg，$8.2\\times10^{11}M_\\odot$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $x=r/\\beta$ として $\\frac{\\ln(1+x)-x/(1+x)}x$ の最大（値 $0.2162$）を数値で求める．(3) $v_{\\max}^2=\\frac{4\\pi G\\alpha}{\\beta}\\times0.2162$．"
+   }
+  ],
+  "idea": {
+   "tex": "平らな回転曲線は $\\rho\\propto r^{-2}$，NFW 型では内側で上がり外側で下がる．原題の密度分布から回転曲線を求めさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $r$：2.163β\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ダークマター",
+   "回転曲線",
+   "NFWプロファイル"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false
@@ -709,6 +3603,58 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-04-074",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-104",
+  "level": 4,
+  "minutes": 40,
+  "theme": "一様円盤の縁の外側の円軌道不安定",
+  "topic": "一様円盤の縁の外側の円軌道不安定",
+  "statement": {
+   "tex": "面密度 $\\Sigma$ 一定，半径 $a$ の無限に薄い一様円盤（質量 $M_d=\\pi a^2\\Sigma$）の円盤面内（$R>a$）を運動する試験粒子を考える．円盤面内のポテンシャルは $R>a$ で \\[\\Phi(R)=-4G\\Sigma R\\left[E(k)-(1-k^2)K(k)\\right],\\quad k=a/R\\] （$K,E$ は母数 $k$ の第1種・第2種完全楕円積分）である．\\begin{enumerate}\\item 円軌道の角速度 $\\Omega(R)$ と比角運動量 $L=R^2\\Omega$ について，エピサイクル振動数が $\\kappa^2=\\dfrac{1}{R^3}\\dfrac{dL^2}{dR}$ と書けることを示し，$\\kappa^2<0$ の意味を述べよ．\\item 縁の直外 $R\\to a+0$ では円盤による動径方向の力が $\\ln(R-a)$ のように発散する．このことから縁の直外に $\\kappa^2<0$ の帯が必ず存在することを示し，$\\kappa^2>0$ となる最小半径 $R_{\\min}/a$ を数値的に求めよ．\\item 中心に質量 $10M_d$ の点質量を加えたときの $R_{\\min}/a$ を求めよ．実在の銀河円盤でこの不安定帯が問題にならない理由を述べよ．\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）；$\\kappa^2<0$ なら円軌道は動径方向に不安定（角運動量が外向きに減少）　(2) 証明（解説参照），$R_{\\min}\\approx1.29a$　(3) $R_{\\min}\\approx1.045a$；実在の円盤は縁が滑らかに減衰し，力の対数発散が無いため"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Omega^2=\\Phi'/R$，$\\kappa^2=R\\,d\\Omega^2/dR+4\\Omega^2$．$L^2=R^4\\Omega^2$ より $\\frac{1}{R^3}\\frac{dL^2}{dR}=4\\Omega^2+R\\frac{d\\Omega^2}{dR}=\\kappa^2$．$\\kappa^2<0$ では動径方向の摂動が指数的に成長する（レイリーの条件：比角運動量が外向きに減少する回転は不安定）．\n(2) 縁の直外で $\\Phi'(R)\\simeq-C\\ln(R-a)+$有界（$C>0$）なので $\\Omega^2\\simeq-(C/a)\\ln(R-a)\\to+\\infty$，$R\\,d\\Omega^2/dR\\simeq-C/(R-a)\\to-\\infty$．後者は $4\\Omega^2$ の対数発散より強いので $\\kappa^2\\to-\\infty$，すなわち縁の直外に必ず不安定帯がある．単位 $G\\Sigma=a=1$ で与式を数値微分すると $\\kappa^2(1.1)=-7.4$，$\\kappa^2(1.2)=-1.2$，$\\kappa^2(1.5)=+0.51$ で，根は $R_{\\min}=1.288a$．（$R=1.5a$ での力 $\\Phi'=1.726$ は円盤上の直接数値積分と一致．）\n(3) 点質量は $\\Omega^2$ に滑らかな $10M_d G/R^3=10\\pi/R^3$ を加え，$\\kappa^2$ に $+10\\pi/R^3$（ケプラーで $\\kappa=\\Omega$）を加える．対数発散は消えないので帯は残るが，$\\kappa^2=0$ は $R_{\\min}=1.045a$ に縮む．実在の円盤は指数関数的に滑らかに減衰する縁をもち，力は発散しない．さらに暗黒物質ハローや中心集中した質量が回転曲線を支配し $L$ は外向きに増加するので，$\\kappa^2<0$ の帯は生じない．"
+   }
+  ],
+  "idea": {
+   "tex": "鋭い縁をもつ自己重力円盤では縁の外側で比角運動量が外向きに減少し，円軌道が必ず不安定になる帯ができる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "エピサイクル振動数",
+   "レイリー条件",
+   "円盤ポテンシャル",
+   "楕円積分",
+   "回転曲線"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false

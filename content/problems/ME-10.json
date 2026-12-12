@@ -100,6 +100,57 @@
   }
  },
  {
+  "id": "ME-04-103",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 0,
+  "minutes": 15,
+  "theme": "異なる初期条件で見た放物運動",
+  "topic": "異なる初期条件で見た放物運動",
+  "statement": {
+   "tex": "水平な直線レール上を一定の速さ $v=4.0\\ \\mathrm{m/s}$ で走る平らな台車の上で，人が床の高さからボールを投げる．投げる速さは台車に対して $w=5.0\\ \\mathrm{m/s}$ で，向きは台車の進行方向と逆向きの水平方向から角度 $\\theta$ だけ上向きである．空気抵抗は無視し，$g=9.8\\ \\mathrm{m/s^2}$ とする．\n\\begin{enumerate}\n\\item 地上の観測者からはボールが鉛直に上下するだけに見えた．$\\theta$ を求めよ．\n\\item 最高点の高さと滞空時間を求めよ．両方の系で同じになることを確かめよ．\n\\item 台車上の観測者から見たボールの着地点は投げた点からどれだけ離れているか．地上系で計算した着地点（投げた地点の真上）と矛盾しない理由を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\cos\\theta=0.8$，$\\theta\\approx36.9^\\circ$　(2) 高さ $0.46\\ \\mathrm m$，滞空時間 $0.61\\ \\mathrm s$　(3) 進行方向と逆向きに $2.4\\ \\mathrm m$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 地上系の水平速度は $v-w\\cos\\theta$（進行方向を正）．これが0なので $\\cos\\theta=v/w=0.8$，$\\theta\\approx36.9^\\circ$．\n\n(2) 鉛直速度はガリレイ変換で変わらず $w\\sin\\theta=3.0\\ \\mathrm{m/s}$．最高点の高さ $h=(3.0)^2/(2\\times9.8)\\approx0.46\\ \\mathrm m$，滞空時間 $T=2\\times3.0/9.8\\approx0.61\\ \\mathrm s$．加速度 $-g$ と鉛直方向の初速度がどちらの系でも同じなので，両方の値は一致する．\n\n(3) 台車系では水平速度 $-w\\cos\\theta=-4.0\\ \\mathrm{m/s}$ の放物運動なので，着地点は投げた点から後方に $4.0\\times0.612\\approx2.4\\ \\mathrm m$．地上系ではボールは同じ場所に落ちるが，その間に台車が前方へ $vT\\approx2.4\\ \\mathrm m$ 進むので，台車上では投げた点の後方 $2.4\\ \\mathrm m$ に落ちる．両系で運動方程式は同じで，違うのは初速度（初期条件）だけである．"
+   }
+  ],
+  "idea": {
+   "tex": "ガリレイ変換は加速度を変えず初期速度だけを変えるので，系によって軌跡の形は違っても，鉛直運動と事象の一致は保たれる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ガリレイ変換",
+   "放物運動",
+   "相対速度",
+   "初期条件"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "ME-04-008",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -651,6 +702,259 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-104",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 1,
+  "minutes": 20,
+  "theme": "加速するエレベーター内の落下と地上系",
+  "topic": "加速するエレベーター内の落下と地上系",
+  "statement": {
+   "tex": "床から天井までの高さ $h=3.0\\ \\mathrm{m}$ のエレベーターが上向きに加速度 $a=2.0\\ \\mathrm{m/s^2}$ で加速している．上向きの速さが $u=2.5\\ \\mathrm{m/s}$ になった瞬間，天井からボルトが外れた．$g=9.8\\ \\mathrm{m/s^2}$ とし，空気抵抗は無視する．\n\\begin{enumerate}\n\\item ボルトが床に当たるまでの時間を求めよ．\n\\item その間のボルトの変位を，建物に固定した座標系で求めよ（上向きを正）．\n\\item ボルトが外れた瞬間の高さ（建物に対して）とちょうど同じ高さで床に当たるための $u$ を，$h,a,g$ で表して数値を求めよ．また，そのときボルトは床に当たる瞬間に建物に対してどちら向きに動いているか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $t=\\sqrt{2h/(g+a)}\\approx0.713\\ \\mathrm{s}$　(2) $ut-\\tfrac12gt^2\\approx-0.71\\ \\mathrm{m}$（0.71 m 下）　(3) $u=\\tfrac{g}{2}\\sqrt{2h/(g+a)}\\approx3.49\\ \\mathrm{m/s}$，下向き（速さ $u$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) エレベーター系では，ボルトは外れた瞬間に相対速度 0 で，相対加速度は下向きに $g+a$（慣性力を含む）．$h=\\tfrac12(g+a)t^2$ より\n\\[ t=\\sqrt{\\frac{2h}{g+a}}=\\sqrt{\\frac{6.0}{11.8}}\\approx0.713\\ \\mathrm{s}. \\]\n（建物系で床 $y_f=-h+ut+\\tfrac12at^2$，ボルト $y_b=ut-\\tfrac12gt^2$ とおいて $y_b=y_f$ を解いても同じ．）\n\n(2) 建物系でボルトは初速 $u$ 上向きの放物運動なので\n\\[ \\Delta y=ut-\\tfrac12gt^2=2.5(0.713)-4.9(0.713)^2\\approx1.78-2.49=-0.71\\ \\mathrm{m}. \\]\n\n(3) $\\Delta y=0$ より $u=\\tfrac12gt=\\dfrac g2\\sqrt{\\dfrac{2h}{g+a}}=4.9\\times0.713\\approx3.49\\ \\mathrm{m/s}$．このとき建物系でのボルトの速度は $u-gt=u-2u=-u$，つまり下向きに速さ $u$ で床に当たる（鉛直投げ上げの対称性）．"
+   }
+  ],
+  "idea": {
+   "tex": "エレベーター系では落下時間が初速に依存しないが，建物系での変位は初速に依存し，対称性から元の高さに戻る条件が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "慣性系",
+   "非慣性系",
+   "慣性力",
+   "相対運動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-105",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 1,
+  "minutes": 20,
+  "theme": "流れより遅い舟の最小流され距離",
+  "topic": "流れより遅い舟の最小流され距離",
+  "statement": {
+   "tex": "幅 $W=800\\ \\mathrm m$ のまっすぐな川を，水に対して速さ $u=0.50\\ \\mathrm{m/s}$ で漕げる舟で横断する．\n\\begin{enumerate}\n\\item 流速が一様で $w=1.0\\ \\mathrm{m/s}$ のとき，舟の向き（水に対する速度の向き）を岸に垂直な方向から上流側へ角 $\\theta$ だけ傾ける．対岸に着くまでに下流へ流される距離 $D(\\theta)$ を求めよ．\n\\item $D$ を最小にする $\\theta$ と，そのときの $D_{\\min}$，横断時間を求めよ．岸に垂直に漕ぐ場合（$\\theta=0$）と比べよ．\n\\item 流速が岸からの距離 $y$ によって $w(y)=4w_0\\,y(W-y)/W^2$（$w_0=1.0\\ \\mathrm{m/s}$，中央で最大）と変わる場合に，岸に垂直に漕ぎ続けたときに流される距離を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $D(\\theta)=W\\dfrac{w-u\\sin\\theta}{u\\cos\\theta}$　(2) $\\sin\\theta=u/w$ より $\\theta=30^\\circ$，$D_{\\min}=W\\sqrt{w^2-u^2}/u\\approx1.39\\times10^3\\ \\mathrm m$，時間 $\\approx1.85\\times10^3\\ \\mathrm s$（垂直に漕ぐと $1600\\ \\mathrm m$，$1600\\ \\mathrm s$）　(3) $\\dfrac{2w_0W}{3u}\\approx1.07\\times10^3\\ \\mathrm m$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 岸に沿って下流を $x$，横断方向を $y$ とする．岸から見た速度は $v_x=w-u\\sin\\theta$，$v_y=u\\cos\\theta$．横断時間は $W/(u\\cos\\theta)$ なので $D=W\\dfrac{w-u\\sin\\theta}{u\\cos\\theta}$．\n(2) $\\dfrac{dD}{d\\theta}=\\dfrac{W}{u}\\cdot\\dfrac{-u\\cos^2\\theta+(w-u\\sin\\theta)\\sin\\theta}{\\cos^2\\theta}=\\dfrac{W}{u}\\cdot\\dfrac{w\\sin\\theta-u}{\\cos^2\\theta}=0$ より $\\sin\\theta=u/w=1/2$，$\\theta=30^\\circ$．\n\\[ D_{\\min}=W\\frac{w-u^2/w}{u\\sqrt{1-u^2/w^2}}=\\frac{W\\sqrt{w^2-u^2}}{u}=800\\times\\frac{0.866}{0.5}\\approx1386\\ \\mathrm m. \\]\n横断時間は $W/(u\\cos30^\\circ)\\approx1848\\ \\mathrm s$．$\\theta=0$ なら $D=Ww/u=1600\\ \\mathrm m$，時間は $1600\\ \\mathrm s$．上流に向けると時間はかかるが，流される距離は短くなる．（$u<w$ なので，流される距離を0にはできない．）\n(3) $dx/dy=w(y)/u$ を積分して $D=\\dfrac1u\\int_0^W\\dfrac{4w_0y(W-y)}{W^2}dy=\\dfrac{4w_0}{uW^2}\\cdot\\dfrac{W^3}{6}=\\dfrac{2w_0W}{3u}\\approx1067\\ \\mathrm m$．"
+   }
+  ],
+  "idea": {
+   "tex": "流れが漕ぐ速さより速いとき，流される距離を最小にする向きは $\\sin\\theta=u/w$ で決まる．流速分布があっても，流される距離は平均流速で決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $D(\\theta)$：W(w-u sin(θ))/(u cos(θ))\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "相対速度",
+   "ベクトル合成",
+   "最適化",
+   "川渡り"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-106",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 1,
+  "minutes": 20,
+  "theme": "加速するエレベーター内の投げ上げ（逆問題）",
+  "topic": "加速するエレベーター内の投げ上げ（逆問題）",
+  "statement": {
+   "tex": "鉛直方向に一定の加速度 $a$（上向きを正）で運動するエレベーターの中で，人がエレベーターに対して真上に球を投げ上げ，再び同じ高さで受け取った．エレベーター内で測ると，投げてから受け取るまでの時間は $t_1$，投げた点から最高点までの高さは $H$ であった．$g=9.8\\ \\mathrm{m/s^2}$ とする．\n\\begin{enumerate}\n\\item 相対初速度 $v$ と加速度 $a$ を $t_1,\\ H,\\ g$ で表せ．\n\\item $t_1=0.80\\ \\mathrm s$，$H=0.60\\ \\mathrm m$ のとき $v$ と $a$ を求め，エレベーターの運動について何がいえるか述べよ．\n\\item (2) の場合，投げた瞬間のエレベーターの速度が上向き $u$ であったとする．受け取る瞬間に，地上から見て球がまだ上昇しているための $u$ の条件を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $v=\\dfrac{4H}{t_1}$，$a=\\dfrac{8H}{t_1^2}-g$　(2) $v=3.0\\ \\mathrm{m/s}$，$a=-2.3\\ \\mathrm{m/s^2}$（下向きの加速度）　(3) $u>4.84\\ \\mathrm{m/s}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) エレベーターとともに動く座標系では，球には $-m(g+a)$ の力（重力＋見かけの力）が働くので，実効重力加速度 $g'=g+a$ の投げ上げになる．\n\\[ t_1=\\frac{2v}{g'},\\qquad H=\\frac{v^2}{2g'}. \\]\n$H/t_1=v/4$ より $v=4H/t_1$，これを代入して $g'=2v/t_1=8H/t_1^2$，$a=\\dfrac{8H}{t_1^2}-g$．\n\n(2) $v=4\\times0.60/0.80=3.0\\ \\mathrm{m/s}$，$g'=8\\times0.60/0.64=7.5\\ \\mathrm{m/s^2}$，$a=7.5-9.8=-2.3\\ \\mathrm{m/s^2}$．加速度は下向きで，エレベーターは上昇しながら減速しているか，下降しながら加速している．\n\n(3) 地上から見た球の速度は $u+v-gt$．$t=t_1$ で正であるためには $u>gt_1-v=9.8\\times0.80-3.0=4.84\\ \\mathrm{m/s}$．"
+   }
+  ],
+  "idea": {
+   "tex": "加速系では重力を $g+a$ に置き換えた投げ上げとなり，滞空時間と最高点の 2 量から初速と加速度を同時に決められる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "並進加速度系",
+   "見かけの力",
+   "投げ上げ",
+   "逆問題"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-107",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 1,
+  "minutes": 20,
+  "theme": "加速する列車内での落下と投射",
+  "topic": "加速する列車内での落下と投射",
+  "statement": {
+   "tex": "水平な直線レール上を一定の加速度 $a$ で進む列車の中で，床からの高さ $h$ の点 P から物体を放す．重力加速度を $g$ とする．\n\\begin{enumerate}\n\\item 物体を列車に対して静かに放すとき，列車内から見た軌跡は直線であることを示し，その鉛直からの傾きを求めよ．\n\\item P の真下の床の点に落とすには，物体を列車に対して進行方向に水平な速さ $u$ で投げればよい．$u$ を求めよ．\n\\item (2) の場合，物体が P の鉛直線から進行方向にもっとも離れるときの距離を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 後方に $\\tan^{-1}(a/g)$ 傾いた直線　(2) $u=a\\sqrt{\\dfrac{h}{2g}}$　(3) $\\dfrac{ah}{4g}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "列車とともに動く系で進行方向に $x$，鉛直上向きに $y$ をとり，P を $(0,h)$ とする．見かけの力 $-ma$ が働くので $\\ddot x=-a$，$\\ddot y=-g$．\n\n(1) 初速 0 なら $x=-\\frac12at^2$，$y=h-\\frac12gt^2$．$x/(h-y)=-a/g$ で一定なので，軌跡は後方へ鉛直から $\\tan^{-1}(a/g)$ 傾いた直線（実効重力の方向）．\n\n(2) $x=ut-\\frac12at^2$．床に着く時刻は $t_f=\\sqrt{2h/g}$ で $x=0$ となるには $u=\\frac12at_f=a\\sqrt{\\dfrac h{2g}}$．\n\n(3) $\\dot x=u-at=0$ となる $t=u/a=t_f/2$ で $x$ は最大で，$x_{\\max}=\\dfrac{u^2}{2a}=\\dfrac{a^2h/(2g)}{2a}=\\dfrac{ah}{4g}$．これは静かに放したときの後方へのずれ $ah/g$ のちょうど $1/4$ である．"
+   }
+  ],
+  "idea": {
+   "tex": "列車系では実効重力が傾いた一様重力場となり，静かに放せば直線落下，前方に投げれば元の点に戻る放物運動になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $u$：a sqrt(h/(2g))\n(3) ah/(4g)"
+  },
+  "methods": [],
+  "tags": [
+   "並進加速度系",
+   "見かけの力",
+   "放物運動"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-108",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 1,
+  "minutes": 20,
+  "theme": "振動する台の上の体重計",
+  "topic": "振動する台の上の体重計",
+  "statement": {
+   "tex": "鉛直方向に周期 $T$，振幅 $A$ で単振動する水平な台の上に体重計を置き，人が乗っている．$g=9.8\\ \\mathrm{m/s^2}$ とする．\n\\begin{enumerate}\n\\item 台の振動の中心からの変位を $y$（上向き正）とするとき，体重計の読み $N$ を人の真の重さ $W$ と $y$ で表せ．\n\\item 読みの最大値が $900\\ \\mathrm N$，最小値が $500\\ \\mathrm N$，$T=2.0\\ \\mathrm s$ であった．$W$ と $A$ を求めよ．\n\\item 読みの 1 周期にわたる時間平均は $W$ に等しいことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $N=W\\left(1-\\dfrac{4\\pi^2}{gT^2}y\\right)$　(2) $W=700\\ \\mathrm N$，$A\\approx0.28\\ \\mathrm m$　(3) 証明（解説参照）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 台の加速度は単振動より $\\ddot y=-\\omega^2y$（$\\omega=2\\pi/T$）．台とともに動く系では見かけの力 $-m\\ddot y=m\\omega^2y$ が働き，つりあい $N-mg+m\\omega^2y=0$ より $N=m(g-\\omega^2y)$．$W=mg$ より\n\\[ N=W\\left(1-\\frac{\\omega^2}{g}y\\right)=W\\left(1-\\frac{4\\pi^2}{gT^2}y\\right). \\]\n読みは変位に比例して変わり，最下点 $y=-A$ で最大，最上点 $y=A$ で最小．\n\n(2) $N_{\\max}=W(1+\\omega^2A/g)$，$N_{\\min}=W(1-\\omega^2A/g)$．\n\\[ W=\\frac{N_{\\max}+N_{\\min}}2=700\\ \\mathrm N,\\qquad \\frac{\\omega^2A}{g}=\\frac{N_{\\max}-N_{\\min}}{N_{\\max}+N_{\\min}}=\\frac27. \\]\n$A=\\dfrac27\\cdot\\dfrac{gT^2}{4\\pi^2}=\\dfrac27\\times\\dfrac{9.8\\times4.0}{39.48}\\approx0.28\\ \\mathrm m$．\n\n(3) $y=A\\cos(\\omega t+\\varphi)$ の 1 周期平均は 0 なので，$\\langle N\\rangle=W$．台は平均として静止しているので，体重計が与える力積の平均は重力とつりあう．"
+   }
+  ],
+  "idea": {
+   "tex": "台の系では見かけの力 $-m\\ddot y=m\\omega^2y$ により読みは変位に比例して変化し，最大・最小から真の重さと振幅が逆算できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $N$：W(1-(4π^2/(gT^2))y)\n(2) 記述\n(3) 証明"
+  },
+  "methods": [],
+  "tags": [
+   "並進加速度系",
+   "単振動",
+   "見かけの重さ"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
    "origin": "derived",
    "rights": "unverified"
   },
@@ -3293,6 +3597,1910 @@
   }
  },
  {
+  "id": "ME-04-109",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 30,
+  "theme": "腕を引き寄せる回転体と見かけの力",
+  "topic": "腕を引き寄せる回転体と見かけの力",
+  "statement": {
+   "tex": "鉛直軸のまわりに自由に回転できる台（軸まわりの慣性モーメント $I_0$）に，質量の無視できる2本の腕が水平に取り付けられ，その先端に質量 $m$ のおもりが軸から等距離 $r$ の位置についている（軸対称に配置）．はじめ $r=R$，角速度 $\\omega_0$ で回転しており，時刻 $t=0$ から台に内蔵された機構で両方のおもりを一定の速さ $u$ で軸に向かって引き寄せる（$r=R-ut$）．摩擦・空気抵抗は無視する．\n\\begin{enumerate}\n\\item 角速度 $\\omega$ を $r$ の関数として求めよ．\n\\item 台とともに回転する座標系では，おもりは動径方向にしか動かない．この系でおもりに働くコリオリ力と，角速度の時間変化によって生じる見かけの力（オイラー力）を考え，腕がおもりに及ぼす方位角方向の力 $F_\\varphi$ を $r$ の関数として求めよ．$I_0=0$ のとき $F_\\varphi$ がどうなるかも述べよ．\n\\item $I_0=2mR^2$ のとき，$r=R$ から $r=R/2$ まで引き寄せる間に機構がする仕事を $m,R,\\omega_0$ で表せ．また終状態の角速度を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega=\\dfrac{(I_0+2mR^2)\\omega_0}{I_0+2mr^2}$　(2) $F_\\varphi=-\\dfrac{2muLI_0}{(I_0+2mr^2)^2}$（$L=(I_0+2mR^2)\\omega_0$，回転と逆向き），$I_0=0$ なら $0$　(3) $W=\\tfrac{6}{5}mR^2\\omega_0^2$，$\\omega_f=\\tfrac{8}{5}\\omega_0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 外部トルクがないので全角運動量 $L=(I_0+2mr^2)\\omega$ が保存：$\\omega=L/(I_0+2mr^2)$，$L=(I_0+2mR^2)\\omega_0$．\n\n(2) 回転系でおもりの方位角方向の加速度は $0$ なので，方位角方向の力のつり合いは\n\\[ F_\\varphi + (\\text{コリオリ力})_\\varphi + (\\text{オイラー力})_\\varphi = 0. \\]\nコリオリ力 $-2m\\boldsymbol{\\omega}\\times\\dot{\\boldsymbol r}$ の方位角成分は $-2m\\omega\\dot r$，オイラー力 $-m\\dot{\\boldsymbol\\omega}\\times\\boldsymbol r$ の方位角成分は $-mr\\dot\\omega$．よって\n\\[ F_\\varphi = m(r\\dot\\omega+2\\dot r\\omega). \\]\n$\\dot\\omega=-L\\cdot 4mr\\dot r/(I_0+2mr^2)^2$ を代入すると\n\\[ F_\\varphi = m\\dot r L\\,\\frac{2(I_0+2mr^2)-4mr^2}{(I_0+2mr^2)^2}=\\frac{2m\\dot r L I_0}{(I_0+2mr^2)^2}=-\\frac{2muLI_0}{(I_0+2mr^2)^2}. \\]\n負号は回転と逆向き（おもりが台を加速し，反作用で減速される）を意味する．$I_0=0$ なら $F_\\varphi=0$：各おもりの角運動量が個別に保存され，腕は方位角方向の力を伝える必要がない．なお，台が受けるトルク $-2rF_\\varphi$ が $I_0\\dot\\omega$ に一致することも確かめられる．\n\n(3) 方位角方向の力は台との間の内力であり，系の仕事は機構が動径方向に引く力によるもの．エネルギー保存より $W=\\Delta K=\\frac{L^2}{2}\\left(\\frac1{I_f}-\\frac1{I_i}\\right)$．$I_i=4mR^2$，$I_f=2mR^2+2m(R/2)^2=\\frac52 mR^2$，$L=4mR^2\\omega_0$ より\n\\[ W=8mR^2\\omega_0^2\\left(\\frac25-\\frac14\\right)=\\frac65mR^2\\omega_0^2,\\qquad \\omega_f=\\frac{4}{5/2}\\omega_0=\\frac85\\omega_0. \\]\n（回転系で遠心力に逆らう仕事 $\\int_{R/2}^{R}2mr\\omega(r)^2dr$ を計算しても同じ値になる．）"
+   }
+  ],
+  "idea": {
+   "tex": "角速度が変化する回転系ではオイラー力が現れ，コリオリ力と打ち消し合う．腕が伝える接線力は回転台の慣性モーメントに比例し，台が無ければ0になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回転座標系",
+   "コリオリ力",
+   "オイラー力",
+   "角運動量保存",
+   "仕事"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-110",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 25,
+  "theme": "回転棒上のビーズとモーターの仕事",
+  "topic": "回転棒上のビーズとモーターの仕事",
+  "statement": {
+   "tex": "水平面内で，一端 O を通る鉛直軸のまわりに一定角速度 $\\omega$ で回され続ける滑らかな細い棒に，質量 $M$ のビーズが通されている．重力は無視してよい．\n\\begin{enumerate}\n\\item ビーズを O から距離 $r_0$ で静かに（棒に対して静止させて）放す．ビーズが O から距離 $\\ell$ に達するまでに棒（モーター）がビーズにする仕事を求めよ．またそのとき，運動エネルギーの径方向成分と周方向成分の比を $\\ell/r_0\\to\\infty$ の極限で求めよ．\n\\item 棒がビーズに及ぼす力の仕事率が運動エネルギーの時間変化率に一致することを，解を用いて確かめよ．\n\\item 今度は距離 $r_0$ からビーズに棒に沿って O 向きの相対速度 $u$ を与えた．ビーズが O に到達するための $u$ の条件を求めよ．境界の値ではどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $W=M\\omega^2(\\ell^2-r_0^2)$；比 $\\to1$．　(2) 証明（解説参照）．　(3) $u>\\omega r_0$．$u=\\omega r_0$ では $r=r_0e^{-\\omega t}$ で O に限りなく近づくが到達しない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 回転系の径方向の運動方程式 $\\ddot r=\\omega^2r$（棒は滑らかで径方向の力なし）．$r(0)=r_0$，$\\dot r(0)=0$ より $r=r_0\\cosh\\omega t$，$\\dot r^2=\\omega^2(r^2-r_0^2)$．運動エネルギー $K=\\frac12M(\\dot r^2+\\omega^2r^2)=\\frac12M\\omega^2(2r^2-r_0^2)$．はじめ $K_0=\\frac12M\\omega^2r_0^2$ なので $W=K(\\ell)-K_0=M\\omega^2(\\ell^2-r_0^2)$．径方向 $\\frac12M\\omega^2(\\ell^2-r_0^2)$ と周方向 $\\frac12M\\omega^2\\ell^2$ の比は $\\ell\\gg r_0$ で 1 に近づく．\n\\item 慣性系で周方向の運動方程式 $N=\\frac{M}{r}\\frac{d}{dt}(r^2\\omega)=2M\\omega\\dot r$（棒の垂直抗力，回転系ではコリオリ力と釣り合う）．仕事率 $P=N\\cdot r\\omega=2M\\omega^2r\\dot r$．一方 $dK/dt=\\frac{d}{dt}\\left[M\\omega^2r^2\\right]=2M\\omega^2r\\dot r$（$K=\\frac12M\\omega^2(2r^2-r_0^2)$ より）．一致する．\n\\item $r(t)=r_0\\cosh\\omega t-\\dfrac{u}{\\omega}\\sinh\\omega t=\\dfrac12\\left(r_0-\\frac u\\omega\\right)e^{\\omega t}+\\dfrac12\\left(r_0+\\frac u\\omega\\right)e^{-\\omega t}$．$r=0$ となる正の $t$ が存在するのは $e^{2\\omega t}=\\dfrac{u+\\omega r_0}{u-\\omega r_0}>1$ が解をもつとき，すなわち $u>\\omega r_0$．$u=\\omega r_0$ では $r=r_0e^{-\\omega t}$ となり，O に漸近するが有限時間では到達しない．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "一定角速度を保つモーターは垂直抗力を通じて仕事をし，それが径方向と周方向に等分されていく．内向き初速には双曲線解の分離線が存在する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回転座標系",
+   "コリオリ力",
+   "仕事率",
+   "ビーズ",
+   "双曲線関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-111",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 20,
+  "theme": "動く船から投げた球の到達距離最大化",
+  "topic": "動く船から投げた球の到達距離最大化",
+  "statement": {
+   "tex": "岸に対して一定の速さ $V=6\\,\\mathrm{m/s}$ で直進する船の上から，人が船に対して速さ $w=10\\,\\mathrm{m/s}$ でボールを投げる．投げる向きは船の進行方向を含む鉛直面内とし，船に対する投射角を水平から $\\alpha$（$\\alpha>90^\\circ$ なら後ろ向き）とする．$g=10\\,\\mathrm{m/s^2}$，空気抵抗は無視し，ボールは投げた高さに戻るまでを考える．\n\\begin{enumerate}\n\\item 岸から見てボールが真上に上がって真下に落ちるようにするには，$\\alpha$ をいくらにすればよいか．そのときの最高点の高さ（投げた点から）を求めよ．\n\\item 岸から見た水平到達距離を最大にする $\\alpha$ と，その最大距離を求めよ．$45^\\circ$ より大きいか小さいか，理由とともに答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\cos\\alpha=-0.6$（後ろ向き，水平から $53.1^\\circ$），高さ $3.2\\,\\mathrm{m}$　(2) $\\cos\\alpha=\\dfrac{-V+\\sqrt{V^2+8w^2}}{4w}\\approx0.573$，$\\alpha\\approx55.1^\\circ$，$R_{\\max}\\approx19.2\\,\\mathrm{m}$（$45^\\circ$ より大きい）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "岸に対する初速度は $(V+w\\cos\\alpha,\\ w\\sin\\alpha)$．\n\n(1) 水平成分 $V+w\\cos\\alpha=0$ より $\\cos\\alpha=-V/w=-0.6$，すなわち後ろ向きに水平から $53.1^\\circ$（鉛直から $36.9^\\circ$）．鉛直成分 $w\\sin\\alpha=8\\,\\mathrm{m/s}$ で，最高点の高さは $8^2/(2\\cdot10)=3.2\\,\\mathrm{m}$．\n\n(2) 滞空時間 $2w\\sin\\alpha/g$ より\n\\[R(\\alpha)=\\frac{2w\\sin\\alpha\\,(V+w\\cos\\alpha)}{g}.\\]\n$R'(\\alpha)=0$：$w\\cos2\\alpha+V\\cos\\alpha=0$，すなわち $2w\\cos^2\\alpha+V\\cos\\alpha-w=0$．\n\\[\\cos\\alpha=\\frac{-V+\\sqrt{V^2+8w^2}}{4w}=\\frac{-6+\\sqrt{836}}{40}\\approx0.573,\\quad\\alpha\\approx55.1^\\circ.\\]\n$R_{\\max}=\\dfrac{2\\cdot10\\cdot\\sin55.1^\\circ\\,(6+10\\times0.573)}{10}\\approx19.2\\ \\mathrm{m}$．\n$V>0$ では水平速度に一定値 $V$ が加わるので，滞空時間を延ばす（角度を上げる）ことの利得が相対的に大きくなる．実際 $\\alpha=45^\\circ$ で $R'(45^\\circ)=\\frac{2w}{g}\\cdot V\\cos45^\\circ>0$ なので最適角は $45^\\circ$ より大きい．"
+   }
+  ],
+  "idea": {
+   "tex": "岸から見た初速度は船の速度とのベクトル和で，加わる一定の水平速度のぶん滞空時間の価値が上がり，最適角は45°より大きくなる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "相対速度",
+   "放物運動",
+   "最適化",
+   "ガリレイ変換"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-112",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 20,
+  "theme": "坂を加速するトラックと吊りバケツ",
+  "topic": "坂を加速するトラックと吊りバケツ",
+  "statement": {
+   "tex": "水平からの傾き $\\alpha$ の一直線の下り坂を，トラックが坂に沿って大きさ $a$ の加速度で下りながら加速している．トラックの荷台の後方の点から軽い綱で質量 $M$ のバケツを吊るし，バケツはトラックに対して静止している（空気抵抗なし，重力加速度 $g$）．\n\\begin{enumerate}\n\\item 綱の張力 $T$ と，綱が鉛直となす角 $\\varphi$（バケツが後方へずれる向きを正）を $a,\\alpha,g,M$ で表せ．\n\\item 張力が最小になる $a$ と，そのときの張力 $T_{\\min}$ を求めよ．このとき綱は路面に対してどの向きを向くか．\n\\item $\\alpha=20^\\circ$，$M=5.0\\ \\mathrm{kg}$，$g=9.8\\ \\mathrm{m/s^2}$ のとき，(2) の $a$ と $T_{\\min}$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T=M\\sqrt{g^2-2ag\\sin\\alpha+a^2}$，$\\tan\\varphi=\\dfrac{a\\cos\\alpha}{g-a\\sin\\alpha}$　(2) $a=g\\sin\\alpha$，$T_{\\min}=Mg\\cos\\alpha$，綱は路面に垂直　(3) $a\\approx3.35\\ \\mathrm{m/s^2}$，$T_{\\min}\\approx46.0\\ \\mathrm{N}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "水平前方を $x$，鉛直上向きを $y$ とする．トラックの加速度ベクトルは $\\boldsymbol a=(a\\cos\\alpha,\\,-a\\sin\\alpha)$．トラック系で見ると，バケツには実効重力 $M\\boldsymbol g_{\\rm eff}=M(\\boldsymbol g-\\boldsymbol a)=M(-a\\cos\\alpha,\\,-g+a\\sin\\alpha)$ が働き，綱はこれと逆向きに張る．\\\\\n(1) $T=M|\\boldsymbol g_{\\rm eff}|=M\\sqrt{a^2\\cos^2\\alpha+(g-a\\sin\\alpha)^2}=M\\sqrt{g^2-2ag\\sin\\alpha+a^2}$．綱の方向は $\\boldsymbol g_{\\rm eff}$ に平行で，後方へのずれは $\\tan\\varphi=\\dfrac{a\\cos\\alpha}{g-a\\sin\\alpha}$（$a<g/\\sin\\alpha$ のとき）．\\\\\n(2) $T^2/M^2=(a-g\\sin\\alpha)^2+g^2\\cos^2\\alpha$ は $a=g\\sin\\alpha$ で最小，$T_{\\min}=Mg\\cos\\alpha$．このとき $\\boldsymbol g_{\\rm eff}=(-g\\sin\\alpha\\cos\\alpha,\\,-g\\cos^2\\alpha)=-g\\cos\\alpha\\,(\\sin\\alpha,\\cos\\alpha)$ で，路面方向 $(\\cos\\alpha,-\\sin\\alpha)$ との内積は $0$．綱は路面に垂直に垂れる．$a=g\\sin\\alpha$ は摩擦のない斜面を滑る物体の加速度であり，坂に沿う方向の「重力」がちょうど打ち消される．\\\\\n(3) $a=9.8\\sin20^\\circ\\approx3.35\\ \\mathrm{m/s^2}$，$T_{\\min}=5.0\\cdot9.8\\cos20^\\circ\\approx46.0\\ \\mathrm{N}$．"
+   }
+  ],
+  "idea": {
+   "tex": "実効重力 g−a を考えると，加速度 g sinα で坂を下るとき綱は路面に垂直となり張力が最小になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $T$：M sqrt(g^2-2ag sin(α)+a^2) ; $\\tan\\varphi$：a cos(α)/(g-a sin(α))\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "非慣性系",
+   "実効重力",
+   "張力",
+   "斜面"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-113",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 25,
+  "theme": "回転するフープ上のビーズの安定性",
+  "topic": "回転するフープ上のビーズの安定性",
+  "statement": {
+   "tex": "半径 $R$ の滑らかな円形の針金（フープ）が鉛直な直径のまわりに一定の角速度 $\\omega$ で回転している．フープに通した質量 $m$ のビーズの位置を，最下点から測った中心角 $\\theta$ で表す．重力加速度を $g$ とし，$\\omega_0=\\sqrt{g/R}$ とおく．\n\\begin{enumerate}\n\\item フープとともに回る系での有効ポテンシャル $U_{\\rm eff}(\\theta)$ を書き，ビーズがフープに対して静止できる位置をすべて求めよ．\n\\item $\\omega<\\omega_0$ のとき最下点まわりの，$\\omega>\\omega_0$ のとき最下点以外の安定な静止位置 $\\theta_0$ まわりの微小振動の角振動数 $\\Omega$ を求めよ．\n\\item $R=0.20\\ \\mathrm{m}$，$\\omega=10\\ \\mathrm{rad/s}$，$g=9.8\\ \\mathrm{m/s^2}$ のとき $\\theta_0$ と $\\Omega$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $U_{\\rm eff}=-mgR\\cos\\theta-\\tfrac12mR^2\\omega^2\\sin^2\\theta$；$\\theta=0,\\ \\pi$，および $\\omega>\\omega_0$ のとき $\\cos\\theta_0=g/(R\\omega^2)$　(2) $\\Omega=\\sqrt{\\omega_0^2-\\omega^2}$（最下点），$\\Omega=\\omega\\sin\\theta_0=\\sqrt{\\omega^2-\\omega_0^4/\\omega^2}$（$\\theta_0$）　(3) $\\theta_0\\approx60.7^\\circ$，$\\Omega\\approx8.72\\ \\mathrm{rad/s}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "回転系ではビーズに遠心力 $m\\omega^2R\\sin\\theta$（軸から外向き）が働き，そのポテンシャルは $-\\frac12m\\omega^2R^2\\sin^2\\theta$．運動エネルギーは $\\frac12mR^2\\dot\\theta^2$（コリオリ力はフープの抗力が受け持ち，$\\theta$ 方向に仕事をしない）．\\\\\n(1) $U_{\\rm eff}=-mgR\\cos\\theta-\\frac12mR^2\\omega^2\\sin^2\\theta$．\n\\[ U_{\\rm eff}'=mR\\sin\\theta\\,(g-R\\omega^2\\cos\\theta)=0 \\]\nより $\\theta=0,\\pi$，および $\\cos\\theta_0=g/(R\\omega^2)$（$\\omega>\\omega_0$ のときのみ存在，$\\pm\\theta_0$ の2点）．\\\\\n(2) $mR^2\\ddot\\theta=-U_{\\rm eff}'$ より $\\Omega^2=U_{\\rm eff}''/(mR^2)$．\n\\[ U_{\\rm eff}''=mgR\\cos\\theta-mR^2\\omega^2\\cos2\\theta. \\]\n$\\theta=0$：$\\Omega^2=g/R-\\omega^2=\\omega_0^2-\\omega^2$（$\\omega<\\omega_0$ で安定，$\\omega>\\omega_0$ で不安定）．\n$\\theta=\\theta_0$：$g=R\\omega^2\\cos\\theta_0$ を用いて $\\Omega^2=\\omega^2\\cos^2\\theta_0-\\omega^2(2\\cos^2\\theta_0-1)=\\omega^2\\sin^2\\theta_0$．よって $\\Omega=\\omega\\sin\\theta_0=\\sqrt{\\omega^2-\\omega_0^4/\\omega^2}$．$\\omega\\to\\omega_0^+$ で $\\Omega\\to0$ となり（振動の臨界的な軟化），ここが分岐点であることを示す．\\\\\n(3) $\\omega_0=7.0\\ \\mathrm{rad/s}$．$\\cos\\theta_0=9.8/20=0.49$，$\\theta_0\\approx60.7^\\circ$，$\\Omega=10\\sin\\theta_0=10\\sqrt{1-0.2401}\\approx8.72\\ \\mathrm{rad/s}$．"
+   }
+  ],
+  "idea": {
+   "tex": "回転角速度が臨界値を超えると最下点が不安定化して対称性の破れた平衡が生じ，その振動数は ω sinθ0 となる（ピッチフォーク分岐）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回転座標系",
+   "有効ポテンシャル",
+   "安定性",
+   "分岐"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-114",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 20,
+  "theme": "地球の加速度と潮汐加速度の比較",
+  "topic": "地球の加速度と潮汐加速度の比較",
+  "statement": {
+   "tex": "地上の実験室がどの程度慣性系とみなせるかを考える．$G=6.67\\times10^{-11}\\ \\mathrm{N\\,m^2/kg^2}$，地球半径 $R_E=6.37\\times10^6\\ \\mathrm m$，恒星日 $86164\\ \\mathrm s$，太陽質量 $1.99\\times10^{30}\\ \\mathrm{kg}$，地球–太陽距離 $1.50\\times10^{11}\\ \\mathrm m$，1年 $3.16\\times10^7\\ \\mathrm s$，月の質量 $7.35\\times10^{22}\\ \\mathrm{kg}$，地球–月距離 $3.84\\times10^8\\ \\mathrm m$ とする．\n\\begin{enumerate}\n\\item 赤道上の点の自転による向心加速度と，地球中心の公転による向心加速度を求めよ．\n\\item 地球は太陽のまわりを自由落下している．地上の実験室で実際に検出できる太陽の重力の影響は，地球中心と地表での重力の差（潮汐加速度）だけである．太陽および月による地表での潮汐加速度の最大値（太陽または月の方向の地表点での値）を求め，比を答えよ．\n\\item 公転の向心加速度 (1) と太陽の潮汐加速度 (2) の違いが，等価原理から理解できることを説明せよ．一方，自転による加速度は検出できる．その理由も述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 自転 $3.4\\times10^{-2}\\ \\mathrm{m/s^2}$，公転 $5.9\\times10^{-3}\\ \\mathrm{m/s^2}$　(2) 太陽 $5.1\\times10^{-7}\\ \\mathrm{m/s^2}$，月 $1.1\\times10^{-6}\\ \\mathrm{m/s^2}$，月/太陽 $\\approx2.2$　(3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 自転：$a=\\omega^2R_E=(2\\pi/86164)^2\\times6.37\\times10^6\\approx3.4\\times10^{-2}\\ \\mathrm{m/s^2}$．公転：$a=4\\pi^2r/T^2=4\\pi^2\\times1.50\\times10^{11}/(3.16\\times10^7)^2\\approx5.9\\times10^{-3}\\ \\mathrm{m/s^2}$．\n\n(2) 質量 $M$ の天体から距離 $r$ にある地球の中心と，天体の方向に $R_E$ だけ近い地表点との加速度の差は\n\\[ \\Delta a=\\frac{GM}{(r-R_E)^2}-\\frac{GM}{r^2}\\simeq\\frac{2GMR_E}{r^3}. \\]\n太陽：$2\\times6.67\\times10^{-11}\\times1.99\\times10^{30}\\times6.37\\times10^6/(1.50\\times10^{11})^3\\approx5.1\\times10^{-7}\\ \\mathrm{m/s^2}$．月：$2\\times6.67\\times10^{-11}\\times7.35\\times10^{22}\\times6.37\\times10^6/(3.84\\times10^8)^3\\approx1.1\\times10^{-6}\\ \\mathrm{m/s^2}$．比は約 $2.2$ で，月のほうが大きい（潮の満ち干の主因が月であることと一致する）．\n\n(3) 等価原理により，一様な重力場の中で自由落下する系は局所的に慣性系とみなせる．地球と実験室は太陽の重力で一緒に落下しているので，公転の向心加速度 $5.9\\times10^{-3}$ は実験室内の物体にも等しく働き，相対運動に現れない．残るのは重力場の非一様性，すなわち潮汐加速度（$10^{-7}$ 程度）だけである．これに対して自転は回転運動であり，重力による自由落下ではない（地面の垂直抗力が向心力を与えている）．そのため，遠心力やコリオリ力（フーコーの振り子など）として局所的に検出できる．"
+   }
+  ],
+  "idea": {
+   "tex": "自由落下運動による加速度は局所的に消え，検出できるのは潮汐効果と回転だけである．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "慣性系",
+   "潮汐力",
+   "等価原理",
+   "オーダー評価"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-115",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 25,
+  "theme": "フーコー振り子の歳差と中心を外れる軌道",
+  "topic": "フーコー振り子の歳差と中心を外れる軌道",
+  "statement": {
+   "tex": "北緯 $\\lambda$ の地点に長さ $l$ の振り子（質点 $m$）を吊るす．地球の自転角速度を $\\omega$ とし，地表に固定した座標系（$x$：東，$y$：北，$z$：鉛直上向き）で考える．振幅は $l$ に比べ十分小さく，質点の運動は水平面 $(x,y)$ 内に限られるとみなし，$\\omega$ の1次までを残す（遠心力は重力に繰り込む）．$\\omega_0=\\sqrt{g/l}$，$\\Omega=\\omega\\sin\\lambda$ とする．\n\\begin{enumerate}\n\\item 水平運動の方程式を書き，複素座標 $\\xi=x+iy$ を用いて，振動面が角速度 $\\Omega$ で時計回り（上から見て）に回ることを示せ．\n\\item 振り子を $(x,y)=(a,0)$ で地面に対して静かに放す．このとき振り子は鉛直下の点（原点）を通過しない．原点からの最接近距離 $b$ を $\\Omega/\\omega_0$ の1次で求めよ．\n\\item $\\lambda=35^\\circ$，$l=10\\,\\mathrm{m}$，$a=1\\,\\mathrm{m}$，$\\omega=7.29\\times10^{-5}\\,\\mathrm{s^{-1}}$，$g=9.8\\,\\mathrm{m/s^2}$ のとき，振動面が1周する時間（時間単位）と $b$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\ddot x=2\\Omega\\dot y-\\omega_0^2x$，$\\ddot y=-2\\Omega\\dot x-\\omega_0^2y$；$\\xi=e^{-i\\Omega t}\\eta$，$\\ddot\\eta+(\\omega_0^2+\\Omega^2)\\eta=0$．　(2) $b\\simeq a\\Omega/\\omega_0$．　(3) 約 $41.7$ 時間，$b\\approx4.2\\times10^{-5}\\,\\mathrm m=0.042\\,\\mathrm{mm}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 回転系の運動方程式 $m\\ddot{\\boldsymbol r}=\\boldsymbol F-2m\\boldsymbol\\omega\\times\\dot{\\boldsymbol r}$ で，$\\boldsymbol\\omega=\\omega(0,\\cos\\lambda,\\sin\\lambda)$，$\\dot{\\boldsymbol r}=(\\dot x,\\dot y,0)$ とすると，水平成分は $-2m(\\boldsymbol\\omega\\times\\dot{\\boldsymbol r})_{x}=2m\\omega\\sin\\lambda\\,\\dot y$，$-2m(\\boldsymbol\\omega\\times\\dot{\\boldsymbol r})_{y}=-2m\\omega\\sin\\lambda\\,\\dot x$（鉛直成分は張力・重力と釣り合う）．復元力は小振幅で $-m\\omega_0^2(x,y)$．よって\n\\[ \\ddot x=2\\Omega\\dot y-\\omega_0^2x,\\qquad \\ddot y=-2\\Omega\\dot x-\\omega_0^2y . \\]\n$\\xi=x+iy$ で $\\ddot\\xi+2i\\Omega\\dot\\xi+\\omega_0^2\\xi=0$．$\\xi=e^{-i\\Omega t}\\eta$ を代入すると $\\ddot\\eta+(\\omega_0^2+\\Omega^2)\\eta=0$．$\\eta$ は固定した楕円（または直線）振動を表し，$\\xi$ はそれを $e^{-i\\Omega t}$，すなわち上から見て時計回りに角速度 $\\Omega$ で回したものである．\n\n(2) $t=0$ で $\\eta=a$，$\\dot\\eta=\\dot\\xi+i\\Omega\\xi=ia\\Omega$．$\\omega_1=\\sqrt{\\omega_0^2+\\Omega^2}$ として $\\eta=a\\cos\\omega_1t+i(a\\Omega/\\omega_1)\\sin\\omega_1t$．これは半径 $a$ と $a\\Omega/\\omega_1$ の楕円であり，$|\\xi|=|\\eta|$ なので原点からの最小距離は短半径 $b=a\\Omega/\\omega_1\\simeq a\\Omega/\\omega_0$．（物理的には，地面に対して静止で放しても慣性系では東西方向の速度 $\\Omega a$ をもつため，角運動量が0でない．）\n\n(3) $\\Omega=7.29\\times10^{-5}\\times\\sin35^\\circ=4.18\\times10^{-5}\\,\\mathrm{s^{-1}}$．周期 $2\\pi/\\Omega=1.50\\times10^{5}\\,\\mathrm s\\approx41.7$ 時間．$\\omega_0=\\sqrt{0.98}=0.990\\,\\mathrm{s^{-1}}$ より $b=1\\times4.18\\times10^{-5}/0.990\\approx4.2\\times10^{-5}\\,\\mathrm m$．"
+   }
+  ],
+  "idea": {
+   "tex": "回転系で静止から放した振り子は慣性系で角運動量をもち，原点を外れた細長い楕円を描く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "フーコー振り子",
+   "コリオリ力",
+   "回転座標系",
+   "歳差"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-116",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 25,
+  "theme": "自立する宇宙エレベーターの長さと強度",
+  "topic": "自立する宇宙エレベーターの長さと強度",
+  "statement": {
+   "tex": "地球（半径 $R=6.4\\times10^6\\,\\mathrm m$，地表の重力加速度 $g=9.81\\,\\mathrm{m/s^2}$，自転角速度 $\\Omega=2\\pi/(86164\\,\\mathrm s)$）の赤道上の点から，線密度 $\\lambda$ の一様なケーブルを鉛直上方へまっすぐ伸ばし，地球と共回転させる．ケーブルの下端は地表に固定せず（下端の張力は0），上端にも何も取り付けない．地球以外の天体の影響は無視する．\n\\begin{enumerate}\n\\item 中心からの距離 $r$ での張力 $T(r)$ が満たす微分方程式を書き，上端の半径 $r_t$ が満たす方程式を導いて $r_t$ を数値で求めよ．\n\\item 張力が最大になる位置と，最大張力 $T_{\\max}/\\lambda$ を数値で求めよ．\n\\item 断面一様の材料（密度 $\\rho$，引張強さ $\\sigma$）でこのケーブルを作るために必要な $\\sigma/\\rho$ の下限を求めよ．また，これを「一様重力 $g$ のもとで自重で切れずにぶら下がれる長さ」$\\sigma/(\\rho g)$ に換算せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{dT}{dr}=\\lambda\\Bigl(\\dfrac{gR^2}{r^2}-\\Omega^2r\\Bigr)$，$gR^2\\Bigl(\\dfrac1R-\\dfrac1{r_t}\\Bigr)=\\dfrac{\\Omega^2}{2}(r_t^2-R^2)$，$r_t\\approx1.51\\times10^8\\,\\mathrm m$（地表から約 $1.44\\times10^5$ km）　(2) 静止軌道半径 $r_g=(gR^2/\\Omega^2)^{1/3}\\approx4.23\\times10^7$ m で最大，$T_{\\max}/\\lambda\\approx4.86\\times10^7\\,\\mathrm{J/kg}$　(3) $\\sigma/\\rho\\ge4.86\\times10^7\\,\\mathrm{J/kg}$，$\\sigma/(\\rho g)\\approx4.96\\times10^3$ km"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 共回転系で $r$ から $r+dr$ の部分の力のつり合い：$T(r+dr)-T(r)-\\lambda dr\\,\\dfrac{GM}{r^2}+\\lambda dr\\,\\Omega^2r=0$，$GM=gR^2$ より\n\\[\\frac{dT}{dr}=\\lambda\\Bigl(\\frac{gR^2}{r^2}-\\Omega^2r\\Bigr).\\]\n$T(R)=0$ から積分して $T(r)=\\lambda\\bigl[gR^2(\\frac1R-\\frac1r)-\\frac{\\Omega^2}{2}(r^2-R^2)\\bigr]$．上端でも $T(r_t)=0$ なので\n\\[gR^2\\Bigl(\\frac1R-\\frac1{r_t}\\Bigr)=\\frac{\\Omega^2}{2}(r_t^2-R^2).\\]\nこれはケーブル全体に働く重力と遠心力の総和が0という条件でもある．数値解は $r_t\\approx1.505\\times10^8\\,\\mathrm m\\approx23.5R$，地表からの長さ約 $1.44\\times10^5$ km．\n(2) $dT/dr=0$ は $gR^2/r^2=\\Omega^2r$，すなわち静止軌道半径 $r_g=(gR^2/\\Omega^2)^{1/3}\\approx4.228\\times10^7$ m（高度約 $3.59\\times10^4$ km）．$r<r_g$ で $T$ は増加，$r>r_g$ で減少するのでここが最大．\n\\[\\frac{T_{\\max}}{\\lambda}=gR^2\\Bigl(\\frac1R-\\frac1{r_g}\\Bigr)-\\frac{\\Omega^2}{2}(r_g^2-R^2)\\approx6.28\\times10^7-1.42\\times10^7\\approx4.86\\times10^7\\ \\mathrm{J/kg}.\\]\n(3) 断面積 $S$ なら $\\lambda=\\rho S$，最大応力 $T_{\\max}/S=\\rho\\,T_{\\max}/\\lambda\\le\\sigma$ が必要で $\\sigma/\\rho\\ge4.86\\times10^7$ J/kg．$\\sigma/(\\rho g)\\ge4.86\\times10^7/9.81\\approx4.96\\times10^6$ m $\\approx5.0\\times10^3$ km．一般的な高張力鋼（$\\sigma/\\rho\\sim2.5\\times10^5$ J/kg）の約200倍が必要で，断面一様のケーブルは現実的でない（断面を高さとともに変える設計が必要になる）．"
+   }
+  ],
+  "idea": {
+   "tex": "張力の極大は静止軌道で生じ，必要な比強度は静止軌道までの有効ポテンシャル差そのものになる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回転座標系",
+   "遠心力",
+   "張力",
+   "静止軌道",
+   "比強度"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-117",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 20,
+  "theme": "一様重力を消す座標変換と等価原理",
+  "topic": "一様重力を消す座標変換と等価原理",
+  "statement": {
+   "tex": "1次元の運動を考える．系 $S$ の座標を $(x,t)$，系 $S'$ の座標を $(x',t')$ とする．\n\\begin{enumerate}\n\\item $t'=t$，$x'=f(x,t)$（$f$ は滑らかで $\\partial f/\\partial x\\neq0$）とする．$S$ では，すべての粒子が初速度によらず一様な加速度 $\\ddot x=-g$（$g>0$ は定数）で運動しているとする．$S'$ で見るとどの粒子も（どんな初速度でも）等速直線運動に見えるための $f$ の最も一般的な形を求め，その物理的意味を述べよ．\n\\item 逆に空間座標は変えず，時間だけを $x'=x$，$t'=h(t)$（$h'(t)>0$）と付け替える．$S$ で自由粒子（$\\ddot x=0$，速度 $v$）が $S'$ で受ける見かけの加速度 $d^2x'/dt'^2$ を $v,h',h''$ で表せ．さらにすべての自由粒子が $S'$ でも自由であるための $h$ の条件を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $f=c\\,x+\\tfrac12 cg\\,t^2+bt+d$（$c\\neq0,b,d$ 定数）．自由落下する系（＋スケール・ガリレイ変換・平行移動）．　(2) $d^2x'/dt'^2=-v\\,h''/h'^3$．条件は $h''=0$，すなわち $h=\\lambda t+t_0$（$\\lambda>0$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 連鎖律より\n\\[ \\frac{dx'}{dt}=v f_x+f_t,\\qquad \\frac{d^2x'}{dt^2}=a f_x+v^2 f_{xx}+2v f_{xt}+f_{tt}. \\]\n$a=-g$ を代入し，これが任意の $x,t,v$ で 0 となることを要求すると，$v$ の各べきの係数から\n\\[ f_{xx}=0,\\quad f_{xt}=0,\\quad f_{tt}=g f_x. \\]\nはじめの2式より $f_x=c$（定数），よって $f=cx+\\phi(t)$．第3式より $\\phi''=gc$，$\\phi=\\tfrac12 cg t^2+bt+d$．\nしたがって $f=c\\,x+\\tfrac12 cg\\,t^2+bt+d$．$c=1$ のとき $x'=x+\\tfrac12 gt^2+bt+d$ は，重力と同じ加速度で落下する観測者の座標であり，自由落下系では一様重力が消える（等価原理）．$c$ は長さの単位の取り替え，$b,d$ はガリレイ変換と平行移動である．\n（検算：$a=-g$ で $-gc+0+0+gc=0$．）\n\n(2) $x'=x$ より\n\\[ \\frac{dx'}{dt'}=\\frac{\\dot x}{h'},\\qquad \\frac{d^2x'}{dt'^2}=\\frac{1}{h'}\\frac{d}{dt}\\!\\left(\\frac{\\dot x}{h'}\\right)=\\frac{\\ddot x}{h'^2}-\\frac{\\dot x\\,h''}{h'^3}. \\]\n自由粒子 $\\ddot x=0$ では $d^2x'/dt'^2=-v\\,h''/h'^3$．これが任意の $v$ で 0 となるには $h''=0$，すなわち $t'=\\lambda t+t_0$ でなければならない．時間の「一様な流れ方」は慣性の法則によって（単位と原点を除き）決まってしまう．"
+   }
+  ],
+  "idea": {
+   "tex": "一般座標変換で慣性系条件 f_xx=f_xt=f_tt=0 を導く議論を，一様重力下に移して自由落下系＝等価原理を導出し，時間の付け替えに対する制約も加える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ガリレイ変換",
+   "慣性系",
+   "等価原理",
+   "自由落下系",
+   "連鎖律"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-118",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 20,
+  "theme": "慣性振動と川面の傾き",
+  "topic": "慣性振動と川面の傾き",
+  "statement": {
+   "tex": "地球の自転角速度を $\\omega=7.29\\times10^{-5}\\,\\mathrm{s^{-1}}$，重力加速度を $g=9.8\\,\\mathrm{m/s^2}$ とし，遠心力は重力に含めて考える．北緯 $\\theta$ の地点の水平面上の運動を考える．\n\\begin{enumerate}\n\\item 摩擦のない水平な氷面上を速さ $v$ で滑る物体は円を描く．その回る向き（上から見て），半径，1周に要する時間を求めよ．北緯 $43^\\circ$，$v=0.5\\,\\mathrm{m/s}$ のときの値を求めよ．\n\\item 北緯 $45^\\circ$ を流れる川幅 $1\\,\\mathrm{km}$，流速 $2\\,\\mathrm{m/s}$ の川では，定常状態で水面が流れに垂直な方向に傾く．どちらの岸（流れの向きに見て左右）の水面が高いか．両岸の水位差を求めよ．川の流れる方位によるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 時計回り，$R=\\dfrac{v}{2\\omega\\sin\\theta}\\approx5.0\\,\\mathrm{km}$，周期 $\\dfrac{\\pi}{\\omega\\sin\\theta}\\approx17.5$ 時間 \\quad (2) 右岸が高い，$\\Delta h=\\dfrac{2\\omega v\\sin\\theta\\,W}{g}\\approx2.1\\,\\mathrm{cm}$，方位によらない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "水平面内の運動ではコリオリ力 $-2m\\boldsymbol\\omega\\times\\mathbf v$ のうち効くのは $\\boldsymbol\\omega$ の鉛直成分 $\\omega\\sin\\theta$ のみで，水平方向の大きさは $2m\\omega v\\sin\\theta$，北半球では進行方向の右向きに働く．\n(1) この力は速度に垂直で大きさ一定なので，等速円運動になる．右向きに曲がり続けるので上から見て時計回り．$mv^2/R=2m\\omega v\\sin\\theta$ より\n\\[ R=\\frac{v}{2\\omega\\sin\\theta},\\qquad T=\\frac{2\\pi R}{v}=\\frac{\\pi}{\\omega\\sin\\theta}. \\]\n$\\theta=43^\\circ$，$v=0.5$ で $R=0.5/(2\\cdot7.29\\times10^{-5}\\cdot0.682)\\approx5.0\\times10^3\\,\\mathrm m$，$T\\approx6.32\\times10^4\\,\\mathrm s\\approx17.5$ 時間（フーコー振り子の周期の半分）．\n(2) 流れに垂直な水平方向の力の釣り合いでは，水面の傾き $\\tan\\varphi$ による圧力勾配の力 $mg\\tan\\varphi$ がコリオリ力 $2m\\omega v\\sin\\theta$（右向き）と釣り合う．水は右へ押されるので右岸の水面が高い．\n\\[ \\Delta h=W\\tan\\varphi=\\frac{2\\omega v\\sin\\theta\\,W}{g}=\\frac{2\\cdot7.29\\times10^{-5}\\cdot2\\cdot0.707\\cdot1000}{9.8}\\approx2.1\\times10^{-2}\\,\\mathrm m. \\]\n水平成分は $\\omega$ の鉛直成分だけで決まるので，流れの方位によらない．"
+   }
+  ],
+  "idea": {
+   "tex": "水平運動にはコリオリ力の鉛直成分のみが効き，北半球では常に右向き．これが慣性円運動（周期は振り子日の半分）と川面の横傾斜を与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回転座標系",
+   "コリオリ力",
+   "慣性振動",
+   "地球物理"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-119",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 25,
+  "theme": "加速するエレベーター内の単振子",
+  "topic": "加速するエレベーター内の単振子",
+  "statement": {
+   "tex": "長さ $l$ の糸に質量 $m$ のおもりをつけた単振子を，鉛直方向に加速度運動するエレベーターの天井からつるす．重力加速度を $g$ とする．\n\\begin{enumerate}\n\\item エレベーターが上向きの一定加速度 $a$ で動くとき，微小振動の周期を求めよ．\n\\item ケーブルで下向きに一定加速度 $a\\ (>g)$ で引き下ろすとき，おもりが（糸が張ったまま）静止できる位置と，そのまわりの微小振動の周期を求めよ．\n\\item エレベーターが自由落下を始めた瞬間，おもりは最下点をエレベーターに対して速さ $v_0$ で通過していた．その後のエレベーターに対するおもりの運動と糸の張力を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2\\pi\\sqrt{\\dfrac{l}{g+a}}$　(2) 支点の真上（倒立位置），周期 $2\\pi\\sqrt{\\dfrac{l}{a-g}}$　(3) 半径 $l$，速さ $v_0$ の等速円運動，張力 $mv_0^2/l$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "エレベーターとともに動く系では，見かけの力 $-m\\boldsymbol a_0$ を重力に加えた実効重力 $m\\boldsymbol g_{\\rm eff}=m(\\boldsymbol g-\\boldsymbol a_0)$ のもとで振子が運動する．\n\n(1) $\\boldsymbol a_0$ が上向き $a$ なら $g_{\\rm eff}=g+a$（下向き），周期 $2\\pi\\sqrt{l/(g+a)}$．\n\n(2) $\\boldsymbol a_0$ が下向き $a>g$ なら $\\boldsymbol g_{\\rm eff}$ は上向きで大きさ $a-g$．実効的な「下」は上方なので，おもりが支点の真上にあり糸が張った状態が安定なつりあい（張力 $m(a-g)$）となり，周期は $2\\pi\\sqrt{l/(a-g)}$．\n\n(3) 自由落下では $\\boldsymbol g_{\\rm eff}=0$．おもりには糸の張力だけが働き，それは常に速度に垂直なので速さは $v_0$ のまま変わらず，支点を中心とする半径 $l$ の等速円運動を続ける．必要な向心力を張力が担うので $T=mv_0^2/l$．（もし最下点でなく振幅の端で速度 0 だったなら，おもりはその位置で静止したままになる．）"
+   }
+  ],
+  "idea": {
+   "tex": "加速系では $\\boldsymbol g\\to\\boldsymbol g-\\boldsymbol a_0$ と置き換えればよく，その向きが逆転すれば倒立位置が安定に，0 になれば等速円運動になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 2π sqrt(l/(g+a))\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "並進加速度系",
+   "単振子",
+   "実効重力",
+   "自由落下"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-120",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 25,
+  "theme": "摩擦のある斜面を滑る車内の振子",
+  "topic": "摩擦のある斜面を滑る車内の振子",
+  "statement": {
+   "tex": "傾角 $\\alpha$ の斜面上を車が滑っている．車と斜面の間の動摩擦係数は $\\mu'$ で，車は斜面に沿って直線運動する．車の天井から長さ $l$ の単振子をつるす．\n\\begin{enumerate}\n\\item 車が斜面を滑り下りているとき，振子が車に対して静止する糸の向きを，斜面に垂直な方向からの傾き $\\beta$ で表せ（どちら側に傾くかも答えよ）．\n\\item 車が斜面を滑り上がっている（減速中）ときはどうか．\n\\item (1) の場合の微小振動の周期を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 斜面の法線から下り坂側へ $\\beta=\\tan^{-1}\\mu'$　(2) 法線から上り坂側へ $\\beta=\\tan^{-1}\\mu'$　(3) $2\\pi\\sqrt{\\dfrac{l}{g\\cos\\alpha\\sqrt{1+\\mu'^2}}}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "斜面下向きの単位ベクトルを $\\boldsymbol e_s$，斜面から外向きの法線を $\\boldsymbol e_n$ とすると $\\boldsymbol g=g\\sin\\alpha\\,\\boldsymbol e_s-g\\cos\\alpha\\,\\boldsymbol e_n$．\n\n(1) 滑り下りでは摩擦は上向きで，車の加速度 $\\boldsymbol a_0=g(\\sin\\alpha-\\mu'\\cos\\alpha)\\boldsymbol e_s$．車の系での実効重力は\n\\[ \\boldsymbol g_{\\rm eff}=\\boldsymbol g-\\boldsymbol a_0=g\\mu'\\cos\\alpha\\,\\boldsymbol e_s-g\\cos\\alpha\\,\\boldsymbol e_n. \\]\n糸はこの向きに張って静止するので，斜面の内向き法線から下り坂側に $\\tan\\beta=\\mu'$ だけ傾く．$\\mu'=0$ なら糸は斜面に垂直になる．\n\n(2) 滑り上がりでは摩擦は下向きで $\\boldsymbol a_0=g(\\sin\\alpha+\\mu'\\cos\\alpha)\\boldsymbol e_s$．$\\boldsymbol g_{\\rm eff}=-g\\mu'\\cos\\alpha\\,\\boldsymbol e_s-g\\cos\\alpha\\,\\boldsymbol e_n$ で，法線から上り坂側に同じ角 $\\beta=\\tan^{-1}\\mu'$ だけ傾く．どちらの場合も傾きは $\\alpha$ によらず摩擦角に等しい．\n\n(3) $|\\boldsymbol g_{\\rm eff}|=g\\cos\\alpha\\sqrt{1+\\mu'^2}$ なので，周期は $2\\pi\\sqrt{l/(g\\cos\\alpha\\sqrt{1+\\mu'^2})}$．"
+   }
+  ],
+  "idea": {
+   "tex": "車の系での実効重力の向きは斜面の法線から摩擦角だけ傾き，糸は斜面の傾角によらずその方向を向く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "並進加速度系",
+   "摩擦角",
+   "振子",
+   "斜面"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-121",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 30,
+  "theme": "急発進する列車内の振子の振れ",
+  "topic": "急発進する列車内の振子の振れ",
+  "statement": {
+   "tex": "静止した列車の天井から長さ $l$ の単振子（おもりの質量 $m$）が鉛直に静止している．時刻 $t=0$ に列車が水平方向に一定の加速度 $a$ で動き出した．重力加速度を $g$ とする．\n\\begin{enumerate}\n\\item その後，振子が鉛直から振れる最大角 $\\theta_{\\max}$ を求めよ．$a=g$ のときはいくらか．\n\\item 振れが最大のときの糸の張力は $a$ によらず $mg$ であることを示せ．\n\\item 糸の張力の最大値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\theta_{\\max}=2\\tan^{-1}\\dfrac ag$，$a=g$ で $90^\\circ$　(2) 証明（解説参照）　(3) $m\\left(3\\sqrt{g^2+a^2}-2g\\right)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "列車の系では，実効重力 $g_{\\rm eff}=\\sqrt{g^2+a^2}$ が鉛直から後方に $\\theta_0=\\tan^{-1}(a/g)$ 傾いた向きに働く．振子はこの方向を中心とする（大振幅）振子運動をする．\n\n(1) 初めおもりは鉛直位置で相対速度 0，すなわち新しいつりあい方向から角 $\\theta_0$ だけずれた位置で静止している．エネルギー保存より反対側の $\\theta_0$ まで振れるので，鉛直からの最大角は $2\\theta_0=2\\tan^{-1}(a/g)$．$a=g$ なら $\\theta_0=45^\\circ$ で糸は水平まで振れる．\n\n(2) つりあい方向からの角を $\\varphi$ とすると，エネルギー保存 $\\frac12mv^2=mg_{\\rm eff}l(\\cos\\varphi-\\cos\\theta_0)$ と半径方向の式\n\\[ T-mg_{\\rm eff}\\cos\\varphi=\\frac{mv^2}{l} \\]\nから $T=mg_{\\rm eff}(3\\cos\\varphi-2\\cos\\theta_0)$．最大振れ $\\varphi=\\theta_0$ では $T=mg_{\\rm eff}\\cos\\theta_0=m\\sqrt{g^2+a^2}\\cdot\\dfrac{g}{\\sqrt{g^2+a^2}}=mg$．\n\n(3) $T$ は $\\varphi=0$ で最大となり $T_{\\max}=mg_{\\rm eff}(3-2\\cos\\theta_0)=m\\left(3\\sqrt{g^2+a^2}-2g\\right)$．"
+   }
+  ],
+  "idea": {
+   "tex": "加速の開始は実効重力の向きを突然 $\\theta_0$ 傾けることに等しく，振子は旧つりあい位置を端点として $2\\theta_0$ まで振れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 証明\n(3) m(3sqrt(g^2+a^2)-2g)"
+  },
+  "methods": [],
+  "tags": [
+   "並進加速度系",
+   "振子",
+   "大振幅",
+   "張力"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-122",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 25,
+  "theme": "動く紙に落とした硬貨とエネルギー収支",
+  "topic": "動く紙に落とした硬貨とエネルギー収支",
+  "statement": {
+   "tex": "机の上の十分長い紙を，一定の速さ $V$ で一定方向に引き続けている．その上に質量 $m$ の硬貨を静かに置いた．硬貨と紙の間の動摩擦係数を $\\mu'$ とする．\n\\begin{enumerate}\n\\item 紙の上に残る硬貨のすべり跡の長さ $L$ を求めよ．\n\\item 硬貨が紙に対して止まるまでに，紙を引く手がした仕事 $W$ と摩擦で発生した熱 $Q$ を求めよ．\n\\item $W$ のうち硬貨の運動エネルギーになる割合は $\\mu'$ や $V$ によらないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L=\\dfrac{V^2}{2\\mu' g}$　(2) $W=mV^2$，$Q=\\dfrac12mV^2$　(3) つねに $1/2$（解説参照）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "紙とともに動く系（等速なので慣性系）で見ると，硬貨は初速 $-V$ で紙の上を滑り，摩擦により減速度 $\\mu'g$ を受ける．\n\n(1) 紙に対して止まるまでの相対移動距離は $L=\\dfrac{V^2}{2\\mu'g}$．止まるまでの時間は $t_1=V/(\\mu'g)$．\n\n(2) 摩擦力 $\\mu'mg$ の反作用が紙に後ろ向きに働くので，手は前向きに $\\mu'mg$ の力を加え続ける．その間に紙は $Vt_1=V^2/(\\mu'g)$ 進むので\n\\[ W=\\mu'mg\\cdot\\frac{V^2}{\\mu'g}=mV^2. \\]\n発熱は摩擦力と相対すべり距離の積で $Q=\\mu'mg\\,L=\\dfrac12mV^2$．\n\n(3) 最終的に硬貨は机に対して速さ $V$ で動くので運動エネルギーは $\\frac12mV^2$．$W=\\frac12mV^2+Q$ が成り立ち，割合は $\\dfrac{\\frac12mV^2}{mV^2}=\\dfrac12$．$\\mu'$ は時間と距離を変えるだけで，比はつねに $1/2$（コンデンサーを定電圧電源で充電するとき半分が熱になるのと同じ構造）．"
+   }
+  ],
+  "idea": {
+   "tex": "等速で動く紙の系は慣性系であり，すべり摩擦による加速では投入した仕事のちょうど半分が熱になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $W$：mV^2 ; $Q$：(1/2)mV^2\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "動摩擦",
+   "相対運動",
+   "仕事とエネルギー",
+   "慣性系"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-123",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 30,
+  "theme": "テーブルクロス引きの限界",
+  "topic": "テーブルクロス引きの限界",
+  "statement": {
+   "tex": "水平な机の上に薄い紙を敷き，その上に硬貨をのせる．硬貨から紙の後端（引く向きと反対側の端）までの距離は $d$ である．硬貨と紙の間の静止摩擦係数を $\\mu$，動摩擦係数を $\\mu'$（$\\mu'\\le\\mu$），硬貨と机の間の動摩擦係数を $\\mu_t$ とする．紙を静止状態から一定の加速度 $A$ で水平に引く．\n\\begin{enumerate}\n\\item 硬貨が紙に対して滑り始めるための $A$ の条件を求めよ．\n\\item (1) の条件のもとで，硬貨が紙から落ちて机の上で止まるまでの，机に対する硬貨の全移動距離 $D$ を求めよ．\n\\item $\\mu'=0.20$，$\\mu_t=0.40$，$d=0.10\\ \\mathrm m$，$A=5.0\\ \\mathrm{m/s^2}$，$g=9.8\\ \\mathrm{m/s^2}$ のとき $D$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $A>\\mu g$　(2) $D=\\dfrac{\\mu' g d}{A-\\mu' g}\\left(1+\\dfrac{\\mu'}{\\mu_t}\\right)$　(3) $D\\approx9.7\\times10^{-2}\\ \\mathrm m$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 紙とともに動く系では硬貨に見かけの力 $mA$ が後ろ向きに働く．静止摩擦の限界 $\\mu mg$ を超えると滑るので $A>\\mu g$．\n\n(2) 滑っている間，硬貨は机に対して加速度 $\\mu'g$ で前進し，紙に対する相対加速度は $A-\\mu'g$（後ろ向き）．紙から外れるまでの時間 $t_1$ は\n\\[ \\frac12(A-\\mu'g)t_1^2=d\\quad\\Rightarrow\\quad t_1^2=\\frac{2d}{A-\\mu'g}. \\]\nこの間の硬貨の移動距離 $s_1=\\frac12\\mu'gt_1^2=\\dfrac{\\mu'gd}{A-\\mu'g}$，速さ $v_1=\\mu'gt_1$．机の上では減速度 $\\mu_tg$ で止まるまで $s_2=\\dfrac{v_1^2}{2\\mu_tg}=\\dfrac{\\mu'^2gd}{\\mu_t(A-\\mu'g)}$．\n\\[ D=s_1+s_2=\\frac{\\mu'gd}{A-\\mu'g}\\left(1+\\frac{\\mu'}{\\mu_t}\\right). \\]\n$A$ を大きくするほど $D$ は $1/A$ で小さくなる（テーブルクロス引きを素早く行う理由）．\n\n(3) $\\mu'g=1.96$，$A-\\mu'g=3.04$ より $D=\\dfrac{1.96\\times0.10}{3.04}\\times1.5\\approx0.097\\ \\mathrm m$．"
+   }
+  ],
+  "idea": {
+   "tex": "紙の系では見かけの力と摩擦の比較で滑り出しが決まり，滑走中の相対加速度から紙を離れる時刻，その後の机上の減速までを追える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "並進加速度系",
+   "静止摩擦",
+   "動摩擦",
+   "テーブルクロス引き"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-124",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 30,
+  "theme": "加速する斜面上の静止と摩擦角",
+  "topic": "加速する斜面上の静止と摩擦角",
+  "statement": {
+   "tex": "傾角 $\\theta$ の斜面をもつ台を，水平に一定の加速度 $a\\ (\\ge0)$ で動かす．加速度の向きは，斜面の上の質点を斜面に押しつける向き（水平方向で，斜面の上端の側から下端の側へ向かう向き）とする．質点と斜面の間の静止摩擦係数を $\\mu=\\tan\\lambda$（$\\lambda$：摩擦角）とする．\n\\begin{enumerate}\n\\item 台とともに動く系での実効重力が鉛直となす角を $\\phi$（$\\tan\\phi=a/g$）とする．質点が斜面上に静止できる条件は $|\\phi-\\theta|\\le\\lambda$ であることを示せ．\n\\item $\\theta=30^\\circ$，$a=g$ のとき，静止させるのに必要な最小の $\\mu$ を求めよ．\n\\item $\\mu\\ge\\cot\\theta$ ならば，$a$ をいくら大きくしても質点は滑り上がらないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) $\\mu_{\\min}=\\tan15^\\circ=2-\\sqrt3\\approx0.268$　(3) 証明（解説参照）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 台の系では質点に重力 $mg$（鉛直下向き）と見かけの力 $ma$（加速度と逆向き，すなわち斜面に押しつける向きの水平力）が働く．その合力は大きさ $m\\sqrt{g^2+a^2}$ で，鉛直から角 $\\phi$ だけ傾く．斜面の法線に対するこの合力の傾きは $\\phi-\\theta$ なので，法線成分 $N=m\\sqrt{g^2+a^2}\\cos(\\phi-\\theta)$，斜面方向成分 $m\\sqrt{g^2+a^2}\\,|\\sin(\\phi-\\theta)|$．静止条件は斜面方向成分 $\\le\\mu N$ で，\n\\[ |\\tan(\\phi-\\theta)|\\le\\tan\\lambda\\iff|\\phi-\\theta|\\le\\lambda. \\]\nこれは成分で書くと $\\dfrac{\\sin\\theta-\\mu\\cos\\theta}{\\cos\\theta+\\mu\\sin\\theta}\\,g\\le a\\le\\dfrac{\\sin\\theta+\\mu\\cos\\theta}{\\cos\\theta-\\mu\\sin\\theta}\\,g$ と同じである．\n\n(2) $a=g$ では $\\phi=45^\\circ$．$\\lambda\\ge45^\\circ-30^\\circ=15^\\circ$ が必要で，$\\mu_{\\min}=\\tan15^\\circ=2-\\sqrt3\\approx0.268$．\n\n(3) $a\\to\\infty$ で $\\phi\\to90^\\circ$ なので，任意の $a$ で $\\phi-\\theta<90^\\circ-\\theta$．$\\lambda\\ge90^\\circ-\\theta$，すなわち $\\mu\\ge\\tan(90^\\circ-\\theta)=\\cot\\theta$ なら $\\phi-\\theta\\le\\lambda$ が常に成り立ち，滑り上がらない（上限式の分母 $\\cos\\theta-\\mu\\sin\\theta\\le0$ に対応）．"
+   }
+  ],
+  "idea": {
+   "tex": "実効重力の傾き $\\phi$ と斜面の傾き $\\theta$ の差が摩擦角以内なら静止する，という幾何学的条件に帰着する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "並進加速度系",
+   "摩擦角",
+   "斜面",
+   "静止摩擦"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-125",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 30,
+  "theme": "振動台から飛び上がる物体",
+  "topic": "振動台から飛び上がる物体",
+  "statement": {
+   "tex": "鉛直方向に角振動数 $\\omega$，振幅 $A$ で単振動する水平な台の上に物体を置く．重力加速度を $g$ とする．\n\\begin{enumerate}\n\\item 物体が台から離れないための $A$ の最大値を求めよ．\n\\item $\\omega^2A=2g$ のとき，物体が台から離れる位置（振動の中心からの高さ）と，そのときの物体の速さを求めよ．\n\\item (2) の場合，離れたあと物体が達する最高点の振動中心からの高さを求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $A_{\\max}=\\dfrac{g}{\\omega^2}$　(2) 中心から $\\dfrac A2$ 上，速さ $\\dfrac{\\sqrt3}{2}A\\omega$（上向き）　(3) $\\dfrac54A$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "台の変位を $y=-A\\cos\\omega t$（上向き正，$t=0$ で最下点）とする．台の系では物体に見かけの力 $-m\\ddot y=m\\omega^2y$ が働くので，台に接している間の抗力は $N=m(g-\\omega^2y)$．\n\n(1) $N\\ge0$ が常に成り立つには，最上点 $y=A$ で $g-\\omega^2A\\ge0$，すなわち $A\\le g/\\omega^2$．\n\n(2) $N=0$ となるのは $y=g/\\omega^2=A/2$（台が上昇中にここを通過したとき）．このとき $\\cos\\omega t=-1/2$，$\\sin\\omega t=\\sqrt3/2$ で，台（と物体）の速度は $\\dot y=A\\omega\\sin\\omega t=\\dfrac{\\sqrt3}{2}A\\omega$．この直後，台は $g$ より大きい減速度で減速するので物体は離れる．\n\n(3) 離れた後は投げ上げで，さらに $\\dfrac{v^2}{2g}=\\dfrac{3A^2\\omega^2}{8g}=\\dfrac{3A}{8}\\cdot\\dfrac{\\omega^2A}{g}=\\dfrac34A$ 上がる．最高点は中心から $\\dfrac A2+\\dfrac34A=\\dfrac54A$ で，台の最高点 $A$ より $A/4$ 高い．"
+   }
+  ],
+  "idea": {
+   "tex": "抗力は $m(g-\\omega^2y)$ で変位に比例して減り，$y=g/\\omega^2$ で 0 になったときの台の速度が離陸速度になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) (5/4)A"
+  },
+  "methods": [],
+  "tags": [
+   "並進加速度系",
+   "単振動",
+   "抗力",
+   "離陸"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-126",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 30,
+  "theme": "回転する円環上のビーズの安定性",
+  "topic": "回転する円環上のビーズの安定性",
+  "statement": {
+   "tex": "半径 $a$ のなめらかな細い円環が，鉛直な直径のまわりに一定角速度 $\\omega$ で回転している．環に通した質点の位置を，中心と結ぶ直線が鉛直下向きとなす角 $\\theta$ で表す．重力加速度を $g$ とする．\n\\begin{enumerate}\n\\item $\\theta$ の運動方程式を求めよ．\n\\item $\\omega^2<g/a$ と $\\omega^2>g/a$ の各場合に，安定なつりあいの位置とそのまわりの微小振動の角振動数 $\\Omega$ を求めよ．\n\\item $\\omega=\\sqrt{2g/a}$ のとき，安定なつりあいの角と微小振動の周期を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\ddot\\theta=\\sin\\theta\\left(\\omega^2\\cos\\theta-\\dfrac ga\\right)$　(2) $\\omega^2<g/a$：$\\theta=0$，$\\Omega^2=\\dfrac ga-\\omega^2$．$\\omega^2>g/a$：$\\cos\\theta_0=\\dfrac g{a\\omega^2}$，$\\Omega^2=\\omega^2-\\dfrac{g^2}{a^2\\omega^2}$　(3) $\\theta_0=60^\\circ$，周期 $2\\pi\\sqrt{\\dfrac{2a}{3g}}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 回転系で，質点の軸からの距離 $a\\sin\\theta$，遠心力 $m\\omega^2a\\sin\\theta$ の接線成分は $m\\omega^2a\\sin\\theta\\cos\\theta$，重力の接線成分は $-mg\\sin\\theta$．コリオリ力は環の面に垂直で接線成分をもたない．よって\n\\[ ma\\ddot\\theta=m\\omega^2a\\sin\\theta\\cos\\theta-mg\\sin\\theta\\ \\Rightarrow\\ \\ddot\\theta=\\sin\\theta\\left(\\omega^2\\cos\\theta-\\frac ga\\right)\\equiv f(\\theta). \\]\n\n(2) つりあいは $\\sin\\theta=0$ または $\\cos\\theta=g/(a\\omega^2)$．$\\theta_0$ のまわりで $\\ddot\\epsilon=f'(\\theta_0)\\epsilon$，$f'(\\theta)=\\cos\\theta\\left(\\omega^2\\cos\\theta-\\frac ga\\right)-\\omega^2\\sin^2\\theta$．\n・$\\theta=0$：$f'(0)=\\omega^2-g/a$．$\\omega^2<g/a$ なら安定で $\\Omega^2=g/a-\\omega^2$．\n・$\\cos\\theta_0=g/(a\\omega^2)$（$\\omega^2>g/a$ のときのみ存在）：括弧が 0 なので $f'=-\\omega^2\\sin^2\\theta_0<0$ で安定，$\\Omega^2=\\omega^2\\sin^2\\theta_0=\\omega^2-\\dfrac{g^2}{a^2\\omega^2}$．このとき $\\theta=0$ は $f'(0)>0$ で不安定になる．\n$\\omega^2=g/a$ ではどちらの $\\Omega$ も 0 になる（分岐点）．\n\n(3) $\\cos\\theta_0=\\dfrac12$，$\\theta_0=60^\\circ$．$\\Omega^2=\\dfrac{2g}a\\cdot\\dfrac34=\\dfrac{3g}{2a}$，周期 $2\\pi\\sqrt{\\dfrac{2a}{3g}}$．"
+   }
+  ],
+  "idea": {
+   "tex": "遠心力と重力の接線成分のつりあいで平衡が決まり，$\\omega^2=g/a$ を境に最下点から傾いた位置へ安定点が移る（ピッチフォーク分岐）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回転座標系",
+   "遠心力",
+   "安定性",
+   "分岐",
+   "微小振動"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-127",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 25,
+  "theme": "回転する鎖の張力分布と先端質量",
+  "topic": "回転する鎖の張力分布と先端質量",
+  "statement": {
+   "tex": "長さ $l$，質量 $m$ の一様な鎖の一端をなめらかな水平台上の点 O に固定し，他端に質量 $M$ の小さなおもりをつけ，鎖を直線状に保ったまま台上で O のまわりに一定角速度 $\\omega$ で回す．\n\\begin{enumerate}\n\\item O からの距離 $x$ の点での鎖の張力 $T(x)$ を求めよ．\n\\item $M=0$ のとき，張力が固定端の値の半分になる点の位置を求めよ．\n\\item 中点の張力と固定端の張力の比を $k=T(l/2)/T(0)$ とする．$M/m$ を $k$ で表し，$k$ のとりうる範囲を求めよ．また $M=m$ のときの $k$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T(x)=\\dfrac{m\\omega^2}{2l}(l^2-x^2)+M\\omega^2l$　(2) $x=\\dfrac{l}{\\sqrt2}$　(3) $\\dfrac Mm=\\dfrac{k/2-3/8}{1-k}$，$\\dfrac34\\le k<1$，$M=m$ で $k=\\dfrac{11}{12}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "回転系では，$x$ と $x+dx$ の間の鎖（質量 $\\frac ml dx$）に遠心力 $\\frac ml\\omega^2x\\,dx$ が働く．$x$ での張力は，それより外側の部分に働く遠心力の総和に等しい．\n\n(1)\n\\[ T(x)=\\int_x^l\\frac ml\\omega^2x'\\,dx'+M\\omega^2l=\\frac{m\\omega^2}{2l}(l^2-x^2)+M\\omega^2l. \\]\n\n(2) $M=0$ では $T(x)/T(0)=1-x^2/l^2=1/2$ より $x=l/\\sqrt2$．\n\n(3) $\\mu=M/m$ とおくと $T(0)=m\\omega^2l\\left(\\frac12+\\mu\\right)$，$T(l/2)=m\\omega^2l\\left(\\frac38+\\mu\\right)$．\n\\[ k=\\frac{3/8+\\mu}{1/2+\\mu}\\quad\\Rightarrow\\quad \\mu=\\frac{k/2-3/8}{1-k}. \\]\n$\\mu\\ge0$ を動くと $k$ は $\\mu=0$ の $3/4$ から単調に増加して $1$ に近づくので $\\frac34\\le k<1$．$\\mu=1$ では $k=\\dfrac{11/8}{3/2}=\\dfrac{11}{12}$．"
+   }
+  ],
+  "idea": {
+   "tex": "張力はその点より外側に働く遠心力の総和であり，先端質量は張力分布に一様な底上げを与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $T(x)$：(mω^2/(2l))(l^2-x^2)+Mω^2l\n(2) $x$：l/sqrt(2)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回転座標系",
+   "遠心力",
+   "張力",
+   "連続体"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-128",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 30,
+  "theme": "回転する針金上の小環：内向き初速と臨界",
+  "topic": "回転する針金上の小環：内向き初速と臨界",
+  "statement": {
+   "tex": "水平面内で鉛直軸 O のまわりに一定の角速度 $\\omega$ で回転している，なめらかで真っすぐな細い針金がある（針金は O を通る）．針金に質量 $m$ の小環を通し，時刻 $t=0$ に O から距離 $a$ の位置で，針金に沿って O に向かう速さ $u$（針金に対する相対速さ）を与えた．重力は鉛直で針金方向の運動には関係しない．\n\\begin{enumerate}\n\\item O からの距離 $r(t)$ を求めよ．\n\\item $u<a\\omega$ のとき，小環が O に最も近づく距離 $r_{\\min}$ と，そこに達する時刻を求めよ．\n\\item $u=a\\omega$ のとき，小環は O に限りなく近づくが有限時間では到達しないことを示し，針金から受ける水平方向の抗力 $N(t)$（回転の向きを正）を求めよ．\n\\item (3) の場合，$t=0$ から $t\\to\\infty$ までに針金が小環にする仕事を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $r=a\\cosh\\omega t-\\dfrac{u}{\\omega}\\sinh\\omega t$　(2) $r_{\\min}=\\sqrt{a^2-u^2/\\omega^2}$，$t=\\dfrac1\\omega\\tanh^{-1}\\dfrac{u}{a\\omega}$　(3) $r=ae^{-\\omega t}$，$N=-2ma\\omega^2e^{-\\omega t}$　(4) $-ma^2\\omega^2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "回転座標系（針金に沿って $x'$ 軸）で考える．針金方向には遠心力 $mr\\omega^2$ のみが働き，コリオリ力 $-2m\\omega\\dot r$ は針金に垂直で抗力 $N$ とつりあう：\n\\[ \\ddot r=\\omega^2 r,\\qquad N=2m\\omega\\dot r . \\]\n(1) 一般解 $r=A\\cosh\\omega t+B\\sinh\\omega t$ に $r(0)=a$，$\\dot r(0)=-u$ を代入して $r=a\\cosh\\omega t-\\dfrac{u}{\\omega}\\sinh\\omega t$．\n\n(2) $\\dot r=a\\omega\\sinh\\omega t-u\\cosh\\omega t=0$ より $\\tanh\\omega t=u/(a\\omega)\\ (<1)$．このとき $\\cosh\\omega t=1/\\sqrt{1-k^2}$，$\\sinh\\omega t=k/\\sqrt{1-k^2}$（$k=u/a\\omega$）なので\n\\[ r_{\\min}=\\frac{a(1-k^2)}{\\sqrt{1-k^2}}=\\sqrt{a^2-\\frac{u^2}{\\omega^2}} . \\]\n(3) $u=a\\omega$ なら $r=a(\\cosh\\omega t-\\sinh\\omega t)=ae^{-\\omega t}$．これは任意の有限の $t$ で正で，$t\\to\\infty$ で $0$ に近づくだけである（$u>a\\omega$ なら有限時間で O を通過し，$u<a\\omega$ なら引き返す．$u=a\\omega$ はその境目）．抗力は $N=2m\\omega\\dot r=-2ma\\omega^2e^{-\\omega t}$ で，回転と逆向きに小環を押す．\n\n(4) 静止系での速さの2乗は $v^2=\\dot r^2+r^2\\omega^2$．初め $v^2=u^2+a^2\\omega^2=2a^2\\omega^2$，終わりは $r\\to0,\\ \\dot r\\to0$ で $v\\to0$．抗力のみが仕事をするので\n\\[ W=0-\\tfrac12m\\cdot2a^2\\omega^2=-ma^2\\omega^2 . \\]\n（直接計算：$\\displaystyle\\int_0^\\infty N\\cdot r\\omega\\,dt=-2ma^2\\omega^3\\int_0^\\infty e^{-2\\omega t}dt=-ma^2\\omega^2$ と一致．）"
+   }
+  ],
+  "idea": {
+   "tex": "回転系での運動方程式 $\\ddot r=\\omega^2 r$ の双曲線関数解で，内向き初速 $a\\omega$ がちょうど漸近的に中心へ近づく臨界値になる．針金は回転方向と逆向きに押して負の仕事をする．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $r$：a cosh(ωt)-(u/ω) sinh(ωt)\n(2) 記述\n(3) $r$：ae^(-ωt) ; $N$：-2maω^2e^(-ωt)\n(4) -ma^2ω^2"
+  },
+  "methods": [],
+  "tags": [
+   "回転座標系",
+   "遠心力",
+   "コリオリ力",
+   "双曲線関数",
+   "臨界条件",
+   "仕事"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-129",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 30,
+  "theme": "自転による鉛直線の偏り角の最大緯度",
+  "topic": "自転による鉛直線の偏り角の最大緯度",
+  "statement": {
+   "tex": "地球を半径 $R$ の一様な球とし，自転角速度を $\\omega$，万有引力による加速度の大きさを $g_0$ とする．地心緯度 $\\alpha$ の地点で糸につるしたおもりの糸の方向（見かけの鉛直線）が，地球中心へ向かう方向となす角を $\\delta$ とする．$\\varepsilon=\\omega^2R/g_0$ とおく．\n\\begin{enumerate}\n\\item $\\tan\\delta$ を $\\varepsilon,\\ \\alpha$ で表せ．\n\\item $\\delta$ が最大になる緯度 $\\alpha^*$ は $\\tan\\alpha^*=\\sqrt{1-\\varepsilon}$ を満たし，最大値は $\\tan\\delta_{\\max}=\\dfrac{\\varepsilon}{2\\sqrt{1-\\varepsilon}}$ であることを示せ．\n\\item $g_0=9.83\\ \\mathrm{m/s^2}$，$R=6.37\\times10^6\\ \\mathrm{m}$，$\\omega=7.29\\times10^{-5}\\ \\mathrm{rad/s}$ として $\\alpha^*$ と $\\delta_{\\max}$（分角）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\tan\\delta=\\dfrac{\\varepsilon\\sin\\alpha\\cos\\alpha}{1-\\varepsilon\\cos^2\\alpha}$　(2) 証明（解説参照）　(3) $\\varepsilon\\approx3.44\\times10^{-3}$，$\\alpha^*\\approx44.95^\\circ$，$\\delta_{\\max}\\approx5.9'$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 地心方向の単位ベクトルを基準に，引力 $g_0$（中心向き）と遠心加速度 $\\omega^2R\\cos\\alpha$（地軸から外向き，赤道面に平行）を，中心向き成分と，それに垂直（赤道側）の成分に分ける．遠心加速度の中心向き成分は $-\\omega^2R\\cos^2\\alpha$，垂直成分は $\\omega^2R\\cos\\alpha\\sin\\alpha$．したがって\n\\[ \\tan\\delta=\\frac{\\omega^2R\\sin\\alpha\\cos\\alpha}{g_0-\\omega^2R\\cos^2\\alpha}=\\frac{\\varepsilon\\sin\\alpha\\cos\\alpha}{1-\\varepsilon\\cos^2\\alpha}. \\]\n(2) $x=\\tan\\alpha$ とおくと $\\sin\\alpha\\cos\\alpha=\\dfrac{x}{1+x^2}$，$\\cos^2\\alpha=\\dfrac1{1+x^2}$ より\n\\[ \\tan\\delta=\\frac{\\varepsilon x}{1-\\varepsilon+x^2}. \\]\nこれは $x>0$ で $x^2=1-\\varepsilon$ のとき最大（相加相乗平均：$\\frac{1-\\varepsilon}{x}+x\\ge2\\sqrt{1-\\varepsilon}$）で，最大値は $\\dfrac{\\varepsilon}{2\\sqrt{1-\\varepsilon}}$．よって偏りの最大は緯度 $45^\\circ$ ではなく，わずかに赤道寄りになる．\n\n(3) $\\varepsilon=\\dfrac{(7.29\\times10^{-5})^2\\times6.37\\times10^6}{9.83}\\approx3.44\\times10^{-3}$．$\\tan\\alpha^*=\\sqrt{0.99656}$ より $\\alpha^*\\approx44.95^\\circ$．$\\tan\\delta_{\\max}\\approx1.725\\times10^{-3}$ で $\\delta_{\\max}\\approx0.0988^\\circ\\approx5.9'$．"
+   }
+  ],
+  "idea": {
+   "tex": "見かけの重力の向きの偏りを $\\tan\\alpha$ の有理関数に直すと最大条件が厳密に求まり，最大偏りの緯度は 45° から赤道側へ少しずれる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $\\tan\\delta$：ε sin(α) cos(α)/(1-ε cos(α)^2)\n(2) 証明\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "見かけの重力",
+   "遠心力",
+   "地球の自転",
+   "鉛直線の偏り",
+   "最大値問題"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-130",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 25,
+  "theme": "東西に航行する船上の重力：エトベス効果",
+  "topic": "東西に航行する船上の重力：エトベス効果",
+  "statement": {
+   "tex": "赤道上（地球は半径 $R$ の球，自転角速度 $\\omega$，万有引力加速度 $g_0$）を，地表に対する速さ $V$ で航行する船の上で，見かけの重力加速度（ばねばかりで測る値）を測定する．\n\\begin{enumerate}\n\\item 東向きに航行するときの値 $g_{\\mathrm E}$ と西向きの値 $g_{\\mathrm W}$ を $V$ について厳密に求め，$g_{\\mathrm W}-g_{\\mathrm E}$ が $V$ について厳密に1次式であることを示せ．\n\\item 西向きに航行する船で，測定値が静止した船での値と再び等しくなる速さ $V$（$V>0$）を求め，その物理的意味を述べよ．$R=6.37\\times10^6\\ \\mathrm m$，$\\omega=7.29\\times10^{-5}\\ \\mathrm{rad/s}$ として数値も求めよ．\n\\item 速さ $250\\ \\mathrm{m/s}$ の航空機が赤道上を東向き・西向きに飛ぶとき，見かけの重力加速度の差はいくらか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $g_{\\mathrm E}=g_0-R\\left(\\omega+\\frac VR\\right)^2$，$g_{\\mathrm W}=g_0-R\\left(\\omega-\\frac VR\\right)^2$，$g_{\\mathrm W}-g_{\\mathrm E}=4\\omega V$　(2) $V=2\\omega R\\approx9.3\\times10^2\\ \\mathrm{m/s}$　(3) $4\\omega V\\approx7.3\\times10^{-2}\\ \\mathrm{m/s^2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 慣性系から見ると，東向きに地表に対して $V$ で進む船は地軸のまわりを角速度 $\\omega+V/R$ で回り，西向きなら $\\omega-V/R$ で回る．向心加速度の分だけ見かけの重力が減るので\n\\[ g_{\\mathrm E}=g_0-R\\Big(\\omega+\\frac VR\\Big)^2,\\qquad g_{\\mathrm W}=g_0-R\\Big(\\omega-\\frac VR\\Big)^2 . \\]\n差をとると $V^2/R$ の項は打ち消し合い，$g_{\\mathrm W}-g_{\\mathrm E}=R\\cdot\\dfrac{4\\omega V}{R}=4\\omega V$（厳密）．静止時からの変化は1次で $\\mp2\\omega V$（コリオリ力の鉛直成分）．\n\n(2) $g_0-R(\\omega-V/R)^2=g_0-R\\omega^2$ より $|\\omega-V/R|=\\omega$，$V>0$ の解は $V=2\\omega R$．このとき船の慣性系での角速度は $-\\omega$ で，自転と逆向きに同じ速さで回るため向心加速度が静止時と等しい．数値は $2\\times7.29\\times10^{-5}\\times6.37\\times10^6\\approx9.3\\times10^2\\ \\mathrm{m/s}$．\n\n(3) $4\\omega V=4\\times7.29\\times10^{-5}\\times250\\approx7.3\\times10^{-2}\\ \\mathrm{m/s^2}$．"
+   }
+  ],
+  "idea": {
+   "tex": "地表に対する東西の運動は慣性系での角速度を $\\omega\\pm V/R$ に変える．東西の差は厳密に $4\\omega V$ になり，$V^2$ の項は消える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "エトベス効果",
+   "地球の自転",
+   "見かけの重力",
+   "コリオリ力",
+   "相対運動"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-131",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 25,
+  "theme": "自転する地球の重力トンネル",
+  "topic": "自転する地球の重力トンネル",
+  "statement": {
+   "tex": "地球を半径 $R=6.4\\times10^6\\,\\mathrm m$，密度一様の球とし，地表での万有引力による加速度を $g_0=9.83\\,\\mathrm{m/s^2}$ とする（地球内部の万有引力は中心からの距離に比例する）．赤道面内で東西方向に，地表の2点を結ぶまっすぐでなめらかなトンネル（長さ $L=300\\,\\mathrm{km}$）を掘り，列車を重力だけで走らせる．地球は角速度 $\\Omega=7.29\\times10^{-5}\\,\\mathrm{rad/s}$ で自転しており，地球に固定した座標系で考える．\n\\begin{enumerate}\n\\item トンネルの中点からトンネルに沿って測った変位を $x$ とする．$x$ の運動方程式を求めよ．コリオリ力が $x$ の運動に影響しない理由も述べよ．\n\\item 片道の所要時間を求め，自転がない場合と比べて何秒長くなるか求めよ．所要時間が $L$ によらないことにも注意せよ．\n\\item 走行中にコリオリ力によってトンネル壁が列車に及ぼす力（単位質量あたり）の最大値を求め，$g_0$ と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\ddot x=-\\left(\\dfrac{g_0}{R}-\\Omega^2\\right)x$．コリオリ力は速度（トンネル方向）に垂直なため　(2) $\\pi/\\sqrt{g_0/R-\\Omega^2}\\approx42.32\\,\\mathrm{min}$（自転なしは $42.25\\,\\mathrm{min}$），約 $4.4\\,\\mathrm s$ 長い　(3) $2\\Omega v_{\\max}\\approx2.7\\times10^{-2}\\,\\mathrm{m/s^2}$（$g_0$ の約 $0.28\\%$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 地球に固定した座標系では，質点に働く力は万有引力 $-m(g_0/R)\\boldsymbol r$，遠心力 $m\\Omega^2\\boldsymbol r_\\perp$，コリオリ力 $-2m\\boldsymbol\\Omega\\times\\dot{\\boldsymbol r}$，壁からの抗力である．トンネルは赤道面内にあるので，自転軸からの距離ベクトル $\\boldsymbol r_\\perp$ は $\\boldsymbol r$ そのものに等しく，遠心力も中心力として\n\\[ m\\left(-\\frac{g_0}{R}+\\Omega^2\\right)\\boldsymbol r \\]\nにまとまる．トンネル方向の成分を取ると（中心からトンネルまでの距離を $h$ として $\\boldsymbol r$ のトンネル方向成分は $x$）\n\\[ \\ddot x=-\\left(\\frac{g_0}{R}-\\Omega^2\\right)x . \\]\n$\\boldsymbol\\Omega$ は赤道面に垂直，速度はトンネル方向なので $-2\\boldsymbol\\Omega\\times\\dot{\\boldsymbol r}$ は赤道面内でトンネルに垂直，すなわち壁の抗力と打ち消し合うだけで $x$ の運動には寄与しない．\n(2) 単振動 $\\omega=\\sqrt{g_0/R-\\Omega^2}$ の半周期が片道時間：\n\\[ t=\\frac{\\pi}{\\sqrt{g_0/R-\\Omega^2}}=2539\\,\\mathrm s\\approx42.32\\,\\mathrm{min}. \\]\n自転なしでは $\\pi\\sqrt{R/g_0}=2535\\,\\mathrm s\\approx42.25\\,\\mathrm{min}$．差は約 $4.4\\,\\mathrm s$（比 $1/\\sqrt{1-\\Omega^2R/g_0}\\approx1.0017$）．振幅 $L/2$ は周期に入らないので，時間はトンネルの長さによらない．\n(3) 最大速さは中点で $v_{\\max}=\\omega L/2\\approx186\\,\\mathrm{m/s}$．コリオリ加速度の大きさは $2\\Omega v_{\\max}\\approx2.7\\times10^{-2}\\,\\mathrm{m/s^2}$ で，$g_0$ の約 $0.28\\%$ にすぎない．"
+   }
+  ],
+  "idea": {
+   "tex": "赤道面内のトンネルでは遠心力も中心からの距離に比例するので有効な単振動の角振動数が√(g/R−Ω²)に下がり，コリオリ力は壁に吸収される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "[B]",
+   "重力トンネル",
+   "単振動",
+   "回転座標系",
+   "コリオリ力",
+   "遠心力"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-132",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 20,
+  "theme": "加速しつつ坂を上る列車内の落下",
+  "topic": "加速しつつ坂を上る列車内の落下",
+  "statement": {
+   "tex": "水平と角 $\\beta$ をなす一直線の坂を，列車が坂に沿って上向きに一定の加速度 $a$ で上っている．車両の床は坂に平行である．列車に固定した座標として，床に沿って坂の上向きに $X$ 軸，床に垂直上向きに $Y$ 軸をとる．時刻 $t=0$ に床から高さ（床に垂直に測って）$h$ の点で，小物体を列車に対して静かに放す．重力加速度を $g$ とし，空気抵抗は無視する．\n\\begin{enumerate}\n\\item 列車内で見た物体の軌道が直線であることを示し，床に達するまでの時間 $T$ と，放した点から床に下ろした垂線の足を基準とした着地点の $X$ 座標を求めよ．\n\\item 同じ車内で静止している糸の下げ振りの糸が，床の法線となす角 $\\varphi$ を求め，(1) の軌道がこの糸に平行であることを確かめよ．\n\\item 物体がちょうど垂線の足に落ちるためには $a$ をどうすればよいか．そのとき列車はどのような運動をしているか．\n\\item $a=2.0\\,\\mathrm{m/s^2}$，$\\beta=10^\\circ$，$h=1.2\\,\\mathrm{m}$，$g=9.8\\,\\mathrm{m/s^2}$ のとき，$T$，着地点のずれ，$\\varphi$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T=\\sqrt{2h/(g\\cos\\beta)}$，$X=-\\dfrac{(a+g\\sin\\beta)h}{g\\cos\\beta}$（坂の下方へずれる）．　(2) $\\tan\\varphi=\\dfrac{a+g\\sin\\beta}{g\\cos\\beta}$（坂の下方へ傾く）．　(3) $a=-g\\sin\\beta$，すなわち列車が坂に沿って下向きに $g\\sin\\beta$ の加速度で運動するとき（摩擦なしで滑り降りるのと同じ運動）．　(4) $T\\approx0.50\\,\\mathrm{s}$，下方へ約 $0.46\\,\\mathrm{m}$，$\\varphi\\approx21^\\circ$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "列車系では，重力 $m\\boldsymbol{g}$ のほかに慣性抵抗 $-ma$（$X$ の負の向き）が働く．重力の成分は $X$ 方向 $-mg\\sin\\beta$，$Y$ 方向 $-mg\\cos\\beta$ であるから\n\\[ \\ddot X=-(a+g\\sin\\beta),\\qquad \\ddot Y=-g\\cos\\beta . \\]\n初速度 0 で放すので $X=-\\tfrac12(a+g\\sin\\beta)t^2$，$Y=h-\\tfrac12 g\\cos\\beta\\,t^2$．両者から $t^2$ を消すと $Y=h+\\dfrac{g\\cos\\beta}{a+g\\sin\\beta}X$ という直線になる．\n\\begin{enumerate}\n\\item $Y=0$ より $T=\\sqrt{2h/(g\\cos\\beta)}$．このとき $X=-\\dfrac{(a+g\\sin\\beta)h}{g\\cos\\beta}$．\n\\item 列車系の有効重力 $\\boldsymbol{g}_{\\rm eff}=(-(a+g\\sin\\beta),\\,-g\\cos\\beta)$ の向きに糸は張る．法線（$-Y$ 方向）となす角は $\\tan\\varphi=\\dfrac{a+g\\sin\\beta}{g\\cos\\beta}$．物体の加速度は一定で $\\boldsymbol{g}_{\\rm eff}$ に等しく，初速度 0 なので軌道は $\\boldsymbol{g}_{\\rm eff}$ に平行な直線，すなわち下げ振りの糸に平行である．\n\\item $X=0$ となる条件は $a+g\\sin\\beta=0$，つまり $a=-g\\sin\\beta$．列車は坂に沿って下向きに加速度 $g\\sin\\beta$ で運動しており，これは滑らかな坂を自由に滑り降りる物体と同じ運動である．このとき有効重力は床に垂直になり，下げ振りも床に垂直に下がる．\n\\item $g\\cos\\beta=9.651$，$a+g\\sin\\beta=2.0+1.702=3.702$（単位 $\\mathrm{m/s^2}$）．$T=\\sqrt{2.4/9.651}\\approx0.499\\,\\mathrm{s}$，$X\\approx-3.702\\times1.2/9.651\\approx-0.460\\,\\mathrm{m}$，$\\varphi=\\tan^{-1}(0.3836)\\approx21.0^\\circ$．\n\\end{enumerate}\n水平な線路（$\\beta=0$）では $\\tan\\varphi=a/g$ に戻り，落下時間は列車の加速度に依らない．坂の上では落下時間そのものも $1/\\sqrt{\\cos\\beta}$ 倍に延びる点に注意．"
+   }
+  ],
+  "idea": {
+   "tex": "並進加速系では有効重力 g−a が一定となり，静かに放した物体は下げ振りの糸に平行な直線上を運動する．斜面上では有効重力が床に垂直になる条件が自由滑走と一致する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $T$：sqrt(2h/(g cos(β))) ; $X$：-(a+g sin(β))h/(g cos(β))\n(2) $\\tan\\varphi$：(a+g sin(β))/(g cos(β))\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "慣性力",
+   "並進加速度系",
+   "有効重力",
+   "斜面",
+   "下げ振り"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-133",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 25,
+  "theme": "上下振動する斜面上の滑走と漂流",
+  "topic": "上下振動する斜面上の滑走と漂流",
+  "statement": {
+   "tex": "水平と角 $\\alpha$ をなす滑らかな斜面が，形を保ったまま鉛直方向に $h(t)=b\\sin(\\Omega t+\\phi)$（$b>0$）で振動している．斜面上に質量 $m$ の質点があり，斜面に沿って上向きに測った斜面上の座標を $s$ とする．時刻 $t=0$ に質点を斜面に対して静止した状態（$s=0,\\ \\dot s=0$）で放す．重力加速度を $g$ とする．\n\\begin{enumerate}\n\\item 斜面から受ける垂直抗力 $R(t)$ を求め，質点が斜面から離れないための条件を求めよ．\n\\item 斜面上での位置 $s(t)$ を求めよ．\n\\item $s(t)$ には，重力による $-\\tfrac12 g t^2\\sin\\alpha$ と振動項のほかに，時間に比例する「漂流」項が現れる．この漂流速度を求め，それが 0 になるのは斜面の振動のどの瞬間に放したときか答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R=m\\{g-b\\Omega^2\\sin(\\Omega t+\\phi)\\}\\cos\\alpha$．常に接触するための条件は $b\\Omega^2\\le g$．　(2) $s=-\\tfrac12 g t^2\\sin\\alpha+b\\Omega t\\sin\\alpha\\cos\\phi+b\\sin\\alpha\\{\\sin\\phi-\\sin(\\Omega t+\\phi)\\}$．　(3) 漂流速度 $b\\Omega\\sin\\alpha\\cos\\phi$（斜面上向き正）．$\\cos\\phi=0$，すなわち斜面が最高点または最低点にあって瞬間的に静止しているときに放せば漂流は生じない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "斜面とともに動く系では，鉛直下向きに慣性抵抗 $m\\ddot h$ が加わり，有効重力の大きさは $g+\\ddot h$ となる．$\\ddot h=-b\\Omega^2\\sin(\\Omega t+\\phi)$．\n\\begin{enumerate}\n\\item 斜面に垂直な方向の釣り合いから $R=m(g+\\ddot h)\\cos\\alpha=m\\{g-b\\Omega^2\\sin(\\Omega t+\\phi)\\}\\cos\\alpha$．すべての時刻で $R\\ge0$ となるには $b\\Omega^2\\le g$．これを破ると，斜面が最高点付近で減速するときに質点は斜面から浮き上がる．\n\\item 斜面方向の運動方程式は\n\\[ \\ddot s=-(g+\\ddot h)\\sin\\alpha=-g\\sin\\alpha+b\\Omega^2\\sin\\alpha\\,\\sin(\\Omega t+\\phi). \\]\n一回積分して $\\dot s(0)=0$ を使うと $\\dot s=-g t\\sin\\alpha-b\\Omega\\sin\\alpha\\{\\cos(\\Omega t+\\phi)-\\cos\\phi\\}$．さらに積分して $s(0)=0$ より\n\\[ s=-\\tfrac12 g t^2\\sin\\alpha+b\\Omega t\\sin\\alpha\\cos\\phi+b\\sin\\alpha\\{\\sin\\phi-\\sin(\\Omega t+\\phi)\\}. \\]\n\\item 時間に比例する項の係数 $b\\Omega\\sin\\alpha\\cos\\phi$ が漂流速度である．放した瞬間の斜面の鉛直速度は $\\dot h(0)=b\\Omega\\cos\\phi$ であり，その斜面方向成分 $\\dot h(0)\\sin\\alpha$ がそのまま質点に「持ち越された」ものと解釈できる．実際，地上系で見ると，質点は斜面から受ける力の斜面方向成分が 0 なので，斜面方向の地上系速度は重力成分だけで変わる．一方，振動する斜面の速度の斜面方向成分は平均 0 であるから，初期の $\\dot h(0)\\sin\\alpha$ との差が漂流として残る．$\\cos\\phi=0$，すなわち斜面が振動の端（最高点 $\\phi=\\pi/2$ または最低点 $\\phi=-\\pi/2$）で瞬間静止しているときに放せば漂流は消える．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "鉛直振動する斜面の系では有効重力が g+ḧ に変わるだけだが，初期位相によって斜面方向に一定の漂流速度が生じ，それは放した瞬間の斜面速度の斜面方向成分に等しい．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "慣性力",
+   "加速度系",
+   "斜面",
+   "振動",
+   "垂直抗力",
+   "初期位相"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-134",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 30,
+  "theme": "回転する傾いた管の中の小球と安定化",
+  "topic": "回転する傾いた管の中の小球と安定化",
+  "statement": {
+   "tex": "滑らかで真っ直ぐな細い管が点 O で鉛直軸と交わり，鉛直軸と角 $\\alpha$（$0<\\alpha<\\pi/2$）をなしたまま，この軸のまわりに一定の角速度 $\\omega$ で回転している．管の中に質量 $m$ の小球があり，O から管に沿って斜め上向きに測った距離を $r$ とする．重力加速度を $g$ とする．\n\\begin{enumerate}\n\\item 管とともに回転する系で $r$ の運動方程式を書き，つりあいの位置 $r_e$ を求めよ．\n\\item 小球を $r=r_e(1+\\varepsilon)$（$\\varepsilon>0$）で管に対して静かに放したとき，$r(t)$ を求めよ．また $r=2r_e$ に達する時刻を求め，$\\varepsilon=0.01$ のときの値を $1/(\\omega\\sin\\alpha)$ を単位として数値で答えよ．\n\\item 管の中で $r$ 方向に速さ $v$ で動いている小球に，管の壁が及ぼす力のうち，管と鉛直軸を含む平面に垂直な成分の大きさを求めよ．\n\\item 次に，O に一端を固定した自然長 $L$，ばね定数 $k$ のばねの他端に小球をつなぐ．つりあいの位置が $r>0$ に存在して安定であるための $k$，$L$ に対する条件を求めよ．また，$\\omega$ を増していくとつりあいの位置はどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\ddot r=\\omega^2\\sin^2\\alpha\\,r-g\\cos\\alpha$，$r_e=\\dfrac{g\\cos\\alpha}{\\omega^2\\sin^2\\alpha}$．　(2) $r=r_e\\{1+\\varepsilon\\cosh(\\omega t\\sin\\alpha)\\}$，到達時刻 $t=\\dfrac{\\cosh^{-1}(1+1/\\varepsilon)}{\\omega\\sin\\alpha}\\approx\\dfrac{5.31}{\\omega\\sin\\alpha}$．　(3) $2m\\omega v\\sin\\alpha$．　(4) $k>m\\omega^2\\sin^2\\alpha$ かつ $kL>mg\\cos\\alpha$．つりあいの位置 $r_e=\\dfrac{kL-mg\\cos\\alpha}{k-m\\omega^2\\sin^2\\alpha}$ は $\\omega$ とともに外へ移り，$\\omega\\to\\sqrt{k/m}/\\sin\\alpha$ で無限遠に去る（それ以上では安定なつりあいは無い）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 回転系では遠心力 $m\\omega^2\\rho$（$\\rho=r\\sin\\alpha$ は軸からの距離，軸から外向き）が働き，その管方向成分は $m\\omega^2 r\\sin^2\\alpha$．重力の管方向成分は $-mg\\cos\\alpha$．Coriolis の力は管の速度に垂直なので管方向成分を持たない．よって\n\\[ m\\ddot r=m\\omega^2\\sin^2\\alpha\\,r-mg\\cos\\alpha ,\\qquad r_e=\\frac{g\\cos\\alpha}{\\omega^2\\sin^2\\alpha}. \\]\n\\item $\\xi=r-r_e$ とおくと $\\ddot\\xi=\\omega^2\\sin^2\\alpha\\,\\xi$．$\\xi(0)=\\varepsilon r_e$，$\\dot\\xi(0)=0$ より $\\xi=\\varepsilon r_e\\cosh(\\omega t\\sin\\alpha)$．ずれは指数関数的に増大し，つりあいは不安定である．$r=2r_e$ は $\\cosh(\\omega t\\sin\\alpha)=1+1/\\varepsilon$ のとき．$\\varepsilon=0.01$ では $\\cosh^{-1}101\\approx5.31$．初期のずれが 1/100 でも，わずか $5.3/(\\omega\\sin\\alpha)$ で 2 倍の位置まで飛び出す（ずれを10倍小さくしても時間は $\\ln10\\approx2.3$ しか延びない）．\n\\item 小球の速度 $\\boldsymbol{v}'$ は管方向．Coriolis の力 $-2m\\boldsymbol{\\omega}\\times\\boldsymbol{v}'$ の大きさは $2m\\omega v\\sin\\alpha$ で，管と軸を含む平面に垂直である．管方向に垂直なこの向きには小球は加速しない（管の平面は一様に回転しているだけで，回転系ではこの方向の運動は無い）から，壁はこれを打ち消す力 $2m\\omega v\\sin\\alpha$ を及ぼす．（回転系の角加速度は 0 なので他に寄与は無い．）\n\\item ばねの力 $-k(r-L)$ を加えて\n\\[ m\\ddot r=-(k-m\\omega^2\\sin^2\\alpha)\\,r+kL-mg\\cos\\alpha . \\]\n復元係数 $k-m\\omega^2\\sin^2\\alpha$ が正なら安定で，つりあいの位置は $r_e=\\dfrac{kL-mg\\cos\\alpha}{k-m\\omega^2\\sin^2\\alpha}$．これが正であるには $kL>mg\\cos\\alpha$．$\\omega$ を増すと分母が減って $r_e$ は増加し，$m\\omega^2\\sin^2\\alpha\\to k$ で発散する．遠心力の「負のばね」$-m\\omega^2\\sin^2\\alpha$ がばねの剛性を打ち消してしまうためである．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "傾いた回転管の中では遠心力の管方向成分が距離に比例する「負のばね」として働き，つりあいは双曲線関数的に不安定．正のばねで打ち消せば安定化できるが，臨界角速度で平衡点が無限遠へ去る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 2mωv sin(α)\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "遠心力",
+   "Coriolisの力",
+   "回転座標系",
+   "安定性",
+   "双曲線関数",
+   "ばね"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-135",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 25,
+  "theme": "雨の跡から雨速と風速を逆算",
+  "topic": "雨の跡から雨速と風速を逆算",
+  "statement": {
+   "tex": "一直線の水平な線路上を電車が走っている．雨滴は地表付近で一定の速度で落下しており，その速度は鉛直下向き成分 $u$（未知）と，線路方向の水平成分 $w$（未知，電車の進行方向を正）をもつ．線路と垂直な方向の風はない．電車の側面の窓ガラスに付く雨の跡が鉛直となす角を $\\theta$ とする．\n\\begin{enumerate}\n\\item 電車が $36\\,\\mathrm{km/h}$ で走ると $\\tan\\theta=1$，$72\\,\\mathrm{km/h}$ で走ると $\\tan\\theta=9/4$ であった．$u$ と $w$ を求めよ．\n\\item 雨の跡が鉛直になる電車の速さを $\\mathrm{km/h}$ で求めよ．また，そのとき地上から見た雨滴の運動を述べよ．\n\\item 電車が (2) の速さを通過する瞬間，一定の大きさ $1.0\\,\\mathrm{m/s^2}$ で減速しているとする．この瞬間に窓の上端（高さ $H=1.0\\,\\mathrm{m}$ の窓）に達した雨滴が窓の下端に達するまでの間に，電車から見て水平にずれる距離と向きを求めよ．ただし雨滴は窓の外側を窓に沿って落ちるものとする．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $u=8\\,\\mathrm{m/s}$，$w=2\\,\\mathrm{m/s}$　(2) $7.2\\,\\mathrm{km/h}$（地上では雨滴は進行方向に $2\\,\\mathrm{m/s}$ で流されながら落ちる＝電車と同じ水平速度）　(3) 進行方向前方へ $7.8\\,\\mathrm{mm}$（放物線）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "電車から見た雨滴の水平速度は $w-V$（$V$ は電車の速さ）なので，跡の傾きは $\\tan\\theta=(V-w)/u$．\n\\begin{enumerate}\n\\item $V=10\\,\\mathrm{m/s}$ で $(10-w)/u=1$，$V=20\\,\\mathrm{m/s}$ で $(20-w)/u=9/4$．差をとると $10/u=5/4$ より $u=8\\,\\mathrm{m/s}$，$w=2\\,\\mathrm{m/s}$．2つの速さでの測定で，未知の風の成分と落下速度を分離できる点がポイントである．\n\\item $V=w=2\\,\\mathrm{m/s}=7.2\\,\\mathrm{km/h}$．このとき地上から見れば雨滴は鉛直ではなく進行方向に $2\\,\\mathrm{m/s}$ で流されながら落ちているが，電車と水平速度が等しいので窓では鉛直に見える．\n\\item 減速度 $b$ の電車の中では雨滴に前向きの慣性力 $mb$ が働くように見える．問題の瞬間に相対水平速度が $0$ なので，電車から見た水平変位は $x=\\tfrac12 bt^2$，鉛直には一定速度 $u$ で落ちるから $t=H/u$．よって\n\\[ x=\\frac{bH^2}{2u^2}=\\frac{1.0\\times1.0^2}{2\\times 8^2}=7.8\\times10^{-3}\\,\\mathrm{m}. \\]\n跡は進行方向前方へ曲がる放物線 $x=b y^2/(2u^2)$（$y$ は落下距離）になる．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "跡の傾きは相対速度の向き．異なる2つの速さで測れば未知の風成分と落下速度を逆算でき，減速中は慣性力により跡が放物線になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "相対速度",
+   "逆問題",
+   "慣性力",
+   "[A]"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-136",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 25,
+  "theme": "エレベーター内のばね秤・振り子・ばね振り子",
+  "topic": "エレベーター内のばね秤・振り子・ばね振り子",
+  "statement": {
+   "tex": "上昇するエレベーターの運動が，(i) 一定加速度で加速，(ii) 等速，(iii) 一定加速度で減速，の3段階からなる．エレベーター内には，ばね秤につるした質量 $m$ のおもり，長さ $l$ の単振り子，ばね定数 $k$ のばねで天井からつるした質量 $m$ のおもり（鉛直方向のばね振り子）がある．重力加速度を $g$ とする．\n\\begin{enumerate}\n\\item 段階 (i) でばね秤の目盛は $1.20\\,mg$ を示し，段階 (iii) で振り子の（微小振動の）周期は静止時の $1.25$ 倍になった．各段階の加速度の大きさと向きを求めよ．\n\\item ばね振り子の鉛直振動の周期は各段階でどうなるか．つり合いの位置はどうなるか．\n\\item ばね振り子のおもりがエレベーターに対して静止している状態から，段階 (i) の加速が突然始まった．その後おもりはエレベーターに対してどのような運動をするか．ばねの張力の最大値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) (i) 上向き $0.20g$，(ii) $0$，(iii) 下向き $0.36g$　(2) 周期は常に $2\\pi\\sqrt{m/k}$ で不変，つり合いの位置は (i) で $0.20mg/k$ 下がり，(iii) で $0.36mg/k$ 上がる　(3) 新しいつり合い位置のまわりに振幅 $0.20mg/k$ で単振動．張力の最大値 $1.40\\,mg$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "エレベーター内では見かけの重力加速度 $g'=g+a$（$a$ は上向き加速度）とみなせる．\n\\begin{enumerate}\n\\item (i) 目盛 $mg'=1.20mg$ より $a=0.20g$（上向き）．(iii) 振り子の周期 $2\\pi\\sqrt{l/g'}$ が $1.25$ 倍なので $g'=g/1.25^2=0.64g$，$a=-0.36g$，すなわち下向き $0.36g$（上昇中の減速）．(ii) 等速なので $0$．\n\\item おもりの運動方程式（エレベーター系，下向きを正，ばねの自然長からの伸び $x$）は $m\\ddot x=mg'-kx$．周期は $2\\pi\\sqrt{m/k}$ で $g'$ によらない．振り子と違ってばね振り子は加速度計にならない．つり合いの伸びは $mg'/k$ なので，(i) では $mg/k$ より $0.20mg/k$ 大きく，(iii) では $0.36mg/k$ 小さい．\n\\item 初め伸びは $mg/k$ で速度 $0$．加速開始後のつり合いの伸びは $1.20mg/k$ なので，おもりはその位置を中心に振幅 $0.20mg/k$ で単振動する．最大の伸びは $mg/k+2\\times0.20mg/k=1.40mg/k$，張力の最大値は $1.40\\,mg$．急に加速度が加わると，ばね秤は静的な値 $1.20mg$ を超えて加速度分の2倍まで振れる．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "振り子の周期は見かけの重力で変わるがばね振り子の周期は変わらない．ステップ状の加速では静的値の2倍の変化までばねが振れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "エレベーター",
+   "見かけの重力",
+   "単振動",
+   "[A]"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-137",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 25,
+  "theme": "急ブレーキ時の振り子の最大振れ角",
+  "topic": "急ブレーキ時の振り子の最大振れ角",
+  "statement": {
+   "tex": "一直線上を等速で走る車の天井から長さ $l$，質量 $m$ の振り子がつるされ，鉛直に静止している．時刻 $0$ に車が一定の減速度 $\\beta g$（$\\beta>0$）でブレーキをかけ始め，その後も減速度は一定に保たれる（車は十分長く走り続けるとする）．振れ角は小さいとは限らない．\n\\begin{enumerate}\n\\item 振り子が鉛直となす最大の振れ角 $\\theta_{\\max}$ を求めよ．振れる向きも答えよ．\n\\item 糸の張力の最大値を求めよ．\n\\item 振り子が支点の高さ（糸が水平）まで振れ上がるための $\\beta$ の条件を求めよ．\n\\item $\\beta=0.30$ のとき $\\theta_{\\max}$ と張力の最大値（$mg$ 単位）を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\theta_{\\max}=2\\arctan\\beta$（進行方向前方へ）　(2) $mg\\left(3\\sqrt{1+\\beta^2}-2\\right)$　(3) $\\beta\\ge1$　(4) $33.4^\\circ$，$1.13\\,mg$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "車とともに動く系では，おもりに重力 $mg$（下向き）と慣性力 $m\\beta g$（進行方向前向き）が働く．合力は一様な「見かけの重力」で大きさ $g'=g\\sqrt{1+\\beta^2}$，鉛直から前方へ角 $\\alpha=\\arctan\\beta$ 傾いた向きを向く．\n\\begin{enumerate}\n\\item 振り子は傾いた平衡方向 $\\alpha$ のまわりの（大振幅を含む）振り子運動をする．初め鉛直（平衡方向から $\\alpha$ ずれた位置）で静止していたので，平衡方向の反対側に同じ角 $\\alpha$ まで振れる．振れ角は小さい近似なしに対称なので $\\theta_{\\max}=2\\alpha=2\\arctan\\beta$（前方へ）．\n\\item 張力最大は平衡方向を通過するとき．エネルギー保存から $v^2=2g'l(1-\\cos\\alpha)$，張力 $T=mg'+mv^2/l=mg'(3-2\\cos\\alpha)$．$\\cos\\alpha=1/\\sqrt{1+\\beta^2}$ より\n\\[ T_{\\max}=mg\\left(3\\sqrt{1+\\beta^2}-2\\right). \\]\n\\item $2\\arctan\\beta\\ge\\pi/2$ すなわち $\\beta\\ge1$．\n\\item $\\theta_{\\max}=2\\arctan0.30=33.4^\\circ$，$T_{\\max}=(3\\times1.0440-2)mg=1.13\\,mg$．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "一定減速度の車内は傾いた一様重力場であり，静止から放された振り子は平衡方向の反対側へ同じ角だけ振れるので最大角は平衡角の2倍になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) β>=1\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "慣性力",
+   "振り子",
+   "見かけの重力",
+   "大振幅",
+   "[A]"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-138",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 25,
+  "theme": "円運動する車内の振り子（自己無撞着解）",
+  "topic": "円運動する車内の振り子（自己無撞着解）",
+  "statement": {
+   "tex": "水平な円周（半径 $a$）上を一定の速さ $v$ で走る車がある．車の天井の点 $S$ は半径 $a$ の円を描き，そこから長さ $l$ の糸で質量 $m$ のおもりがつるされている．おもりは車に対して静止している．\n\\begin{enumerate}\n\\item 糸が鉛直となす角 $\\theta$ が満たす式を，$l$ を無視しないで導け．\n\\item $a=20\\,\\mathrm{m}$，$l=1.0\\,\\mathrm{m}$，$v=14\\,\\mathrm{m/s}$，$g=9.8\\,\\mathrm{m/s^2}$ のとき，$l$ を無視した近似値と (1) による値を比べよ．\n\\item ($l\\ll a$ とする．) 車がこの円周上で速さ $v$ のときに，さらに接線方向に一定の割合 $b$ で加速しているとき，おもりの傾きの大きさと，鉛直面内で糸が傾く向き（円の外向きから後方へ測った角 $\\psi$）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\tan\\theta=\\dfrac{v^2(a+l\\sin\\theta)}{a^2g}$　(2) 近似 $45.0^\\circ$，正確 $46.0^\\circ$　(3) $\\tan\\theta=\\dfrac{\\sqrt{(v^2/a)^2+b^2}}{g}$，$\\tan\\psi=\\dfrac{ab}{v^2}$（後方へ）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 車は角速度 $\\omega=v/a$ で回る．おもりは外向きに傾くので回転軸からの距離は $a+l\\sin\\theta$．回転系での遠心力 $m\\omega^2(a+l\\sin\\theta)$，重力 $mg$，張力のつり合いから\n\\[ \\tan\\theta=\\frac{\\omega^2(a+l\\sin\\theta)}{g}=\\frac{v^2(a+l\\sin\\theta)}{a^2g}. \\]\n$\\theta$ が右辺にも現れる自己無撞着な式である．\n\\item $l$ を無視すると $\\tan\\theta_0=v^2/(ag)=196/196=1$，$\\theta_0=45.0^\\circ$．(1) は $\\tan\\theta=1+0.05\\sin\\theta$ となり，数値的に解くと $\\theta=46.0^\\circ$．\n\\item $l\\ll a$ ならおもりの加速度は車と同じ：中心向き $v^2/a$，接線方向 $b$．車の系での慣性力は外向き $mv^2/a$ と後ろ向き $mb$ で，水平な合成は大きさ $m\\sqrt{(v^2/a)^2+b^2}$，外向きから後方へ $\\tan\\psi=b/(v^2/a)=ab/v^2$ の向き．よって $\\tan\\theta=\\sqrt{(v^2/a)^2+b^2}/g$．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "糸が傾くとおもりの回転半径自体が変わるため傾き角は自己無撞着な方程式で決まる．接線加速があると傾きの向きが後方へずれる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $\\tan\\theta$：v^2(a+l sin(θ))/(a^2g)\n(2) 記述\n(3) $\\tan\\theta$：sqrt((v^2/a)^2+b^2)/g ; $\\tan\\psi$：ab/v^2"
+  },
+  "methods": [],
+  "tags": [
+   "遠心力",
+   "回転座標系",
+   "自己無撞着",
+   "[A]"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-139",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 25,
+  "theme": "加速するケーブルカー内での投射",
+  "topic": "加速するケーブルカー内での投射",
+  "statement": {
+   "tex": "水平と $30^\\circ$ をなす直線の軌道を，ケーブルカーが軌道に沿って上向きに一定の加速度 $2.0\\,\\mathrm{m/s^2}$ で上っている．車内で，床（水平）から高さ $h=1.5\\,\\mathrm{m}$ の点から，車の進行方向の水平成分の向きに，車に対して水平な速さ $u$ で小球を投げる．$g=9.8\\,\\mathrm{m/s^2}$ とし，空気抵抗は無視する．\n\\begin{enumerate}\n\\item 車から見た小球の加速度（大きさと向き）を求めよ．\n\\item 小球が床に落ちるまでの時間と，投げた点の真下から測った落下点の位置（前方を正）を $u$ で表せ．\n\\item 小球が投げた点の真下にちょうど落ちる $u$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 後ろ向き水平 $1.73\\,\\mathrm{m/s^2}$，下向き $10.8\\,\\mathrm{m/s^2}$（合成 $10.9\\,\\mathrm{m/s^2}$）　(2) $t=0.527\\,\\mathrm{s}$，$x=0.527u-0.241\\,(\\mathrm{m})$　(3) $u=0.456\\,\\mathrm{m/s}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "車の加速度は水平前向き $A=2.0\\cos30^\\circ=1.732\\,\\mathrm{m/s^2}$，鉛直上向き $\\alpha=2.0\\sin30^\\circ=1.0\\,\\mathrm{m/s^2}$．\n\\begin{enumerate}\n\\item 車の系では小球に慣性力 $-m(A,\\alpha)$ が加わり，加速度は水平後ろ向き $A=1.73\\,\\mathrm{m/s^2}$，鉛直下向き $g+\\alpha=10.8\\,\\mathrm{m/s^2}$．合成の大きさ $\\sqrt{1.73^2+10.8^2}=10.9\\,\\mathrm{m/s^2}$．\n\\item 鉛直方向 $h=\\tfrac12(g+\\alpha)t^2$ より $t=\\sqrt{2h/(g+\\alpha)}=\\sqrt{3.0/10.8}=0.527\\,\\mathrm{s}$．水平方向 $x=ut-\\tfrac12At^2=ut-\\dfrac{Ah}{g+\\alpha}=0.527u-0.241\\,(\\mathrm{m})$．\n\\item $x=0$ より $u=\\dfrac{At}{2}=A\\sqrt{\\dfrac{h}{2(g+\\alpha)}}=0.456\\,\\mathrm{m/s}$．このとき小球は前方へ飛んでから引き返して真下に落ちる（車から見て）．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "斜めに加速する系では見かけの重力が傾き，水平投射が前方に出て戻ってくる軌道になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "慣性力",
+   "放物運動",
+   "加速度系",
+   "[A]"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-140",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 20,
+  "theme": "気球の砂袋投下と見かけの重さ",
+  "topic": "気球の砂袋投下と見かけの重さ",
+  "statement": {
+   "tex": "全質量 $M$（砂袋を含む）の気球が，一定の浮力を受けて加速度 $a$ で鉛直に上昇している．空気抵抗は無視し，浮力は砂袋を落としても変わらないとする．\n\\begin{enumerate}\n\\item 質量 $m_s$ の砂袋を静かに切り離したところ，気球の加速度が $3a$ になった．$m_s/M$ を求めよ．\n\\item 気球内で体重計に乗った人の目盛は，切り離しの前後で何倍になるか．$M,m_s$ で表せ．\n\\item $a=1.0\\,\\mathrm{m/s^2}$，$g=9.8\\,\\mathrm{m/s^2}$ のとき，(1)(2) の値と，切り離しから $2.0\\,\\mathrm{s}$ 後の気球と砂袋の距離を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{m_s}{M}=\\dfrac{2a}{g+3a}$　(2) $\\dfrac{M}{M-m_s}$ 倍　(3) $0.156$，$1.19$ 倍，$25.6\\,\\mathrm{m}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "浮力を $F$ とすると，切り離し前 $Ma=F-Mg$ より $F=M(g+a)$．\n\\begin{enumerate}\n\\item 切り離し後 $(M-m_s)a'=F-(M-m_s)g$，$a'=3a$ とおくと $M(g+a)=(M-m_s)(g+3a)$，よって $m_s/M=2a/(g+3a)$．\n\\item 気球内の見かけの重力加速度は $g+a$ から $g+a'$ へ．$g+a'=F/(M-m_s)=M(g+a)/(M-m_s)$ なので，目盛は $M/(M-m_s)$ 倍．加速度が 3 倍でも目盛は 3 倍にはならない．\n\\item $m_s/M=2/12.8=0.156$，目盛は $1/(1-0.156)=1.19$ 倍．切り離した瞬間の速度は等しく，相対加速度は $a'+g=12.8\\,\\mathrm{m/s^2}$ なので距離 $\\tfrac12\\times12.8\\times2.0^2=25.6\\,\\mathrm{m}$．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "浮力一定のもとで質量を減らすと加速度が増え，見かけの重力は質量比で増える．加速度の比と見かけの重さの比は一致しない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "見かけの重さ",
+   "浮力",
+   "加速度系",
+   "[A]"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-141",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 30,
+  "theme": "カント付き曲線での転覆限界",
+  "topic": "カント付き曲線での転覆限界",
+  "statement": {
+   "tex": "半径 $r=400\\,\\mathrm{m}$ の曲線区間に，速さ $90\\,\\mathrm{km/h}$ の列車に対して車輪が横方向の力を受けないように外側のレールを高くした（カント）．レールの間隔は $2d=1.0\\,\\mathrm{m}$，列車の重心はレール面から高さ $h=1.5\\,\\mathrm{m}$ にある．$g=9.8\\,\\mathrm{m/s^2}$ とし，脱線（横滑り）は起こらず転覆のみを考える．\n\\begin{enumerate}\n\\item レール面の傾き角と，外側レールの高さの差を求めよ．\n\\item この曲線で外側に転覆しない最大の速さを $\\mathrm{km/h}$ で求めよ．\n\\item 内側への転覆（停車中など）が起こらないためのカント角の条件を $d,h$ で表し，この区間が満たしていることを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $9.06^\\circ$，$0.157\\,\\mathrm{m}$　(2) $163\\,\\mathrm{km/h}$　(3) $\\theta\\le\\arctan(d/h)=18.4^\\circ$（満たす）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "列車とともに回る系では重力 $mg$ と遠心力 $mv^2/r$ の合力が重心に働き，鉛直から外側へ $\\psi=\\arctan\\{v^2/(rg)\\}$ 傾く．\n\\begin{enumerate}\n\\item 設計速度 $v_0=25\\,\\mathrm{m/s}$ で合力がレール面に垂直だから $\\tan\\theta=v_0^2/(rg)=625/3920=0.159$，$\\theta=9.06^\\circ$．高さの差 $2d\\sin\\theta=0.157\\,\\mathrm{m}$．\n\\item レール面の法線から見た合力の傾きは $\\psi-\\theta$．合力の作用線が外側レールより外を通ると転覆するから，条件は $\\tan(\\psi-\\theta)<d/h$，すなわち $\\psi<\\theta+\\delta$，$\\delta=\\arctan(d/h)=18.43^\\circ$．よって\n\\[ v_{\\max}=\\sqrt{rg\\tan(\\theta+\\delta)}=\\sqrt{3920\\tan27.49^\\circ}=45.2\\,\\mathrm{m/s}=163\\,\\mathrm{km/h}. \\]\nカントを付けることで，限界速度が「傾き角 $\\delta$」から「$\\theta+\\delta$」に上がる．\n\\item 速さ $0$ では合力は鉛直で，法線から内側へ $\\theta$ 傾く．内側に転覆しない条件は $\\tan\\theta\\le d/h$，すなわち $\\theta\\le\\delta=18.4^\\circ$．$9.06^\\circ$ なので満たす．一般に $\\theta>\\delta$ だと低速で内側に倒れ，速さの下限 $v_{\\min}=\\sqrt{rg\\tan(\\theta-\\delta)}$ が生じる．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "転覆条件は見かけの重力の作用線が支持幅を外れるかどうかで決まり，カント角は許容される見かけの重力の向きの範囲を平行移動させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "遠心力",
+   "カント",
+   "転覆",
+   "[A]"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-142",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 25,
+  "theme": "振動台から物体が浮き上がる条件",
+  "topic": "振動台から物体が浮き上がる条件",
+  "statement": {
+   "tex": "水平な台が鉛直方向に周期 $T=0.20\\,\\mathrm{s}$，振幅 $A$ の単振動 $X=A\\sin\\omega t$（上向き正）をしている．台の上に小物体が置かれている．$g=9.8\\,\\mathrm{m/s^2}$ とする．\n\\begin{enumerate}\n\\item 物体が台から離れることがない振幅の最大値を求めよ．\n\\item $A=2.0\\,\\mathrm{cm}$ のとき，物体が初めて台から離れるときの台の位置（振動の中心からの高さ）と，そのときの物体の速度を求めよ．\n\\item 物体が台に及ぼす力の最大値は重さの何倍か（$A=2.0\\,\\mathrm{cm}$，物体が離れるまでの範囲で考えよ）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $g/\\omega^2=9.93\\,\\mathrm{mm}$　(2) 高さ $9.93\\,\\mathrm{mm}$（中心より上，上昇中），速度上向き $0.545\\,\\mathrm{m/s}$　(3) $3.01$ 倍（最下点）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$\\omega=2\\pi/T=10\\pi\\,\\mathrm{s^{-1}}$．台の系で物体に働く慣性力は $-m\\ddot X=m\\omega^2X$．垂直抗力は $N=m(g+\\ddot X)=m(g-\\omega^2X)$．\n\\begin{enumerate}\n\\item 常に $N\\ge0$ となるには $\\omega^2A\\le g$，$A\\le g/\\omega^2=9.8/(10\\pi)^2=9.93\\times10^{-3}\\,\\mathrm{m}$．\n\\item $N=0$ となるのは $X=g/\\omega^2=9.93\\,\\mathrm{mm}$ のとき．最初にこの位置を通るのは上昇中で，$\\sin\\omega t=0.4965$，速度 $\\dot X=A\\omega\\cos\\omega t=0.020\\times31.42\\times0.868=0.545\\,\\mathrm{m/s}$（上向き）．この瞬間以降，台の減速度が $g$ を超えるので物体は台を離れて放物運動する．\n\\item $N$ は最下点 $X=-A$ で最大 $m(g+\\omega^2A)=mg(1+0.020/0.00993)=3.01\\,mg$．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "振動台上の物体は台の下向き加速度が g を超える点で浮き上がり，そこは中心より上の上昇中の位相になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "慣性力",
+   "単振動",
+   "垂直抗力",
+   "[B]"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-143",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 25,
+  "theme": "加速する斜面上の質点の拘束力",
+  "topic": "加速する斜面上の質点の拘束力",
+  "statement": {
+   "tex": "水平面と角 $\\theta$ をなす滑らかな斜面がある．水平に $x$ 軸をとり，斜面の面は $x$ が増す向きに下っている（斜面の上向き法線は $(\\sin\\theta,\\cos\\theta)$ の向き）．斜面は $x$ 方向に加速度 $A$（正負どちらもとりうる）で運動し，その上に質量 $m$ の質点がのっている．\n\\begin{enumerate}\n\\item 質点が斜面上にある間の拘束力 $R$ と，斜面に沿って下向きの相対加速度を $A$ の関数として求めよ．\n\\item 質点が斜面に対して静止しているための $A$ と，そのときの $R$ を求めよ．\n\\item 質点が斜面から離れ始める条件を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R=m(g\\cos\\theta+A\\sin\\theta)$，相対加速度 $g\\sin\\theta-A\\cos\\theta$　(2) $A=g\\tan\\theta$，$R=mg/\\cos\\theta$　(3) $A<-g\\cot\\theta$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "斜面の系では質点に重力 $(0,-mg)$，慣性力 $(-mA,0)$，拘束力 $R(\\sin\\theta,\\cos\\theta)$ が働く．\n\\begin{enumerate}\n\\item 法線方向のつり合い：$R-mg\\cos\\theta-mA\\sin\\theta=0$ より $R=m(g\\cos\\theta+A\\sin\\theta)$．斜面下向きの単位ベクトル $(\\cos\\theta,-\\sin\\theta)$ 方向の成分から相対加速度 $g\\sin\\theta-A\\cos\\theta$．\n\\item 相対加速度 $0$ より $A=g\\tan\\theta$．$R=m(g\\cos\\theta+g\\sin^2\\theta/\\cos\\theta)=mg/\\cos\\theta$．見かけの重力 $m\\sqrt{g^2+A^2}$ が斜面に垂直になる場合である．\n\\item $R<0$ になると離れる：$g\\cos\\theta+A\\sin\\theta<0$，すなわち $A<-g\\cot\\theta$（斜面が $-x$ 向きに $g\\cot\\theta$ より大きく加速）．このとき見かけの重力が斜面から離れる向きを向く．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "斜面系では慣性力を加えた見かけの重力の向きで静止・離脱が決まり，静止条件 tanθ と離脱条件 cotθ が対になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $A$：g tan(θ) ; $R$：mg/cos(θ)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "慣性力",
+   "拘束力",
+   "斜面",
+   "[B]"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-144",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 25,
+  "theme": "動く紙の上の硬貨が紙から落ちる条件",
+  "topic": "動く紙の上の硬貨が紙から落ちる条件",
+  "statement": {
+   "tex": "机の上の紙に硬貨がのっており，硬貨は紙の後端（紙が動く向きと反対側の端）から距離 $L$ の位置にある．時刻 $0$ に紙を急に速さ $v$ にし，以後その速さで動かし続ける．硬貨と紙，硬貨と机の間の動摩擦係数はいずれも $\\mu'$ とする．\n\\begin{enumerate}\n\\item 硬貨が紙の上から机に落ちる（紙の後端から外れる）ための条件を求めよ．\n\\item (1) の条件のもとで，硬貨が紙から外れる時刻 $t_1$ と，そのときの硬貨の（机に対する）速さを求めよ．\n\\item 硬貨が最終的に机に対して移動する距離を $t_1$ で表せ．$v=2.0\\,\\mathrm{m/s}$，$\\mu'=0.20$，$L=0.30\\,\\mathrm{m}$，$g=9.8\\,\\mathrm{m/s^2}$ のとき数値も求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $v^2>2\\mu'gL$　(2) $t_1=\\dfrac{v-\\sqrt{v^2-2\\mu'gL}}{\\mu'g}$，速さ $\\mu'gt_1$　(3) $\\mu'gt_1^2$，$t_1=0.163\\,\\mathrm{s}$，$5.2\\,\\mathrm{cm}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "紙の系では硬貨は初速 $v$ で後ろ向きに動き出し，摩擦により前向きに $\\mu'g$ の加速度を受ける．紙に対する後退距離は $s=vt-\\tfrac12\\mu'gt^2$ で，最大値 $v^2/(2\\mu'g)$（$t=v/\\mu'g$ で相対停止）．\n\\begin{enumerate}\n\\item 相対停止までに $L$ だけ後退すれば落ちる：$v^2/(2\\mu'g)>L$．\n\\item $vt_1-\\tfrac12\\mu'gt_1^2=L$ の小さい方の根 $t_1=\\{v-\\sqrt{v^2-2\\mu'gL}\\}/(\\mu'g)$．机に対しては硬貨は $\\mu'g$ で一様加速しているので速さ $u_1=\\mu'gt_1$．\n\\item 紙の上での机に対する移動距離 $\\tfrac12\\mu'gt_1^2$，机の上では減速度 $\\mu'g$ で止まるまで $u_1^2/(2\\mu'g)=\\tfrac12\\mu'gt_1^2$．合計 $\\mu'gt_1^2$．数値は $\\mu'g=1.96$，$t_1=(2.0-\\sqrt{2.824})/1.96=0.163\\,\\mathrm{s}$，距離 $1.96\\times0.163^2=0.052\\,\\mathrm{m}$．加速と減速の摩擦が等しいため，机上での滑りは紙の上での移動距離と同じになる．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "紙の系では硬貨は逆向きの初速と摩擦による減速で動くので，相対停止距離が L を超えるかで落下が決まり，机上の滑りは紙上の移動と同じ長さになる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "相対運動",
+   "摩擦",
+   "ガリレイ変換",
+   "[B]"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-145",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 2,
+  "minutes": 30,
+  "theme": "弾丸のコリオリ偏向とエトベシュ効果",
+  "topic": "弾丸のコリオリ偏向とエトベシュ効果",
+  "statement": {
+   "tex": "北緯 $\\lambda=35^\\circ$ の地点で，水平に速さ $v=800\\,\\mathrm{m/s}$ の弾丸を撃ち，距離 $1000\\,\\mathrm{m}$ 先の標的に当てる．地球の自転角速度 $\\Omega=7.29\\times10^{-5}\\,\\mathrm{rad/s}$，$g=9.8\\,\\mathrm{m/s^2}$ とし，空気抵抗と速さの変化は無視する（飛行時間 $1.25\\,\\mathrm{s}$）．\n\\begin{enumerate}\n\\item 水平速度によるコリオリ力で弾丸が横にずれる距離を求め，その大きさが撃つ方位によらないことを示せ．ずれる向きも答えよ．\n\\item 東に撃つ場合と西に撃つ場合とで，標的での着弾の高さはどれだけ違うか．どちらが高いか．\n\\item 北に撃つ場合，重力による落下速度に対するコリオリ力が生む東西方向のずれを見積もり，(1) と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 進行方向右へ $\\Omega v t^2\\sin\\lambda=5.2\\,\\mathrm{cm}$（方位によらない）　(2) 東向きが $2\\Omega vt^2\\cos\\lambda=15\\,\\mathrm{cm}$ 高い　(3) 東へ $\\tfrac13\\Omega gt^3\\cos\\lambda\\approx0.4\\,\\mathrm{mm}$，(1) の約 $1/140$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "局所座標（東 $x$，北 $y$，上 $z$）で $\\boldsymbol\\Omega=\\Omega(0,\\cos\\lambda,\\sin\\lambda)$．コリオリ加速度 $-2\\boldsymbol\\Omega\\times\\boldsymbol v$．\n\\begin{enumerate}\n\\item 水平速度 $\\boldsymbol v_h$ に対し，鉛直成分 $\\Omega\\sin\\lambda$ による寄与は $-2\\Omega\\sin\\lambda\\,\\hat z\\times\\boldsymbol v_h$：大きさ $2\\Omega v\\sin\\lambda$ で常に進行方向の右向き（北半球）．方位によらない．ずれは $\\tfrac12(2\\Omega v\\sin\\lambda)t^2=\\Omega vt^2\\sin\\lambda=7.29\\times10^{-5}\\times800\\times1.5625\\times0.574=0.052\\,\\mathrm{m}$．\n\\item 水平成分 $\\Omega\\cos\\lambda\\,\\hat y$ による寄与は $-2\\Omega\\cos\\lambda\\,\\hat y\\times\\boldsymbol v$．$\\boldsymbol v=\\pm v\\hat x$ なら $\\hat y\\times\\hat x=-\\hat z$ より鉛直加速度 $\\pm2\\Omega v\\cos\\lambda$（東向きで上向き）．高さの差 $2\\times\\tfrac12(2\\Omega v\\cos\\lambda)t^2=2\\Omega vt^2\\cos\\lambda=0.149\\,\\mathrm{m}$，東向きが高い（エトベシュ効果）．横ずれより大きい点に注意．\n\\item 落下速度 $v_z=-gt$ に対して $-2\\Omega\\cos\\lambda\\,\\hat y\\times(v_z\\hat z)=-2\\Omega\\cos\\lambda\\,v_z\\hat x=2\\Omega g t\\cos\\lambda\\,\\hat x$（東向き）．ずれ $\\tfrac13\\Omega gt^3\\cos\\lambda=3.8\\times10^{-4}\\,\\mathrm{m}$．(1) の $5.2\\,\\mathrm{cm}$ に比べ無視できる．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "コリオリ力の鉛直成分は方位によらず右向きの横ずれを生み，水平成分は東西射撃で着弾高さの差（エトベシュ効果）を生む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "コリオリ力",
+   "地球自転",
+   "エトベシュ効果",
+   "[C]"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "ME-04-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -4893,6 +7101,1034 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-146",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 3,
+  "minutes": 30,
+  "theme": "回転軸のずれたフープ上のビーズと不完全分岐",
+  "topic": "回転軸のずれたフープ上のビーズと不完全分岐",
+  "statement": {
+   "tex": "半径 $R$ の円形フープが鉛直面内にあり，フープの面内にあってフープの中心から水平距離 $d$（$0<d\\ll R$）だけ離れた鉛直軸のまわりに一定角速度 $\\omega$ で回転している．フープ上を質量 $m$ のビーズがなめらかに動く．フープ最下点から測ったビーズの角を $\\theta$ とし，ビーズの回転軸からの水平距離が $d+R\\sin\\theta$ となる向きを正とする．重力加速度を $g$ とする．\n\\begin{enumerate}\n\\item $\\omega=\\sqrt{g/R}$ のとき，最下点付近の平衡角 $\\theta^*$ を $d/R$ の最低次で求めよ．\n\\item その平衡のまわりの微小振動の角振動数 $\\Omega$ を最低次で求め，$d$ に対する依存性を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\theta^*\\approx(2d/R)^{1/3}$．　(2) $\\Omega^2\\approx\\dfrac{3g}{2R}\\left(\\dfrac{2d}{R}\\right)^{2/3}$，$\\Omega\\propto d^{1/3}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "フープとともに回る系では，ビーズは円周上の1自由度で，コリオリ力はフープ面に垂直で抗力に吸収される．有効ポテンシャルは\n\\[ V(\\theta)=-mgR\\cos\\theta-\\tfrac12m\\omega^2(d+R\\sin\\theta)^2,\\qquad T=\\tfrac12mR^2\\dot\\theta^2 . \\]\n(1) $V'(\\theta)=mR\\left[g\\sin\\theta-\\omega^2(d+R\\sin\\theta)\\cos\\theta\\right]=0$．$\\omega^2=g/R$ とし $\\theta$ について3次まで展開：\n\\[ g\\left(\\theta-\\tfrac{\\theta^3}6\\right)=\\frac gR\\left(d+R\\theta-\\tfrac{R\\theta^3}{6}\\right)\\left(1-\\tfrac{\\theta^2}{2}\\right)\\approx\\frac{gd}{R}+g\\theta-\\tfrac23g\\theta^3 . \\]\nよって $\\tfrac12\\theta^3=d/R$，$\\theta^*=(2d/R)^{1/3}$．（$d=0$ なら臨界点で $\\theta=0$ のみ．$d\\ne0$ で分岐は「不完全」になり，平衡は $d$ の $1/3$ 乗で現れる．）\n(2) $V''(\\theta)=mgR\\cos\\theta-m\\omega^2R\\,[R\\cos2\\theta-d\\sin\\theta]$．$\\omega^2R=g$ のもとで\n\\[ \\frac{V''}{mR^2}=\\frac gR\\left[\\cos\\theta-\\cos2\\theta+\\frac dR\\sin\\theta\\right]\\approx\\frac gR\\left[\\tfrac32\\theta^2+\\frac dR\\theta\\right]. \\]\n$\\theta^*$ で $d/R=\\theta^{*3}/2$ なので第2項は高次で，$\\Omega^2\\approx\\dfrac{3g}{2R}\\theta^{*2}=\\dfrac{3g}{2R}\\left(\\dfrac{2d}R\\right)^{2/3}$．$\\Omega\\propto d^{1/3}$ で，$d\\to0$ の臨界点で振動数が0になる（臨界減速）様子が分かる．"
+   }
+  ],
+  "idea": {
+   "tex": "回転軸のずれは対称性を破る小さな「場」として働き，ピッチフォーク分岐が不完全分岐になる．臨界点では平衡角も振動数も $d$ の分数冪でスケールする．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回転系",
+   "有効ポテンシャル",
+   "分岐",
+   "対称性の破れ",
+   "臨界現象"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-147",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 3,
+  "minutes": 30,
+  "theme": "フーコー振り子のロゼット軌道",
+  "topic": "フーコー振り子のロゼット軌道",
+  "statement": {
+   "tex": "緯度 $\\theta$（北半球）の地表に局所座標をとる．$x$ 軸を北，$y$ 軸を西，$z$ 軸を鉛直上向きとする．糸の長い振り子（微小振動の角振動数 $\\omega=\\sqrt{g/\\ell}$）のおもりの水平運動を考え，地球の自転角速度を $\\omega_0$，$\\Omega\\equiv\\omega_0\\sin\\theta$ とおく．遠心力の効果は $g$ に繰り込まれているとし，鉛直方向の運動とコリオリ力の鉛直成分は無視する．\n\\begin{enumerate}\n\\item 水平面内の運動方程式を $\\zeta=x+iy$ を用いて1本の複素方程式で表し，その一般解を求めよ．\n\\item おもりを北へ $x_0$ だけずらして（地表に対して）静かに放す．その後の運動で，おもりが鉛直真下の点（原点）に最も近づくときの距離 $r_{\\min}$ を求めよ．また $t=2\\pi/\\omega'$（$\\omega'=\\sqrt{\\omega^2+\\Omega^2}$）でのおもりの位置を求め，振動面がどちら向き（上から見て時計回り／反時計回り）に回るか答えよ．\n\\item 同じ位置 $x_0$ から放すとき，地表に対してどの方向にどれだけの初速度を与えれば，おもりが毎回正確に原点を通過するようになるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\ddot\\zeta+2i\\Omega\\dot\\zeta+\\omega^2\\zeta=0$，$\\zeta=e^{-i\\Omega t}(A\\cos\\omega' t+B\\sin\\omega' t)$．　(2) $r_{\\min}=x_0\\Omega/\\omega'$；$t=2\\pi/\\omega'$ で $(x,y)=(x_0\\cos\\Omega t,\\,-x_0\\sin\\Omega t)$，上から見て時計回り．　(3) 東向き（$-y$ 方向）に大きさ $\\Omega x_0$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "地球の角速度ベクトルは北と天頂の成分を持ち $\\boldsymbol\\omega_E=\\omega_0(\\cos\\theta\\,\\hat x+\\sin\\theta\\,\\hat z)$．水平速度 $\\boldsymbol v=(\\dot x,\\dot y,0)$ に対しコリオリ加速度 $-2\\boldsymbol\\omega_E\\times\\boldsymbol v$ の水平成分は $(2\\Omega\\dot y,\\,-2\\Omega\\dot x)$ である．よって\n\\[\\ddot x=-\\omega^2x+2\\Omega\\dot y,\\qquad \\ddot y=-\\omega^2 y-2\\Omega\\dot x.\\]\n(1) $\\zeta=x+iy$ とすると $2\\Omega(\\dot y-i\\dot x)=-2i\\Omega(\\dot x+i\\dot y)$ なので\n\\[\\ddot\\zeta+2i\\Omega\\dot\\zeta+\\omega^2\\zeta=0.\\]\n特性根は $s=-i\\Omega\\pm i\\omega'$，$\\omega'=\\sqrt{\\omega^2+\\Omega^2}$．よって $\\zeta=e^{-i\\Omega t}(A\\cos\\omega't+B\\sin\\omega't)$．\n(2) $\\zeta(0)=x_0$ より $A=x_0$．$\\dot\\zeta(0)=-i\\Omega x_0+\\omega'B=0$ より $B=i\\Omega x_0/\\omega'$．したがって\n\\[|\\zeta|^2=x_0^2\\left(\\cos^2\\omega't+\\frac{\\Omega^2}{\\omega'^2}\\sin^2\\omega't\\right)\\]\nで，最小値は $\\cos\\omega't=0$ のとき $r_{\\min}=x_0\\Omega/\\omega'$（原点を通らないロゼット軌道）．$t=2\\pi/\\omega'$ では $\\zeta=x_0e^{-i\\Omega t}$，すなわち $(x,y)=(x_0\\cos\\Omega t,-x_0\\sin\\Omega t)$．$y<0$ は東であり，北→東の回転は上から見て時計回り．$\\Omega\\ll\\omega$ なら1往復ごとの東向き変位は約 $2\\pi x_0\\Omega/\\omega$．\n(3) 原点を毎回通るには $B=0$ が必要で，$\\dot\\zeta(0)=-i\\Omega x_0$，すなわち $\\dot y(0)=-\\Omega x_0$（東向き，大きさ $\\Omega x_0$）．このとき $\\zeta=x_0e^{-i\\Omega t}\\cos\\omega' t$ で，直線振動の面が角速度 $\\Omega$ で時計回りに回るだけになる．地表で静止して放すことは，回転系では「振動面の回転に取り残される」横向き速度 $+\\Omega x_0$（西向き）を持たせるのと同等で，それがロゼットの原因である．"
+   }
+  ],
+  "idea": {
+   "tex": "回転系の振り子は複素変数で e^{-iΩt} の回転と ω' の振動の積になり，静かに放すと原点を通らないロゼットになる．原点を通らせるには振動面回転を打ち消す横速度が必要．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "フーコー振り子",
+   "コリオリ力",
+   "回転座標系",
+   "複素変数",
+   "ロゼット"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-148",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 3,
+  "minutes": 30,
+  "theme": "自転地球の弦トンネルと遠心力",
+  "topic": "自転地球の弦トンネルと遠心力",
+  "statement": {
+   "tex": "地球を密度一様・半径 $R=6.40\\times10^6\\,\\mathrm m$ の球とし，地表での重力加速度（万有引力のみ）を $g=9.80\\,\\mathrm{m/s^2}$，自転角速度を $\\Omega=7.29\\times10^{-5}\\,\\mathrm{s^{-1}}$ とする．北緯 $40^\\circ$ の同じ緯度にある2地点を直線トンネルで結ぶ．2地点間の直線距離は $L=4.80\\times10^6\\,\\mathrm m$ である．トンネル内を摩擦なく走る台車を，地球とともに回る座標系で考える．\n\\begin{enumerate}\n\\item トンネル中点からトンネルに沿って測った座標を $s$ とする．遠心力を含めると $\\ddot s=-(g/R-\\Omega^2)\\,s$ が緯度・$L$ によらず厳密に成り立つことを示せ．\n\\item 静止状態から出発して反対側に着くまでの時間を，自転を無視した場合と含めた場合について求め，その差を秒で答えよ．\n\\item 走行中にトンネル壁が受けるコリオリ力の最大値を，台車の重さ $mg$ との比で求めよ．コリオリ力の向きについても述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) 自転なし $42.31$ 分，自転あり $42.39$ 分，差 約 $4.4$ 秒．　(3) $2\\Omega v_{\\max}/g\\approx0.044$（$v_{\\max}\\approx2.96\\,\\mathrm{km/s}$）．向きは緯度円の面内でトンネルに垂直（水平な側壁方向）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 同緯度の2点は地軸に垂直な平面 $z=R\\sin40^\\circ$ 上にあるので，弦トンネル全体がこの平面内にある．一様球の内部での引力は $-m(g/R)\\boldsymbol r$ で，そのトンネル方向成分は $-m(g/R)s$（中心からトンネルへの垂線の足が中点なので）．\n遠心力は $m\\Omega^2\\boldsymbol\\rho$（$\\boldsymbol\\rho$：地軸からの垂直ベクトル）．トンネルがこの平面内にあるので，地軸からトンネルへの垂線の足もトンネルの中点で，$\\rho^2=d^2+s^2$（$d$ は中点と軸の距離）．よって遠心力のトンネル方向成分は $+m\\Omega^2 s$．コリオリ力 $-2m\\boldsymbol\\Omega\\times\\dot{\\boldsymbol r}$ は速度（トンネル方向）に垂直なので運動方程式に入らない．以上より $\\ddot s=-(g/R-\\Omega^2)s$．\n(2) 片道は半周期：$t=\\pi/\\sqrt{g/R-\\Omega^2}$．$g/R=1.531\\times10^{-6}\\,\\mathrm{s^{-2}}$，$\\Omega^2=5.32\\times10^{-9}\\,\\mathrm{s^{-2}}$．自転なし $t_0=\\pi\\sqrt{R/g}=2538.8\\,\\mathrm s=42.31$ 分，自転あり $t_1=2543.2\\,\\mathrm s=42.39$ 分．差 $\\simeq t_0\\,\\Omega^2R/(2g)\\approx4.4\\,\\mathrm s$．\n(3) 振幅 $L/2$ の単振動なので $v_{\\max}=\\sqrt{g/R-\\Omega^2}\\,L/2=2.96\\times10^3\\,\\mathrm{m/s}$．$\\boldsymbol\\Omega\\perp\\boldsymbol v$ なのでコリオリ力の大きさは $2m\\Omega v$，最大値の比 $2\\Omega v_{\\max}/g=2(7.29\\times10^{-5})(2965)/9.80=0.044$．力は緯度円の平面内でトンネルに垂直（すなわち局所的に水平な側壁方向）にはたらき，北半球で進行方向右向き．"
+   }
+  ],
+  "idea": {
+   "tex": "同緯度の弦トンネルは地軸に垂直な平面にあるので，遠心力も厳密に線形復元力の補正になり ω² = g/R − Ω² となる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力トンネル",
+   "回転座標系",
+   "遠心力",
+   "コリオリ力",
+   "単振動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-149",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 3,
+  "minutes": 30,
+  "theme": "回転曲線上のビーズの分岐と臨界点の非線形振動",
+  "topic": "回転曲線上のビーズの分岐と臨界点の非線形振動",
+  "statement": {
+   "tex": "鉛直軸（$z$ 軸）のまわりに一定角速度 $\\omega$ で回転する滑らかな針金が，鉛直面内で曲線 $z=ar^2+br^4$（$a,b>0$，$r$ は軸からの符号付き距離）の形をしている．質量 $m$ のビーズが針金に沿って摩擦なく動く．重力加速度を $g$ とする．\n\\begin{enumerate}\n\\item 平衡位置をすべて求め，その安定性を $\\omega^2$ と $2ga$ の大小で分類せよ．\n\\item $\\omega^2>2ga$ のとき，軸から離れた平衡位置 $r_0$ まわりの微小振動の角振動数 $\\Omega$ を求めよ．\n\\item $\\omega^2=2ga$ ちょうどのとき，$r=0$ を中心とする振幅 $A$（$A$ は十分小）の振動の周期 $T$ を最低次で求めよ．$\\int_0^1\\frac{du}{\\sqrt{1-u^4}}=\\frac{\\Gamma(1/4)^2}{4\\sqrt{2\\pi}}\\approx1.311$ を用いてよい．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega^2<2ga$：$r=0$ のみ（安定）．$\\omega^2>2ga$：$r=0$ 不安定，$r_0=\\pm\\sqrt{(\\omega^2-2ga)/(4gb)}$ 安定．　(2) $\\Omega^2=\\dfrac{2(\\omega^2-2ga)}{1+(2ar_0+4br_0^3)^2}$　(3) $T=\\dfrac{4}{A\\sqrt{2gb}}\\cdot\\dfrac{\\Gamma(1/4)^2}{4\\sqrt{2\\pi}}\\approx\\dfrac{5.24}{A\\sqrt{2gb}}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "回転座標系で，ラグランジアンは $L=\\frac m2\\dot r^2(1+z'^2)+\\frac m2\\omega^2r^2-mgz$．有効ポテンシャル $U(r)=m\\left(gz-\\frac12\\omega^2r^2\\right)=m\\left(gar^2+gbr^4-\\frac12\\omega^2r^2\\right)$．\n(1) $U'(r)=mr(2ga-\\omega^2+4gbr^2)=0$．$r=0$ は常に平衡で $U''(0)=m(2ga-\\omega^2)$．$\\omega^2<2ga$ なら安定，$\\omega^2>2ga$ なら不安定．後者のとき $r_0^2=(\\omega^2-2ga)/(4gb)$ の2点が現れる（ピッチフォーク分岐）．\n(2) $U''(r_0)=m(2ga+12gbr_0^2-\\omega^2)=m(2ga+3(\\omega^2-2ga)-\\omega^2)=2m(\\omega^2-2ga)>0$ で安定．平衡点まわりで運動方程式を線形化すると $m(1+z'(r_0)^2)\\ddot\\xi=-U''(r_0)\\xi$（$\\dot r^2$ の項は2次で落ちる）．よって $\\Omega^2=2(\\omega^2-2ga)/[1+(2ar_0+4br_0^3)^2]$．\n(3) $\\omega^2=2ga$ では $U=mgbr^4$ で $U''(0)=0$．小振幅では $z'^2=O(A^2)$ を無視でき，エネルギー保存 $\\frac12\\dot r^2+gbr^4=gbA^4$．\n\\[T=4\\int_0^A\\frac{dr}{\\sqrt{2gb(A^4-r^4)}}=\\frac{4}{A\\sqrt{2gb}}\\int_0^1\\frac{du}{\\sqrt{1-u^4}}=\\frac{\\Gamma(1/4)^2}{\\sqrt{2\\pi}}\\frac{1}{A\\sqrt{2gb}}\\approx\\frac{5.24}{A\\sqrt{2gb}}.\\]\n臨界点では周期が振幅に反比例し，小振幅ほど遅くなる（臨界減速）．放物線（$b=0$）では臨界点で中立平衡となり振動しないことと対照的である．"
+   }
+  ],
+  "idea": {
+   "tex": "臨界角速度で線形復元力が消え，4次項が支配する非線形振動になる．分岐後の振動数は分岐パラメータの平方根に比例する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回転座標系",
+   "有効ポテンシャル",
+   "分岐",
+   "非線形振動",
+   "臨界減速"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-150",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 3,
+  "minutes": 30,
+  "theme": "コリオリによる投射体の東西偏差",
+  "topic": "コリオリによる投射体の東西偏差",
+  "statement": {
+   "tex": "北緯 $\\theta$ の地表から質量 $m$ の弾丸を初速 $u$ で打ち出す．地球の自転角速度を $\\omega$ とし，$\\omega$ の1次までを考え（遠心力と空気抵抗は無視），重力加速度 $g$ は一定とする．回転系での運動方程式 $\\ddot{\\mathbf r}=\\mathbf g-2\\boldsymbol\\omega\\times\\dot{\\mathbf r}$ を $\\omega$ について逐次近似で解く．\n\\begin{enumerate}\n\\item 真上に打ち上げた弾丸が地面に戻ったときの東西方向のずれを求めよ．同じ最高点の高さから静かに落とした物体のずれと比べ，向きと大きさの比を答えよ．\n\\item 真北へ仰角 $\\alpha$ で打ち出したとき，地面に戻ったときの東向きのずれ $\\Delta x(\\alpha)$ を求めよ．\n\\item 東西方向のずれが0になる仰角 $\\alpha_0$ を $\\theta$ で表し，北緯 $35^\\circ$ での値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 西へ $\\dfrac{4\\omega u^3\\cos\\theta}{3g^2}$．落下物は東へ $\\dfrac{\\omega u^3\\cos\\theta}{3g^2}$ で，向きは逆・大きさは4倍 \\quad (2) $\\Delta x=\\dfrac{4\\omega u^3}{3g^2}\\sin^2\\alpha\\,(3\\cos\\alpha\\sin\\theta-\\sin\\alpha\\cos\\theta)$ \\quad (3) $\\tan\\alpha_0=3\\tan\\theta$，$\\alpha_0\\approx64.5^\\circ$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "東を $x$，北を $y$，鉛直上向きを $z$ とすると $\\boldsymbol\\omega=\\omega(0,\\cos\\theta,\\sin\\theta)$，$\\mathbf g=(0,0,-g)$．0次解 $\\mathbf r_0=\\mathbf u t+\\tfrac12\\mathbf g t^2$ を右辺に代入して積分すると\n\\[ \\mathbf r=\\mathbf u t+\\tfrac12(\\mathbf g-2\\boldsymbol\\omega\\times\\mathbf u)t^2+\\tfrac13(\\mathbf g\\times\\boldsymbol\\omega)t^3. \\]\n$\\mathbf g\\times\\boldsymbol\\omega=(g\\omega\\cos\\theta,0,0)$．着地時刻は0次で $T=2u_z/g$ としてよい（$\\omega$ の1次の範囲）．\n(1) $\\mathbf u=(0,0,u)$：$\\boldsymbol\\omega\\times\\mathbf u=(\\omega u\\cos\\theta,0,0)$．$x=-\\omega u\\cos\\theta\\,t^2+\\tfrac13g\\omega\\cos\\theta\\,t^3$．$T=2u/g$ を代入して\n\\[ x(T)=-\\frac{4\\omega u^3\\cos\\theta}{g^2}+\\frac{8\\omega u^3\\cos\\theta}{3g^2}=-\\frac{4\\omega u^3\\cos\\theta}{3g^2}\\ (\\text{西}). \\]\n最高点 $H=u^2/2g$ から落とすと落下時間 $u/g$ で $x=\\tfrac13g\\omega\\cos\\theta(u/g)^3=\\frac{\\omega u^3\\cos\\theta}{3g^2}$（東）．比は $-4$．\n(2) $\\mathbf u=(0,u\\cos\\alpha,u\\sin\\alpha)$：$(\\boldsymbol\\omega\\times\\mathbf u)_x=\\omega u(\\cos\\theta\\sin\\alpha-\\sin\\theta\\cos\\alpha)$．\n\\[ x=-\\omega u(\\cos\\theta\\sin\\alpha-\\sin\\theta\\cos\\alpha)t^2+\\tfrac13g\\omega\\cos\\theta\\,t^3, \\]\n$T=2u\\sin\\alpha/g$ を代入して整理すると\n\\[ \\Delta x=\\frac{4\\omega u^3}{3g^2}\\sin^2\\alpha\\,(3\\cos\\alpha\\sin\\theta-\\sin\\alpha\\cos\\theta). \\]\n（$\\alpha=\\pi/4$ で $\\frac{\\sqrt2\\omega u^3}{3g^2}(3\\sin\\theta-\\cos\\theta)$．）\n(3) $3\\cos\\alpha\\sin\\theta=\\sin\\alpha\\cos\\theta$ より $\\tan\\alpha_0=3\\tan\\theta$．$\\theta=35^\\circ$ で $\\tan\\alpha_0=2.10$，$\\alpha_0\\approx64.5^\\circ$．これより低い仰角では東へ，高い仰角では西へずれる．"
+   }
+  ],
+  "idea": {
+   "tex": "逐次近似で t^2 項（打ち出し速度へのコリオリ）と t^3 項（重力で得た速度へのコリオリ）が競合し，鉛直打ち上げでは落下の4倍西へずれ，北向き射撃では偏差0の仰角が存在する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回転座標系",
+   "コリオリ力",
+   "逐次近似",
+   "投射運動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-151",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 3,
+  "minutes": 25,
+  "theme": "回転する直線針金上のビーズ",
+  "topic": "回転する直線針金上のビーズ",
+  "statement": {
+   "tex": "水平面内の直線状のなめらかな針金が，鉛直軸 $O$ のまわりに一定角速度 $\\omega$（上から見て反時計回り）で回転している．針金と $O$ の距離は $d$ である．針金とともに回る座標系で，$O$ から針金への垂線の足を $F$ とし，$\\overrightarrow{OF}$ 方向を $x$ 軸，針金に沿って $x$ 軸から反時計回りに $90^\\circ$ の向きを $y$ 軸とする（針金は $x=d$）．質量 $m$ のビーズが $y$ 座標 $y_0>0$ の点から針金に沿って動き始める．\n\\begin{enumerate}\n\\item ビーズが $F$ に（無限の時間をかけて）ちょうど漸近するための，針金に対する初速度 $\\dot y(0)$ を求めよ．\n\\item (1) の運動で，針金がビーズに及ぼす水平方向の力 $N(t)$（$x$ 成分）を求めよ．\n\\item $N$ が0になる瞬間が存在するための $y_0$ の条件と，その時刻を求めよ．$y_0<0$ の側から $F$ に漸近させた場合はどうか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dot y(0)=-\\omega y_0$ \\quad (2) $N=-m\\omega^2\\left(d-2y_0e^{-\\omega t}\\right)$ \\quad (3) $y_0>d/2$ のとき $t=\\omega^{-1}\\ln(2y_0/d)$．$y_0<0$ 側からでは0にならない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "回転系での見かけの力は遠心力 $m\\omega^2(x,y)$ とコリオリ力 $-2m\\boldsymbol\\omega\\times\\mathbf v$．$\\mathbf v=(0,\\dot y)$ より $\\boldsymbol\\omega\\times\\mathbf v=\\omega\\dot y(\\hat z\\times\\hat y)=-\\omega\\dot y\\,\\hat x$，コリオリ力 $=+2m\\omega\\dot y\\,\\hat x$．\n針金方向：$m\\ddot y=m\\omega^2y$，よって $y=Pe^{\\omega t}+Qe^{-\\omega t}$．\n(1) $F$（$y=0$）に漸近するには $P=0$：$y=y_0e^{-\\omega t}$，$\\dot y(0)=-\\omega y_0$（$F$ に向かう向き）．\n(2) $x$ 方向は加速度0なので $N+m\\omega^2d+2m\\omega\\dot y=0$．$\\dot y=-\\omega y_0e^{-\\omega t}$ を代入して\n\\[ N=-m\\omega^2\\left(d-2y_0e^{-\\omega t}\\right). \\]\n慣性系での加速度の $x$ 成分を直接計算しても $-\\omega^2d+2\\omega^2y_0e^{-\\omega t}$ となり一致する．\n(3) $N=0\\iff e^{-\\omega t}=d/(2y_0)$．$t>0$ で解をもつのは $2y_0>d$ のときで，$t=\\omega^{-1}\\ln(2y_0/d)$．$0<t<\\omega^{-1}\\ln(2y_0/d)$ では $N>0$（$O$ から遠ざかる向き），その後は $N<0$（$O$ に向かう向き）となり，針金がビーズを押す側が入れ替わる．$y_0<0$ から漸近させると $\\dot y>0$ でコリオリ力も $+x$ 向き，$N=-m\\omega^2(d+2|y_0|e^{-\\omega t})$ は0にならない．回転の向きと運動の向きの組合せでコリオリ力が遠心力を打ち消すかが決まる．"
+   }
+  ],
+  "idea": {
+   "tex": "回転する直線針金上の運動は不安定平衡点 F をもち，その安定多様体に乗せると遠心力とコリオリ力が逆向きに競合して垂直抗力が一度だけ符号反転する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回転座標系",
+   "コリオリ力",
+   "遠心力",
+   "拘束力",
+   "不安定平衡"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-152",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 3,
+  "minutes": 30,
+  "theme": "加速の仕方と残留振幅（フーリエ成分）",
+  "topic": "加速の仕方と残留振幅（フーリエ成分）",
+  "statement": {
+   "tex": "列車内に，進行方向に振動する固有周期 $T_0=1\\,\\mathrm{s}$（$\\omega_0=2\\pi\\,\\mathrm{rad/s}$）の調和振動子（減衰なし）がある．列車が静止しているとき振動子は平衡点に静止している．時刻 $0\\le t\\le\\tau$ に列車が加速度 $a(t)$ で加速して速さ $V$ に達し，その後は等速で走る．\n\\begin{enumerate}\n\\item 加速終了後の振動子の振幅が\n\\[ A=\\frac{1}{\\omega_0}\\left|\\int_0^\\tau a(t)\\,e^{i\\omega_0t}dt\\right| \\]\nで与えられることを示せ．\n\\item 一定加速度 $a=V/\\tau$ の場合の $A$ を求めよ．$V=30\\,\\mathrm{m/s}$，$\\tau=60.25\\,\\mathrm{s}$ の値を求めよ．また $A=0$ となる $\\tau$ の条件を答えよ．\n\\item 加速度を $a(t)=a_m\\sin^2(\\pi t/\\tau)$ と滑らかにする（同じ $V$，$\\tau$ に達するよう $a_m$ を決める）．$A$ を求め，(2) との比を $\\Omega=2\\pi/\\tau$ と $\\omega_0$ で表せ．$V=30\\,\\mathrm{m/s}$，$\\tau=60.25\\,\\mathrm{s}$ の値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照） \\quad (2) $A=\\frac{2V}{\\omega_0^2\\tau}\\left|\\sin\\frac{\\omega_0\\tau}{2}\\right|\\approx1.78\\times10^{-2}\\,\\mathrm{m}$，$\\tau$ が $T_0$ の整数倍のとき $A=0$ \\quad (3) $A=\\frac{2V}{\\tau}\\frac{\\Omega^2|\\sin(\\omega_0\\tau/2)|}{\\omega_0^2|\\omega_0^2-\\Omega^2|}$，比 $\\frac{\\Omega^2}{|\\omega_0^2-\\Omega^2|}$，$A\\approx4.9\\times10^{-6}\\,\\mathrm{m}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 列車系では慣性力 $-ma(t)$ が働き，$\\ddot x+\\omega_0^2x=-a(t)$．複素変数 $z=\\dot x-i\\omega_0x$ とおくと $\\ddot x=-\\omega_0^2x-a$ を用いて $\\dot z=\\ddot x-i\\omega_0\\dot x=-a-i\\omega_0\\dot x-\\omega_0^2x=-a-i\\omega_0z$，すなわち $\\dot z+i\\omega_0z=-a(t)$．$z(0)=0$ から\n\\[ z(\\tau)=-e^{-i\\omega_0\\tau}\\int_0^\\tau a(t)e^{i\\omega_0t}dt. \\]\n加速後は自由振動で振幅 $A=\\sqrt{x^2+\\dot x^2/\\omega_0^2}=|z|/\\omega_0$．よって与式が成り立つ．最終振幅は加速度の固有振動数におけるフーリエ成分で決まり，最終速度だけでは決まらない．\n\n(2) $\\int_0^\\tau e^{i\\omega_0t}dt=\\frac{e^{i\\omega_0\\tau}-1}{i\\omega_0}$，絶対値 $\\frac{2|\\sin(\\omega_0\\tau/2)|}{\\omega_0}$．よって $A=\\frac{2V}{\\omega_0^2\\tau}|\\sin\\frac{\\omega_0\\tau}{2}|$．数値：$\\frac{2\\times30}{39.48\\times60.25}\\times|\\sin(60.25\\pi)|=0.02523\\times0.7071\\approx1.78\\times10^{-2}\\,\\mathrm{m}$．$\\omega_0\\tau/2=n\\pi$，すなわち $\\tau=nT_0$（整数 $n$）なら $A=0$．加速中は平衡点 $-a/\\omega_0^2$ のまわりを振幅 $a/\\omega_0^2$ で振動しており，ちょうど1周期の整数倍で加速を止めると振動子は新しい平衡点に静止している．\n\n(3) $\\int_0^\\tau a(t)dt=a_m\\tau/2=V$ より $a_m=2V/\\tau$．$\\sin^2(\\pi t/\\tau)=\\frac12(1-\\cos\\Omega t)$，$e^{i\\Omega\\tau}=1$ を使うと\n\\[ \\int_0^\\tau\\sin^2\\!\\frac{\\pi t}{\\tau}e^{i\\omega_0t}dt=\\frac{e^{i\\omega_0\\tau}-1}{2i}\\left[\\frac1{\\omega_0}-\\frac{\\omega_0}{\\omega_0^2-\\Omega^2}\\right]=\\frac{e^{i\\omega_0\\tau}-1}{2i}\\cdot\\frac{-\\Omega^2}{\\omega_0(\\omega_0^2-\\Omega^2)}. \\]\n絶対値は $\\frac{|\\sin(\\omega_0\\tau/2)|\\Omega^2}{\\omega_0|\\omega_0^2-\\Omega^2|}$．よって\n\\[ A=\\frac{2V}{\\tau}\\cdot\\frac{\\Omega^2|\\sin(\\omega_0\\tau/2)|}{\\omega_0^2|\\omega_0^2-\\Omega^2|},\\qquad \\frac{A}{A_{(2)}}=\\frac{\\Omega^2}{|\\omega_0^2-\\Omega^2|}. \\]\n$\\Omega/\\omega_0=T_0/\\tau=1/60.25$ なので比は $\\frac{1}{60.25^2-1}=2.76\\times10^{-4}$，$A\\approx1.78\\times10^{-2}\\times2.76\\times10^{-4}\\approx4.9\\times10^{-6}\\,\\mathrm{m}$．加速度を滑らかに立ち上げると，固有振動数成分が $(T_0/\\tau)^2$ 倍に抑えられる（断熱的な加速）．"
+   }
+  ],
+  "idea": {
+   "tex": "非慣性系の慣性力による強制振動では，残留振幅は加速度の固有振動数でのフーリエ成分で決まる．急な加速の開始・終了を滑らかにすると振幅が劇的に減る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "非慣性系",
+   "強制振動",
+   "フーリエ変換",
+   "断熱性",
+   "慣性力"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-153",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 3,
+  "minutes": 35,
+  "theme": "斜め方向に振動する台上の物体",
+  "topic": "斜め方向に振動する台上の物体",
+  "statement": {
+   "tex": "水平で粗い台面をもつ台が，水平から角 $\\beta$（$0\\le\\beta<\\pi/2$）傾いた直線に沿って（鉛直面内で）周期 $T$，振幅 $A$ の単振動をする．台面は常に水平に保たれている．台上の物体と台との静止摩擦係数を $\\mu$ とし，重力加速度を $g$ とする．\n\\begin{enumerate}\n\\item 物体が台に対して滑らないための振幅の最大値 $A_{\\max}(\\beta)$ を求めよ．\n\\item $A_{\\max}(\\beta)$ をもっとも小さくする（もっとも滑りやすい）$\\beta$ と，そのときの $A_{\\max}$ を求めよ．\n\\item $\\mu=0.50$，$T=0.50\\ \\mathrm s$，$g=9.8\\ \\mathrm{m/s^2}$ のとき，$\\beta=0$ の場合と (2) の場合の $A_{\\max}$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $A_{\\max}=\\dfrac{\\mu gT^2}{4\\pi^2(\\cos\\beta+\\mu\\sin\\beta)}$　(2) $\\beta=\\tan^{-1}\\mu$，$A_{\\max}=\\dfrac{\\mu gT^2}{4\\pi^2\\sqrt{1+\\mu^2}}$　(3) $3.10\\ \\mathrm{cm}$，$2.78\\ \\mathrm{cm}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$\\omega=2\\pi/T$．台の加速度は振動方向の単位ベクトル $(\\cos\\beta,\\sin\\beta)$ に沿って $-\\omega^2Ac$（$c=\\cos(\\omega t+\\varphi)\\in[-1,1]$）．台の系では物体に見かけの力 $m\\omega^2Ac(\\cos\\beta,\\sin\\beta)$ が働く．\n\n(1) 鉛直方向のつりあいから $N=m(g-\\omega^2Ac\\sin\\beta)$，水平方向に必要な摩擦力の大きさは $m\\omega^2A|c|\\cos\\beta$．滑らない条件は\n\\[ \\omega^2A|c|\\cos\\beta\\le\\mu\\left(g-\\omega^2Ac\\sin\\beta\\right). \\]\n最も厳しいのは $c=1$（水平の見かけの力が最大で，しかも抗力が最小のとき）で，$\\omega^2A(\\cos\\beta+\\mu\\sin\\beta)\\le\\mu g$．よって\n\\[ A_{\\max}=\\frac{\\mu g}{\\omega^2(\\cos\\beta+\\mu\\sin\\beta)}=\\frac{\\mu gT^2}{4\\pi^2(\\cos\\beta+\\mu\\sin\\beta)}. \\]\nこのとき $\\omega^2A\\sin\\beta<g$ なので抗力は正で，台から浮くことはない．\n\n(2) $\\cos\\beta+\\mu\\sin\\beta=\\sqrt{1+\\mu^2}\\cos(\\beta-\\lambda)$（$\\tan\\lambda=\\mu$）は $\\beta=\\lambda$ で最大値 $\\sqrt{1+\\mu^2}$．よって $\\beta=\\tan^{-1}\\mu$ で $A_{\\max}=\\dfrac{\\mu gT^2}{4\\pi^2\\sqrt{1+\\mu^2}}$．振動方向が摩擦角だけ傾くとき最も滑りやすい．\n\n(3) $\\dfrac{\\mu gT^2}{4\\pi^2}=\\dfrac{0.50\\times9.8\\times0.25}{39.48}\\approx0.0310\\ \\mathrm m$．$\\beta=0$ では $3.10\\ \\mathrm{cm}$，$\\beta=\\tan^{-1}0.5\\approx26.6^\\circ$ では $3.10/\\sqrt{1.25}\\approx2.78\\ \\mathrm{cm}$．"
+   }
+  ],
+  "idea": {
+   "tex": "台の系の見かけの力は水平方向に滑らせようとすると同時に抗力も減らすため，振動方向を摩擦角だけ傾けたときが最も滑りやすい．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "並進加速度系",
+   "単振動",
+   "静止摩擦",
+   "摩擦角"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-154",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 3,
+  "minutes": 40,
+  "theme": "カント付き曲線での転覆限界",
+  "topic": "カント付き曲線での転覆限界",
+  "statement": {
+   "tex": "半径 $r$ の水平な曲線区間で，レール間隔（レール面に沿った距離）$l$ の軌道に，速さ $v$ で走る列車に対して合力がレール面に垂直になるようカント（外側レールを高くすること）がつけてある．列車の重心はレール面の中央から垂直に高さ $x$ の位置にあり，車体は剛体とみなす．重力加速度を $g$ とする．\n\\begin{enumerate}\n\\item 外側レールを内側より高くする高さ $h$ を求めよ．\n\\item 列車がこの曲線上で停止したとき，内側に転倒しないための $x$ の条件を，$l,\\ g,\\ r,\\ v$ で表せ．\n\\item 速さ $V\\ (>v)$ で走るとき外側に転倒しない条件から，許される最大速度 $V_{\\max}$ を $x$ を用いて表せ（$2grx>lv^2$ とする）．$r=400\\ \\mathrm m$，$v=20\\ \\mathrm{m/s}$，$l=1.067\\ \\mathrm m$，$x=1.5\\ \\mathrm m$，$g=9.8\\ \\mathrm{m/s^2}$ のとき $V_{\\max}$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $h=\\dfrac{lv^2}{\\sqrt{v^4+g^2r^2}}$　(2) $x\\le\\dfrac{lgr}{2v^2}$　(3) $V_{\\max}=\\sqrt{\\dfrac{gr\\,(lgr+2xv^2)}{2grx-lv^2}}\\approx43\\ \\mathrm{m/s}$（約155 km/h）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "列車とともに曲線を回る系では，重心 G に重力 $mg$ と遠心力 $mV^2/r$（水平外向き）が働く．レール面の傾きを $\\alpha$ とする．\n\n(1) 速さ $v$ のとき合力がレール面に垂直なので $\\tan\\alpha=\\dfrac{v^2}{gr}$．$\\sin\\alpha=h/l$ より\n\\[ h=l\\sin\\alpha=\\frac{l\\,v^2}{\\sqrt{v^4+g^2r^2}}. \\]\n\n(2) 転倒しない条件は，G を通る合力の作用線がレール面と交わる点が二本のレールの間にあること．レール面に沿って外向きに $u$ 軸，法線方向に $n$ 軸をとると，合力の成分は\n\\[ F_u=m\\left(\\frac{V^2}{r}\\cos\\alpha-g\\sin\\alpha\\right),\\qquad F_n=-m\\left(g\\cos\\alpha+\\frac{V^2}r\\sin\\alpha\\right), \\]\n作用線がレール面と交わる点は中央から $u^*=x\\dfrac{F_u}{|F_n|}$．条件は $|u^*|\\le l/2$．停止時 $V=0$ では $u^*=-x\\tan\\alpha$ なので $x\\tan\\alpha\\le l/2$，すなわち\n\\[ x\\le\\frac{l}{2\\tan\\alpha}=\\frac{lgr}{2v^2}. \\]\n\n(3) $V>v$ では $u^*>0$．$\\tan\\varphi=V^2/(gr)$ とおくと $u^*=x\\tan(\\varphi-\\alpha)\\le l/2$．$p=v^2/(gr)$，$q=V^2/(gr)$ として $\\tan(\\varphi-\\alpha)=\\dfrac{q-p}{1+pq}$ なので\n\\[ x\\frac{q-p}{1+pq}\\le\\frac l2\\iff V^2(2grx-lv^2)\\le g r(lgr+2xv^2). \\]\nよって $V_{\\max}^2=\\dfrac{gr(lgr+2xv^2)}{2grx-lv^2}$．数値では $gr=3920$，$lgr=4182.6$，$2xv^2=1200$，$2grx-lv^2=11760-426.8=11333$ より $V_{\\max}^2\\approx1862$，$V_{\\max}\\approx43\\ \\mathrm{m/s}$．（このとき停止時の条件 $x\\le5.2\\ \\mathrm m$ は満たされている．）"
+   }
+  ],
+  "idea": {
+   "tex": "曲線を回る系での重力と遠心力の合力の作用線がレール間に落ちることが転覆しない条件で，低速側（停止時）は内側転倒，高速側は外側転倒が限界を与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $h$：lv^2/sqrt(v^4+g^2r^2)\n(2) x<=lgr/(2v^2)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回転座標系",
+   "遠心力",
+   "カント",
+   "転倒条件"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-155",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 3,
+  "minutes": 35,
+  "theme": "回転する傾いた管内の質点の不安定性",
+  "topic": "回転する傾いた管内の質点の不安定性",
+  "statement": {
+   "tex": "なめらかでまっすぐな細い管が，その下端 O を通る鉛直軸と角 $\\alpha$（$0<\\alpha<\\pi/2$）をなして上向きに開き，鉛直軸のまわりに一定角速度 $\\omega$ で回転している．管内の質量 $m$ の質点の位置を O から管に沿った距離 $s$ で表す．重力加速度を $g$ とする．\n\\begin{enumerate}\n\\item 管に沿った運動方程式を書き，つりあいの位置 $s_e$ を求めよ．このつりあいは安定か．\n\\item $s=2s_e$ で管に対して静かに放したとき，$s(t)$ を求め，管の上端 $s=4s_e$ に達するまでの時間を求めよ．\n\\item 上端に達する瞬間，管が質点に及ぼす力のうち，管を含む鉛直面に垂直な成分の大きさを求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\ddot s=\\omega^2\\sin^2\\alpha\\,s-g\\cos\\alpha$，$s_e=\\dfrac{g\\cos\\alpha}{\\omega^2\\sin^2\\alpha}$，不安定　(2) $s=s_e\\{1+\\cosh(\\omega t\\sin\\alpha)\\}$，$t=\\dfrac{\\cosh^{-1}3}{\\omega\\sin\\alpha}=\\dfrac{\\ln(3+2\\sqrt2)}{\\omega\\sin\\alpha}$　(3) $4\\sqrt2\\,mg\\cos\\alpha$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "回転系で考える．質点の軸からの距離は $s\\sin\\alpha$，遠心力 $m\\omega^2s\\sin\\alpha$（水平外向き）の管方向成分は $m\\omega^2s\\sin^2\\alpha$，重力の管方向成分は $-mg\\cos\\alpha$．コリオリ力と抗力は管に垂直．\n\n(1) $m\\ddot s=m\\omega^2\\sin^2\\alpha\\,s-mg\\cos\\alpha$．$\\ddot s=0$ より $s_e=\\dfrac{g\\cos\\alpha}{\\omega^2\\sin^2\\alpha}$．$\\xi=s-s_e$ とおくと $\\ddot\\xi=k^2\\xi$（$k=\\omega\\sin\\alpha$）で，ずれは指数関数的に増大するので不安定．\n\n(2) $\\xi(0)=s_e$，$\\dot\\xi(0)=0$ より $\\xi=s_e\\cosh kt$，すなわち $s=s_e(1+\\cosh kt)$．$s=4s_e$ で $\\cosh kt=3$，\n\\[ t=\\frac{\\cosh^{-1}3}{\\omega\\sin\\alpha}=\\frac{\\ln(3+2\\sqrt2)}{\\omega\\sin\\alpha}. \\]\n\n(3) 管に対する速度 $\\dot s=s_ek\\sinh kt=s_ek\\sqrt{3^2-1}=2\\sqrt2\\,s_ek$．コリオリ力 $-2m\\boldsymbol\\omega\\times\\boldsymbol v'$ は鉛直な $\\boldsymbol\\omega$ と管方向の $\\boldsymbol v'$ に垂直，すなわち管を含む鉛直面に垂直で，大きさは $2m\\omega\\dot s\\sin\\alpha$．管の抗力のこの成分がこれとつりあうので\n\\[ N_\\perp=2m\\omega\\sin\\alpha\\cdot2\\sqrt2\\,s_e\\,\\omega\\sin\\alpha=4\\sqrt2\\,m\\omega^2\\sin^2\\alpha\\,s_e=4\\sqrt2\\,mg\\cos\\alpha. \\]\n$\\omega$ によらないのが特徴である．"
+   }
+  ],
+  "idea": {
+   "tex": "管方向には遠心力の成分が変位に比例して働く「逆向きのばね」となり平衡は不安定．管に垂直な抗力はコリオリ力を支える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回転座標系",
+   "遠心力",
+   "コリオリ力",
+   "不安定平衡"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-156",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 3,
+  "minutes": 35,
+  "theme": "回転円板上の溝の中の振子運動",
+  "topic": "回転円板上の溝の中の振子運動",
+  "statement": {
+   "tex": "水平な大きい円板が，その中心 O を通る鉛直軸のまわりに一定角速度 $\\omega$ で回転している．円板上には，O から距離 $b$ の点 C を中心とする半径 $a$（$a<b$）の円形の細いなめらかな溝がある．溝の中の質点の位置を，C から見て直線 OC の延長方向（O から遠ざかる向き）から測った角 $\\theta$ で表す．重力は円板に垂直で運動に関与しない．\n\\begin{enumerate}\n\\item 溝に対する質点の運動方程式を求め，それが長さ $L$ の単振子の運動方程式と同じ形になることを示して $L$ を重力加速度 $g$ を用いて表せ．\n\\item 安定なつりあいの位置と，そのまわりの微小振動の周期を求めよ．\n\\item O にもっとも近い溝の点（$\\theta=\\pi$）にほとんど静止していた質点がそこから動き出すとき，O からもっとも遠い点（$\\theta=0$）を通過する溝に対する速さを求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $a\\ddot\\theta=-b\\omega^2\\sin\\theta$，$L=\\dfrac{ag}{b\\omega^2}$　(2) $\\theta=0$（O から最も遠い点），周期 $2\\pi\\sqrt{\\dfrac a{b\\omega^2}}$　(3) $2\\omega\\sqrt{ab}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "円板とともに回る系で考える．O を原点，OC 方向に $X$ 軸をとると質点の位置は $\\boldsymbol r=(b+a\\cos\\theta,\\ a\\sin\\theta)$．働く力は遠心力 $m\\omega^2\\boldsymbol r$，コリオリ力，溝の抗力で，後二者は溝の接線に垂直．\n\n(1) 接線単位ベクトル $\\boldsymbol t=(-\\sin\\theta,\\cos\\theta)$ との内積から，遠心力の接線成分は\n\\[ m\\omega^2\\boldsymbol r\\cdot\\boldsymbol t=m\\omega^2\\{-(b+a\\cos\\theta)\\sin\\theta+a\\sin\\theta\\cos\\theta\\}=-mb\\omega^2\\sin\\theta. \\]\nよって $ma\\ddot\\theta=-mb\\omega^2\\sin\\theta$，すなわち $\\ddot\\theta=-\\dfrac{b\\omega^2}{a}\\sin\\theta$．長さ $L$ の単振子 $\\ddot\\theta=-\\dfrac gL\\sin\\theta$ と比べ $L=\\dfrac{ag}{b\\omega^2}$．大振幅でも厳密に同じ方程式である．\n\n(2) $\\theta=0$（O から最も遠い点）が安定，$\\theta=\\pi$ が不安定．微小振動の周期は $2\\pi\\sqrt{a/(b\\omega^2)}$．\n\n(3) 運動方程式 $a\\ddot\\theta=-b\\omega^2\\sin\\theta$ の両辺に $a\\dot\\theta$ をかけて積分すると $\\frac12a^2\\dot\\theta^2=ab\\omega^2\\cos\\theta+C$．$\\theta=\\pi$ で $\\dot\\theta=0$ より $C=ab\\omega^2$．$\\theta=0$ で $\\frac12a^2\\dot\\theta^2=2ab\\omega^2$，すなわち\n\\[ (a\\dot\\theta)^2=4ab\\omega^2,\\qquad v=2\\omega\\sqrt{ab}. \\]\n（遠心力のポテンシャル $-\\frac12m\\omega^2r^2$ の差 $\\frac12m\\omega^2\\{(b+a)^2-(b-a)^2\\}=2m\\omega^2ab$ が運動エネルギーになる，と見てもよい．）"
+   }
+  ],
+  "idea": {
+   "tex": "回転系の遠心力は溝の接線方向に $-mb\\omega^2\\sin\\theta$ の成分をもち，「重力」$b\\omega^2$ のもとでの半径 $a$ の振子と同等になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 2ω sqrt(ab)"
+  },
+  "methods": [],
+  "tags": [
+   "回転座標系",
+   "遠心力",
+   "単振子",
+   "ヤコビ積分"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-157",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 3,
+  "minutes": 35,
+  "theme": "鉛直に投げ上げた物体の Coriolis 偏向",
+  "topic": "鉛直に投げ上げた物体の Coriolis 偏向",
+  "statement": {
+   "tex": "北緯 $\\theta$ の地点で，地面から物体を鉛直上向きに初速 $v_0$ で投げ上げる．地球の自転角速度を $\\omega$ とし，Coriolis の力を $\\omega$ の 1 次まで考える（遠心力は重力 $g$ に含まれているとし，空気抵抗と $g$ の高さ変化は無視する）．地点を原点とし，南向きに $x$ 軸，東向きに $y$ 軸，鉛直上向きに $z$ 軸をとる．\n\\begin{enumerate}\n\\item 東西方向の運動方程式を書き，$\\omega$ の 1 次の近似で $y(t)$ を求めよ．\n\\item 最高点に達したとき，および地面に戻ったときの東西方向のずれを求め，それぞれ東・西のどちらか答えよ．\n\\item 投げ上げた物体が達する最高点と同じ高さから物体を静かに落とした場合の着地点のずれと比べ，大きさの比を求めよ．\n\\item $\\theta=35^\\circ$，$v_0=50\\,\\mathrm{m/s}$，$\\omega=7.29\\times10^{-5}\\,\\mathrm{s^{-1}}$，$g=9.8\\,\\mathrm{m/s^2}$ のとき，(2) の地面に戻ったときのずれと (3) の自由落下のずれを数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\ddot y=-2\\omega(\\dot x\\sin\\theta+\\dot z\\cos\\theta)$，$y=-\\omega\\cos\\theta\\left(v_0t^2-\\dfrac{g t^3}{3}\\right)$．　(2) 最高点で西へ $\\dfrac{2\\omega v_0^3\\cos\\theta}{3g^2}$，地面に戻ったとき西へ $\\dfrac{4\\omega v_0^3\\cos\\theta}{3g^2}$．　(3) 自由落下は東へ $\\dfrac{\\omega v_0^3\\cos\\theta}{3g^2}$．比は 4（向きは逆）．　(4) 投げ上げ：西へ約 $10.4\\,\\mathrm{cm}$，自由落下（高さ約 $128\\,\\mathrm{m}$）：東へ約 $2.6\\,\\mathrm{cm}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "自転角速度ベクトルはこの座標系で $\\boldsymbol{\\omega}=(-\\omega\\cos\\theta,0,\\omega\\sin\\theta)$．Coriolis の力 $-2m\\boldsymbol{\\omega}\\times\\boldsymbol{v}$ の $y$ 成分は $-2m\\omega(\\dot x\\sin\\theta+\\dot z\\cos\\theta)$．\n\\begin{enumerate}\n\\item $\\omega$ の 1 次までは，右辺に $\\omega=0$ の運動 $\\dot x=0$，$\\dot z=v_0-gt$ を代入してよい．\n\\[ \\ddot y=-2\\omega\\cos\\theta\\,(v_0-gt),\\qquad y=-\\omega\\cos\\theta\\left(v_0t^2-\\frac{g t^3}{3}\\right). \\]\n\\item 最高点 $t=v_0/g$：$y=-\\omega\\cos\\theta\\cdot\\dfrac{2v_0^3}{3g^2}$（西）．着地 $t=2v_0/g$：$y=-\\omega\\cos\\theta\\left(\\dfrac{4v_0^3}{g^2}-\\dfrac{8v_0^3}{3g^2}\\right)=-\\dfrac{4\\omega v_0^3\\cos\\theta}{3g^2}$（西）．上昇中に西向きの速度を獲得し，下降中はそれが減速されるが，向きは反転せず西へ進み続ける（$\\dot y=-\\omega\\cos\\theta(2v_0t-gt^2)\\le0$）．\n\\item 高さ $H=v_0^2/(2g)$ からの自由落下では，同様に $\\ddot y=2\\omega g t\\cos\\theta$ から着地時刻 $\\sqrt{2H/g}=v_0/g$ で $y=\\dfrac{\\omega g\\cos\\theta}{3}\\left(\\dfrac{v_0}{g}\\right)^3=\\dfrac{\\omega v_0^3\\cos\\theta}{3g^2}$（東）．これは $\\dfrac{\\omega}{3}\\cos\\theta\\sqrt{8H^3/g}$ と同じである．投げ上げの往復のずれはこの 4 倍で向きが逆．往路で獲得した西向き速度が復路の東向き Coriolis 加速度で消されるまで西に進み続けるため，単に「上りで西，下りで東に打ち消す」とはならない．\n\\item $\\omega\\cos\\theta\\,v_0^3/g^2=7.29\\times10^{-5}\\times0.8192\\times125000/96.04\\approx7.77\\times10^{-2}\\,\\mathrm{m}$．投げ上げ：$\\tfrac43\\times7.77\\,\\mathrm{cm}\\approx10.4\\,\\mathrm{cm}$（西），自由落下（$H\\approx127.6\\,\\mathrm{m}$）：$\\tfrac13\\times7.77\\,\\mathrm{cm}\\approx2.6\\,\\mathrm{cm}$（東）．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "鉛直投げ上げでは上昇・下降で Coriolis 加速度の向きが逆でも，速度の積分として西への変位は打ち消されず，同じ最高点からの自由落下の東偏の4倍の西偏になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Coriolisの力",
+   "地球の自転",
+   "東偏",
+   "摂動法",
+   "逐次近似"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-158",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 3,
+  "minutes": 35,
+  "theme": "静かに放した Foucault 振り子の軌道",
+  "topic": "静かに放した Foucault 振り子の軌道",
+  "statement": {
+   "tex": "北緯 $\\theta$ の地点で，長さ $l$ の振り子（球面振り子）を考える．最下点を原点とし，水平面内に南向きに $x$ 軸，東向きに $y$ 軸をとる．微小振動の範囲で，運動方程式は $u=\\omega\\sin\\theta$（$\\omega$ は地球の自転角速度）として\n\\[ \\ddot x=2u\\dot y-\\frac{g}{l}x,\\qquad \\ddot y=-2u\\dot x-\\frac{g}{l}y \\]\nで与えられる．時刻 $t=0$ に，おもりを $x=A$，$y=0$ の位置で地球に対して静かに放す．\n\\begin{enumerate}\n\\item $\\xi=x+iy$ とおいて $\\xi(t)$ を求めよ（$u^2$ を $g/l$ に比べて無視しない厳密な形で）．\n\\item おもりは最下点を通過しない．最下点に最も近づくときの距離 $d$ を求め，$u\\ll\\sqrt{g/l}$ の近似式で表せ．\n\\item 振動面（長軸の向き）が $180^\\circ$ 回転するのに要する時間を求めよ．また南半球ではおもりの軌道を上から見たとき振動面はどちら向きに回るか．\n\\item $\\theta=35^\\circ$，$l=20\\,\\mathrm{m}$，$A=1.0\\,\\mathrm{m}$，$\\omega=7.29\\times10^{-5}\\,\\mathrm{s^{-1}}$，$g=9.8\\,\\mathrm{m/s^2}$ のとき，$d$ と (3) の時間を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\beta=\\sqrt{u^2+g/l}$ として $\\xi=A\\,e^{-iut}\\left(\\cos\\beta t+\\dfrac{iu}{\\beta}\\sin\\beta t\\right)$．　(2) $d=\\dfrac{uA}{\\beta}\\approx A\\,\\omega\\sin\\theta\\sqrt{l/g}$．　(3) $\\pi/(\\omega\\sin\\theta)$．南半球では反時計回り（北半球では時計回り）．　(4) $d\\approx6.0\\times10^{-5}\\,\\mathrm{m}$（約 $0.06\\,\\mathrm{mm}$），時間約 $7.5\\times10^4\\,\\mathrm{s}\\approx20.9$ 時間．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 第2式に $i$ を掛けて第1式に加えると $\\ddot\\xi+2iu\\dot\\xi+\\dfrac{g}{l}\\xi=0$．$\\xi=e^{i\\lambda t}$ とおくと $\\lambda^2+2u\\lambda-g/l=0$，$\\lambda=-u\\pm\\beta$，$\\beta=\\sqrt{u^2+g/l}$．よって $\\xi=e^{-iut}(C_1e^{i\\beta t}+C_2e^{-i\\beta t})$．初期条件 $\\xi(0)=A$，$\\dot\\xi(0)=0$ から $C_1+C_2=A$，$-iuA+i\\beta(C_1-C_2)=0$，すなわち $C_1-C_2=uA/\\beta$．したがって\n\\[ \\xi=A\\,e^{-iut}\\left(\\cos\\beta t+\\frac{iu}{\\beta}\\sin\\beta t\\right). \\]\n\\item 因子 $e^{-iut}$ は絶対値 1 なので $|\\xi|^2=A^2\\left(\\cos^2\\beta t+\\dfrac{u^2}{\\beta^2}\\sin^2\\beta t\\right)$．角速度 $-u$ で回転する系では，おもりは長半径 $A$，短半径 $uA/\\beta$ の楕円を描く．最小距離は $d=uA/\\beta\\approx A\\,\\omega\\sin\\theta\\sqrt{l/g}$．地球に対して静かに放したおもりは，慣性系から見れば地球とともに東西方向の速度を持っているため，ちょうど最下点を通過せず，わずかに脇をかすめる（上から見ると花弁状のロゼット軌道になる）．\n\\item 楕円の長軸は角速度 $-u$（上から見て時計回り）で回転するので，$180^\\circ$ 回転して元の振動面に戻るのに $\\pi/u=\\pi/(\\omega\\sin\\theta)$ かかる．南半球では $\\sin\\theta<0$ となり回転は逆向き，反時計回り．\n\\item $u=7.29\\times10^{-5}\\sin35^\\circ\\approx4.18\\times10^{-5}\\,\\mathrm{s^{-1}}$，$\\sqrt{l/g}\\approx1.429\\,\\mathrm{s}$．$d\\approx1.0\\times4.18\\times10^{-5}\\times1.429\\approx5.97\\times10^{-5}\\,\\mathrm{m}$．$\\pi/u\\approx7.51\\times10^4\\,\\mathrm{s}\\approx20.9$ 時間．\n\\end{enumerate}\n最下点からの最接近距離は振り子の振幅に比べて $10^{-4}$ 程度にすぎず，実際の観察では振動面がほぼ直線状のまま回転して見える．"
+   }
+  ],
+  "idea": {
+   "tex": "Foucault 振り子を地球に対して静止状態から放すと，回転系では細長い楕円となり，最下点からの最接近距離 uA/β が現れる．振動面の回転はその長軸の回転として理解できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Foucaultの振り子",
+   "Coriolisの力",
+   "複素数表示",
+   "楕円軌道",
+   "地球の自転"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-159",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 3,
+  "minutes": 30,
+  "theme": "回転円板から放たれた質点の軌跡",
+  "topic": "回転円板から放たれた質点の軌跡",
+  "statement": {
+   "tex": "水平面内で一定の角速度 $\\omega$（反時計回り）で回る半径 $a$ の円板の縁に固定されていた質点が，時刻 $t_0$ に放たれ，以後は力を受けずに運動する．円板とともに回る座標系で，放たれた点を極座標 $(a,0)$ とする．$\\tau=\\omega(t-t_0)$ とおく．\n\\begin{enumerate}\n\\item 回転系での質点の位置を複素数 $\\zeta$ で表せ．\n\\item 回転系での軌跡が，縁の円に巻きつけた糸をほどくときの糸の端の描く曲線（円の伸開線）であることを示し，どちら向きにほどけるかを述べよ．\n\\item 質点が中心から $2a$ の距離に達するとき，回転系での偏角と，回転系での速さを求めよ．\n\\item 放たれてから (3) までに回転系で描く軌跡の長さを求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\zeta=a(1+i\\tau)e^{-i\\tau}$　(2) 証明（解説参照）．回転と逆向き（時計回り）にほどける　(3) 偏角 $\\pi/3-\\sqrt3\\approx-0.685\\,\\mathrm{rad}$（$-39.2^\\circ$），速さ $\\sqrt3\\,a\\omega$　(4) $\\dfrac32a$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 静止系で放した瞬間の位置を $a$（実軸上にとる），速度は接線方向 $ia\\omega$．以後等速直線運動 $z=a+ia\\omega(t-t_0)$．回転系の位置は放した時刻からの回転角 $\\tau$ だけ戻して $\\zeta=ze^{-i\\tau}=a(1+i\\tau)e^{-i\\tau}$．\n\\item $\\zeta=ae^{-i\\tau}+ia\\tau e^{-i\\tau}$．第1項は縁の円上の点 $P(\\tau)=ae^{-i\\tau}$，第2項はその点での円の接線方向（$dP/d\\tau=-iae^{-i\\tau}$ に平行）で長さ $a\\tau$．これは円周上で $P(0)$ から $P(\\tau)$ までの弧長 $a\\tau$ に等しいので，円に巻いた糸をほどいた端の位置，すなわち伸開線である．$P(\\tau)$ は時計回りに進むので，糸は円板の回転と逆向きにほどける．\n\\item $|\\zeta|=a\\sqrt{1+\\tau^2}=2a$ より $\\tau=\\sqrt3$．偏角 $\\arg\\zeta=\\arctan\\tau-\\tau=\\pi/3-\\sqrt3=-0.685\\,\\mathrm{rad}$．$d\\zeta/d\\tau=-iae^{-i\\tau}+iae^{-i\\tau}+a\\tau e^{-i\\tau}=a\\tau e^{-i\\tau}$ より速さ $a\\omega\\tau=\\sqrt3a\\omega$．\n\\item 長さ $\\displaystyle\\int_0^{\\sqrt3}a\\tau\\,d\\tau=\\frac32a$．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "放たれた質点は回転系では縁の円の伸開線を描き，その弧長・速さが回転角に比例する簡潔な形になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 証明\n(3) 記述\n(4) (3/2)a"
+  },
+  "methods": [],
+  "tags": [
+   "回転座標系",
+   "伸開線",
+   "複素数表示",
+   "[B]"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-160",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 3,
+  "minutes": 35,
+  "theme": "鉛直面内で回る直線上の質点",
+  "topic": "鉛直面内で回る直線上の質点",
+  "statement": {
+   "tex": "鉛直面内で，定点 $O$ を通る滑らかな直線が $O$ のまわりに一定の角速度 $\\omega$ で回っている．時刻 $t$ に直線が水平となす角は $\\omega t$ で，直線上に $O$ から測った座標 $\\xi$ をとる（$t=0$ で直線は水平，$\\xi>0$ 側が $t>0$ で上がる向き）．直線上を質量 $m$ の質点が摩擦なしに運動する．\n\\begin{enumerate}\n\\item $\\xi(t)$ の運動方程式を立て，初期条件 $\\xi(0)=\\xi_0$，$\\dot\\xi(0)=v_0$ で解け．\n\\item $t\\to\\infty$ で $\\xi$ が発散しないための $v_0$ の条件を求めよ．特に $\\xi_0=0$ のときの解を書け．\n\\item (2) の $\\xi_0=0$ の解のとき，静止系で見た質点の軌跡を求めよ．\n\\item そのとき質点が直線から受ける力を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\ddot\\xi-\\omega^2\\xi=-g\\sin\\omega t$，$\\xi=\\xi_0\\cosh\\omega t+\\dfrac{v_0}{\\omega}\\sinh\\omega t+\\dfrac{g}{2\\omega^2}(\\sin\\omega t-\\sinh\\omega t)$　(2) $v_0=\\dfrac{g}{2\\omega}-\\omega\\xi_0$，$\\xi=\\dfrac{g}{2\\omega^2}\\sin\\omega t$　(3) $O$ を通り中心 $(0,\\,g/4\\omega^2)$，半径 $g/(4\\omega^2)$ の円（角速度 $2\\omega$ の等速円運動）　(4) 直線に垂直に $2mg\\cos\\omega t$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "回転系で直線方向に $\\xi$，それに垂直（$\\omega$ の回転で進む側）に $\\eta$ をとる．鉛直上向きの単位ベクトルは $\\sin\\omega t\\,\\hat\\xi+\\cos\\omega t\\,\\hat\\eta$．\n\\begin{enumerate}\n\\item $\\xi$ 方向：$m\\ddot\\xi=m\\omega^2\\xi-mg\\sin\\omega t$．一般解に特解 $\\dfrac{g}{2\\omega^2}\\sin\\omega t$ を加えて，初期条件から\n\\[ \\xi=\\xi_0\\cosh\\omega t+\\frac{v_0}{\\omega}\\sinh\\omega t+\\frac{g}{2\\omega^2}(\\sin\\omega t-\\sinh\\omega t). \\]\n\\item $e^{\\omega t}$ の係数 $\\tfrac12\\left(\\xi_0+\\dfrac{v_0}{\\omega}-\\dfrac{g}{2\\omega^2}\\right)$ が $0$ であればよい：$v_0=\\dfrac{g}{2\\omega}-\\omega\\xi_0$．このとき $\\xi=\\xi_0e^{-\\omega t}+\\dfrac{g}{2\\omega^2}\\sin\\omega t$ となり，$\\xi_0=0$ では $\\xi=\\dfrac{g}{2\\omega^2}\\sin\\omega t$と単振動になる．\n\\item $x=\\xi\\cos\\omega t=\\dfrac{g}{4\\omega^2}\\sin2\\omega t$，$y=\\xi\\sin\\omega t=\\dfrac{g}{4\\omega^2}(1-\\cos2\\omega t)$．よって $x^2+(y-\\rho)^2=\\rho^2$，$\\rho=g/(4\\omega^2)$：$O$ で水平な直線に接する円を角速度 $2\\omega$ で等速に回る．\n\\item $\\eta$ 方向のつり合い（回転系，$\\eta=0$）：$0=R-mg\\cos\\omega t-2m\\omega\\dot\\xi$（コリオリ力 $-2m\\boldsymbol\\omega\\times\\boldsymbol v'$ の $\\eta$ 成分は $-2m\\omega\\dot\\xi$）．$\\dot\\xi=\\dfrac{g}{2\\omega}\\cos\\omega t$ より $R=mg\\cos\\omega t+mg\\cos\\omega t=2mg\\cos\\omega t$．\n静止系で確かめると，等速円運動の向心加速度の大きさは $\\rho(2\\omega)^2=g$ で，重力との差を拘束力が担う．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "回転直線上の運動は一般に指数的に飛び出すが，特別な初速では単振動になり，静止系では O を通る円の等速運動になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回転座標系",
+   "コリオリ力",
+   "拘束運動",
+   "[C]"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-161",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 3,
+  "minutes": 30,
+  "theme": "自転する滑らかな球面上の滑走",
+  "topic": "自転する滑らかな球面上の滑走",
+  "statement": {
+   "tex": "地球を半径 $R=6.37\\times10^6\\,\\mathrm{m}$，自転角速度 $\\Omega=7.29\\times10^{-5}\\,\\mathrm{rad/s}$ の滑らかな球とみなし，表面上の質点には重力と面からの垂直抗力だけが働くとする（遠心力による地球の変形などは考えない）．赤道上の経度 $0$ の点から，地表に対して真北向きに速さ $v$ で質点を滑らせる．\n\\begin{enumerate}\n\\item 慣性系で見ると質点はどのような運動をするか．\n\\item 質点が達する最大の緯度を求めよ．\n\\item 質点が再び赤道に戻るまでの時間と，そのときの（地球に固定した）経度を求めよ．\n\\item $v=\\Omega R$ のとき (2)(3) の値を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 速さ $\\sqrt{v^2+\\Omega^2R^2}$ の大円上の等速運動　(2) $\\arctan\\dfrac{v}{\\Omega R}$　(3) 時間 $\\dfrac{\\pi R}{\\sqrt{v^2+\\Omega^2R^2}}$，経度 $\\pi\\left(1-\\dfrac{\\Omega R}{\\sqrt{v^2+\\Omega^2R^2}}\\right)$（東経）　(4) $45^\\circ$，$8.46$ 時間後，東経 $52.7^\\circ$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 慣性系では力は中心向き（重力と垂直抗力）だけなので，角運動量は一定で運動は中心を通る一定平面内，すなわち大円上の等速運動．初速度は北向き $v$ と自転による東向き $\\Omega R$ の合成で，速さ $V=\\sqrt{v^2+\\Omega^2R^2}$．\n\\item 大円の赤道面に対する傾き $i$ は，赤道上での速度の向きから $\\tan i=v/(\\Omega R)$．大円上の最高緯度は $i$ に等しい．\n\\item 慣性系で半周（弧長 $\\pi R$）して赤道に戻るので時間 $t=\\pi R/V$．慣性系での経度は $\\pi$ 進むが，その間に地球は $\\Omega t$ 回るので，地球上の経度は $\\pi-\\Omega\\pi R/V$．地球から見ると，大円の運動に一様な西向きの回転が重なって見える．\n\\item $v=\\Omega R=464\\,\\mathrm{m/s}$ で $i=45^\\circ$，$V=\\sqrt2\\,\\Omega R$，$t=\\pi/(\\sqrt2\\Omega)=3.05\\times10^4\\,\\mathrm{s}=8.46$ 時間，経度 $\\pi(1-1/\\sqrt2)=0.921\\,\\mathrm{rad}=52.7^\\circ$（東経）．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "滑らかな球面上の運動は慣性系では大円運動にすぎず，地球に固定した系の複雑な軌跡はそれに一様な自転を重ねたものとして求まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "地球自転",
+   "大円運動",
+   "回転座標系",
+   "[C]"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-162",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 3,
+  "minutes": 35,
+  "theme": "ラーマーの定理と正常ゼーマン効果",
+  "topic": "ラーマーの定理と正常ゼーマン効果",
+  "statement": {
+   "tex": "電荷 $q$，質量 $m$ の粒子が等方的な復元力 $\\boldsymbol F=-m\\omega_0^2\\boldsymbol r$ を受けて運動している（SI 単位）．これに $z$ 方向の一様な静磁場 $\\boldsymbol B=B\\hat z$ を加える．\n\\begin{enumerate}\n\\item 角速度 $\\boldsymbol\\omega_L=-\\dfrac{q}{2m}\\boldsymbol B$ で回転する座標系では，運動方程式が $m\\ddot{\\boldsymbol r}'=\\boldsymbol F'+O(B^2)$ となる（ラーマーの定理）ことを示し，$O(B^2)$ の項を書け．\n\\item $xy$ 面内の円運動の固有角振動数を，$B$ について近似せずに求めよ．$z$ 方向の振動数はどうなるか．\n\\item $q=-e$（電子），$B=1.0\\,\\mathrm{T}$，$\\omega_0$ を波長 $500\\,\\mathrm{nm}$ の光の角振動数とするとき，振動数の分裂幅 $\\Delta\\nu=\\omega_L/2\\pi$ と，ラーマー近似 $\\omega_0\\pm\\omega_L$ の誤差（角振動数）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．$O(B^2)$ 項は $\\dfrac{q^2}{4m}\\boldsymbol B\\times(\\boldsymbol B\\times\\boldsymbol r')$　(2) $\\omega_\\pm=\\sqrt{\\omega_0^2+\\omega_L^2}\\pm\\omega_L$（$\\omega_L=|q|B/2m$），$z$ 方向は $\\omega_0$ のまま　(3) $\\Delta\\nu=1.40\\times10^{10}\\,\\mathrm{Hz}$，誤差 $\\omega_L^2/(2\\omega_0)\\approx1.0\\times10^{6}\\,\\mathrm{rad/s}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 慣性系：$m\\ddot{\\boldsymbol r}=\\boldsymbol F+q\\dot{\\boldsymbol r}\\times\\boldsymbol B$．角速度 $\\boldsymbol\\omega$ の回転系では $m\\ddot{\\boldsymbol r}'=\\boldsymbol F+q\\boldsymbol v\\times\\boldsymbol B-2m\\boldsymbol\\omega\\times\\boldsymbol v'-m\\boldsymbol\\omega\\times(\\boldsymbol\\omega\\times\\boldsymbol r')$，$\\boldsymbol v=\\boldsymbol v'+\\boldsymbol\\omega\\times\\boldsymbol r'$．$\\boldsymbol\\omega=-\\dfrac{q}{2m}\\boldsymbol B$ とすると $q\\boldsymbol v'\\times\\boldsymbol B-2m\\boldsymbol\\omega\\times\\boldsymbol v'=q\\boldsymbol v'\\times\\boldsymbol B+q\\boldsymbol B\\times\\boldsymbol v'=0$ でコリオリ力と磁場の力が打ち消す．残りは $q(\\boldsymbol\\omega\\times\\boldsymbol r')\\times\\boldsymbol B-m\\boldsymbol\\omega\\times(\\boldsymbol\\omega\\times\\boldsymbol r')$．$\\boldsymbol B=-\\dfrac{2m}{q}\\boldsymbol\\omega$ を代入すると第1項は $2m\\,\\boldsymbol\\omega\\times(\\boldsymbol\\omega\\times\\boldsymbol r')$ なので，合計\n\\[ m\\,\\boldsymbol\\omega\\times(\\boldsymbol\\omega\\times\\boldsymbol r')=\\frac{q^2}{4m}\\boldsymbol B\\times(\\boldsymbol B\\times\\boldsymbol r') \\]\nで，これは $B^2$ に比例する（$\\boldsymbol r'\\perp\\boldsymbol B$ なら $-m\\omega_L^2\\boldsymbol r'$）．等方復元力 $\\boldsymbol F$ は回転で形が変わらないので $\\boldsymbol F'=-m\\omega_0^2\\boldsymbol r'$．\n\\item 上の $B^2$ 項は $xy$ 成分に $-m\\omega_L^2\\boldsymbol r'_\\perp$ を与えるので，回転系では $xy$ 面内は角振動数 $\\sqrt{\\omega_0^2+\\omega_L^2}$ の等方振動．これを円運動の2成分に分け，回転系の角速度 $\\pm\\omega_L$ を加えると，静止系の円運動の角振動数は $\\omega_\\pm=\\sqrt{\\omega_0^2+\\omega_L^2}\\pm\\omega_L$．（慣性系で直接 $\\omega^2\\mp\\omega_c\\omega-\\omega_0^2=0$，$\\omega_c=2\\omega_L$ を解いても同じ．）$z$ 方向は磁場の力を受けず $\\omega_0$．\n\\item $\\omega_L=eB/2m_e=8.79\\times10^{10}\\,\\mathrm{rad/s}$，$\\Delta\\nu=1.40\\times10^{10}\\,\\mathrm{Hz}$．$\\omega_0=2\\pi c/\\lambda=3.77\\times10^{15}\\,\\mathrm{rad/s}$．誤差 $\\sqrt{\\omega_0^2+\\omega_L^2}-\\omega_0\\approx\\omega_L^2/(2\\omega_0)=1.0\\times10^6\\,\\mathrm{rad/s}$ で，分裂幅に比べ $10^{-5}$ 程度と無視できる．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "磁場の力とコリオリ力が打ち消し合う回転系に移ると，B の1次で磁場の効果が消え，振動子の固有振動数が ±ω_L だけずれる（正常ゼーマン効果）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラーマーの定理",
+   "回転座標系",
+   "ゼーマン効果",
+   "ローレンツ力",
+   "[C]"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-163",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 3,
+  "minutes": 35,
+  "theme": "回転するゴム紐の伸びと発散",
+  "topic": "回転するゴム紐の伸びと発散",
+  "statement": {
+   "tex": "自然長 $l_0$，単位自然長あたりの質量 $\\rho_0$ の一様なゴム紐がある．ゴム紐の張力は，微小部分のひずみ $\\varepsilon$ に対して $\\lambda\\varepsilon$（$\\lambda$ は定数）で与えられる．一端を持って滑らかな水平面上で一定の角速度 $\\omega$ で振りまわし，紐は真っすぐに伸びたまま回るとする．$k=\\sqrt{\\rho_0\\omega^2/\\lambda}$ とおく．\n\\begin{enumerate}\n\\item 紐の全長と伸びを求めよ．\n\\item $\\omega$ が小さいときの伸びの主要項を求め，張力が一様と仮定した素朴な見積もりと比べよ．\n\\item この定常状態が存在する $\\omega$ の上限を求めよ．\n\\item 手で持つ端での張力を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 全長 $\\dfrac{\\tan kl_0}{k}$，伸び $\\dfrac{\\tan kl_0}{k}-l_0$　(2) $\\dfrac{\\rho_0\\omega^2l_0^3}{3\\lambda}$　(3) $\\omega<\\dfrac{\\pi}{2l_0}\\sqrt{\\dfrac{\\lambda}{\\rho_0}}$　(4) $\\lambda\\left(\\sec kl_0-1\\right)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "自然状態で端から $s_0$ の点が伸びた状態で $s$ にあるとする．張力 $T=\\lambda(ds/ds_0-1)$．質量 $\\rho_0ds_0$ の部分の向心方向の運動方程式（回転系でのつり合い）は $dT+\\rho_0ds_0\\,\\omega^2s=0$ より\n\\[ \\frac{d^2s}{ds_0^2}+k^2s=0. \\]\n境界条件 $s(0)=0$，自由端で $T=0$ すなわち $s'(l_0)=1$．\n\\begin{enumerate}\n\\item $s=A\\sin ks_0$，$Ak\\cos kl_0=1$．全長 $s(l_0)=\\tan(kl_0)/k$，伸びは $\\tan(kl_0)/k-l_0$．\n\\item $x=kl_0$ として $\\tan x/x-1\\approx x^2/3$ より伸び $\\approx l_0\\,k^2l_0^2/3=\\rho_0\\omega^2l_0^3/(3\\lambda)$．素朴に「全質量 $\\rho_0l_0$ が中心で $l_0/2$ の位置にあり，その遠心力 $\\rho_0l_0\\omega^2l_0/2$ で一様に引かれる」とすると $\\rho_0\\omega^2l_0^3/(2\\lambda)$ となり $3/2$ 倍の過大評価．実際の張力は端で $0$ へ減るため．\n\\item 全長は $kl_0\\to\\pi/2$ で発散するので $kl_0<\\pi/2$，$\\omega<\\dfrac{\\pi}{2l_0}\\sqrt{\\lambda/\\rho_0}$．これを超えると線形な張力則のもとでは定常状態がない．\n\\item $T(0)=\\lambda(Ak-1)=\\lambda(\\sec kl_0-1)$．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "伸びた紐の各部分の遠心力と張力勾配のつり合いは自然長座標で単振動型の方程式になり，伸びは tan で表されて有限の角速度で発散する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "遠心力",
+   "連続体",
+   "境界値問題",
+   "[C]"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-164",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 3,
+  "minutes": 30,
+  "theme": "地表を動く物体の局所座標系の角速度",
+  "topic": "地表を動く物体の局所座標系の角速度",
+  "statement": {
+   "tex": "地球（半径 $R$，自転角速度 $\\Omega$）の表面上，緯度 $\\lambda$ の地点を，物体が東向き $v_e$，北向き $v_n$ の速度で動いている．物体とともに動く局所座標系（東 $\\hat e$，北 $\\hat n$，上 $\\hat u$）を考える．\n\\begin{enumerate}\n\\item この局所座標系の慣性系に対する角速度を $\\hat e,\\hat n,\\hat u$ 成分で求めよ．\n\\item この物体（乗り物）の中で振らせたフーコー振り子の振動面が，乗り物の局所座標系に対して回転する角速度（鉛直成分）を求めよ．振動面が回転しなくなる条件を求め，$\\lambda=35^\\circ$，$R=6.37\\times10^6\\,\\mathrm{m}$，$\\Omega=7.29\\times10^{-5}\\,\\mathrm{rad/s}$ で数値を出せ．\n\\item $\\lambda=35^\\circ$ で真北へ $250\\,\\mathrm{m/s}$ で飛ぶ飛行機の局所座標系の角速度の大きさを求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\left(-\\dfrac{v_n}{R},\\;\\left(\\Omega+\\dfrac{v_e}{R\\cos\\lambda}\\right)\\cos\\lambda,\\;\\left(\\Omega+\\dfrac{v_e}{R\\cos\\lambda}\\right)\\sin\\lambda\\right)$　(2) $\\left(\\Omega+\\dfrac{v_e}{R\\cos\\lambda}\\right)\\sin\\lambda$（時計回り）．西向きに $v=\\Omega R\\cos\\lambda=381\\,\\mathrm{m/s}$ のとき回転しない　(3) $8.28\\times10^{-5}\\,\\mathrm{rad/s}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 局所座標系の回転は，地球の自転 $\\Omega$ と，物体が経度・緯度を変えることによる回転の和．経度の変化率 $\\dot\\phi=v_e/(R\\cos\\lambda)$ は地軸まわりの回転で，地軸方向は $(0,\\cos\\lambda,\\sin\\lambda)$．緯度の変化率 $\\dot\\lambda=v_n/R$ は，上向きベクトルを北へ傾ける回転：$\\boldsymbol\\omega\\times\\hat u=\\dot\\lambda\\hat n$ となるのは $\\boldsymbol\\omega=-\\dot\\lambda\\hat e$（$\\hat e\\times\\hat u=-\\hat n$）．よって\n\\[ \\boldsymbol\\omega=\\left(-\\frac{v_n}{R},\\;\\Big(\\Omega+\\frac{v_e}{R\\cos\\lambda}\\Big)\\cos\\lambda,\\;\\Big(\\Omega+\\frac{v_e}{R\\cos\\lambda}\\Big)\\sin\\lambda\\right). \\]\n\\item 振動面は慣性系で（鉛直まわりに）回らないので，局所系から見ると $\\boldsymbol\\omega$ の鉛直成分で逆向き（北半球で時計回り）に回る：$(\\Omega+v_e/(R\\cos\\lambda))\\sin\\lambda$．これが $0$ になるのは $v_e=-\\Omega R\\cos\\lambda$，すなわち西向きに $7.29\\times10^{-5}\\times6.37\\times10^6\\times\\cos35^\\circ=381\\,\\mathrm{m/s}$ で走るとき（太陽が空に止まって見える速さ）．南北の運動は鉛直成分に寄与しない．\n\\item $v_e=0$ で $|\\boldsymbol\\omega|=\\sqrt{(v_n/R)^2+\\Omega^2}=\\sqrt{(3.92\\times10^{-5})^2+(7.29\\times10^{-5})^2}=8.28\\times10^{-5}\\,\\mathrm{rad/s}$．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "移動する局所座標系の角速度は自転と経度・緯度の変化率の和で，東西の速度は地軸まわりの回転を実効的に変えるのでフーコー振り子の回転すら打ち消せる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回転座標系",
+   "角速度の合成",
+   "フーコー振り子",
+   "[C]"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ME-04-165",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-10",
+  "level": 3,
+  "minutes": 35,
+  "theme": "回転する宇宙ステーション（R = 500 m）：ばね振動 ω² = k/m − Ω²，50 m の塔から落とすと 16.6 m ずれる（コリオリ近似では 14.9 m）",
+  "topic": "回転する宇宙ステーション（R = 500 m）：ばね振動 ω² = k/m − Ω²，50 m の塔から落とすと 16.6 m ずれる（コリオリ近似では 14.9 m）",
+  "statement": {
+   "tex": "半径 $R=500$ m のステーションが床で $g=9.8$ m/s$^2$ の人工重力になるように回っている．\n\\begin{enumerate}\n\\item 角速度 $\\Omega$ を求めよ．\n\\item 半径方向のばね振り子の角振動数を求めよ．\n\\item 高さ $H=50$ m の塔から放した物体の床でのずれを，慣性系で厳密に求めよ．\n\\item コリオリ力の近似 $\\frac23\\Omega H\\sqrt{2H/g}$ と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.14$ rad/s　(2) $\\sqrt{k/m-\\Omega^2}$　(3) $16.6$ m（回転と逆向き）　(4) $14.9$ m．$H/R=0.1$ では近似の誤差が約 $10$\\%"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) 物体は速さ $\\Omega(R-H)$ で直進し，時間 $t=\\frac{\\sqrt{R^2-(R-H)^2}}{\\Omega(R-H)}=3.46$ s で床に当たる．ずれは $R(\\Omega t-\\theta)$，$\\cos\\theta=\\frac{R-H}R$．"
+   }
+  ],
+  "idea": {
+   "tex": "回転系の落下は慣性系で考えると厳密に解ける．原題の近似を厳密な値と比べさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "遠心力",
+   "コリオリ力",
+   "人工重力"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
    "origin": "derived",
    "rights": "unverified"
   },

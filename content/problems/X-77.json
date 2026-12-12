@@ -205,6 +205,57 @@
   }
  },
  {
+  "id": "X-01-030",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "X-77",
+  "level": 1,
+  "minutes": 20,
+  "theme": "ガウス基底関数のネットワークで滑らかな関数を近似する",
+  "topic": "ガウス基底関数のネットワークで滑らかな関数を近似する",
+  "statement": {
+   "tex": "出力 $f(\\boldsymbol x)=\\sum_{j=1}^Mw_j\\varphi(\\boldsymbol x;\\boldsymbol c_j,s_j)$，$\\varphi=e^{-|\\boldsymbol x-\\boldsymbol c_j|^2/2s_j^2}$（$\\boldsymbol x\\in\\mathbb R^d$）を考える．\n\\begin{enumerate}\n\\item 勾配降下で学習するために基底関数に必要な性質を挙げよ．\n\\item パラメータの総数を $M,d$ で表せ．\n\\item 多項式を基底にすると普遍近似ができない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) パラメータについて微分可能で，非線形・有界であること　(2) $M(d+2)$　(3) 次数が固定された多項式の和は同じ次数の多項式にとどまる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 重み $1$，中心 $d$，幅 $1$．\n\n(3) 非多項式の活性化関数が普遍近似の条件．異なる基底を混ぜても良い．"
+   }
+  ],
+  "idea": {
+   "tex": "機械学習の基底関数にも物理の近似と同じ考え方が使える．原題の定性的な問いを，具体的な基底での数え上げにした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) M(d+2)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ニューラルネットワーク",
+   "基底関数",
+   "普遍近似定理",
+   "パラメータ数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "X-01-014",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -769,6 +820,108 @@
   }
  },
  {
+  "id": "X-01-031",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "X-77",
+  "level": 2,
+  "minutes": 30,
+  "theme": "受容体の最適な配分 P ∝ κ^{1/(1+α)}：α = 2 の場合",
+  "topic": "受容体の最適な配分 P ∝ κ^{1/(1+α)}：α = 2 の場合",
+  "statement": {
+   "tex": "2つの抗原 $a,b$ への受容体の割合 $P_a+P_b=1$ で，コスト $\\kappa_aP_a^{-\\alpha}+\\kappa_bP_b^{-\\alpha}$ を最小にする．\n\\begin{enumerate}\n\\item 一般に $P_a\\propto\\kappa_a^{1/(1+\\alpha)}$ を示せ．\n\\item $\\kappa_a=10$，$\\kappa_b=3$ で $\\alpha=1$ と $\\alpha=2$ の $P_a$ を求めよ．\n\\item $\\alpha$ が大きいほど配分が均等に近づく理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\alpha\\kappa_aP_a^{-\\alpha-1}=\\alpha\\kappa_bP_b^{-\\alpha-1}$　(2) $\\alpha=1$：$\\frac{\\sqrt{10}}{\\sqrt{10}+\\sqrt3}\\approx0.646$；$\\alpha=2$：$\\frac{10^{1/3}}{10^{1/3}+3^{1/3}}\\approx0.599$　(3) 割合が小さい抗原の害が急に増えるので，どれも手薄にしにくい"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ラグランジュの未定乗数法．"
+   }
+  ],
+  "idea": {
+   "tex": "免疫の受容体は頻度や危険度の冪で配分され，冪は病原体の増殖の速さで決まる．原題の $\\alpha=1$ を一般化した．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "免疫レパートリー",
+   "最適化",
+   "ラグランジュの未定乗数",
+   "配分"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "X-01-032",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "X-77",
+  "level": 2,
+  "minutes": 30,
+  "theme": "ショウジョウバエ胚のビコイド分子と mRNA の数の見積もり",
+  "topic": "ショウジョウバエ胚のビコイド分子と mRNA の数の見積もり",
+  "statement": {
+   "tex": "胚を長さ 500 $\\mu$m，半径 100 $\\mu$m の円筒とし，核は厚さ 6.6 $\\mu$m の表層にある．ビコイド濃度は $c=c_0e^{-z/\\lambda}$，$c_0=50$ nM，$\\lambda=200$ $\\mu$m とする．\n\\begin{enumerate}\n\\item 分子の総数を見積もれ．\n\\item 分解率 $\\beta=1/30$ min$^{-1}$，1本の mRNA に平均13個のリボソームが 50 s で翻訳するとき，定常から mRNA の数を見積もれ．\n\\item 11 kb の遺伝子の転写（1.2 kb/min）と，6〜12 分の核分裂周期を比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\approx2.3\\times10^7$　(2) $\\approx5\\times10^4$　(3) 約 9 分かかり，初期の短い周期では長い遺伝子を転写しきれない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 体積 $2\\pi\\times100\\times6.6\\times\\lambda(1-e^{-2.5})\\approx7.6\\times10^{5}$ $\\mu$m$^3$．\n\n(2) $k=13/50$ s$^{-1}=15.6$ min$^{-1}$，$M=\\beta N/k$．"
+   }
+  ],
+  "idea": {
+   "tex": "生物の数を定量的に見積もると，発生の時間的な制約が見える．原題の図の読み取りを，与えた数値での見積もりにした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "形態形成因子",
+   "ビコイド",
+   "フェルミ推定",
+   "翻訳速度"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "X-01-017",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -1173,6 +1326,108 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "X-01-033",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "X-77",
+  "level": 3,
+  "minutes": 35,
+  "theme": "病原体の害と最初の認識：Cost ∝ Γ(α+1)/P^α",
+  "topic": "病原体の害と最初の認識：Cost ∝ Γ(α+1)/P^α",
+  "statement": {
+   "tex": "抗原との遭遇数の平均が $m(t)=\\frac{\\lambda_0}{\\nu'}(e^{\\nu't}-1)$，害が $F(t)=F_0e^{\\nu t}$ で増える．1回の遭遇で認識する確率を $P$ とする．\n\\begin{enumerate}\n\\item $t\\gg1/\\nu'$ で $F\\propto m^\\alpha$（$\\alpha=\\nu/\\nu'$）を示せ．\n\\item 最初の認識が $[t,t+dt]$ に起こる確率密度 $H(t)=\\lambda(t)Pe^{-Pm(t)}$ を導け．\n\\item 平均の害 $\\int HF\\,dt$ を $m$ の積分に直し，$\\propto\\Gamma(\\alpha+1)P^{-\\alpha}$ となることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $t\\approx\\frac1{\\nu'}\\ln\\frac{\\nu'm}{\\lambda_0}$ を代入　(2) 各小区間で認識されない確率の積 $\\prod(1-P\\lambda\\,dt)\\to e^{-Pm}$　(3) $\\int_0^\\infty Pe^{-Pm}m^\\alpha dm=\\Gamma(\\alpha+1)P^{-\\alpha}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $dm=\\lambda\\,dt$ で変数変換．"
+   }
+  ],
+  "idea": {
+   "tex": "認識の待ち時間の間に病原体が増えるので，認識確率が小さいほど害が冪で増える．原題の $\\alpha=1$ の計算を一般の $\\alpha$ にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "免疫",
+   "初到達時間",
+   "ガンマ関数",
+   "最適化"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "X-01-034",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "X-77",
+  "level": 3,
+  "minutes": 35,
+  "theme": "大腸菌のリボソームの割合が成長率に比例する（成長の法則）",
+  "topic": "大腸菌のリボソームの割合が成長率に比例する（成長の法則）",
+  "statement": {
+   "tex": "リボソーム $R$ と非リボソームタンパク質 $P$ が $\\dot R=k_rf_rR-\\lambda R$，$\\dot P=k_pf_pR-(\\lambda+\\gamma)P$ に従う（リボソームが両方を合成する）．\n\\begin{enumerate}\n\\item 定常で成長率 $\\lambda$ と比 $P/R$ を求めよ．\n\\item リボソームの質量分率 $\\phi=\\dfrac{M_rR}{M_rR+M_pP}$ を求めよ．\n\\item $k_pf_p\\gg\\lambda+\\gamma$ で $\\phi$ が $\\lambda$ にほぼ比例することを示し，その意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\lambda=k_rf_r$，$\\dfrac PR=\\dfrac{k_pf_p}{\\lambda+\\gamma}$　(2) $\\phi=\\left[1+\\dfrac{M_pk_pf_p}{M_r(\\lambda+\\gamma)}\\right]^{-1}$　(3) $\\phi\\approx\\dfrac{M_r}{M_pk_pf_p}(\\lambda+\\gamma)$：速く増える細胞ほどリボソームを多くもつ"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) 実験で見つかったリボソーム割合の成長則（直線，切片は分解 $\\gamma$ に対応）．"
+   }
+  ],
+  "idea": {
+   "tex": "単純な資源配分の模型から，細菌の成長の法則が導かれる．原題の多くの段階を，核心となる線形の関係にしぼった．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "成長法則",
+   "リボソーム",
+   "定常状態",
+   "大腸菌"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
    "origin": "derived",
    "rights": "unverified"
   },

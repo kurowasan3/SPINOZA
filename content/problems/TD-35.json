@@ -2676,6 +2676,618 @@
   }
  },
  {
+  "id": "TD-04-078",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-35",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ポメランチュク冷却の限界",
+  "topic": "ポメランチュク冷却の限界",
+  "statement": {
+   "tex": "低温の ${}^3$He を考える．固体相の1原子あたりのエントロピーは核スピンによる $s_s=k_B\\ln2$（一定），液体相は理想フェルミ気体として $s_\\ell=\\frac{\\pi^2}{2}k_B\\frac{T}{T_F}$ とする．\n\\begin{enumerate}\n\\item 1原子あたりの体積を $46\\,\\text{Å}^3$，原子質量を $3.016\\,$u として $T_F$ を求め，融解曲線 $P_m(T)$ が極小になる温度 $T_{\\min}$ を $T_F$ で表して数値で求めよ．\n\\item 温度 $T_i<T_{\\min}$ の液体を融解曲線に沿って断熱的に圧縮し，液体の割合 $x$ を固体に変えた．到達温度 $T_f$ を $T_i,x,T_{\\min}$ で表せ．\n\\item 温度を0まで下げるのに必要な固化の割合 $x^*$ を求め，$T_i=T_{\\min}/3$ のときの値を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T_F\\approx6.0\\,$K，$T_{\\min}=\\frac{2\\ln2}{\\pi^2}T_F\\approx0.84\\,$K．\n(2) $T_f=\\dfrac{T_i-xT_{\\min}}{1-x}$．\n(3) $x^*=T_i/T_{\\min}$，$T_i=T_{\\min}/3$ なら $x^*=1/3$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $n=1/(46\\times10^{-30})\\,\\mathrm m^{-3}$，$k_F=(3\\pi^2n)^{1/3}$，$T_F=\\hbar^2k_F^2/(2mk_B)\\approx6.0\\,$K．クラペイロン–クラウジウス $\\frac{dP_m}{dT}=\\frac{s_\\ell-s_s}{v_\\ell-v_s}$ で $v_\\ell>v_s$．$s_\\ell=s_s$ となる $T_{\\min}=\\frac{2\\ln2}{\\pi^2}T_F\\approx0.84\\,$K で傾きが0，それ以下では $s_\\ell<s_s$ で傾きが負．（実測の極小 0.32 K とのずれは液体の有効質量の増大による．）\n(2) 全エントロピー保存：$(1-x)s_\\ell(T_f)+xs_s=s_\\ell(T_i)$．$s_\\ell(T)=k_B\\ln2\\cdot T/T_{\\min}$ と書けるので $(1-x)T_f+xT_{\\min}=T_i$，$T_f=\\frac{T_i-xT_{\\min}}{1-x}$．\n(3) $T_f=0$ で $x^*=T_i/T_{\\min}$．固体のスピン無秩序がエントロピーの“受け皿”になり，液体から熱を奪う．$T_i=T_{\\min}/3$ なら3分の1を固化すればよい（実際には核スピンの秩序化温度約 1 mK で止まる）．"
+   }
+  ],
+  "idea": {
+   "tex": "融解曲線の極小の温度を基準にすると，ポメランチュク冷却の到達温度がエントロピー保存だけで簡潔に書ける．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ヘリウム3",
+   "ポメランチュク冷却",
+   "クラウジウス-クラペイロン",
+   "フェルミ液体",
+   "断熱過程"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-04-079",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-35",
+  "level": 2,
+  "minutes": 25,
+  "theme": "フォノンによる融解曲線の異常（3次元）",
+  "topic": "フォノンによる融解曲線の異常（3次元）",
+  "statement": {
+   "tex": "極低温のヘリウム4の融解曲線を，液体と固体の低温励起がフォノンだけであるとして考える．液体には音速 $c$ の縦波フォノン1種類，固体には縦波（音速 $c_L$）1種類と横波（音速 $c_T$）2種類がある．1原子あたりの体積はどちらの相もほぼ $v$ で，その差 $\\delta v=v_\\ell-v_s$ は温度によらないとする．\n\\begin{enumerate}\n\\item 音速 $c$ の1種類のフォノンによる低温での単位体積あたりのエントロピーが $\\dfrac{2\\pi^2}{45}k_B\\left(\\dfrac{k_BT}{\\hbar c}\\right)^3$ であることを用いて，1原子あたりのエントロピー差 $s_\\ell-s_s$ を求めよ．\n\\item 融解圧力 $P_m(T)-P_m(0)$ を求めよ．$c_L=c_T=c$ のとき，観測されるように $P_m$ が温度とともに下がるためにはどちらの相の密度が大きくなければならないか．\n\\item $c_L=c_T=c=366\\,$m/s，$\\delta v/v=0.10$ として，$T=0.8\\,$K での $P_m(T)-P_m(0)$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $s_\\ell-s_s=\\dfrac{2\\pi^2}{45}v\\dfrac{k_B^4T^3}{\\hbar^3}\\left[\\dfrac1{c^3}-\\dfrac1{c_L^3}-\\dfrac2{c_T^3}\\right]$．\n(2) $P_m(T)-P_m(0)=\\dfrac{\\pi^2}{90}\\dfrac{v}{\\delta v}\\dfrac{k_B^4T^4}{\\hbar^3}\\left[\\dfrac1{c^3}-\\dfrac1{c_L^3}-\\dfrac2{c_T^3}\\right]$；等音速なら $-\\dfrac{\\pi^2}{45}\\dfrac v{\\delta v}\\dfrac{(k_BT)^4}{(\\hbar c)^3}$ で，$\\delta v>0$（固体の方が高密度）が必要．\n(3) 約 $-5.7\\times10^2\\,$Pa．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 単位体積あたりのエントロピーはフォノン種ごとに足し合わされる．1原子あたりにするには $v$ を掛ける．液体は $1/c^3$，固体は $1/c_L^3+2/c_T^3$ の寄与で\n\\[ s_\\ell-s_s=\\frac{2\\pi^2}{45}v\\frac{k_B^4T^3}{\\hbar^3}\\left[\\frac1{c^3}-\\frac1{c_L^3}-\\frac2{c_T^3}\\right]. \\]\n(2) 化学ポテンシャルが融解曲線上で等しいことから $\\frac{dP_m}{dT}=\\frac{s_\\ell-s_s}{v_\\ell-v_s}$（クラペイロン–クラウジウス）．$T^3$ を積分して $T^4/4$：\n\\[ P_m(T)-P_m(0)=\\frac{\\pi^2}{90}\\frac{v}{\\delta v}\\frac{k_B^4T^4}{\\hbar^3}\\left[\\frac1{c^3}-\\frac1{c_L^3}-\\frac2{c_T^3}\\right]. \\]\n等音速では括弧が $-2/c^3$ で $-\\frac{\\pi^2}{45}\\frac{v}{\\delta v}\\frac{(k_BT)^4}{(\\hbar c)^3}$．固体の方が励起の種類が多くエントロピーが大きいので，$P_m$ が下がるには $\\delta v>0$，すなわち固体が高密度であればよい．\n(3) $\\frac{(k_BT)^4}{(\\hbar c)^3}=\\frac{(1.380649\\times10^{-23}\\times0.8)^4}{(1.0546\\times10^{-34}\\times366)^3}\\approx57.5\\,$Pa．よって $-\\frac{\\pi^2}{45}\\times10\\times57.5\\approx-5.7\\times10^2\\,$Pa．"
+   }
+  ],
+  "idea": {
+   "tex": "固体には横波フォノンがある分だけ低温エントロピーが大きく，クラペイロン–クラウジウスの式で融解曲線の T^4 の低下になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ヘリウム4",
+   "融解曲線",
+   "フォノン",
+   "クラウジウス-クラペイロン",
+   "デバイ則"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-04-080",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-35",
+  "level": 2,
+  "minutes": 25,
+  "theme": "融解曲線の極小とクラウジウス–クラペイロン",
+  "topic": "融解曲線の極小とクラウジウス–クラペイロン",
+  "statement": {
+   "tex": "低温でボース液体と固体が共存する融解曲線 $P_m(T)$ を考える（$k_B=\\hbar=1$）．固体の方がわずかに密度が高く，1粒子あたりの体積差 $\\Delta v=v_l-v_s>0$ は温度によらない定数とする．\n\\begin{enumerate}\n\\item 共存線に沿って化学ポテンシャルが等しいことから $dP_m/dT=(s_l-s_s)/\\Delta v$ を導け（$s$ は1粒子あたりのエントロピー）．\n\\item 固体は縦波1つ（速さ $c_L$）と横波2つ（速さ $c_T$），液体は縦波1つ（速さ $c$）のフォノンだけをもつとき，低温で $s_s/s_l$ を求めよ．ただし $v_l\\simeq v_s$ とする．$c_L=c_T=c$ ならどうなるか．\n\\item より高温では液体側に別の励起が加わり，$s_s-s_l=aT^3-bT^7$（$a,b>0$）と近似できるとする．$P_m(T)$ が極小となる温度 $T_{\\min}$ と，$T=0$ からの圧力の降下量 $P_m(0)-P_m(T_{\\min})$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $s_s/s_l=c^3\\bigl(c_L^{-3}+2c_T^{-3}\\bigr)$，等速なら 3．　(3) $T_{\\min}=(a/b)^{1/4}$，降下量 $\\dfrac{a^2}{8b\\,\\Delta v}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 共存線上で $\\mu_l(T,P)=\\mu_s(T,P)$．線に沿って微分し $d\\mu=-s\\,dT+v\\,dP$ を使うと $-s_ldT+v_ldP=-s_sdT+v_sdP$，よって $dP_m/dT=(s_l-s_s)/(v_l-v_s)$．\n\\item 速さ $c_i$ のフォノン1モードのエントロピー密度は $\\frac{2\\pi^2}{45}\\frac{T^3}{c_i^3}$．1粒子あたりにするには体積 $v$ を掛ける．$v_l\\simeq v_s$ なら $s_s/s_l=(c_L^{-3}+2c_T^{-3})/c^{-3}$．全て等しければ 3 で，固体の方がエントロピーが大きい．よって $dP_m/dT=(s_l-s_s)/\\Delta v<0$ で，低温では温めると融解圧が下がる（液体を温めると固化しやすい）．\n\\item $dP_m/dT=-(aT^3-bT^7)/\\Delta v$．これが0になるのは $T_{\\min}=(a/b)^{1/4}$ で，$T<T_{\\min}$ で負，$T>T_{\\min}$ で正なので極小．積分して $P_m(T)-P_m(0)=-\\frac{1}{\\Delta v}\\bigl(\\frac a4T^4-\\frac b8T^8\\bigr)$．$T_{\\min}$ で $\\frac a4\\frac ab-\\frac b8\\frac{a^2}{b^2}=\\frac{a^2}{8b}$，降下量 $a^2/(8b\\Delta v)$．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "固体の方がフォノンのモード数が多く低温でエントロピーが大きいため，密度の高い固体でも融解曲線は低温で負の勾配をもち，有限温度に極小ができる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "クラウジウス・クラペイロン",
+   "融解曲線",
+   "ヘリウム4",
+   "フォノンエントロピー",
+   "相図"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-04-081",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-35",
+  "level": 2,
+  "minutes": 25,
+  "theme": "水の気液平衡とクラウジウス＝クラペイロン",
+  "topic": "水の気液平衡とクラウジウス＝クラペイロン",
+  "statement": {
+   "tex": "1 気圧，$T_0=373.15\\,\\mathrm{K}$ で共存する水と水蒸気について，比エントロピー（1 g あたり）が水 $0.31\\,\\mathrm{cal/(g\\,K)}$，水蒸気 $1.76\\,\\mathrm{cal/(g\\,K)}$，水蒸気の比エンタルピーが $640\\,\\mathrm{cal/g}$ と分かっている（基準は共通）．水のモル質量は $18\\,\\mathrm{g/mol}$，$1\\,\\mathrm{cal}=4.184\\,\\mathrm{J}$，$R=8.314\\,\\mathrm{J/(mol\\,K)}$ とする．\n\\begin{enumerate}\n\\item 蒸発熱 $L$ と水の比エンタルピーを求め，両相の比ギブズエネルギーが一致することを確かめよ．\n\\item 1 気圧のまま水を $105\\,{}^\\circ\\mathrm{C}$ まで過熱した（沸騰していない準安定状態）．1 g が蒸発するときのギブズエネルギー変化を近似的に求め，符号の意味を述べよ．\n\\item 水蒸気を理想気体，水の体積を無視し，$L$ を一定とみなして，$0.70$ 気圧での沸点を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L\\approx541\\,\\mathrm{cal/g}$，$h_{\\rm 水}\\approx99\\,\\mathrm{cal/g}$，$g_{\\rm 水}=g_{\\rm 蒸気}\\approx-16.7\\,\\mathrm{cal/g}$ (2) $\\Delta g\\approx-7.3\\,\\mathrm{cal/g}$（蒸発が自発的） (3) 約 $363\\,\\mathrm{K}$（$90\\,{}^\\circ\\mathrm{C}$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 平衡相転移では $L=T_0(s_v-s_l)=373.15\\times1.45=541.1\\,\\mathrm{cal/g}$．$h_l=h_v-L=640-541.1=98.9\\,\\mathrm{cal/g}$．\n$g=h-Ts$：$g_l=98.9-373.15\\times0.31=-16.7$，$g_v=640-373.15\\times1.76=-16.7\\,\\mathrm{cal/g}$．一致し，定温定圧の可逆相転移でギブズエネルギーが変化しないことと整合する．\n\n(2) $(\\partial g/\\partial T)_P=-s$ より，$T_0$ から $\\Delta T=5\\,\\mathrm{K}$ ずれると\n\\[ g_v-g_l\\approx-(s_v-s_l)\\Delta T=-1.45\\times5=-7.3\\,\\mathrm{cal/g}. \\]\n負なので気相の方が安定であり，過熱水は核（気泡）ができれば自発的に蒸発する．この値が沸騰を駆動する化学ポテンシャル差である．\n\n(3) クラウジウス＝クラペイロン式 $\\dfrac{dP}{dT}=\\dfrac{L_m}{T\\Delta v}\\approx\\dfrac{L_mP}{RT^2}$（$L_m=541.1\\times4.184\\times18=4.075\\times10^4\\,\\mathrm{J/mol}$）を積分して\n\\[ \\frac1{T}=\\frac1{T_0}-\\frac{R}{L_m}\\ln\\frac{P}{P_0}=\\frac1{373.15}-\\frac{8.314}{40750}\\ln0.70. \\]\n$\\ln0.70=-0.3567$ より $1/T=2.6799\\times10^{-3}+7.28\\times10^{-5}=2.7527\\times10^{-3}$，$T\\approx363.3\\,\\mathrm{K}\\approx90\\,{}^\\circ\\mathrm{C}$．"
+   }
+  ],
+  "idea": {
+   "tex": "共存線上で g が等しいことと ∂g/∂T=-s から，過熱状態の駆動力と圧力変化による沸点移動が同じデータから出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "相平衡",
+   "ギブズエネルギー",
+   "クラウジウス・クラペイロン",
+   "過熱"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-04-082",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-35",
+  "level": 2,
+  "minutes": 25,
+  "theme": "単純液体模型の蒸気圧とトルートン則",
+  "topic": "単純液体模型の蒸気圧とトルートン則",
+  "statement": {
+   "tex": "液体と蒸気の簡単な模型を考える．蒸気は古典理想気体，液体は分子1個あたりの分配関数が $e^{1+\\beta\\eta}v_0/\\lambda^3$（$\\eta>0$，$v_0$ は体積によらない分子体積，$\\lambda$ は熱的ド・ブロイ波長）で与えられる非圧縮系とし，液体分子 $N_\\ell$ 個の分配関数を $(e^{1+\\beta\\eta}v_0/\\lambda^3)^{N_\\ell}$ とする．\n\\begin{enumerate}\n\\item 両相の化学ポテンシャルを求め，共存線上の蒸気圧 $p(T)$ を求めよ．\n\\item (1) の $p(T)$ がクラウジウス・クラペイロンの式と整合することを用いて，分子1個あたりの潜熱 $L$ を求めよ．また，共存条件から $L/k_BT=\\ln(v_g/v_0)$（$v_g$ は蒸気の分子1個あたりの体積）を示せ．\n\\item 水を想定し，$v_0=(18\\ \\mathrm{cm^3/mol})/N_A$，1気圧での沸点 $T_b=373.15$ K から $\\eta$ を決めよ．この模型が予言するモル潜熱と $298$ K での蒸気圧を求め，実測値（$40.7$ kJ/mol，$3.17$ kPa）と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mu_g=k_BT\\ln(n\\lambda^3)$，$\\mu_\\ell=-\\eta-k_BT-k_BT\\ln(v_0/\\lambda^3)$，$p=\\dfrac{k_BT}{v_0}e^{-1-\\eta/k_BT}$．　(2) $L=k_BT+\\eta$，証明（解説参照）．　(3) $\\eta\\approx0.207$ eV，$L\\approx23$ kJ/mol（実測の約0.57倍），$p(298\\,\\mathrm K)\\approx16$ kPa（実測の約5倍）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 蒸気：$\\ln Z_g=N\\ln(eV/N\\lambda^3)$ より $\\mu_g=-k_BT\\,\\partial\\ln Z_g/\\partial N=k_BT\\ln(n\\lambda^3)$，$n=N/V$．液体：$\\mu_\\ell=-k_BT\\ln(e^{1+\\beta\\eta}v_0/\\lambda^3)=-k_BT-\\eta-k_BT\\ln(v_0/\\lambda^3)$．$\\mu_g=\\mu_\\ell$ より $\\ln(nv_0)=-1-\\beta\\eta$，したがって\n\\[ n=\\frac{e^{-1-\\eta/k_BT}}{v_0},\\qquad p=nk_BT=\\frac{k_BT}{v_0}e^{-1-\\eta/k_BT}. \\]\n(2) $v_g\\gg v_0$ のクラウジウス・クラペイロン式 $\\dfrac{d\\ln p}{dT}=\\dfrac{L}{k_BT^2}$ に (1) を入れると $\\dfrac{d\\ln p}{dT}=\\dfrac1T+\\dfrac{\\eta}{k_BT^2}$ なので $L=k_BT+\\eta$．共存条件 $nv_0=e^{-1-\\beta\\eta}$ から $v_g/v_0=1/(nv_0)=e^{1+\\beta\\eta}$，よって $\\ln(v_g/v_0)=1+\\eta/k_BT=L/k_BT$．潜熱は「蒸気が液体に比べて広い体積を使えるエントロピー差」$k_B\\ln(v_g/v_0)$ に $T$ を掛けたものである．\n(3) $v_0=18\\times10^{-6}/6.022\\times10^{23}=2.99\\times10^{-29}\\ \\mathrm{m^3}$，$v_g=k_BT_b/p_0=1.381\\times10^{-23}\\times373.15/101325=5.09\\times10^{-26}\\ \\mathrm{m^3}$．$L/k_BT_b=\\ln(1702)=7.44$，$\\eta=k_BT_b(7.44-1)=0.207$ eV．モル潜熱 $7.44RT_b=7.44\\times8.314\\times373.15\\approx2.31\\times10^4$ J/mol $\\approx23$ kJ/mol で実測の約 $57\\%$．$298.15$ K の蒸気圧は\n\\[ p=\\frac{k_BT}{v_0}e^{-1-\\eta/k_BT}=1.38\\times10^{8}\\ \\mathrm{Pa}\\times e^{-1-8.06}\\approx1.6\\times10^4\\ \\mathrm{Pa}. \\]\n実測の約5倍．模型は液体中の分子の束縛（水素結合）を一定の $\\eta$ だけで表し，液体の配向・振動のエントロピー低下を無視しているので，潜熱を過小評価し，蒸気圧の温度依存を弱く見積もる．"
+   }
+  ],
+  "idea": {
+   "tex": "液体を「深さ $\\eta$ の自由体積 $v_0$ の箱」とみなす模型で，共存条件から蒸気圧と潜熱 $L=k_BT+\\eta$ を導き，実測（水）と定量比較して模型の限界を見る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "相平衡",
+   "化学ポテンシャル",
+   "蒸気圧",
+   "クラウジウス・クラペイロン",
+   "潜熱"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-04-083",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-35",
+  "level": 2,
+  "minutes": 25,
+  "theme": "レドリッヒ・クォン状態方程式の臨界定数",
+  "topic": "レドリッヒ・クォン状態方程式の臨界定数",
+  "statement": {
+   "tex": "1 モルあたりの体積を $v$ として，レドリッヒ・クォン状態方程式\n\\[p=\\frac{RT}{v-b}-\\frac{a}{\\sqrt T\\,v(v+b)}\\]\n（$a,b>0$）を考える．\n\\begin{enumerate}\n\\item 状態方程式を $v$ の 3 次方程式に書き直し，臨界点で 3 根が一致することを用いて，臨界圧縮因子 $Z_c=p_cv_c/(RT_c)$ が $a,b$ によらず $1/3$ となることを示せ．\n\\item $\\Omega\\equiv b/v_c$ が満たす方程式を求め，$\\Omega$ を閉じた形で表せ．\n\\item $a$ と $b$ を $T_c,p_c,R$ で表せ（数係数は小数 4 桁程度でよい）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $(\\Omega+1)^3=2$，$\\Omega=2^{1/3}-1\\approx0.2599$．　(3) $b=\\dfrac{2^{1/3}-1}{3}\\dfrac{RT_c}{p_c}\\approx0.08664\\dfrac{RT_c}{p_c}$，$a=\\dfrac{1}{9(2^{1/3}-1)}\\dfrac{R^2T_c^{5/2}}{p_c}\\approx0.4275\\dfrac{R^2T_c^{5/2}}{p_c}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 分母を払うと\n\\[pv^3-RTv^2-\\left(pb^2+RTb-\\frac{a}{\\sqrt T}\\right)v-\\frac{ab}{\\sqrt T}=0.\\]\n臨界点ではこれが $p_c(v-v_c)^3=p_c(v^3-3v_cv^2+3v_c^2v-v_c^3)$ と一致する．$v^2$ の係数比較から $3v_c=RT_c/p_c$，すなわち $Z_c=1/3$．\n\n(2) 残りの係数比較：\n\\[3v_c^2=-b^2-\\frac{RT_cb}{p_c}+\\frac{a}{\\sqrt{T_c}p_c},\\qquad v_c^3=\\frac{ab}{\\sqrt{T_c}p_c}.\\]\n第 2 式より $\\frac{a}{\\sqrt{T_c}p_c}=\\frac{v_c^3}{b}$，$\\frac{RT_c}{p_c}=3v_c$ を第 1 式に入れ $v_c^2$ で割ると $3=-\\Omega^2-3\\Omega+1/\\Omega$，すなわち $\\Omega^3+3\\Omega^2+3\\Omega-1=0$，$(\\Omega+1)^3=2$．よって $\\Omega=2^{1/3}-1$．\n\n(3) $b=\\Omega v_c=\\Omega\\frac{RT_c}{3p_c}$．$a=\\sqrt{T_c}p_c\\frac{v_c^2}{\\Omega}=\\sqrt{T_c}p_c\\frac{1}{\\Omega}\\left(\\frac{RT_c}{3p_c}\\right)^2=\\frac{R^2T_c^{5/2}}{9\\Omega p_c}$．数値は $\\Omega/3\\approx0.08664$，$1/(9\\Omega)\\approx0.4275$．"
+   }
+  ],
+  "idea": {
+   "tex": "臨界点で 3 次方程式が 3 重根をもつことを係数比較に使うと，臨界圧縮因子が $v^2$ 係数だけで決まり，残りは $(\\Omega+1)^3=2$ に帰着する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "状態方程式",
+   "臨界点",
+   "臨界圧縮因子",
+   "レドリッヒ・クォン"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-04-084",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-35",
+  "level": 2,
+  "minutes": 30,
+  "theme": "フローリー＝ハギンズ理論：高分子溶液の臨界点",
+  "topic": "フローリー＝ハギンズ理論：高分子溶液の臨界点",
+  "statement": {
+   "tex": "$\\dfrac{\\Delta F}{Nk_BT}=\\chi\\phi(1-\\phi)+\\frac{1-\\phi}{x_1}\\ln(1-\\phi)+\\frac\\phi{x_2}\\ln\\phi$（$\\phi$ は成分2の体積分率）とする．\n\\begin{enumerate}\n\\item 臨界点 $\\partial_\\phi^2f=\\partial_\\phi^3f=0$ から $\\chi_c=\\frac12\\left(\\frac1{\\sqrt{x_1}}+\\frac1{\\sqrt{x_2}}\\right)^2$，$\\phi_c=\\frac{\\sqrt{x_1}}{\\sqrt{x_1}+\\sqrt{x_2}}$ を示せ．\n\\item 溶媒（$x_1=1$）と高分子（$x_2=100$）の値を求めよ．\n\\item 臨界点のまわりで展開すると GL 型の自由エネルギーになることを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明　(2) $\\chi_c=0.605$，$\\phi_c\\approx0.091$　(3) $\\delta\\phi$ の2次の係数が $\\chi_c-\\chi$ に比例し，4次の項が正"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $f''=-2\\chi+\\frac1{x_1(1-\\phi)}+\\frac1{x_2\\phi}$，$f^{(3)}=\\frac1{x_1(1-\\phi)^2}-\\frac1{x_2\\phi^2}=0$ から $\\phi_c$．\n\n(2) $\\frac12(1.1)^2$，$\\frac1{11}$．\n\n(3) 奇数次の項は臨界点で消え，$\\phi$ が秩序変数の役割をする．"
+   }
+  ],
+  "idea": {
+   "tex": "高分子の溶液では臨界濃度が低く，相分離しやすい．原題の3つの場合の一般式を導き，高分子溶液の値を求めさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "フローリー＝ハギンズ",
+   "臨界点",
+   "相分離",
+   "高分子溶液"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-04-085",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-35",
+  "level": 2,
+  "minutes": 25,
+  "theme": "m⁶ 模型の1次転移：α₄ = −2, α₆ = 1 で α₂ = 1，磁化の跳び 1",
+  "topic": "m⁶ 模型の1次転移：α₄ = −2, α₆ = 1 で α₂ = 1，磁化の跳び 1",
+  "statement": {
+   "tex": "$f(m)=\\alpha_2m^2+\\alpha_4m^4+\\alpha_6m^6$，$\\alpha_4=-2$，$\\alpha_6=1$ とする．\n\\begin{enumerate}\n\\item 1次転移の $\\alpha_2$ を求めよ．\n\\item 転移点での磁化の跳びを求めよ．\n\\item 秩序相が準安定になり始める $\\alpha_2$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\alpha_2=\\frac{\\alpha_4^2}{4\\alpha_6}=1$　(2) $m=1$　(3) $\\alpha_2=\\frac{\\alpha_4^2}{3\\alpha_6}=\\frac43$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $x=m^2$ で $f=x(x-1)^2$，$x=1$ で $f=0$ と $f'=0$．\n\n(3) $f'(x)=\\alpha_2+2\\alpha_4x+3\\alpha_6x^2$ の判別式が $0$．"
+   }
+  ],
+  "idea": {
+   "tex": "1次転移は2つの極小の等しいエネルギーで決まる．原題の一般式を数値で確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $m$：1\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "1次相転移",
+   "ランダウ理論",
+   "三重臨界点"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-04-086",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-35",
+  "level": 2,
+  "minutes": 25,
+  "theme": "複素秩序変数の基底状態：半径方向の曲率 −4α₂ と角度方向の 0（南部・ゴールドストーン）",
+  "topic": "複素秩序変数の基底状態：半径方向の曲率 −4α₂ と角度方向の 0（南部・ゴールドストーン）",
+  "statement": {
+   "tex": "$f(\\psi)=\\alpha_2|\\psi|^2+\\alpha_4|\\psi|^4$（$\\alpha_2<0<\\alpha_4$）を考える．\n\\begin{enumerate}\n\\item 基底状態の $|\\psi_0|$ を求めよ．\n\\item $\\rho=|\\psi|$ 方向と位相方向の2階微分を求めよ．\n\\item $\\alpha_2=-1$，$\\alpha_4=\\frac12$ で値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $|\\psi_0|^2=-\\frac{\\alpha_2}{2\\alpha_4}$　(2) $-4\\alpha_2$；$0$　(3) $|\\psi_0|=1$，曲率 $4$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\frac{d^2f}{d\\rho^2}=2\\alpha_2+12\\alpha_4\\rho^2$．"
+   }
+  ],
+  "idea": {
+   "tex": "連続対称性の破れは質量のないモードを伴う．原題のスケッチを，曲率の計算にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "自発的対称性の破れ",
+   "南部・ゴールドストーンモード",
+   "XY模型"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-04-087",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-35",
+  "level": 2,
+  "minutes": 25,
+  "theme": "変調相への転移：γ = 2, κ = 1 で k₀ = 1，α₂ = 1",
+  "topic": "変調相への転移：γ = 2, κ = 1 で k₀ = 1，α₂ = 1",
+  "statement": {
+   "tex": "$\\psi=A\\cos k_0x$ について，勾配項の寄与が $(-\\gamma k^2+\\kappa k^4)|A|^2$ となるとする．\n\\begin{enumerate}\n\\item 2次の項を最小にする $k_0$ を求めよ．\n\\item 転移が起こる $\\alpha_2$ を求めよ．\n\\item $\\gamma=2$，$\\kappa=1$ で値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $k_0^2=\\frac\\gamma{2\\kappa}$　(2) $\\alpha_2=\\frac{\\gamma^2}{4\\kappa}$　(3) $k_0=1$，$\\alpha_2=1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 有効な係数 $\\alpha_2-\\frac{\\gamma^2}{4\\kappa}$ が負になると変調が成長．"
+   }
+  ],
+  "idea": {
+   "tex": "負の勾配係数は有限の波数の秩序を生む．原題の一般式を数値で確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "変調相",
+   "ランダウ理論",
+   "リフシッツ点"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-04-088",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-35",
+  "level": 2,
+  "minutes": 25,
+  "theme": "水の飽和蒸気圧のデータから潜熱を求める：40, 50, 60 °C で 43 kJ/mol",
+  "topic": "水の飽和蒸気圧のデータから潜熱を求める：40, 50, 60 °C で 43 kJ/mol",
+  "statement": {
+   "tex": "水の飽和蒸気圧が $40$ °C で $7.384$，$50$ °C で $12.352$，$60$ °C で $19.946$ kPa である．\n\\begin{enumerate}\n\\item どの量をどの量に対してプロットすれば直線になるか述べよ．\n\\item 傾きからモル蒸発熱を求めよ．\n\\item 単位質量あたりの値を求め，$100$ °C の文献値 $2.26$ MJ/kg と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\ln P$ と $1/T$　(2) $43$ kJ/mol　(3) $2.39$ MJ/kg（低温ほど大きい）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 傾き $=-Q_v/R$．"
+   }
+  ],
+  "idea": {
+   "tex": "データから物性値を引き出す．原題の実験の解析部分を数値問題にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "クラウジウス＝クラペイロンの式",
+   "最小二乗法",
+   "蒸発熱"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-04-089",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-35",
+  "level": 2,
+  "minutes": 25,
+  "theme": "過飽和の溶液中の気泡の臨界半径：ビール（c = 2c₀，σ = 0.042）で 0.84 μm",
+  "topic": "過飽和の溶液中の気泡の臨界半径：ビール（c = 2c₀，σ = 0.042）で 0.84 μm",
+  "statement": {
+   "tex": "溶けた CO$_2$ の濃度 $c_\\ell$，飽和濃度 $c_0=k_HP_0$ の液体中の気泡（半径 $a$）を考える．\n\\begin{enumerate}\n\\item 気泡内の圧力を求めよ．\n\\item 成長する臨界半径を求めよ．\n\\item ビール（$c_\\ell=2c_0$，$\\sigma=0.042$ N/m，$P_0=10^5$ Pa）とシャンパン（$c_\\ell=4c_0$，$\\sigma=0.047$）の値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P_0+\\frac{2\\sigma}a$　(2) $a_c=\\frac{2\\sigma}{P_0(c_\\ell/c_0-1)}$　(3) $0.84\\ \\mu$m，$0.31\\ \\mu$m"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 気泡内の平衡濃度 $k_HP_b$ が $c_\\ell$ より小さければ成長．"
+   }
+  ],
+  "idea": {
+   "tex": "過飽和が大きいほど小さな泡でも育つ．原題のシャンパンにビールを加えて比べさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "核生成",
+   "臨界半径",
+   "ヘンリーの法則",
+   "ラプラス圧"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "TD-04-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -3614,6 +4226,473 @@
   }
  },
  {
+  "id": "TD-04-090",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-35",
+  "level": 3,
+  "minutes": 35,
+  "theme": "³He 融解曲線の極小とポメランチュク冷却",
+  "topic": "³He 融解曲線の極小とポメランチュク冷却",
+  "statement": {
+   "tex": "低温の $^3$He の融解曲線を次のモデルで考える．液体は縮退フェルミ液体で，1原子あたりのエントロピーは $s_L=\\gamma T$（$\\gamma$ は定数）．固体は核スピン $1/2$ が独立な常磁性体で，1原子あたり $s_S=k_B\\ln2$（考える温度域で一定）．1原子あたりの体積差 $\\Delta v=v_L-v_S>0$ は一定とする．\n\\begin{enumerate}\n\\item クラウジウス・クラペイロンの式から融解曲線の傾き $dP_m/dT$ を求め，$P_m(T)$ が極小となる温度 $T_{\\min}$ を求めよ．\n\\item $T=0$ と $T_{\\min}$ の間の融解圧の差 $P_m(0)-P_m(T_{\\min})$ を求め，$\\gamma/k_B=2.2\\,\\mathrm{K^{-1}}$，$\\Delta v=1.25\\,\\mathrm{cm^3/mol}$ で数値を評価せよ．\n\\item 温度 $T_i<T_{\\min}$ の液体を，融解曲線に沿って断熱的に加圧し，液体の一部（割合 $x$）を固化させる．このときの温度 $T(x)$ を求め，温度が0に達する固化率 $x^*$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac{dP_m}{dT}=\\frac{\\gamma T-k_B\\ln2}{\\Delta v}$，$T_{\\min}=\\frac{k_B\\ln2}{\\gamma}\\approx0.32\\,\\mathrm{K}$．　(2) $\\frac{(k_B\\ln2)^2}{2\\gamma\\Delta v}=\\frac{k_BT_{\\min}\\ln2}{2\\Delta v}\\approx7.3\\times10^5\\,\\mathrm{Pa}$．　(3) $T(x)=\\frac{T_i-xT_{\\min}}{1-x}$，$x^*=T_i/T_{\\min}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) \n\\[ \\frac{dP_m}{dT}=\\frac{s_L-s_S}{v_L-v_S}=\\frac{\\gamma T-k_B\\ln2}{\\Delta v}. \\]\n$T<T_{\\min}=k_B\\ln2/\\gamma$ では固体のほうがエントロピーが大きく傾きは負，$T>T_{\\min}$ で正．よって $T_{\\min}$ で極小．$\\gamma/k_B=2.2\\,\\mathrm{K^{-1}}$ なら $T_{\\min}=0.693/2.2\\approx0.32\\,\\mathrm{K}$．\n(2) \n\\[ P_m(T_{\\min})-P_m(0)=\\int_0^{T_{\\min}}\\frac{\\gamma T-k_B\\ln2}{\\Delta v}dT=\\frac{1}{\\Delta v}\\left(\\frac{\\gamma T_{\\min}^2}{2}-k_B\\ln2\\,T_{\\min}\\right)=-\\frac{(k_B\\ln2)^2}{2\\gamma\\Delta v}. \\]\n$\\Delta v=1.25\\times10^{-6}/6.02\\times10^{23}=2.08\\times10^{-30}\\,\\mathrm{m^3}$ を用いて\n\\[ P_m(0)-P_m(T_{\\min})=\\frac{1.38\\times10^{-23}\\times0.693\\times0.315}{2\\times2.08\\times10^{-30}}\\approx7.3\\times10^5\\,\\mathrm{Pa}. \\]\n（実測の約 $0.5\\,\\mathrm{MPa}$ と同程度．モデルでは固体のスピン秩序を無視している．）\n(3) 断熱（可逆）なので全エントロピー一定：\n\\[ (1-x)\\gamma T+xk_B\\ln2=\\gamma T_i\\ \\Rightarrow\\ T(x)=\\frac{T_i-xT_{\\min}}{1-x}. \\]\n$T_i<T_{\\min}$ では $dT/dx=\\frac{T_i-T_{\\min}}{(1-x)^2}<0$ で，固化させるほど冷える（ポメランチュク冷却）．固体の無秩序なスピンが液体のエントロピーを吸い取るためである．$T=0$ となるのは $x^*=T_i/T_{\\min}$（実際には固体の核スピンが約 $1\\,\\mathrm{mK}$ で秩序化し，そこで止まる）．"
+   }
+  ],
+  "idea": {
+   "tex": "固体のスピンエントロピーが液体を上回るため融解曲線は極小をもち，断熱的な固化で冷却が起きる．エントロピー収支から到達温度と固化率の関係が直接決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ヘリウム3",
+   "融解曲線",
+   "クラウジウス・クラペイロン",
+   "ポメランチュク効果",
+   "エントロピー"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-04-091",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-35",
+  "level": 3,
+  "minutes": 35,
+  "theme": "超伝導転移：臨界磁場と潜熱・比熱の跳び",
+  "topic": "超伝導転移：臨界磁場と潜熱・比熱の跳び",
+  "statement": {
+   "tex": "体積 $V$ の金属の電子系を考える（格子振動の寄与は両相で共通なので無視する）．ゼロ磁場での熱容量が\n\\[ C_s(T)=V\\alpha T^3\\ (\\text{超伝導相}),\\qquad C_n(T)=\\gamma T\\ (\\text{常伝導相}) \\]\nで与えられ，$T=0$ での内部エネルギーは $E_n(0)=E_0$，$E_s(0)=E_0-V\\Delta$ とする．体積変化と機械的仕事は無視し，第三法則を仮定する．ゼロ磁場での転移は潜熱を伴わない．磁場 $B$ 中では超伝導相は完全反磁性 $M_s=-VB/(4\\pi)$，常伝導相は $M_n=0$ とし，$dE=T\\,dS+B\\,dM$ を用いる．\n\\begin{enumerate}\n\\item 転移温度 $T_c$ と凝縮エネルギー密度 $\\Delta$ を $\\alpha,\\gamma,V$ で表せ．\n\\item 臨界磁場 $B_c(T)$ を求めよ．\n\\item $0<T<T_c$ で磁場 $B_c(T)$ のもとで常伝導相へ転移するときの潜熱 $L(T)$ と，ゼロ磁場の $T_c$ における熱容量の跳び $C_s-C_n$ を求めよ．後者が $\\dfrac{VT_c}{4\\pi}\\left(\\dfrac{dB_c}{dT}\\right)^2_{T_c}$ に等しいことを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T_c=\\sqrt{3\\gamma/(V\\alpha)}$，$\\Delta=\\dfrac{\\gamma T_c^2}{4V}=\\dfrac{3\\gamma^2}{4V^2\\alpha}$ (2) $B_c(T)=B_0\\left(1-\\dfrac{T^2}{T_c^2}\\right)$，$B_0=T_c\\sqrt{2\\pi\\gamma/V}$ (3) $L=\\gamma T^2\\left(1-\\dfrac{T^2}{T_c^2}\\right)$，$C_s-C_n=2\\gamma T_c$（式と一致）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 第三法則 $S(0)=0$ より $S=\\int_0^T C/T'\\,dT'$：\n\\[ S_s=\\frac{V\\alpha T^3}{3},\\qquad S_n=\\gamma T. \\]\n潜熱0は $S_s(T_c)=S_n(T_c)$：$V\\alpha T_c^2/3=\\gamma$，$T_c=\\sqrt{3\\gamma/(V\\alpha)}$．\n内部エネルギーは $E_s=E_0-V\\Delta+V\\alpha T^4/4$，$E_n=E_0+\\gamma T^2/2$．自由エネルギー $G=E-TS$ は\n\\[ G_s=E_0-V\\Delta-\\frac{V\\alpha T^4}{12},\\qquad G_n=E_0-\\frac{\\gamma T^2}{2}. \\]\n$T_c$ で両相が共存するので $G_s(T_c)=G_n(T_c)$：\n\\[ V\\Delta=\\frac{\\gamma T_c^2}{2}-\\frac{V\\alpha T_c^4}{12}=\\frac{\\gamma T_c^2}{2}-\\frac{\\gamma T_c^2}{4}=\\frac{\\gamma T_c^2}{4}. \\]\n\n(2) 磁場中の適切な自由エネルギー $\\tilde G=E-TS-BM$ は $d\\tilde G=-S\\,dT-M\\,dB$ なので，超伝導相では $\\tilde G_s(B)=\\tilde G_s(0)+\\int_0^B\\frac{VB'}{4\\pi}dB'=G_s+\\frac{VB^2}{8\\pi}$，常伝導相は $\\tilde G_n=G_n$．\n\\[ G_n-G_s=V\\Delta-\\frac{\\gamma T^2}{2}+\\frac{V\\alpha T^4}{12}=\\frac{\\gamma}{4T_c^2}\\left(T_c^2-T^2\\right)^2\\ (\\ge0). \\]\n$\\tilde G_s(B)>\\tilde G_n$ となる $B>B_c$ で常伝導になり，$VB_c^2/(8\\pi)=G_n-G_s$ より\n\\[ B_c=\\sqrt{\\frac{2\\pi\\gamma}{V}}\\,\\frac{T_c^2-T^2}{T_c}=B_0\\left(1-\\frac{T^2}{T_c^2}\\right),\\quad B_0=T_c\\sqrt{\\frac{2\\pi\\gamma}{V}}. \\]\n\n(3) 磁場中の超伝導相のエントロピーは $-\\partial\\tilde G_s/\\partial T=S_s$（$B$ によらない）なので\n\\[ L=T(S_n-S_s)=T\\left(\\gamma T-\\frac{V\\alpha T^3}{3}\\right)=\\gamma T^2\\left(1-\\frac{T^2}{T_c^2}\\right). \\]\n（クラペイロン型の関係 $L=-T\\,\\frac{VB_c}{4\\pi}\\frac{dB_c}{dT}$ からも同じ結果になる．）\n$T_c$ での跳びは $C_s-C_n=V\\alpha T_c^3-\\gamma T_c=3\\gamma T_c-\\gamma T_c=2\\gamma T_c$．一方 $dB_c/dT|_{T_c}=-2B_0/T_c$ より\n\\[ \\frac{VT_c}{4\\pi}\\cdot\\frac{4B_0^2}{T_c^2}=\\frac{VB_0^2}{\\pi T_c}=\\frac{V}{\\pi T_c}\\cdot\\frac{2\\pi\\gamma T_c^2}{V}=2\\gamma T_c \\]\nで一致する（ラトガースの関係）．"
+   }
+  ],
+  "idea": {
+   "tex": "第三法則と潜熱0の条件だけで転移温度と凝縮エネルギーが決まり，自由エネルギー差が $(T_c^2-T^2)^2$ に比例するため放物型の臨界磁場曲線が導かれる．有限磁場では1次転移，ゼロ磁場では比熱の跳びを持つ2次転移になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "超伝導",
+   "臨界磁場",
+   "第三法則",
+   "潜熱",
+   "ラトガースの関係",
+   "自由エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-04-092",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-35",
+  "level": 3,
+  "minutes": 30,
+  "theme": "潜熱の温度依存と高山の沸点",
+  "topic": "潜熱の温度依存と高山の沸点",
+  "statement": {
+   "tex": "水の蒸気を理想気体，液体の体積を無視できるとし，1分子あたりの潜熱が $\\ell(T)=\\ell_0+\\Delta c\\,(T-T_0)$（$\\Delta c$ は気相と液相の1分子あたり定圧比熱の差）で与えられるとする．$T_0$ における飽和蒸気圧を $P_0$ とする．\n\\begin{enumerate}\n\\item クラウジウス＝クラペイロンの式を積分して $\\ln(P/P_0)$ を $T$ の関数として求めよ．\n\\item 大気を温度 $T_a$ の等温理想気体（分子質量 $m_a$）とすると，高さ $h$ の気圧は $P_0e^{-m_agh/k_BT_a}$ となる．$\\Delta c=0$ のときの高さ $h$ での沸点 $T_b$ を閉じた形で求めよ．\n\\item $T_0=373.15\\,\\mathrm{K}$，$P_0=1\\,\\mathrm{atm}$，潜熱 $2.26\\times10^6\\,\\mathrm{J/kg}$，水の分子量18，$\\Delta c=(1.9-4.18)\\times10^3\\,\\mathrm{J/(kg\\,K)}$（水1 kgあたり），$T_a=260\\,\\mathrm{K}$，空気の分子量29，$g=9.8\\,\\mathrm{m/s^2}$，$h=9\\,\\mathrm{km}$ として，$\\Delta c=0$ の場合と $\\Delta c\\ne0$ の場合の沸点をそれぞれ数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\ln\\dfrac{P}{P_0}=\\dfrac{\\ell_0-\\Delta c\\,T_0}{k_B}\\left(\\dfrac1{T_0}-\\dfrac1T\\right)+\\dfrac{\\Delta c}{k_B}\\ln\\dfrac{T}{T_0}$．\n(2) $\\dfrac1{T_b}=\\dfrac1{T_0}+\\dfrac{m_agh}{\\ell_0T_a}$．\n(3) $\\Delta c=0$：$T_b\\approx342.3\\,\\mathrm K$（約69.1℃）；$\\Delta c\\ne0$：$T_b\\approx342.7\\,\\mathrm K$（約69.6℃）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 液体体積を無視し蒸気を理想気体とすると $\\dfrac{dP}{dT}=\\dfrac{\\ell}{T\\,v_g}=\\dfrac{\\ell P}{k_BT^2}$．よって\n\\[ \\ln\\frac{P}{P_0}=\\int_{T_0}^{T}\\frac{\\ell_0-\\Delta c\\,T_0+\\Delta c\\,T'}{k_BT'^2}dT'=\\frac{\\ell_0-\\Delta c\\,T_0}{k_B}\\left(\\frac1{T_0}-\\frac1T\\right)+\\frac{\\Delta c}{k_B}\\ln\\frac{T}{T_0}. \\]\n（潜熱が $T$ に比例するという誤った議論と違い，$d\\ell/dT$ は比熱の差で決まる．）\n\n(2) $\\Delta c=0$ で沸点は $P(T_b)=P_0e^{-m_agh/k_BT_a}$ を満たすので\n\\[ -\\frac{\\ell_0}{k_B}\\left(\\frac1{T_b}-\\frac1{T_0}\\right)=-\\frac{m_agh}{k_BT_a}\\;\\Rightarrow\\;\\frac1{T_b}=\\frac1{T_0}+\\frac{m_agh}{\\ell_0T_a}. \\]\n$k_B$ が消え，$1/T_b$ が高さに比例して増えるのが特徴．\n\n(3) 分子あたり $\\ell_0=2.26\\times10^6\\times18u\\approx6.76\\times10^{-20}\\,\\mathrm J$，$m_agh/k_BT_a=29u\\cdot9.8\\cdot9000/(k_B\\cdot260)\\approx1.183$（気圧は約0.31 atm）．(2) より $1/T_b=1/373.15+\\frac{1.183k_B}{\\ell_0}$，$T_b\\approx342.3\\,\\mathrm K$．$\\Delta c\\ne0$ では (1) の式で $\\ln(P/P_0)=-1.183$ を数値的に解いて $T_b\\approx342.7\\,\\mathrm K$．$\\Delta c<0$ のため低温ほど潜熱が大きく，沸点の低下がわずかに（約0.4 K）小さくなる．"
+   }
+  ],
+  "idea": {
+   "tex": "潜熱の温度依存（比熱差）をクラペイロン式に取り込み，等温大気の気圧公式と組み合わせると沸点の逆数が高度に線形に増える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "クラウジウス・クラペイロン",
+   "潜熱",
+   "沸点",
+   "気圧高度式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-04-093",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-35",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ガラスの零点エネルギーと融解",
+  "topic": "ガラスの零点エネルギーと融解",
+  "statement": {
+   "tex": "ある物質は低温で結晶相（比熱 $C_X=\\alpha T^3$）とガラス相（比熱 $C_G=\\beta T$）をとりうる（$\\alpha,\\beta>0$，1分子あたり，定圧と定積の区別は無視）．両相ともエントロピーは $T=0$ で0とする．絶対零度での1分子あたりエネルギーは結晶が $e_0$，ガラスが $e_0+\\varepsilon$ である．両相の化学ポテンシャル $\\mu=e-Ts$ が等しくなる温度を $T_m$ とする．\n\\begin{enumerate}\n\\item $T_m$ の満たす方程式を求め，$\\varepsilon=0$ の場合の $T_m$ を求めよ．\n\\item 結晶 $\\to$ ガラスの転移の潜熱 $L=T_m(s_G-s_X)$ を $\\alpha,\\beta,T_m$ で表し，$\\varepsilon=0$ では $L<0$ となる（矛盾する）ことを示せ．\n\\item $\\varepsilon>0$ のとき，物理的に意味のある（$L>0$ となる）$T_m$ を求め，その解が存在するための $\\varepsilon$ の条件を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{\\alpha T_m^4}{12}-\\dfrac{\\beta T_m^2}{2}+\\varepsilon=0$；$\\varepsilon=0$ で $T_m^2=6\\beta/\\alpha$．\n(2) $L=\\beta T_m^2-\\dfrac{\\alpha T_m^4}{3}$；$\\varepsilon=0$ では $L=-6\\beta^2/\\alpha<0$．\n(3) $T_m^2=\\dfrac{3\\beta-\\sqrt{9\\beta^2-12\\alpha\\varepsilon}}{\\alpha}$，条件 $0<\\varepsilon\\le\\dfrac{3\\beta^2}{4\\alpha}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "第三法則と比熱から $s_X=\\int_0^T\\alpha T'^2dT'=\\alpha T^3/3$，$s_G=\\beta T$．エネルギーは $e_X=e_0+\\alpha T^4/4$，$e_G=e_0+\\varepsilon+\\beta T^2/2$．\n\n(1) $\\mu_X=e_0+\\alpha T^4/4-\\alpha T^4/3=e_0-\\alpha T^4/12$，$\\mu_G=e_0+\\varepsilon+\\beta T^2/2-\\beta T^2=e_0+\\varepsilon-\\beta T^2/2$．$\\mu_X=\\mu_G$ より\n\\[ \\frac{\\alpha T_m^4}{12}-\\frac{\\beta T_m^2}{2}+\\varepsilon=0. \\]\n$\\varepsilon=0$ なら $T_m^2=6\\beta/\\alpha$．\n\n(2) $L=T_m(\\beta T_m-\\alpha T_m^3/3)=\\beta T_m^2-\\alpha T_m^4/3$．$\\varepsilon=0$ で代入すると $L=6\\beta^2/\\alpha-12\\beta^2/\\alpha=-6\\beta^2/\\alpha<0$．融解（低温相から高温相への転移）でエントロピーが減ることになり矛盾．原因は「ガラスと結晶の基底エネルギーが同じ」という仮定にある（ガラスは準安定でエネルギーが高い）．\n\n(3) $x=T_m^2$ の2次方程式 $\\alpha x^2-6\\beta x+12\\varepsilon=0$ より $x_\\pm=\\left(3\\beta\\pm\\sqrt{9\\beta^2-12\\alpha\\varepsilon}\\right)/\\alpha$．実根の条件は $\\varepsilon\\le3\\beta^2/(4\\alpha)$．$L=x(\\beta-\\alpha x/3)>0$ には $x<3\\beta/\\alpha$ が必要で，これを満たすのは小さい根 $x_-$ のみ．$\\varepsilon\\to0$ で $x_-\\to0$ となり，(1) の $\\varepsilon=0$ の解 $6\\beta/\\alpha$ は大きい根 $x_+$ の極限であったことが分かる．したがって\n\\[ T_m^2=\\frac{3\\beta-\\sqrt{9\\beta^2-12\\alpha\\varepsilon}}{\\alpha},\\qquad 0<\\varepsilon\\le\\frac{3\\beta^2}{4\\alpha}. \\]"
+   }
+  ],
+  "idea": {
+   "tex": "ガラスの基底エネルギーを結晶と同じとすると潜熱が負になる矛盾は，ガラスの零点エネルギー差を入れると解消し，物理的な融点は2次方程式の小さい根になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "第三法則",
+   "ガラス",
+   "化学ポテンシャル",
+   "潜熱",
+   "相平衡"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-04-094",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-35",
+  "level": 3,
+  "minutes": 30,
+  "theme": "単原子層膜の融解曲線のT^3則",
+  "topic": "単原子層膜の融解曲線のT^3則",
+  "statement": {
+   "tex": "基板上に吸着した単原子層（2次元）の量子膜の融解を考える．液体膜の低温励起は音速 $c$ の縦波フォノン1種類，固体膜は縦波（$c_L$）と横波（$c_T$）の2種類である．1原子あたりの面積はほぼ $a$，差 $\\delta a=a_\\ell-a_s>0$ は一定とする．2次元の「圧力」は拡張圧 $\\Pi$（単位長さあたりの力）である．\n\\begin{enumerate}\n\\item 2次元で音速 $c$ のフォノン1種類の低温での単位面積あたりのエントロピーが $\\dfrac{3\\zeta(3)}{2\\pi}k_B\\left(\\dfrac{k_BT}{\\hbar c}\\right)^2$ であることを示せ．\n\\item 2次元のクラペイロン–クラウジウスの式 $d\\Pi_m/dT=(s_\\ell-s_s)/(a_\\ell-a_s)$ を使い，$\\Pi_m(T)-\\Pi_m(0)$ を求めよ．\n\\item $c=c_L=c_T=200\\,$m/s，$a/\\delta a=10$ のとき，$T=0.5\\,$K での $\\Pi_m(T)-\\Pi_m(0)$ を求めよ．また，3次元の場合（$T^4$ 則）と温度依存性のべきが異なる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $\\Pi_m(T)-\\Pi_m(0)=\\dfrac{\\zeta(3)}{2\\pi}\\dfrac{a}{\\delta a}\\dfrac{k_B^3T^3}{\\hbar^2}\\left[\\dfrac1{c^2}-\\dfrac1{c_L^2}-\\dfrac1{c_T^2}\\right]$．\n(3) 約 $-1.4\\times10^{-6}\\,$N/m．2次元ではフォノンの状態密度が $\\omega$ に比例し，エントロピーが $T^2$，積分して $T^3$ となるため．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 自由エネルギー $f=k_BT\\int\\frac{d^2k}{(2\\pi)^2}\\ln(1-e^{-\\beta\\hbar ck})=\\frac{(k_BT)^3}{2\\pi(\\hbar c)^2}\\int_0^\\infty x\\ln(1-e^{-x})dx$．部分積分で $\\int x\\ln(1-e^{-x})dx=-\\frac12\\int\\frac{x^2}{e^x-1}dx=-\\zeta(3)$．$f=-\\frac{\\zeta(3)(k_BT)^3}{2\\pi(\\hbar c)^2}$，$s=-\\partial_Tf=\\frac{3\\zeta(3)}{2\\pi}k_B\\left(\\frac{k_BT}{\\hbar c}\\right)^2$．\n(2) 1原子あたり $a$ を掛けて $s_\\ell-s_s=\\frac{3\\zeta(3)}{2\\pi}a\\frac{k_B^3T^2}{\\hbar^2}\\left[\\frac1{c^2}-\\frac1{c_L^2}-\\frac1{c_T^2}\\right]$．$T^2$ を積分して $T^3/3$：\n\\[ \\Pi_m(T)-\\Pi_m(0)=\\frac{\\zeta(3)}{2\\pi}\\frac{a}{\\delta a}\\frac{k_B^3T^3}{\\hbar^2}\\left[\\frac1{c^2}-\\frac1{c_L^2}-\\frac1{c_T^2}\\right]. \\]\n(3) 等音速で括弧は $-1/c^2$．$\\frac{(k_BT)^3}{\\hbar^2c^2}=\\frac{(6.90\\times10^{-24})^3}{(1.0546\\times10^{-34})^2\\times4\\times10^4}\\approx7.4\\times10^{-7}\\,$N/m．$\\frac{\\zeta(3)}{2\\pi}\\times10\\times7.4\\times10^{-7}\\approx1.4\\times10^{-6}$ で，$\\Pi_m(0.5\\,\\mathrm K)-\\Pi_m(0)\\approx-1.4\\times10^{-6}\\,$N/m．$d$ 次元ではフォノンの状態密度が $\\omega^{d-1}$ でエントロピーが $T^d$，融解曲線の補正が $T^{d+1}$ になる．"
+   }
+  ],
+  "idea": {
+   "tex": "フォノンの数え上げによる融解曲線の異常を2次元に移すと，状態密度の次元依存で T^3 則になり，固体の横波が1種類に減る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "2次元固体",
+   "融解曲線",
+   "フォノン",
+   "クラウジウス-クラペイロン",
+   "単原子層"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-04-095",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-35",
+  "level": 3,
+  "minutes": 25,
+  "theme": "定圧下での反応物追加と逆向きシフト",
+  "topic": "定圧下での反応物追加と逆向きシフト",
+  "statement": {
+   "tex": "理想気体の反応 ${\\rm N_2}+3{\\rm H_2}\\rightleftharpoons2{\\rm NH_3}$ が温度 $T$ で平衡にある．各成分の物質量を $n_{\\rm N},n_{\\rm H},n_{\\rm A}$（A は ${\\rm NH_3}$），全物質量を $n$，平衡定数を圧平衡定数 $K_p=\\dfrac{x_{\\rm A}^2}{x_{\\rm N}x_{\\rm H}^3P^2}$（$x_i$ はモル分率，$P$ は全圧）で表す．\n\\begin{enumerate}\n\\item 温度と体積を一定に保って少量の ${\\rm N_2}$ を加えると，新しい平衡での ${\\rm NH_3}$ の量は必ず増えることを示せ．\n\\item 温度と全圧を一定に保って少量の ${\\rm N_2}$ を加えたとき，${\\rm NH_3}$ の量が逆に減る条件を，加える前の ${\\rm N_2}$ のモル分率 $x_{\\rm N}$ で表せ．\n\\item 温度と全圧を一定に保って少量の ${\\rm H_2}$ を加えた場合，(2) と同様の逆転は起こりうるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $x_{\\rm N}>1/2$ のとき ${\\rm NH_3}$ は減る．　(3) 起こらない（条件 $x_{\\rm H}>3/2$ は不可能）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "反応進行度 $\\xi$ で $n_{\\rm N}\\to n_{\\rm N}-\\xi$，$n_{\\rm H}\\to n_{\\rm H}-3\\xi$，$n_{\\rm A}\\to n_{\\rm A}+2\\xi$，$n\\to n-2\\xi$．\n(1) 定積では濃度 $c_i=n_i/V$ で $K_c=\\dfrac{c_{\\rm A}^2}{c_{\\rm N}c_{\\rm H}^3}=\\dfrac{n_{\\rm A}^2V^2}{n_{\\rm N}n_{\\rm H}^3}$．反応商 $Q_c$ は $n_{\\rm N}$ を増やすと減少し $Q_c<K_c$ となる．$\\ln Q_c$ の $\\xi$ 微分は $\\frac{4}{n_{\\rm A}}+\\frac{1}{n_{\\rm N}}+\\frac{9}{n_{\\rm H}}>0$ なので，平衡回復には $\\xi>0$（正反応）が必要で ${\\rm NH_3}$ は増える．\n(2) 定圧では $Q=\\dfrac{n_{\\rm A}^2\\,n^2}{n_{\\rm N}n_{\\rm H}^3P^2}$（$x_i=n_i/n$，$\\sum\\nu=-2$）．${\\rm N_2}$ を $dn_{\\rm N}$ 加えると（$n$ も同時に増える）\n\\[ \\frac{\\partial\\ln Q}{\\partial n_{\\rm N}}=-\\frac{1}{n_{\\rm N}}+\\frac{2}{n}. \\]\n一方 $\\dfrac{\\partial\\ln Q}{\\partial\\xi}=\\dfrac{4}{n_{\\rm A}}+\\dfrac1{n_{\\rm N}}+\\dfrac{9}{n_{\\rm H}}-\\dfrac4n>0$（$n_{\\rm A}<n$ より）．平衡 $\\ln Q=\\ln K_p$ を保つ変化は\n\\[ d\\xi=-\\frac{\\partial\\ln Q/\\partial n_{\\rm N}}{\\partial\\ln Q/\\partial\\xi}\\,dn_{\\rm N}, \\]\n$dn_{\\rm A}=2d\\xi<0\\iff -\\dfrac1{n_{\\rm N}}+\\dfrac2n>0\\iff x_{\\rm N}>\\dfrac12$．\nすなわち ${\\rm N_2}$ が過半を占める混合物では，${\\rm N_2}$ を足すと全体が薄まる（${\\rm H_2}$ のモル分率低下）効果が勝ち，ル・シャトリエの素朴な予想とは逆に ${\\rm NH_3}$ が分解する．\n(3) 同様に $\\partial\\ln Q/\\partial n_{\\rm H}=-3/n_{\\rm H}+2/n>0\\iff x_{\\rm H}>3/2$ で，これは不可能．よって ${\\rm H_2}$ の追加は常に ${\\rm NH_3}$ を増やす．"
+   }
+  ],
+  "idea": {
+   "tex": "定圧で反応物を加えると，その成分の分圧増加と他成分の希釈が競合する．化学量論係数と全モル数変化の比 (1/2) を境に，NH3 が逆に分解する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "化学平衡",
+   "ル・シャトリエの原理",
+   "反応商",
+   "質量作用の法則",
+   "アンモニア合成"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-04-096",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-35",
+  "level": 3,
+  "minutes": 30,
+  "theme": "壁面での不均一核生成障壁",
+  "topic": "壁面での不均一核生成障壁",
+  "statement": {
+   "tex": "圧力 $p_l$ の過熱液体中に，圧力 $p_v$ の蒸気の泡ができる過程を考える．$\\Delta p=p_v-p_l>0$ と表面張力 $\\sigma$ は泡の大きさによらないとし，半径 $R$ の球形の泡の形成に伴う自由エネルギー変化を $\\Delta G(R)=4\\pi R^2\\sigma-\\frac43\\pi R^3\\Delta p$ とする．\n\\begin{enumerate}\n\\item 臨界半径 $R_c$ と障壁 $\\Delta G^*$ を求め，$\\Delta G^*$ が臨界泡の表面エネルギーの $1/3$ であることを示せ．空間 $d$ 次元の類似の問題では何分の1になるか．\n\\item 平らな固体壁に接して泡ができる場合，泡は半径 $R$ の球の一部（球冠）で，壁との接触角（蒸気側で測る）を $\\theta$ とする．界面張力の間にはヤングの関係 $\\sigma_{lw}-\\sigma_{vw}=\\sigma\\cos\\theta$ がある（$lw$：液体–壁，$vw$：蒸気–壁）．臨界半径は (1) と同じで，障壁が $\\Delta G^*_{\\rm het}=f(\\theta)\\Delta G^*$，$f(\\theta)=\\frac14(2+\\cos\\theta)(1-\\cos\\theta)^2$ となることを示せ．\n\\item $\\Delta G^*=60k_BT$，$\\theta=60^\\circ$ のとき，核生成率の指数因子 $e^{-\\Delta G^*/k_BT}$ は均一核生成に比べて何倍になるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R_c=2\\sigma/\\Delta p$，$\\Delta G^*=\\dfrac{16\\pi\\sigma^3}{3\\Delta p^2}=\\frac13\\cdot4\\pi R_c^2\\sigma$；$d$ 次元では $1/d$．　(2) 証明（解説参照）．　(3) $f=0.156$，$\\Delta G^*_{\\rm het}\\approx9.4k_BT$，約 $10^{22}$ 倍．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Delta G'(R)=8\\pi R\\sigma-4\\pi R^2\\Delta p=0$ より $R_c=2\\sigma/\\Delta p$（ラプラス圧の条件）．\n\\[ \\Delta G^*=4\\pi R_c^2\\sigma-\\tfrac43\\pi R_c^3\\cdot\\frac{2\\sigma}{R_c}=4\\pi R_c^2\\sigma\\left(1-\\tfrac23\\right)=\\tfrac13\\cdot4\\pi R_c^2\\sigma=\\frac{16\\pi\\sigma^3}{3\\Delta p^2}. \\]\n$d$ 次元：体積 $V_dR^d$，表面積 $S_dR^{d-1}=dV_dR^{d-1}$．$\\Delta G=S_dR^{d-1}\\sigma-V_dR^d\\Delta p$ の極値で $R_c=(d-1)\\sigma/\\Delta p$，$V_dR_c^d\\Delta p=\\frac{d-1}{d}S_dR_c^{d-1}\\sigma$ なので $\\Delta G^*=\\frac1d S_dR_c^{d-1}\\sigma$．\n(2) 球冠の高さは $h=R(1-\\cos\\theta)$，底面半径 $R\\sin\\theta$．\n\\[ A_{\\rm cap}=2\\pi R^2(1-\\cos\\theta),\\quad A_{\\rm base}=\\pi R^2\\sin^2\\theta,\\quad V=\\frac{\\pi R^3}{3}(2+\\cos\\theta)(1-\\cos\\theta)^2. \\]\n底面では液体–壁界面が蒸気–壁界面に置き換わるので，その寄与は $(\\sigma_{vw}-\\sigma_{lw})A_{\\rm base}=-\\sigma\\cos\\theta A_{\\rm base}$．\n\\[ \\Delta G=\\sigma\\pi R^2\\left[2(1-\\cos\\theta)-\\cos\\theta\\sin^2\\theta\\right]-\\Delta p\\,V. \\]\n$2-2c-c(1-c^2)=c^3-3c+2=(1-c)^2(2+c)$（$c=\\cos\\theta$）なので\n\\[ \\Delta G=f(\\theta)\\left[4\\pi R^2\\sigma-\\tfrac43\\pi R^3\\Delta p\\right],\\quad f=\\tfrac14(2+c)(1-c)^2. \\]\n全体が均一核生成の式の $f(\\theta)$ 倍なので，極値の位置 $R_c=2\\sigma/\\Delta p$ は同じで $\\Delta G^*_{\\rm het}=f(\\theta)\\Delta G^*$．（$\\theta=\\pi$ で $f=1$，$\\theta\\to0$ で $f\\to0$．）\n(3) $f(60^\\circ)=\\frac14\\cdot\\frac52\\cdot\\frac14=\\frac{5}{32}=0.156$．$\\Delta G^*_{\\rm het}=9.375k_BT$．比は $e^{60-9.375}=e^{50.6}\\approx1\\times10^{22}$．容器壁や不純物での核生成が圧倒的に支配的になる．"
+   }
+  ],
+  "idea": {
+   "tex": "臨界核では体積項が表面項の (d-1)/d を打ち消し障壁は表面エネルギーの 1/d．壁面上では全自由エネルギーが幾何因子 f(θ) 倍になるだけで臨界半径は不変．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "核生成",
+   "臨界半径",
+   "過熱液体",
+   "不均一核生成",
+   "接触角",
+   "ヤングの式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-04-097",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-35",
+  "level": 3,
+  "minutes": 30,
+  "theme": "破断するばねの共通接線とクラペイロン式",
+  "topic": "破断するばねの共通接線とクラペイロン式",
+  "statement": {
+   "tex": "ある弾性ひもの単位質量あたりの自由エネルギーが，単位質量あたりの長さ $x$ の関数として，2つの「相」で\n\\[ \\text{相1（つながった状態）}:\\ \\phi_1(x)=\\tfrac12kx^2,\\qquad \\text{相2（破断した状態）}:\\ \\phi_2(x)=\\tfrac12h(x-x_0)^2+c \\]\nで与えられる（$k>h>0$，$x_0>0$，$c>0$）．張力は $f=\\partial\\phi/\\partial x$ で，張力 $f$ を一定に保ったときの平衡は $g=\\phi-fx$ の小さい方の相で決まる．\n\\begin{enumerate}\n\\item 2相が共存する（破断が起こる）張力 $f_b$ を求めよ．\n\\item 破断の瞬間の長さの不連続な跳び $\\Delta x=x_2-x_1$ が $\\Delta x=\\sqrt{x_0^2+\\dfrac{2c(k-h)}{hk}}$ となることを示せ．\n\\item $k,h,x_0$ は温度に依らず，$c=c_0-bT$（$b>0$）と温度に依存するとする．単位質量あたりのエントロピーの跳び $\\Delta s=s_2-s_1$ を求め，$df_b/dT=-\\Delta s/\\Delta x$（クラペイロン型の式）が (1) の $f_b(T)$ を直接微分した結果と一致することを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $f_b=\\dfrac{hk}{k-h}\\left[\\sqrt{x_0^2+\\dfrac{2c(k-h)}{hk}}-x_0\\right]$　(2) 証明（解説参照）　(3) $\\Delta s=b$，$\\dfrac{df_b}{dT}=-\\dfrac{b}{\\Delta x}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 張力 $f$ での各相の長さは $x_1=f/k$，$x_2=x_0+f/h$．このとき\n\\[ g_1=\\tfrac12kx_1^2-fx_1=-\\frac{f^2}{2k},\\qquad g_2=\\tfrac12h(x_2-x_0)^2+c-fx_2=-\\frac{f^2}{2h}+c-fx_0. \\]\n共存条件 $g_1=g_2$（$\\phi$ のグラフへの共通接線の条件）は\n\\[ \\frac{k-h}{2hk}f^2+x_0f-c=0 . \\]\n正の根をとって $f_b=\\dfrac{hk}{k-h}\\left[\\sqrt{x_0^2+\\dfrac{2c(k-h)}{hk}}-x_0\\right]$．\n(2) $\\Delta x=x_2-x_1=x_0+f_b\\left(\\dfrac1h-\\dfrac1k\\right)=x_0+\\dfrac{k-h}{hk}f_b=\\sqrt{x_0^2+\\dfrac{2c(k-h)}{hk}}$．\n($c>0$ なので $\\Delta x>x_0$：破断した瞬間，ひもは自然長のずれ $x_0$ より大きく跳ぶ．)\n(3) $s=-\\partial\\phi/\\partial T|_x$ より，$T$ に依存するのは $c$ だけなので $s_1=0$（定数を除く），$s_2=-dc/dT=b$，すなわち $\\Delta s=b$．\n共存線上で $dg_1=dg_2$，$dg=-s\\,dT-x\\,df$ より $-s_1dT-x_1df=-s_2dT-x_2df$，\n\\[ \\frac{df_b}{dT}=-\\frac{s_2-s_1}{x_2-x_1}=-\\frac{b}{\\Delta x}. \\]\n直接計算：$\\Lambda\\equiv\\sqrt{x_0^2+2c(k-h)/(hk)}$ とすると $f_b=\\frac{hk}{k-h}(\\Lambda-x_0)$，\n\\[ \\frac{df_b}{dT}=\\frac{hk}{k-h}\\cdot\\frac{1}{2\\Lambda}\\cdot\\frac{2(k-h)}{hk}\\frac{dc}{dT}=\\frac{1}{\\Lambda}\\cdot(-b)=-\\frac{b}{\\Delta x}. \\]\n両者は一致する．温度を上げると破断した状態のエントロピーが相対的に大きくなるので，破断張力は下がる．"
+   }
+  ],
+  "idea": {
+   "tex": "ばねの破断を一次相転移とみなし，共通接線で破断張力と長さの跳びを求め，さらに張力版クラペイロン式を検証する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "一次相転移",
+   "共通接線",
+   "自由エネルギー",
+   "クラペイロン式",
+   "ゴム弾性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-04-098",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-35",
+  "level": 3,
+  "minutes": 35,
+  "theme": "窒素のファン・デル・ワールス定数：液体の密度は 551 kg/m³（実際 807），蒸発熱 a/(μb) = 126 kJ/kg；霧の臨界半径 8.7 nm",
+  "topic": "窒素のファン・デル・ワールス定数：液体の密度は 551 kg/m³（実際 807），蒸発熱 a/(μb) = 126 kJ/kg；霧の臨界半径 8.7 nm",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 窒素（$T_c=126.2$ K，$P_c=3.39$ MPa）の $a$，$b$ と分子の直径を求めよ．\n\\item $77.4$ K，$1.0\\times10^5$ Pa の気体の体積が理想気体から何\\% 減るか求めよ．\n\\item 液体の体積を方程式から数値で求め，密度を実際の $807$ kg/m$^3$ と比べよ．蒸発熱 $a/(\\mu b)$ も実際の $199$ kJ/kg と比べよ．\n\\item 水蒸気で飽和した $20^\\circ$C の空気が $18^\\circ$C になったとき，成長できる水滴の最小半径を求めよ（$L=2.45$ MJ/kg，$\\sigma=0.073$ N/m）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $a=0.137$ Pa·m$^6$/mol$^2$，$b=3.87\\times10^{-5}$ m$^3$/mol，$d=0.31$ nm　(2) $3.4$\\%　(3) $551$ kg/m$^3$，$126$ kJ/kg（どちらも小さい）　(4) $8.7$ nm"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $a=\\frac{27R^2T_c^2}{64P_c}$，$b=\\frac{RT_c}{8P_c}=\\frac23\\pi N_Ad^3$．(4) $\\ln S=\\frac{L\\mu}R\\left(\\frac1{291}-\\frac1{293}\\right)=0.124$，$r=\\frac{2\\sigma\\mu}{\\rho_LRT\\ln S}$．"
+   }
+  ],
+  "idea": {
+   "tex": "ファン・デル・ワールス方程式の当たる所と外れる所を見る．原題の水を窒素にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ファン・デル・ワールス方程式",
+   "臨界点",
+   "ケルビンの式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "TD-04-012",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -3864,6 +4943,59 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-04-099",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-35",
+  "level": 4,
+  "minutes": 40,
+  "theme": "スピン1模型の超流動転移と動的臨界指数",
+  "topic": "スピン1模型の超流動転移と動的臨界指数",
+  "statement": {
+   "tex": "2 次元正方格子（格子定数 1，$\\hbar=1$）上のスピン 1 模型\n\\[ \\hat H=-J\\sum_{\\langle ij\\rangle}(S_i^xS_j^x+S_i^yS_j^y)-B\\sum_iS_i^z+V\\sum_i(S_i^z)^2\\qquad(J>0,\\ V>|B|) \\]\nを考える（$S^z=+1,0,-1$ がボソン数 $1+$粒子，ちょうど 1，正孔に対応する）．試行状態を各サイトの積 $|\\psi_i\\rangle\\propto\\phi_i|{+1}\\rangle+|0\\rangle+\\tilde\\phi_i|{-1}\\rangle$ とする．\n\\begin{enumerate}\n\\item $\\phi_i,\\tilde\\phi_i$ の 2 次までの位相空間ラグランジアンを求めよ．\n\\item 集団モードの振動数 $\\omega_\\pm(\\boldsymbol k)$ を求め，モット絶縁相（$\\phi=\\tilde\\phi=0$）が不安定化する臨界線 $V_c(B)$ を求めよ．\n\\item 臨界点での低エネルギー分散を，$B=0$ と $B\\neq0$ で求めよ（速度または有効質量を答えよ）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L=\\sum_ii(\\phi_i^*\\dot\\phi_i+\\tilde\\phi_i^*\\dot{\\tilde\\phi}_i)-\\sum_i[(V-B)|\\phi_i|^2+(V+B)|\\tilde\\phi_i|^2]+J\\sum_{\\langle ij\\rangle}[(\\phi_i^*+\\tilde\\phi_i)(\\phi_j+\\tilde\\phi_j^*)+\\text{c.c.}]$．\n(2) $\\omega_\\pm=\\sqrt{V(V-4J\\gamma_{\\boldsymbol k})}\\mp B$，$\\gamma_{\\boldsymbol k}=\\cos k_x+\\cos k_y$；$V_c(B)=4J+\\sqrt{16J^2+B^2}$．\n(3) $B=0$：$V_c=8J$，$\\omega=4J|\\boldsymbol k|$（$z=1$）．$B\\ne0$：$\\omega\\simeq\\dfrac{V_cJ}{|B|}k^2$，$m^*=\\dfrac{|B|}{2V_cJ}$（$z=2$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 規格化 $\\mathcal N_i=1+|\\phi_i|^2+|\\tilde\\phi_i|^2$ の補正は 2 次の項では効かない．ベリー項：$i\\langle\\psi|\\dot\\psi\\rangle\\simeq i(\\phi^*\\dot\\phi+\\tilde\\phi^*\\dot{\\tilde\\phi})$（全微分を除く）．$\\langle S^z\\rangle\\simeq|\\phi|^2-|\\tilde\\phi|^2$，$\\langle(S^z)^2\\rangle\\simeq|\\phi|^2+|\\tilde\\phi|^2$．$S^+|0\\rangle=\\sqrt2|{+1}\\rangle$，$S^+|{-1}\\rangle=\\sqrt2|0\\rangle$ より $\\langle S^+\\rangle\\simeq\\sqrt2(\\phi^*+\\tilde\\phi)$．$S^xS^x+S^yS^y=\\frac12(S^+S^-+S^-S^+)$ で異なるサイトは独立なので\n\\[ \\langle S_i^xS_j^x+S_i^yS_j^y\\rangle\\simeq(\\phi_i^*+\\tilde\\phi_i)(\\phi_j+\\tilde\\phi_j^*)+\\text{c.c.} \\]\nこれらから答えのラグランジアンを得る．\n\n(2) $X_i=\\phi_i+\\tilde\\phi_i^*$ とおきフーリエ変換すると，$\\sum_{\\langle ij\\rangle}(X_i^*X_j+\\text{c.c.})=\\sum_{\\boldsymbol k}2\\gamma_{\\boldsymbol k}|X_{\\boldsymbol k}|^2$ なので\n\\[ H_2=\\sum_{\\boldsymbol k}\\left[(V-B)|\\phi_{\\boldsymbol k}|^2+(V+B)|\\tilde\\phi_{\\boldsymbol k}|^2-2J\\gamma_{\\boldsymbol k}|\\phi_{\\boldsymbol k}+\\tilde\\phi_{-\\boldsymbol k}^*|^2\\right]. \\]\n$i\\dot\\phi_{\\boldsymbol k}=\\partial H_2/\\partial\\phi_{\\boldsymbol k}^*$ 等から，$\\psi\\equiv\\tilde\\phi_{-\\boldsymbol k}^*$ と組にして $e^{-i\\omega t}$ を仮定すると（$a=V-2J\\gamma$，$c=2J\\gamma$）\n\\[ \\omega\\begin{pmatrix}\\phi\\\\\\psi\\end{pmatrix}=\\begin{pmatrix}a-B&-c\\\\c&-(a+B)\\end{pmatrix}\\begin{pmatrix}\\phi\\\\\\psi\\end{pmatrix},\\quad \\omega=-B\\pm\\sqrt{a^2-c^2}=-B\\pm\\sqrt{V(V-4J\\gamma_{\\boldsymbol k})}. \\]\n励起エネルギーは粒子的モード $\\omega_+=\\sqrt{V(V-4J\\gamma)}-B$ と正孔的モード $\\omega_-=\\sqrt{V(V-4J\\gamma)}+B$．最小は $\\boldsymbol k=0$（$\\gamma=2$）で $\\sqrt{V(V-8J)}-|B|$．これが 0 になる条件 $V^2-8JV=B^2$ より $V_c=4J+\\sqrt{16J^2+B^2}$．\n\n(3) $\\gamma_{\\boldsymbol k}\\simeq2-k^2/2$．\n$B=0$：$V_c=8J$ で $\\omega^2=V_c(V_c-8J+2Jk^2)=16J^2k^2$，$\\omega=4J|\\boldsymbol k|$．粒子と正孔のモードが同時にソフト化し，粒子・正孔対称性により線形分散（$z=1$，ローレンツ不変な臨界点）．\n$B\\neq0$（$B>0$ とする）：$V_c(V_c-8J)=B^2$ より $\\omega_+=\\sqrt{B^2+2V_cJk^2}-B\\simeq\\frac{V_cJ}{B}k^2$．$k^2/2m^*$ と比べて $m^*=B/(2V_cJ)$．一方のモードだけがソフト化し，2 次分散（$z=2$，粒子数が変わる通常のボース凝縮型の転移）になる．"
+   }
+  ],
+  "idea": {
+   "tex": "スピン1模型を粒子・正孔ボソンで表すと，粒子正孔対称な点（B=0）では2つのモードが同時にソフト化して z=1，対称性が破れると片方だけがソフト化して z=2 となる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "量子相転移",
+   "モット絶縁体",
+   "超流動",
+   "動的臨界指数",
+   "スピン1",
+   "ボゴリューボフ変換"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
    "origin": "derived",
    "rights": "unverified"
   },

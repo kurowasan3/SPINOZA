@@ -209,7 +209,11 @@ def main():
     files = {'suggestions.csv': '\ufeff' + buf.getvalue()}
     top = [v['cands'][0] for v in per.values()]
     flags = Counter(x for v in per.values() for x in v['flags'])
-    sampled = [(pid, per[pid]['cands'][0]['id']) for pid in sample_pool(per)]
+    # 標本は判定した組で固定する（v0.12 の 9,423 問から層別に取った 85 件。問題が増えても同じ標本で比べる）。
+    # その問題の主の候補が今も同じ組だけを数える。--sample は新しく層別に取り直して表示する（判定を足すとき用）
+    sampled = [(pid, tid) for pid, tid in SAMPLE if pid in per and per[pid]['cands'][0]['id'] == tid]
+    if '--sample' in sys.argv:
+        sampled = [(pid, per[pid]['cands'][0]['id']) for pid in sample_pool(per)]
     judged = [SAMPLE[k] for k in sampled if k in SAMPLE]
     by_ev = defaultdict(Counter)
     for pid, tid in sampled:

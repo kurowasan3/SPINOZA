@@ -201,6 +201,356 @@
   }
  },
  {
+  "id": "PM-07-036",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 1,
+  "minutes": 20,
+  "theme": "u⁴ を含む波動方程式とサイン・ゴルドン型の楕円方程式",
+  "topic": "u⁴ を含む波動方程式とサイン・ゴルドン型の楕円方程式",
+  "statement": {
+   "tex": "次の汎関数のオイラー＝ラグランジュ方程式を求めよ．\n\\begin{enumerate}\n\\item $I=\\iint\\left[\\frac12u_t^2-\\frac12u_x^2-\\frac14u^4\\right]dx\\,dt$\n\\item $I=\\iint\\left[|\\nabla u|^2+\\cos u\\right]dx\\,dy$\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $u_{tt}-u_{xx}+u^3=0$　(2) $\\nabla^2u=-\\frac12\\sin u$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\partial L/\\partial u=-\\sin u$，$\\nabla\\cdot(2\\nabla u)$．"
+   }
+  ],
+  "idea": {
+   "tex": "場の理論の運動方程式は変分で得られる．原題の一般の $F$ と指数関数を具体的な非線形項に変えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "オイラー＝ラグランジュ方程式",
+   "場の理論",
+   "非線形波動方程式"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-07-037",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 1,
+  "minutes": 20,
+  "theme": "棒の縦振動のラグランジアン ½ρAu̇² − ½EAu′² からハミルトンの原理で波動方程式と自由端の条件 u′ = 0",
+  "topic": "棒の縦振動のラグランジアン ½ρAu̇² − ½EAu′² からハミルトンの原理で波動方程式と自由端の条件 u′ = 0",
+  "statement": {
+   "tex": "棒の縦振動の作用 $\\int dt\\int_0^L\\left(\\frac12\\rho A\\dot u^2-\\frac12EAu'^2\\right)dx$ を考える．\n\\begin{enumerate}\n\\item 変分から運動方程式を導け．\n\\item 端の境界の項から，自由端の条件を導け．\n\\item 端に質量 $M$ をつけたときの境界条件を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\rho A\\ddot u=EAu''$　(2) $u'(L)=0$　(3) $M\\ddot u(L)=-EAu'(L)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) 作用に $\\frac12M\\dot u(L)^2$ を加える．"
+   }
+  ],
+  "idea": {
+   "tex": "原題は3次元の変分式だった．棒にして境界条件の出方を見る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ハミルトンの原理",
+   "弾性体の運動方程式",
+   "自然境界条件"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-07-038",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 1,
+  "minutes": 20,
+  "theme": "周辺単純支持の正方形板（一様荷重）のリッツ法：w = A sin sin の1項で 0.00416qa⁴/D（厳密 0.00406，誤差 2.4%）",
+  "topic": "周辺単純支持の正方形板（一様荷重）のリッツ法：w = A sin sin の1項で 0.00416qa⁴/D（厳密 0.00406，誤差 2.4%）",
+  "statement": {
+   "tex": "1辺 $a$ の周辺単純支持の正方形の板に一様な荷重 $q$ がかかる．\n\\begin{enumerate}\n\\item 全ポテンシャル $\\frac D2\\int(\\nabla^2w)^2dA-\\int qw\\,dA$ に $w=A\\sin\\frac{\\pi x}a\\sin\\frac{\\pi y}a$ を入れて $A$ を求めよ．\n\\item 中央のたわみを厳密解 $0.00406\\frac{qa^4}D$ と比べよ．\n\\item 近似が小さめにならない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $A=\\frac{16qa^4}{4\\pi^6D}$　(2) $0.00416\\frac{qa^4}D$，$2.4$\\% 大きい　(3) 1項は級数の第1項と同じで，残りの項は符号が交互"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\frac{D\\pi^4}{2a^2}A^2-\\frac{4qa^2}{\\pi^2}A$ を最小にする．"
+   }
+  ],
+  "idea": {
+   "tex": "原題は変分式を導いた．リッツ法で数値を出した．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $A$：16qa^4/(4π^6D)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "リッツ法",
+   "板の曲げ",
+   "近似解"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-07-039",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 1,
+  "minutes": 20,
+  "theme": "片持ちはり（一様荷重）のリッツ法：w = Ax² では先端 qL⁴/(12EI) で厳密 qL⁴/(8EI) の 67%",
+  "topic": "片持ちはり（一様荷重）のリッツ法：w = Ax² では先端 qL⁴/(12EI) で厳密 qL⁴/(8EI) の 67%",
+  "statement": {
+   "tex": "片持ちはりに一様な荷重 $q$ がかかる．\n\\begin{enumerate}\n\\item 全ポテンシャルを書け．\n\\item $w=Ax^2$ で $A$ と先端のたわみを求めよ．\n\\item 厳密解と比べ，$w=Ax^2+Bx^3$ にするとどうなるか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac{EI}2\\int w''^2dx-\\int qw\\,dx$　(2) $A=\\frac{qL^2}{12EI}$，先端 $\\frac{qL^4}{12EI}$　(3) $67$\\%．項を増やすと厳密解に近づく"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $2EIA^2L-\\frac{qAL^3}3$ を最小にする．"
+   }
+  ],
+  "idea": {
+   "tex": "原題は変分式を導いた．近似の精度を見た．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "リッツ法",
+   "はりの曲げ",
+   "試行関数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-07-040",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 1,
+  "minutes": 20,
+  "theme": "レイリー法：単純支持はりに x(L − x) を使うと ω₁ が 11% 高く，x(L − x)(1 + x − x²)（L = 1）では 0.07% 高い",
+  "topic": "レイリー法：単純支持はりに x(L − x) を使うと ω₁ が 11% 高く，x(L − x)(1 + x − x²)（L = 1）では 0.07% 高い",
+  "statement": {
+   "tex": "長さ $1$ の単純支持はりの振動数をレイリー商 $\\omega^2=\\frac{EI\\int w''^2}{\\rho A\\int w^2}$ で求める．\n\\begin{enumerate}\n\\item $w=x(1-x)$ の値を求め，厳密な $\\pi^2$ と比べよ．\n\\item $w=x(1-x)(1+x-x^2)$ ではどうか．\n\\item 後者が良い理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\sqrt{120}=10.95$（$11$\\% 高い）　(2) $9.877$（$0.07$\\% 高い）　(3) 後者は端で $w''=0$ も満たす"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1)(2) SymPy で積分した．"
+   }
+  ],
+  "idea": {
+   "tex": "原題は変分式と近似解の一般論だった．試行関数の選び方を問う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 9.877\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "レイリー法",
+   "固有振動数",
+   "上界"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-07-041",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 1,
+  "minutes": 20,
+  "theme": "正方形断面のねじりの近似 Φ = c(a² − x²)(a² − y²)：剛性 0.1389G(2a)⁴（厳密 0.1406，1.2% 小さい）",
+  "topic": "正方形断面のねじりの近似 Φ = c(a² − x²)(a² − y²)：剛性 0.1389G(2a)⁴（厳密 0.1406，1.2% 小さい）",
+  "statement": {
+   "tex": "1辺 $2a$ の正方形の断面の棒のねじりを考える．\n\\begin{enumerate}\n\\item $\\Phi=c(a^2-x^2)(a^2-y^2)$ が境界条件を満たすことを確かめよ．\n\\item 変分から $c$ とねじり剛性を求めよ．\n\\item 厳密な値 $0.1406G(2a)^4$ と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 4辺で $\\Phi=0$　(2) $c=\\frac{5G\\tau}{8a^2}$，$0.1389G(2a)^4$　(3) $1.2$\\% 小さい"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) SymPy で積分した．"
+   }
+  ],
+  "idea": {
+   "tex": "原題は近似解を求めた．厳密な級数解と比べた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ねじり",
+   "リッツ法",
+   "正方形断面"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-07-042",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 1,
+  "minutes": 20,
+  "theme": "最小仕事の原理：両端固定の棒の 1/3 の点に力 P をかけると反力 2P/3 と P/3",
+  "topic": "最小仕事の原理：両端固定の棒の 1/3 の点に力 P をかけると反力 2P/3 と P/3",
+  "statement": {
+   "tex": "長さ $L$ の棒の両端を固定し，一端から $L/3$ の点に軸方向の力 $P$ をかける．\n\\begin{enumerate}\n\\item 一端の反力 $R$ を未知として，ひずみエネルギーを書け．\n\\item 最小仕事の原理から $R$ を求めよ．\n\\item 適合条件（全体の伸びが $0$）と同じ結果であることを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $U=\\frac{R^2(L/3)}{2EA}+\\frac{(P-R)^2(2L/3)}{2EA}$　(2) 近い端 $R=\\frac{2P}3$，遠い端 $\\frac P3$　(3) $\\frac{\\partial U}{\\partial R}=0$ は伸びの和 $0$ の条件"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\frac R3-\\frac{2(P-R)}3=0$．"
+   }
+  ],
+  "idea": {
+   "tex": "原題は変分式と適合条件の関係を示した．簡単な不静定問題で確かめた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $U$：R^2L/3/(2EA)+(P-R)^2*2L/3/(2EA)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "最小仕事の原理",
+   "不静定問題",
+   "カスティリアノ"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "PM-07-004",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -978,6 +1328,719 @@
   }
  },
  {
+  "id": "PM-07-043",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 2,
+  "minutes": 20,
+  "theme": "円錐上の測地線の本数と二重像",
+  "topic": "円錐上の測地線の本数と二重像",
+  "statement": {
+   "tex": "複素平面で $z\\sim e^{2\\pi i/3}z$ と同一視して得られる円錐を考える．\n\\begin{enumerate}\n\\item 基本領域を1つ示し，円錐の頂角（頂点のまわりの全角）を答えよ．\n\\item 点 $A:z=1$ と点 $B:z=2i$ を結ぶ測地線（頂点を通らない局所的に最短の曲線）は何本あるか．それぞれの長さを求めよ．\n\\item 一般に頂点まわりの全角が $2\\pi-\\Delta$（$0<\\Delta\\ll1$）の円錐を考える．頂点から見た $A$ と $B$ の角度差を，短い方向に測って $\\Delta\\phi$（$0\\le|\\Delta\\phi|\\le\\pi-\\Delta/2$）とする．$A,B$ を結ぶ測地線が2本になる条件を求め，宇宙ひもによる二重像との関係を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0\\le\\arg z<\\dfrac{2\\pi}3$，頂角 $\\dfrac{2\\pi}3$　(2) 3本：$\\sqrt{5-2\\sqrt3}\\approx1.24$，$\\sqrt5\\approx2.24$，$\\sqrt{5+2\\sqrt3}\\approx2.91$　(3) $|\\Delta\\phi|>\\pi-\\Delta$ のとき2本（それ以外は1本）．頂点の反対側の開き角 $\\Delta$ の楔の中にある光源が二重像になる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $z\\to e^{2\\pi i/3}z$ の軌道はちょうど1点ずつ扇形 $0\\le\\arg z<2\\pi/3$ に入る．境界の半直線 $\\arg z=0$ と $\\arg z=2\\pi/3$ を貼り合わせると，頂角 $2\\pi/3$ の円錐になる．\n\n(2) 円錐を展開すると，測地線は平面上の直線になる．頂点を除いた円錐の普遍被覆は極座標 $(r,\\phi)$，$\\phi\\in\\mathbb R$ の平坦面で，点 $A(1,0)$ と $B$ の像 $(2,\\ \\frac\\pi2+\\frac{2\\pi k}3)$ を結ぶ直線が頂点を通らず被覆内に収まるのは角度差が $|\\phi|<\\pi$ のとき．$\\frac\\pi2+\\frac{2\\pi k}{3}$ で $|\\cdot|<\\pi$ となるのは $k=0,-1,-2$ の $\\frac\\pi2,-\\frac\\pi6,-\\frac{5\\pi}6$ の3つ．余弦定理より長さは $\\sqrt{1+4-4\\cos\\Delta\\phi}$：\n$\\Delta\\phi=\\frac\\pi6$：$\\sqrt{5-2\\sqrt3}\\approx1.24$，$\\frac\\pi2$：$\\sqrt5\\approx2.24$，$\\frac{5\\pi}6$：$\\sqrt{5+2\\sqrt3}\\approx2.91$．\n\n(3) 同様に，測地線は整数 $k$ で $|\\Delta\\phi+k(2\\pi-\\Delta)|<\\pi$ となるものに対応する．$k=0$ は常に条件を満たす．$|\\Delta\\phi|\\le\\pi-\\Delta/2<\\pi+\\Delta/2$ なので $|k|\\ge2$ はなく，$k=\\mp1$（$\\Delta\\phi\\gtrless0$）が条件を満たすのは $|\\Delta\\phi|-(2\\pi-\\Delta)>-\\pi$，すなわち $|\\Delta\\phi|>\\pi-\\Delta$ のとき．したがって $B$ が，$A$ から見て頂点のちょうど裏側を中心とする開き角 $\\Delta$ の楔の中にあるときに限り測地線は2本．宇宙ひもまわりの空間はこの円錐なので，ひもの背後のこの楔内にある光源は2つの像として見える．"
+   }
+  ],
+  "idea": {
+   "tex": "円錐上の測地線は展開図の直線で，像の数は角度条件 $|\\Delta\\phi+k\\beta|<\\pi$ を満たす整数 $k$ の数で決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "円錐",
+   "測地線",
+   "同一視",
+   "展開図",
+   "宇宙ひも",
+   "二重像"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-07-044",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 2,
+  "minutes": 20,
+  "theme": "グラフ曲面の誘導計量と極小曲面方程式",
+  "topic": "グラフ曲面の誘導計量と極小曲面方程式",
+  "statement": {
+   "tex": "3 次元ユークリッド空間内の曲面 $z=h(x,y)$ を $(x,y)$ でパラメータ表示する．\n\\begin{enumerate}\n\\item 誘導計量 $g_{ij}$（$i,j\\in\\{x,y\\}$）と面積汎関数 $A[h]$ を求めよ．\n\\item $A[h]$ のオイラー＝ラグランジュ方程式が\n\\[ (1+h_y^2)h_{xx}-2h_xh_yh_{xy}+(1+h_x^2)h_{yy}=0 \\]\nと同値であることを示せ．$h$ が小さいときの線形近似ではどうなるか．\n\\item $h=\\ln\\dfrac{\\cos y}{\\cos x}$（$|x|,|y|<\\pi/2$）が (2) の方程式の厳密解であることを示せ．一方 $h=xy$ は線形近似の方程式の解だが厳密解ではないことを，左辺を計算して示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $g_{ij}=\\delta_{ij}+\\partial_ih\\,\\partial_jh$，$A=\\displaystyle\\int dx\\,dy\\sqrt{1+h_x^2+h_y^2}$　(2) 証明（解説参照）；線形近似は $h_{xx}+h_{yy}=0$　(3) 前者は左辺 $=0$，$h=xy$ では左辺 $=-2xy\\ne0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol X=(x,y,h)$，$\\partial_x\\boldsymbol X=(1,0,h_x)$，$\\partial_y\\boldsymbol X=(0,1,h_y)$．内積をとって $g_{xx}=1+h_x^2$，$g_{yy}=1+h_y^2$，$g_{xy}=h_xh_y$．$\\det g=1+h_x^2+h_y^2$ より $A=\\int\\sqrt{1+h_x^2+h_y^2}\\,dx\\,dy$．\n\n(2) $W=\\sqrt{1+h_x^2+h_y^2}$ とすると，オイラー＝ラグランジュ方程式は $\\partial_x(h_x/W)+\\partial_y(h_y/W)=0$．\n\\[ \\partial_x\\frac{h_x}{W}=\\frac{h_{xx}}{W}-\\frac{h_x(h_xh_{xx}+h_yh_{xy})}{W^3} \\]\nなどを用い，$W^3$ を掛けると\n\\[ h_{xx}(W^2-h_x^2)+h_{yy}(W^2-h_y^2)-2h_xh_yh_{xy}=(1+h_y^2)h_{xx}-2h_xh_yh_{xy}+(1+h_x^2)h_{yy}=0. \\]\n$h$ が小さいときは2次以上を落としてラプラス方程式 $h_{xx}+h_{yy}=0$（膜の静的な形）．\n\n(3) $h=\\ln\\cos y-\\ln\\cos x$：$h_x=\\tan x$，$h_y=-\\tan y$，$h_{xx}=\\sec^2x$，$h_{yy}=-\\sec^2y$，$h_{xy}=0$．左辺 $=(1+\\tan^2y)\\sec^2x-(1+\\tan^2x)\\sec^2y=\\sec^2y\\sec^2x-\\sec^2x\\sec^2y=0$．これはシャークの極小曲面である．\n$h=xy$：$h_{xx}=h_{yy}=0$ でラプラス方程式は満たすが，$h_x=y$，$h_y=x$，$h_{xy}=1$ より左辺 $=-2xy\\ne0$．双曲放物面は原点付近でのみ近似的に極小である．"
+   }
+  ],
+  "idea": {
+   "tex": "面積最小化の方程式は非線形で，線形化するとラプラス方程式になる；調和関数がすべて極小曲面を与えるわけではない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "誘導計量",
+   "極小曲面",
+   "変分法",
+   "シャーク曲面",
+   "ラプラス方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-07-045",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 2,
+  "minutes": 25,
+  "theme": "円錐面上の測地線（展開図）",
+  "topic": "円錐面上の測地線（展開図）",
+  "statement": {
+   "tex": "円錐面 $r=b-az$（円柱座標，$a,b>0$，$z<b/a$）上の2点 $A:(z=z_0,\\varphi=0)$，$B:(z=z_0,\\varphi=\\Phi)$ を結ぶ最短曲線を考える．$r_0=b-az_0$，$\\sin\\alpha=a/\\sqrt{1+a^2}$ とおく．\n\\begin{enumerate}\n\\item 曲線を $z(\\varphi)$ と表したときの長さの汎関数を書き，最短曲線は $r(\\varphi)=\\dfrac{r_0\\cos(\\Phi\\sin\\alpha/2)}{\\cos[\\sin\\alpha(\\varphi-\\Phi/2)]}$ で与えられることを示せ（$\\Phi\\sin\\alpha<\\pi$）．\n\\item 最短距離と，最短曲線が最も頂点に近づくときの $r$ を求めよ．\n\\item 円錐面上の点から出て1周して同じ点に戻る測地線（自己交差する測地線ループ）が存在するための $a$ の条件を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\ell=\\displaystyle\\int_0^\\Phi\\sqrt{(1+a^2)z'^2+(b-az)^2}\\,d\\varphi$，解は証明（解説参照）　(2) 距離 $\\dfrac{2r_0}{\\sin\\alpha}\\sin\\dfrac{\\Phi\\sin\\alpha}{2}$，最小 $r=r_0\\cos\\dfrac{\\Phi\\sin\\alpha}{2}$　(3) $2\\pi\\sin\\alpha<\\pi$，すなわち $a<\\dfrac{1}{\\sqrt3}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $ds^2=dr^2+r^2d\\varphi^2+dz^2$，$dr=-a\\,dz$ より $ds^2=(1+a^2)dz^2+r^2d\\varphi^2$．よって $\\ell=\\int_0^\\Phi\\sqrt{(1+a^2)z'^2+(b-az)^2}\\,d\\varphi$．母線に沿った頂点からの距離 $\\rho=r/\\sin\\alpha$ と展開角 $\\psi=\\varphi\\sin\\alpha$ を導入すると $d\\rho^2=(1+a^2)dz^2$，$r^2d\\varphi^2=\\rho^2d\\psi^2$ で $ds^2=d\\rho^2+\\rho^2d\\psi^2$：円錐面は頂角 $2\\pi\\sin\\alpha$ の扇形に等長的に展開される．平面の測地線は直線で，原点から距離 $h$ の直線は $\\rho=h/\\cos(\\psi-\\psi_c)$．端点 $\\psi=0,\\ \\Psi=\\Phi\\sin\\alpha$ で $\\rho=\\rho_0=r_0/\\sin\\alpha$ だから対称性より $\\psi_c=\\Psi/2$，$h=\\rho_0\\cos(\\Psi/2)$．$r=\\rho\\sin\\alpha$ に戻すと与式を得る．（$\\Psi<\\pi$ のとき直線が扇形の内部にある．）オイラー・ラグランジュ方程式（被積分関数が $\\varphi$ を陽に含まないので第一積分 $\\frac{r^2}{\\sqrt{(1+a^2)z'^2+r^2}}=$ 一定）を直接解いても同じ結果になる．\n(2) 展開図上の弦の長さ $2\\rho_0\\sin(\\Psi/2)=\\frac{2r_0}{\\sin\\alpha}\\sin\\frac{\\Phi\\sin\\alpha}{2}$．頂点への最接近は $\\rho=h$，$r_{\\min}=r_0\\cos\\frac{\\Phi\\sin\\alpha}{2}$．\n(3) 1周して戻る測地線は，展開図で角度 $2\\pi\\sin\\alpha$ だけ離れた同一点の2つのコピーを結ぶ直線である．直線が頂点のまわりを回るには，2つのコピーの角度差が $\\pi$ より小さい必要がある：$2\\pi\\sin\\alpha<\\pi$，$\\sin\\alpha<\\frac12$，すなわち $\\frac{a}{\\sqrt{1+a^2}}<\\frac12\\iff a<\\frac1{\\sqrt3}$（半頂角 $<30^\\circ$ の細い円錐）．"
+   }
+  ],
+  "idea": {
+   "tex": "円錐面は扇形に等長展開でき，測地線は展開図の直線になるので，距離・最接近点・測地線ループの存在条件が幾何的に決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "変分法",
+   "測地線",
+   "円錐",
+   "等長展開",
+   "クレローの関係"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-07-046",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 2,
+  "minutes": 25,
+  "theme": "Dirichlet原理と静電容量の評価",
+  "topic": "Dirichlet原理と静電容量の評価",
+  "statement": {
+   "tex": "領域 $V=\\{a<|\\boldsymbol x|<b\\}$（$0<a<b$）で，境界条件 $w(a)=1,\\ w(b)=0$ を満たす滑らかな関数 $w$ のDirichletエネルギー $E[w]=\\int_V|\\nabla w|^2dV$ を考える．\n\\begin{enumerate}\n\\item $u$ を同じ境界条件を満たす調和関数とするとき，$E[w]\\ge E[u]$ を示せ．\n\\item $u$ と $E[u]$ を求めよ．また試行関数 $w=(b-r)/(b-a)$ に対する $E[w]$ を求め，$E[w]-E[u]$ を簡単な形に表せ．\n\\item $b\\to\\infty$ の極限で $E[u]$ はどうなるか．同心球コンデンサーの静電容量 $C$ とは $E[u]=C/\\varepsilon_0$ の関係にあることを用いて，孤立導体球の静電容量を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $u=\\dfrac{a(b-r)}{r(b-a)}$，$E[u]=\\dfrac{4\\pi ab}{b-a}$，$E[w]=\\dfrac{4\\pi(a^2+ab+b^2)}{3(b-a)}$，$E[w]-E[u]=\\dfrac{4\\pi(b-a)}{3}$．　(3) $E[u]\\to4\\pi a$，$C=4\\pi\\varepsilon_0a$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $v=w-u$ は境界で0．$\\int_V\\nabla u\\cdot\\nabla v\\,dV=\\oint v\\,\\partial_nu\\,dS-\\int_Vv\\nabla^2u\\,dV=0$．よって\n\\[ E[w]=\\int|\\nabla u+\\nabla v|^2=E[u]+2\\int\\nabla u\\cdot\\nabla v+\\int|\\nabla v|^2=E[u]+\\int|\\nabla v|^2\\ge E[u]. \\]\n(2) 球対称な調和関数は $A+B/r$．$u(a)=1,\\ u(b)=0$ より $u=\\dfrac{1/r-1/b}{1/a-1/b}=\\dfrac{a(b-r)}{r(b-a)}$．$u'=-\\dfrac{ab}{(b-a)r^2}$ なので\n\\[ E[u]=\\int_a^b4\\pi r^2\\frac{a^2b^2}{(b-a)^2r^4}dr=\\frac{4\\pi a^2b^2}{(b-a)^2}\\left(\\frac1a-\\frac1b\\right)=\\frac{4\\pi ab}{b-a}. \\]\n$w'=-1/(b-a)$ より $E[w]=\\dfrac{4\\pi}{(b-a)^2}\\dfrac{b^3-a^3}{3}=\\dfrac{4\\pi(a^2+ab+b^2)}{3(b-a)}$．差は $\\dfrac{4\\pi(a^2+ab+b^2-3ab)}{3(b-a)}=\\dfrac{4\\pi(b-a)}{3}\\ge0$ で(1)と整合（等号は $a=b$ の極限のみ）．\\\\\n(3) $b\\to\\infty$ で $E[u]\\to4\\pi a$．（線形試行関数では $E[w]\\to\\infty$ で全く悪い評価になる．）静電エネルギー $\\frac{\\varepsilon_0}2E[u]=\\frac12CV^2$（$V=1$）より $C=\\varepsilon_0E[u]$，孤立球で $C=4\\pi\\varepsilon_0a$．"
+   }
+  ],
+  "idea": {
+   "tex": "調和関数がDirichletエネルギーを最小化するという事実を，同心球の具体例で試行関数と比較し，静電容量の変分評価として読む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Dirichlet原理",
+   "変分法",
+   "調和関数",
+   "静電容量",
+   "試行関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-07-047",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 2,
+  "minutes": 30,
+  "theme": "サイクロイドの等時性：最下点までの時間は出発点によらない",
+  "topic": "サイクロイドの等時性：最下点までの時間は出発点によらない",
+  "statement": {
+   "tex": "半径 $a$ の円が作るサイクロイド $x=a(\\phi-\\sin\\phi)$，$y=a(1-\\cos\\phi)$（$y$ は下向き）に沿って摩擦なく滑る．\n\\begin{enumerate}\n\\item 最速降下線がサイクロイドになることを，$\\frac{dy}{dx}=\\sqrt{\\frac{2a-y}y}$ から確かめよ．\n\\item 静止状態から $\\phi_0$ を出発して最下点 $\\phi=\\pi$ に着くまでの時間が $\\pi\\sqrt{a/g}$ であることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) オイラー＝ラグランジュの第一積分 $y(1+y'^2)=2a$　(2) $T=\\sqrt{\\frac ag}\\int_{\\phi_0}^\\pi\\frac{\\sin(\\phi/2)\\,d\\phi}{\\sqrt{\\cos^2(\\phi_0/2)-\\cos^2(\\phi/2)}}=\\pi\\sqrt{\\frac ag}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $ds=2a\\sin\\frac\\phi2d\\phi$，$v=\\sqrt{2g(y-y_0)}$．$u=\\cos\\frac\\phi2$ と置換．"
+   }
+  ],
+  "idea": {
+   "tex": "サイクロイドは最速降下線であると同時に等時曲線である．原題の導出に，等時性を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $T$：π sqrt(a/g)"
+  },
+  "methods": [],
+  "tags": [
+   "サイクロイド",
+   "最速降下線",
+   "等時性",
+   "変分法"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-07-048",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 2,
+  "minutes": 25,
+  "theme": "∫(ψ′² + ω²x²ψ²) の最小値 ω：平方完成による証明",
+  "topic": "∫(ψ′² + ω²x²ψ²) の最小値 ω：平方完成による証明",
+  "statement": {
+   "tex": "$I[\\psi]=\\int_{-\\infty}^\\infty(\\psi'^2+\\omega^2x^2\\psi^2)dx$ を $\\int\\psi^2dx=1$ のもとで考える（$\\omega>0$）．\n\\begin{enumerate}\n\\item オイラー＝ラグランジュ方程式を書け．\n\\item $I=\\omega+\\int(\\psi'+\\omega x\\psi)^2dx$ を示し，$I\\geqq\\omega$ を導け．\n\\item 等号を与える $\\psi$ を求め，乗数の値を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-\\psi''+\\omega^2x^2\\psi=\\lambda\\psi$　(2) 交差項 $2\\omega\\int x\\psi\\psi'dx=-\\omega$　(3) $\\psi=\\left(\\frac\\omega\\pi\\right)^{1/4}e^{-\\omega x^2/2}$，$\\lambda=\\omega$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\int x(\\psi^2)'dx=-\\int\\psi^2=-1$．\n\n(3) 量子調和振動子の基底状態（$\\hbar=1$，$m=\\frac12$ の単位）．"
+   }
+  ],
+  "idea": {
+   "tex": "平方完成で変分問題の下限が直接示せる．原題の $\\omega=1$ を一般化した．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) $\\psi$：(ω/π)^(1/4)e^(-ωx^2/2) ; $\\lambda$：ω"
+  },
+  "methods": [],
+  "tags": [
+   "変分法",
+   "ラグランジュ乗数",
+   "調和振動子",
+   "下限"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-07-049",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 2,
+  "minutes": 25,
+  "theme": "円柱面上の測地線はらせん",
+  "topic": "円柱面上の測地線はらせん",
+  "statement": {
+   "tex": "$\\boldsymbol x(t)$ を円柱面 $x^2+y^2=1$ 上に拘束し，$\\int|\\dot{\\boldsymbol x}|^2dt$ を最小化する．\n\\begin{enumerate}\n\\item ラグランジュ乗数を使って運動方程式を導け．\n\\item $x=\\cos\\phi$，$y=\\sin\\phi$ として $\\dot\\phi$ と $\\dot z$ が一定であることを示し，解がらせんであることを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\ddot x=\\lambda x$，$\\ddot y=\\lambda y$，$\\ddot z=0$　(2) $\\ddot\\phi=0$，$\\ddot z=0$；$\\phi=\\omega t+\\phi_0$，$z=vt+z_0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 角運動量 $x\\dot y-y\\dot x=\\dot\\phi$ が保存．"
+   }
+  ],
+  "idea": {
+   "tex": "拘束付きの変分で測地線が求まる．原題の球面を円柱面に変えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "測地線",
+   "拘束条件",
+   "ラグランジュ乗数",
+   "円柱"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-07-050",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 2,
+  "minutes": 25,
+  "theme": "x⁴/y³ の凸性：パースペクティブ関数とヘッセ行列",
+  "topic": "x⁴/y³ の凸性：パースペクティブ関数とヘッセ行列",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $F(x,y)=yf(x/y)$（$y>0$）は $f$ が凸なら凸である．$f(x)=x^4$ のとき $F$ を書け．\n\\item $F$ のヘッセ行列を計算し，半正定値であることを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $F=\\dfrac{x^4}{y^3}$　(2) $\\det H=0$，$H_{xx}=\\dfrac{12x^2}{y^3}\\geqq0$ で半正定値"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 一般に $\\det H=0$（1次斉次関数）（SymPy で確認）．"
+   }
+  ],
+  "idea": {
+   "tex": "パースペクティブ関数は凸性を保ち，1次斉次なのでヘッセ行列が退化する．原題の $x^2/y$ を $x^4/y^3$ にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $F$：x^4/y^3\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "凸関数",
+   "パースペクティブ",
+   "ヘッセ行列"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-07-051",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 2,
+  "minutes": 25,
+  "theme": "x ln x と −ln x のルジャンドル変換",
+  "topic": "x ln x と −ln x のルジャンドル変換",
+  "statement": {
+   "tex": "$f^*(p)=\\sup_x(px-f(x))$ とする．\n\\begin{enumerate}\n\\item $f(x)=x\\ln x$（$x>0$）の $f^*$ を求めよ．\n\\item $f(x)=-\\ln x$（$x>0$）の $f^*$ とその定義域を求めよ．\n\\item (1) から不等式 $px\\leqq x\\ln x+e^{p-1}$ を導け．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $f^*(p)=e^{p-1}$　(2) $f^*(p)=-1-\\ln(-p)$，$p<0$　(3) $px-f(x)\\leqq f^*(p)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $p=\\ln x+1$．(2) $p=-1/x$．"
+   }
+  ],
+  "idea": {
+   "tex": "ルジャンドル変換は熱力学やエントロピーで現れる．原題の指数関数・冪を，エントロピー型の関数にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ルジャンドル変換",
+   "凸共役",
+   "フェンシェルの不等式"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-07-052",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 2,
+  "minutes": 25,
+  "theme": "∫(y′² + y² + y⁴) の第2変分が正：0 が大域的最小",
+  "topic": "∫(y′² + y² + y⁴) の第2変分が正：0 が大域的最小",
+  "statement": {
+   "tex": "$F[y]=\\int_0^1(y'^2+y^2+y^4)dx$，$y(0)=y(1)=0$ とする．\n\\begin{enumerate}\n\\item 第2変分を求め，正であることを示せ．\n\\item オイラー＝ラグランジュ方程式と，境界条件をみたす解を求めよ．\n\\item それが大域的最小である理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\delta^2F=\\int[2\\eta'^2+(2+12y^2)\\eta^2]dx>0$　(2) $2y''=2y+4y^3$；$y=0$　(3) 被積分関数が非負で，$y=0$ で $F=0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "確認．"
+   }
+  ],
+  "idea": {
+   "tex": "第2変分の正値性は局所最小を，被積分関数の非負性は大域的最小を保証する．原題に $y^2$ の項を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "第2変分",
+   "大域的最小",
+   "オイラー＝ラグランジュ方程式"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-07-053",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 2,
+  "minutes": 25,
+  "theme": "長さ L の区間での安定条件 g″(0) > −π²/L²",
+  "topic": "長さ L の区間での安定条件 g″(0) > −π²/L²",
+  "statement": {
+   "tex": "$F[y]=\\int_0^L\\left(\\frac12y'^2+g(y)\\right)dx$，$y(0)=y(L)=0$，$g'(0)=0$ とする．\n\\begin{enumerate}\n\\item $y=0$ のまわりの第2変分を書け．\n\\item 正となる $g''(0)$ の範囲を求めよ．\n\\item $L$ が大きくなるとどうなるか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac12\\int(\\eta'^2+g''(0)\\eta^2)dx$　(2) $g''(0)>-\\dfrac{\\pi^2}{L^2}$　(3) 許される負の値が狭まり，長い区間では $g''(0)\\geqq0$ が必要に近づく"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) ポアンカレ（ウィルティンガー）の不等式 $\\int\\eta'^2\\geqq\\frac{\\pi^2}{L^2}\\int\\eta^2$．"
+   }
+  ],
+  "idea": {
+   "tex": "境界条件があると曲率が負でも安定でありうる．原題の区間 $[0,1]$ を長さ $L$ にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "第2変分",
+   "安定性",
+   "固有値",
+   "境界値問題"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-07-054",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 2,
+  "minutes": 25,
+  "theme": "四辺固定の正方形板の座屈をリッツ法で：(1 − cos)(1 − cos) の試行関数で N_cr = 10.67π²D/a²（厳密 10.07）",
+  "topic": "四辺固定の正方形板の座屈をリッツ法で：(1 − cos)(1 − cos) の試行関数で N_cr = 10.67π²D/a²（厳密 10.07）",
+  "statement": {
+   "tex": "四辺固定の1辺 $a$ の正方形の板を $x$ 方向に圧縮する．\n\\begin{enumerate}\n\\item エネルギーの式 $N_{cr}=\\frac{D\\int(\\nabla^2w)^2dA}{\\int w_x^2dA}$ を導け．\n\\item $w=\\left(1-\\cos\\frac{2\\pi x}a\\right)\\left(1-\\cos\\frac{2\\pi y}a\\right)$ で値を求めよ．\n\\item 厳密な値 $10.07\\frac{\\pi^2D}{a^2}$ より大きくなる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 曲げのエネルギーと圧縮力の仕事のつりあい　(2) $\\frac{32}3\\frac{\\pi^2D}{a^2}=10.67\\frac{\\pi^2D}{a^2}$　(3) 試行関数で変形を制限すると，系がかたくなる（上界）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) SymPy で積分した．"
+   }
+  ],
+  "idea": {
+   "tex": "原題は面内応力のある板の変分式だった．座屈荷重の近似に使った．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "リッツ法",
+   "板の座屈",
+   "上界"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-07-055",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ねじりの変分式で円形断面に試行関数 (R² − r²)² を使うとトルクは厳密の 2/3：変分法の近似は剛性を小さく見積もる",
+  "topic": "ねじりの変分式で円形断面に試行関数 (R² − r²)² を使うとトルクは厳密の 2/3：変分法の近似は剛性を小さく見積もる",
+  "statement": {
+   "tex": "プラントルの応力関数 $\\Phi$ の汎関数 $\\int\\left(\\frac12|\\nabla\\Phi|^2-2G\\tau\\Phi\\right)dA$ を考える．\n\\begin{enumerate}\n\\item 停留条件が $\\nabla^2\\Phi=-2G\\tau$ になることを示せ．\n\\item 円形断面で $\\Phi=c(R^2-r^2)$ では厳密解になることを確かめよ．\n\\item $\\Phi=c(R^2-r^2)^2$ でトルクを求め，厳密解と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 変分して部分積分　(2) $c=\\frac{G\\tau}2$　(3) 厳密の $\\frac23$（下界になる）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $c=\\frac{2I_1}{I_2}$，$T=\\frac{4I_1^2}{I_2}$（$G\\tau=1$）．"
+   }
+  ],
+  "idea": {
+   "tex": "原題は変分式を導いた．試行関数による誤差の向きを見た．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $c$：Gτ/2\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ねじりの変分式",
+   "試行関数",
+   "下界"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-07-056",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 2,
+  "minutes": 25,
+  "theme": "四辺固定の正方形板の振動のレイリー商：(1 − cos)(1 − cos) で λ² = 37.2（厳密 35.99，3.4% 高い）",
+  "topic": "四辺固定の正方形板の振動のレイリー商：(1 − cos)(1 − cos) で λ² = 37.2（厳密 35.99，3.4% 高い）",
+  "statement": {
+   "tex": "四辺固定の1辺 $a$ の正方形の板の基本振動数を $\\omega=\\frac{\\lambda^2}{a^2}\\sqrt{\\frac D{\\rho h}}$ と書く．\n\\begin{enumerate}\n\\item レイリー商を書け．\n\\item $w=\\left(1-\\cos\\frac{2\\pi x}a\\right)\\left(1-\\cos\\frac{2\\pi y}a\\right)$ で $\\lambda^2$ を求めよ．\n\\item 厳密な $35.99$ と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega^2=\\frac{D\\int(\\nabla^2w)^2}{\\rho h\\int w^2}$　(2) $37.2$　(3) $3.4$\\% 高い"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) SymPy で積分した．"
+   }
+  ],
+  "idea": {
+   "tex": "原題は変分式を導いた．数値の近似にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 37.2\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "レイリー法",
+   "板の振動",
+   "固定板"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "PM-07-007",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -1497,6 +2560,469 @@
   }
  },
  {
+  "id": "PM-07-057",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 3,
+  "minutes": 30,
+  "theme": "Klein模型の測地線と距離公式",
+  "topic": "Klein模型の測地線と距離公式",
+  "statement": {
+   "tex": "単位球 $r<1$ 上の計量\n\\[ ds^2=\\frac{d\\boldsymbol r^2}{1-r^2}+\\frac{(\\boldsymbol r\\cdot d\\boldsymbol r)^2}{(1-r^2)^2} \\]\n（3次元双曲空間の Beltrami–Klein 模型）を考える．運動量 $\\boldsymbol p$ に対し $\\boldsymbol M=\\boldsymbol p-\\boldsymbol r(\\boldsymbol p\\cdot\\boldsymbol r)$，$\\boldsymbol L=\\boldsymbol r\\times\\boldsymbol p$ とする．\n\\begin{enumerate}\n\\item 逆計量が $g^{ij}=(1-r^2)(\\delta_{ij}-r_ir_j)$ であることを示し，測地線のハミルトニアン $H=\\frac12g^{ij}p_ip_j$ が $\\frac12(\\boldsymbol M^2-\\boldsymbol L^2)$ に等しいことを示せ．また $\\dot{\\boldsymbol r}=(1-r^2)\\boldsymbol M$ を示し，$\\boldsymbol M$ が保存量であることを認めて測地線が直線であることを結論せよ．\n\\item 写像 $X=(1,\\boldsymbol r)/\\sqrt{1-r^2}$ が上の計量を Minkowski 空間 $\\mathbb R^{3,1}$ の双曲面 $-X_0^2+\\boldsymbol X^2=-1$ の誘導計量に移すことを用いて，2点 $\\boldsymbol a,\\boldsymbol b$ 間の距離 $d$ が\n\\[ \\cosh d=\\frac{1-\\boldsymbol a\\cdot\\boldsymbol b}{\\sqrt{(1-a^2)(1-b^2)}} \\]\nとなることを示せ．\n\\item $\\boldsymbol a=(0.3,-0.2,0.1)$，$\\boldsymbol b=(-0.5,0.4,0.6)$ の距離を数値で求めよ．また原点と $\\boldsymbol r$ の距離を $r$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) 証明（解説参照）．\n(3) $d\\approx1.6221$．原点からの距離 $\\operatorname{artanh}r=\\frac12\\ln\\frac{1+r}{1-r}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $g_{ij}=\\dfrac{\\delta_{ij}}{1-r^2}+\\dfrac{r_ir_j}{(1-r^2)^2}$．$g_{ij}g^{jk}=\\delta_{ik}-r_ir_k+\\dfrac{r_ir_k(1-r^2)}{1-r^2}=\\delta_{ik}$．\n$\\boldsymbol M^2=p^2-2(\\boldsymbol p\\cdot\\boldsymbol r)^2+r^2(\\boldsymbol p\\cdot\\boldsymbol r)^2$，$\\boldsymbol L^2=r^2p^2-(\\boldsymbol r\\cdot\\boldsymbol p)^2$．差は $p^2(1-r^2)-(\\boldsymbol p\\cdot\\boldsymbol r)^2(1-r^2)=g^{ij}p_ip_j$．\n$\\dot r_i=\\partial H/\\partial p_i=g^{ij}p_j=(1-r^2)(p_i-r_i\\,\\boldsymbol r\\cdot\\boldsymbol p)=(1-r^2)M_i$．$\\boldsymbol M$ が一定なら速度は常に定ベクトル $\\boldsymbol M$ に平行なので，軌道は（パラメータの付け方を除いて）直線．\n\n(2) $X_0=(1-r^2)^{-1/2}$，$\\boldsymbol X=\\boldsymbol r(1-r^2)^{-1/2}$ は $-X_0^2+\\boldsymbol X^2=\\dfrac{-1+r^2}{1-r^2}=-1$．$dX_0=\\dfrac{\\boldsymbol r\\cdot d\\boldsymbol r}{(1-r^2)^{3/2}}$，$d\\boldsymbol X=\\dfrac{d\\boldsymbol r}{(1-r^2)^{1/2}}+\\dfrac{\\boldsymbol r(\\boldsymbol r\\cdot d\\boldsymbol r)}{(1-r^2)^{3/2}}$ より\n\\[ -dX_0^2+d\\boldsymbol X^2=\\frac{d\\boldsymbol r^2}{1-r^2}+\\frac{(\\boldsymbol r\\cdot d\\boldsymbol r)^2}{(1-r^2)^2}\\Bigl(2+\\frac{r^2}{1-r^2}-\\frac{1}{1-r^2}\\Bigr)=\\frac{d\\boldsymbol r^2}{1-r^2}+\\frac{(\\boldsymbol r\\cdot d\\boldsymbol r)^2}{(1-r^2)^2}. \\]\n双曲面上の距離は $\\cosh d=-\\langle X_a,X_b\\rangle$（Lorentz 変換で $X_a=(1,\\boldsymbol 0)$ に移すと，$X_b=(\\cosh d,\\sinh d\\,\\boldsymbol n)$ と書け，$-\\langle X_a,X_b\\rangle=\\cosh d$ で，これは Lorentz 不変）．$-\\langle X_a,X_b\\rangle=\\dfrac{1-\\boldsymbol a\\cdot\\boldsymbol b}{\\sqrt{(1-a^2)(1-b^2)}}$．\n\n(3) $\\boldsymbol a\\cdot\\boldsymbol b=-0.15-0.08+0.06=-0.17$，$1-a^2=0.86$，$1-b^2=0.23$．$\\cosh d=1.17/\\sqrt{0.1978}=2.6307$，$d=\\operatorname{arccosh}2.6307\\approx1.6221$．（直線に沿った線素の数値積分でも $1.62215$，また直線と単位球面の交点を用いた交比の対数の半分でも同じ値．）原点と $\\boldsymbol r$ では $\\cosh d=1/\\sqrt{1-r^2}$ より $\\tanh d=r$，$d=\\operatorname{artanh}r$．"
+   }
+  ],
+  "idea": {
+   "tex": "Klein模型では測地線が直線となることを保存量Mから示し，双曲面模型への埋め込みでLorentz内積による距離公式を得る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "双曲空間",
+   "Klein模型",
+   "測地線",
+   "ハミルトニアン",
+   "双曲面模型"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-07-058",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 3,
+  "minutes": 35,
+  "theme": "円錐面上の測地線と自己交差",
+  "topic": "円錐面上の測地線と自己交差",
+  "statement": {
+   "tex": "半頂角 $\\alpha$（$0<\\alpha<\\pi/2$）の円錐面を，頂点からの母線に沿った距離 $r$ と方位角 $\\varphi$ で表すと，線素は $ds^2=dr^2+r^2\\sin^2\\alpha\\,d\\varphi^2$ である．\n\\begin{enumerate}\n\\item $\\varphi$ を独立変数とする変分問題として測地線を求め，$r(\\varphi)=\\dfrac{r_0}{\\cos\\left(\\sin\\alpha\\,(\\varphi-\\varphi_0)\\right)}$ となることを示せ．\n\\item 母線上の同じ距離 $r=1$ にあり，方位角が $\\pi$ だけ異なる2点を結ぶ最短距離を $\\alpha$ で表し，$\\alpha=30^\\circ$ の値を求めよ．\n\\item $\\sin\\alpha=1/5$ のとき，1本の（両方向に無限に延長した）測地線は何回自己交差するか．一般の $\\alpha$ についての交差回数の規則も与えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）\n(2) $2\\sin\\left(\\frac{\\pi}{2}\\sin\\alpha\\right)$，$\\alpha=30^\\circ$ で $\\sqrt2$\n(3) 2回．一般に $k<\\dfrac{1}{2\\sin\\alpha}$ を満たす正の整数 $k$ の個数．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $L=\\int\\sqrt{r'^2+r^2\\sin^2\\alpha}\\,d\\varphi$（$r'=dr/d\\varphi$）．被積分関数 $F$ は $\\varphi$ を陽に含まないので第一積分（ベルトラミの公式）\n\\[ F-r'\\frac{\\partial F}{\\partial r'}=\\frac{r^2\\sin^2\\alpha}{\\sqrt{r'^2+r^2\\sin^2\\alpha}}=r_0\\sin\\alpha\\quad(\\text{定数}) \\]\nをもつ．$r'^2=\\frac{r^2\\sin^2\\alpha\\,(r^2-r_0^2)}{r_0^2}$．$u=1/r$ とおくと $u'^2=\\sin^2\\alpha\\,(r_0^{-2}-u^2)$ で，解は $u=r_0^{-1}\\cos(\\sin\\alpha(\\varphi-\\varphi_0))$．よって $r=r_0/\\cos(\\sin\\alpha(\\varphi-\\varphi_0))$．これは円錐を切り開いた扇形（中心角 $2\\pi\\sin\\alpha$，平面極角 $\\psi=\\varphi\\sin\\alpha$）上の直線 $r\\cos\\psi=r_0$ にほかならない．\n(2) 展開図では2点は半径1，極角差 $\\pi\\sin\\alpha\\ (<\\pi)$ の位置にあり，最短距離は弦の長さ $2\\sin(\\frac\\pi2\\sin\\alpha)$．（逆回りも同じ角度差 $\\pi\\sin\\alpha$．）$\\alpha=30^\\circ$ では極角差 $\\pi/2$，距離 $\\sqrt2$（頂点を通る経路の長さ2より短い）．\n(3) 測地線上の点を展開図の極角 $\\psi\\in(-\\pi/2,\\pi/2)$（$\\psi_0=0$ が最接近点）で表すと $r=r_0/\\cos\\psi$，$\\varphi=\\psi/\\sin\\alpha$．自己交差は $\\psi_1\\ne\\psi_2$ で $r$ が等しく（$\\psi_2=-\\psi_1$）$\\varphi$ が $2\\pi$ の整数倍だけ異なる場合：\n\\[ \\frac{2\\psi_1}{\\sin\\alpha}=2\\pi k\\ \\Rightarrow\\ \\psi_1=\\pi k\\sin\\alpha<\\frac\\pi2\\iff k<\\frac1{2\\sin\\alpha}. \\]\n$\\sin\\alpha=1/5$ では $k<2.5$ より $k=1,2$ の2回（$\\psi_1=\\pi/5,\\ 2\\pi/5$）．"
+   }
+  ],
+  "idea": {
+   "tex": "円錐は展開すると平面なので測地線は直線．周期的な同一視が自己交差を生み，その回数は扇形の中心角で決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "測地線",
+   "変分法",
+   "ベルトラミの公式",
+   "円錐",
+   "微分幾何"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-07-059",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 3,
+  "minutes": 35,
+  "theme": "懸垂面（石鹸膜）の存在限界",
+  "topic": "懸垂面（石鹸膜）の存在限界",
+  "statement": {
+   "tex": "半径 $R$ の2つの同軸な円形リングを，間隔 $2h$ で平行に置き，その間に石鹸膜を張る．膜は回転対称で，表面積が停留する形をとるとする．軸を $y$ 軸，リングの中央を $y=0$ とし，膜の半径を $x(y)$ と書く．\n\\begin{enumerate}\n\\item 停留解は $x=a\\cosh(y/a)$ の形であることを変分法で示し，$a$ が満たす条件を $h,R$ で書け．\n\\item 解が存在するための $h/R$ の上限を求めよ（超越方程式の解を数値で）．\n\\item 上限ちょうどのとき，懸垂面の面積と2枚の円板（膜がリングの円盤状に分かれた状態）の面積の比を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R=a\\cosh(h/a)$．　(2) $u\\tanh u=1$ の解 $u_*\\approx1.1997$ を用いて $h/R<u_*/\\cosh u_*\\approx0.6627$（$2h/R<1.3255$）．　(3) 比はちょうど $u_*\\approx1.200$（懸垂面の方が大きい）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 面積 $A=\\int_{-h}^{h}2\\pi x\\sqrt{1+x'^2}\\,dy$．被積分関数 $L=x\\sqrt{1+x'^2}$ は $y$ を陽に含まないので第一積分 $L-x'\\partial L/\\partial x'=x/\\sqrt{1+x'^2}=a$（定数）．$x'=\\sqrt{x^2-a^2}/a$ を積分して $x=a\\cosh((y-b)/a)$，対称性から $b=0$．境界条件 $x(\\pm h)=R$ より $R=a\\cosh(h/a)$．\n\n(2) $u=h/a$ とおくと $h/R=u/\\cosh u$．与えられた $h/R$ に対して解 $u$ が存在するには $h/R\\le\\max_u u/\\cosh u$．$\\frac{d}{du}(u/\\cosh u)=0$ より $\\cosh u-u\\sinh u=0$，すなわち $u\\tanh u=1$．数値解 $u_*\\approx1.1997$，最大値 $u_*/\\cosh u_*\\approx0.6627$．よって $2h/R<1.3255$ で解があり，それを超えると膜は破れて2枚の円板に分かれる．\n\n(3) $A=2\\pi a\\int_{-h}^{h}\\cosh^2(y/a)\\,dy=\\pi a^2\\big(2u+\\sinh2u\\big)$．$a=R/\\cosh u$ を用いて\n\\[ \\frac{A}{2\\pi R^2}=\\frac{2u+2\\sinh u\\cosh u}{2\\cosh^2u}=\\frac{u}{\\cosh^2u}+\\tanh u . \\]\n臨界では $\\tanh u_*=1/u_*$，$1/\\cosh^2u_*=1-1/u_*^2$ を代入して $\\dfrac{A}{2\\pi R^2}=u_*-\\dfrac1{u_*}+\\dfrac1{u_*}=u_*\\approx1.200$．臨界点では懸垂面の面積は2円板より約20\\%大きく，すでに準安定状態である（両者が等しくなるのは $2h/R\\approx1.055$）．"
+   }
+  ],
+  "idea": {
+   "tex": "回転面最小面積問題の解（懸垂面）は境界条件次第で存在しない．臨界条件 u tanh u=1 から面積比が u* そのものになるという意外な結果が出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $R$：a cosh(h/a)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "変分法",
+   "オイラー・ラグランジュ方程式",
+   "懸垂面",
+   "石鹸膜",
+   "カテナリー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-07-060",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 3,
+  "minutes": 35,
+  "theme": "二つの滑車に掛けた鎖の懸垂線",
+  "topic": "二つの滑車に掛けた鎖の懸垂線",
+  "statement": {
+   "tex": "同じ高さにあり水平距離 $2a$ 離れた 2 つの小さな滑らかな滑車に，全長 $L$，線密度 $\\lambda$ の一様な鎖が掛けられ，両端は滑車から鉛直に垂れ下がっている（床には届かない）．重力加速度を $g$ とする．\n\\begin{enumerate}\n\\item 滑車間の鎖の形は，長さを固定した位置エネルギー最小化の変分問題で決まることを述べ，それが懸垂線 $y=c\\cosh(x/c)+y_0$（$x$ は滑車の中点から測る）となることを示せ．さらに，滑車が滑らかであることから，垂れ下がった両端の下端がちょうど高さ $y_0$（懸垂線の準線）にあることを示せ．\n\\item 平衡が存在するための $L$ の条件を求めよ．\n\\item $L$ が (2) の条件を等号なしで満たすとき，平衡は 2 つある．滑車間の部分を懸垂線（パラメータ $c'$）に保ったまま鎖を滑車上で滑らせる 1 パラメータの変形族を考え，どちらの平衡がこの変形に対して安定か判定せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照） (2) $L=2ce^{a/c}$ より $L\\ge2ea$ (3) $c>a$ の側（たるみの小さい方）が安定，$c<a$ の側は不安定"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 滑車間の鎖 $y(x)$ の位置エネルギー $\\lambda g\\int y\\sqrt{1+y'^2}dx$ を長さ $\\int\\sqrt{1+y'^2}dx$ 一定のもとで最小化する（未定乗数 $\\Lambda$）．被積分関数 $(y-\\Lambda)\\sqrt{1+y'^2}$ は $x$ を陽に含まないので第一積分 $(y-\\Lambda)/\\sqrt{1+y'^2}=c$ をもち，解は $y=c\\cosh(x/c)+y_0$（$y_0=\\Lambda$）．\n懸垂線の張力は $T=\\lambda g(y-y_0)$（水平成分 $\\lambda gc$，$T=\\lambda gc\\cosh(x/c)$）．滑らかな滑車では張力は滑車の両側で等しい．垂れ下がった部分の張力は滑車位置で $\\lambda g\\times$（垂れた長さ）なので，垂れた長さは $y_P-y_0$（$y_P$ は滑車の高さ）に等しく，下端はちょうど $y=y_0$ にある．\n(2) $y_0=0$ にとると，滑車は高さ $c\\cosh(a/c)$，滑車間の長さは $2c\\sinh(a/c)$，垂れた部分は各 $c\\cosh(a/c)$．よって\n\\[ L=2c\\sinh\\frac ac+2c\\cosh\\frac ac=2ce^{a/c}. \\]\n$g(c)=2ce^{a/c}$ は $g'(c)=2e^{a/c}(1-a/c)$ より $c=a$ で最小値 $2ea$ をとる．したがって平衡が存在するのは $L\\ge2ea$ のときに限る．鎖が短すぎると，どちらかへ滑り落ちてしまう．\n(3) 滑車を $y=0$ とし，滑車間の長さ $s=2c'\\sinh(a/c')$，垂れる長さ $h=(L-s)/2$ とする．位置エネルギーを $\\lambda g$ で割ると\n\\[ U(c')=c'a+c'^2\\sinh u\\cosh u-2c'^2\\cosh u\\sinh u-h^2,\\quad u=a/c'. \\]\nこれを微分して整理すると\n\\[ \\frac{dU}{dc'}=\\frac{ds}{dc'}\\left(h-c'\\cosh u\\right)=(\\sinh u-u\\cosh u)\\left(L-2c'e^{u}\\right). \\]\n$\\tanh u<u$ より第 1 因子は常に負．$L>2ea$ のとき $L-2c'e^{a/c'}$ は 2 根 $c_1<a<c_2$ の間で正，外側で負なので，$dU/dc'$ は $c'<c_1$ で正，$c_1<c'<c_2$ で負，$c'>c_2$ で正．よって $c_1$（たるみの大きい方）は $U$ の極大で不安定，$c_2$（たるみの小さい方）は極小でこの変形に対して安定である．（例：$L=8a$ では $c_1\\approx0.464a$，$c_2\\approx2.80a$．）"
+   }
+  ],
+  "idea": {
+   "tex": "懸垂線を変分で導くだけでなく，滑らかな滑車の条件から自由端が準線上に来ることを使い，鎖長に下限 2ea が存在すること，2 つの平衡の安定性が分かれることを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "懸垂線",
+   "変分法",
+   "未定乗数",
+   "準線",
+   "平衡の安定性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-07-061",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 3,
+  "minutes": 30,
+  "theme": "最速降下線が終点より下に潜る条件",
+  "topic": "最速降下線が終点より下に潜る条件",
+  "statement": {
+   "tex": "鉛直面内で，点 $A$（座標 $(0,h)$，$z$ 軸鉛直上向き）から静かに放した質点が，摩擦のない曲線 $z(x)$ に沿って重力（加速度 $g$）のもとで滑り，点 $B(X,0)$ に到達する．所要時間を最小にする曲線は，パラメータ $\\phi$ を用いて\n\\[ x=R(\\phi-\\sin\\phi),\\qquad z=h-R(1-\\cos\\phi) \\]\nのサイクロイドとなることが知られている（これを前提としてよい）．\n\\begin{enumerate}\n\\item $X=\\dfrac{\\pi}{2}h$ のとき $R$ と最短時間 $T$ を求め，$A$ と $B$ を結ぶ直線の斜面を滑る時間 $T_{\\rm line}$ との比 $T_{\\rm line}/T$ を求めよ．\n\\item $X=\\left(1+\\dfrac{3\\pi}{2}\\right)h$ のとき $R$ と最短時間 $T$ を求めよ．また最適経路の最下点は $B$ よりどれだけ低いか．\n\\item 最適経路が $B$ の高さより下を通るための $X/h$ の条件を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R=h/2$，$T=\\pi\\sqrt{h/(2g)}$，$T_{\\rm line}/T=\\dfrac{2}{\\pi}\\sqrt{1+\\pi^2/4}\\approx1.185$　(2) $R=h$，$T=\\dfrac{3\\pi}{2}\\sqrt{h/g}$，最下点は $B$ より $h$ だけ低い　(3) $X/h>\\pi/2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "エネルギー保存より速さは $v=\\sqrt{2g(h-z)}=\\sqrt{2gR(1-\\cos\\phi)}$．線素 $ds=R\\sqrt{(1-\\cos\\phi)^2+\\sin^2\\phi}\\,d\\phi=R\\sqrt{2(1-\\cos\\phi)}\\,d\\phi$．よって $dt=ds/v=\\sqrt{R/g}\\,d\\phi$，$A$ から $\\phi_B$ までの時間は $T=\\phi_B\\sqrt{R/g}$．\n終点条件は $R(\\phi_B-\\sin\\phi_B)=X$，$R(1-\\cos\\phi_B)=h$ で，比をとると $\\dfrac{\\phi_B-\\sin\\phi_B}{1-\\cos\\phi_B}=\\dfrac Xh$．左辺は $\\phi_B$ について単調増加．\n(1) $\\phi_B=\\pi$ とおくと左辺 $=\\pi/2$ で条件を満たす．$R=h/2$，$T=\\pi\\sqrt{h/(2g)}$．直線の長さ $L=\\sqrt{X^2+h^2}$，加速度 $gh/L$ より $T_{\\rm line}=\\sqrt{2L^2/(gh)}=L\\sqrt{2/(gh)}$．\n\\[ \\frac{T_{\\rm line}}{T}=\\frac{h\\sqrt{1+\\pi^2/4}\\sqrt{2/(gh)}}{\\pi\\sqrt{h/(2g)}}=\\frac2\\pi\\sqrt{1+\\frac{\\pi^2}4}\\approx1.185. \\]\n(2) $\\phi_B=3\\pi/2$ とおくと左辺 $=(3\\pi/2+1)/1$ で条件を満たす．$R=h/(1-\\cos\\frac{3\\pi}2)=h$，$T=\\frac{3\\pi}2\\sqrt{h/g}$．サイクロイドの最下点は $\\phi=\\pi$ で $z=h-2R=-h$，すなわち $B$ より $h$ だけ低い．質点はいったん $B$ より下まで潜って速度を稼ぎ，そこから登って $B$ に達する．\n(3) 最下点 $\\phi=\\pi$ が経路上（$\\phi_B>\\pi$）にあれば $B$ より下を通る．単調性より $\\phi_B>\\pi\\iff X/h>\\pi/2$．"
+   }
+  ],
+  "idea": {
+   "tex": "最速降下線のサイクロイドは終点で接線が水平になるとは限らず，水平距離が大きいと終点より下に潜ってから登る．所要時間はパラメータ角に比例．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) X/h>π/2"
+  },
+  "methods": [],
+  "tags": [
+   "最速降下線",
+   "サイクロイド",
+   "変分法",
+   "エネルギー保存"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-07-062",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 3,
+  "minutes": 35,
+  "theme": "燃料最小経路と到達可能距離の限界",
+  "topic": "燃料最小経路と到達可能距離の限界",
+  "statement": {
+   "tex": "地表 $y=0$ 上の2地点 $x=0$ と $x=L$ を，鉛直面内の滑らかな経路 $y(x)$（$y\\ge0$）で結んで飛ぶ．単位経路長あたりの燃料消費が $e^{-y/h}$ に比例する（$h>0$ は定数）とし，燃料総量 $S[y]=\\int e^{-y/h}\\,ds$ を最小化する．\n\\begin{enumerate}\n\\item 経路の水平からの傾き角を $\\psi(x)$（$y'=\\tan\\psi$）とする．オイラー・ラグランジュ方程式の第一積分を用いて $d\\psi/dx$ が一定であることを示し，極値経路 $y(x)$ を求めよ．このような経路が存在する $L$ の条件も求めよ．\n\\item 極値経路での燃料 $S^*$ と最高高度 $y_{\\max}$ を求めよ．\n\\item 「鉛直に高さ $Y$ まで上昇 → 水平に $L$ 進む → 鉛直に降下」という折れ線経路の燃料 $S_Y$ を求め，$Y\\to\\infty$ での値を求めよ．これと $S^*$ を比べ，$L$ が (1) の条件の境界に近づくときの振る舞いを論ぜよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $e^{-y/h}\\cos\\psi=C$ を微分して $d\\psi/dx=-1/h$；$y=h\\ln\\dfrac{\\cos[(x-L/2)/h]}{\\cos[L/(2h)]}$，条件 $L<\\pi h$　(2) $S^*=2h\\sin\\dfrac{L}{2h}$，$y_{\\max}=-h\\ln\\cos\\dfrac{L}{2h}$　(3) $S_Y=2h(1-e^{-Y/h})+Le^{-Y/h}\\to2h$；$S^*<2h$ で，$L\\to\\pi h$ で $S^*\\to2h$，$y_{\\max}\\to\\infty$（極値経路が無限遠への上昇経路に連続的につながる）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $F(y,y')=e^{-y/h}\\sqrt{1+y'^2}$ は $x$ を陽に含まないので $F-y'\\partial F/\\partial y'$ が保存：\n\\[ F-y'\\frac{\\partial F}{\\partial y'}=\\frac{e^{-y/h}}{\\sqrt{1+y'^2}}=e^{-y/h}\\cos\\psi=C. \\]\n$x$ で微分すると $-\\frac{y'}{h}e^{-y/h}\\cos\\psi-e^{-y/h}\\sin\\psi\\,\\psi'=0$．$y'=\\tan\\psi$ を代入して $-\\frac1h\\sin\\psi-\\sin\\psi\\,\\psi'=0$，よって（$\\sin\\psi\\ne0$ の点で，連続性から全域で）\n\\[ \\frac{d\\psi}{dx}=-\\frac1h,\\qquad \\psi=\\frac{L/2-x}{h} \\]\n（対称性から $x=L/2$ で $\\psi=0$）．$y'=\\tan\\frac{L/2-x}{h}$ を $y(0)=0$ で積分して\n\\[ y(x)=h\\ln\\frac{\\cos[(x-L/2)/h]}{\\cos[L/(2h)]}. \\]\n離陸時の傾き $\\psi(0)=L/(2h)$ は $\\pi/2$ 未満でなければならないので $L<\\pi h$．\n(2) 経路上 $e^{-y/h}=C/\\cos\\psi$，$ds=dx/\\cos\\psi$ なので\n\\[ S^*=\\int_0^L\\frac{C}{\\cos^2\\psi}dx=Ch\\left[\\tan\\psi\\right]_{\\psi=-L/2h}^{L/2h}=2Ch\\tan\\frac{L}{2h}. \\]\n頂点（$\\psi=0$）で $C=e^{-y_{\\max}/h}=\\cos\\frac{L}{2h}$ なので\n\\[ S^*=2h\\sin\\frac{L}{2h},\\qquad y_{\\max}=-h\\ln\\cos\\frac{L}{2h}. \\]\n（$L\\ll h$ では $S^*\\simeq L$ で直線飛行と一致．）\n(3) 上昇と降下はそれぞれ $\\int_0^Ye^{-y/h}dy=h(1-e^{-Y/h})$，水平部分は $Le^{-Y/h}$：\n\\[ S_Y=2h(1-e^{-Y/h})+Le^{-Y/h}\\ \\xrightarrow{Y\\to\\infty}\\ 2h. \\]\n$L<\\pi h$ では $S^*=2h\\sin\\frac{L}{2h}<2h$ で極値経路の方が有利．$L\\to\\pi h-0$ で $S^*\\to2h$，$y_{\\max}\\to\\infty$ となり，極値経路は「無限の高さまで上がって降りる」経路に連続的に移行する．$L\\ge\\pi h$ では滑らかな極値経路は存在せず，燃料は $2h$ に（到達はしないが）いくらでも近づけるだけになる．$2h$ は距離 $L$ によらない上限である．"
+   }
+  ],
+  "idea": {
+   "tex": "高度とともに減衰する重みの測地線問題は，傾き角が水平距離に比例して一様に回転するという単純な構造をもち，最小燃料 $2h\\sin(L/2h)$ と「無限上昇」の極限 $2h$ との比較から到達距離の臨界値 $\\pi h$ が現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "変分法",
+   "ベルトラミの恒等式",
+   "第一積分",
+   "測地線",
+   "最適経路"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-07-063",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 3,
+  "minutes": 30,
+  "theme": "球面上の大円の弧は π を超えると最短でない（共役点）",
+  "topic": "球面上の大円の弧は π を超えると最短でない（共役点）",
+  "statement": {
+   "tex": "単位球面の赤道に沿った弧（長さ $\\ell$）の近くの曲線を $\\theta=\\frac\\pi2+\\epsilon\\eta(s)$ で表す．\n\\begin{enumerate}\n\\item 長さの第2変分が $\\frac{\\epsilon^2}2\\int_0^\\ell(\\eta'^2-\\eta^2)ds$ に比例することを示せ．\n\\item $\\eta=\\sin(\\pi s/\\ell)$ を代入し，$\\ell>\\pi$ で負になることを示せ．\n\\item その意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\sqrt{\\theta'^2+\\sin^2\\theta}$ を2次まで展開　(2) $\\frac\\ell2\\left(\\frac{\\pi^2}{\\ell^2}-1\\right)<0$　(3) $s=\\pi$ に共役点があり，それを超える大円の弧は極小でない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\sin^2\\theta\\approx1-\\epsilon^2\\eta^2$．"
+   }
+  ],
+  "idea": {
+   "tex": "第2変分の符号はパラメータの取り方と区間の長さに依存する．原題の議論を，共役点の具体的な計算にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "第2変分",
+   "ヤコビ場",
+   "共役点",
+   "測地線"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-07-064",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 3,
+  "minutes": 30,
+  "theme": "速さが深さに比例して増える媒質の地震波：射線は円弧で x₁ = 2z₀cot θ₀，地表のエネルギー分布 1/(1 + x²/4z₀²)",
+  "topic": "速さが深さに比例して増える媒質の地震波：射線は円弧で x₁ = 2z₀cot θ₀，地表のエネルギー分布 1/(1 + x²/4z₀²)",
+  "statement": {
+   "tex": "速さ $v=v_0(1+z/z_0)$（$z$ は深さ）の媒質で，地表の線源から鉛直と角 $\\theta_0$ で出た波を考える．\n\\begin{enumerate}\n\\item 射線が中心の深さ $-z_0$ の円弧であることを示し，地表に戻る距離を求めよ．\n\\item $\\theta_0=30^\\circ$ の値を求めよ．\n\\item $\\theta_0$ について一様に放出されたエネルギー $E$ が完全に吸収されるとき，地表の単位長さあたりのエネルギーを求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $x_1=2z_0\\cot\\theta_0$　(2) $3.46z_0$　(3) $\\varepsilon(x)=\\frac{E}{\\pi z_0}\\frac1{1+x^2/4z_0^2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) スネルの法則 $\\frac{\\sin\\theta}v=$ 一定で曲率半径 $\\frac{z_0+z}{\\sin\\theta}$ 一定．\n\n(3) $\\varepsilon=\\frac{2E}\\pi\\left|\\frac{d\\theta}{dx}\\right|$，$\\frac{dx}{d\\theta}=-\\frac{2z_0}{\\sin^2\\theta}$．"
+   }
+  ],
+  "idea": {
+   "tex": "速さが線形に変わると射線は円になる．原題の導出を，エネルギー分布まで具体化した．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "屈折",
+   "射線",
+   "スネルの法則",
+   "地震波"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-07-065",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 3,
+  "minutes": 35,
+  "theme": "放物線の引張を受ける正方形板の近似解：中央の σ_x は 0.83S（荷重の中央値 S より小さく，応力が一様化する）",
+  "topic": "放物線の引張を受ける正方形板の近似解：中央の σ_x は 0.83S（荷重の中央値 S より小さく，応力が一様化する）",
+  "statement": {
+   "tex": "$|x|\\le a$，$|y|\\le b$ の板で $x=\\pm a$ に $\\sigma_x=S\\left(1-\\frac{y^2}{b^2}\\right)$ がかかる．\n\\begin{enumerate}\n\\item $\\phi_0=\\frac S2y^2\\left(1-\\frac{y^2}{6b^2}\\right)$ が境界条件を満たすことを確かめよ．\n\\item $\\phi=\\phi_0+C(x^2-a^2)^2(y^2-b^2)^2$ として $\\int[\\phi_{xx}^2+\\phi_{yy}^2+2\\phi_{xy}^2]$ を最小にする $C$ を $a=b$ で求めよ．\n\\item 中央の $\\sigma_x$ を求め，その意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\sigma_x=\\phi_{yy}=S\\left(1-\\frac{y^2}{b^2}\\right)$，他は $0$　(2) $C=\\frac{49S}{1152a^6}$　(3) $\\frac{239}{288}S=0.83S$．内部で応力が平均（$\\frac23S$）の方へ広がる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) SymPy で積分して解いた．"
+   }
+  ],
+  "idea": {
+   "tex": "原題は長方形の近似解だった．正方形で数値を出した．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $C$：49S/(1152a^6)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "平面応力",
+   "リッツ法",
+   "応力関数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "PM-07-010",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -1647,6 +3173,58 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-07-066",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-86",
+  "level": 4,
+  "minutes": 40,
+  "theme": "変分ガウス法による呼吸振動と線形ランプの残留エネルギー",
+  "topic": "変分ガウス法による呼吸振動と線形ランプの残留エネルギー",
+  "statement": {
+   "tex": "無次元化した1次元グロス・ピタエフスキー方程式\n\\[ i\\partial_t\\psi=-\\frac12\\partial_x^2\\psi+\\left[\\frac12x^2+U(t)|\\psi|^2\\right]\\psi,\\qquad \\int|\\psi|^2dx=1 \\]\nを，試行関数 $\\psi=(\\sqrt\\pi\\,\\sigma)^{-1/2}\\exp\\!\\left(-\\dfrac{x^2}{2\\sigma^2}-i\\beta x^2\\right)$（$\\sigma(t),\\beta(t)$ は実）で近似する．ラグランジアンは $L=\\frac i2\\int(\\psi^*\\partial_t\\psi-\\psi\\partial_t\\psi^*)dx-E[\\psi]$，$E=\\int\\left[\\frac12|\\partial_x\\psi|^2+\\frac12x^2|\\psi|^2+\\frac U2|\\psi|^4\\right]dx$ である．\n\\begin{enumerate}\n\\item $L(\\sigma,\\dot\\sigma,\\beta,\\dot\\beta)$ を求め，オイラー・ラグランジュ方程式から $\\beta$ を消去して $\\ddot\\sigma=\\dfrac{1}{\\sigma^3}-\\sigma+\\dfrac{U}{\\sqrt{2\\pi}\\,\\sigma^2}$ を導け．\n\\item $U$ を一定としたとき，平衡幅 $\\sigma_0$ のまわりの微小振動（呼吸モード）の角振動数 $\\omega_B$ を $\\sigma_0$ だけで表せ．$U=0$ と $U\\to\\infty$ の極限値も述べよ．\n\\item $t<0$ で $U=U_i$ の基底状態（平衡 $\\sigma_0$）にあった系に，$0\\le t\\le\\tau$ で $U(t)=U_i+\\delta U\\,t/\\tau$ と線形に変え，$t>\\tau$ で $U_f=U_i+\\delta U$ に保つ．$|\\delta U|$ が小さい線形近似の範囲で，残留エネルギー $Q(\\tau)$（ランプ後のエネルギーから $U_f$ での平衡エネルギーを引いたもの）と瞬間的変化の場合 $Q(0)$ の比 $Q(\\tau)/Q(0)$ を求め，$Q$ が厳密にゼロになる $\\tau$ を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L=\\frac12\\dot\\beta\\sigma^2-\\beta^2\\sigma^2-\\frac{1}{4\\sigma^2}-\\frac{\\sigma^2}{4}-\\frac{U}{2\\sqrt{2\\pi}\\sigma}$，$\\beta=-\\dot\\sigma/(2\\sigma)$ から与式．　(2) $\\omega_B=\\sqrt{3+\\sigma_0^{-4}}$；$U=0$ で $2$，$U\\to\\infty$ で $\\sqrt3$．　(3) $Q(\\tau)/Q(0)=\\left[\\dfrac{\\sin(\\omega_B\\tau/2)}{\\omega_B\\tau/2}\\right]^2$，$\\tau=2\\pi n/\\omega_B$（$n=1,2,\\dots$）で $Q=0$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $|\\psi|^2=(\\sqrt\\pi\\sigma)^{-1}e^{-x^2/\\sigma^2}$ で $\\langle x^2\\rangle=\\sigma^2/2$．位相 $-\\beta x^2$ の時間微分から $\\frac i2\\int(\\psi^*\\dot\\psi-\\text{c.c.})=\\dot\\beta\\langle x^2\\rangle=\\frac12\\dot\\beta\\sigma^2$（$\\sigma$ の時間変化による実部は打ち消す）．$\\partial_x\\psi=(-x/\\sigma^2-2i\\beta x)\\psi$ より運動エネルギー $\\frac12\\langle x^2\\rangle(\\sigma^{-4}+4\\beta^2)=\\frac{1}{4\\sigma^2}+\\beta^2\\sigma^2$，ポテンシャル $\\sigma^2/4$，$\\int|\\psi|^4=1/(\\sqrt{2\\pi}\\sigma)$ より相互作用 $U/(2\\sqrt{2\\pi}\\sigma)$．よって\n\\[ L=\\tfrac12\\dot\\beta\\sigma^2-\\beta^2\\sigma^2-\\tfrac{1}{4\\sigma^2}-\\tfrac{\\sigma^2}{4}-\\tfrac{U}{2\\sqrt{2\\pi}\\sigma}. \\]\n$\\beta$ の方程式：$\\frac{d}{dt}(\\sigma^2/2)=-2\\beta\\sigma^2$ より $\\beta=-\\dot\\sigma/(2\\sigma)$．$\\sigma$ の方程式：$\\dot\\beta\\sigma-2\\beta^2\\sigma+\\frac{1}{2\\sigma^3}-\\frac\\sigma2+\\frac{U}{2\\sqrt{2\\pi}\\sigma^2}=0$．$\\dot\\beta=-(\\ddot\\sigma\\sigma-\\dot\\sigma^2)/(2\\sigma^2)$ を入れると $\\dot\\sigma^2$ の項が消え，$\\ddot\\sigma=\\sigma^{-3}-\\sigma+U/(\\sqrt{2\\pi}\\sigma^2)$．これは質量 $1/2$ の粒子がポテンシャル $V(\\sigma)=\\frac{1}{4\\sigma^2}+\\frac{\\sigma^2}{4}+\\frac{U}{2\\sqrt{2\\pi}\\sigma}$ 中を動く運動で，エネルギーは $E=\\dot\\sigma^2/4+V(\\sigma)$．\n(2) $f(\\sigma)=\\sigma^{-3}-\\sigma+c\\sigma^{-2}$（$c=U/\\sqrt{2\\pi}$）．平衡条件から $c=\\sigma_0^3-\\sigma_0^{-1}$．$\\omega_B^2=-f'(\\sigma_0)=3\\sigma_0^{-4}+1+2c\\sigma_0^{-3}=3\\sigma_0^{-4}+1+2-2\\sigma_0^{-4}=3+\\sigma_0^{-4}$．$U=0$ では $\\sigma_0=1$ で $\\omega_B=2$（調和振動子の $2\\omega$），$U\\to\\infty$ では $\\sigma_0\\to\\infty$ で $\\omega_B\\to\\sqrt3$（1次元トーマス・フェルミ極限）．\n(3) 平衡位置は $c$ に比例してずれる：$\\sigma_{\\rm eq}(t)=\\sigma_0+\\chi\\,\\delta c\\,s(t)$（$s=t/\\tau$ を $[0,1]$ に制限，$\\chi$ は定数）．偏差 $\\xi=\\sigma-\\sigma_{\\rm eq,f}$ の線形化方程式は $\\ddot\\eta+\\omega_B^2\\eta=-\\ddot\\sigma_{\\rm eq}$（$\\eta=\\sigma-\\sigma_{\\rm eq}(t)$）．$\\dot\\sigma_{\\rm eq}=\\chi\\delta c/\\tau$ が $0<t<\\tau$ で一定なので，その間 $\\eta$ は $\\eta=-\\frac{\\chi\\delta c}{\\omega_B\\tau}\\sin\\omega_Bt$（$\\eta(0)=\\dot\\eta(0)=0$ を満たし，$\\dot\\sigma(0)=0$）．$t=\\tau$ 以降は自由振動で，振動の複素振幅は $A=\\int_0^\\tau\\dot\\sigma_{\\rm eq}e^{-i\\omega_Bt}dt$ に比例し $|A|=\\chi\\delta c\\left|\\frac{\\sin(\\omega_B\\tau/2)}{\\omega_B\\tau/2}\\right|$．残留エネルギーは振幅の2乗に比例し（$Q=\\frac14\\omega_B^2|A|^2$），瞬間変化 $\\tau\\to0$ では $|A|=\\chi\\delta c$．よって\n\\[ \\frac{Q(\\tau)}{Q(0)}=\\left[\\frac{\\sin(\\omega_B\\tau/2)}{\\omega_B\\tau/2}\\right]^2 , \\]\n$\\tau=2\\pi n/\\omega_B$ でランプ中の振動がちょうど整数周期となり，$t=\\tau$ で $\\sigma=\\sigma_{\\rm eq,f}$，$\\dot\\sigma=0$ に戻るため $Q=0$．大きな $\\tau$ では包絡線が $4/(\\omega_B\\tau)^2$ で減衰する（準断熱）．"
+   }
+  ],
+  "idea": {
+   "tex": "変分ガウス法で非線形方程式を有効粒子の運動に落とし，呼吸モード振動数 √(3+σ0^-4) と，線形ランプの残留エネルギーが sinc² で振動して特定の τ で消えることを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "グロス・ピタエフスキー方程式",
+   "変分法",
+   "呼吸モード",
+   "準断熱",
+   "残留エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false

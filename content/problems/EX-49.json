@@ -670,6 +670,111 @@
   }
  },
  {
+  "id": "EX-02-022",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-49",
+  "level": 2,
+  "minutes": 30,
+  "theme": "誤差逆伝播と隠れ層の対称性",
+  "topic": "誤差逆伝播と隠れ層の対称性",
+  "statement": {
+   "tex": "2入力・隠れユニット2個・1出力の多層パーセプトロン\n\\[ h_k=\\sigma\\Big(\\sum_jW_{kj}x_j+b_k\\Big),\\quad \\hat y=\\sigma\\Big(\\sum_kv_kh_k+c\\Big),\\quad E=\\tfrac12(\\hat y-t)^2 \\]\n（$\\sigma(u)=1/(1+e^{-u})$）を考える．\n\\begin{enumerate}\n\\item 誤差逆伝播法により $\\partial E/\\partial c,\\ \\partial E/\\partial v_k,\\ \\partial E/\\partial W_{kj}$ を求めよ．\n\\item すべてのパラメータを $0$ で初期化し，入力 $x=(1,0)$，目標 $t=1$ で勾配を計算せよ．学習率 $\\eta=1$ で1回更新した後の勾配 $\\partial E/\\partial W_{k1}$，$\\partial E/\\partial v_k$ も求めよ．\n\\item 2つの隠れユニットのパラメータが等しい初期値から始めると，どのような訓練データに対しても勾配降下の間ずっと両者が等しいままであることを示し，排他的論理和（XOR）がこの初期値からは学習できないことを説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\delta=(\\hat y-t)\\hat y(1-\\hat y)$；$\\partial_cE=\\delta$，$\\partial_{v_k}E=\\delta h_k$，$\\partial_{W_{kj}}E=\\delta v_kh_k(1-h_k)x_j$．\n(2) 初期：$\\partial_cE=-0.125$，$\\partial_{v_k}E=-0.0625$，$\\partial_{W}E=0$．1回後：$\\partial_{v_k}E\\approx-0.05616$，$\\partial_{W_{k1}}E\\approx-0.001755$．\n(3) 証明（解説参照）：実質1個の隠れユニットとなり線形分離不能な XOR は表現できない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} 出力の前活性を $a=\\sum_kv_kh_k+c$ とすると $\\partial E/\\partial a=(\\hat y-t)\\sigma'(a)=(\\hat y-t)\\hat y(1-\\hat y)\\equiv\\delta$．よって\n\\[ \\frac{\\partial E}{\\partial c}=\\delta,\\quad \\frac{\\partial E}{\\partial v_k}=\\delta h_k,\\quad \\frac{\\partial E}{\\partial W_{kj}}=\\delta v_k\\,h_k(1-h_k)\\,x_j,\\quad \\frac{\\partial E}{\\partial b_k}=\\delta v_kh_k(1-h_k). \\]\n\n\\textbf{(2)} 全て $0$：$h_k=\\sigma(0)=0.5$，$a=0$，$\\hat y=0.5$．$\\delta=(0.5-1)\\cdot0.25=-0.125$．$\\partial_cE=-0.125$，$\\partial_{v_k}E=-0.0625$，$v_k=0$ なので $\\partial_{W_{kj}}E=\\partial_{b_k}E=0$．第1層は最初のステップでは動かない．\n$\\eta=1$ で更新：$c=0.125$，$v_k=0.0625$，$W,b$ は $0$ のまま．$h_k=0.5$，$a=2\\times0.0625\\times0.5+0.125=0.1875$，$\\hat y=\\sigma(0.1875)=0.54674$．$\\delta=(-0.45326)(0.54674)(0.45326)=-0.11233$．\n$\\partial_{v_k}E=\\delta\\times0.5=-0.05616$，$\\partial_{W_{k1}}E=\\delta\\times0.0625\\times0.25\\times1=-0.001755$（$\\partial_{W_{k2}}E=0$）．両隠れユニットで同じ値．\n\n\\textbf{(3)} 帰納法．時刻 $n$ で $W_{1j}=W_{2j}$，$b_1=b_2$，$v_1=v_2$ とする．任意の入力に対し $h_1=h_2$ で，(1)の式から $\\partial E/\\partial v_1=\\partial E/\\partial v_2$，$\\partial E/\\partial W_{1j}=\\partial E/\\partial W_{2j}$，$\\partial E/\\partial b_1=\\partial E/\\partial b_2$．データ全体で和をとっても等しいので，更新後も等式が保たれる．したがってネットワークは常に $\\hat y=\\sigma(2vh+c)$，$h=\\sigma(W_1\\cdot x+b_1)$ と同値で，出力は $W_1\\cdot x$ の単調関数になる．出力の等高線は直線 $W_1\\cdot x=\\text{const}$ なので，$(0,0),(1,1)$ と $(1,0),(0,1)$ を分ける XOR は表現できない．対称性を破るランダム初期化が必要な理由である．"
+   }
+  ],
+  "idea": {
+   "tex": "隠れユニットを同一に初期化すると逆伝播の勾配も同一になり，対称性が永久に保存されて表現力が隠れ1個分に退化する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "誤差逆伝播",
+   "多層パーセプトロン",
+   "対称性の破れ",
+   "初期化",
+   "XOR"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-02-023",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-49",
+  "level": 2,
+  "minutes": 25,
+  "theme": "3点からの軌道外挿と雑音増幅",
+  "topic": "3点からの軌道外挿と雑音増幅",
+  "statement": {
+   "tex": "ペナルティマークを原点とし，ゴール面を $x=11\\ \\mathrm{m}$ とする．蹴られたボール中心の位置が高速カメラで次のように測定された（単位 m）．\n\\[ t=0:\\ (0,\\,0,\\,0.11),\\quad t=0.04\\ \\mathrm{s}:\\ (1.10,\\,-0.36,\\,0.38),\\quad t=0.08\\ \\mathrm{s}:\\ (2.18,\\,-0.70,\\,0.63). \\]\nボールの加速度（重力・抗力・マグヌス力の合計）は飛行中一定とみなす．\n\\begin{enumerate}\n\\item 3 点から初速度ベクトルと加速度ベクトルを求め，ボールがゴール面に達する時刻と，そのときの $(y,z)$ を求めよ．\n\\item 各測定点の $y,z$ 座標に独立な誤差（標準偏差 $\\sigma=1.0\\ \\mathrm{cm}$）があるとき，到達時刻を (1) の値に固定して，予測される $y$ の標準偏差を求めよ．\n\\item 加速度を無視し，後の 2 点から求めた速度で等速直線外挿した場合（到達時刻は同じく (1) の値に固定），$y$ の予測の標準偏差と系統誤差（(1) の予測とのずれ）を求め，どちらの方法がよいか論ぜよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\boldsymbol v_0=(27.75,-9.25,7.00)\\ \\mathrm{m/s}$，$\\boldsymbol a=(-12.5,12.5,-12.5)\\ \\mathrm{m/s^2}$，$t=0.44\\ \\mathrm{s}$，$(y,z)=(-2.86,\\,1.98)$　(2) $\\sigma_y=\\sqrt{45^2+99^2+55^2}\\,\\sigma\\approx1.22\\ \\mathrm{m}$　(3) $\\sigma_y\\approx13\\ \\mathrm{cm}$，系統誤差約 $0.9\\ \\mathrm{m}$；全体の誤差は等速外挿の方が小さい（ただしバイアスがある）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$\\Delta=0.04\\ \\mathrm{s}$．\n\\begin{enumerate}\n\\item 2 次の差分により $\\boldsymbol a=(\\boldsymbol r_0-2\\boldsymbol r_1+\\boldsymbol r_2)/\\Delta^2=(-12.5,\\,12.5,\\,-12.5)$，$\\boldsymbol v_0=(-3\\boldsymbol r_0+4\\boldsymbol r_1-\\boldsymbol r_2)/(2\\Delta)=(27.75,\\,-9.25,\\,7.00)$．$x$：$27.75t-6.25t^2=11$ を解いて $t=0.44\\ \\mathrm{s}$（小さい方の根）．$y=-9.25(0.44)+6.25(0.44)^2=-2.86$，$z=0.11+7.00(0.44)-6.25(0.44)^2=1.98$．\n\\item 予測値は 3 点を通る 2 次式の外挿で，$s=t/\\Delta=11$ とするとラグランジュ係数を用いて $y(t)=L_0y_0+L_1y_1+L_2y_2$，\n\\[ L_0=\\tfrac{(s-1)(s-2)}{2}=45,\\quad L_1=-s(s-2)=-99,\\quad L_2=\\tfrac{s(s-1)}{2}=55. \\]\nよって $\\sigma_y=\\sigma\\sqrt{45^2+99^2+55^2}=121.9\\,\\sigma=1.22\\ \\mathrm{m}$．観測区間の 5.5 倍先への 2 次外挿は雑音を約 120 倍に増幅する．\n\\item $y=y_2+(y_2-y_1)(s-2)$ の係数は $(s-1,\\,-(s-2))=(10,-9)$ なので $\\sigma_y=\\sqrt{181}\\,\\sigma=13.5\\ \\mathrm{cm}$．予測値は $-0.70-0.34\\times9=-3.76$ で，(1) との差は $0.90\\ \\mathrm{m}$（$=\\tfrac12a_y(t-\\Delta)(t-2\\Delta)=6.25\\times0.40\\times0.36$）．平均二乗誤差では等速外挿（約 $0.91\\ \\mathrm{m}$）の方が 2 次外挿（$1.22\\ \\mathrm{m}$）より小さい．実用上は，加速度を 3 点から推定せず物理的な事前知識（重力と典型的なマグヌス加速度の大きさ）で拘束するのがよい．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "3点からの2次外挿の予測は観測値のラグランジュ係数による線形結合で，遠方への外挿では係数が二次関数的に増大し測定誤差を100倍以上に増幅する．加速度を捨てる方がバイアスを入れても総誤差が小さいことがある．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "外挿",
+   "誤差伝播",
+   "ラグランジュ補間",
+   "差分",
+   "マグヌス効果",
+   "バイアス分散"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "EX-02-011",
   "schema": "lemma.problem/1",
   "kind": "written",

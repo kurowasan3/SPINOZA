@@ -139,7 +139,57 @@ VF = {
     ('canonical-hj', 'QM-42'): ('S', '量子力学のユニタリ変換'), ('variational-method', 'EM-91'): ('X', '軌道が懸垂線の形になるだけ（変分法は使わない）'),
     ('separation-of-variables', 'AM-21'): ('O', 'ハミルトン＝ヤコビの主関数の分離'), ('partition-function', 'QM-47'): ('S', '殻構造の状態の数え上げ'),
     ('multipole-expansion', 'QM-121'): ('O', '超微細構造の四重極定数'),
+    # v0.13：既存の問題を含む組で、科目の判定（V13）と分野の実情が違うもの
+    ('energy-conservation', 'EM-119'): ('O', '回路のエネルギー収支（充放電・損失）'),
+    ('gaussian-integral', 'NU-59'): ('O', 'ガウス型の電荷分布の積分'),
 }
+# v0.13（2026-12-12）：問題を 8,551 問足したあと、新しく「外れている」側に入ったカード × 科目の判定（Claude による判定。人の確認ではない）。
+# 理由を書いていない O は「解法の手順がその分野の問題にも当てはまる（分野をまたぐ利用）」
+V13 = {
+    'angular-momentum-conservation': {'QF': 'S 弦のレッジェ軌跡など、角運動量そのものの計算', 'SM': 'S 角運動量のゆらぎ（統計）', 'SS': 'S 渦糸の角運動量'},
+    'biot-savart-ampere': {'GR': 'S 重力磁気の類推'},
+    'boundary-conditions': {'AM': 'O', 'EM': 'S プラズマ層のトンネル透過（接続条件は一部）', 'PM': 'S 周期境界のスペクトル', 'QF': 'O', 'QM': 'O'},
+    'canonical-hj': {'AS': 'S リウヴィルの定理（分布関数の自由伝播）', 'QM': 'S 作用変数と量子の対応'},
+    'complex-amplitude': {'AS': 'X Q値（反応のエネルギー）のタグ', 'BP': 'S 感染症モデルの減衰振動', 'EM': 'X Q値・共振のタグ（静電・静磁の問題）',
+                          'PM': 'O', 'RQ': 'X 平面波・干渉のタグ', 'SS': 'X 干渉のタグ（バンドギャップ）', 'TD': 'S 熱波の減衰振動'},
+    'constraints': {'EM': 'S 転がり条件だけ', 'EX': 'X 転がりのタグ（データ処理）', 'GR': 'X アインシュタイン方程式の拘束条件（別の概念）', 'ME': 'O', 'X': 'O'},
+    'coordinate-choice': {'AM': 'O', 'AS': 'S 座標変換のタグ（宇宙論の距離）', 'GR': 'S 計量の座標変換', 'ME': 'O', 'QM': 'O'},
+    'dimensional-analysis': {k: 'O' for k in ('AS', 'CM', 'EM', 'GR', 'ME', 'PP', 'QF', 'SR', 'SS', 'TD')},
+    'energy-conservation': {'AS': 'O', 'CM': 'O', 'EM': 'S 放射のエネルギー収支', 'GR': 'O', 'PM': 'O', 'TD': 'S 静電エネルギーと熱力学', 'WV': 'O'},
+    'equation-of-motion': {'AM': 'O', 'PP': 'X 場の理論で「運動方程式で演算子を消す」（別の意味）', 'QF': 'X 場の再定義・運動方程式による消去（別の意味）'},
+    'faraday-law': {'EM': 'O', 'EX': 'O', 'SS': 'O'},
+    'find-conserved': {'AM': 'O', 'AS': 'S 相似解の保存則', 'BP': 'O', 'GR': 'O', 'ME': 'O', 'PM': 'S 第一積分の計算', 'PP': 'O', 'QF': 'S 交換関係のタグ', 'WV': 'S 保存則のタグ'},
+    'first-law-thermo': {'GR': 'S ブラックホールの熱容量', 'QF': 'S 比熱のタグ（状態数）', 'SR': 'X 自由膨張のタグ（流体の連続の式）'},
+    'fourier-analysis': {k: 'O' for k in ('BP', 'CM', 'EM', 'EX', 'ME', 'PM', 'QF', 'QM', 'SM', 'SS')},
+    'free-body': {'EM': 'O', 'QF': 'X 弦・ブレーンの張力（別の意味）', 'SR': 'S 回転リングの応力', 'TD': 'S 力のつり合いだけ'},
+    'gauss-law': {'AS': 'O', 'GR': 'S 球殻の時空', 'SS': 'O', 'TD': 'S 球殻・誘電体のタグ（熱伝導・熱力学）'},
+    'gaussian-integral': {'AS': 'S マクスウェル分布のタグ', 'EM': 'S 分布のタグ', 'GR': 'O', 'NU': 'S ガウス型の電荷分布', 'PM': 'O', 'QM': 'O', 'SM': 'O', 'WV': 'O'},
+    'green-function': {'BP': 'O', 'GR': 'S デルタ関数のタグ', 'PM': 'O', 'QF': 'O', 'SM': 'S デルタ関数のタグ（分布）', 'SS': 'O'},
+    'group-velocity': {'CM': 'O', 'EM': 'O', 'QF': 'S 分散関係のタグ', 'QM': 'O', 'SM': 'S 分散関係（不安定性）', 'SR': 'O', 'WV': 'O'},
+    'image-method': {'AM': 'X 鏡映（正準変換の離散対称性）', 'AS': 'O', 'BP': 'O', 'GR': 'O', 'SM': 'O', 'SS': 'O'},
+    'ladder-operators': {'QF': 'O'},
+    'lagrangian-eom': {k: 'O' for k in ('AM', 'AS', 'EM', 'GR', 'ME', 'QF', 'WV')},
+    'least-action': {'AM': 'O', 'EM': 'O', 'QM': 'O'},
+    'limit-check': {k: 'O' for k in ('CM', 'EM', 'PP', 'QF', 'QM', 'RQ', 'SM')},
+    'linearization': {'AS': 'O', 'BP': 'O', 'CM': 'O', 'PP': 'X 原子核の安定性（線形化ではない）', 'QF': 'O', 'SM': 'O'},
+    'lorentz-invariants': {'EM': 'O', 'EX': 'S 非相対論的なドップラー幅', 'QF': 'O', 'RQ': 'O'},
+    'momentum-conservation': {'EM': 'O', 'QF': 'S 運動量保存の破れ（ウムクラップ）'},
+    'multipole-expansion': {'BP': 'S 双極子のタグ', 'GR': 'S 磁気双極子のタグ', 'PM': 'O', 'QF': 'S 有効理論の多重極展開（別の意味）', 'WV': 'O'},
+    'normal-modes': {k: 'O' for k in ('AM', 'CM', 'EM', 'ME', 'QF', 'QM')},
+    'partition-function': {'BP': 'S ボルツマン分布のタグ', 'CM': 'S ボルツマン分布・自由エネルギーのタグ', 'QF': 'S 化学ポテンシャル・自由エネルギーのタグ', 'SM': 'O'},
+    'perturbation': {'AM': 'S シュタルク効果のタグ（古典）', 'AS': 'S テイラー展開', 'CM': 'X テイラー展開のタグ', 'GR': 'O', 'PP': 'O', 'QF': 'O', 'QM': 'O'},
+    'rigid-body-rotation': {'AS': 'O', 'EM': 'O', 'ME': 'O', 'QM': 'O', 'SR': 'X 「剛体」のタグ（相対論のパラドックス）', 'SS': 'S 量子渦の歳差'},
+    'saddle-point': {k: 'O' for k in ('AS', 'BP', 'EM', 'EX', 'GR', 'NU', 'PM', 'QF', 'SM')},
+    'scattering-cross-section': {'AS': 'O', 'GR': 'O', 'PM': 'X ソリトンの位相のずれ（散乱断面積ではない）', 'PP': 'O', 'QF': 'S 形状因子・振幅の部分波'},
+    'separation-of-variables': {'AS': 'S ベッセル関数のタグ', 'EM': 'S ベッセル関数のタグ', 'GR': 'S 波動方程式のタグ', 'QF': 'S ベッセル関数のタグ', 'SS': 'X 特殊関数のタグ（変数分離を使わない）'},
+    'symmetry-reduction': {'AM': 'O', 'AS': 'O', 'BP': 'X パリティ（論理回路の意味）', 'PM': 'O', 'PP': 'O', 'QF': 'O', 'QM': 'O', 'SM': 'O', 'SS': 'S 対称性による分類', 'TD': 'O'},
+    'variation-of-parameters': {'ME': 'X RC回路のタグ', 'PM': 'S 常微分方程式のタグ', 'RQ': 'S 常微分方程式のタグ'},
+    'variational-method': {'CM': 'O', 'EM': 'S 変分のタグ', 'GR': 'O', 'QF': 'O', 'QM': 'O', 'SS': 'O'},
+}
+for _tid, _d in V13.items():
+    for _subj, _v in _d.items():
+        _c, _, _why = _v.partition(' ')
+        V.setdefault(_tid, {}).setdefault(_subj, (_c, _why or '解法の手順がその分野の問題にも当てはまる（分野をまたぐ利用）'))
 VERDICT = {'O': '妥当（AI 判定）', 'S': '要確認（補助に下げた）', 'X': '不適切（結びつけない）', '?': '未判定（変えない）'}
 
 

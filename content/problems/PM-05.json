@@ -100,6 +100,56 @@
   }
  },
  {
+  "id": "PM-05-068",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 0,
+  "minutes": 15,
+  "theme": "2次元の線湧き出し div v = mδ(x)δ(y)：Φ = (m/2π)ln r，v = m(x,y)/(2πr²)",
+  "topic": "2次元の線湧き出し div v = mδ(x)δ(y)：Φ = (m/2π)ln r，v = m(x,y)/(2πr²)",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 2次元で $\\nabla^2\\Phi=m\\delta(x)\\delta(y)$ を満たす $\\Phi$ を求めよ．\n\\item 速度場を求め，半径 $r$ の円を通る流量が $m$ であることを確かめよ．\n\\item 3次元の点湧き出しと比べ，距離による減り方の違いを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac m{2\\pi}\\ln r$　(2) $\\frac{m(x,y)}{2\\pi r^2}$，$2\\pi r\\cdot\\frac m{2\\pi r}=m$　(3) 3次元は $1/r^2$，2次元は $1/r$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 円周での流量の条件から．"
+   }
+  ],
+  "idea": {
+   "tex": "次元で湧き出しの場の形が変わる．原題の3次元を2次元にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) (m/(2π)) log(r)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "湧き出し",
+   "デルタ関数",
+   "グリーン関数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "PM-05-008",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -395,6 +445,159 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-069",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 1,
+  "minutes": 20,
+  "theme": "合成関数のデルタ関数とその微分",
+  "topic": "合成関数のデルタ関数とその微分",
+  "statement": {
+   "tex": "デルタ関数について次の問いに答えよ．\n\\begin{enumerate}\n\\item 滑らかな関数 $g(x)$ が単純零点 $x_i$（$g(x_i)=0$，$g'(x_i)\\ne0$）をもつとき $\\delta(g(x))=\\sum_i\\dfrac{\\delta(x-x_i)}{|g'(x_i)|}$ を示し，これを用いて\n\\[ I_1=\\int_0^{\\infty}dx\\,\\delta(x^2-3x+2)\\,x^3 \\]\nを求めよ．\n\\item $I_2=\\displaystyle\\int_{-\\infty}^{\\infty}dx\\,\\delta(\\sin x)\\,e^{-|x|}$ を閉じた形で求めよ．\n\\item $\\delta'(x)$ を $\\int\\delta'(x)f(x)dx=-f'(0)$ で定義する．$x\\,\\delta'(x)=-\\delta(x)$ を示し，$\\displaystyle\\int_{-1}^{1}dx\\,x\\,\\delta'(x)(\\cos x+x^2+3)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $I_1=9$　(2) $I_2=\\coth(\\pi/2)\\approx1.090$　(3) 証明（解説参照）；積分値 $-4$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 各零点の近傍で $g(x)\\approx g'(x_i)(x-x_i)$．$\\delta(cx)=\\delta(x)/|c|$ より，その近傍で $\\delta(g(x))=\\delta(x-x_i)/|g'(x_i)|$．全零点について足し合わせればよい．\n$g=x^2-3x+2=(x-1)(x-2)$，$g'=2x-3$ で $|g'(1)|=|g'(2)|=1$．両零点は積分範囲内なので $I_1=1^3+2^3=9$．\n(2) $\\sin x$ の零点は $x_n=n\\pi$（$n\\in\\mathbb Z$），$|\\cos n\\pi|=1$．\n\\[ I_2=\\sum_{n=-\\infty}^{\\infty}e^{-|n|\\pi}=1+\\frac{2e^{-\\pi}}{1-e^{-\\pi}}=\\frac{1+e^{-\\pi}}{1-e^{-\\pi}}=\\coth\\frac{\\pi}{2}\\approx1.090. \\]\n(3) 任意の滑らかな $f$ について\n\\[ \\int x\\delta'(x)f(x)dx=-\\frac{d}{dx}\\bigl(xf(x)\\bigr)\\Big|_{x=0}=-\\bigl(f(0)+0\\cdot f'(0)\\bigr)=-f(0)=\\int(-\\delta(x))f(x)dx. \\]\nよって $x\\delta'(x)=-\\delta(x)$．与えられた積分は $-(\\cos0+0+3)=-4$．"
+   }
+  ],
+  "idea": {
+   "tex": "デルタ関数の引数が関数のときは零点ごとに $1/|g'|$ の重みが付き，無限個の零点では級数和になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $I_1$：9\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "デルタ関数",
+   "超関数",
+   "級数",
+   "ディラック"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-070",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 1,
+  "minutes": 20,
+  "theme": "相互相関と畳み込みの関係",
+  "topic": "相互相関と畳み込みの関係",
+  "statement": {
+   "tex": "有限長の数列 $x_0,\\dots,x_{N-1}$ と $y_0,\\dots,y_{M-1}$（範囲外は0）の相互相関を $C^{xy}_k=\\sum_ix_iy_{i+k}$ と定義する．\n\\begin{enumerate}\n\\item 反転した数列 $\\tilde x_i=x_{-i}$ を用いて $C^{xy}_k=(\\tilde x*y)_k$ と書けることを示せ．非零となりうる $k$ の範囲と個数を答えよ．\n\\item $C^{xy}_k=C^{yx}_{-k}$ を示し，自己相関 $C^{xx}_k$ が偶関数であることを導け．また離散時間フーリエ変換 $\\hat x(\\omega)=\\sum_jx_je^{-i\\omega j}$ を用いて $\\hat C^{xy}(\\omega)$ を $\\hat x,\\hat y$ で表せ．\n\\item $x=(1,2,0,-1)$，$y=(0,1,3)$ のとき，$C^{xy}_k$ をすべての $k$ について求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）；$-(N-1)\\le k\\le M-1$ の $N+M-1$ 個．\n(2) 証明（解説参照）；$\\hat C^{xy}=\\overline{\\hat x(\\omega)}\\,\\hat y(\\omega)$（$x$ 実数）．\n(3) $k=-3,\\dots,2$ に対し $0,-1,-3,2,7,3$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(\\tilde x*y)_k=\\sum_j\\tilde x_{k-j}y_j=\\sum_jx_{j-k}y_j$．$i=j-k$ とおくと $\\sum_ix_iy_{i+k}=C^{xy}_k$．非零となるのは $0\\le i\\le N-1$ かつ $0\\le i+k\\le M-1$ を満たす $i$ があるとき，すなわち $-(N-1)\\le k\\le M-1$ で，$N+M-1$ 個（畳み込みの長さと同じ）．\n(2) $C^{yx}_{-k}=\\sum_iy_ix_{i-k}=\\sum_{i'}y_{i'+k}x_{i'}=C^{xy}_k$．$y=x$ とすれば $C^{xx}_k=C^{xx}_{-k}$．\n畳み込みの変換は積で，$\\hat{\\tilde x}(\\omega)=\\sum_jx_{-j}e^{-i\\omega j}=\\sum_jx_je^{i\\omega j}=\\overline{\\hat x(\\omega)}$（$x$ 実）．よって $\\hat C^{xy}=\\overline{\\hat x}\\,\\hat y$．特に $\\hat C^{xx}=|\\hat x|^2\\ge0$（パワースペクトル）．\n(3) $C_k=\\sum_ix_iy_{i+k}$：\n$k=-3$：$x_3y_0=0$．$k=-2$：$x_2y_0+x_3y_1=0-1=-1$．$k=-1$：$x_1y_0+x_2y_1+x_3y_2=0+0-3=-3$．$k=0$：$x_0y_0+x_1y_1+x_2y_2=0+2+0=2$．$k=1$：$x_0y_1+x_1y_2=1+6=7$．$k=2$：$x_0y_2=3$．"
+   }
+  ],
+  "idea": {
+   "tex": "相互相関は一方を時間反転した畳み込みであり，フーリエ空間では複素共役との積になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "相互相関",
+   "畳み込み",
+   "時間反転",
+   "パワースペクトル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-071",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 1,
+  "minutes": 20,
+  "theme": "矩形関数の反復畳み込みと中心極限",
+  "topic": "矩形関数の反復畳み込みと中心極限",
+  "statement": {
+   "tex": "幅 $w$ の規格化された矩形関数 $b(x)=\\frac1w$（$|x|\\le w/2$），$0$（それ以外）を考える．畳み込みを $(f*g)(x)=\\int f(y)g(x-y)\\,dy$ とする．\n\\begin{enumerate}\n\\item $b*b$ を求めよ．\n\\item 規格化された（積分が1の）関数 $f,g$ について，分散 $\\mathrm{Var}[f]=\\int x^2f\\,dx-(\\int xf\\,dx)^2$ が $\\mathrm{Var}[f*g]=\\mathrm{Var}[f]+\\mathrm{Var}[g]$ を満たすことを示せ．\n\\item $b*b*b$ の $x=0$ での値を厳密に求め，同じ分散をもつガウス関数の $x=0$ での値と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $b*b=\\frac{1}{w^2}(w-|x|)$（$|x|\\le w$），それ以外0．　(2) 証明（解説参照）．　(3) 厳密値 $\\frac{3}{4w}$，ガウス近似 $\\frac{\\sqrt{2/\\pi}}{w}\\approx\\frac{0.798}{w}$（約6%大きい）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(b*b)(x)=\\frac{1}{w^2}\\times$（区間 $[-w/2,w/2]$ と $[x-w/2,x+w/2]$ の重なりの長さ）$=\\frac{w-|x|}{w^2}$（$|x|\\le w$），$|x|>w$ で0．三角形になる．\n\n(2) $h=f*g$ の積分は $\\int\\!\\!\\int f(y)g(x-y)dydx=1$．$z=x-y$ と変数変換すると\n\\[ \\int x\\,h\\,dx=\\iint (y+z)f(y)g(z)\\,dydz=\\mu_f+\\mu_g, \\]\n\\[ \\int x^2h\\,dx=\\iint (y+z)^2f(y)g(z)=\\langle y^2\\rangle_f+2\\mu_f\\mu_g+\\langle z^2\\rangle_g. \\]\n差をとると $\\mathrm{Var}[h]=\\mathrm{Var}[f]+\\mathrm{Var}[g]$（独立な確率変数の和の分散の加法性）．\n\n(3) $(b*b*b)(0)=\\int (b*b)(y)\\,b(-y)dy=\\frac1w\\int_{-w/2}^{w/2}\\frac{w-|y|}{w^2}dy=\\frac{1}{w^3}\\left(w^2-\\frac{w^2}{4}\\right)=\\frac{3}{4w}$．\n$\\mathrm{Var}[b]=w^2/12$ なので3重畳み込みの分散は $w^2/4$．同分散のガウスの中心値は $\\frac{1}{\\sqrt{2\\pi w^2/4}}=\\frac{1}{w}\\sqrt{\\frac{2}{\\pi}}\\approx\\frac{0.798}{w}$．厳密値 $0.75/w$ との差は約6%で，わずか3回の畳み込みで中心極限定理による近似がかなりよいことがわかる．"
+   }
+  ],
+  "idea": {
+   "tex": "畳み込みは独立変数の和の分布を与えるので分散が加法的になり，反復畳み込みは急速にガウスに近づく．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "畳み込み",
+   "矩形関数",
+   "中心極限定理",
+   "分散"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
    "origin": "derived",
    "rights": "unverified"
   },
@@ -2380,6 +2583,1289 @@
   }
  },
  {
+  "id": "PM-05-072",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 2,
+  "minutes": 20,
+  "theme": "平坦関数と隆起関数の構成",
+  "topic": "平坦関数と隆起関数の構成",
+  "statement": {
+   "tex": "$x>0$ で $f(x)=e^{-1/x}$，$x\\le 0$ で $f(x)=0$ と定める．\n\\begin{enumerate}\n\\item $x>0$ で $f^{(n)}(x)=P_n(1/x)\\,e^{-1/x}$ を満たす多項式 $P_n(y)$ が存在することを示し，$P_{n+1}$ を $P_n$ で表す漸化式を求めよ．また $P_3(y)$ を具体的に書け．\n\\item (1) を用いて $f\\in C^\\infty(\\mathbb{R})$ かつ全ての $n$ で $f^{(n)}(0)=0$ であることを示せ．\n\\item $\\psi(x)=f(x)f(1-x)$ が $\\mathbb{R}$ 上の $C^\\infty$ 関数で台が $[0,1]$ であることを確かめ，これを使って $\\mathbb{R}^n$ 上の滑らかな関数で $\\{|x|<\\varepsilon\\}$ の外で $0$，原点で正となるものを一つ構成せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P_{n+1}(y)=y^2\\bigl(P_n(y)-P_n'(y)\\bigr)$，$P_0=1$，$P_3(y)=y^6-6y^5+6y^4$．　(2) 証明（解説参照）．　(3) 例：$\\Phi(x)=f\\!\\left(\\varepsilon^2-|x|^2\\right)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $n=0$ で $P_0=1$．$f^{(n)}=P_n(1/x)e^{-1/x}$ と仮定し，$y=1/x$，$dy/dx=-y^2$ を用いて微分すると\n\\[ f^{(n+1)}=\\bigl(-y^2P_n'(y)+y^2P_n(y)\\bigr)e^{-1/x} \\]\nとなるので $P_{n+1}=y^2(P_n-P_n')$．順に $P_1=y^2$，$P_2=y^2(y^2-2y)=y^4-2y^3$，$P_3=y^2\\bigl(y^4-2y^3-4y^3+6y^2\\bigr)=y^6-6y^5+6y^4$．\n\n(2) 任意の $k$ で $y^ke^{-y}\\to0$ $(y\\to\\infty)$ なので $f^{(n)}(x)\\to0$ $(x\\to0^+)$．帰納的に，$f^{(n)}(0)=0$ を仮定すると右微分係数は $\\lim_{x\\to0^+}f^{(n)}(x)/x=\\lim_{y\\to\\infty}yP_n(y)e^{-y}=0$，左側は恒等的に $0$ なので $f^{(n+1)}(0)=0$ かつ $f^{(n+1)}$ は $0$ で連続．よって $f\\in C^\\infty$．\n\n(3) $\\psi$ は $C^\\infty$ 関数の積で，$x\\notin(0,1)$ のとき因子のどちらかが $0$，$x\\in(0,1)$ で正．よって $\\operatorname{supp}\\psi=[0,1]$．$\\mathbb{R}^n$ では $\\Phi(x)=f(\\varepsilon^2-|x|^2)$ とすれば，$|x|^2$ は多項式なので合成で $C^\\infty$，$|x|\\ge\\varepsilon$ で $0$，$\\Phi(0)=e^{-1/\\varepsilon^2}>0$．"
+   }
+  ],
+  "idea": {
+   "tex": "原点で全ての微分が消える平坦関数 $e^{-1/x}$ の導関数の構造を漸化式で捉えることが，コンパクト台の滑らかな関数の存在を保証する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "超関数",
+   "テスト関数",
+   "隆起関数",
+   "平坦関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-073",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 2,
+  "minutes": 20,
+  "theme": "滑らかな関数とデルタ導関数の積",
+  "topic": "滑らかな関数とデルタ導関数の積",
+  "statement": {
+   "tex": "$f\\in C^\\infty(\\mathbb{R})$，$k\\ge0$ とする．\n\\begin{enumerate}\n\\item $f\\,\\delta^{(k)}=\\sum_{j=0}^{k}(-1)^{k-j}\\binom kj f^{(k-j)}(0)\\,\\delta^{(j)}$ を $\\mathcal{D}'(\\mathbb{R})$ で示せ．\n\\item $(\\sin x)\\,\\delta'''$ と $x^2\\delta^{(4)}$ を $\\delta^{(j)}$ の一次結合で表せ．\n\\item $x^2u=\\delta''$ を満たす $u\\in\\mathcal{D}'(\\mathbb{R})$ をすべて求めよ．（$x^2v=0$ の一般解が $v=c_0\\delta+c_1\\delta'$ であることは用いてよい．）\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $(\\sin x)\\delta'''=-3\\delta''+\\delta$，$x^2\\delta^{(4)}=12\\delta''$．　(3) $u=\\tfrac1{12}\\delta^{(4)}+c_0\\delta+c_1\\delta'$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\langle f\\delta^{(k)},\\varphi\\rangle=\\langle\\delta^{(k)},f\\varphi\\rangle=(-1)^k(f\\varphi)^{(k)}(0)=(-1)^k\\sum_j\\binom kjf^{(k-j)}(0)\\varphi^{(j)}(0)$．$\\varphi^{(j)}(0)=(-1)^j\\langle\\delta^{(j)},\\varphi\\rangle$ を代入すると係数は $(-1)^{k+j}\\binom kjf^{(k-j)}(0)=(-1)^{k-j}\\binom kjf^{(k-j)}(0)$．\n\n(2) $f=\\sin x$：$f(0)=0,f'(0)=1,f''(0)=0,f'''(0)=-1$．$j=3$：$0$，$j=2$：$(-1)^1\\cdot3\\cdot1=-3$，$j=1$：$0$，$j=0$：$(-1)^3\\cdot1\\cdot(-1)=1$．よって $-3\\delta''+\\delta$．\n$f=x^2$，$k=4$：$f^{(4-j)}(0)\\neq0$ は $4-j=2$ のみで $f''(0)=2$，係数 $(-1)^2\\binom42\\cdot2=12$．\n\n(3) (2) より $x^2\\cdot\\frac1{12}\\delta^{(4)}=\\delta''$ なので特解 $\\frac1{12}\\delta^{(4)}$．差 $v=u-\\frac1{12}\\delta^{(4)}$ は $x^2v=0$ を満たすので $v=c_0\\delta+c_1\\delta'$．（実際 (1) より $x^2\\delta=0$，$x^2\\delta'=0$．）"
+   }
+  ],
+  "idea": {
+   "tex": "Leibniz 則を超関数に適用すると，$f\\delta^{(k)}$ は $f$ の原点での Taylor 係数だけで決まる $\\delta$ 導関数の有限和になり，割り算問題が代数的に解ける．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "超関数",
+   "Leibniz則",
+   "デルタ関数",
+   "割り算問題"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-074",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 2,
+  "minutes": 25,
+  "theme": "関数列の超関数極限とデルタ導関数",
+  "topic": "関数列の超関数極限とデルタ導関数",
+  "statement": {
+   "tex": "$\\mathcal{D}'(\\mathbb{R})$ における次の極限を求めよ（$k\\to\\infty$）．\n\\begin{enumerate}\n\\item $g_k(x)=k^3x\\,e^{-k^2x^2}$．\n\\item $F_k(x)=\\dfrac{\\sin^2(kx)}{\\pi k\\,x^2}$．\n\\item $h_k(x)=k^n e^{ikx}$（$n$ は任意の自然数）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-\\dfrac{\\sqrt\\pi}{2}\\delta'$．　(2) $\\delta$．　(3) $0$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $y=kx$ と置換すると $\\int g_k\\varphi\\,dx=k\\int ye^{-y^2}\\varphi(y/k)dy$．$\\varphi(y/k)=\\varphi(0)+\\frac yk\\varphi'(0)+\\frac{y^2}{2k^2}\\varphi''(\\theta)$．$\\int ye^{-y^2}dy=0$，$\\int y^2e^{-y^2}dy=\\frac{\\sqrt\\pi}2$，剰余は $\\frac1{2k}\\sup|\\varphi''|\\int|y|^3e^{-y^2}dy\\to0$．よって極限は $\\frac{\\sqrt\\pi}2\\varphi'(0)=-\\frac{\\sqrt\\pi}2\\langle\\delta',\\varphi\\rangle$．\n\n(2) $F_k\\ge0$，$y=kx$ で $\\int F_k\\varphi\\,dx=\\frac1\\pi\\int\\frac{\\sin^2y}{y^2}\\varphi(y/k)dy$．$\\int\\frac{\\sin^2y}{y^2}dy=\\pi$ で，$\\frac{\\sin^2 y}{y^2}$ は可積分，$\\varphi$ は有界なので優収束定理により $\\to\\varphi(0)$．よって $\\delta$（Fejér 核）．\n\n(3) 部分積分を $n+1$ 回行うと $\\int k^ne^{ikx}\\varphi\\,dx=\\frac{k^n}{(-ik)^{n+1}}\\int e^{ikx}\\varphi^{(n+1)}dx$，絶対値は $\\frac1k\\|\\varphi^{(n+1)}\\|_{L^1}\\to0$．よって $0$．"
+   }
+  ],
+  "idea": {
+   "tex": "スケール変換 $y=kx$ で試験関数を Taylor 展開すると，核のモーメントのうち最初に消えないものが極限の $\\delta^{(j)}$ を決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) δ\n(3) 0"
+  },
+  "methods": [],
+  "tags": [
+   "超関数",
+   "デルタ列",
+   "Fejér核",
+   "Riemann-Lebesgue"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-075",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 2,
+  "minutes": 20,
+  "theme": "片側対数の超関数微分",
+  "topic": "片側対数の超関数微分",
+  "statement": {
+   "tex": "$u(x)=H(x)\\log x$（$x>0$ で $\\log x$，$x\\le0$ で $0$）を $\\mathcal{D}'(\\mathbb{R})$ の元と見る．\n\\begin{enumerate}\n\\item $\\displaystyle\\langle u',\\varphi\\rangle=\\int_0^1\\frac{\\varphi(x)-\\varphi(0)}xdx+\\int_1^\\infty\\frac{\\varphi(x)}xdx$ を示せ．\n\\item $v(x)=u(-x)=H(-x)\\log(-x)$ とする．$\\log|x|=u+v$ を用いて $(\\log|x|)'=\\mathrm{p.v.}\\frac1x$ を導け．\n\\item $(x\\log|x|)''$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) 証明（解説参照）．　(3) $(x\\log|x|)''=\\mathrm{p.v.}\\frac1x$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\langle u',\\varphi\\rangle=-\\int_0^\\infty\\log x\\,\\varphi'(x)dx=-\\lim_{\\varepsilon\\to0}\\int_\\varepsilon^\\infty\\log x\\,\\varphi'dx$．部分積分で $=\\lim\\left[\\log\\varepsilon\\,\\varphi(\\varepsilon)+\\int_\\varepsilon^\\infty\\frac{\\varphi}xdx\\right]$．$\\int_\\varepsilon^1\\frac{\\varphi(0)}xdx=-\\varphi(0)\\log\\varepsilon$ を足し引きすると\n\\[ =\\lim\\left[\\log\\varepsilon\\,(\\varphi(\\varepsilon)-\\varphi(0))+\\int_\\varepsilon^1\\frac{\\varphi-\\varphi(0)}xdx+\\int_1^\\infty\\frac\\varphi xdx\\right]. \\]\n$|\\log\\varepsilon(\\varphi(\\varepsilon)-\\varphi(0))|\\le\\varepsilon|\\log\\varepsilon|\\sup|\\varphi'|\\to0$ より主張を得る．\n\n(2) $\\langle v',\\varphi\\rangle=-\\langle u',\\check\\varphi\\rangle$（$\\check\\varphi(x)=\\varphi(-x)$）$=-\\int_0^1\\frac{\\varphi(-x)-\\varphi(0)}xdx-\\int_1^\\infty\\frac{\\varphi(-x)}xdx$．(1) と足すと $\\varphi(0)$ が相殺し\n\\[ \\langle(\\log|x|)',\\varphi\\rangle=\\int_0^\\infty\\frac{\\varphi(x)-\\varphi(-x)}xdx=\\lim_{\\varepsilon\\to0}\\int_{|x|>\\varepsilon}\\frac{\\varphi}{x}dx. \\]\n\n(3) $x\\log|x|$ は $C^0$ で，$x\\neq0$ で $(x\\log|x|)'=\\log|x|+1$（局所可積分）．連続関数の超関数微分は（跳びがないので）この古典的導関数に一致する．もう一度微分して (2) より $\\mathrm{p.v.}\\frac1x$．"
+   }
+  ],
+  "idea": {
+   "tex": "片側の対数の微分は原点で発散する $H/x$ を $\\varphi(0)$ の差し引きで正則化したものになり，左右を合わせるとその補正が相殺して主値になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "超関数",
+   "対数関数",
+   "主値",
+   "正則化"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-076",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 2,
+  "minutes": 20,
+  "theme": "コンパクト台超関数との畳み込みとヒルベルト変換",
+  "topic": "コンパクト台超関数との畳み込みとヒルベルト変換",
+  "statement": {
+   "tex": "$\\chi=\\chi_{[-1,1]}$ を区間 $[-1,1]$ の定義関数，$\\mathrm{p.v.}\\frac1x$ を主値超関数とする．$\\chi$ はコンパクト台をもつので $u=\\chi*\\mathrm{p.v.}\\frac1x$ は $\\mathcal{D}'(\\mathbb{R})$ の元として定まる．\n\\begin{enumerate}\n\\item $u$ が局所可積分関数 $u(x)=\\log\\left|\\dfrac{x+1}{x-1}\\right|$ で表されることを示せ．\n\\item 畳み込みと微分の交換 $u'=\\chi'*\\mathrm{p.v.}\\frac1x$ を用いて $u'$ を主値超関数の組合せで表し，(1) の結果を微分したものと一致することを確かめよ．\n\\item $\\displaystyle\\int_{-1}^{1}x\\,u(x)\\,dx$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\log|(x+1)/(x-1)|$　(2) $u'=\\mathrm{p.v.}\\frac{1}{x+1}-\\mathrm{p.v.}\\frac{1}{x-1}$　(3) $2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\chi$ はコンパクト台なので，$x\\neq\\pm1$ では\n\\[u(x)=\\mathrm{p.v.}\\int_{-1}^{1}\\frac{dy}{x-y}=\\mathrm{p.v.}\\int_{x-1}^{x+1}\\frac{dt}{t}.\\]\n$|x|>1$ なら積分区間は $0$ を含まず $\\log|x+1|-\\log|x-1|$．$|x|<1$ なら $0$ を挟むので主値をとり $\\lim_{\\epsilon\\to0}\\left(\\int_{x-1}^{-\\epsilon}+\\int_{\\epsilon}^{x+1}\\right)\\frac{dt}{t}=\\log\\frac{x+1}{1-x}$．いずれも $\\log\\left|\\frac{x+1}{x-1}\\right|$．これは $x=\\pm1$ で対数特異性しかもたず局所可積分であり，任意の試験関数 $\\varphi$ について $\\langle u,\\varphi\\rangle=\\langle \\mathrm{p.v.}\\frac1x,\\check\\chi*\\varphi\\rangle$（$\\check\\chi*\\varphi\\in\\mathcal D$）をフビニで書き直せば上の関数との積分に一致する．\n(2) $\\chi'=\\delta_{-1}-\\delta_{1}$ だから $u'=\\delta_{-1}*\\mathrm{p.v.}\\frac1x-\\delta_1*\\mathrm{p.v.}\\frac1x=\\mathrm{p.v.}\\frac{1}{x+1}-\\mathrm{p.v.}\\frac{1}{x-1}$．一方 (1) を超関数微分すると，$\\frac{d}{dx}\\log|x\\mp1|=\\mathrm{p.v.}\\frac{1}{x\\mp1}$（$\\log|x|$ の超関数微分は $\\mathrm{p.v.}\\frac1x$）より同じものを得る．\n(3) $u$ は奇関数，$x u$ は偶関数．$\\int_{-1}^{1}x\\log\\frac{1+x}{1-x}dx=2\\int_0^1 x\\log\\frac{1+x}{1-x}dx$．部分積分で $\\int_0^1 x\\log\\frac{1+x}{1-x}dx=\\left[\\frac{x^2-1}{2}\\log\\frac{1+x}{1-x}\\right]_0^1+\\int_0^1\\frac{1-x^2}{2}\\cdot\\frac{2}{1-x^2}dx=0+1$（境界項は $x\\to1$ で $(x-1)\\log(1-x)\\to0$）．よって答えは $2$．"
+   }
+  ],
+  "idea": {
+   "tex": "一方がコンパクト台なら畳み込みは定義でき，微分と可換．箱関数と主値の畳み込みはヒルベルト変換で対数を生む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) log(|(x+1)/(x-1)|)\n(2) 記述\n(3) 2"
+  },
+  "methods": [],
+  "tags": [
+   "超関数",
+   "畳み込み",
+   "主値",
+   "ヒルベルト変換"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-077",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 2,
+  "minutes": 20,
+  "theme": "畳み込みの結合法則が破れる例",
+  "topic": "畳み込みの結合法則が破れる例",
+  "statement": {
+   "tex": "$\\omega>0$ とし，$v=\\delta''+\\omega^2\\delta$（コンパクト台），$E(x)=H(x)\\dfrac{\\sin\\omega x}{\\omega}$（$H$ はヘビサイド関数），$u(x)=\\cos(\\omega x-\\phi)$（$\\phi$ は実定数）とおく．\n\\begin{enumerate}\n\\item $v*E=\\delta$ を示せ．\n\\item $(u*v)*E$ と $u*(v*E)$ をそれぞれ計算し，両者が一致しないことを示せ．\n\\item 3つの組 $u*v,\\ v*E,\\ u*E$ のうち，通常の意味で定義されないものはどれか．理由とともに述べ，結合法則が成り立つための条件との関係を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $v*E=E''+\\omega^2E=\\delta$　(2) $(u*v)*E=0$，$u*(v*E)=\\cos(\\omega x-\\phi)$　(3) $u*E$ のみ定義されない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $v*E=E''+\\omega^2E$．$E'=H(x)\\cos\\omega x+\\delta(x)\\frac{\\sin 0}{\\omega}=H\\cos\\omega x$，$E''=\\delta\\cdot\\cos0-\\omega H\\sin\\omega x=\\delta-\\omega^2E$．よって $v*E=\\delta$．\n(2) $u*v=u''+\\omega^2u=0$（$u$ は斉次方程式の解）なので $(u*v)*E=0*E=0$．一方 $u*(v*E)=u*\\delta=u=\\cos(\\omega x-\\phi)$．$u\\neq0$ だから不一致．\n(3) $v$ はコンパクト台なので $u*v$, $v*E$ は定義される．$u*E(x)=\\int_0^\\infty\\cos(\\omega(x-y)-\\phi)\\frac{\\sin\\omega y}{\\omega}dy$ は被積分関数が $y\\to\\infty$ で減衰せず振動するだけで，積の台 $\\{(y,z):y\\ge0\\}$ と $\\{y+z=x\\}$ の交わりもコンパクトでないため定義されない．結合法則 $(u*v)*w=u*(v*w)$ は3つのうち少なくとも2つがコンパクト台（または台の条件で全ての組の畳み込みが定義される状況）なら成り立つが，ここではコンパクト台は $v$ だけで，その条件が満たされない．斉次解 $u$ と基本解 $E$ の組合せでは常にこの種の破れが起きる．"
+   }
+  ],
+  "idea": {
+   "tex": "基本解 $E$ と斉次解 $u$ を組み合わせると $(u*P\\delta)*E=0$ だが $u*(P\\delta*E)=u$ となり，結合法則の仮定（2つ以上がコンパクト台）が不可欠だと分かる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "超関数",
+   "畳み込み",
+   "結合法則",
+   "基本解"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-078",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 2,
+  "minutes": 25,
+  "theme": "フーリエ級数の極限としての反転公式",
+  "topic": "フーリエ級数の極限としての反転公式",
+  "statement": {
+   "tex": "三角関数 $\\Lambda(x)=\\max(1-|x|,0)$ を考える．$L>0$ とし，$\\Lambda$ を周期 $2L$ で周期化した関数 $\\Lambda_L(x)=\\sum_{m\\in\\mathbb{Z}}\\Lambda(x+2Lm)$ をフーリエ級数 $\\Lambda_L(x)=\\sum_{n}c_ne^{i\\pi nx/L}$ に展開する．\n\\begin{enumerate}\n\\item $c_n=\\dfrac{1}{2L}\\hat\\Lambda(\\pi n/L)$，$\\hat\\Lambda(k)=\\left(\\dfrac{\\sin(k/2)}{k/2}\\right)^2$ を示せ．\n\\item $x=0$ での一様収束級数から，$L\\ge1$ に対して $\\displaystyle S(L)=\\sum_{n\\in\\mathbb{Z}}\\left(\\frac{\\sin(\\pi n/2L)}{\\pi n/2L}\\right)^2$（$n=0$ の項は $1$）を求めよ．\n\\item $L=1/3$ のときの $S(L)$ を求めよ．また $L\\to\\infty$ で $S(L)/(2L)$ がリーマン和として反転公式 $\\Lambda(0)=\\frac{1}{2\\pi}\\int\\hat\\Lambda\\,dk$ に収束することを説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) $S(L)=2L$　(3) $S(1/3)=10/9$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $c_n=\\frac{1}{2L}\\int_{-L}^{L}\\Lambda_L(x)e^{-i\\pi nx/L}dx=\\frac{1}{2L}\\int_{\\mathbb{R}}\\Lambda(x)e^{-i\\pi nx/L}dx=\\frac{1}{2L}\\hat\\Lambda(\\pi n/L)$（周期化の各項を並べ直すと全実軸の積分になる）．$\\Lambda=\\chi_{[-1/2,1/2]}*\\chi_{[-1/2,1/2]}$ で $\\hat\\chi_{[-1/2,1/2]}(k)=\\frac{\\sin(k/2)}{k/2}$ だから $\\hat\\Lambda=\\left(\\frac{\\sin(k/2)}{k/2}\\right)^2$．\n(2) $c_n=O(n^{-2})$ より級数は一様収束し $\\Lambda_L(0)=\\sum c_n$．$L\\ge1$ なら $2L\\ge2$ で周期化の重なりがなく $\\Lambda_L(0)=\\Lambda(0)=1$．よって $\\sum_n\\hat\\Lambda(\\pi n/L)=2L$，すなわち $S(L)=2L$．\n(3) $L=1/3$ では $2L=2/3$ で重なりが生じ，$\\Lambda_L(0)=\\Lambda(0)+2\\Lambda(2/3)+2\\Lambda(4/3)+\\dots=1+2\\cdot\\frac13=\\frac53$．ゆえに $S=2L\\cdot\\frac53=\\frac{10}{9}$．\n$L\\to\\infty$ では $S(L)/(2L)=\\frac{1}{2\\pi}\\sum_n\\hat\\Lambda(k_n)\\Delta k$（$k_n=\\pi n/L$, $\\Delta k=\\pi/L$）は $\\frac{1}{2\\pi}\\int\\hat\\Lambda dk$ のリーマン和で，$L\\ge1$ では常に $1=\\Lambda(0)$．これは周期を無限大にする極限でフーリエ級数が反転公式に移行する具体例である．"
+   }
+  ],
+  "idea": {
+   "tex": "周期 $2L$ のフーリエ級数係数は $\\hat\\varphi$ の標本値で，$L\\to\\infty$ でリーマン和が反転積分になる．周期化の重なりが無い限り和は厳密に $2L$．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 証明\n(2) $S(L)$：2L\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "フーリエ級数",
+   "反転公式",
+   "周期化",
+   "sinc和"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-079",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ポアソン和公式と熱核",
+  "topic": "ポアソン和公式と熱核",
+  "statement": {
+   "tex": "ポアソン和公式 $\\sum_{m\\in\\mathbb{Z}}\\varphi(m)=\\sum_{n\\in\\mathbb{Z}}\\hat\\varphi(2\\pi n)$（$\\varphi\\in\\mathcal S(\\mathbb{R})$．以下の関数にもそのまま適用してよい）を用いて次を示せ．\n\\begin{enumerate}\n\\item $a>0$ に対し $\\displaystyle\\sum_{m\\in\\mathbb{Z}}\\frac{1}{m^2+a^2}=\\frac{\\pi}{a}\\coth(\\pi a)$．\n\\item 単位円周（長さ $2\\pi$）上の熱核のトレース $Z(t)=\\sum_{n\\in\\mathbb{Z}}e^{-tn^2}$ について，$t\\to0^+$ で\n\\[Z(t)=\\sqrt{\\frac{\\pi}{t}}\\left(1+2e^{-\\pi^2/t}+O(e^{-4\\pi^2/t})\\right)\\]\nとなることを示し，指数的に小さい補正項の物理的意味（円周を巻く経路）を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac{\\pi}{a}\\coth\\pi a$　(2) $Z(t)=\\sqrt{\\pi/t}\\sum_k e^{-\\pi^2k^2/t}$ より示される"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\varphi(x)=\\frac{1}{x^2+a^2}$ のとき $\\hat\\varphi(\\lambda)=\\frac{\\pi}{a}e^{-a|\\lambda|}$．よって\n\\[\\sum_m\\frac{1}{m^2+a^2}=\\frac{\\pi}{a}\\sum_n e^{-2\\pi a|n|}=\\frac{\\pi}{a}\\left(1+\\frac{2e^{-2\\pi a}}{1-e^{-2\\pi a}}\\right)=\\frac{\\pi}{a}\\frac{1+e^{-2\\pi a}}{1-e^{-2\\pi a}}=\\frac{\\pi}{a}\\coth\\pi a.\\]\n(2) $\\varphi(x)=e^{-tx^2}$ なら $\\hat\\varphi(\\lambda)=\\sqrt{\\pi/t}\\,e^{-\\lambda^2/(4t)}$．ポアソン和で\n\\[Z(t)=\\sqrt{\\frac{\\pi}{t}}\\sum_{k\\in\\mathbb{Z}}e^{-\\pi^2k^2/t}=\\sqrt{\\frac{\\pi}{t}}\\left(1+2e^{-\\pi^2/t}+2e^{-4\\pi^2/t}+\\cdots\\right).\\]\n左辺は $t\\to0$ で項が非常に多く収束が遅いが，右辺は急速に収束する．第1項 $\\sqrt{\\pi/t}$ は直線上の熱核 $\\frac{1}{\\sqrt{4\\pi t}}$ を長さ $2\\pi$ で積分したもの（局所的な寄与）で，$k\\neq0$ の項は円周を $k$ 回巻いて出発点に戻る経路の寄与（像の方法）であり，距離 $2\\pi|k|$ に対する $e^{-(2\\pi k)^2/(4t)}$ の因子をもつ．"
+   }
+  ],
+  "idea": {
+   "tex": "ポアソン和公式は格子和を双対格子和に変え，短時間・高温極限の漸近展開と巻きつき（像）の寄与を同時に与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ポアソン和公式",
+   "熱核",
+   "テータ関数",
+   "像の方法"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-080",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 2,
+  "minutes": 25,
+  "theme": "指数関数型の関数のソボレフ指数とノルム",
+  "topic": "指数関数型の関数のソボレフ指数とノルム",
+  "statement": {
+   "tex": "$n=1$，フーリエ変換は $\\hat u(\\lambda)=\\int e^{-i\\lambda\\cdot x}u(x)\\,dx$ と定める．$\\|u\\|_{H^s}^2=(2\\pi)^{-n}\\int_{\\mathbb{R}^n}(1+|\\lambda|^2)^s|\\hat u(\\lambda)|^2\\,d\\lambda$ とする． $u(x)=e^{-|x|}$ とする．\n\\begin{enumerate}\n\\item $u,\\ u',\\ u''$（超関数微分）がそれぞれ $H^s(\\mathbb{R})$ に属する $s$ の範囲を求め，「$D^\\alpha$ は $H^s$ から $H^{s-|\\alpha|}$ への写像」と整合することを確かめよ．\n\\item $\\|u\\|_{H^1}^2$ をフーリエ側で計算し，$\\int(|u|^2+|u'|^2)dx$ と一致することを確かめよ．\n\\item $s<3/2$ に対し $\\|u\\|_{H^s}^2$ をガンマ関数で閉じた形に表し，$s\\to3/2$ での振る舞いを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $u$: $s<3/2$，$u'$: $s<1/2$，$u''$: $s<-1/2$　(2) $2$　(3) $\\dfrac{2\\,\\Gamma(3/2-s)}{\\sqrt\\pi\\,\\Gamma(2-s)}$，$s\\to3/2$ で $\\sim\\frac{2}{\\pi(3/2-s)}$ と発散"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\hat u(\\lambda)=\\int e^{-|x|}e^{-i\\lambda x}dx=\\frac{2}{1+\\lambda^2}$．$\\|u\\|_{H^s}^2=\\frac{1}{2\\pi}\\int 4(1+\\lambda^2)^{s-2}d\\lambda<\\infty\\iff 2(s-2)<-1\\iff s<3/2$．$\\widehat{u'}=i\\lambda\\hat u$ で $|\\widehat{u'}|^2\\sim 4/\\lambda^2$ だから $s<1/2$．$u''=e^{-|x|}-2\\delta$，$\\widehat{u''}=-\\lambda^2\\hat u$ は $\\lambda\\to\\infty$ で $-2$ に近づくので $\\int(1+\\lambda^2)^s\\,d\\lambda<\\infty\\iff s<-1/2$．いずれも指数が 1 ずつ下がり整合する．\n(2) $\\|u\\|_{H^1}^2=\\frac{1}{2\\pi}\\int\\frac{4}{1+\\lambda^2}d\\lambda=\\frac{4\\pi}{2\\pi}=2$．実空間では $\\int e^{-2|x|}dx=1$，$|u'|^2=e^{-2|x|}$ より同じく 1，合計 $2$．\n(3) $\\int_{-\\infty}^{\\infty}(1+\\lambda^2)^{-p}d\\lambda=\\sqrt\\pi\\,\\frac{\\Gamma(p-1/2)}{\\Gamma(p)}$（$p>1/2$）に $p=2-s$ を代入して\n\\[\\|u\\|_{H^s}^2=\\frac{4}{2\\pi}\\sqrt\\pi\\frac{\\Gamma(3/2-s)}{\\Gamma(2-s)}=\\frac{2\\Gamma(3/2-s)}{\\sqrt\\pi\\,\\Gamma(2-s)}.\\]\n$s=1$ で $2$，$s=0$ で $1$ となり (2) と一致．$s\\to3/2$ では $\\Gamma(3/2-s)\\sim1/(3/2-s)$，$\\Gamma(1/2)=\\sqrt\\pi$ より $\\|u\\|^2\\sim\\frac{2}{\\pi(3/2-s)}\\to\\infty$．包含 $H^s\\subset H^t$（$s>t$）は真の包含であり，$u$ はすべての $s<3/2$ の空間に属するが $H^{3/2}$ には属さない．"
+   }
+  ],
+  "idea": {
+   "tex": "フーリエ変換の減衰の冪がソボレフ指数の臨界値を決め，微分ごとに臨界値が1ずつ下がる．臨界値でノルムは単純極で発散．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 2\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ソボレフ空間",
+   "フーリエ変換",
+   "ガンマ関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-081",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 2,
+  "minutes": 25,
+  "theme": "畳み込み定理と sinc 積の積分",
+  "topic": "畳み込み定理と sinc 積の積分",
+  "statement": {
+   "tex": "フーリエ変換は $\\hat u(\\lambda)=\\int e^{-i\\lambda\\cdot x}u(x)\\,dx$ と定める． $\\chi_c$ を区間 $[-c,c]$ の定義関数とすると $\\hat\\chi_c(\\lambda)=\\frac{2\\sin c\\lambda}{\\lambda}$．コンパクト台関数の畳み込みについて $\\widehat{u_1*u_2}=\\hat u_1\\hat u_2$ が成り立つことを用いる．\n\\begin{enumerate}\n\\item $\\displaystyle\\int_{-\\infty}^{\\infty}\\left(\\frac{\\sin\\lambda}{\\lambda}\\right)^3d\\lambda$ を求めよ．\n\\item $0<a,b\\le1$ に対し\n\\[I(a,b)=\\int_{-\\infty}^{\\infty}\\frac{\\sin\\lambda}{\\lambda}\\cdot\\frac{\\sin a\\lambda}{a\\lambda}\\cdot\\frac{\\sin b\\lambda}{b\\lambda}\\,d\\lambda\\]\nを求め，$I(a,b)=\\pi$ となるための必要十分条件を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $3\\pi/4$　(2) $I=\\dfrac{\\pi}{4ab}\\left(4ab-\\max(a+b-1,0)^2\\right)$．$I=\\pi\\iff a+b\\le1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "反転公式より $\\frac{1}{2\\pi}\\int\\hat f\\,d\\lambda=f(0)$．\n(1) $\\left(\\frac{\\sin\\lambda}{\\lambda}\\right)^3=\\frac18\\hat\\chi_1^3=\\frac18\\widehat{\\chi_1*\\chi_1*\\chi_1}$．$\\chi_1*\\chi_1=(2-|x|)_+$，$(\\chi_1^{*3})(0)=\\int_{-1}^{1}(2-|y|)dy=3$．よって積分 $=2\\pi\\cdot\\frac{3}{8}=\\frac{3\\pi}{4}$．\n(2) 被積分関数 $=\\frac{1}{8ab}\\hat\\chi_1\\hat\\chi_a\\hat\\chi_b$ だから $I=\\frac{2\\pi}{8ab}(\\chi_1*\\chi_a*\\chi_b)(0)$．$T=\\chi_a*\\chi_b$ は台 $[-(a+b),a+b]$ の台形で，$|x|\\le|a-b|$ で $2\\min(a,b)$，$|a-b|\\le|x|\\le a+b$ で $a+b-|x|$，全積分 $4ab$．$(\\chi_1*T)(0)=\\int_{-1}^1T(y)dy$．$a+b\\le1$ なら台全体が入り $4ab$，$I=\\pi$．$a+b>1$ では（$a,b\\le1$ より $|a-b|<1$ なので切り取られるのは斜辺部分だけ）$\\int_{-1}^1T=4ab-2\\int_1^{a+b}(a+b-y)dy=4ab-(a+b-1)^2$．よって $I=\\frac{\\pi}{4ab}\\left(4ab-(a+b-1)^2\\right)<\\pi$．\n（例：$a=b=1$ で $\\frac{\\pi}{4}(4-1)=\\frac{3\\pi}{4}$，(1) と一致．）値が $\\pi$ からずれ始める閾値 $a+b=1$ は，2 つの箱の和の台が $[-1,1]$ をはみ出す瞬間に対応する（Borwein 積分の現象）．"
+   }
+  ],
+  "idea": {
+   "tex": "sinc の積の積分は箱関数の畳み込みの原点値で，台がはみ出す瞬間に値が $\\pi$ から突然ずれる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 3π/4\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "畳み込み定理",
+   "sinc積分",
+   "Borwein積分",
+   "フーリエ変換"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-082",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 2,
+  "minutes": 25,
+  "theme": "有理関数のフーリエ変換とソボレフ空間・重み付き空間",
+  "topic": "有理関数のフーリエ変換とソボレフ空間・重み付き空間",
+  "statement": {
+   "tex": "$n=1$，フーリエ変換は $\\hat u(\\lambda)=\\int e^{-i\\lambda\\cdot x}u(x)\\,dx$ と定める．$\\|u\\|_{H^s}^2=(2\\pi)^{-n}\\int_{\\mathbb{R}^n}(1+|\\lambda|^2)^s|\\hat u(\\lambda)|^2\\,d\\lambda$ とする． $w(x)=\\dfrac{x}{1+x^2}$，$u(x)=\\dfrac{x^3}{1+x^2}$ とする．\n\\begin{enumerate}\n\\item $\\hat w$ と $\\hat u$ を $\\mathcal S'(\\mathbb{R})$ で求めよ．\n\\item $u\\in H^s$ となる $s$ は存在するか．また $u''$ はどうか．\n\\item $\\hat w$ の $\\lambda=0$ での跳びに注目し，$\\hat w\\in H^s(\\mathbb{R})$（$\\hat w$ を $\\lambda$ の関数とみる）となる $s$ の範囲を求めよ．これを $w$ の $|x|\\to\\infty$ での減衰と結びつけよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\hat w=-i\\pi\\,\\mathrm{sgn}(\\lambda)e^{-|\\lambda|}$，$\\hat u=2\\pi i\\delta'+i\\pi\\,\\mathrm{sgn}(\\lambda)e^{-|\\lambda|}$　(2) どの $s$ でも $u\\notin H^s$．$u''\\in H^s$（全ての $s$）　(3) $s<1/2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\widehat{(1+x^2)^{-1}}=\\pi e^{-|\\lambda|}$，$\\widehat{xf}=i\\partial_\\lambda\\hat f$ より $\\hat w=i\\pi\\cdot(-\\mathrm{sgn}\\lambda)e^{-|\\lambda|}$．$u=x-w$，$\\hat x=i\\partial_\\lambda(2\\pi\\delta)=2\\pi i\\delta'$ だから $\\hat u=2\\pi i\\delta'+i\\pi\\,\\mathrm{sgn}(\\lambda)e^{-|\\lambda|}$．\n(2) $u\\in H^s$ には $\\hat u$ が局所 $L^2$ の関数である必要があるが，$\\hat u$ は $\\delta'$ を含むので不可．どの $s$ でも属さない．$u''=-w''$，$\\widehat{u''}=\\lambda^2\\hat u=-\\lambda^2\\hat w$（$\\lambda^2\\delta'=0$）．$\\hat w$ は指数減衰するので $u''$ は全ての $H^s$ に属する．\n(3) $\\hat w$ は $\\lambda=0$ で $-i\\pi\\to i\\pi$ の跳び $2\\pi i$ をもち，それ以外は滑らかで指数減衰．跳び関数のフーリエ変換は $1/x$ 減衰なので $\\hat w\\in H^s\\iff s<1/2$．プランシュレルにより $\\|\\hat w\\|_{H^s}^2\\propto\\int(1+x^2)^s|w(x)|^2dx$ で，$|w|^2\\sim x^{-2}$ から収束条件 $2s-2<-1$，すなわち $s<1/2$ と一致．$w$ 自身は全ての $H^s$ に属する（滑らかさは十分）が，$1/x$ 型のゆっくりした減衰はフーリエ側の原点での跳びとして現れる．"
+   }
+  ],
+  "idea": {
+   "tex": "実空間の滑らかさは $\\hat u$ の減衰に，実空間の遅い減衰（$1/x$）は $\\hat u$ の原点での特異性（跳び）に対応する．多項式部分は $\\delta'$ となりどのソボレフ空間にも入らない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) s<1/2"
+  },
+  "methods": [],
+  "tags": [
+   "フーリエ変換",
+   "ソボレフ空間",
+   "緩増加超関数",
+   "双対性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-083",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 2,
+  "minutes": 20,
+  "theme": "デルタ関数のソボレフノルムとグリーン関数",
+  "topic": "デルタ関数のソボレフノルムとグリーン関数",
+  "statement": {
+   "tex": "フーリエ変換は $\\hat u(\\lambda)=\\int e^{-i\\lambda\\cdot x}u(x)\\,dx$ と定める．$\\|u\\|_{H^s}^2=(2\\pi)^{-n}\\int_{\\mathbb{R}^n}(1+|\\lambda|^2)^s|\\hat u(\\lambda)|^2\\,d\\lambda$ とする．\n\\begin{enumerate}\n\\item $s<-n/2$ のとき $\\|\\delta_0\\|_{H^s(\\mathbb{R}^n)}^2$ をガンマ関数で表せ．\n\\item $n=3$，$s=-2$ の値を求め，それが $(1-\\Delta)^{-2}$ の積分核（グリーン関数）$G(x)=\\dfrac{e^{-|x|}}{8\\pi}$ の原点での値に等しい理由を説明せよ．$s=-1$ で同様の考察をするとどうなるか．\n\\item $n=1$ で $\\delta_0'\\in H^s$ となる条件を述べ，$\\|\\delta_0'\\|_{H^{-2}}^2$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{\\pi^{n/2}}{(2\\pi)^n}\\dfrac{\\Gamma(-s-n/2)}{\\Gamma(-s)}$　(2) $\\frac{1}{8\\pi}$．$s=-1$ では $G_1(x)=\\frac{e^{-|x|}}{4\\pi|x|}$ が原点で発散し $\\delta\\notin H^{-1}(\\mathbb{R}^3)$　(3) $s<-3/2$，$\\frac14$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\hat\\delta=1$．$\\|\\delta\\|^2=(2\\pi)^{-n}\\int(1+|\\lambda|^2)^sd\\lambda=(2\\pi)^{-n}|S^{n-1}|\\int_0^\\infty(1+\\rho^2)^s\\rho^{n-1}d\\rho$．$\\int_0^\\infty(1+\\rho^2)^s\\rho^{n-1}d\\rho=\\frac12B(\\frac n2,-s-\\frac n2)$，$|S^{n-1}|=\\frac{2\\pi^{n/2}}{\\Gamma(n/2)}$ より $\\|\\delta\\|^2=\\frac{\\pi^{n/2}}{(2\\pi)^n}\\frac{\\Gamma(-s-n/2)}{\\Gamma(-s)}$（$s<-n/2$ で有限）．\n(2) $n=3$, $s=-2$: $\\frac{\\pi^{3/2}}{8\\pi^3}\\frac{\\Gamma(1/2)}{\\Gamma(2)}=\\frac{1}{8\\pi}$．一般に $\\|\\delta\\|_{H^{s}}^2=\\langle\\delta,(1-\\Delta)^{s}\\delta\\rangle=G_{-s}(0)$，$G_{-s}$ は $(1-\\Delta)^{s}$ の積分核（フーリエ逆変換 $(2\\pi)^{-n}\\int(1+|\\lambda|^2)^se^{i\\lambda x}d\\lambda$）．3 次元で $(1-\\Delta)^{-1}$ の核は湯川型 $\\frac{e^{-r}}{4\\pi r}$，その自己畳み込み $(1-\\Delta)^{-2}$ の核は $\\frac{e^{-r}}{8\\pi}$ で $G(0)=\\frac{1}{8\\pi}$．$s=-1$ では $\\frac{e^{-r}}{4\\pi r}$ が原点で発散し，$\\delta\\notin H^{-1}(\\mathbb{R}^3)$（条件 $s<-3/2$ に反する）と整合．\n(3) $\\widehat{\\delta'}=i\\lambda$，$\\int(1+\\lambda^2)^s\\lambda^2d\\lambda<\\infty\\iff2s+2<-1\\iff s<-3/2$．$s=-2$: $\\frac{1}{2\\pi}\\int\\frac{\\lambda^2}{(1+\\lambda^2)^2}d\\lambda=\\frac{1}{2\\pi}\\cdot\\frac{\\pi}{2}=\\frac14$．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\|\\delta\\|_{H^s}^2$ はベッセルポテンシャル $(1-\\Delta)^s$ の核の原点値で，臨界指数 $-n/2-|\\alpha|$ はその核の原点特異性として理解できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ソボレフ空間",
+   "デルタ関数",
+   "グリーン関数",
+   "湯川ポテンシャル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-084",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 2,
+  "minutes": 25,
+  "theme": "楕円型正則性と最良定数",
+  "topic": "楕円型正則性と最良定数",
+  "statement": {
+   "tex": "フーリエ変換は $\\hat u(\\lambda)=\\int e^{-i\\lambda\\cdot x}u(x)\\,dx$ と定める．$\\|u\\|_{H^s}^2=(2\\pi)^{-n}\\int_{\\mathbb{R}^n}(1+|\\lambda|^2)^s|\\hat u(\\lambda)|^2\\,d\\lambda$ とする． 実定数 $c$ に対し作用素 $P_c=\\Delta^2+c$ を $\\mathcal S'(\\mathbb{R}^n)$ 上で考える．\n\\begin{enumerate}\n\\item 「$u\\in\\mathcal S'$ かつ $P_cu\\in H^s$ ならば $u\\in H^{s+4}$」が全ての $s$ で成り立つための $c$ の条件を求めよ．成り立たない場合は反例を挙げよ．\n\\item $c>0$ のとき $\\|u\\|_{H^{s+4}}\\le C\\|P_cu\\|_{H^s}$ となる最良定数 $C$ を求めよ（$s$ によらない）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $c>0$．$c=0$: $u=1$，$c<0$: $u=e^{i|c|^{1/4}x_1}$ が反例　(2) $C=\\dfrac{1+c}{c}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\widehat{P_cu}=(|\\lambda|^4+c)\\hat u$．$c>0$ なら $|\\lambda|^4+c\\ge\\min(c,1)\\cdot\\frac12(1+|\\lambda|^2)^2$ 程度の下界をもち（(2) で精密化），$\\hat u=\\widehat{P_cu}/(|\\lambda|^4+c)$ は滑らかな関数で割るだけなので $(1+|\\lambda|^2)^{(s+4)/2}|\\hat u|\\le C(1+|\\lambda|^2)^{s/2}|\\widehat{P_cu}|$，$u\\in H^{s+4}$．$c=0$ では $u=1$ が $\\Delta^2u=0\\in H^s$ だが $\\hat u=2\\pi\\delta$ はどの $H^s$ にも入らない．$c<0$ では象徴 $|\\lambda|^4+c$ が球面 $|\\lambda|=|c|^{1/4}$ で零になり，平面波 $u=e^{i|c|^{1/4}x_1}$ が $P_cu=0$ を満たすが $u\\notin H^s$．\n(2) $\\|u\\|_{H^{s+4}}^2/\\|P_cu\\|_{H^s}^2$ の重み比は $\\frac{(1+\\rho^2)^4}{(\\rho^4+c)^2}=f(t)^2$，$f(t)=\\frac{(1+t)^2}{t^2+c}$（$t=\\rho^2\\ge0$）．$f'(t)\\propto2(1+t)(c-t)$ より $t=c$ で最大 $f(c)=\\frac{(1+c)^2}{c(c+1)}=\\frac{1+c}{c}$（$f(0)=1/c$，$f(\\infty)=1$ より大きい）．$\\hat u$ を $|\\lambda|^2=c$ の近傍に集中させれば上限に近づくので最良定数 $C=\\frac{1+c}{c}$．$c\\to0$ で発散し (1) の破綻と整合．"
+   }
+  ],
+  "idea": {
+   "tex": "楕円型正則性は象徴が零点をもたないことと同値で，評価の最良定数は重み比の上限として初等的に求まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $C$：(1+c)/c"
+  },
+  "methods": [],
+  "tags": [
+   "ソボレフ空間",
+   "楕円型正則性",
+   "象徴",
+   "最良定数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-085",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 2,
+  "minutes": 25,
+  "theme": "arctan とフレネル型関数のフーリエ変換",
+  "topic": "arctan とフレネル型関数のフーリエ変換",
+  "statement": {
+   "tex": "$n=1$，フーリエ変換は $\\hat u(\\lambda)=\\int e^{-i\\lambda\\cdot x}u(x)\\,dx$ と定める．\n\\begin{enumerate}\n\\item $a>0$ に対し $u_a(x)=\\arctan(x/a)$ のフーリエ変換を $\\mathcal S'(\\mathbb{R})$ で求めよ．$a\\to0^+$ の極限が $\\frac{\\pi}{2}\\mathrm{sgn}(x)$ のフーリエ変換に一致することを確かめよ．\n\\item $e^{i x^2}$ のフーリエ変換が $\\sqrt\\pi e^{i\\pi/4}e^{-i\\lambda^2/4}$ であることを用いて，$\\cos(x^2)$ と $\\sin(x^2)$ のフーリエ変換を求め，$\\lambda=0$ でフレネル積分の値を再現することを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\hat u_a=-i\\pi\\,\\mathrm{p.v.}\\dfrac{e^{-a|\\lambda|}}{\\lambda}$，$a\\to0$ で $-i\\pi\\,\\mathrm{p.v.}\\frac1\\lambda=\\frac\\pi2\\widehat{\\mathrm{sgn}}$　(2) $\\widehat{\\cos x^2}=\\sqrt\\pi\\cos\\left(\\frac{\\lambda^2}{4}-\\frac\\pi4\\right)$，$\\widehat{\\sin x^2}=-\\sqrt\\pi\\sin\\left(\\frac{\\lambda^2}{4}-\\frac\\pi4\\right)$，$\\lambda=0$ で共に $\\sqrt{\\pi/2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $u_a'=\\frac{a}{a^2+x^2}$，$\\widehat{u_a'}=\\pi e^{-a|\\lambda|}$．$\\widehat{u'}=i\\lambda\\hat u$ より $i\\lambda\\hat u_a=\\pi e^{-a|\\lambda|}$．$\\lambda\\hat v=0$ の解は $C\\delta$ だから $\\hat u_a=-i\\pi\\,\\mathrm{p.v.}\\frac{e^{-a|\\lambda|}}{\\lambda}+C\\delta$．$u_a$ は奇関数なので $\\hat u_a$ も奇で，$\\delta$（偶）の係数 $C=0$．$a\\to0$ で $u_a\\to\\frac\\pi2\\mathrm{sgn}$（$\\mathcal S'$）であり，$\\widehat{\\mathrm{sgn}}=-2i\\,\\mathrm{p.v.}\\frac1\\lambda$ と $\\frac\\pi2\\cdot(-2i)=-i\\pi$ で一致．\n(2) $e^{-ix^2}$ の変換は複素共役と $\\lambda\\to-\\lambda$ から $\\sqrt\\pi e^{-i\\pi/4}e^{i\\lambda^2/4}$．\n$\\widehat{\\cos x^2}=\\frac{\\sqrt\\pi}{2}\\left(e^{-i(\\lambda^2/4-\\pi/4)}+e^{i(\\lambda^2/4-\\pi/4)}\\right)=\\sqrt\\pi\\cos\\left(\\frac{\\lambda^2}{4}-\\frac\\pi4\\right)$，\n$\\widehat{\\sin x^2}=\\frac{\\sqrt\\pi}{2i}\\left(e^{-i(\\lambda^2/4-\\pi/4)}-e^{i(\\lambda^2/4-\\pi/4)}\\right)=-\\sqrt\\pi\\sin\\left(\\frac{\\lambda^2}{4}-\\frac\\pi4\\right)$．\n$\\lambda=0$ で $\\sqrt\\pi\\cos(-\\pi/4)=\\sqrt{\\pi/2}$，$-\\sqrt\\pi\\sin(-\\pi/4)=\\sqrt{\\pi/2}$ で，フレネル積分 $\\int\\cos x^2=\\int\\sin x^2=\\sqrt{\\pi/2}$ を再現．"
+   }
+  ],
+  "idea": {
+   "tex": "導関数のフーリエ変換から割り算で戻すときの $\\delta$ の不定性を対称性で決める．チャープ関数の変換は再びチャープになる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "フーリエ変換",
+   "主値",
+   "フレネル積分",
+   "緩増加超関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-086",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 2,
+  "minutes": 25,
+  "theme": "Paley–Wiener 定理と台の読み取り",
+  "topic": "Paley–Wiener 定理と台の読み取り",
+  "statement": {
+   "tex": "フーリエ変換は $\\hat u(\\lambda)=\\int e^{-i\\lambda\\cdot x}u(x)\\,dx$ と定める． 整関数\n\\[F(z)=\\left(\\frac{\\sin z}{z}\\right)^2\\frac{\\sin(z/2)}{z/2}\\]\nを考える．\n\\begin{enumerate}\n\\item $F$ の指数型（$|F(z)|\\le Ce^{\\tau|\\mathrm{Im}z|}$ となる最小の $\\tau$）を求め，Paley–Wiener 定理から $F=\\hat f$ となる $f$ の台を答えよ．$f$ の滑らかさ（$C^k$ の $k$）も述べよ．\n\\item $f(0)$ を求めよ．\n\\item 恒等的に $0$ でない $\\varphi\\in\\mathcal D(\\mathbb{R})$ について，$\\hat\\varphi$ がコンパクト台をもつことはないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\tau=5/2$，$\\mathrm{supp}f=[-5/2,5/2]$，$f\\in C^1$（$C^2$ ではない）　(2) $7/16$　(3) 証明（解説参照）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $|\\sin z|\\le e^{|\\mathrm{Im}z|}$ より $|F|\\le Ce^{(1+1+1/2)|\\mathrm{Im}z|}$，虚軸上 $|F(iy)|\\sim\\frac{e^{5y/2}}{4y^3}$ で $\\tau=5/2$ は最小．$\\chi_c$ を $[-c,c]$ の定義関数とし $\\hat\\chi_c=2\\sin(c\\lambda)/\\lambda$ を使うと $\\left(\\frac{\\sin z}{z}\\right)^2=\\frac14\\hat\\chi_1^2$，$\\frac{\\sin(z/2)}{z/2}=\\hat\\chi_{1/2}$．よって $f=\\frac14\\chi_1*\\chi_1*\\chi_{1/2}$，台 $[-5/2,5/2]$（Paley–Wiener と一致）．3 つの箱の畳み込みは区分的 2 次式で $C^1$，2 階微分は跳ぶので $C^2$ ではない．実軸上の減衰 $|F|\\sim|\\lambda|^{-3}$ とも整合．\n(2) $f(0)=\\frac14\\int_{-1/2}^{1/2}(\\chi_1*\\chi_1)(y)dy=\\frac14\\int_{-1/2}^{1/2}(2-|y|)dy=\\frac14\\left(2-\\frac14\\right)=\\frac{7}{16}$．\n(3) $\\varphi\\in\\mathcal D$ なら Paley–Wiener により $\\hat\\varphi(z)=\\int\\varphi(x)e^{-izx}dx$ は整関数．$\\hat\\varphi$ が実軸上のある区間で恒等的に $0$ なら一致の定理で $\\hat\\varphi\\equiv0$，反転で $\\varphi\\equiv0$．よって $\\varphi\\neq0$ なら $\\hat\\varphi$ はコンパクト台をもたない（不確定性原理の一形）．"
+   }
+  ],
+  "idea": {
+   "tex": "整関数の指数型が逆フーリエ変換の台の半径を与え，実軸上の減衰の冪が滑らかさを与える．具体的には箱関数の畳み込みに分解できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 7/16\n(3) 証明"
+  },
+  "methods": [],
+  "tags": [
+   "Paley-Wiener定理",
+   "整関数",
+   "フーリエ変換",
+   "コンパクト台"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-087",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 2,
+  "minutes": 30,
+  "theme": "3重畳み込みと3位の極の留数",
+  "topic": "3重畳み込みと3位の極の留数",
+  "statement": {
+   "tex": "$g(x)=e^{-|x|}$ とし，Fourier 変換を $\\tilde f(k)=\\int f(x)e^{-ikx}dx$ と定義する．\n\\begin{enumerate}\n\\item $\\tilde g(k)$ を求め，畳み込み定理から $h=g*g*g$ が\n\\[ h(x)=\\frac{4}{\\pi}\\int_{-\\infty}^{\\infty}\\frac{e^{ikx}}{(1+k^2)^3}dk \\]\nと書けることを示せ．\n\\item 右辺の積分を3位の極の留数を用いて計算し，$h(x)=\\frac12\\left(3+3|x|+x^2\\right)e^{-|x|}$ を示せ．$h(0)$ を畳み込みの定義から直接計算して確かめよ．\n\\item $g/2$ は分散2の Laplace 分布の確率密度である．独立な3つの Laplace 分布確率変数の和の分散を $h$ を用いて計算し，分散の加法性と一致することを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\tilde g=\\dfrac{2}{1+k^2}$．　(2) $h(x)=\\frac12(3+3|x|+x^2)e^{-|x|}$，$h(0)=\\frac32$．　(3) $\\int h=8$，$\\int x^2h=48$ より分散 $6=3\\times2$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\tilde g(k)=\\int_0^\\infty e^{-(1+ik)x}dx+\\int_{-\\infty}^0e^{(1-ik)x}dx=\\frac{1}{1+ik}+\\frac1{1-ik}=\\frac{2}{1+k^2}$．畳み込み定理より $\\tilde h=\\tilde g^3=\\frac{8}{(1+k^2)^3}$，逆変換 $h=\\frac1{2\\pi}\\int\\tilde he^{ikx}dk=\\frac4\\pi\\int\\frac{e^{ikx}}{(1+k^2)^3}dk$．\n\n(2) $x>0$ では上半平面で閉じる（Jordan の補題）．$k=i$ は3位の極で，$\\phi(k)=\\frac{e^{ikx}}{(k+i)^3}$ とおくと留数は $\\frac12\\phi''(i)$．\n\\[ \\phi''=e^{ikx}\\left[\\frac{-x^2}{(k+i)^3}-\\frac{6ix}{(k+i)^4}+\\frac{12}{(k+i)^5}\\right]. \\]\n$k=i$ で $(2i)^3=-8i$，$(2i)^4=16$，$(2i)^5=32i$ より\n\\[ \\phi''(i)=e^{-x}\\left[\\frac{-x^2}{-8i}-\\frac{6ix}{16}+\\frac{12}{32i}\\right]=\\frac{e^{-x}}{8i}\\left(x^2+3x+3\\right). \\]\n留数 $=\\frac{e^{-x}}{16i}(x^2+3x+3)$，積分 $=2\\pi i\\times$ 留数 $=\\frac{\\pi}{8}(3+3x+x^2)e^{-x}$．$x<0$ は下半平面で同様（または $h$ が偶関数）．よって $h=\\frac4\\pi\\cdot\\frac\\pi8(3+3|x|+x^2)e^{-|x|}=\\frac12(3+3|x|+x^2)e^{-|x|}$．\n直接計算：$g*g=(1+|x|)e^{-|x|}$ を用いて $h(0)=\\int e^{-|z|}(1+|z|)e^{-|z|}dz=2\\int_0^\\infty(1+z)e^{-2z}dz=2\\left(\\frac12+\\frac14\\right)=\\frac32$．一致．\n\n(3) 3つの和の確率密度は $(g/2)^{*3}=h/8$．$\\int h\\,dx=2\\int_0^\\infty\\frac12(3+3x+x^2)e^{-x}dx=3+3+2=8$（正規化と整合），$\\int x^2h\\,dx=\\int_0^\\infty x^2(3+3x+x^2)e^{-x}dx=6+18+24=48$．分散 $=48/8=6$．Laplace 分布の分散 $2\\int_0^\\infty x^2\\frac{e^{-x}}{2}dx=2$ の3倍で，加法性と一致．（Fourier 側では $\\ln\\tilde h$ の $k^2$ の係数が $-3$ で同じことが分かる．）"
+   }
+  ],
+  "idea": {
+   "tex": "畳み込みは Fourier 空間で冪になり，逆変換は高次の極の留数計算に帰着する．確率論の分散の加法性で検算できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $h(x)$：(1/2)(3+3|x|+x^2)e^(-|x|) ; $h(0)$：3/2\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "物理数学",
+   "Fourier変換",
+   "畳み込み",
+   "留数定理",
+   "Laplace分布"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-088",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 2,
+  "minutes": 30,
+  "theme": "半空間のポアソン核と遠方の双極子的減衰",
+  "topic": "半空間のポアソン核と遠方の双極子的減衰",
+  "statement": {
+   "tex": "半空間 $z>0$ で調和な関数 $\\phi(x,y,z)$（$\\nabla^2\\phi=0$）を考える．$\\phi$ は無限遠で有界で，境界 $z=0$ 上の値 $\\phi(x,y,0)=f(x,y)$ が与えられているとする．このとき\n\\[ \\phi(x_0,y_0,z_0)=\\int_{-\\infty}^{\\infty}\\!\\!\\int_{-\\infty}^{\\infty} K(x-x_0,\\,y-y_0,\\,z_0)\\,f(x,y)\\,dx\\,dy,\\qquad K(\\xi,\\eta,z_0)=\\frac{z_0}{2\\pi(\\xi^2+\\eta^2+z_0^2)^{3/2}} \\]\nが成り立つことを用いてよい．\n\\begin{enumerate}\n\\item 境界値が $f=1\\ (x>0)$，$f=0\\ (x<0)$ のとき，$\\phi(x_0,y_0,z_0)$ を閉じた形で求めよ．\n\\item 境界値が半径 $a$ の円板上でのみ $f=1$（$x^2+y^2<a^2$），それ以外で $f=0$ のとき，$z$ 軸上の値 $\\phi(0,0,z_0)$ を求めよ．\n\\item (2) の場合に，原点から十分遠い点 $(r,\\theta)$（$r=\\sqrt{x_0^2+y_0^2+z_0^2}\\gg a$，$\\cos\\theta=z_0/r$）での $\\phi$ の主要項を求めよ．境界上に「単極子的」な値の塊があるのに，遠方の減衰が $1/r$ ではなく $1/r^2$ になる理由を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\phi=\\dfrac12+\\dfrac1\\pi\\arctan\\dfrac{x_0}{z_0}$　(2) $\\phi(0,0,z_0)=1-\\dfrac{z_0}{\\sqrt{z_0^2+a^2}}$　(3) $\\phi\\simeq\\dfrac{a^2\\cos\\theta}{2r^2}$（双極子型）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) まず $\\eta$ について積分する．$s^2=\\xi^2+z_0^2$ とおくと\n\\[ \\int_{-\\infty}^{\\infty}\\frac{z_0\\,d\\eta}{2\\pi(s^2+\\eta^2)^{3/2}}=\\frac{z_0}{2\\pi}\\cdot\\frac{2}{s^2}=\\frac{z_0}{\\pi(\\xi^2+z_0^2)}. \\]\nよって\n\\[ \\phi=\\int_0^\\infty\\frac{z_0\\,dx}{\\pi((x-x_0)^2+z_0^2)}=\\frac1\\pi\\left[\\arctan\\frac{x-x_0}{z_0}\\right]_0^\\infty=\\frac12+\\frac1\\pi\\arctan\\frac{x_0}{z_0}. \\]\n$z_0\\to0^+$ で $x_0>0$ なら $1$，$x_0<0$ なら $0$ に戻り，境界値と整合する．また平面 $x_0=0$ 上では常に $1/2$ である（$\\phi$ は角度 $\\arctan(x_0/z_0)$ だけの関数）．\n\n(2) 極座標 $x=\\rho\\cos\\varphi,\\ y=\\rho\\sin\\varphi$ で\n\\[ \\phi(0,0,z_0)=\\int_0^a\\frac{z_0\\,2\\pi\\rho\\,d\\rho}{2\\pi(\\rho^2+z_0^2)^{3/2}}=z_0\\left[-\\frac{1}{\\sqrt{\\rho^2+z_0^2}}\\right]_0^a=1-\\frac{z_0}{\\sqrt{z_0^2+a^2}}. \\]\n\n(3) $r\\gg a$ では円板内で $K$ はほぼ一定で，$K\\simeq z_0/(2\\pi r^3)$．円板の面積 $\\pi a^2$ を掛けて\n\\[ \\phi\\simeq\\frac{\\pi a^2 z_0}{2\\pi r^3}=\\frac{a^2 z_0}{2r^3}=\\frac{a^2\\cos\\theta}{2r^2}. \\]\n軸上では (2) の展開 $1-(1+a^2/z_0^2)^{-1/2}\\simeq a^2/(2z_0^2)$ と一致する．\n理由：境界条件 $\\phi=0$ は，平面 $z=0$ に関する鏡像で符号を反転させた解の重ね合わせを意味する．$K$ は点源のグリーン関数とその鏡像（逆符号）の差の法線微分であり，境界上の値 $f$ は実質的に面密度 $f/(2\\pi)$ 程度の「二重層（双極子層）」として働く．全双極子モーメントは $z$ 方向に $\\propto\\int f\\,dS=\\pi a^2$ で，単極子成分は鏡像との相殺で消えるため，遠方は $\\cos\\theta/r^2$ の双極子場になる．"
+   }
+  ],
+  "idea": {
+   "tex": "ポアソン核の積分で境界値問題を解き，ディリクレ境界上のデータが鏡像との相殺で双極子層として振る舞い遠方で1/r^2減衰することに気づく．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "グリーン関数",
+   "鏡像法",
+   "ポアソン核",
+   "ラプラス方程式",
+   "双極子層"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-089",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 2,
+  "minutes": 30,
+  "theme": "δ関数の微分・合成と積の正則化",
+  "topic": "δ関数の微分・合成と積の正則化",
+  "statement": {
+   "tex": "超関数（試験関数 $\\varphi(x)$ は滑らかで急減少）の計算を行う．$\\theta(x)$ はヘヴィサイド階段関数とする．\n\\begin{enumerate}\n\\item 超関数として $x\\,\\delta''(x)=c\\,\\delta'(x)$ と書けることを示し，定数 $c$ を求めよ．\n\\item $\\delta_\\varepsilon(x)$ を幅 $\\varepsilon$ の滑らかな偶関数で $\\int\\delta_\\varepsilon\\,dx=1$ を満たすものとし，$\\theta_\\varepsilon(x)=\\int_{-\\infty}^{x}\\delta_\\varepsilon(x')\\,dx'$ とおく．正の整数 $k$ に対して\n\\[ \\lim_{\\varepsilon\\to 0}\\int_{-\\infty}^{\\infty}\\varphi(x)\\,\\theta_\\varepsilon(x)^k\\,\\delta_\\varepsilon(x)\\,dx \\]\nを求めよ．結果が $\\delta_\\varepsilon$ の形によらないことを示し，「$\\theta^k=\\theta$ だから $\\theta^k\\delta=\\theta\\delta$」という推論がなぜ破綻するか説明せよ．\n\\item $a>0$ とする．$\\delta'(x^2-a^2)$（$\\delta'$ は引数についての微分）に対し\n\\[ I[\\varphi]=\\int_{-\\infty}^{\\infty}\\varphi(x)\\,\\delta'(x^2-a^2)\\,dx \\]\nを $\\varphi,\\varphi'$ の $x=\\pm a$ での値で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $c=-2$，すなわち $x\\delta''(x)=-2\\delta'(x)$．\n(2) $\\varphi(0)/(k+1)$（形によらない）．\n(3) $I=\\dfrac{\\varphi(a)+\\varphi(-a)}{4a^3}-\\dfrac{\\varphi'(a)-\\varphi'(-a)}{4a^2}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 超関数の微分の定義から $\\int\\varphi\\,\\delta''\\,dx=\\varphi''(0)$．よって\n\\[ \\int\\varphi(x)\\,x\\,\\delta''(x)\\,dx=\\left.\\frac{d^2}{dx^2}\\bigl(x\\varphi\\bigr)\\right|_{0}=\\bigl(2\\varphi'+x\\varphi''\\bigr)_{x=0}=2\\varphi'(0). \\]\n一方 $\\int\\varphi\\,\\delta'\\,dx=-\\varphi'(0)$ なので，$2\\varphi'(0)=-2\\int\\varphi\\delta'dx$．よって $x\\delta''=-2\\delta'$，$c=-2$．\n\n(2) $\\theta_\\varepsilon'=\\delta_\\varepsilon$ だから $\\theta_\\varepsilon^k\\delta_\\varepsilon=\\dfrac{d}{dx}\\dfrac{\\theta_\\varepsilon^{k+1}}{k+1}$．部分積分して\n\\[ \\int\\varphi\\,\\theta_\\varepsilon^k\\delta_\\varepsilon\\,dx=-\\frac{1}{k+1}\\int\\varphi'(x)\\,\\theta_\\varepsilon(x)^{k+1}dx\\ \\xrightarrow{\\varepsilon\\to0}\\ -\\frac{1}{k+1}\\int_0^\\infty\\varphi'\\,dx=\\frac{\\varphi(0)}{k+1}. \\]\n極限では $\\theta_\\varepsilon^{k+1}\\to\\theta$ しか使っておらず，$\\delta_\\varepsilon$ の形によらない．すなわち同じ正則化の中では「$\\theta^k\\delta=\\delta/(k+1)$」と振る舞う．$k$ によって値が異なるので，$\\theta^k=\\theta$（超関数として正しい等式）を $\\delta$ に掛けて $\\theta^k\\delta=\\theta\\delta$ とする操作は許されない．超関数の積 $\\theta\\cdot\\delta$ は，$\\theta$ の不連続点と $\\delta$ の台が重なるため一般には定義できず，値は正則化（ここでは $\\theta_\\varepsilon$ と $\\delta_\\varepsilon$ の結び付け方）に依存する．実際，$\\delta_\\varepsilon$ を $x$ 方向にずらすなど別の正則化を取れば $0$ から $\\varphi(0)$ の任意の値を取りうる．\n\n(3) $g(x)=x^2-a^2$，$g'=2x$ とする．$\\dfrac{d}{dx}\\delta(g(x))=g'(x)\\delta'(g(x))$ より，$g'\\neq0$ となる根の近傍で $\\delta'(g)=\\dfrac{1}{g'}\\dfrac{d}{dx}\\delta(g)$．部分積分して\n\\[ I=-\\int\\left(\\frac{\\varphi}{g'}\\right)'\\delta(g)\\,dx=-\\sum_{x_i=\\pm a}\\frac{1}{|g'(x_i)|}\\left(\\frac{\\varphi'}{2x}-\\frac{\\varphi}{2x^2}\\right)_{x_i}. \\]\n$x=a$：$\\dfrac{1}{2a}\\left(\\dfrac{\\varphi'(a)}{2a}-\\dfrac{\\varphi(a)}{2a^2}\\right)$，$x=-a$：$\\dfrac{1}{2a}\\left(-\\dfrac{\\varphi'(-a)}{2a}-\\dfrac{\\varphi(-a)}{2a^2}\\right)$．符号を反転して足すと\n\\[ I=\\frac{\\varphi(a)+\\varphi(-a)}{4a^3}-\\frac{\\varphi'(a)-\\varphi'(-a)}{4a^2}. \\]"
+   }
+  ],
+  "idea": {
+   "tex": "δ関数の積は正則化に依存するが，$\\theta_\\varepsilon'=\\delta_\\varepsilon$ と結び付けた正則化では $\\theta^k\\delta\\to\\delta/(k+1)$ と普遍的に決まる．合成関数の $\\delta'$ は根ごとに $\\varphi/g'$ の微分で評価する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) φ*0/(k+1)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "δ関数",
+   "超関数",
+   "ヘヴィサイド関数",
+   "正則化",
+   "部分積分"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-090",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 2,
+  "minutes": 25,
+  "theme": "臨界減衰2階系のインパルス応答",
+  "topic": "臨界減衰2階系のインパルス応答",
+  "statement": {
+   "tex": "$h_1(t)=\\tau^{-1}e^{-t/\\tau}\\Theta(t)$ は $\\tau\\dot x+x=g$ のインパルス応答である（$\\Theta$ は階段関数）．この1次ローパスフィルタを2段直列につないだ系を考える．\n\\begin{enumerate}\n\\item 合成インパルス応答 $h_2=h_1*h_1$ を求め，それが微分方程式 $\\tau^2\\ddot x+2\\tau\\dot x+x=g$ のインパルス応答（$t<0$ で0）であることを示せ．\n\\item $h_2$ が最大となる時刻と，周波数応答 $\\hat h_2(\\omega)=\\int h_2(t)e^{-i\\omega t}dt$ を求めよ．\n\\item ステップ入力 $g(t)=\\Theta(t)$ に対する応答 $x(t)$ を求め，1段の場合と比べて $t\\to0$ での立ち上がりの違いを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $h_2(t)=\\dfrac{t}{\\tau^2}e^{-t/\\tau}\\Theta(t)$；証明（解説参照）．\n(2) $t=\\tau$，$\\hat h_2=\\dfrac{1}{(1+i\\omega\\tau)^2}$．\n(3) $x(t)=1-\\left(1+\\dfrac t\\tau\\right)e^{-t/\\tau}$；$t\\to0$ で $x\\approx t^2/2\\tau^2$（1段は $t/\\tau$）で，傾き0から滑らかに立ち上がる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $t>0$ で $h_2(t)=\\int_0^t\\tau^{-2}e^{-s/\\tau}e^{-(t-s)/\\tau}ds=\\frac{t}{\\tau^2}e^{-t/\\tau}$．\n$t>0$ で $\\dot h_2=\\tau^{-2}(1-t/\\tau)e^{-t/\\tau}$，$\\ddot h_2=\\tau^{-3}(t/\\tau-2)e^{-t/\\tau}$．$t>0$ では $\\tau^2\\ddot h_2+2\\tau\\dot h_2+h_2=\\tau^{-1}e^{-t/\\tau}\\left[(t/\\tau-2)+2(1-t/\\tau)+t/\\tau\\right]=0$．$t=0$ で $h_2$ は連続（値0）だが $\\dot h_2$ は $0$ から $1/\\tau^2$ へ跳ぶので $\\ddot h_2$ に $\\tau^{-2}\\delta(t)$ が現れ，$\\tau^2\\ddot h_2$ から $\\delta(t)$ が出る．よって $\\tau^2\\ddot h_2+2\\tau\\dot h_2+h_2=\\delta(t)$．（演算子 $(\\tau\\frac{d}{dt}+1)^2$ の因数分解と一致．）\n(2) $\\dot h_2=0$ より $t=\\tau$，最大値 $1/(e\\tau)$．周波数応答は畳み込みの性質から $\\hat h_1^2=(1+i\\omega\\tau)^{-2}$．高周波で $\\omega^{-2}$ と1段より速く減衰する．\n(3) $x(t)=\\int_0^th_2(s)ds=1-(1+t/\\tau)e^{-t/\\tau}$．$t\\ll\\tau$ で $e^{-t/\\tau}(1+t/\\tau)\\approx1-t^2/2\\tau^2$ より $x\\approx t^2/(2\\tau^2)$．1段では $x=1-e^{-t/\\tau}\\approx t/\\tau$ と有限の傾きで立ち上がるのに対し，2段では初期傾き0で遅れて立ち上がる（シナプス電位のアルファ関数型応答）．"
+   }
+  ],
+  "idea": {
+   "tex": "1次ローパスを2段重ねると臨界減衰2階系になり，インパルス応答はアルファ関数 t e^{-t/τ} となる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "インパルス応答",
+   "畳み込み",
+   "グリーン関数",
+   "アルファ関数",
+   "ローパスフィルタ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-091",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 2,
+  "minutes": 25,
+  "theme": "δ関数の微分・合成と積の曖昧さ",
+  "topic": "δ関数の微分・合成と積の曖昧さ",
+  "statement": {
+   "tex": "超関数を $T_g[\\varphi]=\\int dt\\,g(t)\\varphi(t)$（$\\varphi$ は試験関数）で考える．$f$ は滑らかな関数，$a$ は定数とする．\n\\begin{enumerate}\n\\item $f(t)\\delta''(t-a)$ を $\\delta''(t-a),\\ \\delta'(t-a),\\ \\delta(t-a)$ の定数係数の 1 次結合で表せ．\n\\item $g$ が単純零点 $t_0$（$g'(t_0)\\ne0$）をもつとき，$\\delta'(g(t))$ を $t_0$ 近傍で $\\delta'(t-t_0)$ と $\\delta(t-t_0)$ で表せ．これを用いて $\\delta'(t^2-b^2)$（$b>0$）を求めよ．\n\\item 積 $\\theta(t)\\delta(t)$ を，$\\delta_\\varepsilon(t)=\\frac{1}{\\varepsilon}\\rho(t/\\varepsilon)$（$\\rho$ は標準正規分布の密度），$\\theta_\\varepsilon(t)=\\Phi(t/\\varepsilon-\\kappa)$（$\\Phi$ は標準正規分布の累積分布関数，$\\kappa$ は定数）の積の $\\varepsilon\\to0$ 極限として定義すると $\\varphi(0)$ の何倍になるか．この結果から何が言えるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $f(a)\\delta''-2f'(a)\\delta'+f''(a)\\delta$．　(2) $\\delta'(g)=\\frac{\\delta'(t-t_0)}{g'(t_0)|g'(t_0)|}+\\frac{g''(t_0)}{|g'(t_0)|^3}\\delta(t-t_0)$；$\\delta'(t^2-b^2)=\\frac{\\delta'(t-b)-\\delta'(t+b)}{4b^2}+\\frac{\\delta(t-b)+\\delta(t+b)}{4b^3}$．　(3) $\\Phi(-\\kappa/\\sqrt2)$ 倍．$\\kappa$ に依存するので $\\theta\\delta$ は超関数として一意に定義できない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $T_{f\\delta''}[\\varphi]=\\int\\delta''(t-a)f\\varphi=(f\\varphi)''(a)=f(a)\\varphi''(a)+2f'(a)\\varphi'(a)+f''(a)\\varphi(a)$．$T_{\\delta''}[\\varphi]=\\varphi''(a)$，$T_{\\delta'}[\\varphi]=-\\varphi'(a)$ より $f\\delta''=f(a)\\delta''-2f'(a)\\delta'+f''(a)\\delta$．（係数を $f(a)$ に置き換えるだけでは誤り．）\n\n(2) $t_0$ 近傍で $u=g(t)$ と置換：$\\int\\delta'(g(t))\\varphi(t)dt=\\int\\delta'(u)\\frac{\\varphi(t(u))}{|g'(t(u))|}du=-\\frac{d}{du}\\left[\\frac{\\varphi}{|g'|}\\right]_{u=0}=-\\frac{1}{g'}\\left[\\frac{\\varphi'}{|g'|}-\\frac{\\varphi\\,\\mathrm{sgn}(g')g''}{g'^2}\\right]_{t_0}$．よって $T[\\varphi]=-\\frac{\\varphi'(t_0)}{g'|g'|}+\\frac{g''\\varphi(t_0)}{|g'|^3}$，すなわち上式．$g=t^2-b^2$：$t_0=b$ で $g'=2b$，$t_0=-b$ で $g'=-2b$，$g''=2$．\n\\[ \\delta'(t^2-b^2)=\\frac{\\delta'(t-b)}{4b^2}+\\frac{\\delta(t-b)}{4b^3}-\\frac{\\delta'(t+b)}{4b^2}+\\frac{\\delta(t+b)}{4b^3}. \\]\n(3) $\\int\\theta_\\varepsilon\\delta_\\varepsilon\\varphi\\,dt=\\int du\\,\\rho(u)\\Phi(u-\\kappa)\\varphi(\\varepsilon u)\\to\\varphi(0)\\int\\rho(u)\\Phi(u-\\kappa)du$．独立な標準正規変数 $X,Y$ で $\\int\\rho(u)\\Phi(u-\\kappa)du=P(Y<X-\\kappa)=P\\left(\\frac{X-Y}{\\sqrt2}>\\frac{\\kappa}{\\sqrt2}\\right)=\\Phi(-\\kappa/\\sqrt2)$．$\\kappa=0$（$\\theta_\\varepsilon$ と $\\delta_\\varepsilon$ が同じ形から作られる場合）は $\\frac12$ だが，$\\kappa$ を変えれば 0 から 1 の任意の値になる．よって超関数の積 $\\theta\\delta$ は正則化に依存し，一意に定義できない．"
+   }
+  ],
+  "idea": {
+   "tex": "δ関数に関数を掛けると微分の階数に応じて低階のδが現れ，合成δ'(g) にも g'' の補正が付く．超関数の積は正則化依存で定義できない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "超関数",
+   "デルタ関数",
+   "合成関数",
+   "正則化",
+   "超関数の積"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-092",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 2,
+  "minutes": 25,
+  "theme": "湯川ポテンシャルと水素原子の形状因子",
+  "topic": "湯川ポテンシャルと水素原子の形状因子",
+  "statement": {
+   "tex": "3 次元フーリエ変換を $\\tilde f(\\boldsymbol k)=\\int d^3x\\,e^{-i\\boldsymbol k\\cdot\\boldsymbol x}f(\\boldsymbol x)$ と定義する（$r=|\\boldsymbol x|$，$k=|\\boldsymbol k|$，$\\mu>0$）．\n\\begin{enumerate}\n\\item $f=e^{-\\mu r}/r$ の変換を，(a) 直接の積分と，(b) $f$ が満たす方程式 $(\\nabla^2-\\mu^2)f=-4\\pi\\delta^3(\\boldsymbol x)$ の両方から求めよ．\n\\item (1) を $\\mu$ で微分することにより $e^{-\\mu r}$ の変換を求めよ．\n\\item 水素原子基底状態の電子は電荷密度 $\\rho_e(\\boldsymbol x)=-\\dfrac{e}{\\pi a^3}e^{-2r/a}$ をもつ．原点の陽子と合わせた中性原子の静電ポテンシャル $\\phi$ について $\\tilde\\phi(\\boldsymbol k)$ を求め，$\\tilde\\phi(0)=\\int d^3x\\,\\phi$ の値を答えよ（SI 単位）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $4\\pi/(k^2+\\mu^2)$．　(2) $8\\pi\\mu/(k^2+\\mu^2)^2$．\n　(3) $\\tilde\\phi(\\boldsymbol k)=\\dfrac{e}{\\varepsilon_0k^2}\\left[1-\\dfrac{1}{(1+k^2a^2/4)^2}\\right]$，$\\tilde\\phi(0)=\\dfrac{ea^2}{2\\varepsilon_0}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1)(a) 球対称関数では角度積分により $\\tilde f=\\frac{4\\pi}{k}\\int_0^\\infty r\\sin(kr)f(r)\\,dr$．$f=e^{-\\mu r}/r$ なら\n\\[ \\tilde f=\\frac{4\\pi}{k}\\int_0^\\infty e^{-\\mu r}\\sin kr\\,dr=\\frac{4\\pi}{k}\\cdot\\frac{k}{k^2+\\mu^2}=\\frac{4\\pi}{k^2+\\mu^2}. \\]\n(b) $\\nabla^2\\to-k^2$ なので $(-k^2-\\mu^2)\\tilde f=-4\\pi$，同じ結果．$\\mu\\to0$ でクーロンの $4\\pi/k^2$ に戻る．\n(2) $e^{-\\mu r}=-\\partial_\\mu(e^{-\\mu r}/r)$ より\n\\[ \\widetilde{e^{-\\mu r}}=-\\frac{\\partial}{\\partial\\mu}\\frac{4\\pi}{k^2+\\mu^2}=\\frac{8\\pi\\mu}{(k^2+\\mu^2)^2}. \\]\n(3) (2) で $\\mu=2/a$ とすると $\\tilde\\rho_e=-\\frac{e}{\\pi a^3}\\frac{16\\pi/a}{(k^2+4/a^2)^2}=-\\frac{e}{(1+k^2a^2/4)^2}$．全電荷密度 $\\tilde\\rho=e[1-(1+k^2a^2/4)^{-2}]$ をポアソン方程式 $\\varepsilon_0k^2\\tilde\\phi=\\tilde\\rho$ で割って\n\\[ \\tilde\\phi=\\frac{e}{\\varepsilon_0k^2}\\left[1-\\frac{1}{(1+k^2a^2/4)^2}\\right]. \\]\n$k\\to0$ で $1-(1+x)^{-2}\\simeq2x$，$x=k^2a^2/4$ なので $\\tilde\\phi(0)=\\frac{e}{\\varepsilon_0}\\cdot\\frac{a^2}{2}=\\frac{ea^2}{2\\varepsilon_0}$．\n（確認：実空間では $\\phi=\\frac{e}{4\\pi\\varepsilon_0}\\left(\\frac1r+\\frac1a\\right)e^{-2r/a}$ で，$\\int d^3x\\,\\phi=\\frac{e}{\\varepsilon_0}\\int_0^\\infty(r+r^2/a)e^{-2r/a}dr=\\frac{e}{\\varepsilon_0}\\left(\\frac{a^2}4+\\frac{a^2}4\\right)$ と一致．）中性原子ではクーロンの $1/k^2$ 発散が消え，$k\\to0$ で有限になる．"
+   }
+  ],
+  "idea": {
+   "tex": "クーロンの変換を湯川型・パラメータ微分に一般化し，中性原子では k→0 の発散が消えることを形状因子で確かめる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 4π/(k^2+μ^2)\n(2) 8πμ/(k^2+μ^2)^2\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "フーリエ変換",
+   "湯川ポテンシャル",
+   "ポアソン方程式",
+   "形状因子",
+   "水素原子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-093",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 2,
+  "minutes": 25,
+  "theme": "遮蔽グリーン関数の次元依存性",
+  "topic": "遮蔽グリーン関数の次元依存性",
+  "statement": {
+   "tex": "$k_0>0$ とし，$n$ 次元の逆フーリエ変換\n\\[ G_n(\\boldsymbol x)=\\int\\frac{d^nk}{(2\\pi)^n}\\frac{e^{i\\boldsymbol k\\cdot\\boldsymbol x}}{k^2+k_0^2},\\qquad H_3(\\boldsymbol x)=\\int\\frac{d^3k}{(2\\pi)^3}\\frac{e^{i\\boldsymbol k\\cdot\\boldsymbol x}}{(k^2+k_0^2)^2} \\]\nを考える（$r=|\\boldsymbol x|$）．\n\\begin{enumerate}\n\\item $G_3$ を留数定理を用いて求めよ．\n\\item $H_3$ を，(1) の結果を $k_0^2$ で微分する方法で求め，$H_3(0)$ が有限であることを確かめよ．\n\\item $G_2$ を修正ベッセル関数 $K_0$ で表し，$r\\to0$ での振る舞いを述べよ．（ヒント：$\\int_0^\\infty\\frac{kJ_0(kr)}{k^2+k_0^2}dk=K_0(k_0r)$．）\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $G_3=\\dfrac{e^{-k_0r}}{4\\pi r}$．　(2) $H_3=\\dfrac{e^{-k_0r}}{8\\pi k_0}$，$H_3(0)=\\dfrac1{8\\pi k_0}$．\n　(3) $G_2=\\dfrac{K_0(k_0r)}{2\\pi}$，$r\\to0$ で $G_2\\simeq-\\dfrac{1}{2\\pi}\\ln\\dfrac{k_0r}{2}$ と対数発散．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 角度積分を行うと $G_3=\\frac{1}{2\\pi^2r}\\int_0^\\infty\\frac{k\\sin kr}{k^2+k_0^2}dk=\\frac{1}{4\\pi^2 ir}\\int_{-\\infty}^{\\infty}\\frac{ke^{ikr}}{k^2+k_0^2}dk$．上半面に閉じると極 $k=ik_0$ の留数 $\\frac{ik_0e^{-k_0r}}{2ik_0}$ を拾い\n\\[ G_3=\\frac{1}{4\\pi^2ir}\\cdot2\\pi i\\cdot\\frac{e^{-k_0r}}{2}=\\frac{e^{-k_0r}}{4\\pi r}. \\]\n(2) $\\frac{1}{(k^2+k_0^2)^2}=-\\frac{\\partial}{\\partial(k_0^2)}\\frac1{k^2+k_0^2}$ なので $H_3=-\\frac{\\partial G_3}{\\partial(k_0^2)}=-\\frac{1}{2k_0}\\frac{\\partial G_3}{\\partial k_0}=\\frac{1}{2k_0}\\frac{re^{-k_0r}}{4\\pi r}=\\frac{e^{-k_0r}}{8\\pi k_0}$．$r\\to0$ で $1/(8\\pi k_0)$ と有限（被積分関数が $k^{-4}$ で減衰し，$\\int d^3k\\,k^{-4}$ が紫外で収束するため）．\n(3) 2 次元では $\\int_0^{2\\pi}e^{ikr\\cos\\theta}d\\theta=2\\pi J_0(kr)$ より\n\\[ G_2=\\frac{1}{2\\pi}\\int_0^\\infty\\frac{kJ_0(kr)}{k^2+k_0^2}dk=\\frac{K_0(k_0r)}{2\\pi}. \\]\n$x\\to0$ で $K_0(x)\\simeq-\\ln(x/2)-\\gamma_E$ なので $G_2$ は対数発散する（2 次元のクーロンポテンシャル $-\\frac{1}{2\\pi}\\ln r$ に対応）．遠方では $K_0(x)\\simeq\\sqrt{\\pi/2x}\\,e^{-x}$ と指数遮蔽される．"
+   }
+  ],
+  "idea": {
+   "tex": "遮蔽ポテンシャルのグリーン関数を微分トリックと次元変更で一般化し，原点での発散の有無が次元とべきで決まることを見る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "逆フーリエ変換",
+   "留数定理",
+   "湯川ポテンシャル",
+   "ベッセル関数",
+   "グリーン関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-094",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 2,
+  "minutes": 25,
+  "theme": "最終値定理と減衰振動子・不安定系",
+  "topic": "最終値定理と減衰振動子・不安定系",
+  "statement": {
+   "tex": "関数 $g(t)$（$t\\ge0$）の変換を $\\hat g(\\omega)=\\int_0^\\infty dt\\,e^{i\\omega t}g(t)$（$\\mathrm{Im}\\,\\omega$ が十分大きい領域で定義）とする．\n\\begin{enumerate}\n\\item $\\hat g$ の特異点がすべて下半平面 $\\mathrm{Im}\\,\\omega<0$ と原点にあるとき，$\\lim_{t\\to\\infty}g(t)=\\lim_{\\omega\\to0}(-i\\omega\\hat g)$ が成り立つことを，$g'$ の変換を用いて示せ．\n\\item 振動子 $\\ddot x+2\\gamma\\dot x+\\omega_0^2x=F_0\\theta(t)$，$x(0)=\\dot x(0)=0$ について $\\hat x(\\omega)$ を求め，$\\gamma>0$ のとき $x(\\infty)$ を定理から求めよ．\n\\item $\\gamma=0$ および $\\gamma<0$ の場合に $\\lim_{\\omega\\to0}(-i\\omega\\hat x)$ が何を表すか（または何も表さないか）を，$x(t)$ の振る舞いと $\\hat x$ の極の位置から説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $\\hat x=\\dfrac{iF_0}{\\omega(\\omega_0^2-\\omega^2-2i\\gamma\\omega)}$，$x(\\infty)=F_0/\\omega_0^2$．\n(3) $\\gamma=0$：極が実軸上 $\\pm\\omega_0$ にあり $x$ は収束しないが，値 $F_0/\\omega_0^2$ は時間平均 $\\langle x\\rangle$ に等しい．$\\gamma<0$：極が上半平面にあり $x$ は発散するので，同じ値 $F_0/\\omega_0^2$ は物理的意味をもたない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 部分積分で $\\int_0^\\infty e^{i\\omega t}g'dt=-g(0)-i\\omega\\hat g$．仮定より $g'$ の変換は $\\mathrm{Im}\\,\\omega\\ge0$ の原点近傍まで解析接続でき，$\\omega\\to0$ で $\\int_0^\\infty g'dt=g(\\infty)-g(0)$．よって $g(\\infty)-g(0)=-g(0)-\\lim_{\\omega\\to0}i\\omega\\hat g$，すなわち $g(\\infty)=\\lim_{\\omega\\to0}(-i\\omega\\hat g)$．ここで原点以外の特異点が下半平面にあることが「$g(t)$ が一定値に収束する（安定）」ことに当たる．\n(2) $\\widehat{\\dot x}=-i\\omega\\hat x$，$\\widehat{\\ddot x}=-\\omega^2\\hat x$（初期値 0），$\\widehat{\\theta}=i/\\omega$ より\n\\[ (\\omega_0^2-\\omega^2-2i\\gamma\\omega)\\hat x=\\frac{iF_0}{\\omega},\\qquad \\hat x=\\frac{iF_0}{\\omega(\\omega_0^2-\\omega^2-2i\\gamma\\omega)}. \\]\n分母の零点は $\\omega=0$ と $\\omega=-i\\gamma\\pm\\sqrt{\\omega_0^2-\\gamma^2}$ で，$\\gamma>0$ なら後者は下半平面．定理より $x(\\infty)=\\lim(-i\\omega\\hat x)=F_0/\\omega_0^2$（ばねの静的伸び）．\n(3) $\\gamma=0$ では $x(t)=\\frac{F_0}{\\omega_0^2}(1-\\cos\\omega_0t)$ で収束しない．極 $\\pm\\omega_0$ が実軸上にあり (1) の前提が破れるが，$-i\\omega\\hat x$ の $\\omega\\to0$ 極限は原点の極の留数，すなわち振動を除いた直流成分（時間平均 $F_0/\\omega_0^2$）を与える．$\\gamma<0$ では極が上半平面に入り $x\\propto e^{|\\gamma|t}$ で発散する．形式的な極限値は同じ $F_0/\\omega_0^2$ だが，実際の $x(t)$ とは無関係であり，定理を使う前に極の位置で安定性を確認しなければならない．"
+   }
+  ],
+  "idea": {
+   "tex": "最終値定理の前提（極の位置）が崩れる中立安定・不安定の場合に，同じ式が時間平均を与えたり無意味になったりすることを振動子で確かめる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラプラス変換",
+   "最終値定理",
+   "減衰振動子",
+   "安定性",
+   "極"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-095",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ガウス型フーリエ積分と月の落下",
+  "topic": "ガウス型フーリエ積分と月の落下",
+  "statement": {
+   "tex": "$a>0$ とする．\n\\begin{enumerate}\n\\item $I(b)=\\displaystyle\\int_0^\\infty e^{-a^2x^2}\\cos(2bx)\\,dx$ について，$b$ で微分して部分積分すると $I(b)$ が満たす 1 階微分方程式が得られることを示し，$I(b)$ を求めよ．ただし $\\int_0^\\infty e^{-a^2x^2}dx=\\sqrt\\pi/(2a)$ は使ってよい．\n\\item (1) を用いて $J(b)=\\displaystyle\\int_0^\\infty x\\,e^{-a^2x^2}\\sin(2bx)\\,dx$ を求めよ．\n\\item 月は地球中心から $r=3.844\\times10^8\\ \\mathrm m$ の円軌道を周期 $27.32$ 日で回るとする．月が 1 分間に軌道の接線から地球に向かって「落ちる」距離を求め，地表（$g=9.81\\ \\mathrm{m/s^2}$）で物体が 1 秒間に落ちる距離と比べよ．$r$ が地球半径の約 60 倍であることから，この一致が何を意味するか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $I'=-\\frac{2b}{a^2}I$，$I(b)=\\dfrac{\\sqrt\\pi}{2a}e^{-b^2/a^2}$　(2) $J(b)=\\dfrac{\\sqrt\\pi\\,b}{2a^3}e^{-b^2/a^2}$　(3) 約 $4.90\\ \\mathrm m$，地表の 1 秒間の落下 $4.905\\ \\mathrm m$ とほぼ等しい（重力が距離の 2 乗に反比例）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 積分記号下で微分すると\n\\[ I'(b)=-\\int_0^\\infty 2x\\,e^{-a^2x^2}\\sin(2bx)\\,dx. \\]\n$2xe^{-a^2x^2}=-\\frac{1}{a^2}\\frac{d}{dx}e^{-a^2x^2}$ を使って部分積分すると，境界項は $x=0$ で $\\sin0=0$，$x\\to\\infty$ で 0 なので\n\\[ I'(b)=-\\frac1{a^2}\\int_0^\\infty e^{-a^2x^2}\\,2b\\cos(2bx)\\,dx=-\\frac{2b}{a^2}I(b). \\]\n解いて $I(b)=I(0)e^{-b^2/a^2}=\\dfrac{\\sqrt\\pi}{2a}e^{-b^2/a^2}$．\n\n(2) 上の式から $J(b)=-\\tfrac12I'(b)=\\dfrac{b}{a^2}I(b)=\\dfrac{\\sqrt\\pi\\,b}{2a^3}e^{-b^2/a^2}$．\n\n(3) 月の向心加速度は\n\\[ a_m=\\frac{4\\pi^2r}{T^2}=\\frac{4\\pi^2\\times3.844\\times10^8}{(27.32\\times86400)^2}\\approx2.72\\times10^{-3}\\ \\mathrm{m/s^2}. \\]\n1 分間（$60\\ \\mathrm s$）に接線から落ちる距離は $\\tfrac12a_m(60)^2\\approx4.90\\ \\mathrm m$．地表で 1 秒間に落ちる距離は $\\tfrac12g(1)^2=4.905\\ \\mathrm m$ で，ほぼ一致する．これは $a_m\\approx g/60^2$ を意味し，距離が 60 倍で加速度が $1/3600$ になる．地表の重力と月を引く力が同じ逆 2 乗の力であることを示す（ニュートンの「月のテスト」）．月は落ち続けているが，接線方向の速度があるので地球に近づかない．"
+   }
+  ],
+  "idea": {
+   "tex": "パラメータ微分で得た微分方程式がガウス関数のフーリエ変換を与える．月の向心加速度と地表の重力の比が距離比の 2 乗になることは，逆 2 乗則の検証になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $J(b)$：(sqrt(π)b/(2a^3))e^(-b^2/a^2)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "積分記号下の微分",
+   "ガウス積分",
+   "フーリエ変換",
+   "万有引力",
+   "月のテスト"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-096",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 2,
+  "minutes": 35,
+  "theme": "全波整流波のフーリエ級数と級数和・共振",
+  "topic": "全波整流波のフーリエ級数と級数和・共振",
+  "statement": {
+   "tex": "周期 $T$ の関数 $f(t)=c\\left|\\sin\\dfrac{2\\pi t}{T}\\right|$（全波整流された正弦波，$c>0$）を考える．ただし $f(t)$ の基本周期は $T/2$ であることに注意せよ．\n\\begin{enumerate}\n\\item $f(t)$ のフーリエ級数を求めよ．\n\\item (1) を用いて $\\displaystyle\\sum_{m=1}^\\infty\\frac1{4m^2-1}$ と $\\displaystyle\\sum_{m=1}^\\infty\\frac{(-1)^m}{4m^2-1}$ を求めよ．\n\\item パーセバルの等式を用いて $\\displaystyle\\sum_{m=1}^\\infty\\frac1{(4m^2-1)^2}$ を求めよ．\n\\item 減衰の小さい振動子（固有角振動数 $\\omega_0$）に，$f(t)$ に比例する力を加える．大きな共振が起こるのは $\\omega_0$ がどの値の近くか．もとの正弦波の角振動数 $2\\pi/T$ では共振しないことを説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $f=\\dfrac{2c}{\\pi}\\left[1-2\\displaystyle\\sum_{m=1}^\\infty\\frac{\\cos(4\\pi mt/T)}{4m^2-1}\\right]$　(2) $\\dfrac12$，$\\dfrac12-\\dfrac\\pi4$　(3) $\\dfrac{\\pi^2}{16}-\\dfrac12$　(4) $\\omega_0\\approx4\\pi m/T$（$m=1,2,\\dots$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $f$ は偶関数なので $b_n=0$．$a_n=\\dfrac2T\\displaystyle\\int_0^Tf\\cos\\frac{2\\pi nt}{T}dt$ を計算すると，$f(t+T/2)=f(t)$ より奇数の $n$ では $a_n=0$．$n=2m$ では\n\\[ a_{2m}=\\frac4T\\int_0^{T/2}c\\sin\\frac{2\\pi t}{T}\\cos\\frac{4\\pi mt}{T}dt=-\\frac{4c}{\\pi}\\frac1{4m^2-1}\\quad(m\\ge0), \\]\n$a_0/2=2c/\\pi$．よって $f=\\dfrac{2c}{\\pi}\\left[1-2\\sum_{m\\ge1}\\dfrac{\\cos(4\\pi mt/T)}{4m^2-1}\\right]$．\n\n(2) $t=0$ で $f=0$：$1-2\\sum\\frac1{4m^2-1}=0$ より $\\sum\\frac1{4m^2-1}=\\frac12$（部分分数 $\\frac12(\\frac1{2m-1}-\\frac1{2m+1})$ の望遠和とも一致）．$t=T/4$ で $f=c$，$\\cos(m\\pi)=(-1)^m$：$c=\\frac{2c}\\pi\\left[1-2\\sum\\frac{(-1)^m}{4m^2-1}\\right]$ より $\\sum\\frac{(-1)^m}{4m^2-1}=\\frac12-\\frac\\pi4$．\n\n(3) $\\langle f^2\\rangle=c^2/2$．パーセバルの等式 $\\langle f^2\\rangle=(a_0/2)^2+\\frac12\\sum a_n^2$ より\n\\[ \\frac{c^2}2=\\frac{4c^2}{\\pi^2}+\\frac12\\cdot\\frac{16c^2}{\\pi^2}\\sum\\frac1{(4m^2-1)^2}\\ \\Rightarrow\\ \\sum\\frac1{(4m^2-1)^2}=\\frac{\\pi^2}{16}-\\frac12\\approx0.1169. \\]\n\n(4) 力は角振動数 $4\\pi m/T$（$m=1,2,\\dots$）の成分の重ね合わせで，各成分に対し振動子は独立に応答する．共振は $\\omega_0$ がいずれかの成分の角振動数に近いとき，すなわち $\\omega_0\\approx4\\pi/T,\\,8\\pi/T,\\dots$ で起こり，振幅の大きさは係数 $1/(4m^2-1)$ により $m=1$ が最大．整流により波形の周期が $T/2$ になったため，$2\\pi/T$ の成分（もとの正弦波の基本波）は完全に消えており，$\\omega_0=2\\pi/T$ では共振しない．"
+   }
+  ],
+  "idea": {
+   "tex": "全波整流波は偶数次の高調波だけからなり，その級数から特別な点での値やパーセバルの等式で級数和が得られる．もとの周波数成分が消えることが共振条件に現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) π^2/16-1/2\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "フーリエ級数",
+   "整流波",
+   "パーセバルの等式",
+   "共振"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "PM-05-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -3211,6 +4697,1553 @@
   }
  },
  {
+  "id": "PM-05-097",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 3,
+  "minutes": 25,
+  "theme": "Taylor剰余の一様評価と鋭い定数",
+  "topic": "Taylor剰余の一様評価と鋭い定数",
+  "statement": {
+   "tex": "$\\varphi\\in C_c^\\infty(\\mathbb{R})$ に対し $R_N(x,h)=\\varphi(x+h)-\\sum_{k=0}^{N}\\frac{h^k}{k!}\\varphi^{(k)}(x)$ とおく．\n\\begin{enumerate}\n\\item 積分表示 $R_N(x,h)=\\frac{h^{N+1}}{N!}\\int_0^1(1-t)^N\\varphi^{(N+1)}(x+th)\\,dt$ を用いて，任意の $j\\ge0$ について\n\\[ \\sup_x\\bigl|\\partial_x^jR_N(x,h)\\bigr|\\le\\frac{|h|^{N+1}}{(N+1)!}\\sup_x\\bigl|\\varphi^{(N+j+1)}(x)\\bigr| \\]\nを示せ．\n\\item 実は $\\displaystyle\\lim_{h\\to0}\\frac{\\sup_x|R_N(x,h)|}{|h|^{N+1}}=\\frac{\\sup_x|\\varphi^{(N+1)}(x)|}{(N+1)!}$ が成り立つ（(1) の定数は最良）．これを示し，$\\varphi(x)=e^{-x^2}$（台はコンパクトでないが急減少）, $N=1$ のときこの極限値を求めよ．\n\\item $T\\in\\mathcal{D}'(\\mathbb{R})$ の平行移動を $\\langle\\tau_hT,\\varphi\\rangle=\\langle T,\\varphi(\\cdot-h)\\rangle$ で定める（$T$ が関数なら $(\\tau_hT)(x)=T(x+h)$）．(1) を用いて $(\\tau_hT-T)/h\\to T'$ が $\\mathcal{D}'(\\mathbb{R})$ で成り立つことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) 極限値 $=1$．　(3) 証明（解説参照）：$\\lim_{h\\to0}(\\tau_hT-T)/h=T'$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\partial_x^j$ は積分の中に入れてよく $\\partial_x^jR_N=\\frac{h^{N+1}}{N!}\\int_0^1(1-t)^N\\varphi^{(N+j+1)}(x+th)dt$．$\\int_0^1(1-t)^Ndt=\\frac1{N+1}$ より主張を得る．\n\n(2) 上界は (1)．下界：$|\\varphi^{(N+1)}|$ が最大となる点 $x_0$ をとる．$\\varphi^{(N+1)}$ は一様連続なので，$|h|\\to0$ で $\\int_0^1(1-t)^N\\varphi^{(N+1)}(x_0+th)dt\\to\\varphi^{(N+1)}(x_0)/(N+1)$．よって $|R_N(x_0,h)|/|h|^{N+1}\\to|\\varphi^{(N+1)}(x_0)|/(N+1)!$ となり，上界と一致する．\n$\\varphi=e^{-x^2}$ では $\\varphi''=(4x^2-2)e^{-x^2}$．$g(x)=|4x^2-2|e^{-x^2}$ は $x=0$ で $2$，他の極値 $x^2=3/2$ で $4e^{-3/2}\\approx0.89$ なので $\\sup|\\varphi''|=2$．極限値は $2/2!=1$．\n\n(3) $\\langle(\\tau_hT-T)/h,\\varphi\\rangle=\\langle T,\\chi_h\\rangle$，$\\chi_h(x)=(\\varphi(x-h)-\\varphi(x))/h$．$\\chi_h+\\varphi'=R_1(x,-h)/h$ で，(1) より全ての $j$ で $\\sup|\\partial^j(\\chi_h+\\varphi')|\\le\\frac{|h|}{2}\\sup|\\varphi^{(j+2)}|\\to0$．$|h|\\le1$ なら $\\operatorname{supp}\\chi_h$ は $\\operatorname{supp}\\varphi$ の $1$-近傍（固定コンパクト集合）に含まれるので $\\chi_h\\to-\\varphi'$ は $\\mathcal{D}$ での収束．$T$ の連続性から $\\langle T,\\chi_h\\rangle\\to-\\langle T,\\varphi'\\rangle=\\langle T',\\varphi\\rangle$．"
+   }
+  ],
+  "idea": {
+   "tex": "剰余を微分しても同じ積分表示が保たれるので $o(|h|^N)$ 評価が全導関数に一様に効き，差分商が $\\mathcal{D}$ 位相で収束する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "超関数",
+   "Taylor展開",
+   "剰余項",
+   "一様評価"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-098",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 3,
+  "minutes": 25,
+  "theme": "テスト関数の解析性の破れと収束半径",
+  "topic": "テスト関数の解析性の破れと収束半径",
+  "statement": {
+   "tex": "$f(x)=e^{-1/x}\\ (x>0)$，$f(x)=0\\ (x\\le0)$ とし，$\\psi(x)=f(x)f(1-x)\\in C_c^\\infty(\\mathbb{R})$ を考える．\n\\begin{enumerate}\n\\item 恒等的に $0$ でない $\\varphi\\in C_c^\\infty(\\mathbb{R})$ は，$\\mathbb{R}$ 全体で収束する一つのべき級数 $\\sum c_n(x-x_0)^n$ として表せないことを示せ．さらに，$\\varphi$ が実解析的となる点の集合は $\\operatorname{supp}\\varphi$ の境界点を含まないことを示せ．\n\\item $0<a<1$ とする．$\\psi$ の点 $x=a$ における Taylor 級数の収束半径 $\\rho(a)$ を求めよ．\n\\item $\\rho(a)$ は $\\psi$ が実軸上で $C^\\infty$ であることとどう両立しているか，複素平面上の特異点の観点から説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $\\rho(a)=\\min(a,\\,1-a)$．　(3) $e^{-1/z}$，$e^{-1/(1-z)}$ が $z=0,1$ に真性特異点をもつため（解説参照）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathbb{R}$ 上で収束するべき級数は整関数の制限なので，$\\varphi$ がそう表せれば実解析的．$\\varphi$ は台の外の開区間で恒等的に $0$ だから，一致の定理により $\\mathbb{R}$ 全体で $0$，矛盾．境界点 $p\\in\\partial\\operatorname{supp}\\varphi$ では，$p$ の任意の近傍に $\\varphi=0$ となる開区間がある（台の外）．もし $p$ の近傍で解析的なら，その近傍で $\\varphi\\equiv0$ となり $p$ が台の点であることに反する．\n\n(2) $(0,1)$ 上で $\\psi(x)=\\exp\\!\\left(-\\frac1x-\\frac1{1-x}\\right)$ は複素関数 $\\Psi(z)=\\exp\\!\\left(-\\frac1z-\\frac1{1-z}\\right)$ の制限で，$\\Psi$ は $\\mathbb{C}\\setminus\\{0,1\\}$ で正則，$z=0,1$ は真性特異点（$z\\to0$ を虚軸方向に近づけると $|\\Psi|$ は有界だが極限を持たず，負の実軸方向から近づけると発散）．正則関数の Taylor 級数の収束半径は最も近い特異点までの距離なので $\\rho(a)=\\min(a,1-a)$．\n\n(3) 実軸上では $x\\to0^+$ で $e^{-1/x}$ は全ての導関数と共に $0$ に近づき，左側の $0$ と滑らかに接続する．しかし複素平面では $z=0$ の周りで $e^{-1/z}$ は真性特異点をもち，正則な延長は不可能．$C^\\infty$ 性は実軸方向からの性質，解析性は複素近傍での性質であり，後者が $0,1$ で破れるため収束半径が $\\min(a,1-a)$ に制限される．特に $x=0$ では Taylor 級数は $0$（全係数が $0$）で，$\\psi$ とは一致しない．"
+   }
+  ],
+  "idea": {
+   "tex": "コンパクト台の滑らかな関数は台の境界で必ず解析性を失い，その痕跡は複素平面上の真性特異点として収束半径に現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "超関数",
+   "テスト関数",
+   "実解析関数",
+   "収束半径",
+   "真性特異点"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-099",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 3,
+  "minutes": 25,
+  "theme": "軟化子によるカットオフ関数と導関数の下限",
+  "topic": "軟化子によるカットオフ関数と導関数の下限",
+  "statement": {
+   "tex": "$\\rho(x)=c\\,\\exp\\!\\left(-\\frac1{1-x^2}\\right)\\ (|x|<1)$，$\\rho(x)=0\\ (|x|\\ge1)$ とし，$\\int\\rho\\,dx=1$ となるよう $c$ を定める．$\\rho_\\varepsilon(x)=\\varepsilon^{-1}\\rho(x/\\varepsilon)$ とする．$a>0$，$0<\\varepsilon<a$，$\\chi$ を区間 $[-a,a]$ の指示関数として $\\varphi=\\chi*\\rho_\\varepsilon$ とおく．\n\\begin{enumerate}\n\\item $\\varphi\\in C_c^\\infty(\\mathbb{R})$，$0\\le\\varphi\\le1$，$|x|\\le a-\\varepsilon$ で $\\varphi=1$，$\\operatorname{supp}\\varphi=[-a-\\varepsilon,a+\\varepsilon]$ を示せ．\n\\item $\\sup_x|\\varphi'(x)|$ を $c,\\varepsilon$ で表せ．数値で $c\\approx2.2523$ である．\n\\item 一般に，$|x|\\le a-\\varepsilon$ で $1$，$|x|\\ge a+\\varepsilon$ で $0$ となる任意の $C^1$ 関数 $\\eta$ について $\\sup|\\eta'|\\ge1/(2\\varepsilon)$ を示し，(2) の値と比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $\\sup|\\varphi'|=\\dfrac{c}{e\\,\\varepsilon}\\approx\\dfrac{0.829}{\\varepsilon}$．　(3) 平均値の定理より $\\ge 1/(2\\varepsilon)$；(2) は下限の約 $1.66$ 倍．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\varphi(x)=\\int_{-a}^{a}\\rho_\\varepsilon(x-y)dy$．微分は $\\rho_\\varepsilon$ に掛かるので $C^\\infty$．$\\rho_\\varepsilon\\ge0$，$\\int\\rho_\\varepsilon=1$ より $0\\le\\varphi\\le1$．$|x|\\le a-\\varepsilon$ なら $\\operatorname{supp}\\rho_\\varepsilon(x-\\cdot)=[x-\\varepsilon,x+\\varepsilon]\\subset[-a,a]$ なので $\\varphi=1$．$\\varphi(x)>0$ と $(x-\\varepsilon,x+\\varepsilon)\\cap(-a,a)\\neq\\emptyset$ は同値なので台は $[-a-\\varepsilon,a+\\varepsilon]$．\n\n(2) $\\varphi'(x)=\\int_{-a}^a\\rho_\\varepsilon'(x-y)dy=\\rho_\\varepsilon(x+a)-\\rho_\\varepsilon(x-a)$．$\\varepsilon<a$ より二つの項の台は交わらないので $\\sup|\\varphi'|=\\max\\rho_\\varepsilon=\\rho_\\varepsilon(0)=\\frac{c}{\\varepsilon}e^{-1}$．$c=1/\\int_{-1}^1e^{-1/(1-x^2)}dx\\approx1/0.44399\\approx2.2523$ より $\\approx0.829/\\varepsilon$．\n\n(3) $\\eta(a+\\varepsilon)-\\eta(a-\\varepsilon)=-1$ なので平均値の定理から $|\\eta'(\\xi)|=1/(2\\varepsilon)$ となる $\\xi$ がある．(2) の値は $0.829/\\varepsilon>0.5/\\varepsilon$ でこの下限を満たし，その約 $1.66$ 倍である（遷移幅 $2\\varepsilon$ の滑らかな切り落としは，$\\varepsilon^{-1}$ に比例する傾きを避けられない）．"
+   }
+  ],
+  "idea": {
+   "tex": "カットオフ関数の導関数は畳み込みにより軟化子そのものになり，遷移幅の逆数に比例する大きさを持つことが避けられない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "超関数",
+   "軟化子",
+   "カットオフ関数",
+   "Urysohnの補題",
+   "畳み込み"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-100",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 3,
+  "minutes": 25,
+  "theme": "超関数の微分と位数の厳密な値",
+  "topic": "超関数の微分と位数の厳密な値",
+  "statement": {
+   "tex": "$T\\in\\mathcal{D}'(\\mathbb{R})$ の位数 $\\operatorname{ord}T$ を，任意のコンパクト集合 $K$ に対し $|\\langle T,\\varphi\\rangle|\\le C_K\\sum_{j\\le m}\\sup|\\varphi^{(j)}|$（$\\operatorname{supp}\\varphi\\subset K$）となる最小の $m$ とする．\n\\begin{enumerate}\n\\item $\\operatorname{ord}T=m$ ならば $\\operatorname{ord}T^{(k)}\\le m+k$ を示せ．\n\\item $\\operatorname{ord}\\delta^{(k)}=k$ を示せ．（ヒント：$\\eta\\in C_c^\\infty$，$\\eta=1$ が $0$ の近傍で成り立つものをとり，$\\varphi_\\varepsilon(x)=x^k\\eta(x/\\varepsilon)$ を考えよ．）\n\\item $x_+=\\max(x,0)$ とする．$\\operatorname{ord}\\bigl(x_+^{(k)}\\bigr)$ を全ての $k\\ge0$ について求め，(1) の不等式が等号にならない例であることを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) 証明（解説参照）．　(3) $k=0,1,2$ で $0$，$k\\ge2$ で $k-2$（すなわち $\\max(0,k-2)$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $|\\langle T^{(k)},\\varphi\\rangle|=|\\langle T,\\varphi^{(k)}\\rangle|\\le C_K\\sum_{j\\le m}\\sup|\\varphi^{(j+k)}|\\le C_K\\sum_{j\\le m+k}\\sup|\\varphi^{(j)}|$．\n\n(2) $|\\langle\\delta^{(k)},\\varphi\\rangle|=|\\varphi^{(k)}(0)|$ なので $\\operatorname{ord}\\le k$．$\\operatorname{ord}\\le k-1$ と仮定する．$\\varphi_\\varepsilon=x^k\\eta(x/\\varepsilon)$ ($0<\\varepsilon\\le1$) の台は固定コンパクト集合に含まれ，$0$ の近傍で $x^k$ なので $\\varphi_\\varepsilon^{(k)}(0)=k!$．一方 Leibniz 則で $\\varphi_\\varepsilon^{(j)}=\\sum_i\\binom ji\\frac{k!}{(k-i)!}x^{k-i}\\varepsilon^{-(j-i)}\\eta^{(j-i)}(x/\\varepsilon)$，台上 $|x|\\le C\\varepsilon$ なので $\\sup|\\varphi_\\varepsilon^{(j)}|=O(\\varepsilon^{k-j})\\to0$ ($j\\le k-1$)．よって $k!\\le C\\sum_{j\\le k-1}O(\\varepsilon^{k-j})\\to0$ となり矛盾．\n\n(3) $x_+$ は連続関数なので位数 $0$．$(x_+)'=H$（Heaviside関数，位数 $0$），$(x_+)''=\\delta$（位数 $0$），$k\\ge2$ で $x_+^{(k)}=\\delta^{(k-2)}$ は (2) より位数 $k-2$．(1) の上界 $0+k$ に比べ常に $2$ 少ない．一般に，微分が 「滑らかさ」 を消費するだけで位数が上がらない場合がある．"
+   }
+  ],
+  "idea": {
+   "tex": "位数は超関数が何階微分まで試験関数を必要とするかの指標で，$\\delta^{(k)}$ では縮小する試験関数族で厳密に決まり，微分しても上がらない例がある．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "超関数",
+   "位数",
+   "デルタ関数",
+   "超関数の微分"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-101",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 3,
+  "minutes": 30,
+  "theme": "点列上の和で定まる超関数と無限位数",
+  "topic": "点列上の和で定まる超関数と無限位数",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $u=\\sum_{k=1}^{\\infty}\\delta^{(k)}(x-k)$，すなわち $\\langle u,\\varphi\\rangle=\\sum_{k\\ge1}(-1)^k\\varphi^{(k)}(k)$ が $\\mathcal{D}'(\\mathbb{R})$ の元であり，しかも有限の位数をもたないことを示せ．\n\\item $0<p\\le1$ に対し，$\\langle w_p,\\varphi\\rangle=\\sum_{k=1}^{\\infty}k^{-p}\\bigl(\\varphi(1/k)-\\varphi(0)\\bigr)$ が $\\mathcal{D}'(\\mathbb{R})$ の元であることを示し，その位数を求めよ．\n\\item 同じ $p$ について $\\sum_{k\\ge1}k^{-p}\\delta(x-1/k)$ は $\\mathcal{D}'(\\mathbb{R})$ の元か．$\\mathcal{D}'((0,\\infty))$ ではどうか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $w_p\\in\\mathcal{D}'$，位数 $1$．　(3) $\\mathcal{D}'(\\mathbb{R})$ の元ではない；$\\mathcal{D}'((0,\\infty))$ の元（位数 $0$）である．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\operatorname{supp}\\varphi\\subset[-N,N]$ なら和は $k\\le N$ の有限和で，$|\\langle u,\\varphi\\rangle|\\le\\sum_{j\\le N}\\sup|\\varphi^{(j)}|$．したがって各コンパクト集合上で有限位数の評価が成り立ち $u\\in\\mathcal{D}'$．もし全域で位数 $m$ ならば，$K=[m+1-\\tfrac12,m+1+\\tfrac12]$ に台をもつ $\\varphi$ について $\\langle u,\\varphi\\rangle=(-1)^{m+1}\\varphi^{(m+1)}(m+1)$ で，これは $\\delta^{(m+1)}_{m+1}$ の作用．問題 5 型の議論（$\\varphi_\\varepsilon=(x-m-1)^{m+1}\\eta((x-m-1)/\\varepsilon)$）で位数 $m$ の評価に矛盾．よって有限位数を持たない．\n\n(2) $|\\varphi(1/k)-\\varphi(0)|\\le\\sup|\\varphi'|/k$ なので $|\\langle w_p,\\varphi\\rangle|\\le\\zeta(1+p)\\sup|\\varphi'|$，級数は絶対収束し線形・連続．位数 $\\le1$．位数 $0$ と仮定すると，$w_p$ は Radon 測度 $\\mu=\\sum k^{-p}(\\delta_{1/k}-\\delta_0)$ で，コンパクト集合 $[-1,1]$ 上 $|\\langle w_p,\\varphi\\rangle|\\le C\\sup|\\varphi|$．$0\\le\\varphi\\le1$ で $\\varphi(1/k)=1$ ($k=2,\\dots,N$)，$\\varphi(0)=0$，$\\operatorname{supp}\\varphi\\subset[1/(2N+2),1]$ をとると $\\langle w_p,\\varphi\\rangle\\ge\\sum_{k=2}^Nk^{-p}\\to\\infty$ ($p\\le1$) となり矛盾．よって位数は $1$．\n\n(3) $\\varphi(0)\\neq0$ の $\\varphi$ では $\\sum k^{-p}\\varphi(1/k)\\sim\\varphi(0)\\sum k^{-p}=\\infty$ で発散するので定義できない．$(0,\\infty)$ では点列 $1/k$ は集積点を持たない（$0\\notin(0,\\infty)$）ので，任意の試験関数に対して有限和となり位数 $0$ の超関数．(2) の \"$-\\varphi(0)$\" は原点での発散を打ち消す繰り込みで，その代償として位数が $1$ に上がる．"
+   }
+  ],
+  "idea": {
+   "tex": "集積点で発散する点質量の和は，原点の値を差し引く繰り込みで超関数になるが，その代償に位数が上がる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "超関数",
+   "位数",
+   "繰り込み",
+   "点測度"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-102",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 3,
+  "minutes": 30,
+  "theme": "超関数の常微分方程式と正則化",
+  "topic": "超関数の常微分方程式と正則化",
+  "statement": {
+   "tex": "$u\\in\\mathcal{D}'(\\mathbb{R})$ とする．$H$ を Heaviside 関数，$\\mathrm{p.v.}\\frac1x$ を主値とする．\n\\begin{enumerate}\n\\item $x^2u'=0$ の一般解を求めよ．\n\\item $\\displaystyle\\langle R,\\varphi\\rangle=\\int_0^1\\frac{\\varphi(x)-\\varphi(0)}{x}dx+\\int_1^\\infty\\frac{\\varphi(x)}{x}dx$ で $R\\in\\mathcal{D}'(\\mathbb{R})$ を定める．$xR=H$ を示せ．\n\\item $(xu)'=\\delta$ の一般解を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $u=c_0+c_1H+c_2\\delta$．　(2) 証明（解説参照）．　(3) $u=R+c_1\\,\\mathrm{p.v.}\\frac1x+c_2\\delta$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $v=u'$ とおくと $x^2v=0$．$x^2v=0$ ならば $\\operatorname{supp}v\\subset\\{0\\}$ で，$v=\\sum_{j\\le N}a_j\\delta^{(j)}$．$x^2\\delta^{(j)}=j(j-1)\\delta^{(j-2)}$ より $j\\ge2$ の項は独立に生き残るので $a_j=0$ ($j\\ge2$)．よって $u'=c_1\\delta+c_2\\delta'$．$w'=0$ の解は定数なので $u=c_0+c_1H+c_2\\delta$．\n\n(2) $\\langle xR,\\varphi\\rangle=\\langle R,x\\varphi\\rangle$．$\\psi=x\\varphi$ は $\\psi(0)=0$ なので\n\\[ \\langle R,\\psi\\rangle=\\int_0^1\\varphi\\,dx+\\int_1^\\infty\\varphi\\,dx=\\int_0^\\infty\\varphi\\,dx=\\langle H,\\varphi\\rangle. \\]\n\n(3) $(xu)'=\\delta$ より $xu=H+c$（$w'=0$ の解は定数）．$x\\,\\mathrm{p.v.}\\frac1x=1$ と (2) より特解 $u_0=R+c\\,\\mathrm{p.v.}\\frac1x$．同次方程式 $xv=0$ の解は $v=c_2\\delta$．よって $u=R+c_1\\mathrm{p.v.}\\frac1x+c_2\\delta$．（$R$ は局所可積分でない $H(x)/x$ の正則化で，$x>0$ では関数 $1/x$ に一致する．）"
+   }
+  ],
+  "idea": {
+   "tex": "係数が零点をもつ方程式では $\\delta$ 型の同次解が増え，非可積分な $H/x$ は原点の値を引く正則化で初めて超関数解になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "超関数",
+   "常微分方程式",
+   "割り算問題",
+   "主値",
+   "正則化"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-103",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 3,
+  "minutes": 25,
+  "theme": "光円錐の指示関数と1+1次元波動方程式",
+  "topic": "光円錐の指示関数と1+1次元波動方程式",
+  "statement": {
+   "tex": "$\\mathbb{R}^2$ の座標を $(t,x)$ とし，$E(t,x)=H(t-|x|)$（未来光円錐の内部で $1$，外で $0$）を $\\mathcal{D}'(\\mathbb{R}^2)$ の元と見る．$\\Box=\\partial_t^2-\\partial_x^2$ とする．\n\\begin{enumerate}\n\\item $f$ を $\\mathbb{R}$ 上の局所可積分関数とするとき，$f(x-t)$ と $f(x+t)$ は $\\Box u=0$ を $\\mathcal{D}'(\\mathbb{R}^2)$ の意味で満たすことを示せ．\n\\item $\\Box E$ を求めよ．\n\\item (2) を用いて，$\\Box u=g$（$g\\in C_c^\\infty(\\mathbb{R}^2)$）の解を一つ $E$ との畳み込みで書き，それが d'Alembert の公式の非斉次項と一致することを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $\\Box E=2\\delta_{(0,0)}$．　(3) $u(t,x)=\\tfrac12\\int\\!\\!\\int_{|x-y|<t-s}g(s,y)\\,ds\\,dy$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "光円錐座標 $\\xi=t+x$，$\\eta=t-x$ を使う．$\\Box=4\\partial_\\xi\\partial_\\eta$，$dt\\,dx=\\tfrac12d\\xi\\,d\\eta$．\n\n(1) $\\varphi\\in\\mathcal{D}(\\mathbb{R}^2)$ で $\\langle f(x-t),\\Box\\varphi\\rangle=\\int f(-\\eta)\\,4\\partial_\\xi\\partial_\\eta\\varphi\\,\\tfrac12d\\xi d\\eta$．$\\xi$ についての積分 $\\int\\partial_\\xi(\\partial_\\eta\\varphi)d\\xi=0$（コンパクト台）なので $0$．$f(x+t)=f(\\xi)$ も同様．\n\n(2) $t>|x|$ は $\\xi>0,\\eta>0$ と同値．\n\\[ \\langle\\Box E,\\varphi\\rangle=\\langle E,\\Box\\varphi\\rangle=\\int_0^\\infty\\!\\!\\int_0^\\infty4\\partial_\\xi\\partial_\\eta\\varphi\\,\\tfrac12d\\xi d\\eta=2\\varphi|_{\\xi=\\eta=0}=2\\varphi(0,0). \\]\nよって $\\Box E=2\\delta$，すなわち $\\tfrac12H(t-|x|)$ が遅延基本解．\n\n(3) $u=\\tfrac12E*g$ とおけば $\\Box u=\\tfrac12(\\Box E)*g=g$．具体的に $u(t,x)=\\tfrac12\\int H(t-s-|x-y|)g(s,y)dsdy$，すなわち過去光円錐 $|x-y|<t-s$ 上の積分の半分であり，d'Alembert 公式の非斉次項 $\\tfrac12\\int_{-\\infty}^{t}ds\\int_{x-(t-s)}^{x+(t-s)}g(s,y)dy$ と一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "光円錐の指示関数は形式的に両方向の進行波の重ね合わせだが，頂点で特異性が生じ，波動作用素の基本解（因果的グリーン関数）になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "超関数",
+   "波動方程式",
+   "基本解",
+   "光円錐",
+   "d'Alembert"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-104",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 3,
+  "minutes": 25,
+  "theme": "湯川ポテンシャルのグリーン関数",
+  "topic": "湯川ポテンシャルのグリーン関数",
+  "statement": {
+   "tex": "$\\mathbb{R}^3$ で $r=|x|$，$m>0$ とし，$Y(x)=\\dfrac{e^{-mr}}{r}$ を考える．\n\\begin{enumerate}\n\\item $r>0$ で古典的に $(\\Delta-m^2)Y=0$ を確かめよ．\n\\item $\\mathcal{D}'(\\mathbb{R}^3)$ で $(\\Delta-m^2)Y$ を求めよ．（ヒント：$\\int_{\\mathbb{R}^3}=\\int_{r\\le\\varepsilon}+\\int_{r>\\varepsilon}$ と分け，Green の公式を使え．）\n\\item 点電荷密度 $\\rho=q\\,\\delta_{\\boldsymbol{a}}$ に対し $(\\Delta-m^2)\\Phi=-4\\pi\\rho$ の，無限遠で減衰する解を書き，$m\\to0$ で Coulomb ポテンシャルに戻ることを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 確認（解説参照）．　(2) $(\\Delta-m^2)Y=-4\\pi\\delta$．　(3) $\\Phi=q\\,e^{-m|x-\\boldsymbol{a}|}/|x-\\boldsymbol{a}|$，$m\\to0$ で $q/|x-\\boldsymbol{a}|$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 球対称関数では $\\Delta Y=\\frac1r(rY)''$．$rY=e^{-mr}$ より $(rY)''=m^2e^{-mr}$，$\\Delta Y=m^2Y$．\n\n(2) $Y$ は局所可積分．$\\langle(\\Delta-m^2)Y,\\varphi\\rangle=\\lim_{\\varepsilon\\to0}\\int_{r>\\varepsilon}Y(\\Delta-m^2)\\varphi\\,dx$．Green の公式で\n\\[ \\int_{r>\\varepsilon}(Y\\Delta\\varphi-\\varphi\\Delta Y)dx=\\oint_{r=\\varepsilon}\\left(Y\\partial_n\\varphi-\\varphi\\partial_nY\\right)dS, \\]\n外向き法線 $\\partial_n=-\\partial_r$．(1) より左辺の被積分関数は $Y(\\Delta-m^2)\\varphi$ に等しい．$r=\\varepsilon$ 上で $Y\\partial_n\\varphi=O(\\varepsilon^{-1})$，面積 $4\\pi\\varepsilon^2$ より $\\to0$．$-\\varphi\\partial_nY=\\varphi\\,\\partial_rY=\\varphi\\left(-\\frac{1}{\\varepsilon^2}-\\frac m\\varepsilon\\right)e^{-m\\varepsilon}$ で，積分 $\\to-4\\pi\\varphi(0)$．よって $(\\Delta-m^2)Y=-4\\pi\\delta$．\n\n(3) 平行移動で $\\Phi=qY(x-\\boldsymbol{a})$ が $(\\Delta-m^2)\\Phi=-4\\pi q\\delta_{\\boldsymbol{a}}$ を満たし，指数的に減衰する．$m\\to0$ で $q/|x-\\boldsymbol{a}|$，すなわち $\\Delta(1/r)=-4\\pi\\delta$ の Coulomb の場合に戻る．（減衰する解の一意性：差は $(\\Delta-m^2)w=0$ の緩増加解で，Fourier 変換すると $(|k|^2+m^2)\\hat w=0$ より $w=0$．）"
+   }
+  ],
+  "idea": {
+   "tex": "特異点を小球で切り取り表面積分を評価すると，質量項の有無にかかわらず原点の $1/r$ 特異性だけがデルタ関数の係数を決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "超関数",
+   "ラプラシアン",
+   "グリーン関数",
+   "湯川ポテンシャル",
+   "基本解"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-105",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 3,
+  "minutes": 25,
+  "theme": "Fourier級数の超関数極限とPoisson和",
+  "topic": "Fourier級数の超関数極限とPoisson和",
+  "statement": {
+   "tex": "$\\mathcal{D}'(\\mathbb{R})$ で考える．\n\\begin{enumerate}\n\\item $\\displaystyle S_k(x)=\\sum_{m=-k}^{k}e^{imx}$ の $k\\to\\infty$ での極限を求めよ．\n\\item $\\displaystyle T_k(x)=\\sum_{m=1}^{k}m\\sin(mx)$ の $k\\to\\infty$ での極限を求めよ．\n\\item (1) を用いて，$\\varphi\\in\\mathcal{D}(\\mathbb{R})$ について $\\sum_{n\\in\\mathbb{Z}}\\hat\\varphi(n)=2\\pi\\sum_{n\\in\\mathbb{Z}}\\varphi(2\\pi n)$（$\\hat\\varphi(\\xi)=\\int\\varphi(x)e^{-i\\xi x}dx$）を導け．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2\\pi\\sum_{n\\in\\mathbb{Z}}\\delta_{2\\pi n}$．　(2) $-\\pi\\sum_{n\\in\\mathbb{Z}}\\delta'_{2\\pi n}$．　(3) 証明（解説参照）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $S_k$ は周期 $2\\pi$ の Dirichlet 核 $D_k(x)=\\frac{\\sin((k+\\frac12)x)}{\\sin(x/2)}$．$\\varphi$ の台が $[-\\pi+2\\pi N,\\pi+2\\pi N']$ 型の区間の有限和に含まれるよう 1 の分割で分けると，各周期区間 $[2\\pi n-\\pi,2\\pi n+\\pi]$ 上で $\\frac1{2\\pi}\\int D_k\\psi\\to\\psi(2\\pi n)$（Dirichlet 核の収束：$\\frac{\\psi(x)-\\psi(2\\pi n)}{\\sin((x-2\\pi n)/2)}$ が滑らかなので Riemann–Lebesgue により残差 $\\to0$，$\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}D_k=1$）．よって $S_k\\to2\\pi\\sum_n\\delta_{2\\pi n}$．\n\n(2) $\\frac{d}{dx}\\sum_{m=1}^k\\cos(mx)=-T_k$ で，$\\sum_{m=1}^k\\cos mx=\\frac12(S_k-1)$．微分は $\\mathcal{D}'$ で連続なので $T_k\\to-\\frac12\\frac{d}{dx}\\left(2\\pi\\sum\\delta_{2\\pi n}-1\\right)=-\\pi\\sum_n\\delta'_{2\\pi n}$．すなわち $\\langle T_k,\\varphi\\rangle\\to\\pi\\sum_n\\varphi'(2\\pi n)$．\n\n(3) $\\langle S_k,\\varphi\\rangle=\\sum_{|m|\\le k}\\int\\varphi(x)e^{imx}dx=\\sum_{|m|\\le k}\\hat\\varphi(-m)$．$k\\to\\infty$ で (1) より $2\\pi\\sum_n\\varphi(2\\pi n)$．$\\hat\\varphi$ は急減少なので左辺の級数は絶対収束し，$m\\to-m$ の対称性から $\\sum_n\\hat\\varphi(n)=2\\pi\\sum_n\\varphi(2\\pi n)$．"
+   }
+  ],
+  "idea": {
+   "tex": "区間を制限しないと Fourier 部分和は周期的に並んだデルタ列（Dirac の櫛）に収束し，これがそのまま Poisson 和公式になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "超関数",
+   "Fourier級数",
+   "Dirichlet核",
+   "Poisson和公式",
+   "Diracの櫛"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-106",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 3,
+  "minutes": 30,
+  "theme": "有限部分 $1/x^2$ と $1/(x-i0)^2$",
+  "topic": "有限部分 $1/x^2$ と $1/(x-i0)^2$",
+  "statement": {
+   "tex": "$\\mathrm{fp}\\frac1{x^2}:=-\\left(\\mathrm{p.v.}\\frac1x\\right)'$ と定める．\n\\begin{enumerate}\n\\item $\\displaystyle\\left\\langle\\mathrm{fp}\\frac1{x^2},\\varphi\\right\\rangle=\\lim_{\\varepsilon\\to0}\\left[\\int_{|x|>\\varepsilon}\\frac{\\varphi(x)}{x^2}dx-\\frac{2\\varphi(0)}{\\varepsilon}\\right]$ を示せ．\n\\item Sokhotski–Plemelj の公式 $\\lim_{\\varepsilon\\to0^+}\\frac1{x-i\\varepsilon}=\\mathrm{p.v.}\\frac1x+i\\pi\\delta$ を用いて，$\\mathcal{D}'(\\mathbb{R})$ における $\\displaystyle\\lim_{\\varepsilon\\to0^+}\\frac{1}{(x-i\\varepsilon)^2}$ を求めよ．\n\\item $\\displaystyle\\lim_{\\varepsilon\\to0^+}\\int_{-\\infty}^{\\infty}\\frac{(1+x)e^{-x^2}}{(x-i\\varepsilon)^2}dx$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $\\mathrm{fp}\\frac1{x^2}-i\\pi\\delta'$．　(3) $-2\\sqrt\\pi+i\\pi$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\langle\\mathrm{fp}\\frac1{x^2},\\varphi\\rangle=\\langle\\mathrm{p.v.}\\frac1x,\\varphi'\\rangle=\\lim\\int_{|x|>\\varepsilon}\\frac{\\varphi'}{x}dx$．部分積分：$\\int_\\varepsilon^\\infty\\frac{\\varphi'}xdx=-\\frac{\\varphi(\\varepsilon)}\\varepsilon+\\int_\\varepsilon^\\infty\\frac{\\varphi}{x^2}dx$，$\\int_{-\\infty}^{-\\varepsilon}\\frac{\\varphi'}xdx=-\\frac{\\varphi(-\\varepsilon)}{\\varepsilon}+\\int_{-\\infty}^{-\\varepsilon}\\frac\\varphi{x^2}dx$．和は $\\int_{|x|>\\varepsilon}\\frac{\\varphi}{x^2}-\\frac{\\varphi(\\varepsilon)+\\varphi(-\\varepsilon)}{\\varepsilon}$．$\\varphi(\\pm\\varepsilon)=\\varphi(0)\\pm\\varepsilon\\varphi'(0)+O(\\varepsilon^2)$ より $\\frac{\\varphi(\\varepsilon)+\\varphi(-\\varepsilon)}\\varepsilon=\\frac{2\\varphi(0)}\\varepsilon+O(\\varepsilon)$．\n\n(2) $\\frac1{(x-i\\varepsilon)^2}=-\\frac{d}{dx}\\frac1{x-i\\varepsilon}$．微分は $\\mathcal{D}'$ で連続なので極限は $-\\left(\\mathrm{p.v.}\\frac1x\\right)'-i\\pi\\delta'=\\mathrm{fp}\\frac1{x^2}-i\\pi\\delta'$．\n\n(3) $\\varphi=(1+x)e^{-x^2}$（急減少なので同じ議論が使える）．$\\varphi'=(1-2x-2x^2)e^{-x^2}$，$\\varphi'(0)=1$．\n$\\langle\\mathrm{fp}\\frac1{x^2},\\varphi\\rangle=\\mathrm{p.v.}\\int\\frac{\\varphi'}{x}dx=\\mathrm{p.v.}\\int\\left(\\frac1x-2-2x\\right)e^{-x^2}dx=-2\\sqrt\\pi$（奇関数部分は消える）．$-i\\pi\\langle\\delta',\\varphi\\rangle=i\\pi\\varphi'(0)=i\\pi$．よって $-2\\sqrt\\pi+i\\pi$．"
+   }
+  ],
+  "idea": {
+   "tex": "Sokhotski–Plemelj 公式を微分すると，二重極の境界値は有限部分と $\\delta'$ に分かれ，虚部が試験関数の傾きを拾う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "超関数",
+   "主値",
+   "有限部分",
+   "Sokhotski-Plemelj",
+   "境界値"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-107",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 3,
+  "minutes": 25,
+  "theme": "$\\log|f|$ のラプラシアンと零点の計数",
+  "topic": "$\\log|f|$ のラプラシアンと零点の計数",
+  "statement": {
+   "tex": "$\\mathbb{C}\\cong\\mathbb{R}^2$ 上で，$f$ が正則で恒等的に $0$ でないとき $\\Delta\\log|f|=2\\pi\\sum_i m_i\\delta_{z_i}$（$z_i$ は零点，$m_i$ は重複度）が $\\mathcal{D}'$ で成り立つ．これを用いて次に答えよ．\n\\begin{enumerate}\n\\item $\\Delta\\log|e^z-1|$ を $\\mathcal{D}'(\\mathbb{R}^2)$ で求めよ．\n\\item $\\Delta\\log(1+|z|^2)$ を求め，$\\mathbb{R}^2$ 全体での積分値を答えよ．これは正則関数の $\\log|f|$ ではないことに注意．\n\\item $p(z)=(z-1)^2(z+3)$，$R>0$（$R\\neq1,3$）とする．$\\oint_{|z|=R}\\partial_r\\log|p|\\,ds$ を $R$ の関数として求めよ．また $\\Delta\\log|e^z-1|$ について同じ量を $R=13$ で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2\\pi\\sum_{n\\in\\mathbb{Z}}\\delta_{2\\pi in}$．　(2) $\\dfrac{4}{(1+|z|^2)^2}$，積分値 $4\\pi$．　(3) $p$：$R<1$ で $0$，$1<R<3$ で $4\\pi$，$R>3$ で $6\\pi$．$e^z-1$，$R=13$：$10\\pi$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $e^z-1=0\\iff z=2\\pi in$，$\\frac{d}{dz}(e^z-1)=e^z\\neq0$ なので全て単純零点．よって $2\\pi\\sum_n\\delta_{2\\pi in}$．\n\n(2) $\\Delta=4\\partial_z\\partial_{\\bar z}$．$\\partial_{\\bar z}\\log(1+z\\bar z)=\\frac{z}{1+|z|^2}$，$\\partial_z$ をとると $\\frac{1}{1+|z|^2}-\\frac{z\\bar z}{(1+|z|^2)^2}=\\frac1{(1+|z|^2)^2}$．よって $\\Delta\\log(1+|z|^2)=\\frac4{(1+|z|^2)^2}$（滑らかで特異点なし）．積分は $\\int_0^\\infty\\frac{4\\cdot2\\pi r}{(1+r^2)^2}dr=4\\pi$．（$\\log(1+|z|^2)\\sim2\\log|z|$ が 「無限遠に重複度 $2$ の零点」 の様に振る舞い，$2\\pi\\cdot2$ に一致する．）\n\n(3) 発散定理（超関数版：$\\chi$ を円板の指示関数に近づける）より $\\oint_{|z|=R}\\partial_r\\log|p|\\,ds=\\int_{|z|<R}\\Delta\\log|p|=2\\pi N(R)$，$N(R)$ は円内の零点の重複度込みの個数．$p$ の零点は $1$（重複度 $2$），$-3$（重複度 $1$）．よって $R<1$：$0$，$1<R<3$：$4\\pi$，$R>3$：$6\\pi$．$e^z-1$ では $|2\\pi n|<13$ となる $n=0,\\pm1,\\pm2$（$4\\pi\\approx12.57$，$6\\pi\\approx18.85$）の $5$ 個で $10\\pi$．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\log|f|$ は調和関数の外で零点ごとに $2\\pi m_i$ の 「電荷」 を持つ 2 次元静電ポテンシャルで，ガウスの法則が偏角原理になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "超関数",
+   "ラプラシアン",
+   "正則関数",
+   "偏角原理",
+   "2次元静電気学"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-108",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 3,
+  "minutes": 30,
+  "theme": "領域の指示関数の動径微分と表面測度",
+  "topic": "領域の指示関数の動径微分と表面測度",
+  "statement": {
+   "tex": "$a,b,c>0$ とし，楕円体 $E=\\{x^2/a^2+y^2/b^2+z^2/c^2\\le1\\}$ の指示関数 $u=\\chi_E\\in\\mathcal{E}'(\\mathbb{R}^3)$ を考える．$\\boldsymbol{x}\\cdot\\nabla=\\sum_ix_i\\partial_i$ とする．\n\\begin{enumerate}\n\\item $-\\boldsymbol{x}\\cdot\\nabla u=(\\boldsymbol{x}\\cdot\\boldsymbol{n})\\,dS$（$\\boldsymbol{n}$ は $\\partial E$ の外向き単位法線，$dS$ は面素）を $\\mathcal{E}'(\\mathbb{R}^3)$ で示せ．\n\\item $\\langle-\\boldsymbol{x}\\cdot\\nabla u,1\\rangle$ を求め，幾何学的な意味を述べよ．\n\\item $a=b=1,c=2$ のとき $\\langle-\\boldsymbol{x}\\cdot\\nabla u,e^{-|\\boldsymbol{x}|^2}\\rangle$ を $E$ 上の体積積分として書き，数値で求めよ（有効数字3桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $3\\,\\mathrm{Vol}(E)=4\\pi abc$（原点を頂点とする錐への分割）．　(3) $\\int_E(3-2|\\boldsymbol{x}|^2)e^{-|\\boldsymbol{x}|^2}d^3x\\approx4.66$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\langle-x_i\\partial_iu,\\varphi\\rangle=\\langle u,\\partial_i(x_i\\varphi)\\rangle$ より\n\\[ \\langle-\\boldsymbol{x}\\cdot\\nabla u,\\varphi\\rangle=\\int_E\\nabla\\cdot(\\boldsymbol{x}\\varphi)\\,d^3x=\\oint_{\\partial E}\\varphi\\,\\boldsymbol{x}\\cdot\\boldsymbol{n}\\,dS \\]\n（発散定理）．よって $-\\boldsymbol{x}\\cdot\\nabla u=(\\boldsymbol{x}\\cdot\\boldsymbol{n})dS$．球 $a=b=c=1$ なら $\\boldsymbol{x}\\cdot\\boldsymbol{n}=1$ で単位球面の面素そのもの．\n\n(2) $\\varphi=1$（$u$ はコンパクト台なので $\\mathcal{E}'$ の対として可）：$\\int_E\\nabla\\cdot\\boldsymbol{x}=3\\,\\mathrm{Vol}(E)=4\\pi abc$．$\\boldsymbol{x}\\cdot\\boldsymbol{n}\\,dS$ は原点を頂点とし面素 $dS$ を底面とする錐の体積の $3$ 倍で，全体を足すと $3V$．（$E$ が原点に関して星形であることを使う．）\n\n(3) $\\nabla\\cdot(\\boldsymbol{x}\\varphi)=3\\varphi+\\boldsymbol{x}\\cdot\\nabla\\varphi=(3-2|\\boldsymbol{x}|^2)e^{-|\\boldsymbol{x}|^2}$．$x=\\rho\\sin\\theta\\cos\\phi$，$y=\\rho\\sin\\theta\\sin\\phi$，$z=2\\rho\\cos\\theta$（ヤコビアン $2\\rho^2\\sin\\theta$）で数値積分すると $\\approx4.663$．表面積分 $\\oint e^{-|\\boldsymbol{x}|^2}\\boldsymbol{x}\\cdot\\boldsymbol{n}\\,dS$ でも同じ値になる．"
+   }
+  ],
+  "idea": {
+   "tex": "指示関数の微分は境界上の面測度で，オイラー作用素 $\\boldsymbol{x}\\cdot\\nabla$ を掛けると法線成分の重み $\\boldsymbol{x}\\cdot\\boldsymbol{n}$ が現れ，全質量は体積の 3 倍になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "超関数",
+   "コンパクト台超関数",
+   "発散定理",
+   "表面測度",
+   "指示関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-109",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 3,
+  "minutes": 30,
+  "theme": "軟化子による近似の収束率",
+  "topic": "軟化子による近似の収束率",
+  "statement": {
+   "tex": "$n=1$，フーリエ変換は $\\hat u(\\lambda)=\\int e^{-i\\lambda\\cdot x}u(x)\\,dx$ と定める．$\\|u\\|_{H^s}^2=(2\\pi)^{-n}\\int_{\\mathbb{R}^n}(1+|\\lambda|^2)^s|\\hat u(\\lambda)|^2\\,d\\lambda$ とする． $u=\\chi_{[-1,1]}$（区間の定義関数）とし，ガウス軟化子 $g_\\epsilon(x)=\\frac{1}{\\sqrt{2\\pi}\\epsilon}e^{-x^2/2\\epsilon^2}$ を用いて $u_\\epsilon=u*g_\\epsilon\\in C^\\infty$ とおく．\n\\begin{enumerate}\n\\item $\\|u-u_\\epsilon\\|_{L^2}^2=C\\epsilon+o(\\epsilon)$（$\\epsilon\\to0$）となる定数 $C$ を求めよ．\n\\item $0<s<1/2$ に対し $\\|u-u_\\epsilon\\|_{H^s}^2$ が $\\epsilon$ の何乗で $0$ に近づくか答えよ．また $s\\ge1/2$ で何が起こるか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $C=\\dfrac{2(\\sqrt2-1)}{\\sqrt\\pi}\\approx0.4674$　(2) $\\propto\\epsilon^{1-2s}$．$s\\ge1/2$ では $u\\notin H^s$ で近似は意味をもたない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\hat u=\\frac{2\\sin\\lambda}{\\lambda}$，$\\hat g_\\epsilon=e^{-\\epsilon^2\\lambda^2/2}$．パーセバルより\n\\[\\|u-u_\\epsilon\\|^2=\\frac{1}{2\\pi}\\int\\frac{4\\sin^2\\lambda}{\\lambda^2}\\left(1-e^{-\\epsilon^2\\lambda^2/2}\\right)^2d\\lambda.\\]\n主要部は $\\lambda\\sim1/\\epsilon$ の高周波から来るので $\\sin^2\\lambda$ を平均値 $1/2$ に置き換え，$\\lambda=\\mu/\\epsilon$ とすると\n\\[\\simeq\\frac{\\epsilon}{\\pi}\\int\\frac{(1-e^{-\\mu^2/2})^2}{\\mu^2}d\\mu.\\]\n$\\int\\frac{1-e^{-a\\mu^2}}{\\mu^2}d\\mu=2\\sqrt{\\pi a}$ を使い，$(1-e^{-\\mu^2/2})^2=2(1-e^{-\\mu^2/2})-(1-e^{-\\mu^2})$ から積分は $2\\cdot2\\sqrt{\\pi/2}-2\\sqrt\\pi=2\\sqrt\\pi(\\sqrt2-1)$．よって $C=\\frac{2(\\sqrt2-1)}{\\sqrt\\pi}$．\n（実空間の検算：各端点付近で $u-u_\\epsilon\\approx H(t)-\\Phi(t)$，$t=x/\\epsilon$，$\\Phi$ は標準正規分布関数．$\\int(H-\\Phi)^2dx=2\\epsilon\\int_0^\\infty(1-\\Phi)^2dt=2\\epsilon\\cdot\\frac{\\sqrt2-1}{2\\sqrt\\pi}$．2つの端点で $C\\epsilon$ に一致．）\n(2) 重み $(1+\\lambda^2)^s\\approx\\lambda^{2s}$ が加わるので同じ置換で $\\|u-u_\\epsilon\\|_{H^s}^2\\simeq\\frac{\\epsilon^{1-2s}}{\\pi}\\int\\frac{(1-e^{-\\mu^2/2})^2}{|\\mu|^{2-2s}}d\\mu$．$0<s<1/2$ で積分は収束（$\\mu\\to0$ で $\\mu^{2+2s}$，$\\mu\\to\\infty$ で $|\\mu|^{2s-2}$）するので $\\epsilon^{1-2s}$ で $0$ に近づく．$s\\ge1/2$ では $\\int\\lambda^{2s-2}d\\lambda$ が発散し $u\\notin H^s$．$\\mathcal S$ が $H^s$ で稠密でも，跳びをもつ関数の近似率は臨界指数に近いほど遅くなる．"
+   }
+  ],
+  "idea": {
+   "tex": "跳びをもつ関数の軟化近似誤差は高周波の欠損で決まり，$H^s$ では $\\epsilon^{1-2s}$ のスケーリング，定数はガウス積分で厳密に出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ソボレフ空間",
+   "稠密性",
+   "軟化子",
+   "パーセバル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-110",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 3,
+  "minutes": 25,
+  "theme": "位相乗算作用素の H^s ノルムと Peetre 不等式",
+  "topic": "位相乗算作用素の H^s ノルムと Peetre 不等式",
+  "statement": {
+   "tex": "$n=1$，フーリエ変換は $\\hat u(\\lambda)=\\int e^{-i\\lambda\\cdot x}u(x)\\,dx$ と定める．$\\|u\\|_{H^s}^2=(2\\pi)^{-n}\\int_{\\mathbb{R}^n}(1+|\\lambda|^2)^s|\\hat u(\\lambda)|^2\\,d\\lambda$ とする． $a\\in\\mathbb{R}$ を定数とし，乗算作用素 $M_a:u\\mapsto e^{iax}u$ を $H^s(\\mathbb{R})$ 上で考える．\n\\begin{enumerate}\n\\item 作用素ノルム $\\|M_a\\|_{H^s\\to H^s}$ を $a,s$ の閉じた式で求めよ．\n\\item Peetre 不等式 $\\left(\\frac{1+|\\lambda|^2}{1+|\\mu|^2}\\right)^s\\le2^{|s|}(1+|\\lambda-\\mu|^2)^{|s|}$ から得られる上界と比較し，$|a|\\to\\infty$ と $a\\to0$ での振る舞いを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\|M_a\\|=\\Lambda_+^{|s|/2}$，$\\Lambda_+=1+\\frac{a^2}{2}+\\frac{|a|}{2}\\sqrt{a^2+4}$　(2) 上界 $2^{|s|/2}(1+a^2)^{|s|/2}$．$|a|\\to\\infty$ で $\\|M_a\\|\\sim|a|^{|s|}$（上界より $2^{|s|/2}$ 倍小さい），$a\\to0$ で $1+\\frac{|s||a|}{2}+\\cdots$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\widehat{e^{iax}u}(\\lambda)=\\hat u(\\lambda-a)$．$\\mu=\\lambda-a$ とおくと\n\\[\\|M_au\\|_{H^s}^2=\\frac{1}{2\\pi}\\int(1+(\\mu+a)^2)^s|\\hat u(\\mu)|^2d\\mu,\\]\nしたがって $\\|M_a\\|^2=\\sup_\\mu f(\\mu)^s$，$f(\\mu)=\\frac{1+(\\mu+a)^2}{1+\\mu^2}$．$f$ は $(1,\\mu)$ の2次形式の比で，分子の行列は $\\begin{pmatrix}1+a^2&a\\\\a&1\\end{pmatrix}$，分母は単位行列．その固有値 $\\Lambda_\\pm=\\frac{(2+a^2)\\pm|a|\\sqrt{a^2+4}}{2}$（$\\Lambda_+\\Lambda_-=1$）が $f$ の最大・最小値．$s>0$ なら $\\sup f^s=\\Lambda_+^s$，$s<0$ なら $\\sup f^s=\\Lambda_-^{s}=\\Lambda_+^{|s|}$．よって $\\|M_a\\|=\\Lambda_+^{|s|/2}$．\n(2) Peetre で $\\lambda=\\mu+a$ とすると $f^s\\le2^{|s|}(1+a^2)^{|s|}$ で $\\|M_a\\|\\le2^{|s|/2}(1+a^2)^{|s|/2}$．$\\Lambda_+\\le 2(1+a^2)$ は $|a|\\sqrt{a^2+4}\\le 2+3a^2$ から従い整合．$|a|\\to\\infty$ では $\\Lambda_+\\simeq a^2$ なので $\\|M_a\\|\\simeq|a|^{|s|}$，上界とは $2^{|s|/2}$ 倍の差．$a\\to0$ では $\\Lambda_+=1+|a|+O(a^2)$ で $\\|M_a\\|=1+\\frac{|s||a|}{2}+O(a^2)$．"
+   }
+  ],
+  "idea": {
+   "tex": "周波数シフトの $H^s$ ノルムは重みの比の上限で，2次形式の比の最大固有値として厳密に求まる．Peetre 不等式は定数倍を除いて最良．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ソボレフ空間",
+   "Peetre不等式",
+   "乗算作用素",
+   "固有値"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-111",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 3,
+  "minutes": 25,
+  "theme": "フーリエ変換による Airy 方程式の緩増加解",
+  "topic": "フーリエ変換による Airy 方程式の緩増加解",
+  "statement": {
+   "tex": "$D=-i\\,d/dx$ とし，フーリエ変換は $\\hat u(\\lambda)=\\int e^{-i\\lambda\\cdot x}u(x)\\,dx$ と定める． このとき $u\\in\\mathcal S'(\\mathbb{R})$ に対し $\\widehat{Du}=\\lambda\\hat u$，$\\widehat{xu}=-D_\\lambda\\hat u=i\\,\\hat u'$ が成り立つ．\n\\begin{enumerate}\n\\item 方程式 $u''=xu$ の $\\mathcal S'(\\mathbb{R})$ における解全体が 1 次元であることを示し，$\\hat u$ を求めよ．\n\\item 正規化 $\\hat u(0)=1$ のもとで $u$ が Airy 関数 $\\mathrm{Ai}(x)=\\frac{1}{2\\pi}\\int e^{i(t^3/3+xt)}dt$ であることを確かめ，広義積分 $\\int_{-\\infty}^{\\infty}\\mathrm{Ai}(x)\\,dx$ の値を答えよ．古典的な 2 階方程式の解空間が 2 次元であることとの違いを説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\hat u=Ce^{i\\lambda^3/3}$　(2) $u=C\\,\\mathrm{Ai}$，$\\int\\mathrm{Ai}\\,dx=1$．もう一つの解 $\\mathrm{Bi}$ は指数増大し $\\mathcal S'$ に属さない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $u''=-D^2u$ より $\\widehat{u''}=-\\lambda^2\\hat u$，$\\widehat{xu}=i\\hat u'$．方程式は $-\\lambda^2\\hat u=i\\hat u'$，すなわち $\\hat u'=i\\lambda^2\\hat u$．$w=e^{-i\\lambda^3/3}\\hat u$ とおくと $w'=0$（$e^{-i\\lambda^3/3}$ は絶対値 1 の $C^\\infty$ 関数で，その全導関数は多項式で抑えられるので $\\mathcal S'$ に掛けられる）．$w'=0$ を満たす超関数は定数なので $\\hat u=Ce^{i\\lambda^3/3}$．解は 1 次元．\n(2) 逆変換 $u(x)=\\frac{1}{2\\pi}\\int e^{i\\lambda x}e^{i\\lambda^3/3}d\\lambda=\\mathrm{Ai}(x)$（$C=1$）．$\\int\\mathrm{Ai}\\,dx=\\hat u(0)=1$（$\\int_0^\\infty\\mathrm{Ai}=1/3$，$\\int_{-\\infty}^0\\mathrm{Ai}=2/3$）．古典的には $\\mathrm{Ai},\\mathrm{Bi}$ の 2 次元だが，$\\mathrm{Bi}(x)\\sim\\pi^{-1/2}x^{-1/4}e^{\\frac23x^{3/2}}$ は $x\\to+\\infty$ で指数的に増大し緩増加でない．フーリエ側では 2 階方程式が 1 階方程式に落ち，緩増加という条件が自動的に解を 1 つ選ぶ．"
+   }
+  ],
+  "idea": {
+   "tex": "$x$ の 1 次・微分の 2 次の方程式はフーリエ側で 1 階になり，$\\mathcal S'$ の枠組みが指数増大解を排除する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "フーリエ変換",
+   "緩増加超関数",
+   "Airy関数",
+   "常微分方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-112",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 3,
+  "minutes": 25,
+  "theme": "球面上の一様測度のフーリエ変換とソボレフ指数",
+  "topic": "球面上の一様測度のフーリエ変換とソボレフ指数",
+  "statement": {
+   "tex": "フーリエ変換は $\\hat u(\\lambda)=\\int e^{-i\\lambda\\cdot x}u(x)\\,dx$ と定める．$\\|u\\|_{H^s}^2=(2\\pi)^{-n}\\int_{\\mathbb{R}^n}(1+|\\lambda|^2)^s|\\hat u(\\lambda)|^2\\,d\\lambda$ とする． $\\mathbb{R}^n$ の半径 $R$ の球面 $S_R$ 上の面積測度を $\\sigma_R$ とする（コンパクト台の超関数）．\n\\begin{enumerate}\n\\item コンパクト台の超関数では $\\hat u(\\lambda)=\\langle u,e^{-i\\lambda\\cdot x}\\rangle$ が成り立つことを用いて，$n=2$ と $n=3$ の $\\hat\\sigma_R$ を求めよ．\n\\item $\\hat\\sigma_R$ の $|\\lambda|\\to\\infty$ での減衰の冪を一般の $n$ で述べ，$\\sigma_R\\in H^s(\\mathbb{R}^n)$ となる $s$ の範囲が次元によらないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $n=2$: $2\\pi RJ_0(R|\\lambda|)$，$n=3$: $4\\pi R\\dfrac{\\sin(R|\\lambda|)}{|\\lambda|}$　(2) $|\\hat\\sigma_R|\\lesssim|\\lambda|^{-(n-1)/2}$，$s<-1/2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $n=2$: $\\hat\\sigma_R(\\lambda)=\\int_0^{2\\pi}e^{-i|\\lambda|R\\cos\\theta}R\\,d\\theta=2\\pi RJ_0(R|\\lambda|)$．$n=3$: 極軸を $\\lambda$ にとり $\\int_0^\\pi e^{-i|\\lambda|R\\cos\\theta}2\\pi R^2\\sin\\theta\\,d\\theta=2\\pi R^2\\frac{2\\sin(R|\\lambda|)}{R|\\lambda|}=\\frac{4\\pi R\\sin(R|\\lambda|)}{|\\lambda|}$．\n(2) 一般に $\\hat\\sigma_R(\\lambda)=(2\\pi)^{n/2}R^{n-1}(R|\\lambda|)^{1-n/2}J_{n/2-1}(R|\\lambda|)$ で，$J_\\nu(t)\\sim\\sqrt{2/(\\pi t)}\\cos(\\cdots)$ より振動しつつ $|\\lambda|^{-(n-1)/2}$ で減衰．$|\\hat\\sigma|^2$ の角平均は $\\sim c|\\lambda|^{-(n-1)}$ なので\n\\[\\|\\sigma_R\\|_{H^s}^2\\sim\\int^\\infty\\rho^{2s}\\rho^{-(n-1)}\\rho^{n-1}d\\rho=\\int^\\infty\\rho^{2s}d\\rho,\\]\n収束条件は $s<-1/2$ で $n$ によらない（例：$n=3$ では $\\int(1+\\rho^2)^s\\sin^2(R\\rho)\\,d\\rho$ の収束条件）．余次元 1 の面に集中した測度は法線方向に $\\delta$ 関数的で，その正則性は 1 次元の $\\delta\\in H^s\\iff s<-1/2$ と同じになる．"
+   }
+  ],
+  "idea": {
+   "tex": "コンパクト台超関数のフーリエ変換は $\\langle u,e^{-i\\lambda x}\\rangle$ で直接計算でき，球面測度の減衰 $|\\lambda|^{-(n-1)/2}$ は球面積と打ち消し合って次元によらない臨界指数 $-1/2$ を与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "フーリエ変換",
+   "コンパクト台超関数",
+   "ベッセル関数",
+   "ソボレフ空間"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-113",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 3,
+  "minutes": 30,
+  "theme": "因果的応答関数のフーリエ変換と無散逸極限",
+  "topic": "因果的応答関数のフーリエ変換と無散逸極限",
+  "statement": {
+   "tex": "時間の関数のフーリエ変換を $\\hat f(\\omega)=\\int e^{-i\\omega t}f(t)\\,dt$ とする．減衰振動子の応答関数 $\\chi_\\gamma(t)=H(t)e^{-\\gamma t}\\dfrac{\\sin\\omega_0t}{\\omega_0}$（$\\gamma,\\omega_0>0$，$H$ はヘビサイド関数）を考える．\n\\begin{enumerate}\n\\item $\\hat\\chi_\\gamma(\\omega)$ を求めよ．\n\\item $\\gamma\\to0^+$ での $\\mathcal S'(\\mathbb{R})$ における極限 $\\hat\\chi_0$ を，主値と $\\delta$ 関数で表せ．\n\\item $\\hat H=\\pi\\delta-i\\,\\mathrm{p.v.}\\frac{1}{\\omega}$ を用いて $H(t)\\sin\\omega_0t/\\omega_0$ のフーリエ変換を直接計算し，(2) と一致することを確かめよ．また実部と虚部の役割（分散と吸収）を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{1}{(\\gamma+i\\omega)^2+\\omega_0^2}$　(2)　(3) $\\hat\\chi_0=\\mathrm{p.v.}\\dfrac{1}{\\omega_0^2-\\omega^2}-\\dfrac{i\\pi}{2\\omega_0}\\left[\\delta(\\omega-\\omega_0)-\\delta(\\omega+\\omega_0)\\right]$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\sin\\omega_0t=\\frac{e^{i\\omega_0t}-e^{-i\\omega_0t}}{2i}$ として $\\int_0^\\infty e^{-(\\gamma+i\\omega\\mp i\\omega_0)t}dt=\\frac{1}{\\gamma+i\\omega\\mp i\\omega_0}$．\n\\[\\hat\\chi_\\gamma=\\frac{1}{2i\\omega_0}\\left(\\frac{1}{\\gamma+i\\omega-i\\omega_0}-\\frac{1}{\\gamma+i\\omega+i\\omega_0}\\right)=\\frac{1}{(\\gamma+i\\omega)^2+\\omega_0^2}.\\]\n(2) 分母 $=\\omega_0^2-\\omega^2+\\gamma^2+2i\\gamma\\omega$．部分分数で $\\hat\\chi_\\gamma=\\frac{1}{2\\omega_0}\\left(\\frac{1}{\\omega_0-\\omega+i\\gamma}+\\frac{1}{\\omega_0+\\omega-i\\gamma}\\right)$．Sokhotski–Plemelj の公式 $\\frac{1}{x\\pm i0}=\\mathrm{p.v.}\\frac1x\\mp i\\pi\\delta(x)$ より\n\\[\\hat\\chi_0=\\frac{1}{2\\omega_0}\\left[\\mathrm{p.v.}\\frac{1}{\\omega_0-\\omega}-i\\pi\\delta(\\omega-\\omega_0)+\\mathrm{p.v.}\\frac{1}{\\omega_0+\\omega}+i\\pi\\delta(\\omega+\\omega_0)\\right]=\\mathrm{p.v.}\\frac{1}{\\omega_0^2-\\omega^2}-\\frac{i\\pi}{2\\omega_0}[\\delta(\\omega-\\omega_0)-\\delta(\\omega+\\omega_0)].\\]\n(3) $\\widehat{He^{iat}}(\\omega)=\\hat H(\\omega-a)=\\pi\\delta(\\omega-a)-i\\,\\mathrm{p.v.}\\frac{1}{\\omega-a}$．よって\n\\[\\widehat{H\\sin\\omega_0t}/\\omega_0=\\frac{1}{2i\\omega_0}\\left[\\pi\\delta(\\omega-\\omega_0)-\\pi\\delta(\\omega+\\omega_0)-i\\,\\mathrm{p.v.}\\left(\\frac{1}{\\omega-\\omega_0}-\\frac{1}{\\omega+\\omega_0}\\right)\\right],\\]\n$\\frac{1}{\\omega-\\omega_0}-\\frac{1}{\\omega+\\omega_0}=\\frac{2\\omega_0}{\\omega^2-\\omega_0^2}$ より (2) と一致．実部（主値）は共鳴の分散的応答，虚部（$\\delta$）は共鳴周波数でのみ生じる吸収で，無散逸極限で吸収線幅が $0$ になり $\\delta$ に縮む．因果性 $\\chi(t)=H(t)\\chi(t)$ から $\\hat\\chi=\\frac{1}{2\\pi}\\hat H*\\hat\\chi$ となり，実部と虚部が主値積分で結ばれる（クラマース–クローニッヒ関係）．"
+   }
+  ],
+  "idea": {
+   "tex": "ヘビサイド関数のフーリエ変換 $\\pi\\delta-i\\,\\mathrm{p.v.}(1/\\omega)$ が，因果応答の無散逸極限で分散（主値）と吸収（$\\delta$）を分ける．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ヘビサイド関数",
+   "主値",
+   "Sokhotski-Plemelj",
+   "応答関数",
+   "クラマースクローニッヒ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-114",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 3,
+  "minutes": 25,
+  "theme": "Riemann–Lebesgue 補題の評価の精度",
+  "topic": "Riemann–Lebesgue 補題の評価の精度",
+  "statement": {
+   "tex": "フーリエ変換は $\\hat u(\\lambda)=\\int e^{-i\\lambda\\cdot x}u(x)\\,dx$ と定める． $u(x)=|x|^{-1/2}e^{-|x|}\\in L^1(\\mathbb{R})$（原点で非有界）とする．\n\\begin{enumerate}\n\\item $\\hat u(\\lambda)$ を閉じた形で求め，$\\lambda\\to\\infty$ での主要項 $\\hat u(\\lambda)\\simeq A\\lambda^{-1/2}$ の $A$ を求めよ．\n\\item $x\\mapsto x+\\pi/\\lambda$ の置換から得られる評価 $|\\hat u(\\lambda)|\\le\\frac12\\|u-u(\\cdot+\\pi/\\lambda)\\|_{L^1}$ を示し，$h\\to0$ で $\\|u-u(\\cdot+h)\\|_{L^1}\\simeq Bh^{1/2}$ となる $B$ を求めよ．この評価から得られる上界と (1) の真の主要項の比を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\hat u=2\\sqrt\\pi\\,\\mathrm{Re}(1+i\\lambda)^{-1/2}$，$A=\\sqrt{2\\pi}$　(2) $B=4\\sqrt2$，上界 $2\\sqrt{2\\pi}\\lambda^{-1/2}$ で真の値のちょうど 2 倍"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $u$ は偶関数なので $\\hat u=2\\mathrm{Re}\\int_0^\\infty x^{-1/2}e^{-(1+i\\lambda)x}dx=2\\mathrm{Re}\\left[\\Gamma(\\tfrac12)(1+i\\lambda)^{-1/2}\\right]=2\\sqrt\\pi\\,\\mathrm{Re}(1+i\\lambda)^{-1/2}$．$\\lambda\\to\\infty$ で $(1+i\\lambda)^{-1/2}\\simeq\\lambda^{-1/2}e^{-i\\pi/4}$，実部 $\\lambda^{-1/2}/\\sqrt2$．よって $A=\\sqrt{2\\pi}$．\n(2) $\\hat u(\\lambda)=\\int u(x)e^{-i\\lambda x}dx$ で $x=x'+\\pi/\\lambda$ とおくと $e^{-i\\lambda x}=-e^{-i\\lambda x'}$ なので $\\hat u(\\lambda)=-\\int u(x'+\\pi/\\lambda)e^{-i\\lambda x'}dx'$．平均して $\\hat u=\\frac12\\int[u(x)-u(x+\\pi/\\lambda)]e^{-i\\lambda x}dx$，評価が従う．\n$h\\to0$ では原点の特異性が支配し，$e^{-|x|}$ の寄与は $O(h)$．$x=ht$ として $\\int||x|^{-1/2}-|x+h|^{-1/2}|dx=h^{1/2}\\int||t|^{-1/2}-|t+1|^{-1/2}|dt$．$t=-1/2$ に関する対称性から積分 $=2\\lim_{M\\to\\infty}\\left(\\int_{-1/2}^{M}|t|^{-1/2}dt-\\int_{-1/2}^{M}(t+1)^{-1/2}dt\\right)=2\\cdot\\frac{4}{\\sqrt2}=4\\sqrt2$．よって $B=4\\sqrt2$．\n上界は $\\frac12B(\\pi/\\lambda)^{1/2}=2\\sqrt{2\\pi}\\lambda^{-1/2}$ で，真の主要項 $\\sqrt{2\\pi}\\lambda^{-1/2}$ の 2 倍．評価は減衰の冪まで正しく与え，定数も 2 倍の誤差に収まる．$L^1$ 関数一般では減衰率は任意に遅くなりうるが，平行移動の連続率が減衰率を決める．"
+   }
+  ],
+  "idea": {
+   "tex": "Riemann–Lebesgue の置換評価は平行移動の $L^1$ 連続率で減衰率を与え，冪型特異性では冪も定数（2倍以内）も正しい．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Riemann-Lebesgue補題",
+   "フーリエ変換",
+   "L1",
+   "漸近評価"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-115",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 3,
+  "minutes": 30,
+  "theme": "分数階ソボレフ半ノルムの実空間表示",
+  "topic": "分数階ソボレフ半ノルムの実空間表示",
+  "statement": {
+   "tex": "$n=1$，フーリエ変換は $\\hat u(\\lambda)=\\int e^{-i\\lambda\\cdot x}u(x)\\,dx$ と定める．\n\\begin{enumerate}\n\\item $u\\in\\mathcal S(\\mathbb{R})$ に対し\n\\[\\iint_{\\mathbb{R}^2}\\frac{|u(x)-u(y)|^2}{|x-y|^2}\\,dx\\,dy=C\\int_{\\mathbb{R}}|\\lambda|\\,|\\hat u(\\lambda)|^2d\\lambda\\]\nとなる定数 $C$ を求めよ（左辺は $H^{1/2}$ 半ノルムの実空間表示）．\n\\item $u(x)=e^{-|x|}$ について両辺をそれぞれ計算し一致を確かめよ．\n\\item $u=\\chi_{[0,1]}$ に対して左辺が発散することを直接示し，$H^{1/2}$ に属さないことと対応づけよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $C=1$　(2) 両辺とも $4$　(3) 左辺 $=2\\int_0^1dx\\int_{\\mathbb{R}\\setminus[0,1]}\\frac{dy}{(x-y)^2}=\\infty$（対数発散）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $y=x+h$ とし，プランシュレルで $\\int|u(x+h)-u(x)|^2dx=\\frac{1}{2\\pi}\\int|e^{i\\lambda h}-1|^2|\\hat u|^2d\\lambda$．\n\\[\\int\\frac{|e^{i\\lambda h}-1|^2}{h^2}dh=\\int\\frac{2-2\\cos\\lambda h}{h^2}dh=2\\pi|\\lambda|\\]\n（$\\int\\frac{1-\\cos t}{t^2}dt=\\pi$）．よって左辺 $=\\frac{1}{2\\pi}\\int2\\pi|\\lambda||\\hat u|^2=\\int|\\lambda||\\hat u|^2$，$C=1$．\n(2) 右辺：$\\hat u=\\frac{2}{1+\\lambda^2}$，$\\int|\\lambda|\\frac{4}{(1+\\lambda^2)^2}d\\lambda=8\\int_0^\\infty\\frac{\\lambda}{(1+\\lambda^2)^2}d\\lambda=4$．左辺：$\\int(e^{-|x+h|}-e^{-|x|})^2dx=2-2(1+|h|)e^{-|h|}$ なので左辺 $=2\\int_0^\\infty\\frac{2-2(1+h)e^{-h}}{h^2}dh=4\\int_0^\\infty\\frac{1-(1+h)e^{-h}}{h^2}dh$．$\\frac{d}{dh}\\left[-\\frac{1-e^{-h}}{h}\\right]=\\frac{1-(1+h)e^{-h}}{h^2}$ を用いると積分は $\\lim_{h\\to0}\\frac{1-e^{-h}}{h}=1$，よって $4$．一致．\n(3) $|u(x)-u(y)|^2=1$ となるのは一方が $[0,1]$ 内，他方が外のとき．左辺 $=2\\int_0^1\\left(\\int_{-\\infty}^0\\frac{dy}{(x-y)^2}+\\int_1^\\infty\\frac{dy}{(y-x)^2}\\right)dx=2\\int_0^1\\left(\\frac1x+\\frac{1}{1-x}\\right)dx=\\infty$（端点で対数発散）．右辺でも $|\\hat u|^2\\sim\\frac{2(1-\\cos\\lambda)}{\\lambda^2}$ で $\\int|\\lambda|^{-1}$ が対数発散し，$\\chi_{[0,1]}\\in H^s\\iff s<1/2$ と対応する．"
+   }
+  ],
+  "idea": {
+   "tex": "フーリエ側の重み $|\\lambda|$ は差分の二重積分（Gagliardo 半ノルム）と定数 1 で等価．跳びは境界で対数発散を生む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $C$：1\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ソボレフ空間",
+   "分数階",
+   "Gagliardo半ノルム",
+   "プランシュレル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-116",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 3,
+  "minutes": 30,
+  "theme": "正則化による |x| のフーリエ変換",
+  "topic": "正則化による |x| のフーリエ変換",
+  "statement": {
+   "tex": "$n=1$，フーリエ変換は $\\hat u(\\lambda)=\\int e^{-i\\lambda\\cdot x}u(x)\\,dx$ と定める． $u(x)=|x|$ は多項式増大の連続関数で $\\mathcal S'$ に属する．$\\epsilon>0$ に対し $\\hat u_\\epsilon(\\lambda)=\\int e^{-i\\lambda x}|x|e^{-\\epsilon^2x^2}dx$ とおくと $\\hat u_\\epsilon\\to\\hat u$（$\\mathcal S'$）である．\n\\begin{enumerate}\n\\item ドーソン関数 $F(y)=e^{-y^2}\\int_0^ye^{t^2}dt$ を用いて $\\hat u_\\epsilon$ を表し，$\\int\\hat u_\\epsilon\\,d\\lambda=0$ となる理由を述べよ．\n\\item $\\hat u=-2\\,\\mathrm{f.p.}\\dfrac{1}{\\lambda^2}$ を示せ．ここで偶な試験関数 $\\psi$ に対し $\\langle\\mathrm{f.p.}\\frac{1}{\\lambda^2},\\psi\\rangle=\\int\\frac{\\psi(\\lambda)-\\psi(0)}{\\lambda^2}d\\lambda$．\n\\item $\\psi(\\lambda)=e^{-\\lambda^2}$ について $\\langle\\hat u,\\psi\\rangle$ を (2) の表式と $\\langle u,\\hat\\psi\\rangle$ の両方で計算し一致を確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\hat u_\\epsilon=\\dfrac{1}{\\epsilon^2}\\left[1-\\dfrac{\\lambda}{\\epsilon}F\\!\\left(\\dfrac{\\lambda}{2\\epsilon}\\right)\\right]$　(2) 証明（解説参照）　(3) $4\\sqrt\\pi$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\hat u_\\epsilon=2\\int_0^\\infty x\\cos(\\lambda x)e^{-\\epsilon^2x^2}dx$．$\\int_0^\\infty\\sin(\\lambda x)e^{-ax^2}dx=\\frac{1}{\\sqrt a}F\\!\\left(\\frac{\\lambda}{2\\sqrt a}\\right)$ を $\\lambda$ で微分する代わりに，$x e^{-ax^2}=-\\frac{1}{2a}\\frac{d}{dx}e^{-ax^2}$ で部分積分すると $\\int_0^\\infty x\\cos(\\lambda x)e^{-ax^2}dx=\\frac{1}{2a}\\left[1-\\lambda\\int_0^\\infty\\sin(\\lambda x)e^{-ax^2}dx\\right]=\\frac{1}{2a}\\left[1-\\frac{\\lambda}{\\sqrt a}F\\!\\left(\\frac{\\lambda}{2\\sqrt a}\\right)\\right]$．$a=\\epsilon^2$ で答え．反転公式より $\\frac{1}{2\\pi}\\int\\hat u_\\epsilon d\\lambda=|0|e^{0}=0$．\n(2) $F(y)\\simeq\\frac{1}{2y}+\\frac{1}{4y^3}$（$y\\to\\infty$）より，$|\\lambda|\\gg\\epsilon$ では $\\hat u_\\epsilon\\simeq\\frac{1}{\\epsilon^2}\\left[1-\\frac{\\lambda}{\\epsilon}\\left(\\frac{\\epsilon}{\\lambda}+\\frac{2\\epsilon^3}{\\lambda^3}\\right)\\right]=-\\frac{2}{\\lambda^2}$．$\\psi$ を偶とし，$\\int\\hat u_\\epsilon=0$ を用いて $\\langle\\hat u_\\epsilon,\\psi\\rangle=\\int\\hat u_\\epsilon(\\lambda)(\\psi(\\lambda)-\\psi(0))d\\lambda$．$\\psi(\\lambda)-\\psi(0)=O(\\lambda^2)$ で $\\hat u_\\epsilon$ は $\\lambda\\to0$ 付近でも $\\epsilon^{-2}$ 程度で幅 $\\epsilon$ なので寄与 $O(\\epsilon)$，残りは優収束で $\\to\\int-\\frac{2}{\\lambda^2}(\\psi-\\psi(0))d\\lambda$．奇の $\\psi$ では両辺 $0$（$u$ が偶）．よって $\\hat u=-2\\,\\mathrm{f.p.}\\frac{1}{\\lambda^2}$．\n(3) $-2\\int\\frac{e^{-\\lambda^2}-1}{\\lambda^2}d\\lambda=-2(-2\\sqrt\\pi)=4\\sqrt\\pi$（$\\int\\frac{1-e^{-a\\lambda^2}}{\\lambda^2}=2\\sqrt{\\pi a}$）．一方 $\\hat\\psi(x)=\\sqrt\\pi e^{-x^2/4}$，$\\int|x|\\sqrt\\pi e^{-x^2/4}dx=2\\sqrt\\pi\\cdot2=4\\sqrt\\pi$．一致．"
+   }
+  ],
+  "idea": {
+   "tex": "増大する関数のフーリエ変換は正則化の極限で定義され，$|x|$ では原点の和が 0 になる拘束が有限部分 $\\mathrm{f.p.}(1/\\lambda^2)$ を自然に生む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 証明\n(3) 4sqrt(π)"
+  },
+  "methods": [],
+  "tags": [
+   "緩増加超関数",
+   "フーリエ変換",
+   "有限部分",
+   "正則化",
+   "ドーソン関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-117",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 3,
+  "minutes": 30,
+  "theme": "余次元 k の平面上の測度の正則性",
+  "topic": "余次元 k の平面上の測度の正則性",
+  "statement": {
+   "tex": "フーリエ変換は $\\hat u(\\lambda)=\\int e^{-i\\lambda\\cdot x}u(x)\\,dx$ と定める．$\\|u\\|_{H^s}^2=(2\\pi)^{-n}\\int_{\\mathbb{R}^n}(1+|\\lambda|^2)^s|\\hat u(\\lambda)|^2\\,d\\lambda$ とする． $\\mathbb{R}^n=\\mathbb{R}^{n-k}_{x'}\\times\\mathbb{R}^k_{x''}$ と分け，部分空間 $\\Gamma=\\{x''=0\\}$ 上のガウス重み付き測度 $\\mu=e^{-|x'|^2/2}\\,\\delta(x'')$ を考える．\n\\begin{enumerate}\n\\item $\\hat\\mu(\\lambda',\\lambda'')$ を求め，$|\\lambda|\\to\\infty$ で減衰する方向と減衰しない方向を述べよ．\n\\item $\\mu\\in H^s(\\mathbb{R}^n)$ となる $s$ の範囲を求めよ．\n\\item $n=2,k=1,s=-1$ のとき $\\|\\mu\\|_{H^{-1}}^2$ を変形ベッセル関数 $K_0$ を用いて表せ．ただし $\\int_{-\\infty}^{\\infty}\\frac{e^{-a^2}}{\\sqrt{1+a^2}}da=e^{1/2}K_0(1/2)$ を用いてよい．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\hat\\mu=(2\\pi)^{(n-k)/2}e^{-|\\lambda'|^2/2}$．$\\lambda'$ 方向は減衰，法線 $\\lambda''$ 方向は減衰しない　(2) $s<-k/2$　(3) $\\frac12e^{1/2}K_0(1/2)\\approx0.762$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\hat\\mu=\\int e^{-i\\lambda'\\cdot x'}e^{-|x'|^2/2}dx'=(2\\pi)^{(n-k)/2}e^{-|\\lambda'|^2/2}$．$\\lambda''$ に依存しない（$\\delta(x'')$ のフーリエ変換が 1）ので，法線方向には全く減衰せず，接方向にはガウス的に減衰する．\n(2) $\\|\\mu\\|^2=(2\\pi)^{-n}(2\\pi)^{n-k}\\int e^{-|\\lambda'|^2}\\left[\\int_{\\mathbb{R}^k}(1+|\\lambda'|^2+|\\lambda''|^2)^sd\\lambda''\\right]d\\lambda'$．内側の積分は $s<-k/2$ で有限，$=(1+|\\lambda'|^2)^{s+k/2}\\pi^{k/2}\\frac{\\Gamma(-s-k/2)}{\\Gamma(-s)}$（$|\\lambda''|$ をスケール）．外側はガウス因子で常に収束．よって $s<-k/2$．余次元 1 の超平面では $s<-1/2$．\n(3) $n=2,k=1,s=-1$: $\\|\\mu\\|^2=\\frac{1}{(2\\pi)^2}(2\\pi)\\int e^{-a^2}\\int\\frac{db}{1+a^2+b^2}da=\\frac{1}{2\\pi}\\int e^{-a^2}\\frac{\\pi}{\\sqrt{1+a^2}}da=\\frac12e^{1/2}K_0(1/2)\\approx0.7621$．"
+   }
+  ],
+  "idea": {
+   "tex": "部分空間上の測度のフーリエ変換は法線方向に減衰せず，その方向の次元 $k$ だけが臨界ソボレフ指数 $-k/2$ を決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) s<-k/2\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ソボレフ空間",
+   "超平面上の測度",
+   "フーリエ変換",
+   "ベッセル関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-118",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 3,
+  "minutes": 30,
+  "theme": "平面上の複素冪のフーリエ変換",
+  "topic": "平面上の複素冪のフーリエ変換",
+  "statement": {
+   "tex": "$\\mathbb{R}^2$ で $z=x_1+ix_2$，フーリエ変数 $\\zeta=\\lambda_1+i\\lambda_2$ とし，フーリエ変換は $\\hat u(\\lambda)=\\int e^{-i\\lambda\\cdot x}u(x)\\,dx$ と定める． $\\partial_{\\bar z}=\\frac12(\\partial_1+i\\partial_2)$ とする．\n\\begin{enumerate}\n\\item $\\partial_{\\bar z}\\dfrac{1}{\\pi z}=\\delta$ を用いて，$\\widehat{1/z}=c\\,/\\zeta$ の定数 $c$ を求めよ．\n\\item $x_1-ix_2$ を掛ける操作がフーリエ側で $2i\\,\\partial_\\zeta$（$\\partial_\\zeta=\\frac12(\\partial_{\\lambda_1}-i\\partial_{\\lambda_2})$）になることを示し，$\\widehat{\\bar z/z}$ を求めよ．\n\\item 試験関数 $\\varphi(x)=z^2e^{-|x|^2/2}$ について $\\langle\\widehat{\\bar z/z},\\varphi\\rangle=\\langle\\bar z/z,\\hat\\varphi\\rangle$ を両辺計算して確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $c=-2\\pi i$　(2) $\\widehat{\\bar z/z}=-\\dfrac{4\\pi}{\\zeta^2}$（主値の意味）　(3) 両辺とも $-8\\pi^2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\widehat{\\partial_jf}=i\\lambda_j\\hat f$ より $\\widehat{\\partial_{\\bar z}f}=\\frac{i}{2}(\\lambda_1+i\\lambda_2)\\hat f=\\frac{i\\zeta}{2}\\hat f$．$\\frac{i\\zeta}{2}\\cdot\\frac1\\pi\\widehat{1/z}=1$．$1/z$ は $-1$ 次斉次で $e^{-i\\theta}$ 型の角依存をもつので変換も $-1$ 次斉次で同じ型，$\\delta$ の付加は許されない．よって $\\widehat{1/z}=\\frac{2\\pi}{i\\zeta}=-\\frac{2\\pi i}{\\zeta}$．\n(2) $\\widehat{x_jf}=i\\partial_{\\lambda_j}\\hat f$ より $\\widehat{(x_1-ix_2)f}=(i\\partial_{\\lambda_1}+\\partial_{\\lambda_2})\\hat f=i(\\partial_{\\lambda_1}-i\\partial_{\\lambda_2})\\hat f=2i\\partial_\\zeta\\hat f$．$\\bar z/z=\\bar z\\cdot\\frac1z$ だから $\\widehat{\\bar z/z}=2i\\partial_\\zeta\\left(-\\frac{2\\pi i}{\\zeta}\\right)=4\\pi\\partial_\\zeta\\frac1\\zeta=-\\frac{4\\pi}{\\zeta^2}$（角平均 0 なので主値で定義される）．極座標の公式 $\\widehat{f(r)e^{im\\theta}}=2\\pi(-i)^me^{im\\phi}\\int_0^\\infty f(r)J_m(kr)r\\,dr$ に $m=-2,f=1$ を入れ，$\\int_0^\\infty J_2(t)t\\,dt=2$（解析接続の値）を用いても $-4\\pi e^{-2i\\phi}/k^2=-4\\pi/\\zeta^2$ を得る．\n(3) 同様に $z=x_1+ix_2$ の乗算は $2i\\partial_{\\bar\\zeta}$．$\\widehat{e^{-|x|^2/2}}=2\\pi e^{-\\zeta\\bar\\zeta/2}$ より $\\hat\\varphi=(2i\\partial_{\\bar\\zeta})^2 2\\pi e^{-\\zeta\\bar\\zeta/2}=-4\\cdot2\\pi\\frac{\\zeta^2}{4}e^{-|\\lambda|^2/2}=-2\\pi\\zeta^2e^{-|\\lambda|^2/2}$．右辺：$\\int\\frac{\\bar z}{z}(-2\\pi z^2)e^{-r^2/2}dx=-2\\pi\\int r^2e^{-r^2/2}dx=-2\\pi\\cdot2\\pi\\int_0^\\infty r^3e^{-r^2/2}dr=-8\\pi^2$．左辺：$\\int-\\frac{4\\pi}{\\zeta^2}z^2e^{-|x|^2/2}dx$（積分変数を $x$ と書く）$=-4\\pi\\cdot2\\pi=-8\\pi^2$．一致．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\bar\\partial$ の基本解から $1/z$ の変換が決まり，座標の乗算＝フーリエ側の複素微分で高次の角運動量成分へ順に移れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "フーリエ変換",
+   "斉次超関数",
+   "複素解析",
+   "基本解"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-119",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 3,
+  "minutes": 25,
+  "theme": "遠方の減衰とフーリエ変換の原点特異性",
+  "topic": "遠方の減衰とフーリエ変換の原点特異性",
+  "statement": {
+   "tex": "$n=1$，フーリエ変換は $\\hat u(\\lambda)=\\int e^{-i\\lambda\\cdot x}u(x)\\,dx$ と定める．\n\\begin{enumerate}\n\\item $f\\in C(\\mathbb{R})$ が $|x|\\to\\infty$ で $f(x)-\\frac{A}{x}=O(x^{-2})$ を満たすとき，$\\lim_{\\epsilon\\to0^+}[\\hat f(-\\epsilon)-\\hat f(\\epsilon)]=2\\pi iA$ を示し，$f(x)=\\dfrac{x}{1+x^2}$ で確かめよ．\n\\item $g(x)=\\dfrac{1}{\\sqrt{1+x^2}}$（遠方で $1/|x|$）では $\\hat g(\\lambda)=2K_0(|\\lambda|)$ となる．$\\lambda\\to0$ で $\\hat g(\\lambda)+2\\log|\\lambda|$ が有限な極限をもつことを示し，その値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照），$\\hat f=-i\\pi\\,\\mathrm{sgn}(\\lambda)e^{-|\\lambda|}$ で跳び $2\\pi i$　(2) $2\\log2-2\\gamma_E\\approx0.2319$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $f=A\\,h+r$，$h(x)=\\frac{x}{1+x^2}$ と分けると $r=f-Ah$ は連続で $O(x^{-2})$ だから $L^1$，$\\hat r$ は連続で跳びをもたない．$\\hat h=-i\\pi\\,\\mathrm{sgn}(\\lambda)e^{-|\\lambda|}$ で $\\hat h(-\\epsilon)-\\hat h(\\epsilon)\\to i\\pi+i\\pi=2\\pi i$．よって $\\hat f$ の跳びは $2\\pi iA$．（$\\hat f$ は $\\lambda\\neq0$ では関数として定まる．）\n$f=h$（$A=1$）では跳び $2\\pi i$ を直接確認できる．\n(2) $\\hat g(\\lambda)=2\\int_0^\\infty\\frac{\\cos\\lambda x}{\\sqrt{1+x^2}}dx=2K_0(|\\lambda|)$．$K_0(t)=-\\log\\frac t2-\\gamma_E+O(t^2\\log t)$（$\\gamma_E$ はオイラー定数）より $\\hat g(\\lambda)+2\\log|\\lambda|\\to2\\log2-2\\gamma_E$．$1/x$（奇）の裾は跳びを，$1/|x|$（偶）の裾は対数特異性を生み，係数 $-2A$ の $\\log|\\lambda|$ は $\\int^{1/|\\lambda|}\\frac{dx}{x}$ の打ち切りとして理解できる．"
+   }
+  ],
+  "idea": {
+   "tex": "$1/x$ の裾はフーリエ側の跳び $2\\pi iA$，$1/|x|$ の裾は $-2\\log|\\lambda|$ の対数特異性を生む．定数部分まで $K_0$ の展開で決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "フーリエ変換",
+   "漸近挙動",
+   "ベッセル関数",
+   "特異性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-120",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 3,
+  "minutes": 25,
+  "theme": "定数係数作用素の Leibniz 公式と双調和作用素",
+  "topic": "定数係数作用素の Leibniz 公式と双調和作用素",
+  "statement": {
+   "tex": "$\\mathbb{R}^n$ で $\\partial=(\\partial_1,\\dots,\\partial_n)$ とし，$N$ 次多項式 $P(\\lambda)$ に対し $P^{(\\alpha)}(\\lambda)=\\partial_\\lambda^\\alpha P(\\lambda)$ と書く．\n\\begin{enumerate}\\item 滑らかな関数 $\\varphi,\\psi$ に対し\n\\[ P(\\partial)[\\varphi\\psi]=\\sum_{|\\alpha|\\le N}\\frac{1}{\\alpha!}\\,\\partial^\\alpha\\varphi\\;P^{(\\alpha)}(\\partial)\\psi \\]\nを，指数関数 $e^{a\\cdot x},e^{b\\cdot x}$（$a,b\\in\\mathbb{C}^n$）での比較により示せ．\\item $P(\\lambda)=|\\lambda|^4$（$P(\\partial)=\\Delta^2$）として $\\Delta^2(\\varphi\\psi)$ を $\\varphi,\\psi$ の導関数で書き下せ．\\item 交換子 $[\\Delta^2,x_1]\\psi=\\Delta^2(x_1\\psi)-x_1\\Delta^2\\psi$ を求めよ．\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照） (2) $\\Delta^2(\\varphi\\psi)=\\varphi\\Delta^2\\psi+\\psi\\Delta^2\\varphi+2\\Delta\\varphi\\Delta\\psi+4\\nabla\\varphi\\cdot\\nabla\\Delta\\psi+4\\nabla\\psi\\cdot\\nabla\\Delta\\varphi+4\\sum_{i,j}\\partial_i\\partial_j\\varphi\\,\\partial_i\\partial_j\\psi$ (3) $[\\Delta^2,x_1]=4\\partial_1\\Delta$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 両辺とも $\\sum_{\\alpha,\\beta}c_{\\alpha\\beta}\\,\\partial^\\alpha\\varphi\\,\\partial^\\beta\\psi$ の形（定数係数・双線形）である．$\\varphi=e^{a\\cdot x},\\psi=e^{b\\cdot x}$ を代入すると，左辺は $P(a+b)e^{(a+b)\\cdot x}$，右辺は $\\sum_\\alpha\\frac{a^\\alpha}{\\alpha!}P^{(\\alpha)}(b)\\,e^{(a+b)\\cdot x}$．$P$ は多項式なので Taylor 展開 $P(b+a)=\\sum_\\alpha\\frac{a^\\alpha}{\\alpha!}P^{(\\alpha)}(b)$ は有限和で厳密に成り立つ．よって $\\sum c_{\\alpha\\beta}a^\\alpha b^\\beta$ が両辺で多項式として一致し，係数 $c_{\\alpha\\beta}$ が等しい．ゆえに任意の滑らかな $\\varphi,\\psi$ で等式が成り立つ．\n(2) $P=|\\lambda|^4$ の導関数：$P^{(e_i)}=4\\lambda_i|\\lambda|^2$，$P^{(2e_i)}=4|\\lambda|^2+8\\lambda_i^2$，$P^{(e_i+e_j)}=8\\lambda_i\\lambda_j\\ (i\\ne j)$，$P^{(3e_i)}=24\\lambda_i$，$P^{(2e_i+e_j)}=8\\lambda_j$，$P^{(4e_i)}=24$，$P^{(2e_i+2e_j)}=8$（他の4階は0）．公式に代入し次数ごとにまとめる：\n・0階：$\\varphi\\Delta^2\\psi$．\n・1階：$\\sum_i\\partial_i\\varphi\\cdot4\\partial_i\\Delta\\psi=4\\nabla\\varphi\\cdot\\nabla\\Delta\\psi$．\n・2階：$\\sum_i\\frac12\\partial_i^2\\varphi(4\\Delta+8\\partial_i^2)\\psi+\\sum_{i<j}8\\partial_i\\partial_j\\varphi\\partial_i\\partial_j\\psi=2\\Delta\\varphi\\Delta\\psi+4\\sum_{i,j}\\partial_{ij}\\varphi\\partial_{ij}\\psi$．\n・3階：$\\sum_i\\frac16\\partial_i^3\\varphi\\cdot24\\partial_i\\psi+\\sum_{i\\ne j}\\frac12\\partial_i^2\\partial_j\\varphi\\cdot8\\partial_j\\psi=4\\nabla\\Delta\\varphi\\cdot\\nabla\\psi$．\n・4階：$\\psi\\big(\\sum_i\\partial_i^4+2\\sum_{i<j}\\partial_i^2\\partial_j^2\\big)\\varphi=\\psi\\Delta^2\\varphi$．\n(3) $\\varphi=x_1$ とおくと $\\partial^\\alpha x_1$ は $\\alpha=0,e_1$ 以外0なので $\\Delta^2(x_1\\psi)=x_1\\Delta^2\\psi+P^{(e_1)}(\\partial)\\psi=x_1\\Delta^2\\psi+4\\partial_1\\Delta\\psi$．よって $[\\Delta^2,x_1]=4\\partial_1\\Delta$．"
+   }
+  ],
+  "idea": {
+   "tex": "Leibniz 型公式は指数関数上では Taylor 展開そのもの．双調和作用素に適用すると交換子 $[P(\\partial),x_j]=P^{(e_j)}(\\partial)$ が即座に得られる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Leibniz公式",
+   "定数係数偏微分作用素",
+   "双調和作用素",
+   "交換子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-121",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 3,
+  "minutes": 25,
+  "theme": "非等方熱作用素の基本解と複素拡散係数",
+  "topic": "非等方熱作用素の基本解と複素拡散係数",
+  "statement": {
+   "tex": "$A$ を $n\\times n$ 実対称正定値行列とし，$L=\\partial_t-\\sum_{i,j}A_{ij}\\partial_i\\partial_j$ を $\\mathbb{R}_t\\times\\mathbb{R}^n_x$ 上で考える．\n\\begin{enumerate}\\item $E(t,x)=\\dfrac{H(t)}{(4\\pi t)^{n/2}\\sqrt{\\det A}}\\exp\\!\\Big(-\\dfrac{x^{\\mathsf T}A^{-1}x}{4t}\\Big)$ が $LE=\\delta$ を満たすことを，$x$ についての Fourier 変換を用いて示せ．\\item $n=2$，$A=\\begin{pmatrix}1&1/2\\\\1/2&1\\end{pmatrix}$ のとき，$t>0$ で $\\int x_1x_2\\,E(t,x)\\,dx$ を求めよ．一般に $\\int x_ix_jE\\,dx$ は何か．\\item $n=1$ で $A=i$（$\\mathrm{Re}A=0$ の境界の場合）とするとき，(1) の式を $\\mathrm{Re}A>0$ からの連続性で解釈して基本解を明示し，それがどの方程式の基本解か答えよ．\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照） (2) $t$（一般に $2tA_{ij}$） (3) $E=H(t)\\,e^{-i\\pi/4}(4\\pi t)^{-1/2}e^{ix^2/(4t)}$，自由 Schrödinger 方程式 $\\partial_tu=i\\partial_x^2u$ の基本解"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\hat E(t,\\xi)=\\int E e^{-i\\xi\\cdot x}dx$ とすると $L$ は $\\partial_t+\\xi^{\\mathsf T}A\\xi$ に移る．$\\hat E=H(t)e^{-t\\,\\xi^{\\mathsf T}A\\xi}$ とおくと $(\\partial_t+\\xi^{\\mathsf T}A\\xi)\\hat E=\\delta(t)$（$t=0$ での跳び1）．$t>0$ での逆変換はガウス積分で，$\\xi=A^{-1/2}\\eta$ と変数変換すると\n\\[ \\frac{1}{(2\\pi)^n}\\int e^{-t\\xi^{\\mathsf T}A\\xi+i\\xi\\cdot x}d\\xi=\\frac{1}{(4\\pi t)^{n/2}\\sqrt{\\det A}}e^{-x^{\\mathsf T}A^{-1}x/(4t)} . \\]\n$\\hat E(t,\\cdot)$ は $t\\to0^+$ で1に収束するので，$E(t,\\cdot)\\to\\delta(x)$ であり，$LE=\\delta(t)\\delta(x)$．\n(2) $t>0$ で $E(t,\\cdot)$ は平均0，共分散行列 $2tA$ の正規分布の密度（全積分1）．よって $\\int x_ix_jE\\,dx=2tA_{ij}$，特に $\\int x_1x_2E\\,dx=2t\\cdot\\frac12=t$．\n(3) $A=\\varepsilon+i\\ (\\varepsilon>0)$ では $\\hat E=H(t)e^{-tA\\xi^2}$ は可積分で (1) の式が成り立ち，$\\sqrt{A}$ は $\\mathrm{Re}\\sqrt A>0$ の分枝．$\\varepsilon\\to0$ で $\\sqrt i=e^{i\\pi/4}$，$-\\frac{x^2}{4it}=\\frac{ix^2}{4t}$ より\n\\[ E=H(t)\\frac{e^{-i\\pi/4}}{\\sqrt{4\\pi t}}e^{ix^2/(4t)} \\]\n（超関数として極限が存在する）．これは $\\partial_tu=i\\partial_x^2u$，すなわち $\\hbar=1,m=1/2$ の自由 Schrödinger 方程式 $i\\partial_tu=-\\partial_x^2u$ の伝播関数（$t>0$ 部分）である．"
+   }
+  ],
+  "idea": {
+   "tex": "係数行列が正定値なら非等方ガウス核，虚軸上に連続延長すると Schrödinger 伝播関数になり，$\\sqrt{\\det A}$ の分枝は $\\mathrm{Re}A>0$ からの連続性で決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 証明\n(2) t\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "基本解",
+   "熱方程式",
+   "Fourier変換",
+   "ガウス積分",
+   "Schrodinger伝播関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-122",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 3,
+  "minutes": 30,
+  "theme": "低次元のFeynman伝播関数と iε 処方",
+  "topic": "低次元のFeynman伝播関数と iε 処方",
+  "statement": {
+   "tex": "$m>0$ とする．\n\\begin{enumerate}\\item 0+1次元（時間のみ）で $\\Delta_F(t)=\\lim_{\\varepsilon\\to0^+}\\dfrac1{2\\pi}\\int_{-\\infty}^{\\infty}\\dfrac{e^{-i\\omega t}}{m^2-\\omega^2-i\\varepsilon}d\\omega$ を留数計算で求め，$(\\frac{d^2}{dt^2}+m^2)\\Delta_F=\\delta(t)$ を確かめよ．\\item $-i\\varepsilon$ を $+i\\varepsilon$ に替えた $\\Delta_{\\bar F}(t)$ を求め，$\\Delta_F-\\Delta_{\\bar F}$ が斉次方程式の解であることを示せ．\\item 1+1次元で $\\hat\\Delta_F(\\omega,p)=\\lim\\frac1{-\\omega^2+p^2+m^2-i\\varepsilon}$，$\\Delta_F(t,x)=\\frac1{(2\\pi)^2}\\iint e^{-i\\omega t+ipx}\\hat\\Delta_F\\,d\\omega\\,dp$ とする．$\\omega$ 積分を先に行って $\\Delta_F$ を $p$ の積分で表し，同時刻 $t=0$ での値を変形 Bessel 関数 $K_0$ で表せ．さらに $x\\to0$ での主要な振る舞いを答えよ．\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Delta_F(t)=\\dfrac{i}{2m}e^{-im|t|}$ (2) $\\Delta_{\\bar F}=-\\dfrac{i}{2m}e^{im|t|}$，差 $=\\dfrac{i}{m}\\cos mt$ (3) $\\Delta_F(t,x)=\\dfrac{i}{4\\pi}\\int\\dfrac{e^{-i\\omega_p|t|+ipx}}{\\omega_p}dp$，$\\Delta_F(0,x)=\\dfrac{i}{2\\pi}K_0(m|x|)\\sim-\\dfrac{i}{2\\pi}\\log|x|$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 極は $\\omega^2=m^2-i\\varepsilon$ より $\\omega=m-i\\varepsilon'$（下半面），$\\omega=-m+i\\varepsilon'$（上半面）．$t>0$ では $e^{-i\\omega t}$ が下半面で減衰するので下に閉じ（時計回り），$\\omega=m$ の留数 $\\frac{e^{-imt}}{-2m}$ を拾う：\n\\[ \\Delta_F=\\frac{-2\\pi i}{2\\pi}\\cdot\\frac{e^{-imt}}{-2m}=\\frac{i}{2m}e^{-imt}. \\]\n$t<0$ では上に閉じ $\\omega=-m$ の留数 $\\frac{e^{imt}}{2m}$ から $\\Delta_F=\\frac{i}{2m}e^{imt}$．まとめて $\\frac{i}{2m}e^{-im|t|}$．$t\\neq0$ では $(\\partial_t^2+m^2)e^{\\mp imt}=0$．$t=0$ で連続，$\\Delta_F'(0^+)-\\Delta_F'(0^-)=\\frac12-(-\\frac12)=1$ なので $(\\partial_t^2+m^2)\\Delta_F=\\delta(t)$．\n(2) $+i\\varepsilon$ では極が $\\omega=m+i\\varepsilon'$（上），$-m-i\\varepsilon'$（下）に移る．$t>0$ で下に閉じて $\\omega=-m$ を拾い $-i\\frac{e^{imt}}{2m}$，$t<0$ も同様で $\\Delta_{\\bar F}=-\\frac{i}{2m}e^{im|t|}$．差は $\\frac{i}{2m}(e^{-im|t|}+e^{im|t|})=\\frac{i}{m}\\cos mt$ で，滑らかで $(\\partial_t^2+m^2)\\cos mt=0$．\n(3) 各 $p$ について (1) と同じ計算で $m\\to\\omega_p=\\sqrt{p^2+m^2}$ とし，$\\frac1{2\\pi}\\int d\\omega$ の結果は $\\frac{i}{2\\omega_p}e^{-i\\omega_p|t|}$．よって\n\\[ \\Delta_F(t,x)=\\frac1{2\\pi}\\int\\frac{i}{2\\omega_p}e^{-i\\omega_p|t|+ipx}dp=\\frac{i}{4\\pi}\\int\\frac{e^{-i\\omega_p|t|+ipx}}{\\omega_p}dp . \\]\n$t=0$ では $\\int_{-\\infty}^\\infty\\frac{e^{ipx}}{\\sqrt{p^2+m^2}}dp=2\\int_0^\\infty\\frac{\\cos px}{\\sqrt{p^2+m^2}}dp=2K_0(m|x|)$ より $\\Delta_F(0,x)=\\frac{i}{2\\pi}K_0(m|x|)$．$K_0(z)\\sim-\\log(z/2)-\\gamma$ なので $x\\to0$ で $\\Delta_F\\sim-\\frac{i}{2\\pi}\\log|x|$（対数特異性．$|x|\\to\\infty$ では $e^{-m|x|}$ で減衰）．特異性は $t^2=x^2$ の光錐上にのみ現れ，同時刻では原点のみ．"
+   }
+  ],
+  "idea": {
+   "tex": "$-i\\varepsilon$ 処方は正振動数を未来へ，負振動数を過去へ伝える選択で，低次元では閉形式が得られる．2次元では空間的領域で $K_0$ による指数減衰と原点での対数特異性が現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Feynman伝播関数",
+   "iε処方",
+   "留数",
+   "Klein-Gordon方程式",
+   "変形Bessel関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-123",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 3,
+  "minutes": 25,
+  "theme": "対数のラプラシアンと零点計数",
+  "topic": "対数のラプラシアンと零点計数",
+  "statement": {
+   "tex": "$z=x+iy$，$\\partial=\\frac12(\\partial_x-i\\partial_y)$，$\\bar\\partial=\\frac12(\\partial_x+i\\partial_y)$，測度 $d^2z=2\\,dx\\,dy$，$\\delta^2(z,\\bar z)=\\frac12\\delta(x)\\delta(y)$（$\\int d^2z\\,\\delta^2=1$）とする．このとき $\\partial\\bar\\partial\\ln|z|^2=2\\pi\\delta^2(z,\\bar z)$ が成り立つ．\n\\begin{enumerate}\n\\item 正則化 $\\ln(|z|^2+\\varepsilon)$ について $\\partial\\bar\\partial\\ln(|z|^2+\\varepsilon)$ を計算し，$\\int d^2z$ が $\\varepsilon$ によらず $2\\pi$ であることを示せ．\n\\item $\\bar\\partial(1/z^2)=-2\\pi\\,\\partial\\delta^2(z,\\bar z)$ を示し，試験関数 $f=z\\,e^{-|z|^2}$ について $\\int d^2z\\,f\\,\\bar\\partial(1/z^2)$ の値を (a) この式から，(b) 部分積分 $-\\int d^2z\\,(\\bar\\partial f)/z^2$ から求めて一致を確かめよ．\n\\item $f(z)=\\dfrac{z^2(z-1)}{(z-3)^3}$ に対し $I(R)=\\int_{|z|<R}d^2z\\,\\partial\\bar\\partial\\ln|f(z)|^2$ を $R=\\frac12,2,5$ で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\partial\\bar\\partial\\ln(|z|^2+\\varepsilon)=\\dfrac{\\varepsilon}{(|z|^2+\\varepsilon)^2}$，積分 $2\\pi$．　(2) (a)(b) とも $2\\pi$．　(3) $I=4\\pi,\\ 6\\pi,\\ 0$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\bar\\partial\\ln(z\\bar z+\\varepsilon)=\\frac{z}{z\\bar z+\\varepsilon}$，$\\partial$ をとって $\\frac{(z\\bar z+\\varepsilon)-z\\bar z}{(z\\bar z+\\varepsilon)^2}=\\frac{\\varepsilon}{(|z|^2+\\varepsilon)^2}$．\n\\[ \\int d^2z\\frac{\\varepsilon}{(r^2+\\varepsilon)^2}=2\\int_0^\\infty2\\pi r\\,dr\\frac{\\varepsilon}{(r^2+\\varepsilon)^2}=2\\pi\\Bigl[-\\frac{\\varepsilon}{r^2+\\varepsilon}\\Bigr]_0^\\infty=2\\pi. \\]\n$\\varepsilon\\to0$ で原点に集中するので $2\\pi\\delta^2$．\n\n(2) $\\partial\\ln|z|^2=1/z$ より $\\bar\\partial(1/z)=2\\pi\\delta^2$．$1/z^2=-\\partial(1/z)$ で $\\partial,\\bar\\partial$ は可換だから $\\bar\\partial(1/z^2)=-2\\pi\\partial\\delta^2$．\n(a) $\\int f(-2\\pi\\partial\\delta^2)=2\\pi\\int(\\partial f)\\delta^2=2\\pi\\,\\partial f(0)$．$\\partial f=e^{-|z|^2}(1-z\\bar z)$ で $\\partial f(0)=1$，値 $2\\pi$．\n(b) $\\bar\\partial f=z\\cdot(-z)e^{-|z|^2}=-z^2e^{-|z|^2}$．$-\\int d^2z\\frac{-z^2e^{-|z|^2}}{z^2}=\\int d^2z\\,e^{-|z|^2}=2\\pi$．一致する．（$f$ が無限遠で減衰するので境界項はない．）\n\n(3) $\\ln|f|^2=2\\ln|z|^2+\\ln|z-1|^2-3\\ln|z-3|^2$ と分解でき，各項は $\\partial\\bar\\partial\\ln|z-c|^2=2\\pi\\delta^2(z-c)$．したがって\n\\[ I(R)=2\\pi\\bigl(2\\,[0\\in D_R]+[1\\in D_R]-3\\,[3\\in D_R]\\bigr). \\]\n$R=\\frac12$：$4\\pi$，$R=2$：$6\\pi$，$R=5$：$2\\pi(2+1-3)=0$．これは偏角の原理（内部の零点数−極数，重複度込み）の $2\\pi$ 倍である．"
+   }
+  ],
+  "idea": {
+   "tex": "正則化で δ 関数の規格化を確かめ，正則関数の対数のラプラシアンが零点と極の電荷分布になることを使う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "δ関数",
+   "複素微分",
+   "正則化",
+   "偏角の原理",
+   "2次元Green関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-124",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 3,
+  "minutes": 30,
+  "theme": "∂i∂j(1/r)のデルタ項と双極子場",
+  "topic": "∂i∂j(1/r)のデルタ項と双極子場",
+  "statement": {
+   "tex": "$\\phi(\\mathbf r)$ を速く減衰する滑らかな試験関数とする．\n\\begin{enumerate}\n\\item 超関数として\n\\[ \\partial_i\\partial_j\\frac1r=\\frac{3n_in_j-\\delta_{ij}}{r^3}-\\frac{4\\pi}{3}\\delta_{ij}\\delta^3(\\mathbf r) \\]\n（第1項は原点まわりの微小球を除いた積分で定義）が成り立つことを，第1項の角度平均と $\\nabla^2(1/r)=-4\\pi\\delta^3$ を用いて示せ．\n\\item $\\phi=e^{-r^2}$ について $\\int(\\partial_x^2\\phi)\\,\\frac1r\\,d^3x$ を直接計算し，(1) の右辺の値と一致することを確かめよ．\n\\item 原点の電気双極子 $\\mathbf p$ の電場の超関数表示を求め，半径 $R$ の球内での電場の体積積分を求めよ．同じ $\\mathbf p$ を持つ一様分極球（半径 $a<R$）でも同じ結果になることを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) 両辺とも $-\\dfrac{4\\pi}{3}$．　(3) $\\mathbf E=\\dfrac{1}{4\\pi\\epsilon_0}\\dfrac{3(\\mathbf p\\cdot\\hat n)\\hat n-\\mathbf p}{r^3}-\\dfrac{\\mathbf p}{3\\epsilon_0}\\delta^3(\\mathbf r)$，$\\int_{r<R}\\mathbf Ed^3x=-\\dfrac{\\mathbf p}{3\\epsilon_0}$（分極球でも同じ）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $r>0$ では通常の微分で $\\partial_i\\partial_j(1/r)=(3n_in_j-\\delta_{ij})/r^3$．原点に台をもつ部分は $\\delta^3$（およびその微分）だが，次元から $1/r$ の2階微分には $\\delta^3$ の定数倍のみが現れ，等方性から $A\\delta_{ij}\\delta^3$ の形．第1項は原点を除く小球の外で定義すると，$\\oint(3n_in_j-\\delta_{ij})d\\Omega=3\\cdot\\frac{4\\pi}{3}\\delta_{ij}-4\\pi\\delta_{ij}=0$ なので，試験関数に作用させた積分は $\\epsilon\\to0$ で有限に収束し（$\\phi$ を $\\phi(0)+O(r)$ と展開すると $\\phi(0)$ の項が角度積分で消える），さらにトレースは $0$．トレースをとると $\\nabla^2(1/r)=-4\\pi\\delta^3=3A\\delta^3$ より $A=-\\frac{4\\pi}3$．\n(2) $\\partial_x^2e^{-r^2}=(4x^2-2)e^{-r^2}$．角度平均で $x^2\\to r^2/3$ として\n\\[ \\int\\frac{(4x^2-2)e^{-r^2}}{r}d^3x=4\\pi\\int_0^\\infty\\left(\\frac{4r^3}3-2r\\right)e^{-r^2}dr=4\\pi\\left(\\frac23-1\\right)=-\\frac{4\\pi}3. \\]\n右辺：$\\phi$ は球対称なので第1項は角度積分で $0$，デルタ項は $-\\frac{4\\pi}3\\phi(0)=-\\frac{4\\pi}3$．一致．\n(3) $V=\\frac{1}{4\\pi\\epsilon_0}\\frac{\\mathbf p\\cdot\\mathbf r}{r^3}=-\\frac{1}{4\\pi\\epsilon_0}p_j\\partial_j\\frac1r$．$E_i=-\\partial_iV=\\frac{p_j}{4\\pi\\epsilon_0}\\partial_i\\partial_j\\frac1r$ に (1) を代入して\n\\[ \\mathbf E=\\frac{1}{4\\pi\\epsilon_0}\\frac{3(\\mathbf p\\cdot\\hat n)\\hat n-\\mathbf p}{r^3}-\\frac{\\mathbf p}{3\\epsilon_0}\\delta^3(\\mathbf r). \\]\n球 $r<R$ で積分すると第1項は角度積分で $0$，結果は $-\\mathbf p/(3\\epsilon_0)$．一様分極球（分極 $\\mathbf P$，$\\mathbf p=\\frac{4\\pi}3a^3\\mathbf P$）では内部場が一様に $-\\mathbf P/(3\\epsilon_0)$ で，内部の寄与は $-\\frac{\\mathbf P}{3\\epsilon_0}\\cdot\\frac{4\\pi a^3}{3}=-\\frac{\\mathbf p}{3\\epsilon_0}$．外部 $a<r<R$ は純粋な双極子場で角度積分が $0$．よって一致し，デルタ項は「点双極子を有限サイズの分極球の極限とみたときの内部場」を正しく表している．"
+   }
+  ],
+  "idea": {
+   "tex": "1/r の2階微分のデルタ項係数はトレース（ラプラシアン）と等方性だけで決まり，それが双極子場の接触項 -p/(3ε0) として球内平均場を担う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "双極子",
+   "超関数",
+   "デルタ関数",
+   "接触項",
+   "分極球"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-125",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 3,
+  "minutes": 35,
+  "theme": "双極子場のデルタ関数項と水素21cm線",
+  "topic": "双極子場のデルタ関数項と水素21cm線",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $r\\ne0$ で $\\partial_i\\partial_j\\dfrac1r=\\dfrac{3\\hat r_i\\hat r_j-\\delta_{ij}}{r^3}$ を示せ．さらに，第1項を「原点を中心とする微小球を除いて積分する」と約束したとき，超関数として\n\\[ \\partial_i\\partial_j\\frac1r=\\frac{3\\hat r_i\\hat r_j-\\delta_{ij}}{r^3}-\\frac{4\\pi}{3}\\delta_{ij}\\delta^3(\\boldsymbol r) \\]\nとなることを，$\\nabla^2(1/r)=-4\\pi\\delta^3(\\boldsymbol r)$ と回転対称性を用いて説明せよ．\n\\item 磁気双極子 $\\boldsymbol m_p$ のベクトルポテンシャル $\\boldsymbol A=\\dfrac{\\mu_0}{4\\pi}\\dfrac{\\boldsymbol m_p\\times\\boldsymbol r}{r^3}$ から $\\boldsymbol B=\\nabla\\times\\boldsymbol A$ を (1) を用いて計算し，原点に $\\dfrac{2\\mu_0}{3}\\boldsymbol m_p\\delta^3(\\boldsymbol r)$ の項が現れることを示せ．\n\\item 球対称な確率密度 $|\\psi(\\boldsymbol r)|^2$ で分布する磁気モーメント $\\boldsymbol m_e$ と原点の $\\boldsymbol m_p$ の相互作用エネルギー $U=-\\int|\\psi|^2\\,\\boldsymbol m_e\\cdot\\boldsymbol B\\,d^3r$ を求めよ．水素原子基底状態（$|\\psi(0)|^2=1/(\\pi a^3)$，$a=5.29\\times10^{-11}\\,\\mathrm m$），$\\boldsymbol m_e=-\\frac{g_ee}{2m_e}\\boldsymbol S$（$g_e=2$），$\\boldsymbol m_p=\\frac{g_pe}{2m_p}\\boldsymbol I$（$g_p=5.586$）とし，$\\boldsymbol S\\cdot\\boldsymbol I$ が全スピン1で $\\hbar^2/4$，全スピン0で $-3\\hbar^2/4$ であることを用いて，両状態のエネルギー差と対応する光の周波数・波長を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) $\\boldsymbol B=\\dfrac{\\mu_0}{4\\pi}\\dfrac{3(\\boldsymbol m_p\\cdot\\hat{\\boldsymbol r})\\hat{\\boldsymbol r}-\\boldsymbol m_p}{r^3}+\\dfrac{2\\mu_0}{3}\\boldsymbol m_p\\delta^3(\\boldsymbol r)$　(3) $U=-\\frac{2\\mu_0}{3}|\\psi(0)|^2\\boldsymbol m_e\\cdot\\boldsymbol m_p$，$\\Delta E=\\dfrac{\\mu_0g_pe^2\\hbar^2}{3\\pi m_em_pa^3}\\approx5.9\\times10^{-6}\\,\\mathrm{eV}$，$\\nu\\approx1.42\\,\\mathrm{GHz}$，$\\lambda\\approx21\\,\\mathrm{cm}$（スピン1が高い）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\partial_j\\frac1r=-\\frac{x_j}{r^3}$，$\\partial_i\\partial_j\\frac1r=-\\frac{\\delta_{ij}}{r^3}+\\frac{3x_ix_j}{r^5}=\\frac{3\\hat r_i\\hat r_j-\\delta_{ij}}{r^3}$（$r\\ne0$）．\n超関数としての差は原点に台をもつ．次元（長さ$^{-3}$）から微分を含まない $c_{ij}\\delta^3(\\boldsymbol r)$ の形で，回転不変性より $c_{ij}=c\\,\\delta_{ij}$．第1項は角度平均 $\\int(3\\hat r_i\\hat r_j-\\delta_{ij})d\\Omega=0$ のため微小球を除く約束で原点の寄与をもたず，またトレースが 0．よってトレースをとると $\\nabla^2\\frac1r=3c\\,\\delta^3$ で，$-4\\pi\\delta^3$ と比べ $c=-\\frac{4\\pi}{3}$．\n(2) $\\frac{\\boldsymbol r}{r^3}=-\\nabla\\frac1r$ より $A_k=-\\frac{\\mu_0}{4\\pi}\\epsilon_{klm}m_l\\partial_m\\frac1r$．\n\\[ B_i=\\epsilon_{ijk}\\partial_jA_k=-\\frac{\\mu_0}{4\\pi}(\\delta_{il}\\delta_{jm}-\\delta_{im}\\delta_{jl})m_l\\partial_j\\partial_m\\frac1r=-\\frac{\\mu_0}{4\\pi}\\left[m_i\\nabla^2\\frac1r-m_j\\partial_i\\partial_j\\frac1r\\right]. \\]\n(1) を代入：$B_i=-\\frac{\\mu_0}{4\\pi}\\left[-4\\pi m_i\\delta^3-m_j\\frac{3\\hat r_i\\hat r_j-\\delta_{ij}}{r^3}+\\frac{4\\pi}{3}m_i\\delta^3\\right]=\\frac{\\mu_0}{4\\pi}\\frac{3(\\boldsymbol m\\cdot\\hat{\\boldsymbol r})\\hat r_i-m_i}{r^3}+\\frac{2\\mu_0}{3}m_i\\delta^3$．\n(3) $|\\psi|^2$ が球対称なら第1項は角度積分で 0（$\\int(3\\hat r_i\\hat r_j-\\delta_{ij})d\\Omega=0$）．残るのはデルタ項のみで\n\\[ U=-\\frac{2\\mu_0}{3}|\\psi(0)|^2\\,\\boldsymbol m_e\\cdot\\boldsymbol m_p=\\frac{2\\mu_0}{3}\\frac{g_eg_pe^2}{4m_em_p}\\frac{\\boldsymbol S\\cdot\\boldsymbol I}{\\pi a^3}. \\]\n$g_e=2$ で，$\\boldsymbol S\\cdot\\boldsymbol I$ の差が $\\hbar^2$ なので\n\\[ \\Delta E=\\frac{\\mu_0g_pe^2\\hbar^2}{3\\pi m_em_pa^3}\\approx9.42\\times10^{-25}\\,\\mathrm J\\approx5.88\\times10^{-6}\\,\\mathrm{eV}. \\]\n$\\nu=\\Delta E/h\\approx1.42\\times10^9\\,\\mathrm{Hz}$，$\\lambda=c/\\nu\\approx21.1\\,\\mathrm{cm}$．$\\boldsymbol S\\cdot\\boldsymbol I>0$ の全スピン1状態がエネルギーが高い．デルタ項の係数を電気双極子の場合（$-\\frac{1}{3\\varepsilon_0}\\boldsymbol p\\delta^3$ 型）と取り違えると符号も大きさも誤り，観測値と合わない．"
+   }
+  ],
+  "idea": {
+   "tex": "∂i∂j(1/r) のデルタ関数項はトレースと回転対称性だけで決まり，磁気双極子場の接触項 (2μ0/3)mδ が水素の21cm線を与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "デルタ関数",
+   "超関数",
+   "磁気双極子",
+   "超微細構造",
+   "21cm線"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-126",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 3,
+  "minutes": 30,
+  "theme": "i/(ω−ω0+i0) と正則化の選び方",
+  "topic": "i/(ω−ω0+i0) と正則化の選び方",
+  "statement": {
+   "tex": "$g(t)=\\theta(t)e^{-i\\omega_0t}$ のフーリエ変換 $\\tilde g(\\omega)=\\int dt\\,e^{i\\omega t}g(t)$ は通常の意味では存在しないので，正則化 $g_\\varepsilon$ を用いて超関数 $F[\\varphi]=\\lim_{\\varepsilon\\to0}\\int d\\omega\\,\\tilde g_\\varepsilon(\\omega)\\varphi(\\omega)$ として定める．試験関数を $\\varphi_0(\\omega)=\\frac{1}{\\sqrt{2\\pi}\\sigma}e^{-(\\omega-\\omega_1)^2/2\\sigma^2}$，$\\Delta=\\omega_1-\\omega_0$ とする．\n\\begin{enumerate}\n\\item $g_\\varepsilon=g\\,e^{-\\varepsilon t}$ のとき $\\tilde g_\\varepsilon(\\omega)$ を求め，$F[\\varphi_0]$ を虚誤差関数 $\\mathrm{erfi}(x)=\\frac{2}{\\sqrt\\pi}\\int_0^xe^{s^2}ds$ を用いて表せ．\n\\item $\\frac{i}{\\omega-\\omega_0+i0}=i\\,\\mathcal{P}\\frac{1}{\\omega-\\omega_0}+\\pi\\delta(\\omega-\\omega_0)$ を用いて (1) の実部を確かめよ．また打ち切り $g_\\varepsilon=g\\,\\theta(1/\\varepsilon-t)$ でも同じ結果になることを示せ．\n\\item $g_\\varepsilon(t)=g(t)+\\frac{A}{\\varepsilon}\\theta(t)\\theta(\\varepsilon-t)e^{-i\\omega_0t}$（$A$ は定数）とすると，各 $t\\ne0$ で $g_\\varepsilon\\to g$ であるにもかかわらず $F$ が変わることを示し，得られる超関数を求めよ．(1)(2) の正則化が満たしていてこの正則化が破っている条件は何か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\tilde g_\\varepsilon=\\frac{i}{\\omega-\\omega_0+i\\varepsilon}$，$F[\\varphi_0]=\\sqrt{\\frac{\\pi}{2}}\\frac1\\sigma e^{-\\Delta^2/2\\sigma^2}\\left[1+i\\,\\mathrm{erfi}\\!\\left(\\frac{\\Delta}{\\sqrt2\\sigma}\\right)\\right]$．　(2) 実部 $=\\pi\\varphi_0(\\omega_0)$ で一致；打ち切りでも同じ．　(3) $F\\to F[\\varphi]+A\\int\\varphi\\,d\\omega$，超関数は $\\frac{i}{\\omega-\\omega_0+i0}+A$．$|g_\\varepsilon|\\le|g|$（優収束）を破っている．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\tilde g_\\varepsilon=\\int_0^\\infty e^{i(\\omega-\\omega_0+i\\varepsilon)t}dt=\\frac{i}{\\omega-\\omega_0+i\\varepsilon}$．絶対収束するので積分順序を交換して\n\\[ F[\\varphi_0]=\\lim_{\\varepsilon\\to0}\\int_0^\\infty dt\\,e^{-i\\omega_0t-\\varepsilon t}\\hat\\varphi_0(t),\\quad\\hat\\varphi_0(t)=\\int d\\omega\\,e^{i\\omega t}\\varphi_0=e^{i\\omega_1t-\\sigma^2t^2/2}. \\]\n$\\int_0^\\infty e^{i\\Delta t-\\sigma^2t^2/2}dt$ は実部が $\\frac{\\sqrt{2\\pi}}{2\\sigma}e^{-\\Delta^2/2\\sigma^2}$，虚部が $\\int_0^\\infty\\sin(\\Delta t)e^{-\\sigma^2t^2/2}dt=\\sqrt{\\frac\\pi2}\\frac1\\sigma e^{-\\Delta^2/2\\sigma^2}\\mathrm{erfi}\\!\\left(\\frac{\\Delta}{\\sqrt2\\sigma}\\right)$（ドーソン関数）．よって上式．\n\n(2) 実部は $\\pi\\varphi_0(\\omega_0)=\\pi\\frac{e^{-\\Delta^2/2\\sigma^2}}{\\sqrt{2\\pi}\\sigma}=\\sqrt{\\frac\\pi2}\\frac1\\sigma e^{-\\Delta^2/2\\sigma^2}$ で一致．虚部が主値積分 $\\mathcal P\\int\\frac{\\varphi_0}{\\omega-\\omega_0}d\\omega$ である．打ち切りでは $F^{(3)}=\\lim\\int_0^{1/\\varepsilon}e^{i\\Delta t-\\sigma^2t^2/2}dt$ で，被積分関数は $t$ について絶対可積分なので $\\varepsilon\\to0$ で同じ値に収束する．\n\n(3) 追加項の寄与は $\\frac{A}{\\varepsilon}\\int_0^\\varepsilon e^{-i\\omega_0t}\\hat\\varphi(t)\\,dt\\to A\\hat\\varphi(0)=A\\int\\varphi\\,d\\omega$．各 $t>0$ では $\\varepsilon<t$ になれば追加項は 0 なので点ごとの極限は $g$ だが，$F\\to F[\\varphi]+A\\int\\varphi$ となり，$\\varphi_0$ では $F[\\varphi_0]+A$．対応する超関数は $\\frac{i}{\\omega-\\omega_0+i0}+A$（時間領域では $g(t)+A\\delta(t)$）．(1)(2) の正則化は $|g_\\varepsilon(t)|\\le|g(t)|$ を満たし，$|g\\hat\\varphi|$ が可積分なので優収束定理で極限と積分を交換できたが，ここでは追加項が $1/\\varepsilon$ に発散して優関数が存在しない．"
+   }
+  ],
+  "idea": {
+   "tex": "θ(t)e^{-iω0t} のフーリエ変換は i/(ω−ω0+i0) であり，優収束条件を満たす正則化はすべて同じ超関数を与えるが，点ごと収束だけでは不十分．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "超関数",
+   "フーリエ変換",
+   "ソホツキー公式",
+   "正則化",
+   "優収束定理"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "PM-05-012",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -3361,6 +6394,318 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-127",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 4,
+  "minutes": 25,
+  "theme": "主値・有限部分の連続関数表示と最小階数",
+  "topic": "主値・有限部分の連続関数表示と最小階数",
+  "statement": {
+   "tex": "$\\mathcal{D}'(\\mathbb{R})$ における導関数はすべて超関数の意味でとる．Hadamard 有限部分 $\\mathrm{f.p.}\\frac{1}{x^2}$ を\n\\[ \\Big\\langle \\mathrm{f.p.}\\frac{1}{x^2},\\varphi\\Big\\rangle=\\int_0^\\infty\\frac{\\varphi(x)+\\varphi(-x)-2\\varphi(0)}{x^2}\\,dx \\]\nで定める．\n\\begin{enumerate}\\item $F''=\\mathrm{p.v.}\\frac1x$ を満たす連続関数 $F$ を1つ求め，それが実際に成り立つことを示せ．\\item $\\mathrm{f.p.}\\frac1{x^2}$ を (1) の $F$ の導関数で表せ．\\item $\\mathrm{f.p.}\\frac1{x^2}$ は連続関数の2階導関数としては表せないこと，すなわち (2) の階数が最小であることを示せ．同様に，$\\delta_0$ は連続関数の1階導関数としては表せないことも示せ．\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $F(x)=x\\log|x|-x$（$F(0)=0$，1次式を加えてもよい） (2) $\\mathrm{f.p.}\\frac1{x^2}=-F'''$ (3) 証明（解説参照）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $F(x)=x\\log|x|-x$ は $F(0)=0$ として連続で，$x\\neq0$ で $F'(x)=\\log|x|$．テスト関数 $\\varphi$ に対し\n\\[ \\langle F'',\\varphi\\rangle=\\langle F,\\varphi''\\rangle=\\lim_{\\varepsilon\\to0}\\int_{|x|>\\varepsilon}F\\varphi''\\,dx . \\]\n部分積分すると境界項は $-F(\\varepsilon)\\varphi'(\\varepsilon)+F(-\\varepsilon)\\varphi'(-\\varepsilon)\\to0$ なので $=-\\lim\\int_{|x|>\\varepsilon}\\log|x|\\,\\varphi'\\,dx$．もう一度部分積分すると境界項は $\\log\\varepsilon\\,(\\varphi(\\varepsilon)-\\varphi(-\\varepsilon))=O(\\varepsilon\\log\\varepsilon)\\to0$ で，\n\\[ \\langle F'',\\varphi\\rangle=\\lim_{\\varepsilon\\to0}\\int_{|x|>\\varepsilon}\\frac{\\varphi(x)}{x}dx=\\Big\\langle\\mathrm{p.v.}\\frac1x,\\varphi\\Big\\rangle . \\]\n(2) $u(x)=\\varphi(x)+\\varphi(-x)-2\\varphi(0)$ とおくと $u=O(x^2)$，$u'(x)=\\varphi'(x)-\\varphi'(-x)$．\n\\[ \\Big\\langle-\\Big(\\mathrm{p.v.}\\frac1x\\Big)',\\varphi\\Big\\rangle=\\Big\\langle \\mathrm{p.v.}\\frac1x,\\varphi'\\Big\\rangle=\\int_0^\\infty\\frac{u'(x)}{x}dx=\\Big[\\frac{u}{x}\\Big]_0^\\infty+\\int_0^\\infty\\frac{u}{x^2}dx \\]\nで境界項は0．よって $\\mathrm{f.p.}\\frac1{x^2}=-(\\mathrm{p.v.}\\frac1x)'=-F'''$．\n(3) 連続な $G$ で $G''=\\mathrm{f.p.}\\frac1{x^2}$ とすると，$\\log|x|$ は局所可積分で $(\\log|x|)''=(\\mathrm{p.v.}\\frac1x)'=-\\mathrm{f.p.}\\frac1{x^2}$ だから $(G+\\log|x|)''=0$．2階導関数が0の超関数は1次関数なので $G=ax+b-\\log|x|$（a.e.）．右辺は $x\\to0$ で非有界であり $G$ の連続性に反する．同様に連続な $G$ で $G'=\\delta_0$ なら $(G-H)'=0$（$H$ は Heaviside 関数）より $G=H+c$（a.e.）となり，$x=0$ での跳びが連続性に反する．したがって $\\delta_0=(x_+)''$ の階数2，$\\mathrm{f.p.}\\frac1{x^2}=-F'''$ の階数3はいずれも最小である．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\mathrm{p.v.}\\frac1x$ は $\\log|x|$ の1階微分，さらに連続関数 $x\\log|x|-x$ の2階微分で，有限部分はもう1階上がる．連続関数表示の最小階数は「導関数0の超関数は定数」で決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "超関数",
+   "主値",
+   "Hadamard有限部分",
+   "連続関数の導関数",
+   "構造定理"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-128",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 4,
+  "minutes": 30,
+  "theme": "複素シフト積分路による基本解：遅延と先進",
+  "topic": "複素シフト積分路による基本解：遅延と先進",
+  "statement": {
+   "tex": "1変数で $D=-i\\,d/dx$，$\\hat\\varphi(\\lambda)=\\int\\varphi(x)e^{-i\\lambda x}dx$ とする．$\\omega>0$ として $P(\\lambda)=\\omega^2-\\lambda^2$，すなわち $P(D)=\\frac{d^2}{dx^2}+\\omega^2$ を考える．実数 $c\\neq0$ に対し\n\\[ \\langle E_c,\\varphi\\rangle=\\frac1{2\\pi}\\int_{\\mathrm{Im}\\lambda=c}\\frac{\\hat\\varphi(-\\lambda)}{P(\\lambda)}\\,d\\lambda \\]\nと定める（積分は直線 $\\mathrm{Im}\\lambda=c$ に沿う）．\n\\begin{enumerate}\\item $E_c$ が超関数を定め，$P(D)E_c=\\delta_0$ を満たすことを示せ．また $c=0$ とできない理由を述べよ．\\item $c>0$ と $c<0$ のそれぞれについて $E_c(x)$ を具体的に求めよ．\\item $E_{c>0}-E_{c<0}$ を求め，それが斉次方程式の解であることを確かめよ．$x$ を時間とみなしたとき，2つの基本解の物理的な意味を述べよ．\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．$c=0$ では積分路上に極 $\\pm\\omega$ がある．　(2) $c>0$：$E=-H(-x)\\frac{\\sin\\omega x}{\\omega}$，$c<0$：$E=H(x)\\frac{\\sin\\omega x}{\\omega}$　(3) $-\\frac{\\sin\\omega x}{\\omega}$；$c<0$ が遅延（因果的）解，$c>0$ が先進解"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\varphi\\in\\mathcal{D}$，$\\mathrm{supp}\\,\\varphi\\subset[-A,A]$ なら $\\hat\\varphi$ は整関数で，Paley–Wiener 評価 $|\\hat\\varphi(\\lambda)|\\le C_N(1+|\\lambda|)^{-N}e^{A|\\mathrm{Im}\\lambda|}$ が成り立つ（$C_N$ は $\\varphi$ の導関数の sup で抑えられる）．$P$ の零点 $\\pm\\omega$ は実軸上にあるので，直線 $\\mathrm{Im}\\lambda=c\\ (c\\neq0)$ 上で $|P(\\lambda)|\\ge c_0(1+|\\lambda|)^2>0$．よって積分は絶対収束し，$|\\langle E_c,\\varphi\\rangle|\\le C\\sup_{k\\le2}\\sup|\\varphi^{(k)}|$ 型の評価から $E_c\\in\\mathcal{D}'$．次に $\\widehat{D\\varphi}(\\mu)=\\mu\\hat\\varphi(\\mu)$ より $\\widehat{P(-D)\\varphi}(-\\lambda)=P(\\lambda)\\hat\\varphi(-\\lambda)$．したがって\n\\[ \\langle P(D)E_c,\\varphi\\rangle=\\langle E_c,P(-D)\\varphi\\rangle=\\frac1{2\\pi}\\int_{\\mathrm{Im}\\lambda=c}\\hat\\varphi(-\\lambda)d\\lambda=\\frac1{2\\pi}\\int_{\\mathbb{R}}\\hat\\varphi(-\\lambda)d\\lambda=\\varphi(0). \\]\n（被積分関数が整関数で帯状領域内で急減少するので Cauchy の定理で積分路を実軸に移せる．）$c=0$ では積分路が極 $\\pm\\omega$ を通り，定義できない．\n(2) $\\hat\\varphi(-\\lambda)=\\int\\varphi(x)e^{i\\lambda x}dx$ なので $E_c(x)=\\frac1{2\\pi}\\int_{\\mathrm{Im}\\lambda=c}\\frac{e^{i\\lambda x}}{\\omega^2-\\lambda^2}d\\lambda$．\n$c>0$：$x>0$ なら上半平面で閉じる（Jordan の補題）．直線より上に極はないので $E=0$．$x<0$ なら下に閉じ，時計回りに $\\pm\\omega$ を囲む：\n\\[ \\mathrm{Res}_{\\lambda=\\omega}=\\frac{e^{i\\omega x}}{-2\\omega},\\quad \\mathrm{Res}_{\\lambda=-\\omega}=\\frac{e^{-i\\omega x}}{2\\omega},\\quad \\text{和}=-\\frac{i\\sin\\omega x}{\\omega}, \\]\n$E=\\frac{-2\\pi i}{2\\pi}\\cdot\\big(-\\frac{i\\sin\\omega x}{\\omega}\\big)=-\\frac{\\sin\\omega x}{\\omega}$．よって $E_{c>0}=-H(-x)\\frac{\\sin\\omega x}{\\omega}$．\n$c<0$：同様に $x<0$ では下に閉じても極を囲まず0，$x>0$ では上に閉じて反時計回りに両極を囲み $E=\\frac{2\\pi i}{2\\pi}\\cdot\\big(-\\frac{i\\sin\\omega x}{\\omega}\\big)=\\frac{\\sin\\omega x}{\\omega}$．よって $E_{c<0}=H(x)\\frac{\\sin\\omega x}{\\omega}$．\n検算：$E_{c<0}$ は $x=0$ で連続，$E'(0^+)-E'(0^-)=1$ なので $E''+\\omega^2E=\\delta_0$．\n(3) $E_{c>0}-E_{c<0}=-\\frac{\\sin\\omega x}{\\omega}$ は $u''+\\omega^2u=0$ を満たす．$x$ を時間とすると $E_{c<0}$ は撃力後にのみ振動する遅延グリーン関数（因果的），$E_{c>0}$ は撃力前にのみ値をもつ先進グリーン関数．積分路を極の上下どちらに通すかが因果律の選択に対応する．"
+   }
+  ],
+  "idea": {
+   "tex": "Malgrange–Ehrenpreis 型構成で積分路を零点の上か下に通す選択が，基本解の非一意性（斉次解の差）と因果的境界条件の選択に一致する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "基本解",
+   "Paley-Wiener",
+   "留数",
+   "遅延グリーン関数",
+   "先進グリーン関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-129",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 4,
+  "minutes": 30,
+  "theme": "非等方作用素の超楕円性評価と最適指数",
+  "topic": "非等方作用素の超楕円性評価と最適指数",
+  "statement": {
+   "tex": "$D=-i\\partial$ とし，$\\mathbb{R}^2$ 上の作用素 $P(D)=-\\partial_1^2+\\partial_2^4+1$，すなわち記号 $P(\\xi)=\\xi_1^2+\\xi_2^4+1$ を考える．次の評価を考える：ある $C>0$ があって $|\\xi|$ が十分大きいとき，すべての多重指数 $\\alpha$ について\n\\[ |P^{(\\alpha)}(\\xi)|\\le C|\\xi|^{-\\delta|\\alpha|}|P(\\xi)| . \\]\n\\begin{enumerate}\\item $\\delta=\\frac12$ でこの評価が成り立つことを示せ．\\item $\\delta>\\frac12$ では成り立たないことを示せ．\\item 「評価が $\\delta$ で成り立てば $P(D)u\\in H^s_{\\mathrm{loc}}\\Rightarrow u\\in H^{s+\\delta N}_{\\mathrm{loc}}$（$N=\\deg P$）」を既知として，この作用素で得られる Sobolev 指数の上昇を答えよ．また $P(D)$ は楕円型でないことを示せ．\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照） (2) 証明（$\\xi=(R,\\sqrt R)$ で破れる） (3) 上昇は $\\delta N=2$．主部 $\\xi_2^4$ が $\\xi=(1,0)$ で0なので楕円型でない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$R=|\\xi|$ とする．まず $P\\ge\\max(\\xi_1^2,\\xi_2^4)$ であり，$|\\xi_1|\\ge R/\\sqrt2$ なら $P\\ge R^2/2$，そうでなければ $|\\xi_2|\\ge R/\\sqrt2$ で $P\\ge R^4/4$．よって $R\\ge2$ で $P\\ge cR^2$．\n(1) 0でない導関数は $\\partial_1P=2\\xi_1,\\ \\partial_1^2P=2,\\ \\partial_2P=4\\xi_2^3,\\ \\partial_2^2P=12\\xi_2^2,\\ \\partial_2^3P=24\\xi_2,\\ \\partial_2^4P=24$ のみ．$|\\xi_1|\\le P^{1/2}$，$|\\xi_2|\\le P^{1/4}$ と $P\\ge cR^2$ を使うと\n\\[ \\frac{2|\\xi_1|}{P}\\le2P^{-1/2}\\le CR^{-1},\\quad \\frac{2}{P}\\le CR^{-2},\\quad \\frac{4|\\xi_2|^3}{P}\\le4P^{-1/4}\\le CR^{-1/2}, \\]\n\\[ \\frac{12\\xi_2^2}{P}\\le12P^{-1/2}\\le CR^{-1},\\quad \\frac{24|\\xi_2|}{P}\\le CR^{-3/2},\\quad \\frac{24}{P}\\le CR^{-2}. \\]\n要求は $|\\alpha|=1,2,3,4$ に対し $R^{-|\\alpha|/2}$ なので全て満たされる．\n(2) $\\xi=(R,\\sqrt R)$ とすると $|\\xi|\\approx R$，$P=2R^2+1$，$|\\partial_2P|=4R^{3/2}$ で $|\\partial_2P|/P\\approx2R^{-1/2}$．$\\delta>1/2$ なら $C R^{-\\delta}$ はこれより速く0になり評価が破れる．\n(3) $N=4$ なので $\\delta N=2$：$P(D)u\\in H^s_{\\mathrm{loc}}\\Rightarrow u\\in H^{s+2}_{\\mathrm{loc}}$．特に $P(D)u\\in C^\\infty$ なら $u\\in C^\\infty$（超楕円型）．一方，主部 $P_4(\\xi)=\\xi_2^4$ は $\\xi=(1,0)\\neq0$ で0なので楕円型ではない（楕円型なら4階分の上昇が得られるはずだが，$\\xi_1$ 方向は2次しかない）．"
+   }
+  ],
+  "idea": {
+   "tex": "非等方な記号では $\\xi_1\\sim\\xi_2^2$ の放物的領域で評価が最も厳しくなり，最適 $\\delta$ と Sobolev 正則性の上昇がそこで決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "超楕円型",
+   "Sobolev空間",
+   "記号評価",
+   "非等方作用素",
+   "楕円型"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-130",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 4,
+  "minutes": 25,
+  "theme": "熱型・Schrödinger型作用素の超楕円性判定",
+  "topic": "熱型・Schrödinger型作用素の超楕円性判定",
+  "statement": {
+   "tex": "$\\mathbb{R}^2$ の座標を $(x,y)$ とする．定数係数作用素 $Q(D)$（$D=-i\\partial$）が超楕円型であるための必要十分条件として，次を既知としてよい：記号 $Q(\\zeta)$ の複素零点集合上で $|\\zeta|\\to\\infty$ のとき $|\\mathrm{Im}\\,\\zeta|\\to\\infty$．\n\\begin{enumerate}\\item 波動作用素 $\\partial_x^2-\\partial_y^2$ が超楕円型でないことを，滑らかでない超関数解を具体的に挙げて示せ．\\item $c\\in\\mathbb{C}\\setminus\\{0\\}$ に対し $L_c=\\partial_y-c\\,\\partial_x^2$ が超楕円型となる $c$ の条件を求めよ．\\item $L_c$ はどの $c$ に対しても楕円型でないことを示せ．\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 例：$u=H(x-y)$ (2) $\\mathrm{Re}\\,c\\neq0$（後退熱方程式も含む．$c$ が純虚数の Schrödinger 型は不可） (3) 証明（主部 $c\\xi^2$ が $(\\xi,\\eta)=(0,1)$ で0）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $u=H(x-y)$ は不連続．超関数として $\\partial_x^2u=\\delta'(x-y)$，$\\partial_y^2u=\\delta'(x-y)$ なので $(\\partial_x^2-\\partial_y^2)u=0\\in C^\\infty$ だが $u\\notin C^\\infty$．\n(2) $\\partial_y=i D_y$，$\\partial_x^2=-D_x^2$ より記号は $Q(\\xi,\\eta)=i\\eta+c\\xi^2$．零点は $\\eta=ic\\xi^2$．\n・$\\mathrm{Re}\\,c=0$：$c=i\\gamma\\ (\\gamma\\in\\mathbb{R})$ なら実数 $\\xi=a$ に対し $\\eta=-\\gamma a^2$ は実数．実零点が無限遠まで続き $\\mathrm{Im}\\zeta=0$ なので超楕円型でない．\n・$\\mathrm{Re}\\,c\\neq0$：$\\xi=a+ib$ とすると $\\mathrm{Im}\\,\\eta=\\mathrm{Re}(c\\xi^2)=\\mathrm{Re}c\\,(a^2-b^2)-2ab\\,\\mathrm{Im}c$．仮に零点列で $|\\zeta|\\to\\infty$ かつ $|\\mathrm{Im}\\zeta|\\le M$ とすると $|b|\\le M$．$|\\eta|=|c||\\xi|^2$ なので $|\\zeta|\\to\\infty$ には $|a|\\to\\infty$ が必要．すると $|\\mathrm{Im}\\eta|\\ge|\\mathrm{Re}c|(a^2-M^2)-2M|\\mathrm{Im}c||a|\\to\\infty$ となり矛盾．よって超楕円型．\nしたがって条件は $\\mathrm{Re}\\,c\\neq0$．$\\mathrm{Re}\\,c<0$（後退熱方程式）でも超楕円型である点に注意（初期値問題の適切性とは別の性質）．\n(3) $L_c$ の階数は2で主部は $c\\xi^2$．これは $(\\xi,\\eta)=(0,1)$ で0なので楕円型でない．よって $\\mathrm{Re}c\\neq0$ の $L_c$（例えば熱作用素 $c=1$）は超楕円型だが楕円型でない作用素の例．"
+   }
+  ],
+  "idea": {
+   "tex": "超楕円性は零点集合が実領域から無限遠で離れていくかで決まり，熱型（$\\mathrm{Re}c\\neq0$）では放物的に離れ，Schrödinger 型では実零点が残る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "超楕円型",
+   "Hormanderの判定法",
+   "熱作用素",
+   "Schrodinger作用素",
+   "波動作用素"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-131",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 4,
+  "minutes": 30,
+  "theme": "評価指数δの上限と高階熱作用素",
+  "topic": "評価指数δの上限と高階熱作用素",
+  "statement": {
+   "tex": "$P$ を $n$ 変数の $N$ 次多項式（$N\\ge1$）とし，ある $C,\\delta>0$ について $|\\lambda|$ が十分大きいとき全ての $\\alpha$ で $|P^{(\\alpha)}(\\lambda)|\\le C|\\lambda|^{-\\delta|\\alpha|}|P(\\lambda)|$ が成り立つとする．\n\\begin{enumerate}\\item $\\delta\\le1$ であることを示せ．\\item $\\delta=1$ で成り立つならば $P$ は楕円型（主部 $P_N(\\xi)\\neq0,\\ \\xi\\in\\mathbb{R}^n\\setminus\\{0\\}$）であることを示せ．\\item $k\\ge1$ を整数とし，$(\\xi,\\tau)\\in\\mathbb{R}^2$ 上の $P_k(\\xi,\\tau)=i\\tau+\\xi^{2k}$（作用素 $\\partial_t+(-1)^k\\partial_x^{2k}$）について，評価が成り立つ最大の $\\delta$ と，Sobolev 正則性の上昇 $\\delta N$ を求めよ．\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照） (2) 証明（解説参照） (3) $\\delta_{\\max}=\\dfrac1{2k}$，上昇 $\\delta N=1$（$k$ によらない）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\deg P=N$ なので $|\\alpha|=N$ で $P^{(\\alpha)}=a_\\alpha\\neq0$（定数）となる $\\alpha$ がある．評価と $|P(\\lambda)|\\le C'|\\lambda|^N$ より $|a_\\alpha|\\le CC'|\\lambda|^{N(1-\\delta)}$．$\\delta>1$ なら右辺 $\\to0$ で矛盾．\n(2) $\\delta=1$ なら全ての $|\\alpha|=N$ で $|a_\\alpha|\\le C|\\lambda|^{-N}|P(\\lambda)|$，よって $|P(\\lambda)|\\ge c|\\lambda|^N$（$|\\lambda|$ 大）．もし単位ベクトル $\\omega$ で $P_N(\\omega)=0$ なら $P(R\\omega)=P_N(R\\omega)+O(R^{N-1})=O(R^{N-1})$ となり矛盾．よって楕円型．\n(3) $R=|(\\xi,\\tau)|$．$|P|^2=\\tau^2+\\xi^{4k}$ より，$|\\tau|\\ge R/\\sqrt2$ なら $|P|\\ge R/\\sqrt2$，そうでなければ $|\\xi|\\ge R/\\sqrt2$ で $|P|\\ge(R/\\sqrt2)^{2k}\\ge R/\\sqrt2$（$R$ 大）．よって $|P|\\ge cR$．\n$\\partial_\\xi^jP=\\frac{(2k)!}{(2k-j)!}\\xi^{2k-j}$ と $|\\xi|\\le|P|^{1/(2k)}$ から $|\\partial_\\xi^jP|/|P|\\le C|P|^{-j/(2k)}\\le CR^{-j/(2k)}$．$\\partial_\\tau P=i$ は $1/|P|\\le CR^{-1}\\le CR^{-1/(2k)}$．混合微分は0．よって $\\delta=\\frac1{2k}$ で成立．\n最適性：$\\xi=s,\\ \\tau=s^{2k}$ とすると $R\\approx s^{2k}$，$|P|=\\sqrt2 s^{2k}$，$|\\partial_\\xi P|=2ks^{2k-1}$ で比 $\\approx\\sqrt2k\\,s^{-1}\\approx CR^{-1/(2k)}$．したがって $\\delta\\le\\frac1{2k}$．\n$N=2k$ なので上昇は $\\delta N=1$．（等方的 Sobolev 尺度では，時間方向の1階微分が支配する領域があるため，空間階数を上げても1階しか得しない．$k=1$ の熱作用素では $\\delta=1/2$．）"
+   }
+  ],
+  "idea": {
+   "tex": "最高階の導関数が定数であることから $\\delta\\le1$，等号は楕円性と同値．放物型の高階作用素では $\\delta=1/(2k)$ で，等方的な正則性上昇は常に1．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "超楕円型",
+   "楕円型",
+   "記号評価",
+   "高階放物型作用素",
+   "Sobolev正則性"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-05-132",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-05",
+  "level": 4,
+  "minutes": 35,
+  "theme": "∂i∂j(1/r) の超関数としての意味",
+  "topic": "∂i∂j(1/r) の超関数としての意味",
+  "statement": {
+   "tex": "3次元で，滑らかで遠方で急速に減衰する試験関数 $\\varphi(\\boldsymbol x)$ に対し，超関数 $\\partial_i\\partial_j\\frac1r$ を\n\\[ \\left\\langle\\partial_i\\partial_j\\frac1r,\\varphi\\right\\rangle\\equiv\\int\\frac1r\\,\\partial_i\\partial_j\\varphi\\,d^3x \\]\nで定義する．\n\\begin{enumerate}\n\\item 超関数として\n\\[ \\partial_i\\partial_j\\frac1r=\\mathrm{P}\\frac{3x_ix_j-r^2\\delta_{ij}}{r^5}-\\frac{4\\pi}{3}\\delta_{ij}\\,\\delta^3(\\boldsymbol x) \\]\nが成り立つことを示せ．ここで $\\mathrm P$ は原点のまわりの微小球を除いて積分してから球の半径を0にする主値を表す．（ヒント：δ関数の係数はトレースと回転対称性で決まる．主値部分が well-defined であることも述べよ．）\n\\item $\\varphi=z^2e^{-r^2}$ として，$i=j=z$ の場合の両辺の値をそれぞれ具体的に計算し，一致を確かめよ．\n\\item この結果から，原点の電気双極子 $\\boldsymbol p$ の電場に含まれる δ関数項を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) 両辺とも $\\dfrac{8\\pi}{15}$．　(3) $\\boldsymbol E\\ni-\\dfrac{\\boldsymbol p}{3\\varepsilon_0}\\delta^3(\\boldsymbol x)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 部分積分を2回行い，原点の半径 $\\epsilon$ の球 $B_\\epsilon$ を除くと\n\\[ \\int\\frac1r\\partial_i\\partial_j\\varphi\\,d^3x=\\lim_{\\epsilon\\to0}\\left[\\int_{r>\\epsilon}\\varphi\\,\\partial_i\\partial_j\\frac1r\\,d^3x+(\\text{表面項})\\right]. \\]\n$r>0$ で $\\partial_i\\partial_j\\frac1r=\\frac{3x_ix_j-r^2\\delta_{ij}}{r^5}$．この核は $r^{-3}$ で発散するが，その角度平均は $\\langle3n_in_j-\\delta_{ij}\\rangle=0$ なので，$\\varphi(\\boldsymbol x)=\\varphi(0)+O(r)$ と分けると主値積分は収束する．残りは原点に集中した寄与で，回転不変性から $A\\,\\delta_{ij}\\delta^3$ の形しかとれない．トレースをとると主値部分は $\\delta_{ii}$ の係数 $3r^2-3r^2=0$ で消え，$\\nabla^2\\frac1r=-4\\pi\\delta^3$ より $3A=-4\\pi$，$A=-4\\pi/3$．\\\\\n(2) 右辺：$\\varphi(0)=0$ なのでδ項は0．主値部分は\n\\[ \\int\\frac{3z^2-r^2}{r^5}z^2e^{-r^2}d^3x=\\int_0^\\infty r\\,e^{-r^2}dr\\cdot2\\pi\\int_{-1}^1(3u^4-u^2)du=\\frac12\\cdot2\\pi\\left(\\frac65-\\frac23\\right)=\\frac{8\\pi}{15}. \\]\n左辺：$\\varphi$ は $z^2$ と球対称因子の積なので，$\\partial_z^2\\varphi$ を球面調和展開し $1/r$ と積分すると，$\\ell=0$ 成分のみが残る．$\\partial_z^2(z^2e^{-r^2})=(2-10z^2+4z^4)e^{-r^2}$．$z^2\\to r^2/3$，$z^4\\to r^4/5$ の角度平均で\n\\[ \\int_0^\\infty\\frac1r\\left(2-\\tfrac{10}{3}r^2+\\tfrac45r^4\\right)e^{-r^2}4\\pi r^2dr=4\\pi\\int_0^\\infty\\left(2r-\\tfrac{10}{3}r^3+\\tfrac45r^5\\right)e^{-r^2}dr . \\]\n$\\int_0^\\infty r^{2k+1}e^{-r^2}dr=k!/2$ より $4\\pi\\left(2\\cdot\\frac12-\\frac{10}3\\cdot\\frac12+\\frac45\\cdot1\\right)=4\\pi\\cdot\\frac{2}{15}=\\frac{8\\pi}{15}$．一致する．\\\\\n(3) $\\phi=-\\frac{1}{4\\pi\\varepsilon_0}\\boldsymbol p\\cdot\\nabla\\frac1r$，$E_i=-\\partial_i\\phi=\\frac{p_j}{4\\pi\\varepsilon_0}\\partial_i\\partial_j\\frac1r=\\frac{3(\\boldsymbol p\\cdot\\hat{\\boldsymbol n})n_i-p_i}{4\\pi\\varepsilon_0r^3}-\\frac{p_i}{3\\varepsilon_0}\\delta^3(\\boldsymbol x)$．δ関数項は $-\\boldsymbol p\\,\\delta^3/(3\\varepsilon_0)$ で，双極子を含む球内の平均電場 $-\\boldsymbol p/(4\\pi\\varepsilon_0R^3)$ を再現する．"
+   }
+  ],
+  "idea": {
+   "tex": "1/r の2階微分は主値のテンソル部分と -(4π/3)δij δ^3 に分かれ，δ項の係数はトレースと回転対称性だけで決まる．これが双極子場の接触項を与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "超関数",
+   "δ関数",
+   "主値",
+   "双極子場",
+   "接触項"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false

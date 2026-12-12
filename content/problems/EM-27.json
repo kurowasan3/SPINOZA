@@ -606,6 +606,106 @@
   }
  },
  {
+  "id": "EM-06-086",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 1,
+  "minutes": 20,
+  "theme": "短いアンテナの放射抵抗 80π²(l/λ)²：長さ 1 m，10 MHz で 0.88 Ω，1 A の電流で 0.44 W",
+  "topic": "短いアンテナの放射抵抗 80π²(l/λ)²：長さ 1 m，10 MHz で 0.88 Ω，1 A の電流で 0.44 W",
+  "statement": {
+   "tex": "長さ $l$ に一様な電流 $I_0\\cos\\omega t$ が流れる短いアンテナを考える．\n\\begin{enumerate}\n\\item 双極子モーメントの振幅を求めよ．\n\\item 放射電力 $\\frac{\\mu_0p_0^2\\omega^4}{12\\pi c}$ から放射抵抗を求めよ．\n\\item $l=1.0$ m，$f=10$ MHz，$I_0=1.0$ A の値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac{I_0l}\\omega$　(2) $80\\pi^2\\left(\\frac l\\lambda\\right)^2$ Ω　(3) $0.88$ Ω，$0.44$ W"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $P=\\frac12I_0^2R$．"
+   }
+  ],
+  "idea": {
+   "tex": "原題は場を求めた．放射電力をアンテナの抵抗に直した．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "双極子放射",
+   "放射抵抗",
+   "アンテナ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-087",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 1,
+  "minutes": 20,
+  "theme": "双極子放射の指向性：赤道面から ±30° の範囲に全電力の 69%，半値幅 90°，指向性利得 1.5",
+  "topic": "双極子放射の指向性：赤道面から ±30° の範囲に全電力の 69%，半値幅 90°，指向性利得 1.5",
+  "statement": {
+   "tex": "振動する双極子の放射の強さは $\\sin^2\\theta$ に比例する．\n\\begin{enumerate}\n\\item 全電力に対する，$60^\\circ<\\theta<120^\\circ$ の電力の割合を求めよ．\n\\item 強さが最大の半分になる角の幅を求めよ．\n\\item 指向性利得（最大の強さ／平均の強さ）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac{11}{16}=0.69$　(2) $90^\\circ$（$45^\\circ$ から $135^\\circ$）　(3) $1.5$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\int\\sin^3\\theta\\,d\\theta$ の比．"
+   }
+  ],
+  "idea": {
+   "tex": "原題は分布と全エネルギーを求めた．アンテナの指標にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 90°\n(3) 1.5"
+  },
+  "methods": [],
+  "tags": [
+   "双極子放射",
+   "指向性",
+   "角度分布"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "EM-06-009",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -2403,6 +2503,832 @@
   }
  },
  {
+  "id": "EM-06-088",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 2,
+  "minutes": 25,
+  "theme": "振動双極子の近傍場と偏光グリッド",
+  "topic": "振動双極子の近傍場と偏光グリッド",
+  "statement": {
+   "tex": "原点に置いた微小な振動電気双極子 $\\boldsymbol{p}(t)=p_0\\hat{\\boldsymbol{z}}e^{-i\\omega t}$（波数 $k=\\omega/c$）がつくる電場は，双極子軸と直交する方向（$\\theta=\\pi/2$）の距離 $r$ の点で\n\\[ E_\\theta=\\frac{p_0k^3}{4\\pi\\varepsilon_0}\\,e^{i(kr-\\omega t)}\\left[\\frac{1}{(kr)^3}-\\frac{i}{(kr)^2}-\\frac{1}{kr}\\right] \\]\nと書ける．\n\\begin{enumerate}\n\\item 括弧内の第1項（準静的な近傍場）と第3項（放射場）の大きさが等しくなる距離 $r_*$ を波長 $\\lambda$ で表し，$\\lambda=12.5\\,\\mathrm{cm}$ のときの値を求めよ．また $r=r_*$ における括弧内全体の絶対値を求め，「放射場の項だけで計算した振幅」と比べよ．\n\\item 送信アンテナ（$y$ 方向の半波長ダイポール）から $+x$ 方向に十分離れた点に，$z$ 方向を向いた受信ダイポールを置いた（送受信が直交）．その間に，細い導線を平行に多数張ったグリッド（導線方向の電場成分だけを完全に遮断し，導線に垂直な成分はそのまま通す）を $yz$ 面内に置き，導線方向を $y$ 軸から角 $\\alpha$ だけ傾ける．受信電力が $\\alpha$ にどう依存するかを求め，その最大値は「グリッドなしで受信アンテナを $y$ 方向に揃えた場合」の何倍か答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $r_*=\\lambda/(2\\pi)\\approx 1.99\\,\\mathrm{cm}$．括弧内の絶対値は $1$ で，放射項だけの値 $1/(kr)=1$ と一致する．\n(2) 受信電力 $\\propto \\sin^2\\alpha\\cos^2\\alpha=\\tfrac14\\sin^2 2\\alpha$．最大は $\\alpha=45^\\circ$ で $1/4$ 倍．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 第1項と第3項の大きさが等しいのは $1/(kr)^3=1/(kr)$，すなわち $kr=1$ のときで\n\\[ r_*=\\frac1k=\\frac{\\lambda}{2\\pi}=\\frac{12.5}{2\\pi}\\,\\mathrm{cm}\\approx1.99\\,\\mathrm{cm}. \\]\nこのとき括弧内は $1-i-1=-i$ となり，絶対値は $1$．実部の第1項と第3項が打ち消し合い，第2項（$90^\\circ$ 位相のずれた誘導項）だけが残るため，偶然にも放射項だけで見積もった振幅 $1/(kr)=1$ と同じになる．ただし位相は放射項だけの場合から $90^\\circ$ ずれている．数波長以内で測った減衰が単純な $1/r$ からずれるのはこれらの項の干渉による．\n(2) 送信波の電場は $E_0\\hat{\\boldsymbol y}$．導線方向を $\\hat{\\boldsymbol u}=\\cos\\alpha\\,\\hat{\\boldsymbol y}+\\sin\\alpha\\,\\hat{\\boldsymbol z}$ とすると，通過する成分は導線に垂直な $\\hat{\\boldsymbol v}=-\\sin\\alpha\\,\\hat{\\boldsymbol y}+\\cos\\alpha\\,\\hat{\\boldsymbol z}$ 方向で，振幅は $E_0(\\hat{\\boldsymbol y}\\cdot\\hat{\\boldsymbol v})=-E_0\\sin\\alpha$．受信ダイポール（$z$ 方向）が感じる成分は $-E_0\\sin\\alpha(\\hat{\\boldsymbol v}\\cdot\\hat{\\boldsymbol z})=-E_0\\sin\\alpha\\cos\\alpha$．受信電力は振幅の2乗に比例し\n\\[ P\\propto E_0^2\\sin^2\\alpha\\cos^2\\alpha=\\frac{E_0^2}{4}\\sin^22\\alpha . \\]\n$\\alpha=0,90^\\circ$ では $0$（直交アンテナでは受信されない）が，$\\alpha=45^\\circ$ で最大 $E_0^2/4$ となる．グリッドなしで送受信を平行にしたときの $E_0^2$ に対し $1/4$ 倍．「遮るものを入れると受信できるようになる」という逆説は，グリッドが偏光方向を回転させる役割を果たすことによる．"
+   }
+  ],
+  "idea": {
+   "tex": "近傍場と放射場の交差距離 kr=1 での干渉と，直交アンテナ間に斜めグリッドを入れると信号が現れる三偏光子効果．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "振動双極子",
+   "近傍場",
+   "放射場",
+   "偏光",
+   "ワイヤグリッド",
+   "マイクロ波"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-089",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ダイポールアレイの単方向放射",
+  "topic": "ダイポールアレイの単方向放射",
+  "statement": {
+   "tex": "$z$ 方向に振動する同じ強さの微小ダイポールを $x$ 軸上に並べ，$xy$ 面内の遠方放射を，$+x$ 軸からの角 $\\theta$ の関数として考える．波長は $\\lambda$．\n\\begin{enumerate}\n\\item 2 個のダイポールを $x=-d/2$ と $x=+d/2$ に置き，後者の位相を前者より $\\alpha$ だけ進める．$-x$ 方向（$\\theta=\\pi$）で放射が 0 となり，$+x$ 方向（$\\theta=0$）で最大となるような，最小の $d$ と対応する $\\alpha$ を求めよ．\n\\item (1) の間隔と位相差をそのまま用いて，3 個のダイポールを間隔 $d$ で並べ，振幅比を $1:2:1$ とし，隣接間の位相差をそれぞれ $\\alpha$ とする．$\\theta=0$ と $\\theta=\\pi/2$ の強度比（前方/側方）を，(1) の 2 個の場合と比べよ．\n\\item (2) の 3 個のアレイについて，強度が $\\theta=0$ の値の半分になる角 $\\theta_{1/2}$ を求めよ（$0<\\theta<\\pi/2$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $d=\\lambda/4$，$\\alpha=-\\pi/2$ (2) 2個：2，3個：4 (3) $\\cos\\theta_{1/2}=1-\\frac4\\pi\\arccos(2^{-1/4})$，$\\theta_{1/2}\\approx74.2^\\circ$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 方向 $\\theta$ では $+d/2$ のダイポールからの波が $kd\\cos\\theta$ だけ先行するので，相対位相は $\\psi=\\alpha+kd\\cos\\theta$，$I\\propto|1+e^{i\\psi}|^2=4\\cos^2(\\psi/2)$．\n$\\theta=0$ で最大：$\\alpha+kd=0\\pmod{2\\pi}$．$\\theta=\\pi$ で 0：$\\alpha-kd=\\pi\\pmod{2\\pi}$．差をとって $2kd=-\\pi\\pmod{2\\pi}$，最小の正の解は $kd=\\pi/2$，$d=\\lambda/4$，$\\alpha=-\\pi/2$．\n\n(2) 2 個：$\\theta=0$ で $\\psi=0$，$I=4$．$\\theta=\\pi/2$ で $\\psi=-\\pi/2$，$I=4\\cos^2(\\pi/4)=2$．比 2．\n3 個：振幅 $1+2e^{i\\psi}+e^{2i\\psi}=(1+e^{i\\psi})^2$ なので $I=16\\cos^4(\\psi/2)$．$\\theta=0$ で 16，$\\theta=\\pi/2$ で $16\\cdot\\frac14=4$．比 4．後方 $\\theta=\\pi$ では $\\psi=-\\pi$ で 0（2 重零点）．二項重みのアレイは 2 素子パターンの 2 乗になり，指向性が鋭くなる．\n\n(3) $16\\cos^4(\\psi/2)=8$ より $\\cos(\\psi/2)=2^{-1/4}$，$|\\psi|/2=\\arccos(2^{-1/4})\\approx0.5719$．$\\psi=\\frac\\pi2(\\cos\\theta-1)$ なので $\\cos\\theta_{1/2}=1-\\frac{4}{\\pi}\\arccos(2^{-1/4})\\approx0.2718$，$\\theta_{1/2}\\approx74.2^\\circ$．（2 個の場合は $90^\\circ$．）"
+   }
+  ],
+  "idea": {
+   "tex": "λ/4間隔・90度位相差のエンドファイアアレイは後方を打ち消し，二項重みにすると2素子パターンの2乗で指向性が増す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $d$：λ/4 ; $\\alpha$：-π/2\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ダイポールアレイ",
+   "指向性",
+   "エンドファイア",
+   "干渉"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-090",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 2,
+  "minutes": 30,
+  "theme": "円運動と直線振動の放射減衰の比較",
+  "topic": "円運動と直線振動の放射減衰の比較",
+  "statement": {
+   "tex": "質量 $M$，電荷 $q$ の粒子が等方的な調和ポテンシャル（ばね定数 $k$，$\\omega=\\sqrt{k/M}$）に束縛されている（非相対論的）．放射減衰は弱く，1周期のあいだの振幅変化は無視できるとする．\n\\begin{enumerate}\n\\item 粒子が $x$ 軸上を振幅 $A$ で直線振動する場合と，$xy$ 平面内で半径 $A$ の等速円運動をする場合について，放射の時間平均パワーと力学的エネルギーをそれぞれ求めよ．\n\\item それぞれの場合に，振幅（半径）$A$ が $1/e$ になるまでの時間 $\\tau$ を求めよ．結果を比較せよ．\n\\item 円運動の場合，$z$ 軸上の遠方と，$x$ 軸上の遠方で観測される放射の偏光状態を答えよ．また電子（$q=-e$）で $\\omega$ が波長 $500\\,\\mathrm{nm}$ の光に対応するとき $\\tau$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 直線：$\\bar P=\\dfrac{q^2\\omega^4A^2}{12\\pi\\varepsilon_0c^3}$，$E=\\frac12kA^2$．円：$P=\\dfrac{q^2\\omega^4A^2}{6\\pi\\varepsilon_0c^3}$，$E=kA^2$．　(2) どちらも $\\tau=\\dfrac{12\\pi\\varepsilon_0c^3M}{q^2\\omega^2}$ で等しい．　(3) $z$ 軸上：円偏光，$x$ 軸上：$y$ 方向の直線偏光．$\\tau\\approx2.2\\times10^{-8}\\,\\mathrm{s}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "ラーモアの公式 $P=\\dfrac{q^2|\\boldsymbol a|^2}{6\\pi\\varepsilon_0c^3}$ を用いる．\n\n(1) 直線振動：$x=A\\cos\\omega t$，$a=-\\omega^2A\\cos\\omega t$，$\\langle\\cos^2\\rangle=1/2$ より $\\bar P=\\dfrac{q^2\\omega^4A^2}{12\\pi\\varepsilon_0c^3}$．エネルギー $E=\\frac12kA^2$．\n円運動：$|\\boldsymbol a|=\\omega^2A$ で一定なので $P=\\dfrac{q^2\\omega^4A^2}{6\\pi\\varepsilon_0c^3}$（直線の2倍）．エネルギーは運動エネルギー $\\frac12M\\omega^2A^2=\\frac12kA^2$ と位置エネルギー $\\frac12kA^2$ の和で $E=kA^2$（これも2倍）．\n\n(2) $dE/dt=-\\bar P$．直線：$\\frac{k}{2}\\frac{d(A^2)}{dt}=-\\frac{q^2\\omega^4A^2}{12\\pi\\varepsilon_0c^3}$．円：$k\\frac{d(A^2)}{dt}=-\\frac{q^2\\omega^4A^2}{6\\pi\\varepsilon_0c^3}$．いずれも\n\\[ \\frac{d(A^2)}{dt}=-\\gamma A^2,\\qquad \\gamma=\\frac{q^2\\omega^4}{6\\pi\\varepsilon_0c^3k}=\\frac{q^2\\omega^2}{6\\pi\\varepsilon_0c^3M}. \\]\n$A\\propto e^{-\\gamma t/2}$ なので $\\tau=2/\\gamma=\\dfrac{12\\pi\\varepsilon_0c^3M}{q^2\\omega^2}$．パワーもエネルギーも2倍になるので減衰時間は運動の形によらない（円運動は直交する2つの直線振動の重ね合わせで，各成分が独立に減衰すると考えても同じ）．\n\n(3) $z$ 軸方向から見ると加速度ベクトルは一定の大きさで回転し，視線に垂直な2成分が $90^\\circ$ の位相差をもつので円偏光．$x$ 軸上では視線に垂直な加速度成分は $y$ 成分のみなので，$y$ 方向に直線偏光（強度は $z$ 軸上の半分）．\n数値：$\\omega=2\\pi c/\\lambda=3.77\\times10^{15}\\,\\mathrm{s^{-1}}$．\n\\[ \\tau=\\frac{12\\pi\\times8.85\\times10^{-12}\\times(3.0\\times10^8)^3\\times9.11\\times10^{-31}}{(1.60\\times10^{-19})^2\\times(3.77\\times10^{15})^2}\\approx2.2\\times10^{-8}\\,\\mathrm{s}. \\]\nこれは古典的な原子の発光寿命の目安で，$\\omega\\tau\\sim10^8$ だから「1周期での変化は無視できる」という仮定は妥当．"
+   }
+  ],
+  "idea": {
+   "tex": "円運動は放射パワーも力学的エネルギーも直線振動の2倍なので，放射減衰の時定数は同じになる．観測方向による偏光の違いも加速度ベクトルの射影から読む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラーモアの公式",
+   "放射減衰",
+   "双極子放射",
+   "偏光",
+   "古典的原子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-091",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 2,
+  "minutes": 25,
+  "theme": "荷電粒子の方向転換に伴う放射エネルギー",
+  "topic": "荷電粒子の方向転換に伴う放射エネルギー",
+  "statement": {
+   "tex": "電荷 $q$ の粒子が速さ $w$（$w\\ll c$）で運動している．粒子に外力を加えて速度の向きを変えるときの放射エネルギーを，ラーモアの公式 $P=q^2a^2/(6\\pi\\varepsilon_0c^3)$ を用いて考える．\n\\begin{enumerate}\n\\item 速さを $w$ に保ったまま，時間 $\\tau$ の間に一定の角速度で速度の向きを角度 $\\Theta$ だけ回転させる．放射される全エネルギー $W$ を求めよ．\n\\item 同じ時間 $\\tau$ で速さ $w$ を保ちながら向きを $\\Theta$ だけ変える方法のうち，(1) の方法が放射エネルギーを最小にすることを示せ．\n\\item 速度を $+w\\hat{\\boldsymbol x}$ から $-w\\hat{\\boldsymbol x}$ に時間 $\\tau$ で反転させる2つの方法：(a) 速さ一定の半円を描く U ターン，(b) 一直線上で一定の加速度により減速・再加速，について放射エネルギーの比 $W_a/W_b$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $W=\\dfrac{q^2w^2\\Theta^2}{6\\pi\\varepsilon_0c^3\\tau}$．　(2) 証明（解説参照，コーシー・シュワルツの不等式）．　(3) $W_a/W_b=\\pi^2/4\\approx2.47$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 速さ一定で向き $\\varphi(t)$ が変わるとき，加速度は向心加速度のみで $|\\boldsymbol a|=w|\\dot\\varphi|$．$\\dot\\varphi=\\Theta/\\tau$ 一定なら $a=w\\Theta/\\tau$ で\n\\[ W=\\frac{q^2}{6\\pi\\varepsilon_0c^3}\\left(\\frac{w\\Theta}{\\tau}\\right)^2\\tau=\\frac{q^2w^2\\Theta^2}{6\\pi\\varepsilon_0c^3\\tau}. \\]\n同じ角度でも短時間で曲げるほど放射は大きい（$\\propto1/\\tau$）．\n\n(2) 一般に $W=\\frac{q^2w^2}{6\\pi\\varepsilon_0c^3}\\int_0^\\tau\\dot\\varphi^2dt$．コーシー・シュワルツの不等式より\n\\[ \\int_0^\\tau\\dot\\varphi^2dt\\ \\ge\\ \\frac{1}{\\tau}\\left(\\int_0^\\tau|\\dot\\varphi|\\,dt\\right)^2\\ \\ge\\ \\frac{\\Theta^2}{\\tau}, \\]\n等号は $|\\dot\\varphi|$ が一定で向きが単調に変わるときに限る．よって (1) が最小．\n\n(3) (a) は (1) で $\\Theta=\\pi$：$W_a=\\dfrac{q^2\\pi^2w^2}{6\\pi\\varepsilon_0c^3\\tau}$．\n(b) 速度変化 $2w$ を一定加速度 $a=2w/\\tau$ で：$W_b=\\dfrac{q^2}{6\\pi\\varepsilon_0c^3}\\dfrac{4w^2}{\\tau}$．\n\\[ \\frac{W_a}{W_b}=\\frac{\\pi^2}{4}\\approx2.47. \\]\nU ターンでは速度ベクトルの先端が半円（長さ $\\pi w$）をたどるのに対し，直線的な反転では直径（長さ $2w$）をたどる．放射エネルギーは速度空間での経路長の2乗を時間で割ったものの下限をもち，直線経路が最短なので放射が少ない．"
+   }
+  ],
+  "idea": {
+   "tex": "非相対論的放射エネルギーは速度空間の経路の「作用」∫|dv/dt|²dt に比例し，一定時間では速度空間の最短経路（一定速度で進む）が最小となる．U ターンは直線反転より π²/4 倍放射する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラーモアの公式",
+   "放射エネルギー",
+   "制動放射",
+   "変分",
+   "コーシー・シュワルツ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-092",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 2,
+  "minutes": 30,
+  "theme": "針金上のばね束縛電荷による電磁波散乱",
+  "topic": "針金上のばね束縛電荷による電磁波散乱",
+  "statement": {
+   "tex": "真空中を $+z$ 方向に進む平面電磁波があり，原点付近での電場は $\\boldsymbol E=E_0\\cos(kz-\\omega t)\\,\\hat{\\boldsymbol x}$ である．原点に置かれた，$xy$ 平面内で $x$ 軸と角 $\\beta$ をなす向き $\\hat{\\boldsymbol n}=(\\cos\\beta,\\sin\\beta,0)$ のまっすぐな針金に沿って，質量 $m$，電荷 $q$ のビーズが摩擦なく動ける．ビーズはばねで原点に束縛され，針金方向の固有角振動数は $\\omega_0$（$\\neq\\omega$）である．運動は非相対論的で，放射減衰と磁気力は無視する．\n\\begin{enumerate}\n\\item 入射波の磁場を書き，定常状態でのビーズの変位 $s(t)$（針金に沿った座標）を求めよ．\n\\item ビーズが放射する電場を，$y$ 軸上の遠方の点 $\\boldsymbol r=r\\hat{\\boldsymbol y}$ と $z$ 軸上の遠方の点 $\\boldsymbol r=r\\hat{\\boldsymbol z}$ で求め，それぞれの偏光の向きを答えよ．\n\\item 時間平均の全放射パワーを入射波の強度で割った散乱断面積 $\\sigma_s$ を，$r_e=q^2/(4\\pi\\varepsilon_0mc^2)$ を用いて表せ．$\\beta$ と $\\omega$ への依存性について述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\boldsymbol B=\\frac{E_0}{c}\\cos(kz-\\omega t)\\hat{\\boldsymbol y}$，$s(t)=\\dfrac{qE_0\\cos\\beta}{m(\\omega_0^2-\\omega^2)}\\cos\\omega t$．　(2) $\\boldsymbol a=\\ddot s\\hat{\\boldsymbol n}$ として $\\boldsymbol E_{\\rm rad}=-\\dfrac{q}{4\\pi\\varepsilon_0c^2r}\\boldsymbol a_\\perp(t-r/c)$．$y$ 軸上：$x$ 方向偏光，振幅 $\\propto\\cos^2\\beta$．$z$ 軸上：$\\hat{\\boldsymbol n}$ 方向の直線偏光，振幅 $\\propto\\cos\\beta$．　(3) $\\sigma_s=\\dfrac{8\\pi}{3}r_e^2\\cos^2\\beta\\dfrac{\\omega^4}{(\\omega_0^2-\\omega^2)^2}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol B=\\frac1c\\hat{\\boldsymbol z}\\times\\boldsymbol E=\\frac{E_0}{c}\\cos(kz-\\omega t)\\hat{\\boldsymbol y}$．ビーズには針金方向の力の成分しか効かないので\n\\[ m\\ddot s=-m\\omega_0^2s+qE_0\\cos\\beta\\cos\\omega t\\ \\Rightarrow\\ s(t)=\\frac{qE_0\\cos\\beta}{m(\\omega_0^2-\\omega^2)}\\cos\\omega t. \\]\n加速度 $\\boldsymbol a=\\ddot s\\,\\hat{\\boldsymbol n}=-\\omega^2s\\,\\hat{\\boldsymbol n}$．\n\n(2) 遠方の放射電場は $\\boldsymbol E_{\\rm rad}(\\boldsymbol r,t)=-\\frac{q}{4\\pi\\varepsilon_0c^2r}\\boldsymbol a_\\perp(t-r/c)$（$\\boldsymbol a_\\perp$ は視線に垂直な成分）．\n・$\\boldsymbol r=r\\hat{\\boldsymbol y}$：$\\boldsymbol a_\\perp=a\\cos\\beta\\,\\hat{\\boldsymbol x}$．\n\\[ \\boldsymbol E_{\\rm rad}=\\frac{q^2E_0\\omega^2\\cos^2\\beta}{4\\pi\\varepsilon_0c^2rm(\\omega_0^2-\\omega^2)}\\cos\\omega(t-r/c)\\,\\hat{\\boldsymbol x}, \\]\n$x$ 方向の直線偏光．$\\beta=\\pi/2$ では駆動されず，$\\beta=0$ では針金が視線に垂直で最大．\n・$\\boldsymbol r=r\\hat{\\boldsymbol z}$：$\\boldsymbol a$ は $xy$ 面内なので全体が垂直成分で，$\\hat{\\boldsymbol n}$ 方向の直線偏光（振幅は上の式の $\\cos^2\\beta$ を $\\cos\\beta$ に替えたもの）．入射波の偏光（$x$）から角 $\\beta$ だけ回転した偏光が散乱される．\n\n(3) ラーモアの公式の時間平均 $\\bar P=\\frac{q^2\\overline{a^2}}{6\\pi\\varepsilon_0c^3}=\\frac{q^2}{12\\pi\\varepsilon_0c^3}\\left(\\frac{\\omega^2qE_0\\cos\\beta}{m(\\omega_0^2-\\omega^2)}\\right)^2$．入射強度 $I=\\frac12\\varepsilon_0cE_0^2$．\n\\[ \\sigma_s=\\frac{\\bar P}{I}=\\frac{q^4\\cos^2\\beta}{6\\pi\\varepsilon_0^2c^4m^2}\\frac{\\omega^4}{(\\omega_0^2-\\omega^2)^2}=\\frac{8\\pi}{3}r_e^2\\cos^2\\beta\\frac{\\omega^4}{(\\omega_0^2-\\omega^2)^2}. \\]\n$\\beta$ 依存性は $\\cos^2\\beta$（偏光と針金が直交すると散乱しない）．$\\omega\\ll\\omega_0$ でレイリー散乱型 $\\propto\\omega^4$，$\\omega\\gg\\omega_0$ でトムソン断面積 $\\frac{8\\pi}{3}r_e^2$ の $\\cos^2\\beta$ 倍，$\\omega\\to\\omega_0$ で共鳴的に増大する（減衰を入れると有限）．"
+   }
+  ],
+  "idea": {
+   "tex": "運動方向が拘束された束縛電荷は入射電場の拘束方向成分にのみ応答し，散乱波の偏光は拘束方向に回転する．断面積はレイリー・トムソン・共鳴を含む形に cos²β がかかる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "電磁波",
+   "散乱断面積",
+   "トムソン散乱",
+   "レイリー散乱",
+   "偏光",
+   "ラーモアの公式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-093",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 2,
+  "minutes": 25,
+  "theme": "古典原子の崩壊時間と周回数",
+  "topic": "古典原子の崩壊時間と周回数",
+  "statement": {
+   "tex": "古典電磁気学に従う水素様原子を考える．電荷 $-e$，質量 $m$ の電子が，静止した電荷 $+Ze$ の核のまわりを円軌道で回り，ラーモア公式（cgs 単位系）\n\\[ \\frac{dE}{dt}=-\\frac{2}{3}\\frac{e^2 a^2}{c^3} \\]\nに従ってエネルギーを失う（$a$ は加速度の大きさ）．各瞬間の軌道は円軌道で近似できるとする．\n\\begin{enumerate}\n\\item 半径 $r$ の円軌道のエネルギーを $E=-Ze^2/(2r)$ として $dr/dt$ を求め，半径 $r_0$ から $r=0$ に落ち込むまでの時間 $\\tau$ を求めよ．\n\\item 落ち込むまでに電子が核のまわりを回る回数 $\\mathcal N$ を求めよ．軌道周期は $r\\to0$ で $0$ に近づくが，$\\mathcal N$ は有限か．古典電子半径 $r_e=e^2/(mc^2)$ を用いて表せ．\n\\item $Z=1$，$r_0=0.529\\,\\text{Å}$ のときの $\\tau$ と $\\mathcal N$ を数値で求めよ（$r_e=2.82\\times10^{-13}\\,\\text{cm}$）．また，初期半径を $r_0=a_0/Z$（$a_0=0.529\\,\\text{Å}$）に取ると，$\\tau$ と $\\mathcal N$ は $Z$ の何乗に比例するか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{dr}{dt}=-\\dfrac{4Ze^4}{3m^2c^3r^2}$，$\\tau=\\dfrac{m^2c^3r_0^3}{4Ze^4}$　(2) $\\mathcal N=\\dfrac{1}{4\\pi\\sqrt Z}\\left(\\dfrac{r_0}{r_e}\\right)^{3/2}$（有限）　(3) $\\tau\\approx1.6\\times10^{-11}\\,\\text{s}$，$\\mathcal N\\approx2.0\\times10^5$；$\\tau\\propto Z^{-4}$，$\\mathcal N\\propto Z^{-2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 円運動の加速度は $a=Ze^2/(mr^2)$ なので\n\\[ \\frac{dE}{dt}=-\\frac{2}{3}\\frac{Z^2e^6}{m^2c^3r^4}. \\]\n一方 $E=-Ze^2/(2r)$ より $\\dfrac{dE}{dt}=\\dfrac{Ze^2}{2r^2}\\dfrac{dr}{dt}$．両者を等しいとおいて\n\\[ \\frac{dr}{dt}=-\\frac{4Ze^4}{3m^2c^3r^2}. \\]\n$r^2\\,dr=-\\dfrac{4Ze^4}{3m^2c^3}dt$ を $r_0\\to0$ で積分すると $\\dfrac{r_0^3}{3}=\\dfrac{4Ze^4}{3m^2c^3}\\tau$，すなわち\n\\[ \\tau=\\frac{m^2c^3r_0^3}{4Ze^4}. \\]\n(2) 半径 $r$ の軌道の周期は $T=2\\pi\\sqrt{mr^3/(Ze^2)}$．$d\\mathcal N=|dt|/T$ で $|dt|=\\dfrac{3m^2c^3r^2}{4Ze^4}dr$ だから\n\\[ d\\mathcal N=\\frac{3m^{3/2}c^3}{8\\pi\\sqrt Z\\,e^3}\\,r^{1/2}dr,\\qquad \\mathcal N=\\frac{m^{3/2}c^3r_0^{3/2}}{4\\pi\\sqrt Z\\,e^3}=\\frac{1}{4\\pi\\sqrt Z}\\left(\\frac{r_0}{r_e}\\right)^{3/2}. \\]\n被積分関数は $r^{1/2}$ で $r\\to0$ まで可積分なので $\\mathcal N$ は有限である．周期は $r^{3/2}$ で短くなるが，落下に要する時間 $\\propto r^2dr$ の方が速く小さくなるためである．\n(3) cgs 値 $m=9.11\\times10^{-28}\\,\\text{g}$，$c=3.00\\times10^{10}\\,\\text{cm/s}$，$e=4.80\\times10^{-10}\\,\\text{esu}$，$r_0=0.529\\times10^{-8}\\,\\text{cm}$ を代入して $\\tau\\approx1.6\\times10^{-11}\\,\\text{s}$．$r_0/r_e=1.88\\times10^4$ より $\\mathcal N=(1.88\\times10^4)^{3/2}/(4\\pi)\\approx2.0\\times10^5$．\n\n$r_0=a_0/Z$ のとき $\\tau\\propto r_0^3/Z\\propto Z^{-4}$，$\\mathcal N\\propto r_0^{3/2}/\\sqrt Z\\propto Z^{-2}$．古典論では原子は約 $10^{5}$ 回転・$10^{-11}$ 秒で崩壊し，安定な原子は説明できない．"
+   }
+  ],
+  "idea": {
+   "tex": "放射減衰で落下時間は $r_0^3$ に比例し，周期が $0$ に近づいても総周回数は有限の $(r_0/r_e)^{3/2}/4\\pi$ に収まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラーモア公式",
+   "古典原子",
+   "放射減衰",
+   "前期量子論"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-094",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 2,
+  "minutes": 25,
+  "theme": "古典的水素原子の螺旋落下の回転数",
+  "topic": "古典的水素原子の螺旋落下の回転数",
+  "statement": {
+   "tex": "古典論で，電子（質量 $m$，電荷 $-e$）が静止した陽子のまわりを円軌道で回り，ラーモアの公式（ガウス単位系）\n\\[ \\frac{dE}{dt}=-\\frac{2e^2}{3c^3}a^2 \\]\nに従ってエネルギーを失う．各瞬間の軌道は円とみなし（断熱近似），非相対論的に扱う．古典電子半径を $r_e\\equiv e^2/(mc^2)\\approx2.82\\times10^{-15}\\ \\mathrm m$ とする．\n\\begin{enumerate}\n\\item 軌道半径 $r(t)$ の満たす微分方程式を $r_e$ と $c$ で表し，半径 $r_0$ から $r=0$ まで落ちる時間 $t_c$ を求めよ．\n\\item 落下までに電子が陽子のまわりを回る回数 $N$ を $r_0/r_e$ で表し，$r_0=a_0=5.29\\times10^{-11}\\ \\mathrm m$ のときの $N$ と $t_c$ を数値で求めよ．\n\\item 電子の速さが $c/10$ に達する半径を $r_e$ で表し，数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{dr}{dt}=-\\dfrac{4r_e^2c}{3r^2}$，$t_c=\\dfrac{r_0^3}{4r_e^2c}$．\n(2) $N=\\dfrac{1}{4\\pi}\\left(\\dfrac{r_0}{r_e}\\right)^{3/2}\\approx2.0\\times10^5$ 回，$t_c\\approx1.6\\times10^{-11}\\ \\mathrm s$．\n(3) $r=100r_e\\approx2.8\\times10^{-13}\\ \\mathrm m$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 円軌道では $\\frac{mv^2}{r}=\\frac{e^2}{r^2}$ なので $v^2=\\frac{e^2}{mr}=c^2\\frac{r_e}{r}$，全エネルギー $E=-\\frac{e^2}{2r}$，加速度 $a=\\frac{e^2}{mr^2}$．\n\\[ \\frac{dE}{dt}=\\frac{e^2}{2r^2}\\frac{dr}{dt}=-\\frac{2e^2}{3c^3}\\frac{e^4}{m^2r^4}\\ \\Rightarrow\\ \\frac{dr}{dt}=-\\frac{4}{3}\\frac{e^4}{m^2c^3r^2}=-\\frac{4r_e^2c}{3r^2}. \\]\n積分すると $r^3=r_0^3-4r_e^2ct$ で，$t_c=\\dfrac{r_0^3}{4r_e^2c}$．\n\n(2) 角速度 $\\Omega=v/r=c\\sqrt{r_e/r^3}$．$dt=-\\frac{3r^2}{4r_e^2c}dr$ より\n\\[ N=\\frac{1}{2\\pi}\\int\\Omega\\,dt=\\frac{1}{2\\pi}\\int_0^{r_0}c\\sqrt{\\frac{r_e}{r^3}}\\cdot\\frac{3r^2}{4r_e^2c}dr=\\frac{3}{8\\pi r_e^{3/2}}\\int_0^{r_0}r^{1/2}dr=\\frac{1}{4\\pi}\\left(\\frac{r_0}{r_e}\\right)^{3/2}. \\]\n（積分は $r\\to0$ で収束し，回転数は有限．）数値：$r_0/r_e=5.29\\times10^{-11}/2.82\\times10^{-15}\\approx1.88\\times10^4$，$(1.88\\times10^4)^{3/2}\\approx2.57\\times10^6$，よって $N\\approx2.0\\times10^5$．\n\\[ t_c=\\frac{(5.29\\times10^{-11})^3}{4(2.82\\times10^{-15})^2(3.00\\times10^8)}\\approx1.6\\times10^{-11}\\ \\mathrm s. \\]\n1 周あたりの半径変化は平均でも $r_0/N$ 程度と小さく，円軌道近似は落下の大部分で妥当．\n\n(3) $v^2/c^2=r_e/r$ なので $v=c/10$ となるのは $r=100r_e\\approx2.8\\times10^{-13}\\ \\mathrm m$（ボーア半径の約 $1/190$）．そこまでは非相対論近似が使え，その先は相対論的扱いが必要になる．"
+   }
+  ],
+  "idea": {
+   "tex": "螺旋落下の時間だけでなく回転数も有限で，(r0/re)^{3/2}/4π という簡単な形になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラーモアの公式",
+   "古典原子",
+   "放射",
+   "古典電子半径",
+   "原子の安定性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-095",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 2,
+  "minutes": 25,
+  "theme": "古典原子の崩壊までの周回数",
+  "topic": "古典原子の崩壊までの周回数",
+  "statement": {
+   "tex": "ガウス単位系を用いる．電荷 $Ze$ の原子核のまわりを，電子（電荷 $-e$，質量 $m$，非相対論的）が円軌道を保ちながら放射でエネルギーを失い，らせん状に落ち込む古典模型を考える．\n\\begin{enumerate}\n\\item 軌道半径の時間変化 $\\dot r$ を求めよ．\n\\item 半径 $r_0$ から中心に達するまでの周回数 $N$ を求めよ．\n\\item $r_0$ をボーア半径 $a_0/Z$（$a_0=\\hbar^2/me^2$）としたとき，$N$ を微細構造定数 $\\alpha=e^2/\\hbar c$ と $Z$ だけで表し，$Z=1$ の数値を求めよ．また非相対論近似が破れる半径を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dot r=-\\dfrac{4Ze^4}{3m^2c^3r^2}$ (2) $N=\\dfrac{m^{3/2}c^3r_0^{3/2}}{4\\pi Z^{1/2}e^3}$ (3) $N=\\dfrac{1}{4\\pi Z^2\\alpha^3}\\approx2.0\\times10^5$（$Z=1$）；$v\\sim c$ となるのは $r\\sim Zr_e=Ze^2/mc^2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 円軌道で $\\mathcal E=-Ze^2/(2r)$，加速度 $a=Ze^2/(mr^2)$．ラーモア公式 $P=\\frac{2e^2a^2}{3c^3}=\\frac{2Z^2e^6}{3m^2c^3r^4}$．$\\frac{d\\mathcal E}{dt}=\\frac{Ze^2}{2r^2}\\dot r=-P$ より $\\dot r=-\\frac{4Ze^4}{3m^2c^3r^2}$．\n\\item 角振動数 $\\omega=\\sqrt{Ze^2/(mr^3)}$．$dN=\\frac{\\omega}{2\\pi}dt=\\frac{\\omega}{2\\pi}\\frac{dr}{\\dot r}$ を $r_0$ から 0 まで積分：\n\\[ N=\\int_0^{r_0}\\sqrt{\\frac{Ze^2}{m}}r^{-3/2}\\frac{3m^2c^3r^2}{8\\pi Ze^4}dr=\\frac{3m^{3/2}c^3}{8\\pi Z^{1/2}e^3}\\cdot\\frac23r_0^{3/2}=\\frac{m^{3/2}c^3r_0^{3/2}}{4\\pi Z^{1/2}e^3}. \\]\n有限の周回数で中心に到達する．\n\\item $r_0^{3/2}=a_0^{3/2}Z^{-3/2}$，$m^{3/2}c^3a_0^{3/2}/e^3=(mc^2a_0/e^2)^{3/2}$．$mc^2a_0/e^2=\\hbar^2c^2/e^4=\\alpha^{-2}$ なので $N=\\dfrac{\\alpha^{-3}}{4\\pi Z^2}$．$Z=1$ で $137.036^3/(4\\pi)=2.05\\times10^5$ 周．崩壊時間 $m^2c^3a_0^3/(4e^4)\\approx1.6\\times10^{-11}\\ \\mathrm s$ の間に約20万周する．$v^2=Ze^2/(mr)=c^2$ となるのは $r=Ze^2/(mc^2)=Zr_e$（古典電子半径の $Z$ 倍）で，ここより内側では非相対論近似が破れる．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "古典原子の崩壊を周回数で数えると α^{-3}/(4πZ²) という無次元量になり，放射による減衰が1周あたり α³ 程度の小ささであることが分かる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "古典水素原子",
+   "ラーモア公式",
+   "放射崩壊",
+   "微細構造定数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-096",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 2,
+  "minutes": 25,
+  "theme": "回転双極子の角度分布と偏光",
+  "topic": "回転双極子の角度分布と偏光",
+  "statement": {
+   "tex": "ガウス単位系を用いる．$xy$ 平面内で一定の大きさ $d_0$ のまま角振動数 $\\omega$ で回転する電気双極子 $\\boldsymbol d(t)=d_0(\\cos\\omega t,\\ \\sin\\omega t,\\ 0)$ がある（例えば磁場中で円運動する電子）．$z$ 軸からの角度を $\\theta$ とする．\n\\begin{enumerate}\n\\item 時間平均した放射の角度分布 $\\langle dP/d\\Omega\\rangle$ と全放射パワーを求めよ．\n\\item 方向 $\\theta$ に出る放射の偏光状態（楕円の軸比と，円偏光度 $V/I$）を求めよ．\n\\item 同じ振幅 $d_0$ で単振動する直線双極子 $d_0\\cos\\omega t\\,\\hat x$ と比べ，全放射パワーの比を求めよ．また，回転双極子の放射が最も強い方向と最も弱い方向の強度比を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\langle dP/d\\Omega\\rangle=\\dfrac{d_0^2\\omega^4}{8\\pi c^3}(1+\\cos^2\\theta)$，$P=\\dfrac{2d_0^2\\omega^4}{3c^3}$ (2) 軸比 $|\\cos\\theta|$，$V/I=\\dfrac{2\\cos\\theta}{1+\\cos^2\\theta}$ (3) 2 倍；軸方向：面内方向 $=2:1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 複素表示 $\\boldsymbol d=d_0\\,\\mathrm{Re}[\\boldsymbol D e^{-i\\omega t}]$，$\\boldsymbol D=(1,i,0)$．放射場 $\\boldsymbol E\\propto\\boldsymbol n\\times(\\boldsymbol n\\times\\ddot{\\boldsymbol d})$，$\\frac{dP}{d\\Omega}=\\frac{1}{4\\pi c^3}|\\boldsymbol n\\times\\ddot{\\boldsymbol d}|^2$．時間平均で $\\langle|\\boldsymbol n\\times\\ddot{\\boldsymbol d}|^2\\rangle=\\frac{\\omega^4d_0^2}{2}|\\boldsymbol n\\times\\boldsymbol D|^2$，$|\\boldsymbol n\\times\\boldsymbol D|^2=|\\boldsymbol D|^2-|\\boldsymbol n\\cdot\\boldsymbol D|^2=2-\\sin^2\\theta=1+\\cos^2\\theta$．よって $\\langle dP/d\\Omega\\rangle=\\frac{d_0^2\\omega^4}{8\\pi c^3}(1+\\cos^2\\theta)$．$\\int(1+\\cos^2\\theta)d\\Omega=16\\pi/3$ から $P=2d_0^2\\omega^4/(3c^3)$．\n\\item 偏光ベクトルの成分は $\\boldsymbol D\\cdot\\hat{\\boldsymbol\\theta}=\\cos\\theta\\,e^{i\\varphi}$，$\\boldsymbol D\\cdot\\hat{\\boldsymbol\\varphi}=ie^{i\\varphi}$．振幅 $(\\cos\\theta,\\ i)$ は位相差 $90^\\circ$ の楕円偏光で，軸比 $|\\cos\\theta|$．ストークス量 $I\\propto\\cos^2\\theta+1$，$V\\propto2\\cos\\theta$ より $V/I=2\\cos\\theta/(1+\\cos^2\\theta)$．軸方向は円偏光，面内方向（$\\theta=\\pi/2$）は直線偏光．\n\\item 直線双極子：$\\langle P\\rangle=\\frac{d_0^2\\omega^4}{3c^3}$．回転双極子は互いに $90^\\circ$ ずれた2つの直交直線双極子の和で，干渉項が全立体角で消えるのでパワーは2倍．強度は $\\theta=0,\\pi$ で $(1+1)$，$\\theta=\\pi/2$ で $1$ なので比 $2:1$．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "回転双極子は直交する2つの直線双極子の和で，角度分布1+cos²θと方向依存の楕円偏光がその干渉構造から読み取れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "双極子放射",
+   "回転双極子",
+   "偏光",
+   "ストークスパラメータ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-097",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 2,
+  "minutes": 30,
+  "theme": "線状アンテナの放射抵抗と指向性",
+  "topic": "線状アンテナの放射抵抗と指向性",
+  "statement": {
+   "tex": "ガウス単位系を用いる．$z$ 軸に沿う長さ $l$ の中央給電の細い線状アンテナに，電流 $I(z,t)=I_0\\sin\\!\\big[k(l/2-|z|)\\big]\\cos\\omega t$（$k=\\omega/c$）が流れる．遠方での時間平均放射角度分布は\n\\[ \\frac{dP}{d\\Omega}=\\frac{I_0^2}{2\\pi c}\\left[\\frac{\\cos(\\frac{kl}{2}\\cos\\theta)-\\cos\\frac{kl}{2}}{\\sin\\theta}\\right]^2 \\]\nである．放射抵抗 $R$ は $\\langle P\\rangle=\\frac12RI_0^2$ で定義する（$1/c$ は $30\\ \\Omega$ に対応）．\n\\begin{enumerate}\n\\item 半波長アンテナ（$kl=\\pi$）と全波長アンテナ（$kl=2\\pi$）の放射抵抗を数値で求めよ．\n\\item 両者の主ビームの半値全幅（$dP/d\\Omega$ が最大値の半分になる角度幅）を求めよ．\n\\item 全波長アンテナを中央で給電しようとすると何が問題になるか．$R$ を「給電点の電流」で定義した場合と比較して述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 半波長 $\\approx73\\ \\Omega$，全波長（電流腹基準）$\\approx199\\ \\Omega$ (2) 半波長 $\\approx78^\\circ$，全波長 $\\approx48^\\circ$ (3) 給電点の電流 $I_0\\sin(kl/2)=0$ となり，給電点基準の抵抗は無限大"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $\\langle P\\rangle=\\frac{I_0^2}{2\\pi c}2\\pi\\int_0^\\pi F(\\theta)\\sin\\theta\\,d\\theta=\\frac{I_0^2}{c}J$ より $R=\\frac{2J}{c}=60J\\ \\Omega$，$F=[\\cdots]^2$．数値積分で $kl=\\pi$：$J=1.219$，$R=73.1\\ \\Omega$．$kl=2\\pi$：$J=3.318$，$R=199\\ \\Omega$．\n（確認：$kl\\to0$ では給電点電流 $I_0\\sin(kl/2)$ を基準にした抵抗 $60J/\\sin^2(kl/2)$ が $20(kl/2)^2\\ \\Omega$ に近づき，三角形電流分布の短い双極子の公式に一致する．）\n\\item $\\theta=\\pi/2$ で最大．$F(\\theta)=F(\\pi/2)/2$ を解くと，半波長で $\\theta=51.0^\\circ$，幅 $2(90^\\circ-51.0^\\circ)=78^\\circ$．全波長では $F\\propto[1+\\cos(\\pi\\cos\\theta)]^2/\\sin^2\\theta$ で $\\theta=66.1^\\circ$，幅 $47.8^\\circ$．長いアンテナほど赤道面へ鋭く絞られる．\n\\item 全波長では電流分布 $I_0\\sin[k(l/2-|z|)]$ が $z=0$ で 0（節）になる．給電点電流 $I_{\\rm f}$ で $\\langle P\\rangle=\\frac12R_{\\rm f}I_{\\rm f}^2$ と定義すると $R_{\\rm f}=R_{\\rm loop}/\\sin^2(kl/2)\\to\\infty$．実際の給電点インピーダンスは非常に高くなり（電流が小さく電圧が大きい），整合が難しい．このため全波長アンテナは端給電にするか，給電点が電流の腹にくる長さ（半波長など）を用いる．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "同じ放射パターン公式でも，放射抵抗を電流の腹で定義するか給電点で定義するかで全波長アンテナの性質が大きく変わる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "アンテナ",
+   "放射抵抗",
+   "指向性",
+   "半波長ダイポール"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-098",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ローレンツ振動子の散乱断面積",
+  "topic": "ローレンツ振動子の散乱断面積",
+  "statement": {
+   "tex": "原子内の電子を，固有角振動数 $\\omega_0$，放射減衰率 $\\Gamma=\\dfrac{2e^2\\omega_0^2}{3mc^3}$（ガウス単位）の減衰振動子で表す．角振動数 $\\omega$ の光に対する全散乱断面積は\n\\[ \\sigma(\\omega)=\\sigma_T\\,\\frac{\\omega^4}{(\\omega_0^2-\\omega^2)^2+\\Gamma^2\\omega^2},\\qquad \\sigma_T=\\frac{8\\pi}{3}r_0^2,\\ r_0=\\frac{e^2}{mc^2} \\]\nである．\n\\begin{enumerate}\n\\item 共鳴 $\\omega=\\omega_0$ での断面積を求め，それが電子の電荷・質量によらず波長 $\\lambda_0=2\\pi c/\\omega_0$ だけで決まることを示せ．\n\\item $\\Gamma\\ll\\omega_0$ のとき，共鳴より低周波側で $\\sigma=\\sigma_T$ となる $\\omega$ を求めよ．それより低周波（レイリー）と高周波（トムソン）での振る舞いを述べよ．\n\\item Na の D 線（$\\lambda_0=589\\,$nm）について，このモデルの $\\Gamma/2\\pi$ と共鳴断面積（cm$^2$），および $\\sigma(\\omega_0)/\\sigma_T$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\sigma(\\omega_0)=\\sigma_T\\omega_0^2/\\Gamma^2=6\\pi c^2/\\omega_0^2=3\\lambda_0^2/2\\pi$\n(2) $\\omega\\simeq\\omega_0/\\sqrt2$；$\\omega\\ll\\omega_0$ で $\\sigma\\simeq\\sigma_T(\\omega/\\omega_0)^4$，$\\omega\\gg\\omega_0$ で $\\sigma\\to\\sigma_T$\n(3) $\\Gamma/2\\pi\\approx10.2\\,$MHz，$\\sigma(\\omega_0)\\approx1.66\\times10^{-9}\\,$cm$^2$，比 $\\approx2.5\\times10^{15}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\omega=\\omega_0$ で分母 $=\\Gamma^2\\omega_0^2$ より $\\sigma=\\sigma_T\\omega_0^2/\\Gamma^2$．代入すると\n\\[ \\sigma_T\\frac{\\omega_0^2}{\\Gamma^2}=\\frac{8\\pi}{3}\\frac{e^4}{m^2c^4}\\cdot\\frac{9m^2c^6}{4e^4\\omega_0^2}=\\frac{6\\pi c^2}{\\omega_0^2}=\\frac{3\\lambda_0^2}{2\\pi}. \\]\n$e,m$ が相殺するのは，散乱振幅（$\\propto e^2/m$）と放射減衰（$\\propto e^2/m$）が同じ結合で決まるからで，共鳴では「散乱するだけ減衰する」ユニタリ限界に達している．\n\n(2) $\\Gamma\\to0$ で $\\sigma=\\sigma_T$ は $\\omega^4=(\\omega_0^2-\\omega^2)^2$，低周波側では $\\omega^2=\\omega_0^2-\\omega^2$，$\\omega=\\omega_0/\\sqrt2$．$\\omega\\ll\\omega_0$ では $\\sigma\\simeq\\sigma_T(\\omega/\\omega_0)^4$（レイリー散乱，空の青さ），$\\omega\\gg\\omega_0$ では束縛が効かず自由電子のトムソン散乱 $\\sigma_T$ に近づく．\n\n(3) ガウス単位で $e=4.803\\times10^{-10}$，$m=9.109\\times10^{-28}\\,$g，$c=2.998\\times10^{10}\\,$cm/s，$\\omega_0=2\\pi c/\\lambda_0=3.20\\times10^{15}\\,$s$^{-1}$．$\\Gamma=2e^2\\omega_0^2/3mc^3=6.41\\times10^7\\,$s$^{-1}$，$\\Gamma/2\\pi=10.2\\,$MHz（実測の自然幅 9.8 MHz に近い：D 線の振動子強度がほぼ 1 であるため）．$\\sigma(\\omega_0)=3\\lambda_0^2/2\\pi=3(5.89\\times10^{-5})^2/2\\pi=1.66\\times10^{-9}\\,$cm$^2$．$\\sigma(\\omega_0)/\\sigma_T=(\\omega_0/\\Gamma)^2=2.5\\times10^{15}$．"
+   }
+  ],
+  "idea": {
+   "tex": "共鳴散乱断面積は電荷・質量によらず 3λ²/2π（ユニタリ限界）．低周波側では ω0/√2 でトムソン断面積と交差する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "散乱断面積",
+   "ローレンツ模型",
+   "レイリー散乱",
+   "トムソン散乱",
+   "共鳴散乱",
+   "放射減衰"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-099",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 2,
+  "minutes": 25,
+  "theme": "落下する電子の放射損失と運動エネルギーの比",
+  "topic": "落下する電子の放射損失と運動エネルギーの比",
+  "statement": {
+   "tex": "無限遠で静止していた電子（質量 $m$，電荷 $-e$）が，固定された電荷 $Ze$ の原子核に向かって真っすぐ落下する．$v\\ll c$ とし，放射反作用は運動に影響しないとする．\n\\begin{enumerate}\n\\item 放射の角分布と偏光を述べよ．\n\\item 電子が距離 $r$ に達するまでに放射した全エネルギー $E_{\\rm rad}(r)$ を求め，その時点の運動エネルギー $K(r)$ との比が $\\dfrac{E_{\\rm rad}}{K}=\\dfrac{1}{15Z}\\left(\\dfrac vc\\right)^3$ と，速さ $v(r)$ だけで書けることを示せ．\n\\item $Z=1$，$r$ がボーア半径 $5.29\\times10^{-11}\\,{\\rm m}$ のとき，$v/c$ と $E_{\\rm rad}/K$ を求めよ（古典電子半径 $r_e=2.82\\times10^{-15}\\,{\\rm m}$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{dP}{d\\Omega}=\\dfrac{e^2a^2}{16\\pi^2\\varepsilon_0c^3}\\sin^2\\Theta$（$\\Theta$ は落下方向からの角），直線偏光（電場は落下方向と観測方向を含む面内）　(2) $E_{\\rm rad}=\\dfrac{e^2}{6\\pi\\varepsilon_0c^3}\\dfrac{k^{3/2}}{\\sqrt2m^{3/2}}\\dfrac25r^{-5/2}$（$k=Ze^2/4\\pi\\varepsilon_0$），比は証明（解説参照）　(3) $v/c\\approx1.03\\times10^{-2}$，$E_{\\rm rad}/K\\approx7.3\\times10^{-8}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 非相対論的加速電荷の放射（ラーモア）：加速度 $\\boldsymbol a$ は原子核方向で，$\\frac{dP}{d\\Omega}=\\frac{e^2a^2}{16\\pi^2\\varepsilon_0c^3}\\sin^2\\Theta$．放射電場は $\\boldsymbol n\\times(\\boldsymbol n\\times\\boldsymbol a)$ に比例し，$\\boldsymbol a$ と $\\boldsymbol n$ の張る面内で $\\boldsymbol n$ に垂直な直線偏光．落下方向（$\\Theta=0,\\pi$）には放射しない．\n(2) $k=Ze^2/(4\\pi\\varepsilon_0)$ とおく．エネルギー保存 $\\frac12mv^2=k/r$ より $v=\\sqrt{2k/(mr)}$，加速度 $a=k/(mr^2)$．全放射率 $P=\\frac{e^2a^2}{6\\pi\\varepsilon_0c^3}$．$dt=dr'/v$ として\n\\[E_{\\rm rad}(r)=\\int_r^\\infty\\frac{P}{v}dr'=\\frac{e^2}{6\\pi\\varepsilon_0c^3}\\frac{k^2}{m^2}\\sqrt{\\frac{m}{2k}}\\int_r^\\infty r'^{-7/2}dr'=\\frac{e^2}{6\\pi\\varepsilon_0c^3}\\frac{k^{3/2}}{\\sqrt2m^{3/2}}\\cdot\\frac25r^{-5/2}.\\]\n$K=k/r$ で割ると $\\frac{E_{\\rm rad}}{K}=\\frac{4}{15\\sqrt2}\\frac{e^2}{4\\pi\\varepsilon_0c^3}\\frac{k^{1/2}}{m^{3/2}}r^{-3/2}$．一方 $(v/c)^3=\\frac{2\\sqrt2k^{3/2}}{m^{3/2}c^3r^{3/2}}$ なので，比をとると $\\frac{E_{\\rm rad}/K}{(v/c)^3}=\\frac{4}{15}\\cdot\\frac{e^2/4\\pi\\varepsilon_0}{4k}=\\frac1{15Z}$．\n(3) $Z=1$ では $k/(mc^2)=r_e$，$(v/c)^2=2r_e/r=2\\times2.82\\times10^{-15}/5.29\\times10^{-11}=1.065\\times10^{-4}$，$v/c=1.03\\times10^{-2}$．$E_{\\rm rad}/K=(1.03\\times10^{-2})^3/15\\approx7.3\\times10^{-8}$．$v\\ll c$ である限り放射損失は無視でき，放射反作用を無視する近似が自己無撞着であることが分かる．"
+   }
+  ],
+  "idea": {
+   "tex": "放射損失と運動エネルギーの比が (v/c)³ という無次元量だけで決まり，非相対論領域で放射反作用を無視する近似の正当性が示される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラーモアの公式",
+   "放射",
+   "偏光",
+   "クーロン落下",
+   "放射反作用"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-100",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 2,
+  "minutes": 30,
+  "theme": "加速電荷の放射：場の折れ目と角度分布",
+  "topic": "加速電荷の放射：場の折れ目と角度分布",
+  "statement": {
+   "tex": "真空中で電荷 $q$ の粒子が光速に比べて十分遅く運動している．\n\\begin{enumerate}\n\\item 静止していた粒子が時刻 $0$ から短時間 $\\delta t$ の間一定の加速度 $a$ で加速され，速さ $\\delta v=a\\,\\delta t$ で等速運動に移ったとする．時刻 $t\\ (\\gg\\delta t)$ に，粒子から距離 $r=ct$ で加速度方向と角 $\\theta$ をなす点では，電気力線が球殻の厚さ $c\\,\\delta t$ の部分で折れ曲がる．電気力線の連続性から，この部分の横向き電場 $E_\\theta$ と動径電場 $E_r$ の比を求め，$E_\\theta=\\dfrac{qa\\sin\\theta}{4\\pi\\varepsilon_0c^2r}$ を示せ．また $a=1.0\\times10^{18}\\ \\mathrm{m/s^2}$，$\\theta=90^\\circ$ のとき $E_\\theta=E_r$ となる距離を求めよ．\n\\item 単位立体角あたりの放射パワーが $\\dfrac{q^2a^2}{16\\pi^2\\varepsilon_0c^3}\\sin^2\\theta$ であることを用いて全放射パワーを求めよ．さらに，加速度方向を軸とする半頂角 $45^\\circ$ の二つの円錐（前方と後方）の内側に放射されるパワーの割合を求めよ．\n\\item 電荷が $xy$ 面内で等速円運動（加速度の大きさ $a$ 一定，方向が角振動数 $\\omega$ で回転）するとき，1 周期で平均した放射の角度分布を，$z$ 軸からの角 $\\theta$ の関数として求めよ．$z$ 軸方向と $xy$ 面内方向の強度比はいくらか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_\\theta/E_r=ar\\sin\\theta/c^2$．$r=c^2/a\\approx9.0\\times10^{-2}\\ \\mathrm{m}$．\n(2) $P=\\dfrac{q^2a^2}{6\\pi\\varepsilon_0c^3}$．割合 $1-\\dfrac{5\\sqrt2}{8}\\approx0.116$．\n(3) $\\left\\langle\\dfrac{dP}{d\\Omega}\\right\\rangle=\\dfrac{q^2a^2}{16\\pi^2\\varepsilon_0c^3}\\cdot\\dfrac{1+\\cos^2\\theta}{2}$．強度比 $2:1$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 時刻 $t$ に，半径 $r=ct$ の外側の場は加速前の位置（原点）からのクーロン場，半径 $c(t-\\delta t)$ の内側は等速運動中の粒子（$\\delta v\\,t$ だけ進んだ位置）からのクーロン場である．$\\delta v\\ll c$ では内外の電気力線は角度 $\\delta\\theta=\\delta v\\,t\\sin\\theta/r$ だけずれた位置にあり，厚さ $c\\,\\delta t$ の殻の中で横に $r\\,\\delta\\theta=\\delta v\\,t\\sin\\theta$ だけ移る．電気力線が連続であるためには\n\\[ \\frac{E_\\theta}{E_r}=\\frac{\\delta v\\,t\\sin\\theta}{c\\,\\delta t}=\\frac{a\\,r\\sin\\theta}{c^2}\\quad(t=r/c). \\]\n$E_r=q/(4\\pi\\varepsilon_0r^2)$ を掛けて $E_\\theta=qa\\sin\\theta/(4\\pi\\varepsilon_0c^2r)$．$1/r$ でしか減らないので遠方では放射場が主となる．$E_\\theta=E_r$ は $r=c^2/(a\\sin\\theta)=(2.998\\times10^8)^2/10^{18}\\approx9.0\\times10^{-2}\\ \\mathrm{m}$．\n\\item $\\displaystyle P=\\frac{q^2a^2}{16\\pi^2\\varepsilon_0c^3}\\int_0^\\pi\\sin^2\\theta\\cdot2\\pi\\sin\\theta\\,d\\theta=\\frac{q^2a^2}{8\\pi\\varepsilon_0c^3}\\cdot\\frac43=\\frac{q^2a^2}{6\\pi\\varepsilon_0c^3}$．\n円錐内の割合は $\\dfrac{2\\int_0^{\\pi/4}\\sin^3\\theta\\,d\\theta}{4/3}$．$\\int_0^{\\pi/4}\\sin^3\\theta\\,d\\theta=\\left[-\\cos\\theta+\\frac{\\cos^3\\theta}{3}\\right]_0^{\\pi/4}=\\frac23-\\frac{5}{6\\sqrt2}$ より割合は $1-\\dfrac{5}{4\\sqrt2}=1-\\dfrac{5\\sqrt2}{8}\\approx0.116$．加速度方向付近にはほとんど放射されない．\n\\item 観測方向 $\\boldsymbol n=(\\sin\\theta,0,\\cos\\theta)$，加速度方向 $\\hat{\\boldsymbol a}=(\\cos\\phi,\\sin\\phi,0)$ とすると $\\sin^2\\Theta=1-(\\hat{\\boldsymbol a}\\cdot\\boldsymbol n)^2=1-\\sin^2\\theta\\cos^2\\phi$（$\\Theta$ は $\\hat{\\boldsymbol a}$ と $\\boldsymbol n$ のなす角）．$\\phi$ について平均すると $\\langle\\cos^2\\phi\\rangle=1/2$ より\n\\[ \\langle\\sin^2\\Theta\\rangle=1-\\frac{\\sin^2\\theta}{2}=\\frac{1+\\cos^2\\theta}{2}. \\]\n$z$ 軸方向（$\\theta=0$）で 1，面内（$\\theta=\\pi/2$）で $1/2$ だから比は $2:1$．直線加速では軸方向が 0 だったのと対照的に，円運動では軸方向が最も強い．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "電気力線の折れ目から放射場 $\\propto 1/r$ と $\\sin\\theta$ 依存性が出る．同じ $\\sin^2$ 分布でも加速度方向が回転すると平均分布は $(1+\\cos^2\\theta)/2$ に変わる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Larmorの公式",
+   "放射場",
+   "双極放射",
+   "角度分布",
+   "円運動"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-101",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 2,
+  "minutes": 30,
+  "theme": "放射減衰と古典的自然幅",
+  "topic": "放射減衰と古典的自然幅",
+  "statement": {
+   "tex": "質量 $m$，電荷 $-e$ の電子が復元力 $-m\\omega_0^2x$ を受けて $x$ 軸上で振動している．放射によるエネルギー損失は 1 周期あたりわずかで，振幅はゆっくり減少するとする．Larmor の公式 $P=\\dfrac{e^2\\ddot x^2}{6\\pi\\varepsilon_0c^3}$ を用いよ．\n\\begin{enumerate}\n\\item 時間平均したエネルギー $W$ が $W(t)=W(0)e^{-\\Gamma t}$ と減衰することを示し，$\\Gamma$ を求めよ．波長 $600\\ \\mathrm{nm}$ に相当する $\\omega_0$ に対し，$\\Gamma$，寿命 $1/\\Gamma$，および $Q=\\omega_0/\\Gamma$ を数値で求めよ．\n\\item 放射反作用力として $F=m\\tau_0\\dddot x$（$\\tau_0=\\dfrac{e^2}{6\\pi\\varepsilon_0mc^3}$）を採用すると，ほぼ調和振動する運動に対してこれが摩擦力 $-m\\Gamma\\dot x$ と同等になることを示せ．\n\\item 減衰振動 $x=Ae^{-\\Gamma t/2}\\cos\\omega_0t\\ (t\\ge0)$ から放出される光のスペクトルの半値全幅 $\\Delta\\omega$ を求め，これを波長幅 $\\Delta\\lambda$ に換算せよ．$\\Delta\\lambda$ が $\\omega_0$ によらない定数になることを示し，古典電子半径 $r_e=\\dfrac{e^2}{4\\pi\\varepsilon_0mc^2}$ を用いて表して数値を求めよ．\n\\end{enumerate}\n（$e=1.602\\times10^{-19}\\ \\mathrm{C}$，$m=9.109\\times10^{-31}\\ \\mathrm{kg}$，$\\varepsilon_0=8.854\\times10^{-12}\\ \\mathrm{F/m}$，$c=2.998\\times10^8\\ \\mathrm{m/s}$，$r_e=2.818\\times10^{-15}\\ \\mathrm{m}$）"
+  },
+  "answer": {
+   "tex": "(1) $\\Gamma=\\dfrac{e^2\\omega_0^2}{6\\pi\\varepsilon_0mc^3}\\approx6.2\\times10^7\\ \\mathrm{s^{-1}}$，$1/\\Gamma\\approx1.6\\times10^{-8}\\ \\mathrm{s}$，$Q\\approx5.1\\times10^7$．\n(2) 証明（解説参照）．\n(3) $\\Delta\\omega=\\Gamma$，$\\Delta\\lambda=\\dfrac{e^2}{3\\varepsilon_0mc^2}=\\dfrac{4\\pi}{3}r_e\\approx1.18\\times10^{-14}\\ \\mathrm{m}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 0 次近似 $x=A\\cos\\omega_0t$ で $W=\\frac12m\\omega_0^2A^2$，$\\ddot x=-\\omega_0^2A\\cos\\omega_0t$．周期より長く振幅変化より短い時間で平均すると $\\langle\\cos^2\\rangle=1/2$ より\n\\[ \\frac{dW}{dt}=-\\frac{e^2\\omega_0^4A^2}{12\\pi\\varepsilon_0c^3}=-\\frac{e^2\\omega_0^2}{6\\pi\\varepsilon_0mc^3}W\\equiv-\\Gamma W. \\]\nよって $W=W(0)e^{-\\Gamma t}$，振幅は $e^{-\\Gamma t/2}$．$\\omega_0=2\\pi c/\\lambda=3.14\\times10^{15}\\ \\mathrm{s^{-1}}$ を代入して $\\Gamma\\approx6.2\\times10^7\\ \\mathrm{s^{-1}}$，$1/\\Gamma\\approx16\\ \\mathrm{ns}$，$Q=\\omega_0/\\Gamma\\approx5.1\\times10^7$．$Q\\gg1$ なのでゆっくり減衰の仮定は妥当．\n\\item $x\\simeq A\\cos(\\omega_0t+\\delta)$ に対しては $\\dddot x=-\\omega_0^2\\dot x$．したがって $F=m\\tau_0\\dddot x=-m\\tau_0\\omega_0^2\\dot x=-m\\Gamma\\dot x$．実際，この摩擦力の仕事率の平均 $-m\\Gamma\\langle\\dot x^2\\rangle=-\\Gamma W$ は (1) に一致する．\n\\item $t\\ge0$ で $x=\\mathrm{Re}\\,Ae^{(-\\Gamma/2+i\\omega_0)t}$ の Fourier 変換は $\\omega\\simeq\\omega_0$ 付近で $\\propto 1/[\\Gamma/2-i(\\omega-\\omega_0)]$，パワースペクトルは\n\\[ |\\tilde x(\\omega)|^2\\propto\\frac1{(\\omega-\\omega_0)^2+(\\Gamma/2)^2} \\]\nの Lorentz 型で，半値全幅 $\\Delta\\omega=\\Gamma$．$\\lambda=2\\pi c/\\omega$ より $|\\Delta\\lambda|=2\\pi c\\,\\Delta\\omega/\\omega_0^2$ だから\n\\[ \\Delta\\lambda=\\frac{2\\pi c}{\\omega_0^2}\\cdot\\frac{e^2\\omega_0^2}{6\\pi\\varepsilon_0mc^3}=\\frac{e^2}{3\\varepsilon_0mc^2}=\\frac{4\\pi}{3}r_e\\approx1.18\\times10^{-14}\\ \\mathrm{m}. \\]\n$\\omega_0$ が消えて，古典的自然幅は波長で測るとすべての線で共通の値になる．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "放射減衰率 $\\Gamma\\propto\\omega_0^2$ は放射反作用力 $m\\tau_0\\dddot x$ と同等で，波長幅に直すと $\\omega_0$ が消えて普遍的な $\\frac{4\\pi}{3}r_e$ になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "放射減衰",
+   "Abraham-Lorentz力",
+   "自然幅",
+   "Lorentz型スペクトル",
+   "古典電子半径"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-102",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 2,
+  "minutes": 25,
+  "theme": "古典的な放射寿命 τ = 3ħc³/(ke²a₀²ω³)：500 nm で 69 ns，超放射は N 倍速い",
+  "topic": "古典的な放射寿命 τ = 3ħc³/(ke²a₀²ω³)：500 nm で 69 ns，超放射は N 倍速い",
+  "statement": {
+   "tex": "振幅 $p=ea_0$（$a_0=0.1$ nm）で振動する双極子の平均放射電力は $W=\\frac{k}{3c^3}p^2\\omega^4$ である．\n\\begin{enumerate}\n\\item 光子1個のエネルギーを放射する時間を求めよ．\n\\item $\\lambda=500$ nm の値を求めよ．\n\\item $N$ 個が同位相で放射するとき，電力とパルスの長さがどう変わるか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\tau=\\frac{3\\hbar c^3}{ke^2a_0^2\\omega^3}$　(2) $69$ ns　(3) 電力 $\\propto N^2$，長さ $\\tau/N$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) 場が $N$ 倍，電力が $N^2$ 倍．"
+   }
+  ],
+  "idea": {
+   "tex": "古典的な見積もりでも原子の寿命の桁が出る．原題の波長を変え，超放射を比べさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "双極子放射",
+   "放射寿命",
+   "超放射"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-103",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 2,
+  "minutes": 30,
+  "theme": "100 km の将来加速器：50 TeV の陽子に 10.5 T，放射損失は 1周 3.1 MeV，飛行時間で 3 GeV/c の陽子と K を分けるには 0.79 m",
+  "topic": "100 km の将来加速器：50 TeV の陽子に 10.5 T，放射損失は 1周 3.1 MeV，飛行時間で 3 GeV/c の陽子と K を分けるには 0.79 m",
+  "statement": {
+   "tex": "周長 $100$ km の円形加速器で $50$ TeV の陽子を回す．\n\\begin{enumerate}\n\\item 必要な磁場を求めよ．\n\\item 陽子1個の放射電力 $\\frac{e^2c\\gamma^4}{6\\pi\\varepsilon_0R^2}$ と1周のエネルギー損失を求めよ．\n\\item $1.0\\times10^{11}$ 個の束が $10400$ 個あるときの全放射電力を求めよ．\n\\item $3.0$ GeV/$c$ の陽子と K 中間子を，分解能 $30$ ps の3倍の時間差で分ける飛行距離を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $10.5$ T　(2) $1.5\\times10^{-9}$ W，$3.1$ MeV　(3) $1.5$ MW　(4) $0.79$ m"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(4) $\\Delta t=\\frac lc\\left(\\sqrt{1+\\frac{m_p^2}{p^2}}-\\sqrt{1+\\frac{m_K^2}{p^2}}\\right)$．"
+   }
+  ],
+  "idea": {
+   "tex": "エネルギーを上げると磁場と放射が問題になる．原題の LHC を次の世代の加速器にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "シンクロトロン放射",
+   "加速器",
+   "飛行時間"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "EM-06-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -3906,6 +4832,1037 @@
   }
  },
  {
+  "id": "EM-06-104",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 3,
+  "minutes": 35,
+  "theme": "遅延ポテンシャルによる半波長アンテナの放射抵抗",
+  "topic": "遅延ポテンシャルによる半波長アンテナの放射抵抗",
+  "statement": {
+   "tex": "局在した電流分布 $\\mathbf J(t,\\mathbf y)$ による遠方場（$r=|\\mathbf x|\\to\\infty$）は，遅延時刻 $t_{\\rm ret}=t-|\\mathbf x-\\mathbf y|/c\\approx t-r/c+\\hat{\\mathbf x}\\cdot\\mathbf y/c$ を用いて\n\\[ \\mathbf E\\approx\\frac{\\mu_0}{4\\pi r}\\,\\hat{\\mathbf x}\\times\\left(\\hat{\\mathbf x}\\times\\int d^3y\\,\\dot{\\mathbf J}(t_{\\rm ret},\\mathbf y)\\right),\\qquad \\mathbf B=\\frac1c\\hat{\\mathbf x}\\times\\mathbf E \\]\nと書ける（双極子近似は用いない）．$z$ 軸上 $-\\lambda/4<z<\\lambda/4$ に置かれた細い導線（中央給電の半波長アンテナ）に定在波電流\n\\[ I(z,t)=I_0\\cos(kz)\\cos\\omega t,\\qquad k=\\omega/c=2\\pi/\\lambda \\]\nが流れているとする．\n\\begin{enumerate}\n\\item 遠方の電場の振幅が $|\\mathbf E|=\\dfrac{\\mu_0cI_0}{2\\pi r}\\,\\dfrac{\\cos\\left(\\frac\\pi2\\cos\\theta\\right)}{\\sin\\theta}$ となることを示せ（$\\theta$ は $z$ 軸からの角度）．\n\\item 時間平均した放射電力の角度分布 $\\langle dP/d\\Omega\\rangle$ と全放射電力 $\\langle P\\rangle$ を求め，$\\langle P\\rangle=\\frac12R_{\\rm rad}I_0^2$ で定義される放射抵抗 $R_{\\rm rad}$ を $C=\\int_0^\\pi\\frac{\\cos^2(\\frac\\pi2\\cos\\theta)}{\\sin\\theta}d\\theta\\approx1.219$ を用いて数値で答えよ．\n\\item 同じ $I_0$ で長さ $\\ell\\ll\\lambda$ の短いアンテナ（電流が一様 $I_0\\cos\\omega t$）の放射抵抗 $R=\\frac{2\\pi}{3}\\sqrt{\\mu_0/\\varepsilon_0}\\,(\\ell/\\lambda)^2$ と比べ，半波長アンテナで双極子近似が使えない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $\\left\\langle\\dfrac{dP}{d\\Omega}\\right\\rangle=\\dfrac{\\mu_0cI_0^2}{8\\pi^2}\\dfrac{\\cos^2(\\frac\\pi2\\cos\\theta)}{\\sin^2\\theta}$，$\\langle P\\rangle=\\dfrac{\\mu_0cI_0^2}{4\\pi}C$，$R_{\\rm rad}=\\dfrac{\\mu_0cC}{2\\pi}\\approx73\\,\\Omega$．　(3) アンテナ長が波長と同程度で，位相因子 $e^{ikz\\cos\\theta}$ を1と置けないため．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 複素表示 $I=I_0\\cos(kz)e^{-i\\omega t}$ を用いる．$\\dot{\\mathbf J}$ の積分は $\\hat{\\mathbf z}\\int dz\\,(-i\\omega)I_0\\cos(kz)e^{-i\\omega(t-r/c+z\\cos\\theta/c)}$．\n\\[ \\int_{-\\lambda/4}^{\\lambda/4}\\cos(kz)e^{-ikz\\cos\\theta}dz=\\frac{2\\cos\\left(\\frac\\pi2\\cos\\theta\\right)}{k\\sin^2\\theta} \\]\n（$\\cos kz=\\frac12(e^{ikz}+e^{-ikz})$ と分けて積分し，$kz=\\pm\\pi/2$ を代入すると得られる）．$|\\hat{\\mathbf x}\\times(\\hat{\\mathbf x}\\times\\hat{\\mathbf z})|=\\sin\\theta$ だから\n\\[ |\\mathbf E|=\\frac{\\mu_0}{4\\pi r}\\,\\omega I_0\\,\\frac{2\\cos(\\frac\\pi2\\cos\\theta)}{k\\sin^2\\theta}\\sin\\theta=\\frac{\\mu_0cI_0}{2\\pi r}\\frac{\\cos(\\frac\\pi2\\cos\\theta)}{\\sin\\theta}. \\]\n$\\mathbf E$ は $\\hat{\\boldsymbol\\theta}$ 方向．\n\n(2) $\\mathbf S=\\frac{1}{\\mu_0}\\mathbf E\\times\\mathbf B=\\frac{|\\mathbf E|^2}{\\mu_0c}\\hat{\\mathbf x}$，時間平均で因子 $\\frac12$：\n\\[ \\left\\langle\\frac{dP}{d\\Omega}\\right\\rangle=r^2\\langle S\\rangle=\\frac{\\mu_0cI_0^2}{8\\pi^2}\\frac{\\cos^2(\\frac\\pi2\\cos\\theta)}{\\sin^2\\theta}. \\]\n$d\\Omega=2\\pi\\sin\\theta\\,d\\theta$ で積分して $\\langle P\\rangle=\\frac{\\mu_0cI_0^2}{4\\pi}C$．よって $R_{\\rm rad}=\\frac{\\mu_0c}{2\\pi}C=60\\,\\Omega\\times C\\approx73.1\\,\\Omega$．\n\n(3) 短いアンテナでは $R\\approx789\\,\\Omega\\,(\\ell/\\lambda)^2$ で，$\\ell=\\lambda/10$ でも約 $8\\,\\Omega$ にすぎない．もし短いアンテナの式に $\\ell=\\lambda/2$ を代入すると約 $197\\,\\Omega$ となり大きく外れる．これは電流分布が一様でないことに加え，アンテナ両端からの寄与の位相差 $k\\ell\\cos\\theta/2\\sim\\frac\\pi2\\cos\\theta$ が $O(1)$ で，遅延時刻の $\\mathbf y$ 依存性（$e^{-ikz\\cos\\theta}$）を無視する双極子近似が成り立たないためである．実際，角度分布は $\\sin^2\\theta$ よりわずかに鋭く $\\cos^2(\\frac\\pi2\\cos\\theta)/\\sin^2\\theta$ となる．"
+   }
+  ],
+  "idea": {
+   "tex": "遅延時刻の源点依存性を残した遠方場公式を有限長アンテナに適用すると，角度分布と 73Ω の放射抵抗が得られる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "電磁気学",
+   "遅延ポテンシャル",
+   "放射",
+   "アンテナ",
+   "放射抵抗"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-105",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 3,
+  "minutes": 30,
+  "theme": "動く電荷面の放射と放射減衰",
+  "topic": "動く電荷面の放射と放射減衰",
+  "statement": {
+   "tex": "面電荷密度 $\\sigma\\ (>0)$ で一様に帯電した無限平面が $x=0$ にある．$t<0$ では静止していて，$t\\ge0$ では面内の $+y$ 方向に速度 $v(t)$ で運動する（面は $x=0$ にとどまる）．\n\\begin{enumerate}\n\\item 面がつくる電磁場は $x>0$ では $+x$ 向き，$x<0$ では $-x$ 向きに進む平面波であり，静磁場の面電流の結果を各瞬間に適用すると\n\\[ B_z(x,t)=\\mp\\frac{\\mu_0\\sigma}{2}v\\!\\left(t-\\frac{|x|}{c}\\right)\\quad(x\\gtrless0) \\]\nとなる．これに対応する電場 $\\boldsymbol E(x,t)$ を求めよ．また $v(t)=\\beta t$（$t\\ge0$）のとき，時刻 $t$ における $x>0$ 側の電場を $x$ の関数として答えよ．\n\\item 面が自分のつくる電場から受ける単位面積あたりの力を求め，その仕事率が両側へ放射される単位面積あたりの電力と等しいことを示せ．\n\\item 単位面積あたりの質量 $m_{\\rm s}$ の面に $t=0$ で瞬間的に速度 $v_0$ を与え，その後は外力を加えない．$v(t)$ と，最終的に放射される単位面積あたりの全エネルギーを求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\boldsymbol E=-\\dfrac{\\mu_0c\\sigma}{2}v\\!\\left(t-\\dfrac{|x|}{c}\\right)\\hat{\\boldsymbol y}$（両側とも）；$v=\\beta t$ なら $0<x<ct$ で $E_y=-\\dfrac{\\mu_0c\\sigma\\beta}{2}\\left(t-\\dfrac xc\\right)$，$x>ct$ で 0\n(2) $\\boldsymbol f=-\\dfrac{\\mu_0c\\sigma^2}{2}v\\,\\hat{\\boldsymbol y}$，仕事率 $-\\dfrac{\\mu_0c\\sigma^2v^2}{2}$ ＝ 放射電力（両側計）$\\dfrac{\\mu_0c\\sigma^2v^2}{2}$ の符号反転\n(3) $v=v_0e^{-t/\\tau}$，$\\tau=\\dfrac{2m_{\\rm s}}{\\mu_0c\\sigma^2}$；全放射エネルギー $\\dfrac12m_{\\rm s}v_0^2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $x>0$ を $+x$ に進む平面波では $\\boldsymbol B=\\frac1c\\hat{\\boldsymbol x}\\times\\boldsymbol E$．$\\boldsymbol E=E_y\\hat{\\boldsymbol y}$ とすると $B_z=E_y/c$，よって $E_y=cB_z=-\\frac{\\mu_0c\\sigma}{2}v(t-x/c)$．\n$x<0$ を $-x$ に進む波では $\\boldsymbol B=-\\frac1c\\hat{\\boldsymbol x}\\times\\boldsymbol E$ で $B_z=-E_y/c$，$B_z=+\\frac{\\mu_0\\sigma}2v$ より $E_y=-\\frac{\\mu_0c\\sigma}2v(t+x/c)$．両側とも電場は運動と逆向き．\n（$B_z$ の符号は，面電流 $\\boldsymbol K=\\sigma v\\hat{\\boldsymbol y}$ の場 $\\frac{\\mu_0}2\\boldsymbol K\\times\\hat{\\boldsymbol n}$，$\\hat{\\boldsymbol n}$ は面から観測点へ向く単位ベクトル，による．）\n$v=\\beta t$：遅延時刻 $t-x/c<0$（$x>ct$）ではまだ場が届いておらず 0．$0<x<ct$ では $E_y=-\\frac{\\mu_0c\\sigma\\beta}{2}(t-x/c)$ で，面から波面 $x=ct$ に向かって直線的に 0 まで減少する．\n(2) 面の位置の電場 $E_y(0,t)=-\\frac{\\mu_0c\\sigma}2v(t)$（面の両側で等しい）．単位面積あたりの力 $f_y=\\sigma E_y=-\\frac{\\mu_0c\\sigma^2}{2}v$（速度に比例する抵抗力）．その仕事率は $f_yv=-\\frac{\\mu_0c\\sigma^2}{2}v^2$．\n片側の放射強度 $S=\\frac{EB}{\\mu_0}=\\frac{cB^2}{\\mu_0}=\\frac{\\mu_0c\\sigma^2v^2}{4}$，両側で $\\frac{\\mu_0c\\sigma^2v^2}{2}$．面が失う（あるいは外力が補う）仕事率と放射電力がちょうど等しい．\n(3) $m_{\\rm s}\\dot v=-\\frac{\\mu_0c\\sigma^2}{2}v$ より $v=v_0e^{-t/\\tau}$，$\\tau=\\frac{2m_{\\rm s}}{\\mu_0c\\sigma^2}$．全放射エネルギー $\\int_0^\\infty\\frac{\\mu_0c\\sigma^2}{2}v_0^2e^{-2t/\\tau}dt=\\frac{\\mu_0c\\sigma^2v_0^2}{2}\\cdot\\frac\\tau2=\\frac12m_{\\rm s}v_0^2$ で，運動エネルギーがすべて放射される．"
+   }
+  ],
+  "idea": {
+   "tex": "動く電荷面は遅延した面電流の場を両側に放射し，自分の放射場から速度に比例する抵抗力（放射減衰）を受ける．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "電磁波の発生",
+   "電荷面",
+   "遅延",
+   "放射減衰",
+   "ポインティングベクトル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-106",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 3,
+  "minutes": 35,
+  "theme": "2枚の振動電荷面による一方向放射",
+  "topic": "2枚の振動電荷面による一方向放射",
+  "statement": {
+   "tex": "面電荷密度 $\\sigma$ の無限平面 2 枚が $x=0$ と $x=D$ に平行に置かれ，それぞれ外力によって面内の $y$ 方向に速度\n\\[ v_1(t)=v_0\\cos\\omega t,\\qquad v_2(t)=v_0\\cos(\\omega t+\\phi) \\]\nで振動させられている．$x=x_j$ の面がつくる電場は\n\\[ \\boldsymbol E_j(x,t)=-\\frac{\\mu_0c\\sigma}{2}\\,v_j\\!\\left(t-\\frac{|x-x_j|}{c}\\right)\\hat{\\boldsymbol y} \\]\nで与えられる（両側に進む平面波）．波長を $\\lambda=2\\pi c/\\omega$ とし，$D=\\lambda/4$ とする．\n\\begin{enumerate}\n\\item $x<0$ の領域に放射がまったく出ないような $\\phi$（$-\\pi<\\phi\\le\\pi$）を求めよ．\n\\item (1) のとき，$x>D$ の領域の時間平均放射強度を求め，1枚の面だけが振動するときの片側の強度 $I_1$ の何倍か答えよ．2枚の面が放射する全電力は，各面が単独で放射する場合の和と比べてどうか．\n\\item (1) のとき，各面を動かしている外力が単位面積あたりにする平均仕事率をそれぞれ求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\phi=-\\pi/2$（面2が4分の1周期遅れる）\n(2) $\\dfrac{\\mu_0c\\sigma^2v_0^2}{2}=4I_1$（$I_1=\\mu_0c\\sigma^2v_0^2/8$）；全電力は単独の場合の和 $4I_1$ と等しい\n(3) 面1：$0$（瞬間的にも 0），面2：$\\dfrac{\\mu_0c\\sigma^2v_0^2}{2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$kD=2\\pi D/\\lambda=\\pi/2$．\n(1) $x<0$ では $v_1(t+x/c)=v_0\\cos(\\omega t+kx)$，$v_2(t-(D-x)/c)=v_0\\cos(\\omega t+kx-kD+\\phi)$．相対位相 $\\phi-kD=\\phi-\\pi/2$ が $\\pm\\pi$ なら完全に打ち消すので $\\phi=-\\pi/2$．\n(2) $x>D$ では $v_1(t-x/c)=v_0\\cos(\\omega t-kx)$，$v_2(t-(x-D)/c)=v_0\\cos(\\omega t-kx+kD+\\phi)$，相対位相 $kD+\\phi=0$ で強め合い，$E_y=-\\mu_0c\\sigma v_0\\cos(\\omega t-kx)$．強度 $\\langle E^2\\rangle/(\\mu_0c)=\\frac{(\\mu_0c\\sigma v_0)^2}{2\\mu_0c}=\\frac{\\mu_0c\\sigma^2v_0^2}{2}$．\n1枚だけなら振幅が半分で $I_1=\\frac{\\mu_0c\\sigma^2v_0^2}{8}$，よって $4I_1$．全放射は右側の $4I_1$ のみで，単独の2枚（各 $2I_1$）の和 $4I_1$ と等しい．干渉はエネルギーを消すのではなく，向きを振り分けるだけである．\n(3) 外力は面の電荷が受ける電場の力に逆らう（面の質量は無視できるとすれば外力 $=-\\sigma\\boldsymbol E$）ので，仕事率は $-\\sigma v_jE_y(x_j)$．\n面1の位置：$E_y(0)=-\\frac{\\mu_0c\\sigma}2[v_1(t)+v_2(t-D/c)]$，$v_2(t-D/c)=v_0\\cos(\\omega t-\\pi/2-\\pi/2)=-v_0\\cos\\omega t$ なので $E_y(0)=0$．面1を動かす外力は常に仕事をしない．\n面2の位置：$v_2(t)+v_1(t-D/c)=v_0[\\cos(\\omega t-\\pi/2)+\\cos(\\omega t-\\pi/2)]=2v_0\\sin\\omega t$，$E_y(D)=-\\mu_0c\\sigma v_0\\sin\\omega t$．仕事率 $\\sigma v_0\\sin\\omega t\\cdot\\mu_0c\\sigma v_0\\sin\\omega t$ の平均は $\\frac{\\mu_0c\\sigma^2v_0^2}{2}$．\n両者の和は (2) の全放射電力に等しく，エネルギー保存が成り立つ．面1の放射場は面2の位置で面2を「押す」形で働き，放射のためのエネルギーをすべて面2の外力が供給している．"
+   }
+  ],
+  "idea": {
+   "tex": "4分の1波長離れた2つの源を4分の1周期ずらすと一方向放射となる．放射の総量は変わらないが，エネルギーを供給する源が偏る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $\\phi$：-π/2\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "電磁波",
+   "干渉",
+   "放射",
+   "アンテナアレイ",
+   "エネルギー保存"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-107",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 3,
+  "minutes": 30,
+  "theme": "円運動電荷の放射の偏光と角分布",
+  "topic": "円運動電荷の放射の偏光と角分布",
+  "statement": {
+   "tex": "電荷 $q$ の粒子が $\\boldsymbol r(t)=(\\alpha\\cos\\beta t,\\ \\alpha\\sin\\beta t,\\ ut)$ に沿ってらせん運動する（$\\alpha\\beta\\ll c$，$u\\ll c$）．遠方の観測点は粒子から見て $z$ 軸と角 $\\theta$ をなす $xz$ 面内の方向にある．双極子近似（ラーモア放射）を用いよ．\n\\begin{enumerate}\n\\item 観測される放射電場の偏光楕円の短軸/長軸の比，およびストークスパラメータの比 $V/I$（円偏光度）を $\\theta$ で表せ．\n\\item 時間平均した放射強度の角分布を求め，$z$ 軸正方向を中心とする半頂角 $60^\\circ$ の円錐内に放射される電力の割合を求めよ．\n\\item $u$ による 1 次のドップラー効果を考える．$+z$ 方向と $-z$ 方向の観測者が受ける周波数の比を $u/c$ の 1 次まで求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 軸比 $|\\cos\\theta|$，$V/I=2\\cos\\theta/(1+\\cos^2\\theta)$ (2) $\\propto1+\\cos^2\\theta$，割合 $19/64$ (3) $\\nu_+/\\nu_-\\approx1+2u/c$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 加速度は $\\boldsymbol a=-\\alpha\\beta^2(\\cos\\beta t,\\sin\\beta t,0)$（$z$ 方向は等速なので寄与しない）．遠方電場は $\\boldsymbol E\\propto\\hat n\\times(\\hat n\\times\\boldsymbol a)$，すなわち $\\boldsymbol a$ の $\\hat n$ に垂直な成分に比例する．$\\hat n=(\\sin\\theta,0,\\cos\\theta)$ に垂直な単位ベクトルとして $\\boldsymbol e_1=(\\cos\\theta,0,-\\sin\\theta)$，$\\boldsymbol e_2=(0,1,0)$ を取ると\n\\[ \\boldsymbol a\\cdot\\boldsymbol e_1=-\\alpha\\beta^2\\cos\\theta\\cos\\beta t,\\quad \\boldsymbol a\\cdot\\boldsymbol e_2=-\\alpha\\beta^2\\sin\\beta t. \\]\n位相差 $90^\\circ$，振幅比 $|\\cos\\theta|:1$ の楕円偏光なので，軸比は $|\\cos\\theta|$．複素振幅 $(E_1,E_2)\\propto(\\cos\\theta,i)$ より $I\\propto1+\\cos^2\\theta$，$V=2\\,\\mathrm{Im}(E_1^*E_2)\\propto2\\cos\\theta$，よって $V/I=2\\cos\\theta/(1+\\cos^2\\theta)$．$\\theta=0$ で円偏光，$\\theta=\\pi/2$ で直線偏光，$\\theta>\\pi/2$ では回転の向きが逆になる．\n\n(2) 強度は $|E_1|^2+|E_2|^2$ の時間平均に比例し $\\propto\\frac12(1+\\cos^2\\theta)$．この結果は観測点の方位角によらない．$x=\\cos\\theta$ として\n\\[ \\frac{\\int_{1/2}^{1}(1+x^2)dx}{\\int_{-1}^{1}(1+x^2)dx}=\\frac{\\tfrac12+\\tfrac{7}{24}}{\\tfrac83}=\\frac{19/24}{8/3}=\\frac{19}{64}\\approx0.297. \\]\n\n(3) 放射源が観測者へ速度成分 $u\\cos\\theta$ で近づくので，非相対論的ドップラー効果により $\\nu(\\theta)=\\nu_0/(1-u\\cos\\theta/c)$，$\\nu_0=\\beta/2\\pi$．よって $\\nu_+/\\nu_-=(1+u/c)/(1-u/c)\\approx1+2u/c$．"
+   }
+  ],
+  "idea": {
+   "tex": "円運動の双極子を斜めから見ると，射影で楕円偏光になり，軸比は cosθ に等しい．強度は 1+cos²θ の分布になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラーモア放射",
+   "円偏光",
+   "ストークスパラメータ",
+   "角分布",
+   "ドップラー効果"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-108",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 3,
+  "minutes": 30,
+  "theme": "急停止する電荷の場：外挿位置と放射殻",
+  "topic": "急停止する電荷の場：外挿位置と放射殻",
+  "statement": {
+   "tex": "点電荷 $q$ が $t<0$ では $x$ 軸上を一定速度 $v=\\beta c$ で運動し（位置 $(vt,0,0)$），$t=0$ に原点で瞬間的に停止してその後は静止し続ける．観測者は点 $P=(0,y_0,0)$（$y_0>0$）にいる．$\\gamma=1/\\sqrt{1-\\beta^2}$ とする．リエナール–ヴィーヘルトの電場\n\\[ \\boldsymbol E(\\boldsymbol r,t)=\\frac{q}{4\\pi\\varepsilon_0}\\frac{\\mathcal R}{(\\boldsymbol{\\mathcal R}\\cdot\\boldsymbol u)^3}\\Big[(c^2-v^2)\\boldsymbol u+\\boldsymbol{\\mathcal R}\\times(\\boldsymbol u\\times\\boldsymbol a)\\Big],\\quad \\boldsymbol{\\mathcal R}=\\boldsymbol r-\\boldsymbol r_p(t_r),\\ \\boldsymbol u=c\\hat{\\boldsymbol{\\mathcal R}}-\\boldsymbol v(t_r) \\]\nを用いてよい．\n\\begin{enumerate}\n\\item $0<t<y_0/c$ の時刻に $P$ で観測される電場について，遅延時刻 $t_r$ を求めて $t_r<0$ であることを確かめ，$\\boldsymbol E$ が「電荷が停止しなかった場合の現在位置」$(vt,0,0)$ から $P$ へ向かう向きを持つことを示せ．\n\\item $t\\to y_0/c$ の直前と直後の $P$ における電場 $\\boldsymbol E_-$，$\\boldsymbol E_+$ を求め，$E_{+,y}/E_{-,y}$ を求めよ．\n\\item 直前の磁場 $\\boldsymbol B_-$ を求めよ．時刻 $t$ に半径 $ct$ の球殻（停止の情報の先頭）が $P$ を通過する．殻の外向き法線を $\\hat{\\boldsymbol n}$，跳びを $\\Delta\\boldsymbol X=\\boldsymbol X_+-\\boldsymbol X_-$ とするとき，$P$ で $\\hat{\\boldsymbol n}\\times\\Delta\\boldsymbol E=c\\,\\Delta\\boldsymbol B$ が成り立つことを確かめよ．また $\\hat{\\boldsymbol n}\\cdot\\Delta\\boldsymbol E\\neq0$ であることがガウスの法則と矛盾しない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $t_r=\\gamma^2\\Big(t-\\sqrt{\\beta^2t^2+\\dfrac{y_0^2}{\\gamma^2c^2}}\\Big)<0$，$\\boldsymbol E=\\dfrac{q}{4\\pi\\varepsilon_0}\\dfrac{\\gamma\\,\\boldsymbol s}{(\\gamma^2s_x^2+s_y^2)^{3/2}}$，$\\boldsymbol s=(-vt,\\,y_0,\\,0)$．　(2) $\\boldsymbol E_-=\\dfrac{q}{4\\pi\\varepsilon_0\\gamma^2y_0^2}(-\\beta,1,0)$，$\\boldsymbol E_+=\\dfrac{q}{4\\pi\\varepsilon_0y_0^2}(0,1,0)$，$E_{+,y}/E_{-,y}=\\gamma^2$．　(3) $\\boldsymbol B_-=\\dfrac{q\\beta}{4\\pi\\varepsilon_0c\\gamma^2y_0^2}\\hat{\\boldsymbol z}$，$\\boldsymbol B_+=0$．$\\hat{\\boldsymbol n}\\times\\Delta\\boldsymbol E=-\\Delta E_x\\hat{\\boldsymbol z}=c\\Delta\\boldsymbol B$ が成立．法線成分の跳びは殻上のデルタ関数的な放射パルス（接線方向の場）の面発散で補われる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $t_r<0$ と仮定すると $c(t-t_r)=\\sqrt{v^2t_r^2+y_0^2}$．2乗して $(c^2-v^2)t_r^2-2c^2tt_r+c^2t^2-y_0^2=0$，物理的な根（$t_r<t$）は\n\\[ t_r=\\gamma^2\\Big(t-\\sqrt{\\beta^2t^2+y_0^2/(\\gamma^2c^2)}\\Big). \\]\n$0<t<y_0/c$ なら $t^2(1-\\beta^2)<y_0^2/c^2$ すなわち $t<\\sqrt{\\beta^2t^2+y_0^2/(\\gamma^2c^2)}$ なので $t_r<0$（仮定と整合）．$t_r$ では加速度 $0$ なので $\\boldsymbol E=\\dfrac{q}{4\\pi\\varepsilon_0}\\dfrac{\\mathcal R(c^2-v^2)}{(\\boldsymbol{\\mathcal R}\\cdot\\boldsymbol u)^3}\\boldsymbol u$．ここで $\\mathcal R\\boldsymbol u=c\\boldsymbol{\\mathcal R}-\\mathcal R\\boldsymbol v=c[\\boldsymbol r-\\boldsymbol r_p(t_r)-\\boldsymbol v(t-t_r)]=c\\,\\boldsymbol s$，$\\boldsymbol s\\equiv\\boldsymbol r-\\boldsymbol v t=(-vt,y_0,0)$ であり，$\\boldsymbol s$ は外挿位置 $(vt,0,0)$ から $P$ へ向かうベクトルである．また $\\boldsymbol{\\mathcal R}=\\boldsymbol s+\\beta\\mathcal R\\hat{\\boldsymbol v}$ を2乗すると $(1-\\beta^2)\\mathcal R^2-2\\beta s_\\parallel\\mathcal R-s^2=0$（$s_\\parallel=\\boldsymbol s\\cdot\\hat{\\boldsymbol v}$）で，$\\boldsymbol{\\mathcal R}\\cdot\\boldsymbol u=c\\mathcal R-c\\beta(s_\\parallel+\\beta\\mathcal R)=c[(1-\\beta^2)\\mathcal R-\\beta s_\\parallel]=c\\sqrt{\\beta^2s_\\parallel^2+(1-\\beta^2)s^2}=cs\\sqrt{1-\\beta^2\\sin^2\\psi}$（$\\psi$ は $\\boldsymbol s$ と $\\boldsymbol v$ のなす角）．よって\n\\[ \\boldsymbol E=\\frac{q}{4\\pi\\varepsilon_0}\\frac{1-\\beta^2}{\\left[1-\\beta^2\\sin^2\\psi\\right]^{3/2}}\\frac{\\hat{\\boldsymbol s}}{s^2}=\\frac{q}{4\\pi\\varepsilon_0}\\frac{\\gamma\\boldsymbol s}{(\\gamma^2s_x^2+s_y^2)^{3/2}}, \\]\n$\\psi$ は $\\boldsymbol s$ と $\\boldsymbol v$ のなす角．向きは $\\boldsymbol s$，すなわち外挿位置から $P$ へ向かう．\n\n(2) 直前：$t=y_0/c$ で $s=(-\\beta y_0,y_0,0)$，$\\gamma^2s_x^2+s_y^2=y_0^2(\\gamma^2\\beta^2+1)=\\gamma^2y_0^2$ なので\n\\[ \\boldsymbol E_-=\\frac{q}{4\\pi\\varepsilon_0}\\frac{\\gamma y_0(-\\beta,1,0)}{\\gamma^3y_0^3}=\\frac{q}{4\\pi\\varepsilon_0\\gamma^2y_0^2}(-\\beta,1,0). \\]\n直後：$t>y_0/c$ では $t_r>0$ で電荷は原点に静止しているので通常のクーロン場 $\\boldsymbol E_+=\\dfrac{q}{4\\pi\\varepsilon_0y_0^2}\\hat{\\boldsymbol y}$．よって $E_{+,y}/E_{-,y}=\\gamma^2$．\n\n(3) 一様運動の場では $\\boldsymbol B=\\boldsymbol v\\times\\boldsymbol E/c^2$ なので $\\boldsymbol B_-=\\dfrac{v}{c^2}E_{-,y}\\hat{\\boldsymbol z}=\\dfrac{q\\beta}{4\\pi\\varepsilon_0c\\gamma^2y_0^2}\\hat{\\boldsymbol z}$，直後は静止電荷なので $\\boldsymbol B_+=0$．\n$P$ で $\\hat{\\boldsymbol n}=\\hat{\\boldsymbol y}$．跳びは\n\\[ \\Delta\\boldsymbol E=\\frac{q}{4\\pi\\varepsilon_0y_0^2}\\Big(\\frac{\\beta}{\\gamma^2},\\ 1-\\frac1{\\gamma^2},\\ 0\\Big),\\qquad \\Delta\\boldsymbol B=-\\frac{q\\beta}{4\\pi\\varepsilon_0c\\gamma^2y_0^2}\\hat{\\boldsymbol z}. \\]\n$\\hat{\\boldsymbol y}\\times\\Delta\\boldsymbol E=-\\Delta E_x\\hat{\\boldsymbol z}=-\\dfrac{q\\beta}{4\\pi\\varepsilon_0\\gamma^2y_0^2}\\hat{\\boldsymbol z}=c\\Delta\\boldsymbol B$．これは速さ $c$ で $\\hat{\\boldsymbol n}$ 方向に進む不連続面に対するファラデーの法則の条件（$\\boldsymbol X=\\boldsymbol X_-+\\Delta\\boldsymbol X\\,H(ct-r)$ を代入すると $\\nabla\\times\\boldsymbol E\\to-\\hat{\\boldsymbol n}\\times\\Delta\\boldsymbol E\\,\\delta$，$-\\partial_t\\boldsymbol B\\to-c\\Delta\\boldsymbol B\\,\\delta$）そのものである．\n一方 $\\hat{\\boldsymbol n}\\cdot\\Delta\\boldsymbol E=\\dfrac{q}{4\\pi\\varepsilon_0y_0^2}(1-\\gamma^{-2})\\neq0$ で，階段関数だけなら $\\nabla\\cdot\\boldsymbol E\\ni-\\hat{\\boldsymbol n}\\cdot\\Delta\\boldsymbol E\\,\\delta(r-ct)$ が残る．実際には瞬間停止の加速度場が殻上に $\\boldsymbol A_\\perp\\delta(r-ct)$（$\\boldsymbol A_\\perp$ は殻に接する向き）という放射パルスとして存在し，その発散 $\\nabla\\cdot(\\boldsymbol A_\\perp\\delta)=(\\nabla_s\\cdot\\boldsymbol A_\\perp)\\delta$（面発散）がちょうど法線成分の跳びを打ち消すので，電荷のない場所で $\\nabla\\cdot\\boldsymbol E=0$ が保たれる．電気力線は殻の中で接線方向に折れ曲がって内外をつなぐ（電気力線の「キンク」）．"
+   }
+  ],
+  "idea": {
+   "tex": "一様運動電荷の場は遅延位置ではなく外挿された現在位置から出る．急停止の情報は光速の殻として伝わり，殻の内外で場が $\\gamma^2$ 倍だけ食い違う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "リエナール-ヴィーヘルト",
+   "遅延時刻",
+   "一様運動電荷",
+   "制動放射",
+   "外挿位置",
+   "不連続面の接続条件"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-109",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 3,
+  "minutes": 30,
+  "theme": "回転磁気双極子の放射とスピンダウン（制動指数）",
+  "topic": "回転磁気双極子の放射とスピンダウン（制動指数）",
+  "statement": {
+   "tex": "磁気モーメントの大きさ $m_0$ の磁石が，モーメントを回転軸（$z$ 軸）に垂直に保ったまま角速度 $\\omega$ で回転している：$\\boldsymbol m(t)=m_0(\\cos\\omega t\\,\\hat{\\boldsymbol x}+\\sin\\omega t\\,\\hat{\\boldsymbol y})$．遠方（放射領域）の場は\n\\[ \\boldsymbol E=\\frac{\\mu_0}{4\\pi c\\,r}\\,\\hat{\\boldsymbol r}\\times\\ddot{\\boldsymbol m}(t-r/c),\\qquad \\boldsymbol B=\\frac1c\\hat{\\boldsymbol r}\\times\\boldsymbol E \\]\nで与えられるとしてよい．\n\\begin{enumerate}\n\\item 時間平均した放射の角分布 $\\langle dP/d\\Omega\\rangle$ を極角 $\\theta$ の関数として求め，$z$ 軸上と赤道面上の比を求めよ．また $z$ 軸上での偏光状態を答えよ．\n\\item 全放射パワー $P$ を求めよ．\n\\item この回転体（慣性モーメント $I$）は，放射が運ぶ角運動量 $dL/dt=P/\\omega$ だけ回転の角運動量を失う．初期角速度 $\\omega_0$ から $\\omega(t)$ を求め，制動指数 $n\\equiv\\omega\\ddot\\omega/\\dot\\omega^2$ を求めよ．また $\\omega\\ll\\omega_0$ となった時点で観測される $\\omega$ と $\\dot\\omega$ から経過時間を推定する式を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\left\\langle\\dfrac{dP}{d\\Omega}\\right\\rangle=\\dfrac{\\mu_0m_0^2\\omega^4}{32\\pi^2c^3}(1+\\cos^2\\theta)$，軸上：赤道面 $=2:1$．軸上は円偏光．　(2) $P=\\dfrac{\\mu_0m_0^2\\omega^4}{6\\pi c^3}$．　(3) $\\omega(t)=\\Big(\\omega_0^{-2}+\\dfrac{\\mu_0m_0^2}{3\\pi c^3I}t\\Big)^{-1/2}$，$n=3$，経過時間 $t\\simeq\\dfrac{\\omega}{2|\\dot\\omega|}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\ddot{\\boldsymbol m}=-\\omega^2\\boldsymbol m$，$|\\ddot{\\boldsymbol m}|=m_0\\omega^2$．ポインティングベクトルの大きさは $S=|\\boldsymbol E|^2/(\\mu_0c)$ なので\n\\[ \\frac{dP}{d\\Omega}=r^2S=\\frac{\\mu_0}{16\\pi^2c^3}\\big|\\hat{\\boldsymbol r}\\times\\ddot{\\boldsymbol m}\\big|^2=\\frac{\\mu_0}{16\\pi^2c^3}\\big[|\\ddot{\\boldsymbol m}|^2-(\\hat{\\boldsymbol r}\\cdot\\ddot{\\boldsymbol m})^2\\big]. \\]\n$\\hat{\\boldsymbol r}\\cdot\\ddot{\\boldsymbol m}=-m_0\\omega^2\\sin\\theta\\cos(\\omega t'-\\varphi)$ の2乗の時間平均は $\\tfrac12m_0^2\\omega^4\\sin^2\\theta$．よって\n\\[ \\left\\langle\\frac{dP}{d\\Omega}\\right\\rangle=\\frac{\\mu_0m_0^2\\omega^4}{16\\pi^2c^3}\\Big(1-\\frac{\\sin^2\\theta}{2}\\Big)=\\frac{\\mu_0m_0^2\\omega^4}{32\\pi^2c^3}(1+\\cos^2\\theta). \\]\n$\\theta=0$ で $2$，$\\theta=\\pi/2$ で $1$ に比例するので比は $2:1$．軸上 $(0,0,z_0)$ では $\\boldsymbol E=\\dfrac{\\mu_0m_0\\omega^2}{4\\pi cz_0}(\\sin\\omega t_r,\\,-\\cos\\omega t_r,\\,0)$（$t_r=t-z_0/c$）で，大きさ一定のまま角速度 $\\omega$ で回転する円偏光である（赤道面上では $\\hat{\\boldsymbol r}\\times\\ddot{\\boldsymbol m}$ が $\\hat{\\boldsymbol z}$ 方向のみで直線偏光）．\n\n(2) $\\int(1+\\cos^2\\theta)\\,d\\Omega=4\\pi(1+\\tfrac13)=\\tfrac{16\\pi}{3}$ より\n\\[ P=\\frac{\\mu_0m_0^2\\omega^4}{32\\pi^2c^3}\\cdot\\frac{16\\pi}{3}=\\frac{\\mu_0m_0^2\\omega^4}{6\\pi c^3}. \\]\n（位相が $90^\\circ$ ずれた直交する2つの振動双極子 $m_0\\cos\\omega t$ の放射 $\\mu_0m_0^2\\omega^4/(12\\pi c^3)$ の和になっている．）\n\n(3) $I\\dot\\omega=-P/\\omega=-\\dfrac{\\mu_0m_0^2}{6\\pi c^3}\\omega^3\\equiv-KI\\omega^3$．$\\dfrac{d}{dt}\\omega^{-2}=-2\\omega^{-3}\\dot\\omega=2K$ より\n\\[ \\omega(t)=\\big(\\omega_0^{-2}+2Kt\\big)^{-1/2},\\qquad 2K=\\frac{\\mu_0m_0^2}{3\\pi c^3I}. \\]\n$\\dot\\omega=-K\\omega^3$，$\\ddot\\omega=-3K\\omega^2\\dot\\omega=3K^2\\omega^5$ より $n=\\omega\\ddot\\omega/\\dot\\omega^2=3K^2\\omega^6/(K^2\\omega^6)=3$．\nまた $\\omega^{-2}-\\omega_0^{-2}=2Kt$ で，$\\omega\\ll\\omega_0$ なら $t\\simeq\\dfrac{1}{2K\\omega^2}=\\dfrac{\\omega}{2|\\dot\\omega|}$（$|\\dot\\omega|=K\\omega^3$ を用いた）．これがパルサーの「特性年齢」である．"
+   }
+  ],
+  "idea": {
+   "tex": "回転双極子は直交する2つの振動双極子の重ね合わせで，軸方向に円偏光を強く放射する．放射の角運動量 $P/\\omega$ による減速は $\\dot\\omega\\propto-\\omega^3$ を与え，制動指数3と特性年齢 $\\omega/2|\\dot\\omega|$ が従う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "磁気双極子放射",
+   "円偏光",
+   "角運動量放射",
+   "パルサー",
+   "制動指数",
+   "特性年齢"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-110",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 3,
+  "minutes": 30,
+  "theme": "作用のゲージ変化とアハラノフ・ボーム位相",
+  "topic": "作用のゲージ変化とアハラノフ・ボーム位相",
+  "statement": {
+   "tex": "電荷 $q$ の粒子のラグランジアン $L=\\tfrac12m\\dot{\\mathbf r}^2+q\\dot{\\mathbf r}\\cdot\\mathbf A-q\\phi$ に対し，ゲージ変換 $\\mathbf A\\to\\mathbf A+\\nabla\\chi$，$\\phi\\to\\phi-\\partial_t\\chi$ を考える．\n\\begin{enumerate}\n\\item 作用 $S=\\int_{t_1}^{t_2}L\\,dt$ の変化が $\\Delta S=q[\\chi(\\mathbf r_2,t_2)-\\chi(\\mathbf r_1,t_1)]$ となり，経路によらないことを示せ．\n\\item $z$ 軸に沿った無限に細いソレノイドが磁束 $\\Phi$ を閉じ込めている．ソレノイドの外では $\\mathbf B=0$ で，$\\mathbf A=\\dfrac{\\Phi}{2\\pi r}\\hat{\\boldsymbol\\varphi}$ と取れる．これが $\\chi=\\Phi\\varphi/(2\\pi)$ を用いて $\\mathbf A=\\nabla\\chi$ と書けることを示し，それにもかかわらず $\\mathbf A$ をゲージ変換で消せない理由を述べよ．同じ始点 $(-d,0)$ と終点 $(d,0)$ を，ソレノイド（原点）の上側と下側を通って結ぶ2つの経路について，$q\\int\\mathbf A\\cdot d\\mathbf l$ の差を求めよ．\n\\item 量子力学では経路の寄与は $e^{iS/\\hbar}$ で重なる．干渉縞がちょうど1本ずれる磁束を求め，電子と半径 1.0 μm のソレノイドの場合に必要な内部磁場の大きさを求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $\\chi$ は1価でない（一周で $\\Phi$ 増える）ため消せない；差は $q\\Phi$（上側−下側 $=-q\\Phi$）．　(3) $\\Phi=h/|q|\\approx4.14\\times10^{-15}$ Wb，$B\\approx1.3\\times10^{-3}$ T．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Delta L=q\\dot{\\mathbf r}\\cdot\\nabla\\chi+q\\partial_t\\chi=q\\dfrac{d\\chi(\\mathbf r(t),t)}{dt}$（全微分）．よって $\\Delta S=\\int_{t_1}^{t_2}q\\frac{d\\chi}{dt}dt=q[\\chi(\\mathbf r_2,t_2)-\\chi(\\mathbf r_1,t_1)]$ で，端点だけで決まる．したがってすべての経路の作用が同じだけずれ，運動方程式（作用の変分）は変わらない．\n\n(2) 円柱座標で $\\nabla\\chi=\\dfrac1r\\partial_\\varphi\\chi\\,\\hat{\\boldsymbol\\varphi}=\\dfrac{\\Phi}{2\\pi r}\\hat{\\boldsymbol\\varphi}=\\mathbf A$．しかし $\\chi$ は $\\varphi\\to\\varphi+2\\pi$ で $\\Phi$ だけ変わり，原点を囲む領域で1価関数ではない．1価なゲージ関数で $\\mathbf A$ を0にできるなら $\\oint\\mathbf A\\cdot d\\mathbf l=0$ のはずだが，ストークスの定理より $\\oint\\mathbf A\\cdot d\\mathbf l=\\Phi\\ne0$ なので不可能．\n上側の経路では $\\varphi$ が $\\pi\\to0$ と変化し $\\int\\mathbf A\\cdot d\\mathbf l=\\frac{\\Phi}{2\\pi}(0-\\pi)=-\\Phi/2$，下側では $\\varphi$ が $-\\pi\\to0$（$=\\pi\\to2\\pi$ として）と変化し $+\\Phi/2$．差は大きさ $\\Phi$，作用では $q\\Phi$．経路上の $\\mathbf B=0$ なので古典的な軌道は影響を受けないが，作用には差が残る．\n\n(3) 位相差 $q\\Phi/\\hbar$ が $2\\pi$ のとき縞が1本ずれる：$\\Phi=2\\pi\\hbar/|q|=h/|q|=6.626\\times10^{-34}/1.602\\times10^{-19}\\approx4.14\\times10^{-15}$ Wb．半径 $1.0\\ \\mu$m のソレノイドでは $B=\\Phi/(\\pi r^2)=4.14\\times10^{-15}/(3.14\\times10^{-12})\\approx1.3\\times10^{-3}$ T．"
+   }
+  ],
+  "idea": {
+   "tex": "ゲージ変換は作用を端点項だけずらすが，ゲージ関数が多価になる領域では経路の位相差として磁束が残り，古典的には見えない効果が量子干渉に現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ゲージ不変性",
+   "作用",
+   "ベクトルポテンシャル",
+   "アハラノフ・ボーム効果",
+   "磁束量子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-111",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 3,
+  "minutes": 30,
+  "theme": "円運動電荷の中心での厳密な場",
+  "topic": "円運動電荷の中心での厳密な場",
+  "statement": {
+   "tex": "ガウス単位系を用いる．電荷 $e$ が $xy$ 平面内で原点を中心とする半径 $R$ の円周上を，一定の角速度 $\\omega$（反時計回り，速さ $v=\\omega R$，$\\beta=v/c<1$）で運動している．リエナール–ヴィーヒェルトの場\n\\[ \\boldsymbol E=e\\frac{(\\boldsymbol n-\\boldsymbol\\beta)(1-\\beta^2)}{\\kappa^3\\mathcal R^2}+\\frac{e}{c}\\frac{\\boldsymbol n\\times\\{(\\boldsymbol n-\\boldsymbol\\beta)\\times\\dot{\\boldsymbol\\beta}\\}}{\\kappa^3\\mathcal R},\\quad \\kappa=1-\\boldsymbol n\\cdot\\boldsymbol\\beta,\\quad \\boldsymbol B=\\boldsymbol n\\times\\boldsymbol E \\]\n（右辺は遅延時刻で評価，$\\boldsymbol n$ は遅延位置から観測点への単位ベクトル，$\\mathcal R$ はその距離）を用いる．\n\\begin{enumerate}\n\\item 原点でのスカラーポテンシャル $\\phi$ を求め，時間によらないことを示せ．\n\\item 原点での電場 $\\boldsymbol E$ を，遅延位置での動径方向単位ベクトル $\\hat{\\boldsymbol r}_{\\rm ret}$ と接線方向 $\\hat{\\boldsymbol\\varphi}_{\\rm ret}$ で厳密に表せ．\n\\item 原点での磁場を求め，非相対論的なビオ–サバールの評価と比較せよ．また $\\boldsymbol E$ の向きは「現在の」電荷の位置から見るとどうなっているか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\phi=e/R$ (2) $\\boldsymbol E=-\\dfrac{e}{R^2}\\big[(1-\\beta^2)\\hat{\\boldsymbol r}_{\\rm ret}+\\beta\\hat{\\boldsymbol\\varphi}_{\\rm ret}\\big]$ (3) $\\boldsymbol B=\\dfrac{e\\beta}{R^2}\\hat z$（ビオ–サバールと厳密に一致）；遅延位置は現在位置より角度 $\\beta$ だけ遅れている"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 原点では $\\mathcal R=R$，$\\boldsymbol n=-\\hat{\\boldsymbol r}_{\\rm ret}$ で $\\boldsymbol\\beta\\perp\\boldsymbol n$，$\\kappa=1$．$\\phi=e/(\\kappa\\mathcal R)=e/R$ で一定．（$\\boldsymbol A=\\boldsymbol\\beta_{\\rm ret}e/R$ は回転する．）\n\\item 速度場：$e(\\boldsymbol n-\\boldsymbol\\beta)(1-\\beta^2)/R^2$．加速度は中心向き $\\dot{\\boldsymbol\\beta}=(v^2/Rc)\\boldsymbol n$．$(\\boldsymbol n-\\boldsymbol\\beta)\\times\\dot{\\boldsymbol\\beta}=-\\boldsymbol\\beta\\times\\dot{\\boldsymbol\\beta}$，$\\boldsymbol n\\times(-\\boldsymbol\\beta\\times\\dot{\\boldsymbol\\beta})=-[\\boldsymbol\\beta(\\boldsymbol n\\cdot\\dot{\\boldsymbol\\beta})-\\dot{\\boldsymbol\\beta}(\\boldsymbol n\\cdot\\boldsymbol\\beta)]=-\\boldsymbol\\beta\\,\\frac{v^2}{Rc}$．よって加速度場は $-\\dfrac{e}{cR}\\cdot\\dfrac{v^2}{Rc}\\boldsymbol\\beta=-\\dfrac{e\\beta^2}{R^2}\\boldsymbol\\beta$．合計\n\\[ \\boldsymbol E=\\frac{e}{R^2}\\big[(1-\\beta^2)\\boldsymbol n-(1-\\beta^2)\\boldsymbol\\beta-\\beta^2\\boldsymbol\\beta\\big]=\\frac{e}{R^2}\\big[(1-\\beta^2)\\boldsymbol n-\\boldsymbol\\beta\\big]. \\]\n$\\boldsymbol n=-\\hat{\\boldsymbol r}_{\\rm ret}$，$\\boldsymbol\\beta=\\beta\\hat{\\boldsymbol\\varphi}_{\\rm ret}$ を入れて答えを得る．$\\boldsymbol E=-\\nabla\\phi-\\frac1c\\partial_t\\boldsymbol A$ からも，$\\nabla\\phi$ の寄与が $(1-\\beta^2)$ 倍の動径成分，$-\\frac1c\\partial_t\\boldsymbol A$ が接線成分を与えることが確かめられる．\n\\item $\\boldsymbol B=\\boldsymbol n\\times\\boldsymbol E=\\boldsymbol n\\times(-e\\boldsymbol\\beta/R^2)=(-\\hat{\\boldsymbol r})\\times(-\\beta\\hat{\\boldsymbol\\varphi})e/R^2=e\\beta\\hat z/R^2$．ビオ–サバール $B=ev/(cR^2)$ と，$\\beta$ のすべての次数で一致する．遅延時刻は $t-R/c$ なので，遅延位置は現在位置より角度 $\\omega R/c=\\beta$ だけ手前．$\\boldsymbol E$ は $-\\hat{\\boldsymbol r}_{\\rm ret}$ から後ろ向き（$-\\hat{\\boldsymbol\\varphi}$）に傾いているので，現在位置からはさらに遅れた方向を向く．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "観測点が円運動の中心なら遅延距離が一定でκ=1となり，速度場と加速度場が組み合わさって磁場はビオ–サバールに厳密一致する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $\\phi$：e/R\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "リエナール-ヴィーヒェルト",
+   "遅延ポテンシャル",
+   "円運動",
+   "加速度場"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-112",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 3,
+  "minutes": 25,
+  "theme": "シンクロトロン冷却の有限時間性",
+  "topic": "シンクロトロン冷却の有限時間性",
+  "statement": {
+   "tex": "ガウス単位系を用いる．質量 $m$，電荷 $e$ の電子が一様磁場 $B$ に垂直な面内で円運動し，放射によってエネルギーを失う．各瞬間に円運動とみなしてよい（ローレンツ因子 $\\gamma$ は任意）．\n\\begin{enumerate}\n\\item 放射パワーが $P=\\dfrac{2e^4B^2}{3m^2c^3}(\\gamma^2-1)$ となることを示し，$d\\gamma/dt=-b(\\gamma^2-1)$ の $b$ を求めよ．\n\\item $\\gamma_0$ から $\\gamma_1$ まで減速する時間を求めよ．初期エネルギーをいくら大きくしても，$\\gamma_1$ に達する時間には上限があることを示せ．\n\\item $B=10^4\\ \\mathrm G$ のとき，$\\gamma_0\\to\\infty$ から $\\gamma=2$ に達する時間の上限を秒で求めよ（$e=4.80\\times10^{-10}$ esu，$m=9.11\\times10^{-28}$ g，$c=3.00\\times10^{10}$ cm/s）．非相対論領域での運動エネルギーの減衰率とも比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $b=\\dfrac{2e^4B^2}{3m^3c^5}$ (2) $t=\\dfrac{1}{2b}\\ln\\dfrac{(\\gamma_0-1)(\\gamma_1+1)}{(\\gamma_0+1)(\\gamma_1-1)}<\\dfrac1{2b}\\ln\\dfrac{\\gamma_1+1}{\\gamma_1-1}$ (3) 約 $2.8\\ \\mathrm s$（$1/2b\\approx2.6\\ \\mathrm s$ が非相対論での運動エネルギーの $e$ 倍減衰時間）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 相対論的ラーモア公式（加速度が速度に垂直）：$P=\\frac{2e^2}{3c^3}\\gamma^4a^2$．角振動数 $\\omega=eB/(\\gamma mc)$，$a=v\\omega$ より\n\\[ P=\\frac{2e^2}{3c^3}\\gamma^4\\frac{v^2e^2B^2}{\\gamma^2m^2c^2}=\\frac{2e^4B^2}{3m^2c^3}\\gamma^2\\beta^2=\\frac{2e^4B^2}{3m^2c^3}(\\gamma^2-1). \\]\n$mc^2\\dot\\gamma=-P$ より $b=2e^4B^2/(3m^3c^5)$．\n\\item $\\int d\\gamma/(\\gamma^2-1)=\\frac12\\ln\\frac{\\gamma-1}{\\gamma+1}$ なので\n\\[ t=\\frac{1}{2b}\\Big[\\ln\\frac{\\gamma_0-1}{\\gamma_0+1}-\\ln\\frac{\\gamma_1-1}{\\gamma_1+1}\\Big]. \\]\n$\\gamma_0\\to\\infty$ で第1項 $\\to0$，$t\\to t_{\\max}=\\frac1{2b}\\ln\\frac{\\gamma_1+1}{\\gamma_1-1}$ に収束．損失率が $\\gamma^2$ で増えるので，高エネルギー部分は一瞬で失われる．\n\\item $b=2(4.80\\times10^{-10})^4(10^4)^2/[3(9.11\\times10^{-28})^3(3.00\\times10^{10})^5]\\approx0.194\\ \\mathrm{s^{-1}}$，$1/2b\\approx2.58\\ \\mathrm s$．$t_{\\max}=2.58\\ln3\\approx2.8\\ \\mathrm s$．非相対論領域では $\\gamma-1=K/mc^2\\ll1$ で $\\dot K=-2bK$，すなわち運動エネルギーの減衰時間は $1/2b\\approx2.6\\ \\mathrm s$．任意の初期エネルギーから $\\gamma=2$ まで来る時間が，非相対論的減衰時間とほぼ同じ程度で済む．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "放射損失がγ²に比例するため，初期エネルギーを無限大にしても一定エネルギーまで冷える時間は有限に飽和する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $b$：2e^4B^2/(3m^3c^5)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "シンクロトロン放射",
+   "ラーモア公式",
+   "放射冷却"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-113",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 3,
+  "minutes": 30,
+  "theme": "直線電流の立ち上がりと誘導電場",
+  "topic": "直線電流の立ち上がりと誘導電場",
+  "statement": {
+   "tex": "ガウス単位系を用いる．$z$ 軸上の無限に長い細い導線（常に電気的に中性）に，電流 $I(t)$ が流れる．導線からの距離を $\\rho$ とする．\n\\begin{enumerate}\n\\item $I(t)=I_0\\,\\Theta(t)$（$t=0$ で突然 $I_0$ を流す）とする．遅延ポテンシャルから $ct>\\rho$ での $A_z$，$E_z$，$B_\\varphi$ を求めよ．\n\\item (1) で，固定した $\\rho$ での $B_\\varphi$ は静的な値 $2I_0/(c\\rho)$ に上下どちら側から近づくか．静的な値との差が 1\\% 以内になる時刻を $\\rho/c$ の何倍か求めよ．\n\\item 電流をゆっくり増やす $I(t)=I_0t/\\tau\\ (t>0)$ の場合の $E_z(\\rho,t)$ を求め，$ct\\gg\\rho$ での振る舞いを述べよ．これは無限に長い直線導線の自己インダクタンスについて何を意味するか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $A_z=\\dfrac{2I_0}{c}\\operatorname{arccosh}\\dfrac{ct}{\\rho}$，$E_z=-\\dfrac{2I_0}{c\\sqrt{c^2t^2-\\rho^2}}$，$B_\\varphi=\\dfrac{2I_0t}{\\rho\\sqrt{c^2t^2-\\rho^2}}$ (2) 上から；$t\\approx7.1\\,\\rho/c$ (3) $E_z=-\\dfrac{2I_0}{c^2\\tau}\\operatorname{arccosh}\\dfrac{ct}{\\rho}\\simeq-\\dfrac{2I_0}{c^2\\tau}\\ln\\dfrac{2ct}{\\rho}$；単位長さあたりのインダクタンスが時間とともに対数発散する"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $A_z(\\rho,t)=\\frac1c\\int_{-\\infty}^{\\infty}\\frac{I(t-R/c)}{R}dz$，$R=\\sqrt{\\rho^2+z^2}$．階段関数では $R<ct$ の範囲 $|z|<\\sqrt{c^2t^2-\\rho^2}$ だけが寄与し\n\\[ A_z=\\frac{2I_0}{c}\\int_0^{\\sqrt{c^2t^2-\\rho^2}}\\frac{dz}{\\sqrt{\\rho^2+z^2}}=\\frac{2I_0}{c}\\operatorname{arccosh}\\frac{ct}{\\rho}. \\]\n$\\phi=0$．$E_z=-\\frac1c\\partial_tA_z=-\\frac{2I_0}{c}\\frac{1}{\\sqrt{c^2t^2-\\rho^2}}$，$B_\\varphi=-\\partial_\\rho A_z=\\frac{2I_0}{c}\\frac{ct}{\\rho\\sqrt{c^2t^2-\\rho^2}}$．$ct<\\rho$ では場は 0．\n\\item $B_\\varphi/B_{\\rm static}=ct/\\sqrt{c^2t^2-\\rho^2}>1$ なので常に上から近づく（波面で発散し単調減少）．$ct/\\sqrt{c^2t^2-\\rho^2}=1.01$ を解くと $\\rho^2/c^2t^2=1-1/1.0201$，$t=\\rho/(c\\sqrt{0.0197})\\approx7.1\\,\\rho/c$．\n\\item 線形性により，ランプは階段の重ね合わせ $I=\\int_0^t(I_0/\\tau)\\Theta(t-t')dt'$．\n\\[ E_z=\\int_0^{t-\\rho/c}\\frac{I_0}{\\tau}\\Big(-\\frac{2}{c\\sqrt{c^2(t-t')^2-\\rho^2}}\\Big)dt'=-\\frac{2I_0}{c^2\\tau}\\operatorname{arccosh}\\frac{ct}{\\rho}. \\]\n$ct\\gg\\rho$ で $\\simeq-\\frac{2I_0}{c^2\\tau}\\ln\\frac{2ct}{\\rho}$．電流の変化率 $\\dot I=I_0/\\tau$ は一定なのに，導線上（$\\rho=a$）の逆起電力は単位長さあたり $\\frac{2\\dot I}{c^2}\\ln\\frac{2ct}{a}$ と対数的に増え続ける．単位長さあたりの実効インダクタンス $\\frac{2}{c^2}\\ln(2ct/a)$ は，場が到達した半径 $ct$ までの磁束で決まり，$t\\to\\infty$ で発散する（帰路のない無限直線導線のインダクタンスは定義できない）．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "因果律で場は半径ct内にしか存在しないため，静的には発散する無限直線導線のインダクタンスが時間とともに対数的に成長する形で現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "遅延ポテンシャル",
+   "因果律",
+   "自己インダクタンス",
+   "誘導電場"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-114",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 3,
+  "minutes": 35,
+  "theme": "鏡面近傍の双極子の放射率",
+  "topic": "鏡面近傍の双極子の放射率",
+  "statement": {
+   "tex": "ガウス単位系を用いる．完全導体平面 $z=0$ の上方 $z=h$ に，角振動数 $\\omega$（$k=\\omega/c$）で振動する電気双極子 $\\boldsymbol d_0e^{-i\\omega t}$ がある．自由空間での放射パワーを $P_0$ とし，導体の効果は鏡像双極子で表す．\n\\begin{enumerate}\n\\item 双極子が面の法線と角 $\\theta$ をなす場合，$kh\\to0$ の極限で放射パワー $P/P_0$ を求めよ．\n\\item 双極子が面に垂直な場合と平行な場合について，任意の $kh$ に対する $P/P_0$ が\n\\[ \\frac{P_\\perp}{P_0}=1+3\\Big(\\frac{\\sin x}{x^3}-\\frac{\\cos x}{x^2}\\Big),\\quad \\frac{P_\\parallel}{P_0}=1-\\frac32\\Big(\\frac{\\sin x}{x}+\\frac{\\cos x}{x^2}-\\frac{\\sin x}{x^3}\\Big),\\quad x=2kh \\]\nとなることを示せ．\n\\item 平行な双極子の $kh\\ll1$ での $P_\\parallel/P_0$ の主要項を求めよ．また $P_\\parallel=P_0$ となる最小の $h/\\lambda$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P/P_0=2\\cos^2\\theta$ (2) 導出（解説参照） (3) $P_\\parallel/P_0\\simeq\\frac45(kh)^2$；$h/\\lambda\\approx0.218$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "鏡像：法線成分は同符号，接線成分は逆符号の双極子が $z=-h$ にある．上半空間の場は2双極子の場に等しく，放射は上半空間にだけ出る．\n\\begin{enumerate}\n\\item $kh\\to0$ で2双極子は位相差なく重なり，合成双極子は $2d_0\\cos\\theta\\,\\hat z$（接線成分は打ち消す）．その全空間への放射は $(2\\cos\\theta)^2P_0$ で，上下対称なので上半分は $2\\cos^2\\theta\\,P_0$．垂直双極子で2倍に増強，平行双極子は消える．\n\\item 2つの同一双極子（位相差 0）の配列：全空間パワー $=2P_0[1+f(x)]$，$f$ は相互項で，距離 $s=2h$，$x=ks$．相互放射の公式 $f=\\frac{3}{8\\pi}\\int\\frac{|\\boldsymbol n\\times\\hat d|^2}{1}\\cos(x\\cos\\vartheta)d\\Omega$ を評価する．垂直（$\\hat d\\parallel$ 分離方向）では $|\\boldsymbol n\\times\\hat d|^2=\\sin^2\\vartheta$ で\n\\[ f_\\perp=\\frac34\\int_{-1}^1(1-u^2)\\cos(xu)du=3\\Big(\\frac{\\sin x}{x^3}-\\frac{\\cos x}{x^2}\\Big). \\]\n平行配置の鏡像は逆符号なので全空間パワー $2P_0[1-f_\\parallel]$，$f_\\parallel$ は $\\hat d\\perp$ 分離方向の相互項で，方位角平均 $\\langle|\\boldsymbol n\\times\\hat d|^2\\rangle=1-\\frac12(1-u^2)$ を用いて\n\\[ f_\\parallel=\\frac34\\int_{-1}^1\\frac{1+u^2}{2}\\cos(xu)du=\\frac32\\Big(\\frac{\\sin x}{x}+\\frac{\\cos x}{x^2}-\\frac{\\sin x}{x^3}\\Big). \\]\n上半空間はその半分なので与式を得る（$x\\to0$ で $f\\to1$ となり (1) と整合）．\n\\item 展開 $\\frac{\\sin x}{x}+\\frac{\\cos x}{x^2}-\\frac{\\sin x}{x^3}=\\frac23-\\frac{2x^2}{15}+O(x^4)$ より $P_\\parallel/P_0=1-\\frac32\\big(\\frac23-\\frac{2x^2}{15}\\big)=\\frac{x^2}{5}=\\frac45(kh)^2$．$P_\\parallel/P_0=1$ を数値的に解くと最小解 $x=2.744$，$kh=1.372$，$h/\\lambda=kh/2\\pi\\approx0.218$．それより少し離すと $P_\\parallel>P_0$（増強）となり，以降 $h$ とともに振動しながら1に近づく．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "鏡像双極子との干渉で，表面近くの発光体は向きに応じて放射率が2倍にも0にもなり，距離に対して振動する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "鏡像法",
+   "双極子放射",
+   "表面効果",
+   "干渉",
+   "自然放出"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-115",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 3,
+  "minutes": 30,
+  "theme": "金属面への斜め入射電子の遷移放射",
+  "topic": "金属面への斜め入射電子の遷移放射",
+  "statement": {
+   "tex": "ガウス単位系を用いる．非相対論的な電子（電荷 $e$，速さ $v=\\beta c$）が，真空側 $z>0$ から完全導体の平面 $z=0$ に，法線と角 $\\psi$ をなす向きで入射し，金属内に入ると電荷は瞬時に遮蔽される．金属に入る前の誘起電荷の効果は鏡像電荷で表す．低周波数（電子が面に入る時間スケールより十分遅い）での放射を考え，衝突的に速度が変わる電荷群の低周波スペクトル\n\\[ \\frac{d^2I}{d\\omega\\,d\\Omega}=\\frac{1}{4\\pi^2c}\\Big|\\sum_jq_j\\,\\boldsymbol n\\times\\Delta\\boldsymbol\\beta_j\\Big|^2 \\]\nを用いてよい．\n\\begin{enumerate}\n\\item 鏡像電荷の電荷と速度を書き，真空側（$z>0$ の半空間）への $d^2I/d\\omega d\\Omega$ を求めよ．\n\\item 真空側に放射される単位周波数あたりのエネルギー $dI/d\\omega$ を求めよ．\n\\item 同じ電子が真空中で急停止した場合（全空間に放射）と比べた比を求め，$\\psi$ 依存性の物理的な意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 鏡像：電荷 $-e$，速度は法線成分だけ反転；$\\dfrac{d^2I}{d\\omega d\\Omega}=\\dfrac{e^2\\beta^2\\cos^2\\psi}{\\pi^2c}\\sin^2\\theta$ (2) $\\dfrac{dI}{d\\omega}=\\dfrac{4e^2\\beta^2\\cos^2\\psi}{3\\pi c}$ (3) $2\\cos^2\\psi$ 倍；面に平行な速度成分は鏡像と打ち消し放射しない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 電子の速度 $\\boldsymbol v=v(\\sin\\psi,0,-\\cos\\psi)$．鏡像は $z<0$ の鏡映位置にある電荷 $-e$ で，速度 $v(\\sin\\psi,0,+\\cos\\psi)$．面に達した瞬間，両者とも消える（$\\Delta\\boldsymbol\\beta_j=-\\boldsymbol\\beta_j$）．\n\\[ \\sum_jq_j\\Delta\\boldsymbol\\beta_j=-e\\boldsymbol\\beta-(-e)\\boldsymbol\\beta_{\\rm im}=-e(\\boldsymbol\\beta-\\boldsymbol\\beta_{\\rm im})=2e\\beta\\cos\\psi\\,\\hat z. \\]\n$|\\boldsymbol n\\times\\hat z|^2=\\sin^2\\theta$（$\\theta$ は法線からの角）なので $\\frac{d^2I}{d\\omega d\\Omega}=\\frac{4e^2\\beta^2\\cos^2\\psi}{4\\pi^2c}\\sin^2\\theta=\\frac{e^2\\beta^2\\cos^2\\psi}{\\pi^2c}\\sin^2\\theta$．（真空側の場は電子と鏡像の場の和に等しい．）\n\\item 半球積分 $\\int_{\\rm 半球}\\sin^2\\theta\\,d\\Omega=2\\pi\\int_0^1(1-u^2)du=\\frac{4\\pi}{3}$ より $\\frac{dI}{d\\omega}=\\frac{4e^2\\beta^2\\cos^2\\psi}{3\\pi c}$．\n\\item 真空中の急停止：$\\frac{e^2\\beta^2}{4\\pi^2c}\\cdot\\frac{8\\pi}{3}=\\frac{2e^2\\beta^2}{3\\pi c}$．比は $2\\cos^2\\psi$．垂直入射では，電子と鏡像の放射が強め合う（実効的に $2e\\boldsymbol\\beta$ の停止）ため，放射が半空間だけでも2倍になる．面に平行な速度成分は鏡像と逆向き電荷・同じ向きの速度で双極子が打ち消し合い，すれすれ入射（$\\psi\\to\\pi/2$）では低周波放射は消える．これは遷移放射の非相対論的な形である．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "鏡像電荷を含めた低周波制動放射では，表面に垂直な速度成分だけが2倍で効き，平行成分は打ち消される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "遷移放射",
+   "鏡像法",
+   "低周波スペクトル",
+   "制動放射"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-116",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 3,
+  "minutes": 25,
+  "theme": "横方向と縦方向加速の放射比較",
+  "topic": "横方向と縦方向加速の放射比較",
+  "statement": {
+   "tex": "ガウス単位系を用いる．ローレンツ因子 $\\gamma$ の電子（電荷 $e$，質量 $m$）が，大きさ $E$ の一様電場の領域を通過する．\n\\begin{enumerate}\n\\item 電場が速度に垂直な場合，電子の瞬間静止系での放射パワーを求め，静止系で放射の全運動量が 0 であることを使って，実験室系での放射エネルギーの時間率と放射運動量の時間率を求めよ．\n\\item 電場が速度に平行な場合の放射パワーを求め，(1) との比を求めよ．\n\\item $\\gamma=10^4$ の電子が，$E=1\\ \\mathrm{MV/m}$ の横向き電場の中を長さ $1\\ \\mathrm m$ 進む間に放射で失うエネルギーを eV で求めよ（偏向は無視してよい）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P=\\dfrac{2e^4\\gamma^2E^2}{3m^2c^3}$（両系で同じ），放射運動量率 $\\beta P/c$（進行方向） (2) $P=\\dfrac{2e^4E^2}{3m^2c^3}$，比 $\\gamma^2$ (3) 約 $0.37\\ \\mathrm{eV}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 静止系で電場は $E'_\\perp=\\gamma E$（磁場もあるが静止電荷には効かない）．加速度 $a'=e\\gamma E/m$，ラーモア公式 $P'=\\frac{2e^2a'^2}{3c^3}=\\frac{2e^4\\gamma^2E^2}{3m^2c^3}$．静止系で放射は前後対称（$\\sin^2$ 分布）なので全運動量 $dp'=0$．放射の4元運動量 $(dE'/c,\\boldsymbol 0)$ を変換：$dE=\\gamma dE'$，$dp=\\gamma\\beta dE'/c$．時間は $dt=\\gamma dt'$ なので\n\\[ \\frac{dE}{dt}=\\frac{dE'}{dt'}=P',\\qquad \\frac{dp}{dt}=\\frac{\\beta}{c}P'. \\]\n放射パワーはローレンツ不変で，実験室系では相対論的ラーモア公式 $\\frac{2e^2}{3c^3}\\gamma^4a_\\perp^2$，$a_\\perp=eE/(\\gamma m)$ とも一致する．\n\\item 縦方向では $E'_\\parallel=E$ で $a'=eE/m$，$P=\\frac{2e^4E^2}{3m^2c^3}$（$\\gamma$ によらない）．比 $P_\\perp/P_\\parallel=\\gamma^2$．同じ力でも，静止系での加速度が横方向は $\\gamma$ 倍になる．\n\\item $E=10^6\\ \\mathrm{V/m}=10^4\\ \\mathrm{V/cm}=33.4\\ \\mathrm{statV/cm}$．$P=\\frac{2(4.80\\times10^{-10})^4(10^4)^2(33.4)^2}{3(9.11\\times10^{-28})^2(3.00\\times10^{10})^3}=1.77\\times10^{-4}\\ \\mathrm{erg/s}$．通過時間 $100/c=3.34\\times10^{-9}\\ \\mathrm s$ で $5.9\\times10^{-13}\\ \\mathrm{erg}=0.37\\ \\mathrm{eV}$．縦方向の同じ電場なら $10^8$ 分の1．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "放射パワーは不変量で，瞬間静止系での加速度で決まるため，横方向の力はγ²倍効率よく放射を生む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "相対論的ラーモア公式",
+   "ローレンツ変換",
+   "放射運動量"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-117",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 3,
+  "minutes": 30,
+  "theme": "強い回転電場での強度依存散乱",
+  "topic": "強い回転電場での強度依存散乱",
+  "statement": {
+   "tex": "ガウス単位系を用いる．空間的に一様で，大きさ $E_0$ を保って角振動数 $\\omega$ で回転する電場（磁場はないものとする）の中で，電子（電荷 $e$，質量 $m$）が定常的な円運動をしている．放射反作用は無視する．\n\\begin{enumerate}\n\\item 定常状態での運動量の大きさ $p$ とローレンツ因子 $\\gamma$ を，無次元量 $a_0=eE_0/(mc\\omega)$ で表せ．\n\\item 放射パワーを求め，入射強度 $I=cE_0^2/4\\pi$ で割った散乱断面積が $\\sigma=\\sigma_T(1+a_0^2)$（$\\sigma_T=\\frac{8\\pi}{3}(e^2/mc^2)^2$）となることを示せ．\n\\item 波長 $1\\ \\mu\\mathrm m$ の場合，$\\sigma=2\\sigma_T$ となる強度を $\\mathrm{W/cm^2}$ で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p=eE_0/\\omega=a_0mc$，$\\gamma=\\sqrt{1+a_0^2}$ (2) $P=\\dfrac{2e^2\\omega^2}{3c}a_0^2(1+a_0^2)$，$\\sigma=\\sigma_T(1+a_0^2)$ (3) 約 $2.7\\times10^{18}\\ \\mathrm{W/cm^2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $d\\boldsymbol p/dt=e\\boldsymbol E$．定常解では $\\boldsymbol p$ が一定の大きさで $\\omega$ で回転し $|d\\boldsymbol p/dt|=\\omega p$（電場と $90^\\circ$ ずれる）．よって $p=eE_0/\\omega=a_0mc$，$\\gamma=\\sqrt{1+p^2/m^2c^2}=\\sqrt{1+a_0^2}$．\n\\item 円運動で加速度は速度に垂直，$a=v\\omega$．相対論的ラーモア公式 $P=\\frac{2e^2}{3c^3}\\gamma^4v^2\\omega^2=\\frac{2e^2\\omega^2}{3c}\\gamma^2\\cdot\\gamma^2\\beta^2$ で，$\\gamma^2\\beta^2=\\gamma^2-1=a_0^2$ より\n\\[ P=\\frac{2e^2\\omega^2}{3c}\\gamma^2(\\gamma^2-1)=\\frac{2e^2\\omega^2}{3c}a_0^2(1+a_0^2). \\]\n$a_0^2=e^2E_0^2/(m^2c^2\\omega^2)$ を代入して $P=\\frac{2e^4E_0^2}{3m^2c^3}(1+a_0^2)$，$\\sigma=P/I=\\frac{8\\pi e^4}{3m^2c^4}(1+a_0^2)=\\sigma_T(1+a_0^2)$．$a_0\\ll1$ でトムソン散乱に戻り，$a_0\\gtrsim1$ では強度とともに断面積が増える（非線形）．\n\\item $a_0=1$：$E_0=mc\\omega/e$，$\\omega=2\\pi c/\\lambda=1.88\\times10^{15}\\ \\mathrm{s^{-1}}$．$E_0=1.07\\times10^{8}\\ \\mathrm{statV/cm}$，$I=cE_0^2/4\\pi=2.74\\times10^{25}\\ \\mathrm{erg/(s\\,cm^2)}=2.7\\times10^{18}\\ \\mathrm{W/cm^2}$．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "相対論的な円運動ではγ⁴因子のため放射が強度に非線形に依存し，散乱断面積が1+a0²倍になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "相対論的放射",
+   "非線形トムソン散乱",
+   "レーザー強度パラメータ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-118",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 3,
+  "minutes": 30,
+  "theme": "回転する双極子分布の円環の放射",
+  "topic": "回転する双極子分布の円環の放射",
+  "statement": {
+   "tex": "半径 $a$ の細い円環が $xy$ 面内にあり，原点を中心に $z$ 軸のまわりを一定の角速度 $\\omega$ で回転している．円環に固定した方位角 $\\phi'$ に対し，線電荷密度は $\\lambda(\\phi')=\\lambda_0\\cos\\phi'$ である（全電荷 $0$）．時刻 $t$ に実験室系の方位角 $\\phi=\\phi'+\\omega t$ の位置にある電荷が $\\phi'$ の電荷である．$a\\omega\\ll c$ とする．\n\\begin{enumerate}\n\\item 電気双極子モーメント $\\boldsymbol p(t)$ と磁気双極子モーメント $\\boldsymbol m$ を求めよ．\n\\item 遠方での放射の角度分布 $dP/d\\Omega$（時間平均）と全放射電力 $P$ を求めよ．\n\\item $z$ 軸上と $xy$ 面内の遠方で観測される放射の偏光をそれぞれ答えよ．また，一様に帯電した円環（$\\lambda=$ 一定）を同じように回転させたとき放射が出ない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\boldsymbol p=\\pi\\lambda_0a^2(\\cos\\omega t,\\sin\\omega t,0)$，$\\boldsymbol m=0$　(2) $\\dfrac{dP}{d\\Omega}=\\dfrac{\\mu_0p_0^2\\omega^4}{32\\pi^2c}(1+\\cos^2\\theta)$，$P=\\dfrac{\\mu_0p_0^2\\omega^4}{6\\pi c}$（$p_0=\\pi\\lambda_0a^2$）　(3) $z$ 軸上：円偏光，$xy$ 面内：$xy$ 面に平行な直線偏光．一様円環は定常電流で時間変化する多重極がないため"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol p=\\int\\lambda\\,\\boldsymbol r\\,dl=\\int_0^{2\\pi}\\lambda_0\\cos\\phi'\\,a(\\cos\\phi,\\sin\\phi,0)\\,a\\,d\\phi'$，$\\phi=\\phi'+\\omega t$．\n$\\int\\cos\\phi'\\cos(\\phi'+\\omega t)d\\phi'=\\pi\\cos\\omega t$，$\\int\\cos\\phi'\\sin(\\phi'+\\omega t)d\\phi'=\\pi\\sin\\omega t$ なので $\\boldsymbol p=p_0(\\cos\\omega t,\\sin\\omega t,0)$，$p_0=\\pi\\lambda_0a^2$．\n電流は $I(\\phi)=\\lambda\\,a\\omega$ で，$\\boldsymbol m=\\frac12\\oint\\boldsymbol r\\times I\\,d\\boldsymbol l=\\frac12a^2\\omega\\hat z\\int\\lambda\\,d\\phi'=0$（全電荷 $0$）．四重極モーメントも $\\int\\cos^3=\\int\\cos\\phi'\\sin^2\\phi'=0$ から $0$ で，主要な放射は回転する電気双極子による．\n\n(2) $\\boldsymbol p=\\mathrm{Re}[p_0(\\hat x+i\\hat y)e^{-i\\omega t}]$．双極子放射は $\\frac{dP}{d\\Omega}=\\frac{\\mu_0\\omega^4}{32\\pi^2c}|\\hat n\\times\\tilde{\\boldsymbol p}|^2$（時間平均，$\\tilde{\\boldsymbol p}$ は複素振幅）．$|\\hat n\\times\\tilde{\\boldsymbol p}|^2=|\\tilde{\\boldsymbol p}|^2-|\\hat n\\cdot\\tilde{\\boldsymbol p}|^2=2p_0^2-p_0^2\\sin^2\\theta=p_0^2(1+\\cos^2\\theta)$．\n\\[ \\frac{dP}{d\\Omega}=\\frac{\\mu_0p_0^2\\omega^4}{32\\pi^2c}(1+\\cos^2\\theta),\\quad P=\\frac{\\mu_0p_0^2\\omega^4}{32\\pi^2c}\\cdot\\frac{16\\pi}3=\\frac{\\mu_0p_0^2\\omega^4}{6\\pi c}. \\]\n（直交する2つの振動双極子 $p_0\\cos\\omega t$，$p_0\\sin\\omega t$ の和で，それぞれ $\\mu_0p_0^2\\omega^4/12\\pi c$．回転双極子では放射電力は時間平均をとらなくても一定．）\n\n(3) $z$ 軸上では $\\boldsymbol p$ の回転がそのまま見えるので，$x,y$ 成分が $90^\\circ$ 位相のずれた等振幅の電場 → 円偏光．$xy$ 面内の方向 $\\hat n$ では $\\boldsymbol p$ の視線に垂直な成分だけが見え，それは $xy$ 面内で $\\hat z\\times\\hat n$ 方向に振動 → 直線偏光（向きは $xy$ 面に平行）．一様な円環では電荷分布が回転しても時間的に変わらず，定常な環状電流（一定の磁気双極子）となるので，時間変化する多重極がなく放射しない．"
+   }
+  ],
+  "idea": {
+   "tex": "全電荷ゼロでも cos φ 型の分布を回すと回転電気双極子になり放射する．一様円環は定常電流で放射しないのと対照的．角度分布 1+cos²θ と偏光の向きに依存性が現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "双極子放射",
+   "回転双極子",
+   "偏光",
+   "多重極展開",
+   "円環電荷"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-119",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 3,
+  "minutes": 30,
+  "theme": "線形増加電流ループの遅延効果の相殺",
+  "topic": "線形増加電流ループの遅延効果の相殺",
+  "statement": {
+   "tex": "中性な細い導線の閉ループに，時刻 $t>0$ で $I(t)=kt$（$k$ は定数，$t<0$ では $I=0$）の電流が流れる．原点 O はループ上にない点とし，遅延ベクトルポテンシャル\n\\[ \\boldsymbol A(\\mathrm O,t)=\\frac{\\mu_0}{4\\pi}\\oint\\frac{I(t-r/c)}{r}\\,d\\boldsymbol l\\qquad(r：導線素片と O の距離) \\]\nを考える．$t$ はループ全体からの信号が O に届いた後の時刻とする．\n\\begin{enumerate}\n\\item ループの形によらず，$\\boldsymbol A(\\mathrm O,t)=\\dfrac{\\mu_0kt}{4\\pi}\\oint\\dfrac{d\\boldsymbol l}{r}$ となる（遅延の効果が完全に消える）ことを示せ．\n\\item ループが次の4部分からなるとき（$0<a<b$），$\\boldsymbol A(\\mathrm O,t)$ と O での電場 $\\boldsymbol E$ を求めよ．電流の向きは記載順：$x$ 軸上を $(a,0)$ から $(b,0)$ へ；原点中心・半径 $b$ の円弧を $(b,0)$ から $(0,b)$ へ（反時計回り）；$y$ 軸上を $(0,b)$ から $(0,a)$ へ；半径 $a$ の円弧を $(0,a)$ から $(a,0)$ へ（時計回り）．導線は中性なのでスカラーポテンシャルは 0 としてよい．\n\\item (2) で O の $\\boldsymbol A$ の値だけから O の磁場を求められるか．理由とともに答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．遅延項は $-\\frac{\\mu_0k}{4\\pi c}\\oint d\\boldsymbol l=0$\n(2) $\\boldsymbol A=\\dfrac{\\mu_0kt}{4\\pi}\\ln\\dfrac ba\\,(\\hat{\\boldsymbol x}-\\hat{\\boldsymbol y})$，$\\boldsymbol E=-\\dfrac{\\mu_0k}{4\\pi}\\ln\\dfrac ba\\,(\\hat{\\boldsymbol x}-\\hat{\\boldsymbol y})$\n(3) 求められない（$\\boldsymbol B=\\nabla\\times\\boldsymbol A$ には O 近傍での $\\boldsymbol A$ の空間変化が必要）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $I(t-r/c)=kt-kr/c$ なので\n\\[ \\boldsymbol A=\\frac{\\mu_0}{4\\pi}\\left[kt\\oint\\frac{d\\boldsymbol l}{r}-\\frac kc\\oint\\frac{r}{r}d\\boldsymbol l\\right]=\\frac{\\mu_0kt}{4\\pi}\\oint\\frac{d\\boldsymbol l}{r}-\\frac{\\mu_0k}{4\\pi c}\\oint d\\boldsymbol l, \\]\n閉曲線について $\\oint d\\boldsymbol l=0$ なので第2項は消える．電流が時間の1次関数である限り，O での $\\boldsymbol A$ は準静的な値と厳密に一致する．\n\n(2) 各部分の $\\int d\\boldsymbol l/r$：\n・$x$ 軸の直線：$\\hat{\\boldsymbol x}\\int_a^b dx/x=\\ln(b/a)\\,\\hat{\\boldsymbol x}$．\n・$y$ 軸の直線（$-\\hat{\\boldsymbol y}$ 向き）：$-\\ln(b/a)\\,\\hat{\\boldsymbol y}$．\n・半径 $b$ の円弧：$r=b$ 一定，$\\int d\\boldsymbol l=(0,b)-(b,0)$ より $(-\\hat{\\boldsymbol x}+\\hat{\\boldsymbol y})$．\n・半径 $a$ の円弧：$\\int d\\boldsymbol l/a=(\\hat{\\boldsymbol x}-\\hat{\\boldsymbol y})$．\n円弧の寄与は打ち消し合い，$\\oint d\\boldsymbol l/r=\\ln(b/a)(\\hat{\\boldsymbol x}-\\hat{\\boldsymbol y})$．よって\n\\[ \\boldsymbol A=\\frac{\\mu_0kt}{4\\pi}\\ln\\frac ba(\\hat{\\boldsymbol x}-\\hat{\\boldsymbol y}),\\qquad\\boldsymbol E=-\\frac{\\partial\\boldsymbol A}{\\partial t}=-\\frac{\\mu_0k}{4\\pi}\\ln\\frac ba(\\hat{\\boldsymbol x}-\\hat{\\boldsymbol y}), \\]\n大きさ $\\frac{\\mu_0k}{2\\sqrt2\\pi}\\ln\\frac ba$．（(1) を使わず遅延を入れて直接計算しても，直線部の $-(b-a)/c$ と円弧部の $(b-a)/c$ が相殺して同じ結果になる．）中性導線でも電場があるのは，時間変化する電流がつくる誘導電場（$-\\partial_t\\boldsymbol A$）だからである．\n\n(3) $\\boldsymbol B=\\nabla\\times\\boldsymbol A$ は微分なので，1点の値 $\\boldsymbol A(\\mathrm O)$ だけでは決まらない．O の近傍での $\\boldsymbol A$ の分布が必要である．"
+   }
+  ],
+  "idea": {
+   "tex": "電流が時間の1次関数なら閉ループの遅延補正は ∮dl=0 により厳密に消え，中心の誘導電場は準静的な A から求まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "遅延ポテンシャル",
+   "ベクトルポテンシャル",
+   "誘導電場",
+   "電磁誘導"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-120",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 3,
+  "minutes": 30,
+  "theme": "原子核へ落下する電子の放射損失",
+  "topic": "原子核へ落下する電子の放射損失",
+  "statement": {
+   "tex": "電荷 $-e$，質量 $m$ の電子が，静止した電荷 $Ze$ の原子核から十分遠方（無限遠とみなす）で静止状態から放され，クーロン引力で一直線に落下する．ガウス単位系を用い，$v\\ll c$ とし，放射の反作用は無視して運動はエネルギー保存で決まるとする．古典電子半径 $r_e=e^2/(mc^2)$ を用いてよい．\n\\begin{enumerate}\n\\item 距離 $r$ における放射パワー $P(r)$ を求めよ．放射は遠方でどのような角度分布・偏光をもつか．\n\\item 電子が距離 $r$ に達するまでに放射した全エネルギー $E_{\\rm rad}(r)$ を求めよ．\n\\item そのときの運動エネルギー $K(r)$ との比 $E_{\\rm rad}/K$ が，その瞬間の速さ $v$ だけを用いて $\\dfrac{1}{15Z}\\left(\\dfrac{v}{c}\\right)^3$ と書けることを示し，放射反作用を無視する近似の妥当性について述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P=\\dfrac{2e^2}{3c^3}\\left(\\dfrac{Ze^2}{mr^2}\\right)^2=\\dfrac{2Z^2e^6}{3m^2c^3r^4}$；$dP/d\\Omega\\propto\\sin^2\\Theta$（$\\Theta$ は運動方向からの角），運動方向と視線を含む面内の直線偏光．\n(2) $E_{\\rm rad}=\\dfrac{2\\sqrt2}{15}\\dfrac{Z^{3/2}e^5}{m^{3/2}c^3r^{5/2}}$．\n(3) $E_{\\rm rad}/K=\\dfrac{2\\sqrt2}{15}Z^{1/2}\\left(\\dfrac{r_e}{r}\\right)^{3/2}=\\dfrac{1}{15Z}\\left(\\dfrac{v}{c}\\right)^3$；$v\\ll c$ の範囲では自動的に放射損失は無視できる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 加速度の大きさは $a=Ze^2/(mr^2)$．ラーモアの公式 $P=\\frac{2e^2a^2}{3c^3}$ より答え．非相対論的放射場 $\\boldsymbol E_{\\rm rad}\\propto\\hat{\\boldsymbol n}\\times(\\hat{\\boldsymbol n}\\times\\dot{\\boldsymbol v})$ から $\\dfrac{dP}{d\\Omega}=\\dfrac{e^2a^2}{4\\pi c^3}\\sin^2\\Theta$．$\\boldsymbol E_{\\rm rad}$ は $\\dot{\\boldsymbol v}$ の $\\hat{\\boldsymbol n}$ に垂直な成分の向きなので，$\\hat{\\boldsymbol n}$ と運動直線を含む面内の直線偏光．\n\n(2) エネルギー保存で $\\frac12mv^2=Ze^2/r$，$v=\\sqrt{2\\kappa/r}$（$\\kappa=Ze^2/m$）．$dt=dr'/v$ なので\n\\[ E_{\\rm rad}=\\int_r^\\infty\\frac{P(r')}{v(r')}dr'=\\frac{2e^2\\kappa^2}{3c^3}\\frac{1}{\\sqrt{2\\kappa}}\\int_r^\\infty r'^{-7/2}dr'=\\frac{2e^2\\kappa^2}{3c^3\\sqrt{2\\kappa}}\\cdot\\frac{2}{5}r^{-5/2}=\\frac{2\\sqrt2}{15}\\frac{e^2\\kappa^{3/2}}{c^3r^{5/2}}. \\]\n$\\kappa^{3/2}=Z^{3/2}e^3/m^{3/2}$ を代入して答え．\n\n(3) $K=Ze^2/r$ なので\n\\[ \\frac{E_{\\rm rad}}{K}=\\frac{2\\sqrt2}{15}\\frac{e^2\\kappa^{3/2}}{Ze^2c^3r^{3/2}}=\\frac{2\\sqrt2}{15}\\frac{Z^{1/2}e^3}{m^{3/2}c^3r^{3/2}}=\\frac{2\\sqrt2}{15}Z^{1/2}\\left(\\frac{r_e}{r}\\right)^{3/2}. \\]\n一方 $v^2/c^2=2Ze^2/(mc^2r)=2Zr_e/r$ だから $(v/c)^3=2\\sqrt2Z^{3/2}(r_e/r)^{3/2}$．よって $E_{\\rm rad}/K=(v/c)^3/(15Z)$．\nしたがって非相対論的な領域 $v\\ll c$ にいる限り放射で失われるエネルギーは運動エネルギーの $(v/c)^3$ 程度以下で，放射反作用を無視してエネルギー保存で運動を決める近似は自己無撞着である．近似が破れるのは $v\\sim c$，すなわち $r\\sim Zr_e$ まで近づいたとき（その前に相対論的扱いが必要になる）．"
+   }
+  ],
+  "idea": {
+   "tex": "ラーモア放射を落下運動に沿って積分すると，放射損失と運動エネルギーの比が速さだけの普遍関数 (v/c)^3/(15Z) になり，近似の自己無撞着性が一目で分かる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラーモアの公式",
+   "双極子放射",
+   "偏光",
+   "クーロン落下",
+   "放射反作用"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-121",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 3,
+  "minutes": 30,
+  "theme": "一様磁場中のシンクロトロン冷却",
+  "topic": "一様磁場中のシンクロトロン冷却",
+  "statement": {
+   "tex": "ガウス単位系を用いる．電荷 $q$，質量 $m$ の粒子が一様磁場 $B$ に垂直な面内で円運動しながら放射によってエネルギーを失う．放射は十分ゆっくりで，各周回はほぼ円運動とみなせる．粒子のローレンツ因子を $\\gamma$ とする．\n\\begin{enumerate}\n\\item 相対論的ラーモアの公式 $P=\\dfrac{2q^2}{3c^3}\\gamma^4a^2$（$a$ は速度に垂直な加速度）を用いて，$\\dfrac{d\\gamma}{dt}=-A(\\gamma^2-1)$ となることを示し，$A$ を求めよ．\n\\item 初期値 $\\gamma(0)=\\gamma_0$ として $\\gamma(t)$ を求めよ．\n\\item どれほど大きな $\\gamma_0$ から出発しても，$\\gamma=2$ まで減速するのにかかる時間はある上限を超えないことを示し，その上限を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $A=\\dfrac{2q^4B^2}{3m^3c^5}$\n(2) $\\gamma(t)=\\coth\\left(At+\\operatorname{arccoth}\\gamma_0\\right)$\n(3) $t<\\dfrac{\\operatorname{arccoth}2}{A}=\\dfrac{\\ln3}{2A}=\\dfrac{3\\ln3\\,m^3c^5}{4q^4B^2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} 円運動の角振動数は $\\omega=qB/(\\gamma mc)$，加速度は $a=\\omega v=qBv/(\\gamma mc)$．よって\n\\[ P=\\frac{2q^2}{3c^3}\\gamma^4\\frac{q^2B^2v^2}{\\gamma^2m^2c^2}=\\frac{2q^4B^2}{3m^2c^5}\\gamma^2v^2=\\frac{2q^4B^2}{3m^2c^3}(\\gamma^2-1). \\]\n（$\\gamma^2v^2=c^2(\\gamma^2-1)$．）$mc^2\\,d\\gamma/dt=-P$ より $d\\gamma/dt=-A(\\gamma^2-1)$，$A=2q^4B^2/(3m^3c^5)$．\n\\textbf{(2)} $\\displaystyle\\int\\frac{d\\gamma}{\\gamma^2-1}=-\\operatorname{arccoth}\\gamma$（$\\gamma>1$）なので $\\operatorname{arccoth}\\gamma=At+\\operatorname{arccoth}\\gamma_0$．よって $\\gamma(t)=\\coth(At+\\operatorname{arccoth}\\gamma_0)$．実際 $\\frac{d}{dt}\\coth u=-A(\\coth^2u-1)$ で方程式を満たす．\n\\textbf{(3)} $\\gamma=2$ に達する時刻は $t_2=(\\operatorname{arccoth}2-\\operatorname{arccoth}\\gamma_0)/A$．$\\operatorname{arccoth}\\gamma_0>0$ なので $t_2<\\operatorname{arccoth}2/A=\\tfrac12\\ln3/A$（$\\operatorname{arccoth}x=\\tfrac12\\ln\\frac{x+1}{x-1}$）．$\\gamma_0\\to\\infty$ でこの上限に近づく．エネルギー損失率が $\\gamma^2$ に比例するので，高エネルギーの粒子ほど急速に冷え，初期エネルギーの「記憶」を失う．"
+   }
+  ],
+  "idea": {
+   "tex": "損失率が γ²−1 に比例するため解が coth となり，無限大のエネルギーからでも有限時間で一定エネルギーまで冷える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $A$：2q^4B^2/(3m^3c^5)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラーモアの公式",
+   "シンクロトロン放射",
+   "放射冷却",
+   "相対論的荷電粒子",
+   "微分方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-122",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 3,
+  "minutes": 30,
+  "theme": "短い中央給電アンテナと半波長アンテナの放射抵抗",
+  "topic": "短い中央給電アンテナと半波長アンテナの放射抵抗",
+  "statement": {
+   "tex": "$z$ 軸上 $-d/2\\le z\\le d/2$ に置かれた細い導線の中央を角振動数 $\\omega$（$k=\\omega/c$，$\\lambda=2\\pi/k$）の交流電源で給電する．導線上の電流は端で0になる定在波 $I(z)e^{-i\\omega t}$ とし，放射抵抗 $R_{\\rm rad}$ を「時間平均放射電力 $=\\frac12I_0^2R_{\\rm rad}$（$I_0$ は給電点電流の振幅）」で定義する．$Z_0=\\mu_0c\\approx120\\pi\\,\\Omega$．\n\\begin{enumerate}\n\\item 遠方 $r\\gg\\lambda,d$ で，$\\dfrac{dP}{d\\Omega}=\\dfrac{Z_0k^2}{32\\pi^2}\\left|\\int I(z)e^{-ikz\\cos\\theta}dz\\right|^2\\sin^2\\theta$ となることをベクトルポテンシャルから示せ．\n\\item $d\\ll\\lambda$ で $I(z)=I_0(1-2|z|/d)$ のとき $R_{\\rm rad}=20\\pi^2(d/\\lambda)^2\\,\\Omega$ を示せ．電流が一様な場合の何倍か．\n\\item $d=\\lambda/2$，$I(z)=I_0\\cos kz$ のとき角分布を求め，$\\int_0^\\pi\\frac{\\cos^2(\\frac\\pi2\\cos\\theta)}{\\sin\\theta}d\\theta\\approx1.219$ を用いて $R_{\\rm rad}$ を数値で求めよ．(2) の式を $d=\\lambda/2$ に外挿した値と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) 一様電流の $1/4$ 倍　(3) $\\dfrac{dP}{d\\Omega}=\\dfrac{Z_0I_0^2}{8\\pi^2}\\dfrac{\\cos^2(\\frac\\pi2\\cos\\theta)}{\\sin^2\\theta}$，$R_{\\rm rad}\\approx73\\,\\Omega$（外挿値 $5\\pi^2\\approx49\\,\\Omega$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 遠方で $\\boldsymbol A=\\hat z\\frac{\\mu_0e^{ikr}}{4\\pi r}\\int I(z)e^{-ikz\\cos\\theta}dz\\equiv\\hat z\\frac{\\mu_0e^{ikr}}{4\\pi r}F(\\theta)$．放射場 $\\boldsymbol B=ik\\hat n\\times\\boldsymbol A$，$|B|=\\frac{\\mu_0k|F|\\sin\\theta}{4\\pi r}$，$E=cB$．時間平均ポインティング $\\frac{1}{2\\mu_0}c|B|^2$ に $r^2$ をかけて $\\frac{dP}{d\\Omega}=\\frac{c\\mu_0k^2|F|^2\\sin^2\\theta}{32\\pi^2}=\\frac{Z_0k^2}{32\\pi^2}|F|^2\\sin^2\\theta$．\n(2) $kd\\ll1$ では $F\\approx\\int I\\,dz=I_0d/2$．$\\int\\sin^2\\theta\\,d\\Omega=8\\pi/3$ より $P=\\frac{Z_0k^2I_0^2d^2}{128\\pi^2}\\cdot\\frac{8\\pi}{3}=\\frac{Z_0k^2I_0^2d^2}{48\\pi}$．$R_{\\rm rad}=2P/I_0^2=\\frac{Z_0k^2d^2}{24\\pi}=\\frac{120\\pi\\cdot4\\pi^2}{24\\pi}\\left(\\frac d\\lambda\\right)^2=20\\pi^2\\left(\\frac d\\lambda\\right)^2$．一様電流なら $F=I_0d$ で4倍，$80\\pi^2(d/\\lambda)^2$．三角形分布では実効的な電流モーメントが半分になるため放射抵抗は $1/4$．\n(3) $F=I_0\\int_{-\\lambda/4}^{\\lambda/4}\\cos kz\\,e^{-ikz\\cos\\theta}dz=\\frac{2I_0}{k}\\frac{\\cos(\\frac\\pi2\\cos\\theta)}{\\sin^2\\theta}$．代入して $\\frac{dP}{d\\Omega}=\\frac{Z_0I_0^2}{8\\pi^2}\\frac{\\cos^2(\\frac\\pi2\\cos\\theta)}{\\sin^2\\theta}$．全電力 $P=\\frac{Z_0I_0^2}{8\\pi^2}\\cdot2\\pi\\cdot1.219$，$R_{\\rm rad}=\\frac{2P}{I_0^2}=\\frac{Z_0}{2\\pi}\\times1.219\\approx\\frac{376.7}{6.283}\\times1.219\\approx73\\,\\Omega$．(2) を外挿すると $20\\pi^2/4\\approx49\\,\\Omega$ で，短アンテナ近似は半波長では約3割過小評価になる．"
+   }
+  ],
+  "idea": {
+   "tex": "放射抵抗は電流分布のモーメントで決まり，三角形分布では一様電流の1/4，半波長では短アンテナ公式の外挿が大きくずれる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "アンテナ",
+   "放射抵抗",
+   "半波長ダイポール",
+   "ベクトルポテンシャル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-123",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 3,
+  "minutes": 30,
+  "theme": "電磁質量と4/3問題",
+  "topic": "電磁質量と4/3問題",
+  "statement": {
+   "tex": "電子（電荷 $-e$，質量 $m$）を古典的な帯電球とみなし，その静止エネルギーが静電場のエネルギーに由来するというモデルを考える．古典電子半径を $r_e=\\frac{e^2}{4\\pi\\varepsilon_0mc^2}=2.82\\times10^{-15}\\,\\mathrm{m}$ とする．\n\\begin{enumerate}\n\\item 電荷が半径 $a$ の球内に一様に体積分布しているとき，静電エネルギーが $mc^2$ に等しくなる $a$ を $r_e$ で表し数値を求めよ．\n\\item 点電荷として扱って，半径 $b=1.0\\times10^{-16}\\,\\mathrm{m}$ の球の外側にある電場のエネルギーは $mc^2$ の何倍か．この結果からモデルについて何が言えるか．\n\\item 半径 $R$ の表面一様帯電球殻が速さ $v\\ll c$ で動くとき，電磁場の運動量 $\\boldsymbol{p}=\\varepsilon_0\\int\\boldsymbol{E}\\times\\boldsymbol{B}\\,dV$ を静電エネルギー $U$ を用いて表せ（$\\boldsymbol{B}=\\boldsymbol{v}\\times\\boldsymbol{E}/c^2$ とする）．$U=mc^2$ のとき $p/v$ は $m$ の何倍か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $a=\\frac35r_e\\approx1.69\\times10^{-15}\\,\\mathrm{m}$ \\quad (2) $\\frac{r_e}{2b}\\approx14$ 倍（場のエネルギーだけで質量を超え，負の「裸の質量」が必要） \\quad (3) $\\boldsymbol{p}=\\frac43\\frac{U}{c^2}\\boldsymbol{v}$，$p/v=\\frac43m$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 一様帯電球の静電エネルギーは $U=\\frac35\\frac{e^2}{4\\pi\\varepsilon_0a}$．$U=mc^2$ とおくと $a=\\frac35\\frac{e^2}{4\\pi\\varepsilon_0mc^2}=\\frac35r_e=1.69\\times10^{-15}\\,\\mathrm{m}$．\n\n(2) $r>b$ の場のエネルギーは\n\\[ U_{>b}=\\int_b^\\infty\\frac{\\varepsilon_0}{2}\\left(\\frac{e}{4\\pi\\varepsilon_0r^2}\\right)^2 4\\pi r^2dr=\\frac{e^2}{8\\pi\\varepsilon_0b}. \\]\nよって $U_{>b}/mc^2=\\frac{r_e}{2b}=\\frac{2.82\\times10^{-15}}{2\\times10^{-16}}\\approx14$．クーロン則が $10^{-16}\\,\\mathrm{m}$ まで成り立つなら，その外の場だけで電子の静止エネルギーの約14倍となり，「質量はすべて電場のエネルギー」というモデルは成り立たない（負の非電磁的質量が必要になる）．\n\n(3) $\\boldsymbol{E}\\times(\\boldsymbol{v}\\times\\boldsymbol{E})=\\boldsymbol{v}E^2-\\boldsymbol{E}(\\boldsymbol{E}\\cdot\\boldsymbol{v})$．$\\boldsymbol{v}$ を $z$ 方向に取り，$\\boldsymbol{E}$ が放射状であることから $z$ 成分は $vE^2(1-\\cos^2\\theta)=vE^2\\sin^2\\theta$．$E$ は $r$ のみの関数なので角度平均 $\\langle\\sin^2\\theta\\rangle=\\frac23$ を用いて\n\\[ p=\\frac{\\varepsilon_0v}{c^2}\\cdot\\frac23\\int E^2dV=\\frac{2v}{3c^2}\\cdot2U=\\frac43\\frac{U}{c^2}v. \\]\n（$U=\\frac{\\varepsilon_0}{2}\\int E^2dV$．）$U=mc^2$ なら $p/v=\\frac43m$ となり，エネルギーから決めた質量と運動量から決めた質量が一致しない（いわゆる $4/3$ 問題．電荷を支える非電磁的応力を入れないと相対論的に整合しない）．"
+   }
+  ],
+  "idea": {
+   "tex": "電子を電場エネルギーだけで説明すると，小さい半径では場のエネルギーが質量を超え，さらに運動量から得る電磁質量は 4/3 倍になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "古典電子半径",
+   "電磁質量",
+   "4/3問題",
+   "場の運動量",
+   "静電エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "EM-06-012",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -4251,6 +6208,109 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-124",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 4,
+  "minutes": 35,
+  "theme": "核分裂片からの放射と双極子の消失",
+  "topic": "核分裂片からの放射と双極子の消失",
+  "statement": {
+   "tex": "ガウス単位系を用いる．静止した原子核が時刻 $t=0$ に瞬時に2つの破片に分裂し，破片は $z$ 軸上を逆向きに一定速度で飛び去る．低周波数でのスペクトルは\n\\[ \\frac{d^2I}{d\\omega\\,d\\Omega}=\\frac{1}{4\\pi^2c}\\Big|\\sum_jq_j\\frac{\\boldsymbol n\\times(\\boldsymbol n\\times\\boldsymbol\\beta_j)}{1-\\boldsymbol n\\cdot\\boldsymbol\\beta_j}\\Big|^2 \\]\nで与えられる（$\\boldsymbol\\beta_j$ は分裂後の速度）．\n\\begin{enumerate}\n\\item 対称分裂（電荷 $Ze/2$ ずつ，速度 $\\pm\\beta c\\hat z$）で $d^2I/d\\omega d\\Omega$ を求めよ．\n\\item (1) を角度積分して $dI/d\\omega$ を閉じた形で求め，$\\beta\\ll1$ での主要項を答えよ．\n\\item 非対称分裂（電荷 $Z_1e,Z_2e$，質量 $M_1,M_2$，非相対論的）では，$\\beta\\ll1$ での $dI/d\\omega$ はどうなるか．双極子放射が消える条件を求め，(2) の $\\beta$ のべきと比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{Z^2e^2\\beta^4}{4\\pi^2c}\\dfrac{\\sin^2\\theta\\cos^2\\theta}{(1-\\beta^2\\cos^2\\theta)^2}$ (2) $\\dfrac{dI}{d\\omega}=\\dfrac{Z^2e^2\\beta^4}{2\\pi c}\\Big[\\dfrac{3-\\beta^2}{2\\beta^5}\\ln\\dfrac{1+\\beta}{1-\\beta}-\\dfrac{3}{\\beta^4}\\Big]\\simeq\\dfrac{2Z^2e^2\\beta^4}{15\\pi c}$ (3) $\\dfrac{dI}{d\\omega}=\\dfrac{2e^2p^2}{3\\pi c^3}\\Big(\\dfrac{Z_1}{M_1}-\\dfrac{Z_2}{M_2}\\Big)^2$（$p$ は各破片の運動量）；$Z_1/M_1=Z_2/M_2$ で消える"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $\\boldsymbol n\\times(\\boldsymbol n\\times\\beta\\hat z)=-\\beta\\sin\\theta\\,\\hat{\\boldsymbol\\theta}$．2破片の和：\n\\[ \\frac{Ze}{2}\\beta\\sin\\theta\\Big[-\\frac{1}{1-\\beta\\cos\\theta}+\\frac{1}{1+\\beta\\cos\\theta}\\Big]\\hat{\\boldsymbol\\theta}=-\\frac{Ze\\beta^2\\sin\\theta\\cos\\theta}{1-\\beta^2\\cos^2\\theta}\\hat{\\boldsymbol\\theta}. \\]\n2乗して $\\frac{d^2I}{d\\omega d\\Omega}=\\frac{Z^2e^2\\beta^4}{4\\pi^2c}\\frac{\\sin^2\\theta\\cos^2\\theta}{(1-\\beta^2\\cos^2\\theta)^2}$．$\\theta=0,\\pi/2,\\pi$ で 0 の四重極型．\n\\item $u=\\cos\\theta$：$\\frac{dI}{d\\omega}=\\frac{Z^2e^2\\beta^4}{4\\pi^2c}2\\pi J$，$J=\\int_{-1}^1\\frac{(1-u^2)u^2}{(1-\\beta^2u^2)^2}du=\\frac{3-\\beta^2}{2\\beta^5}\\ln\\frac{1+\\beta}{1-\\beta}-\\frac{3}{\\beta^4}$．$\\beta\\to0$ で $J\\to\\int(1-u^2)u^2du=\\frac4{15}$，よって $\\frac{dI}{d\\omega}\\simeq\\frac{2Z^2e^2\\beta^4}{15\\pi c}$．$\\beta\\to1$ では $\\ln$ の発散で前方・後方に鋭いピークが立つ．\n\\item 非相対論では $\\sum_jq_j\\boldsymbol\\beta_j=\\frac{e}{c}(Z_1v_1-Z_2v_2)\\hat z$．運動量保存 $M_1v_1=M_2v_2=p$ より $=\\frac{ep}{c}\\big(\\frac{Z_1}{M_1}-\\frac{Z_2}{M_2}\\big)\\hat z$．$\\int|\\boldsymbol n\\times\\hat z|^2d\\Omega=\\frac{8\\pi}{3}$ から\n\\[ \\frac{dI}{d\\omega}=\\frac{2}{3\\pi c}\\cdot\\frac{e^2p^2}{c^2}\\Big(\\frac{Z_1}{M_1}-\\frac{Z_2}{M_2}\\Big)^2 . \\]\nこれは $\\beta^2$ に比例する双極子放射で，比電荷が等しい（$Z_1/M_1=Z_2/M_2$）と消える．このとき重心と電荷中心が一致し電気双極子モーメントが時間変化しないためで，対称分裂 (1)(2) はその例．残るのは $\\beta^4$ に比例する四重極放射で，$\\beta\\ll1$ では大きく抑えられる．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "比電荷の等しい破片への分裂では電荷中心と重心が一致して双極子放射が消え，放射はβ⁴の四重極型になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) (Z^2e^2β^4/(4π^2c)) sin(θ)^2 cos(θ)^2/(1-β^2 cos(θ)^2)^2\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "核分裂",
+   "制動放射",
+   "四重極放射",
+   "双極子選択則"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-06-125",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-27",
+  "level": 4,
+  "minutes": 35,
+  "theme": "サイクロトロン共鳴散乱とユニタリ限界",
+  "topic": "サイクロトロン共鳴散乱とユニタリ限界",
+  "statement": {
+   "tex": "ガウス単位系を用いる．一様な静磁場 $B\\hat z$ 中の非相対論的な電子（電荷 $-e$，質量 $m$，$\\omega_B=eB/mc$）に，$z$ 方向に伝わる角振動数 $\\omega$，振幅 $E_0$ の円偏光電磁波が当たる．波の磁場による力は無視する．\n\\begin{enumerate}\n\\item 電場が $+z$ 方向から見て反時計回りに回る場合と時計回りに回る場合の定常運動を求め，散乱断面積 $\\sigma_\\pm$ を求めよ．\n\\item 放射反作用（円運動では $m\\tau\\ddot{\\boldsymbol v}=-m\\tau\\omega^2\\boldsymbol v$，$\\tau=2e^2/3mc^3$）を入れると，共鳴 $\\omega=\\omega_B$ での断面積が電子の電荷や質量によらず $3\\lambda^2/2\\pi$（$\\lambda=2\\pi c/\\omega$）になることを示せ．\n\\item 直線偏光の波に対する（放射反作用なしの）断面積を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 反時計回り：$\\sigma=\\sigma_T\\dfrac{\\omega^2}{(\\omega-\\omega_B)^2}$，時計回り：$\\sigma_T\\dfrac{\\omega^2}{(\\omega+\\omega_B)^2}$（$\\sigma_T=\\frac{8\\pi}{3}\\frac{e^4}{m^2c^4}$） (2) $\\sigma_{\\max}=\\sigma_T/(\\tau\\omega_B)^2=6\\pi c^2/\\omega_B^2=3\\lambda^2/2\\pi$ (3) $\\sigma=\\dfrac{\\sigma_T}{2}\\Big[\\dfrac{\\omega^2}{(\\omega-\\omega_B)^2}+\\dfrac{\\omega^2}{(\\omega+\\omega_B)^2}\\Big]$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 複素速度 $w=v_x+iv_y$，電場 $E_x+iE_y=E_0e^{i s\\omega t}$（$s=+1$ が反時計回り）．$-\\frac ec\\boldsymbol v\\times B\\hat z$ は複素表示で $i\\omega_Bm\\,w$ なので\n\\[ m\\dot w=-eE_0e^{is\\omega t}+im\\omega_Bw. \\]\n$w=We^{is\\omega t}$ を代入：$i(s\\omega-\\omega_B)mW=-eE_0$，$|W|=\\frac{eE_0}{m|s\\omega-\\omega_B|}$．電子は磁場中で反時計回りに回るので，$s=+1$ で共鳴．加速度の大きさ $\\omega|W|$ は一定で，$P=\\frac{2e^2\\omega^2|W|^2}{3c^3}$，入射強度 $cE_0^2/4\\pi$ で割って\n\\[ \\sigma_s=\\frac{8\\pi}{3}\\frac{e^4}{m^2c^4}\\frac{\\omega^2}{(\\omega-s\\omega_B)^2}. \\]\n$B\\to0$ でトムソン断面積に戻る．\n\\item 反作用 $m\\tau\\ddot w=-m\\tau\\omega^2w$ を右辺に加えると $i(s\\omega-\\omega_B)mW+m\\tau\\omega^2W=-eE_0$，$|W|^2=\\frac{e^2E_0^2}{m^2[(\\omega-\\omega_B)^2+\\tau^2\\omega^4]}$（$s=+1$）．$\\sigma=\\sigma_T\\frac{\\omega^2}{(\\omega-\\omega_B)^2+\\tau^2\\omega^4}$．$\\omega=\\omega_B$ で\n\\[ \\sigma_{\\max}=\\frac{\\sigma_T}{\\tau^2\\omega_B^2}=\\frac{8\\pi}{3}\\frac{e^4}{m^2c^4}\\cdot\\frac{9m^2c^6}{4e^4\\omega_B^2}=\\frac{6\\pi c^2}{\\omega_B^2}=\\frac{3\\lambda^2}{2\\pi}. \\]\n$e,m$ が消え，波長だけで決まる（共鳴散乱のユニタリ限界）．共鳴の幅は $\\tau\\omega_B^2$ で非常に鋭い．\n\\item 直線偏光 $E_0\\hat x\\cos\\omega t$ は振幅 $E_0/2$ の逆回りの円偏光2つの和．運動は2つの解の重ね合わせで，加速度の2乗の時間平均では $\\pm\\omega$ で回る成分の干渉項が消える．各成分の入射強度は $c(E_0/2)^2/4\\pi$ で，和が直線偏光の $cE_0^2/8\\pi$ に等しいので $\\sigma_{\\rm lin}=\\frac12(\\sigma_++\\sigma_-)$．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "磁場中の電子は一方の円偏光にだけ共鳴し，放射反作用で頭打ちになった共鳴断面積は電荷・質量によらない 3λ²/2π に達する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "サイクロトロン共鳴",
+   "散乱断面積",
+   "放射反作用",
+   "円偏光",
+   "ユニタリ限界"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
    "origin": "derived",
    "rights": "unverified"
   },

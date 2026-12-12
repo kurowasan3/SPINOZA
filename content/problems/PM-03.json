@@ -824,6 +824,155 @@
   }
  },
  {
+  "id": "PM-03-104",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-03",
+  "level": 1,
+  "minutes": 15,
+  "theme": "係数が変数の1階線形方程式 y′ + 2xy = x",
+  "topic": "係数が変数の1階線形方程式 y′ + 2xy = x",
+  "statement": {
+   "tex": "$y'+2xy=x$ を解き，$y(0)=1$ の解を求めよ．$x\\to\\infty$ の極限はいくらか．"
+  },
+  "answer": {
+   "tex": "$y=\\frac12+Ce^{-x^2}$；$C=\\frac12$；極限 $\\frac12$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "積分因子 $e^{x^2}$（SymPy で確認）．"
+   }
+  ],
+  "idea": {
+   "tex": "積分因子の方法．原題の定数係数を変数係数にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "$y$：1/2+Ce^(-x^2) ; $C$：1/2 ; 極限：1/2"
+  },
+  "methods": [],
+  "tags": [
+   "1階線形微分方程式",
+   "積分因子"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-03-105",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-03",
+  "level": 1,
+  "minutes": 20,
+  "theme": "極と零点の相殺 (s+2)/(s²+5s+6) とステップ応答",
+  "topic": "極と零点の相殺 (s+2)/(s²+5s+6) とステップ応答",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $G(s)=\\dfrac{s+2}{s^2+5s+6}$ の極と零点を求め，簡約せよ．\n\\item ステップ応答と最終値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 極 $-2,-3$，零点 $-2$；$\\frac1{s+3}$　(2) $\\frac13(1-e^{-3t})$，$\\frac13$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 最終値定理 $\\lim sG(s)/s=G(0)$．"
+   }
+  ],
+  "idea": {
+   "tex": "極と零点の相殺は内部のモードを隠す．原題の $(s+1)$ の例を変えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "伝達関数",
+   "極と零点",
+   "ステップ応答"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-03-106",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-03",
+  "level": 1,
+  "minutes": 20,
+  "theme": "連立方程式 x′ = x + y，y′ = 4x + y を固有値で解く",
+  "topic": "連立方程式 x′ = x + y，y′ = 4x + y を固有値で解く",
+  "statement": {
+   "tex": "$\\dot x=x+y$，$\\dot y=4x+y$ を考える．\n\\begin{enumerate}\n\\item 行列形に書き，固有値と固有ベクトルを求めよ．\n\\item 一般解を書き，原点の種類を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $3$：$(1,2)$，$-1$：$(1,-2)$　(2) $C_1e^{3t}(1,2)+C_2e^{-t}(1,-2)$；鞍点"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(1-\\lambda)^2=4$．"
+   }
+  ],
+  "idea": {
+   "tex": "線形系の解は固有値で決まる．原題の対称な例を変えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連立微分方程式",
+   "固有値",
+   "鞍点"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "PM-03-009",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -4136,6 +4285,409 @@
   }
  },
  {
+  "id": "PM-03-107",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-03",
+  "level": 2,
+  "minutes": 25,
+  "theme": "x′ = x − x³ の平衡点と状態遷移行列 e^{At}",
+  "topic": "x′ = x − x³ の平衡点と状態遷移行列 e^{At}",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $\\dot x=x-x^3$ の平衡点とその安定性を求めよ．\n\\item $A=\\begin{pmatrix}0&1\\\\-2&-3\\end{pmatrix}$ の $e^{At}$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0$：不安定，$\\pm1$：安定　(2) $\\begin{pmatrix}2e^{-t}-e^{-2t}&e^{-t}-e^{-2t}\\\\-2e^{-t}+2e^{-2t}&-e^{-t}+2e^{-2t}\\end{pmatrix}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $f'(x)=1-3x^2$．\n\n(2) 固有値 $-1,-2$（SymPy で確認）．"
+   }
+  ],
+  "idea": {
+   "tex": "非線形系は平衡点のまわりで線形化して調べる．原題の個別の例を組み合わせた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "平衡点",
+   "線形化",
+   "行列指数関数",
+   "状態空間"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-03-108",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-03",
+  "level": 2,
+  "minutes": 20,
+  "theme": "完全微分方程式 (y cos x + 2xeʸ)dx + (sin x + x²eʸ − 1)dy = 0",
+  "topic": "完全微分方程式 (y cos x + 2xeʸ)dx + (sin x + x²eʸ − 1)dy = 0",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $(y\\cos x+2xe^y)dx+(\\sin x+x^2e^y-1)dy=0$ が完全であることを示し，解け．\n\\item $y'=x+y$，$y(0)=0$ を解け．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $y\\sin x+x^2e^y-y=C$　(2) $y=e^x-x-1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\partial_yM=\\cos x+2xe^y=\\partial_xN$．"
+   }
+  ],
+  "idea": {
+   "tex": "完全性の判定とポテンシャル関数の構成．原題の多項式の例を，三角・指数関数の例にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $y$：e^x-x-1"
+  },
+  "methods": [],
+  "tags": [
+   "完全微分方程式",
+   "1階微分方程式",
+   "ポテンシャル関数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-03-109",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-03",
+  "level": 2,
+  "minutes": 25,
+  "theme": "出力 y = x₁ + x₂ では観測できないモード",
+  "topic": "出力 y = x₁ + x₂ では観測できないモード",
+  "statement": {
+   "tex": "$A=\\begin{pmatrix}0&1\\\\-2&-3\\end{pmatrix}$，$B=\\begin{pmatrix}0\\\\1\\end{pmatrix}$，$C=(1\\ \\ 1)$ とする．\n\\begin{enumerate}\n\\item 可制御性行列の階数を求めよ．\n\\item 可観測性行列の階数を求め，観測できない固有モードを求めよ．\n\\item 系は可検出か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 2（可制御）　(2) 1；固有値 $-1$ の固有ベクトル $(1,-1)$ が $C$ で消える　(3) 可検出（観測できないモードは安定）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\begin{pmatrix}C\\\\CA\\end{pmatrix}=\\begin{pmatrix}1&1\\\\-2&-2\\end{pmatrix}$．"
+   }
+  ],
+  "idea": {
+   "tex": "可観測性は出力行列と固有ベクトルの関係で決まる．原題の可観測な例を，不可観測な例に変えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "可制御性",
+   "可観測性",
+   "不可観測モード"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-03-110",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-03",
+  "level": 2,
+  "minutes": 25,
+  "theme": "減衰振動に指数関数の外力，共鳴する外力",
+  "topic": "減衰振動に指数関数の外力，共鳴する外力",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $y''+2y'+5y=e^{-x}$ の一般解を求めよ．\n\\item $y''+y=\\cos x$ の特解を求め，共鳴の意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $y=e^{-x}(C_1\\cos2x+C_2\\sin2x)+\\frac14e^{-x}$　(2) $y_p=\\frac x2\\sin x$（振幅が時間に比例して増える）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(-1)^2+2(-1)+5=4$．\n\n(2) 外力が固有振動数と一致．"
+   }
+  ],
+  "idea": {
+   "tex": "未定係数法で特解を求め，共鳴では $x$ を掛ける．原題の単純な例を組み合わせた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $y_p$：(x/2) sin(x)"
+  },
+  "methods": [],
+  "tags": [
+   "2階線形微分方程式",
+   "未定係数法",
+   "共鳴"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-03-111",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-03",
+  "level": 2,
+  "minutes": 20,
+  "theme": "共鳴する外力 y″ + y = sin t をラプラス変換で解く",
+  "topic": "共鳴する外力 y″ + y = sin t をラプラス変換で解く",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $\\mathcal L[t\\sin t]$ と $\\mathcal L[e^{-2t}\\sin t]$ を求めよ．\n\\item $y''+y=\\sin t$，$y(0)=y'(0)=0$ をラプラス変換で解け．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{2s}{(s^2+1)^2}$，$\\dfrac1{(s+2)^2+1}$　(2) $y=\\frac12(\\sin t-t\\cos t)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $Y=\\frac1{(s^2+1)^2}$ の逆変換（SymPy で確認）．"
+   }
+  ],
+  "idea": {
+   "tex": "ラプラス変換は共鳴の解も機械的に与える．原題の変換と同じ方程式を，初期条件つきで解かせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $y$：(1/2)(sin(t)-t cos(t))"
+  },
+  "methods": [],
+  "tags": [
+   "ラプラス変換",
+   "初期値問題",
+   "共鳴"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-03-112",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-03",
+  "level": 2,
+  "minutes": 25,
+  "theme": "エアリー方程式 y″ − xy = 0 のべき級数解の漸化式",
+  "topic": "エアリー方程式 y″ − xy = 0 のべき級数解の漸化式",
+  "statement": {
+   "tex": "$y''-xy=0$ を $y=\\sum a_nx^n$ で解く．\n\\begin{enumerate}\n\\item 漸化式を求めよ．\n\\item $a_0,a_1$ から $x^7$ までの項を求めよ．\n\\item 収束半径を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $a_2=0$，$a_{n+2}=\\dfrac{a_{n-1}}{(n+2)(n+1)}$　(2) $a_0\\left(1+\\frac{x^3}6+\\frac{x^6}{180}\\right)+a_1\\left(x+\\frac{x^4}{12}+\\frac{x^7}{504}\\right)$　(3) $\\infty$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) 係数が整関数なので解も整関数．"
+   }
+  ],
+  "idea": {
+   "tex": "特殊関数はべき級数で定義される．原題の最初の数項を，漸化式と収束半径まで求めさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "べき級数解",
+   "エアリー方程式",
+   "漸化式",
+   "収束半径"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-03-113",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-03",
+  "level": 2,
+  "minutes": 25,
+  "theme": "除雪車の問題：2時間目の距離が1時間目の 1/3 なら雪は 11.5 分前に降り始めた",
+  "topic": "除雪車の問題：2時間目の距離が1時間目の 1/3 なら雪は 11.5 分前に降り始めた",
+  "statement": {
+   "tex": "一定の降雪率で雪が積もり，除雪車は単位時間に一定の体積を除去する．除雪車は 6:00 に出発する．\n\\begin{enumerate}\n\\item 雪の深さ $h\\propto t+T$（$T$ は出発前に降った時間）として，速さと $x(t)$ を求めよ．\n\\item 2時間目の距離が1時間目の $\\frac13$ のとき $T$ を求めよ．\n\\item 原題の $\\frac12$ の場合と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $v\\propto\\frac1{t+T}$，$x\\propto\\ln\\frac{t+T}T$　(2) $T=0.1915$ h $=11.5$ 分（5:48:30 頃）　(3) $\\frac12$ では $37.1$ 分（$T=\\frac{\\sqrt5-1}2$ h）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\ln\\frac{T+2}{T+1}=\\frac13\\ln\\frac{T+1}T$ を数値で解く．"
+   }
+  ],
+  "idea": {
+   "tex": "単純な仮定からモデルを立てて解く．原題の比を変えて計算させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "常微分方程式",
+   "モデル化",
+   "対数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-03-114",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-03",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ホタルの同期（アドラー方程式）：ω = 1, Ω = 1.3, A = 0.2 のドリフト周期 28.1",
+  "topic": "ホタルの同期（アドラー方程式）：ω = 1, Ω = 1.3, A = 0.2 のドリフト周期 28.1",
+  "statement": {
+   "tex": "位相差 $\\phi$ が $\\dot\\phi=\\Omega-\\omega-A\\sin\\phi$ に従う．\n\\begin{enumerate}\n\\item 位相ロックの条件を求めよ．\n\\item ロックしないときのドリフト周期を求めよ．\n\\item $\\omega=1$，$\\Omega=1.3$，$A=0.2$ の値を求め，数値積分と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $|\\Omega-\\omega|\\le A$　(2) $T=\\frac{2\\pi}{\\sqrt{(\\Omega-\\omega)^2-A^2}}$　(3) $28.10$（数値でも $28.10$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\int_0^{2\\pi}\\frac{d\\phi}{a-A\\sin\\phi}=\\frac{2\\pi}{\\sqrt{a^2-A^2}}$．"
+   }
+  ],
+  "idea": {
+   "tex": "同期の境界で周期は発散する．原題の定性的な議論を，周期の公式にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 28.1"
+  },
+  "methods": [],
+  "tags": [
+   "アドラー方程式",
+   "同期",
+   "位相ロック",
+   "サドルノード分岐"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "PM-03-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -5069,6 +5621,209 @@
   }
  },
  {
+  "id": "PM-03-115",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-03",
+  "level": 3,
+  "minutes": 35,
+  "theme": "分岐切断を回るBromwich積分と熱核",
+  "topic": "分岐切断を回るBromwich積分と熱核",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $\\nu>-1$ に対し $\\mathcal L[t^\\nu](s)=\\displaystyle\\int_0^\\infty e^{-st}t^\\nu dt=\\frac{\\Gamma(\\nu+1)}{s^{\\nu+1}}$ を示せ（$s>0$）．\n\\item $a>0$ として $\\hat F(s)=\\dfrac{e^{-a\\sqrt s}}{\\sqrt s}$（$\\sqrt s$ は主枝，負の実軸に分岐切断）の逆 Laplace 変換を，Bromwich 積分の経路を負の実軸を囲む鍵穴型経路に変形して計算し，\n\\[ f(t)=\\frac{1}{\\sqrt{\\pi t}}e^{-a^2/(4t)} \\]\nとなることを示せ．原点の小円と大円弧の寄与が消えることも示すこと．\n\\item 半無限の棒 $x>0$ における拡散方程式 $\\partial_tu=D\\partial_x^2u$，$u(x,0)=0$，$-D\\partial_xu(0,t)=Q\\delta(t)$（$t=0$ に瞬間的に熱量 $Q$ を端から注入，$u\\to0$ as $x\\to\\infty$）を $t$ について Laplace 変換して解き，(2) を用いて $u(x,t)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $f=\\dfrac{e^{-a^2/4t}}{\\sqrt{\\pi t}}$．　(3) $u(x,t)=\\dfrac{Q}{\\sqrt{\\pi Dt}}\\,e^{-x^2/(4Dt)}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $u=st$ とおくと $\\int_0^\\infty e^{-u}\\frac{u^\\nu}{s^\\nu}\\frac{du}{s}=\\frac{\\Gamma(\\nu+1)}{s^{\\nu+1}}$．（$\\nu=-1/2$ で $\\sqrt{\\pi/s}$．）\n\n(2) $f(t)=\\frac{1}{2\\pi i}\\int_{\\gamma-i\\infty}^{\\gamma+i\\infty}e^{st}\\hat F(s)ds$（$\\gamma>0$）．$\\hat F$ は切断の外で正則なので，上向きの Bromwich 直線を左へ変形し，「左下の大円弧 → 切断の下岸（$s=re^{-i\\pi}$，$r:\\infty\\to\\epsilon$）→ 原点の小円 → 上岸（$s=re^{i\\pi}$，$r:\\epsilon\\to\\infty$）→ 左上の大円弧」に置き換えられる．\n・大円弧：$\\mathrm{Re}\\sqrt s\\ge0$ より $|e^{-a\\sqrt s}|\\le1$，$|\\hat F|\\le R^{-1/2}\\to0$．$t>0$ で $e^{st}$ は左半平面で減衰するので Jordan の補題（左半平面版）により寄与は 0．\n・小円：$|e^{st}\\hat F|\\le e^{\\epsilon t}\\epsilon^{-1/2}$，長さ $2\\pi\\epsilon$ で $O(\\epsilon^{1/2})\\to0$．\n・下岸：$s=-r$，$\\sqrt s=-i\\sqrt r$，$ds=-dr$：$\\int_\\infty^0e^{-rt}\\frac{e^{ia\\sqrt r}}{-i\\sqrt r}(-dr)=i\\int_0^\\infty\\frac{e^{-rt}e^{ia\\sqrt r}}{\\sqrt r}dr$．\n・上岸：$\\sqrt s=i\\sqrt r$：$\\int_0^\\infty e^{-rt}\\frac{e^{-ia\\sqrt r}}{i\\sqrt r}(-dr)=i\\int_0^\\infty\\frac{e^{-rt}e^{-ia\\sqrt r}}{\\sqrt r}dr$．\n和は $2i\\int_0^\\infty\\frac{e^{-rt}\\cos a\\sqrt r}{\\sqrt r}dr$ なので\n\\[ f(t)=\\frac{1}{2\\pi i}\\cdot2i\\int_0^\\infty\\frac{e^{-rt}\\cos a\\sqrt r}{\\sqrt r}dr=\\frac1\\pi\\int_0^\\infty\\frac{e^{-rt}\\cos a\\sqrt r}{\\sqrt r}dr . \\]\n$r=u^2$ として\n\\[ f(t)=\\frac2\\pi\\int_0^\\infty e^{-tu^2}\\cos(au)\\,du=\\frac2\\pi\\cdot\\frac12\\sqrt{\\frac\\pi t}e^{-a^2/4t}=\\frac{e^{-a^2/4t}}{\\sqrt{\\pi t}}. \\]\n$a\\to0$ で $(\\pi t)^{-1/2}$ となり，(1) の $\\mathcal L[t^{-1/2}]=\\sqrt{\\pi/s}$ と整合する．\n\n(3) $U(x,s)=\\mathcal L[u]$ とおくと $sU=DU''$，有界解 $U=A(s)e^{-x\\sqrt{s/D}}$．境界条件 $-DU'(0,s)=Q$ より $A\\sqrt{sD}=Q$，$U=\\frac{Q}{\\sqrt D}\\frac{e^{-(x/\\sqrt D)\\sqrt s}}{\\sqrt s}$．(2) で $a=x/\\sqrt D$ として\n\\[ u(x,t)=\\frac{Q}{\\sqrt D}\\frac{e^{-x^2/(4Dt)}}{\\sqrt{\\pi t}}=\\frac{Q}{\\sqrt{\\pi Dt}}e^{-x^2/(4Dt)}. \\]\n$\\int_0^\\infty u\\,dx=Q$ で熱量保存と整合（鏡像法で全直線の熱核を2倍したものに一致）．"
+   }
+  ],
+  "idea": {
+   "tex": "分岐切断を囲む Bromwich 経路で e^{-a√s}/√s を逆変換すると熱核が現れ，半無限棒への瞬間熱注入問題が解ける．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "物理数学",
+   "Laplace変換",
+   "Bromwich積分",
+   "分岐切断",
+   "拡散方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-03-116",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-03",
+  "level": 3,
+  "minutes": 35,
+  "theme": "2台の除雪車の追いつきと降雪開始時刻",
+  "topic": "2台の除雪車の追いつきと降雪開始時刻",
+  "statement": {
+   "tex": "ある日，雪が一定の割合で降り続き，積雪の深さは降り始めからの経過時間に比例して増える．除雪車は単位時間あたり一定の体積の雪を，一定の幅で取り除きながら直線道路を進む（速さは前方の雪の深さに反比例する）．正午を $t=0$（単位：時間）とし，降り始めは正午の $T$ 時間前（$T>0$）とする．\n\n除雪車 1 は正午に地点 $x=0$ を出発した．除雪車 2 は午後 1 時に同じ地点 $x=0$ を出発し，除雪車 1 が通った後の道を進む．除雪車 2 の前方にある雪は「除雪車 1 が通過した後に降り積もった分」だけである．除雪車 2 は午後 2 時にちょうど除雪車 1 に追いついた．2 台は同じ除雪能力をもつ．\n\\begin{enumerate}\n\\item 除雪車 1 の位置 $x_1(t)$ を，定数 $k$（除雪能力と降雪率の比）と $T$ で表せ．\n\\item 除雪車 2 が出発してから時刻 $t$ に位置 $x$ にいるとして，$y=e^{x/k}$ とおくと $t$ と $y$ の関係が閉じた形で求まることを示し，2 台が出会う点で $\\ln y = 1/T$（$T$ は時間単位）となることを示せ．\n\\item 雪が降り始めた時刻を分の精度で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $x_1=k\\ln\\frac{t+T}{T}$　(2) $t=(1+T)y-T-Ty\\ln y$，出会いで $\\ln y=1/T$（解説参照）　(3) $T(e^{1/T}-1)=2$ より $T\\approx0.796$ 時間 $\\approx 47.8$ 分，降り始めは午前 11 時 12 分ごろ"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "降雪率を $s$（深さ/時間），除雪能力を $Q$（体積/時間），刃の幅を $w$ とし，$k=Q/(ws)$ とおく．\n\n(1) 時刻 $t$ の積雪の深さは $s(t+T)$．$w\\,s(t+T)\\,dx_1=Q\\,dt$ より $\\dfrac{dx_1}{dt}=\\dfrac{k}{t+T}$，$x_1(0)=0$ から\n\\[ x_1(t)=k\\ln\\frac{t+T}{T}. \\]\n逆に，除雪車 1 が地点 $x$ を通過した時刻は $\\tau_1(x)=T(e^{x/k}-1)$．\n\n(2) 除雪車 2 が時刻 $t$ に地点 $x$ にいるとき，前方の雪の深さは $s\\,(t-\\tau_1(x))$ なので\n\\[ \\frac{dx}{dt}=\\frac{k}{t+T-Te^{x/k}}. \\]\n$y=e^{x/k}$ とおくと $\\dfrac{dy}{dt}=\\dfrac{y}{t+T-Ty}$．逆数をとって $t$ を $y$ の関数と見ると\n\\[ \\frac{dt}{dy}-\\frac{t}{y}=\\frac{T}{y}-T \\;\\Longrightarrow\\; \\frac{d}{dy}\\Big(\\frac{t}{y}\\Big)=\\frac{T}{y^2}-\\frac{T}{y}. \\]\n積分して $t/y=-T/y-T\\ln y+C$．初期条件 $t=1,\\ y=1$ より $C=1+T$ なので\n\\[ t=(1+T)y-T-Ty\\ln y. \\]\n除雪車 1 の軌跡は $t=Ty-T$．両者が一致する点では $Ty=(1+T)y-Ty\\ln y$，すなわち $\\ln y=1/T$．（一般に出発の遅れが $\\delta$ なら $\\ln y=\\delta/T$．）\n\n(3) 出会いの時刻は除雪車 1 の式から $t=T(e^{1/T}-1)$．これが $2$ 時間なので\n\\[ T\\left(e^{1/T}-1\\right)=2. \\]\n数値的に解くと $T\\approx0.7959$ 時間 $\\approx47.75$ 分．よって降り始めは正午の約 47 分 45 秒前，午前 11 時 12 分ごろである．"
+   }
+  ],
+  "idea": {
+   "tex": "2台目の除雪車は1台目が残した『降雪の時刻差』を進むので，変数 $y=e^{x/k}$ で線形化でき，出会い条件が $\\ln y=\\delta/T$ という簡潔な形になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $x_1$：k log((t+T)/T)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "除雪車問題",
+   "1階線形微分方程式",
+   "追跡問題",
+   "モデル化"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-03-117",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-03",
+  "level": 3,
+  "minutes": 30,
+  "theme": "K/(s(s+2)(s+4)) の安定範囲と 4/(s(s+1)) の位相余裕",
+  "topic": "K/(s(s+2)(s+4)) の安定範囲と 4/(s(s+1)) の位相余裕",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $G=\\dfrac K{s(s+2)(s+4)}$ の単位フィードバック系が安定な $K$ の範囲を求めよ．\n\\item $G=\\dfrac4{s(s+1)}$ のゲイン交差周波数と位相余裕を求めよ．\n\\item $G=\\dfrac1{s(s+1)}$ のランプ入力に対する定常偏差を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0<K<48$　(2) $\\omega_c\\approx1.88$ rad/s，位相余裕 $\\approx28^\\circ$　(3) $1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $s^3+6s^2+8s+K$：ラウスで $48-K>0$．\n\n(2) $\\omega^2(1+\\omega^2)=16$，$\\phi_m=90^\\circ-\\arctan\\omega_c$．\n\n(3) 速度偏差定数 $K_v=\\lim sG=1$．"
+   }
+  ],
+  "idea": {
+   "tex": "安定判別と余裕の計算は制御設計の基本である．原題の数値を変えて計算させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 0<K<48\n(2) 記述\n(3) 1"
+  },
+  "methods": [],
+  "tags": [
+   "ラウス＝フルビッツ",
+   "位相余裕",
+   "閉ループ安定性"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-03-118",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-03",
+  "level": 3,
+  "minutes": 30,
+  "theme": "スカラーの LQR：リッカチ方程式と閉ループの極",
+  "topic": "スカラーの LQR：リッカチ方程式と閉ループの極",
+  "statement": {
+   "tex": "$\\dot x=x+u$，$J=\\int_0^\\infty(x^2+u^2)dt$ を最小化する．\n\\begin{enumerate}\n\\item 代数リッカチ方程式 $2aP-\\frac{b^2}rP^2+q=0$ を解け（正の解）．\n\\item 最適なフィードバック $u=-Kx$ と閉ループの極を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P=1+\\sqrt2$　(2) $K=1+\\sqrt2$，極 $1-K=-\\sqrt2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $P^2-2P-1=0$．"
+   }
+  ],
+  "idea": {
+   "tex": "最適制御では不安定な系も安定化される．原題の一般の問いを具体的な不安定系で解かせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $P$：1+sqrt(2)\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "最適制御",
+   "リッカチ方程式",
+   "LQR"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "PM-03-012",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -5217,6 +5972,58 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-03-119",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-03",
+  "level": 4,
+  "minutes": 40,
+  "theme": "2次の平均効果と有限時間特異点",
+  "topic": "2次の平均効果と有限時間特異点",
+  "statement": {
+   "tex": "$0<\\epsilon\\ll1$ とし，\n\\[ \\frac{dx}{dt}+x^2y\\cos t=\\epsilon\\left(x-\\frac{x^2}{2}\\right),\\qquad \\frac{dy}{dt}=\\epsilon\\left(1-\\frac{\\sin t}{x}\\right),\\qquad x(0)=1,\\ y(0)=0 \\]\nを考える．\n\\begin{enumerate}\n\\item $v=1/x$ とおいて $v,y$ の方程式に書き換え，$\\epsilon=0$ の一般解が $v=y\\sin t+c$（$y,c$ は定数）であることを示せ．\n\\item $y=Y(T)+\\epsilon y_1+\\cdots$，$v=Y(T)\\sin t+c(T)+\\epsilon v_1+\\cdots$（$T=\\epsilon t$）として $Y,c$ の遅い方程式を求めよ．このとき $y$ の速い振動成分 $\\epsilon y_1$ が $v$ の方程式に $O(\\epsilon)$ の平均的寄与を与えることに注意せよ．\n\\item 主要近似 $x(t)$ を求め，$x$ が発散する遅い時刻 $T^*=\\epsilon t^*$ の主要値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dot v=y\\cos t-\\epsilon(v-\\tfrac12)$，$\\dot y=\\epsilon(1-v\\sin t)$．　(2) $c_T=\\tfrac12-\\tfrac c2$，$Y_T=1-\\tfrac Y2$．　(3) $c\\equiv1$，$Y=2(1-e^{-T/2})$，$x\\simeq\\dfrac{1}{1+2(1-e^{-\\epsilon t/2})\\sin t}$，$T^*=2\\ln2$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dot v=-\\dot x/x^2=y\\cos t-\\epsilon(1/x-\\tfrac12)=y\\cos t-\\epsilon(v-\\tfrac12)$，$\\dot y=\\epsilon(1-v\\sin t)$．$\\epsilon=0$ では $y$ 一定，$\\dot v=y\\cos t$ より $v=y\\sin t+c$．\n\n(2) $y$ の方程式：$\\epsilon Y_T+\\epsilon\\partial_ty_1=\\epsilon(1-Y\\sin^2t-c\\sin t)$．平均して\n\\[ Y_T=1-\\frac Y2, \\]\n残りの振動部分から $\\partial_ty_1=\\tfrac Y2\\cos2t-c\\sin t$，$y_1=\\tfrac Y4\\sin2t+c\\cos t$（+遅い関数）．\n$v$ の方程式：$\\epsilon(Y_T\\sin t+c_T+\\partial_tv_1)=\\epsilon y_1\\cos t-\\epsilon(Y\\sin t+c-\\tfrac12)$（左辺の $Y\\cos t$ と右辺の $Y\\cos t$ は相殺）．平均をとると $\\langle y_1\\cos t\\rangle=\\tfrac c2$ が残るので\n\\[ c_T=\\frac c2-c+\\frac12=\\frac12-\\frac c2. \\]\n（$y_1$ を無視すると $c_T=\\tfrac12-c$ と誤った式になる．）\n\n(3) 初期条件 $v(0)=1$，$y(0)=0$ より $c(0)=1$，$Y(0)=0$．$c_T=\\tfrac12(1-c)$ から $c\\equiv1$，$Y=2(1-e^{-T/2})$．よって\n\\[ x\\simeq\\frac{1}{1+2\\left(1-e^{-\\epsilon t/2}\\right)\\sin t}. \\]\n$v$ の最小値は $c-Y=1-2(1-e^{-T/2})$．これが 0 になると $x\\to\\infty$（$\\sin t=-1$ の付近で $x$ が発散）．$1-2(1-e^{-T/2})=0$ より $e^{-T/2}=\\tfrac12$，\n\\[ T^*=2\\ln2\\approx1.386. \\]"
+   }
+  ],
+  "idea": {
+   "tex": "速い変数の O(ε) 振動成分が別の変数の方程式の振動項と相関して O(ε) の平均効果を生み，遅い方程式の係数（ここでは c の緩和率）を変える．それを見落とすと特異点の時刻を誤る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $c_T$：1/2-c/2 ; $Y_T$：1-Y/2\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "平均化法",
+   "多重尺度法",
+   "2次の平均効果",
+   "有限時間特異点",
+   "連立方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false

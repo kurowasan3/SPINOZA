@@ -978,6 +978,208 @@
   }
  },
  {
+  "id": "TD-02-100",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 1,
+  "minutes": 20,
+  "theme": "上昇する気球の体積と揚力",
+  "topic": "上昇する気球の体積と揚力",
+  "statement": {
+   "tex": "伸縮自在で張力を無視できる気球に，ヘリウムを地上（圧力 $P_0=1.0\\times10^5\\ \\mathrm{Pa}$，温度 $T_0=290\\ \\mathrm K$）で体積 $V_0=1.0\\ \\mathrm{m^3}$ だけ詰めて密封した．気球内の気体の圧力と温度は常に外気と等しいとし，空気とヘリウムは理想気体，モル質量はそれぞれ $29\\ \\mathrm{g/mol}$，$4.0\\ \\mathrm{g/mol}$，$g=9.8\\ \\mathrm{m/s^2}$，$R=8.31\\ \\mathrm{J/(mol\\,K)}$ とする．気球の膜の質量は無視する．\n\\begin{enumerate}\n\\item 外気の圧力が $P_0/10$，温度が $T_0/3$ の高度まで上昇したとき，気球の体積を求めよ．\n\\item 気球にはたらく浮力と重力の差（正味の揚力）が高度によらないことを示せ．\n\\item 正味の揚力の値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\tfrac{10}{3}V_0\\approx3.3\\ \\mathrm{m^3}$．\n(2) 揚力 $=n(M_{\\rm air}-M_{\\rm He})g$ で $P,T$ を含まない（解説参照）．\n(3) 約 $10\\ \\mathrm N$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $PV=nRT$ で $n$ 一定なので $V=V_0\\frac{T/T_0}{P/P_0}=V_0\\cdot\\frac{1/3}{1/10}=\\frac{10}{3}V_0$．\n(2) 外気の密度は $\\rho_{\\rm air}=PM_{\\rm air}/(RT)$，気球の体積は $V=nRT/P$．浮力は\n\\[ \\rho_{\\rm air}Vg=\\frac{PM_{\\rm air}}{RT}\\cdot\\frac{nRT}{P}g=nM_{\\rm air}g. \\]\nヘリウムの重さは $nM_{\\rm He}g$．差は $n(M_{\\rm air}-M_{\\rm He})g$ で，$P,T$ を含まない．気球は「同じ物質量の空気」を押しのけ続けるからである（気球が破れたり膨らみきったりしない限り）．\n(3) $n=P_0V_0/(RT_0)=1.0\\times10^5/(8.31\\times290)=41.5\\ \\mathrm{mol}$．揚力 $=41.5\\times(0.029-0.004)\\times9.8\\approx10\\ \\mathrm N$．"
+   }
+  ],
+  "idea": {
+   "tex": "外気と同じ圧力・温度の柔らかい気球は，常に同じ物質量の空気を押しのけるので，揚力は高度によらない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "理想気体",
+   "浮力",
+   "アルキメデスの原理",
+   "気球"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-101",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 1,
+  "minutes": 20,
+  "theme": "温度依存する熱容量をもつ理想気体の断熱変化",
+  "topic": "温度依存する熱容量をもつ理想気体の断熱変化",
+  "statement": {
+   "tex": "$N$ 粒子の気体が状態方程式 $pV=Nk_BT$ に従い，定積熱容量が $C_V=Nk_B(\\alpha+bT)$（$\\alpha,b>0$ は定数）と温度に依存する．\n\\begin{enumerate}\n\\item $C_p$ を求めよ．\n\\item エントロピー $S(T,V)$ を求め，準静的断熱変化で一定に保たれる $T,V$ の組合せを求めよ．\n\\item 断熱変化で一定に保たれる $p,T$ の組合せを求め，「$pV^\\gamma=$ 一定」が成り立たない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $C_p=Nk_B(\\alpha+1+bT)$．　(2) $S=Nk_B\\ln\\dfrac VN+Nk_B(\\alpha\\ln T+bT)+{\\rm const}$，$VT^\\alpha e^{bT}=$ 一定．　(3) $pT^{-(\\alpha+1)}e^{-bT}=$ 一定．$\\gamma=C_p/C_V$ が温度とともに変わるため．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(\\partial V/\\partial T)_p=Nk_B/p$，$(\\partial p/\\partial V)_T=-p/V$ より\n\\[C_p-C_V=-T\\left(\\frac{\\partial V}{\\partial T}\\right)_p^2\\left(\\frac{\\partial p}{\\partial V}\\right)_T=T\\frac{N^2k_B^2}{p^2}\\frac{p}{V}=\\frac{N^2k_B^2T}{pV}=Nk_B.\\]\nよって $C_p=Nk_B(\\alpha+1+bT)$．\n\n(2) $(\\partial S/\\partial T)_V=C_V/T=Nk_B(\\alpha/T+b)$，$(\\partial S/\\partial V)_T=(\\partial p/\\partial T)_V=Nk_B/V$．積分して\n\\[S=Nk_B\\ln\\frac VN+Nk_B(\\alpha\\ln T+bT)+{\\rm const}.\\]\n$S$ 一定より $\\ln V+\\alpha\\ln T+bT=$ 一定，すなわち $VT^\\alpha e^{bT}=$ 一定．\n\n(3) $V=Nk_BT/p$ を代入して $\\ln T-\\ln p+\\alpha\\ln T+bT=$ 一定，すなわち $pT^{-(\\alpha+1)}e^{-bT}=$ 一定．$pV^\\gamma=$ 一定は $\\gamma$ が定数であることを前提とするが，ここでは $\\gamma=(\\alpha+1+bT)/(\\alpha+bT)$ が $T$ に依存するので成り立たない（局所的には $d\\ln p+\\gamma(T)\\,d\\ln V=0$ が成立）．"
+   }
+  ],
+  "idea": {
+   "tex": "理想気体の $C_p-C_V=Nk_B$ は $C_V$ の温度依存によらないが，断熱線は $C_V(T)$ を積分した形になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "理想気体",
+   "断熱変化",
+   "エントロピー",
+   "熱容量比"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-102",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 1,
+  "minutes": 20,
+  "theme": "熱源温度の変更による効率向上の比較",
+  "topic": "熱源温度の変更による効率向上の比較",
+  "statement": {
+   "tex": "ある可逆機関について，低温熱源の温度を $100\\ \\mathrm K$ 下げると効率は $0.40$ に，代わりに高温熱源の温度を $100\\ \\mathrm K$ 上げると効率は $1/3$ になる．\n\\begin{enumerate}\n\\item もとの高温熱源の温度 $T_1$，低温熱源の温度 $T_2$，およびもとの効率を求めよ．\n\\item 一般に，正の温度差 $\\Delta$ だけ温度を変えるとき，低温側を $\\Delta$ 下げるほうが高温側を $\\Delta$ 上げるよりつねに効率が大きくなることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T_1=500\\ \\mathrm K$，$T_2=400\\ \\mathrm K$，効率 $0.20$　(2) 証明（解説参照）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 条件は\n\\[1-\\frac{T_2-100}{T_1}=0.40,\\qquad 1-\\frac{T_2}{T_1+100}=\\frac13.\\]\n第 1 式から $T_2=0.6T_1+100$，第 2 式から $T_2=\\frac23(T_1+100)$．等置して $0.6T_1+100=\\frac23T_1+\\frac{200}3$，よって $T_1=500\\ \\mathrm K$，$T_2=400\\ \\mathrm K$．もとの効率は $1-400/500=0.20$．\n\n(2) 低温側を下げた場合 $\\eta_-=\\dfrac{T_1-T_2+\\Delta}{T_1}$，高温側を上げた場合 $\\eta_+=\\dfrac{T_1+\\Delta-T_2}{T_1+\\Delta}$．分子は等しく正で，分母は $T_1<T_1+\\Delta$ だから $\\eta_->\\eta_+$．物理的には，効率 $1-T_2/T_1$ は $T_2$ に対して直線的に増えるが，$T_1$ に対しては飽和的にしか増えないためである．"
+   }
+  ],
+  "idea": {
+   "tex": "効率の T1, T2 に対する感度の非対称性を利用して熱源温度を逆算し，低温側を下げるほうが有利な一般的理由を示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "可逆機関",
+   "Carnot効率",
+   "熱源温度"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-103",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 1,
+  "minutes": 20,
+  "theme": "効率を段階的に上げるのに必要な高温源温度",
+  "topic": "効率を段階的に上げるのに必要な高温源温度",
+  "statement": {
+   "tex": "低温熱源の温度が $288\\ \\mathrm K$ に固定された可逆機関がある．\n\\begin{enumerate}\n\\item 効率を $20\\%$ から $40\\%$ に上げるには，高温熱源の温度を何 K 上げればよいか．\n\\item (1) の代わりに，高温熱源を効率 $20\\%$ のときの温度に保ったまま低温熱源を下げて効率を $40\\%$ にするには，低温熱源を何 K 下げればよいか．\n\\item 高温熱源の温度だけで効率を $40\\%\\to60\\%$，$60\\%\\to80\\%$ と上げるとき，それぞれ何 K 上げる必要があるか．効率を $1$ に近づける難しさについて述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $120\\ \\mathrm K$　(2) $72\\ \\mathrm K$　(3) $240\\ \\mathrm K$，$720\\ \\mathrm K$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "可逆機関では $\\eta=1-T_2/T_1$ より $T_1=T_2/(1-\\eta)$．\n\n(1) $\\eta=0.2$ で $T_1=288/0.8=360\\ \\mathrm K$，$\\eta=0.4$ で $T_1=288/0.6=480\\ \\mathrm K$．よって $120\\ \\mathrm K$ 上げればよい．\n\n(2) $T_1=360\\ \\mathrm K$ で $\\eta=0.4$ となる $T_2=0.6\\times360=216\\ \\mathrm K$．$288-216=72\\ \\mathrm K$ 下げればよい．\n\n(3) $\\eta=0.6$ で $T_1=288/0.4=720\\ \\mathrm K$，$\\eta=0.8$ で $T_1=288/0.2=1440\\ \\mathrm K$．よって $480\\to720$ で $240\\ \\mathrm K$，$720\\to1440$ で $720\\ \\mathrm K$．$T_1=T_2/(1-\\eta)$ は $\\eta\\to1$ で発散するので，同じ $20\\%$ の改善に必要な昇温は急速に増大し，効率 $1$ は有限の温度では達成できない．"
+   }
+  ],
+  "idea": {
+   "tex": "T1=T2/(1−η) の発散的な振る舞いから，効率向上に必要な昇温が急増することを見る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "可逆機関",
+   "Carnot効率",
+   "熱源温度"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "TD-02-009",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -3562,6 +3764,2689 @@
   }
  },
  {
+  "id": "TD-02-104",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 30,
+  "theme": "光子気体の断熱変化とカルノーサイクル",
+  "topic": "光子気体の断熱変化とカルノーサイクル",
+  "statement": {
+   "tex": "空洞放射は内部エネルギー $U=\\sigma VT^4$，圧力 $P=\\frac13\\sigma T^4$（$\\sigma$ は定数）を持つ．\n\\begin{enumerate}\n\\item 熱力学第1法則から，準静的断熱過程で $VT^3$ が一定に保たれることを示せ．\n\\item 状態 $(V_1,T_1)$ から断熱的に体積を $8V_1$ まで膨張させた．終温度と，放射になされた仕事を求めよ．\n\\item 温度 $T_h$ の等温膨張（$V_a\\to V_b$），断熱膨張，温度 $T_c$ の等温圧縮，断熱圧縮からなるカルノーサイクルを光子気体で行う．高温側で吸収する熱 $Q_h$ と低温側で放出する熱 $Q_c$ を求め，効率が $1-T_c/T_h$ になることを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $T_2=T_1/2$，$W=-\\frac12\\sigma V_1T_1^4$．\n(3) $Q_h=\\frac43\\sigma T_h^4(V_b-V_a)$，$Q_c=\\frac43\\sigma T_c^4(V_c-V_d)=\\frac43\\sigma T_cT_h^3(V_b-V_a)$，効率 $1-T_c/T_h$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 断熱で $dU=-P\\,dV$．$dU=\\sigma T^4dV+4\\sigma VT^3dT$ より\n\\[ \\sigma T^4dV+4\\sigma VT^3dT=-\\frac13\\sigma T^4dV\\ \\Rightarrow\\ \\frac43\\frac{dV}{V}+4\\frac{dT}{T}=0\\ \\Rightarrow\\ d\\ln(VT^3)=0. \\]\nよって $VT^3=$ 一定（$PV^{4/3}=$ 一定と同値）．\n(2) $8V_1T_2^3=V_1T_1^3$ より $T_2=T_1/2$．断熱なので放射になされた仕事は内部エネルギーの変化に等しい：\n\\[ W=U_2-U_1=\\sigma\\cdot8V_1\\cdot\\frac{T_1^4}{16}-\\sigma V_1T_1^4=-\\frac12\\sigma V_1T_1^4. \\]\n（直接 $-\\int P\\,dV$ を $T=T_1(V_1/V)^{1/3}$ で積分しても同じ値になる．）\n(3) 等温過程では $T$ 一定なので $P$ も一定．吸収熱 $Q=\\Delta U+P\\Delta V=\\sigma T^4\\Delta V+\\frac13\\sigma T^4\\Delta V=\\frac43\\sigma T^4\\Delta V$．よって $Q_h=\\frac43\\sigma T_h^4(V_b-V_a)$．\n断熱線上では $VT^3$ が一定なので，低温側の体積は $V_c=V_b(T_h/T_c)^3$，$V_d=V_a(T_h/T_c)^3$．放出熱は\n\\[ Q_c=\\frac43\\sigma T_c^4(V_c-V_d)=\\frac43\\sigma T_c^4\\frac{T_h^3}{T_c^3}(V_b-V_a)=\\frac43\\sigma T_cT_h^3(V_b-V_a). \\]\n\\[ \\eta=1-\\frac{Q_c}{Q_h}=1-\\frac{T_cT_h^3}{T_h^4}=1-\\frac{T_c}{T_h}. \\]\n光子気体は粒子数が保存されない特異な作業物質だが，カルノー効率は物質によらない（第2法則の帰結）ことが確かめられる．また $Q_h/T_h=Q_c/T_c$ からエントロピー $S=\\frac43\\sigma VT^3$ が読み取れる．"
+   }
+  ],
+  "idea": {
+   "tex": "圧力が体積によらない光子気体でも第1法則から断熱条件 VT³=一定が導かれ，カルノー効率は作業物質によらず 1−Tc/Th となる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "空洞放射",
+   "光子気体",
+   "断熱過程",
+   "カルノーサイクル",
+   "シュテファン・ボルツマン則"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-105",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "冪乗型熱容量の2物体からの最大仕事",
+  "topic": "冪乗型熱容量の2物体からの最大仕事",
+  "statement": {
+   "tex": "同一の2物体があり，熱容量が $C(T)=\\beta T^n$（$\\beta>0$，$n>0$）で与えられる．初め温度 $T_H$ と $T_C$（$T_H>T_C$）にある．\n\\begin{enumerate}\n\\item 2物体の間で微小なカルノーサイクルを繰り返し運転して共通温度 $T_F$ にした．$T_F$ と取り出した仕事 $W$ を求めよ．\n\\item 代わりに2物体を直接接触させたときの共通温度 $T_F'$ を求め，$T_F<T_F'$ を示せ．$n\\to0$ の極限では $T_F$ は何になるか．\n\\item $n=2$，$T_H=400\\,\\mathrm K$，$T_C=100\\,\\mathrm K$ のとき $T_F$，$T_F'$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T_F=\\left(\\dfrac{T_H^n+T_C^n}{2}\\right)^{1/n}$，$W=\\dfrac{\\beta}{n+1}\\left(T_H^{n+1}+T_C^{n+1}-2T_F^{n+1}\\right)$ (2) $T_F'=\\left(\\dfrac{T_H^{n+1}+T_C^{n+1}}{2}\\right)^{1/(n+1)}$，$n\\to0$ で $T_F\\to\\sqrt{T_HT_C}$ (3) $T_F\\approx291.5\\,\\mathrm K$，$T_F'\\approx319.1\\,\\mathrm K$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 可逆過程なので全エントロピー変化 0：\n\\[ \\int_{T_H}^{T_F}\\beta T^{n-1}dT+\\int_{T_C}^{T_F}\\beta T^{n-1}dT=\\frac\\beta n(2T_F^n-T_H^n-T_C^n)=0 . \\]\nよって $T_F=\\left[(T_H^n+T_C^n)/2\\right]^{1/n}$（$n$ 次の冪平均）．仕事は2物体の内部エネルギー減少 $E=\\int\\beta T^ndT=\\frac{\\beta}{n+1}T^{n+1}$ から $W=\\frac\\beta{n+1}(T_H^{n+1}+T_C^{n+1}-2T_F^{n+1})$．\n\n(2) 直接接触ではエネルギー保存：$2T_F'^{\\,n+1}=T_H^{n+1}+T_C^{n+1}$ で $T_F'$ は $n+1$ 次の冪平均．冪平均不等式（$p<q$ なら $M_p\\le M_q$，等号は $T_H=T_C$）より $T_F<T_F'$．これは $W>0$ と同値でもある：$W=\\frac{2\\beta}{n+1}(T_F'^{\\,n+1}-T_F^{n+1})$．\n$n\\to0$：$M_n\\to$ 幾何平均なので $T_F\\to\\sqrt{T_HT_C}$（定数熱容量の結果）．\n\n(3) $T_F=\\sqrt{(400^2+100^2)/2}=291.5\\,\\mathrm K$，$T_F'=\\left[(400^3+100^3)/2\\right]^{1/3}=319.1\\,\\mathrm K$．"
+   }
+  ],
+  "idea": {
+   "tex": "可逆過程の終温度は熱容量の冪 n に対応する n 次冪平均，接触では n+1 次冪平均となり，最大仕事は冪平均不等式で表される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "カルノーサイクル",
+   "最大仕事",
+   "冪平均",
+   "エントロピー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-106",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 30,
+  "theme": "常磁性塩による液体ヘリウム冷却の可逆化",
+  "topic": "常磁性塩による液体ヘリウム冷却の可逆化",
+  "statement": {
+   "tex": "液体ヘリウム（熱容量 $C_L=aT^3$，$a=1.0\\times10^6\\,\\mathrm{erg\\,K^{-4}}$）が $1.0\\,\\mathrm K$ にあり，常磁性塩（熱容量 $C_S=bT^{-2}$，$b=1.0\\times10^5\\,\\mathrm{erg\\,K}$）が $T_0=0.20\\,\\mathrm K$ にある．両者は外界から断熱されている．\n\\begin{enumerate}\n\\item 両者を直接熱接触させたときの終温度 $T_d$ を数値で求め，そのときの全エントロピー増加を求めよ．\n\\item 代わりに両者の間で可逆熱機関を運転して共通温度にしたときの終温度 $T_r$ を数値で求め，取り出せる仕事を求めよ．\n\\item $T_r<T_d$ となる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T_d\\approx0.391\\,\\mathrm K$，$\\Delta S\\approx6.1\\times10^5\\,\\mathrm{erg/K}$ (2) $T_r\\approx0.233\\,\\mathrm K$，$W\\approx1.8\\times10^5\\,\\mathrm{erg}$ (3) 可逆機関が仕事としてエネルギーを外へ取り出すため，系に残るエネルギーが少なくなる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "ヘリウムのエネルギー・エントロピーは $E_L=\\frac a4T^4$，$S_L=\\frac a3T^3$，塩は $E_S=-\\frac bT$，$S_S=-\\frac b{2T^2}$（定数を除く）．\n\n(1) エネルギー保存：$\\frac a4(1-T_d^4)=b\\left(\\frac1{T_0}-\\frac1{T_d}\\right)$．数値解 $T_d=0.391\\,\\mathrm K$．\n\\[ \\Delta S=\\frac a3(T_d^3-1)+\\frac b2\\left(\\frac1{T_0^2}-\\frac1{T_d^2}\\right)=-3.13\\times10^5+9.24\\times10^5\\approx6.1\\times10^5\\,\\mathrm{erg/K}. \\]\n\n(2) 全エントロピー保存：$\\frac a3(1-T_r^3)=\\frac b2\\left(\\frac1{T_0^2}-\\frac1{T_r^2}\\right)$．数値解 $T_r=0.233\\,\\mathrm K$．\n仕事は全エネルギーの減少：$W=\\left[\\frac a4-\\frac b{T_0}\\right]-\\left[\\frac a4T_r^4-\\frac b{T_r}\\right]=1.78\\times10^5\\,\\mathrm{erg}$．\n\n(3) 系全体のエネルギーは (1) では保存，(2) では $W$ だけ減る．終状態は共通温度で，全エネルギー $\\frac a4T^4-\\frac bT$ は $T$ の増加関数なので，エネルギーが少ない (2) の方が終温度が低い．エントロピーで見ると (1) は不可逆で $\\Delta S>0$，同じ $T$ ではエントロピーも $T$ の増加関数なので，やはり $T_d>T_r$．"
+   }
+  ],
+  "idea": {
+   "tex": "同じ初期条件でも接触（エネルギー保存）と可逆機関（エントロピー保存）で終温度が異なり，取り出した仕事分だけ低温に到達できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "低温",
+   "常磁性塩",
+   "可逆機関",
+   "エントロピー生成"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-107",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "有限熱源間の可逆機関の最大仕事",
+  "topic": "有限熱源間の可逆機関の最大仕事",
+  "statement": {
+   "tex": "熱容量がそれぞれ一定値 $C_1$, $C_2$ の2つの物体があり，初めの温度は $T_1$, $T_2$ $(T_2>T_1)$ である．両者の間で可逆機関を動かし，2物体の温度が等しくなるまで仕事を取り出す．\n\\begin{enumerate}\n\\item 最終温度 $T_f$ と取り出せる仕事 $W$ を求めよ．\n\\item 代わりに2物体を直接接触させた場合の最終温度 $T_f'$ を求め，$T_f\\le T_f'$ を示せ．\n\\item 高温側の物体を，熱容量が $C=bT$（$b$ は定数）の縮退電子気体に置き換え，低温側を温度 $T_1$ の無限大の熱浴とする．高温側が $T_2$ から $T_1$ まで冷える間に可逆機関が取り出す仕事を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T_f=T_1^{C_1/(C_1+C_2)}T_2^{C_2/(C_1+C_2)}$，$W=C_1T_1+C_2T_2-(C_1+C_2)T_f$．　(2) $T_f'=(C_1T_1+C_2T_2)/(C_1+C_2)$，重み付き相加相乗平均の不等式より $T_f\\le T_f'$．　(3) $W=\\frac{b}{2}(T_2-T_1)^2$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 可逆なので全エントロピー変化は0：\n\\[ C_1\\ln\\frac{T_f}{T_1}+C_2\\ln\\frac{T_f}{T_2}=0\\ \\Rightarrow\\ T_f=T_1^{C_1/(C_1+C_2)}T_2^{C_2/(C_1+C_2)}. \\]\nエネルギー保存より，$W$ は2物体の内部エネルギー減少に等しく $W=C_1(T_1-T_f)+C_2(T_2-T_f)=C_1T_1+C_2T_2-(C_1+C_2)T_f$．\n\n(2) 直接接触ではエネルギー保存だけで $T_f'=\\frac{C_1T_1+C_2T_2}{C_1+C_2}$．$T_f$ は重み $C_i/(C_1+C_2)$ の加重相乗平均，$T_f'$ は加重相加平均なので $T_f\\le T_f'$（等号は $T_1=T_2$）．これは $W=(C_1+C_2)(T_f'-T_f)\\ge0$ と同値である．\n\n(3) 高温側が温度 $T$ のとき $dQ=-bT\\,dT$ を放出し，カルノー効率 $1-T_1/T$ で仕事に変わる：\n\\[ W=\\int_{T_1}^{T_2}bT\\left(1-\\frac{T_1}{T}\\right)dT=\\frac{b}{2}(T_2^2-T_1^2)-bT_1(T_2-T_1)=\\frac{b}{2}(T_2-T_1)^2. \\]\n熱容量が一定の場合と違い，対数が現れず完全平方になる．"
+   }
+  ],
+  "idea": {
+   "tex": "熱源が有限だと最大仕事はエントロピー保存から決まり，最終温度は加重相乗平均になる．熱容量の温度依存で答えの形が変わる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "カルノー機関",
+   "最大仕事",
+   "エントロピー",
+   "有限熱源",
+   "相加相乗平均"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-108",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ファンデルワールス気体の自由膨張と可逆断熱膨張",
+  "topic": "ファンデルワールス気体の自由膨張と可逆断熱膨張",
+  "statement": {
+   "tex": "単原子ファンデルワールス気体（$N$ 粒子）\n\\[ P=\\frac{NkT}{V-bN}-a\\frac{N^2}{V^2},\\qquad C_V=\\frac32Nk \\]\nが断熱容器内で体積 $V_i$，温度 $T_i$ の熱平衡にある．\n\\begin{enumerate}\n\\item 内部エネルギー $U(T,V)$ を求めよ．\n\\item 気体を真空中に自由膨張させて体積 $V_f$ にした．再び平衡に達した後の温度 $T_f$ と，エントロピー変化 $\\Delta S$ を求めよ．\n\\item 同じ初期状態から準静的断熱膨張で体積 $V_f$ にしたときの温度 $T_r$ を求め，$T_f$ との大小を比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $U=\\frac32NkT-\\dfrac{aN^2}{V}$　(2) $T_f=T_i-\\dfrac{2aN}{3k}\\left(\\dfrac1{V_i}-\\dfrac1{V_f}\\right)$，$\\Delta S=Nk\\ln\\dfrac{V_f-bN}{V_i-bN}+\\frac32Nk\\ln\\dfrac{T_f}{T_i}$　(3) $T_r=T_i\\left(\\dfrac{V_i-bN}{V_f-bN}\\right)^{2/3}<T_f$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(\\partial U/\\partial V)_T=T(\\partial P/\\partial T)_V-P=aN^2/V^2$．$C_V=\\frac32Nk$ と合わせて $U=\\frac32NkT-aN^2/V$．\n(2) 自由膨張では $Q=W=0$ なので $U$ 保存：$\\frac32NkT_f-aN^2/V_f=\\frac32NkT_i-aN^2/V_i$，\n\\[ T_f=T_i-\\frac{2aN}{3k}\\left(\\frac1{V_i}-\\frac1{V_f}\\right)<T_i. \\]\nエントロピーは $(\\partial S/\\partial V)_T=(\\partial P/\\partial T)_V=Nk/(V-bN)$，$(\\partial S/\\partial T)_V=C_V/T$ より $S=\\frac32Nk\\ln T+Nk\\ln(V-bN)+$const．よって\n\\[ \\Delta S=Nk\\ln\\frac{V_f-bN}{V_i-bN}+\\frac32Nk\\ln\\frac{T_f}{T_i}\\ (>0). \\]\n(3) $S$ 一定：$T^{3/2}(V-bN)=$一定 より $T_r=T_i\\left(\\frac{V_i-bN}{V_f-bN}\\right)^{2/3}$．可逆過程では気体が外部に仕事をするぶん余分に冷え，$S(T,V_f)$ は $T$ の増加関数で $S(T_r,V_f)=S_i<S(T_f,V_f)$ だから $T_r<T_f$．"
+   }
+  ],
+  "idea": {
+   "tex": "自由膨張は U 保存，準静的断熱膨張は S 保存．同じ終体積での温度差がエントロピー生成に対応する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $U$：(3/2)NkT-aN^2/V\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ファンデルワールス気体",
+   "自由膨張",
+   "エネルギー方程式",
+   "断熱過程",
+   "エントロピー生成"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-109",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 20,
+  "theme": "C∝Tの2物体間のカルノー機関",
+  "topic": "C∝Tの2物体間のカルノー機関",
+  "statement": {
+   "tex": "熱容量が温度に比例する（$C=\\gamma T$，体積一定）同じ物体が2つあり，温度はそれぞれ $T_H,T_C$（$T_H>T_C$）である．\n\\begin{enumerate}\n\\item 2物体の間で無限小のカルノーサイクルをくり返し，両者が共通温度 $T_F$ になるまで運転する．$T_F$ と取り出せる全仕事 $W$ を求めよ．\n\\item 代わりに2物体を直接接触させたときの最終温度 $T_D$ と，そのときのエントロピー生成 $\\Delta S$ を求めよ．\n\\item $T_H=300\\,$K，$T_C=100\\,$K，$\\gamma=1\\,$J/K$^2$ のとき，$T_F,W,T_D,\\Delta S$ の値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T_F=\\dfrac{T_H+T_C}2$，$W=\\dfrac\\gamma4(T_H-T_C)^2$　(2) $T_D=\\sqrt{\\dfrac{T_H^2+T_C^2}2}$，$\\Delta S=\\gamma(2T_D-T_H-T_C)$　(3) $T_F=200\\,$K，$W=1.0\\times10^4\\,$J，$T_D\\approx224\\,$K，$\\Delta S\\approx47\\,$J/K"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "物体のエントロピーは $S=\\int C\\,dT/T=\\gamma T+$const，内部エネルギーは $U=\\gamma T^2/2+$const．\n(1) 可逆なので全エントロピー保存：$\\gamma T_H+\\gamma T_C=2\\gamma T_F$ より $T_F=(T_H+T_C)/2$（算術平均．$C$ 一定なら幾何平均になるのと対照的）．仕事はエネルギー減少分：\n\\[ W=\\frac\\gamma2(T_H^2+T_C^2)-\\gamma T_F^2=\\frac\\gamma4(T_H-T_C)^2. \\]\n(2) 直接接触ではエネルギー保存：$\\gamma T_D^2=\\frac\\gamma2(T_H^2+T_C^2)$，$T_D=\\sqrt{(T_H^2+T_C^2)/2}$（2乗平均）．$\\Delta S=\\gamma(2T_D-T_H-T_C)\\ge0$（2乗平均 $\\ge$ 算術平均）．\n(3) $T_F=200\\,$K，$W=\\frac14\\cdot200^2=1.0\\times10^4\\,$J，$T_D=\\sqrt{50000}\\approx223.6\\,$K，$\\Delta S=2\\times223.6-400\\approx47.2\\,$J/K．"
+   }
+  ],
+  "idea": {
+   "tex": "エントロピーが温度に比例する物体では，可逆過程の最終温度は算術平均，直接接触では2乗平均となり，その差がエントロピー生成を与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "カルノーサイクル",
+   "エントロピー保存",
+   "最大仕事",
+   "電子比熱",
+   "不可逆過程"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-110",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 30,
+  "theme": "常磁性塩による液体ヘリウム冷却と可逆冷却",
+  "topic": "常磁性塩による液体ヘリウム冷却と可逆冷却",
+  "statement": {
+   "tex": "温度 $T_{\\rm He}=1.0\\,$K の液体ヘリウム（熱容量 $C_L=aT^3$，$a=1.0\\times10^6\\,$erg/K$^4$）を，温度 $T_0=0.10\\,$K の常磁性塩（熱容量 $C_S=b/T^2$，$b=2.0\\times10^5\\,$erg$\\cdot$K）で冷やす．全体は外界から孤立している．\n\\begin{enumerate}\n\\item 両者を直接熱接触させたときの最終温度 $T_f$ を求めよ（数値解でよい）．\n\\item そのときの全エントロピー変化を求めよ．\n\\item 代わりに両者の間で可逆機関を運転し，温度が等しくなるまで仕事を取り出す．最終温度 $T_r$ と取り出せる仕事 $W$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T_f\\approx0.114\\,$K　(2) $\\Delta S\\approx+2.0\\times10^6\\,$erg/K　(3) $T_r\\approx0.102\\,$K，$W\\approx2.2\\times10^5\\,$erg"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) エネルギー保存：ヘリウムの放出熱 $\\int_{T_f}^{1}aT^3dT=\\frac a4(1-T_f^4)$ と塩の吸収熱 $\\int_{T_0}^{T_f}bT^{-2}dT=b\\left(\\frac1{T_0}-\\frac1{T_f}\\right)$ が等しい：\n\\[ \\frac a4(1-T_f^4)=b\\left(\\frac1{T_0}-\\frac1{T_f}\\right). \\]\n数値を入れると $2.5\\times10^5(1-T_f^4)=2.0\\times10^5(10-1/T_f)$．数値解は $T_f\\approx0.1143\\,$K．（塩の熱容量は $0.1\\,$K で $2\\times10^7\\,$erg/K とヘリウムの $1\\,$K での値の20倍もあり，最終温度は $T_0$ に近い．）\n(2) $\\Delta S_{\\rm He}=\\frac a3(T_f^3-1)\\approx-3.33\\times10^5$，$\\Delta S_S=\\int_{T_0}^{T_f}bT^{-3}dT=\\frac b2\\left(\\frac1{T_0^2}-\\frac1{T_f^2}\\right)\\approx1.0\\times10^5\\times(100-76.6)\\approx2.34\\times10^6$．合計 $\\Delta S\\approx+2.0\\times10^6\\,$erg/K．\n(3) 可逆なら全エントロピー保存：$\\frac a3(1-T_r^3)=\\frac b2\\left(\\frac1{T_0^2}-\\frac1{T_r^2}\\right)$．数値解 $T_r\\approx0.1017\\,$K．仕事はエネルギーの差：$W=\\frac a4(1-T_r^4)-b\\left(\\frac1{T_0}-\\frac1{T_r}\\right)\\approx2.2\\times10^5\\,$erg．可逆運転ではヘリウムから取った熱の一部が仕事になるので塩の温度上昇が小さく，$T_r<T_f$．"
+   }
+  ],
+  "idea": {
+   "tex": "熱容量の温度依存が逆向きの2物体の熱接触では，エネルギー保存と（可逆なら）エントロピー保存の式で終温が決まり，その差が取り出せる仕事に対応する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱平衡",
+   "エントロピー生成",
+   "常磁性塩",
+   "液体ヘリウム",
+   "可逆機関"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-111",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "熱浴との接触によるエントロピー生成の非対称性",
+  "topic": "熱浴との接触によるエントロピー生成の非対称性",
+  "statement": {
+   "tex": "体積一定の固体（温度 $T_i$）を，温度 $T_B$ の大きな熱浴に浸す．仕事はなく，固体と熱浴は全体として孤立している．\n\\begin{enumerate}\n\\item 固体の熱容量が一定値 $C$ のとき，全エントロピー変化 $\\Delta S$ を $x=(T_B-T_i)/T_i$ の関数として求めよ．\n\\item $|x|\\ll1$ で $\\Delta S$ を $x^3$ の項まで展開せよ．同じ $|T_B-T_i|$ に対して，固体を温める場合と冷やす場合のどちらがエントロピー生成が大きいか．\n\\item 固体が金属で熱容量が $C=\\gamma T$ のとき，$\\Delta S$ を $T_i,T_B$ の簡単な閉じた式で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Delta S=C\\left[\\ln(1+x)-\\dfrac{x}{1+x}\\right]$　(2) $\\Delta S\\simeq C\\left(\\dfrac{x^2}2-\\dfrac{2x^3}3\\right)$；冷やす場合（$x<0$）の方が大きい　(3) $\\Delta S=\\dfrac{\\gamma(T_B-T_i)^2}{2T_B}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 固体：$\\Delta S_s=\\int_{T_i}^{T_B}C\\,dT/T=C\\ln(T_B/T_i)=C\\ln(1+x)$．熱浴は熱 $Q=C(T_B-T_i)$ を一定温度 $T_B$ で放出するので $\\Delta S_B=-C(T_B-T_i)/T_B=-Cx/(1+x)$．\n\\[ \\Delta S=C\\left[\\ln(1+x)-\\frac{x}{1+x}\\right]\\ge0. \\]\n$x\\to-1$（$T_B\\to0$）で $+\\infty$ に発散，$x\\to\\infty$ で $\\ln x$ 的に増加．\n(2) $\\ln(1+x)=x-\\frac{x^2}2+\\frac{x^3}3-\\cdots$，$\\frac x{1+x}=x-x^2+x^3-\\cdots$ より $\\Delta S\\simeq C\\left(\\frac{x^2}2-\\frac{2x^3}3\\right)$．$x<0$ では3次の項が正になるので，同じ温度差なら冷やす場合（$T_B<T_i$）のほうがエントロピー生成が大きい．\n(3) $\\Delta S_s=\\int_{T_i}^{T_B}\\gamma\\,dT=\\gamma(T_B-T_i)$，$Q=\\frac\\gamma2(T_B^2-T_i^2)$，$\\Delta S_B=-Q/T_B$．\n\\[ \\Delta S=\\gamma(T_B-T_i)-\\frac{\\gamma(T_B^2-T_i^2)}{2T_B}=\\frac{\\gamma(T_B-T_i)^2}{2T_B}. \\]\n正で，温度差の2乗に比例する．"
+   }
+  ],
+  "idea": {
+   "tex": "熱浴接触のエントロピー生成は温度差について2次から始まるが，3次の項で加熱・冷却の非対称性が現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "エントロピー生成",
+   "熱浴",
+   "不可逆過程",
+   "熱容量",
+   "金属の比熱"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-112",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "E=sPV 型気体の微小カルノーサイクル",
+  "topic": "E=sPV 型気体の微小カルノーサイクル",
+  "statement": {
+   "tex": "圧力が温度だけの関数 $P=f(T)$ で（体積によらず），内部エネルギーが $E=sPV$（$s>0$ は定数）を満たす一様な「気体」を作業物質とする．（$d$ 次元の光子気体では $s=d$ に当たる．）\n\\begin{enumerate}\n\\item 温度 $T$ と $T+dT$ の等温線，および体積 $V$ と $V+dV$ の間の2本の断熱線で囲まれた微小カルノーサイクルを考える．サイクルの仕事と等温膨張で吸収する熱をそれぞれ $f,f',s,dV,dT$ で表し，カルノー効率と比べることで $f(T)\\propto T^{s+1}$ を導け．\n\\item この気体の断熱過程で一定に保たれる量を $V,T$ で表し，また $P,V$ で表せ．\n\\item 2次元の光子気体（$s=2$）で，温度を一定に保ったまま体積を2倍にするのに必要な熱は，その間に気体がする仕事の何倍か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $W=f'(T)\\,dT\\,dV$，$Q=(s+1)f\\,dV$，$W/Q=dT/T$ から $Tf'=(s+1)f$，$f=CT^{s+1}$ (2) $VT^s=$一定，$PV^{(s+1)/s}=$一定 (3) $s+1=3$ 倍"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 等温線上で $P$ は一定なので，$P$–$V$ 図でのサイクルは高さ $dP=f'(T)dT$，幅 $dV$ の微小平行四辺形で，仕事は $W=dP\\,dV=f'(T)\\,dT\\,dV$．\n高温側の等温膨張で吸収する熱は第一法則より\n\\[ Q=dE+P\\,dV=sP\\,dV+P\\,dV=(s+1)f(T)\\,dV \\]\n（等温では $P$ 一定なので $dE=sP\\,dV$）．微小カルノーサイクルの効率は $W/Q=dT/T$ だから\n\\[ \\frac{f'\\,dT\\,dV}{(s+1)f\\,dV}=\\frac{dT}{T}\\ \\Longrightarrow\\ \\frac{f'}{f}=\\frac{s+1}{T}\\ \\Longrightarrow\\ f=CT^{s+1}. \\]\n（$s=3$ でステファン–ボルツマン則 $E\\propto VT^4$．）\n\n(2) 断熱条件 $dE+P\\,dV=0$ に $E=sCVT^{s+1}$ を代入：\n\\[ sC\\left[T^{s+1}dV+(s+1)VT^s dT\\right]+CT^{s+1}dV=0\\ \\Longrightarrow\\ (s+1)\\frac{dV}{V}+s(s+1)\\frac{dT}{T}=0 , \\]\nよって $VT^s=$一定．$T\\propto P^{1/(s+1)}$ を代入すると $VP^{s/(s+1)}=$一定，すなわち $PV^{(s+1)/s}=$一定．\n\n(3) 等温では $Q=(s+1)P\\Delta V$，仕事は $P\\Delta V$ なので比は $s+1=3$．残りの $2P\\Delta V$ は新たに満たされた体積の放射エネルギーになる．"
+   }
+  ],
+  "idea": {
+   "tex": "「圧力が温度だけの関数」と「E=sPV」の2条件だけで，微小カルノーサイクルの効率から $P\\propto T^{s+1}$ が決まる（光子気体のステファン則の一般化）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "カルノーサイクル",
+   "光子気体",
+   "ステファン-ボルツマン則",
+   "断熱過程"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-113",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "多段の熱浴による準可逆加熱",
+  "topic": "多段の熱浴による準可逆加熱",
+  "statement": {
+   "tex": "熱容量 $C$（温度によらない定数）の物体が温度 $T_0$ にある．これを温度 $T_1=rT_0$（$r>1$）まで加熱する．\n\\begin{enumerate}\n\\item 温度 $T_1$ の熱浴に直接接触させて加熱するとき，物体と熱浴をあわせた全エントロピー変化 $\\Delta S_{\\rm tot}$ を $C,r$ で表し，$r\\ne1$ で $\\Delta S_{\\rm tot}>0$ であることを示せ．\n\\item 温度 $T_k=T_0r^{k/N}$（$k=1,2,\\dots,N$）の $N$ 個の熱浴に順に接触させて加熱する．全エントロピー変化 $\\Delta S_N$ を求め，$N\\to\\infty$ での漸近形を求めよ．\n\\item $C=10\\ {\\rm J/K}$，$T_0=300\\ {\\rm K}$，$T_1=900\\ {\\rm K}$ のとき，$\\Delta S_N<10^{-3}\\ {\\rm J/K}$ とするのに必要な $N$ の目安を (2) の漸近形から求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Delta S_{\\rm tot}=C\\left(\\ln r+\\dfrac1r-1\\right)>0$ (2) $\\Delta S_N=NC\\left(\\dfrac{\\ln r}{N}+r^{-1/N}-1\\right)\\simeq\\dfrac{C(\\ln r)^2}{2N}$ (3) $N\\gtrsim6.0\\times10^3$（約6000段）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 物体：$\\Delta S_{\\rm body}=\\int_{T_0}^{T_1}C\\,dT/T=C\\ln r$．熱浴は熱 $C(T_1-T_0)$ を温度 $T_1$ で失うので $\\Delta S_{\\rm bath}=-C(T_1-T_0)/T_1=-C(1-1/r)$．\n\\[ \\Delta S_{\\rm tot}=C\\left(\\ln r+\\frac1r-1\\right). \\]\n$g(r)=\\ln r+1/r-1$ は $g(1)=0$，$g'(r)=(r-1)/r^2$ なので $r=1$ で最小値0をとり，$r\\ne1$ で $g>0$．\n\n(2) 各段は比 $x=r^{1/N}$ の加熱なので，(1) を $N$ 回足して\n\\[ \\Delta S_N=NC\\left(\\ln x+\\frac1x-1\\right)=NC\\left(\\frac{\\ln r}{N}+r^{-1/N}-1\\right). \\]\n$\\epsilon=\\ln r/N$ とおくと $\\ln x+e^{-\\epsilon}-1=\\epsilon-\\epsilon+\\epsilon^2/2+O(\\epsilon^3)$ なので\n\\[ \\Delta S_N\\simeq NC\\frac{(\\ln r)^2}{2N^2}=\\frac{C(\\ln r)^2}{2N}\\to0 . \\]\n熱浴と物体の温度差を小さくするほど可逆過程に近づき，エントロピー生成は段数に反比例して消える．\n\n(3) $r=3$：$C(\\ln3)^2/(2N)=10\\times1.2069/(2N)=6.03/N<10^{-3}$ より $N\\gtrsim6.0\\times10^3$．"
+   }
+  ],
+  "idea": {
+   "tex": "有限温度差の熱接触は必ずエントロピーを生成し，その量は1段あたり温度比の対数の2乗に比例するので，段数を増やすと全生成量が $1/N$ で消える（準静的過程の意味）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "不可逆過程",
+   "エントロピー生成",
+   "熱浴",
+   "準静的過程",
+   "第二法則"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-114",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "熱容量∝T の2物体間の熱接触と最大仕事",
+  "topic": "熱容量∝T の2物体間の熱接触と最大仕事",
+  "statement": {
+   "tex": "熱容量がそれぞれ $C_1=a_1T$，$C_2=a_2T$（$a_1,a_2>0$ は定数；低温の金属電子系を想定）の2物体があり，初期温度は $T_1>T_2$ である．外界とは熱をやり取りしない．第三法則を仮定する．\n\\begin{enumerate}\n\\item 2物体を直接接触させたときの終温 $T_F$ と全エントロピー変化を求め，後者が正であることを示せ．\n\\item 2物体の間で可逆熱機関を運転し，温度が等しくなるまで仕事を取り出す．終温 $T_F'$ と取り出せる仕事 $W$ を求めよ．\n\\item $T_F'$ と $T_F$ の大小を述べ，その理由を一言で説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T_F=\\sqrt{\\dfrac{a_1T_1^2+a_2T_2^2}{a_1+a_2}}$，$\\Delta S=(a_1+a_2)T_F-a_1T_1-a_2T_2>0$ (2) $T_F'=\\dfrac{a_1T_1+a_2T_2}{a_1+a_2}$，$W=\\dfrac{a_1a_2(T_1-T_2)^2}{2(a_1+a_2)}$ (3) $T_F'<T_F$（仕事として取り出した分だけ内部エネルギーが少ない）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "各物体の内部エネルギーとエントロピーは $E_i=E_{i0}+a_iT^2/2$，$S_i=\\int_0^T a_i\\,dT'=a_iT$．\n\n(1) エネルギー保存 $a_1T_1^2+a_2T_2^2=(a_1+a_2)T_F^2$ より $T_F=\\sqrt{(a_1T_1^2+a_2T_2^2)/(a_1+a_2)}$．\n\\[ \\Delta S=a_1(T_F-T_1)+a_2(T_F-T_2)=(a_1+a_2)T_F-(a_1T_1+a_2T_2). \\]\n重み $w_i=a_i/(a_1+a_2)$ の平均で書くと $\\Delta S/(a_1+a_2)=\\sqrt{\\langle T^2\\rangle}-\\langle T\\rangle\\ge0$（$\\langle T^2\\rangle\\ge\\langle T\\rangle^2$）で，$T_1\\ne T_2$ なら等号は成り立たない．\n\n(2) 可逆機関では全エントロピーが保存：$a_1T_1+a_2T_2=(a_1+a_2)T_F'$，よって $T_F'=(a_1T_1+a_2T_2)/(a_1+a_2)$．仕事はエネルギーの減少分：\n\\[ W=\\frac{a_1T_1^2+a_2T_2^2}{2}-\\frac{(a_1+a_2)T_F'^2}{2}=\\frac{a_1a_2(T_1-T_2)^2}{2(a_1+a_2)}. \\]\n\n(3) $T_F'=\\langle T\\rangle<\\sqrt{\\langle T^2\\rangle}=T_F$．可逆機関では $W$ だけエネルギーが外へ出るので終状態のエネルギー，したがって温度が低い．\n（なお熱容量一定の場合は $T_F$ が算術平均・$T_F'$ が幾何平均になるが，$C\\propto T$ では $T_F$ が2乗平均・$T_F'$ が算術平均と役割がずれる．）"
+   }
+  ],
+  "idea": {
+   "tex": "エネルギー保存（直接接触）とエントロピー保存（可逆機関）の違いが，終温を2乗平均と算術平均に分け，その差が取り出せる最大仕事になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱機関",
+   "最大仕事",
+   "エントロピー",
+   "熱容量",
+   "第三法則"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-115",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 30,
+  "theme": "T–S 図で楕円を描くサイクルの効率",
+  "topic": "T–S 図で楕円を描くサイクルの効率",
+  "statement": {
+   "tex": "作業物質が $T$–$S$ 図上で閉曲線を描く可逆サイクル機関を考える．\n\\begin{enumerate}\n\\item サイクルのうちエントロピーが増える部分で吸収する熱を $Q^+$，減る部分で放出する熱を $Q^-$ とし，吸熱・放熱の「エントロピー平均温度」を $\\bar T^\\pm=Q^\\pm/\\Delta S$（$\\Delta S$ はサイクル中のエントロピーの最大値と最小値の差）で定義する．効率が $\\eta=1-\\bar T^-/\\bar T^+$ と書け，これが $T_{\\max},T_{\\min}$ 間のカルノー効率を超えないことを示せ．\n\\item サイクルが $T$–$S$ 図上で中心 $(S_0,T_0)$，$S$ 方向の半軸 $\\sigma$，$T$ 方向の半軸 $\\tau$（$\\tau<T_0$）の楕円を時計回り（$S$ を横軸，$T$ を縦軸とする）に一周するとき，効率 $\\eta$ を求めよ．\n\\item $T_0=500\\ {\\rm K}$，$\\tau=200\\ {\\rm K}$ のとき，$\\eta$ と，$T_{\\max},T_{\\min}$ 間のカルノー効率を数値で求めて比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照） (2) $\\eta=\\dfrac{\\pi\\tau}{2T_0+\\pi\\tau/2}$ (3) $\\eta\\approx0.478$，$\\eta_C=2\\tau/(T_0+\\tau)\\approx0.571$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 可逆サイクルでは $\\oint dS=0$ なので，エントロピーが増える部分と減る部分の変化量はどちらも $\\Delta S$．吸熱部では $Q^+=\\int T\\,dS$（$dS>0$），放熱部では $Q^-=-\\int T\\,dS$（$dS<0$）で，定義より $Q^\\pm=\\bar T^\\pm\\Delta S$．第一法則より $W=Q^+-Q^-$，よって\n\\[ \\eta=\\frac{W}{Q^+}=1-\\frac{\\bar T^-}{\\bar T^+}. \\]\n$\\bar T^+$ は吸熱部の温度の（$dS$ による重みつき）平均なので $\\bar T^+\\le T_{\\max}$，同様に $\\bar T^-\\ge T_{\\min}$．したがって $\\eta\\le1-T_{\\min}/T_{\\max}=\\eta_C$．等号は吸熱が全て $T_{\\max}$，放熱が全て $T_{\\min}$ で起こる（カルノーサイクル）ときに限る．\n\n(2) 楕円の上半分（$T>T_0$ 側）を $S$ 増加方向に，下半分を $S$ 減少方向に進む（時計回り）．\n\\[ Q^+=\\int_{\\text{上半分}}T\\,dS=2\\sigma T_0+\\frac{\\pi\\sigma\\tau}{2},\\qquad Q^-=2\\sigma T_0-\\frac{\\pi\\sigma\\tau}{2} \\]\n（長方形 $2\\sigma\\times T_0$ の面積に半楕円の面積 $\\pi\\sigma\\tau/2$ を足し引き）．$W=Q^+-Q^-=\\pi\\sigma\\tau$（楕円の面積）．\n\\[ \\eta=\\frac{\\pi\\sigma\\tau}{2\\sigma T_0+\\pi\\sigma\\tau/2}=\\frac{\\pi\\tau}{2T_0+\\pi\\tau/2}. \\]\n$\\bar T^\\pm=T_0\\pm\\pi\\tau/4$ であり，(1) の形 $1-\\bar T^-/\\bar T^+$ とも一致する．\n\n(3) $\\eta=\\dfrac{200\\pi}{1000+100\\pi}=\\dfrac{628.3}{1314.2}\\approx0.478$．$T_{\\max}=700$ K，$T_{\\min}=300$ K で $\\eta_C=1-300/700\\approx0.571$．$\\bar T^+=657$ K，$\\bar T^-=343$ K がそれぞれ極値温度より内側にあるため効率が下がる．"
+   }
+  ],
+  "idea": {
+   "tex": "任意の可逆サイクルの効率は吸熱・放熱のエントロピー平均温度で書け，それらが極値温度の内側にあることからカルノー効率以下が従う．$T$–$S$ 図の幾何（面積）で具体的に計算できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱機関",
+   "カルノー効率",
+   "T-S図",
+   "エントロピー",
+   "効率の上限"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-116",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "地球のエントロピー収支と秩序形成の上限",
+  "topic": "地球のエントロピー収支と秩序形成の上限",
+  "statement": {
+   "tex": "地球は太陽光（放射源の温度 $T_\\odot=5772\\ {\\rm K}$ とみなす）を吸収し，同じ量のエネルギーを温度 $T_E$ の黒体放射として宇宙へ放出する定常状態にあるとする．太陽定数 $1361\\ {\\rm W/m^2}$，アルベド $0.30$，地球半径 $6.371\\times10^6\\ {\\rm m}$，シュテファン–ボルツマン定数 $\\sigma=5.670\\times10^{-8}\\ {\\rm W\\,m^{-2}K^{-4}}$ とする．温度 $T$ の黒体放射がエネルギー流 $\\dot Q$ を運ぶとき，伴うエントロピー流は $\\frac43\\dot Q/T$ である（入射光についてもこれを用いてよい）．\n\\begin{enumerate}\n\\item 吸収パワー $\\dot Q$ と放射平衡温度 $T_E$ を求めよ．\n\\item 地球が宇宙へ正味に排出するエントロピー流 $\\dot S$ を求めよ．\n\\item 第二法則と矛盾せずに地球上の過程（生命活動を含む）が作り出せる「秩序」の上限を，1秒あたりのビット数 $\\dot S/(k_B\\ln2)$ で見積もれ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dot Q\\approx1.21\\times10^{17}\\ {\\rm W}$，$T_E\\approx255\\ {\\rm K}$ (2) $\\dot S\\approx6.1\\times10^{14}\\ {\\rm W/K}$ (3) 約 $6\\times10^{37}$ bit/s"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 吸収パワーは断面積 $\\pi R^2$ に対して\n\\[ \\dot Q=1361\\times0.70\\times\\pi(6.371\\times10^6)^2\\approx1.21\\times10^{17}\\ {\\rm W}. \\]\n放出は全表面 $4\\pi R^2$ から $\\sigma T_E^4$ なので $T_E=\\left[\\dfrac{1361\\times0.70}{4\\sigma}\\right]^{1/4}\\approx255\\ {\\rm K}$．\n\n(2) 定常状態では地球内部のエントロピーは一定なので，入ってくる低エントロピーの光と出ていく高エントロピーの光の差が地球で生成され排出されるエントロピーである：\n\\[ \\dot S=\\frac43\\dot Q\\left(\\frac1{T_E}-\\frac1{T_\\odot}\\right)=\\frac43(1.21\\times10^{17})\\left(\\frac1{255}-\\frac1{5772}\\right)\\approx6.1\\times10^{14}\\ {\\rm W/K}. \\]\n\n(3) 地球上のある部分系がエントロピーを $\\Delta S_{\\rm sub}$ だけ下げても，全体の生成量が非負であれば第二法則に反しない．局所的な秩序化の速さは排出能力 $\\dot S$ を超えられないので，\n\\[ \\frac{\\dot S}{k_B\\ln2}=\\frac{6.1\\times10^{14}}{1.381\\times10^{-23}\\times0.693}\\approx6\\times10^{37}\\ {\\rm bit/s}. \\]\n生命や構造形成による秩序化は，高温の太陽から低温の宇宙へのエネルギーの流れに伴う膨大なエントロピー排出の一部を利用しているにすぎない．"
+   }
+  ],
+  "idea": {
+   "tex": "地球は開放系で，高温光源から受け取り低温で放射するエネルギー流が大きなエントロピー排出を生む．局所的な秩序化はその排出量で上限が与えられ，第二法則とは矛盾しない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "エントロピー",
+   "第二法則",
+   "黒体放射",
+   "開放系",
+   "秩序形成"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-117",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "異種気体の断熱混合と圧力変化",
+  "topic": "異種気体の断熱混合と圧力変化",
+  "statement": {
+   "tex": "断熱された容器がバルブで2室に仕切られている．一方には単原子理想気体 A が $N_1$ 個，温度 $T_1$，他方には別種の2原子理想気体 B（並進と回転のみ励起）が $N_2$ 個，温度 $T_2$ 入っており，どちらの圧力も $P$ である．バルブを開け，全体が平衡に達するまで待つ．\n\\begin{enumerate}\n\\item 最終温度 $T_f$ を求めよ．\n\\item 最終圧力 $P_f$ を求め，$P_f>P$ となる条件を述べよ．\n\\item エントロピー変化 $\\Delta S$ を求めよ．$T_1=T_2$ の場合に簡単にし，その意味を述べよ．また $N_1=N_2$，$T_1=300\\,\\mathrm K$，$T_2=600\\,\\mathrm K$ のときの $T_f$，$P_f/P$，$\\Delta S/(N_1k)$ の数値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T_f=\\dfrac{3N_1T_1+5N_2T_2}{3N_1+5N_2}$　(2) $P_f=P\\dfrac{(N_1+N_2)T_f}{N_1T_1+N_2T_2}$，$\\dfrac{P_f-P}{P}=\\dfrac{2N_1N_2(T_2-T_1)}{(3N_1+5N_2)(N_1T_1+N_2T_2)}$，2原子気体の方が高温のとき $P_f>P$　(3) $\\Delta S=N_1k\\left[\\tfrac32\\ln\\tfrac{T_f}{T_1}+\\ln\\tfrac{V}{V_1}\\right]+N_2k\\left[\\tfrac52\\ln\\tfrac{T_f}{T_2}+\\ln\\tfrac{V}{V_2}\\right]$（$V_i=N_ikT_i/P$，$V=V_1+V_2$）；$T_1=T_2$ で混合エントロピー $k\\left[N_1\\ln\\tfrac{N_1+N_2}{N_1}+N_2\\ln\\tfrac{N_1+N_2}{N_2}\\right]$；数値：$T_f=487.5\\,\\mathrm K$，$P_f/P=13/12\\approx1.083$，$\\Delta S/(N_1k)\\approx1.71$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 全体は断熱かつ外部に仕事をしないので内部エネルギーが保存：$\\tfrac32N_1kT_1+\\tfrac52N_2kT_2=\\left(\\tfrac32N_1+\\tfrac52N_2\\right)kT_f$．よって $T_f=\\dfrac{3N_1T_1+5N_2T_2}{3N_1+5N_2}$．\n\n(2) 初めの体積は $V_i=N_ikT_i/P$．最終状態は全体積 $V=V_1+V_2=\\frac kP(N_1T_1+N_2T_2)$ に $N_1+N_2$ 個，温度 $T_f$ なので\n\\[ P_f=\\frac{(N_1+N_2)kT_f}{V}=P\\frac{(N_1+N_2)T_f}{N_1T_1+N_2T_2}. \\]\n$c_1=\\tfrac32,c_2=\\tfrac52$ として $(N_1+N_2)(c_1N_1T_1+c_2N_2T_2)-(N_1T_1+N_2T_2)(c_1N_1+c_2N_2)=N_1N_2(c_2-c_1)(T_2-T_1)$ なので\n\\[ \\frac{P_f-P}{P}=\\frac{2N_1N_2(T_2-T_1)}{(3N_1+5N_2)(N_1T_1+N_2T_2)}. \\]\n比熱の大きい2原子気体が高温（$T_2>T_1$）なら $P_f>P$．比熱が等しい気体どうしなら圧力は変わらない．\n\n(3) 異種気体なので各成分が全体積に広がる．理想気体のエントロピー $S=Nk\\left[c\\ln T+\\ln(V/N)\\right]+\\text{const}$ を成分ごとに適用して\n\\[ \\Delta S=N_1k\\left[\\tfrac32\\ln\\tfrac{T_f}{T_1}+\\ln\\tfrac{V}{V_1}\\right]+N_2k\\left[\\tfrac52\\ln\\tfrac{T_f}{T_2}+\\ln\\tfrac{V}{V_2}\\right]. \\]\n$T_1=T_2$ なら $T_f=T_1$，$V/V_i=(N_1+N_2)/N_i$ で，$\\Delta S=k\\left[N_1\\ln\\frac{N_1+N_2}{N_1}+N_2\\ln\\frac{N_1+N_2}{N_2}\\right]>0$（異種気体の混合エントロピー．同種なら $0$ となるのが Gibbs のパラドックスの解決）．\n数値：$T_f=\\frac{3\\cdot300+5\\cdot600}{8}=487.5\\,\\mathrm K$，$P_f/P=\\frac{2\\cdot487.5}{900}=\\frac{13}{12}$，$V/V_1=3$，$V/V_2=3/2$ で\n$\\Delta S/(N_1k)=1.5\\ln1.625+\\ln3+2.5\\ln0.8125+\\ln1.5\\approx0.728+1.099-0.519+0.405=1.713$．"
+   }
+  ],
+  "idea": {
+   "tex": "異なる比熱の気体を等圧で混ぜると最終圧力が変わり，その符号は『比熱の大きい方が高温か』で決まる．エントロピーは温度均一化と混合の両方から生じる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "理想気体",
+   "断熱混合",
+   "エントロピー",
+   "混合エントロピー",
+   "Gibbs のパラドックス"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-118",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "光子気体の矩形サイクルの効率",
+  "topic": "光子気体の矩形サイクルの効率",
+  "statement": {
+   "tex": "光子気体（空洞放射）の内部エネルギーは $E=aVT^4$，圧力は $P=E/(3V)$ である（$a$ は定数）．\n\\begin{enumerate}\n\\item エントロピー $S(V,T)$ を求めよ．光子気体では等温過程は等圧過程でもあること，および準静的断熱過程で $PV^{4/3}$ が一定であることを示せ．\n\\item 光子気体を作業物質として，状態 $A(V_1,T_2)\\to B(V_2,T_2)$ 等温膨張，$B\\to C(V_2,T_1)$ 定積冷却，$C\\to D(V_1,T_1)$ 等温圧縮，$D\\to A$ 定積加熱 のサイクルを運転する（$V_1<V_2$，$T_1<T_2$，再生器は用いない）．1サイクルの仕事 $W$ と効率 $\\eta$（吸熱は $A\\to B$ と $D\\to A$）を求めよ．\n\\item $V_1\\to0$ の極限での $\\eta$ を $\\tau=T_1/T_2$ で表し，同じ温度間のカルノー効率より小さいことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $S=\\tfrac43aVT^3$．$P=aT^4/3$ は $T$ のみの関数；断熱で $VT^3=$一定より $PV^{4/3}=$一定．　(2) $W=\\tfrac a3(T_2^4-T_1^4)(V_2-V_1)$，$\\eta=\\dfrac{(T_2^4-T_1^4)(V_2-V_1)}{4T_2^4(V_2-V_1)+3V_1(T_2^4-T_1^4)}$．　(3) $\\eta=(1-\\tau^4)/4$；$\\eta_C-\\eta=(1-\\tau)^2(\\tau^2+2\\tau+3)/4>0$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $P=aT^4/3$．$dS=(dE+PdV)/T=\\frac{1}{T}\\left(4aVT^3dT+aT^4dV+\\frac{a}{3}T^4dV\\right)=4aVT^2dT+\\frac43aT^3dV=d\\left(\\tfrac43aVT^3\\right)$．よって $S=\\frac43aVT^3$．$P$ は $T$ だけで決まるので等温過程は等圧過程．断熱（$S$ 一定）で $VT^3$ 一定，$P\\propto T^4\\propto V^{-4/3}$ より $PV^{4/3}=$一定．\n\n(2) $P$–$V$ 図上でサイクルは長方形で，$W=(P_2-P_1)(V_2-V_1)=\\frac a3(T_2^4-T_1^4)(V_2-V_1)$．\n吸熱：$A\\to B$ で $Q_{AB}=T_2\\Delta S=\\frac43aT_2^4(V_2-V_1)$；$D\\to A$ で $Q_{DA}=\\Delta E=aV_1(T_2^4-T_1^4)$．（$B\\to C$，$C\\to D$ は放熱．）\n\\[ \\eta=\\frac{W}{Q_{AB}+Q_{DA}}=\\frac{(T_2^4-T_1^4)(V_2-V_1)}{4T_2^4(V_2-V_1)+3V_1(T_2^4-T_1^4)} . \\]\n\n(3) $V_1\\to0$ で $\\eta=\\dfrac{T_2^4-T_1^4}{4T_2^4}=\\dfrac{1-\\tau^4}{4}$（常に $1/4$ 以下）．\n\\[ (1-\\tau)-\\frac{1-\\tau^4}{4}=\\frac{(1-\\tau)\\left[4-(1+\\tau)(1+\\tau^2)\\right]}{4}=\\frac{(1-\\tau)^2(\\tau^2+2\\tau+3)}{4}>0 . \\]\n定積過程で有限の温度差のまま熱をやり取りする不可逆性のため，カルノー効率に届かない．"
+   }
+  ],
+  "idea": {
+   "tex": "光子気体では等温=等圧という特殊性を使い，P–V 図で長方形になるサイクルの効率を求めてカルノー効率と比較する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "光子気体",
+   "熱機関",
+   "エントロピー",
+   "効率",
+   "カルノーサイクル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-119",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 20,
+  "theme": "オットーサイクルの最大仕事と圧縮比",
+  "topic": "オットーサイクルの最大仕事と圧縮比",
+  "statement": {
+   "tex": "$n$ モルの単原子理想気体を作業物質とするオットーサイクル（断熱圧縮→等積加熱→断熱膨張→等積冷却）を考える．等積加熱の終点の温度を $T_h$，等積冷却の終点の温度を $T_c$ に固定し，圧縮比 $r=V_{\\max}/V_{\\min}$ だけを変えられるとする．\n\\begin{enumerate}\n\\item $x=r^{2/3}$ とおき，1サイクルの仕事 $W$ を $x,T_h,T_c$ で表せ．\n\\item $W$ を最大にする圧縮比 $r^*$ と，そのときの効率 $\\eta^*$ を求めよ．\n\\item $T_h=4T_c$ のとき，$r^*$，$\\eta^*$，$W_{\\max}$ を求め，同じ温度間のカルノー効率と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $W=\\tfrac32nR\\left[T_h+T_c-T_cx-\\dfrac{T_h}{x}\\right]$ \\quad (2) $r^*=(T_h/T_c)^{3/4}$，$\\eta^*=1-\\sqrt{T_c/T_h}$ \\quad (3) $r^*=2\\sqrt2$，$\\eta^*=1/2$，$W_{\\max}=\\tfrac32nRT_c$（カルノー効率 $3/4$ より小さい）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\gamma-1=2/3$．断熱圧縮後の温度 $T_cx$，断熱膨張後の温度 $T_h/x$．$C_V=\\tfrac32nR$．吸熱 $Q_h=C_V(T_h-T_cx)$，放熱 $Q_c=C_V(T_h/x-T_c)$ より\n\\[ W=Q_h-Q_c=\\tfrac32nR\\left[T_h+T_c-T_cx-\\frac{T_h}{x}\\right]. \\]\n(2) $dW/dx=\\tfrac32nR(-T_c+T_h/x^2)=0$ より $x^*=\\sqrt{T_h/T_c}$，$r^*=(x^*)^{3/2}=(T_h/T_c)^{3/4}$．オットーサイクルの効率は $\\eta=1-1/x$ なので $\\eta^*=1-\\sqrt{T_c/T_h}$（カーゾン・アルボーン効率と同じ形）．最大仕事は $W_{\\max}=\\tfrac32nR(\\sqrt{T_h}-\\sqrt{T_c})^2$．\n圧縮比を上げると効率は上がるが，$x\\to T_h/T_c$ で吸熱が0になり仕事も0になる．その間に仕事の最大がある．\n\n(3) $T_h/T_c=4$：$x^*=2$，$r^*=2^{3/2}=2\\sqrt2$，$\\eta^*=1/2$，$W_{\\max}=\\tfrac32nR(2-1)^2T_c=\\tfrac32nRT_c$．カルノー効率は $1-T_c/T_h=3/4$．"
+   }
+  ],
+  "idea": {
+   "tex": "最高・最低温度を固定すると，効率を最大にする圧縮比では仕事が0になる．仕事最大の条件から η=1-√(Tc/Th) が出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "オットーサイクル",
+   "断熱過程",
+   "熱効率",
+   "最大仕事",
+   "カーゾン・アルボーン"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-120",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "低温固体（C∝T³）の熱平衡化と最大仕事",
+  "topic": "低温固体（C∝T³）の熱平衡化と最大仕事",
+  "statement": {
+   "tex": "低温で熱容量が $C(T)=AT^3$（$A$ は定数）に従う同じ2つの固体ブロックがある．初めの温度は $T_1$ と $T_2=T_1/2$ である．外界との熱のやりとりはない．\n\\begin{enumerate}\n\\item 2つを直接熱接触させたときの最終温度と，全エントロピー変化を求めよ．\n\\item 代わりに2つの間で可逆熱機関を動かし，両者が同じ温度になるまで仕事を取り出す．最終温度と取り出せる仕事を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T_f=\\left(\\tfrac{17}{32}\\right)^{1/4}T_1\\approx0.854T_1$，$\\Delta S=\\dfrac{AT_1^3}{3}\\left[2\\left(\\tfrac{17}{32}\\right)^{3/4}-\\tfrac98\\right]\\approx0.0398AT_1^3$ \\quad (2) $T_f'=\\left(\\tfrac{9}{16}\\right)^{1/3}T_1\\approx0.825T_1$，$W=\\dfrac{AT_1^4}{4}\\left[\\tfrac{17}{16}-2\\left(\\tfrac{9}{16}\\right)^{4/3}\\right]\\approx0.0335AT_1^4$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "内部エネルギーとエントロピーは $U=\\int AT^3dT=\\frac A4T^4$，$S=\\int\\frac{AT^3}{T}dT=\\frac A3T^3$（定数を除く）．\n\n(1) エネルギー保存 $2T_f^4=T_1^4+T_2^4=\\frac{17}{16}T_1^4$ より $T_f=(17/32)^{1/4}T_1\\approx0.8537T_1$．熱容量が温度に依存するので算術平均 $0.75T_1$ にはならない．\n\\[ \\Delta S=\\frac A3(2T_f^3-T_1^3-T_2^3)=\\frac{AT_1^3}{3}\\left[2\\left(\\frac{17}{32}\\right)^{3/4}-\\frac98\\right]\\approx0.0398AT_1^3>0. \\]\n\n(2) 可逆なら全エントロピー不変：$2T_f'^3=T_1^3+T_2^3=\\frac98T_1^3$，$T_f'=(9/16)^{1/3}T_1\\approx0.8255T_1$．仕事はエネルギーの減少分：\n\\[ W=\\frac A4\\left(T_1^4+T_2^4-2T_f'^4\\right)=\\frac{AT_1^4}{4}\\left[\\frac{17}{16}-2\\left(\\frac{9}{16}\\right)^{4/3}\\right]\\approx0.0335AT_1^4. \\]\n$T_f'<T_f$ であり，仕事を取り出した分だけ最終温度が下がる．"
+   }
+  ],
+  "idea": {
+   "tex": "熱容量が温度依存するとき，最終温度はエネルギー保存（直接接触）またはエントロピー保存（可逆機関）から決まり，両者の差が取り出せる仕事になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "エントロピー",
+   "熱平衡",
+   "デバイT^3則",
+   "可逆機関",
+   "最大仕事"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-121",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "冷房の電力は温度差の2乗",
+  "topic": "冷房の電力は温度差の2乗",
+  "statement": {
+   "tex": "外気温 $T_{\\rm out}=35^\\circ\\mathrm C$ の中で，部屋を温度 $T_{\\rm in}$ に保つ冷房を考える．壁を通って部屋に入る熱流は $K(T_{\\rm out}-T_{\\rm in})$（$K=500\\ \\mathrm{W/K}$）で，冷房はこれを汲み出す．\n\\begin{enumerate}\n\\item 冷房が逆カルノーサイクル（室温と外気温の間で動作）のとき，必要な電力 $P$ を $K,T_{\\rm in},T_{\\rm out}$ で表し，温度差の小さい極限で $P$ が温度差の何乗に比例するか答えよ．\n\\item 設定温度 $20^\\circ\\mathrm C$ と $25^\\circ\\mathrm C$ のそれぞれで $P$ を求めよ．\n\\item 実際の熱交換器では，作動流体は室温より $10\\ \\mathrm K$ 低い温度で吸熱し，外気より $10\\ \\mathrm K$ 高い温度で放熱する（その間は可逆）．(2) の2つの設定温度で $P$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P=\\dfrac{K(T_{\\rm out}-T_{\\rm in})^2}{T_{\\rm in}}$，2乗　(2) $20^\\circ$C：約 $384\\ \\mathrm W$，$25^\\circ$C：約 $168\\ \\mathrm W$　(3) $20^\\circ$C：約 $927\\ \\mathrm W$，$25^\\circ$C：約 $521\\ \\mathrm W$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 汲み出す熱 $\\dot Q=K\\Delta T$，逆カルノーの成績係数 $\\dot Q/P=T_{\\rm in}/(T_{\\rm out}-T_{\\rm in})$．よって $P=K\\Delta T^2/T_{\\rm in}$，温度差の2乗に比例（漏れ込む熱と成績係数の逆数がそれぞれ $\\Delta T$ に比例）．\n\\item $T_{\\rm out}=308.15\\ \\mathrm K$．$20^\\circ$C：$500\\cdot15^2/293.15\\approx384\\ \\mathrm W$．$25^\\circ$C：$500\\cdot10^2/298.15\\approx168\\ \\mathrm W$．設定温度を $5\\ \\mathrm K$ 上げるだけで電力は半分以下になる．\n\\item 吸熱温度 $T_{\\rm in}-10$，放熱温度 $T_{\\rm out}+10$ の可逆サイクル：$P=\\dot Q\\dfrac{(T_{\\rm out}+10)-(T_{\\rm in}-10)}{T_{\\rm in}-10}$．$20^\\circ$C：$7500\\cdot35/283.15\\approx927\\ \\mathrm W$．$25^\\circ$C：$5000\\cdot30/288.15\\approx521\\ \\mathrm W$．熱交換の温度差が有効な温度差を大きくし，電力を大きく増やす（比は約 1.8 倍に縮まる）．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "熱の漏れ込みと成績係数の両方が温度差に比例するため理想冷房の電力は温度差の2乗に比例し，熱交換器の有限温度差がそれを大きく悪化させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "逆カルノーサイクル",
+   "成績係数",
+   "冷房",
+   "エネルギー効率",
+   "熱交換"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-122",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 20,
+  "theme": "有限熱容量の部屋の冷却と熱漏れ定常状態",
+  "topic": "有限熱容量の部屋の冷却と熱漏れ定常状態",
+  "statement": {
+   "tex": "外気の温度を $T_0=303\\ \\mathrm K$ とし，可逆な（カルノー）冷凍機で部屋を冷やす．\n\\begin{enumerate}\n\\item 熱容量 $C$（一定）の部屋を $T_0$ から $T_1$ まで冷やすのに必要な最小の仕事 $W$ を求めよ．$C=1.0\\times10^6\\ \\mathrm{J/K}$，$T_1=293\\ \\mathrm K$ のときの値も求めよ．\n\\item 部屋には壁を通して熱が $\\kappa(T_0-T)$（$\\kappa=200\\ \\mathrm{W/K}$）の割合で流れ込む．仕事率 $P=500\\ \\mathrm W$ の可逆冷凍機を運転し続けたときの定常室温 $T_s$ を求めよ．\n\\item (2) で $P\\to\\infty$ としたときの $T_s$ の漸近形を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $W=C\\left[T_0\\ln\\dfrac{T_0}{T_1}-(T_0-T_1)\\right]\\approx1.69\\times10^5\\ \\mathrm J$　(2) $T_s=T_0-D$，$D=\\dfrac{-P/\\kappa+\\sqrt{(P/\\kappa)^2+4(P/\\kappa)T_0}}{2}\\approx26.3\\ \\mathrm K$ より $T_s\\approx277\\ \\mathrm K$　(3) $T_s\\approx\\kappa T_0^2/P$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 室温 $T$ のとき，部屋から熱 $dQ=-C\\,dT$ を取り出すのに必要な可逆仕事は $dW=dQ\\,(T_0-T)/T$．\n\\[ W=\\int_{T_1}^{T_0}C\\frac{T_0-T}{T}dT=C\\left[T_0\\ln\\frac{T_0}{T_1}-(T_0-T_1)\\right] . \\]\n（部屋と外気の全エントロピー変化が0という条件からも同じ式が出る．）数値：$303\\ln(303/293)=10.169$，$W=10^6\\times0.169=1.69\\times10^5\\ \\mathrm J$．\n(2) 定常状態では汲み出す熱 $=$ 漏れ込む熱 $\\kappa(T_0-T)$．可逆冷凍機の成績係数は $T/(T_0-T)$ だから\n\\[ P=\\kappa(T_0-T)\\frac{T_0-T}{T}\\ \\Rightarrow\\ \\kappa D^2=P(T_0-D),\\quad D=T_0-T . \\]\n$D^2+(P/\\kappa)D-(P/\\kappa)T_0=0$ で $P/\\kappa=2.5\\ \\mathrm K$：$D=\\frac{-2.5+\\sqrt{6.25+3030}}{2}=26.3\\ \\mathrm K$，$T_s=276.7\\ \\mathrm K$（約 $3.5^\\circ\\mathrm C$）．\n(3) $T\\ll T_0$ では $P\\approx\\kappa T_0^2/T$ より $T_s\\approx\\kappa T_0^2/P$．絶対零度には有限の仕事率では到達できず，$1/P$ でしか近づかない．"
+   }
+  ],
+  "idea": {
+   "tex": "冷凍の仕事は温度ごとのカルノー効率の積分で決まり，熱漏れがあると定常温度は二次方程式で決まり，P→∞ でも 1/P でしか下がらない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "冷凍機",
+   "カルノーサイクル",
+   "成績係数",
+   "エントロピー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-123",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "断熱・等温・定積サイクルの効率",
+  "topic": "断熱・等温・定積サイクルの効率",
+  "statement": {
+   "tex": "比熱比 $\\gamma$ の理想気体が次のサイクルを行う：状態 $(p_1,V_1)$ から断熱膨張で体積 $rV_1$（$r>1$）へ，次に等温圧縮で体積 $V_1$ へ，最後に定積加熱で $(p_1,V_1)$ に戻る．\n\\begin{enumerate}\n\\item 1 サイクルで気体がする正味の仕事 $W(r)$ を $p_1V_1,\\gamma,r$ で表し，$W$ が $r$ について単調増加であることを示せ．$r\\to\\infty$ での $W$ の極限を求めよ．\n\\item 効率 $\\eta(r)$ を求めよ．$\\gamma=3/2,\\ r=4$ での値を数値で答えよ．\n\\item このサイクルの最高温度・最低温度の間のカルノー効率を $\\eta_C$ とする．$r\\to1$ で $\\eta/\\eta_C$ が $\\gamma$ によらない一定値に近づくことを示し，その値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $W=p_1V_1\\left[\\dfrac{1-r^{1-\\gamma}}{\\gamma-1}-r^{1-\\gamma}\\ln r\\right]$，$\\dfrac{dW}{dr}=\\dfrac{(\\gamma-1)p_1V_1r^{1-\\gamma}\\ln r}{r}>0$，$W\\to\\dfrac{p_1V_1}{\\gamma-1}$　(2) $\\eta=1-\\dfrac{(\\gamma-1)r^{1-\\gamma}\\ln r}{1-r^{1-\\gamma}}$，$\\eta=1-\\ln2\\approx0.307$　(3) $1/2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$x\\equiv r^{1-\\gamma}$ とおく．最高温度 $T_1$（初期状態），断熱膨張後の温度 $T_2=xT_1$．\n(1) 断熱膨張の仕事 $W_A=\\dfrac{p_1V_1-p_2V_2}{\\gamma-1}=\\dfrac{p_1V_1(1-x)}{\\gamma-1}$．等温圧縮の仕事 $W_B=-Nk_BT_2\\ln r=-p_1V_1x\\ln r$．定積過程は仕事 0．よって\n\\[ W=p_1V_1\\left[\\frac{1-x}{\\gamma-1}-x\\ln r\\right]. \\]\n$dx/dr=(1-\\gamma)x/r$ を使うと\n\\[ \\frac{dW}{dr}=p_1V_1\\left[\\frac{x}{r}+\\frac{(\\gamma-1)x\\ln r}{r}-\\frac{x}{r}\\right]=\\frac{(\\gamma-1)p_1V_1x\\ln r}{r}>0. \\]\n$r\\to\\infty$ で $x\\to0$，$x\\ln r=r^{1-\\gamma}\\ln r\\to0$ なので $W\\to p_1V_1/(\\gamma-1)$（初期の内部エネルギー $U_1$ に等しい有限値）．\n\n(2) 吸熱は定積加熱のみ：$Q_{\\rm in}=Nk_B(T_1-T_2)/(\\gamma-1)=p_1V_1(1-x)/(\\gamma-1)$．\n\\[ \\eta=\\frac{W}{Q_{\\rm in}}=1-\\frac{(\\gamma-1)x\\ln r}{1-x}. \\]\n$\\gamma=3/2,r=4$ では $x=1/2$，$\\eta=1-\\tfrac12\\ln4=1-\\ln2\\approx0.307$．\n\n(3) $\\eta_C=1-T_2/T_1=1-x$．$r=1+\\epsilon$ とすると $\\ln r=\\epsilon-\\epsilon^2/2+\\cdots$，$x=1-(\\gamma-1)\\epsilon+\\tfrac12(\\gamma-1)\\gamma\\epsilon^2+\\cdots$．$1-x=(\\gamma-1)\\epsilon[1-\\tfrac{\\gamma}{2}\\epsilon]+\\cdots$，$x\\ln r=\\epsilon-(\\gamma-\\tfrac12)\\epsilon^2+\\cdots$ より\n\\[ \\eta=1-\\frac{1-(\\gamma-\\frac12)\\epsilon}{1-\\frac\\gamma2\\epsilon}+\\cdots=\\frac{\\gamma-1}{2}\\epsilon+O(\\epsilon^2),\\qquad \\eta_C=(\\gamma-1)\\epsilon+\\cdots \\]\nよって $\\eta/\\eta_C\\to1/2$．熱は $T_2$ から $T_1$ までの温度で一様に近く吸収され，平均吸熱温度が中間値になるためである．"
+   }
+  ],
+  "idea": {
+   "tex": "具体的な3過程サイクルを圧縮比rの関数として一般化し，仕事の単調性・有限極限・微小サイクルでカルノー効率のちょうど半分になることを見つける．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 1/2"
+  },
+  "methods": [],
+  "tags": [
+   "理想気体",
+   "断熱過程",
+   "等温過程",
+   "熱効率",
+   "カルノー効率"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-124",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "等圧加熱とエントロピー生成の熱浴段数依存",
+  "topic": "等圧加熱とエントロピー生成の熱浴段数依存",
+  "statement": {
+   "tex": "単原子理想気体 $n$ mol が圧力一定 $P$ のもとで体積 $V_0$（温度 $T_1$）から $3V_0$ まで膨張する．\n\\begin{enumerate}\n\\item 気体のエントロピー変化 $\\Delta S_{\\rm gas}$ を求めよ．\n\\item この過程を，温度 $3T_1$ の熱浴1つに直接接触させて（圧力は一定に保ちつつ）行った．気体と熱浴を合わせた全エントロピー変化 $\\Delta S_{\\rm tot}$ を求めよ．\n\\item 熱浴を $N$ 個用意し，温度 $T_k=T_1(1+2k/N)$（$k=1,\\dots,N$）の熱浴に順に接触させて平衡化しながら加熱する．$N\\gg1$ での $\\Delta S_{\\rm tot}$ の主要項を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\tfrac52nR\\ln3$ (2) $\\tfrac52nR\\left(\\ln3-\\tfrac23\\right)\\approx1.08\\,nR$ (3) $\\Delta S_{\\rm tot}\\simeq\\dfrac{5nR}{3N}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 等圧で $V\\propto T$ なので終温度 $3T_1$．$dS=nC_P\\,dT/T$，$C_P=\\tfrac52R$ より $\\Delta S_{\\rm gas}=\\tfrac52nR\\ln3$．\n\n(2) 気体が受け取る熱 $Q=nC_P(3T_1-T_1)=5nRT_1$．熱浴のエントロピー変化 $-Q/(3T_1)=-\\tfrac53nR$．\n\\[ \\Delta S_{\\rm tot}=\\tfrac52nR\\ln3-\\tfrac53nR=\\tfrac52nR\\left(\\ln3-\\tfrac23\\right)\\approx1.080\\,nR>0. \\]\n\n(3) $k$ 番目の段で $\\Delta S_{\\rm gas}=nC_P\\ln(T_k/T_{k-1})$，熱浴は $-nC_P(T_k-T_{k-1})/T_k$．$\\delta=T_k-T_{k-1}=2T_1/N$ として\n\\[ \\ln\\frac{T_k}{T_{k-1}}-\\frac{\\delta}{T_k}=-\\ln\\!\\left(1-\\frac{\\delta}{T_k}\\right)-\\frac{\\delta}{T_k}\\simeq\\frac12\\left(\\frac{\\delta}{T_k}\\right)^2. \\]\n和は $\\tfrac12\\sum_k(\\delta/T_k)^2\\simeq\\tfrac12\\delta\\int_{T_1}^{3T_1}\\dfrac{dT}{T^2}=\\tfrac12\\cdot\\dfrac{2T_1}{N}\\cdot\\dfrac{2}{3T_1}=\\dfrac{2}{3N}$．よって $\\Delta S_{\\rm tot}\\simeq\\tfrac52nR\\cdot\\dfrac{2}{3N}=\\dfrac{5nR}{3N}\\to0$．熱浴の段数を増やすと可逆過程（(1) の可逆等圧膨張）に近づく．"
+   }
+  ],
+  "idea": {
+   "tex": "同じ終状態でも熱の受け渡し方で全エントロピー生成が変わり，熱浴を細分すると 1/N で可逆極限に近づく．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) (5/2)nR log(3)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "エントロピー生成",
+   "等圧過程",
+   "可逆過程",
+   "熱浴"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-125",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "直線経路での吸熱・放熱の切替点",
+  "topic": "直線経路での吸熱・放熱の切替点",
+  "statement": {
+   "tex": "単原子理想気体 $n$ mol を，$P$-$V$ 図上で状態1 $(V_0,3P_0)$ から状態2 $(3V_0,P_0)$ まで直線経路に沿って準静的に変化させる．\n\\begin{enumerate}\n\\item 状態1と2の温度を比べ，経路上の最高温度を求めよ．\n\\item 経路の途中で気体が熱を吸収する区間と放出する区間がある．切り替わる体積と，吸収した熱・放出した熱をそれぞれ求めよ．\n\\item 気体のエントロピー変化 $\\Delta S_{12}$ を求め，(2) の吸収熱の結果と合わせて「温度の最高点で熱の出入りが切り替わるわけではない」ことを説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T_1=T_2=3P_0V_0/nR$，最高温度 $4P_0V_0/nR$（$V=2V_0$） (2) $V=\\tfrac52V_0$ で切替，吸収 $\\tfrac92P_0V_0$，放出 $\\tfrac12P_0V_0$ (3) $\\Delta S_{12}=nR\\ln3$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 経路は $P=4P_0-P_0V/V_0$．$T=PV/nR$ なので $T_1=3P_0V_0/nR=T_2$．$PV=4P_0V-P_0V^2/V_0$ は $V=2V_0$ で最大 $4P_0V_0$，$T_{\\max}=4P_0V_0/nR$．\n\n(2) $dQ=dU+PdV=\\tfrac32d(PV)+PdV$．\n\\[ \\frac{dQ}{dV}=\\tfrac32\\left(4P_0-\\frac{2P_0V}{V_0}\\right)+4P_0-\\frac{P_0V}{V_0}=10P_0-\\frac{4P_0V}{V_0}. \\]\n$V<\\tfrac52V_0$ で吸熱，それ以降で放熱．$u=V/V_0$ として\n吸収熱 $=P_0V_0\\int_1^{5/2}(10-4u)du=P_0V_0[10u-2u^2]_1^{5/2}=\\tfrac92P_0V_0$，\n放出熱 $=P_0V_0\\left|\\int_{5/2}^{3}(10-4u)du\\right|=\\tfrac12P_0V_0$．\n差 $4P_0V_0$ は台形の面積（仕事）に等しく，$\\Delta U=0$ と整合する．\n\n(3) $\\Delta S=nC_V\\ln\\dfrac{T_2}{T_1}+nR\\ln\\dfrac{V_2}{V_1}=nR\\ln3$（状態量なので等温経路と同じ）．\n$V_0<V<2V_0$ では温度上昇と膨張仕事の両方を熱で賄う．$2V_0<V<\\tfrac52V_0$ では温度は下がるが，内部エネルギーの減少分より膨張仕事の方が大きいので，なお熱を吸収する．$dQ=nC_VdT+PdV$ の符号は $dT$ だけでは決まらず，切替点は断熱線が経路に接する点 $V=\\tfrac52V_0$ である．"
+   }
+  ],
+  "idea": {
+   "tex": "直線経路では温度最大点と吸熱・放熱の切替点（断熱線との接点）がずれる．エントロピー変化は経路によらない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "P-V図",
+   "熱量",
+   "断熱線",
+   "エントロピー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-126",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "低温気体を冷やす最小仕事",
+  "topic": "低温気体を冷やす最小仕事",
+  "statement": {
+   "tex": "温度 $T_h$ の環境に熱を捨てる理想的な（可逆な）冷凍機で，定積比熱が $C(T)=bT^{\\nu}$（$b>0$，$\\nu\\ge0$）の物体を温度 $T_1$ から $T_2\\,(<T_1<T_h)$ まで冷やす．\n\\begin{enumerate}\n\\item 物体から取り去る熱 $Q$ と必要な最小仕事 $W$ を求めよ．\n\\item 古典気体（$\\nu=0$），低温のフェルミ気体（$\\nu=1$），凝縮相の理想ボース気体（$\\nu=3/2$）について，$T_h=1\\ {\\rm K}$，$T_1=0.10\\ {\\rm K}$，$T_2=0.020\\ {\\rm K}$ のときの比 $W/Q$ を求めよ．\n\\item $T_2\\to0$ の極限で $W$ が有限にとどまる条件を求め，熱力学第三法則と関連づけて説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $Q=\\int_{T_2}^{T_1}C\\,dT$，$W=T_h\\int_{T_2}^{T_1}\\frac{C}{T}dT-Q$．$\\nu>0$ で $W=\\frac{bT_h}{\\nu}(T_1^\\nu-T_2^\\nu)-\\frac{b}{\\nu+1}(T_1^{\\nu+1}-T_2^{\\nu+1})$，$\\nu=0$ で $W=bT_h\\ln\\frac{T_1}{T_2}-b(T_1-T_2)$．　(2) $W/Q\\approx19.1,\\ 15.7,\\ 14.5$．　(3) $\\nu>0$（$C\\to0$）なら有限，$\\nu=0$ では対数発散．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 物体から熱 $dQ=-C\\,dT$ を取り，環境に $dQ_h$ を捨てる．可逆なら全エントロピー不変：$dQ_h/T_h=dQ/T$．仕事 $dW=dQ_h-dQ=dQ(T_h/T-1)$．積分して\n\\[ Q=\\int_{T_2}^{T_1}C\\,dT,\\qquad W=T_h\\Delta S-Q,\\quad \\Delta S=\\int_{T_2}^{T_1}\\frac{C}{T}dT. \\]\n$C=bT^\\nu$ を代入して答えの式を得る．\n(2) $W/Q=T_h\\Delta S/Q-1$ は $b$ によらない．\n・$\\nu=0$：$\\Delta S/Q=\\ln5/0.08=20.12\\ {\\rm K^{-1}}$，$W/Q=19.1$．\n・$\\nu=1$：$\\Delta S/Q=0.08/[(0.01-0.0004)/2]=16.67$，$W/Q=15.7$．\n・$\\nu=3/2$：$\\Delta S/Q=\\frac{(2/3)(T_1^{3/2}-T_2^{3/2})}{(2/5)(T_1^{5/2}-T_2^{5/2})}=\\frac{(2/3)(0.03162-0.00283)}{(2/5)(0.003162-0.0000566)}=15.45$，$W/Q=14.5$．\n比熱が低温で速く減るほど，取り去る熱のうち低温側で取る割合が小さく，熱1単位あたりの仕事が少ない．\n(3) $W=T_h\\Delta S-Q$ で $Q$ は有限なので，$\\Delta S=\\int_0^{T_1}C/T\\,dT$ が収束すること，すなわち $\\nu>0$ が条件．古典気体（$\\nu=0$）では $\\Delta S\\propto\\ln(T_1/T_2)$ が発散し，絶対零度へ冷やすのに無限の仕事が必要になる．これは古典気体のエントロピーが $T\\to0$ で $-\\infty$ に発散すること（第三法則の破れ）の反映である．量子気体では $C\\to0$ で $S(0)$ が有限となり，冷却に必要な仕事も有限だが，有限回の操作で $T=0$ に到達できないこと（到達不能原理）は別の議論による．"
+   }
+  ],
+  "idea": {
+   "tex": "冷却の最小仕事は $T_h\\Delta S-Q$ で，低温比熱の冪 $\\nu$ が熱あたりのコストとエントロピーの有限性（第三法則）を決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "冷凍機",
+   "最小仕事",
+   "第三法則",
+   "比熱",
+   "量子気体",
+   "エントロピー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-127",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "断熱・等温・等圧サイクルの効率",
+  "topic": "断熱・等温・等圧サイクルの効率",
+  "statement": {
+   "tex": "理想気体 1 mol（比熱比 $\\gamma$）が次の可逆サイクルを行う．状態 1 $(P_1,V_1,T_1)$ から断熱圧縮して状態 2 へ，状態 2 から等温膨張して状態 3 へ，状態 3 から等圧で状態 1 へ戻る．ただし $V_3=rV_1$（$r>1$）とする．\n\\begin{enumerate}\n\\item $T_2$ と $V_2$ を $T_1,V_1,r,\\gamma$ で表せ．\n\\item このサイクルの効率 $\\eta$ を求め，$\\eta$ が $\\gamma$ によらないことを示せ．$r=2$ のときの値も求めよ．\n\\item 同じ最高温度・最低温度の間で働くカルノー機関の効率を $\\eta_C$ とする．$r\\to1$ と $r\\to\\infty$ の極限で $\\eta/\\eta_C$ がそれぞれ何に近づくかを求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T_2=rT_1$，$V_2=r^{-1/(\\gamma-1)}V_1$．　(2) $\\eta=1-\\dfrac{r-1}{r\\ln r}$（$\\gamma$ によらない），$r=2$ で $\\eta=1-\\dfrac{1}{2\\ln2}\\approx0.279$．　(3) $r\\to1$ で $1/2$，$r\\to\\infty$ で $1$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 状態 3 は $P_3=P_1$，$V_3=rV_1$ なので $T_3=rT_1$．2→3 は等温なので $T_2=T_3=rT_1$．1→2 は断熱で $TV^{\\gamma-1}=$ 一定より $T_1V_1^{\\gamma-1}=rT_1V_2^{\\gamma-1}$，よって $V_2=r^{-1/(\\gamma-1)}V_1$（$V_2<V_1$ で確かに圧縮）．\n\n(2) 1→2 は断熱で熱の出入りなし．2→3 の等温膨張で吸収する熱は\n\\[ Q_{\\rm in}=RT_2\\ln\\frac{V_3}{V_2}=RrT_1\\ln\\left(r\\cdot r^{1/(\\gamma-1)}\\right)=\\frac{\\gamma}{\\gamma-1}RT_1\\,r\\ln r. \\]\n3→1 の等圧冷却で放出する熱は\n\\[ Q_{\\rm out}=C_P(T_3-T_1)=\\frac{\\gamma R}{\\gamma-1}(r-1)T_1. \\]\nよって\n\\[ \\eta=1-\\frac{Q_{\\rm out}}{Q_{\\rm in}}=1-\\frac{r-1}{r\\ln r}. \\]\n$\\gamma/(\\gamma-1)$ が約分されて消えるので $\\eta$ は $\\gamma$ によらない．$r=2$ で $\\eta=1-1/(2\\ln2)\\approx0.279$．\n\n(3) 最高温度 $rT_1$，最低温度 $T_1$ なので $\\eta_C=1-1/r=(r-1)/r$．$r=1+x$ とおくと $\\dfrac{r-1}{r\\ln r}=\\dfrac{x}{(1+x)(x-x^2/2+\\cdots)}=1-\\dfrac{x}{2}+O(x^2)$ より $\\eta\\simeq x/2$，一方 $\\eta_C\\simeq x$．よって $\\eta/\\eta_C\\to1/2$．$r\\to\\infty$ では $(r-1)/(r\\ln r)\\to0$ なので $\\eta\\to1$，$\\eta_C\\to1$，比は $1$ に近づく．（なお $\\ln r<r-1$ より $\\eta<\\eta_C$ が常に成り立つ．）"
+   }
+  ],
+  "idea": {
+   "tex": "熱の吸収が等温過程のみ，放出が等圧過程のみで，$C_P$ と等温吸熱の $\\gamma$ 依存性が同じ因子 $\\gamma/(\\gamma-1)$ になるため効率が気体の種類によらない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "理想気体",
+   "断熱過程",
+   "カルノー効率",
+   "熱効率",
+   "極限"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-128",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "オットーサイクルの最大仕事と効率",
+  "topic": "オットーサイクルの最大仕事と効率",
+  "statement": {
+   "tex": "比熱比 $\\gamma$（定数）の理想気体 1 mol を作業物質とするオットーサイクル（断熱圧縮 $1\\to2$，定積加熱 $2\\to3$，断熱膨張 $3\\to4$，定積放熱 $4\\to1$）を考える．圧縮比を $r=V_1/V_2$ とする．サイクル中の最低温度 $T_1$ と最高温度 $T_3$ は固定されているとする．\n\\begin{enumerate}\n\\item 効率 $\\eta$ を $r$ と $\\gamma$ で表せ．\n\\item 1サイクルの正味の仕事 $W(r)$ を最大にする圧縮比 $r_{\\rm opt}$ と，そのときの効率 $\\eta^*$，最大仕事 $W_{\\max}$ を $T_1,T_3$ などで表せ．\n\\item $T_1=300\\,\\mathrm K$，$T_3=1200\\,\\mathrm K$，$\\gamma=1.4$ のとき，$r_{\\rm opt}$，$\\eta^*$，$W_{\\max}$ を数値で求め，同じ温度間のカルノー効率と比べよ（気体定数 $8.314\\,\\mathrm{J/(mol\\,K)}$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\eta=1-r^{1-\\gamma}$．\n(2) $r_{\\rm opt}=(T_3/T_1)^{1/[2(\\gamma-1)]}$，$\\eta^*=1-\\sqrt{T_1/T_3}$，$W_{\\max}=C_V(\\sqrt{T_3}-\\sqrt{T_1})^2$．\n(3) $r_{\\rm opt}=4^{1.25}\\approx5.66$，$\\eta^*=0.50$，$W_{\\max}\\approx6.24\\times10^3\\,\\mathrm J$．カルノー効率 $0.75$ より小さい．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 断熱過程で $TV^{\\gamma-1}$ 一定より $T_2=T_1r^{\\gamma-1}$，$T_4=T_3r^{1-\\gamma}$．吸熱 $Q_{\\rm in}=C_V(T_3-T_2)$，放熱 $Q_{\\rm out}=C_V(T_4-T_1)$．$T_4/T_1=T_3/T_2$ を使うと $\\eta=1-\\dfrac{T_4-T_1}{T_3-T_2}=1-\\dfrac{T_1}{T_2}=1-r^{1-\\gamma}$．\n\n(2) $x=r^{\\gamma-1}$ とおくと $W=C_V[(T_3-T_1x)-(T_3/x-T_1)]=C_V\\left[T_3+T_1-T_1x-\\dfrac{T_3}{x}\\right]$．$dW/dx=C_V(-T_1+T_3/x^2)=0$ より $x=\\sqrt{T_3/T_1}$，すなわち $T_2=T_4=\\sqrt{T_1T_3}$．よって $r_{\\rm opt}=(T_3/T_1)^{1/[2(\\gamma-1)]}$，\n\\[ \\eta^*=1-\\frac1x=1-\\sqrt{\\frac{T_1}{T_3}},\\qquad W_{\\max}=C_V(T_3+T_1-2\\sqrt{T_1T_3})=C_V(\\sqrt{T_3}-\\sqrt{T_1})^2 . \\]\n$r\\to1$ では仕事0，$r$ を大きくして $T_2\\to T_3$ とすると効率はカルノー効率に近づくが吸熱量が0に近づき仕事は0になる．その中間に最大があり，最大仕事時の効率がカーゾン・アールボーン効率と同じ形になる．\n\n(3) $T_3/T_1=4$，$\\gamma-1=0.4$ より $r_{\\rm opt}=4^{1/0.8}=4^{1.25}=4\\sqrt2\\approx5.66$．$\\eta^*=1-\\tfrac12=0.50$．$C_V=R/(\\gamma-1)=20.785\\,\\mathrm{J/K}$，$(\\sqrt{1200}-\\sqrt{300})^2=(34.64-17.32)^2=300$ より $W_{\\max}=20.785\\times300\\approx6.24\\times10^3\\,\\mathrm J$．カルノー効率は $1-300/1200=0.75$．"
+   }
+  ],
+  "idea": {
+   "tex": "オットー効率の公式から一歩進み，最高・最低温度固定で仕事最大化すると T2=T4=√(T1T3) となり効率が 1-√(T1/T3) になるという結論を導かせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "オットーサイクル",
+   "断熱過程",
+   "熱効率",
+   "最大仕事",
+   "カーゾン・アールボーン"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-129",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 30,
+  "theme": "光子気体のスターリング型サイクル",
+  "topic": "光子気体のスターリング型サイクル",
+  "statement": {
+   "tex": "体積を変えられる空洞内の光子気体（熱放射）を作業物質とする熱機関を考える．内部エネルギー密度は $u=aT^4$（$a$ は定数）で，空洞壁は理想的な熱浴と接触できる．次の4過程からなるサイクルを考える（$V_1<V_2$，$T_c<T_h$）：\nA：温度 $T_h$ で $V_1\\to V_2$ の等温膨張，B：体積 $V_2$ のまま $T_h\\to T_c$ に冷却，C：温度 $T_c$ で $V_2\\to V_1$ の等温圧縮，D：体積 $V_1$ のまま $T_c\\to T_h$ に加熱．再生器は用いず，D で必要な熱はすべて高温側から供給されるとする．\n\\begin{enumerate}\n\\item 光子気体の圧力を求め，このサイクルが $P$–$V$ 図上で長方形になることを示せ．1サイクルの仕事 $W$ を求めよ．\n\\item 吸熱量 $Q_{\\rm in}$（A と D）を求め，効率 $\\eta$ を $\\tau=T_c/T_h$ と $\\rho=V_2/V_1$ で表せ．\n\\item $\\rho\\to\\infty$ の極限での効率を求め，それがカルノー効率 $1-\\tau$ を超えないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P=\\dfrac{a}{3}T^4$（温度のみの関数なので等温過程は等圧）；$W=\\dfrac{a}{3}(T_h^4-T_c^4)(V_2-V_1)$．\n(2) $Q_{\\rm in}=\\dfrac43aT_h^4(V_2-V_1)+aV_1(T_h^4-T_c^4)$，$\\eta=\\dfrac{(\\rho-1)(1-\\tau^4)}{4\\rho-1-3\\tau^4}$．\n(3) $\\eta_\\infty=\\dfrac{1-\\tau^4}{4}$；$(1-\\tau)-\\eta_\\infty=\\dfrac{(1-\\tau)^2(\\tau^2+2\\tau+3)}{4}\\ge0$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $U=aT^4V$，$S=\\frac43aT^3V$（$dS=dU/T+PdV/T$ と $P=u/3$ から）．等方的な放射の圧力は $P=u/3=aT^4/3$ で体積に依らない．したがって等温過程 A, C は等圧線（水平線），等積過程 B, D は鉛直線で，サイクルは長方形．$W=(P_h-P_c)(V_2-V_1)=\\frac{a}{3}(T_h^4-T_c^4)(V_2-V_1)$．\n\n(2) A：$Q_A=\\Delta U+W_A=aT_h^4(V_2-V_1)+\\frac a3T_h^4(V_2-V_1)=\\frac43aT_h^4(V_2-V_1)$（$=T_h\\Delta S$ とも一致）．D：仕事なし，$Q_D=aV_1(T_h^4-T_c^4)$．B, C は放熱．よって\n\\[ \\eta=\\frac{W}{Q_A+Q_D}=\\frac{\\frac13(1-\\tau^4)(\\rho-1)}{\\frac43(\\rho-1)+(1-\\tau^4)}=\\frac{(\\rho-1)(1-\\tau^4)}{4\\rho-1-3\\tau^4}. \\]\n（検算：放熱 $Q_B=aV_2(T_h^4-T_c^4)$，$Q_C=\\frac43aT_c^4(V_2-V_1)$ を加えると $Q_A+Q_D-Q_B-Q_C=W$ が成り立つ．）\n\n(3) $\\rho\\to\\infty$ で $\\eta\\to(1-\\tau^4)/4$．\n\\[ (1-\\tau)-\\frac{1-\\tau^4}{4}=\\frac{(1-\\tau)\\left[4-(1+\\tau)(1+\\tau^2)\\right]}{4}=\\frac{(1-\\tau)(3-\\tau-\\tau^2-\\tau^3)}{4}=\\frac{(1-\\tau)^2(\\tau^2+2\\tau+3)}{4}\\ge0. \\]\n等号は $\\tau=1$ のみ．等積過程で温度差のある熱浴と熱交換する不可逆性のため，カルノー効率に届かない．たとえば $\\tau=1/2$，$\\rho=2$ では $\\eta\\approx0.138$（カルノーは 0.5）．"
+   }
+  ],
+  "idea": {
+   "tex": "光子気体では等温線が等圧線になるので，スターリング型サイクルは P–V 図で長方形となり，効率は体積比無限大でも (1−τ^4)/4 で頭打ちになる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "光子気体",
+   "熱放射",
+   "熱機関",
+   "スターリングサイクル",
+   "カルノー効率"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-130",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "断熱・等温・等圧サイクルの効率",
+  "topic": "断熱・等温・等圧サイクルの効率",
+  "statement": {
+   "tex": "1 mol の理想気体（定積モル比熱 $C_V$，比熱比 $\\gamma=C_P/C_V$ は一定）が次の可逆サイクルを行う．状態 1 $(P_1,V_1,T_1)$ から断熱圧縮して温度が $rT_1$ $(r>1)$ の状態 2 に達し，次に温度 $rT_1$ で等温膨張して圧力 $P_1$ の状態 3 に達し，最後に圧力 $P_1$ のまま等圧圧縮して状態 1 に戻る．\n\\begin{enumerate}\n\\item このサイクルの効率 $\\eta$ を $r$ の関数として求め，$\\eta$ が気体の種類（$\\gamma$）によらないことを示せ．\n\\item $r=2$ のときの $\\eta$ の数値を求め，同じ最高・最低温度の間で働くカルノー機関の効率と比べよ．\n\\item 比 $\\eta/\\eta_{\\mathrm{C}}$（$\\eta_{\\mathrm{C}}$ はカルノー効率）の $r\\to1$ および $r\\to\\infty$ における極限を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\eta=1-\\dfrac{r-1}{r\\ln r}$（$\\gamma$ に依存しない）　(2) $\\eta=1-\\dfrac{1}{2\\ln2}\\approx0.279$，$\\eta_{\\mathrm C}=0.5$　(3) $r\\to1$ で $1/2$，$r\\to\\infty$ で $1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "状態 3 は圧力 $P_1$，温度 $rT_1$ なので $V_3=rV_1$．断熱過程 $TV^{\\gamma-1}=$一定 より $V_2=V_1 r^{-1/(\\gamma-1)}$．\n\\begin{enumerate}\n\\item 断熱過程では熱の出入りは無い．等温膨張 2→3 で吸収する熱は\n\\[ Q_{\\mathrm{in}}=R\\,rT_1\\ln\\frac{V_3}{V_2}=R\\,rT_1\\left(\\ln r+\\frac{\\ln r}{\\gamma-1}\\right)=\\frac{\\gamma R}{\\gamma-1}\\,rT_1\\ln r=C_P\\,rT_1\\ln r. \\]\n等圧圧縮 3→1 で放出する熱は $Q_{\\mathrm{out}}=C_P(rT_1-T_1)=C_P(r-1)T_1$．よって\n\\[ \\eta=1-\\frac{Q_{\\mathrm{out}}}{Q_{\\mathrm{in}}}=1-\\frac{r-1}{r\\ln r}. \\]\n$C_P$ が約分されるので $\\gamma$ に依存しない．\n\\item $r=2$：$\\eta=1-\\dfrac{1}{2\\ln 2}=0.2787$．カルノー効率は $1-1/r=0.5$ で，$\\eta$ はその約 56\\% である．\n\\item $r=1+\\varepsilon$ と展開すると $r\\ln r=\\varepsilon+\\varepsilon^2/2+O(\\varepsilon^3)$ より $\\eta=\\varepsilon/2+O(\\varepsilon^2)$，一方 $\\eta_{\\mathrm C}=\\varepsilon+O(\\varepsilon^2)$．よって $\\eta/\\eta_{\\mathrm C}\\to1/2$．$r\\to\\infty$ では $\\eta\\to1$，$\\eta_{\\mathrm C}\\to1$ なので比は $1$ に近づく．$r\\to1$ で $1/2$ になるのは，熱を受け取る温度が $rT_1$ 一定なのに対し，等圧過程で $T_1$ から $rT_1$ にわたる温度で放熱するため，放熱の平均温度がほぼ $(1+r)T_1/2$ となり，実効的な温度差が半分になるからである．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "断熱過程の吸熱ゼロと等温・等圧の熱量で $C_P$ が約分され，効率が気体によらない．小温度差極限ではカルノー効率のちょうど半分．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "理想気体",
+   "熱機関",
+   "効率",
+   "カルノー",
+   "断熱過程"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-131",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "等温・定圧・定積サイクルの効率",
+  "topic": "等温・定圧・定積サイクルの効率",
+  "statement": {
+   "tex": "1 mol の二原子分子理想気体（$C_V=\\frac52R$）が次の可逆サイクルを行う．状態 a $(P_a,V_a,T_a)$ から等温膨張で体積 $rV_a$（$r>1$）の状態 b へ，b から定圧で体積 $V_a$ の状態 c へ圧縮，c から定積で a に戻る．\n\\begin{enumerate}\n\\item 各過程で気体が吸収する熱を $R,T_a,r$ で表し，熱効率 $\\eta(r)$ を求めよ．\n\\item $r=1+x$（$0<x\\ll1$）として $\\eta$ を $x$ の1次まで求め，同じ最高温度・最低温度の間で働くカルノー機関の効率と比較せよ．\n\\item $r=4$ のときの $\\eta$ と，サイクル中の最高・最低温度の間で働くカルノー効率を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $Q_{ab}=RT_a\\ln r$，$Q_{bc}=-\\frac72RT_a(1-\\frac1r)$，$Q_{ca}=\\frac52RT_a(1-\\frac1r)$；$\\eta=\\dfrac{\\ln r-1+1/r}{\\ln r+\\frac52(1-1/r)}$　(2) $\\eta\\approx x/7$，カルノーは $\\approx x$（7分の1）　(3) $\\eta\\approx0.195$，$\\eta_C=0.75$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) a→b：等温なので $\\Delta U=0$，$Q_{ab}=W_{ab}=RT_a\\ln r$．\nb→c：圧力 $P_b=P_a/r$ 一定で体積が $1/r$ 倍になるので $T_c=T_a/r$．$Q_{bc}=C_P(T_c-T_a)=-\\frac72RT_a(1-\\frac1r)$（放熱），仕事 $W_{bc}=-P_b(rV_a-V_a)=-RT_a(1-\\frac1r)$．\nc→a：定積，$Q_{ca}=C_V(T_a-T_c)=\\frac52RT_a(1-\\frac1r)$（吸熱），$W_{ca}=0$．\n正味の仕事 $W=RT_a[\\ln r-(1-\\frac1r)]$（$=Q_{ab}+Q_{bc}+Q_{ca}$ と一致）．吸熱は $Q_{ab}+Q_{ca}$ なので\n\\[ \\eta=\\frac{\\ln r-1+1/r}{\\ln r+\\frac52(1-1/r)}. \\]\n(2) $\\ln(1+x)-1+\\frac1{1+x}=\\frac{x^2}2+O(x^3)$，分母 $=x+\\frac52x+O(x^2)=\\frac72x$．よって $\\eta\\approx x/7$．最高温度 $T_a$，最低温度 $T_a/r$ のカルノー効率は $1-1/r\\approx x$ なので，このサイクルの効率は約 $1/7$ にとどまる（定積・定圧過程では温度差のある熱源との間で熱をやり取りするため不可逆性の影響が大きい）．\n(3) $r=4$：$\\eta=\\dfrac{\\ln4-0.75}{\\ln4+1.875}=\\dfrac{0.6363}{3.2613}\\approx0.195$．$\\eta_C=1-\\frac14=0.75$．"
+   }
+  ],
+  "idea": {
+   "tex": "サイクル効率を体積比の関数として閉じた式で求め，微小サイクル極限でカルノー効率の1/7になることを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱サイクル",
+   "理想気体",
+   "熱効率",
+   "カルノー効率"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-132",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "自由膨張と可逆圧縮を繰り返すサイクル",
+  "topic": "自由膨張と可逆圧縮を繰り返すサイクル",
+  "statement": {
+   "tex": "断熱壁で囲まれたシリンダー内に，単原子理想気体 $N$ 個が体積 $V$，温度 $T_0$ で入っている．次の操作を1サイクルとする：(i) 仕切りを取り除き，隣の真空の部分へ自由膨張させて体積を $2V$ にする．(ii) ピストンで準静的・断熱的に体積 $V$ まで圧縮する．\n\\begin{enumerate}\n\\item 1サイクル後の温度 $T_1$ と，1サイクルでのエントロピー変化 $\\Delta S$ を求めよ．\n\\item $n$ サイクル後の温度と，それまでに外部が気体にした仕事の総和を求めよ．\n\\item (i) の直後，十分時間がたった後に $N$ 個の分子がすべて偶然もとの体積 $V$ の側に見出される確率 $P$ を求め，$\\Delta S=-k_B\\ln P$ が成り立つことを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T_1=2^{2/3}T_0$，$\\Delta S=Nk_B\\ln2$\n(2) $T_n=2^{2n/3}T_0$，$W=\\tfrac32Nk_BT_0\\left(2^{2n/3}-1\\right)$\n(3) $P=2^{-N}$，$-k_B\\ln P=Nk_B\\ln2=\\Delta S$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} 自由膨張では $Q=0$，$W=0$ なので内部エネルギー，したがって温度は不変．エントロピーは $Nk_B\\ln2$ 増える．準静的断熱圧縮では $TV^{2/3}$ 一定なので $T_1=T_0(2V/V)^{2/3}=2^{2/3}T_0$，エントロピー変化は0．よって $\\Delta S=Nk_B\\ln2$．\n（確認：$S=Nk_B[\\ln V+\\tfrac32\\ln T]+$定数 で，初めと終わりの差は $Nk_B\\cdot\\tfrac32\\ln2^{2/3}=Nk_B\\ln2$．）\n\\textbf{(2)} 各サイクルで温度が $2^{2/3}$ 倍になるので $T_n=2^{2n/3}T_0$．自由膨張では仕事も熱もないので，外部がした仕事の総和は内部エネルギーの増加に等しく $W=\\tfrac32Nk_B(T_n-T_0)$．\n\\textbf{(3)} 各分子は独立に体積 $2V$ の中に一様に分布するので，すべてが元の半分にある確率は $P=(1/2)^N$．$-k_B\\ln P=Nk_B\\ln2=\\Delta S$ となり，ボルツマンの関係 $S=k_B\\ln W$ と整合する．1サイクルごとに体積は元に戻るのに温度とエントロピーが増え続け，外部は仕事を注ぎ続けなければならない．"
+   }
+  ],
+  "idea": {
+   "tex": "自由膨張と可逆圧縮の組合せは体積を戻しても温度とエントロピーを上げ続け，その増分が自発的な逆過程の確率と S=−k ln P で結ばれる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "自由膨張",
+   "断熱過程",
+   "エントロピー",
+   "ボルツマンの関係",
+   "理想気体"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-133",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "大気圧機関の揚程限界と熱効率",
+  "topic": "大気圧機関の揚程限界と熱効率",
+  "statement": {
+   "tex": "大気圧で動く揚水機関を考える．等腕の天秤ビームの一端に直径 $D=0.80\\ \\mathrm m$ のシリンダーのピストン，他端にポンプのロッドがつながる．ロッド側は反対側より $M=1200\\ \\mathrm{kg}$ 重く，その重みでピストンを押し上げる（戻り行程）．戻り行程ではシリンダーは $100^\\circ\\mathrm C$ の飽和蒸気（大気圧）で満たされる．次に冷水を噴射して蒸気を凝縮させると，シリンダー内の圧力は残留圧 $p_r=20\\ \\mathrm{kPa}$ に下がり，上面にかかる大気圧 $p_0=100\\ \\mathrm{kPa}$ がピストンを押し下げる（動力行程）．このときロッドが上がり，直径 $d=0.30\\ \\mathrm m$ のポンプが水を高さ $H$ まで持ち上げる．行程長は $s=2.0\\ \\mathrm m$．摩擦，ピストンの質量，水の加速，流れの抵抗は無視し，$g=9.81\\ \\mathrm{m/s^2}$，水の密度 $1000\\ \\mathrm{kg/m^3}$ とする．\n\\begin{enumerate}\n\\item 機関が動力行程を行える最大の揚程 $H_{\\max}$ を求めよ．\n\\item $H=30\\ \\mathrm m$ のとき，1 サイクルで水にする仕事と持ち上げる水の体積を求めよ．\n\\item 1 サイクルでシリンダーを満たす蒸気を作るのに必要な熱を，凝縮潜熱 $2.257\\times10^6\\ \\mathrm{J/kg}$，$100^\\circ\\mathrm C$ の飽和蒸気の密度 $0.598\\ \\mathrm{kg/m^3}$ として求め（潜熱のみ考える），(2) の仕事との比（効率）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $H_{\\max}\\approx41\\ \\mathrm m$　(2) $W\\approx4.2\\times10^4\\ \\mathrm J$，体積 $0.141\\ \\mathrm{m^3}$　(3) $Q\\approx1.36\\times10^6\\ \\mathrm J$，効率約 3.1\\%"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "断面積は $A_D=\\pi D^2/4=0.5027\\ \\mathrm{m^2}$，$A_d=\\pi d^2/4=0.07069\\ \\mathrm{m^2}$．\n\n(1) 動力行程でピストンを押し下げる正味の力は $(p_0-p_r)A_D=8.0\\times10^4\\times0.5027=4.021\\times10^4\\ \\mathrm N$．ビームは等腕なので，これがロッドの過剰重量 $Mg=1.177\\times10^4\\ \\mathrm N$ と水柱の重さ $\\rho gHA_d$ に打ち勝つ必要がある：\n\\[ (p_0-p_r)A_D\\ge Mg+\\rho gHA_d\\ \\Longrightarrow\\ H_{\\max}=\\frac{(p_0-p_r)A_D-Mg}{\\rho gA_d}=\\frac{4.021\\times10^4-1.177\\times10^4}{1000\\times9.81\\times0.07069}\\approx41.0\\ \\mathrm m. \\]\n（戻り行程ではシリンダー内外とも約 $p_0$ で，ロッドの重さだけでピストンが上がる．）\n\n(2) 1 行程で持ち上げる水の体積は $A_ds=0.141\\ \\mathrm{m^3}$．水にする仕事は（水柱を高さ $H$ まで押し上げるので）\n\\[ W=\\rho gHA_ds=1000\\times9.81\\times30\\times0.07069\\times2.0\\approx4.16\\times10^4\\ \\mathrm J. \\]\n\n(3) 蒸気の体積は $A_Ds=1.005\\ \\mathrm{m^3}$，質量 $0.598\\times1.005=0.601\\ \\mathrm{kg}$．必要な熱は $Q=0.601\\times2.257\\times10^6\\approx1.36\\times10^6\\ \\mathrm J$．効率は $W/Q\\approx0.031$，約 3\\%．実際にはシリンダー壁を毎回冷やして温め直す熱が加わるので，効率はさらに低い（これが分離凝縮器の改良の動機になった）．"
+   }
+  ],
+  "idea": {
+   "tex": "大気圧機関の駆動力は大気圧と残留圧の差だけで決まり，力の釣り合いが揚程の上限を，潜熱との比が効率の低さを与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ニューコメン機関",
+   "大気圧機関",
+   "力のつり合い",
+   "熱効率",
+   "潜熱"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-134",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "Carnot効率を超える機関とClausius原理の破れの定量化",
+  "topic": "Carnot効率を超える機関とClausius原理の破れの定量化",
+  "statement": {
+   "tex": "高熱源 $T_1=600\\ \\mathrm{K}$ と低熱源 $T_2=300\\ \\mathrm{K}$ の間で働く機関 X があり，1 サイクルで高熱源から $Q_1=1000\\ \\mathrm{J}$ を吸収し $W=600\\ \\mathrm{J}$ の仕事をすると主張されている．\n\\begin{enumerate}\n\\item X の仕事をすべて使って同じ熱源間の Carnot 冷凍機を運転する．X と冷凍機を合わせた系が 1 サイクルで各熱源とやりとりする正味の熱を求めよ．\n\\item 一般に効率 $\\eta$ の機関で同じ構成を作ったとき，低熱源から高熱源へ正味に移る熱を $Q_1,\\ \\eta,\\ \\eta_C$（Carnot 効率）で表し，$\\eta>\\eta_C$ なら Clausius の原理に反することを示せ．\n\\item (1) で 2 つの熱源のエントロピー変化の和を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 低熱源から $200\\ \\mathrm{J}$ を取り，高熱源に $200\\ \\mathrm{J}$ を与える（他に変化なし）　(2) $Q_1\\left(\\dfrac{\\eta}{\\eta_C}-1\\right)$　(3) $-\\dfrac13\\ \\mathrm{J/K}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\eta_C=1-300/600=0.5$．Carnot 冷凍機は仕事 $W=600\\ \\mathrm{J}$ を受けて高熱源に $W/\\eta_C=1200\\ \\mathrm{J}$ を放出し，低熱源から $1200-600=600\\ \\mathrm{J}$ を吸収する．X は高熱源から $1000\\ \\mathrm{J}$ を取り，低熱源に $400\\ \\mathrm{J}$ を捨てる．正味では高熱源が $+200\\ \\mathrm{J}$，低熱源が $-200\\ \\mathrm{J}$，外部への仕事は 0．\n\n(2) 冷凍機が高熱源へ放出する熱は $\\eta Q_1/\\eta_C$．高熱源の正味の受熱は $Q_1\\left(\\dfrac{\\eta}{\\eta_C}-1\\right)$ で，エネルギー保存から同量が低熱源から取られる．$\\eta>\\eta_C$ ならこれは正で，他に何の変化も残さず低温から高温へ熱が移る．これは Clausius の原理に反する．\n\n(3) $\\Delta S=\\dfrac{200}{600}-\\dfrac{200}{300}=-\\dfrac13\\ \\mathrm{J/K}<0$．孤立系のエントロピーが減少しており，第二法則のエントロピー表現にも反する．"
+   }
+  ],
+  "idea": {
+   "tex": "Carnot 効率を超える機関と逆Carnot機関を組み合わせると，正味の効果は低温→高温への熱移動だけになる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "第二法則",
+   "Clausiusの原理",
+   "Carnot効率",
+   "冷凍機"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-135",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "熱を低温から高温へ送る装置と任意効率の機関の合成",
+  "topic": "熱を低温から高温へ送る装置と任意効率の機関の合成",
+  "statement": {
+   "tex": "高熱源 $T_1=500\\ \\mathrm{K}$，低熱源 $T_2=300\\ \\mathrm{K}$ がある．他に何の変化も残さず低熱源から高熱源へ熱を移す装置 D（Clausius の原理に反する装置）が存在したとする．\n\\begin{enumerate}\n\\item 効率 $\\eta=0.25$ の（不可逆な）機関が高熱源から $Q_1=1000\\ \\mathrm{J}$ を吸収して働き，D が機関の放出した熱を高熱源へ戻す．合成系の 1 サイクルあたりの正味の吸熱と仕事を求めよ．\n\\item (1) の合成系による 2 熱源のエントロピー変化の和を求めよ．\n\\item 機関の効率が $\\eta>0$ でありさえすれば（可逆でなくても）合成系は Thomson の原理に反することを示せ．また $\\eta=0$（2 熱源を単に熱伝導でつなぐ場合）には何が起こるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 高熱源から正味 $250\\ \\mathrm{J}$ を吸収し，$250\\ \\mathrm{J}$ の仕事．低熱源は変化なし　(2) $-0.5\\ \\mathrm{J/K}$　(3) 正味で単一熱源から $\\eta Q_1>0$ を吸収してすべて仕事にする．$\\eta=0$ では何も変化が残らない（第二法則に反しない）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 機関：高熱源から $1000\\ \\mathrm{J}$ を吸収，仕事 $250\\ \\mathrm{J}$，低熱源へ $750\\ \\mathrm{J}$．D：低熱源から $750\\ \\mathrm{J}$ を高熱源へ．正味で低熱源は変化せず，高熱源から $250\\ \\mathrm{J}$ を吸収し，同じだけの仕事をする．\n\n(2) 高熱源 $\\Delta S=-\\dfrac{250}{500}=-0.5\\ \\mathrm{J/K}$，低熱源 $0$．和 $-0.5\\ \\mathrm{J/K}$．\n\n(3) 一般に正味の吸熱は高熱源のみから $Q_1-(1-\\eta)Q_1=\\eta Q_1$，仕事も $\\eta Q_1$．$\\eta>0$ である限り，単一熱源の熱をすべて仕事に変えて他に変化を残さない機関となり Thomson の原理に反する．機関の可逆性は不要である．$\\eta=0$（熱伝導）では，伝わった熱を D がそのまま戻すだけで何の変化も残らず，矛盾は生じない．つまり証明には仕事を取り出す機関が少なくとも 1 つ必要である．"
+   }
+  ],
+  "idea": {
+   "tex": "Clausius 原理を破る装置は，効率が正でありさえすればどんな機関とも組み合わせて Thomson 原理違反の機関になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "第二法則",
+   "Thomsonの原理",
+   "Clausiusの原理",
+   "エントロピー"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-136",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "定常熱伝導の局所エントロピー生成",
+  "topic": "定常熱伝導の局所エントロピー生成",
+  "statement": {
+   "tex": "長さ $L$，断面積 $A$，熱伝導率 $\\kappa$（温度によらない定数）の一様な棒の端 $x=0$ を温度 $T_H$ の熱源に，端 $x=L$ を温度 $T_C\\ (<T_H)$ の熱源に接触させ，側面は断熱する．定常状態に達したとする．\n\\begin{enumerate}\n\\item 棒の温度分布 $T(x)$ と，棒を流れる熱流（単位時間あたりの熱量）$J$ を求めよ．\n\\item 二つの熱源のエントロピー変化だけから，単位時間あたりの全エントロピー生成 $\\dot S_{\\mathrm{gen}}$ を $J,\\ T_H,\\ T_C$ で表せ．\n\\item 棒の内部の局所エントロピー生成率（単位体積・単位時間）は $\\sigma=\\kappa\\,(dT/dx)^2/T^2$ で与えられる．$\\displaystyle\\int_0^L\\sigma A\\,dx$ を計算し，(2) の結果と一致することを示せ．また $\\dot S_{\\mathrm{gen}}>0$ であることから，熱伝導が可逆過程でありえない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T(x)=T_H-(T_H-T_C)x/L$，$J=\\kappa A(T_H-T_C)/L$　(2) $\\dot S_{\\mathrm{gen}}=J\\left(\\dfrac1{T_C}-\\dfrac1{T_H}\\right)$　(3) 一致する（解説参照）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 定常状態では熱流 $J=-\\kappa A\\,dT/dx$ が $x$ によらないので $dT/dx$ は一定．境界条件から\n\\[T(x)=T_H-\\frac{T_H-T_C}{L}x,\\qquad J=\\frac{\\kappa A(T_H-T_C)}{L}.\\]\n(2) 単位時間に高温熱源は $J$ を失い（$-J/T_H$），低温熱源は $J$ を得る（$+J/T_C$）．棒は定常なのでエントロピーは変化しない．よって\n\\[\\dot S_{\\mathrm{gen}}=\\frac{J}{T_C}-\\frac{J}{T_H}=J\\,\\frac{T_H-T_C}{T_HT_C}.\\]\n(3) $dT/dx=-(T_H-T_C)/L$ は一定であり，変数を $x$ から $T$ に換えると $dx=-L\\,dT/(T_H-T_C)$．\n\\[\\int_0^L\\frac{\\kappa A}{T^2}\\left(\\frac{T_H-T_C}{L}\\right)^2dx=\\frac{\\kappa A(T_H-T_C)}{L}\\int_{T_C}^{T_H}\\frac{dT}{T^2}=J\\left(\\frac1{T_C}-\\frac1{T_H}\\right).\\]\nこれは (2) と一致する．エントロピー生成は棒の内部で温度勾配がある場所で局所的に起こり，その総和が熱源の外から見たエントロピー増加である．$T_H>T_C$ ならつねに $\\dot S_{\\mathrm{gen}}>0$ なので，この過程を逆にたどる（他に変化を残さずに低温から高温へ熱を送る）ことは全エントロピーを減らすことになり，第二法則（Clausius の原理）に反する．したがって熱伝導は不可逆である．"
+   }
+  ],
+  "idea": {
+   "tex": "熱伝導の不可逆性を，熱源側の大域的なエントロピー収支と棒内部の局所エントロピー生成の積分の一致として定量的に確かめる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱伝導",
+   "エントロピー生成",
+   "不可逆過程",
+   "Clausiusの原理"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-137",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 30,
+  "theme": "光子気体を作業物質とするCarnotサイクル",
+  "topic": "光子気体を作業物質とするCarnotサイクル",
+  "statement": {
+   "tex": "空洞放射（光子気体）は，内部エネルギー $U=aVT^4$，圧力 $p=\\tfrac13aT^4$（$a$ は定数）をもつ．これを作業物質として，温度 $T_1$ での等温膨張 A$\\to$B（体積 $V_A\\to V_B$），断熱膨張 B$\\to$C，温度 $T_2\\ (<T_1)$ での等温圧縮 C$\\to$D，断熱圧縮 D$\\to$A からなる Carnot サイクルを行う．\n\\begin{enumerate}\n\\item 光子気体のエントロピーが $S=\\tfrac43aVT^3$ であることを $dS=(dU+p\\,dV)/T$ から示し，等温膨張 A$\\to$B で吸収する熱量 $Q_1$ を求めよ．\n\\item 断熱過程で成り立つ関係を求め，$V_C,\\ V_D$ を $V_A,\\ V_B,\\ T_1,\\ T_2$ で表せ．\n\\item 1 サイクルの正味の仕事 $W$ と効率 $\\eta$ を求め，理想気体の場合と同じ $\\eta=1-T_2/T_1$ になることを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $Q_1=\\tfrac43aT_1^4(V_B-V_A)$　(2) $VT^3=$ 一定，$V_C=V_B(T_1/T_2)^3$，$V_D=V_A(T_1/T_2)^3$　(3) $W=\\tfrac43aT_1^3(T_1-T_2)(V_B-V_A)$，$\\eta=1-T_2/T_1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $dU=4aVT^3dT+aT^4dV$ より\n\\[dS=\\frac{4aVT^3dT+aT^4dV+\\frac13aT^4dV}{T}=4aVT^2dT+\\frac43aT^3dV=d\\!\\left(\\frac43aVT^3\\right).\\]\nよって $S=\\frac43aVT^3$（$T\\to0$ で 0 となるよう定数を選ぶ）．等温過程では $Q_1=T_1\\Delta S=\\frac43aT_1^4(V_B-V_A)$．なお等温でも $p$ は一定であり（$p$ は $T$ のみの関数），$Q_1=\\Delta U+p\\Delta V=aT_1^4\\Delta V+\\frac13aT_1^4\\Delta V$ と一致する．\n\n(2) 断熱可逆過程では $S$ 一定，すなわち $VT^3=$ 一定．B$\\to$C で $V_BT_1^3=V_CT_2^3$，D$\\to$A で $V_DT_2^3=V_AT_1^3$ より\n\\[V_C=V_B\\left(\\frac{T_1}{T_2}\\right)^3,\\qquad V_D=V_A\\left(\\frac{T_1}{T_2}\\right)^3.\\]\n(3) 等温圧縮で放出する熱量は $Q_2=\\frac43aT_2^4(V_C-V_D)=\\frac43aT_1^3T_2(V_B-V_A)$．サイクルで $\\Delta U=0$ だから\n\\[W=Q_1-Q_2=\\frac43aT_1^3(T_1-T_2)(V_B-V_A),\\qquad \\eta=\\frac{W}{Q_1}=1-\\frac{T_2}{T_1}.\\]\n状態方程式が理想気体とまったく異なっても効率は熱源の温度だけで決まる．これは Carnot の定理の具体例である．"
+   }
+  ],
+  "idea": {
+   "tex": "作業物質によらない Carnot 効率を，状態方程式が理想気体と全く異なる光子気体で具体的に確認する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Carnotサイクル",
+   "光子気体",
+   "空洞放射",
+   "断熱過程",
+   "効率"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-138",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "不可逆機関の損失仕事とエントロピー生成",
+  "topic": "不可逆機関の損失仕事とエントロピー生成",
+  "statement": {
+   "tex": "温度 $T_1=600\\ \\mathrm K$ と $T_2=300\\ \\mathrm K$ の熱源の間で働くある熱機関は，1 サイクルに高温熱源から $Q=1000\\ \\mathrm J$ を吸収して仕事 $W=350\\ \\mathrm J$ をする．\n\\begin{enumerate}\n\\item この機関が第二法則と矛盾しないことを確かめよ．また 1 サイクルあたりの全系（機関＋熱源）のエントロピー生成 $\\Delta S$ を求めよ．\n\\item 同じ $Q$ を吸収する可逆機関の仕事 $W_{\\mathrm{rev}}$ との差 $W_{\\mathrm{rev}}-W$ が $T_2\\Delta S$ に等しいことを示せ（一般の $Q,W,T_1,T_2$ で示すこと）．\n\\item この機関の仕事 $W$ をすべて用いて，同じ二つの熱源の間で可逆冷凍機を運転する．2 台を合わせた 1 サイクルあたりの正味の結果として，どちらの熱源からどちらの熱源へ何 J の熱が移るか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\eta=0.35<0.5$，$\\Delta S=0.50\\ \\mathrm{J/K}$　(2) 証明（解説参照）　(3) 高温熱源から低温熱源へ $300\\ \\mathrm J$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) Carnot 効率は $1-T_2/T_1=0.5$ で，$\\eta=W/Q=0.35<0.5$ だから矛盾しない．放出熱は $Q-W=650\\ \\mathrm J$．機関はサイクルでもとに戻るので\n\\[\\Delta S=-\\frac{1000}{600}+\\frac{650}{300}=0.50\\ \\mathrm{J/K}>0.\\]\n(2) 一般に $\\Delta S=-\\dfrac{Q}{T_1}+\\dfrac{Q-W}{T_2}$．$W_{\\mathrm{rev}}=Q(1-T_2/T_1)$ だから\n\\[T_2\\Delta S=-\\frac{T_2}{T_1}Q+Q-W=W_{\\mathrm{rev}}-W.\\]\n低温熱源の温度にエントロピー生成をかけたものが失われた仕事である．数値では $300\\times0.50=150\\ \\mathrm J=500-350$．\n\n(3) 可逆冷凍機の成績係数より，仕事 $350\\ \\mathrm J$ で低温熱源から $350\\times\\frac{T_2}{T_1-T_2}=350\\ \\mathrm J$ を汲み上げ，高温熱源へ $700\\ \\mathrm J$ を与える．高温熱源は差し引き $1000-700=300\\ \\mathrm J$ を失い，低温熱源は $650-350=300\\ \\mathrm J$ を得る．外への仕事はなく，高温から低温へ $300\\ \\mathrm J$ の熱が流れただけになる．もし不可逆機関の効率が Carnot 効率を超えていれば，この組み合わせで低温から高温へ熱が自発的に移ることになり Clausius の原理に反する．これが Carnot の定理の証明の骨格である．"
+   }
+  ],
+  "idea": {
+   "tex": "Carnot の定理の証明の組み合わせを数値で実行し，損失仕事が T2 ΔS（Gouy–Stodola の関係）になることを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Carnotの定理",
+   "不可逆機関",
+   "エントロピー生成",
+   "損失仕事"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-139",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 30,
+  "theme": "再生器の有無とStirlingサイクルの効率",
+  "topic": "再生器の有無とStirlingサイクルの効率",
+  "statement": {
+   "tex": "$n$ mol の単原子理想気体（定積モル比熱 $C_V=\\tfrac32R$）が，温度 $T_1$ での等温膨張（体積 $V_1\\to rV_1$），等積冷却（$T_1\\to T_2$），温度 $T_2$ での等温圧縮（$rV_1\\to V_1$），等積加熱（$T_2\\to T_1$）からなる Stirling サイクルを行う．\n\\begin{enumerate}\n\\item 等積加熱に必要な熱も外部の高温側熱源から供給する場合（再生器なし）の効率 $\\eta$ を $T_1,T_2,r$ で表せ．\n\\item 等積冷却で放出する熱を蓄えておき，等積加熱でそれをすべて再利用する理想的な再生器を備えた場合の効率 $\\eta_{\\mathrm{reg}}$ を求めよ．\n\\item $T_1=600\\ \\mathrm K$，$T_2=300\\ \\mathrm K$，$r=2$ のとき (1)(2) の値を求めよ．また再生器なしの場合，$r\\to\\infty$ で $\\eta$ はどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\eta=\\dfrac{R(T_1-T_2)\\ln r}{RT_1\\ln r+C_V(T_1-T_2)}$　(2) $\\eta_{\\mathrm{reg}}=1-T_2/T_1$　(3) $\\eta\\approx0.240$，$\\eta_{\\mathrm{reg}}=0.500$；$r\\to\\infty$ で $\\eta\\to1-T_2/T_1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 等温膨張で吸収する熱 $Q_1=nRT_1\\ln r$，等積加熱で吸収する熱 $Q_4=nC_V(T_1-T_2)$．正味の仕事は二つの等温過程の仕事の差で $W=nR(T_1-T_2)\\ln r$（等積過程は仕事 0）．再生器なしでは吸収熱は $Q_1+Q_4$ だから\n\\[\\eta=\\frac{R(T_1-T_2)\\ln r}{RT_1\\ln r+C_V(T_1-T_2)}.\\]\n(2) 理想再生器では等積加熱の熱は内部でまかなわれ，外部から吸収するのは $Q_1$ だけ．\n\\[\\eta_{\\mathrm{reg}}=\\frac{nR(T_1-T_2)\\ln r}{nRT_1\\ln r}=1-\\frac{T_2}{T_1}.\\]\nCarnot 効率と一致するのは，外部熱源との熱のやりとりがすべて等温で（温度差なしに）行われるからである．再生器がないと，等積加熱で $T_2$ から $T_1$ の気体が温度 $T_1$ の熱源から熱を受け取る不可逆過程が入り，効率が下がる．\n\n(3) $\\ln2=0.6931$，$C_V=1.5R$ より $\\eta=\\dfrac{300\\times0.6931}{600\\times0.6931+1.5\\times300}=\\dfrac{207.9}{865.9}=0.240$．$\\eta_{\\mathrm{reg}}=0.500$．$r\\to\\infty$ では分母の $C_V(T_1-T_2)$ が $RT_1\\ln r$ に比べ無視でき，$\\eta\\to1-T_2/T_1$（ただし $\\ln r$ に反比例して遅く近づく）．"
+   }
+  ],
+  "idea": {
+   "tex": "Stirling/Ericsson サイクルが Carnot 効率に達するのは理想再生器を仮定した場合だけで，再生器なしでは等積加熱の不可逆性で効率が下がることを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Stirlingサイクル",
+   "再生器",
+   "熱効率",
+   "Carnot効率"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-140",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "有限熱容量の高温源から取り出す最大仕事",
+  "topic": "有限熱容量の高温源から取り出す最大仕事",
+  "statement": {
+   "tex": "質量 $1.00\\ \\mathrm{kg}$ の水（比熱 $4186\\ \\mathrm{J/(kg\\cdot K)}$，一定）が $100\\ {}^\\circ\\mathrm C$ にあり，これを高温源として，$0\\ {}^\\circ\\mathrm C$（$273.15\\ \\mathrm K$）の大きな熱浴との間で可逆機関を運転する．水の温度は機関に熱を与えるにつれて下がり，最後に $0\\ {}^\\circ\\mathrm C$ になったところで止める．\n\\begin{enumerate}\n\\item 取り出せる仕事の総量 $W$ を求めよ．\n\\item 水が失った熱量 $Q$ に対する比 $W/Q$ を求め，$100\\ {}^\\circ\\mathrm C$ と $0\\ {}^\\circ\\mathrm C$ の熱源の間で働く可逆機関の効率と比べよ．その差の理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $W\\approx6.19\\times10^4\\ \\mathrm J$　(2) $W/Q\\approx0.148$（$<0.268$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 水が $dT$ だけ冷えるとき熱 $-C\\,dT$（$C=4186\\ \\mathrm{J/K}$）を機関に与え，可逆機関はその $(1-T_0/T)$ 倍を仕事にする．\n\\[W=\\int_{T_0}^{T_1}C\\left(1-\\frac{T_0}{T}\\right)dT=C(T_1-T_0)-CT_0\\ln\\frac{T_1}{T_0}.\\]\n$T_1=373.15\\ \\mathrm K$，$T_0=273.15\\ \\mathrm K$ で $Q=C(T_1-T_0)=4.186\\times10^5\\ \\mathrm J$，$CT_0\\ln(T_1/T_0)=3.567\\times10^5\\ \\mathrm J$．よって $W\\approx6.19\\times10^4\\ \\mathrm J$．\n（全エントロピー変化 $C\\ln(T_0/T_1)+(Q-W)/T_0=0$ からも同じ結果が出る．）\n\n(2) $W/Q\\approx0.148$．一方 $100\\ {}^\\circ\\mathrm C$ と $0\\ {}^\\circ\\mathrm C$ の熱源の間の可逆機関の効率は $100/373.15=0.268$．有限な水は熱を出すにつれて冷え，後半は $0\\ {}^\\circ\\mathrm C$ に近い温度で熱を渡すため，瞬間的な Carnot 効率 $1-T_0/T$ が $0.268$ から $0$ まで下がる．その平均がおよそ $0.148$ になる．"
+   }
+  ],
+  "idea": {
+   "tex": "熱源が有限熱容量だと温度が下がりながら熱を与えるので，取り出せる仕事は ΔU−T0ΔS で決まり，両端温度の Carnot 効率より小さい．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "可逆機関",
+   "有限熱源",
+   "最大仕事",
+   "エクセルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-141",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "有限物体を冷却する冷凍機の最小仕事",
+  "topic": "有限物体を冷却する冷凍機の最小仕事",
+  "statement": {
+   "tex": "室温 $T_0=300\\ \\mathrm K$ の環境に熱を捨てる冷凍機で，$1.00\\ \\mathrm{kg}$ の水（比熱 $c=4186\\ \\mathrm{J/(kg\\cdot K)}$）を $300\\ \\mathrm K$ から $273.15\\ \\mathrm K$ まで冷やし，さらに同温で凍らせる（融解熱 $L=3.34\\times10^5\\ \\mathrm{J/kg}$）．\n\\begin{enumerate}\n\\item 水を $273.15\\ \\mathrm K$ まで冷やすのに必要な最小仕事 $W_1$ を求めよ．\n\\item 冷却の全過程で冷凍機が最終温度 $273.15\\ \\mathrm K$ に対応する可逆冷凍機の成績係数で動作したと仮定して見積もった仕事 $W_1'$ と比べよ．\n\\item 続いて全部凍らせるのに必要な最小仕事 $W_2$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $W_1\\approx5.35\\times10^3\\ \\mathrm J$　(2) $W_1'\\approx1.10\\times10^4\\ \\mathrm J$（約 2 倍の過大評価）　(3) $W_2\\approx3.28\\times10^4\\ \\mathrm J$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 水から除く熱 $Q=mc(T_0-T_f)=1.124\\times10^5\\ \\mathrm J$，水のエントロピー変化 $mc\\ln(T_f/T_0)$．環境は $Q+W$ を受け取る．全エントロピーが減らない条件\n\\[mc\\ln\\frac{T_f}{T_0}+\\frac{Q+W}{T_0}\\ge0\\]\nより\n\\[W_1=mcT_0\\ln\\frac{T_0}{T_f}-mc(T_0-T_f)\\approx(1.1774-1.1239)\\times10^5=5.35\\times10^3\\ \\mathrm J.\\]\n(2) $W_1'=Q\\,\\dfrac{T_0-T_f}{T_f}=1.124\\times10^5\\times\\dfrac{26.85}{273.15}\\approx1.10\\times10^4\\ \\mathrm J$．実際には水温が高いうちは温度差が小さく少ない仕事で済むので，最小仕事はこの約半分になる（温度差が小さいとき $W_1\\approx\\frac12 W_1'$）．\n\n(3) 一定温度 $T_f$ から熱 $mL$ を除くので可逆冷凍機の成績係数で\n\\[W_2=mL\\,\\frac{T_0-T_f}{T_f}=3.34\\times10^5\\times\\frac{26.85}{273.15}\\approx3.28\\times10^4\\ \\mathrm J.\\]"
+   }
+  ],
+  "idea": {
+   "tex": "温度が変化する物体の冷却では瞬間ごとの可逆成績係数を積分する必要があり，最小仕事は T0ΔS−Q で与えられる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "冷凍機",
+   "成績係数",
+   "最小仕事",
+   "エントロピー"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-142",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "燃焼生成物から取り出せる最大仕事",
+  "topic": "燃焼生成物から取り出せる最大仕事",
+  "statement": {
+   "tex": "燃料 $1\\ \\mathrm{kg}$ を燃やすと $Q=4.4\\times10^7\\ \\mathrm J$ の熱が出て，燃焼生成物（全熱容量 $C$，一定）を環境温度 $T_0=300\\ \\mathrm K$ から $T_{\\mathrm{ad}}=2300\\ \\mathrm K$ まで加熱する．この高温の生成物を熱源とし，環境を低温熱源として可逆機関を運転し，生成物が $T_0$ に戻るまで仕事を取り出す．\n\\begin{enumerate}\n\\item $C$ を求め，取り出せる最大仕事 $W_{\\max}$ を $Q,\\ C,\\ T_0,\\ T_{\\mathrm{ad}}$ で表せ．\n\\item $W_{\\max}$ と $W_{\\max}/Q$ の数値を求め，$T_{\\mathrm{ad}}$ と $T_0$ の間の Carnot 効率と比べよ．\n\\item 環境へ捨てられる熱量を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $C=2.2\\times10^4\\ \\mathrm{J/K}$，$W_{\\max}=Q-CT_0\\ln(T_{\\mathrm{ad}}/T_0)$　(2) $W_{\\max}\\approx3.06\\times10^7\\ \\mathrm J$，$W_{\\max}/Q\\approx0.69$（Carnot 効率 $0.87$ より小）　(3) $\\approx1.34\\times10^7\\ \\mathrm J$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $C=Q/(T_{\\mathrm{ad}}-T_0)=4.4\\times10^7/2000=2.2\\times10^4\\ \\mathrm{J/K}$．生成物が温度 $T$ から $dT$ 冷えるとき可逆機関は $C\\,dT(1-T_0/T)$ の仕事をするから\n\\[W_{\\max}=\\int_{T_0}^{T_{\\mathrm{ad}}}C\\left(1-\\frac{T_0}{T}\\right)dT=Q-CT_0\\ln\\frac{T_{\\mathrm{ad}}}{T_0}.\\]\n(2) $CT_0\\ln(2300/300)=2.2\\times10^4\\times300\\times2.037=1.344\\times10^7\\ \\mathrm J$ より $W_{\\max}\\approx3.06\\times10^7\\ \\mathrm J$，$W_{\\max}/Q\\approx0.69$．$T_{\\mathrm{ad}}$ と $T_0$ の間の Carnot 効率は $1-300/2300=0.87$ だが，生成物は冷えながら熱を渡すので最高温度での Carnot 効率は達成できない．\n\n(3) 捨てる熱は $Q-W_{\\max}=CT_0\\ln(T_{\\mathrm{ad}}/T_0)\\approx1.34\\times10^7\\ \\mathrm J$．これは生成物のエントロピー減少 $C\\ln(T_{\\mathrm{ad}}/T_0)$ をすべて環境に押しつけるのに必要な最小の熱である．"
+   }
+  ],
+  "idea": {
+   "tex": "燃料の熱は一定温度で供給されるのではなく生成物を加熱するので，最大仕事は Carnot 効率でなく Q−T0ΔS で決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "最大仕事",
+   "エクセルギー",
+   "燃焼",
+   "可逆機関"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-143",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "単一熱浴の不可逆サイクルと散逸仕事",
+  "topic": "単一熱浴の不可逆サイクルと散逸仕事",
+  "statement": {
+   "tex": "温度 $T_0$ の熱浴に接したシリンダー内に $n$ mol の理想気体があり，はじめ体積 $V_0$，圧力 $p_0$ の平衡状態にある．次のサイクルを行う．\n(i) 外圧を突然 $2p_0$ にし，その一定外圧のもとで気体を圧縮させて，体積 $V_0/2$，温度 $T_0$ の平衡状態にする．\n(ii) 熱浴に接したまま準静的・等温的に膨張させて，もとの状態に戻す．\n\\begin{enumerate}\n\\item 1 サイクルの間に気体が外からされた正味の仕事 $W_{\\mathrm{in}}$ を求めよ．\n\\item 全系（気体＋熱浴）のエントロピー生成 $\\Delta S_{\\mathrm{tot}}$ を求め，$W_{\\mathrm{in}}=T_0\\Delta S_{\\mathrm{tot}}$ が成り立つことを確かめよ．\n\\item 単一の熱浴と接してサイクルを行う任意の系について，外にする正味の仕事は $0$ 以下であり，$0$ となるのはサイクルが可逆な場合に限ることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $W_{\\mathrm{in}}=nRT_0(1-\\ln2)$　(2) $\\Delta S_{\\mathrm{tot}}=nR(1-\\ln2)$　(3) 証明（解説参照）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) (i) で外界がする仕事は $2p_0(V_0-V_0/2)=p_0V_0=nRT_0$．(ii) で気体が外にする仕事は $nRT_0\\ln2$．よって\n\\[W_{\\mathrm{in}}=nRT_0-nRT_0\\ln2=nRT_0(1-\\ln2)>0.\\]\n(2) (i) で気体のエントロピー変化は $-nR\\ln2$．始めと終わりの温度が等しく $\\Delta U=0$ なので，気体は熱 $nRT_0$ を熱浴に渡し，熱浴のエントロピーは $+nR$．(ii) は可逆なので全系のエントロピーは変わらない．よって\n\\[\\Delta S_{\\mathrm{tot}}=nR(1-\\ln2)>0,\\qquad T_0\\Delta S_{\\mathrm{tot}}=nRT_0(1-\\ln2)=W_{\\mathrm{in}}.\\]\n(3) 系はサイクルでもとに戻るので $\\Delta U=0$，$\\Delta S_{\\mathrm{sys}}=0$．系が外にする仕事を $W$，熱浴から吸収する熱を $Q$ とすると $W=Q$．熱浴のエントロピー変化は $-Q/T_0$ で，第二法則より $-Q/T_0\\ge0$．よって $W=Q\\le0$，等号は全エントロピーが変化しない，すなわち可逆サイクルの場合に限る．一般に $-W=T_0\\Delta S_{\\mathrm{tot}}$ であり，散逸した仕事はすべてエントロピー生成として熱浴に現れる．"
+   }
+  ],
+  "idea": {
+   "tex": "単一熱浴と接するサイクルの正味の仕事は −T0 S_gen であり，可逆なときだけ 0 になることを具体的な不可逆サイクルで示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "単一熱浴",
+   "Kelvinの原理",
+   "エントロピー生成",
+   "散逸"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-144",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "熱漏れのエントロピー生成と失われる仕事",
+  "topic": "熱漏れのエントロピー生成と失われる仕事",
+  "statement": {
+   "tex": "温度 $T_1=500\\ \\mathrm K$ の熱源から温度 $T_2=400\\ \\mathrm K$ の熱源へ，熱量 $Q=1000\\ \\mathrm J$ が熱伝導で直接流れた．環境の温度は $T_0=300\\ \\mathrm K$ である．\n\\begin{enumerate}\n\\item 全系のエントロピー変化 $\\Delta S$ を求めよ．\n\\item もし熱伝導の代わりに $T_1$ と $T_2$ の間で可逆機関を働かせていたら得られた仕事 $W_{12}$ を求めよ．\n\\item 環境を最終的な低温熱源として利用できる場合，熱量 $Q$ を温度 $T_1$ で持っているときと温度 $T_2$ で持っているときに取り出せる最大仕事の差 $W_{\\mathrm{lost}}$ を求め，$T_0\\Delta S$ と比べよ．(2) と (3) の値が異なる理由を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Delta S=0.50\\ \\mathrm{J/K}$　(2) $W_{12}=200\\ \\mathrm J$　(3) $W_{\\mathrm{lost}}=150\\ \\mathrm J=T_0\\Delta S$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Delta S=-\\dfrac{Q}{T_1}+\\dfrac{Q}{T_2}=-2.0+2.5=0.50\\ \\mathrm{J/K}>0$．\n\n(2) $W_{12}=Q(1-T_2/T_1)=1000\\times0.2=200\\ \\mathrm J$．\n\n(3) 温度 $T$ の熱 $Q$ から環境 $T_0$ を用いて得られる最大仕事は $Q(1-T_0/T)$．よって\n\\[W_{\\mathrm{lost}}=Q\\left(1-\\frac{T_0}{T_1}\\right)-Q\\left(1-\\frac{T_0}{T_2}\\right)=QT_0\\left(\\frac1{T_2}-\\frac1{T_1}\\right)=T_0\\Delta S=150\\ \\mathrm J.\\]\n両者の違いは次のように理解できる．熱伝導が起きた場合，$T_2$ に届いた $1000\\ \\mathrm J$ からは環境を使ってまだ $1000\\times(1-300/400)=250\\ \\mathrm J$ を取り出せる．一方，可逆機関を使った場合は $200\\ \\mathrm J$ に加え，$T_2$ に捨てた $800\\ \\mathrm J$ から $200\\ \\mathrm J$，合計 $400\\ \\mathrm J=Q(1-T_0/T_1)$ が得られる．差は $400-250=150\\ \\mathrm J$ である．$W_{12}=200\\ \\mathrm J$ は $T_2$ を最低温度とみなしたときの損失で，$T_2$ に捨てた熱がまだ持つ仕事能力を無視している．真に失われる仕事は利用可能な最低温度 $T_0$ を用いた $T_0\\Delta S$（Gouy–Stodola の定理）である．"
+   }
+  ],
+  "idea": {
+   "tex": "熱漏れで失われる仕事は「どの温度を最終的な熱だめとするか」に依存し，真の損失は環境温度とエントロピー生成の積 T0ΔS になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱伝導",
+   "エントロピー生成",
+   "エクセルギー",
+   "Gouy-Stodolaの定理"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-145",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 30,
+  "theme": "T-S図上のOttoサイクル",
+  "topic": "T-S図上のOttoサイクル",
+  "statement": {
+   "tex": "1 mol の理想気体（$C_V=\\tfrac52R$，$\\gamma=1.4$）が，断熱圧縮 1$\\to$2，等積加熱 2$\\to$3，断熱膨張 3$\\to$4，等積冷却 4$\\to$1 からなる Otto サイクルを行う．温度・エントロピー図（縦軸 $T$，横軸 $S$）で考える．\n\\begin{enumerate}\n\\item $T$-$S$ 図上で等積線と等圧線はそれぞれどのような曲線になるか．同じ点を通る等積線と等圧線の傾き $dT/dS$ の比を求めよ．\n\\item $T_1=300\\ \\mathrm K$，圧縮比 $V_1/V_2=8$，$T_3=1500\\ \\mathrm K$ のとき，$T_2$，$T_4$ を求めよ．\n\\item $T$-$S$ 図で囲まれる面積として 1 サイクルの正味の仕事を計算し，効率を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) ともに指数曲線 $T\\propto e^{S/C}$（等積は $C=C_V$，等圧は $C=C_p$），傾きの比（等積／等圧）$=\\gamma$　(2) $T_2\\approx689\\ \\mathrm K$，$T_4\\approx653\\ \\mathrm K$　(3) $W\\approx9.52\\ \\mathrm{kJ}$，$\\eta\\approx0.565$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 等積では $dS=C_VdT/T$ より $T=T_a\\exp[(S-S_a)/C_V]$，等圧では $dS=C_pdT/T$ より $T=T_a\\exp[(S-S_a)/C_p]$．いずれも下に凸の指数曲線で，傾きはそれぞれ $T/C_V$，$T/C_p$．比は $C_p/C_V=\\gamma$ で，等積線の方が急である．断熱線は $S=$ 一定の鉛直線．\n\n(2) $TV^{\\gamma-1}=$ 一定より $T_2=300\\times8^{0.4}\\approx689.2\\ \\mathrm K$，$T_4=1500\\times8^{-0.4}\\approx652.9\\ \\mathrm K$．\n\n(3) $T$-$S$ 図の囲む面積は $\\oint T\\,dS$ で正味の吸収熱＝正味の仕事．等積加熱で $\\int T\\,dS=C_V(T_3-T_2)$，等積冷却で $-C_V(T_4-T_1)$ なので\n\\[W=C_V\\{(T_3-T_2)-(T_4-T_1)\\}=20.79\\times(810.8-352.9)\\approx9.52\\times10^3\\ \\mathrm J.\\]\n効率は $\\eta=1-\\dfrac{T_4-T_1}{T_3-T_2}=1-8^{-0.4}\\approx0.565$．$T$-$S$ 図では 2 本の鉛直線と 2 本の等積指数曲線で囲まれた領域となり，Carnot サイクルの長方形との比較から効率が Carnot 効率 $1-T_1/T_3=0.8$ より小さいことが一目でわかる．"
+   }
+  ],
+  "idea": {
+   "tex": "T-S 図では等積・等圧線が指数曲線（傾き比 γ）となり，囲む面積が仕事になることを Otto サイクルで具体化する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "T-S図",
+   "Ottoサイクル",
+   "エントロピー",
+   "理想気体"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-146",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 30,
+  "theme": "水蒸気を氷に吹き込むときのエントロピー増加",
+  "topic": "水蒸気を氷に吹き込むときのエントロピー増加",
+  "statement": {
+   "tex": "断熱容器の中に $0\\ {}^\\circ\\mathrm C$ の氷があり，そこへ $100\\ {}^\\circ\\mathrm C$，1 気圧の水蒸気 $10.0\\ \\mathrm g$ を吹き込んで，全体を平衡にする．水の気化熱 $2.26\\times10^6\\ \\mathrm{J/kg}$，融解熱 $3.34\\times10^5\\ \\mathrm{J/kg}$，水の比熱 $4186\\ \\mathrm{J/(kg\\cdot K)}$ とし，容器の熱容量は無視する．$0\\ {}^\\circ\\mathrm C=273.15\\ \\mathrm K$ とする．\n\\begin{enumerate}\n\\item 氷が十分多いとき，融ける氷の質量を求めよ．\n\\item (1) の場合の全系のエントロピー変化を求めよ．\n\\item 氷が $50.0\\ \\mathrm g$ しかないとき，最終温度と全系のエントロピー変化を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 約 $80.2\\ \\mathrm g$　(2) $\\Delta S\\approx+24.4\\ \\mathrm{J/K}$　(3) 約 $40.2\\ {}^\\circ\\mathrm C$（$313.3\\ \\mathrm K$），$\\Delta S\\approx+22.0\\ \\mathrm{J/K}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 水蒸気が凝縮して $0\\ {}^\\circ\\mathrm C$ の水になるまでに出す熱は $0.010\\times2.26\\times10^6+0.010\\times4186\\times100=2.679\\times10^4\\ \\mathrm J$．融ける氷は $2.679\\times10^4/3.34\\times10^5\\approx0.0802\\ \\mathrm{kg}=80.2\\ \\mathrm g$．\n\n(2) 水蒸気側：$-\\dfrac{2.26\\times10^4}{373.15}-0.010\\times4186\\ln\\dfrac{373.15}{273.15}=-60.57-13.06=-73.63\\ \\mathrm{J/K}$．氷側：$+\\dfrac{2.679\\times10^4}{273.15}=+98.06\\ \\mathrm{J/K}$．合計 $\\Delta S\\approx+24.4\\ \\mathrm{J/K}$．\n\n(3) 氷を全部融かすのに $0.050\\times3.34\\times10^5=1.67\\times10^4\\ \\mathrm J$ で，(1) の熱より小さいので全部融け，最終温度 $T_f>273.15\\ \\mathrm K$．熱の収支\n\\[0.010\\{2.26\\times10^6+4186(373.15-T_f)\\}=0.050\\{3.34\\times10^5+4186(T_f-273.15)\\}\\]\nから $T_f\\approx313.3\\ \\mathrm K$（$40.2\\ {}^\\circ\\mathrm C$）．エントロピー変化は\n\\[-\\frac{2.26\\times10^4}{373.15}+0.010\\times4186\\ln\\frac{T_f}{373.15}+\\frac{1.67\\times10^4}{273.15}+0.050\\times4186\\ln\\frac{T_f}{273.15}\\approx+22.0\\ \\mathrm{J/K}.\\]\nどちらも正であり，過程が不可逆であることを示す．エントロピーは状態量なので，各部分を可逆過程（凝縮・冷却・融解・加熱）で置き換えて計算できる．"
+   }
+  ],
+  "idea": {
+   "tex": "相変化を含む断熱混合のエントロピー変化を，各部分を可逆過程に置き換えて計算し，氷の量で最終状態が変わる場合分けを扱う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "エントロピー",
+   "相変化",
+   "潜熱",
+   "混合",
+   "不可逆過程"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-147",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 30,
+  "theme": "一定外圧での断熱不可逆変化のエントロピー",
+  "topic": "一定外圧での断熱不可逆変化のエントロピー",
+  "statement": {
+   "tex": "断熱壁のシリンダー内に 1 mol の単原子理想気体（$C_V=\\tfrac32R$）が圧力 $p_1$，温度 $T_1$ で平衡にある．ピストンにかかる外圧を突然 $p_2=xp_1$ に変え，その一定外圧のもとで新しい平衡状態に達させる．\n\\begin{enumerate}\n\\item 最終温度 $T_2$ を $T_1$ と $x$ で表せ．\n\\item 気体のエントロピー変化 $\\Delta S$ を $x$ の関数として表し，$x=2$ と $x=1/2$ の場合の値を求めよ．\n\\item $x\\neq1$ ならつねに $\\Delta S>0$ であることを示せ．また $x\\to\\infty$ のとき，$T_2/T_1$ の振る舞いを同じ圧力比の可逆断熱圧縮と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T_2=T_1\\dfrac{C_V+xR}{C_p}=T_1\\dfrac{3+2x}{5}$　(2) $\\Delta S=R\\left[\\tfrac52\\ln\\dfrac{3+2x}{5}-\\ln x\\right]$，$x=2$：$1.23\\ \\mathrm{J/K}$，$x=1/2$：$1.12\\ \\mathrm{J/K}$　(3) 証明（解説参照）；不可逆では $T_2\\propto x$，可逆では $T_2\\propto x^{2/5}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 断熱なので $\\Delta U=-p_2(V_2-V_1)$．$C_V(T_2-T_1)=-p_2\\left(\\dfrac{RT_2}{p_2}-\\dfrac{RT_1}{p_1}\\right)$ より $(C_V+R)T_2=(C_V+xR)T_1$，\n\\[T_2=T_1\\frac{C_V+xR}{C_p}=T_1\\frac{3+2x}{5}.\\]\n(2) 理想気体の $S(T,p)$ より $\\Delta S=C_p\\ln(T_2/T_1)-R\\ln x$：\n\\[\\Delta S=R\\left[\\frac52\\ln\\frac{3+2x}{5}-\\ln x\\right].\\]\n$x=2$：$T_2/T_1=1.4$，$\\Delta S=R(0.8412-0.6931)=0.1480R\\approx1.23\\ \\mathrm{J/K}$．$x=1/2$：$T_2/T_1=0.8$，$\\Delta S=R(-0.5579+0.6931)=0.1353R\\approx1.12\\ \\mathrm{J/K}$．\n\n(3) $g(x)=\\frac52\\ln\\frac{3+2x}{5}-\\ln x$ とおくと $g(1)=0$，$g'(x)=\\dfrac{5}{3+2x}-\\dfrac1x=\\dfrac{3(x-1)}{x(3+2x)}$．$x<1$ で減少，$x>1$ で増加なので $x=1$ が最小で，$x\\ne1$ なら $g(x)>0$．断熱系のエントロピーは不可逆変化で必ず増えるという第二法則の表れである．\n$x\\to\\infty$ で不可逆では $T_2/T_1\\approx\\frac25x$ と圧力比に比例して増えるが，可逆断熱圧縮では $T_2/T_1=x^{R/C_p}=x^{2/5}$．急激な圧縮はずっと強く気体を加熱する．"
+   }
+  ],
+  "idea": {
+   "tex": "一定外圧の断熱不可逆変化は圧縮でも膨張でもエントロピーを増やし，可逆断熱変化よりも終温度が高くなることを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "断熱変化",
+   "不可逆過程",
+   "エントロピー",
+   "理想気体"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-148",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 30,
+  "theme": "van der Waals気体のエントロピーと自由膨張",
+  "topic": "van der Waals気体のエントロピーと自由膨張",
+  "statement": {
+   "tex": "1 mol の van der Waals 気体 $p=\\dfrac{RT}{V-b}-\\dfrac{a}{V^2}$ の定積モル比熱 $C_V$ は一定とする．\n\\begin{enumerate}\n\\item Maxwell の関係式 $(\\partial S/\\partial V)_T=(\\partial p/\\partial T)_V$ を用いて，状態 $(T_1,V_1)$ から $(T_2,V_2)$ へのエントロピー変化を求めよ．また可逆断熱変化で成り立つ $T$ と $V$ の関係を求めよ．\n\\item 内部エネルギーが $U=C_VT-a/V+$ 定数 であることを用いて，断熱容器内で体積 $V_1$ から $V_2$ へ真空中に自由膨張させたときの最終温度 $T_2$ を求めよ．\n\\item $a=0.364\\ \\mathrm{Pa\\,m^6/mol^2}$，$b=4.27\\times10^{-5}\\ \\mathrm{m^3/mol}$，$C_V=3R$，$T_1=300\\ \\mathrm K$，$V_1=1.00\\times10^{-3}\\ \\mathrm{m^3}$，$V_2=2.00\\times10^{-3}\\ \\mathrm{m^3}$ のとき，$T_2$ と自由膨張によるエントロピー変化を求め，理想気体の場合と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Delta S=C_V\\ln\\dfrac{T_2}{T_1}+R\\ln\\dfrac{V_2-b}{V_1-b}$，$T(V-b)^{R/C_V}=$ 一定　(2) $T_2=T_1-\\dfrac{a}{C_V}\\left(\\dfrac1{V_1}-\\dfrac1{V_2}\\right)$　(3) $T_2\\approx292.7\\ \\mathrm K$，$\\Delta S\\approx5.33\\ \\mathrm{J/K}$（理想気体では $R\\ln2\\approx5.76\\ \\mathrm{J/K}$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(\\partial S/\\partial T)_V=C_V/T$，$(\\partial S/\\partial V)_T=(\\partial p/\\partial T)_V=R/(V-b)$ より\n\\[dS=C_V\\frac{dT}{T}+\\frac{R\\,dV}{V-b},\\qquad \\Delta S=C_V\\ln\\frac{T_2}{T_1}+R\\ln\\frac{V_2-b}{V_1-b}.\\]\n可逆断熱では $dS=0$ から $T(V-b)^{R/C_V}=$ 一定．引力定数 $a$ は現れない．\n\n(2) 自由膨張では $Q=0$，$W=0$ より $\\Delta U=0$：$C_VT_2-a/V_2=C_VT_1-a/V_1$，\n\\[T_2=T_1-\\frac{a}{C_V}\\left(\\frac1{V_1}-\\frac1{V_2}\\right)<T_1.\\]\n分子間引力に逆らって分子間距離が広がるため運動エネルギーが減り，温度が下がる．\n\n(3) $C_V=24.94\\ \\mathrm{J/(mol\\,K)}$，$1/V_1-1/V_2=500\\ \\mathrm{m^{-3}}$ より $T_2=300-0.364\\times500/24.94\\approx292.7\\ \\mathrm K$．\n\\[\\Delta S=24.94\\ln\\frac{292.70}{300}+8.314\\ln\\frac{1.9573}{0.9573}\\approx-0.614+5.946=5.33\\ \\mathrm{J/K}.\\]\n理想気体では温度が変わらず $\\Delta S=R\\ln2=5.76\\ \\mathrm{J/K}$．van der Waals 気体では排除体積 $b$ による体積項の増加と，冷却による温度項の減少が競合する．いずれにせよ $\\Delta S>0$ で，自由膨張は不可逆である．"
+   }
+  ],
+  "idea": {
+   "tex": "Maxwell の関係式で実在気体のエントロピーを求め，自由膨張での冷却（Joule 効果）とエントロピー増加を同時に評価する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "van der Waals気体",
+   "エントロピー",
+   "Maxwellの関係式",
+   "自由膨張",
+   "Joule効果"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-149",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 25,
+  "theme": "冷却・圧縮でのエントロピー減少と必要な仕事",
+  "topic": "冷却・圧縮でのエントロピー減少と必要な仕事",
+  "statement": {
+   "tex": "1 mol の空気（二原子理想気体，$C_V=\\tfrac52R$）が温度 $373.15\\ \\mathrm K$，体積 $1.00\\ \\mathrm L$ の状態から，温度 $273.15\\ \\mathrm K$ の状態へ移る．\n\\begin{enumerate}\n\\item 最終体積をいくらにすればエントロピー変化が $0$ になるか．\n\\item 最終体積が $0.500\\ \\mathrm L$ のときのエントロピー変化 $\\Delta S$ を求めよ．\n\\item (2) の変化を，温度 $273.15\\ \\mathrm K$ の熱浴とだけ熱をやりとりしながら起こさせるとき，気体に加える必要のある仕事の最小値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 約 $2.18\\ \\mathrm L$　(2) $\\Delta S\\approx-12.2\\ \\mathrm{J/K}$　(3) 約 $1.27\\times10^3\\ \\mathrm J$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Delta S=C_V\\ln(T_2/T_1)+R\\ln(V_2/V_1)=0$ より $V_2=V_1(T_1/T_2)^{C_V/R}=1.00\\times(373.15/273.15)^{2.5}\\approx2.18\\ \\mathrm L$．これは可逆断熱膨張で到達する体積である．\n\n(2) $\\Delta S=R\\left[\\tfrac52\\ln\\dfrac{273.15}{373.15}+\\ln0.5\\right]=8.314\\times(-0.7799-0.6931)\\approx-12.2\\ \\mathrm{J/K}$．\n\n(3) 気体が熱浴から吸収する熱を $Q$，された仕事を $W$ とする．$\\Delta U=W+Q$，第二法則 $\\Delta S-Q/T_0\\ge0$ より $Q\\le T_0\\Delta S$．よって\n\\[W\\ge\\Delta U-T_0\\Delta S.\\]\n$\\Delta U=\\tfrac52R(-100)=-2078.5\\ \\mathrm J$，$T_0\\Delta S=-3345\\ \\mathrm J$ なので $W_{\\min}\\approx1.27\\times10^3\\ \\mathrm J$．このとき気体は熱浴に $3345\\ \\mathrm J$ を捨てる．内部エネルギーは減るのに正の仕事が必要なのは，エントロピーを減らすために熱を捨てる必要があるからである．"
+   }
+  ],
+  "idea": {
+   "tex": "エントロピーが減る変化には熱の放出が必要で，単一熱浴のもとで必要な最小仕事は ΔU−T0ΔS（自由エネルギー変化）で与えられる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "エントロピー",
+   "理想気体",
+   "最小仕事",
+   "自由エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-150",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 30,
+  "theme": "ポリトロープ膨張のエントロピーと負の比熱",
+  "topic": "ポリトロープ膨張のエントロピーと負の比熱",
+  "statement": {
+   "tex": "$1$ mol の二原子理想気体（$C_V=\\tfrac52R$）が，$pV^n=$ 一定 のポリトロープ過程で体積を $V_0$ から $2V_0$ に準静的に膨張させる．\n\\begin{enumerate}\n\\item エントロピー変化 $\\Delta S$ を $n$ の関数として求めよ．$n=0$（等圧）の値を数値で示せ．\n\\item 膨張しながらエントロピーが減少する（熱を放出する）のはどのような $n$ の範囲か．\n\\item この過程のモル比熱 $C_n=\\dfrac{dQ}{dT}$ を求め，$1<n<\\gamma$ では負になることを示せ．$C_n<0$ が意味する状況を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Delta S=\\{C_V(1-n)+R\\}\\ln2$，$n=0$ で $\\tfrac72R\\ln2\\approx20.2\\ \\mathrm{J/K}$　(2) $n>\\gamma=1.4$　(3) $C_n=C_V-\\dfrac{R}{n-1}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $T\\propto pV\\propto V^{1-n}$ なので $T_2/T_1=2^{1-n}$．\n\\[\\Delta S=C_V\\ln\\frac{T_2}{T_1}+R\\ln2=\\{C_V(1-n)+R\\}\\ln2.\\]\n$n=0$ で $\\Delta S=C_p\\ln2=3.5\\times8.314\\times0.6931\\approx20.2\\ \\mathrm{J/K}$．\n\n(2) $\\Delta S<0 \\iff C_V(n-1)>R\\iff n>1+R/C_V=\\gamma=1.4$．$n=\\gamma$ は可逆断熱過程（$\\Delta S=0$）．$n>\\gamma$ では膨張による仕事以上に内部エネルギーが減り，熱を放出しなければならない．\n\n(3) $dQ=dU+p\\,dV=C_VdT+p\\,dV$．$pV=RT$ と $pV^n=$ 一定から $p\\,dV=-\\dfrac{R\\,dT}{n-1}$（$TV^{n-1}=$ 一定より $dV/V=-dT/((n-1)T)$）．よって\n\\[C_n=C_V-\\frac{R}{n-1}.\\]\n$1<n<\\gamma$ では $n-1<R/C_V$ なので $C_n<0$．これは気体が熱を吸収しているのに温度が下がる（膨張の仕事が吸収熱を上回る）状況を表す．$n\\to1$ で $C_n\\to-\\infty$（等温），$n=\\gamma$ で $C_n=0$（断熱）．"
+   }
+  ],
+  "idea": {
+   "tex": "ポリトロープ指数でエントロピー変化と比熱の符号が変わり，「吸熱しながら冷える」負の比熱の状況が現れることを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ポリトロープ過程",
+   "エントロピー",
+   "比熱",
+   "理想気体"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-151",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 30,
+  "theme": "同種・異種気体の拡散とGibbsのパラドックス",
+  "topic": "同種・異種気体の拡散とGibbsのパラドックス",
+  "statement": {
+   "tex": "等しい体積 $V$ の二つの容器がコックでつながれ，全体が温度 $T$ に保たれている．一方には理想気体 $n_1=1$ mol，他方には理想気体 $n_2=3$ mol が入っている．コックを開いて十分時間がたった後のエントロピー変化を考える．\n\\begin{enumerate}\n\\item 二つの気体が同種の場合のエントロピー変化 $\\Delta S_{\\mathrm{same}}$ を一般の $n_1,n_2$ と容器の体積 $V_1,V_2$ について求め，数値を求めよ．\n\\item 二つの気体が異種の場合のエントロピー変化 $\\Delta S_{\\mathrm{diff}}$ を同様に求めよ．\n\\item 同種の場合に $\\Delta S_{\\mathrm{same}}=0$ となる条件を求め，そのとき異種の場合との違いが何を意味するか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Delta S_{\\mathrm{same}}=R\\left[n_1\\ln\\dfrac{n_1(V_1+V_2)}{(n_1+n_2)V_1}+n_2\\ln\\dfrac{n_2(V_1+V_2)}{(n_1+n_2)V_2}\\right]\\approx4.35\\ \\mathrm{J/K}$　(2) $\\Delta S_{\\mathrm{diff}}=R\\left[n_1\\ln\\dfrac{V_1+V_2}{V_1}+n_2\\ln\\dfrac{V_1+V_2}{V_2}\\right]\\approx23.1\\ \\mathrm{J/K}$　(3) $n_1/V_1=n_2/V_2$（圧力が等しい）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "温度一定の理想気体では，$n$ mol のエントロピーは $nR\\ln(V/n)+n\\,s_0(T)$（示量性をもつ形）で表される．\n\n(1) 同種なら終状態は $n_1+n_2$ mol が体積 $V_1+V_2$ を占める．\n\\[\\Delta S_{\\mathrm{same}}=(n_1+n_2)R\\ln\\frac{V_1+V_2}{n_1+n_2}-n_1R\\ln\\frac{V_1}{n_1}-n_2R\\ln\\frac{V_2}{n_2}.\\]\nこれを整理すると答えの形になる．$V_1=V_2$，$n_1=1$，$n_2=3$ で $\\Delta S=R(\\ln\\tfrac12+3\\ln\\tfrac32)=0.523R\\approx4.35\\ \\mathrm{J/K}$．これは圧力差による気体の移動に伴うエントロピー増加である．\n\n(2) 異種なら各気体が独立に体積 $V_1+V_2$ へ膨張するので\n\\[\\Delta S_{\\mathrm{diff}}=n_1R\\ln\\frac{V_1+V_2}{V_1}+n_2R\\ln\\frac{V_1+V_2}{V_2}=4R\\ln2\\approx23.1\\ \\mathrm{J/K}.\\]\n(3) $\\Delta S_{\\mathrm{same}}$ は Gibbs の不等式（$\\sum x_i\\ln(x_i/y_i)\\ge0$）から非負で，$0$ となるのは $n_1/V_1=n_2/V_2$，すなわち両側の圧力（密度）が等しいときに限る．このときコックを開いても巨視的に何も変わらず $\\Delta S=0$ だが，異種気体では同じ条件でも $\\Delta S=R[n_1\\ln(1+V_2/V_1)+n_2\\ln(1+V_1/V_2)]>0$ となる．気体が「同種か異種か」という不連続な違いでエントロピー変化が不連続に変わること（Gibbs のパラドックス）は，同種粒子の区別不可能性を反映しており，エントロピーを示量的にする因子 $1/N!$ の起源となる．"
+   }
+  ],
+  "idea": {
+   "tex": "自由膨張のエントロピーを一般化し，同種と異種の気体の拡散で結果が不連続に異なる Gibbs のパラドックスを定量化する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "自由膨張",
+   "混合のエントロピー",
+   "Gibbsのパラドックス",
+   "理想気体"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-152",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 30,
+  "theme": "熱容量の異なる二物体：接触と可逆機関",
+  "topic": "熱容量の異なる二物体：接触と可逆機関",
+  "statement": {
+   "tex": "熱容量 $C_1$，$C_2$（一定）の二物体がそれぞれ温度 $T_1$，$T_2$ にある．外部とは断熱されている．\n\\begin{enumerate}\n\\item 二物体を直接接触させたときの最終温度 $T_m$ とエントロピー変化 $\\Delta S$ を求めよ．\n\\item 代わりに二物体の間で可逆機関を働かせ，温度が等しくなるまで仕事を取り出す．最終温度 $T_r$ と取り出せる仕事 $W$ を求めよ．\n\\item $C_1=C$，$C_2=2C$，$T_1=400\\ \\mathrm K$，$T_2=100\\ \\mathrm K$ のとき，$T_m$，$\\Delta S$，$T_r$，$W$ を求めよ．また一般に $T_r\\le T_m$ であることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T_m=\\dfrac{C_1T_1+C_2T_2}{C_1+C_2}$，$\\Delta S=C_1\\ln\\dfrac{T_m}{T_1}+C_2\\ln\\dfrac{T_m}{T_2}$　(2) $T_r=T_1^{C_1/(C_1+C_2)}T_2^{C_2/(C_1+C_2)}$，$W=C_1(T_1-T_r)+C_2(T_2-T_r)$　(3) $T_m=200\\ \\mathrm K$，$\\Delta S=C\\ln2$，$T_r\\approx158.7\\ \\mathrm K$，$W\\approx123.8C$（K 単位）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) エネルギー保存 $C_1(T_1-T_m)=C_2(T_m-T_2)$ より $T_m=\\dfrac{C_1T_1+C_2T_2}{C_1+C_2}$．\n\\[\\Delta S=C_1\\ln\\frac{T_m}{T_1}+C_2\\ln\\frac{T_m}{T_2}.\\]\n(2) 可逆機関では全エントロピーが変化しないので $C_1\\ln(T_r/T_1)+C_2\\ln(T_r/T_2)=0$，\n\\[T_r=T_1^{C_1/(C_1+C_2)}T_2^{C_2/(C_1+C_2)}\\]\n（重み付き幾何平均）．取り出した仕事は失われた内部エネルギー $W=C_1(T_1-T_r)+C_2(T_2-T_r)=(C_1+C_2)(T_m-T_r)$．\n\n(3) $T_m=(400+200)/3=200\\ \\mathrm K$，$\\Delta S=C\\ln\\tfrac12+2C\\ln2=C\\ln2$．$T_r=(400\\cdot100^2)^{1/3}\\approx158.7\\ \\mathrm K$，$W=3C(200-158.7)\\approx123.8\\,C$（$C$ を $\\mathrm{J/K}$ で表せば $W$ は J）．\n重み $w_i=C_i/(C_1+C_2)$ の相加平均と相乗平均の不等式（$\\ln$ の凹性）から $T_r\\le T_m$，等号は $T_1=T_2$ のとき．$W=(C_1+C_2)(T_m-T_r)\\ge0$ と整合する．等しい熱容量 $C_1=C_2$ では $T_m$ は算術平均，$T_r$ は幾何平均となる．"
+   }
+  ],
+  "idea": {
+   "tex": "直接接触（不可逆）と可逆機関で最終温度が算術平均と幾何平均に分かれ，その差が取り出せる仕事になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "エントロピー",
+   "熱平衡",
+   "可逆機関",
+   "最大仕事",
+   "相加相乗平均"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-153",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 30,
+  "theme": "T^3比熱の固体の熱接触と最大仕事",
+  "topic": "T^3比熱の固体の熱接触と最大仕事",
+  "statement": {
+   "tex": "低温の金属の熱容量が $C(T)=AT^3+\\gamma T$（$A,\\gamma>0$ は定数，体積変化は無視）で与えられる．\n\\begin{enumerate}\n\\item $T=0$ でのエントロピーを 0 として $S(T)$ を求めよ．また，もし $C(T)$ が $T\\to0$ で 0 でない定数に近づくとすると何が問題になるか述べよ．\n\\item 以下 $\\gamma=0$ とする．同じ固体 2 個を温度 $T_1,T_2$ で用意し，外部と断熱して直接接触させた．最終温度 $T_f$ とエントロピー増加 $\\Delta S$ を求めよ．\n\\item 代わりに 2 個の間で可逆熱機関を働かせ，両者が等温になるまで仕事を取り出した．最終温度 $T_r$ と取り出せる仕事 $W$ を求めよ．$T_1=10\\ \\mathrm K$，$T_2=20\\ \\mathrm K$ のとき $T_f,T_r$ と $\\Delta S/A$，$W/A$ を数値で示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $S=\\frac A3T^3+\\gamma T$；定数比熱なら $S\\propto\\ln T\\to-\\infty$　(2) $T_f=\\left(\\frac{T_1^4+T_2^4}2\\right)^{1/4}$，$\\Delta S=\\frac A3(2T_f^3-T_1^3-T_2^3)$　(3) $T_r=\\left(\\frac{T_1^3+T_2^3}2\\right)^{1/3}$，$W=\\frac A4(T_1^4+T_2^4-2T_r^4)$；$T_f\\approx17.07\\ \\mathrm K$，$T_r\\approx16.51\\ \\mathrm K$，$\\Delta S/A\\approx319\\ \\mathrm{K^3}$，$W/A\\approx5.35\\times10^3\\ \\mathrm{K^4}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $S(T)=\\displaystyle\\int_0^T\\frac{C(T')}{T'}dT'=\\int_0^T(AT'^2+\\gamma)dT'=\\frac A3T^3+\\gamma T$．$C\\to C_0\\neq0$ なら $\\int dT/T$ が $T\\to0$ で対数発散し，$S(0)$ が定義できない．第三法則と整合するには $C\\to0$ が必要である．\n\n(2) 内部エネルギー $U=\\int C\\,dT=\\frac A4T^4$．断熱接触では $U$ が保存されるので $2T_f^4=T_1^4+T_2^4$．\n\\[\n\\Delta S=\\frac A3\\left(2T_f^3-T_1^3-T_2^3\\right).\n\\]\n\n(3) 可逆過程では全エントロピーが保存されるので $2T_r^3=T_1^3+T_2^3$．取り出せる仕事はエネルギーの減少分：\n\\[\nW=\\frac A4\\left(T_1^4+T_2^4-2T_r^4\\right).\n\\]\n数値：$T_f=(8500)^{1/4}\\approx17.07\\ \\mathrm K$，$T_r=(4500)^{1/3}\\approx16.51\\ \\mathrm K$．$\\Delta S/A=\\frac13(2\\times4978-1000-8000)\\approx319\\ \\mathrm{K^3}$，$W/A=\\frac14(10000+160000-2\\times74296)\\approx5.35\\times10^3\\ \\mathrm{K^4}$．冪平均の不等式から $T_r<T_f$ であり，仕事を取り出した分だけ最終温度が低い．"
+   }
+  ],
+  "idea": {
+   "tex": "T^3 比熱ではエネルギー保存が 4 乗平均，エントロピー保存が 3 乗平均の温度を与え，その差が最大仕事になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "第三法則",
+   "デバイ比熱",
+   "エントロピー",
+   "最大仕事",
+   "熱接触"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-154",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 30,
+  "theme": "混合エントロピーと空気分離の最小仕事",
+  "topic": "混合エントロピーと空気分離の最小仕事",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 同温・同圧の理想気体 A（$N_A$ 個）と B（$N_B$ 個）を混合するときのエントロピー増加 $\\Delta S$ を，体積を $N=N_A+N_B$ 個の細胞に分けて分子を配置する数え上げと Stirling の公式から求めよ．$N$ を固定したとき $\\Delta S$ が最大となる組成と，そのときの値を答えよ．\n\\item 空気（$\\mathrm O_2$ のモル分率 $0.21$，残りを $\\mathrm N_2$ とする）$1\\ \\mathrm{mol}$ を $300\\ \\mathrm K$ で純粋な $\\mathrm O_2$ と $\\mathrm N_2$ に等温・等圧で完全分離するのに必要な最小仕事を求めよ．\n\\item 十分大量の空気から純粋な $\\mathrm O_2$ を $1\\ \\mathrm{mol}$ だけ取り出す（空気の組成は変わらない）場合の最小仕事を求め，(2) と比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Delta S=-k_B\\left(N_A\\ln\\frac{N_A}N+N_B\\ln\\frac{N_B}N\\right)$，最大は $N_A=N_B$ で $Nk_B\\ln2$　(2) 約 $1.28\\ \\mathrm{kJ}$　(3) $RT\\ln(1/0.21)\\approx3.89\\ \\mathrm{kJ}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 各細胞に分子 1 個を置く．分子を区別すると，混合前の配置数は $N_A!N_B!$，混合後は $N!$．\n\\[\n\\Delta S=k_B\\ln\\frac{N!}{N_A!N_B!}\\approx-k_B\\left(N_A\\ln\\frac{N_A}{N}+N_B\\ln\\frac{N_B}{N}\\right)\n\\]\n（$\\ln N!\\approx N\\ln N-N$）．$x=N_A/N$ として $-Nk_B[x\\ln x+(1-x)\\ln(1-x)]$ は $x=1/2$ で最大，値 $Nk_B\\ln2$．\n\n(2) 等温等圧での可逆な分離の最小仕事は $W=T(-\\Delta S_{\\rm 分離})=T\\Delta S_{\\rm 混合}$：\n\\[\nW=RT\\left(0.21\\ln\\frac1{0.21}+0.79\\ln\\frac1{0.79}\\right)=8.314\\times300\\times0.514\\approx1.28\\times10^3\\ \\mathrm J.\n\\]\n\n(3) 大量の空気中で $\\mathrm O_2$ の分圧は $0.21p$ のままなので，$1\\ \\mathrm{mol}$ の $\\mathrm O_2$ を分圧 $0.21p$ から $p$ へ等温圧縮する仕事に等しい：$W=RT\\ln\\dfrac1{0.21}\\approx3.89\\times10^3\\ \\mathrm J$．\n(2) は空気 1 mol（$\\mathrm O_2$ は 0.21 mol）の全分離の仕事で，$\\mathrm O_2$ 1 mol あたりに換算すると $1.28/0.21\\approx6.1\\ \\mathrm{kJ}$ になる．$\\mathrm N_2$ も純粋にする分だけ多く，(3) の方が $\\mathrm O_2$ 1 mol あたりの仕事は小さい．"
+   }
+  ],
+  "idea": {
+   "tex": "混合エントロピーは配置数の比の対数で，その T 倍が分離の最小仕事を与える．取り出し方によって必要仕事が変わる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "混合エントロピー",
+   "Boltzmannの原理",
+   "Stirlingの公式",
+   "最小仕事",
+   "空気分離"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-155",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 2,
+  "minutes": 30,
+  "theme": "自由膨張の逆過程の確率とゆらぎ",
+  "topic": "自由膨張の逆過程の確率とゆらぎ",
+  "statement": {
+   "tex": "体積 $V_B$ の容器に理想気体の分子 $N$ 個が一様に分布している．\n\\begin{enumerate}\n\\item すべての分子が同時に部分体積 $V_A$（$<V_B$）内に見いだされる確率 $P$ を求め，$V_A\\to V_B$ の自由膨張のエントロピー増加 $\\Delta S$ との間に $P=e^{-\\Delta S/k_B}$ の関係があることを示せ．\n\\item $N=100$，$V_A=V_B/2$ のとき $P$ を求めよ．配置が独立に毎秒 $10^{10}$ 回入れ替わるとすると，この状態が 1 回起こるまでの平均待ち時間は何年か．\n\\item $N=10^6$ のとき，左半分にある分子数 $n$ が $N/2$ から相対的に $1\\%$ 以上（$|n-N/2|\\ge0.01\\times N/2$）ずれる確率を正規近似で見積もれ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P=(V_A/V_B)^N$，$\\Delta S=Nk_B\\ln(V_B/V_A)$ より $P=e^{-\\Delta S/k_B}$　(2) $P\\approx7.9\\times10^{-31}$，約 $4\\times10^{12}$ 年　(3) $\\approx1.5\\times10^{-23}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 分子は独立に一様分布するので，1 個が $V_A$ にある確率は $V_A/V_B$，全体で $P=(V_A/V_B)^N$．自由膨張のエントロピー増加 $\\Delta S=Nk_B\\ln(V_B/V_A)$ より $e^{-\\Delta S/k_B}=(V_A/V_B)^N=P$．エントロピーが減る方向のゆらぎの確率は $e^{-\\Delta S/k_B}$ で抑えられる（Boltzmann の原理の逆読み）．\n\n(2) $P=2^{-100}\\approx7.9\\times10^{-31}$．平均待ち時間 $\\approx\\dfrac{1}{10^{10}P}\\approx1.3\\times10^{20}\\ \\mathrm s\\approx4\\times10^{12}$ 年（宇宙年齢の数百倍）．\n\n(3) $n$ は二項分布 $B(N,1/2)$ で，平均 $N/2$，標準偏差 $\\sigma=\\sqrt N/2=500$．ずれ $0.01\\times N/2=5000=10\\sigma$．\n\\[\nP(|n-N/2|\\ge10\\sigma)\\approx\\operatorname{erfc}\\left(\\frac{10}{\\sqrt2}\\right)\\approx1.5\\times10^{-23}.\n\\]\n相対ゆらぎは $1/\\sqrt N$ で小さくなり，巨視系では熱力学的な値からのずれは事実上観測されない．"
+   }
+  ],
+  "idea": {
+   "tex": "エントロピーを減らすゆらぎの確率は e^{-ΔS/k_B} であり，相対ゆらぎは 1/√N で消える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "自由膨張",
+   "Boltzmannの原理",
+   "ゆらぎ",
+   "二項分布",
+   "不可逆性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "TD-02-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -4759,6 +7644,622 @@
   }
  },
  {
+  "id": "TD-02-156",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 3,
+  "minutes": 30,
+  "theme": "放射様物質による温度目盛",
+  "topic": "放射様物質による温度目盛",
+  "statement": {
+   "tex": "ある物質の経験的温度 $\\theta$ と状態方程式が\n\\[ P=a\\theta^{n},\\qquad E=3PV \\]\nで与えられているとする（$a,n>0$ は定数，圧力は体積によらない）．この物質を作業物質として，温度 $\\theta_H$ と $\\theta_C$（$\\theta_H>\\theta_C$）の2つの熱浴の間で準静的カルノーサイクルを運転する．\n\\begin{enumerate}\n\\item 断熱過程で一定に保たれる $V$ と $\\theta$ の組合せを求めよ．\n\\item 高温側で吸収する熱 $Q_H$ と低温側に捨てる熱 $Q_C$ を求め，$Q_H/Q_C$ を $\\theta_H,\\theta_C$ で表せ．\n\\item 熱力学的温度 $T$ と $\\theta$ の関係を求めよ．また，同じ結論を $(\\partial E/\\partial V)_T=T(\\partial P/\\partial T)_V-P$ から導け．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $V\\theta^{3n/4}=$ 一定．\n(2) $Q_H=4a\\theta_H^n(V_2-V_1)$，$Q_C=4a\\theta_C^n(V_2-V_1)(\\theta_H/\\theta_C)^{3n/4}$，$Q_H/Q_C=(\\theta_H/\\theta_C)^{n/4}$．\n(3) $T\\propto\\theta^{n/4}$（すなわち $P\\propto T^4$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 断熱では $dE=-P\\,dV$．$E=3a\\theta^nV$ より\n\\[ 3a(n\\theta^{n-1}V\\,d\\theta+\\theta^n dV)=-a\\theta^n dV\\;\\Rightarrow\\;3n\\frac{d\\theta}{\\theta}=-4\\frac{dV}{V}, \\]\nよって $V\\theta^{3n/4}=$ 一定．\n\n(2) 等温（$\\theta$ 一定）では $P$ も一定．高温側で $V_1\\to V_2$ と膨張するとき $Q_H=\\Delta E+P\\Delta V=3a\\theta_H^n(V_2-V_1)+a\\theta_H^n(V_2-V_1)=4a\\theta_H^n(V_2-V_1)$．断熱膨張で $V_2\\to V_3=V_2(\\theta_H/\\theta_C)^{3n/4}$，低温側で $V_3\\to V_4$，断熱圧縮で $V_4\\to V_1$ に戻るので $V_4=V_1(\\theta_H/\\theta_C)^{3n/4}$．よって\n\\[ Q_C=4a\\theta_C^n(V_3-V_4)=4a\\theta_C^n\\left(\\frac{\\theta_H}{\\theta_C}\\right)^{3n/4}(V_2-V_1),\\qquad \\frac{Q_H}{Q_C}=\\left(\\frac{\\theta_H}{\\theta_C}\\right)^{n/4}. \\]\n\n(3) 熱力学温度はカルノーサイクルで $Q_H/Q_C=T_H/T_C$ により定義されるから $T\\propto\\theta^{n/4}$．別解：$E=3P(T)V$ を $(\\partial E/\\partial V)_T=T\\,dP/dT-P$ に代入すると $3P=T\\,dP/dT-P$，すなわち $dP/P=4\\,dT/T$ で $P\\propto T^4$．$P=a\\theta^n$ と比べて $T\\propto\\theta^{n/4}$．経験的温度の選び方によらず，$E=3PV$ の物質では必ずステファン＝ボルツマン則 $P\\propto T^4$ が出る．"
+   }
+  ],
+  "idea": {
+   "tex": "カルノーサイクルによる温度目盛の定義を，理想気体ではなく $E=3PV$ の物質で行うと，経験温度の冪 $n$ によらずステファン＝ボルツマン則が導かれる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "カルノーサイクル",
+   "熱力学温度",
+   "黒体放射",
+   "断熱過程"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-157",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ピストンで仕切った気体の加熱と供給熱の普遍性",
+  "topic": "ピストンで仕切った気体の加熱と供給熱の普遍性",
+  "statement": {
+   "tex": "断熱壁で囲まれた体積 $2V_0$ の容器が，自由に動くピストンで領域 A と B に仕切られている．はじめ両側に理想気体 $\\nu$ モルずつが圧力 $P_0$，体積 $V_0$，温度 $T_0$ で入っている．定積モル比熱 $C_V$ は一定で，比熱比を $\\gamma$ とする．A の中のヒーターでゆっくり熱を加え，両側の圧力を $kP_0$（$k>1$）にする．\n\\begin{enumerate}\n\\item ピストンが断熱的な場合，ヒーターが加えた熱 $Q$ を求め，それが $\\gamma$ によらないことを示せ．\n\\item $\\gamma=5/3$，$k=8$ のとき，A, B の最終温度と全系のエントロピー変化を $T_0$，$\\nu C_V$ を単位として有効数字3桁で求めよ．\n\\item ピストンが熱をよく通す（両側は常に同温）場合，最終状態の温度と全エントロピー変化を求め，(2) と比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $Q=2\\nu C_VT_0(k-1)$ (2) $T_A=13.7T_0$，$T_B=2.30T_0$，$\\Delta S=2.98\\,\\nu C_V$ (3) $T=kT_0$，$\\Delta S=2\\nu C_V\\ln k=4.16\\,\\nu C_V$（$k=8$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 全系の内部エネルギーは理想気体で $U=\\nu C_V(T_A+T_B)=\\frac{C_V}{R}(P_AV_A+P_BV_B)$．両側の圧力は等しく $P$ で，$V_A+V_B=2V_0$ は一定なので $U=\\frac{C_V}{R}\\cdot2V_0P$．外部への仕事はなく，$Q=\\Delta U=\\frac{C_V}{R}2V_0(k-1)P_0=2\\nu C_VT_0(k-1)$．これは $\\gamma$ にも，ピストンが熱を通すかどうかにもよらない．\n(2) B は準静的断熱圧縮：$V_B=k^{-1/\\gamma}V_0=8^{-3/5}V_0=0.2872V_0$，$T_B=k^{1-1/\\gamma}T_0=8^{2/5}T_0=2.297T_0$．A：$V_A=2V_0-V_B=1.7128V_0$，$T_A=kV_A/V_0\\cdot T_0=13.70T_0$（検算：$T_A+T_B-2T_0=14T_0=2(k-1)T_0$）．B のエントロピーは不変．$R=(\\gamma-1)C_V=\\frac23C_V$ として\n\\[ \\Delta S=\\nu C_V\\ln\\frac{T_A}{T_0}+\\nu R\\ln\\frac{V_A}{V_0}=\\nu C_V\\left[\\ln13.70+\\tfrac23\\ln1.7128\\right]=2.98\\,\\nu C_V. \\]\n(3) 両側が同温 $T$ で圧力も等しいので体積も等しく $V_A=V_B=V_0$．$P\\cdot2V_0=2\\nu RT$ より $T=kT_0$．両側とも等積で温度が $k$ 倍なので $\\Delta S=2\\nu C_V\\ln k=4.16\\,\\nu C_V$．同じ熱量を加えても，熱伝導のある場合の方がエントロピー増加が大きい（(2) では B が断熱的に可逆圧縮され，エントロピーを得ないため）．"
+   }
+  ],
+  "idea": {
+   "tex": "容器全体の体積一定・圧力一様から U は P だけで決まり，供給熱は γ や仕切りの性質によらないが，エントロピー変化は過程に依存する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "理想気体",
+   "断熱圧縮",
+   "ピストン",
+   "エントロピー",
+   "内部エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-158",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 3,
+  "minutes": 30,
+  "theme": "等圧＝等温となる作業物質の熱機関",
+  "topic": "等圧＝等温となる作業物質の熱機関",
+  "statement": {
+   "tex": "ヘルムホルツ自由エネルギーが $F(T,V)=-gT^aV$（$g>0$，$a>1$）で与えられる作業物質を考える（$a=4$ は黒体放射，$a=5/2$ は凝縮相の理想ボース気体に相当する）．\n\\begin{enumerate}\n\\item 圧力 $P$，エントロピー $S$，内部エネルギー $E$，エンタルピー $H$ を求めよ．この物質では等圧線と等温線が一致すること，$C_P$ が発散することを示し，断熱線が $PV^\\gamma=$ 一定となる $\\gamma$ を求めよ．\n\\item 次のサイクルを考える：状態1 $(T_1,V_1)$ から体積一定で $T_2=rT_1$（$r>1$）まで加熱（1→2），断熱膨張で温度 $T_1$ まで（2→3），等圧圧縮で状態1へ戻る（3→1）．効率 $\\eta$ を $a,r$ で表せ．\n\\item $\\eta$ が同じ最高・最低温度のカルノー効率より小さいことを示し，$r=1+\\delta$（$\\delta\\ll1$）での $\\eta$ を $\\delta^2$ の次数まで求めよ．$a=4$，$r=2$ での値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P=gT^a$，$S=agT^{a-1}V$，$E=(a-1)gT^aV$，$H=agT^aV$；$P$ が $T$ のみの関数なので等圧＝等温，$C_P=\\infty$；$\\gamma=\\dfrac{a}{a-1}$．　(2) $\\eta=1-\\dfrac{a(r^{a-1}-1)}{(a-1)(r^a-1)}$．　(3) 証明（解説参照），$\\eta\\simeq\\dfrac\\delta2+\\dfrac{(a-5)\\delta^2}{12}$；$a=4,r=2$ で $\\eta=17/45\\approx0.378$（カルノー $0.5$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $P=-(\\partial F/\\partial V)_T=gT^a$，$S=-(\\partial F/\\partial T)_V=agT^{a-1}V$，$E=F+TS=(a-1)gT^aV$，$H=E+PV=agT^aV$．$P$ は $T$ だけの関数なので，$P$ 一定なら $T$ 一定（1次相転移の共存線上の系と同様）．等圧下で熱を加えても温度が上がらず体積だけが変わるので $C_P=T(\\partial S/\\partial T)_P=\\infty$．断熱線では $T^{a-1}V=$ 一定，$T\\propto P^{1/a}$ を代入して $P^{(a-1)/a}V=$ 一定，すなわち $PV^{a/(a-1)}=$ 一定，$\\gamma=a/(a-1)$．\n(2) 1→2（定積）：$C_V=T(\\partial S/\\partial T)_V=a(a-1)gT^{a-1}V$ より\n\\[ Q_h=\\int_{T_1}^{T_2}C_VdT=(a-1)gV_1(T_2^a-T_1^a). \\]\n2→3 は断熱，3→1 は等圧＝温度 $T_1$ の等温圧縮で，放出熱は\n\\[ Q_c=T_1(S_3-S_1)=T_1(S_2-S_1)=agV_1T_1(T_2^{a-1}-T_1^{a-1}). \\]\nよって\n\\[ \\eta=1-\\frac{Q_c}{Q_h}=1-\\frac{a(r^{a-1}-1)}{(a-1)(r^a-1)}. \\]\n(3) 1→2 では $T\\le T_2$ なので $Q_h=\\int T\\,dS<T_2(S_2-S_1)$，一方 $Q_c=T_1(S_2-S_1)$．よって $\\eta<1-T_1/T_2$．展開：$r^{a-1}-1=(a-1)\\delta+\\binom{a-1}{2}\\delta^2+\\binom{a-1}{3}\\delta^3$，$r^a-1=a\\delta+\\binom a2\\delta^2+\\binom a3\\delta^3$ を代入して整理すると\n\\[ \\eta=\\frac{\\delta}{2}+\\frac{(a-5)}{12}\\delta^2+O(\\delta^3). \\]\nカルノー効率 $1-1/r=\\delta-\\delta^2+\\cdots$ の約半分である（熱を平均温度 $\\approx(T_1+T_2)/2$ で受け取るため）．$a=4$，$r=2$：$\\eta=1-\\dfrac{4\\times7}{3\\times15}=\\dfrac{17}{45}\\approx0.378$．"
+   }
+  ],
+  "idea": {
+   "tex": "$P$ が温度だけの関数となる作業物質では等圧過程が等温過程に一致し，サイクルの放熱がカルノー的になるため効率が閉じた形で求まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱機関",
+   "効率",
+   "カルノーサイクル",
+   "黒体放射",
+   "ボース凝縮"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-159",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 3,
+  "minutes": 30,
+  "theme": "T–S 平面のべき曲線をもつ放射機関",
+  "topic": "T–S 平面のべき曲線をもつ放射機関",
+  "statement": {
+   "tex": "作業物質を黒体放射（エネルギー密度 $u=a_rT^4$，圧力 $P=u/3$）とするサイクルを考える．状態1 $(T_1,S_1)$ から $T$–$S$ 平面上の曲線 $T=T_1(S/S_1)^\\kappa$（$\\kappa>0$）に沿って温度 $T_2=\\tau T_1$（$\\tau>1$）の状態2まで変化し（1→2），断熱変化で温度 $T_1$ に戻り（2→3），等温変化で状態1へ戻る（3→1）．\n\\begin{enumerate}\n\\item 1→2 に沿った体積と圧力の比 $V_2/V_1$，$P_2/P_1$ を $\\tau,\\kappa$ で表せ．1→2 が定積過程となる $\\kappa$ を求めよ．\n\\item 効率 $\\eta$ を $\\tau,\\kappa$ で表せ．\n\\item $\\kappa\\to0$ と $\\kappa\\to\\infty$ の極限での $\\eta$ を求めよ．$\\tau=2$ のとき，$\\kappa=1$，$\\kappa=1/3$ の値と両極限の値を求め，カルノー効率と比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $V_2/V_1=\\tau^{(1-3\\kappa)/\\kappa}$，$P_2/P_1=\\tau^4$；$\\kappa=1/3$．　(2) $\\eta=1-\\dfrac{(\\kappa+1)(\\sigma-1)}{\\sigma^{\\kappa+1}-1}$，$\\sigma=\\tau^{1/\\kappa}$．　(3) $\\kappa\\to0$：$1-1/\\tau$（カルノー），$\\kappa\\to\\infty$：$1-\\dfrac{\\ln\\tau}{\\tau-1}$．$\\tau=2$：$\\kappa=1$ で $1/3$，$\\kappa=1/3$ で $17/45\\approx0.378$，$\\kappa\\to\\infty$ で $0.307$，カルノー $0.5$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 黒体放射のエントロピーは $S=\\frac43a_rVT^3$．1→2 で $S_2/S_1=\\sigma=\\tau^{1/\\kappa}$，$V\\propto S/T^3$ より\n\\[ \\frac{V_2}{V_1}=\\sigma\\tau^{-3}=\\tau^{(1-3\\kappa)/\\kappa},\\qquad \\frac{P_2}{P_1}=\\tau^4. \\]\n$\\kappa=1/3$ で定積（$\\kappa<1/3$ なら加熱しつつ膨張，$\\kappa>1/3$ なら圧縮）．$\\kappa=1$ では $V_2/V_1=\\tau^{-2}$．\n(2) 吸熱は 1→2 のみ：\n\\[ Q_h=\\int_{S_1}^{S_2}T\\,dS=\\frac{T_1S_1}{\\kappa+1}(\\sigma^{\\kappa+1}-1). \\]\n放熱は 3→1 の等温過程で $Q_c=T_1(S_2-S_1)=T_1S_1(\\sigma-1)$．よって $\\eta=1-\\dfrac{(\\kappa+1)(\\sigma-1)}{\\sigma^{\\kappa+1}-1}$．なお $\\sigma^{\\kappa+1}=\\tau\\sigma$ である．\n(3) $\\kappa\\to0$：$\\sigma\\to\\infty$ で $\\eta\\to1-\\dfrac{\\sigma}{\\tau\\sigma}=1-\\dfrac1\\tau$．エントロピーの大部分を温度 $T_2$ 近くで受け取るのでカルノー効率に近づく．$\\kappa\\to\\infty$：$\\sigma-1\\simeq\\ln\\tau/\\kappa$，$\\sigma^{\\kappa+1}-1=\\tau\\sigma-1\\to\\tau-1$ より $\\eta\\to1-\\dfrac{\\ln\\tau}{\\tau-1}$．このときの吸熱は $\\int T\\,dS$ で $T$ が $T_1$ から $T_2$ まで $\\ln T$ について一様に分布するのと同等である．\n$\\tau=2$：$\\kappa=1$ では $\\sigma=2$，$\\eta=1-\\frac{2\\cdot1}{3}=\\frac13$．$\\kappa=1/3$ では $\\sigma=8$，$\\eta=1-\\dfrac{(4/3)\\cdot7}{15}=\\dfrac{17}{45}\\approx0.378$．$\\kappa\\to\\infty$ で $1-\\ln2\\approx0.307$．すべてカルノー効率 $0.5$ より小さく，$\\kappa$ が小さいほど高効率である．"
+   }
+  ],
+  "idea": {
+   "tex": "$T$–$S$ 平面上の加熱経路の形を1パラメータで変えて，熱を受け取る平均温度の違いが効率を決めることを黒体放射サイクルで定量的に見る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱機関",
+   "黒体放射",
+   "T-S線図",
+   "カルノー効率",
+   "エントロピー"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-160",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 3,
+  "minutes": 35,
+  "theme": "多数の熱源で加熱冷却する物体のClausius和",
+  "topic": "多数の熱源で加熱冷却する物体のClausius和",
+  "statement": {
+   "tex": "熱容量 $C$（一定）の物体を温度 $T_1$ から $T_2\\ (>T_1)$ まで加熱し，再び $T_1$ に戻すサイクルを考える．温度差を $N$ 等分し $\\Delta=(T_2-T_1)/N$ とする．加熱では物体を温度 $T_1+k\\Delta$（$k=1,2,\\dots,N$）の熱源に順に接触させて平衡にし，冷却では温度 $T_2-k\\Delta$（$k=1,2,\\dots,N$）の熱源に順に接触させる．\n\\begin{enumerate}\n\\item $N=1$ のとき，Clausius 和 $\\displaystyle\\sum_i\\frac{Q_i}{T_i}$（$Q_i$ は物体が熱源 $T_i$ から受け取る熱）を求めよ．\n\\item 一般の $N$ について Clausius 和を閉じた形で求め，それが負で $N\\to\\infty$ で 0 に近づくことを示せ．\n\\item $C=1.00\\times10^3\\ \\mathrm{J/K}$，$T_1=300\\ \\mathrm{K}$，$T_2=400\\ \\mathrm{K}$ のとき，$N=1$ と $N=10$ についてサイクル 1 回あたりの宇宙全体のエントロピー増加を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-\\dfrac{C(T_2-T_1)^2}{T_1T_2}$　(2) $-\\dfrac{C(T_2-T_1)^2}{N\\,T_1T_2}$　(3) $N=1$：$83.3\\ \\mathrm{J/K}$，$N=10$：$8.33\\ \\mathrm{J/K}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 加熱：熱源 $T_2$ から $C(T_2-T_1)$，冷却：熱源 $T_1$ から $-C(T_2-T_1)$．\n\\[ \\sum\\frac{Q}{T}=\\frac{C(T_2-T_1)}{T_2}-\\frac{C(T_2-T_1)}{T_1}=-\\frac{C(T_2-T_1)^2}{T_1T_2}<0. \\]\n(2) 各段で物体が受け取る熱は $\\pm C\\Delta$．加熱の和は $C\\Delta\\sum_{k=1}^N\\dfrac{1}{T_1+k\\Delta}$，冷却の和は $-C\\Delta\\sum_{k=1}^N\\dfrac{1}{T_2-k\\Delta}=-C\\Delta\\sum_{j=0}^{N-1}\\dfrac{1}{T_1+j\\Delta}$．差をとると $j=1,\\dots,N-1$ の項が打ち消し合い\n\\[ \\sum\\frac{Q}{T}=C\\Delta\\left(\\frac1{T_2}-\\frac1{T_1}\\right)=-\\frac{C(T_2-T_1)^2}{N\\,T_1T_2}. \\]\n常に負（Clausius の不等式）で，$N\\to\\infty$ で 0（準静的・可逆の極限で等号）．\n\n(3) 物体は元に戻るので宇宙のエントロピー変化は熱源の変化 $-\\sum Q/T$ に等しい．$N=1$：$\\dfrac{10^3\\times100^2}{300\\times400}=83.3\\ \\mathrm{J/K}$．$N=10$：$8.33\\ \\mathrm{J/K}$．"
+   }
+  ],
+  "idea": {
+   "tex": "有限温度差の熱接触を含むサイクルでは Clausius 和が負で，その大きさは熱源数 N に反比例し，N→∞ で可逆（等号）に近づく．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Clausiusの不等式",
+   "エントロピー生成",
+   "可逆過程",
+   "熱源"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-161",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 3,
+  "minutes": 30,
+  "theme": "経験温度から熱力学温度を再構成",
+  "topic": "経験温度から熱力学温度を再構成",
+  "statement": {
+   "tex": "ある気体について，経験温度 $\\theta$ を用いて測ったところ，状態方程式が $pV=nR\\,\\theta^2/\\theta_0$（$\\theta_0$ は正の定数）であり，また Joule の自由膨張実験から内部エネルギーは体積によらない（$(\\partial U/\\partial V)_\\theta=0$）ことがわかった．熱力学温度 $T$ は $\\theta$ の単調増加関数 $T=\\varphi(\\theta)$ であるとする．\n\\begin{enumerate}\n\\item 熱力学の関係式 $(\\partial U/\\partial V)_T=T(\\partial p/\\partial T)_V-p$ を $\\theta$ を用いて書き直し，$\\varphi(\\theta)$ が満たす微分方程式を導け．\n\\item $\\varphi(\\theta)$ を求めよ．ただし水の三重点で $\\theta=\\theta_{\\mathrm t}$ のとき $T=273.16\\ \\mathrm K$ とする．\n\\item この気体の状態方程式を熱力学温度 $T$ で書き直すと，どのような形になるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{\\varphi}{\\varphi'}\\left(\\dfrac{\\partial p}{\\partial\\theta}\\right)_V-p=0$，すなわち $\\dfrac{\\varphi'}{\\varphi}=\\dfrac{2}{\\theta}$　(2) $T=273.16\\,\\mathrm{K}\\times(\\theta/\\theta_{\\mathrm t})^2$　(3) $pV=\\dfrac{nR\\theta_{\\mathrm t}^2}{(273.16\\,\\mathrm K)\\,\\theta_0}\\,T$（$T$ に比例する理想気体型）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $V$ 一定で $(\\partial p/\\partial T)_V=(\\partial p/\\partial\\theta)_V/\\varphi'(\\theta)$，また $T$ 一定と $\\theta$ 一定は同じ条件である．したがって\n\\[\\left(\\frac{\\partial U}{\\partial V}\\right)_\\theta=\\frac{\\varphi(\\theta)}{\\varphi'(\\theta)}\\left(\\frac{\\partial p}{\\partial\\theta}\\right)_V-p=0.\\]\n$(\\partial p/\\partial\\theta)_V=2nR\\theta/(\\theta_0V)$，$p=nR\\theta^2/(\\theta_0V)$ を代入すると\n\\[\\frac{\\varphi}{\\varphi'}\\cdot\\frac{2nR\\theta}{\\theta_0V}=\\frac{nR\\theta^2}{\\theta_0V}\\ \\Longrightarrow\\ \\frac{\\varphi'}{\\varphi}=\\frac{2}{\\theta}.\\]\n(2) 積分して $\\ln\\varphi=2\\ln\\theta+$ 定数，$\\varphi=c\\,\\theta^2$．三重点の条件から $c=273.16\\,\\mathrm K/\\theta_{\\mathrm t}^2$．よって $T=273.16\\,\\mathrm K\\,(\\theta/\\theta_{\\mathrm t})^2$．\n\n(3) $\\theta^2=\\theta_{\\mathrm t}^2T/273.16\\,\\mathrm K$ を代入すると $pV=\\dfrac{nR\\theta_{\\mathrm t}^2}{273.16\\,\\mathrm K\\,\\theta_0}\\,T$ となり，熱力学温度に比例する．すなわちこの気体は実は理想気体で，経験温度 $\\theta$ が熱力学温度の平方根に比例する目盛りだったことがわかる．このように「状態方程式」と「$U$ が $V$ によらないこと」の二つの実験事実から，熱力学温度を経験温度の目盛りと無関係に再構成できる．特に $pV\\propto\\theta$ なら $\\varphi\\propto\\theta$ となり，理想気体温度と熱力学温度は一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "エネルギー方程式を経験温度で書き直すと，熱力学温度と経験温度の関係が微分方程式として決まる（理想気体温度＝熱力学温度の一般化）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱力学温度",
+   "経験温度",
+   "エネルギー方程式",
+   "理想気体温度計"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-162",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 3,
+  "minutes": 30,
+  "theme": "仕事なしで氷を作る吸収式冷凍機の限界",
+  "topic": "仕事なしで氷を作る吸収式冷凍機の限界",
+  "statement": {
+   "tex": "1 気圧のもとで，$100\\ {}^\\circ\\mathrm C$ の水蒸気が凝縮する高温部（$373.15\\ \\mathrm K$），$0\\ {}^\\circ\\mathrm C$ の水が凍る低温部（$273.15\\ \\mathrm K$），$30\\ {}^\\circ\\mathrm C$ の外気（$303.15\\ \\mathrm K$）の三つの熱源がある．外部から仕事を加えずに，高温部から熱を受け取り低温部から熱を汲み出し，外気に熱を捨てる装置（吸収式冷凍機）を考える．水の気化熱を $2.26\\times10^6\\ \\mathrm{J/kg}$，融解熱を $3.34\\times10^5\\ \\mathrm{J/kg}$ とする．\n\\begin{enumerate}\n\\item 高温部から受け取る熱 $Q_h$ と低温部から汲み出す熱 $Q_c$ の比の上限 $Q_c/Q_h$ を三つの温度で表せ．\n\\item 水蒸気 $1\\ \\mathrm{kg}$ が凝縮するごとに作られる氷の最大量を求めよ．\n\\item このとき外気に捨てられる熱を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{Q_c}{Q_h}\\le\\dfrac{1-T_a/T_h}{T_a/T_c-1}$　(2) 約 $11.6\\ \\mathrm{kg}$　(3) 約 $6.12\\times10^6\\ \\mathrm J$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 外気に捨てる熱を $Q_a$ とすると，エネルギー保存 $Q_a=Q_h+Q_c$，第二法則（装置はサイクル）\n\\[-\\frac{Q_h}{T_h}-\\frac{Q_c}{T_c}+\\frac{Q_a}{T_a}\\ge0.\\]\n$Q_a$ を消去して $Q_h\\left(\\dfrac1{T_a}-\\dfrac1{T_h}\\right)\\ge Q_c\\left(\\dfrac1{T_c}-\\dfrac1{T_a}\\right)$，すなわち\n\\[\\frac{Q_c}{Q_h}\\le\\frac{1-T_a/T_h}{T_a/T_c-1}.\\]\nこれは $T_h$ と $T_a$ の間の Carnot 機関の仕事で $T_c$ から $T_a$ への可逆冷凍機を動かした場合に一致する．\n\n(2) 右辺は $\\dfrac{1-0.8124}{1.1098-1}=\\dfrac{0.1876}{0.1098}\\approx1.708$．$Q_h=2.26\\times10^6\\ \\mathrm J$ なので $Q_c\\le3.86\\times10^6\\ \\mathrm J$，氷は最大 $3.86\\times10^6/3.34\\times10^5\\approx11.6\\ \\mathrm{kg}$．\n\n(3) $Q_a=Q_h+Q_c\\approx6.12\\times10^6\\ \\mathrm J$．"
+   }
+  ],
+  "idea": {
+   "tex": "三熱源の可逆装置ではエネルギー保存とエントロピー収支だけで仕事なしの冷凍性能の上限が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "吸収式冷凍機",
+   "三熱源",
+   "Carnot",
+   "潜熱"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-163",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 3,
+  "minutes": 35,
+  "theme": "最大出力時の効率（Curzon–Ahlborn）",
+  "topic": "最大出力時の効率（Curzon–Ahlborn）",
+  "statement": {
+   "tex": "温度 $T_h$ と $T_c\\ (<T_h)$ の熱源の間で定常的に働く熱機関を考える．作業物質は内部で可逆的に働くが，その高温側の温度は $T_h'\\ (<T_h)$，低温側の温度は $T_c'\\ (>T_c)$ であり，熱源とのやりとりは熱伝達によって $\\dot Q_h=K(T_h-T_h')$，$\\dot Q_c=K(T_c'-T_c)$（$K$ は正の定数）の割合で起こる．\n\\begin{enumerate}\n\\item 作業物質の内部可逆性から $\\dot Q_h,\\ \\dot Q_c,\\ T_h',\\ T_c'$ の間に成り立つ関係を書き，全系の単位時間あたりのエントロピー生成 $\\dot S_{\\mathrm{gen}}$ を $\\dot Q_h,\\dot Q_c,T_h,T_c$ で表せ．\n\\item 出力 $P=\\dot Q_h-\\dot Q_c$ を最大にする条件を求め，そのときの効率が $\\eta^*=1-\\sqrt{T_c/T_h}$ となることを示せ．\n\\item $T_h=600\\ \\mathrm K$，$T_c=300\\ \\mathrm K$ のとき，$\\eta^*$，$T_h'$，$T_c'$ を求め，Carnot 効率と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dot Q_h/T_h'=\\dot Q_c/T_c'$，$\\dot S_{\\mathrm{gen}}=\\dot Q_c/T_c-\\dot Q_h/T_h$　(2) $T_h'=\\sqrt{T_h}\\,\\dfrac{\\sqrt{T_h}+\\sqrt{T_c}}{2}$ など，$\\eta^*=1-\\sqrt{T_c/T_h}$　(3) $\\eta^*\\approx0.293$，$T_h'\\approx512\\ \\mathrm K$，$T_c'\\approx362\\ \\mathrm K$（Carnot 効率 $0.5$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 作業物質は 1 サイクルでもとに戻り内部で可逆なので $\\dot Q_h/T_h'=\\dot Q_c/T_c'$．熱源のエントロピー変化率から\n\\[\\dot S_{\\mathrm{gen}}=\\frac{\\dot Q_c}{T_c}-\\frac{\\dot Q_h}{T_h}>0.\\]\n(2) $x=T_h'$，$y=T_c'$ とおくと，$\\dot Q_h/x=\\dot Q_c/y$ より $\\dfrac{T_h-x}{x}=\\dfrac{y-T_c}{y}$，すなわち $\\dfrac{T_h}{x}+\\dfrac{T_c}{y}=2$．出力は $P=K(T_h-x)-K(y-T_c)=K(T_h+T_c-x-y)$ なので，拘束 $T_h/x+T_c/y=2$ のもとで $x+y$ を最小化すればよい．Lagrange の未定乗数法で $1=\\lambda T_h/x^2$，$1=\\lambda T_c/y^2$ より $x/y=\\sqrt{T_h/T_c}$．拘束に代入して\n\\[x=\\frac{\\sqrt{T_h}(\\sqrt{T_h}+\\sqrt{T_c})}{2},\\qquad y=\\frac{\\sqrt{T_c}(\\sqrt{T_h}+\\sqrt{T_c})}{2}.\\]\n効率は内部の Carnot 効率 $\\eta^*=1-y/x=1-\\sqrt{T_c/T_h}$ で，$K$ によらない．\n\n(3) $\\eta^*=1-\\sqrt{0.5}\\approx0.293$．$\\sqrt{600}=24.49$，$\\sqrt{300}=17.32$ より $T_h'=24.49\\times41.81/2\\approx512\\ \\mathrm K$，$T_c'=17.32\\times41.81/2\\approx362\\ \\mathrm K$．Carnot 効率 $0.5$ は可逆（無限にゆっくり，出力 0）の極限でしか実現できず，有限の出力を得るには熱伝達の温度差によるエントロピー生成が避けられない．"
+   }
+  ],
+  "idea": {
+   "tex": "熱源と作業物質の間の有限な温度差によるエントロピー生成を許すと，最大出力時の効率は 1−√(Tc/Th) となり Carnot 効率より小さい．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Curzon-Ahlborn効率",
+   "有限時間熱力学",
+   "エントロピー生成",
+   "最大出力"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-164",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 3,
+  "minutes": 30,
+  "theme": "多数の熱源で加熱して可逆に近づける",
+  "topic": "多数の熱源で加熱して可逆に近づける",
+  "statement": {
+   "tex": "熱容量 $C$（一定）の物体を温度 $T_1$ から $T_2\\ (>T_1)$ まで加熱する．\n\\begin{enumerate}\n\\item 温度 $T_2$ の熱源一つに接触させて加熱する場合の全系のエントロピー生成 $S_{\\mathrm{gen}}^{(1)}$ を求め，正であることを示せ．\n\\item $T_1$ と $T_2$ の間を $N$ 等分した温度 $T_k=T_1+k\\Delta T$（$\\Delta T=(T_2-T_1)/N$，$k=1,\\dots,N$）の熱源に順に接触させて加熱する．$N\\gg1$ のとき全エントロピー生成が\n\\[S_{\\mathrm{gen}}^{(N)}\\simeq\\frac{C(T_2-T_1)^2}{2N\\,T_1T_2}\\]\nとなることを示せ．\n\\item $T_1=300\\ \\mathrm K$，$T_2=400\\ \\mathrm K$ のとき，$S_{\\mathrm{gen}}^{(1)}/C$ と $N=100$ のときの $S_{\\mathrm{gen}}^{(N)}/C$ の近似値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $S_{\\mathrm{gen}}^{(1)}=C\\left[\\ln\\dfrac{T_2}{T_1}-\\dfrac{T_2-T_1}{T_2}\\right]>0$　(2) 証明（解説参照）　(3) $3.77\\times10^{-2}$，$4.17\\times10^{-4}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 物体のエントロピー変化は $C\\ln(T_2/T_1)$，熱源は熱 $C(T_2-T_1)$ を失い $-C(T_2-T_1)/T_2$．\n\\[S_{\\mathrm{gen}}^{(1)}=C\\left[\\ln\\frac{T_2}{T_1}-1+\\frac{T_1}{T_2}\\right].\\]\n$u=T_1/T_2\\in(0,1)$ とおくと $f(u)=-\\ln u-1+u$ は $f(1)=0$，$f'(u)=1-1/u<0$ なので $f(u)>0$．\n\n(2) $k$ 番目の段階での生成は $C\\left[\\ln\\dfrac{T_k}{T_{k-1}}-\\dfrac{\\Delta T}{T_k}\\right]$．$x=\\Delta T/T_k$ とおくと $\\ln\\dfrac{T_k}{T_{k-1}}=-\\ln(1-x)=x+\\dfrac{x^2}2+O(x^3)$ なので，各段は $\\dfrac C2\\dfrac{\\Delta T^2}{T_k^2}$ が主要項．和を積分で近似して\n\\[S_{\\mathrm{gen}}^{(N)}\\simeq\\frac{C\\Delta T}{2}\\sum_k\\frac{\\Delta T}{T_k^2}\\simeq\\frac{C\\Delta T}{2}\\int_{T_1}^{T_2}\\frac{dT}{T^2}=\\frac{C(T_2-T_1)^2}{2NT_1T_2}.\\]\n$N\\to\\infty$ で $0$ となり，無限に多くの熱源を使う準静的加熱は可逆過程となる．\n\n(3) $S_{\\mathrm{gen}}^{(1)}/C=\\ln(4/3)-0.25\\approx0.0377$．$N=100$ では $100^2/(2\\times100\\times300\\times400)\\approx4.17\\times10^{-4}$（厳密な和は $4.163\\times10^{-4}$）．"
+   }
+  ],
+  "idea": {
+   "tex": "有限個の熱源による段階的加熱のエントロピー生成は 1/N で減少し，準静的極限で可逆過程に近づくことを定量化する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "エントロピー",
+   "熱容量",
+   "準静的過程",
+   "エントロピー生成"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-165",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 3,
+  "minutes": 35,
+  "theme": "直線経路で吸熱から放熱に変わる点",
+  "topic": "直線経路で吸熱から放熱に変わる点",
+  "statement": {
+   "tex": "1 mol の単原子理想気体を，$p$-$V$ 図上の状態 A $(3p_0,\\ V_0)$ から状態 B $(p_0,\\ 3V_0)$ まで，$p$-$V$ 図上の直線に沿って準静的に変化させる．\n\\begin{enumerate}\n\\item 理想気体のエントロピーを $p$ と $V$ の関数として表し，A$\\to$B の $\\Delta S$ を求めよ．\n\\item 経路上で，気体が熱を吸収する区間と放出する区間の境目の体積 $V^*$ を求めよ．\n\\item 吸収する熱の総量と放出する熱の総量をそれぞれ $p_0V_0$ を単位として求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $S=C_V\\ln(pV^\\gamma)+$ 定数，$\\Delta S=R\\ln3$　(2) $V^*=\\tfrac52V_0$　(3) 吸収 $\\tfrac92p_0V_0$，放出 $\\tfrac12p_0V_0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $S=C_V\\ln T+R\\ln V+$ 定数 に $T=pV/R$ を代入して $S=C_V\\ln(pV^\\gamma)+$ 定数（$\\gamma=5/3$）．\n\\[\\Delta S=\\frac32R\\ln\\frac{p_0(3V_0)^{5/3}}{3p_0V_0^{5/3}}=\\frac32R\\cdot\\frac23\\ln3=R\\ln3.\\]\n(2) 直線は $p=4p_0-(p_0/V_0)V$．$dS\\propto\\dfrac{dp}{p}+\\gamma\\dfrac{dV}{V}$ で，$dp=-(p_0/V_0)dV$ なので\n\\[\\frac{dS}{dV}\\propto-\\frac{p_0/V_0}{p}+\\frac{\\gamma}{V},\\]\nこれが 0 となるのは $\\gamma p=(p_0/V_0)V$．直線の式と連立して $\\gamma(4p_0-p_0V/V_0)=p_0V/V_0$，$V^*=\\dfrac{4\\gamma}{1+\\gamma}V_0=\\dfrac52V_0$．$V<V^*$ で $dS>0$（吸熱），$V>V^*$ で $dS<0$（放熱）．この点で経路は断熱線に接する．\n\n(3) $V^*$ で $p=\\tfrac32p_0$，$pV=\\tfrac{15}4p_0V_0$．A$\\to V^*$：$\\Delta U=\\tfrac32(\\tfrac{15}4-3)p_0V_0=\\tfrac98p_0V_0$，仕事は台形の面積 $\\tfrac12(3+\\tfrac32)\\cdot\\tfrac32p_0V_0=\\tfrac{27}8p_0V_0$．吸収熱 $=\\tfrac98+\\tfrac{27}8=\\tfrac92p_0V_0$．\nA$\\to$B 全体では $pV$ が等しいので $\\Delta U=0$，仕事 $=\\tfrac12(3+1)\\cdot2\\,p_0V_0=4p_0V_0$，正味の吸収熱 $4p_0V_0$．よって放出熱は $\\tfrac92-4=\\tfrac12p_0V_0$．A と B は同じ温度だが，途中で温度は最大になり，終盤は放熱しながら膨張する．"
+   }
+  ],
+  "idea": {
+   "tex": "p と V の関数としてのエントロピーを使うと，直線経路が断熱線に接する点で吸熱と放熱が入れ替わることがわかる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "エントロピー",
+   "理想気体",
+   "p-V図",
+   "断熱線",
+   "熱量"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-166",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 3,
+  "minutes": 35,
+  "theme": "ファンデルワールス気体のカルノーサイクル：断熱線 T(3v−1)^{1/3} = 一定と効率 1/3",
+  "topic": "ファンデルワールス気体のカルノーサイクル：断熱線 T(3v−1)^{1/3} = 一定と効率 1/3",
+  "statement": {
+   "tex": "換算変数でファンデルワールス気体（$c_v=3R$）のカルノーサイクルを考える．状態1：$T=1.5$，$v=1$；状態2：$T=1.5$，$v=2$；状態3,4 は $T=1$（臨界等温線）上．\n\\begin{enumerate}\n\\item 断熱線 $T(3v-1)^{R/c_v}=$ 一定を示せ．\n\\item $v_3$ と $v_4$ を求めよ．\n\\item 効率を求め，理想気体のカルノー効率と一致することを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $c_vdT+\\frac{RT}{v-b}dv=0$　(2) $v_3=5.958$，$v_4=2.583$　(3) $\\frac13$；$\\frac{3v_3-1}{3v_4-1}=\\frac{3v_2-1}{3v_1-1}=2.5$ で吸熱と放熱の比が $T$ の比"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $1.5^3\\cdot5=3v_3-1$，$1.5^3\\cdot2=3v_4-1$．"
+   }
+  ],
+  "idea": {
+   "tex": "カルノー効率は作業物質によらない．原題の手順を，具体的な体積の計算にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $v_3$：5.958 ; $v_4$：2.583\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "カルノーサイクル",
+   "ファンデルワールス気体",
+   "断熱過程",
+   "効率"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-167",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 3,
+  "minutes": 35,
+  "theme": "断熱消磁で 1 K から 0.16 K へ；カルノー冷凍で冷やす時間と総合の COP",
+  "topic": "断熱消磁で 1 K から 0.16 K へ；カルノー冷凍で冷やす時間と総合の COP",
+  "statement": {
+   "tex": "1 mol あたりのエントロピーが $s=s_0-\\frac{\\lambda+\\mu_0KH^2}{2T^2}$ の常磁性塩を考える．\n\\begin{enumerate}\n\\item $H_i$ から $0$ への断熱消磁の後の温度を求めよ．\n\\item $\\lambda=0.01$ J K/mol，$K=1.87\\times10^{-6}$ K m$^3$/mol，$H_i=4\\times10^5$ A/m，$T_i=1$ K の値を求めよ．\n\\item 熱容量 $C$ の物体を，一定の仕事率 $P$ のカルノー冷凍機（高温側 $T_h$）で $T_0$ から $T$ まで冷やす時間と，全体の COP を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T_f=T_i\\sqrt{\\frac\\lambda{\\lambda+\\mu_0KH_i^2}}$　(2) $0.16$ K　(3) $t=\\frac CP\\left[T_h\\ln\\frac{T_0}T-(T_0-T)\\right]$，$\\mathrm{COP}=\\frac{T_0-T}{T_h\\ln(T_0/T)-(T_0-T)}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $P\\,dt=-C\\left(\\frac{T_h}{T_c}-1\\right)dT_c$．$T_h=T_0=1$，$T=0.1$ で COP $=0.64$．"
+   }
+  ],
+  "idea": {
+   "tex": "磁場で整列したスピンのエントロピーを使って冷やす．原題のカルノーサイクルを，断熱消磁と冷却の時間にまとめた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "断熱消磁",
+   "常磁性塩",
+   "カルノー冷凍機",
+   "成績係数"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "TD-02-012",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -5004,6 +8505,57 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-02-168",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-33",
+  "level": 4,
+  "minutes": 45,
+  "theme": "熱音響機関：スタックを L/6 に置くと臨界温度差 √3(γ−1)T₀kℓ，効率 η = η_c τ_cr/τ",
+  "topic": "熱音響機関：スタックを L/6 に置くと臨界温度差 √3(γ−1)T₀kℓ，効率 η = η_c τ_cr/τ",
+  "statement": {
+   "tex": "両端を閉じた長さ $L$ の管の基本モード（$u=a\\sin kx\\cos\\omega t$，$k=\\pi/L$）の中に，幅 $\\ell$ の板の束を $x_0$ に置き，両端の温度差を $\\tau$ とする．熱の出入りは $\\frac{dQ}{dt}=-\\beta V_0(T_{st}-T_1)\\cos\\omega t$ とする．\n\\begin{enumerate}\n\\item 気体の温度振幅 $T_1(x)$ と，板が感じる温度振幅 $T_{st}$ を求めよ．\n\\item 臨界温度差 $\\tau_{cr}$ を一般の $x_0$ で求めよ．\n\\item 1周期の音響仕事 $W$ と輸送される熱 $Q$ を求め，効率が $\\eta=\\eta_c\\frac{\\tau_{cr}}{\\tau}$ となることを示せ．\n\\item 空気（$\\gamma=1.4$），$T_0=300$ K，$L=1$ m，$\\ell=2$ cm，$x_0=L/6$，$\\tau=40$ K の $\\tau_{cr}$ と $\\eta$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T_1=(\\gamma-1)T_0ak\\cos kx$，$T_{st}=\\frac{\\tau}{\\ell}a\\sin kx_0$　(2) $\\tau_{cr}=(\\gamma-1)T_0k\\ell\\cot kx_0$　(3) $W=\\frac{\\pi\\beta S}{\\omega}(\\gamma-1)ak\\cos kx_0\\,u_0(\\tau-\\tau_{cr})$，$Q=\\frac{\\pi\\beta Su_0^2}{\\omega\\ell}(\\tau-\\tau_{cr})$（$u_0=a\\sin kx_0$）　(4) $13.1$ K，$4.1$\\%（$L/4$ なら $7.5$ K）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) 熱による体積変化 $\\frac{\\gamma-1}{\\gamma p_0}dQ$ と圧力振幅 $\\gamma p_0ak\\cos kx_0$ から $\\oint p\\,dV$．比は $\\frac{\\tau_{cr}}{T_0}$，$\\eta_c\\approx\\frac\\tau{T_0}$．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\tau=\\tau_{cr}$ ではカルノー効率に近づくが仕事は $0$．原題の位置 $L/4$ を一般化した．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱音響",
+   "定在波",
+   "臨界温度勾配",
+   "効率"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
    "origin": "derived",
    "rights": "unverified"
   },

@@ -1336,6 +1336,363 @@
   }
  },
  {
+  "id": "NU-03-111",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 1,
+  "minutes": 20,
+  "theme": "連鎖崩壊の娘核最大と放射能平衡",
+  "topic": "連鎖崩壊の娘核最大と放射能平衡",
+  "statement": {
+   "tex": "核種 A（崩壊定数 $\\lambda_A$）が核種 B（崩壊定数 $\\lambda_B$）に崩壊し，B は安定核 C に崩壊する．$t=0$ で A のみが $N_0$ 個ある．\n\\begin{enumerate}\n\\item $N_B(t)$ を求め，$N_B$ が最大になる時刻 $t_{\\mathrm m}$ を求めよ．\n\\item 時刻 $t_{\\mathrm m}$ において A と B の放射能（単位時間当たりの崩壊数）が等しいことを示せ．\n\\item $\\lambda_B\\to\\lambda_A=\\lambda$ の極限で $N_B(t)$ と $t_{\\mathrm m}$，$N_B$ の最大値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $N_B=\\dfrac{\\lambda_AN_0}{\\lambda_B-\\lambda_A}(e^{-\\lambda_At}-e^{-\\lambda_Bt})$，$t_{\\mathrm m}=\\dfrac{\\ln(\\lambda_B/\\lambda_A)}{\\lambda_B-\\lambda_A}$　(2) 証明（解説参照）　(3) $N_B=\\lambda N_0te^{-\\lambda t}$，$t_{\\mathrm m}=1/\\lambda$，最大値 $N_0/e$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $\\dot N_B=\\lambda_AN_A-\\lambda_BN_B$，$N_A=N_0e^{-\\lambda_At}$．$N_B(0)=0$ の解は\n\\[ N_B=\\frac{\\lambda_AN_0}{\\lambda_B-\\lambda_A}\\left(e^{-\\lambda_At}-e^{-\\lambda_Bt}\\right). \\]\n$\\dot N_B=0$ より $\\lambda_Ae^{-\\lambda_At}=\\lambda_Be^{-\\lambda_Bt}$，$t_{\\mathrm m}=\\ln(\\lambda_B/\\lambda_A)/(\\lambda_B-\\lambda_A)$（$\\lambda_A\\gtrless\\lambda_B$ どちらでも正）．\n\\item $\\dot N_B=\\lambda_AN_A-\\lambda_BN_B=0$ そのものが，A の放射能 $\\lambda_AN_A$ と B の放射能 $\\lambda_BN_B$ が等しいことを意味する．\n\\item $\\lambda_B=\\lambda+\\delta$ として $\\delta\\to0$：$(e^{-\\lambda t}-e^{-(\\lambda+\\delta)t})/\\delta\\to te^{-\\lambda t}$ より $N_B=\\lambda N_0te^{-\\lambda t}$．$t_{\\mathrm m}=\\lim\\ln(1+\\delta/\\lambda)/\\delta=1/\\lambda$，最大値 $N_B(1/\\lambda)=N_0/e$．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "娘核数の極大は親と娘の放射能が一致する瞬間であり，崩壊定数が等しい極限は t e^{-λt} 型になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "放射性崩壊",
+   "連鎖崩壊",
+   "放射能平衡",
+   "微分方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-03-112",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 1,
+  "minutes": 20,
+  "theme": "2核種混合試料の減少率の時間変化",
+  "topic": "2核種混合試料の減少率の時間変化",
+  "statement": {
+   "tex": "半減期 $1000$ 年の核種 A と半減期 $100$ 年の核種 B を，はじめ等しい質量ずつ含む試料がある（崩壊生成物は試料から除かれ，A，B の合計質量 $m(t)$ を考える）．\n\\begin{enumerate}\n\\item はじめの 1 年あたりの相対減少率 $r(0)=-\\dfrac{1}{m}\\dfrac{dm}{dt}\\Big|_{t=0}$ を % で求めよ．\n\\item $r(t)$ は時間とともにどう変化し，$t\\to\\infty$ でどの値に近づくか．\n\\item B の質量が A の質量の $1\\%$ になるのは何年後か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.381\\,\\%/\\text{年}$　(2) 単調に減少し $\\lambda_A=0.0693\\,\\%/\\text{年}$ に近づく　(3) 約 $738$ 年後"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$\\lambda_A=\\ln2/1000=6.93\\times10^{-4}$，$\\lambda_B=\\ln2/100=6.93\\times10^{-3}$（年$^{-1}$），$m=m_0(e^{-\\lambda_At}+e^{-\\lambda_Bt})/2$．\n\n(1) $r(0)=(\\lambda_A+\\lambda_B)/2=3.81\\times10^{-3}$，すなわち $0.381\\,\\%$/年．\n\n(2) \\[r(t)=\\frac{\\lambda_Ae^{-\\lambda_At}+\\lambda_Be^{-\\lambda_Bt}}{e^{-\\lambda_At}+e^{-\\lambda_Bt}}\\]\nは崩壊定数の「質量重み付き平均」である．短寿命の B が先に減るので重みが A に移り，$r$ は単調に減少して $\\lambda_A=0.0693\\,\\%$/年 に近づく．（$dr/dt=-\\mathrm{Var}(\\lambda)\\le0$ で，重み付き分散が減少率を与える．）単一核種でなければ「一定の割合で減る」とはならない．\n\n(3) $e^{-(\\lambda_B-\\lambda_A)t}=0.01$ より $t=\\ln100/(6.24\\times10^{-3})=738$ 年．"
+   }
+  ],
+  "idea": {
+   "tex": "混合試料の見かけの減少率は崩壊定数の重み付き平均で，時間とともに長寿命成分の値へ移る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "半減期",
+   "崩壊定数",
+   "混合試料",
+   "減少率"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-03-113",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 1,
+  "minutes": 20,
+  "theme": "比放射能の公式と身近な放射能",
+  "topic": "比放射能の公式と身近な放射能",
+  "statement": {
+   "tex": "$N_A=6.022\\times10^{23}\\,\\mathrm{mol^{-1}}$，$1$ 年 $=3.156\\times10^7\\,\\mathrm s$，$1\\,\\mathrm{Ci}=3.7\\times10^{10}\\,\\mathrm{Bq}$ とする．\n\\begin{enumerate}\n\\item 質量数 $A$，半減期 $T$ の純粋な核種 $1\\,\\mathrm g$ の放射能（比放射能）を式で表し，$A$ と $T$ のどちらに強く依存するか述べよ．\n\\item ${}^{40}\\mathrm K$（半減期 $1.25\\times10^9$ 年）の比放射能を求めよ．人体が K を $140\\,\\mathrm g$ 含み，その $0.0117\\%$（原子数比）が ${}^{40}\\mathrm K$ であるとき，体内の ${}^{40}\\mathrm K$ の放射能を求めよ（K の原子量を 40 とみなしてよい）．\n\\item ${}^3\\mathrm H$（半減期 $12.3$ 年）$1\\,\\mathrm{Ci}$ の質量を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $a=\\dfrac{N_A\\ln2}{AT}$（$T$ に強く依存）　(2) $2.6\\times10^5\\,\\mathrm{Bq/g}$，約 $4.3\\times10^3\\,\\mathrm{Bq}$　(3) $1.0\\times10^{-4}\\,\\mathrm g$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $1\\,\\mathrm g$ 中の原子数 $N_A/A$，$\\lambda=\\ln2/T$ より $a=N_A\\ln2/(AT)$（$\\mathrm{Bq/g}$，$T$ は秒）．$A$ は高々 $1\\sim250$ 程度しか変わらないが，$T$ は何十桁も変わるので，比放射能はほぼ半減期で決まる．\n\n(2) $a=\\dfrac{6.022\\times10^{23}\\times0.693}{40\\times1.25\\times10^9\\times3.156\\times10^7}=2.6\\times10^5\\,\\mathrm{Bq/g}$．体内の ${}^{40}\\mathrm K$ は $140\\times1.17\\times10^{-4}=1.64\\times10^{-2}\\,\\mathrm g$ なので放射能は $4.3\\times10^3\\,\\mathrm{Bq}$．\n\n(3) $m=\\dfrac{3.7\\times10^{10}\\times3\\times12.3\\times3.156\\times10^7}{6.022\\times10^{23}\\times0.693}=1.0\\times10^{-4}\\,\\mathrm g$．半減期の短い核種ほど少量で強い放射能をもつ．"
+   }
+  ],
+  "idea": {
+   "tex": "比放射能は $N_A\\ln2/(AT)$ で，事実上半減期だけで桁が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "比放射能",
+   "キュリー",
+   "カリウム40",
+   "トリチウム"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-03-114",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 1,
+  "minutes": 20,
+  "theme": "4つの崩壊系列と天然に残る系列",
+  "topic": "4つの崩壊系列と天然に残る系列",
+  "statement": {
+   "tex": "$\\alpha$ 崩壊と $\\beta^\\pm$ 崩壊だけを考える．\n\\begin{enumerate}\n\\item ${}^{232}\\mathrm{Th}$，${}^{227}\\mathrm{Ac}$，${}^{233}\\mathrm U$，${}^{226}\\mathrm{Ra}$，${}^{209}\\mathrm{Bi}$，${}^{207}\\mathrm{Pb}$ をそれぞれ $A\\bmod4$ で分類し，同じ系列に属するものを組にせよ．\n\\item ${}^{232}\\mathrm{Th}$（$Z=90$）から ${}^{208}\\mathrm{Pb}$（$Z=82$）まで，${}^{237}\\mathrm{Np}$（$Z=93$）から ${}^{209}\\mathrm{Bi}$（$Z=83$）までの $\\alpha$ 崩壊，$\\beta^-$ 崩壊の回数を求めよ．\n\\item ${}^{237}\\mathrm{Np}$ の半減期を $2.14\\times10^6$ 年とする．地球誕生（$4.5\\times10^9$ 年前）時の量に対し，現在残っている割合の常用対数を求め，この系列が天然に見られない理由を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $4n$：${}^{232}$Th；$4n+1$：${}^{233}$U，${}^{209}$Bi；$4n+2$：${}^{226}$Ra；$4n+3$：${}^{227}$Ac，${}^{207}$Pb　(2) Th: $\\alpha$ 6 回，$\\beta^-$ 4 回；Np: $\\alpha$ 7 回，$\\beta^-$ 4 回　(3) $\\log_{10}\\approx-633$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $232=4\\cdot58$，$233=4\\cdot58+1$，$209=4\\cdot52+1$，$226=4\\cdot56+2$，$227=4\\cdot56+3$，$207=4\\cdot51+3$．$\\alpha$ 崩壊は $A$ を 4 減らし $\\beta$ 崩壊は $A$ を変えないので，$A\\bmod4$ が同じものだけが同じ系列になり得る：トリウム系列 $\\{{}^{232}\\mathrm{Th}\\}$，ネプツニウム系列 $\\{{}^{233}\\mathrm U,{}^{209}\\mathrm{Bi}\\}$，ウラン系列 $\\{{}^{226}\\mathrm{Ra}\\}$，アクチニウム系列 $\\{{}^{227}\\mathrm{Ac},{}^{207}\\mathrm{Pb}\\}$．\n\n(2) $\\alpha$ 回数 $n_\\alpha=\\Delta A/4$，$\\beta^-$ 回数は $Z$ の収支 $\\Delta Z=-2n_\\alpha+n_\\beta$ から．Th: $n_\\alpha=24/4=6$，$-8=-12+n_\\beta$ より $n_\\beta=4$．Np: $n_\\alpha=28/4=7$，$-10=-14+n_\\beta$ より $n_\\beta=4$．\n\n(3) 経過した半減期の数 $4.5\\times10^9/2.14\\times10^6=2103$．残存割合 $2^{-2103}$，$\\log_{10}=-2103\\times0.301=-633$．系列の最長寿命核でさえ地球の年齢に比べ非常に短いので，原始的に存在したものはすべて崩壊し尽くした．他の3系列は ${}^{232}\\mathrm{Th}$，${}^{238}\\mathrm U$，${}^{235}\\mathrm U$ という $10^9$ 年級の親核をもつので残っている．"
+   }
+  ],
+  "idea": {
+   "tex": "$A\\bmod4$ は崩壊で保存される不変量であり，系列の存続は親核の半減期と地球年齢の比で決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "崩壊系列",
+   "ネプツニウム系列",
+   "アルファ崩壊",
+   "ベータ崩壊"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-03-115",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 1,
+  "minutes": 20,
+  "theme": "核分裂と核融合の燃料あたりエネルギー比較",
+  "topic": "核分裂と核融合の燃料あたりエネルギー比較",
+  "statement": {
+   "tex": "${}^{235}\\mathrm U$ の 1 回の核分裂で $200\\,\\mathrm{MeV}$ が発生し，D+T→${}^4$He+n の $Q$ 値は $17.59\\,\\mathrm{MeV}$ とする．${}^2\\mathrm H=2.014$，${}^3\\mathrm H=3.016\\,\\mathrm u$，$N_A=6.022\\times10^{23}$，$1$ 年 $=3.156\\times10^7\\,\\mathrm s$．\n\\begin{enumerate}\n\\item ${}^{235}\\mathrm U$ $1\\,\\mathrm{kg}$ が全部核分裂したときのエネルギーを求めよ．\n\\item D と T の 1:1 混合燃料 $1\\,\\mathrm{kg}$ が全部反応したときのエネルギーを求め，(1) との比を求めよ．\n\\item 電気出力 $1\\,\\mathrm{GW}$，熱効率 $33\\%$ の原子力発電所が 1 年間運転するとき，核分裂する ${}^{235}\\mathrm U$ の質量を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $8.2\\times10^{13}\\,\\mathrm J$　(2) $3.4\\times10^{14}\\,\\mathrm J$，約 $4.1$ 倍　(3) 約 $1.2\\,\\mathrm t$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{1000}{235}\\times6.022\\times10^{23}\\times200\\times1.602\\times10^{-13}=8.2\\times10^{13}\\,\\mathrm J$．\n\n(2) 反応 1 回に質量 $5.030\\,\\mathrm u$ を消費：$\\dfrac{1000}{5.030}\\times6.022\\times10^{23}\\times17.59\\times1.602\\times10^{-13}=3.4\\times10^{14}\\,\\mathrm J$．比 $\\approx4.1$．1 回あたりのエネルギーは分裂の $1/11$ だが，1 核子あたりでは $17.6/5=3.5\\,\\mathrm{MeV}$ と分裂の $200/236=0.85\\,\\mathrm{MeV}$ の約 4 倍になる．\n\n(3) 必要な熱 $10^9/0.33\\times3.156\\times10^7=9.6\\times10^{16}\\,\\mathrm J$．$9.6\\times10^{16}/8.2\\times10^{13}=1.2\\times10^3\\,\\mathrm{kg}$．（石炭なら数百万トン規模．）"
+   }
+  ],
+  "idea": {
+   "tex": "燃料質量あたりで比べる量は1核子あたりの放出エネルギーで，核融合は核分裂の約4倍．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "核分裂",
+   "核融合",
+   "エネルギー密度",
+   "原子力発電"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-03-116",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 1,
+  "minutes": 20,
+  "theme": "原子炉の燃料消費とニュートリノ放出",
+  "topic": "原子炉の燃料消費とニュートリノ放出",
+  "statement": {
+   "tex": "熱出力 $3000\\,\\mathrm{MW}$ の原子炉を考える．1 回の核分裂で $200\\,\\mathrm{MeV}$ が発生し，平均 6 個の反電子ニュートリノが（破片の $\\beta^-$ 崩壊で）放出される．${}^{235}\\mathrm U$ は中性子を吸収すると $85.5\\%$ の確率で分裂し，残りは分裂せずに ${}^{236}\\mathrm U$ になる．$N_A=6.022\\times10^{23}$．\n\\begin{enumerate}\n\\item 毎秒の核分裂数を求めよ．\n\\item 1 日に消費される ${}^{235}\\mathrm U$ の質量（分裂しない捕獲を含む）を求めよ．\n\\item 毎秒放出される反ニュートリノの数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $9.4\\times10^{19}\\,\\mathrm{s^{-1}}$　(2) 約 $3.7\\,\\mathrm{kg}$　(3) $5.6\\times10^{20}\\,\\mathrm{s^{-1}}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $3\\times10^9/(200\\times1.602\\times10^{-13})=9.36\\times10^{19}\\,\\mathrm{s^{-1}}$．\n\n(2) 分裂する分 $9.36\\times10^{19}\\times86400\\times235/N_A=3.16\\times10^3\\,\\mathrm g$．吸収 1 回あたり分裂は $0.855$ 回なので消費量は $3.16/0.855=3.7\\,\\mathrm{kg}$．（「1 GW 日あたり約 1 kg 分裂」の経験則．）\n\n(3) $6\\times9.36\\times10^{19}=5.6\\times10^{20}\\,\\mathrm{s^{-1}}$．原子炉は強力な反ニュートリノ源であり，ニュートリノの発見（ライネス・コーワン）もこれを利用した．"
+   }
+  ],
+  "idea": {
+   "tex": "出力から分裂率が決まり，捕獲の分岐が燃料消費を増やす．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "原子炉",
+   "核分裂率",
+   "燃料消費",
+   "反ニュートリノ"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-03-117",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 1,
+  "minutes": 20,
+  "theme": "γ線遮蔽：鉛と鉄の比較",
+  "topic": "γ線遮蔽：鉛と鉄の比較",
+  "statement": {
+   "tex": "あるエネルギーの $\\gamma$ 線に対する線減弱係数が，鉛（密度 $11.35\\,\\mathrm{g/cm^3}$）で $0.667\\,\\mathrm{cm^{-1}}$，鉄（密度 $7.87\\,\\mathrm{g/cm^3}$）で $0.419\\,\\mathrm{cm^{-1}}$ である．細いビームを考え，散乱線の寄与（ビルドアップ）は無視する．\n\\begin{enumerate}\n\\item 鉛 $5\\,\\mathrm{cm}$ と鉄 $10\\,\\mathrm{cm}$ を重ねた遮蔽の透過率を求めよ．\n\\item 同じ透過率を鉄だけで得るのに必要な厚さを求めよ．\n\\item 両材料の質量減弱係数を求め，(1) と (2) の遮蔽の面密度（$\\mathrm{g/cm^2}$）を比べて，わかることを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $5.4\\times10^{-4}$　(2) $18.0\\,\\mathrm{cm}$　(3) 鉛 $0.0588$，鉄 $0.0532\\,\\mathrm{cm^2/g}$；面密度 $135$ と $141\\,\\mathrm{g/cm^2}$ でほぼ同じ"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $T=e^{-0.667\\times5-0.419\\times10}=e^{-7.525}=5.4\\times10^{-4}$．指数が加算的なので層の順序によらない．\n\n(2) $0.419x=7.525$ より $x=18.0\\,\\mathrm{cm}$．\n\n(3) $\\mu/\\rho$：鉛 $0.667/11.35=0.0588$，鉄 $0.419/7.87=0.0532\\,\\mathrm{cm^2/g}$．面密度：(1) $5\\times11.35+10\\times7.87=135\\,\\mathrm{g/cm^2}$，(2) $18.0\\times7.87=141\\,\\mathrm{g/cm^2}$．このエネルギー（1 MeV 付近）ではコンプトン散乱が主で，減弱は電子密度，すなわちほぼ質量に比例するため，物質による差は小さい．鉛の利点は主に「薄くできる」ことにある．"
+   }
+  ],
+  "idea": {
+   "tex": "減弱は指数の和で合成でき，コンプトン散乱主体の領域では質量減弱係数が物質によらずほぼ等しい．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 5.4*10^(-4)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ガンマ線",
+   "減弱係数",
+   "遮蔽",
+   "質量減弱係数"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "NU-03-009",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -4086,6 +4443,1132 @@
   }
  },
  {
+  "id": "NU-03-118",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 2,
+  "minutes": 20,
+  "theme": "ウラン同位体比による年代測定",
+  "topic": "ウラン同位体比による年代測定",
+  "statement": {
+   "tex": "現在の天然ウランの同位体比は ${}^{235}\\mathrm{U}/{}^{238}\\mathrm{U}=0.72/99.28$ である．半減期を $T_{235}=0.704\\,\\mathrm{Gyr}$，$T_{238}=4.468\\,\\mathrm{Gyr}$ とする．\n\\begin{enumerate}\n\\item $2.0\\,\\mathrm{Gyr}$ 前の同位体比 ${}^{235}\\mathrm{U}/{}^{238}\\mathrm{U}$ を求めよ．当時，軽水を減速材とする天然の核分裂連鎖反応が起こりえた理由を，現在の軽水炉燃料の濃縮度（約3〜5%）と比較して述べよ．\n\\item 超新星の速い中性子捕獲過程では，生成時の比が $1$ ではなく $1.65$ になると見積もられている．すべてのウランが一度に作られたと仮定して，その生成から現在までの時間を求めよ．\n\\item (2) の時間の間に，${}^{235}\\mathrm{U}$ と ${}^{238}\\mathrm{U}$ はそれぞれ初期量の何割が残っているか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 約 $0.038$（濃縮度約3.7%で現在の軽水炉燃料並み） (2) 約 $6.5\\,\\mathrm{Gyr}$ (3) ${}^{235}\\mathrm{U}$：約 $0.16\\%$，${}^{238}\\mathrm{U}$：約 $36\\%$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "崩壊定数 $\\lambda=\\ln2/T$：$\\lambda_{235}=0.9846\\,\\mathrm{Gyr^{-1}}$，$\\lambda_{238}=0.1551\\,\\mathrm{Gyr^{-1}}$，差 $\\Delta\\lambda=0.8295\\,\\mathrm{Gyr^{-1}}$．現在の比 $R_0=0.72/99.28=7.252\\times10^{-3}$．\n\n(1) 時間 $t$ 前の比は $R(t)=R_0e^{\\Delta\\lambda t}=7.252\\times10^{-3}\\,e^{1.659}=0.0381$．${}^{235}\\mathrm{U}$ の割合は約3.7%で，現在の軽水炉の濃縮燃料と同程度．したがって当時は濃縮しなくても，地下水を減速材として臨界に達しえた（天然原子炉）．\n\n(2) $1.65=R_0e^{\\Delta\\lambda t}$ より $t=\\ln(1.65/R_0)/\\Delta\\lambda=\\ln(227.5)/0.8295=6.54\\,\\mathrm{Gyr}$．\n\n(3) ${}^{235}\\mathrm{U}$：$e^{-0.9846\\times6.54}=1.6\\times10^{-3}$（約0.16%），${}^{238}\\mathrm{U}$：$e^{-0.1551\\times6.54}=0.362$（約36%）．"
+   }
+  ],
+  "idea": {
+   "tex": "同位体比の時間発展は崩壊定数の差だけで決まり，過去へ遡ると天然原子炉の成立条件，生成比を変えると年代推定が変わる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "放射性崩壊",
+   "年代測定",
+   "ウラン",
+   "天然原子炉",
+   "半減期"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-03-119",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 2,
+  "minutes": 25,
+  "theme": "RTGの出力低下から熱電変換の劣化を逆算",
+  "topic": "RTGの出力低下から熱電変換の劣化を逆算",
+  "statement": {
+   "tex": "外惑星探査機の電源として $^{238}\\mathrm{Pu}$ の $\\alpha$ 崩壊熱を熱電変換する放射性同位体熱電気転換器（RTG）を考える．$^{238}\\mathrm{Pu}$ の平均寿命は $\\tau=127$ 年で，放出される $\\alpha$ 粒子の運動エネルギーは $T_\\alpha=5.49\\ \\mathrm{MeV}$，娘核 $^{234}\\mathrm{U}$ の崩壊は無視する．原子質量は $^{238}\\mathrm{Pu}$: $238.05\\ \\mathrm{u}$，$^{234}\\mathrm{U}$: $234.04\\ \\mathrm{u}$，1 年 $=3.156\\times10^7\\ \\mathrm{s}$ とする．\n\\begin{enumerate}\n\\item 崩壊 1 回あたり燃料中に熱として残るエネルギーは $T_\\alpha$ ではない．反跳核のエネルギーを含めた値を求め，$^{238}\\mathrm{Pu}$ の比熱出力（W/g）を求めよ．\n\\item 打ち上げ時の電気出力が $470\\ \\mathrm{W}$，初期変換効率が $\\eta_0=6.6\\%$ であった．必要な $^{238}\\mathrm{Pu}$ の質量を求めよ．\n\\item 12.0 年後の電気出力は $400\\ \\mathrm{W}$ であった．変換効率自身が $\\eta(t)=\\eta_0e^{-t/\\tau_\\eta}$ と劣化しているとして $\\tau_\\eta$ を求めよ．また電気出力が $250\\ \\mathrm{W}$ を下回るのは打ち上げの何年後か．効率が劣化しない場合と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $Q=T_\\alpha\\,M_{\\rm Pu}/M_{\\rm U}\\approx5.58\\ \\mathrm{MeV}$，比熱出力 $\\approx0.565\\ \\mathrm{W/g}$．\n(2) 約 $12.6\\ \\mathrm{kg}$．\n(3) $\\tau_\\eta\\approx180$ 年（実効寿命 $74.4$ 年）．$250\\ \\mathrm{W}$ を下回るのは約 $47$ 年後（劣化なしなら約 $80$ 年後）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 静止核の 2 体崩壊で $\\alpha$ と反跳核の運動量は等大．非相対論で $T\\propto p^2/m$ なので $T_U/T_\\alpha=m_\\alpha/m_U$，\n\\[ Q=T_\\alpha\\left(1+\\frac{m_\\alpha}{m_U}\\right)\\simeq T_\\alpha\\frac{M_{\\rm Pu}}{M_{\\rm U}}=5.49\\times\\frac{238.05}{234.04}=5.58\\ \\mathrm{MeV}. \\]\n反跳核も燃料中で止まり熱になる．比熱出力は（1 g 中の原子数 $N_A/238.05$）\n\\[ \\frac{P}{m}=\\frac{N_A}{238.05}\\cdot\\frac{Q}{\\tau}=\\frac{6.022\\times10^{23}}{238.05}\\cdot\\frac{5.58\\times1.602\\times10^{-13}\\ \\mathrm{J}}{127\\times3.156\\times10^7\\ \\mathrm{s}}=0.565\\ \\mathrm{W/g}. \\]\n\n(2) 熱出力 $P_{\\rm th}=470/0.066=7.12\\times10^3\\ \\mathrm W$．よって $m=7121/0.565\\ \\mathrm{g}=1.26\\times10^4\\ \\mathrm g\\approx12.6\\ \\mathrm{kg}$（原子数 $3.19\\times10^{25}$ 個）．$T_\\alpha$ だけで計算すると 12.8 kg となり 1.7\\% 過大になる．\n\n(3) $P_{\\rm el}(t)=\\eta_0e^{-t/\\tau_\\eta}\\cdot P_{\\rm th}(0)e^{-t/\\tau}=P_{\\rm el}(0)e^{-t/\\tau_{\\rm eff}}$，$1/\\tau_{\\rm eff}=1/\\tau+1/\\tau_\\eta$．観測から\n\\[ \\tau_{\\rm eff}=\\frac{12.0}{\\ln(470/400)}=74.4\\ \\text{年},\\qquad \\frac{1}{\\tau_\\eta}=\\frac1{74.4}-\\frac1{127}\\Rightarrow\\tau_\\eta\\approx180\\ \\text{年}. \\]\n$250\\ \\mathrm W$ に下がる時刻は $t=\\tau_{\\rm eff}\\ln(470/250)=74.4\\times0.631=47.0$ 年．効率が劣化しなければ $t=127\\times0.631=80.2$ 年．放射能の減衰（寿命 127 年）よりも長い寿命 180 年の熱電素子の劣化が，実効寿命をほぼ半分にしていることになる．"
+   }
+  ],
+  "idea": {
+   "tex": "反跳エネルギーも熱になること，および出力の時間変化から核崩壊と熱電素子劣化の2つの指数減衰を分離する逆問題．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "放射性崩壊",
+   "α崩壊",
+   "反跳エネルギー",
+   "RTG",
+   "平均寿命"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-03-120",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 2,
+  "minutes": 25,
+  "theme": "炭素年代測定の統計誤差と限界",
+  "topic": "炭素年代測定の統計誤差と限界",
+  "statement": {
+   "tex": "生きている生物の炭素では $^{14}\\mathrm C/^{12}\\mathrm C=1.2\\times10^{-12}$（原子数比）である．炭素はすべて $^{12}\\mathrm C$（モル質量 $12\\,\\mathrm{g/mol}$）とみなし，$^{14}\\mathrm C$ の半減期を $5730$ 年，$1$ 年 $=3.156\\times10^{7}\\,\\mathrm s$，$N_A=6.022\\times10^{23}\\,\\mathrm{mol^{-1}}$ とする．\n古い木片から取り出した炭素 $1.00\\,\\mathrm g$ を検出効率 $100\\%$ の計数装置で $T=86400\\,\\mathrm s$（1日）測定したところ，総計数は $3000$ であった．装置のバックグラウンド計数率は $b=0.0100\\,\\mathrm{s^{-1}}$ で，正確に分かっているものとする．\n\\begin{enumerate}\n\\item 生きている生物の炭素 $1\\,\\mathrm g$ あたりの放射能 $A_0$ を求めよ．\n\\item 木片の年代 $t$ と，計数のポアソン揺らぎによる年代の標準誤差 $\\sigma_t$ を求めよ．\n\\item 同じ装置・同じ測定時間で，試料からの正味計数 $rT$（$r$ は正味計数率）がバックグラウンド計数の揺らぎ $\\sqrt{bT}$ の3倍に等しくなる年代を「測定限界」と定義する．この年代を求めよ．また測定時間を4倍にすると限界は何年延びるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $A_0\\approx0.231\\,\\mathrm{Bq}$．　(2) $t\\approx1.85\\times10^4$ 年，$\\sigma_t\\approx2.1\\times10^2$ 年．　(3) 約 $4.5\\times10^4$ 年．測定時間4倍で $\\tau\\ln2=T_{1/2}=5730$ 年延びる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 炭素 $1\\,\\mathrm g$ の原子数は $N_A/12=5.018\\times10^{22}$，そのうち $^{14}\\mathrm C$ は $N_0=1.2\\times10^{-12}\\times5.018\\times10^{22}=6.02\\times10^{10}$ 個．崩壊定数は\n\\[ \\lambda=\\frac{\\ln2}{5730\\times3.156\\times10^7\\,\\mathrm s}=3.833\\times10^{-12}\\,\\mathrm{s^{-1}},\\quad \\tau=1/\\lambda=8267\\text{ 年}. \\]\nよって $A_0=\\lambda N_0=0.231\\,\\mathrm{Bq}$．\n\n(2) 正味計数率は\n\\[ r=\\frac{3000}{86400}-0.0100=0.03472-0.01000=0.02472\\,\\mathrm{s^{-1}}. \\]\n$r=A_0e^{-t/\\tau}$ より\n\\[ t=\\tau\\ln\\frac{A_0}{r}=8267\\times\\ln\\frac{0.2308}{0.02472}=8267\\times2.234=1.85\\times10^4\\text{ 年}. \\]\n総計数 $3000$ のポアソン揺らぎは $\\sqrt{3000}=54.8$ で，$\\sigma_r=54.8/86400=6.34\\times10^{-4}\\,\\mathrm{s^{-1}}$（$b$ は正確に既知なので揺らぐのは総計数のみ）．$dt=-\\tau\\,dr/r$ より\n\\[ \\sigma_t=\\tau\\frac{\\sigma_r}{r}=8267\\times\\frac{6.34\\times10^{-4}}{0.02472}=2.1\\times10^2\\text{ 年}. \\]\nバックグラウンドを含む総計数の揺らぎで誤差が決まることに注意（正味計数 $2136$ だけの $\\sqrt{\\ }$ を使うと過小評価になる）．\n\n(3) 条件 $rT=3\\sqrt{bT}$ より $r_{\\min}=3\\sqrt{b/T}=3\\sqrt{0.0100/86400}=1.02\\times10^{-3}\\,\\mathrm{s^{-1}}$．\n\\[ t_{\\max}=\\tau\\ln\\frac{A_0}{r_{\\min}}=8267\\times\\ln(226.2)=8267\\times5.42=4.5\\times10^4\\text{ 年}. \\]\n測定時間を $4T$ にすると $r_{\\min}\\propto T^{-1/2}$ は $1/2$ 倍になり，$t_{\\max}$ は $\\tau\\ln2=T_{1/2}=5730$ 年だけ延びる．すなわち限界を半減期1つぶん延ばすには測定時間を4倍にしなければならず，崩壊計数法には本質的な年代の上限がある（これが原子を直接数える加速器質量分析が有利な理由である）．"
+   }
+  ],
+  "idea": {
+   "tex": "崩壊計数法で年代を決めるとき，誤差と測定限界はバックグラウンド付きのポアソン統計で決まり，半減期1つ分延ばすのに測定時間4倍が必要になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "炭素14",
+   "年代測定",
+   "ポアソン統計",
+   "バックグラウンド",
+   "検出限界"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-03-121",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 2,
+  "minutes": 20,
+  "theme": "崩壊連鎖の娘核放射能の対称性",
+  "topic": "崩壊連鎖の娘核放射能の対称性",
+  "statement": {
+   "tex": "核種 A（崩壊定数 $\\lambda_A$）が崩壊して核種 B（崩壊定数 $\\lambda_B$）になり，B は安定核種に崩壊する．$t=0$ に A だけが $N_0$ 個ある．\n\\begin{enumerate}\n\\item B の放射能 $\\mathcal A_B(t)=\\lambda_BN_B(t)$ を求め，それが $\\lambda_A$ と $\\lambda_B$ の入れ替えに対して不変であることを示せ．このことから，B の放射能の時間変化だけを測定した場合に何が決定できないかを述べよ．また $\\lambda_A=\\lambda_B=\\lambda$ の場合の $\\mathcal A_B(t)$ を求めよ．\n\\item $\\mathcal A_B$ が最大になる時刻 $t_m$ を求め，その時刻で A の放射能と B の放射能が等しいことを示せ．\n\\item 2 つの核種の半減期が 2.0 時間と 6.0 時間のとき，$t_m$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathcal A_B=\\dfrac{\\lambda_A\\lambda_BN_0}{\\lambda_B-\\lambda_A}(e^{-\\lambda_At}-e^{-\\lambda_Bt})$（対称）；親と娘のどちらがどちらの半減期をもつか決定できない；等しい場合 $\\lambda^2N_0te^{-\\lambda t}$．　(2) $t_m=\\dfrac{\\ln(\\lambda_B/\\lambda_A)}{\\lambda_B-\\lambda_A}$，$\\lambda_AN_A(t_m)=\\lambda_BN_B(t_m)$．　(3) $t_m=3\\ln3/\\ln2\\approx4.75$ 時間．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dot N_A=-\\lambda_AN_A$，$\\dot N_B=\\lambda_AN_A-\\lambda_BN_B$．$N_A=N_0e^{-\\lambda_At}$ を代入し，$N_B(0)=0$ で解くと\n\\[ N_B=\\frac{\\lambda_AN_0}{\\lambda_B-\\lambda_A}(e^{-\\lambda_At}-e^{-\\lambda_Bt}),\\qquad \\mathcal A_B=\\frac{\\lambda_A\\lambda_BN_0}{\\lambda_B-\\lambda_A}(e^{-\\lambda_At}-e^{-\\lambda_Bt}). \\]\n$\\lambda_A\\leftrightarrow\\lambda_B$ で分母と括弧がともに符号を変えるので不変．したがって B の放射能曲線からは 2 つの崩壊定数の組は分かっても，どちらが親 A でどちらが娘 B のものかは区別できない（$N_B$ 自体は前因子 $\\lambda_A$ のため対称でないが，放射能として観測される量は対称）．$\\lambda_B\\to\\lambda_A=\\lambda$ の極限では $(e^{-\\lambda_At}-e^{-\\lambda_Bt})/(\\lambda_B-\\lambda_A)\\to te^{-\\lambda t}$ より $\\mathcal A_B=\\lambda^2N_0te^{-\\lambda t}$．\n\n(2) $d\\mathcal A_B/dt\\propto-\\lambda_Ae^{-\\lambda_At}+\\lambda_Be^{-\\lambda_Bt}=0$ より $e^{(\\lambda_B-\\lambda_A)t_m}=\\lambda_B/\\lambda_A$，$t_m=\\ln(\\lambda_B/\\lambda_A)/(\\lambda_B-\\lambda_A)$（これも対称）．一方 $\\dot N_B=\\lambda_AN_A-\\lambda_BN_B$ で，$\\mathcal A_B=\\lambda_BN_B$ が極大なら $\\dot N_B=0$ なので $\\lambda_AN_A(t_m)=\\lambda_BN_B(t_m)$，すなわち親と娘の放射能が等しい．\n\n(3) $\\lambda=\\ln2/T_{1/2}$ より $\\lambda_1=\\ln2/2$，$\\lambda_2=\\ln2/6$ [h$^{-1}$]．$t_m=\\dfrac{\\ln3}{\\ln2(1/2-1/6)}=\\dfrac{3\\ln3}{\\ln2}\\approx4.75$ 時間（どちらが親でも同じ）．"
+   }
+  ],
+  "idea": {
+   "tex": "娘核の放射能は2つの崩壊定数について対称であり，放射能の極大時刻で親娘の放射能が一致する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "崩壊連鎖",
+   "ベイトマン方程式",
+   "放射能",
+   "対称性",
+   "逆問題"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-03-122",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 2,
+  "minutes": 25,
+  "theme": "質量数3・4の核の結合エネルギーと鏡映核",
+  "topic": "質量数3・4の核の結合エネルギーと鏡映核",
+  "statement": {
+   "tex": "原子質量（電子を含む）を $n=1.008665$，${}^1\\mathrm{H}=1.007825$，${}^3\\mathrm{H}=3.016049$，${}^3\\mathrm{He}=3.016029$，${}^4\\mathrm{He}=4.002603$（単位 u）とし，$1\\,\\mathrm{u}=931.494\\,\\mathrm{MeV}/c^2$，$e^2/(4\\pi\\varepsilon_0)=1.44\\,\\mathrm{MeV\\,fm}$ とする．\n\\begin{enumerate}\n\\item ${}^3\\mathrm{H}$，${}^3\\mathrm{He}$，${}^4\\mathrm{He}$ の結合エネルギー $B$ を求めよ．\n\\item ${}^4\\mathrm{He}$ から中性子 1 個を取り去るのに要するエネルギー $S_n$ と，陽子 1 個を取り去るのに要するエネルギー $S_p$ を求めよ．\n\\item ${}^3\\mathrm{H}$ と ${}^3\\mathrm{He}$ は陽子と中性子を入れ替えた鏡映核である．核力が荷電に依らないとして，$B({}^3\\mathrm{H})-B({}^3\\mathrm{He})$ を ${}^3\\mathrm{He}$ 中の 2 陽子間のクーロンエネルギー $e^2/(4\\pi\\varepsilon_0 r)$ とみなし，陽子間距離 $r$ を見積もれ．\n\\item $S_n-S_p$ が (3) の差と一致することを，質量の式から示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $B({}^3\\mathrm{H})=8.48$，$B({}^3\\mathrm{He})=7.72$，$B({}^4\\mathrm{He})=28.30\\,\\mathrm{MeV}$　(2) $S_n=20.58$，$S_p=19.81\\,\\mathrm{MeV}$　(3) $r\\approx1.9\\,\\mathrm{fm}$　(4) 証明（解説参照）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $B=(Nm_n+Z m_{\\mathrm H}-M)c^2$ より\n\\[B({}^3\\mathrm H)=(2\\times1.008665+1.007825-3.016049)\\,\\mathrm u=0.009106\\,\\mathrm u=8.48\\,\\mathrm{MeV},\\]\n\\[B({}^3\\mathrm{He})=(1.008665+2\\times1.007825-3.016029)\\,\\mathrm u=0.008286\\,\\mathrm u=7.72\\,\\mathrm{MeV},\\]\n\\[B({}^4\\mathrm{He})=0.030377\\,\\mathrm u=28.30\\,\\mathrm{MeV}\\ (B/A=7.07\\,\\mathrm{MeV}).\\]\n(2) $S_n=[M({}^3\\mathrm{He})+m_n-M({}^4\\mathrm{He})]c^2=0.022091\\,\\mathrm u=20.58\\,\\mathrm{MeV}$，$S_p=[M({}^3\\mathrm{H})+m_{\\mathrm H}-M({}^4\\mathrm{He})]c^2=0.021271\\,\\mathrm u=19.81\\,\\mathrm{MeV}$．いずれも ${}^4\\mathrm{He}$ の 1 核子あたり結合エネルギー $7.07\\,\\mathrm{MeV}$ の約 3 倍で，${}^4\\mathrm{He}$ が極めて強く束縛されていることを示す．\n\n(3) $\\Delta B=8.482-7.718=0.764\\,\\mathrm{MeV}$．$r=1.44/0.764\\approx1.9\\,\\mathrm{fm}$．核の大きさ程度の妥当な値である．\n\n(4) $S_n=B({}^4\\mathrm{He})-B({}^3\\mathrm{He})$，$S_p=B({}^4\\mathrm{He})-B({}^3\\mathrm{H})$（どちらも定義から直接従う）．したがって $S_n-S_p=B({}^3\\mathrm H)-B({}^3\\mathrm{He})=0.764\\,\\mathrm{MeV}$ となり，(2) の数値の差 $20.58-19.81=0.76$ と一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "結合エネルギー・分離エネルギーはいずれも原子質量の差から得られ，鏡映核の結合エネルギー差はクーロンエネルギーの目安になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "結合エネルギー",
+   "分離エネルギー",
+   "鏡映核",
+   "クーロンエネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-03-123",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ラジウム1gの放射能と永続平衡",
+  "topic": "ラジウム1gの放射能と永続平衡",
+  "statement": {
+   "tex": "${}^{226}\\mathrm{Ra}$（半減期 $1600$ 年）は娘核 ${}^{222}\\mathrm{Rn}$（半減期 $3.82$ 日，気体）を経て崩壊する．$1$ 年 $=3.156\\times10^7\\,\\mathrm s$，$N_A=6.022\\times10^{23}\\,\\mathrm{mol^{-1}}$，理想気体のモル体積（$0^\\circ$C，$1$ 気圧）を $22.4\\,\\mathrm L$ とする．\n\\begin{enumerate}\n\\item 純粋な ${}^{226}\\mathrm{Ra}$ $1\\,\\mathrm g$ の放射能（Bq）を求めよ．\n\\item 密閉容器中で Ra と Rn が永続平衡にあるとき，存在する Rn の原子数・質量，および $0^\\circ$C，$1$ 気圧での体積を求めよ．\n\\item Ra の 1 崩壊ごとに，短寿命の子孫を含めて合計 4 個の $\\alpha$ 粒子が出るとする（いずれも平衡状態）．$1$ 年間にたまる He ガスの体積（$0^\\circ$C，$1$ 気圧）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $3.66\\times10^{10}\\,\\mathrm{Bq}$　(2) $1.74\\times10^{16}$ 個，$6.4\\,\\mu\\mathrm g$，$0.65\\,\\mathrm{mm^3}$　(3) $0.17\\,\\mathrm{cm^3}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $N=6.022\\times10^{23}/226=2.665\\times10^{21}$，$\\lambda=\\ln2/(1600\\times3.156\\times10^7)=1.373\\times10^{-11}\\,\\mathrm{s^{-1}}$．$A=\\lambda N=3.66\\times10^{10}\\,\\mathrm{Bq}$（ほぼ $1\\,\\mathrm{Ci}=3.7\\times10^{10}\\,\\mathrm{Bq}$）．\n\n(2) 永続平衡では $\\lambda_{\\mathrm{Rn}}N_{\\mathrm{Rn}}=\\lambda_{\\mathrm{Ra}}N_{\\mathrm{Ra}}$．$\\lambda_{\\mathrm{Rn}}=\\ln2/(3.82\\times86400)=2.10\\times10^{-6}\\,\\mathrm{s^{-1}}$ より\n\\[N_{\\mathrm{Rn}}=\\frac{3.66\\times10^{10}}{2.10\\times10^{-6}}=1.74\\times10^{16}.\\]\n質量 $1.74\\times10^{16}\\times222/N_A=6.4\\times10^{-6}\\,\\mathrm g$，体積 $1.74\\times10^{16}/N_A\\times22.4\\,\\mathrm L=6.5\\times10^{-7}\\,\\mathrm L=0.65\\,\\mathrm{mm^3}$．$1\\,\\mathrm{Ci}$ の Rn は 1 mm$^3$ にも満たない．\n\n(3) $\\alpha$ 粒子の生成率 $4A=1.46\\times10^{11}\\,\\mathrm{s^{-1}}$．1 年で $4.6\\times10^{18}$ 個 $=7.7\\times10^{-6}\\,\\mathrm{mol}$，体積 $0.17\\,\\mathrm{cm^3}$．（ラザフォードらはこの He 量の測定から $N_A$ を決めた．）"
+   }
+  ],
+  "idea": {
+   "tex": "放射能 $A=\\lambda N$ と，永続平衡の条件 $\\lambda_1N_1=\\lambda_2N_2$ を組み合わせると娘核の量が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "放射能",
+   "キュリー",
+   "永続平衡",
+   "ラドン",
+   "ヘリウム生成"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-03-124",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 2,
+  "minutes": 30,
+  "theme": "U-Pb 年代測定と二系列の整合性",
+  "topic": "U-Pb 年代測定と二系列の整合性",
+  "statement": {
+   "tex": "鉱物ができたとき Pb を含まず，その後の U の崩壊生成物はすべて鉱物中に残ったとする．${}^{238}\\mathrm U\\to{}^{206}\\mathrm{Pb}$ の半減期を $4.47\\times10^9$ 年，${}^{235}\\mathrm U\\to{}^{207}\\mathrm{Pb}$ の半減期を $7.04\\times10^8$ 年とし，途中の娘核の寿命は無視する．\n\\begin{enumerate}\n\\item 現在の原子数比 ${}^{206}\\mathrm{Pb}/{}^{238}\\mathrm U=0.50$ であった．鉱物の年齢を求めよ．\n\\item 現在の ${}^{235}\\mathrm U/{}^{238}\\mathrm U$ 原子数比を $0.00725$ とする．(1) の年齢が正しければ，${}^{207}\\mathrm{Pb}/{}^{206}\\mathrm{Pb}$ 比はいくらになるはずか．\n\\item (2) の比が U の量を測らずに年齢を与えることの利点を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2.61\\times10^9$ 年　(2) $0.176$　(3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 親核 $N(t)$ に対し娘核は $D=N(e^{\\lambda t}-1)$．$e^{\\lambda_{8}t}=1.5$ より\n\\[t=\\frac{4.47\\times10^9}{\\ln2}\\ln1.5=2.61\\times10^9\\ \\text{年}.\\]\n\n(2) \\[\\frac{{}^{207}\\mathrm{Pb}}{{}^{206}\\mathrm{Pb}}=\\frac{{}^{235}\\mathrm U}{{}^{238}\\mathrm U}\\cdot\\frac{e^{\\lambda_5t}-1}{e^{\\lambda_8t}-1}.\\]\n$\\lambda_5t=\\ln2\\times2.61\\times10^9/7.04\\times10^8=2.570$，$e^{\\lambda_5t}-1=12.07$，$e^{\\lambda_8t}-1=0.5$ より $0.00725\\times12.07/0.5=0.176$．\n\n(3) この比は同位体比だけで決まり，U と Pb の絶対量や，後から U が鉱物から出入りした影響（化学的な損失）を受けない．Pb 同位体比のみの測定で年齢が求まり，(1) と比べることで鉱物が閉鎖系であったかを検証できる（コンコーディア法の考え）．"
+   }
+  ],
+  "idea": {
+   "tex": "娘核/親核比 $e^{\\lambda t}-1$ から年齢が決まり，半減期の異なる2系列の比は同位体比のみで年齢を与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 0.176\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "年代測定",
+   "ウラン",
+   "鉛",
+   "半減期"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-03-125",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ウラン系列の全崩壊エネルギーと発熱",
+  "topic": "ウラン系列の全崩壊エネルギーと発熱",
+  "statement": {
+   "tex": "${}^{238}\\mathrm U$（$Z=92$）は $\\alpha$ 崩壊と $\\beta^-$ 崩壊を繰り返して ${}^{206}\\mathrm{Pb}$（$Z=82$）になる．原子質量 ${}^{238}\\mathrm U=238.050788$，${}^{206}\\mathrm{Pb}=205.974465$，${}^{4}\\mathrm{He}=4.002603$（u），$1\\,\\mathrm{u}=931.494\\,\\mathrm{MeV}/c^2$，半減期 $4.47\\times10^9$ 年，$1$ 年 $=3.156\\times10^7\\,\\mathrm s$ とする．\n\\begin{enumerate}\n\\item $\\alpha$ 崩壊，$\\beta^-$ 崩壊の回数を求めよ．\n\\item 系列全体で放出されるエネルギー $Q$ を求めよ．原子質量を使う場合，$\\beta^-$ 崩壊の電子の質量を別に考えなくてよい理由も述べよ．\n\\item 系列が永続平衡にあるとき，${}^{238}\\mathrm U$ $1\\,\\mathrm{kg}$ あたりの発熱率を求めよ（ニュートリノが持ち去る分も含めた値でよい）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\alpha$ 8 回，$\\beta^-$ 6 回　(2) $Q=51.7\\,\\mathrm{MeV}$　(3) $1.0\\times10^{-4}\\,\\mathrm{W/kg}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $n_\\alpha=(238-206)/4=8$．$Z$：$92-2\\cdot8+n_\\beta=82$ より $n_\\beta=6$．\n\n(2) $Q=[M({}^{238}\\mathrm U)-M({}^{206}\\mathrm{Pb})-8M({}^4\\mathrm{He})]c^2=0.055499\\,\\mathrm u=51.7\\,\\mathrm{MeV}$．原子質量は電子を含む．$\\beta^-$ 崩壊では核電荷が 1 増え，生成原子は電子を 1 個多く要するが，それがちょうど放出電子に相当する．また $\\alpha$ 崩壊で減る 2 個の電子は He 原子の質量に含まれている．よって電子数の収支は原子質量の差だけで自動的に合う．\n\n(3) $N=6.022\\times10^{26}/238=2.53\\times10^{24}$，$\\lambda=\\ln2/(4.47\\times10^9\\times3.156\\times10^7)=4.92\\times10^{-18}\\,\\mathrm{s^{-1}}$，$A=1.24\\times10^7\\,\\mathrm{Bq}$．平衡ではどの段階も同じ率で起こるので，全系列で $1$ 崩壊あたり $Q$ が出る：\n\\[P=1.24\\times10^7\\times51.7\\times1.602\\times10^{-13}=1.0\\times10^{-4}\\,\\mathrm{W/kg}.\\]\n小さいが，地球全体では地殻熱流の主要な源の一つになる．"
+   }
+  ],
+  "idea": {
+   "tex": "系列全体の $Q$ は始点と終点の原子質量だけで決まり，永続平衡なら発熱率は親核の放射能 × $Q$．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ウラン系列",
+   "崩壊エネルギー",
+   "永続平衡",
+   "地熱"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-03-126",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 2,
+  "minutes": 30,
+  "theme": "親娘崩壊の娘核最大時刻と過渡平衡",
+  "topic": "親娘崩壊の娘核最大時刻と過渡平衡",
+  "statement": {
+   "tex": "崩壊定数 $\\lambda_A$ の核 A が崩壊して崩壊定数 $\\lambda_B$ の核 B になる．$t=0$ で $N_A=N_0$，$N_B=0$ とする．\n\\begin{enumerate}\n\\item $\\lambda_A\\ne\\lambda_B$ のとき $N_B(t)$ を求め，$N_B$ が最大となる時刻 $t_m$ を求めよ．\n\\item $t=t_m$ で A と B の放射能が等しいことを示せ．\n\\item $\\lambda_B\\to\\lambda_A=\\lambda$ の極限で $N_B(t)$ と $t_m$ を求めよ．\n\\item ${}^{99}\\mathrm{Mo}$（半減期 $66.0$ h）$\\to{}^{99m}\\mathrm{Tc}$（半減期 $6.01$ h）について $t_m$ を求めよ．また十分時間がたったときの放射能の比 $A_B/A_A$ を求めよ（すべての Mo の崩壊が ${}^{99m}$Tc を生むとする）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $N_B=\\dfrac{\\lambda_AN_0}{\\lambda_B-\\lambda_A}(e^{-\\lambda_At}-e^{-\\lambda_Bt})$，$t_m=\\dfrac{\\ln(\\lambda_B/\\lambda_A)}{\\lambda_B-\\lambda_A}$　(2) 証明（解説参照）　(3) $N_B=\\lambda N_0te^{-\\lambda t}$，$t_m=1/\\lambda$　(4) $t_m=22.9\\,\\mathrm h$，$A_B/A_A=1.10$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dot N_A=-\\lambda_AN_A$，$\\dot N_B=\\lambda_AN_A-\\lambda_BN_B$ を解いて\n\\[N_B=\\frac{\\lambda_AN_0}{\\lambda_B-\\lambda_A}\\left(e^{-\\lambda_At}-e^{-\\lambda_Bt}\\right).\\]\n$\\dot N_B=0$ より $\\lambda_Ae^{-\\lambda_At}=\\lambda_Be^{-\\lambda_Bt}$，$t_m=\\ln(\\lambda_B/\\lambda_A)/(\\lambda_B-\\lambda_A)$．\n\n(2) $\\dot N_B=\\lambda_AN_A-\\lambda_BN_B=0$ そのものが $A_A=A_B$ を意味する．B の放射能曲線は最大時刻に A の曲線と交わる．\n\n(3) $\\lambda_B=\\lambda+\\varepsilon$ とし $\\varepsilon\\to0$：$(e^{-\\lambda t}-e^{-(\\lambda+\\varepsilon)t})/\\varepsilon\\to te^{-\\lambda t}$ より $N_B=\\lambda N_0te^{-\\lambda t}$．$t_m=\\lim\\ln(1+\\varepsilon/\\lambda)/\\varepsilon=1/\\lambda$（平均寿命）．\n\n(4) $\\lambda_A=\\ln2/66.0$，$\\lambda_B=\\ln2/6.01\\ (\\mathrm h^{-1})$．$t_m=\\ln(66.0/6.01)/[\\ln2(1/6.01-1/66.0)]=22.9\\,\\mathrm h$．$t\\gg t_m$ では $e^{-\\lambda_Bt}$ 項が消え\n\\[\\frac{A_B}{A_A}=\\frac{\\lambda_BN_B}{\\lambda_AN_A}=\\frac{\\lambda_B}{\\lambda_B-\\lambda_A}=\\frac{66.0}{66.0-6.01}=1.10.\\]\n娘の放射能が親を上回ったまま一定比で減衰する（過渡平衡）．医療用ジェネレータで約 1 日ごとに Tc を取り出す根拠となる．"
+   }
+  ],
+  "idea": {
+   "tex": "娘核数の極大は親と娘の放射能が等しくなる瞬間で，$\\lambda_B>\\lambda_A$ なら最終的に一定比 $\\lambda_B/(\\lambda_B-\\lambda_A)$ の過渡平衡になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "逐次崩壊",
+   "過渡平衡",
+   "テクネチウム",
+   "ベイトマン方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-03-127",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 2,
+  "minutes": 25,
+  "theme": "β崩壊・電子捕獲の可能条件",
+  "topic": "β崩壊・電子捕獲の可能条件",
+  "statement": {
+   "tex": "原子質量 $M(A,Z)$（電子を含む）を用い，電子の束縛エネルギーは無視する．$m_ec^2=0.511\\,\\mathrm{MeV}$，$1\\,\\mathrm{u}=931.494\\,\\mathrm{MeV}/c^2$ とする．\n\\begin{enumerate}\n\\item $\\beta^-$ 崩壊，$\\beta^+$ 崩壊，軌道電子捕獲（EC）がエネルギー的に可能となる条件を，原子質量で表せ．\n\\item ${}^7\\mathrm{Be}=7.016929$，${}^7\\mathrm{Li}=7.016004$（u）である．${}^7\\mathrm{Be}$ はどの崩壊をし得るか．\n\\item ${}^{64}\\mathrm{Cu}=63.929764$，${}^{64}\\mathrm{Ni}=63.927966$，${}^{64}\\mathrm{Zn}=63.929142$（u）である．${}^{64}\\mathrm{Cu}$ が起こし得る崩壊をすべて挙げ，それぞれの崩壊エネルギー（$Q$ 値）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\beta^-$：$M(Z)>M(Z+1)$；$\\beta^+$：$M(Z)>M(Z-1)+2m_e$；EC：$M(Z)>M(Z-1)$　(2) EC のみ（$\\Delta=0.862\\,\\mathrm{MeV}<1.022$）　(3) $\\beta^-$（$0.579\\,\\mathrm{MeV}$），$\\beta^+$（$0.653\\,\\mathrm{MeV}$），EC（$1.675\\,\\mathrm{MeV}$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 核質量 $m_N=M-Zm_e$ で書くと，$\\beta^-$：$m_N(Z)>m_N(Z+1)+m_e$ $\\Leftrightarrow M(Z)>M(Z+1)$．$\\beta^+$：$m_N(Z)>m_N(Z-1)+m_e$ $\\Leftrightarrow M(Z)>M(Z-1)+2m_e$．EC：$m_N(Z)+m_e>m_N(Z-1)$ $\\Leftrightarrow M(Z)>M(Z-1)$．EC は $\\beta^+$ より条件が $2m_ec^2=1.022\\,\\mathrm{MeV}$ だけ緩い．\n\n(2) $[M({}^7\\mathrm{Be})-M({}^7\\mathrm{Li})]c^2=0.000925\\,\\mathrm u=0.862\\,\\mathrm{MeV}$．EC は可能，$\\beta^+$ は $0.862<1.022$ で不可能．したがって ${}^7\\mathrm{Be}$ は EC のみで崩壊する（そのため完全電離した ${}^7\\mathrm{Be}$ は崩壊できない）．\n\n(3) Cu→Ni：$\\Delta=0.001798\\,\\mathrm u=1.675\\,\\mathrm{MeV}>1.022$ なので EC（$Q=1.675$）と $\\beta^+$（$Q=1.675-1.022=0.653\\,\\mathrm{MeV}$）．Cu→Zn：$\\Delta=0.000622\\,\\mathrm u=0.579\\,\\mathrm{MeV}>0$ で $\\beta^-$（$Q=0.579\\,\\mathrm{MeV}$）．${}^{64}\\mathrm{Cu}$ は 3 種すべてを起こす．"
+   }
+  ],
+  "idea": {
+   "tex": "原子質量で書くと $\\beta^-$ と EC は単純な大小比較，$\\beta^+$ だけ $2m_ec^2$ の余分が必要になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ベータ崩壊",
+   "陽電子放出",
+   "電子捕獲",
+   "Q値"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-03-128",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 2,
+  "minutes": 30,
+  "theme": "同重体の質量放物線と崩壊様式",
+  "topic": "同重体の質量放物線と崩壊様式",
+  "statement": {
+   "tex": "$A=77$ の同重体の質量超過（原子質量 $-A$，MeV 単位）が ${}^{77}_{33}\\mathrm{As}:-73.917$，${}^{77}_{34}\\mathrm{Se}:-74.600$，${}^{77}_{35}\\mathrm{Br}:-73.235$ である．奇数 $A$ の同重体の質量超過は $\\Delta(Z)=\\alpha(Z-Z_0)^2+\\beta$ に従うとする．$2m_ec^2=1.022\\,\\mathrm{MeV}$．\n\\begin{enumerate}\n\\item 3 点から $\\alpha$，$Z_0$，$\\beta$ を求めよ．\n\\item ${}^{77}_{32}\\mathrm{Ge}$ と ${}^{77}_{36}\\mathrm{Kr}$ の質量超過を予測せよ．\n\\item 5 核 Ge，As，Se，Br，Kr の崩壊様式（$\\beta^-$，$\\beta^+$/EC，安定）を判定せよ．\n\\item 奇数 $A$ では安定な同重体がただ 1 つであることを，放物線の形から説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\alpha=1.024\\,\\mathrm{MeV}$，$Z_0=33.83$，$\\beta=-74.63\\,\\mathrm{MeV}$　(2) Ge $-71.19$，Kr $-69.82\\,\\mathrm{MeV}$　(3) Ge, As：$\\beta^-$；Se：安定；Br, Kr：$\\beta^+$ と EC　(4) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 2 階差分 $\\Delta(33)-2\\Delta(34)+\\Delta(35)=2\\alpha$ より $2\\alpha=2.048$，$\\alpha=1.024\\,\\mathrm{MeV}$．$\\Delta(35)-\\Delta(33)=\\alpha[(35-Z_0)^2-(33-Z_0)^2]=4\\alpha(34-Z_0)$ より $0.682=4.096\\,(34-Z_0)$，$Z_0=33.83$．$\\beta=\\Delta(34)-\\alpha(34-Z_0)^2=-74.63\\,\\mathrm{MeV}$．\n\n(2) $\\Delta(32)=1.024(1.833)^2-74.63=-71.19$，$\\Delta(36)=1.024(2.167)^2-74.63=-69.82\\,\\mathrm{MeV}$．\n\n(3) 隣どうしの差 $\\Delta(Z)-\\Delta(Z+1)$：Ge−As $=2.73>0$，As−Se $=0.68>0$ → Ge，As は $\\beta^-$．Se は両隣より軽く安定．Br−Se $=1.365>1.022$，Kr−Br $=3.41>1.022$ → Br，Kr は $\\beta^+$ と EC がともに可能．\n\n(4) 奇数 $A$ では対エネルギーの項がなく，質量は $Z$ について 1 本の放物線上にある．放物線上で隣より低い点は底の 1 点（$Z_0$ に最も近い整数）しかないので，$\\beta$ 崩壊に対して安定な同重体は 1 つだけになる．（偶数 $A$ では偶偶核と奇奇核の 2 本の放物線に分かれ，安定同重体が 2 つ以上ありうる．）"
+   }
+  ],
+  "idea": {
+   "tex": "奇数 $A$ の同重体の質量は1本の放物線で，3点から放物線を決めれば崩壊様式を予測できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "同重体",
+   "質量放物線",
+   "半経験的質量公式",
+   "ベータ崩壊"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-03-129",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 2,
+  "minutes": 25,
+  "theme": "自発的分裂の可否と光分解のしきい値",
+  "topic": "自発的分裂の可否と光分解のしきい値",
+  "statement": {
+   "tex": "原子質量 ${}^4\\mathrm{He}=4.002603$，${}^3\\mathrm H=3.016049$，${}^7\\mathrm{Li}=7.016004$，${}^8\\mathrm{Be}=8.005305$，${}^{12}\\mathrm C=12.000000$（u），$1\\,\\mathrm{u}=931.494\\,\\mathrm{MeV}/c^2$ とする．\n\\begin{enumerate}\n\\item ${}^8\\mathrm{Be}\\to2\\,{}^4\\mathrm{He}$ と ${}^{12}\\mathrm C\\to3\\,{}^4\\mathrm{He}$ の $Q$ 値を求め，自発的に起こり得るか判定せよ．\n\\item ${}^7\\mathrm{Li}\\to{}^4\\mathrm{He}+{}^3\\mathrm H$ の $Q$ 値を求めよ．\n\\item 静止した ${}^7\\mathrm{Li}$ に $\\gamma$ 線を当てて ${}^4\\mathrm{He}+{}^3\\mathrm H$ に分解するための最小光子エネルギーを，反跳を含めて正確に求めよ．$|Q|$ との差が生じる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) ${}^8$Be：$Q=+0.092\\,\\mathrm{MeV}$（起こる），${}^{12}$C：$Q=-7.27\\,\\mathrm{MeV}$（起こらない）　(2) $Q=-2.467\\,\\mathrm{MeV}$　(3) $E_\\gamma=2.4671\\,\\mathrm{MeV}$（$|Q|$ より約 $0.5\\,\\mathrm{keV}$ 大）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ${}^8\\mathrm{Be}$：$(8.005305-8.005206)\\,\\mathrm u=9.9\\times10^{-5}\\,\\mathrm u=0.092\\,\\mathrm{MeV}>0$．${}^8\\mathrm{Be}$ は 2 個の $\\alpha$ に自発的に壊れる（実際に寿命 $\\sim10^{-16}\\,\\mathrm s$）．${}^{12}\\mathrm C$：$(12-12.007809)\\,\\mathrm u=-7.27\\,\\mathrm{MeV}<0$ で安定．\n\n(2) $(7.016004-7.018652)\\,\\mathrm u=-0.002648\\,\\mathrm u=-2.467\\,\\mathrm{MeV}$．自発的には起こらない．\n\n(3) 不変質量 $s=(E_\\gamma+Mc^2)^2-E_\\gamma^2=M^2c^4+2E_\\gamma Mc^2$ が終状態の静止質量和の 2 乗 $M_f^2c^4$ 以上であればよい：\n\\[E_\\gamma^{\\rm th}=\\frac{(M_f^2-M^2)c^2}{2M}=|Q|\\left(1+\\frac{|Q|}{2Mc^2}\\right)=2.4671\\,\\mathrm{MeV}.\\]\n光子は運動量 $E_\\gamma/c$ を持ち込むので，生成物はしきい値でも全体として動いていなければならず，その運動エネルギー（約 $0.5\\,\\mathrm{keV}$）だけ余分に必要となる．"
+   }
+  ],
+  "idea": {
+   "tex": "$Q>0$ なら自発的に起こり，$Q<0$ の分解には反跳を含め $|Q|(1+|Q|/2Mc^2)$ の光子が必要．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Q値",
+   "ベリリウム8",
+   "光分解",
+   "しきい値"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-03-130",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 2,
+  "minutes": 30,
+  "theme": "放出粒子のエネルギーから Q 値を逆算",
+  "topic": "放出粒子のエネルギーから Q 値を逆算",
+  "statement": {
+   "tex": "静止した ${}^{20}\\mathrm{Ne}$ 標的に運動エネルギー $T_d=4.000\\,\\mathrm{MeV}$ の重陽子を当て，反応 ${}^{20}\\mathrm{Ne}(d,p){}^{21}\\mathrm{Ne}$（基底状態）を起こす．入射方向に垂直（$90^\\circ$）に出た陽子の運動エネルギーを測ると $T_p=7.784\\,\\mathrm{MeV}$ であった．非相対論的に扱い，質量比には質量数を用いてよい．$1\\,\\mathrm{u}=931.494\\,\\mathrm{MeV}/c^2$．\n\\begin{enumerate}\n\\item 運動量保存から，$90^\\circ$ 方向の場合の $Q$ 値を $T_d$，$T_p$ と質量数で表せ．\n\\item $Q$ 値を求めよ．\n\\item ${}^{20}\\mathrm{Ne}=19.992441$，${}^2\\mathrm H=2.014102$，${}^1\\mathrm H=1.007825$（u）として ${}^{21}\\mathrm{Ne}$ の原子質量を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $Q=T_p\\left(1+\\dfrac{m_p}{M_Y}\\right)-T_d\\left(1-\\dfrac{m_d}{M_Y}\\right)$　(2) $Q=4.536\\,\\mathrm{MeV}$　(3) $20.993849\\,\\mathrm u$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ${}^{21}$Ne（質量 $M_Y$）の運動量は $\\boldsymbol p_Y=\\boldsymbol p_d-\\boldsymbol p_p$，$\\boldsymbol p_d\\perp\\boldsymbol p_p$ より $p_Y^2=p_d^2+p_p^2$．$T_Y=(2m_dT_d+2m_pT_p)/(2M_Y)$．$Q=T_p+T_Y-T_d$ に代入して\n\\[Q=T_p\\left(1+\\frac{m_p}{M_Y}\\right)-T_d\\left(1-\\frac{m_d}{M_Y}\\right).\\]\n\n(2) $Q=7.784\\times\\frac{22}{21}-4.000\\times\\frac{19}{21}=8.1546-3.6190=4.536\\,\\mathrm{MeV}$．\n\n(3) $Q=[M({}^{20}\\mathrm{Ne})+M({}^2\\mathrm H)-M({}^1\\mathrm H)-M({}^{21}\\mathrm{Ne})]c^2$ より\n\\[M({}^{21}\\mathrm{Ne})=19.992441+2.014102-1.007825-\\frac{4.536}{931.494}=20.993849\\,\\mathrm u.\\]\n反応で生じた粒子の運動学から未知の原子質量を決めるのは，質量分析と並ぶ核質量の決定法である．"
+   }
+  ],
+  "idea": {
+   "tex": "$90^\\circ$ 方向では入射・放出運動量が直交するので，測定量だけで $Q$ 値が閉じた式で求まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "核反応",
+   "Q値",
+   "運動学",
+   "質量決定"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-03-131",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 2,
+  "minutes": 30,
+  "theme": "中性子捕獲反応の分岐とドップラー効果",
+  "topic": "中性子捕獲反応の分岐とドップラー効果",
+  "statement": {
+   "tex": "遅い（運動エネルギーほぼ 0 の）中性子を静止した ${}^{10}\\mathrm B$ に当てると ${}^{10}\\mathrm B+n\\to{}^7\\mathrm{Li}+{}^4\\mathrm{He}$ が起こる．原子質量 ${}^{10}\\mathrm B=10.012939$，$n=1.008665$，${}^7\\mathrm{Li}=7.016004$，${}^4\\mathrm{He}=4.002603$（u），$1\\,\\mathrm{u}=931.494\\,\\mathrm{MeV}/c^2$ とし，運動エネルギーの分配は非相対論的に扱う．\n\\begin{enumerate}\n\\item $Q$ 値を求めよ．\n\\item 生成物がともに基底状態のときと，${}^7\\mathrm{Li}$ が励起エネルギー $0.478\\,\\mathrm{MeV}$ の励起状態にできるときのそれぞれについて，$\\alpha$ 粒子と ${}^7\\mathrm{Li}$ の運動エネルギーを求めよ．\n\\item 後者で ${}^7\\mathrm{Li}^*$ が飛びながら $0.478\\,\\mathrm{MeV}$ の $\\gamma$ 線を出す．観測される $\\gamma$ 線エネルギーの最大のずれ（ドップラー幅の半分）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $Q=2.792\\,\\mathrm{MeV}$　(2) 基底：$T_\\alpha=1.78$，$T_{\\rm Li}=1.01\\,\\mathrm{MeV}$；励起：$T_\\alpha=1.47$，$T_{\\rm Li}=0.84\\,\\mathrm{MeV}$　(3) 約 $\\pm7.7\\,\\mathrm{keV}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Delta M=10.012939+1.008665-7.016004-4.002603=0.002997\\,\\mathrm u$，$Q=2.792\\,\\mathrm{MeV}$．\n\n(2) 始状態の運動量ほぼ 0 より $p_\\alpha=p_{\\rm Li}$，$T\\propto1/m$ なので $T_\\alpha:T_{\\rm Li}=7.016:4.003$．\n基底：$T_\\alpha=2.792\\times7.016/11.019=1.78\\,\\mathrm{MeV}$，$T_{\\rm Li}=1.01\\,\\mathrm{MeV}$．\n励起：使えるエネルギーは $2.792-0.478=2.314\\,\\mathrm{MeV}$，$T_\\alpha=1.47$，$T_{\\rm Li}=0.84\\,\\mathrm{MeV}$．\n\n(3) $v/c=\\sqrt{2T_{\\rm Li}/M_{\\rm Li}c^2}=\\sqrt{2\\times0.840/6535}=0.0160$．放出方向により $E_\\gamma\\approx E_0(1+(v/c)\\cos\\theta)$，最大のずれ $0.478\\times0.0160=7.7\\times10^{-3}\\,\\mathrm{MeV}$．（励起寿命が減速時間より短いため，実際に $\\gamma$ 線スペクトルが広がって観測される．）"
+   }
+  ],
+  "idea": {
+   "tex": "静止状態からの二体崩壊では運動エネルギーは質量の逆比に分配され，励起状態ができれば分配されるエネルギーが減る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "核反応",
+   "ホウ素中性子捕獲",
+   "運動量保存",
+   "ドップラー効果"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-03-132",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 2,
+  "minutes": 30,
+  "theme": "しきい値エネルギーの非相対論・相対論比較",
+  "topic": "しきい値エネルギーの非相対論・相対論比較",
+  "statement": {
+   "tex": "静止した ${}^{14}\\mathrm N$ に $\\alpha$ 粒子を当てて ${}^{14}\\mathrm N+{}^4\\mathrm{He}\\to{}^{17}\\mathrm O+{}^1\\mathrm H$ を起こす．原子質量 ${}^{14}\\mathrm N=14.003074$，${}^4\\mathrm{He}=4.002603$，${}^{17}\\mathrm O=16.999132$，${}^1\\mathrm H=1.007825$（u），$1\\,\\mathrm{u}=931.494\\,\\mathrm{MeV}/c^2$．\n\\begin{enumerate}\n\\item $Q$ 値を求めよ．\n\\item 非相対論的なしきい値 $T_{\\rm th}=-Q\\,(m_\\alpha+M_N)/M_N$ を導き，値を求めよ．\n\\item 不変質量を用いた相対論的に正確なしきい値を求め，(2) との差を評価せよ．\n\\item しきい値ちょうどで出てくる陽子の運動エネルギーを求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $Q=-1.192\\,\\mathrm{MeV}$　(2) $1.533\\,\\mathrm{MeV}$　(3) $1.5332\\,\\mathrm{MeV}$，差は $10^{-4}\\,\\mathrm{MeV}$ 未満　(4) $0.019\\,\\mathrm{MeV}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $Q=(14.003074+4.002603-16.999132-1.007825)\\,\\mathrm u=-0.001280\\,\\mathrm u=-1.192\\,\\mathrm{MeV}$．\n\n(2) 重心運動のエネルギーは使えず，重心系の運動エネルギー $\\frac{M_N}{m_\\alpha+M_N}T$ が $-Q$ 以上必要：$T_{\\rm th}=1.192\\times18.006/14.003=1.533\\,\\mathrm{MeV}$．\n\n(3) $s=(m_\\alpha+M_N)^2c^4+2M_Nc^2T\\ge(m_p+M_O)^2c^4$ より\n\\[T_{\\rm th}=\\frac{(m_p+M_O)^2-(m_\\alpha+M_N)^2}{2M_N}c^2=-Q\\,\\frac{m_p+M_O+m_\\alpha+M_N}{2M_N}=1.5332\\,\\mathrm{MeV}.\\]\n(2) との違いは $|Q|$ が静止エネルギーに比べ極めて小さい（$\\sim10^{-4}$）ため $5\\times10^{-5}\\,\\mathrm{MeV}$ 程度にすぎず，核反応のしきい値は非相対論で十分である．\n\n(4) しきい値では生成物は重心とともに一体で動く．重心速度は全運動量/全質量なので各生成物の運動エネルギーは質量に比例する：$T_p=\\frac{m_p}{m_p+M_O}(T_{\\rm th}+Q)=\\frac{1.008}{18.007}\\times0.341=0.019\\,\\mathrm{MeV}$．（${}^{17}\\mathrm O$ が $0.322\\,\\mathrm{MeV}$ を持つ．）"
+   }
+  ],
+  "idea": {
+   "tex": "吸熱反応では重心の運動エネルギーが使えないぶんしきい値が上がり，しきい値では生成物は重心と共に動く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "しきい値",
+   "吸熱反応",
+   "重心系",
+   "不変質量"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-03-133",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 2,
+  "minutes": 25,
+  "theme": "重陽子の光分解と中性子質量の決定",
+  "topic": "重陽子の光分解と中性子質量の決定",
+  "statement": {
+   "tex": "${}^2\\mathrm H$（原子質量 $2.014102\\,\\mathrm u$）に $E_\\gamma=2.615\\,\\mathrm{MeV}$ の $\\gamma$ 線を当てて陽子と中性子に分解した．生成した陽子と中性子の運動エネルギーの和を測ると $0.391\\,\\mathrm{MeV}$ であった．${}^1\\mathrm H=1.007825\\,\\mathrm u$，$1\\,\\mathrm{u}=931.494\\,\\mathrm{MeV}/c^2$ とする．\n\\begin{enumerate}\n\\item 重陽子の結合エネルギー $B$ と中性子の質量を求めよ．\n\\item 生成物の運動エネルギーの和のうち，重心運動に使われる分を求めよ．\n\\item 分解が起こる最小の光子エネルギーを $B$ を用いて表し，値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $B=2.224\\,\\mathrm{MeV}$，$m_n=1.008665\\,\\mathrm u$　(2) 約 $1.8\\,\\mathrm{keV}$　(3) $E_\\gamma^{\\rm th}\\approx B\\left(1+\\dfrac{B}{2M_dc^2}\\right)=2.2257\\,\\mathrm{MeV}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) エネルギー保存 $E_\\gamma+M_dc^2=m_pc^2+m_nc^2+T$ より $B=(m_p+m_n-M_d)c^2=E_\\gamma-T=2.224\\,\\mathrm{MeV}$（$=0.002388\\,\\mathrm u$）．原子質量で電子数はそろっているので\n\\[m_n=M({}^2\\mathrm H)+0.002388-M({}^1\\mathrm H)=1.008665\\,\\mathrm u.\\]\n\n(2) 光子の運動量 $E_\\gamma/c$ は保存されるので，重心は $p=E_\\gamma/c$ で動き，そのエネルギーは $\\approx E_\\gamma^2/(2M_dc^2)=2.615^2/(2\\times1876)=1.8\\times10^{-3}\\,\\mathrm{MeV}$．$B$ の決定精度に影響する程度ではない．\n\n(3) (2) と同じ理由で $E_\\gamma^{\\rm th}=\\dfrac{(m_p+m_n)^2-M_d^2}{2M_d}c^2=B\\left(1+\\dfrac{B}{2M_dc^2}\\right)=2.2257\\,\\mathrm{MeV}$（$B$ より $1.3\\,\\mathrm{keV}$ 大）．"
+   }
+  ],
+  "idea": {
+   "tex": "光分解の運動学から結合エネルギーと中性子質量が決まり，光子運動量のため反跳分だけしきい値が上がる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重陽子",
+   "光分解",
+   "中性子質量",
+   "結合エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-03-134",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 2,
+  "minutes": 30,
+  "theme": "重水素燃料サイクルと海水のエネルギー",
+  "topic": "重水素燃料サイクルと海水のエネルギー",
+  "statement": {
+   "tex": "原子質量 ${}^1\\mathrm H=1.007825$，$n=1.008665$，${}^2\\mathrm H=2.014102$，${}^3\\mathrm H=3.016049$，${}^3\\mathrm{He}=3.016029$，${}^4\\mathrm{He}=4.002603$（u），$1\\,\\mathrm{u}=931.494\\,\\mathrm{MeV}/c^2$，$N_A=6.022\\times10^{23}$ とする．\n\\begin{enumerate}\n\\item D+D→T+p，D+D→${}^3$He+n，D+T→${}^4$He+n，D+${}^3$He→${}^4$He+p の $Q$ 値を求めよ．\n\\item 生じた T と ${}^3$He がすべて D と反応して燃え尽きる場合，正味の反応 $6\\,\\mathrm D\\to2\\,{}^4\\mathrm{He}+2p+2n$ の放出エネルギーが (1) の 4 つの和に等しいことを示し，重陽子 1 個あたりのエネルギーを求めよ．\n\\item 海水 $1\\,\\mathrm L$（水 $1000\\,\\mathrm g$，分子量 $18.0$，D/H 原子数比 $1.56\\times10^{-4}$）中の D がすべてこのサイクルで燃えたときのエネルギーを求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $4.03$，$3.27$，$17.59$，$18.35\\,\\mathrm{MeV}$　(2) $43.2\\,\\mathrm{MeV}$，D 1 個あたり $7.2\\,\\mathrm{MeV}$　(3) $1.2\\times10^{10}\\,\\mathrm J$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $Q_1=(2\\times2.014102-3.016049-1.007825)\\,\\mathrm u=0.004330\\,\\mathrm u=4.03\\,\\mathrm{MeV}$，\n$Q_2=(4.028204-3.016029-1.008665)\\,\\mathrm u=3.27\\,\\mathrm{MeV}$，\n$Q_3=(2.014102+3.016049-4.002603-1.008665)\\,\\mathrm u=17.59\\,\\mathrm{MeV}$，\n$Q_4=(2.014102+3.016029-4.002603-1.007825)\\,\\mathrm u=18.35\\,\\mathrm{MeV}$．\n\n(2) 4 反応を足すと左辺 $2\\mathrm D+2\\mathrm D+(\\mathrm D+\\mathrm T)+(\\mathrm D+{}^3\\mathrm{He})$，右辺 $\\mathrm T+p+{}^3\\mathrm{He}+n+\\alpha+n+\\alpha+p$．T と ${}^3$He が相殺して $6\\mathrm D\\to2\\alpha+2p+2n$．$Q$ は質量差なので加法的で，$Q_{\\rm net}=Q_1+Q_2+Q_3+Q_4=43.2\\,\\mathrm{MeV}$（直接 $6\\times2.014102-2\\times4.002603-2\\times1.007825-2\\times1.008665$ からも同じ）．D 1 個あたり $7.2\\,\\mathrm{MeV}$．\n\n(3) H 原子数 $2\\times1000/18.0\\times N_A=6.69\\times10^{25}$，D は $1.04\\times10^{22}$ 個．$1.04\\times10^{22}\\times7.21\\times1.602\\times10^{-13}=1.2\\times10^{10}\\,\\mathrm J$．ガソリン約 $350\\,\\mathrm L$ 分（$3.4\\times10^7\\,\\mathrm{J/L}$）に相当する．"
+   }
+  ],
+  "idea": {
+   "tex": "$Q$ 値は質量差なので連鎖反応では加法的で，中間生成物が燃え尽きれば正味の反応だけで全エネルギーが決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "核融合",
+   "重水素",
+   "Q値",
+   "エネルギー資源"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-03-135",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 2,
+  "minutes": 25,
+  "theme": "太陽の水素燃焼とニュートリノ束",
+  "topic": "太陽の水素燃焼とニュートリノ束",
+  "statement": {
+   "tex": "太陽の光度を $L=3.85\\times10^{26}\\,\\mathrm W$，太陽と地球の距離を $1.496\\times10^{11}\\,\\mathrm m$ とし，太陽のエネルギー源は正味の反応 $4p\\to{}^4\\mathrm{He}+2e^++2\\nu_e$（陽電子は対消滅）であるとする．${}^1\\mathrm H=1.007825$，${}^4\\mathrm{He}=4.002603\\,\\mathrm u$，$1\\,\\mathrm{u}=931.494\\,\\mathrm{MeV}/c^2$．ニュートリノが持ち去るエネルギーは無視する．\n\\begin{enumerate}\n\\item 1 回の反応で放出されるエネルギー（原子質量で計算せよ）を求めよ．\n\\item 1 秒間に生成される He 核の数と，地球上でのニュートリノ束を求めよ．\n\\item 太陽質量 $2.0\\times10^{30}\\,\\mathrm{kg}$ の $70\\%$ が水素で，その $10\\%$ が燃えるまでの時間を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $26.7\\,\\mathrm{MeV}$　(2) $9.0\\times10^{37}\\,\\mathrm{s^{-1}}$，$6.4\\times10^{14}\\,\\mathrm{m^{-2}s^{-1}}$　(3) 約 $7\\times10^9$ 年"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 4 個の H 原子（電子 4 個込み）から He 原子（電子 2 個）＋陽電子 2 個ができ，陽電子と余った電子 2 個が対消滅するので，原子質量の差がそのまま放出エネルギー：$(4\\times1.007825-4.002603)\\,\\mathrm u=26.7\\,\\mathrm{MeV}$．\n\n(2) $\\dot N_{\\rm He}=L/Q=3.85\\times10^{26}/(26.73\\times1.602\\times10^{-13})=9.0\\times10^{37}\\,\\mathrm{s^{-1}}$．ニュートリノは 2 倍，等方に出るので\n\\[\\Phi=\\frac{2\\dot N_{\\rm He}}{4\\pi d^2}=6.4\\times10^{14}\\,\\mathrm{m^{-2}s^{-1}}.\\]\n（手のひら程度の面積を毎秒 $10^{11}$ 個程度が通過する．）\n\n(3) 燃える H の質量 $0.1\\times0.7\\times2.0\\times10^{30}=1.4\\times10^{29}\\,\\mathrm{kg}$．消費率 $4\\dot N_{\\rm He}m_{\\rm H}=6.0\\times10^{11}\\,\\mathrm{kg/s}$．時間 $2.3\\times10^{17}\\,\\mathrm s=7\\times10^9$ 年．主系列寿命（約 $10^{10}$ 年）の目安となる．"
+   }
+  ],
+  "idea": {
+   "tex": "光度と1反応のエネルギーから反応率が決まり，ニュートリノ束と寿命がそこから逆算できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "太陽",
+   "pp連鎖",
+   "ニュートリノ",
+   "核融合"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-03-136",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 2,
+  "minutes": 25,
+  "theme": "核分裂エネルギー200MeVの見積もり",
+  "topic": "核分裂エネルギー200MeVの見積もり",
+  "statement": {
+   "tex": "${}^{236}\\mathrm U^*$ が質量数 118，原子番号 46 の 2 つの等しい破片に分裂する場合を考える．1 核子あたりの結合エネルギーを U 付近で $7.6\\,\\mathrm{MeV}$，$A\\approx118$ 付近で $8.5\\,\\mathrm{MeV}$，核半径を $R=1.2A^{1/3}\\,\\mathrm{fm}$，$e^2/(4\\pi\\varepsilon_0)=1.44\\,\\mathrm{MeV\\,fm}$，$1\\,\\mathrm{u}=931.494\\,\\mathrm{MeV}/c^2$ とする．\n\\begin{enumerate}\n\\item 結合エネルギーの差から分裂の $Q$ 値を見積もれ．\n\\item 2 破片が球として接触した瞬間のクーロンエネルギーを求め，(1) と比べよ．\n\\item 静止エネルギーのうち運動エネルギーに変わる割合を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 約 $210\\,\\mathrm{MeV}$　(2) 約 $260\\,\\mathrm{MeV}$（同程度）　(3) 約 $0.09\\%$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $Q\\approx236\\times(8.5-7.6)=212\\,\\mathrm{MeV}$．\n\n(2) $R=1.2\\times118^{1/3}=5.89\\,\\mathrm{fm}$，中心間距離 $2R=11.8\\,\\mathrm{fm}$．$E_C=46^2\\times1.44/11.8=259\\,\\mathrm{MeV}$．$Q$ と同程度で，分裂エネルギーの大部分は破片間のクーロン反発で破片の運動エネルギーになる．$E_C$ が $Q$ をやや上回ることは，分裂の際にこの障壁を越える（またはトンネルする）必要があり，自発核分裂が起こりにくいことにも対応する（実際は破片が変形して接触距離が大きく，障壁はもっと低い）．\n\n(3) $200/(236\\times931.5)=9.1\\times10^{-4}$，約 $0.09\\%$．"
+   }
+  ],
+  "idea": {
+   "tex": "核分裂エネルギーは1核子あたり結合エネルギーの差（約1 MeV）×核子数で，その大半は破片のクーロン反発として現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "核分裂",
+   "結合エネルギー",
+   "クーロン障壁",
+   "液滴模型"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-03-137",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 2,
+  "minutes": 25,
+  "theme": "原子爆弾の世代数と効率",
+  "topic": "原子爆弾の世代数と効率",
+  "statement": {
+   "tex": "TNT 火薬 $15\\,\\mathrm{kt}$（$1\\,\\mathrm{kt}=4.184\\times10^{12}\\,\\mathrm J$）相当のエネルギーが ${}^{235}\\mathrm U$ の核分裂（1 回 $200\\,\\mathrm{MeV}$）で放出された．$N_A=6.022\\times10^{23}$．\n\\begin{enumerate}\n\\item 核分裂の回数と，分裂した ${}^{235}\\mathrm U$ の質量を求めよ．\n\\item 装填された ${}^{235}\\mathrm U$ が $64\\,\\mathrm{kg}$ だったとすると，燃焼効率はいくらか．\n\\item 1 個の中性子から始まり，各世代で分裂数が 2 倍になるとする．(1) の分裂数に達する世代数を求め，1 世代 $10\\,\\mathrm{ns}$ として所要時間を求めよ．\n\\item (3) より，最後の数世代で全エネルギーの大部分が出ることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2.0\\times10^{24}$ 回，$0.76\\,\\mathrm{kg}$　(2) 約 $1.2\\%$　(3) 約 $80$ 世代，約 $0.8\\,\\mu\\mathrm s$　(4) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $E=15\\times4.184\\times10^{12}=6.28\\times10^{13}\\,\\mathrm J$，1 回 $3.20\\times10^{-11}\\,\\mathrm J$ より $1.96\\times10^{24}$ 回．質量 $1.96\\times10^{24}\\times235/N_A=0.76\\,\\mathrm{kg}$．\n\n(2) $0.76/64=1.2\\%$．大部分は分裂する前に爆発で飛散してしまう．\n\n(3) $n$ 世代までの合計 $\\sum_{k=0}^{n}2^k=2^{n+1}-1$．$2^{n+1}=1.96\\times10^{24}$ より $n+1=\\log_2(1.96\\times10^{24})=80.7$，$n\\approx80$ 世代．時間 $80\\times10\\,\\mathrm{ns}=0.8\\,\\mu\\mathrm s$．\n\n(4) 最後の世代は $2^n$ で，合計 $2^{n+1}-1$ のほぼ半分．最後の 7 世代で $1-2^{-7}=99.2\\%$ を占める．すなわち全エネルギーの $99\\%$ 以上が最後の $70\\,\\mathrm{ns}$ で放出され，それまでの $70$ 世代余りは無視できるほどしかエネルギーを出さない．"
+   }
+  ],
+  "idea": {
+   "tex": "倍々の連鎖反応では総数の大半が最後の数世代に集中する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "核分裂",
+   "連鎖反応",
+   "原子爆弾",
+   "指数増大"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-03-138",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 2,
+  "minutes": 25,
+  "theme": "1/v 則と中性子遮蔽の厚さ",
+  "topic": "1/v 則と中性子遮蔽の厚さ",
+  "statement": {
+   "tex": "炭化ホウ素 $\\mathrm{B_4C}$（密度 $2.52\\,\\mathrm{g/cm^3}$，B の原子量 $10.81$，C の原子量 $12.01$）で中性子を遮蔽する．B 原子のうち $19.9\\%$ が ${}^{10}\\mathrm B$ で，${}^{10}\\mathrm B$ の吸収断面積は $0.0253\\,\\mathrm{eV}$ で $3840\\,\\mathrm b$（$1\\,\\mathrm b=10^{-24}\\,\\mathrm{cm^2}$），中性子の速さに反比例する（$1/v$ 則）．他の原子による吸収は無視する．$N_A=6.022\\times10^{23}$．\n\\begin{enumerate}\n\\item ${}^{10}\\mathrm B$ の数密度と，$0.0253\\,\\mathrm{eV}$ の中性子の巨視的吸収断面積・平均自由行程を求めよ．\n\\item $0.0253\\,\\mathrm{eV}$ の中性子を $99.9\\%$ 吸収する厚さを求めよ．\n\\item $1.0\\,\\mathrm{eV}$ の中性子を $99.9\\%$ 吸収する厚さを求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2.19\\times10^{22}\\,\\mathrm{cm^{-3}}$，$84\\,\\mathrm{cm^{-1}}$，$0.12\\,\\mathrm{mm}$　(2) $0.82\\,\\mathrm{mm}$　(3) $5.2\\,\\mathrm{mm}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathrm{B_4C}$ の式量 $55.25$．${}^{10}\\mathrm B$ 数密度 $n=\\dfrac{2.52}{55.25}\\times6.022\\times10^{23}\\times4\\times0.199=2.19\\times10^{22}\\,\\mathrm{cm^{-3}}$．$\\Sigma=n\\sigma=2.19\\times10^{22}\\times3840\\times10^{-24}=84\\,\\mathrm{cm^{-1}}$，$\\ell=1/\\Sigma=0.12\\,\\mathrm{mm}$．\n\n(2) 透過率 $e^{-\\Sigma x}=10^{-3}$ より $x=\\ln1000/\\Sigma=6.908/84=0.082\\,\\mathrm{cm}=0.82\\,\\mathrm{mm}$．\n\n(3) $v\\propto\\sqrt E$ なので $\\sigma\\propto E^{-1/2}$：$\\sigma(1\\,\\mathrm{eV})=3840\\sqrt{0.0253}=611\\,\\mathrm b$．厚さは $\\sqrt{1/0.0253}=6.29$ 倍の $5.2\\,\\mathrm{mm}$．速い中性子ほど吸収されにくく，遮蔽には減速材と組み合わせる必要がある．"
+   }
+  ],
+  "idea": {
+   "tex": "透過率 $e^{-n\\sigma x}$ に $1/v$ 則を組み込むと，必要な厚さはエネルギーの平方根に比例する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "中性子吸収",
+   "断面積",
+   "1/v則",
+   "遮蔽"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-03-139",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 2,
+  "minutes": 25,
+  "theme": "トリチウムのβ崩壊：Q = 18.54 keV，電子の最大運動エネルギー 18.533 keV，そのときの ³He の反跳 3.4 eV",
+  "topic": "トリチウムのβ崩壊：Q = 18.54 keV，電子の最大運動エネルギー 18.533 keV，そのときの ³He の反跳 3.4 eV",
+  "statement": {
+   "tex": "原子質量 $^3$H $3.0160492$ u，$^3$He $3.0160293$ u，$m_e=0.511$ MeV/$c^2$，$1$ u $=931.494$ MeV/$c^2$ とする（原子の結合エネルギーは無視）．\n\\begin{enumerate}\n\\item 崩壊の $Q$ 値を求めよ．\n\\item ニュートリノの質量を $0$ として，電子の最大の全エネルギーの式と運動エネルギーを求めよ．\n\\item そのときの $^3$He の反跳エネルギーを求めよ．ニュートリノの質量がこの終点の測定に効く理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $18.54$ keV　(2) $E_{\\max}=\\frac{M_T^2+m_e^2-M_{He}^2}{2M_T}c^2$，$18.533$ keV　(3) $3.4$ eV．終点付近ではニュートリノのエネルギーが小さく，質量の影響が相対的に大きい"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) ニュートリノと He が一緒に動くとき電子のエネルギーが最大．"
+   }
+  ],
+  "idea": {
+   "tex": "ニュートリノ質量の実験はこの終点を測る．原題の中性子をトリチウムにした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "β崩壊",
+   "3体崩壊",
+   "反跳"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "NU-03-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -5367,6 +6850,110 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-03-140",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 3,
+  "minutes": 25,
+  "theme": "反跳とメスバウアー効果",
+  "topic": "反跳とメスバウアー効果",
+  "statement": {
+   "tex": "${}^{57}\\mathrm{Fe}$ の第1励起状態（励起エネルギー $E_0=14.41\\,\\mathrm{keV}$，平均寿命 $\\tau=141\\,\\mathrm{ns}$）からのガンマ線を，同種の基底状態の原子核で共鳴吸収させたい．原子核の質量を $Mc^2=56.935\\times931.49\\,\\mathrm{MeV}$，$\\hbar=6.582\\times10^{-16}\\,\\mathrm{eV\\,s}$ とする．\n\\begin{enumerate}\n\\item 自由な原子核が放出・吸収するときの反跳エネルギー $E_R$ と，準位の自然幅 $\\Gamma=\\hbar/\\tau$ を求め，比 $2E_R/\\Gamma$ を求めよ．\n\\item 自由原子核同士で共鳴を回復するために，線源を吸収体に向けて動かすドップラー効果を使うとする．必要な速さを求めよ．\n\\item 原子核が結晶に固く束縛され反跳が結晶全体で受け止められる場合（無反跳放出），ドップラー速度を $\\Gamma$ だけずらすのに必要な速さを求めよ．この速さの小ささから何が測定できるか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_R\\approx1.96\\times10^{-3}\\,\\mathrm{eV}$，$\\Gamma\\approx4.7\\times10^{-9}\\,\\mathrm{eV}$，$2E_R/\\Gamma\\approx8\\times10^5$ (2) 約 $81\\,\\mathrm{m/s}$ (3) 約 $0.10\\,\\mathrm{mm/s}$；超微細相互作用・重力赤方偏移など $10^{-12}$ 程度の相対エネルギー変化"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $E_R=\\dfrac{E_0^2}{2Mc^2}=\\dfrac{(1.441\\times10^4)^2}{2\\times5.303\\times10^{10}}\\,\\mathrm{eV}=1.96\\times10^{-3}\\,\\mathrm{eV}$．$\\Gamma=\\hbar/\\tau=6.582\\times10^{-16}/1.41\\times10^{-7}=4.67\\times10^{-9}\\,\\mathrm{eV}$．放出光子は $E_0-E_R$，吸収には $E_0+E_R$ が必要で，そのずれ $2E_R$ は自然幅の $8.4\\times10^5$ 倍．自由原子核では共鳴吸収できない．\n\n(2) $\\Delta E/E=v/c$ より $v=c\\cdot2E_R/E_0=3.00\\times10^8\\times3.92\\times10^{-3}/1.441\\times10^4=81\\,\\mathrm{m/s}$．\n\n(3) 反跳質量が実質無限大になり $E_R\\to0$．線源を $v=c\\Gamma/E_0=3.00\\times10^8\\times4.67\\times10^{-9}/1.441\\times10^4=9.7\\times10^{-5}\\,\\mathrm{m/s}\\approx0.1\\,\\mathrm{mm/s}$ 動かすだけで共鳴が外れる．相対分解能 $\\Gamma/E_0\\approx3\\times10^{-13}$ で，化学シフト・核の超微細分裂・重力赤方偏移（パウンド＝レプカ実験）などが測定できる．"
+   }
+  ],
+  "idea": {
+   "tex": "光子の再吸収は反跳による 2E_R のずれと自然幅の比較で決まり，結晶全体で反跳を受ければ極めて鋭い共鳴が実現する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "反跳",
+   "共鳴吸収",
+   "メスバウアー効果",
+   "自然幅",
+   "ドップラー効果"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-03-141",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-61",
+  "level": 3,
+  "minutes": 35,
+  "theme": "Gamow因子と半減期の桁違い",
+  "topic": "Gamow因子と半減期の桁違い",
+  "statement": {
+   "tex": "α崩壊を，半径 $R$ の核の外側のクーロン障壁 $V(r)=2Z_de^2/(4\\pi\\varepsilon_0r)$（$r>R$，$Z_d$ は娘核の原子番号）を α 粒子（換算質量 $\\mu$，エネルギー $E$）が $\\ell=0$ でトンネルする過程とみなす．WKB 近似で透過率を $T=e^{-2\\gamma}$，$\\gamma=\\frac1\\hbar\\int_R^D\\sqrt{2\\mu(V-E)}\\,dr$（$V(D)=E$）とする．\n\\begin{enumerate}\n\\item $x=R/D$，$\\kappa=\\sqrt{2\\mu E}/\\hbar$ として $\\gamma=\\kappa D\\left[\\arccos\\sqrt x-\\sqrt{x(1-x)}\\right]$ を示し，$x\\ll1$ で $\\gamma\\approx\\kappa D\\left[\\frac{\\pi}{2}-2\\sqrt x+c\\,x^{3/2}\\right]$ の係数 $c$ を求めよ．\n\\item $Z_d=82$，$R=7.1\\,\\mathrm{fm}$，$\\mu c^2=3656\\,\\mathrm{MeV}$，$e^2/4\\pi\\varepsilon_0=1.440\\,\\mathrm{MeV\\,fm}$，$\\hbar c=197.3\\,\\mathrm{MeV\\,fm}$ として，$E=5.30\\,\\mathrm{MeV}$ と $E=7.69\\,\\mathrm{MeV}$ のそれぞれについて $\\gamma$ を求めよ．\n\\item 核内での α 粒子の衝突頻度が同じだと仮定すると，2つの崩壊の半減期の比はおよそ何桁か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $c=1/3$\n(2) $E=5.30$：$D\\approx44.6\\,\\mathrm{fm}$，$\\gamma\\approx35.3$；$E=7.69$：$D\\approx30.7\\,\\mathrm{fm}$，$\\gamma\\approx23.9$\n(3) $e^{2(35.3-23.9)}\\approx8\\times10^{9}$，約10桁（低エネルギー側が長寿命）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $V-E=E(D/r-1)$ なので $\\gamma=\\kappa\\int_R^D\\sqrt{D/r-1}\\,dr$．$r=D\\cos^2\\theta$ と置くと $dr=-2D\\cos\\theta\\sin\\theta\\,d\\theta$，$\\sqrt{D/r-1}=\\tan\\theta$ で\n\\[ \\gamma=2\\kappa D\\int_0^{\\theta_0}\\sin^2\\theta\\,d\\theta=\\kappa D\\left[\\theta_0-\\sin\\theta_0\\cos\\theta_0\\right],\\ \\cos\\theta_0=\\sqrt x, \\]\nすなわち $\\gamma=\\kappa D[\\arccos\\sqrt x-\\sqrt{x(1-x)}]$．$s=\\sqrt x$ として $\\arccos s=\\frac\\pi2-s-\\frac{s^3}{6}-\\dots$，$s\\sqrt{1-s^2}=s-\\frac{s^3}{2}-\\dots$ なので $\\gamma=\\kappa D[\\frac\\pi2-2s+\\frac{s^3}{3}+\\dots]$，$c=\\frac13$．\n(2) $D=2Z_d(1.440)/E$．$E=5.30$：$D=44.56\\,\\mathrm{fm}$，$\\kappa=\\sqrt{2\\cdot3656\\cdot5.30}/197.3=0.998\\,\\mathrm{fm^{-1}}$，$x=0.159$．$\\kappa D=44.5$，括弧内 $=\\arccos(0.399)-\\sqrt{0.159\\cdot0.841}=1.160-0.366=0.793$，$\\gamma\\approx35.3$．\n$E=7.69$：$D=30.71\\,\\mathrm{fm}$，$\\kappa=1.202\\,\\mathrm{fm^{-1}}$，$x=0.231$，$\\kappa D=36.9$，括弧内 $\\approx0.647$，$\\gamma\\approx23.9$．（展開式の3項までで $35.28$，$23.85$ と良く合い，2項までだと $34.3$，$22.5$ と指数で1以上ずれる．）\n(3) 半減期 $\\propto1/T=e^{2\\gamma}$ なので比は $e^{2(35.30-23.90)}=e^{22.8}\\approx8\\times10^9$，約10桁．エネルギーが1.45倍違うだけで寿命は約 $10^{10}$ 倍違う（Geiger–Nuttall 則：$\\ln t_{1/2}\\approx\\pi\\kappa D\\propto Z_d/\\sqrt E$ が主要項）．"
+   }
+  ],
+  "idea": {
+   "tex": "Gamow 因子の厳密形と展開から，α崩壊のエネルギーの僅かな差が寿命の10桁の差になることを数値で示す．展開の打ち切りが指数の精度に効くことにも注意させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $c$：1/3\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "α崩壊",
+   "トンネル効果",
+   "WKB近似",
+   "Gamow因子",
+   "Geiger-Nuttall則"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
    "origin": "derived",
    "rights": "unverified"
   },

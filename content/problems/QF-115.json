@@ -461,6 +461,57 @@
   }
  },
  {
+  "id": "QF-04-016",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-115",
+  "level": 2,
+  "minutes": 20,
+  "theme": "自由場の生成汎関数と有効作用の一致",
+  "topic": "自由場の生成汎関数と有効作用の一致",
+  "statement": {
+   "tex": "ユークリッド時間 $\\tau\\in\\mathbb{R}$ 上の自由場（調和振動子）\n\\[ S[\\phi]=\\int_{-\\infty}^{\\infty}d\\tau\\left[\\frac12\\dot\\phi^2+\\frac12\\omega^2\\phi^2\\right]\\quad(\\omega>0) \\]\nに外場 $J$ を結合させ，$e^{W[J]}=\\int\\mathcal{D}\\phi\\,e^{-S[\\phi]+\\int J\\phi}\\big/\\!\\int\\mathcal{D}\\phi\\,e^{-S[\\phi]}$ と定義する．外場として時刻 $0$ と $T>0$ に置かれた2つの点源 $J(\\tau)=j\\,[\\delta(\\tau)+\\delta(\\tau-T)]$ を考える．\n\\begin{enumerate}\n\\item $W[J]$ を $j,\\omega,T$ で表せ．\n\\item 古典場 $\\phi_{\\rm cl}(\\tau)=\\delta W/\\delta J(\\tau)$ を求め，有効作用 $\\Gamma[\\phi]=\\int J\\phi-W[J]$ について $\\Gamma[\\phi_{\\rm cl}]=S[\\phi_{\\rm cl}]$ がこの場合に成り立つことを，両辺を明示的に計算して確かめよ．\n\\item $T$ を変えたとき $W$ が増加するか減少するかを述べ，2つの点源の間に働く「力」が引力か斥力かを論じよ（$\\tau$ を1次元の空間座標とみなすと，$S[\\phi]-\\int J\\phi$ の最小値 $-W$ が源の静的エネルギーになる）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $W=\\dfrac{j^2}{2\\omega}\\left(1+e^{-\\omega T}\\right)$　(2) $\\phi_{\\rm cl}=\\dfrac{j}{2\\omega}\\left(e^{-\\omega|\\tau|}+e^{-\\omega|\\tau-T|}\\right)$，$\\Gamma[\\phi_{\\rm cl}]=S[\\phi_{\\rm cl}]=\\dfrac{j^2}{2\\omega}(1+e^{-\\omega T})$　(3) $T$ とともに $W$ は減少（同符号の源は引き合う：湯川型の引力）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 作用は2次なので平方完成により $W[J]=\\frac12\\iint J(\\tau)G(\\tau-\\tau')J(\\tau')$，ここで $G$ は $(-\\partial_\\tau^2+\\omega^2)G=\\delta(\\tau)$ の減衰解 $G(\\tau)=\\frac{e^{-\\omega|\\tau|}}{2\\omega}$．点源を代入すると\n\\[ W=\\frac{j^2}{2}\\left[2G(0)+2G(T)\\right]=\\frac{j^2}{2\\omega}\\left(1+e^{-\\omega T}\\right). \\]\n\\item $\\phi_{\\rm cl}(\\tau)=\\int G(\\tau-\\tau')J(\\tau')d\\tau'=\\frac{j}{2\\omega}\\left(e^{-\\omega|\\tau|}+e^{-\\omega|\\tau-T|}\\right)$．これは $(-\\partial^2+\\omega^2)\\phi_{\\rm cl}=J$ を満たす．\n$\\Gamma$ 側：$\\int J\\phi_{\\rm cl}=j[\\phi_{\\rm cl}(0)+\\phi_{\\rm cl}(T)]=\\frac{j^2}{\\omega}(1+e^{-\\omega T})=2W$ なので $\\Gamma[\\phi_{\\rm cl}]=2W-W=W$．\n$S$ 側：部分積分（$\\phi_{\\rm cl}$ は $|\\tau|\\to\\infty$ で減衰）により $S[\\phi_{\\rm cl}]=\\frac12\\int\\phi_{\\rm cl}(-\\partial^2+\\omega^2)\\phi_{\\rm cl}=\\frac12\\int\\phi_{\\rm cl}J=W$．\nよって $\\Gamma[\\phi_{\\rm cl}]=S[\\phi_{\\rm cl}]=\\frac{j^2}{2\\omega}(1+e^{-\\omega T})$．自由場では $\\Gamma[\\phi]=S[\\phi]$（定数を除く）であり，その2階汎関数微分 $-\\partial^2+\\omega^2$ が $W$ の2階微分 $G$ の逆核になっていることの具体例である．\n\\item $\\partial W/\\partial T=-\\frac{j^2}{2}e^{-\\omega T}<0$．$W$ を $-E_{\\rm int}$（相互作用エネルギーの符号反転）と見なすと $E_{\\rm int}=-\\frac{j^2}{2\\omega}e^{-\\omega T}$ は距離とともに増加し，$-dE_{\\rm int}/dT<0$ なので2つの同符号の源は互いに引き合う．これはスカラー交換による湯川型引力の1次元版で，到達距離は $1/\\omega$．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "2次作用では有効作用が古典作用に一致し，$W''$ と $\\Gamma''$ が互いに逆核になる．点源配置で具体的に検算し，スカラー交換が引力を生むことまで読み取る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $W$：(j^2/(2ω))(1+e^(-ωT))\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "生成汎関数",
+   "有効作用",
+   "グリーン関数",
+   "湯川ポテンシャル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "QF-04-010",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -617,6 +668,1044 @@
   }
  },
  {
+  "id": "QF-04-017",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-115",
+  "level": 3,
+  "minutes": 25,
+  "theme": "0次元φ⁴理論のSchwinger-Dyson方程式",
+  "topic": "0次元φ⁴理論のSchwinger-Dyson方程式",
+  "statement": {
+   "tex": "「0次元の場の理論」として，実変数 $\\phi$ 上の積分\n\\[ \\langle F\\rangle=\\frac{1}{Z}\\int_{-\\infty}^{\\infty}d\\phi\\,F(\\phi)\\,e^{-S(\\phi)},\\qquad S(\\phi)=\\frac12\\phi^2+\\frac{\\lambda}{4!}\\phi^4\\quad(\\lambda>0) \\]\nを考える．\n\\begin{enumerate}\n\\item $\\int d\\phi\\,\\frac{d}{d\\phi}\\left(\\phi^ne^{-S}\\right)=0$ から，$n\\ge1$ に対する Schwinger-Dyson 方程式\n\\[ \\langle\\phi^{n+1}\\rangle=n\\langle\\phi^{n-1}\\rangle-\\frac{\\lambda}{6}\\langle\\phi^{n+3}\\rangle \\]\nを導き，場の理論における「接触項」に対応する項がどれかを述べよ．\n\\item (1) だけを用いて（Wick の定理を使わずに）$\\langle\\phi^2\\rangle$ を $O(\\lambda^2)$ まで求めよ．\n\\item 連結4点関数 $\\langle\\phi^4\\rangle_c=\\langle\\phi^4\\rangle-3\\langle\\phi^2\\rangle^2$ を $O(\\lambda^2)$ まで求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 導出（解説参照）．$n\\langle\\phi^{n-1}\\rangle$ が接触項．\n(2) $\\langle\\phi^2\\rangle=1-\\dfrac{\\lambda}{2}+\\dfrac{2\\lambda^2}{3}+O(\\lambda^3)$．\n(3) $\\langle\\phi^4\\rangle_c=-\\lambda+\\dfrac{7\\lambda^2}{2}+O(\\lambda^3)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\frac{d}{d\\phi}(\\phi^ne^{-S})=[n\\phi^{n-1}-\\phi^nS'(\\phi)]e^{-S}$，$S'=\\phi+\\frac{\\lambda}{6}\\phi^3$．境界項は $e^{-S}$ で消えるので\n$n\\langle\\phi^{n-1}\\rangle-\\langle\\phi^{n+1}\\rangle-\\frac{\\lambda}{6}\\langle\\phi^{n+3}\\rangle=0$．\n$\\langle\\phi^{n+1}\\rangle=\\langle\\phi\\cdot\\phi^n\\rangle$ の左辺は「運動方程式演算子 $S'$」を挿入したもので，$n\\langle\\phi^{n-1}\\rangle$ は $\\delta S/\\delta\\phi$ が他の場 $\\phi^n$ の1つに当たって消えた項，すなわち場の理論の $-i\\delta^{(4)}(x-x_j)$ を伴う接触項に対応する．\n\n(2) $\\langle\\phi^k\\rangle$ の $\\lambda$ 展開の0次は Gauss 積分 $(k-1)!!$．\n$n=5$ の式から $\\langle\\phi^6\\rangle=15+O(\\lambda)$．\n$n=3$：$\\langle\\phi^4\\rangle=3\\langle\\phi^2\\rangle-\\frac{\\lambda}{6}\\langle\\phi^6\\rangle$．\n$n=1$：$\\langle\\phi^2\\rangle=1-\\frac{\\lambda}{6}\\langle\\phi^4\\rangle$．\nまず $O(\\lambda)$ で $\\langle\\phi^2\\rangle=1-\\frac{\\lambda}{6}\\cdot3=1-\\frac\\lambda2$．これを $n=3$ に入れて $\\langle\\phi^4\\rangle=3(1-\\frac\\lambda2)-\\frac{15\\lambda}{6}+O(\\lambda^2)=3-4\\lambda+O(\\lambda^2)$．\n再び $n=1$ に入れて\n\\[ \\langle\\phi^2\\rangle=1-\\frac{\\lambda}{6}(3-4\\lambda)+O(\\lambda^3)=1-\\frac\\lambda2+\\frac{2\\lambda^2}{3}+O(\\lambda^3). \\]\n\n(3) $\\langle\\phi^4\\rangle$ を $O(\\lambda^2)$ まで得るには $\\langle\\phi^6\\rangle$ が $O(\\lambda)$ まで必要．$n=5$：$\\langle\\phi^6\\rangle=5\\langle\\phi^4\\rangle-\\frac\\lambda6\\langle\\phi^8\\rangle=5(3-4\\lambda)-\\frac{105\\lambda}{6}=15-\\frac{75}{2}\\lambda$．\n$n=3$：$\\langle\\phi^4\\rangle=3(1-\\frac\\lambda2+\\frac{2\\lambda^2}{3})-\\frac\\lambda6(15-\\frac{75}{2}\\lambda)=3-4\\lambda+\\frac{33}{4}\\lambda^2$．\n$3\\langle\\phi^2\\rangle^2=3(1-\\lambda+\\frac{19}{12}\\lambda^2)=3-3\\lambda+\\frac{19}{4}\\lambda^2$．\n差をとって $\\langle\\phi^4\\rangle_c=-\\lambda+\\frac{14}{4}\\lambda^2=-\\lambda+\\frac72\\lambda^2$．\n（$-\\lambda$ は頂点1個の木グラフ $-\\lambda\\cdot 1^4$ に対応する．）"
+   }
+  ],
+  "idea": {
+   "tex": "Schwinger-Dyson 方程式は積分の部分積分恒等式であり，それだけで摂動級数を再帰的に生成できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Schwinger-Dyson方程式",
+   "0次元場の理論",
+   "接触項",
+   "摂動展開",
+   "連結相関関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-04-018",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-115",
+  "level": 3,
+  "minutes": 30,
+  "theme": "Legendre変換と連結4点関数",
+  "topic": "Legendre変換と連結4点関数",
+  "statement": {
+   "tex": "有限個の変数 $\\phi_a$ の理論で $e^{W(J)}=\\int d^n\\phi\\,e^{-S(\\phi)+J_a\\phi_a}$ とし（$\\hbar=1$），$W$ の $J$ 微分を連結相関関数とする．有効作用を Legendre 変換 $\\Gamma(\\Phi)=J_a\\Phi_a-W(J)$，$\\Phi_a=\\partial W/\\partial J_a$ で定義する．添字つきの微分を $W_{ab}=G_{ab}$，$\\Gamma_{abc}$ などと書く．\n\\begin{enumerate}\n\\item $G=(\\Gamma'')^{-1}$，$W_{abc}=-G_{aa'}G_{bb'}G_{cc'}\\Gamma_{a'b'c'}$ を示し，さらに連結 4 点関数 $W_{abcd}$ を $G$，$\\Gamma_{abc}$，$\\Gamma_{abcd}$ で表せ．\n\\item 古典（ツリー）近似では $\\Gamma=S$ である．1 変数で $S=\\frac12\\phi^2+\\frac{g}{6}\\phi^3+\\frac{\\lambda}{24}\\phi^4$ のとき，ツリー近似の $W''''(0)$ を求め，各項を Feynman 図として解釈せよ．\n\\item ツリー近似の $W(J)=\\max_\\phi[J\\phi-S(\\phi)]$ を $J^4$ の次数まで直接計算し，(2) の結果を確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $W_{abcd}=G^4\\big[-\\Gamma_{abcd}+\\Gamma_{abe}G_{ef}\\Gamma_{fcd}+\\Gamma_{ace}G_{ef}\\Gamma_{fbd}+\\Gamma_{ade}G_{ef}\\Gamma_{fbc}\\big]$（外線に $G$ を 4 本）．　(2) $W''''(0)=3g^2-\\lambda$．　(3) $W=\\frac{J^2}2-\\frac{g}{6}J^3+\\frac{3g^2-\\lambda}{24}J^4+\\cdots$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Phi_a=W_a$，$J_a=\\Gamma_a$ より $\\partial\\Phi_a/\\partial J_b=W_{ab}$，$\\partial J_a/\\partial\\Phi_b=\\Gamma_{ab}$ で互いに逆行列：$G=(\\Gamma'')^{-1}$．$J_c$ で微分すると $\\partial_{J_c}G=-G(\\partial_{J_c}\\Gamma'')G$，$\\partial_{J_c}\\Gamma_{a'b'}=\\Gamma_{a'b'c'}G_{c'c}$ より\n\\[ W_{abc}=-G_{aa'}G_{bb'}G_{cc'}\\Gamma_{a'b'c'}. \\]\nもう一度 $J_d$ で微分する．$\\Gamma_{a'b'c'}$ の微分は $\\Gamma_{a'b'c'd'}G_{d'd}$，各 $G$ の微分は $W_{\\cdot\\cdot d}=-GGG\\Gamma$ を与える．3 つの $G$ からの寄与がそれぞれ 1 つのチャネルになり\n\\[ W_{abcd}=G_{aa'}G_{bb'}G_{cc'}G_{dd'}\\left[-\\Gamma_{a'b'c'd'}+\\Gamma_{a'b'e}G_{ef}\\Gamma_{fc'd'}+\\Gamma_{a'c'e}G_{ef}\\Gamma_{fb'd'}+\\Gamma_{a'd'e}G_{ef}\\Gamma_{fb'c'}\\right]. \\]\n1 変数では $W''''=-\\Gamma''''G^4+3(\\Gamma''')^2G^5$．\n\n(2) $J=0$ で $\\Phi=0$，$\\Gamma''=1$，$\\Gamma'''=g$，$\\Gamma''''=\\lambda$ より $G=1$，\n\\[ W''''(0)=-\\lambda+3g^2. \\]\n$-\\lambda$ は 4 点接触頂点，$3g^2$ は 3 点頂点 2 個を伝播関数 1 本でつないだ $s,t,u$ の 3 チャネル（頂点因子 $-g$ の 2 乗）．\n\n(3) $J=S'(\\phi)=\\phi+\\frac g2\\phi^2+\\frac\\lambda6\\phi^3$ を逆に解くと $\\phi=J-\\frac g2J^2+\\left(\\frac{g^2}2-\\frac\\lambda6\\right)J^3+O(J^4)$．$W=J\\phi-S(\\phi)$ に代入して整理すると\n\\[ W=\\frac{J^2}{2}-\\frac{g}{6}J^3+\\frac{3g^2-\\lambda}{24}J^4+O(J^5), \\]\nよって $W''(0)=1$，$W'''(0)=-g$，$W''''(0)=3g^2-\\lambda$ で (1)(2) と一致．"
+   }
+  ],
+  "idea": {
+   "tex": "Γ の頂点を G でつなぐと連結相関関数がツリー図として再構成され，4 点では 3 チャネルの交換図が現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "有効作用",
+   "Legendre変換",
+   "1PI頂点",
+   "連結相関関数",
+   "ツリー近似"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-04-019",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-115",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ブロック行列とSchurのPfaffian",
+  "topic": "ブロック行列とSchurのPfaffian",
+  "statement": {
+   "tex": "Grassmann 変数 $\\theta_1,\\dots,\\theta_{2k}$ の積分を $\\int d^{2k}\\theta\\,\\theta_1\\theta_2\\cdots\\theta_{2k}=1$ と規格化すると，実反対称行列 $A$ に対し $\\int d^{2k}\\theta\\,e^{\\frac12\\theta_aA_{ab}\\theta_b}=\\mathrm{Pf}(A)$ が成り立つ（$\\mathrm{Pf}\\begin{pmatrix}0&a\\\\-a&0\\end{pmatrix}=a$）．\n\\begin{enumerate}\n\\item $k\\times k$ 行列 $B$ について $A=\\begin{pmatrix}0&B\\\\-B^T&0\\end{pmatrix}$ のとき $\\mathrm{Pf}(A)=(-1)^{k(k-1)/2}\\det B$ を Grassmann 積分で示せ．\n\\item 4 個の正の数 $x_1,\\dots,x_4$ に対し $A_{ij}=\\dfrac{x_i-x_j}{x_i+x_j}$ とする．$\\mathrm{Pf}(A)=A_{12}A_{34}-A_{13}A_{24}+A_{14}A_{23}$ を用いて\n\\[ \\mathrm{Pf}(A)=\\prod_{i<j}\\frac{x_i-x_j}{x_i+x_j} \\]\nを示せ．\n\\item (2) の行列の行列式を求めよ．$x_i$ のうち 2 つが一致すると何が起こるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) 証明（解説参照）．　(3) $\\det A=\\prod_{i<j}\\left(\\frac{x_i-x_j}{x_i+x_j}\\right)^2$；2 つが一致すると対応する 2 行が等しくなり $\\mathrm{Pf}=\\det=0$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\theta=(\\eta_1,\\dots,\\eta_k,\\chi_1,\\dots,\\chi_k)$ とすると $\\frac12\\theta A\\theta=\\eta_iB_{ij}\\chi_j=\\sum_i\\eta_i\\xi_i$，$\\xi_i=B_{ij}\\chi_j$．偶元 $\\eta_i\\xi_i$ は互いに可換なので $e^{\\sum\\eta_i\\xi_i}=\\prod_i(1+\\eta_i\\xi_i)$，最高次は $\\eta_1\\xi_1\\eta_2\\xi_2\\cdots\\eta_k\\xi_k$．これを $\\eta_1\\cdots\\eta_k\\xi_1\\cdots\\xi_k$ に並べ替える符号は，$\\xi_1$ が $\\eta_2,\\dots,\\eta_k$ を，$\\xi_2$ が $\\eta_3,\\dots$ を越えるので $(-1)^{(k-1)+(k-2)+\\cdots}=(-1)^{k(k-1)/2}$．さらに $\\xi_1\\cdots\\xi_k=\\det B\\,\\chi_1\\cdots\\chi_k$．規格化より\n\\[ \\mathrm{Pf}(A)=(-1)^{k(k-1)/2}\\det B. \\]\n\n(2) $u_{ij}=\\frac{x_i-x_j}{x_i+x_j}$ とおき，両辺に $\\prod_{i<j}(x_i+x_j)$ を掛けた多項式等式を示す．左辺 $\\times\\prod(x_i+x_j)$ は次数 6 の多項式で，$x_i\\leftrightarrow x_j$ の交換について反対称（Pfaffian は添字の置換で符号を変える）なので $\\prod_{i<j}(x_i-x_j)$（次数 6）で割り切れ，定数倍となる．定数は例えば $x=(t^3,t^2,t,1)$ として $t\\to\\infty$ の主要項を比べると，各 $u_{ij}\\to1$ で左辺 $\\to1-1+1=1$，右辺 $\\to1$．よって定数は 1．（直接展開でも確認できる．）\n\n(3) $\\det A=\\mathrm{Pf}(A)^2=\\prod_{i<j}\\left(\\frac{x_i-x_j}{x_i+x_j}\\right)^2$．$x_i=x_j$ なら $u_{ij}=0$ となり Pfaffian も行列式も 0．このとき $i$ 行と $j$ 行は等しくなる（$u_{ik}=u_{jk}$）ので退化と整合する．"
+   }
+  ],
+  "idea": {
+   "tex": "Grassmann 積分の並べ替え符号からブロック反対称行列の Pfaffian を求め，反対称性と次数の議論で Schur の Pfaffian 恒等式を示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Pfaffian",
+   "Grassmann積分",
+   "反対称行列",
+   "Schur恒等式",
+   "行列式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-04-020",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-115",
+  "level": 3,
+  "minutes": 30,
+  "theme": "0次元Gross–Neveu模型とHermite多項式",
+  "topic": "0次元Gross–Neveu模型とHermite多項式",
+  "statement": {
+   "tex": "$N$ 組の Grassmann 変数 $\\psi_i,\\bar\\psi_i$ に対し $\\int d\\bar\\psi\\,d\\psi\\,e^{-a\\bar\\psi\\psi}=a$ と規格化し，\n\\[ Z_N=\\int\\prod_{i=1}^Nd\\bar\\psi_id\\psi_i\\,\\exp\\left[-m\\sum_i\\bar\\psi_i\\psi_i-\\frac g2\\Big(\\sum_i\\bar\\psi_i\\psi_i\\Big)^2\\right] \\]\nを考える．\n\\begin{enumerate}\n\\item $N=2$ のとき $Z_2$ を直接展開で求めよ．\n\\item 一般の $N$ について\n\\[ Z_N=\\sum_{k=0}^{\\lfloor N/2\\rfloor}\\frac{N!}{k!(N-2k)!}m^{N-2k}\\left(-\\frac g2\\right)^k=g^{N/2}\\mathrm{He}_N\\!\\left(\\frac m{\\sqrt g}\\right) \\]\nを示せ（$\\mathrm{He}_N$ は確率論者の Hermite 多項式）．\n\\item 補助場 $\\sigma$ を用いて $Z_N=\\int\\frac{d\\sigma}{\\sqrt{2\\pi g}}e^{-\\sigma^2/2g}(m+i\\sigma)^N$ と書けることを示せ．また $N=4$ で $Z_4=0$ となる実数 $m$ をすべて求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $Z_2=m^2-g$．　(2) 証明（解説参照）．　(3) $m=\\pm\\sqrt{(3\\pm\\sqrt6)g}\\approx\\pm0.742\\sqrt g,\\ \\pm2.334\\sqrt g$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$n_i=\\bar\\psi_i\\psi_i$ は偶で互いに可換，$n_i^2=0$．規格化から $\\int d\\bar\\psi d\\psi(1-an)=a$ なので $\\int n=-1$，$\\int1=0$．\n\n(1) $(n_1+n_2)^2=2n_1n_2$ より $e^{-S}=(1-mn_1)(1-mn_2)(1-gn_1n_2)$．$n_1n_2$ の係数は $m^2-g$，$\\int n_1n_2=(-1)^2=1$ なので $Z_2=m^2-g$．\n\n(2) $x=\\sum n_i$，$f(x)=e^{-mx-gx^2/2}=\\sum_jc_jx^j$．$x^N=N!\\,n_1\\cdots n_N$，$x^{j>N}=0$ で，積分は $n_1\\cdots n_N$ の係数だけを拾うので $Z_N=(-1)^NN!\\,c_N$．\n\\[ c_N=\\sum_k\\frac{(-m)^{N-2k}}{(N-2k)!}\\frac{(-g/2)^k}{k!}\\ \\Rightarrow\\ Z_N=\\sum_k\\frac{N!}{k!(N-2k)!}m^{N-2k}\\left(-\\frac g2\\right)^k. \\]\n$\\mathrm{He}_N(y)=\\sum_k\\frac{(-1)^kN!}{k!(N-2k)!2^k}y^{N-2k}$ と比べて $Z_N=g^{N/2}\\mathrm{He}_N(m/\\sqrt g)$．$k$ は 4 点頂点の数，$N!/(k!(N-2k)!2^k)$ は $N$ 個のフレーバーから頂点に入るペアの選び方（ループの数え上げ）である．\n\n(3) $e^{-gx^2/2}=\\int\\frac{d\\sigma}{\\sqrt{2\\pi g}}e^{-\\sigma^2/2g+i\\sigma x}$ を用いると，$\\psi$ 積分は $e^{-(m-i\\sigma)x}$ を与え $\\prod_i(m-i\\sigma)=(m-i\\sigma)^N$．$\\sigma\\to-\\sigma$ で $(m+i\\sigma)^N$．検算：$\\langle\\sigma^{2k}\\rangle=(2k-1)!!g^k$ より\n\\[ \\sum_k\\binom{N}{2k}m^{N-2k}(-1)^k(2k-1)!!g^k=\\sum_k\\frac{N!}{k!(N-2k)!}m^{N-2k}\\left(-\\frac g2\\right)^k. \\]\n$N=4$：$Z_4=m^4-6gm^2+3g^2=0$ より $m^2=(3\\pm\\sqrt6)g$．ボソンの分配関数は正だが，Grassmann 積分は正値性をもたず実の $m$ で零点をもつ．"
+   }
+  ],
+  "idea": {
+   "tex": "Grassmann の冪零性で 0 次元の 4 フェルミ理論は有限多項式になり，Hermite 多項式として補助場表示と一致する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $Z_2$：m^2-g\n(2) 証明\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Grassmann積分",
+   "Gross-Neveu模型",
+   "Hubbard-Stratonovich変換",
+   "Hermite多項式",
+   "0次元場の理論"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-04-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-115",
+  "level": 3,
+  "minutes": 30,
+  "theme": "0次元O(N)模型の2点・4点関数と対称因子",
+  "topic": "0次元O(N)模型の2点・4点関数と対称因子",
+  "statement": {
+   "tex": "$N$ 成分の実変数 $\\boldsymbol\\phi=(\\phi_1,\\dots,\\phi_N)$ に対する「0 次元場の理論」\n\\[ Z[\\boldsymbol J]=\\int d^N\\phi\\,\\exp\\Big[-\\frac1\\hbar\\Big(\\frac{m^2}{2}\\boldsymbol\\phi^2+\\frac{g}{4!}(\\boldsymbol\\phi^2)^2-\\boldsymbol J\\cdot\\boldsymbol\\phi\\Big)\\Big] \\]\nを考える（$m^2>0$，$g>0$）．自由伝播関数は $\\langle\\phi_a\\phi_b\\rangle_0=\\delta_{ab}\\hbar/m^2$ である．\n\\begin{enumerate}\n\\item $\\langle\\phi_a\\phi_b\\rangle=\\delta_{ab}G$ とおく．動径積分を利用して $G$ を $g^2$ の次数まで求めよ．\n\\item $O(g)$ の係数に現れる $N$ 依存性を，タドポール図の内部ループで添字和が取れる縮約と取れない縮約の数え上げにより説明せよ．\n\\item $N=1$ のとき，連結 4 点関数 $G_c^{(4)}=\\langle\\phi^4\\rangle-3\\langle\\phi^2\\rangle^2$ を $g^2$ の次数まで求め，$g^2$ の係数を，1 ループの $s,t,u$ チャネルの図と外線への自己エネルギー挿入の図からの寄与に分解して説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $G=\\dfrac{\\hbar}{m^2}\\Big[1-\\dfrac{(N+2)}{6}\\dfrac{g\\hbar}{m^4}+\\dfrac{(N+2)(N+3)}{18}\\dfrac{g^2\\hbar^2}{m^8}\\Big]+O(g^3)$\n(2) 添字ループを含む縮約が $N$，含まない縮約が $2$ の重みを持ち，合わせて $(N+2)/6$．\n(3) $G_c^{(4)}=-\\dfrac{g\\hbar^3}{m^8}+\\dfrac72\\dfrac{g^2\\hbar^4}{m^{12}}$，$\\frac72=3\\times\\frac12+4\\times\\frac12$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $r=|\\boldsymbol\\phi|$ とすると自由理論では $\\langle r^{2k}\\rangle_0=\\Big(\\dfrac{2\\hbar}{m^2}\\Big)^k\\dfrac{\\Gamma(N/2+k)}{\\Gamma(N/2)}$（$r^2$ はガンマ分布）．$x\\equiv g\\hbar/m^4$ とし，相互作用因子を展開すると\n\\[ \\langle r^2\\rangle=\\frac{\\langle r^2\\rangle_0-\\frac{g}{24\\hbar}\\langle r^6\\rangle_0+\\frac{g^2}{1152\\hbar^2}\\langle r^{10}\\rangle_0}{1-\\frac{g}{24\\hbar}\\langle r^4\\rangle_0+\\frac{g^2}{1152\\hbar^2}\\langle r^8\\rangle_0}. \\]\n$\\langle r^{2k}\\rangle_0=(\\hbar/m^2)^k\\,2^k (N/2)_k$（$(a)_k$ はポッホハマー記号）を代入し $g^2$ まで展開すると\n\\[ \\langle r^2\\rangle=\\frac{N\\hbar}{m^2}\\Big[1-\\frac{N+2}{6}x+\\frac{(N+2)(N+3)}{18}x^2\\Big]. \\]\n対称性より $G=\\langle r^2\\rangle/N$ で答えを得る．\n\n(2) 頂点 $\\frac{g}{4!}(\\phi_c\\phi_c)(\\phi_d\\phi_d)$ に外線 $\\phi_a,\\phi_b$ を付け，残り 2 本を自己縮約する．外線を同じ対 $(\\phi_c\\phi_c)$ に付けると残りの $\\phi_d\\phi_d$ の縮約が $\\delta_{dd}=N$ を与え，外線を別々の対に付けると内部縮約は $\\delta_{cd}$ で添字和が残らず因子 $1$ を与える．後者は付け方が 2 倍あるので，重みの比は $N:2$．$N=1$ で既知の対称因子 $1/2$ に一致することから全体の規格化は $(N+2)/6$ と決まり，$-\\frac{N+2}{6}x$ を得る．\n\n(3) $N=1$ で同様に $\\langle\\phi^4\\rangle$ を展開して\n\\[ G_c^{(4)}=-\\frac{g\\hbar^3}{m^8}+\\frac{7}{2}\\frac{g^2\\hbar^4}{m^{12}}+O(g^3). \\]\n$O(g^2)$ の連結図は (i) 2 頂点を 2 本の内線でつなぐ 1 ループ図が $s,t,u$ の 3 チャネルで各対称因子 $1/2$，(ii) $O(g)$ の十字図の 4 本の外線のいずれかにタドポール（対称因子 $1/2$）が付いた図が 4 通り．0 次元ではすべての伝播関数が $\\hbar/m^2$ で積分がないので，係数は $3\\cdot\\frac12+4\\cdot\\frac12=\\frac72$ となり一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "0次元では全ファインマン図が数になるので，摂動級数の係数が対称因子と添字ループの数え上げそのものになる．O(N) の (N+2) 構造を動径積分で一気に得る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "生成汎関数",
+   "φ^4理論",
+   "対称因子",
+   "O(N)模型",
+   "0次元場の理論"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-04-022",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-115",
+  "level": 3,
+  "minutes": 30,
+  "theme": "0次元φ^4の有効作用と自己エネルギー",
+  "topic": "0次元φ^4の有効作用と自己エネルギー",
+  "statement": {
+   "tex": "1 成分の 0 次元理論 $Z[J]=\\int d\\phi\\,e^{-(S(\\phi)-J\\phi)/\\hbar}$，$S(\\phi)=\\frac{m^2}{2}\\phi^2+\\frac{g}{4!}\\phi^4$ を考える．$W[J]=\\hbar\\ln Z[J]$，$\\varphi=dW/dJ$，有効作用 $\\Gamma(\\varphi)=J\\varphi-W$ とする．連結 2 点関数を $G=\\langle\\phi^2\\rangle_c=\\hbar\\,W''(0)$ と書き，$N=1$ での既知の結果\n\\[ G=\\frac{\\hbar}{m^2}\\Big(1-\\frac{x}{2}+\\frac{2x^2}{3}\\Big)+O(x^3),\\qquad x=\\frac{g\\hbar}{m^4} \\]\nを用いてよい．\n\\begin{enumerate}\n\\item 鞍点展開により，$\\Gamma(\\varphi)$ を $\\hbar$ の 1 次（1 ループ）まで閉じた形で求めよ．\n\\item $G=\\hbar/(m^2+\\Sigma)$ で自己エネルギー $\\Sigma$ を定義する．$\\Sigma$ を $g^2$ まで求め，$g^2$ の係数がどの 1PI 図から来るか述べよ．また (1) の結果から $\\Sigma$ の $O(g)$ 項を再現せよ．\n\\item (1) から $\\Gamma^{(4)}(0)=d^4\\Gamma/d\\varphi^4|_0$ を $O(\\hbar)$ まで求め，連結 4 点関数 $G_c^{(4)}$ の $O(g^2)$ 係数（$\\frac72\\,g^2\\hbar^4/m^{12}$）を，$\\Gamma^{(4)}$ と完全伝播関数から再構成せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Gamma(\\varphi)=S(\\varphi)+\\dfrac\\hbar2\\ln\\Big(1+\\dfrac{g\\varphi^2}{2m^2}\\Big)+O(\\hbar^2)$（定数を除く）\n(2) $\\Sigma=\\dfrac{g\\hbar}{2m^2}-\\dfrac{5}{12}\\dfrac{g^2\\hbar^2}{m^6}$；$\\frac5{12}=\\frac14$（二重タドポール）$+\\frac16$（サンセット）\n(3) $\\Gamma^{(4)}(0)=g-\\dfrac{3\\hbar g^2}{2m^4}$；$G_c^{(4)}=-\\Gamma^{(4)}G^4/\\hbar$ から $\\frac32+2=\\frac72$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 1 ループ有効作用は $\\Gamma(\\varphi)=S(\\varphi)+\\frac\\hbar2\\ln S''(\\varphi)+O(\\hbar^2)$（$\\varphi$ によらない定数を除く）．$S''=m^2+\\frac g2\\varphi^2$ より\n\\[ \\Gamma(\\varphi)=S(\\varphi)+\\frac\\hbar2\\ln\\Big(1+\\frac{g\\varphi^2}{2m^2}\\Big)+\\text{const}. \\]\n（数値的にも，$\\hbar=0.01$ で厳密な Legendre 変換と $O(\\hbar^2)$ の差で一致する．）\n\n(2) $1/(1-\\frac x2+\\frac{2x^2}{3})=1+\\frac x2+\\frac{x^2}{4}-\\frac{2x^2}{3}+O(x^3)=1+\\frac x2-\\frac{5x^2}{12}$ より\n\\[ \\Sigma=\\frac{\\hbar}{G}-m^2=\\frac{g\\hbar}{2m^2}-\\frac{5}{12}\\frac{g^2\\hbar^2}{m^6}. \\]\n$O(g^2)$ の 1PI 自己エネルギー図は，タドポールの内線にさらにタドポールが付いた図（対称因子 $1/4$）と，2 頂点を 3 本の内線で結ぶサンセット図（$1/6$）で，$\\frac14+\\frac16=\\frac5{12}$．外線上にタドポールが 2 つ連なる図は 1PI でなく，幾何級数 $G=\\hbar/(m^2+\\Sigma)$ の展開で自動的に生じる．\n(1) の 2 階微分は $\\Gamma''(0)=m^2+\\frac\\hbar2\\cdot\\frac{g}{m^2}$ で，$G=\\hbar/\\Gamma''(0)$ より $\\Sigma$ の $O(g)$ 項 $g\\hbar/(2m^2)$ を再現する．\n\n(3) $\\frac\\hbar2\\ln(1+a\\varphi^2)=\\frac\\hbar2(a\\varphi^2-\\frac{a^2\\varphi^4}{2}+\\cdots)$，$a=g/(2m^2)$ より $\\varphi^4$ の係数は $-\\hbar a^2/4$．よって\n\\[ \\Gamma^{(4)}(0)=g+4!\\Big(-\\frac{\\hbar g^2}{16m^4}\\Big)=g-\\frac{3\\hbar g^2}{2m^4}. \\]\nLegendre 変換より $\\Gamma''=1/W''$，これを $J$ で 2 回微分し $\\Gamma'''(0)=0$ を用いると $W^{(4)}=-\\Gamma^{(4)}(W'')^4$．$G=\\hbar W''$，$G_c^{(4)}=\\hbar^3W^{(4)}$ より $G_c^{(4)}=-\\Gamma^{(4)}G^4/\\hbar$．$G^4=\\frac{\\hbar^4}{m^8}(1-2x+\\cdots)$ を用いて\n\\[ G_c^{(4)}=-\\frac{\\hbar^3}{m^8}\\Big(g-\\frac{3\\hbar g^2}{2m^4}\\Big)(1-2x)=-\\frac{g\\hbar^3}{m^8}+\\Big(\\frac32+2\\Big)\\frac{g^2\\hbar^4}{m^{12}}. \\]\n$\\frac32$ は 1PI 頂点の 1 ループ（$s,t,u$），$2$ は 4 本の外線の自己エネルギーで，合わせて $\\frac72$ を再現する．"
+   }
+  ],
+  "idea": {
+   "tex": "1PI有効作用のLegendre構造を0次元で完全に追い，自己エネルギーの1PI分解と連結4点関数のツリー再構成（Γ^(4)と完全伝播関数）を数で確かめる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "有効作用",
+   "Legendre変換",
+   "1PI",
+   "自己エネルギー",
+   "0次元場の理論"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-04-023",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-115",
+  "level": 3,
+  "minutes": 30,
+  "theme": "周期境界の調和振動子とlog detの変分",
+  "topic": "周期境界の調和振動子とlog detの変分",
+  "statement": {
+   "tex": "周長 $L$ の円周 $0\\le x<L$（周期境界条件）上の演算子 $\\mathcal A_f=-\\frac{d^2}{dx^2}+f(x)$ と $F[f]=\\ln\\det\\mathcal A_f$ を考える．$\\mathcal A_f^{-1}$ の積分核を $O_f(x,y)$ とすると $\\dfrac{\\delta F}{\\delta f(x)}=O_f(x,x)$，$\\dfrac{\\delta^2F}{\\delta f(x)\\delta f(y)}=-O_f(x,y)O_f(y,x)$ が成り立つ．\n\\begin{enumerate}\n\\item $f(x)=\\omega^2$（定数，$\\omega>0$）のとき，$O(x,y)=G_\\omega(x-y)$ を閉じた形で求めよ．\n\\item $\\delta F/\\delta f$ を定数方向に積分して，$\\dfrac{\\det(-\\partial^2+\\omega^2)}{\\det(-\\partial^2+\\omega_0^2)}$ を求めよ．得られた結果を固有値の積の形で確かめ，有限温度の調和振動子の分配関数との関係を述べよ．\n\\item 2 階変分の公式が，(2) の結果を $\\omega^2$ で 2 回微分したものと矛盾しないこと，すなわち\n\\[ \\frac{d^2F}{d(\\omega^2)^2}=-L\\int_0^L dz\\,G_\\omega(z)^2 \\]\nを確かめよ（左辺・右辺とも閉じた形で計算せよ）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $G_\\omega(z)=\\dfrac{\\cosh\\omega(L/2-|z|)}{2\\omega\\sinh(\\omega L/2)}$（$|z|\\le L$ で周期的に延長）\n(2) $\\dfrac{\\sinh^2(\\omega L/2)}{\\sinh^2(\\omega_0L/2)}$；$\\hbar=1$，$L=\\beta$ として $Z_{\\rm HO}=[\\det(-\\partial^2+\\omega^2)]^{-1/2}\\propto\\dfrac{1}{2\\sinh(\\beta\\omega/2)}$\n(3) 両辺とも $-\\dfrac{L}{4\\omega^3}\\Big[\\coth\\dfrac{\\omega L}{2}+\\dfrac{\\omega L}{2}\\,\\mathrm{csch}^2\\dfrac{\\omega L}{2}\\Big]$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(-\\partial_z^2+\\omega^2)G=\\delta(z)$ を周期 $L$ で解く．$0<z<L$ で $G=A\\cosh\\omega(L/2-z)$（$z\\leftrightarrow L-z$ 対称）．$z=0$ での微分の跳び $-[G'(0^+)-G'(L^-)]=1$ より $2A\\omega\\sinh(\\omega L/2)=1$．よって $G_\\omega(z)=\\frac{\\cosh\\omega(L/2-|z|)}{2\\omega\\sinh(\\omega L/2)}$（$|z|<L$）．フーリエ級数 $\\frac1L\\sum_n\\frac{e^{ik_nz}}{k_n^2+\\omega^2}$，$k_n=2\\pi n/L$ とも数値的に一致する．\n\n(2) 定数変化 $\\delta f=\\delta(\\omega^2)$ に対し $\\frac{dF}{d\\omega^2}=\\int_0^Ldx\\,O(x,x)=LG_\\omega(0)=\\frac{L}{2\\omega}\\coth\\frac{\\omega L}{2}$．$\\frac{d}{d\\omega^2}=\\frac1{2\\omega}\\frac{d}{d\\omega}$ に注意すると，これは $\\frac{d}{d\\omega^2}\\,2\\ln\\sinh\\frac{\\omega L}2$ に等しい．積分して\n\\[ \\frac{\\det(-\\partial^2+\\omega^2)}{\\det(-\\partial^2+\\omega_0^2)}=\\frac{\\sinh^2(\\omega L/2)}{\\sinh^2(\\omega_0L/2)}. \\]\n固有値は $k_n^2+\\omega^2$（$n\\in\\mathbb Z$）で，比は $\\frac{\\omega^2}{\\omega_0^2}\\prod_{n\\ge1}\\big(\\frac{k_n^2+\\omega^2}{k_n^2+\\omega_0^2}\\big)^2$．$\\sinh(\\pi a)=\\pi a\\prod_{n\\ge1}(1+a^2/n^2)$（$a=\\omega L/2\\pi$）を用いれば同じ結果になる．$L=\\beta$（虚時間の周期）とすると調和振動子の分配関数は $[\\det]^{-1/2}\\propto1/\\sinh(\\beta\\omega/2)$ で，正しい $Z=1/(2\\sinh(\\beta\\omega/2))$ と比例する（比例定数は $\\omega$ によらない）．\n\n(3) 左辺：$\\frac{d}{d\\omega^2}\\Big[\\frac{L}{2\\omega}\\coth\\frac{\\omega L}2\\Big]=\\frac1{2\\omega}\\Big[-\\frac{L}{2\\omega^2}\\coth\\frac{\\omega L}{2}-\\frac{L^2}{4\\omega}\\mathrm{csch}^2\\frac{\\omega L}2\\Big]=-\\frac{L}{4\\omega^3}\\Big[\\coth a+a\\,\\mathrm{csch}^2a\\Big]$，$a=\\omega L/2$．\n右辺：$\\int_0^LG^2dz=\\frac{1}{4\\omega^2\\sinh^2a}\\int_0^L\\cosh^2\\omega(L/2-z)dz=\\frac{1}{4\\omega^2\\sinh^2a}\\Big[\\frac L2+\\frac{\\sinh2a}{2\\omega}\\Big]$．$\\frac{L}{2}=\\frac{a}{\\omega}$ より $=\\frac{1}{4\\omega^3}\\big[a\\,\\mathrm{csch}^2a+\\coth a\\big]$．したがって $-L\\int G^2=$ 左辺．2 階変分の公式を定数方向 $\\delta f(x)=\\delta f(y)=\\delta\\omega^2$ で積分したものと一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "log det の変分公式を定数方向に積分すると行列式比が初等関数で求まり，有限温度調和振動子の分配関数になる．2階変分の公式も閉じた形で検証できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "汎関数行列式",
+   "グリーン関数",
+   "周期境界条件",
+   "有限温度",
+   "調和振動子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-04-024",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-115",
+  "level": 3,
+  "minutes": 25,
+  "theme": "0次元理論のSchwinger–Dyson方程式",
+  "topic": "0次元理論のSchwinger–Dyson方程式",
+  "statement": {
+   "tex": "1 変数の「0 次元場の理論」$Z(g)=\\int_{-\\infty}^\\infty d\\phi\\,e^{-S(\\phi)}$，$S=\\frac12\\phi^2+\\frac g4\\phi^4$（$g>0$）を考え，$m_{n}=\\langle\\phi^{n}\\rangle$ とする．\n\\begin{enumerate}\n\\item 積分変数のずらし $\\phi\\to\\phi+\\epsilon$ に対する不変性から，Schwinger–Dyson 方程式 $m_{2k+2}+g\\,m_{2k+4}=(2k+1)m_{2k}$ を導け．\n\\item この階層方程式だけを使い，$m_2$ を $g$ のべき級数として $O(g^2)$ まで求めよ（$m_2,m_4$ が $g$ の正則なべき級数であることは仮定してよい）．\n\\item 階層方程式は $m_2$ を 1 つの自由な定数として残し，それだけでは閉じない．$m_4=-4\\,d\\ln Z/dg$ を用いて $m_2$ を $Z(g)$ で表し，$Z(g)=\\sqrt{\\frac{1}{2g}}\\,e^{1/(8g)}K_{1/4}\\big(\\frac{1}{8g}\\big)$ を用いて $g=1$ での $m_2$ の値を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\langle\\phi^{2k+1}S'(\\phi)\\rangle=(2k+1)\\langle\\phi^{2k}\\rangle$ から\n(2) $m_2=1-3g+24g^2+O(g^3)$\n(3) $m_2=1+4g\\dfrac{d\\ln Z}{dg}$；$g=1$ で $m_2\\approx0.46792$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\int d\\phi\\,\\frac{d}{d\\phi}\\big(\\phi^{2k+1}e^{-S}\\big)=0$ より $(2k+1)\\langle\\phi^{2k}\\rangle=\\langle\\phi^{2k+1}S'(\\phi)\\rangle=m_{2k+2}+g\\,m_{2k+4}$．これは $F=\\phi^{2k+1}$ に対する $\\langle\\delta F/\\delta\\phi\\rangle=\\langle F\\,\\delta S/\\delta\\phi\\rangle$ に他ならない．\n\n(2) $m_2=1+a_1g+a_2g^2$，$m_4=b_0+b_1g$，$m_6=c_0$ と置く．$k=0$：$m_2+gm_4=1$，$k=1$：$m_4+gm_6=3m_2$，$k=2$：$m_6+O(g)=5m_4$．$g^0$：$b_0=3$，$c_0=15$．$k=0$ の $g^1$：$a_1+b_0=0\\Rightarrow a_1=-3$．$k=1$ の $g^1$：$b_1+c_0=3a_1\\Rightarrow b_1=-24$．$k=0$ の $g^2$：$a_2+b_1=0\\Rightarrow a_2=24$．よって $m_2=1-3g+24g^2+O(g^3)$（ガウス積分による直接展開とも一致；係数は $-3=-\\frac{3}{1}$ のタドポール，$24$ は $O(g^2)$ 図の和）．\n\n(3) $\\frac{dZ}{dg}=-\\frac14\\int\\phi^4e^{-S}$ より $m_4=-4\\frac{d\\ln Z}{dg}$．$k=0$ の式から\n\\[ m_2=1-g\\,m_4=1+4g\\frac{d\\ln Z}{dg}. \\]\n階層方程式は線形で，未知数 $m_2$ を決める条件（積分の境界条件，すなわちどの積分路で $Z$ を定義するか）を含まないため，それ単独では解が一意に決まらない．与えられた $Z$ を数値微分すると $g=1$ で $m_2=0.467920$（直接の数値積分 $\\int\\phi^2e^{-S}/\\int e^{-S}$ と一致）．摂動級数 $1-3+24-\\cdots$ は $g=1$ では全く収束しない（漸近級数）ことにも注意．"
+   }
+  ],
+  "idea": {
+   "tex": "Schwinger–Dyson方程式は階層をなし摂動解は一意に組み立てられるが，非摂動的には境界条件（積分路）の情報が足りない．0次元で厳密解と比べてそれを確かめる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $m_2$：1-3g+24g^2+Og^3\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Schwinger-Dyson方程式",
+   "0次元場の理論",
+   "漸近級数",
+   "ベッセル関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-04-025",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-115",
+  "level": 3,
+  "minutes": 30,
+  "theme": "φ^3理論の1ループ有効ポテンシャルとVEV",
+  "topic": "φ^3理論の1ループ有効ポテンシャルとVEV",
+  "statement": {
+   "tex": "$d$ 次元ユークリッド空間の $\\phi^3$ 理論 $S=\\int d^dx\\,[\\frac12(\\partial\\phi)^2+\\frac{m^2}{2}\\phi^2+\\frac{\\lambda}{3!}\\phi^3]$ の 1 ループ有効作用は $\\Gamma=S+\\frac\\hbar2\\mathrm{Tr}\\ln S''[\\phi]$ で与えられる．定数背景 $\\phi$ に対する有効ポテンシャルを $V_{\\rm eff}(\\phi)=\\frac{m^2}{2}\\phi^2+\\frac\\lambda6\\phi^3+V_1(\\phi)$ とし，$V_1(0)=0$ と規格化する．\n\\begin{enumerate}\n\\item $d=1$（量子力学）の場合に $V_1(\\phi)$ を閉じた形で求め，その物理的意味を述べよ．\n\\item $V_1$ を $\\lambda\\phi$ で展開したときの $n$ 次の係数が，$n$ 個の頂点を持つ 1 ループの環状図（対称因子 $1/(2n)$）の値 $\\frac{(-1)^{n+1}}{2n}\\lambda^n\\phi^n\\int\\frac{dk}{2\\pi}\\frac{1}{(k^2+m^2)^n}$ に一致することを $n=1,2,3$ で確かめよ．\n\\item $d=1$ で有効ポテンシャルの極値条件から場の期待値 $v=\\langle\\phi\\rangle$ を $O(\\hbar\\lambda)$ で求め，ハミルトニアン $H=\\frac{p^2}{2}+\\frac{m^2}{2}x^2+\\frac\\lambda6x^3$ の基底状態に対する Ehrenfest の定理（$\\langle V'(x)\\rangle=0$）から得られる結果と比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $V_1=\\dfrac\\hbar2\\big(\\sqrt{m^2+\\lambda\\phi}-m\\big)$：振動数 $\\omega(\\phi)=\\sqrt{m^2+\\lambda\\phi}$ の零点エネルギーの変化\n(2) 係数は $\\frac{\\hbar}{2}\\cdot\\frac{1}{2m},\\ -\\frac\\hbar2\\cdot\\frac{1}{2}\\cdot\\frac{1}{4m^3},\\ \\frac\\hbar2\\cdot\\frac13\\cdot\\frac{3}{16m^5}$ で一致\n(3) $v=-\\dfrac{\\hbar\\lambda}{4m^3}$（両者一致）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $S''=-\\partial^2+m^2+\\lambda\\phi$ なので，定数 $\\phi$ では運動量空間で単位長さあたり\n\\[ V_1=\\frac\\hbar2\\int_{-\\infty}^\\infty\\frac{dk}{2\\pi}\\ln\\frac{k^2+m^2+\\lambda\\phi}{k^2+m^2}. \\]\n$\\frac{d}{dM^2}\\int\\frac{dk}{2\\pi}\\ln(k^2+M^2)=\\int\\frac{dk}{2\\pi}\\frac{1}{k^2+M^2}=\\frac{1}{2M}=\\frac{d}{dM^2}M$ より $V_1=\\frac\\hbar2(\\sqrt{m^2+\\lambda\\phi}-m)$．これは $x=\\phi$ に固定したときの局所的な振動数 $\\omega(\\phi)=\\sqrt{V''(\\phi)}$ の零点エネルギー $\\hbar\\omega/2$ の差であり，1 ループ有効ポテンシャル＝零点エネルギーという解釈がそのまま成り立つ．\n\n(2) $\\int\\frac{dk}{2\\pi}(k^2+m^2)^{-n}=\\frac{\\Gamma(n-1/2)}{2\\sqrt\\pi\\,\\Gamma(n)}m^{1-2n}$ より $n=1,2,3$ で $\\frac{1}{2m},\\frac{1}{4m^3},\\frac{3}{16m^5}$．一方 $\\frac\\hbar2(\\sqrt{m^2+y}-m)=\\frac\\hbar2\\big(\\frac{y}{2m}-\\frac{y^2}{8m^3}+\\frac{y^3}{16m^5}-\\cdots\\big)$，$y=\\lambda\\phi$．環状図の式 $\\frac\\hbar2\\frac{(-1)^{n+1}}{n}y^n I_n$ はそれぞれ $\\frac\\hbar2\\frac{y}{2m}$，$-\\frac\\hbar2\\frac{y^2}{2}\\frac{1}{4m^3}=-\\frac\\hbar2\\frac{y^2}{8m^3}$，$\\frac\\hbar2\\frac{y^3}{3}\\frac{3}{16m^5}=\\frac\\hbar2\\frac{y^3}{16m^5}$ で一致する．$1/(2n)$ は $n$ 角形ループの回転 $n$ 通りと反転 $2$ 通りの自己同型の数である．\n\n(3) $V'_{\\rm eff}(v)=m^2v+\\frac\\lambda2v^2+\\frac{\\hbar\\lambda}{4\\sqrt{m^2+\\lambda v}}=0$．$v=O(\\hbar)$ なので $m^2v+\\frac{\\hbar\\lambda}{4m}=0$，$v=-\\frac{\\hbar\\lambda}{4m^3}$．タドポール項が $\\phi$ に線形な項を生むため $v\\ne0$ となる．\n量子力学側：$\\frac{d}{dt}\\langle p\\rangle=-\\langle V'(x)\\rangle=0$ より $m^2\\langle x\\rangle+\\frac\\lambda2\\langle x^2\\rangle=0$．最低次で $\\langle x^2\\rangle=\\frac{\\hbar}{2m}$ なので $\\langle x\\rangle=-\\frac{\\hbar\\lambda}{4m^3}$ で一致する．（$m=1.3,\\lambda=0.05,\\hbar=1$ の数値対角化で $-0.005691$，式は $-0.005690$．）"
+   }
+  ],
+  "idea": {
+   "tex": "1次元ではφ^3理論の1ループ有効ポテンシャルが零点エネルギーの差という初等関数になり，環状図の対称因子1/(2n)や真空期待値のずれを量子力学のEhrenfestの定理で検証できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "有効ポテンシャル",
+   "1ループ",
+   "零点エネルギー",
+   "タドポール",
+   "φ^3理論"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-04-026",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-115",
+  "level": 3,
+  "minutes": 25,
+  "theme": "実Grassmann積分とパフィアン・Wick",
+  "topic": "実Grassmann積分とパフィアン・Wick",
+  "statement": {
+   "tex": "実 Grassmann 変数 $\\theta_1,\\dots,\\theta_n$（$n$ 偶数）と実反対称行列 $A$ を考え，測度を $\\int D\\theta\\,\\theta_1\\theta_2\\cdots\\theta_n=1$ と規格化する．\n\\[ Z(A)=\\int D\\theta\\,\\exp\\Big(\\frac12\\sum_{i,j}\\theta_iA_{ij}\\theta_j\\Big),\\qquad \\langle F\\rangle=\\frac1{Z}\\int D\\theta\\,F\\,e^{\\frac12\\theta^TA\\theta}. \\]\n\\begin{enumerate}\n\\item $n=4$ のとき $Z=A_{12}A_{34}-A_{13}A_{24}+A_{14}A_{23}=\\mathrm{Pf}(A)$ を示し，$\\mathrm{Pf}(A)^2=\\det A$ を確かめよ．\n\\item 2 点関数 $\\langle\\theta_i\\theta_j\\rangle$ を $A^{-1}$ で表せ（ソース項 $\\sum_i\\eta_i\\theta_i$ を加えた生成関数を用いよ）．\n\\item $n=4$ で $\\langle\\theta_1\\theta_2\\theta_3\\theta_4\\rangle$ を (a) 直接計算，(b) フェルミオン型 Wick の定理の 2 通りで求め，その比較から $4\\times4$ 反対称行列の恒等式 $\\mathrm{Pf}(A^{-1})=1/\\mathrm{Pf}(A)$ を導け．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $Z=\\frac{1}{2}(\\frac12\\theta^TA\\theta)^2$ の最高次係数 $=\\mathrm{Pf}(A)$\n(2) $\\langle\\theta_i\\theta_j\\rangle=(A^{-1})_{ji}=-(A^{-1})_{ij}$\n(3) (a) $1/\\mathrm{Pf}(A)$，(b) $C_{12}C_{34}-C_{13}C_{24}+C_{14}C_{23}=\\mathrm{Pf}(C)$，$C=-A^{-1}$；$\\mathrm{Pf}(-A^{-1})=\\mathrm{Pf}(A^{-1})$ より $\\mathrm{Pf}(A^{-1})=1/\\mathrm{Pf}(A)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $Q=\\frac12\\theta^TA\\theta=\\sum_{i<j}A_{ij}\\theta_i\\theta_j$（$\\theta_i\\theta_j=-\\theta_j\\theta_i$ と $A$ の反対称性で 2 倍が相殺）．$e^Q=1+Q+\\frac{Q^2}{2}$ で，積分に効くのは 4 次の $\\frac{Q^2}{2}$ だけ．$Q^2$ のうち互いに素な対の積 $(12)(34),(13)(24),(14)(23)$ がそれぞれ 2 回現れ，$\\theta_1\\theta_3\\theta_2\\theta_4=-\\theta_1\\theta_2\\theta_3\\theta_4$ などの並べ替え符号を考えると\n\\[ \\frac{Q^2}{2}=(A_{12}A_{34}-A_{13}A_{24}+A_{14}A_{23})\\,\\theta_1\\theta_2\\theta_3\\theta_4. \\]\nよって $Z=\\mathrm{Pf}(A)$．$\\det A$ を直接展開すると $(A_{12}A_{34}-A_{13}A_{24}+A_{14}A_{23})^2$ になる（数値的にも乱数行列で一致）．\n\n(2) $Z[\\eta]=\\int D\\theta\\,e^{\\frac12\\theta^TA\\theta+\\eta^T\\theta}$．$\\theta=\\theta'+u$（$u$ は Grassmann 奇）とおく．奇元どうしでは $u^TA\\theta'=\\theta'^TAu$，$\\eta^T\\theta'=-\\theta'^T\\eta$ なので，$\\theta'$ の 1 次の項は $\\theta'^T(Au-\\eta)$ となり，$u=A^{-1}\\eta$ で消える．残りは $Au=\\eta$ を用いて $\\frac12u^TAu+\\eta^Tu=\\frac12u^T\\eta+\\eta^Tu=\\frac12\\eta^Tu=\\frac12\\eta^TA^{-1}\\eta$．測度は並進不変なので $Z[\\eta]=\\mathrm{Pf}(A)\\exp(\\frac12\\eta^TA^{-1}\\eta)$．\n左微分で $\\partial_{\\eta_i}\\partial_{\\eta_j}e^{\\eta^T\\theta}|_0=\\theta_i\\theta_j$（$\\theta_j\\eta_i\\theta_i=-\\eta_i\\theta_j\\theta_i$ に注意）．一方 $\\partial_{\\eta_j}(\\frac12\\eta^TB\\eta)=\\sum_lB_{jl}\\eta_l$，さらに $\\partial_{\\eta_i}$ で $B_{ji}$（$B=A^{-1}$）．よって\n\\[ \\langle\\theta_i\\theta_j\\rangle=(A^{-1})_{ji}=-(A^{-1})_{ij}. \\]\n（Grassmann 代数を実装した数値計算で確認：$n=4$ の乱数反対称行列で $\\langle\\theta_i\\theta_j\\rangle+(A^{-1})_{ij}=0$．）\n\n(3)(a) $\\theta_1\\theta_2\\theta_3\\theta_4\\,e^Q$ で最高次になるのは $e^Q$ の $1$ との積だけなので $\\langle\\theta_1\\theta_2\\theta_3\\theta_4\\rangle=\\frac{1}{Z}=\\frac{1}{\\mathrm{Pf}(A)}$．\n(b) ガウス型なので Wick の定理（隣り合わせへの並べ替え符号つき）より，$C_{ij}=\\langle\\theta_i\\theta_j\\rangle$ として $\\langle\\theta_1\\theta_2\\theta_3\\theta_4\\rangle=C_{12}C_{34}-C_{13}C_{24}+C_{14}C_{23}=\\mathrm{Pf}(C)$．\n$C=-A^{-1}$ で，$4\\times4$ では $\\mathrm{Pf}(-M)=(-1)^{2}\\mathrm{Pf}(M)$ なので (a)(b) を等置して $\\mathrm{Pf}(A^{-1})=1/\\mathrm{Pf}(A)$．（一般の $n=2k$ では $\\mathrm{Pf}(A^{-1})=(-1)^k/\\mathrm{Pf}(A)$．）"
+   }
+  ],
+  "idea": {
+   "tex": "実（マヨラナ型）Grassmann積分は行列式ではなくパフィアンを与える．全変数の積の期待値を直接計算とWickの定理の2通りで求めると，パフィアンの逆行列公式が副産物として出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Grassmann変数",
+   "Berezin積分",
+   "パフィアン",
+   "Wickの定理",
+   "マヨラナフェルミオン"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-04-027",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-115",
+  "level": 3,
+  "minutes": 30,
+  "theme": "0次元φ^4模型の有効作用と2ループ自己エネルギー",
+  "topic": "0次元φ^4模型の有効作用と2ループ自己エネルギー",
+  "statement": {
+   "tex": "1変数の「0次元場の理論」\n\\[ Z(b)=\\frac{1}{\\sqrt{2\\pi}}\\int_{-\\infty}^{\\infty}dx\\,e^{-S(x)+bx},\\qquad S(x)=\\frac12x^2+\\frac{\\lambda}{4!}x^4\\quad(\\lambda>0) \\]\nを考える．$W(b)=\\ln Z(b)$ とし，$a=W'(b)$ を通したルジャンドル変換 $\\Gamma(a)=ab-W(b)$ を有効作用とよぶ．以下，$\\lambda$ の形式的べき級数として答えよ．\n\\begin{enumerate}\n\\item 真空エネルギーに相当する $\\Gamma(0)$ を $O(\\lambda^2)$ まで求めよ．\n\\item $\\Gamma''(0)$ を $O(\\lambda^2)$ まで求めよ．さらに $\\lambda^2$ の係数を，2頂点をもつ2種類の1PIグラフの寄与（対称因子つき）の和として説明せよ．\n\\item $\\Gamma''''(0)$ を $O(\\lambda^2)$ まで求めよ．ただし $W$ と $\\Gamma$ の微分の間の関係も導出すること．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Gamma(0)=\\dfrac{\\lambda}{8}-\\dfrac{\\lambda^2}{12}$　(2) $\\Gamma''(0)=1+\\dfrac{\\lambda}{2}-\\dfrac{5}{12}\\lambda^2$（$-\\tfrac14\\lambda^2$：二重タドポール，$-\\tfrac16\\lambda^2$：サンセット）　(3) $\\Gamma''''(0)=\\lambda-\\dfrac32\\lambda^2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "ガウス平均 $\\langle x^{2k}\\rangle_0=(2k-1)!!$ を用い，$e^{-\\lambda x^4/24}=1-\\frac{\\lambda}{24}x^4+\\frac{\\lambda^2}{1152}x^8-\\cdots$ と展開する．\n\\begin{enumerate}\n\\item $Z(0)=1-\\frac{\\lambda}{24}\\cdot3+\\frac{\\lambda^2}{1152}\\cdot105=1-\\frac{\\lambda}{8}+\\frac{35}{384}\\lambda^2$．よって $W(0)=\\ln Z(0)=-\\frac{\\lambda}{8}+\\left(\\frac{35}{384}-\\frac{1}{128}\\right)\\lambda^2=-\\frac{\\lambda}{8}+\\frac{\\lambda^2}{12}$．対称性 $x\\to-x$ により $b=0\\Leftrightarrow a=0$ なので $\\Gamma(0)=-W(0)=\\frac{\\lambda}{8}-\\frac{\\lambda^2}{12}$．\n\\item $b=0$ での期待値を $\\langle\\cdot\\rangle$ と書くと\n\\[ \\langle x^2\\rangle=\\frac{1-\\frac{15}{24}\\lambda+\\frac{945}{1152}\\lambda^2}{1-\\frac{\\lambda}{8}+\\frac{35}{384}\\lambda^2}=1-\\frac{\\lambda}{2}+\\frac23\\lambda^2+O(\\lambda^3). \\]\n$\\Gamma'(a)=b$ を $b$ で微分すると $\\Gamma''(a)W''(b)=1$．$W''(0)=\\langle x^2\\rangle$（$\\langle x\\rangle=0$）なので\n\\[ \\Gamma''(0)=\\frac{1}{\\langle x^2\\rangle}=1+\\frac{\\lambda}{2}+\\left(\\frac14-\\frac23\\right)\\lambda^2=1+\\frac{\\lambda}{2}-\\frac{5}{12}\\lambda^2. \\]\n$\\Gamma''=1+\\Sigma$ と書けば $\\Sigma$ は1PI自己エネルギー（ここでは頂点因子 $-\\lambda$，伝播関数 $1$，$\\Sigma$ は符号を反転したもの）．1頂点：タドポール（対称因子 $1/2$）で $+\\lambda/2$．2頂点：タドポールの内線にさらにタドポールが付いた二重タドポール（対称因子 $1/4$）が $-\\lambda^2/4$，2本の外線をつなぐ3本の内線からなるサンセット（対称因子 $1/3!=1/6$）が $-\\lambda^2/6$．和は $-5\\lambda^2/12$ で一致する．\n\\item $W''=1/\\Gamma''(a)$ をさらに $b$ で微分し $da/db=W''$ を使うと $W'''=-W''^3\\Gamma'''$，$W''''=3W''^5\\Gamma'''^2-W''^4\\Gamma''''$．$a=0$ では $\\Gamma'''(0)=0$ なので $\\Gamma''''(0)=-W''''(0)/W''(0)^4$．\n$\\langle x^4\\rangle=3-4\\lambda+\\frac{33}{4}\\lambda^2$ より連結4点関数 $W''''(0)=\\langle x^4\\rangle-3\\langle x^2\\rangle^2=-\\lambda+\\frac72\\lambda^2$．$W''(0)^{-4}=1+2\\lambda+O(\\lambda^2)$ だから\n\\[ \\Gamma''''(0)=\\left(\\lambda-\\frac72\\lambda^2\\right)(1+2\\lambda)=\\lambda-\\frac32\\lambda^2 . \\]\n$-\\frac32\\lambda^2$ は $s,t,u$ 3チャネルのバブル（各対称因子 $1/2$）の和 $3\\times\\frac12\\lambda^2$ に一致する．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "0次元模型では $\\Gamma''W''=1$ と1PIグラフの対称因子をすべて厳密な級数展開で照合できる．2ループ自己エネルギーが二重タドポールとサンセットに分かれることを数で確認させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "有効作用",
+   "ルジャンドル変換",
+   "0次元場の理論",
+   "対称因子",
+   "1PI"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-04-028",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-115",
+  "level": 3,
+  "minutes": 30,
+  "theme": "連結グラフを1PI頂点で組み立てる関係式",
+  "topic": "連結グラフを1PI頂点で組み立てる関係式",
+  "statement": {
+   "tex": "1変数の模型で $W(b)$ と $\\Gamma(a)=ab-W(b)$（$a=W'(b)$）を考える．$W_n=d^nW/db^n$，$\\Gamma_n=d^n\\Gamma/da^n$ と書く．\n\\begin{enumerate}\n\\item $W_3,\\ W_4,\\ W_5$ を $W_2$ と $\\Gamma_3,\\Gamma_4,\\Gamma_5$ で表せ．\n\\item 作用 $S(x)=\\frac12x^2+\\frac{g}{3!}x^3+\\frac{\\lambda}{4!}x^4$ の模型で，木グラフ近似（$\\Gamma(a)\\simeq S(a)$）を用いて連結5点関数 $W_5$ の木レベルの値を求めよ．\n\\item (1) の各項の数係数（たとえば $W_5$ の $\\Gamma_3\\Gamma_4$ の係数）を，5本の外線を区別した木グラフの数え上げとして解釈せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $W_3=-W_2^3\\Gamma_3$，$W_4=-W_2^4\\Gamma_4+3W_2^5\\Gamma_3^2$，$W_5=-W_2^5\\Gamma_5+10W_2^6\\Gamma_3\\Gamma_4-15W_2^7\\Gamma_3^3$　(2) $W_5=10g\\lambda-15g^3$　(3) 解説参照（5本を2+3に分ける $\\binom52=10$ 通り，3頂点の木は15通り）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $\\Gamma'(a)=b$ を $b$ で微分すると $\\Gamma_2W_2=1$，すなわち $W_2=1/\\Gamma_2(a)$．$da/db=W_2$ を用いて順に微分する：\n\\[ W_3=\\frac{d}{db}\\frac{1}{\\Gamma_2}=-\\frac{\\Gamma_3}{\\Gamma_2^2}W_2=-W_2^3\\Gamma_3, \\]\n\\[ W_4=\\frac{d}{db}(-W_2^3\\Gamma_3)=-3W_2^2W_3\\Gamma_3-W_2^4\\Gamma_4=3W_2^5\\Gamma_3^2-W_2^4\\Gamma_4, \\]\n\\[ W_5=15W_2^4W_3\\Gamma_3^2+6W_2^6\\Gamma_3\\Gamma_4-4W_2^3W_3\\Gamma_4-W_2^5\\Gamma_5=-15W_2^7\\Gamma_3^3+10W_2^6\\Gamma_3\\Gamma_4-W_2^5\\Gamma_5. \\]\n\\item 木近似では $\\Gamma_2=1,\\ \\Gamma_3=g,\\ \\Gamma_4=\\lambda,\\ \\Gamma_5=0$（$a=0$）．よって $W_2=1$ で $W_5=10g\\lambda-15g^3$．これは実際に $\\ln Z(b)$ を $g,\\lambda$ で展開したときの $b^5/5!$ の係数の最低次と一致する（頂点因子は $-g,-\\lambda$ なので $(-g)(-\\lambda)\\cdot10$，$(-g)^3\\cdot15$）．\n\\item 伝播関数を $W_2$，頂点を $-\\Gamma_n$ とする木グラフで，外線を区別して数える．$\\Gamma_3\\Gamma_4$：3点頂点と4点頂点を内線1本でつなぎ，3点頂点側に外線2本を割り当てる方法は $\\binom52=10$ 通り．内線1本と外線5本で伝播関数は6本なので $W_2^6$．$\\Gamma_3^3$：3つの3点頂点が鎖状に並び，両端の頂点に外線2本ずつ，中央に1本．中央の外線の選び方5通り×残り4本を2組に分ける3通り＝15通り，伝播関数は外線5＋内線2で $W_2^7$．$\\Gamma_3^2$（$W_4$）も同様に4本を2+2に分ける3通りで $W_2^5$．符号は頂点が $-\\Gamma_n$ であることから $(-1)^{\\text{頂点数}}$．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "ルジャンドル変換の連鎖律から，連結 $n$ 点関数が1PI頂点と完全伝播関数の木グラフで書けることを導き，係数10，15を組合せ論として理解する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $W_5$：10gλ-15g^3\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "1PI頂点",
+   "連結グリーン関数",
+   "木グラフ",
+   "ルジャンドル変換"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-04-029",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-115",
+  "level": 3,
+  "minutes": 25,
+  "theme": "ニコライ写像と位相的不変量としての分配関数",
+  "topic": "ニコライ写像と位相的不変量としての分配関数",
+  "statement": {
+   "tex": "実変数 $x$ とグラスマン変数 $\\theta,\\bar\\theta$ をもつ0次元模型\n\\[ Z[w]=\\frac{1}{\\sqrt{2\\pi}}\\int_{-\\infty}^{\\infty}dx\\int d\\bar\\theta\\,d\\theta\\;e^{-\\frac12w(x)^2-\\bar\\theta\\,w'(x)\\,\\theta} \\]\nを考える．$w(x)$ は滑らかな多項式で，$w'(x)$ の符号に制限は置かない．グラスマン積分の規約は $\\int d\\bar\\theta\\,d\\theta\\,e^{-\\bar\\theta B\\theta}=B$ とする．\n\\begin{enumerate}\n\\item $Z[w]=\\dfrac{1}{2}\\left[\\operatorname{sgn}w(+\\infty)-\\operatorname{sgn}w(-\\infty)\\right]$ を示し，これが $w$ の零点 $x_0$ についての和 $\\sum_{x_0}\\operatorname{sgn}w'(x_0)$ にも等しいことを説明せよ（零点はすべて単純とする）．\n\\item $w(x)=x^2-c$（$c$ は実定数），$w(x)=x^3-3x$，$w(x)=-x^3+x$ のそれぞれについて $Z$ を求めよ．\n\\item $w(x)=x+\\frac{g}{2}x^2$ とし，$Z$ を $g$ のべき級数として摂動計算すると全次数で何が起こるか，(1) の結果と比べて述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) $x^2-c$：$0$（$c$ によらない），$x^3-3x$：$1$，$-x^3+x$：$-1$　(3) 摂動論では $Z=1+O(g^\\infty)$（各次の寄与が打ち消し合う）が，厳密には $w(\\pm\\infty)=+\\infty$ なので $Z=0$．差は $x\\sim-1/g$ にある零点由来の非摂動的寄与．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item グラスマン積分は $\\int d\\bar\\theta\\,d\\theta\\,e^{-\\bar\\theta w'\\theta}=w'(x)$．よって $Z=\\frac{1}{\\sqrt{2\\pi}}\\int dx\\,w'(x)e^{-w(x)^2/2}$．$u=w(x)$ と置換すれば，$w'$ の符号に関係なく $\\int dx\\,w'(x)f(w(x))=\\int_{w(-\\infty)}^{w(+\\infty)}f(u)\\,du$（向き付きの積分）．$f(u)=e^{-u^2/2}/\\sqrt{2\\pi}$ で，$w(\\pm\\infty)=\\pm\\infty$ の組合せに応じて $\\int_{-\\infty}^{\\infty}f=1$，$\\int_{\\infty}^{\\infty}f=0$ などとなるので $Z=\\frac12[\\operatorname{sgn}w(+\\infty)-\\operatorname{sgn}w(-\\infty)]$．\n一方，$x$ を $-\\infty$ から $+\\infty$ まで動かすと $w$ は零点を通過するたびに符号を変え，上向きに通過するとき $w'(x_0)>0$，下向きのとき $w'(x_0)<0$．上向き通過数と下向き通過数の差は $\\frac12[\\operatorname{sgn}w(+\\infty)-\\operatorname{sgn}w(-\\infty)]$ に等しいので $Z=\\sum_{x_0}\\operatorname{sgn}w'(x_0)$（写像度）．\n\\item $w=x^2-c$：両端で $+\\infty$ なので $Z=0$（$c>0$ なら零点 $\\pm\\sqrt c$ で $w'=\\pm2\\sqrt c$ が打ち消し合う；$c<0$ なら零点なし）．$w=x^3-3x$：$w(\\pm\\infty)=\\pm\\infty$ で $Z=1$（零点 $0,\\pm\\sqrt3$ で符号 $-,+,+$）．$w=-x^3+x$：$Z=-1$．\n\\item $x$ をガウス変数，$\\bar\\theta\\theta$ をフェルミオンとして $w=x+\\frac g2x^2$ を展開すると，ボソンの3点・4点頂点とフェルミオンループが生じ，フェルミオンループがボソンループを各次数で打ち消して $Z=1+0\\cdot g+0\\cdot g^2+\\cdots$ となる（摂動論は $x=0$ 近傍の零点しか見ない）．しかし厳密には $w(\\pm\\infty)=+\\infty$（$g>0$）なので (1) より $Z=0$．もう一つの零点 $x_0=-2/g$（$w'(x_0)=-1$）は $g\\to0$ で無限遠に逃げるため摂動論に現れず，その寄与 $-1$ は $g$ について非解析的である．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "ボソン・フェルミオンの打ち消しで $Z$ は $w$ の写像度という位相不変量になる．摂動論が $Z=1$ を与えても，無限遠から来る零点が厳密値を変えうることを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "グラスマン積分",
+   "ニコライ写像",
+   "写像度",
+   "超対称性",
+   "非摂動効果"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-04-030",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-115",
+  "level": 3,
+  "minutes": 25,
+  "theme": "4フェルミ相互作用をもつ有限次元グラスマン積分の厳密解",
+  "topic": "4フェルミ相互作用をもつ有限次元グラスマン積分の厳密解",
+  "statement": {
+   "tex": "独立なグラスマン変数 $\\theta_1,\\theta_2,\\bar\\theta_1,\\bar\\theta_2$ と複素 $2\\times2$ 行列 $B$ に対し\n\\[ Z(g)=\\int d\\bar\\theta_1d\\theta_1\\,d\\bar\\theta_2d\\theta_2\\;\\exp\\!\\left(-\\sum_{i,j}\\bar\\theta_iB_{ij}\\theta_j+g\\,\\bar\\theta_1\\theta_1\\bar\\theta_2\\theta_2\\right) \\]\nを考える．規約は $\\int d\\bar\\theta\\,d\\theta\\,\\theta\\bar\\theta=1$ とする．\n\\begin{enumerate}\n\\item $Z(g)$ を厳密に求めよ．$g$ についての摂動級数がどうなっているか述べよ．\n\\item 2点関数 $\\langle\\theta_i\\bar\\theta_j\\rangle_g$ を厳密に求めよ（$\\det B+g\\neq0$ とする）．\n\\item (2) の結果を，自由伝播関数 $B^{-1}$ に「自己エネルギー」を加えた $\\left(B-\\Sigma\\right)^{-1}$ の形に書くことを試み，$\\Sigma$ が $B$ に比例する（$\\Sigma=-\\frac{g}{\\det B}B$ に相当する）ことを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $Z=\\det B+g$（1次で厳密に打ち切れる）　(2) $\\langle\\theta_i\\bar\\theta_j\\rangle_g=\\dfrac{(\\operatorname{adj}B)_{ij}}{\\det B+g}=\\dfrac{\\det B}{\\det B+g}(B^{-1})_{ij}$　(3) $\\Sigma=-\\dfrac{g}{\\det B}B$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 4変数なので指数関数の展開は4次で止まる．$\\bar\\theta_1\\theta_1\\bar\\theta_2\\theta_2$ はすべての変数を含むので，それに他の項を掛けると 0．したがって\n\\[ e^{-\\bar\\theta B\\theta+gQ}=e^{-\\bar\\theta B\\theta}+gQ,\\qquad Q=\\bar\\theta_1\\theta_1\\bar\\theta_2\\theta_2 . \\]\n第1項の積分は $\\det B$．第2項：偶元 $\\bar\\theta_1\\theta_1$ は自由に動かせるので $\\int d\\bar\\theta_2d\\theta_2\\,\\bar\\theta_2\\theta_2=-1$ を2回使い $\\int Q=(-1)^2=1$．よって $Z=\\det B+g$．摂動級数は $g$ の1次で厳密に終わる（有限自由度のフェルミオンでは常に多項式）．\n自由理論の期待値で書くと $\\langle Q\\rangle_0=\\langle\\theta_1\\bar\\theta_1\\theta_2\\bar\\theta_2\\rangle_0=(B^{-1})_{11}(B^{-1})_{22}-(B^{-1})_{12}(B^{-1})_{21}=1/\\det B$（ウィックの定理）であり，$Z=\\det B\\,(1+g\\langle Q\\rangle_0)$ と整合する．\n\\item $\\theta_i\\bar\\theta_j\\,Q=0$（同じ変数を2度含む）なので，$\\int\\theta_i\\bar\\theta_j\\,e^{\\cdots}=\\int\\theta_i\\bar\\theta_je^{-\\bar\\theta B\\theta}=\\det B\\,(B^{-1})_{ij}=(\\operatorname{adj}B)_{ij}$．よって\n\\[ \\langle\\theta_i\\bar\\theta_j\\rangle_g=\\frac{(\\operatorname{adj}B)_{ij}}{\\det B+g},\\quad\\text{例えば}\\ \\langle\\theta_1\\bar\\theta_1\\rangle_g=\\frac{B_{22}}{\\det B+g}. \\]\n\\item $\\langle\\theta\\bar\\theta\\rangle_g=\\frac{\\det B}{\\det B+g}B^{-1}=\\left[\\left(1+\\frac{g}{\\det B}\\right)B\\right]^{-1}$．これを $(B-\\Sigma)^{-1}$ と比べて $\\Sigma=-\\frac{g}{\\det B}B$．$\\Sigma$ が $g$ について1次で厳密に終わり，しかも $B$ に比例するのは2変数系の特殊性で，$1/\\det B$ は「ループ」$\\langle\\theta_2\\bar\\theta_2\\rangle_0$ などの組合せから来る．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "有限個のグラスマン変数では相互作用があっても積分が多項式で厳密に求まり，摂動級数が有限次で終わる．ウィックの定理と自己エネルギーの考え方を厳密解で照合する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "グラスマン積分",
+   "フェルミオン",
+   "ウィックの定理",
+   "4フェルミ相互作用"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-04-031",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-115",
+  "level": 3,
+  "minutes": 25,
+  "theme": "パフィアンの変換則と4点関数",
+  "topic": "パフィアンの変換則と4点関数",
+  "statement": {
+   "tex": "実グラスマン変数 $\\theta_1,\\dots,\\theta_4$，可逆な実反対称 $4\\times4$ 行列 $A$ に対し\n\\[ \\mathcal{Z}(A)=\\int d^4\\theta\\;e^{\\frac12\\theta^{\\rm T}A\\theta},\\qquad d^4\\theta=d\\theta_4\\,d\\theta_3\\,d\\theta_2\\,d\\theta_1,\\quad \\int d^4\\theta\\,\\theta_1\\theta_2\\theta_3\\theta_4=1 \\]\nとする．\n\\begin{enumerate}\n\\item $\\mathcal{Z}(A)$ を成分で書き下し，$\\mathcal{Z}(A)^2=\\det A$ を確かめよ．\n\\item 任意の実 $4\\times4$ 行列 $M$ に対し $\\mathcal{Z}(MAM^{\\rm T})=(\\det M)\\,\\mathcal{Z}(A)$ を，積分変数の線形変換を使って示せ．\n\\item $\\langle\\theta_i\\theta_j\\rangle$ を $A^{-1}$ で表し，さらに $\\langle\\theta_1\\theta_2\\theta_3\\theta_4\\rangle$ を2通り（直接計算とウィックの定理）で求めることで，$4\\times4$ では $\\operatorname{Pf}(A^{-1})=1/\\operatorname{Pf}(A)$ が成り立つことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathcal{Z}=A_{12}A_{34}-A_{13}A_{24}+A_{14}A_{23}=\\operatorname{Pf}A$　(2) 証明（解説参照）　(3) $\\langle\\theta_i\\theta_j\\rangle=-(A^{-1})_{ij}$，$\\langle\\theta_1\\theta_2\\theta_3\\theta_4\\rangle=1/\\operatorname{Pf}A=\\operatorname{Pf}(A^{-1})$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $\\frac12\\theta^{\\rm T}A\\theta=\\sum_{i<j}A_{ij}\\theta_i\\theta_j$．4変数を飽和させるのは $\\frac12(\\cdot)^2$ の項のみ：\n\\[ \\frac12\\Big(\\sum_{i<j}A_{ij}\\theta_i\\theta_j\\Big)^2=A_{12}A_{34}\\theta_1\\theta_2\\theta_3\\theta_4+A_{13}A_{24}\\theta_1\\theta_3\\theta_2\\theta_4+A_{14}A_{23}\\theta_1\\theta_4\\theta_2\\theta_3 . \\]\n並べ替えの符号 $\\theta_1\\theta_3\\theta_2\\theta_4=-\\theta_1\\theta_2\\theta_3\\theta_4$，$\\theta_1\\theta_4\\theta_2\\theta_3=+\\theta_1\\theta_2\\theta_3\\theta_4$ より $\\mathcal{Z}=A_{12}A_{34}-A_{13}A_{24}+A_{14}A_{23}$．反対称 $4\\times4$ 行列の行列式を展開すると $\\det A=(A_{12}A_{34}-A_{13}A_{24}+A_{14}A_{23})^2$ であり $\\mathcal{Z}^2=\\det A$．\n\\item $\\mathcal{Z}(MAM^{\\rm T})=\\int d^4\\chi\\,e^{\\frac12\\chi^{\\rm T}MAM^{\\rm T}\\chi}$ において $\\theta=M^{\\rm T}\\chi$（$\\theta_i=\\sum_jM_{ji}\\chi_j$）とおくと，被積分関数は $F(\\theta)=e^{\\frac12\\theta^{\\rm T}A\\theta}$ である．グラスマン積分は最高次の係数を取り出す操作であり，$F$ の最高次項は $\\mathcal{Z}(A)\\,\\theta_1\\theta_2\\theta_3\\theta_4$．反可換性から $\\theta_1\\theta_2\\theta_3\\theta_4=\\det(M^{\\rm T})\\,\\chi_1\\chi_2\\chi_3\\chi_4$（完全反対称な積は行列式を生む）なので\n\\[ \\mathcal{Z}(MAM^{\\rm T})=\\det M\\cdot\\mathcal{Z}(A). \\]\n（通常の積分のヤコビアンと逆向きに $\\det M$ が現れる．）両辺を2乗すると $\\det(MAM^{\\rm T})=(\\det M)^2\\det A$ と整合する．\n\\item 源 $\\eta$ を入れて $\\theta=\\chi-A^{-1}\\eta$ とずらすと $\\int d^4\\theta\\,e^{\\frac12\\theta^{\\rm T}A\\theta+\\eta^{\\rm T}\\theta}=\\operatorname{Pf}A\\,e^{\\frac12\\eta^{\\rm T}A^{-1}\\eta}$ となり，$\\eta$ で2回微分して（左微分の符号に注意して）$\\langle\\theta_i\\theta_j\\rangle=-(A^{-1})_{ij}\\equiv C_{ij}$．\n直接計算：$\\theta_1\\theta_2\\theta_3\\theta_4$ を掛けると指数関数の定数項 1 だけが残るので $\\langle\\theta_1\\theta_2\\theta_3\\theta_4\\rangle=1/\\operatorname{Pf}A$．\nウィックの定理：$\\langle\\theta_1\\theta_2\\theta_3\\theta_4\\rangle=C_{12}C_{34}-C_{13}C_{24}+C_{14}C_{23}=\\operatorname{Pf}(C)=\\operatorname{Pf}(-A^{-1})=(-1)^2\\operatorname{Pf}(A^{-1})$．\n両者を比べて $\\operatorname{Pf}(A^{-1})=1/\\operatorname{Pf}(A)$．（一般の $2n$ 次元では $\\operatorname{Pf}(A^{-1})=(-1)^n/\\operatorname{Pf}A$．）\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "パフィアンをグラスマン積分として扱うと，$\\operatorname{Pf}(MAM^{\\rm T})=\\det M\\operatorname{Pf}A$ や $\\operatorname{Pf}(A^{-1})$ の公式が変数変換とウィックの定理から自然に出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "パフィアン",
+   "グラスマン積分",
+   "マヨラナ",
+   "ウィックの定理"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-04-032",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-115",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ねじれ境界条件とフェルミオン数で重み付けたトレース",
+  "topic": "ねじれ境界条件とフェルミオン数で重み付けたトレース",
+  "statement": {
+   "tex": "フェルミオン振動子 $H=\\omega\\,b^\\dagger b$（状態 $|0\\rangle,|1\\rangle$）を考え，$\\beta=(N+1)\\epsilon$，$a\\equiv1-\\epsilon\\omega$ とする．グラスマン変数 $\\theta_k,\\bar\\theta_k$（$k=1,\\dots,N+1$）に対する離散化作用\n\\[ S=\\sum_{k=1}^{N+1}\\bar\\theta_k\\left(\\theta_k-a\\,\\theta_{k-1}\\right),\\qquad \\theta_0\\equiv-e^{i\\alpha}\\theta_{N+1} \\]\nを考える（$\\alpha$ は実定数）．グラスマン積分の規約は $\\int\\prod_k d\\bar\\theta_kd\\theta_k\\,e^{-\\bar\\theta B\\theta}=\\det B$．\n\\begin{enumerate}\n\\item $S=\\bar\\theta B\\theta$ となる $(N+1)\\times(N+1)$ 行列 $B$ を求め，$\\det B=1+e^{i\\alpha}a^{N+1}$ を示せ．\n\\item $N\\to\\infty$（$\\beta$ 固定）の極限を取り，演算子形式の $\\operatorname{tr}\\left(e^{i\\alpha F}e^{-\\beta H}\\right)$（$F=b^\\dagger b$）と一致することを確かめよ．$\\alpha=0$ と $\\alpha=\\pi$ がそれぞれ何を表すか述べよ．\n\\item $B$ の固有値をすべて求め，その積として (1) を再導出せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $B_{kk}=1$，$B_{k,k-1}=-a$ $(k\\ge2)$，$B_{1,N+1}=ae^{i\\alpha}$；$\\det B=1+e^{i\\alpha}a^{N+1}$　(2) $1+e^{i\\alpha}e^{-\\beta\\omega}$；$\\alpha=0$：通常の分配関数（反周期境界），$\\alpha=\\pi$：$\\operatorname{tr}(-1)^Fe^{-\\beta H}=1-e^{-\\beta\\omega}$（周期境界）　(3) $\\lambda_k=1-a\\,e^{i(\\alpha+\\pi+2\\pi k)/(N+1)}$，$k=0,\\dots,N$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $k\\ge2$ の項 $\\bar\\theta_k\\theta_k-a\\bar\\theta_k\\theta_{k-1}$ から $B_{kk}=1,\\ B_{k,k-1}=-a$．$k=1$ の項 $-a\\bar\\theta_1\\theta_0=+ae^{i\\alpha}\\bar\\theta_1\\theta_{N+1}$ から $B_{1,N+1}=ae^{i\\alpha}$．$B=1-aP$ と書くと，$P$ は「巡回シフト」で $P^{N+1}=-e^{i\\alpha}\\,\\mathbf{1}$ を満たす．行列式を第1行で展開すると，対角成分の積 $1$ と，角の成分 $ae^{i\\alpha}$ と下副対角 $(-a)^N$ の積に巡回置換の符号 $(-1)^N$ を掛けた項 $ae^{i\\alpha}(-a)^N(-1)^N=e^{i\\alpha}a^{N+1}$ だけが残る：$\\det B=1+e^{i\\alpha}a^{N+1}$．\n\\item $a^{N+1}=(1-\\epsilon\\omega)^{\\beta/\\epsilon}\\to e^{-\\beta\\omega}$ なので $\\det B\\to1+e^{i\\alpha}e^{-\\beta\\omega}$．演算子側：$\\operatorname{tr}(e^{i\\alpha F}e^{-\\beta H})=\\langle0|\\cdots|0\\rangle+\\langle1|\\cdots|1\\rangle=1+e^{i\\alpha}e^{-\\beta\\omega}$ で一致．$\\alpha=0$ は $\\theta_0=-\\theta_{N+1}$（反周期）で通常の熱的分配関数 $1+e^{-\\beta\\omega}$，$\\alpha=\\pi$ は $\\theta_0=+\\theta_{N+1}$（周期）でフェルミオン数の偶奇で符号を付けたトレース $1-e^{-\\beta\\omega}$．トレースに $e^{i\\alpha F}$ を挿入することが境界条件のねじれと等価である．\n\\item $Pv=\\mu v$ の固有値は $\\mu^{N+1}=-e^{i\\alpha}=e^{i(\\alpha+\\pi)}$ を満たすので $\\mu_k=e^{i(\\alpha+\\pi+2\\pi k)/(N+1)}$．よって $\\lambda_k=1-a\\mu_k$．積は $\\prod_k(1-a\\mu_k)$ で，$\\prod_k(z-\\mu_k)=z^{N+1}-e^{i(\\alpha+\\pi)}$ に $z=1/a$ を入れ $a^{N+1}$ を掛けると $1-e^{i(\\alpha+\\pi)}a^{N+1}=1+e^{i\\alpha}a^{N+1}$．連続極限では $\\mu_k\\approx e^{i\\nu_k\\epsilon}$ と見て $\\lambda_k\\approx\\epsilon(\\omega-i\\nu_k)$，$\\nu_k=(2k+1)\\pi/\\beta+\\alpha/\\beta$ がねじれた松原振動数になる．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "フェルミオンの経路積分で境界条件をねじると，トレースに $e^{i\\alpha F}$ を挿入した量が得られる．行列式を巡回行列の固有値で書くと松原振動数のずれとして見える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "フェルミオン経路積分",
+   "松原振動数",
+   "境界条件",
+   "ウィッテン指数",
+   "コヒーレント状態"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-04-033",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-115",
+  "level": 3,
+  "minutes": 35,
+  "theme": "真空振幅の位相から湯川ポテンシャルを読む",
+  "topic": "真空振幅の位相から湯川ポテンシャルを読む",
+  "statement": {
+   "tex": "計量 $\\mathrm{diag}(-1,1,1,1)$ で，質量 $m$ の実スカラー場と外場 $J$ の系 $\\mathcal L=-\\frac12(\\partial\\phi)^2-\\frac12m^2\\phi^2+J\\phi$ を考え，$Z[J]=\\int\\mathcal D\\phi\\,e^{i\\int d^4x\\mathcal L}$ とする．$\\tilde J(k)=\\int d^4x\\,e^{-ik\\cdot x}J(x)$．\n\\begin{enumerate}\n\\item 平方完成により\n\\[ \\frac{Z[J]}{Z[0]}=\\exp\\left[\\frac i2\\int\\frac{d^4k}{(2\\pi)^4}\\frac{\\tilde J(-k)\\tilde J(k)}{k^2+m^2-i\\epsilon}\\right] \\]\nを示せ．\n\\item 2つの静的な点源 $J=g_1\\delta^3(\\boldsymbol x)+g_2\\delta^3(\\boldsymbol x-\\boldsymbol R)$ を長い時間 $T$ だけ置く．真空振幅が $e^{-iE T}$ と振る舞うことから，2つの源の間の相互作用エネルギー $E_{\\rm int}(R)$ を求めよ．同符号の源は引き合うか反発するか．\n\\item 一般の（時間に依存する実の）$J$ に対して，$|Z[J]/Z[0]|^2=e^{-\\lambda}$，$\\lambda=\\int\\frac{d^3k}{(2\\pi)^3}\\frac{|\\tilde J(\\omega_k,\\boldsymbol k)|^2}{2\\omega_k}$ を示せ．静的な源では $\\lambda$ に何が起こるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $E_{\\rm int}(R)=-\\dfrac{g_1g_2}{4\\pi R}e^{-mR}$；同符号は引き合う．　(3) 証明（解説参照）；静的な源では $\\tilde J\\propto\\delta(k^0)$ がオンシェル $k^0=\\omega_k\\ge m>0$ に重ならず $\\lambda=0$（粒子は生成されず，振幅は純粋な位相）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 運動量空間で $S=\\int\\frac{d^4k}{(2\\pi)^4}\\left[-\\frac12\\tilde\\phi(-k)(k^2+m^2-i\\epsilon)\\tilde\\phi(k)+\\tilde J(-k)\\tilde\\phi(k)\\right]$（$-i\\epsilon$ は収束のため）．$\\tilde\\phi(k)=\\tilde\\phi'(k)+\\frac{\\tilde J(k)}{k^2+m^2-i\\epsilon}$ とずらすと\n\\[ S=S_0[\\phi']+\\frac12\\int\\frac{d^4k}{(2\\pi)^4}\\frac{\\tilde J(-k)\\tilde J(k)}{k^2+m^2-i\\epsilon}. \\]\nシフトでは測度は不変なので $\\phi'$ の積分は $Z[0]$ を与え，主張を得る．\n\n(2) 静的な源では $\\tilde J(k)=2\\pi\\delta_T(k^0)\\tilde\\rho(\\boldsymbol k)$，$\\tilde\\rho=g_1+g_2e^{-i\\boldsymbol k\\cdot\\boldsymbol R}$，$|2\\pi\\delta_T(k^0)|^2\\to2\\pi T\\delta(k^0)$．よって指数は\n\\[ \\frac i2T\\int\\frac{d^3k}{(2\\pi)^3}\\frac{|\\tilde\\rho(\\boldsymbol k)|^2}{\\boldsymbol k^2+m^2}\\equiv-iET,\\quad E=-\\frac12\\int\\frac{d^3k}{(2\\pi)^3}\\frac{|\\tilde\\rho|^2}{\\boldsymbol k^2+m^2}. \\]\n$|\\tilde\\rho|^2=g_1^2+g_2^2+2g_1g_2\\cos(\\boldsymbol k\\cdot\\boldsymbol R)$ の $R$ 依存部分から\n\\[ E_{\\rm int}=-g_1g_2\\int\\frac{d^3k}{(2\\pi)^3}\\frac{e^{i\\boldsymbol k\\cdot\\boldsymbol R}}{\\boldsymbol k^2+m^2}=-\\frac{g_1g_2}{4\\pi R}e^{-mR}. \\]\n（$\\int\\frac{d^3k}{(2\\pi)^3}\\frac{e^{i\\boldsymbol k\\cdot\\boldsymbol R}}{k^2+m^2}=\\frac{1}{2\\pi^2R}\\int_0^\\infty\\frac{k\\sin kR}{k^2+m^2}dk=\\frac{e^{-mR}}{4\\pi R}$．）$g_1g_2>0$ で $E_{\\rm int}<0$，同符号は引き合う（スカラー交換力は常に引力）．$R$ によらない $g_i^2$ 項は自己エネルギー（紫外発散）．\n\n(3) $\\frac{1}{k^2+m^2-i\\epsilon}=\\mathrm P\\frac{1}{k^2+m^2}+i\\pi\\delta(k^2+m^2)$．$J$ が実なら $\\tilde J(-k)=\\tilde J(k)^*$ で $\\tilde J(-k)\\tilde J(k)=|\\tilde J(k)|^2$ は実．したがって指数の実部は\n\\[ -\\frac\\pi2\\int\\frac{d^4k}{(2\\pi)^4}|\\tilde J(k)|^2\\delta(-k_0^2+\\omega_k^2)=-\\frac\\pi2\\int\\frac{d^3k}{(2\\pi)^3}\\frac{1}{2\\pi}\\cdot\\frac{2|\\tilde J(\\omega_k,\\boldsymbol k)|^2}{2\\omega_k}=-\\frac\\lambda2 \\]\n（$\\delta(-k_0^2+\\omega^2)=[\\delta(k_0-\\omega)+\\delta(k_0+\\omega)]/2\\omega$，$|\\tilde J(-\\omega,-\\boldsymbol k)|=|\\tilde J(\\omega,\\boldsymbol k)|$ を用いた）．よって $|Z/Z_0|^2=e^{-\\lambda}$．これは「粒子が1個も生成されない確率」で，平均 $\\lambda$ のポアソン分布の $P_0$ に一致する．静的な源では $\\tilde J$ が $k^0=0$ に集中し，オンシェル $k^0=\\omega_k\\ge m$ と重ならないので $\\lambda=0$：主値部分（実のエネルギーシフト）だけが残る．"
+   }
+  ],
+  "idea": {
+   "tex": "外場の真空振幅Z[J]/Z[0]の指数のうち，主値部分は静的源間のエネルギー（湯川ポテンシャル），δ関数部分は粒子生成による真空の崩壊を表す，という1つの式の2つの読み方．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "生成汎関数",
+   "湯川ポテンシャル",
+   "真空振幅",
+   "Sokhotski公式",
+   "粒子生成",
+   "経路積分"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-04-034",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-115",
+  "level": 3,
+  "minutes": 30,
+  "theme": "実グラスマン積分とパフィアン",
+  "topic": "実グラスマン積分とパフィアン",
+  "statement": {
+   "tex": "実グラスマン変数 $\\theta_1,\\dots,\\theta_4$ と実反対称行列 $A$（成分 $a_{ij}=-a_{ji}$）を考える．積分の規約を $\\int d\\theta_4d\\theta_3d\\theta_2d\\theta_1\\,\\theta_1\\theta_2\\theta_3\\theta_4=1$ とし，\n\\[ Z=\\int d^4\\theta\\ \\exp\\!\\Big(\\tfrac12\\theta_iA_{ij}\\theta_j\\Big),\\qquad \\langle F\\rangle=\\frac1Z\\int d^4\\theta\\ F\\,\\exp\\!\\Big(\\tfrac12\\theta^TA\\theta\\Big) \\]\nとする．\n\\begin{enumerate}\n\\item $Z$ を $a_{ij}$ で表し，$Z^2=\\det A$ を示せ．\n\\item $\\langle\\theta_1\\theta_2\\rangle$ を求め，一般に $\\langle\\theta_i\\theta_j\\rangle=(A^{-1})_{ji}$ と書けることを $(i,j)=(1,2)$ で確かめよ．\n\\item $\\langle\\theta_1\\theta_2\\theta_3\\theta_4\\rangle$ を求め，2 点関数によるウィックの定理（符号つき）と一致することを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $Z=\\mathrm{Pf}A=a_{12}a_{34}-a_{13}a_{24}+a_{14}a_{23}$，$Z^2=\\det A$．　(2) $\\langle\\theta_1\\theta_2\\rangle=a_{34}/\\mathrm{Pf}A=(A^{-1})_{21}$．　(3) $\\langle\\theta_1\\theta_2\\theta_3\\theta_4\\rangle=1/\\mathrm{Pf}A=\\langle12\\rangle\\langle34\\rangle-\\langle13\\rangle\\langle24\\rangle+\\langle14\\rangle\\langle23\\rangle$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $X=\\tfrac12\\theta^TA\\theta=\\sum_{i<j}a_{ij}\\theta_i\\theta_j$．4 個の変数を全部含む項は $\\tfrac{1}{2!}X^2$ のみ．$X^2$ で $\\theta_1\\theta_2\\theta_3\\theta_4$ を与えるのは $(12)(34),(34)(12),(13)(24),(24)(13),(14)(23),(23)(14)$ で，2 次の偶元は互いに可換なので\n$\\tfrac12X^2\\supset a_{12}a_{34}\\theta_1\\theta_2\\theta_3\\theta_4+a_{13}a_{24}\\theta_1\\theta_3\\theta_2\\theta_4+a_{14}a_{23}\\theta_1\\theta_4\\theta_2\\theta_3$．並べ替えの符号は $+,-,+$．よって $Z=a_{12}a_{34}-a_{13}a_{24}+a_{14}a_{23}\\equiv\\mathrm{Pf}A$．$\\det A$ を直接展開すると $(a_{12}a_{34}-a_{13}a_{24}+a_{14}a_{23})^2$ に一致する（4 次反対称行列の行列式）．\n\n(2) $\\theta_1\\theta_2 e^X$ の最高次は $\\theta_1\\theta_2\\cdot a_{34}\\theta_3\\theta_4$ のみなので $\\int=a_{34}$，$\\langle\\theta_1\\theta_2\\rangle=a_{34}/\\mathrm{Pf}A$．一方 $A^{-1}$ を余因子で計算すると $(A^{-1})_{21}=a_{34}/\\mathrm{Pf}A$（$\\det A=\\mathrm{Pf}^2$ と余因子 $=a_{34}\\mathrm{Pf}A$）．よって一致．同様に $\\langle13\\rangle=-a_{24}/\\mathrm{Pf}$，$\\langle14\\rangle=a_{23}/\\mathrm{Pf}$，$\\langle23\\rangle=a_{14}/\\mathrm{Pf}$，$\\langle24\\rangle=-a_{13}/\\mathrm{Pf}$，$\\langle34\\rangle=a_{12}/\\mathrm{Pf}$．\n\n(3) $\\theta_1\\theta_2\\theta_3\\theta_4e^X$ では $e^X$ の $1$ のみ寄与し $\\int=1$，よって $1/\\mathrm{Pf}A$．ウィック：\n\\[ \\langle12\\rangle\\langle34\\rangle-\\langle13\\rangle\\langle24\\rangle+\\langle14\\rangle\\langle23\\rangle=\\frac{a_{34}a_{12}-a_{24}a_{13}+a_{23}a_{14}}{(\\mathrm{Pf}A)^2}=\\frac{1}{\\mathrm{Pf}A}. \\]\n符号は置換 $(1324),(1423)$ の偶奇による．すなわち 4 点関数は伝播関数行列のパフィアンであり，複素グラスマン積分の $\\det$ に対応する実変数版がパフィアンである．"
+   }
+  ],
+  "idea": {
+   "tex": "実（マヨラナ型）グラスマンのガウス積分は det の平方根であるパフィアンを与え，相関関数のウィックの定理も伝播関数のパフィアンになる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "グラスマン積分",
+   "パフィアン",
+   "ウィックの定理",
+   "マヨラナ",
+   "経路積分"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-04-035",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-115",
+  "level": 3,
+  "minutes": 30,
+  "theme": "熱的密度行列と純粋度の経路積分計算",
+  "topic": "熱的密度行列と純粋度の経路積分計算",
+  "statement": {
+   "tex": "質量 1 の調和振動子 $H=\\frac12(p^2+\\omega^2q^2)$（$\\hbar=k_B=1$）が逆温度 $\\beta$ の熱平衡にある．密度行列 $\\rho(q_1,q_2)=\\langle q_2|e^{-\\beta H}|q_1\\rangle/Z$ を，虚時間経路積分で，ユークリッド作用 $S_E=\\frac12\\int_{-\\beta/2}^{\\beta/2}d\\tau\\left[\\dot q^2+\\omega^2q^2\\right]$ を用いて求める．\n\\begin{enumerate}\n\\item 境界条件 $q(-\\beta/2)=q_1,\\ q(\\beta/2)=q_2$ を満たす古典解 $q_{\\mathrm{cl}}(\\tau)$ と作用 $S_E[q_{\\mathrm{cl}}]$ を求めよ．\n\\item ゆらぎの寄与が $q_1,q_2$ によらないことを用いて $\\rho(q_1,q_2)$ を規格化まで決め，$\\langle q^2\\rangle$ を求めよ．\n\\item 純粋度 $\\mathrm{Tr}\\rho^2$ を求め，低温・高温の極限で解釈せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $q_{\\mathrm{cl}}=\\frac{q_1\\sinh\\omega(\\beta/2-\\tau)+q_2\\sinh\\omega(\\beta/2+\\tau)}{\\sinh\\beta\\omega}$，$S_E=\\frac{\\omega[(q_1^2+q_2^2)\\cosh\\beta\\omega-2q_1q_2]}{2\\sinh\\beta\\omega}$．　(2) $\\rho\\propto e^{-S_E[q_{\\mathrm{cl}}]}$，$\\langle q^2\\rangle=\\frac{1}{2\\omega}\\coth\\frac{\\beta\\omega}{2}$．　(3) $\\mathrm{Tr}\\rho^2=\\tanh\\frac{\\beta\\omega}{2}$（低温で 1，高温で $\\beta\\omega/2\\to0$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) オイラー–ラグランジュ方程式 $\\ddot q=\\omega^2q$ の解で境界条件を満たすものが上式（$\\tau=\\mp\\beta/2$ で $q_1,q_2$）．部分積分で $S_E=\\frac12[q\\dot q]_{-\\beta/2}^{\\beta/2}$．$\\dot q_{\\mathrm{cl}}=\\frac{\\omega[-q_1\\cosh\\omega(\\beta/2-\\tau)+q_2\\cosh\\omega(\\beta/2+\\tau)]}{\\sinh\\beta\\omega}$ を代入して\n\\[ S_E=\\frac{\\omega}{2\\sinh\\beta\\omega}\\left[q_2(q_2\\cosh\\beta\\omega-q_1)-q_1(q_2-q_1\\cosh\\beta\\omega)\\right]=\\frac{\\omega[(q_1^2+q_2^2)\\cosh\\beta\\omega-2q_1q_2]}{2\\sinh\\beta\\omega}. \\]\n(2) $q=q_{\\mathrm{cl}}+q'$（$q'(\\pm\\beta/2)=0$）とすると交差項は $q_{\\mathrm{cl}}$ の運動方程式と $q'$ の境界条件で消え，$S_E[q]=S_E[q_{\\mathrm{cl}}]+S_E[q']$．$q'$ の積分は $q_1,q_2$ によらない定数なので $\\rho=\\mathcal N e^{-S_E[q_{\\mathrm{cl}}]}$．対角成分は $\\frac{\\omega q^2(\\cosh\\beta\\omega-1)}{\\sinh\\beta\\omega}=\\omega q^2\\tanh\\frac{\\beta\\omega}{2}$ なので $\\rho(q,q)\\propto\\exp[-\\omega\\tanh(\\beta\\omega/2)\\,q^2]$ で，規格化 $\\mathcal N=\\sqrt{\\omega\\tanh(\\beta\\omega/2)/\\pi}$．ガウス分布の分散は\n\\[ \\langle q^2\\rangle=\\frac{1}{2\\omega\\tanh(\\beta\\omega/2)}=\\frac{1}{2\\omega}\\coth\\frac{\\beta\\omega}{2}, \\]\nこれは $\\frac1Z\\sum_ne^{-\\beta E_n}\\frac{n+1/2}{\\omega}$ と一致する（$\\beta\\to\\infty$ で $1/2\\omega$，高温で $1/\\beta\\omega^2$ の等分配）．\n\n(3) $\\mathrm{Tr}\\rho^2=\\mathrm{Tr}\\,e^{-2\\beta H}/Z(\\beta)^2=Z(2\\beta)/Z(\\beta)^2$．$Z(\\beta)=\\frac{1}{2\\sinh(\\beta\\omega/2)}$ より\n\\[ \\mathrm{Tr}\\rho^2=\\frac{4\\sinh^2(\\beta\\omega/2)}{2\\sinh\\beta\\omega}=\\tanh\\frac{\\beta\\omega}{2}. \\]\n（ガウス核 $\\mathcal Ne^{-S_E}$ を直接 2 回積分しても同じ．）$T\\to0$ で 1（基底状態の純粋状態），高温で $\\beta\\omega/2\\approx\\omega/2T\\to0$：実効的に占有される準位数 $\\sim2T/\\omega$ の逆数．"
+   }
+  ],
+  "idea": {
+   "tex": "虚時間の古典解の作用だけで熱的密度行列（メーラー核）が決まり，⟨q²⟩ や純粋度などの熱的量が経路積分から直接得られる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "経路積分",
+   "虚時間",
+   "熱的密度行列",
+   "調和振動子",
+   "純粋度",
+   "メーラー核"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-04-036",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-115",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ねじれ境界条件と粒子数射影",
+  "topic": "ねじれ境界条件と粒子数射影",
+  "statement": {
+   "tex": "1つのフェルミオン準位 $\\xi$（化学ポテンシャルから測る）を考える．グラスマン経路積分で境界条件を $\\psi(\\beta)=-e^{i\\phi}\\psi(0)$ と「ねじる」と，松原振動数は $\\omega_n=\\bigl((2n+1)\\pi+\\phi\\bigr)/\\beta$ となり，$Z(\\phi)\\propto\\prod_n(-i\\omega_n+\\xi)$ である．\n\\begin{enumerate}\n\\item 公式 $\\prod_{n\\ge0}\\bigl(1+z^2/((2n+1)\\pi)^2\\bigr)=\\cosh(z/2)$ を用いて，$\\xi\\to+\\infty$ で $Z\\to1$ となるよう規格化すると $Z(\\phi)=1+e^{i\\phi}e^{-\\beta\\xi}$ となることを示せ．（$\\phi$ に依存する定数位相因子は規格化の任意性として除いてよい．）\n\\item 準位 $\\varepsilon_1,\\dots,\\varepsilon_L$ の自由フェルミ系では $Z(\\phi)=\\prod_l(1+e^{i\\phi}e^{-\\beta\\varepsilon_l})$．これから粒子数 $N$ のカノニカル分配関数を取り出す式を書き，準位 $0,\\varepsilon,2\\varepsilon$ の3準位系で $Z_{N=2}$ を求めよ．\n\\item (2) の $\\phi$ 積分を $\\phi_j=2\\pi j/M$（$j=0,\\dots,M-1$）の和で置き換えたとき，結果が厳密に $Z_N$ に等しいための $M$ の条件を，$L$ と $N$ で述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $Z(\\phi)\\propto\\cosh\\frac{\\beta\\xi-i\\phi}{2}\\propto1+e^{i\\phi-\\beta\\xi}$．　(2) $Z_N=\\displaystyle\\int_0^{2\\pi}\\frac{d\\phi}{2\\pi}e^{-iN\\phi}Z(\\phi)$，$Z_2=e^{-\\beta\\varepsilon}+e^{-2\\beta\\varepsilon}+e^{-3\\beta\\varepsilon}$．　(3) $M>\\max(N,L-N)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $x=\\beta\\xi$，$a_n=(2n+1)\\pi$ とすると $\\beta(-i\\omega_n+\\xi)=x-i(a_n+\\phi)$．$n\\ge0$ と $n'=-n-1$（$a_{n'}=-a_n$）を組にすると\n\\[ \\bigl(x-i\\phi-ia_n\\bigr)\\bigl(x-i\\phi+ia_n\\bigr)=(x-i\\phi)^2+a_n^2=a_n^2\\Bigl(1+\\frac{(x-i\\phi)^2}{a_n^2}\\Bigr). \\]\n$\\xi$ に依らない因子 $\\prod a_n^2$ を落とすと，公式より $Z(\\phi)\\propto\\cosh\\frac{x-i\\phi}{2}=\\frac12e^{(x-i\\phi)/2}\\bigl(1+e^{i\\phi}e^{-x}\\bigr)$．$e^{x/2}=e^{\\beta\\xi/2}$ は演算子順序（正規順序）に由来する因子，$e^{-i\\phi/2}$ は定数位相で，$\\xi\\to\\infty$ で $Z\\to1$ となるよう規格化すると $Z(\\phi)=1+e^{i\\phi}e^{-\\beta\\xi}=\\mathrm{Tr}\\bigl(e^{i\\phi\\hat N}e^{-\\beta\\xi\\hat N}\\bigr)$．すなわちねじれは虚の化学ポテンシャル $\\mu=i\\phi/\\beta$ と同じである．（確認：$|Z|^2=2e^{-x}(\\cosh x+\\cos\\phi)$ で，$\\phi=0$ に対する比は $(\\cosh x+\\cos\\phi)/(\\cosh x+1)$．）\n\n(2) $Z(\\phi)=\\sum_NZ_Ne^{iN\\phi}$ なのでフーリエ係数として\n\\[ Z_N=\\int_0^{2\\pi}\\frac{d\\phi}{2\\pi}e^{-iN\\phi}\\prod_l(1+e^{i\\phi}e^{-\\beta\\varepsilon_l}). \\]\n3準位では $\\prod=1+e^{i\\phi}(1+q+q^2)+e^{2i\\phi}(q+q^2+q^3)+e^{3i\\phi}q^3$（$q=e^{-\\beta\\varepsilon}$）．$e^{2i\\phi}$ の係数を取り $Z_2=e^{-\\beta\\varepsilon}+e^{-2\\beta\\varepsilon}+e^{-3\\beta\\varepsilon}$（2粒子の配置 $\\{0,\\varepsilon\\},\\{0,2\\varepsilon\\},\\{\\varepsilon,2\\varepsilon\\}$）．\n\n(3) 離散和 $\\frac1M\\sum_je^{i(N'-N)\\phi_j}$ は $N'\\equiv N\\pmod M$ のとき1，他は0．よって離散和は $\\sum_{k}Z_{N+kM}$ を与える．$N'$ は $0\\dots L$ を動くので，$N+M>L$ かつ $N-M<0$，すなわち $M>\\max(N,L-N)$ なら $Z_N$ だけが残り厳密．（$M\\ge L+1$ なら任意の $N$ で十分．）"
+   }
+  ],
+  "idea": {
+   "tex": "フェルミ場の境界条件のねじれは虚の化学ポテンシャルと等価であり，その位相についての積分（離散和）がグランドカノニカルから固定粒子数への厳密な射影を与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "グラスマン積分",
+   "松原振動数",
+   "反周期境界条件",
+   "粒子数射影",
+   "虚の化学ポテンシャル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "QF-04-013",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -767,6 +1856,58 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-04-037",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-115",
+  "level": 4,
+  "minutes": 35,
+  "theme": "ゼータ関数正則化と振動子の分配関数",
+  "topic": "ゼータ関数正則化と振動子の分配関数",
+  "statement": {
+   "tex": "単位質量の調和振動子（$\\hbar=1$）のユークリッド経路積分は，周期 $\\beta$ の周期境界条件のもとで $Z=[\\det(-\\partial_\\tau^2+\\omega^2)]^{-1/2}$ と書ける．無限積は Riemann/Hurwitz のゼータ関数で正則化する：固有値 $\\lambda_n$ に対し $\\zeta_{\\mathcal O}(s)=\\sum_n\\lambda_n^{-s}$，$\\det\\mathcal O=e^{-\\zeta_{\\mathcal O}'(0)}$．$\\zeta(0)=-\\frac12$，$\\zeta'(0)=-\\frac12\\ln2\\pi$，Hurwitz 関数について $\\zeta_H(0,\\frac12)=0$，$\\zeta_H'(0,\\frac12)=-\\frac12\\ln2$ を用いてよい．\n\\begin{enumerate}\n\\item ゼータ正則化で $\\prod_{n\\ge1}c=c^{-1/2}$，$\\prod_{n\\ge1}n=\\sqrt{2\\pi}$ となることを示し，$\\prod_{n\\ge1}(cn^2)=2\\pi/\\sqrt c$ を導け．\n\\item $\\prod_{n\\ge1}\\left(1+\\frac{x^2}{\\pi^2n^2}\\right)=\\frac{\\sinh x}{x}$ を用いて $\\det(-\\partial_\\tau^2+\\omega^2)=4\\sinh^2(\\beta\\omega/2)$ を示し，$Z$ が定数倍の不定性なしに正準量子化の結果と一致することを確かめよ．\n\\item フェルミオン的振動子では反周期境界条件のもとで 1 階演算子 $\\partial_\\tau+\\omega$ の行列式が分配関数を与える．固有値 $\\omega+i(2n+1)\\pi/\\beta$（$n\\in\\mathbb Z$）から $\\det(\\partial_\\tau+\\omega)=2\\cosh(\\beta\\omega/2)$ を示し，$H_F=\\omega(b^\\dagger b-\\frac12)$ の $\\mathrm{Tr}\\,e^{-\\beta H_F}$ と比較せよ．$\\prod_{n\\ge0}\\left(1+\\frac{x^2}{\\pi^2(n+1/2)^2}\\right)=\\cosh x$ を用いてよい．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\prod c=c^{\\zeta(0)}=c^{-1/2}$，$\\prod n=e^{-\\zeta'(0)}=\\sqrt{2\\pi}$，$\\prod cn^2=2\\pi/\\sqrt c$．　(2) $\\det=4\\sinh^2(\\beta\\omega/2)$，$Z=1/(2\\sinh(\\beta\\omega/2))=\\sum_ne^{-\\beta\\omega(n+1/2)}$．　(3) $\\det=2\\cosh(\\beta\\omega/2)=e^{\\beta\\omega/2}+e^{-\\beta\\omega/2}=\\mathrm{Tr}e^{-\\beta H_F}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 固有値 $\\lambda_n=cn^p$（$p>0$）の正則化 $\\zeta$ 関数は $\\zeta_{\\mathcal O}(s)=\\sum_{n\\ge1}(cn^p)^{-s}=c^{-s}\\zeta(ps)$．よって $\\zeta_{\\mathcal O}'(0)=-\\zeta(0)\\ln c+p\\,\\zeta'(0)$，\n\\[ \\prod_{n\\ge1}cn^p=e^{-\\zeta_{\\mathcal O}'(0)}=c^{\\zeta(0)}e^{-p\\zeta'(0)}=c^{-1/2}(2\\pi)^{p/2}. \\]\n$c$ に依存する部分から $\\prod_{n\\ge1}c=c^{\\zeta(0)}=c^{-1/2}$，$c=1,p=1$ で $\\prod n=\\sqrt{2\\pi}$，$p=2$ で $\\prod cn^2=2\\pi/\\sqrt c$．\n\n(2) 固有値は $\\omega^2+(2\\pi n/\\beta)^2$（$n\\in\\mathbb Z$）．$n$ と $-n$ が同じ値なので\n\\[ \\det=\\omega^2\\left[\\prod_{n\\ge1}\\left(\\frac{2\\pi n}{\\beta}\\right)^2\\right]^2\\left[\\prod_{n\\ge1}\\left(1+\\frac{(\\beta\\omega/2)^2}{\\pi^2n^2}\\right)\\right]^2. \\]\n(1) で $c=(2\\pi/\\beta)^2$ とすると $\\prod(2\\pi n/\\beta)^2=2\\pi\\cdot\\beta/2\\pi=\\beta$．後者は $\\sinh(\\beta\\omega/2)/(\\beta\\omega/2)$．よって $\\det=\\omega^2\\beta^2\\cdot\\frac{4\\sinh^2(\\beta\\omega/2)}{\\beta^2\\omega^2}=4\\sinh^2(\\beta\\omega/2)$，\n\\[ Z=\\det{}^{-1/2}=\\frac{1}{2\\sinh(\\beta\\omega/2)}=\\sum_{n\\ge0}e^{-\\beta\\omega(n+1/2)}. \\]\nカットオフ正則化では残る $\\omega$ に依らない定数が，ゼータ正則化では自動的に正しく決まる．\n\n(3) $n$ と $-n-1$ を組にすると $(\\omega+i\\nu_n)(\\omega-i\\nu_n)=\\omega^2+\\nu_n^2$，$\\nu_n=(2n+1)\\pi/\\beta$ なので $\\det=\\prod_{n\\ge0}(\\omega^2+\\nu_n^2)=\\prod_{n\\ge0}\\nu_n^2\\cdot\\prod_{n\\ge0}\\left(1+\\frac{(\\beta\\omega/2)^2}{\\pi^2(n+\\frac12)^2}\\right)$．$\\nu_n^2=(2\\pi/\\beta)^2(n+\\frac12)^2$ に Hurwitz 関数を用いると $\\prod_{n\\ge0}C(n+\\tfrac12)^2=C^{\\zeta_H(0,1/2)}e^{-2\\zeta_H'(0,1/2)}=1\\cdot2$．よって\n\\[ \\det(\\partial_\\tau+\\omega)=2\\cosh\\frac{\\beta\\omega}2. \\]\n$H_F$ の固有値は $\\pm\\omega/2$ なので $\\mathrm{Tr}e^{-\\beta H_F}=e^{-\\beta\\omega/2}+e^{\\beta\\omega/2}$ で一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "ゼータ関数正則化では ζ(0), ζ'(0) が無限積の定数を確定させ，ボソン（周期）とフェルミオン（反周期）の分配関数がともに定数の不定性なく再現される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ゼータ関数正則化",
+   "関数行列式",
+   "調和振動子",
+   "反周期境界条件",
+   "分配関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false

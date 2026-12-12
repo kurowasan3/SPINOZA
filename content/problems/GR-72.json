@@ -561,6 +561,214 @@
   }
  },
  {
+  "id": "GR-03-026",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 2,
+  "minutes": 25,
+  "theme": "潮汐テンソルのトレースと体積変化",
+  "topic": "潮汐テンソルのトレースと体積変化",
+  "statement": {
+   "tex": "Newton 重力での潮汐加速度を考える．\n\\begin{enumerate}\n\\item 質量 $M$ の点質量から距離 $r$ にある自由落下系の原点のまわりで，相対位置 $\\boldsymbol\\xi$ の粒子の潮汐加速度 $\\ddot\\xi_i=-T_{ij}\\xi_j$ のテンソル $T_{ij}=\\partial_i\\partial_j\\Phi$ を，動径方向を $z$ 軸として求めよ．そのトレースを求めよ．\n\\item 初め系に対して静止した微小な球状の塵の雲は，短時間 $t$ の間に軸比がどう変わるか $O(t^2)$ まで求め，体積が $O(t^2)$ まで変わらないことを示せ．\n\\item 一様密度 $\\rho$ の惑星を貫くトンネル内を自由落下する系では，潮汐加速度はどうなるか．同じ塵の雲の体積の2階時間微分 $\\ddot V/V$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T=\\dfrac{GM}{r^3}{\\rm diag}(1,1,-2)$，トレース 0．　(2) 動径方向 $1+\\dfrac{GM}{r^3}t^2$，横方向 $1-\\dfrac{GM}{2r^3}t^2$，体積変化 $O(t^4)$．　(3) $\\ddot{\\boldsymbol\\xi}=-\\dfrac{4\\pi G\\rho}{3}\\boldsymbol\\xi$（等方圧縮），$\\ddot V/V=-4\\pi G\\rho$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Phi=-GM/|\\boldsymbol x|$．$\\partial_i\\partial_j\\Phi=GM\\left(\\dfrac{\\delta_{ij}}{r^3}-\\dfrac{3x_ix_j}{r^5}\\right)$．$\\boldsymbol x=(0,0,r)$ で $T={\\rm diag}(GM/r^3,\\,GM/r^3,\\,-2GM/r^3)$．よって $\\ddot\\xi_z=+\\frac{2GM}{r^3}\\xi_z$（伸長），$\\ddot\\xi_{x,y}=-\\frac{GM}{r^3}\\xi_{x,y}$（圧縮）．トレース $=\\nabla^2\\Phi=4\\pi G\\rho=0$（真空）．\n(2) $k=GM/r^3$．初速 0 で $\\xi_z\\simeq\\xi_0(1+kt^2)$，$\\xi_{x,y}\\simeq\\xi_0(1-kt^2/2)$．体積比 $(1+kt^2)(1-kt^2/2)^2=1+O(t^4)$．一般に $\\ddot V/V|_{t=0}=-{\\rm tr}\\,T=-4\\pi G\\rho$ で，真空では 0（形は変わるが体積は変わらない：スパゲッティ化）．\n(3) 一様球内では $\\Phi=\\frac{2\\pi G\\rho}{3}|\\boldsymbol x|^2+$const，$T_{ij}=\\frac{4\\pi G\\rho}{3}\\delta_{ij}$．潮汐加速度は $-\\frac{4\\pi G\\rho}{3}\\boldsymbol\\xi$ で等方的（変形なし，一様に縮む）．$\\ddot V/V=\\sum_i\\ddot\\xi_i/\\xi_i=-3\\cdot\\frac{4\\pi G\\rho}{3}=-4\\pi G\\rho$．"
+   }
+  ],
+  "idea": {
+   "tex": "潮汐テンソルのトレースがPoisson方程式で密度に結びつくこと（Raychaudhuri方程式のNewton版）を，真空と物質中で対比させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "潮汐力",
+   "潮汐テンソル",
+   "スパゲッティ化",
+   "Poisson方程式",
+   "体積変化"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-027",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 2,
+  "minutes": 20,
+  "theme": "落下物体の座標速さの最大値",
+  "topic": "落下物体の座標速さの最大値",
+  "statement": {
+   "tex": "幾何単位系 $G=c=1$ を用いる．質量 $M$ のシュワルツシルト・ブラックホールに向かって，半径 $r_0\\,(>2M)$ で静止していた石を静かに放し，動径方向に自由落下させる．シュワルツシルト座標 $(t,r)$ で測った「座標速さ」$|dr/dt|$ と，その場所の静止殻観測者が自分の物差しと時計で測る局所速さ $v_{\\rm sh}$ を考える．$x=2M/r$，$x_0=2M/r_0$ とおく．\n\\begin{enumerate}\n\\item $r_0\\to\\infty$ のとき，$|dr/dt|$ を $r$ の関数として求め，それが最大となる半径と最大値を求めよ．その半径で $v_{\\rm sh}$ はいくらか．\n\\item 有限の $r_0$ について，$|dr/dt|$ が最大となる半径 $r_*$ を $r_0$ で表せ．$r_0=10M$ のときの $r_*$ と最大値を数値で答えよ．\n\\item $r<r_*$ では $|dr/dt|$ が減少する．これは石が物理的に減速していることを意味するか．局所観測者の測定と対比して述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $|dr/dt|=(1-2M/r)\\sqrt{2M/r}$，最大は $r=6M$ で $2/(3\\sqrt3)\\approx0.385$，そのとき $v_{\\rm sh}=1/\\sqrt3\\approx0.577$．\n(2) $r_*=\\dfrac{6M}{1+4M/r_0}$；$r_0=10M$ で $r_*=30M/7\\approx4.29M$，最大値 $\\dfrac{8}{15\\sqrt3}\\approx0.308$．\n(3) 意味しない．$v_{\\rm sh}$ は単調増加し地平面で $1$ に近づく．座標速さの減少は座標時間の遅れと動径方向の伸びによる見かけの効果．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "保存エネルギー $\\varepsilon\\equiv E/m=(1-x)\\,dt/d\\tau=\\sqrt{1-x_0}$．殻観測者が測る局所エネルギーは $\\gamma m=E/\\sqrt{1-x}$ なので\n\\[ \\gamma=\\frac{\\sqrt{1-x_0}}{\\sqrt{1-x}},\\qquad v_{\\rm sh}^2=1-\\frac{1}{\\gamma^2}=\\frac{x-x_0}{1-x_0}. \\]\n殻観測者の距離は $dr_{\\rm sh}=dr/\\sqrt{1-x}$，時間は $dt_{\\rm sh}=\\sqrt{1-x}\\,dt$ だから $v_{\\rm sh}=\\dfrac{1}{1-x}\\left|\\dfrac{dr}{dt}\\right|$，すなわち\n\\[ \\left|\\frac{dr}{dt}\\right|=(1-x)\\sqrt{\\frac{x-x_0}{1-x_0}}. \\]\n(1) $x_0=0$ で $|dr/dt|=(1-x)\\sqrt x$．$\\dfrac{d}{dx}\\big[(1-x)\\sqrt x\\big]=\\dfrac{1-3x}{2\\sqrt x}=0$ より $x=1/3$，$r=6M$．最大値 $\\dfrac23\\cdot\\dfrac{1}{\\sqrt3}=\\dfrac{2}{3\\sqrt3}\\approx0.385$．このとき $v_{\\rm sh}=\\sqrt{x}=1/\\sqrt3\\approx0.577$．\n(2) $f(x)=(1-x)^2(x-x_0)$ を最大化：$f'=(1-x)\\big[(1-x)-2(x-x_0)\\big]=0$ より $x=\\dfrac{1+2x_0}{3}$，すなわち\n\\[ r_*=\\frac{6M}{1+2x_0}=\\frac{6M}{1+4M/r_0}. \\]\n$r_0=10M$（$x_0=1/5$）では $x=7/15$，$r_*=30M/7\\approx4.29M$．最大値 $=\\dfrac{8}{15}\\sqrt{\\dfrac{4/15}{4/5}}=\\dfrac{8}{15\\sqrt3}\\approx0.308$．$r_0\\to\\infty$ で $r_*\\to6M$ となり (1) と一致する．\n(3) 局所速さ $v_{\\rm sh}^2=(x-x_0)/(1-x_0)$ は $r$ の減少とともに単調に増え，$r\\to2M$ で $1$ に近づく．石はどの局所観測者から見ても加速し続けている．$|dr/dt|=(1-x)v_{\\rm sh}$ の因子 $(1-x)$ は，殻時計の遅れ $dt_{\\rm sh}=\\sqrt{1-x}\\,dt$ と，座標差 $dr$ が殻の固有距離より短いこと $dr=\\sqrt{1-x}\\,dr_{\\rm sh}$ の2つの因子の積であり，座標の取り方による見かけの減速にすぎない．"
+   }
+  ],
+  "idea": {
+   "tex": "座標速さ＝局所速さ×(1−2M/r) を最大化すると，無限遠落下では r=6M に普遍的な最大が現れる．有限の放出半径への一般化と，見かけの減速の解釈．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "シュワルツシルト計量",
+   "自由落下",
+   "座標速さ",
+   "殻観測者",
+   "最大化"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-028",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ブラックホールへの落下と潮汐破壊",
+  "topic": "ブラックホールへの落下と潮汐破壊",
+  "statement": {
+   "tex": "身長 $L=2\\,\\mathrm{m}$ の宇宙飛行士が，非回転ブラックホール（質量 $M$）に足から動径方向に自由落下する．潮汐はニュートン近似で扱い，人体が耐えられる頭と足の加速度差を $\\Delta a=100\\,\\mathrm{m\\,s^{-2}}$ とする．\n\\begin{enumerate}\n\\item 頭と足の加速度差（動径方向の伸び）と横方向の圧縮加速度を $r$ の関数として求めよ．加速度差が $\\Delta a$ に達する半径 $r_t$ を $M,L,\\Delta a$ で表せ．\n\\item $r_t$ がシュワルツシルト半径 $2GM/c^2$ に等しくなる質量 $M_c$ を求め（$M_\\odot$ 単位），飛行士が無事に事象の地平線を通過できる条件を述べよ．\n\\item $M=1M_\\odot$ のとき $r_t$ を求めよ．また，無限遠で静止状態から落下した場合，シュワルツシルト時空で $dr/d\\tau=-\\sqrt{2GM/r}$ が厳密に成り立つことを用いて，$r_t$ から $r=0$ に至るまでの固有時を求めよ．\n\\end{enumerate}\n$G=6.674\\times10^{-11}$，$c=2.998\\times10^8\\,\\mathrm{m/s}$，$GM_\\odot=1.327\\times10^{20}\\,\\mathrm{m^3s^{-2}}$．"
+  },
+  "answer": {
+   "tex": "(1) 伸び $2GML/r^3$，横の圧縮 $GML/r^3$（幅 $L$ あたり），$r_t=(2GML/\\Delta a)^{1/3}$　(2) $M_c=\\frac{c^3}{2G}\\sqrt{L/\\Delta a}\\approx1.4\\times10^4M_\\odot$．$M>M_c$ なら地平線通過時に無事．　(3) $r_t\\approx1.7\\times10^3\\,\\mathrm{km}$，$\\tau\\approx0.094\\,\\mathrm{s}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 足が $r$，頭が $r+L$ にあるとき動径方向の加速度差は $\\frac{GM}{r^2}-\\frac{GM}{(r+L)^2}\\approx\\frac{2GML}{r^3}$（足の方が強く引かれ引き伸ばされる）．横方向に $L$ 離れた2点は中心方向が角度 $L/r$ だけ異なるので，互いに近づく向きの相対加速度 $\\frac{GM}{r^2}\\frac Lr=\\frac{GML}{r^3}$ を受ける（圧縮）．$2GML/r_t^3=\\Delta a$ より $r_t=(2GML/\\Delta a)^{1/3}$．\n(2) $r_t=2GM/c^2$ とおくと $2GML/\\Delta a=8G^3M^3/c^6$，すなわち\n\\[M_c=\\frac{c^3}{2G}\\sqrt{\\frac{L}{\\Delta a}}=\\frac{(2.998\\times10^8)^3}{2\\times6.674\\times10^{-11}}\\sqrt{0.02}\\,\\mathrm{kg}\\approx2.9\\times10^{34}\\,\\mathrm{kg}\\approx1.4\\times10^{4}M_\\odot.\\]\n地平線での潮汐加速度 $\\propto M/r_s^3\\propto M^{-2}$ なので，$M>M_c$ の重いブラックホールほど地平線は穏やかで，飛行士は無事に通過できる（引き裂かれるのは地平線の内側）．$M<M_c$ では地平線の外で引き裂かれる．\n(3) $r_t=(2\\times1.327\\times10^{20}\\times0.02)^{1/3}\\,\\mathrm{m}=(5.31\\times10^{18})^{1/3}\\,\\mathrm{m}\\approx1.74\\times10^{6}\\,\\mathrm{m}$（$r_s=2.95\\,\\mathrm{km}$ よりはるかに外）．\n$dr/d\\tau=-\\sqrt{2GM/r}$ を積分：$\\tau=\\int_0^{r_t}\\frac{\\sqrt r\\,dr}{\\sqrt{2GM}}=\\frac23\\frac{r_t^{3/2}}{\\sqrt{2GM}}=\\frac23\\frac{2.30\\times10^{9}}{1.63\\times10^{10}}\\,\\mathrm{s}\\approx0.094\\,\\mathrm{s}$．"
+   }
+  ],
+  "idea": {
+   "tex": "潮汐加速度 $2GML/r^3$ が地平線で $M^{-2}$ に比例することから，人が地平線を無事に越えられる質量の下限を導く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "潮汐力",
+   "スパゲッティ化",
+   "シュワルツシルト時空",
+   "固有時",
+   "自由落下"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-029",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 2,
+  "minutes": 20,
+  "theme": "シャピロ遅延は経路の伸びか",
+  "topic": "シャピロ遅延は経路の伸びか",
+  "statement": {
+   "tex": "地球（太陽から $r_E=1\\,\\mathrm{AU}$）から金星（$r_V=0.723\\,\\mathrm{AU}$）へレーダーを送り，反射して戻るまでの時間を測る．金星が太陽のほぼ真裏（外合）にあり，電波は太陽の縁（最接近距離 $b=R_\\odot$）をかすめる．\n\\begin{enumerate}\n\\item 往復のシャピロ遅延は $\\Delta t\\simeq\\frac{4GM_\\odot}{c^3}\\ln\\frac{4r_Er_V}{b^2}$ で与えられる．数値を求めよ．\n\\item 光の曲がり角 $\\alpha=4GM_\\odot/(c^2b)$ を求め，光路を「太陽の近くで角度 $\\alpha$ だけ折れ曲がった2本の線分」とみなしたときの幾何学的な経路の伸びとそれによる往復の遅れを求めよ．\n\\item (1) と (2) を比較し，「重力で光の経路が曲がって長くなるから遅れる」という説明の当否を論ぜよ．遅延と経路の伸びはそれぞれ $GM$ の何次の効果か．\n\\end{enumerate}\n$GM_\\odot=1.327\\times10^{20}\\,\\mathrm{m^3s^{-2}}$，$1\\,\\mathrm{AU}=1.496\\times10^{11}\\,\\mathrm{m}$，$R_\\odot=6.96\\times10^8\\,\\mathrm{m}$，$c=2.998\\times10^8\\,\\mathrm{m/s}$．"
+  },
+  "answer": {
+   "tex": "(1) $\\Delta t\\approx2.3\\times10^{-4}\\,\\mathrm{s}$　(2) $\\alpha\\approx8.5\\times10^{-6}\\,\\mathrm{rad}$，伸び $\\approx2.3\\,\\mathrm{m}$，往復 $\\approx1.5\\times10^{-8}\\,\\mathrm{s}$　(3) 経路の伸びは遅延の約 $10^{-4}$ 倍にすぎず，誤り．遅延は $GM$ の1次（時間の遅れと空間の曲がりによる座標光速の低下），経路の伸びは $(GM)^2$ の2次．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $4GM_\\odot/c^3=4\\times1.327\\times10^{20}/(2.998\\times10^8)^3=1.97\\times10^{-5}\\,\\mathrm{s}$．$\\frac{4r_Er_V}{b^2}=\\frac{4\\times1.496\\times10^{11}\\times1.082\\times10^{11}}{(6.96\\times10^8)^2}=1.34\\times10^{5}$，$\\ln=11.8$．$\\Delta t\\approx2.3\\times10^{-4}\\,\\mathrm{s}=230\\,\\mu\\mathrm{s}$．\n(2) $\\alpha=\\frac{4\\times1.327\\times10^{20}}{(2.998\\times10^8)^2\\times6.96\\times10^8}=8.5\\times10^{-6}\\,\\mathrm{rad}$．\n長さ $r_E,r_V$ の2辺が角 $\\pi-\\alpha$ をなす三角形の残りの辺 $d$ は余弦定理より $d^2=r_E^2+r_V^2+2r_Er_V\\cos\\alpha\\approx(r_E+r_V)^2-r_Er_V\\alpha^2$．よって伸び\n\\[\\delta=r_E+r_V-d\\approx\\frac{r_Er_V\\alpha^2}{2(r_E+r_V)}=\\frac{1.496\\times10^{11}\\times1.082\\times10^{11}\\times7.2\\times10^{-11}}{2\\times2.578\\times10^{11}}\\,\\mathrm{m}\\approx2.3\\,\\mathrm{m}.\\]\n往復で $2\\delta/c\\approx1.5\\times10^{-8}\\,\\mathrm{s}$．\n(3) 比は $1.5\\times10^{-8}/2.3\\times10^{-4}\\approx6\\times10^{-5}$ であり，経路の伸びでは遅延をまったく説明できない．$\\alpha\\propto GM$ なので伸びは $\\alpha^2\\propto(GM)^2$ の2次の効果である．一方シャピロ遅延は $GM$ の1次で，遠方観測者の時間座標で測った光の速さ（座標速度）が重力場中で $c(1-2GM/rc^2)$ 程度に遅くなること（$g_{tt}$ による時間の遅れと $g_{rr}$ による空間の伸びの両方）による．局所的に測る光速は常に $c$ である．"
+   }
+  ],
+  "idea": {
+   "tex": "シャピロ遅延 $\\propto GM$ と幾何学的経路長の増加 $\\propto(GM)^2$ を数値比較し，遅延の原因が経路の伸びではないことを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "シャピロ遅延",
+   "光の湾曲",
+   "レーダーエコー",
+   "座標光速",
+   "太陽系の検証"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "GR-03-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -1025,6 +1233,1610 @@
   }
  },
  {
+  "id": "GR-03-030",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 30,
+  "theme": "等密度星の赤方偏移とTolman温度",
+  "topic": "等密度星の赤方偏移とTolman温度",
+  "statement": {
+   "tex": "$G=c=1$ とする．静的球対称な星の計量を\n\\[ ds^2=-e^{2\\Phi(r)}dt^2+\\frac{dr^2}{1-2m(r)/r}+r^2d\\Omega^2 \\]\nと書くと，Einstein 方程式から $\\dfrac{d\\Phi}{dr}=\\dfrac{m+4\\pi r^3p}{r(r-2m)}$ が成り立つ．密度 $\\rho$ が一定，質量 $M$，半径 $R$ の星では $m(r)=Mr^3/R^3$ であり，$A=\\sqrt{1-2M/R}$，$B(r)=\\sqrt{1-2Mr^2/R^3}$ とおくと圧力は\n\\[ p(r)=\\rho\\,\\frac{B(r)-A}{3A-B(r)} \\]\nである．\n\\begin{enumerate}\n\\item $e^{\\Phi(r)}=\\frac32A-\\frac12B(r)$ が上の $\\Phi'$ の方程式を満たし，$r=R$ で外部の Schwarzschild 解 $e^{2\\Phi}=1-2M/r$ に連続につながることを示せ．\n\\item $M/R=1/3$ の星が全体として熱平衡にあるとき（局所温度 $T_{\\rm loc}$ について $T_{\\rm loc}e^{\\Phi}=$一定，Tolman の関係），中心と表面の温度比 $T(0)/T(R)$ を求めよ．また中心で放出された光が無限遠で観測されるときの赤方偏移 $z$ を求めよ（星は透明とする）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) $T(0)/T(R)=1+1/\\sqrt3\\simeq1.58$，$1+z=1+\\sqrt3$，$z=\\sqrt3\\simeq1.73$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $B'=-\\dfrac{2Mr}{R^3B}$ より $(e^\\Phi)'=-\\frac12B'=\\dfrac{Mr}{R^3B}$，よって\n\\[ \\Phi'=\\frac{(e^\\Phi)'}{e^\\Phi}=\\frac{2Mr}{R^3B(3A-B)}. \\]\n一方，$4\\pi r^3\\rho=3Mr^3/R^3$ を用いると\n\\[ m+4\\pi r^3p=\\frac{Mr^3}{R^3}\\Big[1+\\frac{3(B-A)}{3A-B}\\Big]=\\frac{Mr^3}{R^3}\\frac{2B}{3A-B},\\qquad r(r-2m)=r^2B^2 , \\]\n\\[ \\frac{m+4\\pi r^3p}{r(r-2m)}=\\frac{2Mr}{R^3B(3A-B)} \\]\nで両者は一致する．$r=R$ では $B(R)=A$ なので $e^{\\Phi(R)}=A=\\sqrt{1-2M/R}$ となり，外部解と連続．\\\\\n\\textbf{(2)} $M/R=1/3$ で $A=1/\\sqrt3$．$e^{\\Phi(R)}=1/\\sqrt3$，$B(0)=1$ より $e^{\\Phi(0)}=\\frac{3}{2\\sqrt3}-\\frac12=\\frac{\\sqrt3-1}{2}$．\n\\[ \\frac{T(0)}{T(R)}=\\frac{e^{\\Phi(R)}}{e^{\\Phi(0)}}=\\frac{2}{\\sqrt3(\\sqrt3-1)}=\\frac{2}{3-\\sqrt3}=1+\\frac{1}{\\sqrt3}\\simeq1.58 . \\]\n静止観測者の測る振動数は $\\omega_{\\rm loc}e^{\\Phi}=$一定（$\\partial_t$ が Killing ベクトル）なので，無限遠（$e^\\Phi=1$）では\n\\[ 1+z=\\frac{1}{e^{\\Phi(0)}}=\\frac{2}{\\sqrt3-1}=1+\\sqrt3,\\qquad z=\\sqrt3\\simeq1.73 . \\]\n表面から出た光の $z=\\sqrt3-1\\simeq0.73$ より大きい．熱平衡では深い重力井戸ほど局所的に高温になる．"
+   }
+  ],
+  "idea": {
+   "tex": "Φ は時間的 Killing ベクトルのノルムで、赤方偏移と Tolman 温度の両方を支配する。等密度星では e^Φ が閉じた形で求まる。"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "TOV方程式",
+   "等密度星",
+   "重力赤方偏移",
+   "Tolman-Ehrenfest",
+   "Killingベクトル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-031",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 25,
+  "theme": "等密度星の中心圧力とエネルギー条件",
+  "topic": "等密度星の中心圧力とエネルギー条件",
+  "statement": {
+   "tex": "$G=c=1$ とし，密度 $\\rho$ が一定，質量 $M$，半径 $R$ の静的な星を考える．TOV 方程式\n\\[ \\frac{dp}{dr}=-\\frac{(\\rho+p)(m+4\\pi r^3p)}{r(r-2m)},\\qquad m(r)=\\frac{4\\pi}{3}\\rho r^3 \\]\nを $p(R)=0$ で解くと，中心圧力は\n\\[ p_c=\\rho\\,\\frac{1-\\sqrt{1-2M/R}}{3\\sqrt{1-2M/R}-1} \\]\nとなる（これを用いてよい）．\n\\begin{enumerate}\n\\item 中心で $p_c\\le\\rho$（音速が光速を超えないような物質で期待される条件）を課すと，$M/R$ の上限はいくらか．そのときの表面からの重力赤方偏移 $z$ を求めよ．\n\\item 密度 $\\rho=1.0\\times10^{18}\\,\\mathrm{kg/m^3}$ の等密度星について，(1) の条件の下での最大の半径と質量（太陽質量 $M_\\odot=1.989\\times10^{30}\\,\\mathrm{kg}$ 単位）を SI 単位で求めよ．$G=6.674\\times10^{-11}$，$c=2.998\\times10^8$（SI）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $M/R\\le3/8$，$z=1$　(2) $R\\simeq11\\,\\mathrm{km}$，$M\\simeq2.8M_\\odot$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $s=\\sqrt{1-2M/R}$ とおくと $p_c/\\rho=(1-s)/(3s-1)$．これは $s$ が $1$ から $1/3$ へ減る（$M/R$ が増える）につれ単調増加する．$p_c=\\rho$ は $1-s=3s-1$，$s=1/2$，すなわち\n\\[ 1-\\frac{2M}{R}=\\frac14,\\qquad \\frac MR=\\frac38 . \\]\nよって $M/R\\le3/8$（Buchdahl の $4/9$ より厳しい）．このとき $1+z=1/s=2$，$z=1$．\\\\\n\\textbf{(2)} $M=\\frac{4\\pi}{3}\\rho R^3$ と $M=\\frac38R$（幾何単位）から $\\frac{4\\pi}{3}\\rho R^2=\\frac38$，SI では\n\\[ R=\\sqrt{\\frac{9c^2}{32\\pi G\\rho}}=\\sqrt{\\frac{9\\times(2.998\\times10^8)^2}{32\\pi\\times6.674\\times10^{-11}\\times10^{18}}}\\simeq1.10\\times10^4\\,\\mathrm{m}, \\]\n\\[ M=\\frac38\\frac{Rc^2}{G}\\simeq\\frac{0.375\\times1.10\\times10^4\\times8.99\\times10^{16}}{6.674\\times10^{-11}}\\simeq5.5\\times10^{30}\\,\\mathrm{kg}\\simeq2.8M_\\odot . \\]\n中性子星程度の密度で，因果律的な物質による最大質量が数太陽質量になることが分かる．"
+   }
+  ],
+  "idea": {
+   "tex": "等密度星の中心圧力に p_c≤ρ を課すと M/R≤3/8 と表面赤方偏移 z=1 が得られ、核密度ではこれが数太陽質量の上限になる。"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) M/R<=3/8 ; $z$：1\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "TOV方程式",
+   "等密度星",
+   "中心圧力",
+   "最大質量",
+   "エネルギー条件"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-032",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 30,
+  "theme": "等密度星空間断面の埋め込み図",
+  "topic": "等密度星空間断面の埋め込み図",
+  "statement": {
+   "tex": "$G=c=1$．質量 $M$，半径 $R$ の等密度星の時間一定面の空間計量は\n\\[ dl^2=\\frac{dr^2}{1-2m(r)/r}+r^2d\\Omega^2,\\qquad m(r)=\\begin{cases}Mr^3/R^3 & (r\\le R)\\\\ M & (r\\ge R)\\end{cases} \\]\nである．赤道面 $\\theta=\\pi/2$ を3次元ユークリッド空間 $(r,\\varphi,z)$ の回転面 $z=z(r)$ として埋め込む．\n\\begin{enumerate}\n\\item 星の内部の埋め込み面が半径 $A=\\sqrt{R^3/(2M)}$ の球面の一部であることを示し，外部の面（Flamm の放物面）とは $r=R$ で接線の傾きまで連続につながることを示せ．\n\\item 中心から表面までの固有動径距離 $\\ell$ を求めよ．$M/R=4/9$（Buchdahl 限界）のとき $\\ell/R$ の値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 内部 $z=z_0-\\sqrt{A^2-r^2}$，外部 $z=2\\sqrt{2M(r-2M)}+$const，$r=R$ で $dz/dr=\\sqrt{2M/(R-2M)}$ が一致　(2) $\\ell=A\\arcsin(R/A)$；$M/R=4/9$ で $\\ell/R=\\frac{3}{2\\sqrt2}\\arcsin\\frac{2\\sqrt2}{3}\\simeq1.31$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "埋め込み面の線素は $dl^2=(1+z'^2)dr^2+r^2d\\varphi^2$．これを $\\frac{dr^2}{1-2m/r}$ と比べて $z'^2=\\frac{1}{1-2m/r}-1=\\frac{2m/r}{1-2m/r}$．\\\\\n\\textbf{(1)} 内部では $2m/r=r^2/A^2$ で\n\\[ \\frac{dz}{dr}=\\frac{r/A}{\\sqrt{1-r^2/A^2}}=\\frac{r}{\\sqrt{A^2-r^2}}\\ \\Rightarrow\\ z=z_0-\\sqrt{A^2-r^2}, \\]\nすなわち $r^2+(z-z_0)^2=A^2$ の球面（下半分）である．外部では\n\\[ \\frac{dz}{dr}=\\sqrt{\\frac{2M}{r-2M}}\\ \\Rightarrow\\ z=2\\sqrt{2M(r-2M)}+\\text{const}. \\]\n$r=R$ での内部の傾きは $\\frac{R}{\\sqrt{R^3/(2M)-R^2}}=\\sqrt{\\frac{2M}{R-2M}}$ で外部と一致する．定数を合わせれば $z$ も連続で，面は $C^1$ につながる（密度の不連続のため曲率は跳ぶ）．$R>2M$ なので外部は喉 $r=2M$ に達する前に内部の球冠に置き換わり，Einstein--Rosen 橋は現れない．\\\\\n\\textbf{(2)} \n\\[ \\ell=\\int_0^R\\frac{dr}{\\sqrt{1-r^2/A^2}}=A\\arcsin\\frac RA . \\]\n$R/A=\\sqrt{2M/R}$．$M/R=4/9$ では $R/A=\\sqrt{8/9}=\\frac{2\\sqrt2}{3}$ で\n\\[ \\frac{\\ell}{R}=\\frac{\\arcsin(2\\sqrt2/3)}{2\\sqrt2/3}\\simeq\\frac{1.231}{0.943}\\simeq1.31 . \\]\n固有半径は面積半径より約 $31\\%$ 長い．なお $M/R\\to1/2$ の形式的極限では $R=A$ となり内部は半球になるが，Buchdahl 限界のためそこまでは到達しない．"
+   }
+  ],
+  "idea": {
+   "tex": "等密度星の空間断面は内部が3球面の一部、外部が Flamm の放物面で、両者は傾きまで滑らかにつながる。"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "埋め込み図",
+   "Flammの放物面",
+   "等密度星",
+   "空間幾何",
+   "Einstein-Rosen橋"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-033",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 30,
+  "theme": "最内安定円軌道と近日点移動",
+  "topic": "最内安定円軌道と近日点移動",
+  "statement": {
+   "tex": "質量 $M$ の球対称ブラックホールのまわりを運動する質点の動径運動は，固有時間 $\\tau$ を用いて\n\\[ \\frac12\\left(\\frac{dr}{d\\tau}\\right)^2+V(r)=\\text{const},\\qquad V(r)=-\\frac{GM}{r}+\\frac{l^2}{2r^2}-\\frac{GMl^2}{c^2r^3} \\]\nと書ける．ここで $l=r^2\\,d\\varphi/d\\tau$ は単位質量あたりの角運動量（保存量）である．\n\\begin{enumerate}\n\\item 半径 $r$ の円軌道に必要な $l^2$ を $r$ の関数として求め，円軌道が存在する $r$ の範囲を求めよ．\n\\item 円軌道の動径方向の微小振動の角振動数 $\\kappa$ と，公転角速度 $\\Omega=l/r^2$（どちらも $\\tau$ に関する）の比 $\\kappa^2/\\Omega^2$ を求めよ．これより最内安定円軌道の半径 $r_{\\rm I}$ と，そこでの $l$ を求めよ．\n\\item ほぼ円軌道で，近点から次の近点までに質点が回る角度は $2\\pi\\Omega/\\kappa$ である．$r\\gg GM/c^2$ のとき，1周あたりの近点移動角を $GM/(c^2r)$ の1次で求めよ．また $r=r_{\\rm I}$ に近づくとこの角度はどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $l^2=\\dfrac{GMr^2}{r-3GM/c^2}$，$r>3GM/c^2$　(2) $\\kappa^2/\\Omega^2=1-\\dfrac{6GM}{c^2r}$，$r_{\\rm I}=\\dfrac{6GM}{c^2}$，$l=\\dfrac{2\\sqrt3\\,GM}{c}$　(3) $\\Delta\\varphi\\simeq\\dfrac{6\\pi GM}{c^2r}$（順行）．$r\\to r_{\\rm I}$ で $\\kappa\\to0$ となり $\\Delta\\varphi\\to\\infty$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $V'(r)=\\dfrac{GM}{r^2}-\\dfrac{l^2}{r^3}+\\dfrac{3GMl^2}{c^2r^4}=0$ より\n\\[ l^2\\left(1-\\frac{3GM}{c^2r}\\right)=GMr\\iff l^2=\\frac{GMr^2}{r-3GM/c^2}. \\]\n$l^2>0$ には $r>3GM/c^2$ が必要（$r=3GM/c^2$ は光子球で $l\\to\\infty$）．\n\\item $V''(r)=-\\dfrac{2GM}{r^3}+\\dfrac{3l^2}{r^4}-\\dfrac{12GMl^2}{c^2r^5}$ に (1) を代入し，$\\Omega^2=l^2/r^4$ で割ると\n\\[ \\frac{\\kappa^2}{\\Omega^2}=\\frac{V''}{l^2/r^4}=-\\frac{2GM r}{l^2}+3-\\frac{12GM}{c^2r}=-2\\left(1-\\frac{3GM}{c^2r}\\right)+3-\\frac{12GM}{c^2r}=1-\\frac{6GM}{c^2r}. \\]\n安定（$\\kappa^2>0$）には $r>6GM/c^2$．よって $r_{\\rm I}=6GM/c^2$，$l^2=\\dfrac{GM\\cdot36G^2M^2/c^4}{3GM/c^2}=\\dfrac{12G^2M^2}{c^2}$，$l=2\\sqrt3\\,GM/c$．\n\\item 比 $\\Omega/\\kappa$ は時間の取り方によらない．$\\Omega/\\kappa=(1-6GM/c^2r)^{-1/2}\\simeq1+3GM/(c^2r)$ なので\n\\[ \\Delta\\varphi=2\\pi\\left(\\frac{\\Omega}{\\kappa}-1\\right)\\simeq\\frac{6\\pi GM}{c^2r}>0 \\]\n（近点は公転と同じ向きに進む）．ニュートン重力では $\\kappa=\\Omega$ で軌道が閉じるが，$r^{-3}$ 項が $\\kappa$ を $\\Omega$ より小さくする．$r\\to r_{\\rm I}$ では $\\kappa\\to0$ で動径振動の周期が無限大になり，近点移動角は発散する（質点は何周も回ってからようやく近点に戻る）．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "ケプラー問題で一致していた動径振動数と公転角速度が，$r^{-3}$ の相対論補正でずれる．そのずれが近点移動を与え，ゼロになる点が最内安定円軌道となる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "シュワルツシルト",
+   "有効ポテンシャル",
+   "ISCO",
+   "近日点移動",
+   "エピサイクル振動数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-034",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 35,
+  "theme": "Shapiro遅延の導出と数値評価",
+  "topic": "Shapiro遅延の導出と数値評価",
+  "statement": {
+   "tex": "幾何単位系 $G=c=1$ の Schwarzschild 時空で，光線が最近接点 $r=R_0$（Schwarzschild 座標）を通過して半径 $R\\,(\\gg R_0)$ まで進むとする．\n\\begin{enumerate}\n\\item 光線の保存量から $\\dfrac{dt}{dr}$ を $r,R_0,M$ で表し，$M$ の1次までで\n\\[ t(R,R_0)=\\sqrt{R^2-R_0^2}+2M\\ln\\frac{R+\\sqrt{R^2-R_0^2}}{R_0}+M\\sqrt{\\frac{R-R_0}{R+R_0}} \\]\nとなることを示せ．\n\\item 地球（半径 $R_E$）から惑星（半径 $R_P$）にレーダーを送り，太陽をかすめて反射して戻るまでの往復時間の，平坦時空での値からの超過分を $R_E,R_P\\gg R_0$ の主要項で求めよ．\n\\item $GM_\\odot/c^3=4.925\\times10^{-6}\\,\\mathrm{s}$，$R_0=R_\\odot=6.96\\times10^{8}\\,\\mathrm m$，$R_E=1.496\\times10^{11}\\,\\mathrm m$，$R_P=0.723R_E$（金星）として遅延を $\\mu$s 単位で評価せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $\\Delta t\\simeq4M\\left[\\ln\\dfrac{4R_ER_P}{R_0^2}+1\\right]$．　(3) 約 $2.5\\times10^{2}\\,\\mu$s（$\\approx252\\,\\mu$s）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 光線の保存量 $E=f\\dot t$，$L=r^2\\dot\\phi$（$f=1-2M/r$）とヌル条件 $-f\\dot t^2+\\dot r^2/f+r^2\\dot\\phi^2=0$ より $\\dot r^2=E^2-\\frac{L^2}{r^2}f$．$b=L/E$ とおくと\n\\[ \\frac{dt}{dr}=\\frac{1}{f\\sqrt{1-\\frac{b^2}{r^2}f}} . \\]\n最近接点で $\\dot r=0$ より $b^2=R_0^2/f(R_0)$．したがって $1-\\frac{b^2f(r)}{r^2}=1-\\frac{R_0^2}{r^2}\\frac{f(r)}{f(R_0)}$．$M$ の1次で $\\frac{f(r)}{f(R_0)}\\approx1-\\frac{2M}{r}+\\frac{2M}{R_0}$ なので\n\\[ 1-\\frac{b^2f}{r^2}\\approx\\left(1-\\frac{R_0^2}{r^2}\\right)\\left[1-\\frac{2MR_0}{r(r+R_0)}\\right]. \\]\n（$\\frac{R_0^2}{r^2}\\cdot 2M\\frac{r-R_0}{rR_0}\\big/\\left(1-\\frac{R_0^2}{r^2}\\right)=\\frac{2MR_0}{r(r+R_0)}$．）よって\n\\[ \\frac{dt}{dr}\\approx\\frac{r}{\\sqrt{r^2-R_0^2}}\\left[1+\\frac{2M}{r}+\\frac{MR_0}{r(r+R_0)}\\right]. \\]\n各項を $R_0$ から $R$ まで積分：$\\int\\frac{r\\,dr}{\\sqrt{r^2-R_0^2}}=\\sqrt{R^2-R_0^2}$，$\\int\\frac{2M\\,dr}{\\sqrt{r^2-R_0^2}}=2M\\ln\\frac{R+\\sqrt{R^2-R_0^2}}{R_0}$，$\\int\\frac{MR_0\\,dr}{(r+R_0)\\sqrt{r^2-R_0^2}}=M\\sqrt{\\frac{R-R_0}{R+R_0}}$（$\\frac{d}{dr}\\sqrt{\\frac{r-R_0}{r+R_0}}=\\frac{R_0}{(r+R_0)\\sqrt{r^2-R_0^2}}$）．以上で所与の式を得る．\n\n(2) 往復時間は $2[t(R_E,R_0)+t(R_P,R_0)]$．平坦時空での直線距離（同じ最近接距離 $R_0$ の直線）は $2[\\sqrt{R_E^2-R_0^2}+\\sqrt{R_P^2-R_0^2}]$．$R\\gg R_0$ では $\\ln\\frac{R+\\sqrt{R^2-R_0^2}}{R_0}\\to\\ln\\frac{2R}{R_0}$，$\\sqrt{\\frac{R-R_0}{R+R_0}}\\to1$ より\n\\[ \\Delta t=2\\left[2M\\ln\\frac{2R_E}{R_0}+M+2M\\ln\\frac{2R_P}{R_0}+M\\right]=4M\\left[\\ln\\frac{4R_ER_P}{R_0^2}+1\\right]. \\]\n\n(3) $\\frac{4R_ER_P}{R_0^2}=\\frac{4\\times1.496\\times10^{11}\\times1.082\\times10^{11}}{(6.96\\times10^8)^2}\\approx1.34\\times10^{5}$，$\\ln\\approx11.80$．$\\Delta t\\approx4\\times4.925\\times10^{-6}\\times12.80\\,\\mathrm s\\approx2.52\\times10^{-4}\\,\\mathrm s=252\\,\\mu$s．"
+   }
+  ],
+  "idea": {
+   "tex": "最近接距離 R0 で光線を規定し，dt/dr を M の1次で展開すると対数項と有限補正項に分かれ，往復遅延は 4M[ln(4R_E R_P/R0^2)+1]．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "一般相対論",
+   "Shapiro遅延",
+   "光の伝播",
+   "太陽系テスト"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-035",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ド・ジッター時空のPG形式と静的形式",
+  "topic": "ド・ジッター時空のPG形式と静的形式",
+  "statement": {
+   "tex": "$c=1$，$H>0$ 定数とし，平坦スライスのド・ジッター宇宙 $d\\tau^2=dT^2-e^{2HT}(d\\rho^2+\\rho^2d\\Omega^2)$ を考える．\n\\begin{enumerate}\n\\item 固有半径 $r=e^{HT}\\rho$ を座標に用いると，計量が $d\\tau^2=dT^2-(dr-Hr\\,dT)^2-r^2d\\Omega^2$ となることを示せ．\n\\item $dT=dt+\\alpha(r)\\,dr$ と変換して $dt\\,dr$ の交差項を消す $\\alpha(r)$ を求め，得られる静的な計量を書け．\n\\item 得られた計量で，原点に静止した観測者にとっての地平線の位置を求め，(1) の形でその意味（原点に向かう光の座標速度）を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $\\alpha=-\\dfrac{Hr}{1-H^2r^2}$，$d\\tau^2=(1-H^2r^2)dt^2-\\dfrac{dr^2}{1-H^2r^2}-r^2d\\Omega^2$．　(3) $r=1/H$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $dr=e^{HT}d\\rho+Hr\\,dT$ より $e^{HT}d\\rho=dr-Hr\\,dT$，$e^{HT}\\rho=r$．代入して $d\\tau^2=dT^2-(dr-HrdT)^2-r^2d\\Omega^2$．（空間が速さ $Hr$ で外向きに「流れる」形で，Schwarzschild の Gullstrand–Painlevé 形式の類似．）\n(2) 展開すると $d\\tau^2=(1-H^2r^2)dT^2+2Hr\\,dT\\,dr-dr^2-r^2d\\Omega^2$．$dT=dt+\\alpha dr$ を入れると交差項は $2[(1-H^2r^2)\\alpha+Hr]dt\\,dr$．これを 0 として $\\alpha=-\\frac{Hr}{1-H^2r^2}$．このとき $dr^2$ の係数は $(1-H^2r^2)\\alpha^2+2Hr\\alpha-1=\\frac{H^2r^2}{1-H^2r^2}-\\frac{2H^2r^2}{1-H^2r^2}-1=-\\frac{1}{1-H^2r^2}$．\n\\[ d\\tau^2=(1-H^2r^2)dt^2-\\frac{dr^2}{1-H^2r^2}-r^2d\\Omega^2. \\]\n(3) $g_{tt}=0$ となる $r=1/H$ が地平線（宇宙論的地平線）．(1) の形で原点向きの光は $dr/dT=Hr-1$．$r<1/H$ では負（原点に近づける），$r>1/H$ では正で，光ですら原点に到達できない．ちょうど $r=1/H$ で静止する．"
+   }
+  ],
+  "idea": {
+   "tex": "交差項を消す時間座標変換（Schwarzschildに対するGP形式の逆変換）をド・ジッター時空に適用し，静的パッチと宇宙論的地平線を得る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 証明\n(2) 記述\n(3) $r$：1/H"
+  },
+  "methods": [],
+  "tags": [
+   "ド・ジッター時空",
+   "座標変換",
+   "宇宙論的地平線",
+   "Gullstrand-Painleve形式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-036",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 35,
+  "theme": "宇宙定数入りSchwarzschild解",
+  "topic": "宇宙定数入りSchwarzschild解",
+  "statement": {
+   "tex": "$G=c=1$，符号 $(+,-,-,-)$ とする．静的球対称な計量 $d\\tau^2=f(r)dt^2-\\dfrac{dr^2}{f(r)}-r^2d\\Omega^2$ の Einstein テンソルは\n\\[ G_{tt}=\\frac{f\\,(1-f-rf')}{r^2},\\qquad G_{\\theta\\theta}=\\frac{r(rf''+2f')}{2} \\]\nである（$G_{rr}=-G_{tt}/f^2$，$G_{\\phi\\phi}=\\sin^2\\theta\\,G_{\\theta\\theta}$）．この符号規約で，宇宙定数 $\\Lambda$ を含む真空の場の方程式は $G_{\\mu\\nu}=\\Lambda g_{\\mu\\nu}$ と書ける．\n\\begin{enumerate}\n\\item $f(r)$ を求めよ（遠方で $\\Lambda\\to0$ のとき Schwarzschild 解に帰着し，質量パラメータを $M$ とせよ）．\n\\item その場に静止した観測者が重力的な力を全く感じない（静止に推力が要らない）半径を求めよ．\n\\item 地平線（$f=0$ となる正の $r$）が存在するための $M$ と $\\Lambda$ の条件を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $f=1-\\dfrac{2M}{r}-\\dfrac{\\Lambda r^2}{3}$．　(2) $r=(3M/\\Lambda)^{1/3}$．　(3) $9\\Lambda M^2<1$（等号で2つの地平線が一致）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $tt$ 成分：$\\frac{f(1-f-rf')}{r^2}=\\Lambda f$ より $(rf)'=1-\\Lambda r^2$．積分して $rf=r-\\Lambda r^3/3-2M$，$f=1-2M/r-\\Lambda r^2/3$．$\\theta\\theta$ 成分の確認：$f'=2M/r^2-2\\Lambda r/3$，$f''=-4M/r^3-2\\Lambda/3$ より $rf''+2f'=-2\\Lambda r$，$G_{\\theta\\theta}=-\\Lambda r^2=\\Lambda g_{\\theta\\theta}$．$rr$ 成分も $G_{rr}=-G_{tt}/f^2=-\\Lambda/f=\\Lambda g_{rr}$．\n(2) 静止観測者の固有加速度は $\\propto f'/(2\\sqrt f)$．$f'=0$：$2M/r^2=2\\Lambda r/3$，$r=(3M/\\Lambda)^{1/3}$．ここで引力と宇宙定数の斥力が釣り合う．\n(3) $g(r)\\equiv rf=r-2M-\\Lambda r^3/3$．$g(0)=-2M<0$，$r\\to\\infty$ で $-\\infty$．正の根が存在するには極大値 $\\ge0$．$g'=1-\\Lambda r^2=0$，$r=\\Lambda^{-1/2}$ で $g=\\frac{2}{3}\\Lambda^{-1/2}-2M\\ge0$ より $9\\Lambda M^2\\le1$．不等号なら黒穴地平線と宇宙論的地平線の2つ，等号で一致（Nariai 極限）．"
+   }
+  ],
+  "idea": {
+   "tex": "静的球対称の場の方程式を宇宙定数込みで解き，引力と斥力の釣り合い半径と地平線の存在条件を導く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Einstein方程式",
+   "Schwarzschild-de Sitter解",
+   "宇宙定数",
+   "地平線",
+   "厳密解"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-037",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 30,
+  "theme": "円軌道の時計と地上の時計の比較",
+  "topic": "円軌道の時計と地上の時計の比較",
+  "statement": {
+   "tex": "シュヴァルツシルト計量\n\\[ ds^2=-\\left(1-\\frac{R_S}{r}\\right)c^2dt^2+\\left(1-\\frac{R_S}{r}\\right)^{-1}dr^2+r^2\\left(d\\theta^2+\\sin^2\\theta\\,d\\phi^2\\right),\\quad R_S=\\frac{2GM}{c^2} \\]\nにおいて，赤道面 $\\theta=\\pi/2$ 上の円軌道 $r=$一定，$\\phi=\\omega t$ を考える．\n\\begin{enumerate}\n\\item $r$ 方向の測地線方程式から $\\omega$ と $r$ の関係を導き，軌道上の時計の進み率 $d\\tau/dt$ を $r$ だけで表せ．円軌道が（時間的曲線として）存在するための $r$ の条件も述べよ．\n\\item 半径 $R$ の球状天体の表面に静止した時計と，その天体のまわりの円軌道上の時計の進み方が等しくなる軌道半径を求めよ（天体の自転は無視）．地球（$R=6371$ km）の場合，その軌道の高度は何 km か．高度 400 km の軌道上の時計は地表の時計より速く進むか，遅く進むか．\n\\item $r=3R_S$ の円軌道について，遠方の観測者が測る公転周期 $T$ と，軌道上の時計で測る周期 $T_\\tau$ を $GM/c^3$ 単位で数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega^2=GM/r^3$，$\\dfrac{d\\tau}{dt}=\\sqrt{1-\\dfrac{3GM}{rc^2}}$，$r>\\dfrac32R_S$．\n(2) $r=\\dfrac32R$（質量に依らない），地球では高度約 $3.19\\times10^3$ km；高度 400 km の時計は遅れる．\n(3) $T\\approx92.3\\,GM/c^3$，$T_\\tau\\approx65.3\\,GM/c^3$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item ラグランジアン $L=g_{tt}\\dot t^2+g_{rr}\\dot r^2+g_{\\phi\\phi}\\dot\\phi^2$ の $r$ についてのオイラー–ラグランジュ方程式で $\\dot r=\\ddot r=0$ とおくと\n\\[ \\partial_rg_{tt}\\,\\dot t^2+\\partial_rg_{\\phi\\phi}\\,\\dot\\phi^2=0. \\]\n$g_{tt}=-(1-R_S/r)c^2$ より $\\partial_rg_{tt}=-R_Sc^2/r^2$，$\\partial_rg_{\\phi\\phi}=2r$．$\\dot\\phi=\\omega\\dot t$ を代入して $\\omega^2=\\frac{R_Sc^2}{2r^3}=\\frac{GM}{r^3}$（形はケプラーの第3法則と同じ）．計量より\n\\[ \\left(\\frac{d\\tau}{dt}\\right)^2=1-\\frac{R_S}{r}-\\frac{r^2\\omega^2}{c^2}=1-\\frac{3GM}{rc^2}. \\]\nこれが正であるためには $r>3GM/c^2=\\frac32R_S$（$r=\\frac32R_S$ は光子球）．\n\\item 表面の静止時計：$d\\tau/dt=\\sqrt{1-2GM/(Rc^2)}$．等しいのは $\\frac{3}{r}=\\frac{2}{R}$，すなわち $r=\\frac32R$．$GM$ が消えるので天体の質量に依らない．地球では $r=9556.5$ km，高度 $3185.5\\approx3.19\\times10^3$ km．$r<\\frac32R$ の軌道では $3/r>2/R$ となり，軌道上の時計の方が遅い．高度 400 km は該当するので遅れる．\n\\item $r=3R_S=6GM/c^2$：$T=\\frac{2\\pi}{\\omega}=2\\pi\\sqrt{\\frac{r^3}{GM}}=2\\pi\\cdot6^{3/2}\\frac{GM}{c^3}\\approx92.3\\frac{GM}{c^3}$．$d\\tau/dt=\\sqrt{1-\\frac{3GM}{6GM}}=\\frac{1}{\\sqrt2}$ なので $T_\\tau=T/\\sqrt2\\approx65.3\\,GM/c^3$．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "円軌道の時計の進み率 √(1−3GM/rc²) と静止時計 √(1−2GM/Rc²) を比べると，軌道半径 3R/2 で一致するという質量に依らない結論が得られる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "シュヴァルツシルト計量",
+   "円軌道",
+   "時間の遅れ",
+   "測地線方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-038",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 30,
+  "theme": "地平線近傍の固有距離と赤方偏移",
+  "topic": "地平線近傍の固有距離と赤方偏移",
+  "statement": {
+   "tex": "質量 $M$ の静的ブラックホールのシュバルツシルト計量\n\\[ ds^2=-\\left(1-\\frac{R_S}{r}\\right)c^2dt^2+\\frac{dr^2}{1-R_S/r}+r^2d\\Omega^2,\\qquad R_S=\\frac{2GM}{c^2} \\]\nを考える．同じ動径線上に静止した観測者 A（$r_A=R_S(1+\\varepsilon)$，$0<\\varepsilon\\ll1$）と B（$r_B>r_A$）がいる．\n\\begin{enumerate}\n\\item 地平線 $r=R_S$ から半径 $r$ までの固有距離 $d(r)$ を閉じた形で求めよ．\n\\item A と地平線の間の固有距離 $d_A$ を $\\varepsilon$ の最低次で表せ．\n\\item A が固有時間間隔 $\\Delta\\tau_A$ で出す光信号を B が受ける間隔 $\\Delta\\tau_B$ を求め，$\\varepsilon\\to0$ で $\\Delta\\tau_B/\\Delta\\tau_A$ を $d_A$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $d(r)=\\sqrt{r(r-R_S)}+R_S\\ln\\dfrac{\\sqrt r+\\sqrt{r-R_S}}{\\sqrt{R_S}}$ (2) $d_A\\approx2R_S\\sqrt\\varepsilon$ (3) $\\dfrac{\\Delta\\tau_B}{\\Delta\\tau_A}=\\sqrt{\\dfrac{1-R_S/r_B}{1-R_S/r_A}}\\approx\\dfrac{2R_S}{d_A}\\sqrt{1-\\dfrac{R_S}{r_B}}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $d(r)=\\int_{R_S}^r\\frac{dr'}{\\sqrt{1-R_S/r'}}$ である．右辺の式を微分すると，$\\frac{d}{dr}\\left[\\sqrt{r(r-R_S)}+R_S\\ln(\\sqrt r+\\sqrt{r-R_S})\\right]=\\sqrt{\\frac{r}{r-R_S}}$ となることが確かめられる．$r=R_S$ で値は 0 である．よって\n\\[ d(r)=\\sqrt{r(r-R_S)}+R_S\\ln\\frac{\\sqrt r+\\sqrt{r-R_S}}{\\sqrt{R_S}}. \\]\n被積分関数は $r\\to R_S$ で $(r-R_S)^{-1/2}$ のように発散するが，積分可能なので有限である．\n(2) $r=R_S(1+\\varepsilon)$ を代入する．$\\sqrt{r(r-R_S)}\\approx R_S\\sqrt\\varepsilon$，$R_S\\ln(1+\\sqrt\\varepsilon+\\cdots)\\approx R_S\\sqrt\\varepsilon$ より，$d_A\\approx2R_S\\sqrt\\varepsilon$．\n(3) 静的計量なので，光信号の座標時間間隔は伝播の途中で変わらない．$\\Delta t=\\Delta\\tau_A/\\sqrt{1-R_S/r_A}$ であり，B では $\\Delta\\tau_B=\\sqrt{1-R_S/r_B}\\,\\Delta t$ となる．よって\n\\[ \\frac{\\Delta\\tau_B}{\\Delta\\tau_A}=\\sqrt{\\frac{1-R_S/r_B}{1-R_S/r_A}}. \\]\n$1-R_S/r_A=\\varepsilon/(1+\\varepsilon)\\approx\\varepsilon$ と (2) の $\\sqrt\\varepsilon\\approx d_A/(2R_S)$ を使うと\n\\[ \\frac{\\Delta\\tau_B}{\\Delta\\tau_A}\\approx\\frac{2R_S}{d_A}\\sqrt{1-\\frac{R_S}{r_B}}. \\]\n赤方偏移は，地平線までの固有距離に反比例して発散する．これはリンドラー時空と同じ構造で，表面重力 $\\kappa=c^2/(2R_S)$ を用いると $1+z\\propto c^2/(\\kappa d_A)$ と書ける．"
+   }
+  ],
+  "idea": {
+   "tex": "地平線までの固有距離は有限だが，赤方偏移は発散する．近地平線では赤方偏移が固有距離に反比例し，リンドラー時空の構造が現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "シュバルツシルト計量",
+   "固有距離",
+   "重力赤方偏移",
+   "事象の地平線",
+   "リンドラー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-039",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 35,
+  "theme": "準円軌道の動径振動と近点移動",
+  "topic": "準円軌道の動径振動と近点移動",
+  "statement": {
+   "tex": "シュバルツシルト時空の赤道面（$\\theta=\\pi/2$）で，質点の動径方程式が\n\\[ \\frac{d^2r}{d\\tau^2}=F(r)\\equiv-\\frac{GM}{r^2}+\\frac{L^2}{r^3}-\\frac{3GML^2}{c^2r^4},\\qquad L=r^2\\frac{d\\phi}{d\\tau}=\\text{一定} \\]\nと書けることを用いる．$R_S=2GM/c^2$ とする．\n\\begin{enumerate}\n\\item 半径 $r_0$ の円軌道が存在するための $L^2$ と，$r_0$ の条件を求めよ．\n\\item 円軌道からの微小な動径のずれの角振動数 $\\omega_r$（固有時間について）と，公転角振動数 $\\omega_\\phi=L/r_0^2$ の比 $\\omega_r/\\omega_\\phi$ を求め，安定条件を答えよ．\n\\item 近点から次の近点までに $\\phi$ が進む角を求め，$r_0=4R_S$ の場合に1周あたりの近点移動を求めよ．また $r_0\\gg R_S$ での近点移動の最低次を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L^2=\\dfrac{GMr_0^2}{r_0-\\frac32R_S}$，$r_0>\\frac32R_S$ (2) $\\omega_r/\\omega_\\phi=\\sqrt{1-3R_S/r_0}$，安定条件 $r_0>3R_S$ (3) $\\Delta\\phi=2\\pi/\\sqrt{1-3R_S/r_0}$．$r_0=4R_S$ で $4\\pi$（1周あたり $2\\pi$ の移動），$r_0\\gg R_S$ で $3\\pi R_S/r_0=6\\pi GM/(c^2r_0)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $F(r_0)=0$ から $L^2\\left(\\frac1{r_0^3}-\\frac{3GM}{c^2r_0^4}\\right)=\\frac{GM}{r_0^2}$，つまり $L^2=\\frac{GMr_0^2}{r_0-3GM/c^2}=\\frac{GMr_0^2}{r_0-\\frac32R_S}$ である．$L^2>0$ には $r_0>\\frac32R_S$ が必要（光子球より外側）．\n(2) $r=r_0+\\delta$ とすると $\\ddot\\delta=F'(r_0)\\delta$ となるので，$\\omega_r^2=-F'(r_0)$ である．\n\\[ -F'(r_0)=-\\frac{2GM}{r_0^3}+\\frac{3L^2}{r_0^4}-\\frac{12GML^2}{c^2r_0^5}. \\]\n(1) の $L^2$ を代入して整理すると，\n\\[ \\omega_r^2=\\frac{L^2}{r_0^4}\\left(1-\\frac{6GM}{c^2r_0}\\right)=\\omega_\\phi^2\\left(1-\\frac{3R_S}{r_0}\\right) \\]\nとなる．よって $\\omega_r/\\omega_\\phi=\\sqrt{1-3R_S/r_0}$ で，安定（$\\omega_r^2>0$）の条件は $r_0>3R_S=6GM/c^2$（最内安定円軌道）である．比は同じ時間パラメータで測っているので，座標時間で測っても同じである．\n(3) 動径振動の1周期 $2\\pi/\\omega_r$ の間に $\\phi$ は $\\omega_\\phi\\cdot2\\pi/\\omega_r=2\\pi/\\sqrt{1-3R_S/r_0}$ 進む．$r_0=4R_S$ では $\\sqrt{1/4}=1/2$ なので $\\Delta\\phi=4\\pi$ となり，近点は1周あたり $2\\pi$ 進む（2周して近点に戻る）．$r_0\\gg R_S$ では $\\Delta\\phi-2\\pi\\approx2\\pi\\cdot\\frac{3R_S}{2r_0}=\\frac{6\\pi GM}{c^2r_0}$ となり，水星の近点移動の公式（円軌道の極限）と一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "安定性の判定を一歩進めて，動径振動数と公転振動数の比を計算すると，最内安定円軌道と近点移動が同じ式 $\\sqrt{1-3R_S/r_0}$ から出てくる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "シュバルツシルト計量",
+   "円軌道",
+   "最内安定円軌道",
+   "近点移動",
+   "エピサイクル振動数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-040",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 30,
+  "theme": "静的球対称計量の標準形への変換",
+  "topic": "静的球対称計量の標準形への変換",
+  "statement": {
+   "tex": "静的球対称な時空の計量は一般に\n\\[d\\tau^2=A(r')dt'^2-2B(r')dt'dr'-C(r')dr'^2-D(r')(d\\theta^2+\\sin^2\\theta\\,d\\phi^2)\\]\nと書ける（$c=G=1$）．\n\\begin{enumerate}\n\\item 変換 $r=\\sqrt{D(r')}$，$t=t'+h(r')$ を適切に選べば $d\\tau^2=e^{2\\Phi(r)}dt^2-e^{2\\Lambda(r)}dr^2-r^2d\\Omega^2$ の形にできることを示し，$h'$ の条件を書け．\n\\item 計量 $d\\tau^2=\\left(1-\\frac{2M}{r}\\right)dt'^2-\\frac{4M}{r}dt'dr-\\left(1+\\frac{2M}{r}\\right)dr^2-r^2d\\Omega^2$ を対角形に変換し，結果がシュワルツシルト計量であることを示せ．\n\\item 標準形 $d\\tau^2=e^{2\\Phi}dt^2-e^{2\\Lambda}dr^2-r^2d\\Omega^2$ を保つ座標変換（$t=t(\\bar t,\\bar r)$，$r=r(\\bar r)$）は $t=a\\bar t+b$，$r=\\bar r$ に限られることを示せ．また $\\Phi(\\infty)=0$ を課すと何が決まるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $h'=-B/A$（$r'$ 微分）．　(2) $t=t'-2M\\ln|r-2M|$ で $d\\tau^2=(1-\\tfrac{2M}r)dt^2-\\dfrac{dr^2}{1-2M/r}-r^2d\\Omega^2$．　(3) 証明（解説参照）；$\\Phi(\\infty)=0$ で $|a|=1$ が決まる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 球面の面積が $4\\pi D$ なので面積半径 $r=\\sqrt D$ を動径座標に選ぶと角度部分は $r^2d\\Omega^2$．次に $dt'=dt-h'dr'$ を代入すると $dt\\,dr'$ の係数は $-2Ah'-2B$．これを0にするには $h'=-B/A$．このとき $dr'^2$ の係数は $-(C+B^2/A)$ で，$dr'=dr/(dr/dr')$ と書き直せば $e^{2\\Lambda}=\\dfrac{C+B^2/A}{(dr/dr')^2}$，$e^{2\\Phi}=A$．\n\n(2) $A=1-2M/r$，$B=2M/r$ より $h'=-\\dfrac{2M/r}{1-2M/r}=-\\dfrac{2M}{r-2M}$，$h=-2M\\ln|r-2M|$．$C+B^2/A=1+\\dfrac{2M}r+\\dfrac{4M^2}{r(r-2M)}=\\dfrac{r^2}{r(r-2M)}=\\dfrac1{1-2M/r}$．\nしたがって $d\\tau^2=(1-\\tfrac{2M}r)dt^2-\\dfrac{dr^2}{1-2M/r}-r^2d\\Omega^2$：シュワルツシルト計量．元の座標はエディントン＝フィンケルシュタイン型の時間座標で，$r=2M$ で正則な形であった．\n\n(3) 角度部分 $r^2d\\Omega^2$ が保たれるには面積半径が変わらないので $r=\\bar r$．$t=t(\\bar t,\\bar r)$ に対し $dt=\\dot t\\,d\\bar t+t'\\,d\\bar r$．交差項 $2e^{2\\Phi}\\dot tt'$ が0で $\\dot t\\neq0$ なので $t'=0$．$g_{\\bar t\\bar t}=e^{2\\Phi}\\dot t^2$ が $\\bar t$ に依存しない（静的）ことから $\\dot t$ は定数 $a$，よって $t=a\\bar t+b$．$\\Phi$ は $\\Phi+\\ln|a|$ にずれるので，$\\Phi(\\infty)=0$（無限遠で時間座標が静止観測者の固有時）を課すと $|a|=1$ に固定される．残る自由度は時間の平行移動 $b$ と時間反転のみ．"
+   }
+  ],
+  "idea": {
+   "tex": "面積半径を選び交差項を時間の再定義で消すと静的球対称計量は一意的な標準形になり，EF型座標もシュワルツシルトに帰着する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "静的球対称",
+   "座標変換",
+   "シュワルツシルト計量",
+   "エディントン＝フィンケルシュタイン"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-041",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 30,
+  "theme": "薄い球殻の内部時空と時計の遅れ",
+  "topic": "薄い球殻の内部時空と時計の遅れ",
+  "statement": {
+   "tex": "静的球対称計量 $d\\tau^2=e^{2\\Phi(r)}dt^2-e^{2\\Lambda(r)}dr^2-r^2d\\Omega^2$（$c=G=1$）に対するアインシュタイン方程式は，$M(r)=\\int_0^r4\\pi r'^2\\rho\\,dr'$ を用いて\n\\[e^{-2\\Lambda}=1-\\frac{2M(r)}{r},\\qquad\\frac{d\\Phi}{dr}=\\frac{M(r)+4\\pi r^3p}{r\\,(r-2M(r))}\\]\nとなる．\n\\begin{enumerate}\n\\item $p=0$ の領域で，境界条件 $\\Phi(\\infty)=0$ のもと $\\Phi(r)$ を定積分で表せ．\n\\item 質量が原点に集中する場合（$r>0$ で $M(r)=M$）にシュワルツシルト計量が得られることを示せ．\n\\item 質量 $M$ が半径 $R>2M$ の薄い球殻に集中している（殻の外と内では $p=0$，$\\Phi$ は殻で連続）．殻の内部の計量を求め，殻の内部に静止した時計と無限遠の時計の進み方の比を求めよ．$R=4M$ の値も答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Phi(r)=-\\displaystyle\\int_r^\\infty\\frac{M(r')}{r'(r'-2M(r'))}dr'$．　(2) $\\Phi=\\tfrac12\\ln(1-2M/r)$，$e^{2\\Lambda}=(1-2M/r)^{-1}$．　(3) $d\\tau^2=(1-\\tfrac{2M}R)dt^2-dr^2-r^2d\\Omega^2$，比 $\\sqrt{1-2M/R}$；$R=4M$ で $1/\\sqrt2\\approx0.707$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $p=0$ では $\\Phi'=\\dfrac{M(r)}{r(r-2M(r))}$．$\\Phi(\\infty)=0$ より $\\Phi(r)=-\\displaystyle\\int_r^\\infty\\frac{M(r')}{r'(r'-2M(r'))}dr'$．\n\n(2) $M(r)=M$ のとき $\\dfrac{M}{r(r-2M)}=\\dfrac12\\left(\\dfrac1{r-2M}-\\dfrac1r\\right)$ なので $\\Phi=-\\dfrac12\\Big[\\ln\\dfrac{r'-2M}{r'}\\Big]_r^\\infty=\\dfrac12\\ln\\Big(1-\\dfrac{2M}r\\Big)$．$e^{2\\Phi}=1-2M/r$，$e^{2\\Lambda}=1/(1-2M/r)$ でシュワルツシルト計量．\n\n(3) 殻の外 $r>R$ は (2) と同じ．殻の内部 $r<R$ では $M(r)=0$ なので $\\Lambda=0$，$\\Phi'=0$，$\\Phi=\\Phi_{\\rm in}$（定数）．連続性より $\\Phi_{\\rm in}=\\tfrac12\\ln(1-2M/R)$．内部の計量は\n\\[d\\tau^2=\\Big(1-\\frac{2M}{R}\\Big)dt^2-dr^2-r^2d\\Omega^2,\\]\n時間を $\\tilde t=\\sqrt{1-2M/R}\\,t$ と取り直せば平坦（重力は働かない）．しかし内部の静止時計の固有時は $d\\tau=\\sqrt{1-2M/R}\\,dt$ で，無限遠の時計（$d\\tau=dt$）に比べて比 $\\sqrt{1-2M/R}$ で遅れる．$R=4M$ では $1/\\sqrt2\\approx0.707$．\n（殻上には $\\Lambda$ の不連続を支える接線応力が必要だが，内外の解には影響しない．）"
+   }
+  ],
+  "idea": {
+   "tex": "内部に重力がなくても計量の時間成分の定数は外部とつながっており，殻の中の時計は遅れる——重力の効果は力ではなくポテンシャル（Φ）に現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "静的球対称",
+   "シュワルツシルト計量",
+   "球殻",
+   "重力時間遅れ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-042",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 25,
+  "theme": "ブラックホールを使うエネルギー変換の収支",
+  "topic": "ブラックホールを使うエネルギー変換の収支",
+  "statement": {
+   "tex": "幾何単位系 $G=c=1$．質量 $M$ のシュワルツシルト・ブラックホールの外の半径 $r\\,(>2M)$ に静止殻（ステーション）がある．無限遠で静止していた静止質量 $m$ の物体を自由落下させ，ステーションの位置で次の方法で殻に対して静止させる．\n\\begin{enumerate}\n\\item 方法A：ステーションの装置が物体を受け止め，殻系での運動エネルギーをすべて光に変えて動径外向きに送り出す．その後，静止した物体を静かに放してブラックホールに落とす．無限遠で受け取る光のエネルギー $E_A$ とブラックホールの質量増加 $\\Delta M_A$ を $m$, $M/r$ で表せ．\n\\item 方法Aで落とす代わりに，静止した物体を質量の無視できる理想的なロープで無限遠のウインチまで引き上げる．ウインチがする仕事 $W$ を求め，$E_A$ と比べよ．このサイクルでエネルギーを「稼げる」か．\n\\item 方法B：物体自身が光子ロケットとなり，進行方向前方に光を噴射して殻に対して静止する．静止後の静止質量 $m_f$，噴射した光が無限遠基準で運ぶエネルギー，およびそれらの行き先を求めよ．$r=4M$ の場合に方法A・Bの収支を数値で示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_A=m\\big(1-\\sqrt{1-2M/r}\\big)$，$\\Delta M_A=m\\sqrt{1-2M/r}$．\n(2) $W=m\\big(1-\\sqrt{1-2M/r}\\big)=E_A$．差し引きゼロで稼げない．\n(3) $m_f=m(1-\\sqrt{2M/r})$．光は内向きに進みすべて吸収され，無限遠基準のエネルギー $m\\sqrt{2M/r}$ を運ぶ．外部に届くエネルギーは $0$．$r=4M$ で A：$E_A\\approx0.293m$，$\\Delta M_A\\approx0.707m$；B：$m_f=(\\sqrt2-1)m\\approx0.414m$，$\\Delta M_B=0.707m+0.293m=m$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$x=2M/r$ とおく．無限遠静止からの落下では殻系の速さ $v=\\sqrt{x}$，$\\gamma=1/\\sqrt{1-x}$（$E/m=\\gamma\\sqrt{1-x}=1$ より）．殻に静止した物体の無限遠基準エネルギーは $m\\sqrt{1-x}$，殻系でエネルギー $\\varepsilon$ の光は無限遠で $\\varepsilon\\sqrt{1-x}$ になる．\n(1) 光の殻系エネルギー $(\\gamma-1)m$．無限遠で $E_A=(\\gamma-1)m\\sqrt{1-x}=m(1-\\sqrt{1-x})$．放した物体の無限遠基準エネルギー $\\Delta M_A=m\\sqrt{1-x}$．和は $m$ でエネルギー保存と整合．\n(2) 物体の無限遠基準エネルギーは $m\\sqrt{1-x}$ から $m$ に増えるので，ウインチの仕事は $W=m(1-\\sqrt{1-x})=E_A$．得た光をすべて引き上げに使えばちょうど元に戻るだけで，正味の利得はない（ブラックホールに物質を渡して初めてエネルギーが得られる）．\n(3) 物体は内向きに運動しているので，減速には前方，すなわち内向きに光を噴射する．殻系で内向きを正とし，噴射光の全エネルギーを $\\varepsilon$ とすると，エネルギーと運動量の保存\n\\[ \\gamma m=m_f+\\varepsilon,\\qquad \\gamma m v=\\varepsilon \\]\nより $\\varepsilon=\\gamma m v$，$m_f=\\gamma m(1-v)=m\\sqrt{\\dfrac{1-v}{1+v}}$．$v=\\sqrt x$ を代入すると $m_f\\sqrt{1-x}=m(1-v)$ だから，静止後の物体の無限遠基準エネルギーは $m(1-\\sqrt x)$．内向きの動径光は必ず地平面に入る．その無限遠基準エネルギーは $\\varepsilon\\sqrt{1-x}=\\gamma m v\\sqrt{1-x}=m\\sqrt{x}=m\\sqrt{2M/r}$．外に届くエネルギーは $0$ で，最終的に物体を落とせばブラックホールの質量増加は $m\\sqrt x+m(1-\\sqrt x)=m$．\n$r=4M$（$x=1/2$）：方法Aでは $E_A=1-1/\\sqrt2\\approx0.293m$，$\\Delta M_A=1/\\sqrt2\\approx0.707m$．方法Bでは $m_f=\\sqrt{(1-1/\\sqrt2)/(1+1/\\sqrt2)}\\,m=(\\sqrt2-1)m\\approx0.414m$，光が持ち込む分 $0.707m$，物体が持ち込む分 $(\\sqrt2-1)/\\sqrt2\\,m\\approx0.293m$，合計 $m$．"
+   }
+  ],
+  "idea": {
+   "tex": "運動エネルギーを光に変える効率 1−√(1−2M/r) と，その光でちょうど物体を引き戻せるという収支．光子ロケットでの制動は前方噴射のため外へ何も取り出せない，という対比．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力赤方偏移",
+   "エネルギー保存",
+   "光子ロケット",
+   "ブラックホール",
+   "エネルギー抽出"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-043",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 25,
+  "theme": "落下観測者が測る殻間距離",
+  "topic": "落下観測者が測る殻間距離",
+  "statement": {
+   "tex": "幾何単位系 $G=c=1$．質量 $M$ のシュワルツシルト・ブラックホールの周りに，シュワルツシルト座標 $r$ と $r+dr$ に静止した2枚の球殻がある．観測者Pを半径 $r_0\\,(>2M)$ で静かに放し，動径方向に自由落下させる．\n\\begin{enumerate}\n\\item Pが自分の静止系で測る2枚の殻の間隔 $d\\ell_P$ を求め，$r$ によらず $d\\ell_P=dr/\\sqrt{1-2M/r_0}$ となることを示せ．\n\\item Pが2枚の殻の間を通過するのにかかる固有時間 $d\\tau$ を $r$, $r_0$ で表せ．\n\\item $r_0=8M$ とする．Pが通過する各殻間の $d\\ell_P$ を $r_0$ から地平面まで足し合わせた量 $\\Lambda_P$ と，殻観測者が測る動径固有距離の和 $\\Lambda_{\\rm sh}$ を，それぞれ厳密な式と $M$ 単位の数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $d\\ell_P=dr/\\sqrt{1-2M/r_0}$（証明は解説参照）．\n(2) $d\\tau=dr\\big/\\sqrt{2M/r-2M/r_0}$．\n(3) $\\Lambda_P=\\sqrt{r_0(r_0-2M)}=4\\sqrt3M\\approx6.93M$，$\\Lambda_{\\rm sh}=4\\sqrt3M+2M\\ln(2+\\sqrt3)\\approx9.56M$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$x=2M/r$，$x_0=2M/r_0$ とおく．\n(1) 殻観測者が測る殻間の固有距離は $d\\ell_{\\rm sh}=dr/\\sqrt{1-x}$．Pの保存エネルギーは $E/m=\\sqrt{1-x_0}$ で，殻観測者が測るPの速さは $\\gamma=\\sqrt{1-x_0}/\\sqrt{1-x}$ より\n\\[ v^2=1-\\frac{1-x}{1-x_0}=\\frac{x-x_0}{1-x_0}. \\]\nPの系では運動方向の長さがローレンツ収縮するので\n\\[ d\\ell_P=d\\ell_{\\rm sh}\\sqrt{1-v^2}=\\frac{dr}{\\sqrt{1-x}}\\sqrt{\\frac{1-x}{1-x_0}}=\\frac{dr}{\\sqrt{1-x_0}}. \\]\n$r$ によらない．$r_0\\to\\infty$ では $d\\ell_P=dr$．\n(2) Pから見て殻は速さ $v$ で近づくので\n\\[ d\\tau=\\frac{d\\ell_P}{v}=\\frac{dr}{\\sqrt{1-x_0}}\\sqrt{\\frac{1-x_0}{x-x_0}}=\\frac{dr}{\\sqrt{2M/r-2M/r_0}}. \\]\nこれは測地線の式 $(dr/d\\tau)^2=(E/m)^2-(1-2M/r)=2M/r-2M/r_0$ と一致する．\n(3) $\\Lambda_P=\\displaystyle\\int_{2M}^{r_0}\\frac{dr}{\\sqrt{1-2M/r_0}}=\\frac{r_0-2M}{\\sqrt{1-2M/r_0}}=\\sqrt{r_0(r_0-2M)}$．$r_0=8M$ で $\\sqrt{48}\\,M=4\\sqrt3M\\approx6.928M$．\n一方\n\\[ \\Lambda_{\\rm sh}=\\int_{2M}^{r_0}\\frac{dr}{\\sqrt{1-2M/r}}=\\Big[\\sqrt{r(r-2M)}+2M\\ln\\Big(\\sqrt{\\tfrac{r}{2M}}+\\sqrt{\\tfrac{r}{2M}-1}\\Big)\\Big]_{2M}^{r_0}. \\]\n$r_0=8M$ では $4\\sqrt3M+2M\\ln(2+\\sqrt3)\\approx6.928M+2.634M=9.562M$．$\\Lambda_P$ は同時刻の長さではなく，各殻間をそれぞれ通過する瞬間にPが測った局所的な長さの和である．"
+   }
+  ],
+  "idea": {
+   "tex": "静止から落下する観測者にとって殻間の間隔はローレンツ収縮と空間の伸びが打ち消し合い一定になる．その和を殻観測者の固有距離と比較する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ローレンツ収縮",
+   "固有距離",
+   "自由落下",
+   "シュワルツシルト計量"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-044",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 25,
+  "theme": "雨座標での光の伝播と時間座標",
+  "topic": "雨座標での光の伝播と時間座標",
+  "statement": {
+   "tex": "幾何単位系 $G=c=1$．質量 $M$ のシュワルツシルト時空の動径方向（角度一定）の線素を，雨座標（無限遠から静止状態で落ちてくる観測者の固有時間 $T$ を時間座標とする座標）で\n\\[ d\\tau^2=dT^2-\\Big(dr+\\sqrt{\\tfrac{2M}{r}}\\,dT\\Big)^2 \\]\nと書く．\n\\begin{enumerate}\n\\item 動径方向に進む光の座標速度 $dr/dT$ を求めよ．外向きの光が地平面 $r=2M$ で $dr/dT=0$ となり，地平面の内側では外向きの光も $r$ が減少することを示せ．\n\\item 半径 $r$ の殻に静止した時計について $d\\tau/dT$ を求めよ．また $T=t+f(r)$（$t$ はシュワルツシルト時間）とおいて線素がシュワルツシルト形になるための $f'(r)$ を求めよ．\n\\item 半径 $r=4M$ から内向きに放たれた光が $r=0$ に達するまでの雨座標時間 $\\Delta T$ を，厳密な式と $M$ 単位の数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $dr/dT=-\\sqrt{2M/r}\\pm1$．\n(2) $d\\tau/dT=\\sqrt{1-2M/r}$，$f'(r)=\\dfrac{\\sqrt{2M/r}}{1-2M/r}$．\n(3) $\\Delta T=4M\\big[1-\\sqrt2+\\ln(1+\\sqrt2)\\big]\\approx1.87M$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$\\beta=\\sqrt{2M/r}$ とおく．\n(1) $d\\tau=0$ より $dr+\\beta\\,dT=\\pm dT$，$dr/dT=-\\beta\\pm1$．外向き（$+$）では $r=2M$ で $\\beta=1$ となり $dr/dT=0$．$r<2M$ では $\\beta>1$ なので $-\\beta+1<0$，外向きの光も $r$ が減少する．\n(2) $dr=0$ で $d\\tau^2=(1-\\beta^2)dT^2$，$d\\tau/dT=\\sqrt{1-2M/r}$．これはシュワルツシルト時間に対する殻時計の遅れ $d\\tau/dt$ と同じなので，$T$ と $t$ は $r$ だけの関数のずれで結ばれるはずである．線素を展開すると\n\\[ d\\tau^2=(1-\\beta^2)dT^2-2\\beta\\,dr\\,dT-dr^2. \\]\n$dT=dt+f'dr$ を代入すると，$dt\\,dr$ の係数は $2(1-\\beta^2)f'-2\\beta$．これを $0$ とおいて $f'=\\beta/(1-\\beta^2)$．このとき $dr^2$ の係数は\n\\[ (1-\\beta^2)f'^2-2\\beta f'-1=\\frac{\\beta^2-2\\beta^2}{1-\\beta^2}-1=-\\frac{1}{1-\\beta^2}, \\]\nとなり，$d\\tau^2=(1-2M/r)dt^2-dr^2/(1-2M/r)$ を得る．\n(3) 内向きの光は $dr/dT=-(1+\\beta)$ なので $\\Delta T=\\displaystyle\\int_0^{4M}\\frac{dr}{1+\\sqrt{2M/r}}$．$r=2Mu^2$ とおくと $dr=4Mu\\,du$，被積分関数は $\\dfrac{4Mu^2}{u+1}$：\n\\[ \\Delta T=4M\\int_0^{\\sqrt2}\\Big(u-1+\\frac{1}{u+1}\\Big)du=4M\\Big[\\frac{u^2}{2}-u+\\ln(1+u)\\Big]_0^{\\sqrt2}=4M\\big[1-\\sqrt2+\\ln(1+\\sqrt2)\\big]\\approx1.869M. \\]\nシュワルツシルト時間では地平面通過に無限大の時間がかかるが，雨座標では有限である．"
+   }
+  ],
+  "idea": {
+   "tex": "雨座標は静止時計の進みをシュワルツシルト時間と共有しつつ地平面で正則である．光の伝播で地平面の一方向性を直接読み取る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Painlevé-Gullstrand座標",
+   "雨座標",
+   "光円錐",
+   "地平面",
+   "座標変換"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-045",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 35,
+  "theme": "円軌道・静止・鉛直投げ上げの三つの時計",
+  "topic": "円軌道・静止・鉛直投げ上げの三つの時計",
+  "statement": {
+   "tex": "幾何単位系 $G=c=1$．質量 $M$ のシュワルツシルト・ブラックホールの周り，半径 $r=8M$ に静止したステーションがある．同じ事象（ステーション上の一点）からA, B, Cの3人が出発し，後にステーションの同じ点で同時に再会する．\n・A：ステーションに留まる．\n・B：$r=8M$ の円軌道を自由運動で1周してステーションの同じ点に戻る．\n・C：鉛直上向きに打ち上げられ，自由運動で上昇・落下して，Bの帰着と同じ事象でステーションに戻る．\n\\begin{enumerate}\n\\item Bの1周に要するシュワルツシルト座標時間 $T$ と，A, Bの固有時間 $\\tau_A$, $\\tau_B$ を $M$ 単位で求めよ．\n\\item Cの最高到達半径 $r_{\\max}$ と，打ち上げ時にステーションに対して測ったCの速さ $v_C$ を求めよ（数値計算でよい）．\n\\item Cの固有時間 $\\tau_C$ を求め，3人の経過時間を大きい順に並べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T=2\\pi\\sqrt{r^3/M}=32\\sqrt2\\pi M\\approx142.2M$，$\\tau_A=T\\sqrt{1-2M/r}\\approx123.1M$，$\\tau_B=T\\sqrt{1-3M/r}\\approx112.4M$．\n(2) $r_{\\max}\\approx16.9M$，$v_C\\approx0.387$．\n(3) $\\tau_C\\approx129.0M$．$\\tau_C>\\tau_A>\\tau_B$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 円軌道では $d\\varphi/dt=\\sqrt{M/r^3}$（ケプラーと同形）なので $T=2\\pi\\sqrt{r^3/M}=2\\pi\\cdot16\\sqrt2\\,M\\approx142.17M$．円軌道の条件 $\\ell^2=Mr^2/(r-3M)$ と規格化から $d\\tau/dt=\\sqrt{1-3M/r}$．よって $\\tau_B=T\\sqrt{5/8}\\approx112.40M$．静止時計は $d\\tau/dt=\\sqrt{1-2M/r}$ なので $\\tau_A=T\\sqrt{3/4}\\approx123.12M$．\n(2) Cは $r_{\\max}$ で静止する動径測地線で，$E/m=\\varepsilon=\\sqrt{1-2M/r_{\\max}}$．サイクロイド表示\n\\[ r=\\frac{r_{\\max}}{2}(1+\\cos\\eta),\\qquad \\tau=\\sqrt{\\frac{r_{\\max}^3}{8M}}(\\eta+\\sin\\eta) \\]\nを用いると（$\\eta=0$ が最高点），$\\dfrac{dt}{d\\eta}=\\dfrac{\\varepsilon}{1-2M/r(\\eta)}\\dfrac{d\\tau}{d\\eta}$．$r=8M$ に対応する $\\eta_1$（$\\cos\\eta_1=16M/r_{\\max}-1$）まで積分して\n\\[ t_C(r_{\\max})=2\\int_0^{\\eta_1}\\frac{\\varepsilon}{1-2M/r(\\eta)}\\sqrt{\\frac{r_{\\max}^3}{8M}}(1+\\cos\\eta)\\,d\\eta \\]\nとし，$t_C=T$ を数値的に解くと $r_{\\max}\\approx16.91M$，$\\varepsilon\\approx0.9390$．打ち上げ時の局所速さは $\\gamma=\\varepsilon/\\sqrt{1-2M/r}$ より $v_C=\\sqrt{1-(1-2M/r)/\\varepsilon^2}\\approx0.387$．\n(3) $\\tau_C=2\\sqrt{r_{\\max}^3/8M}\\,(\\eta_1+\\sin\\eta_1)\\approx129.0M$．よって $\\tau_C\\,(129.0M)>\\tau_A\\,(123.1M)>\\tau_B\\,(112.4M)$．BもCも測地線だが，同じ2事象を結ぶ測地線は複数あり得て，固有時間は一般に異なる．加速しているAは鉛直測地線Cより短く，円軌道Bは最も短い．"
+   }
+  ],
+  "idea": {
+   "tex": "同じ2事象を結ぶ世界線として，静止（加速あり）・円軌道測地線・鉛直投げ上げ測地線の固有時間を比べ，測地線同士でも経過時間が異なることを数値で示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "円軌道",
+   "固有時間",
+   "双子のパラドックス",
+   "測地線",
+   "シュワルツシルト計量"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-046",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 30,
+  "theme": "大角運動量展開と近点移動",
+  "topic": "大角運動量展開と近点移動",
+  "statement": {
+   "tex": "幾何単位系 $G=c=1$．質量 $M$ のシュワルツシルト時空で質量 $m$ の粒子の赤道面運動を，無次元量 $r^*=r/M$，$L^*=L/(mM)$，$E^*=E/m$ で表すと\n\\[ E^{*2}=\\Big(\\frac{dr^*}{d\\tau^*}\\Big)^2+V^{*2}(r^*),\\qquad V^{*2}=\\Big(1-\\frac{2}{r^*}\\Big)\\Big(1+\\frac{L^{*2}}{r^{*2}}\\Big). \\]\n\\begin{enumerate}\n\\item $V^{*2}$ の極値を与える半径 $r^*_\\pm$ を厳密に求め，$L^*\\gg1$ として $1/L^{*2}$ の1次まで展開せよ．\n\\item 安定円軌道の結合エネルギー $1-E^*$ を $1/L^{*4}$ の項まで求め，ニュートン力学の値と比較せよ．\n\\item 安定円軌道からわずかにずれた軌道について，動径振動1周期あたりの近点移動角を $1/L^{*2}$ の最低次で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $r^*_\\pm=\\dfrac{L^{*2}}{2}\\Big(1\\pm\\sqrt{1-12/L^{*2}}\\Big)$；$r^*_+\\approx L^{*2}-3-9/L^{*2}$（安定），$r^*_-\\approx3+9/L^{*2}$（不安定）．\n(2) $1-E^*\\approx\\dfrac{1}{2L^{*2}}+\\dfrac{9}{8L^{*4}}$（ニュートンは第1項のみ）．\n(3) $\\Delta\\varphi\\approx6\\pi/L^{*2}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $V^{*2}=1-\\dfrac2r+\\dfrac{L^2}{r^2}-\\dfrac{2L^2}{r^3}$（星印省略）．$\\dfrac{dV^2}{dr}=\\dfrac{2}{r^2}-\\dfrac{2L^2}{r^3}+\\dfrac{6L^2}{r^4}=0$ より $r^2-L^2r+3L^2=0$：\n\\[ r_\\pm=\\frac{L^2}{2}\\Big(1\\pm\\sqrt{1-\\frac{12}{L^2}}\\Big). \\]\n$s=1/L^2$ として $\\sqrt{1-12s}=1-6s-18s^2-\\cdots$ より $r_+=L^2-3-9s+O(s^2)$，$r_-=3+9s+O(s^2)$．$r_+$ が極小（安定），$r_-$ が極大（不安定）．\n(2) $V^2(r_+)$ を展開すると $E^{*2}=1-s-2s^2+O(s^3)$．よって\n\\[ E^*=1-\\frac s2-\\frac{9}{8}s^2+O(s^3),\\qquad 1-E^*\\approx\\frac{1}{2L^{*2}}+\\frac{9}{8L^{*4}}. \\]\nニュートン力学では円軌道の結合エネルギーは単位質量あたり $(GM)^2/(2\\ell^2)$，すなわち $1/(2L^{*2})$ で第1項と一致する．第2項が相対論的補正で，同じ角運動量でより深く束縛される．\n(3) $u=M/r$，$\\ell^*=L^*$ として軌道方程式は $\\dfrac{d^2u}{d\\varphi^2}+u=\\dfrac{1}{L^{*2}}+3u^2$．円軌道 $u_0$ のまわりで $u=u_0+\\delta u$ とすると $\\delta u''+(1-6u_0)\\delta u=0$．動径振動1周期で $\\varphi$ は $2\\pi/\\sqrt{1-6u_0}$ 進むので\n\\[ \\Delta\\varphi=2\\pi\\Big(\\frac{1}{\\sqrt{1-6M/r}}-1\\Big)\\approx\\frac{6\\pi M}{r}\\approx\\frac{6\\pi}{L^{*2}} \\]\n（$r\\approx L^{*2}M$ を用いた）．次の項まで含めると $6\\pi s+45\\pi s^2$．"
+   }
+  ],
+  "idea": {
+   "tex": "有効ポテンシャルの極値を 1/L² で展開し，結合エネルギーの相対論補正と近点移動 6π/L² を同じ展開から引き出す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "有効ポテンシャル",
+   "円軌道",
+   "漸近展開",
+   "近点移動",
+   "シュワルツシルト計量"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-047",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 30,
+  "theme": "雨座標の時計レートと地平面通過",
+  "topic": "雨座標の時計レートと地平面通過",
+  "statement": {
+   "tex": "幾何単位系 $G=c=1$．質量 $M$ のシュワルツシルト時空を雨座標 $(T,r)$ で\n\\[ d\\tau^2=dT^2-\\big(dr+\\beta\\,dT\\big)^2,\\qquad \\beta=\\sqrt{2M/r} \\]\nと書く（角度一定）．質量 $m$ の粒子が動径方向に自由落下する．$\\dot{}$ は固有時間 $\\tau$ 微分．\n\\begin{enumerate}\n\\item 計量が $T$ を含まないことから保存される単位質量あたりのエネルギー $\\varepsilon$ を $\\dot T,\\dot r$ で表せ．\n\\item $w\\equiv\\dot r+\\beta\\dot T$ とおくと $\\dot T=\\varepsilon+\\beta w$，$\\dot T^2-w^2=1$ となることを示し，$w$ の2次方程式を導け．地平面（$\\beta=1$）での $\\dot T$ と $\\dot r$ を $\\varepsilon$ で表せ．\n\\item 半径 $4M$ で静かに放した粒子について，地平面での $\\dot T$ を数値で求めよ．また $\\varepsilon\\to+0$ で地平面での $\\dot T$ はどうなるか．$\\dot T$ が雨観測者に対する相対ローレンツ因子であることを用いて意味を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\varepsilon=(1-\\beta^2)\\dot T-\\beta\\dot r$．\n(2) $(\\beta^2-1)w^2+2\\varepsilon\\beta w+\\varepsilon^2-1=0$；地平面で $\\dot T=\\dfrac{1+\\varepsilon^2}{2\\varepsilon}$，$\\dot r=-\\varepsilon$．\n(3) $\\varepsilon=1/\\sqrt2$ で $\\dot T=3/(2\\sqrt2)\\approx1.061$．$\\varepsilon\\to0$ で $\\dot T\\to\\infty$（雨観測者との相対速さが光速に近づく）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ラグランジアン $\\frac12\\big[(1-\\beta^2)\\dot T^2-2\\beta\\dot r\\dot T-\\dot r^2\\big]$ の $\\dot T$ 微分が保存量：$\\varepsilon=(1-\\beta^2)\\dot T-\\beta\\dot r$．$\\beta\\to0$ でシュワルツシルトの $E/m$ に一致する．\n(2) $\\dot r=w-\\beta\\dot T$ を代入すると $\\varepsilon=(1-\\beta^2)\\dot T-\\beta w+\\beta^2\\dot T=\\dot T-\\beta w$．規格化 $1=\\dot T^2-(\\dot r+\\beta\\dot T)^2=\\dot T^2-w^2$．$\\dot T=\\varepsilon+\\beta w$ を代入して\n\\[ (\\beta^2-1)w^2+2\\varepsilon\\beta w+\\varepsilon^2-1=0. \\]\n$\\beta=1$ では $w^2$ の項が消え，一方の根は無限大に飛ぶ（外側から来ない解）．残る有限の根が落下解で，$w=\\dfrac{1-\\varepsilon^2}{2\\varepsilon}$．よって\n\\[ \\dot T=\\varepsilon+w=\\frac{1+\\varepsilon^2}{2\\varepsilon},\\qquad \\dot r=w-\\dot T=-\\varepsilon. \\]\n（$\\dot r^2=\\varepsilon^2-(1-2M/r)$ を $r=2M$ で評価した値とも一致．）\n(3) $\\varepsilon=\\sqrt{1-2M/4M}=1/\\sqrt2$：$\\dot T=\\dfrac{3/2}{2/\\sqrt2}=\\dfrac{3}{2\\sqrt2}\\approx1.061$．有限なので，雨座標では地平面通過が普通の出来事として記述される．\n雨観測者の4元速度を $n$ とすると，$T$ 一定面は $n$ に直交し $T$ は雨観測者の固有時間なので，$\\dot T=n\\cdot u=\\gamma_{\\rm rel}$ である．地平面では $\\gamma_{\\rm rel}=(1+\\varepsilon^2)/(2\\varepsilon)$，相対速さ $v_{\\rm rel}=(1-\\varepsilon^2)/(1+\\varepsilon^2)$．$\\varepsilon\\to0$（地平面のすぐ外でほぼ静止していた粒子）では $\\dot T\\to\\infty$，$v_{\\rm rel}\\to1$：地平面付近で静止に近い観測者と雨観測者の相対速さは光速に近づく．"
+   }
+  ],
+  "idea": {
+   "tex": "雨座標での時計レートの2次方程式は地平面で1次に退化し，有限根が落下解を与える．その値は雨観測者との相対ローレンツ因子という物理的意味を持つ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "雨座標",
+   "Painlevé-Gullstrand座標",
+   "保存量",
+   "地平面",
+   "ローレンツ因子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-048",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 25,
+  "theme": "円軌道からの前方・後方光の振動数",
+  "topic": "円軌道からの前方・後方光の振動数",
+  "statement": {
+   "tex": "幾何単位系 $G=c=1$．質量 $M$ のシュワルツシルト・ブラックホールのまわりの円軌道（半径 $r>3M$）を自由運動する宇宙船が，自分の静止系で振動数 $f_0$ の光を，軌道の接線方向の前方と後方へ放つ．\n\\begin{enumerate}\n\\item 静止殻観測者が測る宇宙船の速さ $v$ と，前方・後方の光の殻系での振動数を $r$ で表せ．\n\\item 遠方の静止観測者が受け取る振動数 $f_\\pm$ を $r=8M$ について数値で求めよ．さらに任意の $r>3M$ で $\\sqrt{f_+f_-}=f_0\\sqrt{1-2M/r}$ が成り立つことを示せ．\n\\item $r=8M$ で放たれた2本の光がどちらも無限遠に逃げることを，衝突径数を用いて示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $v=\\sqrt{\\dfrac{M}{r-2M}}$，$f_{\\rm sh,\\pm}=\\gamma(1\\pm v)f_0$．\n(2) $f_+/f_0\\approx1.336$，$f_-/f_0\\approx0.561$；$f_+f_-=(1-2M/r)\\gamma^2(1-v^2)f_0^2=(1-2M/r)f_0^2$．\n(3) $b=r/\\sqrt{1-2M/r}\\approx9.24M>3\\sqrt3M\\approx5.20M$ で，接線方向に放たれた点が近点となるので逃げる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 円軌道では $d\\varphi/dt=\\sqrt{M/r^3}$．殻観測者の距離 $r\\,d\\varphi$，時間 $\\sqrt{1-2M/r}\\,dt$ より\n\\[ v=\\frac{r\\,d\\varphi}{\\sqrt{1-2M/r}\\,dt}=\\sqrt{\\frac{M}{r(1-2M/r)}}=\\sqrt{\\frac{M}{r-2M}}. \\]\n$r>3M$ で $v<1$．光は宇宙船の運動方向に沿って放たれるので，殻系でも接線方向で，縦ドップラー効果により $f_{\\rm sh,\\pm}=f_0\\sqrt{\\frac{1\\pm v}{1\\mp v}}=\\gamma(1\\pm v)f_0$．\n(2) 静止殻から無限遠へは方向によらず因子 $\\sqrt{1-2M/r}$：$f_\\pm=\\sqrt{1-2M/r}\\,\\gamma(1\\pm v)f_0$．$r=8M$ では $v=1/\\sqrt6\\approx0.408$，$\\gamma=\\sqrt{6/5}$，$\\sqrt{1-2M/r}=\\sqrt3/2$：\n\\[ f_+/f_0=\\tfrac{\\sqrt3}{2}\\sqrt{\\tfrac65}\\,(1+0.408)\\approx1.336,\\qquad f_-/f_0\\approx0.561. \\]\n積は $f_+f_-=(1-2M/r)\\gamma^2(1+v)(1-v)f_0^2=(1-2M/r)f_0^2$．円軌道の運動の効果は幾何平均で正確に打ち消され，静止源の重力赤方偏移だけが残る．（宇宙船の時計の遅れ $\\sqrt{1-3M/r}$ とは異なる点に注意．）\n(3) 殻系で接線方向に放たれた光は，殻系での運動量の向きが動径に垂直なので，その点が光の軌道の転回点である．衝突径数は $b=L/E=r/\\sqrt{1-2M/r}$．$r=8M$ では $b=8M/\\sqrt{3/4}\\approx9.24M$．光の有効ポテンシャル $(1-2M/r)/r^2$ は $r>3M$ で単調減少なので，$r=8M$ の転回点は近点で，光はそこから外向きに進み無限遠に達する（$b>3\\sqrt3M$ なので途中で捕獲されることもない）．前方・後方ともに $|b|$ は同じなので両方逃げる．"
+   }
+  ],
+  "idea": {
+   "tex": "円軌道の光源からの前後方向の光は，ドップラー因子の積が1になるため，振動数の幾何平均が静止源の重力赤方偏移に一致する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "円軌道",
+   "ドップラー効果",
+   "重力赤方偏移",
+   "衝突径数",
+   "光の軌道"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-049",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 25,
+  "theme": "近円軌道の近点移動角の設計",
+  "topic": "近円軌道の近点移動角の設計",
+  "statement": {
+   "tex": "幾何単位系 $G=c=1$．質量 $M$ のシュワルツシルト時空で，安定円軌道からわずかにずれた束縛軌道を考える．\n\\begin{enumerate}\n\\item 軌道方程式 $u''+u=M/\\ell^2+3Mu^2$（$u=1/r$，$'=d/d\\varphi$，$\\ell$ は単位質量あたりの角運動量）から，半径 $r$ の円軌道のまわりの動径振動について，近点から近点までに $\\varphi$ が進む角を求めよ．\n\\item 近点が1周あたり $20^\\circ$ 前進する近円軌道の半径 $r$ を厳密に求めよ．弱場の公式 $6\\pi M/r$ による前進角と比較せよ．\n\\item 近点が1周あたりちょうど $360^\\circ$ 前進する近円軌道の半径を求め，その軌道の形を述べよ．ニュートン重力ではどうか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2\\pi/\\sqrt{1-6M/r}$．\n(2) $r=\\dfrac{6\\cdot361}{37}M\\approx58.5M$．弱場公式では $\\approx18.4^\\circ$．\n(3) $r=8M$．動径振動1回の間に2周する閉じた軌道．ニュートン重力では近点移動は常に $0$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 円軌道 $u_0$ は $u_0=M/\\ell^2+3Mu_0^2$ を満たす．$u=u_0+\\delta u$ とおいて1次をとると\n\\[ \\delta u''+(1-6Mu_0)\\,\\delta u=0, \\]\nよって $\\delta u\\propto\\cos(k\\varphi)$，$k=\\sqrt{1-6M/r}$．近点から近点まで $\\varphi$ は $2\\pi/k$ 進み，前進角は $\\Delta\\varphi=2\\pi(1/k-1)$．\n(2) $\\Delta\\varphi=20^\\circ=2\\pi/18$ より $1/k=19/18$，$1-6M/r=(18/19)^2=324/361$，\n\\[ \\frac{6M}{r}=\\frac{37}{361},\\qquad r=\\frac{2166}{37}M\\approx58.54M. \\]\n弱場公式では $6\\pi M/r=6\\pi\\cdot37/2166\\approx0.322\\ \\mathrm{rad}\\approx18.45^\\circ$ で，約 $8\\%$ 小さい．\n(3) $\\Delta\\varphi=2\\pi$ より $1/k=2$，$1-6M/r=1/4$，$r=8M$．このとき $\\delta u\\propto\\cos(\\varphi/2)$ なので，軌道は $\\varphi$ が $4\\pi$ 進む間（2周）に近点・遠点を1回ずつ通って閉じる．ニュートン重力では $k=1$ で，軌道は閉じた楕円となり近点は動かない．"
+   }
+  ],
+  "idea": {
+   "tex": "近円軌道の動径・角振動数比 √(1−6M/r) を使って，指定の近点移動角を持つ軌道を逆に設計する．360°移動では軌道が2周で閉じる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 2π/sqrt(1-6M/r)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "近点移動",
+   "近円軌道",
+   "摂動",
+   "シュワルツシルト計量",
+   "逆問題"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-050",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 35,
+  "theme": "落下ビーコンの指数関数的な暗転",
+  "topic": "落下ビーコンの指数関数的な暗転",
+  "statement": {
+   "tex": "幾何単位系 $G=c=1$．無限遠で静止していたビーコンが質量 $M$ のシュワルツシルト・ブラックホールへ動径方向に自由落下しながら，自分の静止系で振動数 $f_0$ の光を動径外向きに放ち続ける．遠方の静止観測者がこれを受信する．\n\\begin{enumerate}\n\\item 半径 $r$ で放たれた光の受信振動数が $f/f_0=1-\\sqrt{2M/r}$ となることを示せ．\n\\item 半径 $r$ で放たれた光の受信時刻 $t_{\\rm rec}$ について $dt_{\\rm rec}/dr$ を求め，$s=\\sqrt{2M/r}$ を用いて積分せよ．受信時刻が十分遅いとき $f\\propto e^{-t_{\\rm rec}/4M}$ となることを示せ．\n\\item $f=0.1f_0$ の信号の受信から $f=0.01f_0$ の信号の受信までの時間を $M$ 単位で求め，(2) の漸近形による値と比べよ．$M=10M_\\odot$ の場合を秒で答えよ（$GM_\\odot/c^3=4.925\\ \\mu\\mathrm{s}$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $\\dfrac{dt_{\\rm rec}}{dr}=-\\dfrac{1}{\\sqrt{2M/r}\\,(1-\\sqrt{2M/r})}$，$t_{\\rm rec}=4M\\Big[\\ln\\dfrac{s}{1-s}-\\dfrac1s-\\dfrac{1}{2s^2}-\\dfrac{1}{3s^3}\\Big]+C$；$s\\to1$ で $f=1-s\\propto e^{-t_{\\rm rec}/4M}$．\n(3) $\\Delta t\\approx10.88M$（漸近形 $4M\\ln10\\approx9.21M$）．$M=10M_\\odot$ で約 $0.54\\ \\mathrm{ms}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 殻観測者から見たビーコンの速さは $v=\\sqrt{2M/r}$（内向き）．外向きの光は遠ざかる光源からのものなので殻系で $f_{\\rm sh}=f_0\\sqrt{(1-v)/(1+v)}$．無限遠へ上る間に因子 $\\sqrt{1-2M/r}=\\sqrt{(1-v)(1+v)}$ が掛かるので\n\\[ \\frac{f}{f_0}=\\sqrt{\\frac{1-v}{1+v}}\\sqrt{(1-v)(1+v)}=1-v=1-\\sqrt{\\frac{2M}{r}}. \\]\n(2) $x=2M/r$ とする．ビーコンは $dt/d\\tau=1/(1-x)$，$dr/d\\tau=-\\sqrt x$ なので放出時刻は $dt_e/dr=-1/[(1-x)\\sqrt x]$．外向きの光の伝播時間 $\\int_r^{R}dr'/(1-2M/r')$ の $r$ 微分は $-1/(1-x)$．したがって\n\\[ \\frac{dt_{\\rm rec}}{dr}=-\\frac{1}{(1-x)\\sqrt x}-\\frac{1}{1-x}=-\\frac{1+\\sqrt x}{(1-x)\\sqrt x}=-\\frac{1}{\\sqrt x\\,(1-\\sqrt x)}. \\]\n$s=\\sqrt x$，$r=2M/s^2$，$dr=-4M\\,ds/s^3$ より $dt_{\\rm rec}=\\dfrac{4M\\,ds}{s^4(1-s)}$．部分分数 $\\dfrac{1}{s^4(1-s)}=\\dfrac1{s^4}+\\dfrac1{s^3}+\\dfrac1{s^2}+\\dfrac1s+\\dfrac1{1-s}$ を積分して\n\\[ t_{\\rm rec}=4M\\Big[\\ln\\frac{s}{1-s}-\\frac1s-\\frac{1}{2s^2}-\\frac{1}{3s^3}\\Big]+C. \\]\n$s\\to1$ では $t_{\\rm rec}\\approx-4M\\ln(1-s)+C'$．$f/f_0=1-s$ なので $f\\propto e^{-t_{\\rm rec}/4M}$．e-folding 時間 $4M$ は地平面の表面重力 $\\kappa=1/4M$ の逆数である．\n(3) $f=0.1f_0$ は $s=0.9$，$f=0.01f_0$ は $s=0.99$．上式の差から $\\Delta t=4M\\big[\\ln\\frac{0.99}{0.01}-\\ln\\frac{0.9}{0.1}-\\frac1{0.99}+\\frac1{0.9}-\\frac{1}{2(0.99)^2}+\\frac{1}{2(0.9)^2}-\\frac{1}{3(0.99)^3}+\\frac{1}{3(0.9)^3}\\big]\\approx10.88M$．漸近形では $4M\\ln10\\approx9.21M$（$f$ が小さいほど近づく．$0.01\\to0.001$ では $9.36M$）．$M=10M_\\odot$ では $M=49.25\\ \\mu\\mathrm{s}$ なので $\\Delta t\\approx10.88\\times49.25\\ \\mu\\mathrm{s}\\approx0.54\\ \\mathrm{ms}$．"
+   }
+  ],
+  "idea": {
+   "tex": "落下光源の受信振動数は地平面接近とともに e^{−t/4M} で減衰し，その時間尺度は表面重力で決まる．受信時刻の閉形式から暗転の時間を求める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力赤方偏移",
+   "ドップラー効果",
+   "表面重力",
+   "自由落下",
+   "地平面"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-051",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 25,
+  "theme": "落下観測者が見る星の光の振動数",
+  "topic": "落下観測者が見る星の光の振動数",
+  "statement": {
+   "tex": "$G=c=1$ 単位．シュワルツシルト時空（質量 $M$）で，半径 $r$ に静止したシェル観測者と，無限遠で静止状態から動径方向に自由落下してきてちょうど $r$ を通過する観測者を考える．真上（動径外向き方向）のはるか遠方にある恒星から，無限遠で振動数 $f_\\infty$ の光が真下に向かって届いている．\n\\begin{enumerate}\n\\item シェル観測者が測る落下観測者の速さ $v$ を求めよ．\n\\item シェル観測者と落下観測者が測る光の振動数 $f_{\\rm shell}$，$f_{\\rm fall}$ を $f_\\infty$ と $r$ で表せ．落下観測者の値は，シェル観測者の局所慣性系からのローレンツ変換（ドップラー効果）で求めよ．\n\\item $r\\to2M$ での $f_{\\rm fall}/f_\\infty$ を求め，シェル観測者の値との違いを説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $v=\\sqrt{2M/r}$　(2) $f_{\\rm shell}=f_\\infty/\\sqrt{1-2M/r}$，$f_{\\rm fall}=f_\\infty/(1+\\sqrt{2M/r})$　(3) $1/2$（赤方偏移）．シェル観測者の値は発散するが地平線上にシェル観測者は存在できない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 保存エネルギー $E/m=(1-2M/r)\\,dt/d\\tau=1$．シェル系での局所的なエネルギー $E_{\\rm shell}/m=\\gamma=E/m/\\sqrt{1-2M/r}=1/\\sqrt{1-2M/r}$．よって $1-v^2=1-2M/r$，$v=\\sqrt{2M/r}$．\n(2) 光の保存エネルギーを $E_\\infty=hf_\\infty$ とすると，シェル観測者は $E_{\\rm shell}=E_\\infty/\\sqrt{1-2M/r}$ を測る（重力青方偏移）：$f_{\\rm shell}=f_\\infty/\\sqrt{1-2M/r}$．\n落下観測者はシェル系で光源（上方）から遠ざかる向き（下向き）に速さ $v$ で動き，光は観測者と同じ向き（下向き）に進むので，ドップラー因子は $\\sqrt{\\frac{1-v}{1+v}}$：\n\\[f_{\\rm fall}=f_{\\rm shell}\\sqrt{\\frac{1-v}{1+v}}=\\frac{f_\\infty}{\\sqrt{(1-v)(1+v)}}\\sqrt{\\frac{1-v}{1+v}}=\\frac{f_\\infty}{1+v}=\\frac{f_\\infty}{1+\\sqrt{2M/r}}.\\]\n（確認：4元運動量 $p_t=-E_\\infty$，$p^r=-E_\\infty$，落下観測者 $u^t=(1-2M/r)^{-1}$，$u^r=-\\sqrt{2M/r}$ で $-p_\\mu u^\\mu=E_\\infty\\left[\\frac1{1-2M/r}-\\frac{\\sqrt{2M/r}}{1-2M/r}\\right]=\\frac{E_\\infty}{1+\\sqrt{2M/r}}$．）\n(3) $r\\to2M$ で $v\\to1$，$f_{\\rm fall}\\to f_\\infty/2$．落下観測者は常に（重力青方偏移を上回るドップラー赤方偏移のため）星の光を赤方偏移して見て，地平線でも有限である．一方 $f_{\\rm shell}$ は発散するが，$r\\to2M$ でシェル観測者の加速度は無限大になり，地平線上に静止する観測者は物理的に存在しないので矛盾はない．地平線は自由落下する観測者にとって局所的に特別な場所ではない．"
+   }
+  ],
+  "idea": {
+   "tex": "シェル系での重力青方偏移と落下速度 $\\sqrt{2M/r}$ のドップラー赤方偏移を組み合わせると $f_\\infty/(1+\\sqrt{2M/r})$ という簡潔な結果になり，地平線で1/2になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $v$：sqrt(2M/r)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "シュワルツシルト時空",
+   "シェル観測者",
+   "ドップラー効果",
+   "重力青方偏移",
+   "自由落下"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-052",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 30,
+  "theme": "斜めに投げた石の捕獲条件",
+  "topic": "斜めに投げた石の捕獲条件",
+  "statement": {
+   "tex": "$G=c=1$ 単位．シュワルツシルト・ブラックホール（質量 $M$）の $r=6M$ に静止したシェル観測者が，石（質量 $m$）を自分の測る速さ $v=3/5$ で投げる．投げる向きは，外向き動径方向から角度 $\\alpha$（$0\\le\\alpha\\le\\pi$）とする．\n\\begin{enumerate}\n\\item 石の保存エネルギー $E/m$ と保存角運動量 $L/m$ を $\\alpha$ の関数として求めよ．$E_{\\rm shell}=E/\\sqrt{1-2M/r}$ を用いてよい．\n\\item 投げた瞬間の座標速度 $dr/dt$ と $d\\phi/dt$ を $\\alpha$ で表せ．\n\\item 有効ポテンシャル $(V/m)^2=(1-2M/r)(1+L^2/m^2r^2)$ を用いて，石がブラックホールに落ち込む $\\alpha$ の範囲を求めよ（数値でよい）．外向き成分をもって投げた石（$\\alpha<\\pi/2$）が必ず脱出することも示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E/m=\\frac54\\sqrt{\\frac23}\\approx1.021$，$L/m=\\frac92M\\sin\\alpha$　(2) $dr/dt=0.4\\cos\\alpha$，$d\\phi/dt=\\frac{\\sqrt6}{30M}\\sin\\alpha\\approx0.0816\\sin\\alpha/M$　(3) $\\alpha>\\alpha_c\\approx112.4^\\circ$ で落下（$\\sin\\alpha_c\\approx0.925$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\gamma=1/\\sqrt{1-v^2}=5/4$．$E_{\\rm shell}/m=\\gamma$ なので $E/m=\\sqrt{1-2M/6M}\\,\\gamma=\\sqrt{2/3}\\cdot\\frac54=1.0206$（$E^2/m^2=25/24$）．角運動量はシェル系の接線方向運動量と半径の積：$L/m=r\\gamma v\\sin\\alpha=6M\\cdot\\frac54\\cdot\\frac35\\sin\\alpha=\\frac92M\\sin\\alpha$．\n(2) シェル系の距離・時間は $dr_{\\rm shell}=dr/\\sqrt{1-2M/r}$，$dt_{\\rm shell}=\\sqrt{1-2M/r}\\,dt$．動径成分 $dr_{\\rm shell}/dt_{\\rm shell}=v\\cos\\alpha$ より $dr/dt=(1-2M/r)v\\cos\\alpha=\\frac23\\cdot\\frac35\\cos\\alpha=0.4\\cos\\alpha$．接線成分 $r\\,d\\phi/dt_{\\rm shell}=v\\sin\\alpha$ より $d\\phi/dt=\\sqrt{1-2M/r}\\,v\\sin\\alpha/r=\\frac{\\sqrt6}{30M}\\sin\\alpha$．\n(3) $\\ell=L/mM$，$x=r/M$ とおく．$V^2$ の極大は $\\ell^2=x^2/(x-3)$ の位置にあり，そこで $V^2=\\frac{(x-2)^2}{x(x-3)}$．\n内向きに投げた場合（$\\alpha>\\pi/2$），$E^2$ が $V^2$ の極大を超えれば落下する．臨界は $\\frac{(x-2)^2}{x(x-3)}=\\frac{25}{24}$，すなわち $x^2+21x-96=0$，$x_p=\\frac{-21+\\sqrt{825}}2=3.861$．このとき $\\ell_c^2=\\frac{x_p^2}{x_p-3}=17.31$，$\\ell_c=4.160$．\n$\\ell=4.5\\sin\\alpha<\\ell_c$ なら捕獲：$\\sin\\alpha<0.9245$．内向きの範囲では $\\alpha>180^\\circ-67.6^\\circ=112.4^\\circ$．\n（$\\ell<\\sqrt{12}$ では極大自体がなく，内向きなら必ず落下．）\n外向き（$\\alpha<\\pi/2$）の場合：$\\ell\\le4.5$ なので $x\\ge6$ で $V^2\\le g(x)\\equiv(1-2/x)(1+20.25/x^2)$．$g'(x)\\propto2x^2-40.5x+121.5$ の零点は $x\\approx3.66,\\,16.6$ なので，$x\\ge6$ で $g$ は $x=16.6$ まで減少しその後 $1$ に向かって増加する．したがって $x\\ge6$ での最大値は $\\max(g(6),1)=g(6)=25/24=E^2/m^2$．よって打ち出し点より外に転回点はなく（等号は $\\alpha=\\pi/2$ の打ち出し点のみ），石は無限遠へ脱出する．$\\pi/2\\le\\alpha\\le112.4^\\circ$ でも，一度ポテンシャル障壁で跳ね返されてから脱出する．"
+   }
+  ],
+  "idea": {
+   "tex": "シェル系の速度と角度から保存量を求め，有効ポテンシャルの極大とエネルギーの比較から捕獲される投射角の臨界値を求める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "シュワルツシルト時空",
+   "有効ポテンシャル",
+   "捕獲断面",
+   "シェル観測者",
+   "保存量"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-053",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 30,
+  "theme": "シュワルツシルト＝ド・ジッター時空の測地線",
+  "topic": "シュワルツシルト＝ド・ジッター時空の測地線",
+  "statement": {
+   "tex": "$G=c=1$ 単位．静的球対称時空\n\\[d\\tau^2=f(r)\\,dt^2-\\frac{dr^2}{f(r)}-r^2d\\phi^2,\\qquad f(r)=1-\\frac{2M}r-Kr^2\\quad(K>0)\\]\nの赤道面内の質量 $m$ の粒子の運動を考える（$M=0$ ならド・ジッター時空の静的座標）．\n\\begin{enumerate}\n\\item ラグランジアン $\\mathcal L=f\\dot t^2-\\dot r^2/f-r^2\\dot\\phi^2$（ドットは固有時微分）のオイラー＝ラグランジュ方程式から保存量 $E/m$ と $L/m$ を求め，$(dr/d\\tau)^2=(E/m)^2-V^2(r)$ の形に書いて $V^2(r)$ を求めよ．\n\\item $L=0$ のとき，粒子が静止し続けられる半径 $r_*$ を求め，その平衡が安定か不安定か判定せよ．$r_*$ が地平線の間に存在する条件を求めよ．\n\\item $M=0$ とし，粒子を $r_0=1/(2\\sqrt K)$ で静かに放す．$r(\\tau)$ を求め，宇宙論的地平線 $r=1/\\sqrt K$ に達するまでの固有時を求めよ．座標時 $t$ ではどうか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E/m=f\\,dt/d\\tau$，$L/m=r^2d\\phi/d\\tau$，$V^2=f(r)\\left(1+\\frac{L^2}{m^2r^2}\\right)$　(2) $r_*=(M/K)^{1/3}$，不安定，条件 $27M^2K<1$　(3) $r=r_0\\cosh(\\sqrt K\\tau)$，$\\tau=\\mathrm{arcosh}\\,2/\\sqrt K\\approx1.317/\\sqrt K$．座標時では無限大．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathcal L$ は $t,\\phi$ を含まないので $\\partial\\mathcal L/\\partial\\dot t=2f\\dot t$，$\\partial\\mathcal L/\\partial\\dot\\phi=-2r^2\\dot\\phi$ が保存：$E/m\\equiv f\\dot t$，$L/m\\equiv r^2\\dot\\phi$．規格化 $f\\dot t^2-\\dot r^2/f-r^2\\dot\\phi^2=1$ に代入：$\\frac{(E/m)^2}{f}-\\frac{\\dot r^2}f-\\frac{(L/m)^2}{r^2}=1$，よって\n\\[\\dot r^2=\\left(\\frac Em\\right)^2-f(r)\\left(1+\\frac{L^2}{m^2r^2}\\right).\\]\n(2) $L=0$ なら $V^2=f$．静止し続けるには $\\dot r=0$ かつ $dV^2/dr=0$：$f'(r)=\\frac{2M}{r^2}-2Kr=0$，$r_*=(M/K)^{1/3}$．ブラックホールの引力と宇宙定数の斥力が釣り合う．$f''(r_*)=-\\frac{4M}{r_*^3}-2K=-6K<0$ なので $V^2$ は極大，平衡は不安定（内側にずれれば落下，外側にずれれば地平線へ流される）．\n$f(r_*)=1-3M^{2/3}K^{1/3}>0$（静的領域内にある）条件は $27M^2K<1$．\n(3) $M=0$，$L=0$，$E^2/m^2=f(r_0)=1-Kr_0^2$．$\\dot r^2=f(r_0)-f(r)=K(r^2-r_0^2)$．$r=r_0\\cosh(\\sqrt K\\tau)$ が満たすことは $\\dot r^2=Kr_0^2\\sinh^2=K(r^2-r_0^2)$ から確かめられる．粒子は外向きに指数関数的に加速される（宇宙定数の斥力）．\n$r=1/\\sqrt K=2r_0$ に達するのは $\\cosh(\\sqrt K\\tau)=2$，$\\tau=\\mathrm{arcosh}\\,2/\\sqrt K=\\ln(2+\\sqrt3)/\\sqrt K\\approx1.317/\\sqrt K$（有限）．\n一方 $dt/d\\tau=(E/m)/f$ は $f\\to0$ で発散し，$f\\approx f'(r_h)(r-r_h)$ の1次の零点なので $t\\sim-\\frac{1}{2\\sqrt K}\\ln(r_h-r)\\to\\infty$．静的座標時では地平線に到達しない（ブラックホールの地平線と同じ構造）．"
+   }
+  ],
+  "idea": {
+   "tex": "保存量から有効ポテンシャルを作り，ブラックホールの引力と宇宙定数の斥力が釣り合う不安定な静止半径と，ド・ジッター地平線へ有限固有時で到達する運動を調べる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ド・ジッター時空",
+   "宇宙定数",
+   "有効ポテンシャル",
+   "オイラー＝ラグランジュ方程式",
+   "地平線"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-054",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 35,
+  "theme": "放物軌道の捕獲と光子の脱出円錐",
+  "topic": "放物軌道の捕獲と光子の脱出円錐",
+  "statement": {
+   "tex": "質量 $M$ のシュワルツシルト時空（$G=c=1$）を考える．質量をもつ粒子の動径運動は $\\left(\\dfrac{dr}{d\\tau}\\right)^2=\\tilde E^2-\\left(1-\\dfrac{2M}{r}\\right)\\left(1+\\dfrac{\\tilde L^2}{r^2}\\right)$ に従う（$\\tilde E,\\tilde L$ は単位質量あたりのエネルギーと角運動量）．\n\\begin{enumerate}\n\\item 無限遠で静止していた粒子（$\\tilde E=1$）が捕獲される条件を $\\tilde L$ で求めよ．$\\tilde L=4.5M$ のときの近点距離を求めよ．\n\\item 半径 $r_e$ の静止観測者が光子を，外向き動径方向から角度 $\\psi$ の方向へ放出する．衝突パラメータが $b=r_e\\sin\\psi/\\sqrt{1-2M/r_e}$ であることを用い，$2M<r_e<3M$ で無限遠に逃げる光子が外向き方向を軸とする半頂角 $\\psi_c$ の円錐内に限られ，$\\sin\\psi_c=\\dfrac{3\\sqrt3M}{r_e}\\sqrt{1-\\dfrac{2M}{r_e}}$ となることを示せ．\n\\item $r_e=2.5M$ での $\\psi_c$ と，等方放射のうち脱出する割合を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\tilde L<4M$ で捕獲．近点 $r_p=\\frac{\\tilde L^2+\\sqrt{\\tilde L^4-16M^2\\tilde L^2}}{4M}\\approx7.38M$．　(2) 証明（解説参照）．　(3) $\\psi_c\\approx68.4^\\circ$，脱出割合 $\\approx0.316$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\tilde E=1$ で転回点は $\\left(1-\\frac{2M}r\\right)\\left(1+\\frac{\\tilde L^2}{r^2}\\right)=1$，すなわち $-2Mr^2+\\tilde L^2r-2M\\tilde L^2=0$．実根 $r=\\dfrac{\\tilde L^2\\pm\\sqrt{\\tilde L^4-16M^2\\tilde L^2}}{4M}$ が存在するのは $\\tilde L\\ge4M$．$\\tilde L<4M$ では転回点がなく粒子は地平線に落ちる（臨界の $\\tilde L=4M$ は $r=4M$ の不安定円軌道＝限界束縛軌道に漸近）．ニュートン力学では任意の $\\tilde L>0$ で跳ね返るのと対照的．$\\tilde L=4.5M$：$\\tilde L^2=20.25M^2$，$\\sqrt{410.06-324}M^2=9.277M^2$，$r_p=(20.25+9.277)M/4=7.38M$．\n(2) 光子は $(du/d\\phi)^2=b^{-2}-u^2(1-2Mu)$（$u=1/r$）に従い，有効ポテンシャル $u^2(1-2Mu)$ の最大値は $u=1/3M$ で $1/27M^2$．外向きに出た光子は $b<3\\sqrt3M$ なら障壁を越えて無限遠へ，$b>3\\sqrt3M$ なら障壁で折り返して落下する．$r_e<3M$ からの内向き光子は必ず落ちる．静止観測者の正規直交系で $\\sin\\psi=$（接線速度成分）から $b=r_e\\sin\\psi/\\sqrt{1-2M/r_e}$ なので，脱出条件 $\\sin\\psi<\\sin\\psi_c=\\frac{3\\sqrt3M}{r_e}\\sqrt{1-2M/r_e}$（外向き半球内）．\n(3) $\\sin\\psi_c=\\frac{3\\sqrt3}{2.5}\\sqrt{0.2}=0.9295$，$\\psi_c=68.4^\\circ$．等方放射の立体角割合 $(1-\\cos\\psi_c)/2=(1-0.369)/2=0.316$．$r_e\\to2M$ で円錐が閉じ，ほとんどの光が捕獲される．"
+   }
+  ],
+  "idea": {
+   "tex": "有効ポテンシャルの障壁の高さが，粒子では捕獲角運動量 $4M$，光子では臨界衝突パラメータ $3\\sqrt3M$ を与え，局所観測者の脱出円錐に翻訳される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "シュワルツシルト時空",
+   "測地線",
+   "捕獲",
+   "光子球",
+   "脱出円錐"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-055",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 30,
+  "theme": "一様密度星の中心圧力と赤方偏移",
+  "topic": "一様密度星の中心圧力と赤方偏移",
+  "statement": {
+   "tex": "一様密度 $\\rho_0$（エネルギー密度 $\\rho_0c^2$），質量 $M$，半径 $R$ の静的球対称星を一般相対論で考える．TOV 方程式\n\\[ \\frac{dP}{dr}=-\\frac{G\\,[m(r)+4\\pi r^3P/c^2]\\,[\\rho_0+P/c^2]}{r^2\\,[1-2Gm(r)/(rc^2)]},\\qquad m(r)=\\frac{4\\pi}{3}\\rho_0r^3 \\]\nを $P(R)=0$ で解くと，コンパクトネス $u\\equiv GM/(Rc^2)$ を用いて中心圧力は\n\\[ \\frac{P_c}{\\rho_0c^2}=\\frac{1-\\sqrt{1-2u}}{3\\sqrt{1-2u}-1} \\]\nとなり，内部計量の時間成分は $\\sqrt{-g_{tt}}=\\frac32\\sqrt{1-2u}-\\frac12\\sqrt{1-2ur^2/R^2}$ である．\n\\begin{enumerate}\n\\item $u\\ll1$ で $P_c$ を展開し，ニュートン重力の一様球の中心圧力に一致することを示せ．\n\\item 中心圧力がエネルギー密度に等しくなる（$P_c=\\rho_0c^2$）ときの $u$ と，そのときの星の半径をシュヴァルツシルト半径 $R_s=2GM/c^2$ で表せ．\n\\item (2) の星について，表面から無限遠へ出る光の赤方偏移 $z_{\\rm s}$ と，中心から無限遠へ出る光の赤方偏移 $z_{\\rm c}$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P_c\\simeq\\rho_0c^2u/2=3GM^2/(8\\pi R^4)$ (2) $u=3/8$，$R=\\frac43R_s$ (3) $z_{\\rm s}=1$，$z_{\\rm c}=3$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\sqrt{1-2u}\\simeq1-u$ より分子 $\\simeq u$，分母 $\\simeq 2$．よって $P_c\\simeq\\rho_0c^2u/2=\\rho_0GM/(2R)$．$\\rho_0=3M/(4\\pi R^3)$ を代入して $P_c=3GM^2/(8\\pi R^4)$．ニュートンの一様球では $dP/dr=-G\\rho_0^2(4\\pi r/3)$ を積分して $P_c=\\frac{2\\pi}{3}G\\rho_0^2R^2=\\frac{3GM^2}{8\\pi R^4}$ で一致する．\n\n(2) $y_0=\\sqrt{1-2u}$ とおくと $P_c=\\rho_0c^2\\iff 1-y_0=3y_0-1\\iff y_0=1/2$．よって $1-2u=1/4$，$u=3/8$．$R=GM/(uc^2)=\\frac83\\,GM/c^2=\\frac43R_s$．（ブフダール限界 $u=4/9$ より手前で既に $P_c=\\rho c^2$ に達する．）\n\n(3) 表面：$\\sqrt{-g_{tt}}(R)=\\sqrt{1-2u}=1/2$ なので $1+z_{\\rm s}=2$，$z_{\\rm s}=1$．中心：$\\sqrt{-g_{tt}}(0)=\\frac32y_0-\\frac12=\\frac34-\\frac12=\\frac14$ なので $1+z_{\\rm c}=4$，$z_{\\rm c}=3$．"
+   }
+  ],
+  "idea": {
+   "tex": "一様密度星の厳密解で，P_c=ρc^2 という『因果的に際どい』状態がブフダール限界より手前の u=3/8 で起こり，そのとき表面赤方偏移がちょうど1になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "TOV方程式",
+   "一様密度星",
+   "ブフダール限界",
+   "重力赤方偏移",
+   "中性子星"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-056",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 30,
+  "theme": "発散公式とシュヴァルツシルト時空の静的場",
+  "topic": "発散公式とシュヴァルツシルト時空の静的場",
+  "statement": {
+   "tex": "計量 $g_{\\mu\\nu}$ の行列式を $g$ とすると，ベクトルの発散，反対称テンソルの発散，スカラーのダランベルシアンは\n\\[ \\nabla_\\mu V^\\mu=\\frac{1}{\\sqrt{|g|}}\\partial_\\mu(\\sqrt{|g|}V^\\mu),\\quad\\nabla_\\nu F^{\\mu\\nu}=\\frac{1}{\\sqrt{|g|}}\\partial_\\nu(\\sqrt{|g|}F^{\\mu\\nu}),\\quad\\Box S=\\frac{1}{\\sqrt{|g|}}\\partial_\\mu(\\sqrt{|g|}g^{\\mu\\nu}\\partial_\\nu S) \\]\nで計算できる．シュヴァルツシルト計量 $ds^2=-f\\,dt^2+f^{-1}dr^2+r^2d\\Omega^2$，$f=1-2M/r$（$G=c=1$）を考える．\n\\begin{enumerate}\n\\item 第1式を $\\Gamma^\\mu{}_{\\mu\\lambda}=\\partial_\\lambda\\ln\\sqrt{|g|}$ を用いて導け．\n\\item 静的球対称なスカラー場 $S(r)$ で $\\Box S=0$ を満たす一般解を求めよ．$r\\to\\infty$ で $S\\to S_\\infty+q/r$ となる解が地平線 $r=2M$ でどう振る舞うかを述べよ．\n\\item 電荷 $Q$ の静的球対称電場 $F^{tr}(r)$ について，真空中のマクスウェル方程式 $\\nabla_\\nu F^{\\mu\\nu}=0$ を解き，静止観測者が正規直交基底で測る電場の大きさを求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $S=A\\ln(1-2M/r)+B$；$S\\to S_\\infty+q/r$ なら $A=-q/(2M)$ で，$q\\ne0$ だと $r\\to2M$ で対数発散（正則なのは定数解のみ）．\n(3) $F^{tr}=Q/r^2$，$E_{\\hat r}=Q/r^2$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\nabla_\\mu V^\\mu=\\partial_\\mu V^\\mu+\\Gamma^\\mu{}_{\\mu\\lambda}V^\\lambda$．$\\Gamma^\\mu{}_{\\mu\\lambda}=\\frac12g^{\\mu\\nu}\\partial_\\lambda g_{\\mu\\nu}$（対称な2項が打ち消し合う）であり，行列式の微分公式 $\\partial_\\lambda g=g\\,g^{\\mu\\nu}\\partial_\\lambda g_{\\mu\\nu}$ から $\\Gamma^\\mu{}_{\\mu\\lambda}=\\partial_\\lambda\\ln\\sqrt{|g|}$．よって $\\nabla_\\mu V^\\mu=\\frac{1}{\\sqrt{|g|}}\\partial_\\mu(\\sqrt{|g|}V^\\mu)$．\n\n(2) $\\sqrt{|g|}=r^2\\sin\\theta$，$g^{rr}=f$．$\\Box S=\\frac1{r^2}\\frac{d}{dr}\\bigl(r^2f\\frac{dS}{dr}\\bigr)=0$ より $r^2f S'=C$，\n\\[ S'=\\frac{C}{r^2-2Mr}=\\frac{C}{2M}\\Bigl(\\frac1{r-2M}-\\frac1r\\Bigr),\\qquad S=\\frac{C}{2M}\\ln\\Bigl(1-\\frac{2M}r\\Bigr)+B. \\]\n$r\\to\\infty$ で $S\\simeq B-\\frac{C}{r}$ なので $B=S_\\infty$，$C=-q$，$A=-q/(2M)$．$q\\ne0$ なら $r\\to2M$ で $\\ln(1-2M/r)\\to-\\infty$ と発散する．したがって地平線で正則な静的解は定数のみで，ブラックホールは静的なスカラー「毛」を持てない．\n\n(3) $\\mu=t$ 成分：$\\frac{1}{r^2\\sin\\theta}\\partial_r(r^2\\sin\\theta F^{tr})=0$ より $F^{tr}=Q/r^2$（無限遠でクーロン場に一致するよう定数を選ぶ）．他の成分は自明に満たされる．静止観測者の正規直交基底 $e_{\\hat t}=f^{-1/2}\\partial_t$，$e_{\\hat r}=f^{1/2}\\partial_r$ では $F^{\\hat t\\hat r}=f^{1/2}f^{-1/2}F^{tr}=Q/r^2$．スカラー場と異なり，電場は地平線で正則なまま（この $F$ は $F_{\\mu\\nu}F^{\\mu\\nu}=-2Q^2/r^4$ も有限）．"
+   }
+  ],
+  "idea": {
+   "tex": "√|g|を用いた発散公式で球対称静的場が一行で解け，スカラー場は地平線で対数発散する（無毛）が電場はクーロン形のまま正則であることが比較できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "共変発散",
+   "計量の行列式",
+   "シュヴァルツシルト時空",
+   "スカラー場",
+   "無毛定理"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-057",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 25,
+  "theme": "Schwarzschild外部の等温大気",
+  "topic": "Schwarzschild外部の等温大気",
+  "statement": {
+   "tex": "静的球対称計量\n\\[ ds^2=-e^{2\\Phi(r)}dt^2+\\Big(1-\\frac{2Gm(r)}{r}\\Big)^{-1}dr^2+r^2d\\Omega^2 \\]\nの中で，完全流体（エネルギー密度 $\\rho$，圧力 $P$）が静止しているとする（$c=1$）．\n\\begin{enumerate}\n\\item 相対論的オイラー方程式 $(\\rho+P)U^\\mu\\nabla_\\mu U_\\alpha=-h_\\alpha{}^\\mu\\partial_\\mu P$ から，$P=P(r)$ であり $\\dfrac{dP}{dr}=-(\\rho+P)\\dfrac{d\\Phi}{dr}$ が成り立つことを示せ．\n\\item 質量 $M$ のコンパクト天体の外側（$e^{2\\Phi}=1-2GM/r$）に，自己重力が無視できる希薄な大気がある．状態方程式 $P=w\\rho$（$w>0$ 定数）で，半径 $R\\,(>2GM)$ での密度を $\\rho_R$ とするとき $\\rho(r)$ を求めよ．\n\\item $\\rho(\\infty)/\\rho_R$ を求め，この大気が天体に束縛されうるか論じよ．通常単位で $w=k_BT/(\\mu c^2)\\ll1$，$GM/(Rc^2)\\ll1$ のときの近似式も書け．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $\\rho(r)=\\rho_R\\left[\\dfrac{1-2GM/r}{1-2GM/R}\\right]^{-(1+w)/(2w)}$．　(3) $\\rho(\\infty)/\\rho_R=(1-2GM/R)^{(1+w)/(2w)}>0$．無限遠でも密度が有限なので全質量が発散し，静的な大気として束縛できない．近似：$\\exp[-GM\\mu/(k_BTR)]$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 静止流体：$U^\\mu=(e^{-\\Phi},0,0,0)$．加速度 $a_\\alpha=U^\\mu\\nabla_\\mu U_\\alpha$ の 0 でない成分は\n\\[ a_r=-\\Gamma^\\lambda_{tr}U_\\lambda U^t=\\Gamma^t_{tr}=\\Phi'(r) \\]\n（$U_t=-e^{\\Phi}$，$\\Gamma^t_{tr}=\\Phi'$）．$h_\\alpha{}^\\mu=\\delta_\\alpha^\\mu+U_\\alpha U^\\mu$ について，$\\alpha=t$ 成分は $h_t{}^\\mu\\partial_\\mu P=\\partial_tP-\\partial_tP=0$ と $a_t=0$ で恒等的に成り立つ．$\\alpha=\\theta,\\phi$ 成分は $a_\\theta=a_\\phi=0$ から $\\partial_\\theta P=\\partial_\\phi P=0$，すなわち（静的なので）$P=P(r)$．$\\alpha=r$ 成分から\n\\[ (\\rho+P)\\Phi'=-\\frac{dP}{dr}. \\]\n\n(2) $\\Phi=\\frac12\\ln(1-2GM/r)$．$P=w\\rho$ を代入すると $w\\,d\\ln\\rho=-(1+w)\\,d\\Phi$，すなわち $\\rho\\propto e^{-(1+w)\\Phi/w}=(1-2GM/r)^{-(1+w)/(2w)}$．$r=R$ で $\\rho_R$ として\n\\[ \\rho(r)=\\rho_R\\left[\\frac{1-2GM/r}{1-2GM/R}\\right]^{-\\frac{1+w}{2w}}. \\]\n\n(3) $r\\to\\infty$ で $1-2GM/r\\to1$ より\n\\[ \\frac{\\rho(\\infty)}{\\rho_R}=\\Big(1-\\frac{2GM}{R}\\Big)^{\\frac{1+w}{2w}}>0. \\]\n密度が無限遠で 0 にならないので $\\int4\\pi r^2\\rho\\,dr$ が発散し，有限質量の静的な等温大気は存在しない（大気は逃げ出す．ニュートン力学での等温大気の非束縛性の相対論版）．通常単位では $2GM/R\\to2GM/(Rc^2)$ で，$w\\ll1$，$GM/Rc^2\\ll1$ のとき\n\\[ \\frac{\\rho(\\infty)}{\\rho_R}\\simeq\\exp\\Big(-\\frac{GM}{wRc^2}\\Big)=\\exp\\Big(-\\frac{GM\\mu}{k_BTR}\\Big), \\]\nこれはボルツマン因子 $e^{-\\mu\\,\\Delta\\Phi_N/k_BT}$ そのものである．"
+   }
+  ],
+  "idea": {
+   "tex": "球対称静的時空の静水圧平衡式を Schwarzschild 外部に適用すると，等温大気は無限遠で有限密度となり束縛されないことが相対論的にも示せる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "静水圧平衡",
+   "Schwarzschild",
+   "等温大気",
+   "ボルツマン因子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-058",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 30,
+  "theme": "等方座標・反転対称性・PPNパラメータ",
+  "topic": "等方座標・反転対称性・PPNパラメータ",
+  "statement": {
+   "tex": "シュワルツシルト計量\n（$c=1$）\n\\[ ds^2=-\\left(1-\\frac{2GM}{r}\\right)dt^2+\\left(1-\\frac{2GM}{r}\\right)^{-1}dr^2+r^2d\\Omega^2 \\]\nにおいて，新しい動径座標 $\\bar r$ を $r=\\bar r\\left(1+\\dfrac{GM}{2\\bar r}\\right)^2$ で導入する．\n\\begin{enumerate}\n\\item 線素が $ds^2=-A(\\bar r)\\,dt^2+B(\\bar r)\\left(d\\bar r^2+\\bar r^2 d\\Omega^2\\right)$ の形になることを示し，$A,B$ を求めよ．\n\\item 写像 $\\bar r\\mapsto \\bar r'=\\dfrac{(GM)^2}{4\\bar r}$ が空間計量 $B(\\bar r)(d\\bar r^2+\\bar r^2d\\Omega^2)$ を不変に保つ（等長写像である）ことを示せ．この写像の固定点はシュワルツシルト座標のどこに対応するか．またこの座標系での $t=$一定 の空間はどのような形をしているか述べよ．\n\\item $U=GM/\\bar r$ として，弱場展開 $A=1-2U+2\\beta U^2+\\cdots$，$B=1+2\\gamma U+\\cdots$ と比較し，パラメータ $\\beta,\\gamma$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $A=\\left(\\dfrac{1-GM/2\\bar r}{1+GM/2\\bar r}\\right)^2$，$B=\\left(1+\\dfrac{GM}{2\\bar r}\\right)^4$　(2) 等長写像（解説参照）．固定点 $\\bar r=GM/2$ は $r=2GM$（地平面）．$t=$一定面は2つの漸近平坦領域を面積 $16\\pi G^2M^2$ の極小球面でつないだアインシュタイン・ローゼン橋　(3) $\\beta=1$，$\\gamma=1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $u\\equiv GM/(2\\bar r)$ とおくと $r=\\bar r(1+u)^2$．\n\\[ 1-\\frac{2GM}{r}=1-\\frac{4u}{(1+u)^2}=\\frac{(1-u)^2}{(1+u)^2}. \\]\nまた $dr=(1+u)^2d\\bar r+2\\bar r(1+u)\\,du$，$du=-u\\,d\\bar r/\\bar r$ より $dr=(1+u)(1-u)\\,d\\bar r$．よって\n\\[ \\left(1-\\frac{2GM}{r}\\right)^{-1}dr^2=\\frac{(1+u)^2}{(1-u)^2}(1+u)^2(1-u)^2d\\bar r^2=(1+u)^4d\\bar r^2, \\]\n$r^2d\\Omega^2=(1+u)^4\\bar r^2d\\Omega^2$．したがって\n\\[ A=\\left(\\frac{1-u}{1+u}\\right)^2,\\qquad B=(1+u)^4. \\]\n(2) $\\bar r'=(GM)^2/(4\\bar r)$ のとき $u'\\equiv GM/(2\\bar r')=2\\bar r/GM=1/u$．したがって $1+u'=\\dfrac{2\\bar r}{GM}(1+u)$．\n$d\\bar r'=-\\dfrac{(GM)^2}{4\\bar r^2}d\\bar r$ だから\n\\[ B(\\bar r')\\,d\\bar r'^2=\\left(\\frac{2\\bar r}{GM}\\right)^4(1+u)^4\\frac{(GM)^4}{16\\bar r^4}d\\bar r^2=(1+u)^4d\\bar r^2, \\]\n\\[ B(\\bar r')\\,\\bar r'^2=\\left(\\frac{2\\bar r}{GM}\\right)^4(1+u)^4\\frac{(GM)^4}{16\\bar r^2}=(1+u)^4\\bar r^2 . \\]\nよって空間計量は不変．さらに $A(u')=\\left(\\dfrac{1-1/u}{1+1/u}\\right)^2=\\left(\\dfrac{u-1}{u+1}\\right)^2=A(u)$ なので，静的時空全体の等長写像である．固定点は $\\bar r=GM/2$ で，$r=\\frac{GM}{2}(1+1)^2=2GM$，すなわち地平面．面積半径 $r(\\bar r)$ は $\\bar r=GM/2$ で最小値 $2GM$ をとり，$\\bar r\\to0$ と $\\bar r\\to\\infty$ の両方で $r\\to\\infty$ となる．したがって $t=$一定 の3次元空間は，2つの漸近平坦な領域を面積 $4\\pi(2GM)^2=16\\pi G^2M^2$ の極小球面（のど）でつないだ形（アインシュタイン・ローゼン橋）であり，$\\bar r>0$ 全体で地平の内側を含まずに両側の外部領域を覆う．\n(3) $u=U/2$ を代入して展開すると\n\\[ A=\\left(\\frac{1-U/2}{1+U/2}\\right)^2=1-2U+2U^2-\\tfrac32U^3+\\cdots,\\qquad B=\\left(1+\\tfrac U2\\right)^4=1+2U+\\tfrac32U^2+\\cdots. \\]\n比較して $2\\beta=2$，$2\\gamma=2$，すなわち $\\beta=\\gamma=1$．$\\gamma=1$ は光の偏角が「ニュートン的値の2倍」になること，$\\beta=1$ は近日点移動の係数 $(2+2\\gamma-\\beta)/3=1$ に対応する．"
+   }
+  ],
+  "idea": {
+   "tex": "等方座標の反転対称性 $\\bar r\\to (GM)^2/4\\bar r$ から最大拡張のアインシュタイン・ローゼン橋が見え，弱場展開でPPNパラメータが読み取れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) $\\beta$：1 ; $\\gamma$：1"
+  },
+  "methods": [],
+  "tags": [
+   "シュワルツシルト計量",
+   "等方座標",
+   "アインシュタイン・ローゼン橋",
+   "PPN形式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-059",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 35,
+  "theme": "一様密度星のTOV解・結合エネルギー",
+  "topic": "一様密度星のTOV解・結合エネルギー",
+  "statement": {
+   "tex": "密度 $\\rho$ が一定の球対称な星（半径 $R$，質量 $M=\\frac{4\\pi}{3}\\rho R^3$，$G=c=1$）を考え，コンパクトさを $C\\equiv M/R$ とする．星はTOV方程式\n\\[ \\frac{dP}{dr}=-\\frac{(\\rho+P)(m+4\\pi r^3P)}{r(r-2m)},\\qquad m(r)=\\frac{4\\pi}{3}\\rho r^3 \\]\nに従い，表面で $P(R)=0$ とする．\n\\begin{enumerate}\n\\item TOV方程式を積分して中心圧力 $P_c$ を $\\rho$ と $C$ で表せ．$P_c$ が発散する $C$ の値（ブーフダールの限界）と，そのときの表面から無限遠への重力赤方偏移 $z$ を求めよ．\n\\item 固有体積で密度を積分した質量 $M_p=\\int_0^R 4\\pi\\rho r^2\\left(1-\\frac{2m}{r}\\right)^{-1/2}dr$ を $y=\\sqrt{2C}$ を用いて閉じた形で求めよ．\n\\item $C=1/4$ のとき，比 $\\Delta\\equiv (M_p-M)/M$ と表面赤方偏移 $z$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P_c=\\rho\\dfrac{1-\\sqrt{1-2C}}{3\\sqrt{1-2C}-1}$，$C=4/9$ で発散，$z=2$　(2) $M_p=M\\cdot\\dfrac{3}{2y^3}\\left(\\arcsin y-y\\sqrt{1-y^2}\\right)$　(3) $\\Delta=3\\sqrt2(\\pi/4-1/2)-1\\approx0.211$，$z=\\sqrt2-1\\approx0.414$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $m=\\frac{4\\pi}{3}\\rho r^3$ を代入すると\n\\[ \\frac{dP}{dr}=-\\frac{4\\pi r}{3}\\frac{(\\rho+P)(\\rho+3P)}{1-\\frac{8\\pi}{3}\\rho r^2}. \\]\n変数分離して $\\displaystyle\\int\\frac{dP}{(\\rho+P)(\\rho+3P)}=\\frac{1}{2\\rho}\\ln\\frac{\\rho+3P}{\\rho+P}$，右辺は $\\displaystyle -\\int\\frac{4\\pi r\\,dr/3}{1-8\\pi\\rho r^2/3}=\\frac{1}{4\\rho}\\ln\\left(1-\\frac{8\\pi\\rho r^2}{3}\\right)$．$P(R)=0$ を用いると\n\\[ \\frac{\\rho+3P}{\\rho+P}=\\sqrt{\\frac{1-2Mr^2/R^3}{1-2M/R}}, \\qquad\\therefore\\ P(r)=\\rho\\frac{\\sqrt{1-2Mr^2/R^3}-\\sqrt{1-2C}}{3\\sqrt{1-2C}-\\sqrt{1-2Mr^2/R^3}}. \\]\n$r=0$ で $P_c=\\rho\\dfrac{1-\\sqrt{1-2C}}{3\\sqrt{1-2C}-1}$．分母が0になるのは $\\sqrt{1-2C}=1/3$，すなわち $C=4/9$．このとき表面赤方偏移は $1+z=(1-2C)^{-1/2}=3$ より $z=2$．任意の状態方程式でも（密度が外向きに増えない限り）これ以上コンパクトな静的星は作れない．\n(2) $1-2m/r=1-2Cr^2/R^2$．$r=R\\sin\\theta/y$（$y=\\sqrt{2C}$）と置換すると\n\\[ M_p=4\\pi\\rho\\int_0^R\\frac{r^2dr}{\\sqrt{1-y^2r^2/R^2}}=\\frac{4\\pi\\rho R^3}{y^3}\\int_0^{\\arcsin y}\\sin^2\\theta\\,d\\theta=\\frac{4\\pi\\rho R^3}{2y^3}\\left(\\arcsin y-y\\sqrt{1-y^2}\\right). \\]\n$M=\\frac{4\\pi}{3}\\rho R^3$ で割って $M_p/M=\\dfrac{3}{2y^3}(\\arcsin y-y\\sqrt{1-y^2})$．$y\\to0$ では $1+\\frac{3}{10}y^2=1+\\frac35 C$ となり，ニュートン的結合エネルギー $\\frac35 GM^2/R$ を再現する．\n(3) $C=1/4$ で $y=1/\\sqrt2$，$\\arcsin y=\\pi/4$，$y\\sqrt{1-y^2}=1/2$，$\\frac{3}{2y^3}=3\\sqrt2$．よって $M_p/M=3\\sqrt2(\\pi/4-1/2)\\approx1.2108$，$\\Delta\\approx0.211$．赤方偏移は $z=(1-1/2)^{-1/2}-1=\\sqrt2-1\\approx0.414$．なおこの $M_p$ は全核子静止質量ではなく（密度 $\\rho$ が全エネルギー密度のため）「固有体積で数えた質量」であり，$\\Delta$ は重力束縛の強さの目安である．"
+   }
+  ],
+  "idea": {
+   "tex": "非圧縮星ではTOVが解析的に解け，中心圧力の発散からブーフダール限界 $C=4/9$（$z=2$）が出る．固有体積質量も閉じた形で求まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $M_p$：M*3/(2y^3)(arcsin(y)-y sqrt(1-y^2))\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "TOV方程式",
+   "一様密度星",
+   "ブーフダール限界",
+   "重力赤方偏移",
+   "結合エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-060",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 3,
+  "minutes": 30,
+  "theme": "質点のエネルギー運動量と支持力",
+  "topic": "質点のエネルギー運動量と支持力",
+  "statement": {
+   "tex": "質量 $m$ の質点のエネルギー運動量テンソルは任意の座標で\n\\[ T^{\\mu\\nu}(x)=\\frac{m}{\\sqrt{-g}}\\int d\\tau\\,u^\\mu u^\\nu\\,\\delta^4(x-x(\\tau)) \\]\nで与えられる．シュヴァルツシルト時空 $ds^2=-V^2dt^2+V^{-2}dr^2+r^2d\\Omega^2$，$V=\\sqrt{1-2GM/r}$ において，質点が $r=r_0$（$\\theta,\\phi$ も一定）に静止させられているとする（$c=1$）．\n\\begin{enumerate}\n\\item $T^{\\mu\\nu}$ の0でない成分を $\\delta^3(\\mathbf x-\\mathbf x_0)$ を用いて書け．\n\\item $\\nabla_\\mu T^{\\mu\\nu}$ を計算し，$\\nu=r$ 成分だけが0でないことを示してその値を求めよ．このことの物理的意味を述べよ．\n\\item 質点を静止させるのに必要な固有加速度の大きさ $a$ を求めよ．また $Va$ を求め，その意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T^{tt}=\\dfrac{m\\,\\delta^3(\\mathbf x-\\mathbf x_0)}{V\\sqrt{-g}}$（他は $0$）\n(2) $\\nabla_\\mu T^{\\mu r}=\\Gamma^r{}_{tt}T^{tt}$，$\\Gamma^r{}_{tt}=\\dfrac{GM}{r^2}\\Big(1-\\dfrac{2GM}{r}\\Big)$．保存しない分は外力（支え）の力密度．\n(3) $a=\\dfrac{GM}{r_0^2\\sqrt{1-2GM/r_0}}$，$Va=GM/r_0^2$（無限遠で綱を引く力／質量）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $u^\\mu=(1/V,0,0,0)$，$dt/d\\tau=1/V$．$\\int d\\tau\\,\\delta(t-t(\\tau))=d\\tau/dt=V$ なので\n\\[ T^{tt}=\\frac{m}{\\sqrt{-g}}\\cdot\\frac{1}{V^2}\\cdot V\\,\\delta^3=\\frac{m\\,\\delta^3(\\mathbf x-\\mathbf x_0)}{V\\sqrt{-g}}. \\]\n(2) $\\nabla_\\mu T^{\\mu\\nu}=\\frac{1}{\\sqrt{-g}}\\partial_\\mu(\\sqrt{-g}T^{\\mu\\nu})+\\Gamma^\\nu{}_{\\mu\\lambda}T^{\\mu\\lambda}$．第1項は $\\partial_t$ だけが寄与し静的なので $0$．第2項は $\\Gamma^\\nu{}_{tt}T^{tt}$ で，シュヴァルツシルト計量で $0$ でない $\\Gamma^\\nu{}_{tt}$ は $\\Gamma^r{}_{tt}=\\frac12V^2\\partial_r(V^2)=\\frac{GM}{r^2}(1-\\frac{2GM}{r})$ のみ．\n自由な質点なら $\\nabla_\\mu T^{\\mu\\nu}=0$ が測地線方程式と同値になる．静止した世界線は測地線でないので保存が破れ，$f^\\nu=\\nabla_\\mu T^{\\mu\\nu}$ は質点を支える外力の力密度を表す．\n(3) 4元加速度 $a^r=\\Gamma^r{}_{tt}(u^t)^2=\\frac{GM}{r^2}$．大きさは $a=\\sqrt{g_{rr}}\\,a^r=\\frac{1}{V}\\frac{GM}{r_0^2}=\\frac{GM}{r_0^2\\sqrt{1-2GM/r_0}}$．地平線 $r_0\\to2GM$ で発散する．\n$Va=GM/r_0^2$ は赤方偏移因子を掛けた力で，無限遠から質量の無い綱で質点を吊るすとき無限遠で必要な単位質量あたりの力に等しい（ブラックホールの表面重力 $\\kappa=\\lim Va=1/(4GM)$ の定義に通じる）．"
+   }
+  ],
+  "idea": {
+   "tex": "質点のエネルギー運動量テンソルの保存が測地線運動と同値であることを裏返し，静止質点では非保存が支える力を与えることを計算する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "質点",
+   "エネルギー運動量テンソル",
+   "シュヴァルツシルト時空",
+   "固有加速度",
+   "表面重力"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "GR-03-013",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -1169,6 +2981,265 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-061",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 4,
+  "minutes": 35,
+  "theme": "真空での曲率の波動方程式とSchwarzschildのKretschmann不変量",
+  "topic": "真空での曲率の波動方程式とSchwarzschildのKretschmann不変量",
+  "statement": {
+   "tex": "4次元真空（$R_{\\mu\\nu}=0$）の時空を考える．\n\\begin{enumerate}\n\\item 第2 Bianchi 恒等式から $\\nabla^\\mu R_{\\mu\\nu\\rho\\sigma}=0$ を示せ．\n\\item さらに $\\nabla^\\lambda\\nabla_\\lambda R_{\\mu\\nu\\rho\\sigma}$ が Riemann テンソルの2次式（微分を含まない）で書けることを示せ（係数の詳細は求めなくてよいが，どこから2次の項が出るかを明示せよ）．\n\\item Schwarzschild 時空 $ds^2=-(1-\\frac{2M}r)dt^2+(1-\\frac{2M}r)^{-1}dr^2+r^2d\\Omega^2$ の Kretschmann 不変量 $K=R_{\\mu\\nu\\rho\\sigma}R^{\\mu\\nu\\rho\\sigma}$ を求め，$\\Box K=\\frac1{\\sqrt{-g}}\\partial_\\mu(\\sqrt{-g}g^{\\mu\\nu}\\partial_\\nu K)$ を計算せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)　(2) 証明（解説参照）．　(3) $K=\\dfrac{48M^2}{r^6}$，$\\Box K=\\dfrac{1440M^2}{r^8}-\\dfrac{3456M^3}{r^9}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\nabla_\\lambda R_{\\mu\\nu\\rho\\sigma}+\\nabla_\\mu R_{\\nu\\lambda\\rho\\sigma}+\\nabla_\\nu R_{\\lambda\\mu\\rho\\sigma}=0$ を $g^{\\lambda\\rho}$ で縮約すると（問題の規約 $R_{\\mu\\sigma}=R^\\rho{}_{\\mu\\rho\\sigma}$ で）$\\nabla^\\rho R_{\\mu\\nu\\rho\\sigma}-\\nabla_\\mu R_{\\nu\\sigma}+\\nabla_\\nu R_{\\mu\\sigma}=0$．真空では Ricci 項が消え $\\nabla^\\rho R_{\\mu\\nu\\rho\\sigma}=0$．対称性 $R_{\\mu\\nu\\rho\\sigma}=R_{\\rho\\sigma\\mu\\nu}$ より $\\nabla^\\mu R_{\\mu\\nu\\rho\\sigma}=0$ も成り立つ．\n\n(2) Bianchi 恒等式 $\\nabla_\\lambda R_{\\mu\\nu\\rho\\sigma}=-\\nabla_\\mu R_{\\nu\\lambda\\rho\\sigma}-\\nabla_\\nu R_{\\lambda\\mu\\rho\\sigma}$ に $\\nabla^\\lambda$ を作用させる：\n\\[ \\Box R_{\\mu\\nu\\rho\\sigma}=-\\nabla^\\lambda\\nabla_\\mu R_{\\nu\\lambda\\rho\\sigma}-\\nabla^\\lambda\\nabla_\\nu R_{\\lambda\\mu\\rho\\sigma}. \\]\n右辺の各項で微分の順序を入れ替えると $\\nabla^\\lambda\\nabla_\\mu R_{\\nu\\lambda\\rho\\sigma}=\\nabla_\\mu\\nabla^\\lambda R_{\\nu\\lambda\\rho\\sigma}+[\\nabla^\\lambda,\\nabla_\\mu]R_{\\nu\\lambda\\rho\\sigma}$．第1項は (1) より 0．交換子は Ricci 恒等式 $[\\nabla_\\alpha,\\nabla_\\beta]T_{\\gamma\\cdots}=-\\sum R^\\kappa{}_{\\gamma\\alpha\\beta}T_{\\kappa\\cdots}$ により，4つの添字それぞれについて Riemann×Riemann の項を与える（縮約添字 $\\lambda$ に対する項は Ricci テンソルになり真空で消える）．したがって $\\Box R_{\\mu\\nu\\rho\\sigma}=(\\text{Riemann の2次式})$ となり，曲率は真空中で非線形な波動方程式に従う．\n\n(3) 正規直交成分は $R_{\\hat t\\hat r\\hat t\\hat r}=-\\frac{2M}{r^3}$，$R_{\\hat\\theta\\hat\\phi\\hat\\theta\\hat\\phi}=\\frac{2M}{r^3}$，$R_{\\hat t\\hat\\theta\\hat t\\hat\\theta}=R_{\\hat t\\hat\\phi\\hat t\\hat\\phi}=\\frac M{r^3}$，$R_{\\hat r\\hat\\theta\\hat r\\hat\\theta}=R_{\\hat r\\hat\\phi\\hat r\\hat\\phi}=-\\frac M{r^3}$．$K$ は各独立成分の2乗に $4$（対称性による重複）を掛けて足す：\n\\[ K=4\\Big[2\\cdot\\frac{4M^2}{r^6}+4\\cdot\\frac{M^2}{r^6}\\Big]=\\frac{48M^2}{r^6}. \\]\n$\\sqrt{-g}=r^2\\sin\\theta$，$g^{rr}=1-2M/r$ で $K$ は $r$ のみの関数なので\n\\[ \\Box K=\\frac1{r^2}\\frac{d}{dr}\\Big[r^2\\Big(1-\\frac{2M}r\\Big)\\Big(-\\frac{288M^2}{r^7}\\Big)\\Big]=\\frac1{r^2}\\frac d{dr}\\Big[-288M^2\\Big(r^{-5}-2Mr^{-6}\\Big)\\Big]=\\frac{1440M^2}{r^8}-\\frac{3456M^3}{r^9}. \\]"
+   }
+  ],
+  "idea": {
+   "tex": "真空では Bianchi 恒等式が Riemann テンソルの発散を消し，曲率自身が非線形波動方程式に従う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Bianchi恒等式",
+   "Penrose方程式",
+   "Schwarzschild解",
+   "Kretschmann不変量",
+   "ダランベルシアン"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-062",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 4,
+  "minutes": 30,
+  "theme": "Buchdahl型不等式の飽和",
+  "topic": "Buchdahl型不等式の飽和",
+  "statement": {
+   "tex": "$G=c=1$ とする．密度が外向きに増加しない静的球対称な完全流体の星では，任意の半径 $r$ で\n\\[ \\frac{m(r)}{r}<\\frac29\\Big\\{1-6\\pi r^2p(r)+\\big[1+6\\pi r^2p(r)\\big]^{1/2}\\Big\\} \\]\nが成り立つことが知られている（$m(r)$ は $r$ 内の質量，$p$ は圧力）．\n\\begin{enumerate}\n\\item 表面 $r=R$（$p=0$）でこの不等式を用い，星の表面から出た光が無限遠で受ける重力赤方偏移 $z$ の上限を求めよ．\n\\item 密度一定の星では，$A=\\sqrt{1-2M/R}$，$B(r)=\\sqrt{1-2Mr^2/R^3}$ として\n\\[ p(r)=\\rho\\frac{B-A}{3A-B},\\qquad \\frac{m(r)}{r}=\\frac{1-B^2}{2} \\]\nである．中心圧力が発散する極限 $A=1/3$ では，この星が上の不等式の右辺を星の内部の\\textbf{すべての半径で}等号として満たす（不等式が各点で最良である）ことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $M/R<4/9$ より $1+z=(1-2M/R)^{-1/2}<3$，$z<2$　(2) 証明（解説参照）：$1+6\\pi r^2p=\\big(\\frac{3B+1}{2}\\big)^2$ となり右辺が $\\frac{1-B^2}{2}=m/r$ に一致"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $p(R)=0$ で右辺は $\\frac29(1+1)=\\frac49$．よって $M/R<4/9$，$1-2M/R>1/9$．表面から無限遠への赤方偏移は\n\\[ 1+z=\\Big(1-\\frac{2M}{R}\\Big)^{-1/2}<3,\\qquad z<2 . \\]\n\\textbf{(2)} $m(r)=Mr^3/R^3$ より $2m/r=2Mr^2/R^3=1-B^2$，すなわち $m/r=(1-B^2)/2$．また $\\rho=3M/(4\\pi R^3)$ より $6\\pi r^2\\rho=\\frac92\\frac{Mr^2}{R^3}=\\frac94(1-B^2)$．$A=1/3$ を代入すると\n\\[ 6\\pi r^2p=\\frac94(1-B^2)\\frac{B-\\frac13}{1-B}=\\frac94(1+B)\\Big(B-\\frac13\\Big). \\]\nしたがって\n\\[ 1+6\\pi r^2p=\\frac94B^2+\\frac32B+\\frac14=\\Big(\\frac{3B+1}{2}\\Big)^2 , \\]\n\\[ \\frac29\\Big\\{1-6\\pi r^2p+\\frac{3B+1}{2}\\Big\\}=\\frac29\\Big\\{1-\\frac94B^2-\\frac32B+\\frac34+\\frac32B+\\frac12\\Big\\}=\\frac29\\cdot\\frac94(1-B^2)=\\frac{1-B^2}{2}=\\frac{m(r)}{r}. \\]\nよって臨界等密度星（$M/R=4/9$）は内部のすべての $r$ で等号を実現する（$p_c<\\infty$ の実際の星では厳密に $<$）．不等式は各半径で改良できない．"
+   }
+  ],
+  "idea": {
+   "tex": "一般化 Buchdahl 不等式は、中心圧力が発散する臨界等密度星によって星の内部の全半径で同時に飽和する。"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Buchdahl不等式",
+   "等密度星",
+   "重力赤方偏移",
+   "TOV方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-063",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 4,
+  "minutes": 40,
+  "theme": "γ=2ポリトロープ星の最大質量",
+  "topic": "γ=2ポリトロープ星の最大質量",
+  "statement": {
+   "tex": "状態方程式 $P=K\\rho^2$（$\\rho$ は質量密度で，TOV 方程式中のエネルギー密度は $\\rho c^2$ とみなす）をもつ球対称星を考える．\n\\begin{enumerate}\n\\item ニュートン重力で静水圧平衡を解き，星の半径 $R_{\\rm N}$ が中心密度によらないことを示し，$R_{\\rm N}$ を $K,G$ で表せ．\n\\item 一般相対論（TOV 方程式）では半径は中心密度に依存し，質量には最大値 $M_{\\max}$ が生じる．次元解析により $M_{\\max}\\propto K^{\\alpha}$ の指数 $\\alpha$ を求めよ．\n\\item $G=c=1$ 単位（$K$ は長さの2乗の次元をもつ）で TOV 方程式を数値積分すると $M_{\\max}\\simeq0.200\\,K^{1/2}$ を得る．$R_{\\rm N}=12$ km となるように $K$ を選んだとき $M_{\\max}$ は何 $M_\\odot$ か．ただし $GM_\\odot/c^2=1.477$ km とする．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R_{\\rm N}=\\sqrt{\\pi K/(2G)}$ (2) $\\alpha=1/2$ (3) 約 $1.29\\,M_\\odot$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\frac{1}{r^2}\\frac{d}{dr}\\left(\\frac{r^2}{\\rho}\\frac{dP}{dr}\\right)=-4\\pi G\\rho$ に $P=K\\rho^2$ を入れると $\\frac{2K}{r^2}\\frac{d}{dr}\\left(r^2\\frac{d\\rho}{dr}\\right)=-4\\pi G\\rho$．$k^2=2\\pi G/K$ として $\\rho''+\\frac2r\\rho'+k^2\\rho=0$，正則解は $\\rho=\\rho_c\\frac{\\sin kr}{kr}$．最初の零点 $kR_{\\rm N}=\\pi$ より $R_{\\rm N}=\\pi/k=\\sqrt{\\pi K/(2G)}$ で $\\rho_c$ によらない．\n\n(2) $K$（$G=c=1$ で次元 [長さ]$^2$）が唯一の尺度だから，全ての長さ・質量は $K^{1/2}$ に比例する（$\\rho_c\\to\\rho_c/\\lambda$，$K\\to\\lambda K$ のもとで TOV 方程式は $r\\to\\lambda^{1/2}r$，$m\\to\\lambda^{1/2}m$ で不変）．よって $M_{\\max}\\propto K^{1/2}$，$\\alpha=1/2$．数値的にも $K$ を4倍すると $M_{\\max}$ が2倍になる．\n\n(3) 幾何単位で $R_{\\rm N}=\\sqrt{\\pi/2}\\,K^{1/2}=1.2533K^{1/2}$ より $K^{1/2}=12/1.2533=9.575$ km．$M_{\\max}=0.1995\\times9.575=1.910$ km，$1.910/1.477\\simeq1.29\\,M_\\odot$．このとき最大質量星の半径は $R\\simeq0.753K^{1/2}\\simeq7.2$ km で，$R_{\\rm N}$ よりかなり小さい（$R/(GM/c^2)\\simeq3.77$）．"
+   }
+  ],
+  "idea": {
+   "tex": "n=1ポリトロープの半径が中心密度に依らないというニュートン特有の縮退がGRで破れ，K だけが尺度なので M_max∝K^{1/2} というスケーリングで EOS の硬さと最大質量を結ぶ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $\\alpha$：1/2\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "TOV方程式",
+   "ポリトロープ",
+   "最大質量",
+   "次元解析",
+   "数値積分"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-064",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 4,
+  "minutes": 40,
+  "theme": "ペンローズ方程式とシュワルツシルト",
+  "topic": "ペンローズ方程式とシュワルツシルト",
+  "statement": {
+   "tex": "真空（$R_{ab}=0$）の時空を考える．曲率の規約は $[\\nabla_c,\\nabla_d]V^a=R^a{}_{bcd}V^b$，$\\Box=g^{ef}\\nabla_e\\nabla_f$ とする．\n\\begin{enumerate}\n\\item ビアンキ恒等式 $\\nabla_eR_{abcd}+\\nabla_aR_{becd}+\\nabla_bR_{eacd}=0$ を用いて，真空中で\n\\[ \\Box R_{abcd}=-g^{ef}[\\nabla_e,\\nabla_a]R_{bfcd}-g^{ef}[\\nabla_e,\\nabla_b]R_{facd} \\]\nが成り立つことを示し，右辺をリーマンテンソルの2次式として書き下せ．\n\\item シュワルツシルト時空 $ds^2=-f\\,dt^2+f^{-1}dr^2+r^2d\\Omega^2$，$f=1-2M/r$（$G=c=1$）で，クレッチマン・スカラー $K=R_{abcd}R^{abcd}=48M^2/r^6$ について $\\Box K$ を求めよ．\n\\item 静的な正規直交系での曲率成分は $R_{\\hat t\\hat r\\hat t\\hat r}=-2k$，$R_{\\hat t\\hat\\theta\\hat t\\hat\\theta}=R_{\\hat t\\hat\\phi\\hat t\\hat\\phi}=k$，$R_{\\hat r\\hat\\theta\\hat r\\hat\\theta}=R_{\\hat r\\hat\\phi\\hat r\\hat\\phi}=-k$，$R_{\\hat\\theta\\hat\\phi\\hat\\theta\\hat\\phi}=2k$（$k=M/r^3$，対称性で決まるもの以外は0）である．(1) の式から $(\\Box R)_{\\hat t\\hat r\\hat t\\hat r}$ と $R^{abcd}\\Box R_{abcd}$ を求めよ．さらに恒等式 $\\frac12\\Box K=\\nabla_eR_{abcd}\\nabla^eR^{abcd}+R^{abcd}\\Box R_{abcd}$ を用いて $|\\nabla R|^2\\equiv\\nabla_eR_{abcd}\\nabla^eR^{abcd}$ を求め，その値が事象の地平面でどうなるか答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．$\\Box R_{abcd}=T_{abcd}-T_{bacd}$，$T_{abcd}=R^m{}_b{}^f{}_aR_{mfcd}+R^m{}_c{}^f{}_aR_{bfmd}+R^m{}_d{}^f{}_aR_{bfcm}$\n(2) $\\Box K=\\dfrac{288M^2(5r-12M)}{r^9}$\n(3) $(\\Box R)_{\\hat t\\hat r\\hat t\\hat r}=12k^2=\\dfrac{12M^2}{r^6}$，$R^{abcd}\\Box R_{abcd}=-\\dfrac{288M^3}{r^9}$，$|\\nabla R|^2=\\dfrac{720M^2(r-2M)}{r^9}$（地平面 $r=2M$ で0）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} ビアンキ恒等式に $\\nabla^e$ を作用させると\n\\[ \\Box R_{abcd}=-\\nabla^e\\nabla_aR_{becd}-\\nabla^e\\nabla_bR_{eacd}. \\]\n$\\nabla^e\\nabla_aR_{becd}=\\nabla_a\\nabla^eR_{becd}+g^{ef}[\\nabla_e,\\nabla_a]R_{bfcd}$．縮約ビアンキ恒等式 $\\nabla^eR_{ebcd}=\\nabla_cR_{bd}-\\nabla_dR_{bc}$ は真空で0なので $\\nabla^eR_{becd}=0$（第2項も同様）．よって与式を得る．\n下付き添字のテンソルに対し $[\\nabla_e,\\nabla_a]T_{pqrs}=-R^m{}_{pea}T_{mqrs}-R^m{}_{qea}T_{pmrs}-R^m{}_{rea}T_{pqms}-R^m{}_{sea}T_{pqrm}$．$T=R_{bfcd}$ で $g^{ef}$ と縮約すると，第2項は $g^{ef}R^m{}_{fea}=-R^m{}_a$（リッチ）となり真空で消える．残りから\n\\[ -g^{ef}[\\nabla_e,\\nabla_a]R_{bfcd}=R^m{}_b{}^f{}_aR_{mfcd}+R^m{}_c{}^f{}_aR_{bfmd}+R^m{}_d{}^f{}_aR_{bfcm}\\equiv T_{abcd}, \\]\n第2の交換子は $-g^{ef}[\\nabla_e,\\nabla_b]R_{facd}=+g^{ef}[\\nabla_e,\\nabla_b]R_{afcd}=-T_{bacd}$．したがって $\\Box R_{abcd}=T_{abcd}-T_{bacd}$ で，曲率がそれ自身の2次式を「源」とする非線形波動方程式になる．\n\n\\textbf{(2)} $\\sqrt{-g}=r^2\\sin\\theta$ より $\\Box K=\\frac1{r^2}\\frac{d}{dr}\\left(r^2f\\frac{dK}{dr}\\right)$．$K'=-288M^2r^{-7}$ なので\n\\[ r^2fK'=-288M^2\\left(r^{-5}-2Mr^{-6}\\right),\\quad \\Box K=\\frac{288M^2}{r^2}\\left(5r^{-6}-12Mr^{-7}\\right)=\\frac{288M^2(5r-12M)}{r^9}. \\]\n\n\\textbf{(3)} 正規直交系では $\\eta={\\rm diag}(-1,1,1,1)$ で添字を上下し，(1) の2次式に代入する．曲率は2形式の対 $(\\hat t\\hat r),(\\hat t\\hat\\theta),\\dots$ に関して対角的なので和は少数の項に限られ，例えば $(a,b,c,d)=(\\hat t,\\hat r,\\hat t,\\hat r)$ では\n$T_{\\hat t\\hat r\\hat t\\hat r}-T_{\\hat r\\hat t\\hat t\\hat r}$ の和に寄与するのは $m,f\\in\\{\\hat t,\\hat r,\\hat\\theta,\\hat\\phi\\}$ のうち曲率が非零になる組だけで，整理すると\n\\[ (\\Box R)_{\\hat t\\hat r\\hat t\\hat r}=12k^2=\\frac{12M^2}{r^6}. \\]\n（座標成分でも $g_{tt}g_{rr}=-1$ より $(\\Box R)_{trtr}=12M^2/r^6$．）同様に全成分を縮約すると\n\\[ R^{abcd}\\Box R_{abcd}=-288k^3=-\\frac{288M^3}{r^9} \\]\n（これは $-3R_{ab}{}^{cd}R_{cd}{}^{ef}R_{ef}{}^{ab}=-3\\times96k^3$ に等しい）．恒等式 $\\frac12\\Box K=|\\nabla R|^2+R^{abcd}\\Box R_{abcd}$（$\\Box(R\\cdot R)=2\\nabla R\\cdot\\nabla R+2R\\cdot\\Box R$）より\n\\[ |\\nabla R|^2=\\frac{144M^2(5r-12M)}{r^9}+\\frac{288M^3}{r^9}=\\frac{720M^2(r-2M)}{r^9}. \\]\n地平面 $r=2M$ で0になり（$\\nabla R$ が零的になる），その内側では負になる．"
+   }
+  ],
+  "idea": {
+   "tex": "真空中のリーマンテンソルは自身の2次式を源とする波動方程式（ペンローズ方程式）に従い，シュワルツシルトではその源が非零で，縮約から |∇R|² を微分なしに求められる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ペンローズ方程式",
+   "リーマンテンソル",
+   "ビアンキ恒等式",
+   "シュワルツシルト時空",
+   "クレッチマン・スカラー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GR-03-065",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GR-72",
+  "level": 4,
+  "minutes": 35,
+  "theme": "断熱指数と相対論的不安定性",
+  "topic": "断熱指数と相対論的不安定性",
+  "statement": {
+   "tex": "ポリトロープ星 $P=K\\rho^\\Gamma$ の動径安定性を，全質量 $M$ を固定したエネルギー関数で調べる．\n\\begin{enumerate}\n\\item ニュートン重力の静水圧平衡で，$K,\\Gamma$ を固定し中心密度 $\\rho_c$ を変えたとき $M\\propto\\rho_c^{(3\\Gamma-4)/2}$ となることを，方程式のスケーリングから示せ．$dM/d\\rho_c>0$ を安定性の条件とするとき，$\\Gamma$ に対する条件を述べよ．\n\\item $\\Gamma=\\frac43+\\varepsilon$（$0<\\varepsilon\\ll1$）の星について，$x\\equiv\\rho_c^{1/3}$ を用いた近似エネルギー\n\\[ E(x)=a\\,x^{1+3\\varepsilon}-b\\,x-c\\,x^2\\qquad(a=\\mathcal A KM,\\ b=\\mathcal B GM^{5/3},\\ c=\\mathcal C G^2M^{7/3}/c_{\\rm L}^2) \\]\nを考える（第1項は内部エネルギー，第2項はニュートン的重力エネルギー，第3項は一般相対論の最低次補正，$\\mathcal A,\\mathcal B,\\mathcal C>0$ は構造で決まる無次元定数，$c_{\\rm L}$ は光速）．平衡（$E'=0$）でかつ限界安定（$E''=0$）となる $x$ を厳密に求めよ．\n\\item 星の半径を $R=\\lambda(M/\\rho_c)^{1/3}$ と書くとき，(2)の結果を $\\varepsilon$ の1次まで用いて，安定であるための条件を $\\Gamma>\\frac43+\\kappa\\,\\dfrac{GM}{Rc_{\\rm L}^2}$ の形に書き，$\\kappa$ を $\\mathcal B,\\mathcal C,\\lambda$ で表せ．さらに $\\mathcal B=2.315$，$\\mathcal C=12.06$，$\\lambda=0.648$ のとき $\\kappa$ を数値で求め，$GM/(Rc_{\\rm L}^2)=10^{-3}$ の星が安定であるための $\\Gamma$ の下限を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $M\\propto\\rho_c^{(3\\Gamma-4)/2}$，安定 $\\Leftrightarrow\\Gamma>4/3$　(2) $x_{\\rm crit}=\\dfrac{3\\varepsilon\\,b}{2c(1-3\\varepsilon)}$　(3) $\\kappa=\\dfrac{2\\mathcal C\\lambda}{3\\mathcal B}\\approx2.25$，$\\Gamma>4/3+2.25\\times10^{-3}\\approx1.3356$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $dP/dr=-Gm\\rho/r^2$，$dm/dr=4\\pi r^2\\rho$ において $\\rho=\\rho_c\\theta(\\xi)^n$（$n=1/(\\Gamma-1)$），$r=\\alpha\\xi$ とおくと，方程式が $\\rho_c$ によらない形になるのは $\\alpha^2=\\dfrac{(n+1)K\\rho_c^{1/n-1}}{4\\pi G}$ のとき．このとき $M=4\\pi\\rho_c\\alpha^3\\times(\\text{$\\rho_c$によらない数})\\propto\\rho_c\\cdot\\rho_c^{\\frac32(\\Gamma-2)}=\\rho_c^{(3\\Gamma-4)/2}$．したがって $dM/d\\rho_c>0\\Leftrightarrow\\Gamma>4/3$．$\\Gamma=4/3$ では $M$ が $\\rho_c$ によらず，中立安定．\n(2) $E'(x)=a(1+3\\varepsilon)x^{3\\varepsilon}-b-2cx=0$，$E''(x)=3\\varepsilon a(1+3\\varepsilon)x^{3\\varepsilon-1}-2c=0$．第2式に $x$ を掛けると $a(1+3\\varepsilon)x^{3\\varepsilon}=2cx/(3\\varepsilon)$．第1式に代入して $\\dfrac{2cx}{3\\varepsilon}=b+2cx$，すなわち\n\\[ x_{\\rm crit}=\\frac{3\\varepsilon b}{2c(1-3\\varepsilon)}. \\]\n$x<x_{\\rm crit}$（低密度）側では $E''>0$ で安定，$x>x_{\\rm crit}$ で $E''<0$ となり不安定（相対論補正 $-cx^2$ が高密度で効く）．\n(3) $\\varepsilon$ の1次で $x_{\\rm crit}=\\dfrac{3\\varepsilon b}{2c}=\\dfrac{3\\varepsilon\\mathcal B c_{\\rm L}^2}{2\\mathcal C GM^{2/3}}$．一方 $\\dfrac{GM}{Rc_{\\rm L}^2}=\\dfrac{GM^{2/3}\\rho_c^{1/3}}{\\lambda c_{\\rm L}^2}=\\dfrac{GM^{2/3}x}{\\lambda c_{\\rm L}^2}$．安定条件 $x<x_{\\rm crit}$ は\n\\[ \\frac{GM}{Rc_{\\rm L}^2}<\\frac{3\\varepsilon\\mathcal B}{2\\mathcal C\\lambda}\\iff \\Gamma-\\frac43>\\frac{2\\mathcal C\\lambda}{3\\mathcal B}\\frac{GM}{Rc_{\\rm L}^2}. \\]\nよって $\\kappa=\\dfrac{2\\mathcal C\\lambda}{3\\mathcal B}=\\dfrac{2\\times12.06\\times0.648}{3\\times2.315}\\approx2.25$．$GM/(Rc_{\\rm L}^2)=10^{-3}$ なら $\\Gamma>1.3333+0.00225\\approx1.3356$．一般相対論は「$\\Gamma=4/3$ でちょうど中立」というニュートン的境界を，わずかに硬い側へずらし，非常に弱い重力の星でも $\\Gamma\\simeq4/3$ に近い星（超相対論的電子が支える白色矮星や大質量星）を不安定にする．"
+   }
+  ],
+  "idea": {
+   "tex": "ニュートン力学で中立な $\\Gamma=4/3$ に対し，GR補正 $-cx^2$ が臨界 $\\Gamma$ を $4/3+\\kappa GM/Rc^2$ に押し上げる．平衡と $E''=0$ を同時に解くと臨界密度が厳密に出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "TOV",
+   "星の安定性",
+   "断熱指数",
+   "ポリトロープ",
+   "ポストニュートン"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
    "origin": "derived",
    "rights": "unverified"
   },

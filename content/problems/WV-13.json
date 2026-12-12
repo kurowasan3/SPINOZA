@@ -356,6 +356,55 @@
   }
  },
  {
+  "id": "WV-02-093",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 1,
+  "minutes": 20,
+  "theme": "中央のばねだけ異なる2質点の基準振動",
+  "topic": "中央のばねだけ異なる2質点の基準振動",
+  "statement": {
+   "tex": "壁―$k$―$m$―$k'$―$m$―$k$―壁 の系を考える．\n\\begin{enumerate}\n\\item 運動方程式を書け．\n\\item 基準振動数とモードを求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $m\\ddot x_1=-kx_1-k'(x_1-x_2)$ 等　(2) 同位相 $\\sqrt{k/m}$，逆位相 $\\sqrt{(k+2k')/m}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 同位相では中央のばねが伸びない．"
+   }
+  ],
+  "idea": {
+   "tex": "対称性から基準振動の形が決まり，各モードで効くばねがわかる．原題の等しいばねを，中央だけ変えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "基準振動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "WV-02-009",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -2302,6 +2351,2332 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-094",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "打撃された三原子分子のモード配分",
+  "topic": "打撃された三原子分子のモード配分",
+  "statement": {
+   "tex": "直線状の対称三原子分子を，両端の原子（質量 $m_A$）と中央の原子（質量 $m_B$）が，ばね定数 $k$ の2本のばねでつながれた系とみなす．運動は分子軸（$x$ 方向）に限る．$M=2m_A+m_B$ とする．すべての原子が平衡位置で静止しているとき，$t=0$ に左端の原子に撃力を与え，運動量 $p$ を与えた．\n\\begin{enumerate}\n\\item 与えたエネルギーが，重心並進・対称伸縮・反対称伸縮の3つのモードにどのような比率で配分されるか求めよ．\n\\item 中央の原子の速度 $v_B(t)$ を求め，中央の原子は一度も後退しない（$v_B\\ge0$）ことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 並進：対称：反対称 $=\\dfrac{m_A}{M}:\\dfrac12:\\dfrac{m_B}{2M}$．　(2) $v_B(t)=\\dfrac pM(1-\\cos\\omega_at)\\ge0$，$\\omega_a^2=\\dfrac k{m_A}\\left(1+\\dfrac{2m_A}{m_B}\\right)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "質量行列 $\\mathsf M=\\mathrm{diag}(m_A,m_B,m_A)$．基準モードは\n並進 $u_0=(1,1,1)$（$\\omega=0$），対称伸縮 $u_1=(1,0,-1)$（$\\omega_s^2=k/m_A$），反対称伸縮 $u_2=(1,-2m_A/m_B,1)$（$\\omega_a^2=(k/m_A)(1+2m_A/m_B)$）．\n(1) 初速度 $\\boldsymbol v=(v_0,0,0)$，$v_0=p/m_A$．モード $j$ への運動エネルギーの配分は $\\dfrac{(u_j^{\\rm T}\\mathsf M\\boldsymbol v)^2/(u_j^{\\rm T}\\mathsf Mu_j)}{\\boldsymbol v^{\\rm T}\\mathsf M\\boldsymbol v}$．どれも $u_j^{\\rm T}\\mathsf M\\boldsymbol v=m_Av_0$，$\\boldsymbol v^{\\rm T}\\mathsf M\\boldsymbol v=m_Av_0^2$，ノルムは $u_0:M$，$u_1:2m_A$，$u_2:2m_A+4m_A^2/m_B=2m_AM/m_B$．よって比率は\n\\[ \\frac{m_A}{M},\\qquad\\frac12,\\qquad\\frac{m_B}{2M}\\qquad(\\text{和は}1). \\]\n（初期変位は0なので，各モードのエネルギーは初めの運動エネルギーそのもの．）\n(2) 初期変位0なので $\\dot{\\boldsymbol x}(t)=\\sum_jc_ju_j\\cos\\omega_jt$，$c_j=u_j^{\\rm T}\\mathsf M\\boldsymbol v/(u_j^{\\rm T}\\mathsf Mu_j)$．中央成分は $u_1$ で0，$c_0=p/M$，$c_2\\cdot(-2m_A/m_B)=\\dfrac{pm_B}{2m_AM}\\cdot\\left(-\\dfrac{2m_A}{m_B}\\right)=-\\dfrac pM$．したがって\n\\[ v_B(t)=\\frac pM\\left(1-\\cos\\omega_at\\right)\\ge0 . \\]\n中央の原子は周期 $2\\pi/\\omega_a$ ごとに一瞬止まりながら，前進のみを続ける．"
+   }
+  ],
+  "idea": {
+   "tex": "端を叩くとエネルギーの半分は必ず対称伸縮に入る．中央原子は対称伸縮に参加しないため，その速度は並進と反対称モードの単一振動数の和となり，後退しない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "基準振動",
+   "三原子分子",
+   "モード分解",
+   "エネルギー配分",
+   "撃力"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-095",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "駆動されたばね鎖の反共振と黄金比",
+  "topic": "駆動されたばね鎖の反共振と黄金比",
+  "statement": {
+   "tex": "なめらかな水平面上に質量 $m$ のブロック1, 2, 3 が一列に並び，1–2 間と 2–3 間がばね定数 $k=m\\omega_0^2$ のばねでつながれている（両端は自由）．ブロック1に外力 $F(t)=fm\\cos\\omega t$ を加える．以下では駆動角振動数 $\\omega$ で振動する特解（強制振動解）$x_i=X_i\\cos\\omega t$ を考える．\n\\begin{enumerate}\n\\item 駆動されているブロック1の振幅 $X_1$ が0になる $\\omega$ をすべて求めよ．\n\\item そのときのブロック2の振幅 $X_2$ と比 $X_3/X_2$ を求め，物理的に解釈せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega^2=\\dfrac{3\\mp\\sqrt5}{2}\\omega_0^2$．　(2) どちらでも $X_2=-f/\\omega_0^2$．$X_3/X_2=\\dfrac{1+\\sqrt5}2$（低い方），$-\\dfrac{\\sqrt5-1}2$（高い方）．ブロック1を固定したときの2, 3の固有振動と一致し，ばね1–2の力が外力を打ち消す．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$w=\\omega^2/\\omega_0^2$ とし，$x_i=X_i\\cos\\omega t$ を運動方程式に代入すると\n\\[ (1-w)X_1-X_2=f/\\omega_0^2,\\qquad -X_1+(2-w)X_2-X_3=0,\\qquad -X_2+(1-w)X_3=0 . \\]\n(1) $X_1=0$ とすると第1式から $X_2=-f/\\omega_0^2\\ne0$，第3式から $X_3=X_2/(1-w)$，第2式から $(2-w)(1-w)=1$，すなわち $w^2-3w+1=0$，$w=(3\\mp\\sqrt5)/2$．\n(2) $X_2=-f/\\omega_0^2$（外力と逆位相）．$X_3/X_2=1/(1-w)=2-w$ より，$w=(3-\\sqrt5)/2$ で $(1+\\sqrt5)/2$（黄金比，同位相），$w=(3+\\sqrt5)/2$ で $-(\\sqrt5-1)/2$．\n解釈：$X_1=0$ のときブロック2, 3はブロック1を壁とみなした2質点系（ばね2本）として振動しており，その固有角振動数 $\\omega^2=\\omega_0^2(3\\mp\\sqrt5)/2$ がちょうど駆動角振動数に一致している．このときばね1–2がブロック1に及ぼす力 $kX_2\\cos\\omega t=-fm\\cos\\omega t$ が外力を正確に打ち消すので，ブロック1は動かない（反共振，動吸振器の原理）．"
+   }
+  ],
+  "idea": {
+   "tex": "駆動点の反共振は「駆動点を固定した残りの系」の固有振動数で起こる．3質点鎖では残りの2質点系の振動比として黄金比が現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "強制振動",
+   "反共振",
+   "基準振動",
+   "動吸振器",
+   "黄金比"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-096",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "直交レール上の粒子と調和引力",
+  "topic": "直交レール上の粒子と調和引力",
+  "statement": {
+   "tex": "$xy$ 平面内に3つの粒子がある．粒子1（質量 $\\mu$）は $x$ 軸上だけを，粒子2（質量 $\\mu$）は $y$ 軸上だけを摩擦なく動ける．粒子3（質量 $M$）は平面内を自由に動ける．粒子間には距離に比例する引力（ポテンシャル $\\frac{K}{2}|\\boldsymbol r_i-\\boldsymbol r_j|^2$）がはたらき，結合定数は粒子1-2間が $K_a$，粒子3と粒子1，粒子3と粒子2の間がともに $K_b$ である．粒子同士はすり抜けられるとする．\n\\begin{enumerate}\n\\item 位置エネルギーを $x_1,y_2,(x_3,y_3)$ で書き，系の運動が互いに独立な2つの同じ形の部分系に分かれることを示せ．\n\\item 固有角振動数をすべて求めよ（各々の縮退度も答えよ）．2粒子が同じ直線上を動く場合と異なり，振動数ゼロのモードが存在しない理由を述べよ．\n\\item $\\mu=M=m$，$K_a=K_b=K$ のとき，粒子3が原点を中心とする半径 $\\rho$ の等速円運動をする解が存在することを示し，その角速度（2通り）と，それぞれの場合の粒子1の運動を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $V=V(x_1,x_3)+V(y_2,y_3)$，各部分は $\\frac{K_a}{2}u^2+\\frac{K_b}{2}[(u-w)^2+w^2]$ の形　(2) $\\omega^2=\\dfrac{(K_a+K_b)M+2K_b\\mu\\pm\\sqrt{[(K_a+K_b)M+2K_b\\mu]^2-4\\mu M(2K_aK_b+K_b^2)}}{2\\mu M}$，各2重縮退．レールが並進対称性を破るためゼロモードなし．　(3) $\\omega=\\sqrt{K/m}$ で $x_1=\\rho\\cos\\omega t$（粒子3の $x$ と同位相），$\\omega=\\sqrt{3K/m}$ で $x_1=-\\rho\\cos\\omega t$（逆位相）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $\\boldsymbol r_1=(x_1,0)$，$\\boldsymbol r_2=(0,y_2)$，$\\boldsymbol r_3=(x_3,y_3)$ より\n\\[ V=\\frac{K_a}{2}(x_1^2+y_2^2)+\\frac{K_b}{2}\\left[(x_1-x_3)^2+y_3^2+x_3^2+(y_2-y_3)^2\\right] \\]\n\\[ =\\underbrace{\\frac{K_a}{2}x_1^2+\\frac{K_b}{2}[(x_1-x_3)^2+x_3^2]}_{(x_1,x_3)}+\\underbrace{\\frac{K_a}{2}y_2^2+\\frac{K_b}{2}[(y_2-y_3)^2+y_3^2]}_{(y_2,y_3)}. \\]\n運動エネルギーも $\\frac{\\mu}{2}\\dot x_1^2+\\frac M2\\dot x_3^2$ と $\\frac\\mu2\\dot y_2^2+\\frac M2\\dot y_3^2$ に分かれ，両部分は同じ形．\n\\item 1つの部分系の運動方程式は $\\mu\\ddot u=-(K_a+K_b)u+K_bw$，$M\\ddot w=K_bu-2K_bw$．$\\det\\begin{pmatrix}K_a+K_b-\\mu\\omega^2&-K_b\\\\-K_b&2K_b-M\\omega^2\\end{pmatrix}=0$ より\n\\[ \\mu M\\omega^4-[(K_a+K_b)M+2K_b\\mu]\\omega^2+2K_aK_b+K_b^2=0 \\]\nで答えの2根を得る．もう一方の部分系が同じ振動数を与えるので各々2重縮退．定数項 $2K_aK_b+K_b^2>0$ なので $\\omega=0$ の根はない：粒子1が $x$ 軸に，粒子2が $y$ 軸に拘束されているため，系全体を平行移動するとレールから外れてしまい，並進の自由度（ゼロモード）が存在しない．\n\\item $\\mu=M=m$，$K_a=K_b=K$ では $\\omega^4-4\\frac Km\\omega^2+3\\frac{K^2}{m^2}=0$，$\\omega^2=K/m,\\,3K/m$．固有ベクトルは $(u,w)\\propto(1,1)$（$K/m$）と $(1,-1)$（$3K/m$）．縮退した $x$ 系と $y$ 系を位相 $90^\\circ$ ずらして重ねると\n\\[ (x_3,y_3)=\\rho(\\cos\\omega t,\\sin\\omega t),\\quad x_1=\\pm\\rho\\cos\\omega t,\\quad y_2=\\pm\\rho\\sin\\omega t \\]\nが厳密解となり，粒子3は半径 $\\rho$ の等速円運動をする．$\\omega=\\sqrt{K/m}$ では粒子1は振幅 $\\rho$ で粒子3の $x$ 座標と同位相に，$\\omega=\\sqrt{3K/m}$ では逆位相に振動する．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "調和引力では座標成分ごとに分離でき，直交レールでは $x$ 系と $y$ 系が同形となって縮退し，その重ね合わせで円運動解が作れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "調和力",
+   "縮退",
+   "ゼロモード",
+   "拘束",
+   "基準振動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-097",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "質量の異なる連成振り子のエネルギー移動",
+  "topic": "質量の異なる連成振り子のエネルギー移動",
+  "statement": {
+   "tex": "長さ $l$ の質量の無視できる棒の先に質量 $m_1$，$m_2$ のおもりをつけた2つの振り子が，同じ高さの支点から吊るされている．両方の棒の，支点から距離 $h$ の点どうしを，ばね定数 $k$ の軽いばねで結ぶ．ばねは両振り子が鉛直のとき自然長であり，運動は同一鉛直面内の微小振動とする．振れ角を $\\theta_1,\\theta_2$，重力加速度を $g$ とする．\n\\begin{enumerate}\n\\item 固有角振動数と固有モードを求めよ．\n\\item $t=0$ で $\\theta_1=0$，$\\theta_2=\\Theta$，両者静止から放す．$\\theta_1(t),\\theta_2(t)$ を求めよ．\n\\item 結合が弱い（$kh^2\\ll m_ig l$）とき，振り子1が受け取るエネルギーの最大値は全エネルギーの何倍か．質量が等しいときだけエネルギーが完全に移ることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_1=\\sqrt{g/l}$（$\\theta_1=\\theta_2$），$\\omega_2=\\sqrt{\\dfrac gl+\\dfrac{kh^2}{l^2}\\left(\\dfrac1{m_1}+\\dfrac1{m_2}\\right)}$（$m_1\\theta_1+m_2\\theta_2=0$）　(2) $\\theta_1=\\dfrac{m_2\\Theta}{m_1+m_2}(\\cos\\omega_1t-\\cos\\omega_2t)$，$\\theta_2=\\dfrac{\\Theta}{m_1+m_2}(m_2\\cos\\omega_1t+m_1\\cos\\omega_2t)$　(3) $\\dfrac{4m_1m_2}{(m_1+m_2)^2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\[ T=\\tfrac12l^2(m_1\\dot\\theta_1^2+m_2\\dot\\theta_2^2),\\quad V=\\tfrac12m_1gl\\theta_1^2+\\tfrac12m_2gl\\theta_2^2+\\tfrac12kh^2(\\theta_1-\\theta_2)^2. \\]\n\\begin{enumerate}\n\\item 運動方程式 $m_1l^2\\ddot\\theta_1=-m_1gl\\theta_1-kh^2(\\theta_1-\\theta_2)$，$m_2l^2\\ddot\\theta_2=-m_2gl\\theta_2+kh^2(\\theta_1-\\theta_2)$．$\\theta_1=\\theta_2$ ならばねは伸びず，各振り子は $\\omega_1^2=g/l$ で振動（同位相モード）．2式を足すと $l^2(m_1\\ddot\\theta_1+m_2\\ddot\\theta_2)=-gl(m_1\\theta_1+m_2\\theta_2)$ なので，もう一方のモードは「重心が動かない」$m_1\\theta_1+m_2\\theta_2=0$．このとき $\\theta_1-\\theta_2=\\theta_1(1+m_1/m_2)$ から\n\\[ \\omega_2^2=\\frac gl+\\frac{kh^2}{l^2}\\left(\\frac1{m_1}+\\frac1{m_2}\\right). \\]\n\\item $(0,\\Theta)=a(1,1)+b(m_2,-m_1)$ より $b=-\\Theta/(m_1+m_2)$，$a=m_2\\Theta/(m_1+m_2)$．初速度0なので各モードは $\\cos$ で振動し，答えの式を得る．\n\\item 弱結合では $\\omega_2-\\omega_1\\equiv\\delta\\ll\\omega_1$ で，$\\theta_1=\\dfrac{2m_2\\Theta}{m_1+m_2}\\sin\\frac{\\delta t}{2}\\sin\\bar\\omega t$．包絡線の最大振幅 $\\dfrac{2m_2\\Theta}{m_1+m_2}$ のとき振り子1のエネルギーは（ばねのエネルギーは無視できる）\n\\[ E_1=\\frac12m_1gl\\left(\\frac{2m_2\\Theta}{m_1+m_2}\\right)^2,\\qquad E=\\frac12m_2gl\\Theta^2 \\]\nより $E_1/E=\\dfrac{4m_1m_2}{(m_1+m_2)^2}\\le1$．等号は $m_1=m_2$ のときのみ．これは質量 $m_2$ の粒子が静止した $m_1$ に1次元弾性衝突したときに渡す運動エネルギーの割合と同じ式である．時刻は $t=\\pi/\\delta$．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "質量が異なる連成振り子では第2モードが「重心静止」条件で決まり，うなりによるエネルギー移動率が弾性衝突と同じ $4m_1m_2/(m_1+m_2)^2$ になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連成振り子",
+   "基準振動",
+   "うなり",
+   "エネルギー移動",
+   "弾性衝突"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-098",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "容量結合 LC 回路と力学的類推",
+  "topic": "容量結合 LC 回路と力学的類推",
+  "statement": {
+   "tex": "インダクタ $L$ とコンデンサ $C$ からなる2つの回路ループが，共通の枝にある結合コンデンサ $C_c$ を共有している．ループ1，2の閉路電荷を $q_1,q_2$ とすると，$C_c$ に蓄えられる電荷は $q_1-q_2$ である．抵抗は無視する．\n\\begin{enumerate}\n\\item $q_1,q_2$ の運動方程式を書き，対応する力学系（質点とばね）を，$L,C,C_c$ が何に対応するかを明示して述べよ．\n\\item 基準振動の角振動数 $\\omega_1,\\omega_2$ を求めよ．\n\\item $L=10$ mH，$C=1.0\\ \\mu$F，$C_c=20\\ \\mu$F とする．$t=0$ でループ1のコンデンサ $C$ だけに電荷 $Q_0$ があり（$q_1=Q_0,q_2=0$），電流が $0$ のとき，エネルギーがほぼ完全にループ2へ移るまでの時間を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L\\ddot q_1+\\dfrac{q_1}{C}+\\dfrac{q_1-q_2}{C_c}=0$（$1\\leftrightarrow2$ も同様）．$L\\leftrightarrow$ 質量，$1/C\\leftrightarrow$ 壁とつなぐばね定数，$1/C_c\\leftrightarrow$ 結合ばね定数．\n(2) $\\omega_1=\\dfrac{1}{\\sqrt{LC}}$，$\\omega_2=\\sqrt{\\dfrac1L\\left(\\dfrac1C+\\dfrac2{C_c}\\right)}$．\n(3) $\\pi/(\\omega_2-\\omega_1)\\approx6.4$ ms．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ループ1を一周するキルヒホッフの電圧則：$L\\ddot q_1+q_1/C+(q_1-q_2)/C_c=0$．ループ2も同様に $L\\ddot q_2+q_2/C+(q_2-q_1)/C_c=0$．\nこれは質量 $m$ の2つの質点がそれぞればね定数 $k$ で壁につながれ，互いに結合ばね $k_c$ でつながれた系 $m\\ddot x_1+kx_1+k_c(x_1-x_2)=0$ と同形で，$L\\leftrightarrow m$，$1/C\\leftrightarrow k$，$1/C_c\\leftrightarrow k_c$，$q\\leftrightarrow x$，電流 $\\leftrightarrow$ 速度．\n\n(2) 和 $S=q_1+q_2$：$L\\ddot S+S/C=0$ より $\\omega_1=1/\\sqrt{LC}$（結合コンデンサに電荷が流れないモード）．\n差 $D=q_1-q_2$：$L\\ddot D+D/C+2D/C_c=0$ より $\\omega_2=\\sqrt{(1/C+2/C_c)/L}$．\n\n(3) $\\omega_1=1/\\sqrt{10^{-2}\\times10^{-6}}=1.000\\times10^4$ rad/s，$\\omega_2=\\sqrt{(10^6+10^5)/10^{-2}}=1.0488\\times10^4$ rad/s．\n初期条件 $S(0)=D(0)=Q_0$，速度 $0$ より $S=Q_0\\cos\\omega_1t$，$D=Q_0\\cos\\omega_2t$．\n\\[ q_1=Q_0\\cos\\bar\\omega t\\cos\\frac{\\Delta\\omega}{2}t,\\qquad q_2=Q_0\\sin\\bar\\omega t\\sin\\frac{\\Delta\\omega}{2}t \\]\n（$\\bar\\omega=(\\omega_1+\\omega_2)/2$，$\\Delta\\omega=\\omega_2-\\omega_1$）．ループ1の振幅が $0$ になるのは $\\Delta\\omega\\,t/2=\\pi/2$，すなわち\n\\[ t=\\frac{\\pi}{\\omega_2-\\omega_1}=\\frac{\\pi}{488}\\approx6.4\\times10^{-3}\\ \\mathrm s. \\]\n（$C_c$ 自体にもエネルギーが少し残るため「ほぼ」完全な移動であり，結合が弱い $C_c\\gg C$ ほど完全に近い．）"
+   }
+  ],
+  "idea": {
+   "tex": "LC 回路と質点・ばね系の対応を連成系に拡張し，結合コンデンサ＝結合ばねとしてうなりによるエネルギー移動を求める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "LC回路",
+   "連成振動",
+   "基準振動",
+   "うなり",
+   "力学的類推"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-099",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "振動数比2となるばね定数の設計",
+  "topic": "振動数比2となるばね定数の設計",
+  "statement": {
+   "tex": "天井からばね A（定数 $K_A$），質量 $m_1$，ばね B（定数 $K_B$），質量 $m_2$，ばね C（定数 $K_C$）を順に鉛直につなぎ，ばね C の下端を床に固定する．質量は鉛直方向にのみ動く．$m_1=2.0\\ \\mathrm{kg}$，$m_2=1.0\\ \\mathrm{kg}$，$K_A=6.0\\ \\mathrm{N/m}$，$K_C=3.0\\ \\mathrm{N/m}$ とする．\n\\begin{enumerate}\n\\item つり合いからの変位 $x_1,x_2$（下向き正）の運動方程式を書き，基準振動数の 2 乗の和と積を $K_B$ で表せ．\n\\item 二つの基準振動数の比がちょうど $2$ になる $K_B$ を求め，そのときの基準振動数と基準モードを求めよ．\n\\item (2) の系で $x_1(0)=-0.010\\ \\mathrm m$，$x_2(0)=0$，初速度 $0$ とする．$x_1(t),x_2(t)$ を求め，運動が周期的であることとその周期を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 和 $=6+\\dfrac32K_B$，積 $=\\dfrac{18+9K_B}{2}$（$K_B$ は N/m 単位の数値，和は $\\mathrm{s^{-2}}$，積は $\\mathrm{s^{-4}}$）　(2) $K_B=6.0\\ \\mathrm{N/m}$，$\\omega_1=\\sqrt3$，$\\omega_2=2\\sqrt3\\ \\mathrm{rad/s}$，モード $(1,1)$，$(1,-2)$　(3) $x_1=-\\frac{2}{300}\\cos\\sqrt3t-\\frac1{300}\\cos2\\sqrt3t$，$x_2=-\\frac{2}{300}\\cos\\sqrt3t+\\frac{2}{300}\\cos2\\sqrt3t$（m），周期 $2\\pi/\\sqrt3\\approx3.63\\ \\mathrm s$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 重力はつり合いをずらすだけなので\n\\[ m_1\\ddot x_1=-(K_A+K_B)x_1+K_Bx_2,\\qquad m_2\\ddot x_2=K_Bx_1-(K_B+K_C)x_2. \\]\n$\\ddot{\\boldsymbol x}=-A\\boldsymbol x$，$A=\\begin{pmatrix}(6+K_B)/2&-K_B/2\\\\-K_B&3+K_B\\end{pmatrix}$．基準振動数の 2 乗は $A$ の固有値で，和 $=\\mathrm{tr}A=\\frac{6+K_B}{2}+3+K_B$，積 $=\\det A=\\frac{(6+K_B)(3+K_B)-K_B^2}{2}=\\frac{18+9K_B}{2}$．\n(2) $\\omega_2=2\\omega_1$ なら固有値は $\\lambda,4\\lambda$ で $(\\mathrm{tr}A)^2/\\det A=25/4$．$\\mathrm{tr}A=6+\\frac32K_B$ より\n\\[ 4\\left(6+\\tfrac32K_B\\right)^2=\\frac{25(18+9K_B)}{2}\\iff144+72K_B+9K_B^2=225+112.5K_B\\iff K_B^2-4.5K_B-9=0. \\]\nよって $K_B=(4.5+7.5)/2=6\\ \\mathrm{N/m}$（正の根）．このとき $A=\\begin{pmatrix}6&-3\\\\-6&9\\end{pmatrix}$，固有値 $3,12$，$\\omega_1=\\sqrt3$，$\\omega_2=2\\sqrt3\\ \\mathrm{rad/s}$．モードは $\\lambda=3$ で $(1,1)$（ばね B は伸び縮みしない），$\\lambda=12$ で $(1,-2)$．\n(3) 初速 0 なので $\\boldsymbol x=a(1,1)\\cos\\sqrt3t+b'(1,-2)\\cos2\\sqrt3t$．$a+b'=-0.01$，$a-2b'=0$ より $a=-0.02/3$，$b'=-0.01/3$．\n$x_1=-\\frac{2}{300}\\cos\\sqrt3t-\\frac{1}{300}\\cos2\\sqrt3t$，$x_2=-\\frac2{300}\\cos\\sqrt3t+\\frac2{300}\\cos2\\sqrt3t$．振動数比が整数なので運動は周期 $2\\pi/\\sqrt3\\approx3.63\\ \\mathrm s$ で厳密に繰り返す．"
+   }
+  ],
+  "idea": {
+   "tex": "基準振動数比が有理数になるよう結合ばねを設計する逆問題で，固有値の和と積の関係 (trA)^2/detA=25/4 を使う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "基準振動",
+   "逆問題",
+   "固有値"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-100",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 30,
+  "theme": "二重振り子の振動数比を整数にする質量比",
+  "topic": "二重振り子の振動数比を整数にする質量比",
+  "statement": {
+   "tex": "天井の支点から長さ $L$ の軽い棒で質量 $M_1$ のおもりを吊るし，そのおもりからさらに長さ $L$ の軽い棒で質量 $M_2$ のおもりを吊るした二重振り子が，鉛直面内で微小振動する．上下の棒の鉛直からの角度を $\\theta_1,\\theta_2$，$\\omega_0^2=g/L$，$\\alpha=M_2/M_1$ とする．\n\\begin{enumerate}\n\\item 微小振動の基準角振動数 $\\omega_\\pm$ が $\\omega_\\pm^2=\\omega_0^2(1+\\alpha)\\left(1\\pm\\sqrt{\\dfrac{\\alpha}{1+\\alpha}}\\right)$ となることを示せ．\n\\item 振動数比 $\\omega_+/\\omega_-$ がちょうど $2$ および $3$ となる $\\alpha$ をそれぞれ求めよ．比は 1 より大きい任意の値をとれることも示せ．\n\\item $\\alpha$ が (2) で比 $2$ を与える値のとき，各基準モードの振幅比 $\\theta_2/\\theta_1$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) 比2：$\\alpha=9/16$，比3：$\\alpha=16/9$；一般に比 $r$ を与えるのは $\\alpha=\\left(\\dfrac{r^2-1}{2r}\\right)^2$　(3) $\\omega_-$：$\\theta_2/\\theta_1=5/3$，$\\omega_+$：$-5/3$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 下のおもりの水平変位は $L(\\theta_1+\\theta_2)$．2 次までで\n\\[ T=\\frac12M_1L^2\\dot\\theta_1^2+\\frac12M_2L^2(\\dot\\theta_1+\\dot\\theta_2)^2,\\quad V=\\frac12(M_1+M_2)gL\\theta_1^2+\\frac12M_2gL\\theta_2^2. \\]\n$M_1L^2$ で割ると質量行列 $\\mathsf M=\\begin{pmatrix}1+\\alpha&\\alpha\\\\\\alpha&\\alpha\\end{pmatrix}$，剛性行列 $\\mathsf K=\\omega_0^2\\begin{pmatrix}1+\\alpha&0\\\\0&\\alpha\\end{pmatrix}$．$\\det(\\mathsf K-\\omega^2\\mathsf M)=0$：\n\\[ \\alpha(1+\\alpha)(\\omega_0^2-\\omega^2)^2-\\alpha^2\\omega^4=0\\iff(1+\\alpha)(\\omega_0^2-\\omega^2)^2=\\alpha\\omega^4. \\]\nよって $\\omega_0^2-\\omega^2=\\mp\\sqrt{\\frac{\\alpha}{1+\\alpha}}\\omega^2$．整理すると $\\omega^2=\\omega_0^2/(1\\mp s)$，$s=\\sqrt{\\alpha/(1+\\alpha)}$．$1/(1\\mp s)=(1\\pm s)/(1-s^2)=(1+\\alpha)(1\\pm s)$ より示された．\n(2) $r^2=\\omega_+^2/\\omega_-^2=\\frac{1+s}{1-s}$，すなわち $s=\\frac{r^2-1}{r^2+1}$．$s$ は $\\alpha$ に対し $0$ から $1$ へ単調に増えるので $r$ は $1$ から $\\infty$ の任意の値をとる．$\\alpha=s^2/(1-s^2)=\\left(\\frac{r^2-1}{2r}\\right)^2$．$r=2$：$s=3/5$，$\\frac{\\alpha}{1+\\alpha}=\\frac9{25}$，$\\alpha=\\frac{9}{16}$．$r=3$：$s=4/5$，$\\frac{\\alpha}{1+\\alpha}=\\frac{16}{25}$，$\\alpha=\\frac{16}{9}$．\n(3) $\\alpha=9/16$：$\\omega_-^2=\\frac{25}{16}\\cdot\\frac25\\omega_0^2=\\frac58\\omega_0^2$，$\\omega_+^2=\\frac52\\omega_0^2$．第 1 行 $(1+\\alpha)(\\omega_0^2-\\omega^2)\\theta_1-\\alpha\\omega^2\\theta_2=0$ より\n$\\omega_-$：$\\frac{25}{16}\\cdot\\frac38\\theta_1=\\frac9{16}\\cdot\\frac58\\theta_2$，$\\theta_2/\\theta_1=5/3$（同位相）．$\\omega_+$：$\\frac{25}{16}\\cdot(-\\frac32)\\theta_1=\\frac9{16}\\cdot\\frac52\\theta_2$，$\\theta_2/\\theta_1=-5/3$（逆位相）．一般に $\\theta_2/\\theta_1=\\pm\\sqrt{(1+\\alpha)/\\alpha}$．"
+   }
+  ],
+  "idea": {
+   "tex": "二重振り子の振動数比が s=√(α/(1+α)) のみで決まることを使い，整数比（周期運動）を与える質量比を逆算する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "二重振り子",
+   "基準振動",
+   "質量比",
+   "逆問題"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-101",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "円環上の不等質量3体の基準振動",
+  "topic": "円環上の不等質量3体の基準振動",
+  "statement": {
+   "tex": "滑らかな大きな水平円環に沿って 3 個のビーズが動ける．ビーズ 1, 2 の質量は $m$，ビーズ 3 の質量は $M$ で，隣り合うビーズ同士（1-2，2-3，3-1）はばね定数 $k$ の同一のばねでつながれている．円環は十分大きく曲率は無視でき，平衡位置からの円周方向の変位を $x_1,x_2,x_3$ とする．\n\\begin{enumerate}\n\\item 運動方程式を書き，基準角振動数をすべて求めよ．\n\\item 各基準モードの振幅比を求め，振動しない解の物理的意味を述べよ．\n\\item $M\\to\\infty$ と $M\\to0$ の極限で基準振動数がどうなるか，物理的に解釈せよ．$M=m$ のときの縮退についても述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega^2=0,\\ \\dfrac{3k}{m},\\ \\dfrac{k}{m}+\\dfrac{2k}{M}$　(2) $(1,1,1)$（一様回転），$(1,-1,0)$，$(1,1,-2m/M)$　(3) $M\\to\\infty$：$3k/m$ と $k/m$；$M\\to0$：第3モードが発散，$M=m$ で $3k/m$ が二重縮退"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $m\\ddot x_1=k(x_2-x_1)+k(x_3-x_1)$，$m\\ddot x_2=k(x_1-x_2)+k(x_3-x_2)$，$M\\ddot x_3=k(x_1-x_3)+k(x_2-x_3)$．$x_j\\propto e^{-i\\omega t}$ として\n\\[ \\det\\begin{pmatrix}2k-m\\omega^2&-k&-k\\\\-k&2k-m\\omega^2&-k\\\\-k&-k&2k-M\\omega^2\\end{pmatrix}=-\\omega^2(3k-m\\omega^2)\\left[Mk+2mk-mM\\omega^2\\right]=0. \\]\nよって $\\omega^2=0$，$3k/m$，$k/m+2k/M$．\n(2) $\\omega=0$：$(1,1,1)$．全体が円環に沿って一様に回る（並進）運動で，ばねが伸びないので復元力がない．全角運動量（円周方向の運動量）保存に対応し，等速運動 $x_j=vt$ も解となる．\n$\\omega^2=3k/m$：$(1,-1,0)$．ビーズ 3 は静止し，1 と 2 が逆向きに動く．\n$\\omega^2=k/m+2k/M$：$x_1=x_2$ で，運動量保存 $2mx_1+Mx_3=0$ から $(1,1,-2m/M)$．\n(3) $M\\to\\infty$：第 3 モードは $k/m$．ビーズ 3 が壁になり，1 と 2 が一緒に動くと 1-2 間のばねは伸びず，各ビーズは壁につながるばね 1 本で振動する．$(1,-1,0)$ モードは $3k/m$ のまま．$M\\to0$：第 3 モードの振動数は $\\sqrt{2k/M}\\to\\infty$．質量のないビーズは瞬時につり合い位置に追従する．$M=m$ では $3k/m$ が二重に縮退し，$(1,-1,0)$ と $(1,1,-2)$ の任意の線形結合が基準モードとなる（3 回対称性による）．"
+   }
+  ],
+  "idea": {
+   "tex": "円環上の系では並進に対応するゼロモードが必ず現れ，対称性を1つ破る不等質量によって縮退が解ける様子と両極限を調べる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "ゼロモード",
+   "縮退",
+   "対称性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-102",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "上の質点が静止する反共振（動吸振器）",
+  "topic": "上の質点が静止する反共振（動吸振器）",
+  "statement": {
+   "tex": "鉛直に振動する支持台からばね（定数 $k$）で質量 $m$ の物体 1 を吊るし，物体 1 からさらに同じばねで同じ質量 $m$ の物体 2 を吊るす．支持台の変位は $h(t)=A\\cos\\omega t$，物体のつり合いからの変位を $y_1,y_2$（下向き正），$\\omega_0^2=k/m$ とし，減衰は無視する．\n\\begin{enumerate}\n\\item 定常状態の振幅 $Y_1,Y_2$（$y_j=Y_j\\cos\\omega t$）を求めよ．\n\\item 支持台が振動しているにもかかわらず物体 1 が静止する駆動角振動数を求め，そのとき物体 2 の振幅と位相を答えよ．このとき物体 1 に働く力がつり合う理由を説明せよ．\n\\item 振幅が発散する振動数（非駆動系の基準振動数）を求め，$\\omega\\to0$ での $Y_1,Y_2$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $Y_1=\\dfrac{A\\omega_0^2(\\omega_0^2-\\omega^2)}{\\omega^4-3\\omega_0^2\\omega^2+\\omega_0^4}$，$Y_2=\\dfrac{A\\omega_0^4}{\\omega^4-3\\omega_0^2\\omega^2+\\omega_0^4}$　(2) $\\omega=\\omega_0$；$Y_2=-A$（逆位相，振幅 $A$）　(3) $\\omega=\\dfrac{\\sqrt5\\mp1}{2}\\omega_0$；$\\omega\\to0$ で $Y_1=Y_2=A$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $m\\ddot y_1=-k(y_1-h)+k(y_2-y_1)$，$m\\ddot y_2=-k(y_2-y_1)$．$y_j=Y_j\\cos\\omega t$ を代入：\n\\[ (2\\omega_0^2-\\omega^2)Y_1-\\omega_0^2Y_2=\\omega_0^2A,\\qquad -\\omega_0^2Y_1+(\\omega_0^2-\\omega^2)Y_2=0. \\]\n行列式 $D=(2\\omega_0^2-\\omega^2)(\\omega_0^2-\\omega^2)-\\omega_0^4=\\omega^4-3\\omega_0^2\\omega^2+\\omega_0^4$．クラメルの公式から\n$Y_1=A\\omega_0^2(\\omega_0^2-\\omega^2)/D$，$Y_2=A\\omega_0^4/D$．\n(2) $Y_1=0\\iff\\omega=\\omega_0$．このとき $D=1-3+1=-1$（$\\omega_0^4$ 単位）で $Y_2=-A$．物体 1 には上のばねから $k(h-y_1)=kA\\cos\\omega t$，下のばねから $k(y_2-y_1)=-kA\\cos\\omega t$ が働き，打ち消し合う．物体 2 と下のばねが自身の固有振動数 $\\sqrt{k/m}$ で共振し，支持台からの力をちょうど打ち消す力を物体 1 に及ぼす（動吸振器の原理）．\n(3) $D=0$：$\\omega^2=\\frac{3\\mp\\sqrt5}{2}\\omega_0^2$，すなわち $\\omega=\\frac{\\sqrt5\\mp1}{2}\\omega_0\\approx0.618\\omega_0,\\ 1.618\\omega_0$．$\\omega\\to0$ では $D\\to\\omega_0^4$ で $Y_1=Y_2=A$（全体が支持台と一緒に動く）．"
+   }
+  ],
+  "idea": {
+   "tex": "駆動された2自由度系で，下の質点系の固有振動数において上の質点が完全に静止する反共振（動吸振器）を導く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "強制振動",
+   "反共振",
+   "動吸振器",
+   "基準振動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-103",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 30,
+  "theme": "ビーズ付き弦と連続弦・節の現れる駆動",
+  "topic": "ビーズ付き弦と連続弦・節の現れる駆動",
+  "statement": {
+   "tex": "長さ $3a$ の質量の無視できる弦に，質量 $m$ のビーズ 2 個を間隔 $a$ で取り付ける（左端からビーズ 1，ビーズ 2）．弦は張力 $T$ で張られ，滑らかな水平面上でビーズは弦に垂直な方向（$y$ 方向）に微小振動する．左端は固定．\n\\begin{enumerate}\n\\item 右端も固定したとき，基準角振動数を求めよ．また同じ全質量 $2m$ を一様に分布させた長さ $3a$ の連続弦の最低 2 つの角振動数と比較し，比を数値で求めよ．\n\\item 右端を $y=\\Delta\\cos\\omega t$ で駆動する．ビーズの定常振幅 $Y_1,Y_2$ を求めよ．\n\\item 駆動端に隣り合うビーズ 2 が静止する（節になる）駆動角振動数を求め，そのときのビーズ 1 の振幅を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_1^2=\\dfrac{T}{ma}$，$\\omega_2^2=\\dfrac{3T}{ma}$；連続弦 $\\omega_n=\\dfrac{n\\pi}{\\sqrt6}\\sqrt{\\dfrac{T}{ma}}$，比 $\\omega_1^{\\rm cont}/\\omega_1\\approx1.28$，$\\omega_2^{\\rm cont}/\\omega_2\\approx1.48$　(2) $Y_1=\\dfrac{\\Delta}{(W-1)(W-3)}$，$Y_2=-\\dfrac{\\Delta(W-2)}{(W-1)(W-3)}$（$W=ma\\omega^2/T$）　(3) $\\omega=\\sqrt{2T/(ma)}$，$Y_1=-\\Delta$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 微小変位で $m\\ddot y_1=\\frac Ta(-2y_1+y_2)$，$m\\ddot y_2=\\frac Ta(y_1-2y_2+y_R)$（$y_R$ は右端，固定なら 0）．$W=ma\\omega^2/T$ とおくと固有値問題 $\\begin{pmatrix}2&-1\\\\-1&2\\end{pmatrix}$ の固有値 $W=1,3$．$\\omega_1^2=T/(ma)$（同相 $(1,1)$），$\\omega_2^2=3T/(ma)$（逆相 $(1,-1)$）．\n連続弦：線密度 $\\mu=2m/(3a)$，$\\omega_n=\\frac{n\\pi}{3a}\\sqrt{T/\\mu}=\\frac{n\\pi}{3a}\\sqrt{\\frac{3aT}{2m}}=\\frac{n\\pi}{\\sqrt6}\\sqrt{\\frac{T}{ma}}$．比は $\\pi/\\sqrt6\\approx1.28$，$2\\pi/(\\sqrt6\\sqrt3)=2\\pi/\\sqrt{18}\\approx1.48$．質量が点に集中すると振動数が下がり，高次ほど離散化の影響が大きい（一般に $\\omega_n=2\\sqrt{T/(ma)}\\sin\\frac{n\\pi}{2(N+1)}$）．\n(2) $y_j=Y_j\\cos\\omega t$，$y_R=\\Delta\\cos\\omega t$ を代入：$(2-W)Y_1-Y_2=0$，$-Y_1+(2-W)Y_2=\\Delta$．行列式 $(2-W)^2-1=(W-1)(W-3)$．\n\\[ Y_1=\\frac{\\Delta}{(W-1)(W-3)},\\qquad Y_2=\\frac{(2-W)\\Delta}{(W-1)(W-3)}. \\]\n(3) $Y_2=0\\iff W=2$，すなわち $\\omega=\\sqrt{2T/(ma)}$．このとき $Y_1=\\Delta/(1\\cdot(-1))=-\\Delta$．ビーズ 2 は静止し，ビーズ 1 は駆動端と同じ振幅・逆位相で振動する．ビーズ 2 から左の部分（両端固定とみなせる 1 個のビーズ）の固有振動数 $\\sqrt{2T/(ma)}$ に一致しており，ビーズ 1 の弦の張力がビーズ 2 に及ぼす力が駆動端からの力をちょうど打ち消す．"
+   }
+  ],
+  "idea": {
+   "tex": "ビーズ付き弦を連続弦と比べて離散化による振動数低下を評価し，駆動時に駆動端隣のビーズが節になる振動数を見つける．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ビーズ付き弦",
+   "基準振動",
+   "連続極限",
+   "強制振動",
+   "節"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-104",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "固定端と自由端をもつビーズ列の基準振動",
+  "topic": "固定端と自由端をもつビーズ列の基準振動",
+  "statement": {
+   "tex": "質量 $m$ の $N$ 個のビーズが，張力 $T$ の質量の無視できる弦に間隔 $a$ で取り付けられ，弦に垂直な方向（$y$ 方向）にのみ微小振動する．ビーズの位置を $x_j=(j-\\tfrac12)a$ $(j=1,\\dots,N)$ とする．弦の左端は $x=0$ の壁に固定され，右端は $x=Na$ にある質量の無視できるリングにつながれている．リングは $y$ 方向に伸びた摩擦のない棒に沿って自由に滑る．\n\\begin{enumerate}\n\\item 右端のリングの効果は，仮想的なビーズ $j=N+1$ を置いて $A_{N+1}=A_N$ という条件を課すことで表せることを示せ．同様に左端の効果を $A_0$ と $A_1$ の関係で表せ．\n\\item 基準振動のモード形 $A_j$ と角振動数 $\\omega_n$ をすべて求めよ．\n\\item $N\\gg1$ のとき最低角振動数を求め，長さ $Na$，線密度 $m/a$ の連続弦で一端固定・他端自由の場合の基本振動と一致することを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $A_0=-A_1$，$A_{N+1}=A_N$．　(2) $A_j\\propto\\sin\\!\\big(k_n(j-\\tfrac12)a\\big)$，$k_n=\\dfrac{(2n-1)\\pi}{2Na}$，$\\omega_n=2\\sqrt{\\dfrac{T}{ma}}\\sin\\dfrac{(2n-1)\\pi}{4N}$ $(n=1,\\dots,N)$．　(3) $\\omega_1\\simeq\\dfrac{\\pi}{2Na}\\sqrt{\\dfrac{Ta}{m}}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) リングは質量ゼロなので，リングにはたらく $y$ 方向の力 $-T\\,(y_{\\rm ring}-y_N)/(a/2)$ は常にゼロでなければならず，$y_{\\rm ring}=y_N$．したがって最後の区間は水平で，ビーズ $N$ が右から受ける力はゼロ．これは距離 $a$ に変位 $A_{N+1}=A_N$ の仮想ビーズを置いた場合の力 $T(A_{N+1}-A_N)/a=0$ と同じである．左端では，ビーズ1 が壁から受ける力は $-T A_1/(a/2)=-2TA_1/a$．仮想ビーズ $A_0$ を距離 $a$ に置いたときの力 $T(A_0-A_1)/a$ がこれに等しい条件から $A_0=-A_1$．\n(2) 内部の運動方程式 $m\\ddot y_j=\\frac{T}{a}(y_{j+1}-2y_j+y_{j-1})$ に $y_j=A_j\\cos\\omega t$，$A_j=\\sin(k(j-\\tfrac12)a)$ を代入すると\n\\[\\omega^2=\\frac{2T}{ma}(1-\\cos ka)=\\frac{4T}{ma}\\sin^2\\frac{ka}{2}.\\]\n$A_0=\\sin(-ka/2)=-A_1$ は自動的に満たされる．右端条件 $\\sin(k(N+\\tfrac12)a)=\\sin(k(N-\\tfrac12)a)$ は $2\\cos(kNa)\\sin(ka/2)=0$ を与え，$\\sin(ka/2)\\ne0$ より $kNa=(n-\\tfrac12)\\pi$．$n=1,\\dots,N$ で独立なモードが $N$ 個得られ，\n\\[\\omega_n=2\\sqrt{\\frac{T}{ma}}\\sin\\frac{(2n-1)\\pi}{4N}.\\]\n(3) $N\\gg1$ で $\\sin x\\simeq x$ より $\\omega_1\\simeq2\\sqrt{T/(ma)}\\cdot\\pi/(4N)=\\frac{\\pi}{2Na}\\sqrt{T/(m/a)}$．連続弦（長さ $\\ell=Na$，波速 $v=\\sqrt{T/(m/a)}$）の一端固定・他端自由の基本振動 $k\\ell=\\pi/2$ による $\\omega=\\pi v/(2\\ell)$ と一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "自由端（質量ゼロのリング）は仮想ビーズの「鏡像（同符号）」，固定端は「反鏡像（逆符号）」で表され，波数の量子化が $(n-\\tfrac12)\\pi/(Na)$ になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ビーズ列",
+   "境界条件",
+   "基準振動",
+   "自由端",
+   "固定端",
+   "分散関係"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-105",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "対称性による3連ねじれ振り子の分類",
+  "topic": "対称性による3連ねじれ振り子の分類",
+  "statement": {
+   "tex": "同じ慣性モーメント $I$ の円板が3枚，それぞれ天井からねじれ定数 $\\kappa$ のワイヤーで吊るされ，鉛直軸まわりにねじれ振動する．隣り合う円板（1と2，2と3）はねじれ定数 $\\kappa_c$ のワイヤーで結ばれている．回転角を $\\theta_1,\\theta_2,\\theta_3$ とする．\n\\begin{enumerate}\n\\item 入れ替え $1\\leftrightarrow3$ の対称性を用いて，3つの基準振動のモードベクトルと角振動数を求めよ．\n\\item 中央の円板だけを慣性モーメント $I'$，吊りワイヤーのねじれ定数 $\\kappa'$ のものに取り替えた．$I',\\kappa'$ によらず角振動数が変わらないモードはどれか．また，3枚がそろって回る $(1,1,1)$ モードが残るための条件を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(1,0,-1)$：$\\omega^2=(\\kappa+\\kappa_c)/I$；$(1,1,1)$：$\\omega^2=\\kappa/I$；$(1,-2,1)$：$\\omega^2=(\\kappa+3\\kappa_c)/I$．　(2) 反対称モード $(1,0,-1)$（$\\omega^2=(\\kappa+\\kappa_c)/I$ のまま）．$(1,1,1)$ が残る条件は $\\kappa'/I'=\\kappa/I$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 運動方程式は\n\\[I\\ddot\\theta_1=-\\kappa\\theta_1-\\kappa_c(\\theta_1-\\theta_2),\\ I\\ddot\\theta_2=-\\kappa\\theta_2-\\kappa_c(2\\theta_2-\\theta_1-\\theta_3),\\ I\\ddot\\theta_3=-\\kappa\\theta_3-\\kappa_c(\\theta_3-\\theta_2).\\]\n入れ替え演算子 $S$ と運動方程式の行列は可換なので，固有ベクトルは $S$ の固有値 $\\pm1$ で分類できる．\n・$S=-1$：$(a,0,-a)$ に限られる（中央は自分自身に移るので 0）．円板1の式から $I\\omega^2=\\kappa+\\kappa_c$．\n・$S=+1$：$(a,b,a)$．$I\\omega^2a=(\\kappa+\\kappa_c)a-\\kappa_c b$，$I\\omega^2b=(\\kappa+2\\kappa_c)b-2\\kappa_c a$．行列 $\\begin{pmatrix}\\kappa+\\kappa_c&-\\kappa_c\\\\-2\\kappa_c&\\kappa+2\\kappa_c\\end{pmatrix}$ の固有値は $\\kappa$（$a=b$）と $\\kappa+3\\kappa_c$（$b=-2a$）．\n(2) 中央を取り替えても $1\\leftrightarrow3$ 対称性は保たれる．反対称モードでは $\\theta_2\\equiv0$ なので中央円板は静止し，その慣性モーメントも吊りワイヤーも運動に関与しない．円板2の式は $\\kappa_c(\\theta_1+\\theta_3)=0$ で自動的に成り立つ．よって $\\omega^2=(\\kappa+\\kappa_c)/I$ は不変．$(1,1,1)$ では結合ワイヤーがねじれないので，各円板が単独で同じ角振動数をもつこと，すなわち $\\kappa/I=\\kappa'/I'$ が必要十分．"
+   }
+  ],
+  "idea": {
+   "tex": "対称性演算子と可換なら固有モードは対称・反対称に分かれる．反対称モードでは対称軸上の要素が静止するので，その要素の性質に依存しない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "ねじれ振り子",
+   "対称性",
+   "基準振動",
+   "固有ベクトル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-106",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 30,
+  "theme": "質量比1:2:1の3体連成振動",
+  "topic": "質量比1:2:1の3体連成振動",
+  "statement": {
+   "tex": "一直線上で，左の壁―ばね―質量 $m$―ばね―質量 $2m$―ばね―質量 $m$―ばね―右の壁 の順に並んだ系がある．4 本のばねはすべて定数 $k$ で，つり合いの位置で自然長とする．質量の変位を左から $x_1,x_2,x_3$ とし，直線方向の運動だけを考える．\n\\begin{enumerate}\n\\item 運動方程式を $\\ddot{\\boldsymbol x}=-A\\boldsymbol x$ の形に書き，行列 $A$ を求めよ．\n\\item 基準振動数と基準モードをすべて求めよ．\n\\item 時刻 0 に中央の質量だけを $x_2=x_0$ だけずらし，すべて静かに放す．$x_1(t)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $A=\\frac km\\begin{pmatrix}2&-1&0\\\\-1/2&1&-1/2\\\\0&-1&2\\end{pmatrix}$ (2) $\\omega^2=\\frac{3\\mp\\sqrt5}{2}\\frac km$（モード $(1,\\frac{1\\pm\\sqrt5}{2},1)$），$\\omega^2=\\frac{2k}{m}$（モード $(1,0,-1)$） (3) $x_1=\\frac{x_0}{\\sqrt5}(\\cos\\omega_-t-\\cos\\omega_+t)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $m\\ddot x_1=-2kx_1+kx_2$，$2m\\ddot x_2=kx_1-2kx_2+kx_3$，$m\\ddot x_3=kx_2-2kx_3$．よって\n\\[ A=\\frac km\\begin{pmatrix}2&-1&0\\\\-\\tfrac12&1&-\\tfrac12\\\\0&-1&2\\end{pmatrix}. \\]\n\n(2) 反対称モード $(1,0,-1)$：中央は力がつり合って静止し，$\\omega^2=2k/m$．\n対称モード $(1,r,1)$：$u=m\\omega^2/k$ として 1 行目から $(2-u)=r$，2 行目から $(1-u)r=1$．$(2-u)(1-u)=1$ より $u^2-3u+1=0$，$u=\\dfrac{3\\mp\\sqrt5}{2}$．$r=2-u=\\dfrac{1\\pm\\sqrt5}{2}$．\n・$\\omega_-^2=\\dfrac{3-\\sqrt5}{2}\\dfrac km$：モード $(1,\\varphi,1)$，$\\varphi=\\frac{1+\\sqrt5}{2}$（黄金比）．\n・$\\omega_+^2=\\dfrac{3+\\sqrt5}{2}\\dfrac km$：モード $(1,-1/\\varphi,1)$．\n\n(3) 初期条件は左右対称なので反対称モードは励起されない．$\\boldsymbol x(t)=c_-(1,\\varphi,1)\\cos\\omega_-t+c_+(1,-1/\\varphi,1)\\cos\\omega_+t$．$t=0$：$c_-+c_+=0$，$c_-\\varphi-c_+/\\varphi=x_0$．$c_+=-c_-$ を代入して $c_-(\\varphi+1/\\varphi)=x_0$，$\\varphi+1/\\varphi=\\sqrt5$ より $c_-=x_0/\\sqrt5$．よって\n\\[ x_1(t)=\\frac{x_0}{\\sqrt5}(\\cos\\omega_-t-\\cos\\omega_+t). \\]"
+   }
+  ],
+  "idea": {
+   "tex": "対称性でモードを分離し，対称部分の2次方程式から黄金比の振幅比が現れる．初期条件の対称性で反対称モードは励起されない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "基準モード",
+   "固有値問題",
+   "対称性",
+   "黄金比"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-107",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "縮退した2振動子の弱結合とうなり",
+  "topic": "縮退した2振動子の弱結合とうなり",
+  "statement": {
+   "tex": "壁–ばね（ばね定数 $2k$）–物体A（質量 $2m$）–弱いばね（ばね定数 $\\kappa$，$\\kappa\\ll k$）–物体B（質量 $m$）–ばね（ばね定数 $k$）–壁，の順に一直線につながった系がある．つり合いの位置からの変位を $x_A,x_B$ とし，運動は直線上に限る．$t=0$ で $x_A=0$，$x_B=A_0$ とし，静かに放す．\n\\begin{enumerate}\n\\item 基準振動の角振動数 $\\omega_1<\\omega_2$ と，それぞれのモードの振幅比 $x_A:x_B$ を求めよ．\n\\item $x_A(t)$，$x_B(t)$ を求めよ．\n\\item 結合が弱いとき，$|x_A|$ の最大値と，そのときの $x_B$ の振動の包絡線の振幅を求めよ．また，Bの振動エネルギーのうちAに移りうる最大の割合（$\\kappa\\to0$ の極限）を求め，Bが完全に止まることがあるか答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_1=\\sqrt{k/m}$（$1:1$），$\\omega_2=\\sqrt{k/m+3\\kappa/(2m)}$（$1:-2$）．　(2) $x_A=\\frac{A_0}{3}(\\cos\\omega_1t-\\cos\\omega_2t)$，$x_B=\\frac{A_0}{3}\\cos\\omega_1t+\\frac{2A_0}{3}\\cos\\omega_2t$．　(3) $|x_A|_{\\max}=2A_0/3$，そのときBの振幅 $A_0/3$．最大移行割合 $8/9$，Bは完全には止まらない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 運動方程式は\n\\[ 2m\\ddot x_A=-2kx_A-\\kappa(x_A-x_B),\\qquad m\\ddot x_B=-kx_B-\\kappa(x_B-x_A). \\]\n$x=Xe^{i\\omega t}$ とおき $\\lambda=\\omega^2$ とすると，行列 $M^{-1}K=\\begin{pmatrix}(2k+\\kappa)/2m & -\\kappa/2m\\\\ -\\kappa/m & (k+\\kappa)/m\\end{pmatrix}$ の固有値問題．$x_A=x_B$ ならばつなぎのばねは伸びず，A，Bとも $\\omega^2=k/m$ で振動するので $\\lambda_1=k/m$（固有ベクトル $(1,1)$）．トレースは $2k/m+3\\kappa/(2m)$ なので $\\lambda_2=k/m+3\\kappa/(2m)$．このとき第1式から $(\\kappa/2m-3\\kappa/2m)X_A=\\kappa X_B/(2m)$，すなわち $X_B=-2X_A$．\nポイントは，A，Bそれぞれ単独の固有角振動数 $\\sqrt{2k/2m}$，$\\sqrt{k/m}$ が等しい（縮退している）ことである．\n\n(2) 静止から放すので $x=c_1(1,1)\\cos\\omega_1t+c_2(1,-2)\\cos\\omega_2t$．初期条件 $c_1+c_2=0$，$c_1-2c_2=A_0$ より $c_1=A_0/3$，$c_2=-A_0/3$．よって\n\\[ x_A=\\frac{A_0}{3}(\\cos\\omega_1t-\\cos\\omega_2t),\\qquad x_B=\\frac{A_0}{3}\\cos\\omega_1t+\\frac{2A_0}{3}\\cos\\omega_2t. \\]\n\n(3) $\\Delta\\omega=\\omega_2-\\omega_1\\ll\\omega_1$．$x_A=\\frac{2A_0}{3}\\sin\\frac{\\Delta\\omega t}{2}\\sin\\bar\\omega t$ なので $|x_A|$ の最大値は $2A_0/3$（$t^*=\\pi/\\Delta\\omega$ 付近）．このとき2つの成分は逆位相になり，$x_B$ の包絡線振幅は $\\frac{2A_0}{3}-\\frac{A_0}{3}=\\frac{A_0}{3}$．\n弱結合極限でのエネルギーは，Aについて $\\frac12(2k)(2A_0/3)^2=\\frac{4}{9}kA_0^2$，初期のBのエネルギー $\\frac12kA_0^2$ に対する比は $\\frac{8}{9}$．質量が異なると2モードの「重み」が $1:2$ になり，振幅の打ち消しが不完全になるので，Bの振幅は $A_0/3$ より小さくならず，完全には止まらない（等質量・等ばねの対称な連成振り子での完全なエネルギー移行と対照的）．"
+   }
+  ],
+  "idea": {
+   "tex": "単独の固有振動数が縮退していても質量が異なると基準モードの重みが非対称になり，弱結合でのエネルギー移行は完全にならず 8/9 で頭打ちになる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "基準振動",
+   "うなり",
+   "エネルギー移行",
+   "弱結合"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-108",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "弦上の2ビーズと周期運動の設計",
+  "topic": "弦上の2ビーズと周期運動の設計",
+  "statement": {
+   "tex": "張力 $T$ で両端を固定された長さ $5L$ の質量の無視できる弦に，同じ質量 $m$ のビーズ2個が取り付けられ，弦は左から長さ $s$，$u$，$s$ の3区間に分けられている（$2s+u=5L$）．重力は無視し，弦に垂直な方向の微小振動を考える．\n\\begin{enumerate}\n\\item 基準振動の角振動数 $\\omega_s$（対称モード）と $\\omega_a$（反対称モード）を $s,u$ で表せ．\n\\item $\\omega_a=3\\omega_s$ となるように $s,u$ を定めよ．\n\\item (2) の配置で，$t=0$ に左のビーズを平衡位置，右のビーズを変位 $A$ に保ち静かに放す．左のビーズの変位 $y_1(t)$ を求め，その最大値と，運動全体の周期を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_s^2=\\dfrac{T}{ms}$，$\\omega_a^2=\\dfrac{T}{ms}+\\dfrac{2T}{mu}$．　(2) $s=\\dfrac{20L}{9}$，$u=\\dfrac{5L}{9}$．　(3) $y_1=\\frac{A}{2}(\\cos\\omega_st-\\cos3\\omega_st)$，最大値 $\\dfrac{4A}{3\\sqrt3}\\approx0.770A$，周期 $2\\pi/\\omega_s$（$\\omega_s=\\frac{3}{2}\\sqrt{\\frac{T}{5mL}}$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 微小振動では各区間の張力の横成分は $T\\times$（傾き）．\n\\[ m\\ddot y_1=-\\frac{T}{s}y_1-\\frac{T}{u}(y_1-y_2),\\qquad m\\ddot y_2=-\\frac{T}{s}y_2-\\frac{T}{u}(y_2-y_1). \\]\n左右対称なので $y_1=y_2$（中央区間が伸びない）で $\\omega_s^2=T/(ms)$，$y_1=-y_2$ で $\\omega_a^2=T/(ms)+2T/(mu)$．\n\n(2) $\\omega_a^2/\\omega_s^2=1+2s/u=9$ より $s=4u$．$2s+u=9u=5L$ から $u=5L/9$，$s=20L/9$．このとき $\\omega_s^2=\\frac{9T}{20mL}$．\n\n(3) $y_1=c_s\\cos\\omega_st+c_a\\cos\\omega_at$，$y_2=c_s\\cos\\omega_st-c_a\\cos\\omega_at$．初期条件 $c_s+c_a=0$，$c_s-c_a=A$ から $c_s=A/2$，$c_a=-A/2$．\n\\[ y_1=\\frac{A}{2}(\\cos\\omega_st-\\cos3\\omega_st)=\\frac{A}{2}\\cdot4\\cos\\omega_st\\sin^2\\omega_st=2A\\cos\\phi(1-\\cos^2\\phi),\\quad\\phi=\\omega_st. \\]\n$c=\\cos\\phi$ について $2A(c-c^3)$ を最大化：$1-3c^2=0$，$c=1/\\sqrt3$ で最大値 $2A\\cdot\\frac{1}{\\sqrt3}\\cdot\\frac23=\\frac{4A}{3\\sqrt3}\\approx0.770A$．\n振動数比が整数 $3$ なので運動は厳密に周期的で，全体の周期は $2\\pi/\\omega_s=\\frac{4\\pi}{3}\\sqrt{\\frac{5mL}{T}}$．比が無理数（例えば等区間）のときは準周期的になり，初期状態に厳密には戻らない．"
+   }
+  ],
+  "idea": {
+   "tex": "ビーズ位置を設計して基準振動数比を整数にすると運動が周期的になる．エネルギーの片寄りの最大値を三角関数の多項式の最大化で求める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $s$：20L/9 ; $u$：5L/9\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "基準振動",
+   "弦とビーズ",
+   "周期運動",
+   "対称性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-109",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "質量の異なる直線3原子分子の基準振動と赤外活性",
+  "topic": "質量の異なる直線3原子分子の基準振動と赤外活性",
+  "statement": {
+   "tex": "直線状の対称な3原子分子 O–C–O を，$x$ 軸上に並んだ3つの質点（両端の質量 $m$，中央の質量 $M$）が，隣どうしばね定数 $k$ のばねで結ばれた系とみなす．運動は $x$ 方向に限り，各原子の平衡位置からの変位を $x_1,x_2,x_3$（中央が $x_2$）とする．中央の原子は電荷 $+2q$，両端の原子はそれぞれ電荷 $-q$ をもつ．\n\\begin{enumerate}\n\\item 基準振動の角振動数をすべて求め，それぞれの変位パターンを答えよ．\n\\item 系を量子化する．双極子モーメント $d=-qx_1+2qx_2-qx_3$ について，振動の基底状態と，各モードを1量子だけ励起した状態との行列要素を求めよ．光を吸収できる（赤外活性な）モードはどれか．\n\\item 2つの伸縮振動の角振動数の比 $r=\\omega_{\\rm a}/\\omega_{\\rm s}$（$\\omega_{\\rm a}>\\omega_{\\rm s}$）が測定されたとする．このモデルで $M/m$ を $r$ で表せ．$r=\\sqrt3$ のときの $M/m$ を求め，$r\\to1$ の極限が何を意味するかを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega=0$（全体の並進），$\\omega_{\\rm s}=\\sqrt{k/m}$（中央静止・両端が逆向き），$\\omega_{\\rm a}=\\sqrt{k(2m+M)/(mM)}$（両端が同じ向き・中央が逆向き，重心静止）．　(2) 対称伸縮と並進では $0$．反対称伸縮では $|\\langle1|d|0\\rangle|=2q\\sqrt{\\hbar/(2\\mu\\omega_{\\rm a})}$，$\\mu=2mM/(2m+M)$．赤外活性なのは反対称伸縮のみ．　(3) $M/m=2/(r^2-1)$．$r=\\sqrt3$ なら $M=m$．$r\\to1$ は $M\\to\\infty$（中央原子が固定され，両端が独立に同じ振動数で振動する）に対応する．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 運動方程式 $m\\ddot x_1=-k(x_1-x_2)$，$M\\ddot x_2=-k(2x_2-x_1-x_3)$，$m\\ddot x_3=-k(x_3-x_2)$．$x_i\\propto e^{-i\\omega t}$ とおき $\\det(K-\\omega^2\\mathcal M)=0$ を解くと\n\\[ \\omega^2\\Bigl(\\omega^2-\\frac km\\Bigr)\\Bigl(\\omega^2-\\frac{k(2m+M)}{mM}\\Bigr)=0. \\]\n・$\\omega=0$：$x_1=x_2=x_3$（並進）．\n・$\\omega_{\\rm s}^2=k/m$：$x_2=0$，$x_1=-x_3$（中央の原子は動かず，ばねは中央原子に固定されたのと同じ）．\n・$\\omega_{\\rm a}$：$x_1=x_3=u$，$x_2=v$ で重心静止 $2mu+Mv=0$．相対座標 $s=v-u$ を使うと $u=-Ms/(2m+M)$，$v=2ms/(2m+M)$，運動エネルギー $\\tfrac12\\mu\\dot s^2$（$\\mu=2mM/(2m+M)$），ポテンシャル $\\tfrac k2[(u-v)^2+(v-u)^2]=ks^2$ なので $\\omega_{\\rm a}^2=2k/\\mu=k(2m+M)/(mM)$．\n(2) 並進では $d=(-q+2q-q)X=0$（中性）．対称伸縮では $x_2=0,\\ x_1=-x_3$ より $d=-q(x_1+x_3)=0$．よってこれらのモードの量子を1つ増やす行列要素は 0．反対称伸縮では $d=-2qu+2qv=2qs$ で，$s$ は質量 $\\mu$・角振動数 $\\omega_{\\rm a}$ の調和振動子の座標なので $s=\\sqrt{\\hbar/(2\\mu\\omega_{\\rm a})}(b+b^\\dagger)$．よって\n\\[ \\langle1_{\\rm a}|d|0\\rangle=2q\\sqrt{\\frac{\\hbar}{2\\mu\\omega_{\\rm a}}}. \\]\n双極子遷移で光を吸収できるのは反対称伸縮だけである（対称伸縮は双極子を変えないので赤外不活性）．\n(3) $r^2=\\omega_{\\rm a}^2/\\omega_{\\rm s}^2=(2m+M)/M=1+2m/M$ より $M/m=2/(r^2-1)$．$r=\\sqrt3$ で $M/m=1$．$r\\to1$ は $M/m\\to\\infty$：中央原子が無限に重く静止し，両端の原子がそれぞれ固定点につながれた同じ振動子になるので2つの伸縮振動が縮退する．"
+   }
+  ],
+  "idea": {
+   "tex": "重心運動を除いた相対座標で反対称モードの換算質量が $2mM/(2m+M)$ になり，電荷分布の対称性から双極子と結合するのはこのモードだけになる．振動数比から質量比を逆算できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "基準振動",
+   "換算質量",
+   "選択則",
+   "赤外活性",
+   "CO2",
+   "調和振動子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-110",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "二重振り子の基準振動の逆問題",
+  "topic": "二重振り子の基準振動の逆問題",
+  "statement": {
+   "tex": "鉛直面内で振動する二重振り子を考える．上端は固定され，長さ $l$ の質量の無視できる棒の先に質量 $m_1$，さらにそこから長さ $l$ の棒の先に質量 $m_2$ がついている．鉛直下向きからの各棒の角度を $\\theta_1,\\theta_2$ とし，重力加速度を $g$ とする．\n\\begin{enumerate}\n\\item ラグランジアンを書き，微小振動の運動方程式を $q=m_2/m_1$ を用いて書け．\n\\item 2 つの基準振動の角振動数 $\\omega_\\pm$ を $q$ の関数として求めよ．\n\\item $\\omega_+/\\omega_-=2$ となるように質量比 $q$ を選びたい．$q$ と，そのときの $\\omega_\\pm$ および各基準振動の振幅比 $\\theta_1:\\theta_2$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(2) $\\omega_\\pm^2=\\frac gl\\left[(1+q)\\pm\\sqrt{q(1+q)}\\right]$ (3) $q=9/16$，$\\omega_-^2=\\frac{5g}{8l}$（$\\theta_1:\\theta_2=3:5$），$\\omega_+^2=\\frac{5g}{2l}$（$\\theta_1:\\theta_2=-3:5$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $T=\\frac12(m_1+m_2)l^2\\dot\\theta_1^2+\\frac12m_2l^2\\dot\\theta_2^2+m_2l^2\\dot\\theta_1\\dot\\theta_2\\cos(\\theta_1-\\theta_2)$，$V=-(m_1+m_2)gl\\cos\\theta_1-m_2gl\\cos\\theta_2$．微小振動では $m_1$ で割って\n\\[ (1+q)\\ddot\\theta_1+q\\ddot\\theta_2=-(1+q)\\frac gl\\theta_1,\\qquad \\ddot\\theta_1+\\ddot\\theta_2=-\\frac gl\\theta_2. \\]\n(2) $\\theta_i\\propto e^{i\\omega t}$，$W=\\omega^2l/g$ とおくと\n\\[ \\det\\begin{pmatrix}(1+q)(1-W)&-qW\\\\-qW&q(1-W)\\end{pmatrix}=0\\ \\Rightarrow\\ (1+q)(1-W)^2=qW^2. \\]\nよって $(1-W)\\sqrt{1+q}=\\pm\\sqrt q\\,W$ で，$W=\\dfrac{\\sqrt{1+q}}{\\sqrt{1+q}\\pm\\sqrt q}=(1+q)\\mp\\sqrt{q(1+q)}$．すなわち $\\omega_\\pm^2=\\frac gl[(1+q)\\pm\\sqrt{q(1+q)}]$．\n(3) $s=\\sqrt{q/(1+q)}$ とおくと $\\omega_+^2/\\omega_-^2=(1+s)/(1-s)=4$ より $s=3/5$，$q/(1+q)=9/25$，$q=9/16$．このとき $1+q=25/16$，$\\sqrt{q(1+q)}=15/16$ なので $\\omega_-^2=\\frac{10}{16}\\frac gl=\\frac{5g}{8l}$，$\\omega_+^2=\\frac{40}{16}\\frac gl=\\frac{5g}{2l}$．第 2 式 $(1-W)\\theta_2=W\\theta_1$ より振幅比は $\\theta_1/\\theta_2=(1-W)/W$：$W=5/8$ で $3/5$（同位相），$W=5/2$ で $-3/5$（逆位相）．\n$q\\to0$ では 2 つの振動数は $\\sqrt{g/l}$ に縮退し，$q\\to\\infty$ で比は無限大になるので，任意の比 $>1$ が実現できる．"
+   }
+  ],
+  "idea": {
+   "tex": "基準振動数を求める順問題を逆にし，指定した振動数比を実現する質量比を求める．縮退の極限と比の値域も読み取る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "二重振り子",
+   "基準振動",
+   "微小振動",
+   "逆問題",
+   "固有値問題"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-111",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 30,
+  "theme": "円周上の粒子環の基準振動と応答",
+  "topic": "円周上の粒子環の基準振動と応答",
+  "statement": {
+   "tex": "同じ質量 $m$ の $N$ 個の質点が半径 $a$ の円周上を動く．質点の角度を $\\theta_1,\\dots,\\theta_N$（反時計回りの順，$\\theta_{N+1}\\equiv\\theta_1+2\\pi$）とし，隣り合う質点の角度間隔 $\\alpha_j=\\theta_{j+1}-\\theta_j$ により位置エネルギー\n\\[ V=V_0\\sum_{j=1}^{N}e^{-2\\alpha_j} \\]\nをもつ．平衡は等間隔 $\\alpha_j=2\\pi/N$ である．\n\\begin{enumerate}\n\\item 一般の $N$ について基準振動数をすべて求めよ．\n\\item $N=4$ とする．平衡位置からのずれ $\\delta_j$ がすべて0の状態で，質点1にだけ角速度 $\\Omega_0$ を与えた．$\\delta_1(t)$ と，反対側の質点3の $\\delta_3(t)$ を求めよ．\n\\item (2)の運動は周期的か．また長時間後に各質点がどのように動くか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_k^2=\\frac{16V_0e^{-4\\pi/N}}{ma^2}\\sin^2\\frac{\\pi k}{N}$（$k=0,\\dots,N-1$）．　(2) $\\omega_1=\\sqrt{8V_0e^{-\\pi}/(ma^2)}$，$\\omega_2=\\sqrt2\\,\\omega_1$ として $\\delta_1=\\frac{\\Omega_0}{4}\\big[t+\\frac{2\\sin\\omega_1t}{\\omega_1}+\\frac{\\sin\\omega_2t}{\\omega_2}\\big]$，$\\delta_3=\\frac{\\Omega_0}{4}\\big[t-\\frac{2\\sin\\omega_1t}{\\omega_1}+\\frac{\\sin\\omega_2t}{\\omega_2}\\big]$．　(3) 非周期（準周期）．全体が角速度 $\\Omega_0/4$ で回りつつ振動する．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $U(\\alpha)=V_0e^{-2\\alpha}$，$U''(2\\pi/N)=4V_0e^{-4\\pi/N}\\equiv\\kappa$．ずれ $\\delta_j$ の2次までで $V\\simeq\\mathrm{const}+\\tfrac{\\kappa}{2}\\sum_j(\\delta_{j+1}-\\delta_j)^2$（1次の項は $\\sum_j(\\delta_{j+1}-\\delta_j)=0$ で消える）．運動方程式 $ma^2\\ddot\\delta_j=\\kappa(\\delta_{j+1}-2\\delta_j+\\delta_{j-1})$ に $\\delta_j\\propto e^{2\\pi ikj/N}e^{i\\omega t}$ を代入して\n\\[ \\omega_k^2=\\frac{2\\kappa}{ma^2}\\Big(1-\\cos\\frac{2\\pi k}{N}\\Big)=\\frac{4\\kappa}{ma^2}\\sin^2\\frac{\\pi k}{N}=\\frac{16V_0e^{-4\\pi/N}}{ma^2}\\sin^2\\frac{\\pi k}{N}. \\]\n$k=0$ は全体の回転（零モード）．\n\n(2) $N=4$：$\\kappa=4V_0e^{-\\pi}$，$\\omega_1^2=\\omega_3^2=2\\kappa/(ma^2)$，$\\omega_2^2=4\\kappa/(ma^2)$．初期条件 $\\delta_j(0)=0$，$\\dot\\delta_j(0)=\\Omega_0\\delta_{j1}$ をモード展開すると\n\\[ \\delta_j(t)=\\frac{\\Omega_0}{4}\\sum_{k=0}^{3}e^{2\\pi ik(j-1)/4}\\,\\frac{\\sin\\omega_kt}{\\omega_k}\\quad(\\omega_0\\text{ の項は }t). \\]\n$j=1$ ではすべての位相が1，$j=3$ では $e^{i\\pi k}=(-1)^k$ なので題意の式を得る．\n\n(3) $\\omega_2/\\omega_1=\\sqrt2$ は無理数なので運動は周期的にならず，振動部分は準周期的．零モードにより系全体は角速度 $\\Omega_0/4$（全角運動量 $ma^2\\Omega_0$ を4個で分け合う）で一様に回り続け，その上に2つの振動が重なる．"
+   }
+  ],
+  "idea": {
+   "tex": "環状鎖の分散関係 ω∝|sin(πk/N)|．単一粒子への撃力は零モード（剛体回転）と無理数比の振動に分かれる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "基準振動",
+   "環状鎖",
+   "分散関係",
+   "零モード",
+   "準周期"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-112",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "二重振り子の2:1内部共鳴となる質量比",
+  "topic": "二重振り子の2:1内部共鳴となる質量比",
+  "statement": {
+   "tex": "同じ長さ $l$ の糸で，上の質点 $m_1$ と下の質点 $m_2$ をつないだ平面二重振り子を考える．鉛直からの角度を $\\theta_1,\\theta_2$ とし，微小振動を考える．\n\\begin{enumerate}\n\\item 基準振動の角振動数を $m_1,m_2,l,g$ で表せ．$m_1=3m,\\ m_2=m$ ではどうなるか．\n\\item 2つの基準振動数の比がちょうど $2$ になる質量比 $m_2/m_1$ を求めよ．\n\\item (2)の場合について各基準モードの振幅比 $\\theta_2/\\theta_1$ を求め，モードの形を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_\\pm^2=\\frac{g}{l}\\frac{M\\pm\\sqrt{Mm_2}}{m_1}$（$M=m_1+m_2$）；$m_1=3m,m_2=m$ で $\\omega^2=2g/l,\\ 2g/(3l)$．　(2) $m_2/m_1=9/16$．　(3) $\\omega^2=5g/(8l)$ で $\\theta_2/\\theta_1=5/3$（同位相），$\\omega^2=5g/(2l)$ で $-5/3$（逆位相）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 2次までで $T=\\tfrac12[Ml^2\\dot\\theta_1^2+2m_2l^2\\dot\\theta_1\\dot\\theta_2+m_2l^2\\dot\\theta_2^2]$，$V=\\tfrac12[Mgl\\theta_1^2+m_2gl\\theta_2^2]$．$\\det(V-\\omega^2T)=0$：\n\\[ (Mgl-\\omega^2Ml^2)(m_2gl-\\omega^2m_2l^2)-\\omega^4m_2^2l^4=0 . \\]\n$x=\\omega^2l/g$ とおくと $M(1-x)^2=m_2x^2$，$1-x=\\pm\\sqrt{m_2/M}\\,x$．よって $x=\\frac{1}{1\\pm\\sqrt{m_2/M}}=\\frac{M\\mp\\sqrt{Mm_2}}{M-m_2}=\\frac{M\\mp\\sqrt{Mm_2}}{m_1}$．$m_1=3m,m_2=m$：$M=4m$，$\\sqrt{Mm_2}=2m$，$x=(4\\pm2)/3$，すなわち $\\omega^2=2g/l,\\ 2g/(3l)$．\n\n(2) $r=\\sqrt{m_2/M}$ とすると $\\omega_+^2/\\omega_-^2=\\frac{1+r}{1-r}=4$ より $r=3/5$，$m_2/M=9/25$，$m_2/m_1=9/16$．\n\n(3) $m_1=16\\mu,m_2=9\\mu$ とおくと $M=25\\mu$，$x=\\frac{25\\mp15}{16}=\\frac58,\\ \\frac52$．$(V-\\omega^2T)$ の第2行 $-xm_2\\theta_1+m_2(1-x)\\theta_2=0$ より $\\theta_2/\\theta_1=x/(1-x)$．$x=5/8$：$5/3$（同位相，低い方），$x=5/2$：$-5/3$（逆位相，高い方）．振動数比2の共鳴により，非線形項を通して2つのモード間でエネルギーのやり取りが起こりうる配置である．"
+   }
+  ],
+  "idea": {
+   "tex": "二重振り子の振動数比 (1+r)/(1−r), r=√(m2/M) を逆に解いて 2:1 共鳴の質量比 9/16 を得る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "二重振り子",
+   "基準振動",
+   "内部共鳴",
+   "固有値問題"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-113",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "同位体置換した直線3原子分子の基準振動",
+  "topic": "同位体置換した直線3原子分子の基準振動",
+  "statement": {
+   "tex": "直線状の3原子分子 A–C–B を考える．端の原子の質量を $m_1,m_2$，中央の原子の質量を $M$ とし，原子は分子軸方向にのみ動けるとする．隣り合う原子間のポテンシャルは平衡点近傍でばね定数 $b$ の調和ポテンシャルで近似し，端の原子同士の直接の相互作用は無視する．\n\\begin{enumerate}\n\\item 非零の基準角振動数 $\\omega_\\pm$ について\n\\[ \\omega_+^2+\\omega_-^2,\\qquad \\omega_+^2\\omega_-^2 \\]\nを $m_1,m_2,M,b$ で表せ．\n\\item $m_1=16u,\\ M=12u,\\ m_2=18u$（$u$ は質量の単位）のとき，$\\omega_\\pm$ を $\\sqrt{b/u}$ を単位として有効数字3桁で求めよ．\n\\item $m_1=m_2$ のときには中央の原子が静止する「対称伸縮」モードが存在する．$m_1\\ne m_2$ ではそのようなモードが存在しないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_+^2+\\omega_-^2=b\\left(\\frac1{m_1}+\\frac1{m_2}+\\frac2M\\right)$，$\\omega_+^2\\omega_-^2=\\frac{b^2(m_1+m_2+M)}{m_1m_2M}$ (2) $\\omega_+\\approx0.475\\sqrt{b/u}$，$\\omega_-\\approx0.243\\sqrt{b/u}$ (3) 証明（解説参照）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 変位を $x_1,x_0,x_2$（A, C, B）とすると運動方程式は\n\\[ m_1\\ddot x_1=-b(x_1-x_0),\\quad M\\ddot x_0=-b(x_0-x_1)-b(x_0-x_2),\\quad m_2\\ddot x_2=-b(x_2-x_0). \\]\n$x\\propto e^{i\\omega t}$ を代入し，$\\lambda=\\omega^2$ とおくと永年方程式は\n\\[ \\det\\begin{pmatrix} b-m_1\\lambda & -b & 0\\\\ -b & 2b-M\\lambda & -b\\\\ 0&-b& b-m_2\\lambda\\end{pmatrix}\n=-\\lambda\\left[m_1m_2M\\lambda^2-b\\lambda(Mm_1+Mm_2+2m_1m_2)+b^2(m_1+m_2+M)\\right]=0. \\]\n$\\lambda=0$ は並進．残りの2解について根と係数の関係から\n\\[ \\omega_+^2+\\omega_-^2=b\\,\\frac{Mm_1+Mm_2+2m_1m_2}{m_1m_2M}=b\\left(\\frac1{m_1}+\\frac1{m_2}+\\frac2M\\right),\\qquad\n\\omega_+^2\\omega_-^2=\\frac{b^2(m_1+m_2+M)}{m_1m_2M}. \\]\n(2) 単位 $b/u$ で，和 $=\\frac1{16}+\\frac1{18}+\\frac2{12}=0.28472$，積 $=\\frac{46}{16\\cdot18\\cdot12}=0.013310$．$\\lambda^2-0.28472\\lambda+0.013310=0$ を解いて $\\lambda_+=0.22577,\\ \\lambda_-=0.05895$，よって $\\omega_+=0.475\\sqrt{b/u},\\ \\omega_-=0.243\\sqrt{b/u}$．\n(3) $x_0=0$ のモードがあるとすると，中央原子の式から $b(x_1+x_2)=0$，すなわち $x_2=-x_1$．端の式から $\\omega^2=b/m_1=b/m_2$ が必要で，$m_1\\ne m_2$ と矛盾する（$x_1=x_2=0$ なら自明解）．したがって同位体置換すると両方の伸縮モードで中央原子が動く．なお $m_1=m_2=m$ では (1) は $\\omega^2=b/m$ と $b(1/m+2/M)$ を与え，既知の結果に一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "質量非対称化で対称性が崩れても，根と係数の関係で ω² の和と積が簡潔に書け，対称伸縮モードの消失が示せる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "基準振動",
+   "分子振動",
+   "永年方程式",
+   "同位体効果"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-114",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 30,
+  "theme": "壁につないだ三原子分子模型の基準振動",
+  "topic": "壁につないだ三原子分子模型の基準振動",
+  "statement": {
+   "tex": "質量 $m,M,m$ の3つの質点が直線上に並び，隣り合う質点はばね定数 $k$ のばねでつながれている．質点は直線上のみを動く．\n\\begin{enumerate}\n\\item 両端が自由な場合，2つの非零の基準角振動数の比 $r=\\omega_{\\rm a}/\\omega_{\\rm s}$（$\\omega_{\\rm s}$：中央の質点が静止するモード，$\\omega_{\\rm a}$：もう一方）を $M/m$ で表し，$r=1.9$ が観測されたとき $M/m$ を求めよ．\n\\item 次に，両端の質点をそれぞればね定数 $k'$ のばねで固定壁につなぐ．すべての基準角振動数を求めよ．$k'\\to0$ で (1) の結果に戻ることを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $r^2=1+2m/M$，$M/m=2/(r^2-1)\\approx0.766$．　(2) $\\omega^2=(k+k')/m$ および $\\omega^2=\\dfrac{M(k+k')+2km\\pm\\sqrt{[M(k+k')+2km]^2-8Mmkk'}}{2Mm}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "変位を $x_1,x_2,x_3$ とする．\n(1) 運動方程式の永年方程式から，$\\omega=0$（並進），$\\omega_{\\rm s}^2=k/m$（$x_1=-x_3,\\ x_2=0$），$\\omega_{\\rm a}^2=k(1/m+2/M)$（$x_1=x_3$，$x_2=-2mx_1/M$）．よって\n\\[ r^2=\\frac{\\omega_{\\rm a}^2}{\\omega_{\\rm s}^2}=1+\\frac{2m}{M},\\qquad \\frac{M}{m}=\\frac{2}{r^2-1}=\\frac{2}{2.61}\\approx0.766 . \\]\n(2) 運動方程式は\n\\[ m\\ddot x_1=-(k+k')x_1+kx_2,\\quad M\\ddot x_2=k(x_1-2x_2+x_3),\\quad m\\ddot x_3=-(k+k')x_3+kx_2 . \\]\n反対称モード $x_1=-x_3,\\ x_2=0$ では $m\\ddot x_1=-(k+k')x_1$ より $\\omega^2=(k+k')/m$．\n対称モード $x_1=x_3$ では $m\\ddot x_1=-(k+k')x_1+kx_2,\\ M\\ddot x_2=2kx_1-2kx_2$．$e^{i\\omega t}$ を仮定して行列式を $0$ とおくと\n\\[ Mm\\omega^4-[M(k+k')+2km]\\omega^2+2kk'=0 , \\]\n\\[ \\omega^2=\\frac{M(k+k')+2km\\pm\\sqrt{[M(k+k')+2km]^2-8Mmkk'}}{2Mm}. \\]\n$k'\\to0$ では根は $0$ と $(Mk+2km)/(Mm)=k(1/m+2/M)$，反対称モードは $k/m$ となり (1) に一致する．壁の存在で並進モードが有限振動数 $\\omega^2\\approx 2k'/(M+2m)$（$k'\\ll k$）を得る．"
+   }
+  ],
+  "idea": {
+   "tex": "振動数比の測定から質量比を逆算でき，壁への結合を加えると並進のゼロモードが有限振動数に持ち上がる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "基準振動",
+   "三原子分子",
+   "永年方程式",
+   "ゼロモード"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-115",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 20,
+  "theme": "ばねでつながった2物体の落下",
+  "topic": "ばねでつながった2物体の落下",
+  "statement": {
+   "tex": "質量 $m_1$ の小球 1 を糸で天井から吊るし，その下に自然長 $l_0$，ばね定数 $k$ の軽いばねで質量 $m_2$ の小球 2 を吊るして静止させる．時刻 $t=0$ に糸を切る．運動は鉛直線上に限られ，鉛直下向きを正とする．重力加速度を $g$ とする．\n\\begin{enumerate}\n\\item ばねの自然長からの伸び $s(t)$ と，重心の変位を求めよ．\n\\item 小球 2 の変位 $\\Delta y_2(t)$ を求め，$t$ が小さいとき $\\Delta y_2$ が $t^4$ に比例することを示してその係数を求めよ．\n\\item 2 球が衝突しないための $l_0$ の条件を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $s(t)=\\dfrac{m_2g}{k}\\cos\\omega t$，$\\omega=\\sqrt{k(m_1+m_2)/(m_1m_2)}$，重心は $\\tfrac12gt^2$ (2) $\\Delta y_2=\\tfrac12gt^2-\\dfrac{m_1m_2g}{(m_1+m_2)k}(1-\\cos\\omega t)\\simeq\\dfrac{g\\omega^2}{24}t^4$ (3) $l_0>m_2g/k$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 糸を切った後の外力は重力だけなので重心は自由落下し，変位は $\\tfrac12 gt^2$．伸び $s=y_2-y_1-l_0$ は\n\\[ \\ddot s=\\ddot y_2-\\ddot y_1=\\Bigl(g-\\frac{ks}{m_2}\\Bigr)-\\Bigl(g+\\frac{ks}{m_1}\\Bigr)=-\\frac{k}{\\mu}s,\\quad \\mu=\\frac{m_1m_2}{m_1+m_2} \\]\nに従う．初期条件 $s(0)=m_2g/k$（つり合いの伸び），$\\dot s(0)=0$ より $s=(m_2g/k)\\cos\\omega t$，$\\omega^2=k/\\mu$．\n\n(2) $y_2=Y+\\dfrac{m_1}{m_1+m_2}(y_2-y_1)$（$Y$ は重心）なので\n\\[ \\Delta y_2=\\tfrac12 gt^2+\\frac{m_1}{m_1+m_2}\\bigl(s(t)-s(0)\\bigr)=\\tfrac12gt^2-\\frac{m_1m_2g}{(m_1+m_2)k}(1-\\cos\\omega t). \\]\n$1-\\cos\\omega t=\\tfrac12\\omega^2t^2-\\tfrac1{24}\\omega^4t^4+\\cdots$ で，$\\dfrac{m_1m_2g}{(m_1+m_2)k}\\omega^2=g$ だから $t^2$ の項は正確に打ち消し，\n\\[ \\Delta y_2\\simeq\\frac{m_1m_2g}{(m_1+m_2)k}\\cdot\\frac{\\omega^4t^4}{24}=\\frac{g\\omega^2}{24}t^4 . \\]\n下の球は最初しばらくほとんど動かない（ばねの力がまだ重力とつり合っており，その変化が伝わるまで時間がかかる）．実際 $t=0$ で加速度・加加速度ともに 0 である．\n\n(3) 2 球の間隔は $l_0+s\\ge l_0-m_2g/k$．これが正であればよいので $l_0>m_2g/k$．"
+   }
+  ],
+  "idea": {
+   "tex": "重心は自由落下・相対座標は振動に分離でき，下の球の変位は $t^2$ 項が打ち消し合って $t^4$ から始まる（スリンキー落下の離散版）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重心運動",
+   "相対運動",
+   "ばね",
+   "自由落下",
+   "スリンキー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-116",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 30,
+  "theme": "直線3原子分子の基準振動と和則",
+  "topic": "直線3原子分子の基準振動と和則",
+  "statement": {
+   "tex": "一直線上を運動する3つの質点（質量 $m_1,m_2,m_3$，この順に並ぶ）が，ばね定数 $k$ の同じばね2本で隣どうし結ばれている（1–2間と2–3間）．運動は直線方向のみとする．\n\\begin{enumerate}\n\\item 基準角振動数の1つが0であることを示し，残り2つ $\\omega_\\pm$ について\n\\[ \\omega_+^2+\\omega_-^2=k\\left(\\frac1{m_1}+\\frac2{m_2}+\\frac1{m_3}\\right),\\qquad \\omega_+^2\\omega_-^2=\\frac{k^2(m_1+m_2+m_3)}{m_1m_2m_3} \\]\nを示せ．\n\\item 対称な場合 $m_1=m_3=m$，$m_2=M$ で，比 $\\omega_+/\\omega_-$ を $m/M$ で表せ．\n\\item CO$_2$（$m=16$，$M=12$，原子質量単位）についてこのモデルの予言する $\\omega_+/\\omega_-$ を数値で求めよ．実測の伸縮振動の波数は $2349\\ \\mathrm{cm^{-1}}$ と $1388\\ \\mathrm{cm^{-1}}$ である．逆に実測比からこのモデルで $M/m$ を推定するといくらになるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) $\\omega_+/\\omega_-=\\sqrt{1+2m/M}$　(3) 予言 $\\approx1.91$，実測 $\\approx1.69$，推定 $M/m\\approx1.07$（真値 0.75）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $L=\\sum\\tfrac12m_i\\dot x_i^2-\\tfrac k2(x_1-x_2)^2-\\tfrac k2(x_2-x_3)^2$ から $\\mathsf M\\ddot{\\boldsymbol x}=-\\mathsf K\\boldsymbol x$，$\\mathsf M=\\mathrm{diag}(m_1,m_2,m_3)$，\n\\[ \\mathsf K=k\\begin{pmatrix}1&-1&0\\\\-1&2&-1\\\\0&-1&1\\end{pmatrix}. \\]\n$\\mathsf K(1,1,1)^T=0$ なので並進 $\\omega=0$ が解．$\\det(\\mathsf K-\\lambda\\mathsf M)=-\\lambda\\,[\\,m_1m_2m_3\\lambda^2-k(m_1m_2+2m_1m_3+m_2m_3)\\lambda+k^2(m_1+m_2+m_3)\\,]$．括弧内の2根が $\\omega_\\pm^2$ なので，根と係数の関係から和は $k(m_1m_2+2m_1m_3+m_2m_3)/(m_1m_2m_3)=k(1/m_3+2/m_2+1/m_1)$，積は $k^2(m_1+m_2+m_3)/(m_1m_2m_3)$．（和は $\\mathrm{tr}(\\mathsf M^{-1}\\mathsf K)$ に等しい．）\n\\item 対称の場合，反対称モード $(1,0,-1)$ は中央が静止し $\\omega_-^2=k/m$．積から $\\omega_+^2=\\dfrac{k^2(2m+M)/(m^2M)}{k/m}=\\dfrac{k(2m+M)}{mM}$．よって $\\omega_+/\\omega_-=\\sqrt{1+2m/M}$．\n\\item $\\sqrt{1+32/12}=\\sqrt{11/3}\\approx1.915$．実測 $2349/1388\\approx1.692$．$1+2m/M=1.692^2=2.864$ から $M/m=2/1.864\\approx1.07$．真の値 $0.75$ と合わない．実際の分子では対称伸縮（$1388\\ \\mathrm{cm^{-1}}$）が変角振動の倍音とフェルミ共鳴して位置がずれており，また結合間の相互作用（非対角のばね定数）も無視しているため，最近接ばねだけのモデルは比を定量的には再現しない．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "固有値の和・積（トレースと主小行列式）から非対称分子でも基準振動の和則が得られ，対称分子では振動数比から質量比を逆算できる（が単純モデルは破綻する）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "基準振動",
+   "ラグランジアン",
+   "固有値問題",
+   "CO2",
+   "和則"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-117",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "吊るした2質点ばね系と支点切断",
+  "topic": "吊るした2質点ばね系と支点切断",
+  "statement": {
+   "tex": "天井の点 O から，ばね定数 $k$，自然長 $l$ の軽いばねで質量 $3m$ のおもり1を吊るし，おもり1の下に同じばねで質量 $2m$ のおもり2を吊るす．運動は鉛直方向のみで，重力加速度を $g$ とする．\n\\begin{enumerate}\n\\item 静止したつり合い状態での上のばねと下のばねの伸びを求めよ．\n\\item つり合いのまわりの微小振動の2つの固有角振動数を求めよ．\n\\item つり合いで静止している状態から，時刻 $t=0$ に上のばねを O の直下で切断した．その後の下のばねの長さの最小値と，それが最初に実現される時刻を求めよ．ただし $l>2mg/k$ とし，空気抵抗は無視する．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 上 $5mg/k$，下 $2mg/k$　(2) $\\sqrt{k/m}$，$\\sqrt{k/(6m)}$　(3) 最小長さ $l-2mg/k$，時刻 $t=\\pi\\sqrt{6m/(5k)}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "鉛直下向きに O からのおもりの位置を $z_1,z_2$ とする．\n(1) おもり2：下のばねの張力 $=2mg$ より伸び $2mg/k$．おもり1：上のばねの張力 $=3mg+2mg=5mg$ より伸び $5mg/k$．\n(2) つり合いからの変位 $u_1,u_2$ について\n\\[ 3m\\ddot u_1=-2ku_1+ku_2,\\qquad 2m\\ddot u_2=ku_1-ku_2 . \\]\n$u_i\\propto e^{i\\omega t}$ として $\\det\\begin{pmatrix}2k-3m\\omega^2&-k\\\\-k&k-2m\\omega^2\\end{pmatrix}=6m^2\\omega^4-7mk\\omega^2+k^2=0$．\n\\[ \\omega^2=\\frac{(7\\pm5)k}{12m}\\ \\Rightarrow\\ \\omega^2=\\frac{k}{m},\\ \\frac{k}{6m} . \\]\n(3) 切断後，上のばねは質量がないので（自由端となり）力を及ぼさない．2つのおもりに働く外力は重力のみなので重心は自由落下し，相対座標 $s=z_2-z_1-l$（下のばねの伸び）は\n\\[ \\mu\\ddot s=-ks,\\qquad \\mu=\\frac{3m\\cdot2m}{5m}=\\frac{6m}{5} \\]\nに従う（重力は両方に同じ加速度を与えるので相対運動に効かない）．初期条件 $s(0)=2mg/k$，$\\dot s(0)=0$ より\n\\[ s(t)=\\frac{2mg}{k}\\cos\\Omega t,\\qquad \\Omega=\\sqrt{\\frac{5k}{6m}} . \\]\n最小値 $s=-2mg/k$（縮み $2mg/k$）は $\\Omega t=\\pi$ のとき．よって最小長さ $l-2mg/k$，時刻 $t=\\pi\\sqrt{6m/(5k)}$．"
+   }
+  ],
+  "idea": {
+   "tex": "支点を切ると重心は自由落下し，相対運動だけが換算質量 6m/5 の単振動として残る．初めの伸び 2mg/k がそのまま振幅になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "固有振動",
+   "換算質量",
+   "自由落下"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-118",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "飽和型ポテンシャルでの基準振動と脱出",
+  "topic": "飽和型ポテンシャルでの基準振動と脱出",
+  "statement": {
+   "tex": "質量 $m$ の質点が $xy$ 平面内でポテンシャル\n\\[ V(x,y)=\\frac k2(x-y)^2+V_0\\frac{x^2}{x^2+d^2}\\qquad(k,V_0,d>0) \\]\nを受けて運動する．\n\\begin{enumerate}\n\\item 原点が安定平衡点であることを示し，微小振動の基準角振動数を求めよ．\n\\item $k\\gg V_0/d^2$ の極限で，2つの基準振動数と基準モードの形はどうなるか．低い方の振動数を「重心運動」の観点から説明せよ．\n\\item 原点は安定だが，十分大きなエネルギーをもつ質点は無限遠へ逃げられる．無限遠へ逃げることが可能となるエネルギーの下限を求め，逃げる方向を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_\\pm^2=\\dfrac{V_0+kd^2\\pm\\sqrt{V_0^2+k^2d^4}}{md^2}$　(2) $\\omega_-^2\\to\\dfrac{V_0}{md^2}$（モード $(1,1)$），$\\omega_+^2\\simeq\\dfrac{2k}{m}$（モード $(1,-1)$）　(3) $E>V_0$．直線 $y=x$ に沿って $|x|\\to\\infty$ の方向"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\nabla V=\\left(k(x-y)+\\frac{2V_0d^2x}{(x^2+d^2)^2},\\ -k(x-y)\\right)$ は原点で $0$．ヘッセ行列は $\\begin{pmatrix}k+2V_0/d^2&-k\\\\-k&k\\end{pmatrix}$ で，トレース $2k+2V_0/d^2>0$，行列式 $2kV_0/d^2>0$ なので正定値：安定．固有値 $\\lambda$ は $\\lambda^2-(2k+2V_0/d^2)\\lambda+2kV_0/d^2=0$ より\n\\[ m\\omega_\\pm^2=k+\\frac{V_0}{d^2}\\pm\\sqrt{k^2+\\frac{V_0^2}{d^4}}. \\]\n(2) $k\\to\\infty$ で $\\sqrt{k^2+V_0^2/d^4}\\simeq k+\\frac{V_0^2}{2k d^4}$ より $\\omega_+^2\\simeq 2k/m$，$\\omega_-^2\\to V_0/(md^2)$．固有ベクトルは $(k+2V_0/d^2-m\\omega^2)u-kv=0$ から，$\\omega_+$ で $(1,-1)$，$\\omega_-$ で $(1,1)$．硬いばねで $x=y$ に拘束されると，「質量 $2m$ の一体」が $V_0x^2/(x^2+d^2)\\simeq V_0x^2/d^2$ の曲率 $2V_0/d^2$ を感じるので $\\omega^2=(2V_0/d^2)/(2m)=V_0/(md^2)$．（$y$ 方向に自身の復元力がないため，半分の曲率に薄まる．）\n(3) 遠方では $x\\ne y$ の方向に二次関数的に $V\\to\\infty$ だが，$y=x$ 上では $V=V_0x^2/(x^2+d^2)<V_0$ で，$|x|\\to\\infty$ で $V_0$ に下から近づく．無限遠を囲む大きな円周上の $V$ の最小値は $V_0$ に収束するので，$E\\le V_0$ では無限遠へは行けない（$E<V_0$ では到達不能，$E=V_0$ でも有限時間には到達しない）．$E>V_0$ なら $y=x$ に沿う方向（モード $(1,1)$ の方向）へ逃げ出せる．よって下限は $V_0$．"
+   }
+  ],
+  "idea": {
+   "tex": "局所的には安定な連成振動系でも，飽和するポテンシャルの谷沿いに有限のエネルギーで脱出路があり，強結合極限で重心が曲率を半分に感じる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "基準振動",
+   "連成振動",
+   "ヘッセ行列",
+   "脱出エネルギー",
+   "強結合極限"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-119",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "全結合3質点の縮退と縮退の解け方",
+  "topic": "全結合3質点の縮退と縮退の解け方",
+  "statement": {
+   "tex": "3つの質点が鉛直線に沿ってのみ動く．質点 $i$ の平衡位置からの変位を $x_i$ とし，ポテンシャルを\n\\[ V=\\frac{k_0}{2}\\sum_{i=1}^3x_i^2+\\frac{k}{2}\\sum_{i<j}(x_i-x_j)^2 \\]\nとする（各質点は床とばね $k_0$ で，どの2質点もばね $k$ で結ばれている）．\n\\begin{enumerate}\n\\item 3つの質量がすべて $m$ のとき，固有角振動数とその縮退度を求めよ．\n\\item 質点3の質量だけを $M$ に変える．固有角振動数を求める方程式を導き，そのうち1つは $M$ によらないことを示せ．その基準振動の形を答えよ．\n\\item $M\\to\\infty$ の極限で残り2つの固有角振動数がどうなるか，主要項を求め物理的に解釈せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega^2=k_0/m$（1重），$\\omega^2=(k_0+3k)/m$（2重）．\n(2) $(m\\omega^2-k_0-3k)\\left[mM\\omega^4-\\{(M+2m)k+(M+m)k_0\\}\\omega^2+k_0(k_0+3k)\\right]=0$．$\\omega^2=(k_0+3k)/m$ が $M$ によらず，形は $x_1=-x_2,\\ x_3=0$．\n(3) $\\omega^2\\to(k_0+k)/m$ と $\\omega^2\\simeq\\dfrac{k_0(k_0+3k)}{M(k_0+k)}\\to0$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "運動方程式は $\\mathsf M\\ddot{\\boldsymbol x}=-\\mathsf K\\boldsymbol x$，$\\mathsf K=\\begin{pmatrix}k_0+2k&-k&-k\\\\-k&k_0+2k&-k\\\\-k&-k&k_0+2k\\end{pmatrix}$．\n(1) $\\mathsf K=(k_0+3k)\\mathsf I-k\\mathsf J$（$\\mathsf J$ は全成分1の行列）．$\\mathsf J$ の固有値は $3$（$(1,1,1)$）と $0$（2重，和がゼロのベクトル）．よって $\\omega^2=k_0/m$（一様モード，ばね $k$ は伸びない）と $\\omega^2=(k_0+3k)/m$（2重）．\n(2) $\\det(\\mathsf K-\\omega^2\\mathrm{diag}(m,m,M))=0$．$x_1=-x_2$，$x_3=0$ のベクトルを入れると，第1行 $(k_0+2k)x_1+kx_1=(k_0+3k)x_1$，第3行 $-k x_1+kx_1=0$ となり，$\\omega^2=(k_0+3k)/m$ で厳密に固有ベクトル．質点3が動かないので $M$ は効かない．残りは $x_1=x_2=u$，$x_3=w$ の部分空間で\n$m\\omega^2u=(k_0+k)u-kw$，$M\\omega^2w=-2ku+(k_0+2k)w$．行列式を展開して\n\\[ mM\\omega^4-\\{(M+2m)k+(M+m)k_0\\}\\omega^2+k_0(k_0+3k)=0. \\]\n（$M=m$ のとき根は $k_0/m$ と $(k_0+3k)/m$ に戻る．）\n(3) $M$ で割って $M\\to\\infty$ とすると $m\\omega^4-(k+k_0)\\omega^2\\to0$ より大きい根は $\\omega^2\\to(k_0+k)/m$．根の積 $=k_0(k_0+3k)/(mM)$ から小さい根は $\\omega^2\\simeq\\frac{k_0(k_0+3k)}{M(k_0+k)}$．\n解釈：重い質点3は事実上固定され，質点1,2は床へのばね $k_0$ と固定点へのばね $k$ の和 $k_0+k$ で同位相に振動する．一方，重い質点3がゆっくり振動するモードの有効ばね定数は，速く追従する質点1,2を消去した値 $k_0+2k-\\frac{2k^2}{k_0+k}=\\frac{k_0(k_0+3k)}{k_0+k}$ になっている．"
+   }
+  ],
+  "idea": {
+   "tex": "全結合系の対称性による縮退は，1つの質量を変えても反対称モードだけは生き残る．重い極限は断熱消去で有効ばね定数が出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "固有振動数",
+   "縮退",
+   "対称性",
+   "断熱消去"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-120",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 30,
+  "theme": "中央質量を変えた3質点系の振動数比の下限",
+  "topic": "中央質量を変えた3質点系の振動数比の下限",
+  "statement": {
+   "tex": "一直線上に質量 $m,\\ M=\\mu m,\\ m$ の3質点が並び，壁—ばね—質点1—ばね—質点2—ばね—質点3—ばね—壁 とつながれている．4本のばねのばね定数はすべて $k$ で，質点は直線上のみを動く．\n\\begin{enumerate}\n\\item 3つの基準振動の角振動数を求めよ．\n\\item 両端の質点が逆向きに動くモードの振動数は $\\mu$ によらないことを示し，それが他の2つの振動数の間にあることを示せ．\n\\item 最高振動数と最低振動数の比 $\\omega_{\\max}/\\omega_{\\min}$ は $\\mu$ によらず $1+\\sqrt2$ 以上であることを示し，等号が成り立つ $\\mu$ を求めよ．また，この比が $\\mu\\to1/\\mu$ の置き換えで不変であることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_a^2=\\dfrac{2k}{m}$，$\\omega_\\pm^2=\\dfrac km\\cdot\\dfrac{\\mu+1\\pm\\sqrt{\\mu^2+1}}{\\mu}$　(2) 証明（解説参照）；$\\omega_-<\\omega_a<\\omega_+$　(3) $\\omega_{\\max}/\\omega_{\\min}\\ge1+\\sqrt2$，等号は $\\mu=1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 変位を $x_1,x_2,x_3$ とすると運動方程式は\n\\[ m\\ddot x_1=-2kx_1+kx_2,\\quad \\mu m\\ddot x_2=kx_1-2kx_2+kx_3,\\quad m\\ddot x_3=kx_2-2kx_3. \\]\n反対称モード $(1,0,-1)$：中央は動かず $m\\ddot x_1=-2kx_1$ なので $\\omega_a^2=2k/m$．\n対称モード $(a,b,a)$：$\\lambda=\\omega^2m/k$ として\n\\[ (2-\\lambda)a-b=0,\\quad 2a+(\\lambda\\mu-2)b=0\\ \\Rightarrow\\ \\lambda^2-2\\left(1+\\frac1\\mu\\right)\\lambda+\\frac2\\mu=0, \\]\n\\[ \\lambda_\\pm=\\frac{\\mu+1\\pm\\sqrt{\\mu^2+1}}{\\mu}. \\]\n(2) $\\omega_a$ は $\\mu$ を含まない．対称モードの特性多項式 $f(\\lambda)=\\lambda^2-2(1+1/\\mu)\\lambda+2/\\mu$ に $\\lambda=2$ を入れると $f(2)=-2/\\mu<0$ なので，2根は $2$ をはさむ：$\\lambda_-<2<\\lambda_+$，すなわち $\\omega_-<\\omega_a<\\omega_+$．\n(3) $\\omega_{\\max}^2/\\omega_{\\min}^2=r=\\lambda_+/\\lambda_-$．根と係数の関係から\n\\[ \\frac{(\\lambda_++\\lambda_-)^2}{\\lambda_+\\lambda_-}=\\frac{4(1+1/\\mu)^2}{2/\\mu}=2\\left(\\mu+2+\\frac1\\mu\\right)\\ge8 \\]\n（相加相乗平均，等号 $\\mu=1$）．左辺は $(r+1)^2/r$ で，$r\\ge1$ で単調増加．$(r+1)^2/r=8$ の根 $r=3+2\\sqrt2=(1+\\sqrt2)^2$ より\n\\[ \\frac{\\omega_{\\max}}{\\omega_{\\min}}=\\sqrt r\\ge1+\\sqrt2, \\]\n等号は $\\mu=1$．また比は $\\mu+1/\\mu$ のみで決まるので，$\\mu\\to1/\\mu$ で不変（例：$\\mu=2$ と $\\mu=1/2$ でともに $\\sqrt r=\\varphi^2\\simeq2.618$）．"
+   }
+  ],
+  "idea": {
+   "tex": "対称モードの2振動数の比は根と係数の関係から $\\mu+1/\\mu$ だけで決まり，相加相乗平均により等質量で最小値 $1+\\sqrt2$ をとるという，質量比に依存しない不等式が得られる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "基準振動",
+   "固有値",
+   "振動数の交互性",
+   "不等式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-121",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "壁につながれた連成振り子と黄金比",
+  "topic": "壁につながれた連成振り子と黄金比",
+  "statement": {
+   "tex": "長さ $\\ell$，質量 $m$ の同じ2つの単振り子（振れ角 $\\theta_1,\\theta_2$，右が2）が並んで吊るされている．2つのおもりの間はばね定数 $k$ のばねで，右のおもりと右側の壁の間もばね定数 $k$ のばねでつながれ，振り子が鉛直のときどちらのばねも自然長で水平である．重力加速度は $g$．微小振動のみを考える．\n\\begin{enumerate}\n\\item 線形化した運動方程式を書け．\n\\item 2つの基準振動の角振動数と振幅比 $\\theta_1/\\theta_2$ を求め，振幅比の絶対値に黄金比 $\\varphi=\\frac{1+\\sqrt5}2$ が現れることを示せ．\n\\item 2つの角振動数の比がちょうど $2$ となる $k$ を $mg/\\ell$ を単位として求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\ddot\\theta_1=-(\\omega_0^2+\\kappa)\\theta_1+\\kappa\\theta_2$，$\\ddot\\theta_2=\\kappa\\theta_1-(\\omega_0^2+2\\kappa)\\theta_2$（$\\omega_0^2=g/\\ell$，$\\kappa=k/m$）　(2) $\\omega_\\mp^2=\\omega_0^2+\\kappa\\varphi^{\\mp2}$（$\\varphi^{\\mp2}=\\frac{3\\mp\\sqrt5}{2}$）；低いモード $\\theta_1/\\theta_2=\\varphi$，高いモード $\\theta_1/\\theta_2=-1/\\varphi$　(3) $k=\\dfrac{27+15\\sqrt5}{22}\\dfrac{mg}{\\ell}\\simeq2.75\\,\\dfrac{mg}{\\ell}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 微小振動ではおもりの水平変位は $\\ell\\theta_i$．ばねの伸びは間のばねが $\\ell(\\theta_2-\\theta_1)$，壁側が $\\ell\\theta_2$ なので\n\\[ L=\\frac{m\\ell^2}{2}(\\dot\\theta_1^2+\\dot\\theta_2^2)-\\frac{mg\\ell}{2}(\\theta_1^2+\\theta_2^2)-\\frac{k\\ell^2}{2}(\\theta_2-\\theta_1)^2-\\frac{k\\ell^2}{2}\\theta_2^2. \\]\n$\\omega_0^2=g/\\ell$，$\\kappa=k/m$ として\n\\[ \\ddot\\theta_1=-(\\omega_0^2+\\kappa)\\theta_1+\\kappa\\theta_2,\\qquad \\ddot\\theta_2=\\kappa\\theta_1-(\\omega_0^2+2\\kappa)\\theta_2. \\]\n(2) $\\omega^2=\\omega_0^2+\\kappa\\lambda$ とおくと，$\\lambda$ は $\\begin{pmatrix}1&-1\\\\-1&2\\end{pmatrix}$ の固有値：$\\lambda^2-3\\lambda+1=0$，$\\lambda=\\frac{3\\mp\\sqrt5}{2}=\\varphi^{\\mp2}$．\n第1式より $\\theta_1/\\theta_2=\\frac{\\kappa}{\\omega_0^2+\\kappa-\\omega^2}=\\frac{1}{1-\\lambda}$．\n・$\\lambda=\\varphi^{-2}=\\frac{3-\\sqrt5}2$：$1-\\lambda=\\frac{\\sqrt5-1}{2}=1/\\varphi$ より $\\theta_1/\\theta_2=\\varphi$（同位相，壁から遠い左が大きく振れる）．\n・$\\lambda=\\varphi^2=\\frac{3+\\sqrt5}2$：$1-\\lambda=-\\frac{1+\\sqrt5}{2}=-\\varphi$ より $\\theta_1/\\theta_2=-1/\\varphi$（逆位相，右が大きい）．\n（$\\varphi^2=\\varphi+1$ を用いた．）\n(3) $\\omega_0^2+\\kappa\\varphi^2=4(\\omega_0^2+\\kappa\\varphi^{-2})$ より\n\\[ \\kappa=\\frac{3\\omega_0^2}{\\varphi^2-4\\varphi^{-2}}. \\]\n$\\varphi^2-4\\varphi^{-2}=\\frac{3+\\sqrt5}{2}-2(3-\\sqrt5)=\\frac{5\\sqrt5-9}{2}$ なので\n\\[ \\frac{\\kappa}{\\omega_0^2}=\\frac{6}{5\\sqrt5-9}=\\frac{6(5\\sqrt5+9)}{125-81}=\\frac{27+15\\sqrt5}{22}\\simeq2.752, \\]\nすなわち $k=\\dfrac{27+15\\sqrt5}{22}\\dfrac{mg}{\\ell}$．"
+   }
+  ],
+  "idea": {
+   "tex": "結合行列が $\\begin{pmatrix}1&-1\\\\-1&2\\end{pmatrix}$ となるため固有値・固有ベクトルに黄金比が現れ，重力と無関係に基準モードの形が決まる．振動数比の指定からばね定数を逆算できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "振り子",
+   "基準振動",
+   "黄金比",
+   "逆問題"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-122",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "交差ワイヤー上の2ビーズと交差角の推定",
+  "topic": "交差ワイヤー上の2ビーズと交差角の推定",
+  "statement": {
+   "tex": "原点で角 $\\theta$（$0<\\theta<\\pi$）をなして交わる2本の直線ワイヤーがある（実際には一方がわずかに上を通り，ビーズは互いにすれ違える）．ワイヤー1上に質量 $m_1$，ワイヤー2上に質量 $m_2$ のビーズがあり，なめらかに動く．2つのビーズは自然長ゼロ，ばね定数 $k$ のばねでつながれている．重力は考えない．各ビーズの原点からワイヤーに沿った変位を $s_1,s_2$ とする．\n\\begin{enumerate}\n\\item ラグランジアンと運動方程式を求めよ．\n\\item 基準振動数 $\\omega_\\pm$ について，$\\omega_+^2+\\omega_-^2$ と $\\omega_+^2\\omega_-^2$ を求めよ．$\\theta\\to0$ でどうなるか説明せよ．\n\\item $m_1=m_2$ のとき，2つの振動数の比 $\\omega_+/\\omega_-=\\sqrt3$ が観測され，低い方のモードでは $s_1$ と $s_2$ が同符号であった．$\\theta$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L=\\frac12(m_1\\dot s_1^2+m_2\\dot s_2^2)-\\frac k2(s_1^2+s_2^2-2s_1s_2\\cos\\theta)$；$m_1\\ddot s_1=-k(s_1-s_2\\cos\\theta)$，$m_2\\ddot s_2=-k(s_2-s_1\\cos\\theta)$　(2) $\\omega_+^2+\\omega_-^2=k\\left(\\frac1{m_1}+\\frac1{m_2}\\right)$，$\\omega_+^2\\omega_-^2=\\dfrac{k^2\\sin^2\\theta}{m_1m_2}$；$\\theta\\to0$ で $\\omega_-\\to0$（共通直線に沿った並進）　(3) $\\theta=60^\\circ$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ビーズの位置は $s_1\\boldsymbol e_1$，$s_2\\boldsymbol e_2$（$\\boldsymbol e_1\\cdot\\boldsymbol e_2=\\cos\\theta$）．上下の微小なずれ $\\delta$ はばねのエネルギーに定数 $k\\delta^2/2$ を加えるだけ．\n\\[ |s_1\\boldsymbol e_1-s_2\\boldsymbol e_2|^2=s_1^2+s_2^2-2s_1s_2\\cos\\theta \\]\nより上の $L$ を得て，\n\\[ m_1\\ddot s_1=-k(s_1-s_2\\cos\\theta),\\qquad m_2\\ddot s_2=-k(s_2-s_1\\cos\\theta). \\]\n(2) $s_i\\propto e^{i\\omega t}$ として $\\lambda=\\omega^2$：\n\\[ (k-m_1\\lambda)(k-m_2\\lambda)-k^2\\cos^2\\theta=0\\ \\Rightarrow\\ \\lambda^2-k\\left(\\frac1{m_1}+\\frac1{m_2}\\right)\\lambda+\\frac{k^2\\sin^2\\theta}{m_1m_2}=0. \\]\n根と係数の関係から上の答え．$\\theta\\to0$ では積 $\\to0$ で $\\omega_-\\to0$：2本のワイヤーが重なり，ばねを伸ばさずに2ビーズが一緒に並進できるゼロモードになる．$\\omega_+^2\\to k(1/m_1+1/m_2)$ は換算質量の振動．\n(3) $m_1=m_2=m$ では $\\lambda=\\frac km(1\\mp\\cos\\theta)$．低い方 $\\frac km(1-\\cos\\theta)$ のモードは（$\\cos\\theta>0$ のとき）$s_1=s_2$．比の2乗は $\\frac{1+|\\cos\\theta|}{1-|\\cos\\theta|}=3$ より $|\\cos\\theta|=\\frac12$，$\\theta=60^\\circ$ または $120^\\circ$．\n$\\theta=120^\\circ$ では低いモードが $\\frac km(1+\\cos\\theta)$ で $s_1=-s_2$（異符号）となる．低いモードで同符号という条件から $\\theta=60^\\circ$．"
+   }
+  ],
+  "idea": {
+   "tex": "ばねのエネルギーの交差項 $s_1s_2\\cos\\theta$ が結合を与え，振動数の積に $\\sin\\theta$ が現れる．振動数比だけでは $\\theta$ と $\\pi-\\theta$ が区別できず，モードの形で決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) $\\theta$：60°"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "基準振動",
+   "束縛運動",
+   "根と係数の関係",
+   "逆問題"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-123",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "可動支点をもつ振り子の基準振動",
+  "topic": "可動支点をもつ振り子の基準振動",
+  "statement": {
+   "tex": "水平で滑らかなレール上を質量 $M$ の台車が動く．台車は壁とばね定数 $k$ のばねでつながれ，ばねの自然長での台車の位置を $x=0$ とする．台車の一点から長さ $l$ の軽い糸で質量 $m$ のおもりを吊るし，鉛直面内（レールを含む面）で振らせる．重力加速度を $g$，糸の鉛直からの角を $\\theta$ とする．\n\\begin{enumerate}\n\\item 微小振動に対するラグランジアンを $x,\\theta$ の2次まで書き，基準角振動数 $\\omega$ が満たす方程式を求めよ．\n\\item $M\\to 0$ の極限で，残る1つの振動モードの角振動数を求めよ．この結果を「振り子」と「ばね」の直列結合として解釈せよ．\n\\item $M>0$ のとき，低い方の基準角振動数 $\\omega_-$ は $\\sqrt{g/l}$ と $\\sqrt{k/(M+m)}$ のどちらよりも小さく，高い方 $\\omega_+$ はどちらよりも大きいことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $Ml\\,\\omega^4-\\left[(M+m)g+kl\\right]\\omega^2+gk=0$　(2) $\\omega^2=\\dfrac{gk}{mg+kl}$，すなわち $\\dfrac1{\\omega^2}=\\dfrac lg+\\dfrac mk$　(3) 証明（解説参照）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) おもりの位置は $(x+l\\sin\\theta,\\,-l\\cos\\theta)$．2次まで\n\\[ L=\\tfrac12(M+m)\\dot x^2+ml\\dot x\\dot\\theta+\\tfrac12ml^2\\dot\\theta^2-\\tfrac12kx^2-\\tfrac12mgl\\theta^2. \\]\n質量行列 $\\begin{pmatrix}M+m&ml\\\\ml&ml^2\\end{pmatrix}$，剛性行列 $\\mathrm{diag}(k,mgl)$ より $\\det(K-\\omega^2 \\mathcal M)=0$：\n\\[ (k-(M+m)\\omega^2)(mgl-ml^2\\omega^2)-m^2l^2\\omega^4=0 . \\]\n$ml$ で割って整理すると $Ml\\omega^4-[(M+m)g+kl]\\omega^2+gk=0$．\n\n(2) $M=0$ では2次の項が消え $\\omega^2=gk/(mg+kl)$．$1/\\omega^2=l/g+m/k$ は，振り子（$\\omega_p^2=g/l$）とおもり全質量がばねに付いた振動（$\\omega_s^2=k/m$）の「周期の2乗の和」になっている．台車が質量をもたないため，ばねの伸びと振り子の振れが直列に加わり，復元力の柔らかさ（コンプライアンス）が足し合わされるからである．\n\n(3) $f(\\Omega)=Ml\\Omega^2-[(M+m)g+kl]\\Omega+gk$（$\\Omega=\\omega^2$）とおく．$\\Omega_1=g/l$ では $f=Mg^2/l-(M+m)g^2/l-kg+gk=-mg^2/l<0$．$\\Omega_2=k/(M+m)$ では\n\\[ f=\\frac{Mlk^2}{(M+m)^2}-g k-\\frac{k^2l}{M+m}+gk=-\\frac{mlk^2}{(M+m)^2}<0 . \\]\n$f$ は下に凸で $f(0)=gk>0$，$f(\\infty)>0$ なので，$f<0$ となる点は2根の間にある．よって $\\omega_-^2<\\min(\\Omega_1,\\Omega_2)$，$\\omega_+^2>\\max(\\Omega_1,\\Omega_2)$（連成による準位反発）．"
+   }
+  ],
+  "idea": {
+   "tex": "支点が可動な振り子は2自由度の連成振動となり，支点質量ゼロの極限で周期の2乗が加算的になる．連成による固有値反発を特性多項式の符号で示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "基準振動",
+   "ラグランジアン",
+   "振り子",
+   "準位反発"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-124",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "質量比のある連成振動の非周期性",
+  "topic": "質量比のある連成振動の非周期性",
+  "statement": {
+   "tex": "一直線上に，固定壁－ばね（ばね定数 $k$）－質点1（質量 $m$）－ばね（$k$）－質点2（質量 $2m$）－ばね（$k$）－固定壁 の順に並んだ系を考える．各質点の釣り合いの位置からの変位を $x_1,x_2$ とする（直線方向の運動のみ）．\n\\begin{enumerate}\n\\item 基準振動の角振動数 $\\omega_\\pm$ と，それぞれの振幅比 $x_2/x_1$ を求めよ．\n\\item 時刻 $0$ に両質点を静止させ，$x_1(0)=A$，$x_2(0)=B$ として放す．以後ずっと両質点がともに同じ一つの角振動数で単振動するための $B/A$ をすべて求めよ．\n\\item $x_1(0)=0,\\ x_2(0)=A$（静止）から放したとき，系は有限の時間後に初期状態（位置も速度も）に厳密に戻ることがあるか．理由とともに答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_\\pm^2=\\dfrac{(3\\pm\\sqrt3)k}{2m}$．振幅比 $x_2/x_1=\\dfrac{1\\mp\\sqrt3}{2}$（$\\omega_-$ で $\\frac{1+\\sqrt3}{2}$，$\\omega_+$ で $\\frac{1-\\sqrt3}{2}$）　(2) $B/A=\\dfrac{1+\\sqrt3}{2}$（$\\omega_-$）または $\\dfrac{1-\\sqrt3}{2}$（$\\omega_+$）　(3) 戻らない．$\\omega_+/\\omega_-=\\sqrt{2+\\sqrt3}=(\\sqrt6+\\sqrt2)/2$ が無理数で，初期条件が両モードを含むため．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 運動方程式は\n\\[ m\\ddot x_1=-2kx_1+kx_2,\\qquad 2m\\ddot x_2=kx_1-2kx_2 . \\]\n$x_i=a_ie^{i\\omega t}$ を代入して\n\\[ \\det\\begin{pmatrix}2k-m\\omega^2 & -k\\\\ -k & 2k-2m\\omega^2\\end{pmatrix}=2m^2\\omega^4-6km\\omega^2+3k^2=0 \\]\nより $\\omega^2=\\dfrac{6\\pm\\sqrt{36-24}}{4}\\dfrac km=\\dfrac{(3\\pm\\sqrt3)k}{2m}$．第1式から $a_2/a_1=(2k-m\\omega^2)/k=2-\\dfrac{3\\pm\\sqrt3}{2}=\\dfrac{1\\mp\\sqrt3}{2}$．\nよって低い方 $\\omega_-$ では $x_2/x_1=\\frac{1+\\sqrt3}{2}\\approx1.37$（同位相），高い方 $\\omega_+$ では $x_2/x_1=\\frac{1-\\sqrt3}{2}\\approx-0.37$（逆位相）．\n(2) 静止から放した一般解は $\\boldsymbol x(t)=c_-\\boldsymbol v_-\\cos\\omega_-t+c_+\\boldsymbol v_+\\cos\\omega_+t$．単一の角振動数になるのは $c_+=0$ または $c_-=0$ のとき，すなわち初期変位が固有ベクトルに比例するときで，$B/A=\\frac{1+\\sqrt3}{2}$ または $\\frac{1-\\sqrt3}{2}$．\n(3) $(0,A)$ は固有ベクトルの一方に比例しないので $c_\\pm$ はともに非零．状態が時刻 $T>0$ で初期状態に戻るには $\\cos\\omega_\\pm T=1,\\ \\sin\\omega_\\pm T=0$ がともに必要で，$\\omega_-T=2\\pi n_-$，$\\omega_+T=2\\pi n_+$（整数）より $\\omega_+/\\omega_-=n_+/n_-$ が有理数でなければならない．しかし\n\\[ \\frac{\\omega_+^2}{\\omega_-^2}=\\frac{3+\\sqrt3}{3-\\sqrt3}=\\frac{(3+\\sqrt3)^2}{6}=2+\\sqrt3,\\qquad \\frac{\\omega_+}{\\omega_-}=\\sqrt{2+\\sqrt3}=\\frac{\\sqrt6+\\sqrt2}{2} \\]\nは無理数（2乗が無理数だから）．よって厳密には決して戻らず，運動は準周期的（任意に近くは戻るが一致しない）．質量が等しい場合（$\\omega_+/\\omega_-=\\sqrt3$ も無理数）と同様，周期性は一般に保証されない点に注意．"
+   }
+  ],
+  "idea": {
+   "tex": "質量比を入れた連成振動で基準振動を求め，振動数比が無理数になるため一般の初期条件では運動が周期的にならないことを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "基準振動",
+   "固有ベクトル",
+   "準周期運動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-125",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "連成振動子でのエネルギー完全移行条件",
+  "topic": "連成振動子でのエネルギー完全移行条件",
+  "statement": {
+   "tex": "質量 $m$ の2つの質点が一直線上に並び，左の質点は左の壁とばね定数 $k_1$ のばねで，右の質点は右の壁とばね定数 $k_1$ のばねで，2質点どうしはばね定数 $k_2$ のばねでつながれている．すべてのばねが自然長のとき全体は釣り合っている．平衡位置からの変位を $x_1$（左），$x_2$（右）とする．時刻 $t=0$ に $x_1=a$, $x_2=0$ として両質点を静かに放す．\n\\begin{enumerate}\n\\item 基準角振動数 $\\omega_1<\\omega_2$ を求め，$x_1(t)$, $x_2(t)$ を求めよ．\n\\item ある時刻 $t>0$ に左の質点が平衡位置で完全に静止する（$x_1=\\dot x_1=0$）ための必要十分条件は，$\\omega_2/\\omega_1$ が既約分数 $p/q$ で表され，かつ $p+q$ が奇数であることだと示せ．\n\\item $k_2=\\tfrac32k_1$ の場合と $k_2=4k_1$ の場合について，(2) の現象が起こるかを判定し，起こる場合はそれが最初に起こる時刻と，そのときの $x_2$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_1=\\sqrt{k_1/m}$，$\\omega_2=\\sqrt{(k_1+2k_2)/m}$；$x_1=\\frac a2(\\cos\\omega_1t+\\cos\\omega_2t)$，$x_2=\\frac a2(\\cos\\omega_1t-\\cos\\omega_2t)$　(2) 証明（解説参照）　(3) $k_2=\\frac32k_1$：起こる．最初は $t=\\pi\\sqrt{m/k_1}$，そのとき $x_2=-a$．$k_2=4k_1$：決して起こらない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 運動方程式 $m\\ddot x_1=-k_1x_1-k_2(x_1-x_2)$，$m\\ddot x_2=-k_1x_2-k_2(x_2-x_1)$．重心型 $x_1+x_2$ は $\\omega_1^2=k_1/m$，逆位相型 $x_1-x_2$ は $\\omega_2^2=(k_1+2k_2)/m$ で振動する．初期条件 $x_1+x_2=a$，$x_1-x_2=a$，速度0より $x_1+x_2=a\\cos\\omega_1t$，$x_1-x_2=a\\cos\\omega_2t$，したがって\n\\[x_1=\\frac a2(\\cos\\omega_1t+\\cos\\omega_2t),\\qquad x_2=\\frac a2(\\cos\\omega_1t-\\cos\\omega_2t).\\]\n(2) $\\alpha=\\omega_1t$，$\\beta=\\omega_2t$ とおくと，条件は $\\cos\\alpha=-\\cos\\beta$ かつ $\\omega_1\\sin\\alpha=-\\omega_2\\sin\\beta$．第1式から $|\\sin\\alpha|=|\\sin\\beta|$．もし $\\sin\\alpha\\ne0$ なら第2式から $|\\sin\\beta|=(\\omega_1/\\omega_2)|\\sin\\alpha|<|\\sin\\alpha|$ となり矛盾．よって $\\sin\\alpha=\\sin\\beta=0$，$\\alpha=n\\pi$，$\\beta=n'\\pi$（$n,n'$ は正整数）で，$\\cos\\alpha=-\\cos\\beta$ から $(-1)^n=-(-1)^{n'}$，すなわち $n+n'$ が奇数．このとき $\\omega_2/\\omega_1=n'/n$ は有理数で，既約分数 $p/q$ に対し $n'=dp$, $n=dq$ とすると $d(p+q)$ が奇数なので $p+q$ は奇数（$d$ も奇数）．逆に $\\omega_2/\\omega_1=p/q$（既約，$p+q$ 奇数）なら $t=q\\pi/\\omega_1$ で $\\alpha=q\\pi$，$\\beta=p\\pi$ となり条件を満たす．一般解は $t=dq\\pi/\\omega_1$（$d$ 奇数）なので最初の時刻は $t=q\\pi/\\omega_1$．\n(3) $k_2=\\frac32k_1$：$\\omega_2/\\omega_1=\\sqrt{1+3}=2=2/1$，$p+q=3$ は奇数なので起こる．最初の時刻は $t=\\pi/\\omega_1=\\pi\\sqrt{m/k_1}$ で，$x_2=\\frac a2(\\cos\\pi-\\cos2\\pi)=-a$（右の質点は振幅 $a$ の端で静止しており，左の質点のエネルギーが完全に右へ移っている）．\n$k_2=4k_1$：$\\omega_2/\\omega_1=\\sqrt{1+8}=3=3/1$，$p+q=4$ は偶数なので決して起こらない．実際，$\\alpha=n\\pi$ のとき $\\beta=3n\\pi$ で $\\cos\\alpha=\\cos\\beta$ となり $x_1=\\pm a$ にしかならない．"
+   }
+  ],
+  "idea": {
+   "tex": "弱結合のうなりで「ほぼ移る」のと「完全に移る」のは別で，完全移行は振動数比の整数論的条件（既約分数の分子分母の偶奇）で決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "基準振動",
+   "うなり",
+   "エネルギー移行"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-126",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "非対称な直線3原子分子の伸縮振動",
+  "topic": "非対称な直線3原子分子の伸縮振動",
+  "statement": {
+   "tex": "直線上に質量 $m_1,\\,M,\\,m_2$ の質点がこの順に並び，隣り合う質点がばね定数 $k$ の同じばねで結ばれている（直線3原子分子 $\\mathrm{A\\!-\\!B\\!-\\!C}$ の伸縮振動のモデル）．運動は分子軸方向のみとする．\n\\begin{enumerate}\n\\item 角振動数 $\\omega\\neq0$ の基準振動が満たす永年方程式を $\\omega^2$ の2次方程式として求めよ．\n\\item $m_1=m_2=m$ のとき，2つの振動数の比 $\\omega_{\\rm a}/\\omega_{\\rm s}$（反対称／対称）を $m/M$ で表し，${}^{16}\\mathrm{O}{}^{12}\\mathrm{C}{}^{16}\\mathrm{O}$（質量比 $16:12:16$）で数値を求めよ．\n\\item 一方の酸素を同位体に置き換えた ${}^{16}\\mathrm{O}{}^{12}\\mathrm{C}{}^{18}\\mathrm{O}$（$16:12:18$，ばね定数は不変）の2つの振動数を，(2) の対称伸縮振動数 $\\omega_{\\rm s}=\\sqrt{k/m_{16}}$ を単位として有効数字3桁で求めよ．また，対称性が破れたことで対称伸縮モードの性質がどう変わるか（赤外吸収の観点から）述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $Mm_1m_2\\omega^4-k(Mm_1+Mm_2+2m_1m_2)\\omega^2+k^2(m_1+M+m_2)=0$．　(2) $\\omega_{\\rm a}/\\omega_{\\rm s}=\\sqrt{1+2m/M}=1.91$．　(3) $0.971\\,\\omega_{\\rm s}$ と $1.90\\,\\omega_{\\rm s}$．中心対称が破れ，旧対称伸縮モードにも双極子変化が生じ赤外活性になる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 変位を $x_1,x_2,x_3$ とすると $L=\\tfrac12(m_1\\dot x_1^2+M\\dot x_2^2+m_2\\dot x_3^2)-\\tfrac k2[(x_2-x_1)^2+(x_3-x_2)^2]$．$x_i\\propto e^{i\\omega t}$ として\n\\[\\det\\begin{pmatrix}k-m_1\\omega^2&-k&0\\\\-k&2k-M\\omega^2&-k\\\\0&-k&k-m_2\\omega^2\\end{pmatrix}=0 .\\]\n展開すると $-\\omega^2[\\,Mm_1m_2\\omega^4-k(Mm_1+Mm_2+2m_1m_2)\\omega^2+k^2(m_1+M+m_2)\\,]=0$．$\\omega=0$ は並進なので，振動は括弧内 $=0$ で決まる．\n(2) $m_1=m_2=m$ を代入すると $Mm^2\\omega^4-2km(M+m)\\omega^2+k^2(M+2m)=0$ で，根は $\\omega^2=k/m$ と $\\omega^2=\\frac km(1+\\frac{2m}{M})$．前者は中心原子が静止し両端が逆向きに動く対称伸縮，後者は反対称伸縮．よって $\\omega_{\\rm a}/\\omega_{\\rm s}=\\sqrt{1+2m/M}=\\sqrt{1+32/12}=\\sqrt{11/3}=1.915$．\n(3) $m_1=16,\\ M=12,\\ m_2=18$（単位共通）で，$\\omega^2=\\Omega\\,k/16$ とおくと 2次方程式は $12\\cdot16\\cdot18\\,(\\Omega/16)^2-(192+216+576)(\\Omega/16)+46=0$，すなわち $13.5\\,\\Omega^2-61.5\\,\\Omega+46=0$．解は $\\Omega=0.9433,\\ 3.612$，$\\sqrt\\Omega=0.971,\\ 1.901$．\n重い同位体で両振動数とも下がる．根と係数の関係から $\\omega_1^2\\omega_2^2=k^2(m_1+M+m_2)/(Mm_1m_2)$ も確かめられる．\n対称分子では対称伸縮で双極子モーメントが変化せず赤外不活性だが，$m_1\\neq m_2$ ではモード形が非対称になり中心原子も動くため双極子が振動し，弱く赤外活性になる．"
+   }
+  ],
+  "idea": {
+   "tex": "質量の非対称性を入れた永年方程式を作り，同位体置換で振動数と選択則がどう変わるかを見る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "基準振動",
+   "連成振動",
+   "CO2",
+   "同位体効果",
+   "永年方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-127",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ばね定数の異なるばねで支えた棒",
+  "topic": "ばね定数の異なるばねで支えた棒",
+  "statement": {
+   "tex": "長さ $\\ell$，質量 $m$ の一様な剛体棒が水平に置かれ，左端はばね定数 $k$，右端はばね定数 $2k$ の鉛直なばねで下から支えられている．棒は鉛直面内でのみ運動し，変位は小さいとする．棒の中心の鉛直変位を $y$，棒の微小な傾き角を $\\theta$（右端が上がる向きを正）とし，棒の中心から右向きに測った位置を $x$（$-\\ell/2\\le x\\le\\ell/2$）とする．\n\\begin{enumerate}\n\\item 位置 $x$ の点の変位を $y,\\theta$ で表し，運動方程式を行列形で書け．\n\\item 2つの基準振動の角振動数を求めよ．\n\\item 各基準振動で，棒（またはその延長線）上で静止したままの点（節）の位置 $x$ を求め，どちらのモードの節が棒の上にあるか答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 変位 $y+x\\theta$；$m\\ddot y=-3ky-\\tfrac12k\\ell\\theta$，$\\tfrac{m\\ell^2}{12}\\ddot\\theta=-\\tfrac12k\\ell y-\\tfrac34k\\ell^2\\theta$\n(2) $\\omega_\\mp^2=(6\\mp2\\sqrt3)\\,k/m$\n(3) $\\omega_-$：$x=\\left(\\tfrac12+\\tfrac{\\sqrt3}{3}\\right)\\ell\\approx1.08\\ell$（棒の外，右側の延長上），$\\omega_+$：$x=\\left(\\tfrac12-\\tfrac{\\sqrt3}{3}\\right)\\ell\\approx-0.077\\ell$（棒の上，中心のわずか左）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} 位置 $x$ の変位は $y+x\\theta$．左端 $x=-\\ell/2$ の伸びは $y-\\ell\\theta/2$，右端は $y+\\ell\\theta/2$．ポテンシャルは（重力はつりあいで相殺）\n\\[ V=\\tfrac12k\\left(y-\\tfrac{\\ell}{2}\\theta\\right)^2+\\tfrac12(2k)\\left(y+\\tfrac{\\ell}{2}\\theta\\right)^2=\\tfrac32ky^2+\\tfrac12k\\ell y\\theta+\\tfrac38k\\ell^2\\theta^2. \\]\n運動エネルギーは $\\tfrac12m\\dot y^2+\\tfrac12\\cdot\\tfrac{m\\ell^2}{12}\\dot\\theta^2$．よって\n\\[ \\begin{pmatrix}m&0\\\\0&m\\ell^2/12\\end{pmatrix}\\begin{pmatrix}\\ddot y\\\\\\ddot\\theta\\end{pmatrix}=-\\begin{pmatrix}3k&k\\ell/2\\\\k\\ell/2&3k\\ell^2/4\\end{pmatrix}\\begin{pmatrix}y\\\\\\theta\\end{pmatrix}. \\]\n\\textbf{(2)} $\\lambda=m\\omega^2/k$ とおくと $\\det\\begin{pmatrix}3-\\lambda&\\ell/2\\\\\\ell/2&\\ell^2(3/4-\\lambda/12)\\end{pmatrix}=0$，すなわち $(3-\\lambda)(9-\\lambda)-3=0$，$\\lambda^2-12\\lambda+24=0$ より $\\lambda=6\\mp2\\sqrt3$．\n\\textbf{(3)} 1行目から $(3-\\lambda)y+\\tfrac{\\ell}{2}\\theta=0$，節は $x=-y/\\theta=\\dfrac{\\ell}{2(3-\\lambda)}$．\n$\\lambda=6-2\\sqrt3$：$3-\\lambda=2\\sqrt3-3$，$x=\\dfrac{\\ell}{2(2\\sqrt3-3)}=\\left(\\tfrac12+\\tfrac{\\sqrt3}{3}\\right)\\ell$（棒の外）．ほぼ並進だが柔らかい左端が大きく動く．\n$\\lambda=6+2\\sqrt3$：$3-\\lambda=-(3+2\\sqrt3)$，$x=-\\dfrac{\\ell}{2(3+2\\sqrt3)}=-\\dfrac{(2\\sqrt3-3)\\ell}{6}=\\left(\\tfrac12-\\tfrac{\\sqrt3}{3}\\right)\\ell\\approx-0.077\\ell$（棒の上）．ほぼ回転で，回転中心は中心からやや柔らかい側にずれる．\n両ばねが等しいときの節（$\\pm\\infty$ と中心）が，ばねの非対称により有限位置へ移ることに注意．"
+   }
+  ],
+  "idea": {
+   "tex": "ばね定数を非対称にすると並進と回転が混ざり，節の位置が x=ℓ/(2(3-λ)) で決まる．回転的モードの節が柔らかい側にずれるのが要点．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "基準振動",
+   "剛体",
+   "固有値問題",
+   "節"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-128",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "連成振動子のエネルギー完全移行の条件",
+  "topic": "連成振動子のエネルギー完全移行の条件",
+  "statement": {
+   "tex": "質量 $m$ の2つの質点が，壁—ばね(ばね定数 $k$)—質点1—ばね(ばね定数 $\\kappa$)—質点2—ばね(ばね定数 $k$)—壁 の順に一直線上につながれ，摩擦なく運動する．つり合い位置からの変位を $x_1,x_2$ とする．時刻 $t=0$ に質点1だけを $x_1=A$ に変位させ，$x_2=0$，両者とも静止の状態から放す．\n\\begin{enumerate}\n\\item 基準振動数 $\\omega_1<\\omega_2$ と，$x_1(t),x_2(t)$ を求めよ．\n\\item 「ある時刻に質点1がつり合い位置で静止し（$x_1=\\dot x_1=0$），全エネルギーが質点2の運動に移る」ことを完全移行と呼ぶ．$\\kappa/k=3/2$ のとき完全移行が起こる最初の時刻と，そのときの $x_2$ を求めよ．\n\\item $\\kappa/k=4$ のときは，弱結合でないにもかかわらず完全移行が決して起こらないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_1=\\sqrt{k/m}$，$\\omega_2=\\sqrt{(k+2\\kappa)/m}$，$x_{1,2}=\\frac{A}{2}(\\cos\\omega_1t\\pm\\cos\\omega_2t)$　(2) $t=\\pi\\sqrt{m/k}$，$x_2=-A$（静止）　(3) 証明（解説参照）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 運動方程式 $m\\ddot x_1=-(k+\\kappa)x_1+\\kappa x_2$，$m\\ddot x_2=-(k+\\kappa)x_2+\\kappa x_1$．和 $x_1+x_2$ は $\\omega_1^2=k/m$，差 $x_1-x_2$ は $\\omega_2^2=(k+2\\kappa)/m$ で振動する．初期条件から $x_1+x_2=A\\cos\\omega_1 t$，$x_1-x_2=A\\cos\\omega_2t$ なので\n\\[x_1=\\tfrac{A}{2}(\\cos\\omega_1t+\\cos\\omega_2t),\\quad x_2=\\tfrac{A}{2}(\\cos\\omega_1t-\\cos\\omega_2t).\\]\n(2) $x_1=0$ かつ $\\dot x_1=0$ を要求する．$\\tau=\\omega_1 t$，$r=\\omega_2/\\omega_1$ とおくと $\\cos\\tau+\\cos r\\tau=0$，$\\sin\\tau+r\\sin r\\tau=0$．$\\kappa/k=3/2$ なら $r=\\sqrt{1+2\\cdot 3/2}=2$．$\\sin\\tau+2\\sin2\\tau=\\sin\\tau(1+4\\cos\\tau)=0$．$\\sin\\tau=0$ の場合，$\\tau=\\pi$ で $\\cos\\pi+\\cos2\\pi=0$ を満たす．$\\cos\\tau=-1/4$ の場合は $\\cos\\tau+\\cos2\\tau=-1/4+(2/16-1)=-9/8\\neq0$ で不適．よって最初の時刻は $\\tau=\\pi$，すなわち $t=\\pi\\sqrt{m/k}$．このとき $x_2=\\frac A2(-1-1)=-A$，$\\dot x_2=\\frac A2(-\\omega_1\\sin\\pi+\\omega_2\\sin2\\pi)=0$．質点2は反対側の最大変位で静止しており，エネルギーはすべて質点2側にある．\n(3) $\\kappa/k=4$ では $r=3$．$\\cos\\tau+\\cos3\\tau=2\\cos2\\tau\\cos\\tau$，$\\sin\\tau+3\\sin3\\tau=\\sin\\tau(10-12\\sin^2\\tau)$．後者が0となるのは (i) $\\sin\\tau=0$：このとき $\\cos\\tau=\\pm1$，$\\cos2\\tau=1$ で前者 $=\\pm2\\neq0$．(ii) $\\sin^2\\tau=5/6$：このとき $\\cos2\\tau=1-2\\sin^2\\tau=-2/3\\neq0$，$\\cos\\tau\\neq0$ で前者 $\\neq0$．したがって $x_1=\\dot x_1=0$ は決して同時に成り立たない．一般に完全移行には $\\omega_2/\\omega_1=q/p$（既約，$p,q$ の偶奇が異なる）が必要で，$r=3$ は $p,q$ がともに奇数になり不可能である．"
+   }
+  ],
+  "idea": {
+   "tex": "完全移行は振動数比が「偶奇の異なる既約分数」のときに限り起こるという整数論的条件に帰着し，強結合でも起こる場合・弱結合でなくとも起こらない場合がある．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $t$：π sqrt(m/k) ; $x_2$：-A\n(3) 証明"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "基準振動",
+   "うなり",
+   "エネルギー移行"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-129",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "質量の異なる連成振り子のエネルギー移動",
+  "topic": "質量の異なる連成振り子のエネルギー移動",
+  "statement": {
+   "tex": "長さ $l$ の糸につるした質量 $m_1$，$m_2$ の2つの振り子が，おもり同士をばね定数 $k$ のばね（平衡で自然長，水平）で結ばれている．微小振れ角 $\\theta_1,\\theta_2$ を考え，ばねの伸びは $l(\\theta_1-\\theta_2)$ とする．$\\omega_0=\\sqrt{g/l}$，結合は弱い（$k(1/m_1+1/m_2)\\ll\\omega_0^2$）とする．\n\\begin{enumerate}\n\\item 基準振動数と基準モードを求めよ．\n\\item $t=0$ で $\\theta_1=\\theta_0$，$\\theta_2=0$，両者静止から放す．$\\theta_2(t)$ を求め，その包絡線の最大値を答えよ．\n\\item 振り子2が受け取りうるエネルギーの最大値は，初めのエネルギーの何倍か．また最初にその最大に達する時刻を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_1=\\omega_0$：$\\theta_1=\\theta_2$；$\\omega_2^2=\\omega_0^2+k\\big(\\frac1{m_1}+\\frac1{m_2}\\big)$：$m_1\\theta_1=-m_2\\theta_2$．　(2) $\\theta_2=\\dfrac{m_1\\theta_0}{m_1+m_2}(\\cos\\omega_1t-\\cos\\omega_2t)$，包絡線最大 $\\dfrac{2m_1}{m_1+m_2}\\theta_0$．　(3) $\\dfrac{4m_1m_2}{(m_1+m_2)^2}$ 倍，$t^*\\approx\\dfrac{\\pi}{\\omega_2-\\omega_1}\\approx\\dfrac{2\\pi\\omega_0}{k(1/m_1+1/m_2)}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $T=\\tfrac12l^2(m_1\\dot\\theta_1^2+m_2\\dot\\theta_2^2)$，$V=\\tfrac12gl(m_1\\theta_1^2+m_2\\theta_2^2)+\\tfrac12kl^2(\\theta_1-\\theta_2)^2$．運動方程式\n\\[\\ddot\\theta_1=-\\omega_0^2\\theta_1-\\frac{k}{m_1}(\\theta_1-\\theta_2),\\quad \\ddot\\theta_2=-\\omega_0^2\\theta_2-\\frac{k}{m_2}(\\theta_2-\\theta_1).\\]\n$\\theta_1=\\theta_2$ ではばねが働かず $\\omega_1=\\omega_0$．重心が動かないモード $m_1\\theta_1+m_2\\theta_2=0$ では $\\theta_1-\\theta_2=\\theta_1(1+m_1/m_2)$ より $\\omega_2^2=\\omega_0^2+k(1/m_1+1/m_2)$．\n\n(2) $\\boldsymbol\\theta=A(1,1)\\cos\\omega_1t+B(m_2,-m_1)\\cos\\omega_2t$．初期条件 $A+m_2B=\\theta_0$，$A-m_1B=0$ より $B=\\theta_0/(m_1+m_2)$，$A=m_1\\theta_0/(m_1+m_2)$．\n\\[\\theta_2=\\frac{m_1\\theta_0}{m_1+m_2}(\\cos\\omega_1t-\\cos\\omega_2t)=\\frac{2m_1\\theta_0}{m_1+m_2}\\sin\\frac{(\\omega_2-\\omega_1)t}{2}\\sin\\frac{(\\omega_1+\\omega_2)t}{2}.\\]\n包絡線の最大は $2m_1\\theta_0/(m_1+m_2)$．\n\n(3) 弱結合ではばねのエネルギーは無視でき，振り子2の振幅 $\\Theta_2$ でのエネルギーは $\\tfrac12m_2gl\\Theta_2^2$．初めは $\\tfrac12m_1gl\\theta_0^2$．比は\n\\[\\frac{m_2}{m_1}\\Big(\\frac{2m_1}{m_1+m_2}\\Big)^2=\\frac{4m_1m_2}{(m_1+m_2)^2}.\\]\n（弾性衝突で静止物体に渡るエネルギー比と同じ形で，$m_1=m_2$ のときのみ完全移動．）最初の最大は $(\\omega_2-\\omega_1)t/2=\\pi/2$，すなわち $t^*=\\pi/(\\omega_2-\\omega_1)$，$\\omega_2-\\omega_1\\approx k(1/m_1+1/m_2)/(2\\omega_0)$ より $t^*\\approx 2\\pi\\omega_0/[k(1/m_1+1/m_2)]$．"
+   }
+  ],
+  "idea": {
+   "tex": "質量が異なると基準モードが非対称になり，うなりによるエネルギー移動が不完全になる．移動率は弾性衝突と同じ 4m1m2/(m1+m2)^2．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "基準モード",
+   "うなり",
+   "エネルギー移動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-130",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "二重振り子の質量比と基準振動",
+  "topic": "二重振り子の質量比と基準振動",
+  "statement": {
+   "tex": "長さ $l$ の軽い棒2本からなる二重振り子が鉛直面内で運動する．上の棒は固定点から吊られ先端に質量 $m_1$，下の棒はその質点から吊られ先端に質量 $m_2=\\mu m_1$ がある．各棒の鉛直下向きからの角度を $\\theta_1,\\theta_2$ とし，重力加速度を $g$ とする．\n\\begin{enumerate}\n\\item ラグランジアンを書き，$\\theta_1,\\theta_2$ が小さいときの2次近似形を求めよ．\n\\item 基準振動数 $\\omega_\\pm$ を $\\mu$ の関数として求めよ．\n\\item $\\mu\\to0$ と $\\mu\\to\\infty$ の極限で $\\omega_\\pm^2$ がどうなるかを求め，それぞれ物理的に解釈せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L=\\tfrac12(m_1+m_2)l^2\\dot\\theta_1^2+\\tfrac12m_2l^2\\dot\\theta_2^2+m_2l^2\\dot\\theta_1\\dot\\theta_2\\cos(\\theta_1-\\theta_2)+(m_1+m_2)gl\\cos\\theta_1+m_2gl\\cos\\theta_2$．\n(2) $\\omega_\\pm^2=\\dfrac{g}{l}\\Bigl[(1+\\mu)\\pm\\sqrt{\\mu(1+\\mu)}\\Bigr]$．\n(3) $\\mu\\to0$：$\\omega_\\pm^2\\to g/l$（縮退）．$\\mu\\to\\infty$：$\\omega_-^2\\to g/(2l)$，$\\omega_+^2\\simeq 2\\mu g/l\\to\\infty$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $m_1$ の位置 $(l\\sin\\theta_1,-l\\cos\\theta_1)$，$m_2$ の位置 $(l\\sin\\theta_1+l\\sin\\theta_2,-l\\cos\\theta_1-l\\cos\\theta_2)$ より上式．小振幅では\n\\[ L_2=\\tfrac12 l^2\\bigl[(m_1+m_2)\\dot\\theta_1^2+2m_2\\dot\\theta_1\\dot\\theta_2+m_2\\dot\\theta_2^2\\bigr]-\\tfrac12gl\\bigl[(m_1+m_2)\\theta_1^2+m_2\\theta_2^2\\bigr]. \\]\n\n(2) 質量行列 $\\mathsf M=m_1l^2\\begin{pmatrix}1+\\mu&\\mu\\\\\\mu&\\mu\\end{pmatrix}$，ばね行列 $\\mathsf K=m_1gl\\begin{pmatrix}1+\\mu&0\\\\0&\\mu\\end{pmatrix}$．$\\lambda=\\omega^2l/g$ として $\\det(\\mathsf K-\\omega^2\\mathsf M)=0$ は\n\\[ (1+\\mu-(1+\\mu)\\lambda)(\\mu-\\mu\\lambda)-\\mu^2\\lambda^2=0\\ \\Rightarrow\\ \\lambda^2-2(1+\\mu)\\lambda+(1+\\mu)=0 \\]\n（$\\mu$ で割った）．よって $\\lambda=(1+\\mu)\\pm\\sqrt{(1+\\mu)^2-(1+\\mu)}=(1+\\mu)\\pm\\sqrt{\\mu(1+\\mu)}$．\n\n(3) $\\mu\\to0$：$\\lambda\\to1$ の重根．下の質点が軽いので上の振り子は単振り子（$g/l$）で振動し，下の振り子は上の質点からつるされた長さ $l$ の単振り子としてやはり $g/l$ で振動する．\n$\\mu\\to\\infty$：$\\sqrt{\\mu(1+\\mu)}=\\mu+\\tfrac12-\\tfrac1{8\\mu}+\\cdots$ より $\\lambda_-\\to\\tfrac12$，$\\lambda_+\\simeq2\\mu$．遅いモードは重い $m_2$ が長さ $2l$ の単振り子として振動（$g/(2l)$）．速いモードは軽い $m_1$ が，張力 $\\sim m_2g$ の2本の糸に横から引き戻される振動で，復元力 $\\sim 2m_2g/l$ により $\\omega^2\\simeq2\\mu g/l$．"
+   }
+  ],
+  "idea": {
+   "tex": "二重振り子の基準振動を質量比の関数として求め，両極限で振り子の物理（縮退・長さ2lの振り子・弦の横振動）を読み取る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "二重振り子",
+   "基準振動",
+   "小振動",
+   "極限"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-131",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "非対称直線三原子分子の振動",
+  "topic": "非対称直線三原子分子の振動",
+  "statement": {
+   "tex": "直線上に並んだ質量 $m_1,M,m_3$ の3原子が，隣どうしだけ同じばね定数 $k$ で結合している（両端の原子どうしは相互作用しない）．運動は分子軸方向のみとする．\n\\begin{enumerate}\n\\item 基準振動数 $\\omega$ が満たす方程式を求め，0 でない2つの $\\omega^2$ の和と積を質量と $k$ で表せ．\n\\item $m_1=m_3=m$ のとき2つの振動数を求め，その比が $M/m$ だけで決まることを示せ．\n\\item 同位体置換で片側の質量を $m_3=m+\\delta m$（$|\\delta m|\\ll m$）としたとき，2つの $\\omega^2$ の和と積が $\\delta m$ の1次でどう変わるかを求め，一方の端だけを重くしても高い方・低い方の両方の振動数が下がることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega^2\\bigl[m_1Mm_3\\omega^4-k(m_1M+Mm_3+2m_1m_3)\\omega^2+k^2(m_1+M+m_3)\\bigr]=0$．和 $k\\bigl(\\frac1{m_1}+\\frac2M+\\frac1{m_3}\\bigr)$，積 $\\dfrac{k^2(m_1+M+m_3)}{m_1Mm_3}$．\n(2) $\\omega^2=k/m$，$k(1/m+2/M)$；比 $\\sqrt{1+2m/M}$．\n(3) 和の変化 $-k\\,\\delta m/m^2$，積の変化 $-\\dfrac{k^2(m+M)}{m^3M}\\delta m$．個別には $\\delta\\omega_a^2=\\delta\\omega_b^2=-\\dfrac{k\\,\\delta m}{2m^2}$ で両方減少．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 変位 $\\xi_i\\propto e^{-i\\omega t}$ として $\\det\\bigl[k\\begin{pmatrix}1&-1&0\\\\-1&2&-1\\\\0&-1&1\\end{pmatrix}-\\omega^2\\mathrm{diag}(m_1,M,m_3)\\bigr]=0$．展開すると\n\\[ \\omega^2\\bigl[m_1Mm_3\\omega^4-k(m_1M+Mm_3+2m_1m_3)\\omega^2+k^2(m_1+M+m_3)\\bigr]=0. \\]\n$\\omega=0$ は全体の並進．残りの2根について，解と係数の関係より\n\\[ \\omega_a^2+\\omega_b^2=k\\Bigl(\\frac1{m_1}+\\frac2M+\\frac1{m_3}\\Bigr),\\qquad \\omega_a^2\\omega_b^2=\\frac{k^2(m_1+M+m_3)}{m_1Mm_3}. \\]\n\n(2) $m_1=m_3=m$ で和 $=k(2/m+2/M)$，積 $=k^2(2m+M)/(m^2M)$．$\\omega^2=k/m$ と $k(1/m+2/M)$ がこれを満たす（和：$k/m+k/m+2k/M$，積：$\\frac km\\cdot\\frac{k(M+2m)}{mM}$）．比は $\\sqrt{(1/m+2/M)/(1/m)}=\\sqrt{1+2m/M}$．\n\n(3) 和の変化：$\\delta(1/m_3)=-\\delta m/m^2$ より $\\delta(\\omega_a^2+\\omega_b^2)=-k\\delta m/m^2$．\n積：$P=k^2(m_1+M+m_3)/(m_1Mm_3)$ の対数微分 $\\delta\\ln P=\\frac{\\delta m}{2m+M}-\\frac{\\delta m}{m}=-\\frac{(m+M)\\delta m}{m(2m+M)}$．よって\n\\[ \\delta(\\omega_a^2\\omega_b^2)=-\\frac{k^2(2m+M)}{m^2M}\\cdot\\frac{(m+M)\\delta m}{m(2m+M)}=-\\frac{k^2(m+M)}{m^3M}\\delta m. \\]\n個別には，$\\omega_a^2=k/m$（反対称），$\\omega_b^2=k(1/m+2/M)$ とおき $\\delta\\omega_a^2+\\delta\\omega_b^2=S$，$\\omega_b^2\\delta\\omega_a^2+\\omega_a^2\\delta\\omega_b^2=\\delta P$ を解くと\n\\[ \\delta\\omega_a^2=\\frac{\\delta P-\\omega_a^2S}{\\omega_b^2-\\omega_a^2},\\quad \\delta\\omega_b^2=\\frac{\\omega_b^2S-\\delta P}{\\omega_b^2-\\omega_a^2}. \\]\n$\\omega_b^2-\\omega_a^2=2k/M$，$\\omega_a^2S=-k^2\\delta m/m^3$，$\\omega_b^2S=-\\frac{k^2(M+2m)}{m^3M}\\delta m$ を代入すると\n\\[ \\delta\\omega_a^2=-\\frac{k\\,\\delta m}{2m^2},\\qquad \\delta\\omega_b^2=-\\frac{k\\,\\delta m}{2m^2}. \\]\n$\\delta m>0$ なら両方とも減少する（摂動論的には，一方の端の振幅の2乗が両モードとも同じ割合を占めるため）．"
+   }
+  ],
+  "idea": {
+   "tex": "非対称三原子分子の基準振動数は個別に求めなくても和と積で特徴づけられ，同位体置換の1次効果も解と係数の関係から求まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "基準振動",
+   "三原子分子",
+   "同位体効果",
+   "解と係数の関係",
+   "摂動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-132",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 30,
+  "theme": "一端自由のばね－質点鎖",
+  "topic": "一端自由のばね－質点鎖",
+  "statement": {
+   "tex": "質量 $m$ の $N$ 個の質点が直線上に並び，ばね定数 $k$ の $N$ 本のばねでつながっている．1本目のばねは壁と質点1を結び，以下ばね $j$ は質点 $j-1$ と $j$ を結ぶ．最後の質点 $N$ の先には何もつながっていない（自由端）．\n\\begin{enumerate}\n\\item 運動方程式を行列で書き，基準振動数が\n\\[ \\omega_n=2\\sqrt{\\frac km}\\sin\\frac{(2n-1)\\pi}{2(2N+1)}\\qquad(n=1,\\dots,N) \\]\nであることを示せ．（ヒント：$x_j\\propto\\sin(jq)$ を試し，自由端の条件を $x_{N+1}=x_N$ と書き直せ．）\n\\item $N=2$ のときの2つの振動数を根号で表せ．\n\\item 全質量 $\\mathcal M=Nm$ と全体のばね定数 $\\mathcal K=k/N$ を固定して $N\\to\\infty$ とした極限で，最低振動数 $\\omega_1$ が一端固定・他端自由の一様な弾性棒の基本振動数に一致することを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $m\\ddot{\\boldsymbol x}=-k\\mathsf A\\boldsymbol x$，$\\mathsf A$ は対角 $(2,\\dots,2,1)$，副対角 $-1$ の三重対角行列．$q=\\frac{(2n-1)\\pi}{2N+1}$ で $\\omega^2=\\frac{4k}{m}\\sin^2\\frac q2$．\n(2) $\\omega^2=\\dfrac{(3\\mp\\sqrt5)k}{2m}$．\n(3) $\\omega_1\\to\\dfrac{\\pi}{2}\\sqrt{\\mathcal K/\\mathcal M}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 質点 $j$（$1\\le j\\le N-1$）：$m\\ddot x_j=-k(2x_j-x_{j-1}-x_{j+1})$（$x_0\\equiv0$）．質点 $N$：$m\\ddot x_N=-k(x_N-x_{N-1})$．これは仮想的な $x_{N+1}\\equiv x_N$ を導入すると一般式と同じ形になる．\n$x_j=\\sin(jq)e^{-i\\omega t}$ は $x_0=0$ を満たし，一般式から $m\\omega^2=k(2-2\\cos q)$，$\\omega^2=\\frac{4k}{m}\\sin^2\\frac q2$．自由端条件 $\\sin((N+1)q)=\\sin(Nq)$ は $2\\cos\\bigl((N+\\tfrac12)q\\bigr)\\sin\\frac q2=0$ で，$q\\ne0$ だから $(N+\\tfrac12)q=(n-\\tfrac12)\\pi$，$q=\\frac{(2n-1)\\pi}{2N+1}$．$n=1,\\dots,N$ で互いに異なる $N$ 個の振動数\n\\[ \\omega_n=2\\sqrt{k/m}\\,\\sin\\frac{(2n-1)\\pi}{2(2N+1)} \\]\nを得る（行列 $\\mathsf A$ は $N$ 次なのでこれで全部）．\n\n(2) $N=2$：$\\mathsf A=\\begin{pmatrix}2&-1\\\\-1&1\\end{pmatrix}$，固有値 $\\lambda^2-3\\lambda+1=0$ より $\\lambda=(3\\mp\\sqrt5)/2$．$\\omega^2=\\lambda k/m$．（公式でも $4\\sin^2(\\pi/10)=(3-\\sqrt5)/2$，$4\\sin^2(3\\pi/10)=(3+\\sqrt5)/2$．）\n\n(3) $k=N\\mathcal K$，$m=\\mathcal M/N$ より $\\sqrt{k/m}=N\\sqrt{\\mathcal K/\\mathcal M}$．$\\omega_1=2N\\sqrt{\\mathcal K/\\mathcal M}\\sin\\frac{\\pi}{2(2N+1)}\\to2N\\sqrt{\\mathcal K/\\mathcal M}\\cdot\\frac{\\pi}{4N}=\\frac\\pi2\\sqrt{\\mathcal K/\\mathcal M}$．\n一方，長さ $\\ell$，ヤング率 $E$，断面積 $S$，密度 $\\rho$ の棒（$\\mathcal K=ES/\\ell$，$\\mathcal M=\\rho S\\ell$）の固定－自由端の縦振動の基本振動は波長 $4\\ell$，$\\omega=\\frac{\\pi}{2\\ell}\\sqrt{E/\\rho}=\\frac\\pi2\\sqrt{\\mathcal K/\\mathcal M}$ で一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "一端自由の境界条件を鏡像的な仮想質点で処理すると固有振動数が閉じた形で求まり，連続極限で棒の1/4波長振動になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "境界条件",
+   "三重対角行列",
+   "連続極限",
+   "弾性棒"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-133",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 30,
+  "theme": "3原子直線分子の基準振動",
+  "topic": "3原子直線分子の基準振動",
+  "statement": {
+   "tex": "なめらかな直線上に，質量 $m$，$M$，$m$ の 3 質点がこの順に並び，隣どうしが同じばね定数 $k$ の軽いばねでつながれている（直線 3 原子分子のモデル）．運動は直線上に限る．\n\\begin{enumerate}\n\\item 系の基準振動の角振動数をすべて求め，それぞれの振動の様子（各質点の変位の比）を述べよ．\n\\item 中央の質点を固定したとき，両端の質点の振動の角振動数を求め，(1) のどの振動と一致するか答えよ．また一致する理由を説明せよ．\n\\item $m:M=16:12$（CO$_2$ のモデル）のとき，非対称な振動と対称な振動の振動数の比を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0$（並進），$\\sqrt{k/m}$（両端が逆向き・中央静止），$\\sqrt{\\dfrac km\\left(1+\\dfrac{2m}{M}\\right)}$（両端が同じ向き・中央が逆向き，変位比 $1:-2m/M:1$）　(2) $\\sqrt{k/m}$，対称振動と一致　(3) 約 $1.91$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 変位を $x_1,x_2,x_3$ とすると\n\\[\nm\\ddot x_1=-k(x_1-x_2),\\quad M\\ddot x_2=-k(x_2-x_1)-k(x_2-x_3),\\quad m\\ddot x_3=-k(x_3-x_2).\n\\]\n$x_i=X_ie^{i\\omega t}$ とおくと固有値問題になり，$\\omega^2=0,\\ \\dfrac km,\\ \\dfrac km+\\dfrac{2k}{M}$．\n・$\\omega=0$：$X_1=X_2=X_3$，全体の並進．\n・$\\omega^2=k/m$：$X_2=0,\\ X_3=-X_1$．中央は静止し，両端が逆向きに振動（対称伸縮）．\n・$\\omega^2=\\dfrac km\\left(1+\\dfrac{2m}M\\right)$：$X_1=X_3$，重心不動の条件 $2mX_1+MX_2=0$ より $X_2=-\\dfrac{2m}{M}X_1$（非対称伸縮）．\n\n(2) 中央を固定すると各端の質点は 1 本のばねにつながれた単振動で $\\omega=\\sqrt{k/m}$．対称伸縮では中央がもともと静止しているので，中央を固定しても運動は変わらず，同じ角振動数になる．\n\n(3) $\\dfrac{\\omega_3}{\\omega_2}=\\sqrt{1+\\dfrac{2m}{M}}=\\sqrt{1+\\dfrac{32}{12}}\\approx1.91$．"
+   }
+  ],
+  "idea": {
+   "tex": "基準振動を対称性（並進・対称・非対称）で分類すると，重心不動の条件だけで変位比と振動数が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "基準振動",
+   "3原子分子",
+   "重心",
+   "固有値"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-134",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 30,
+  "theme": "ばね結合振り子のエネルギー移動設計",
+  "topic": "ばね結合振り子のエネルギー移動設計",
+  "statement": {
+   "tex": "間隔 $a$ の2つの固定点から長さ $l$ の軽い棒で質量 $m$ の質点をつるした2つの振り子がある．各棒の固定点から距離 $h\\ (\\le l)$ の点どうしを，自然長 $a$，ばね定数 $k$ の軽いばねで水平につなぐ．鉛直面内での微小振動を考え，$\\omega_0=\\sqrt{g/l}$ とする（棒の質量・太さは無視）．\n\\begin{enumerate}\n\\item 振れ角 $\\theta_1,\\theta_2$ の運動方程式を書き，規準角振動数を求めよ．\n\\item $t=0$ で $\\theta_1=\\theta_0$，$\\theta_2=0$，両者静止から放す．振り子1の振動がいったん完全に止まる（振幅の包絡線が 0 になる）最初の時刻 $\\tau$ を求めよ．\n\\item $\\tau$ がちょうど振り子の周期 $2\\pi/\\omega_0$ の $N$ 倍になるような $h$ を求めよ．$m=0.20\\ \\mathrm{kg}$，$l=1.0\\ \\mathrm{m}$，$k=4.0\\ \\mathrm{N/m}$，$g=9.8\\ \\mathrm{m/s^2}$，$N=10$ のときの値も求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $ml^2\\ddot\\theta_{1,2}=-mgl\\theta_{1,2}\\mp kh^2(\\theta_1-\\theta_2)$，$\\omega_0,\\ \\sqrt{\\omega_0^2+2kh^2/(ml^2)}$　(2) $\\tau=\\dfrac{\\pi}{\\Omega-\\omega_0}$（$\\Omega=\\sqrt{\\omega_0^2+2kh^2/(ml^2)}$）　(3) $h=\\sqrt{\\dfrac{mgl(4N+1)}{8kN^2}}$，$h\\approx0.16\\ \\mathrm{m}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ばねの伸びは $h\\sin\\theta_2-h\\sin\\theta_1\\approx h(\\theta_2-\\theta_1)$．ばねの力は水平で，腕の長さ $h$ のところに働くので，固定点まわりのトルクは $\\pm kh^2(\\theta_2-\\theta_1)$（1次近似）．\n\\[ml^2\\ddot\\theta_1=-mgl\\theta_1-kh^2(\\theta_1-\\theta_2),\\quad ml^2\\ddot\\theta_2=-mgl\\theta_2+kh^2(\\theta_1-\\theta_2).\\]\n和 $\\theta_1+\\theta_2$ は $\\omega_0$，差 $\\theta_1-\\theta_2$ は $\\Omega=\\sqrt{\\omega_0^2+2kh^2/(ml^2)}$ で振動する．\n\n(2) 初期条件より $\\theta_1=\\dfrac{\\theta_0}{2}(\\cos\\omega_0t+\\cos\\Omega t)=\\theta_0\\cos\\dfrac{(\\Omega-\\omega_0)t}{2}\\cos\\dfrac{(\\Omega+\\omega_0)t}{2}$．包絡線が初めて 0 になるのは $\\tau=\\dfrac{\\pi}{\\Omega-\\omega_0}$．このとき $\\theta_2$ の包絡線は $\\theta_0$ で，エネルギーは振り子2に完全に移っている．\n\n(3) $\\tau=\\dfrac{2\\pi N}{\\omega_0}$ より $\\Omega=\\omega_0\\left(1+\\dfrac1{2N}\\right)$．したがって\n\\[\\frac{2kh^2}{ml^2}=\\omega_0^2\\left(\\frac1N+\\frac1{4N^2}\\right)\\ \\Rightarrow\\ h=\\sqrt{\\frac{mgl(4N+1)}{8kN^2}} .\\]\n数値：$h^2=\\dfrac{0.20\\times9.8\\times1.0\\times41}{8\\times4.0\\times100}\\ \\mathrm{m^2}\\approx0.0251\\ \\mathrm{m^2}$，$h\\approx0.16\\ \\mathrm{m}$（$\\le l$ を満たす）．結合はばねの取付け位置の2乗で効くので，$h$ を変えるだけでエネルギー移動の速さを調整できる．"
+   }
+  ],
+  "idea": {
+   "tex": "結合の強さは取付け位置の2乗 $kh^2$ で決まり，規準振動数差の逆数がエネルギー移動時間を与えるので，$h$ で移動周期を設計できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "連成振り子",
+   "うなり",
+   "エネルギー移動",
+   "規準振動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-135",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 30,
+  "theme": "自動車の2自由度上下振動",
+  "topic": "自動車の2自由度上下振動",
+  "statement": {
+   "tex": "自動車の上下振動を次の 2 自由度系で考える．車体（質量 $M$）はサスペンションのばね（ばね定数 $K$）で車軸・車輪（質量 $m$）に支えられ，車輪はタイヤ（ばね定数 $k$）を介して水平な路面に乗っている．鉛直方向の運動だけを考え，減衰は無視する．\n\\begin{enumerate}\n\\item つりあいの位置からの車体の変位を $X$，車軸の変位を $x$ として運動方程式を書き，固有角振動数 $\\nu$ の満たす方程式を求めよ．\n\\item $M\\gg m$ のとき，2 つの固有角振動数の近似式を求め，それぞれの振動でばねがどのように働いているかを説明せよ．\n\\item $M=1.2\\times10^3$ kg，$m=1.2\\times10^2$ kg，$K=6.0\\times10^4$ N/m，$k=6.0\\times10^5$ N/m のとき，2 つの固有振動数 [Hz] を求めて (2) の近似と比べよ．また，低い方の振動で車軸の振幅は車体の振幅の何倍か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $M\\ddot X=-K(X-x)$，$m\\ddot x=K(X-x)-kx$；$Mm\\nu^4-\\{M(K+k)+mK\\}\\nu^2+Kk=0$　(2) $\\nu_1^2\\approx\\dfrac{Kk}{(K+k)M}$（2 つのばねの直列で車体が振動），$\\nu_2^2\\approx\\dfrac{K+k}{m}$（車体はほぼ静止し車軸が 2 つのばねの並列で振動）　(3) $f_1\\approx1.07$ Hz，$f_2\\approx11.8$ Hz（近似もほぼ同じ 1.07 Hz，11.8 Hz），振幅比 約 0.092 倍（近似式では 0.091 倍）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 重力はつりあいの位置の定義に吸収される．サスペンションの伸びの変化は $X-x$，タイヤの縮みの変化は $-x$ に比例するから\n\\[ M\\ddot X=-K(X-x),\\qquad m\\ddot x=K(X-x)-kx. \\]\n$X=Ae^{i\\nu t}$，$x=Be^{i\\nu t}$ を代入し，\n\\[ (K-M\\nu^2)A-KB=0,\\qquad -KA+(K+k-m\\nu^2)B=0. \\]\n係数行列式 $=0$ より\n\\[ Mm\\nu^4-\\{M(K+k)+mK\\}\\nu^2+Kk=0. \\]\n(2) 低い振動では車軸の慣性が無視でき，$x$ は準静的に $K(X-x)=kx$，すなわち $x=\\dfrac{K}{K+k}X$．車体には $-\\dfrac{Kk}{K+k}X$ の力がはたらき（直列ばね），\n\\[ \\nu_1^2\\approx\\frac{Kk}{(K+k)M}. \\]\n高い振動では重い車体はほとんど動けず $X\\approx0$，車軸は上下のばねに同時に引かれ（並列ばね）\n\\[ \\nu_2^2\\approx\\frac{K+k}{m}. \\]\n（2 根の積 $\\nu_1^2\\nu_2^2=Kk/(Mm)$ も近似で厳密に満たされる．）\\\\\n(3) $K/M=50$，$(K+k)/m=5500$，$K/m=500$，$Kk/(Mm)=2.5\\times10^5$（単位 s$^{-2}$）．\n\\[ \\nu^4-5550\\nu^2+2.5\\times10^5=0\\ \\Rightarrow\\ \\nu_1^2=45.4,\\ \\nu_2^2=5505. \\]\n$f=\\nu/2\\pi$ より $f_1=1.07$ Hz，$f_2=11.8$ Hz．近似式は $\\nu_1^2=\\frac{6\\times10^4\\cdot6\\times10^5}{6.6\\times10^5\\cdot1200}=45.5$，$\\nu_2^2=5500$ で $1.07$ Hz，$11.8$ Hz とよく一致する．低い振動の振幅比は第 1 式から $B/A=(K-M\\nu_1^2)/K=1-\\frac{1200\\times45.4}{6\\times10^4}=0.092$（近似 $K/(K+k)=0.091$）．"
+   }
+  ],
+  "idea": {
+   "tex": "質量比が大きい 2 自由度系は，ばねの直列（車体モード）と並列（車輪モード）に分離して近似できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "基準振動",
+   "2自由度系",
+   "ばね",
+   "C"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-136",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 30,
+  "theme": "2自由度ばね系の逆問題と縮退の不可能性",
+  "topic": "2自由度ばね系の逆問題と縮退の不可能性",
+  "statement": {
+   "tex": "直線上で，固定点 A と質量 $m_1$ の質点をばね定数 $k_1$ のばねで，$m_1$ と質量 $m_2$ の質点を $k_2$ のばねで，$m_2$ と固定点 B を $k_3$ のばねでつなぐ．つりあいではばねは自然長で，運動は AB 上に限る．\n\\begin{enumerate}\n\\item 基準振動の角振動数 $\\omega_\\pm$ が満たす方程式を求めよ．\n\\item $\\omega_+^2+\\omega_-^2$ と $\\omega_+^2\\omega_-^2$ をばね定数と質量で表せ．\n\\item $m_1=m_2=m$，$k_1=k_3$ の系で振動数 $f_-=1.00\\,\\mathrm{Hz}$，$f_+=1.20\\,\\mathrm{Hz}$ が測定された．$m=0.200\\,\\mathrm{kg}$ として $k_1,k_2$ を求めよ．\n\\item $k_2>0$ である限り $\\omega_+=\\omega_-$（縮退）は起こらず，$\\omega_+^2-\\omega_-^2\\ge2k_2/\\sqrt{m_1m_2}$ であることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $m_1m_2\\omega^4-\\{m_1(k_2+k_3)+m_2(k_1+k_2)\\}\\omega^2+k_1k_2+k_2k_3+k_3k_1=0$．　(2) 和 $\\dfrac{k_1+k_2}{m_1}+\\dfrac{k_2+k_3}{m_2}$，積 $\\dfrac{k_1k_2+k_2k_3+k_3k_1}{m_1m_2}$．　(3) $k_1=m\\omega_-^2\\approx7.90\\,\\mathrm{N/m}$，$k_2=\\tfrac m2(\\omega_+^2-\\omega_-^2)\\approx1.74\\,\\mathrm{N/m}$．　(4) 証明（解説参照）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 変位 $x_1,x_2$ で $L=\\frac12(m_1\\dot x_1^2+m_2\\dot x_2^2)-\\frac12\\{k_1x_1^2+k_2(x_1-x_2)^2+k_3x_2^2\\}$．運動方程式 $m_1\\ddot x_1=-(k_1+k_2)x_1+k_2x_2$，$m_2\\ddot x_2=k_2x_1-(k_2+k_3)x_2$．$x_i\\propto\\cos\\omega t$ で行列式 $=0$：\n\\[ (k_1+k_2-m_1\\omega^2)(k_2+k_3-m_2\\omega^2)-k_2^2=0, \\]\n展開して答えの式．\n\\item 根と係数の関係より $\\omega_+^2+\\omega_-^2=\\frac{k_1+k_2}{m_1}+\\frac{k_2+k_3}{m_2}$，$\\omega_+^2\\omega_-^2=\\frac{k_1k_2+k_2k_3+k_3k_1}{m_1m_2}$．\n\\item 対称な系では同位相モード $x_1=x_2$ で中央のばねは伸びず $\\omega_-^2=k_1/m$，逆位相モード $x_1=-x_2$ で $\\omega_+^2=(k_1+2k_2)/m$．よって $k_1=m\\omega_-^2=0.200\\times(2\\pi)^2=7.90\\,\\mathrm{N/m}$，$k_2=\\frac m2(\\omega_+^2-\\omega_-^2)=0.100\\times(2\\pi)^2\\times(1.44-1)=1.74\\,\\mathrm{N/m}$．（(2) の積の式 $\\omega_+^2\\omega_-^2=k_1(k_1+2k_2)/m^2$ とも整合．）\n\\item 判別式は\n\\[ D=\\Bigl(\\frac{k_1+k_2}{m_1}+\\frac{k_2+k_3}{m_2}\\Bigr)^2-\\frac{4(k_1k_2+k_2k_3+k_3k_1)}{m_1m_2}=\\Bigl(\\frac{k_1+k_2}{m_1}-\\frac{k_2+k_3}{m_2}\\Bigr)^2+\\frac{4k_2^2}{m_1m_2}. \\]\n$\\omega_+^2-\\omega_-^2=\\sqrt D\\ge\\frac{2k_2}{\\sqrt{m_1m_2}}>0$．結合がある限り，2つの「孤立した」振動数 $(k_1+k_2)/m_1$，$(k_2+k_3)/m_2$ を一致させても縮退は解ける（準位反発）．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "2自由度系の振動数の和と積は系のパラメータで決まり，対称系なら測定値から逆にばね定数が決まる．判別式は完全平方和で，結合 $k_2$ があれば縮退は起きない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "C",
+   "連成振動",
+   "基準振動",
+   "逆問題",
+   "準位反発"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-137",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "CO₂ 型の直線3原子分子の基準振動数の比",
+  "topic": "CO₂ 型の直線3原子分子の基準振動数の比",
+  "statement": {
+   "tex": "質量 $m$，$M$，$m$ の3原子が直線上にばね $k$ でつながる．\n\\begin{enumerate}\n\\item 3つの基準振動数を求めよ．\n\\item $m=16$，$M=12$ で非対称伸縮と対称伸縮の振動数の比を求めよ．\n\\item 振動数 $0$ のモードの意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0$，$\\sqrt{k/m}$，$\\sqrt{\\frac km\\left(1+\\frac{2m}M\\right)}$　(2) $\\sqrt{1+\\frac{32}{12}}\\approx1.91$　(3) 全体の並進"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 中央が止まる対称伸縮と，両端が同じ向きに動く非対称伸縮．"
+   }
+  ],
+  "idea": {
+   "tex": "分子の振動スペクトルは質量比で決まる．原題の一般式を CO$_2$ の値で評価させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "基準振動",
+   "分子振動",
+   "ゼロモード"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-138",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 2,
+  "minutes": 25,
+  "theme": "N = 3 の質点・ばね鎖の基準振動数",
+  "topic": "N = 3 の質点・ばね鎖の基準振動数",
+  "statement": {
+   "tex": "$N$ 個の等しい質量 $m$ が $N+1$ 本のばね $k$ で両端固定につながる．\n\\begin{enumerate}\n\\item 基準振動数が $\\omega_n=2\\sqrt{\\frac km}\\sin\\frac{n\\pi}{2(N+1)}$ であることを，$x_j\\propto\\sin\\frac{nj\\pi}{N+1}$ を代入して示せ．\n\\item $N=3$ の値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-\\omega^2x_j=\\frac km(x_{j+1}-2x_j+x_{j-1})$ に代入　(2) $\\approx0.765,\\ 1.414,\\ 1.848$（$\\sqrt{k/m}$ 単位）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\sin(a+b)+\\sin(a-b)=2\\sin a\\cos b$．"
+   }
+  ],
+  "idea": {
+   "tex": "離散鎖の基準振動は正弦波で，分散関係が現れる．原題の一般の $N$ を具体化した．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "基準振動",
+   "離散鎖",
+   "固有値"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
    "origin": "derived",
    "rights": "unverified"
   },
@@ -4281,6 +6656,1049 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-139",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 3,
+  "minutes": 30,
+  "theme": "半円上のビーズ列の基準振動と中立平衡",
+  "topic": "半円上のビーズ列の基準振動と中立平衡",
+  "statement": {
+   "tex": "半径 $R$ の半円形の針金があり，両端を $B$（角 $\\theta=0$），$A$（角 $\\theta=\\pi$）とする．針金上を質量 $m$ の $N$ 個のビーズがなめらかに動き，$B$–ビーズ1，ビーズ1–ビーズ2，…，ビーズ $N$–$A$ が，ばね定数 $k$，自然長 $\\ell_0$ の $N+1$ 本のばねで結ばれている（ばねは弦に沿って直線的に伸びる）．重力は無視し，ビーズ $i$ の角を $\\theta_i$ とする．\n\\begin{enumerate}\n\\item 等間隔の平衡配置のまわりの微小振動の固有角振動数をすべて求めよ．\n\\item $\\ell_0=0$，$N=1$ のとき，ビーズは半円上のどこにあっても平衡であることを示し，(1) の結果と整合することを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\varphi=\\dfrac{\\pi}{N+1}$ として $\\omega_n^2=\\dfrac{4k}{m}\\left[\\cos\\varphi+\\dfrac{\\ell_0}{2R}\\sin\\dfrac\\varphi2\\right]\\sin^2\\dfrac{n\\pi}{2(N+1)}$（$n=1,\\dots,N$）．　(2) $|PA|^2+|PB|^2=4R^2$ でポテンシャル一定．(1) で $\\varphi=\\pi/2$ とすると $\\omega=0$ となり整合．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\theta_0=0$，$\\theta_{N+1}=\\pi$，$\\varphi_j=\\theta_j-\\theta_{j-1}$ とすると，弦の長さは $2R\\sin(\\varphi_j/2)$ で\n\\[ V=\\sum_{j=1}^{N+1}g(\\varphi_j),\\qquad g(\\varphi)=\\frac k2\\left(2R\\sin\\frac\\varphi2-\\ell_0\\right)^2,\\qquad T=\\frac{mR^2}2\\sum_i\\dot\\theta_i^2 . \\]\n$\\partial V/\\partial\\theta_i=g'(\\varphi_i)-g'(\\varphi_{i+1})$ なので，すべての $\\varphi_j=\\varphi=\\pi/(N+1)$ の等間隔配置は平衡．2階微分は\n\\[ g''(\\varphi)=k\\left[R^2\\cos^2\\frac\\varphi2-\\left(2R\\sin\\frac\\varphi2-\\ell_0\\right)\\frac R2\\sin\\frac\\varphi2\\right]=kR^2\\left[\\cos\\varphi+\\frac{\\ell_0}{2R}\\sin\\frac\\varphi2\\right]\\equiv\\kappa . \\]\nよって $V\\approx\\text{const}+\\frac\\kappa2\\sum_{j}(\\delta\\theta_j-\\delta\\theta_{j-1})^2$（$\\delta\\theta_0=\\delta\\theta_{N+1}=0$）で，両端固定の一様な $N$ 質点ばね鎖と同じ形になる．その固有値は $4\\kappa\\sin^2\\frac{n\\pi}{2(N+1)}$ なので\n\\[ \\omega_n^2=\\frac{4\\kappa}{mR^2}\\sin^2\\frac{n\\pi}{2(N+1)}=\\frac{4k}{m}\\left[\\cos\\varphi+\\frac{\\ell_0}{2R}\\sin\\frac\\varphi2\\right]\\sin^2\\frac{n\\pi}{2(N+1)} . \\]\n例えば $N=2$ では $\\omega^2=\\frac{k}{4m}(2+\\ell_0/R)\\times\\{1,3\\}$．\n(2) ビーズを $P$ とすると，$AB$ は直径なので $\\angle APB=90^\\circ$（タレスの定理），$|PA|^2+|PB|^2=|AB|^2=4R^2$．$\\ell_0=0$ では $V=\\frac k2(|PA|^2+|PB|^2)=2kR^2$ が一定なので，どこでも（中立）平衡．(1) で $N=1$，$\\ell_0=0$ とすると $\\varphi=\\pi/2$，$\\cos\\varphi=0$ で $\\omega=0$ となり整合する．"
+   }
+  ],
+  "idea": {
+   "tex": "各ばねの2階微分が共通の有効ばね定数 $\\kappa$ を与え，問題は両端固定の一様鎖に帰着する．自然長0のばねでは円弧の幾何（タレスの定理）により有効剛性が $\\cos\\varphi$ に比例し，$N=1$ で中立になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "基準振動",
+   "ラグランジアン",
+   "拘束運動",
+   "ばね鎖",
+   "中立平衡"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-140",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ばね付き台車上の振り子と準位反発",
+  "topic": "ばね付き台車上の振り子と準位反発",
+  "statement": {
+   "tex": "水平な床の上を摩擦なく動く質量 $m$ の台車が，ばね定数 $k$ のばねで壁につながれている．台車には長さ $L$ の質量の無視できる棒の上端が支点として取り付けられ，下端に質量 $\\mu$ のおもりがついた振り子がぶら下がっている（棒は台車の運動方向を含む鉛直面内で振れる）．台車の変位を $x$，棒の鉛直からの角度を $\\theta$ とし，重力加速度を $g$ とする．\n\\begin{enumerate}\n\\item 微小振動の固有角振動数 $\\omega_\\pm$ $(\\omega_-<\\omega_+)$ が満たす $\\omega^2$ の2次方程式を求めよ．また $\\omega_+^2\\omega_-^2$ が $\\mu$ によらないことを示せ．\n\\item 「台車だけの振動数」$\\sqrt{k/m}$ と「固定支点の振り子の振動数」$\\sqrt{g/L}$ が，どちらも必ず $\\omega_-$ と $\\omega_+$ の間にあることを示せ．\n\\item $k/m=g/L\\equiv\\omega_0^2$ の場合を考え，$\\varepsilon=\\mu/m$ とする．$\\omega_\\pm$ を求めよ．さらに $t=0$ で $x=0$，$\\theta=\\theta_0$（小さい），両者静止から放したときの $x(t)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $m\\omega^4-\\left[k+(m+\\mu)\\dfrac gL\\right]\\omega^2+\\dfrac{kg}{L}=0$，$\\omega_+^2\\omega_-^2=\\dfrac{kg}{mL}$　(2) 証明（解説参照）　(3) $\\omega_\\pm^2=\\dfrac{\\omega_0^2}{2}\\left[2+\\varepsilon\\pm\\sqrt{\\varepsilon(4+\\varepsilon)}\\right]$，$x(t)=L\\theta_0\\sqrt{\\dfrac{\\varepsilon}{4+\\varepsilon}}\\left(\\cos\\omega_-t-\\cos\\omega_+t\\right)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "おもりの位置は $(x+L\\sin\\theta,\\,-L\\cos\\theta)$．2次まで展開すると\n\\[ T=\\tfrac12(m+\\mu)\\dot x^2+\\mu L\\dot x\\dot\\theta+\\tfrac12\\mu L^2\\dot\\theta^2,\\qquad V=\\tfrac12kx^2+\\tfrac12\\mu gL\\theta^2. \\]\n\\begin{enumerate}\n\\item 質量行列 $\\mathsf M=\\begin{pmatrix}m+\\mu&\\mu L\\\\ \\mu L&\\mu L^2\\end{pmatrix}$，剛性行列 $\\mathsf K=\\mathrm{diag}(k,\\mu gL)$．$\\det(\\mathsf K-\\omega^2\\mathsf M)=0$ を $\\mu L^2$ で割ると\n\\[ (k-\\omega^2(m+\\mu))\\left(\\frac gL-\\omega^2\\right)-\\mu\\omega^4=0\\iff m\\omega^4-\\left[k+(m+\\mu)\\frac gL\\right]\\omega^2+\\frac{kg}{L}=0. \\]\n根と係数の関係から $\\omega_+^2\\omega_-^2=kg/(mL)$ で $\\mu$ によらない．\n\\item 左辺を $f(\\Omega)$（$\\Omega=\\omega^2$）とおくと $f$ は下に凸で，\n\\[ f(k/m)=-\\frac{k\\mu g}{mL}<0,\\qquad f(g/L)=-\\mu\\frac{g^2}{L^2}<0. \\]\n下に凸な2次関数が負となる点は2根の間にあるので，$\\omega_-^2<k/m,\\ g/L<\\omega_+^2$．結合があると振動数は必ず「押し広げられる」（準位反発）．\n\\item $k=m\\omega_0^2$，$g=L\\omega_0^2$，$\\mu=\\varepsilon m$ を代入すると $\\Omega^2-(2+\\varepsilon)\\omega_0^2\\Omega+\\omega_0^4=0$，\n\\[ \\omega_\\pm^2=\\frac{\\omega_0^2}{2}\\left[2+\\varepsilon\\pm\\sqrt{\\varepsilon(4+\\varepsilon)}\\right]. \\]\n各モードの振幅比は $\\mathsf M,\\mathsf K$ の第1行から $X/\\Theta=\\rho(\\Omega)\\equiv\\dfrac{\\Omega\\mu L}{k-\\Omega(m+\\mu)}$．$x(0)=0$，速度0より\n$x=C(\\cos\\omega_-t-\\cos\\omega_+t)$，$\\theta=\\frac{C}{\\rho_-}\\cos\\omega_-t-\\frac{C}{\\rho_+}\\cos\\omega_+t$ で，$\\theta(0)=\\theta_0$ から $C=\\theta_0\\rho_-\\rho_+/(\\rho_+-\\rho_-)$．\n$\\omega_\\pm^2$ を代入して整理すると（$\\Omega_+\\Omega_-=\\omega_0^4$，$\\Omega_++\\Omega_-=(2+\\varepsilon)\\omega_0^2$ を用いる）\n\\[ C=L\\theta_0\\sqrt{\\frac{\\varepsilon}{4+\\varepsilon}},\\qquad x(t)=L\\theta_0\\sqrt{\\frac{\\varepsilon}{4+\\varepsilon}}\\,(\\cos\\omega_-t-\\cos\\omega_+t). \\]\n$\\varepsilon\\ll1$ では $\\omega_\\pm\\simeq\\omega_0(1\\pm\\tfrac12\\sqrt\\varepsilon)$ となり，台車はうなり $x\\simeq L\\theta_0\\sqrt\\varepsilon\\,\\sin(\\tfrac12\\sqrt\\varepsilon\\,\\omega_0t)\\sin\\omega_0 t$ で振れる．共鳴条件下では結合が $\\sqrt\\varepsilon$ に比例して効くことが分かる．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "2自由度振動の特性方程式から，裸の振動数が常に固有振動数の間に挟まる（準位反発）ことと，共鳴時の分裂が $\\sqrt{\\mu/m}$ に比例することを読み取る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "基準振動",
+   "準位反発",
+   "共鳴",
+   "うなり",
+   "台車振り子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-141",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 3,
+  "minutes": 35,
+  "theme": "3×3ビーズ格子の偶然縮退と対角線モード",
+  "topic": "3×3ビーズ格子の偶然縮退と対角線モード",
+  "statement": {
+   "tex": "一辺 $4a$ の正方形の枠に，張力 $T$ の質量の無視できる糸を縦横それぞれ3本ずつ間隔 $a$ で張り，9つの交点に質量 $m$ のビーズを付けた．ビーズは枠の面に垂直な方向にのみ微小振動する．ビーズ $(j,k)$（$j,k=1,2,3$）の変位を $\\psi_{jk}$ とし，$\\omega_0^2=T/(ma)$ とする．\n\\begin{enumerate}\n\\item 基準振動の角振動数をすべて求めよ．\n\\item $\\omega^2=4\\omega_0^2$ には3重の縮退があることを示し，対称性（縦横の入れ替え）から予想される縮退とそうでない縮退を区別せよ．\n\\item この縮退空間の中に，一方の対角線上の3つのビーズ $(1,1),(2,2),(3,3)$ だけが動き，残りの6個が静止しているモードがあることを示し，その変位の比を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_{pq}^2=2\\omega_0^2\\left(2-\\cos\\frac{p\\pi}4-\\cos\\frac{q\\pi}4\\right)$，$p,q=1,2,3$：$\\omega^2/\\omega_0^2=4-2\\sqrt2$，$4-\\sqrt2$（2重），$4$（3重），$4+\\sqrt2$（2重），$4+2\\sqrt2$．　(2) $(1,3),(3,1)$ の縮退は対称性によるもので，$(2,2)$ との縮退は偶然縮退．　(3) $\\psi_{11}:\\psi_{22}:\\psi_{33}=1:-1:1$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 運動方程式 $m\\ddot\\psi_{jk}=\\frac Ta(\\psi_{j+1,k}+\\psi_{j-1,k}+\\psi_{j,k+1}+\\psi_{j,k-1}-4\\psi_{jk})$（枠上では $\\psi=0$）．$\\psi_{jk}=\\sin\\frac{pj\\pi}4\\sin\\frac{qk\\pi}4$ を代入すると $\\omega^2=\\frac{2T}{ma}\\left[(1-\\cos\\frac{p\\pi}4)+(1-\\cos\\frac{q\\pi}4)\\right]$．\n(2) $(p,q)=(2,2)$：$2(2-0-0)=4$．$(1,3)$：$2(2-\\frac{\\sqrt2}2+\\frac{\\sqrt2}2)=4$．$(3,1)$ も同じ．$(1,3)\\leftrightarrow(3,1)$ は縦横の入れ替えで移り合うので対称性からの縮退．$(2,2)$ との一致は $\\cos\\frac\\pi4+\\cos\\frac{3\\pi}4=0=2\\cos\\frac{\\pi}{2}$ という数値的偶然による．\n(3) $s=1/\\sqrt2$ として $(1,3)$ モードは $a_jb_k$，$a=(s,1,s)$，$b=(s,-1,s)$．$(1,3)+(3,1)$：角 $2s^2=1$，辺の中点 $\\pm(s\\cdot(-1)+s\\cdot1)=0$，中心 $-2$．$(2,2)$ モード：$(1,0,-1)\\otimes(1,0,-1)$ で角が $(1,1):1,(1,3):-1,(3,1):-1,(3,3):1$，他は0．和をとると $(1,1)=2$，$(3,3)=2$，$(2,2)=-2$，その他0．よって $\\psi_{11}:\\psi_{22}:\\psi_{33}=1:-1:1$．\n直接確認：$(1,1)$ の隣はすべて静止しているので $m\\ddot\\psi_{11}=-4\\frac Ta\\psi_{11}$，中心も同様，辺 $(1,2)$ は隣の $(1,1)=1$ と $(2,2)=-1$ からの力が打ち消し合い静止を保つ．"
+   }
+  ],
+  "idea": {
+   "tex": "偶然縮退があると縮退空間内で自由に重ね合わせができ，対称性からは予想しにくい「対角線だけが動く」モードが作れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "2次元格子",
+   "基準振動",
+   "縮退",
+   "偶然縮退",
+   "ビーズ",
+   "対称性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-142",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 3,
+  "minutes": 40,
+  "theme": "2本のばねで吊った棒の振動と張力効果",
+  "topic": "2本のばねで吊った棒の振動と張力効果",
+  "statement": {
+   "tex": "質量 $m$，長さ $2\\ell$ の一様な細い棒が，鉛直面内で2本の同じばね（ばね定数 $k$，自然長 $a_0$）により天井から吊られている．平衡では棒は水平で，棒の中心を原点とし，右端 $(\\ell,0)$ のばねは固定点 $(\\ell+a\\sin\\theta_0,\\ a\\cos\\theta_0)$ に，左端 $(-\\ell,0)$ のばねは $(-\\ell-a\\sin\\theta_0,\\ a\\cos\\theta_0)$ につながる（平衡でのばねの長さ $a$，鉛直からの傾き $\\theta_0$，上側が外に開く）．棒の重心の変位 $(X,Y)$ と回転角 $\\phi$ を座標とし，面内の微小振動を考える．\n\\begin{enumerate}\n\\item $\\theta_0=0$（ばねが鉛直）のとき3つの基準振動数を求めよ．水平方向の振動数がばね定数によらないこと，それが常に鉛直振動の振動数より小さいことを説明せよ．\n\\item 一般の $\\theta_0$ で，位置エネルギーの2次形式における $X$ と $\\phi$ の結合係数 $K_{X\\phi}=\\partial^2V/\\partial X\\partial\\phi$ を $k,\\ell,a,a_0,\\theta_0$ で表せ．\n\\item 自然長0のばね（$a_0=0$）の場合，任意の $\\theta_0$ で並進と回転が分離することを示し，3つの振動数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_X^2=g/a$，$\\omega_Y^2=2k/m$，$\\omega_\\phi^2=6k/m$；$\\omega_X^2/\\omega_Y^2=(a-a_0)/a<1$．　(2) $K_{X\\phi}=\\frac{2k\\ell a_0}{a}\\sin\\theta_0\\cos\\theta_0$．　(3) $\\omega_X^2=\\omega_Y^2=2k/m$，$\\omega_\\phi^2=\\frac{6k(\\ell+a\\sin\\theta_0)}{m\\ell}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "各ばねの張力は平衡で $T$，鉛直の釣り合いから $2T\\cos\\theta_0=mg$，フックの法則から $T=k(a-a_0)$．端点の変位 $\\boldsymbol u$ に対し，長さ $a$，張力 $T$，方向 $\\hat e$ のばねの位置エネルギーは2次まで\n\\[ \\tfrac12k(\\hat e\\cdot\\boldsymbol u)^2+\\frac{T}{2a}\\big[\\boldsymbol u^2-(\\hat e\\cdot\\boldsymbol u)^2\\big]-T\\hat e\\cdot\\boldsymbol u^{(2)} \\]\n（最後の項は端点座標の2次の変位 $\\boldsymbol u^{(2)}$ と張力の仕事）となる．これを両端で足し，重力 $mgY$ を加える．\n\n(1) $\\theta_0=0$：$\\hat e$ は鉛直，$T=mg/2$．$X$ 方向は横方向の剛性 $T/a$ が2本で $mg/a$ なので $\\omega_X^2=g/a$（振り子と同じ形でばね定数によらない）．$Y$ は $2k$ で $\\omega_Y^2=2k/m$．回転は端の鉛直変位 $\\pm\\ell\\phi$ により $2k\\ell^2$，慣性モーメント $m\\ell^2/3$ で $\\omega_\\phi^2=6k/m$（端点の水平変位は $O(\\phi^2)$ で $\\boldsymbol u^{(2)}$ は水平，鉛直のばねとは直交するので寄与なし）．$\\omega_X^2/\\omega_Y^2=\\frac{mg}{2ka}=\\frac{T}{ka}=\\frac{a-a_0}{a}<1$．\n\n(2) 一般の $\\theta_0$ でポテンシャルを $(X,Y,\\phi)$ で2回微分して原点で評価すると（右端の $\\hat e=(\\sin\\theta_0,\\cos\\theta_0)$，左端は鏡映）\n\\[ K_{XX}=2k\\Big(1-\\frac{a_0}{a}\\cos^2\\theta_0\\Big),\\quad K_{YY}=2k\\Big(1-\\frac{a_0}{a}\\sin^2\\theta_0\\Big),\\quad K_{X\\phi}=\\frac{\\ell}{a}(2ak\\cos\\theta_0-mg)\\sin\\theta_0 . \\]\n$mg=2k(a-a_0)\\cos\\theta_0$ を代入すると $K_{X\\phi}=\\frac{2k\\ell a_0}{a}\\sin\\theta_0\\cos\\theta_0$．$K_{XY}=K_{Y\\phi}=0$（左右対称性：$Y$ は鏡映で偶，$X,\\phi$ は奇）．\n導出：右端の変位は $\\boldsymbol u=(X,\\,Y+\\ell\\phi)$ ，左端は $(X,\\,Y-\\ell\\phi)$（1次）．右のばねの $X\\phi$ 交差項は $k\\sin\\theta_0\\cos\\theta_0\\,X\\ell\\phi-\\frac{T}{a}\\sin\\theta_0\\cos\\theta_0X\\ell\\phi$，左は $\\hat e=(-\\sin\\theta_0,\\cos\\theta_0)$，$u_y\\to Y-\\ell\\phi$ で同符号．合計 $2\\ell\\sin\\theta_0\\cos\\theta_0(k-T/a)X\\phi=\\frac{2k\\ell a_0}{a}\\sin\\theta_0\\cos\\theta_0\\,X\\phi$．\n\n(3) $a_0=0$ なら $K_{X\\phi}=0$ で分離し，$K_{XX}=K_{YY}=2k$（自然長0のばねは等方的な2次元フックばねとして働く）．回転は $K_{\\phi\\phi}=2k\\ell(\\ell+a\\sin\\theta_0)$（端点の2次変位 $-\\ell\\phi^2/2$ が外向きの張力 $T\\sin\\theta_0$ に逆らう分 $2T\\ell\\sin\\theta_0$，$T=ka$ が加わる）．よって $\\omega_X^2=\\omega_Y^2=2k/m$，$\\omega_\\phi^2=\\frac{2k\\ell(\\ell+a\\sin\\theta_0)}{m\\ell^2/3}=\\frac{6k(\\ell+a\\sin\\theta_0)}{m\\ell}$．"
+   }
+  ],
+  "idea": {
+   "tex": "ばねの横剛性は張力/長さ．X–φ結合は自然長 a0 に比例し，自然長0のばねでは任意の傾きで分離する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "基準振動",
+   "ばね",
+   "張力",
+   "剛体棒",
+   "幾何学的剛性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-143",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ばね付き楔と滑るブロック",
+  "topic": "ばね付き楔と滑るブロック",
+  "statement": {
+   "tex": "水平でなめらかな床の上に，質量 $M$，傾斜角 $\\theta$ の楔が置かれ，楔の鉛直な背面はばね定数 $k$ のばねで壁につながれている．楔の斜面はなめらかで，壁から遠ざかる向き（$+x$ 向き）に下っている．斜面上に質量 $m$ の小物体を置く．楔の壁からの変位を $X$（ばねが自然長のとき $X=0$），小物体の斜面に沿った下向きの移動距離を $D$ とする．重力加速度を $g$ とし，楔は回転しないものとする．\n\\begin{enumerate}\n\\item ラグランジアンを書き，$D$ を消去して $X$ だけの運動方程式を導け．楔の振動の角振動数 $\\Omega$ と振動中心 $X_0$ を求めよ．\n\\item 時刻 $t=0$ に $X=0$，楔・小物体ともに静止の状態から放す．$X(t)$ を求めよ．\n\\item 小物体が斜面から受ける垂直抗力 $N(t)$ を求め，その最小値と最大値を示せ．小物体は斜面から離れることがあるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Omega^2=\\dfrac{k}{M+m\\sin^2\\theta}$，$X_0=-\\dfrac{mg\\sin\\theta\\cos\\theta}{k}$ (2) $X(t)=X_0(1-\\cos\\Omega t)$ (3) $N=m(g\\cos\\theta+\\ddot X\\sin\\theta)$，$N_{\\min}=\\dfrac{Mmg\\cos\\theta}{M+m\\sin^2\\theta}$，$N_{\\max}=\\dfrac{mg\\cos\\theta\\,(M+2m\\sin^2\\theta)}{M+m\\sin^2\\theta}$．常に $N>0$ なので離れない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 小物体の位置は $(X+D\\cos\\theta,\\,-D\\sin\\theta)$．\n\\[ L=\\tfrac12 M\\dot X^2+\\tfrac12 m(\\dot X^2+2\\dot X\\dot D\\cos\\theta+\\dot D^2)-\\tfrac12 kX^2+mgD\\sin\\theta . \\]\n運動方程式は\n\\[ (M+m)\\ddot X+m\\cos\\theta\\,\\ddot D=-kX,\\qquad \\ddot D+\\cos\\theta\\,\\ddot X=g\\sin\\theta . \\]\n第2式から $\\ddot D=g\\sin\\theta-\\cos\\theta\\,\\ddot X$ を第1式に代入すると\n\\[ (M+m\\sin^2\\theta)\\ddot X=-kX-mg\\sin\\theta\\cos\\theta . \\]\nよって $\\Omega^2=k/(M+m\\sin^2\\theta)$，振動中心 $X_0=-mg\\sin\\theta\\cos\\theta/k$（壁側へずれる．小物体が斜面を押す力の水平成分が楔を壁側へ押すため）．小物体は斜面に沿って加速し続けるので平衡点は存在しないが，$X$ だけは単振動になる点が要である．\n\n(2) $X(0)=0,\\ \\dot X(0)=0$ より $X(t)=X_0(1-\\cos\\Omega t)$．\n\n(3) 斜面の外向き法線は $\\boldsymbol n=(\\sin\\theta,\\cos\\theta)$．小物体の加速度は $(\\ddot X+\\ddot D\\cos\\theta,\\,-\\ddot D\\sin\\theta)$ で，法線成分は $\\ddot X\\sin\\theta$（$\\ddot D$ の寄与は打ち消す）．法線方向の運動方程式 $N-mg\\cos\\theta=m\\ddot X\\sin\\theta$ より\n\\[ N=m(g\\cos\\theta+\\ddot X\\sin\\theta),\\qquad \\ddot X=X_0\\Omega^2\\cos\\Omega t=-\\frac{mg\\sin\\theta\\cos\\theta}{M+m\\sin^2\\theta}\\cos\\Omega t . \\]\nしたがって\n\\[ N=mg\\cos\\theta\\Bigl(1-\\frac{m\\sin^2\\theta}{M+m\\sin^2\\theta}\\cos\\Omega t\\Bigr), \\]\n最小値（$\\cos\\Omega t=1$）は $Mmg\\cos\\theta/(M+m\\sin^2\\theta)>0$，最大値は $mg\\cos\\theta(M+2m\\sin^2\\theta)/(M+m\\sin^2\\theta)$．$N$ は常に正なので，小物体は（楔の上にある限り）斜面から離れない．"
+   }
+  ],
+  "idea": {
+   "tex": "小物体の座標を消去すると楔だけが有効質量 $M+m\\sin^2\\theta$ の単振動になり，垂直抗力は楔の加速度だけで決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラグランジアン",
+   "楔",
+   "連成運動",
+   "垂直抗力",
+   "有効質量"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-144",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 3,
+  "minutes": 30,
+  "theme": "円盤と振り子の連成基準振動",
+  "topic": "円盤と振り子の連成基準振動",
+  "statement": {
+   "tex": "半径 $R$，中心軸まわりの慣性モーメント $I$ の円盤が，鉛直面内にあり，中心を通る水平な固定軸のまわりに摩擦なく回転できる．円盤の縁の一点 P に長さ $d$ の質量の無視できる剛体棒をつなぎ，その先端に質量 $m$ の質点をつける（棒は P のまわりに円盤と同じ鉛直面内で自由に振れる）．円盤の回転角 $\\alpha$ を，P が中心の真下にあるとき $0$ とし，振り子の鉛直からの振れ角を $\\theta$ とする．重力加速度を $g$，$\\kappa\\equiv I/(mR^2)$，$\\ell\\equiv d/R$，$\\omega_0\\equiv\\sqrt{g/R}$ とする．\n\\begin{enumerate}\n\\item 微小振動の基準角振動数 $\\omega$ が満たす方程式を，$\\lambda\\equiv\\omega^2/\\omega_0^2$ についての2次方程式として $\\kappa,\\ell$ で表せ．\n\\item $\\kappa\\to0$（円盤の慣性が無視できる）の極限で，有限な基準振動数がどうなるか求め，その物理的意味を述べよ．\n\\item $\\kappa=\\ell=2$ とする．時刻 $0$ に $\\alpha=\\alpha_0$（微小），$\\theta=0$ で全体を静かに放す．$\\alpha(t)$ を求め，$\\alpha$ が初めて $0$ になる時刻 $t_1$ と，そのときの $\\theta(t_1)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\kappa\\ell\\lambda^2-(1+\\kappa+\\ell)\\lambda+1=0$　(2) $\\omega=\\sqrt{g/(R+d)}$（長さ $R+d$ の単振り子）　(3) $\\alpha(t)=\\alpha_0\\left[\\tfrac13\\cos\\omega_0t+\\tfrac23\\cos\\tfrac{\\omega_0t}{2}\\right]$，$t_1=\\dfrac{2}{\\omega_0}\\arccos\\dfrac{\\sqrt3-1}{2}\\approx\\dfrac{2.392}{\\omega_0}$，$\\theta(t_1)=\\dfrac{\\sqrt3-1}{2}\\alpha_0\\approx0.366\\alpha_0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "質点の位置は $x=R\\sin\\alpha+d\\sin\\theta$，$y=-R\\cos\\alpha-d\\cos\\theta$．\n\\[ T=\\tfrac12I\\dot\\alpha^2+\\tfrac12m\\left[R^2\\dot\\alpha^2+d^2\\dot\\theta^2+2Rd\\,\\dot\\alpha\\dot\\theta\\cos(\\alpha-\\theta)\\right],\\quad U=-mg(R\\cos\\alpha+d\\cos\\theta). \\]\n2次まで展開すると質量行列・剛性行列は\n\\[ M=mR^2\\begin{pmatrix}\\kappa+1&\\ell\\\\ \\ell&\\ell^2\\end{pmatrix},\\qquad K=mgR\\begin{pmatrix}1&0\\\\0&\\ell\\end{pmatrix}. \\]\n(1) $\\det(K-\\omega^2M)=0$ を $mgR$ で割り $\\lambda=\\omega^2R/g$ とおくと\n\\[ (1-(\\kappa+1)\\lambda)(\\ell-\\ell^2\\lambda)-\\ell^2\\lambda^2=\\ell\\left[\\kappa\\ell\\lambda^2-(1+\\kappa+\\ell)\\lambda+1\\right]=0. \\]\n判別式 $(1+\\kappa+\\ell)^2-4\\kappa\\ell=(\\kappa-\\ell)^2+2(\\kappa+\\ell)+1>0$ なので常に2つの正の実根をもつ．\n\n(2) $\\kappa\\to0$ では $\\lambda^2$ の項が消え，$\\lambda=1/(1+\\ell)$，すなわち $\\omega=\\sqrt{g/(R+d)}$．もう一方の根は $\\lambda\\to\\infty$ となる．円盤に慣性が無いと，円盤は質点の運動に瞬時に追従し，P・棒・質点が円盤中心から一直線になる（中心から距離 $R+d$ の単振り子）．他方のモード（「折れ曲がり」モード）は慣性ゼロの自由度を動かすので振動数が発散する．\n\n(3) $\\kappa=\\ell=2$：$4\\lambda^2-5\\lambda+1=0$ より $\\lambda=1,\\ 1/4$．固有ベクトルは $(K-\\lambda M)v=0$ から\n$\\lambda=1$：$(1-3)v_1-2v_2=0\\Rightarrow v=(1,-1)$，$\\lambda=1/4$：$(1-\\tfrac34)v_1-\\tfrac12v_2=0\\Rightarrow v=(2,1)$．\n初速ゼロなので $(\\alpha,\\theta)=A(1,-1)\\cos\\omega_0t+B(2,1)\\cos\\tfrac{\\omega_0t}{2}$．$t=0$ で $A+2B=\\alpha_0$，$-A+B=0$ より $A=B=\\alpha_0/3$．\n\\[ \\alpha(t)=\\alpha_0\\left[\\tfrac13\\cos\\omega_0t+\\tfrac23\\cos\\tfrac{\\omega_0t}{2}\\right],\\quad \\theta(t)=\\alpha_0\\left[-\\tfrac13\\cos\\omega_0t+\\tfrac13\\cos\\tfrac{\\omega_0t}{2}\\right]. \\]\n$c=\\cos(\\omega_0t/2)$ とおくと $\\alpha=0\\iff\\tfrac13(2c^2-1)+\\tfrac23c=0\\iff2c^2+2c-1=0$，$c=\\dfrac{\\sqrt3-1}{2}$（$|c|\\le1$ の根）．最初の零点は $\\omega_0t_1/2=\\arccos\\frac{\\sqrt3-1}{2}\\approx1.196$，$t_1\\approx2.392/\\omega_0$．\nこのとき $\\theta=\\tfrac{\\alpha_0}{3}\\left[-(2c^2-1)+c\\right]$ で，$2c^2-1=-2c$ を使うと $\\theta(t_1)=\\alpha_0c=\\dfrac{\\sqrt3-1}{2}\\alpha_0\\approx0.366\\alpha_0$．"
+   }
+  ],
+  "idea": {
+   "tex": "円盤＋振り子の連成系を一般パラメータで解き，円盤の慣性ゼロ極限で単振り子に帰着することを確認．具体的初期条件では2モードの重ね合わせから零点時刻を厳密に求める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $\\omega$：sqrt(g/(R+d))\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "基準振動",
+   "ラグランジアン",
+   "極限",
+   "二重振り子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-145",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 3,
+  "minutes": 35,
+  "theme": "ばね付き台車と振り子の基準振動・うなり",
+  "topic": "ばね付き台車と振り子の基準振動・うなり",
+  "statement": {
+   "tex": "滑らかな水平面上の質量 $M$ のブロックが，合成ばね定数 $K$ の水平なばねで壁とつながれている（平衡位置からの変位を $x$ とする）．ブロックから長さ $\\ell$，質量 $m$ の単振り子を吊るし，鉛直からの振れ角を $\\theta$ とする．$K/M=g/\\ell\\equiv\\Omega^2$，$\\mu=m/M$ とおき，微小振動を考える．\n\\begin{enumerate}\n\\item 固有角振動数 $\\omega_1<\\omega_2$ を求め，$\\mu$ の値によらず $\\omega_1\\omega_2=\\Omega$ および $\\omega_2-\\omega_1=\\sqrt{\\mu}\\,\\Omega$ が厳密に成り立つことを示せ．\n\\item 時刻 $t=0$ でブロックは $x=0$ に静止し，振り子を $\\theta=\\alpha_0$ から静かに放す．$x(t)$ を求めよ．\n\\item $\\mu\\ll1$ のとき，ブロックの振動の包絡線が初めて最大になる時刻 $t_*$ と，そのときのブロックの振幅を $\\mu$ の最低次で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_{1,2}^2=\\frac{\\Omega^2}{2}\\left[(2+\\mu)\\mp\\sqrt{\\mu^2+4\\mu}\\right]$，$\\omega_1\\omega_2=\\Omega$，$\\omega_2-\\omega_1=\\sqrt\\mu\\,\\Omega$．　(2) $x(t)=\\dfrac{\\mu\\ell\\alpha_0}{\\sqrt{\\mu^2+4\\mu}}(\\cos\\omega_1t-\\cos\\omega_2t)$．　(3) $t_*=\\pi/(\\sqrt\\mu\\,\\Omega)$（厳密），振幅 $\\approx\\sqrt\\mu\\,\\ell\\alpha_0$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "ラグランジアン（2次まで）は\n\\[ L=\\tfrac12(M+m)\\dot x^2+m\\ell\\dot x\\dot\\theta+\\tfrac12m\\ell^2\\dot\\theta^2-\\tfrac12Kx^2-\\tfrac12mg\\ell\\theta^2 . \\]\n運動方程式は $(M+m)\\ddot x+m\\ell\\ddot\\theta+Kx=0$，$\\ddot x+\\ell\\ddot\\theta+g\\theta=0$．\n\n(1) $x=Xe^{i\\omega t}$，$\\ell\\theta=Ye^{i\\omega t}$ を代入し $M$ で割ると\n\\[ \\begin{pmatrix}\\Omega^2-(1+\\mu)\\omega^2 & -\\mu\\omega^2\\\\ -\\omega^2 & \\Omega^2-\\omega^2\\end{pmatrix}\\begin{pmatrix}X\\\\Y\\end{pmatrix}=0 . \\]\n行列式 $=0$ より $\\omega^4-(2+\\mu)\\Omega^2\\omega^2+\\Omega^4=0$．よって $\\omega_{1,2}^2=\\frac{\\Omega^2}{2}[(2+\\mu)\\mp\\sqrt{\\mu^2+4\\mu}]$．根と係数の関係から $\\omega_1^2\\omega_2^2=\\Omega^4$，すなわち $\\omega_1\\omega_2=\\Omega$．さらに $(\\omega_2-\\omega_1)^2=\\omega_1^2+\\omega_2^2-2\\omega_1\\omega_2=(2+\\mu)\\Omega^2-2\\Omega^2=\\mu\\Omega^2$．\n\n(2) 第2行 $-\\omega^2X+(\\Omega^2-\\omega^2)Y=0$ より各モードで $Y=\\dfrac{\\omega^2}{\\Omega^2-\\omega^2}X$．$x=A_1\\cos\\omega_1t+A_2\\cos\\omega_2t$（初速0なので余弦のみ），$x(0)=0$ より $A_2=-A_1$．$\\ell\\theta(0)=\\ell\\alpha_0$ より\n\\[ \\ell\\alpha_0=A_1\\left[\\frac{\\omega_1^2}{\\Omega^2-\\omega_1^2}-\\frac{\\omega_2^2}{\\Omega^2-\\omega_2^2}\\right]=A_1\\frac{\\Omega^2(\\omega_1^2-\\omega_2^2)}{(\\Omega^2-\\omega_1^2)(\\Omega^2-\\omega_2^2)} . \\]\n分母は $\\Omega^4-\\Omega^2(\\omega_1^2+\\omega_2^2)+\\omega_1^2\\omega_2^2=-\\mu\\Omega^4$，$\\omega_2^2-\\omega_1^2=\\Omega^2\\sqrt{\\mu^2+4\\mu}$ なので括弧内 $=\\sqrt{\\mu^2+4\\mu}/\\mu$．よって $A_1=\\mu\\ell\\alpha_0/\\sqrt{\\mu^2+4\\mu}$ で，\n\\[ x(t)=\\frac{\\mu\\ell\\alpha_0}{\\sqrt{\\mu^2+4\\mu}}(\\cos\\omega_1t-\\cos\\omega_2t). \\]\n\n(3) $x=2A_1\\sin\\frac{(\\omega_2-\\omega_1)t}{2}\\sin\\frac{(\\omega_1+\\omega_2)t}{2}$．包絡線 $2A_1|\\sin(\\sqrt\\mu\\Omega t/2)|$ が初めて最大になるのは $t_*=\\pi/(\\sqrt\\mu\\,\\Omega)$（(1)より厳密）．振幅 $2A_1=2\\mu\\ell\\alpha_0/\\sqrt{\\mu^2+4\\mu}\\approx\\sqrt\\mu\\,\\ell\\alpha_0$．振り子のエネルギーがブロックへ移る「うなり」の時間スケールが $\\mu^{-1/2}$ で長くなる．"
+   }
+  ],
+  "idea": {
+   "tex": "共鳴条件 K/M=g/ℓ のもとで固有振動数の積と差が質量比によらず厳密に決まることを発見させ，うなりによるエネルギー移動時間を求める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "基準振動",
+   "連成振動",
+   "うなり",
+   "ラグランジアン",
+   "振り子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-146",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ばねつき台車上を転がる球の正規モードとドリフト",
+  "topic": "ばねつき台車上を転がる球の正規モードとドリフト",
+  "statement": {
+   "tex": "摩擦のない水平な床の上に質量 $M$ の台車があり，ばね定数 $k$ のばねで壁につながれている（台車の位置 $x_b$，$x_b=0$ でばねは自然長）．台車の水平な上面を，質量 $m$，半径 $a$ の一様な球（重心まわりの慣性モーメント $\\tfrac25ma^2$）が滑らずに転がる（球の中心の水平位置 $x_c$）．\n\\begin{enumerate}\n\\item 振動しないモード以外の正規モードの角振動数 $\\omega$ を求めよ．\n\\item $t=0$ で全体が静止した平衡状態から，台車にだけ初速度 $v_0$ を与えた．$x_c$ に共役な一般化運動量が保存することを用いて，十分長い時間で平均した球の中心の速度を求めよ．\n\\item $M=m$ のとき，台車の変位の最大値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega^2=\\dfrac{7k}{7M+2m}$ \\quad (2) $\\langle\\dot x_c\\rangle=-\\dfrac27v_0$（台車の初速度と逆向き） \\quad (3) $\\dfrac{v_0}{\\omega}=3v_0\\sqrt{\\dfrac{m}{7k}}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "球の回転角速度は滑りなし条件より $\\omega_s=(\\dot x_c-\\dot x_b)/a$（符号は向きの取り方による）．$\\beta=2/5$ として\n\\[ T=\\frac12M\\dot x_b^2+\\frac12m\\dot x_c^2+\\frac12\\beta m(\\dot x_c-\\dot x_b)^2,\\qquad U=\\frac12kx_b^2. \\]\n(1) 質量行列 $\\mathsf M=\\begin{pmatrix}M+\\beta m&-\\beta m\\\\-\\beta m&(1+\\beta)m\\end{pmatrix}$，$\\mathsf K=\\mathrm{diag}(k,0)$．$\\det(\\mathsf K-\\omega^2\\mathsf M)=0$ より\n\\[ -(k-\\omega^2(M+\\beta m))\\omega^2(1+\\beta)m-\\omega^4\\beta^2m^2=0. \\]\n$\\omega=0$ 以外の解は $\\omega^2=\\dfrac{k(1+\\beta)}{M(1+\\beta)+\\beta m}=\\dfrac{7k}{7M+2m}$．\n\n(2) $L$ は $x_c$ を含まないので $p_c=\\partial L/\\partial\\dot x_c=(1+\\beta)m\\dot x_c-\\beta m\\dot x_b$ が保存する．初期値は $p_c=-\\beta mv_0$．台車はばねで束縛されて有界に振動するので，長時間平均で $\\langle\\dot x_b\\rangle=0$．よって\n\\[ (1+\\beta)m\\langle\\dot x_c\\rangle=-\\beta mv_0\\Rightarrow\\langle\\dot x_c\\rangle=-\\frac{\\beta}{1+\\beta}v_0=-\\frac27v_0. \\]\n台車が右へ蹴られると，摩擦で球は回されつつ相対的に左へ流され，ドリフトとして残る．\n\n(3) $\\omega=0$ のモードは $\\mathsf K\\boldsymbol e=0$ より $\\boldsymbol e_0=(0,1)$ で台車の成分を持たない．したがって $x_b$ は振動モードだけで決まり，$x_b(0)=0$，$\\dot x_b(0)=v_0$ より $x_b=(v_0/\\omega)\\sin\\omega t$．$M=m$ では $\\omega^2=7k/(9m)$，最大変位 $v_0/\\omega=3v_0\\sqrt{m/(7k)}$．"
+   }
+  ],
+  "idea": {
+   "tex": "転がり拘束で結合した系はゼロモードを持ち，それに対応する保存運動量から振動を平均した球のドリフト速度が直ちに出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正規モード",
+   "転がり拘束",
+   "保存量",
+   "ゼロモード",
+   "ラグランジアン"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-147",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 3,
+  "minutes": 30,
+  "theme": "斜面上のばね付き台と振り子の逆問題",
+  "topic": "斜面上のばね付き台と振り子の逆問題",
+  "statement": {
+   "tex": "傾斜角 $\\theta$ のなめらかな斜面上に質量 $M$ の台があり，斜面に平行なばね（ばね定数 $k$）で斜面上方の固定点につながれている．台から長さ $l$ の軽い棒で質量 $m$ のおもりが吊るされ，最大傾斜方向を含む鉛直面内で振れる．台の斜面に沿った（下向き）変位を $u$，振り子の鉛直下向きからの振れ角を $\\varphi$（斜面を下る水平方向を正）とする．重力加速度を $g$ とする．\n\\begin{enumerate}\n\\item つり合いのまわりの微小振動の角振動数 $\\omega$ が満たす方程式を求めよ．\n\\item 2つの基準角振動数 $\\omega_1,\\omega_2$ について $\\omega_1^2\\omega_2^2$ と $\\omega_1^2+\\omega_2^2$ を求めよ．\n\\item 傾斜角が未知の斜面で $\\omega_1,\\omega_2$ を測定した．$\\sin^2\\theta$ を $\\omega_1,\\omega_2$ と $M,m,k,l,g$ で表せ．また，測定値 $\\omega_1\\omega_2$ が取りうる範囲を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $l(M+m\\sin^2\\theta)\\,\\omega^4-\\big[(M+m)g+kl\\big]\\omega^2+kg=0$．\n(2) $\\omega_1^2\\omega_2^2=\\dfrac{kg}{l(M+m\\sin^2\\theta)}$，$\\omega_1^2+\\omega_2^2=\\dfrac{(M+m)g+kl}{l(M+m\\sin^2\\theta)}$．\n(3) $\\sin^2\\theta=\\dfrac1m\\Big(\\dfrac{kg}{l\\,\\omega_1^2\\omega_2^2}-M\\Big)$，$\\dfrac{kg}{l(M+m)}\\le\\omega_1^2\\omega_2^2\\le\\dfrac{kg}{lM}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "水平右向き（斜面を下る向き）を $x$，鉛直上向きを $y$ とする．台は $(u\\cos\\theta,-u\\sin\\theta)$，おもりは $(u\\cos\\theta+l\\sin\\varphi,\\,-u\\sin\\theta-l\\cos\\varphi)$．\n\\[ T=\\tfrac12(M+m)\\dot u^2+ml\\cos(\\theta+\\varphi)\\dot u\\dot\\varphi+\\tfrac12ml^2\\dot\\varphi^2,\\quad V=\\tfrac12ku^2-(M+m)gu\\sin\\theta-mgl\\cos\\varphi. \\]\nつり合いは $u_0=(M+m)g\\sin\\theta/k,\\ \\varphi=0$．微小変位について\n\\[ T=\\tfrac12\\begin{pmatrix}\\dot u&\\dot\\varphi\\end{pmatrix}\\begin{pmatrix}M+m&ml\\cos\\theta\\\\ ml\\cos\\theta&ml^2\\end{pmatrix}\\begin{pmatrix}\\dot u\\\\\\dot\\varphi\\end{pmatrix},\\quad V=\\tfrac12 k\\,\\delta u^2+\\tfrac12 mgl\\varphi^2 . \\]\n(1) $\\det(V-\\omega^2T)=0$：\n\\[ (k-(M+m)\\omega^2)(mgl-ml^2\\omega^2)-m^2l^2\\omega^4\\cos^2\\theta=0 \\]\nを $ml$ で割り整理すると $l(M+m\\sin^2\\theta)\\omega^4-[(M+m)g+kl]\\omega^2+kg=0$．\n\n(2) 根と係数の関係から答えの通り．\n\n(3) 積の式を解いて $M+m\\sin^2\\theta=kg/(l\\omega_1^2\\omega_2^2)$．$0\\le\\sin^2\\theta\\le1$ から範囲が従う（鉛直壁 $\\theta=\\pi/2$ で積が最小，水平床 $\\theta=0$ で最大）．$\\theta=\\pi/2$ では交差項が消えて $\\omega^2=k/(M+m),\\ g/l$ に分離することも (1) から確かめられる．"
+   }
+  ],
+  "idea": {
+   "tex": "運動エネルギー行列の交差項だけが傾斜角を含むので，固有振動数の積から傾斜角を逆算できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "基準振動",
+   "逆問題",
+   "斜面",
+   "振り子"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-148",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 3,
+  "minutes": 30,
+  "theme": "鉛直円周上の2質点とばね",
+  "topic": "鉛直円周上の2質点とばね",
+  "statement": {
+   "tex": "鉛直面内に固定された半径 $R$ のなめらかな円周に，質量 $m$ の2つのビーズが通されている．ビーズは自然長 $l_0$，ばね定数 $k$ のばね（常に2点を結ぶ弦に沿う）でつながれている．各ビーズの位置を最下点から測った角度 $\\phi_1,\\phi_2$ で表す．重力加速度を $g$ とする．\n\\begin{enumerate}\n\\item 左右対称なつり合い $\\phi_1=-\\phi_2=\\alpha$（$0<\\alpha<\\pi/2$）の条件式を求め，このときばねが伸びているか縮んでいるかを答えよ．\n\\item つり合いまわりの2つの基準振動の角振動数を $\\alpha$ を用いて厳密に求めよ．一方は $k$ によらないことを示せ．\n\\item $l_0\\ll R$ のとき $\\alpha$ と2つの角振動数を近似的に求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $k\\cos\\alpha\\,(2R\\sin\\alpha-l_0)+mg\\sin\\alpha=0$，ばねは縮んでいる．\n(2) 揺れモード $\\omega_s^2=\\dfrac{g\\cos\\alpha}{R}$（$k$ によらない），伸縮モード $\\omega_b^2=\\dfrac{g}{R\\cos\\alpha}+\\dfrac{2k\\cos^2\\alpha}{m}$．\n(3) $\\alpha\\approx\\dfrac{kl_0}{2kR+mg}$，$\\omega_s^2\\approx g/R$，$\\omega_b^2\\approx g/R+2k/m$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "弦の長さは $2R\\sin\\frac{|\\phi_1-\\phi_2|}{2}$．\n\\[ U=\\tfrac12k\\Big(2R\\sin\\tfrac{\\phi_1-\\phi_2}{2}-l_0\\Big)^2-mgR(\\cos\\phi_1+\\cos\\phi_2),\\quad T=\\tfrac12mR^2(\\dot\\phi_1^2+\\dot\\phi_2^2). \\]\n(1) $\\phi_1=-\\phi_2=\\alpha$ に制限した $U(\\alpha)=\\tfrac12k(2R\\sin\\alpha-l_0)^2-2mgR\\cos\\alpha$ を微分して $0$：$2kR\\cos\\alpha(2R\\sin\\alpha-l_0)+2mgR\\sin\\alpha=0$．$\\sin\\alpha>0$ なので $2R\\sin\\alpha<l_0$（縮み）．\n\n(2) 対称性から基準座標は $\\phi_1=\\alpha+\\epsilon,\\ \\phi_2=-\\alpha+\\epsilon$（揺れ）と $\\phi_1=\\alpha+\\eta,\\ \\phi_2=-\\alpha-\\eta$（伸縮）．\n揺れでは弦長が不変なので $U=\\text{const}-2mgR\\cos\\alpha\\cos\\epsilon$，$T=mR^2\\dot\\epsilon^2$ から $\\omega_s^2=g\\cos\\alpha/R$．\n伸縮では $T=mR^2\\dot\\eta^2$，$U''(\\alpha)=-2kR\\sin\\alpha(2R\\sin\\alpha-l_0)+4kR^2\\cos^2\\alpha+2mgR\\cos\\alpha$．つり合い式 $2R\\sin\\alpha-l_0=-mg\\tan\\alpha/k$ を代入すると $U''=2mgR/\\cos\\alpha+4kR^2\\cos^2\\alpha$．よって $\\omega_b^2=U''/(2mR^2)$ が答え．\n\n(3) $\\alpha$ が小さいので条件式を1次まで展開：$k(2R\\alpha-l_0)+mg\\alpha=0$ より $\\alpha\\approx kl_0/(2kR+mg)$．$\\cos\\alpha\\approx1$ として答えを得る．"
+   }
+  ],
+  "idea": {
+   "tex": "弦長を変えない剛体回転モードはばね定数によらず，つり合い式を使うと伸縮モードも閉じた形になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "基準振動",
+   "対称性",
+   "ビーズ",
+   "ばね"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-149",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 3,
+  "minutes": 25,
+  "theme": "3質点2ばね系の振動数比の下限",
+  "topic": "3質点2ばね系の振動数比の下限",
+  "statement": {
+   "tex": "なめらかな床上に質量 $m$ の3つのブロックが一直線に並び，ブロック1と2がばね定数 $k_1$，ブロック2と3が $k_2$ のばねでつながれている．\n\\begin{enumerate}\n\\item 基準角振動数を求めよ．\n\\item ゼロでない2つの基準角振動数を $\\omega_1<\\omega_2$ とすると，$k_1,k_2$ の値によらず $\\omega_2/\\omega_1\\ge\\sqrt3$ であることを示し，等号成立条件を求めよ．\n\\item $\\omega_2=2\\omega_1$ が測定されたとき，$k_1,k_2$ を求めよ．測定だけからどちらのばねが強いか区別できるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega=0$ と $m^2\\omega^4-2m(k_1+k_2)\\omega^2+3k_1k_2=0$ の2根：$\\omega^2=\\dfrac{k_1+k_2\\pm\\sqrt{k_1^2-k_1k_2+k_2^2}}{m}$．\n(2) 証明（解説参照），等号は $k_1=k_2$．\n(3) $\\{k_1,k_2\\}=\\dfrac{m\\omega_1^2(15\\pm\\sqrt{33})}{12}$．左右反転の対称性によりどちらが $k_1$ かは区別できない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 運動方程式 $m\\ddot{\\boldsymbol u}=-K\\boldsymbol u$，$K=\\begin{pmatrix}k_1&-k_1&0\\\\-k_1&k_1+k_2&-k_2\\\\0&-k_2&k_2\\end{pmatrix}$．$\\det(K-m\\omega^2I)=-m\\omega^2\\big(m^2\\omega^4-2m(k_1+k_2)\\omega^2+3k_1k_2\\big)$．$\\omega=0$ は全体の並進．\n\n(2) $S=k_1+k_2,\\ D=\\sqrt{k_1^2-k_1k_2+k_2^2}$ とおくと $\\omega_2^2/\\omega_1^2=(S+D)/(S-D)$．これが $\\ge3$ $\\iff 4D\\ge2S\\iff 4(k_1^2-k_1k_2+k_2^2)\\ge(k_1+k_2)^2\\iff3(k_1-k_2)^2\\ge0$．等号は $k_1=k_2$（このとき $\\omega^2=k/m,\\ 3k/m$）．\n\n(3) 根と係数の関係 $\\omega_1^2+\\omega_2^2=2(k_1+k_2)/m=5\\omega_1^2$，$\\omega_1^2\\omega_2^2=3k_1k_2/m^2=4\\omega_1^4$．よって $k_1,k_2$ は $x^2-\\tfrac52m\\omega_1^2x+\\tfrac43m^2\\omega_1^4=0$ の2根 $x=m\\omega_1^2\\big(\\tfrac54\\pm\\sqrt{\\tfrac{25}{16}-\\tfrac43}\\big)=m\\omega_1^2\\frac{15\\pm\\sqrt{33}}{12}$．系は $1\\leftrightarrow3$ の入れ替えで $k_1\\leftrightarrow k_2$ となり振動数は同じなので，区別できない．"
+   }
+  ],
+  "idea": {
+   "tex": "振動数の和と積がばね定数の対称式になるため，比に普遍的な下限√3が現れ，逆問題には左右の不定性が残る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "基準振動",
+   "固有値",
+   "逆問題",
+   "不等式",
+   "ばね"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-150",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 3,
+  "minutes": 25,
+  "theme": "全結合ばね系の質量欠陥",
+  "topic": "全結合ばね系の質量欠陥",
+  "statement": {
+   "tex": "直線上の $N$ 個の質点（$N\\ge3$）が，すべての対 $j<k$ の間をばね定数 $\\kappa$ のばねで結ばれており，ポテンシャルは $V=\\dfrac\\kappa2\\sum_{j<k}(x_j-x_k)^2$ である．\n\\begin{enumerate}\n\\item すべての質量が $m$ のとき，基準角振動数とその縮退度を求めよ．\n\\item 質点1だけ質量を $M$ に変えたとき，基準角振動数と縮退度を求めよ．\n\\item $M\\to\\infty$ の極限で新しく現れる角振動数の物理的意味を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0$（1重），$\\sqrt{N\\kappa/m}$（$N-1$ 重）．\n(2) $0$（1重），$\\sqrt{N\\kappa/m}$（$N-2$ 重），$\\sqrt{\\kappa\\big(\\frac{N-1}{M}+\\frac1m\\big)}$（1重）．\n(3) $\\sqrt{\\kappa/m}$：静止した重い質点に，軽い質点全体が一斉に（互いのばねを伸ばさず）振動するモード．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$-\\partial V/\\partial x_j=-\\kappa\\sum_{k\\ne j}(x_j-x_k)=-\\kappa(Nx_j-S)$，$S=\\sum_kx_k$．\n\n(1) $m\\ddot x_j=-\\kappa(Nx_j-S)$．全体並進（$x_j$ 全て等しい）は $\\omega=0$．$S=0$ の部分空間（$N-1$ 次元）では $m\\ddot x_j=-N\\kappa x_j$ なので $\\omega^2=N\\kappa/m$ が $N-1$ 重．\n\n(2) 質点1が静止し，残り $N-1$ 個が $\\sum_{j\\ge2}x_j=0$ で動くモード：$x_1=0,\\ S=0$ なので各質点で $m\\ddot x_j=-N\\kappa x_j$，1の式も $M\\ddot x_1=-\\kappa(0-0)=0$ と整合．これが $N-2$ 重．残りは $x_1=a$，他は全て $b$ のモード．$M\\ddot a=-\\kappa(N-1)(a-b)$，$m\\ddot b=-\\kappa(b-a)$ より相対座標 $s=a-b$ は\n\\[ \\ddot s=-\\kappa\\Big(\\frac{N-1}M+\\frac1m\\Big)s . \\]\nこれと並進モード（$\\omega=0$）で合計 $N$ 個．$M=m$ で $N\\kappa/m$ に戻る．\n\n(3) $M\\to\\infty$ で質点1は動かず，他の質点が同じ変位 $b$ で動くので互いのばねは伸びず，各々が質点1とのばね1本だけで復元力を受ける：$\\omega^2=\\kappa/m$．"
+   }
+  ],
+  "idea": {
+   "tex": "全結合系は対称性により高度に縮退し，1個の質量欠陥は縮退を1つだけ解いて“欠陥対その他”の相対モードを作る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 0 ; sqrt(Nκ/m)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "基準振動",
+   "縮退",
+   "対称性",
+   "質量欠陥",
+   "全結合"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-151",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 3,
+  "minutes": 30,
+  "theme": "連成振動子の完全エネルギー移行条件",
+  "topic": "連成振動子の完全エネルギー移行条件",
+  "statement": {
+   "tex": "壁—ばね（$k$）—質点1—ばね（$k_c$）—質点2—ばね（$k$）—壁 と一直線につながった質量 $m$ の2質点が，水平方向にのみ動く．平衡位置からの変位を $x_1,x_2$ とする．時刻 $0$ に $x_1=A$，$x_2=0$ で静かに放す．\n\\begin{enumerate}\n\\item 基準振動の角振動数 $\\omega_1<\\omega_2$ と，$x_1(t),x_2(t)$ を求めよ．\n\\item ある時刻に質点1が平衡位置で静止し，全エネルギーが質点2に移る（完全移行）ための必要十分条件は，$\\omega_2/\\omega_1=p/q$（既約分数）で $p+q$ が奇数であることを示せ．このとき $k_c/k$ を $p,q$ で表せ．\n\\item $k_c=\\frac58k$ のとき，最初に完全移行が起こる時刻と，そのときの $x_2$ を求めよ．また $k_c=4k$ では完全移行が決して起こらないことを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_1=\\sqrt{k/m}$，$\\omega_2=\\sqrt{(k+2k_c)/m}$；$x_1=\\frac A2(\\cos\\omega_1t+\\cos\\omega_2t)$，$x_2=\\frac A2(\\cos\\omega_1t-\\cos\\omega_2t)$　(2) 証明（解説参照）；$\\dfrac{k_c}{k}=\\dfrac{p^2-q^2}{2q^2}$　(3) $t=2\\pi\\sqrt{m/k}$，$x_2=+A$；$k_c=4k$ では $\\omega_2/\\omega_1=3$（$p+q=4$ 偶数）なので起こらない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 同位相モード $(1,1)$ では中央のばねは伸びず $\\omega_1^2=k/m$．逆位相モード $(1,-1)$ では $m\\ddot x_1=-kx_1-2k_cx_1$ より $\\omega_2^2=(k+2k_c)/m$．初期条件 $x_1=A,x_2=0$，速度ゼロを満たす解は\n\\[ x_1=\\frac A2(\\cos\\omega_1t+\\cos\\omega_2t),\\quad x_2=\\frac A2(\\cos\\omega_1t-\\cos\\omega_2t). \\]\n(2) 完全移行は $x_1=\\dot x_1=0$ が同時に成り立つこと（エネルギー保存から，このとき質点2は $x_2=\\pm A$ で静止）．\n$x_1=0$：$\\cos\\omega_2t=-\\cos\\omega_1t$．$\\dot x_1=0$：$\\omega_1\\sin\\omega_1t+\\omega_2\\sin\\omega_2t=0$．\n第1式より $\\omega_2t=\\pi+\\omega_1t+2\\pi n$ または $\\omega_2t=\\pi-\\omega_1t+2\\pi n$．前者では $\\sin\\omega_2t=-\\sin\\omega_1t$ で第2式は $(\\omega_1-\\omega_2)\\sin\\omega_1t=0$，後者では $\\sin\\omega_2t=\\sin\\omega_1t$ で $(\\omega_1+\\omega_2)\\sin\\omega_1t=0$．$\\omega_1\\ne\\omega_2$ よりいずれも $\\sin\\omega_1t=0$．すると $\\sin\\omega_2 t=0$ も必要で，$\\omega_1t=j\\pi$，$\\omega_2t=j'\\pi$（$j,j'$ 整数），かつ $\\cos\\omega_2t=-\\cos\\omega_1t$ から $j'-j$ は奇数．\n$\\omega_2/\\omega_1=j'/j$ は有理数で，既約分数 $p/q$ とすれば $j=nq$，$j'=np$（$n$ 正整数），$j'-j=n(p-q)$ が奇数 $\\Leftrightarrow$ $n$ も $p-q$ も奇数．よって必要十分条件は「$p/q$ が有理数で $p+q$ が奇数」．最初の時刻は $n=1$：$t=q\\pi/\\omega_1$．\n$\\omega_2^2/\\omega_1^2=1+2k_c/k=p^2/q^2$ より $\\dfrac{k_c}{k}=\\dfrac{p^2-q^2}{2q^2}$．\n(3) $k_c=\\frac58k$：$\\omega_2^2/\\omega_1^2=1+\\frac54=\\frac94$，$p/q=3/2$，$p+q=5$ 奇数．$t=2\\pi/\\omega_1=2\\pi\\sqrt{m/k}$ で $\\omega_1t=2\\pi$，$\\omega_2t=3\\pi$：\n\\[ x_1=\\frac A2(1-1)=0,\\quad x_2=\\frac A2(1-(-1))=A. \\]\n$k_c=4k$：$\\omega_2/\\omega_1=3=3/1$，$p+q=4$ は偶数なので完全移行は起こらない（$\\omega_1t=j\\pi$ のとき $\\omega_2 t=3j\\pi$ で $j'-j=2j$ は常に偶数）．"
+   }
+  ],
+  "idea": {
+   "tex": "弱結合でなくても完全なエネルギー移行は起こりうるが，それには2つの基準振動数の比が「分子と分母の偶奇が異なる有理数」であることが必要十分で，これが結合ばね定数の離散的な値を決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "うなり",
+   "エネルギー移行",
+   "基準振動",
+   "整数論的条件"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-152",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ばね付き剛体振り子の2:1内部共鳴",
+  "topic": "ばね付き剛体振り子の2:1内部共鳴",
+  "statement": {
+   "tex": "長さ $l$，質量 $m$ の一様な細い棒が上端の固定点 O で吊るされ，鉛直面内で自由に振れる．棒には質量 $m$ の小さなリングが通してあり，摩擦なく棒に沿って滑る．リングは O と，自然長0・ばね定数 $k$ の（質量の無視できる）ばねで結ばれている．O からリングまでの距離を $r$，棒の鉛直下向きからの角度を $\\theta$ とし，重力加速度を $g$ とする．\n\\begin{enumerate}\n\\item ラグランジアンを書き，平衡点 $(r_e,\\theta=0)$ のまわりの微小振動の2つの角振動数 $\\omega_r,\\omega_\\theta$ を求めよ．\n\\item 平衡点からのずれ $x=r-r_e,\\ \\theta$ について，ラグランジアンに現れる最低次（3次）の結合項を書け．\n\\item $\\omega_r=2\\omega_\\theta$（2:1 内部共鳴，伸び振動と振り子振動の間でエネルギーが周期的に移り合う条件）となるばね定数 $k$ と，そのときの $r_e/l$ を求めよ．リングは棒の上にとどまるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $r_e=mg/k$，$\\omega_r^2=k/m$，$\\omega_\\theta^2=\\dfrac{g(r_e+l/2)}{r_e^2+l^2/3}$．\n(2) $L_3=m r_e x\\dot\\theta^2-\\tfrac12 mg\\,x\\theta^2$．\n(3) $k=\\dfrac{3(\\sqrt2+1)mg}{l}$，$r_e/l=\\dfrac{\\sqrt2-1}{3}\\approx0.138$（$<1$ なので棒上にある）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 棒の O まわりの慣性モーメントは $ml^2/3$．\n\\[ L=\\tfrac12 m(\\dot r^2+r^2\\dot\\theta^2)+\\tfrac16 ml^2\\dot\\theta^2+mgr\\cos\\theta+\\tfrac12 mgl\\cos\\theta-\\tfrac12 kr^2 . \\]\n平衡：$\\partial V/\\partial r=0$ で $kr_e=mg\\cos0$，$r_e=mg/k$．2次まで展開すると，$r\\cos\\theta\\approx r-\\tfrac12 r\\theta^2$ の $\\theta^2$ の係数を $r=r_e$ で評価して\n\\[ L_2=\\tfrac12 m\\dot x^2+\\tfrac12\\left(mr_e^2+\\tfrac13 ml^2\\right)\\dot\\theta^2-\\tfrac12 kx^2-\\tfrac12\\left(mgr_e+\\tfrac12 mgl\\right)\\theta^2 . \\]\n$x$ と $\\theta$ は2次では結合しないので $\\omega_r^2=k/m$，$\\omega_\\theta^2=\\dfrac{g(r_e+l/2)}{r_e^2+l^2/3}$．\n\n(2) 3次の項は運動エネルギーの $\\tfrac12 m(r_e+x)^2\\dot\\theta^2$ から $mr_ex\\dot\\theta^2$，ポテンシャルの $mg(r_e+x)\\cos\\theta$ から $-\\tfrac12 mgx\\theta^2$．よって $L_3=mr_ex\\dot\\theta^2-\\tfrac12 mgx\\theta^2$．どちらも $x\\theta^2$ 型で，$\\theta$ が角振動数 $\\omega_\\theta$ で振動すると $x$ に $2\\omega_\\theta$ の駆動がかかるため，$\\omega_r=2\\omega_\\theta$ で共鳴的にエネルギーが移る．\n\n(3) $\\omega_r^2=g/r_e$ なので条件は $\\dfrac{g}{r_e}=\\dfrac{4g(r_e+l/2)}{r_e^2+l^2/3}$，整理して $3r_e^2+2lr_e-\\tfrac13 l^2=0$．正の根は\n\\[ r_e=\\frac{-2l+\\sqrt{4l^2+4l^2}}{6}=\\frac{(\\sqrt2-1)l}{3}. \\]\n$k=mg/r_e=\\dfrac{3mg}{(\\sqrt2-1)l}=\\dfrac{3(\\sqrt2+1)mg}{l}$．$r_e/l\\approx0.138<1$ なのでリングは棒上にある．"
+   }
+  ],
+  "idea": {
+   "tex": "ばね付き振り子の微小振動を求めるだけでなく，3次の結合項から2:1内部共鳴（オートパラメトリック共鳴）の条件を設計させる逆問題にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラグランジアン",
+   "微小振動",
+   "内部共鳴",
+   "ばね振り子",
+   "非線形結合"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-153",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 3,
+  "minutes": 35,
+  "theme": "弱結合2自由度系の回避交差と局在",
+  "topic": "弱結合2自由度系の回避交差と局在",
+  "statement": {
+   "tex": "なめらかな水平面上で，壁－ばね $k_1$－質点 $m$－ばね $k_2$－質点 $m$－ばね $k_3$－壁 と一直線につなぐ．$k_1=k$，$k_2=\\varepsilon k$（$\\varepsilon>0$ は結合の強さ），$k_3=(1+\\delta)k$（$\\delta\\ge0$ は離調）とし，各質点の平衡位置からのずれを $x_1,x_2$ とする．\n\\begin{enumerate}\n\\item 規準角振動数 $\\omega_\\pm$（$\\omega_+>\\omega_-$）を求めよ．\n\\item 各規準振動における振幅比 $x_2/x_1$ を求め，$\\delta\\gg\\varepsilon$ のとき低い方の規準振動ではどちらの質点が主に動くか答えよ．\n\\item $\\delta$ を変えたときの $\\omega_+^2-\\omega_-^2$ の最小値を求めよ．\n\\item $\\delta=0$ とし，$t=0$ で $x_1=a$，$x_2=0$，両質点静止から放す．$x_1$ の振幅（包絡線）が初めて 0 になる時刻を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_\\pm^2=\\dfrac{k}{2m}\\left[2+2\\varepsilon+\\delta\\pm\\sqrt{\\delta^2+4\\varepsilon^2}\\right]$　(2) $\\dfrac{x_2}{x_1}=\\dfrac{-\\delta/2\\pm\\sqrt{\\delta^2/4+\\varepsilon^2}}{\\varepsilon}$（$\\omega_\\mp$ の順に $+,-$），低い方は質点1　(3) $2\\varepsilon k/m$（$\\delta=0$）　(4) $t=\\dfrac{\\pi}{\\sqrt{k/m}\\,(\\sqrt{1+2\\varepsilon}-1)}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 運動方程式は\n\\[m\\ddot x_1=-(1+\\varepsilon)kx_1+\\varepsilon kx_2,\\qquad m\\ddot x_2=\\varepsilon kx_1-(1+\\varepsilon+\\delta)kx_2.\\]\n$x_i\\propto\\cos\\omega t$，$\\Omega^2=m\\omega^2/k$ とおくと $(1+\\varepsilon-\\Omega^2)(1+\\varepsilon+\\delta-\\Omega^2)-\\varepsilon^2=0$，\n\\[\\Omega^2=1+\\varepsilon+\\frac\\delta2\\pm\\sqrt{\\frac{\\delta^2}4+\\varepsilon^2},\\qquad \\omega_\\pm^2=\\frac{k}{2m}\\left[2+2\\varepsilon+\\delta\\pm\\sqrt{\\delta^2+4\\varepsilon^2}\\right].\\]\n\n(2) 第1式より $\\dfrac{x_2}{x_1}=\\dfrac{1+\\varepsilon-\\Omega^2}{\\varepsilon}=\\dfrac{-\\delta/2\\mp\\sqrt{\\delta^2/4+\\varepsilon^2}}{\\varepsilon}$（$\\omega_\\pm$ に対し複号同順）．\n低い方 $\\omega_-$：$\\dfrac{x_2}{x_1}=\\dfrac{\\sqrt{\\delta^2/4+\\varepsilon^2}-\\delta/2}{\\varepsilon}\\approx\\dfrac{\\varepsilon}{\\delta}\\ll1$ なので主に質点1が動く（高い方は $\\approx-\\delta/\\varepsilon$ で質点2に局在）．$\\delta=0$ では比は $\\pm1$ で両質点に等しく広がる．\n\n(3) $\\omega_+^2-\\omega_-^2=\\dfrac km\\sqrt{\\delta^2+4\\varepsilon^2}$ は $\\delta=0$ で最小値 $2\\varepsilon k/m$（結合による準位反発，回避交差）．\n\n(4) $\\delta=0$ では $\\omega_-=\\sqrt{k/m}$（同位相），$\\omega_+=\\sqrt{(1+2\\varepsilon)k/m}$（逆位相）．初期条件から\n\\[x_1=\\frac a2(\\cos\\omega_-t+\\cos\\omega_+t)=a\\cos\\frac{(\\omega_+-\\omega_-)t}{2}\\cos\\frac{(\\omega_++\\omega_-)t}{2}.\\]\n包絡線が初めて 0 になるのは $t=\\dfrac{\\pi}{\\omega_+-\\omega_-}=\\dfrac{\\pi}{\\sqrt{k/m}\\,(\\sqrt{1+2\\varepsilon}-1)}$（このとき振動はほぼ質点2に移っている）．"
+   }
+  ],
+  "idea": {
+   "tex": "離調 $\\delta$ が結合 $\\varepsilon$ より大きいと規準振動は片方の質点に局在し，$\\delta=0$ で規準振動数差が最小（回避交差）になって完全なエネルギー移動が起こる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 2εk/m\n(4) $t$：π/(sqrt(k/m)(sqrt(1+2ε)-1))"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "規準振動",
+   "回避交差",
+   "局在",
+   "うなり"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-154",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 3,
+  "minutes": 35,
+  "theme": "質量の異なる二重振り子の規準振動",
+  "topic": "質量の異なる二重振り子の規準振動",
+  "statement": {
+   "tex": "長さ $l$ の軽い糸で質量 $M$ のおもりを固定点からつるし，その下にさらに長さ $l$ の軽い糸で質量 $m$ のおもりをつるした二重振り子が，鉛直面内で微小振動する．上下の糸が鉛直となす角を $\\theta_1,\\theta_2$，$\\nu=m/M$ とする．\n\\begin{enumerate}\n\\item 規準角振動数 $\\omega_\\pm$ を求めよ．\n\\item 各規準振動での $\\theta_2/\\theta_1$ を求めよ．\n\\item $\\omega_+/\\omega_-=3$ となる $\\nu$ を求めよ．\n\\item $\\nu\\to\\infty$（下のおもりが非常に重い）の極限で $\\omega_-$，$\\omega_+$ はどう振る舞うか．物理的に解釈せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_\\pm^2=\\dfrac gl\\left(1+\\nu\\pm\\sqrt{\\nu(1+\\nu)}\\right)$　(2) $\\theta_2/\\theta_1=\\mp\\sqrt{(1+\\nu)/\\nu}$（$\\omega_\\pm$ の順）　(3) $\\nu=16/9$　(4) $\\omega_-\\to\\sqrt{g/(2l)}$，$\\omega_+\\approx\\sqrt{2mg/(Ml)}\\to\\infty$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 微小振動のラグランジアンは\n\\[L=\\frac12(M+m)l^2\\dot\\theta_1^2+ml^2\\dot\\theta_1\\dot\\theta_2+\\frac12ml^2\\dot\\theta_2^2-\\frac12(M+m)gl\\theta_1^2-\\frac12mgl\\theta_2^2.\\]\n運動方程式 $(M+m)l\\ddot\\theta_1+ml\\ddot\\theta_2=-(M+m)g\\theta_1$，$l\\ddot\\theta_1+l\\ddot\\theta_2=-g\\theta_2$．$\\theta_i\\propto\\cos\\omega t$，$s=l\\omega^2/g$ とおき $M$ で割ると\n\\[\\begin{vmatrix}(1+\\nu)(1-s)&-\\nu s\\\\ -s&1-s\\end{vmatrix}=0\\iff(1+\\nu)(1-s)^2=\\nu s^2 .\\]\n$1-s=\\pm s\\sqrt{\\nu/(1+\\nu)}$ より $s=\\dfrac{1}{1\\mp\\sqrt{\\nu/(1+\\nu)}}=1+\\nu\\pm\\sqrt{\\nu(1+\\nu)}$．\n\n(2) 第2式より $\\theta_2/\\theta_1=s/(1-s)$，$1-s=\\mp s\\sqrt{\\nu/(1+\\nu)}$（$\\omega_\\pm$）なので $\\theta_2/\\theta_1=\\mp\\sqrt{(1+\\nu)/\\nu}$．（$\\nu=1$ で $\\mp\\sqrt2$．）\n\n(3) $\\sigma=\\sqrt{\\nu/(1+\\nu)}$ とおくと $\\omega_+^2/\\omega_-^2=\\dfrac{1+\\sigma}{1-\\sigma}=9$ より $\\sigma=4/5$，$\\nu/(1+\\nu)=16/25$，$\\nu=16/9$．\n\n(4) $\\sqrt{\\nu(1+\\nu)}=\\nu+\\frac12-\\frac1{8\\nu}+\\cdots$ より $\\omega_-^2\\to\\dfrac{g}{2l}$：上のおもりはほとんど影響せず，重いおもりが長さ $2l$ の単振り子として振れる．$\\omega_+^2\\approx\\dfrac gl\\cdot2\\nu=\\dfrac{2mg}{Ml}$：軽いおもりが張力 $\\approx mg$ の2本の糸の間で横振動する（張力 $mg$，長さ $l$ の糸2本による復元力 $2mg/l$）．"
+   }
+  ],
+  "idea": {
+   "tex": "質量比により規準振動数の比は自由に変えられ，重い下段の極限では『長さ $2l$ の振り子』と『張られた糸の中間の軽い質点』の2つに分離する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "二重振り子",
+   "規準振動",
+   "ラグランジアン",
+   "極限"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-155",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ばね支持された振り子の連成振動",
+  "topic": "ばね支持された振り子の連成振動",
+  "statement": {
+   "tex": "水平でなめらかなレール上を動ける質量 $M$ の台車が，一端を壁に固定したばね定数 $k$ のばねにつながれている．台車には長さ $l$ の軽い棒で質量 $m$ のおもりがつるされ，おもりはレールを含む鉛直面内で振れる．重力加速度を $g$ とし，台車の変位を $X$（ばねの自然長の位置から），棒が鉛直となす角を $\\theta$ とする．\n\\begin{enumerate}\n\\item 微小振動の運動方程式を書き，基準振動の角振動数 $\\omega$ の満たす方程式を求めよ．\n\\item $M\\to 0$ の極限で，有限にとどまる基準振動の周期を求めよ．もう一方の基準振動はどうなるか．\n\\item $M>0$ のとき，「台車を固定した振り子」の角振動数の2乗 $g/l$ と「おもりを台車に固定したばね振動」の角振動数の2乗 $k/(M+m)$ は，どちらも2つの基準振動の $\\omega^2$ の間に（真に）はさまれることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $Ml\\,\\omega^4-\\{kl+(M+m)g\\}\\omega^2+kg=0$　(2) $2\\pi\\sqrt{\\dfrac{l}{g}\\left(1+\\dfrac{mg}{kl}\\right)}$，他方は $\\omega\\to\\infty$（無限に速い振動となり消える）　(3) 証明（解説参照）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "ラグランジアンは\n\\[ L=\\tfrac12(M+m)\\dot X^2+ml\\dot X\\dot\\theta\\cos\\theta+\\tfrac12ml^2\\dot\\theta^2+mgl\\cos\\theta-\\tfrac12kX^2 . \\]\n(1) 微小量の2次まで残して運動方程式を作ると\n\\[ (M+m)\\ddot X+ml\\ddot\\theta+kX=0,\\qquad \\ddot X+l\\ddot\\theta+g\\theta=0 . \\]\n$X,\\theta\\propto e^{i\\omega t}$ とおくと\n\\[ \\begin{vmatrix} k-(M+m)\\omega^2 & -ml\\omega^2\\\\ -\\omega^2 & g-l\\omega^2\\end{vmatrix}=0\n\\;\\Longrightarrow\\; f(\\omega^2)\\equiv Ml\\,\\omega^4-\\{kl+(M+m)g\\}\\omega^2+kg=0 . \\]\n(2) $M\\to0$ では $\\omega^4$ の係数が消え，$\\omega^2=\\dfrac{kg}{kl+mg}$．周期は $2\\pi\\sqrt{\\dfrac{l}{g}\\left(1+\\dfrac{mg}{kl}\\right)}$．もう一方の根は $\\omega^2\\approx\\{kl+mg\\}/(Ml)\\to\\infty$ となり，質量のない台車がばねと棒の力のつりあいに瞬時に従う（台車の自由度が消える）ことに対応する．\n(3) $f(x)$ は $x$ の2次式で $x^2$ の係数 $Ml>0$．\n\\[ f\\!\\left(\\tfrac gl\\right)=-\\frac{mg^2}{l}<0,\\qquad f\\!\\left(\\tfrac{k}{M+m}\\right)=-\\frac{mk^2l}{(M+m)^2}<0 . \\]\n上に凸でない放物線の値が負になる点は2根の間にあるから，$g/l$ と $k/(M+m)$ はどちらも2根 $\\omega_-^2<\\omega_+^2$ の間にある．結合によって本来の2つの振動数が互いに押し広げられる（準位反発）ことを表している．"
+   }
+  ],
+  "idea": {
+   "tex": "質量のない支点の極限は2自由度系の一方のモードが無限大振動数になる特異極限であり，結合した2振動子では元の振動数が基準振動数に挟まれる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "[B]",
+   "連成振動",
+   "基準振動",
+   "ばね",
+   "振り子",
+   "準位反発"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-156",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 3,
+  "minutes": 40,
+  "theme": "2重振り子の基準振動と弱結合のうなり",
+  "topic": "2重振り子の基準振動と弱結合のうなり",
+  "statement": {
+   "tex": "天井の点から長さ $l$ の軽い糸で質量 $M$ のおもりをつるし，そのおもりから長さ $l$ の軽い糸で質量 $m$ のおもりをつるした2重振り子を，鉛直面内で微小振動させる．$M$，$m$ の水平変位をそれぞれ $X$，$x$ とし，$\\omega^2=g/l$，$\\mu=m/M$ とおく．\n\\begin{enumerate}\n\\item 微小振動の運動方程式を $x,X$ について書き，2つの基準振動の角振動数 $\\lambda_\\pm$ と，各モードの振幅比 $X/x$ を求めよ．\n\\item 2つの基準振動の振動数の比がちょうど $2$ になるような $\\mu$ を求め，そのときの各モードの振幅比 $X/x$ を求めよ．\n\\item $\\mu\\ll1$ とする．$M$ を静止させたまま $m$ だけを $x_0$ ずらして静かに放した．$m$ の振動がいったん（ほぼ）止まるまでの時間を $\\mu$ の最低次で求めよ．またそのとき $M$ の振幅はおよそいくらか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\ddot x=-\\omega^2(x-X)$，$\\ddot X=-(1+\\mu)\\omega^2X+\\mu\\omega^2(x-X)$；$\\lambda_\\pm^2=(1+\\mu\\pm\\sqrt{\\mu^2+\\mu})\\,\\omega^2$，$X/x=1-\\lambda^2/\\omega^2=-\\mu\\mp\\sqrt{\\mu^2+\\mu}$．　(2) $\\mu=9/16$；高い方 $X/x=-3/2$，低い方 $X/x=3/8$．　(3) $t\\approx\\dfrac{\\pi}{\\sqrt\\mu\\,\\omega}$，$M$ の振幅 $\\approx\\sqrt\\mu\\,x_0$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 微小振動では鉛直方向の加速度を無視して，下の糸の張力 $S\\approx mg$，上の糸の張力 $T\\approx(M+m)g$．糸が鉛直となす角の正弦は $(x-X)/l$，$X/l$ なので\n\\[ m\\ddot x=-mg\\frac{x-X}{l},\\qquad M\\ddot X=-(M+m)g\\frac{X}{l}+mg\\frac{x-X}{l}. \\]\nすなわち $\\ddot x=-\\omega^2(x-X)$，$\\ddot X=-(1+\\mu)\\omega^2X+\\mu\\omega^2(x-X)$．$x=a\\cos\\lambda t$，$X=A\\cos\\lambda t$ を代入すると第1式から $A/a=1-\\lambda^2/\\omega^2$．第2式に入れて $\\Lambda=\\lambda^2/\\omega^2$ に対する方程式\n\\[ \\Lambda^2-2(1+\\mu)\\Lambda+(1+\\mu)=0\\quad\\Rightarrow\\quad\\Lambda_\\pm=1+\\mu\\pm\\sqrt{\\mu^2+\\mu} \\]\nを得る．振幅比は $X/x=1-\\Lambda_\\pm=-\\mu\\mp\\sqrt{\\mu^2+\\mu}$（高い方は逆位相，低い方は同位相）．\n\\item $\\Lambda_+=4\\Lambda_-$ とおき $s=\\sqrt{\\mu^2+\\mu}$ とすると $5s=3(1+\\mu)$．2乗して $25\\mu(\\mu+1)=9(1+\\mu)^2$，$\\mu+1>0$ で割って $25\\mu=9(1+\\mu)$，$\\mu=9/16$．このとき $s=15/16$，$\\Lambda_+=5/2$，$\\Lambda_-=5/8$（比 4，振動数比 2）．振幅比は高い方 $1-5/2=-3/2$，低い方 $1-5/8=3/8$．\n\\item $\\mu\\ll1$ では $\\Lambda_\\pm\\approx1\\pm\\sqrt\\mu$，$\\lambda_\\pm\\approx\\omega(1\\pm\\tfrac12\\sqrt\\mu)$，振幅比 $X/x\\approx\\mp\\sqrt\\mu$．初期条件 $X(0)=0$ から2モードの $x$ 振幅は等しく $x_0/2$ ずつで\n\\[ x\\approx\\frac{x_0}{2}(\\cos\\lambda_+t+\\cos\\lambda_-t)=x_0\\cos\\frac{(\\lambda_+-\\lambda_-)t}{2}\\cos\\frac{(\\lambda_++\\lambda_-)t}{2}. \\]\n包絡線が最初に0になるのは $(\\lambda_+-\\lambda_-)t=\\pi$，$\\lambda_+-\\lambda_-\\approx\\sqrt\\mu\\,\\omega$ より $t\\approx\\pi/(\\sqrt\\mu\\,\\omega)$．このとき $X\\approx\\frac{x_0}{2}\\sqrt\\mu(-\\cos\\lambda_+t+\\cos\\lambda_-t)=\\sqrt\\mu\\,x_0\\sin\\frac{(\\lambda_+-\\lambda_-)t}{2}\\sin\\frac{(\\lambda_++\\lambda_-)t}{2}$ の振幅は $\\sqrt\\mu\\,x_0$．エネルギーで見ても $\\frac12M\\omega^2(\\sqrt\\mu x_0)^2=\\frac12m\\omega^2x_0^2$ で，$m$ の振動エネルギーがそっくり $M$ に移っている（2つの同じ振動数の振り子の弱結合によるうなり）．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "2重振り子の基準振動は振幅比が $\\mu$ だけで決まり，振動数比の条件から質量比を逆算できる．軽い下のおもりは同調した弱結合振動子として働き，周期 $\\sim\\pi/(\\sqrt\\mu\\,\\omega)$ でエネルギーが往復する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "2重振り子",
+   "基準振動",
+   "うなり",
+   "弱結合",
+   "逆問題"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-157",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 3,
+  "minutes": 35,
+  "theme": "一端自由のビーズ弦の固有振動",
+  "topic": "一端自由のビーズ弦の固有振動",
+  "statement": {
+   "tex": "張力 $T$ で張られた軽い弦の上に，質量 $m$ の $N$ 個の質点が間隔 $d$ で並んでいる．弦の一端 $x=0$ は固定され，$j$ 番目の質点は $x=jd$ にある．$N$ 番目の質点（$x=Nd$）は弦に垂直に置かれた滑らかな棒にはめられた小環で，棒に沿って自由に動けるが，その先に弦はない（張力は棒からの抗力で支えられる）．重力は無視し，弦に垂直な方向の微小振動を考える．\n\\begin{enumerate}\n\\item 運動方程式を書き，固有角振動数 $\\omega_n$ をすべて求めよ．\n\\item $N=1$，$N=2$ の場合を直接解き，(1) と一致することを確かめよ．\n\\item どの $N$ でも $\\omega_n<2\\sqrt{T/(md)}$ であることを示し，最も高い振動数の振動で隣り合う質点がどのように動くか述べよ．\n\\item 全長 $Nd=L$ と全質量 $Nm=\\rho L$ を一定に保って $N\\to\\infty$ とした極限で $\\omega_n$ を求め，一端固定・他端自由の連続な弦の固有角振動数に一致することを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_n^2=\\dfrac{4T}{md}\\sin^2\\dfrac{(2n-1)\\pi}{2(2N+1)}$（$n=1,\\dots,N$）　(2) $N=1$：$\\omega^2=\\dfrac{T}{md}$；$N=2$：$\\omega^2=\\dfrac{3\\mp\\sqrt5}{2}\\dfrac{T}{md}$　(3) 証明（解説参照）；隣り合う質点がほぼ逆向きに動く　(4) $\\omega_n=\\dfrac{(2n-1)\\pi}{2L}\\sqrt{\\dfrac T\\rho}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 変位を $y_j$，$y_0=0$ とする．\n\\[ m\\ddot y_j=\\frac Td(y_{j-1}-2y_j+y_{j+1})\\ (1\\le j\\le N-1),\\qquad m\\ddot y_N=\\frac Td(y_{N-1}-y_N). \\]\n最後の式は，仮想的な $y_{N+1}=y_N$ を置けば他と同じ形になる．$y_j=C\\sin(\\kappa j)\\cos\\omega t$ とおくと（$y_0=0$ は自動的に満たす）\n\\[ \\omega^2=\\frac{2T}{md}(1-\\cos\\kappa)=\\frac{4T}{md}\\sin^2\\frac\\kappa2. \\]\n条件 $\\sin\\kappa(N+1)=\\sin\\kappa N$ は $2\\cos\\frac{(2N+1)\\kappa}{2}\\sin\\frac\\kappa2=0$ と書け，$\\kappa=\\dfrac{(2n-1)\\pi}{2N+1}$（$n=1,\\dots,N$ で異なる $N$ 個）．よって\n\\[ \\omega_n^2=\\frac{4T}{md}\\sin^2\\frac{(2n-1)\\pi}{2(2N+1)}. \\]\n(2) $N=1$：$m\\ddot y_1=-\\frac Tdy_1$ で $\\omega^2=\\frac{T}{md}$．公式は $4\\sin^2\\frac\\pi6=1$ で一致．\\\\\n$N=2$：$\\omega^2$ を $T/(md)$ 単位で $\\lambda$ とすると $\\det\\begin{pmatrix}2-\\lambda&-1\\\\-1&1-\\lambda\\end{pmatrix}=\\lambda^2-3\\lambda+1=0$，$\\lambda=\\frac{3\\mp\\sqrt5}{2}=0.382,\\ 2.618$．公式 $4\\sin^2\\frac\\pi{10}=0.382$，$4\\sin^2\\frac{3\\pi}{10}=2.618$ と一致．\\\\\n(3) $\\frac{(2n-1)\\pi}{2(2N+1)}\\le\\frac{(2N-1)\\pi}{2(2N+1)}<\\frac\\pi2$ だから $\\sin^2<1$，$\\omega_n<2\\sqrt{T/(md)}$（遮断振動数）．$n=N$ では $\\kappa=\\frac{(2N-1)\\pi}{2N+1}$ が $\\pi$ に近く，$y_j\\propto\\sin\\kappa j$ は隣どうしでほぼ符号が反転する（ジグザグ形）．\\\\\n(4) $N\\to\\infty$ で角度が小さく $\\omega_n^2\\approx\\frac{T}{md}\\frac{(2n-1)^2\\pi^2}{4N^2}$．$md\\cdot N^2=(Nm)(Nd)=\\rho L^2$ より\n\\[ \\omega_n=\\frac{(2n-1)\\pi}{2L}\\sqrt{\\frac T\\rho}. \\]\n連続弦で $x=0$ 固定（$y=0$），$x=L$ 自由（$\\partial y/\\partial x=0$）の固有モード $\\sin\\frac{(2n-1)\\pi x}{2L}$ の角振動数と一致する（$jd\\to x$ で $\\sin\\kappa j\\to\\sin\\frac{(2n-1)\\pi x}{2L}$）．"
+   }
+  ],
+  "idea": {
+   "tex": "自由端は仮想点 $y_{N+1}=y_N$ で表せ，量子化条件が $\\kappa=(2n-1)\\pi/(2N+1)$ に変わる．離散系の遮断振動数と連続極限の 1/4 波長モードが同時に見える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "ビーズ弦",
+   "固有振動",
+   "連続極限",
+   "C"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "WV-02-158",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "WV-13",
+  "level": 3,
+  "minutes": 40,
+  "theme": "3連成振動子でのエネルギー移行の限界",
+  "topic": "3連成振動子でのエネルギー移行の限界",
+  "statement": {
+   "tex": "直線上に等間隔に並んだ3個の質量 $m$ の質点がある．各質点は横変位 $x_i$ に比例する復元力 $-Kx_i$ を受け（例えば鉛直な弾性棒の先端），隣り合う質点はばね定数 $k$ のばねで結ばれている（両端の質点の外側にはばねはない）．つりあいでばねは自然長とする．\n\\begin{enumerate}\n\\item 基準振動の角振動数とモードの形を求めよ．\n\\item 時刻 $0$ に $x_1=x_0$，$x_2=x_3=0$ で静かに放した．$x_1(t),x_2(t),x_3(t)$ を求めよ．\n\\item 結合が弱い（$k\\ll K$）とき，$x_3$ の包絡線の最大値と，それに初めて達する時刻を求めよ．そのとき $x_1,x_2$ の包絡線はいくらか．\n\\item 結合の強さによらず，$|x_3(t)|=x_0$ となる時刻（質点3への完全な移行）は存在しないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_1=\\sqrt{K/m}$：$(1,1,1)$，$\\omega_2=\\sqrt{(K+k)/m}$：$(1,0,-1)$，$\\omega_3=\\sqrt{(K+3k)/m}$：$(1,-2,1)$．　(2) $x_1=x_0(\\tfrac13c_1+\\tfrac12c_2+\\tfrac16c_3)$，$x_2=\\tfrac{x_0}3(c_1-c_3)$，$x_3=x_0(\\tfrac13c_1-\\tfrac12c_2+\\tfrac16c_3)$，$c_i=\\cos\\omega_it$．　(3) 最大 $\\tfrac{\\sqrt3}{2}x_0$（エネルギーの $3/4$），$t_*=\\dfrac{4\\pi K}{3k\\omega_1}$；そのとき $x_1$ の包絡線 $x_0/2$，$x_2$ は $0$．　(4) 証明（解説参照）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $L=\\frac m2\\sum\\dot x_i^2-\\frac K2\\sum x_i^2-\\frac k2\\{(x_1-x_2)^2+(x_2-x_3)^2\\}$．運動方程式 $m\\ddot x_1=-(K+k)x_1+kx_2$，$m\\ddot x_2=kx_1-(K+2k)x_2+kx_3$，$m\\ddot x_3=kx_2-(K+k)x_3$．特性方程式 $(K+k-m\\omega^2)(K+3k-m\\omega^2)(K-m\\omega^2)=0$ より答えの3つ．$(1,1,1)$ ではばねが伸びず，$(1,0,-1)$ では中央が静止，$(1,-2,1)$ は最も高い．\n\\item 初期変位 $(x_0,0,0)=\\frac{x_0}3(1,1,1)+\\frac{x_0}2(1,0,-1)+\\frac{x_0}6(1,-2,1)$ と分解でき，静止から放すので各モードが $\\cos\\omega_it$ で振動する．答えの式を得る．\n\\item $k\\ll K$ で $\\omega_2\\approx\\omega_1+\\varepsilon$，$\\omega_3\\approx\\omega_1+3\\varepsilon$，$\\varepsilon=\\frac{k\\omega_1}{2K}$．$u=\\varepsilon t$ とすると $x_3=x_0\\,\\mathrm{Re}\\bigl[e^{i\\omega_1t}\\bigl(\\tfrac13-\\tfrac12e^{iu}+\\tfrac16e^{3iu}\\bigr)\\bigr]$ で，包絡線は $\\frac{x_0}6|2-3e^{iu}+e^{3iu}|$．$u=2\\pi/3$ では $e^{3iu}=1$ で $\\frac{x_0}{6}|3-3e^{2\\pi i/3}|=\\frac{x_0}6\\cdot3\\sqrt3=\\frac{\\sqrt3}2x_0$ となり，これが最大（$|2-3e^{iu}+e^{3iu}|^2=14-12\\cos u-6\\cos2u+4\\cos3u$ を数値的に調べると最大値 $27$ を $u=2\\pi/3$ でとる）．$t_*=\\frac{2\\pi}{3\\varepsilon}=\\frac{4\\pi K}{3k\\omega_1}$．このとき $x_1$ の包絡線 $\\frac{x_0}6|2+3e^{iu}+e^{3iu}|=\\frac{x_0}6|3+3e^{2\\pi i/3}|=\\frac{x_0}2$，$x_2$ は $\\frac{x_0}3|1-e^{3iu}|=0$．エネルギーは質点3に $3/4$，質点1に $1/4$ で，弱結合でも完全には移らない．\n\\item $|x_3|\\le x_0(\\frac13+\\frac12+\\frac16)=x_0$ で，等号には $c_1=\\pm1$，$c_2=\\mp1$，$c_3=\\pm1$（複号同順）が同時に必要．$n_i=\\omega_it/\\pi$ とすると $n_i$ は整数で，$n_1,n_3$ は同じ偶奇，$n_2$ はそれと逆の偶奇．一方 $\\omega_3^2-\\omega_1^2=3k/m=3(\\omega_2^2-\\omega_1^2)$ より $n_3^2-n_1^2=3(n_2^2-n_1^2)$．左辺は偶数（同じ偶奇の2乗の差），右辺は奇数×3 で奇数となり矛盾．よって完全な移行は起こらない．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "3連成振動子でモード振動数の差が $1:3$ になるため，端から端へのエネルギー移行は弱結合でも最大 $3/4$ にとどまり，完全移行は偶奇の議論で不可能と示せる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "C",
+   "連成振動",
+   "基準振動",
+   "エネルギー移行",
+   "うなり"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
    "origin": "derived",
    "rights": "unverified"
   },

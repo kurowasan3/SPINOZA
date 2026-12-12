@@ -1508,6 +1508,109 @@
   }
  },
  {
+  "id": "NU-05-049",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-100",
+  "level": 2,
+  "minutes": 25,
+  "theme": "減速材の効率と燃料消費",
+  "topic": "減速材の効率と燃料消費",
+  "statement": {
+   "tex": "核分裂で生じた $2\\,\\mathrm{MeV}$ の中性子を，静止した質量数 $A$ の原子核との弾性散乱（重心系で等方的）で $0.025\\,\\mathrm{eV}$ まで減速する．\n\\begin{enumerate}\n\\item 1回の衝突あたりの $\\ln E$ の平均減少量 $\\xi$ が\n\\[ \\xi=1+\\frac{(A-1)^2}{2A}\\ln\\frac{A-1}{A+1} \\]\n（$A=1$ では $\\xi=1$）であることを示せ．\n\\item 水素（$A=1$），重水素（$A=2$），炭素（$A=12$）について，熱化に必要な平均衝突回数を求めよ．軽水より重水・黒鉛が減速材として好まれる場合がある理由を，衝突回数以外の性質で述べよ．\n\\item 1回の核分裂で $200\\,\\mathrm{MeV}$ が放出されるとして，熱出力 $1\\,\\mathrm{GW}$ の炉で1日に核分裂する ${}^{235}\\mathrm{U}$ の質量を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照） (2) H：約18回，D：約25回，C：約115回．軽水は中性子吸収が大きい (3) 約 $1.05\\,\\mathrm{kg}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 非相対論的弾性散乱で，重心系散乱角 $\\Theta$ のとき散乱後エネルギーは $E'=\\frac{E}{2}[(1+\\alpha)+(1-\\alpha)\\cos\\Theta]$，$\\alpha=\\left(\\frac{A-1}{A+1}\\right)^2$．等方散乱では $E'$ は $[\\alpha E,E]$ に一様分布．よって\n\\[ \\xi=\\langle\\ln(E/E')\\rangle=\\frac{1}{(1-\\alpha)E}\\int_{\\alpha E}^{E}\\ln\\frac{E}{E'}\\,dE'=1+\\frac{\\alpha\\ln\\alpha}{1-\\alpha}. \\]\n$\\alpha/(1-\\alpha)=(A-1)^2/(4A)$，$\\ln\\alpha=2\\ln\\frac{A-1}{A+1}$ を代入して与式．$A=1$ では $\\alpha=0$ で $\\xi=1$．\n\n(2) 必要回数 $n=\\ln(2\\times10^6/0.025)/\\xi=18.20/\\xi$．$\\xi_H=1$ で $n\\approx18$，$\\xi_D=0.725$ で $n\\approx25$，$\\xi_C=0.158$ で $n\\approx115$．軽水は減速能は最大だが水素が熱中性子を吸収（$n+p\\to d+\\gamma$）しやすく，天然ウランでは臨界にしにくい．重水・黒鉛は吸収断面積が非常に小さいので天然ウラン炉が可能になる．\n\n(3) 毎秒の核分裂数 $=10^9/(200\\times1.602\\times10^{-13})=3.12\\times10^{19}\\,\\mathrm{s^{-1}}$．1日で $2.70\\times10^{24}$ 個，質量は $2.70\\times10^{24}\\times235.04\\times1.6605\\times10^{-27}\\,\\mathrm{kg}=1.05\\,\\mathrm{kg}$．"
+   }
+  ],
+  "idea": {
+   "tex": "等方弾性散乱で E' が一様分布することから平均対数エネルギー損失が閉じた形で求まり，減速材の選択は ξ と吸収断面積の兼ね合いで決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "核分裂炉",
+   "減速材",
+   "弾性散乱",
+   "中性子",
+   "燃料消費"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-05-050",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-100",
+  "level": 2,
+  "minutes": 25,
+  "theme": "²³⁵U → ¹⁴⁰Xe + ⁹⁴Sr の Q 値 185 MeV と炭素減速材の衝突回数 115",
+  "topic": "²³⁵U → ¹⁴⁰Xe + ⁹⁴Sr の Q 値 185 MeV と炭素減速材の衝突回数 115",
+  "statement": {
+   "tex": "質量 $^{235}$U $235.0439$，$^{140}$Xe $139.9216$，$^{94}$Sr $93.9154$，$n$ $1.0087$，$d$ $2.0141$，$^3$He $3.0160$ u とする．\n\\begin{enumerate}\n\\item $n+{}^{235}\\mathrm U\\to{}^{140}\\mathrm{Xe}+{}^{94}\\mathrm{Sr}+2n$ の Q 値を求めよ．\n\\item $d+d\\to{}^3\\mathrm{He}+n$ の Q 値を求めよ．\n\\item 炭素（$A=12$）で中性子を $2$ MeV から $0.025$ eV まで減速するのに必要な衝突回数を，平均対数減少 $\\xi=1+\\frac{(A-1)^2}{2A}\\ln\\frac{A-1}{A+1}$ で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $185$ MeV　(2) $3.26$ MeV　(3) $\\xi=0.158$，約 $115$ 回"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $\\ln(8\\times10^7)/\\xi$．正面衝突1回で残るエネルギーの割合は $(11/13)^2=0.716$．"
+   }
+  ],
+  "idea": {
+   "tex": "質量差からエネルギーが出る．原題の分裂片と減速の計算を別の数値にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "核分裂",
+   "核融合",
+   "中性子の減速",
+   "弾性衝突"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "NU-05-007",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -2174,6 +2277,161 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-05-051",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-100",
+  "level": 3,
+  "minutes": 40,
+  "theme": "α粒子の減速とエネルギー分配",
+  "topic": "α粒子の減速とエネルギー分配",
+  "statement": {
+   "tex": "質量 $m_b$，電荷 $Z_be$ の高速イオンがプラズマ中で減速する．速さ $v$（イオン熱速度 $\\ll v\\ll$ 電子熱速度）でのエネルギー緩和を\n\\[ \\frac{dU}{dt}=-2(\\nu_e+\\nu_i)U,\\quad U=\\tfrac12m_bv^2,\\qquad \\nu_e=\\frac{\\sqrt2\\,n_eZ_b^2e^4\\ln\\Lambda\\,m_e^{1/2}}{12\\pi^{3/2}\\varepsilon_0^2m_bT_e^{3/2}},\\quad \\nu_i=\\sum_j\\frac{n_jZ_j^2Z_b^2e^4\\ln\\Lambda}{4\\pi\\varepsilon_0^2m_bm_jv^3} \\]\nとし（$T_e$ はエネルギー単位），電子へ $2\\nu_eU$，イオンへ $2\\nu_iU$ の率でエネルギーが渡されるとする．\n\\begin{enumerate}\n\\item $\\nu_e=\\nu_i$ となる臨界エネルギー $E_c=\\tfrac12m_bv_c^2$ を求め，50:50 の D-T プラズマ中の α 粒子（$m_b=4u$）で $E_c/T_e$ を数値で求めよ（$m_D=2u$，$m_T=3u$，$Z_j=1$，$u$ は原子質量単位）．\n\\item 初期エネルギー $E_0$ の粒子が止まるまでにイオンへ渡す割合 $f_i$ が $x=\\sqrt{E_0/E_c}$ のみの関数\n\\[ f_i=\\frac{2}{x^2}\\int_0^x\\frac{u\\,du}{1+u^3} \\]\nになることを示せ．\n\\item $E_0=3.5$ MeV，$T_e=20$ keV のとき $f_i$ を求めよ．また $f_i=1/2$ となる $T_e$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $v_c^3=\\dfrac{3\\sqrt\\pi\\,T_e^{3/2}}{\\sqrt{2m_e}}\\displaystyle\\sum_j\\frac{n_jZ_j^2}{n_em_j}$，$E_c\\approx33.0\\,T_e$．\n(2) 証明（解説参照）．\n(3) $E_c\\approx659$ keV，$x\\approx2.30$，$f_i\\approx0.295$．$f_i=1/2$ は $x\\approx1.55$，$T_e\\approx44$ keV．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\nu_e=\\nu_i$ より\n\\[ \\frac{\\sqrt2\\,n_em_e^{1/2}}{12\\pi^{3/2}T_e^{3/2}}=\\sum_j\\frac{n_jZ_j^2}{4\\pi m_jv_c^3}\\ \\Rightarrow\\ v_c^3=\\frac{3\\sqrt\\pi\\,T_e^{3/2}}{\\sqrt2\\,m_e^{1/2}}\\sum_j\\frac{n_jZ_j^2}{n_em_j}. \\]\n$E_c=\\tfrac12m_bv_c^2=T_e\\cdot\\dfrac{m_b}{2}\\left(\\dfrac{3\\sqrt\\pi}{\\sqrt{2m_e}}S\\right)^{2/3}$，$S=\\dfrac{0.5}{2u}+\\dfrac{0.5}{3u}$．数値を入れると $E_c/T_e\\approx32.96$（$E_c=14.8\\,A_bT_e[\\sum n_jZ_j^2/(n_eA_j)]^{2/3}$ と同じ）．\n\n(2) $\\nu_i=\\nu_e(v_c/v)^3$．$dU/dt=m_bv\\dot v$ より $\\dot v=-\\nu_ev(1+v_c^3/v^3)$．イオンへのエネルギー\n\\[ U_i=\\int2\\nu_iU\\,dt=\\int_0^{v_0}m_bv^2\\nu_e\\frac{v_c^3}{v^3}\\frac{dv}{\\nu_ev(1+v_c^3/v^3)}=m_bv_c^3\\int_0^{v_0}\\frac{v\\,dv}{v^3+v_c^3}. \\]\n$u=v/v_c$ とすると $U_i=m_bv_c^2\\int_0^x\\frac{u\\,du}{1+u^3}$，全エネルギー $\\tfrac12m_bv_0^2=\\tfrac12m_bv_c^2x^2$ で割って与式．$\\nu_e$ が $v$ によらないので $T_e$ の値は $x$ を通してしか入らない．\n\n(3) $T_e=20$ keV で $E_c=659$ keV，$x=\\sqrt{3500/659}=2.304$．積分は閉じた形\n\\[ \\int_0^x\\frac{u\\,du}{1+u^3}=-\\frac13\\ln(1+x)+\\frac16\\ln(x^2-x+1)+\\frac1{\\sqrt3}\\left[\\arctan\\frac{2x-1}{\\sqrt3}+\\frac\\pi6\\right] \\]\nで，値は $0.784$，$f_i=2\\times0.784/2.304^2\\approx0.295$（約 3 割がイオンへ，7 割が電子へ）．\n$f_i=1/2$ の解は数値的に $x_*\\approx1.552$．$E_c=E_0/x_*^2=1453$ keV，$T_e=1453/32.96\\approx44$ keV．"
+   }
+  ],
+  "idea": {
+   "tex": "電子摩擦は速度によらずイオン摩擦は v^{-3} なので，エネルギー分配は x=√(E0/Ec) だけの普遍関数になり，逆にイオン加熱が半分になる T_e を求められる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "アルファ加熱",
+   "臨界エネルギー",
+   "クーロン衝突",
+   "減速",
+   "DT核融合"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-05-052",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-100",
+  "level": 3,
+  "minutes": 30,
+  "theme": "アルファ粒子の減速と臨界エネルギー",
+  "topic": "アルファ粒子の減速と臨界エネルギー",
+  "statement": {
+   "tex": "D–T（等量）プラズマ中で生まれた $E_0=3.5\\ \\mathrm{MeV}$ のアルファ粒子の減速を考える．エネルギー損失率は\n\\[ \\frac{dE}{dt}=-\\frac{2E}{\\tau_s}\\left[1+\\left(\\frac{E_c}{E}\\right)^{3/2}\\right] \\]\nで，第1項が電子への，第2項がイオン（D，T）へのエネルギー移行である（$\\tau_s$ は電子による減速時間で $E$ によらない）．臨界エネルギーは\n\\[ E_c=14.8\\,A_\\alpha T_e\\left[\\sum_j\\frac{n_jZ_j^2}{n_eA_j}\\right]^{2/3} \\]\n（$A$ は質量数，$T_e$ は電子温度）で与えられる．\n\\begin{enumerate}\n\\item $T_e=10\\ \\mathrm{keV}$ のとき $E_c$ を求め，3.5 MeV のアルファがまず主にどの粒子を加熱するかを答えよ．\n\\item アルファの全エネルギーのうちイオンに渡る割合 $f_i$ を $x=E_0/E_c$ の関数として積分で表し，$T_e=10\\ \\mathrm{keV}$ での値を数値的に求めよ．\n\\item $f_i=1/2$ となる電子温度を求めよ．また，$E_0$ から $15\\ \\mathrm{keV}$ まで減速する時間を $\\tau_s$ 単位で求めよ（$T_e=10\\ \\mathrm{keV}$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_c\\approx33T_e=3.3\\times10^2\\ \\mathrm{keV}$，主に電子．　(2) $f_i=\\dfrac1x\\displaystyle\\int_0^x\\frac{dy}{1+y^{3/2}}\\approx0.17$．　(3) $T_e\\approx44\\ \\mathrm{keV}$；$t\\approx1.19\\tau_s$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\sum_j\\frac{n_jZ_j^2}{n_eA_j}=\\frac{0.5}{2}+\\frac{0.5}{3}=0.417$，$0.417^{2/3}=0.558$．$E_c=14.8\\cdot4\\cdot0.558\\,T_e=33.0\\,T_e=330\\ \\mathrm{keV}$．$E_0\\gg E_c$ では $(E_c/E)^{3/2}\\ll1$ で電子への移行が支配的．主に電子を加熱する（イオンへの移行が勝つのは $E<E_c$ になってから）．\n\n(2) イオンへの損失率は全体の $\\frac{(E_c/E)^{3/2}}{1+(E_c/E)^{3/2}}=\\frac{1}{1+(E/E_c)^{3/2}}$ の割合．よって\n\\[ f_i=\\frac{1}{E_0}\\int_0^{E_0}\\frac{dE}{1+(E/E_c)^{3/2}}=\\frac1x\\int_0^x\\frac{dy}{1+y^{3/2}},\\quad x=\\frac{E_0}{E_c}. \\]\n$x=3500/330=10.6$ で数値積分すると $f_i\\approx0.17$．約 83\\% は電子に渡る．\n\n(3) $f_i(x)=1/2$ は $x\\approx2.4$，すなわち $E_c=33.0T_e\\approx E_0/2.4$ で，$T_e\\approx44\\ \\mathrm{keV}$．\n時間：$u=(E/E_c)^{3/2}$ とおくと $\\frac{du}{dt}=\\frac32\\frac uE\\frac{dE}{dt}=-\\frac3{\\tau_s}(1+u)$．よって $t=\\frac{\\tau_s}3\\ln\\frac{1+u_0}{1+u_f}$．$u_0=(3500/330)^{3/2}=34.6$，$u_f=(15/330)^{3/2}=0.0097$ で $t=\\frac{\\tau_s}{3}\\ln\\frac{35.6}{1.0097}=1.19\\tau_s$．ほとんどの時間は高エネルギー側（電子減速）で費やされる．"
+   }
+  ],
+  "idea": {
+   "tex": "高速アルファは $E>E_c\\approx33T_e$ で主に電子を，$E<E_c$ でイオンを加熱する．イオン加熱の割合は $x=E_0/E_c$ だけの普遍関数になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "アルファ粒子",
+   "減速",
+   "臨界エネルギー",
+   "核融合",
+   "加熱"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-05-053",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-100",
+  "level": 3,
+  "minutes": 35,
+  "theme": "原子炉の設計：中空の燃料棒は半径を 1.6 倍にできる，球形の炉の半径 3.39 m，炭素で減速するには 115 回の衝突",
+  "topic": "原子炉の設計：中空の燃料棒は半径を 1.6 倍にできる，球形の炉の半径 3.39 m，炭素で減速するには 115 回の衝突",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 天然 UO$_2$（$0.72$\\%，$1.06\\times10^4$ kg/m$^3$，$0.270$ kg/mol）で中性子束 $2.0\\times10^{18}$ m$^{-2}$s$^{-1}$，断面積 $5.4\\times10^{-26}$ m$^2$，1回 $200$ MeV の $80$\\% が熱になるときの発熱密度を求めよ．\n\\item 表面 $577$ K，融点 $3138$ K，熱伝導率 $3.28$ W/(m·K) で，中実の棒と内径が外径の半分の中空の棒の最大半径を求めよ．\n\\item 炭素（$A=12$）で1回の衝突の最大の損失割合と，$2$ MeV を $0.025$ eV にする平均の衝突回数を求めよ．\n\\item 漏れが $k_1B^2\\psi$，増加が $k_2\\psi$（$k_1=1.021\\times10^{-2}$ m，$k_2=8.787\\times10^{-3}$ m$^{-1}$）のとき，球形の炉の臨界半径を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $4.7\\times10^8$ W/m$^3$　(2) $8.4$ mm，$13.3$ mm　(3) $28$\\%，$115$ 回　(4) $B^2=(\\pi/R)^2$ より $3.39$ m"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 中空では $\\Delta T=\\frac Q{2\\lambda}\\left[\\frac{a^2-b^2}2-b^2\\ln\\frac ab\\right]$．(3) $\\xi=1+\\frac{\\alpha\\ln\\alpha}{1-\\alpha}=0.158$，$\\alpha=\\left(\\frac{A-1}{A+1}\\right)^2$．"
+   }
+  ],
+  "idea": {
+   "tex": "中空にすると中心の高温部がなくなる．原題の中実の棒，重水，円柱の炉を変えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "原子炉",
+   "熱伝導",
+   "中性子の減速",
+   "臨界"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
    "origin": "derived",
    "rights": "unverified"
   },

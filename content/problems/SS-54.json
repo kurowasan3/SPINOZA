@@ -1281,6 +1281,422 @@
   }
  },
  {
+  "id": "SS-02-040",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-54",
+  "level": 2,
+  "minutes": 25,
+  "theme": "空孔による熱膨張率と圧縮率への寄与",
+  "topic": "空孔による熱膨張率と圧縮率への寄与",
+  "statement": {
+   "tex": "格子定数 $a$ の単純立方格子の結晶に $N$ 個の原子があり，空孔を1個作るのにエネルギー $E$ を要する．空孔ができると原子は表面に移り，結晶の体積は空孔1個につき $a^3$ 増える．空孔数 $n\\ll N$．結晶は圧力 $P$，温度 $T$ にある．\n\\begin{enumerate}\n\\item 空孔の割合 $n/N$ を求めよ．\n\\item 空孔による体積膨張率 $\\alpha_v=\\frac1V(\\partial V/\\partial T)_P$ と等温圧縮率 $\\kappa_v=-\\frac1V(\\partial V/\\partial P)_T$ への寄与を求め，比 $\\alpha_v/\\kappa_v$ を求めよ．\n\\item $E=1.0$ eV，$T=1000$ K，$a^3=1.0\\times10^{-29}$ m$^3$，$P\\approx0$ のとき，$n/N$，$\\alpha_v$，$\\kappa_v$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $n/N=e^{-(E+Pa^3)/k_BT}$．　(2) $\\alpha_v=\\frac nN\\frac{E+Pa^3}{k_BT^2}$，$\\kappa_v=\\frac nN\\frac{a^3}{k_BT}$，$\\alpha_v/\\kappa_v=\\frac{E+Pa^3}{Ta^3}$．　(3) $n/N\\approx9.1\\times10^{-6}$，$\\alpha_v\\approx1.1\\times10^{-7}$ K$^{-1}$，$\\kappa_v\\approx6.6\\times10^{-15}$ Pa$^{-1}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ギブズ自由エネルギー $G(n)=n(E+Pa^3)-k_BT\\ln\\frac{(N+n)!}{N!n!}$ を最小化すると $\\ln\\frac{N+n}{n}=\\beta(E+Pa^3)$，$n\\ll N$ で $n/N=e^{-\\beta(E+Pa^3)}$．\n(2) $V=(N+n)a^3$ より $\\frac1V\\frac{\\partial V}{\\partial T}\\simeq\\frac1N\\frac{\\partial n}{\\partial T}=\\frac nN\\frac{E+Pa^3}{k_BT^2}$，$-\\frac1V\\frac{\\partial V}{\\partial P}\\simeq\\frac nN\\frac{a^3}{k_BT}$．比は $\\frac{E+Pa^3}{Ta^3}$ で，空孔濃度によらない．\n(3) $k_BT=0.08617$ eV，$E/k_BT=11.60$，$n/N=e^{-11.60}=9.1\\times10^{-6}$．$\\alpha_v=9.1\\times10^{-6}\\times11.60/1000=1.06\\times10^{-7}$ K$^{-1}$．$\\kappa_v=9.1\\times10^{-6}\\times10^{-29}/(1.381\\times10^{-20})=6.6\\times10^{-15}$ Pa$^{-1}$．"
+   }
+  ],
+  "idea": {
+   "tex": "空孔の熱活性化は体積を通じて熱膨張率と圧縮率にも寄与し，その比は空孔濃度によらない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "空孔",
+   "ショットキー欠陥",
+   "熱膨張",
+   "圧縮率",
+   "ギブズ自由エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-02-041",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-54",
+  "level": 2,
+  "minutes": 25,
+  "theme": "フォノン平均自由行程の温度依存性",
+  "topic": "フォノン平均自由行程の温度依存性",
+  "statement": {
+   "tex": "ゲルマニウム結晶（密度 $5.32\\,\\mathrm{g/cm^3}$，モル質量 $72.6\\,\\mathrm{g/mol}$）の熱伝導はすべてフォノンが担うとし，フォノンの平均速度を音速 $v=3.5\\times10^{3}\\,\\mathrm{m/s}$ で代表させる．気体分子運動論の式 $\\kappa=\\frac13 C v\\ell$（$C$ は単位体積あたりの格子比熱，$\\ell$ はフォノンの平均自由行程）を用いる．\n\\begin{enumerate}\n\\item $T=300\\,\\mathrm{K}$ で $\\kappa=60\\,\\mathrm{W/(m\\,K)}$ である．$C$ をデュロン・プティ則で評価して $\\ell$ を求め，原子間距離の目安 $n^{-1/3}$（$n$ は原子数密度）の何倍かを答えよ．\n\\item 高温ではフォノンどうしの散乱が支配的で，$\\ell$ は熱的に励起されたフォノンの数密度 $n_{\\mathrm{ph}}$ に反比例するとする．高温での $n_{\\mathrm{ph}}$ の温度依存性を述べ，$T=600\\,\\mathrm{K}$ での $\\kappa$ を予言せよ．\n\\item 極低温では $\\ell$ は試料の太さ $D=1\\,\\mathrm{mm}$ で決まる（境界散乱）とし，比熱はデバイ則 $C=\\frac{12\\pi^4}{5}nk_B(T/\\Theta_D)^3$（$\\Theta_D=374\\,\\mathrm{K}$）に従うとする．$T=2\\,\\mathrm{K}$ での $\\kappa$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\ell\\approx2.8\\times10^{-8}\\,\\mathrm{m}$（約 $100\\,n^{-1/3}$） (2) $n_{\\mathrm{ph}}\\propto T$ より $\\kappa\\propto1/T$，$\\kappa(600\\,\\mathrm K)\\approx30\\,\\mathrm{W/(m\\,K)}$ (3) $\\kappa\\approx25\\,\\mathrm{W/(m\\,K)}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 原子数密度は\n\\[ n=\\frac{\\rho N_A}{M}=\\frac{5320\\times6.022\\times10^{23}}{0.0726}=4.41\\times10^{28}\\,\\mathrm{m^{-3}}. \\]\nデュロン・プティ則より $C=3nk_B=3\\times4.41\\times10^{28}\\times1.381\\times10^{-23}=1.83\\times10^{6}\\,\\mathrm{J/(m^3K)}$．よって\n\\[ \\ell=\\frac{3\\kappa}{Cv}=\\frac{3\\times60}{1.83\\times10^6\\times3.5\\times10^3}=2.8\\times10^{-8}\\,\\mathrm{m}. \\]\n$n^{-1/3}=2.83\\times10^{-10}\\,\\mathrm m$ なので，$\\ell$ はその約 $100$ 倍である．\n(2) 高温 $k_BT\\gg\\hbar\\omega$ では各モードの平均占有数は $\\langle n\\rangle\\simeq k_BT/\\hbar\\omega\\propto T$，モード数は一定だから $n_{\\mathrm{ph}}\\propto T$．したがって $\\ell\\propto1/T$．比熱は高温で一定なので $\\kappa\\propto\\ell\\propto 1/T$ となり，$\\kappa(600\\,\\mathrm K)=60\\times300/600=30\\,\\mathrm{W/(m\\,K)}$．\n(3) $C=\\frac{12\\pi^4}{5}\\times4.41\\times10^{28}\\times1.381\\times10^{-23}\\times(2/374)^3=21.8\\,\\mathrm{J/(m^3K)}$．$\\ell=D$ として\n\\[ \\kappa=\\frac13 C v D=\\frac13\\times21.8\\times3.5\\times10^{3}\\times10^{-3}\\approx25\\,\\mathrm{W/(m\\,K)}. \\]\n比熱は室温の $10^{-5}$ 程度まで下がっているが，平均自由行程が $10^{4.5}$ 倍ほど伸びるため，熱伝導率は室温と同程度になる（低温では $\\kappa\\propto T^3$）．"
+   }
+  ],
+  "idea": {
+   "tex": "κ=Cvℓ/3 を逆に使って ℓ を推定し，高温（ℓ∝1/n_ph∝1/T）と極低温（境界散乱，κ∝T³）の二つの極限で温度依存性を読み取る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "フォノン",
+   "熱伝導率",
+   "平均自由行程",
+   "デバイ模型",
+   "デュロン・プティ則",
+   "境界散乱"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-02-042",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-54",
+  "level": 2,
+  "minutes": 25,
+  "theme": "交互ばね鎖の分散と和則",
+  "topic": "交互ばね鎖の分散と和則",
+  "statement": {
+   "tex": "質量 $m$ の同種の質点が $x$ 軸上に間隔 $a$ で並び，隣り合う質点を結ぶばねのばね定数が $C_1,C_2,C_1,C_2,\\dots$ と交互に並んだ無限1次元鎖を考える（$C_1\\neq C_2$，最近接相互作用のみ，$x$ 方向の縦振動のみ）．\n\\begin{enumerate}\n\\item 単位胞の長さと第1ブリルアンゾーンの範囲を示し，2本の分枝の分散関係 $\\omega_\\pm(k)$ を求めよ．\n\\item ある実験で，$k=0$ における光学モードの角振動数 $\\Omega_0$ と，ゾーン境界における2本の分枝の角振動数 $\\omega_1<\\omega_2$ が測定された．$C_1,C_2$ の値や大小によらず $\\Omega_0^2=\\omega_1^2+\\omega_2^2$ が成り立つことを示せ．\n\\item 長波長の音速 $v_s$ を $a,\\omega_1,\\omega_2$ だけで表せ．また，$\\omega_1=0.6\\,\\omega_2$ のときの $v_s$ は，同じ $a,m$ で $\\omega_2$ の値を保ったまま $C_1=C_2$ とした一様な鎖の音速の何倍か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 単位胞 $2a$，$-\\pi/(2a)<k\\le\\pi/(2a)$，$\\omega_\\pm^2=\\frac{1}{m}\\left[C_1+C_2\\pm\\sqrt{C_1^2+C_2^2+2C_1C_2\\cos 2ka}\\right]$\n(2) 証明（解説参照）\n(3) $v_s=a\\,\\omega_1\\omega_2/\\sqrt{\\omega_1^2+\\omega_2^2}$，約 $0.728$ 倍"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ばねが交互なので周期は $2a$．第 $n$ 胞の左の質点を $u_n$（位置 $2na$），右の質点を $v_n$（位置 $(2n+1)a$）とし，$u_n$–$v_n$ 間を $C_1$，$v_n$–$u_{n+1}$ 間を $C_2$ とする．運動方程式は\n\\[ m\\ddot u_n=C_1(v_n-u_n)+C_2(v_{n-1}-u_n),\\quad m\\ddot v_n=C_1(u_n-v_n)+C_2(u_{n+1}-v_n). \\]\n$u_n=Ue^{i(2kna-\\omega t)}$，$v_n=Ve^{i(2kna-\\omega t)}$ を代入すると\n\\[ \\bigl(m\\omega^2-C_1-C_2\\bigr)U=-(C_1+C_2e^{-2ika})V,\\quad \\bigl(m\\omega^2-C_1-C_2\\bigr)V=-(C_1+C_2e^{2ika})U. \\]\n非自明解の条件は $(m\\omega^2-C_1-C_2)^2=|C_1+C_2e^{2ika}|^2=C_1^2+C_2^2+2C_1C_2\\cos2ka$ であり，\n\\[ \\omega_\\pm^2=\\frac{1}{m}\\left[C_1+C_2\\pm\\sqrt{C_1^2+C_2^2+2C_1C_2\\cos 2ka}\\right]. \\]\n逆格子ベクトルは $\\pi/a$ なので第1ブリルアンゾーンは $-\\pi/(2a)<k\\le\\pi/(2a)$．\n\n(2) $k=0$ では根号が $C_1+C_2$ なので $\\omega_-=0$，$\\Omega_0^2=\\omega_+^2(0)=2(C_1+C_2)/m$．ゾーン境界 $k=\\pi/(2a)$ では $\\cos2ka=-1$ で根号は $|C_1-C_2|$ となり，\n\\[ \\omega_1^2=\\frac{2\\min(C_1,C_2)}{m},\\qquad \\omega_2^2=\\frac{2\\max(C_1,C_2)}{m}. \\]\nよって $\\omega_1^2+\\omega_2^2=2(C_1+C_2)/m=\\Omega_0^2$ が，$C_1,C_2$ の大小によらず成り立つ．\n\n(3) $k\\to0$ で $1-\\cos2ka\\simeq2k^2a^2$ より，$S=C_1+C_2$ として\n\\[ \\sqrt{S^2-2C_1C_2(1-\\cos2ka)}\\simeq S-\\frac{2C_1C_2k^2a^2}{S},\\qquad \\omega_-^2\\simeq\\frac{2C_1C_2a^2}{mS}k^2. \\]\nよって $v_s^2=2C_1C_2a^2/[m(C_1+C_2)]$．(2) より $C_1C_2=m^2\\omega_1^2\\omega_2^2/4$，$C_1+C_2=m\\Omega_0^2/2$ なので\n\\[ v_s^2=\\frac{a^2\\omega_1^2\\omega_2^2}{\\omega_1^2+\\omega_2^2},\\qquad v_s=\\frac{a\\,\\omega_1\\omega_2}{\\sqrt{\\omega_1^2+\\omega_2^2}}. \\]\n一様鎖では $\\omega_1=\\omega_2$ なので $v_s^{(0)}=a\\omega_2/\\sqrt2$．$\\omega_1=0.6\\,\\omega_2$ のとき\n\\[ \\frac{v_s}{v_s^{(0)}}=\\frac{0.6\\sqrt2}{\\sqrt{1.36}}\\simeq0.728. \\]"
+   }
+  ],
+  "idea": {
+   "tex": "交互ばね鎖のゾーン境界の2つの振動数と k=0 光学振動数の間に、ばね定数によらない和則が成り立ち、音速も観測量だけで書ける（逆問題）。"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "格子振動",
+   "分散関係",
+   "音響モード",
+   "光学モード",
+   "和則",
+   "逆問題"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-02-043",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-54",
+  "level": 2,
+  "minutes": 25,
+  "theme": "アインシュタイン固体の比熱不足と零点エネルギー",
+  "topic": "アインシュタイン固体の比熱不足と零点エネルギー",
+  "statement": {
+   "tex": "$N$ 個の原子からなる固体を，角振動数 $\\omega_0$ の区別できる $3N$ 個の独立な1次元量子調和振動子とみなす（アインシュタイン模型）．$x=\\hbar\\omega_0/(k_BT)$ とする．\n\\begin{enumerate}\n\\item ヘルムホルツ自由エネルギー $F(T)$ と定積熱容量 $C(T)$ を求めよ．\n\\item $C$ がデュロン–プティ値 $3Nk_B$ のちょうど半分になる温度 $T_{1/2}$ を，$\\hbar\\omega_0/k_B$ を単位として数値で求めよ．\n\\item 古典値からの「比熱の不足」を全温度にわたって積分した量 $\\displaystyle\\int_0^\\infty\\left[3Nk_B-C(T)\\right]dT$ を求め，その物理的意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $F=3N\\left[\\dfrac{\\hbar\\omega_0}2+k_BT\\ln(1-e^{-x})\\right]$，$C=3Nk_B\\dfrac{x^2e^x}{(e^x-1)^2}$　(2) $x\\approx2.983$，$T_{1/2}\\approx0.335\\,\\hbar\\omega_0/k_B$　(3) $\\dfrac32N\\hbar\\omega_0$（零点エネルギーに等しい）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 1振動子の分配関数 $z=\\sum_ne^{-\\beta\\hbar\\omega_0(n+1/2)}=\\frac{e^{-x/2}}{1-e^{-x}}$．$F=-3Nk_BT\\ln z=3N[\\frac{\\hbar\\omega_0}2+k_BT\\ln(1-e^{-x})]$．内部エネルギー\n\\[ U=3N\\hbar\\omega_0\\left(\\frac12+\\frac1{e^x-1}\\right),\\qquad C=\\frac{dU}{dT}=3Nk_B\\frac{x^2e^x}{(e^x-1)^2}. \\]\n(2) $\\frac{x^2e^x}{(e^x-1)^2}=\\frac12$ を数値的に解くと $x\\approx2.983$，$k_BT_{1/2}/\\hbar\\omega_0=1/x\\approx0.335$．\n(3) $\\int_0^T C\\,dT'=U(T)-U(0)$，$U(0)=\\frac32N\\hbar\\omega_0$ だから\n\\[ \\int_0^T(3Nk_B-C)\\,dT'=3Nk_BT-U(T)+\\frac32N\\hbar\\omega_0 . \\]\n高温で $\\frac1{e^x-1}=\\frac1x-\\frac12+\\frac{x}{12}+\\cdots$ より $U=3Nk_BT+O(1/T)$（零点エネルギーの $\\frac12$ がちょうど打ち消す）．したがって $T\\to\\infty$ で $3Nk_BT-U\\to0$ となり\n\\[ \\int_0^\\infty\\left[3Nk_B-C\\right]dT=\\frac32N\\hbar\\omega_0 . \\]\n古典固体 $U_{\\rm cl}=3Nk_BT$ と比べて量子固体は低温で熱を蓄えにくいが，その不足分の総量は零点エネルギーと一致する．すなわち比熱曲線の不足面積から零点エネルギーが読み取れる（この関係は振動数分布によらず任意の調和固体で成り立つ）．"
+   }
+  ],
+  "idea": {
+   "tex": "比熱の古典値からの不足を温度で積分すると，高温で U→3NkT になることから零点エネルギーに等しくなる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "アインシュタイン模型",
+   "比熱",
+   "零点エネルギー",
+   "調和振動子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-02-044",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-54",
+  "level": 2,
+  "minutes": 25,
+  "theme": "アインシュタイン固体：微視的導出と逆問題",
+  "topic": "アインシュタイン固体：微視的導出と逆問題",
+  "statement": {
+   "tex": "$N$ 個の原子からなる固体を，角振動数 $\\omega_0$ の区別できる1次元調和振動子 $3N$ 個の集まりとみなす（アインシュタイン模型）．\n\\begin{enumerate}\n\\item 零点エネルギーを除いた全エネルギーが $q\\hbar\\omega_0$（$q$ は非負整数）であるときの微視的状態数 $\\Omega(q)$ を求めよ．さらに $N,q\\gg1$ として $1/T=\\partial S/\\partial E$ から $E(T)$ を導け．\n\\item 熱容量 $C(T)$ がちょうど古典値 $3Nk_B$ の半分になる温度は，アインシュタイン温度 $\\Theta_E=\\hbar\\omega_0/k_B$ の何倍か．数値で求めよ．\n\\item 室温 $T=300\\,\\mathrm{K}$ で測った熱容量が古典値より $1.0\\%$ 小さかった．高温展開の最低次を用いて $\\Theta_E$ を見積もれ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Omega=\\binom{q+3N-1}{q}$，$E=3N\\hbar\\omega_0\\left[\\frac12+\\frac{1}{e^{\\hbar\\omega_0/k_BT}-1}\\right]$（零点を含む）． (2) $T\\approx0.335\\,\\Theta_E$（$x=\\Theta_E/T\\approx2.98$）． (3) $\\Theta_E\\approx104\\,\\mathrm{K}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $q$ 個のエネルギー量子を $3N$ 個の区別できる振動子に分ける方法の数は，重複組合せより $\\Omega(q)=\\binom{q+3N-1}{q}$．スターリングの公式を使い（$M=3N\\gg1$），\n\\[S=k_B\\left[(q+M)\\ln(q+M)-q\\ln q-M\\ln M\\right].\\]\n$E=q\\hbar\\omega_0+\\frac32N\\hbar\\omega_0$ より\n\\[\\frac1T=\\frac{1}{\\hbar\\omega_0}\\frac{\\partial S}{\\partial q}=\\frac{k_B}{\\hbar\\omega_0}\\ln\\frac{q+M}{q},\\]\n\\[q=\\frac{3N}{e^{\\hbar\\omega_0/k_BT}-1},\\quad E=3N\\hbar\\omega_0\\left[\\frac12+\\frac{1}{e^{\\hbar\\omega_0/k_BT}-1}\\right].\\]\nこれは正準集団の結果 $Z=\\left[2\\sinh(\\beta\\hbar\\omega_0/2)\\right]^{-3N}$ から得られる $E=-\\partial\\ln Z/\\partial\\beta$ と一致する．\n(2) $x=\\Theta_E/T$ とおくと $C=3Nk_B\\,\\dfrac{x^2e^x}{(e^x-1)^2}$．$\\dfrac{x^2e^x}{(e^x-1)^2}=\\dfrac12$ を数値的に解くと $x\\approx2.983$．よって $T\\approx0.335\\,\\Theta_E$．\n(3) $\\dfrac{x^2e^x}{(e^x-1)^2}=1-\\dfrac{x^2}{12}+\\dfrac{x^4}{240}-\\cdots$．$x^2/12=0.010$ より $x=\\sqrt{0.12}\\approx0.346$ なので，$\\Theta_E=xT\\approx0.346\\times300\\approx104\\,\\mathrm{K}$．（このとき $x^4/240\\approx6\\times10^{-5}$ で，最低次で十分である．）"
+   }
+  ],
+  "idea": {
+   "tex": "アインシュタイン固体を状態数の数え上げ（ミクロカノニカル）から導き，C(T) の半値温度と高温での小さなずれから Θ_E を逆算する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "アインシュタイン模型",
+   "比熱",
+   "ミクロカノニカル",
+   "高温展開",
+   "逆問題"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-02-045",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-54",
+  "level": 2,
+  "minutes": 25,
+  "theme": "アインシュタイン模型の量子補正",
+  "topic": "アインシュタイン模型の量子補正",
+  "statement": {
+   "tex": "$N$ 個の原子からなる固体を，角振動数 $\\omega_0$ の区別できる1次元量子調和振動子 $3N$ 個とみなす（アインシュタイン模型）．$y\\equiv\\hbar\\omega_0/k_BT$ とおく．\n\\begin{enumerate}\n\\item ヘルムホルツ自由エネルギー $F$ と熱容量 $C$ を $y$ で表せ．\n\\item 高温での展開 $C=3Nk_B\\left[1+c_2y^2+c_4y^4+O(y^6)\\right]$ の係数 $c_2,c_4$ を求めよ．\n\\item $C$ が古典値 $3Nk_B$ のちょうど半分になる温度を $k_BT=\\lambda\\hbar\\omega_0$ と書くとき，$\\lambda$ と，その温度での1振動子あたりの平均量子数 $\\bar n$ を数値で求めよ（3桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $F=3N\\left[\\frac{\\hbar\\omega_0}{2}+k_BT\\ln(1-e^{-y})\\right]$，$C=3Nk_B\\dfrac{y^2e^y}{(e^y-1)^2}$\n(2) $c_2=-1/12$，$c_4=1/240$\n(3) $y\\approx2.98$ より $\\lambda\\approx0.335$，$\\bar n\\approx0.0533$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 1振動子の分配関数は $z=\\sum_n e^{-y(n+1/2)}=\\dfrac{e^{-y/2}}{1-e^{-y}}$．区別できる $3N$ 個なので $Z=z^{3N}$，\n\\[ F=-3Nk_BT\\ln z=3N\\left[\\tfrac12\\hbar\\omega_0+k_BT\\ln(1-e^{-y})\\right]. \\]\n$U=3N\\hbar\\omega_0\\left(\\frac12+\\frac{1}{e^y-1}\\right)$ を $T$ で微分して $C=3Nk_B\\dfrac{y^2e^y}{(e^y-1)^2}$．\n(2) $\\dfrac{y^2e^y}{(e^y-1)^2}=\\dfrac{y^2}{4\\sinh^2(y/2)}$．$\\dfrac{(y/2)^2}{\\sinh^2(y/2)}$ を展開すると，$\\sinh u/u=1+u^2/6+u^4/120$ より $(u/\\sinh u)^2=1-u^2/3+u^4/15+\\dots$（$u^4$ の係数：$-2\\cdot\\frac1{120}+3\\cdot\\frac1{36}=\\frac{1}{15}$）．$u=y/2$ を代入して $1-\\frac{y^2}{12}+\\frac{y^4}{240}$．よって $c_2=-\\frac1{12}$，$c_4=\\frac1{240}$．低温へ下がると $C$ は古典値より小さくなり始め，その主要補正は $-(\\hbar\\omega_0/k_BT)^2/12$ である．\n(3) $\\dfrac{y^2e^y}{(e^y-1)^2}=\\dfrac12$ を数値的に解くと $y\\approx2.983$．よって $\\lambda=1/y\\approx0.335$．このとき $\\bar n=1/(e^y-1)\\approx0.0533$．すなわち比熱が古典値の半分まで落ちた温度では，振動子は平均してわずか約5%しか励起されていない（比熱はゆらぎ $\\langle(\\Delta n)^2\\rangle=\\bar n(\\bar n+1)$ に比例し，$y^2\\bar n(\\bar n+1)=1/2$ となるのはこの程度の励起で十分）．"
+   }
+  ],
+  "idea": {
+   "tex": "比熱が古典値から半分に落ちる温度でも平均励起数はわずか0.05程度であることを，高温展開とともに定量的に示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $c_2$：-1/12 ; $c_4$：1/240\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "アインシュタイン模型",
+   "比熱",
+   "高温展開",
+   "ボース分布"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-02-046",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-54",
+  "level": 2,
+  "minutes": 25,
+  "theme": "アインシュタイン比熱の高温補正と零点エネルギー",
+  "topic": "アインシュタイン比熱の高温補正と零点エネルギー",
+  "statement": {
+   "tex": "$N$ 個の独立な3次元等方調和振動子（角振動数 $\\omega_E$）からなるアインシュタイン固体を考える．$x=\\hbar\\omega_E/(k_BT)$ とする．\n\\begin{enumerate}\n\\item 比熱 $C_V$ を求め，高温での展開を $x^2$ の次数まで求めよ．\n\\item $\\displaystyle\\int_0^\\infty\\big(3Nk_B-C_V(T)\\big)\\,dT$ を計算し，その値の物理的意味を述べよ．\n\\item $C_V$ が古典値の半分になる温度を $\\hbar\\omega_E/k_B$ を単位として求めよ（数値，3桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $C_V=3Nk_B\\dfrac{x^2e^x}{(e^x-1)^2}\\simeq3Nk_B\\Big(1-\\dfrac{x^2}{12}\\Big)$．　(2) $\\tfrac32N\\hbar\\omega_E$（零点エネルギー）．　(3) $T\\approx0.335\\,\\hbar\\omega_E/k_B$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 1次元振動子あたり $\\langle\\epsilon\\rangle=\\hbar\\omega_E\\big(\\tfrac12+\\tfrac1{e^x-1}\\big)$，$U=3N\\langle\\epsilon\\rangle$．$C_V=\\partial U/\\partial T=3Nk_B\\frac{x^2e^x}{(e^x-1)^2}$．$\\frac{x^2e^x}{(e^x-1)^2}=\\frac{(x/2)^2}{\\sinh^2(x/2)}=1-\\frac{x^2}{12}+\\frac{x^4}{240}-\\cdots$．\n\n(2) 被積分関数は $\\frac{d}{dT}(3Nk_BT-U)$ なので，積分は $[3Nk_BT-U]_0^\\infty$．$T\\to0$：$U\\to\\frac32N\\hbar\\omega_E$，値は $-\\frac32N\\hbar\\omega_E$．$T\\to\\infty$：$\\frac{1}{e^x-1}=\\frac1x-\\frac12+\\frac{x}{12}+\\dots$ より $U=3Nk_BT+3N\\hbar\\omega_E\\frac{x}{12}+\\dots\\to3Nk_BT$ で差は0．よって\n\\[\\int_0^\\infty(3Nk_B-C_V)\\,dT=\\tfrac32N\\hbar\\omega_E.\\]\n古典論と比べて「不足した比熱」の総和は，量子論の零点エネルギーにちょうど等しい（高温で古典的エネルギー $3Nk_BT$ に零点エネルギー分が吸収される）．\n\n(3) $\\frac{x^2e^x}{(e^x-1)^2}=\\frac12$ を数値的に解くと $x\\approx2.983$，$k_BT/\\hbar\\omega_E\\approx0.335$．"
+   }
+  ],
+  "idea": {
+   "tex": "比熱の『不足分』の温度積分が零点エネルギーに等しいという和則を，高温展開と組み合わせて導く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "アインシュタイン模型",
+   "比熱",
+   "零点エネルギー",
+   "和則"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-02-047",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-54",
+  "level": 2,
+  "minutes": 20,
+  "theme": "交互ばね鎖のバンド端と音速",
+  "topic": "交互ばね鎖のバンド端と音速",
+  "statement": {
+   "tex": "質量 $m$ の原子が間隔 $a$ で直線上に並び，隣り合う原子を結ぶばね定数が $\\kappa_1,\\kappa_2,\\kappa_1,\\kappa_2,\\dots$ と交互に変わる1次元結晶を考える（単位胞の長さ $2a$，$\\kappa_1<\\kappa_2$）．\n\\begin{enumerate}\n\\item 分散関係を求め，ブリルアン域端 $k=\\pi/2a$ での2つの振動数 $\\omega_1<\\omega_2$ と，$k=0$ での光学枝の振動数 $\\omega_3$ を $\\kappa_1,\\kappa_2,m$ で表せ．さらに，ばね定数によらず $\\omega_1^2+\\omega_2^2=\\omega_3^2$ が成り立つことを示せ．\n\\item 音速 $v_s$ を求め，$v_s=a\\,\\omega_1\\omega_2/\\omega_3$ と書けることを示せ．\n\\item 実験で $\\omega_1=\\sqrt2\\,\\Omega$，$\\omega_3=2\\sqrt2\\,\\Omega$ が測定された．$\\kappa_2/\\kappa_1$ と $v_s/(a\\Omega)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_\\pm^2=\\dfrac{1}{m}\\left[(\\kappa_1+\\kappa_2)\\pm\\sqrt{\\kappa_1^2+\\kappa_2^2+2\\kappa_1\\kappa_2\\cos2ka}\\right]$，$\\omega_1=\\sqrt{2\\kappa_1/m}$，$\\omega_2=\\sqrt{2\\kappa_2/m}$，$\\omega_3=\\sqrt{2(\\kappa_1+\\kappa_2)/m}$　(2) $v_s=a\\sqrt{\\dfrac{2\\kappa_1\\kappa_2}{m(\\kappa_1+\\kappa_2)}}=a\\omega_1\\omega_2/\\omega_3$　(3) $\\kappa_2/\\kappa_1=3$，$v_s=\\sqrt{3/2}\\,a\\Omega\\approx1.22\\,a\\Omega$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 単位胞 $n$ の2原子の変位を $u_n,w_n$ とし，$u_n$ と $w_n$ を $\\kappa_1$，$w_n$ と $u_{n+1}$ を $\\kappa_2$ が結ぶとする．\n\\[ m\\ddot u_n=\\kappa_1(w_n-u_n)+\\kappa_2(w_{n-1}-u_n),\\quad m\\ddot w_n=\\kappa_2(u_{n+1}-w_n)+\\kappa_1(u_n-w_n). \\]\n$u_n=Ue^{i(2kna-\\omega t)}$，$w_n=We^{i(2kna-\\omega t)}$ を代入すると\n\\[ m\\omega^2\\begin{pmatrix}U\\\\W\\end{pmatrix}=\\begin{pmatrix}\\kappa_1+\\kappa_2 & -(\\kappa_1+\\kappa_2e^{-2ika})\\\\ -(\\kappa_1+\\kappa_2e^{2ika}) & \\kappa_1+\\kappa_2\\end{pmatrix}\\begin{pmatrix}U\\\\W\\end{pmatrix}. \\]\n固有値は $m\\omega^2=(\\kappa_1+\\kappa_2)\\pm|\\kappa_1+\\kappa_2e^{2ika}|$，$|\\kappa_1+\\kappa_2e^{2ika}|^2=\\kappa_1^2+\\kappa_2^2+2\\kappa_1\\kappa_2\\cos2ka$．\n$k=\\pi/2a$ で $|\\cdot|=\\kappa_2-\\kappa_1$ より $m\\omega^2=2\\kappa_1,\\,2\\kappa_2$．$k=0$ の光学枝は $m\\omega_3^2=2(\\kappa_1+\\kappa_2)$．よって $\\omega_1^2+\\omega_2^2=2(\\kappa_1+\\kappa_2)/m=\\omega_3^2$．\n(2) $k\\to0$ で $\\sqrt{(\\kappa_1+\\kappa_2)^2-4\\kappa_1\\kappa_2\\sin^2ka}\\simeq(\\kappa_1+\\kappa_2)-\\dfrac{2\\kappa_1\\kappa_2k^2a^2}{\\kappa_1+\\kappa_2}$ なので\n\\[ \\omega_-^2\\simeq\\frac{2\\kappa_1\\kappa_2}{m(\\kappa_1+\\kappa_2)}a^2k^2,\\quad v_s=a\\sqrt{\\frac{2\\kappa_1\\kappa_2}{m(\\kappa_1+\\kappa_2)}}. \\]\nこれは直列ばね $\\kappa_1\\kappa_2/(\\kappa_1+\\kappa_2)$ と同じ．(1)の結果を使うと $\\omega_1^2\\omega_2^2/\\omega_3^2=\\dfrac{4\\kappa_1\\kappa_2/m^2}{2(\\kappa_1+\\kappa_2)/m}=\\dfrac{2\\kappa_1\\kappa_2}{m(\\kappa_1+\\kappa_2)}$，よって $v_s=a\\omega_1\\omega_2/\\omega_3$．\n(3) 和則より $\\omega_2^2=8\\Omega^2-2\\Omega^2=6\\Omega^2$．$\\kappa_2/\\kappa_1=\\omega_2^2/\\omega_1^2=3$．$v_s=a\\sqrt2\\sqrt6/(2\\sqrt2)\\,\\Omega=a\\sqrt{3/2}\\,\\Omega\\approx1.22\\,a\\Omega$．"
+   }
+  ],
+  "idea": {
+   "tex": "交互ばね鎖のバンド端振動数に和則 ω1²+ω2²=ω3² が成り立ち，音速がバンド端の観測量だけで表せる（逆問題）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "フォノン",
+   "1次元結晶",
+   "分散関係",
+   "音速",
+   "バンドギャップ",
+   "逆問題"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "SS-02-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -1749,6 +2165,584 @@
   }
  },
  {
+  "id": "SS-02-048",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-54",
+  "level": 3,
+  "minutes": 30,
+  "theme": "2成分凝縮体の混和・相分離",
+  "topic": "2成分凝縮体の混和・相分離",
+  "statement": {
+   "tex": "体積 $V$ の一様な箱に，2種のボース凝縮体（粒子数 $N_1,N_2$，同じ質量 $m$）が入っている．運動エネルギーを無視したエネルギーは，相互作用定数 $U_{11},U_{22}>0$，$U_{12}>0$ を用いて $E=\\int\\left[\\frac{U_{11}}2n_1^2+U_{12}n_1n_2+\\frac{U_{22}}2n_2^2\\right]d^3r$ で与えられる．\n\\begin{enumerate}\n\\item 2成分が一様に混ざった状態のエネルギー $E_{\\rm mix}$ と，各成分が体積 $V_1,V_2=V-V_1$ に完全に分離した状態（界面エネルギーは無視）の最小エネルギー $E_{\\rm sep}$ を求め，$E_{\\rm mix}-E_{\\rm sep}$ を簡潔な形で表せ．最適な分離状態で2相の圧力が等しいことも示せ．\n\\item 混合状態の長波長の励起を考える．線形化した GP 方程式から，振動数 $\\omega$ について $(\\hbar\\omega)^2$ が行列 $\\begin{pmatrix}\\varepsilon_k(\\varepsilon_k+2U_{11}n_1)&2\\varepsilon_kU_{12}\\sqrt{n_1n_2}\\\\2\\varepsilon_kU_{12}\\sqrt{n_1n_2}&\\varepsilon_k(\\varepsilon_k+2U_{22}n_2)\\end{pmatrix}$（$\\varepsilon_k=\\hbar^2k^2/2m$）の固有値となる．$k\\to0$ での2つの音速 $c_\\pm$ を求め，混合状態が局所的に不安定になる条件を求めよ．\n\\item (1) の大域的な条件と (2) の局所的な条件の関係を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_{\\rm mix}=\\frac{U_{11}N_1^2+2U_{12}N_1N_2+U_{22}N_2^2}{2V}$，$E_{\\rm sep}=\\frac{(\\sqrt{U_{11}}N_1+\\sqrt{U_{22}}N_2)^2}{2V}$，$E_{\\rm mix}-E_{\\rm sep}=\\frac{N_1N_2}{V}(U_{12}-\\sqrt{U_{11}U_{22}})$ (2) $c_\\pm^2=\\frac1{2m}\\left[U_{11}n_1+U_{22}n_2\\pm\\sqrt{(U_{11}n_1-U_{22}n_2)^2+4U_{12}^2n_1n_2}\\right]$，$U_{12}^2>U_{11}U_{22}$ で不安定 (3) 両者は同じ条件 $U_{12}>\\sqrt{U_{11}U_{22}}$ を与える"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 一様混合では $n_i=N_i/V$ より $E_{\\rm mix}=\\frac{1}{2V}(U_{11}N_1^2+2U_{12}N_1N_2+U_{22}N_2^2)$．分離状態では $E(V_1)=\\frac{U_{11}N_1^2}{2V_1}+\\frac{U_{22}N_2^2}{2(V-V_1)}$．$dE/dV_1=0$ より $\\sqrt{U_{11}}N_1/V_1=\\sqrt{U_{22}}N_2/V_2$，すなわち $V_1=\\frac{\\sqrt{U_{11}}N_1}{\\sqrt{U_{11}}N_1+\\sqrt{U_{22}}N_2}V$．代入して\n\\[ E_{\\rm sep}=\\frac{(\\sqrt{U_{11}}N_1+\\sqrt{U_{22}}N_2)^2}{2V},\\qquad E_{\\rm mix}-E_{\\rm sep}=\\frac{N_1N_2}{V}\\left(U_{12}-\\sqrt{U_{11}U_{22}}\\right). \\]\n各相の圧力は $P_i=-\\partial E_i/\\partial V_i=U_{ii}n_i^2/2$ で，最適条件 $\\sqrt{U_{11}}n_1=\\sqrt{U_{22}}n_2$ はちょうど $P_1=P_2$ を意味する．\n\n(2) $k\\to0$ で $(\\hbar\\omega)^2\\simeq\\varepsilon_k\\cdot2\\lambda_\\pm$，$\\lambda_\\pm$ は $\\begin{pmatrix}U_{11}n_1&U_{12}\\sqrt{n_1n_2}\\\\U_{12}\\sqrt{n_1n_2}&U_{22}n_2\\end{pmatrix}$ の固有値．$\\hbar\\omega=\\hbar c_\\pm k$ と書くと $c_\\pm^2=\\lambda_\\pm/m$：\n\\[ c_\\pm^2=\\frac{1}{2m}\\left[U_{11}n_1+U_{22}n_2\\pm\\sqrt{(U_{11}n_1-U_{22}n_2)^2+4U_{12}^2n_1n_2}\\right]. \\]\n$c_-^2<0$（$\\omega$ が虚数となり長波長の揺らぎが指数関数的に成長）となるのは $\\lambda_+\\lambda_-=n_1n_2(U_{11}U_{22}-U_{12}^2)<0$，すなわち $U_{12}^2>U_{11}U_{22}$．\n\n(3) (1) より混合状態が分離状態よりエネルギーが高くなる（大域的に不利）のは $U_{12}>\\sqrt{U_{11}U_{22}}$．(2) の局所不安定条件（スピノーダル）も同じで，一様2成分系では準安定な混合領域が存在しない．これは相互作用エネルギーが密度の2次形式であり，分離状態の最適化が2次形式の正定値性と同じ条件に帰着するためである．"
+   }
+  ],
+  "idea": {
+   "tex": "完全分離との大域的エネルギー比較と，ボゴリューボフ音速の虚数化という局所的不安定性が，同じ条件 U12 > √(U11U22) を与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "2成分BEC",
+   "相分離",
+   "混和性",
+   "ボゴリューボフ",
+   "音速"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-02-049",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-54",
+  "level": 3,
+  "minutes": 30,
+  "theme": "1次元鎖の比熱と分散の曲がり",
+  "topic": "1次元鎖の比熱と分散の曲がり",
+  "statement": {
+   "tex": "質量 $m$ の原子 $N$ 個が間隔 $d$，ばね定数 $\\alpha$ の最近接ばねで結ばれた1次元鎖（周期境界条件，$N\\gg1$）を量子力学的に扱う．基準振動の分散は厳密に\n\\[ \\omega(k)=\\omega_m\\left|\\sin\\frac{kd}{2}\\right|,\\qquad \\omega_m=2\\sqrt{\\alpha/m},\\qquad |k|\\le\\pi/d \\]\nである．零点エネルギーは無視する．\n\\begin{enumerate}\n\\item 低温 $k_BT\\ll\\hbar\\omega_m$ での定積比熱 $C$ を，主要項（$\\propto T$）とその次の補正（$\\propto T^3$）まで求めよ．補正の起源を述べよ．\n\\item 高温 $k_BT\\gg\\hbar\\omega_m$ での $C$ を，古典値 $Nk_B$ とその主要な量子補正まで求めよ．分散を線形（デバイ近似 $\\omega=v_s|k|$，$v_s=\\omega_md/2$）にした場合の補正と比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $C\\approx\\dfrac{2\\pi}{3}Nk_B\\dfrac{k_BT}{\\hbar\\omega_m}\\left[1+\\dfrac{2\\pi^2}{5}\\left(\\dfrac{k_BT}{\\hbar\\omega_m}\\right)^2\\right]$；補正は分散の下向きの曲がり（$\\omega\\approx v_sk(1-k^2d^2/24)$）による状態密度の増加．　(2) $C\\approx Nk_B\\left[1-\\dfrac{1}{24}\\left(\\dfrac{\\hbar\\omega_m}{k_BT}\\right)^2\\right]$；デバイ近似では $Nk_B\\left[1-\\dfrac{\\pi^2}{144}\\left(\\dfrac{\\hbar\\omega_m}{k_BT}\\right)^2\\right]=Nk_B\\left[1-\\dfrac{1}{36}\\left(\\dfrac{\\Theta_D}{T}\\right)^2\\right]$（$k_B\\Theta_D=\\pi\\hbar v_s/d$）で，補正を過大評価する．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 1次元では $k$ と $-k$ の2枝があり，自由エネルギーは\n\\[ F=2\\cdot\\frac{L}{2\\pi}k_BT\\int_0^{\\pi/d}dk\\,\\ln\\left(1-e^{-\\hbar\\omega/k_BT}\\right). \\]\n低温では小さな $k$ のみ効くので $\\omega\\approx v_sk\\left(1-\\frac{k^2d^2}{24}\\right)$（$v_s=\\omega_md/2$）と展開し，積分変数を $\\varepsilon=\\hbar\\omega$ に変える：$k\\approx\\frac{\\varepsilon}{\\hbar v_s}+\\frac{d^2}{24}\\left(\\frac{\\varepsilon}{\\hbar v_s}\\right)^3$，$dk=\\left[\\frac{1}{\\hbar v_s}+\\frac{d^2\\varepsilon^2}{8(\\hbar v_s)^3}\\right]d\\varepsilon$．上限を $\\infty$ にして，$\\int_0^\\infty\\ln(1-e^{-x})dx=-\\frac{\\pi^2}{6}$，$\\int_0^\\infty x^2\\ln(1-e^{-x})dx=-\\frac{\\pi^4}{45}$ を用いると\n\\[ F=-\\frac{L}{\\pi}\\left[\\frac{\\pi^2}{6}\\frac{(k_BT)^2}{\\hbar v_s}+\\frac{d^2}{8}\\frac{\\pi^4}{45}\\frac{(k_BT)^4}{(\\hbar v_s)^3}\\right]. \\]\n$C=-T\\partial^2F/\\partial T^2$ より\n\\[ C=\\frac{\\pi Lk_B^2T}{3\\hbar v_s}\\left[1+\\frac{\\pi^2}{10}\\left(\\frac{dk_BT}{\\hbar v_s}\\right)^2\\right]. \\]\n$L=Nd$，$\\hbar v_s/d=\\hbar\\omega_m/2$ を代入して答えを得る．分散が下に曲がると同じエネルギーに対応する $k$ が大きくなり，状態密度 $dk/d\\varepsilon$ が増えるので補正は正．\n\n(2) 1モードの熱容量は $x=\\hbar\\omega/k_BT$ として $k_B\\frac{x^2e^x}{(e^x-1)^2}=k_B\\left(1-\\frac{x^2}{12}+\\cdots\\right)$．$N$ 個のモードで平均すると $C\\approx Nk_B\\left[1-\\frac{\\hbar^2\\langle\\omega^2\\rangle}{12k_B^2T^2}\\right]$．厳密な分散では $\\langle\\omega^2\\rangle=\\omega_m^2\\langle\\sin^2(kd/2)\\rangle_{\\rm BZ}=\\omega_m^2/2$ なので\n\\[ C\\approx Nk_B\\left[1-\\frac{1}{24}\\left(\\frac{\\hbar\\omega_m}{k_BT}\\right)^2\\right]. \\]\nデバイ近似では $\\omega$ が $0$ から $\\omega_D=\\pi v_s/d=\\pi\\omega_m/2$ まで一様に分布するので $\\langle\\omega^2\\rangle=\\omega_D^2/3=\\pi^2\\omega_m^2/12$ であり，\n\\[ C_{\\rm Debye}\\approx Nk_B\\left[1-\\frac{\\pi^2}{144}\\left(\\frac{\\hbar\\omega_m}{k_BT}\\right)^2\\right]=Nk_B\\left[1-\\frac{1}{36}\\left(\\frac{\\Theta_D}{T}\\right)^2\\right]\\quad(k_B\\Theta_D=\\hbar\\omega_D). \\]\n厳密な分散の補正 $1/24\\approx0.0417$ はデバイ近似 $\\pi^2/144\\approx0.0685$ より小さい．高温補正は $\\langle\\omega^2\\rangle$ だけで決まり，デバイ近似は最大振動数を過大評価するため補正を過大に見積もる．"
+   }
+  ],
+  "idea": {
+   "tex": "低温比熱の補正は分散の曲がり，高温比熱の補正は振動数の2次モーメントで決まり，デバイ近似の誤差が定量的に見える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "フォノン",
+   "1次元鎖",
+   "比熱",
+   "デバイ模型",
+   "分散関係",
+   "低温展開",
+   "高温展開"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-02-050",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-54",
+  "level": 3,
+  "minutes": 30,
+  "theme": "2次元結晶の面内音響波と屈曲モードの低温比熱",
+  "topic": "2次元結晶の面内音響波と屈曲モードの低温比熱",
+  "statement": {
+   "tex": "面積 $A$ の自由な2次元結晶（単原子層）の低温格子比熱を考える．低エネルギーの振動モードは次の3分枝である．\n・面内の音響波2分枝：どちらも分散 $\\omega=v|\\boldsymbol{k}|$．\n・面外の屈曲（フレクシュラル）モード1分枝：分散 $\\omega=\\alpha|\\boldsymbol{k}|^2$．\n周期境界条件で波数の密度は $A/(2\\pi)^2$ とし，各モードを角振動数 $\\omega$ の量子調和振動子として扱う（零点エネルギーは除く）．低温で，状態密度を上の分散から決めてよく，積分の上限を $\\infty$ としてよい．\n\\begin{enumerate}\n\\item 1分枝あたりの状態密度 $D(\\omega)$ を面内音響波と屈曲モードのそれぞれについて求めよ．\n\\item 面内音響波2分枝と屈曲モードの比熱 $C_{\\rm in}(T)$，$C_{\\rm fl}(T)$ を求めよ．$\\int_0^\\infty \\frac{x^{2}}{e^x-1}dx=2\\zeta(3)$，$\\int_0^\\infty\\frac{x}{e^x-1}dx=\\frac{\\pi^2}{6}$ を用いてよい．\n\\item 十分低温ではどちらが優勢か．両者が等しくなる温度 $T^*$ を $v,\\alpha$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $D_{\\rm in}=\\frac{A\\omega}{2\\pi v^2}$，$D_{\\rm fl}=\\frac{A}{4\\pi\\alpha}$（定数）．　(2) $C_{\\rm in}=\\frac{6\\zeta(3)Ak_B^3T^2}{\\pi v^2\\hbar^2}$，$C_{\\rm fl}=\\frac{\\pi A k_B^2T}{12\\alpha\\hbar}$．　(3) 屈曲モード（$\\propto T$）が優勢．$T^*=\\frac{\\pi^2 v^2\\hbar}{72\\zeta(3)\\alpha k_B}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $|\\boldsymbol{k}|$ と $|\\boldsymbol{k}|+dk$ の間のモード数は $\\frac{A}{(2\\pi)^2}2\\pi k\\,dk=\\frac{A}{2\\pi}k\\,dk$．\n面内：$k=\\omega/v$ より $D_{\\rm in}(\\omega)=\\frac{A}{2\\pi}\\frac{\\omega}{v^2}$．\n屈曲：$k=(\\omega/\\alpha)^{1/2}$，$k\\,dk=\\frac{d\\omega}{2\\alpha}$ より $D_{\\rm fl}=\\frac{A}{4\\pi\\alpha}$（$\\omega$ によらない）．\n(2) $E=\\int_0^\\infty D(\\omega)\\frac{\\hbar\\omega}{e^{\\beta\\hbar\\omega}-1}d\\omega$，$x=\\beta\\hbar\\omega$．\n面内2分枝：\n\\[ E_{\\rm in}=2\\cdot\\frac{A\\hbar}{2\\pi v^2}\\left(\\frac{k_BT}{\\hbar}\\right)^3\\cdot 2\\zeta(3)=\\frac{2\\zeta(3)A(k_BT)^3}{\\pi v^2\\hbar^2},\\quad C_{\\rm in}=\\frac{6\\zeta(3)Ak_B^3T^2}{\\pi v^2\\hbar^2}. \\]\n屈曲：\n\\[ E_{\\rm fl}=\\frac{A\\hbar}{4\\pi\\alpha}\\left(\\frac{k_BT}{\\hbar}\\right)^2\\frac{\\pi^2}{6}=\\frac{\\pi A(k_BT)^2}{24\\alpha\\hbar},\\quad C_{\\rm fl}=\\frac{\\pi Ak_B^2T}{12\\alpha\\hbar}. \\]\n(3) $C_{\\rm in}\\propto T^2$，$C_{\\rm fl}\\propto T$ なので $T\\to0$ では屈曲モードが優勢．$C_{\\rm in}=C_{\\rm fl}$ より\n\\[ T^*=\\frac{\\pi^2v^2\\hbar}{72\\zeta(3)\\alpha k_B}. \\]\n2次元のデバイ則 $T^2$ ではなく $T$ に比例する比熱が現れるのは，2次分散のため状態密度が $\\omega\\to0$ で有限に残るからである（一般に $d$ 次元・$\\omega\\propto k^s$ では $C\\propto T^{d/s}$）．"
+   }
+  ],
+  "idea": {
+   "tex": "分散 $\\omega\\propto k^s$ が状態密度を通じて低温比熱のべき $T^{d/s}$ を決める．2次分散の屈曲モードが2次元デバイ則を凌駕する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "フォノン",
+   "デバイ模型",
+   "状態密度",
+   "2次元結晶",
+   "屈曲モード",
+   "低温比熱"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-02-051",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-54",
+  "level": 3,
+  "minutes": 35,
+  "theme": "三角格子ばね網のフォノンと音速比",
+  "topic": "三角格子ばね網のフォノンと音速比",
+  "statement": {
+   "tex": "質量 $m$ の質点を，格子定数 $a$ の 2 次元三角格子の各点に置き，すべての最近接対を自然長 $a$，ばね定数 $C$ のばねで結ぶ（中心力のみ）．面内の変位 $\\boldsymbol u$ を考える．最近接ベクトルを $\\boldsymbol\\delta_j=a(\\cos\\tfrac{j\\pi}{3},\\sin\\tfrac{j\\pi}{3})$（$j=0,\\ldots,5$）とする．\n\\begin{enumerate}\n\\item 微小変位の運動方程式から，波数 $\\boldsymbol k$ のフォノンに対する $2\\times2$ の動力学行列が\n\\[ D(\\boldsymbol k)=\\frac{C}{m}\\sum_{j=0}^{5}\\bigl(1-\\cos\\boldsymbol k\\cdot\\boldsymbol\\delta_j\\bigr)\\,\\hat{\\boldsymbol\\delta}_j\\hat{\\boldsymbol\\delta}_j^{\\,T} \\]\nとなることを示せ（$\\hat{\\boldsymbol\\delta}_j=\\boldsymbol\\delta_j/a$）．\n\\item 長波長極限で縦波と横波の音速 $v_L,v_T$ を求め，それらが $\\boldsymbol k$ の向きによらないこと，および $v_L/v_T$ を示せ．\n\\item ブリルアンゾーンの角（K 点，$\\boldsymbol k=(4\\pi/3a,0)$）と辺の中点（M 点，$\\boldsymbol k=(0,2\\pi/\\sqrt3a)$）での振動数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 導出（解説参照）．　(2) $v_L=\\sqrt{\\tfrac{9C}{8m}}\\,a$，$v_T=\\sqrt{\\tfrac{3C}{8m}}\\,a$，等方的，$v_L/v_T=\\sqrt3$．　(3) K: $\\omega=3\\sqrt{C/2m}$（2 重縮退），M: $\\omega=\\sqrt{2C/m},\\ \\sqrt{6C/m}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 質点 $\\boldsymbol R$ と $\\boldsymbol R+\\boldsymbol\\delta$ を結ぶばねの伸びは 1 次で $\\hat{\\boldsymbol\\delta}\\cdot(\\boldsymbol u_{\\boldsymbol R+\\boldsymbol\\delta}-\\boldsymbol u_{\\boldsymbol R})$（自然長 = 距離なので張力 0，垂直変位は 2 次）．したがって\n\\[ m\\ddot{\\boldsymbol u}_{\\boldsymbol R}=C\\sum_j\\hat{\\boldsymbol\\delta}_j\\hat{\\boldsymbol\\delta}_j^{\\,T}(\\boldsymbol u_{\\boldsymbol R+\\boldsymbol\\delta_j}-\\boldsymbol u_{\\boldsymbol R}). \\]\n$\\boldsymbol u_{\\boldsymbol R}=\\boldsymbol e\\,e^{i(\\boldsymbol k\\cdot\\boldsymbol R-\\omega t)}$ を代入すると $\\omega^2\\boldsymbol e=\\frac Cm\\sum_j(1-e^{i\\boldsymbol k\\cdot\\boldsymbol\\delta_j})\\hat{\\boldsymbol\\delta}_j\\hat{\\boldsymbol\\delta}_j^T\\boldsymbol e$．$\\boldsymbol\\delta$ と $-\\boldsymbol\\delta$ が対になり虚部が打ち消すので，与式の $D(\\boldsymbol k)$ を得る．\n\n(2) $1-\\cos x\\approx x^2/2$ より $D\\approx\\frac{C}{2m}\\sum_j(\\boldsymbol k\\cdot\\boldsymbol\\delta_j)^2\\hat{\\boldsymbol\\delta}_j\\hat{\\boldsymbol\\delta}_j^T$．6 方向の和について $\\sum_j\\hat\\delta_{j\\alpha}\\hat\\delta_{j\\beta}\\hat\\delta_{j\\gamma}\\hat\\delta_{j\\epsilon}=\\frac68(\\delta_{\\alpha\\beta}\\delta_{\\gamma\\epsilon}+\\delta_{\\alpha\\gamma}\\delta_{\\beta\\epsilon}+\\delta_{\\alpha\\epsilon}\\delta_{\\beta\\gamma})$（6 回対称性により 4 階のテンソルは等方的，縮約して $\\sum_j1=6$ から係数を決める）．よって\n\\[ D_{\\alpha\\beta}\\approx\\frac{Ca^2}{2m}\\cdot\\frac68\\bigl(k^2\\delta_{\\alpha\\beta}+2k_\\alpha k_\\beta\\bigr)=\\frac{3Ca^2}{8m}\\bigl(k^2\\delta_{\\alpha\\beta}+2k_\\alpha k_\\beta\\bigr). \\]\n$\\boldsymbol e\\parallel\\boldsymbol k$（縦波）: $\\omega^2=\\frac{9Ca^2}{8m}k^2$，$\\boldsymbol e\\perp\\boldsymbol k$（横波）: $\\omega^2=\\frac{3Ca^2}{8m}k^2$．$D$ は $\\boldsymbol k$ の向きによらない形なので音速は等方的で，$v_L/v_T=\\sqrt3$（中心力最近接模型のコーシー関係 $\\lambda=\\mu$ に対応し，2 次元ポアソン比は 1/3）．\n\n(3) K 点: $\\boldsymbol k\\cdot\\boldsymbol\\delta_j=\\pm\\frac{4\\pi}{3}\\cos\\frac{j\\pi}3$ は $\\pm\\frac{4\\pi}{3},\\pm\\frac{2\\pi}{3}$ のいずれかで，いずれも $1-\\cos=\\frac32$．$\\sum_j\\hat{\\boldsymbol\\delta}_j\\hat{\\boldsymbol\\delta}_j^T=3I$ なので $D=\\frac{9C}{2m}I$，$\\omega=\\sqrt{9C/2m}=3\\sqrt{C/2m}$（2 重縮退）．\nM 点: $\\boldsymbol k\\cdot\\boldsymbol\\delta_j$ は $j=0,3$ で 0，$j=1,2,4,5$ で $\\pm\\pi$．$1-\\cos$ は 0 と 2．$\\hat{\\boldsymbol\\delta}_1=(\\tfrac12,\\tfrac{\\sqrt3}2)$，$\\hat{\\boldsymbol\\delta}_2=(-\\tfrac12,\\tfrac{\\sqrt3}2)$ とその逆向きで\n\\[ D=\\frac{C}{m}\\cdot2\\cdot2\\Bigl[\\hat{\\boldsymbol\\delta}_1\\hat{\\boldsymbol\\delta}_1^T+\\hat{\\boldsymbol\\delta}_2\\hat{\\boldsymbol\\delta}_2^T\\Bigr]=\\frac Cm\\begin{pmatrix}2&0\\\\0&6\\end{pmatrix}. \\]\n$\\omega=\\sqrt{2C/m}$（変位が $x$，$\\boldsymbol k$ に垂直）と $\\sqrt{6C/m}$（変位が $y$，$\\boldsymbol k$ に平行）．"
+   }
+  ],
+  "idea": {
+   "tex": "三角格子の 6 回対称性により長波長の弾性は等方的になり，中心力最近接ばね網では $v_L/v_T=\\sqrt3$ という普遍的な比が現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "フォノン",
+   "三角格子",
+   "動力学行列",
+   "音速",
+   "ブリルアンゾーン"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-02-052",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-54",
+  "level": 3,
+  "minutes": 30,
+  "theme": "グリュナイゼン則と負の熱膨張",
+  "topic": "グリュナイゼン則と負の熱膨張",
+  "statement": {
+   "tex": "結晶の自由エネルギーを $F(V,T)=\\phi(V)+\\sum_j F_j(V,T)$ と書く．$\\phi(V)\\simeq-\\phi_0+\\frac{B}{2V_0}(V-V_0)^2$ は静的な格子エネルギー（$B$ は体積弾性率），$F_j$ は角振動数 $\\omega_j(V)$ の調和振動子（フォノンモード $j$）の自由エネルギーである．各モードのグリュナイゼン定数を $\\gamma_j=-\\dfrac{V}{\\omega_j}\\dfrac{d\\omega_j}{dV}$ とし，結晶は真空中（圧力 $0$）にあるとする．\n\\begin{enumerate}\n\\item 熱膨張は小さいとして，線膨張係数 $\\alpha=\\frac{1}{3V}\\left(\\frac{\\partial V}{\\partial T}\\right)_P$ が $\\alpha=\\dfrac{1}{3BV_0}\\sum_j\\gamma_j c_j$（$c_j$ はモード $j$ の熱容量）で与えられることを示せ．また零点振動のエネルギーは $\\alpha$ に寄与しないことを示せ．\n\\item 振動数 $\\omega_1$ のモードが $N_1$ 個（$\\gamma_1<0$），振動数 $\\omega_2=3\\omega_1$ のモードが $N_2$ 個（$\\gamma_2>0$）ある模型で，$N_2\\gamma_2=4N_1|\\gamma_1|$ とする．$\\alpha$ の符号を低温極限と高温極限で答えよ．\n\\item (2) の模型で $\\alpha=0$ となる温度 $T^*$ を，$k_BT^*/\\hbar\\omega_1$ の数値（有効数字2桁）で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）\n(2) 低温で $\\alpha<0$，高温で $\\alpha>0$\n(3) $k_BT^*/\\hbar\\omega_1\\simeq0.64$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 調和振動子の自由エネルギーは $F_j=\\frac12\\hbar\\omega_j+k_BT\\ln(1-e^{-\\hbar\\omega_j/k_BT})$．$V$ は $\\omega_j$ を通してのみ入るので\n\\[ \\frac{\\partial F_j}{\\partial V}=\\frac{d\\omega_j}{dV}\\frac{\\partial F_j}{\\partial\\omega_j}=\\frac{d\\omega_j}{dV}\\,\\hbar\\Bigl(\\bar n_j+\\frac12\\Bigr)=-\\frac{\\gamma_j}{V}U_j, \\]\nここで $\\bar n_j$ はボース分布，$U_j=\\hbar\\omega_j(\\bar n_j+\\frac12)$ はモード $j$ の内部エネルギー（零点を含む）．圧力ゼロの条件 $P=-\\partial F/\\partial V=0$ は\n\\[ \\phi'(V)=\\frac{B}{V_0}(V-V_0)=\\sum_j\\frac{\\gamma_jU_j}{V}\\ \\Rightarrow\\ V-V_0\\simeq\\frac1B\\sum_j\\gamma_jU_j. \\]\n$T$ で微分して $dV/dT=\\frac1B\\sum_j\\gamma_j\\,dU_j/dT=\\frac1B\\sum_j\\gamma_jc_j$，よって $\\alpha=\\frac{1}{3BV_0}\\sum_j\\gamma_jc_j$．零点エネルギー $\\frac12\\hbar\\omega_j$ は温度によらず $V$ を一定量ずらすだけで，$T$ 微分では消えるので $\\alpha$ に寄与しない．\n\n(2) アインシュタインモードの熱容量は $c=k_B\\,\\mathcal{E}(x)$，$\\mathcal{E}(x)=\\dfrac{x^2e^x}{(e^x-1)^2}$，$x=\\hbar\\omega/k_BT$．$x\\equiv\\hbar\\omega_1/k_BT$ とおくと\n\\[ \\alpha\\propto N_1\\gamma_1\\mathcal{E}(x)+N_2\\gamma_2\\mathcal{E}(3x)=N_1|\\gamma_1|\\bigl[-\\mathcal{E}(x)+4\\mathcal{E}(3x)\\bigr]. \\]\n低温 $x\\gg1$ では $\\mathcal{E}(x)\\simeq x^2e^{-x}$ より $4\\mathcal{E}(3x)/\\mathcal{E}(x)\\simeq36e^{-2x}\\to0$ で $\\alpha<0$（負の熱膨張）．高温 $x\\to0$ では $\\mathcal{E}\\to1$ で括弧は $-1+4=3>0$，$\\alpha>0$．\n\n(3) $\\mathcal{E}(x)=4\\mathcal{E}(3x)$ を数値的に解くと $x\\simeq1.567$．よって $k_BT^*/\\hbar\\omega_1=1/x\\simeq0.64$．"
+   }
+  ],
+  "idea": {
+   "tex": "グリュナイゼン関係はモードごとの重み付き和であり、負のγをもつ低振動数モードが低温で支配すると負の熱膨張が起こり、ある温度で符号が反転する。"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱膨張",
+   "グリュナイゼン定数",
+   "フォノン",
+   "アインシュタイン模型",
+   "負の熱膨張"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-02-053",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-54",
+  "level": 3,
+  "minutes": 35,
+  "theme": "両端固定のばね鎖の揺らぎ（古典と量子）",
+  "topic": "両端固定のばね鎖の揺らぎ（古典と量子）",
+  "statement": {
+   "tex": "質量 $m$ の粒子 $N-1$ 個（$i=1,\\dots,N-1$）がばね定数 $K$ のばね $N$ 本で直線状につながり，両端 $u_0=u_N=0$ が固定されている（$u_i$ は縦変位，$N$ は偶数）．\n\\begin{enumerate}\n\\item 古典統計で，相関 $\\langle u_iu_j\\rangle$（$i\\le j$）を求めよ．\n\\item 絶対零度の量子力学で，中央の粒子の $\\langle u_{N/2}^2\\rangle$ の $N\\to\\infty$ での主要項を求めよ．\n\\item 古典的な $\\langle u_{N/2}^2\\rangle$ が(2)の零点揺らぎと同程度になる温度 $T^*$ を見積もり，$N$ 依存性を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\langle u_iu_j\\rangle=\\dfrac{k_BT}{K}\\dfrac{i(N-j)}{N}$．\n(2) $\\langle u_{N/2}^2\\rangle\\simeq\\dfrac{\\hbar}{2\\pi\\sqrt{mK}}\\ln N$．\n(3) $k_BT^*\\simeq\\dfrac{\\hbar\\omega_{\\max}}{\\pi}\\dfrac{\\ln N}{N}$（$\\omega_{\\max}=2\\sqrt{K/m}$）．$N$ が大きいほど低温まで古典的．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ポテンシャル $\\frac K2\\sum_{i=0}^{N-1}(u_{i+1}-u_i)^2=\\frac K2 u^{\\mathsf T}Mu$，$M$ は対角2・隣接$-1$ の $(N-1)$ 次行列．ガウス分布なので $\\langle u_iu_j\\rangle=\\frac{k_BT}{K}(M^{-1})_{ij}$．$G_{ij}=i(N-j)/N\\ (i\\le j)$ は $j$ について $-G_{i,j-1}+2G_{ij}-G_{i,j+1}=\\delta_{ij}$ と $G_{i0}=G_{iN}=0$ を満たす（$j=i$ で傾きが $(N-i)/N$ から $-i/N$ に変わり差が1）．よって $\\langle u_iu_j\\rangle=\\frac{k_BT}{K}\\frac{i(N-j)}{N}$（ブラウン橋）．\n(2) 基準モード $u_i=\\sum_{k=1}^{N-1}\\sqrt{2/N}\\sin(\\pi ki/N)\\tilde u_k$，$\\omega_k=2\\sqrt{K/m}\\sin(\\pi k/2N)$，基底状態で $\\langle\\tilde u_k^2\\rangle=\\hbar/(2m\\omega_k)$．$i=N/2$ では $\\sin^2(\\pi k/2)$ が奇数 $k$ で1，偶数で0：\n\\[ \\langle u_{N/2}^2\\rangle=\\frac{\\hbar}{2N\\sqrt{mK}}\\sum_{k\\,\\mathrm{odd}}\\frac{1}{\\sin(\\pi k/2N)}\\simeq\\frac{\\hbar}{2N\\sqrt{mK}}\\cdot\\frac{2N}{\\pi}\\sum_{k\\,\\mathrm{odd}<N}\\frac1k\\simeq\\frac{\\hbar}{2\\pi\\sqrt{mK}}\\ln N. \\]\n（さらに精密には $\\ln N+\\gamma_E+\\ln(8/\\pi)$．）低周波モードが対数発散を生む．\n(3) 古典値は(1)で $i=j=N/2$：$k_BTN/(4K)$．これを(2)と等しくおくと $k_BT^*=\\frac{2\\hbar}{\\pi}\\sqrt{\\frac Km}\\frac{\\ln N}{N}=\\frac{\\hbar\\omega_{\\max}}{\\pi}\\frac{\\ln N}{N}$．"
+   }
+  ],
+  "idea": {
+   "tex": "古典では端から遠い粒子ほど揺らぎが N に比例して増えるが，量子零点揺らぎは低周波モードの和で ln N にしかならない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "調和鎖",
+   "基準モード",
+   "零点揺らぎ",
+   "ブラウン橋",
+   "対数発散"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-02-054",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-54",
+  "level": 3,
+  "minutes": 30,
+  "theme": "Debye-Waller因子の温度依存",
+  "topic": "Debye-Waller因子の温度依存",
+  "statement": {
+   "tex": "単原子立方結晶（原子質量 $M$，$N$ 原子）のブラッグ散乱強度は，散乱ベクトル $\\boldsymbol Q$ に対して $e^{-2W}$，$2W=\\langle(\\boldsymbol Q\\cdot\\boldsymbol u)^2\\rangle$ だけ弱められる（$\\boldsymbol u$ は原子変位）．格子振動を Debye モデル（Debye 温度 $\\Theta$，$k_B\\Theta=\\hbar\\omega_D$，$3N$ 個のモードは全て音速が等しいとする）で扱う．\n\\begin{enumerate}\n\\item 次を示せ．\n\\[ 2W(T)=\\frac{3\\hbar^2Q^2}{Mk_B\\Theta}\\left[\\frac14+\\left(\\frac{T}{\\Theta}\\right)^2\\int_0^{\\Theta/T}\\frac{x\\,dx}{e^x-1}\\right] \\]\n\\item $T\\gg\\Theta$ で $2W$ を $\\Theta/T$ について展開し，$2W=\\dfrac{3\\hbar^2Q^2}{Mk_B\\Theta}\\left[\\dfrac{T}{\\Theta}+\\dfrac{\\Theta}{36T}+O\\!\\left(\\dfrac{\\Theta^3}{T^3}\\right)\\right]$ となることを示せ．零点振動の項 $1/4$ は高温展開でどうなるか．\n\\item Al（$M=26.98\\ {\\rm u}$，$\\Theta=428\\ {\\rm K}$）で $Q=5.0\\ \\text{Å}^{-1}$ のとき，$2W(0)$，$2W(300\\ {\\rm K})$，強度比 $I(300\\ {\\rm K})/I(0)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) $\\frac14$ は展開の $O(1)$ 項 $-\\frac14$ とちょうど打ち消し合う．　(3) $2W(0)\\approx0.079$，$2W(300\\,{\\rm K})\\approx0.233$，$I(300)/I(0)\\approx0.86$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol u=\\sum_{\\boldsymbol q s}\\sqrt{\\frac{\\hbar}{2NM\\omega_{\\boldsymbol qs}}}\\,\\boldsymbol e_{\\boldsymbol qs}\\left(a_{\\boldsymbol qs}e^{i\\boldsymbol q\\cdot\\boldsymbol R}+{\\rm h.c.}\\right)$ より\n\\[ \\langle(\\boldsymbol Q\\cdot\\boldsymbol u)^2\\rangle=\\sum_{\\boldsymbol qs}\\frac{\\hbar(\\boldsymbol Q\\cdot\\boldsymbol e_{\\boldsymbol qs})^2}{2NM\\omega_{\\boldsymbol qs}}(2n_{\\boldsymbol qs}+1). \\]\n3つの偏光について $(\\boldsymbol Q\\cdot\\boldsymbol e)^2$ を平均すると $Q^2/3$．Debye の状態密度 $g(\\omega)=9N\\omega^2/\\omega_D^3$（$0<\\omega<\\omega_D$）で和を置き換えると\n\\[ 2W=\\frac{Q^2\\hbar}{6M}\\cdot\\frac{9}{\\omega_D^3}\\int_0^{\\omega_D}\\omega\\,(1+2n(\\omega))\\,d\\omega. \\]\n第1項は $\\frac{3\\hbar Q^2}{4M\\omega_D}=\\frac{3\\hbar^2Q^2}{Mk_B\\Theta}\\cdot\\frac14$．第2項は $x=\\hbar\\omega/k_BT$ とおくと $\\frac{3\\hbar Q^2}{M\\omega_D^3}\\left(\\frac{k_BT}{\\hbar}\\right)^2\\int_0^{\\Theta/T}\\frac{x\\,dx}{e^x-1}$ となり，与式を得る．\n\n(2) $\\frac{x}{e^x-1}=1-\\frac x2+\\frac{x^2}{12}-\\frac{x^4}{720}+\\cdots$ を $y=\\Theta/T$ まで積分すると $y-\\frac{y^2}4+\\frac{y^3}{36}-\\frac{y^5}{3600}+\\cdots$．$y^{-2}$ を掛けて $\\frac14$ を足すと\n\\[ \\frac14+\\frac1y-\\frac14+\\frac{y}{36}-\\frac{y^3}{3600}=\\frac{T}{\\Theta}+\\frac{\\Theta}{36T}-\\cdots \\]\n零点項 $\\frac14$ は熱的項の $-\\frac14$ と正確に打ち消し合う．主要項 $3\\hbar^2Q^2T/(Mk_B\\Theta^2)$ は古典的な等分配の結果で，$\\hbar$ を含まない（$\\Theta\\propto\\hbar$）．最初の量子補正は正の $\\Theta/(36T)$ である．\n\n(3) $\\frac{3\\hbar^2Q^2}{Mk_B\\Theta}=\\frac{3(1.0546\\times10^{-34})^2(5\\times10^{10})^2}{(26.98\\times1.6605\\times10^{-27})(1.3806\\times10^{-23})(428)}\\approx0.315$．よって $2W(0)\\approx0.315/4=0.079$．$T=300\\ {\\rm K}$ では $\\Theta/T=1.427$ で，$\\int_0^{1.427}\\frac{x\\,dx}{e^x-1}\\approx0.997$．$2W\\approx0.315[0.25+0.491\\times0.997]\\approx0.233$．強度比は $e^{-(0.233-0.079)}\\approx0.86$．"
+   }
+  ],
+  "idea": {
+   "tex": "Debye-Waller 因子を Debye モデルで閉じた形にし，高温展開で零点振動項が正確に相殺されて古典等分配に移ることを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Debye-Waller因子",
+   "中性子散乱",
+   "X線回折",
+   "Debyeモデル",
+   "零点振動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-02-055",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-54",
+  "level": 3,
+  "minutes": 30,
+  "theme": "2次元結晶の屈曲モードと線形比熱",
+  "topic": "2次元結晶の屈曲モードと線形比熱",
+  "statement": {
+   "tex": "面積 $A$ の自立した2次元結晶膜の低温比熱を考える．面内に2つの音響分枝 $\\omega=c_lk$，$\\omega=c_tk$ があり，面外の屈曲（フレクシュラル）分枝は $\\omega=\\kappa k^2$ の2次分散をもつ．温度は全分枝のデバイ温度より十分低いとする．$\\int_0^\\infty\\frac{x^2}{e^x-1}dx=2\\zeta(3)$，$\\int_0^\\infty\\frac{x}{e^x-1}dx=\\frac{\\pi^2}{6}$．\n\\begin{enumerate}\n\\item 面内2分枝による熱容量 $C_{\\rm in}$ を求めよ．\n\\item 屈曲分枝による熱容量 $C_{\\rm fl}$ を求め，$T$ に比例することを示せ．\n\\item $C_{\\rm in}=C_{\\rm fl}$ となる温度 $T^*$ を求め，$c_l=21\\ {\\rm km/s}$，$c_t=14\\ {\\rm km/s}$，$\\kappa=6.2\\times10^{-7}\\ {\\rm m^2/s}$ として数値で見積もれ（$\\zeta(3)=1.202$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $C_{\\rm in}=\\dfrac{3\\zeta(3)k_B^3AT^2}{\\pi\\hbar^2}\\left(\\dfrac1{c_l^2}+\\dfrac1{c_t^2}\\right)$．　(2) $C_{\\rm fl}=\\dfrac{\\pi k_B^2AT}{12\\hbar\\kappa}$．　(3) $T^*=\\dfrac{\\pi^2\\hbar}{36\\zeta(3)k_B\\kappa(c_l^{-2}+c_t^{-2})}\\approx3.7\\times10^2\\ {\\rm K}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "2次元の状態数は1分枝あたり $A\\,d^2k/(2\\pi)^2=A\\,k\\,dk/2\\pi$．\n(1) $\\omega=ck$ の分枝：$x=\\beta\\hbar ck$ として\n\\[ E=A\\int_0^\\infty\\frac{k\\,dk}{2\\pi}\\frac{\\hbar ck}{e^{\\beta\\hbar ck}-1}=\\frac{A(k_BT)^3}{2\\pi\\hbar^2c^2}\\int_0^\\infty\\frac{x^2dx}{e^x-1}=\\frac{\\zeta(3)A(k_BT)^3}{\\pi\\hbar^2c^2}. \\]\n$C=\\dfrac{3\\zeta(3)k_B^3AT^2}{\\pi\\hbar^2c^2}$ を2分枝で足す．\n(2) $u=\\beta\\hbar\\kappa k^2$，$k\\,dk=du/(2\\beta\\hbar\\kappa)$：\n\\[ E=A\\int\\frac{k\\,dk}{2\\pi}\\frac{\\hbar\\kappa k^2}{e^{\\beta\\hbar\\kappa k^2}-1}=\\frac{A(k_BT)^2}{4\\pi\\hbar\\kappa}\\int_0^\\infty\\frac{u\\,du}{e^u-1}=\\frac{\\pi A(k_BT)^2}{24\\hbar\\kappa}, \\]\n$C_{\\rm fl}=\\dfrac{\\pi k_B^2AT}{12\\hbar\\kappa}$．2次分散により2次元の状態密度が周波数によらず一定になり，フェルミ気体の電子比熱と同様に $T$ に比例する．\n(3) $\\dfrac{\\pi k_B^2T}{12\\hbar\\kappa}=\\dfrac{3\\zeta(3)k_B^3T^2}{\\pi\\hbar^2}S$（$S=c_l^{-2}+c_t^{-2}$）より $T^*=\\dfrac{\\pi^2\\hbar}{36\\zeta(3)k_B\\kappa S}$．$S=2.27\\times10^{-9}+5.10\\times10^{-9}=7.37\\times10^{-9}\\ {\\rm s^2/m^2}$ で\n$T^*=\\dfrac{9.87\\times1.055\\times10^{-34}}{36\\times1.202\\times1.381\\times10^{-23}\\times6.2\\times10^{-7}\\times7.37\\times10^{-9}}\\approx3.7\\times10^2\\ {\\rm K}$．これより低温では屈曲モードの線形比熱が支配する．"
+   }
+  ],
+  "idea": {
+   "tex": "2次元で ω∝k^2 の分散は一定の状態密度を与え，比熱が T に比例する．線形分散の T^2 と比べ，十分低温では屈曲モードが必ず支配する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "デバイ模型",
+   "2次元結晶",
+   "屈曲モード",
+   "格子比熱",
+   "グラフェン",
+   "状態密度"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-02-056",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-54",
+  "level": 3,
+  "minutes": 30,
+  "theme": "グリュナイゼン関係と熱膨張",
+  "topic": "グリュナイゼン関係と熱膨張",
+  "statement": {
+   "tex": "$N$ 個の独立な1次元量子調和振動子からなる系を考える．振動数は体積に依存し $\\omega(V)=\\omega_0(V/V_0)^{-\\gamma_G}$（$\\gamma_G>0$ は定数）とする．\n\\begin{enumerate}\n\\item 零点エネルギーを含む内部エネルギー $U$ を用いて，圧力が全温度で厳密に $pV=\\gamma_GU$ を満たすことを示せ．\n\\item エントロピーが $TV^{\\gamma_G}$ のみの関数であることを示し，可逆断熱変化での $T$ と $V$ の関係を求めよ．\n\\item この振動子系に，格子の静的弾性エネルギー $\\Phi(V)=\\dfrac{B_0}{2V_0}(V-V_0)^2$ を加える．外圧ゼロでの平衡体積の $V_0$ からのずれ $\\Delta V$ を，$\\Delta V\\ll V_0$ として1次の精度で $U$ で表し，体膨張率 $\\alpha=\\frac1{V_0}\\frac{dV}{dT}$ を定積熱容量 $C_V$ で表せ．$T=0$ と高温 $k_BT\\gg\\hbar\\omega_0$ での $\\Delta V$ も求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $TV^{\\gamma_G}={\\rm const}$．　(3) $\\Delta V=\\gamma_GU/B_0$，$\\alpha=\\dfrac{\\gamma_GC_V}{B_0V_0}$；$T=0$ で $\\Delta V=\\dfrac{\\gamma_GN\\hbar\\omega_0}{2B_0}$，高温で $\\Delta V\\simeq\\dfrac{\\gamma_GNk_BT}{B_0}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $F=N\\left[\\frac{\\hbar\\omega}{2}+k_BT\\ln(1-e^{-\\beta\\hbar\\omega})\\right]$．$\\omega$ 依存性は $F=N\\hbar\\omega\\,f(\\beta\\hbar\\omega)$ の形で，\n\\[ \\frac{\\partial F}{\\partial\\omega}\\Big|_T=N\\hbar\\left[\\frac12+\\frac{1}{e^{\\beta\\hbar\\omega}-1}\\right]=\\frac{U}{\\omega}. \\]\n$d\\omega/dV=-\\gamma_G\\omega/V$ より $p=-\\dfrac{\\partial F}{\\partial\\omega}\\dfrac{d\\omega}{dV}=\\gamma_G\\dfrac{U}{V}$．零点エネルギーも含めて厳密に成立する．\n(2) 1振動子のエントロピーは $y=\\hbar\\omega/k_BT$ のみの関数：$S=Nk_B\\left[\\dfrac{y}{e^y-1}-\\ln(1-e^{-y})\\right]$．$y\\propto V^{-\\gamma_G}/T$ なので $S$ は $TV^{\\gamma_G}$ のみの関数．断熱変化で $TV^{\\gamma_G}={\\rm const}$（体積を減らすと振動数とともに温度が上がる）．\n(3) 外圧ゼロの平衡：$p_{\\rm tot}=-\\Phi'(V)+\\gamma_GU/V=0$，すなわち $\\dfrac{B_0}{V_0}\\Delta V=\\dfrac{\\gamma_GU}{V}$．1次の精度で $V\\simeq V_0$，$U(V)\\simeq U(V_0)$ として $\\Delta V=\\gamma_GU/B_0$．\n$\\alpha=\\dfrac1{V_0}\\dfrac{d\\Delta V}{dT}=\\dfrac{\\gamma_GC_V}{B_0V_0}$（グリュナイゼンの関係）．\n$T=0$：$U=N\\hbar\\omega_0/2$ で $\\Delta V=\\gamma_GN\\hbar\\omega_0/(2B_0)>0$（零点振動による膨張）．\n高温：$U=\\frac{N\\hbar\\omega}{2}\\coth\\frac{\\beta\\hbar\\omega}{2}\\simeq Nk_BT\\left[1+\\frac{(\\beta\\hbar\\omega)^2}{12}\\right]$ より $\\Delta V\\simeq\\gamma_GNk_BT/B_0$．$\\alpha$ は高温で一定，低温では $C_V$ とともに指数関数的に消える．"
+   }
+  ],
+  "idea": {
+   "tex": "振動数が体積のべきに依存すると自由エネルギーの構造から pV=γU が全温度で成り立つ．弾性エネルギーとのつり合いから熱膨張率は比熱に比例する（グリュナイゼン関係）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "グリュナイゼンパラメータ",
+   "熱膨張",
+   "量子調和振動子",
+   "零点振動",
+   "断熱変化",
+   "状態方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-02-057",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-54",
+  "level": 3,
+  "minutes": 35,
+  "theme": "1次元鎖の厳密状態密度とデバイ模型の比較",
+  "topic": "1次元鎖の厳密状態密度とデバイ模型の比較",
+  "statement": {
+   "tex": "$N\\gg1$ 個の原子からなる1次元単原子鎖（縦振動のみ）の基準振動の状態密度は\n\\[ g(\\omega)=\\frac{g_0}{\\sqrt{\\omega_m^2-\\omega^2}}\\quad(0<\\omega<\\omega_m),\\qquad g(\\omega)=0\\quad(\\omega>\\omega_m) \\]\nである．\n\\begin{enumerate}\n\\item $g_0$ を決め，零点エネルギー $E_0$ を求めよ．\n\\item 低温での熱容量 $C\\propto T$ の係数，および高温での熱容量の等分配値 $Nk_B$ からの第1補正を求めよ．\n\\item 低温の熱容量が一致するように（すなわち音速を合わせて）デバイ模型を作ると，デバイ振動数 $\\omega_D$ は $\\omega_m$ の何倍か．このデバイ模型の零点エネルギーと高温補正を求め，(1)(2) と比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $g_0=\\dfrac{2N}{\\pi}$，$E_0=\\dfrac{N\\hbar\\omega_m}{\\pi}$．　(2) 低温 $C=\\dfrac{2\\pi Nk_B^2T}{3\\hbar\\omega_m}$；高温 $C\\simeq Nk_B\\left[1-\\dfrac{1}{24}\\left(\\dfrac{\\hbar\\omega_m}{k_BT}\\right)^2\\right]$．　(3) $\\omega_D=\\dfrac{\\pi}{2}\\omega_m$；$E_0^{\\rm D}=\\dfrac{\\pi N\\hbar\\omega_m}{8}$（厳密値の $\\pi^2/8\\approx1.23$ 倍），高温 $C\\simeq Nk_B\\left[1-\\dfrac{\\pi^2}{144}\\left(\\dfrac{\\hbar\\omega_m}{k_BT}\\right)^2\\right]$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\int_0^{\\omega_m}g\\,d\\omega=g_0\\cdot\\frac{\\pi}{2}=N$ より $g_0=2N/\\pi$．\n\\[ E_0=\\int_0^{\\omega_m}g(\\omega)\\frac{\\hbar\\omega}{2}d\\omega=\\frac{2N}{\\pi}\\cdot\\frac{\\hbar}{2}\\left[-\\sqrt{\\omega_m^2-\\omega^2}\\right]_0^{\\omega_m}=\\frac{N\\hbar\\omega_m}{\\pi}. \\]\n(2) 低温では $\\omega\\ll\\omega_m$ のみ効き $g\\simeq g(0)=\\dfrac{2N}{\\pi\\omega_m}$．$E-E_0=g(0)\\int_0^\\infty\\dfrac{\\hbar\\omega\\,d\\omega}{e^{\\beta\\hbar\\omega}-1}=g(0)\\dfrac{\\pi^2(k_BT)^2}{6\\hbar}$ より\n\\[ C=\\frac{2N}{\\pi\\omega_m}\\cdot\\frac{\\pi^2k_B^2T}{3\\hbar}=\\frac{2\\pi Nk_B^2T}{3\\hbar\\omega_m}. \\]\n高温：1モードの比熱 $k_B\\left[1-\\frac{1}{12}(\\beta\\hbar\\omega)^2+\\cdots\\right]$ を状態密度で平均すると $C=Nk_B\\left[1-\\dfrac{\\hbar^2\\langle\\omega^2\\rangle}{12(k_BT)^2}\\right]$．$\\langle\\omega^2\\rangle=\\frac1N\\int g\\,\\omega^2d\\omega=\\frac{2}{\\pi}\\omega_m^2\\cdot\\frac{\\pi}{4}=\\frac{\\omega_m^2}{2}$．よって $C\\simeq Nk_B\\left[1-\\frac{1}{24}(\\hbar\\omega_m/k_BT)^2\\right]$．\n(3) デバイ模型 $g_D=N/\\omega_D$（一定，$\\omega<\\omega_D$）．低温比熱は $g(0)$ だけで決まるので $N/\\omega_D=2N/(\\pi\\omega_m)$，$\\omega_D=\\frac{\\pi}{2}\\omega_m$（これは長波長音速 $v=a\\omega_m/2$ に $k_D=\\pi/a$ を掛けたものに等しい）．\n零点エネルギー：$E_0^{\\rm D}=\\frac{N}{\\omega_D}\\cdot\\frac{\\hbar\\omega_D^2}{4}=\\frac{N\\hbar\\omega_D}{4}=\\frac{\\pi N\\hbar\\omega_m}{8}$．厳密値との比は $\\pi^2/8\\approx1.23$：デバイ模型は分散 $\\omega=\\omega_m\\sin(ka/2)$ の頭打ちを無視し高周波を過大評価する．\n高温：$\\langle\\omega^2\\rangle_D=\\omega_D^2/3=\\pi^2\\omega_m^2/12$ で $C\\simeq Nk_B\\left[1-\\dfrac{\\pi^2}{144}(\\hbar\\omega_m/k_BT)^2\\right]$．係数 $\\pi^2/144\\approx0.0685$ は厳密値 $1/24\\approx0.0417$ より大きく，高温での等分配への接近も遅く見積もる．"
+   }
+  ],
+  "idea": {
+   "tex": "1次元鎖の厳密状態密度は ω_m で発散するが，零点エネルギーや高温補正はスペクトルのモーメントで決まる．音速を合わせたデバイ模型は低温を正しく再現し，高周波側を系統的に過大評価する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "格子比熱",
+   "1次元鎖",
+   "状態密度",
+   "デバイ模型",
+   "零点エネルギー",
+   "高温展開"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-02-058",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-54",
+  "level": 3,
+  "minutes": 30,
+  "theme": "デバイ模型の高温展開と零点エネルギー",
+  "topic": "デバイ模型の高温展開と零点エネルギー",
+  "statement": {
+   "tex": "$N$ 原子からなる体積 $V$ の等方的固体の格子振動を，縦波（音速 $v_L$，1分枝）と横波（音速 $v_T$，2分枝）の音響フォノンで近似し，全分枝に共通の上限振動数 $\\omega_D$ をもつデバイ模型で扱う．$k_B\\Theta=\\hbar\\omega_D$ とする．\n\\begin{enumerate}\n\\item モード総数が $3N$ であることから $\\omega_D$ を求めよ．\n\\item 零点振動のエネルギー $E_0$ を $Nk_B\\Theta$ で表せ．\n\\item 零点エネルギーを含めた全エネルギー $E(T)$ を高温で展開し，$E=3Nk_BT+\\dfrac{c\\,Nk_B\\Theta^2}{T}+\\cdots$ の係数 $c$ を求めよ．これから高温での比熱 $C_V=3Nk_B[1-\\kappa(\\Theta/T)^2]$ の $\\kappa$ を求めよ．また $E-3Nk_BT$ が $T\\to\\infty$ で定数に近づかず $0$ に近づくことの意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_D^3=\\dfrac{18\\pi^2N/V}{v_L^{-3}+2v_T^{-3}}$．　(2) $E_0=\\frac98Nk_B\\Theta$．　(3) $c=\\frac{3}{20}$，$\\kappa=\\frac1{20}$．零点エネルギーが古典極限からの定数のずれ $-\\frac12\\hbar\\omega$ を正確に打ち消すため．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 波数 $k$ 以下のモード数は分枝あたり $Vk^3/6\\pi^2$，$k=\\omega/v$ より $\\omega_D$ までの総数 $\\frac{V\\omega_D^3}{6\\pi^2}\\left(\\frac1{v_L^3}+\\frac2{v_T^3}\\right)=3N$．よって $\\omega_D^3=18\\pi^2(N/V)/(v_L^{-3}+2v_T^{-3})$．状態密度は全分枝合わせて $g(\\omega)=9N\\omega^2/\\omega_D^3$（$\\omega\\le\\omega_D$）．\n(2) $E_0=\\int_0^{\\omega_D}\\frac12\\hbar\\omega\\,g(\\omega)d\\omega=\\frac{9N\\hbar}{2\\omega_D^3}\\frac{\\omega_D^4}{4}=\\frac98N\\hbar\\omega_D=\\frac98Nk_B\\Theta$．\n(3) 1モードのエネルギー（零点込み）を $y=\\beta\\hbar\\omega\\ll1$ で展開すると\n\\[ \\frac{\\hbar\\omega}{e^y-1}+\\frac{\\hbar\\omega}2=k_BT\\left[\\frac{y}{e^y-1}+\\frac y2\\right]=k_BT\\left[1+\\frac{y^2}{12}-\\frac{y^4}{720}+\\cdots\\right] \\]\nで，$-y/2$ の項が零点エネルギーと打ち消し合う．$g(\\omega)$ についての平均 $\\langle\\omega^2\\rangle=\\frac35\\omega_D^2$ を用いて\n\\[ E=3Nk_BT+3N\\frac{(\\hbar\\omega_D)^2}{12k_BT}\\cdot\\frac35=3Nk_BT+\\frac{3}{20}\\frac{Nk_B\\Theta^2}{T}. \\]\nよって $c=3/20$，$C_V=3Nk_B-\\frac3{20}Nk_B\\Theta^2/T^2=3Nk_B[1-\\frac1{20}(\\Theta/T)^2]$，$\\kappa=1/20$．$E-3Nk_BT\\to0$ は，量子振動子のエネルギーが零点込みで古典値 $k_BT$ に $1/T$ の速さで近づくことを意味し，零点エネルギーは高温で古典的エネルギーからの定数のずれ（$-\\hbar\\omega/2$）とちょうど相殺する．"
+   }
+  ],
+  "idea": {
+   "tex": "デバイ模型の高温展開は $C_V=3Nk_B[1-(\\Theta/T)^2/20]$ で，零点エネルギーを含めると古典極限からの定数オフセットが消える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "デバイ模型",
+   "格子比熱",
+   "零点エネルギー",
+   "高温展開",
+   "フォノン"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "SS-02-012",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -1896,6 +2890,59 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-02-059",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-54",
+  "level": 4,
+  "minutes": 35,
+  "theme": "最近接斥力をもつ格子ボソンのボゴリューボフ分散と不安定性",
+  "topic": "最近接斥力をもつ格子ボソンのボゴリューボフ分散と不安定性",
+  "statement": {
+   "tex": "1 次元格子上のボソン（$[\\hat\\phi_i,\\hat\\phi_j^\\dagger]=\\delta_{ij}$，$\\hat n_i=\\hat\\phi_i^\\dagger\\hat\\phi_i$，$\\hbar=1$）\n\\[ \\hat H=\\sum_i\\left[t(\\hat\\phi_{i+1}^\\dagger-\\hat\\phi_i^\\dagger)(\\hat\\phi_{i+1}-\\hat\\phi_i)-\\mu\\hat n_i+U\\hat\\phi_i^{\\dagger2}\\hat\\phi_i^2+V\\hat n_i\\hat n_{i+1}\\right] \\]\n（$t,U>0$，$U+V>0$，$\\mu>0$）をコヒーレント状態 $|\\{\\phi_i\\}\\rangle$ で近似し，古典ラグランジアン $L=\\sum_ii\\phi_i^*\\dot\\phi_i-\\bar H(\\{\\phi_i\\})$ を用いる．\n\\begin{enumerate}\n\\item $\\bar H$ を書き，一様な定常解の密度 $\\rho=|\\bar\\phi|^2$ を求めよ．\n\\item 一様解のまわりの線形揺らぎの分散 $\\omega_k$ を求め，小さい $k$ での音速 $c$ を求めよ．\n\\item $V>0$ を大きくすると一様解が不安定になる．不安定化する波数と臨界値 $V_c$ を求めよ．$V_c$ が存在するための $\\mu$ の条件も答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\bar H=\\sum_i[t|\\phi_{i+1}-\\phi_i|^2-\\mu|\\phi_i|^2+U|\\phi_i|^4+V|\\phi_i|^2|\\phi_{i+1}|^2]$，$\\rho=\\dfrac{\\mu}{2(U+V)}$．\n(2) $\\omega_k=\\sqrt{\\varepsilon_k\\left[\\varepsilon_k+2\\rho(2U+2V\\cos k)\\right]}$，$\\varepsilon_k=2t(1-\\cos k)$；$c=\\sqrt{2t\\mu}$（$V$ によらない）．\n(3) $k=\\pi$；$V_c=U\\dfrac{\\mu+2t}{\\mu-2t}$，$\\mu>2t$ が必要．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) コヒーレント状態では $\\langle\\hat\\phi_i^\\dagger\\hat\\phi_j\\rangle=\\phi_i^*\\phi_j$，$\\langle\\hat\\phi_i^{\\dagger2}\\hat\\phi_i^2\\rangle=|\\phi_i|^4$，$\\langle\\hat n_i\\hat n_{i+1}\\rangle=|\\phi_i|^2|\\phi_{i+1}|^2$（異なるサイトは独立）なので\n\\[ \\bar H=\\sum_i\\left[t|\\phi_{i+1}-\\phi_i|^2-\\mu|\\phi_i|^2+U|\\phi_i|^4+V|\\phi_i|^2|\\phi_{i+1}|^2\\right]. \\]\n一様解ではホッピング項が 0，1 サイトあたり $-\\mu\\rho+(U+V)\\rho^2$ を最小化して $\\rho=\\mu/2(U+V)$．\n\n(2) 運動方程式 $i\\dot\\phi_i=\\partial\\bar H/\\partial\\phi_i^*$：\n\\[ i\\dot\\phi_i=t(2\\phi_i-\\phi_{i+1}-\\phi_{i-1})-\\mu\\phi_i+2U|\\phi_i|^2\\phi_i+V(|\\phi_{i+1}|^2+|\\phi_{i-1}|^2)\\phi_i. \\]\n$\\phi_i=\\sqrt\\rho+\\delta_i$ とし，$\\delta|\\phi_j|^2=\\sqrt\\rho(\\delta_j+\\delta_j^*)$ を使って線形化すると，$-\\mu+2U\\rho+2V\\rho=0$ により\n\\[ i\\dot\\delta_i=t(2\\delta_i-\\delta_{i+1}-\\delta_{i-1})+2U\\rho(\\delta_i+\\delta_i^*)+V\\rho\\sum_{\\pm}(\\delta_{i\\pm1}+\\delta_{i\\pm1}^*). \\]\nフーリエ変換で $i\\dot\\delta_k=\\varepsilon_k\\delta_k+\\rho v_k(\\delta_k+\\delta_{-k}^*)$，$v_k=2U+2V\\cos k$．$\\delta_k$ と $\\delta_{-k}^*$ の 2 成分系の固有振動数は\n\\[ \\omega_k^2=(\\varepsilon_k+\\rho v_k)^2-(\\rho v_k)^2=\\varepsilon_k(\\varepsilon_k+2\\rho v_k). \\]\n$k\\to0$：$\\varepsilon_k\\simeq tk^2$，$2\\rho v_0=2\\rho(2U+2V)=2\\mu$ より $\\omega_k\\simeq\\sqrt{2t\\mu}\\,|k|$．音速 $c=\\sqrt{2t\\mu}$ は $\\mu$ を固定すると $V$ によらない（$\\rho$ と $v_0$ の変化が打ち消す）．\n\n(3) $\\omega_k^2<0$ になると揺らぎが指数関数的に成長する．$\\varepsilon_k+2\\rho v_k=2t+4\\rho U+\\cos k\\,(4\\rho V-2t)$ は $\\cos k$ の 1 次式で，$4\\rho V>2t$ なら最小は $k=\\pi$．$k=\\pi$ の条件\n\\[ 4t+2\\rho(2U-2V)<0\\iff 2t(U+V)+\\mu(U-V)<0\\iff V(\\mu-2t)>U(\\mu+2t). \\]\n$\\mu>2t$ のとき $V>V_c=U\\frac{\\mu+2t}{\\mu-2t}$ で不安定（$\\mu\\le2t$ では起きない）．不安定モードは $k=\\pi$，すなわち密度が 1 サイトおきに増減する周期 2 の密度波であり，ボゴリューボフ分散の $k=\\pi$ でのソフト化（ロトン的極小）が電荷秩序（超固体的状態）への転移を予告する．"
+   }
+  ],
+  "idea": {
+   "tex": "最近接斥力は v_k=2U+2Vcos k を通じて k=π のボゴリューボフ分散をソフト化させ，音速を変えずに周期2の密度波不安定性を引き起こす．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ボース・ハバード模型",
+   "コヒーレント状態",
+   "ボゴリューボフ分散",
+   "音速",
+   "密度波不安定性",
+   "超固体"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false

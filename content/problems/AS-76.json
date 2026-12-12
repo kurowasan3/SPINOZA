@@ -511,6 +511,1045 @@
   }
  },
  {
+  "id": "AS-03-018",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 2,
+  "minutes": 30,
+  "theme": "スピンダウンと特性年齢・自転限界",
+  "topic": "スピンダウンと特性年齢・自転限界",
+  "statement": {
+   "tex": "あるパルサーの自転周期は $P=0.0893\\ \\mathrm{s}$，周期の増加率は $\\dot P=1.25\\times10^{-13}$ であり，回転エネルギーの損失率（放射の全光度）は $|\\dot E|=6.9\\times10^{29}\\ \\mathrm{W}$ と推定されている．中性子星は質量 $1.4M_\\odot$（$M_\\odot=1.989\\times10^{30}\\ \\mathrm{kg}$）の一様な球とみなし，$G=6.674\\times10^{-11}\\ \\mathrm{N\\,m^2/kg^2}$，$1\\ \\text{年}=3.156\\times10^7\\ \\mathrm{s}$ とする．\n\\begin{enumerate}\n\\item 慣性モーメント $I$ と半径 $R$ を求めよ．\n\\item 減速が磁気双極子放射によるとすると $\\dot E\\propto-\\omega^4$（$\\omega=2\\pi/P$）である．このとき $P\\dot P$ が一定であることを示し，誕生時の周期が現在の周期よりずっと短いと仮定してパルサーの年齢 $\\tau$ を $P,\\dot P$ で表し，数値を求めよ．\n\\item 赤道表面の物体が遠心力で飛び出さない条件から，この星がとりうる最短の自転周期を求めよ（星の変形は無視する）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $I\\approx1.0\\times10^{38}\\ \\mathrm{kg\\,m^2}$，$R\\approx9.5\\ \\mathrm{km}$　(2) $\\tau=P/(2\\dot P)\\approx1.1\\times10^4$ 年　(3) $P_{\\min}=2\\pi\\sqrt{R^3/GM}\\approx0.42\\ \\mathrm{ms}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $E=\\tfrac12I\\omega^2=2\\pi^2I/P^2$ より $\\dot E=-4\\pi^2I\\dot P/P^3$．よって\n\\[ I=\\frac{|\\dot E|P^3}{4\\pi^2\\dot P}=\\frac{6.9\\times10^{29}\\times(0.0893)^3}{4\\pi^2\\times1.25\\times10^{-13}}\\approx1.0\\times10^{38}\\ \\mathrm{kg\\,m^2}. \\]\n$I=\\tfrac25MR^2$，$M=2.78\\times10^{30}\\ \\mathrm{kg}$ から $R=\\sqrt{5I/2M}\\approx9.5\\times10^3\\ \\mathrm{m}$．\n\n(2) $I\\omega\\dot\\omega=-K\\omega^4$ より $\\dot\\omega=-(K/I)\\omega^3$．$\\omega=2\\pi/P$ を代入すると $\\dot\\omega=-2\\pi\\dot P/P^2$ なので $\\dot P=\\dfrac{4\\pi^2K}{I}\\dfrac1P$，すなわち $P\\dot P=\\dfrac{4\\pi^2K}{I}=$ 一定．\n$\\dfrac{d}{dt}(P^2)=2P\\dot P=$ 一定 なので $P^2-P_0^2=2P\\dot P\\,\\tau$．$P_0\\ll P$ なら\n\\[ \\tau=\\frac{P}{2\\dot P}=\\frac{0.0893}{2.5\\times10^{-13}}\\ \\mathrm{s}\\approx3.6\\times10^{11}\\ \\mathrm{s}\\approx1.1\\times10^{4}\\ \\text{年}. \\]\n\n(3) 赤道上の質点が星の重力で円運動を保つ条件 $\\omega^2R\\le GM/R^2$．よって\n\\[ P_{\\min}=2\\pi\\sqrt{\\frac{R^3}{GM}}=2\\pi\\sqrt{\\frac{(9.45\\times10^3)^3}{6.674\\times10^{-11}\\times2.78\\times10^{30}}}\\approx4.2\\times10^{-4}\\ \\mathrm{s}. \\]\n現在の周期はこれより 200 倍以上長く，回転は安定である．"
+   }
+  ],
+  "idea": {
+   "tex": "観測量 P, Ṗ, Ė から慣性モーメントを逆算し，制動則 Ė∝ω⁴ から特性年齢 P/2Ṗ を導く．さらに自転の上限をケプラー条件から出す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "中性子星",
+   "パルサー",
+   "慣性モーメント",
+   "回転エネルギー",
+   "特性年齢"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-019",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 2,
+  "minutes": 25,
+  "theme": "クエーサーの降着率・エディントン質量・成長時間",
+  "topic": "クエーサーの降着率・エディントン質量・成長時間",
+  "statement": {
+   "tex": "放射光度 $L=1.0\\times10^{41}$ W のクエーサーが，ブラックホールへの降着で光っているとする．降着した静止質量エネルギーのうち割合 $\\eta=0.1$ が放射に変わるとする．$G=6.67\\times10^{-11}$ SI，$c=3.0\\times10^8$ m/s，陽子質量 $m_p=1.673\\times10^{-27}$ kg，トムソン断面積 $\\sigma_T=6.652\\times10^{-29}\\ \\mathrm{m^2}$，太陽質量 $M_\\odot=2.0\\times10^{30}$ kg，1年 $=3.156\\times10^7$ s．\n\\begin{enumerate}\n\\item 必要な質量降着率を $M_\\odot$/年で求めよ．\n\\item 電離水素への放射圧が重力を超えないこと（エディントン限界 $L\\le L_{\\rm Edd}=4\\pi GMm_pc/\\sigma_T$）から，ブラックホール質量の下限を求めよ．\n\\item ブラックホールが常にエディントン光度で輝き，降着物質のうち $1-\\eta$ が質量として増えるとき，質量は指数関数的に増える．その e 倍時間を求め，$10M_\\odot$ の種から $10^9M_\\odot$ に育つのに必要な時間を見積もれ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 約 $1.8\\times10^2\\ M_\\odot$/年\n(2) $M\\ge7.9\\times10^9M_\\odot$\n(3) $t_S=\\dfrac{\\eta c\\sigma_T}{4\\pi Gm_p(1-\\eta)}\\approx5.0\\times10^7$ 年，所要時間 $\\approx9.2\\times10^8$ 年"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $L=\\eta\\dot M c^2$ より $\\dot M=\\frac{L}{\\eta c^2}=\\frac{10^{41}}{0.1\\times9\\times10^{16}}=1.11\\times10^{25}$ kg/s．$\\times3.156\\times10^7/2\\times10^{30}\\approx1.75\\times10^2\\ M_\\odot$/年．\n(2) $M\\ge\\frac{L\\sigma_T}{4\\pi Gm_pc}=\\frac{10^{41}\\times6.652\\times10^{-29}}{4\\pi\\times6.67\\times10^{-11}\\times1.673\\times10^{-27}\\times3\\times10^8}=1.58\\times10^{40}$ kg $\\approx7.9\\times10^9M_\\odot$．\n(3) $L_{\\rm Edd}=\\eta\\dot M_{\\rm acc}c^2$，$\\dot M=(1-\\eta)\\dot M_{\\rm acc}=\\frac{1-\\eta}{\\eta c^2}\\frac{4\\pi Gm_pc}{\\sigma_T}M$ より $M\\propto e^{t/t_S}$，\n\\[ t_S=\\frac{\\eta c\\sigma_T}{4\\pi Gm_p(1-\\eta)}\\approx1.58\\times10^{15}\\ \\mathrm s\\approx5.0\\times10^7\\ \\text{年}. \\]\n$10M_\\odot\\to10^9M_\\odot$ は $\\ln10^8=18.4$ 回の e 倍なので $t\\approx18.4\\times5.0\\times10^7\\approx9.2\\times10^8$ 年．宇宙年齢の初期に巨大ブラックホールが存在するには，ほぼ連続的なエディントン降着か重い種が必要になる．"
+   }
+  ],
+  "idea": {
+   "tex": "$E=mc^2$ による質量流量の見積もりを，放射圧の上限（エディントン限界）と組み合わせて質量下限と成長時間（サルピーター時間）まで発展させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "エディントン限界",
+   "降着",
+   "クエーサー",
+   "質量エネルギー等価",
+   "ブラックホール"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-020",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 2,
+  "minutes": 20,
+  "theme": "衝突速さから中性子星半径を決める逆問題",
+  "topic": "衝突速さから中性子星半径を決める逆問題",
+  "statement": {
+   "tex": "非回転の中性子星（質量 $1.40M_\\odot$，外部はシュワルツシルト時空）に，無限遠で静止していたガスが自由落下して表面に衝突する．表面に静止した観測者が測った衝突速さがちょうど $c/2$ であった．$GM_\\odot/c^2=1.477\\ \\mathrm{km}$，核子の静止エネルギーを $938.3\\ \\mathrm{MeV}$ とする．\n\\begin{enumerate}\n\\item 星の半径 $R$（円周を $2\\pi$ で割った半径）を $GM/c^2$ の倍数と km で求めよ．\n\\item 表面観測者が測る，核子1個あたりの衝突時の運動エネルギーを MeV で求めよ．\n\\item この運動エネルギーがすべて表面で熱化され光として放出されるとき，無限遠で受け取るエネルギー（核子1個あたり）を MeV で求め，ニュートン力学の $GMm/R$ と比べよ．また，遠方の観測者がシュワルツシルト座標時間で測る衝突時の速さ $|dr/dt|$ を $c$ 単位で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R=8GM/c^2\\approx16.5\\ \\mathrm{km}$．\n(2) $(2/\\sqrt3-1)\\times938.3\\approx145\\ \\mathrm{MeV}$．\n(3) $\\big(1-\\sqrt{3/4}\\big)\\times938.3\\approx126\\ \\mathrm{MeV}$（ニュートン値 $938.3/8\\approx117\\ \\mathrm{MeV}$ より大きい）．$|dr/dt|=0.375c$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$G=c=1$ とする．無限遠静止からの落下では $E/m=1$，表面観測者が測る局所ローレンツ因子は $\\gamma=1/\\sqrt{1-2M/R}$，したがって $v_{\\rm sh}=\\sqrt{2M/R}$．\n(1) $\\sqrt{2M/R}=1/2$ より $2M/R=1/4$，$R=8M$．$M=1.40\\times1.477=2.068\\ \\mathrm{km}$ なので $R=16.5\\ \\mathrm{km}$．\n(2) $\\gamma=1/\\sqrt{1-1/4}=2/\\sqrt3$．運動エネルギー $(\\gamma-1)m_Nc^2=0.1547\\times938.3\\approx145.2\\ \\mathrm{MeV}$．\n(3) 表面で放たれた光は無限遠で因子 $\\sqrt{1-2M/R}=\\sqrt3/2$ だけ赤方偏移する：\n\\[ (\\gamma-1)m\\sqrt{1-2M/R}=m\\big(1-\\sqrt{1-2M/R}\\big)=\\Big(1-\\frac{\\sqrt3}{2}\\Big)\\times938.3\\approx125.7\\ \\mathrm{MeV}. \\]\nニュートン力学では $GMm/R=m/8\\approx117.3\\ \\mathrm{MeV}$．$1-\\sqrt{1-y}>y/2$（$y=2M/R$）なので相対論的値の方が大きい．\n座標速さは $|dr/dt|=(1-2M/R)v_{\\rm sh}=\\dfrac34\\cdot\\dfrac12=0.375$．局所速さ $0.5$ との差は遠方の時計とのずれと動径距離の伸びによる．"
+   }
+  ],
+  "idea": {
+   "tex": "局所衝突速さから R/M を逆算し，局所運動エネルギー・無限遠で受けるエネルギー・ニュートン近似の3つを比較する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "中性子星",
+   "降着",
+   "重力赤方偏移",
+   "シュワルツシルト計量",
+   "逆問題"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 2,
+  "minutes": 25,
+  "theme": "降着する白色矮星とチャンドラセカール質量",
+  "topic": "降着する白色矮星とチャンドラセカール質量",
+  "statement": {
+   "tex": "伴星からガスを降着し続ける白色矮星を考える．チャンドラセカール質量は電子1個あたりの平均核子数 $\\mu_e$ を用いて $M_{\\rm Ch}=5.83\\,\\mu_e^{-2}M_\\odot$ と表されるとする．\n\\begin{enumerate}\n\\item 炭素・酸素からなる白色矮星と，${}^{56}\\mathrm{Fe}$ からなる核のそれぞれについて $\\mu_e$ と $M_{\\rm Ch}$ を求めよ．\n\\item 質量 $1.0M_\\odot$ の炭素・酸素白色矮星が $10^{-7}M_\\odot/\\mathrm{yr}$ で降着し，その $30\\%$ だけが星に留まるとき，$M_{\\rm Ch}$ に達するまでの時間を求めよ．\n\\item 電子のフェルミ運動量が $m_ec$ に等しくなる質量密度を $\\mu_e=2$ について求めよ（$\\mathrm{g\\,cm^{-3}}$）．電子が相対論的になると質量の上限が生じる理由を，縮退圧と重力の $R$ 依存性から説明し，上限を超えた後に何が起こるかを述べよ．\n\\end{enumerate}\n$\\hbar=1.055\\times10^{-34}\\,\\mathrm{J\\,s}$，$m_e=9.109\\times10^{-31}\\,\\mathrm{kg}$，$m_u=1.661\\times10^{-27}\\,\\mathrm{kg}$，$c=2.998\\times10^8\\,\\mathrm{m/s}$．"
+  },
+  "answer": {
+   "tex": "(1) C/O：$\\mu_e=2$，$M_{\\rm Ch}\\approx1.46M_\\odot$；Fe：$\\mu_e=56/26$，$M_{\\rm Ch}\\approx1.26M_\\odot$　(2) $\\approx1.5\\times10^7\\,\\mathrm{yr}$　(3) $\\rho\\approx2.0\\times10^6\\,\\mathrm{g\\,cm^{-3}}$．相対論的縮退圧のエネルギーは重力と同じ $1/R$ 依存性となり，収縮で圧力が勝てなくなる．超えると炭素爆燃（Ia型超新星）か電子捕獲崩壊で中性子星になる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ${}^{12}\\mathrm{C}$，${}^{16}\\mathrm{O}$ はともに核子数＝陽子数の2倍なので $\\mu_e=2$，$M_{\\rm Ch}=5.83/4=1.46M_\\odot$．${}^{56}\\mathrm{Fe}$ は $\\mu_e=56/26=2.154$，$M_{\\rm Ch}=5.83/4.64=1.26M_\\odot$．中性子過剰な組成ほど電子1個が支える質量が大きく，上限は下がる．\n(2) 必要な質量増加は $1.457-1.0=0.457M_\\odot$，実効降着率 $3\\times10^{-8}M_\\odot/\\mathrm{yr}$ なので $t=0.457/(3\\times10^{-8})\\,\\mathrm{yr}\\approx1.5\\times10^{7}\\,\\mathrm{yr}$．\n(3) $p_F=\\hbar(3\\pi^2n_e)^{1/3}=m_ec$ より $n_e=\\frac{1}{3\\pi^2}\\left(\\frac{m_ec}{\\hbar}\\right)^3=5.87\\times10^{35}\\,\\mathrm{m^{-3}}$．$\\rho=\\mu_em_un_e=2\\times1.661\\times10^{-27}\\times5.87\\times10^{35}\\,\\mathrm{kg/m^3}=1.95\\times10^{9}\\,\\mathrm{kg/m^3}\\approx2.0\\times10^{6}\\,\\mathrm{g\\,cm^{-3}}$．\n非相対論的縮退では電子1個のエネルギーが $p_F^2\\propto n^{2/3}\\propto R^{-2}$ なので，収縮すると縮退エネルギーが重力（$\\propto R^{-1}$）より速く増え，平衡半径が必ず存在する（$R\\propto M^{-1/3}$）．質量が増えて密度が上がり電子が相対論的になると，電子のエネルギーは $p_Fc\\propto n^{1/3}\\propto R^{-1}$ となり重力と同じ $R$ 依存性になる．このとき全エネルギーは $(\\text{定数})\\times N^{4/3}/R-(\\text{定数})\\times N^2/R$ で，$N$ が臨界値を超えると収縮しても圧力が勝てない．これがチャンドラセカール質量である．\n上限に近づくと，炭素・酸素白色矮星では中心で炭素の暴走核燃焼が起こりIa型超新星として星全体が吹き飛ぶか，（O-Ne-Mg組成などで）電子捕獲により圧力を失って崩壊し中性子星（半径 $\\sim10\\,\\mathrm{km}$）になる．"
+   }
+  ],
+  "idea": {
+   "tex": "チャンドラセカール質量の組成依存性と，電子が相対論的になる密度から質量上限が生じる仕組みを定量的に追う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "白色矮星",
+   "チャンドラセカール質量",
+   "降着",
+   "電子縮退",
+   "Ia型超新星"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-022",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 2,
+  "minutes": 20,
+  "theme": "冷たい触媒化物質と中性子化",
+  "topic": "冷たい触媒化物質と中性子化",
+  "statement": {
+   "tex": "十分に時間が経って冷え切り，核反応的にも最低エネルギー状態に達した物質（「冷たい触媒化物質」）を考える．\n\\begin{enumerate}\n\\item 重力で束縛された天体の最終状態を調べるとき，温度ゼロの物質を考えることの利点を述べよ．また，質量密度 $\\rho=10^6\\,\\mathrm{g\\,cm^{-3}}$，$\\mu_e=2$ の物質中の電子のフェルミ運動エネルギーを求め，温度 $10^7\\,\\mathrm{K}$ の熱エネルギー $k_BT$ と比べよ．\n\\item 純水素の冷たい物質を圧縮していくと，ある密度以上で $e^-+p\\to n+\\nu_e$ が起こり電子が陽子に捕獲される．電子の全エネルギー（静止エネルギー込み）のフェルミ準位が $(m_n-m_p)c^2=1.293\\,\\mathrm{MeV}$ に達する質量密度を求めよ（ニュートリノは逃げ去るとし，陽子・中性子の運動エネルギーは無視する）．\n\\end{enumerate}\n$\\hbar c=197.3\\,\\mathrm{MeV\\,fm}$，$m_ec^2=0.511\\,\\mathrm{MeV}$，$m_u=1.661\\times10^{-24}\\,\\mathrm{g}$，$k_B=8.617\\times10^{-5}\\,\\mathrm{eV/K}$．"
+  },
+  "answer": {
+   "tex": "(1) 最終状態が組成・熱履歴によらず一意に決まる（状態方程式が $\\rho$ だけの関数）．$E_F^{\\rm kin}\\approx0.14\\,\\mathrm{MeV}$ で $k_BT\\approx0.86\\,\\mathrm{keV}$ の約170倍．　(2) $\\rho\\approx1.2\\times10^7\\,\\mathrm{g\\,cm^{-3}}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 熱く進化中の星の構造は温度分布・組成・履歴に依存するが，冷え切って化学（核）平衡に達した物質では圧力が密度だけで決まり（$T=0$ のバロトロピック状態方程式），天体の平衡構造が中心密度という1パラメータで一意に決まる．したがって「星の最終状態はどうなるか」「質量に上限はあるか」を普遍的に論じられる．\n$n_e=\\rho/(\\mu_em_u)=10^6/(2\\times1.661\\times10^{-24})\\,\\mathrm{cm^{-3}}=3.01\\times10^{29}\\,\\mathrm{cm^{-3}}=3.01\\times10^{-10}\\,\\mathrm{fm^{-3}}$．$p_Fc=\\hbar c(3\\pi^2n_e)^{1/3}=197.3\\times(8.91\\times10^{-9})^{1/3}\\,\\mathrm{MeV}=0.409\\,\\mathrm{MeV}$．\n運動エネルギー $\\sqrt{(p_Fc)^2+(m_ec^2)^2}-m_ec^2=\\sqrt{0.409^2+0.511^2}-0.511=0.144\\,\\mathrm{MeV}$．$k_BT=8.617\\times10^{-5}\\times10^7\\,\\mathrm{eV}=0.86\\,\\mathrm{keV}$ なので $E_F\\gg k_BT$，縮退しており温度ゼロ近似がよい．\n(2) $\\sqrt{(p_Fc)^2+(m_ec^2)^2}=1.293\\,\\mathrm{MeV}$ より $p_Fc=\\sqrt{1.293^2-0.511^2}=1.188\\,\\mathrm{MeV}$．$n_e=\\frac{(p_Fc/\\hbar c)^3}{3\\pi^2}=\\frac{(6.02\\times10^{-3}\\,\\mathrm{fm^{-1}})^3}{29.6}=7.37\\times10^{-9}\\,\\mathrm{fm^{-3}}=7.37\\times10^{30}\\,\\mathrm{cm^{-3}}$．\n水素では $\\mu_e=1$（陽子1個あたり電子1個）なので $\\rho=n_em_p\\approx7.37\\times10^{30}\\times1.67\\times10^{-24}\\approx1.2\\times10^{7}\\,\\mathrm{g\\,cm^{-3}}$．これより高密度では電子が陽子に吸収され，物質は中性子に富んでいく（縮退圧を担う電子が減るため星の支えが弱まる）．"
+   }
+  ],
+  "idea": {
+   "tex": "温度ゼロの物質は状態方程式が一意で最終状態を論じやすいこと，電子のフェルミエネルギーが中性子・陽子質量差を超える密度で中性子化が起こることを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "縮退",
+   "フェルミエネルギー",
+   "中性子化",
+   "電子捕獲",
+   "状態方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-023",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 2,
+  "minutes": 30,
+  "theme": "白色矮星の冷却と初期条件の忘却",
+  "topic": "白色矮星の冷却と初期条件の忘却",
+  "statement": {
+   "tex": "質量 $M=0.6M_\\odot$，半径 $R=0.01R_\\odot$ の炭素白色矮星を考える．熱容量はイオンのみで $C=\\frac32Nk$（$N=M/(12m_u)$）とし，全体が一様温度 $T$ で，表面から $L=4\\pi R^2\\sigma T^4$ で放射すると仮定する（$M_\\odot=1.99\\times10^{30}\\ \\mathrm{kg}$，$R_\\odot=6.96\\times10^8\\ \\mathrm{m}$）．\n\\begin{enumerate}\n\\item $T(t)$ を初期温度 $T_0$ を用いて求めよ．\n\\item $10^{10}$ 年後の温度を $T_0=10^9\\ \\mathrm{K}$ と $T_0=10^8\\ \\mathrm{K}$ について求め，結果を論じよ．\n\\item 実際には縮退した内部の温度 $T_c$ は表面温度よりずっと高く，光度は外層の不透明度で決まって $L=KT_c^{7/2}$（$K$ は定数）となる．十分時間が経ったとき年齢 $t$ と $L$ の関係を求め，光度が10分の1になるのに年齢が何倍になる必要があるか答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T=(T_0^{-3}+3\\beta t)^{-1/3}$，$\\beta=4\\pi R^2\\sigma/C$．　(2) どちらも約 $340\\ \\mathrm{K}$（初期温度によらない）；実際の白色矮星（数千K）よりはるかに冷たく，仮定が非現実的．　(3) $t\\propto L^{-5/7}$，約 5.2 倍"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $C\\,dT/dt=-4\\pi R^2\\sigma T^4$ より $d(T^{-3})/dt=3\\beta$，$T(t)=(T_0^{-3}+3\\beta t)^{-1/3}$．\n\\\\(2) $N=0.6\\times1.99\\times10^{30}/(12\\times1.66\\times10^{-27})=6.0\\times10^{55}$，$C=1.24\\times10^{33}\\ \\mathrm{J/K}$，$R=6.96\\times10^6\\ \\mathrm m$，$\\beta=4\\pi R^2\\sigma/C=2.8\\times10^{-26}\\ \\mathrm{K^{-3}s^{-1}}$．$t=3.16\\times10^{17}\\ \\mathrm s$ で $3\\beta t=2.6\\times10^{-8}\\ \\mathrm{K^{-3}}\\gg T_0^{-3}$（$10^{-27}$ や $10^{-24}$）なので $T\\approx(3\\beta t)^{-1/3}\\approx3.4\\times10^2\\ \\mathrm K$．初期温度はすぐに忘れられる（$T^{-3}$ が時間に比例して増えるため）．しかし実際の古い白色矮星の表面温度は数千 K で，このモデルは冷えすぎる：内部全体が表面温度で放射するという仮定が誤りで，非縮退の外層が断熱材として働き放射を大きく抑えている．\n\\\\(3) $C\\,dT_c/dt=-KT_c^{7/2}$ より $T_c^{-5/2}=T_{c0}^{-5/2}+\\frac{5K}{2C}t\\approx\\frac{5K}{2C}t$．$T_c=(L/K)^{2/7}$ を代入して $t=\\frac{2C}{5K}(L/K)^{-5/7}\\propto L^{-5/7}$．光度 1/10 には年齢 $10^{5/7}\\approx5.2$ 倍が必要．"
+   }
+  ],
+  "idea": {
+   "tex": "冷却則 dT/dt∝−T^n は初期条件を忘れる冷却時計を与えるが，表面放射モデルは冷えすぎ，外層の断熱を入れた Mestel 則 t∝L^{−5/7} が必要になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "白色矮星",
+   "冷却",
+   "Mestel理論",
+   "熱容量",
+   "冷却年代"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-024",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 2,
+  "minutes": 25,
+  "theme": "中性子星の破壊自転とロッシュ模型",
+  "topic": "中性子星の破壊自転とロッシュ模型",
+  "statement": {
+   "tex": "質量 $M=1.4M_\\odot$ の中性子星の最大自転速度を考える（$G=6.67\\times10^{-11}$ SI，$M_\\odot=1.99\\times10^{30}\\ \\mathrm{kg}$）．\n\\begin{enumerate}\n\\item 球形を保つとして赤道上で遠心力と重力がつり合う条件を用い，自転周波数 $716\\ \\mathrm{Hz}$ のパルサーが存在することから，半径 $R$ の上限を求めよ．\n\\item 実際には高速自転で赤道が膨らむ．質量が中心に集中しているとみなすロッシュ模型では，表面は有効ポテンシャル $\\Phi=-GM/r-\\frac12\\omega^2r^2\\sin^2\\theta$ の等ポテンシャル面である．破壊限界（赤道で遠心力と重力がつり合う）での赤道半径 $R_e$ と極半径 $R_p$ の比を求め，限界角速度を $R_p$ で表せ．\n\\item 極半径 $R_p=12\\ \\mathrm{km}$ のとき，(2) の模型での最小周期を (1) の素朴な模型（$R=12\\ \\mathrm{km}$）と比べよ．また $716\\ \\mathrm{Hz}$ から得られる $R_p$ の上限を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R<(GM/\\omega^2)^{1/3}\\approx21\\ \\mathrm{km}$．　(2) $R_e=\\frac32R_p$，$\\omega_{\\rm crit}=\\sqrt{8GM/(27R_p^3)}$．　(3) ロッシュ模型 $1.11\\ \\mathrm{ms}$，素朴な模型 $0.61\\ \\mathrm{ms}$；$R_p<14.0\\ \\mathrm{km}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\omega^2R<GM/R^2$ より $R<(GM/\\omega^2)^{1/3}$．$\\omega=2\\pi\\times716=4.50\\times10^3\\ \\mathrm{s^{-1}}$，$GM=1.86\\times10^{20}$ で $R<20.9\\ \\mathrm{km}$．\n\\\\(2) 極（$\\theta=0$）と赤道で $\\Phi$ が等しい：$-\\frac{GM}{R_p}=-\\frac{GM}{R_e}-\\frac12\\omega^2R_e^2$．破壊限界 $\\omega^2=GM/R_e^3$ を代入すると $\\frac{GM}{R_p}=\\frac{3}{2}\\frac{GM}{R_e}$，$R_e=\\frac32R_p$．よって\n\\[ \\omega_{\\rm crit}=\\sqrt{\\frac{GM}{R_e^3}}=\\sqrt{\\frac{8GM}{27R_p^3}}. \\]\n\\\\(3) $R_p=12\\ \\mathrm{km}$：$P_{\\min}=2\\pi/\\omega_{\\rm crit}=1.11\\ \\mathrm{ms}$．素朴な模型 $2\\pi\\sqrt{R^3/GM}=0.61\\ \\mathrm{ms}$．赤道の膨らみにより限界周期は $(3/2)^{3/2}=1.84$ 倍長くなる．$716\\ \\mathrm{Hz}$ の存在から $R_p<(8GM/27\\omega^2)^{1/3}=\\frac23\\times20.9=14.0\\ \\mathrm{km}$ となり，制限が強まる．"
+   }
+  ],
+  "idea": {
+   "tex": "破壊自転の条件は赤道の膨らみ（ロッシュ模型で R_e=3R_p/2）を入れると大きく変わり，最速パルサーから半径への制限が強まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "中性子星",
+   "パルサー",
+   "破壊自転",
+   "ロッシュ模型",
+   "等ポテンシャル面"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-025",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ブレーキング指数と初期周期",
+  "topic": "ブレーキング指数と初期周期",
+  "statement": {
+   "tex": "パルサーの自転周波数 $\\nu$ が $\\dot\\nu=-K\\nu^n$（$K$ 一定，$n$ はブレーキング指数）に従って減速する．\n\\begin{enumerate}\n\\item 誕生時の周期を $P_0$ とするとき，現在の周期 $P$ と周期変化率 $\\dot P$ から年齢が\n\\[ t=\\frac{P}{(n-1)\\dot P}\\left[1-\\left(\\frac{P_0}{P}\\right)^{n-1}\\right] \\]\nとなることを示せ．\n\\item あるパルサーは $P=33\\ \\mathrm{ms}$，$\\dot P=4.2\\times10^{-13}$，$n=2.5$ で，誕生から 952 年経っていることが歴史記録から分かっている．特性年齢 $P/[(n-1)\\dot P]$ と，誕生時の周期 $P_0$ を求めよ．\n\\item 慣性モーメント $I=1.0\\times10^{38}\\ \\mathrm{kg\\,m^2}$ として，回転エネルギーの損失率を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) 特性年齢 約 1660 年，$P_0\\approx19\\ \\mathrm{ms}$．　(3) 約 $4.6\\times10^{31}\\ \\mathrm W$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $P=1/\\nu$ より $\\dot P=-\\dot\\nu/\\nu^2=KP^{2-n}$，すなわち $P^{n-2}\\dot P=K$ は一定．$P^{n-2}dP=K\\,dt$ を $P_0$ から $P$ まで積分して $\\frac{P^{n-1}-P_0^{n-1}}{n-1}=Kt$．$K=P^{n-2}\\dot P$ を代入すると\n\\[ t=\\frac{P}{(n-1)\\dot P}\\left[1-\\left(\\frac{P_0}{P}\\right)^{n-1}\\right]. \\]\n\\\\(2) $\\tau=\\frac{0.033}{1.5\\times4.2\\times10^{-13}}=5.24\\times10^{10}\\ \\mathrm s=1.66\\times10^3$ 年．$1-(P_0/P)^{1.5}=952/1660=0.574$ より $(P_0/P)^{1.5}=0.426$，$P_0=33\\times0.426^{2/3}=18.7\\ \\mathrm{ms}$．特性年齢が真の年齢より長いのは，誕生時の周期が現在の周期に比べ無視できないためである．\n\\\\(3) $\\dot E=I\\omega\\dot\\omega$，$\\omega=2\\pi/P$ より $|\\dot E|=4\\pi^2I\\dot P/P^3=\\frac{4\\pi^2\\times10^{38}\\times4.2\\times10^{-13}}{(0.033)^3}=4.6\\times10^{31}\\ \\mathrm W$．"
+   }
+  ],
+  "idea": {
+   "tex": "特性年齢と真の年齢のずれから，ブレーキング指数を用いてパルサーの誕生時周期を逆算する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "パルサー",
+   "スピンダウン",
+   "ブレーキング指数",
+   "特性年齢",
+   "回転エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-026",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 2,
+  "minutes": 25,
+  "theme": "重力崩壊のエネルギーとニュートリノ数",
+  "topic": "重力崩壊のエネルギーとニュートリノ数",
+  "statement": {
+   "tex": "質量 $1.4M_\\odot$ の縮退コア（半径 $6400\\ \\mathrm{km}$）が重力崩壊して半径 $10\\ \\mathrm{km}$ の中性子星になる．どちらも一様密度球とみなし，ニュートン重力で考える（$M_\\odot=1.99\\times10^{30}\\ \\mathrm{kg}$）．\n\\begin{enumerate}\n\\item 解放される重力エネルギーを求め，中性子星の静止質量エネルギーに対する割合を求めよ．\n\\item そのうち 99\\% が平均エネルギー $12\\ \\mathrm{MeV}$ のニュートリノで運び去られるとして，放出ニュートリノ数を求めよ．これを電子捕獲 $p+e^-\\to n+\\nu_e$ のみで作られうるニュートリノ数（コア中の陽子数，核子の半分が陽子とする）と比べ，何が言えるか述べよ．\n\\item 距離 $50\\ \\mathrm{kpc}$ でこの崩壊が起きたとき，地球でのニュートリノのフルエンス（単位面積あたりの個数）を $\\mathrm{cm^{-2}}$ 単位で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E\\approx3.1\\times10^{46}\\ \\mathrm J$，静止質量エネルギーの約12\\%．　(2) $N_\\nu\\approx1.6\\times10^{58}$；陽子数 $8.4\\times10^{56}$ の約20倍で，大部分は熱的に生成された全フレーバーのニュートリノ対．　(3) 約 $5\\times10^{10}\\ \\mathrm{cm^{-2}}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $E=\\frac35GM^2\\left(\\frac1{R_{ns}}-\\frac1{R_{wd}}\\right)$．$M=2.79\\times10^{30}\\ \\mathrm{kg}$ で $\\frac35GM^2=3.11\\times10^{50}\\ \\mathrm{J\\,m}$，$1/R_{ns}-1/R_{wd}=10^{-4}-1.6\\times10^{-7}\\ \\mathrm{m^{-1}}$ より $E=3.1\\times10^{46}\\ \\mathrm J\\ (3.1\\times10^{53}\\ \\mathrm{erg})$．$Mc^2=2.5\\times10^{47}\\ \\mathrm J$ なので割合は $0.12$．10\\%を超えるのでニュートン近似は定性的にしか正しくない．\n\\\\(2) $N_\\nu=0.99E/(12\\ \\mathrm{MeV})=0.99\\times3.1\\times10^{46}/1.92\\times10^{-12}=1.6\\times10^{58}$．陽子数 $M/(2m_u)=8.4\\times10^{56}$ で，電子捕獲で作られるのは高々これだけ．$N_\\nu$ はその約20倍なので，エネルギーの大部分は高温の原始中性子星から熱的に対生成された $\\nu\\bar\\nu$（全フレーバー）が運ぶ．\n\\\\(3) $50\\ \\mathrm{kpc}=1.54\\times10^{21}\\ \\mathrm m$，$N_\\nu/(4\\pi D^2)=5.3\\times10^{14}\\ \\mathrm{m^{-2}}=5.3\\times10^{10}\\ \\mathrm{cm^{-2}}$．"
+   }
+  ],
+  "idea": {
+   "tex": "崩壊エネルギーをニュートリノ数に換算すると，中性子化だけでは説明できず熱的対生成が主であることが分かる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "超新星",
+   "重力崩壊",
+   "中性子星",
+   "ニュートリノ",
+   "結合エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-027",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 2,
+  "minutes": 25,
+  "theme": "X線バーストのα比と再帰時間",
+  "topic": "X線バーストのα比と再帰時間",
+  "statement": {
+   "tex": "質量 $M=1.4M_\\odot$，半径 $R=10\\,\\mathrm{km}$ の中性子星が，伴星からのガスを一定の降着率 $\\dot M$ で受け取っている．降着したガスは表面に一様に積もり，柱密度（単位面積あたりの質量）が $y_{\\rm ign}$ に達すると表面全体で熱核暴走を起こし，積もった燃料の静止質量エネルギーの割合 $\\varepsilon$ を短時間に放出する（X線バースト）．バーストとバーストの間は，降着で解放される重力エネルギーが持続放射として出ている．$GM_\\odot/c^2=1.477\\,\\mathrm{km}$，トムソン断面積 $\\sigma_T=6.65\\times10^{-25}\\,\\mathrm{cm^2}$，エディントン光度 $L_{\\rm Edd}=4\\pi GMm_pc/\\sigma_T$ を用いよ．\n\\begin{enumerate}\n\\item あるバーストから次のバーストまでに持続放射で出るエネルギーと，次のバーストで出るエネルギーの比 $\\alpha$ が $\\dot M$ にも $y_{\\rm ign}$ にもよらないことを示し，$\\varepsilon=3\\times10^{-3}$ のときの値を求めよ．\n\\item バーストのピークで光度が $L_{\\rm Edd}$ に達し，中性子星の全表面から黒体放射しているとする．表面温度 $T$ と $kT$（keV 単位）を求めよ．\n\\item 持続光度が $0.01L_{\\rm Edd}$，$y_{\\rm ign}=1.0\\times10^8\\,\\mathrm{g\\,cm^{-2}}$ のとき，バーストの再帰時間を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\alpha=GM/(\\varepsilon Rc^2)\\approx 69$　(2) $T\\approx2.2\\times10^7\\,\\mathrm{K}$，$kT\\approx1.9\\,\\mathrm{keV}$　(3) $\\approx1.3\\times10^5\\,\\mathrm{s}\\approx37$ 時間"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 再帰時間を $t_{\\rm rec}$ とすると，その間に降着する質量は $\\Delta M=\\dot M t_{\\rm rec}=4\\pi R^2 y_{\\rm ign}$．持続放射のエネルギーは $E_{\\rm pers}=\\dfrac{GM}{R}\\Delta M$，バーストのエネルギーは $E_{\\rm burst}=\\varepsilon\\Delta Mc^2$．したがって\n\\[ \\alpha=\\frac{E_{\\rm pers}}{E_{\\rm burst}}=\\frac{GM}{\\varepsilon Rc^2} \\]\nで，$\\Delta M$（すなわち $\\dot M$，$y_{\\rm ign}$）は約分されて消える．$GM/c^2=1.4\\times1.477=2.068\\,\\mathrm{km}$ より $GM/(Rc^2)=0.207$，$\\alpha=0.207/0.003\\approx69$．（降着の重力エネルギー 1 g あたり $\\sim0.2c^2$ に比べ核燃焼は $\\sim0.003c^2$ と小さいので，バーストは持続放射の総量より 2 桁ほど小さい．）\n\n(2) $L_{\\rm Edd}=4\\pi GMm_pc/\\sigma_T=1.76\\times10^{38}\\,\\mathrm{erg\\,s^{-1}}$．$L=4\\pi R^2\\sigma_{\\rm SB}T^4$ より\n\\[ T=\\left(\\frac{L_{\\rm Edd}}{4\\pi R^2\\sigma_{\\rm SB}}\\right)^{1/4}=\\left(\\frac{1.76\\times10^{38}}{4\\pi\\times10^{12}\\times5.67\\times10^{-5}}\\right)^{1/4}\\approx2.2\\times10^7\\,\\mathrm{K}, \\]\n$kT\\approx1.9\\,\\mathrm{keV}$．Wien の変位則でピーク波長は $\\sim1.3\\,\\text{Å}$ で X 線領域にある．\n\n(3) $L_{\\rm pers}=GM\\dot M/R=0.01L_{\\rm Edd}$ より $\\dot M=0.01L_{\\rm Edd}R/(GM)=9.5\\times10^{15}\\,\\mathrm{g\\,s^{-1}}$（$1.5\\times10^{-10}M_\\odot/\\mathrm{yr}$）．\n\\[ t_{\\rm rec}=\\frac{4\\pi R^2y_{\\rm ign}}{\\dot M}=\\frac{4\\pi\\times10^{12}\\times10^8}{9.5\\times10^{15}}\\approx1.3\\times10^5\\,\\mathrm{s}\\approx37\\,\\text{時間}. \\]"
+   }
+  ],
+  "idea": {
+   "tex": "バーストの燃料も持続放射も同じ降着物質から来るので，両エネルギーの比はポテンシャルの深さと核反応効率の比だけで決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "X線バースト",
+   "中性子星",
+   "降着",
+   "エディントン光度",
+   "黒体放射"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-028",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 2,
+  "minutes": 20,
+  "theme": "光子計数から降着天体の質量下限",
+  "topic": "光子計数から降着天体の質量下限",
+  "statement": {
+   "tex": "距離 $3.5\\,\\mathrm{Mpc}$ の銀河に点状の X 線源がある．有効面積 $500\\,\\mathrm{cm^2}$ の X 線望遠鏡で $2.0\\times10^4\\,\\mathrm{s}$ 観測したところ，平均エネルギー $2.0\\,\\mathrm{keV}$ の光子を $3000$ 個検出した（吸収は無視）．$1\\,\\mathrm{Mpc}=3.086\\times10^{24}\\,\\mathrm{cm}$，水素組成のエディントン光度 $L_{\\rm Edd}=1.26\\times10^{38}(M/M_\\odot)\\,\\mathrm{erg\\,s^{-1}}$ とする．\n\\begin{enumerate}\n\\item 等方放射を仮定してこの天体の X 線光度 $L_X$ を求めよ．\n\\item 光度がエディントン光度を超えないとすると，この天体の質量の下限はいくらか．\n\\item 実は $1.4M_\\odot$ の中性子星で，放射が全立体角の割合 $b$ の方向にだけ絞られている（観測者はその中にいる）とすると，説明に必要な $b$ の上限を求めよ．また $b=1$ で放射効率 $0.1$ のブラックホール降着とした場合の質量降着率を $M_\\odot/\\mathrm{yr}$ 単位で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L_X\\approx1.4\\times10^{39}\\,\\mathrm{erg\\,s^{-1}}$　(2) $\\approx11M_\\odot$　(3) $b\\lesssim0.12$；$\\dot M\\approx2.5\\times10^{-7}M_\\odot/\\mathrm{yr}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 受け取ったエネルギーフラックスは\n\\[ F=\\frac{3000\\times2.0\\times1.602\\times10^{-9}\\,\\mathrm{erg}}{2.0\\times10^4\\,\\mathrm{s}\\times500\\,\\mathrm{cm^2}}=1.92\\times10^{-13}\\,\\mathrm{erg\\,s^{-1}cm^{-2}}. \\]\n$d=3.5\\times3.086\\times10^{24}=1.08\\times10^{25}\\,\\mathrm{cm}$ より $L_X=4\\pi d^2F\\approx1.4\\times10^{39}\\,\\mathrm{erg\\,s^{-1}}$．\n\n(2) $L_X\\le1.26\\times10^{38}(M/M_\\odot)$ より $M\\ge1.4\\times10^{39}/1.26\\times10^{38}\\approx11M_\\odot$．中性子星の上限質量を大きく超えるので，等方なら恒星質量ブラックホールでも重い部類（超光度 X 線源）．\n\n(3) 放射が立体角 $4\\pi b$ に集中していれば，真の光度は $L=bL_X$．$bL_X\\le L_{\\rm Edd}(1.4M_\\odot)=1.76\\times10^{38}$ より $b\\le0.125$．すなわち 1/8 程度のビーミングがあれば中性子星でも説明できる．\n$b=1$，$L=0.1\\dot Mc^2$ なら $\\dot M=L_X/(0.1c^2)=1.4\\times10^{39}/(9\\times10^{19})\\approx1.6\\times10^{19}\\,\\mathrm{g\\,s^{-1}}$．これは $\\approx2.5\\times10^{-7}M_\\odot/\\mathrm{yr}$．"
+   }
+  ],
+  "idea": {
+   "tex": "観測される光子数から等方光度を出し，エディントン限界を使って質量の下限を得る逆問題．ビーミングという抜け道で中性子星でも説明可能になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "X線源",
+   "エディントン光度",
+   "超光度X線源",
+   "ビーミング",
+   "降着率"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-029",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 2,
+  "minutes": 25,
+  "theme": "潮汐破壊半径とヒルズ質量",
+  "topic": "潮汐破壊半径とヒルズ質量",
+  "statement": {
+   "tex": "質量 $m$，半径 $R_*$ の恒星が，質量 $M\\ (\\gg m)$ のブラックホールから距離 $D\\ (\\gg R_*)$ を通過する．$c=3.00\\times10^{10}\\,\\mathrm{cm\\,s^{-1}}$，$G=6.67\\times10^{-8}$ cgs，$M_\\odot=1.99\\times10^{33}\\,\\mathrm{g}$，$R_\\odot=6.96\\times10^{10}\\,\\mathrm{cm}$ とする．\n\\begin{enumerate}\n\\item 星の重心とともに運動する系で，ブラックホールに最も近い星の表面に働く単位質量あたりの外向きの潮汐力と，星自身の重力が釣り合う距離 $D_t$ を $D\\gg R_*$ の 1 次まで求めよ．\n\\item $D_t$ がシュヴァルツシルト半径 $r_s=2GM/c^2$ より小さくなると，星は引き裂かれずにそのまま吸い込まれ，フレア（潮汐破壊現象）は起きない．その境目のブラックホール質量（ヒルズ質量）$M_H$ を $m,R_*$ で表し，太陽型星（$m=M_\\odot,\\ R_*=R_\\odot$）と赤色巨星（$m=M_\\odot,\\ R_*=100R_\\odot$）について数値を求めよ．\n\\item $M=10^6M_\\odot$ のブラックホールが太陽型星を破壊し，その質量の半分を 1 g あたり $10^{20}\\,\\mathrm{erg}$ の効率で降着したとする．放出エネルギーと，それをエディントン光度 $1.26\\times10^{38}(M/M_\\odot)\\,\\mathrm{erg\\,s^{-1}}$ で放出し続けた場合の継続時間を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $D_t=(2M/m)^{1/3}R_*$　(2) $M_H=\\sqrt{2/m}\\,(R_*c^2/2G)^{3/2}$；太陽型 $\\approx1.6\\times10^8M_\\odot$，赤色巨星 $\\approx1.6\\times10^{11}M_\\odot$　(3) $\\approx1\\times10^{53}\\,\\mathrm{erg}$，約 25 年"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 単位質量あたり，ブラックホールの引力は表面で $GM/(D-R_*)^2$，重心での値 $GM/D^2$ との差が潮汐力：\n\\[ \\frac{GM}{(D-R_*)^2}-\\frac{GM}{D^2}\\simeq\\frac{2GMR_*}{D^3}. \\]\nこれが自己重力 $Gm/R_*^2$ に等しいとき $D_t^3=2MR_*^3/m$，$D_t=(2M/m)^{1/3}R_*$．$D_t\\propto(M/\\bar\\rho)^{1/3}$ で星の平均密度だけで決まる．\n\n(2) $(2M/m)^{1/3}R_*=2GM/c^2$ を $M$ について解くと $M^{2/3}=(2/m)^{1/3}R_*c^2/(2G)$，\n\\[ M_H=\\sqrt{\\frac{2}{m}}\\left(\\frac{R_*c^2}{2G}\\right)^{3/2}. \\]\n太陽型：$R_\\odot c^2/(2G)=4.69\\times10^{37}\\,\\mathrm{g}$，$M_H=\\sqrt{2/1.99\\times10^{33}}\\times(4.69\\times10^{37})^{3/2}\\approx3.2\\times10^{41}\\,\\mathrm{g}\\approx1.6\\times10^8M_\\odot$．\n$M_H\\propto R_*^{3/2}$ なので赤色巨星は $1000$ 倍の $\\approx1.6\\times10^{11}M_\\odot$．これより重いブラックホールはほぼ知られておらず，巨星はどの銀河中心でも破壊されうる．逆に $10^8M_\\odot$ 超では太陽型星の潮汐破壊フレアは見えない．\n\n(3) $E=\\frac12M_\\odot\\times10^{20}\\approx9.9\\times10^{52}\\,\\mathrm{erg}$．$L_{\\rm Edd}=1.26\\times10^{44}\\,\\mathrm{erg\\,s^{-1}}$ より $t=E/L_{\\rm Edd}\\approx7.9\\times10^8\\,\\mathrm{s}\\approx25$ 年．（なお $D_t\\approx8.8\\times10^{12}\\,\\mathrm{cm}$ は $r_s\\approx3.0\\times10^{11}\\,\\mathrm{cm}$ の約 30 倍で，確かに破壊が起きる．）"
+   }
+  ],
+  "idea": {
+   "tex": "潮汐半径は M^{1/3} で，事象の地平面は M で増えるので，十分重いブラックホールでは星は破壊される前に吸い込まれる．この境目のヒルズ質量は星の大きさに強く依存する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "潮汐破壊",
+   "ブラックホール",
+   "ヒルズ質量",
+   "シュヴァルツシルト半径",
+   "エディントン光度"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-030",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 2,
+  "minutes": 30,
+  "theme": "パルサーの周波数変調とロッシュ・ローブ",
+  "topic": "パルサーの周波数変調とロッシュ・ローブ",
+  "statement": {
+   "tex": "周期 $P_{\\rm orb}=2.0\\,\\mathrm{h}$ の円軌道を回る中性子星（質量 $1.4M_\\odot$）がスピン周波数 $f_0=400\\,\\mathrm{Hz}$ の X 線パルスを出している．パルス周波数は軌道運動により $\\pm0.022\\,\\mathrm{Hz}$ の振幅で正弦的に変化する．軌道傾斜角は $i=30^\\circ$ とする．\n\\begin{enumerate}\n\\item 投影軌道半径を光秒単位 $x=a_{\\rm ns}\\sin i/c$ で求めよ．\n\\item 伴星の質量 $m_c$ を求めよ（$m_c\\ll1.4M_\\odot$ と近似してよい）．\n\\item 伴星がロッシュ・ローブを満たしているとする．ロッシュ・ローブ半径の近似 $R_L=0.462a\\left(\\dfrac{m_c}{M+m_c}\\right)^{1/3}$（$a$ は軌道間隔）を用いて，伴星の平均密度が軌道周期だけで決まることを示し，その値と伴星の半径を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $x=\\dfrac{\\Delta f}{f_0}\\dfrac{P}{2\\pi}\\approx0.063\\,\\mathrm{s}$ \\quad (2) $m_c\\approx0.085M_\\odot$ \\quad (3) $\\bar\\rho=\\dfrac{3\\pi}{0.462^3GP^2}\\approx28\\,\\mathrm{g\\,cm^{-3}}$，$R\\approx0.16R_\\odot$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 視線速度の振幅 $v=2\\pi a_{\\rm ns}\\sin i/P$ がドップラー変調 $\\Delta f/f_0=v/c$ を与える．$x=\\dfrac{\\Delta f}{f_0}\\dfrac{P}{2\\pi}=\\dfrac{0.022}{400}\\times\\dfrac{7200}{2\\pi}=0.063\\,\\mathrm{s}$．\n\\item 質量関数 $\\dfrac{m_c^3\\sin^3i}{(M+m_c)^2}=\\dfrac{4\\pi^2(xc)^3}{GP^2}=\\dfrac{4\\pi^2(1.89\\times10^9)^3}{6.67\\times10^{-8}\\times7200^2}=7.7\\times10^{28}\\,\\mathrm{g}=3.9\\times10^{-5}M_\\odot$．$m_c\\ll M$ として $m_c^3=3.9\\times10^{-5}\\times1.96/0.125=6.1\\times10^{-4}$，$m_c=0.085M_\\odot$．\n\\item $\\bar\\rho=\\dfrac{3m_c}{4\\pi R_L^3}=\\dfrac{3m_c}{4\\pi\\cdot0.462^3a^3}\\dfrac{M+m_c}{m_c}=\\dfrac{3(M+m_c)}{4\\pi\\cdot0.462^3a^3}$．ケプラーの法則 $G(M+m_c)=4\\pi^2a^3/P^2$ を使うと $\\bar\\rho=\\dfrac{3\\pi}{0.462^3GP^2}$ で，質量によらない．$P=7200\\,\\mathrm{s}$ で $\\bar\\rho\\approx28\\,\\mathrm{g\\,cm^{-3}}$（$\\approx110/P_{\\rm hr}^2$）．半径 $R=(3m_c/4\\pi\\bar\\rho)^{1/3}=1.1\\times10^{10}\\,\\mathrm{cm}\\approx0.16R_\\odot$．低質量の主系列星または一部縮退した星として矛盾しない．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "パルス周波数のドップラー変調で軌道を測り，ロッシュ・ローブを満たす伴星の平均密度は周期だけで決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "パルサー",
+   "ドップラー効果",
+   "質量関数",
+   "ロッシュ・ローブ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-031",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 2,
+  "minutes": 25,
+  "theme": "降着効率とエディントン限界",
+  "topic": "降着効率とエディントン限界",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 質量 $M$，半径 $R$ の天体の表面に物質が降着するとき，静止質量エネルギーに対する解放エネルギーの比 $\\eta=GM/(Rc^2)$ を，白色矮星（$0.6M_\\odot$，$8000\\,\\mathrm{km}$）と中性子星（$1.4M_\\odot$，$12\\,\\mathrm{km}$）について求めよ．\n\\item 中性子星のエディントン光度 $L_{\\rm Edd}=4\\pi GMc/\\kappa$（$\\kappa=0.34\\,\\mathrm{cm^2\\,g^{-1}}$）と，それに対応する最大降着率を $M_\\odot\\,\\mathrm{yr^{-1}}$ 単位で求めよ．\n\\item エディントン光度が中性子星の全表面から黒体として放射されるとき，表面温度と $kT$（keV）を求めよ．この結果は観測上何を意味するか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 白色矮星 $1.1\\times10^{-4}$，中性子星 $0.17$ \\quad (2) $L_{\\rm Edd}\\approx2.1\\times10^{38}\\,\\mathrm{erg\\,s^{-1}}$，$\\dot M\\approx2\\times10^{-8}M_\\odot\\,\\mathrm{yr^{-1}}$ \\quad (3) $T\\approx2\\times10^7\\,\\mathrm{K}$，$kT\\approx1.8\\,\\mathrm{keV}$（X線源）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 白色矮星：$\\eta=\\dfrac{6.67\\times10^{-8}\\times1.19\\times10^{33}}{8\\times10^8\\times9.0\\times10^{20}}=1.1\\times10^{-4}$（水素燃焼の $0.007$ より小さい）．中性子星：$\\eta=\\dfrac{6.67\\times10^{-8}\\times2.78\\times10^{33}}{1.2\\times10^6\\times9.0\\times10^{20}}=0.17$（核融合の約25倍）．\n\\item $L_{\\rm Edd}=4\\pi\\times6.67\\times10^{-8}\\times2.78\\times10^{33}\\times3.0\\times10^{10}/0.34=2.1\\times10^{38}\\,\\mathrm{erg\\,s^{-1}}$．$\\dot M=L_{\\rm Edd}R/(GM)=1.3\\times10^{18}\\,\\mathrm{g\\,s^{-1}}=2.1\\times10^{-8}M_\\odot\\,\\mathrm{yr^{-1}}$．\n\\item $T=\\left(\\dfrac{L_{\\rm Edd}}{4\\pi R^2\\sigma}\\right)^{1/4}=\\left(\\dfrac{2.1\\times10^{38}}{4\\pi\\times1.44\\times10^{12}\\times5.67\\times10^{-5}}\\right)^{1/4}=2.1\\times10^7\\,\\mathrm{K}$，$kT=1.8\\,\\mathrm{keV}$．降着する中性子星は X 線で最も明るく輝き，X 線連星として観測される．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "降着効率はコンパクトさ GM/Rc² で決まり，中性子星では核融合を大きく上回り，エディントン光度は keV の X 線で放射される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "降着",
+   "エディントン光度",
+   "中性子星",
+   "X線連星"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-032",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 2,
+  "minutes": 30,
+  "theme": "超短周期X線連星の質量と伴星の正体",
+  "topic": "超短周期X線連星の質量と伴星の正体",
+  "statement": {
+   "tex": "公転周期 $P=42$ 分の食を示すX線パルサー連星がある．X線パルスのドップラー効果から中性子星の視線速度振幅 $K_1=11\\ \\mathrm{km\\,s^{-1}}$，伴星の吸収線から伴星の視線速度振幅 $K_2=770\\ \\mathrm{km\\,s^{-1}}$ が得られた．軌道は円とし，食が見えることから軌道傾斜角は $i\\simeq 90^\\circ$ とする．$G=6.67\\times10^{-8}$ cgs，$M_\\odot=1.99\\times10^{33}\\ \\mathrm{g}$．\n\\begin{enumerate}\n\\item 中性子星の質量 $M_1$ と伴星の質量 $M_2$ を太陽質量単位で求めよ．\n\\item 伴星がロッシュローブを満たしているとする．ロッシュローブ半径の近似式 $R_L=0.462\\,a\\left(\\frac{M_2}{M_1+M_2}\\right)^{1/3}$（$a$ は連星間距離）を用いると，伴星の平均密度 $\\bar\\rho$ が公転周期だけで決まることを示し，その値を求めよ．さらに伴星の半径を求め，伴星が通常の水素主系列星ではありえない理由を述べよ．\n\\item この系のX線光度が $L_X=1.0\\times10^{36}\\ \\mathrm{erg\\,s^{-1}}$ のとき，中性子星（半径 $R=10\\ \\mathrm{km}$）への質量降着率を求めよ．また放射が表面全体からの黒体放射である場合と，表面積の $1\\%$ の磁極領域だけからの黒体放射である場合の温度 $kT$ を keV 単位で求めよ（$\\sigma=5.67\\times10^{-5}$ cgs）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $M_1\\approx1.42M_\\odot$，$M_2\\approx0.020M_\\odot$．　(2) $\\bar\\rho=\\dfrac{3\\pi}{0.462^3GP^2}\\approx2.3\\times10^{2}\\ \\mathrm{g\\,cm^{-3}}$，$R_2\\approx3.5\\times10^9\\ \\mathrm{cm}\\approx0.05R_\\odot$．縮退した低質量天体（白色矮星の残骸）である．　(3) $\\dot M\\approx5.3\\times10^{15}\\ \\mathrm{g\\,s^{-1}}$（$\\approx8\\times10^{-11}M_\\odot/\\mathrm{yr}$），$kT\\approx0.53$ keV（全面），$\\approx1.7$ keV（$1\\%$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 円軌道では $K_j=2\\pi a_j\\sin i/P$，$a=a_1+a_2$ なので $a\\sin i=P(K_1+K_2)/2\\pi$．ケプラーの第3法則 $G(M_1+M_2)=4\\pi^2a^3/P^2$ より\n\\[ M_1+M_2=\\frac{P(K_1+K_2)^3}{2\\pi G\\sin^3 i}. \\]\n$P=2520$ s，$K_1+K_2=7.81\\times10^7\\ \\mathrm{cm\\,s^{-1}}$ を入れると $M_1+M_2=2.86\\times10^{33}\\ \\mathrm{g}=1.44M_\\odot$．重心の条件 $M_1K_1=M_2K_2$ から $M_1=(M_1+M_2)K_2/(K_1+K_2)=1.42M_\\odot$，$M_2=(M_1+M_2)K_1/(K_1+K_2)=0.020M_\\odot$．\n\n(2) $\\bar\\rho=M_2/(\\tfrac43\\pi R_L^3)$ に $R_L^3=0.462^3a^3M_2/(M_1+M_2)$ を代入すると\n\\[ \\bar\\rho=\\frac{3(M_1+M_2)}{4\\pi\\,0.462^3a^3}=\\frac{3\\pi}{0.462^3\\,G P^2}, \\]\nここで $a^3=G(M_1+M_2)P^2/4\\pi^2$ を使った．質量が消えて周期だけで決まる．数値は $\\bar\\rho\\approx2.3\\times10^2\\ \\mathrm{g\\,cm^{-3}}$．半径は $R_2=(3M_2/4\\pi\\bar\\rho)^{1/3}\\approx3.5\\times10^9\\ \\mathrm{cm}\\approx0.05R_\\odot$．$0.02M_\\odot$ の天体は水素燃焼を起こせない（主系列の下限 $\\approx0.08M_\\odot$）うえ，平均密度 $\\sim10^2\\ \\mathrm{g\\,cm^{-3}}$ は通常の低質量星・褐色矮星（$\\lesssim$ 数十 $\\mathrm{g\\,cm^{-3}}$ 程度）より大きく，電子の縮退圧で支えられた天体，すなわち質量をはぎ取られた白色矮星（ヘリウムなど）の残骸と考えられる．\n\n(3) 降着物質の重力エネルギーがすべて放射になるとして $L_X=GM_1\\dot M/R$ より\n\\[ \\dot M=\\frac{L_XR}{GM_1}=\\frac{10^{36}\\times10^6}{6.67\\times10^{-8}\\times2.82\\times10^{33}}\\approx5.3\\times10^{15}\\ \\mathrm{g\\,s^{-1}}. \\]\n全表面からの黒体放射なら $T=(L_X/4\\pi R^2\\sigma)^{1/4}=6.1\\times10^6$ K，$kT=0.53$ keV．面積が $f=0.01$ 倍になると $T\\propto f^{-1/4}$ で $10^{1/2}\\approx3.2$ 倍，$T=1.9\\times10^7$ K，$kT\\approx1.7$ keV．いずれもX線である．"
+   }
+  ],
+  "idea": {
+   "tex": "視線速度振幅2つと周期から質量を決め，ロッシュローブ充満条件から平均密度が周期のみで決まることを使って伴星の正体（縮退天体）を見抜く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連星",
+   "質量関数",
+   "ロッシュローブ",
+   "降着光度",
+   "X線パルサー",
+   "黒体放射"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-033",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 2,
+  "minutes": 30,
+  "theme": "重力崩壊型とIa型のエネルギー源と光度曲線",
+  "topic": "重力崩壊型とIa型のエネルギー源と光度曲線",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 重力崩壊型超新星で，鉄の核が質量 $1.4M_\\odot$，半径 $12$ km の中性子星になるときに解放される重力エネルギーを，一様球の結合エネルギー $\\tfrac35GM^2/R$ で見積もれ（崩壊前の核の結合エネルギーは無視）．このエネルギーの大部分は何として放出されるか．\n\\item Ia 型超新星で，炭素・酸素白色矮星のうち $1.0M_\\odot$ が ${}^{12}$C から ${}^{56}$Ni に燃焼したときの放出エネルギーを求めよ．質量超過は ${}^{12}$C が $0$，${}^{56}$Ni が $-53.90$ MeV とする．\n\\item Ia 型の光度曲線は ${}^{56}$Ni $\\to{}^{56}$Co $\\to{}^{56}$Fe の放射性崩壊で光る．平均寿命をそれぞれ $\\tau_{\\rm Ni}=8.8$ 日，$\\tau_{\\rm Co}=111.3$ 日，1崩壊あたり放出物に吸収されるエネルギーを $1.75$ MeV，$3.73$ MeV とする．$0.60M_\\odot$ の ${}^{56}$Ni が生成されたとき，爆発 $60$ 日後の光度を求めよ（エネルギーはすべて吸収され即座に放射されるとする）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\approx2.6\\times10^{53}$ erg，大部分（約 $99\\%$）はニュートリノ．　(2) $\\approx9.3\\times10^{17}\\ \\mathrm{erg\\,g^{-1}}$，$\\approx1.8\\times10^{51}$ erg．　(3) $L\\approx5.1\\times10^{42}\\ \\mathrm{erg\\,s^{-1}}$（$\\approx1.3\\times10^9L_\\odot$，ほぼ ${}^{56}$Co の崩壊による）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $E=\\frac35\\frac{GM^2}{R}=\\frac{3\\times6.67\\times10^{-8}\\times(2.79\\times10^{33})^2}{5\\times1.2\\times10^6}\\approx2.6\\times10^{53}$ erg．このうち放出物の運動エネルギーと光は $\\sim10^{51}$ erg 程度にすぎず，大部分はニュートリノで持ち去られる．\n\n(2) 核子1個あたり $53.90/56=0.9625$ MeV の解放．1 g あたり $0.9625\\times1.602\\times10^{-6}\\times6.022\\times10^{23}=9.3\\times10^{17}$ erg．$1.0M_\\odot$ で $9.3\\times10^{17}\\times1.99\\times10^{33}\\approx1.8\\times10^{51}$ erg．白色矮星の結合エネルギー（$\\sim5\\times10^{50}$ erg）を上回るので星は完全に飛散する．\n\n(3) ${}^{56}$Ni の原子数 $N_0=0.60\\times1.99\\times10^{33}/(56\\times1.66\\times10^{-24})=1.28\\times10^{55}$．崩壊系列の解は\n\\[ N_{\\rm Ni}=N_0e^{-t/\\tau_{\\rm Ni}},\\qquad N_{\\rm Co}=N_0\\frac{\\tau_{\\rm Co}}{\\tau_{\\rm Co}-\\tau_{\\rm Ni}}\\left(e^{-t/\\tau_{\\rm Co}}-e^{-t/\\tau_{\\rm Ni}}\\right). \\]\n光度は $L=Q_{\\rm Ni}N_{\\rm Ni}/\\tau_{\\rm Ni}+Q_{\\rm Co}N_{\\rm Co}/\\tau_{\\rm Co}$．$t=60$ 日で $e^{-60/8.8}=1.09\\times10^{-3}$，$e^{-60/111.3}=0.583$．\nNi の項：$\\frac{1.28\\times10^{55}\\times2.80\\times10^{-6}}{7.60\\times10^5}\\times1.09\\times10^{-3}\\approx5.2\\times10^{40}$ erg/s．\nCo の項：$\\frac{1.28\\times10^{55}\\times5.98\\times10^{-6}}{8.64\\times10^4\\times102.5}\\times(0.583-0.001)\\approx5.0\\times10^{42}$ erg/s．\n合計 $L\\approx5.1\\times10^{42}\\ \\mathrm{erg\\,s^{-1}}\\approx1.3\\times10^9L_\\odot$ で，60 日後はほぼ ${}^{56}$Co の崩壊が光源である．"
+   }
+  ],
+  "idea": {
+   "tex": "両タイプのエネルギー源（重力崩壊と核燃焼）を比較し，さらにIa型の光度曲線を2段の放射性崩壊方程式（ベイトマン解）で定量化する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "超新星",
+   "中性子星",
+   "白色矮星",
+   "核融合",
+   "放射性崩壊",
+   "光度曲線",
+   "ニッケル56"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-034",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 2,
+  "minutes": 20,
+  "theme": "エディントン限界と降着・超臨界光源",
+  "topic": "エディントン限界と降着・超臨界光源",
+  "statement": {
+   "tex": "電子散乱（トムソン）不透明度を $\\kappa_T=0.20(1+X)\\ \\mathrm{cm^2\\,g^{-1}}$ とし，放射圧による外向きの力が重力と釣り合う光度 $L_{\\rm Edd}=4\\pi GMc/\\kappa_T$ を用いる．$G=6.674\\times10^{-8}$，$c=2.998\\times10^{10}$（cgs），$M_\\odot=1.989\\times10^{33}\\ \\mathrm{g}$，$L_\\odot=3.828\\times10^{33}\\ \\mathrm{erg\\,s^{-1}}$．\n\\begin{enumerate}\n\\item 質量 $1.4M_\\odot$，半径 $10\\ \\mathrm{km}$ の中性子星へ球対称に降着する．降着ガスの重力エネルギーがすべて放射されるとき，可能な最大降着率 $\\dot M_{\\rm max}$ を，純水素（$X=1$）と純ヘリウム（$X=0$）の場合について $M_\\odot\\,\\mathrm{yr}^{-1}$ 単位で求めよ（$1\\ \\mathrm{yr}=3.156\\times10^7\\ \\mathrm{s}$）．\n\\item 水素を失った質量 $20M_\\odot$，光度 $10^{5.8}L_\\odot$ のウォルフ・ライエ星（$X=0$）の表面で，放射圧が重力の何割を打ち消しているか（$\\Gamma=L/L_{\\rm Edd}$）を求めよ．\n\\item 質量 $10M_\\odot$ のブラックホール（$X=1$）が，等方を仮定すると $L_{\\rm iso}=10^{40}\\ \\mathrm{erg\\,s^{-1}}$ に見える X 線源だとする．実際の光度がエディントン光度を超えないためには，放射が全立体角の何割以下に絞られている（ビーミング因子 $b$）必要があるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $X=1$：$\\dot M_{\\rm max}\\approx1.5\\times10^{-8}\\,M_\\odot\\,\\mathrm{yr^{-1}}$，$X=0$：約 $3.0\\times10^{-8}\\,M_\\odot\\,\\mathrm{yr^{-1}}$．\n(2) $\\Gamma\\approx0.48$．\n(3) $b\\lesssim0.13$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $L=GM\\dot M/R\\le L_{\\rm Edd}$ より $\\dot M_{\\rm max}=L_{\\rm Edd}R/(GM)=4\\pi Rc/\\kappa_T$（質量に依らない）．\n$X=1$：$\\kappa_T=0.40$．$L_{\\rm Edd}=4\\pi(6.674\\times10^{-8})(1.4\\times1.989\\times10^{33})(2.998\\times10^{10})/0.40=1.75\\times10^{38}\\ \\mathrm{erg\\,s^{-1}}$．\n$\\dot M_{\\rm max}=4\\pi(10^6)(2.998\\times10^{10})/0.40=9.42\\times10^{17}\\ \\mathrm{g\\,s^{-1}}=1.49\\times10^{-8}M_\\odot\\,\\mathrm{yr^{-1}}$．\n$X=0$：$\\kappa_T=0.20$ なので2倍，$3.0\\times10^{-8}M_\\odot\\,\\mathrm{yr^{-1}}$．ヘリウムは単位質量あたりの電子数が半分なので，より多く降着できる．\n(2) $L_{\\rm Edd}(20M_\\odot,\\kappa=0.2)=20\\times(1.25\\times10^{38})\\times2=5.01\\times10^{39}\\ \\mathrm{erg\\,s^{-1}}$（$1M_\\odot$, $\\kappa=0.4$ で $1.25\\times10^{38}$）．$L=10^{5.8}\\times3.828\\times10^{33}=2.42\\times10^{39}$．$\\Gamma=0.48$．表面の有効重力は $g(1-\\Gamma)\\approx0.52g$ にまで下がる．\n(3) $L_{\\rm Edd}(10M_\\odot,\\kappa=0.4)=1.25\\times10^{39}$．真の光度 $bL_{\\rm iso}\\le L_{\\rm Edd}$ より $b\\le1.25\\times10^{39}/10^{40}=0.125$．"
+   }
+  ],
+  "idea": {
+   "tex": "エディントン光度を降着率の上限（R/GM 倍）や表面有効重力の低下，超光度X線源のビーミング制約へと読み替える．組成依存 κ∝(1+X) の効果を含む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "エディントン光度",
+   "降着",
+   "中性子星",
+   "ウォルフ・ライエ星",
+   "超光度X線源"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-035",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 2,
+  "minutes": 30,
+  "theme": "白色矮星の結晶化：炭素核と酸素核の比較",
+  "topic": "白色矮星の結晶化：炭素核と酸素核の比較",
+  "statement": {
+   "tex": "白色矮星（$M=0.6M_\\odot$，中心密度 $\\rho_c=3.0\\times10^6\\ \\mathrm{g\\,cm^{-3}}$）の中心のイオンは，結合パラメータ $\\Gamma=Z^2e^2/(a_ikT)$（$a_i$ はイオン球半径，$\\frac43\\pi a_i^3n_i=1$）が $175$ に達すると結晶化する．\n\\begin{enumerate}\n\\item 純炭素（$Z=6,A=12$）の場合の $a_i$ と結晶化温度 $T_{\\rm cr}$ を求めよ．\n\\item 純酸素（$Z=8,A=16$）なら $T_{\\rm cr}$ は何倍か．$T_{\\rm cr}\\propto Z^2\\rho^{1/3}A^{-1/3}$ を用いて答えよ．\n\\item 光度が $L=2.0\\times10^{-3}L_\\odot(M/M_\\odot)(T_c/10^7\\mathrm K)^{7/2}$，熱エネルギーがイオンの $U=\\frac32Nk T_c$ だけとする（メステル模型，$T_c$ は一様な内部温度）．冷却年齢が $t=\\frac25U/L$ となることを示し，炭素と酸素の場合に結晶化開始までの年齢を求めよ．\n\\end{enumerate}\n（$e=4.803\\times10^{-10}$ esu，$k=1.381\\times10^{-16}$，$m_u=1.6605\\times10^{-24}$，cgs，$L_\\odot=3.828\\times10^{33}$，1年 $=3.156\\times10^7$ s）"
+  },
+  "answer": {
+   "tex": "(1) $a_i\\approx1.17\\times10^{-10}\\ \\mathrm{cm}$，$T_{\\rm cr}\\approx2.9\\times10^6\\ \\mathrm K$．　(2) $\\approx1.62$ 倍（$\\approx4.8\\times10^6\\ \\mathrm K$）．　(3) 炭素 $\\approx7.3$ Gyr，酸素 $\\approx1.6$ Gyr．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $n_i=\\rho_c/(12m_u)=1.51\\times10^{29}$，$a_i=(3/(4\\pi n_i))^{1/3}=1.17\\times10^{-10}\\ \\mathrm{cm}$．$T_{\\rm cr}=Z^2e^2/(175\\,a_ik)=36(2.307\\times10^{-19})/(175\\times1.17\\times10^{-10}\\times1.381\\times10^{-16})\\approx2.95\\times10^6\\ \\mathrm K$．\n(2) $a_i\\propto(A/\\rho)^{1/3}$ より $T_{\\rm cr}\\propto Z^2\\rho^{1/3}A^{-1/3}$．比 $=(64/36)(12/16)^{1/3}=1.615$，$T_{\\rm cr}\\approx4.76\\times10^6\\ \\mathrm K$．\n(3) $dU/dt=-L$，$U=CT$，$L=DT^{7/2}$ より $dt=-C\\,dT/(DT^{7/2})$．高温から積分して $t=\\frac{2C}{5D}T^{-5/2}=\\frac25\\frac{U}{L}$．\n炭素：$N=M/(12m_u)=5.99\\times10^{55}$，$U=\\frac32Nk(2.95\\times10^6)=3.66\\times10^{46}\\ \\mathrm{erg}$，$L=1.2\\times10^{-3}(0.295)^{3.5}L_\\odot=1.67\\times10^{-5}L_\\odot=6.39\\times10^{28}$．$t=0.4\\times3.66\\times10^{46}/6.39\\times10^{28}=2.29\\times10^{17}\\ \\mathrm s\\approx7.3$ Gyr．\n酸素：$N$ は $3/4$ 倍，$T$ は1.615倍，$L\\propto T^{3.5}$ で $8.94\\times10^{-5}L_\\odot$．$t\\propto N T^{-5/2}$ より $7.3\\times0.75\\times1.615^{-2.5}\\approx1.6$ Gyr．酸素核の方がずっと早く結晶化する．結晶化の潜熱が放出される時期が核組成で数Gyrずれ，白色矮星光度関数に組成の痕跡が残る．"
+   }
+  ],
+  "idea": {
+   "tex": "結晶化温度は $Z^2$ に比例し，メステル冷却の $t\\propto T^{-5/2}$ を通じて核組成が結晶化時期を何倍も変える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "白色矮星",
+   "結晶化",
+   "クーロン結合パラメータ",
+   "メステル冷却"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-036",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 2,
+  "minutes": 25,
+  "theme": "重力崩壊の解放エネルギーとニュートリノ放出",
+  "topic": "重力崩壊の解放エネルギーとニュートリノ放出",
+  "statement": {
+   "tex": "質量 $1.4M_\\odot$ の鉄核が，指数 $n=3$ のポリトロープ（中心密度 $10^{10}\\ \\mathrm{g\\,cm^{-3}}$，$\\rho_c/\\bar\\rho=54.18$）から，半径 $12\\ \\mathrm{km}$ の $n=1$ ポリトロープの中性子星へ崩壊する．ポリトロープの重力エネルギーは $\\Omega=-\\frac{3}{5-n}\\frac{GM^2}{R}$ である．\n\\begin{enumerate}\n\\item 初期半径を求めよ．\n\\item 解放される重力エネルギーと，それが静止質量エネルギーに占める割合を求めよ．中性子星を一様球とした場合とも比べよ．\n\\item その99\\%が平均エネルギー12 MeVのニュートリノで運ばれるとき，放出ニュートリノ数と，10 kpc 離れた地球での数フルエンス（$\\mathrm{cm^{-2}}$）を求めよ．\n\\end{enumerate}\n（$G=6.674\\times10^{-8}$，$M_\\odot=1.989\\times10^{33}$ g，$1\\ \\mathrm{MeV}=1.602\\times10^{-6}$ erg，$1\\ \\mathrm{kpc}=3.086\\times10^{21}$ cm）"
+  },
+  "answer": {
+   "tex": "(1) $R_i\\approx1.5\\times10^3\\ \\mathrm{km}$．　(2) $\\Delta E\\approx3.2\\times10^{53}\\ \\mathrm{erg}$，約13\\%（一様球なら $2.6\\times10^{53}$ erg）．　(3) $N\\approx1.6\\times10^{58}$，フルエンス $\\approx1.4\\times10^{12}\\ \\mathrm{cm^{-2}}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\bar\\rho=10^{10}/54.18=1.85\\times10^8$，$R_i=(3M/4\\pi\\bar\\rho)^{1/3}=(3\\times2.785\\times10^{33}/(4\\pi\\times1.85\\times10^8))^{1/3}\\approx1.53\\times10^8\\ \\mathrm{cm}$．\n(2) $\\Omega_i=-\\frac32GM^2/R_i=-5.1\\times10^{51}$ erg，$\\Omega_f=-\\frac34GM^2/R_f=-3.23\\times10^{53}$ erg．$\\Delta E\\approx3.18\\times10^{53}\\ \\mathrm{erg}$（初期の寄与は2\\%弱で，最終状態だけでほぼ決まる）．$Mc^2=2.50\\times10^{54}$ erg に対し約12.7\\%．一様球なら $\\frac35GM^2/R_f=2.59\\times10^{53}$ erg と2割ほど小さい（中心集中の度合いで係数が変わる）．\n(3) $N=0.99\\times3.18\\times10^{53}/(12\\times1.602\\times10^{-6})\\approx1.6\\times10^{58}$．フルエンス $N/(4\\pi d^2)=1.64\\times10^{58}/(4\\pi(3.086\\times10^{22})^2)\\approx1.4\\times10^{12}\\ \\mathrm{cm^{-2}}$．"
+   }
+  ],
+  "idea": {
+   "tex": "崩壊のエネルギーは最終的な中性子星の結合エネルギーでほぼ決まり，構造（ポリトロープ指数）による係数が2割程度効く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "重力崩壊",
+   "超新星",
+   "中性子星",
+   "ニュートリノ",
+   "ポリトロープ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-037",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 2,
+  "minutes": 30,
+  "theme": "中性子星の最小質量と密度分布依存性",
+  "topic": "中性子星の最小質量と密度分布依存性",
+  "statement": {
+   "tex": "中性子だけからなる天体を，質量公式の体積項・表面項・非対称項に重力エネルギーを加えた模型で扱う．$N$ 個の中性子（質量 $M_n$）からなり半径 $R=r_0N^{1/3}$ の球の束縛エネルギーを\n\\[B(N)=a_VN-a_SN^{2/3}-a_AN+\\alpha\\frac{GM_n^2N^2}{R}\\]\nとする（最後の項は重力ポテンシャルエネルギー $-\\alpha GM^2/R$ の符号を反転したもの）．\n\\begin{enumerate}\n\\item 一様密度なら $\\alpha=3/5$ である．密度分布が $\\rho(r)=\\rho_c(1-r^2/R^2)$ のときの $\\alpha$ を求めよ．\n\\item 表面項を無視し，$B=0$ となる臨界中性子数 $N_{\\rm cr}$ を $\\alpha$ で表せ．$a_V=15.8\\,\\mathrm{MeV}$，$a_A=23.3\\,\\mathrm{MeV}$，$r_0=1.2\\,\\mathrm{fm}$ として，一様密度の場合の $N_{\\rm cr}$，半径，質量（太陽質量 $1.989\\times10^{30}\\,\\mathrm{kg}$ 単位）を求めよ．(1) の分布では $N_{\\rm cr}$ は一様の場合の何倍か．\n\\item 表面項の相対的な効果が $\\sim a_S/[(a_A-a_V)N_{\\rm cr}^{1/3}]$ 程度であることを示し，無視できることを確かめよ（$a_S=18.3\\,\\mathrm{MeV}$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\alpha=5/7$ (2) $N_{\\rm cr}=\\left[\\dfrac{(a_A-a_V)r_0}{\\alpha GM_n^2}\\right]^{3/2}\\approx4.6\\times10^{55}$，$R\\approx4.3\\,\\mathrm{km}$，$M\\approx0.039M_\\odot$；$(21/25)^{3/2}\\approx0.77$ 倍 (3) $\\sim10^{-18}$ で無視できる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $M(r)=4\\pi\\rho_c\\left(\\dfrac{r^3}{3}-\\dfrac{r^5}{5R^2}\\right)$，$M=\\dfrac{8\\pi}{15}\\rho_cR^3$．\n\\[U=-\\int_0^R\\frac{GM(r)}{r}4\\pi r^2\\rho(r)\\,dr=-16\\pi^2G\\rho_c^2\\int_0^R\\left(\\frac{r^3}{3}-\\frac{r^5}{5R^2}\\right)\\left(1-\\frac{r^2}{R^2}\\right)r\\,dr .\\]\n積分は $R^5\\left(\\frac1{15}-\\frac1{21}-\\frac1{35}+\\frac1{45}\\right)=\\frac{4R^5}{315}$ なので $U=-\\frac{64\\pi^2}{315}G\\rho_c^2R^5$．$M^2=\\frac{64\\pi^2}{225}\\rho_c^2R^6$ で割ると $U=-\\frac{225}{315}\\frac{GM^2}{R}=-\\frac57\\frac{GM^2}{R}$．中心集中するほど $\\alpha$ は大きい．\n\\item $a_S=0$ で $B=0$：$(a_V-a_A)N+\\alpha GM_n^2N^{5/3}/r_0=0$ より\n\\[N_{\\rm cr}^{2/3}=\\frac{(a_A-a_V)r_0}{\\alpha GM_n^2}.\\]\n$GM_n^2=6.674\\times10^{-11}\\times(1.675\\times10^{-27})^2=1.87\\times10^{-64}\\,\\mathrm{J\\,m}$，$(a_A-a_V)r_0=7.5\\times1.602\\times10^{-13}\\times1.2\\times10^{-15}=1.44\\times10^{-27}\\,\\mathrm{J\\,m}$．$\\alpha=3/5$ で $N_{\\rm cr}^{2/3}=1.28\\times10^{37}$，$N_{\\rm cr}\\approx4.6\\times10^{55}$．$R=r_0N_{\\rm cr}^{1/3}\\approx4.3\\,\\mathrm{km}$，$M=N_{\\rm cr}M_n\\approx7.7\\times10^{28}\\,\\mathrm{kg}\\approx0.039M_\\odot$．\n$N_{\\rm cr}\\propto\\alpha^{-3/2}$ より比は $\\left(\\frac{3/5}{5/7}\\right)^{3/2}=(21/25)^{3/2}\\approx0.77$．\n\\item $x=N^{1/3}$ とすると $B=0$ は $\\dfrac{\\alpha GM_n^2}{r_0}x^3-(a_A-a_V)x-a_S=0$．$a_S$ を摂動とすると $\\delta x/x\\approx a_S/[2(a_A-a_V)x]$ の程度，すなわち相対効果は $a_S/[(a_A-a_V)N^{1/3}]\\sim18.3/(7.5\\times3.6\\times10^{18})\\sim10^{-18}$ で完全に無視できる．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "非対称エネルギーによる非束縛を重力で補う条件から中性子星の最小数を出し，密度分布による重力エネルギー係数の違いがN_cr∝α^{-3/2}として効くことを見る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $\\alpha$：5/7\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "中性子星",
+   "質量公式",
+   "重力エネルギー",
+   "非対称エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "AS-03-012",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -664,6 +1703,1360 @@
   }
  },
  {
+  "id": "AS-03-038",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 3,
+  "minutes": 30,
+  "theme": "軟化ポテンシャル中のボンディ降着の音速点",
+  "topic": "軟化ポテンシャル中のボンディ降着の音速点",
+  "statement": {
+   "tex": "無限遠で静止し音速 $v_{s0}$ の完全気体（比熱比 $\\gamma$）が，軟化された重力ポテンシャル\n\\[ \\Phi(r)=-\\frac{GM}{\\sqrt{r^2+b^2}} \\]\n（$b$ は軟化長）の中で定常・球対称に降着する．$r_a\\equiv GM/(2v_{s0}^2)$ とする．\n\\begin{enumerate}\n\\item 定常球対称流の方程式から，音速点 $r_s$ で $v_s^2=\\frac12r\\Phi'(r)$ となることを示し，ベルヌーイの式と合わせて $x=r_s/b$ が満たす方程式を求めよ．\n\\item $\\gamma\\ge5/3$ では音速点が存在しないことを示せ．\n\\item $\\gamma=4/3$，$r_a=100b$ のとき，音速点の候補をすべて近似的に求めよ．外側の候補は軟化のない場合（点質量）の値とどう関係するか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{r_a}{2b}\\cdot\\dfrac{(5-3\\gamma)x^2-4(\\gamma-1)}{(1+x^2)^{3/2}}=1$．　(2) 左辺 $\\le0$ のため．　(3) $x\\approx1.19$（主要項 $2/\\sqrt3\\approx1.15$）と $x\\approx49.9$（点質量での $r_s=(5-3\\gamma)r_a/2=50b$ にほぼ一致）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 連続の式 $\\rho ur^2=$一定より $\\rho'/\\rho=-u'/u-2/r$．運動方程式 $uu'=-v_s^2\\rho'/\\rho-\\Phi'$ に代入して\n\\[ (u^2-v_s^2)\\frac{u'}{u}=\\frac{2v_s^2}{r}-\\Phi'. \\]\n滑らかに $u=v_s$ を通るには右辺も 0：$v_s^2=\\frac12r\\Phi'$．ベルヌーイの式 $\\frac12u^2+\\frac{v_s^2}{\\gamma-1}+\\Phi=\\frac{v_{s0}^2}{\\gamma-1}$ に $u=v_s$ を入れて $\\frac{\\gamma+1}{2(\\gamma-1)}v_s^2+\\Phi=\\frac{v_{s0}^2}{\\gamma-1}$，すなわち\n\\[ (\\gamma+1)r\\Phi'+4(\\gamma-1)\\Phi=4v_{s0}^2. \\]\n$r\\Phi'=GMr^2/(r^2+b^2)^{3/2}$ を用いると $\\frac{GM}{b}\\frac{(\\gamma+1)x^2-4(\\gamma-1)(1+x^2)}{(1+x^2)^{3/2}}=4v_{s0}^2$，$\\frac{GM}{4v_{s0}^2b}=\\frac{r_a}{2b}$ より\n\\[ \\frac{r_a}{2b}\\,g(x)=1,\\qquad g(x)=\\frac{(5-3\\gamma)x^2-4(\\gamma-1)}{(1+x^2)^{3/2}}. \\]\n(2) $\\gamma\\ge5/3$ なら $5-3\\gamma\\le0$，$\\gamma-1>0$ で $g(x)<0$．右辺 1 と等しくなれず音速点はない（点質量では $\\gamma=5/3$ の音速点が $r=0$ に退化するが，軟化によって消える）．\n(3) $\\gamma=4/3$：$g(x)=\\frac{x^2-4/3}{(1+x^2)^{3/2}}=\\frac{2b}{r_a}=0.02$．$g$ は $x_0=2/\\sqrt3\\approx1.155$ で0を横切り，極大の後 $x\\to\\infty$ で $g\\simeq1/x$ と減少するので根は2つ．内側：$x\\approx x_0+0.02/g'(x_0)$，$g'(x_0)=2x_0/(1+x_0^2)^{3/2}\\approx0.65$ より $x\\approx1.19$．外側：$g\\simeq1/x$ から $x\\approx50$（補正を入れると $49.9$）．点質量の場合 $r_s=(5-3\\gamma)r_a/2=50b$ で，外側の音速点はほぼこれに一致する．内側は軟化で新たに現れる音速点である．"
+   }
+  ],
+  "idea": {
+   "tex": "音速点条件 $v_s^2=r\\Phi'/2$ とベルヌーイ式から音速点が代数方程式で決まる．軟化ポテンシャルでは $\\gamma\\ge5/3$ の遷音速降着が不可能になり，$\\gamma<5/3$ では軟化長付近に第2の音速点が現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ボンディ降着",
+   "音速点",
+   "臨界点",
+   "ベルヌーイ",
+   "軟化ポテンシャル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-039",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 3,
+  "minutes": 35,
+  "theme": "二層模型と冷却則（不透明度依存）",
+  "topic": "二層模型と冷却則（不透明度依存）",
+  "statement": {
+   "tex": "白色矮星（質量 $M$）を，等温（温度 $T_c$）の縮退した芯と薄い非縮退外層の二層で表す．芯では $P=K\\rho^{5/3}$，外層は平均分子量 $\\mu$ の理想気体 $P=\\mathcal R\\rho T/\\mu$ で輻射平衡にあり，外層の質量は無視でき光度 $L$ は一定，\n\\[ \\frac{dP}{dT}=\\frac{16\\pi acGMT^3}{3\\kappa L} \\]\nに従う．外層と芯の境界は $\\mathcal R\\rho T/\\mu=K\\rho^{5/3}$ となる点で，そこで $T=T_c$ とする．\n\\begin{enumerate}\n\\item 外層の不透明度が一定 $\\kappa=\\kappa_0$ のとき，$L=\\dfrac{4\\pi acGM}{3\\kappa_0}\\left(\\dfrac{\\mu}{\\mathcal R}\\right)^{5/2}K^{3/2}T_c^{3/2}$ を示せ．\n\\item 芯の熱エネルギーを $E=c_vMT_c$（$c_v$ 一定）とし，$L=CMT_c^{s}$ のとき冷却による $L(t)$ の時間依存と冷却年齢 $t$（$t\\gg$ 初期）を $E/L$ で表せ．(1) の場合（$s=3/2$）とクラマース不透明度の場合（$s=7/2$）を比較せよ．\n\\item 同じ質量の 2 つの白色矮星で光度が 10 倍異なるとき，年齢比を両方の場合について求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) $L\\propto t^{-s/(s-1)}$，$t=\\frac{1}{s-1}\\frac{E}{L}$：$s=3/2$ で $L\\propto t^{-3}$，$t=2E/L$；$s=7/2$ で $L\\propto t^{-7/5}$，$t=\\frac25E/L$　(3) $10^{1/3}\\simeq2.15$ 倍（$\\kappa$ 一定），$10^{5/7}\\simeq5.18$ 倍（クラマース）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\kappa=\\kappa_0$ で $dP/dT$ を表面（$P=0$，$T\\approx0$）から積分して $P=\\frac{4\\pi acGM}{3\\kappa_0L}T^4$．\n境界では $\\mathcal R\\rho T/\\mu=K\\rho^{5/3}$ より $\\rho=\\left(\\frac{\\mathcal RT}{\\mu K}\\right)^{3/2}$，$P=\\frac{\\mathcal R}{\\mu}\\rho T=\\left(\\frac{\\mathcal R}{\\mu}\\right)^{5/2}K^{-3/2}T^{5/2}$．$T=T_c$ で等置して\n\\[ \\frac{4\\pi acGM}{3\\kappa_0L}T_c^4=\\left(\\frac{\\mathcal R}{\\mu}\\right)^{5/2}K^{-3/2}T_c^{5/2}\\ \\Longrightarrow\\ L=\\frac{4\\pi acGM}{3\\kappa_0}\\left(\\frac{\\mu}{\\mathcal R}\\right)^{5/2}K^{3/2}T_c^{3/2}. \\]\n\n(2) $c_vM\\dot T_c=-CMT_c^s$ を積分：$T_c^{1-s}=T_{c0}^{1-s}+(s-1)\\frac{C}{c_v}t$．$t$ が大きいと $T_c\\propto t^{-1/(s-1)}$，$L\\propto T_c^s\\propto t^{-s/(s-1)}$．また\n\\[ t=\\frac{c_v}{(s-1)C}T_c^{1-s}=\\frac{1}{s-1}\\frac{c_vMT_c}{CMT_c^s}=\\frac{1}{s-1}\\frac{E}{L}. \\]\n$s=3/2$：$L\\propto t^{-3}$，$t=2E/L$．$s=7/2$（クラマース）：$L\\propto t^{-7/5}$，$t=\\frac25E/L$．\n\n(3) $t\\propto L^{-(s-1)/s}$．$\\kappa$ 一定：$10^{1/3}\\simeq2.15$；クラマース：$10^{5/7}\\simeq5.18$．光度と年齢の関係（宇宙年代学）は外層不透明度の温度依存に敏感である．"
+   }
+  ],
+  "idea": {
+   "tex": "外層の不透明度則を変えると $L$-$T_c$ 関係の指数 $s$ が変わり，冷却則 $L\\propto t^{-s/(s-1)}$ と年齢推定が大きく変わる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "白色矮星",
+   "冷却",
+   "メステル理論",
+   "不透明度",
+   "縮退"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-040",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 3,
+  "minutes": 35,
+  "theme": "線形粘性拡散と円盤の質量・角運動量",
+  "topic": "線形粘性拡散と円盤の質量・角運動量",
+  "statement": {
+   "tex": "ケプラー円盤の面密度 $\\Sigma(r,t)$ が\n\\[ \\frac{\\partial\\Sigma}{\\partial t}=\\frac3r\\frac{\\partial}{\\partial r}\\left[r^{1/2}\\frac{\\partial}{\\partial r}\\left(r^{1/2}\\bar\\nu\\Sigma\\right)\\right] \\]\nに従い，粘性が $\\bar\\nu=\\nu_1 r/r_1$（$\\nu_1,r_1$ は定数）であるとする．時刻 $0$ に質量 $M_0$ が半径 $r_0$ の細いリングに集中していた．\n\\begin{enumerate}\n\\item $y=2r^{1/2}$，$g=r^{1/2}\\bar\\nu\\Sigma$ とおくと，方程式が $\\partial g/\\partial t=D\\,\\partial^2g/\\partial y^2$ に帰着することを示し，$D$ を求めよ．また円盤の全質量と全角運動量が $g$ の $\\int g\\,dy$，$\\int y g\\,dy$ に比例することを示せ．\n\\item 中心 $r=0$ ではトルクが0（$g=0$）で質量は自由に落ち込むとする．$g(y,t)$ を求め，円盤に残る質量 $M(t)$ と，質量の半分が中心に落ちる時刻 $t_{1/2}$ を求めよ（$\\mathrm{erf}\\,z=1/2$ の解は $z=0.4769$）．\n\\item このとき全角運動量は保存されることを示し，$t\\to\\infty$ での $M(t)$ の振る舞いと合わせて，角運動量がどこへ運ばれるかを論じよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $D=3\\nu_1/r_1$．$M=\\dfrac{2\\pi r_1}{\\nu_1}\\int g\\,dy$，$J=\\dfrac{\\pi r_1\\sqrt{GM_*}}{\\nu_1}\\int yg\\,dy$（$M_*$ は中心星の質量）．\n(2) $g\\propto\\dfrac{1}{\\sqrt{4\\pi Dt}}\\left[e^{-(y-y_0)^2/4Dt}-e^{-(y+y_0)^2/4Dt}\\right]$（$y_0=2\\sqrt{r_0}$），$M(t)=M_0\\,\\mathrm{erf}\\!\\left(\\sqrt{r_0/(Dt)}\\right)$，$t_{1/2}=\\dfrac{r_0r_1}{3\\nu_1z^2}\\simeq1.47\\,\\dfrac{r_0r_1}{\\nu_1}$．\n(3) $J$ は一定．$M\\simeq M_0\\,2\\sqrt{r_0}/\\sqrt{\\pi Dt}\\to0$ で，少量の質量が無限遠へ広がって全角運動量を運ぶ．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $f=r^{1/2}\\bar\\nu\\Sigma$ とおくと $\\partial_t f=r^{1/2}\\bar\\nu\\,\\partial_t\\Sigma=3\\bar\\nu r^{-1/2}\\partial_r(r^{1/2}\\partial_r f)$．$y=2r^{1/2}$ では $\\partial_r=r^{-1/2}\\partial_y$ なので $r^{1/2}\\partial_r f=\\partial_y f$，$r^{-1/2}\\partial_r(\\partial_yf)=r^{-1}\\partial_y^2f$．よって\n\\[ \\partial_t g=\\frac{3\\bar\\nu}{r}\\partial_y^2g=\\frac{3\\nu_1}{r_1}\\partial_y^2 g,\\qquad D=\\frac{3\\nu_1}{r_1}. \\]\n$\\bar\\nu\\propto r$ のときに限り係数が定数になる．\n質量：$\\Sigma=g r_1/(\\nu_1r^{3/2})$，$dr=\\tfrac{y}{2}dy$，$r^{1/2}=y/2$ より $2\\pi r\\Sigma\\,dr=\\dfrac{2\\pi r_1}{\\nu_1}g\\,dy$．\n角運動量：比角運動量 $\\sqrt{GM_*r}=\\sqrt{GM_*}\\,y/2$ を掛けて $J=\\dfrac{\\pi r_1\\sqrt{GM_*}}{\\nu_1}\\int_0^\\infty yg\\,dy$．\nなお粘性トルクは $\\mathcal G=-2\\pi r^3\\bar\\nu\\Sigma\\,d\\Omega/dr=3\\pi\\sqrt{GM_*}\\,g$ なので，$g=0$ がトルク0の条件．\n\n(2) $g(0,t)=0$ を満たす熱方程式の解は，$y_0=2\\sqrt{r_0}$ の点源に負の鏡像を置いて\n\\[ g=\\frac{C}{\\sqrt{4\\pi Dt}}\\left[e^{-(y-y_0)^2/4Dt}-e^{-(y+y_0)^2/4Dt}\\right],\\quad C=\\frac{\\nu_1M_0}{2\\pi r_1}. \\]\n$\\int_0^\\infty g\\,dy=C\\,\\mathrm{erf}\\!\\left(\\frac{y_0}{2\\sqrt{Dt}}\\right)$ なので\n\\[ M(t)=M_0\\,\\mathrm{erf}\\!\\left(\\frac{y_0}{2\\sqrt{Dt}}\\right)=M_0\\,\\mathrm{erf}\\!\\left(\\sqrt{\\frac{r_0}{Dt}}\\right). \\]\n$M=M_0/2$ は $\\sqrt{r_0/(Dt)}=z=0.4769$ のとき：$t_{1/2}=\\dfrac{r_0}{Dz^2}=\\dfrac{r_0r_1}{3\\nu_1z^2}=1.465\\,\\dfrac{r_0r_1}{\\nu_1}$．\n\n(3) $\\dfrac{d}{dt}\\int_0^\\infty yg\\,dy=D\\int_0^\\infty y\\,\\partial_y^2g\\,dy=D\\left[y\\partial_yg-g\\right]_0^\\infty=D\\,g(0,t)=0$．よって $J$ は保存（中心でトルク0なので角運動量の出入りがない）．一方 $Dt\\gg r_0$ で $\\mathrm{erf}\\,\\xi\\simeq2\\xi/\\sqrt\\pi$ より $M\\simeq\\dfrac{2M_0}{\\sqrt\\pi}\\sqrt{\\dfrac{r_0}{Dt}}\\to0$．質量はほとんど中心に落ちるが，角運動量は保存されるので，ごく僅かな質量が外側へ無限に広がり（典型半径 $\\sim Dt$ で増大），全角運動量を担う．これは降着円盤の本質（質量は内へ，角運動量は外へ）を厳密に示す例である．"
+   }
+  ],
+  "idea": {
+   "tex": "ν∝r のとき粘性拡散方程式は y=2√r で定数係数の熱方程式になり，トルク0の内縁条件は奇鏡像に対応．質量は erf で減るが角運動量（1次モーメント）は保存．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "降着円盤",
+   "粘性拡散",
+   "熱方程式",
+   "鏡像法",
+   "角運動量輸送"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-041",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 3,
+  "minutes": 30,
+  "theme": "狭いリングの非線形拡散（多孔質媒体型）",
+  "topic": "狭いリングの非線形拡散（多孔質媒体型）",
+  "statement": {
+   "tex": "半径 $r_0$ 付近の狭いリングを局所近似（$r=r_0+x$，$|x|\\ll r_0$）で扱うと，面密度は\n\\[ \\frac{\\partial\\Sigma}{\\partial t}=3\\frac{\\partial^2}{\\partial x^2}(\\bar\\nu\\Sigma) \\]\nに従う．粘性は $\\bar\\nu=\\nu_0(\\Sigma/\\Sigma_0)^p$（$p>0$）とし，$K=3\\nu_0\\Sigma_0^{-p}$ とおく．単位長さあたりの質量を $\\mathcal M=\\int\\Sigma\\,dx$ とする．\n\\begin{enumerate}\n\\item $|x|\\le w(t)$ で $\\Sigma=\\sigma(t)\\left[1-(x/w)^2\\right]^{1/p}$，外側で $0$ という解が存在し，$w\\propto t^{1/(p+2)}$，$\\sigma\\propto t^{-1/(p+2)}$ であることを示せ．さらに $K\\sigma^pt=\\dfrac{p\\,w^2}{2(p+1)(p+2)}$ が成り立つことを示せ．\n\\item $p=1$ のとき $w(t)$ と $\\sigma(t)$ を $\\mathcal M,K,t$ で陽に表せ．\n\\item 一般に $\\dfrac{d}{dt}\\int x\\Sigma\\,dx=0$，$\\dfrac{d}{dt}\\int x^2\\Sigma\\,dx=6\\int\\bar\\nu\\Sigma\\,dx$ を示し，$p=1$ の解でこれを確かめよ．これが角運動量保存と軌道エネルギーの散逸についてどういう意味をもつか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $w=(9K\\mathcal Mt)^{1/3}$，$\\sigma=\\dfrac{3\\mathcal M}{4w}$．\n(3) $\\int x^2\\Sigma\\,dx=\\mathcal Mw^2/5$，両辺とも $\\dfrac{6K\\mathcal M^2}{5w}$．1次モーメント保存は局所的な角運動量保存，2次モーメントの増加は軌道エネルギーの散逸を表す．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 方程式は $\\partial_t\\Sigma=K\\partial_x^2(\\Sigma^{m})$，$m=p+1$（多孔質媒体方程式）．スケーリング $\\Sigma\\to\\lambda\\Sigma$，$x\\to\\mu x$，$t\\to\\tau t$ に対し不変であるためには $\\lambda/\\tau=\\lambda^m/\\mu^2$，さらに質量保存 $\\lambda\\mu=1$ を課すと $\\mu^{m+1}=\\tau$，すなわち $w\\propto t^{1/(p+2)}$，$\\sigma\\propto1/w\\propto t^{-1/(p+2)}$．\n$\\xi=x/w$，$\\Sigma=\\sigma F(\\xi)$，$F=(1-\\xi^2)^{1/p}$ とする．$\\Sigma^m=\\sigma^{m}(1-\\xi^2)^{(p+1)/p}$ で\n\\[ \\partial_x^2\\Sigma^m=\\frac{\\sigma^m}{w^2}\\frac{2(p+1)}{p}\\left[-(1-\\xi^2)^{1/p}+\\frac{2}{p}\\xi^2(1-\\xi^2)^{1/p-1}\\right]. \\]\n一方 $w\\propto t^\\alpha$，$\\sigma\\propto t^{-\\alpha}$（$\\alpha=1/(p+2)$）として\n\\[ \\partial_t\\Sigma=-\\frac{\\alpha\\sigma}{t}\\left[(1-\\xi^2)^{1/p}-\\frac{2}{p}\\xi^2(1-\\xi^2)^{1/p-1}\\right]. \\]\n両者は同じ関数形をもち，係数を比べると $\\dfrac{\\alpha\\sigma}{t}=\\dfrac{2(p+1)K\\sigma^{p+1}}{p\\,w^2}$，すなわち\n\\[ K\\sigma^pt=\\frac{p\\,w^2}{2(p+1)(p+2)}. \\]\n（$\\xi\\to1$ で $\\Sigma^m$ の勾配が0になるので，縁で流束が連続な弱解になる．）\n\n(2) $p=1$：$\\mathcal M=\\sigma w\\int_{-1}^1(1-\\xi^2)d\\xi=\\tfrac43\\sigma w$，$\\sigma=\\tfrac{3\\mathcal M}{4w}$．(1) の関係 $K\\sigma t=w^2/12$ に代入して $\\tfrac{3K\\mathcal Mt}{4w}=\\tfrac{w^2}{12}$，\n\\[ w=(9K\\mathcal Mt)^{1/3},\\qquad \\sigma=\\frac{3\\mathcal M}{4}(9K\\mathcal Mt)^{-1/3}. \\]\n縁の速度は $\\dot w=w/(3t)$ で有限（線形拡散と違い，物質は有限の幅に留まる）．\n\n(3) 部分積分（縁で $\\bar\\nu\\Sigma$ とその勾配が0）より\n\\[ \\frac{d}{dt}\\int x\\Sigma\\,dx=3\\int x\\,\\partial_x^2(\\bar\\nu\\Sigma)dx=-3\\int\\partial_x(\\bar\\nu\\Sigma)dx=0, \\]\n\\[ \\frac{d}{dt}\\int x^2\\Sigma\\,dx=3\\int x^2\\partial_x^2(\\bar\\nu\\Sigma)dx=6\\int\\bar\\nu\\Sigma\\,dx>0. \\]\n$p=1$ の検算：$\\int x^2\\Sigma\\,dx=\\sigma w^3\\int_{-1}^1\\xi^2(1-\\xi^2)d\\xi=\\tfrac{4}{15}\\sigma w^3=\\tfrac{\\mathcal Mw^2}{5}$．時間微分は $\\tfrac{2\\mathcal M}{5}w\\dot w=\\tfrac{2\\mathcal M}{5}\\cdot\\tfrac{3K\\mathcal M}{w}=\\tfrac{6K\\mathcal M^2}{5w}$．一方 $\\bar\\nu\\Sigma=\\tfrac K3\\Sigma^2$ より $6\\int\\bar\\nu\\Sigma\\,dx=2K\\sigma^2w\\int_{-1}^1(1-\\xi^2)^2d\\xi=2K\\cdot\\tfrac{9\\mathcal M^2}{16w^2}\\cdot w\\cdot\\tfrac{16}{15}=\\tfrac{6K\\mathcal M^2}{5w}$．一致する．\n意味：比角運動量 $\\propto r^{1/2}\\simeq r_0^{1/2}(1+x/2r_0)$ なので，1次モーメントの保存は局所近似での角運動量保存．比エネルギー $-GM/2r\\simeq-\\frac{GM}{2r_0}(1-x/r_0+x^2/r_0^2)$ の2次の項から，全軌道エネルギーは $-\\frac{GM}{2r_0^3}\\int x^2\\Sigma\\,dx$ の分だけ変化し，リングが広がるほど減少する（粘性散逸で熱になる）．"
+   }
+  ],
+  "idea": {
+   "tex": "局所化したリング拡散は多孔質媒体方程式で，Barenblatt 型のコンパクト台の解をもつ．1次モーメント保存＝角運動量保存，2次モーメント増加＝エネルギー散逸．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "降着円盤",
+   "リング",
+   "多孔質媒体方程式",
+   "Barenblatt解",
+   "相似解"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-042",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 3,
+  "minutes": 30,
+  "theme": "放射圧優勢円盤の厚さとエディントン比",
+  "topic": "放射圧優勢円盤の厚さとエディントン比",
+  "statement": {
+   "tex": "不透明度一定（$\\kappa$，電子散乱）の薄いケプラー円盤（$\\Omega_z=\\Omega$）の鉛直構造が\n\\[ \\frac{\\partial p}{\\partial z}=-\\rho\\Omega^2z,\\quad \\frac{\\partial F}{\\partial z}=\\rho\\nu\\left(r\\frac{d\\Omega}{dr}\\right)^2,\\quad F=-\\frac{16\\sigma T^3}{3\\kappa\\rho}\\frac{\\partial T}{\\partial z},\\quad p=\\frac{4\\sigma T^4}{3c} \\]\n（気体圧は無視）で与えられる．\n\\begin{enumerate}\n\\item $F$ が $z$ に比例することを示し，$\\rho\\nu$ が $z$ によらない一つの値に決まることを示せ．$\\kappa=0.34\\,\\mathrm{cm^2\\,g^{-1}}$ でその値を求め，水の粘性率（約 $0.01\\,\\mathrm{g\\,cm^{-1}\\,s^{-1}}$）と比べよ．\n\\item 定常円盤では $\\bar\\nu\\Sigma=f\\dot M/(3\\pi)$（$f=1-\\sqrt{r_{\\rm in}/r}$），片面からの放射流束は $\\tfrac98\\bar\\nu\\Sigma\\Omega^2$ である．円盤の半厚さ $H$（$F(H)$ が表面流束になる高さ）が $\\Omega$ によらず $H=\\dfrac{3\\kappa f\\dot M}{8\\pi c}$ となることを示し，$\\dot M_{\\rm E}=4\\pi GM/(\\kappa c)$ を用いて $H/(GM/c^2)$ を表せ．\n\\item $r_{\\rm in}=6GM/c^2$ のとき，アスペクト比 $H/r$ が最大になる半径とその最大値を $\\dot m=\\dot M/\\dot M_{\\rm E}$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $F=c\\Omega^2z/\\kappa$，$\\rho\\nu=\\dfrac{4c}{9\\kappa}\\simeq3.9\\times10^{10}\\,\\mathrm{g\\,cm^{-1}\\,s^{-1}}$（水の約 $4\\times10^{12}$ 倍）．\n(2) $H=\\dfrac{3\\kappa f\\dot M}{8\\pi c}=\\dfrac32\\dot m f\\dfrac{GM}{c^2}$．\n(3) $r=\\tfrac94r_{\\rm in}=13.5\\,GM/c^2$ で最大，$(H/r)_{\\max}=\\dot m/27$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $F=-\\dfrac{4\\sigma}{3\\kappa\\rho}\\partial_zT^4$ なので $\\partial_zp=\\dfrac{4\\sigma}{3c}\\partial_zT^4=-\\dfrac{\\kappa\\rho}{c}F$．静水圧平衡と比べて $\\dfrac{\\kappa\\rho F}{c}=\\rho\\Omega^2z$，すなわち\n\\[ F=\\frac{c\\Omega^2}{\\kappa}z. \\]\n$\\partial_zF=c\\Omega^2/\\kappa$ は $z$ によらない．ケプラー回転では $(r\\,d\\Omega/dr)^2=\\tfrac94\\Omega^2$ なので\n\\[ \\rho\\nu=\\frac{c\\Omega^2/\\kappa}{\\tfrac94\\Omega^2}=\\frac{4c}{9\\kappa}. \\]\n数値：$4\\times3.0\\times10^{10}/(9\\times0.34)=3.9\\times10^{10}\\,\\mathrm{g\\,cm^{-1}\\,s^{-1}}$．放射圧優勢では加熱率の鉛直分布が放射輸送で決まってしまうため，有効粘性はこの値しかとり得ない．分子粘性（水 $\\sim10^{-2}$）より $10^{12}$ 倍以上大きく，乱流粘性が必要であることを示す．\n\n(2) 表面 $z=H$ で $F(H)=c\\Omega^2H/\\kappa$．これが片面の放射流束 $\\tfrac98\\bar\\nu\\Sigma\\Omega^2=\\tfrac{3}{8\\pi}f\\dot M\\Omega^2$ に等しいので\n\\[ H=\\frac{3\\kappa f\\dot M}{8\\pi c}. \\]\n$\\Omega$ が消え，$r$ 依存性は $f$ のみ．$\\dot M=\\dot m\\cdot4\\pi GM/(\\kappa c)$ を代入すると $H=\\dfrac{3}{2}\\dot m f\\dfrac{GM}{c^2}$．エディントン降着率では円盤の厚さが重力半径程度になる．\n\n(3) $r=s\\,r_{\\rm in}$ として $H/r\\propto(1-s^{-1/2})/s$．$\\dfrac{d}{ds}\\left(s^{-1}-s^{-3/2}\\right)=-s^{-2}+\\tfrac32s^{-5/2}=0$ より $s^{1/2}=3/2$，$s=9/4$．このとき $f=1/3$，\n\\[ \\left(\\frac Hr\\right)_{\\max}=\\frac32\\dot m\\cdot\\frac13\\cdot\\frac{GM/c^2}{\\tfrac94\\cdot6\\,GM/c^2}=\\frac{\\dot m}{27}. \\]\n$\\dot m\\gtrsim1$ でも $H/r\\lesssim0.04$ だが，$\\dot m\\sim30$ で薄い円盤の近似が破れる．"
+   }
+  ],
+  "idea": {
+   "tex": "放射圧優勢では静水圧平衡が F∝z を強制し，ρν が一意に決まる．表面流束との釣り合いから厚さは Ω によらず Ṁ だけで決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "降着円盤",
+   "放射圧",
+   "エディントン限界",
+   "鉛直構造",
+   "αディスク"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-043",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 3,
+  "minutes": 35,
+  "theme": "一様モデルαディスクのフレアと不透明度則",
+  "topic": "一様モデルαディスクのフレアと不透明度則",
+  "statement": {
+   "tex": "定常ケプラー円盤を次の1層（one-zone）モデルで記述する：\n\\[ c_s^2=\\frac{\\mathcal RT}{\\mu},\\quad H=\\frac{c_s}{\\Omega},\\quad \\rho=\\frac{\\Sigma}{2H},\\quad \\bar\\nu=\\alpha c_sH,\\quad \\bar\\nu\\Sigma=\\frac{f\\dot M}{3\\pi},\\quad \\frac94\\bar\\nu\\Sigma\\Omega^2=\\frac{32\\sigma T^4}{3\\kappa\\Sigma},\\quad \\kappa=C_\\kappa\\rho^xT^y. \\]\n（$\\alpha,C_\\kappa,\\mu$ は定数，$f$ は内縁補正因子．）\n\\begin{enumerate}\n\\item $H^{3x-2y+10}\\propto\\alpha^{-(x+1)}C_\\kappa(f\\dot M)^{x+2}\\Omega^{-(x-2y+7)}$ を示し，$H/r\\propto r^{\\beta}$ の指数 $\\beta$ を $x,y$ で表せ．\n\\item 電子散乱（$x=y=0$）とクラマース則（$x=1,y=-7/2$）で $\\beta$ を求めよ．また，円盤がフレアもせず尖りもしない（$\\beta=0$）ための $x,y$ の条件を求めよ．\n\\item 電子散乱の場合に $H^{10}$ の係数まで含めた陽な式を求め，$M=1M_\\odot$，$\\dot M=10^{-9}M_\\odot\\,\\mathrm{yr^{-1}}$，$\\alpha=0.1$，$\\mu=0.6$，$C_\\kappa=0.33\\,\\mathrm{cm^2\\,g^{-1}}$，$f=1$，$r=10^{10}\\,\\mathrm{cm}$ での $H/r$ を見積もれ（cgs：$G=6.67\\times10^{-8}$，$\\mathcal R=8.31\\times10^7$，$\\sigma=5.67\\times10^{-5}$，$M_\\odot=1.99\\times10^{33}\\,\\mathrm g$，$1\\,\\mathrm{yr}=3.16\\times10^7\\,\\mathrm s$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\beta=-\\dfrac{3x+2y-1}{2(3x-2y+10)}$．\n(2) 電子散乱 $\\beta=1/20$，クラマース $\\beta=1/8$．$\\beta=0$ は $3x+2y=1$．\n(3) $H^{10}=\\dfrac{3C_\\kappa\\mathcal R^4(f\\dot M)^2}{128\\pi^2\\sigma\\alpha\\mu^4\\Omega^7}$，$H/r\\simeq0.015$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $T=\\mu\\Omega^2H^2/\\mathcal R$，$\\bar\\nu=\\alpha\\Omega H^2$ より $\\Sigma=\\dfrac{f\\dot M}{3\\pi\\alpha\\Omega H^2}$，$\\rho=\\dfrac{f\\dot M}{6\\pi\\alpha\\Omega H^3}$．エネルギー式は $\\kappa\\Sigma=\\dfrac{32\\sigma T^4}{3}\\cdot\\dfrac{4\\pi}{3f\\dot M\\Omega^2}$ と書け，\n\\[ C_\\kappa\\rho^xT^y\\Sigma=\\frac{128\\pi\\sigma}{9f\\dot M\\Omega^2}T^4. \\]\n各量の $H,\\Omega,\\alpha,f\\dot M$ への冪を代入すると，$H$ の冪：左辺 $-3x+2y-2$，右辺 $8$ → 全体で $H^{3x-2y+10}$．$\\Omega$ の冪：左辺 $-x+2y-1$，右辺 $8-2=6$ → $\\Omega^{x-2y+7}$ が右辺側に移り $H^{3x-2y+10}\\propto\\Omega^{-(x-2y+7)}$．$\\alpha$：左辺 $\\alpha^{-x-1}$ → $H^{\\cdots}\\propto\\alpha^{-(x+1)}$．$f\\dot M$：左辺 $x+1$，右辺 $-1$ → $(f\\dot M)^{x+2}$．\n$\\Omega\\propto r^{-3/2}$ なので $H\\propto r^{\\frac32\\frac{x-2y+7}{3x-2y+10}}$，\n\\[ \\beta=\\frac{3(x-2y+7)}{2(3x-2y+10)}-1=-\\frac{3x+2y-1}{2(3x-2y+10)}. \\]\n\n(2) $x=y=0$：$\\beta=1/20$．$x=1,y=-7/2$：$3x+2y-1=-5$，$3x-2y+10=20$ で $\\beta=5/40=1/8$．どちらも正で円盤はわずかにフレアする（$\\alpha$ 依存性はいずれも $H\\propto\\alpha^{-1/10}$ と弱い）．$\\beta=0$ は $3x+2y=1$（例：$x=0,y=1/2$）．\n\n(3) $x=y=0$ で\n\\[ C_\\kappa\\cdot\\frac{f\\dot M}{3\\pi\\alpha\\Omega H^2}=\\frac{128\\pi\\sigma}{9f\\dot M\\Omega^2}\\frac{\\mu^4\\Omega^8H^8}{\\mathcal R^4}\\ \\Rightarrow\\ H^{10}=\\frac{3C_\\kappa\\mathcal R^4(f\\dot M)^2}{128\\pi^2\\sigma\\alpha\\mu^4\\Omega^7}. \\]\n数値：$\\dot M=1.99\\times10^{33}\\times10^{-9}/3.16\\times10^7=6.3\\times10^{16}\\,\\mathrm{g\\,s^{-1}}$，$\\Omega=\\sqrt{GM/r^3}=1.15\\times10^{-2}\\,\\mathrm{s^{-1}}$．代入すると $H\\simeq1.5\\times10^8\\,\\mathrm{cm}$，$H/r\\simeq0.015$（このとき $T\\simeq2\\times10^4\\,\\mathrm K$，$\\Sigma\\simeq2\\times10^2\\,\\mathrm{g\\,cm^{-2}}$）．円盤は非常に薄い．"
+   }
+  ],
+  "idea": {
+   "tex": "one-zone の関係式を冪で解くと H の r 依存性は不透明度則の指数で決まり，3x+2y=1 が境界．電子散乱・クラマースともわずかにフレアする．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $\\beta$：-(3x+2y-1)/(2(3x-2y+10))\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "降着円盤",
+   "αディスク",
+   "不透明度",
+   "フレア",
+   "白色矮星"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-044",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 3,
+  "minutes": 25,
+  "theme": "白色矮星の降着によるスピンアップ",
+  "topic": "白色矮星の降着によるスピンアップ",
+  "statement": {
+   "tex": "半径が $R=\\Gamma M^{-\\zeta}$（$\\Gamma,\\zeta$ は定数）で与えられる縮退星が，降着円盤を通して表面のケプラー回転の比角運動量 $\\sqrt{GMR}$ をもつ物質を降着する．星は常に剛体回転し，慣性モーメントは $I=k^2MR^2$（$k^2$ 一定）とする．初期の自転は無視でき，初期質量を $M_0$ とする．\n\\begin{enumerate}\n\\item 自転角速度が表面の臨界値 $\\Omega_c=\\sqrt{GM/R^3}$ に達するときの質量 $M_c$ について，$M_c/M_0$ が $M_0$ や $\\Gamma$ によらず\n\\[ \\Bigl(\\frac{M_c}{M_0}\\Bigr)^{(3-\\zeta)/2}=\\frac{1}{1-k^2(3-\\zeta)/2} \\]\nとなることを示せ．\n\\item $n=3/2$ ポリトロープの白色矮星（$\\zeta=1/3$，$k^2=0.205$）で $M_0=0.5M_\\odot$ のとき，臨界回転までに降着できる質量 $\\Delta M$ を求めよ．\n\\item $k^2(3-\\zeta)/2\\ge1$ となる星は何が起こるか．物理的に意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $M_c\\approx0.635M_\\odot$，$\\Delta M\\approx0.135M_\\odot$．　(3) いくら降着しても臨界回転に達しない（降着角運動量が臨界回転に必要な量に追いつかない）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 比角運動量 $j=\\sqrt{GMR}=\\sqrt{G\\Gamma}\\,M^{(1-\\zeta)/2}$．降着した全角運動量は\n\\[ J(M)=\\int_{M_0}^{M}\\sqrt{G\\Gamma}\\,m^{(1-\\zeta)/2}dm=\\frac{2\\sqrt{G\\Gamma}}{3-\\zeta}\\Bigl(M^{(3-\\zeta)/2}-M_0^{(3-\\zeta)/2}\\Bigr). \\]\n臨界回転時の角運動量は\n\\[ I\\Omega_c=k^2MR^2\\sqrt{\\frac{GM}{R^3}}=k^2\\sqrt{GMR}\\,M=k^2\\sqrt{G\\Gamma}\\,M^{(3-\\zeta)/2}. \\]\n$J=I\\Omega_c$ とおくと $\\frac{2}{3-\\zeta}(x-x_0)=k^2x$（$x=M^{(3-\\zeta)/2}$）より $x/x_0=1/(1-k^2(3-\\zeta)/2)$．$\\Gamma$ と $M_0$ は比に現れない．\n\n(2) $(3-\\zeta)/2=4/3$，$k^2\\cdot4/3=0.2733$．$(M_c/M_0)^{4/3}=1/0.7267=1.376$，$M_c/M_0=1.376^{3/4}=1.2706$．$M_c=0.635M_\\odot$，$\\Delta M=0.135M_\\odot$．\n\n(3) $J(M)$ と $I\\Omega_c$ はともに $M^{(3-\\zeta)/2}$ に比例して増えるが，係数が $\\frac{2}{3-\\zeta}\\le k^2$ だと $J<I\\Omega_c$ が常に成り立つ．よって臨界回転に永久に到達しない（漸近的に $J/(I\\Omega_c)\\to\\frac{2}{k^2(3-\\zeta)}<1$）．中心集中が弱い（$k^2$ 大）星ほど回しにくいことを意味する．"
+   }
+  ],
+  "idea": {
+   "tex": "降着角運動量と臨界回転角運動量がともに同じ冪 M^{(3-ζ)/2} に比例するため，臨界到達の質量比は M0 によらない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "白色矮星",
+   "降着",
+   "角運動量",
+   "臨界回転",
+   "ポリトロープ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-045",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 3,
+  "minutes": 30,
+  "theme": "超相対論的中性子気体の比熱と臨界質量",
+  "topic": "超相対論的中性子気体の比熱と臨界質量",
+  "statement": {
+   "tex": "体積 $V$ に $N$ 個のスピン1/2の中性子が超相対論的（$\\varepsilon=pc$）な縮退フェルミ気体として存在する．数密度 $n=N/V$．\n\\begin{enumerate}\n\\item フェルミエネルギー $\\varepsilon_F$ を $n$ で表し，$k_BT\\ll\\varepsilon_F$ での定積比熱 $C$ を求めよ（ゾンマーフェルト展開の主要項）．\n\\item 質量 $m$ の中性子 $N$ 個が半径 $R$ の一様密度の球をなすとき，$T=0$ の運動エネルギーと重力エネルギー $-\\frac35Gm^2N^2/R$ の和を $R$ の関数として書き，平衡が存在しうる臨界数 $N_c$ を求めよ．\n\\item $N_c$ に対応する質量を太陽質量（$1.99\\times10^{30}$ kg）単位で数値評価せよ（$\\hbar=1.055\\times10^{-34}$ J s，$c=3.00\\times10^8$ m/s，$G=6.67\\times10^{-11}$ SI，$m=1.675\\times10^{-27}$ kg）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\varepsilon_F=\\hbar c(3\\pi^2n)^{1/3}$，$C=\\pi^2Nk_B\\dfrac{k_BT}{\\varepsilon_F}$．　(2) $E=\\frac{1}{R}\\left[\\frac34\\left(\\frac{9\\pi}{4}\\right)^{1/3}\\hbar cN^{4/3}-\\frac35Gm^2N^2\\right]$，$N_c=\\left(\\frac54\\right)^{3/2}\\left(\\frac{9\\pi}{4}\\right)^{1/2}\\left(\\frac{\\hbar c}{Gm^2}\\right)^{3/2}$．　(3) $N_c\\approx8.2\\times10^{57}$，$M\\approx6.9M_\\odot$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 状態密度 $D(\\varepsilon)=\\frac{V\\varepsilon^2}{\\pi^2(\\hbar c)^3}$，$N=\\frac{V\\varepsilon_F^3}{3\\pi^2(\\hbar c)^3}$ より $\\varepsilon_F=\\hbar c(3\\pi^2n)^{1/3}$．$D(\\varepsilon_F)=3N/\\varepsilon_F$．ゾンマーフェルト展開で $U(T)-U(0)=\\frac{\\pi^2}6(k_BT)^2D(\\varepsilon_F)=\\frac{\\pi^2}{2}\\frac{N(k_BT)^2}{\\varepsilon_F}$，よって $C=\\pi^2Nk_B\\,k_BT/\\varepsilon_F$．\n(2) $U_0=\\frac34N\\varepsilon_F$，$n=3N/(4\\pi R^3)$ より $3\\pi^2n=\\frac{9\\pi N}{4R^3}$，$U_0=\\frac34\\hbar c\\left(\\frac{9\\pi}4\\right)^{1/3}\\frac{N^{4/3}}{R}$．全エネルギーはともに $1/R$ に比例：\n\\[ E(R)=\\frac1R\\left[\\frac34\\left(\\frac{9\\pi}{4}\\right)^{1/3}\\hbar cN^{4/3}-\\frac35Gm^2N^2\\right]. \\]\n括弧が正なら $R\\to\\infty$ に膨張，負なら崩壊し，有限の $R$ での平衡はない．超相対論的縮退圧で支えられる上限は括弧が0となる $N^{2/3}=\\frac54\\left(\\frac{9\\pi}4\\right)^{1/3}\\frac{\\hbar c}{Gm^2}$，すなわち $N_c=\\left(\\frac54\\right)^{3/2}\\left(\\frac{9\\pi}{4}\\right)^{1/2}\\left(\\frac{\\hbar c}{Gm^2}\\right)^{3/2}$．\n(3) $\\hbar c/(Gm^2)=3.17\\times10^{-26}/(1.871\\times10^{-64})=1.69\\times10^{38}$，$^{3/2}$ で $2.20\\times10^{57}$．係数 $1.398\\times2.659=3.72$．$N_c\\approx8.2\\times10^{57}$，$M=N_cm\\approx1.37\\times10^{31}$ kg $\\approx6.9M_\\odot$（一様密度・非相対論的重力の粗い評価）．"
+   }
+  ],
+  "idea": {
+   "tex": "超相対論的縮退圧は重力と同じ1/R依存になるため平衡半径が決まらず，粒子数の上限（チャンドラセカール型）が生じる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "縮退フェルミ気体",
+   "超相対論",
+   "ゾンマーフェルト展開",
+   "チャンドラセカール限界",
+   "中性子星"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-046",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 3,
+  "minutes": 35,
+  "theme": "一様密度の白色矮星模型と相対論的限界質量",
+  "topic": "一様密度の白色矮星模型と相対論的限界質量",
+  "statement": {
+   "tex": "白色矮星を，質量 $M$，半径 $R$ の一様密度の球で，電子（質量 $m_e$）の縮退圧で支えられているとする．組成は炭素で，核子1個あたり電子 $1/2$ 個（電子数 $N_e=M/(2m_p)$）．重力エネルギーは $-\\frac35GM^2/R$，電子は $T=0$ のフェルミ気体とする．$M_\\odot=2.0\\times10^{30}\\ {\\rm kg}$．\n\\begin{enumerate}\n\\item 電子を非相対論的として全エネルギーを $R$ について最小化し，$R(M)$ を求めよ．$M=M_\\odot$ での値を km で求めよ．\n\\item (1) の解で電子のフェルミ運動量 $p_F$ を $m_ec$ と比べよ．$p_F=m_ec$ となる質量 $M_{\\rm rel}$ を $M_\\odot$ 単位で求めよ．\n\\item 電子が超相対論的（$E=pc$）なときの運動エネルギーを求め，重力エネルギーと同じ $R$ 依存性になることを示せ．平衡が存在しなくなる臨界質量 $M_c$ を求め，$M_\\odot$ 単位で数値を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R=\\Bigl(\\dfrac{9\\pi}4\\Bigr)^{2/3}\\dfrac{\\hbar^2}{Gm_e(2m_p)^{5/3}M^{1/3}}$，$R(M_\\odot)\\approx7.1\\times10^3\\ {\\rm km}$．　(2) $p_F/m_ec\\approx0.87$（$M_\\odot$），$p_F\\propto M^{2/3}$ より $M_{\\rm rel}\\approx1.22M_\\odot$．　(3) $E_{\\rm kin}=\\frac34N_e\\hbar c(9\\pi N_e/4)^{1/3}/R$，$M_c=\\Bigl[\\frac54\\bigl(\\frac{9\\pi}4\\bigr)^{1/3}\\Bigr]^{3/2}\\dfrac{(\\hbar c/G)^{3/2}}{(2m_p)^2}\\approx1.7M_\\odot$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "電子数密度 $n_e=N_e/(\\frac43\\pi R^3)$，$p_F=\\hbar(3\\pi^2n_e)^{1/3}=\\hbar(9\\pi N_e/4)^{1/3}/R$．\n(1) 非相対論的：$E_{\\rm kin}=\\frac35N_e\\frac{p_F^2}{2m_e}=\\frac{A}{R^2}$，$A=\\frac35N_e\\frac{\\hbar^2}{2m_e}\\bigl(\\frac{9\\pi N_e}4\\bigr)^{2/3}$．$E=A/R^2-B/R$（$B=\\frac35GM^2$）を最小化して $R=2A/B$：\n\\[ R=\\frac{\\hbar^2N_e(9\\pi N_e/4)^{2/3}}{m_eGM^2}=\\Bigl(\\frac{9\\pi}4\\Bigr)^{2/3}\\frac{\\hbar^2}{Gm_e(2m_p)^{5/3}M^{1/3}}. \\]\n$M=M_\\odot$ で $R=7.1\\times10^6\\ {\\rm m}\\approx7.1\\times10^3\\ {\\rm km}$（地球程度）．\n(2) $p_F=\\hbar(9\\pi N_e/4)^{1/3}/R\\propto M^{1/3}\\cdot M^{1/3}=M^{2/3}$．数値で $p_F/(m_ec)=0.87$（$M_\\odot$）．よって $M_{\\rm rel}=M_\\odot(1/0.874)^{3/2}=1.22M_\\odot$．太陽質量程度で電子はすでにほぼ相対論的であり，非相対論的な $R\\propto M^{-1/3}$ は破れる．\n(3) 超相対論的：$E_{\\rm kin}=\\frac34N_ep_Fc=\\frac{3}{4}N_e\\hbar c\\bigl(\\frac{9\\pi N_e}4\\bigr)^{1/3}\\frac1R$，重力と同じ $1/R$．\n\\[ E=\\frac1R\\Bigl[\\frac34\\hbar c\\Bigl(\\frac{9\\pi}4\\Bigr)^{1/3}N_e^{4/3}-\\frac35GM^2\\Bigr]. \\]\n括弧が正なら $R$ を大きくしてエネルギーを下げようとし（膨張して非相対論的領域に戻る），負なら $R\\to0$ へ崩壊する．臨界は括弧が0：$N_e=M/(2m_p)$ を代入し\n\\[ M_c^{2/3}=\\frac54\\Bigl(\\frac{9\\pi}4\\Bigr)^{1/3}\\frac{\\hbar c}{G(2m_p)^{4/3}}\\ \\Rightarrow\\ M_c=\\Bigl[\\frac54\\Bigl(\\frac{9\\pi}4\\Bigr)^{1/3}\\Bigr]^{3/2}\\frac{(\\hbar c/G)^{3/2}}{(2m_p)^2}=3.4\\times10^{30}\\ {\\rm kg}\\approx1.7M_\\odot. \\]\n一様密度近似のため，正確なチャンドラセカール質量 $1.44M_\\odot$ より少し大きいが，$(\\hbar c/G)^{3/2}/m_p^2$ というスケールと，$M_{\\rm rel}$ と同程度であることが本質．"
+   }
+  ],
+  "idea": {
+   "tex": "非相対論的縮退圧は $1/R^2$，重力は $1/R$ で平衡半径が決まるが，質量が増えると電子が相対論的になり運動エネルギーも $1/R$ になって平衡が消える．これが限界質量の起源．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "白色矮星",
+   "縮退圧",
+   "チャンドラセカール質量",
+   "フェルミ気体",
+   "相対論的電子",
+   "変分法"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-047",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 3,
+  "minutes": 30,
+  "theme": "電波ローブ電子の寿命と最適磁場",
+  "topic": "電波ローブ電子の寿命と最適磁場",
+  "statement": {
+   "tex": "電波銀河のローブの電波はシンクロトロン放射である．ローレンツ因子 $\\gamma$ の電子は磁場 $B$ 中で主に $\\nu\\simeq\\frac32\\gamma^2\\nu_g$（$\\nu_g=eB/2\\pi m_ec=2.80\\,B[\\mathrm{G}]\\,\\mathrm{MHz}$）で放射する．電子のエネルギー損失率はシンクロトロンと宇宙背景放射（CMB）による逆コンプトン散乱の和\n\\[P=\\tfrac43\\sigma_Tc\\gamma^2\\,(U_B+U_{\\rm CMB}),\\qquad U_B=\\frac{B^2}{8\\pi},\\quad U_{\\rm CMB}=4.17\\times10^{-13}(1+z)^4\\ \\mathrm{erg\\,cm^{-3}}\\]\nとし（cgs），冷却時間を $t=\\gamma m_ec^2/P$ と定義する．$\\sigma_T=6.65\\times10^{-25}\\,\\mathrm{cm^2}$，$m_ec=2.73\\times10^{-17}\\,\\mathrm{g\\,cm\\,s^{-1}}$，$1\\,\\mathrm{yr}=3.16\\times10^7\\,\\mathrm{s}$．放射周波数はローブ静止系で $\\nu=1.4\\,\\mathrm{GHz}$ に固定する．\n\\begin{enumerate}\n\\item $z=0$，$B=10\\,\\mu\\mathrm{G}$ のとき，$\\gamma$ と冷却時間 $t$ を求めよ．\n\\item $\\nu$ を固定して $B$ を変えると，$t$ はある $B$ で最大になることを示し，その磁場を $B_{\\rm CMB}\\equiv\\sqrt{8\\pi U_{\\rm CMB}}$ で表せ．$z=0$ での最大寿命 $t_{\\max}$ を求め，$t_{\\max}$ の $z$ 依存性を答えよ．\n\\item 中心核から $1\\,\\mathrm{Mpc}$ 離れたローブに，電子が高々 $0.1c$ で運ばれるとする．$z=0$ と $z=1$ のそれぞれで，$1.4\\,\\mathrm{GHz}$ を放射する電子が中心核から再加速なしに運ばれてきたと考えてよいか判定せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\gamma\\approx5.8\\times10^3$，$t\\approx3.8\\times10^7\\,\\mathrm{yr}$　(2) $B_{\\rm opt}=B_{\\rm CMB}/\\sqrt3\\approx1.9\\,\\mu\\mathrm{G}$，$t_{\\max}\\approx1.3\\times10^8\\,\\mathrm{yr}$，$t_{\\max}\\propto(1+z)^{-3}$　(3) 移動時間 $3.3\\times10^7\\,\\mathrm{yr}$．$z=0$ では不可能ではない（$B\\approx B_{\\rm opt}$ なら可），$z=1$ では $t_{\\max}\\approx1.6\\times10^7\\,\\mathrm{yr}$ なので不可能で，ローブ内での再加速が必要．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\nu_g=2.80\\times10^{6}\\times10^{-5}=28\\,\\mathrm{Hz}$．$\\gamma=\\sqrt{\\nu/(1.5\\nu_g)}=\\sqrt{1.4\\times10^9/42}=5.77\\times10^{3}$．\n$U_B=(10^{-5})^2/8\\pi=3.98\\times10^{-12}$，$U_{\\rm CMB}=4.17\\times10^{-13}$（$\\mathrm{erg\\,cm^{-3}}$）．\n\\[t=\\frac{3m_ec}{4\\sigma_T\\gamma(U_B+U_{\\rm CMB})}=\\frac{3\\times2.73\\times10^{-17}}{4\\times6.65\\times10^{-25}\\times5.77\\times10^{3}\\times4.40\\times10^{-12}}\\,\\mathrm{s}\\approx1.21\\times10^{15}\\,\\mathrm{s}\\approx3.8\\times10^{7}\\,\\mathrm{yr}.\\]\n(2) $\\nu$ 固定なら $\\gamma\\propto B^{-1/2}$ なので\n\\[t\\propto\\frac{B^{1/2}}{B^2+B_{\\rm CMB}^2}.\\]\n$\\frac{d}{dB}\\ln t=\\frac1{2B}-\\frac{2B}{B^2+B_{\\rm CMB}^2}=0$ より $B^2+B_{\\rm CMB}^2=4B^2$，すなわち $B_{\\rm opt}=B_{\\rm CMB}/\\sqrt3$．弱い磁場では高い $\\gamma$ が必要で逆コンプトン損失が効き，強い磁場ではシンクロトロン損失が効くため，中間に最大がある．\n$z=0$ で $B_{\\rm CMB}=\\sqrt{8\\pi\\times4.17\\times10^{-13}}=3.24\\,\\mu\\mathrm{G}$，$B_{\\rm opt}=1.87\\,\\mu\\mathrm{G}$，このとき $\\gamma=1.34\\times10^4$，$U_B+U_{\\rm CMB}=\\frac43U_{\\rm CMB}$ で\n\\[t_{\\max}=\\frac{3m_ec}{4\\sigma_T\\gamma\\cdot\\frac43U_{\\rm CMB}}\\approx4.1\\times10^{15}\\,\\mathrm{s}\\approx1.3\\times10^{8}\\,\\mathrm{yr}.\\]\n$t_{\\max}\\propto B_{\\rm opt}^{1/2}/B_{\\rm opt}^{2}\\propto B_{\\rm CMB}^{-3/2}\\propto[(1+z)^2]^{-3/2}=(1+z)^{-3}$．\n(3) 移動時間 $1\\,\\mathrm{Mpc}/0.1c=3.3\\times10^{7}\\,\\mathrm{yr}$．$z=0$ では $t_{\\max}=1.3\\times10^8\\,\\mathrm{yr}$ を下回るので，磁場が $B_{\\rm opt}$ 程度なら輸送は可能（ただし $B=10\\,\\mu\\mathrm{G}$ だと $3.8\\times10^7\\,\\mathrm{yr}$ でぎりぎり）．$z=1$ では $t_{\\max}=1.3\\times10^8/8\\approx1.6\\times10^{7}\\,\\mathrm{yr}<3.3\\times10^7\\,\\mathrm{yr}$ で，どんな磁場でも電子は途中で冷えてしまう．したがってローブ内（ホットスポットの衝撃波など）での粒子再加速が必要である．"
+   }
+  ],
+  "idea": {
+   "tex": "ローブ電子の寿命はシンクロトロンとCMB逆コンプトンの和で決まり，観測周波数を固定すると $B=B_{\\rm CMB}/\\sqrt3$ で最大，最大寿命は $(1+z)^{-3}$ で縮む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "シンクロトロン放射",
+   "逆コンプトン散乱",
+   "電波ローブ",
+   "粒子加速",
+   "CMB"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-048",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 3,
+  "minutes": 30,
+  "theme": "中性子縮退圧の簡単なモデルと限界質量",
+  "topic": "中性子縮退圧の簡単なモデルと限界質量",
+  "statement": {
+   "tex": "一様密度の球（半径 $R$）に $N$ 個の中性子（質量 $m_n$）が詰まった星を考える．中性子は温度 $0$ の理想フェルミ気体とし，重力エネルギーは $-\\frac35GM^2/R$（$M=Nm_n$）とする．\n\\begin{enumerate}\n\\item 非相対論的縮退のとき運動エネルギーは $E_K=\\frac35NE_F$，$E_F=\\frac{\\hbar^2}{2m_n}(3\\pi^2n)^{2/3}$ である．全エネルギーを最小にする半径 $R(M)$ を求め，$M=1.4M_\\odot$ での値を km 単位で求めよ．\n\\item このモデルで $R(M)$ がシュワルツシルト半径 $2GM/c^2$ に一致する質量を求めよ．\n\\item 極端に相対論的な縮退では $E_K=\\frac34N\\hbar c(3\\pi^2n)^{1/3}$ である．このとき運動エネルギーと重力エネルギーがともに $1/R$ に比例することを示し，重力崩壊を止められなくなる臨界質量 $M_c$ を $\\hbar,c,G,m_n$ で表して数値を求めよ．あわせて，太陽・白色矮星・中性子星がそれぞれ何によって崩壊を免れているかを一言ずつ述べよ．\n\\end{enumerate}\n$\\hbar=1.055\\times10^{-34}\\,\\mathrm{J\\,s}$，$G=6.674\\times10^{-11}$，$m_n=1.675\\times10^{-27}\\,\\mathrm{kg}$，$M_\\odot=1.989\\times10^{30}\\,\\mathrm{kg}$．"
+  },
+  "answer": {
+   "tex": "(1) $R=\\left(\\frac{9\\pi}4\\right)^{2/3}\\frac{\\hbar^2}{Gm_n^{8/3}M^{1/3}}\\approx11\\,\\mathrm{km}$　(2) $M\\approx2.9M_\\odot$　(3) $M_c=\\left[\\frac54\\left(\\frac{9\\pi}4\\right)^{1/3}\\right]^{3/2}\\left(\\frac{\\hbar c}{Gm_n^2}\\right)^{3/2}m_n\\approx6.9M_\\odot$．太陽：熱的ガス圧，白色矮星：電子の縮退圧，中性子星：中性子の縮退圧と核力の斥力．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $n=3N/4\\pi R^3$ より $(3\\pi^2n)^{2/3}=(9\\pi N/4)^{2/3}R^{-2}$．\n\\[E(R)=\\frac{A}{R^2}-\\frac{B}{R},\\quad A=\\frac{3\\hbar^2}{10m_n}\\left(\\frac{9\\pi}4\\right)^{2/3}N^{5/3},\\quad B=\\frac35Gm_n^2N^2.\\]\n$dE/dR=0$ より $R=2A/B=\\left(\\frac{9\\pi}4\\right)^{2/3}\\frac{\\hbar^2}{Gm_n^3}N^{-1/3}=\\left(\\frac{9\\pi}4\\right)^{2/3}\\frac{\\hbar^2}{Gm_n^{8/3}M^{1/3}}$．\n$M=1.4M_\\odot$（$N=1.66\\times10^{57}$）を代入して $R\\approx1.10\\times10^{4}\\,\\mathrm{m}=11\\,\\mathrm{km}$．このとき $2GM/c^2=4.1\\,\\mathrm{km}$ で，同じオーダーなので一般相対論が無視できないことがわかる．\n(2) $R=KM^{-1/3}$（$K=(9\\pi/4)^{2/3}\\hbar^2/(Gm_n^{8/3})$）と $2GM/c^2$ を等置すると $M^{4/3}=Kc^2/2G$，$M=(Kc^2/2G)^{3/4}\\approx5.8\\times10^{30}\\,\\mathrm{kg}\\approx2.9M_\\odot$．質量が増えると縮退星は小さくなり，やがて自分のシュワルツシルト半径に追いつかれる．\n(3) $(3\\pi^2n)^{1/3}=(9\\pi N/4)^{1/3}/R$ より $E_K=\\frac34\\hbar c(9\\pi/4)^{1/3}N^{4/3}/R$．重力も $\\propto1/R$ なので $E=(C_K-B)/R$ となり，$C_K>B$ なら膨張して非相対論的領域へ戻り安定，$C_K<B$ なら $R\\to0$ へ崩壊する．臨界は $\\frac34\\hbar c(9\\pi/4)^{1/3}N^{4/3}=\\frac35Gm_n^2N^2$：\n\\[N_c=\\left[\\frac54\\left(\\frac{9\\pi}4\\right)^{1/3}\\right]^{3/2}\\left(\\frac{\\hbar c}{Gm_n^2}\\right)^{3/2},\\quad M_c=N_cm_n\\approx6.9M_\\odot.\\]\n（$(\\hbar c/Gm_n^2)^{3/2}m_n\\approx1.85M_\\odot$ に係数 $3.7$ がかかる．一様密度・一般相対論無視の粗いモデルなので，実際の上限 $2$〜$3M_\\odot$ より大きく出る．）\n太陽は高温ガスの熱的圧力（核融合で熱が補給される），白色矮星は電子の縮退圧（上限はチャンドラセカール質量），中性子星は中性子の縮退圧と短距離での核力の斥力で支えられている．"
+   }
+  ],
+  "idea": {
+   "tex": "縮退圧と重力のエネルギー収支から半径 $\\propto M^{-1/3}$ を導き，シュワルツシルト半径との交差と相対論的縮退での臨界質量という二つの崩壊条件を比べる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "中性子星",
+   "縮退圧",
+   "チャンドラセカール質量",
+   "ランダウの議論",
+   "重力崩壊"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-049",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 3,
+  "minutes": 25,
+  "theme": "シンクロトロンスペクトルと放射年齢",
+  "topic": "シンクロトロンスペクトルと放射年齢",
+  "statement": {
+   "tex": "電波ローブの電子がべき分布 $N(\\gamma)\\,d\\gamma\\propto\\gamma^{-p}d\\gamma$ をもち，ローレンツ因子 $\\gamma$ の電子は振動数 $\\nu\\simeq\\frac32\\gamma^2\\nu_g$（$\\nu_g=2.80\\,B[\\mathrm{G}]\\,\\mathrm{MHz}$）付近だけで放射するとする．1電子の放射パワーは $P=\\frac43\\sigma_Tc\\gamma^2U_B$，$U_B=B^2/8\\pi$（cgs）．\n\\begin{enumerate}\n\\item 放射スペクトルが $S_\\nu\\propto\\nu^{-\\alpha}$，$\\alpha=(p-1)/2$ となることを示し，$p=2.4$ のときの $\\alpha$ を求めよ．\n\\item ある時刻に一度だけ注入された電子集団が，その後シンクロトロン損失のみで冷却するとする．$d\\gamma/dt=-b\\gamma^2$ の $b$ を求め，時間 $t$ 後には $\\gamma>1/(bt)$ の電子が存在しないことを示せ．$B=5\\,\\mu\\mathrm{G}$ でスペクトルの折れ曲がりが $\\nu_b=5\\,\\mathrm{GHz}$ に見えるとき，電子集団の年齢を求めよ．\n\\item ローブが中心核から $100\\,\\mathrm{kpc}$ まで広がっているとき，ローブ先端の平均前進速度の下限を求めよ．\n\\end{enumerate}\n$\\sigma_T=6.65\\times10^{-25}\\,\\mathrm{cm^2}$，$m_ec^2=8.19\\times10^{-7}\\,\\mathrm{erg}$，$c=3.00\\times10^{10}\\,\\mathrm{cm/s}$，$1\\,\\mathrm{kpc}=3.086\\times10^{21}\\,\\mathrm{cm}$，$1\\,\\mathrm{yr}=3.16\\times10^7\\,\\mathrm{s}$．"
+  },
+  "answer": {
+   "tex": "(1) $\\alpha=(p-1)/2=0.7$　(2) $b=\\frac{4\\sigma_TU_B}{3m_ec}\\approx3.2\\times10^{-20}\\,\\mathrm{s^{-1}}$，年齢 $\\approx6.4\\times10^7\\,\\mathrm{yr}$　(3) $\\approx5\\times10^{-3}c\\approx1.5\\times10^3\\,\\mathrm{km/s}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\nu\\propto\\gamma^2$ なので $\\gamma\\propto\\nu^{1/2}$，$d\\gamma\\propto\\nu^{-1/2}d\\nu$．単位振動数あたりの放射 $S_\\nu d\\nu=P(\\gamma)N(\\gamma)d\\gamma\\propto\\gamma^2\\gamma^{-p}d\\gamma\\propto\\nu^{(2-p)/2}\\nu^{-1/2}d\\nu=\\nu^{-(p-1)/2}d\\nu$．$p=2.4$ で $\\alpha=0.7$．\n(2) $\\frac{d}{dt}(\\gamma m_ec^2)=-\\frac43\\sigma_Tc\\gamma^2U_B$ より $b=\\frac{4\\sigma_TU_B}{3m_ec}$．解は $\\frac1\\gamma=\\frac1{\\gamma_0}+bt$，すなわち $\\gamma=\\frac{\\gamma_0}{1+b\\gamma_0t}<\\frac1{bt}$．どんな高エネルギーの電子も時間 $t$ 後には $\\gamma_b=1/(bt)$ 以下に冷えるので，$\\nu_b=\\frac32\\gamma_b^2\\nu_g$ より上でスペクトルが急に落ちる．\n$U_B=(5\\times10^{-6})^2/8\\pi=9.95\\times10^{-13}\\,\\mathrm{erg\\,cm^{-3}}$，$m_ec=m_ec^2/c=2.73\\times10^{-17}$：$b=\\frac{4\\times6.65\\times10^{-25}\\times9.95\\times10^{-13}}{3\\times2.73\\times10^{-17}}=3.2\\times10^{-20}\\,\\mathrm{s^{-1}}$．\n$\\nu_g=14\\,\\mathrm{Hz}$，$\\gamma_b=\\sqrt{5\\times10^9/21}=1.54\\times10^4$．$t=1/(b\\gamma_b)=2.0\\times10^{15}\\,\\mathrm{s}\\approx6.4\\times10^{7}\\,\\mathrm{yr}$．\n(3) ローブ中の最も古い電子の年齢が高々これなので，ローブ先端は $6.4\\times10^7\\,\\mathrm{yr}$ 以内に $100\\,\\mathrm{kpc}$ 進んだはずである．$v\\ge\\frac{3.086\\times10^{23}}{2.0\\times10^{15}}\\,\\mathrm{cm/s}=1.5\\times10^{8}\\,\\mathrm{cm/s}\\approx5\\times10^{-3}c$．"
+   }
+  ],
+  "idea": {
+   "tex": "べき型電子分布からスペクトル指数を導き，シンクロトロン冷却によるスペクトルの折れ曲がりを時計として使ってローブの年齢と成長速度を見積もる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $\\alpha$：0.7\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "シンクロトロン放射",
+   "スペクトル指数",
+   "放射冷却",
+   "スペクトル年齢",
+   "電波ローブ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-050",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 3,
+  "minutes": 35,
+  "theme": "X線パルサー連星の質量と食からの伴星半径",
+  "topic": "X線パルサー連星の質量と食からの伴星半径",
+  "statement": {
+   "tex": "X線パルサー（中性子星）と大質量の光学星からなる円軌道連星がある．観測から次が得られた：公転周期 $P=8.964$ 日；X線パルスの到着時刻の遅れが振幅 $113.0$ 光秒で正弦的に変化する；光学星の視線速度の振幅 $K_O=21.7\\,\\mathrm{km/s}$；X線は各周期ごとに $1.72$ 日間食される．軌道傾斜角を $i$（$i=90^\\circ$ で真横から見る）とする．$G=6.674\\times10^{-11}$（SI），$c=2.998\\times10^8\\,\\mathrm{m/s}$，$M_\\odot=1.989\\times10^{30}\\,\\mathrm{kg}$，$R_\\odot=6.957\\times10^8\\,\\mathrm{m}$．\n\\begin{enumerate}\n\\item 中性子星の視線速度振幅 $K_N$ と質量比 $q=M_N/M_O$ を求めよ．\n\\item $M_N\\sin^3i$，$M_O\\sin^3i$ を太陽質量単位で求めよ．$i=90^\\circ$ と $i=70^\\circ$ の場合の中性子星質量を答えよ．\n\\item $i=90^\\circ$ とし，光学星を球とみなして食の継続時間からその半径を $R_\\odot$ 単位で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $K_N\\approx274.8\\,\\mathrm{km/s}$，$q\\approx0.0790$　(2) $M_N\\sin^3i\\approx1.77M_\\odot$，$M_O\\sin^3i\\approx22.4M_\\odot$；$i=90^\\circ$ で $1.77M_\\odot$，$i=70^\\circ$ で $\\approx2.14M_\\odot$　(3) $R_O\\approx29.8R_\\odot$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 遅れの振幅は中性子星の重心まわり軌道半径の視線成分 $a_N\\sin i=113.0\\times c=3.388\\times10^{10}\\,\\mathrm{m}$．よって $K_N=2\\pi a_N\\sin i/P=2\\pi\\times3.388\\times10^{10}/(7.745\\times10^5)\\approx2.748\\times10^5\\,\\mathrm{m/s}$．重心の定義 $M_Na_N=M_Oa_O$ より $q=M_N/M_O=a_O/a_N=K_O/K_N\\approx0.0790$．\n(2) 相対軌道半径 $a=a_N+a_O$，$a\\sin i=(K_N+K_O)P/(2\\pi)$．第3法則 $G(M_N+M_O)=4\\pi^2a^3/P^2$ より\n\\[ (M_N+M_O)\\sin^3i=\\frac{P(K_N+K_O)^3}{2\\pi G}\\approx4.82\\times10^{31}\\,\\mathrm{kg}\\approx24.2M_\\odot. \\]\n$M_N\\sin^3i=24.2\\times q/(1+q)\\approx1.77M_\\odot$，$M_O\\sin^3i=24.2/(1+q)\\approx22.4M_\\odot$．$i=90^\\circ$ なら $M_N\\approx1.77M_\\odot$，$i=70^\\circ$ なら $\\sin^370^\\circ=0.830$ で $M_N\\approx2.14M_\\odot$．\n(3) $a=a_N(1+q)=3.388\\times10^{10}\\times1.079\\approx3.66\\times10^{10}\\,\\mathrm{m}\\approx52.5R_\\odot$．真横から見ると，中性子星が光学星の陰に入るのは，光学星から見た位相角が $\\pm\\theta_e$ の範囲で $a\\sin\\theta_e=R_O$．継続時間 $\\Delta t=2\\theta_eP/(2\\pi)$ より $\\theta_e=\\pi\\Delta t/P=\\pi\\times1.72/8.964=0.603\\,\\mathrm{rad}$．$R_O=a\\sin\\theta_e\\approx52.5\\times0.567\\approx29.8R_\\odot$．"
+   }
+  ],
+  "idea": {
+   "tex": "パルス到着時刻の遅れが中性子星の軌道半径を光秒で直接与え，光学星の速度振幅と組み合わせると両方の質量（$\\sin^3 i$ つき）が決まる．食の長さが伴星の大きさを与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連星",
+   "中性子星",
+   "質量関数",
+   "食",
+   "パルサー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-051",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 3,
+  "minutes": 30,
+  "theme": "エディントン降着中性子星と重力赤方偏移",
+  "topic": "エディントン降着中性子星と重力赤方偏移",
+  "statement": {
+   "tex": "質量 $M=1.4M_\\odot$，半径 $R=10\\ \\mathrm{km}$ の中性子星が水素ガスを降着し，表面全体から黒体放射している（$M_\\odot=1.99\\times10^{30}\\ \\mathrm{kg}$，トムソン断面積 $\\sigma_T=6.65\\times10^{-29}\\ \\mathrm{m^2}$）．\n\\begin{enumerate}\n\\item エディントン光度 $L_{\\rm Edd}$ と，それを降着エネルギー $GM\\dot M/R$ でまかなうための降着率 $\\dot M$（$M_\\odot/$年単位）を求めよ．\n\\item 光度が $L_{\\rm Edd}$ のときの表面温度と，光子エネルギー分布のピーク $h\\nu\\approx2.82kT$ を keV で求めよ．\n\\item 遠方の観測者が測る温度と光度は重力赤方偏移で $T_\\infty=T\\sqrt{1-r_s/R}$，$L_\\infty=L(1-r_s/R)$（$r_s=2GM/c^2$）となる．この観測者が赤方偏移を無視して $L_\\infty=4\\pi R_\\infty^2\\sigma T_\\infty^4$ から半径 $R_\\infty$ を推定すると何 km になるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L_{\\rm Edd}\\approx1.8\\times10^{31}\\ \\mathrm W$，$\\dot M\\approx1.5\\times10^{-8}M_\\odot/$年．　(2) $T\\approx2.2\\times10^7\\ \\mathrm K$，ピーク約 $5.4\\ \\mathrm{keV}$．　(3) $r_s=4.1\\ \\mathrm{km}$，$T_\\infty=1.7\\times10^7\\ \\mathrm K$，$R_\\infty=R/\\sqrt{1-r_s/R}\\approx13\\ \\mathrm{km}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 放射圧（電子のトムソン散乱）と陽子への重力のつり合い $\\frac{L\\sigma_T}{4\\pi r^2c}=\\frac{GMm_p}{r^2}$ より\n\\[ L_{\\rm Edd}=\\frac{4\\pi GMm_pc}{\\sigma_T}=1.76\\times10^{31}\\ \\mathrm W\\ (\\approx4.6\\times10^4L_\\odot). \\]\n$\\dot M=L_{\\rm Edd}R/(GM)=1.76\\times10^{31}\\times10^4/1.86\\times10^{20}=9.5\\times10^{14}\\ \\mathrm{kg/s}=1.5\\times10^{-8}M_\\odot/$年．\n\\\\(2) $T=(L/4\\pi R^2\\sigma)^{1/4}=2.23\\times10^7\\ \\mathrm K$，$kT=1.92\\ \\mathrm{keV}$，ピーク $\\approx5.4\\ \\mathrm{keV}$（X線）．\n\\\\(3) $r_s=2GM/c^2=4.14\\ \\mathrm{km}$，$1-r_s/R=0.586$．$T_\\infty=2.23\\times10^7\\times0.766=1.71\\times10^7\\ \\mathrm K$．\n$R_\\infty^2=\\frac{L_\\infty}{4\\pi\\sigma T_\\infty^4}=\\frac{L(1-r_s/R)}{4\\pi\\sigma T^4(1-r_s/R)^2}=\\frac{R^2}{1-r_s/R}$ より $R_\\infty=R/\\sqrt{1-r_s/R}=13.1\\ \\mathrm{km}$．赤方偏移を無視すると半径を約3割過大評価する．"
+   }
+  ],
+  "idea": {
+   "tex": "降着中性子星の X 線黒体放射を，エディントン限界と一般相対論的赤方偏移による見かけの半径まで含めて解釈する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "中性子星",
+   "エディントン光度",
+   "降着",
+   "黒体放射",
+   "重力赤方偏移",
+   "X線"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-052",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 3,
+  "minutes": 30,
+  "theme": "縮退電子気体の補間状態方程式の精度",
+  "topic": "縮退電子気体の補間状態方程式の精度",
+  "statement": {
+   "tex": "絶対零度で完全縮退した電子気体（電子1個あたりの質量 $\\mu_e m_u$, $\\mu_e=2$）の圧力は，$x=p_F/(m_ec)$ を用いて厳密に\n\\[P=A\\,f(x),\\quad f(x)=x(2x^2-3)\\sqrt{x^2+1}+3\\sinh^{-1}x,\\quad A=\\frac{\\pi m_e^4c^5}{3h^3}\\approx6.00\\times10^{22}\\ \\mathrm{dyn\\,cm^{-2}}\\]\nと書ける．非相対論的極限 $P_N=K_N\\rho^{5/3}$ と超相対論的極限 $P_R=K_R\\rho^{4/3}$ をつなぐ補間式 $P_{\\rm int}=P_NP_R/\\sqrt{P_N^2+P_R^2}$ の精度を調べる．\n\\begin{enumerate}\n\\item $f(x)$ の $x\\ll1$ と $x\\gg1$ での主要項を求め，$P_N=P_R$ となる点がちょうど $x=5/4$ であることを示せ．\n\\item $x=1$ に対応する密度 $\\rho_1$ を求め，$P_N=P_R$ となる密度 $\\rho_0$ との比 $\\rho_1/\\rho_0$ が $\\mu_e$ や物理定数によらない数になることを示せ．$\\rho_0$ の数値も求めよ．\n\\item $x=5/4$ での $P_{\\rm int}/P$ と $P_N/P$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $f\\approx\\frac85x^5$（$x\\ll1$），$f\\approx2x^4$（$x\\gg1$）；$\\frac85x^5=2x^4\\Rightarrow x=5/4$．　(2) $\\rho_1=\\frac{8\\pi\\mu_em_u}{3}\\left(\\frac{m_ec}{h}\\right)^3\\approx1.95\\times10^6\\ \\mathrm{g\\,cm^{-3}}$，$\\rho_1/\\rho_0=(4/5)^3=0.512$，$\\rho_0\\approx3.80\\times10^6\\ \\mathrm{g\\,cm^{-3}}$．　(3) $P_{\\rm int}/P\\approx1.018$，$P_N/P=P_R/P\\approx1.44$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\sinh^{-1}x$ と $\\sqrt{1+x^2}$ をテイラー展開すると，$x\\ll1$ で低次項が打ち消し合い $f(x)=\\frac85x^5-\\frac47x^7+\\cdots$．$x\\gg1$ では $x(2x^2-3)\\sqrt{x^2+1}=2x^4-2x^2+\\cdots$ が支配的で $f\\approx2x^4$．$x\\propto\\rho^{1/3}$ なので $P_N=\\frac85Ax^5$, $P_R=2Ax^4$ とそれぞれ書け，$P_N=P_R\\iff\\frac85x=2\\iff x=\\frac54$．\n\n(2) $n_e=\\frac{8\\pi}{3h^3}p_F^3$, $\\rho=\\mu_em_un_e$ より $\\rho=\\frac{8\\pi\\mu_em_u}{3}\\left(\\frac{m_ec}{h}\\right)^3x^3$．$x=1$ で $\\rho_1=1.95\\times10^6\\ \\mathrm{g\\,cm^{-3}}$（$\\mu_e=2$）．$\\rho\\propto x^3$ なので $\\rho_1/\\rho_0=(1/(5/4))^3=0.512$ で，定数にも $\\mu_e$ にもよらない．$\\rho_0=\\rho_1/0.512=3.80\\times10^6\\ \\mathrm{g\\,cm^{-3}}$．（$K_N=3.16\\times10^{12}$, $K_R=4.93\\times10^{14}$ cgs から $(K_R/K_N)^3$ としても同じ．）\n\n(3) $x=5/4$：$\\sqrt{x^2+1}=\\sqrt{41}/4=1.6008$，$x(2x^2-3)=1.25\\times0.125=0.15625$，$\\sinh^{-1}1.25=\\ln(1.25+1.6008)=1.0476$．$f=0.15625\\times1.6008+3\\times1.0476=0.2501+3.1428=3.393$．$P_N=P_R=\\frac85(1.25)^5A=4.883A$ で $P_N/P=4.883/3.393=1.439$．補間式は $P_{\\rm int}=P_N/\\sqrt2=3.453A$ で，$P_{\\rm int}/P=1.018$．各極限は遷移域で厳密値を44%も上回るが，補間式の誤差は2%弱にすぎない（$x$ 全域で見ても最大誤差は $x\\approx1.47$ での1.8%程度）．"
+   }
+  ],
+  "idea": {
+   "tex": "補間状態方程式の接続点が x=5/4 という普遍的な値になることを厳密式の漸近形から見抜き，遷移域での補間誤差を定量化する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "縮退圧",
+   "フェルミ気体",
+   "状態方程式",
+   "白色矮星",
+   "相対論的電子",
+   "補間公式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-053",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 3,
+  "minutes": 30,
+  "theme": "相対論的縮退とチャンドラセカール質量",
+  "topic": "相対論的縮退とチャンドラセカール質量",
+  "statement": {
+   "tex": "完全に相対論的な縮退電子ガスの状態方程式は $P=K'\\rho^{4/3}$，$K'=\\dfrac{hc}{8}\\left(\\dfrac3\\pi\\right)^{1/3}\\dfrac{1}{(\\mu_em_u)^{4/3}}$ である（$\\mu_e$ は電子1個あたりの核子数，$m_u$ は原子質量単位）．\n\\begin{enumerate}\n\\item 静水圧平衡の次元解析 $P/R\\sim GM\\rho/R^2$，$\\rho\\sim M/R^3$ から，この状態方程式の星では $R$ が決まらず質量だけが決まることを示せ．\n\\item 指数 $n=3$ のポリトロープの厳密な結果 $M=4\\pi\\left(\\dfrac{K'}{\\pi G}\\right)^{3/2}\\times2.018$ を用いて，$\\mu_e=2$（炭素・酸素）の場合の質量を $M_\\odot$ 単位で求めよ．\n\\item 鉄の核（$\\mu_e=56/26$）ではこの質量はいくらになるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $K'M^{4/3}/R^4\\sim GM^2/R^4$ で $R$ が消え $M\\sim(K'/G)^{3/2}$ \\quad (2) 約 $1.46M_\\odot$ \\quad (3) 約 $1.26M_\\odot$（$\\propto\\mu_e^{-2}$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 左辺 $P/R\\sim K'M^{4/3}/R^5$，右辺 $GM\\rho/R^2\\sim GM^2/R^5$．両辺とも $R^{-5}$ で，$R$ は消えて $M^{2/3}\\sim K'/G$，$M\\sim(K'/G)^{3/2}$ という特定の質量でのみ平衡が成り立つ．これより重いと重力が勝ち収縮は止まらない（中性的平衡）．\n\\item $K'=\\dfrac{6.626\\times10^{-27}\\times3.00\\times10^{10}}{8}\\times0.985\\times(2\\times1.66\\times10^{-24})^{-4/3}=4.94\\times10^{14}$（cgs）．$M=4\\pi(K'/\\pi G)^{3/2}\\times2.018=2.90\\times10^{33}\\,\\mathrm{g}\\approx1.46M_\\odot$．\n\\item $M\\propto K'^{3/2}\\propto\\mu_e^{-2}$．$\\mu_e=2.154$ で $1.46\\times(2/2.154)^2\\approx1.26M_\\odot$．鉄の核は電子が少なく，より軽い質量で崩壊する．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "相対論的縮退では圧力と重力が同じ半径依存性を持ち，質量だけが決まる──それがチャンドラセカール質量である．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "縮退圧",
+   "ポリトロープ",
+   "チャンドラセカール質量",
+   "白色矮星"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-054",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 3,
+  "minutes": 35,
+  "theme": "ケプラー円盤の温度分布と連続スペクトル",
+  "topic": "ケプラー円盤の温度分布と連続スペクトル",
+  "statement": {
+   "tex": "質量 $M$ の中心天体のまわりの幾何学的に薄い降着円盤を，質量降着率 $\\dot M$ 一定で物質が内側へ移動するものとして考える．円盤の各環は両面から黒体放射する．\n\\begin{enumerate}\n\\item 物質が無限遠から半径 $r$ のケプラー円軌道まで移ったとき，単位質量あたり解放される重力エネルギーのうち，放射に回せる量はいくらか．これを用いて，環 $[r,r+dr]$ で解放されたエネルギーがその場で放射されると仮定し，温度 $T(r)$ を求めよ．\n\\item 円盤が内縁 $r_{\\rm in}$ から無限遠まで続くとき，(1) の仮定のもとで円盤全体の光度を求めよ．\n\\item $T(r)\\propto r^{-3/4}$ の円盤で，内縁温度 $T_{\\rm in}$ と外縁温度 $T_{\\rm out}$ の間の振動数 $kT_{\\rm out}\\ll h\\nu\\ll kT_{\\rm in}$ では，円盤全体からの光度スペクトルが $L_\\nu\\propto\\nu^{1/3}$ となることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $GM/(2r)$（残りの半分は軌道運動エネルギー），$\\sigma T^4=\\dfrac{GM\\dot M}{8\\pi r^3}$．　(2) $L=\\dfrac{GM\\dot M}{2r_{\\rm in}}$．　(3) 証明（解説参照）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ケプラー円軌道の単位質量あたりの全エネルギーは $-GM/(2r)$．無限遠（エネルギー $0$）から来た物質が失うエネルギーは $GM/(2r)$ で，重力エネルギーの解放量 $GM/r$ の半分にあたる（残り半分は運動エネルギーとして保持される）．$r$ から $r+dr$ に移るときに放出されるエネルギーは $\\dot M\\,d(GM/2r)$ の絶対値，すなわち $dL=\\frac{GM\\dot M}{2r^2}dr$．これを両面 $2\\times2\\pi r\\,dr$ からの黒体放射 $\\sigma T^4$ に等しくおくと\n\\[ \\sigma T^4=\\frac{GM\\dot M}{8\\pi r^3}. \\]\n（粘性によるトルク輸送まで正しく扱うと，大きな $r$ でこの3倍の $3GM\\dot M/(8\\pi r^3)$ になるが，全光度は変わらない．）\n\n(2) $L=\\int_{r_{\\rm in}}^\\infty\\frac{GM\\dot M}{2r^2}dr=\\frac{GM\\dot M}{2r_{\\rm in}}$．\n\n(3) $L_\\nu\\propto\\int_{r_{\\rm in}}^{r_{\\rm out}}2\\pi r\\,B_\\nu(T(r))\\,dr$，$B_\\nu=\\frac{2h\\nu^3/c^2}{e^{h\\nu/kT}-1}$．$T=T_{\\rm in}(r/r_{\\rm in})^{-3/4}$ として変数 $x=h\\nu/kT(r)=(h\\nu/kT_{\\rm in})(r/r_{\\rm in})^{3/4}$ に変換すると $r\\propto x^{4/3}\\nu^{-4/3}$，$r\\,dr\\propto\\nu^{-8/3}x^{5/3}dx$．よって\n\\[ L_\\nu\\propto\\nu^3\\cdot\\nu^{-8/3}\\int_{x_{\\rm in}}^{x_{\\rm out}}\\frac{x^{5/3}dx}{e^x-1}. \\]\n$kT_{\\rm out}\\ll h\\nu\\ll kT_{\\rm in}$ では $x_{\\rm in}\\to0$，$x_{\\rm out}\\to\\infty$ とでき，積分は $\\nu$ によらない定数（収束する）．したがって $L_\\nu\\propto\\nu^{1/3}$．（数値積分で $\\nu$ を2倍にしたときの傾きが $0.33$ になることを確かめられる．）"
+   }
+  ],
+  "idea": {
+   "tex": "ケプラー運動ではエネルギーの半分しか放射されないことを取り入れて温度分布を導き，多温度黒体の重ね合わせから降着円盤特有のν^{1/3}スペクトルを変数変換で導く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "降着円盤",
+   "ケプラー運動",
+   "黒体放射",
+   "多温度円盤",
+   "スペクトル",
+   "ビリアル定理"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-055",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 3,
+  "minutes": 25,
+  "theme": "π中間子光生成の閾値とGZK限界",
+  "topic": "π中間子光生成の閾値とGZK限界",
+  "statement": {
+   "tex": "$m_p=938.27\\,\\mathrm{MeV}$，$m_{\\pi^0}=134.98\\,\\mathrm{MeV}$ とする（$c=1$）．\n\\begin{enumerate}\n\\item 静止陽子への光子入射 $\\gamma+p\\to p+\\pi^0$ の閾値光子エネルギーを求めよ．\n\\item 超高エネルギー宇宙線陽子（エネルギー $E_p\\gg m_p$）が，エネルギー $\\varepsilon$ の宇宙マイクロ波背景光子と正面衝突して同じ反応を起こす閾値が $E_p\\simeq\\dfrac{m_\\pi(2m_p+m_\\pi)}{4\\varepsilon}$ であることを示せ．\n\\item 背景光子の平均的エネルギー $\\varepsilon=2.70k_BT$（$T=2.725\\,\\mathrm{K}$，$k_B=8.617\\times10^{-5}\\,\\mathrm{eV/K}$）として閾値を eV で求め，宇宙線スペクトルにどのような特徴が現れると予想されるか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_\\gamma=\\dfrac{m_\\pi^2+2m_pm_\\pi}{2m_p}\\approx144.7\\,\\mathrm{MeV}$ (2) 証明（解説参照） (3) $\\varepsilon\\approx6.3\\times10^{-4}\\,\\mathrm{eV}$，$E_p\\approx1.1\\times10^{20}\\,\\mathrm{eV}$；それ以上で宇宙線の流量が急減（GZK カットオフ）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "閾値は $s=(m_p+m_\\pi)^2$．\n\n(1) $s=m_p^2+2m_pE_\\gamma$ より $E_\\gamma=\\dfrac{(m_p+m_\\pi)^2-m_p^2}{2m_p}=\\dfrac{m_\\pi^2+2m_pm_\\pi}{2m_p}=144.7\\,\\mathrm{MeV}$．\n\n(2) 陽子 $(E_p,\\,p_p)$ と逆向きの光子 $(\\varepsilon,-\\varepsilon)$：$s=m_p^2+2\\varepsilon(E_p+p_p)\\simeq m_p^2+4\\varepsilon E_p$．$s=(m_p+m_\\pi)^2$ とおくと $E_p=\\dfrac{m_\\pi(2m_p+m_\\pi)}{4\\varepsilon}$．(1) を陽子静止系で見たものとも解釈でき，光子エネルギーは $2\\gamma\\varepsilon$ に見える．\n\n(3) $\\varepsilon=2.70\\times8.617\\times10^{-5}\\times2.725=6.34\\times10^{-4}\\,\\mathrm{eV}$．$m_\\pi(2m_p+m_\\pi)=2.715\\times10^5\\,\\mathrm{MeV^2}=2.715\\times10^{17}\\,\\mathrm{eV^2}$ なので $E_p=2.715\\times10^{17}/(4\\times6.34\\times10^{-4})=1.07\\times10^{20}\\,\\mathrm{eV}$．これ以上のエネルギーの陽子は背景光子と π 生成反応を繰り返してエネルギーを失うため，遠方（約 100 Mpc 以上）から届く宇宙線の流量はこの付近で急激に減少する．"
+   }
+  ],
+  "idea": {
+   "tex": "同じ閾値反応も，ブーストした系では極低エネルギーの光子が超高エネルギー陽子のエネルギー上限を決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "閾値エネルギー",
+   "光生成",
+   "宇宙マイクロ波背景放射",
+   "GZK限界",
+   "不変質量"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-056",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 3,
+  "minutes": 35,
+  "theme": "白色矮星光度関数の切断と銀河円盤年齢",
+  "topic": "白色矮星光度関数の切断と銀河円盤年齢",
+  "statement": {
+   "tex": "白色矮星の冷却時間を $t_{\\rm cool}=8.8\\times10^6\\ \\mathrm{yr}\\,(M_{\\rm wd}/M_\\odot)^{5/7}(L/L_\\odot)^{-5/7}$，初期質量 $M_i$（$M_\\odot$ 単位）の星の白色矮星になるまでの時間を $\\tau(M_i)=10^{10}M_i^{-2.5}\\ \\mathrm{yr}$，初期質量と最終質量の関係を $M_{\\rm wd}=0.4+0.1M_i$ とする（$1\\le M_i\\le8$）．星形成が時刻0に始まり一定率で続いた円盤の年齢を $T$ とする．\n\\begin{enumerate}\n\\item 年齢 $T$ の円盤で，初期質量 $M_i$ の最古の白色矮星が現在もつ光度 $L(M_i;T)$ を書け．最も暗い白色矮星を与える $M_i$ の条件が $\\dfrac{0.1}{M_{\\rm wd}}=\\dfrac{3.5\\,\\tau(M_i)}{M_i[T-\\tau(M_i)]}$ であることを示せ．\n\\item 観測される光度関数の切断 $L_{\\rm cut}=10^{-4.4}L_\\odot$ を最も暗い白色矮星の光度とみなして，円盤年齢 $T$ と最適な $M_i$ を数値的に求めよ．\n\\item 「$M_{\\rm wd}=0.6$ の冷却時間だけ」で年齢を評価した場合，および「最大質量 $M_i=8$ の前駆星」で評価した場合と比較し，その差の理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L=\\left[\\dfrac{8.8\\times10^6M_{\\rm wd}^{5/7}}{T-\\tau}\\right]^{7/5}$（証明は解説参照）．　(2) $T\\approx1.0\\times10^{10}$ 年，$M_i\\approx2.5$（$M_{\\rm wd}\\approx0.65$）．　(3) $0.6M_\\odot$ の冷却時間のみ：$8.5\\times10^9$ 年（過小），$M_i=8$：$1.4\\times10^{10}$ 年（過大）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 最古の白色矮星の冷却時間は $T-\\tau(M_i)$．$t_{\\rm cool}=T-\\tau$ を $L$ について解くと $L=[8.8\\times10^6M_{\\rm wd}^{5/7}/(T-\\tau)]^{7/5}=(8.8\\times10^6)^{7/5}M_{\\rm wd}(T-\\tau)^{-7/5}$．$\\ln L=\\ln M_{\\rm wd}-\\frac75\\ln(T-\\tau)+$定数 を $M_i$ で微分して0：$\\dfrac{0.1}{M_{\\rm wd}}+\\dfrac75\\dfrac{\\tau'}{T-\\tau}=0$，$\\tau'=-2.5\\tau/M_i$ より $\\dfrac{0.1}{M_{\\rm wd}}=\\dfrac{3.5\\tau}{M_i(T-\\tau)}$．軽い前駆星は主系列に時間がかかり，重い前駆星は重い（したがって明るい）白色矮星を残すので，中間の質量が最も暗くなる．\n(2) $L_{\\min}(T)=10^{-4.4}$ を数値的に解くと $T\\approx1.00\\times10^{10}$ 年，最適 $M_i\\approx2.52$（$\\tau\\approx9.9\\times10^8$ 年，$M_{\\rm wd}=0.652$）．条件式の両辺は $0.1534$ で一致．\n(3) $0.6M_\\odot$ の冷却時間：$8.8\\times10^6\\times0.6^{5/7}\\times10^{4.4\\times5/7}\\approx8.5\\times10^9$ 年（主系列時間を無視しているので過小）．$M_i=8$：$\\tau=5.5\\times10^7$ 年だが $M_{\\rm wd}=1.2$ なので冷却に $1.39\\times10^{10}$ 年必要で計 $1.4\\times10^{10}$ 年（重い白色矮星は同じ年齢でも明るいので，切断を作るのはこの種族ではなく過大評価）．正しくは主系列時間と冷却時間の兼ね合いで決まる中間質量の前駆星が切断を作る．"
+   }
+  ],
+  "idea": {
+   "tex": "光度関数の切断は「最も暗い最古の白色矮星」で決まり，前駆星寿命と白色矮星質量の兼ね合いによる最適化問題として年齢が出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "白色矮星",
+   "宇宙年代学",
+   "光度関数",
+   "冷却時間",
+   "初期最終質量関係"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-057",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 3,
+  "minutes": 25,
+  "theme": "最速パルサーから半径の上限",
+  "topic": "最速パルサーから半径の上限",
+  "statement": {
+   "tex": "高速回転するパルサーの観測から中性子星の半径に制限をつける．\n\\begin{enumerate}\n\\item 赤道表面での遠心力と重力の釣り合いが破れない条件から，回転周期 $P$ のパルサーの平均密度 $\\bar\\rho$ が満たすべき不等式を，星を球とみなして導け．\n\\item 中心集中が強い星では，重力ポテンシャルを点質量 $-GM/r$ で近似し，表面を回転系の等ポテンシャル面とみなせる（ロッシュ模型）．質量放出が始まる臨界回転では赤道半径 $R_e$ と極半径 $R_p$ の比がいくらになるか示せ．\n\\item 周期 $1.40$ ms のパルサーが質量 $1.4M_\\odot$ をもつとき，(2) の模型で極半径 $R_p$（≒非回転時の半径）の上限を km で求めよ．$G=6.674\\times10^{-8}$ cgs，$M_\\odot=1.989\\times10^{33}$ g．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\bar\\rho\\ge 3\\pi/(GP^2)$ (2) $R_e/R_p=3/2$ (3) $R_p\\lesssim14$ km（$R_e\\le21$ km）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Omega^2R\\le GM/R^2$，$\\Omega=2\\pi/P$ より $M/R^3\\ge 4\\pi^2/(GP^2)$．$\\bar\\rho=3M/(4\\pi R^3)\\ge 3\\pi/(GP^2)$．\n\n(2) 回転系のポテンシャル $\\Psi=-GM/r-\\frac12\\Omega^2\\varpi^2$．極（$\\varpi=0$）と赤道で等しいとして $-GM/R_p=-GM/R_e-\\frac12\\Omega^2R_e^2$．臨界回転は赤道で有効重力ゼロ：$\\Omega^2=GM/R_e^3$．代入すると $GM/R_p=\\frac32GM/R_e$，よって $R_e/R_p=3/2$．\n\n(3) 臨界条件 $R_e\\le (GMP^2/4\\pi^2)^{1/3}$．$GM=1.859\\times10^{26}$ cgs，$P=1.4\\times10^{-3}$ s で $R_e\\le2.10\\times10^6$ cm $=21.0$ km．よって $R_p\\le\\frac23\\times21.0\\simeq14.0$ km．球形ニュートン評価（$R\\le21$ km）よりかなり厳しい制限になる．"
+   }
+  ],
+  "idea": {
+   "tex": "単純な球のブレイクアップでなく，中心集中した星のロッシュ模型では赤道が1.5倍に膨らむため，非回転半径の上限が2/3に厳しくなる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ミリ秒パルサー",
+   "ブレイクアップ",
+   "ロッシュ模型",
+   "中性子星半径"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-058",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 3,
+  "minutes": 30,
+  "theme": "スピン平衡から磁気モーメント",
+  "topic": "スピン平衡から磁気モーメント",
+  "statement": {
+   "tex": "半径 $R=10$ km，質量 $M=1.4M_\\odot$ の中性子星が双極子磁場（磁気モーメント $\\mu$，$B=\\mu/r^3$）をもち，球対称に自由落下降着している．降着率は $\\dot M$．\n\\begin{enumerate}\n\\item 磁場のエネルギー密度 $B^2/8\\pi$ と降着流の運動エネルギー密度 $\\rho v_{\\rm ff}^2/2$（$v_{\\rm ff}=\\sqrt{2GM/r}$，$\\dot M=4\\pi r^2\\rho v_{\\rm ff}$）が等しくなる半径（アルヴェーン半径）が $r_A=\\left(\\mu^4/(2GM\\dot M^2)\\right)^{1/7}$ となることを示せ．\n\\item 星の自転と $r_A$ でのケプラー回転が一致する（$r_A=r_{\\rm co}$）とき，平衡自転周期 $P_{\\rm eq}$ を $\\mu,\\dot M,M$ で表せ．\n\\item 自転周期 $1.0$ s の X 線パルサーが光度 $L_X=10^{37}$ erg/s（$L_X=GM\\dot M/R$）でスピン平衡にあるとする．$\\mu$ と赤道表面磁場 $B_s=\\mu/R^3$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照） (2) $P_{\\rm eq}=2\\pi\\sqrt{r_A^3/(GM)}\\propto\\mu^{6/7}\\dot M^{-3/7}M^{-5/7}$ (3) $\\mu\\simeq2.5\\times10^{29}$ G cm$^3$，$B_s\\simeq2.5\\times10^{11}$ G"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\frac12\\rho v_{\\rm ff}^2=\\frac{\\dot M v_{\\rm ff}}{8\\pi r^2}=\\frac{\\dot M\\sqrt{2GM}}{8\\pi r^{5/2}}$．これを $\\frac{\\mu^2}{8\\pi r^6}$ と等置すると $r^{7/2}=\\frac{\\mu^2}{\\dot M\\sqrt{2GM}}$，2乗して $r_A^7=\\frac{\\mu^4}{2GM\\dot M^2}$．\n\n(2) 共回転半径 $r_{\\rm co}=(GMP^2/4\\pi^2)^{1/3}$．$r_A=r_{\\rm co}$ より $P_{\\rm eq}=2\\pi\\sqrt{r_A^3/GM}=2\\pi(GM)^{-1/2}\\left(\\frac{\\mu^4}{2GM\\dot M^2}\\right)^{3/14}\\propto\\mu^{6/7}\\dot M^{-3/7}M^{-5/7}$．\n\n(3) $\\dot M=L_XR/(GM)=5.38\\times10^{16}$ g/s．$r_{\\rm co}=(GM\\,(1\\,{\\rm s})^2/4\\pi^2)^{1/3}=1.68\\times10^8$ cm．$\\mu=(r_{\\rm co}^7\\cdot2GM\\dot M^2)^{1/4}=2.5\\times10^{29}$ G cm$^3$，$B_s=\\mu/R^3=2.5\\times10^{11}$ G．"
+   }
+  ],
+  "idea": {
+   "tex": "磁気圏半径と共回転半径の一致（スピン平衡）を仮定すると，周期と光度という観測量だけから中性子星の磁場が推定できる逆問題．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "X線パルサー",
+   "アルヴェーン半径",
+   "スピン平衡",
+   "降着",
+   "中性子星磁場"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-059",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 3,
+  "minutes": 30,
+  "theme": "薄い円盤の鉛直構造と自己重力",
+  "topic": "薄い円盤の鉛直構造と自己重力",
+  "statement": {
+   "tex": "質量 $M$ の中心星を回る等温（音速 $c_s$）の薄い円盤を考える．\n\\begin{enumerate}\n\\item 中心星の重力の鉛直成分のみを考え（$|z|\\ll r$），密度の鉛直分布 $\\rho(z)$ と面密度 $\\Sigma$ を，赤道面密度 $\\rho_0$ とスケールハイト $H=c_s/\\Omega$（$\\Omega$ はケプラー角速度）で表せ．\n\\item 円盤自身の重力が鉛直方向に及ぼす加速度は，無限平板近似で $2\\pi G\\Sigma$ 程度である．$z\\sim H$ における中心星重力の鉛直成分との比が $2/Q$（$Q\\equiv c_s\\Omega/(\\pi G\\Sigma)$）となることを示せ．\n\\item $M=1M_\\odot$，$r=1$ AU，$T=300$ K，平均分子量 $\\mu=2.34$ の原始惑星系円盤で $c_s$，$H/r$ を求め，$\\Sigma=1700$ g/cm$^2$ のときの $Q$ を評価せよ．\n\\end{enumerate}\n$k_B=1.381\\times10^{-16}$，$m_H=1.673\\times10^{-24}$，$G=6.674\\times10^{-8}$ (cgs)，$M_\\odot=1.989\\times10^{33}$ g，1 AU $=1.496\\times10^{13}$ cm．"
+  },
+  "answer": {
+   "tex": "(1) $\\rho=\\rho_0e^{-z^2/2H^2}$，$\\Sigma=\\sqrt{2\\pi}\\rho_0H$ (2) 証明（解説参照） (3) $c_s\\simeq1.03$ km/s，$H/r\\simeq0.035$，$Q\\simeq57$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 鉛直重力 $g_z=-\\frac{GM}{r^2}\\frac{z}{r}=-\\Omega^2z$．$c_s^2\\frac{d\\rho}{dz}=-\\rho\\Omega^2z$ より $\\rho=\\rho_0\\exp(-z^2/2H^2)$，$H=c_s/\\Omega$．$\\Sigma=\\int\\rho\\,dz=\\sqrt{2\\pi}\\rho_0H$．\n\n(2) 比 $=\\frac{2\\pi G\\Sigma}{\\Omega^2H}=\\frac{2\\pi G\\Sigma}{\\Omega c_s}=\\frac{2}{Q}$．したがって自己重力が鉛直構造で効くのは $Q\\lesssim2$ のときで，これはトゥームレの不安定性の条件 $Q\\lesssim1$ とほぼ同じ境目にある．\n\n(3) $c_s=\\sqrt{k_BT/\\mu m_H}=1.03\\times10^5$ cm/s．$\\Omega=\\sqrt{GM/r^3}=1.99\\times10^{-7}$ s$^{-1}$（$v_K=29.8$ km/s）．$H/r=c_s/v_K=0.0345$．$Q=\\frac{c_s\\Omega}{\\pi G\\Sigma}=57$．自己重力は無視でき，$Q=2$ となるには $\\Sigma\\approx4.9\\times10^4$ g/cm$^2$ が必要．"
+   }
+  ],
+  "idea": {
+   "tex": "薄い円盤の鉛直平衡でH=c_s/Ωを導いたうえ，自己重力の鉛直効果がトゥームレQで表されることを示して，薄さの条件と重力不安定性を結びつける．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "降着円盤",
+   "スケールハイト",
+   "トゥームレQ",
+   "原始惑星系円盤",
+   "静水圧平衡"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-060",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ガンマ線バーストのエネルギーとKボーナス",
+  "topic": "ガンマ線バーストのエネルギーとKボーナス",
+  "statement": {
+   "tex": "平坦 $\\Lambda$CDM（$\\Omega_m=0.3$，$\\Omega_\\Lambda=0.7$，$H_0=70\\,\\mathrm{km\\,s^{-1}Mpc^{-1}}$）で，ガンマ線バーストを考える．\n\\begin{enumerate}\n\\item 等方的に全エネルギー $E_{\\rm iso}$ を放出した源から，観測される全波長フルーエンス（単位面積あたりのエネルギー）が $F=\\dfrac{(1+z)E_{\\rm iso}}{4\\pi d_L^2}$ となることを説明せよ．$z=1.6$，$F=3.0\\times10^{-4}\\,\\mathrm{erg\\,cm^{-2}}$ のとき $E_{\\rm iso}$ を $M_\\odot c^2$ 単位で求めよ．\n\\item 源の光子数スペクトルが $dN/dE'\\propto E'^{-\\alpha}$ のべき乗で，固定された観測帯域 $[E_1,E_2]$ のフルーエンスを測るとする．同じバーストを $z=8$ に置いたときのフルーエンス比 $F(8)/F(1.6)$ を $\\alpha=2$ と $\\alpha=2.5$ で求めよ．\n\\item 観測される継続時間は何倍になるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $d_L\\approx11.8\\,\\mathrm{Gpc}$，$E_{\\rm iso}\\approx1.9\\times10^{54}\\,\\mathrm{erg}\\approx1.08\\,M_\\odot c^2$ (2) $\\alpha=2$：約 $0.075$；$\\alpha=2.5$：約 $0.040$ (3) $9/2.6\\approx3.46$ 倍"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 光度距離の定義 $\\mathcal{F}=L/(4\\pi d_L^2)$ はエネルギー流束（単位時間）に対するもの．フルーエンスは流束の観測時間積分で，観測時間は $(1+z)$ 倍に伸びるので $F=\\frac{L\\Delta t_{\\rm obs}}{4\\pi d_L^2}=\\frac{(1+z)E_{\\rm iso}}{4\\pi d_L^2}$．\n$d_L=(1+z)\\frac{c}{H_0}\\int_0^{1.6}\\frac{dz}{\\sqrt{0.3(1+z)^3+0.7}}=11.81\\,\\mathrm{Gpc}=3.65\\times10^{28}\\,\\mathrm{cm}$．$E_{\\rm iso}=4\\pi d_L^2F/(1+z)=1.93\\times10^{54}\\,\\mathrm{erg}$．$M_\\odot c^2=1.79\\times10^{54}\\,\\mathrm{erg}$ より $1.08\\,M_\\odot c^2$．\n\n(2) 観測帯域 $[E_1,E_2]$ は源の $[(1+z)E_1,(1+z)E_2]$ に対応．その帯域の放出エネルギーは $\\int E'^{1-\\alpha}dE'\\propto(1+z)^{2-\\alpha}$．よって $F\\propto\\frac{(1+z)^{3-\\alpha}}{d_L^2}$．$d_L(8)=80.5\\,\\mathrm{Gpc}$．\n$\\alpha=2$：$\\frac{9}{2.6}\\left(\\frac{11.81}{80.49}\\right)^2=0.0746$．\n$\\alpha=2.5$：さらに $(9/2.6)^{-0.5}=0.537$ を掛けて $0.0401$．\n$\\alpha=2$（1デカードあたり等エネルギー）では帯域のずれは効かず，軟らかいスペクトルほど遠方で暗くなる．\n\n(3) 宇宙論的時間の伸びで $(1+8)/(1+1.6)=3.46$ 倍．"
+   }
+  ],
+  "idea": {
+   "tex": "フルーエンスは時間積分量なので (1+z) が1つ戻り，固定観測帯域では K 補正 (1+z)^{2-α} が加わる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "宇宙論",
+   "光度距離",
+   "ガンマ線バースト",
+   "K補正",
+   "時間の伸び"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-061",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 3,
+  "minutes": 35,
+  "theme": "白色矮星の質量半径関係と組成依存",
+  "topic": "白色矮星の質量半径関係と組成依存",
+  "statement": {
+   "tex": "白色矮星を，一様密度で半径 $R$，質量 $M$ の球とし，核子1個あたりの電子数を $Y_e$ とする（電子数 $N_e=Y_eM/m_N$）．重力エネルギーを $U_g=-\\tfrac35GM^2/R$，電子を $T=0$ の非相対論的理想フェルミ気体とし，原子核の運動エネルギーは無視する．\n\\begin{enumerate}\n\\item 電子の全運動エネルギー $U_e$ を $N_e,R$ で表し，$U_e+U_g$ を最小にする半径が $R\\propto M^{-1/3}Y_e^{5/3}$ となることを示せ．\n\\item $M=0.6M_\\odot$（$M_\\odot=1.99\\times10^{30}\\,\\mathrm{kg}$），$Y_e=\\tfrac12$ の炭素の星の半径を数値で求めよ．$\\hbar=1.055\\times10^{-34}\\,\\mathrm{J\\,s}$，$m_e=9.11\\times10^{-31}\\,\\mathrm{kg}$，$m_N=1.673\\times10^{-27}\\,\\mathrm{kg}$，$G=6.67\\times10^{-11}\\,\\mathrm{N\\,m^2/kg^2}$．\n\\item 同じ質量で鉄 ${}^{56}\\mathrm{Fe}$ からなる星は炭素の星の何倍の半径か．また電子が超相対論的（$\\varepsilon=cp$）なとき $U_e\\propto1/R$ となることから，この模型での限界質量を求めよ（$Y_e=\\tfrac12$，$c=3.00\\times10^8\\,\\mathrm{m/s}$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $U_e=\\dfrac35N_e\\dfrac{\\hbar^2}{2m_e}\\dfrac{(9\\pi N_e/4)^{2/3}}{R^2}$，$R=\\dfrac{2A}{B}\\propto M^{-1/3}Y_e^{5/3}$\n(2) $R\\approx8.5\\times10^3\\,\\mathrm{km}$\n(3) $(26/28)^{5/3}\\approx0.884$ 倍．限界質量 $\\approx3.4\\times10^{30}\\,\\mathrm{kg}\\approx1.7M_\\odot$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $n_e=N_e/(\\tfrac43\\pi R^3)$，$\\varepsilon_F=\\frac{\\hbar^2}{2m_e}(3\\pi^2n_e)^{2/3}$，$3\\pi^2n_e=\\frac{9\\pi N_e}{4R^3}$．$U_e=\\tfrac35N_e\\varepsilon_F=A/R^2$，$A=\\tfrac35N_e\\frac{\\hbar^2}{2m_e}(9\\pi N_e/4)^{2/3}$．$U_g=-B/R$，$B=\\tfrac35GM^2$．$dU/dR=-2A/R^3+B/R^2=0$ より $R=2A/B$．$A\\propto N_e^{5/3}\\propto Y_e^{5/3}M^{5/3}$，$B\\propto M^2$ なので $R\\propto Y_e^{5/3}M^{-1/3}$．重い星ほど小さい．\n\\textbf{(2)} $M=1.19\\times10^{30}\\,\\mathrm{kg}$，$N_e=3.57\\times10^{56}$ として数値を代入すると $R\\approx8.5\\times10^6\\,\\mathrm m$．\n\\textbf{(3)} 鉄は $Y_e=26/56$ で，$Y_e^{5/3}$ の比 $\\left(\\frac{26/56}{1/2}\\right)^{5/3}=(26/28)^{5/3}\\approx0.884$．\n超相対論的極限では $\\varepsilon_F=\\hbar c(3\\pi^2n_e)^{1/3}$，$U_e=\\tfrac34N_e\\varepsilon_F=\\tfrac34N_e\\hbar c(9\\pi N_e/4)^{1/3}/R$．$U_e$ と $|U_g|$ がともに $1/R$ に比例するので，$U_e<|U_g|$ なら収縮を止められない．限界は\n\\[ \\tfrac34N_e\\hbar c\\left(\\tfrac{9\\pi N_e}{4}\\right)^{1/3}=\\tfrac35GM^2,\\quad N_e=\\frac{M}{2m_N}. \\]\n$M^{4/3}$ について解くと $M\\approx3.4\\times10^{30}\\,\\mathrm{kg}\\approx1.7M_\\odot$（一様密度模型の粗い評価で，正確なチャンドラセカール質量 $1.4M_\\odot$ と同程度）．"
+   }
+  ],
+  "idea": {
+   "tex": "縮退圧と重力のエネルギーのR依存性の違いから R∝M^{-1/3}Y_e^{5/3} が得られ，超相対論的になると両者が同じ 1/R になって限界質量が現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "白色矮星",
+   "フェルミ縮退",
+   "質量半径関係",
+   "チャンドラセカール限界",
+   "変分法"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-062",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 3,
+  "minutes": 30,
+  "theme": "サブケプラー回転と固体粒子の動径落下",
+  "topic": "サブケプラー回転と固体粒子の動径落下",
+  "statement": {
+   "tex": "中心星（質量 $M_*$）のまわりの薄い等温（各半径で）ガス円盤を考える．ガス圧は $P=c_s^2\\rho$，円盤の自己重力は無視する．赤道面のガス密度が $\\rho_0\\propto r^{-p}$，音速が $c_s\\propto r^{-q}$ とする．ケプラー速度を $v_K$，$\\Omega=v_K/r$，スケールハイト $H=c_s/\\Omega$ とする．\n\\begin{enumerate}\n\\item 赤道面のガスの回転速度を $v_\\phi=v_K(1-\\eta)$ と書くとき，$\\eta\\ll1$ として $\\eta$ を $H/r,p,q$ で表せ．面密度 $\\Sigma\\propto r^{-1}$，温度 $\\propto r^{-1/2}$ の円盤で $p$ と $\\eta$ を求めよ．\n\\item (1) の円盤で $1\\,\\mathrm{AU}$ において $H/r=0.033$，$v_K=29.8\\,\\mathrm{km/s}$ とする．ケプラー運動する固体が受ける「向かい風」の速さ $\\eta v_K$ を求めよ．\n\\item 固体粒子はガスとの相対速度に比例する抵抗（停止時間 $t_s$）を受ける．局所的なケプラー回転系で，粒子の動径速度 $u$ とケプラー速度からの方位方向のずれ $w$ は\n\\[\\dot u=2\\Omega w-\\frac{u}{t_s},\\qquad \\dot w=-\\frac{\\Omega}{2}u-\\frac{w+\\eta v_K}{t_s}\\]\nに従う．定常解の $u$ をストークス数 $\\mathrm{St}=\\Omega t_s$ で表し，落下速度が最大になる $\\mathrm{St}$ と最大値を求めよ．(2) の値でその速さが一定とすると，$0.1\\,\\mathrm{AU}$ 落下するのに何年かかるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\eta=\\tfrac12(H/r)^2(p+2q)$，$p=9/4$，$\\eta=\\tfrac{11}8(H/r)^2$．　(2) $\\eta v_K\\approx45\\,\\mathrm{m/s}$．　(3) $u=-\\dfrac{2\\,\\mathrm{St}}{1+\\mathrm{St}^2}\\eta v_K$，$\\mathrm{St}=1$ で $|u|=\\eta v_K$，約 $11$ 年"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 赤道面の動径方向の釣り合い $\\dfrac{v_\\phi^2}{r}=\\dfrac{GM_*}{r^2}+\\dfrac1\\rho\\dfrac{dP}{dr}$．$P=c_s^2\\rho_0\\propto r^{-(p+2q)}$ より $\\dfrac1\\rho\\dfrac{dP}{dr}=-(p+2q)\\dfrac{c_s^2}{r}$．よって $v_\\phi^2=v_K^2-(p+2q)c_s^2$，$c_s/v_K=H/r$ より\n\\[v_\\phi\\simeq v_K\\left[1-\\tfrac12(H/r)^2(p+2q)\\right],\\quad\\eta=\\tfrac12(H/r)^2(p+2q).\\]\n鉛直静水圧平衡から $\\rho_0=\\Sigma/(\\sqrt{2\\pi}H)$．$c_s\\propto T^{1/2}\\propto r^{-1/4}$（$q=1/4$），$H=c_s/\\Omega\\propto r^{-1/4+3/2}=r^{5/4}$ より $\\rho_0\\propto r^{-1-5/4}=r^{-9/4}$，$p=9/4$．$p+2q=11/4$，$\\eta=\\frac{11}{8}(H/r)^2$．\n\\item $\\eta=\\frac{11}8\\times0.033^2=1.50\\times10^{-3}$，$\\eta v_K\\approx1.50\\times10^{-3}\\times29.8\\times10^3\\approx45\\,\\mathrm{m/s}$．\n\\item 定常で $u=2\\Omega t_sw$，$-\\frac{\\Omega}{2}u\\,t_s=w+\\eta v_K$．代入して $w(1+\\Omega^2t_s^2)=-\\eta v_K$，\n\\[w=-\\frac{\\eta v_K}{1+\\mathrm{St}^2},\\qquad u=-\\frac{2\\,\\mathrm{St}}{1+\\mathrm{St}^2}\\eta v_K.\\]\n$2\\mathrm{St}/(1+\\mathrm{St}^2)$ は $\\mathrm{St}=1$ で最大値 1 をとり，$|u|_{\\max}=\\eta v_K$．小さい粒子（$\\mathrm{St}\\ll1$）はガスと共回転して落ちず，大きい粒子（$\\mathrm{St}\\gg1$）は抵抗をほとんど感じないので落ちない．時間は $0.1\\times1.496\\times10^{11}/44.6\\approx3.4\\times10^8\\,\\mathrm s\\approx11$ 年．円盤寿命（数百万年）に比べ極めて短い（「メートルサイズ問題」）．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "圧力勾配によるガスのサブケプラー回転 η∼(H/r)² が，固体粒子に向かい風を与え，St=1 の粒子を最速 ηv_K で中心星へ落とす．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "原始惑星系円盤",
+   "サブケプラー回転",
+   "ガス抵抗",
+   "ストークス数",
+   "動径ドリフト",
+   "惑星形成"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-063",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 3,
+  "minutes": 30,
+  "theme": "シュヴァルツシルト時空の最内安定円軌道 6GM/c² と降着の効率 1 − √(8/9) = 5.7%",
+  "topic": "シュヴァルツシルト時空の最内安定円軌道 6GM/c² と降着の効率 1 − √(8/9) = 5.7%",
+  "statement": {
+   "tex": "シュヴァルツシルト時空の円軌道で，単位質量あたりのエネルギーは $\\tilde E=\\frac{1-2M/r}{\\sqrt{1-3M/r}}$（$G=c=1$）である．\n\\begin{enumerate}\n\\item 最内安定円軌道の半径を述べよ．\n\\item そこでの $\\tilde E$ を求め，降着で放出される割合を求めよ．\n\\item 水素の核融合（0.7%）と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $6M$　(2) $\\sqrt{8/9}$，$5.7\\%$　(3) 約8倍"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\frac{1-1/3}{\\sqrt{1-1/2}}=\\frac{2/3}{1/\\sqrt2}$．"
+   }
+  ],
+  "idea": {
+   "tex": "ブラックホールへの降着は核融合より効率が良い．原題の軌道の分類から，放射効率を求めさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 6M\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "最内安定円軌道",
+   "有効ポテンシャル",
+   "降着円盤",
+   "エネルギー効率"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "AS-03-013",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -760,6 +3153,110 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-064",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 4,
+  "minutes": 40,
+  "theme": "非線形粘性拡散の相似解と保存則",
+  "topic": "非線形粘性拡散の相似解と保存則",
+  "statement": {
+   "tex": "ケプラー円盤の面密度が\n\\[ \\frac{\\partial\\Sigma}{\\partial t}=\\frac3r\\frac{\\partial}{\\partial r}\\left[r^{1/2}\\frac{\\partial}{\\partial r}\\left(r^{1/2}\\bar\\nu\\Sigma\\right)\\right],\\qquad \\bar\\nu=Ar^n\\Sigma\\quad(A>0) \\]\nに従うとする．$r\\le R(t)$ で\n\\[ \\Sigma=\\sigma(t)\\left[\\left(\\frac{R(t)}{r}\\right)^{a}-1\\right]\\quad(a>0),\\qquad r>R(t)\\ \\text{で}\\ \\Sigma=0 \\]\nの形の厳密解を探す．\n\\begin{enumerate}\n\\item 上の形の解が存在するためには $n=2$ が必要であり，そのとき $a=1$ と $a=5/4$ に限られることを示せ．\n\\item 各場合について $\\sigma(t)$ と $R(t)$ を求めよ（$R(0)=0$）．\n\\item 各解について全質量 $M(t)$ と全角運動量 $J(t)$ の時間依存性を求め，中心 $r\\to0$ でのトルク（$\\propto r^{1/2}\\bar\\nu\\Sigma$）と質量流束の有無から，それぞれの解が「中心で質量を吸い込むがトルクは働かない」「質量は吸い込まないがトルクが働く」のどちらに対応するか判定せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．$n=2$ で $4a^2-9a+5=0$ より $a=1,\\,5/4$．\n(2) どちらも $\\sigma=\\dfrac{1}{15At}$．$a=1$：$R\\propto t^{2/5}$；$a=5/4$：$R\\propto t^{1/2}$．\n(3) $a=1$：$M\\propto t^{-1/5}$，$J=$ 一定（質量を吸い込み，トルク0）．$a=5/4$：$M=$ 一定，$J\\propto t^{1/4}$（質量流束0，中心でトルクが働く）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Sigma=\\sigma(\\rho^{a}-1)$，$\\rho=R/r$ を代入する．$\\bar\\nu\\Sigma=Ar^n\\sigma^2(\\rho^a-1)^2$ なので右辺は $A\\sigma^2r^{n-2}\\times[\\rho^{2a},\\rho^a,1\\ \\text{の1次結合}]$ の形になる．左辺は\n\\[ \\partial_t\\Sigma=\\dot\\sigma(\\rho^a-1)+a\\sigma\\frac{\\dot R}{R}\\rho^a \\]\nで，$\\rho^a$ と $1$ の1次結合（余分な $r$ の冪を含まない）．両辺が全ての $r$ で一致するには $r^{n-2}$ の因子が消えること，すなわち $n=2$ が必要．$n=2$ のとき直接計算すると\n\\[ \\frac3r\\partial_r\\left[r^{1/2}\\partial_r\\left(r^{5/2}A\\sigma^2(\\rho^a-1)^2\\right)\\right]=A\\sigma^2\\left[(12a^2-27a+15)\\rho^{2a}-(6a^2-27a+30)\\rho^a+15\\right]. \\]\n左辺に $\\rho^{2a}$ の項はないので $12a^2-27a+15=0$，すなわち $4a^2-9a+5=(a-1)(4a-5)=0$，$a=1,\\,5/4$．\n\n(2) 定数項の比較：$-\\dot\\sigma=15A\\sigma^2$ より $\\sigma=\\dfrac{1}{15At}$．\n$\\rho^a$ 項の比較：$\\dot\\sigma+a\\sigma\\dfrac{\\dot R}{R}=-(6a^2-27a+30)A\\sigma^2$．\n$a=1$：$\\dot\\sigma+\\sigma\\dot R/R=-9A\\sigma^2$ より $\\dot R/R=6A\\sigma=\\dfrac{2}{5t}$，$R\\propto t^{2/5}$．\n$a=5/4$：$6a^2-27a+30=\\tfrac{45}{8}$ なので $\\tfrac54\\dot R/R=15A\\sigma-\\tfrac{45}{8}A\\sigma=\\tfrac{75}{8}A\\sigma$，$\\dot R/R=\\tfrac{15}{2}A\\sigma=\\dfrac{1}{2t}$，$R\\propto t^{1/2}$．\n\n(3) $a=1$：$\\Sigma=\\sigma(R-r)/r$．\n\\[ M=2\\pi\\sigma\\int_0^R(R-r)dr=\\pi\\sigma R^2\\propto t^{-1+4/5}=t^{-1/5},\\quad J\\propto\\sigma\\int_0^R r^{1/2}(R-r)\\,dr=\\tfrac{4}{15}\\sigma R^{5/2}\\propto t^{0}. \\]\n$r\\to0$ で $r^{1/2}\\bar\\nu\\Sigma=A\\sigma^2r^{1/2}(R-r)^2\\to0$（トルク0），質量流束 $-6\\pi r^{1/2}\\partial_r(r^{1/2}\\bar\\nu\\Sigma)\\to-\\pi/(75At^{6/5})\\ne0$（内向き）．よって「質量を吸い込むがトルクなし」で，$J$ は保存し $M$ は減る．\n$a=5/4$：$M=2\\pi\\sigma\\int_0^R(R^{5/4}r^{-1/4}-r)dr=2\\pi\\sigma R^2\\left(\\tfrac43-\\tfrac12\\right)=\\tfrac53\\pi\\sigma R^2\\propto t^0$．$J\\propto\\sigma R^{5/2}\\propto t^{1/4}$ で増加．$r\\to0$ で $r^{1/2}\\bar\\nu\\Sigma\\to A\\sigma^2R^{5/2}\\ne0$（トルクあり），質量流束は $0$．よって「質量は落ちないが中心からトルクが注入される」解で，平均動径速度は $\\bar u_r=r/(2t)>0$（全体が外へ広がる）．"
+   }
+  ],
+  "idea": {
+   "tex": "r^2Σ に比例する粘性のときだけ冪型の相似解が許され，2つの解は線形問題の2種類の内縁境界条件（トルク0／質量流束0）の非線形版になっている．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "降着円盤",
+   "非線形拡散",
+   "相似解",
+   "保存則",
+   "境界条件"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AS-03-065",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AS-76",
+  "level": 4,
+  "minutes": 40,
+  "theme": "粘性過安定性の臨界べき指数",
+  "topic": "粘性過安定性の臨界べき指数",
+  "statement": {
+   "tex": "2次元の圧縮性・粘性シアリングシート（角速度 $\\Omega$，せん断率 $S$，$\\Omega_r^2=2\\Omega(2\\Omega-S)$）で，面密度 $\\Sigma$，動粘性 $\\bar\\nu$，体積粘性 $\\bar\\nu_b$，等温音速 $v_s$ とする．軸対称摂動 $\\propto e^{st+ikx}$ の線形化方程式は\n\\[ s\\Sigma'=-ik\\Sigma v_x,\\quad sv_x=2\\Omega v_y-ikv_s^2\\frac{\\Sigma'}{\\Sigma}-\\left(\\bar\\nu_b+\\tfrac43\\bar\\nu\\right)k^2v_x,\\quad sv_y=-(2\\Omega-S)v_x-\\bar\\nu k^2v_y-ikS\\,\\frac{d(\\bar\\nu\\Sigma)}{d\\Sigma}\\frac{\\Sigma'}{\\Sigma} \\]\nで与えられる．\n\\begin{enumerate}\n\\item 分散関係が $s$ の3次式\n\\[ s^3+\\left(\\bar\\nu_b+\\tfrac73\\bar\\nu\\right)k^2s^2+\\left[\\Omega_r^2+v_s^2k^2+\\bar\\nu\\left(\\bar\\nu_b+\\tfrac43\\bar\\nu\\right)k^4\\right]s+2\\Omega S\\frac{d(\\bar\\nu\\Sigma)}{d\\Sigma}k^2+v_s^2\\bar\\nu k^4=0 \\]\nとなることを示せ．\n\\item ケプラー円盤（$S=\\tfrac32\\Omega$）で $\\bar\\nu\\propto\\Sigma^\\beta$ とする．$k\\to0$ の展開により，非振動的な粘性不安定が起こる $\\beta$ の範囲と，振動しながら成長する粘性過安定が起こる $\\beta$ の範囲を，$\\bar\\nu_b/\\bar\\nu$ を用いて求めよ．\n\\item $\\bar\\nu_b=0$，$\\beta=0$ のとき，過安定モードの成長率を $k\\to0$ の主要項で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 導出（解説参照）．\n(2) 粘性不安定：$\\beta<-1$．粘性過安定：$\\beta>-\\dfrac29+\\dfrac{\\bar\\nu_b}{3\\bar\\nu}$．\n(3) $\\mathrm{Re}\\,s=\\tfrac13\\bar\\nu k^2$（振動数 $\\simeq\\Omega$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Sigma'=-ik\\Sigma v_x/s$ を他の2式に代入する．$D\\equiv d(\\bar\\nu\\Sigma)/d\\Sigma$，$\\nu_1=\\bar\\nu_b+\\tfrac43\\bar\\nu$ として\n\\[ \\left(s+\\nu_1k^2+\\frac{v_s^2k^2}{s}\\right)v_x=2\\Omega v_y,\\qquad (s+\\bar\\nu k^2)v_y=-\\left(2\\Omega-S+\\frac{SDk^2}{s}\\right)v_x. \\]\n両式から $v_y$ を消すと\n\\[ (s^2+\\nu_1k^2s+v_s^2k^2)(s+\\bar\\nu k^2)+2\\Omega\\left[(2\\Omega-S)s+SDk^2\\right]=0. \\]\n展開して $s^3+(\\nu_1+\\bar\\nu)k^2s^2+[\\Omega_r^2+v_s^2k^2+\\bar\\nu\\nu_1k^4]s+2\\Omega SDk^2+v_s^2\\bar\\nu k^4=0$．$\\nu_1+\\bar\\nu=\\bar\\nu_b+\\tfrac73\\bar\\nu$ で与式を得る．$\\bar\\nu=\\bar\\nu_b=0$ では $s^2=-(\\Omega_r^2+v_s^2k^2)$ と非粘性円盤の密度波の分散関係に戻る．\n\n(2) $k\\to0$ で $s=O(k^2)$ の根：$\\Omega_r^2s+2\\Omega SDk^2\\simeq0$ より $s\\simeq-\\dfrac{2\\Omega S}{\\Omega_r^2}Dk^2$．$D=(1+\\beta)\\bar\\nu$ なので $D<0$，すなわち $\\beta<-1$ で成長（粘性不安定）．\n残りの2根は $s=\\pm i\\Omega_r+s_1k^2$ とおく．3次式に代入し $k^2$ の項を比べると $3s_0^2s_1+(\\bar\\nu_b+\\tfrac73\\bar\\nu)s_0^2+\\Omega_r^2s_1+2\\Omega SD=0$（$s_0^2=-\\Omega_r^2$），\n\\[ s_1=\\frac12\\left[-\\left(\\bar\\nu_b+\\tfrac73\\bar\\nu\\right)+\\frac{2\\Omega S}{\\Omega_r^2}D\\right]. \\]\nケプラーでは $\\Omega_r^2=\\Omega^2$，$2\\Omega S/\\Omega_r^2=3$．よって $\\mathrm{Re}\\,s_1=\\tfrac12\\left[3(1+\\beta)-\\tfrac73-\\bar\\nu_b/\\bar\\nu\\right]\\bar\\nu>0$ の条件は\n\\[ \\beta>-\\frac29+\\frac{\\bar\\nu_b}{3\\bar\\nu}. \\]\n\n(3) $\\beta=0$，$\\bar\\nu_b=0$：$\\mathrm{Re}\\,s=\\tfrac12(3-\\tfrac73)\\bar\\nu k^2=\\tfrac13\\bar\\nu k^2>0$．粘性が密度によらなくても，ケプラー円盤（土星リングなど）は長波長で過安定になる．これは圧縮された部分でせん断応力が増え，エピサイクル振動に同位相でエネルギーを注ぐためである．"
+   }
+  ],
+  "idea": {
+   "tex": "長波長展開で3次分散関係の根を分離すると，非振動根は d(νΣ)/dΣ の符号で，振動根は応力の密度依存性と粘性減衰の競合で安定性が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "粘性過安定",
+   "粘性不安定",
+   "惑星リング",
+   "シアリングシート",
+   "分散関係"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false

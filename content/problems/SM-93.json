@@ -1593,6 +1593,265 @@
   }
  },
  {
+  "id": "SM-06-145",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 1,
+  "minutes": 20,
+  "theme": "噴出ビームのエネルギー分布と見かけの次元",
+  "topic": "噴出ビームのエネルギー分布と見かけの次元",
+  "statement": {
+   "tex": "温度 $T$ の古典理想気体を考える．\n\\begin{enumerate}\n\\item $d$ 次元の気体中の 1 原子の運動エネルギー $E$ の確率密度 $p_d(E)$ を求め，最も確率の高いエネルギーを求めよ．\n\\item 3 次元の容器の壁にあけた小孔から噴出する原子のビームでは，孔を通る確率が速度の法線成分に比例する．ビーム中の原子のエネルギー分布 $p_{\\rm beam}(E)$ と平均 $\\langle E\\rangle_{\\rm beam}$ を求めよ．\n\\item (2) の分布は，何次元の容器内の気体のエネルギー分布と一致するか．また 2 次元の気体（面上を運動）が壁の短い切れ目から噴出するとき，ビームの平均エネルギーはいくらか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p_d(E)=\\dfrac{E^{d/2-1}e^{-E/kT}}{\\Gamma(d/2)(kT)^{d/2}}$，最頻値 $E^*=\\left(\\frac d2-1\\right)kT$（$d\\ge2$；$d=1,2$ では $E^*=0$）．\n(2) $p_{\\rm beam}(E)=\\dfrac{E}{(kT)^2}e^{-E/kT}$，$\\langle E\\rangle_{\\rm beam}=2kT$．\n(3) 4 次元気体．2 次元からの噴出では $\\langle E\\rangle=\\frac32kT$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 速度分布は $d$ 次元ガウス分布 $\\propto e^{-mv^2/2kT}$．速さ $v$ の殻の体積は $\\propto v^{d-1}dv$．$E=\\frac12mv^2$，$dE=mv\\,dv$ より $v^{d-1}dv\\propto E^{(d-2)/2}dE$．規格化して\n\\[ p_d(E)=\\frac{1}{\\Gamma(d/2)(kT)^{d/2}}E^{d/2-1}e^{-E/kT}. \\]\n$\\frac{d}{dE}\\ln p_d=\\frac{d/2-1}{E}-\\frac1{kT}=0$ より $E^*=\\left(\\frac d2-1\\right)kT$（$d=3$ で $kT/2$）．$d\\le2$ では $E=0$ で最大．\n(2) 噴出流束は $v_\\perp=v\\cos\\theta$ に比例する重みを持つ．角度について積分すると，速さの分布は $v\\cdot v^2e^{-mv^2/2kT}$ に比例する．エネルギーでは $v^3dv\\propto E\\,dE$ なので\n\\[ p_{\\rm beam}(E)=\\frac{E}{(kT)^2}e^{-E/kT},\\qquad \\langle E\\rangle_{\\rm beam}=\\frac{\\Gamma(3)}{\\Gamma(2)}kT=2kT. \\]\n速い原子ほど孔に到達しやすいので，容器内の平均 $\\frac32kT$ より大きい．\n(3) $p_d$ の指数 $E^{d/2-1}$ が $E^1$ となるのは $d=4$．つまり 3 次元の噴出ビームは，4 次元気体と同じエネルギー分布を持つ（流束の重み $v$ が 1 次元分の $E^{1/2}$ を加える）．\n2 次元気体では容器内が $E^0$，流束の重み $v\\propto E^{1/2}$ を掛けて $p\\propto E^{1/2}e^{-E/kT}$（3 次元気体と同形）．よって $\\langle E\\rangle=\\frac32kT$．"
+   }
+  ],
+  "idea": {
+   "tex": "エネルギー分布は E^{d/2-1}e^{-E/kT} で次元が指数に入り，噴出流束の重み v が次元を実質1増やす．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "マクスウェル分布",
+   "エネルギー分布",
+   "噴出",
+   "ガンマ分布",
+   "理想気体"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-146",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 1,
+  "minutes": 20,
+  "theme": "飛行時間法による速度分布の測定",
+  "topic": "飛行時間法による速度分布の測定",
+  "statement": {
+   "tex": "噴出ビーム中の原子の速さ $v$ は $p(v)=\\dfrac{v^3}{2\\sigma^4}e^{-v^2/2\\sigma^2}$（$v\\ge0$，$\\sigma^2=kT/m$）に従う．時刻 $0$ にチョッパーを通過した原子を距離 $L$ 先の検出器で捕らえ，到着時刻 $t$ を記録する．\n\\begin{enumerate}\n\\item 到着時刻の確率密度 $p(t)$ を求めよ．\n\\item 最も確率の高い到着時刻 $t^*$ と平均到着時刻 $\\langle t\\rangle$ を求めよ．\n\\item 実験者が $\\langle t\\rangle$ から $v_{\\rm est}=L/\\langle t\\rangle$ を速さの平均の推定値とした．真の平均 $\\langle v\\rangle$ との比 $v_{\\rm est}/\\langle v\\rangle$ を求め，ずれが生じる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p(t)=\\dfrac{L^4}{2\\sigma^4t^5}\\exp\\!\\left(-\\dfrac{L^2}{2\\sigma^2t^2}\\right)$（$t>0$）．\n(2) $t^*=\\dfrac{L}{\\sqrt5\\,\\sigma}$，$\\langle t\\rangle=\\sqrt{\\dfrac{\\pi}{8}}\\dfrac{L}{\\sigma}$．\n(3) $\\dfrac{v_{\\rm est}}{\\langle v\\rangle}=\\dfrac{8}{3\\pi}\\approx0.849$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $t=L/v$ は単調な変換で $|dv/dt|=L/t^2$．\n\\[ p(t)=p(v)\\left|\\frac{dv}{dt}\\right|=\\frac{(L/t)^3}{2\\sigma^4}e^{-L^2/2\\sigma^2t^2}\\frac{L}{t^2}=\\frac{L^4}{2\\sigma^4t^5}e^{-L^2/2\\sigma^2t^2}. \\]\n(2) $\\frac{d}{dt}\\ln p(t)=-\\frac5t+\\frac{L^2}{\\sigma^2t^3}=0$ より $t^*=\\frac{L}{\\sqrt5\\sigma}$．（速さの最頻値 $\\sqrt3\\sigma$ に対応する $L/(\\sqrt3\\sigma)$ とは異なる．ヤコビアンで最頻値はずれる．）\n平均は $\\langle t\\rangle=L\\langle 1/v\\rangle$：\n\\[ \\langle 1/v\\rangle=\\int_0^\\infty\\frac{v^2}{2\\sigma^4}e^{-v^2/2\\sigma^2}dv=\\frac{1}{2\\sigma^4}\\cdot\\sqrt{\\frac\\pi2}\\sigma^3=\\frac{1}{\\sigma}\\sqrt{\\frac{\\pi}{8}}. \\]\nよって $\\langle t\\rangle=\\sqrt{\\frac\\pi8}\\frac{L}{\\sigma}$．\n(3) $\\langle v\\rangle=\\int_0^\\infty\\frac{v^4}{2\\sigma^4}e^{-v^2/2\\sigma^2}dv=\\frac{1}{2\\sigma^4}\\cdot3\\sqrt{\\frac\\pi2}\\sigma^5=\\frac{3}{2}\\sqrt{\\frac{\\pi}{2}}\\sigma$．\n\\[ \\frac{v_{\\rm est}}{\\langle v\\rangle}=\\frac{L/\\langle t\\rangle}{\\langle v\\rangle}=\\frac{\\sigma\\sqrt{8/\\pi}}{\\frac32\\sqrt{\\pi/2}\\,\\sigma}=\\frac{8}{3\\pi}\\approx0.849. \\]\n$t\\propto 1/v$ は下に凸な関数なので，イェンセンの不等式 $\\langle 1/v\\rangle\\ge 1/\\langle v\\rangle$ により $L/\\langle t\\rangle\\le\\langle v\\rangle$ となる．遅い原子が到着時刻を大きく引き延ばし，平均時刻を支配するため速さを過小評価する．正しくは $p(t)$ 全体を (1) で変換して $p(v)$ を復元すべきである．"
+   }
+  ],
+  "idea": {
+   "tex": "非線形な変数変換 t=L/v では確率密度にヤコビアンがかかり，最頻値も平均も単純には対応しない（イェンセンの不等式）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $p(t)$：(L^4/(2σ^4t^5)) exp(-L^2/(2σ^2t^2))\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "飛行時間法",
+   "変数変換",
+   "ヤコビアン",
+   "マクスウェル分布",
+   "イェンセンの不等式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-147",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 1,
+  "minutes": 20,
+  "theme": "同位体混合によるゼロ散乱合金",
+  "topic": "同位体混合によるゼロ散乱合金",
+  "statement": {
+   "tex": "ある元素は質量数 $n$ と $n+2$ の2種類の同位体だけからなり，中性子散乱振幅はそれぞれ $-2f_0$，$3f_0$ である（$f_0>0$）．同位体比を人工的に調整できる．各原子の同位体は独立に決まり，質量数 $n$ の割合を $x$ とする．\n\\begin{enumerate}\n\\item コヒーレント散乱（$\\propto\\langle f\\rangle^2$）が消える $x$ を求めよ．\n\\item そのときのインコヒーレント散乱を決める $\\mathrm{Var}(f)$ を求めよ．\n\\item (1) の組成で原子50個からなるナノ結晶の質量が，ちょうど平均値 $(50n+40)m_0$（$m_0$ は核子質量）になる確率を厳密に求めよ．また，質量の分布をガウス分布で近似して同じ確率を見積もるとき，注意すべき点を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $x=3/5$．　(2) $\\mathrm{Var}(f)=6f_0^2$．　(3) $\\binom{50}{20}(0.4)^{20}(0.6)^{30}\\approx0.1146$；質量は $2m_0$ 刻みでしか値をとらないので，ガウス密度に格子間隔 $2m_0$ を掛けて $2/\\sqrt{2\\pi\\cdot48}\\approx0.1152$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\langle f\\rangle=x(-2f_0)+(1-x)3f_0=(3-5x)f_0=0$ より $x=3/5$．\n\n(2) $\\langle f\\rangle=0$ なので $\\mathrm{Var}(f)=\\langle f^2\\rangle=\\frac35\\cdot4f_0^2+\\frac25\\cdot9f_0^2=6f_0^2$．コヒーレント散乱を消しても，同位体の無秩序によるインコヒーレント散乱は残る．\n\n(3) 重い同位体の個数 $K$ は二項分布 $B(50,0.4)$ で，質量は $(50n+2K)m_0$．平均 $\\langle K\\rangle=20$ に対応する質量が $(50n+40)m_0$．\n\\[ P(K=20)=\\binom{50}{20}(0.4)^{20}(0.6)^{30}\\approx0.1146. \\]\nガウス近似では $\\mathrm{Var}(M)=4m_0^2\\cdot50\\cdot0.4\\cdot0.6=48m_0^2$．質量は $2m_0$ ごとの離散値しかとらないので，ある1つの値の確率は「密度×格子間隔 $2m_0$」で\n\\[ P\\approx\\frac{2m_0}{\\sqrt{2\\pi\\cdot48}\\,m_0}\\approx0.1152. \\]\n間隔を $m_0$ と誤ると確率を半分に見積もってしまう．"
+   }
+  ],
+  "idea": {
+   "tex": "散乱振幅の符号が異なる同位体を混ぜるとコヒーレント散乱を消せるが分散は残る．離散的な和をガウス近似するときは格子間隔を掛ける必要がある．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $x$：3/5\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "平均と分散",
+   "二項分布",
+   "中性子散乱",
+   "ガウス近似",
+   "ヌルマトリックス"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-148",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 1,
+  "minutes": 20,
+  "theme": "エネルギー密度と圧力の比（非相対論と光子）",
+  "topic": "エネルギー密度と圧力の比（非相対論と光子）",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 単原子理想気体の並進運動エネルギー密度 $u$ が，温度や分子の質量によらず $u=\\frac32p$ となることを，運動論の圧力式から示せ．\n\\item 空気（二原子分子，室温では回転自由度も励起，振動は凍結）$1\\ \\mathrm{m^3}$，$1.013\\times10^5\\ \\mathrm{Pa}$ の内部エネルギーを求めよ．\n\\item 速さ $c$ で運動しエネルギー $\\varepsilon=|\\boldsymbol p|c$ をもつ粒子（光子など）の等方的な気体について，運動論の議論で $p=\\frac13u$ を導き，同じ圧力の単原子気体と比べたエネルギー密度の比を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) $\\frac52pV\\approx2.53\\times10^5\\ \\mathrm J$　(3) $p=u/3$，比 $=2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 等方的な気体の壁への圧力は，運動量 $\\boldsymbol p$ と速度 $\\boldsymbol v$ をもつ粒子について $p=\\frac13n\\langle\\boldsymbol p\\cdot\\boldsymbol v\\rangle$．非相対論では $\\boldsymbol p\\cdot\\boldsymbol v=mv^2$ なので $p=\\frac13nm\\langle v^2\\rangle=\\frac23n\\langle\\frac12mv^2\\rangle=\\frac23u$，すなわち $u=\\frac32p$．右辺に $T,m$ は現れない．\n\n(2) 自由度 5（並進 3，回転 2）で $U=\\frac52Nk_BT=\\frac52pV=\\frac52\\times1.013\\times10^5\\times1\\approx2.53\\times10^5\\ \\mathrm J$．\n\n(3) $\\boldsymbol p\\cdot\\boldsymbol v=|\\boldsymbol p|c=\\varepsilon$ だから $p=\\frac13n\\langle\\varepsilon\\rangle=\\frac13u$．同じ圧力では $u_{\\rm rel}=3p$，$u_{\\rm nr}=\\frac32p$ で，比は 2．圧力とエネルギー密度の比は粒子のエネルギー・運動量関係（分散関係）だけで決まる．"
+   }
+  ],
+  "idea": {
+   "tex": "p = (1/3)n⟨p·v⟩ から，非相対論 u=3p/2，超相対論 u=3p が統一的に得られる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "気体分子運動論",
+   "圧力",
+   "エネルギー密度",
+   "光子気体",
+   "等分配"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-149",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 1,
+  "minutes": 20,
+  "theme": "平均自由行程近似でのシュミット数 η/(ρD) = 1",
+  "topic": "平均自由行程近似でのシュミット数 η/(ρD) = 1",
+  "statement": {
+   "tex": "平均自由行程近似で $D=\\frac13\\bar v\\lambda$，$\\eta=\\frac13\\rho\\bar v\\lambda$ とする．\n\\begin{enumerate}\n\\item シュミット数 $\\eta/(\\rho D)$ を求めよ．\n\\item 窒素（$\\bar v=470$ m/s，$\\lambda=66$ nm）の $D$ を見積もれ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1$　(2) $\\approx1.0\\times10^{-5}$ m$^2$/s"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 運動量と粒子が同じ機構で運ばれる．実際の気体では 0.7〜0.8 程度．"
+   }
+  ],
+  "idea": {
+   "tex": "単純な運動論は輸送係数の比を与える．原題の導出を比と数値にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 1\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "平均自由行程",
+   "拡散係数",
+   "粘性率",
+   "シュミット数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "SM-06-004",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -5513,6 +5772,1306 @@
   }
  },
  {
+  "id": "SM-06-150",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 2,
+  "minutes": 30,
+  "theme": "粘性・沈降と拡散の競合",
+  "topic": "粘性・沈降と拡散の競合",
+  "statement": {
+   "tex": "温度 $T=300\\,\\mathrm K$，圧力 $p=1.013\\times10^5\\,\\mathrm{Pa}$ の空気を，分子量 $29$，分子直径 $d=3.7\\times10^{-10}\\,\\mathrm m$ の剛体球分子の気体とみなす．\n\\begin{enumerate}\n\\item 平均自由行程 $\\lambda=k_BT/(\\sqrt2\\pi d^2p)$ と平均速さ $\\bar v=\\sqrt{8k_BT/\\pi m}$ を求め，粘性率を $\\eta=\\frac13 nm\\bar v\\lambda$ で見積もれ．また $\\eta$ が圧力によらないことを示せ．\n\\item 空気中に半径 $a=1\\,\\mu\\mathrm m$，密度 $1.0\\times10^3\\,\\mathrm{kg/m^3}$ の球形微粒子がある（浮力は無視，$g=9.8\\,\\mathrm{m/s^2}$）．ストークス抵抗が使えることをクヌーセン数 $\\lambda/a$ で確かめたうえで，抵抗係数 $\\gamma$，終端沈降速度 $v_s$，拡散係数 $D$ を求めよ．\n\\item 鉛直方向のブラウン運動による変位の二乗平均平方根 $\\sqrt{2Dt}$ と沈降距離 $v_st$ が等しくなる時刻 $t^*$ と，そのときの距離 $\\ell^*$ を求めよ．さらに $\\ell^*$ が $\\eta$ にも $a$ の流体力学的な詳細にもよらず，粒子の重さだけで決まることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\lambda=6.7\\times10^{-8}\\,\\mathrm m$，$\\bar v=468\\,\\mathrm{m/s}$，$\\eta\\approx1.2\\times10^{-5}\\,\\mathrm{Pa\\,s}$ (2) $\\lambda/a\\approx0.07$，$\\gamma=2.3\\times10^{-10}\\,\\mathrm{kg/s}$，$v_s=1.8\\times10^{-4}\\,\\mathrm{m/s}$，$D=1.8\\times10^{-11}\\,\\mathrm{m^2/s}$ (3) $t^*=2D/v_s^2\\approx1.1\\times10^{-3}\\,\\mathrm s$，$\\ell^*=2k_BT/(Mg)\\approx2.0\\times10^{-7}\\,\\mathrm m$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\lambda=\\dfrac{1.381\\times10^{-23}\\times300}{\\sqrt2\\pi(3.7\\times10^{-10})^2\\times1.013\\times10^5}=6.7\\times10^{-8}\\,\\mathrm m$．$m=29\\times1.66\\times10^{-27}\\,\\mathrm{kg}$ より $\\bar v=468\\,\\mathrm{m/s}$．$n=p/k_BT=2.45\\times10^{25}\\,\\mathrm{m^{-3}}$ を用いて\n\\[ \\eta=\\frac13 nm\\bar v\\lambda=\\frac{m\\bar v}{3\\sqrt2\\pi d^2}\\approx1.2\\times10^{-5}\\,\\mathrm{Pa\\,s}. \\]\n$n\\lambda=1/(\\sqrt2\\pi d^2)$ で $p$ が打ち消し合うため，$\\eta$ は圧力によらない（密度が増えると運動量の運び手は増えるが，運ぶ距離が同じ割合で減る）．\n(2) $\\lambda/a=0.067\\ll1$ なので粒子から見て空気は連続体であり，ストークス則が使える．\n\\[ \\gamma=6\\pi\\eta a=2.3\\times10^{-10}\\,\\mathrm{kg/s},\\quad M=\\tfrac43\\pi a^3\\rho_s=4.19\\times10^{-15}\\,\\mathrm{kg}, \\]\n\\[ v_s=\\frac{Mg}{\\gamma}=1.8\\times10^{-4}\\,\\mathrm{m/s},\\quad D=\\frac{k_BT}{\\gamma}=1.8\\times10^{-11}\\,\\mathrm{m^2/s}\\ (\\text{アインシュタインの関係}). \\]\n(3) $\\sqrt{2Dt^*}=v_st^*$ より $t^*=2D/v_s^2=1.1\\times10^{-3}\\,\\mathrm s$，$\\ell^*=v_st^*=2D/v_s$．アインシュタインの関係を代入すると\n\\[ \\ell^*=\\frac{2k_BT/\\gamma}{Mg/\\gamma}=\\frac{2k_BT}{Mg}=2.0\\times10^{-7}\\,\\mathrm m \\]\nとなり，$\\gamma$（したがって $\\eta$ や抵抗則の詳細）が打ち消し合う．これは平衡の沈降分布 $e^{-Mgz/k_BT}$ の高さスケール $k_BT/Mg$ の 2 倍であり，この長さより短いスケールでは拡散が，長いスケールでは沈降が支配する．"
+   }
+  ],
+  "idea": {
+   "tex": "運動論から粘性を出し，ストークス抵抗とアインシュタイン関係を組み合わせると，拡散と沈降が拮抗する長さが摩擦係数によらず k_BT/(Mg) で決まることに気づく．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "平均自由行程",
+   "粘性率",
+   "ストークス抵抗",
+   "アインシュタインの関係",
+   "ブラウン運動",
+   "沈降"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-151",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 2,
+  "minutes": 25,
+  "theme": "熱電子放出の速度分布と Richardson プロット",
+  "topic": "熱電子放出の速度分布と Richardson プロット",
+  "statement": {
+   "tex": "金属中の伝導電子を，深さ $\\phi$ の箱型ポテンシャル井戸に閉じ込められた温度 $T$，数密度 $n$ の古典理想気体（質量 $m$）とみなす．表面は $x=0$ の平面で，$x>0$ が真空である．表面に垂直な運動エネルギー $\\frac12mv_x^2$ が $\\phi$ を超える電子だけが脱出し，脱出の際に $v_x$ のみが減少する．\n\\begin{enumerate}\n\\item 単位面積・単位時間あたりの放出電子数 $J$ を求めよ．\n\\item 真空中に出た電子の $v_x$ の分布を求め，平均運動エネルギー（3成分の和）が $2k_BT$ であることを示せ．この値が $\\phi$ によらないのはなぜか．\n\\item 温度 $T_1=1500\\,\\mathrm K$ と $T_2=2000\\,\\mathrm K$ で放出電流の比 $J_2/J_1=1.5\\times10^3$ が測定された．このモデルで $\\phi$ を eV 単位で求めよ（$k_B=8.617\\times10^{-5}\\,\\mathrm{eV/K}$）．前因子の $T$ 依存性を無視した場合との差も示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $J=n\\sqrt{\\dfrac{k_BT}{2\\pi m}}\\,e^{-\\phi/k_BT}$．　(2) $P(v_x')\\propto v_x'e^{-mv_x'^2/2k_BT}$，$\\langle K\\rangle=2k_BT$．　(3) $\\phi\\approx3.71\\,\\mathrm{eV}$（$\\sqrt T$ を無視すると $3.78\\,\\mathrm{eV}$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 内部の $v_x$ 分布は $\\sqrt{m/2\\pi k_BT}\\,e^{-mv_x^2/2k_BT}$．$v_0=\\sqrt{2\\phi/m}$ を超える電子の流束は\n\\[ J=n\\sqrt{\\frac{m}{2\\pi k_BT}}\\int_{v_0}^\\infty v_xe^{-mv_x^2/2k_BT}dv_x=n\\sqrt{\\frac{k_BT}{2\\pi m}}\\,e^{-\\phi/k_BT}. \\]\n\n(2) 脱出後 $v_x'^2=v_x^2-v_0^2$ なので $v_x'dv_x'=v_xdv_x$．流束重みつき分布は $v_xe^{-mv_x^2/2k_BT}dv_x=e^{-\\phi/k_BT}v_x'e^{-mv_x'^2/2k_BT}dv_x'$．したがって真空中の $v_x'$ 分布は $P(v_x')\\propto v_x'e^{-mv_x'^2/2k_BT}$（$v_x'>0$）で，\n\\[ \\left\\langle\\tfrac12mv_x'^2\\right\\rangle=\\frac{\\int_0^\\infty\\frac12mv^3e^{-mv^2/2k_BT}dv}{\\int_0^\\infty ve^{-mv^2/2k_BT}dv}=k_BT. \\]\n接線成分は変化せず Maxwell 分布のままなので $2\\times\\frac12k_BT=k_BT$．合計 $2k_BT$．指数分布の「無記憶性」により，閾値 $\\phi$ で切り取った残りの分布は元と同じ形になるため $\\phi$ によらない（小孔からの流出と同じ $2k_BT$）．\n\n(3) $J_2/J_1=\\sqrt{T_2/T_1}\\exp\\left[\\dfrac{\\phi}{k_B}\\left(\\dfrac1{T_1}-\\dfrac1{T_2}\\right)\\right]$ より\n\\[ \\phi=\\frac{k_B\\ln\\left[(J_2/J_1)\\sqrt{T_1/T_2}\\right]}{1/T_1-1/T_2}=8.617\\times10^{-5}\\times6000\\times\\ln\\left(1500\\times0.8660\\right)\\approx3.71\\,\\mathrm{eV}. \\]\n（$1/T_1-1/T_2=1/6000\\,\\mathrm K^{-1}$．）前因子を無視すると $\\phi=k_B\\ln(1500)\\times6000\\approx3.78\\,\\mathrm{eV}$ で，約 $0.07\\,\\mathrm{eV}$ 過大評価になる．"
+   }
+  ],
+  "idea": {
+   "tex": "閾値を超えた流束の速度分布は指数分布の無記憶性により $\\phi$ に依らず，放出電子の平均エネルギーは常に $2k_BT$．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱電子放出",
+   "Maxwell分布",
+   "流束",
+   "Richardsonプロット",
+   "仕事関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-152",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 2,
+  "minutes": 25,
+  "theme": "2温度プラズマの相対速度分布",
+  "topic": "2温度プラズマの相対速度分布",
+  "statement": {
+   "tex": "質量 $m_1$，温度 $T_1$ の粒子と質量 $m_2$，温度 $T_2$ の粒子が，それぞれ独立なマクスウェル分布に従う（温度は異なってよい）．\n\\begin{enumerate}\n\\item 相対速度 $\\boldsymbol v=\\boldsymbol v_1-\\boldsymbol v_2$ の分布が，各成分の分散 $\\sigma^2=kT_1/m_1+kT_2/m_2$ のマクスウェル分布になることを示せ．$T_1=T_2$ のとき換算質量で書けることも示せ．\n\\item $\\langle|\\boldsymbol v|\\rangle$ と $\\langle1/|\\boldsymbol v|\\rangle$ を $\\sigma$ で表せ．\n\\item 電子（温度 $T_e$）と陽子（温度 $T_p=100T_e$）の場合，$\\sigma^2$ のうち陽子の寄与の割合を求めよ（$m_p/m_e=1836$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照），$T_1=T_2$ で $\\sigma^2=kT/\\mu$．　(2) $\\langle v\\rangle=\\sqrt{8/\\pi}\\,\\sigma$，$\\langle1/v\\rangle=\\sqrt{2/\\pi}/\\sigma$．　(3) $100/1936\\approx5.2\\%$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 各成分ごとに $v_{1x}\\sim N(0,kT_1/m_1)$，$v_{2x}\\sim N(0,kT_2/m_2)$ が独立．独立な正規変数の差は正規分布で分散は和：$v_x\\sim N(0,\\sigma^2)$．3成分独立なので\n\\[ f(\\boldsymbol v)=(2\\pi\\sigma^2)^{-3/2}e^{-v^2/2\\sigma^2}. \\]\n（畳み込み $\\int f_1(\\boldsymbol v_2+\\boldsymbol v)f_2(\\boldsymbol v_2)d^3v_2$ のガウス積分でも同じ．）$T_1=T_2=T$ なら $\\sigma^2=kT(1/m_1+1/m_2)=kT/\\mu$．\n(2) 速さ分布 $4\\pi v^2(2\\pi\\sigma^2)^{-3/2}e^{-v^2/2\\sigma^2}$ より $\\langle v\\rangle=4\\pi(2\\pi\\sigma^2)^{-3/2}\\cdot2\\sigma^4=\\sqrt{8/\\pi}\\sigma$，$\\langle1/v\\rangle=4\\pi(2\\pi\\sigma^2)^{-3/2}\\sigma^2=\\sqrt{2/\\pi}/\\sigma$．\n(3) 陽子項／電子項 $=(T_p/T_e)(m_e/m_p)=100/1836$．割合 $=100/(1836+100)\\approx0.052$．イオンがかなり熱くても相対速度はほぼ電子の熱速度で決まる．"
+   }
+  ],
+  "idea": {
+   "tex": "独立な正規変数の差として見れば，温度が異なっても相対速度はマクスウェル分布で，有効分散は $kT_i/m_i$ の和になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "マクスウェル分布",
+   "相対速度",
+   "換算質量",
+   "2温度プラズマ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-153",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 2,
+  "minutes": 25,
+  "theme": "壁へ流れる粒子束と浮遊電位",
+  "topic": "壁へ流れる粒子束と浮遊電位",
+  "statement": {
+   "tex": "密度 $n$，温度 $T$ のマクスウェル分布 $f(\\boldsymbol v)=n\\left(\\frac{m}{2\\pi kT}\\right)^{3/2}e^{-mv^2/2kT}$ に従う粒子が，平面 $x=0$ を $+x$ 向きに横切る．\n\\begin{enumerate}\n\\item 単位面積・単位時間あたりに横切る粒子数（片側流束）$\\Gamma$ を求めよ．\n\\item 横切る粒子1個あたりが運ぶ平均運動エネルギーを求め，気体中の1粒子あたりの平均運動エネルギー $\\frac32kT$ と異なる理由を説明せよ．\n\\item 電子（質量 $m_e$，温度 $T$）とイオン（質量 $m_i$，温度 $T$，1価）が同じ密度 $n$ で混在するプラズマに，絶縁された壁を置く．イオンは減速されずに片側流束で壁に届き，電子はボルツマン因子でのみ減速されるという単純化のもとで，電流が0となる壁の電位 $-\\phi_f$（$\\phi_f>0$）を求めよ．水素プラズマ（$m_i/m_e=1836$）での $e\\phi_f/kT$ の値を求め，さらに壁に到達した電子1個が壁で持つ平均運動エネルギーを求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Gamma=n\\sqrt{\\dfrac{kT}{2\\pi m}}=\\dfrac14n\\bar v$　(2) $2kT$　(3) $e\\phi_f=\\dfrac{kT}{2}\\ln\\dfrac{m_i}{m_e}$，水素で $e\\phi_f/kT\\approx3.76$；壁に届いた電子の平均運動エネルギーも $2kT$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Gamma=\\int_{v_x>0}v_xf\\,d^3v=n\\sqrt{\\dfrac{m}{2\\pi kT}}\\int_0^\\infty v_xe^{-mv_x^2/2kT}dv_x=n\\sqrt{\\dfrac{kT}{2\\pi m}}$．平均の速さ $\\bar v=\\sqrt{8kT/\\pi m}$ を用いると $\\Gamma=n\\bar v/4$．\n(2) 運ばれるエネルギー流束は\n\\[ Q=\\int_{v_x>0}v_x\\tfrac12mv^2f\\,d^3v . \\]\n$y,z$ 成分は $v_x$ と独立で各 $\\frac12kT$ を与える．$x$ 成分は $\\int_0^\\infty\\frac12mv_x^3e^{-mv_x^2/2kT}dv_x\\big/\\int_0^\\infty v_xe^{-mv_x^2/2kT}dv_x=kT$．よって1粒子あたり $kT+\\frac12kT+\\frac12kT=2kT$．速い粒子ほど頻繁に面を横切る（流束は $v_x$ で重み付けされる）ので，横切る粒子の平均エネルギーは $\\frac32kT$ より大きい．\n(3) 電子のうち壁に届くのは $\\frac12m_ev_x^2>e\\phi_f$ のものだけで，その流束は\n\\[ \\Gamma_e=n\\sqrt{\\frac{m_e}{2\\pi kT}}\\int_{v_{\\min}}^\\infty v_xe^{-m_ev_x^2/2kT}dv_x=n\\sqrt{\\frac{kT}{2\\pi m_e}}e^{-e\\phi_f/kT}. \\]\n$\\Gamma_e=\\Gamma_i=n\\sqrt{kT/2\\pi m_i}$ より $e^{-e\\phi_f/kT}=\\sqrt{m_e/m_i}$，\n\\[ e\\phi_f=\\frac{kT}{2}\\ln\\frac{m_i}{m_e},\\qquad \\frac{e\\phi_f}{kT}=\\frac12\\ln1836\\approx3.76. \\]\n壁に届いた電子の運動エネルギー：$x$ 方向では $\\frac12m_ev_x'^2=\\frac12m_ev_x^2-e\\phi_f$．$v_x>v_{\\min}$ の分布 $e^{-m_ev_x^2/2kT}$ は $e^{-e\\phi_f/kT}e^{-m_ev_x'^2/2kT}$ と書け，$v_x\\,dv_x=v_x'\\,dv_x'$ なので，壁での流束重み付き分布は再び温度 $T$ のマクスウェル分布（密度だけ $e^{-e\\phi_f/kT}$ 倍）になる．したがって (2) と同じく平均 $2kT$．ボルツマン減速は分布の形を変えず個数だけを減らす．"
+   }
+  ],
+  "idea": {
+   "tex": "流束で重み付けすると平均エネルギーは $2kT$．ボルツマン障壁は分布形を保ったまま個数だけ減らすので，壁に届く電子の平均エネルギーも $2kT$ のまま．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 2kT\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "マクスウェル分布",
+   "片側流束",
+   "シース",
+   "浮遊電位",
+   "エネルギー流束"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-154",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 2,
+  "minutes": 25,
+  "theme": "摩擦力下の位相空間体積とVlasov型方程式",
+  "topic": "摩擦力下の位相空間体積とVlasov型方程式",
+  "statement": {
+   "tex": "粒子の運動 $\\dot{\\boldsymbol r}=\\boldsymbol v$，$\\dot{\\boldsymbol v}=\\boldsymbol a(\\boldsymbol r,\\boldsymbol v,t)$ に沿って，位相空間の小体積 $\\Delta\\boldsymbol r\\,\\Delta\\boldsymbol v$ を時間 $\\Delta t$ だけ運ぶ．\n\\begin{enumerate}\n\\item 写像 $(\\boldsymbol r,\\boldsymbol v)\\mapsto(\\boldsymbol r+\\boldsymbol v\\Delta t,\\ \\boldsymbol v+\\boldsymbol a\\Delta t)$ のヤコビアンを $\\Delta t$ の 1 次まで求め，$\\boldsymbol a=(q/m)(\\boldsymbol E+\\boldsymbol v\\times\\boldsymbol B)$ では体積が保存されることを示せ．\n\\item 一様な摩擦 $\\boldsymbol a=-\\gamma\\boldsymbol v+(q/m)(\\boldsymbol E+\\boldsymbol v\\times\\boldsymbol B)$ がある場合，分布関数 $f$ が粒子軌道に沿って満たす式 $Df/Dt=?$ を求め，保存形の運動論方程式を書け．\n\\item 空間一様で $\\boldsymbol E=\\boldsymbol B=0$ のとき，初期分布 $f_0(\\boldsymbol v)$ からの解 $f(\\boldsymbol v,t)$ を求めよ．$f_0$ が温度 $T_0$ のマクスウェル分布なら，$f$ もマクスウェル分布で温度は $T(t)=T_0e^{-2\\gamma t}$ となること，粒子数は保存されることを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $J=1+\\Delta t\\,(\\nabla\\cdot\\boldsymbol v+\\nabla_v\\cdot\\boldsymbol a)=1+\\Delta t\\,\\nabla_v\\cdot\\boldsymbol a$；ローレンツ力では $\\nabla_v\\cdot\\boldsymbol a=0$ で $J=1+O(\\Delta t^2)$．\n(2) $Df/Dt=3\\gamma f$；$\\partial_tf+\\boldsymbol v\\cdot\\nabla f+\\nabla_v\\cdot(\\boldsymbol af)=0$．\n(3) $f=e^{3\\gamma t}f_0(\\boldsymbol ve^{\\gamma t})$；$T(t)=T_0e^{-2\\gamma t}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ヤコビ行列は $\\begin{pmatrix}I&I\\Delta t\\\\ (\\partial\\boldsymbol a/\\partial\\boldsymbol r)\\Delta t&I+(\\partial\\boldsymbol a/\\partial\\boldsymbol v)\\Delta t\\end{pmatrix}$．$\\Delta t$ の 1 次では対角成分のみ効き $J=1+\\Delta t\\,\\mathrm{tr}(\\partial\\boldsymbol a/\\partial\\boldsymbol v)=1+\\Delta t\\,\\nabla_v\\cdot\\boldsymbol a$（$\\boldsymbol r$ と $\\boldsymbol v$ は独立なので $\\nabla\\cdot\\boldsymbol v=0$）．ローレンツ力では $\\partial_{v_i}(\\boldsymbol v\\times\\boldsymbol B)_i=\\epsilon_{ijk}\\delta_{ij}B_k=0$．よって体積保存，粒子数保存 $D(f\\Delta r\\Delta v)/Dt=0$ から $Df/Dt=0$（Vlasov 方程式）．\n\n(2) $\\nabla_v\\cdot\\boldsymbol a=-3\\gamma$ なので $D(\\Delta r\\Delta v)/Dt=-3\\gamma\\,\\Delta r\\Delta v$．粒子数保存から\n\\[ \\frac{Df}{Dt}=3\\gamma f,\\quad\\text{すなわち}\\quad\\partial_tf+\\boldsymbol v\\cdot\\nabla f+\\boldsymbol a\\cdot\\nabla_vf=-f\\nabla_v\\cdot\\boldsymbol a, \\]\nまとめて $\\partial_tf+\\boldsymbol v\\cdot\\nabla f+\\nabla_v\\cdot(\\boldsymbol af)=0$．位相空間の体積が縮むので，軌道に沿って $f$ は増える．\n\n(3) 軌道 $\\boldsymbol v(t)=\\boldsymbol v_0e^{-\\gamma t}$ に沿って $f=e^{3\\gamma t}f_0(\\boldsymbol v_0)$，$\\boldsymbol v_0=\\boldsymbol ve^{\\gamma t}$ より $f(\\boldsymbol v,t)=e^{3\\gamma t}f_0(\\boldsymbol ve^{\\gamma t})$．\n$f_0=n(m/2\\pi T_0)^{3/2}e^{-mv^2/2T_0}$ なら $f=n\\,e^{3\\gamma t}(m/2\\pi T_0)^{3/2}\\exp[-mv^2e^{2\\gamma t}/2T_0]$，これは $T=T_0e^{-2\\gamma t}$ のマクスウェル分布で，前因子 $(m/2\\pi T)^{3/2}=e^{3\\gamma t}(m/2\\pi T_0)^{3/2}$ と一致するので密度 $n$ は不変．$\\langle v^2\\rangle=3T/m\\propto e^{-2\\gamma t}$．"
+   }
+  ],
+  "idea": {
+   "tex": "Vlasov 方程式の導出の核は ∇_v·a=0 による位相体積保存．摩擦がある系では体積が e^{-3γt} で縮み，軌道に沿って f が増える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Vlasov方程式",
+   "リウヴィルの定理",
+   "位相空間",
+   "ヤコビアン",
+   "摩擦"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-155",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ドリフトするマクスウェル分布の片側流束",
+  "topic": "ドリフトするマクスウェル分布の片側流束",
+  "statement": {
+   "tex": "数密度 $n$，温度 $T$，質量 $m$ の粒子がマクスウェル分布\n\\[ f(\\boldsymbol{v})=\\frac{n}{\\pi^{3/2}v_t^3}\\exp\\!\\left[-\\frac{|\\boldsymbol{v}-u\\hat{\\boldsymbol{x}}|^2}{v_t^2}\\right],\\qquad v_t=\\sqrt{2k_BT/m} \\]\nに従い，$x$ 方向に一様な速度 $u\\ (\\ge 0)$ でドリフトしている．平面 $x=0$ を $-x$ 側から $+x$ 側へ横切る粒子の流束（単位面積・単位時間あたりの粒子数）を $\\Gamma_+$ とする．\n\\begin{enumerate}\n\\item $\\Gamma_+$ を $n,v_t,u$ と誤差関数 $\\mathrm{erf}$ で表せ．$u\\to 0$ と $u\\gg v_t$ の極限を確認せよ．\n\\item $u=0$ のとき，平面を横切る粒子 1 個あたりが運ぶ運動エネルギーの平均は $\\tfrac32k_BT$ ではない．その値を求めよ．\n\\item $u=0$ の気体が面積 $A$ の小孔から真空へ噴出（エフュージョン）する．容器内の気体の全エネルギー $E$ と粒子数 $N$ の比 $E/N$ は時間とともに増えるか減るか．容器は断熱とし，内部は常に熱平衡にあるとして $dT/dt$ を $T$, $N$, 噴出率 $\\dot N$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Gamma_+=n\\left[\\dfrac{v_t}{2\\sqrt\\pi}e^{-u^2/v_t^2}+\\dfrac u2\\left(1+\\mathrm{erf}\\dfrac{u}{v_t}\\right)\\right]$；$u\\to0$ で $nv_t/(2\\sqrt\\pi)=n\\bar v/4$，$u\\gg v_t$ で $nu$．\n(2) $2k_BT$．\n(3) 減る（冷える）．$\\dfrac{dT}{dt}=\\dfrac{T}{3}\\dfrac{\\dot N}{N}$（$\\dot N<0$ なので $T$ は減少）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $v_y,v_z$ について積分すると 1 次元分布 $g(v_x)=\\dfrac{n}{\\sqrt\\pi v_t}e^{-(v_x-u)^2/v_t^2}$．\n\\[ \\Gamma_+=\\int_0^\\infty v_x g(v_x)\\,dv_x .\\]\n$w=v_x-u$ とおくと\n\\[ \\Gamma_+=\\frac{n}{\\sqrt\\pi v_t}\\left[\\int_{-u}^{\\infty}w e^{-w^2/v_t^2}dw+u\\int_{-u}^\\infty e^{-w^2/v_t^2}dw\\right]\n=\\frac{n}{\\sqrt\\pi v_t}\\left[\\frac{v_t^2}{2}e^{-u^2/v_t^2}+u\\frac{\\sqrt\\pi v_t}{2}\\left(1+\\mathrm{erf}\\frac u{v_t}\\right)\\right],\\]\nよって答えの式．$u=0$ では $nv_t/(2\\sqrt\\pi)$ で，平均速さ $\\bar v=2v_t/\\sqrt\\pi$ を使えば $n\\bar v/4$．$u\\gg v_t$ では指数項が消え $\\mathrm{erf}\\to1$ で $nu$（すべての粒子がドリフトで運ばれる）．\n\n(2) 横切る粒子は $v_x$ で重みづけされるので速い粒子が多く選ばれる．球座標で $v_x=v\\cos\\theta$ とすると，流束の速さ分布は $\\propto v^3e^{-v^2/v_t^2}$．\n\\[ \\langle\\tfrac12mv^2\\rangle_{\\rm flux}=\\frac m2\\frac{\\int_0^\\infty v^5e^{-v^2/v_t^2}dv}{\\int_0^\\infty v^3e^{-v^2/v_t^2}dv}. \\]\n$\\int_0^\\infty v^5e^{-v^2/v_t^2}dv=v_t^6$，$\\int_0^\\infty v^3e^{-v^2/v_t^2}dv=v_t^4/2$ なので比は $2v_t^2$．よって平均エネルギーは $\\tfrac m2\\cdot2v_t^2=mv_t^2=2k_BT$．\n\n(3) 1 粒子が持ち去るエネルギーは $2k_BT>\\tfrac32k_BT$ なので，残った気体の 1 粒子あたりエネルギーは減る．$E=\\tfrac32Nk_BT$, $\\dot E=2k_BT\\dot N$ より\n\\[ \\tfrac32k_B(\\dot NT+N\\dot T)=2k_BT\\dot N\\ \\Rightarrow\\ \\dot T=\\frac{T}{3}\\frac{\\dot N}{N}. \\]\nすなわち $T\\propto N^{1/3}$ で冷える．"
+   }
+  ],
+  "idea": {
+   "tex": "片側流束は速度で重みづけされるため，横切る粒子の平均エネルギーは 2kT となり，エフュージョンで容器が冷える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "マクスウェル分布",
+   "粒子流束",
+   "エフュージョン",
+   "ドリフト",
+   "誤差関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-156",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 2,
+  "minutes": 20,
+  "theme": "マクスウェル分布と流出粒子の平均",
+  "topic": "マクスウェル分布と流出粒子の平均",
+  "statement": {
+   "tex": "温度 $T$（エネルギー単位），数密度 $n$，質量 $m$ の粒子が等方的なマクスウェル分布\n\\[ f(\\boldsymbol v)=n\\left(\\frac{m}{2\\pi T}\\right)^{3/2}\\exp\\left(-\\frac{mv^2}{2T}\\right) \\]\nに従っている．容器の壁に小さな穴を開け，粒子が穴から外へ流出する（穴の付近の分布は乱されないとする）．\n\\begin{enumerate}\n\\item 単位面積・単位時間あたり穴を通過する粒子数 $\\Gamma$ を求め，平均速さ $\\langle|\\boldsymbol v|\\rangle$ を用いて表せ．\n\\item 流出する粒子1個あたりが運び出す平均運動エネルギーを求めよ．容器内の粒子1個あたりの平均運動エネルギー $\\frac32T$ と比べ，違いの理由を説明せよ．また，流出を続けると（外部から熱を与えない限り）容器内の気体の温度はどうなるか．\n\\item $\\langle 1/|\\boldsymbol v|\\rangle$ を求め，積 $\\langle|\\boldsymbol v|\\rangle\\langle1/|\\boldsymbol v|\\rangle$ を計算せよ（$\\langle\\cdot\\rangle$ は容器内の分布での平均）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Gamma=n\\sqrt{\\dfrac{T}{2\\pi m}}=\\dfrac14n\\langle|\\boldsymbol v|\\rangle$．　(2) $2T$（$>\\frac32T$），温度は下がる．　(3) $\\langle1/v\\rangle=\\sqrt{\\dfrac{2m}{\\pi T}}$，積は $4/\\pi$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 壁の法線を $x$ 方向とすると $\\Gamma=\\int_{v_x>0}v_xf\\,d^3v=n\\sqrt{\\frac{m}{2\\pi T}}\\int_0^\\infty v_xe^{-mv_x^2/2T}dv_x=n\\sqrt{\\frac{T}{2\\pi m}}$．平均速さは $\\langle v\\rangle=\\int_0^\\infty v\\cdot4\\pi v^2(\\frac{m}{2\\pi T})^{3/2}e^{-mv^2/2T}dv=\\sqrt{\\frac{8T}{\\pi m}}$ なので $\\Gamma=\\frac14n\\langle v\\rangle$．\n\n(2) 流出粒子の分布は $v_x f$（$v_x>0$）で重みづけされる．極座標で $v_x=v\\cos\\theta$ とすると角度積分は速さに依存しないので，速さの重みは $v\\cdot v^2e^{-mv^2/2T}=v^3e^{-mv^2/2T}$．\n\\[ \\langle E\\rangle_{\\rm out}=\\frac{\\int_0^\\infty\\frac12mv^2\\,v^3e^{-mv^2/2T}dv}{\\int_0^\\infty v^3e^{-mv^2/2T}dv}. \\]\n$s=mv^2/2T$ とおくと分子 $\\propto T\\int s^2e^{-s}ds=2T\\cdot(\\ldots)$，分母 $\\propto\\int se^{-s}ds=1\\cdot(\\ldots)$（共通因子同じ）で，$\\langle E\\rangle_{\\rm out}=2T$．速い粒子ほど単位時間に穴に到達しやすい（流束が $v$ に比例）ので，流出粒子は平均より高エネルギーに偏る．1個あたり $2T-\\frac32T=\\frac12T$ だけ余分なエネルギーが持ち去られるので，断熱容器内の気体は冷える．\n\n(3) $\\langle1/v\\rangle=\\int_0^\\infty\\frac1v4\\pi v^2\\left(\\frac{m}{2\\pi T}\\right)^{3/2}e^{-mv^2/2T}dv=4\\pi\\left(\\frac{m}{2\\pi T}\\right)^{3/2}\\frac{T}{m}=\\sqrt{\\frac{2m}{\\pi T}}$．積は $\\sqrt{\\frac{8T}{\\pi m}}\\sqrt{\\frac{2m}{\\pi T}}=\\frac4\\pi\\approx1.27$（$>1$ はジェンセンの不等式と整合）．"
+   }
+  ],
+  "idea": {
+   "tex": "壁を通る流束は速さで重みづけされるため，流出粒子の平均エネルギーは $\\frac32T$ ではなく $2T$ になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "マクスウェル分布",
+   "流出",
+   "速度平均",
+   "気体分子運動論"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-157",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 2,
+  "minutes": 25,
+  "theme": "剛体球衝突による減速とエネルギー損失",
+  "topic": "剛体球衝突による減速とエネルギー損失",
+  "statement": {
+   "tex": "半径 $R_1$，質量 $m_1$ の剛体球のビーム（速度 $\\boldsymbol{v}_0$）が，半径 $R_2$，質量 $m_2$ の静止した剛体球が数密度 $n$ で一様に分布する媒質に入射する．衝突は弾性的で，標的は十分希薄とする．\n\\begin{enumerate}\n\\item 重心系での散乱角 $\\chi$ と衝突径数 $b$ の関係を求め，重心系の微分断面積が等方的であることを示せ．\n\\item ビームの平均速度の減衰率 $\\nu_{sd}$（$d\\langle\\boldsymbol{v}\\rangle/dt=-\\nu_{sd}\\boldsymbol{v}_0$）と，平均運動エネルギーの減衰率 $\\nu_E$（$d\\langle K\\rangle/dt=-\\nu_EK_0$）を入射直後について求め，比 $\\nu_E/\\nu_{sd}$ を求めよ．\n\\item $m_1>m_2$ のとき，実験室系での入射球の最大散乱角 $\\theta_{\\max}$ を求めよ．$m_1/m_2=3$ での値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $b=(R_1+R_2)\\cos(\\chi/2)$，$d\\sigma/d\\Omega=(R_1+R_2)^2/4$（等方）\n(2) $\\sigma=\\pi(R_1+R_2)^2$ として $\\nu_{sd}=n\\sigma v_0\\dfrac{m_2}{m_1+m_2}$，$\\nu_E=n\\sigma v_0\\dfrac{2m_1m_2}{(m_1+m_2)^2}$，$\\nu_E/\\nu_{sd}=\\dfrac{2m_1}{m_1+m_2}$\n(3) $\\sin\\theta_{\\max}=m_2/m_1$，$m_1/m_2=3$ で $\\theta_{\\max}=\\arcsin(1/3)\\approx0.340$ rad（19.5°）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 接触時の中心間距離は $D=R_1+R_2$．接触点の法線に関する鏡映で，入射角 $\\alpha$（$\\sin\\alpha=b/D$）に対し $\\chi=\\pi-2\\alpha$，すなわち $b=D\\cos(\\chi/2)$．\n\\[ \\frac{d\\sigma}{d\\Omega}=\\frac{b}{\\sin\\chi}\\Bigl|\\frac{db}{d\\chi}\\Bigr|=\\frac{D\\cos(\\chi/2)\\cdot\\frac D2\\sin(\\chi/2)}{\\sin\\chi}=\\frac{D^2}{4}, \\]\n定数なので等方．全断面積 $\\sigma=\\pi D^2$．\n(2) 重心速度 $\\boldsymbol{V}=\\frac{m_1}{M}\\boldsymbol{v}_0$（$M=m_1+m_2$），重心系での入射球の速さ $u=\\frac{m_2}{M}v_0$．衝突後 $\\boldsymbol{v}=\\boldsymbol{V}+u\\hat{\\boldsymbol{n}}$，$\\hat{\\boldsymbol{n}}$ は等方なので $\\langle\\boldsymbol{v}\\rangle=\\boldsymbol{V}$，1回あたりの平均速度変化は $-\\frac{m_2}{M}\\boldsymbol{v}_0$．衝突頻度 $n\\sigma v_0$ を掛けて $\\nu_{sd}=n\\sigma v_0\\,m_2/M$．\nエネルギー：$\\langle v^2\\rangle=V^2+u^2=\\frac{m_1^2+m_2^2}{M^2}v_0^2$，1回あたりの平均損失割合 $1-\\frac{m_1^2+m_2^2}{M^2}=\\frac{2m_1m_2}{M^2}$．よって $\\nu_E=n\\sigma v_0\\frac{2m_1m_2}{M^2}$，$\\nu_E/\\nu_{sd}=\\frac{2m_1}{M}$．軽い粒子（$m_1\\ll m_2$）は方向だけ変えてほとんどエネルギーを失わず（比→0），重い粒子では比→2（$K\\propto v^2$ の線形化に一致）．\n(3) 実験室系の速度は半径 $u$ の円（中心 $V$）上にある．$V>u$（$m_1>m_2$）のとき，原点からの接線の角度が最大散乱角で $\\sin\\theta_{\\max}=u/V=m_2/m_1$．$m_1/m_2=3$ で $\\theta_{\\max}=\\arcsin(1/3)=0.3398$ rad $\\approx19.5^\\circ$．"
+   }
+  ],
+  "idea": {
+   "tex": "剛体球は重心系で等方散乱になるので，運動量・エネルギーの移行は質量比だけで決まり，両者の緩和率は異なる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "剛体球散乱",
+   "減速周波数",
+   "エネルギー緩和",
+   "重心系",
+   "微分断面積"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-158",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 2,
+  "minutes": 30,
+  "theme": "スピッツァー型伝導度とドライサー電場",
+  "topic": "スピッツァー型伝導度とドライサー電場",
+  "statement": {
+   "tex": "電子の運動量緩和周波数を $\\nu_{ei}=2.91\\times10^{-12}\\,n\\ln\\Lambda\\,T_e^{-3/2}\\ \\mathrm{s^{-1}}$（$n$ は $\\mathrm{m^{-3}}$，$T_e$ は eV）とする．\n\\begin{enumerate}\n\\item 電場 $E$ 中の電子の定常運動量方程式から電気伝導度 $\\sigma$ を求め，それが密度によらないことを示せ．$n=10^{20}\\ \\mathrm{m^{-3}}$，$T_e=1$ keV，$\\ln\\Lambda=17$ で $\\sigma$ を求めよ．\n\\item このプラズマが周長 10 m，断面積 $\\pi(0.5\\ \\mathrm{m})^2$ の環状柱をなし，電流 1 MA を流すために必要な一周電圧を求めよ．\n\\item 個々の電子にとって衝突周波数は速さに依存し $\\nu(v)=\\nu_{ei}(v_{th}/v)^3$（$v_{th}=\\sqrt{T_e/m_e}$）とする．摩擦力 $m_e\\nu(v)v$ が電場の力 $eE$ を下回る電子は加速され続ける（逃走電子）．逃走が起こる臨界速度 $v_c$ を，ドライサー電場 $E_D=m_e\\nu_{ei}v_{th}/e$ を用いて表し，(2) の電場で $v_c/v_{th}$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\sigma=ne^2/(m_e\\nu_{ei})\\propto T_e^{3/2}/\\ln\\Lambda$（$n$ によらない），$\\sigma\\approx1.8\\times10^7$ S/m\n(2) 約 0.71 V\n(3) $v_c=v_{th}\\sqrt{E_D/E}$；$E_D\\approx11.8$ V/m，$E\\approx0.071$ V/m で $v_c\\approx13v_{th}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $0=-eE-m_e\\nu_{ei}v_d$ より $v_d=-eE/(m_e\\nu_{ei})$，$J=-nev_d=\\frac{ne^2}{m_e\\nu_{ei}}E$．$\\nu_{ei}\\propto n$ なので $\\sigma=ne^2/(m_e\\nu_{ei})$ は $n$ によらない（電荷担体の増加と衝突の増加が打ち消す）．数値：$\\nu_{ei}=2.91\\times10^{-12}\\times10^{20}\\times17/1000^{3/2}=1.56\\times10^5\\ \\mathrm{s^{-1}}$．$\\sigma=10^{20}\\times(1.602\\times10^{-19})^2/(9.11\\times10^{-31}\\times1.56\\times10^5)=1.80\\times10^7$ S/m（$\\eta=5.6\\times10^{-8}\\ \\Omega$m）．\n(2) $V=\\eta LI/A=5.55\\times10^{-8}\\times10\\times10^6/0.785=0.71$ V．\n(3) 摩擦力 $F(v)=m_e\\nu_{ei}v_{th}^3/v^2$ は $v$ とともに減少する．$F(v_c)=eE$ より $v_c^2=m_e\\nu_{ei}v_{th}^3/(eE)=v_{th}^2E_D/E$，$v_c=v_{th}\\sqrt{E_D/E}$．$v_{th}=\\sqrt{1000\\times1.602\\times10^{-19}/9.11\\times10^{-31}}=1.33\\times10^7$ m/s，$E_D=9.11\\times10^{-31}\\times1.56\\times10^5\\times1.33\\times10^7/1.602\\times10^{-19}=11.8$ V/m．$E=V/L=0.071$ V/m なので $E/E_D=6.0\\times10^{-3}$，$v_c/v_{th}=12.9\\approx13$．この速さを超える電子は少ないが，速さとともに摩擦が減るため，わずかな電場でも分布の裾は必ず逃走する．"
+   }
+  ],
+  "idea": {
+   "tex": "伝導度は密度によらず T^{3/2} に比例する．衝突周波数が v^{-3} で減るため，弱い電場でも高速電子は逃走する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "電気伝導度",
+   "スピッツァー抵抗",
+   "逃走電子",
+   "ドライサー電場",
+   "クーロン衝突"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-159",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 2,
+  "minutes": 30,
+  "theme": "温度依存衝突による電子–イオン温度緩和",
+  "topic": "温度依存衝突による電子–イオン温度緩和",
+  "statement": {
+   "tex": "等しい密度 $n$ の電子と陽子からなる一様プラズマで，電子からイオンへのエネルギー移行率（単位体積あたり）が\n\\[ Q=3\\frac{m_e}{m_i}n\\nu_{ei}(T_e-T_i),\\qquad \\nu_{ei}\\propto T_e^{-3/2} \\]\nで与えられる．\n\\begin{enumerate}\n\\item 衝突による運動量・エネルギーの保存から，イオンが受け取るエネルギー率が $+Q$ であることを述べ，$\\frac32n\\frac{dT_e}{dt}=-Q$，$\\frac32n\\frac{dT_i}{dt}=+Q$ から，最終温度 $T_f$ と，温度差 $\\Delta=T_e-T_i$ が従う方程式を求めよ．\n\\item $\\nu_{eq}\\equiv2(m_e/m_i)\\nu_{ei}$ が $\\nu_{eq}=\\nu_0(T_e/T_f)^{-3/2}$ と書けるとき，$u=\\Delta/(2T_f)$ についての方程式を解き，$u$ が $u_0$ から $u_1$ に減るのに要する時間を閉じた形で求めよ．\n\\item 初期にイオンが冷たく（$T_i=0$）電子だけが $2T_f$ に加熱されている場合，温度差が初期の1%になるまでの時間 $\\nu_0t$ を求め，$\\nu_{eq}$ を一定 $\\nu_0$ とした見積もりと比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T_f=(T_{e0}+T_{i0})/2$，$\\dfrac{d\\Delta}{dt}=-2\\nu_{eq}\\Delta$\n(2) $\\nu_0t=\\tfrac12[G(u_0)-G(u_1)]$，$G(u)=\\tfrac23(1+u)^{3/2}+2\\sqrt{1+u}+\\ln\\dfrac{\\sqrt{1+u}-1}{\\sqrt{1+u}+1}$\n(3) $\\nu_0t\\approx3.13$（一定とした見積もり $\\tfrac12\\ln100\\approx2.30$ より約36%長い）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 電子–イオン衝突では2体の運動量・エネルギーが保存するので，電子が失うエネルギーはそのままイオンが得る．$\\frac32n(\\dot T_e+\\dot T_i)=0$ より $T_e+T_i=2T_f$ 一定．$\\frac32n\\dot\\Delta=-2Q=-6\\frac{m_e}{m_i}n\\nu_{ei}\\Delta$ より $\\dot\\Delta=-4\\frac{m_e}{m_i}\\nu_{ei}\\Delta=-2\\nu_{eq}\\Delta$（$\\nu_{eq}=2\\frac{m_e}{m_i}\\nu_{ei}$）．質量比 $m_e/m_i$ のため，温度緩和は電子の運動量緩和よりずっと遅い．\n(2) $T_e=T_f+\\Delta/2=T_f(1+u)$ なので $\\dot u=-2\\nu_0u(1+u)^{-3/2}$．変数分離して\n\\[ 2\\nu_0t=\\int_{u_1}^{u_0}\\frac{(1+u)^{3/2}}{u}du=G(u_0)-G(u_1). \\]\n$s=\\sqrt{1+u}$ とおくと $\\int\\frac{s^3}{s^2-1}2s\\,ds=\\int\\bigl(2s^2+2+\\frac{2}{s^2-1}\\bigr)ds=\\frac23s^3+2s+\\ln\\frac{s-1}{s+1}$ で $G$ を得る．\n(3) $T_{e0}=2T_f$，$T_{i0}=0$ で $u_0=1$，$u_1=0.01$．$G(1)=\\frac23\\cdot2.828+2\\cdot1.414+\\ln\\frac{0.414}{2.414}=1.886+2.828-1.763=2.951$，$G(0.01)=0.677+2.010+\\ln\\frac{0.004988}{2.004988}=2.687-5.996=-3.310$．$\\nu_0t=\\frac12(2.951+3.310)=3.13$．一定の $\\nu_0$ なら $\\Delta\\propto e^{-2\\nu_0t}$ で $\\nu_0t=\\frac12\\ln100=2.30$．初期に電子が熱く $\\nu_{eq}$ が小さいため，実際の緩和は遅れる．"
+   }
+  ],
+  "idea": {
+   "tex": "温度差の緩和率は電子温度に依存するので非線形になり，変数変換で閉じた形に積分できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "温度緩和",
+   "クーロン衝突",
+   "エネルギー交換",
+   "非線形緩和",
+   "質量比"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-160",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 2,
+  "minutes": 20,
+  "theme": "マクスウェル分布の速さの逆数平均と相対速度",
+  "topic": "マクスウェル分布の速さの逆数平均と相対速度",
+  "statement": {
+   "tex": "温度 $T$（エネルギー単位），質量 $m$ の粒子が等方的なマクスウェル分布\n\\[ f(\\boldsymbol{v}) = n\\left(\\frac{m}{2\\pi T}\\right)^{3/2}\\exp\\left(-\\frac{m v^2}{2T}\\right) \\]\nに従っている．クーロン衝突の頻度は相対速さの逆数のべきに依存するので，速さの平均だけでなく逆数の平均や相対速さの平均が必要になる．\n\\begin{enumerate}\n\\item $\\langle 1/v\\rangle$ を求め，積 $\\langle v\\rangle\\langle 1/v\\rangle$ が $T,m$ によらない数になることを示し，その値を求めよ．この値が $1$ より大きいことはどんな一般的不等式から予想できるか．\n\\item 同じ温度 $T$ で，質量 $m_1$ の粒子と質量 $m_2$ の粒子がそれぞれ独立にマクスウェル分布している．相対速度 $\\boldsymbol{w}=\\boldsymbol{v}_1-\\boldsymbol{v}_2$ の分布を求め，平均相対速さ $\\langle |\\boldsymbol{w}|\\rangle$ を換算質量 $\\mu=m_1m_2/(m_1+m_2)$ を用いて表せ．\n\\item (2) の結果を用いて，電子とイオン（$m_i\\gg m_e$）の平均相対速さが電子自身の平均速さとほぼ等しく，電子同士の平均相対速さは電子の平均速さの $\\sqrt{2}$ 倍になることを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\langle 1/v\\rangle=\\sqrt{2m/(\\pi T)}$，$\\langle v\\rangle\\langle 1/v\\rangle=4/\\pi$（コーシー＝シュワルツ／イェンセンより $\\ge1$）．　(2) $\\boldsymbol{w}$ は温度 $T$・質量 $\\mu$ のマクスウェル分布，$\\langle|\\boldsymbol{w}|\\rangle=\\sqrt{8T/(\\pi\\mu)}$．　(3) $\\mu\\simeq m_e$ で $\\langle|\\boldsymbol{w}|\\rangle\\simeq\\sqrt{8T/\\pi m_e}$，電子同士は $\\mu=m_e/2$ で $\\sqrt2$ 倍．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 速さの分布は $F(v)=4\\pi v^2(m/2\\pi T)^{3/2}e^{-mv^2/2T}$（規格化済み）．\n\\[ \\langle 1/v\\rangle=4\\pi\\left(\\frac{m}{2\\pi T}\\right)^{3/2}\\int_0^\\infty v\\,e^{-mv^2/2T}dv=4\\pi\\left(\\frac{m}{2\\pi T}\\right)^{3/2}\\frac{T}{m}=\\sqrt{\\frac{2m}{\\pi T}}. \\]\n同様に $\\langle v\\rangle=4\\pi(m/2\\pi T)^{3/2}\\cdot 2(T/m)^2=\\sqrt{8T/(\\pi m)}$．よって\n\\[ \\langle v\\rangle\\langle 1/v\\rangle=\\sqrt{\\frac{8T}{\\pi m}}\\sqrt{\\frac{2m}{\\pi T}}=\\frac{4}{\\pi}\\approx1.27. \\]\nコーシー＝シュワルツ不等式 $\\langle \\sqrt v\\cdot(1/\\sqrt v)\\rangle^2\\le\\langle v\\rangle\\langle1/v\\rangle$ より左辺 $=1$ 以上が一般に成り立ち，等号は速さが一定のときに限るので，広がりのある分布では $1$ より大きい．\n\n(2) 同時分布の指数部は $-(m_1v_1^2+m_2v_2^2)/2T$．重心速度 $\\boldsymbol{V}=(m_1\\boldsymbol{v}_1+m_2\\boldsymbol{v}_2)/M$（$M=m_1+m_2$）と $\\boldsymbol{w}$ に変数変換すると（ヤコビアン $1$），\n\\[ m_1v_1^2+m_2v_2^2=MV^2+\\mu w^2 \\]\nと分離するので，$\\boldsymbol{w}$ は質量 $\\mu$，温度 $T$ のマクスウェル分布 $\\propto e^{-\\mu w^2/2T}$ に従う．したがって (1) の $\\langle v\\rangle$ の式で $m\\to\\mu$ として\n\\[ \\langle|\\boldsymbol{w}|\\rangle=\\sqrt{\\frac{8T}{\\pi\\mu}}. \\]\n\n(3) 電子・イオン：$\\mu=m_em_i/(m_e+m_i)=m_e(1+m_e/m_i)^{-1}\\simeq m_e$ なので $\\langle|\\boldsymbol{w}|\\rangle\\simeq\\sqrt{8T/\\pi m_e}=\\langle v_e\\rangle$（補正は相対 $m_e/2m_i$ 程度）．電子同士：$\\mu=m_e/2$ なので $\\langle|\\boldsymbol{w}|\\rangle=\\sqrt{16T/\\pi m_e}=\\sqrt2\\langle v_e\\rangle$．"
+   }
+  ],
+  "idea": {
+   "tex": "相対速度は換算質量のマクスウェル分布に従い，平均速さと逆数平均の積は普遍定数 4/π になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "マクスウェル分布",
+   "平均速さ",
+   "相対速度",
+   "換算質量",
+   "プラズマ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-161",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 2,
+  "minutes": 25,
+  "theme": "壁への粒子束とエネルギー束・浮遊電位",
+  "topic": "壁への粒子束とエネルギー束・浮遊電位",
+  "statement": {
+   "tex": "温度 $T$，密度 $n$ の等方的マクスウェル分布をもつ気体（またはプラズマ）が平らな壁に接している．壁に単位時間・単位面積あたり到達する粒子数は $\\Gamma_0=\\frac14 n\\langle v\\rangle$ である（$\\langle v\\rangle=\\sqrt{8T/\\pi m}$）．\n\\begin{enumerate}\n\\item 壁に到達する粒子が単位時間・単位面積あたり運ぶ運動エネルギー（エネルギー束）$Q$ を求め，壁に当たる粒子 1 個あたりの平均運動エネルギー $Q/\\Gamma_0$ が気体中の平均 $\\frac32T$ とは異なることを示し，その値を求めよ．\n\\item 壁が気体に対して電位 $-\\Phi$（$\\Phi>0$）にあり，電荷 $-e$ の電子は壁の直前の薄い層で減速されるとする．壁に到達する電子束 $\\Gamma_e$ を求めよ．層の中で衝突は無いとする．\n\\item 水素プラズマ（$T_e=T_i=T$）中の絶縁された壁を考える．イオンは減速されずに $\\frac14 n\\langle v_i\\rangle$ で壁に流入すると単純化したとき，壁の電位が定常になる条件から $e\\Phi/T$ を求め，数値で答えよ（$m_p/m_e=1836$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $Q=2T\\,\\Gamma_0$，1 個あたり $2T$（$>\\frac32T$）．　(2) $\\Gamma_e=\\frac14 n\\langle v_e\\rangle\\,e^{-e\\Phi/T}$．　(3) $e\\Phi/T=\\frac12\\ln(m_p/m_e)\\approx3.76$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 壁法線を $x$ とする．$v_x>0$ の粒子について\n\\[ Q=\\int_{v_x>0}v_x\\frac{mv^2}{2}f\\,d^3v. \\]\n$mv^2/2=m(v_x^2+v_\\perp^2)/2$ と分けると，$v_\\perp$ 方向（2 自由度）の平均は $T$ で，$v_x$ 部分は\n\\[ \\int_0^\\infty v_x\\frac{mv_x^2}{2}e^{-mv_x^2/2T}dv_x\\Big/\\int_0^\\infty v_xe^{-mv_x^2/2T}dv_x=T. \\]\nよって 1 個あたり $T+T=2T$，$Q=2T\\Gamma_0$．速い粒子ほど壁に頻繁に当たる（束は $v_x$ の重み付き）ので，平均が $\\frac32T$ より大きくなる．\n\n(2) 電位障壁を越えて壁に届くのは $\\frac12mv_x^2\\ge e\\Phi$ の電子だけである（$v_\\perp$ は保存）．\n\\[ \\Gamma_e=n\\sqrt{\\frac{m}{2\\pi T}}\\int_{\\sqrt{2e\\Phi/m}}^\\infty v_xe^{-mv_x^2/2T}dv_x=n\\sqrt{\\frac{T}{2\\pi m}}e^{-e\\Phi/T}=\\frac14n\\langle v_e\\rangle e^{-e\\Phi/T}. \\]\n（ボルツマン因子がそのまま掛かる．）\n\n(3) 定常では $\\Gamma_e=\\Gamma_i$：\n\\[ \\frac14n\\sqrt{\\frac{8T}{\\pi m_e}}e^{-e\\Phi/T}=\\frac14n\\sqrt{\\frac{8T}{\\pi m_p}}\\ \\Rightarrow\\ \\frac{e\\Phi}{T}=\\frac12\\ln\\frac{m_p}{m_e}=\\frac12\\ln1836\\approx3.76. \\]\n（実際にはシース端でイオンがボーム速度まで加速されるため値は少し変わるが，桁は同じ．）"
+   }
+  ],
+  "idea": {
+   "tex": "束は速度で重み付けされるので壁に当たる粒子は平均より熱く，減速電位はボルツマン因子として効く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "有効放出",
+   "エネルギー束",
+   "ボルツマン因子",
+   "浮遊電位",
+   "シース"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-162",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 2,
+  "minutes": 20,
+  "theme": "平均自由行程はエネルギーだけで決まる",
+  "topic": "平均自由行程はエネルギーだけで決まる",
+  "statement": {
+   "tex": "試験粒子（質量 $m$，速さ $v$，運動エネルギー $\\mathcal E=\\frac12mv^2$）が密度 $n$ の 1 価の重い標的から受ける運動量緩和の頻度を $\\nu=\\dfrac{ne^4\\ln\\Lambda}{4\\pi\\varepsilon_0^2m^2v^3}$ とし，平均自由行程を $\\ell=v/\\nu$ と定義する．\n\\begin{enumerate}\n\\item $\\ell$ が質量によらず $\\mathcal E$ と $n$ だけで決まることを示し，その式を書け．\n\\item $\\mathcal E=10\\,\\mathrm{keV}$，$n=0.5\\times10^{20}\\,\\mathrm{m^{-3}}$，$\\ln\\Lambda=17$ のときの $\\ell$ を求め，大半径 $3\\,\\mathrm{m}$ のトーラスの周長と比べよ．周長と等しくなるのは $\\mathcal E$ が何 eV のときか．\n\\item $\\mathcal E=5\\,\\mathrm{eV}$，$n=5\\times10^{18}\\,\\mathrm{m^{-3}}$，$\\ln\\Lambda=10$ の場合の $\\ell$ を求め，大きさ $0.1\\,\\mathrm{m}$ の装置と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\ell=\\dfrac{16\\pi\\varepsilon_0^2\\mathcal E^2}{ne^4\\ln\\Lambda}$．　(2) $\\ell\\approx1.8\\times10^4\\,\\mathrm{m}$（周長 $18.8\\,\\mathrm{m}$ の約 $10^3$ 倍），一致は $\\mathcal E\\approx3.2\\times10^2\\,\\mathrm{eV}$．　(3) $\\ell\\approx0.077\\,\\mathrm{m}$，装置と同程度．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\ell=\\dfrac{v}{\\nu}=\\dfrac{4\\pi\\varepsilon_0^2m^2v^4}{ne^4\\ln\\Lambda}=\\dfrac{4\\pi\\varepsilon_0^2(2\\mathcal E)^2}{ne^4\\ln\\Lambda}=\\dfrac{16\\pi\\varepsilon_0^2\\mathcal E^2}{ne^4\\ln\\Lambda}$．質量が消えるのは，クーロン散乱の角度が $e^2/(4\\pi\\varepsilon_0 b\\cdot mv^2)$，すなわちエネルギーだけで決まるため．同じエネルギーの電子とイオンは同じ距離で散乱される．\n\n(2) $\\mathcal E=10^4\\times1.602\\times10^{-19}\\,\\mathrm{J}$ を代入：\n\\[ \\ell=\\frac{16\\pi(8.85\\times10^{-12})^2(1.602\\times10^{-15})^2}{0.5\\times10^{20}\\times(1.602\\times10^{-19})^4\\times17}\\approx1.8\\times10^4\\,\\mathrm{m}. \\]\n周長 $2\\pi\\times3=18.8\\,\\mathrm{m}$ の約 1000 倍で，粒子は衝突までに数百〜千周する（無衝突的）．$\\ell\\propto\\mathcal E^2$ なので $\\mathcal E=10\\,\\mathrm{keV}\\times\\sqrt{18.8/1.8\\times10^4}\\approx3.2\\times10^2\\,\\mathrm{eV}$ で周長に等しい（$\\ln\\Lambda$ 一定と仮定）．\n\n(3) 同様に $\\ell\\approx0.077\\,\\mathrm{m}$．装置寸法 $0.1\\,\\mathrm{m}$ と同程度で，流体的にも無衝突的にも扱えない中間領域である．$\\mathcal E^2/n$ の依存のため，温度が $2000$ 倍の核融合プラズマでは密度が 10 倍でも平均自由行程は $10^5$ 倍以上になる．"
+   }
+  ],
+  "idea": {
+   "tex": "クーロン衝突の平均自由行程は E^2/n に比例し質量によらないので，高温プラズマはすぐに無衝突になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "平均自由行程",
+   "クーロン衝突",
+   "無衝突プラズマ",
+   "スケーリング",
+   "オーダー評価"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-163",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 2,
+  "minutes": 25,
+  "theme": "温度差のある容器間の流出と熱遷移",
+  "topic": "温度差のある容器間の流出と熱遷移",
+  "statement": {
+   "tex": "体積 $V_L,V_R$ の2つの容器が，面積 $A$ の小孔（分子の平均自由行程より十分小さい）のあいた薄い壁で仕切られている．左右の容器はそれぞれ温度 $T_L,T_R$ の熱浴に接しており，質量 $m$ の理想気体が入っている．孔を単位時間に通過する分子数は，その側の圧力 $p$，温度 $T$ を用いて $\\Phi=Ap/\\sqrt{2\\pi mk_BT}$ で与えられる（これは用いてよい）．\n\\begin{enumerate}\n\\item 定常状態における圧力比 $p_L/p_R$ を求めよ．\n\\item 定常状態からのずれは $e^{-\\Gamma t}$ で減衰する．$\\Gamma$ を求めよ．\n\\item 気体が質量の異なる2種の同位体分子の混合物であるとき，定常状態で左右の組成（モル分率）は異なるか．理由とともに答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p_L/p_R=\\sqrt{T_L/T_R}$．　(2) $\\Gamma=A\\sqrt{\\dfrac{k_B}{2\\pi m}}\\left(\\dfrac{\\sqrt{T_L}}{V_L}+\\dfrac{\\sqrt{T_R}}{V_R}\\right)$．　(3) 異ならない（各成分の分圧比が質量によらず $\\sqrt{T_L/T_R}$ になるため）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 定常では両方向の流束が等しい：$\\dfrac{p_L}{\\sqrt{T_L}}=\\dfrac{p_R}{\\sqrt{T_R}}$．よって $p_L/p_R=\\sqrt{T_L/T_R}$（熱遷移，Knudsen 効果）．圧力は等しくならない．\n(2) $X=p_L/\\sqrt{T_L}$，$Y=p_R/\\sqrt{T_R}$ とおくと $N_L=\\dfrac{p_LV_L}{k_BT_L}=\\dfrac{XV_L}{k_B\\sqrt{T_L}}$，$N_R=\\dfrac{YV_R}{k_B\\sqrt{T_R}}$．\n\\[ \\frac{dN_L}{dt}=-\\frac{dN_R}{dt}=-\\frac{A}{\\sqrt{2\\pi mk_B}}(X-Y). \\]\nしたがって\n\\[ \\frac{d(X-Y)}{dt}=-\\frac{A k_B}{\\sqrt{2\\pi mk_B}}\\left(\\frac{\\sqrt{T_L}}{V_L}+\\frac{\\sqrt{T_R}}{V_R}\\right)(X-Y), \\]\n$\\Gamma=A\\sqrt{\\dfrac{k_B}{2\\pi m}}\\left(\\dfrac{\\sqrt{T_L}}{V_L}+\\dfrac{\\sqrt{T_R}}{V_R}\\right)$．（$T_L=T_R=T$，$V_L=V_R=V/2$ なら $\\Gamma=\\frac{4A}{V}\\sqrt{k_BT/2\\pi m}$．）\n(3) 理想気体の混合物では各成分が独立に流出し，成分 $i$ について $\\Phi_i=Ap_i/\\sqrt{2\\pi m_ik_BT}$．定常条件は成分ごとに $p_{iL}/\\sqrt{T_L}=p_{iR}/\\sqrt{T_R}$ で，$m_i$ が両辺で約される．よって $p_{iL}/p_{iR}=\\sqrt{T_L/T_R}$ が全成分に共通で，モル分率 $p_i/p$ は左右で等しい．質量依存性は緩和速度（$\\Gamma\\propto m_i^{-1/2}$）にのみ現れ，過渡的には分離が起こるが定常状態では消える．"
+   }
+  ],
+  "idea": {
+   "tex": "温度差があると定常状態で圧力ではなく p/√T が等しくなる（熱遷移）．質量依存性は定常比から消え，緩和率にのみ現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "流出",
+   "Knudsen効果",
+   "熱遷移",
+   "緩和時間",
+   "同位体分離"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-164",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 2,
+  "minutes": 25,
+  "theme": "速度分布の緩和とエントロピー生成",
+  "topic": "速度分布の緩和とエントロピー生成",
+  "statement": {
+   "tex": "質量 $m$ の古典理想気体の1分子あたりの速度分布 $P(\\boldsymbol v)$ に対しエントロピーを $s=-k_B\\int P\\ln P\\,d^3v$（定数を除く）で定義する．衝突によって分子の平均運動エネルギーを保ったまま速度分布が緩和する．\n\\begin{enumerate}\n\\item $\\langle v^2\\rangle$ を固定したとき $s$ を最大にする分布がマクスウェル分布であることを示せ．\n\\item はじめ速度分布が，$x$ 方向の温度 $T_\\parallel$，$y,z$ 方向の温度 $T_\\perp$ の異方的なマクスウェル分布であった．等方的な平衡分布に緩和したときのエントロピー増加 $\\Delta s$ を求め，$\\Delta s\\ge0$ を示せ．$T_\\parallel=4T_\\perp$ のときの値を求めよ．\n\\item はじめ速度分布が，立方体 $|v_x|,|v_y|,|v_z|\\le v_0$ の内部で一様であった．$\\Delta s/k_B$ を求め数値で答えよ．球 $|\\boldsymbol v|\\le v_0$ 内で一様な場合の値 $\\Delta s/k_B\\approx0.410$ と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $\\Delta s=\\dfrac{k_B}{2}\\ln\\dfrac{\\bar T^3}{T_\\parallel T_\\perp^2}$，$\\bar T=\\frac{T_\\parallel+2T_\\perp}{3}$；$T_\\parallel=4T_\\perp$ で $\\frac{k_B}2\\ln2\\approx0.347k_B$．　(3) $\\Delta s/k_B=\\frac32\\ln\\frac{2\\pi e}{12}\\approx0.529$（球より大きい）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) マクスウェル分布 $P_M=Ce^{-\\lambda v^2}$ を同じ $\\langle v^2\\rangle$ をもつように選ぶ．任意の $P$ について，ギブスの不等式 $\\int P\\ln(P/P_M)\\ge0$（等号は $P=P_M$）より\n\\[ s[P]=-k_B\\int P\\ln P\\le-k_B\\int P\\ln P_M=-k_B(\\ln C-\\lambda\\langle v^2\\rangle)=s[P_M]. \\]\n最後の等号は $\\langle v^2\\rangle$ が共通であることによる．\n(2) ガウス分布 $\\propto e^{-mv_i^2/2k_BT_i}$ の1成分あたりのエントロピーは $\\frac{k_B}{2}\\ln(2\\pi ek_BT_i/m)$．よって $s_0=\\frac{k_B}2[\\ln T_\\parallel+2\\ln T_\\perp]+{\\rm const}$．エネルギー保存より平衡温度 $\\bar T=(T_\\parallel+2T_\\perp)/3$，$s_{\\rm eq}=\\frac{3k_B}{2}\\ln\\bar T+{\\rm const}$．\n\\[ \\Delta s=\\frac{k_B}2\\ln\\frac{\\bar T^3}{T_\\parallel T_\\perp^2}\\ge0 \\]\n（相加相乗平均の不等式 $\\bar T\\ge(T_\\parallel T_\\perp^2)^{1/3}$）．$T_\\parallel=4T_\\perp$：$\\bar T=2T_\\perp$，$\\Delta s=\\frac{k_B}2\\ln\\frac{8}{4}=\\frac{k_B}2\\ln2\\approx0.347k_B$．\n(3) 初期：$P=1/(2v_0)^3$，$s_0=k_B\\ln(8v_0^3)$．$\\langle v^2\\rangle=3\\cdot v_0^2/3=v_0^2$ より $k_BT=mv_0^2/3$．$s_{\\rm eq}=\\frac{3k_B}2\\ln\\frac{2\\pi ek_BT}{m}=\\frac{3k_B}2\\ln\\frac{2\\pi ev_0^2}{3}$．\n\\[ \\frac{\\Delta s}{k_B}=\\frac32\\ln\\frac{2\\pi e}{3}-3\\ln2=\\frac32\\ln\\frac{2\\pi e}{12}\\approx0.529. \\]\n球（等方的）の場合 $0.410$ より大きい：立方体分布は等方性も欠いているぶん平衡から遠い．"
+   }
+  ],
+  "idea": {
+   "tex": "エネルギーを固定したエントロピー最大がマクスウェル分布であり，初期分布の「非ガウス性」と「異方性」がそれぞれ緩和時のエントロピー生成になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "エントロピー",
+   "マクスウェル分布",
+   "ギブスの不等式",
+   "緩和",
+   "H定理"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-165",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 2,
+  "minutes": 25,
+  "theme": "荷重付きの蓋からの流出と一定速度の降下",
+  "topic": "荷重付きの蓋からの流出と一定速度の降下",
+  "statement": {
+   "tex": "断面積 $S$ の鉛直な円筒に，摩擦なく滑る蓋がはまっている．蓋の下には質量 $m$ の単原子理想気体があり，温度 $T$ に保たれている．蓋には面積 $S_h$ の小孔があり，気体は孔から外部の真空へエフュージョンで流出する（流出率 $\\frac{N}{4V}S_h\\bar v$，$\\bar v$ は平均の速さ）．蓋の下面の高さを $Y$ とし，蓋の運動は十分ゆっくりで，常に力のつり合いが成り立つとする．\n\\begin{enumerate}\n\\item 蓋に一定の重さ $Mg$ がかかる場合，$Y(t)$ を求めよ（$Y(0)=Y_0$）．\n\\item 蓋を押し下げる力が $F(Y)=cY^n$（$c>0$，$n>-1$）である場合（例えば $n=1$ は自然長 $0$ のばね）について $Y(t)$ を求め，蓋の降下速度が荷重の大きさ $c$ にも $Y$ にもよらないことを示せ．\n\\item ヘリウム（$m=6.65\\times10^{-27}$ kg），$T=300$ K，$S_h/S=1.0\\times10^{-6}$，$Y_0=0.50$ m のとき，(1) と $n=1$ の場合のそれぞれについて，気体がすべて流出するまでの時間を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $Y=Y_0-\\dfrac{S_h\\bar v}{4S}t$，$\\bar v=\\sqrt{8k_BT/\\pi m}$．　(2) $Y=Y_0-\\dfrac{S_h\\bar v}{4(n+1)S}t$．　(3) $\\bar v\\approx1.26\\times10^3$ m/s；重さの場合 $\\approx1.6\\times10^3$ s，ばねの場合 $\\approx3.2\\times10^3$ s．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) マクスウェル分布から $\\bar v=\\sqrt{8k_BT/\\pi m}$．つり合いより圧力 $p=Mg/S$ は一定，$N=pSY/k_BT$．流出の式\n\\[ \\frac{dN}{dt}=-\\frac{N}{4SY}S_h\\bar v \\]\nに $N\\propto Y$ を代入すると $\\dfrac{dY}{dt}=-\\dfrac{S_h\\bar v}{4S}$（一定）．よって $Y=Y_0-\\dfrac{S_h\\bar v}{4S}t$．\n(2) $p=cY^n/S$，$N=cY^{n+1}/k_BT$．$\\dot N=(n+1)cY^n\\dot Y/k_BT$ を流出の式 $\\dot N=-\\dfrac{cY^{n+1}}{k_BT}\\dfrac{S_h\\bar v}{4SY}$ と等置して\n\\[ \\dot Y=-\\frac{S_h\\bar v}{4(n+1)S}. \\]\n$c$ も $Y$ も消える．これは流出率が「単位体積あたり粒子数×孔の面積×速さ」で，容器体積 $SY$ に対する相対流出率が $S_h\\bar v/(4SY)$ となる一方，$d\\ln N=(n+1)d\\ln Y$ だからである．$n=0$ が (1)．\n(3) $\\bar v=\\sqrt{8\\times1.381\\times10^{-23}\\times300/(\\pi\\times6.65\\times10^{-27})}\\approx1.26\\times10^3$ m/s．全流出時間は $\\tau=4(n+1)SY_0/(S_h\\bar v)$．重さ（$n=0$）：$\\tau=4\\times0.5/(10^{-6}\\times1260)\\approx1.6\\times10^3$ s．ばね（$n=1$）：その2倍の $\\approx3.2\\times10^3$ s．"
+   }
+  ],
+  "idea": {
+   "tex": "等温流出では相対流出率が $1/Y$ に比例し，荷重がべき乗則なら $N\\propto Y^{n+1}$ となるため，蓋が荷重によらない一定速度で降下する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "エフュージョン",
+   "気体分子運動論",
+   "準静的過程",
+   "マクスウェル分布",
+   "理想気体"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-166",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 2,
+  "minutes": 30,
+  "theme": "Maxwell分布の逆数平均と流出ビームの速さ",
+  "topic": "Maxwell分布の逆数平均と流出ビームの速さ",
+  "statement": {
+   "tex": "温度 $T$，分子質量 $m$ の気体の速さが Maxwell 分布 $f(v)\\propto v^2e^{-mv^2/2k_BT}$ に従う．\n\\begin{enumerate}\n\\item $\\langle1/v\\rangle$ を求め，$\\langle v\\rangle\\langle1/v\\rangle$ が $T,m$ によらない定数になることを示してその値を求めよ．\n\\item 容器の壁の小孔から真空中に流出する分子は，速い分子ほど単位時間に孔を通りやすい．流出する分子の速さの分布が $vf(v)$ に比例することを説明し，流出分子 1 個あたりの平均運動エネルギーを求めよ．\n\\item 流出ビームの速さの最確値を求め，容器内の最確速さ $\\sqrt{2k_BT/m}$ と比較せよ．断熱容器から小孔を通して気体が漏れ続けると，容器内の温度はどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\langle1/v\\rangle=\\sqrt{\\dfrac{2m}{\\pi k_BT}}$，$\\langle v\\rangle\\langle1/v\\rangle=\\dfrac4\\pi$　(2) $2k_BT$　(3) $\\sqrt{3k_BT/m}$（容器内の $\\sqrt{3/2}$ 倍）；容器内の温度は下がる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\beta=m/2k_BT$ とすると $\\int_0^\\infty v^ne^{-\\beta v^2}dv=\\frac12\\Gamma\\!\\left(\\frac{n+1}2\\right)\\beta^{-(n+1)/2}$．\n\\[\n\\langle v\\rangle=\\frac{\\Gamma(2)\\beta^{-2}}{\\Gamma(3/2)\\beta^{-3/2}}=\\frac{2}{\\sqrt{\\pi\\beta}}=\\sqrt{\\frac{8k_BT}{\\pi m}},\\qquad\n\\langle1/v\\rangle=\\frac{\\Gamma(1)\\beta^{-1}}{\\Gamma(3/2)\\beta^{-3/2}}=\\frac{2\\sqrt\\beta}{\\sqrt\\pi}=\\sqrt{\\frac{2m}{\\pi k_BT}}.\n\\]\n積は $\\dfrac{4}{\\pi}\\approx1.27$．Jensen（Cauchy–Schwarz）の不等式より積は 1 以上であり，その超過分が分布の広がりを表す．\n\n(2) 単位時間に面積 $A$ の孔を通る速さ $v$ の分子は，体積 $Av\\cos\\theta$ の柱の中の分子なので，数は $v f(v)$ に比例する．平均運動エネルギーは\n\\[\n\\left\\langle\\tfrac12mv^2\\right\\rangle_{\\rm flux}=\\frac m2\\frac{\\int v^5e^{-\\beta v^2}dv}{\\int v^3e^{-\\beta v^2}dv}=\\frac m2\\cdot\\frac{\\Gamma(3)\\beta^{-3}}{\\Gamma(2)\\beta^{-2}}=\\frac{m}{\\beta}=2k_BT,\n\\]\n容器内の平均 $\\frac32k_BT$ より大きい．\n\n(3) $\\dfrac{d}{dv}\\left(v^3e^{-\\beta v^2}\\right)=0$ より $v=\\sqrt{3/(2\\beta)}=\\sqrt{3k_BT/m}$，容器内の最確速さの $\\sqrt{3/2}$ 倍．流出 1 分子ごとに平均 $2k_BT$ が持ち去られ，残る分子の平均 $\\frac32k_BT$ より多いので，断熱容器内の気体は冷える．"
+   }
+  ],
+  "idea": {
+   "tex": "平均の取り方（数密度平均か流束平均か）で値が変わり，流出分子は平均 2k_BT を持ち去る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Maxwell分布",
+   "平均速さ",
+   "流出",
+   "エフュージョン",
+   "ガンマ関数"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-167",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 2,
+  "minutes": 30,
+  "theme": "Maxwell分布の裾と大気の逃散",
+  "topic": "Maxwell分布の裾と大気の逃散",
+  "statement": {
+   "tex": "地球の外気圏（温度 $1000\\ \\mathrm K$）での気体の宇宙空間への逃散を考える．脱出速度を $v_e=11.2\\ \\mathrm{km/s}$，原子質量単位 $1.66\\times10^{-27}\\ \\mathrm{kg}$，$k_B=1.38\\times10^{-23}\\ \\mathrm{J/K}$ とする．\n\\begin{enumerate}\n\\item $1000\\ \\mathrm K$ における $\\mathrm H_2$（$2.02\\ \\mathrm u$）と He（$4.00\\ \\mathrm u$）の二乗平均速さを求めよ．いずれも $v_e$ よりずっと小さいことを確認せよ．\n\\item Maxwell 分布で速さが $v_e$ を超える分子の割合が，$x=v_e/v_p$（$v_p=\\sqrt{2k_BT/m}$）を用いて $\\operatorname{erfc}(x)+\\dfrac{2x}{\\sqrt\\pi}e^{-x^2}$ と表されることを示せ．\n\\item 原子状水素 H（$1.01\\ \\mathrm u$）と $\\mathrm N_2$（$28.0\\ \\mathrm u$）について (2) の割合を求め，二乗平均速さの比較だけでは逃散のしやすさを判断できない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathrm H_2$：約 $3.5\\ \\mathrm{km/s}$，He：約 $2.5\\ \\mathrm{km/s}$　(2) 証明（解説参照）　(3) H：$x\\approx2.76$，割合 $\\approx1.6\\times10^{-3}$；$\\mathrm N_2$：$x\\approx14.5$，割合 $\\sim3\\times10^{-91}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $v_{\\rm rms}=\\sqrt{3k_BT/m}$：$\\mathrm H_2$ で $\\sqrt{3\\times1.38\\times10^{-20}/(2.02\\times1.66\\times10^{-27})}\\approx3.5\\times10^3\\ \\mathrm{m/s}$，He で $\\approx2.5\\times10^3\\ \\mathrm{m/s}$．どちらも $v_e$ の 1/3 以下．\n\n(2) $u=v/v_p$ とすると分布は $\\dfrac{4}{\\sqrt\\pi}u^2e^{-u^2}du$．部分積分で\n\\[\n\\frac4{\\sqrt\\pi}\\int_x^\\infty u^2e^{-u^2}du=\\frac4{\\sqrt\\pi}\\left[\\frac{x}{2}e^{-x^2}+\\frac12\\int_x^\\infty e^{-u^2}du\\right]=\\frac{2x}{\\sqrt\\pi}e^{-x^2}+\\operatorname{erfc}(x).\n\\]\n\n(3) H：$v_p=\\sqrt{2k_BT/m}\\approx4.07\\ \\mathrm{km/s}$，$x\\approx2.76$，割合 $\\approx1.6\\times10^{-3}$．$\\mathrm N_2$：$v_p\\approx0.77\\ \\mathrm{km/s}$，$x\\approx14.5$，割合 $\\approx3\\times10^{-91}$．\n割合は $e^{-x^2}$ で決まり，$x$ が数倍違うだけで何十桁も変わる．外気圏では分子は常に衝突で分布の裾を補充されるので，裾の割合が $10^{-3}$ 程度でも地質学的時間で水素は失われる．平均的な速さの比較ではこの指数的な裾の効果が見えない．"
+   }
+  ],
+  "idea": {
+   "tex": "逃散は分布の裾 e^{-(v_e/v_p)^2} で決まり，質量の差が何十桁もの差になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Maxwell分布",
+   "脱出速度",
+   "大気の逃散",
+   "誤差関数",
+   "外気圏"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-168",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 2,
+  "minutes": 25,
+  "theme": "等分配と同位体分離（UF6の気体拡散）",
+  "topic": "等分配と同位体分離（UF6の気体拡散）",
+  "statement": {
+   "tex": "ウラン濃縮では六フッ化ウラン気体 $^{235}\\mathrm{UF_6}$（分子量 349.03）と $^{238}\\mathrm{UF_6}$（分子量 352.04）の質量差を利用する．\n\\begin{enumerate}\n\\item 同じ温度での両分子の平均運動エネルギーの比と，二乗平均速さの比を求めよ．\n\\item 多孔質膜の小孔からの流出（分子流）では，単位時間に通過する分子数は数密度と平均速さの積に比例する．1 段の流出で $^{235}\\mathrm U/^{238}\\mathrm U$ の存在比が何倍になるか（理想的分離係数 $\\alpha$）を求めよ．\n\\item 天然存在比 $0.72\\%$ から $3.0\\%$ まで濃縮するのに必要な理想段数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) エネルギー比 1，速さの比 $\\sqrt{352.04/349.03}\\approx1.0043$　(2) $\\alpha\\approx1.0043$　(3) 約 338 段"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 等分配則より平均並進運動エネルギーはどちらも $\\frac32k_BT$ で比は 1．$v_{\\rm rms}\\propto m^{-1/2}$ より\n\\[\n\\frac{v_{\\rm rms}(235)}{v_{\\rm rms}(238)}=\\sqrt{\\frac{352.04}{349.03}}\\approx1.0043 .\n\\]\n\n(2) 流出量 $\\propto n\\langle v\\rangle\\propto n/\\sqrt m$ なので，存在比 $R=n_{235}/n_{238}$ は 1 段で $\\alpha=\\sqrt{352.04/349.03}\\approx1.0043$ 倍．\n\n(3) $R_i=0.0072/0.9928$，$R_f=0.030/0.970$．必要段数\n\\[\nn=\\frac{\\ln(R_f/R_i)}{\\ln\\alpha}=\\frac{\\ln4.265}{0.004294}\\approx338 .\n\\]\n分離係数が 1 にきわめて近いため数百段のカスケードが必要になる．"
+   }
+  ],
+  "idea": {
+   "tex": "等分配で運動エネルギーは同じでも速さは m^{-1/2} で異なり，わずかな差を多段で積み上げて同位体を分離する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "等分配則",
+   "平均二乗速度",
+   "同位体分離",
+   "流出",
+   "ウラン濃縮"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-169",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 2,
+  "minutes": 35,
+  "theme": "遠心場のBoltzmann分布と非等温大気",
+  "topic": "遠心場のBoltzmann分布と非等温大気",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 半径 $R$ の円筒容器に入れた理想気体（分子質量 $m$，温度 $T$）を軸のまわりに角速度 $\\omega$ で回転させる．回転系で釣り合いの式を立て，数密度 $n(r)$ と軸上の値 $n(0)$ の比を求めよ．\n\\item 質量 $m_1,m_2$（$m_2>m_1$）の 2 成分を含む場合，壁際（$r=R$）と軸上での存在比 $n_2/n_1$ の比（分離係数）を求めよ．UF$_6$ の同位体（モル質量差 $3.0\\ \\mathrm{g/mol}$）について，周速 $\\omega R=600\\ \\mathrm{m/s}$，$T=300\\ \\mathrm K$ のときの値を求めよ．\n\\item 重力場中の大気で温度が $T(z)=T_0-\\Gamma z$（$\\Gamma>0$ 一定）と高さとともに下がるとき，静水圧平衡から $p(z)$ を求めよ．$\\Gamma\\to0$ で等温大気の結果に帰着することを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $n(r)/n(0)=\\exp\\!\\left(\\dfrac{m\\omega^2r^2}{2k_BT}\\right)$　(2) $\\exp\\!\\left(\\dfrac{(m_2-m_1)\\omega^2R^2}{2k_BT}\\right)\\approx e^{0.217}\\approx1.24$　(3) $p=p_0\\left(1-\\dfrac{\\Gamma z}{T_0}\\right)^{mg/k_B\\Gamma}\\to p_0e^{-mgz/k_BT_0}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 回転系では遠心力 $m\\omega^2r$ が外向きに働く．半径方向の釣り合い $\\dfrac{dp}{dr}=nm\\omega^2r$ と $p=nk_BT$ から\n\\[\nk_BT\\frac{dn}{dr}=nm\\omega^2r,\\qquad \\frac{n(r)}{n(0)}=\\exp\\left(\\frac{m\\omega^2r^2}{2k_BT}\\right).\n\\]\n遠心ポテンシャル $-\\frac12m\\omega^2r^2$ に対する Boltzmann 分布である．\n\n(2) 各成分が独立に (1) に従うので\n\\[\n\\frac{(n_2/n_1)_{r=R}}{(n_2/n_1)_{r=0}}=\\exp\\left(\\frac{(m_2-m_1)\\omega^2R^2}{2k_BT}\\right).\n\\]\nモル量で $\\dfrac{\\Delta M(\\omega R)^2}{2RT}=\\dfrac{0.0030\\times3.6\\times10^5}{2\\times8.314\\times300}\\approx0.217$，係数 $\\approx1.24$．質量の「差」に比例するので，質量比の平方根で効く流出法（約 1.004）よりはるかに大きい．\n\n(3) $\\dfrac{dp}{dz}=-nmg=-\\dfrac{mg\\,p}{k_BT(z)}$ より\n\\[\n\\ln\\frac{p}{p_0}=-\\frac{mg}{k_B}\\int_0^z\\frac{dz'}{T_0-\\Gamma z'}=\\frac{mg}{k_B\\Gamma}\\ln\\left(1-\\frac{\\Gamma z}{T_0}\\right),\\quad p=p_0\\left(1-\\frac{\\Gamma z}{T_0}\\right)^{mg/k_B\\Gamma}.\n\\]\n$\\Gamma\\to0$ で $\\left(1-\\frac{\\Gamma z}{T_0}\\right)^{mg/k_B\\Gamma}\\to e^{-mgz/k_BT_0}$．"
+   }
+  ],
+  "idea": {
+   "tex": "密度分布は任意の外部ポテンシャルに対する Boltzmann 因子で決まり，遠心分離では質量差に比例する分離が得られる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Boltzmann分布",
+   "気圧の高度分布",
+   "遠心分離",
+   "同位体分離",
+   "静水圧平衡"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-170",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 2,
+  "minutes": 30,
+  "theme": "流れのある気体の速度分布と運動量流束",
+  "topic": "流れのある気体の速度分布と運動量流束",
+  "statement": {
+   "tex": "気体（分子質量 $m$，温度 $T$，数密度 $n$）が一様に $x$ 方向へ速度 $V$ で流れている．流体とともに動く系では速度分布は静止した Maxwell 分布である．\n\\begin{enumerate}\n\\item 実験室系での速度分布関数を書き，$\\langle v^2\\rangle$ を求めよ．\n\\item $v_x<0$（流れと逆向き）に動いている分子の割合を誤差関数で表せ．$V$ が単原子気体の音速 $\\sqrt{5k_BT/3m}$ に等しいときの値を求めよ．\n\\item 実験室に静止した，流れに垂直な仮想平面を単位時間・単位面積あたり通過する $x$ 方向運動量の正味の量（運動量流束）$\\Pi_{xx}$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $F(\\boldsymbol v)=n\\left(\\dfrac m{2\\pi k_BT}\\right)^{3/2}e^{-m|\\boldsymbol v-\\boldsymbol V|^2/2k_BT}$，$\\langle v^2\\rangle=\\dfrac{3k_BT}m+V^2$　(2) $\\frac12\\operatorname{erfc}\\!\\left(V\\sqrt{\\dfrac m{2k_BT}}\\right)$，音速のとき $\\approx0.098$　(3) $\\Pi_{xx}=nk_BT+nmV^2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ガリレイ変換 $\\boldsymbol v\\to\\boldsymbol v-\\boldsymbol V$ により\n\\[\nF(\\boldsymbol v)=n\\left(\\frac m{2\\pi k_BT}\\right)^{3/2}\\exp\\left(-\\frac{m|\\boldsymbol v-\\boldsymbol V|^2}{2k_BT}\\right).\n\\]\n$\\boldsymbol v=\\boldsymbol V+\\boldsymbol w$ と書くと $\\langle\\boldsymbol w\\rangle=0$ より $\\langle v^2\\rangle=V^2+\\langle w^2\\rangle=V^2+3k_BT/m$．\n\n(2) $v_x$ の分布は平均 $V$，分散 $k_BT/m$ の正規分布だから\n\\[\nP(v_x<0)=\\frac12\\operatorname{erfc}\\left(\\frac{V}{\\sqrt{2k_BT/m}}\\right).\n\\]\n$V=\\sqrt{5k_BT/3m}$ のとき引数は $\\sqrt{5/6}\\approx0.913$，$P\\approx\\frac12\\times0.197\\approx0.098$．音速で流れていても約 1 割の分子は上流へ向かっている．\n\n(3) $\\Pi_{xx}=nm\\langle v_x^2\\rangle=nm\\left(V^2+\\dfrac{k_BT}{m}\\right)=nk_BT+nmV^2$．静圧 $p=nk_BT$ に動圧（ラム圧）$\\rho V^2$ が加わる．これは流体力学の運動量流束テンソル $p\\delta_{ij}+\\rho V_iV_j$ の $xx$ 成分である．"
+   }
+  ],
+  "idea": {
+   "tex": "流れのある Maxwell 分布はガリレイ変換で得られ，運動量流束に静圧と動圧 ρV² が分離して現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Maxwell分布",
+   "ガリレイ変換",
+   "運動量流束",
+   "誤差関数",
+   "音速"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-171",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 2,
+  "minutes": 25,
+  "theme": "区別できる粒子の配分と誕生日問題",
+  "topic": "区別できる粒子の配分と誕生日問題",
+  "statement": {
+   "tex": "区別できる $N$ 個の粒子を $M$ 個の細胞に配分する（同じ細胞内の配置は区別しない）．すべての配分が等確率で起こるとする．\n\\begin{enumerate}\n\\item 細胞 $i$ に $n_i$ 個（$\\sum n_i=N$）入るような配分の数を求めよ．$N=4,\\ M=2$ のとき各 $(n_1,n_2)$ の場合の数を列挙し，合計が $M^N$ になることを確かめよ．\n\\item どの細胞にも粒子が高々 1 個しか入らない確率 $P$ を求めよ．$M=365,\\ N=23$ のときの値を求めよ．\n\\item $1\\ll N\\ll M$ のとき $P\\approx\\exp\\left(-\\dfrac{N^2}{2M}\\right)$ となることを示し，$P=1/2$ となる $N$ の目安を $M=365$ について求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{N!}{n_1!\\cdots n_M!}$；$1,4,6,4,1$（計 16）　(2) $P=\\dfrac{M!}{(M-N)!M^N}$，$\\approx0.493$　(3) $N\\approx\\sqrt{2M\\ln2}\\approx22.5$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $N$ 個の区別できる粒子を，$n_1$ 個，$n_2$ 個，… の組に分ける方法の数は多項係数 $\\dfrac{N!}{n_1!n_2!\\cdots n_M!}$．$N=4,M=2$ では $(4,0),(3,1),(2,2),(1,3),(0,4)$ に対し $1,4,6,4,1$，合計 $16=2^4$（多項定理 $\\sum\\frac{N!}{\\prod n_i!}=M^N$）．\n\n(2) 全配分数は $M^N$．全粒子が異なる細胞に入る配分は $M(M-1)\\cdots(M-N+1)$．\n\\[\nP=\\frac{M!}{(M-N)!\\,M^N}=\\prod_{k=0}^{N-1}\\left(1-\\frac kM\\right).\n\\]\n$M=365,N=23$ で $P\\approx0.493$（誕生日問題：23 人いれば同じ誕生日の組がある確率が半分を超える）．\n\n(3) $\\ln P=\\sum_{k=0}^{N-1}\\ln(1-k/M)\\approx-\\sum k/M=-\\dfrac{N(N-1)}{2M}\\approx-\\dfrac{N^2}{2M}$．$P=1/2$ より $N\\approx\\sqrt{2M\\ln2}\\approx22.5$．多重占有が無視できる（Boltzmann 統計が使える）のは $N^2\\ll M$ のときであることも分かる．"
+   }
+  ],
+  "idea": {
+   "tex": "区別できる粒子の配分数 M^N のうち多重占有のない割合は exp(−N²/2M) で，誕生日問題と同じ構造をもつ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "微視的状態の数",
+   "多項係数",
+   "誕生日問題",
+   "Boltzmann統計",
+   "組合せ論"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-172",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 2,
+  "minutes": 30,
+  "theme": "BE・FD・MBの数え上げと粒子の集群",
+  "topic": "BE・FD・MBの数え上げと粒子の集群",
+  "statement": {
+   "tex": "$M$ 個の細胞に $N$ 個の粒子を配分する．(i) 区別できる粒子（各配分が等確率），(ii) 区別できない粒子で 1 細胞に何個でも入れる（Bose 型），(iii) 区別できない粒子で 1 細胞に高々 1 個（Fermi 型）の 3 通りの数え方を考える．(ii)(iii) ではそれぞれの区別できる配置が等確率とする．\n\\begin{enumerate}\n\\item (ii) と (iii) の微視的状態の数 $W_B,W_F$ を求めよ．\n\\item $N=2$ のとき，2 粒子が同じ細胞に入る確率を (i)(ii)(iii) それぞれについて $M$ の式で求めよ．どの統計で「集まりやすい」か述べよ．\n\\item $W_B$ と $W_F$ を「補正された Boltzmann 計数」$M^N/N!$ と比べ，比を $N(N-1)/2M$ の 1 次まで求めよ．$M=10^4,\\ N=10$ のとき比の値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $W_B=\\dbinom{N+M-1}{N}$，$W_F=\\dbinom{M}{N}$　(2) (i) $1/M$，(ii) $2/(M+1)$，(iii) $0$；Bose 型が最も集まりやすい　(3) $\\dfrac{W_{B,F}}{M^N/N!}\\approx1\\pm\\dfrac{N(N-1)}{2M}$，$\\approx1.0045,\\ 0.9955$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) Bose 型：$N$ 個の粒子と $M-1$ 個の仕切りの並べ方で $W_B=\\dfrac{(N+M-1)!}{N!(M-1)!}$．Fermi 型：$M$ 個から占有される $N$ 個を選ぶので $W_F=\\dfrac{M!}{N!(M-N)!}$．\n\n(2) (i) 2 粒子を独立に置くので同じ細胞の確率 $M\\cdot\\frac1{M^2}=\\frac1M$．(ii) 状態数 $W_B=\\frac{M(M+1)}2$ のうち同じ細胞は $M$ 通りで $\\frac{2}{M+1}$．(iii) 0．大きな $M$ で (ii) は (i) のほぼ 2 倍で，Bose 粒子は集まりやすく（集群，bunching），Fermi 粒子は同じ状態を避ける．\n\n(3)\n\\[\n\\frac{W_B}{M^N/N!}=\\prod_{k=0}^{N-1}\\left(1+\\frac kM\\right)\\approx1+\\frac{N(N-1)}{2M},\\qquad\n\\frac{W_F}{M^N/N!}=\\prod_{k=0}^{N-1}\\left(1-\\frac kM\\right)\\approx1-\\frac{N(N-1)}{2M}.\n\\]\n$M=10^4,N=10$ で $N(N-1)/2M=0.0045$，比はそれぞれ $\\approx1.0045,\\ 0.9955$．希薄（$N^2\\ll M$）なら 3 つの統計はいずれも $M^N/N!$ に一致し，古典的な Boltzmann 統計（$N!$ で割る補正つき）が成り立つ．"
+   }
+  ],
+  "idea": {
+   "tex": "同じ細胞を占める確率は Bose で 2/(M+1)，古典で 1/M，Fermi で 0 となり，希薄極限では 3 つの数え方が M^N/N! に収束する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Bose-Einstein統計",
+   "Fermi-Dirac統計",
+   "微視的状態の数",
+   "集群",
+   "古典極限"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-173",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 2,
+  "minutes": 30,
+  "theme": "Maxwell 分布と小孔からの流出",
+  "topic": "Maxwell 分布と小孔からの流出",
+  "statement": {
+   "tex": "温度 $T$，数密度 $n$ の理想気体（分子の質量 $m$）が Maxwell の速さ分布 $f(v)\\,dv=4\\pi\\left(\\dfrac{m}{2\\pi kT}\\right)^{3/2}v^2e^{-mv^2/2kT}dv$ に従っている．容器の壁に小さな穴があり，分子が衝突なしに真空中へ流出する．\n\\begin{enumerate}\n\\item 単位面積・単位時間に穴を通過する分子のうち速さが $v\\sim v+dv$ のものの数は $\\dfrac14 n v f(v)\\,dv$ であることを示せ．\n\\item 流出する分子1個あたりの平均運動エネルギーを求めよ．また，流出分子の平均の速さは容器内の分子の平均の速さの何倍か．\n\\item 容器が断熱されており，流出がゆっくり起こって容器内は常に熱平衡にあるとする（単原子分子）．容器内の分子数 $N$ と温度 $T$ の関係を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) $2kT$；$\\dfrac{3\\pi}{8}\\approx1.18$ 倍　(3) $T\\propto N^{1/3}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 穴の法線と角 $\\theta$ をなす向きに速さ $v$ で動く分子は，時間 $dt$ に底面積 $1$，高さ $v\\cos\\theta\\,dt$ の斜柱内にあれば穴を通る．向きは等方的で，立体角の割合は $\\frac{2\\pi\\sin\\theta\\,d\\theta}{4\\pi}$．よって\n\\[\nnf(v)dv\\int_0^{\\pi/2}v\\cos\\theta\\,\\frac{\\sin\\theta\\,d\\theta}{2}=\\frac14nvf(v)dv .\n\\]\n\n(2) 流出分子の速さ分布は $v^3e^{-mv^2/2kT}$ に比例する．$a=m/2kT$，$I_n=\\int_0^\\infty v^ne^{-av^2}dv$ とすると $I_3=\\frac1{2a^2}$，$I_5=\\frac1{a^3}$ より\n\\[\n\\left\\langle\\tfrac12mv^2\\right\\rangle_{\\rm 流出}=\\frac m2\\frac{I_5}{I_3}=\\frac m2\\cdot\\frac{2}{a}=2kT .\n\\]\n容器内の $\\frac32kT$ より大きい（速い分子ほど穴に当たりやすい）．平均の速さは $I_4/I_3=\\frac{3\\sqrt\\pi}{4}a^{-1/2}$，容器内は $I_3/I_2=\\frac{2}{\\sqrt\\pi}a^{-1/2}$ なので比は $\\dfrac{3\\pi}{8}\\approx1.18$．\n\n(3) 内部エネルギー $U=\\frac32NkT$ は，分子1個が出るごとに $2kT$ ずつ減るので $d\\left(\\frac32NkT\\right)=2kT\\,dN$．よって $\\frac32N\\,dT=\\frac12T\\,dN$，すなわち $\\dfrac{dT}{T}=\\dfrac13\\dfrac{dN}{N}$，$T\\propto N^{1/3}$．流出により容器内の気体は冷える．"
+   }
+  ],
+  "idea": {
+   "tex": "流出流束は速さで重み付けされるため，流出分子の平均エネルギーは 2kT となり，残った気体が冷却される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Maxwell分布",
+   "流出",
+   "分子線",
+   "気体分子運動論",
+   "断熱冷却"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-174",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 2,
+  "minutes": 35,
+  "theme": "平均自由行路と相対速度の平均",
+  "topic": "平均自由行路と相対速度の平均",
+  "statement": {
+   "tex": "粒子 A が数密度 $n$ の粒子 B の中を進む．A と B の衝突断面積 $\\sigma$ は相対速度によらないとする．\n\\begin{enumerate}\n\\item A が単位長さあたり確率 $\\lambda$ で衝突するとき，衝突せずに距離 $l$ 以上進む確率と，自由行路の平均 $\\bar l$ を求めよ．次に，ある瞬間に A をランダムに観測したとき，A が「直前の衝突から現在まで」に進んだ距離の平均，および観測時刻を含む自由行路全体の長さの平均を求めよ．\n\\item B がすべて速さ $u$ で等方的に運動し，A は速さ $v$ で進むとき，A の単位長さあたりの衝突確率 $\\lambda$ を求めよ（$v>u$，$v<u$ の両方）．$u\\to0$ および $v\\to0$ の極限の意味を述べよ．\n\\item A と B が同種粒子で，ともに温度 $T$ の Maxwell 分布に従う気体をなすとする．平均自由行路を「平均の速さ $\\langle v\\rangle$ ÷ 単位時間あたりの衝突回数」で定義すると $\\bar l=1/(\\sqrt2\\,n\\sigma)$ となることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P(l)=e^{-\\lambda l}$，$\\bar l=1/\\lambda$；直前の衝突からの距離の平均も $1/\\lambda$，観測点を含む自由行路の平均は $2/\\lambda$　(2) $\\lambda=n\\sigma(1+u^2/3v^2)$（$v>u$），$\\lambda=n\\sigma(u/v+v/3u)$（$v<u$）　(3) $\\bar l=1/(\\sqrt2 n\\sigma)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $\\varphi(l+dl)=\\varphi(l)(1-\\lambda dl)$ より $d\\varphi/dl=-\\lambda\\varphi$，$\\varphi(l)=e^{-\\lambda l}$．自由行路の分布は $\\lambda e^{-\\lambda l}dl$ で，$\\bar l=\\int_0^\\infty l\\lambda e^{-\\lambda l}dl=1/\\lambda$．\n指数分布は無記憶なので，任意の時点から未来を見ても過去を見ても（時間反転しても統計は同じ），次の衝突または直前の衝突までの距離は同じ分布 $\\lambda e^{-\\lambda l}$ に従い平均 $1/\\lambda$ である．したがって観測点を含む自由行路の長さは平均 $2/\\lambda$．長い行路ほど観測点を含みやすいため，分布は長さで重み付けされた $\\lambda^2le^{-\\lambda l}$ になる（その平均も $2/\\lambda$）．$\\bar l$ の 2 倍になるのは矛盾ではなく，選び方の偏り（検査のパラドックス）である．\n\\item 方向 $d\\Omega$ に速度をもつ B の密度は $n\\,d\\Omega/4\\pi$．単位時間の衝突数は $n\\sigma\\langle|\\boldsymbol{u}-\\boldsymbol{v}|\\rangle$ で，A は単位時間に $v$ だけ進むから $\\lambda=n\\sigma\\langle|\\boldsymbol{u}-\\boldsymbol{v}|\\rangle/v$．\n\\[ \\langle|\\boldsymbol{u}-\\boldsymbol{v}|\\rangle=\\frac12\\int_{-1}^{1}\\sqrt{u^2+v^2-2uvx}\\,dx=\\frac{(u+v)^3-|u-v|^3}{6uv}. \\]\n$v>u$ なら $v+u^2/3v$，$v<u$ なら $u+v^2/3u$．よって答えの式を得る（$u=v$ では $\\frac43n\\sigma$）．\n$u\\to0$ で $\\lambda\\to n\\sigma$（静止標的）．$v\\to0$ では $\\lambda\\simeq n\\sigma u/v\\to\\infty$：A はほとんど進まないうちに飛んでくる B に当てられ，単位長さあたりの衝突は無限に多くなる．\n\\item 同種粒子の Maxwell 分布で，相対速度 $\\boldsymbol{v}_1-\\boldsymbol{v}_2$ は換算質量 $m/2$ の Maxwell 分布に従うので\n\\[ \\langle|\\boldsymbol{v}_1-\\boldsymbol{v}_2|\\rangle=\\sqrt{\\frac{8kT}{\\pi(m/2)}}=\\sqrt2\\,\\langle v\\rangle . \\]\n単位時間あたりの衝突回数は $n\\sigma\\sqrt2\\langle v\\rangle$ だから $\\bar l=\\langle v\\rangle/(n\\sigma\\sqrt2\\langle v\\rangle)=1/(\\sqrt2n\\sigma)$．標的が静止しているとした $1/n\\sigma$ より短いのは，標的の運動で相対速度が平均的に増すためである．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "衝突確率は相対速度の平均で決まり，標的の運動は平均自由行路を短くする．指数分布の無記憶性から，観測点を含む自由行路は平均の2倍になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "平均自由行路",
+   "断面積",
+   "Maxwell分布",
+   "相対速度",
+   "指数分布",
+   "検査のパラドックス"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "SM-06-007",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -7012,6 +8571,837 @@
   }
  },
  {
+  "id": "SM-06-175",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 3,
+  "minutes": 30,
+  "theme": "零次流体方程式と一様膨張解",
+  "topic": "零次流体方程式と一様膨張解",
+  "statement": {
+   "tex": "$d$ 次元空間の単原子古典理想気体（粒子質量 $m$）が局所平衡にあり，零次（Euler）流体方程式\n\\[ D_tn=-n\\,\\partial_\\alpha u_\\alpha,\\qquad mn\\,D_tu_\\alpha=-\\partial_\\alpha P,\\qquad \\frac d2 n k_B D_tT=-P\\,\\partial_\\alpha u_\\alpha,\\qquad P=nk_BT \\]\nに従うとする（$D_t=\\partial_t+u_\\beta\\partial_\\beta$）．\n\\begin{enumerate}\n\\item $D_t\\ln\\left(nT^{-d/2}\\right)=0$ を示せ．\n\\item 無限に広がった気体で，$n,T$ が空間的に一様で時間だけに依存し，速度場が $\\mathbf u(\\mathbf r,t)=\\dfrac{\\dot a(t)}{a(t)}\\mathbf r$（$a(0)=1$）と書ける解を考える．$a(t)$ が満たすべき条件を求め，$n(t),T(t)$ を $a$ で表せ．$T$ の $a$ 依存性は次元 $d$ に依存するか．\n\\item 局所平衡分布 $f^0$ から作る $H_0=\\int d^dq\\,d^dp\\,f^0\\ln f^0$ が，(2) の解に沿って（単位体積あたりではなく粒子1個あたり）時間によらないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $\\ddot a=0$，すなわち $a=1+t/t_0$（自由膨張）；$n\\propto a^{-d}$，$T\\propto a^{-2}$（$d$ によらない）．　(3) 粒子あたり $H_0/N=\\ln\\left(n\\lambda_T^{d}\\right)-\\dfrac d2+\\text{const}$，$nT^{-d/2}$ が一定なので不変．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 連続の式 $D_t\\ln n=-\\partial_\\alpha u_\\alpha$，エネルギー式を $nk_BT$ で割ると $\\dfrac d2D_t\\ln T=-\\partial_\\alpha u_\\alpha$．差をとって $D_t\\ln n-\\dfrac d2D_t\\ln T=0$，すなわち $D_t\\ln(nT^{-d/2})=0$．\n\n(2) $n,T$ が一様なので $\\partial_\\alpha P=0$，運動方程式は $D_t\\mathbf u=0$．$\\mathbf u=H\\mathbf r$（$H=\\dot a/a$）を代入すると\n\\[ \\partial_t\\mathbf u+(\\mathbf u\\cdot\\nabla)\\mathbf u=\\left(\\frac{\\ddot a}{a}-\\frac{\\dot a^2}{a^2}\\right)\\mathbf r+\\frac{\\dot a^2}{a^2}\\mathbf r=\\frac{\\ddot a}{a}\\mathbf r=0 \\]\nより $\\ddot a=0$，$a=1+t/t_0$．$\\nabla\\cdot\\mathbf u=dH$ なので連続の式 $\\dot n=-dn\\dot a/a$ から $n=n_0a^{-d}$．(1) より $T^{d/2}\\propto n\\propto a^{-d}$ なので $T=T_0a^{-2}$ で，$d$ によらない．（各粒子が慣性運動して相対速度が $1/a$ に比例して減ることの反映：特異速度 $\\mathbf c\\propto a^{-1}$ なので $k_BT\\sim mc^2\\propto a^{-2}$．）\n\n(3) $f^0=n(2\\pi mk_BT)^{-d/2}\\exp[-(\\mathbf p-m\\mathbf u)^2/(2mk_BT)]$ について $\\mathbf p$ 積分を実行すると\n\\[ \\int d^dp\\,f^0\\ln f^0=n\\left[\\ln\\frac{n}{(2\\pi mk_BT)^{d/2}}-\\frac d2\\right]. \\]\nしたがって $H_0=\\int d^dq\\,n\\left[\\ln(nT^{-d/2})-\\dfrac d2\\ln(2\\pi mk_B)-\\dfrac d2\\right]$．(2) の解では $n,T$ が一様で $\\int d^dq\\,n=N$ が一定，$nT^{-d/2}$ も一定なので $H_0/N$ は時間によらない．零次の流れは可逆（等エントロピー）であり，散逸による $H$ の減少は一次（粘性・熱伝導）の補正から初めて生じる．"
+   }
+  ],
+  "idea": {
+   "tex": "Euler方程式の断熱関係 $nT^{-d/2}=$一定と自由膨張解 $\\ddot a=0$ から，温度が次元によらず $a^{-2}$ で冷えることを導く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "零次流体力学",
+   "H関数",
+   "断熱膨張",
+   "局所平衡",
+   "Euler方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-176",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 3,
+  "minutes": 35,
+  "theme": "緩和時間近似の粘性と熱伝導",
+  "topic": "緩和時間近似の粘性と熱伝導",
+  "statement": {
+   "tex": "質量 $m$ の単原子古典気体の Boltzmann 方程式を単一緩和時間近似\n\\[ \\partial_tf+\\frac{\\mathbf p}{m}\\cdot\\nabla f=-\\frac{f-f^0}{\\tau} \\]\n（$\\tau$ は速度によらない定数，$f^0$ は局所 Maxwell 分布）で扱う．$f=f^0+\\delta f$，$\\delta f\\approx-\\tau\\dfrac{\\mathbf p}{m}\\cdot\\nabla f^0$ と一次まで近似する．\n\\begin{enumerate}\n\\item 平均流が $u_x=\\alpha y$（$\\alpha$ は定数），$n,T$ 一様のとき，運動量流 $\\Pi_{xy}=\\int d^3p\\,\\dfrac{p_xp_y}{m}\\delta f$ を計算し，粘性係数 $\\eta$（$\\Pi_{xy}=-\\eta\\alpha$）を求めよ．\n\\item 流れがなく，圧力 $P=nk_BT$ が一様のまま温度だけが $y$ 方向に勾配 $dT/dy$ をもつとき，$\\delta f$ が粒子の正味の流れを生まないことを確かめ，熱流 $h_y=\\int d^3p\\,\\dfrac{p_y}{m}\\dfrac{p^2}{2m}\\delta f$ から熱伝導率 $\\kappa$（$h_y=-\\kappa\\,dT/dy$）を求めよ．\n\\item Prandtl 数 $\\mathrm{Pr}=\\eta c_p/\\kappa$（$c_p$ は単位質量あたりの定圧比熱）を求めよ．実在の単原子気体の値 $\\mathrm{Pr}\\approx2/3$ と比べ，この近似の欠点を論じよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\eta=nk_BT\\tau$．　(2) 粒子流 $=0$，$\\kappa=\\dfrac{5nk_B^2T\\tau}{2m}$．　(3) $\\mathrm{Pr}=1$（実測の $2/3$ と合わない）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "以下 $\\langle\\cdot\\rangle_0$ は一様 Maxwell 分布での平均で，$\\langle p_i p_j\\rangle_0=mk_BT\\delta_{ij}$，$\\langle p_i^2p_j^2\\rangle_0=(mk_BT)^2(1+2\\delta_{ij})$．\n\n(1) $y=0$ 付近で $\\partial_yf^0=\\dfrac{\\alpha p_x}{k_BT}f^0$（$\\partial_y$ が $(p_x-m\\alpha y)^2$ に作用）．よって $\\delta f=-\\tau\\dfrac{p_y}{m}\\dfrac{\\alpha p_x}{k_BT}f^0$ で\n\\[ \\Pi_{xy}=-\\frac{\\tau\\alpha}{m^2k_BT}n\\langle p_x^2p_y^2\\rangle_0=-\\frac{\\tau\\alpha}{m^2k_BT}n(mk_BT)^2=-nk_BT\\tau\\,\\alpha. \\]\nゆえに $\\eta=nk_BT\\tau$．\n\n(2) $n\\propto1/T$ に注意して $\\partial_y\\ln f^0=\\partial_y\\ln n-\\frac32\\partial_y\\ln T+\\dfrac{p^2}{2mk_BT}\\partial_y\\ln T=\\left(\\dfrac{p^2}{2mk_BT}-\\dfrac52\\right)\\dfrac{T'}{T}$．\n\\[ \\delta f=-\\tau\\frac{p_y}{m}\\left(\\frac{p^2}{2mk_BT}-\\frac52\\right)\\frac{T'}{T}f^0. \\]\n粒子流 $\\int d^3p\\,\\dfrac{p_y}{m}\\delta f\\propto\\left\\langle p_y^2\\left(\\dfrac{p^2}{2mk_BT}-\\dfrac52\\right)\\right\\rangle_0=\\dfrac{5(mk_BT)^2}{2mk_BT}-\\dfrac52mk_BT=0$（$\\langle p_y^2p^2\\rangle_0=5(mk_BT)^2$）．「$-5/2$」はまさに等圧条件から来ており，正味の質量輸送が無い．\n熱流は $\\langle p_y^2p^4\\rangle_0=35(mk_BT)^3$ を用いて\n\\[ h_y=-\\frac{\\tau T'}{2m^3T}n\\left[\\frac{35(mk_BT)^3}{2mk_BT}-\\frac52\\cdot5(mk_BT)^2\\right]=-\\frac{\\tau T'}{2m^3T}n\\cdot5(mk_BT)^2=-\\frac{5nk_B^2T\\tau}{2m}T'. \\]\nよって $\\kappa=\\dfrac{5nk_B^2T\\tau}{2m}$．\n\n(3) 単原子理想気体で $c_p=\\dfrac{5k_B}{2m}$．\n\\[ \\mathrm{Pr}=\\frac{nk_BT\\tau\\cdot\\frac{5k_B}{2m}}{\\frac{5nk_B^2T\\tau}{2m}}=1. \\]\n実測（および Boltzmann 方程式の Chapman–Enskog 解）では $\\mathrm{Pr}\\approx2/3$．単一緩和時間近似では運動量とエネルギーが同じ時間 $\\tau$ で緩和すると仮定しているため，両輸送係数の比が誤る．実際には高速粒子ほどエネルギーを効率よく運ぶので熱伝導は相対的に大きい．"
+   }
+  ],
+  "idea": {
+   "tex": "同じ緩和時間で粘性と熱伝導を計算すると Prandtl 数が普遍的に1となり，実測の2/3との差が近似の限界を示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Boltzmann方程式",
+   "緩和時間近似",
+   "粘性",
+   "熱伝導",
+   "Prandtl数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-177",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 3,
+  "minutes": 35,
+  "theme": "磁場中の回転平衡分布",
+  "topic": "磁場中の回転平衡分布",
+  "statement": {
+   "tex": "2次元面内を運動する電荷 $e$，質量 $m$ の古典粒子（相互作用は短距離の衝突のみ）が，等方的な調和ポテンシャル $U=\\frac12m\\omega_0^2r^2$ と面に垂直な一様磁場 $B$ の中にある．ベクトルポテンシャルは $\\boldsymbol A=\\frac12\\boldsymbol B\\times\\boldsymbol r$，$\\omega_c=eB/m$，正準運動量を $\\boldsymbol p$，運動学的運動量を $\\boldsymbol\\pi=\\boldsymbol p-e\\boldsymbol A$ とする．\n\\begin{enumerate}\n\\item 正準角運動量 $L=(\\boldsymbol r\\times\\boldsymbol p)_z$ が衝突と衝突の間でも衝突でも保存することを述べ，$L$ を $\\boldsymbol\\pi$ と $r$ で表せ．\n\\item 衝突で保存される量（粒子数，エネルギー，$L$）から作られる平衡分布 $f\\propto\\exp[-\\beta(H-\\Omega L)]$ について，数密度 $n(r)$ と平均速度場 $\\boldsymbol u(\\boldsymbol r)$ を求めよ．\n\\item 分布が規格化可能であるための $\\Omega$ の範囲を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L=(\\boldsymbol r\\times\\boldsymbol\\pi)_z+\\frac12m\\omega_cr^2$．\n(2) $n(r)\\propto\\exp\\!\\left[-\\frac{\\beta m}{2}(\\omega_0^2-\\Omega^2-\\Omega\\omega_c)r^2\\right]$，$\\boldsymbol u=\\Omega\\,\\hat z\\times\\boldsymbol r$（剛体回転）．\n(3) $-\\frac{\\omega_c}2-\\sqrt{\\omega_0^2+\\frac{\\omega_c^2}4}<\\Omega<-\\frac{\\omega_c}2+\\sqrt{\\omega_0^2+\\frac{\\omega_c^2}4}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ハミルトニアン $H=\\pi^2/2m+\\frac12m\\omega_0^2r^2$ は（対称ゲージで）回転対称なので，1体運動で正準角運動量が保存する．衝突は短距離の中心力で，衝突点での運動量の交換は角運動量の和を保存する（ベクトルポテンシャルの項は位置のみに依存し衝突で変化しない）．$\\boldsymbol p=\\boldsymbol\\pi+e\\boldsymbol A$，$\\boldsymbol r\\times(\\boldsymbol B\\times\\boldsymbol r)/2=Br^2\\hat z/2$ より\n\\[ L=(\\boldsymbol r\\times\\boldsymbol\\pi)_z+\\tfrac12eBr^2=(\\boldsymbol r\\times\\boldsymbol\\pi)_z+\\tfrac12m\\omega_cr^2. \\]\n\n(2) $(\\boldsymbol r\\times\\boldsymbol\\pi)_z=\\boldsymbol\\pi\\cdot(\\hat z\\times\\boldsymbol r)$ を用いて平方完成すると\n\\[ H-\\Omega L=\\frac{(\\boldsymbol\\pi-m\\Omega\\,\\hat z\\times\\boldsymbol r)^2}{2m}+\\frac m2\\left(\\omega_0^2-\\Omega^2-\\Omega\\omega_c\\right)r^2. \\]\n$\\boldsymbol\\pi$ について積分すると密度は\n\\[ n(r)\\propto\\exp\\!\\left[-\\frac{\\beta m}{2}(\\omega_0^2-\\Omega^2-\\Omega\\omega_c)r^2\\right], \\]\n平均の運動学的運動量は $m\\Omega\\,\\hat z\\times\\boldsymbol r$ なので速度場 $\\boldsymbol u=\\Omega\\,\\hat z\\times\\boldsymbol r$（角速度 $\\Omega$ の剛体回転），回転系で見た温度は一様に $T$．$\\langle r^2\\rangle=2k_BT/[m(\\omega_0^2-\\Omega^2-\\Omega\\omega_c)]$．\n\n(3) ガウス積分が収束する条件 $\\omega_0^2-\\Omega^2-\\Omega\\omega_c>0$ より\n\\[ -\\frac{\\omega_c}2-\\sqrt{\\omega_0^2+\\frac{\\omega_c^2}4}<\\Omega<-\\frac{\\omega_c}2+\\sqrt{\\omega_0^2+\\frac{\\omega_c^2}4}. \\]\n両端は1粒子の2つの固有回転振動数（マグネトロン運動とサイクロトロン的運動）に対応する．$B=0$ では $|\\Omega|<\\omega_0$（遠心力が閉じ込めに勝てない条件）に戻る．磁場があると許される回転の範囲が非対称になり，ローレンツ力が閉じ込めを補う向きの回転は $\\omega_0$ を超えても安定である．"
+   }
+  ],
+  "idea": {
+   "tex": "衝突で保存される正準角運動量を含めた最大エントロピー分布は剛体回転平衡を与え，磁場があると許される回転角速度の範囲が非対称になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ボルツマン方程式",
+   "保存量",
+   "回転平衡",
+   "磁場",
+   "正準角運動量"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-178",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 3,
+  "minutes": 35,
+  "theme": "2次元ローレンツ気体の拡散係数",
+  "topic": "2次元ローレンツ気体の拡散係数",
+  "statement": {
+   "tex": "2次元面内に半径 $a$ の固定された硬い円板（不純物）が面密度 $n_0$ でランダムに置かれ，質量 $m$ の点粒子がこれと弾性衝突する（粒子同士の衝突は無視，低密度でボルツマン方程式が適用できるとする）．\n\\begin{enumerate}\n\\item 衝突径数 $b$ と散乱角 $\\theta$ の関係を求め，微分断面積（長さの次元）$d\\sigma/d\\theta$ と全断面積 $\\sigma_{\\rm tot}$ を求めよ．\n\\item 輸送断面積 $\\sigma_{\\rm tr}=\\int(1-\\cos\\theta)\\,d\\sigma$ を求めよ．\n\\item 速さ $v$ の粒子の速度相関が $\\langle\\boldsymbol v(t)\\cdot\\boldsymbol v(0)\\rangle=v^2e^{-t/\\tau_{\\rm tr}}$，$1/\\tau_{\\rm tr}=n_0v\\sigma_{\\rm tr}$ で減衰することを用い，温度 $T$ のマクスウェル分布に従う粒子の拡散係数 $D$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $b=a\\cos(\\theta/2)$，$d\\sigma/d\\theta=\\frac a2\\sin(|\\theta|/2)$（$-\\pi<\\theta<\\pi$），$\\sigma_{\\rm tot}=2a$．\n(2) $\\sigma_{\\rm tr}=8a/3$．\n(3) $D=\\dfrac{3}{16n_0a}\\sqrt{\\dfrac{\\pi k_BT}{2m}}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 円板表面で鏡面反射するので，入射方向と法線のなす角 $\\alpha$ に対し $b=a\\sin\\alpha$，散乱角 $\\theta=\\pi-2\\alpha$．よって $b=a\\cos(\\theta/2)$，$|db/d\\theta|=\\frac a2\\sin(\\theta/2)$．$b$ の正負で $\\theta$ の正負が決まるので $-\\pi<\\theta<\\pi$ で $d\\sigma/d\\theta=\\frac a2\\sin(|\\theta|/2)$．全断面積は\n\\[ \\sigma_{\\rm tot}=2\\int_0^\\pi\\frac a2\\sin\\frac\\theta2d\\theta=2a \\]\n（円板の幾何学的な幅）．\n\n(2) $1-\\cos\\theta=2\\sin^2(\\theta/2)$ を用いて\n\\[ \\sigma_{\\rm tr}=2\\int_0^\\pi(1-\\cos\\theta)\\frac a2\\sin\\frac\\theta2d\\theta=2a\\int_0^\\pi\\sin^3\\frac\\theta2d\\theta=4a\\int_0^{\\pi/2}\\sin^3u\\,du=\\frac{8a}{3}. \\]\n後方散乱が多いため $\\sigma_{\\rm tr}>\\sigma_{\\rm tot}$ となる．\n\n(3) 衝突は弾性で速さ $v$ は保存する．2次元で $D(v)=\\frac12\\int_0^\\infty\\langle\\boldsymbol v(t)\\cdot\\boldsymbol v(0)\\rangle dt=\\frac{v^2\\tau_{\\rm tr}}{2}=\\frac{v}{2n_0\\sigma_{\\rm tr}}$．各粒子の速さは変わらないので全体の拡散係数は $D(v)$ の熱平均：\n\\[ D=\\frac{\\langle v\\rangle}{2n_0\\sigma_{\\rm tr}},\\qquad \\langle v\\rangle_{2D}=\\sqrt{\\frac{\\pi k_BT}{2m}}, \\]\n\\[ D=\\frac{3}{16n_0a}\\sqrt{\\frac{\\pi k_BT}{2m}}. \\]\n全断面積で緩和時間を見積もると $D$ を $4/3$ 倍過大評価する．また，アインシュタインの関係から易動度は $\\mu=D/k_BT$．"
+   }
+  ],
+  "idea": {
+   "tex": "2次元硬円板散乱では後方散乱のため輸送断面積が全断面積より大きく，拡散係数は全断面積でなく輸送断面積で決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ローレンツ気体",
+   "輸送断面積",
+   "拡散係数",
+   "ボルツマン方程式",
+   "散乱"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-179",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 3,
+  "minutes": 35,
+  "theme": "剛体球気体の熱伝導と温度分布",
+  "topic": "剛体球気体の熱伝導と温度分布",
+  "statement": {
+   "tex": "距離 $w$ 離れた2枚の平板（$y=0$ で温度 $T_1$，$y=w$ で $T_2$）の間に静止した単原子理想気体がある．圧力は一様で，衝突は緩和時間近似 $\\partial_tf+\\frac{p_y}{m}\\partial_yf=-(f-f^0)/\\tau$ で扱い，$f^0$ は局所温度 $T(y)$，局所密度 $n(y)$ のマクスウェル分布とする．\n\\begin{enumerate}\n\\item 定常状態の1次の解 $f\\simeq f^0-\\tau\\frac{p_y}{m}\\partial_yf^0$ から熱流 $h_y$ を計算し，熱伝導率が $K=\\dfrac{5nk_B^2T\\tau}{2m}$ となることを示せ．必要なら $\\langle p_y^2p^2\\rangle_0=5(mk_BT)^2$，$\\langle p_y^2p^4\\rangle_0=35(mk_BT)^3$ を用いよ．\n\\item 剛体球気体のモデルとして $\\tau=1/(n\\sigma v_T)$，$v_T=\\sqrt{k_BT/m}$（$\\sigma$ は一定の断面積）とする．$K$ が密度によらないことを示し，$T$ 依存性を求めよ．\n\\item 定常状態の温度分布 $T(y)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $h_y=-K\\partial_yT$，$K=5nk_B^2T\\tau/(2m)$（証明は解説参照）．\n(2) $K=\\dfrac{5k_B}{2\\sigma}\\sqrt{\\dfrac{k_BT}{m}}\\propto T^{1/2}$．\n(3) $T(y)=\\left[T_1^{3/2}+(T_2^{3/2}-T_1^{3/2})\\,y/w\\right]^{2/3}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 圧力一様で $nT$ 一定なので $\\partial_y\\ln n=-\\partial_y\\ln T$．$\\ln f^0=\\ln n-\\frac32\\ln T-\\frac{p^2}{2mk_BT}+$定数 より\n\\[ \\partial_y\\ln f^0=\\left(\\frac{p^2}{2mk_BT}-\\frac52\\right)\\partial_y\\ln T. \\]\n熱流 $h_y=\\int d^3p\\,\\frac{p_y}{m}\\frac{p^2}{2m}f$．$f^0$ の寄与は奇関数で0，1次の寄与は\n\\[ h_y=-\\tau n\\,\\partial_y\\ln T\\left\\langle\\frac{p_y^2}{m^2}\\frac{p^2}{2m}\\left(\\frac{p^2}{2mk_BT}-\\frac52\\right)\\right\\rangle_0=-\\frac{\\tau n}{T}\\partial_yT\\cdot\\frac{1}{2m^3}\\left[\\frac{35(mk_BT)^3}{2mk_BT}-\\frac52\\cdot5(mk_BT)^2\\right]. \\]\n括弧内は $(mk_BT)^2(35/2-25/2)=5(mk_BT)^2$ なので $h_y=-\\frac{5nk_B^2T\\tau}{2m}\\partial_yT$，$K=\\dfrac{5nk_B^2T\\tau}{2m}$．（$-\\frac52$ の項は $\\boldsymbol u=0$ を保つための $n$ の勾配からくる．）\n\n(2) $\\tau=1/(n\\sigma v_T)$ を代入すると $n$ が約分されて\n\\[ K=\\frac{5k_B^2T}{2m\\sigma}\\sqrt{\\frac{m}{k_BT}}=\\frac{5k_B}{2\\sigma}\\sqrt{\\frac{k_BT}{m}}. \\]\n密度を上げると熱の担い手は増えるが平均自由行程が同じ割合で縮むため，$K$ は圧力によらない（マクスウェルの結論）．$K\\propto T^{1/2}$．\n\n(3) 定常で $\\partial_yh_y=0$，すなわち $K(T)\\partial_yT=$ 一定．$K\\propto T^{1/2}$ より $\\partial_y(T^{3/2})=$ 一定で，境界条件から\n\\[ T(y)=\\left[T_1^{3/2}+\\left(T_2^{3/2}-T_1^{3/2}\\right)\\frac yw\\right]^{2/3}. \\]\n温度分布は直線ではなく，高温側で勾配が緩やかになる（高温側ほど熱を通しやすいため）．"
+   }
+  ],
+  "idea": {
+   "tex": "緩和時間近似で熱伝導率を出し，剛体球の衝突時間を入れると密度依存が消えて $K\\propto\\sqrt T$ となり，温度分布は $T^{3/2}$ が線形になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱伝導",
+   "ボルツマン方程式",
+   "緩和時間近似",
+   "剛体球気体",
+   "輸送係数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-180",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 3,
+  "minutes": 30,
+  "theme": "最大エントロピーと対向ビームの緩和",
+  "topic": "最大エントロピーと対向ビームの緩和",
+  "statement": {
+   "tex": "一様な系で，質量 $m$ の粒子の速度分布関数 $f(\\boldsymbol v)$（$\\int d^3v\\,f=N$）に対してエントロピーを $S=-\\int d^3v\\,f\\ln f$（$k_B=1$）と定義する．\n\\begin{enumerate}\n\\item 粒子数 $N$，全運動量 $\\boldsymbol P=\\int d^3v\\,m\\boldsymbol v f$，全運動エネルギー $W=\\int d^3v\\,\\frac12mv^2f$ を固定して $S$ を最大化し，$f$ が流れをもつマクスウェル分布になることを示せ．その温度 $T$ を $N,\\boldsymbol P,W$ で表せ．\n\\item 温度 $T$ のマクスウェル分布（流れなし）のエントロピーが $S=\\frac{3N}{2}\\ln(2\\pi eT/m)-N\\ln N$ となることを示せ．\n\\item 初期状態として，$x$ 方向に速度 $\\pm u$ で走る 2 本のビーム（各 $N/2$ 個，それぞれ温度 $T_0$ のマクスウェル分布，$u\\gg\\sqrt{T_0/m}$ で重なりは無視できる）がある．これが $N,\\boldsymbol P,W$ を保って単一のマクスウェル分布に緩和したときのエントロピー増加 $\\Delta S$ を求めよ．また $u\\to0$ で $\\Delta S\\to-N\\ln2<0$ となる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $f=N\\left(\\frac{m}{2\\pi T}\\right)^{3/2}\\exp\\!\\left[-\\frac{m(\\boldsymbol v-\\boldsymbol V)^2}{2T}\\right]$，$\\boldsymbol V=\\boldsymbol P/(Nm)$，$T=\\dfrac{2}{3N}\\left(W-\\dfrac{P^2}{2Nm}\\right)$．\n(2) 証明（解説参照）．\n(3) $\\Delta S=\\dfrac{3N}{2}\\ln\\!\\left(1+\\dfrac{mu^2}{3T_0}\\right)-N\\ln2$．$u\\to0$ の負値は「重なりなし」の仮定が破れるため（実際には 0）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $G=S+\\alpha N+\\boldsymbol\\beta\\cdot\\boldsymbol P-\\gamma W$ を $f$ で変分すると $-\\ln f-1+\\alpha+m\\boldsymbol\\beta\\cdot\\boldsymbol v-\\frac{\\gamma}{2}mv^2=0$．よって $\\ln f$ は $\\boldsymbol v$ の 2 次式で，平方完成して $f=A\\exp[-\\frac{\\gamma m}{2}(\\boldsymbol v-\\boldsymbol V)^2]$．$\\gamma=1/T$ とおき規格化から $A=N(m/2\\pi T)^{3/2}$．$\\boldsymbol P=Nm\\boldsymbol V$，$W=\\frac12NmV^2+\\frac32NT$ より\n\\[ T=\\frac{2}{3N}\\left(W-\\frac{P^2}{2Nm}\\right). \\]\n2 階変分 $\\delta^2S=-\\int(\\delta f)^2/f<0$ より最大．\n(2) $\\ln f=\\ln N+\\frac32\\ln\\frac{m}{2\\pi T}-\\frac{mv^2}{2T}$ を代入し，$\\int f\\frac{mv^2}{2T}=\\frac{3N}{2}$ を用いると\n\\[ S=-N\\ln N-\\frac{3N}{2}\\ln\\frac{m}{2\\pi T}+\\frac{3N}{2}=\\frac{3N}{2}\\ln\\frac{2\\pi eT}{m}-N\\ln N. \\]\n(3) 初期：$f=\\frac N2(g_++g_-)$（$g_\\pm$ は規格化マクスウェル分布）．重なりを無視すると\n\\[ S_i=-2\\cdot\\frac N2\\int g\\ln\\!\\left(\\frac N2g\\right)=\\frac{3N}{2}\\ln\\frac{2\\pi eT_0}{m}-N\\ln\\frac N2. \\]\n全運動量 0，$W=N(\\frac32T_0+\\frac12mu^2)$ より終状態の温度 $T=T_0+mu^2/3$．(2) から\n\\[ \\Delta S=S_f-S_i=\\frac{3N}{2}\\ln\\frac{T}{T_0}-N\\ln2=\\frac{3N}{2}\\ln\\!\\left(1+\\frac{mu^2}{3T_0}\\right)-N\\ln2. \\]\n$-N\\ln2$ は，離れた 2 つのビームが「どちらのビームか」という情報をもっている分だけ単一分布より混合エントロピーが大きいことを表す．$u\\to0$ では 2 本のビームは重なり同一分布になるので実際は $\\Delta S=0$ であり，負になるのは重なりを無視した近似が破れるためである．$mu^2\\gg T_0$ では $\\Delta S>0$ が成り立つ．"
+   }
+  ],
+  "idea": {
+   "tex": "流れを含む制約付き最大エントロピーから，対向ビーム緩和のエントロピー生成と混合項 −N ln2 の意味を引き出す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "最大エントロピー",
+   "ラグランジュ乗数",
+   "マクスウェル分布",
+   "ビーム緩和",
+   "混合エントロピー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-181",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ランダウ衝突演算子の構造と零点",
+  "topic": "ランダウ衝突演算子の構造と零点",
+  "statement": {
+   "tex": "同種粒子（質量 $m$）のランダウ衝突演算子\n\\[ C(f,f)=\\Gamma\\frac{\\partial}{\\partial\\boldsymbol v}\\cdot\\int d^3v'\\,\\mathsf U(\\boldsymbol v-\\boldsymbol v')\\cdot\\left[f(\\boldsymbol v')\\frac{\\partial f(\\boldsymbol v)}{\\partial\\boldsymbol v}-f(\\boldsymbol v)\\frac{\\partial f(\\boldsymbol v')}{\\partial\\boldsymbol v'}\\right],\\qquad \\mathsf U(\\boldsymbol w)=\\frac{1}{w}\\left(\\mathsf I-\\frac{\\boldsymbol w\\boldsymbol w}{w^2}\\right) \\]\n（$\\Gamma>0$ は定数）を考える．\n\\begin{enumerate}\n\\item テンソル $\\mathsf U(\\boldsymbol w)$ が対称で $\\mathsf U\\cdot\\boldsymbol w=0$ を満たすこと，固有値と ${\\rm tr}\\,\\mathsf U$ を求めよ．\n\\item これらの性質と $\\boldsymbol v\\leftrightarrow\\boldsymbol v'$ の入れ替えを用いて，粒子数・運動量・運動エネルギーが保存されることを示せ．各保存則で $\\mathsf U$ のどの性質を使うか明示せよ．\n\\item 流れ $\\boldsymbol V$ をもつマクスウェル分布では $C=0$ となることを示せ．一方，$x$ 方向と垂直方向で温度の異なる分布 $f\\propto\\exp[-mv_x^2/2T_x-m(v_y^2+v_z^2)/2T_\\perp]$ に対し，括弧内のベクトルを $\\mathsf U$ に作用させた結果を計算し，$T_x\\ne T_\\perp$ なら一般に $0$ にならないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 固有値 $0$（$\\boldsymbol w$ 方向），$1/w$（垂直 2 方向，2 重），${\\rm tr}\\,\\mathsf U=2/w$．\n(2) 証明（解説参照）：数は発散形，運動量は $\\mathsf U(\\boldsymbol w)=\\mathsf U(-\\boldsymbol w)$ と反対称性，エネルギーはさらに $\\mathsf U\\cdot\\boldsymbol w=0$ を使う．\n(3) 括弧内 $=-\\frac{m}{T}ff'(\\boldsymbol v-\\boldsymbol v')$ で $\\mathsf U$ により消える．非等方分布では $[\\mathsf U\\cdot\\mathsf D\\boldsymbol w]_x=\\dfrac{(T_\\perp-T_x)w_x(w_y^2+w_z^2)}{T_xT_\\perp w^3}\\neq0$（$\\mathsf D={\\rm diag}(1/T_x,1/T_\\perp,1/T_\\perp)$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathsf U$ は $\\boldsymbol w$ に垂直な面への射影 $\\mathsf I-\\hat{\\boldsymbol w}\\hat{\\boldsymbol w}$ の $1/w$ 倍なので対称，$\\mathsf U\\cdot\\boldsymbol w=\\frac1w(\\boldsymbol w-\\boldsymbol w)=0$．固有値は $\\boldsymbol w$ 方向に $0$，垂直 2 方向に $1/w$，${\\rm tr}\\,\\mathsf U=2/w$．\n(2) $\\boldsymbol A(\\boldsymbol v,\\boldsymbol v')\\equiv f'\\partial f-f\\partial'f'$ とおくと $\\boldsymbol A(\\boldsymbol v',\\boldsymbol v)=-\\boldsymbol A(\\boldsymbol v,\\boldsymbol v')$，$\\mathsf U(\\boldsymbol v-\\boldsymbol v')=\\mathsf U(\\boldsymbol v'-\\boldsymbol v)$．\n・数：$\\int d^3v\\,\\partial_{\\boldsymbol v}\\cdot(\\cdots)=0$（発散の積分，$f\\to0$）．\n・運動量：部分積分で $\\int m\\boldsymbol vC\\,d^3v=-m\\Gamma\\iint\\mathsf U\\cdot\\boldsymbol A\\,d^3vd^3v'$．$\\boldsymbol v\\leftrightarrow\\boldsymbol v'$ で被積分関数は符号を変えるので 0．（$\\mathsf U$ の偶関数性を使用．）\n・エネルギー：$\\int\\frac12mv^2C=-m\\Gamma\\iint\\boldsymbol v\\cdot\\mathsf U\\cdot\\boldsymbol A$．入れ替えて平均すると $-\\frac{m\\Gamma}{2}\\iint(\\boldsymbol v-\\boldsymbol v')\\cdot\\mathsf U\\cdot\\boldsymbol A$ となり，$\\mathsf U$ の対称性と $\\mathsf U\\cdot(\\boldsymbol v-\\boldsymbol v')=0$ より 0．\n(3) $f\\propto e^{-m(\\boldsymbol v-\\boldsymbol V)^2/2T}$ なら $\\partial f=-\\frac mT(\\boldsymbol v-\\boldsymbol V)f$ で\n\\[ \\boldsymbol A=ff'\\frac mT\\left[-(\\boldsymbol v-\\boldsymbol V)+(\\boldsymbol v'-\\boldsymbol V)\\right]=-\\frac mTff'(\\boldsymbol v-\\boldsymbol v'), \\]\n$\\mathsf U\\cdot\\boldsymbol A=0$ より $C=0$．非等方分布では $\\partial f=-m\\mathsf Df\\boldsymbol v$ で $\\boldsymbol A=-mff'\\mathsf D\\boldsymbol w$（$\\boldsymbol w=\\boldsymbol v-\\boldsymbol v'$）．\n\\[ \\mathsf U\\cdot\\mathsf D\\boldsymbol w=\\frac1w\\left[\\mathsf D\\boldsymbol w-\\hat{\\boldsymbol w}(\\hat{\\boldsymbol w}\\cdot\\mathsf D\\boldsymbol w)\\right],\\quad x\\text{ 成分}=\\frac{(T_\\perp-T_x)\\,w_x(w_y^2+w_z^2)}{T_xT_\\perp w^3}. \\]\n$T_x\\ne T_\\perp$ なら一般の $\\boldsymbol w$ で 0 でないので $C\\neq0$：衝突は温度の非等方性を緩和させる．マクスウェル分布が零点になるのは $\\boldsymbol A$ が相対速度 $\\boldsymbol w$ に平行になるときだけである．"
+   }
+  ],
+  "idea": {
+   "tex": "保存則の証明に必要な U の性質（対称・偶・U·w=0）を切り分け，等方マクスウェル分布だけが零点になり非等方分布は緩和することを具体的に計算する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ランダウ衝突演算子",
+   "保存則",
+   "マクスウェル分布",
+   "温度非等方性",
+   "射影テンソル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-182",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ローレンツ分布のラングミュア波とイオン音波の減衰",
+  "topic": "ローレンツ分布のラングミュア波とイオン音波の減衰",
+  "statement": {
+   "tex": "1次元で，電子の速度分布がローレンツ型 $\\hat f_e(v)=\\dfrac{v_e/\\pi}{v^2+v_e^2}$（規格化），イオン（電荷 $e$）も同じ形で幅 $v_i$ の分布をもつ．摂動は $\\exp(-i\\omega t+ikx)$（$k>0$）とし，$\\mathrm{Im}\\,\\omega>0$ から解析接続した感受率 $\\chi_s=-\\omega_{ps}^2/(\\omega+ikv_s)^2$ を用いてよい．\n\\begin{enumerate}\n\\item イオンを動かないとして，ラングミュア波の $\\omega(k)$ を厳密に求めよ．マクスウェル分布の場合のランダウ減衰と比べて減衰の $k$ 依存性はどう異なるか．\n\\item イオンを含め，$|\\omega|\\ll kv_e$ として電子感受率を $\\omega/(kv_e)$ の1次まで展開し，$k\\lambda\\ll1$（$\\lambda=v_e/\\omega_{pe}$）でのイオン音波の $\\omega_r$ と減衰率 $\\gamma$ を求めよ．$c_s=\\omega_{pi}\\lambda$ とせよ．\n\\item 水素プラズマ（$m_i/m_e=1836$）で $v_i/v_e=0.002$ のとき，$|\\gamma|/\\omega_r$ を求め，電子とイオンのどちらの寄与が大きいか答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega=\\pm\\omega_{pe}-ikv_e$（減衰率 $kv_e$ は $k$ に比例し，指数的に小さくならない）\n(2) $\\omega_r\\simeq kc_s$，$\\gamma\\simeq-k\\Bigl(v_i+\\dfrac{c_s^2}{v_e}\\Bigr)$\n(3) $c_s/v_e=\\sqrt{m_e/m_i}=0.0233$，$|\\gamma|/\\omega_r=v_i/c_s+c_s/v_e\\approx0.086+0.023=0.109$；イオンの寄与が大きい"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\varepsilon=1-\\omega_{pe}^2/(\\omega+ikv_e)^2=0$ より $\\omega+ikv_e=\\pm\\omega_{pe}$，$\\omega=\\pm\\omega_{pe}-ikv_e$（厳密）．減衰率 $kv_e$ は $k$ について1次で，長波長でもべき的にしか小さくならない．マクスウェル分布では $\\exp(-1/(2k^2\\lambda_D^2))$ で指数的に小さい．ローレンツ分布は裾が $v^{-2}$ と重く，位相速度付近の共鳴粒子が多いためである．\n(2) $\\chi_e=-\\frac{\\omega_{pe}^2}{(ikv_e)^2(1+\\omega/(ikv_e))^2}\\simeq\\frac{1}{k^2\\lambda^2}\\Bigl(1-\\frac{2\\omega}{ikv_e}\\Bigr)=\\frac{1}{k^2\\lambda^2}\\Bigl(1+\\frac{2i\\omega}{kv_e}\\Bigr)$．$k\\lambda\\ll1$ で 1 を無視（準中性）すると\n\\[ \\frac{1}{k^2\\lambda^2}\\Bigl(1+\\frac{2i\\omega}{kv_e}\\Bigr)=\\frac{\\omega_{pi}^2}{(\\omega+ikv_i)^2}\\ \\Rightarrow\\ \\omega+ikv_i=\\pm kc_s\\Bigl(1+\\frac{2i\\omega}{kv_e}\\Bigr)^{-1/2}\\simeq\\pm kc_s\\Bigl(1-\\frac{i\\omega}{kv_e}\\Bigr). \\]\n右辺の $\\omega$ に $kc_s$ を代入して $\\omega\\simeq kc_s-ikv_i-ikc_s^2/v_e$．よって $\\omega_r=kc_s$，$\\gamma=-k(v_i+c_s^2/v_e)$．（$k\\lambda$ が有限なら $\\omega_r=kc_s/\\sqrt{1+k^2\\lambda^2}$．）\n(3) $c_s=\\omega_{pi}v_e/\\omega_{pe}=v_e\\sqrt{m_e/m_i}$，$c_s/v_e=1/\\sqrt{1836}=0.0233$．$v_i/c_s=0.002/0.0233=0.0857$．$|\\gamma|/\\omega_r=0.0857+0.0233=0.109$．イオンの寄与が約4倍大きい．"
+   }
+  ],
+  "idea": {
+   "tex": "ローレンツ分布では分散式が代数方程式になり，減衰が冪的に残る．電子の寄与を1次まで含めるとイオン音波の減衰は v_i+c_s²/v_e となる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ローレンツ分布",
+   "ランダウ減衰",
+   "イオン音波",
+   "ラングミュア波",
+   "運動論"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-183",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 3,
+  "minutes": 30,
+  "theme": "弱減衰公式の検証とランダウ減衰",
+  "topic": "弱減衰公式の検証とランダウ減衰",
+  "statement": {
+   "tex": "縦波の分散関係を $\\varepsilon(k,\\omega)=0$ とし，$\\varepsilon$ は $\\omega$ の解析関数とする．\n\\begin{enumerate}\n\\item 減衰が弱いとき，$\\omega=\\omega_r+i\\gamma$ を $\\varepsilon_r(k,\\omega_r)=0$ と $\\gamma=-\\varepsilon_i(k,\\omega_r)/\\partial_\\omega\\varepsilon_r(k,\\omega_r)$ で求められることを示せ（$\\varepsilon=\\varepsilon_r+i\\varepsilon_i$，$|\\varepsilon_i|\\ll|\\varepsilon_r|$ の程度）．\n\\item ローレンツ分布の電子では $\\varepsilon=1-\\omega_p^2/(\\omega+ikv_e)^2$（$k>0$）となり，厳密解は $\\omega=\\pm\\omega_p-ikv_e$ である．$kv_e\\ll\\omega_p$ として $\\varepsilon$ を実の $\\omega$ で $v_e$ の1次まで展開し，(1) の公式が厳密解を再現することを確かめよ．\n\\item マクスウェル分布 $\\hat f_0=(2\\pi)^{-1/2}v_t^{-1}e^{-v^2/2v_t^2}$ では $\\varepsilon_i=-\\pi\\frac{\\omega_p^2}{k^2}\\hat f_0'(\\omega/k)$，$\\varepsilon_r\\simeq1-\\frac{\\omega_p^2}{\\omega^2}(1+3k^2\\lambda_D^2\\frac{\\omega_p^2}{\\omega^2})$ である（$\\lambda_D=v_t/\\omega_p$）．(1) を用いて，$k\\lambda_D\\ll1$ の主要項で $\\gamma$ を求め，$k\\lambda_D=0.2$ での $\\gamma/\\omega_p$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）\n(2) $\\omega_r=\\omega_p$，$\\gamma=-kv_e$ で厳密解と一致\n(3) $\\gamma\\simeq-\\sqrt{\\pi/8}\\,\\dfrac{\\omega_p}{(k\\lambda_D)^3}\\exp\\Bigl(-\\dfrac{1}{2k^2\\lambda_D^2}-\\dfrac32\\Bigr)$，$k\\lambda_D=0.2$ で $\\gamma/\\omega_p\\approx-6.5\\times10^{-5}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\varepsilon(\\omega_r+i\\gamma)\\simeq\\varepsilon(\\omega_r)+i\\gamma\\,\\partial_\\omega\\varepsilon(\\omega_r)=0$．$\\varepsilon_i,\\gamma$ を1次の小量として実部・虚部に分けると $\\varepsilon_r(\\omega_r)=0$，$\\varepsilon_i(\\omega_r)+\\gamma\\,\\partial_\\omega\\varepsilon_r(\\omega_r)=0$．よって $\\gamma=-\\varepsilon_i/\\partial_\\omega\\varepsilon_r$．\n(2) $(\\omega+ikv_e)^{-2}\\simeq\\omega^{-2}(1-2ikv_e/\\omega)$ より $\\varepsilon\\simeq1-\\frac{\\omega_p^2}{\\omega^2}+i\\frac{2\\omega_p^2kv_e}{\\omega^3}$．$\\varepsilon_r=0\\Rightarrow\\omega_r=\\omega_p$．$\\partial_\\omega\\varepsilon_r=2\\omega_p^2/\\omega^3=2/\\omega_p$，$\\varepsilon_i=2kv_e/\\omega_p$．$\\gamma=-(2kv_e/\\omega_p)/(2/\\omega_p)=-kv_e$．厳密解と一致（ローレンツの場合，この1次近似は高次の補正なしで正しい）．\n(3) $\\varepsilon_r=0$ から $\\omega_r^2\\simeq\\omega_p^2(1+3k^2\\lambda_D^2)$，主要項で $\\partial_\\omega\\varepsilon_r\\simeq2/\\omega_p$．$u=\\omega_r/k$ で $\\hat f_0'(u)=-\\frac{u}{\\sqrt{2\\pi}v_t^3}e^{-u^2/2v_t^2}$．$u^2/v_t^2=\\frac{\\omega_r^2}{k^2v_t^2}\\simeq\\frac{1}{k^2\\lambda_D^2}+3$．\n\\[ \\gamma=\\frac{\\pi\\omega_p^2}{k^2}\\hat f_0'(u)\\cdot\\frac{\\omega_p}{2}=-\\frac{\\pi\\omega_p^3}{2k^2}\\frac{\\omega_p/k}{\\sqrt{2\\pi}v_t^3}e^{-\\frac{1}{2k^2\\lambda_D^2}-\\frac32}=-\\sqrt{\\frac{\\pi}{8}}\\frac{\\omega_p}{(k\\lambda_D)^3}e^{-\\frac{1}{2k^2\\lambda_D^2}-\\frac32}. \\]\n$k\\lambda_D=0.2$：$\\sqrt{\\pi/8}=0.627$，$1/0.008=125$，$e^{-12.5-1.5}=8.3\\times10^{-7}$，$\\gamma/\\omega_p\\approx-6.5\\times10^{-5}$．（プラズマ分散関数を用いた厳密解は $-5.5\\times10^{-5}$ で，主要項評価は約2割大きい．）"
+   }
+  ],
+  "idea": {
+   "tex": "弱減衰公式は解析関数の1次テイラー展開であり，ローレンツ分布では厳密解を再現する．マクスウェル分布に用いるとランダウ減衰率が得られる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ランダウ減衰",
+   "誘電関数",
+   "弱減衰近似",
+   "ローレンツ分布",
+   "ボーム・グロス"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-184",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 3,
+  "minutes": 35,
+  "theme": "温かいビームによる運動論的不安定性",
+  "topic": "温かいビームによる運動論的不安定性",
+  "statement": {
+   "tex": "電子プラズマ（規格化分布 $\\hat F$，プラズマ周波数 $\\omega_p$）に，割合 $\\delta\\ll1$ の電子ビームが含まれ，\n\\[ \\hat F(u)=(1-\\delta)\\frac{e^{-u^2/2v_t^2}}{\\sqrt{2\\pi}v_t}+\\delta\\,\\frac{e^{-(u-U)^2/v_b^2}}{\\sqrt\\pi\\,v_b}\\qquad(U\\gg v_b,v_t) \\]\nとする．ラングミュア波の成長率が小さく，共鳴速度でビームの分布がなめらかな（運動論的な）場合を考え，$\\gamma\\simeq\\frac{\\pi}{2}\\omega_p\\Bigl(\\frac{\\omega_p}{k}\\Bigr)^2\\hat F'\\bigl(\\frac{\\omega_p}{k}\\bigr)$ を用いてよい．\n\\begin{enumerate}\n\\item 背景分布の寄与を無視して，成長率が最大となる位相速度と最大成長率を求めよ．$U\\gg v_b$ で $\\gamma_{\\max}$ を $\\delta,U/v_b$ で表せ．\n\\item 同じ密度・同じ温度広がり $v_b$ をもつ 10 keV と 100 keV のビーム（非相対論的に扱う）を比べ，どちらが速く成長するか，成長率比はいくらか．\n\\item この運動論的扱いが成り立つための条件を，成長率と共鳴速度幅 $v_b$ に対応する周波数幅の比較として述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega/k\\simeq U-v_b/\\sqrt2$，$\\gamma_{\\max}\\simeq\\sqrt{\\pi/2}\\,e^{-1/2}\\,\\delta\\,\\omega_p\\bigl(U/v_b\\bigr)^2\\bigl(1-\\tfrac{v_b}{\\sqrt2U}\\bigr)^2\\approx0.76\\,\\delta\\,\\omega_p(U/v_b)^2$\n(2) 100 keV のビームが約10倍速い（$\\gamma\\propto U^2\\propto$ エネルギー）\n(3) $\\gamma\\ll kv_b$（成長時間中に共鳴粒子が速度幅を横切れること）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $u=\\omega_p/k$ として $\\gamma(u)\\simeq\\frac{\\pi}{2}\\omega_pu^2\\hat F_b'(u)\\delta$．$\\hat F_b'=-\\frac{2(u-U)}{v_b^2}\\frac{e^{-(u-U)^2/v_b^2}}{\\sqrt\\pi v_b}$ は $u-U=-v_b/\\sqrt2$ で最大値 $\\frac{\\sqrt2e^{-1/2}}{\\sqrt\\pi v_b^2}$（$U\\gg v_b$ では $u^2$ の変化は小さい）．よって\n\\[ \\gamma_{\\max}\\simeq\\frac{\\pi}{2}\\omega_p\\Bigl(U-\\frac{v_b}{\\sqrt2}\\Bigr)^2\\delta\\frac{\\sqrt2e^{-1/2}}{\\sqrt\\pi v_b^2}=\\sqrt{\\frac{\\pi}{2}}e^{-1/2}\\delta\\omega_p\\Bigl(\\frac{U}{v_b}\\Bigr)^2\\Bigl(1-\\frac{v_b}{\\sqrt2U}\\Bigr)^2. \\]\n$\\sqrt{\\pi/2}e^{-1/2}=0.760$．\n(2) $U=\\sqrt{2E_b/m_e}$ で $U^2\\propto E_b$，$v_b$ は共通なので $\\gamma_{\\max}\\propto E_b$．100 keV と 10 keV の比は約10．ビームの速度が大きいほど，同じ速度広がりでも位相速度付近の分布の傾き $\\times u^2$（共鳴電子の相対的な寄与）が大きくなる．ただし 100 keV では実際には相対論補正が必要である．\n(3) 運動論的（共鳴的）な扱いは，成長率が共鳴粒子の速度幅に対応する周波数広がりより十分小さいとき，すなわち $\\gamma\\ll kv_b$ で成り立つ．逆に $\\gamma\\gtrsim kv_b$ ならビームは冷たいとみなせ，流体的な二流不安定性（$\\gamma\\propto\\delta^{1/3}\\omega_p$）になる．(1) の値を代入すると条件は $\\delta(U/v_b)^3\\ll1$ 程度．"
+   }
+  ],
+  "idea": {
+   "tex": "温かいビームの成長率は分布の正の傾きで決まり，δ(U/v_b)² に比例する．運動論的扱いは γ≪kv_b で正しい．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "バンプ・オン・テイル",
+   "ビーム不安定性",
+   "逆ランダウ減衰",
+   "ラングミュア波",
+   "運動論"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-185",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 3,
+  "minutes": 30,
+  "theme": "イオン音波の電子減衰とイオン減衰の交差",
+  "topic": "イオン音波の電子減衰とイオン減衰の交差",
+  "statement": {
+   "tex": "電子温度 $T_e$，イオン温度 $T_i$ の水素プラズマ（$m_i/m_e=1836$）を伝わるイオン音波を考える．\n\\begin{enumerate}\n\\item $v_{ti}\\ll\\omega/k\\ll v_{te}$（$v_{ts}=\\sqrt{T_s/m_s}$）で，電子をボルツマン応答，イオンを冷たい流体として $\\varepsilon\\simeq1+\\frac{1}{k^2\\lambda_{De}^2}-\\frac{\\omega_{pi}^2}{\\omega^2}$ を導き，$\\omega_r(k)$ を求めよ．$k\\lambda_{De}\\ll1$ では電子とイオンの密度摂動が等しいこと（準中性）を示せ．\n\\item 電子とイオンのマクスウェル分布による $\\varepsilon_i$ を加え，弱減衰公式を用いて $k\\lambda_{De}\\ll1$ で\n\\[ \\frac{\\gamma}{\\omega_r}\\simeq-\\sqrt{\\frac{\\pi}{8}}\\Bigl[\\sqrt{\\frac{m_e}{m_i}}+\\Bigl(\\frac{T_e}{T_i}\\Bigr)^{3/2}\\exp\\Bigl(-\\frac{T_e}{2T_i}-\\frac32\\Bigr)\\Bigr] \\]\nとなることを示せ（イオンの指数ではイオン熱による音速の補正 $\\omega^2/k^2\\simeq c_s^2(1+3T_i/T_e)$ を含めよ）．\n\\item 電子による減衰とイオンによる減衰が等しくなる $T_e/T_i$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_r^2=\\dfrac{k^2c_s^2}{1+k^2\\lambda_{De}^2}$（$c_s^2=T_e/m_i$）；$n_{e1}/n_{i1}=1/(1+k^2\\lambda_{De}^2)\\to1$\n(2) 導出（解説参照）\n(3) $T_e/T_i\\approx12$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 電子：$n_{e1}=n_0e\\phi/T_e$ より $\\chi_e=1/(k^2\\lambda_{De}^2)$．イオン：冷たい流体で $\\chi_i=-\\omega_{pi}^2/\\omega^2$．$\\varepsilon=1+\\frac{1}{k^2\\lambda_{De}^2}-\\frac{\\omega_{pi}^2}{\\omega^2}=0$ から $\\omega^2=\\frac{\\omega_{pi}^2k^2\\lambda_{De}^2}{1+k^2\\lambda_{De}^2}=\\frac{k^2c_s^2}{1+k^2\\lambda_{De}^2}$（$\\omega_{pi}^2\\lambda_{De}^2=T_e/m_i$）．ポアソン方程式 $k^2\\varepsilon_0\\phi=e(n_{i1}-n_{e1})$ と $n_{e1}=n_0e\\phi/T_e$ から $n_{i1}=n_{e1}(1+k^2\\lambda_{De}^2)$，$k\\lambda_{De}\\ll1$ で $n_{e1}\\simeq n_{i1}$．\n(2) 各種の $\\varepsilon_i^{(s)}=-\\pi\\frac{\\omega_{ps}^2}{k^2}\\hat f_s'(u)$，$u=\\omega/k$．$\\hat f_s'(u)=-\\frac{u}{\\sqrt{2\\pi}v_{ts}^3}e^{-u^2/2v_{ts}^2}$ なので $\\varepsilon_i^{(s)}=\\sqrt{\\frac{\\pi}{2}}\\frac{\\omega_{ps}^2u}{k^2v_{ts}^3}e^{-u^2/2v_{ts}^2}$．$\\partial_\\omega\\varepsilon_r=2\\omega_{pi}^2/\\omega^3$．$\\gamma=-\\varepsilon_i\\omega^3/(2\\omega_{pi}^2)$，$\\omega^2=k^2u^2$ より\n\\[ \\frac{\\gamma}{\\omega_r}=-\\frac{\\varepsilon_i\\omega^2}{2\\omega_{pi}^2}=-\\sqrt{\\frac{\\pi}{8}}\\sum_s\\frac{\\omega_{ps}^2}{\\omega_{pi}^2}\\Bigl(\\frac{u}{v_{ts}}\\Bigr)^3e^{-u^2/2v_{ts}^2}. \\]\n$u\\simeq c_s$ とおく．電子：$\\frac{\\omega_{pe}^2}{\\omega_{pi}^2}\\frac{c_s^3}{v_{te}^3}=\\frac{m_i}{m_e}\\bigl(\\frac{m_e}{m_i}\\bigr)^{3/2}=\\sqrt{\\frac{m_e}{m_i}}$（指数 $\\approx1$）．イオン：$\\frac{c_s^3}{v_{ti}^3}=\\bigl(\\frac{T_e}{T_i}\\bigr)^{3/2}$，指数は $u^2/2v_{ti}^2=\\frac{T_e}{2T_i}(1+\\frac{3T_i}{T_e})=\\frac{T_e}{2T_i}+\\frac32$．以上で与式を得る．\n(3) $x=T_e/T_i$ として $x^{3/2}e^{-x/2-3/2}=\\sqrt{1/1836}=0.02334$．数値解 $x\\approx11.96$．これより $T_e/T_i$ が小さいとイオンのランダウ減衰が支配的で，イオン音波は $T_e/T_i\\gtrsim12$ でようやく電子減衰（$\\gamma/\\omega\\approx-0.015$）程度まで減衰が弱まる．（厳密な運動論的分散式の数値解では，この温度比で $\\gamma/\\omega_r\\approx-0.020$ となり，主要項評価 $-0.029$ と同程度の大きさ．）"
+   }
+  ],
+  "idea": {
+   "tex": "イオン音波の減衰は電子項√(m_e/m_i)とイオン項(T_e/T_i)^{3/2}e^{-T_e/2T_i-3/2}の和で，両者が拮抗する温度比は約12．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "イオン音波",
+   "ランダウ減衰",
+   "温度比",
+   "準中性",
+   "運動論"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-186",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 3,
+  "minutes": 30,
+  "theme": "フォッカー・プランク緩和とエントロピーの非単調性",
+  "topic": "フォッカー・プランク緩和とエントロピーの非単調性",
+  "statement": {
+   "tex": "1次元の電子分布 $f(v,t)$ が，温度 $T_i$ の熱浴（イオン）との衝突を表すフォッカー・プランク方程式\n\\[ \\frac{\\partial f}{\\partial t}=\\frac{\\partial}{\\partial v}\\Bigl[\\nu\\Bigl(vf+\\frac{T_i}{m}\\frac{\\partial f}{\\partial v}\\Bigr)\\Bigr] \\]\n（$\\nu$ は定数）に従うとする．\n\\begin{enumerate}\n\\item 粒子数 $\\int f\\,dv$ とエネルギー $\\int\\frac12mv^2f\\,dv$ を固定してエントロピー $S=-\\int f\\ln f\\,dv$ を最大化するとマクスウェル分布になることを示し，温度 $T_i$ のマクスウェル分布がこの方程式の定常解であることを確かめよ．\n\\item 初期分布が温度 $T_0$ のマクスウェル分布のとき，分布はマクスウェル型のまま温度 $T(t)$ が変化する．$T(t)$ を求めよ．\n\\item 1粒子あたりのエントロピー $s=\\frac12\\ln T+$定数は，$T_0>T_i$ のとき減少することを示せ．一方で $\\mathcal{G}=s-\\langle E\\rangle/T_i$（$\\langle E\\rangle=T/2$）は常に増加することを示し，$d\\mathcal{G}/dt$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $f\\propto e^{-mv^2/2T}$；$T=T_i$ のとき括弧内が恒等的に0で定常\n(2) $T(t)=T_i+(T_0-T_i)e^{-2\\nu t}$\n(3) $ds/dt=\\dfrac{\\dot T}{2T}<0$（$T>T_i$ で $\\dot T<0$）；$\\dfrac{d\\mathcal{G}}{dt}=\\nu\\dfrac{(T-T_i)^2}{TT_i}\\ge0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ラグランジュ乗数で $\\delta\\int[-f\\ln f-\\alpha f-\\beta\\frac12mv^2f]dv=0$ から $-\\ln f-1-\\alpha-\\beta\\frac{mv^2}{2}=0$，$f\\propto e^{-\\beta mv^2/2}$（$\\beta=1/T$）．$f_M\\propto e^{-mv^2/2T_i}$ では $\\frac{T_i}{m}\\partial_vf_M=-vf_M$ なので括弧内 $vf+\\frac{T_i}{m}\\partial_vf=0$，右辺は0で定常．\n(2) $\\langle v^2\\rangle$ の時間変化：$\\frac{d}{dt}\\int v^2f=\\int v^2\\partial_v[\\cdots]=-2\\int v\\nu(vf+\\frac{T_i}{m}\\partial_vf)=-2\\nu\\langle v^2\\rangle+2\\nu\\frac{T_i}{m}$．$T=m\\langle v^2\\rangle$ より $\\dot T=-2\\nu(T-T_i)$，$T=T_i+(T_0-T_i)e^{-2\\nu t}$．（この方程式はガウス分布を保つので，分布はマクスウェル型のまま．）\n(3) ガウス分布のエントロピーは $s=\\frac12\\ln(2\\pi eT/m)$．$\\dot s=\\frac{\\dot T}{2T}=-\\frac{\\nu(T-T_i)}{T}$ で，$T>T_i$ では負：冷却される電子のエントロピーは減る（エントロピーは熱浴へ流れる）．よって $S$ 単独の H 定理は成り立たない．熱浴を含めた全エントロピーの変化は $\\dot s-\\dot{\\langle E\\rangle}/T_i$ で，\n\\[ \\frac{d\\mathcal{G}}{dt}=\\Bigl(\\frac{1}{2T}-\\frac{1}{2T_i}\\Bigr)\\dot T=\\frac{T_i-T}{2TT_i}\\cdot(-2\\nu)(T-T_i)=\\nu\\frac{(T-T_i)^2}{TT_i}\\ge0. \\]\n等号は $T=T_i$ のときのみ．$-T_i\\mathcal{G}$ は自由エネルギー（相対エントロピー）に対応し，単調に減少する．"
+   }
+  ],
+  "idea": {
+   "tex": "熱浴との衝突ではエントロピーそのものは減りうるが，熱浴を含めた量（相対エントロピー）が単調に増加する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "フォッカー・プランク方程式",
+   "H定理",
+   "エントロピー",
+   "相対エントロピー",
+   "マクスウェル分布"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-187",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 3,
+  "minutes": 35,
+  "theme": "ドリフト電子の摩擦は f(0) だけで決まる",
+  "topic": "ドリフト電子の摩擦は f(0) だけで決まる",
+  "statement": {
+   "tex": "速さ $v$ の電子が静止した重いイオンから受ける運動量損失率を $\\dfrac{d\\boldsymbol p}{dt}=-m\\boldsymbol v\\,\\nu(v)$，$\\nu(v)=K/v^3$（$K$ は定数）とする．電子の速度分布が等方分布 $f_0(v)$（$\\int f_0d^3v=n$）を小さな速度 $\\boldsymbol u$ だけずらした $f(\\boldsymbol v)=f_0(|\\boldsymbol v-\\boldsymbol u|)$ であるとき，電子集団が受ける全摩擦力を $\\boldsymbol F=-mn\\nu_{\\rm eff}\\boldsymbol u$ と書く．\n\\begin{enumerate}\n\\item $u$ の 1 次までで\n\\[ \\nu_{\\rm eff}=\\frac{4\\pi}{3}\\frac{K}{n}f_0(0) \\]\nとなることを示せ．すなわち摩擦は速度ゼロでの分布の値だけで決まる．\n\\item マクスウェル分布（温度 $T$）と二乗ローレンツ分布 $f_0=\\dfrac{n}{\\pi^2v_t^3}\\dfrac{1}{(1+v^2/v_t^2)^2}$ について $\\nu_{\\rm eff}$ を求め，$v_t=\\sqrt{T/m}$ のときの比 $\\nu_{\\rm L}/\\nu_{\\rm M}$ を求めよ．\n\\item $f_0\\propto v^2e^{-mv^2/2T}$ のような「速度ゼロで空洞の」分布では，線形の摩擦がどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $\\nu_{\\rm M}=\\frac{4\\pi}{3}K\\left(\\frac{m}{2\\pi T}\\right)^{3/2}$，$\\nu_{\\rm L}=\\frac{4K}{3\\pi v_t^3}$，比 $(2\\pi)^{3/2}/\\pi^2\\approx1.60$．　(3) $u$ の 1 次の摩擦は $0$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $F_x=-m\\int f(\\boldsymbol v)v_x\\nu(v)d^3v$．$f\\simeq f_0(v)-\\boldsymbol u\\cdot\\nabla_vf_0=f_0-u\\frac{v_x}{v}f_0'(v)$（$\\boldsymbol u=u\\hat{\\boldsymbol x}$）．$f_0$ の項は等方性で消え，\n\\[ F_x=mu\\int\\frac{v_x^2}{v}f_0'(v)\\frac{K}{v^3}d^3v=mu\\int_0^\\infty\\frac{v^2/3}{v}f_0'\\frac{K}{v^3}4\\pi v^2dv=\\frac{4\\pi}{3}muK\\int_0^\\infty f_0'(v)dv=-\\frac{4\\pi}{3}muKf_0(0). \\]\n（角度平均 $\\langle v_x^2\\rangle=v^2/3$）．よって $\\nu_{\\rm eff}=\\frac{4\\pi}{3}Kf_0(0)/n$．$\\nu\\propto v^{-3}$ と体積要素 $v^2$，速度 $v$ がちょうど打ち消し合い，積分が全微分になることが鍵．\n\n(2) マクスウェル：$f_0(0)=n(m/2\\pi T)^{3/2}$ で $\\nu_{\\rm M}=\\frac{4\\pi}{3}K(m/2\\pi T)^{3/2}$．$K=n_ie^4\\ln\\Lambda/(4\\pi\\varepsilon_0^2m^2)$ を入れると標準的な $\\nu_{ei}=\\dfrac{\\sqrt2n_ie^4\\ln\\Lambda}{12\\pi^{3/2}\\varepsilon_0^2m^{1/2}T^{3/2}}$ になる．\n二乗ローレンツ：$f_0(0)=n/(\\pi^2v_t^3)$ で $\\nu_{\\rm L}=\\dfrac{4K}{3\\pi v_t^3}$．\n$v_t=\\sqrt{T/m}$ では $\\nu_{\\rm L}/\\nu_{\\rm M}=\\dfrac{1/\\pi^2}{(2\\pi)^{-3/2}}=\\dfrac{(2\\pi)^{3/2}}{\\pi^2}\\approx1.60$．（二乗ローレンツ分布は $\\langle v^2\\rangle$ が発散するほど裾が重いにもかかわらず，摩擦は中心値だけで決まる．）\n\n(3) $f_0(0)=0$ なので $u$ の 1 次の摩擦は $0$．遅い電子ほど強く散乱されるので，摩擦を担うのは速度ゼロ付近の電子だけであり，そこが空なら（$K/v^3$ のモデルの範囲で）線形の抵抗は生じない．"
+   }
+  ],
+  "idea": {
+   "tex": "ν∝v^{-3} の場合，ずれた分布の摩擦は全微分の積分となり，速度ゼロでの位相空間密度だけで決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "衝突周波数",
+   "摩擦力",
+   "電気抵抗",
+   "速度分布関数",
+   "ローレンツ分布"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-188",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 3,
+  "minutes": 25,
+  "theme": "ガスセルと原子線のドップラースペクトル",
+  "topic": "ガスセルと原子線のドップラースペクトル",
+  "statement": {
+   "tex": "静止系で振動数 $\\nu_0$ の光を出す質量 $m$ の原子を考える．観測者は $+x$ 軸上の遠方にいて，速度の $x$ 成分 $v_x$ をもつ原子からの光を振動数 $\\nu=\\nu_0(1+v_x/c)$ で観測する（$|v_x|\\ll c$）．各原子は単位時間あたり一定の割合で発光するとする．\n\\begin{enumerate}\n\\item 温度 $T$ の気体を封入したセル中の原子を観測する．スペクトルの形を求め，半値全幅（振動数）を求めよ．\n\\item 温度 $T$ のオーブンの小孔から流出した原子線が $+x$ 方向に進んでおり，観測者はその前方から，原子線の固定した観測領域内の原子の発光を観測する．原子線を横切る粒子の流束の速さ分布は $v^3e^{-mv^2/2k_BT}$ に比例する．観測領域内の原子の速さ分布を求め，スペクトルが最大となる振動数のずれ $\\Delta\\nu_p$ を求めよ．\n\\item $\\Delta\\nu_p$ と (1) の半値全幅の比を求め，温度によらないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) ガウス型 $\\propto\\exp\\!\\left[-\\dfrac{mc^2(\\nu-\\nu_0)^2}{2k_BT\\nu_0^2}\\right]$，FWHM $=2\\nu_0\\sqrt{\\dfrac{2\\ln2\\,k_BT}{mc^2}}$　(2) 分布 $\\propto v^2e^{-mv^2/2k_BT}$，$\\Delta\\nu_p=\\dfrac{\\nu_0}{c}\\sqrt{\\dfrac{2k_BT}{m}}$　(3) $\\dfrac{1}{2\\sqrt{\\ln2}}\\approx0.60$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) マクスウェル分布の $v_x$ 成分 $f(v_x)\\propto e^{-mv_x^2/2k_BT}$ と $v_x=c(\\nu-\\nu_0)/\\nu_0$ より，スペクトル $I(\\nu)\\propto\\exp[-mc^2(\\nu-\\nu_0)^2/(2k_BT\\nu_0^2)]$．半値となるのは $\\frac{mc^2(\\nu-\\nu_0)^2}{2k_BT\\nu_0^2}=\\ln2$ のときで\n\\[ \\mathrm{FWHM}=2\\nu_0\\sqrt{\\frac{2\\ln2\\,k_BT}{mc^2}} . \\]\n(2) 速さ $v$ の原子が観測領域に滞在する時間は $1/v$ に比例する．したがって領域内の数密度の速さ分布は流束分布を $v$ で割ったもの：$n(v)\\propto v^2e^{-mv^2/2k_BT}$．各原子の発光率は一定なので，スペクトルは $n(v)$ を $v=c(\\nu-\\nu_0)/\\nu_0$ で写したもの（線形変換なのでピーク位置はそのまま対応）．$\\frac{d}{dv}(v^2e^{-mv^2/2k_BT})=0$ より $v_p=\\sqrt{2k_BT/m}$，\n\\[ \\Delta\\nu_p=\\frac{\\nu_0}{c}\\sqrt{\\frac{2k_BT}{m}} . \\]\n（流束分布のピーク $\\sqrt{3k_BT/m}$ を使うのは誤り．）\n(3)\n\\[ \\frac{\\Delta\\nu_p}{\\mathrm{FWHM}}=\\frac{\\sqrt{2k_BT/m}}{2\\sqrt{2\\ln2\\,k_BT/m}}=\\frac{1}{2\\sqrt{\\ln2}}\\approx0.60 . \\]\nどちらも $\\nu_0\\sqrt{k_BT/mc^2}$ に比例するので，比は温度・質量によらない．"
+   }
+  ],
+  "idea": {
+   "tex": "原子線では「流束の分布」と「ある領域内にいる原子の分布」が 1/v だけ異なり，観測されるのは後者である．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ドップラー広がり",
+   "マクスウェル分布",
+   "原子線",
+   "流束"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-189",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 3,
+  "minutes": 30,
+  "theme": "内部自由度をもつ気体の流出冷却",
+  "topic": "内部自由度をもつ気体の流出冷却",
+  "statement": {
+   "tex": "断熱された体積 $V$ の容器に，質量 $m$ の古典理想気体分子（並進に加え，古典的に励起された $f$ 個の2次形式の内部自由度をもつ）が入っている．容器壁の面積 $A$ の小孔から分子が真空中へ流出（エフュージョン）する．分子の流出は孔の大きさが平均自由行程より十分小さい条件で起こり，容器内の気体は常に熱平衡にあるとする．$k_B=1$ とし，初期値を $N(0)=N_0$，$T(0)=T_0$ とする．\n\\begin{enumerate}\n\\item 流出する分子1個が平均として持ち去るエネルギーを求めよ．\n\\item $T$ と $N$ の関係を求め，$T\\propto N^{\\kappa}$ の指数 $\\kappa$ を $f$ で表せ．\n\\item $N(t)$，$T(t)$ を求めよ．温度の時間変化の関数形が $f$ によらないことを示し，その時定数 $\\tau$ の $f$ 依存性を述べよ．比較として，同じ孔から黒体放射が漏れ出す空洞（壁の熱容量は無視）の温度変化 $T(t)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\left(2+\\dfrac f2\\right)T$．　(2) $\\kappa=\\dfrac{1}{3+f}$．　(3) $N=N_0(1+t/\\tau)^{-2(3+f)}$，$T=T_0(1+t/\\tau)^{-2}$，$\\tau=\\dfrac{8(3+f)V}{A\\bar v_0}$（$\\bar v_0=\\sqrt{8T_0/\\pi m}$）で $\\tau\\propto3+f$；黒体放射では $T=T_0e^{-cAt/16V}$（指数関数的）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 流出する分子の並進エネルギーは速度の大きい分子が多く出るため $\\langle v\\cdot\\frac12mv^2\\rangle/\\langle v\\rangle=2T$（マクスウェル分布で $\\int v^3\\cdot v^2e^{-mv^2/2T}dv/\\int v^3e^{-mv^2/2T}dv\\times\\frac m2=2T$）．内部自由度は速度と無関係なので平均 $\\frac f2T$ をそのまま運ぶ．合計 $(2+\\frac f2)T$．\n(2) 容器内エネルギー $E=c_vNT$，$c_v=\\frac{3+f}{2}$．$dE=(2+\\frac f2)T\\,dN$ なので\n\\[ c_v(N\\,dT+T\\,dN)=\\left(2+\\frac f2\\right)T\\,dN\\ \\Rightarrow\\ c_vN\\,dT=\\frac12T\\,dN, \\]\n$\\dfrac{dT}{T}=\\dfrac{1}{3+f}\\dfrac{dN}{N}$，$T=T_0(N/N_0)^{1/(3+f)}$，$\\kappa=1/(3+f)$．\n(3) $\\dfrac{dN}{dt}=-\\dfrac{A}{4V}N\\bar v$，$\\bar v=\\sqrt{8T/\\pi m}=\\bar v_0(N/N_0)^{\\kappa/2}$．$\\epsilon=\\kappa/2=\\frac{1}{2(3+f)}$ とおくと $\\dot N=-\\frac{A\\bar v_0}{4V}N_0^{-\\epsilon}N^{1+\\epsilon}$．積分して\n\\[ N^{-\\epsilon}=N_0^{-\\epsilon}\\left(1+\\frac{t}{\\tau}\\right),\\qquad \\tau=\\frac{4V}{\\epsilon A\\bar v_0}=\\frac{8(3+f)V}{A\\bar v_0}. \\]\nよって $N=N_0(1+t/\\tau)^{-2(3+f)}$，$T=T_0(N/N_0)^{2\\epsilon}=T_0(1+t/\\tau)^{-2}$．温度は常に $(1+t/\\tau)^{-2}$ 型で減少し，$f$ は時定数 $\\tau\\propto3+f$ にのみ現れる（内部自由度が大きい熱だめとして冷却を遅くする）．$f=0$ では $\\tau=24V/A\\bar v_0=6\\sqrt{2\\pi m}V/(A\\sqrt{T_0})$．\n黒体放射：光子数は保存しないのでエネルギーだけを追えばよい．エネルギー流束 $\\frac{c}{4}u$ より $\\dot u=-\\frac{cA}{4V}u$，すなわち $u=u_0e^{-cAt/4V}$．$u\\propto T^4$ なので $T=T_0e^{-cAt/16V}$ と指数関数的に下がる．光子数は保存されず，流出率 $cA/4V$ が温度によらないので，気体のようなべき型ではなく指数型の冷却になる（気体では流出率 $\\propto\\bar v\\propto\\sqrt T$ が冷却とともに下がる）．"
+   }
+  ],
+  "idea": {
+   "tex": "流出する分子は高速側に偏って $2T$ の並進エネルギーを持ち去るため気体が冷える．内部自由度は冷却を遅らせるが，温度の時間依存の関数形は変えない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) (2+f/2)T\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "エフュージョン",
+   "気体分子運動論",
+   "流出冷却",
+   "マクスウェル分布",
+   "黒体放射"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-190",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 3,
+  "minutes": 35,
+  "theme": "ピストン圧縮の断熱不変量と希薄気体",
+  "topic": "ピストン圧縮の断熱不変量と希薄気体",
+  "statement": {
+   "tex": "長さ $L$ の円筒の一端がピストンで，ピストンを速さ $u$（分子の速さに比べ十分小さい）でゆっくり押し込み，$L$ を減らす．分子は壁・ピストンと弾性衝突する．\n\\begin{enumerate}\n\\item 円筒軸方向の速度成分 $v_x$ をもつ 1 個の分子がピストンから 1 回反射するとき $|v_x|$ は $2u$ 増す．これを用いて，分子どうしの衝突がなければ $|v_x|L$ が一定に保たれることを示せ．\n\\item 分子間衝突が無視できる希薄な気体では，$L$ を半分にしたとき二乗平均速さは何倍になるか．はじめ速度分布は等方的とする．\n\\item 分子間衝突で速度分布が常に等方的に保たれる単原子気体では，$L$ を半分にしたとき二乗平均速さは何倍か．(1) の議論から比熱比 $\\gamma=5/3$ を導け．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) $\\sqrt2$ 倍　(3) $2^{1/3}\\approx1.26$ 倍，$TL^{2/3}=$ 一定 から $\\gamma=5/3$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 分子は時間 $2L/|v_x|$ ごとにピストンに当たり，そのたびに $|v_x|$ が $2u$ 増すので $\\dfrac{d|v_x|}{dt}=\\dfrac{2u|v_x|}{2L}=\\dfrac{u|v_x|}{L}$．一方 $\\dfrac{dL}{dt}=-u$．よって $\\dfrac{d\\ln|v_x|}{dt}=-\\dfrac{d\\ln L}{dt}$，$|v_x|L=$ 一定（断熱不変量）．\n\n(2) 衝突がなければ $v_y,v_z$ は変わらず，$v_x^2$ だけが $4$ 倍．初めの等方性で $\\langle v_x^2\\rangle=\\langle v_y^2\\rangle=\\langle v_z^2\\rangle=\\frac13\\langle v^2\\rangle_0$ なので\n\\[\n\\langle v^2\\rangle=\\tfrac13\\langle v^2\\rangle_0(4+1+1)=2\\langle v^2\\rangle_0,\n\\]\n二乗平均速さは $\\sqrt2$ 倍．$x$ 方向だけの「温度」が 4 倍になり分布は非等方になる．\n\n(3) 等方性が保たれると，(1) による $\\langle v_x^2\\rangle$ の増加 $d\\langle v_x^2\\rangle=-2\\langle v_x^2\\rangle\\,dL/L$ が 3 成分に均等に配分される：$d\\langle v^2\\rangle=-2\\langle v_x^2\\rangle\\,dL/L=-\\frac23\\langle v^2\\rangle\\,dL/L$．したがって $\\langle v^2\\rangle\\propto L^{-2/3}$，すなわち $T\\propto V^{-2/3}$ で $TV^{\\gamma-1}=$ 一定 と比べ $\\gamma=5/3$．$L\\to L/2$ で $\\langle v^2\\rangle$ は $2^{2/3}$ 倍，二乗平均速さは $2^{1/3}\\approx1.26$ 倍．等方化しない (2) は実効的に「1 次元気体」で $\\gamma=3$ に相当する．"
+   }
+  ],
+  "idea": {
+   "tex": "ピストン反射の断熱不変量 v_xL から，等方化の有無で実効的な比熱比が 3 と 5/3 に分かれる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "断熱圧縮",
+   "断熱不変量",
+   "比熱比",
+   "気体分子運動論",
+   "希薄気体"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "SM-06-010",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -7205,6 +9595,162 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-191",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 4,
+  "minutes": 35,
+  "theme": "ウォーターバッグ分布のジーンズ不安定性",
+  "topic": "ウォーターバッグ分布のジーンズ不安定性",
+  "statement": {
+   "tex": "質量 $m$ の粒子からなる自己重力系を1次元で考える．1体分布 $f(q,v,t)$ は無衝突のヴラソフ方程式\n\\[ \\partial_tf+v\\,\\partial_qf-\\partial_q\\Phi\\,\\partial_vf=0,\\qquad \\partial_q^2\\Phi=4\\pi Gm\\int f\\,dv \\]\nに従う（$\\Phi$ は1粒子あたりの重力ポテンシャル）．一様な平衡状態 $f_0=n_0\\,g(v)$ を考え，一様な背景の重力は無視する（ジーンズの便法）．速度分布は「ウォーターバッグ」$g(v)=1/(2v_0)$（$|v|<v_0$），それ以外0 とする．\n\\begin{enumerate}\n\\item $f=f_0+f_1e^{i(kq-\\omega t)}$ と線形化し，分散関係 $\\omega(k)$ を求めよ．$\\omega_J^2=4\\pi Gmn_0$ とおけ．\n\\item 不安定（$\\omega^2<0$）になる波数の範囲と最大成長率を求めよ．\n\\item 同じ速度分散 $\\langle v^2\\rangle$ をもつ1次元断熱流体（$\\gamma=3$）の音速を用いたジーンズ解析と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega^2=k^2v_0^2-\\omega_J^2$．\n(2) $k<\\omega_J/v_0$ で不安定，最大成長率は $k\\to0$ で $\\omega_J$．\n(3) $c_s^2=3\\langle v^2\\rangle=v_0^2$ で流体のジーンズ分散 $\\omega^2=c_s^2k^2-\\omega_J^2$ と完全に一致．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 線形化：$-i\\omega f_1+ikvf_1-ik\\Phi_1n_0g'(v)=0$ より $f_1=\\dfrac{k\\Phi_1n_0g'(v)}{kv-\\omega}$．ポアソン方程式 $-k^2\\Phi_1=4\\pi Gm\\int f_1dv$ に代入して\n\\[ -k^2=\\omega_J^2\\int\\frac{k\\,g'(v)}{kv-\\omega}dv. \\]\n$g'(v)=\\frac1{2v_0}[\\delta(v+v_0)-\\delta(v-v_0)]$ なので\n\\[ \\int\\frac{k\\,g'}{kv-\\omega}dv=\\frac{1}{2v_0}\\left[\\frac{k}{-kv_0-\\omega}-\\frac{k}{kv_0-\\omega}\\right]=\\frac{k^2}{\\omega^2-k^2v_0^2}. \\]\nよって $-k^2=\\omega_J^2k^2/(\\omega^2-k^2v_0^2)$，すなわち $\\omega^2=k^2v_0^2-\\omega_J^2$．ウォーターバッグでは極が実軸上の2点のみで，ランダウ減衰がなく分散関係が厳密に代数的になる．\n\n(2) $\\omega^2<0\\Leftrightarrow k<k_J=\\omega_J/v_0$（波長 $\\lambda>2\\pi v_0/\\omega_J$）．成長率 $\\sqrt{\\omega_J^2-k^2v_0^2}$ は $k\\to0$ で最大値 $\\omega_J$．一様な $f_0$ はヴラソフ方程式の定常解だが，長波長で重力的に不安定である．\n\n(3) ウォーターバッグの分散は $\\langle v^2\\rangle=v_0^2/3$．1次元断熱流体（自由度1，$\\gamma=3$）の音速は $c_s^2=\\gamma P/\\rho=3\\langle v^2\\rangle=v_0^2$ で，流体のジーンズ分散 $\\omega^2=c_s^2k^2-\\omega_J^2$ は (1) と完全に一致する．ウォーターバッグ分布は位相空間で境界 $v=\\pm v_0$ が動く「2本の流体」のように振る舞い，運動論が流体記述に厳密に閉じる特殊例である．"
+   }
+  ],
+  "idea": {
+   "tex": "一様分布はヴラソフ方程式の定常解だが，ウォーターバッグ分布では線形化分散関係が厳密に代数的になり，$\\gamma=3$ 流体のジーンズ不安定性と一致する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ヴラソフ方程式",
+   "ジーンズ不安定性",
+   "分散関係",
+   "ウォーターバッグ",
+   "自己重力系"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-192",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 4,
+  "minutes": 35,
+  "theme": "異種粒子衝突による運動量交換（摩擦）",
+  "topic": "異種粒子衝突による運動量交換（摩擦）",
+  "statement": {
+   "tex": "粒子種 $a$ が種 $b$ と衝突するときのランダウ演算子を\n\\[ C_{ab}=\\Gamma_{ab}\\frac{\\partial}{\\partial\\boldsymbol v}\\cdot\\int d^3v'\\,\\mathsf U(\\boldsymbol v-\\boldsymbol v')\\cdot\\left[\\frac{m_b}{m_a}f_b(\\boldsymbol v')\\frac{\\partial f_a(\\boldsymbol v)}{\\partial\\boldsymbol v}-f_a(\\boldsymbol v)\\frac{\\partial f_b(\\boldsymbol v')}{\\partial\\boldsymbol v'}\\right] \\]\nとする（$\\mathsf U(\\boldsymbol w)=w^{-1}(\\mathsf I-\\hat{\\boldsymbol w}\\hat{\\boldsymbol w})$，$\\Gamma_{ab}m_am_b$ は $a,b$ について対称）．$f_a,f_b$ はそれぞれ密度 $n_a,n_b$，流れ $\\boldsymbol V_a,\\boldsymbol V_b$，温度 $T_a,T_b$ のマクスウェル分布とする．\n\\begin{enumerate}\n\\item 括弧内のベクトルを計算し，$C_{ab}=0$ となるための必要十分条件を求めよ．\n\\item $T_a=T_b=T$ のとき，種 $a$ の運動量変化率 $\\boldsymbol R_a=\\int d^3v\\,m_a\\boldsymbol vC_{ab}$ を $|\\boldsymbol V_a-\\boldsymbol V_b|\\ll\\sqrt{T/\\mu}$ として $\\boldsymbol V_a-\\boldsymbol V_b$ の 1 次まで求め，$\\boldsymbol R_a+\\boldsymbol R_b=0$ を確かめよ．（ヒント：$\\boldsymbol w=\\boldsymbol v-\\boldsymbol v'$ は各成分の分散 $T/\\mu$，$\\mu=m_am_b/(m_a+m_b)$ のガウス分布に従い，3 次元ガウス分布では $\\langle1/w\\rangle=\\sqrt{2/\\pi}/\\sigma$．）\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 括弧 $=m_bf_af_b'\\left[-\\dfrac{\\boldsymbol v-\\boldsymbol V_a}{T_a}+\\dfrac{\\boldsymbol v'-\\boldsymbol V_b}{T_b}\\right]$．$C_{ab}=0\\iff T_a=T_b$ かつ $\\boldsymbol V_a=\\boldsymbol V_b$．\n(2)（1 次まで）$\\boldsymbol R_a=-\\dfrac{2}{3}\\Gamma_{ab}\\dfrac{m_am_b}{T}n_an_b\\sqrt{\\dfrac{2\\mu}{\\pi T}}\\,(\\boldsymbol V_a-\\boldsymbol V_b)$，$\\boldsymbol R_b=-\\boldsymbol R_a$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\partial f_a=-\\frac{m_a}{T_a}(\\boldsymbol v-\\boldsymbol V_a)f_a$，$\\partial'f_b'=-\\frac{m_b}{T_b}(\\boldsymbol v'-\\boldsymbol V_b)f_b'$ より\n\\[ \\boldsymbol A\\equiv\\frac{m_b}{m_a}f_b'\\partial f_a-f_a\\partial'f_b'=m_bf_af_b'\\left[-\\frac{\\boldsymbol v-\\boldsymbol V_a}{T_a}+\\frac{\\boldsymbol v'-\\boldsymbol V_b}{T_b}\\right]. \\]\n$C_{ab}=0$ には全ての $\\boldsymbol v,\\boldsymbol v'$ で $\\mathsf U(\\boldsymbol w)\\cdot\\boldsymbol A=0$，すなわち $\\boldsymbol A\\parallel\\boldsymbol w$ が必要．$\\boldsymbol A$ の $\\boldsymbol v,\\boldsymbol v'$ の係数が $-1/T_a$ と $+1/T_b$ なので，$\\boldsymbol w$ に比例するには $T_a=T_b$，さらに定数項 $\\boldsymbol V_a/T-\\boldsymbol V_b/T$ が消える必要があり $\\boldsymbol V_a=\\boldsymbol V_b$．逆も明らか．\n(2) $T_a=T_b=T$ では $\\boldsymbol A=\\frac{m_b}{T}f_af_b'[-\\boldsymbol w+(\\boldsymbol V_a-\\boldsymbol V_b)]$ で，$\\mathsf U\\cdot\\boldsymbol w=0$ より $\\mathsf U\\cdot\\boldsymbol A=\\frac{m_b}{T}f_af_b'\\,\\mathsf U\\cdot\\Delta\\boldsymbol V$（$\\Delta\\boldsymbol V=\\boldsymbol V_a-\\boldsymbol V_b$）．部分積分により\n\\[ \\boldsymbol R_a=-m_a\\Gamma_{ab}\\iint d^3vd^3v'\\,\\mathsf U\\cdot\\boldsymbol A=-\\Gamma_{ab}\\frac{m_am_b}{T}n_an_b\\langle\\mathsf U(\\boldsymbol w)\\rangle\\cdot\\Delta\\boldsymbol V. \\]\nここで $\\langle\\mathsf U\\rangle=\\frac{1}{n_an_b}\\iint f_af_b'\\,\\mathsf U(\\boldsymbol w)$ である．$\\boldsymbol w$ の分布は $\\Delta\\boldsymbol V$ だけずれたガウス分布だが，すでに $\\Delta\\boldsymbol V$ が 1 つ掛かっているので，1 次までではずれを無視して評価してよい（$\\Delta\\boldsymbol V$ が熱速度程度になると $\\langle\\mathsf U\\rangle$ 自体が $\\Delta\\boldsymbol V$ に依存し，摩擦力は非線形になる）．等方性から $\\langle\\mathsf U\\rangle=\\frac13\\langle{\\rm tr}\\,\\mathsf U\\rangle\\mathsf I=\\frac23\\langle1/w\\rangle\\mathsf I$，$\\sigma^2=T/m_a+T/m_b=T/\\mu$ より $\\langle1/w\\rangle=\\sqrt{2\\mu/\\pi T}$．したがって\n\\[ \\boldsymbol R_a=-\\frac23\\Gamma_{ab}\\frac{m_am_b}{T}n_an_b\\sqrt{\\frac{2\\mu}{\\pi T}}\\,(\\boldsymbol V_a-\\boldsymbol V_b). \\]\n$\\Gamma_{ab}m_am_b$ と $\\mu$ は $a\\leftrightarrow b$ で対称，$\\Delta\\boldsymbol V$ は反対称なので $\\boldsymbol R_b=-\\boldsymbol R_a$（運動量は種の和で保存）．速い種から遅い種へ運動量が流れる摩擦力であり，電子・イオンでは電気抵抗の起源となる．"
+   }
+  ],
+  "idea": {
+   "tex": "異種マクスウェル分布の衝突項を U·w=0 で簡約し，零点条件（同温・同流）と線形摩擦力の係数を厳密に求める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ランダウ衝突演算子",
+   "異種粒子衝突",
+   "運動量交換",
+   "摩擦力",
+   "電気抵抗"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-06-193",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-93",
+  "level": 4,
+  "minutes": 35,
+  "theme": "異種粒子間の温度緩和率と最適質量比",
+  "topic": "異種粒子間の温度緩和率と最適質量比",
+  "statement": {
+   "tex": "異種粒子間のランダウ衝突演算子\n\\[ C_{ab}=\\Gamma_{ab}\\frac{\\partial}{\\partial\\boldsymbol v}\\cdot\\int d^3v'\\,\\mathsf U(\\boldsymbol v-\\boldsymbol v')\\cdot\\left[\\frac{m_b}{m_a}f_b(\\boldsymbol v')\\frac{\\partial f_a(\\boldsymbol v)}{\\partial\\boldsymbol v}-f_a(\\boldsymbol v)\\frac{\\partial f_b(\\boldsymbol v')}{\\partial\\boldsymbol v'}\\right],\\quad \\mathsf U(\\boldsymbol w)=\\frac1w\\left(\\mathsf I-\\frac{\\boldsymbol w\\boldsymbol w}{w^2}\\right) \\]\n（$\\Gamma_{ab}=2\\pi Z_a^2Z_b^2e^4\\ln\\Lambda/(m_am_b)$，ガウス単位）を用い，静止したマクスウェル分布（密度 $n_a,n_b$，温度 $T_a,T_b$）どうしのエネルギー交換を考える．\n\\begin{enumerate}\n\\item $\\dot W_a=\\int d^3v\\,\\frac12m_av^2C_{ab}$ が\n\\[ \\dot W_a=-2\\sqrt{\\frac2\\pi}\\,\\Gamma_{ab}n_an_b\\frac{T_a-T_b}{\\left(T_a/m_a+T_b/m_b\\right)^{3/2}} \\]\nとなることを示せ．（ヒント：$\\boldsymbol w=\\boldsymbol v-\\boldsymbol v'$ を与えたときの $\\boldsymbol v'$ の条件付き分布を用いる．）\n\\item 電子・陽子プラズマ（$n_a=n_b=n$，$Z=1$，$T_e\\approx T_i$）で，電子の温度緩和率 $\\nu_T$（$dT_e/dt=-\\nu_T(T_e-T_i)$）を $\\nu_{ei}=4\\pi ne^4\\ln\\Lambda/(m_e^{1/2}T_e^{3/2})$ と比べ，比 $\\nu_T/\\nu_{ei}$ を求めよ．\n\\item $T_a\\approx T_b$，$n_b$，$Z_a,Z_b$ を固定したとき，種 $a$ のエネルギー緩和が最も速くなる $m_b/m_a$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $\\nu_T/\\nu_{ei}=\\dfrac23\\sqrt{\\dfrac2\\pi}\\dfrac{m_e}{m_i}\\approx0.53\\,\\dfrac{m_e}{m_i}$．\n(3) $m_b/m_a=1/2$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol A=m_bf_af_b'\\left(-\\frac{\\boldsymbol v}{T_a}+\\frac{\\boldsymbol v'}{T_b}\\right)$．部分積分で $\\dot W_a=-m_a\\Gamma_{ab}\\iint\\boldsymbol v\\cdot\\mathsf U\\cdot\\boldsymbol A$．$\\boldsymbol v=\\boldsymbol w+\\boldsymbol v'$ と $\\mathsf U\\cdot\\boldsymbol w=0$（$\\mathsf U$ 対称）より $\\boldsymbol v\\cdot\\mathsf U=\\boldsymbol v'\\cdot\\mathsf U$，$\\mathsf U\\cdot\\boldsymbol A=m_bf_af_b'\\left(\\frac1{T_b}-\\frac1{T_a}\\right)\\mathsf U\\cdot\\boldsymbol v'$．よって\n\\[ \\dot W_a=-m_am_b\\Gamma_{ab}\\left(\\frac1{T_b}-\\frac1{T_a}\\right)n_an_b\\langle\\boldsymbol v'\\cdot\\mathsf U(\\boldsymbol w)\\cdot\\boldsymbol v'\\rangle. \\]\n$\\boldsymbol v,\\boldsymbol v'$ は独立なガウス（分散 $T_a/m_a$，$T_b/m_b$）．$s^2=T_a/m_a+T_b/m_b$ とすると，$\\boldsymbol w$ を与えたときの $\\boldsymbol v'$ は平均 $-\\frac{T_b/m_b}{s^2}\\boldsymbol w$，各成分の分散 $\\sigma_c^2=\\frac{T_aT_b}{m_am_bs^2}$ のガウス．平均部分は $\\boldsymbol w\\cdot\\mathsf U\\cdot\\boldsymbol w=0$ で消え，揺らぎ部分は $\\sigma_c^2{\\rm tr}\\,\\mathsf U=2\\sigma_c^2/w$．$\\langle1/w\\rangle=\\sqrt{2/\\pi}/s$ より\n\\[ \\langle\\boldsymbol v'\\cdot\\mathsf U\\cdot\\boldsymbol v'\\rangle=2\\sqrt{\\frac2\\pi}\\frac{T_aT_b}{m_am_bs^3}. \\]\n代入し $(1/T_b-1/T_a)T_aT_b=T_a-T_b$ を用いて与式を得る．$T_a>T_b$ なら $\\dot W_a<0$ で熱は高温側から流れる．\n(2) $\\dot W_e=\\frac32n\\dot T_e$，$s^3\\simeq(T_e/m_e)^{3/2}$（$m_e\\ll m_i$）．$\\Gamma_{ei}=2\\pi e^4\\ln\\Lambda/(m_em_i)$ を代入すると\n\\[ \\nu_T=\\frac{2}{3n}\\cdot2\\sqrt{\\frac2\\pi}\\cdot\\frac{2\\pi e^4\\ln\\Lambda}{m_em_i}n^2\\frac{m_e^{3/2}}{T_e^{3/2}}=\\frac{8\\sqrt{2\\pi}}{3}\\frac{ne^4\\ln\\Lambda\\,m_e^{1/2}}{m_iT_e^{3/2}}. \\]\n$\\nu_{ei}$ との比は $\\frac{8\\sqrt{2\\pi}}{3\\cdot4\\pi}\\frac{m_e}{m_i}=\\frac23\\sqrt{\\frac2\\pi}\\frac{m_e}{m_i}\\approx0.53\\frac{m_e}{m_i}$．角度散乱に比べ温度緩和は $m_e/m_i$ 倍遅い（軽い電子は重いイオンにほとんどエネルギーを渡せない）．\n(3) $T_a=T_b=T$ では $s^3=T^{3/2}\\mu^{-3/2}$ で，$\\dot W_a\\propto\\frac{\\mu^{3/2}}{m_am_b}=\\frac{(m_am_b)^{1/2}}{(m_a+m_b)^{3/2}}$．$m_b$ で対数微分して $\\frac1{2m_b}-\\frac{3}{2(m_a+m_b)}=0$，$m_b=m_a/2$．等質量（弾性衝突でのエネルギー移行効率最大）ではなく，相対速度が大きくなる軽い相手との衝突の方が頻度の点で有利になり，両効果の釣り合いで半分の質量が最適となる．"
+   }
+  ],
+  "idea": {
+   "tex": "ランダウ演算子のエネルギーモーメントを条件付きガウス分布で厳密に計算し，スピッツァーの温度緩和式と「相手の質量が半分のとき最速」という意外な最適条件を得る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "温度緩和",
+   "ランダウ衝突演算子",
+   "スピッツァー",
+   "エネルギー交換",
+   "質量比"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
    "origin": "derived",
    "rights": "unverified"
   },

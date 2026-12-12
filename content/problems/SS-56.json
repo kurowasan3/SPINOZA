@@ -711,6 +711,423 @@
   }
  },
  {
+  "id": "SS-04-027",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ブロッホ振動の周期と振幅",
+  "topic": "ブロッホ振動の周期と振幅",
+  "statement": {
+   "tex": "格子定数 $a=0.50\\ \\mathrm{nm}$ の1次元強結合バンド $E(q)=-2J\\cos qa$（$J=0.50\\ \\mathrm{eV}$）にある電子に，一様な電場 $\\mathcal E=1.0\\times10^6\\ \\mathrm{V/m}$ をかける．準古典運動方程式 $\\hbar\\dot q=-e\\mathcal E$，$\\dot x=v_g=\\hbar^{-1}\\partial E/\\partial q$ を用いる．\n\\begin{enumerate}\n\\item バンドの底での有効質量を電子質量 $m_e$ を単位として求めよ．\n\\item 電子が $t=0$ に $q=0$，$x=0$ から出発するとき，$x(t)$ を求め，運動の周期 $T_B$ と空間的な振れ幅（$x$ の最大値と最小値の差）を数値で求めよ．\n\\item 通常の金属で電子の散乱時間が $\\tau\\sim10^{-14}\\ \\mathrm{s}$ のとき，この振動が観測されない理由を，$\\tau$ の間に $qa$ が変化する量を見積もって説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $m^*=\\hbar^2/(2Ja^2)\\approx0.30\\,m_e$．\n(2) $x(t)=-\\dfrac{2J}{e\\mathcal E}\\left[1-\\cos\\dfrac{e\\mathcal Eat}{\\hbar}\\right]$．$T_B=h/(e\\mathcal Ea)\\approx8.3\\ \\mathrm{ps}$，振れ幅 $4J/(e\\mathcal E)=2.0\\ \\mu\\mathrm m$．\n(3) $\\Delta(qa)=e\\mathcal Ea\\tau/\\hbar\\approx8\\times10^{-4}\\ll2\\pi$．ブリルアン帯のごく一部しか進まないうちに散乱される．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 底 $q=0$ 付近で $E\\approx-2J+Ja^2q^2=-2J+\\tfrac{\\hbar^2q^2}{2m^*}$，$m^*=\\tfrac{\\hbar^2}{2Ja^2}$．$\\hbar^2/(2m_e)=3.81\\ \\mathrm{eV\\,\\mathring{A}^2}$ より $m^*/m_e=3.81/(2\\times0.5\\times25)=0.305$．\n(2) $q(t)=-e\\mathcal Et/\\hbar$．$v_g=\\tfrac{2Ja}{\\hbar}\\sin qa$ なので\n\\[ x(t)=\\int_0^t\\frac{2Ja}{\\hbar}\\sin\\!\\left(-\\frac{e\\mathcal Ea t'}{\\hbar}\\right)dt'=-\\frac{2J}{e\\mathcal E}\\left[1-\\cos\\frac{e\\mathcal Eat}{\\hbar}\\right]. \\]\n周期 $T_B=\\tfrac{2\\pi\\hbar}{e\\mathcal Ea}=\\tfrac{4.14\\times10^{-15}\\ \\mathrm{eV\\,s}}{(10^6\\ \\mathrm{V/m})(5\\times10^{-10}\\ \\mathrm m)\\,e}=8.3\\times10^{-12}\\ \\mathrm s$．振れ幅はバンド幅 $W=4J$ を力 $e\\mathcal E$ で割った $4J/(e\\mathcal E)=2\\ \\mathrm V/(10^6\\ \\mathrm{V/m})=2.0\\ \\mu\\mathrm m$（エネルギー保存 $E(q)-e\\mathcal E\\cdot(-x)$＝一定からも直ちに得られる）．電子は加速され続けず，一定区間を往復する．\n(3) $\\Delta q\\,a=\\tfrac{e\\mathcal E a\\tau}{\\hbar}=\\tfrac{(10^6)(5\\times10^{-10})(10^{-14})}{6.58\\times10^{-16}}\\approx7.6\\times10^{-4}$．ブロッホ振動にはブリルアン帯を横断（$\\Delta qa=2\\pi$）する必要があるが，その前に散乱で $q$ がリセットされ，平均として一定の電流（オームの法則）になる．観測には $\\tau\\gg T_B$ が必要で，格子定数の大きな半導体超格子や光格子中の冷却原子で実現されている．"
+   }
+  ],
+  "idea": {
+   "tex": "結晶運動量の一定の増加と周期的な群速度から電子が往復運動し，振幅がバンド幅/力で決まることを数値で実感させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ブロッホ振動",
+   "結晶運動量",
+   "有効質量",
+   "強結合バンド",
+   "準古典運動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-028",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ほぼ自由な電子のバンドギャップと吸収端",
+  "topic": "ほぼ自由な電子のバンドギャップと吸収端",
+  "statement": {
+   "tex": "格子定数 $a$ の 1 次元結晶中の電子（質量 $m$）が，周期ポテンシャル\n\\[ V(x)=-2U\\cos\\frac{2\\pi x}{a}\\qquad (U>0) \\]\nを感じているとする．イオンは $x=na$（$n$ は整数）にあり，$U$ は $E_0\\equiv\\dfrac{\\hbar^2\\pi^2}{2ma^2}$ に比べて十分小さいとする．\n\\begin{enumerate}\n\\item 波数 $k=\\pi/a$（ブリルアンゾーン端）では，自由電子の状態 $e^{i\\pi x/a}$ と $e^{-i\\pi x/a}$ が縮退している．縮退のある摂動論を用いて，この点での 2 つのエネルギーを $U$ の 1 次まで求め，バンドギャップを答えよ．\n\\item 下のバンドの上端と上のバンドの下端に対応する定在波を，それぞれ $\\cos(\\pi x/a)$，$\\sin(\\pi x/a)$ のどちらか答え，その理由を電子密度とイオンの位置関係から説明せよ．\n\\item 単位胞あたり電子が 2 個あり最低バンドが満ちているとする．光吸収（光子の運動量は無視できる）が起こる最小の光子エネルギーと，そのときの真空中の波長を，$2U=5.5\\ \\mathrm{eV}$ の場合に数値で求めよ．また単位胞あたりの電子が 1 個の場合，この結晶は金属・絶縁体のどちらになるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_\\pm=E_0\\pm U$，ギャップ $2U$．\n(2) 下：$\\cos(\\pi x/a)$（エネルギー $E_0-U$），上：$\\sin(\\pi x/a)$（$E_0+U$）．$\\cos$ は電子密度がイオン位置 $x=na$（ポテンシャル極小）に集まるため低い．\n(3) $\\hbar\\omega_{\\min}=2U=5.5\\ \\mathrm{eV}$，$\\lambda=hc/2U\\approx 225\\ \\mathrm{nm}$（紫外）．電子1個/胞なら金属．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $V(x)=-U(e^{2\\pi ix/a}+e^{-2\\pi ix/a})$ は波数を $\\pm2\\pi/a$ だけずらす．$|+\\rangle=e^{i\\pi x/a}/\\sqrt{L}$，$|-\\rangle=e^{-i\\pi x/a}/\\sqrt L$ とすると，対角要素は $\\langle\\pm|V|\\pm\\rangle=0$，非対角要素は $\\langle+|V|-\\rangle=-U$．縮退部分空間での行列\n\\[ \\begin{pmatrix}E_0&-U\\\\-U&E_0\\end{pmatrix} \\]\nの固有値は $E_\\pm=E_0\\pm U$．よってギャップは $2U$．\n\n(2) 固有値 $E_0-U$ の固有ベクトルは $(1,1)/\\sqrt2$ で $\\psi\\propto\\cos(\\pi x/a)$，$E_0+U$ は $(1,-1)/\\sqrt2$ で $\\psi\\propto\\sin(\\pi x/a)$．直接確かめると，$\\psi=\\sqrt{2/a}\\cos(\\pi x/a)$ について 1 周期平均\n\\[ \\langle V\\rangle=-2U\\cdot\\frac{2}{a}\\int_0^a\\cos^2\\frac{\\pi x}{a}\\cos\\frac{2\\pi x}{a}dx=-2U\\cdot\\frac12=-U, \\]\n$\\sin$ では $+U$．$|\\cos(\\pi x/a)|^2$ は $x=na$ で最大になり，そこはポテンシャルの谷（イオンの引力が最も強い所）なので低いエネルギーになる．$\\sin$ は逆にイオン位置に節をもち，イオン間（ポテンシャルの山）に電子が集まるので高い．\n\n(3) 光子の運動量は $\\pi/a$ に比べ無視できるので，遷移は同じ $k$ の間の垂直遷移．ほぼ自由な電子模型では 2 つのバンドのエネルギー差 $E_2(k)-E_1(k)$ はゾーン端で最小値 $2U$ をとる（$k=0$ では差は $\\approx 4E_0$ 程度と大きい）．したがって吸収端は $\\hbar\\omega_{\\min}=2U=5.5\\ \\mathrm{eV}$，波長\n\\[ \\lambda=\\frac{hc}{2U}=\\frac{1240\\ \\mathrm{eV\\,nm}}{5.5\\ \\mathrm{eV}}\\approx 225\\ \\mathrm{nm}. \\]\n可視光（約 400〜700 nm）より短いので，この結晶は可視光に対して透明に見える．単位胞あたり電子 1 個なら最低バンドは半分しか満たされず，フェルミ準位がバンドの中にあるので金属になる．"
+   }
+  ],
+  "idea": {
+   "tex": "ゾーン端の定在波のうちイオン位置に電子が集まる方が下がることからギャップの起源と符号が決まり，吸収端波長が出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ほぼ自由な電子",
+   "バンドギャップ",
+   "縮退摂動",
+   "ブロッホ",
+   "光吸収",
+   "透明性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-029",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 2,
+  "minutes": 25,
+  "theme": "不純物サイトによる局在状態",
+  "topic": "不純物サイトによる局在状態",
+  "statement": {
+   "tex": "1次元の強束縛模型で，サイト $n$ の振幅 $\\psi_n$ が\n\\[ E\\psi_n=E_0\\psi_n-t(\\psi_{n-1}+\\psi_{n+1})\\quad(n\\neq0),\\qquad E\\psi_0=(E_0-\\Delta)\\psi_0-t(\\psi_{-1}+\\psi_1) \\]\nを満たすとする（$t>0$，$\\Delta>0$：原点だけサイトエネルギーが低い不純物）．\n\\begin{enumerate}\n\\item $\\psi_n=c^{|n|}$（$0<c<1$）の形の局在解を求め，そのエネルギー $E$ を求めよ．$E$ が完全結晶のバンド $|E-E_0|\\le2t$ の外にあることを確かめよ．\n\\item 規格化したこの状態で電子が原点のサイトに見出される確率 $P_0$ を求めよ．\n\\item $\\Delta\\ll t$ のとき，バンド下端からの束縛エネルギーと局在長 $\\xi$（$|\\psi_n|\\propto e^{-|n|/\\xi}$）を $\\Delta$ の最低次で求めよ．どんなに弱い不純物でも束縛状態ができることの次元依存性について一言述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $c=\\frac{\\sqrt{\\Delta^2+4t^2}-\\Delta}{2t}$，$E=E_0-\\sqrt{\\Delta^2+4t^2}<E_0-2t$． (2) $P_0=\\frac{1-c^2}{1+c^2}=\\frac{\\Delta}{\\sqrt{\\Delta^2+4t^2}}$． (3) 束縛エネルギー $\\approx\\frac{\\Delta^2}{4t}$，$\\xi\\approx\\frac{2t}{\\Delta}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $n\\ne0$ の式に $\\psi_n=c^{|n|}$ を入れると（$n\\ge1$ でも $n\\le-1$ でも）$E-E_0=-t(c+c^{-1})$．$n=0$ の式は $E-E_0+\\Delta=-2tc$．両者から $-t(c+c^{-1})+\\Delta=-2tc$，すなわち $tc^2+\\Delta c-t=0$．$0<c<1$ の根は\n\\[ c=\\frac{\\sqrt{\\Delta^2+4t^2}-\\Delta}{2t},\\qquad c^{-1}=\\frac{\\sqrt{\\Delta^2+4t^2}+\\Delta}{2t}. \\]\nよって $c+c^{-1}=\\sqrt{\\Delta^2+4t^2}/t$，$E=E_0-\\sqrt{\\Delta^2+4t^2}$．$\\Delta>0$ なら $\\sqrt{\\Delta^2+4t^2}>2t$ で，$E$ はバンド下端 $E_0-2t$ より下にある．\n\n(2) $\\sum_n c^{2|n|}=1+\\frac{2c^2}{1-c^2}=\\frac{1+c^2}{1-c^2}$ より $P_0=\\frac{1-c^2}{1+c^2}$．$c^{-1}-c=\\Delta/t$，$c^{-1}+c=\\sqrt{\\Delta^2+4t^2}/t$ を使うと $P_0=\\frac{c^{-1}-c}{c^{-1}+c}=\\frac{\\Delta}{\\sqrt{\\Delta^2+4t^2}}$．\n\n(3) $\\sqrt{4t^2+\\Delta^2}-2t\\approx\\frac{\\Delta^2}{4t}$ がバンド下端からの束縛エネルギー．$c\\approx1-\\frac{\\Delta}{2t}$ より $\\xi=-1/\\ln c\\approx\\frac{2t}{\\Delta}$．束縛エネルギーが $\\Delta^2$ に比例し，任意に弱い引力でも束縛状態ができるのは1次元（および2次元，そこでは指数関数的に小さい）の特徴で，3次元では有限の閾値が必要になる．"
+   }
+  ],
+  "idea": {
+   "tex": "1次元では任意に弱い不純物ポテンシャルでも局在状態が生じ，束縛エネルギーは $\\Delta^2$ に比例する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "強束縛模型",
+   "不純物",
+   "局在状態",
+   "束縛状態",
+   "1次元"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-030",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 2,
+  "minutes": 25,
+  "theme": "余弦ポテンシャルの有効質量と2次補正",
+  "topic": "余弦ポテンシャルの有効質量と2次補正",
+  "statement": {
+   "tex": "無次元化した方程式\n\\[ -\\psi''+\\lambda\\cos(2x)\\,\\psi=E\\psi\\qquad(|\\lambda|\\ll1) \\]\nを考える（周期 $\\pi$，ブリルアンゾーンは $|k|\\le1$）．$\\lambda=0$ では $E=k^2$ である．\n\\begin{enumerate}\n\\item 最低バンドの $k=0$ 付近の分散を $\\lambda^2$ まで求め，$E(k)\\approx E_{\\min}+\\frac{k^2}{\\mu^*}$ と書いたときの $E_{\\min}$ と有効質量比 $\\mu^*$（$\\lambda=0$ で $1$）を求めよ．\n\\item $k=1$ における第1ギャップの上下端のエネルギーを $\\lambda^2$ の次数まで求め，それぞれのブロッホ状態を（$\\lambda>0$ として）最低次で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_{\\min}=-\\frac{\\lambda^2}{8}$，$\\mu^*=\\left(1-\\frac{\\lambda^2}{8}\\right)^{-1}\\approx1+\\frac{\\lambda^2}{8}$． (2) 上端 $1+\\frac\\lambda2-\\frac{\\lambda^2}{32}$（$\\cos x$），下端 $1-\\frac\\lambda2-\\frac{\\lambda^2}{32}$（$\\sin x$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$\\lambda\\cos2x=\\frac\\lambda2(e^{2ix}+e^{-2ix})$ は $e^{ikx}$ を $e^{i(k\\pm2)x}$ に振幅 $\\lambda/2$ で結合する．\n\n(1) $|k|\\ll1$ では非縮退摂動．1次はゼロ，2次は\n\\[ E(k)=k^2+\\frac{\\lambda^2}{4}\\left[\\frac{1}{k^2-(k+2)^2}+\\frac{1}{k^2-(k-2)^2}\\right]=k^2-\\frac{\\lambda^2}{16}\\left[\\frac1{1+k}+\\frac1{1-k}\\right]=k^2-\\frac{\\lambda^2}{8}\\frac{1}{1-k^2}. \\]\n$k$ について展開すると $E\\approx-\\frac{\\lambda^2}{8}+\\left(1-\\frac{\\lambda^2}{8}\\right)k^2$．よって $E_{\\min}=-\\lambda^2/8$，$\\mu^*=(1-\\lambda^2/8)^{-1}\\approx1+\\lambda^2/8$（周期ポテンシャルで電子は「重く」なる）．\n\n(2) $k=1$ では $e^{ix}$ と $e^{-ix}$ が縮退（$E=1$）し，$\\lambda/2$ で直接結合する．2次では $e^{ix}\\to e^{3ix}$，$e^{-ix}\\to e^{-3ix}$ の経路が対角に $\\frac{(\\lambda/2)^2}{1-9}=-\\frac{\\lambda^2}{32}$ を与え，非対角への2次の寄与は無い（$e^{3ix}$ と $e^{-ix}$ は差 $4$ で直接結合しない）．有効行列 $\\begin{pmatrix}1-\\lambda^2/32 & \\lambda/2\\\\ \\lambda/2 & 1-\\lambda^2/32\\end{pmatrix}$ の固有値は\n\\[ E_\\pm=1\\pm\\frac\\lambda2-\\frac{\\lambda^2}{32}. \\]\n固有ベクトル $(1,\\pm1)$ はそれぞれ $\\cos x$，$\\sin x$．$\\lambda>0$ では $\\langle\\cos x|\\lambda\\cos2x|\\cos x\\rangle>0$（$\\cos^2x$ はポテンシャルの山 $x=0$ に集中）なので上端が $\\cos x$，下端が $\\sin x$（ポテンシャルの谷 $x=\\pi/2$ に集中）．"
+   }
+  ],
+  "idea": {
+   "tex": "余弦ポテンシャルは最低バンドの有効質量を $\\lambda^2/8$ だけ重くし，ゾーン端の分裂は $\\pm\\lambda/2$ に共通の2次シフト $-\\lambda^2/32$ が加わる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "近自由電子近似",
+   "有効質量",
+   "マシュー方程式",
+   "摂動論",
+   "ブロッホ状態"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-031",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 2,
+  "minutes": 20,
+  "theme": "並進対称性によるハミルトニアンのブロック化",
+  "topic": "並進対称性によるハミルトニアンのブロック化",
+  "statement": {
+   "tex": "周期ポテンシャル $V(\\boldsymbol x+\\boldsymbol r)=V(\\boldsymbol x)$（$\\boldsymbol r\\in\\Lambda$）をもつハミルトニアン $H=-\\frac{\\hbar^2}{2m}\\nabla^2+V$ を考える．\n\\begin{enumerate}\n\\item $\\psi_{\\boldsymbol k}=u_{\\boldsymbol k}(\\boldsymbol x)e^{i\\boldsymbol k\\cdot\\boldsymbol x}$，$\\psi_{\\tilde{\\boldsymbol k}}=u_{\\tilde{\\boldsymbol k}}(\\boldsymbol x)e^{i\\tilde{\\boldsymbol k}\\cdot\\boldsymbol x}$（$u$ は周期関数）が $\\boldsymbol k-\\tilde{\\boldsymbol k}\\notin\\Lambda^*$ を満たすとき，並進演算子 $T_{\\boldsymbol r}$ を用いて $\\langle\\psi_{\\tilde{\\boldsymbol k}}|H|\\psi_{\\boldsymbol k}\\rangle=0$ を示せ．\n\\item 1次元で周期 $a$，系の長さ $L=4a$（周期境界条件），$V(x)=2V_0\\cos(2\\pi x/a)$ とする．平面波 $e^{2\\pi ijx/L}$（$j=-8,\\dots,8$ の17個）で $H$ を行列表示したとき，$H$ はいくつのブロックに分かれるか．各ブロックの大きさと対応するブロッホ波数を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）． (2) 4ブロック，大きさ 5,4,4,4（$j\\equiv0,1,2,3\\pmod4$），ブロッホ波数 $k=0,\\ \\frac{\\pi}{2a},\\ \\frac{\\pi}{a},\\ -\\frac{\\pi}{2a}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(T_{\\boldsymbol r}f)(\\boldsymbol x)=f(\\boldsymbol x+\\boldsymbol r)$ はユニタリで，$V$ の周期性と $\\nabla$ の並進不変性から $[T_{\\boldsymbol r},H]=0$．また $T_{\\boldsymbol r}\\psi_{\\boldsymbol k}=e^{i\\boldsymbol k\\cdot\\boldsymbol r}\\psi_{\\boldsymbol k}$．したがって\n\\[ \\langle\\psi_{\\tilde{\\boldsymbol k}}|H|\\psi_{\\boldsymbol k}\\rangle=\\langle T_{\\boldsymbol r}\\psi_{\\tilde{\\boldsymbol k}}|T_{\\boldsymbol r}H\\psi_{\\boldsymbol k}\\rangle=\\langle T_{\\boldsymbol r}\\psi_{\\tilde{\\boldsymbol k}}|HT_{\\boldsymbol r}\\psi_{\\boldsymbol k}\\rangle=e^{i(\\boldsymbol k-\\tilde{\\boldsymbol k})\\cdot\\boldsymbol r}\\langle\\psi_{\\tilde{\\boldsymbol k}}|H|\\psi_{\\boldsymbol k}\\rangle . \\]\n$\\boldsymbol k-\\tilde{\\boldsymbol k}\\notin\\Lambda^*$ なら $e^{i(\\boldsymbol k-\\tilde{\\boldsymbol k})\\cdot\\boldsymbol r}\\ne1$ となる $\\boldsymbol r\\in\\Lambda$ があるので，行列要素は0．（同じ議論で内積も0．）\n\n(2) $\\cos(2\\pi x/a)=\\frac12(e^{2\\pi i\\cdot4x/L}+e^{-2\\pi i\\cdot4x/L})$ なので，$V$ は $j$ を $j\\pm4$ にしか結合しない．運動項は対角．よって $H$ は $j\\bmod4$ で分類されるブロックに分かれる：\n・$j\\equiv0$：$\\{-8,-4,0,4,8\\}$（5個），$k=0$\n・$j\\equiv1$：$\\{-7,-3,1,5\\}$（4個），$k=2\\pi/L=\\pi/2a$\n・$j\\equiv2$：$\\{-6,-2,2,6\\}$（4個），$k=\\pi/a$（ゾーン端）\n・$j\\equiv3$：$\\{-5,-1,3,7\\}$（4個），$k=-\\pi/2a$\nブロック数は単位胞数 $N=4$ に等しく，各ブロックの固有ベクトルが一つのブロッホ波数の各バンドの状態になる．"
+   }
+  ],
+  "idea": {
+   "tex": "並進演算子の固有値の違いがハミルトニアンを $k$ ごとのブロックに分け，ブロック数は単位胞数に等しい．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ブロッホの定理",
+   "並進対称性",
+   "平面波展開",
+   "ブリルアンゾーン"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-032",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 2,
+  "minutes": 25,
+  "theme": "次近接ホッピングとネスティングの破れ",
+  "topic": "次近接ホッピングとネスティングの破れ",
+  "statement": {
+   "tex": "2次元正方格子（格子定数 $a$）の強束縛模型で，最近接ホッピング $t>0$ と次近接（対角）ホッピング $t'$ を含む分散\n\\[ E(\\boldsymbol k)=-2t\\left[\\cos k_xa+\\cos k_ya\\right]-4t'\\cos k_xa\\cos k_ya \\]\nを考える．$\\boldsymbol Q=(\\pi/a,\\pi/a)$ とする．\n\\begin{enumerate}\n\\item $t'=0$ のとき $E(\\boldsymbol k+\\boldsymbol Q)=-E(\\boldsymbol k)$ を示し，半充填（1サイトあたり電子1個，スピン縮退込み）のフェルミ面と，それが $\\boldsymbol Q$ で完全に自分自身に重なる（ネスティング）ことを示せ．\n\\item 点 $(\\pi/a,0)$ が $E$ の鞍点であるための $t'$ の条件と，そこでのエネルギー（ファン・ホーヴ特異点のエネルギー）を求めよ．\n\\item $t'\\ne0$ のとき $E(\\boldsymbol k)+E(\\boldsymbol k+\\boldsymbol Q)$ を求め，ネスティングがどう破れるか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) フェルミ面 $|k_x|+|k_y|=\\pi/a$（$E_F=0$），$\\boldsymbol Q$ で自身に写る． (2) $|t'|<t/2$，$E=4t'$． (3) $E(\\boldsymbol k)+E(\\boldsymbol k+\\boldsymbol Q)=-8t'\\cos k_xa\\cos k_ya$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\cos(k_xa+\\pi)=-\\cos k_xa$ より $t'=0$ で $E(\\boldsymbol k+\\boldsymbol Q)=-E(\\boldsymbol k)$．状態密度は $E\\leftrightarrow-E$ で対称なので，半充填（バンドの半分が詰まる）で $E_F=0$．$\\cos k_xa+\\cos k_ya=0$ は $2\\cos\\frac{(k_x+k_y)a}{2}\\cos\\frac{(k_x-k_y)a}{2}=0$，すなわち第1ゾーン内で $|k_x|+|k_y|=\\pi/a$ の正方形．$E(\\boldsymbol k)=0\\Rightarrow E(\\boldsymbol k+\\boldsymbol Q)=0$ なので，フェルミ面全体が $\\boldsymbol Q$ だけの移動で自身に重なる（平行な辺どうしが $\\boldsymbol Q$ で結ばれる）．\n\n(2) $\\partial E/\\partial k_x=2ta\\sin k_xa+4t'a\\sin k_xa\\cos k_ya$ などは $(\\pi/a,0)$ で0．2階微分は\n\\[ \\partial_{k_x}^2E=a^2(2t\\cos k_xa+4t'\\cos k_xa\\cos k_ya)=a^2(-2t-4t'),\\quad \\partial_{k_y}^2E=a^2(2t-4t'),\\quad \\partial_{k_x}\\partial_{k_y}E=0 . \\]\n鞍点には符号が逆であればよく，$-2t-4t'<0<2t-4t'$，すなわち $|t'|<t/2$（$t'<-t/2$ では両方正で極小になる）．$E(\\pi/a,0)=-2t(-1+1)-4t'(-1)(1)=4t'$．$t'=0$ では半充填の $E_F=0$ とファン・ホーヴ特異点が一致する．\n\n(3) $E(\\boldsymbol k+\\boldsymbol Q)=2t[\\cos k_xa+\\cos k_ya]-4t'\\cos k_xa\\cos k_ya$．足して\n\\[ E(\\boldsymbol k)+E(\\boldsymbol k+\\boldsymbol Q)=-8t'\\cos k_xa\\cos k_ya . \\]\nフェルミ面上 $E(\\boldsymbol k)=E_F$ でも $E(\\boldsymbol k+\\boldsymbol Q)=-E_F-8t'\\cos k_xa\\cos k_ya$ は一般に $E_F$ と異なるので，$\\boldsymbol Q$ で移したフェルミ面はもとと一致しない．ずれは $\\cos k_xa\\cos k_ya$ が大きい $(\\pi/a,0)$ 付近で最大，$(\\pi/2a,\\pi/2a)$ 付近では0で，ネスティングは部分的にのみ残る．"
+   }
+  ],
+  "idea": {
+   "tex": "最近接のみの正方格子は粒子正孔対称性 $E(\\boldsymbol k+\\boldsymbol Q)=-E(\\boldsymbol k)$ で完全ネスティングをもち，次近接ホッピングがこれを破りファン・ホーヴ点を $4t'$ へずらす．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "強束縛模型",
+   "フェルミ面",
+   "ネスティング",
+   "ファン・ホーヴ特異点",
+   "正方格子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-033",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 2,
+  "minutes": 25,
+  "theme": "異方的有効質量での加速度の向きとサイクロトロン振動数",
+  "topic": "異方的有効質量での加速度の向きとサイクロトロン振動数",
+  "statement": {
+   "tex": "結晶中の電子（電荷 $-e$）のバンドが\n\\[\\varepsilon(\\boldsymbol k)=\\frac{\\hbar^2(k_x^2+k_y^2)}{2m_t}+\\frac{\\hbar^2k_z^2}{2m_l}\\]\nで与えられ，準古典運動方程式 $\\hbar\\dot{\\boldsymbol k}=-e(\\boldsymbol E+\\boldsymbol v\\times\\boldsymbol B)$，$\\boldsymbol v=\\hbar^{-1}\\nabla_{\\boldsymbol k}\\varepsilon$ に従うとする．\n\\begin{enumerate}\n\\item 一様電場 $\\boldsymbol E=E(\\sin\\phi,0,\\cos\\phi)$ をかけたとき，電子の加速度と $-\\boldsymbol E$ のなす角 $\\Delta$ を $\\phi$ の関数として求めよ．$m_l=2m_t$ のとき $\\Delta$ が最大となる $\\phi$ と $\\Delta$ の最大値を求めよ．\n\\item 一様磁場 $\\boldsymbol B=B(\\sin\\theta,0,\\cos\\theta)$ のもとで $\\boldsymbol k$ は周期運動する．その角振動数 $\\omega_c(\\theta)$ を求め，$\\theta=0$ と $\\theta=\\pi/2$ の値を書け．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\tan\\Delta=\\dfrac{(r-1)\\tan\\phi}{1+r\\tan^2\\phi}$（$r=m_l/m_t$）；$m_l=2m_t$ で $\\tan\\phi=1/\\sqrt2$（$\\phi\\approx35.3^\\circ$）のとき最大 $\\Delta=\\arctan\\frac{1}{2\\sqrt2}\\approx19.5^\\circ$．\n(2) $\\omega_c=eB\\sqrt{\\dfrac{m_t\\sin^2\\theta+m_l\\cos^2\\theta}{m_t^2m_l}}$；$\\theta=0$ で $eB/m_t$，$\\theta=\\pi/2$ で $eB/\\sqrt{m_tm_l}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $\\boldsymbol v=\\hbar\\,\\mathsf M^{-1}\\boldsymbol k$，$\\mathsf M=\\mathrm{diag}(m_t,m_t,m_l)$．$\\dot{\\boldsymbol v}=\\hbar\\mathsf M^{-1}\\dot{\\boldsymbol k}=-e\\mathsf M^{-1}\\boldsymbol E$ なので，加速度は $-(\\sin\\phi/m_t,0,\\cos\\phi/m_l)$ 方向．$z$ 軸からの角を $\\psi$ とすると $\\tan\\psi=r\\tan\\phi$（$r=m_l/m_t$）．\n\\[\\tan\\Delta=\\tan(\\psi-\\phi)=\\frac{(r-1)\\tan\\phi}{1+r\\tan^2\\phi}.\\]\n$x=\\tan\\phi$ について $x/(1+rx^2)$ は $x=1/\\sqrt r$ で最大値 $1/(2\\sqrt r)$ をとるので $\\tan\\Delta_{\\max}=\\dfrac{r-1}{2\\sqrt r}$．$r=2$ で $\\tan\\phi=1/\\sqrt2$（$\\phi=35.3^\\circ$），$\\tan\\Delta_{\\max}=\\frac{1}{2\\sqrt2}$，$\\Delta_{\\max}=19.5^\\circ$．\n\n\\textbf{(2)} $\\dot{\\boldsymbol k}=-e(\\mathsf M^{-1}\\boldsymbol k)\\times\\boldsymbol B=e\\,\\mathsf B_\\times\\mathsf D\\,\\boldsymbol k$ と線形（$\\mathsf D=\\mathsf M^{-1}=\\mathrm{diag}(\\mu_1,\\mu_2,\\mu_3)$，$\\mathsf B_\\times\\boldsymbol w=\\boldsymbol B\\times\\boldsymbol w$）．行列 $\\mathsf N=e\\mathsf B_\\times\\mathsf D$ のトレースと行列式は $0$（$\\det\\mathsf B_\\times=0$）なので固有値は $0,\\pm i\\omega_c$ で，$\\omega_c^2$ は $\\mathsf N$ の2次主小行列式の和：\n\\[\\mathsf N=e\\begin{pmatrix}0&-B_3\\mu_2&B_2\\mu_3\\\\ B_3\\mu_1&0&-B_1\\mu_3\\\\ -B_2\\mu_1&B_1\\mu_2&0\\end{pmatrix},\\quad \\omega_c^2=e^2\\bigl(B_3^2\\mu_1\\mu_2+B_2^2\\mu_1\\mu_3+B_1^2\\mu_2\\mu_3\\bigr).\\]\n$\\mu_1=\\mu_2=1/m_t$，$\\mu_3=1/m_l$，$B_1=B\\sin\\theta$，$B_2=0$，$B_3=B\\cos\\theta$ を代入して\n\\[\\omega_c^2=e^2B^2\\Bigl(\\frac{\\cos^2\\theta}{m_t^2}+\\frac{\\sin^2\\theta}{m_tm_l}\\Bigr)=e^2B^2\\frac{m_l\\cos^2\\theta+m_t\\sin^2\\theta}{m_t^2m_l}.\\]\n（固有値 0 は $\\boldsymbol k\\cdot\\boldsymbol B$ 方向の保存に対応し，$\\boldsymbol k$ は $\\boldsymbol B$ に垂直な面内の等エネルギー楕円を周回する．）$\\theta=0$：$\\omega_c=eB/m_t$（$xy$ 面内の等方的な円運動）．$\\theta=\\pi/2$：$\\omega_c=eB/\\sqrt{m_tm_l}$（$yz$ 面内の楕円軌道で，2つの質量の幾何平均が効く）．"
+   }
+  ],
+  "idea": {
+   "tex": "有効質量テンソルが異方的だと加速度は電場と平行でなく，サイクロトロン振動数は eB√(b·M b/det M) で磁場の向きに依存する（サイクロトロン共鳴で質量テンソルを測る原理）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "有効質量テンソル",
+   "準古典運動",
+   "サイクロトロン共鳴",
+   "フェルミ面",
+   "異方性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-034",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 2,
+  "minutes": 25,
+  "theme": "N層グラフェンの層間状態と反射ディップ",
+  "topic": "N層グラフェンの層間状態と反射ディップ",
+  "statement": {
+   "tex": "$N$ 層グラフェンの各層の間に1つずつ層間状態 $|j\\rangle$（$j=1,\\dots,N$，エネルギー $\\varepsilon$，真空準位から上向きに測る）があり，隣り合う層間状態だけが $\\langle j|H|j\\pm1\\rangle=-t$（$t>0$）で結合する．低速電子を垂直入射させて反射強度を測ると，固有状態のエネルギーで反射が減る（ディップ）．ディップの深さは固有状態が入射側の層間状態 $|1\\rangle$ にもつ重み $|\\langle1|n\\rangle|^2$ に比例するとする．\n\\begin{enumerate}\n\\item 固有エネルギー $E_n$ と規格化固有ベクトルを求めよ．\n\\item $N=3$ のとき，固有エネルギー，固有ベクトル，各ディップの相対的な深さを求めよ．また $N\\to\\infty$ で固有値が分布する幅を答えよ．\n\\item $N=3$，$\\varepsilon=3.0\\ \\mathrm{eV}$，$t=1.0\\ \\mathrm{eV}$ とする．試料面の法線から $20^\\circ$ 傾けて電子を入射すると，ディップは入射エネルギー何 eV に現れるか．層間状態は面内方向には分散をもたず，面内運動量は保存されるとする．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_n=\\varepsilon-2t\\cos\\dfrac{n\\pi}{N+1}$，$\\langle j|n\\rangle=\\sqrt{\\dfrac2{N+1}}\\sin\\dfrac{jn\\pi}{N+1}$　(2) $E=\\varepsilon-\\sqrt2t,\\ \\varepsilon,\\ \\varepsilon+\\sqrt2t$；固有ベクトル $(1,\\sqrt2,1)/2,\\ (1,0,-1)/\\sqrt2,\\ (1,-\\sqrt2,1)/2$；深さの比 $1:2:1$；幅 $4t$　(3) 約 $1.80,\\ 3.40,\\ 5.00\\ \\mathrm{eV}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $H$ は対角 $\\varepsilon$，副対角 $-t$ の $N\\times N$ 三重対角行列．$\\psi_j=\\sin(jq)$ とおくと内部では $-t(\\psi_{j+1}+\\psi_{j-1})=-2t\\cos q\\,\\psi_j$．端の条件 $\\psi_0=\\psi_{N+1}=0$ より $q=n\\pi/(N+1)$（$n=1,\\dots,N$）．よって $E_n=\\varepsilon-2t\\cos\\frac{n\\pi}{N+1}$，規格化は $\\sum_j\\sin^2(jq)=(N+1)/2$ より係数 $\\sqrt{2/(N+1)}$．\n\n(2) $N=3$：$q=\\pi/4,\\pi/2,3\\pi/4$ より $E=\\varepsilon-\\sqrt2t,\\ \\varepsilon,\\ \\varepsilon+\\sqrt2t$．固有ベクトルは $\\frac{1}{\\sqrt2}(\\sin\\frac{\\pi}4,\\sin\\frac{\\pi}2,\\sin\\frac{3\\pi}4)=(1,\\sqrt2,1)/2$，$(1,0,-1)/\\sqrt2$，$(1,-\\sqrt2,1)/2$．中央の状態は中央の層間状態に重みをもたない．$|\\langle1|n\\rangle|^2=\\tfrac14,\\tfrac12,\\tfrac14$ なので深さの比は $1:2:1$．$N\\to\\infty$ では $E=\\varepsilon-2t\\cos q$ が $[\\varepsilon-2t,\\varepsilon+2t]$ を埋め，幅 $4t$ のバンドになる．\n\n(3) 面内運動量が保存され層間状態は面内に分散しないので，共鳴条件は垂直成分の運動エネルギー $E\\cos^2\\theta=E_n$．$\\cos^220^\\circ=0.8830$ より\n\\[ E=\\frac{E_n}{\\cos^2\\theta}=\\frac{1.586,\\ 3.000,\\ 4.414}{0.8830}\\ \\mathrm{eV}\\approx1.80,\\ 3.40,\\ 5.00\\ \\mathrm{eV}. \\]\n斜入射では全てのディップが高エネルギー側にずれ，間隔も $1/\\cos^2\\theta$ 倍に広がる．"
+   }
+  ],
+  "idea": {
+   "tex": "層間状態の開放端強結合鎖は正弦波の固有状態をもち，入射側の重みがディップの強度比を決める．斜入射では垂直成分のエネルギーだけが共鳴に効く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "強結合模型",
+   "層間状態",
+   "グラフェン",
+   "LEEM",
+   "固有値問題",
+   "斜入射"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "SS-04-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -1069,6 +1486,1463 @@
   }
  },
  {
+  "id": "SS-04-035",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 3,
+  "minutes": 30,
+  "theme": "2サイト系のジョセフソン振動と自己捕獲",
+  "topic": "2サイト系のジョセフソン振動と自己捕獲",
+  "statement": {
+   "tex": "光格子の強束縛近似を2サイトに限った系\n\\[ i\\dot\\psi_1=-\\frac12\\psi_2+\\Lambda|\\psi_1|^2\\psi_1,\\qquad i\\dot\\psi_2=-\\frac12\\psi_1+\\Lambda|\\psi_2|^2\\psi_2 \\]\nを考える（$\\Lambda>0$，$|\\psi_1|^2+|\\psi_2|^2=1$）．$\\psi_j=\\sqrt{\\rho_j}e^{i\\theta_j}$，占有差 $z=\\rho_1-\\rho_2$，位相差 $\\varphi=\\theta_2-\\theta_1$ とする．\n\\begin{enumerate}\n\\item $z,\\varphi$ の運動方程式を導き，それらが $H(z,\\varphi)=\\frac{\\Lambda}{2}z^2-\\sqrt{1-z^2}\\cos\\varphi$ から $\\dot z=-\\partial H/\\partial\\varphi$，$\\dot\\varphi=\\partial H/\\partial z$ の形で得られることを示せ．\n\\item $z=\\varphi=0$ のまわりの微小振動の角振動数を求めよ．\n\\item 初期条件 $z(0)=z_0$（$0<z_0<1$），$\\varphi(0)=0$ から出発したとき，$z$ が一度も $0$ を横切らない（自己捕獲）ための $\\Lambda$ の条件を求めよ．$z_0=0.6$ での臨界値を数値で答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dot z=-\\sqrt{1-z^2}\\sin\\varphi$，$\\dot\\varphi=\\Lambda z+\\dfrac{z}{\\sqrt{1-z^2}}\\cos\\varphi$．　(2) $\\sqrt{1+\\Lambda}$．　(3) $\\Lambda>\\Lambda_c=\\dfrac{2\\left(1+\\sqrt{1-z_0^2}\\right)}{z_0^2}$，$z_0=0.6$ で $\\Lambda_c=10$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dot\\psi_1=\\frac i2\\psi_2-i\\Lambda\\rho_1\\psi_1$ より $\\dot\\rho_1=2\\mathrm{Re}(\\psi_1^*\\dot\\psi_1)=\\mathrm{Re}(i\\psi_1^*\\psi_2)=-\\sqrt{\\rho_1\\rho_2}\\sin\\varphi$．同様に $\\dot\\rho_2=+\\sqrt{\\rho_1\\rho_2}\\sin\\varphi$．$\\sqrt{\\rho_1\\rho_2}=\\frac12\\sqrt{1-z^2}$ なので $\\dot z=-\\sqrt{1-z^2}\\sin\\varphi$．位相は $\\dot\\theta_1=\\mathrm{Im}(\\dot\\psi_1/\\psi_1)=\\frac12\\sqrt{\\rho_2/\\rho_1}\\cos\\varphi-\\Lambda\\rho_1$，$\\dot\\theta_2=\\frac12\\sqrt{\\rho_1/\\rho_2}\\cos\\varphi-\\Lambda\\rho_2$．差をとり $\\rho_{1,2}=(1\\pm z)/2$ を用いると $\\dot\\varphi=\\Lambda z+\\frac{z}{\\sqrt{1-z^2}}\\cos\\varphi$．一方 $H$ から $-\\partial H/\\partial\\varphi=-\\sqrt{1-z^2}\\sin\\varphi$，$\\partial H/\\partial z=\\Lambda z+\\frac{z\\cos\\varphi}{\\sqrt{1-z^2}}$ で一致する．\n(2) 2次まで展開すると $H\\simeq-1+\\frac{1+\\Lambda}{2}z^2+\\frac12\\varphi^2$．$\\dot z=-\\varphi$，$\\dot\\varphi=(1+\\Lambda)z$ より $\\ddot z=-(1+\\Lambda)z$，角振動数 $\\sqrt{1+\\Lambda}$（$\\Lambda=0$ でラビ振動数 $1$ に戻る）．\n(3) $H$ は保存する．軌道が $z=0$ を通るなら，そこで $H=-\\cos\\varphi\\le1$．したがって $H(z_0,0)=\\frac\\Lambda2z_0^2-\\sqrt{1-z_0^2}>1$ ならば $z=0$ に到達できない．よって $\\Lambda>\\Lambda_c=2(1+\\sqrt{1-z_0^2})/z_0^2$．逆に $H<1$ なら位相が回転せずに $z=0$ を横切る振動になる．$z_0=0.6$ では $\\sqrt{1-0.36}=0.8$ より $\\Lambda_c=2\\times1.8/0.36=10$．"
+   }
+  ],
+  "idea": {
+   "tex": "格子模型の最小単位である2サイト系を正準変数 (z,φ) の1自由度系に落とし，エネルギー保存だけから自己捕獲の閾値を求める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ボース・ジョセフソン接合",
+   "自己捕獲",
+   "強束縛近似",
+   "非線形シュレーディンガー方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-036",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 3,
+  "minutes": 30,
+  "theme": "二量化リングと磁束による準位変化",
+  "topic": "二量化リングと磁束による準位変化",
+  "statement": {
+   "tex": "$2M$ 個のサイト $a_1,b_1,a_2,b_2,\\dots,a_M,b_M$ が環状に並んだ 1 電子強束縛模型を考える．ホッピングは $\\langle a_j|H|b_j\\rangle=s$，$\\langle b_j|H|a_{j+1}\\rangle=n$（$a_{M+1}\\equiv a_1$）で，$s>n>0$ は実数，その他の行列要素は $0$．リングを磁束が貫き，ただ 1 本の結合 $b_M\\to a_1$ だけに位相がつくゲージ $\\langle b_M|H|a_1\\rangle=n\\,e^{i\\theta}$ をとる．\n\\begin{enumerate}\n\\item ゲージ変換で位相を全結合に均等に分配し，固有値が\n\\[ E=\\pm\\sqrt{s^2+n^2+2sn\\cos k_j},\\qquad k_j=\\frac{2\\pi j+\\theta}{M}\\ (j=0,\\dots,M-1) \\]\nとなることを示せ．\n\\item $M=3$ とする．負エネルギー帯の最高準位と正エネルギー帯の最低準位の差（ギャップ）を $\\theta\\in[0,2\\pi)$ の関数として最小にする $\\theta$ と，その最小値を求めよ．$\\theta=0$ でのギャップも答えよ．\n\\item $M=3$，$s=2n$ で，スピンを無視した 3 電子が負エネルギー準位を占めるとする．全エネルギーを $\\theta=0$ と $\\theta=\\pi$ で比べ，どちらが低いか答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $\\theta=\\pi$ で最小 $2(s-n)$．$\\theta=0$ で $2\\sqrt{s^2+n^2-sn}$．　(3) $\\theta=0$：$-(3+2\\sqrt3)n\\approx-6.46n$，$\\theta=\\pi$：$-(1+2\\sqrt7)n\\approx-6.29n$．$\\theta=0$ が低い．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $|a_j\\rangle\\to e^{-i(j-1)\\theta/M}|a_j\\rangle$，$|b_j\\rangle\\to e^{-i(j-1)\\theta/M}|b_j\\rangle$ と位相を付け直すと，$s$ 結合の位相は変わらず，各 $n$ 結合に $e^{i\\theta/M}$ が均等につく．すると $T|a_j\\rangle=|a_{j+1}\\rangle$，$T|b_j\\rangle=|b_{j+1}\\rangle$ の並進と $H$ が可換になる．$T^M=1$ より $T$ の固有値は $e^{-2\\pi ij/M}$ で，ブロッホ和 $|a_k\\rangle=\\frac1{\\sqrt M}\\sum_je^{ikj}|a_j\\rangle$（$b$ も同様）をとると\n\\[ H_k=\\begin{pmatrix}0&s+ne^{-ik}\\\\ s+ne^{ik}&0\\end{pmatrix},\\quad k=\\frac{2\\pi j+\\theta}{M}. \\]\n固有値は $\\pm|s+ne^{ik}|=\\pm\\sqrt{s^2+n^2+2sn\\cos k}$．\n\\item ギャップは $2\\min_j|s+ne^{ik_j}|$．$\\cos k_j=-1$，すなわち $k_j=\\pi$ を含むとき最小 $2(s-n)$．$M=3$ で $k_j=\\pi$ となるのは $\\theta=\\pi$（$j=1$）．$s>n$ なのでギャップは閉じない．$\\theta=0$ では $k=0,\\pm2\\pi/3$ で，$\\cos k=-1/2$ の準位から $2\\sqrt{s^2+n^2-sn}$．\n\\item $s=2n$ のとき $E_0(\\theta)=-\\sum_j\\sqrt{5+4\\cos k_j}\\,n$．$\\theta=0$：$k=0,\\pm\\frac{2\\pi}{3}$ で $-(3+\\sqrt3+\\sqrt3)n=-(3+2\\sqrt3)n\\approx-6.46n$．$\\theta=\\pi$：$k=\\pm\\frac\\pi3,\\pi$ で $-(\\sqrt7+\\sqrt7+1)n\\approx-6.29n$．よって $\\theta=0$ の方が低い（奇数個のスピンなしフェルミオンでは磁束ゼロが安定）．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "磁束は並進のブロッホ波数を θ/M だけずらす．k=π が許されるかどうかでギャップと全エネルギーが磁束に周期的に依存する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "強束縛模型",
+   "SSH模型",
+   "並進対称性",
+   "アハラノフ・ボーム",
+   "ブロッホの定理"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-037",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 3,
+  "minutes": 30,
+  "theme": "狭いギャップほど軽い有効質量",
+  "topic": "狭いギャップほど軽い有効質量",
+  "statement": {
+   "tex": "1次元で弱い周期ポテンシャル $V(x)=2U\\cos(2\\pi x/a)$（$U>0$）中の電子を，ブリルアン帯境界 $q=\\pi/a$ 付近で平面波 $|q\\rangle$，$|q-2\\pi/a\\rangle$ の2つだけを取る近似で扱う．$\\varepsilon_0=\\hbar^2\\pi^2/(2ma^2)$，$\\kappa=q-\\pi/a$ とする．\n\\begin{enumerate}\n\\item 2つのバンドのエネルギー $E_\\pm(\\kappa)$ を求めよ．\n\\item $\\kappa=0$ での下のバンドの上端と上のバンドの下端の有効質量 $m^*_\\mp$ を求め，ギャップ $E_g\\ll\\varepsilon_0$ では $|m^*|/m\\approx E_g/(4\\varepsilon_0)$ となることを示せ．\n\\item $a=0.60\\ \\mathrm{nm}$，$E_g=0.20\\ \\mathrm{eV}$ のとき，上のバンドの下端の $m^*/m$ を数値で求めよ（$\\hbar^2/2m=3.81\\ \\mathrm{eV\\,\\mathring{A}^2}$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_\\pm=\\varepsilon_0+\\dfrac{\\hbar^2\\kappa^2}{2m}\\pm\\sqrt{U^2+4\\varepsilon_0\\dfrac{\\hbar^2\\kappa^2}{2m}}$．\n(2) $\\dfrac{m^*_\\pm}{m}=\\dfrac{1}{1\\pm2\\varepsilon_0/U}$．$E_g=2U\\ll\\varepsilon_0$ で $|m^*|/m\\approx U/(2\\varepsilon_0)=E_g/(4\\varepsilon_0)$（下のバンドは負）．\n(3) $\\varepsilon_0\\approx1.04\\ \\mathrm{eV}$，$m^*/m=U/(U+2\\varepsilon_0)\\approx0.046$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $V$ のフーリエ成分は $V_{\\pm2\\pi/a}=U$．2行2列のハミルトニアン\n\\[ \\begin{pmatrix}\\varepsilon(q)&U\\\\U&\\varepsilon(q-2\\pi/a)\\end{pmatrix},\\quad \\varepsilon(k)=\\frac{\\hbar^2k^2}{2m}. \\]\n$q=\\pi/a+\\kappa$ で $\\tfrac12[\\varepsilon(q)+\\varepsilon(q-2\\pi/a)]=\\varepsilon_0+\\tfrac{\\hbar^2\\kappa^2}{2m}$，$\\tfrac12[\\varepsilon(q)-\\varepsilon(q-2\\pi/a)]=\\tfrac{\\hbar^2\\pi\\kappa}{ma}$，その2乗は $4\\varepsilon_0\\cdot\\tfrac{\\hbar^2\\kappa^2}{2m}$．固有値は答えの式．$\\kappa=0$ でギャップ $E_g=2U$．\n(2) $\\epsilon=\\hbar^2\\kappa^2/2m$ について展開：$\\sqrt{U^2+4\\varepsilon_0\\epsilon}\\approx U+\\tfrac{2\\varepsilon_0}{U}\\epsilon$．\n\\[ E_\\pm\\approx\\varepsilon_0\\pm U+\\epsilon\\left(1\\pm\\frac{2\\varepsilon_0}{U}\\right)\\ \\Rightarrow\\ \\frac{m}{m^*_\\pm}=1\\pm\\frac{2\\varepsilon_0}{U}. \\]\n下のバンド上端：$m^*_-=m/(1-2\\varepsilon_0/U)<0$（$U<2\\varepsilon_0$）．$U\\ll\\varepsilon_0$ では $|m^*_\\pm|/m\\approx U/(2\\varepsilon_0)=E_g/(4\\varepsilon_0)$．ギャップが小さいほどバンド端の曲率が大きく，キャリアが軽い（狭ギャップ半導体で有効質量が小さいことの1次元版）．\n(3) $\\varepsilon_0=3.81\\times\\pi^2/36=1.045\\ \\mathrm{eV}$，$U=0.10\\ \\mathrm{eV}$．$m^*_+/m=1/(1+20.9)\\approx0.046$．（下のバンドの上端は $m^*_-/m\\approx-0.050$．）"
+   }
+  ],
+  "idea": {
+   "tex": "ゾーン境界での2波混合から有効質量がギャップに比例して軽くなることを導く（Kane 型関係の1次元版）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ほとんど自由な電子",
+   "有効質量",
+   "バンドギャップ",
+   "ブリルアン帯",
+   "2バンド模型"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-038",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 3,
+  "minutes": 30,
+  "theme": "デルタ関数列のバンドギャップが等幅になること",
+  "topic": "デルタ関数列のバンドギャップが等幅になること",
+  "statement": {
+   "tex": "1次元で周期 $a$ ごとに同じ偶関数型の局在ポテンシャル（散乱体）が並んだ系を考える．エネルギー $E=\\hbar^2k^2/2m$ で散乱体1個の透過振幅を $t=|t|e^{i\\delta}$，反射振幅を $r$ とすると（$|t|^2+|r|^2=1$），ブロッホ波数 $K$ は\n\\[ \\cos Ka=\\frac{\\cos(ka+\\delta)}{|t|} \\]\nで決まることが知られている．これを用いてよい．\n\\begin{enumerate}\n\\item 散乱体が弱く $|r|\\ll1$ のとき，$ka+\\delta\\approx n\\pi$ 付近に生じる第 $n$ ギャップのエネルギー幅が $\\Delta E_n\\approx\\dfrac{2\\pi n\\hbar^2|r(k_n)|}{ma^2}$（$k_n=n\\pi/a$）となることを示せ（$\\delta$ の $k$ 依存性は無視してよい）．\n\\item 散乱体が $V(x)=\\alpha\\delta(x)$（$\\alpha>0$）のとき，$t=1/(1+i\\beta)$，$\\beta=m\\alpha/\\hbar^2k$ を導き，弱い極限で $\\Delta E_n\\approx2\\alpha/a$ がすべての $n$ で等しいことを示せ．この結果をポテンシャルのフーリエ成分で解釈せよ．\n\\item (2) の系の厳密な関係 $\\cos Ka=\\cos ka+\\dfrac{m\\alpha a}{\\hbar^2}\\dfrac{\\sin ka}{ka}$ を (2) の $t$ から導き，自由粒子のエネルギー $E_n^{(0)}=\\dfrac{n^2\\pi^2\\hbar^2}{2ma^2}$ は $\\alpha$ によらず厳密にバンド端であり，しかも第 $n$ ギャップの下端であることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Delta E_n\\approx\\dfrac{2\\pi n\\hbar^2|r(k_n)|}{ma^2}$（解説参照）　(2) $|r|\\approx\\beta$ より $\\Delta E_n\\approx2\\alpha/a$（$n$ によらない）．$V$ のフーリエ成分 $V_G=\\alpha/a$ がすべての $G=2\\pi n/a$ で等しく，ギャップ $2|V_G|$ を与える　(3) $\\cos Ka=\\cos ka+\\beta\\sin ka$；$ka=n\\pi$ で右辺 $=(-1)^n$ となり，その直下は許容帯，直上は禁制帯"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\theta\\equiv ka+\\delta$ とおく．ギャップは $|\\cos\\theta|>|t|$ の領域．$\\theta=n\\pi+\\epsilon$ で $|\\cos\\theta|\\approx1-\\epsilon^2/2$，$|t|=\\sqrt{1-|r|^2}\\approx1-|r|^2/2$ なので，ギャップは $|\\epsilon|<|r|$，すなわち $\\Delta(ka)=2|r|$，$\\Delta k=2|r|/a$．よって\n\\[ \\Delta E_n=\\frac{\\hbar^2k_n}{m}\\Delta k=\\frac{\\hbar^2}{m}\\frac{n\\pi}{a}\\frac{2|r|}{a}=\\frac{2\\pi n\\hbar^2|r(k_n)|}{ma^2}. \\]\n(2) $x<0$ で $e^{ikx}+re^{-ikx}$，$x>0$ で $te^{ikx}$．連続性 $1+r=t$，微分の飛び $\\psi'(0^+)-\\psi'(0^-)=\\frac{2m\\alpha}{\\hbar^2}\\psi(0)$ より $ik(t-1+r)=\\frac{2m\\alpha}{\\hbar^2}t$．$r=t-1$ を代入して $2ik(t-1)=\\frac{2m\\alpha}{\\hbar^2}t$，$t=\\dfrac1{1+i\\beta}$，$r=\\dfrac{-i\\beta}{1+i\\beta}$，$|r|=\\beta/\\sqrt{1+\\beta^2}\\approx\\beta$．\n$k_n=n\\pi/a$ で $|r|\\approx\\dfrac{m\\alpha a}{\\hbar^2n\\pi}$ を (1) に代入すると\n\\[ \\Delta E_n\\approx\\frac{2\\pi n\\hbar^2}{ma^2}\\cdot\\frac{m\\alpha a}{n\\pi\\hbar^2}=\\frac{2\\alpha}{a}. \\]\n$n$ に依存しない．ほぼ自由な電子の近似ではギャップは $2|V_G|$ で，$V(x)=\\alpha\\sum_j\\delta(x-ja)$ のフーリエ成分は $V_G=\\frac1a\\int_0^aV e^{-iGx}dx=\\alpha/a$ がすべての逆格子ベクトルで同じなので，全ギャップが等幅になる．\n(3) $|t|=1/\\sqrt{1+\\beta^2}$，$\\delta=-\\arctan\\beta$，$\\cos\\delta=1/\\sqrt{1+\\beta^2}$，$\\sin\\delta=-\\beta/\\sqrt{1+\\beta^2}$．\n\\[ \\frac{\\cos(ka+\\delta)}{|t|}=\\sqrt{1+\\beta^2}\\,\\frac{\\cos ka+\\beta\\sin ka}{\\sqrt{1+\\beta^2}}=\\cos ka+\\beta\\sin ka, \\]\n$\\beta=\\frac{m\\alpha a}{\\hbar^2}\\frac1{ka}$ で与式．$f(ka)\\equiv$ 右辺とおく．$ka=n\\pi$ では $\\sin ka=0$ で $f=(-1)^n$（$|\\cos Ka|=1$）なのでバンド端．$ka=n\\pi\\mp\\epsilon$（$\\epsilon>0$ 小）で $\\cos ka\\approx(-1)^n(1-\\epsilon^2/2)$，$\\sin ka\\approx\\mp(-1)^n\\epsilon$ だから\n\\[ |f|\\approx1-\\frac{\\epsilon^2}2\\mp\\frac{m\\alpha a}{\\hbar^2n\\pi}\\epsilon. \\]\n下側（$-$符号の上段）では $|f|<1$ で許容，上側では $\\epsilon$ が小さい範囲で $|f|>1$ となり禁制．したがって $E_n^{(0)}$ は第 $n$ ギャップの下端（第 $n$ バンドの上端）で，ギャップは $E_n^{(0)}$ から上に約 $2\\alpha/a$ 広がる．（$\\alpha<0$ なら上下が入れ替わる．）"
+   }
+  ],
+  "idea": {
+   "tex": "一般の周期散乱体の分散関係から弱散乱のギャップは $|r|$ に比例し，デルタ列では $|r|\\propto1/k$ と $k_n\\propto n$ が打ち消し合って全ギャップが $2\\alpha/a$ に揃う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "クローニッヒ・ペニー模型",
+   "バンドギャップ",
+   "ブロッホ定理",
+   "ほぼ自由な電子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-039",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 3,
+  "minutes": 30,
+  "theme": "弱い周期ポテンシャルのギャップと消失",
+  "topic": "弱い周期ポテンシャルのギャップと消失",
+  "statement": {
+   "tex": "周期 $a$ の1次元周期ポテンシャル $U(x)=\\sum_{n=-\\infty}^{\\infty}v(x-na)$ 中の質量 $m$ の粒子を考える．$v(x)$ は偶関数で，$|x|\\ge a/2$ では $v=0$ とする．エネルギー $E=\\hbar^2k^2/2m$ に対し，単一障壁 $v$ の透過振幅を $t=|t|e^{i\\delta}$，反射振幅を $r$（$|t|^2+|r|^2=1$）とすると，Bloch 波数 $K$ は\n\\[ \\cos Ka=\\frac{\\cos(ka+\\delta)}{|t|} \\]\nで決まる（この関係は用いてよい）．\n\\begin{enumerate}\n\\item 障壁が弱く $|r|\\ll1$，$\\delta\\approx0$ とする．$ka\\approx n\\pi$（$n=1,2,\\dots$）付近の禁止帯の $k$ 方向の幅 $\\Delta k$ を $|r|$ の最低次で求め，エネルギーギャップ $\\Delta E_n$ を表せ．\n\\item 1次の Born 近似では $|r|=\\dfrac{m}{\\hbar^2k}\\,|\\tilde v(2k)|$，$\\tilde v(q)=\\int_{-\\infty}^{\\infty}v(x)e^{-iqx}\\,dx$ である．$\\Delta E_n$ が $\\hbar,m$ によらず $\\tilde v$ と $a$ だけで書けることを示し，$U$ のフーリエ係数 $U_G=\\frac1a\\int_0^aU(x)e^{-iGx}dx$ を用いて書き直せ．\n\\item $v(x)=V_0$（$|x|<b/2$），$v(x)=0$（それ以外）で $b=a/3$ のとき，$n=1,2,3$ のギャップを $V_0$ の1次で求めよ．$n=3$ のギャップについて何が言えるか，その理由も述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Delta k=2|r|/a$，$\\Delta E_n=\\dfrac{\\hbar^2k_n}{m}\\dfrac{2|r|}{a}$（$k_n=n\\pi/a$）．　(2) $\\Delta E_n=\\dfrac{2}{a}|\\tilde v(2\\pi n/a)|=2|U_{G_n}|$，$G_n=2\\pi n/a$．　(3) $\\Delta E_1=\\dfrac{\\sqrt3}{\\pi}V_0$，$\\Delta E_2=\\dfrac{\\sqrt3}{2\\pi}V_0$，$\\Delta E_3=0$（$V_0$ の1次では閉じ，$O(V_0^2)$ でのみ開く）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $ka+\\delta=n\\pi+\\epsilon$ とおくと $|\\cos(ka+\\delta)|\\simeq1-\\epsilon^2/2$．一方 $|t|=\\sqrt{1-|r|^2}\\simeq1-|r|^2/2$．$|\\cos Ka|\\le1$ が破れる（禁止帯）条件は $|\\cos(ka+\\delta)|>|t|$，すなわち $|\\epsilon|<|r|$．よって $ka$ の幅は $2|r|$，$\\Delta k=2|r|/a$．$\\delta\\approx0$ なので中心は $k_n=n\\pi/a$ で，\n\\[ \\Delta E_n=\\frac{dE}{dk}\\Delta k=\\frac{\\hbar^2k_n}{m}\\frac{2|r|}{a}. \\]\n(2) Born 近似の $|r|$ を代入すると\n\\[ \\Delta E_n=\\frac{\\hbar^2k_n}{m}\\frac{2}{a}\\frac{m}{\\hbar^2k_n}|\\tilde v(2k_n)|=\\frac2a|\\tilde v(2k_n)|. \\]\n$2k_n=2\\pi n/a=G_n$（逆格子ベクトル）であり，1周期にちょうど1個の障壁が入るので $U_{G}=\\tilde v(G)/a$．したがって $\\Delta E_n=2|U_{G_n}|$ で，ほとんど自由な電子近似のギャップ公式と一致する．\n(3) $\\tilde v(G)=\\int_{-b/2}^{b/2}V_0e^{-iGx}dx=\\dfrac{2V_0\\sin(Gb/2)}{G}$．$G_nb/2=n\\pi/3$ なので\n\\[ \\Delta E_n=\\frac{2}{a}\\cdot\\frac{2V_0\\sin(n\\pi/3)}{2\\pi n/a}=\\frac{2V_0}{n\\pi}\\sin\\frac{n\\pi}{3}. \\]\n$n=1$：$\\sqrt3V_0/\\pi\\approx0.551V_0$，$n=2$：$\\sqrt3V_0/(2\\pi)\\approx0.276V_0$，$n=3$：$\\sin\\pi=0$ で1次のギャップは消える．理由：障壁幅が周期の $1/3$ なので $U(x)$ の第3フーリエ成分が厳密に0であり，バンド端の2つの定在波 $\\cos(3\\pi x/a)$，$\\sin(3\\pi x/a)$ が感じる平均ポテンシャルが等しい．ギャップは $V_0$ の2次（$U_{G_1}U_{G_2}$ を経る2段散乱）でのみ開き，非常に小さい．"
+   }
+  ],
+  "idea": {
+   "tex": "cos Ka=cos(ka+δ)/|t| の弱障壁極限がギャップ=2|U_G| を与え，障壁幅が周期の有理数倍だと特定のギャップが1次で消える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Bloch定理",
+   "Kronig-Penney",
+   "バンドギャップ",
+   "Born近似",
+   "ほとんど自由な電子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-040",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 3,
+  "minutes": 30,
+  "theme": "弱い周期ポテンシャルの2次ギャップ",
+  "topic": "弱い周期ポテンシャルの2次ギャップ",
+  "statement": {
+   "tex": "1次元で質量 $m$ の電子が弱い周期ポテンシャル $V(x)=V_0\\cos(2\\pi x/a)$ の中にある．$G=2\\pi/a$ とおく．\n\\begin{enumerate}\n\\item ほぼ自由な電子の近似が成り立つ条件を述べ，$k=\\pi/a$ での第1・第2バンド間のギャップを $V_0$ の1次で求めよ．\n\\item $k=0$ での第2・第3バンド間のギャップは $V_0$ の1次では $0$ であることを示し，$V_0$ の2次の摂動で求めよ．\n\\item $k=0$ の第2バンドの状態は $\\cos Gx$ 型か $\\sin Gx$ 型か．$V_0$ の符号によって変わるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $|V_0|\\ll\\hbar^2\\pi^2/(2ma^2)$，ギャップ $|V_0|$\n(2) $E_g=\\frac{mV_0^2}{\\hbar^2G^2}=\\frac{mV_0^2a^2}{4\\pi^2\\hbar^2}$\n(3) $\\sin Gx$ 型．$V_0$ の符号によらない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "平面波 $|k\\rangle$ の基底で $V$ の行列要素は $\\langle k+G|V|k\\rangle=\\langle k-G|V|k\\rangle=V_0/2$ のみ（$\\pm G$ 以外の成分は $0$）．$E^0_k=\\hbar^2k^2/2m$．\n\n(1) ほぼ自由な電子の近似は，ポテンシャルが縮退点で結合する自由電子のエネルギー間隔より十分小さいとき成り立つ：$|V_0|\\ll\\hbar^2(\\pi/a)^2/2m$．$k=\\pi/a$ では $|\\pi/a\\rangle$ と $|-\\pi/a\\rangle$ が縮退し，$V_0/2$ で直接結合するので，$2\\times2$ 行列の固有値は $E^0\\pm|V_0|/2$，ギャップ $|V_0|$．\n\n(2) $k=0$ では第2・第3バンドは $|+G\\rangle,|-G\\rangle$（エネルギー $E_G=\\hbar^2G^2/2m$）に由来する．両者の運動量差は $2G$ であり，$V$ に $2G$ 成分がないので1次の結合は $0$，ギャップも1次では $0$．2次の有効ハミルトニアン\n\\[ (H_{\\rm eff})_{ij}=E_G\\delta_{ij}+\\sum_{l}\\frac{V_{il}V_{lj}}{E_G-E_l} \\]\nを考える．非対角要素は中間状態 $|0\\rangle$（$E_0=0$）を経由するもののみで\n\\[ (H_{\\rm eff})_{+G,-G}=\\frac{(V_0/2)^2}{E_G}=\\frac{V_0^2}{4E_G}. \\]\n対角要素は $|0\\rangle$ と $|\\pm2G\\rangle$（$E=4E_G$）を経由して，両状態に等しく $\\frac{V_0^2}{4}(\\frac1{E_G}-\\frac1{3E_G})$ だけずれるのでギャップには寄与しない．固有値の差は\n\\[ E_g=2\\cdot\\frac{V_0^2}{4E_G}=\\frac{V_0^2}{2E_G}=\\frac{mV_0^2}{\\hbar^2G^2}=\\frac{mV_0^2a^2}{4\\pi^2\\hbar^2}. \\]\n\n(3) 非対角要素 $V_0^2/(4E_G)$ は $V_0$ の符号によらず正なので，対称な組合せ $(|G\\rangle+|-G\\rangle)/\\sqrt2\\propto\\cos Gx$ が高いエネルギー（第3バンド），反対称な組合せ $\\propto\\sin Gx$ が低いエネルギー（第2バンド）になる．これは $V_0$ の符号によらない（1次のギャップでは $V_0$ の符号で上下が入れ替わるのと対照的）．"
+   }
+  ],
+  "idea": {
+   "tex": "単一フーリエ成分のポテンシャルでは高次ギャップは2次摂動で初めて開き、その有効結合はV0²に比例するため、状態の対称性がV0の符号によらず決まる。"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ほぼ自由な電子",
+   "バンドギャップ",
+   "2次摂動",
+   "マシュー方程式",
+   "ブリルアンゾーン"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-041",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 3,
+  "minutes": 30,
+  "theme": "2次元ブロッホ振動と横ドリフト",
+  "topic": "2次元ブロッホ振動と横ドリフト",
+  "statement": {
+   "tex": "格子定数 $a$ の正方格子上の強束縛バンド $\\varepsilon(\\boldsymbol k)=-2J(\\cos k_xa+\\cos k_ya)$（$J>0$）にある電子に，面内の一様な静的な力 $\\boldsymbol F=(F_x,F_y)$ がはたらく．準古典運動方程式 $\\hbar\\dot{\\boldsymbol k}=\\boldsymbol F$，$\\dot{\\boldsymbol r}=\\hbar^{-1}\\nabla_{\\boldsymbol k}\\varepsilon$ に従うとし，$t=0$ で $\\boldsymbol r=0$，$\\boldsymbol k=(\\pi/2a,\\,0)$ とする．\n\\begin{enumerate}\n\\item $F_x\\neq0$，$F_y\\neq0$ のとき $x(t)$，$y(t)$ を求めよ．\n\\item $\\boldsymbol F=(0,F)$（$F>0$）のとき $x(t)$，$y(t)$ を求めよ．\n\\item $\\boldsymbol F=F(\\sin\\varphi,\\cos\\varphi)$，$0<\\varphi\\ll1$ のとき，$x$ 方向の最大変位と振動周期を求め，$\\varphi\\to0$ で (2) と整合することを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $x=\\frac{2J}{F_x}\\sin\\frac{F_xat}{\\hbar}$，$y=\\frac{2J}{F_y}\\left(1-\\cos\\frac{F_yat}{\\hbar}\\right)$\n(2) $x=\\frac{2Ja}{\\hbar}t$（等速ドリフト），$y=\\frac{2J}{F}\\left(1-\\cos\\frac{Fat}{\\hbar}\\right)$\n(3) 最大変位 $\\frac{2J}{F\\sin\\varphi}$，周期 $\\frac{2\\pi\\hbar}{Fa\\sin\\varphi}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 分散は $\\varepsilon=\\varepsilon_x(k_x)+\\varepsilon_y(k_y)$，$\\varepsilon_x=-2J\\cos k_xa$ と分離する．$k_x(t)=k_{x0}+F_xt/\\hbar$ より\n\\[ \\dot x=\\frac1\\hbar\\frac{d\\varepsilon_x}{dk_x}=\\frac{1}{F_x}\\frac{d\\varepsilon_x(k_x(t))}{dt}\\ \\Rightarrow\\ x(t)=\\frac{\\varepsilon_x(k_x(t))-\\varepsilon_x(k_{x0})}{F_x}. \\]\n（各方向ごとのエネルギー保存．）$k_{x0}=\\pi/2a$ なので $\\varepsilon_x(k_x(t))=-2J\\cos(\\pi/2+F_xat/\\hbar)=2J\\sin(F_xat/\\hbar)$，$\\varepsilon_x(k_{x0})=0$．同様に $k_{y0}=0$ で $\\varepsilon_y(0)=-2J$．よって\n\\[ x=\\frac{2J}{F_x}\\sin\\frac{F_xat}{\\hbar},\\qquad y=\\frac{2J}{F_y}\\left(1-\\cos\\frac{F_yat}{\\hbar}\\right). \\]\n両方向とも有界な振動（ブロッホ振動）である．\n\n(2) $F_x=0$ では $k_x=\\pi/2a$ のまま変わらず，$\\dot x=\\frac{2Ja}{\\hbar}\\sin(k_xa)=\\frac{2Ja}{\\hbar}$ で一定．よって $x=\\frac{2Ja}{\\hbar}t$ と力に垂直な方向に等速でドリフトし，$y$ は (1) と同じく $y=\\frac{2J}{F}(1-\\cos\\frac{Fat}{\\hbar})$ で振動する．\n\n(3) $F_x=F\\sin\\varphi$ を (1) に代入して $x=\\frac{2J}{F\\sin\\varphi}\\sin\\frac{Fa\\sin\\varphi\\,t}{\\hbar}$．最大変位 $2J/(F\\sin\\varphi)$，周期 $2\\pi\\hbar/(Fa\\sin\\varphi)$ で，$\\varphi\\to0$ でともに発散する．$t\\ll\\hbar/(Fa\\sin\\varphi)$ では $\\sin z\\simeq z$ より $x\\simeq\\frac{2Ja}{\\hbar}t$ となり (2) のドリフトに一致する．すなわち横ドリフトは周期が発散した極限のブロッホ振動である．"
+   }
+  ],
+  "idea": {
+   "tex": "分離可能な2次元バンドでは各方向でエネルギー保存が成り立ち、力が格子軸に平行になると垂直方向の振動の周期と振幅が発散して等速ドリフトになる。"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ブロッホ振動",
+   "強束縛模型",
+   "準古典運動",
+   "群速度",
+   "ワニエ-シュタルク"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-042",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 3,
+  "minutes": 35,
+  "theme": "引力的δ関数列の束縛バンド",
+  "topic": "引力的δ関数列の束縛バンド",
+  "statement": {
+   "tex": "1次元で質量 $m$ の粒子が引力的な周期ポテンシャル $V(x)=-\\lambda\\sum_{n}\\delta(x-na)$（$\\lambda>0$）の中にある．$\\kappa_0=m\\lambda/\\hbar^2$ とおく．\n\\begin{enumerate}\n\\item エネルギー $E=-\\hbar^2\\kappa^2/2m<0$（$\\kappa>0$）のブロッホ状態（波数 $k$）が存在する条件が\n\\[ \\cos ka=\\cosh\\kappa a-\\frac{\\kappa_0}{\\kappa}\\sinh\\kappa a \\]\nであることを示せ．\n\\item $\\kappa_0a\\gg1$ のとき，最低バンドが $E(k)\\simeq E_0-2t\\cos ka$ と書けることを示し，$E_0$ と $t$ を求めよ．\n\\item 最低バンド全体が $E<0$ にあるための $\\lambda$ の条件を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）\n(2) $E_0=-\\frac{\\hbar^2\\kappa_0^2}{2m}$，$t=\\frac{\\hbar^2\\kappa_0^2}{m}e^{-\\kappa_0a}=2|E_0|e^{-\\kappa_0a}$\n(3) $\\kappa_0a>2$，すなわち $\\lambda>\\frac{2\\hbar^2}{ma}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $0<x<a$ で $\\psi=Ae^{\\kappa x}+Be^{-\\kappa x}$．ブロッホ条件 $\\psi(x+a)=e^{ika}\\psi(x)$ より $-a<x<0$ では $\\psi(x)=e^{-ika}(Ae^{\\kappa(x+a)}+Be^{-\\kappa(x+a)})$．$x=0$ での接続条件は，$\\psi$ の連続性\n\\[ A+B=e^{-ika}(Ae^{\\kappa a}+Be^{-\\kappa a}) \\]\nと，シュレーディンガー方程式を積分して得られる微分の跳び $\\psi'(0^+)-\\psi'(0^-)=-2\\kappa_0\\psi(0)$：\n\\[ \\kappa(A-B)-e^{-ika}\\kappa(Ae^{\\kappa a}-Be^{-\\kappa a})=-2\\kappa_0(A+B). \\]\n$(A,B)$ の係数行列の行列式を計算すると $-4\\kappa e^{-ika}\\bigl[\\cos ka-\\cosh\\kappa a+\\frac{\\kappa_0}{\\kappa}\\sinh\\kappa a\\bigr]$ に比例し，これが $0$ となる条件が求める式．\n\n(2) 右辺を $f(\\kappa)$ とすると，$\\kappa a\\gg1$ で $f\\simeq\\frac{e^{\\kappa a}}{2}\\left(1-\\frac{\\kappa_0}{\\kappa}\\right)+\\frac{e^{-\\kappa a}}{2}\\left(1+\\frac{\\kappa_0}{\\kappa}\\right)$．$|\\cos ka|\\le1$ を満たすには $\\kappa\\simeq\\kappa_0$ でなければならない．$\\kappa=\\kappa_0+\\delta$ とおくと $1-\\kappa_0/\\kappa\\simeq\\delta/\\kappa_0$ なので\n\\[ \\frac{e^{\\kappa_0a}}{2}\\frac{\\delta}{\\kappa_0}+e^{-\\kappa_0a}\\simeq\\cos ka\\ \\Rightarrow\\ \\delta\\simeq2\\kappa_0e^{-\\kappa_0a}\\cos ka \\]\n（$e^{-2\\kappa_0a}$ の項は無視）．$E=-\\frac{\\hbar^2\\kappa^2}{2m}\\simeq-\\frac{\\hbar^2\\kappa_0^2}{2m}-\\frac{\\hbar^2\\kappa_0\\delta}{m}$ より\n\\[ E(k)\\simeq E_0-\\frac{2\\hbar^2\\kappa_0^2}{m}e^{-\\kappa_0a}\\cos ka,\\quad E_0=-\\frac{\\hbar^2\\kappa_0^2}{2m},\\quad t=\\frac{\\hbar^2\\kappa_0^2}{m}e^{-\\kappa_0a}=2|E_0|e^{-\\kappa_0a}. \\]\n$E_0$ は孤立した1個のδ関数井戸の束縛エネルギーで，$t$ は隣の井戸との波動関数の重なり $e^{-\\kappa_0a}$ に比例する跳び移り積分である．\n\n(3) 最低バンドの頂上は $k=\\pi/a$（$\\cos ka=-1$）．頂上がちょうど $E=0$（$\\kappa\\to0$）に達するとき，$f(\\kappa)\\to1-\\kappa_0a$ が $-1$ に等しいので $\\kappa_0a=2$．$\\kappa_0a>2$ なら $\\kappa\\to0$ で $f<-1$ となり，$\\cos ka=-1$ の解は $\\kappa>0$（$E<0$）にある．よって条件は $\\kappa_0a>2$，すなわち $\\lambda>2\\hbar^2/(ma)$．"
+   }
+  ],
+  "idea": {
+   "tex": "引力的なδ関数列ではクローニッヒ-ペニー条件の解析接続から束縛バンドが得られ、強結合極限で跳び移り積分がe^{-κ0 a}となる強束縛バンドに一致する。"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "クローニッヒ-ペニー模型",
+   "δ関数ポテンシャル",
+   "強束縛近似",
+   "束縛状態",
+   "バンド構造"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-043",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 3,
+  "minutes": 35,
+  "theme": "異方的ハニカム格子のディラック点の合体",
+  "topic": "異方的ハニカム格子のディラック点の合体",
+  "statement": {
+   "tex": "ハニカム格子を「れんが積み」の正方格子（格子定数 $1$）に変形し，各単位胞 $\\boldsymbol{i}=(i_x,i_y)$ に副格子 A, B を1つずつ置く．単位胞内の A–B 結合のホッピングを $t$，$\\boldsymbol{i}$ の B と $\\boldsymbol{i}+\\hat{x}$ の A，および $\\boldsymbol{i}$ の B と $\\boldsymbol{i}+\\hat{y}$ の A を結ぶ結合のホッピングをともに $t'$ とする（$t,t'>0$）．ブロッホ表示ではハミルトニアンは\n\\[ H(\\boldsymbol{k})=\\begin{pmatrix}0& f(\\boldsymbol{k})\\\\ f^*(\\boldsymbol{k})&0\\end{pmatrix},\\qquad f(\\boldsymbol{k})=t+t'\\left(e^{-ik_x}+e^{-ik_y}\\right) \\]\nで与えられ，エネルギーは $\\varepsilon_\\pm=\\pm|f(\\boldsymbol{k})|$ である．一軸性の歪みにより $t$ を $t'$ に対して大きくしていく状況を考える．\n\\begin{enumerate}\n\\item 2つのバンドが接する点（ディラック点）がブリルアン帯 $-\\pi<k_x,k_y\\le\\pi$ に存在するための $t/t'$ の条件と，その位置を求めよ．\n\\item $t=2t'$ のとき，ディラック点は1点 $\\boldsymbol{K}_0$ に合体する．$\\boldsymbol{K}_0$ を求め，$\\boldsymbol{q}=\\boldsymbol{k}-\\boldsymbol{K}_0$ を $q_\\pm=(q_x\\pm q_y)/\\sqrt2$ で表したとき，上のバンドの分散が $\\varepsilon_+\\simeq\\sqrt{a^2q_+^2+b^2q_-^4}$ の形になることを示し，$a,b$ を $t'$ で表せ（$q_+$ 方向には線形，$q_-$ 方向には2次という「半ディラック」分散）．\n\\item 2の分散を用いて，$t=2t'$ のときの上のバンドの単位面積あたり状態密度 $g(\\varepsilon)$（$0<\\varepsilon\\ll t'$，スピンは考えない）を求め，$\\varepsilon$ のべきを答えよ．係数は $I=\\int_{-1}^{1}\\sqrt{1-u^4}\\,du\\approx1.748$ を用いて表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $t\\le2t'$ のとき，$\\boldsymbol{k}=\\pm(\\kappa,-\\kappa)$，$\\kappa=\\arccos(-t/2t')$．　(2) $\\boldsymbol{K}_0=(\\pi,\\pi)$，$a=\\sqrt2\\,t'$，$b=t'/2$．　(3) $g(\\varepsilon)=\\dfrac{3I}{4\\pi^2}\\dfrac{\\varepsilon^{1/2}}{t'^{3/2}}\\propto\\varepsilon^{1/2}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $f=0$ の実部・虚部から\n\\[ t+t'(\\cos k_x+\\cos k_y)=0,\\qquad \\sin k_x+\\sin k_y=0. \\]\n第2式より $k_y=-k_x$ または $k_y=\\pi+k_x$．後者では $\\cos k_x+\\cos k_y=0$ となり第1式が $t=0$ を要求するので不適．前者では $2t'\\cos k_x=-t$，すなわち $\\cos k_x=-t/2t'$．実数解が存在する条件は $t\\le2t'$ で，接点は $\\boldsymbol{k}=\\pm(\\kappa,-\\kappa)$，$\\kappa=\\arccos(-t/2t')$．$t=t'$ なら $\\kappa=2\\pi/3$ で等方的グラフェンのディラック点に一致する．$t\\to2t'$ で $\\kappa\\to\\pi$ となり，2点は $(\\pi,-\\pi)\\equiv(\\pi,\\pi)$ で合体する．$t>2t'$ ではギャップが開く．\n\n(2) $\\boldsymbol{K}_0=(\\pi,\\pi)$ とし $e^{-i(\\pi+q)}=-e^{-iq}=-(1-iq-q^2/2+\\cdots)$ を用いると\n\\[ f=2t'-t'\\left(2-i(q_x+q_y)-\\tfrac12(q_x^2+q_y^2)\\right)+\\cdots=t'\\left[i(q_x+q_y)+\\tfrac12(q_x^2+q_y^2)\\right]+\\cdots. \\]\n$q_x+q_y=\\sqrt2q_+$，$q_x^2+q_y^2=q_+^2+q_-^2$ だから，各方向の最低次を残すと\n\\[ |f|^2\\simeq 2t'^2q_+^2+\\tfrac{t'^2}{4}q_-^4 \\]\n（$q_+^2$ の実部への寄与は $q_+$ について高次）．よって $a=\\sqrt2t'$，$b=t'/2$．$q_-$ 方向は有効質量 $\\hbar^2/m^*=t'$（格子定数1）の2次分散である．\n\n(3) $\\varepsilon_+<\\varepsilon$ を満たす領域の面積は，$|q_+|<\\sqrt{\\varepsilon^2-t'^2q_-^4/4}/(\\sqrt2t')$ より\n\\[ A(\\varepsilon)=\\int dq_-\\,\\frac{2}{\\sqrt2t'}\\sqrt{\\varepsilon^2-\\tfrac{t'^2}{4}q_-^4}. \\]\n$q_-=\\sqrt{2\\varepsilon/t'}\\,u$ と置くと $t'^2q_-^4/4=\\varepsilon^2u^4$ となり\n\\[ A(\\varepsilon)=\\sqrt{\\frac{2\\varepsilon}{t'}}\\cdot\\frac{2\\varepsilon}{\\sqrt2t'}\\,I=2I\\left(\\frac{\\varepsilon}{t'}\\right)^{3/2}. \\]\n単位面積あたりの状態数は $N(\\varepsilon)=A/(2\\pi)^2$ なので\n\\[ g(\\varepsilon)=\\frac{dN}{d\\varepsilon}=\\frac{3I}{4\\pi^2}\\frac{\\varepsilon^{1/2}}{t'^{3/2}}. \\]\nディラック点（$g\\propto\\varepsilon$）と2次元自由電子（$g=$一定）の中間のべき $\\varepsilon^{1/2}$ になる．"
+   }
+  ],
+  "idea": {
+   "tex": "異方的ホッピングでディラック点が移動・合体し，合体点では一方向線形・他方向2次の半ディラック分散が現れ状態密度のべきが変わる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "グラフェン",
+   "タイトバインディング",
+   "ディラック点",
+   "半ディラック",
+   "状態密度",
+   "リフシッツ転移"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-044",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 3,
+  "minutes": 35,
+  "theme": "多重縮退点のほぼ自由電子バンドと逆問題",
+  "topic": "多重縮退点のほぼ自由電子バンドと逆問題",
+  "statement": {
+   "tex": "立方格子定数 $a$ の fcc 結晶中のほぼ自由な電子を考える．結晶ポテンシャルは反転対称で，そのフーリエ成分は実数である．$\\{111\\}$ 型逆格子ベクトルに対する成分を $U_1$，$\\{200\\}$ 型に対する成分を $U_2$ とし，それ以外は無視する．ブリルアンゾーンの点 W：$\\boldsymbol k_W=\\frac{2\\pi}{a}(1,\\tfrac12,0)$ と点 U：$\\boldsymbol k_U=\\frac{2\\pi}{a}(1,\\tfrac14,\\tfrac14)$ で，自由電子エネルギー $\\varepsilon_W=\\hbar^2k_W^2/2m$，$\\varepsilon_U=\\hbar^2k_U^2/2m$ に縮退している平面波を考える．\n\\begin{enumerate}\n\\item W で縮退している平面波 $e^{i(\\boldsymbol k-\\boldsymbol G)\\cdot\\boldsymbol r}$ の $\\boldsymbol G$ をすべて挙げ，縮退摂動による W でのエネルギー準位を $U_1,U_2$ で表せ．\n\\item ある金属で W の準位を測ったところ，$\\varepsilon_W$ から測って $-0.76\\,\\mathrm{eV}$（2 重縮退），$+0.28\\,\\mathrm{eV}$，$+1.24\\,\\mathrm{eV}$ であった．$U_2$ と $|U_1|$ を決定せよ．$U_1$ の符号はこれらの準位から決まるか．\n\\item U で縮退している平面波を挙げ，U での準位を $U_1,U_2$ で表したうえで，(2) の値を使って $\\varepsilon_U$ から測った準位を数値で予言せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\boldsymbol G=0,\\ \\tfrac{2\\pi}{a}(1,1,1),\\ \\tfrac{2\\pi}{a}(1,1,-1),\\ \\tfrac{2\\pi}{a}(2,0,0)$．準位 $\\varepsilon_W-U_2$（2 重），$\\varepsilon_W+U_2\\pm2U_1$\n(2) $U_2=0.76\\,\\mathrm{eV}$，$|U_1|=0.24\\,\\mathrm{eV}$．$U_1$ の符号は決まらない\n(3) $\\boldsymbol G=0,\\ \\tfrac{2\\pi}{a}(1,1,1),\\ \\tfrac{2\\pi}{a}(2,0,0)$．準位 $\\varepsilon_U-U_2$，$\\varepsilon_U+\\tfrac12U_2\\pm\\tfrac12\\sqrt{U_2^2+8U_1^2}$；数値で $-0.76,\\ -0.13,\\ +0.89\\,\\mathrm{eV}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) fcc の逆格子ベクトルは $\\frac{2\\pi}{a}(n_1,n_2,n_3)$（全奇数か全偶数）．$\\boldsymbol k_W$ を単位 $2\\pi/a$ で $(1,\\tfrac12,0)$，$|\\boldsymbol k_W|^2=\\tfrac54$．$|\\boldsymbol k_W-\\boldsymbol G|^2=\\tfrac54$ となるのは $\\boldsymbol G=(0,0,0),(1,1,1),(1,1,-1),(2,0,0)$（それぞれ $(1,\\tfrac12,0),(0,-\\tfrac12,-1),(0,-\\tfrac12,1),(-1,\\tfrac12,0)$ で長さの 2 乗は $\\tfrac54$）．この順に番号 1〜4 をつけると，行列要素は $\\boldsymbol G_i-\\boldsymbol G_j$ のフーリエ成分：$1\\text{-}2,1\\text{-}3,2\\text{-}4,3\\text{-}4$ は $\\{111\\}$ 型で $U_1$，$1\\text{-}4$ は $(2,0,0)$，$2\\text{-}3$ は $(0,0,2)$ で $U_2$．\n\\[ H-\\varepsilon_W=\\begin{pmatrix}0&U_1&U_1&U_2\\\\U_1&0&U_2&U_1\\\\U_1&U_2&0&U_1\\\\U_2&U_1&U_1&0\\end{pmatrix}. \\]\n固有ベクトル $(1,1,1,1)$：$U_2+2U_1$，$(1,-1,-1,1)$：$U_2-2U_1$，$(1,1,-1,-1)$ と $(1,-1,1,-1)$：どちらも $-U_2$．よって $\\varepsilon=\\varepsilon_W-U_2$（2 重），$\\varepsilon_W+U_2\\pm2U_1$．\n(2) 2 重縮退準位が $-U_2$ なので $U_2=+0.76\\,\\mathrm{eV}$（符号まで決まる）．残り 2 つは $U_2\\pm2U_1=0.76\\pm0.48$ で $+1.24,+0.28$ と一致し $|U_1|=0.24\\,\\mathrm{eV}$．$U_1\\to-U_1$ は 2 つの非縮退準位を入れ替えるだけでスペクトルは不変なので，$U_1$ の符号は準位からは決まらない（波動関数の対称性，例えば $(1,1,1,1)$ 型状態が上か下か，を知れば決まる）．\n(3) $\\boldsymbol k_U=(1,\\tfrac14,\\tfrac14)$，$|\\boldsymbol k_U|^2=\\tfrac98$．$\\boldsymbol G=(1,1,1)$ で $(0,-\\tfrac34,-\\tfrac34)$，$\\boldsymbol G=(2,0,0)$ で $(-1,\\tfrac14,\\tfrac14)$ がいずれも $\\tfrac98$．$(1,1,-1)$ では $(0,-\\tfrac34,\\tfrac54)$，$|\\cdot|^2=\\tfrac{17}{8}$ で縮退しない．3 波の間の差は $(1,1,1)\\to U_1$，$(2,0,0)\\to U_2$，$(1,-1,-1)\\to U_1$ なので\n\\[ H-\\varepsilon_U=\\begin{pmatrix}0&U_1&U_2\\\\U_1&0&U_1\\\\U_2&U_1&0\\end{pmatrix}. \\]\n$(1,0,-1)$ は固有値 $-U_2$．残りは $(1,x,1)$ 型で $U_1x+U_2=\\lambda$，$2U_1=\\lambda x$ より $\\lambda^2-U_2\\lambda-2U_1^2=0$，$\\lambda=\\tfrac12U_2\\pm\\tfrac12\\sqrt{U_2^2+8U_1^2}$．数値は $-0.76$，$0.38\\pm\\tfrac12\\sqrt{0.5776+0.4608}=0.38\\pm0.51$ で $-0.13,\\ +0.89\\,\\mathrm{eV}$．ここでも $U_1$ は 2 乗でしか入らない．"
+   }
+  ],
+  "idea": {
+   "tex": "多数の平面波が縮退する W 点では対称性で固有ベクトルが決まり，2 重縮退準位が U_2 を，分裂幅が |U_1| を直接与えるので，測定から擬ポテンシャルを逆算し別の点 U の準位を予言できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ほぼ自由電子模型",
+   "縮退摂動",
+   "fcc",
+   "W点",
+   "U点",
+   "擬ポテンシャル",
+   "逆問題"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-045",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 3,
+  "minutes": 40,
+  "theme": "空芯擬ポテンシャルとAlのバンドギャップ",
+  "topic": "空芯擬ポテンシャルとAlのバンドギャップ",
+  "statement": {
+   "tex": "fcc 金属 Al（立方格子定数 $a=4.05\\,\\text{\\AA}$，価数 $Z=3$）の伝導電子を，各イオンの空芯擬ポテンシャル\n\\[ v(r)=\\begin{cases}-Ze^2/r & (r>R_c)\\\\ 0 & (r<R_c)\\end{cases} \\]\n（ガウス単位系，$e^2=14.40\\,\\mathrm{eV\\,\\text{\\AA}}$）で扱う．基本単位胞の体積を $\\Omega$ とし，結晶ポテンシャルのフーリエ成分を $U_{\\boldsymbol G}=\\frac1\\Omega\\int v(r)e^{-i\\boldsymbol G\\cdot\\boldsymbol r}d^3r$ とする．\n\\begin{enumerate}\n\\item $U_{\\boldsymbol G}=-\\dfrac{4\\pi Ze^2\\cos(GR_c)}{\\Omega G^2}$ を示せ．$\\{111\\}$ 成分 $U_1$ が消える $R_c$ の最小値を求めよ．\n\\item 伝導電子によるトーマス・フェルミ遮蔽 $U_{\\boldsymbol G}\\to U_{\\boldsymbol G}/(1+k_{\\mathrm{TF}}^2/G^2)$，$k_{\\mathrm{TF}}^2=4k_F/(\\pi a_0)$（$a_0=0.529\\,\\text{\\AA}$）を考慮し，$R_c=0.60\\,\\text{\\AA}$ として $U_1,U_2$（$\\{200\\}$ 成分）を eV で求めよ．さらに L 点，X 点のバンドギャップ，および W 点 $\\frac{2\\pi}{a}(1,\\tfrac12,0)$ の 4 準位（自由電子エネルギー $\\varepsilon_W$ から測る）を求めよ．\n\\item W 点で縮退する平面波を $\\boldsymbol G=0,\\ \\tfrac{2\\pi}{a}(1,1,1),\\ \\tfrac{2\\pi}{a}(1,1,-1),\\ \\tfrac{2\\pi}{a}(2,0,0)$ の順に 1〜4 とする．成分の入れ替え $S_1:(1\\leftrightarrow4,\\,2\\leftrightarrow3)$，$S_2:(1\\leftrightarrow2,\\,3\\leftrightarrow4)$ がハミルトニアン行列と可換であることを示し，4 つの固有状態を $(S_1,S_2)$ の固有値で分類せよ．縮退している 2 状態に共通する量子数は何か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 導出は解説参照．$R_c=\\dfrac{\\pi}{2G_{111}}=\\dfrac{a}{4\\sqrt3}\\approx0.585\\,\\text{\\AA}$\n(2) $U_1\\approx+0.12\\,\\mathrm{eV}$，$U_2\\approx+0.68\\,\\mathrm{eV}$；ギャップ L：$\\approx0.24\\,\\mathrm{eV}$，X：$\\approx1.36\\,\\mathrm{eV}$；W：$-0.68$（2 重），$+0.44$，$+0.91\\,\\mathrm{eV}$\n(3) $(1,1,1,1)$：$(+,+)$，$U_2+2U_1$；$(1,-1,-1,1)$：$(+,-)$，$U_2-2U_1$；$(1,1,-1,-1)$：$(-,+)$ と $(1,-1,1,-1)$：$(-,-)$ が $-U_2$ で縮退．共通の量子数は $S_1=-1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 結晶ポテンシャル $U(\\boldsymbol r)=\\sum_{\\boldsymbol R}v(|\\boldsymbol r-\\boldsymbol R|)$ のフーリエ成分は 1 イオンのフーリエ変換を $\\Omega$ で割ったもの．球対称なので\n\\[ \\int v\\,e^{-i\\boldsymbol q\\cdot\\boldsymbol r}d^3r=\\int_{R_c}^\\infty\\!\\left(-\\frac{Ze^2}{r}\\right)\\frac{4\\pi\\sin qr}{qr}r^2dr=-\\frac{4\\pi Ze^2}{q}\\int_{R_c}^\\infty\\sin(qr)\\,dr=-\\frac{4\\pi Ze^2}{q^2}\\cos(qR_c) \\]\n（収束因子 $e^{-\\eta r}$，$\\eta\\to0$ を付けて評価）．よって $U_{\\boldsymbol G}=-\\frac{4\\pi Ze^2\\cos(GR_c)}{\\Omega G^2}$．芯内の斥力的な相殺のため，$GR_c=\\pi/2$ で成分が消える．$G_{111}=\\frac{2\\pi}{a}\\sqrt3=2.687\\,\\text{\\AA}^{-1}$ より $R_c=\\pi/(2G_{111})=0.585\\,\\text{\\AA}$．与えられた $R_c=0.60\\,\\text{\\AA}$ はこれに非常に近く，$U_1$ が異常に小さくなることが予想される．\n(2) $\\Omega=a^3/4=16.61\\,\\text{\\AA}^3$，$n=3/\\Omega$，$k_F=(3\\pi^2n)^{1/3}=1.749\\,\\text{\\AA}^{-1}$，$k_{\\mathrm{TF}}^2=4k_F/(\\pi a_0)=4.21\\,\\text{\\AA}^{-2}$．遮蔽後 $U_{\\boldsymbol G}=-\\frac{4\\pi Ze^2\\cos(GR_c)}{\\Omega(G^2+k_{\\mathrm{TF}}^2)}$．\n・$\\{111\\}$：$G=2.687$，$GR_c=1.612$，$\\cos=-0.0414$，$U_1=\\frac{4\\pi\\cdot3\\cdot14.40\\cdot0.0414}{16.61\\cdot(7.22+4.21)}=+0.119\\,\\mathrm{eV}$（遮蔽なしなら $0.188$）．\n・$\\{200\\}$：$G=4\\pi/a=3.103$，$GR_c=1.862$，$\\cos=-0.287$，$U_2=\\frac{4\\pi\\cdot3\\cdot14.40\\cdot0.287}{16.61\\cdot(9.63+4.21)}=+0.678\\,\\mathrm{eV}$（遮蔽なしなら $0.974$）．\nL 点・X 点は 2 平面波の縮退なのでギャップは $2|U_{\\boldsymbol G}|$：L で $0.24\\,\\mathrm{eV}$，X で $1.36\\,\\mathrm{eV}$．W 点の準位は 4×4 行列（(3) 参照）の固有値 $-U_2$（2 重），$U_2\\pm2U_1$ で，$-0.68$（2 重），$0.44$，$0.91\\,\\mathrm{eV}$．\n(3) 4×4 行列は $H_{12}=H_{13}=H_{24}=H_{34}=U_1$，$H_{14}=H_{23}=U_2$（差ベクトルが $(2,0,0),(0,0,2)$）．$S_1$ による添字の置換 $1\\leftrightarrow4,2\\leftrightarrow3$ で $H_{12}\\leftrightarrow H_{43}$，$H_{13}\\leftrightarrow H_{42}$，$H_{14}\\leftrightarrow H_{41}$，$H_{23}\\leftrightarrow H_{32}$ と移り値は不変，すなわち $S_1HS_1^{-1}=H$．$S_2$ でも $H_{12}\\leftrightarrow H_{21}$，$H_{13}\\leftrightarrow H_{24}$，$H_{14}\\leftrightarrow H_{23}$，$H_{34}\\leftrightarrow H_{43}$ で不変．$S_1,S_2$ は互いに可換で $S_i^2=1$ なので同時固有値 $\\pm1$ で分類でき，各 $(\\pm,\\pm)$ の部分空間は 1 次元：\n$(1,1,1,1)$：$(+,+)$，$U_2+2U_1$；$(1,-1,-1,1)$：$(+,-)$，$U_2-2U_1$；$(1,1,-1,-1)$：$(-,+)$，$-U_2$；$(1,-1,1,-1)$：$(-,-)$，$-U_2$．\n縮退ペアに共通なのは $S_1=-1$ で，$S_1=-1$ の部分空間では $H$ が $-U_2$ に比例する（$U_1$ が効かない）ために縮退が残る．Al では $U_2>0$ なので最低準位はこの 2 重縮退準位である．"
+   }
+  ],
+  "idea": {
+   "tex": "空芯擬ポテンシャルは cos(GR_c) の因子で特定のフーリエ成分をほぼ消し，Al の小さな L 点ギャップを説明する．W 点では S1,S2 の対称性で状態が分類され，S1=−1 の部分空間で U_1 が効かず縮退が残る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "擬ポテンシャル",
+   "空芯模型",
+   "アルミニウム",
+   "トーマス・フェルミ遮蔽",
+   "バンドギャップ",
+   "対称性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-046",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 3,
+  "minutes": 30,
+  "theme": "CuO2面の3バンド模型とフェルミ面",
+  "topic": "CuO2面の3バンド模型とフェルミ面",
+  "statement": {
+   "tex": "2次元正方格子（格子定数 $a$）の CuO$_2$ 面を考える．単位胞に Cu 原子 1 個（位置 $\\mathbf{0}$，軌道 $d_{x^2-y^2}$，エネルギー $E_d$）と O 原子 2 個（位置 $(a/2,0)$ に $p_x$ 軌道，$(0,a/2)$ に $p_y$ 軌道，ともにエネルギー $E_p$）がある．$\\Delta\\equiv E_d-E_p>0$ とし，最近接の Cu–O 間の飛び移り（大きさ $t$）のみを残す．重なり積分は無視する．\n\\begin{enumerate}\n\\item 3 本のバンドのエネルギー $E(\\mathbf{k})$ を求めよ．$s_x=\\sin(k_xa/2),\\ s_y=\\sin(k_ya/2)$ を用いてよい．\n\\item 単位胞あたり 1 個のホール（3 軌道・スピン込み 6 状態に電子 5 個）がある．$\\Delta,t$ の値によらず，フェルミ面が $|k_x|+|k_y|=\\pi/a$ の正方形になり，$(\\pi/a,0)$ の鞍点がちょうどフェルミ準位上にあることを示し，$E_F$ を求めよ．\n\\item $\\Delta=3.0\\ \\mathrm{eV}$，$t=1.3\\ \\mathrm{eV}$ のとき，フェルミ準位の鞍点 $(\\pi/a,0)$ と最上部バンドの頂上 $(\\pi/a,\\pi/a)$ における状態の Cu $d$ 軌道の重み（確率）をそれぞれ求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_0=E_p$（分散なし），$E_\\pm(\\mathbf{k})=\\dfrac{E_d+E_p}{2}\\pm\\sqrt{\\dfrac{\\Delta^2}{4}+4t^2(s_x^2+s_y^2)}$．\n(2) $E_+$ は $s_x^2+s_y^2=1-\\frac12(\\cos k_xa+\\cos k_ya)$ のみの関数で，半分充填の等エネルギー線は $\\cos k_xa+\\cos k_ya=0$ すなわち $|k_x|+|k_y|=\\pi/a$．$E_F=\\frac{E_d+E_p}{2}+\\sqrt{\\frac{\\Delta^2}{4}+4t^2}$．\n(3) $(\\pi/a,0)$：$0.750$，$(\\pi/a,\\pi/a)$：$0.689$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ブロッホ和を取り，基底 $(d,p_x,p_y)$ で Cu–O$_x$ 間の行列要素は $t(e^{ik_xa/2}-e^{-ik_xa/2})=2it\\,s_x$（$d_{x^2-y^2}$ の符号を考慮すると両側で逆符号），$p_y$ も同様で\n\\[ H(\\mathbf{k})=\\begin{pmatrix}E_d & 2it s_x & 2its_y\\\\ -2its_x & E_p & 0\\\\ -2its_y & 0 & E_p\\end{pmatrix}. \\]\n$p$ の組合せ $s_y p_x - s_x p_y$ は $d$ と結合しないので $E_0=E_p$．残る $d$ と $(s_xp_x+s_yp_y)/\\sqrt{s_x^2+s_y^2}$ の $2\\times2$ 問題は非対角要素の大きさ $V=2t\\sqrt{s_x^2+s_y^2}$ を持ち\n\\[ E_\\pm=\\frac{E_d+E_p}{2}\\pm\\sqrt{\\frac{\\Delta^2}{4}+V^2}. \\]\n(2) 6 状態に電子 5 個なので最下バンド $E_-$ と非結合バンド $E_0$ は満ち，最上部 $E_+$ が半分だけ占有される（ホール 1 個）．$E_+$ は $u\\equiv s_x^2+s_y^2=1-\\frac12(\\cos k_xa+\\cos k_ya)$ の単調増加関数なので，等エネルギー線は $\\cos k_xa+\\cos k_ya=$ 一定の曲線であり，$\\Delta,t$ には依存しない．$\\cos k_xa+\\cos k_ya=0$（$u=1$）の内側の面積はブリルアンゾーンのちょうど半分（$k\\to(\\pi/a,\\pi/a)-k$ の写像で内外が入れ替わる）なので，半分充填のフェルミ面は $u=1$，すなわち $|k_x|+|k_y|=\\pi/a$ の正方形．$(\\pi/a,0)$ では $u=1$ で，$u$ は $k_x$ 方向に極大，$k_y$ 方向に極小をとる鞍点なのでフェルミ準位上に鞍点がある（状態密度が $E_F$ で対数発散）．$E_F=E_+(u=1)=\\frac{E_d+E_p}{2}+\\sqrt{\\frac{\\Delta^2}{4}+4t^2}$．\n(3) $2\\times2$ 問題の上側固有状態の $d$ 重みは\n\\[ w_d=\\frac12\\left(1+\\frac{\\Delta}{\\sqrt{\\Delta^2+4V^2}}\\right). \\]\n$(\\pi/a,0)$：$V^2=4t^2=6.76$，$\\sqrt{9+27.04}=6.003$，$w_d=\\frac12(1+0.4997)=0.750$．\n$(\\pi/a,\\pi/a)$：$V^2=8t^2=13.52$，$\\sqrt{9+54.08}=7.942$，$w_d=\\frac12(1+0.3777)=0.689$．\n（$\\Gamma$ 点では $V=0$ で純粋な $d$ 状態．ブリルアンゾーン端ほど O 成分が増す．）"
+   }
+  ],
+  "idea": {
+   "tex": "Cu–O 飛び移りのみの3バンド模型では反結合バンドが $\\cos k_xa+\\cos k_ya$ のみの関数となり，半分充填のフェルミ面は Δ, t に依らず完全ネスティングの正方形で鞍点を通る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "銅酸化物",
+   "3バンド模型",
+   "タイトバインディング",
+   "ファン・ホーベ特異点",
+   "フェルミ面"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-047",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ツェナートンネルと有効質量表示",
+  "topic": "ツェナートンネルと有効質量表示",
+  "statement": {
+   "tex": "1次元周期ポテンシャル中の電子（質量 $m$）を考える．ブリルアンゾーン境界 $k=G_0/2$ の近傍で 2 波近似を用い，$k=G_0/2+\\kappa$，$E=E_0+\\varepsilon$（$E_0=\\hbar^2(G_0/2)^2/2m$）と置くと，\n\\[ \\varepsilon^2=|V_{G_0}|^2+\\frac{2\\hbar^2E_0}{m}\\kappa^2 \\]\nが成り立つ（ギャップ $\\Delta=2|V_{G_0}|$）．一様電場 $\\mathcal{E}$ により $\\varepsilon$ が位置とともに $\\varepsilon(x)=e\\mathcal{E}x$ と傾くとき，禁制帯を横切るトンネル確率を WKB で $P=\\exp\\!\\left(-2\\int|\\kappa|\\,dx\\right)$ と評価する．\n\\begin{enumerate}\n\\item 伝導帯下端の有効質量 $m^*$ を $m,E_0,\\Delta$ で表し，指数を $m^*,\\Delta,\\mathcal{E}$ のみで表せ（格子定数や $E_0$ が陽に残らないことを示せ）．\n\\item $\\Delta=0.50\\ \\mathrm{eV}$，$m^*=0.050\\,m_e$ のとき，指数が 1 になる電場 $\\mathcal{E}_c$ と，$\\mathcal{E}=1.0\\times10^8\\ \\mathrm{V/m}$ での $P$ を求めよ．\n\\item $m^*\\propto\\Delta$（$k\\cdot p$ 理論の典型的関係）が成り立つ物質群で，$\\mathcal{E}_c$ はギャップの何乗に比例するか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $m^*=\\dfrac{m\\Delta}{4E_0}$，$P=\\exp\\!\\left(-\\dfrac{\\pi\\sqrt{m^*}\\,\\Delta^{3/2}}{2\\sqrt2\\,\\hbar e\\mathcal{E}}\\right)$．\n(2) $\\mathcal{E}_c\\approx3.2\\times10^8\\ \\mathrm{V/m}$，$P\\approx e^{-3.18}\\approx0.042$．\n(3) $\\mathcal{E}_c\\propto\\Delta^2$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\kappa$ 実のとき $\\varepsilon=\\sqrt{V^2+(2\\hbar^2E_0/m)\\kappa^2}\\simeq V+\\frac{\\hbar^2E_0}{mV}\\kappa^2$（$V=|V_{G_0}|$）．これを $\\hbar^2\\kappa^2/2m^*$ と比べて $m^*=\\frac{mV}{2E_0}=\\frac{m\\Delta}{4E_0}$．\n禁制帯内（$|\\varepsilon|<V$）では $|\\kappa|=\\sqrt{\\frac{m}{2\\hbar^2E_0}}\\sqrt{V^2-\\varepsilon^2}$．$\\varepsilon=e\\mathcal{E}x$ として $x\\in[-V/e\\mathcal{E},V/e\\mathcal{E}]$ で積分すると $\\int\\sqrt{V^2-(e\\mathcal{E}x)^2}\\,dx=\\frac{\\pi V^2}{2e\\mathcal{E}}$ より\n\\[ 2\\int|\\kappa|dx=\\frac{\\pi V^2}{\\hbar e\\mathcal{E}}\\sqrt{\\frac{m}{2E_0}}. \\]\n$\\frac{m}{2E_0}=\\frac{2m^*}{\\Delta}$，$V=\\Delta/2$ を代入し\n\\[ 2\\int|\\kappa|dx=\\frac{\\pi\\Delta^2}{4\\hbar e\\mathcal{E}}\\sqrt{\\frac{2m^*}{\\Delta}}=\\frac{\\pi\\sqrt{m^*}\\Delta^{3/2}}{2\\sqrt2\\,\\hbar e\\mathcal{E}}. \\]\n格子の詳細は $m^*$ と $\\Delta$ にすべて吸収される（Kane 型の公式）．\n(2) $\\mathcal{E}_c=\\frac{\\pi\\sqrt{m^*}\\Delta^{3/2}}{2\\sqrt2\\hbar e}$ に $m^*=4.55\\times10^{-32}\\ \\mathrm{kg}$，$\\Delta=8.01\\times10^{-20}\\ \\mathrm{J}$ を代入すると $\\mathcal{E}_c=3.18\\times10^8\\ \\mathrm{V/m}$．$\\mathcal{E}=10^8\\ \\mathrm{V/m}$ では $P=e^{-3.18}=0.042$．\n(3) $\\mathcal{E}_c\\propto\\sqrt{m^*}\\Delta^{3/2}\\propto\\Delta^{1/2}\\Delta^{3/2}=\\Delta^2$．ギャップが半分になると破壊電場は 1/4 になる．"
+   }
+  ],
+  "idea": {
+   "tex": "2波近似のツェナー指数をバンド端有効質量で書き直すと格子の詳細が消え，普遍的な Kane 公式 $\\propto\\sqrt{m^*}\\Delta^{3/2}/\\mathcal{E}$ になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ツェナートンネル",
+   "WKB",
+   "2波近似",
+   "有効質量",
+   "絶縁破壊"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-048",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 3,
+  "minutes": 35,
+  "theme": "電子ガスのHFとLDA交換の比較",
+  "topic": "電子ガスのHFとLDA交換の比較",
+  "statement": {
+   "tex": "一様な正の背景電荷中の 3 次元電子ガス（密度 $n=k_F^3/3\\pi^2$，ガウス単位系）を考える．ハートリー・フォック（HF）近似の一電子エネルギーは\n\\[ \\varepsilon_{\\rm HF}(k)=\\frac{\\hbar^2k^2}{2m}-\\frac{2e^2k_F}{\\pi}F\\!\\left(\\frac{k}{k_F}\\right),\\quad F(x)=\\frac12+\\frac{1-x^2}{4x}\\ln\\left|\\frac{1+x}{1-x}\\right| \\]\nである．一方，交換のみを局所密度近似（LDA）で扱い，一電子あたり交換エネルギー $\\epsilon_x(n)=-\\frac{3e^2k_F}{4\\pi}$ と交換ポテンシャル $\\mu_x=\\frac{d(n\\epsilon_x)}{dn}$ を用いる．\n\\begin{enumerate}\n\\item LDA の一電子エネルギー $\\varepsilon_{\\rm LDA}(k)$ を求め，それがフェルミ面上で $\\varepsilon_{\\rm HF}(k_F)$ と一致することを示せ．\n\\item 占有バンドの幅 $W=\\varepsilon(k_F)-\\varepsilon(0)$ を両近似で求め，HF の $W$ が自由電子の 2 倍になる $r_s$（$r_s a_0$ は 1 電子あたりの球の半径，$k_Fa_0=(9\\pi/4)^{1/3}/r_s$）を求めよ．\n\\item LDA の全エネルギー表式 $E=\\sum_i\\varepsilon_i-\\int n(\\mu_x-\\epsilon_x)d^3r$（ハートリー項と背景の静電エネルギーは打ち消し合う）から一電子あたりのエネルギーを求め，HF の全エネルギーと一致することを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\varepsilon_{\\rm LDA}(k)=\\frac{\\hbar^2k^2}{2m}-\\frac{e^2k_F}{\\pi}$．$F(1)=\\frac12$ より $\\varepsilon_{\\rm HF}(k_F)=\\frac{\\hbar^2k_F^2}{2m}-\\frac{e^2k_F}{\\pi}$ で一致．\n(2) $W_{\\rm LDA}=\\frac{\\hbar^2k_F^2}{2m}$，$W_{\\rm HF}=\\frac{\\hbar^2k_F^2}{2m}+\\frac{e^2k_F}{\\pi}$．$r_s=\\frac{\\pi}{2}\\left(\\frac{9\\pi}{4}\\right)^{1/3}\\approx3.01$．\n(3) $E/N=\\frac35E_F-\\frac{3e^2k_F}{4\\pi}$（HF と同じ）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $n\\epsilon_x\\propto n^{4/3}$ なので $\\mu_x=\\frac43\\epsilon_x=-\\frac{e^2k_F}{\\pi}$．一様系ではハートリー項と背景が打ち消すので $\\varepsilon_{\\rm LDA}(k)=\\frac{\\hbar^2k^2}{2m}+\\mu_x=\\frac{\\hbar^2k^2}{2m}-\\frac{e^2k_F}{\\pi}$（一定シフト）．HF では $F(1)=\\frac12$（対数項は $1-x^2$ が 0 に効いて消える）なので $\\varepsilon_{\\rm HF}(k_F)=\\frac{\\hbar^2k_F^2}{2m}-\\frac{e^2k_F}{\\pi}$ で一致．交換ポテンシャルが化学ポテンシャル（フェルミ準位）を正しく与えることに対応する．\n(2) LDA は一定シフトなので $W_{\\rm LDA}=\\frac{\\hbar^2k_F^2}{2m}$．HF は $F(0)=\\lim_{x\\to0}\\left[\\frac12+\\frac{1-x^2}{4x}\\cdot2x\\right]=1$ より交換部分が $k=0$ で $-\\frac{2e^2k_F}{\\pi}$，$k_F$ で $-\\frac{e^2k_F}{\\pi}$．よって $W_{\\rm HF}=\\frac{\\hbar^2k_F^2}{2m}+\\frac{e^2k_F}{\\pi}$．比は\n\\[ \\frac{W_{\\rm HF}-W_{\\rm LDA}}{W_{\\rm LDA}}=\\frac{2me^2}{\\pi\\hbar^2k_F}=\\frac{2}{\\pi k_Fa_0}=\\frac{2r_s}{\\pi}\\left(\\frac{4}{9\\pi}\\right)^{1/3}=0.332\\,r_s. \\]\nこれが 1 になるのは $r_s=\\frac\\pi2\\left(\\frac{9\\pi}4\\right)^{1/3}=3.01$．（さらに HF では $F'(x)$ が $x\\to1$ で対数発散するためフェルミ速度が発散するが，LDA では自由電子と同じ有限値．）\n(3) $\\sum_i\\varepsilon_i/N=\\langle\\frac{\\hbar^2k^2}{2m}\\rangle+\\mu_x=\\frac35E_F+\\mu_x$．補正項を引くと\n\\[ \\frac EN=\\frac35E_F+\\mu_x-(\\mu_x-\\epsilon_x)=\\frac35E_F+\\epsilon_x=\\frac35E_F-\\frac{3e^2k_F}{4\\pi}. \\]\nHF の全エネルギーは運動エネルギーと交換部分の平均の半分（二重計上の補正）であり，$\\frac12\\langle-\\frac{2e^2k_F}{\\pi}F\\rangle=-\\frac{e^2k_F}{\\pi}\\cdot3\\int_0^1x^2F(x)dx=-\\frac{3e^2k_F}{4\\pi}$（$\\int_0^1x^2F\\,dx=\\frac14$）となり一致する．すなわち全エネルギーは同じでも，一電子スペクトル（バンド幅・フェルミ速度）は大きく異なる．"
+   }
+  ],
+  "idea": {
+   "tex": "交換のみの LDA は一様電子ガスで HF と同じ全エネルギーとフェルミ準位を与えるが，バンド幅は自由電子のままで，HF のバンド幅増大（$r_s\\approx3$ で2倍）や $v_F$ 発散は現れない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "電子ガス",
+   "ハートリー・フォック",
+   "局所密度近似",
+   "交換エネルギー",
+   "バンド幅"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-049",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 3,
+  "minutes": 35,
+  "theme": "イオン性2サイトハバードの超交換",
+  "topic": "イオン性2サイトハバードの超交換",
+  "statement": {
+   "tex": "2サイトで電子 2 個の模型\n\\[ H=t\\sum_\\sigma(c^\\dagger_{1\\sigma}c_{2\\sigma}+{\\rm h.c.})+U\\sum_in_{i\\uparrow}n_{i\\downarrow}-\\frac{\\Delta}{2}(n_1-n_2) \\]\nを考える（$n_i=n_{i\\uparrow}+n_{i\\downarrow}$，$0\\le\\Delta$，$t>0$）．各サイトに 1 個ずつ電子がいる状態のエネルギーは 0 である．\n\\begin{enumerate}\n\\item スピン三重項の固有値を求め，一重項セクターのハミルトニアンを基底 $\\{|S\\rangle,|D_1\\rangle,|D_2\\rangle\\}$（$|S\\rangle$ は各サイト 1 個ずつの一重項，$|D_i\\rangle$ はサイト $i$ の二重占有）で書け．\n\\item $t\\ll U-\\Delta$ のとき，低エネルギーの 4 状態が $H_{\\rm eff}=J(\\mathbf{S}_1\\cdot\\mathbf{S}_2-\\frac14)$ で表されることを示し，$J$ を求めよ．$U=4$，$\\Delta=1.5$，$t=0.05$（任意単位）での値も求めよ．\n\\item $\\Delta=U$ のときは (2) が破綻する．このとき一重項–三重項分裂を $t$ の最低次で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 三重項：$0$（3 重）．$H_s=\\begin{pmatrix}0&\\sqrt2t&\\sqrt2t\\\\\\sqrt2t&U-\\Delta&0\\\\\\sqrt2t&0&U+\\Delta\\end{pmatrix}$（位相の取り方で非対角要素の符号は変わりうる）．\n(2) $J=\\dfrac{2t^2}{U-\\Delta}+\\dfrac{2t^2}{U+\\Delta}=\\dfrac{4t^2U}{U^2-\\Delta^2}$；数値は $J\\approx2.91\\times10^{-3}$．\n(3) 分裂 $\\simeq\\sqrt2\\,t$（$t$ の 1 次）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 三重項（例 $c^\\dagger_{1\\uparrow}c^\\dagger_{2\\uparrow}|0\\rangle$）はパウリ原理によりホッピングで二重占有状態に移れず，サイトエネルギーも $-\\frac\\Delta2+\\frac\\Delta2=0$ なので固有値 0（$S_z=0$ 成分も同じ）．一重項 $|S\\rangle=\\frac1{\\sqrt2}(c^\\dagger_{1\\uparrow}c^\\dagger_{2\\downarrow}-c^\\dagger_{1\\downarrow}c^\\dagger_{2\\uparrow})|0\\rangle$ と $|D_1\\rangle=c^\\dagger_{1\\uparrow}c^\\dagger_{1\\downarrow}|0\\rangle$（エネルギー $U-\\Delta$），$|D_2\\rangle$（$U+\\Delta$）はホッピングで $\\langle D_i|H|S\\rangle=\\sqrt2t$ で結ばれる（位相を適当に選んだ）．\n(2) $|D_i\\rangle$ を 2 次摂動で消去すると一重項は\n\\[ E_S\\simeq-\\frac{2t^2}{U-\\Delta}-\\frac{2t^2}{U+\\Delta}=-\\frac{4t^2U}{U^2-\\Delta^2}\\equiv-J, \\]\n三重項は 0．$\\mathbf{S}_1\\cdot\\mathbf{S}_2$ は一重項で $-\\frac34$，三重項で $\\frac14$ なので $H_{\\rm eff}=J(\\mathbf{S}_1\\cdot\\mathbf{S}_2-\\frac14)$ でスペクトルを再現．$\\Delta=0$ で通常の $J=4t^2/U$ に戻り，$\\Delta$ は二つの中間状態のうち一方の分母を小さくして $J$ を増大させる．数値：$J=\\frac{4(0.0025)(4)}{16-2.25}=\\frac{0.04}{13.75}=2.91\\times10^{-3}$．\n(3) $\\Delta=U$ では $|D_1\\rangle$ のエネルギーが 0 となり $|S\\rangle$ と縮退する．縮退した $2\\times2$ ブロック $\\begin{pmatrix}0&\\sqrt2t\\\\\\sqrt2t&0\\end{pmatrix}$ を対角化して最低次で $E_S=-\\sqrt2t$（$|D_2\\rangle$ の寄与は $O(t^2/U)$）．三重項は 0 のままなので分裂は $\\sqrt2t$ で，$t^2$ ではなく $t$ の 1 次になる．スピン模型への写像は破れ，基底一重項は共有結合状態とイオン状態の等量混合（電荷移動の共鳴）になる．"
+   }
+  ],
+  "idea": {
+   "tex": "サイトエネルギー差を入れた2サイトハバードで超交換が $4t^2U/(U^2-\\Delta^2)$ に増強され，$\\Delta=U$ の共鳴ではスピン模型が破綻し分裂が $t$ の1次になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ハバード模型",
+   "超交換相互作用",
+   "ハイゼンベルク模型",
+   "摂動論",
+   "電荷移動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-050",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 3,
+  "minutes": 35,
+  "theme": "二量化鎖の厳密バンドエネルギーとパイエルスギャップ",
+  "topic": "二量化鎖の厳密バンドエネルギーとパイエルスギャップ",
+  "statement": {
+   "tex": "1軌道の強束縛模型で記述される1次元鎖（格子間隔 $a$，1原子あたり電子1個，スピン縮退あり）を考える．一様な鎖のホッピングを $t>0$ とする（バンドは $-2t\\cos ka$）．格子が二量化して隣接ホッピングが交互に $t+\\Delta$，$t-\\Delta$（$0<\\Delta\\ll t$）になったとする．格子の弾性エネルギーの増加は1原子あたり $c\\Delta^2$（$c>0$ は定数）とする．\n\\begin{enumerate}\n\\item 二量化後のバンドを求め，満ちた下のバンドによる電子エネルギーが1原子あたり\n\\[ e(\\Delta)=-\\frac{4t}{\\pi}\\,\\mathsf E(k),\\qquad k^2=1-\\frac{\\Delta^2}{t^2} \\]\n（$\\mathsf E(k)=\\int_0^{\\pi/2}\\sqrt{1-k^2\\sin^2\\phi}\\,d\\phi$ は第2種完全楕円積分）と厳密に書けることを示し，バンドギャップを求めよ．\n\\item $\\mathsf E(k)\\simeq1+\\dfrac{k'^2}{2}\\left(\\ln\\dfrac{4}{k'}-\\dfrac12\\right)$（$k'=\\sqrt{1-k^2}\\to0$）を用いて $e(\\Delta)-e(0)$ の主要項を求め，$c$ がどれほど大きくても一様な鎖が不安定であることを示せ．\n\\item 全エネルギーを最小にする $\\Delta_0$ と，そのときの1原子あたりのエネルギー利得を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\varepsilon_\\pm(\\theta)=\\pm\\sqrt{(t+\\Delta)^2+(t-\\Delta)^2+2(t^2-\\Delta^2)\\cos\\theta}$（$\\theta=2ka$），ギャップ $4\\Delta$（$\\theta=\\pi$）\n(2) $e(\\Delta)-e(0)\\simeq-\\dfrac{2\\Delta^2}{\\pi t}\\left(\\ln\\dfrac{4t}{\\Delta}-\\dfrac12\\right)$；対数のため小さい $\\Delta$ で必ず $c\\Delta^2$ に勝つ\n(3) $\\Delta_0=\\dfrac{4t}{e}\\exp\\left(-\\dfrac{\\pi tc}{2}\\right)$，利得 $-\\dfrac{\\Delta_0^2}{\\pi t}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 単位胞（2原子，長さ $2a$）の A，B 原子の振幅を用い，ブロッホ位相を $\\theta=2ka\\in(-\\pi,\\pi]$ とすると，ハミルトニアン行列は\n\\[ \\begin{pmatrix}0&-(t_1+t_2e^{-i\\theta})\\\\-(t_1+t_2e^{i\\theta})&0\\end{pmatrix},\\quad t_1=t+\\Delta,\\ t_2=t-\\Delta \\]\nで，$\\varepsilon_\\pm=\\pm|t_1+t_2e^{i\\theta}|=\\pm\\sqrt{t_1^2+t_2^2+2t_1t_2\\cos\\theta}$．ギャップは $\\theta=\\pi$ で最小となり $2|t_1-t_2|=4\\Delta$．\n$t_1+t_2=2t$，$t_1-t_2=2\\Delta$ を使うと\n\\[ |t_1+t_2e^{i\\theta}|^2=4t^2\\cos^2\\frac\\theta2+4\\Delta^2\\sin^2\\frac\\theta2=4t^2\\left(1-k^2\\sin^2\\frac\\theta2\\right). \\]\n1原子あたり電子1個（スピン込みで単位胞あたり2個）なので下のバンドがちょうど満ちる．単位胞あたりのエネルギーは $2\\times\\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi}\\varepsilon_-d\\theta$，1原子あたりはその半分で，$\\phi=\\theta/2$ とおくと\n\\[ e(\\Delta)=-\\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi}2t\\sqrt{1-k^2\\sin^2\\frac\\theta2}\\,d\\theta=-\\frac{4t}{\\pi}\\int_0^{\\pi/2}\\sqrt{1-k^2\\sin^2\\phi}\\,d\\phi=-\\frac{4t}{\\pi}\\mathsf E(k). \\]\n（$\\Delta=0$ では $\\mathsf E(1)=1$ で $e(0)=-4t/\\pi$ となり，一様鎖の半充填の値と一致する．）\n(2) $k'=\\Delta/t$ だから\n\\[ e(\\Delta)-e(0)=-\\frac{4t}{\\pi}\\cdot\\frac{\\Delta^2}{2t^2}\\left(\\ln\\frac{4t}{\\Delta}-\\frac12\\right)=-\\frac{2\\Delta^2}{\\pi t}\\left(\\ln\\frac{4t}{\\Delta}-\\frac12\\right). \\]\n全エネルギー変化は $\\delta e=\\Delta^2\\left[c-\\frac{2}{\\pi t}\\left(\\ln\\frac{4t}{\\Delta}-\\frac12\\right)\\right]$．$\\Delta\\to0$ で $\\ln(4t/\\Delta)\\to\\infty$ なので，括弧は十分小さな $\\Delta$ で必ず負になる．よって $c$ によらず一様鎖は二量化に対して不安定である（フェルミ点 $\\pm\\pi/2a$ を結ぶ $2k_F=\\pi/a$ の変調がフェルミ面を完全にネスティングすることの帰結）．\n(3) $L=\\ln(4t/\\Delta)$，$dL/d\\Delta=-1/\\Delta$ を用いて\n\\[ \\frac{d\\,\\delta e}{d\\Delta}=2c\\Delta-\\frac{4\\Delta}{\\pi t}\\left(L-\\frac12\\right)+\\frac{2\\Delta}{\\pi t}=2\\Delta\\left[c-\\frac{2}{\\pi t}(L-1)\\right]=0 \\]\nより $L=1+\\pi tc/2$，すなわち $\\Delta_0=\\dfrac{4t}{e}e^{-\\pi tc/2}$．このとき $c=\\frac{2}{\\pi t}(L-1)$ を代入して\n\\[ \\delta e_{\\min}=\\Delta_0^2\\left[\\frac{2}{\\pi t}(L-1)-\\frac{2}{\\pi t}\\left(L-\\frac12\\right)\\right]=-\\frac{\\Delta_0^2}{\\pi t}. \\]\nギャップ $4\\Delta_0$ は弾性定数に対して指数関数的に小さく，BCS のギャップと同じ構造をもつ．"
+   }
+  ],
+  "idea": {
+   "tex": "二量化鎖の満ちたバンドのエネルギーは第2種完全楕円積分で厳密に書け，その k'→0 の対数特異性が弾性エネルギーに常に勝ってBCS型の指数関数的ギャップを生む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "パイエルス不安定性",
+   "二量化",
+   "強束縛模型",
+   "楕円積分",
+   "ネスティング"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-051",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 3,
+  "minutes": 35,
+  "theme": "モット絶縁体の励起ギャップと強結合展開",
+  "topic": "モット絶縁体の励起ギャップと強結合展開",
+  "statement": {
+   "tex": "配位数 $z$ の格子上のボース粒子\n\\[H=-t\\sum_{\\langle ij\\rangle}(b_i^\\dagger b_j+b_j^\\dagger b_i)+U\\sum_in_i(n_i-1)-\\mu\\sum_in_i\\qquad(U>0,\\ t>0)\\]\nを，$t\\ll U$ で考える．\n\\begin{enumerate}\n\\item $t=0$ で各サイトに $n$ 個ずつ詰まったモット状態が基底状態となる $\\mu$ の範囲を求めよ．\n\\item $t$ の1次で，粒子を1個加えた状態および1個抜いた状態の最低エネルギー（$\\mu=0$ での $E_{N\\pm1}-E_N$）を求め，モット状態が安定な $\\mu$ の範囲 $\\mu_-<\\mu<\\mu_+$ を求めよ．\n\\item 2 の結果から，モット状態が超流動に転じる $t/U$ の臨界値を見積もれ．$n$ が大きいとき臨界値はどう振る舞うか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2U(n-1)<\\mu<2Un$．　(2) $\\mu_+=E_{N+1}-E_N=2Un-(n+1)zt$，$\\mu_-=E_N-E_{N-1}=2U(n-1)+nzt$．　(3) $(t/U)_c\\approx\\dfrac{2}{(2n+1)z}$，大きな $n$ で $\\propto1/n$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item サイトあたりのエネルギー $Un(n-1)-\\mu n$．$n\\to n+1$ のコスト $U\\{(n+1)n-n(n-1)\\}-\\mu=2Un-\\mu>0$，$n\\to n-1$ のコスト $\\mu-2U(n-1)>0$．よって $2U(n-1)<\\mu<2Un$．\n\\item 余分な粒子は1サイトに $n+1$ 個として局在し，そのエネルギーは $2Un$（$\\mu=0$）．ホッピングでこの余剰粒子が隣へ移る行列要素は $-t\\sqrt{n+1}\\sqrt{n+1}=-(n+1)t$（$b^\\dagger$ で $n\\to n+1$ に $\\sqrt{n+1}$，$b$ で $n+1\\to n$ に $\\sqrt{n+1}$）．縮退した局在状態間の1次摂動で分散 $2Un-2(n+1)t\\sum\\cos k_\\alpha$，最小値 $2Un-(n+1)zt$．同様に正孔（$n-1$ 個のサイト）の移動要素は $-t\\sqrt n\\sqrt n=-nt$，エネルギー $E_{N-1}-E_N=-2U(n-1)+(\\text{正孔分散})$ で，最小 $-2U(n-1)-nzt$．よって $\\mu_+=2Un-(n+1)zt$，$\\mu_-=2U(n-1)+nzt$．\n\\item ギャップ $\\mu_+-\\mu_-=2U-(2n+1)zt$ が0になる点が（1次の見積もりで）モットローブの先端：$(t/U)_c\\approx2/[(2n+1)z]$．大きな $n$ ではボソンの増強因子 $\\sqrt{n}$ のため $\\propto1/n$ で縮み，高充填のモット相ほど壊れやすい．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "余剰粒子・正孔のホッピングはボース増強因子(n+1),nを伴い，モットローブの幅がnとともに縮む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ボース・ハバード模型",
+   "モット絶縁体",
+   "強結合展開",
+   "超流動転移",
+   "モットローブ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-052",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 3,
+  "minutes": 30,
+  "theme": "カイラルフェルミオンの質量項とギャップ",
+  "topic": "カイラルフェルミオンの質量項とギャップ",
+  "statement": {
+   "tex": "1次元リング上のカイラルフェルミオン場 $\\psi_a(x)$ $(a=1,\\dots,n)$ が速度 $v_a$ をもち，一様な実対称の混合項 $M_{ab}$ $(M_{aa}=0)$ で結合している．運動量 $k$ の平面波に対する1粒子ハミルトニアンは\n\\[ h(k)=\\mathrm{diag}(v_1k,\\dots,v_nk)+M \\]\nである（$\\hbar=1$．$v_a>0$ は右向き，$v_a<0$ は左向き）．\n\\begin{enumerate}\n\\item $n=2$，$v_1>0>v_2$，$M_{12}=m\\neq0$ のとき，正のバンドの最小値 $\\Delta_1=\\min_k E_+(k)$ と，それを与える $k_*$ を求めよ．$v_2\\to0^-$ のとき $\\Delta_1$ はどうなるか．\n\\item $n=3$，$(v_1,v_2,v_3)=(v,v,-v)$（$v>0$），非対角要素がすべて $m>0$ のとき，$E=0$ を横切るバンドが存在することを示し，その分散と $E=0$ を横切る $k$ を求めよ．また残りの2本のバンドについて，正のバンドの最小値と負のバンドの最大値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Delta_1=\\dfrac{2|m|\\sqrt{-v_1v_2}}{v_1-v_2}$，$k_*=-\\dfrac{(v_1+v_2)|m|}{(v_1-v_2)\\sqrt{-v_1v_2}}$．$v_2\\to0^-$ で $\\Delta_1\\to0$．\n(2) 分散 $E=vk-m$（固有ベクトル $(1,-1,0)/\\sqrt2$）で $k=m/v$ で $E=0$ を横切る．残りの2本：正のバンドの最小値 $\\frac{1+2\\sqrt2}{2}m$，負のバンドの最大値 $-\\frac{2\\sqrt2-1}{2}m$（いずれも $k=-m/(2v)$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $a=\\frac{v_1+v_2}{2}$，$b=\\frac{v_1-v_2}{2}>0$ とおくと\n\\[ E_\\pm(k)=ak\\pm\\sqrt{b^2k^2+m^2}. \\]\n$E_+E_-=\\det h=v_1v_2k^2-m^2<0$ なので $E_+>0>E_-$ が全ての $k$ で成り立ち，系はギャップをもつ．$|a|<b$（$v_1v_2<0$ と同値）に注意して $E_+'(k)=a+\\dfrac{b^2k}{\\sqrt{b^2k^2+m^2}}=0$ を解くと\n\\[ k_*=-\\frac{a|m|}{b\\sqrt{b^2-a^2}},\\qquad \\Delta_1=E_+(k_*)=\\frac{|m|\\sqrt{b^2-a^2}}{b}. \\]\n$b^2-a^2=-v_1v_2$ より $\\Delta_1=\\dfrac{2|m|\\sqrt{-v_1v_2}}{v_1-v_2}$，$k_*=-\\dfrac{(v_1+v_2)|m|}{(v_1-v_2)\\sqrt{-v_1v_2}}$．なお $E_-(k)=-E_+(-k)$ より負のバンドの最大値は $-\\Delta_1$．$v_2\\to0^-$ では $\\Delta_1\\to0$：左向きモードが分散を失うと，混成したバンドは $k\\to\\pm\\infty$ で漸近的にエネルギー0に近づく．（$v_1=-v_2=v$ なら $\\Delta_1=|m|$ に戻る．）\n\n(2) $h(k)=\\begin{pmatrix}vk&m&m\\\\ m&vk&m\\\\ m&m&-vk\\end{pmatrix}$．$u=(1,-1,0)^T/\\sqrt2$ に作用させると，第1成分 $vk-m$，第2成分 $m-vk$，第3成分 $m-m=0$ なので $h(k)u=(vk-m)u$．このバンド $E=vk-m$ は右向きで $k=m/v$ で $E=0$ を横切り，質量項によってギャップが開かない．\n残りの部分空間を $e_1=(1,1,0)^T/\\sqrt2$，$e_2=(0,0,1)^T$ で張ると\n\\[ h=\\begin{pmatrix}vk+m&\\sqrt2m\\\\ \\sqrt2m&-vk\\end{pmatrix},\\quad E^2-mE-(v^2k^2+mvk+2m^2)=0. \\]\n$v^2k^2+mvk+2m^2=(vk+\\tfrac m2)^2+\\tfrac74m^2>0$ なので2根は異符号で，この2本はギャップをもつ．\n\\[ E_\\pm=\\frac{m\\pm\\sqrt{8m^2+4(vk+m/2)^2}}{2} \\]\nより，$k=-m/(2v)$ で $\\min E_+=\\dfrac{(1+2\\sqrt2)m}{2}$，$\\max E_-=\\dfrac{(1-2\\sqrt2)m}{2}$．\n右向き2本・左向き1本で $c_R-c_L\\neq0$ なので，どんな質量項でも少なくとも1本のカイラルモードが残ることの具体例になっている．"
+   }
+  ],
+  "idea": {
+   "tex": "質量項で開くギャップは右向き・左向きの対に限られる．速度が異なる場合のギャップの閉じた式と，カイラリティの差が残るギャップレス・モードを具体的に求める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "カイラルフェルミオン",
+   "質量項",
+   "ギャップ",
+   "カイラル中心電荷",
+   "エッジ状態"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-053",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ディラック櫛のバンド端と強結合極限のバンド幅",
+  "topic": "ディラック櫛のバンド端と強結合極限のバンド幅",
+  "statement": {
+   "tex": "質量 $\\mu$ の粒子が1次元周期ポテンシャル $V(x)=\\Omega\\sum_{n}\\delta(x-n\\ell)$（$\\Omega>0$）中を運動する．$k=\\sqrt{2\\mu E}/\\hbar$，$P=\\mu\\Omega\\ell/\\hbar^2$，エネルギー単位 $E_\\ell=\\hbar^2/(2\\mu\\ell^2)$ を用いる．\n\\begin{enumerate}\n\\item ブロッホの定理 $\\psi(x+\\ell)=e^{iK\\ell}\\psi(x)$ と $x=0$ での接続条件から，$\\cos K\\ell=\\cos k\\ell+P\\dfrac{\\sin k\\ell}{k\\ell}$ を導け．\n\\item 各許容バンドの上端は $P$ によらず $k\\ell=n\\pi$（$n=1,2,\\dots$）にあることを示せ．\n\\item $P\\gg1$ のとき最低バンドの幅が $\\Delta E\\approx\\dfrac{4\\pi^2}{P}E_\\ell$ となることを示せ．また $P=5$ のとき最低バンドの下端と幅を $E_\\ell$ 単位で数値的に求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) 証明（解説参照）　(3) $P=5$：下端 $E\\approx5.22E_\\ell$（$k\\ell\\approx2.284$），上端 $\\pi^2E_\\ell$，幅 $\\approx4.65E_\\ell$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $0<x<\\ell$ で $\\psi=Ae^{ikx}+Be^{-ikx}$，$-\\ell<x<0$ ではブロッホの定理より $\\psi(x)=e^{-iK\\ell}\\psi(x+\\ell)$．$x=0$ で連続：$A+B=e^{-iK\\ell}(Ae^{ik\\ell}+Be^{-ik\\ell})$．導関数の跳び $\\psi'(0^+)-\\psi'(0^-)=\\frac{2\\mu\\Omega}{\\hbar^2}\\psi(0)$：$ik(A-B)-e^{-iK\\ell}ik(Ae^{ik\\ell}-Be^{-ik\\ell})=\\frac{2\\mu\\Omega}{\\hbar^2}(A+B)$．$A,B$ の自明でない解の条件（行列式0）を整理すると $\\cos K\\ell=\\cos k\\ell+\\frac{\\mu\\Omega}{\\hbar^2k}\\sin k\\ell=\\cos k\\ell+P\\frac{\\sin k\\ell}{k\\ell}$．\n(2) 右辺を $f(k\\ell)$ とおくと，許容条件は $|f|\\le1$．$k\\ell=n\\pi$ では $\\sin=0$ で $f=(-1)^n$，$|f|=1$．また $f(x)=\\sqrt{1+P^2/x^2}\\cos(x-\\alpha)$（$\\tan\\alpha=P/x$）と書けて，振幅 $\\sqrt{1+P^2/x^2}>1$ なので $x$ を $n\\pi$ からわずかに増やすと $|f|>1$ となる（$f'(n\\pi)=(-1)^nP/(n\\pi)$ の符号から確かめられる）．よって $k\\ell=n\\pi$ は常にバンドの上端で，そのエネルギー $n^2\\pi^2E_\\ell$ は自由粒子と同じ（波動関数が各デルタの位置で節をもつ）．\n(3) 最低バンドは $f=1$ となる $x_b$ から $x=\\pi$（$f=-1$）まで．$x=\\pi-\\delta$ と置くと $f\\approx-1+\\frac{P\\delta}{\\pi}$．$f=1$ より $\\delta\\approx2\\pi/P$．$E=x^2E_\\ell$ なので $\\Delta E\\approx2\\pi\\delta E_\\ell=\\frac{4\\pi^2}{P}E_\\ell$．$P\\to\\infty$ で各井戸（長さ $\\ell$ の箱）の準位 $\\pi^2E_\\ell$ に縮んでいく（トンネルが抑えられる強結合極限）．$P=5$ では $\\cos x+5\\sin x/x=1$ を数値的に解いて $x_b=2.2845$，下端 $x_b^2E_\\ell=5.22E_\\ell$，幅 $(\\pi^2-x_b^2)E_\\ell=4.65E_\\ell$．"
+   }
+  ],
+  "idea": {
+   "tex": "デルタ櫛ではバンド上端が自由粒子の値に固定され，強い障壁ではバンド幅が 1/P で箱の準位へ縮む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "クローニッヒ・ペニー",
+   "ディラック櫛",
+   "ブロッホの定理",
+   "バンド幅",
+   "強結合"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-054",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 3,
+  "minutes": 30,
+  "theme": "デルタ関数くしのバンド端の極限",
+  "topic": "デルタ関数くしのバンド端の極限",
+  "statement": {
+   "tex": "1次元で斥力のデルタ関数くし $V(x)=\\Omega\\sum_{n}\\delta(x-n\\ell)$（$\\Omega>0$）中の質量 $m$ の粒子を考える．$E=\\hbar^2k^2/(2m)$，$P=m\\Omega\\ell/\\hbar^2$ とする．\n\\begin{enumerate}\n\\item ブロッホの定理 $\\psi(x+\\ell)=e^{iK\\ell}\\psi(x)$ を用いて，許されるエネルギーの条件 $\\cos K\\ell=\\cos k\\ell+P\\,\\dfrac{\\sin k\\ell}{k\\ell}$ を導け．\n\\item $P\\ll1$ のとき最低エネルギー（最低バンドの下端）を求め，その物理的意味を述べよ．\n\\item $P\\gg1$ のとき最低バンドの幅を $\\hbar,m,\\Omega,\\ell$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $E_{\\min}\\simeq\\Omega/\\ell$（ポテンシャルの空間平均）．　(3) $\\Delta E\\simeq\\dfrac{4\\pi^2}{P}\\dfrac{\\hbar^2}{2m\\ell^2}=\\dfrac{2\\pi^2\\hbar^4}{m^2\\Omega\\ell^3}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $0<x<\\ell$ で $\\psi=A\\sin kx+B\\cos kx$．ブロッホ条件より $-\\ell<x<0$ で $\\psi=e^{-iK\\ell}[A\\sin k(x+\\ell)+B\\cos k(x+\\ell)]$．$x=0$ で連続：$B=e^{-iK\\ell}(A\\sin k\\ell+B\\cos k\\ell)$．微分の跳び $\\psi'(0^+)-\\psi'(0^-)=\\frac{2m\\Omega}{\\hbar^2}\\psi(0)$：$kA-e^{-iK\\ell}k(A\\cos k\\ell-B\\sin k\\ell)=\\frac{2m\\Omega}{\\hbar^2}B$．第1式から $A\\sin k\\ell=B(e^{iK\\ell}-\\cos k\\ell)$ を第2式（$\\sin k\\ell$ 倍）に代入して整理すると\n\\[e^{iK\\ell}+e^{-iK\\ell}=2\\cos k\\ell+\\frac{2m\\Omega}{\\hbar^2k}\\sin k\\ell\\;\\Rightarrow\\;\\cos K\\ell=\\cos k\\ell+P\\frac{\\sin k\\ell}{k\\ell}.\\]\n\n(2) $z=k\\ell$．下端は右辺 $=1$ の最小の解（$K=0$）．小さい $z$ で $1-\\tfrac{z^2}{2}+P(1-\\tfrac{z^2}{6})=1$，$z^2\\simeq2P$．$E=\\frac{\\hbar^2z^2}{2m\\ell^2}\\simeq\\frac{\\hbar^2P}{m\\ell^2}=\\frac{\\Omega}{\\ell}$．これは $V$ の平均値 $\\bar V=\\Omega/\\ell$ に等しく，弱い周期ポテンシャルの1次摂動で $K=0$ の平面波が受けるエネルギーシフトそのもの．\n\n(3) $P\\gg1$ では $|{\\rm 右辺}|\\le1$ となるのは $\\sin z/z$ がほぼ0の付近のみ．最低バンドの上端は $z=\\pi$（右辺 $=-1$）．下端は $z=\\pi-\\delta$ で右辺 $=1$：$-1+P\\delta/\\pi\\simeq1$，$\\delta\\simeq2\\pi/P$．幅 $\\Delta E=\\frac{\\hbar^2}{2m\\ell^2}[\\pi^2-(\\pi-\\delta)^2]\\simeq\\frac{\\hbar^2}{2m\\ell^2}2\\pi\\delta=\\frac{4\\pi^2}{P}\\frac{\\hbar^2}{2m\\ell^2}=\\frac{2\\pi^2\\hbar^4}{m^2\\Omega\\ell^3}$．井戸間のトンネルが $1/\\Omega$ に比例して弱まり，強結合（タイトバインディング）的な細いバンドになる．"
+   }
+  ],
+  "idea": {
+   "tex": "Kronig–Penney のデルタ極限で，弱結合ではバンド下端が平均ポテンシャルに，強結合ではバンド幅が 1/Ω に比例することを両極限から導く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "バンド理論",
+   "Kronig-Penney",
+   "ブロッホの定理",
+   "タイトバインディング"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-055",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 3,
+  "minutes": 35,
+  "theme": "引力デルタ列の負エネルギーバンド",
+  "topic": "引力デルタ列の負エネルギーバンド",
+  "statement": {
+   "tex": "1次元のポテンシャル\n\\[ V(x)=-\\frac{\\hbar^2\\lambda}{m}\\sum_{n\\in\\mathbb Z}\\delta(x-na)\\qquad(\\lambda>0) \\]\n中の電子の負エネルギー状態 $E=-\\hbar^2\\mu^2/2m$ $(\\mu>0)$ を考える．\n\\begin{enumerate}\n\\item 原点での接続条件を導き，ブロッホ波数 $k$ と $\\mu$ の関係\n\\[ \\cos ka=\\cosh\\mu a-\\frac{\\lambda}{\\mu}\\sinh\\mu a \\]\nを示せ．\n\\item $\\lambda a\\gg1$ のとき，この関係が強束縛模型の分散 $E(k)\\approx E_b-2t_{\\mathrm{eff}}\\cos ka$ に帰着することを示し，$E_b$ と $t_{\\mathrm{eff}}$ を求めよ．\n\\item 負エネルギーのバンドが $E<0$ に完全に収まる（上端が $E=0$ に届かない）ための条件を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 接続条件 $\\psi'(0^+)-\\psi'(0^-)=-2\\lambda\\psi(0)$，関係式は解説参照． (2) $E_b=-\\frac{\\hbar^2\\lambda^2}{2m}$，$t_{\\mathrm{eff}}=\\frac{\\hbar^2\\lambda^2}{m}e^{-\\lambda a}$（バンド幅 $4t_{\\mathrm{eff}}$）． (3) $\\lambda a>2$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) シュレーディンガー方程式 $-\\frac{\\hbar^2}{2m}\\psi''-\\frac{\\hbar^2\\lambda}{m}\\delta(x)\\psi=E\\psi$ を原点をはさんで積分すると $\\psi'(0^+)-\\psi'(0^-)=-2\\lambda\\psi(0)$．$0<x<a$ では $\\psi''=\\mu^2\\psi$ なので，$\\psi(0)=\\psi_0$，$\\psi'(0^+)=p$ として\n\\[ \\psi(x)=\\psi_0\\cosh\\mu x+\\frac{p}{\\mu}\\sinh\\mu x . \\]\n$x=a$ で $\\psi(a)=C\\psi_0+\\frac{S}{\\mu}p$，$\\psi'(a^-)=\\mu S\\psi_0+Cp$（$C=\\cosh\\mu a$，$S=\\sinh\\mu a$）．接続条件で $\\psi'(a^+)=\\psi'(a^-)-2\\lambda\\psi(a)$．ゆえに $(\\psi,\\psi'^+)$ を1周期進める転送行列は\n\\[ T=\\begin{pmatrix}C & S/\\mu\\\\ \\mu S-2\\lambda C & C-2\\lambda S/\\mu\\end{pmatrix},\\qquad\\det T=1 . \\]\nブロッホ条件 $\\psi(x+a)=e^{ika}\\psi(x)$ は $T$ の固有値が $e^{\\pm ika}$ であることを意味し，$\\det T=1$ より $2\\cos ka=\\mathrm{tr}\\,T=2C-2\\lambda S/\\mu$．\n\n(2) $f(\\mu)=\\cosh\\mu a-\\frac{\\lambda}{\\mu}\\sinh\\mu a$ とおく．$\\mu=\\lambda$ で $f=e^{-\\lambda a}$，$\\lambda a\\gg1$ では $f'(\\lambda)\\approx\\frac{e^{\\lambda a}}{2\\lambda}$．$\\mu=\\lambda+\\delta$ として $\\cos ka\\approx e^{-\\lambda a}+\\frac{e^{\\lambda a}}{2\\lambda}\\delta$，よって $\\delta\\approx2\\lambda e^{-\\lambda a}\\cos ka$（定数項 $O(e^{-2\\lambda a})$ は省略）．\n\\[ E=-\\frac{\\hbar^2(\\lambda+\\delta)^2}{2m}\\approx-\\frac{\\hbar^2\\lambda^2}{2m}-\\frac{\\hbar^2\\lambda}{m}\\delta=E_b-\\frac{2\\hbar^2\\lambda^2}{m}e^{-\\lambda a}\\cos ka . \\]\n$E_b=-\\hbar^2\\lambda^2/2m$ は単一デルタの束縛エネルギーで，$t_{\\mathrm{eff}}=\\frac{\\hbar^2\\lambda^2}{m}e^{-\\lambda a}$ は隣のサイトの束縛状態 $\\propto e^{-\\lambda|x|}$ の重なりで決まる飛び移り積分．\n\n(3) $f(\\mu)$ は $\\mu$ の増加関数で（$\\mu\\to\\infty$ で $\\to\\infty$），バンドは $-1\\le f\\le1$ の範囲．上端（$E$ 最大，$\\mu$ 最小）は $f=-1$ に対応．$\\mu\\to0$ で $f\\to1-\\lambda a$ なので，$f=-1$ となる $\\mu>0$ が存在するのは $1-\\lambda a<-1$，すなわち $\\lambda a>2$．$\\lambda a\\le2$ ではバンドは $E=0$ を越えて正エネルギーの連続部分につながる．"
+   }
+  ],
+  "idea": {
+   "tex": "引力デルタ列の負エネルギーバンドは，大間隔極限で束縛状態の重なりによる強束縛バンド（幅 $\\propto e^{-\\lambda a}$）になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) λa>2"
+  },
+  "methods": [],
+  "tags": [
+   "デルタ関数ポテンシャル",
+   "転送行列",
+   "クローニッヒ・ペニー",
+   "強束縛",
+   "ブロッホの定理"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-056",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 3,
+  "minutes": 30,
+  "theme": "近自由電子の2次ギャップと消失",
+  "topic": "近自由電子の2次ギャップと消失",
+  "statement": {
+   "tex": "1次元の周期ポテンシャル中の電子\n\\[ -\\frac{\\hbar^2}{2m}\\psi''+V(x)\\psi=E\\psi,\\qquad V(x)=\\sum_{n\\ge1}\\alpha_n\\left(e^{inGx}+e^{-inGx}\\right),\\ G=\\frac{2\\pi}{a} \\]\nを近自由電子近似で扱う（$\\alpha_n$ は実数で小さい）．$\\varepsilon(k)=\\hbar^2k^2/2m$ とする．\n\\begin{enumerate}\n\\item $k=nG/2$ におけるギャップが1次摂動で $2|\\alpha_n|$ となることを示せ．\n\\item 純粋な余弦ポテンシャル（$\\alpha_1\\ne0$，$\\alpha_{n\\ge2}=0$）では $k=G$ のギャップは1次では0である．2次摂動でこのギャップを求めよ．\n\\item $\\alpha_1,\\alpha_2$ が両方0でないとき，$k=G$ のギャップを2次まで求め，$\\alpha_2$ を適当に選ぶとこのギャップが（この次数で）消えることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 解説参照． (2) $\\Delta_2=\\frac{2\\alpha_1^2}{\\varepsilon(G)}=\\frac{m\\alpha_1^2a^2}{\\pi^2\\hbar^2}$． (3) $\\Delta_2=2\\left|\\alpha_2+\\frac{\\alpha_1^2}{\\varepsilon(G)}\\right|$，$\\alpha_2=-\\alpha_1^2/\\varepsilon(G)$ で消える．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "平面波 $|q\\rangle=e^{iqx}/\\sqrt L$ の基底で $\\langle q'|V|q\\rangle=\\alpha_n$（$q'-q=\\pm nG$）．\n\n(1) $k=nG/2$ では $|k\\rangle$ と $|k-nG\\rangle=|-k\\rangle$ が縮退（エネルギー $\\varepsilon(k)$）し，$\\alpha_n$ で結合する．縮退摂動の $2\\times2$ 行列 $\\begin{pmatrix}\\varepsilon & \\alpha_n\\\\ \\alpha_n & \\varepsilon\\end{pmatrix}$ の固有値は $\\varepsilon\\pm|\\alpha_n|$ で，ギャップは $2|\\alpha_n|$．他の状態との結合は2次で両者に同程度のずれを与えるだけ．\n\n(2) $k=G$ で縮退するのは $|G\\rangle$ と $|-G\\rangle$（差 $2G$）．$\\alpha_2=0$ なら直接の結合は無い．2次では中間状態を通じた有効ハミルトニアン\n\\[ H^{\\mathrm{eff}}_{ij}=\\varepsilon(G)\\delta_{ij}+\\sum_{p\\ne\\pm G}\\frac{\\langle i|V|p\\rangle\\langle p|V|j\\rangle}{\\varepsilon(G)-\\varepsilon(p)} \\]\nを使う．非対角要素は $|0\\rangle$ を経由する経路だけ：$\\frac{\\alpha_1^2}{\\varepsilon(G)-0}$．対角要素は $|0\\rangle$ と $|\\pm2G\\rangle$ から同じ量だけずれる．よってギャップは\n\\[ \\Delta_2=\\frac{2\\alpha_1^2}{\\varepsilon(G)}=\\frac{2\\alpha_1^2\\cdot2m}{\\hbar^2(2\\pi/a)^2}=\\frac{m\\alpha_1^2a^2}{\\pi^2\\hbar^2}. \\]\n\n(3) 直接の結合 $\\alpha_2$ と2次の結合が足し合わされ，非対角要素は $\\alpha_2+\\alpha_1^2/\\varepsilon(G)$．したがって\n\\[ \\Delta_2=2\\left|\\alpha_2+\\frac{\\alpha_1^2}{\\varepsilon(G)}\\right| . \\]\n$\\alpha_2=-\\alpha_1^2/\\varepsilon(G)$ とすると二つの経路が干渉して打ち消し合い，ギャップが消える．ギャップの大きさはポテンシャルの「その」フーリエ成分だけでなく，高次の散乱経路との干渉でも決まる．"
+   }
+  ],
+  "idea": {
+   "tex": "第2ギャップは純余弦ポテンシャルでは2次の効果として現れ，直接項と2段散乱項の干渉で消失させることもできる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "近自由電子近似",
+   "バンドギャップ",
+   "2次摂動",
+   "マシュー方程式",
+   "干渉"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-057",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 3,
+  "minutes": 25,
+  "theme": "空格子のワニエ関数とその裾",
+  "topic": "空格子のワニエ関数とその裾",
+  "statement": {
+   "tex": "1次元，格子定数 $a$，単位胞数 $N\\to\\infty$ の系で，ポテンシャルが0の極限（空格子）の最低バンドを考える．そのブロッホ関数は $\\psi_k(x)=e^{ikx}/\\sqrt{Na}$（$|k|<\\pi/a$）である．ワニエ関数を $w_r(x)=\\frac{1}{\\sqrt N}\\sum_ke^{-ikr}\\psi_k(x)$（$r\\in a\\mathbb Z$）で定義する．\n\\begin{enumerate}\n\\item $w_0(x)$ を求めよ．\n\\item $\\int w_0(x)w_0(x-na)\\,dx=\\delta_{n0}$ を確かめよ．\n\\item ブロッホ関数の位相を $\\psi_k\\to e^{ikb}\\psi_k$ と付け替えると $w_0$ はどう変わるか．また $w_0$ の広がり $\\int x^2|w_0|^2dx$ は有限か．その理由をバンド構造の観点から説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $w_0(x)=\\frac{1}{\\sqrt a}\\frac{\\sin(\\pi x/a)}{\\pi x/a}$． (2) 解説参照（成立）． (3) $w_0(x)\\to w_0(x+b)$（中心が $-b$ へ移動）．広がりは発散する（$|w_0|^2\\propto1/x^2$ の裾）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $N\\to\\infty$ で $\\sum_k\\to\\frac{Na}{2\\pi}\\int_{-\\pi/a}^{\\pi/a}dk$．\n\\[ w_0(x)=\\frac1{\\sqrt N}\\frac{Na}{2\\pi}\\int_{-\\pi/a}^{\\pi/a}\\frac{e^{ikx}}{\\sqrt{Na}}dk=\\frac{\\sqrt a}{2\\pi}\\cdot\\frac{2\\sin(\\pi x/a)}{x}=\\frac{1}{\\sqrt a}\\frac{\\sin(\\pi x/a)}{\\pi x/a}. \\]\n\n(2) フーリエ変換で $w_0$ は $|k|<\\pi/a$ で一定値 $\\sqrt{a}/\\sqrt{2\\pi}$（規格化 $\\hat w(k)=\\int w e^{-ikx}dx/\\sqrt{2\\pi}$）をもつ箱型．パーセバルの等式で\n\\[ \\int w_0(x)w_0(x-na)dx=\\int_{-\\pi/a}^{\\pi/a}\\frac{a}{2\\pi}e^{-ikna}dk=\\frac{\\sin(n\\pi)}{n\\pi}=\\delta_{n0}. \\]\n\n(3) $\\psi_k\\to e^{ikb}\\psi_k$ なら $w_0(x)\\to\\frac{1}{\\sqrt N}\\sum_k\\frac{e^{ik(x+b)}}{\\sqrt{Na}}=w_0(x+b)$ で，中心が $x=-b$ に移る．このようにワニエ関数は位相の選び方（ゲージ）に依存し，中心も一意ではない．\n広がり：$|w_0|^2\\sim\\frac{a}{\\pi^2x^2}$ なので $\\int x^2|w_0|^2dx$ は線形発散する．ワニエ関数の減衰の速さは $k$ 空間でのブロッホ関数の滑らかさで決まる．空格子の最低バンドはゾーン端 $k=\\pm\\pi/a$ で上のバンドと縮退して接し，そこで（周期的に見た）$u_k$ が不連続に飛ぶ．$k$ 空間の不連続はフーリエ変換で $1/x$ の裾になる．ギャップが開いて孤立したバンドでは位相を解析的に選べ，ワニエ関数は指数関数的に局在できる．"
+   }
+  ],
+  "idea": {
+   "tex": "ワニエ関数の局在度はブロッホ関数の $k$ 依存性の滑らかさで決まり，バンドが縮退して接する空格子では sinc 型の $1/x$ 裾しか作れない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $w_0(x)$：(1/sqrt(a)) sin(πx/a)/(πx/a)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ワニエ関数",
+   "ブロッホ関数",
+   "ゲージ自由度",
+   "局在",
+   "空格子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-058",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 3,
+  "minutes": 35,
+  "theme": "2次元近自由電子とZ=2の絶縁条件",
+  "topic": "2次元近自由電子とZ=2の絶縁条件",
+  "statement": {
+   "tex": "質量 $m$ の電子が2次元正方格子（格子定数 $a$，$\\gamma=2\\pi/a$）のポテンシャル\n\\[ V(x,y)=2A\\left[\\cos\\gamma x+\\cos\\gamma y\\right]+4B\\cos\\gamma x\\cos\\gamma y\\qquad(0<B<A) \\]\n中を運動する．$A,B$ は小さいとして近自由電子近似（1次の縮退摂動）を用いる．\n\\begin{enumerate}\n\\item ゾーン辺の中点 $\\boldsymbol k=(\\gamma/2,0)$ と，ゾーンの角 $\\boldsymbol k=(\\gamma/2,\\gamma/2)$ におけるエネルギー固有値を求めよ．\n\\item 原子価 $Z=2$（単位胞あたり電子2個）の結晶が絶縁体となるための $A$ の条件を，$B$ を含めて求めよ．ただし最低バンドの最大値は角，第2バンドの最小値は辺の中点にあるとしてよい．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 辺中点：$\\frac{\\hbar^2\\gamma^2}{8m}\\pm A$．角：$\\frac{\\hbar^2\\gamma^2}{4m}+\\{2A+B,\\ -2A+B,\\ -B,\\ -B\\}$． (2) $A>\\frac{\\hbar^2\\gamma^2}{24m}+\\frac B3$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$V$ のフーリエ成分：$\\boldsymbol G=(\\pm\\gamma,0),(0,\\pm\\gamma)$ に $A$，$\\boldsymbol G=(\\pm\\gamma,\\pm\\gamma)$ に $B$．\n\n(1) 辺の中点 $(\\gamma/2,0)$ では $(\\gamma/2,0)$ と $(-\\gamma/2,0)$ が縮退（$\\varepsilon_e=\\hbar^2\\gamma^2/8m$）し，差 $(\\gamma,0)$ なので $A$ で結合．$B$ で結合する $(\\pm\\gamma/2,\\pm\\gamma)$ は縮退していないので1次では効かない．固有値 $\\varepsilon_e\\pm A$．\n角 $(\\gamma/2,\\gamma/2)$ では4点 $(\\pm\\gamma/2,\\pm\\gamma/2)$ が縮退（$\\varepsilon_c=\\hbar^2\\gamma^2/4m$）．辺で隣り合う2点（差が $(\\gamma,0)$ か $(0,\\gamma)$）は $A$，対角の2点（差 $(\\gamma,\\gamma)$ 型）は $B$ で結合する．状態を $(s_x\\gamma/2,s_y\\gamma/2)$，$s_x,s_y=\\pm1$ と書くと行列は正方形の辺に $A$，対角線に $B$ を置いたもので，$\\sigma_x,\\sigma_y=\\pm1$ を選んで係数 $c_{s_xs_y}=\\sigma_x^{(1-s_x)/2}\\sigma_y^{(1-s_y)/2}$ の状態を作ると，$s_x$ の反転で $c$ は $\\sigma_x$ 倍，$s_y$ の反転で $\\sigma_y$ 倍になるので，これは固有ベクトルで固有値は\n\\[ \\varepsilon_c+A(\\sigma_x+\\sigma_y)+B\\sigma_x\\sigma_y . \\]\nすなわち $\\varepsilon_c+2A+B$，$\\varepsilon_c-2A+B$，$\\varepsilon_c-B$（2重）．\n\n(2) $0<B<A$ では角での最低値は $\\varepsilon_c-2A+B$（$-2A+B<-B$）．絶縁体には最低バンドが完全に詰まり（$Z=2$ でちょうど1バンド），第2バンドとの間にギャップが必要：\n\\[ \\varepsilon_c-2A+B<\\varepsilon_e+A\\iff 3A>\\frac{\\hbar^2\\gamma^2}{4m}-\\frac{\\hbar^2\\gamma^2}{8m}+B\\iff A>\\frac{\\hbar^2\\gamma^2}{24m}+\\frac B3 . \\]\n（第2バンドの角での値 $\\varepsilon_c-B$ は $\\varepsilon_c-2A+B$ より上なので条件は変わらない．）対角成分 $B$ は角の最低準位を押し上げるため，絶縁体化にはより大きな $A$ が必要になる．"
+   }
+  ],
+  "idea": {
+   "tex": "2次元ではゾーンの角の4重縮退が辺の2重縮退より大きく下がるかどうかで金属・絶縁体が決まり，対角フーリエ成分がその条件をずらす．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "近自由電子近似",
+   "2次元正方格子",
+   "バンドギャップ",
+   "金属絶縁体",
+   "縮退摂動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-059",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 3,
+  "minutes": 25,
+  "theme": "非放物線バンドのサイクロトロン質量",
+  "topic": "非放物線バンドのサイクロトロン質量",
+  "statement": {
+   "tex": "2次元電子系の伝導帯が，非放物線性をもつ分散関係\n\\[ E\\left(1+\\frac{E}{E_g}\\right)=\\frac{\\hbar^2k^2}{2m^*} \\qquad (E\\ge 0) \\]\nで与えられるとする（$m^*$ はバンド底の有効質量，$E_g$ はバンドギャップ）．電子（電荷 $-e$）に面に垂直な一様磁場 $B$ をかけ，半古典運動方程式 $\\hbar\\dot{\\boldsymbol k}=-e\\,\\boldsymbol v\\times\\boldsymbol B$，$\\boldsymbol v=\\hbar^{-1}\\nabla_{\\boldsymbol k}E$ に従うとする．\n\\begin{enumerate}\n\\item エネルギー $E$ の電子が $\\boldsymbol k$ 空間で等エネルギー線を1周する周期 $T$ を，その等エネルギー線が囲む面積 $A(E)$ を用いて表し，サイクロトロン質量 $m_c\\equiv eBT/2\\pi$ を $E$ の関数として求めよ．\n\\item $E\\gg E_g$ では分散が線形 $E\\simeq\\hbar v_F k$ に近づく．$v_F$ を $m^*,E_g$ で表し，このとき $m_c\\simeq E/v_F^2$ となることを示せ（質量ゼロの粒子でもサイクロトロン運動の「質量」は有限）．\n\\item $m^*=0.014\\,m_e$，$E_g=0.24\\,\\mathrm{eV}$，$E=0.10\\,\\mathrm{eV}$，$B=1\\,\\mathrm{T}$ のとき，$m_c/m_e$ とサイクロトロン周波数 $f_c=1/T$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T=\\dfrac{\\hbar^2}{eB}\\dfrac{dA}{dE}$，$m_c=m^*\\left(1+\\dfrac{2E}{E_g}\\right)$　(2) $v_F=\\sqrt{E_g/2m^*}$，$m_c\\to 2m^*E/E_g=E/v_F^2$　(3) $m_c\\approx 0.0257\\,m_e$，$f_c\\approx 1.09\\times10^{12}\\,\\mathrm{Hz}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 運動方程式から $|\\dot{\\boldsymbol k}|=eBv_\\perp/\\hbar$ で，$\\dot{\\boldsymbol k}\\perp\\nabla_{\\boldsymbol k}E$ なので $E$ は保存し，電子は等エネルギー線上を回る．等エネルギー線の線要素を $dk_\\parallel$ とすると\n\\[ T=\\oint\\frac{dk_\\parallel}{|\\dot{\\boldsymbol k}|}=\\frac{\\hbar^2}{eB}\\oint\\frac{dk_\\parallel}{|\\nabla_{\\boldsymbol k}E|}. \\]\nエネルギーを $dE$ 変えると等エネルギー線は法線方向に $dE/|\\nabla_k E|$ だけずれるので $dA=dE\\oint dk_\\parallel/|\\nabla_kE|$，すなわち $T=\\dfrac{\\hbar^2}{eB}\\dfrac{dA}{dE}$．\n本問では $A=\\pi k^2=\\dfrac{2\\pi m^*}{\\hbar^2}E\\left(1+\\dfrac{E}{E_g}\\right)$ なので\n\\[ \\frac{dA}{dE}=\\frac{2\\pi m^*}{\\hbar^2}\\left(1+\\frac{2E}{E_g}\\right),\\quad T=\\frac{2\\pi m^*}{eB}\\left(1+\\frac{2E}{E_g}\\right),\\quad m_c=m^*\\left(1+\\frac{2E}{E_g}\\right). \\]\n(2) $E\\gg E_g$ では左辺 $\\simeq E^2/E_g$ なので $E\\simeq \\hbar k\\sqrt{E_g/2m^*}$，よって $v_F=\\sqrt{E_g/2m^*}$．このとき $m_c\\simeq 2m^*E/E_g=E/v_F^2$．これは線形分散 $A=\\pi E^2/(\\hbar v_F)^2$ から直接 $m_c=\\dfrac{\\hbar^2}{2\\pi}\\dfrac{dA}{dE}=E/v_F^2$ としても得られる．\n(3) $m_c=0.014\\times(1+0.20/0.24)=0.014\\times1.833=0.0257\\,m_e$．\n$f_c=\\dfrac{eB}{2\\pi m_c}=\\dfrac{1.602\\times10^{-19}\\times1}{2\\pi\\times0.0257\\times9.109\\times10^{-31}}\\approx1.09\\times10^{12}\\,\\mathrm{Hz}$．放物線バンドを仮定した値（$m^*$ を使う）の約 $1/1.83$ に低下する．"
+   }
+  ],
+  "idea": {
+   "tex": "周期公式 T=(ħ²/eB)dA/dE を非放物線バンドに適用すると，サイクロトロン質量がエネルギーに依存し，線形分散の極限で E/v_F² になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "サイクロトロン質量",
+   "半古典運動",
+   "非放物線バンド",
+   "ディラック分散",
+   "Onsager"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-060",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 3,
+  "minutes": 35,
+  "theme": "二量化鎖のパイエルス不安定性と最適二量化",
+  "topic": "二量化鎖のパイエルス不安定性と最適二量化",
+  "statement": {
+   "tex": "1原子あたり1個の電子（スピン込みで半分占有）をもつ1次元原子鎖を強束縛近似で扱う．隣接ホッピングが交互に $t_1=t(1+\\delta)$，$t_2=t(1-\\delta)$（$0<\\delta\\ll1$，$t>0$）となるように格子が二量化しているとする．第2種完全楕円積分 $E(k)=\\int_0^{\\pi/2}\\sqrt{1-k^2\\sin^2x}\\,dx$ と，$k'=\\sqrt{1-k^2}\\to0$ での展開 $E(k)\\simeq1+\\frac{k'^2}{2}\\left(\\ln\\frac{4}{k'}-\\frac12\\right)$ を用いてよい．\n\\begin{enumerate}\n\\item バンド分散 $\\pm|e(q)|$ を求め，バンドギャップと，電子1個あたりの平均エネルギー $\\bar e(\\delta)$ を $E(k)$ で表せ．$\\delta=0$ との差 $\\Delta\\bar e=\\bar e(\\delta)-\\bar e(0)$ の主要項を求めよ．\n\\item 二量化には格子の弾性エネルギーが1原子あたり $\\frac12\\kappa t\\,\\delta^2$（$\\kappa>0$ は無次元定数）だけかかる．どんなに大きな $\\kappa$ でも $\\delta=0$ は不安定であることを示し，1原子あたりの全エネルギーを最小にする $\\delta^*$ と，そのときのエネルギー利得を求めよ．\n\\item $t=2.5\\ \\mathrm{eV}$，$\\kappa=4$ のとき $\\delta^*$ とバンドギャップを数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $|e(q)|=\\sqrt{t_1^2+t_2^2+2t_1t_2\\cos q}$，ギャップ $2|t_1-t_2|=4t\\delta$，$\\bar e=-\\frac{4t}{\\pi}E(k)$（$k'=\\delta$），$\\Delta\\bar e\\simeq-\\frac{2t\\delta^2}{\\pi}\\left(\\ln\\frac4\\delta-\\frac12\\right)$．　(2) $\\delta^*=4e^{-1-\\pi\\kappa/4}$，利得 $-t\\delta^{*2}/\\pi$．　(3) $\\delta^*\\approx0.064$，ギャップ $\\approx0.64\\ \\mathrm{eV}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 単位胞に A,B の2原子．ブロッホ関数の周期部分 $(a,b)$ について\n\\[ e\\begin{pmatrix}a\\\\b\\end{pmatrix}=-\\begin{pmatrix}0&t_1+t_2e^{-iq}\\\\t_1+t_2e^{iq}&0\\end{pmatrix}\\begin{pmatrix}a\\\\b\\end{pmatrix} \\]\nより $e=\\pm|t_1+t_2e^{iq}|=\\pm\\sqrt{t_1^2+t_2^2+2t_1t_2\\cos q}$．ギャップは $q=\\pi$ で $2|t_1-t_2|=4t\\delta$．\n$t_1^2+t_2^2+2t_1t_2\\cos q=(t_1+t_2)^2\\left(1-k^2\\sin^2\\frac q2\\right)$，$k^2=\\frac{4t_1t_2}{(t_1+t_2)^2}=1-\\delta^2$．下のバンドがスピン2重に全部詰まるので電子1個あたり\n\\[ \\bar e=-\\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi}|e|dq=-\\frac{2t}{2\\pi}\\cdot4E(k)=-\\frac{4t}{\\pi}E(k). \\]\n$\\delta=0$ で $E(1)=1$，$\\bar e(0)=-4t/\\pi$．$k'=\\delta$ を展開式に入れて $\\Delta\\bar e\\simeq-\\frac{2t\\delta^2}{\\pi}\\left(\\ln\\frac4\\delta-\\frac12\\right)$．\n\n(2) 1原子あたり $f(\\delta)=\\frac12\\kappa t\\delta^2-\\frac{2t\\delta^2}{\\pi}\\left(\\ln\\frac4\\delta-\\frac12\\right)$．小さい $\\delta$ では $\\ln(4/\\delta)\\to\\infty$ のため第2項が勝ち，$f<0$：$\\delta=0$ は常に不安定（パイエルス不安定性）．\n\\[ f'(\\delta)=\\kappa t\\delta-\\frac{2t}{\\pi}\\left[2\\delta\\left(\\ln\\frac4\\delta-\\frac12\\right)-\\delta\\right]=\\kappa t\\delta-\\frac{4t\\delta}{\\pi}\\left(\\ln\\frac4\\delta-1\\right)=0 \\]\nより $\\ln\\frac4{\\delta^*}=1+\\frac{\\pi\\kappa}{4}$，$\\delta^*=4e^{-1-\\pi\\kappa/4}$．これを代入すると\n\\[ f(\\delta^*)=\\frac12\\kappa t\\delta^{*2}-\\frac{2t\\delta^{*2}}{\\pi}\\left(\\frac12+\\frac{\\pi\\kappa}4\\right)=-\\frac{t\\delta^{*2}}{\\pi}. \\]\n(3) $\\delta^*=4e^{-1-\\pi}\\approx0.0636$，ギャップ $4t\\delta^*\\approx0.64\\ \\mathrm{eV}$（展開を使わず楕円積分のまま数値最小化すると $\\delta^*\\approx0.0641$，ギャップ $0.641\\ \\mathrm{eV}$）．$\\delta^*$ が $\\kappa$ に対して指数関数的に小さい（BCS 型の非解析性）点に注意．"
+   }
+  ],
+  "idea": {
+   "tex": "SSH 型二量化の電子エネルギー利得は δ² ln(1/δ) で弾性損 δ² に必ず勝つため，最適二量化は結合定数に指数関数的に依存する（パイエルス転移）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "SSH模型",
+   "強束縛近似",
+   "パイエルス不安定性",
+   "楕円積分",
+   "バンドギャップ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-061",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 3,
+  "minutes": 35,
+  "theme": "強結合バンドの光学伝導度総和則",
+  "topic": "強結合バンドの光学伝導度総和則",
+  "statement": {
+   "tex": "格子定数 $a$，サイト数 $L$ の1次元鎖（体積 $V$）に，分散 $\\varepsilon(k)=-2t\\cos ka$（$t>0$）の単一の伝導帯がある．この帯の電子が寄与する光学伝導度（バンド内部分）$\\sigma_c$ には，$T=0$ で\n\\[ \\int_0^\\infty\\mathrm{Re}\\,\\sigma_c(\\omega)\\,d\\omega=\\frac{\\pi e^2}{2V\\hbar^2}\\sum_{k,s}n(k)\\frac{\\partial^2\\varepsilon}{\\partial k^2} \\]\nが成り立ち（$n(k)$ は占有数，$s$ はスピン），全電子 $N$ 個の光学伝導度には $\\int_0^\\infty\\mathrm{Re}\\,\\sigma\\,d\\omega=\\pi Ne^2/(2m_eV)$ が成り立つ．電子数を1サイトあたり $n=N/L$（$0\\le n\\le2$）とし，$L\\to\\infty$ とする．\n\\begin{enumerate}\n\\item バンド内スペクトル重み $W(n)=\\int_0^\\infty\\mathrm{Re}\\,\\sigma_c\\,d\\omega$ を $n$ の関数として求めよ．$W$ が最大になる $n$，および $n=2$ での値とその意味を述べよ．\n\\item $W=\\pi Ne^2/(2m_{\\rm opt}V)$ で光学的質量 $m_{\\rm opt}$ を定義する．$n\\to0$ の極限で $m_{\\rm opt}$ がバンド底の有効質量 $m_b=\\hbar^2/(2ta^2)$ に一致することを示し，$n=1$ での $m_{\\rm opt}/m_b$ を求めよ．\n\\item $m_b=m_e/4$ のとき，この伝導帯「だけ」を考えるとバンド内重みが全電子の総和則を上回ってしまうのは $n$ がいくら以下のときか（数値で）．このことから，軽い有効質量をもつ金属について何が結論されるか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $W=\\dfrac{\\pi e^2}{2V\\hbar^2}\\cdot\\dfrac{4ta^2L}{\\pi}\\sin\\dfrac{\\pi n}{2}$；最大は $n=1$（半充填），$n=2$ で $W=0$（バンド絶縁体）．　(2) $1/m_{\\rm opt}=\\dfrac{4ta^2}{\\pi\\hbar^2}\\dfrac{\\sin(\\pi n/2)}{n}$，$n\\to0$ で $m_b$，$n=1$ で $m_{\\rm opt}/m_b=\\pi/2$．　(3) $n<n^*\\approx1.575$．伝導帯単独では不可能で，軽い質量は他のバンドとの混成（他バンドの負の寄与）によってのみ実現する．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $\\partial_k^2\\varepsilon=2ta^2\\cos ka$．$T=0$ で $|k|\\le k_F$ を両スピンが占有し，$2\\cdot2k_F\\cdot La/(2\\pi)=N$ より $k_Fa=\\pi n/2$．和を積分に直すと\n\\[ \\sum_{k,s}n(k)\\partial_k^2\\varepsilon=2\\frac{La}{2\\pi}\\int_{-k_F}^{k_F}2ta^2\\cos ka\\,dk=\\frac{4ta^2L}{\\pi}\\sin\\frac{\\pi n}{2}. \\]\nしたがって $W=\\frac{\\pi e^2}{2V\\hbar^2}\\frac{4ta^2L}{\\pi}\\sin(\\pi n/2)$．$n=1$ で最大．$n=2$ では帯が満ちて $W=0$：満ちた帯は電流を運ばず，バンド内（Drude）重みを持たない．$\\sum\\partial_k^2\\varepsilon\\propto-\\sum\\varepsilon$ なので，重みは運動エネルギーの符号反転に比例する．\n\\item 定義より $\\frac{N}{m_{\\rm opt}}=\\frac{1}{\\hbar^2}\\sum n\\,\\partial_k^2\\varepsilon$，$N=nL$ を用いて\n\\[ \\frac{1}{m_{\\rm opt}}=\\frac{4ta^2}{\\pi\\hbar^2}\\frac{\\sin(\\pi n/2)}{n}. \\]\n$n\\to0$ で $\\sin(\\pi n/2)/n\\to\\pi/2$，$1/m_{\\rm opt}\\to2ta^2/\\hbar^2=1/m_b$．$n=1$ では $1/m_{\\rm opt}=4ta^2/(\\pi\\hbar^2)=(2/\\pi)/m_b$，$m_{\\rm opt}/m_b=\\pi/2$．\n\\item 全電子が伝導帯にあるとすると，条件 $W>\\pi Ne^2/(2m_eV)$ は $m_e/m_{\\rm opt}>1$，すなわち\n\\[ \\frac{m_e}{m_b}\\cdot\\frac{2}{\\pi}\\frac{\\sin(\\pi n/2)}{n}=\\frac{8}{\\pi}\\frac{\\sin(\\pi n/2)}{n}>1. \\]\n数値的に解くと $n<n^*\\approx1.575$．$T=0$ の基底状態では吸収のみが起こり $\\mathrm{Re}\\,\\sigma\\ge0$ なので，伝導帯以外の寄与で総和則を減らすことはできない．したがって，$m_b<m_e$ の帯が単独で存在する系は総和則と矛盾する．軽い有効質量は他のバンド（特に占有された下のバンド）とのk·p混成から生じ，そのバンドの電子の重みが減って全体の総和 $\\pi Ne^2/(2m_eV)$ が保たれる．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "バンド内総和則が分散の2階微分の占有平均（＝運動エネルギーの符号反転）で決まることを強結合帯で具体化し，有効質量が自由電子より軽い帯は単独では総和則と矛盾することを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "光学伝導度",
+   "f総和則",
+   "強結合模型",
+   "有効質量",
+   "Drude重み"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-062",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 3,
+  "minutes": 30,
+  "theme": "梯子型ナノリボンの金属・絶縁体条件",
+  "topic": "梯子型ナノリボンの金属・絶縁体条件",
+  "statement": {
+   "tex": "周期 $a$ の1次元梯子格子を考える．単位胞には上の脚の2サイト $1,3$ と下の脚の2サイト $2,4$ があり，オンサイトエネルギーは $0$．ホッピング（すべて $-t$ 形，$t_1,t_2,t_e>0$）は\n・横木：$1$–$2$，$3$–$4$ 間に $-t_e$\n・脚の胞内結合：$1$–$3$，$2$–$4$ 間に $-t_1$\n・脚の胞間結合：$3$–$1'$，$4$–$2'$（$'$ は隣の胞）間に $-t_2$\nである．\n\\begin{enumerate}\n\\item ブロッホ・ハミルトニアン（$4\\times4$）を書き，4本のバンド $E(k)$ を求めよ．\n\\item $E=0$（半充填）にギャップが開く条件と，ギャップの大きさを求めよ．\n\\item $t_1=2.70$ eV，$t_2=3.02$ eV のとき，$t_e=0.20$ eV と $t_e=2.70$ eV のそれぞれについてギャップを求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E=\\pm t_e\\pm|f(k)|$，$f=t_1+t_2e^{ika}$，$|f|=\\sqrt{t_1^2+t_2^2+2t_1t_2\\cos ka}$．　(2) $t_e<|t_1-t_2|$ または $t_e>t_1+t_2$ のとき絶縁体，ギャップ $2\\min(|t_1-t_2|-t_e,\\ t_e-t_1-t_2)$ の正の方；$|t_1-t_2|\\le t_e\\le t_1+t_2$ なら金属．　(3) $t_e=0.20$：$0.24$ eV（$k=\\pi/a$），$t_e=2.70$：ギャップ $0$（金属）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 基底 $(1,2,3,4)$ で $f(k)=t_1+t_2e^{ika}$ とおくと\n\\[ H(k)=-\\begin{pmatrix}0&t_e&f^*&0\\\\ t_e&0&0&f^*\\\\ f&0&0&t_e\\\\ 0&f&t_e&0\\end{pmatrix}. \\]\n上下の脚の入れ替えに対して対称なので，結合・反結合の組合せ $\\psi_\\pm=(\\psi_{\\rm 上}\\pm\\psi_{\\rm 下})/\\sqrt2$ で分離し，各ブロックは $\\mp t_e\\,\\mathbb 1-\\begin{pmatrix}0&f^*\\\\ f&0\\end{pmatrix}$．よって $E=\\mp t_e\\pm|f(k)|$，すなわち4本 $E=\\pm t_e\\pm|f|$．\n\\item $|f|$ の値域は $[|t_1-t_2|,\\ t_1+t_2]$（最小は $ka=\\pi$，最大は $k=0$）．$E=0$ に最も近いバンドは $t_e-|f|$ と $-t_e+|f|$ で，$|f(k)|=t_e$ となる $k$ があれば $E=0$ を横切る．よって $|t_1-t_2|\\le t_e\\le t_1+t_2$ で金属，それ以外で絶縁体．ギャップは $2\\min_k\\big||f|-t_e\\big|$：$t_e<|t_1-t_2|$ なら $2(|t_1-t_2|-t_e)$（$k=\\pi/a$），$t_e>t_1+t_2$ なら $2(t_e-t_1-t_2)$（$k=0$）．$t_1=t_2$（一様な脚）では $t_e\\le2t_1$ で常に金属で，脚のホッピングを交替させてはじめて弱い横木のもとでギャップが開く．\n\\item $|t_1-t_2|=0.32$ eV，$t_1+t_2=5.72$ eV．$t_e=0.20<0.32$ なのでギャップ $2(0.32-0.20)=0.24$ eV．$t_e=2.70$ は $[0.32,5.72]$ 内なので金属（ギャップ0）．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "鏡映対称性で梯子を2本のSSH鎖（横木で±t_eずれる）に分解すると，ホッピングの交替と横木の大小関係で金属・絶縁体が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "強結合近似",
+   "グラフェンナノリボン",
+   "SSH模型",
+   "バンドギャップ",
+   "梯子格子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "SS-04-012",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -1216,6 +3090,164 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-063",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 4,
+  "minutes": 40,
+  "theme": "副格子ポテンシャル付きハニカム格子とナノチューブのギャップ",
+  "topic": "副格子ポテンシャル付きハニカム格子とナノチューブのギャップ",
+  "statement": {
+   "tex": "炭素–炭素間距離 $a_{cc}$ のハニカム格子で，副格子 A のサイトのエネルギーを $+\\Delta$，副格子 B のサイトのエネルギーを $-\\Delta$（$\\Delta>0$）とし，最近接のホッピングを $-t$（$t>0$）とする強束縛模型を考える（重なり積分は無視）．基本並進ベクトルを $\\boldsymbol a_1=\\sqrt3a_{cc}(\\frac12,\\frac{\\sqrt3}{2})$，$\\boldsymbol a_2=\\sqrt3a_{cc}(-\\frac12,\\frac{\\sqrt3}{2})$ とし，ブロッホハミルトニアンを\n\\[ \\mathcal H(\\boldsymbol k)=\\begin{pmatrix}\\Delta&-tf(\\boldsymbol k)\\\\-tf^*(\\boldsymbol k)&-\\Delta\\end{pmatrix},\\qquad f(\\boldsymbol k)=1+e^{i\\boldsymbol k\\cdot\\boldsymbol a_1}+e^{i\\boldsymbol k\\cdot\\boldsymbol a_2} \\]\nとする．\n\\begin{enumerate}\n\\item バンド $E_\\pm(\\boldsymbol k)$ を求め，$\\boldsymbol K=\\left(\\frac{4\\pi}{3\\sqrt3a_{cc}},0\\right)$ で $f=0$ となることを示して，バンドギャップを求めよ．\n\\item $\\boldsymbol k=\\boldsymbol K+\\boldsymbol\\kappa$（$|\\boldsymbol\\kappa|a_{cc}\\ll1$）で $|f|\\simeq\\frac32a_{cc}|\\boldsymbol\\kappa|$ となることを用い，$E_\\pm$ を $\\hbar v_F\\equiv\\frac32ta_{cc}$ で表せ．伝導帯の底付近の有効質量 $m^*$ を求めよ．\n\\item この 2 次元シートを巻きベクトル $\\boldsymbol w=n\\boldsymbol a_1+m\\boldsymbol a_2$ で丸めた直径 $d=|\\boldsymbol w|/\\pi$ のナノチューブでは，$\\boldsymbol k\\cdot\\boldsymbol w\\in2\\pi\\mathbb Z$ の波数のみが許される．$d$ が十分大きいとき，バンドギャップを $n-m$ が 3 の倍数の場合とそうでない場合に分けて求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_\\pm=\\pm\\sqrt{\\Delta^2+t^2|f(\\boldsymbol k)|^2}$，$E_g=2\\Delta$（$\\boldsymbol K$ 点）．\n(2) $E_\\pm\\simeq\\pm\\sqrt{\\Delta^2+(\\hbar v_F\\kappa)^2}$，$m^*=\\Delta/v_F^2$．\n(3) $n-m\\equiv0\\pmod3$：$E_g=2\\Delta$；それ以外：$E_g=2\\sqrt{\\Delta^2+\\left(\\dfrac{2\\hbar v_F}{3d}\\right)^2}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathcal H=\\Delta\\sigma_z+(\\text{非対角})$ の形で，$\\mathcal H^2=(\\Delta^2+t^2|f|^2)\\mathbb 1$ なので $E_\\pm=\\pm\\sqrt{\\Delta^2+t^2|f(\\boldsymbol k)|^2}$．\n$\\boldsymbol K\\cdot\\boldsymbol a_1=\\frac{4\\pi}{3\\sqrt3a_{cc}}\\cdot\\frac{\\sqrt3a_{cc}}{2}=\\frac{2\\pi}{3}$，$\\boldsymbol K\\cdot\\boldsymbol a_2=-\\frac{2\\pi}{3}$ なので\n\\[ f(\\boldsymbol K)=1+e^{2\\pi i/3}+e^{-2\\pi i/3}=1+2\\cos\\frac{2\\pi}{3}=0. \\]\n$|f|\\ge0$ なので $E_+\\ge\\Delta$，$E_-\\le-\\Delta$ で，等号は $\\boldsymbol K$ で成り立つ．単位胞あたり電子 2 個（各サイト 1 個）で下のバンドが満ちるので，ギャップは $E_g=2\\Delta$（$\\Delta=0$ のグラフェンではギャップが閉じたディラック点）．\n\n(2) $|f|\\simeq\\frac32a_{cc}\\kappa$ を代入して\n\\[ E_\\pm\\simeq\\pm\\sqrt{\\Delta^2+\\left(\\tfrac32ta_{cc}\\kappa\\right)^2}=\\pm\\sqrt{\\Delta^2+(\\hbar v_F\\kappa)^2}. \\]\nこれは静止エネルギー $\\Delta$（$\\leftrightarrow mc^2$），光速 $v_F$（$\\leftrightarrow c$）の相対論的分散と同形．$\\hbar v_F\\kappa\\ll\\Delta$ で展開すると\n\\[ E_+\\simeq\\Delta+\\frac{(\\hbar v_F\\kappa)^2}{2\\Delta}=\\Delta+\\frac{\\hbar^2\\kappa^2}{2m^*},\\qquad m^*=\\frac{\\Delta}{v_F^2}. \\]\n\n(3) $\\boldsymbol w$ 方向の単位ベクトルを $\\hat{\\boldsymbol e}_w$ とし，$k_\\perp=\\boldsymbol k\\cdot\\hat{\\boldsymbol e}_w$ とすると，条件は $k_\\perp=2\\pi p/|\\boldsymbol w|=2p/d$（$p\\in\\mathbb Z$）．$\\boldsymbol K$ 点の周方向成分は\n\\[ \\boldsymbol K\\cdot\\boldsymbol w=\\frac{2\\pi}{3}(n-m)\\ \\Rightarrow\\ K_\\perp=\\frac{2}{d}\\cdot\\frac{n-m}{3}. \\]\nよって $\\kappa_\\perp=k_\\perp-K_\\perp=\\frac{2}{d}\\left(p-\\frac{n-m}{3}\\right)$．軸方向成分 $\\kappa_\\parallel$ は連続．各 1 次元バンドは\n\\[ E=\\pm\\sqrt{\\Delta^2+(\\hbar v_F)^2(\\kappa_\\perp^2+\\kappa_\\parallel^2)} \\]\nで，ギャップは $\\kappa_\\parallel=0$ と $|\\kappa_\\perp|$ の最小値で決まる（もう一つの谷 $\\boldsymbol K'=-\\boldsymbol K$ でも同じ値）．\n・$n-m\\equiv0\\pmod3$：$p=(n-m)/3$ で $\\kappa_\\perp=0$ が許され $E_g=2\\Delta$．\n・それ以外：$p-(n-m)/3$ の最小の絶対値は $1/3$ で $|\\kappa_\\perp|_{\\min}=\\frac{2}{3d}$，\n\\[ E_g=2\\sqrt{\\Delta^2+\\left(\\frac{2\\hbar v_F}{3d}\\right)^2}. \\]\n$\\Delta=0$ でグラフェンナノチューブの「$n-m$ が 3 の倍数なら金属，それ以外は $E_g=4\\hbar v_F/3d$ の半導体」の規則に戻る．$\\Delta\\ne0$ ではどのチューブも絶縁的で，2 つのギャップの起源（質量項と周方向の量子化）が 2 乗和で合成される．"
+   }
+  ],
+  "idea": {
+   "tex": "副格子ポテンシャルはディラック点に質量 Δ を与え，ナノチューブの量子化による横方向波数の寄与と2乗和で合成される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "強束縛",
+   "ハニカム格子",
+   "ディラック点",
+   "質量項",
+   "カーボンナノチューブ",
+   "バンドギャップ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-064",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 4,
+  "minutes": 40,
+  "theme": "二量化鎖の有効質量とパイエルス不安定性",
+  "topic": "二量化鎖の有効質量とパイエルス不安定性",
+  "statement": {
+   "tex": "長さ $b$ の単位胞に2つのサイト A，B をもつ1次元鎖を考える．胞内の A–B 間の跳び移りは $t$，隣の胞との B–A 間の跳び移りは $t'$（$t,t'>0$）で，サイトエネルギーは $0$ である．電子はスピン $1/2$ で，1サイト当たり1個（半分占有）とする．\n\\begin{enumerate}\n\\item バンド $\\varepsilon_\\pm(k)$，バンドギャップ，および上のバンドの底での電子の有効質量 $m^*$ を求めよ．\n\\item $k_BT\\ll|t-t'|$ のとき，熱的に上のバンドに励起された電子の数密度（単位長さ当たり）を求めよ．\n\\item $t=t_0(1+\\delta)$，$t'=t_0(1-\\delta)$ と二量化し，格子の弾性エネルギーが1胞当たり $C\\delta^2$ だけ増えるとする．$T=0$ で1胞当たりの電子エネルギーの $\\delta$ 依存性を求め，$\\delta=0$ が常に不安定であることを示せ．また $C\\gg t_0$ のときの平衡の $\\delta$ とギャップを求めよ．必要なら $\\int_0^{\\pi/2}\\sqrt{1-(1-\\delta^2)\\sin^2u}\\,du\\simeq1+\\frac{\\delta^2}{2}\\left(\\ln\\frac4\\delta-\\frac12\\right)$（$\\delta\\ll1$）を用いてよい．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\varepsilon_\\pm=\\pm\\sqrt{t^2+t'^2+2tt'\\cos kb}$，ギャップ $2|t-t'|$，$m^*=\\frac{\\hbar^2|t-t'|}{tt'b^2}$\n(2) $n=\\sqrt{\\frac{2m^*k_BT}{\\pi\\hbar^2}}\\,e^{-|t-t'|/k_BT}$\n(3) $E_{\\rm el}\\simeq-\\frac{8t_0}{\\pi}-\\frac{4t_0}{\\pi}\\delta^2\\left(\\ln\\frac4\\delta-\\frac12\\right)$，$\\delta_{\\rm eq}\\simeq4e^{-1-\\pi C/(4t_0)}$，ギャップ $4t_0\\delta_{\\rm eq}\\simeq16t_0e^{-1-\\pi C/(4t_0)}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ブロッホ状態 $(\\alpha,\\beta)e^{ikbn}$ に対するハミルトニアンは\n\\[ H(k)=-\\begin{pmatrix}0&t+t'e^{-ikb}\\\\t+t'e^{ikb}&0\\end{pmatrix},\\qquad \\varepsilon_\\pm=\\pm|t+t'e^{ikb}|=\\pm\\sqrt{t^2+t'^2+2tt'\\cos kb}. \\]\n$k=\\pi/b$ で $|\\varepsilon|$ は最小値 $|t-t'|$ をとり，ギャップは $2|t-t'|$．$kb=\\pi+qb$ とすると $\\cos kb\\simeq-1+q^2b^2/2$ で\n\\[ \\varepsilon_+\\simeq\\sqrt{(t-t')^2+tt'b^2q^2}\\simeq|t-t'|+\\frac{tt'b^2}{2|t-t'|}q^2, \\]\nよって $m^*=\\hbar^2|t-t'|/(tt'b^2)$．価電子帯の頂上の正孔も同じ有効質量をもつ．\n\n(2) バンドが $\\varepsilon\\to-\\varepsilon$ で対称なので，電子数と正孔数が等しくなるには $\\mu=0$．$k_BT\\ll|t-t'|$ ではボルツマン近似と有効質量近似が使え，スピン2重を含めて\n\\[ n=2\\int\\frac{dq}{2\\pi}e^{-(|t-t'|+\\hbar^2q^2/2m^*)/k_BT}=\\frac{2}{2\\pi}\\sqrt{\\frac{2\\pi m^*k_BT}{\\hbar^2}}e^{-|t-t'|/k_BT}=\\sqrt{\\frac{2m^*k_BT}{\\pi\\hbar^2}}e^{-|t-t'|/k_BT}. \\]\n\n(3) 下のバンドがスピン2重で満たされるので，1胞当たり $E_{\\rm el}=-2\\int_{-\\pi/b}^{\\pi/b}\\frac{b\\,dk}{2\\pi}|\\varepsilon(k)|$．$\\theta=kb$ として\n\\[ t^2+t'^2+2tt'\\cos\\theta=2t_0^2(1+\\delta^2)+2t_0^2(1-\\delta^2)\\cos\\theta=4t_0^2\\left[\\cos^2\\frac\\theta2+\\delta^2\\sin^2\\frac\\theta2\\right] \\]\nなので，$u=\\theta/2$ として\n\\[ E_{\\rm el}=-\\frac{4t_0}{\\pi}\\int_0^{\\pi}\\sqrt{1-(1-\\delta^2)\\sin^2\\frac\\theta2}\\,d\\theta=-\\frac{8t_0}{\\pi}\\int_0^{\\pi/2}\\sqrt{1-(1-\\delta^2)\\sin^2u}\\,du\\simeq-\\frac{8t_0}{\\pi}-\\frac{4t_0}{\\pi}\\delta^2\\left(\\ln\\frac4\\delta-\\frac12\\right). \\]\n全エネルギー $E(\\delta)=E_{\\rm el}+C\\delta^2$ の $\\delta$ 依存部分は $\\delta^2[C-\\frac{4t_0}{\\pi}(\\ln\\frac4\\delta-\\frac12)]$ で，$\\delta\\to0$ で $\\ln(1/\\delta)\\to\\infty$ なので，$C$ がどれほど大きくても十分小さい $\\delta\\neq0$ で $E(\\delta)<E(0)$ となる．よって $\\delta=0$ は常に不安定（パイエルス不安定性）．\n$dE/d\\delta=0$：\n\\[ -\\frac{4t_0}{\\pi}\\left[2\\delta\\left(\\ln\\frac4\\delta-\\frac12\\right)-\\delta\\right]+2C\\delta=0\\ \\Rightarrow\\ \\ln\\frac4\\delta=1+\\frac{\\pi C}{4t_0}, \\]\n$\\delta_{\\rm eq}\\simeq4e^{-1-\\pi C/(4t_0)}$（$C\\gg t_0$ で $\\delta\\ll1$ と整合）．ギャップは $2|t-t'|=4t_0\\delta_{\\rm eq}\\simeq16t_0e^{-1-\\pi C/(4t_0)}$ で，BCS の超伝導ギャップと同じく結合定数に対して指数関数的に小さい．"
+   }
+  ],
+  "idea": {
+   "tex": "二量化鎖のギャップ端の有効質量はギャップに比例し、半分占有では電子エネルギーの利得がδ²ln(1/δ)となって任意の弾性コストに勝ち、指数関数的に小さいパイエルスギャップが開く。"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "強束縛模型",
+   "SSH模型",
+   "有効質量",
+   "真性キャリア密度",
+   "パイエルス転移",
+   "二量化"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-04-065",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-56",
+  "level": 4,
+  "minutes": 30,
+  "theme": "擬フェルミオン表示と虚の化学ポテンシャル",
+  "topic": "擬フェルミオン表示と虚の化学ポテンシャル",
+  "statement": {
+   "tex": "各サイトに2つのフェルミオン $a_{1},a_{2}$ を置き，スピンを $S^+=a_1^\\dagger a_2$，$S^-=a_2^\\dagger a_1$，$S^z=\\frac12(a_1^\\dagger a_1-a_2^\\dagger a_2)$ で表す．サイトあたり4次元のフォック空間には粒子数 $n=0,1,2$ の状態がある．\n\\begin{enumerate}\n\\item 各 $n$ の部分空間で $\\mathbf S^2$ の値を求め，$n=1$ だけがスピン $1/2$ を表すことを示せ．\n\\item 1サイトのハミルトニアン $H=-2hS^z$ に対し，$\\mathrm{Tr}\\,e^{-\\beta(H-\\mu\\hat n)}$ を $\\mu=i\\pi/(2\\beta)$ で計算し，物理的なスピン $1/2$ の分配関数 $Z_{\\rm phys}=2\\cosh\\beta h$ とどのような関係にあるか求めよ．\n\\item 2サイトのハイゼンベルク模型 $H=J\\,\\mathbf S_1\\cdot\\mathbf S_2-2h(S_1^z+S_2^z)$ でも同じ $\\mu$ を各サイトに入れると，全フォック空間（16次元）のトレースが $Z_{\\rm phys}$ の定数倍になることを示し，その定数を求めよ．また $Z_{\\rm phys}$ を書け．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $n=0,2$ で $\\mathbf S^2=0$，$n=1$ で $3/4$．　(2) $\\mathrm{Tr}=i\\,Z_{\\rm phys}=2i\\cosh\\beta h$．　(3) 定数 $i^2=-1$，$Z_{\\rm phys}=e^{3\\beta J/4}+e^{-\\beta J/4}(1+2\\cosh2\\beta h)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $n=0$（真空）と $n=2$（$a_1^\\dagger a_2^\\dagger|0\\rangle$）では $S^\\pm$ は状態を消し（$n=2$ では $a_1^\\dagger a_2$ が占有された1に生成しようとして0），$S^z=0$．よって $\\mathbf S^2=0$．$n=1$ の2状態 $a_1^\\dagger|0\\rangle,a_2^\\dagger|0\\rangle$ では $S^z=\\pm\\frac12$ で $S^\\pm$ が互いに移し，$[S^+,S^-]=a_1^\\dagger a_1-a_2^\\dagger a_2=2S^z$ が成り立ち，$\\mathbf S^2=\\frac34$．\n\n(2) $e^{\\beta\\mu\\hat n}=e^{i\\pi\\hat n/2}=i^{\\hat n}$．$n=0$：エネルギー0，重み1．$n=2$：エネルギー0，重み $i^2=-1$．両者は打ち消す．$n=1$：重み $i$ で $e^{\\pm\\beta h}$．\n\\[ \\mathrm{Tr}\\,e^{-\\beta(H-\\mu\\hat n)}=1-1+i(e^{\\beta h}+e^{-\\beta h})=i\\,Z_{\\rm phys}. \\]\n期待値は $\\langle S^z\\rangle=\\mathrm{Tr}(S^ze^{\\cdots})/\\mathrm{Tr}(e^{\\cdots})=\\frac12\\tanh\\beta h$ と物理的な値が厳密に得られる．\n\n(3) 各サイトについて，非物理状態（$n_i=0$ または $2$）では $\\mathbf S_i=0$ なので $H$ はそのサイトの $n_i=0,2$ の区別によらない．他サイトの状態を固定して $n_i=0$ と $n_i=2$ の寄与を足すと，重み $1+i^2=0$ で打ち消す．したがって全サイトが $n_i=1$ の状態だけが残り，各サイト因子 $i$ を掛けて\n\\[ \\mathrm{Tr}=i^2Z_{\\rm phys}=-Z_{\\rm phys}. \\]\n（一般に $N_s$ サイトでは $i^{N_s}$．）物理的な分配関数は一重項 $E=-3J/4$，三重項 $E=J/4-2hm$（$m=0,\\pm1$）より\n\\[ Z_{\\rm phys}=e^{3\\beta J/4}+e^{-\\beta J/4}\\bigl(1+2\\cosh2\\beta h\\bigr). \\]\n相互作用があっても拘束条件 $n_i=1$ を厳密に課せるのは，非物理状態がスピンを持たず相互作用から切り離されるためである．"
+   }
+  ],
+  "idea": {
+   "tex": "スピンの2フェルミオン表示では非物理状態がS=0なので，虚の化学ポテンシャル iπT/2 で n=0,2 の寄与が厳密に打ち消し，相互作用系でも拘束が自動的に課される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "擬フェルミオン",
+   "ポポフフェドトフ",
+   "スピン経路積分",
+   "虚の化学ポテンシャル",
+   "ハイゼンベルク模型"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false

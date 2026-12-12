@@ -408,6 +408,470 @@
   }
  },
  {
+  "id": "QM-09-023",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-96",
+  "level": 2,
+  "minutes": 25,
+  "theme": "β崩壊後の電子状態の分布と平均エネルギー",
+  "topic": "β崩壊後の電子状態の分布と平均エネルギー",
+  "statement": {
+   "tex": "水素様原子（核電荷 $Z$）の電子が基底状態 1s にある．核がβ崩壊で瞬時に核電荷 $Z'=Z+1$ になる（換算質量の変化は無視，ボーア半径 $a_0$）．\n\\begin{enumerate}\n\\item 崩壊直後に電子が新しい原子の 1s 状態に見出される確率 $P_{1s}(Z\\to Z')$ を求めよ．$Z\\gg1$ での漸近形も求めよ．\n\\item $Z=1\\to Z'=2$ のとき，電子が新しい原子の 2s 状態に見出される確率を求めよ．2p 状態の確率はいくらか．\n\\item $Z=1\\to2$ のとき，崩壊直後の電子のエネルギーの期待値（新しいハミルトニアンに関する）を $\\mathrm{Ry}=me^4/2\\hbar^2$ で表し，1s と 2s の確率だけでは期待値を説明しきれないことから何が言えるか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P_{1s}=\\left(\\dfrac{4ZZ'}{(Z+Z')^2}\\right)^3$；$Z\\gg1$ で $P_{1s}\\approx1-\\dfrac{3}{4Z^2}$．　(2) $P_{2s}=1/4$，$P_{2p}=0$．　(3) $\\langle H'\\rangle=-3\\,\\mathrm{Ry}$；高い準位や電離状態（連続状態）にも確率が分配される．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "突然近似：崩壊直後の波動関数は元の $\\psi_{1s}^{(Z)}$ のまま．$\\psi_{1s}^{(Z)}=\\frac{1}{\\sqrt\\pi}\\left(\\frac{Z}{a_0}\\right)^{3/2}e^{-Zr/a_0}$．\n(1) $\\langle\\psi^{(Z')}_{1s}|\\psi^{(Z)}_{1s}\\rangle=\\frac{(ZZ')^{3/2}}{\\pi a_0^3}4\\pi\\int_0^\\infty r^2e^{-(Z+Z')r/a_0}dr=\\frac{8(ZZ')^{3/2}}{(Z+Z')^3}$．よって $P_{1s}=\\frac{64Z^3Z'^3}{(Z+Z')^6}=\\left(\\frac{4ZZ'}{(Z+Z')^2}\\right)^3$．$Z'=Z+1$ で $\\frac{4Z(Z+1)}{(2Z+1)^2}=1-\\frac{1}{(2Z+1)^2}$ より $P_{1s}\\approx1-\\frac{3}{4Z^2}$．$Z=1$ では $512/729\\approx0.702$．\n(2) He$^+$ の 2s：$R_{2s}=2\\left(\\frac{1}{a_0}\\right)^{3/2}\\left(1-\\frac{r}{a_0}\\right)e^{-r/a_0}$（$Z'=2$）．$R_{1s}^{(1)}=2a_0^{-3/2}e^{-r/a_0}$ と重なり積分：$a_0$ 単位で $4\\int_0^\\infty r^2(1-r)e^{-2r}dr=4\\left(\\frac14-\\frac38\\right)=-\\frac12$，$P_{2s}=\\frac14$．2p は角運動量が異なり，球対称な初期状態との重なりは0．\n(3) $H'=\\frac{p^2}{2m}-\\frac{2e^2}{r}$．1s 状態で $\\langle p^2/2m\\rangle=\\mathrm{Ry}$，$\\langle e^2/r\\rangle=e^2/a_0=2\\,\\mathrm{Ry}$ なので $\\langle H'\\rangle=\\mathrm{Ry}-2\\cdot2\\,\\mathrm{Ry}=-3\\,\\mathrm{Ry}\\approx-40.8$ eV．1s（$-4$Ry）と 2s（$-1$Ry）の寄与だけだと $\\frac{512}{729}(-4)+\\frac14(-1)\\approx-3.06$Ry で，残り約 $5\\%$ の確率は $n\\ge3$ の s 準位と連続状態（電離）に行き，それらが期待値を $-3$Ry まで押し上げる（$E>0$ の電離成分がある）．"
+   }
+  ],
+  "idea": {
+   "tex": "突然近似の重なり積分で遷移確率が出る．Z→Z+1の1s生存確率は1-3/(4Z²)で，平均エネルギーとの比較から高励起・電離成分の存在が分かる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $P_{2s}$：1/4 ; $P_{2p}$：0\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "突然近似",
+   "β崩壊",
+   "水素様原子",
+   "重なり積分",
+   "電離"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-09-024",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-96",
+  "level": 2,
+  "minutes": 25,
+  "theme": "V形ポテンシャルと量子バウンサー",
+  "topic": "V形ポテンシャルと量子バウンサー",
+  "statement": {
+   "tex": "一次元ポテンシャル $V(x)=F|x|$（$F>0$）中の質量 $m$ の粒子を考える．エネルギーの単位を $\\varepsilon_0=(\\hbar^2F^2/2m)^{1/3}$ とする．\n\\begin{enumerate}\n\\item 準古典近似（転回点2つ）で全準位 $E_n$ $(n=0,1,2,\\dots)$ を求めよ．\n\\item 厳密解は，$x>0$ で Airy 関数 $\\mathrm{Ai}\\big((x-E/F)/\\ell\\big)$（$\\ell=(\\hbar^2/2mF)^{1/3}$）で表される．偶パリティ準位と奇パリティ準位の厳密な量子化条件を Airy 関数の零点 $a_s$（$\\mathrm{Ai}(a_s)=0$）および $\\mathrm{Ai}'$ の零点 $a'_s$ を用いて書け．奇パリティ準位が「床の上で跳ねる粒子（$x<0$ が無限大の壁）」の準位と一致することを示し，そこへの準古典近似の位相 $n+\\frac34$ が (1) の結果から自然に出ることを説明せよ．$a'_1=-1.0188$，$a_1=-2.3381$ を用いて，最低2準位について (1) との相対誤差を求めよ．\n\\item 水平な鏡の上で重力により跳ねる中性子（$F=mg$，$m=1.675\\times10^{-27}\\,$kg，$g=9.81\\,$m/s$^2$）の基底状態エネルギー（peV）と，古典的到達高さ $E_1/(mg)$（$\\mu$m）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_n=\\left[\\frac{3\\pi}{4}\\left(n+\\frac12\\right)\\right]^{2/3}\\varepsilon_0$．\n(2) 偶：$\\mathrm{Ai}'(-E/\\varepsilon_0)=0$ → $E=-a'_s\\varepsilon_0$；奇：$\\mathrm{Ai}(-E/\\varepsilon_0)=0$ → $E=-a_s\\varepsilon_0$（床の問題と同一）．(1) の奇数 $n=2j+1$ で $[\\frac{3\\pi}{2}(j+\\frac34)]^{2/3}$．誤差：偶基底 $1.1155$ vs $1.0188$（+9.5\\%），奇最低 $2.3203$ vs $2.3381$（$-0.8\\%$）．\n(3) $E_1\\approx1.41\\,$peV，高さ $\\approx13.7\\,\\mu$m．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\oint p\\,dx=2\\int_{-E/F}^{E/F}\\sqrt{2m(E-F|x|)}\\,dx=4\\cdot\\frac{2}{3}\\frac{\\sqrt{2m}E^{3/2}}{F}=2\\pi\\hbar(n+\\frac12)$．よって $E^{3/2}=\\frac{3\\pi\\hbar F}{4\\sqrt{2m}}(n+\\frac12)$，$\\varepsilon_0^{3/2}=\\hbar F/\\sqrt{2m}$ を使って $E_n=[\\frac{3\\pi}{4}(n+\\frac12)]^{2/3}\\varepsilon_0$．\n(2) $x>0$ で $-\\frac{\\hbar^2}{2m}\\psi''+Fx\\psi=E\\psi$，$\\xi=(x-E/F)/\\ell$ で $\\psi''(\\xi)=\\xi\\psi$．$x\\to\\infty$ で減衰する解は $\\mathrm{Ai}(\\xi)$．$x=0$ で $\\xi_0=-E/(F\\ell)=-E/\\varepsilon_0$．偶関数は $\\psi'(0)=0$ → $\\mathrm{Ai}'(-E/\\varepsilon_0)=0$，奇関数は $\\psi(0)=0$ → $\\mathrm{Ai}(-E/\\varepsilon_0)=0$．後者は $x=0$ に無限大の壁を置いた半空間問題の条件と同じ．\n(1) で $n=2j+1$ とすると $\\frac{3\\pi}{4}(2j+\\frac32)=\\frac{3\\pi}{2}(j+\\frac34)$．床の問題を直接準古典化すると $\\int_0^{E/F}p\\,dx=\\pi\\hbar(j+\\frac34)$（壁で位相 $\\pi$，滑らかな転回点で $\\pi/2$）となり，$E^{3/2}=\\frac{3\\pi\\hbar F}{2\\sqrt{2m}}(j+\\frac34)$ と一致する．\n数値：$n=0$：$(3\\pi/8)^{2/3}=1.1155$ vs $1.0188$；$n=1$：$(9\\pi/8)^{2/3}=2.3203$ vs $2.3381$．偶状態は $x=0$ のくびれ（ポテンシャルの折れ）を準古典近似が扱えず誤差が大きい．\n(3) 長さ $z_0=(\\hbar^2/2m^2g)^{1/3}=5.87\\,\\mu$m，$mgz_0=9.63\\times10^{-32}\\,$J$=0.601\\,$peV．中性子は鏡で反射されるので奇状態系列（床問題）：$E_1=2.3381\\,mgz_0=1.41\\,$peV，高さ $2.3381z_0=13.7\\,\\mu$m．"
+   }
+  ],
+  "idea": {
+   "tex": "床で跳ねる粒子の準位は対称なV形ポテンシャルの奇状態に等しい．偶・奇でWKBの精度が大きく違う理由（折れ点）も見る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "WKB",
+   "Airy関数",
+   "量子バウンサー",
+   "中性子",
+   "重力"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-09-025",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-96",
+  "level": 2,
+  "minutes": 25,
+  "theme": "V字ポテンシャルと跳ねる粒子",
+  "topic": "V字ポテンシャルと跳ねる粒子",
+  "statement": {
+   "tex": "質量 $m$ の粒子が1次元ポテンシャル $V(x)=F|x|$（$F>0$）中にある．エネルギーを $\\varepsilon_0\\equiv(\\hbar^2F^2/2m)^{1/3}$ を単位として測る．\n\\begin{enumerate}\n\\item WKB 近似 $\\displaystyle\\oint p\\,dx=2\\pi\\hbar\\left(n+\\tfrac12\\right)$ でエネルギー準位を求めよ．\n\\item 床（$x<0$ で $V=\\infty$）の上で重力 $F=mg$ を受けて跳ねる粒子の準位は，(1) の奇パリティ準位と一致することを説明せよ．厳密解はエアリー関数で与えられ，奇の準位は ${\\rm Ai}$ の零点 $|a_k|=2.3381,\\,4.0879,\\dots$，偶の準位は ${\\rm Ai}'$ の零点 $|a_k'|=1.0188,\\,3.2482,\\dots$ を用いて $E=|a_k|\\varepsilon_0$，$|a_k'|\\varepsilon_0$ となる．WKB の相対誤差を，奇・偶それぞれの最低準位について求め，どちらの誤差が大きいか理由を述べよ．\n\\item 重力下で床の上にある中性子の基底状態のエネルギー（peV 単位）と，古典的な最高到達高さ $E/(mg)$（μm 単位）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_n=\\left[\\dfrac{3\\pi}{4}\\left(n+\\dfrac12\\right)\\right]^{2/3}\\varepsilon_0$（$n=0,1,2,\\dots$）\n(2) 奇の状態は $x=0$ で節をもつので床の条件と同じ．奇の最低：WKB $2.320$ vs $2.338$（$-0.8\\%$），偶の最低：WKB $1.115$ vs $1.019$（$+9.5\\%$）．偶の基底状態は $x=0$ の折れ曲がりの影響を強く受けるため誤差が大きい．\n(3) $E_1\\simeq1.41\\ {\\rm peV}$，高さ $\\simeq13.7\\ \\mu{\\rm m}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 転回点 $\\pm x_0$，$x_0=E/F$．$\\oint p\\,dx=4\\int_0^{x_0}\\sqrt{2m(E-Fx)}\\,dx=\\frac{8\\sqrt{2m}}{3F}E^{3/2}$．$=2\\pi\\hbar(n+\\frac12)$ より\n\\[ E_n=\\left[\\frac{3\\pi\\hbar F}{4\\sqrt{2m}}\\left(n+\\tfrac12\\right)\\right]^{2/3}=\\left[\\frac{3\\pi}{4}\\left(n+\\tfrac12\\right)\\right]^{2/3}\\varepsilon_0. \\]\n\n(2) 偶関数のポテンシャルの固有関数は偶か奇．奇関数は $\\psi(0)=0$ を満たし，$x>0$ 部分は床で $\\psi(0)=0$ の跳ねる粒子の解と同じ．よって跳ねる粒子の準位は $n=2k-1$（$k=1,2,\\dots$）：$E=\\left[\\frac{3\\pi}{2}\\left(k-\\frac14\\right)\\right]^{2/3}\\varepsilon_0$．（壁で位相 $\\pi/2$ ではなく節を課した量子化 $\\int_0^{x_0}p\\,dx=(k-\\frac14)\\pi\\hbar$ と同じ．）\n奇の最低（$k=1$）：$(3\\pi\\cdot0.75/2)^{2/3}=2.320$，厳密 $2.338$，誤差 $-0.76\\%$．\n偶の最低（$n=0$）：$(3\\pi/8)^{2/3}=1.115$，厳密 $1.019$，誤差 $+9.5\\%$．\nWKB は波長に比べポテンシャルがゆっくり変化することを前提にするが，$x=0$ の傾きの不連続（$V'$ の跳び）は偶の状態に直接効く．奇の状態は $x=0$ で節をもつため，その点の情報を「境界条件」として正確に取り込めている．どちらも量子数が大きいと誤差は急速に小さくなる．\n\n(3) $\\varepsilon_0=(\\hbar^2mg^2/2)^{1/3}$．$\\hbar=1.0546\\times10^{-34}$，$m=1.6749\\times10^{-27}\\ {\\rm kg}$，$g=9.807\\ {\\rm m/s^2}$ で $\\varepsilon_0=9.43\\times10^{-32}\\ {\\rm J}=0.602\\ {\\rm peV}$．$E_1=2.338\\varepsilon_0=1.41\\ {\\rm peV}$．高さ $E_1/(mg)=13.7\\ \\mu{\\rm m}$．これは超冷中性子の実験で観測される量子化された高さの程度である．"
+   }
+  ],
+  "idea": {
+   "tex": "対称な V 字ポテンシャルの奇の状態は床で跳ねる粒子と同じで，WKB の誤差は境界（折れ曲がり）がどう扱われるかで大きく異なる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "WKB",
+   "エアリー関数",
+   "重力中の量子力学",
+   "超冷中性子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-09-026",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-96",
+  "level": 2,
+  "minutes": 30,
+  "theme": "べき型ポテンシャルの WKB 準位",
+  "topic": "べき型ポテンシャルの WKB 準位",
+  "statement": {
+   "tex": "質量 $m$ の粒子が1次元ポテンシャル $V(x)=\\alpha|x|^\\nu$（$\\alpha>0$，$\\nu>0$）中にある．\n\\begin{enumerate}\n\\item WKB 量子化条件 $\\frac1\\hbar\\int_{-x_0}^{x_0}\\sqrt{2m(E-V)}\\,dx=(n+\\frac12)\\pi$ から $E_n$ を求めよ．積分 $I_\\nu=\\int_0^1\\sqrt{1-t^\\nu}\\,dt=\\dfrac{\\Gamma(1+1/\\nu)\\Gamma(3/2)}{\\Gamma(3/2+1/\\nu)}$ を用いよ．$E_n$ の $n$ 依存性（大きい $n$）を述べよ．\n\\item $\\nu\\to\\infty$ の極限で，幅 2 の無限井戸（$|x|<1$）の WKB 準位を求め，厳密解と比較せよ．ずれの原因を述べよ．\n\\item $\\nu=6$，$\\hbar=m=\\alpha=1$ の単位で，WKB による $E_0$ と $E_5$ を求めよ．数値的な厳密値は $E_0=0.6807$，$E_5=17.4216$ である．相対誤差を求め，傾向を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_n=\\left[\\dfrac{(n+\\frac12)\\pi\\hbar\\,\\alpha^{1/\\nu}}{2I_\\nu\\sqrt{2m}}\\right]^{2\\nu/(\\nu+2)}$，大きい $n$ で $E_n\\propto n^{2\\nu/(\\nu+2)}$．\n(2) WKB：$E_n=\\dfrac{\\pi^2\\hbar^2}{8m}\\left(n+\\frac12\\right)^2$，厳密：$\\dfrac{\\pi^2\\hbar^2}{8m}(n+1)^2$．硬い壁では接続公式（位相 $\\pi/4$）が使えないため．\n(3) $I_6\\simeq0.9107$．$E_0^{\\rm WKB}\\simeq0.476$（$-30\\%$），$E_5^{\\rm WKB}\\simeq17.372$（$-0.28\\%$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $x_0=(E/\\alpha)^{1/\\nu}$．$x=x_0t$ として $\\int_{-x_0}^{x_0}\\sqrt{2m(E-\\alpha|x|^\\nu)}dx=2x_0\\sqrt{2mE}\\,I_\\nu=2I_\\nu\\sqrt{2m}\\,\\alpha^{-1/\\nu}E^{\\frac12+\\frac1\\nu}$．これを $(n+\\frac12)\\pi\\hbar$ とおき，$\\frac12+\\frac1\\nu=\\frac{\\nu+2}{2\\nu}$ より答え．$\\nu=2$ で $I_2=\\pi/4$ とすると $E_n=(n+\\frac12)\\hbar\\sqrt{2\\alpha/m}$（調和振動子，厳密）となり確認できる．\n\n(2) $\\nu\\to\\infty$：$I_\\nu\\to1$，$\\alpha^{1/\\nu}\\to1$，指数 $\\frac{2\\nu}{\\nu+2}\\to2$ より $E_n\\to\\left[\\frac{(n+\\frac12)\\pi\\hbar}{2\\sqrt{2m}}\\right]^2=\\frac{\\pi^2\\hbar^2}{8m}(n+\\frac12)^2$．幅 $L=2$ の無限井戸の厳密値は $\\frac{\\pi^2\\hbar^2}{2mL^2}(n+1)^2=\\frac{\\pi^2\\hbar^2}{8m}(n+1)^2$．\nWKB の $n+\\frac12$ は，滑らかな転回点ごとに位相 $\\pi/4$ を割り当てる接続公式に由来する．無限の壁では波動関数が節をもつ（位相 $\\pi/2$ ずつ）ので $n+1$ が正しい．$\\nu$ が大きいと転回点付近のポテンシャルが急になり，接続公式の前提（転回点付近で線形近似できる範囲が波長より広い）が成り立たなくなる．\n\n(3) $\\Gamma(7/6)=0.9277$，$\\Gamma(3/2)=0.8862$，$\\Gamma(5/3)=0.9027$ より $I_6=0.9107$．指数 $\\frac{2\\nu}{\\nu+2}=\\frac32$．\n$E_n=\\left[\\frac{(n+\\frac12)\\pi}{2\\sqrt2\\times0.9107}\\right]^{3/2}=[1.2196(n+\\tfrac12)]^{3/2}$．\n$E_0=(0.6098)^{3/2}=0.476$，相対誤差 $(0.476-0.681)/0.681=-30\\%$．\n$E_5=(6.708)^{3/2}=17.372$，相対誤差 $-0.28\\%$．\nWKB は量子数が大きいほど正確（波長が短くポテンシャルの変化に比べ小さい）．$\\nu=6$ は壁が急なので，(2) と同様に基底状態で大きくずれる（基底状態の誤差は $\\nu=2$ で 0，$\\nu=4$ で約 $-18\\%$，$\\nu=6$ で $-30\\%$ と，壁が急なほど悪化する）．"
+   }
+  ],
+  "idea": {
+   "tex": "べき型ポテンシャルの WKB 準位を一般の ν で求めると，ν→∞ で硬い壁の極限における接続公式の破綻が見え，基底状態の誤差が ν とともに増える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "WKB",
+   "べき型ポテンシャル",
+   "ガンマ関数",
+   "接続公式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-09-027",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-96",
+  "level": 2,
+  "minutes": 25,
+  "theme": "重力場中の中性子の量子化と狭いスリット",
+  "topic": "重力場中の中性子の量子化と狭いスリット",
+  "statement": {
+   "tex": "水平な完全反射鏡（高さ $z=0$）の上を，鉛直方向に重力 $mg$ だけを受けて運動する超冷中性子を考える（$m=1.675\\times10^{-27}$ kg，$g=9.81\\ \\mathrm{m/s^2}$，$\\hbar=1.055\\times10^{-34}$ J s）．鉛直方向の運動を量子力学で扱う．\n\\begin{enumerate}\n\\item 長さ $\\ell=(\\hbar^2/2m^2g)^{1/3}$ を用いて，厳密なエネルギー $E_n$ と古典的転回点の高さ $z_n=E_n/mg$ を Airy 関数の零点 $a_n$（$a_1=-2.3381$，$a_2=-4.0879$，$a_3=-5.5206$，$a_4=-6.7867$）で表せ．$\\ell$，$E_1$（peV 単位），$z_1$（$\\mu$m 単位）の値を求めよ．\n\\item WKB 量子化から $E_n$ を求め，$n=1$ での相対誤差を求めよ（片側が硬い壁であることに注意）．\n\\item 鏡の上方 $z=h$ に中性子吸収体を水平に置く．転回点 $z_n$ が $h$ より低い状態だけが吸収されずに通過できるとみなすとき，通過が可能になる最小の $h$ と，$h=30\\ \\mu$m のとき通過できる状態数を求めよ．古典的には任意の小さな $h$ でも十分遅い中性子は通過できることと比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_n=|a_n|mg\\ell$，$z_n=|a_n|\\ell$．$\\ell=5.87\\ \\mu$m，$E_1=1.41$ peV，$z_1=13.7\\ \\mu$m．　(2) $E_n^{\\rm WKB}=mg\\ell\\left[\\frac{3\\pi}{2}(n-\\frac14)\\right]^{2/3}$，$n=1$ で $2.3203$ vs $2.3381$，誤差 $-0.76\\%$．　(3) $h_{\\min}\\approx13.7\\ \\mu$m，$h=30\\ \\mu$m で2状態．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $-\\frac{\\hbar^2}{2m}\\psi''+mgz\\psi=E\\psi$，$\\psi(0)=0$．$\\zeta=z/\\ell-E/(mg\\ell)$ とおくと $\\psi''(\\zeta)=\\zeta\\psi$（$\\ell^3=\\hbar^2/2m^2g$）．減衰解 $\\mathrm{Ai}(\\zeta)$ が $z=0$ で0になる条件 $\\mathrm{Ai}(-E/mg\\ell)=0$ より $E_n=|a_n|mg\\ell$，$z_n=|a_n|\\ell$．\n数値：$\\ell=\\left[\\frac{(1.055\\times10^{-34})^2}{2(1.675\\times10^{-27})^2\\cdot9.81}\\right]^{1/3}=5.87\\times10^{-6}$ m．$mg\\ell=9.64\\times10^{-32}$ J $=0.602$ peV．$E_1=2.338\\times0.602=1.41$ peV，$z_1=2.338\\times5.87=13.7\\ \\mu$m．\n(2) 片側が硬い壁，もう片側が滑らかな転回点なので $\\int_0^{z_n}p\\,dz=(n-\\frac14)\\pi\\hbar$．$\\int_0^{z_n}\\sqrt{2m^2g(z_n-z)}dz=\\frac23\\sqrt{2m^2g}z_n^{3/2}$．これより $z_n^{3/2}=\\frac{3\\pi\\hbar(n-1/4)}{2\\sqrt{2m^2g}}$，$\\ell^{3/2}=\\hbar/\\sqrt{2m^2g}$ を使うと\n\\[E_n^{\\rm WKB}=mg\\ell\\left[\\frac{3\\pi}{2}\\left(n-\\frac14\\right)\\right]^{2/3}.\\]\n$n=1$：$(9\\pi/8)^{2/3}=2.3203$，厳密値 $2.3381$ に対し $-0.76\\%$．$n=2$ では $4.0818$ vs $4.0879$（$-0.15\\%$）と急速に良くなる．\n(3) 通過可能な状態は $z_n<h$ のもの．最低の $z_1=13.7\\ \\mu$m より低い $h$ ではどの状態も通過できないので $h_{\\min}\\approx z_1=13.7\\ \\mu$m．$h=30\\ \\mu$m では $z_1=13.7$，$z_2=24.0\\ \\mu$m が $h$ 未満，$z_3=32.4\\ \\mu$m は超えるので2状態．古典的には鉛直速度を小さくすれば軌道の最高点をいくらでも低くできるので，$h$ がどれほど小さくても通過する中性子が存在する．量子力学では零点エネルギーのため最小の「跳ね上がり高さ」$z_1$ が存在し，スリットの透過は $h\\approx z_1$ で閾値的に立ち上がる．（実際の実験でもこの階段状の透過が観測された．）"
+   }
+  ],
+  "idea": {
+   "tex": "重力場中の量子化された跳ね返り状態は Airy 零点で与えられ，吸収体スリットの透過に約 $14\\ \\mu$m の閾値が現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Airy関数",
+   "WKB近似",
+   "重力量子状態",
+   "超冷中性子",
+   "転回点"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-09-028",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-96",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ベリー位相の位相規約依存性",
+  "topic": "ベリー位相の位相規約依存性",
+  "statement": {
+   "tex": "スピン1/2の粒子のハミルトニアンを $H(t)=-b\\,\\boldsymbol\\sigma\\cdot\\mathbf n(t)$（$b>0$）とし，単位ベクトル $\\mathbf n$ は極角 $\\theta$ を一定に保ったまま方位角 $\\phi(t)=\\Omega t$ で $z$ 軸の周りをゆっくり回る．基底状態（$\\boldsymbol\\sigma\\cdot\\mathbf n=+1$）の瞬間固有状態として，2通りの位相規約\n\\[ |A(\\phi)\\rangle=\\begin{pmatrix}\\cos\\frac\\theta2\\\\ e^{i\\phi}\\sin\\frac\\theta2\\end{pmatrix},\\qquad |B(\\phi)\\rangle=\\begin{pmatrix}e^{-i\\phi}\\cos\\frac\\theta2\\\\ \\sin\\frac\\theta2\\end{pmatrix} \\]\nを考える．$t=0$ で状態は $|A(0)\\rangle=|B(0)\\rangle$ にあり，断熱定理が成り立つとする．\n\\begin{enumerate}\n\\item 各規約のベリー接続 $\\mathcal A=i\\langle\\cdot|\\partial_\\phi\\cdot\\rangle$ を求め，1周（$\\phi:0\\to2\\pi$）でのベリー位相 $\\gamma_A,\\gamma_B$ を求めよ．両者の差と，$e^{i\\gamma}$ が一致することを示せ．\n\\item 半周（$\\phi:0\\to\\pi$，所要時間 $T=\\pi/\\Omega$）後の状態を各規約で（動的位相も含め）予言し，両者が完全に一致することを示せ．\n\\item 1周後の状態を $|\\Psi(0)\\rangle$ の何倍かとして表し，幾何学的位相が $\\mathbf n$ の描く立体角 $\\Omega_s$ でどう書けるか答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathcal A_A=-\\sin^2\\frac\\theta2$，$\\mathcal A_B=\\cos^2\\frac\\theta2$；$\\gamma_A=-\\pi(1-\\cos\\theta)$，$\\gamma_B=\\pi(1+\\cos\\theta)$，差 $2\\pi$． (2) 両者とも $e^{ibT/\\hbar}e^{-i\\pi\\sin^2(\\theta/2)}(\\cos\\frac\\theta2,-\\sin\\frac\\theta2)^{\\rm T}$． (3) $|\\Psi(2\\pi/\\Omega)\\rangle=e^{2\\pi ib/\\hbar\\Omega}e^{-i\\Omega_s/2}|\\Psi(0)\\rangle$，$\\Omega_s=2\\pi(1-\\cos\\theta)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\partial_\\phi|A\\rangle=(0,ie^{i\\phi}\\sin\\frac\\theta2)^{\\rm T}$ より $\\mathcal A_A=i\\cdot i\\sin^2\\frac\\theta2=-\\sin^2\\frac\\theta2$，$\\gamma_A=\\oint\\mathcal A_Ad\\phi=-2\\pi\\sin^2\\frac\\theta2=-\\pi(1-\\cos\\theta)$．$\\partial_\\phi|B\\rangle=(-ie^{-i\\phi}\\cos\\frac\\theta2,0)^{\\rm T}$ より $\\mathcal A_B=\\cos^2\\frac\\theta2$，$\\gamma_B=\\pi(1+\\cos\\theta)$．$\\gamma_B-\\gamma_A=2\\pi$ なので $e^{i\\gamma_A}=e^{i\\gamma_B}$．$|B\\rangle=e^{-i\\phi}|A\\rangle$ で，1周で $e^{-i\\phi}$ が1に戻る一価な変換なので位相差は $2\\pi$ の整数倍に限られる．\n\n(2) 断熱定理：$|\\Psi(T)\\rangle=e^{-\\frac i\\hbar\\int E\\,dt}e^{i\\gamma(T)}|n(T)\\rangle$，$E=-b$ で動的位相は $e^{ibT/\\hbar}$．\n規約A：$\\gamma_A(\\pi)=-\\pi\\sin^2\\frac\\theta2$，$|A(\\pi)\\rangle=(\\cos\\frac\\theta2,-\\sin\\frac\\theta2)^{\\rm T}$．\n規約B：$\\gamma_B(\\pi)=\\pi\\cos^2\\frac\\theta2$，$|B(\\pi)\\rangle=(-\\cos\\frac\\theta2,\\sin\\frac\\theta2)^{\\rm T}=-|A(\\pi)\\rangle$．\n$e^{i\\pi\\cos^2(\\theta/2)}\\cdot(-1)=e^{i\\pi(1-\\sin^2(\\theta/2))}e^{-i\\pi}=e^{-i\\pi\\sin^2(\\theta/2)}$ で，予言は完全に一致する．一般に $|B\\rangle=e^{i\\alpha(t)}|A\\rangle$ なら $\\gamma_B=\\gamma_A-\\alpha$ となり状態ベクトルの位相変化 $e^{i\\alpha}$ と相殺する．開いた経路では個々のベリー位相は規約依存だが，予言される状態は規約によらない．\n\n(3) $|\\Psi\\rangle=e^{ibT/\\hbar}e^{-i\\pi(1-\\cos\\theta)}|\\Psi(0)\\rangle$（$T=2\\pi/\\Omega$）．$\\pi(1-\\cos\\theta)=\\Omega_s/2$ で，$\\gamma=-\\Omega_s/2$（$2\\pi$ を法として）．"
+   }
+  ],
+  "idea": {
+   "tex": "開いた経路のベリー位相は規約依存だが，固有状態ベクトル自体の位相変化と相殺して予言は一致する．閉経路では立体角という規約不変量になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ベリー位相",
+   "断熱定理",
+   "ゲージ不変性",
+   "スピン1/2",
+   "立体角"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-09-029",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-96",
+  "level": 2,
+  "minutes": 25,
+  "theme": "硬い壁＋線形ポテンシャルの量子化",
+  "topic": "硬い壁＋線形ポテンシャルの量子化",
+  "statement": {
+   "tex": "質量 $m$ の電子が\n\\[ V(x)=\\begin{cases}\\infty&(x<0)\\\\ V_0x/a&(0\\le x\\le a)\\\\ V_0&(x>a)\\end{cases} \\]\nの中にある．\n\\begin{enumerate}\n\\item 硬い壁がある場合の WKB 量子化条件を書き，$E<V_0$ の束縛準位 $E_n$ を求めよ．\n\\item $V_0x/a$ が全域で続くとき，厳密解はエアリー関数の零点 $-z_n$ で $E_n=(\\hbar^2V_0^2/2ma^2)^{1/3}z_n$ である（$z_0\\approx2.338$）．WKB の基底エネルギーの相対誤差を求めよ．\n\\item $a=8\\,$nm，$V_0=5\\,$eV のとき束縛準位の数を求めよ．また $V(x)=V_0|x|/a$（$|x|\\le a$），$V_0$（$|x|>a$）の対称井戸の準位とどう関係するか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\int_0^{x_2}\\sqrt{2m(E-V)}dx=\\pi\\hbar(n+\\frac34)$，$E_n=\\left[\\frac{3\\pi\\hbar V_0(n+\\frac34)}{2a\\sqrt{2m}}\\right]^{2/3}$．\n(2) WKB 係数 $\\left(\\frac{9\\pi}{8}\\right)^{2/3}\\approx2.320$，相対誤差約 $-0.76\\%$．\n(3) 19 個．対称井戸の奇パリティ準位と一致．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 硬い壁では $\\psi=0$ で位相 $\\pi/2$，滑らかな転回点で $\\pi/4$ を取るので $\\int_0^{x_2}k\\,dx=\\pi(n+\\frac34)$．$x_2=aE/V_0$ として\n\\[ \\int_0^{x_2}\\sqrt{2m(E-V_0x/a)}\\,dx=\\frac23\\sqrt{2m}\\frac{a}{V_0}E^{3/2}=\\pi\\hbar\\left(n+\\tfrac34\\right) \\Rightarrow E_n=\\left[\\frac{3\\pi\\hbar V_0(n+\\frac34)}{2a\\sqrt{2m}}\\right]^{2/3}. \\]\n(2) $(\\hbar^2V_0^2/2ma^2)^{1/3}$ を単位にすると WKB は $\\left[\\frac32\\pi(n+\\frac34)\\right]^{2/3}$．$n=0$ で $(9\\pi/8)^{2/3}=2.3203$，厳密 $2.3381$，相対誤差 $-0.76\\%$．$n$ が大きいほど一致はよくなる（$n=4$ で $7.9425$ 対 $7.9441$）．\n(3) 束縛条件 $E_n<V_0$ は $n+\\frac34<X\\equiv\\frac{2\\sqrt{2mV_0}\\,a}{3\\pi\\hbar}$．数値を入れると $X\\approx19.45$ なので $n=0,\\dots,18$ の 19 個．\n対称井戸では $\\int_{-x_2}^{x_2}=2\\cdot\\frac23\\sqrt{2m}\\frac a{V_0}E^{3/2}=\\pi\\hbar(N+\\frac12)$．$N$ が奇数 $N=2n+1$ のとき $\\frac23\\sqrt{2m}\\frac a{V_0}E^{3/2}=\\pi\\hbar(n+\\frac34)$ で (1) と一致．奇パリティ状態は $x=0$ で節を持つので，硬い壁の問題の解そのものであることの反映（厳密にも成り立つ）．"
+   }
+  ],
+  "idea": {
+   "tex": "硬い壁では位相の補正が 3/4 になり，その準位は対称な V 字井戸の奇パリティ準位と一致する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "WKB近似",
+   "接続公式",
+   "エアリー関数",
+   "線形ポテンシャル",
+   "パリティ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-09-030",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-96",
+  "level": 2,
+  "minutes": 30,
+  "theme": "量子バウンサーとV字型ポテンシャルの対応",
+  "topic": "量子バウンサーとV字型ポテンシャルの対応",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 質量 $m$ の粒子が水平な硬い床（$z=0$）の上で重力 $V=mgz$（$z>0$）を受けて跳ねている．床で波動関数が0になることを考慮して，WKB 法でエネルギー準位 $E_n$（$n=0,1,2,\\dots$）を求めよ．$\\varepsilon\\equiv(\\hbar^2mg^2/2)^{1/3}$ を用いて表せ．\n\\item 床を取り去り，ポテンシャル $V=mg|z|$（$-\\infty<z<\\infty$）中の粒子を考える．WKB 準位を求め，(1) の準位がこの系の奇の状態の準位とちょうど一致することを示し，その理由を述べよ．\n\\item 中性子（$m=1.675\\times10^{-27}\\ \\mathrm{kg}$，$g=9.81\\ \\mathrm{m/s^2}$）について，(1) の基底状態のエネルギー（peV 単位）と古典的な最高到達高さ（$\\mu$m 単位）を求めよ．厳密な値は $E_0=2.33811\\,\\varepsilon$ である．WKB の相対誤差を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_n=\\varepsilon\\left[\\frac{3\\pi}{2}\\left(n+\\frac34\\right)\\right]^{2/3}$．(2) $E_k=\\varepsilon\\left[\\frac{3\\pi}{4}\\left(k+\\frac12\\right)\\right]^{2/3}$．$k=2n+1$（奇）で (1) と一致．奇の状態は $z=0$ に節をもち，壁の条件と同じだから．(3) $\\varepsilon=0.602\\ \\mathrm{peV}$，$E_0^{\\rm WKB}=1.40\\ \\mathrm{peV}$，高さ $13.6\\ \\mu\\mathrm m$（厳密値 $1.41\\ \\mathrm{peV}$，$13.7\\ \\mu\\mathrm m$），相対誤差 $-0.76\\%$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 転回点 $z_1=E/mg$．床では $\\psi=0$ なので，床側の解は $\\sin\\left(\\frac1\\hbar\\int_0^zp\\,dz\\right)$．滑らかな転回点 $z_1$ からの接続では $\\sin\\left(\\frac1\\hbar\\int_z^{z_1}p\\,dz+\\frac\\pi4\\right)$．両者が一致する条件は\n\\[ \\frac1\\hbar\\int_0^{z_1}p\\,dz=\\Big(n+\\frac34\\Big)\\pi . \\]\n$\\int_0^{z_1}\\sqrt{2m(E-mgz)}dz=\\frac{2\\sqrt{2m}}{3mg}E^{3/2}$ より $E^{3/2}=\\frac{3\\pi\\hbar g\\sqrt m}{2\\sqrt2}(n+\\frac34)$，すなわち\n\\[ E_n=\\Big(\\frac{\\hbar^2mg^2}{2}\\Big)^{1/3}\\Big[\\frac{3\\pi}{2}\\Big(n+\\frac34\\Big)\\Big]^{2/3}. \\]\n\n(2) 転回点は $\\pm z_1$ の2つとも滑らかなので $\\oint p\\,dz=2\\cdot2\\cdot\\frac{2\\sqrt{2m}}{3mg}E^{3/2}=(k+\\frac12)h$．\n\\[ E_k=\\varepsilon\\Big[\\frac{3\\pi}{4}\\Big(k+\\frac12\\Big)\\Big]^{2/3} . \\]\n$k=2n+1$ とすると $\\frac34(2n+\\frac32)=\\frac32(n+\\frac34)$ で (1) と一致．ポテンシャルが偶関数なので固有状態は偶か奇で，奇の状態は $z=0$ で0になる．奇の状態を $z>0$ に制限したものは，床で0になるという (1) の境界条件をそのまま満たすので，両者のスペクトルは一致する（偶の状態は $z=0$ で $\\psi'=0$ に対応し，$k$ が偶の準位を与える）．\n\n(3) $\\varepsilon=(\\hbar^2mg^2/2)^{1/3}=9.64\\times10^{-32}\\ \\mathrm J=0.602\\ \\mathrm{peV}$．$n=0$：$(9\\pi/8)^{2/3}=2.3203$ より $E_0^{\\rm WKB}=1.40\\ \\mathrm{peV}$．最高到達高さ $z_1=E_0/mg=13.6\\ \\mu\\mathrm m$．厳密値は $2.33811\\,\\varepsilon=1.41\\ \\mathrm{peV}$，$13.7\\ \\mu\\mathrm m$．相対誤差 $(2.3203-2.3381)/2.3381=-0.76\\%$ で，基底状態でも WKB はよい精度をもつ（このような中性子の量子化準位は実際に観測されている）．"
+   }
+  ],
+  "idea": {
+   "tex": "硬い壁と滑らかな転回点では接続の位相が違い，$n+\\frac34$ が現れる．V字型ポテンシャルの奇の状態は壁のある問題と同じ境界条件を満たすので，スペクトルが一致する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "WKB",
+   "量子バウンサー",
+   "中性子",
+   "エアリー関数",
+   "パリティ"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-09-031",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-96",
+  "level": 2,
+  "minutes": 25,
+  "theme": "矩形障壁のトンネル確率：2 eV，1 nm の障壁を 1 eV の電子，厳密値と WKB",
+  "topic": "矩形障壁のトンネル確率：2 eV，1 nm の障壁を 1 eV の電子，厳密値と WKB",
+  "statement": {
+   "tex": "高さ $V_0=2$ eV，幅 $L=1$ nm の障壁に $E=1$ eV の電子が入射する．\n\\begin{enumerate}\n\\item 厳密な透過率 $T=\\left[1+\\frac{V_0^2\\sinh^2qL}{4E(V_0-E)}\\right]^{-1}$ を求めよ．\n\\item WKB の $e^{-2qL}$ と比べよ．\n\\item 前因子の違いの起源を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.4\\times10^{-4}$　(2) $3.6\\times10^{-5}$（約4倍の差）　(3) $\\frac{16E(V_0-E)}{V_0^2}=4$ の前因子"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $q=5.12$ nm$^{-1}$．\n\n(3) $qL\\gg1$ で $T\\approx\\frac{16E(V_0-E)}{V_0^2}e^{-2qL}$．"
+   }
+  ],
+  "idea": {
+   "tex": "WKB は指数を正しく与えるが前因子は落とす．原題の比較を数値で行わせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 1.4*10^(-4)\n(2) 3.6*10^(-5)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "トンネル効果",
+   "WKB近似",
+   "透過率"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "QM-09-007",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -824,6 +1288,940 @@
   }
  },
  {
+  "id": "QM-09-032",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-96",
+  "level": 3,
+  "minutes": 35,
+  "theme": "断熱振動子の高次WKB",
+  "topic": "断熱振動子の高次WKB",
+  "statement": {
+   "tex": "$0<\\epsilon\\ll1$，$\\omega(\\tau)>0$ として\n\\[ \\ddot x+\\omega(\\epsilon t)^2x=0 \\]\nを考える．解を $x=\\mathrm{Re}\\left[r\\exp\\left(i\\int^t\\sigma\\,dt'\\right)\\right]$（$r,\\sigma$ は実で遅い時間の関数）の形に書く．\n\\begin{enumerate}\n\\item 複素解 $r e^{i\\int\\sigma}$ を方程式に代入し，$r^2\\sigma$ が厳密に一定であること，および $\\sigma^2=\\omega^2+\\ddot r/r$ を示せ．\n\\item $\\sigma$ を $O(\\epsilon^2)$ まで $\\omega$ とその $\\tau$ 微分で表せ．\n\\item $\\omega=e^{\\tau}$ の場合に (2) を具体的に書き，厳密解が $J_0(e^{\\epsilon t}/\\epsilon)$ などで与えられることと，Bessel 関数の漸近形 $J_0(z)\\simeq\\sqrt{2/(\\pi z)}\\cos\\!\\big(z-\\tfrac\\pi4-\\tfrac{1}{8z}\\big)$ に整合することを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $\\sigma=\\omega+\\epsilon^2\\left(\\dfrac{3\\omega'^2}{8\\omega^3}-\\dfrac{\\omega''}{4\\omega^2}\\right)+O(\\epsilon^4)$．　(3) $\\sigma=e^{\\epsilon t}+\\dfrac{\\epsilon^2}{8}e^{-\\epsilon t}$；$\\frac{d}{dt}\\big(z-\\tfrac{1}{8z}\\big)$ と一致（$z=e^{\\epsilon t}/\\epsilon$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $X=re^{i\\theta}$，$\\dot\\theta=\\sigma$：$\\ddot X=(\\ddot r+2i\\dot r\\sigma+ir\\dot\\sigma-r\\sigma^2)e^{i\\theta}$．$\\ddot X+\\omega^2X=0$ の実部・虚部から\n\\[ \\ddot r-r\\sigma^2+\\omega^2r=0,\\qquad 2\\dot r\\sigma+r\\dot\\sigma=\\frac1r\\frac{d}{dt}(r^2\\sigma)=0. \\]\nよって $r^2\\sigma=$ 一定（Wronskian の保存；断熱不変量 $E/\\omega$ の厳密版），$\\sigma^2=\\omega^2+\\ddot r/r$．\n\n(2) $r=C\\sigma^{-1/2}$．時間微分は $\\frac{d}{dt}=\\epsilon\\frac{d}{d\\tau}$ なので $\\ddot r/r=O(\\epsilon^2)$，主要次では $\\sigma=\\omega$ を代入してよい：\n\\[ \\frac{\\ddot r}{r}=\\epsilon^2\\frac{(\\omega^{-1/2})''}{\\omega^{-1/2}}=\\epsilon^2\\left(\\frac34\\frac{\\omega'^2}{\\omega^2}-\\frac12\\frac{\\omega''}{\\omega}\\right). \\]\n$\\sigma=\\sqrt{\\omega^2+\\ddot r/r}\\simeq\\omega+\\dfrac{\\ddot r/r}{2\\omega}$ より\n\\[ \\sigma=\\omega+\\epsilon^2\\left(\\frac{3\\omega'^2}{8\\omega^3}-\\frac{\\omega''}{4\\omega^2}\\right)+O(\\epsilon^4). \\]\n\n(3) $\\omega=e^\\tau$ では $\\omega'=\\omega''=\\omega$ なので括弧内は $\\frac{3}{8\\omega}-\\frac{1}{4\\omega}=\\frac{1}{8\\omega}$，すなわち $\\sigma=e^{\\epsilon t}+\\dfrac{\\epsilon^2}{8}e^{-\\epsilon t}$．\n一方，$z=e^{\\epsilon t}/\\epsilon$ とおくと $\\frac{dz}{dt}=\\epsilon z$，$\\ddot x=\\epsilon^2(z^2x_{zz}+zx_z)$ で，方程式は $z^2x_{zz}+zx_z+z^2x=0$（0次 Bessel 方程式）．よって $x=J_0(z),Y_0(z)$．漸近形の位相 $z-\\tfrac\\pi4-\\tfrac1{8z}$ の時間微分は\n\\[ \\frac{dz}{dt}\\left(1+\\frac{1}{8z^2}\\right)=e^{\\epsilon t}+\\frac{\\epsilon^2}{8}e^{-\\epsilon t}, \\]\nとなり (2) の $\\sigma$ と一致する．振幅 $\\sqrt{2/(\\pi z)}\\propto e^{-\\epsilon t/2}=\\omega^{-1/2}$ も $r\\propto\\sigma^{-1/2}$ の主要項と一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "位相と振幅に分けると r²σ=一定が厳密に成り立ち，σ²=ω²+r''/r から高次の WKB 補正が系統的に得られる．指数的に変化する周波数では Bessel 関数の漸近補正 −1/(8z) と一致する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "WKB近似",
+   "断熱不変量",
+   "Bessel関数",
+   "高次補正",
+   "位相振幅法"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-09-033",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-96",
+  "level": 3,
+  "minutes": 30,
+  "theme": "急な段差でのWKB振幅則の破れ",
+  "topic": "急な段差でのWKB振幅則の破れ",
+  "statement": {
+   "tex": "質量 $m$ の粒子が$V=\\infty\\ (x<0,\\ x>2a)$，$V=0\\ (0<x<a)$，$V=V_0\\ (a<x<2a)$ の井戸中にある．$E>V_0$ の固有状態を考える．$k=\\sqrt{2mE}/\\hbar$，$q=\\sqrt{2m(E-V_0)}/\\hbar$ とし，$\\psi=A\\sin kx\\ (0<x<a)$，$\\psi=B\\sin q(2a-x)\\ (a<x<2a)$ と書く．ポテンシャルが緩やかなら，振幅は局所ド・ブロイ波長の平方根に比例する（WKB）．\n\\begin{enumerate}\n\\item 接続条件から $|B/A|$ を $ka$ と $k/q$ で表し，$|B/A|$ がとりうる範囲を求めよ．WKB の予言値 $\\sqrt{k/q}$ はこの範囲のどこに位置するか．\n\\item $z_0=\\sqrt{2ma^2V_0}/\\hbar=2\\pi$ のとき，$E/V_0=25/16$ が固有値であることを示し，その状態の $|B/A|$ と WKB 予言値を比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $|B/A|=\\sqrt{\\sin^2ka+(k/q)^2\\cos^2ka}$，範囲は $1$ と $k/q$ の間．$\\sqrt{k/q}$ は両端の幾何平均．\n(2) $ka=5\\pi/2$，$qa=3\\pi/2$ で条件を満たす．$|B/A|=1$，WKB値 $\\sqrt{5/3}\\approx1.29$（29%ずれる）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $x=a$ で $A\\sin ka=B\\sin qa$，$Ak\\cos ka=-Bq\\cos qa$．両式を2乗して $\\sin^2qa+\\cos^2qa=1$ を使うと\n\\[ B^2=A^2\\left[\\sin^2ka+\\frac{k^2}{q^2}\\cos^2ka\\right]. \\]\n$\\sin^2ka+r^2\\cos^2ka$（$r=k/q>1$）は $1$ から $r^2$ の間を動くので $|B/A|\\in[1,k/q]$．WKB の予言 $\\sqrt{k/q}=\\sqrt{1\\cdot r}$ は両端の幾何平均で，実際の比は固有状態の段差位置での位相 $ka$ に依存して振動する．段差がド・ブロイ波長に比べて急なので，振幅は局所波長だけでは決まらない．\n\n(2) 固有値条件は2式の比から $k\\cot ka=-q\\cot qa$．$E/V_0=25/16$ なら $ka=z_0\\sqrt{25/16}=5\\pi/2$，$qa=z_0\\sqrt{9/16}=3\\pi/2$ で，$\\cos ka=\\cos qa=0$ なので両接続条件は $A\\sin(5\\pi/2)=B\\sin(3\\pi/2)$，すなわち $B=-A$ で満たされる（導関数条件は $0=0$）．よって固有状態で $|B/A|=1$（範囲の下端）．WKB 予言は $\\sqrt{k/q}=\\sqrt{5/3}\\approx1.291$．\n参考：同じ $z_0$ で節を8個持つ状態（$E/V_0\\approx5.557$）では $|B/A|\\approx1.042$，WKB 値 $1.051$ と近いが，これは高エネルギーで $k/q\\to1$ となり範囲自体が狭まるためである．"
+   }
+  ],
+  "idea": {
+   "tex": "急な段差では振幅比が1とk/qの間を位相に応じて振動し，WKBの√(k/q)はその幾何平均にすぎない．特別な固有状態では最大限に破れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "WKB近似",
+   "段差ポテンシャル",
+   "振幅",
+   "接続条件",
+   "シューティング法"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-09-034",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-96",
+  "level": 3,
+  "minutes": 30,
+  "theme": "べき乗ポテンシャルと箱型極限",
+  "topic": "べき乗ポテンシャルと箱型極限",
+  "statement": {
+   "tex": "質量 $m$ の粒子が 1 次元ポテンシャル\n\\[ V(x)=\\frac{\\hbar^2}{2mL^2}\\left(\\frac xL\\right)^{2n}\\qquad(n=1,2,\\dots) \\]\nの中にある．$E_k=\\frac{\\hbar^2}{2mL^2}\\varepsilon_k$（$k=0,1,\\dots$）と書く．\n\\begin{enumerate}\n\\item $\\varepsilon_k$ が $\\hbar,m,L$ によらない（$n,k$ のみの）数であることを示せ．\n\\item WKB 量子化条件 $\\oint p\\,dx=2\\pi\\hbar(k+\\frac12)$ から $\\varepsilon_k$ を $I_n=\\int_0^1\\sqrt{1-u^{2n}}\\,du$ を用いて求めよ．$n=1$ で厳密解に一致することを確かめよ．\n\\item $n\\to\\infty$ でポテンシャルは何に近づくか．(2) の結果の極限と厳密な極限値を比べ，食い違いの原因と正しい量子化条件を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $\\varepsilon_k=\\left[\\frac{(k+\\frac12)\\pi}{2I_n}\\right]^{2n/(n+1)}$；$n=1$ で $I_1=\\pi/4$，$\\varepsilon_k=2k+1$（厳密）．　(3) 幅 $2L$ の無限井戸．WKB は $\\frac{\\pi^2}4(k+\\frac12)^2$，厳密は $\\frac{\\pi^2}4(k+1)^2$．硬い壁では反射位相が $\\pi/2$ でなく $\\pi$ なので $\\oint p\\,dx=2\\pi\\hbar(k+1)$ とすべき．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\xi=x/L$ とするとシュレーディンガー方程式は $-\\frac{\\hbar^2}{2mL^2}\\psi''(\\xi)+\\frac{\\hbar^2}{2mL^2}\\xi^{2n}\\psi=E\\psi$，すなわち $-\\psi''+\\xi^{2n}\\psi=\\varepsilon\\psi$．パラメータを含まないので $\\varepsilon_k$ は $n,k$ のみで決まる．\n(2) 転回点 $x_t=L\\varepsilon^{1/(2n)}$．$p=\\frac\\hbar L\\sqrt{\\varepsilon-(x/L)^{2n}}$．\n\\[ \\oint p\\,dx=2\\int_{-x_t}^{x_t}p\\,dx=4\\hbar\\,\\varepsilon^{\\frac12+\\frac1{2n}}I_n. \\]\n$=2\\pi\\hbar(k+\\frac12)$ より $\\varepsilon^{(n+1)/(2n)}=\\frac{(k+\\frac12)\\pi}{2I_n}$，$\\varepsilon_k=\\left[\\frac{(k+\\frac12)\\pi}{2I_n}\\right]^{2n/(n+1)}$．\n$n=1$：$I_1=\\pi/4$ ⇒ $\\varepsilon_k=2k+1$．実際 $V=\\frac12m\\omega^2x^2$，$\\omega=\\frac\\hbar{mL^2}$ で $E_k=\\hbar\\omega(k+\\frac12)=\\frac{\\hbar^2}{2mL^2}(2k+1)$．一致．\n(3) $|x|<L$ で $V\\to0$，$|x|>L$ で $V\\to\\infty$：幅 $2L$ の無限井戸．$I_n\\to1$，指数 $\\to2$ で WKB は $\\varepsilon_k\\to\\frac{\\pi^2}4(k+\\frac12)^2$．厳密値は $E=\\frac{\\hbar^2\\pi^2(k+1)^2}{2m(2L)^2}$ より $\\varepsilon_k=\\frac{\\pi^2}4(k+1)^2$（基底で 4 倍の違い）．\n原因：$\\frac12$ は滑らかな転回点での接続（Airy 関数）から来る位相 $\\pi/4$ ずつの寄与．$n$ が大きいと転回点近傍でポテンシャルが急峻になり，WKB の適用条件（ポテンシャルが波長程度の距離でゆっくり変化）が壊れる．硬い壁では $\\psi=0$ の境界条件から反射位相が各壁 $\\pi/2$（往復で $\\pi$）となり，$\\oint p\\,dx=2\\pi\\hbar(k+1)$ が正しい．（数値例：$n=2$ で厳密 $\\varepsilon_0\\approx1.060$，WKB $0.867$；$n=10$ で厳密 $1.561$，WKB $0.680$ と，$n$ とともに WKB の基底は悪化する．）"
+   }
+  ],
+  "idea": {
+   "tex": "べき乗ポテンシャルの WKB を硬い壁の極限まで追うと，転回点の接続位相（Maslov 指数）が壁の性質で変わることが分かる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "WKB近似",
+   "べき乗ポテンシャル",
+   "無限井戸",
+   "Maslov指数",
+   "次元解析"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-09-035",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-96",
+  "level": 3,
+  "minutes": 30,
+  "theme": "Pöschl–Teller井戸のWKBと厳密解",
+  "topic": "Pöschl–Teller井戸のWKBと厳密解",
+  "statement": {
+   "tex": "質量 $m$ の粒子が一次元ポテンシャル\n\\[ V(x)=-\\frac{\\hbar^2a^2}{2m}\\,\\lambda(\\lambda+1)\\,\\mathrm{sech}^2(ax)\\qquad(a>0,\\ \\lambda>0) \\]\nの中にある．このポテンシャルの束縛状態の厳密なエネルギーは $E_n^{\\rm ex}=-\\dfrac{\\hbar^2a^2}{2m}(\\lambda-n)^2$（$n=0,1,\\dots$，$n<\\lambda$）であることが知られている．\n\\begin{enumerate}\n\\item $E=-\\dfrac{\\hbar^2a^2}{2m}\\gamma^2$ ($\\gamma>0$) とおき，Bohr–Sommerfeld 条件 $\\displaystyle\\oint p\\,dx=2\\pi\\hbar\\left(n+\\tfrac12\\right)$ から準古典近似のエネルギー $E_n^{\\rm WKB}$ を求めよ．必要なら $\\displaystyle\\int_{-x_t}^{x_t}\\sqrt{U_0\\,\\mathrm{sech}^2(ax)-\\varepsilon}\\,dx=\\frac{\\pi}{a}\\left(\\sqrt{U_0}-\\sqrt{\\varepsilon}\\right)$（$x_t$ は被積分関数の零点）を用いてよい．\n\\item $\\lambda=3$ のとき，準古典近似が予言する束縛状態の個数と各エネルギー（$\\hbar^2a^2/2m$ 単位）を厳密値と比較せよ．また $\\lambda=3/2$ のとき束縛状態の個数は両者で一致するか．\n\\item ポテンシャルの係数 $\\lambda(\\lambda+1)$ を $(\\lambda+\\tfrac12)^2$ に置き換えて準古典近似を行うと，全ての $n$ について厳密値が再現されることを示せ．この置き換えが $\\lambda\\gg1$ でのみ無害である理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_n^{\\rm WKB}=-\\dfrac{\\hbar^2a^2}{2m}\\left(\\sqrt{\\lambda(\\lambda+1)}-n-\\tfrac12\\right)^2$（$n+\\tfrac12<\\sqrt{\\lambda(\\lambda+1)}$）．\n(2) $\\lambda=3$：両者とも3個．WKB $-8.786,\\,-3.858,\\,-0.929$，厳密 $-9,\\,-4,\\,-1$．$\\lambda=3/2$：両者とも2個（WKB $-2.064,-0.191$，厳密 $-2.25,-0.25$）．\n(3) $\\sqrt{(\\lambda+\\frac12)^2}-n-\\frac12=\\lambda-n$ で厳密値に一致．差 $(\\lambda+\\frac12)^2-\\lambda(\\lambda+1)=\\frac14$ は $\\lambda^2$ に比べ $O(\\lambda^{-2})$ の相対補正にすぎないため．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $p=\\sqrt{2m(E-V)}=\\sqrt{2m}\\sqrt{U_0\\,\\mathrm{sech}^2(ax)-\\varepsilon}$，$U_0=\\frac{\\hbar^2a^2}{2m}\\lambda(\\lambda+1)$，$\\varepsilon=\\frac{\\hbar^2a^2}{2m}\\gamma^2$．$\\oint p\\,dx=2\\int_{-x_t}^{x_t}p\\,dx=2\\sqrt{2m}\\frac{\\pi}{a}(\\sqrt{U_0}-\\sqrt{\\varepsilon})$．$\\sqrt{2mU_0}/(\\hbar a)=\\sqrt{\\lambda(\\lambda+1)}$，$\\sqrt{2m\\varepsilon}/(\\hbar a)=\\gamma$ だから条件は\n\\[ 2\\pi\\hbar\\left(\\sqrt{\\lambda(\\lambda+1)}-\\gamma\\right)=2\\pi\\hbar\\left(n+\\tfrac12\\right)\\ \\Rightarrow\\ \\gamma_n=\\sqrt{\\lambda(\\lambda+1)}-n-\\tfrac12 . \\]\n$\\gamma_n>0$ が束縛条件．\n(2) $\\lambda=3$：$\\sqrt{12}=3.4641$．$\\gamma_n=2.964,\\,1.964,\\,0.964$（$n=0,1,2$），$n=3$ では負なので3個．$-\\gamma_n^2=-8.786,-3.858,-0.929$．厳密値は $n<3$ で $-9,-4,-1$ の3個．相対誤差は $n=0$ で約2\\%，$n=2$ で約7\\%と，弱く束縛された準位ほど悪い（転回点付近でポテンシャルが緩やかでなくなるため）．\n$\\lambda=3/2$：$\\sqrt{15/4}=1.936$，$\\gamma_0=1.436,\\gamma_1=0.436$，2個．厳密は $n<1.5$ で $n=0,1$ の2個．一致する．\n(3) $\\lambda(\\lambda+1)\\to(\\lambda+\\frac12)^2$ とすると $\\gamma_n=\\lambda+\\frac12-n-\\frac12=\\lambda-n$ となり，$E_n^{\\rm ex}$ と全ての $n$ で一致する（動径方程式での Langer 置換 $l(l+1)\\to(l+\\frac12)^2$ と同種の補正）．置き換えの差は $\\frac14$ で，$\\lambda(\\lambda+1)$ に対する相対変化は $1/(4\\lambda^2)$ 程度．準古典近似の誤差も $\\hbar$ の高次（ここでは $1/\\lambda$ の高次）で同程度なので，$\\lambda\\gg1$ ではこの置き換えは近似の精度内の変更であり，厳密値との一致はその補正が偶然ちょうど相殺することを意味する．"
+   }
+  ],
+  "idea": {
+   "tex": "sech$^2$井戸の準古典量子化を一般結合定数に拡張し，係数の $1/4$ シフトで WKB が厳密化される（Langer 型補正）ことを見る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "WKB",
+   "Bohr-Sommerfeld",
+   "Pöschl-Teller",
+   "sech2ポテンシャル",
+   "Langer補正"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-09-036",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-96",
+  "level": 3,
+  "minutes": 35,
+  "theme": "四次二重井戸のトンネル分裂と局在",
+  "topic": "四次二重井戸のトンネル分裂と局在",
+  "statement": {
+   "tex": "質量 $m$ の粒子が二重井戸 $V(x)=\\dfrac{m\\omega^2}{8a^2}(x^2-a^2)^2$ 中にある．単位を $\\hbar=m=\\omega=1$ とし，$a=4$ とする．半古典近似による基底状態のトンネル分裂は\n\\[ \\Delta E=\\frac{\\hbar\\omega}{\\pi}e^{-\\phi},\\qquad\\phi=\\frac1\\hbar\\int_{-x_1}^{x_1}\\sqrt{2m(V-E)}\\,dx \\]\n（$\\pm x_1$ は障壁側の転回点）で与えられる．\n\\begin{enumerate}\n\\item 井戸の底での小振動の角振動数が $\\omega$ であること，障壁の高さ $V_0$ を示せ．$E=\\frac12\\hbar\\omega$ での $x_1$ を求めよ．\n\\item $E=\\frac12\\hbar\\omega$ として $\\phi$ を数値積分で求め，$\\Delta E$ を評価せよ．また，$E=0$ での作用 $S_0=\\int_{-a}^{a}\\sqrt{2mV}\\,dx$ を用いて $\\phi\\approx S_0/\\hbar$ とすると，$\\Delta E$ はどれだけ変わるか．（数値対角化による厳密値は $\\Delta E\\simeq1.90\\times10^{-4}\\hbar\\omega$ である．）\n\\item 小さな傾き $-\\epsilon x$ を加えると，左右の井戸の底のエネルギー差は $2\\epsilon a$ になる．2準位近似で，基底状態が右の井戸に確率 0.9 で局在する $\\epsilon$ を $\\Delta E$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $V''(\\pm a)=m\\omega^2$，$V_0=V(0)=\\frac18m\\omega^2a^2=2\\hbar\\omega$；$x_1=\\sqrt8\\simeq2.83$．\n(2) $\\phi\\simeq7.36$，$\\Delta E\\simeq2.0\\times10^{-4}\\hbar\\omega$（厳密値と約7%で一致）．$S_0/\\hbar=\\frac23\\cdot16=10.67$ を使うと $\\Delta E\\simeq7.4\\times10^{-6}\\hbar\\omega$ となり約27倍小さすぎる．\n(3) $\\epsilon=\\dfrac{2\\Delta E}{3a}$（バイアス $b=2\\epsilon a=\\frac43\\Delta E$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $V'=\\frac{m\\omega^2}{2a^2}x(x^2-a^2)$，$V''=\\frac{m\\omega^2}{2a^2}(3x^2-a^2)$ で $V''(a)=m\\omega^2$．$V_0=\\frac{m\\omega^2a^2}{8}=\\frac{16}{8}=2$．$V(x_1)=\\frac12$：$(x_1^2-16)^2=64$ より $x_1^2=8$，$x_1=2\\sqrt2$．\n\n(2) $\\phi=2\\int_0^{\\sqrt8}\\sqrt{2\\left[\\frac{(x^2-16)^2}{128}-\\frac12\\right]}\\,dx\\simeq7.36$（数値積分）．$\\Delta E=\\frac1\\pi e^{-7.36}\\simeq2.03\\times10^{-4}$．厳密値 $1.90\\times10^{-4}$ との差は約7%．\n$S_0=2\\int_0^a\\frac{m\\omega}{2a}(a^2-x^2)dx=\\frac23m\\omega a^2=\\frac{32}{3}=10.67$．これを使うと $\\frac1\\pi e^{-10.67}=7.4\\times10^{-6}$．\n$\\phi(E)$ は $E\\to0$ で $S_0/\\hbar-\\frac{E}{\\hbar\\omega}\\ln(\\cdots)$ のように対数的に変化し，$E=\\hbar\\omega/2$ の零点エネルギーの寄与（$\\Delta\\phi\\approx3.3$）は指数の中で大きい．トンネル指数は実際のエネルギーで評価しなければならない．\n\n(3) 局在した状態 $|L\\rangle,|R\\rangle$ の基底で $H=\\begin{pmatrix}b/2&-\\Delta E/2\\\\-\\Delta E/2&-b/2\\end{pmatrix}$（右が $b=2\\epsilon a$ だけ低い）．基底状態の右の確率は $P_R=\\frac12\\left(1+\\frac{b}{\\sqrt{b^2+\\Delta E^2}}\\right)$．$P_R=0.9$ より $\\frac{b}{\\sqrt{b^2+\\Delta E^2}}=0.8$，$b=\\frac43\\Delta E$，$\\epsilon=\\frac{b}{2a}=\\frac{2\\Delta E}{3a}$．\n$\\Delta E\\sim10^{-4}\\hbar\\omega$ なので，$\\epsilon a\\sim10^{-4}\\hbar\\omega$ というごくわずかな非対称で波動関数は一方に局在する（アンモニアのキラル分子が局在する理由）．数値対角化では $P_R\\simeq0.89$ で，2準位近似とよく合う．"
+   }
+  ],
+  "idea": {
+   "tex": "二重井戸のトンネル分裂は指数を実際のエネルギーで評価しないと桁で外れ，わずかな非対称で波動関数は局在する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "WKB",
+   "二重井戸",
+   "トンネル分裂",
+   "局在",
+   "2準位近似"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-09-037",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-96",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ランダウ–ツェナー遷移と磁気トラップのマヨラナ損失",
+  "topic": "ランダウ–ツェナー遷移と磁気トラップのマヨラナ損失",
+  "statement": {
+   "tex": "磁気モーメントをもつスピン1/2粒子のハミルトニアンを $H=-\\mu_0\\,\\boldsymbol\\sigma\\cdot\\boldsymbol B$（$\\mu_0>0$）とする．次のランダウ–ツェナーの公式を用いてよい：2準位系 $H=\\begin{pmatrix}\\alpha t/2&\\Delta/2\\\\ \\Delta/2&-\\alpha t/2\\end{pmatrix}$ を $t=-\\infty$ から $+\\infty$ まで発展させたとき，非断熱遷移（固有状態を追従し損ねる）確率は $P=\\exp\\bigl(-\\pi\\Delta^2/(2\\hbar|\\alpha|)\\bigr)$．\n\\begin{enumerate}\n\\item 磁場 $\\boldsymbol B(t)=(B_\\perp,0,\\gamma t)$（$\\gamma>0$）のもとで，$t\\to-\\infty$ で磁場と平行だったスピンが，$t\\to+\\infty$ で磁場と反平行になっている確率を求めよ．\n\\item 四重極磁場 $\\boldsymbol B=b'(x,\\,y,\\,-2z)$（$b'>0$）中で，原子が直線 $x=\\rho,\\ y=0$ 上を速さ $v$ で $+z$ 方向に通過する．スピンが局所磁場の向きを追従できずに反転する確率を求め，その確率が $e^{-1}$ となる距離 $\\rho_c$ を求めよ．\n\\item $\\mu_0=\\mu_B=9.27\\times10^{-24}\\ {\\rm J/T}$，$b'=1.0\\ {\\rm T/m}$，$v=0.10\\ {\\rm m/s}$ として $\\rho_c$ を数値で求めよ．また原子の温度を下げると $\\rho_c$ はどう変わるか（速さを熱速度とする）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P=\\exp\\!\\bigl(-\\pi\\mu_0B_\\perp^2/(\\hbar\\gamma)\\bigr)$．　(2) $P=\\exp\\!\\bigl(-\\pi\\mu_0b'\\rho^2/(2\\hbar v)\\bigr)$，$\\rho_c=\\sqrt{2\\hbar v/(\\pi\\mu_0b')}$．　(3) $\\rho_c\\approx0.85\\ \\mu{\\rm m}$．$\\rho_c\\propto v^{1/2}\\propto T^{1/4}$ だが，雲も小さくなるので零点付近を通る割合はむしろ増え，低温ほど損失が深刻になる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $H=-\\mu_0(B_\\perp\\sigma_x+\\gamma t\\,\\sigma_z)=\\begin{pmatrix}-\\mu_0\\gamma t&-\\mu_0B_\\perp\\\\-\\mu_0B_\\perp&\\mu_0\\gamma t\\end{pmatrix}$．公式と比べ $\\alpha=-2\\mu_0\\gamma$，$\\Delta=-2\\mu_0B_\\perp$．$t\\to\\pm\\infty$ で磁場は $\\mp\\hat z$ を向き，「磁場に平行」な状態は $\\sigma_z$ の固有状態のうちエネルギーの低い方である．断熱的に追従すれば最後まで平行のまま，追従し損ねる（$\\sigma_z$ の固有状態のまま残る）と最後に反平行になる．よって\n\\[ P=\\exp\\Bigl(-\\frac{\\pi(2\\mu_0B_\\perp)^2}{2\\hbar\\cdot2\\mu_0\\gamma}\\Bigr)=\\exp\\Bigl(-\\frac{\\pi\\mu_0B_\\perp^2}{\\hbar\\gamma}\\Bigr). \\]\n(2) 軌道上 $z=vt$ では $\\boldsymbol B=(b'\\rho,0,-2b'vt)$．(1) で $B_\\perp=b'\\rho$，$|\\gamma|=2b'v$（符号は確率に影響しない）とおいて\n\\[ P=\\exp\\Bigl(-\\frac{\\pi\\mu_0b'^2\\rho^2}{2\\hbar b'v}\\Bigr)=\\exp\\Bigl(-\\frac{\\pi\\mu_0b'\\rho^2}{2\\hbar v}\\Bigr),\\qquad \\rho_c=\\sqrt{\\frac{2\\hbar v}{\\pi\\mu_0b'}}. \\]\n零点の近く（$\\rho\\lesssim\\rho_c$）を通ると磁場の向きが速く回りすぎてスピンが追従できず，反転した原子はトラップから押し出される（マヨラナ損失）．\n(3) $\\rho_c=\\sqrt{2(1.055\\times10^{-34})(0.10)/(\\pi\\cdot9.27\\times10^{-24}\\cdot1.0)}=8.5\\times10^{-7}\\ {\\rm m}$．\n熱速度 $v\\propto T^{1/2}$ なので $\\rho_c\\propto T^{1/4}$ とゆっくりしか減らない．一方，線形ポテンシャル中の雲の大きさ $\\ell\\propto k_BT/(\\mu_0b')$ は $T$ に比例して縮むので，零点近傍を通過する原子の割合 $\\sim\\rho_c^2/\\ell^2$ は低温で増大する．"
+   }
+  ],
+  "idea": {
+   "tex": "磁場の零点近傍では磁場の向きの回転が速すぎて断熱条件が破れる．通過をランダウ–ツェナー問題に写すと，スピン反転確率と損失の臨界半径が閉じた形で求まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "断熱定理",
+   "ランダウ-ツェナー",
+   "マヨラナ損失",
+   "磁気トラップ",
+   "四重極トラップ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-09-038",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-96",
+  "level": 3,
+  "minutes": 35,
+  "theme": "スピン1の逐次準位交差と線形掃引の限界",
+  "topic": "スピン1の逐次準位交差と線形掃引の限界",
+  "statement": {
+   "tex": "スピン1の粒子（$S_z$ の固有状態 $|+\\rangle,|0\\rangle,|-\\rangle$）のハミルトニアンを\n\\[ H(t)=-\\frac{2\\mu_0}{\\hbar}\\bigl(B_xS_x+B_z(t)S_z\\bigr)-\\frac{\\Lambda}{\\hbar^2}S_z^2,\\qquad B_z(t)=B_0-\\beta t \\]\nとする（$\\mu_0,\\Lambda,B_x,\\beta>0$，$\\mu_0B_0\\gg\\Lambda\\gg\\mu_0B_x$）．$t=0$ で状態は $|-\\rangle$ にあり，$B_z$ を $+B_0$ から $-B_0$ まで一定の速さで掃引する．2つの透熱準位（結合を無視した準位）が結合 $V$ で交差し，エネルギー差が一定の速さ $|\\dot E_{12}|$ で変わるとき，非断熱遷移確率は $P=\\exp(-2\\pi|V|^2/(\\hbar|\\dot E_{12}|))$ である（ランダウ–ツェナー）．\n\\begin{enumerate}\n\\item $B_x=0$ のときの3準位のエネルギーを $B_z$ の関数として求め，準位が交差する $B_z$ と，そこで $B_x$ による直接の結合 $V$ がある交差を答えよ．\n\\item $B_x$ による $|+\\rangle$–$|-\\rangle$ 間の結合は2次であり，その交差は完全に透熱的に通過するとみなす．最終状態が $|+\\rangle,|0\\rangle,|-\\rangle$ である確率を $P\\equiv\\exp(-2\\pi\\mu_0B_x^2/(\\hbar\\beta))$ で表せ．\n\\item 線形掃引で最終状態を $|0\\rangle$ にできる確率の最大値と，そのときの $\\beta$ を求めよ．確実に $|0\\rangle$ を得るには掃引をどう変えればよいか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_\\pm=\\mp2\\mu_0B_z-\\Lambda$，$E_0=0$．交差は $B_z=\\Lambda/(2\\mu_0)$（$|-\\rangle$–$|0\\rangle$），$B_z=-\\Lambda/(2\\mu_0)$（$|+\\rangle$–$|0\\rangle$），$B_z=0$（$|+\\rangle$–$|-\\rangle$）．直接の結合 $|V|=\\sqrt2\\mu_0B_x$ があるのは前2つ．　(2) $P_+=(1-P)^2$，$P_0=P(1-P)$，$P_-=P$．　(3) 最大値 $1/4$（$P=1/2$，$\\beta=2\\pi\\mu_0B_x^2/(\\hbar\\ln2)$）．$|0\\rangle$ を得るには $B_z$ を断熱的に $\\Lambda/(2\\mu_0)$ より下げた後，$-\\Lambda/(2\\mu_0)$ に達する前（例えば $B_z=0$）で止める．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $B_x=0$ で $S_z$ 固有状態がそのまま固有状態．$m=\\pm1,0$ に対し $E_m=-2\\mu_0B_zm-\\Lambda m^2$ なので $E_+=-2\\mu_0B_z-\\Lambda$，$E_0=0$，$E_-=2\\mu_0B_z-\\Lambda$．\n$E_-=E_0$：$B_z=\\Lambda/(2\\mu_0)$，$E_+=E_0$：$B_z=-\\Lambda/(2\\mu_0)$，$E_+=E_-$：$B_z=0$．$\\langle0|S_x|\\pm\\rangle=\\hbar/\\sqrt2$ より $|\\pm\\rangle$–$|0\\rangle$ 間の結合は $V=-\\frac{2\\mu_0}{\\hbar}B_x\\frac{\\hbar}{\\sqrt2}=-\\sqrt2\\mu_0B_x$．$|+\\rangle$–$|-\\rangle$ 間には $S_x$ の直接の行列要素がない．（$|0\\rangle$ を経由する2次の有効結合は $2\\mu_0^2B_x^2/\\Lambda$ で，$\\Lambda\\gg\\mu_0B_x$ のとき非常に小さい．）\n(2) 第1の交差（$B_z=\\Lambda/2\\mu_0$）で $\\dot E_{-0}=\\frac{d}{dt}(2\\mu_0B_z-\\Lambda)=-2\\mu_0\\beta$，よって非断熱確率は $\\exp(-2\\pi\\cdot2\\mu_0^2B_x^2/(\\hbar\\cdot2\\mu_0\\beta))=P$．確率 $1-P$ で $|0\\rangle$ に移り，確率 $P$ で $|-\\rangle$ に残る．\n$|-\\rangle$ に残った成分は $B_z=0$ で $|+\\rangle$ と交差するが透熱的に通過し，その後 $|0\\rangle$ とは交差しないので最後まで $|-\\rangle$．\n$|0\\rangle$ に移った成分は $B_z=-\\Lambda/2\\mu_0$ で $|+\\rangle$ と交差し（$|\\dot E_{+0}|=2\\mu_0\\beta$，同じ $P$），確率 $1-P$ で $|+\\rangle$，$P$ で $|0\\rangle$ に残る．交差の間隔が十分大きいので干渉は無視できる．以上より\n\\[ P_+=(1-P)^2,\\qquad P_0=P(1-P),\\qquad P_-=P. \\]\n(3) $P(1-P)$ は $P=1/2$ で最大値 $1/4$．$e^{-2\\pi\\mu_0B_x^2/(\\hbar\\beta)}=1/2$ より $\\beta=2\\pi\\mu_0B_x^2/(\\hbar\\ln2)$．同じ掃引速度で2回交差する限り，「1回目は移り，2回目は移らない」ことは確率 1/4 を超えられない．確実に $|0\\rangle$ を得るには，1回目の交差を断熱的に（$\\beta\\ll2\\pi\\mu_0B_x^2/\\hbar$）通過した後，2回目の交差 $B_z=-\\Lambda/(2\\mu_0)$ に達する前に掃引を止めればよい（例えば $B_z=0$ で保持すれば $|0\\rangle$ は $|\\pm\\rangle$ から $\\Lambda$ だけ離れた固有状態のまま）．"
+   }
+  ],
+  "idea": {
+   "tex": "スピン1では2つの1次交差が同じ掃引速度で通過されるため，中間状態 $|0\\rangle$ に残る確率は $P(1-P)\\le1/4$ に制限される．目的状態に止めるには非一様な掃引が必要．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ランダウ-ツェナー",
+   "準位交差",
+   "スピン1",
+   "断熱移送",
+   "透熱状態"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-09-039",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-96",
+  "level": 3,
+  "minutes": 25,
+  "theme": "WKB解が厳密解となるポテンシャル",
+  "topic": "WKB解が厳密解となるポテンシャル",
+  "statement": {
+   "tex": "1次元の方程式 $\\psi''=-\\dfrac{p(x)^2}{\\hbar^2}\\psi$（$p(x)=\\sqrt{2m(E-V(x))}>0$）に対する WKB 解\n\\[\\psi_a(x)=\\frac{1}{\\sqrt{p(x)}}\\exp\\!\\left(\\frac{i}{\\hbar}\\int^x p(x')dx'\\right)\\]\nを考える．\n\\begin{enumerate}\n\\item $\\psi_a$ が厳密に満たす方程式を $\\psi_a''=-\\dfrac{1}{\\hbar^2}\\left[p^2+\\hbar^2Q(x)\\right]\\psi_a$ の形に書き，$Q$ を $p,p',p''$ で表せ．\n\\item $Q\\equiv0$ となる，すなわち WKB 解が厳密解になる $p(x)$ をすべて求めよ．\n\\item (2) の結果から，あるエネルギー $E$ で WKB 解が厳密となるポテンシャル $V(x)$ の形を求めよ．特に $E=0$ で $V(x)=-\\beta/x^4$（$\\beta>0$，$x>0$）の場合，方程式の厳密な2つの独立解を WKB 解の形で書き下し，直接代入して確かめよ．この場合，局所ド・ブロイ波長 $\\lambda(x)$ はどのように振る舞うか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $Q=\\dfrac{p''}{2p}-\\dfrac{3p'^2}{4p^2}$．　(2) $p(x)=\\dfrac{C}{(ax+b)^2}$（$a=0$ の定数も含む）．　(3) $V=E-\\dfrac{C^2}{2m(ax+b)^4}$．$E=0$，$V=-\\beta/x^4$ では $\\psi_\\pm=x\\exp(\\mp i\\sqrt{2m\\beta}/(\\hbar x))$ が厳密解．$\\lambda\\propto x^2$ で $d\\lambda/dx$ は大きくなり得るが，$Q=0$ なので近似が厳密になる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $S(x)=\\frac1\\hbar\\int^xp$ とおくと $\\psi_a=p^{-1/2}e^{iS}$．\n\\[\\psi_a'=\\left(-\\frac{p'}{2p}+\\frac{ip}{\\hbar}\\right)\\psi_a,\\quad \\psi_a''=\\left[\\left(-\\frac{p'}{2p}+\\frac{ip}{\\hbar}\\right)^2-\\frac{p''}{2p}+\\frac{p'^2}{2p^2}+\\frac{ip'}{\\hbar}\\right]\\psi_a.\\]\n展開すると $\\frac{p'^2}{4p^2}-\\frac{ip'}{\\hbar}-\\frac{p^2}{\\hbar^2}-\\frac{p''}{2p}+\\frac{p'^2}{2p^2}+\\frac{ip'}{\\hbar}=-\\frac{p^2}{\\hbar^2}-\\frac{p''}{2p}+\\frac{3p'^2}{4p^2}$．よって\n\\[\\psi_a''=-\\frac1{\\hbar^2}\\left[p^2+\\hbar^2\\left(\\frac{p''}{2p}-\\frac{3p'^2}{4p^2}\\right)\\right]\\psi_a,\\qquad Q=\\frac{p''}{2p}-\\frac{3p'^2}{4p^2}.\\]\n（$Q=-\\sqrt p\\,\\frac{d^2}{dx^2}\\frac1{\\sqrt p}$ とも書ける．）\n(2) $Q=0\\iff 2pp''=3p'^2$．$p=w^{-2}$ とおくと $p'=-2w'w^{-3}$，$p''=6w'^2w^{-4}-2w''w^{-3}$ で $2pp''-3p'^2=-4w''w^{-5}$．よって $w''=0$，$w=ax+b$，$p=1/(ax+b)^2$（定数倍を含め $p=C/(ax+b)^2$）．$a=0$ が自由粒子（$p$ 一定）．\n(3) $p^2=2m(E-V)=C^2/(ax+b)^4$ より $V=E-\\frac{C^2}{2m(ax+b)^4}$．$E=0$，$V=-\\beta/x^4$ は $a=1,b=0$，$C=\\sqrt{2m\\beta}$ に対応．$\\int^x p=-C/x$，$p^{-1/2}\\propto x$ なので\n\\[\\psi_\\pm=x\\exp\\left(\\mp\\frac{iC}{\\hbar x}\\right).\\]\n確認：$\\psi_+=xe^{-iK/x}$（$K=C/\\hbar$）で $\\psi_+'=(1+iK/x)e^{-iK/x}$，$\\psi_+''=\\left(-\\frac{iK}{x^2}+(1+\\frac{iK}{x})\\frac{iK}{x^2}\\right)e^{-iK/x}=-\\frac{K^2}{x^3}e^{-iK/x}=-\\frac{K^2}{x^4}\\psi_+$．これは $\\psi''=-\\frac{2m\\beta}{\\hbar^2x^4}\\psi$ そのものである．$\\psi_-$ も同様．\n局所波長 $\\lambda=2\\pi\\hbar/p=2\\pi\\hbar x^2/C$ は $x\\to\\infty$ で発散し，通常の WKB 条件 $|d\\lambda/dx|\\ll1$ は大きな $x$ で破れるが，それでも $Q=0$ なので WKB 解は厳密である．WKB の有効性の正確な条件は $|\\hbar^2Q|\\ll p^2$ であり，$|\\lambda'|\\ll1$ はその目安にすぎない．"
+   }
+  ],
+  "idea": {
+   "tex": "WKB の誤差項 $Q$ が恒等的に消える条件を解くと $p\\propto(ax+b)^{-2}$，すなわちゼロエネルギーの $-1/x^4$ ポテンシャルで WKB が厳密になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $p(x)$：C/(ax+b)^2\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "WKB近似",
+   "シュワルツ微分",
+   "厳密解",
+   "1/x^4ポテンシャル",
+   "ド・ブロイ波長"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-09-040",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-96",
+  "level": 3,
+  "minutes": 30,
+  "theme": "べき型ポテンシャルのWKB準位と井戸型極限",
+  "topic": "べき型ポテンシャルのWKB準位と井戸型極限",
+  "statement": {
+   "tex": "質量 $m$ の粒子がポテンシャル $V(x)=\\alpha|x|^\\nu$（$\\alpha>0$，$\\nu>0$）中にある．以下 $\\hbar=m=\\alpha=1$ の単位を用いる．\n\\begin{enumerate}\n\\item WKB 量子化条件 $\\int_{-x_0}^{x_0}\\sqrt{2(E_n-V)}\\,dx=(n+\\frac12)\\pi$ から\n\\[E_n=\\left[\\frac{\\pi(n+\\frac12)}{2\\sqrt2\\,I_\\nu}\\right]^{2\\nu/(\\nu+2)},\\qquad I_\\nu=\\int_0^1\\sqrt{1-t^\\nu}\\,dt=\\frac{\\sqrt\\pi}{2}\\frac{\\Gamma(1+1/\\nu)}{\\Gamma(3/2+1/\\nu)}\\]\nを導け．$\\nu=2$ で厳密解に一致することを確かめよ．\n\\item $\\nu\\to\\infty$ の極限で $V$ は幅2の無限井戸（$|x|<1$）に近づく．(1) の極限を求め，無限井戸の厳密な準位と比較せよ．ずれの原因は何か．\n\\item $\\nu=6$ の場合，厳密な（数値計算による）基底エネルギーは $E_0=0.6807$，$E_5=17.4216$ である．WKB 値と比べて相対誤差を求め，$\\nu=2$ と $\\nu\\to\\infty$ の結果と合わせて，$\\nu$ が大きいほど低い準位の WKB 誤差が大きくなる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_n\\propto(n+\\frac12)^{2\\nu/(\\nu+2)}$（式は問題文のとおり）．$\\nu=2$ で $I_2=\\pi/4$，$E_n=n+\\frac12$．　(2) $E_n\\to\\frac{\\pi^2}{8}(n+\\frac12)^2$，厳密値は $\\frac{\\pi^2}{8}(n+1)^2$．硬い壁では位相補正が $\\pi/4$ ではなく $\\pi/2$ になるため．　(3) WKB: $E_0=0.476$（$-30\\%$），$E_5=17.372$（$-0.28\\%$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 転回点 $x_0=E^{1/\\nu}$．$x=x_0t$ とおくと\n\\[\\int_{-x_0}^{x_0}\\sqrt{2(E-|x|^\\nu)}dx=2\\sqrt{2E}\\,x_0I_\\nu=2\\sqrt2\\,I_\\nu E^{\\frac12+\\frac1\\nu}.\\]\nこれを $(n+\\frac12)\\pi$ とおき，$\\frac12+\\frac1\\nu=\\frac{\\nu+2}{2\\nu}$ に注意すると与式を得る．$I_\\nu$ は $t^\\nu=s$ でベータ関数 $\\frac1\\nu B(\\frac1\\nu,\\frac32)$ になり，$\\Gamma(\\frac32)=\\frac{\\sqrt\\pi}2$ を用いて与式となる．\n$\\nu=2$：$I_2=\\int_0^1\\sqrt{1-t^2}dt=\\pi/4$，指数 $2\\nu/(\\nu+2)=1$ なので $E_n=\\frac{\\pi(n+1/2)}{2\\sqrt2\\cdot\\pi/4}=\\sqrt2\\left(n+\\frac12\\right)$．一方 $V=x^2=\\frac12\\omega^2x^2$ は $\\omega=\\sqrt2$ の調和振動子で，厳密解 $\\omega(n+\\frac12)=\\sqrt2(n+\\frac12)$ と一致する．\n(2) $\\nu\\to\\infty$ で $I_\\nu\\to1$，指数 $\\to2$ なので\n\\[E_n\\to\\left[\\frac{\\pi(n+\\frac12)}{2\\sqrt2}\\right]^2=\\frac{\\pi^2}{8}\\left(n+\\frac12\\right)^2.\\]\n幅 $2$ の無限井戸の厳密値は $\\frac{\\pi^2\\hbar^2(n+1)^2}{2m\\cdot 2^2}=\\frac{\\pi^2}{8}(n+1)^2$．量子化条件 $\\int p\\,dx=(n+\\frac12)\\pi$ の $\\frac12$ は，滑らかな転回点での接続（片側あたり位相 $\\pi/4$）から来る．硬い壁では $\\psi=0$ が課されて片側あたり $\\pi/2$ となり，正しい条件は $(n+1)\\pi$ である．$\\nu\\to\\infty$ では転回点付近でポテンシャルが急峻になり，その領域の幅が波長より短くなるため，線形近似に基づく接続公式が破れる．\n(3) $\\nu=6$：$I_6=0.91074$，$E_n=1.3468(n+\\frac12)^{3/2}$．$E_0^{\\rm WKB}=1.3468\\times0.3536=0.4762$，相対誤差 $(0.4762-0.6807)/0.6807=-30.0\\%$．$E_5^{\\rm WKB}=1.3468\\times5.5^{3/2}=17.372$，誤差 $-0.28\\%$．\n$\\nu=2$ で誤差0，$\\nu=4$ で基底状態約 $-18\\%$，$\\nu=6$ で $-30\\%$，$\\nu\\to\\infty$ で $(1/2)^2/1^2-1=-75\\%$ と，$\\nu$ が増えるほど低準位の誤差が大きい．これは (2) と同じ理由で，$\\nu$ が大きいほど転回点付近が壁に近くなり，接続の位相が $\\pi/4$ から $\\pi/2$ の方向へずれるためである．準位が高くなると $(n+\\frac12)$ と $(n+\\frac12+\\delta)$ の差の相対的寄与が小さくなり，誤差は減る．"
+   }
+  ],
+  "idea": {
+   "tex": "$|x|^\\nu$ ポテンシャルの WKB 準位を一般の $\\nu$ で求め，$\\nu\\to\\infty$ の極限で接続位相 $\\pi/4$ が硬い壁の $\\pi/2$ と食い違うことを見る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "WKB近似",
+   "べき型ポテンシャル",
+   "接続公式",
+   "無限井戸",
+   "ガンマ関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-09-041",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-96",
+  "level": 3,
+  "minutes": 30,
+  "theme": "電場による束縛電子の電界放出と寿命",
+  "topic": "電場による束縛電子の電界放出と寿命",
+  "statement": {
+   "tex": "1次元の井戸（幅 $d=0.20$ nm）に束縛された電子を考える．基底状態の結合エネルギー（真空準位から測った深さ）は $W=5.0$ eV，井戸内の運動エネルギーは無限井戸の近似 $\\varepsilon=\\pi^2\\hbar^2/(2md^2)$ で見積もる．ここに一様電場 $F$ を $x$ 方向に加え，ポテンシャルに $-eFx$ を加える（$eFd\\ll W,\\ \\varepsilon$）．\n\\begin{enumerate}\n\\item 電子が井戸の右端から三角形障壁をトンネルする透過因子を WKB で計算し，$T=\\exp(-F_c/F)$ の形に書いて $F_c$ を $W,m,e,\\hbar$ で表せ．$F_c$ の数値を求めよ．\n\\item 電子が井戸内で壁に衝突する頻度を古典的に見積もり，寿命 $\\tau$ を求めよ．寿命が $1$ 秒となる電場，および宇宙年齢 $4.4\\times10^{17}$ s となる電場を求めよ（V/m 単位）．両者が2倍程度しか違わない理由を述べよ．\n\\item 崩壊率 $\\Gamma(F)=1/\\tau$ を $F=0$ のまわりでテイラー展開するとどうなるか．このことから，電場を摂動として扱う有限次の摂動論でこの不安定性が得られない理由を説明せよ．\n\\end{enumerate}\n（$\\hbar=1.055\\times10^{-34}$ J s，$m=9.11\\times10^{-31}$ kg，$e=1.602\\times10^{-19}$ C）"
+  },
+  "answer": {
+   "tex": "(1) $F_c=\\dfrac{4\\sqrt{2m}\\,W^{3/2}}{3e\\hbar}=7.6\\times10^{10}$ V/m．　(2) $\\tau=\\dfrac{2d}{v}e^{F_c/F}$，$2d/v=2.2\\times10^{-16}$ s．$\\tau=1$ s で $F\\approx2.1\\times10^9$ V/m，宇宙年齢で $F\\approx1.0\\times10^9$ V/m．　(3) すべての係数が0（解説参照）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 右端 $x\\approx d/2$ を原点に取り直すと，電子のエネルギー（$-W$）より高い障壁は $-eFx'>-W$，すなわち $0<x'<W/eF$ の三角形（$eFd\\ll W$ なので井戸内での電位変化は無視）．\n\\[\\ln\\frac1T=\\frac2\\hbar\\int_0^{W/eF}\\sqrt{2m(W-eFx')}\\,dx'=\\frac2\\hbar\\sqrt{2m}\\frac{2}{3}\\frac{W^{3/2}}{eF}=\\frac{F_c}{F},\\quad F_c=\\frac{4\\sqrt{2m}W^{3/2}}{3e\\hbar}.\\]\n数値：$\\sqrt{2m}=1.350\\times10^{-15}$，$W^{3/2}=(8.01\\times10^{-19})^{3/2}=7.17\\times10^{-28}$ J$^{3/2}$ より $F_c=\\frac{4\\times1.350\\times10^{-15}\\times7.17\\times10^{-28}}{3\\times1.602\\times10^{-19}\\times1.055\\times10^{-34}}=7.64\\times10^{10}$ V/m．\n(2) $\\varepsilon=\\frac{\\pi^2\\hbar^2}{2md^2}=1.51\\times10^{-18}$ J $=9.40$ eV，$v=\\sqrt{2\\varepsilon/m}=1.82\\times10^6$ m/s．右の壁に当たる周期は $2d/v=2.20\\times10^{-16}$ s．1回当たり確率 $T$ で抜けるので\n\\[\\tau=\\frac{2d}{v}e^{F_c/F}.\\]\n$\\tau=1$ s：$F_c/F=\\ln(1/2.20\\times10^{-16})=36.05$，$F=7.64\\times10^{10}/36.05=2.12\\times10^9$ V/m．\n宇宙年齢：$F_c/F=\\ln(4.4\\times10^{17}/2.20\\times10^{-16})=76.7$，$F=1.0\\times10^9$ V/m．\n寿命は $F$ の指数関数 $e^{F_c/F}$ なので，寿命を $10^{17}$ 倍変えるにも $1/F$ を $\\ln10^{17}\\approx40$ だけ増やせばよく，電場は約2倍変えるだけでよい．（$eFd\\approx0.4$ eV $\\ll W,\\varepsilon$ で仮定は満たされている．）\n(3) $\\Gamma(F)=\\frac{v}{2d}e^{-F_c/F}$（$F>0$）．$F\\to0^+$ で $e^{-F_c/F}$ およびそのすべての導関数は，任意の $F^{-k}$ を掛けても0に近づくので，$\\Gamma^{(n)}(0)=0$（全 $n$）．すなわち $\\Gamma$ の $F$ についてのテイラー級数は恒等的に0である．エネルギーの摂動級数 $E(F)=E_0+E_2F^2+\\cdots$ の各係数はエルミートな摂動行列要素から作られる実数であり，崩壊を表す虚部 $-i\\hbar\\Gamma/2$ はどの有限次にも現れない．不安定性は $F=0$ で非解析的な効果である（摂動級数は発散する漸近級数となる）．"
+   }
+  ],
+  "idea": {
+   "tex": "電界放出の寿命は $e^{F_c/F}$ で，宇宙年齢と1秒の違いが電場で2倍にしかならない．$e^{-F_c/F}$ は全次数のテイラー係数が0で，摂動論では見えない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "トンネル効果",
+   "WKB近似",
+   "シュタルク効果",
+   "電界放出",
+   "非摂動効果"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-09-042",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-96",
+  "level": 3,
+  "minutes": 30,
+  "theme": "四重極トラップのマヨラナ損失",
+  "topic": "四重極トラップのマヨラナ損失",
+  "statement": {
+   "tex": "スピン1/2の中性原子（磁気モーメントの大きさ $\\mu_0$）のハミルトニアンを $H=-\\mu_0\\boldsymbol\\sigma\\cdot\\mathbf B$ とする．既知の結果として，$H=\\begin{pmatrix}\\alpha t&\\Delta\\\\ \\Delta^*&-\\alpha t\\end{pmatrix}$（$\\alpha>0$）で $t=-\\infty$ から $+\\infty$ まで変化させたとき，断熱状態から他方の断熱状態へ移る確率は $P=\\exp(-\\pi|\\Delta|^2/\\hbar\\alpha)$（ランダウ・ツェナー公式）である．\n\\begin{enumerate}\n\\item 四重極磁場 $\\mathbf B=b'(x,\\,y,\\,-2z)$（$b'>0$）が $\\nabla\\cdot\\mathbf B=0$ を満たすことを確かめよ．原子が直線 $x=d,\\ y=0,\\ z=vt$ 上を一定速度 $v$ で通過するとき，スピンが反転する（断熱追従に失敗する）確率 $P(d)$ を求めよ．\n\\item 最接近時の磁場方向の回転角速度とラーモア角振動数 $2\\mu_0|\\mathbf B|/\\hbar$ を比べ，断熱条件が成り立つ $d$ の目安を求めて (1) と整合することを示せ．\n\\item $\\mu_0=\\mu_B$，$b'=1.0\\,\\mathrm{T/m}$，$v=0.10\\,\\mathrm{m/s}$ のとき，$P=1/e$ となる $d_0$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P=\\exp\\!\\Big(-\\dfrac{\\pi\\mu_0b'd^2}{2\\hbar v}\\Big)$． (2) $d\\gg\\sqrt{\\hbar v/\\mu_0b'}$． (3) $d_0=\\sqrt{2\\hbar v/\\pi\\mu_0b'}\\approx0.85\\,\\mu\\mathrm m$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\nabla\\cdot\\mathbf B=b'(1+1-2)=0$．軌道上で $\\mathbf B=b'(d,0,-2vt)$，\n\\[ H=-\\mu_0\\begin{pmatrix}-2b'vt&b'd\\\\ b'd&2b'vt\\end{pmatrix}=\\begin{pmatrix}2\\mu_0b'v\\,t&-\\mu_0b'd\\\\-\\mu_0b'd&-2\\mu_0b'v\\,t\\end{pmatrix}. \\]\nよって $\\alpha=2\\mu_0b'v$，$|\\Delta|=\\mu_0b'd$ で\n$P=\\exp(-\\pi\\mu_0^2b'^2d^2/(2\\hbar\\mu_0b'v))=\\exp(-\\pi\\mu_0b'd^2/2\\hbar v)$．\n\n(2) $\\tan\\theta=-2vt/d$ より最接近時 $|\\dot\\theta|=2v/d$．ラーモア角振動数は $2\\mu_0b'd/\\hbar$．断熱条件 $2\\mu_0b'd/\\hbar\\gg2v/d$ より $d^2\\gg\\hbar v/\\mu_0b'$．(1) の指数 $\\frac{\\pi}{2}\\frac{\\mu_0b'd^2}{\\hbar v}\\gg1$ と同じ条件で，零点近傍の半径 $\\sim\\sqrt{\\hbar v/\\mu_0b'}$ の「穴」を通る原子が失われる．\n\n(3) $d_0^2=\\frac{2\\hbar v}{\\pi\\mu_0b'}=\\frac{2(1.055\\times10^{-34})(0.10)}{\\pi(9.274\\times10^{-24})(1.0)}=7.2\\times10^{-13}\\,\\mathrm{m^2}$，$d_0\\approx0.85\\,\\mu\\mathrm m$．冷たい原子ほど $v$ が小さく穴は小さいが，雲も小さく零点付近の滞在割合が増えるため損失は重要になる．"
+   }
+  ],
+  "idea": {
+   "tex": "磁場零点を通過する原子のスピン反転は，四重極磁場の軌道上で厳密にランダウ・ツェナー問題に帰着する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "断熱定理",
+   "ランダウ・ツェナー",
+   "マヨラナ損失",
+   "磁気トラップ",
+   "スピン"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-09-043",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-96",
+  "level": 3,
+  "minutes": 30,
+  "theme": "電界放出の WKB 透過率とエネルギー幅",
+  "topic": "電界放出の WKB 透過率とエネルギー幅",
+  "statement": {
+   "tex": "金属内部（$x<0$）の電子が表面 $x=0$ に垂直な強電場 $\\mathcal E$ を受け，真空側の位置エネルギーが $V(x)=E_F+W-e\\mathcal E x$（$x>0$）となっている．ここで $E_F$ はフェルミ準位，$W$ は仕事関数である．像電荷力は無視する．\n\\begin{enumerate}\n\\item エネルギー $E=E_F-\\varepsilon$（$\\varepsilon\\ge0$）で $x$ 方向に入射する電子の WKB 透過率 $T(\\varepsilon)$ を求めよ．\n\\item $\\varepsilon\\ll W$ として $\\ln T$ を $\\varepsilon$ の1次まで展開し，$T(\\varepsilon)\\simeq T(0)e^{-\\varepsilon/d}$ と書いたときの $d$ を求めよ．$W=4.5\\ \\mathrm{eV}$，$\\mathcal E=5\\ \\mathrm{V/nm}$ で $T(0)$ と $d$ を数値で求めよ．\n\\item 同じ $W$ で $T(0)$ を10倍にするには電場を何倍にすればよいか．また，このポテンシャルで WKB が破綻するのは障壁内のどのような領域か，そのエネルギースケールを見積もれ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T=\\exp\\!\\left[-\\dfrac{4\\sqrt{2m}\\,(W+\\varepsilon)^{3/2}}{3\\hbar e\\mathcal E}\\right]$\n(2) $d=\\dfrac{\\hbar e\\mathcal E}{2\\sqrt{2mW}}$；$T(0)\\approx2.2\\times10^{-6}$，$d\\approx0.23\\ \\mathrm{eV}$\n(3) 約1.21倍．古典的転回点近傍 $|V-E|\\lesssim(\\hbar e\\mathcal E)^{2/3}/(2m)^{1/3}\\sim0.6\\ \\mathrm{eV}$（この場合）で破綻．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 障壁の高さは $V-E=W+\\varepsilon-e\\mathcal Ex$ で，転回点は $x_0=(W+\\varepsilon)/e\\mathcal E$．WKB 透過率は\n\\[T=\\exp\\!\\left(-\\frac{2}{\\hbar}\\int_0^{x_0}\\sqrt{2m(W+\\varepsilon-e\\mathcal Ex)}\\,dx\\right)=\\exp\\!\\left[-\\frac{4\\sqrt{2m}}{3\\hbar e\\mathcal E}(W+\\varepsilon)^{3/2}\\right].\\]\n($x=0$ での段差による前因子は1とした．)\n\n(2) $(W+\\varepsilon)^{3/2}\\simeq W^{3/2}+\\tfrac32W^{1/2}\\varepsilon$ より\n\\[\\ln T\\simeq-\\frac{4\\sqrt{2m}W^{3/2}}{3\\hbar e\\mathcal E}-\\frac{2\\sqrt{2mW}}{\\hbar e\\mathcal E}\\varepsilon,\\qquad d=\\frac{\\hbar e\\mathcal E}{2\\sqrt{2mW}}.\\]\n数値：$e\\mathcal E=5\\ \\mathrm{eV/nm}$，$\\sqrt{2m_e}=1.35\\times10^{-15}\\ \\mathrm{kg^{1/2}}$ 等を用いて指数は $b\\equiv\\frac{4\\sqrt{2m}W^{3/2}}{3\\hbar e\\mathcal E}\\approx13.04$，よって $T(0)=e^{-13.04}\\approx2.2\\times10^{-6}$．$d\\approx0.230\\ \\mathrm{eV}$．放出電子はフェルミ準位直下の幅 $d$ 程度の電子に限られる．\n\n(3) $\\ln T(0)=-b_0/\\mathcal E$（$b_0=b\\mathcal E$ 一定）なので $b_0/\\mathcal E'=b_0/\\mathcal E-\\ln10$，すなわち\n\\[\\frac{\\mathcal E'}{\\mathcal E}=\\frac{b}{b-\\ln10}=\\frac{13.04}{10.74}\\approx1.21.\\]\nWKB の条件は $|d\\lambda/dx|\\ll1$（$\\lambda=\\hbar/|p|$），すなわち $\\hbar m e\\mathcal E/|p|^3\\ll1$．$|p|=\\sqrt{2m|V-E|}$ で書けば $|V-E|\\gg(\\hbar e\\mathcal E)^{2/3}/(2m)^{1/3}$ が必要．数値では右辺 $\\approx0.62\\ \\mathrm{eV}$ で，転回点の近傍（およびポテンシャルの折れ目 $x=0$ 付近）で破綻し，そこは接続公式で処理する必要がある．障壁の大部分では $|V-E|\\sim W=4.5\\ \\mathrm{eV}$ なので近似は概ね妥当である．"
+   }
+  ],
+  "idea": {
+   "tex": "三角障壁の WKB 指数をフェルミ準位の周りで展開すると放出電子のエネルギー幅 d が電場に比例して現れ，透過率は電場に指数関数的に敏感になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "WKB",
+   "トンネル効果",
+   "電界放出",
+   "Fowler-Nordheim",
+   "三角障壁"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-09-044",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-96",
+  "level": 3,
+  "minutes": 30,
+  "theme": "傾いた障壁のWKB透過率と有効質量の逆推定",
+  "topic": "傾いた障壁のWKB透過率と有効質量の逆推定",
+  "statement": {
+   "tex": "半導体ヘテロ構造で，有効質量 $m^*$ の電子がエネルギー $E$ で厚さ $L$ の障壁（$E$ から測った高さ $U=V_0-E>0$）に入射する．障壁の両端に電圧 $V$ をかけると，障壁内のポテンシャルは $U(x)=U-eVx/L$（$0<x<L$）と直線的に傾くとする．WKB 近似で $T\\approx e^{-2\\gamma}$，$\\gamma=\\frac1\\hbar\\int\\sqrt{2m^*U(x)}\\,dx$（$U(x)>0$ の範囲で積分）を用いる．\n\\begin{enumerate}\n\\item $0<eV<U$ と $eV>U$ の場合について $\\gamma$ を求めよ．\n\\item $m^*=0.067m_e$，$U=0.25\\ \\mathrm{eV}$，$L=10\\ \\mathrm{nm}$ のとき，$V=0$ と $V=0.5\\ \\mathrm{V}$ での $T$ を求めよ（$\\hbar=1.055\\times10^{-34}\\ \\mathrm{J\\,s}$，$m_e=9.109\\times10^{-31}\\ \\mathrm{kg}$，$e=1.602\\times10^{-19}\\ \\mathrm{C}$）．\n\\item $V=0$ で，同じ $U$ をもつ厚さ $8\\ \\mathrm{nm}$ と $10\\ \\mathrm{nm}$ の障壁の透過率の比が $T_8/T_{10}=20$ と測定された．この測定から決まる有効質量 $m^*/m_e$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0<eV<U$：$\\gamma=\\dfrac{2\\sqrt{2m^*}L}{3\\hbar\\,eV}\\big[U^{3/2}-(U-eV)^{3/2}\\big]$；$eV>U$：$\\gamma=\\dfrac{2\\sqrt{2m^*}L\\,U^{3/2}}{3\\hbar\\,eV}$\n(2) $V=0$：$T\\approx1.7\\times10^{-6}$（$2\\gamma=13.26$），$V=0.5$ V：$T\\approx1.2\\times10^{-2}$（$2\\gamma=4.42$）\n(3) $m^*/m_e\\approx0.085$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $0<eV<U$ では障壁全体で $U(x)>0$．$s=U-eVx/L$ と置換して\n\\[\\int_0^L\\sqrt{U-\\tfrac{eVx}{L}}\\,dx=\\frac{L}{eV}\\int_{U-eV}^{U}\\sqrt s\\,ds=\\frac{2L}{3eV}\\big[U^{3/2}-(U-eV)^{3/2}\\big].\\]\n$eV>U$ では $x_t=LU/eV$ より先は古典的に許される領域なので積分範囲は $0<x<x_t$ で，下端が $s=0$ となり $\\gamma=\\frac{2\\sqrt{2m^*}L U^{3/2}}{3\\hbar eV}$（三角障壁：ファウラー・ノルドハイム型）．$V\\to0$ では $\\gamma\\to\\frac{L\\sqrt{2m^*U}}{\\hbar}$ に戻る．\n\n(2) $\\kappa=\\sqrt{2m^*U}/\\hbar$：$2m^*U=2\\times0.067\\times9.109\\times10^{-31}\\times0.25\\times1.602\\times10^{-19}=4.89\\times10^{-51}$，$\\kappa=6.63\\times10^8\\ \\mathrm{m^{-1}}$．\n$V=0$：$2\\gamma=2\\kappa L=13.26$，$T=e^{-13.26}\\approx1.7\\times10^{-6}$．\n$V=0.5$ V（$eV=0.5$ eV $>U$）：$\\gamma=\\kappa L\\cdot\\frac{2U}{3eV}=6.63\\times\\frac{2\\times0.25}{1.5}=2.21$，$T=e^{-4.42}\\approx1.2\\times10^{-2}$．三角障壁になると実効的な厚さが $x_t=L/2$ に縮み，透過率は約4桁増える．\n\n(3) $V=0$ では $\\ln T=-2\\kappa L$ なので $\\ln(T_8/T_{10})=2\\kappa(10-8)\\ \\mathrm{nm}$．\n\\[\\kappa=\\frac{\\ln20}{4\\times10^{-9}\\ \\mathrm{m}}=7.49\\times10^8\\ \\mathrm{m^{-1}},\\quad m^*=\\frac{\\hbar^2\\kappa^2}{2U}=\\frac{(1.055\\times10^{-34}\\times7.49\\times10^8)^2}{2\\times0.25\\times1.602\\times10^{-19}}\\approx7.79\\times10^{-32}\\ \\mathrm{kg}.\\]\n$m^*/m_e\\approx0.085$．厚さの差を使うことで，前指数因子（WKB で落とした係数）の不確かさが比で相殺される点が実用上の利点である．"
+   }
+  ],
+  "idea": {
+   "tex": "傾いた台形・三角障壁の WKB 積分を求め，厚さの異なる障壁の透過率比から有効質量を逆推定する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "WKB近似",
+   "トンネル効果",
+   "ファウラー・ノルドハイム",
+   "半導体ヘテロ構造",
+   "逆問題"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-09-045",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-96",
+  "level": 3,
+  "minutes": 30,
+  "theme": "x^6ポテンシャルのWKB準位とスケーリング",
+  "topic": "x^6ポテンシャルのWKB準位とスケーリング",
+  "statement": {
+   "tex": "質量 $m$ の粒子が1次元のポテンシャル $V(x)=\\lambda x^6$（$\\lambda>0$）中にある．\n\\begin{enumerate}\n\\item $|x|\\to\\infty$ での束縛状態の波動関数の漸近形（指数部分とべき因子）を求めよ．\n\\item WKB 量子化条件 $\\oint p\\,dx=2\\pi\\hbar(n+\\frac12)$ から $E_n=C\\,(n+\\frac12)^{3/2}\\hbar^{3/2}\\lambda^{1/4}m^{-3/4}$ の形になることを示し，係数 $C$ をベータ関数で表して数値で求めよ．\n\\item 一般に $V=\\lambda|x|^\\nu$ のとき，大きな $n$ で $E_n\\propto n^{s}$ となる指数 $s$ を求め，$\\nu=2$ と $\\nu\\to\\infty$ が何に対応するかを確かめよ．また，ビリアル定理を用いて $V=\\lambda x^6$ の定常状態での $\\langle V\\rangle/E$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\psi\\sim|x|^{-3/2}\\exp\\Bigl(-\\dfrac{\\sqrt{2m\\lambda}}{4\\hbar}x^4\\Bigr)$　(2) $C=\\Bigl(\\dfrac{\\pi}{2\\sqrt2\\,I}\\Bigr)^{3/2}$，$I=\\int_0^1\\sqrt{1-u^6}\\,du=\\tfrac16B(\\tfrac16,\\tfrac32)\\approx0.9107$，$C\\approx1.347$　(3) $s=\\dfrac{2\\nu}{\\nu+2}$（$\\nu=2$ で1：調和振動子，$\\nu\\to\\infty$ で2：無限井戸）；$\\langle V\\rangle/E=1/4$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 大きな $|x|$ では $E$ が無視でき $\\psi''\\simeq\\kappa^2\\psi$，$\\kappa(x)=\\sqrt{2m\\lambda}\\,|x|^3/\\hbar$．WKB 形 $\\psi\\sim\\kappa^{-1/2}\\exp(-\\int\\kappa\\,dx)$ より\n\\[\\psi\\sim|x|^{-3/2}\\exp\\Bigl(-\\frac{\\sqrt{2m\\lambda}}{4\\hbar}x^4\\Bigr).\\]\n（ガウス型より速く減衰する．）\n(2) 転回点 $\\pm a$，$a=(E/\\lambda)^{1/6}$．$\\oint p\\,dx=2\\int_{-a}^{a}\\sqrt{2m(E-\\lambda x^6)}\\,dx=4a\\sqrt{2mE}\\,I$，$I=\\int_0^1\\sqrt{1-u^6}\\,du$．$t=u^6$ と置換すると $I=\\frac16\\int_0^1t^{-5/6}(1-t)^{1/2}dt=\\frac16B(\\frac16,\\frac32)\\approx0.91074$．量子化条件 $4\\sqrt{2m}\\,I\\,\\lambda^{-1/6}E^{2/3}=2\\pi\\hbar(n+\\frac12)$ より\n\\[E_n=\\Bigl(\\frac{\\pi\\hbar\\lambda^{1/6}(n+\\frac12)}{2\\sqrt{2m}\\,I}\\Bigr)^{3/2}=C\\,(n+\\tfrac12)^{3/2}\\hbar^{3/2}\\lambda^{1/4}m^{-3/4},\\quad C=\\Bigl(\\frac{\\pi}{2\\sqrt2I}\\Bigr)^{3/2}\\approx1.347 .\\]\n（参考：$\\hbar=m=\\lambda=1$ での数値対角化では $E_0\\approx0.681$, $E_5\\approx17.42$，WKB は $0.476$, $17.37$．WKB は高い準位ほど正確．）\n(3) 同様に $\\oint p\\,dx\\propto E^{1/2}\\cdot E^{1/\\nu}=E^{(\\nu+2)/(2\\nu)}\\propto n$ より $E_n\\propto n^{2\\nu/(\\nu+2)}$，$s=\\dfrac{2\\nu}{\\nu+2}$．$\\nu=2$ で $s=1$（等間隔の調和振動子），$\\nu\\to\\infty$ で $s\\to2$（$n^2$ に比例する無限井戸）．$\\nu=6$ では $s=3/2$ で (2) と一致．\nビリアル定理 $2\\langle T\\rangle=\\langle xV'(x)\\rangle=\\nu\\langle V\\rangle$ より $\\langle T\\rangle=3\\langle V\\rangle$，$E=4\\langle V\\rangle$，よって $\\langle V\\rangle/E=1/4$．"
+   }
+  ],
+  "idea": {
+   "tex": "べき型ポテンシャルでは次元解析とWKBからE_n∝n^{2ν/(ν+2)}が出て，調和振動子と無限井戸を両端とする連続的な族になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "WKB近似",
+   "非調和振動子",
+   "ベータ関数",
+   "ビリアル定理",
+   "スケーリング"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-09-046",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-96",
+  "level": 3,
+  "minutes": 35,
+  "theme": "冪乗ポテンシャルのWKB準位と硬い壁の極限",
+  "topic": "冪乗ポテンシャルのWKB準位と硬い壁の極限",
+  "statement": {
+   "tex": "質量 $m$ の粒子が1次元ポテンシャル $V(x)=V_0\\left|x/L\\right|^{\\nu}$（$V_0>0,\\ L>0,\\ \\nu>0$）の中にある．束縛状態のエネルギー準位を，滑らかな2つの転回点をもつ場合の WKB 量子化条件 $\\oint p\\,dx=(n+\\tfrac12)h$（$n=0,1,2,\\dots$）で求める．\n\\begin{enumerate}\n\\item $J_\\nu\\equiv\\int_0^1\\sqrt{1-u^{\\nu}}\\,du=\\dfrac{\\Gamma(1+1/\\nu)\\,\\Gamma(3/2)}{\\Gamma(3/2+1/\\nu)}$ を用いて，WKB 準位 $E_n$ を $\\nu$ の関数として求めよ．$n\\to\\infty$ で $E_n\\propto n^{\\beta}$ となる指数 $\\beta$ も答えよ．\n\\item $\\nu=2$，$V_0/L^2=m\\omega^2/2$ とおくと調和振動子の正確な準位が再現されることを示せ．\n\\item $\\nu\\to\\infty$ でポテンシャルは幅 $2L$ の無限井戸に近づく．この極限の WKB 準位を求め，無限井戸の正確な準位 $E_n^{\\rm ex}=\\dfrac{(n+1)^2\\pi^2\\hbar^2}{8mL^2}$ と比べよ．基底状態での比 $E_0^{\\rm WKB}/E_0^{\\rm ex}$ はいくらか．\n\\item (3) のずれの原因を，転回点での位相の扱いから説明し，両端が硬い壁のときの正しい量子化条件を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_n=V_0\\left[\\dfrac{(n+\\frac12)\\pi\\hbar}{2\\sqrt{2mV_0}\\,L\\,J_\\nu}\\right]^{2\\nu/(\\nu+2)}$，$\\beta=\\dfrac{2\\nu}{\\nu+2}$．　(2) $J_2=\\pi/4$ より $E_n=(n+\\frac12)\\hbar\\omega$．　(3) $E_n\\to\\dfrac{(n+\\frac12)^2\\pi^2\\hbar^2}{8mL^2}$，基底状態で比 $1/4$．　(4) 硬い壁では波動関数が0になるため位相 $\\pi/4$ ではなく $\\pi/2$ ずつ失われ，$\\oint p\\,dx=(n+1)h$ が正しい．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 転回点は $x=\\pm a$，$a=L(E/V_0)^{1/\\nu}$．$u=x/a$ とおくと\n\\[ \\oint p\\,dx=4\\int_0^a\\sqrt{2m(E-V_0|x/L|^\\nu)}\\,dx=4\\sqrt{2mE}\\,a\\,J_\\nu=4\\sqrt{2m}\\,L\\,V_0^{-1/\\nu}E^{\\frac12+\\frac1\\nu}J_\\nu . \\]\nこれを $(n+\\frac12)2\\pi\\hbar$ とおくと $E^{(\\nu+2)/(2\\nu)}=\\dfrac{(n+\\frac12)\\pi\\hbar\\,V_0^{1/\\nu}}{2\\sqrt{2m}\\,L\\,J_\\nu}$，すなわち\n\\[ E_n=V_0\\left[\\frac{(n+\\frac12)\\pi\\hbar}{2\\sqrt{2mV_0}\\,L\\,J_\\nu}\\right]^{2\\nu/(\\nu+2)} . \\]\n$J_\\nu$ はベータ関数 $\\int_0^1\\sqrt{1-u^\\nu}du=\\frac1\\nu B(\\frac1\\nu,\\frac32)$ から得られる．大きな $n$ では $E_n\\propto n^{2\\nu/(\\nu+2)}$（$\\nu=1$ で $n^{2/3}$，$\\nu=2$ で $n$，$\\nu\\to\\infty$ で $n^2$）．\n\n(2) $\\nu=2$ では $J_2=\\Gamma(\\frac32)^2/\\Gamma(2)=\\pi/4$．$V_0=m\\omega^2L^2/2$ を代入すると指数は1で\n\\[ E_n=V_0\\cdot\\frac{(n+\\frac12)\\pi\\hbar}{2\\sqrt{m^2\\omega^2L^2}\\,L\\cdot\\pi/4}=\\frac{m\\omega^2L^2}{2}\\cdot\\frac{2(n+\\frac12)\\hbar}{m\\omega L^2}=\\Big(n+\\frac12\\Big)\\hbar\\omega , \\]\nとなり正確な値と一致する．\n\n(3) $\\nu\\to\\infty$ で $J_\\nu\\to1$，指数 $2\\nu/(\\nu+2)\\to2$．$E_n=V_0[\\cdots]^2$ で $V_0$ が打ち消し合い\n\\[ E_n^{\\rm WKB}\\to\\frac{(n+\\frac12)^2\\pi^2\\hbar^2}{8mL^2}. \\]\n正確な値の $(n+1)^2$ が $(n+\\frac12)^2$ に置き換わっており，基底状態では $(1/2)^2/1^2=1/4$．$n$ が大きいと比は1に近づく．\n\n(4) $\\frac12$ は，滑らかな転回点で減衰解とつなぐ接続公式が位相 $\\pi/4$ を与え，それが2か所で合計 $\\pi/2$ になることから来る．無限に高い壁では波動関数が壁で厳密に0になるので，壁のそばの解は $\\sin(\\frac1\\hbar\\int_{\\rm wall}^x p\\,dx)$ となり，片側で $\\pi/2$ の位相を失う．両端が壁なら $\\frac1\\hbar\\int_{-L}^{L}p\\,dx=(n+1)\\pi$，すなわち $\\oint p\\,dx=(n+1)h$ で，正確な値が再現される．$\\nu$ が有限で大きいときは，転回点付近でポテンシャルが急に変わり，WKB が成り立つ条件（転回点近傍での線形近似）が崩れる．"
+   }
+  ],
+  "idea": {
+   "tex": "WKB 量子化を冪乗ポテンシャルに一般化し，$\\nu\\to\\infty$ では転回点の接続公式（位相 $\\pi/4$）が硬い壁（位相 $\\pi/2$）に置き換わることを見抜く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "WKB",
+   "Bohr-Sommerfeld",
+   "冪乗ポテンシャル",
+   "無限井戸",
+   "接続公式"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-09-047",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-96",
+  "level": 3,
+  "minutes": 35,
+  "theme": "モースポテンシャルのWKBが厳密になること",
+  "topic": "モースポテンシャルのWKBが厳密になること",
+  "statement": {
+   "tex": "二原子分子の振動を表すモースポテンシャル $V(x)=D\\left(1-e^{-\\beta x}\\right)^2$（$D,\\beta>0$）中の質量 $m$ の粒子を考える．\n\\begin{enumerate}\n\\item $0<E<D$ のとき $\\displaystyle\\int_{x_1}^{x_2}\\sqrt{2m\\,(E-V(x))}\\,dx=\\frac{\\pi\\sqrt{2m}}{\\beta}\\left(\\sqrt D-\\sqrt{D-E}\\right)$（$x_1,x_2$ は転回点）を示せ．\n\\item WKB 量子化条件から準位 $E_n$ を求め，$\\omega\\equiv\\beta\\sqrt{2D/m}$ を用いて表せ．これはモースポテンシャルの厳密な準位と一致することが知られている．\n\\item 束縛状態の数を求めよ．また隣り合う準位の間隔 $E_{n+1}-E_n$ は $n$ についてどう変化するか．\n\\item $D=4.75\\ \\mathrm{eV}$，$\\hbar\\omega=0.546\\ \\mathrm{eV}$ とするモデルで，束縛状態の数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $E_n=\\hbar\\omega(n+\\frac12)-\\dfrac{[\\hbar\\omega(n+\\frac12)]^2}{4D}$．　(3) $n+\\frac12<\\dfrac{2D}{\\hbar\\omega}$ を満たす $n$ の数．間隔 $\\hbar\\omega-\\dfrac{(\\hbar\\omega)^2}{2D}(n+1)$ は $n$ について線形に減る．　(4) $2D/\\hbar\\omega=17.4$ より $n=0,\\dots,16$ の17個．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $y=e^{-\\beta x}$ とおくと $dx=-dy/(\\beta y)$，$V=D(1-y)^2$．転回点 $y_{1,2}=1\\mp\\sqrt{E/D}$ の間で\n\\[ \\int\\sqrt{2m(E-D(1-y)^2)}\\,\\frac{dy}{\\beta y}=\\frac{\\sqrt{2mD}}{\\beta}\\int_{y_1}^{y_2}\\frac{\\sqrt{(y_2-y)(y-y_1)}}{y}dy . \\]\n公式 $\\int_{y_1}^{y_2}\\frac{\\sqrt{(y_2-y)(y-y_1)}}{y}dy=\\frac\\pi2\\left(y_1+y_2-2\\sqrt{y_1y_2}\\right)$ と $y_1+y_2=2$，$y_1y_2=1-E/D$ から\n\\[ =\\frac{\\sqrt{2mD}}{\\beta}\\pi\\left(1-\\sqrt{1-E/D}\\right)=\\frac{\\pi\\sqrt{2m}}{\\beta}\\left(\\sqrt D-\\sqrt{D-E}\\right). \\]\n\n(2) $2\\int p\\,dx=(n+\\frac12)h$ より $\\sqrt D-\\sqrt{D-E}=\\frac{(n+\\frac12)\\hbar\\beta}{\\sqrt{2m}}$．$\\frac{\\hbar\\beta}{\\sqrt{2m}}=\\frac{\\hbar\\omega}{2\\sqrt D}$ を用いて\n\\[ \\sqrt{D-E}=\\sqrt D-\\frac{\\hbar\\omega(n+\\frac12)}{2\\sqrt D}\\ \\Rightarrow\\ E_n=\\hbar\\omega\\Big(n+\\frac12\\Big)-\\frac{[\\hbar\\omega(n+\\frac12)]^2}{4D}. \\]\nこれはシュレーディンガー方程式の厳密解と一致する．調和振動子と同じく，WKB が厳密になる数少ない例である．\n\n(3) (2) の導出では $\\sqrt{D-E}\\ge0$，つまり $n+\\frac12\\le\\frac{2D}{\\hbar\\omega}$ が必要（$E_n$ は $n+\\frac12=2D/\\hbar\\omega$ で最大値 $D$ に達する）．束縛状態は $n+\\frac12<2D/\\hbar\\omega$ を満たす $n$ の数だけある．\n\\[ E_{n+1}-E_n=\\hbar\\omega-\\frac{(\\hbar\\omega)^2}{2D}(n+1), \\]\nは $n$ について線形に減少する（バージ・スポナー則）．\n\n(4) $2D/\\hbar\\omega=9.50/0.546=17.4$．$n+\\frac12<17.4$ より $n=0,1,\\dots,16$ の17個．"
+   }
+  ],
+  "idea": {
+   "tex": "モースポテンシャルの作用積分は初等関数で表され，WKB 量子化は厳密なスペクトルを与える．準位間隔が線形に減ることから束縛状態の数が分かる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "WKB",
+   "モースポテンシャル",
+   "分子振動",
+   "束縛状態の数",
+   "バージ・スポナー"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-09-048",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-96",
+  "level": 3,
+  "minutes": 30,
+  "theme": "放物線障壁の透過：WKBと厳密解の比較",
+  "topic": "放物線障壁の透過：WKBと厳密解の比較",
+  "statement": {
+   "tex": "質量 $m$ の粒子が，放物線型の障壁 $V(x)=V_0\\left(1-x^2/l^2\\right)$（$|x|<l$，その外側では $V=0$）に左からエネルギー $E$（$0<E<V_0$）で入射する．$\\Omega\\equiv\\sqrt{2V_0/(ml^2)}$ とおく．\n\\begin{enumerate}\n\\item WKB 近似の透過率 $T_{\\rm WKB}\\approx\\exp\\left(-\\frac2\\hbar\\int\\sqrt{2m(V-E)}\\,dx\\right)$ を計算し，$\\Omega$ を用いて表せ．\n\\item 逆さの調和ポテンシャル $V_0-\\frac12m\\Omega^2x^2$ に対する厳密な透過率は $T=\\left[1+\\exp\\left(\\frac{2\\pi(V_0-E)}{\\hbar\\Omega}\\right)\\right]^{-1}$ である．$E$ が障壁の頂上に近いとき，(1) のずれを論じよ．とくに $E=V_0$ での両者の値を比べよ．\n\\item 陽子（$m=1.67\\times10^{-27}\\ \\mathrm{kg}$）が $V_0=0.50\\ \\mathrm{eV}$，$l=0.050\\ \\mathrm{nm}$，$E=0.30\\ \\mathrm{eV}$ で入射するとき，$\\hbar\\Omega$ と透過率を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T_{\\rm WKB}=\\exp\\!\\left[-\\dfrac{2\\pi(V_0-E)}{\\hbar\\Omega}\\right]$．　(2) $V_0-E\\gg\\hbar\\Omega$ では一致するが，頂上付近では WKB が過大．$E=V_0$ で WKB は1，厳密には $1/2$．　(3) $\\hbar\\Omega\\approx0.129\\ \\mathrm{eV}$，指数 $\\approx9.75$，$T\\approx5.8\\times10^{-5}$（WKB と厳密値の相対差は約 $6\\times10^{-5}$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 転回点 $\\pm x_t$，$x_t=l\\sqrt{(V_0-E)/V_0}$．\n\\[ \\int_{-x_t}^{x_t}\\sqrt{2m\\Big(V_0-E-\\frac{V_0x^2}{l^2}\\Big)}dx=\\frac{\\sqrt{2mV_0}}{l}\\int_{-x_t}^{x_t}\\sqrt{x_t^2-x^2}\\,dx=\\frac{\\sqrt{2mV_0}}{l}\\cdot\\frac{\\pi x_t^2}{2}=\\frac{\\pi}{2}l\\sqrt{\\frac{2m}{V_0}}(V_0-E). \\]\n$\\frac{2\\pi}{\\hbar\\Omega}=\\frac{\\pi l}{\\hbar}\\sqrt{\\frac{2m}{V_0}}$ なので $T_{\\rm WKB}=\\exp[-2\\pi(V_0-E)/\\hbar\\Omega]$．$V_0-E$ について指数関数的に効く．\n\n(2) $X\\equiv2\\pi(V_0-E)/\\hbar\\Omega$ とすると，厳密には $T=1/(1+e^{X})=e^{-X}(1-e^{-X}+\\cdots)$．$X\\gg1$ では WKB と一致し，相対誤差は $e^{-X}$ 程度．$E\\to V_0$（$X\\to0$）では2つの転回点が近づいて WKB の前提が崩れ，$T_{\\rm WKB}\\to1$ に対して厳密値は $1/2$（頂上ちょうどのエネルギーでも半分は反射される，量子的な上方反射）．$E>V_0$ に延長すると厳密式は $1$ に近づき，反射確率は $1/(1+e^{|X|})$ となる．\n\n(3) $\\Omega=\\sqrt{2\\times0.50\\times1.60\\times10^{-19}/(1.67\\times10^{-27}\\times(5.0\\times10^{-11})^2)}=1.96\\times10^{14}\\ \\mathrm{s^{-1}}$，$\\hbar\\Omega=0.129\\ \\mathrm{eV}$．$X=2\\pi\\times0.20/0.129=9.75$．$T_{\\rm WKB}=e^{-9.75}=5.81\\times10^{-5}$，厳密値 $5.81\\times10^{-5}$（相対差 $6\\times10^{-5}$）．障壁の高さより $0.2\\ \\mathrm{eV}$ 低くても，軽い陽子にはこの程度のトンネル確率がある．"
+   }
+  ],
+  "idea": {
+   "tex": "放物線障壁の WKB 指数は $2\\pi(V_0-E)/\\hbar\\Omega$ で，厳密な Kemble 公式の深いトンネル領域での漸近形にあたる．障壁の頂上では WKB は破綻し，厳密値は $1/2$ になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "WKB",
+   "トンネル効果",
+   "放物線障壁",
+   "Kemble 公式",
+   "陽子"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-09-049",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-96",
+  "level": 3,
+  "minutes": 35,
+  "theme": "重力の中ではずむ中性子：ボーア＝ゾンマーフェルト 16.5 μm，(n−1/4) の WKB 13.6 μm，エアリー関数の厳密解 13.7 μm",
+  "topic": "重力の中ではずむ中性子：ボーア＝ゾンマーフェルト 16.5 μm，(n−1/4) の WKB 13.6 μm，エアリー関数の厳密解 13.7 μm",
+  "statement": {
+   "tex": "鏡（$z=0$）の上で重力を受ける中性子を考える．\n\\begin{enumerate}\n\\item $\\oint p\\,dz=nh$ で $E_n$ と高さ $H_n$ を求め，$n=1$ の値を求めよ．\n\\item 鏡で位相が $\\pi$，折り返し点で $\\pi/2$ ずれる WKB の条件 $\\oint p\\,dz=(n-\\frac14)h$ で求め直せ．\n\\item シュレーディンガー方程式の解はエアリー関数で，$E_n=a_n\\left(\\frac{Mg^2\\hbar^2}2\\right)^{1/3}$（$a_1=2.338$，$a_2=4.088$）である．$n=1,2$ の高さを比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_n=\\left(\\frac{3nhMg}{4\\sqrt{2M}}\\right)^{2/3}$；$1.69$ peV，$16.5\\ \\mu$m　(2) $13.6\\ \\mu$m，$24.0\\ \\mu$m　(3) $13.7\\ \\mu$m，$24.0\\ \\mu$m．WKB は $n=2$ でほぼ厳密"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\oint p\\,dz=\\frac43\\sqrt{2M}\\frac{E^{3/2}}{Mg}$．(3) 数値で確かめた．"
+   }
+  ],
+  "idea": {
+   "tex": "境界での位相のずれで量子化の条件が変わる．原題の古い量子論を WKB と厳密解で確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "量子化された重力準位",
+   "WKB近似",
+   "エアリー関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "QM-09-010",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -970,6 +2368,110 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-09-050",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-96",
+  "level": 4,
+  "minutes": 40,
+  "theme": "端点で係数が消える固有値問題",
+  "topic": "端点で係数が消える固有値問題",
+  "statement": {
+   "tex": "$m>0$，$\\lambda\\gg1$ として固有値問題\n\\[ y''+\\lambda(1-x^2)^m\\,y=0,\\qquad y(\\pm1)=0 \\]\nを考える．\n\\begin{enumerate}\n\\item 端点 $x=1$ の近傍で $s=1-x$ とし，方程式を主要項で近似して $y(1)=0$ を満たす解を Bessel 関数で書け．大きな引数での漸近形 $J_\\nu(z)\\simeq\\sqrt{2/(\\pi z)}\\cos(z-\\tfrac{\\nu\\pi}{2}-\\tfrac\\pi4)$ を用い，WKB 解の位相のずれを求めよ．\n\\item 両端からの WKB 解を接続して，大きな固有値の量子化条件を $m$ を含む形で求めよ．\n\\item $m=1$ のとき $\\lambda_n$ の漸近式を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $y\\propto s^{1/2}J_\\nu\\!\\big(\\tfrac{2\\sqrt{2^m\\lambda}}{m+2}s^{(m+2)/2}\\big)$，$\\nu=\\tfrac{1}{m+2}$，位相のずれ $\\tfrac{(2\\nu+1)\\pi}{4}$．　(2) $\\sqrt\\lambda\\,I_m=\\left(n-\\tfrac12+\\tfrac{1}{m+2}\\right)\\pi$，$I_m=\\int_{-1}^1(1-x^2)^{m/2}dx=\\dfrac{\\sqrt\\pi\\,\\Gamma(\\frac m2+1)}{\\Gamma(\\frac{m+3}{2})}$．　(3) $\\lambda_n\\simeq\\left(2n-\\tfrac13\\right)^2$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $x=1-s$ の近くで $(1-x^2)^m=(s(2-s))^m\\simeq2^ms^m$．$y''+k^2s^my=0$（$k^2=2^m\\lambda$）は，$y=s^{1/2}g(z)$，$z=\\frac{2k}{m+2}s^{(m+2)/2}$ と置くと $\\nu=\\frac{1}{m+2}$ 次の Bessel 方程式になる．$s\\to0$ で $y\\to0$ となるのは $J_\\nu$ の方（$J_{-\\nu}$ は $s^{1/2}s^{-1/2}\\to$ 定数）．よって\n\\[ y\\propto s^{1/2}J_\\nu(z),\\qquad z=\\int_0^s k\\,s'^{m/2}ds'=\\int_x^1\\sqrt{\\lambda q}\\,dx'\\ (q=(1-x^2)^m\\text{ の主要部}). \\]\n大きな $z$ で $y\\propto s^{1/2}z^{-1/2}\\cos\\big(z-\\tfrac{(2\\nu+1)\\pi}{4}\\big)\\propto q^{-1/4}\\cos\\big(\\Phi_R(x)-\\tfrac{(2\\nu+1)\\pi}{4}\\big)$，ここで $\\Phi_R(x)=\\int_x^1\\sqrt{\\lambda q}\\,dx'$．これは端点から十分離れた WKB 解であり，位相のずれは $\\frac{(2\\nu+1)\\pi}{4}$（$m\\to0$ の普通の Dirichlet 条件では $\\nu=\\tfrac12$ で $\\tfrac\\pi2$，すなわち $\\sin\\Phi_R$ に戻る）．\n\n(2) 左端からも同様に $y\\propto q^{-1/4}\\cos\\big(\\Phi_L(x)-\\tfrac{(2\\nu+1)\\pi}{4}\\big)$，$\\Phi_L+\\Phi_R=\\sqrt\\lambda I_m$．中間で両者が一致するには\n\\[ \\sqrt\\lambda\\,I_m-\\frac{(2\\nu+1)\\pi}{2}=(n-1)\\pi\\ \\Longrightarrow\\ \\sqrt\\lambda\\,I_m=\\left(n-\\frac12+\\nu\\right)\\pi,\\quad n=1,2,\\ldots \\]\n$I_m$ は $x=\\sin\\theta$ などでベータ関数に帰着し $I_m=\\sqrt\\pi\\,\\Gamma(\\tfrac m2+1)/\\Gamma(\\tfrac{m+3}{2})$．\n\n(3) $m=1$：$\\nu=\\tfrac13$，$I_1=\\int_{-1}^1\\sqrt{1-x^2}dx=\\tfrac\\pi2$．$\\sqrt\\lambda\\cdot\\tfrac\\pi2=(n-\\tfrac16)\\pi$ より\n\\[ \\sqrt{\\lambda_n}\\simeq2n-\\frac13,\\qquad \\lambda_n\\simeq\\left(2n-\\frac13\\right)^2. \\]\n（$m=2$ では $\\nu=\\tfrac14$，$I_2=\\tfrac43$ で $\\sqrt\\lambda=\\tfrac34(n-\\tfrac14)\\pi$．）"
+   }
+  ],
+  "idea": {
+   "tex": "係数が端点で s^m のように消えると端点近傍は ν=1/(m+2) 次の Bessel 関数で表され，WKB 解の位相のずれ (2ν+1)π/4 が量子化条件の補正を決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "WKB近似",
+   "固有値問題",
+   "転回点",
+   "Bessel関数",
+   "量子化条件"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-09-051",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-96",
+  "level": 4,
+  "minutes": 35,
+  "theme": "二重調和井戸のトンネル分裂とWKB前因子",
+  "topic": "二重調和井戸のトンネル分裂とWKB前因子",
+  "statement": {
+   "tex": "質量 $m$ の粒子が二重井戸 $V(x)=\\frac12m\\omega^2(|x|-a)^2$ 中にある．長さの単位を $\\sqrt{\\hbar/m\\omega}$，エネルギーの単位を $\\hbar\\omega$ とし，$a\\gg1$ とする．半古典論によれば，最低の偶・奇状態の分裂は\n\\[\\Delta E\\simeq\\frac{\\hbar\\omega}{\\pi}e^{-\\theta},\\qquad\\theta=\\frac1\\hbar\\int_{-x_1}^{x_1}|p(x)|\\,dx\\]\nで与えられる．ここで $\\pm x_1$ は内側の転回点，$|p|$ はエネルギー $E=\\frac12\\hbar\\omega$ で評価する．\n\\begin{enumerate}\n\\item $\\theta$ を $a$ の閉じた式で求めよ．\n\\item $a\\gg1$ で $\\theta$ を展開し，$\\Delta E$ の漸近形 $\\Delta E\\simeq C_{\\rm WKB}\\,a\\,e^{-a^2}\\hbar\\omega$ の係数 $C_{\\rm WKB}$ を求めよ．\n\\item この系の厳密な分裂の漸近形は $\\Delta E\\simeq\\frac{2}{\\sqrt\\pi}a\\,e^{-a^2}\\hbar\\omega$ であることが知られている．比 $C_{\\rm WKB}/(2/\\sqrt\\pi)$ を求め，指数は正しいのに前因子がずれる理由を論じよ．また $a=3$ で厳密値 $\\Delta E=4.197\\times10^{-4}\\hbar\\omega$ と WKB 式 (1) の値を比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\theta=a\\sqrt{a^2-1}-\\cosh^{-1}a$．　(2) $\\theta\\simeq a^2-\\frac12-\\ln(2a)$，$C_{\\rm WKB}=\\frac{2\\sqrt e}{\\pi}\\approx1.050$．　(3) 比 $\\sqrt{e/\\pi}=0.930$．$a=3$ で WKB 値 $3.83\\times10^{-4}$（厳密値の約 $91\\%$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 単位系で $V=\\frac12(|x|-a)^2$，$E=\\frac12$．$|p|=\\sqrt{2(V-E)}=\\sqrt{(|x|-a)^2-1}$．内側の転回点は $|x|=a-1$．対称性より\n\\[\\theta=2\\int_0^{a-1}\\sqrt{(a-x)^2-1}\\,dx=2\\int_1^a\\sqrt{u^2-1}\\,du=\\left[u\\sqrt{u^2-1}-\\cosh^{-1}u\\right]_1^a=a\\sqrt{a^2-1}-\\cosh^{-1}a.\\]\n(2) $a\\sqrt{a^2-1}=a^2-\\frac12-\\frac1{8a^2}+\\cdots$，$\\cosh^{-1}a=\\ln(2a)-\\frac{1}{4a^2}+\\cdots$ より $\\theta=a^2-\\frac12-\\ln(2a)+O(a^{-2})$．よって\n\\[\\Delta E\\simeq\\frac{1}{\\pi}e^{1/2}\\,2a\\,e^{-a^2}=\\frac{2\\sqrt e}{\\pi}a\\,e^{-a^2},\\qquad C_{\\rm WKB}=\\frac{2\\sqrt e}{\\pi}=1.0497.\\]\n(3) $\\frac{2\\sqrt e/\\pi}{2/\\sqrt\\pi}=\\sqrt{\\frac e\\pi}=0.9302$．WKB は指数 $e^{-a^2}$ と $a$ のべきを正しく与えるが，前因子が約 $7\\%$ 小さい．原因は，基底状態（$n=0$）では古典的に許される領域に波長が1つ分も入らず，井戸内部の波動関数を WKB 形（およびその接続公式）で表す近似が良くないことである．$\\Delta E=(\\hbar\\omega/\\pi)e^{-\\theta}$ の前因子は井戸内の WKB 波動関数の規格化（古典周期 $2\\pi/\\omega$ にわたる平均）から来ており，最低準位では厳密なガウス型波動関数とのずれが $O(1)$ の係数の誤差として残る．障壁下の減衰（指数部分）は $a\\gg1$ で長い領域にわたるため WKB が正確である．\n$a=3$：$\\theta=3\\sqrt8-\\cosh^{-1}3=8.4853-1.7627=6.7226$，$\\Delta E^{\\rm WKB}=e^{-6.7226}/\\pi=3.83\\times10^{-4}$．厳密値 $4.197\\times10^{-4}$ との比は $0.913$ で，漸近比 $0.930$ に近づきつつある．"
+   }
+  ],
+  "idea": {
+   "tex": "二重調和井戸では WKB のトンネル分裂は指数部分は正しいが前因子が $\\sqrt{e/\\pi}$ 倍ずれ，基底状態での WKB 規格化の限界が見える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "トンネル分裂",
+   "二重井戸",
+   "WKB近似",
+   "インスタントン",
+   "漸近展開"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false

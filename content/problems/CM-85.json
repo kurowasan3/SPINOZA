@@ -102,6 +102,55 @@
   }
  },
  {
+  "id": "CM-08-020",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-85",
+  "level": 0,
+  "minutes": 15,
+  "theme": "いろいろな流れのレイノルズ数：細菌 6×10⁻⁵，大動脈 2300，競泳 3×10⁶，新幹線 2×10⁷，偏西風 3×10¹²，はちみつのスプーン 0.014",
+  "topic": "いろいろな流れのレイノルズ数：細菌 6×10⁻⁵，大動脈 2300，競泳 3×10⁶，新幹線 2×10⁷，偏西風 3×10¹²，はちみつのスプーン 0.014",
+  "statement": {
+   "tex": "次のレイノルズ数を求めよ．\n\\begin{enumerate}\n\\item 細菌（$2\\ \\mu$m，$30\\ \\mu$m/s，水 $\\nu=1.0\\times10^{-6}$ m$^2$/s）\n\\item 大動脈の血流（直径 $2.5$ cm，$0.3$ m/s，$\\nu=3.3\\times10^{-6}$）\n\\item 競泳選手（$2$ m，$1.5$ m/s，水）\n\\item 新幹線の先頭（$4$ m，$80$ m/s，空気 $1.5\\times10^{-5}$）\n\\item 偏西風（$1000$ km，$50$ m/s，空気）\n\\item はちみつをかき混ぜるスプーン（$1$ cm，$1$ cm/s，$\\nu=7\\times10^{-3}$）\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $6\\times10^{-5}$　(2) $2.3\\times10^3$　(3) $3\\times10^6$　(4) $2.1\\times10^7$　(5) $3\\times10^{12}$　(6) $0.014$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$Re=LV/\\nu$．"
+   }
+  ],
+  "idea": {
+   "tex": "18桁の範囲にわたる．原題の例を別の流れにした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 6*10^(-5)\n(2) 2.3*10^3\n(3) 3*10^6\n(4) 2.1*10^7\n(5) 3*10^12\n(6) 0.014"
+  },
+  "methods": [],
+  "tags": [
+   "レイノルズ数",
+   "桁の見積もり"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "CM-08-008",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -244,6 +293,258 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-08-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-85",
+  "level": 1,
+  "minutes": 15,
+  "theme": "渦放出の相似則と水槽模型実験",
+  "topic": "渦放出の相似則と水槽模型実験",
+  "statement": {
+   "tex": "風速 $V$ の風が直径 $D$，高さ $L$ の円柱形の塔に当たり，後流にカルマン渦が周波数 $f$ で放出される．$f$ は $D,L,V$ と空気の動粘性係数 $\\nu$ だけで決まるとする．\n\\begin{enumerate}\n\\item 次元解析により $f$ の一般形を書け．\n\\item 実物の塔（$D=2\\ \\mathrm{m}$，$L=40\\ \\mathrm{m}$，空気 $\\nu_a=1.5\\times10^{-5}\\ \\mathrm{m^2/s}$，$V=10\\ \\mathrm{m/s}$）の $1/10$ 縮尺模型を水（$\\nu_w=1.0\\times10^{-6}\\ \\mathrm{m^2/s}$）の流れで試験する．力学的相似のための水の流速 $V_m$ と，模型での渦放出周波数 $f_m$ と実物 $f$ の比を求めよ．\n\\item ストローハル数を $fD/V=0.2$ とする．塔の固有振動数が $1.0\\ \\mathrm{Hz}$ のとき，渦放出が共振を起こす風速を求めよ．また (2) の実験で $f_m$ はいくらか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{fD}{V}=\\Phi\\!\\left(\\dfrac{VD}{\\nu},\\dfrac LD\\right)$　(2) $V_m=\\dfrac{20}{3}\\ \\mathrm{m/s}\\approx6.7\\ \\mathrm{m/s}$，$f_m/f=\\dfrac{20}{3}\\approx6.7$　(3) 共振風速 $10\\ \\mathrm{m/s}$，$f_m\\approx6.7\\ \\mathrm{Hz}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 変数 $f,D,L,V,\\nu$ は 5 個，基本次元は長さと時間の 2 個なので無次元量は 3 個：$fD/V$，$VD/\\nu$，$L/D$．よって $fD/V=\\Phi(Re,L/D)$．\n\n(2) 模型は幾何学的に相似なので $L/D$ は自動的に一致．レイノルズ数を一致させる：\n\\[V_m=V\\frac{\\nu_w}{\\nu_a}\\frac{D}{D_m}=10\\times\\frac{1.0\\times10^{-6}}{1.5\\times10^{-5}}\\times10=\\frac{20}3\\ \\mathrm{m/s}.\\]\nこのとき $fD/V$ も一致するので $\\dfrac{f_m}{f}=\\dfrac{V_m}{V}\\dfrac{D}{D_m}=\\dfrac23\\times10=\\dfrac{20}3$．水は粘性が小さいので，空気風洞（必要な風速 $100\\ \\mathrm{m/s}$ で圧縮性が無視できなくなる）より現実的な条件で実験できる．\n\n(3) $f=0.2V/D=1.0\\ \\mathrm{Hz}$ より $V=1.0\\times2/0.2=10\\ \\mathrm{m/s}$．このとき $f=1.0\\ \\mathrm{Hz}$ で，模型では $f_m=\\frac{20}3\\times1.0\\approx6.7\\ \\mathrm{Hz}$．"
+   }
+  ],
+  "idea": {
+   "tex": "レイノルズ数一致の条件は流体を変えると縮尺模型の流速を大きく下げられる．無次元周波数の一致から模型の周波数比が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "次元解析",
+   "バッキンガムのΠ定理",
+   "レイノルズ数",
+   "ストローハル数",
+   "模型実験"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-08-022",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-85",
+  "level": 1,
+  "minutes": 20,
+  "theme": "沈降する粒の終端速度：ストークス域は Δρga²/μ，高レイノルズ数域は √(Δρga/ρ)，砂粒では半径 52 μm が境",
+  "topic": "沈降する粒の終端速度：ストークス域は Δρga²/μ，高レイノルズ数域は √(Δρga/ρ)，砂粒では半径 52 μm が境",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 抵抗が $\\mu aU$ に比例するとき，終端速度の $a$ 依存性を求めよ．\n\\item 抵抗が $\\rho a^2U^2$ に比例するときはどうか．\n\\item ストークス則 $U=\\frac{2\\Delta\\rho ga^2}{9\\mu}$ が使える上限（$Re=2aU/\\nu=1$）の半径を，水中の砂（$\\Delta\\rho=1650$ kg/m$^3$）で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $U\\propto\\frac{\\Delta\\rho ga^2}\\mu$　(2) $U\\propto\\sqrt{\\frac{\\Delta\\rho ga}\\rho}$　(3) $a^3=\\frac{9\\mu\\nu}{4\\Delta\\rho g}$ より $52\\ \\mu$m"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $\\mu=1.0\\times10^{-3}$ Pa·s，$\\nu=1.0\\times10^{-6}$ m$^2$/s．"
+   }
+  ],
+  "idea": {
+   "tex": "抵抗の法則で速さの大きさの依存性が変わる．原題の力の次元解析を終端速度に使った．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "次元解析",
+   "終端速度",
+   "レイノルズ数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-08-023",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-85",
+  "level": 1,
+  "minutes": 20,
+  "theme": "回転系の無次元化：ロスビー数 U/(2ΩL) と エクマン数 ν/(2ΩL²)，海の環流で 7×10⁻⁴ と 7×10⁻¹⁸",
+  "topic": "回転系の無次元化：ロスビー数 U/(2ΩL) と エクマン数 ν/(2ΩL²)，海の環流で 7×10⁻⁴ と 7×10⁻¹⁸",
+  "statement": {
+   "tex": "回転系のナヴィエ＝ストークス方程式 $\\partial_t\\boldsymbol v+(\\boldsymbol v\\cdot\\nabla)\\boldsymbol v+2\\boldsymbol\\Omega\\times\\boldsymbol v=-\\frac1\\rho\\nabla p+\\nu\\nabla^2\\boldsymbol v$ を考える．\n\\begin{enumerate}\n\\item $L$，$U$，$1/(2\\Omega)$ で無次元化し，現れる無次元数を求めよ．\n\\item 海の環流（$U=0.1$ m/s，$L=1000$ km，$\\Omega=7.3\\times10^{-5}$ s$^{-1}$，$\\nu=10^{-6}$ m$^2$/s）の値を求めよ．\n\\item どの項がつり合うか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $Ro=\\frac U{2\\Omega L}$，$Ek=\\frac\\nu{2\\Omega L^2}$　(2) $6.8\\times10^{-4}$，$6.8\\times10^{-18}$　(3) コリオリ力と圧力勾配（地衡流）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 慣性項に $Ro$，粘性項に $Ek$ がかかる．"
+   }
+  ],
+  "idea": {
+   "tex": "回転があると2つの無次元数が現れる．原題の無次元化を回転系にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "無次元化",
+   "ロスビー数",
+   "エクマン数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-08-024",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-85",
+  "level": 1,
+  "minutes": 15,
+  "theme": "コルモゴロフの散逸スケール η = (ν³/ε)^{1/4}：海（ε = 10⁻⁸ W/kg）で 3 mm，大気（10⁻³）で 1.4 mm",
+  "topic": "コルモゴロフの散逸スケール η = (ν³/ε)^{1/4}：海（ε = 10⁻⁸ W/kg）で 3 mm，大気（10⁻³）で 1.4 mm",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 散逸率 $\\varepsilon$ と動粘性率 $\\nu$ だけで決まる長さ，速さ，時間を求めよ．\n\\item 海（$\\varepsilon=10^{-8}$ m$^2$/s$^3$，$\\nu=10^{-6}$）と大気（$10^{-3}$，$1.5\\times10^{-5}$）の長さを求めよ．\n\\item そのスケールのレイノルズ数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\eta=(\\nu^3/\\varepsilon)^{1/4}$，$(\\nu\\varepsilon)^{1/4}$，$(\\nu/\\varepsilon)^{1/2}$　(2) $3.2$ mm，$1.4$ mm　(3) $1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 次元の連立方程式．"
+   }
+  ],
+  "idea": {
+   "tex": "慣性領域の下限は粘性で決まる．原題の構造関数の次元解析を散逸スケールにした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 1"
+  },
+  "methods": [],
+  "tags": [
+   "コルモゴロフ理論",
+   "散逸スケール",
+   "次元解析"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-08-025",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-85",
+  "level": 1,
+  "minutes": 20,
+  "theme": "スクワイアの定理の数値：平面ポアズイユ流の臨界 5772 から，60° 傾いた3次元撹乱の臨界は 11544",
+  "topic": "スクワイアの定理の数値：平面ポアズイユ流の臨界 5772 から，60° 傾いた3次元撹乱の臨界は 11544",
+  "statement": {
+   "tex": "平面ポアズイユ流の2次元撹乱の臨界レイノルズ数は $R_c^{2D}=5772$（$\\alpha=1.02$）である．\n\\begin{enumerate}\n\\item 流れと角 $\\theta$ をなす3次元撹乱の臨界レイノルズ数を求めよ．\n\\item $\\theta=60^\\circ$ の値を求めよ．\n\\item 実際の遷移が $R\\approx1000$ で起こることと比べて述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac{R_c^{2D}}{\\cos\\theta}$　(2) $11544$　(3) 線形理論より低い．有限振幅の撹乱や過渡的な増幅（非正規性）による"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 3次元問題は $k_xR\\to\\beta R\\cos\\theta$ で2次元問題に写る．"
+   }
+  ],
+  "idea": {
+   "tex": "3次元撹乱は傾き分だけ臨界が上がる．原題の定理を数値に当てはめた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 11544\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "スクワイアの定理",
+   "臨界レイノルズ数",
+   "線形安定性"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
    "origin": "derived",
    "rights": "unverified"
   },
@@ -621,6 +922,110 @@
   }
  },
  {
+  "id": "CM-08-026",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-85",
+  "level": 2,
+  "minutes": 25,
+  "theme": "強い爆風の半径と無次元パラメータ",
+  "topic": "強い爆風の半径と無次元パラメータ",
+  "statement": {
+   "tex": "空気中（密度 $\\rho$，圧力 $p_0$）の一点で瞬間的にエネルギー $E$ が解放され，球状の衝撃波が広がる．\n\\begin{enumerate}\n\\item 衝撃波面の半径 $R$ が $E,\\rho,t$ だけで決まると仮定し，次元解析で $R(t)$ の形を求めよ（無次元定数は $1$ とおく）．\n\\item 爆発から $t=0.025\\,\\mathrm{s}$ 後に $R=140\\,\\mathrm{m}$ であった．$\\rho=1.2\\,\\mathrm{kg/m^3}$ として $E$ を推定し，TNT 換算（$1\\,\\mathrm{kt}=4.18\\times10^{12}\\,\\mathrm{J}$）で表せ．\n\\item $p_0$ も含めると，次元解析だけでは $R$ の関数形は決まらない理由を，独立な無次元量を作って説明せよ．また (1) の仮定が妥当であるための条件を $R$ に対する不等式で表し，(2) の状況で $p_0=1.0\\times10^5\\,\\mathrm{Pa}$ として成り立っていることを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R=(Et^2/\\rho)^{1/5}$　(2) $E\\approx1.0\\times10^{14}\\,\\mathrm{J}\\approx25\\,\\mathrm{kt}$　(3) 無次元量 $\\Pi=p_0R^3/E$ が作れるため $R=(Et^2/\\rho)^{1/5}F(\\Pi)$ の任意性が残る．条件 $R\\ll(E/p_0)^{1/3}$，$\\Pi\\approx2.7\\times10^{-3}\\ll1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $R=E^\\alpha\\rho^\\beta t^\\gamma$ とおく．$[E]=\\mathrm{ML^2T^{-2}}$，$[\\rho]=\\mathrm{ML^{-3}}$ より\nM: $\\alpha+\\beta=0$，L: $2\\alpha-3\\beta=1$，T: $-2\\alpha+\\gamma=0$．\nこれを解いて $\\alpha=1/5,\\ \\beta=-1/5,\\ \\gamma=2/5$．よって $R=(Et^2/\\rho)^{1/5}$．\n\n(2) $E=\\rho R^5/t^2=1.2\\times(140)^5/(0.025)^2$．$(140)^5=5.38\\times10^{10}$ より\n\\[ E\\approx\\frac{1.2\\times5.38\\times10^{10}}{6.25\\times10^{-4}}\\approx1.0\\times10^{14}\\,\\mathrm{J}\\approx\\frac{1.03\\times10^{14}}{4.18\\times10^{12}}\\,\\mathrm{kt}\\approx25\\,\\mathrm{kt}. \\]\n\n(3) 量 $R,E,\\rho,t,p_0$ は5個，基本次元は M, L, T の3個なので，独立な無次元量は2個作れる：$\\Pi_1=R(\\rho/Et^2)^{1/5}$ と $\\Pi=p_0R^3/E$（$[p_0R^3]=$ エネルギー）．したがって一般には $\\Pi_1=F(\\Pi)$ となり，関数 $F$ は次元解析では決まらない（振り子の振幅依存性と同じ構造）．$p_0$ を無視できるのは，衝撃波内のエネルギー密度 $\\sim E/R^3$ が周囲の圧力 $p_0$ より十分大きい「強い衝撃波」の場合，すなわち $\\Pi\\ll1$，$R\\ll(E/p_0)^{1/3}$ のときで，このとき $F(\\Pi)\\to F(0)=$ 定数となる．\n数値：$\\Pi=\\dfrac{1.0\\times10^5\\times(140)^3}{1.03\\times10^{14}}=\\dfrac{2.74\\times10^{11}}{1.03\\times10^{14}}\\approx2.7\\times10^{-3}\\ll1$，すなわち $(E/p_0)^{1/3}\\approx1.0\\times10^3\\,\\mathrm{m}\\gg140\\,\\mathrm{m}$ で仮定は妥当．"
+   }
+  ],
+  "idea": {
+   "tex": "次元解析で爆風半径の時間依存を決め逆に解放エネルギーを推定し，追加パラメータが作る無次元量が小さい極限でのみ単純な冪則が成り立つことを理解する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $R$：(Et^2/ρ)^(1/5)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "次元解析",
+   "Π定理",
+   "衝撃波",
+   "スケーリング",
+   "自己相似"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-08-027",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-85",
+  "level": 2,
+  "minutes": 20,
+  "theme": "回転球の抗力の相似則と水中試験",
+  "topic": "回転球の抗力の相似則と水中試験",
+  "statement": {
+   "tex": "回転するボールの抗力 $F$ は，速度 $V$，直径 $D$，回転角速度 $\\omega$，流体の密度 $\\rho$，粘性率 $\\mu$，音速 $c$ で決まるとする．\n\\begin{enumerate}\n\\item 次元解析により $F$ の一般形を書け．\n\\item 音速の影響を無視する．空気中で速度 $V$，角速度 $\\omega$ で飛ぶ実物のボールと力学的に相似な実験を，同じ空気の風洞で風速 $2V$ で行いたい．ボールの直径と角速度をどう選べばよいか．そのとき測られる力は実物の何倍か．\n\\item 同じ大きさのボールを水中で試験する．空気（$\\rho_a=1.2\\ \\mathrm{kg/m^3}$，$\\mu_a=1.8\\times10^{-5}\\ \\mathrm{Pa\\,s}$）での条件と相似にするための水（$\\rho_w=1.0\\times10^3\\ \\mathrm{kg/m^3}$，$\\mu_w=1.0\\times10^{-3}\\ \\mathrm{Pa\\,s}$）の流速，角速度，および水中で測られる力の空気中の力に対する比を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $F=\\rho V^2D^2\\,\\Phi\\!\\left(\\dfrac{\\rho VD}{\\mu},\\dfrac{\\omega D}{V},\\dfrac Vc\\right)$　(2) 直径 $D/2$，角速度 $4\\omega$，力は等しい（1 倍）　(3) $V_w=\\dfrac{\\mu_w\\rho_a}{\\mu_a\\rho_w}V\\approx0.067V$，$\\omega_w\\approx0.067\\omega$，$F_w/F_a=\\dfrac{\\rho_a\\mu_w^2}{\\rho_w\\mu_a^2}\\approx3.7$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 7 個の変数と 3 個の基本次元（質量・長さ・時間）から無次元量は 4 個：$F/(\\rho V^2D^2)$，$Re=\\rho VD/\\mu$，回転パラメータ $\\omega D/V$，マッハ数 $V/c$．\n\n(2) $Re$ を一致させると $V'D'=VD$ より $D'=D/2$．$\\omega'D'/V'=\\omega D/V$ より $\\omega'=\\omega\\cdot\\frac{V'}{V}\\frac{D}{D'}=4\\omega$．力は $F'=\\rho(2V)^2(D/2)^2\\Phi=F$．同じ流体で $Re$ を一致させると $VD$ が固定されるので，$\\rho V^2D^2=\\rho(VD)^2$ も不変になり力は必ず等しい．\n\n(3) $D$ が同じなので $V_w=V\\dfrac{\\mu_w/\\rho_w}{\\mu_a/\\rho_a}=V\\times\\dfrac{1.0\\times10^{-6}}{1.5\\times10^{-5}}=\\dfrac{V}{15}\\approx0.067V$．$\\omega_w=\\omega V_w/V\\approx0.067\\omega$．力の比は\n\\[\\frac{F_w}{F_a}=\\frac{\\rho_wV_w^2}{\\rho_aV^2}=\\frac{\\rho_w}{\\rho_a}\\left(\\frac{\\nu_w}{\\nu_a}\\right)^2=\\frac{\\rho_a\\mu_w^2}{\\rho_w\\mu_a^2}=\\frac{1.2\\times(10^{-3})^2}{10^3\\times(1.8\\times10^{-5})^2}\\approx3.7.\\]\n水中ではずっとゆっくり回る遅い試験で，しかも大きな（測りやすい）力が得られる．"
+   }
+  ],
+  "idea": {
+   "tex": "同じ流体で Re を合わせると ρ(VD)^2 が不変なので抗力は変わらない．流体を変えた試験では力の比が ρ_a μ_w^2/(ρ_w μ_a^2) という物性値だけで決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "次元解析",
+   "Π定理",
+   "レイノルズ数",
+   "相似則",
+   "抗力"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "CM-08-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -719,6 +1124,110 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-08-028",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-85",
+  "level": 3,
+  "minutes": 30,
+  "theme": "過渡成長の閾値レイノルズ数",
+  "topic": "過渡成長の閾値レイノルズ数",
+  "statement": {
+   "tex": "回転のない一様せん断流 $\\boldsymbol u_0=-Sx\\,\\boldsymbol e_y$（$S>0$）中の，粘性 $\\nu$ をもつ非圧縮流体の軸対称（$k_y=0$）線形摂動 $\\boldsymbol v\\propto\\exp(i\\boldsymbol k\\cdot\\boldsymbol x)$ を考える．振幅は\n\\[ \\dot v_x=-ik_x\\psi-\\nu k^2v_x,\\quad \\dot v_y-Sv_x=-\\nu k^2v_y,\\quad \\dot v_z=-ik_z\\psi-\\nu k^2v_z,\\quad \\boldsymbol k\\cdot\\boldsymbol v=0 \\]\nに従う．$\\boldsymbol k$ と $z$ 軸のなす角を $\\theta$，$T=St$，$\\mathrm{Re}=S/(\\nu k^2)$ とし，$T=0$ で $v_y=0$ とする．\n\\begin{enumerate}\n\\item 運動エネルギーが $E(T)/E(0)=(1+T^2\\cos^2\\theta)\\,e^{-2T/\\mathrm{Re}}$ となることを示せ．\n\\item $E(T)$ が単調減少でなくなる（極大をもつ）ための条件を $u\\equiv\\mathrm{Re}\\,|\\cos\\theta|$ で表せ．さらに，ある時刻に $E>E(0)$ となる（真の過渡増幅が起こる）ための $u$ の閾値 $u_c$ を数値的に求めよ．\n\\item $\\mathrm{Re}\\gg1$ で最大増幅率 $G_{\\max}$ と，それを与える時刻を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) 極大をもつ条件 $u>2$．真の増幅は $u>u_c\\simeq2.485$．\n(3) $G_{\\max}\\simeq\\dfrac{\\cos^2\\theta}{e^2}\\mathrm{Re}^2$，$T\\simeq\\mathrm{Re}$（$t\\simeq1/(\\nu k^2)$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol k$ は一定（$k_y=0$）．非粘性部分を $e^{-\\nu k^2t}$ で括り出すと，$\\boldsymbol k\\cdot\\dot{\\boldsymbol v}=0$ より $-ik^2\\psi=0$，すなわち $\\psi=0$．よって $\\hat v_x,\\hat v_z$ は一定，$\\hat v_y=S\\hat v_xt=T\\hat v_x$（$T=0$ で $v_y=0$）．連続の式 $k_x\\hat v_x+k_z\\hat v_z=0$ から $|\\hat v_x|^2+|\\hat v_z|^2=|\\hat v_x|^2(1+k_x^2/k_z^2)=|\\hat v_x|^2/\\cos^2\\theta$．したがって\n\\[ E\\propto\\left(\\frac{|\\hat v_x|^2}{\\cos^2\\theta}+T^2|\\hat v_x|^2\\right)e^{-2\\nu k^2t}=\\frac{|\\hat v_x|^2}{\\cos^2\\theta}(1+T^2\\cos^2\\theta)e^{-2T/\\mathrm{Re}}. \\]\nこれは揚力機構（lift-up）：$v_x$ が平均流の運動量を運び $v_y$ を線形に増やす．\n\n(2) $\\tau=T|\\cos\\theta|$ とすると $G=(1+\\tau^2)e^{-2\\tau/u}$．$\\dfrac{d\\ln G}{d\\tau}=\\dfrac{2\\tau}{1+\\tau^2}-\\dfrac2u=0\\iff\\tau^2-u\\tau+1=0$．実根をもつ（極大が存在する）のは $u^2>4$，すなわち $u>2$．極大は大きい方の根 $\\tau_*=\\tfrac12(u+\\sqrt{u^2-4})$．ただし $T=0$ では $d\\ln G/d\\tau=-2/u<0$ で一度減少してから増えるので，$G(\\tau_*)>1$ となるにはさらに大きな $u$ が要る．$G(\\tau_*(u))=1$ を数値的に解くと $u_c\\simeq2.485$（$u=2.5$ で $G_{\\max}=1.009$，$u=3$ で $1.371$）．\n\n(3) $u\\gg1$ で $\\tau_*\\simeq u$，すなわち $T\\simeq\\mathrm{Re}$．$G_{\\max}\\simeq u^2e^{-2}=\\dfrac{\\cos^2\\theta}{e^2}\\mathrm{Re}^2$．（例：$\\mathrm{Re}=1000$，$\\theta=0.3$ で厳密値 $1.235\\times10^5$，近似 $1.235\\times10^5$．）粘性が小さいほど増幅は $\\mathrm{Re}^2$ で大きくなるが，指数的不安定ではない．"
+   }
+  ],
+  "idea": {
+   "tex": "非回転せん断流の軸対称摂動は圧力が消え lift-up で線形成長し，粘性減衰と競合して有限の過渡増幅を生む．極大の存在と真の増幅の閾値は異なる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "過渡成長",
+   "非正規性",
+   "lift-up",
+   "せん断流",
+   "レイノルズ数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-08-029",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-85",
+  "level": 3,
+  "minutes": 30,
+  "theme": "シアリングボックスの平均流とエネルギー収支の制約",
+  "topic": "シアリングボックスの平均流とエネルギー収支の制約",
+  "statement": {
+   "tex": "角速度 $\\Omega\\boldsymbol e_z$ の回転系で背景流 $-Sx\\,\\boldsymbol e_y$ をもつ非圧縮流体の摂動速度 $\\boldsymbol v$ が，せん断周期境界条件をもつ箱の中で\n\\[ (\\partial_t-Sx\\partial_y)\\boldsymbol v-Sv_x\\boldsymbol e_y+\\boldsymbol v\\cdot\\nabla\\boldsymbol v+2\\boldsymbol\\Omega\\times\\boldsymbol v=-\\nabla\\psi+\\nu\\nabla^2\\boldsymbol v,\\quad\\nabla\\cdot\\boldsymbol v=0 \\]\nに従う．体積平均を $\\langle\\cdot\\rangle$ とすると，周期性から任意の場の微分の平均は0であり，次の収支式が成り立つ：\n\\[ \\frac{d}{dt}\\tfrac12\\langle v_x^2\\rangle=2\\Omega\\langle v_xv_y\\rangle-\\nu\\langle|\\nabla v_x|^2\\rangle+\\langle\\psi\\partial_xv_x\\rangle,\\quad \\frac{d}{dt}\\tfrac12\\langle v_y^2\\rangle=-(2\\Omega-S)\\langle v_xv_y\\rangle-\\nu\\langle|\\nabla v_y|^2\\rangle+\\langle\\psi\\partial_yv_y\\rangle. \\]\n\\begin{enumerate}\n\\item 平均速度 $\\langle\\boldsymbol v\\rangle$ の方程式を求め，初期値 $\\langle\\boldsymbol v\\rangle=(U,0,W)$ に対する解を求めよ．ケプラー回転（$S=\\tfrac32\\Omega$）の場合と，$S=3\\Omega$ の場合の振る舞いを述べよ．\n\\item $\\tfrac12\\langle|\\boldsymbol v|^2\\rangle$ の収支式を導き，定常乱流が維持されるには $\\langle v_xv_y\\rangle>0$ が必要であることを示せ．\n\\item $0<S<2\\Omega$ のとき，圧力–ひずみ相関 $\\langle\\psi\\partial_iv_i\\rangle$（和をとらない）がすべて0だとすると，定常乱流は存在し得ないことを，$x,y$ 成分の収支を適当な正の重みで足し合わせて示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dot{\\langle v_x\\rangle}=2\\Omega\\langle v_y\\rangle$，$\\dot{\\langle v_y\\rangle}=-(2\\Omega-S)\\langle v_x\\rangle$，$\\dot{\\langle v_z\\rangle}=0$．$\\langle v_x\\rangle=U\\cos\\Omega_rt$，$\\langle v_y\\rangle=-\\dfrac{\\Omega_r}{2\\Omega}U\\sin\\Omega_rt$，$\\langle v_z\\rangle=W$（$\\Omega_r^2=2\\Omega(2\\Omega-S)$）．ケプラーで $\\Omega_r=\\Omega$ の楕円振動（軸比 $1:2$），$S=3\\Omega$ で率 $\\sqrt2\\,\\Omega$ の指数成長．\n(2) $\\dfrac{d}{dt}\\tfrac12\\langle|\\boldsymbol v|^2\\rangle=S\\langle v_xv_y\\rangle-\\nu\\langle|\\nabla\\times\\boldsymbol v|^2\\rangle$．\n(3) 証明（解説参照）：$(2\\Omega-S)\\langle v_x^2\\rangle+2\\Omega\\langle v_y^2\\rangle$ が単調減少．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 方程式を平均する．$\\langle x\\partial_y\\boldsymbol v\\rangle=\\langle\\partial_y(x\\boldsymbol v)\\rangle=0$，$\\langle\\boldsymbol v\\cdot\\nabla\\boldsymbol v\\rangle=\\langle\\nabla\\cdot(\\boldsymbol v\\boldsymbol v)\\rangle=0$，$\\langle\\nabla\\psi\\rangle=\\langle\\nabla^2\\boldsymbol v\\rangle=0$．よって\n\\[ \\frac{d}{dt}\\langle\\boldsymbol v\\rangle=S\\langle v_x\\rangle\\boldsymbol e_y-2\\boldsymbol\\Omega\\times\\langle\\boldsymbol v\\rangle, \\]\n成分では $\\dot{\\langle v_x\\rangle}=2\\Omega\\langle v_y\\rangle$，$\\dot{\\langle v_y\\rangle}=(S-2\\Omega)\\langle v_x\\rangle$，$\\dot{\\langle v_z\\rangle}=0$．したがって $\\ddot{\\langle v_x\\rangle}=-\\Omega_r^2\\langle v_x\\rangle$．初期条件から\n\\[ \\langle v_x\\rangle=U\\cos\\Omega_rt,\\quad\\langle v_y\\rangle=\\frac{\\dot{\\langle v_x\\rangle}}{2\\Omega}=-\\frac{\\Omega_r}{2\\Omega}U\\sin\\Omega_rt,\\quad\\langle v_z\\rangle=W. \\]\nケプラー：$\\Omega_r^2=2\\Omega\\cdot\\tfrac12\\Omega=\\Omega^2$，振幅比 $\\langle v_y\\rangle/\\langle v_x\\rangle=1/2$ のエピサイクル振動．$S=3\\Omega$：$\\Omega_r^2=-2\\Omega^2$ で $\\cosh(\\sqrt2\\Omega t)$ 型の指数成長（レイリー不安定）．\n\n(2) 運動方程式と $\\boldsymbol v$ の内積を平均する．移流項・圧力項・コリオリ項の平均は0（発散形または $\\boldsymbol v\\cdot(\\boldsymbol\\Omega\\times\\boldsymbol v)=0$），$-Sx\\partial_y$ 項も $\\tfrac12\\langle\\partial_y(x|\\boldsymbol v|^2)\\rangle=0$．残る $S\\langle v_xv_y\\rangle$ と粘性項（$\\langle\\boldsymbol v\\cdot\\nabla^2\\boldsymbol v\\rangle=-\\langle|\\nabla\\boldsymbol v|^2\\rangle=-\\langle|\\nabla\\times\\boldsymbol v|^2\\rangle$，非圧縮・周期性による）から\n\\[ \\frac{d}{dt}\\tfrac12\\langle|\\boldsymbol v|^2\\rangle=S\\langle v_xv_y\\rangle-\\nu\\langle|\\nabla\\times\\boldsymbol v|^2\\rangle. \\]\n定常で散逸が正なら $S\\langle v_xv_y\\rangle>0$，$S>0$ では $\\langle v_xv_y\\rangle>0$（角運動量の外向き輸送）が必要．\n\n(3) 圧力項を0とし，$x$ 式に $(2\\Omega-S)>0$，$y$ 式に $2\\Omega>0$ を掛けて足すと生成項は $(2\\Omega-S)2\\Omega\\langle v_xv_y\\rangle-2\\Omega(2\\Omega-S)\\langle v_xv_y\\rangle=0$ で打ち消し合い\n\\[ \\frac{d}{dt}\\left[(2\\Omega-S)\\tfrac12\\langle v_x^2\\rangle+2\\Omega\\tfrac12\\langle v_y^2\\rangle\\right]=-\\nu\\left[(2\\Omega-S)\\langle|\\nabla v_x|^2\\rangle+2\\Omega\\langle|\\nabla v_y|^2\\rangle\\right]\\le0. \\]\n左辺の量は正定値で，乱流が存在する限り右辺は負なので定常にはなり得ない（$v_x,v_y$ は減衰）．すなわち $0<S<2\\Omega$（ケプラー円盤を含むレイリー安定な流れ）で純流体乱流を維持するには，圧力–ひずみ相関によるエネルギー再分配が不可欠である（実際には $z$ 成分への再分配も効く）．$S>2\\Omega$ では重みの一方が負になり，この制約は消える．"
+   }
+  ],
+  "idea": {
+   "tex": "平均流はエピサイクル振動するだけ．x,y の運動エネルギー収支を (2Ω−S):2Ω で重み付けすると生成項が消え，圧力再分配なしではレイリー安定流で乱流を維持できない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "シアリングボックス",
+   "乱流",
+   "レイノルズ応力",
+   "エピサイクル振動",
+   "エネルギー収支"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false

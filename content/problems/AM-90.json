@@ -782,6 +782,370 @@
   }
  },
  {
+  "id": "AM-06-040",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-90",
+  "level": 2,
+  "minutes": 30,
+  "theme": "多重尺度法と5次の非線形性",
+  "topic": "多重尺度法と5次の非線形性",
+  "statement": {
+   "tex": "$0<\\epsilon\\ll1$ とし，$u(0)=1$，$\\dot u(0)=0$ の初期条件で次の2つの振動子を考える．\n\\begin{enumerate}\n\\item $\\ddot u+u+\\epsilon u^5=0$．多重尺度法（$T=\\epsilon t$）により $\\epsilon t=O(1)$ まで一様に有効な主要近似を求め，周期を $O(\\epsilon)$ まで求めよ．\n\\item $\\ddot u+u+\\epsilon\\dot u^5=0$．同様に主要近似を求め，振幅が $t\\to\\infty$ でどのように減衰するか（べき則の指数）を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $u\\simeq\\cos\\!\\big[(1+\\tfrac{5\\epsilon}{16})t\\big]$，周期 $2\\pi(1-\\tfrac{5\\epsilon}{16})$．　(2) $u\\simeq(1+\\tfrac54\\epsilon t)^{-1/4}\\cos t$，振幅 $\\propto t^{-1/4}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$u=u_0(t,T)+\\epsilon u_1+\\cdots$，$\\frac{d}{dt}=\\partial_t+\\epsilon\\partial_T$．$O(1)$：$\\partial_t^2u_0+u_0=0$，$u_0=R(T)\\cos(t+\\phi(T))$．$\\psi=t+\\phi$ と書く．\n$O(\\epsilon)$：$\\partial_t^2u_1+u_1=-2\\partial_t\\partial_Tu_0-N$，$-2\\partial_t\\partial_Tu_0=2R_T\\sin\\psi+2R\\phi_T\\cos\\psi$．\n\n(1) $N=u_0^5=R^5\\cos^5\\psi$，$\\cos^5\\psi=\\tfrac{1}{16}(10\\cos\\psi+5\\cos3\\psi+\\cos5\\psi)$．永年項の除去：$\\sin\\psi$：$R_T=0$；$\\cos\\psi$：$2R\\phi_T-\\tfrac{10}{16}R^5=0$，$\\phi_T=\\tfrac{5}{16}R^4$．初期条件から $R=1$，$\\phi=\\tfrac{5}{16}T$：\n\\[ u\\simeq\\cos\\!\\left[\\left(1+\\frac{5\\epsilon}{16}\\right)t\\right],\\qquad \\text{周期}=\\frac{2\\pi}{1+5\\epsilon/16}\\simeq2\\pi\\left(1-\\frac{5\\epsilon}{16}\\right). \\]\n\n(2) $N=(\\partial_tu_0)^5=-R^5\\sin^5\\psi$，$\\sin^5\\psi=\\tfrac1{16}(10\\sin\\psi-5\\sin3\\psi+\\sin5\\psi)$．右辺の $\\sin\\psi$ 係数 $2R_T+\\tfrac{10}{16}R^5=0$，$\\cos\\psi$ 係数 $2R\\phi_T=0$．よって $\\phi=0$，\n\\[ R_T=-\\frac{5}{16}R^5\\ \\Rightarrow\\ R^{-4}=1+\\frac54T,\\qquad u\\simeq\\left(1+\\frac54\\epsilon t\\right)^{-1/4}\\cos t. \\]\n（エネルギー $E=R^2/2$ の減少率 $\\langle\\epsilon\\dot u^6\\rangle=\\epsilon R^6\\cdot\\tfrac{5}{16}$ からも同じ式が出る．）振幅は $t\\to\\infty$ で $t^{-1/4}$ と代数的に減衰する（線形減衰の指数減衰とは異なる）．"
+   }
+  ],
+  "idea": {
+   "tex": "非線形項のフーリエ成分のうち基本調和成分だけが周波数シフトや振幅の減衰を決める．5次では ⟨cos⁶⟩=5/16 が係数を与え，減衰は t^{-1/4} の代数則になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "多重尺度法",
+   "永年項",
+   "非線形振動",
+   "周波数シフト",
+   "非線形減衰"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-06-041",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-90",
+  "level": 2,
+  "minutes": 25,
+  "theme": "振り子の周期の振幅依存と倒立近傍",
+  "topic": "振り子の周期の振幅依存と倒立近傍",
+  "statement": {
+   "tex": "長さ $L$ の単振り子（質点，糸は伸びない棒とする）を角度 $\\theta_0$ から静かに放す．$\\omega_0=\\sqrt{g/L}$，$T_0=2\\pi/\\omega_0$ とする．\n\\begin{enumerate}\n\\item エネルギー保存から周期 $T(\\theta_0)$ を積分で表し，$\\theta_0\\ll1$ で $T=T_0\\left(1+c\\,\\theta_0^2+\\cdots\\right)$ と書くときの $c$ を求めよ．\n\\item 小角近似 $T_0$ の誤差が 1\\% になる振幅を度で求めよ．\n\\item ほぼ倒立した位置 $\\theta_0=\\pi-\\delta$（$0<\\delta\\ll1$）から放したときの周期の主要な振る舞いを $\\delta$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T=\\dfrac{4}{\\omega_0}\\int_0^{\\pi/2}\\dfrac{d\\phi}{\\sqrt{1-k^2\\sin^2\\phi}}$（$k=\\sin\\frac{\\theta_0}2$），$c=\\dfrac1{16}$　(2) $\\theta_0\\approx0.40\\ \\mathrm{rad}\\approx23^\\circ$　(3) $T\\simeq\\dfrac{4}{\\omega_0}\\ln\\dfrac{8}{\\delta}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) エネルギー保存 $\\frac12L^2\\dot\\theta^2=gL(\\cos\\theta-\\cos\\theta_0)$ より\n\\[ T=4\\int_0^{\\theta_0}\\frac{d\\theta}{\\omega_0\\sqrt{2(\\cos\\theta-\\cos\\theta_0)}}. \\]\n$\\sin\\frac\\theta2=k\\sin\\phi$，$k=\\sin\\frac{\\theta_0}{2}$ と置換すると $T=\\frac{4}{\\omega_0}K(k)$，$K(k)=\\int_0^{\\pi/2}\\frac{d\\phi}{\\sqrt{1-k^2\\sin^2\\phi}}$．展開 $K=\\frac\\pi2\\left(1+\\frac{k^2}{4}+\\cdots\\right)$ と $k^2\\approx\\theta_0^2/4$ から $T=T_0(1+\\theta_0^2/16+\\cdots)$，$c=1/16$．\n(2) $\\theta_0^2/16=0.01$ より $\\theta_0=0.40\\ \\mathrm{rad}\\approx23^\\circ$（厳密計算でも $T/T_0=1.0101$）．\n(3) $k\\to1$ では $K(k)\\simeq\\ln\\frac{4}{k'}$，$k'=\\sqrt{1-k^2}=\\cos\\frac{\\theta_0}{2}=\\sin\\frac\\delta2\\approx\\frac\\delta2$．よって\n\\[ T\\simeq\\frac{4}{\\omega_0}\\ln\\frac{8}{\\delta}. \\]\n倒立点の近くで振り子はほとんど止まり，そこに滞在する時間が対数的に長くなる．例えば $\\delta=10^{-3}$ で $T\\approx36/\\omega_0\\approx5.7T_0$．"
+   }
+  ],
+  "idea": {
+   "tex": "完全楕円積分で周期を表し，小振幅補正1/16と倒立近傍での対数発散 (4/ω0)ln(8/δ) の両極限を求める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "単振り子",
+   "楕円積分",
+   "非調和性",
+   "対数発散"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-06-042",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-90",
+  "level": 2,
+  "minutes": 25,
+  "theme": "周期ポテンシャル中の振動の振幅依存性",
+  "topic": "周期ポテンシャル中の振動の振幅依存性",
+  "statement": {
+   "tex": "質量 $m$ の質点が $x$ 軸上でポテンシャル $U(x)=U_0(1-\\cos\\alpha x)$（$U_0,\\alpha>0$）の中を運動する．$x=0$ から振幅 $x_0$ の振動を考える．\n\\begin{enumerate}\n\\item 微小振動の周期 $T_0$ を求めよ．\n\\item $\\theta_0=\\alpha x_0$ が小さいが有限のとき，周期を $T=T_0(1+c\\,\\theta_0^2+O(\\theta_0^4))$ と書いたときの係数 $c$ を求めよ．\n\\item 全エネルギー $E$ をしだいに大きくしていくと，振動が成り立たなくなる $E$ の値がある．その値を求め，そのエネルギーちょうどで $x=0$ を出発した質点が $x=\\pi/\\alpha$ に達するのにかかる時間がどうなるか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T_0=2\\pi\\sqrt{\\dfrac{m}{U_0\\alpha^2}}$．　(2) $c=\\dfrac1{16}$．　(3) $E=2U_0$．このとき $x=\\pi/\\alpha$ への到達時間は対数発散し，有限時間では到達しない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$\\theta=\\alpha x$ とおくと運動方程式 $m\\ddot x=-U_0\\alpha\\sin\\alpha x$ は $\\ddot\\theta=-\\Omega^2\\sin\\theta$，$\\Omega^2=U_0\\alpha^2/m$ となり，単振り子と同じ形になる．\n\n(1) $\\sin\\theta\\approx\\theta$ より $T_0=2\\pi/\\Omega=2\\pi\\sqrt{m/(U_0\\alpha^2)}$．\n\n(2) エネルギー保存 $\\frac12\\dot\\theta^2=\\Omega^2(\\cos\\theta-\\cos\\theta_0)$ より\n\\[ T=\\frac{4}{\\Omega}\\int_0^{\\theta_0}\\frac{d\\theta}{\\sqrt{2(\\cos\\theta-\\cos\\theta_0)}}=\\frac{4}{\\Omega}K(\\kappa),\\quad \\kappa=\\sin\\frac{\\theta_0}{2}, \\]\n（$\\sin(\\theta/2)=\\kappa\\sin\\phi$ と置換）．$K(\\kappa)=\\frac{\\pi}{2}\\left(1+\\frac{\\kappa^2}{4}+\\cdots\\right)$ と $\\kappa^2\\approx\\theta_0^2/4$ から\n\\[ T=T_0\\left(1+\\frac{\\theta_0^2}{16}+\\cdots\\right),\\qquad c=\\frac1{16}. \\]\n（ポテンシャルが $\\frac12\\theta^2-\\frac1{24}\\theta^4$ と調和より柔らかいので周期は伸びる．）\n\n(3) $U$ の最大値は $x=\\pi/\\alpha$ での $2U_0$．$E>2U_0$ では質点は止まらず一方向に進み続け，$E<2U_0$ でのみ振動する．$E=2U_0$ のとき $\\dot\\theta^2=2\\Omega^2(1+\\cos\\theta)=4\\Omega^2\\cos^2(\\theta/2)$ より $\\dot\\theta=2\\Omega\\cos(\\theta/2)$．\n\\[ t=\\int_0^{\\theta}\\frac{d\\theta'}{2\\Omega\\cos(\\theta'/2)}=\\frac{1}{\\Omega}\\ln\\tan\\left(\\frac{\\pi}{4}+\\frac{\\theta}{4}\\right)\\xrightarrow{\\theta\\to\\pi}\\infty. \\]\nしたがって山の頂上に漸近するだけで到達しない（周期は $E\\to2U_0$ で対数発散）．"
+   }
+  ],
+  "idea": {
+   "tex": "余弦型ポテンシャルは振り子と等価で，周期の振幅補正は楕円積分の展開から θ0²/16．セパラトリクスでは周期が対数発散する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $c$：1/16\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "非線形振動",
+   "単振り子",
+   "楕円積分",
+   "セパラトリクス",
+   "周期の振幅依存性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-06-043",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-90",
+  "level": 2,
+  "minutes": 25,
+  "theme": "不完全ピッチフォークと亜臨界分岐の安定化",
+  "topic": "不完全ピッチフォークと亜臨界分岐の安定化",
+  "statement": {
+   "tex": "1 変数の力学系 $\\dot x=f(x)$ の分岐を調べる．\n\\begin{enumerate}\n\\item $\\dot x=h+rx-x^3$ を考える．$h=0$ のときの分岐を分類せよ．$h\\ne0$ のとき不動点が 3 個存在する $(r,h)$ の領域を求め，その境界上で起こる分岐の名前を答えよ．\n\\item $\\dot x=rx+x^3-x^5$ の分岐をすべて求め，分類せよ．\n\\item (2) の系で $r$ を負の大きな値からゆっくり増やし，その後ゆっくり減らす．$x$（初め $x\\approx0$，わずかに正）の振る舞いを説明し，ヒステリシスの起こる $r$ の区間を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $h=0$：$r=0$ で超臨界ピッチフォーク．3 個の不動点は $|h|<2(r/3)^{3/2}$（$r>0$）．境界（$r=0$ でカスプ）上で鞍点・結節点分岐　(2) $r=0$ で亜臨界ピッチフォーク，$r=-1/4$（$x=\\pm1/\\sqrt2$）で鞍点・結節点分岐　(3) 増加時は $r=0$ で $x\\approx\\pm1$ 近くの枝へ跳び，減少時は $r=-1/4$ で $0$ に戻る．ヒステリシス区間 $-1/4<r<0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $h=0$：$x^*=0$ と $x^*=\\pm\\sqrt r$（$r>0$）．$f'(0)=r$ なので原点は $r<0$ で安定，$r>0$ で不安定；$f'(\\pm\\sqrt r)=-2r<0$ で安定．安定な 2 つの枝が生まれる超臨界ピッチフォーク．\n\n$h\\ne0$：不動点の個数が変わるのは $f=0$ と $f'=r-3x^2=0$ が同時に成り立つとき．$x=\\pm\\sqrt{r/3}$ を代入して $h=\\mp\\frac{2r}{3}\\sqrt{r/3}$．よって 3 個存在するのは $|h|<2(r/3)^{3/2}$．境界上で 2 つの不動点が合体・消滅する鞍点・結節点分岐で，2 本の境界は $(r,h)=(0,0)$ でカスプをなす．$h\\ne0$ は対称性を壊し，ピッチフォークは「不完全」になる．\n\n(2) $f=x(r+x^2-x^4)$．$x^*=0$ と $x^2=\\frac{1\\pm\\sqrt{1+4r}}2$．$f'(0)=r$ で原点は $r<0$ で安定．$r=0$ で原点から生まれる枝 $x^2=\\frac{1-\\sqrt{1+4r}}2\\approx-r$ は $r<0$ 側に存在し不安定：亜臨界ピッチフォーク．$g(x)=r+x^2-x^4$ について $g=g'=0$ より $x^2=1/2$，$r=-1/4$：ここで不安定枝と安定な外側の枝 $x^2=\\frac{1+\\sqrt{1+4r}}2$ が合体する鞍点・結節点分岐．\n\n(3) $r<-1/4$ では原点のみ．$-1/4<r<0$ では原点と外側の枝がともに安定（双安定）だが，$x\\approx0$ から出発しているので原点にとどまる．$r=0$ で原点が不安定化し，$x$ は外側の枝 $x\\approx+1$（$r=0$ で $x^2=1$）に跳ぶ．$r$ を減らすと外側の枝にとどまり，$r=-1/4$（$x=1/\\sqrt2$）で枝が消えて原点に戻る．したがってヒステリシスは $-1/4<r<0$．5 次項が亜臨界分岐の発散を止め，有限振幅の跳びを作っている．"
+   }
+  ],
+  "idea": {
+   "tex": "不完全ピッチフォークのカスプ境界 |h|=2(r/3)^{3/2} と，5 次項で安定化した亜臨界ピッチフォークのヒステリシスを解析的に求める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "分岐理論",
+   "ピッチフォーク分岐",
+   "鞍点結節点分岐",
+   "カスプ",
+   "ヒステリシス"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-06-044",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-90",
+  "level": 2,
+  "minutes": 25,
+  "theme": "競争系の不動点分類と分離線",
+  "topic": "競争系の不動点分類と分離線",
+  "statement": {
+   "tex": "2 種の競争を表す力学系\n\\[\\dot x=x(3-x-2y),\\qquad\\dot y=y(2-x-y)\\qquad(x,y\\ge0)\\]\nを考える．\n\\begin{enumerate}\n\\item 不動点をすべて求め，線形化により型と安定性を分類せよ．\n\\item 内部の不動点の安定・不安定固有ベクトルを求めよ．長時間後にどちらの種が生き残るかは初期条件のどんな性質で決まるか述べよ．\n\\item 関数 $B=1/(xy)$ を用いたデュラックの判定法により，第 1 象限の内部に閉軌道が存在しないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(0,0)$：不安定結節点（固有値 $3,2$），$(3,0)$：安定結節点（$-3,-1$），$(0,2)$：安定結節点（$-1,-2$），$(1,1)$：鞍点（$-1\\pm\\sqrt2$）　(2) 不安定方向 $(-\\sqrt2,1)$（固有値 $\\sqrt2-1$），安定方向 $(\\sqrt2,1)$（固有値 $-1-\\sqrt2$）．$(1,1)$ の安定多様体（分離線）のどちら側から出発するかで決まる　(3) 証明（解説参照）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 不動点は $(0,0)$，$(3,0)$，$(0,2)$ と，$3-x-2y=0$，$2-x-y=0$ の交点 $(1,1)$．ヤコビ行列\n\\[J=\\begin{pmatrix}3-2x-2y&-2x\\\\-y&2-x-2y\\end{pmatrix}.\\]\n・$(0,0)$：$\\mathrm{diag}(3,2)$，不安定結節点．\n・$(3,0)$：$\\begin{pmatrix}-3&-6\\\\0&-1\\end{pmatrix}$，固有値 $-3,-1$，安定結節点．\n・$(0,2)$：$\\begin{pmatrix}-1&0\\\\-2&-2\\end{pmatrix}$，固有値 $-1,-2$，安定結節点．\n・$(1,1)$：$\\begin{pmatrix}-1&-2\\\\-1&-1\\end{pmatrix}$，$\\det=-1<0$ より鞍点．固有値 $\\lambda=-1\\pm\\sqrt2$．\n\n(2) $\\lambda=\\sqrt2-1$：$(J-\\lambda)\\boldsymbol v=0$ の第 1 行 $-\\sqrt2v_1-2v_2=0$ より $\\boldsymbol v\\propto(-\\sqrt2,1)$（不安定方向，2 つの安定結節点へ向かう）．$\\lambda=-1-\\sqrt2$：$\\sqrt2v_1-2v_2=0$ より $\\boldsymbol v\\propto(\\sqrt2,1)$（安定方向）．鞍点の安定多様体は原点から $(1,1)$ を通って伸びる分離線で，第 1 象限を 2 つの吸引領域に分ける．分離線より $x$ 側（下側）から出れば $(3,0)$（$x$ の種のみ生存），上側から出れば $(0,2)$ に向かう．共存は不安定で，競争排除が起こる．\n\n(3) $B\\boldsymbol f=\\left(\\frac{3-x-2y}{y},\\frac{2-x-y}{x}\\right)$ の発散は\n\\[\\partial_x\\Big(\\frac{3-x-2y}{y}\\Big)+\\partial_y\\Big(\\frac{2-x-y}{x}\\Big)=-\\frac1y-\\frac1x<0\\]\nで第 1 象限の内部で符号一定．閉軌道 $C$ があればその内部 $D$ でグリーンの定理より $\\iint_D\\nabla\\cdot(B\\boldsymbol f)\\,dxdy=\\oint_CB(\\dot x\\,dy-\\dot y\\,dx)=0$（軌道に沿って $\\dot x dy-\\dot ydx=0$）となり矛盾．"
+   }
+  ],
+  "idea": {
+   "tex": "内部の共存点が鞍点になると，その安定多様体が吸引領域の境界となり初期条件で勝者が決まる．デュラック関数 1/(xy) で周期解を否定できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "相平面解析",
+   "不動点",
+   "線形安定性",
+   "ロトカ・ヴォルテラ競争系",
+   "デュラックの判定法"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-06-045",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-90",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ロジスティック写像の周期倍分岐とカオス",
+  "topic": "ロジスティック写像の周期倍分岐とカオス",
+  "statement": {
+   "tex": "ロジスティック写像 $x_{t+1}=Rx_t(1-x_t)$（$0\\le x\\le1$，$0<R\\le4$）を考える．\n\\begin{enumerate}\n\\item $R>3$ で現れる周期2軌道の2点 $x_\\pm$ を求めよ．\n\\item 周期2軌道の安定性乗数 $\\Lambda=g'(x_+)g'(x_-)$（$g(x)=Rx(1-x)$）を $R$ で表し，周期2軌道が安定な $R$ の範囲を求めよ．\n\\item $R=4$ で $x=\\sin^2(\\pi\\theta)$ と変数変換すると $\\theta_{t+1}=2\\theta_t \\pmod 1$ となることを示し，リャプノフ指数を求めよ．初期値の差 $10^{-10}$ が $0.1$ 程度に拡大するまでのおおよそのステップ数を見積もれ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $x_\\pm=\\dfrac{(R+1)\\pm\\sqrt{(R+1)(R-3)}}{2R}$　(2) $\\Lambda=-R^2+2R+4$；$3<R<1+\\sqrt6\\approx3.449$　(3) リャプノフ指数 $\\ln2$；約30ステップ"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $g(g(x))=x$ の解から固定点 $x=0,\\ 1-1/R$ を除く．$g(g(x))-x$ を $x(Rx-(R-1))$ で割ると $R^2x^2-R(R+1)x+(R+1)=0$ が残り，\n\\[ x_\\pm=\\frac{(R+1)\\pm\\sqrt{(R+1)(R-3)}}{2R}. \\]\n$R>3$ で実．\n\n(2) $g'(x)=R(1-2x)$．$x_++x_-=(R+1)/R$，$x_+x_-=(R+1)/R^2$ より\n\\[ \\Lambda=R^2[1-2(x_++x_-)+4x_+x_-]=R^2-2R(R+1)+4(R+1)=-R^2+2R+4. \\]\n$R=3$ で $\\Lambda=1$．安定条件 $|\\Lambda|<1$：$\\Lambda>-1\\iff R^2-2R-5<0\\iff R<1+\\sqrt6$．よって $3<R<1+\\sqrt6\\approx3.449$．ここで $\\Lambda=-1$ となり次の周期倍分岐（周期4）が起こる．\n\n(3) $x=\\sin^2\\pi\\theta$ とすると $4x(1-x)=4\\sin^2\\pi\\theta\\cos^2\\pi\\theta=\\sin^2(2\\pi\\theta)$．よって $\\theta\\mapsto2\\theta\\ (\\mathrm{mod}\\ 1)$．この写像は差を毎回2倍にするので，ほとんどすべての初期値でリャプノフ指数は $\\ln2$（変数変換は滑らかなので $x$ でも同じ）．差が $10^{-10}$ から $10^{-1}$ になるには $2^t\\approx10^9$，$t\\approx9\\log_2 10\\approx30$ ステップ（数値実験でも約30ステップ）．それ以後，2つの軌道は無相関になる．"
+   }
+  ],
+  "idea": {
+   "tex": "周期2軌道の乗数は根と係数の関係で $-R^2+2R+4$ と閉じた形になり，$R=4$ はベルヌーイシフトへの共役で厳密にリャプノフ指数 $\\ln 2$ をもつ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ロジスティック写像",
+   "周期倍分岐",
+   "安定性乗数",
+   "リャプノフ指数",
+   "カオス",
+   "ベルヌーイシフト"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-06-046",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-90",
+  "level": 2,
+  "minutes": 25,
+  "theme": "相互結合した2振動子の引き込みとドリフト",
+  "topic": "相互結合した2振動子の引き込みとドリフト",
+  "statement": {
+   "tex": "2匹のホタルの発光の位相 $\\theta_1,\\theta_2$ が，互いに相手に合わせようとする次のモデルに従うとする（$A>0$，$\\omega_2>\\omega_1$）．\n\\[ \\dot\\theta_1=\\omega_1+A\\sin(\\theta_2-\\theta_1),\\qquad \\dot\\theta_2=\\omega_2+A\\sin(\\theta_1-\\theta_2). \\]\n$\\Delta\\omega=\\omega_2-\\omega_1$，$\\phi=\\theta_2-\\theta_1$ とする．\n\\begin{enumerate}\n\\item 位相同期（$\\phi$ が一定値に収束）が起こる条件と，そのときの共通の発光角振動数，安定な位相差 $\\phi^*$ を求めよ．\n\\item 同期しないとき，$\\phi$ が $2\\pi$ だけ進む時間（ドリフト周期）$T$ を求めよ．\n\\item 同期しないとき，ホタル1の長時間平均の角振動数 $\\langle\\dot\\theta_1\\rangle$ を求めよ．$\\omega_1=1.0$，$\\omega_2=1.5$，$A=0.2$（単位 $\\mathrm{rad/s}$）のときの $T$ と $\\langle\\dot\\theta_1\\rangle$ の値も求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Delta\\omega\\le2A$，共通角振動数 $\\frac{\\omega_1+\\omega_2}{2}$，$\\phi^*=\\arcsin\\frac{\\Delta\\omega}{2A}$（$0\\le\\phi^*\\le\\pi/2$） \\quad (2) $T=\\dfrac{2\\pi}{\\sqrt{\\Delta\\omega^2-4A^2}}$ \\quad (3) $\\langle\\dot\\theta_1\\rangle=\\frac{\\omega_1+\\omega_2}{2}-\\frac12\\sqrt{\\Delta\\omega^2-4A^2}$；$T\\approx20.9\\,\\mathrm{s}$，$\\langle\\dot\\theta_1\\rangle=1.10\\,\\mathrm{rad/s}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 差を取ると $\\dot\\phi=\\Delta\\omega-2A\\sin\\phi$．固定点は $\\sin\\phi^*=\\Delta\\omega/(2A)$ で，存在条件は $\\Delta\\omega\\le2A$．線形化すると $\\delta\\dot\\phi=-2A\\cos\\phi^*\\,\\delta\\phi$ なので $\\cos\\phi^*>0$ の解，すなわち $\\phi^*=\\arcsin(\\Delta\\omega/2A)\\in[0,\\pi/2]$ が安定．このとき $\\dot\\theta_1=\\omega_1+A\\sin\\phi^*=\\omega_1+\\Delta\\omega/2=\\frac{\\omega_1+\\omega_2}{2}$ で，$\\dot\\theta_2$ も同じ．速いホタルが進んだ位相差 $\\phi^*$ を保って同期する．\n\n(2) $\\Delta\\omega>2A$ では $\\dot\\phi>0$ が常に成り立ち，\n\\[ T=\\int_0^{2\\pi}\\frac{d\\phi}{\\Delta\\omega-2A\\sin\\phi}=\\frac{2\\pi}{\\sqrt{\\Delta\\omega^2-4A^2}}. \\]\n（$\\int_0^{2\\pi}\\frac{d\\phi}{a-b\\sin\\phi}=\\frac{2\\pi}{\\sqrt{a^2-b^2}}$，$a>|b|$．）$\\Delta\\omega\\to2A^+$ で $T\\to\\infty$ となり同期領域につながる．\n\n(3) 式を足すと $\\dot\\theta_1+\\dot\\theta_2=\\omega_1+\\omega_2$（常に）．また $\\langle\\dot\\phi\\rangle=2\\pi/T=\\sqrt{\\Delta\\omega^2-4A^2}$．よって\n\\[ \\langle\\dot\\theta_1\\rangle=\\frac{\\omega_1+\\omega_2}{2}-\\frac12\\sqrt{\\Delta\\omega^2-4A^2}. \\]\n数値：$\\Delta\\omega=0.5$，$\\sqrt{0.25-0.16}=0.3$．$T=2\\pi/0.3\\approx20.9\\,\\mathrm{s}$，$\\langle\\dot\\theta_1\\rangle=1.25-0.15=1.10\\,\\mathrm{rad/s}$．結合によって観測される振動数差は $\\Delta\\omega$ から $\\sqrt{\\Delta\\omega^2-4A^2}$ に縮む（周波数の引き寄せ）．"
+   }
+  ],
+  "idea": {
+   "tex": "相互結合では位相差の方程式の結合強度が 2A になり，同期振動数は平均値，非同期時には平均振動数の差が √(Δω²-4A²) に縮む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "位相振動子",
+   "引き込み",
+   "同期",
+   "サドルノード分岐",
+   "周波数引き寄せ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "AM-06-007",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -1572,6 +1936,526 @@
   }
  },
  {
+  "id": "AM-06-047",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-90",
+  "level": 3,
+  "minutes": 35,
+  "theme": "平均化法とリミットサイクル",
+  "topic": "平均化法とリミットサイクル",
+  "statement": {
+   "tex": "$0<\\epsilon\\ll1$ とし，$\\ddot u+u=\\epsilon f(\\dot u,u,t)$ を考える．\n\\begin{enumerate}\n\\item $u=R(T)\\cos(t+\\phi(T))$，$T=\\epsilon t$ とおいた多重尺度法で，$O(\\epsilon)$ の永年項除去条件が\n\\[ \\frac{dR}{dT}=-\\langle f\\sin\\psi\\rangle,\\qquad R\\frac{d\\phi}{dT}=-\\langle f\\cos\\psi\\rangle\\quad(\\psi=t+\\phi) \\]\nとなることを示せ．$\\langle\\cdot\\rangle$ は $\\psi$ について1周期の平均である．\n\\item $f=\\dot u(1-u^4)$ のとき，リミットサイクルの振幅とその安定性を求めよ．\n\\item (2) で $u(0)=R_0$，$\\dot u(0)=0$ のとき $R(T)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $R_*=2^{3/4}\\approx1.68$，安定（周波数シフトなし）．　(3) $R^4=\\dfrac{8}{1+(8/R_0^4-1)e^{-2T}}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $u=u_0+\\epsilon u_1$，$u_0=R\\cos\\psi$．$O(\\epsilon)$：\n\\[ \\partial_t^2u_1+u_1=2R_T\\sin\\psi+2R\\phi_T\\cos\\psi+f(-R\\sin\\psi,R\\cos\\psi,t). \\]\n$f$ を $\\psi$ のフーリエ級数に展開すると，$\\sin\\psi$ と $\\cos\\psi$ の係数はそれぞれ $2\\langle f\\sin\\psi\\rangle$，$2\\langle f\\cos\\psi\\rangle$．これらは共鳴して永年項を生むので打ち消す必要があり，\n\\[ 2R_T+2\\langle f\\sin\\psi\\rangle=0,\\qquad 2R\\phi_T+2\\langle f\\cos\\psi\\rangle=0. \\]\n（$f$ が $t$ に陽に依存する場合は $\\psi$ と $t$ を独立に扱い，共鳴成分を平均で取り出す．）\n\n(2) $f=-R\\sin\\psi(1-R^4\\cos^4\\psi)$．$\\langle\\sin^2\\psi\\rangle=\\tfrac12$，$\\langle\\sin^2\\psi\\cos^4\\psi\\rangle=\\langle\\cos^4\\rangle-\\langle\\cos^6\\rangle=\\tfrac38-\\tfrac5{16}=\\tfrac1{16}$ より\n\\[ \\frac{dR}{dT}=\\frac R2-\\frac{R^5}{16},\\qquad R\\frac{d\\phi}{dT}=\\langle R\\sin\\psi\\cos\\psi(1-R^4\\cos^4\\psi)\\rangle=0. \\]\n固定点 $R_*^4=8$，$R_*=2^{3/4}$．$g(R)=R/2-R^5/16$ について $g'(R_*)=\\tfrac12-\\tfrac5{16}\\cdot8=-2<0$ なので安定．$R=0$ は $g'(0)=\\tfrac12>0$ で不安定．\n\n(3) $w=R^4$ とおくと $w_T=4R^3R_T=2w-\\tfrac{w^2}{4}$（ロジスティック方程式）．解は\n\\[ w=\\frac{8}{1+(8/w_0-1)e^{-2T}},\\qquad R(T)=\\left[\\frac{8}{1+(8/R_0^4-1)e^{-2T}}\\right]^{1/4}. \\]\n$R_0<R_*$ でも $R_0>R_*$ でも $R\\to2^{3/4}$．"
+   }
+  ],
+  "idea": {
+   "tex": "平均化した振幅方程式は R⁴ についてロジスティック方程式になり，リミットサイクル振幅 2^{3/4} への接近が閉じた形で書ける．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "平均化法",
+   "多重尺度法",
+   "リミットサイクル",
+   "ロジスティック方程式",
+   "Rayleigh型振動子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-06-048",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-90",
+  "level": 3,
+  "minutes": 35,
+  "theme": "遅い力学のハミルトン構造",
+  "topic": "遅い力学のハミルトン構造",
+  "statement": {
+   "tex": "$0<\\epsilon\\ll1$ とし，連立方程式\n\\[ \\ddot x+2\\epsilon y\\,\\dot x+x=0,\\qquad \\dot y=\\epsilon(x^2-1) \\]\nを考える．\n\\begin{enumerate}\n\\item $x\\simeq R(T)\\cos(t+\\phi(T))$，$y\\simeq Y(T)$（$T=\\epsilon t$）として，$R,\\phi,Y$ の遅い方程式を求めよ．\n\\item 遅い方程式が保存量 $H(R,Y)$ を持つことを示し，$H$ を求めよ．$x(0)=1$，$\\dot x(0)=0$，$y(0)=0$ のとき振幅 $R$ の最大値を求めよ（数値で答えてよい）．\n\\item 平衡点のまわりの小振動の周期を元の時間 $t$ で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R_T=-YR$，$\\phi_T=0$，$Y_T=\\tfrac{R^2}{2}-1$．　(2) $H=\\tfrac{Y^2}{2}+\\tfrac{R^2}{4}-\\ln R$，$R_{\\max}\\approx1.874$（$\\tfrac{R^2}{4}-\\ln R=\\tfrac14$ の大きい根）．　(3) $R=\\sqrt2,\\ Y=0$ のまわりで周期 $\\sqrt2\\,\\pi/\\epsilon$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\ddot x+x=\\epsilon f$，$f=-2Y\\dot x=2YR\\sin\\psi$（$\\psi=t+\\phi$）．平均化の公式 $R_T=-\\langle f\\sin\\psi\\rangle$，$R\\phi_T=-\\langle f\\cos\\psi\\rangle$ より\n\\[ R_T=-2YR\\langle\\sin^2\\psi\\rangle=-YR,\\qquad \\phi_T=0. \\]\n$y$ の方程式を速い周期で平均：$Y_T=\\langle R^2\\cos^2\\psi-1\\rangle=\\tfrac{R^2}{2}-1$．\n\n(2) $\\rho=\\ln R$ とすると $\\rho_T=-Y$，$Y_T=\\tfrac12e^{2\\rho}-1$．これは $H=\\tfrac{Y^2}{2}+\\tfrac14e^{2\\rho}-\\rho$ に対するハミルトン系（$\\rho_T=-\\partial H/\\partial Y$，$Y_T=\\partial H/\\partial\\rho$）で，\n\\[ \\frac{dH}{dT}=YY_T+\\left(\\tfrac12e^{2\\rho}-1\\right)\\rho_T=Y\\left(\\tfrac12e^{2\\rho}-1\\right)-\\left(\\tfrac12e^{2\\rho}-1\\right)Y=0. \\]\nよって $H=\\dfrac{Y^2}{2}+\\dfrac{R^2}{4}-\\ln R$ が保存．初期値 $R=1$，$Y=0$ で $H=\\tfrac14$．$R$ が極値をとるのは $R_T=0$ すなわち $Y=0$ のときで，$\\tfrac{R^2}{4}-\\ln R=\\tfrac14$．$R=1$ 以外の根を数値的に求めると $R_{\\max}\\approx1.874$．すなわち $R$ は $1$ と $1.874$ の間を周期的に往復する（減衰も発散もしない）．\n\n(3) 平衡点：$Y=0$，$R^2=2$．$\\rho=\\ln\\sqrt2+\\delta$ とすると $Y_T=\\tfrac12\\cdot2e^{2\\delta}-1\\simeq2\\delta$，$\\delta_T=-Y$．よって $\\delta_{TT}=-2\\delta$，角振動数 $\\sqrt2$（$T$ に関して）．元の時間での周期は\n\\[ \\frac{2\\pi}{\\sqrt2\\,\\epsilon}=\\frac{\\sqrt2\\,\\pi}{\\epsilon}. \\]"
+   }
+  ],
+  "idea": {
+   "tex": "速い振動を平均化した遅い力学が ln R と y を正準共役とするハミルトン系になり，保存量から振幅の範囲や遅い振動の周期が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "平均化法",
+   "多重尺度法",
+   "ハミルトン系",
+   "保存量",
+   "遅い力学"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-06-049",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-90",
+  "level": 3,
+  "minutes": 35,
+  "theme": "二重井戸ポテンシャルの非調和補正",
+  "topic": "二重井戸ポテンシャルの非調和補正",
+  "statement": {
+   "tex": "質量 $m$ の粒子が 1 次元ポテンシャル\n\\[ V(x)=E_0\\left(\\frac{x^2}{a^2}-1\\right)^2 \\]\n中を運動する（$E_0,a>0$）．\n\\begin{enumerate}\n\\item 平衡点をすべて求めて安定性を判定し，安定点まわりの微小振動の角振動数 $\\omega_0$ を求めよ．\n\\item $x=a$ のまわりで振幅 $A$（$A\\ll a$）の振動をするとき，角振動数は $\\omega=\\omega_0(1+\\lambda A^2/a^2)$ と補正される．摂動論（ポアンカレ・リンドステット法）により $\\lambda$ を求めよ．振動は左右非対称だが，$A$ は 1 次の調和成分の振幅とする．\n\\item 粒子のエネルギー $E$ が $E_0$ に下から近づくと周期はどうなるか．理由とともに述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $x=\\pm a$ が安定，$x=0$ が不安定；$\\omega_0=\\sqrt{\\dfrac{8E_0}{ma^2}}$　(2) $\\lambda=-\\dfrac34$　(3) 周期は対数的に発散する"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $V'(x)=\\frac{4E_0}{a^2}x\\left(\\frac{x^2}{a^2}-1\\right)=0$ より $x=0,\\pm a$．$V''(x)=\\frac{4E_0}{a^2}\\left(\\frac{3x^2}{a^2}-1\\right)$ なので $V''(0)=-4E_0/a^2<0$（不安定），$V''(\\pm a)=8E_0/a^2>0$（安定）．$\\omega_0=\\sqrt{8E_0/(ma^2)}$．\n(2) $x=a+\\xi$ とすると $V=E_0\\left(\\frac{4\\xi^2}{a^2}+\\frac{4\\xi^3}{a^3}+\\frac{\\xi^4}{a^4}\\right)$．運動方程式は\n\\[ \\ddot\\xi+\\omega_0^2\\xi=-\\alpha\\xi^2-\\beta\\xi^3,\\qquad \\alpha=\\frac{12E_0}{ma^3},\\ \\beta=\\frac{4E_0}{ma^4}. \\]\nこの形の方程式の 2 次までの摂動論の結果（2 次の項は第 2 高調波と定数ずれを生み，それが 2 次で振動数にはね返る）\n\\[ \\omega=\\omega_0+\\left(\\frac{3\\beta}{8\\omega_0}-\\frac{5\\alpha^2}{12\\omega_0^3}\\right)A^2 \\]\nを用いる．$\\omega_0^2=8E_0/(ma^2)$ を代入すると\n\\[ \\frac{3\\beta}{8}=\\frac{3E_0}{2ma^4},\\qquad \\frac{5\\alpha^2}{12\\omega_0^2}=\\frac{5\\cdot144E_0^2}{12m^2a^6}\\cdot\\frac{ma^2}{8E_0}=\\frac{15E_0}{2ma^4}. \\]\n差は $-6E_0/(ma^4)$ で，$\\omega-\\omega_0=-\\frac{6E_0}{ma^4}\\frac{A^2}{\\omega_0}=-\\omega_0\\frac{6E_0}{ma^4\\omega_0^2}A^2=-\\frac34\\omega_0\\frac{A^2}{a^2}$．よって $\\lambda=-3/4$．4 次の項は硬化（$\\beta>0$）だが，3 次の非対称性による軟化が勝り，振動数は振幅とともに下がる．\n(3) $E\\to E_0$ では折り返し点が不安定点 $x=0$ に近づく．$x=0$ 付近では $V\\approx E_0-\\frac{2E_0}{a^2}x^2$ なので，そこで粒子は $\\dot x\\approx\\sqrt{\\frac{2}{m}\\left(E-E_0+\\frac{2E_0x^2}{a^2}\\right)}$ と非常に遅くなり，滞在時間は $\\int dx/\\sqrt{\\epsilon+cx^2}\\sim\\ln(1/\\epsilon)$ （$\\epsilon=E_0-E$）で発散する．よって周期は $\\ln[E_0/(E_0-E)]$ に比例して対数的に発散する．"
+   }
+  ],
+  "idea": {
+   "tex": "非対称な3次項による軟化が4次項の硬化に勝つことを摂動論で示し，セパラトリクスへの接近で周期が対数発散することを議論する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $\\lambda$：-3/4\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "非線形振動",
+   "二重井戸",
+   "リンドステット法",
+   "セパラトリクス"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-06-050",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-90",
+  "level": 3,
+  "minutes": 30,
+  "theme": "一定トルクで駆動される減衰振り子の鞍点・結節点分岐",
+  "topic": "一定トルクで駆動される減衰振り子の鞍点・結節点分岐",
+  "statement": {
+   "tex": "無次元化した運動方程式\n\\[\\dot\\theta=\\omega,\\qquad\\dot\\omega=-\\frac{\\omega}{q}-\\sin\\theta+\\gamma\\qquad(q>0,\\ \\gamma\\ge0)\\]\nで表される，一定トルク $\\gamma$ で駆動された減衰振り子を考える（ジョセフソン接合の RCSJ モデルと同じ形）．\n\\begin{enumerate}\n\\item $0\\le\\gamma<1$ のとき，$0\\le\\theta<2\\pi$ にある不動点を求め，線形化により型を分類せよ．鞍点の不安定固有値 $\\kappa$ を求めよ．\n\\item $\\gamma\\to1$ で何が起こるか．このときの線形化行列の固有値を求め，分岐の名前を答えよ．\n\\item 強い過減衰 $q\\ll1$ で慣性項が無視できるとき，$\\gamma>1$ での回転運動の周期 $T$（$\\theta$ が $2\\pi$ 進む時間）を求めよ．$\\gamma\\to1^+$ で $T$ はどう発散するか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\theta_s=\\arcsin\\gamma$（安定：$q>1/(2(1-\\gamma^2)^{1/4})$ で安定渦状点，それ以下で安定結節点），$\\theta_u=\\pi-\\arcsin\\gamma$（鞍点），$\\kappa=-\\dfrac1{2q}+\\sqrt{\\dfrac1{4q^2}+\\sqrt{1-\\gamma^2}}$　(2) 2 点が $\\theta=\\pi/2$ で合体・消滅．固有値 $0,\\,-1/q$．鞍点・結節点分岐（無限周期分岐を伴う）　(3) $T=\\dfrac{2\\pi}{q\\sqrt{\\gamma^2-1}}$，$T\\propto(\\gamma-1)^{-1/2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 不動点は $\\omega=0$，$\\sin\\theta=\\gamma$：$\\theta_s=\\arcsin\\gamma$，$\\theta_u=\\pi-\\arcsin\\gamma$．線形化行列 $\\begin{pmatrix}0&1\\\\-\\cos\\theta^*&-1/q\\end{pmatrix}$，固有方程式 $\\lambda^2+\\lambda/q+\\cos\\theta^*=0$．\n\n・$\\theta_s$：$\\cos\\theta_s=\\sqrt{1-\\gamma^2}>0$ で $\\lambda=-\\frac1{2q}\\pm\\sqrt{\\frac1{4q^2}-\\sqrt{1-\\gamma^2}}$．実部は負で安定．判別式が負（$q>1/(2(1-\\gamma^2)^{1/4})$）なら安定渦状点，正なら安定結節点．\n\n・$\\theta_u$：$\\cos\\theta_u=-\\sqrt{1-\\gamma^2}<0$ で固有値の積が負なので鞍点．不安定固有値 $\\kappa=-\\frac1{2q}+\\sqrt{\\frac1{4q^2}+\\sqrt{1-\\gamma^2}}>0$，対応する固有ベクトルは $(1,\\kappa)$．\n\n(2) $\\gamma\\to1$ で $\\theta_s,\\theta_u\\to\\pi/2$ に近づき合体し，$\\gamma>1$ では不動点が消える．合体点で $\\cos\\theta^*=0$，固有値は $\\lambda=0,\\,-1/q$．1 つの固有値が 0 を通過して 2 つの不動点が対消滅する鞍点・結節点分岐．$\\gamma>1$ では振り子は回り続ける（ジョセフソン接合では電圧が発生する）．\n\n(3) $q\\ll1$ では $\\dot\\omega$ を落として $\\omega/q=\\gamma-\\sin\\theta$，すなわち $\\dot\\theta=q(\\gamma-\\sin\\theta)$．\n\\[T=\\int_0^{2\\pi}\\frac{d\\theta}{q(\\gamma-\\sin\\theta)}=\\frac{2\\pi}{q\\sqrt{\\gamma^2-1}}.\\]\n$\\gamma\\to1^+$ で $T\\simeq\\frac{2\\pi}{q\\sqrt2}(\\gamma-1)^{-1/2}$ と発散する．消えた不動点の「幽霊」付近 $\\theta\\approx\\pi/2$ で長く滞在するためで，鞍点・結節点分岐に普遍的なボトルネック則である．"
+   }
+  ],
+  "idea": {
+   "tex": "一定トルクで傾いた洗濯板ポテンシャルでは，安定点と鞍点が γ=1 で対消滅し，その直後の回転周期は (γ-1)^{-1/2} で発散する（ボトルネック）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "非線形力学",
+   "不動点",
+   "鞍点",
+   "鞍点結節点分岐",
+   "ジョセフソン接合",
+   "ボトルネック"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-06-051",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-90",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ローレンツ系の位相体積収縮とホップ分岐点",
+  "topic": "ローレンツ系の位相体積収縮とホップ分岐点",
+  "statement": {
+   "tex": "ローレンツ方程式\n\\[\\dot x=\\sigma(y-x),\\qquad\\dot y=rx-y-xz,\\qquad\\dot z=-bz+xy\\qquad(\\sigma,r,b>0)\\]\nを考える．\n\\begin{enumerate}\n\\item 位相空間内の体積 $V(t)$ の時間変化を求めよ．$\\sigma=10$，$b=8/3$ のとき，体積が $1/1000$ になるまでの時間を求めよ．\n\\item 不動点をすべて求めよ．原点が安定であるための $r$ の条件を求めよ．\n\\item $r>1$ で現れる対称な 2 つの不動点 $C_\\pm$ の線形化行列の特性多項式を求め，$C_\\pm$ が安定性を失う（純虚数の固有値が現れる）$r$ の値 $r_H$ を $\\sigma,b$ で表せ（$\\sigma>b+1$ とする）．$\\sigma=10$，$b=8/3$ での値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $V(t)=V(0)e^{-(\\sigma+1+b)t}$，$t=\\dfrac{3\\ln10}{41/3}\\approx0.506$　(2) 原点と $C_\\pm=(\\pm\\sqrt{b(r-1)},\\pm\\sqrt{b(r-1)},r-1)$（$r>1$），原点は $r<1$ で安定　(3) $\\lambda^3+(\\sigma+b+1)\\lambda^2+b(\\sigma+r)\\lambda+2b\\sigma(r-1)=0$，$r_H=\\dfrac{\\sigma(\\sigma+b+3)}{\\sigma-b-1}\\approx24.74$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 流れのダイバージェンス $\\nabla\\cdot\\boldsymbol f=\\partial_x\\dot x+\\partial_y\\dot y+\\partial_z\\dot z=-\\sigma-1-b$ は定数．リウヴィルの式 $\\dot V=\\int\\nabla\\cdot\\boldsymbol f\\,dV$ より $V(t)=V(0)e^{-(\\sigma+1+b)t}$．$\\sigma+1+b=41/3$ なので $t=\\frac{3\\ln1000}{41}=\\frac{9\\ln10}{41}\\approx0.506$．アトラクタの体積はゼロである．\n\n(2) $\\dot x=0$ より $y=x$．$\\dot z=0$ より $z=x^2/b$．$\\dot y=0$ より $x(r-1-x^2/b)=0$．よって原点と $C_\\pm$．原点での線形化：$z$ 方向は $\\lambda=-b$，$(x,y)$ ブロック $\\begin{pmatrix}-\\sigma&\\sigma\\\\r&-1\\end{pmatrix}$ はトレース $-(\\sigma+1)<0$，行列式 $\\sigma(1-r)$．$r<1$ で安定，$r>1$ で鞍点（$r=1$ でピッチフォーク分岐）．\n\n(3) $C_\\pm$ で $x=y=\\pm s$，$z=r-1$，$s^2=b(r-1)$．行列\n\\[\\begin{pmatrix}-\\sigma&\\sigma&0\\\\1&-1&\\mp s\\\\\\pm s&\\pm s&-b\\end{pmatrix}\\]\nの特性多項式は $\\lambda^3+(\\sigma+b+1)\\lambda^2+b(\\sigma+r)\\lambda+2b\\sigma(r-1)$．$\\lambda^3+a_2\\lambda^2+a_1\\lambda+a_0$ が $\\lambda=\\pm i\\Omega$ をもつ条件は $a_2a_1=a_0$：\n\\[(\\sigma+b+1)b(\\sigma+r)=2b\\sigma(r-1)\\ \\Rightarrow\\ r_H=\\frac{\\sigma(\\sigma+b+3)}{\\sigma-b-1}.\\]\n$\\sigma=10,b=8/3$ で $r_H=\\frac{10\\times47/3}{19/3}=\\frac{470}{19}\\approx24.74$．$r=28$ はこれを超えており，$C_\\pm$ はすでに不安定（亜臨界ホップ分岐）で，軌道はストレンジアトラクタへ向かう．"
+   }
+  ],
+  "idea": {
+   "tex": "ローレンツ系は位相体積を一様な率で縮め，対称不動点はラウス・フルビッツ条件 a2a1=a0 が破れる r_H で安定性を失う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ローレンツ方程式",
+   "カオス",
+   "リウヴィルの定理",
+   "ホップ分岐",
+   "線形安定性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-06-052",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-90",
+  "level": 3,
+  "minutes": 30,
+  "theme": "強制3次振動子のスケーリング則と調和平衡",
+  "topic": "強制3次振動子のスケーリング則と調和平衡",
+  "statement": {
+   "tex": "無次元化した非線形回路の方程式\n\\[\\ddot x+\\frac1q\\dot x+x^3=B\\cos(\\Omega t)\\]\nを考える（線形の復元力はない）．\n\\begin{enumerate}\n\\item 変換 $x=\\lambda X$，$t=\\tau/\\lambda$ を用いて，運動は 3 つのパラメータ $(q,B,\\Omega)$ のうち 2 つの組み合わせだけで決まることを示し，その組み合わせを求めよ．$(q,B,\\Omega)=(10,\\,8,\\,2/3)$ と同等な $\\Omega=1$ の系のパラメータを求めよ．\n\\item $B=0$，$q=\\infty$ の自由振動で，振幅 $A$ の振動の厳密な角振動数を求めよ．$\\displaystyle\\int_0^1\\frac{du}{\\sqrt{1-u^4}}\\simeq1.3110$ を用いてよい．\n\\item $x\\simeq A\\cos(\\Omega t-\\delta)$ と仮定する調和平衡法（1 次の高調波だけ残す）で，$A$ と $\\Omega$，$B$，$q$ の関係を導け．$B=0,q=\\infty$ の場合の予言を (2) と比較し，相対誤差を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $q\\Omega$ と $B/\\Omega^3$ の 2 つ；同等な系は $(q,B,\\Omega)=(20/3,\\,27,\\,1)$　(2) $\\omega=\\dfrac{\\pi}{2\\sqrt2\\times1.3110}A\\approx0.8472A$　(3) $\\left(\\dfrac34A^3-\\Omega^2A\\right)^2+\\left(\\dfrac{\\Omega A}{q}\\right)^2=B^2$；自由振動で $\\Omega=\\dfrac{\\sqrt3}{2}A\\approx0.8660A$，誤差約 $+2.2\\%$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $x=\\lambda X$，$t=\\tau/\\lambda$ を代入すると $\\frac{d}{dt}=\\lambda\\frac{d}{d\\tau}$ で\n\\[\\lambda^3X''+\\frac{\\lambda^2}{q}X'+\\lambda^3X^3=B\\cos\\Big(\\frac{\\Omega}{\\lambda}\\tau\\Big)\\ \\Rightarrow\\ X''+\\frac{1}{q\\lambda}X'+X^3=\\frac{B}{\\lambda^3}\\cos\\Big(\\frac\\Omega\\lambda\\tau\\Big).\\]\nよって $(q,B,\\Omega)\\sim(q\\lambda,B/\\lambda^3,\\Omega/\\lambda)$ は同じ運動（スケールを変えただけ）を与える．不変な組み合わせは $q\\Omega$ と $B/\\Omega^3$．$\\lambda=\\Omega=2/3$ をとると $(q\\lambda,B/\\lambda^3,1)=(20/3,\\,27,\\,1)$．分岐図を 2 次元パラメータ空間で調べれば十分であり，駆動周波数を固定してよいことが分かる．\n\n(2) エネルギー保存 $\\frac12\\dot x^2+\\frac14x^4=\\frac14A^4$ より\n\\[T=4\\int_0^A\\frac{dx}{\\sqrt{(A^4-x^4)/2}}=\\frac{4\\sqrt2}{A}\\times1.3110,\\qquad\\omega=\\frac{2\\pi}{T}=\\frac{\\pi A}{2\\sqrt2\\times1.3110}\\approx0.8472A.\\]\n振動数は振幅に比例する（(1) のスケーリングの帰結でもある）．\n\n(3) $\\cos^3\\phi=\\frac34\\cos\\phi+\\frac14\\cos3\\phi$ で $\\cos3\\phi$ を捨てる．$\\phi=\\Omega t-\\delta$ とし，$\\cos\\phi$ と $\\sin\\phi$ の係数を比較：\n\\[\\Big(\\frac34A^3-\\Omega^2A\\Big)=B\\cos\\delta,\\qquad\\frac{\\Omega A}{q}=B\\sin\\delta.\\]\n2 乗して足すと $\\left(\\frac34A^3-\\Omega^2A\\right)^2+\\left(\\frac{\\Omega A}{q}\\right)^2=B^2$．$B=0$，$q=\\infty$ では $\\Omega^2=\\frac34A^2$，$\\Omega=0.8660A$．厳密値との比 $0.8660/0.8472=1.022$ で，約 2.2\\% 過大評価．"
+   }
+  ],
+  "idea": {
+   "tex": "線形項のない 3 次振動子はスケール変換で 1 パラメータ分を消去でき，振動数は振幅に比例する．調和平衡は数 % 精度で共鳴曲線を与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "非線形振動子",
+   "ダフィング方程式",
+   "スケーリング則",
+   "調和平衡法",
+   "カオス"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-06-053",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-90",
+  "level": 3,
+  "minutes": 30,
+  "theme": "回転フープ上のビーズ：分岐と頂点越えの条件",
+  "topic": "回転フープ上のビーズ：分岐と頂点越えの条件",
+  "statement": {
+   "tex": "半径 $a$ の鉛直な円形フープが，鉛直な直径を軸として一定角速度 $\\Omega$ で回転している．フープ上を質量 $m$ のビーズが摩擦なく動く．最下点から測った角度を $\\theta$ とすると，運動方程式は\n\\[ma\\ddot\\theta=ma\\Omega^2\\sin\\theta\\cos\\theta-mg\\sin\\theta\\]\nである．$\\gamma=a\\Omega^2/g$ とおく．\n\\begin{enumerate}\n\\item 不動点を求めて安定性を分類し，$\\gamma=1$ で起こる分岐を名づけよ．$\\gamma>1$ の傾いた平衡点のまわりの微小振動の角振動数を求めよ．\n\\item この系の保存量 $h(\\theta,\\dot\\theta)$ を求め，それが力学的エネルギーではない理由を述べよ．\n\\item ビーズを最下点から初速 $\\dot\\theta_0$ で打ち出す．ビーズが最上点を越えるための $\\dot\\theta_0$ の条件を求め，それが $\\Omega$ によらないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\theta=0$（$\\gamma<1$ で安定中心，$\\gamma>1$ で鞍点），$\\theta=\\pi$（常に鞍点），$\\cos\\theta^*=1/\\gamma$（$\\gamma>1$，安定中心）．超臨界ピッチフォーク分岐．$\\omega_*=\\Omega\\sqrt{1-1/\\gamma^2}$　(2) $h=\\frac12ma^2\\dot\\theta^2-\\frac12ma^2\\Omega^2\\sin^2\\theta-mga\\cos\\theta$（ヤコビ積分）．回転を保つ外力が仕事をするため　(3) $\\dot\\theta_0>2\\sqrt{g/a}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 右辺 $=mg\\sin\\theta(\\gamma\\cos\\theta-1)$．不動点は $\\sin\\theta=0$（$\\theta=0,\\pi$）と $\\cos\\theta^*=1/\\gamma$（$\\gamma>1$ のとき 2 つ）．$F(\\theta)=\\frac ga\\sin\\theta(\\gamma\\cos\\theta-1)$ として $F'(\\theta)=\\frac ga(\\gamma\\cos2\\theta-\\cos\\theta)$．\n・$\\theta=0$：$F'=\\frac ga(\\gamma-1)$．$\\gamma<1$ で負（中心，$\\omega^2=\\frac ga(1-\\gamma)$），$\\gamma>1$ で正（鞍点）．\n・$\\theta=\\pi$：$F'=\\frac ga(\\gamma+1)>0$ で常に鞍点．\n・$\\cos\\theta^*=1/\\gamma$：$\\cos2\\theta^*=2/\\gamma^2-1$ より $F'=\\frac ga\\left(\\frac1\\gamma-\\gamma\\right)<0$，中心．$\\omega_*^2=\\frac ga\\left(\\gamma-\\frac1\\gamma\\right)=\\Omega^2\\left(1-\\frac1{\\gamma^2}\\right)$．\n$\\gamma=1$ で原点が不安定化し対称な安定点の対が生まれるので，超臨界ピッチフォーク分岐（系の $\\theta\\to-\\theta$ 対称性の自発的破れ）．\n\n(2) 運動方程式に $ma\\dot\\theta$ を掛けると $\\frac{d}{dt}\\left[\\frac12ma^2\\dot\\theta^2-\\frac12ma^2\\Omega^2\\sin^2\\theta-mga\\cos\\theta\\right]=0$．力学的エネルギーは $E=\\frac12ma^2\\dot\\theta^2+\\frac12ma^2\\Omega^2\\sin^2\\theta-mga\\cos\\theta$（回転による運動エネルギーは $+$）で，$h=E-ma^2\\Omega^2\\sin^2\\theta=E-\\Omega L_z$．ビーズが軸から離れると角運動量 $L_z$ が増え，それを供給するためにフープを駆動する外部トルクが仕事 $\\Omega\\,\\Delta L_z$ をするので $E$ は保存しない．\n\n(3) 有効ポテンシャル $U(\\theta)=-\\frac12ma^2\\Omega^2\\sin^2\\theta-mga\\cos\\theta$ の極値は (1) の不動点で，$\\cos\\theta^*=1/\\gamma$ は極小，最大値は $\\theta=\\pi$ の $U(\\pi)=mga$．$\\dot\\theta$ がどこでもゼロにならず最上点を越える条件は $h>U(\\pi)$：\n\\[\\frac12ma^2\\dot\\theta_0^2-mga>mga\\ \\Rightarrow\\ \\dot\\theta_0>2\\sqrt{g/a}.\\]\n$\\sin^2\\theta$ は最下点と最上点の両方でゼロなので，遠心ポテンシャルの寄与は相殺し，回転の速さ $\\Omega$ によらない．（ただし実験室系での速さは途中で変わる．）"
+   }
+  ],
+  "idea": {
+   "tex": "回転系ではヤコビ積分 h=E-ΩL_z が保存量で，遠心ポテンシャルは最下点と最上点でともに 0 なので頂点越えの条件は回転速度に依存しない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回転座標系",
+   "ヤコビ積分",
+   "ピッチフォーク分岐",
+   "有効ポテンシャル",
+   "相平面"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-06-054",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-90",
+  "level": 3,
+  "minutes": 30,
+  "theme": "二重リミットサイクルとフロケ乗数",
+  "topic": "二重リミットサイクルとフロケ乗数",
+  "statement": {
+   "tex": "$a>0$ として，次の振動子を考える：\n\\[\\ddot x+a\\,\\dot x\\,(x^2+\\dot x^2-1)(x^2+\\dot x^2-4)+x=0.\\]\n$w=\\dot x$，$x=r\\cos\\varphi$，$w=r\\sin\\varphi$ とおく．\n\\begin{enumerate}\n\\item $\\dot r$ を求め，$r=1$ と $r=2$ の円がともに周期解（リミットサイクル）であることを示せ．その周期を求めよ．\n\\item 原点の不動点を分類し，2 つのリミットサイクルの安定性を判定せよ．\n\\item 各リミットサイクルの非自明なフロケ乗数（1 周後に軌道からのずれが何倍になるか）を，ベクトル場の発散を 1 周積分することで求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dot r=-a\\,r\\sin^2\\varphi\\,(r^2-1)(r^2-4)$；周期はともに $2\\pi$　(2) 原点：安定（$a<1/2$ で安定渦状点，$a>1/2$ で安定結節点），$r=1$：不安定，$r=2$：安定　(3) $r=1$：$e^{6\\pi a}$，$r=2$：$e^{-24\\pi a}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dot w=-x-aw(R-1)(R-4)$（$R=x^2+w^2$）．$r\\dot r=x\\dot x+w\\dot w=xw-wx-aw^2(R-1)(R-4)$ より\n\\[\\dot r=-a\\,r\\sin^2\\varphi\\,(r^2-1)(r^2-4).\\]\n$r=1,2$ では $\\dot r=0$ で円は不変．その上で方程式は $\\ddot x+x=0$ になり，$x=r\\cos t$ が厳密解なので周期は $2\\pi$（$\\dot\\varphi=-1$）．\n\n(2) 原点で線形化すると $(R-1)(R-4)\\to4$ で $\\ddot x+4a\\dot x+x=0$．固有値 $\\lambda=-2a\\pm\\sqrt{4a^2-1}$，実部負で安定；$a<1/2$ で渦状点，$a>1/2$ で結節点．$\\dot r$ の符号：$0<r<1$ で $(r^2-1)(r^2-4)>0$ より $\\dot r\\le0$；$1<r<2$ で $\\dot r\\ge0$；$r>2$ で $\\dot r\\le0$．よって $r=1$ からは内外とも離れ（不安定），$r=2$ には両側から近づく（安定）．$r=1$ は原点の吸引領域と $r=2$ の吸引領域の境界である．\n\n(3) 2 次元自律系の周期軌道の乗数は $1$ と $\\exp\\oint\\nabla\\cdot\\boldsymbol f\\,dt$．$\\boldsymbol f=(w,\\,-x-aw(R-1)(R-4))$ で\n\\[\\nabla\\cdot\\boldsymbol f=-a\\left[(R-1)(R-4)+2w^2\\big((R-4)+(R-1)\\big)\\right].\\]\n$r=2$（$R=4$）：$\\nabla\\cdot\\boldsymbol f=-6aw^2$，$w=-2\\sin t$ で $\\oint=-24a\\int_0^{2\\pi}\\sin^2t\\,dt=-24\\pi a$．乗数 $e^{-24\\pi a}<1$（安定）．\n$r=1$（$R=1$）：$\\nabla\\cdot\\boldsymbol f=+6aw^2$，$w=-\\sin t$ で $\\oint=6\\pi a$．乗数 $e^{6\\pi a}>1$（不安定）．(2) の判定と一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "ṙ の因子が複数の円形リミットサイクルを作り，安定性が交互に入れ替わる．フロケ乗数は発散の周回積分で厳密に求まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "リミットサイクル",
+   "フロケ乗数",
+   "極座標",
+   "相平面",
+   "線形安定性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-06-055",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-90",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ロジスティック写像の2周期点とr=4の厳密解",
+  "topic": "ロジスティック写像の2周期点とr=4の厳密解",
+  "statement": {
+   "tex": "ロジスティック写像 $x_{n+1}=f(x_n)=rx_n(1-x_n)$（$0\\le x\\le1$）を考える．\n\\begin{enumerate}\n\\item $3<r$ のとき周期 2 の軌道 $\\{x_+,x_-\\}$ を求め，$x_\\pm$ が満たす 2 次方程式を書け．\n\\item 2 周期軌道の安定性乗数 $\\mu=f'(x_+)f'(x_-)$ を $r$ の多項式で表し，2 周期軌道が安定な $r$ の範囲，および超安定（$\\mu=0$）となる $r$ を求めよ．\n\\item $r=4$ では $x_n=\\sin^2(\\pi\\vartheta_n)$ と置くと $\\vartheta_{n+1}=2\\vartheta_n\\pmod1$ になることを示し，リャプノフ指数を求めよ．これを用いて，$|x_{15}-x'_{15}|\\lesssim10^{-6}$ を保つために初期値の差 $|x_0-x'_0|$ をおよそどの程度に抑える必要があるか見積もれ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $x_\\pm=\\dfrac{(r+1)\\pm\\sqrt{(r+1)(r-3)}}{2r}$，$r^2x^2-r(r+1)x+(r+1)=0$　(2) $\\mu=-r^2+2r+4$，安定 $3<r<1+\\sqrt6\\approx3.449$，超安定 $r=1+\\sqrt5\\approx3.236$　(3) $\\lambda=\\ln2$，$|x_0-x_0'|\\lesssim10^{-6}/2^{15}\\approx3\\times10^{-11}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $f(f(x))=x$ から固定点 $x=0,\\,1-1/r$ を除く．$f(f(x))-x$ を $x(rx-(r-1))$ で割ると $r^2x^2-r(r+1)x+(r+1)=0$．\n\\[x_\\pm=\\frac{(r+1)\\pm\\sqrt{(r+1)(r-3)}}{2r},\\]\n実数解は $r>3$ で存在し，$r=3$ の周期倍分岐で生まれる．\n\n(2) $f'(x)=r(1-2x)$．$x_++x_-=\\frac{r+1}{r}$，$x_+x_-=\\frac{r+1}{r^2}$ から\n\\[\\mu=r^2[1-2(x_++x_-)+4x_+x_-]=r^2-2r(r+1)+4(r+1)=-r^2+2r+4.\\]\n$r=3$ で $\\mu=1$．安定条件 $|\\mu|<1$ のうち $\\mu=-1$ となるのは $r^2-2r-5=0$ より $r=1+\\sqrt6$（次の周期倍分岐）．よって $3<r<1+\\sqrt6$．$\\mu=0$ は $r^2-2r-4=0$ より $r=1+\\sqrt5$．\n\n(3) $x_{n+1}=4\\sin^2(\\pi\\vartheta_n)\\cos^2(\\pi\\vartheta_n)=\\sin^2(2\\pi\\vartheta_n)$ なので $\\vartheta_{n+1}=2\\vartheta_n\\pmod1$（$\\sin^2$ の周期性から）．$\\vartheta$ の差は毎回 2 倍になり，リャプノフ指数は $\\lambda=\\ln2$（不変密度 $\\rho(x)=1/(\\pi\\sqrt{x(1-x)})$ で $\\langle\\ln|f'|\\rangle$ を計算しても同じ）．差は典型的に $e^{\\lambda n}=2^n$ 倍に増えるので，$|x_0-x_0'|\\lesssim10^{-6}/2^{15}\\approx3\\times10^{-11}$ が必要（倍精度でも 50 回程度の反復で予測は不能になる）．"
+   }
+  ],
+  "idea": {
+   "tex": "2 周期点の乗数は対称式から r の 2 次式で書け，周期倍分岐点と超安定点が厳密に求まる．r=4 はビットシフト写像と共役で，誤差は毎回 2 倍に拡大する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ロジスティック写像",
+   "周期倍分岐",
+   "安定性乗数",
+   "リャプノフ指数",
+   "カオス"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-06-056",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-90",
+  "level": 3,
+  "minutes": 25,
+  "theme": "二次の面積保存写像の不動点",
+  "topic": "二次の面積保存写像の不動点",
+  "statement": {
+   "tex": "パラメータ $\\alpha\\ (0<\\alpha<\\pi)$ をもつ平面の写像\n\\[ x'=x\\cos\\alpha-(y-x^2)\\sin\\alpha,\\qquad y'=x\\sin\\alpha+(y-x^2)\\cos\\alpha \\]\nを考える．\n\\begin{enumerate}\n\\item この写像が「せん断 $(x,y)\\mapsto(x,\\,y-x^2)$」と「回転」の合成であることを用いて，面積を保存することを示せ．\n\\item 不動点をすべて求め，各不動点でのヤコビ行列のトレースを求めて線形安定性（楕円型か双曲型か）を判定せよ．\n\\item $\\alpha=\\pi/2$ のとき，原点でない不動点の座標と，そこでのヤコビ行列の固有値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 両写像ともヤコビアン1 (2) 原点：$\\mathrm{tr}=2\\cos\\alpha$（楕円型）；$(2\\tan\\frac\\alpha2,\\,2\\tan^2\\frac\\alpha2)$：$\\mathrm{tr}=4-2\\cos\\alpha>2$（双曲型） (3) $(2,2)$，固有値 $2\\pm\\sqrt3$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) せん断 $S:(x,y)\\mapsto(x,y-x^2)$ のヤコビ行列は $\\begin{pmatrix}1&0\\\\-2x&1\\end{pmatrix}$ で行列式1．回転 $R_\\alpha$ の行列式も1．写像は $R_\\alpha\\circ S$ なので行列式は1で面積を保存する．具体的には $J=\\begin{pmatrix}\\cos\\alpha+2x\\sin\\alpha&-\\sin\\alpha\\\\ \\sin\\alpha-2x\\cos\\alpha&\\cos\\alpha\\end{pmatrix}$，$\\det J=1$，$\\mathrm{tr}J=2\\cos\\alpha+2x\\sin\\alpha$．\n\n(2) 不動点は $R_\\alpha S(\\boldsymbol r)=\\boldsymbol r\\iff S(\\boldsymbol r)=R_{-\\alpha}\\boldsymbol r$．$x$ 成分：$x=x\\cos\\alpha+y\\sin\\alpha$ より $y=x\\frac{1-\\cos\\alpha}{\\sin\\alpha}=x\\tan\\frac\\alpha2$．$y$ 成分：$y-x^2=-x\\sin\\alpha+y\\cos\\alpha$．代入して $x\\tan\\frac\\alpha2(1-\\cos\\alpha)+x\\sin\\alpha=x^2$，$\\tan\\frac\\alpha2(1-\\cos\\alpha)+\\sin\\alpha=\\tan\\frac\\alpha2\\cdot2$ を用いると $x^2=2x\\tan\\frac\\alpha2$．よって $x=0$（原点）または $x^*=2\\tan\\frac\\alpha2,\\ y^*=2\\tan^2\\frac\\alpha2$．\n原点：$\\mathrm{tr}=2\\cos\\alpha$，$|\\mathrm{tr}|<2$ で楕円型（固有値 $e^{\\pm i\\alpha}$）．\n$x^*$：$\\mathrm{tr}=2\\cos\\alpha+4\\tan\\frac\\alpha2\\sin\\alpha=2\\cos\\alpha+8\\sin^2\\frac\\alpha2=4-2\\cos\\alpha>2$ で，$0<\\alpha<\\pi$ のすべてで双曲型（鞍点）．\n\n(3) $\\alpha=\\pi/2$：$\\tan\\frac\\pi4=1$ より不動点 $(2,2)$．$\\mathrm{tr}=4,\\ \\det=1$ なので $\\lambda^2-4\\lambda+1=0$，$\\lambda=2\\pm\\sqrt3$．検算：$x'=-(2-4)=2,\\ y'=2$．"
+   }
+  ],
+  "idea": {
+   "tex": "面積保存写像の不動点の安定性はトレースだけで決まり，回転とせん断の合成では原点が楕円型，もう一つの不動点が常に双曲型となる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "面積保存写像",
+   "エノン写像",
+   "不動点",
+   "安定性",
+   "シンプレクティック写像"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "AM-06-010",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -1869,6 +2753,162 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-06-057",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-90",
+  "level": 4,
+  "minutes": 40,
+  "theme": "時間変化する減衰と爆発の閾値",
+  "topic": "時間変化する減衰と爆発の閾値",
+  "statement": {
+   "tex": "$0<\\epsilon\\ll1$，$\\gamma>0$，$\\kappa>0$ を $O(1)$ の定数として\n\\[ \\ddot u+u=\\epsilon\\gamma\\,\\dot u^3-\\epsilon^2\\kappa\\,t\\,\\dot u,\\qquad u(0)=a,\\quad \\dot u(0)=0 \\]\nを考える（第1項は非線形の負の減衰，第2項は時間とともに強まる線形の減衰）．\n\\begin{enumerate}\n\\item 正則展開で永年項が最初に現れるのは $\\epsilon$ の何次か．\n\\item $T=\\epsilon t$ として振幅 $R(T)$ の方程式を導き，$w=R^{-2}$ について解け．\n\\item 振幅が有限時間で発散する（平均化方程式の範囲で）か，最終的に減衰するかを分ける初期振幅の閾値 $a_c$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $O(\\epsilon)$．　(2) $R_T=\\tfrac{3\\gamma}{8}R^3-\\tfrac{\\kappa T}{2}R$，$w=e^{\\kappa T^2/2}\\Big[a^{-2}-\\tfrac{3\\gamma}{4}\\int_0^Te^{-\\kappa s^2/2}ds\\Big]$．　(3) $a_c^2=\\dfrac{4}{3\\gamma}\\sqrt{\\dfrac{2\\kappa}{\\pi}}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $u=a\\cos t+\\epsilon u_1$：$u_1''+u_1=\\gamma(-a\\sin t)^3=-\\gamma a^3(\\tfrac34\\sin t-\\tfrac14\\sin3t)$．$\\sin t$ の共鳴項があるので $O(\\epsilon)$ で $t\\sin t$ 型の永年項が出る（$\\epsilon^2\\kappa t\\dot u$ の項は $\\epsilon^2$ で効くが，$t=O(1/\\epsilon)$ では $\\epsilon\\cdot(\\epsilon t)$ となり同じ次数に入る）．\n\n(2) $\\ddot u+u=\\epsilon f$，$f=\\gamma\\dot u^3-\\kappa T\\dot u$（$\\epsilon t=T$）．$u=R\\cos\\psi$，$\\dot u=-R\\sin\\psi$ として\n\\[ R_T=-\\langle f\\sin\\psi\\rangle=\\gamma R^3\\langle\\sin^4\\psi\\rangle-\\kappa TR\\langle\\sin^2\\psi\\rangle=\\frac{3\\gamma}{8}R^3-\\frac{\\kappa T}{2}R. \\]\n（$\\langle f\\cos\\psi\\rangle=0$ で位相は一定．）$w=R^{-2}$ とすると $w_T=-2R^{-3}R_T=-\\tfrac{3\\gamma}{4}+\\kappa Tw$．積分因子 $e^{-\\kappa T^2/2}$ を用いて\n\\[ w(T)=e^{\\kappa T^2/2}\\left[\\frac{1}{a^2}-\\frac{3\\gamma}{4}\\int_0^Te^{-\\kappa s^2/2}ds\\right],\\qquad |u|^2\\simeq R^2=\\frac1w. \\]\n\n(3) $w$ が 0 に達すれば $R\\to\\infty$（有限時間での発散）．$[\\ ]$ 内は単調減少で $T\\to\\infty$ の極限は $a^{-2}-\\tfrac{3\\gamma}{4}\\sqrt{\\tfrac{\\pi}{2\\kappa}}$．これが負なら有限の $T$ で $w=0$，正なら $w\\to+\\infty$（$e^{\\kappa T^2/2}$ で）となり $R\\to0$．よって閾値は\n\\[ \\frac{1}{a_c^2}=\\frac{3\\gamma}{4}\\sqrt{\\frac{\\pi}{2\\kappa}}\\ \\Longleftrightarrow\\ a_c^2=\\frac{4}{3\\gamma}\\sqrt{\\frac{2\\kappa}{\\pi}}. \\]\n小さな $a$ では非線形な増幅が弱く，減衰が強まるのが先に効いて振幅は消える．$\\gamma<0$ なら常に減衰する．"
+   }
+  ],
+  "idea": {
+   "tex": "振幅方程式を R^{-2} について線形化すると厳密に解け，時間とともに強まる減衰と非線形増幅の競合がガウス積分で決まる初期振幅の閾値を生む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) Oε\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "多重尺度法",
+   "振幅方程式",
+   "Bernoulli型方程式",
+   "有限時間爆発",
+   "閾値"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-06-058",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-90",
+  "level": 4,
+  "minutes": 40,
+  "theme": "駆動振り子のメルニコフ法によるカオス閾値",
+  "topic": "駆動振り子のメルニコフ法によるカオス閾値",
+  "statement": {
+   "tex": "周期的に駆動された減衰振り子\n\\[\\ddot\\theta+\\varepsilon\\delta\\,\\dot\\theta+\\sin\\theta=\\varepsilon A\\cos(\\nu t)\\qquad(0<\\varepsilon\\ll1,\\ \\delta\\ge0,\\ A>0)\\]\nを考える．$\\varepsilon=0$ の系は $\\theta=\\pm\\pi$ の鞍点を結ぶ分離線（ホモクリニック軌道）をもつ．\n\\begin{enumerate}\n\\item 分離線上の解が $\\theta_0(t)=2\\arcsin(\\tanh t)$，$\\dot\\theta_0(t)=2\\,\\mathrm{sech}\\,t$ で与えられることを示せ．\n\\item メルニコフ関数\n\\[M(t_0)=\\int_{-\\infty}^{\\infty}\\dot\\theta_0(t)\\left[-\\delta\\,\\dot\\theta_0(t)+A\\cos\\nu(t+t_0)\\right]dt\\]\nを計算せよ（$\\int_{-\\infty}^\\infty\\mathrm{sech}\\,t\\cos\\nu t\\,dt=\\pi\\,\\mathrm{sech}(\\pi\\nu/2)$ を用いてよい）．安定多様体と不安定多様体が横断的に交わる（ホモクリニックなカオスの必要条件が満たされる）ための $A/\\delta$ の条件を求めよ．\n\\item 減衰がない場合（$\\delta=0$）について，どんなに小さな駆動でもカオス的な層が生じることを説明せよ．また $\\nu=0.7$，$\\varepsilon\\delta=0.1$ のとき，閾値となる駆動振幅 $\\varepsilon A$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) $M(t_0)=-8\\delta+2\\pi A\\,\\mathrm{sech}(\\pi\\nu/2)\\cos\\nu t_0$，条件 $\\dfrac A\\delta>\\dfrac4\\pi\\cosh\\dfrac{\\pi\\nu}2$　(3) $\\delta=0$ では $M$ が常に単純な零点をもつ；閾値 $\\varepsilon A\\approx0.212$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 分離線のエネルギーは鞍点と同じ：$\\frac12\\dot\\theta^2-\\cos\\theta=1$，すなわち $\\dot\\theta^2=2(1+\\cos\\theta)=4\\cos^2(\\theta/2)$．$\\theta_0=2\\arcsin(\\tanh t)$ なら $\\sin(\\theta_0/2)=\\tanh t$，$\\cos(\\theta_0/2)=\\mathrm{sech}\\,t$．$\\dot\\theta_0=\\frac{2\\,\\mathrm{sech}^2t}{\\sqrt{1-\\tanh^2t}}=2\\,\\mathrm{sech}\\,t=2\\cos(\\theta_0/2)$ で上式を満たす．$t\\to\\pm\\infty$ で $\\theta_0\\to\\pm\\pi$．\n\n(2) $\\int_{-\\infty}^\\infty4\\,\\mathrm{sech}^2t\\,dt=8$．$\\int2\\,\\mathrm{sech}\\,t\\cos\\nu(t+t_0)dt=2\\cos\\nu t_0\\int\\mathrm{sech}\\,t\\cos\\nu t\\,dt$（$\\sin$ の部分は奇関数で消える）$=2\\pi\\,\\mathrm{sech}(\\pi\\nu/2)\\cos\\nu t_0$．よって\n\\[M(t_0)=-8\\delta+2\\pi A\\,\\mathrm{sech}\\frac{\\pi\\nu}2\\cos\\nu t_0.\\]\n$M$ が $t_0$ について単純な零点をもてば多様体は横断的に交わる（スメールの馬蹄が生じる）．条件は $2\\pi A\\,\\mathrm{sech}(\\pi\\nu/2)>8\\delta$，すなわち $\\dfrac A\\delta>\\dfrac4\\pi\\cosh\\dfrac{\\pi\\nu}{2}$．\n\n(3) $\\delta=0$ では $M=2\\pi A\\,\\mathrm{sech}(\\pi\\nu/2)\\cos\\nu t_0$ が $A>0$ ならいつでも単純零点をもつ．したがって分離線の近くには必ず横断的ホモクリニック交差が生じ，薄いカオス層ができる（ただし幅は $e^{-\\pi\\nu/2}$ 程度に指数的に小さく，数値的に気付きにくい）．減衰があると閾値が生じ，$\\varepsilon A>\\varepsilon\\delta\\cdot\\frac4\\pi\\cosh\\frac{\\pi\\nu}2=0.1\\times1.2732\\times\\cosh(1.0996)=0.1\\times1.2732\\times1.668\\approx0.212$．"
+   }
+  ],
+  "idea": {
+   "tex": "メルニコフ関数は分離線に沿った摂動のエネルギー注入の平均で，減衰による損失との競合からカオス閾値が求まる．減衰ゼロなら任意の小さな駆動でホモクリニックカオスが起こる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "カオス",
+   "メルニコフ法",
+   "ホモクリニック軌道",
+   "分離線",
+   "駆動振り子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-06-059",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-90",
+  "level": 4,
+  "minutes": 35,
+  "theme": "ばねで吊るした輪の中のビーズの共鳴",
+  "topic": "ばねで吊るした輪の中のビーズの共鳴",
+  "statement": {
+   "tex": "鉛直なばね（ばね定数 $k$）で吊るされた質量 $M$，半径 $R$ の輪が，回転せずに鉛直方向にのみ動く．輪の内側を質量 $m$ のビーズが鉛直面内でなめらかに動く．輪の中心の鉛直変位を $Z$（上向き正），ビーズの位置を輪の中心から見た鉛直下向きからの角度 $\\phi$ とする．\n\\begin{enumerate}\n\\item ラグランジアンを書き，静止つり合いまわりで線形化すると $Z$ と $\\phi$ の振動が分離することを示し，2つの角振動数を求めよ．\n\\item ビーズの運動方程式が厳密に $\\ddot\\phi+\\dfrac{g+\\ddot Z}{R}\\sin\\phi=0$ となることを示せ．\n\\item $M\\gg m$ とし，輪が $Z=Z_e+Z_0\\cos\\Omega t$（$Z_0\\ll R$）で振動するとする．$\\Omega=2\\sqrt{g/R}$ のとき，小さな $\\phi$ が指数関数的に増大することを示し，その増大率を $Z_0/R$ の1次で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_Z=\\sqrt{k/(M+m)}$，$\\omega_\\phi=\\sqrt{g/R}$．　(2) 証明（解説参照）．　(3) 増大率 $\\mu=\\sqrt{\\dfrac gR}\\,\\dfrac{Z_0}{R}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ビーズの位置 $(R\\sin\\phi,\\,Z-R\\cos\\phi)$．$Z$ はばねの自然長位置から測る．\n\\[ L=\\tfrac12(M+m)\\dot Z^2+mR\\sin\\phi\\,\\dot Z\\dot\\phi+\\tfrac12mR^2\\dot\\phi^2-\\tfrac12kZ^2-(M+m)gZ+mgR\\cos\\phi . \\]\nつり合い $Z_e=-(M+m)g/k,\\ \\phi=0$．交差項 $mR\\sin\\phi\\dot Z\\dot\\phi$ は小さい量の3次なので2次の近似で消え，$\\omega_Z^2=k/(M+m)$，$\\omega_\\phi^2=g/R$．\n\n(2) $\\phi$ のEL方程式：$\\frac{d}{dt}(mR^2\\dot\\phi+mR\\sin\\phi\\dot Z)=mR\\cos\\phi\\dot\\phi\\dot Z-mgR\\sin\\phi$．左辺 $=mR^2\\ddot\\phi+mR\\cos\\phi\\dot\\phi\\dot Z+mR\\sin\\phi\\ddot Z$．整理して $\\ddot\\phi+\\frac{g+\\ddot Z}{R}\\sin\\phi=0$（支点の加速度が実効重力に加わる）．\n\n(3) $\\ddot Z=-\\Omega^2Z_0\\cos\\Omega t$．$\\omega_0=\\sqrt{g/R}$，$\\Omega=2\\omega_0$ として線形化：\n\\[ \\ddot\\phi+\\omega_0^2(1+h\\cos2\\omega_0t)\\phi=0,\\qquad h=-\\frac{\\Omega^2Z_0}{g}=-\\frac{4Z_0}{R}. \\]\n$\\phi=A(t)\\cos\\omega_0t+B(t)\\sin\\omega_0t$（$A,B$ は緩やか）を代入し，$\\ddot A,\\ddot B$ と非共鳴項（$3\\omega_0$）を落とすと\n\\[ -2\\omega_0\\dot A\\sin\\omega_0t+2\\omega_0\\dot B\\cos\\omega_0t+\\frac{\\omega_0^2h}{2}(A\\cos\\omega_0t-B\\sin\\omega_0t)=0 , \\]\n$\\dot A=-\\frac{\\omega_0h}{4}B,\\ \\dot B=-\\frac{\\omega_0h}{4}A$．解は $e^{\\pm|h|\\omega_0t/4}$ なので増大率 $\\mu=|h|\\omega_0/4=\\omega_0Z_0/R$．"
+   }
+  ],
+  "idea": {
+   "tex": "線形では分離する2自由度が非線形結合で支点加振となり，振動数比2:1でパラメータ共鳴（マシュー不安定）を起こす．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "パラメータ共鳴",
+   "マシュー方程式",
+   "非線形結合",
+   "振り子",
+   "平均化法"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
    "origin": "derived",
    "rights": "unverified"
   },

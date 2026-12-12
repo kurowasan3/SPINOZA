@@ -153,6 +153,360 @@
   }
  },
  {
+  "id": "QM-10-019",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 1,
+  "minutes": 20,
+  "theme": "純度・階数・ブロッホベクトルの関係",
+  "topic": "純度・階数・ブロッホベクトルの関係",
+  "statement": {
+   "tex": "有限次元の密度行列 $\\rho$（$\\rho\\ge0$，${\\rm tr}\\rho=1$）を考える．\n\\begin{enumerate}\n\\item ${\\rm tr}\\rho^2\\le1$ を示し，等号が成り立つのは $\\rho$ が純粋状態 $|\\psi\\rangle\\langle\\psi|$ のときに限ることを示せ．\n\\item $\\rho$ の階数が $r$ のとき ${\\rm tr}\\rho^2\\ge1/r$ を示し，等号条件を答えよ．\n\\item 2準位系で $\\rho=\\frac12(I+\\boldsymbol a\\cdot\\boldsymbol\\sigma)$ と書く．${\\rm tr}\\rho^2$ を $|\\boldsymbol a|$ で表し，${\\rm tr}\\rho^3=\\frac12(3\\,{\\rm tr}\\rho^2-1)$ が成り立つことを示せ．${\\rm tr}\\rho^2=0.745$ のとき $|\\boldsymbol a|$ と ${\\rm tr}\\rho^3$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) 証明（解説参照）．等号は $\\rho$ が階数 $r$ の射影演算子の $1/r$ 倍のとき．　(3) ${\\rm tr}\\rho^2=(1+|\\boldsymbol a|^2)/2$，$|\\boldsymbol a|=0.7$，${\\rm tr}\\rho^3=0.6175$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$\\rho$ はエルミートで固有値 $\\lambda_i\\ge0$，$\\sum\\lambda_i=1$．\n(1) ${\\rm tr}\\rho^2=\\sum\\lambda_i^2\\le\\sum\\lambda_i\\cdot\\max\\lambda=\\max\\lambda\\le1$．等号には $\\max\\lambda=1$ が必要で，そのとき他の固有値は 0．よって $\\rho=|\\psi\\rangle\\langle\\psi|$（$|\\psi\\rangle$ は固有値1の固有ベクトル）．逆に純粋状態なら $\\rho^2=\\rho$ で ${\\rm tr}\\rho^2=1$．\n(2) 非零の固有値 $r$ 個に対しコーシー–シュワルツ不等式 $\\bigl(\\sum_{i=1}^r\\lambda_i\\bigr)^2\\le r\\sum_{i=1}^r\\lambda_i^2$ より ${\\rm tr}\\rho^2\\ge1/r$．等号は $\\lambda_1=\\dots=\\lambda_r=1/r$，すなわち $\\rho=P_r/r$（$P_r$ は階数 $r$ の射影）．\n(3) 固有値は $(1\\pm|\\boldsymbol a|)/2$．\n\\[ {\\rm tr}\\rho^2=\\frac{(1+a)^2+(1-a)^2}{4}=\\frac{1+a^2}2,\\qquad{\\rm tr}\\rho^3=\\frac{(1+a)^3+(1-a)^3}{8}=\\frac{1+3a^2}4. \\]\n$\\frac12(3{\\rm tr}\\rho^2-1)=\\frac12\\bigl(\\frac{3+3a^2}2-1\\bigr)=\\frac{1+3a^2}4$ で一致．2準位では独立な不変量が1つしかないことの表れ．\n${\\rm tr}\\rho^2=0.745$ なら $a^2=0.49$，$|\\boldsymbol a|=0.7$，${\\rm tr}\\rho^3=(3\\times0.745-1)/2=0.6175$．"
+   }
+  ],
+  "idea": {
+   "tex": "純度 ${\\rm tr}\\rho^2$ は固有値分布の偏りを測り，上限1が純粋状態，下限 $1/r$ が階数 $r$ の一様混合に対応する．2準位系では全ての不変量がブロッホベクトルの長さで決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "密度行列",
+   "純粋状態",
+   "純度",
+   "ブロッホベクトル",
+   "コーシー-シュワルツ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-020",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 1,
+  "minutes": 20,
+  "theme": "実回転 R_θ をベル状態に作用させる：不変になる状態と回る状態",
+  "topic": "実回転 R_θ をベル状態に作用させる：不変になる状態と回る状態",
+  "statement": {
+   "tex": "$R_\\theta=\\begin{pmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{pmatrix}$，$|\\Phi^+\\rangle=\\frac{|00\\rangle+|11\\rangle}{\\sqrt2}$，$|\\Psi^-\\rangle=\\frac{|01\\rangle-|10\\rangle}{\\sqrt2}$ とする．\n\\begin{enumerate}\n\\item $(R_\\theta\\otimes I)|\\Phi^+\\rangle$ を $|\\Phi^+\\rangle$ と $|\\Psi^-\\rangle$ で表せ．\n\\item $(R_\\theta\\otimes R_\\theta)|\\Phi^+\\rangle$ と $(R_\\theta\\otimes R_\\theta)|\\Psi^-\\rangle$ を求めよ．\n\\item 恒等式 $(A\\otimes B)|\\Phi^+\\rangle=(AB^T\\otimes I)|\\Phi^+\\rangle$ を使って (2) を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\cos\\theta|\\Phi^+\\rangle-\\sin\\theta|\\Psi^-\\rangle$　(2) どちらも不変　(3) $R_\\theta R_\\theta^T=I$；$|\\Psi^-\\rangle$ は $\\det R=1$ により不変"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $R|0\\rangle=\\cos\\theta|0\\rangle+\\sin\\theta|1\\rangle$，$R|1\\rangle=-\\sin\\theta|0\\rangle+\\cos\\theta|1\\rangle$．\n\n(3) $|\\Psi^-\\rangle$ は $U\\otimes U$ で $\\det U$ 倍になる（1重項）．"
+   }
+  ],
+  "idea": {
+   "tex": "ベル状態の変換は1つの量子ビットへの変換に移せる．原題の個別の計算を，恒等式による統一的な理解にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "量子ビット",
+   "ベル状態",
+   "ユニタリ変換",
+   "テンソル積"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 1,
+  "minutes": 20,
+  "theme": "2量子ビット状態が積状態か：係数行列の行列式による判定",
+  "topic": "2量子ビット状態が積状態か：係数行列の行列式による判定",
+  "statement": {
+   "tex": "$|\\psi\\rangle=\\sum a_{ij}|ij\\rangle$ が積状態であることと $a_{00}a_{11}-a_{01}a_{10}=0$ は同値である．\n\\begin{enumerate}\n\\item $\\frac12(|00\\rangle+i|01\\rangle+i|10\\rangle-|11\\rangle)$ を判定し，積状態なら分解せよ．\n\\item $\\frac1{\\sqrt3}(|00\\rangle+|01\\rangle+|10\\rangle)$ を判定せよ．\n\\item 判定法の理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 積状態：$\\frac{|0\\rangle+i|1\\rangle}{\\sqrt2}\\otimes\\frac{|0\\rangle+i|1\\rangle}{\\sqrt2}$　(2) 行列式 $-\\frac13\\neq0$ でもつれている　(3) 積状態の係数行列は階数1"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $-\\frac14-\\frac{i^2}4=0$．"
+   }
+  ],
+  "idea": {
+   "tex": "積状態の判定は係数行列の階数で決まる．原題の個別の分解を，一般的な判定法にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "もつれ",
+   "積状態",
+   "シュミット分解"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-022",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 1,
+  "minutes": 20,
+  "theme": "W 状態に |111⟩ を加えた状態の部分測定",
+  "topic": "W 状態に |111⟩ を加えた状態の部分測定",
+  "statement": {
+   "tex": "$|\\psi\\rangle=\\frac12(|100\\rangle+|010\\rangle+|001\\rangle+|111\\rangle)$ とする．\n\\begin{enumerate}\n\\item 第1量子ビットを測定したときの確率と残りの状態を求めよ．\n\\item 第1と第3量子ビットを測定したときの確率と残りの状態を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0$：$\\frac12$，$\\frac{|10\\rangle+|01\\rangle}{\\sqrt2}$；$1$：$\\frac12$，$\\frac{|00\\rangle+|11\\rangle}{\\sqrt2}$　(2) $00$：$\\frac14$，$|1\\rangle$；$01$：$\\frac14$，$|0\\rangle$；$10$：$\\frac14$，$|0\\rangle$；$11$：$\\frac14$，$|1\\rangle$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 各項がちょうど1つずつ対応．"
+   }
+  ],
+  "idea": {
+   "tex": "部分測定の後の状態は残りの係数を規格化して得る．原題の W 状態に1項加え，測定でベル状態が現れる例にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "部分測定",
+   "射影",
+   "W状態"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-023",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 1,
+  "minutes": 20,
+  "theme": "e^{−iθX} と cosθ X + sinθ Y のブロッホ球上の回転",
+  "topic": "e^{−iθX} と cosθ X + sinθ Y のブロッホ球上の回転",
+  "statement": {
+   "tex": "1量子ビットのユニタリはブロッホ球の回転である．\n\\begin{enumerate}\n\\item $U=\\begin{pmatrix}\\cos\\theta&-i\\sin\\theta\\\\-i\\sin\\theta&\\cos\\theta\\end{pmatrix}$ の回転軸と角度を求めよ．\n\\item $U=\\cos\\theta\\,X+\\sin\\theta\\,Y$ の回転軸と角度を求めよ．\n\\item 一般に $U=e^{i\\alpha}(\\cos\\frac\\phi2I-i\\sin\\frac\\phi2\\,\\boldsymbol n\\cdot\\boldsymbol\\sigma)$ が軸 $\\boldsymbol n$ まわりの角度 $\\phi$ の回転であることを用いて，(2) を確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $x$ 軸まわりに $2\\theta$　(2) 軸 $(\\cos\\theta,\\sin\\theta,0)$ まわりに $\\pi$　(3) $-i(\\boldsymbol n\\cdot\\boldsymbol\\sigma)=e^{-i\\pi/2}\\boldsymbol n\\cdot\\boldsymbol\\sigma$ と比べ $\\phi=\\pi$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $U=e^{-i\\theta X}$．"
+   }
+  ],
+  "idea": {
+   "tex": "ユニタリの回転軸と角度はパウリ展開から読める．原題の実行列の例を，複素の例に変えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ブロッホ球",
+   "回転",
+   "パウリ行列",
+   "ユニタリ"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-024",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 1,
+  "minutes": 20,
+  "theme": "純粋度 tr ρ² の範囲と3準位の混合状態",
+  "topic": "純粋度 tr ρ² の範囲と3準位の混合状態",
+  "statement": {
+   "tex": "$d$ 次元の密度行列 $\\rho$ を考える．\n\\begin{enumerate}\n\\item $\\frac1d\\leqq\\mathrm{tr}\\rho^2\\leqq1$ を示し，等号の条件を述べよ．\n\\item $\\rho=\\mathrm{diag}(\\frac12,\\frac13,\\frac16)$ の純粋度を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 固有値 $p_i$ で $\\sum p_i^2$；上限は純粋状態，下限は $\\rho=I/d$　(2) $\\frac7{18}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) コーシー＝シュワルツで $\\sum p_i^2\\geqq\\frac1d(\\sum p_i)^2$，$p_i^2\\leqq p_i$．\n\n(2) $\\frac14+\\frac19+\\frac1{36}$．"
+   }
+  ],
+  "idea": {
+   "tex": "純粋度は混合の度合いを測る．原題の純粋状態の特徴づけに，下限と具体例を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 7/18"
+  },
+  "methods": [],
+  "tags": [
+   "密度行列",
+   "純粋度",
+   "混合状態"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-025",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 1,
+  "minutes": 20,
+  "theme": "遅延測定の原理：古典制御の X と CNOT＋最後の測定",
+  "topic": "遅延測定の原理：古典制御の X と CNOT＋最後の測定",
+  "statement": {
+   "tex": "第1量子ビットを途中で測り，結果が1なら第2量子ビットに $U$ をかける回路を考える．\n\\begin{enumerate}\n\\item 制御 $U$ をかけてから最後に第1量子ビットを測る回路と，結果の確率が同じであることを示せ．\n\\item 量子テレポーテーションの補正にこの原理を使うとどうなるか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) どちらも $\\sum_m|\\langle m|\\cdot\\rangle|^2$ の分岐で，測定された量子ビットはその後使われない　(2) 古典通信の補正を制御 X・制御 Z に置きかえ，測定を最後に回せる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $C\\text{-}U=|0\\rangle\\langle0|\\otimes I+|1\\rangle\\langle1|\\otimes U$ で分岐ごとに同じ状態．"
+   }
+  ],
+  "idea": {
+   "tex": "途中の測定は量子制御に置きかえられ，回路の解析が簡単になる．原題の証明に応用例を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "遅延測定",
+   "量子回路",
+   "制御ゲート"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "QM-10-004",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -463,6 +817,1833 @@
   }
  },
  {
+  "id": "QM-10-026",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ZZ相互作用によるエンタングルメント生成",
+  "topic": "ZZ相互作用によるエンタングルメント生成",
+  "statement": {
+   "tex": "2 つのスピン $1/2$ がハミルトニアン $H=\\hbar\\omega\\,\\sigma_3\\otimes\\sigma_3$ で相互作用する．初期状態を $|x;+\\rangle\\otimes|x;+\\rangle$（$|x;\\pm\\rangle=(|+\\rangle\\pm|-\\rangle)/\\sqrt2$）とする．\n\\begin{enumerate}\n\\item 時刻 $t$ の状態 $|\\psi(t)\\rangle$ を $|{\\pm}{\\pm}\\rangle$ 基底で書け．\n\\item スピン 1 の縮約密度行列 $\\rho_1(t)$ を求め，エンタングルメント・エントロピー $S(t)=-\\mathrm{tr}\\,\\rho_1\\ln\\rho_1$ とコンカレンス $C=2|\\psi_{++}\\psi_{--}-\\psi_{+-}\\psi_{-+}|$ を $\\omega t$ で表せ．\n\\item 最初に最大エンタングル状態になる時刻と，$t>0$ で最初に再び積状態になる時刻を求め，後者のときの状態を具体的に書け．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $|\\psi(t)\\rangle=\\frac12\\sum_{s_1,s_2=\\pm1}e^{-i\\omega ts_1s_2}|s_1s_2\\rangle$　(2) $\\rho_1=\\frac12(\\mathbb{1}+\\cos2\\omega t\\,\\sigma_1)$，$S=-\\cos^2\\omega t\\ln\\cos^2\\omega t-\\sin^2\\omega t\\ln\\sin^2\\omega t$，$C=|\\sin2\\omega t|$　(3) 最大：$t=\\pi/4\\omega$（$S=\\ln2$）；積状態：$t=\\pi/2\\omega$，$|\\psi\\rangle=-i|x;-\\rangle\\otimes|x;-\\rangle$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $|x;+\\rangle|x;+\\rangle=\\frac12\\sum|s_1s_2\\rangle$ で，$H$ は $|s_1s_2\\rangle$ に固有値 $\\hbar\\omega s_1s_2$ を与えるので $|\\psi(t)\\rangle=\\frac12\\sum e^{-i\\theta s_1s_2}|s_1s_2\\rangle$（$\\theta=\\omega t$）．すなわち $\\frac12[e^{-i\\theta}(|{+}{+}\\rangle+|{-}{-}\\rangle)+e^{i\\theta}(|{+}{-}\\rangle+|{-}{+}\\rangle)]$．\n\n(2) 係数行列 $M=\\frac12\\begin{pmatrix}e^{-i\\theta}&e^{i\\theta}\\\\e^{i\\theta}&e^{-i\\theta}\\end{pmatrix}$ に対し $\\rho_1=MM^\\dagger=\\frac14\\begin{pmatrix}2&2\\cos2\\theta\\\\2\\cos2\\theta&2\\end{pmatrix}=\\frac12(\\mathbb{1}+\\cos2\\theta\\,\\sigma_1)$．固有値 $\\frac{1\\pm\\cos2\\theta}{2}=\\cos^2\\theta,\\sin^2\\theta$ より $S=-\\cos^2\\theta\\ln\\cos^2\\theta-\\sin^2\\theta\\ln\\sin^2\\theta$．\n$C=2\\cdot\\frac14|e^{-2i\\theta}-e^{2i\\theta}|=|\\sin2\\theta|$．\n\n(3) $\\rho_1\\propto\\mathbb{1}$（$\\cos2\\theta=0$）で最大エンタングル：最初は $\\theta=\\pi/4$，$S=\\ln2$，$C=1$．積状態は $\\rho_1$ が純粋（$|\\cos2\\theta|=1$）：$t>0$ で最初は $\\theta=\\pi/2$．このとき $e^{-i\\frac\\pi2s_1s_2}=-is_1s_2$ なので $|\\psi\\rangle=-\\frac i2\\sum s_1s_2|s_1s_2\\rangle=-i\\left(\\frac{|+\\rangle-|-\\rangle}{\\sqrt2}\\right)\\otimes\\left(\\frac{|+\\rangle-|-\\rangle}{\\sqrt2}\\right)=-i|x;-\\rangle|x;-\\rangle$．（$\\rho_1=\\frac12(\\mathbb{1}-\\sigma_1)$ と整合．）"
+   }
+  ],
+  "idea": {
+   "tex": "$\\sigma_3\\otimes\\sigma_3$ 型相互作用が位相 $e^{-i\\omega ts_1s_2}$ だけでエンタングルメントを周期的に生成・消滅させ，半周期で両スピンを反転した積状態に戻ることを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "エンタングルメント",
+   "テンソル積",
+   "縮約密度行列",
+   "コンカレンス",
+   "2量子ビット"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-027",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "複数解のグローバー探索",
+  "topic": "複数解のグローバー探索",
+  "statement": {
+   "tex": "3量子ビット（$N=8$）の計算基底 $|0\\rangle,\\dots,|7\\rangle$ の中に，条件を満たす「当たり」が $M$ 個ある．$|s\\rangle=\\frac{1}{\\sqrt8}\\sum_{a=0}^7|a\\rangle$ から出発し，オラクル $O=(-1)^{f}$（当たりの符号だけを反転）と拡散演算子 $U_s=2|s\\rangle\\langle s|-1$ の積 $G=U_sO$ を $k$ 回作用させてから測定する．\n\\begin{enumerate}\n\\item 当たりの一様重ね合わせ $|w\\rangle$ とそれ以外の一様重ね合わせ $|r\\rangle$ を用いて，$G$ が2次元平面内の回転であることを示し，$k$ 回後に当たりを得る確率を $\\sin\\theta=\\sqrt{M/N}$ で表せ．\n\\item $M=2$ のとき，$k=1$ と $k=2$ の成功確率を求めよ．\n\\item $M=1$ と $M=3$ のそれぞれについて，$k\\le3$ の範囲で成功確率が最大になる $k$ とその値を求めよ．「当たりが多いほど少ない反復でよい」という直感が成り立たない例になっていることを説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P_k=\\sin^2\\big((2k+1)\\theta\\big)$\n(2) $k=1$ で $1$（確実），$k=2$ で $1/4$．\n(3) $M=1$：$k=2$ で $121/128\\simeq0.945$．$M=3$：$k=3$ で $507/512\\simeq0.990$（$k=1$ では $27/32\\simeq0.844$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $|s\\rangle=\\sin\\theta|w\\rangle+\\cos\\theta|r\\rangle$，$\\sin\\theta=\\sqrt{M/N}$．$O$ は $|w\\rangle\\to-|w\\rangle$，$|r\\rangle\\to|r\\rangle$ で，$|r\\rangle$ 軸に関する鏡映．$U_s$ は $|s\\rangle$ 軸に関する鏡映．2つの鏡映の積は，軸のなす角 $\\theta$ の2倍，$2\\theta$ の回転である．$|s\\rangle$ は $|r\\rangle$ から角 $\\theta$ の位置にあるので，$G^k|s\\rangle=\\sin((2k+1)\\theta)|w\\rangle+\\cos((2k+1)\\theta)|r\\rangle$ となり，$P_k=\\sin^2((2k+1)\\theta)$．\n\n(2) $M=2$：$\\sin\\theta=1/2$，$\\theta=30^\\circ$．$k=1$：$\\sin^290^\\circ=1$．$k=2$：$\\sin^2150^\\circ=1/4$．1回の反復で確実に当たりが得られ，回しすぎると逆に悪くなる．\n\n(3) $M=1$：$\\sin^2\\theta=1/8$，$\\theta=20.70^\\circ$．$P_1=\\sin^2(3\\theta)=25/32$，$P_2=\\sin^2(5\\theta)=121/128=0.945$，$P_3=0.330$．最適は $k=2$．\n$M=3$：$\\sin^2\\theta=3/8$，$\\theta=37.76^\\circ$．$3\\theta=113.3^\\circ$ で $P_1=27/32=0.844$，$5\\theta=188.8^\\circ$ で $P_2=3/128=0.023$，$7\\theta=264.3^\\circ$ で $P_3=507/512=0.990$．最大は $k=3$．\n（分数は $\\cos2\\theta=1-2\\sin^2\\theta$ と倍角公式から厳密に得られる．たとえば $M=3$ で $\\cos2\\theta=1/4$ を使う．）\n回転角 $2\\theta$ が大きいと，$90^\\circ$ を「飛び越えて」しまい，$(2k+1)\\theta$ が $90^\\circ$ の奇数倍に近づく別の $k$ を探す必要がある．$M=3$ では1回の反復で 84% だが，3回で 99% になり，当たりが多いからといって反復回数が少なくて済むとは限らない．"
+   }
+  ],
+  "idea": {
+   "tex": "グローバー反復は2つの鏡映の積として角度 2θ の回転になり，成功確率は (2k+1)θ が 90° にどれだけ近いかで決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "グローバーのアルゴリズム",
+   "量子探索",
+   "振幅増幅",
+   "量子計算"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-028",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "qudit上の位相キックバック",
+  "topic": "qudit上の位相キックバック",
+  "statement": {
+   "tex": "$N$ 準位系（qudit）の標的レジスタ $|y\\rangle$（$y\\in\\mathbb Z_N$）と制御レジスタ $|x\\rangle$ からなる系に，関数 $f:x\\mapsto f(x)\\in\\mathbb Z_N$ のオラクル $U_f|x\\rangle|y\\rangle=|x\\rangle|y+f(x)\\bmod N\\rangle$ を作用させる．フーリエ状態を $|\\tilde k\\rangle=N^{-1/2}\\sum_{y=0}^{N-1}e^{2\\pi iky/N}|y\\rangle$ とする．\n\\begin{enumerate}\n\\item 任意の $|\\psi\\rangle$ に対し $U_f(|\\psi\\rangle|\\tilde k\\rangle)=(V_k|\\psi\\rangle)|\\tilde k\\rangle$ となる対角ユニタリ $V_k$ を求めよ．\n\\item $N=2$ のとき $k=0,1$ の $V_k$ はそれぞれ何か．$|\\tilde 0\\rangle,|\\tilde1\\rangle$ は何の状態か．\n\\item $N=3$，$x\\in\\{0,1\\}$ とする．制御量子ビットを $|+\\rangle=(|0\\rangle+|1\\rangle)/\\sqrt2$，標的を $|\\tilde1\\rangle$ に用意し $U_f$ を1回作用させた後，制御ビットを $\\{|+\\rangle,|-\\rangle\\}$ 基底で測定する．$|+\\rangle$ を得る確率を $d=f(1)-f(0)\\bmod3$ の関数として求めよ．また制御ビットに対するどんな測定でも1回のクエリで $d$ を確実に決めることはできないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $V_k=\\sum_xe^{-2\\pi ikf(x)/N}|x\\rangle\\langle x|$．　(2) $k=0$：$V_0=I$（$|\\tilde0\\rangle=|+\\rangle$），$k=1$：$V_1=\\sum_x(-1)^{f(x)}|x\\rangle\\langle x|$（$|\\tilde1\\rangle=|-\\rangle$）．　(3) $P(+)=\\cos^2(\\pi d/3)$，すなわち $d=0$ で $1$，$d=1,2$ で $1/4$．3つの終状態は互いに直交しない（重なり $1/2$）ので確実な判別は不可能．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) シフト $S_a|y\\rangle=|y+a\\rangle$ について $S_a|\\tilde k\\rangle=N^{-1/2}\\sum_ye^{2\\pi iky/N}|y+a\\rangle=N^{-1/2}\\sum_{y'}e^{2\\pi ik(y'-a)/N}|y'\\rangle=e^{-2\\pi ika/N}|\\tilde k\\rangle$．$U_f$ は $|x\\rangle$ ごとに $S_{f(x)}$ を作用させるので $U_f|x\\rangle|\\tilde k\\rangle=e^{-2\\pi ikf(x)/N}|x\\rangle|\\tilde k\\rangle$．線形性から $V_k=\\sum_xe^{-2\\pi ikf(x)/N}|x\\rangle\\langle x|$（標的は変化せず，位相だけが制御側に「蹴り返される」）．\n(2) $N=2$：$|\\tilde0\\rangle=(|0\\rangle+|1\\rangle)/\\sqrt2=|+\\rangle$，$|\\tilde1\\rangle=(|0\\rangle-|1\\rangle)/\\sqrt2=|-\\rangle$．$V_0=I$，$V_1=\\sum_x(-1)^{f(x)}|x\\rangle\\langle x|$（符号オラクル）．\n(3) $\\omega=e^{-2\\pi i/3}$ とすると制御ビットは $\\frac1{\\sqrt2}(\\omega^{f(0)}|0\\rangle+\\omega^{f(1)}|1\\rangle)\\propto\\frac1{\\sqrt2}(|0\\rangle+\\omega^d|1\\rangle)$．$P(+)=|\\frac{1+\\omega^d}{2}|^2=\\frac{1+\\cos(2\\pi d/3)}{2}=\\cos^2\\frac{\\pi d}3$．$d=0$：$1$，$d=1,2$：$1/4$（$d=1$ と $2$ はこの測定では区別できない）．3状態 $|\\chi_d\\rangle=(|0\\rangle+\\omega^d|1\\rangle)/\\sqrt2$ の重なりは $|\\langle\\chi_d|\\chi_{d'}\\rangle|=|1+\\omega^{d'-d}|/2=1/2\\neq0$（$d\\ne d'$）．確実な判別には互いに直交する状態が必要（そもそも2次元空間に互いに直交する3状態は存在しない）ので，どの測定でも不可能．"
+   }
+  ],
+  "idea": {
+   "tex": "位相キックバックは標的をシフト演算子の固有状態（フーリエ状態）に置くことで qudit に一般化され，得られる位相は ω^{kf(x)} となる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "位相キックバック",
+   "量子オラクル",
+   "量子フーリエ変換",
+   "qudit",
+   "状態判別"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-029",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "Schmidt分解と重なり積分による絡み合い",
+  "topic": "Schmidt分解と重なり積分による絡み合い",
+  "statement": {
+   "tex": "2つのスピン $\\frac12$ に対し，$|0\\rangle,|1\\rangle$ を $\\sigma_z$ の固有状態，$|\\theta\\rangle=\\cos\\frac\\theta2|0\\rangle+\\sin\\frac\\theta2|1\\rangle\\ (0\\le\\theta\\le\\pi)$ とし，\n\\[ |\\psi_\\theta\\rangle=\\frac1{\\sqrt2}\\big(|0\\rangle\\otimes|\\theta\\rangle+|1\\rangle\\otimes|0\\rangle\\big) \\]\nを考える．\n\\begin{enumerate}\n\\item $|\\psi_\\theta\\rangle$ の Schmidt 分解（Schmidt 係数と両側の Schmidt 基底）を求めよ．\n\\item 共起度 $C=2\\sqrt{\\lambda_+\\lambda_-}$（$\\lambda_\\pm$ は Schmidt 係数の2乗）を $\\theta$ で表し，絡み合いが最大になる $\\theta$ を求めよ．\n\\item $\\theta=\\pi/2$ と，$C=1/2$ となる $\\theta$ について，絡み合いエントロピー $S=-\\sum\\lambda\\ln\\lambda$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $|\\psi_\\theta\\rangle=\\sqrt{\\lambda_+}|+\\rangle|u_+\\rangle+\\sqrt{\\lambda_-}|-\\rangle|u_-\\rangle$，$\\lambda_\\pm=\\frac{1\\pm\\cos(\\theta/2)}2$，$|\\pm\\rangle=\\frac{|0\\rangle\\pm|1\\rangle}{\\sqrt2}$，$|u_\\pm\\rangle=\\frac{|\\theta\\rangle\\pm|0\\rangle}{\\sqrt{2(1\\pm\\cos(\\theta/2))}}$．\n(2) $C=\\sin(\\theta/2)$，最大は $\\theta=\\pi$（$C=1$）．\n(3) $\\theta=\\pi/2$：$S\\approx0.4165$；$C=1/2$ は $\\theta=\\pi/3$ で $S\\approx0.2458$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $|0\\rangle=\\frac{|+\\rangle+|-\\rangle}{\\sqrt2}$，$|1\\rangle=\\frac{|+\\rangle-|-\\rangle}{\\sqrt2}$ を代入すると\n\\[ |\\psi_\\theta\\rangle=\\frac12|+\\rangle\\big(|\\theta\\rangle+|0\\rangle\\big)+\\frac12|-\\rangle\\big(|\\theta\\rangle-|0\\rangle\\big). \\]\n$c=\\langle0|\\theta\\rangle=\\cos\\frac\\theta2$（実数）とおくと $\\big\\||\\theta\\rangle\\pm|0\\rangle\\big\\|^2=2(1\\pm c)$ で，$(\\langle\\theta|+\\langle0|)(|\\theta\\rangle-|0\\rangle)=1-c+c-1=0$ より両者は直交．よって $|u_\\pm\\rangle=(|\\theta\\rangle\\pm|0\\rangle)/\\sqrt{2(1\\pm c)}$ が第2スピンの正規直交基底，係数は $\\frac12\\sqrt{2(1\\pm c)}=\\sqrt{\\lambda_\\pm}$，$\\lambda_\\pm=\\frac{1\\pm c}2$．これが Schmidt 分解（第1スピンの基底は $\\theta$ によらず $|\\pm\\rangle$）．検算：$\\rho_1=\\frac12\\begin{pmatrix}1&c\\\\c&1\\end{pmatrix}$ の固有値は $\\frac{1\\pm c}{2}$．\n(2) $C=2\\sqrt{\\lambda_+\\lambda_-}=\\sqrt{1-c^2}=\\sin\\frac\\theta2$．$\\theta=\\pi$ で $|\\theta\\rangle=|1\\rangle$，$|\\psi\\rangle=(|01\\rangle+|10\\rangle)/\\sqrt2$ の最大絡み合い状態．$\\theta=0$ では $|\\psi\\rangle=|+\\rangle|0\\rangle$ の積状態．第2スピン側の2状態の重なり $|c|$ が絡み合いを決める．\n(3) $\\theta=\\pi/2$：$c=1/\\sqrt2$，$\\lambda_\\pm=\\frac{2\\pm\\sqrt2}{4}=0.8536,\\ 0.1464$，$S=-\\sum\\lambda\\ln\\lambda=0.4165$．$C=1/2$：$\\sin\\frac\\theta2=\\frac12$ より $\\theta=\\pi/3$，$c=\\frac{\\sqrt3}{2}$，$\\lambda_\\pm=\\frac{2\\pm\\sqrt3}{4}=0.9330,\\ 0.0670$，$S=0.2458$．"
+   }
+  ],
+  "idea": {
+   "tex": "|0⟩|a⟩+|1⟩|b⟩ 型の状態の絡み合いは ⟨a|b⟩ だけで決まり，Schmidt 基底は |a⟩±|b⟩ から直ちに作れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Schmidt分解",
+   "密度行列",
+   "共起度",
+   "エンタングルメントエントロピー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-030",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 20,
+  "theme": "Pauli演算子の共役変換とCNOT",
+  "topic": "Pauli演算子の共役変換とCNOT",
+  "statement": {
+   "tex": "Pauli 行列を $X,Y,Z$，1量子ビット回転を $R_P(\\theta)=e^{-i\\theta P/2}$（$P=X,Y,Z$）と書く．2量子ビット系で，量子ビット1を制御，量子ビット2を標的とする CNOT ゲートを $U$ とし，$X_1=X\\otimes I$，$Z_2=I\\otimes Z$ などと略記する．$H$ はアダマールゲート $H=\\frac{1}{\\sqrt2}\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}$ である．\n\\begin{enumerate}\n\\item $R_X(\\pi/2)\\,R_Y(\\theta)\\,R_X(-\\pi/2)$ を $R_Z$ を用いて表せ（回転の向き，すなわち符号まで決めること）．\n\\item $UX_1U^\\dagger,\\ UX_2U^\\dagger,\\ UZ_1U^\\dagger,\\ UZ_2U^\\dagger$ を求めよ．さらにこの結果だけを用いて，$(H\\otimes H)\\,U\\,(H\\otimes H)$ が「量子ビット2を制御，量子ビット1を標的とする CNOT」に等しいことを示せ（全体の位相も確定させよ）．\n\\item $U(Y\\otimes Y)U^\\dagger$ を Pauli 演算子のテンソル積（符号つき）で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R_Z(\\theta)$　(2) $X_1\\to X_1X_2,\\ X_2\\to X_2,\\ Z_1\\to Z_1,\\ Z_2\\to Z_1Z_2$；証明（解説参照），位相は $+1$　(3) $-X\\otimes Z$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $e^{-i\\varphi X/2}\\,Y\\,e^{i\\varphi X/2}=Y\\cos\\varphi+\\frac{\\sin\\varphi}{2}(-i)[X,Y]=Y\\cos\\varphi+Z\\sin\\varphi$（$[X,Y]=2iZ$ を用いた）．$\\varphi=\\pi/2$ では $Y\\mapsto Z$ であり，ユニタリ共役は指数関数の中に入るので\n\\[ R_X(\\pi/2)R_Y(\\theta)R_X(\\pi/2)^\\dagger=\\exp\\!\\left(-\\tfrac{i\\theta}{2}Z\\right)=R_Z(\\theta). \\]\n$R_X(-\\pi/2)=R_X(\\pi/2)^\\dagger$ なので答えは $R_Z(\\theta)$（$R_Z(-\\theta)$ ではない）．\n\n(2) 計算基底で $U|a,b\\rangle=|a,a\\oplus b\\rangle$．$X_1$ は制御ビットを反転するので標的ビットの反転も伴い $UX_1U^\\dagger=X_1X_2$．標的への $X_2$ は $U$ と可換で $X_2$ のまま．$Z_1$ は対角で $U$ と可換なので $Z_1$．$Z_2$ は標的ビットの値 $a\\oplus b$ の符号 $(-1)^{a\\oplus b}=(-1)^a(-1)^b$ を与えるので $UZ_2U^\\dagger=Z_1Z_2$．\n\n$V=(H\\otimes H)U(H\\otimes H)$ とおく．$HXH=Z,\\ HZH=X$ を使うと\n\\[ VX_1V^\\dagger=(H\\otimes H)UZ_1U^\\dagger(H\\otimes H)=X_1,\\quad VX_2V^\\dagger=(H\\otimes H)Z_1Z_2(H\\otimes H)=X_1X_2, \\]\n\\[ VZ_1V^\\dagger=(H\\otimes H)X_1X_2(H\\otimes H)=Z_1Z_2,\\quad VZ_2V^\\dagger=Z_2. \\]\nこれは量子ビット2を制御とする CNOT $U'$ の作用（$X_2\\to X_1X_2,\\ Z_1\\to Z_1Z_2$，他は不変）と一致する．$X_1,X_2,Z_1,Z_2$ は全演算子代数を生成するので，$U'^\\dagger V$ はすべての演算子と可換，すなわち $U'^\\dagger V=e^{i\\chi}I$．位相は $V|00\\rangle$ で決める：$(H\\otimes H)|00\\rangle=|{+}{+}\\rangle$，$U|{+}{+}\\rangle=|{+}{+}\\rangle$（標的が $X$ の固有状態），再び $H\\otimes H$ で $|00\\rangle$．$U'|00\\rangle=|00\\rangle$ なので $e^{i\\chi}=1$，$V=U'$．\n\n(3) $Y=iXZ$ より $Y\\otimes Y=(iX_1Z_1)(iX_2Z_2)=-X_1Z_1X_2Z_2$．各因子を変換して\n\\[ U(Y\\otimes Y)U^\\dagger=-(X_1X_2)(Z_1)(X_2)(Z_1Z_2). \\]\n異なる量子ビットの演算子は可換なので $X_2Z_1X_2=Z_1$ となり，$-X_1X_2Z_1X_2Z_1Z_2=-X_1Z_1Z_1Z_2=-X_1Z_2=-X\\otimes Z$．"
+   }
+  ],
+  "idea": {
+   "tex": "Heisenberg 描像で Pauli 演算子の像を追うと，回路の等価性（制御・標的の入れ替え）が行列計算なしに示せる．位相は1つの状態への作用で確定する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Pauli群",
+   "CNOT",
+   "Clifford",
+   "アダマール",
+   "回転ゲート"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-031",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "Schmidt分解とLOCC変換可能性",
+  "topic": "Schmidt分解とLOCC変換可能性",
+  "statement": {
+   "tex": "実数 $z$ をパラメータとする2量子ビット状態\n\\[|\\psi_z\\rangle=\\frac{1}{\\sqrt{3+z^2}}\\big(|00\\rangle+|01\\rangle+|10\\rangle+z|11\\rangle\\big)\\]\nを考える．\n\\begin{enumerate}\n\\item Schmidt 数を $z$ の関数として求めよ．また Schmidt 係数の2乗 $\\lambda_\\pm$ を $z$ で表せ．\n\\item $z=0$ と $z=-1$ のエンタングルメント・エントロピー（底2）を求めよ．\n\\item Nielsen の定理（$|\\psi\\rangle\\to|\\varphi\\rangle$ が LOCC で確定的に可能 $\\Leftrightarrow$ Schmidt 係数ベクトルが $\\lambda^\\psi\\prec\\lambda^\\varphi$）を用いて，$|\\psi_z\\rangle$ を $\\cos\\frac\\pi8|00\\rangle+\\sin\\frac\\pi8|11\\rangle$ に確定的に変換できる $z$ の範囲を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $z\\ne1$ で2，$z=1$ で1．$\\lambda_\\pm=\\tfrac12\\big(1\\pm\\sqrt{1-C^2}\\big)$，$C=\\dfrac{2|z-1|}{3+z^2}$．\n(2) $z=0$：$\\lambda_\\pm=(1\\pm\\sqrt5/3)/2$，$S\\approx0.550$．$z=-1$：$S=1$．\n(3) $-\\sqrt2-\\sqrt{2\\sqrt2-1}\\le z\\le-\\sqrt2+\\sqrt{2\\sqrt2-1}$（$\\approx-2.766\\le z\\le-0.062$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "係数行列 $C_{ij}$（$|\\psi\\rangle=\\sum C_{ij}|ij\\rangle$）は $C=\\frac1{\\sqrt{3+z^2}}\\begin{pmatrix}1&1\\\\1&z\\end{pmatrix}$．Schmidt 係数の2乗は $CC^\\dagger$ の固有値 $\\lambda_\\pm$ で，$\\lambda_++\\lambda_-=1$，$\\lambda_+\\lambda_-=|\\det C|^2$．\n\\textbf{(1)} $\\det C=(z-1)/(3+z^2)$．concurrence $C=2|\\det C|=2|z-1|/(3+z^2)$ を用いて $\\lambda_\\pm=\\frac12(1\\pm\\sqrt{1-C^2})$．Schmidt 数は $\\det C\\ne0$ なら2，$z=1$ なら1（実際 $|\\psi_1\\rangle=|+\\rangle|+\\rangle$）．\n\\textbf{(2)} $z=0$：$C=2/3$，$\\lambda_\\pm=\\frac12(1\\pm\\frac{\\sqrt5}3)=0.8727,\\ 0.1273$，$S=-\\sum\\lambda\\log_2\\lambda\\approx0.550$．$z=-1$：$C=2\\cdot2/4=1$，$\\lambda_\\pm=1/2$，$S=1$（最大エンタングル状態）．\n\\textbf{(3)} 2成分では $\\lambda^\\psi\\prec\\lambda^\\varphi\\Leftrightarrow\\lambda^\\psi_{\\max}\\le\\lambda^\\varphi_{\\max}=\\cos^2\\frac\\pi8=\\frac12(1+\\frac1{\\sqrt2})$．すなわち $\\sqrt{1-C^2}\\le1/\\sqrt2\\Leftrightarrow C^2\\ge\\frac12$：\n\\[2\\sqrt2|z-1|\\ge3+z^2 .\\]\n$z<1$ では $z^2+2\\sqrt2z+3-2\\sqrt2\\le0$，根は $z=-\\sqrt2\\pm\\sqrt{2\\sqrt2-1}$．$z>1$ では $z^2-2\\sqrt2z+3+2\\sqrt2\\le0$ の判別式 $8-4(3+2\\sqrt2)<0$ で解なし．よって\n\\[-\\sqrt2-\\sqrt{2\\sqrt2-1}\\le z\\le-\\sqrt2+\\sqrt{2\\sqrt2-1},\\]\n数値で $-2.766\\le z\\le-0.062$．$z=0$（$S\\approx0.55$）は $\\cos\\frac\\pi8|00\\rangle+\\sin\\frac\\pi8|11\\rangle$（$S\\approx0.60$）よりエンタングルメントが小さく変換できない．"
+   }
+  ],
+  "idea": {
+   "tex": "2量子ビット純粋状態のエンタングルメントは係数行列の行列式（concurrence）1つで決まり，LOCC 変換の可否は最大 Schmidt 係数の比較に帰着する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) -sqrt(2)-sqrt(2sqrt(2)-1)<=z<=-sqrt(2)+sqrt(2sqrt(2)-1)"
+  },
+  "methods": [],
+  "tags": [
+   "Schmidt分解",
+   "エンタングルメント",
+   "LOCC",
+   "Nielsenの定理"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-032",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "典型集合と最小高確率集合",
+  "topic": "典型集合と最小高確率集合",
+  "statement": {
+   "tex": "記号 $\\{a,b,c\\}$ を確率 $p(a)=\\frac12$，$p(b)=p(c)=\\frac14$ で独立に出す情報源から長さ $n$ の列 $x^n$ を得る．$\\epsilon$-典型集合を\n\\[A_\\epsilon^{(n)}=\\Big\\{x^n:\\ \\Big|-\\tfrac1n\\log_2p(x^n)-H\\Big|\\le\\epsilon\\Big\\}\\]\nとする（$H$ はエントロピー）．\n\\begin{enumerate}\n\\item $H$ を求め，典型性の条件を列中の $a$ の個数 $n_a$ についての不等式で表せ．\n\\item $n=100$，$\\epsilon=0.05$ のとき，$\\Pr(A_\\epsilon^{(n)})$ と $\\log_2|A_\\epsilon^{(n)}|$ を数値で求め，教科書的な上界 $2^{n(H+\\epsilon)}$ と比較せよ．最も確率の高い列 $aa\\cdots a$ は典型列か．\n\\item 同じ確率 $\\Pr(A_\\epsilon^{(n)})$ 以上を持つ集合のうち要素数最小のものは，確率の高い列から順に集めて作られる．その要素数の $\\log_2$ を求め，典型集合と比較して，両者の差が $n\\to\\infty$ で情報理論的に問題にならない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $H=1.5$ ビット．条件は $|n_a/n-\\tfrac12|\\le\\epsilon$．\n(2) $45\\le n_a\\le55$．$\\Pr\\approx0.729$，$\\log_2|A|\\approx151.85$（上界 155）．$aa\\cdots a$ は典型でない．\n(3) $\\log_2(\\text{最小集合})\\approx149.85$．典型集合の約 $1/4$ だが，指数の差 $2/n\\to0$ で率としては同じ $H$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $H=\\frac12\\cdot1+2\\cdot\\frac14\\cdot2=1.5$ ビット．$p(x^n)=2^{-n_a}\\cdot4^{-(n-n_a)}=2^{-(2n-n_a)}$ なので $-\\frac1n\\log_2p=2-\\frac{n_a}n$．条件 $|2-n_a/n-1.5|\\le\\epsilon\\Leftrightarrow|n_a/n-\\frac12|\\le\\epsilon$．$b,c$ の内訳は確率に効かない．\n\\textbf{(2)} $n_a\\in[45,55]$．$n_a$ は二項分布 $B(100,1/2)$ なので\n\\[\\Pr(A)=2^{-100}\\sum_{k=45}^{55}\\binom{100}k\\approx0.729 .\\]\n要素数は $|A|=\\sum_{k=45}^{55}\\binom{100}k2^{100-k}$（$a$ 以外の位置に $b,c$ を自由に置く）で $\\log_2|A|\\approx151.85$．上界 $n(H+\\epsilon)=155$ を満たす．なお $\\Pr(A)<1-\\epsilon$ なので，この $n$ では下界 $(1-\\epsilon)2^{n(H-\\epsilon)}$ の前提はまだ成り立っていない．$aa\\cdots a$ は $n_a=100$ で典型でない（確率は最大の $2^{-100}$ だが，その種の列は1個しかない）．\n\\textbf{(3)} 確率は $n_a$ の大きい順に高いので，$n_a=100,99,\\dots$ の列を全部集め，最後の層を一部だけ取って確率 0.729 に達するまで加える．数値計算で要素数は $2^{149.85}$ 程度で，典型集合より約 $2^{2}$ 倍少ない（典型集合は $n_a$ の小さい側 $45\\le n_a<50$ の，個数は多いが確率の低い列を含むため）．しかし $\\frac1n\\log_2$ の差は $2/100$ で，$n\\to\\infty$ では両者とも $\\frac1n\\log_2|\\cdot|\\to H$ となる．データ圧縮の符号長の率は指数の主要部だけで決まるので，典型集合を使っても漸近的に最適である．"
+   }
+  ],
+  "idea": {
+   "tex": "典型集合は最も確率の高い列の集合ではないが，その大きさは指数の主要部で最小高確率集合と一致し，圧縮率 H を与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "典型列",
+   "AEP",
+   "エントロピー",
+   "データ圧縮"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-033",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "係数行列の特異値とシュミット数",
+  "topic": "係数行列の特異値とシュミット数",
+  "statement": {
+   "tex": "2 つの系 A，B の純粋状態を $|\\psi\\rangle=\\sum_{j,k}C_{jk}|j\\rangle_A|k\\rangle_B$（$\\{|j\\rangle\\}$，$\\{|k\\rangle\\}$ は正規直交基底，$\\sum|C_{jk}|^2=1$）と書く．\n\\begin{enumerate}\n\\item シュミット係数 $\\lambda_i$ が係数行列 $C$ の特異値に等しく，シュミット数が ${\\rm rank}\\,C$ に等しいことを示せ．\n\\item 2 量子ビット状態 $|\\psi(t)\\rangle\\propto|00\\rangle+|01\\rangle+|10\\rangle+t|11\\rangle$（$t$ は実数）について，シュミット数が 1 になる $t$ を求めよ．また，もつれの尺度コンカレンス $\\mathcal C=2|\\det C|$ を $t$ の関数として求め，それが最大になる $t$ と最大値を求めよ．\n\\item 2 つの 3 準位系（$j,k=0,1,2$）の状態 $|\\Phi\\rangle\\propto\\sum_{j,k}(j+k)|j\\rangle|k\\rangle$ は 8 個の積の項を含む．そのシュミット数とシュミット確率 $\\lambda_i^2$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $t=1$ でシュミット数 1．$\\mathcal C(t)=\\dfrac{2|t-1|}{3+t^2}$，$t=-1$ で最大値 $1$（最大もつれ）．\n(3) シュミット数 2，$\\lambda_\\pm^2=\\dfrac12\\pm\\dfrac{\\sqrt{15}}{8}\\approx0.984,\\ 0.016$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} 特異値分解 $C=U\\Sigma V^\\dagger$（$U,V$ ユニタリ，$\\Sigma$ は非負対角）を代入すると\n\\[ |\\psi\\rangle=\\sum_i\\sigma_i\\Big(\\sum_jU_{ji}|j\\rangle\\Big)\\Big(\\sum_kV^*_{ki}|k\\rangle\\Big)\\equiv\\sum_i\\sigma_i|i_A\\rangle|i_B\\rangle \\]\nで，$|i_A\\rangle,|i_B\\rangle$ はユニタリ変換で得た正規直交系．これはシュミット分解そのもので $\\lambda_i=\\sigma_i$．非零の特異値の数は ${\\rm rank}\\,C$ に等しい（$\\rho_A={\\rm Tr}_B|\\psi\\rangle\\langle\\psi|=CC^\\dagger$ の階数とも一致）．\\\\\n\\textbf{(2)} $C=\\frac{1}{\\sqrt{3+t^2}}\\begin{pmatrix}1&1\\\\1&t\\end{pmatrix}$．$\\det C=0\\iff t=1$ のとき階数 1 で，実際 $|\\psi(1)\\rangle=|{+}\\rangle|{+}\\rangle$ の積状態．$\\mathcal C=2|t-1|/(3+t^2)$．$t<1$ で $g=(1-t)/(3+t^2)$ を微分すると $g'\\propto t^2-2t-3=(t-3)(t+1)$ より $t=-1$ で極大 $g=1/2$，$\\mathcal C=1$（$t>1$ 側は $t=3$ で $\\mathcal C=1/3$ が極大）．$t=-1$ では $\\lambda_1^2=\\lambda_2^2=1/2$ で最大もつれ．\\\\\n\\textbf{(3)} $M_{jk}=j+k$ は $M=\\boldsymbol u\\boldsymbol 1^T+\\boldsymbol 1\\boldsymbol u^T$（$\\boldsymbol u=(0,1,2)^T$，$\\boldsymbol 1=(1,1,1)^T$）と 2 つの階数 1 行列の和なので階数 2（$\\boldsymbol u,\\boldsymbol1$ は独立）．よってシュミット数 2 で，項数 8 はシュミット数を大きく上回る．$M$ は実対称なので特異値は非零固有値の絶対値．${\\rm tr}M=6$，${\\rm tr}M^2=\\sum M_{jk}^2=48$ より $\\mu_1+\\mu_2=6$，$\\mu_1\\mu_2=(36-48)/2=-6$，$\\mu_\\pm=3\\pm\\sqrt{15}$．規格化 $\\|M\\|^2=48$ で割って\n\\[ \\lambda_\\pm^2=\\frac{(3\\pm\\sqrt{15})^2}{48}=\\frac12\\pm\\frac{\\sqrt{15}}{8}. \\]\nもつれエントロピーは約 $0.118$ ビットと小さい．"
+   }
+  ],
+  "idea": {
+   "tex": "シュミット数は係数行列の階数であり，展開の項数とは無関係．行列の構造（階数1の和）を見ればシュミット係数がトレースだけで求まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "シュミット分解",
+   "特異値分解",
+   "もつれ",
+   "コンカレンス",
+   "量子情報"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-034",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "クローン不可能性と不完全クローナー",
+  "topic": "クローン不可能性と不完全クローナー",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 補助系（装置）を含むユニタリ変換 $U$ が，2 つの状態 $|\\psi\\rangle,|\\phi\\rangle$ に対して\n\\[ U|\\psi\\rangle|0\\rangle|M\\rangle=|\\psi\\rangle|\\psi\\rangle|M_\\psi\\rangle,\\qquad U|\\phi\\rangle|0\\rangle|M\\rangle=|\\phi\\rangle|\\phi\\rangle|M_\\phi\\rangle \\]\nを実現するとする（$|M_\\psi\\rangle,|M_\\phi\\rangle$ は規格化された任意の装置状態）．$|\\langle\\psi|\\phi\\rangle|$ は 0 か 1 に限られることを示せ．\n\\item 計算基底 $|0\\rangle,|1\\rangle$ を完全に複製する CNOT 型の装置 $|j\\rangle|0\\rangle\\mapsto|j\\rangle|j\\rangle$（$j=0,1$，線形に拡張）に，$|\\psi\\rangle=\\cos\\frac\\theta2|0\\rangle+e^{i\\varphi}\\sin\\frac\\theta2|1\\rangle$ を入れる．出力の 1 個目の量子ビットの縮約密度行列 $\\rho_1$ と忠実度 $F(\\theta)=\\langle\\psi|\\rho_1|\\psi\\rangle$ を求め，ブロッホ球上一様な入力について平均せよ．\n\\item アリスとボブが一重項 $(|01\\rangle-|10\\rangle)/\\sqrt2$ を共有する．アリスが自分の量子ビットを $z$ 基底または $x$ 基底で測り，ボブは自分の量子ビットに (2) の装置を作用させる．ボブの 2 量子ビットの密度行列（アリスの測定結果について平均したもの）を求め，アリスの基底選択に依存しないことを示せ．仮に完全なクローナーがあれば，この結論はどう変わるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．$\\langle\\psi|\\phi\\rangle=\\langle\\psi|\\phi\\rangle^2\\langle M_\\psi|M_\\phi\\rangle$ から．\n(2) $\\rho_1=\\mathrm{diag}(\\cos^2\\frac\\theta2,\\sin^2\\frac\\theta2)$，$F(\\theta)=\\frac{1+\\cos^2\\theta}{2}$，平均 $\\bar F=2/3$．\n(3) $\\rho_{BC}=\\frac12(|00\\rangle\\langle00|+|11\\rangle\\langle11|)$ でどちらの基底でも同じ（信号は送れない）．完全クローナーなら $z$ 基底では $\\frac12(|00\\rangle\\langle00|+|11\\rangle\\langle11|)$，$x$ 基底では $\\frac12(|{+}{+}\\rangle\\langle{+}{+}|+|{-}{-}\\rangle\\langle{-}{-}|)$ となり区別可能で超光速通信が可能になる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 2 式の内積をとると，$U$ のユニタリ性から左辺は $\\langle\\psi|\\phi\\rangle\\langle0|0\\rangle\\langle M|M\\rangle=\\langle\\psi|\\phi\\rangle$，右辺は $\\langle\\psi|\\phi\\rangle^2\\langle M_\\psi|M_\\phi\\rangle$．よって\n\\[ \\langle\\psi|\\phi\\rangle=\\langle\\psi|\\phi\\rangle^2\\langle M_\\psi|M_\\phi\\rangle. \\]\n$\\langle\\psi|\\phi\\rangle\\ne0$ なら $\\langle M_\\psi|M_\\phi\\rangle=1/\\langle\\psi|\\phi\\rangle$ で $|\\langle M_\\psi|M_\\phi\\rangle|=1/|\\langle\\psi|\\phi\\rangle|\\ge1$．一方 Cauchy–Schwarz より $\\le1$ なので $|\\langle\\psi|\\phi\\rangle|=1$．よって $|\\langle\\psi|\\phi\\rangle|\\in\\{0,1\\}$：装置の自由度を加えても，直交しない異なる状態は複製できない．\n(2) $a=\\cos\\frac\\theta2$，$b=e^{i\\varphi}\\sin\\frac\\theta2$ として線形性から $U(a|0\\rangle+b|1\\rangle)|0\\rangle=a|00\\rangle+b|11\\rangle$（もつれ状態であり $|\\psi\\rangle|\\psi\\rangle$ ではない）．2 個目について部分トレースをとると $\\rho_1=|a|^2|0\\rangle\\langle0|+|b|^2|1\\rangle\\langle1|$．\n\\[ F=|a|^4+|b|^4=\\cos^4\\tfrac\\theta2+\\sin^4\\tfrac\\theta2=\\frac{1+\\cos^2\\theta}{2}. \\]\nブロッホ球上の一様平均は $\\bar F=\\frac12\\int_0^\\pi\\frac{1+\\cos^2\\theta}{2}\\sin\\theta\\,d\\theta=\\frac14\\left(2+\\frac23\\right)=\\frac23$．（極 $\\theta=0,\\pi$ では完全，赤道では $1/2$．最適な汎用クローナーでも平均忠実度は $5/6$ にとどまることが知られている．）\n(3) アリスの測定（結果について平均）はボブ側の状態を変えず，どちらの基底でもボブの量子ビットは $\\rho_B=I/2$ のままである．（$z$ 基底：等確率で $|1\\rangle$ または $|0\\rangle$．$x$ 基底：等確率で $|-\\rangle$ または $|+\\rangle$．どちらも $I/2$．）装置は線形な写像なので，出力は\n\\[ \\rho_{BC}=\\tfrac12\\left(U|00\\rangle\\langle00|U^\\dagger+U|10\\rangle\\langle10|U^\\dagger\\right)=\\tfrac12(|00\\rangle\\langle00|+|11\\rangle\\langle11|) \\]\nとなり，$x$ 基底の場合 $\\frac12(U|{+}0\\rangle\\langle{+}0|U^\\dagger+U|{-}0\\rangle\\langle{-}0|U^\\dagger)$ を計算しても同じになる．よって信号は送れない．完全クローナーなら $z$ 基底の場合 $\\frac12(|00\\rangle\\langle00|+|11\\rangle\\langle11|)$，$x$ 基底の場合 $\\frac12(|{+}{+}\\rangle\\langle{+}{+}|+|{-}{-}\\rangle\\langle{-}{-}|)$ となる．これらは異なる密度行列（例えば $X\\otimes X$ の期待値が $0$ と $1$）なので，コピーを多数作って測ればアリスの基底選択を瞬時に知ることができ，相対論と矛盾する．完全クローナーは同じ密度行列の異なる分解を区別してしまう非線形写像である．"
+   }
+  ],
+  "idea": {
+   "tex": "装置の自由度を含めてもユニタリ性からクローン不可能性が従う．基底を複製する線形装置は一般状態をもつれさせ平均忠実度2/3にとどまり，線形性ゆえに信号は送れない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "クローン不可能定理",
+   "量子情報",
+   "CNOT",
+   "忠実度",
+   "超光速通信",
+   "一重項"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-035",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "重なり cos 30° の2状態の識別：1コピーと2コピーのヘルストローム確率",
+  "topic": "重なり cos 30° の2状態の識別：1コピーと2コピーのヘルストローム確率",
+  "statement": {
+   "tex": "等確率で $|0\\rangle$ または $|\\psi\\rangle=\\cos\\frac\\pi6|0\\rangle+\\sin\\frac\\pi6|1\\rangle$ が与えられる．\n\\begin{enumerate}\n\\item 最適な成功確率 $\\frac12\\left(1+\\sqrt{1-|\\langle0|\\psi\\rangle|^2}\\right)$ を求めよ．\n\\item 2コピー $|0\\rangle|0\\rangle$ と $|\\psi\\rangle|\\psi\\rangle$ の場合を求めよ．\n\\item コピーを増やすと成功確率が1に近づく理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac12(1+\\frac12)=0.75$　(2) $\\frac12\\left(1+\\sqrt{1-\\frac9{16}}\\right)\\approx0.831$　(3) 内積が $(\\cos\\frac\\pi6)^n\\to0$ で状態が直交に近づく"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 内積は積 $\\frac34$．"
+   }
+  ],
+  "idea": {
+   "tex": "非直交状態の識別はヘルストローム限界で決まり，コピー数で改善する．原題の $|0\\rangle$ と $|+\\rangle$ を，別の角度にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "量子状態の識別",
+   "ヘルストローム測定",
+   "内積",
+   "コピー"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-036",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ブロッホ球の ±z と ±y を2つの組に分ける最適な測定",
+  "topic": "ブロッホ球の ±z と ±y を2つの組に分ける最適な測定",
+  "statement": {
+   "tex": "組 A $=\\{|0\\rangle,|{+i}\\rangle\\}$，組 B $=\\{|1\\rangle,|{-i}\\rangle\\}$（$|{\\pm i}\\rangle=\\frac{|0\\rangle\\pm i|1\\rangle}{\\sqrt2}$）のどちらかの状態が与えられる．\n\\begin{enumerate}\n\\item 4つの状態のブロッホベクトルを書け．\n\\item 軸 $\\boldsymbol n=\\frac{(0,1,1)}{\\sqrt2}$ 方向の射影測定で判定するとき，どの入力でも成功確率が $\\cos^2\\frac\\pi8$ になることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) A：$+\\hat z$，$+\\hat y$；B：$-\\hat z$，$-\\hat y$　(2) 各入力と $\\boldsymbol n$ のなす角が $45^\\circ$ で，$\\frac{1+\\cos45^\\circ}2=\\cos^2\\frac\\pi8$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 確率 $\\frac{1+\\boldsymbol r\\cdot\\boldsymbol n}{2}$．"
+   }
+  ],
+  "idea": {
+   "tex": "ブロッホ球で見ると，組の識別は2つの組を分ける軸の選択になる．原題の $x,z$ 軸の組を $y,z$ 軸にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "量子状態の識別",
+   "ブロッホ球",
+   "射影測定"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-037",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "√X = HSH とトフォリゲートの2量子ビットゲートでの構成",
+  "topic": "√X = HSH とトフォリゲートの2量子ビットゲートでの構成",
+  "statement": {
+   "tex": "$V=\\frac1{\\sqrt2}\\begin{pmatrix}\\omega&\\bar\\omega\\\\\\bar\\omega&\\omega\\end{pmatrix}$（$\\omega=e^{i\\pi/4}$）とする．\n\\begin{enumerate}\n\\item $V=HSH$ を示し，$V^2=X$ を確かめよ．\n\\item 制御 $V$，制御 $V^\\dagger$，CNOT を組み合わせた回路で，2つの制御が $11$ のときだけ標的に $V^2$ がかかる仕組みを説明せよ．\n\\item トフォリゲートの 8×8 行列を書け．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $HSH=\\frac12\\begin{pmatrix}1+i&1-i\\\\1-i&1+i\\end{pmatrix}$，$V^2=HS^2H=HZH=X$　(2) 制御の状態により $V$ と $V^\\dagger$ が打ち消すか重なる　(3) 単位行列の最後の $2\\times2$ を $X$ にしたもの"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $01$，$10$ では $VV^\\dagger=I$，$11$ では $VV=X$．"
+   }
+  ],
+  "idea": {
+   "tex": "平方根 NOT は位相ゲートの共役として理解できる．原題の検証に，構造的な理解を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "トフォリゲート",
+   "量子回路",
+   "平方根NOT"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-038",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "3変数の線形関数の係数をベルンシュタイン＝ヴァジラーニで1回で求める",
+  "topic": "3変数の線形関数の係数をベルンシュタイン＝ヴァジラーニで1回で求める",
+  "statement": {
+   "tex": "$f(\\boldsymbol x)=\\boldsymbol a\\cdot\\boldsymbol x+b\\pmod2$（$\\boldsymbol x\\in\\{0,1\\}^3$）の $\\boldsymbol a$ を求めたい．\n\\begin{enumerate}\n\\item 古典的に必要な最小のクエリ数を求めよ．\n\\item 量子では1回で済むアルゴリズムを示せ．\n\\item $b$ が結果に影響しない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 3回（1回で1ビットの情報）　(2) $H^{\\otimes3}$，位相オラクル，$H^{\\otimes3}$ で $|\\boldsymbol a\\rangle$　(3) 全体の位相 $(-1)^b$ にしかならない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $H^{\\otimes3}\\frac1{\\sqrt8}\\sum(-1)^{\\boldsymbol a\\cdot\\boldsymbol x}|\\boldsymbol x\\rangle=|\\boldsymbol a\\rangle$．"
+   }
+  ],
+  "idea": {
+   "tex": "量子並列性と干渉で線形関数を1回で特定できる．原題の2変数を3変数にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ベルンシュタイン＝ヴァジラーニ",
+   "量子クエリ",
+   "オラクル"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-039",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "局所操作と古典通信による2つのもつれた状態の識別",
+  "topic": "局所操作と古典通信による2つのもつれた状態の識別",
+  "statement": {
+   "tex": "アリスとボブが各1量子ビットをもち，1量子ビットのユニタリと計算基底の測定と古典通信だけが使える．\n\\begin{enumerate}\n\\item $\\frac{|00\\rangle+e^{i\\pi/4}|11\\rangle}{\\sqrt2}$ と $\\frac{|00\\rangle-e^{i\\pi/4}|11\\rangle}{\\sqrt2}$ を完全に識別する方法を示せ．\n\\item $\\frac{|00\\rangle+|11\\rangle}{\\sqrt2}$ と $\\frac{|01\\rangle+i|10\\rangle}{\\sqrt2}$ を識別する方法を示せ．\n\\item $\\frac{|00\\rangle+|11\\rangle}{\\sqrt2}$ と $\\frac{|00\\rangle+i|11\\rangle}{\\sqrt2}$ は完全に識別できないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) アリスが $\\mathrm{diag}(1,e^{-i\\pi/4})$ をかけて $|\\Phi^\\pm\\rangle$ にし，両者が $H$ の後に測ってパリティを比べる　(2) そのまま計算基底で測り，一致か不一致かで判定　(3) 内積が $\\frac{1+i}2\\neq0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) 非直交な状態はどんな測定でも完全には区別できない．"
+   }
+  ],
+  "idea": {
+   "tex": "直交する2つの状態は LOCC で常に識別できる．原題の位相を変え，判定の手順を組み立てさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "LOCC",
+   "ベル状態",
+   "局所測定",
+   "直交性"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-040",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "振幅減衰チャネルは混合ユニタリでない",
+  "topic": "振幅減衰チャネルは混合ユニタリでない",
+  "statement": {
+   "tex": "$A_0=\\begin{pmatrix}1&0\\\\0&\\sqrt{1-\\gamma}\\end{pmatrix}$，$A_1=\\begin{pmatrix}0&\\sqrt\\gamma\\\\0&0\\end{pmatrix}$（$0<\\gamma\\leqq1$）とする．\n\\begin{enumerate}\n\\item $A_0^\\dagger A_0+A_1^\\dagger A_1=I$ を示せ．\n\\item $I/2$ の像を求めよ．\n\\item 混合ユニタリチャネルは $I/2$ を $I/2$ に写すことから，このチャネルが混合ユニタリでないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 確認　(2) $\\mathrm{diag}\\left(\\frac{1+\\gamma}2,\\frac{1-\\gamma}2\\right)$　(3) $\\gamma>0$ で $I/2$ にならない（ユニタルでない）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $\\sum p_kU_k\\frac I2U_k^\\dagger=\\frac I2$．"
+   }
+  ],
+  "idea": {
+   "tex": "混合ユニタリのチャネルは必ずユニタルである．原題の完全なリセットを，連続的な振幅減衰にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "振幅減衰",
+   "ユニタル",
+   "量子チャネル"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-041",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "OR ゲートを量子チャネルで実現する",
+  "topic": "OR ゲートを量子チャネルで実現する",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $|a,b\\rangle\\langle a,b|$ を $|a\\vee b\\rangle\\langle a\\vee b|$ に写す $2\\times4$ のクラウス演算子を与えよ．\n\\item 和 $\\sum A_j^\\dagger A_j=I$ を確かめよ．\n\\item 入力 $\\frac{|00\\rangle+|01\\rangle}{\\sqrt2}$ の出力を求め，純粋状態を純粋状態に写すか答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $A_{ab}=|a\\vee b\\rangle\\langle ab|$（4つ）　(2) $\\sum|ab\\rangle\\langle ab|=I$　(3) $\\frac12(|0\\rangle\\langle0|+|1\\rangle\\langle1|)$：混合状態になるので写さない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) 異なるクラウス演算子が別々に作用し干渉が消える．"
+   }
+  ],
+  "idea": {
+   "tex": "不可逆な古典論理も量子チャネルで書けるが，重ね合わせは壊れる．原題の AND を OR にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $\\sum|ab\\rangle\\langle ab|$：I\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "量子チャネル",
+   "古典論理",
+   "クラウス演算子",
+   "純粋性"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-042",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "符号 {000, 111} の剰余類状態のアダマール変換",
+  "topic": "符号 {000, 111} の剰余類状態のアダマール変換",
+  "statement": {
+   "tex": "$C=\\{000,111\\}\\subset\\{0,1\\}^3$ とする．\n\\begin{enumerate}\n\\item $C^\\perp$ を求めよ．\n\\item $H^{\\otimes3}\\frac{|000\\rangle+|111\\rangle}{\\sqrt2}$ を求めよ．\n\\item $z=100$ として $H^{\\otimes3}\\frac{|100\\rangle+|011\\rangle}{\\sqrt2}$ を求め，符号を $(-1)^{y\\cdot z}$ で説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 偶数の重みの語 $\\{000,011,101,110\\}$　(2) $\\frac12(|000\\rangle+|011\\rangle+|101\\rangle+|110\\rangle)$　(3) $\\frac12(|000\\rangle+|011\\rangle-|101\\rangle-|110\\rangle)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $y\\cdot z=y_1$（数値で確認）．"
+   }
+  ],
+  "idea": {
+   "tex": "アダマール変換は符号を双対符号に写し，剰余類のずれを位相に変える（CSS 符号の基礎）．原題の一般論を具体例で確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "アダマール変換",
+   "双対符号",
+   "剰余類",
+   "CSS符号"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-043",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "部分転置でベル状態に負の固有値：転置は完全正値でない",
+  "topic": "部分転置でベル状態に負の固有値：転置は完全正値でない",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $|{+i}\\rangle$ の密度行列を転置するとどうなるか．\n\\item $|\\Phi^+\\rangle\\langle\\Phi^+|$ の第2量子ビットの部分転置を求め，固有値を求めよ．\n\\item これから転置が物理的な操作（量子チャネル）でない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $|{-i}\\rangle\\langle{-i}|$（直交）　(2) $\\frac12\\mathrm{SWAP}$；固有値 $\\frac12,\\frac12,\\frac12,-\\frac12$　(3) 正値だが完全正値でなく，他の系ともつれた状態に作用すると負の確率を生む"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 数値でも確認．"
+   }
+  ],
+  "idea": {
+   "tex": "転置は1つの系では正値だが，もつれと組むと負の固有値を生む．原題の非存在の証明を，部分転置の計算で示させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "転置",
+   "完全正値性",
+   "部分転置",
+   "PPT基準"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-044",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "成功確率 1/4 の推測：古典では 49 回，量子振幅増幅では 1 回",
+  "topic": "成功確率 1/4 の推測：古典では 49 回，量子振幅増幅では 1 回",
+  "statement": {
+   "tex": "推測 $g$ が確率 $\\frac14$ で正解を出す．\n\\begin{enumerate}\n\\item 失敗確率を $10^{-6}$ 以下にする古典的な試行回数を求めよ．\n\\item $\\sin^2\\theta=\\frac14$ として振幅増幅を1回行うと成功確率 $\\sin^23\\theta$ になることを用い，1回のクエリで確実に正解が得られることを示せ．\n\\item 一般の確率 $p$ で必要な反復の回数を見積もれ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(3/4)^k\\leqq10^{-6}$ で $k=49$　(2) $\\theta=\\pi/6$ で $\\sin^2\\frac\\pi2=1$　(3) 約 $\\frac\\pi{4\\sqrt p}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\ln10^{-6}/\\ln\\frac34=48.02$．"
+   }
+  ],
+  "idea": {
+   "tex": "振幅増幅は確率ではなく振幅を増やすので，二乗の加速が得られる．原題の $\\varepsilon$ を具体値にして比較させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "振幅増幅",
+   "グローバー探索",
+   "成功確率"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-045",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "相関の条件で状態を決める：Z で一致し X で逆になる状態",
+  "topic": "相関の条件で状態を決める：Z で一致し X で逆になる状態",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 両者が Z 基底で測ると $a=b$，X 基底で測ると $a\\neq b$ となる2量子ビット状態をすべて求めよ．\n\\item アリスが Z，ボブが X で測っても，その逆でも $a=b$ となる状態を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac{|00\\rangle-|11\\rangle}{\\sqrt2}$（位相を除き一意）　(2) $\\frac{|0\\rangle|+\\rangle+|1\\rangle|-\\rangle}{\\sqrt2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $Z\\otimes Z$ と $X\\otimes X$ の固有値 $+1$，$-1$ の同時固有状態．\n\n(2) $Z\\otimes X$ と $X\\otimes Z$ の $+1$ 固有状態（数値で確認）．"
+   }
+  ],
+  "idea": {
+   "tex": "相関の条件はスタビライザーで状態を一意に決める．原題の $|\\Phi^+\\rangle$ の特徴づけを，符号を変えた条件にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ベル状態",
+   "スタビライザー",
+   "相関",
+   "グラフ状態"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-046",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "X 基底の測定チャネルの相補チャネルは X 基底の脱位相",
+  "topic": "X 基底の測定チャネルの相補チャネルは X 基底の脱位相",
+  "statement": {
+   "tex": "等長写像 $V|\\psi\\rangle=\\sum_i|i\\rangle_B\\otimes\\sqrt{M_i}|\\psi\\rangle_E$ で，$M_0=|+\\rangle\\langle+|$，$M_1=|-\\rangle\\langle-|$ とする．\n\\begin{enumerate}\n\\item $\\mathrm{tr}_E$ で得られるチャネルを書け．\n\\item $\\mathrm{tr}_B$ で得られる相補チャネルを求めよ．\n\\item 相補チャネルの意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\rho\\mapsto\\sum_i\\mathrm{tr}(M_i\\rho)|i\\rangle\\langle i|$（測定結果の記録）　(2) $\\rho\\mapsto\\sum_iM_i\\rho M_i=\\frac12(\\rho+X\\rho X)$　(3) 測定された系に残る状態：X 基底の非対角成分が失われる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\sqrt{M_i}=M_i$（射影）．"
+   }
+  ],
+  "idea": {
+   "tex": "測定の情報を得る側と残された系は相補的なチャネルで表される．原題の一般論を X 基底の具体例で計算させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "相補チャネル",
+   "等長写像",
+   "測定",
+   "脱位相"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-047",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ヴェルナー状態の部分転置：p > 1/3 でもつれる",
+  "topic": "ヴェルナー状態の部分転置：p > 1/3 でもつれる",
+  "statement": {
+   "tex": "$\\rho=p|\\Phi^+\\rangle\\langle\\Phi^+|+(1-p)\\frac I4$ とする．\n\\begin{enumerate}\n\\item 部分転置の最小固有値を求めよ．\n\\item 2量子ビットでは部分転置が正であることと分離可能が同値である．もつれる $p$ の範囲を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{1-3p}4$　(2) $p>\\frac13$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $|\\Phi^+\\rangle\\langle\\Phi^+|$ の部分転置は $\\frac12\\mathrm{SWAP}$（固有値 $\\pm\\frac12$）．$\\frac{1-p}4-\\frac p2$（数値で確認）．"
+   }
+  ],
+  "idea": {
+   "tex": "部分転置はもつれの判定に使える．原題の転置が完全正値でないことを，もつれの閾値の計算に発展させた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) (1-3p)/4\n(2) p>1/3"
+  },
+  "methods": [],
+  "tags": [
+   "部分転置",
+   "PPT基準",
+   "ヴェルナー状態",
+   "もつれ"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-048",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "純粋状態と最大混合状態の最適な識別（事前確率が異なる場合）",
+  "topic": "純粋状態と最大混合状態の最適な識別（事前確率が異なる場合）",
+  "statement": {
+   "tex": "$\\sigma_1=|0\\rangle\\langle0|$，$\\sigma_2=I/2$ を確率 $p_1$，$p_2$ で与える．最適な誤り確率は $p_1-\\sum_{\\lambda_i<0}|\\lambda_i|$（$\\Delta=p_2\\sigma_2-p_1\\sigma_1$ の固有値）．\n\\begin{enumerate}\n\\item $p_1=p_2=\\frac12$ の誤り確率を求め，トレース距離で表せ．\n\\item $p_1=\\frac23$ の誤り確率を求め，最適な測定を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac14=\\frac12\\left(1-\\frac12\\|\\sigma_1-\\sigma_2\\|_1\\right)$　(2) $\\frac16$；$|1\\rangle$ なら $\\sigma_2$，$|0\\rangle$ なら $\\sigma_1$ と答える"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\Delta=\\mathrm{diag}(-\\frac12,\\frac16)$．"
+   }
+  ],
+  "idea": {
+   "tex": "識別の最適な誤り確率は差の行列の負の固有値で決まる．原題の一般論を具体的な混合状態で計算させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ヘルストローム測定",
+   "トレース距離",
+   "状態識別"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-049",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "一般化ショア符号 k = 5，ℓ = 3 の訂正能力とシンドロームの数",
+  "topic": "一般化ショア符号 k = 5，ℓ = 3 の訂正能力とシンドロームの数",
+  "statement": {
+   "tex": "$|0_L\\rangle=2^{-\\ell/2}(|0\\cdots0\\rangle+|1\\cdots1\\rangle)^{\\otimes\\ell}$ 等（各ブロック $k$ 量子ビット）で $k=5$，$\\ell=3$ とする．\n\\begin{enumerate}\n\\item 確実に訂正できるビット反転と位相反転の数を求めよ．\n\\item ビット反転と位相反転の訂正に必要なシンドロームのビット数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) ビット反転 $\\frac{k-1}2=2$（各ブロック），位相反転 $\\frac{\\ell-1}2=1$　(2) $\\ell(k-1)=12$，$\\ell-1=2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 各ブロックで $k-1$ 個のパリティ，ブロック間で $\\ell-1$ 個の位相のパリティ．"
+   }
+  ],
+  "idea": {
+   "tex": "反復符号を入れ子にすると，ビットと位相の訂正能力を別々に調整できる．原題の一般の $k,\\ell$ を具体化した．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "量子誤り訂正",
+   "ショア符号",
+   "シンドローム",
+   "反復符号"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-050",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 30,
+  "theme": "[[4,2,2]] 符号の X₁X₃ と Z₁Z₂ は論理演算",
+  "topic": "[[4,2,2]] 符号の X₁X₃ と Z₁Z₂ は論理演算",
+  "statement": {
+   "tex": "$C_1=\\{$偶数の重みの4ビット列$\\}$，$C_2=\\{0000,1111\\}$ の CSS 符号を考える．\n\\begin{enumerate}\n\\item 4つの符号語を書け．\n\\item $X_1X_3$ の作用を求め，論理演算として同定せよ．\n\\item $Z_1Z_2$ の作用を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $|00_L\\rangle=\\frac{|0000\\rangle+|1111\\rangle}{\\sqrt2}$，$|01_L\\rangle=\\frac{|0011\\rangle+|1100\\rangle}{\\sqrt2}$，$|10_L\\rangle=\\frac{|0101\\rangle+|1010\\rangle}{\\sqrt2}$，$|11_L\\rangle=\\frac{|0110\\rangle+|1001\\rangle}{\\sqrt2}$　(2) 第1論理量子ビットの $X$　(3) 第1論理量子ビットの $Z$（$|10_L\\rangle$，$|11_L\\rangle$ に $-1$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $|0000\\rangle\\to|1010\\rangle$ 等．\n\n(3) 第1，2ビットのパリティで符号．"
+   }
+  ],
+  "idea": {
+   "tex": "重み2の演算子が論理演算になるので，この符号の距離は2である．原題の演算子を別の組合せに変えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "CSS符号",
+   "誤り検出",
+   "論理演算",
+   "符号語"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-051",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "制御 Z によるパウリ演算子の変換と R_z の合成",
+  "topic": "制御 Z によるパウリ演算子の変換と R_z の合成",
+  "statement": {
+   "tex": "$CZ=\\mathrm{diag}(1,1,1,-1)$，$R_\\alpha(\\theta)=e^{-i\\theta\\sigma_\\alpha/2}$ とする．\n\\begin{enumerate}\n\\item $CZ\\,X_1\\,CZ^\\dagger$，$CZ\\,X_2\\,CZ^\\dagger$，$CZ\\,Z_1\\,CZ^\\dagger$ を求めよ．\n\\item $|00\\rangle$ から $H$ と $CZ$ でベル状態 $\\frac{|00\\rangle+|11\\rangle}{\\sqrt2}$ を作る回路を示せ．\n\\item $R_z(\\theta)=R_x(\\frac\\pi2)R_y(\\theta)R_x(-\\frac\\pi2)$ を示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $X_1Z_2$，$Z_1X_2$，$Z_1$　(2) 両方に $H$，$CZ$，第2量子ビットに $H$　(3) $R_x(\\frac\\pi2)$ が $y$ 軸を $z$ 軸に回す"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $H\\otimes H|00\\rangle=|{++}\\rangle$，$CZ$ で $\\frac{|0+\\rangle+|1-\\rangle}{\\sqrt2}$，$H_2$ で $|\\Phi^+\\rangle$．\n\n(3) 数値で確認．"
+   }
+  ],
+  "idea": {
+   "tex": "クリフォードゲートはパウリ演算子をパウリ演算子に写す．原題の CNOT を CZ に変えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "クリフォードゲート",
+   "制御Z",
+   "回転ゲート",
+   "パウリ演算子"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-052",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 30,
+  "theme": "位相減衰の2つのクラウス表示を結ぶユニタリ（λ = 3/4）",
+  "topic": "位相減衰の2つのクラウス表示を結ぶユニタリ（λ = 3/4）",
+  "statement": {
+   "tex": "位相減衰 $E_0=\\mathrm{diag}(1,\\sqrt{1-\\lambda})$，$E_1=\\mathrm{diag}(0,\\sqrt\\lambda)$ と $\\tilde E_0=\\sqrt\\alpha I$，$\\tilde E_1=\\sqrt{1-\\alpha}Z$（$\\alpha=\\frac{1+\\sqrt{1-\\lambda}}2$）を考える．$\\lambda=\\frac34$ とする．\n\\begin{enumerate}\n\\item 両者が同じチャネルであることを，非対角成分の倍率で確かめよ．\n\\item $\\tilde E_k=\\sum_ju_{kj}E_j$ となるユニタリ $u$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) どちらも非対角成分を $\\sqrt{1-\\lambda}=\\frac12$ 倍　(2) $u=\\begin{pmatrix}\\frac{\\sqrt3}2&\\frac12\\\\\\frac12&-\\frac{\\sqrt3}2\\end{pmatrix}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\alpha-(1-\\alpha)=2\\alpha-1=\\sqrt{1-\\lambda}$．\n\n(2) 対角成分を比べて連立方程式（数値で確認）．"
+   }
+  ],
+  "idea": {
+   "tex": "同じチャネルのクラウス表示はユニタリで結ばれる．原題の一般の $\\lambda$ を具体化してユニタリを求めさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "位相減衰",
+   "クラウス演算子",
+   "ユニタリの自由度"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-053",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 30,
+  "theme": "ハミング符号の重みの分布と双対符号（シンプレックス符号）",
+  "topic": "ハミング符号の重みの分布と双対符号（シンプレックス符号）",
+  "statement": {
+   "tex": "[7,4] ハミング符号 $C$（パリティ検査行列の第 $j$ 列が $j$ の2進表示）を考える．\n\\begin{enumerate}\n\\item 16個の符号語の重みの分布を求め，最小距離を答えよ．\n\\item 双対符号 $C^\\perp$ の符号語の重みを求め，$C^\\perp\\subset C$ を確かめよ．\n\\item 1ビットの誤りの位置がシンドロームの2進表示で与えられる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 重み0：1，3：7，4：7，7：1；$d=3$　(2) 重み0が1つ，4が7つ（8個）；すべて偶数の重みで $C$ に含まれる　(3) $H\\boldsymbol e_j$ は $H$ の第 $j$ 列"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 数値で数え上げ．"
+   }
+  ],
+  "idea": {
+   "tex": "スティーン符号の土台は $C^\\perp\\subset C$ をみたすハミング符号である．原題の長い手順を，重みの分布と双対性の確認にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ハミング符号",
+   "スティーン符号",
+   "双対符号",
+   "最小距離"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-054",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ベル状態で Z⊗I を測るとスタビライザーはどう変わるか",
+  "topic": "ベル状態で Z⊗I を測るとスタビライザーはどう変わるか",
+  "statement": {
+   "tex": "$|\\Phi^+\\rangle$ は $\\langle XX,ZZ\\rangle$ で安定化される．\n\\begin{enumerate}\n\\item $Z\\otimes I$ を測る．$Z\\otimes I$ と反可換な生成元を挙げ，測定後のスタビライザーを求めよ（結果 $k$）．\n\\item 測定後の状態を具体的に書け．\n\\item $Z\\otimes Z$ を測った場合はどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $XX$ と反可換；$\\langle(-1)^kZI,\\ ZZ\\rangle$　(2) $k=0$：$|00\\rangle$，$k=1$：$|11\\rangle$（各確率 $\\frac12$）　(3) $ZZ$ はスタビライザーの元なので結果は必ず $+1$ で状態は変わらない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 反可換な生成元を測定演算子で置きかえ，残りは可換なものを保つ．"
+   }
+  ],
+  "idea": {
+   "tex": "パウリ測定はスタビライザーの生成元の入れかえで追跡できる．原題の $I\\otimes Y$ を $Z\\otimes I$ に変えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "スタビライザー形式",
+   "測定",
+   "ベル状態"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-055",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "3量子ビットのビット反転符号で無害な誤り・論理誤り",
+  "topic": "3量子ビットのビット反転符号で無害な誤り・論理誤り",
+  "statement": {
+   "tex": "$|0_L\\rangle=|000\\rangle$，$|1_L\\rangle=|111\\rangle$，スタビライザー $\\langle ZZI,IZZ\\rangle$ とする．\n\\begin{enumerate}\n\\item 誤り $ZZI$，$ZIZ$，$ZII$，$XXX$，$XII$ を，「スタビライザーの元（無害）」「論理演算子（検出不能）」「検出・訂正可能」に分類せよ．\n\\item スタビライザーの元である誤りが受動的に訂正される（DFS）理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 無害：$ZZI$，$ZIZ$；論理：$ZII$（論理 $Z$），$XXX$（論理 $X$）；訂正可能：$XII$　(2) 符号空間の上で恒等的に作用する"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) スタビライザーと可換で群に含まれないものが論理演算子．$XII$ は $ZZI$ と反可換で検出される．"
+   }
+  ],
+  "idea": {
+   "tex": "誤りの性質はスタビライザーと正規化群に対する位置で決まる．原題の個別の場合を分類の問題にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "スタビライザー符号",
+   "デコヒーレンスフリー部分空間",
+   "論理演算子"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-056",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "1量子ビットのクリフォード群の位数は 24",
+  "topic": "1量子ビットのクリフォード群の位数は 24",
+  "statement": {
+   "tex": "$H$ と $S$ が生成する1量子ビットのユニタリの群（全体の位相を除く）を考える．\n\\begin{enumerate}\n\\item クリフォード演算は $X\\to\\pm P$，$Z\\to\\pm Q$（$P\\neq Q$ はパウリ）を定め，その組の数から群の位数を求めよ．\n\\item $H$ と $S$ の作用 $X\\leftrightarrow Z$，$X\\to Y$ を確かめよ．\n\\item なぜこの群だけでは量子計算が古典的にシミュレートできるか（ゴッテスマン＝ニル）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $X$ の行き先 6 通り × $Z$ の行き先 4 通り $=24$　(2) $HXH=Z$，$SXS^\\dagger=Y$　(3) 状態をスタビライザー（$n$ 個のパウリ）で追跡でき，$O(n^2)$ の古典計算で済む"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 数値で生成して 24 を確認．"
+   }
+  ],
+  "idea": {
+   "tex": "クリフォード群はパウリ群の置換として数え上げられる．原題の構成の証明を，群の位数の計算にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "クリフォード群",
+   "ゴッテスマン＝ニルの定理",
+   "正規化群"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-057",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 30,
+  "theme": "制御位相ゲートを CNOT 2個と R_z で作る：3量子ビット QFT の CNOT 数",
+  "topic": "制御位相ゲートを CNOT 2個と R_z で作る：3量子ビット QFT の CNOT 数",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $CP(\\theta)=\\mathrm{diag}(1,1,1,e^{i\\theta})$ が $e^{i\\theta/4}(R_z(\\frac\\theta2)\\otimes I)\\,\\mathrm{CNOT}\\,(I\\otimes R_z(-\\frac\\theta2))\\,\\mathrm{CNOT}\\,(I\\otimes R_z(\\frac\\theta2))$ に等しいことを示せ．\n\\item 3量子ビットの QFT（制御位相3つと最後の SWAP）に必要な CNOT の数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 数値・行列計算で確認　(2) $3\\times2+3=9$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) SWAP は CNOT 3個．"
+   }
+  ],
+  "idea": {
+   "tex": "制御回転は CNOT と1量子ビットの回転に分解できる．原題のクラスター状態の構成の前段として，資源を数えさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "制御位相ゲート",
+   "回路分解",
+   "量子フーリエ変換"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-058",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "N = 4 のグローバー探索は Δt = π で1回で厳密に成功する",
+  "topic": "N = 4 のグローバー探索は Δt = π で1回で厳密に成功する",
+  "statement": {
+   "tex": "$U(\\Delta t)=e^{-i|\\psi\\rangle\\langle\\psi|\\Delta t}e^{-i|x\\rangle\\langle x|\\Delta t}$，$|\\psi\\rangle$ は一様な重ね合わせ（$N$ 状態）とする．\n\\begin{enumerate}\n\\item $\\Delta t=\\pi$ で $e^{-i\\pi|x\\rangle\\langle x|}=I-2|x\\rangle\\langle x|$ となり，グローバーの演算子（符号を除く）になることを示せ．\n\\item $N=4$ では1回の適用で $|x\\rangle$ に到達することを示せ．\n\\item 一般の $N$ で確率1にするには $\\Delta t$ をどう調整するか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $e^{-i\\pi P}=I-2P$（$P$ は射影）　(2) $\\sin\\theta=\\frac12$，$3\\theta=\\frac\\pi2$　(3) 回転角が整数回で正確に $\\pi/2$ に達するよう $\\Delta t$ を小さくする"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) グローバーの1回で振幅は $\\sin3\\theta=1$．"
+   }
+  ],
+  "idea": {
+   "tex": "グローバー探索は2次元の回転であり，回転角を調整すれば確実に成功する．原題の一般論を最小の例で確認させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "グローバー探索",
+   "連続時間",
+   "振幅増幅"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-059",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "シュミット数と絡み合いエントロピーの計算",
+  "topic": "シュミット数と絡み合いエントロピーの計算",
+  "statement": {
+   "tex": "次の状態のシュミット数とエンタングルメントエントロピー（ビット）を求めよ．\n\\begin{enumerate}\n\\item $\\frac1{\\sqrt3}(|00\\rangle+|12\\rangle+|21\\rangle)$\n\\item $\\frac12(|00\\rangle+|02\\rangle+|11\\rangle+|20\\rangle+|22\\rangle)$ を規格化したもの（係数行列 $\\begin{pmatrix}1&0&1\\\\0&1&0\\\\1&0&1\\end{pmatrix}$）\n\\item $\\frac1{\\sqrt3}(|00\\rangle+|01\\rangle+|11\\rangle)$\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 3，$\\log_23\\approx1.585$　(2) 2（$\\lambda^2=0.8,0.2$），$0.722$　(3) 2（$\\lambda^2=\\frac{3\\pm\\sqrt5}6$），$0.550$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "係数行列の特異値（数値で確認）．"
+   }
+  ],
+  "idea": {
+   "tex": "シュミット数は係数行列の階数で，エントロピーは特異値で決まる．原題の状態を別の例に変えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "シュミット分解",
+   "もつれ",
+   "エンタングルメントエントロピー"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-060",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "測定して再準備するクローン：平均忠実度 2/3",
+  "topic": "測定して再準備するクローン：平均忠実度 2/3",
+  "statement": {
+   "tex": "未知のスピン1/2の状態を $z$ 方向で測定し，結果の状態を2つ作る「クローン」を考える．\n\\begin{enumerate}\n\\item 入力がブロッホ球上の極角 $\\theta$ のとき，各コピーの忠実度を求めよ．\n\\item 球面で平均した忠実度を求めよ．\n\\item 最適な普遍的クローンの忠実度 $5/6$ と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac{1+\\cos^2\\theta}2$　(2) $\\frac23$　(3) 量子的なクローンの方が良いが $1$ にはならない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\cos^2\\frac\\theta2\\cdot\\cos^2\\frac\\theta2+\\sin^2\\frac\\theta2\\cdot\\sin^2\\frac\\theta2$．"
+   }
+  ],
+  "idea": {
+   "tex": "完全な複製はできないが，近似の精度は計算できる．原題の不可能性の証明を，忠実度の比較にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) (1+cos(θ)^2)/2\n(2) 2/3\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "量子複製不可能定理",
+   "忠実度",
+   "ブロッホ球"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-061",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 2,
+  "minutes": 25,
+  "theme": "一般の反射率のビームスプリッターでのホン＝オウ＝マンデル効果：同時計数 cos²2θ",
+  "topic": "一般の反射率のビームスプリッターでのホン＝オウ＝マンデル効果：同時計数 cos²2θ",
+  "statement": {
+   "tex": "$a_1^\\dagger\\to\\cos\\theta\\,b_1^\\dagger+i\\sin\\theta\\,b_2^\\dagger$，$a_2^\\dagger\\to i\\sin\\theta\\,b_1^\\dagger+\\cos\\theta\\,b_2^\\dagger$ とする．\n\\begin{enumerate}\n\\item 入力 $|1,1\\rangle$ の出力で $|1,1\\rangle$ となる確率を求めよ．\n\\item $\\theta=\\pi/4$ と $\\theta=\\pi/6$ の値を求めよ．\n\\item 入力 $|2,0\\rangle$，$\\theta=\\pi/4$ で出力 $|1,1\\rangle$ の確率を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\cos^22\\theta$　(2) $0$；$\\frac14$　(3) $\\frac12$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 振幅 $\\cos^2\\theta-\\sin^2\\theta$．\n\n(3) $\\frac1{\\sqrt2}(b_1^\\dagger+ib_2^\\dagger)^2/2$ の交差項 $2i\\cdot\\frac12$．"
+   }
+  ],
+  "idea": {
+   "tex": "2光子の干渉は反射率で連続的に変わる．原題の50:50を一般化した．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) cos(θ)^22\n(2) 記述\n(3) 1/2"
+  },
+  "methods": [],
+  "tags": [
+   "ビームスプリッター",
+   "2光子干渉",
+   "HOM効果"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "QM-10-007",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -619,6 +2800,2110 @@
   }
  },
  {
+  "id": "QM-10-062",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "雑音のあるもつれによるCHSHゲーム",
+  "topic": "雑音のあるもつれによるCHSHゲーム",
+  "statement": {
+   "tex": "Alice と Bob は通信できず，審判からそれぞれ一様ランダムなビット $x,y\\in\\{0,1\\}$ を受け取り，ビット $a,b$ を返す．$a\\oplus b=xy$ なら勝ちである．2人はあらかじめ状態\n\\[ \\rho=v\\,|\\Phi^+\\rangle\\langle\\Phi^+|+(1-v)\\frac{\\mathbb{1}}{4},\\qquad |\\Phi^+\\rangle=\\tfrac{1}{\\sqrt2}(|++\\rangle+|--\\rangle),\\ 0\\le v\\le1 \\]\nを共有する．Alice は $x$ に応じて角 $\\alpha_x$ の基底 $\\{\\cos\\frac{\\alpha_x}{2}|+\\rangle+\\sin\\frac{\\alpha_x}{2}|-\\rangle,\\ -\\sin\\frac{\\alpha_x}{2}|+\\rangle+\\cos\\frac{\\alpha_x}{2}|-\\rangle\\}$ で測定し，前者なら $a=0$，後者なら $a=1$ とする．Bob も同様に角 $\\beta_y$ で測定する．\n\\begin{enumerate}\n\\item $P(a=b\\mid x,y)=\\frac12+\\frac{v}{2}\\cos(\\alpha_x-\\beta_y)$ を示せ．\n\\item 勝率を角度で表し，その最大値が $\\frac12+\\frac{\\sqrt2}{4}v$ であることを示せ．\n\\item 古典戦略の最大勝率は $3/4$ である．量子戦略が古典を上回るための $v$ の条件を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $P_{\\rm win}=\\frac12+\\frac{v}{8}[\\cos(\\alpha_0-\\beta_0)+\\cos(\\alpha_0-\\beta_1)+\\cos(\\alpha_1-\\beta_0)-\\cos(\\alpha_1-\\beta_1)]$，最大 $\\frac12+\\frac{\\sqrt2}{4}v$．　(3) $v>1/\\sqrt2\\approx0.707$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 実の基底ベクトル $|u\\rangle,|w\\rangle$ について $\\langle u\\otimes w|\\Phi^+\\rangle=\\frac{1}{\\sqrt2}\\langle u|w\\rangle$（$|\\Phi^+\\rangle$ の係数行列が $\\mathbb 1/\\sqrt2$）．同じ結果 $a=b=0$ の確率は $\\frac12\\cos^2\\frac{\\alpha_x-\\beta_y}{2}$，$a=b=1$ も同じ．よって純粋部分で $P(a=b)=\\cos^2\\frac{\\alpha_x-\\beta_y}{2}=\\frac12+\\frac12\\cos(\\alpha_x-\\beta_y)$．$\\mathbb 1/4$ の部分は結果が完全にランダムで $P(a=b)=\\frac12$．混合すると $P=\\frac12+\\frac v2\\cos(\\alpha_x-\\beta_y)$．\n(2) $(x,y)\\ne(1,1)$ では $a=b$，$(1,1)$ では $a\\ne b$ が勝ち．4通りが等確率なので\n\\[ P_{\\rm win}=\\frac12+\\frac{v}{8}S,\\quad S=\\cos(\\alpha_0-\\beta_0)+\\cos(\\alpha_0-\\beta_1)+\\cos(\\alpha_1-\\beta_0)-\\cos(\\alpha_1-\\beta_1). \\]\n単位ベクトル $\\boldsymbol u_x=(\\cos\\alpha_x,\\sin\\alpha_x)$，$\\boldsymbol w_y$ を使うと $S=\\boldsymbol u_0\\cdot(\\boldsymbol w_0+\\boldsymbol w_1)+\\boldsymbol u_1\\cdot(\\boldsymbol w_0-\\boldsymbol w_1)\\le|\\boldsymbol w_0+\\boldsymbol w_1|+|\\boldsymbol w_0-\\boldsymbol w_1|=2\\cos\\frac\\varphi2+2\\sin\\frac\\varphi2\\le2\\sqrt2$（$\\varphi$ は $\\boldsymbol w_0,\\boldsymbol w_1$ のなす角，等号は $\\varphi=\\pi/2$）．例：$\\alpha_0=0,\\alpha_1=\\pi/2,\\beta_0=\\pi/4,\\beta_1=-\\pi/4$ で $S=2\\sqrt2$．よって $P_{\\max}=\\frac12+\\frac{\\sqrt2}{4}v$．\n(3) $\\frac12+\\frac{\\sqrt2}{4}v>\\frac34\\iff v>\\frac{1}{\\sqrt2}$．$v=1$ で $\\cos^2\\frac\\pi8\\approx0.854$．"
+   }
+  ],
+  "idea": {
+   "tex": "白色雑音の混ざったもつれ状態では相関がv倍に縮み，CHSHゲームで古典を超えるにはv>1/√2が必要になる（ツィレルソン上限の利用）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "CHSH",
+   "ベル不等式",
+   "ウェルナー状態",
+   "量子ゲーム",
+   "ツィレルソン上限"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-063",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "3スピン状態と測定による絡み合いの取り出し",
+  "topic": "3スピン状態と測定による絡み合いの取り出し",
+  "statement": {
+   "tex": "スピン $\\frac12$ の3粒子 A, B, C が $S_z$ 基底（$|\\!\\uparrow\\rangle,|\\!\\downarrow\\rangle$，A,B,C の順に並べる）で\n\\[ |\\psi\\rangle=\\frac{1}{\\sqrt3}\\Big(|\\!\\uparrow\\uparrow\\downarrow\\rangle+|\\!\\downarrow\\downarrow\\uparrow\\rangle+i\\,|\\!\\uparrow\\downarrow\\downarrow\\rangle\\Big) \\]\nの状態にある．\n\\begin{enumerate}\n\\item A の縮約密度行列 $\\rho_A$ を求め，A の $S_x$ を測って $+\\hbar/2$ を得る確率を求めよ．\n\\item B と C の縮約密度行列 $\\rho_{BC}$ を求め，それが積状態の混合（可分状態）として書けることを具体的に示せ．\n\\item A の $S_z$ を測定した場合と $S_x$ を測定した場合のそれぞれについて，各結果に対する BC の条件付き状態を求め，その絡み合いを共起度（concurrence）$C=2|\\alpha\\delta-\\beta\\gamma|$（純粋状態 $\\alpha|\\!\\uparrow\\uparrow\\rangle+\\beta|\\!\\uparrow\\downarrow\\rangle+\\gamma|\\!\\downarrow\\uparrow\\rangle+\\delta|\\!\\downarrow\\downarrow\\rangle$ に対して）で評価せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\rho_A={\\rm diag}(2/3,1/3)$，確率 $1/2$．\n(2) $\\rho_{BC}=\\frac23|\\chi\\rangle\\langle\\chi|\\otimes|\\!\\downarrow\\rangle\\langle\\downarrow\\!|+\\frac13|\\!\\downarrow\\uparrow\\rangle\\langle\\downarrow\\uparrow\\!|$，$|\\chi\\rangle=(|\\!\\uparrow\\rangle+i|\\!\\downarrow\\rangle)/\\sqrt2$（可分）．\n(3) $S_z$ 測定：結果 $\\uparrow$（確率 2/3）で $|\\chi\\rangle|\\!\\downarrow\\rangle$，$\\downarrow$（1/3）で $|\\!\\downarrow\\uparrow\\rangle$，ともに $C=0$．$S_x$ 測定：結果 $\\pm$（各 1/2）で $\\frac1{\\sqrt3}(|\\!\\uparrow\\downarrow\\rangle\\pm|\\!\\downarrow\\uparrow\\rangle+i|\\!\\downarrow\\downarrow\\rangle)$，ともに $C=2/3$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) A の状態で分けると $|\\psi\\rangle=\\frac1{\\sqrt3}\\big[|\\!\\uparrow\\rangle_A(|\\!\\uparrow\\downarrow\\rangle+i|\\!\\downarrow\\downarrow\\rangle)+|\\!\\downarrow\\rangle_A|\\!\\downarrow\\uparrow\\rangle\\big]$．BC 側の2つのベクトルはノルム2乗が 2 と 1 で互いに直交するから\n\\[ \\rho_A=\\frac13\\begin{pmatrix}2&0\\\\0&1\\end{pmatrix}. \\]\n非対角成分がゼロなので $P(S_x=+)=\\langle+_x|\\rho_A|+_x\\rangle=\\frac12(\\frac23+\\frac13)=\\frac12$．\n(2) 基底 $|\\!\\uparrow\\uparrow\\rangle,|\\!\\uparrow\\downarrow\\rangle,|\\!\\downarrow\\uparrow\\rangle,|\\!\\downarrow\\downarrow\\rangle$ で A をトレースアウトすると，A$=\\uparrow$ の成分 $\\frac1{\\sqrt3}(|\\!\\uparrow\\downarrow\\rangle+i|\\!\\downarrow\\downarrow\\rangle)$ と A$=\\downarrow$ の成分 $\\frac1{\\sqrt3}|\\!\\downarrow\\uparrow\\rangle$ の射影の和：\n\\[ \\rho_{BC}=\\frac13\\begin{pmatrix}0&0&0&0\\\\0&1&0&-i\\\\0&0&1&0\\\\0&i&0&1\\end{pmatrix}. \\]\n第1項は $\\frac23|\\chi\\rangle\\langle\\chi|\\otimes|\\!\\downarrow\\rangle\\langle\\downarrow\\!|$（$|\\!\\uparrow\\downarrow\\rangle+i|\\!\\downarrow\\downarrow\\rangle=\\sqrt2|\\chi\\rangle|\\!\\downarrow\\rangle$），第2項は $\\frac13|\\!\\downarrow\\rangle\\langle\\downarrow\\!|\\otimes|\\!\\uparrow\\rangle\\langle\\uparrow\\!|$．どちらも積状態なので $\\rho_{BC}$ は可分で，BC 間に絡み合いはない（Wootters の共起度も 0）．\n(3) $S_z$ 測定：上の分解そのままで，$\\uparrow$ なら BC は $|\\chi\\rangle|\\!\\downarrow\\rangle$，$\\downarrow$ なら $|\\!\\downarrow\\uparrow\\rangle$．どちらも積状態で $C=0$．\n$S_x$ 測定：$\\langle\\pm_x|_A=\\frac1{\\sqrt2}(\\langle\\uparrow\\!|\\pm\\langle\\downarrow\\!|)$ を作用させると BC の（未規格化）状態は $\\frac1{\\sqrt6}(|\\!\\uparrow\\downarrow\\rangle+i|\\!\\downarrow\\downarrow\\rangle\\pm|\\!\\downarrow\\uparrow\\rangle)$．ノルム2乗 $1/2$ が各結果の確率で，規格化すると\n\\[ |\\phi_\\pm\\rangle=\\frac1{\\sqrt3}\\big(|\\!\\uparrow\\downarrow\\rangle\\pm|\\!\\downarrow\\uparrow\\rangle+i|\\!\\downarrow\\downarrow\\rangle\\big). \\]\n$\\alpha=0,\\ \\beta=\\frac1{\\sqrt3},\\ \\gamma=\\pm\\frac1{\\sqrt3},\\ \\delta=\\frac{i}{\\sqrt3}$ より $C=2|0-\\beta\\gamma|=\\frac23$．\n結論：BC は単独では可分だが，A を適切な基底（$S_x$）で測って結果を伝えると，平均共起度 $2/3$ の絡み合った状態を BC に作れる（「支援による絡み合い」）．$S_z$ 測定ではそれは起こらない．"
+   }
+  ],
+  "idea": {
+   "tex": "縮約状態が可分でも，第三者の測定基底の選び方次第で残りの2体に絡み合いを取り出せる．測定基底によって条件付き状態の分解が変わることが核心．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "密度行列",
+   "部分トレース",
+   "可分状態",
+   "共起度",
+   "3量子ビット",
+   "測定"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-064",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "純粋化の一意性と結ぶユニタリの構成",
+  "topic": "純粋化の一意性と結ぶユニタリの構成",
+  "statement": {
+   "tex": "1量子ビット A の密度行列 $\\rho_A=\\frac12(1+r\\sigma_x)\\ (0<r<1)$ を考える．純粋状態 $|\\Psi\\rangle\\in\\mathcal H_A\\otimes\\mathcal H_B$ が ${\\rm Tr}_B|\\Psi\\rangle\\langle\\Psi|=\\rho_A$ を満たすとき，$|\\Psi\\rangle$ を $\\rho_A$ の純粋化という．\n\\begin{enumerate}\n\\item $\\mathcal H_B$ を1量子ビット（基底 $|0\\rangle,|1\\rangle$）とし，$\\rho_A$ のスペクトル分解を用いた純粋化 $|\\Psi_1\\rangle$ と，$|\\Psi_2\\rangle=\\sum_{i,j}(\\sqrt{\\rho_A})_{ij}|i\\rangle_A|j\\rangle_B$（$|i\\rangle$ は $\\sigma_z$ 基底）を書き下し，後者が実際に純粋化であることを一般の $\\rho_A$ について示せ．\n\\item $|\\Psi_2\\rangle=(1\\otimes U_B)|\\Psi_1\\rangle$ を満たす $U_B$ を求め，それが一意であることを示せ．\n\\item 一般に，同じ $\\rho_A$ の2つの純粋化 $|\\Psi\\rangle,|\\Psi'\\rangle$（同じ $\\mathcal H_B$）は B だけのユニタリで結ばれることを示せ．また $\\mathcal H_B$ が3次元のとき，(2) に対応する $U_B$ にはどれだけの任意性が残るか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $|\\Psi_1\\rangle=\\sqrt{\\lambda_+}|+\\rangle|0\\rangle+\\sqrt{\\lambda_-}|-\\rangle|1\\rangle$，$\\lambda_\\pm=\\frac{1\\pm r}2$；$|\\Psi_2\\rangle=\\sqrt{\\lambda_+}|+\\rangle|+\\rangle+\\sqrt{\\lambda_-}|-\\rangle|-\\rangle$．純粋化であることの証明（解説参照）．\n(2) $U_B=\\frac1{\\sqrt2}\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}$（アダマール），$r$ によらず一意．\n(3) 証明（解説参照）．3次元では $\\rho_A$ の台に対応する2次元部分空間の外の1次元に位相 $e^{i\\varphi}$ の任意性（$U(1)$）が残る．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\rho_A$ の固有値は $\\lambda_\\pm=\\frac{1\\pm r}{2}$，固有ベクトル $|\\pm\\rangle=(|0\\rangle\\pm|1\\rangle)/\\sqrt2$．よって $|\\Psi_1\\rangle=\\sqrt{\\lambda_+}|+\\rangle|0\\rangle+\\sqrt{\\lambda_-}|-\\rangle|1\\rangle$ で ${\\rm Tr}_B|\\Psi_1\\rangle\\langle\\Psi_1|=\\lambda_+|+\\rangle\\langle+|+\\lambda_-|-\\rangle\\langle-|=\\rho_A$．\n一般に $|\\Psi\\rangle=\\sum_{ij}M_{ij}|i\\rangle|j\\rangle$ なら ${\\rm Tr}_B|\\Psi\\rangle\\langle\\Psi|=\\sum_{ii'}(MM^\\dagger)_{ii'}|i\\rangle\\langle i'|$．$M=\\sqrt{\\rho_A}$（エルミート）なら $MM^\\dagger=\\rho_A$ なので $|\\Psi_2\\rangle$ は純粋化．今の場合 $\\sqrt{\\rho_A}=\\sqrt{\\lambda_+}|+\\rangle\\langle+|+\\sqrt{\\lambda_-}|-\\rangle\\langle-|$ は実行列だから $|\\Psi_2\\rangle=\\sqrt{\\lambda_+}|+\\rangle|+\\rangle+\\sqrt{\\lambda_-}|-\\rangle|-\\rangle$．\n(2) 比べると $U_B|0\\rangle=|+\\rangle$，$U_B|1\\rangle=|-\\rangle$ であればよく，$U_B=H=\\frac1{\\sqrt2}\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}$．係数行列で書けば $M_2=M_1U_B^{T}$ で，$\\lambda_\\pm>0$ より $M_1$ は可逆，したがって $U_B^T=M_1^{-1}M_2$ は一意に決まる．\n(3) $\\rho_A=\\sum_k\\lambda_k|k\\rangle\\langle k|$（$\\lambda_k>0$，$k=1..s$）とし，任意の純粋化を $|\\Psi\\rangle=\\sum_k|k\\rangle|\\tilde\\phi_k\\rangle$ と展開すると $\\rho_A$ の行列要素は $\\langle k|\\rho_A|k'\\rangle=\\langle\\tilde\\phi_{k'}|\\tilde\\phi_k\\rangle$．よって $\\langle\\tilde\\phi_{k'}|\\tilde\\phi_k\\rangle=\\lambda_k\\delta_{kk'}$，すなわち $|\\phi_k\\rangle=\\tilde\\phi_k/\\sqrt{\\lambda_k}$ は正規直交で $|\\Psi\\rangle=\\sum_k\\sqrt{\\lambda_k}|k\\rangle|\\phi_k\\rangle$．$\\rho_A$ の台の外の $|k\\rangle$ の成分はノルムがゼロで消える．もう一つの純粋化も $|\\Psi'\\rangle=\\sum_k\\sqrt{\\lambda_k}|k\\rangle|\\phi'_k\\rangle$ と書け，正規直交系 $\\{\\phi_k\\}\\to\\{\\phi'_k\\}$ の等長写像を $\\mathcal H_B$ 全体のユニタリ $U_B$ に拡張すれば $|\\Psi'\\rangle=(1\\otimes U_B)|\\Psi\\rangle$．（縮退がある場合も，同じ固有空間内の基底の取り方は上の議論に吸収される．）\n$\\dim\\mathcal H_B=3$ なら，$U_B$ は2次元部分空間 ${\\rm span}\\{\\phi_1,\\phi_2\\}$ 上で決まり，直交補空間（1次元）上は任意のユニタリ，すなわち位相 $e^{i\\varphi}$ だけの任意性が残る．$\\dim\\mathcal H_B={\\rm rank}\\,\\rho_A$ のときに限り $U_B$ は一意．"
+   }
+  ],
+  "idea": {
+   "tex": "純粋化は係数行列 M で MM†=ρ という条件に帰着し，√ρ を使う標準的純粋化とスペクトル分解の純粋化はB側の基底変換（ここではアダマール）で結ばれる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "純粋化",
+   "密度行列",
+   "Schmidt分解",
+   "ユニタリ自由度"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-065",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "Araki–Lieb不等式と負の条件付きエントロピー",
+  "topic": "Araki–Lieb不等式と負の条件付きエントロピー",
+  "statement": {
+   "tex": "フォン・ノイマンエントロピー $S(\\rho)=-{\\rm Tr}\\,\\rho\\ln\\rho$ について，劣加法性 $S(\\rho_{AB})\\le S(\\rho_A)+S(\\rho_B)$ は既知としてよい．\n\\begin{enumerate}\n\\item 純粋化を用いて，Araki–Lieb 不等式 $S(\\rho_{AB})\\ge|S(\\rho_A)-S(\\rho_B)|$ を示せ．\n\\item 2量子ビット状態 $\\rho_{AB}(p)=p|\\Phi^+\\rangle\\langle\\Phi^+|+(1-p)|\\Phi^-\\rangle\\langle\\Phi^-|$（$|\\Phi^\\pm\\rangle=(|00\\rangle\\pm|11\\rangle)/\\sqrt2$，$0\\le p\\le1$）について $S_{AB},S_A,S_B$，相互情報量 $I=S_A+S_B-S_{AB}$，条件付きエントロピー $S(A|B)=S_{AB}-S_B$ を求めよ．古典的な確率分布では $S(A|B)\\ge0$ であることと比較せよ．\n\\item $\\rho_{AB}(p)$ の部分転置の固有値を求めて絡み合っている $p$ の範囲を決め，(2) の結果と照合せよ．また $I=\\frac32\\ln2$ となる $p$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $S_{AB}=h(p)\\equiv-p\\ln p-(1-p)\\ln(1-p)$，$S_A=S_B=\\ln2$，$I=2\\ln2-h(p)$，$S(A|B)=h(p)-\\ln2\\le0$（$p\\ne\\frac12$ で負）．\n(3) 固有値 $\\frac12,\\frac12,\\pm\\frac{2p-1}{2}$；$p\\ne\\frac12$ で絡み合い（負の条件付きエントロピーと一致）．$I=\\frac32\\ln2$ は $p\\approx0.890$ または $0.110$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\rho_{AB}$ を補助系 C で純粋化し $|\\Psi\\rangle_{ABC}$ とする．全体が純粋なので任意の2分割で両側のエントロピーは等しい（Schmidt 分解で縮約状態の非零固有値が一致）：$S_{AB}=S_C$，$S_{AC}=S_B$．A と C に劣加法性を適用すると $S_{AC}\\le S_A+S_C$，すなわち $S_B\\le S_A+S_{AB}$，$S_{AB}\\ge S_B-S_A$．A と B を入れ替えれば $S_{AB}\\ge S_A-S_B$．合わせて $S_{AB}\\ge|S_A-S_B|$．\n(2) $|\\Phi^\\pm\\rangle$ は直交するので $\\rho_{AB}$ の固有値は $p,1-p$ で $S_{AB}=h(p)$．一方 ${\\rm Tr}_B|\\Phi^\\pm\\rangle\\langle\\Phi^\\pm|=\\frac12\\mathbb 1$ で，$\\rho_{AB}$ は両者の確率混合だから $\\rho_A=\\rho_B=\\frac12\\mathbb1$，$S_A=S_B=\\ln2$．よって\n\\[ I=2\\ln2-h(p),\\qquad S(A|B)=h(p)-\\ln2. \\]\n$h(p)\\le\\ln2$ で等号は $p=\\frac12$ のみなので，$p\\ne\\frac12$ で $S(A|B)<0$．古典的には $H(A,B)\\ge H(B)$（全体の不確かさは部分より小さくなれない）だから，負の値は量子相関の現れである．Araki–Lieb は $h(p)\\ge0$ で自明に満たされ，$p=0,1$（純粋な Bell 状態）で等号．\n(3) $z$ 基底で $\\rho_{AB}=\\frac12(|00\\rangle\\langle00|+|11\\rangle\\langle11|)+\\frac{2p-1}{2}(|00\\rangle\\langle11|+|11\\rangle\\langle00|)$．B について部分転置すると $|00\\rangle\\langle11|\\to|01\\rangle\\langle10|$ となり，部分転置行列は ${\\rm diag}$ ブロック $\\frac12,\\frac12$ と $\\{|01\\rangle,|10\\rangle\\}$ 上の $\\frac{2p-1}{2}\\sigma_x$．固有値は $\\frac12,\\frac12,\\pm\\frac{2p-1}{2}$．負の固有値 $-\\frac{|2p-1|}2$ が現れるのは $p\\ne\\frac12$ で，2量子ビットでは PPT 判定は必要十分なので，ちょうどこのとき絡み合っている．これは (2) で $S(A|B)<0$ となる範囲と一致する（可分状態では $S(A|B)\\ge0$）．\n$I=\\frac32\\ln2$ は $h(p)=\\frac12\\ln2=0.3466$．数値的に解いて $p\\approx0.8900$（または $1-p\\approx0.1100$）．"
+   }
+  ],
+  "idea": {
+   "tex": "純粋化で補助系を導入すると劣加法性から Araki–Lieb が出る．Bell 状態の混合では縮約状態が常に最大混合で，全体のエントロピーが部分より小さく（条件付きエントロピーが負に）なり得る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "フォン・ノイマンエントロピー",
+   "劣加法性",
+   "Araki-Lieb不等式",
+   "相互情報量",
+   "条件付きエントロピー",
+   "PPT判定"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-066",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 25,
+  "theme": "ブロッホ表示と状態識別",
+  "topic": "ブロッホ表示と状態識別",
+  "statement": {
+   "tex": "スピン $1/2$ の状態 $\\rho_a,\\rho_b$ はともに純粋状態で，ブロッホベクトルはそれぞれ単位ベクトル $\\boldsymbol{n}_a=(0,0,1)$，$\\boldsymbol{n}_b=(\\sin\\theta,0,\\cos\\theta)$（$0\\le\\theta\\le\\pi$）である．密度行列は一般に $\\rho=\\frac12(1+\\boldsymbol{n}\\cdot\\boldsymbol{\\sigma})$ と書けるものとする．\n\\begin{enumerate}\n\\item 確率 $p$ で $\\rho_a$，確率 $1-p$ で $\\rho_b$ を用意した混合状態 $\\rho=p\\rho_a+(1-p)\\rho_b$ のブロッホベクトルの長さ $|\\boldsymbol{n}|$ を $p,\\theta$ で表し，$\\rho$ の固有値を求めよ．$\\theta$ を固定したとき，$\\rho$ のフォン・ノイマンエントロピーが最大となる $p$ はいくらか．\n\\item 等しい事前確率 $1/2$ で $\\rho_a$ か $\\rho_b$ のどちらかが渡される．1回の射影測定で正しく言い当てる確率の最大値 $P_{\\rm succ}$ は $\\frac12\\left(1+\\frac12\\mathrm{Tr}\\,|\\rho_a-\\rho_b|\\right)$ で与えられる．これを $\\theta$ で表し，最適な測定の向きを答えよ．\n\\item (1) で $p=1/2$ とした $\\rho$ は，互いに直交する2つの純粋状態 $\\rho_c,\\rho_d$ の（一般には等確率でない）混合としても書けることを示し，$\\rho_c,\\rho_d$ のブロッホベクトルと重みを具体的に与えよ．この事実から，「混合状態の中身」を測定で決められるかについて何が言えるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $|\\boldsymbol{n}|=\\sqrt{1-4p(1-p)\\sin^2(\\theta/2)}$，固有値 $(1\\pm|\\boldsymbol{n}|)/2$，エントロピー最大は $p=1/2$．　(2) $P_{\\rm succ}=\\frac12\\left(1+\\sin\\frac{\\theta}{2}\\right)$，測定軸は $\\boldsymbol{n}_a-\\boldsymbol{n}_b$ 方向．　(3) $\\boldsymbol{n}_{c,d}=\\pm\\hat{\\boldsymbol{m}}$（$\\hat{\\boldsymbol{m}}=(\\sin\\frac\\theta2,0,\\cos\\frac\\theta2)$），重み $(1\\pm\\cos\\frac\\theta2)/2$．分解は一意でなく測定で区別できない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol{n}=p\\boldsymbol{n}_a+(1-p)\\boldsymbol{n}_b$ より\n\\[ |\\boldsymbol{n}|^2=p^2+(1-p)^2+2p(1-p)\\cos\\theta=1-2p(1-p)(1-\\cos\\theta)=1-4p(1-p)\\sin^2\\frac\\theta2. \\]\n$\\boldsymbol{n}\\cdot\\boldsymbol{\\sigma}$ の固有値は $\\pm|\\boldsymbol{n}|$ なので $\\rho$ の固有値は $\\lambda_\\pm=(1\\pm|\\boldsymbol{n}|)/2$．エントロピー $S=-\\sum\\lambda\\ln\\lambda$ は $|\\boldsymbol{n}|$ の減少関数であり，$|\\boldsymbol{n}|$ は $p(1-p)$ が最大の $p=1/2$ で最小になる．このとき $|\\boldsymbol{n}|=\\cos(\\theta/2)$．\n\n(2) $\\rho_a-\\rho_b=\\frac12(\\boldsymbol{n}_a-\\boldsymbol{n}_b)\\cdot\\boldsymbol{\\sigma}$ の固有値は $\\pm\\frac12|\\boldsymbol{n}_a-\\boldsymbol{n}_b|=\\pm\\sin\\frac\\theta2$．よって $\\mathrm{Tr}|\\rho_a-\\rho_b|=2\\sin\\frac\\theta2$ で\n\\[ P_{\\rm succ}=\\frac12\\left(1+\\sin\\frac\\theta2\\right). \\]\n最適測定は $\\rho_a-\\rho_b$ の固有基底，すなわち $(\\boldsymbol{n}_a-\\boldsymbol{n}_b)$ 方向のスピン測定で，$+$ なら $a$，$-$ なら $b$ と答える．$\\theta=\\pi$（直交）で確実，$\\theta\\to0$ で $1/2$ に近づく．\n\n(3) $p=1/2$ のとき $\\boldsymbol{n}=\\frac12(\\boldsymbol{n}_a+\\boldsymbol{n}_b)=\\cos\\frac\\theta2\\,\\hat{\\boldsymbol m}$，$\\hat{\\boldsymbol m}=(\\sin\\frac\\theta2,0,\\cos\\frac\\theta2)$．一方，$\\pm\\hat{\\boldsymbol m}$ 方向の純粋状態（互いに直交）を重み $q_\\pm=(1\\pm\\cos\\frac\\theta2)/2$ で混ぜたもののブロッホベクトルも $(q_+-q_-)\\hat{\\boldsymbol m}=\\cos\\frac\\theta2\\,\\hat{\\boldsymbol m}$ で一致する．密度行列はブロッホベクトルで完全に決まるので両者は同一の $\\rho$ である（これは $\\rho$ のスペクトル分解そのもの）．どの測定の統計も $\\rho$ だけで決まるため，「非直交な $a,b$ の等確率混合」か「直交する固有状態の非等確率混合」かは，いかなる測定でも区別できない．混合状態の分解は一意でない．"
+   }
+  ],
+  "idea": {
+   "tex": "ブロッホベクトルの長さで純度・エントロピー・状態識別（ヘルストローム限界）を統一的に扱い，混合状態の分解の非一意性に至る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "密度行列",
+   "ブロッホ球",
+   "フォンノイマンエントロピー",
+   "ヘルストローム限界",
+   "混合状態"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-067",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 25,
+  "theme": "GHZ状態の局所測定とエンタングルメント",
+  "topic": "GHZ状態の局所測定とエンタングルメント",
+  "statement": {
+   "tex": "3量子ビットの状態 $|\\Psi\\rangle=\\frac{1}{\\sqrt2}(|000\\rangle+|111\\rangle)$ を考える．\n\\begin{enumerate}\n\\item 第3量子ビットをトレースアウトした $\\rho_{12}$ を求め，それが2量子ビットの積状態の混合（可分状態）であることを示せ．\n\\item 第3量子ビットを，ブロッホ球上の単位ベクトル $\\boldsymbol{n}=(\\sin\\theta\\cos\\varphi,\\sin\\theta\\sin\\varphi,\\cos\\theta)$ 方向のスピンとして測定する．結果 $+1$ が得られる確率と，測定後の第1・2量子ビットの状態を求めよ．\n\\item (2) の測定後の状態のエンタングルメント・エントロピー（第1量子ビットの縮約密度行列のフォン・ノイマンエントロピー，底2）を $\\theta$ で表せ．結果 $-1$ の場合も同じになることを示し，第3量子ビットをどの向きで測れば第1・2量子ビットに最大エンタングル状態を確実に作れるか答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\rho_{12}=\\frac12(|00\\rangle\\langle00|+|11\\rangle\\langle11|)$．　(2) 確率 $1/2$，状態 $\\cos\\frac\\theta2|00\\rangle+e^{-i\\varphi}\\sin\\frac\\theta2|11\\rangle$．　(3) $S=-c\\log_2c-(1-c)\\log_2(1-c)$，$c=\\cos^2\\frac\\theta2$．赤道面（$\\theta=\\pi/2$，例えば $x$ 方向）で測定すれば常に1 ebit．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\rho_{12}=\\mathrm{Tr}_3|\\Psi\\rangle\\langle\\Psi|=\\frac12(|00\\rangle\\langle00|+|11\\rangle\\langle11|)$．これは積状態 $|0\\rangle|0\\rangle$ と $|1\\rangle|1\\rangle$ の等確率混合なので可分（古典相関のみ）．全体は純粋でもエンタングルメントは3体にしか無い．\n\n(2) $+1$ の固有状態は $|\\boldsymbol n+\\rangle=\\cos\\frac\\theta2|0\\rangle+e^{i\\varphi}\\sin\\frac\\theta2|1\\rangle$．\n\\[ \\langle\\boldsymbol n+|_3|\\Psi\\rangle=\\frac{1}{\\sqrt2}\\left(\\cos\\frac\\theta2|00\\rangle+e^{-i\\varphi}\\sin\\frac\\theta2|11\\rangle\\right). \\]\nノルムの2乗は $\\frac12$ なので確率 $1/2$，規格化した状態は $\\cos\\frac\\theta2|00\\rangle+e^{-i\\varphi}\\sin\\frac\\theta2|11\\rangle$．\n\n(3) シュミット係数の2乗は $c=\\cos^2\\frac\\theta2$ と $1-c$ なので $S=-c\\log_2c-(1-c)\\log_2(1-c)$．$-1$ の固有状態は $\\sin\\frac\\theta2|0\\rangle-e^{i\\varphi}\\cos\\frac\\theta2|1\\rangle$ で，同様に $\\sin\\frac\\theta2|00\\rangle-e^{-i\\varphi}\\cos\\frac\\theta2|11\\rangle$（確率 $1/2$）となり，シュミット係数が入れ替わるだけで $S$ は同じ．$S$ は $c=1/2$，すなわち $\\theta=\\pi/2$ で最大値 1 をとる．よって第3量子ビットを赤道面内の任意の向き（例えば $\\sigma_x$）で測れば，結果によらず第1・2量子ビットは最大エンタングル状態 $\\frac{1}{\\sqrt2}(|00\\rangle\\pm e^{-i\\varphi}|11\\rangle)$ になる．$z$ 方向（$\\theta=0$）の測定では積状態になり $S=0$．縮約状態 $\\rho_{12}$ が可分でも，第3者の測定の選び方でエンタングルメントを「取り出せる」．"
+   }
+  ],
+  "idea": {
+   "tex": "GHZ状態の2体縮約は可分だが，第3量子ビットの測定方向を選ぶことで残り2体のエンタングルメントを0から1 ebitまで制御できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "GHZ状態",
+   "縮約密度行列",
+   "エンタングルメントエントロピー",
+   "射影測定",
+   "シュミット分解"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-068",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 25,
+  "theme": "Kraus表現の自由度と最小個数",
+  "topic": "Kraus表現の自由度と最小個数",
+  "statement": {
+   "tex": "1量子ビットの位相減衰通信路 $\\mathcal{E}_\\lambda(\\rho)=E_0\\rho E_0^\\dagger+E_1\\rho E_1^\\dagger$，\n\\[ E_0=\\begin{pmatrix}1&0\\\\0&\\sqrt{1-\\lambda}\\end{pmatrix},\\quad E_1=\\begin{pmatrix}0&0\\\\0&\\sqrt{\\lambda}\\end{pmatrix}\\quad(0\\le\\lambda\\le1) \\]\nを考える．\n\\begin{enumerate}\n\\item $\\mathcal{E}_{\\lambda_2}\\circ\\mathcal{E}_{\\lambda_1}$ は再び位相減衰通信路 $\\mathcal{E}_\\lambda$ になることを示し，$\\lambda$ を $\\lambda_1,\\lambda_2$ で表せ．\n\\item $\\mathcal{E}_\\lambda$ は確率 $p$ で $Z$ を作用させる位相反転通信路 $\\rho\\mapsto(1-p)\\rho+pZ\\rho Z$ と一致する．$p$ を $\\lambda$ で求め，$\\tilde E_0=\\sqrt{1-p}\\,I,\\ \\tilde E_1=\\sqrt{p}\\,Z$ が $\\tilde E_k=\\sum_j u_{kj}E_j$ を満たす実ユニタリ行列 $u$ を具体的に与えよ．また，$p>1/2$ の位相反転通信路はどの $\\lambda$ の位相減衰でも表せないことを述べよ．\n\\item 任意の $\\rho$ を $I/2$ に写す通信路 $\\mathcal{D}(\\rho)=\\mathrm{tr}(\\rho)\\,I/2$ を Kraus 表現するのに必要な演算子の最小個数を求め，その個数で実現する具体例を与えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1-\\lambda=(1-\\lambda_1)(1-\\lambda_2)$，すなわち $\\lambda=\\lambda_1+\\lambda_2-\\lambda_1\\lambda_2$　(2) $p=\\frac{1-\\sqrt{1-\\lambda}}{2}$，$u=\\begin{pmatrix}\\sqrt{1-p}&\\sqrt p\\\\ \\sqrt p&-\\sqrt{1-p}\\end{pmatrix}$；$p\\le1/2$ なので $p>1/2$ は不可　(3) 4個，例：$\\{I,X,Y,Z\\}/2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$\\rho=\\begin{pmatrix}\\rho_{00}&\\rho_{01}\\\\\\rho_{10}&\\rho_{11}\\end{pmatrix}$ とすると\n\\[ \\mathcal{E}_\\lambda(\\rho)=\\begin{pmatrix}\\rho_{00}&\\sqrt{1-\\lambda}\\,\\rho_{01}\\\\\\sqrt{1-\\lambda}\\,\\rho_{10}&\\rho_{11}\\end{pmatrix} \\]\n（対角成分は $(1-\\lambda)+\\lambda=1$ 倍で不変）．すなわち位相減衰は非対角成分を $\\sqrt{1-\\lambda}$ 倍する写像で特徴づけられる．\n\n(1) 2回作用させると非対角成分は $\\sqrt{(1-\\lambda_1)(1-\\lambda_2)}$ 倍，対角は不変．よって $\\sqrt{1-\\lambda}=\\sqrt{(1-\\lambda_1)(1-\\lambda_2)}$ の $\\mathcal{E}_\\lambda$ であり $\\lambda=\\lambda_1+\\lambda_2-\\lambda_1\\lambda_2$．\n\n(2) 位相反転通信路は対角を保ち非対角成分を $(1-p)-p=1-2p$ 倍する．一致条件 $1-2p=\\sqrt{1-\\lambda}$ より $p=\\frac{1-\\sqrt{1-\\lambda}}{2}$．$u$ の1行目：$\\sqrt{1-p}E_0+\\sqrt pE_1=\\mathrm{diag}\\big(\\sqrt{1-p},\\ \\sqrt{1-p}\\sqrt{1-\\lambda}+\\sqrt{p\\lambda}\\big)$．$\\sqrt{1-\\lambda}=1-2p$，$\\sqrt\\lambda=2\\sqrt{p(1-p)}$ を代入すると (2,2) 成分は $\\sqrt{1-p}(1-2p)+2p\\sqrt{1-p}=\\sqrt{1-p}$ で，$\\tilde E_0=\\sqrt{1-p}I$．2行目：$\\sqrt pE_0-\\sqrt{1-p}E_1=\\mathrm{diag}\\big(\\sqrt p,\\ \\sqrt p(1-2p)-2(1-p)\\sqrt p\\big)=\\mathrm{diag}(\\sqrt p,-\\sqrt p)=\\sqrt pZ$．$u=\\begin{pmatrix}\\sqrt{1-p}&\\sqrt p\\\\\\sqrt p&-\\sqrt{1-p}\\end{pmatrix}$ は $uu^T=I$ を満たす実直交（ユニタリ）行列．\n\n$\\lambda\\in[0,1]$ では $\\sqrt{1-\\lambda}\\in[0,1]$ なので $p\\in[0,1/2]$．$p>1/2$ では非対角成分の倍率 $1-2p$ が負になり（符号反転を伴う），非負の倍率 $\\sqrt{1-\\lambda}$ を持つ位相減衰では表せない（$Z$ を1回余分にかけた $Z\\circ\\mathcal{E}_\\lambda$ になる）．\n\n(3) Kraus 表現 $\\{K_k\\}$ の個数は Choi 行列 $J=\\sum_{i,j}|i\\rangle\\langle j|\\otimes\\mathcal{D}(|i\\rangle\\langle j|)$ の階数以上である（$J=\\sum_k|K_k\\rangle\\!\\rangle\\langle\\!\\langle K_k|$ と各 Kraus 演算子のベクトル化の和に書けるため）．$\\mathcal{D}(|i\\rangle\\langle j|)=\\delta_{ij}I/2$ より $J=I\\otimes I/2$ で階数4．よって最小個数は4．実際 $\\{I,X,Y,Z\\}/2$ について $\\sum_k K_k^\\dagger K_k=4\\cdot I/4=I$，かつ $\\frac14(\\rho+X\\rho X+Y\\rho Y+Z\\rho Z)=\\mathrm{tr}(\\rho)I/2$（Pauli 基底で展開した $\\rho=\\frac12(I+\\boldsymbol r\\cdot\\boldsymbol\\sigma)$ の $\\boldsymbol r$ 成分が平均で打ち消し合う）なので4個で実現できる．"
+   }
+  ],
+  "idea": {
+   "tex": "位相減衰は非対角成分の縮小率だけで決まり，合成・確率的Z反転との同値・Kraus のユニタリ自由度がすべてその1パラメータで読める．最小Kraus数はChoi行列の階数．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "量子通信路",
+   "Kraus表現",
+   "位相減衰",
+   "Choi行列",
+   "脱分極"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-069",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "振幅減衰とデュアルレール符号",
+  "topic": "振幅減衰とデュアルレール符号",
+  "statement": {
+   "tex": "1量子ビットの振幅減衰通信路を Kraus 演算子\n\\[ E_0=\\begin{pmatrix}1&0\\\\0&\\sqrt{1-\\gamma}\\end{pmatrix},\\quad E_1=\\begin{pmatrix}0&\\sqrt\\gamma\\\\0&0\\end{pmatrix}\\qquad(0<\\gamma<1) \\]\nで定める．純粋状態 $|\\psi\\rangle$ と出力 $\\rho'$ の忠実度を $F=\\langle\\psi|\\rho'|\\psi\\rangle$ とする．\n\\begin{enumerate}\n\\item $|\\psi\\rangle=\\sqrt{1-q}\\,|0\\rangle+e^{i\\phi}\\sqrt q\\,|1\\rangle$ に対する $F$ を $q$ と $s\\equiv\\sqrt{1-\\gamma}$ で表し，$F$ を最小にする状態と最小値を求めよ．\n\\item 2量子ビットで論理状態を $|0_L\\rangle=|01\\rangle$，$|1_L\\rangle=|10\\rangle$ と符号化し，$|\\psi\\rangle=a|0_L\\rangle+b|1_L\\rangle$ の各物理量子ビットに独立に同じ $\\gamma$ の振幅減衰がかかる．何もしないときの忠実度 $F$ を求めよ．次に，状態が $|00\\rangle$ かどうかを判定する射影測定 $\\{|00\\rangle\\langle00|,\\ I-|00\\rangle\\langle00|\\}$ を行い，$|00\\rangle$ でない結果だけを残す．その確率と，残った状態の忠実度を求めよ．\n\\item (2) で量子ビット1，2の減衰率が異なり $\\gamma_1,\\gamma_2$ であるとき，(2) と同じ事後選択後の忠実度を $|a|^2$ の関数として求め，$|a|^2$ について最小化せよ．$\\gamma_1=0.3,\\ \\gamma_2=0.6$ での最小値を数値で答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $F=1-q(1-s)^2-2q^2s(1-s)$，最小は $|1\\rangle$ で $F_{\\min}=1-\\gamma$　(2) 何もしないと $F=1-\\gamma$（状態によらない）；事後選択の成功確率 $1-\\gamma$，事後忠実度 $1$　(3) $u=\\sqrt{1-\\gamma_2},\\,v=\\sqrt{1-\\gamma_1}$ として $F=\\frac{(|a|^2u+|b|^2v)^2}{|a|^2u^2+|b|^2v^2}$，最小値 $\\frac{4uv}{(u+v)^2}$（$|a|^2=\\frac{v}{u+v}$）；数値 $0.9807$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\rho=|\\psi\\rangle\\langle\\psi|$ の成分は $\\rho_{00}=1-q,\\ \\rho_{11}=q,\\ \\rho_{01}=e^{-i\\phi}\\sqrt{q(1-q)}$．振幅減衰後\n\\[ \\rho'_{00}=1-q+\\gamma q,\\quad \\rho'_{11}=(1-\\gamma)q,\\quad \\rho'_{01}=s\\,\\rho_{01}. \\]\nよって\n\\[ F=(1-q)\\rho'_{00}+q\\rho'_{11}+2\\,\\mathrm{Re}\\big(\\sqrt{q(1-q)}e^{i\\phi}\\rho'_{01}\\big)=(1-q)^2+\\gamma q(1-q)+s^2q^2+2sq(1-q). \\]\n$\\gamma=1-s^2$ を代入して整理すると\n\\[ F=1-q(1-s)^2-2q^2s(1-s). \\]\n$0\\le s\\le1$ より両項とも $q$ について非増加なので最小は $q=1$（状態 $|1\\rangle$）で $F=1-(1-s)^2-2s(1-s)=s^2=1-\\gamma$．\n\n(2) 2量子ビットの Kraus 演算子は $E_j\\otimes E_k$．$E_0\\otimes E_0$ は $|01\\rangle\\to s|01\\rangle,\\ |10\\rangle\\to s|10\\rangle$ と両論理状態を同じ因子 $s$ で縮め，$E_1$ を1つ含む項は励起を1つ失って $|00\\rangle$ に写す（$E_1\\otimes E_1$ は0）．したがって\n\\[ \\rho'=(1-\\gamma)|\\psi\\rangle\\langle\\psi|+\\gamma\\,|00\\rangle\\langle00|\\quad(|a|^2\\gamma+|b|^2\\gamma=\\gamma). \\]\n$\\langle\\psi|00\\rangle=0$ より何もしないときの $F=1-\\gamma$ で状態によらない．$|00\\rangle$ でない結果の確率は $\\mathrm{tr}[(I-|00\\rangle\\langle00|)\\rho']=1-\\gamma$，残る状態はちょうど $|\\psi\\rangle$ なので事後忠実度は $1$（誤りは「消失」として検出される）．\n\n(3) 減衰率が異なると無ジャンプ項は $|01\\rangle\\to u|01\\rangle$（量子ビット2の励起が残る因子 $u=\\sqrt{1-\\gamma_2}$），$|10\\rangle\\to v|10\\rangle$（$v=\\sqrt{1-\\gamma_1}$）．事後選択後の（未規格化）状態は $au|01\\rangle+bv|10\\rangle$，ノルム$^2$ は $|a|^2u^2+|b|^2v^2$．$x=|a|^2$ として\n\\[ F(x)=\\frac{\\big(xu+(1-x)v\\big)^2}{xu^2+(1-x)v^2}. \\]\n$F(0)=F(1)=1$．$\\frac{dF}{dx}=0$ は $2(u-v)\\,(xu^2+(1-x)v^2)=(u^2-v^2)(xu+(1-x)v)$，すなわち $2(xu^2+(1-x)v^2)=(u+v)(xu+(1-x)v)$（$u\\ne v$）となり，これを解くと $x^*=\\frac{v}{u+v}$ が得られ，このとき分子 $=\\left(\\frac{2uv}{u+v}\\right)^2$，分母 $=\\frac{uv(u+v)}{u+v}=uv$ だから\n\\[ F_{\\min}=\\frac{4uv}{(u+v)^2}. \\]\n（$F$ は $u=v$ のとき恒等的に1で，(2) に帰着する．）$\\gamma_1=0.3,\\gamma_2=0.6$ では $u=\\sqrt{0.4}=0.6325,\\ v=\\sqrt{0.7}=0.8367$ で $F_{\\min}=0.9807$（$x^*=0.5695$）．減衰率の非対称は「事後選択で消えない」相対振幅の歪みとして残る．"
+   }
+  ],
+  "idea": {
+   "tex": "デュアルレール符号では振幅減衰が符号空間外（|00⟩）へのジャンプとなり検出可能な消失誤りになる．減衰率が非対称だと無ジャンプ発展そのものが論理状態を歪め，事後選択でも完全には直らない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "振幅減衰",
+   "忠実度",
+   "量子誤り検出",
+   "デュアルレール",
+   "事後選択"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-070",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 35,
+  "theme": "Steane符号の論理誤り率",
+  "topic": "Steane符号の論理誤り率",
+  "statement": {
+   "tex": "3行7列の検査行列 $H$ を，第 $j$ 列が $j$ の3ビット2進表示（上が最上位ビット）となるように定める（$j=1,\\dots,7$）．$C=\\{x\\in\\mathbb{F}_2^7: Hx=0\\}$ を古典符号，$C^\\perp$ を $H$ の行が張る符号とし，CSS 構成で7量子ビット符号（Steane 符号）を作る．各量子ビットに独立に確率 $p$ でビット反転 $X$ が生じるとし，ビット反転のみを考える．復号は症候群 $s=He$（$e$ は誤りパターン）を測り，$s\\ne0$ なら $s$ を2進数と見た番号の量子ビットを反転するものとする．復号後に残る反転パターン $r$ が $C^\\perp$ に属すれば安定化子なので無害，$C\\setminus C^\\perp$ に属すれば論理誤りである．\n\\begin{enumerate}\n\\item $C$ と $C^\\perp$ の重み分布（各重みの符号語の個数）を求め，$C^\\perp\\subset C$ を確かめよ．\n\\item 論理誤り確率 $P_L(p)$ を $p$ の多項式として厳密に求め，$p\\to0$ での主要項を答えよ．\n\\item $P_L(p)<p$ となる（符号化が得になる）$p$ の範囲の上端 $p^*$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $C$：重み0,3,4,7 がそれぞれ 1,7,7,1 個；$C^\\perp$：重み0が1個，重み4が7個（すべて $C$ に含まれる）　(2) $P_L=21p^2q^5+7p^3q^4+28p^4q^3+7p^6q+p^7$（$q=1-p$）$=21p^2-98p^3+210p^4-252p^5+168p^6-48p^7$，主要項 $21p^2$　(3) $p^*\\approx0.0646$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $C$ は $[7,4,3]$ ハミング符号（16個）．$H$ の列はすべての非零3ビットなので，重み1，2の非零ベクトルは $Hx\\ne0$（列は互いに異なり非零）．重み3の符号語は $h_i+h_j+h_k=0$ となる3列，すなわち $i\\oplus j=k$（ビットごとXOR）となる組で $\\{1,2,3\\},\\{1,4,5\\},\\{1,6,7\\},\\{2,4,6\\},\\{2,5,7\\},\\{3,4,7\\},\\{3,5,6\\}$ の7個．全列の和は $0$ なので $1111111\\in C$，その補（$1111111$ との和）として重み4が7個．合計 $1+7+7+1=16$．$C^\\perp$ は $H$ の3行が張る8個で，各非零元は「$j$ のある1次結合のビットが1となる位置」の集合で重み4（$1\\ldots7$ のうち半数）．よって重み0が1，重み4が7．$C$ の重み4の符号語は7個でちょうどこれらと一致し $C^\\perp\\subset C$（各行 $h$ について $Hh^T=0$ も直接確かめられる）．\n\n(2) 1ビット反転 $e_j$ の症候群は $h_j$（$j$ の2進表示）なので，復号は $r=e+e_{k(e)}$（$k$ は $He$ が表す番号，$He=0$ なら補正なし）を残す．$Hr=0$ だから常に $r\\in C$．誤りの重み $w$ ごとに分類する（$q=1-p$）．\n\n・$w=0,1$：$r=0$，成功．\n\n・$w=2$：$h_i+h_j=h_k$（$k\\ne i,j$）で $r$ は重み3の符号語 $\\in C\\setminus C^\\perp$．全 $\\binom72=21$ 通り失敗．\n\n・$w=3$：$e\\in C$（7通り）なら症候群0で $r=e$（重み3）→失敗．それ以外（28通り）は $r$ の重みが2か4だが重み2の符号語は無いので重み4 $\\in C^\\perp$ →成功．\n\n・$w=4$：$e\\in C$（7通り）なら $r=e\\in C^\\perp$ →成功．それ以外（28通り）は $r$ の重みが3か5，重み5の符号語は無いので重み3 →失敗．\n\n・$w=5$（21通り）：$r$ は重み4か6，重み6の符号語は無いので重み4 →成功．\n\n・$w=6$（7通り）：$r$ は重み5か7で $r=1111111\\notin C^\\perp$ →失敗．\n\n・$w=7$：$e=1111111\\in C$，症候群0で $r=e$ →失敗．\n\nよって\n\\[ P_L=21p^2q^5+7p^3q^4+28p^4q^3+7p^6q+p^7=21p^2-98p^3+210p^4-252p^5+168p^6-48p^7. \\]\n主要項 $21p^2$ は「2個の反転を1個と誤認して3個にしてしまう」過程に対応する．\n\n(3) $P_L(p)=p$ の $(0,1/2)$ 内の根を数値的に解くと $p^*\\approx0.0646$．$0<p<p^*$ で $P_L<p$．（なお $P_L(1/2)=1/2$ となり，完全にランダムな雑音では論理情報も完全に失われる．）"
+   }
+  ],
+  "idea": {
+   "tex": "CSS符号の論理誤りは残留パターンが $C\\setminus C^{\\perp}$ に入るかで決まり，ハミング符号の重み分布（重み2,5,6の符号語が無い）を使うと全誤りパターンを手計算で分類できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "CSS符号",
+   "Steane符号",
+   "ハミング符号",
+   "重み分布",
+   "論理誤り率",
+   "擬閾値"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-071",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "スタビライザー測定によるゲート実装",
+  "topic": "スタビライザー測定によるゲート実装",
+  "statement": {
+   "tex": "1量子ビットの未知状態 $|\\psi\\rangle$ を量子ビット1に，補助量子ビット2を $|+\\rangle=(|0\\rangle+|1\\rangle)/\\sqrt2$ に用意する．Pauli 積 $M$ の測定で固有値 $(-1)^k$ を得たとき $k\\in\\{0,1\\}$ と記す．まず $Z_1Z_2$ を測定して結果 $k_1$ を得，続いて量子ビット1の1量子ビット Pauli 演算子 $M_2$ を測定して結果 $k_2$ を得る．測定後，量子ビット2に残る状態を $|\\psi_{\\rm out}\\rangle$ とする．\n\\begin{enumerate}\n\\item 初期状態のスタビライザーを $\\langle X_2\\rangle$，論理演算子を $\\bar X=X_1,\\ \\bar Z=Z_1$ として，スタビライザー形式で測定ごとの更新を追跡し，$M_2=X_1$ のとき $|\\psi_{\\rm out}\\rangle$ を $|\\psi\\rangle$ と Pauli 演算子で表せ．\n\\item $M_2=Y_1$ に変えると，量子ビット2には Pauli 演算子以外のゲートが作用した状態が残る．$|\\psi_{\\rm out}\\rangle$ を $k_1,k_2$ の関数として求めよ（位相ゲートを $S={\\rm diag}(1,i)$ とする）．\n\\item (2) で $k_1=k_2=0$ のとき，元の状態 $|\\psi\\rangle$ に戻すために量子ビット2に施すべきユニタリを答えよ．また，この手続きで $S$ と $S^\\dagger$ のどちらを「確定的に」実装できるかを論ぜよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $|\\psi_{\\rm out}\\rangle = X^{k_1}Z^{k_2}|\\psi\\rangle$．\n(2) $|\\psi_{\\rm out}\\rangle = X^{k_1}Z^{k_2}S^\\dagger|\\psi\\rangle$（大域位相を除く）．\n(3) $S$ を施す．$S^\\dagger$ は Pauli 補正 $Z^{k_2}X^{k_1}$ を後から施すことで確定的に実装でき，$S$ も $S=Z S^\\dagger$ なので補正を $Z^{k_2+1}X^{k_1}$ に変えれば実装できる（どちらも可能）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "測定する Pauli 積 $M$ がスタビライザー生成元・論理演算子のいくつかと反可換なとき，反可換な元のひとつ $g$ を $(-1)^kM$ に置き換え，他の反可換な元には $g$ を掛けて可換にする（論理演算子にはスタビライザーの元を掛けても作用は不変）．\n\\textbf{(1)} 初期：$S=\\langle X_2\\rangle$，$\\bar X=X_1$，$\\bar Z=Z_1$．\n$Z_1Z_2$ の測定：$X_2$ と反可換なので $X_2\\to(-1)^{k_1}Z_1Z_2$．$\\bar X=X_1$ も反可換なので $X_2$ を掛けて $\\bar X=X_1X_2$．$\\bar Z=Z_1$ は可換．\n$X_1$ の測定：$(-1)^{k_1}Z_1Z_2$ と $\\bar Z=Z_1$ が反可換．スタビライザー $\\to(-1)^{k_2}X_1$，$\\bar Z\\to Z_1\\cdot(-1)^{k_1}Z_1Z_2=(-1)^{k_1}Z_2$．$\\bar X=X_1X_2$ は可換だが，スタビライザー $(-1)^{k_2}X_1$ を掛けて $\\bar X=(-1)^{k_2}X_2$．\nよって量子ビット2の状態は，$\\bar X,\\bar Z$ が $(-1)^{k_2}X,(-1)^{k_1}Z$ として働く状態，すなわち $\\langle\\psi_{\\rm out}|X|\\psi_{\\rm out}\\rangle=(-1)^{k_2}\\langle\\psi|X|\\psi\\rangle$ などを満たす：\n\\[|\\psi_{\\rm out}\\rangle = X^{k_1}Z^{k_2}|\\psi\\rangle\\]\n（$X^{k_1}Z^{k_2}$ による共役で $X\\to(-1)^{k_2}X$，$Z\\to(-1)^{k_1}Z$ となることと整合）．\n\\textbf{(2)} $Z_1Z_2$ 測定後は (1) と同じ：スタビライザー $(-1)^{k_1}Z_1Z_2$，$\\bar X=X_1X_2$，$\\bar Z=Z_1$．$Y_1$ の測定では3つすべてと反可換．スタビライザー $\\to(-1)^{k_2}Y_1$，\n\\[\\bar Z\\to (-1)^{k_1}Z_2,\\qquad \\bar X\\to X_1X_2\\cdot(-1)^{k_1}Z_1Z_2=(-1)^{k_1}(X_1Z_1)(X_2Z_2)=-(-1)^{k_1}Y_1Y_2,\\]\nさらに $(-1)^{k_2}Y_1$ を掛けて $\\bar X=-(-1)^{k_1+k_2}Y_2$．\n$k_1=k_2=0$ では $\\bar X=-Y$，$\\bar Z=Z$．$U X U^\\dagger=-Y$，$UZU^\\dagger=Z$ を満たすのは $U=S^\\dagger$（$S^\\dagger XS=-Y$）．一般の $k$ では $X^{k_1}$ が $Z$ の符号を，$Z^{k_2}$ が $Y$ の符号を反転させるので\n\\[|\\psi_{\\rm out}\\rangle=X^{k_1}Z^{k_2}S^\\dagger|\\psi\\rangle.\\]\n\\textbf{(3)} $k_1=k_2=0$ では $|\\psi_{\\rm out}\\rangle=S^\\dagger|\\psi\\rangle$ なので戻すには $S$．一般に $Z^{k_2}X^{k_1}$（Pauli 補正）を施せば $S^\\dagger|\\psi\\rangle$ が確定的に得られ，さらに $Z$ を掛ければ $ZS^\\dagger=S$ より $S|\\psi\\rangle$ も得られる．Pauli 補正だけで Clifford ゲートが測定から作り出せる点が要点である．"
+   }
+  ],
+  "idea": {
+   "tex": "補助ビットとのZZ測定で論理情報を移し，最後の1量子ビット測定の基底（X か Y か）で出力に掛かるゲートが恒等か位相ゲートかに変わる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "スタビライザー",
+   "測定型計算",
+   "位相ゲート",
+   "テレポーテーション"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-072",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "分割ゲート中の雑音と受動的誤り回避",
+  "topic": "分割ゲート中の雑音と受動的誤り回避",
+  "statement": {
+   "tex": "$n$ 量子ビットの繰り返し符号 $|0_L\\rangle=|0\\cdots0\\rangle$，$|1_L\\rangle=|1\\cdots1\\rangle$（スタビライザー $Z_iZ_{i+1}$）を考える．論理 $\\bar X=X^{\\otimes n}$ を2段階に分けて実装する：まず量子ビット集合 $A$（$|A|=k$）に $U_1=\\prod_{i\\in A}X_i$，次に残り全部に $U_2=\\prod_{i\\notin A}X_i$ を施す．$U_1$ と $U_2$ の間に雑音ユニタリ $E$ が作用し，全体は $U_2EU_1$ となる．\n\\begin{enumerate}\n\\item $n=3$，$A=\\{1\\}$ とする．$E=\\exp[-i(aZ_1Z_2+bZ_2Z_3)]$（$a,b$ 実数）のとき，$U_2EU_1$ は符号空間上で $\\bar X$ に大域位相を掛けたものになることを示し，その位相を求めよ．\n\\item 一様な位相雑音 $E=\\exp[-i\\theta\\sum_{i=1}^n Z_i]$ のとき，$U_2EU_1$ の符号空間上の作用を $\\bar X,\\bar Z$ を用いて表せ．また，同じ雑音が $U_1$ の前（符号空間上）に作用した場合と比較せよ．\n\\item (2) の雑音に対して，任意の $\\theta$ で完全に受動的（論理演算が $\\bar X$ に一致，大域位相を除く）となる $(n,k)$ の条件を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $U_2EU_1=e^{-i(b-a)}\\bar X$（符号空間上）．\n(2) $U_2EU_1=\\bar X\\,e^{-i(n-2k)\\theta\\bar Z}$．$U_1$ の前なら $\\bar X e^{-in\\theta\\bar Z}$ で，論理位相誤差の大きさが $n\\theta\\to|n-2k|\\theta$ に減る．\n(3) $n=2k$（$n$ 偶数で半分ずつ反転）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$U_2EU_1|j_L\\rangle$ は，中間状態 $U_1|j_L\\rangle$ が $E$ の固有状態であれば計算できる．\n\\textbf{(1)} $U_1=X_1$ による中間状態は $|100\\rangle$ と $|011\\rangle$．\n$|100\\rangle$：$Z_1Z_2=-1$，$Z_2Z_3=+1$，$|011\\rangle$：$Z_1Z_2=-1$，$Z_2Z_3=+1$．\nどちらも同じ固有値なので $E$ は共通の位相 $e^{-i(-a+b)}$ を与える．ゆえに\n\\[U_2EU_1|j_L\\rangle=e^{-i(b-a)}U_2U_1|j_L\\rangle=e^{-i(b-a)}\\bar X|j_L\\rangle.\\]\n一般に，雑音生成子 $G$ について $U_1^\\dagger GU_1$ が符号空間上で定数（スタビライザー群の $\\pm$ 元の線形結合）なら受動的に無害である．\n\\textbf{(2)} 中間状態 $X_A|0\\cdots0\\rangle$ では $\\sum_iZ_i=(n-k)-k=n-2k$，$X_A|1\\cdots1\\rangle$ では $-(n-2k)$．したがって\n\\[|0_L\\rangle\\to e^{-i(n-2k)\\theta}|1_L\\rangle,\\qquad |1_L\\rangle\\to e^{+i(n-2k)\\theta}|0_L\\rangle .\\]\nこれは $\\bar X e^{-i(n-2k)\\theta\\bar Z}$ に等しい（$e^{-i\\phi\\bar Z}|0_L\\rangle=e^{-i\\phi}|0_L\\rangle$ の後に $\\bar X$）．\n$U_1$ の前に作用すれば $\\sum Z_i=\\pm n$ なので $\\bar Xe^{-in\\theta\\bar Z}$．分割すると中間状態の「磁化」が減り，位相誤差が $|n-2k|/n$ 倍になる．\n\\textbf{(3)} 任意の $\\theta$ で無害であるには $n-2k=0$．よって $n$ が偶数で $k=n/2$．$n=3$ では $k=1,2$ でも $|n-2k|=1$ が残り，完全には消せない．"
+   }
+  ],
+  "idea": {
+   "tex": "分割実装された論理ゲートの途中に入る雑音は，中間状態上で雑音生成子が定数になれば受動的に打ち消される（DFS 条件の中間状態版）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) $n$：2k"
+  },
+  "methods": [],
+  "tags": [
+   "誤り訂正",
+   "無退化部分空間",
+   "繰り返し符号",
+   "位相雑音"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-073",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "Clifford群の位数と安定化子追跡",
+  "topic": "Clifford群の位数と安定化子追跡",
+  "statement": {
+   "tex": "$n$ 量子ビットの Clifford 群 $\\mathcal C_n$（Pauli 群を共役で自身に写すユニタリ全体）を大域位相で割ったものを $\\mathcal C_n/U(1)$ とする．$\\mathcal C_n/(\\text{Pauli 群}\\cdot U(1))$ は $\\mathbb F_2$ 上のシンプレクティック群 ${\\rm Sp}(2n,\\mathbb F_2)$ と同型である．\n\\begin{enumerate}\n\\item $n=1$ で ${\\rm Sp}(2,\\mathbb F_2)$ の位数を，$X$ と $Z$ の像の選び方を数えることで求め，$|\\mathcal C_1/U(1)|$ を答えよ．\n\\item 同様に $X_1$ の像，$Z_1$ の像を順に数え上げて $|{\\rm Sp}(4,\\mathbb F_2)|$ を求め，$|\\mathcal C_2/U(1)|$ を答えよ．\n\\item 3量子ビット $|000\\rangle$ に $H_1$，${\\rm CNOT}_{1\\to2}$，${\\rm CNOT}_{2\\to3}$，$S_3$ をこの順に施す．出力状態のスタビライザー生成元を求め，$Y_1Y_2Y_3$ と $X_1X_2X_3$ を測定したときの結果 $+1$ の確率をそれぞれ求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $|{\\rm Sp}(2,\\mathbb F_2)|=6$，$|\\mathcal C_1/U(1)|=6\\times4=24$．\n(2) $|{\\rm Sp}(4,\\mathbb F_2)|=15\\cdot8\\cdot6=720$，$|\\mathcal C_2/U(1)|=720\\times16=11520$．\n(3) $\\langle X_1X_2Y_3,\\ Z_1Z_2,\\ Z_2Z_3\\rangle$．$Y_1Y_2Y_3$：確率0（必ず $-1$），$X_1X_2X_3$：確率 $1/2$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "Pauli 演算子を位相を除いて $\\mathbb F_2^{2n}$ のベクトル $(x|z)$ で表すと，可換性はシンプレクティック形式 $\\langle u,v\\rangle=x\\cdot z'+z\\cdot x'$ で決まる．Clifford 演算は交換関係を保つので，$X_j,Z_j$ の像はシンプレクティック基底をなす．\n\\textbf{(1)} $X$ の像：零でない $(x|z)\\in\\mathbb F_2^2$ で3通り．$Z$ の像：それと形式値1を持つ零でないベクトルで2通り．$|{\\rm Sp}(2,\\mathbb F_2)|=6$（$\\cong S_3$）．Pauli 群は位相を除き4元（$I,X,Y,Z$）で，像の符号の自由度に対応するので $|\\mathcal C_1/U(1)|=6\\cdot4=24$．\n\\textbf{(2)} $X_1$ の像：零でないベクトル $2^4-1=15$ 通り．$Z_1$ の像：$\\langle u,v\\rangle=1$ を満たす $v$ は $\\mathbb F_2^4$ の半分 $8$ 通り．この2つが張る平面のシンプレクティック補空間 $\\mathbb F_2^2$ で $X_2,Z_2$ の像を選ぶのは $6$ 通り．$|{\\rm Sp}(4,\\mathbb F_2)|=15\\cdot8\\cdot6=720$．符号の自由度（2量子ビット Pauli 群を位相で割った16元）を掛けて $|\\mathcal C_2/U(1)|=11520$．\n\\textbf{(3)} Heisenberg 描像で生成元を追跡する（$H:X\\leftrightarrow Z$，${\\rm CNOT}_{a\\to b}:X_a\\to X_aX_b,\\ Z_b\\to Z_aZ_b$，$S:X\\to Y$）．\n\\[\\{Z_1,Z_2,Z_3\\}\\xrightarrow{H_1}\\{X_1,Z_2,Z_3\\}\\xrightarrow{\\rm CNOT_{12}}\\{X_1X_2,Z_1Z_2,Z_3\\}\\xrightarrow{\\rm CNOT_{23}}\\{X_1X_2X_3,Z_1Z_2,Z_2Z_3\\}\\xrightarrow{S_3}\\{X_1X_2Y_3,Z_1Z_2,Z_2Z_3\\}.\\]\n$Y_1Y_2Y_3$：$(X_1X_2Y_3)(Z_1Z_2)=(X_1Z_1)(X_2Z_2)Y_3=(-iY_1)(-iY_2)Y_3=-Y_1Y_2Y_3$．よって $-Y_1Y_2Y_3\\in S$ で，測定値は必ず $-1$（$+1$ の確率 0）．\n$X_1X_2X_3$：$X_1X_2Y_3$ と反可換（第3因子で $X,Y$ が反可換）なので，スタビライザー状態に対し期待値0，結果 $\\pm1$ が確率 $1/2$ ずつ．"
+   }
+  ],
+  "idea": {
+   "tex": "Clifford 群は位相を除けばシンプレクティック群と Pauli 群の拡大であり，その位数はシンプレクティック基底の数え上げで決まる．スタビライザー状態の測定結果は生成元の積で決定的か一様ランダムかに分かれる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Clifford群",
+   "Gottesman-Knill定理",
+   "シンプレクティック群",
+   "スタビライザー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-074",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "m×n Bacon-Shor 部分系符号",
+  "topic": "m×n Bacon-Shor 部分系符号",
+  "statement": {
+   "tex": "$m$ 行 $n$ 列（$m,n\\ge2$）の格子点 $(i,j)$ に量子ビットを置く．ゲージ群 $\\mathcal G$ を，同じ行の隣接対の $Z_{i,j}Z_{i,j+1}$ と，同じ列の隣接対の $X_{i,j}X_{i+1,j}$ で生成する．スタビライザー群は $\\mathcal G$ の中心（$\\mathcal G$ 全体と可換な元）とし，その生成元は\n\\[ S^Z_j=\\prod_{i=1}^m Z_{i,j}Z_{i,j+1}\\ (j=1,\\dots,n-1),\\qquad S^X_i=\\prod_{j=1}^n X_{i,j}X_{i+1,j}\\ (i=1,\\dots,m-1) \\]\nである．\n\\begin{enumerate}\n\\item 独立なスタビライザー生成元の数 $s$，ゲージ量子ビット数 $g$，論理量子ビット数 $k$ を $m,n$ で表せ．\n\\item ゲージ自由度を無視した（ゲージ演算子を掛けてよい）$X$ 型・$Z$ 型論理演算子の最小重み $d_X,d_Z$ を求めよ．$Z$ 誤りが $X$ 誤りよりはるかに起こりやすい雑音のもとで，$Z$ 誤りを $t$ 個まで，$X$ 誤りを1個まで訂正したいとき，量子ビット数最小の $(m,n)$ を答えよ．\n\\item 各スタビライザーは重み2のゲージ演算子の測定だけからシンドロームを得られることを示し，$3\\times3$ の場合に1ラウンドで測る重み2演算子の個数を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $s=(m-1)+(n-1)$，$g=(m-1)(n-1)$，$k=1$．\n(2) $d_X=n$（1行の $X$），$d_Z=m$（1列の $Z$）．$m=2t+1$，$n=3$．\n(3) $S^X_i$ は第 $i,i+1$ 行の縦方向ゲージ $X X$ $n$ 個の積，$S^Z_j$ は第 $j,j+1$ 列の横方向ゲージ $ZZ$ $m$ 個の積．$3\\times3$ で 12 個．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} 量子ビット数 $N=mn$．$S^Z_j$ は異なる列対に台を持ち独立で $n-1$ 個，$S^X_i$ も同様に $m-1$ 個．ゲージ群の独立生成元数は，$ZZ$ 型が各行で $n-1$ 個（行ごとに独立）で計 $m(n-1)$，$XX$ 型が $n(m-1)$．このうちスタビライザーが $s$ 個含まれ，残りは反可換対をなすので\n\\[ g=\\frac{m(n-1)+n(m-1)-s}{2}=\\frac{2mn-m-n-(m+n-2)}{2}=(m-1)(n-1). \\]\n$k=N-s-g=mn-(m+n-2)-(mn-m-n+1)=1$．\n\\textbf{(2)} $X$ 型論理演算子は全 $S^Z_j$ と可換でなければならない．$X$ の台を各列の個数のパリティで見ると，$S^Z_j$ と可換 $\\Leftrightarrow$ 列 $j$ と列 $j+1$ のパリティが等しい．よって全列のパリティが等しく，すべて偶数ならゲージ（縦 $XX$）の積に同値で自明，すべて奇数なら非自明．各列に少なくとも1個必要なので $d_X=n$（例：1行全体の $X$）．同様に $Z$ 型は各行のパリティがすべて奇数で $d_Z=m$（1列全体の $Z$）．\n$Z$ 誤りは $X$ 型スタビライザーで検出され，訂正能力は $Z$ 型論理演算子の重み $d_Z=m$ で決まる：$t$ 個訂正には $m\\ge2t+1$．$X$ 誤り1個の訂正には $d_X=n\\ge3$．よって $(m,n)=(2t+1,3)$，量子ビット数 $3(2t+1)$．\n\\textbf{(3)} $S^X_i=\\prod_{j=1}^n (X_{i,j}X_{i+1,j})$ は縦ゲージ $n$ 個の積，$S^Z_j=\\prod_{i=1}^m(Z_{i,j}Z_{i,j+1})$ は横ゲージ $m$ 個の積．個々のゲージ演算子の測定値はゲージ状態に依存してランダムでも，積はスタビライザーの固有値を与える（ゲージ測定は互いに反可換でも，各ラウンドで $X$ 型をまとめて測り，次に $Z$ 型を測れば積は保たれる）．$3\\times3$ では縦 $XX$ が $(m-1)n=6$ 個，横 $ZZ$ が $m(n-1)=6$ 個で計 12 個．重み2の測定だけで済むため，大きな cat 状態が不要になり耐故障性の閾値が改善される．"
+   }
+  ],
+  "idea": {
+   "tex": "Shor 符号をゲージ自由度つきの部分系符号とみると，距離は行・列のパリティ条件で決まり，シンドロームは重み2の測定の積で得られる．非対称雑音には長方形格子が有利．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $s$：m-1+n-1 ; $g$：(m-1)(n-1) ; $k$：1\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Bacon-Shor符号",
+   "部分系符号",
+   "ゲージ量子ビット",
+   "耐故障性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-075",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "Fredkinゲートと Clifford 階層",
+  "topic": "Fredkinゲートと Clifford 階層",
+  "statement": {
+   "tex": "3量子ビットの制御 SWAP（Fredkin）ゲート $F$ を，$|0bc\\rangle\\mapsto|0bc\\rangle$，$|1bc\\rangle\\mapsto|1cb\\rangle$ で定める（$F=F^\\dagger$）．Pauli 群を $\\mathcal P_3$，Clifford 群を $\\mathcal C_3$ とする．\n\\begin{enumerate}\n\\item $FX_1F$ と $FZ_2F$ を，SWAP，CZ と Pauli 演算子の積で表せ．\n\\item $FPF$ が再び Pauli 演算子（位相を除く）になる非自明な $P\\in\\mathcal P_3$ を（位相を除いて）すべて求めよ．\n\\item 任意の $P\\in\\mathcal P_3$ に対し $FPF\\in\\mathcal C_3$ であることを示せ．このことから，補助状態 $(I\\otimes F)\\,|\\Phi^+\\rangle^{\\otimes3}$ を用いたゲートテレポーテーションで $F$ を実装するとき，測定結果に応じて必要な補正がどのクラスの演算で済むかを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $FX_1F=X_1\\,{\\rm SWAP}_{23}$，$FZ_2F=Z_2\\,{\\rm CZ}_{12}{\\rm CZ}_{13}$（同様に $FZ_3F=Z_3{\\rm CZ}_{12}{\\rm CZ}_{13}$）．\n(2) $Z_1,\\ X_2X_3,\\ Y_2Y_3,\\ Z_2Z_3,\\ Z_1X_2X_3,\\ Z_1Y_2Y_3,\\ Z_1Z_2Z_3$ の7個（いずれも $F$ と可換）．\n(3) 証明（解説参照）．補正は Clifford 演算（SWAP・CZ・Pauli）で済む．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$F=|0\\rangle\\langle0|_1\\otimes I+|1\\rangle\\langle1|_1\\otimes{\\rm SWAP}_{23}$．\n\\textbf{(1)} $X_1$ は制御ビットを反転するので\n\\[FX_1F=(|0\\rangle\\langle0|\\otimes I+|1\\rangle\\langle1|\\otimes W)(X\\otimes I)(|0\\rangle\\langle0|\\otimes I+|1\\rangle\\langle1|\\otimes W)=|1\\rangle\\langle0|\\otimes W+|0\\rangle\\langle1|\\otimes W=X_1W,\\]\nここで $W={\\rm SWAP}_{23}$．$Z_2$ については，制御が0なら $Z_2$，1なら $WZ_2W=Z_3=Z_2(Z_2Z_3)$．${\\rm CZ}_{12}{\\rm CZ}_{13}$ は制御1のときだけ $Z_2Z_3$ を掛けるので $FZ_2F=Z_2{\\rm CZ}_{12}{\\rm CZ}_{13}$．\n\\textbf{(2)} $FPF$ が Pauli になるには $P$ が制御0と1の分岐で同じ作用を持つ必要がある．$X_1,Y_1$ を含むと (1) より SWAP が残るので不可．よって $P=Z_1^aQ_{23}$ で，$FPF=Z_1^aQ\\cdot(\\text{制御1のときだけ }QQ')$，$Q'=WQW$．$QQ'\\ne I$ なら制御 Pauli が残り Pauli でないので，$WQW=Q$ が必要．SWAP 不変な2量子ビット Pauli は $\\sigma\\otimes\\sigma$ 型の $I,XX,YY,ZZ$．よって $Z_1^a\\cdot\\{I,X_2X_3,Y_2Y_3,Z_2Z_3\\}$ から恒等を除く7個で，いずれも $F$ と可換（$FPF=P$）．\n\\textbf{(3)} $\\mathcal P_3$ は $X_1,Z_1,X_2,Z_2,X_3,Z_3$ で生成され，$FPF$ は積に関して準同型なので生成元で示せば十分．$FZ_1F=Z_1$，$FX_1F=X_1W$ は Clifford（SWAP は Clifford）．$FX_2F$ は制御0で $X_2$，1で $X_3$ なので $X_2\\cdot(\\text{制御1で }X_2X_3)$ となり，$X_2X_3$ は $H_2H_3$ で $Z_2Z_3$ に写るから $H_2H_3{\\rm CZ}_{12}{\\rm CZ}_{13}H_2H_3$ と書け Clifford．$Z_2,Z_3,X_3$ も同様．よって $F\\mathcal P_3F\\subset\\mathcal C_3$，すなわち $F$ は Clifford 階層の第3階層に属する．\nゲートテレポーテーションでは，入力を Bell 測定した結果の Pauli 誤差 $P$ が $F$ の手前に入り，出力は $FP|\\psi\\rangle=(FPF)F|\\psi\\rangle$ となる．$FPF$ は Clifford なので，補正は Clifford 演算（Pauli，SWAP，CZ，$H$）だけで行える．Clifford 演算は耐故障的に実装しやすいので，非 Clifford の $F$ を補助状態の準備に押し込めることができる．"
+   }
+  ],
+  "idea": {
+   "tex": "Fredkin ゲートは Pauli を Clifford に写す（第3階層）ので，テレポーテーションの補正が Clifford で閉じ，π/8 ゲートと同じ構成で耐故障実装できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Fredkinゲート",
+   "Clifford階層",
+   "ゲートテレポーテーション",
+   "耐故障計算"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-076",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "1次元クラスター上の測定型計算",
+  "topic": "1次元クラスター上の測定型計算",
+  "statement": {
+   "tex": "位相ゲートを $R_z(\\varphi)={\\rm diag}(1,e^{i\\varphi})$，測定基底を $|m_\\alpha^{s}\\rangle=(|0\\rangle+(-1)^se^{i\\alpha}|1\\rangle)/\\sqrt2$（$s\\in\\{0,1\\}$ が測定結果）とする．量子ビット1に任意状態 $|\\psi\\rangle$，量子ビット2以降に $|+\\rangle$ を用意し，隣接対に ${\\rm CZ}$ を施した1次元鎖を考える．\n\\begin{enumerate}\n\\item 2量子ビット鎖で量子ビット1を角度 $\\alpha$ の基底で測定し結果 $s$ を得たとき，量子ビット2の状態が $X^sHR_z(-\\alpha)|\\psi\\rangle$ になることを示せ．\n\\item 3量子ビット鎖で量子ビット1を角度 $\\alpha$，量子ビット2を角度 $\\beta'$ で順に測る．$\\beta'=(-1)^{s_1}\\beta$ と選ぶと，量子ビット3の状態が $X^{s_2}Z^{s_1}HR_z(-\\beta)HR_z(-\\alpha)|\\psi\\rangle$ になることを示せ．$\\beta'=\\beta$ のまま（適応なし）だと何が起こるか．\n\\item $\\pi/8$ ゲート $T={\\rm diag}(1,e^{i\\pi/4})$ を（Pauli 補正を除き）実装するための $\\alpha,\\beta$ を求め，この場合には測定の適応（フィードフォワード）が不要であることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) 証明（解説参照）．適応しないと $s_1=1$ のとき $R_z(+\\beta)$ が掛かり，誤ったゲートになる．\n(3) $\\alpha=-\\pi/4$，$\\beta=0$．$\\beta=0$ は符号反転に対して不変なので適応不要で，出力は $X^{s_2}Z^{s_1}T|\\psi\\rangle$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $|\\psi\\rangle=a|0\\rangle+b|1\\rangle$ とすると ${\\rm CZ}(|\\psi\\rangle|+\\rangle)=a|0\\rangle|+\\rangle+b|1\\rangle|-\\rangle$．量子ビット1を $\\langle m^s_\\alpha|=(\\langle0|+(-1)^se^{-i\\alpha}\\langle1|)/\\sqrt2$ に射影すると（規格化を除き）\n\\[a|+\\rangle+(-1)^se^{-i\\alpha}b|-\\rangle=H\\big(a|0\\rangle+(-1)^se^{-i\\alpha}b|1\\rangle\\big)=HZ^sR_z(-\\alpha)|\\psi\\rangle=X^sHR_z(-\\alpha)|\\psi\\rangle .\\]\n各結果の確率は $1/2$．\n\\textbf{(2)} 第1測定後，量子ビット2は $X^{s_1}|\\phi\\rangle$，$|\\phi\\rangle=HR_z(-\\alpha)|\\psi\\rangle$ で，量子ビット3とは CZ で結ばれた鎖の先頭になっている（CZ は量子ビット1の測定と可換）．(1) を適用して\n\\[X^{s_2}HR_z(-\\beta')X^{s_1}|\\phi\\rangle .\\]\n$R_z(-\\beta')X=e^{-i\\beta'}XR_z(\\beta')$ を用いると，$s_1=1$ では $X R_z(\\beta')$，すなわち角度の符号が反転する．$\\beta'=(-1)^{s_1}\\beta$ とすれば常に $X^{s_1}R_z(-\\beta)$ となり，$HX^{s_1}=Z^{s_1}H$ より\n\\[X^{s_2}Z^{s_1}HR_z(-\\beta)HR_z(-\\alpha)|\\psi\\rangle .\\]\n適応しないと $s_1=1$（確率 $1/2$）で $HR_z(+\\beta)H$ が掛かり，Pauli 補正では直せない誤ったゲートになる．\n\\textbf{(3)} $\\alpha=-\\pi/4$ で $R_z(\\pi/4)=T$，$\\beta=0$ で $HR_z(0)H=I$ なので出力は $X^{s_2}Z^{s_1}T|\\psi\\rangle$．$\\beta=0$ では $(-1)^{s_1}\\beta=\\beta$ なので測定角を $s_1$ に依存させる必要がなく，すべての測定を同時に行ってよい．最後に $Z^{s_1}X^{s_2}$ を古典的に補正（あるいは以降の測定角の解釈に繰り込む）すればよい．"
+   }
+  ],
+  "idea": {
+   "tex": "1次元クラスターの各測定は H R_z(−α) を実装し，副産物の Pauli を後続の測定角の符号で吸収する．対角ゲートは適応なしで実装できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "測定型量子計算",
+   "クラスター状態",
+   "フィードフォワード",
+   "π/8ゲート"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-077",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "反復位相推定のFisher情報",
+  "topic": "反復位相推定のFisher情報",
+  "statement": {
+   "tex": "固有値 $e^{2\\pi i\\phi}$（$0\\le\\phi<1$ は未知）をもつ固有状態 $|u\\rangle$ と，制御 $U$ を用いる．補助量子ビットを $|+\\rangle$ に用意し，制御 $U$，位相ゲート ${\\rm diag}(1,e^{-2\\pi i\\theta})$（$\\theta$ は既知の設定値），$H$ を順に施して計算基底で測る．\n\\begin{enumerate}\n\\item 結果0の確率が $p_0=\\cos^2\\pi(\\phi-\\theta)$ であることを示し，1回の測定が $\\phi$ について持つ Fisher 情報 $\\mathcal F(\\phi)$ を求めよ．\n\\item $\\theta=0$ だけで測定を繰り返すと $\\phi$ と $1-\\phi$ が区別できないことを示せ．$\\theta=1/4$ の測定を併用すると区別できる理由を，$p_0$ の具体形から説明せよ．\n\\item 制御 $U$ の代わりに制御 $U^{2^j}$（呼び出し回数 $2^j$ 回と数える）を用い，$j=0,1,\\dots,M-1$ のそれぞれで $t$ 回測定する．全 Fisher 情報と全呼び出し回数 $N$ を求め，Cramér–Rao 限界 $\\delta\\phi\\ge1/\\sqrt{\\mathcal F_{\\rm tot}}$ が $M\\gg1$ で $N$ に対してどうスケールするか答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathcal F=4\\pi^2$（$\\phi$ によらない）．\n(2) $\\cos^2\\pi\\phi=\\cos^2\\pi(1-\\phi)$．$\\theta=1/4$ では $p_0=(1+\\sin2\\pi\\phi)/2$ で $\\sin$ の符号が区別する．\n(3) $\\mathcal F_{\\rm tot}=\\tfrac{4\\pi^2t(4^M-1)}{3}$，$N=t(2^M-1)$，$\\delta\\phi\\gtrsim\\dfrac{\\sqrt{3t}}{2\\pi N}\\propto N^{-1}$（Heisenberg スケーリング）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} 制御 $U$ 後の補助ビットは $(|0\\rangle+e^{2\\pi i\\phi}|1\\rangle)/\\sqrt2$（$|u\\rangle$ は変わらない），位相ゲート後 $(|0\\rangle+e^{2\\pi i(\\phi-\\theta)}|1\\rangle)/\\sqrt2$，$H$ 後の $|0\\rangle$ の振幅は $(1+e^{2\\pi i(\\phi-\\theta)})/2$．よって $p_0=\\cos^2\\pi(\\phi-\\theta)$．2値の結果の Fisher 情報は\n\\[\\mathcal F=\\frac{(\\partial_\\phi p_0)^2}{p_0(1-p_0)}=\\frac{\\pi^2\\sin^22\\pi(\\phi-\\theta)}{\\cos^2\\pi(\\phi-\\theta)\\sin^2\\pi(\\phi-\\theta)}=4\\pi^2 .\\]\n\\textbf{(2)} $\\theta=0$ の結果分布は $p_0=\\cos^2\\pi\\phi$ のみで決まり，$\\cos^2\\pi(1-\\phi)=\\cos^2\\pi\\phi$ なので $\\phi$ と $1-\\phi$ は同じ分布を与え，何回測っても区別できない．$\\theta=1/4$ では\n\\[p_0=\\cos^2\\big(\\pi\\phi-\\tfrac\\pi4\\big)=\\tfrac12\\big(1+\\cos(2\\pi\\phi-\\tfrac\\pi2)\\big)=\\tfrac12(1+\\sin2\\pi\\phi),\\]\nで $\\sin2\\pi(1-\\phi)=-\\sin2\\pi\\phi$ なので区別できる（$\\cos$ 成分と $\\sin$ 成分を両方測ることに相当）．\n\\textbf{(3)} $U^{2^j}$ の固有値は $e^{2\\pi i2^j\\phi}$ なので $p_0=\\cos^2\\pi2^j(\\phi-\\theta')$ となり，$\\partial_\\phi$ で $2^j$ 倍が出て $\\mathcal F_j=4^{j}\\cdot4\\pi^2$．独立な測定の Fisher 情報は加法的なので\n\\[\\mathcal F_{\\rm tot}=t\\sum_{j=0}^{M-1}4\\pi^24^j=\\frac{4\\pi^2t(4^M-1)}{3},\\qquad N=t\\sum_{j=0}^{M-1}2^j=t(2^M-1).\\]\n$M\\gg1$ で $\\mathcal F_{\\rm tot}\\approx4\\pi^2t\\,4^M/3\\approx4\\pi^2N^2/(3t)$ なので\n\\[\\delta\\phi\\ge\\frac1{\\sqrt{\\mathcal F_{\\rm tot}}}\\approx\\frac{\\sqrt{3t}}{2\\pi N}.\\]\n$U$ を $N$ 回独立に使う場合（$\\mathcal F=4\\pi^2N$）の $\\delta\\phi\\sim1/(2\\pi\\sqrt N)$ に比べ，$N^{-1}$ の Heisenberg スケーリングが得られる．ただし $U^{2^j}$ の測定は $\\phi$ を $2^{-j}$ の周期でしか決めないので，小さい $j$ から順に整数部分の曖昧さを解消していく必要がある．"
+   }
+  ],
+  "idea": {
+   "tex": "1ビット位相推定の各測定は φ によらず一定の Fisher 情報を持ち，U^{2^j} の利用で情報が 4^j 倍になるため呼び出し回数あたり Heisenberg 限界の精度が得られる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "位相推定",
+   "Fisher情報",
+   "Heisenberg限界",
+   "Kitaevアルゴリズム"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-078",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "連続時間探索の重み不整合",
+  "topic": "連続時間探索の重み不整合",
+  "statement": {
+   "tex": "$N$ 次元空間で，未知の解 $|x\\rangle$ と一様重ね合わせ $|\\psi\\rangle$（$\\langle x|\\psi\\rangle=1/\\sqrt N$）に対し，ハミルトニアン\n\\[H=|x\\rangle\\langle x|+\\lambda|\\psi\\rangle\\langle\\psi|\\qquad(\\lambda>0)\\]\nで初期状態 $|\\psi\\rangle$ を時間発展させる（$\\hbar=1$）．\n\\begin{enumerate}\n\\item $\\lambda=1$ のとき，時刻 $T=\\pi\\sqrt N/2$ で $|x\\rangle$ が確率1で得られることを示せ．\n\\item 一般の $\\lambda$ について，$|x\\rangle$ の最大検出確率 $P_{\\max}(\\lambda)$ を厳密に求め，$N\\gg1$ で $P_{\\max}\\approx(1+\\lambda)^2/[(1-\\lambda)^2N+4\\lambda^2]$ となることを示せ．\n\\item $P_{\\max}\\ge1/2$ となるために $\\lambda$ が満たすべき条件を $N\\gg1$ で求めよ．この結果は探索アルゴリズムの実装について何を意味するか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $s=1/\\sqrt N$，$c=\\sqrt{1-s^2}$，$d=(1-\\lambda+2\\lambda s^2)/2$，$g=\\lambda sc$，$\\Omega=\\sqrt{d^2+g^2}$ として $P_{\\max}=(ds+gc)^2/\\Omega^2$（時刻 $\\pi/2\\Omega$）．\n(3) $|1-\\lambda|\\lesssim2/\\sqrt N$．重みを $O(N^{-1/2})$ の精度で合わせる必要がある．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$|y\\rangle=(|\\psi\\rangle-s|x\\rangle)/c$ とすると $|\\psi\\rangle=s|x\\rangle+c|y\\rangle$．基底 $\\{|x\\rangle,|y\\rangle\\}$ で\n\\[H=\\begin{pmatrix}1+\\lambda s^2&\\lambda sc\\\\ \\lambda sc&\\lambda c^2\\end{pmatrix}=\\frac{1+\\lambda}2I+d\\,\\sigma_z+g\\,\\sigma_x .\\]\n$\\boldsymbol n=(g,0,d)/\\Omega$ として $e^{-iHt}\\propto\\cos\\Omega t-i\\sin\\Omega t\\,(\\boldsymbol n\\cdot\\boldsymbol\\sigma)$．\n\\[\\langle x|e^{-iHt}|\\psi\\rangle\\propto s\\cos\\Omega t-i\\frac{ds+gc}{\\Omega}\\sin\\Omega t,\\quad P(t)=s^2\\cos^2\\Omega t+\\frac{(ds+gc)^2}{\\Omega^2}\\sin^2\\Omega t .\\]\n\\textbf{(1)} $\\lambda=1$：$d=s^2$，$g=sc$，$\\Omega=s\\sqrt{s^2+c^2}=s$，$ds+gc=s(s^2+c^2)=s$．よって $P(t)=s^2\\cos^2st+\\sin^2st$ で，$t=\\pi/(2s)=\\pi\\sqrt N/2$ で $P=1$．\n\\textbf{(2)} $(ds+gc)^2/\\Omega^2\\ge s^2$ なので最大値は $\\sin^2\\Omega t=1$，すなわち $t=\\pi/2\\Omega$ で $P_{\\max}=(ds+gc)^2/\\Omega^2$．$N\\gg1$ で $d\\approx(1-\\lambda)/2$，$g\\approx\\lambda/\\sqrt N$，$ds+gc\\approx(1+\\lambda)/(2\\sqrt N)$，$\\Omega^2\\approx(1-\\lambda)^2/4+\\lambda^2/N$ より\n\\[P_{\\max}\\approx\\frac{(1+\\lambda)^2/(4N)}{(1-\\lambda)^2/4+\\lambda^2/N}=\\frac{(1+\\lambda)^2}{(1-\\lambda)^2N+4\\lambda^2}.\\]\n\\textbf{(3)} $P_{\\max}=1/2\\Leftrightarrow(1-\\lambda)^2N=2+4\\lambda-2\\lambda^2\\approx4$（$\\lambda\\approx1$）．よって $|1-\\lambda|\\lesssim2/\\sqrt N$ が必要．$|1-\\lambda|\\gg N^{-1/2}$ では $P_{\\max}\\approx4/[(1-\\lambda)^2N]\\to0$ で，$\\sqrt N$ の時間をかけても解はほとんど見つからない．二つの項のエネルギー尺度をアルゴリズムの精度 $N^{-1/2}$ まで一致させる共鳴条件が必要で，連続時間探索は制御誤差に敏感である．"
+   }
+  ],
+  "idea": {
+   "tex": "連続時間 Grover 探索は |x⟩ と |ψ⟩ の2準位間の共鳴ラビ振動であり，重みの不整合は離調として働き，許容幅は N^{-1/2} しかない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Grover探索",
+   "連続時間量子計算",
+   "ラビ振動",
+   "共鳴"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-079",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "有効シュミット数とエンタングルメント",
+  "topic": "有効シュミット数とエンタングルメント",
+  "statement": {
+   "tex": "2 体の純粋状態 $|\\psi\\rangle = \\sum_k\\lambda_k|k_A\\rangle|k_B\\rangle$（シュミット分解，$\\sum\\lambda_k^2=1$）に対して，有効シュミット数 $K = 1/\\sum_k\\lambda_k^4$ とエンタングルメント・エントロピー $S = -\\sum_k\\lambda_k^2\\ln\\lambda_k^2$ を定義する．\n\\begin{enumerate}\n\\item 2 モードスクイーズド真空 $|\\Psi_r\\rangle = \\frac{1}{\\cosh r}\\sum_{n=0}^\\infty\\tanh^nr\\,|n\\rangle_1|n\\rangle_2$ の $K$ と $S$ を $r$ の閉じた式で求めよ．\n\\item 50/50 ビームスプリッタに $|N\\rangle_a|0\\rangle_b$ を入れた出力のシュミット階数（非零の $\\lambda_k$ の数）と $K$ を求め，$N\\gg1$ での漸近形を答えよ．\n\\item $r=1$ の 2 モードスクイーズド真空と同じ $K$ をもつ (2) の $N$ はおよそいくつか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $K = \\cosh2r$，$S = \\cosh^2r\\ln(\\cosh^2r)-\\sinh^2r\\ln(\\sinh^2r)$．\n(2) 階数 $N+1$，$K = 4^N/\\binom{2N}{N}\\approx\\sqrt{\\pi N}$．\n(3) $K(r=1)\\approx3.76$ より $N\\approx4$（$N=4$ で $K = 256/70\\approx3.66$，$N=5$ で $4.06$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\lambda_n^2 = (1-x)x^n$，$x = \\tanh^2r$．\n\\[ \\sum_n\\lambda_n^4 = (1-x)^2\\sum_nx^{2n} = \\frac{(1-x)^2}{1-x^2} = \\frac{1-x}{1+x}\\ \\Rightarrow\\ K = \\frac{1+\\tanh^2r}{1-\\tanh^2r} = \\cosh2r. \\]\nエントロピーは $1-x = 1/\\cosh^2r$，$x/(1-x) = \\sinh^2r$ を用いて\n\\[ S = -\\ln(1-x)-\\frac{x}{1-x}\\ln x = \\ln\\cosh^2r - \\sinh^2r\\ln\\tanh^2r = \\cosh^2r\\ln\\cosh^2r-\\sinh^2r\\ln\\sinh^2r . \\]\n（$r=1$ で $K\\approx3.762$，$S\\approx1.620$．）\n(2) $a^\\dagger\\to(a^\\dagger+b^\\dagger)/\\sqrt2$ とすると\n\\[ \\frac{a^{\\dagger N}}{\\sqrt{N!}}|0\\rangle\\to\\frac{1}{\\sqrt{N!\\,2^N}}\\sum_k\\binom Nk a^{\\dagger k}b^{\\dagger N-k}|0\\rangle = \\sum_k\\sqrt{\\binom Nk2^{-N}}\\,|k\\rangle_a|N-k\\rangle_b . \\]\nこれはすでにシュミット形（$|k\\rangle_a$，$|N-k\\rangle_b$ はそれぞれ正規直交）で，$\\lambda_k^2 = \\binom Nk2^{-N}$ がすべて非零なので階数は $N+1$．\n\\[ \\sum_k\\lambda_k^4 = 4^{-N}\\sum_k\\binom Nk^2 = 4^{-N}\\binom{2N}{N}\\ \\Rightarrow\\ K = \\frac{4^N}{\\binom{2N}{N}}\\approx\\sqrt{\\pi N}\\quad(\\binom{2N}N\\approx4^N/\\sqrt{\\pi N}). \\]\n(例：$N=10$ で $K = 5.675$，$\\sqrt{10\\pi} = 5.60$．）階数は $N+1$ と大きいが，二項分布の幅 $\\sim\\sqrt N$ の範囲だけが実質的に寄与するため $K\\sim\\sqrt N$ にとどまる．\n(3) $\\cosh2 = 3.762$．$N=4$：$256/70 = 3.657$，$N=5$：$1024/252 = 4.063$ なので $N\\approx4$．古典的な光（コヒーレント状態）はビームスプリッタでエンタングルしないが，単一モードの光子数状態はわずか数光子で $r=1$ のスクイーズド光と同程度のエンタングルメントを生む．"
+   }
+  ],
+  "idea": {
+   "tex": "有効シュミット数 1/Σλ⁴ を導入し，2 モードスクイーズド真空で cosh2r，ビームスプリッタ出力の数状態で 4^N/C(2N,N)≈√(πN) を導く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $K$：cosh(2r) ; $S$：cosh(r)^2 log(cosh(r)^2)-sinh(r)^2 log(sinh(r)^2)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "シュミット分解",
+   "エンタングルメント",
+   "2モードスクイーズド状態",
+   "ビームスプリッタ",
+   "エンタングルメント・エントロピー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-080",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "部分エンタングル資源によるテレポーテーション",
+  "topic": "部分エンタングル資源によるテレポーテーション",
+  "statement": {
+   "tex": "アリスとボブは部分的にエンタングルした2量子ビット状態 $|\\Phi_\\theta\\rangle=\\cos\\theta|00\\rangle+\\sin\\theta|11\\rangle$（$0\\le\\theta\\le\\pi/4$）を共有している．アリスは未知の状態 $|\\psi\\rangle=a|0\\rangle+b|1\\rangle$ を，通常の手順（$|\\psi\\rangle$ と自分の量子ビットのベル測定，2ビットの古典通信，ボブによる $\\{I,X,Z,XZ\\}$ のうち対応する補正）でテレポートする．補正は $\\theta=\\pi/4$ を想定したものをそのまま使う．\n\\begin{enumerate}\n\\item ベル測定の各結果に対して，補正後のボブの状態（規格化前）と各結果の確率を求めよ．\n\\item 入力状態がブロッホ球上で一様に分布するとき，平均忠実度 $\\bar F=\\overline{\\sum_k p_k|\\langle\\psi|\\psi_k\\rangle|^2}$ を $\\theta$ で表せ．\n\\item $\\theta=0$ と $\\theta=\\pi/8$ での $\\bar F$ を求め，$\\theta=0$ の値の意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 結果 $\\phi_{00},\\phi_{10}$：$a\\cos\\theta|0\\rangle+b\\sin\\theta|1\\rangle$，確率 $\\frac12(|a|^2\\cos^2\\theta+|b|^2\\sin^2\\theta)$ ずつ；結果 $\\phi_{01},\\phi_{11}$：$a\\sin\\theta|0\\rangle+b\\cos\\theta|1\\rangle$，確率 $\\frac12(|a|^2\\sin^2\\theta+|b|^2\\cos^2\\theta)$ ずつ\n(2) $\\bar F=\\dfrac23+\\dfrac13\\sin2\\theta$\n(3) $\\theta=0$：$2/3$（古典的な測定・再構成で達成できる上限），$\\theta=\\pi/8$：$\\frac23+\\frac{\\sqrt2}{6}\\approx0.902$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $|\\psi\\rangle|\\Phi_\\theta\\rangle=a c|000\\rangle+a s|011\\rangle+b c|100\\rangle+b s|111\\rangle$（$c=\\cos\\theta,s=\\sin\\theta$）．最初の2量子ビットをベル基底 $|\\phi_{00}\\rangle=(|00\\rangle+|11\\rangle)/\\sqrt2$，$|\\phi_{10}\\rangle=(|00\\rangle-|11\\rangle)/\\sqrt2$，$|\\phi_{01}\\rangle=(|01\\rangle+|10\\rangle)/\\sqrt2$，$|\\phi_{11}\\rangle=(|01\\rangle-|10\\rangle)/\\sqrt2$ で展開すると\n\\[ |\\psi\\rangle|\\Phi_\\theta\\rangle=\\tfrac1{\\sqrt2}\\Big[|\\phi_{00}\\rangle(ac|0\\rangle+bs|1\\rangle)+|\\phi_{10}\\rangle(ac|0\\rangle-bs|1\\rangle)+|\\phi_{01}\\rangle(as|1\\rangle+bc|0\\rangle)+|\\phi_{11}\\rangle(as|1\\rangle-bc|0\\rangle)\\Big]. \\]\n補正（それぞれ $I$，$Z$，$X$，$XZ$ 相当）後，ボブは $\\phi_{00},\\phi_{10}$ なら $ac|0\\rangle+bs|1\\rangle$，$\\phi_{01},\\phi_{11}$ なら $as|0\\rangle+bc|1\\rangle$（全体位相を除く）．確率は振幅のノルム²：前者 $\\frac12(|a|^2c^2+|b|^2s^2)$，後者 $\\frac12(|a|^2s^2+|b|^2c^2)$．\n\n(2) $x=|a|^2$ とおく．前者の忠実度は $|\\langle\\psi|\\psi_k\\rangle|^2=(xc+(1-x)s)^2/(xc^2+(1-x)s^2)$．確率を掛けて2つの結果を足すと $(xc+(1-x)s)^2$．後者も同様に $(xs+(1-x)c)^2$．よって\n\\[ F(x)=(xc+(1-x)s)^2+(xs+(1-x)c)^2. \\]\nブロッホ球上一様分布では $x=\\cos^2(\\vartheta/2)$ は $[0,1]$ で一様．\n\\[ \\bar F=\\int_0^1F(x)\\,dx=\\tfrac23(c^2+s^2)+\\tfrac23cs=\\tfrac23+\\tfrac13\\sin2\\theta \\]\n（$\\int_0^1x^2=\\int_0^1(1-x)^2=1/3$，$\\int_0^1x(1-x)=1/6$ を用いた）．\n\n(3) $\\theta=0$（エンタングルなし）で $\\bar F=2/3$．これは未知の量子ビットを測定して古典情報だけを送り再構成する方法で得られる最良の平均忠実度に等しく，エンタングルメントなしでは古典限界しか出ないことを示す．$\\theta=\\pi/8$ では $2/3+\\sqrt2/6\\approx0.902$，$\\theta=\\pi/4$ で 1．$\\theta>0$ なら僅かなエンタングルメントでも古典限界を超える．"
+   }
+  ],
+  "idea": {
+   "tex": "部分エンタングル資源での平均忠実度は 2/3+sin2θ/3 で，非エンタングル極限で古典限界2/3に一致する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "量子テレポーテーション",
+   "ベル測定",
+   "忠実度",
+   "エンタングルメント",
+   "古典限界"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-081",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "熱平衡状態をもつれ変換した部分転置",
+  "topic": "熱平衡状態をもつれ変換した部分転置",
+  "statement": {
+   "tex": "2 つのスピン $1/2$ の系がハミルトニアン $H=\\hbar\\omega(S_z^{(1)}+S_z^{(2)})$（$\\omega>0$）の温度 $T$ の熱平衡状態 $\\rho=e^{-H/k_BT}/Z$ にある．$\\alpha=\\hbar\\omega/k_BT$ とする．この状態にユニタリ変換 $U$ を施す．$U$ は計算基底（$|0\\rangle=|{\\uparrow}\\rangle$，$|1\\rangle=|{\\downarrow}\\rangle$）を次のようにベル基底に写す：\n\\[ |11\\rangle\\to|\\Phi^+\\rangle,\\ |00\\rangle\\to|\\Phi^-\\rangle,\\ |01\\rangle\\to|\\Psi^+\\rangle,\\ |10\\rangle\\to|\\Psi^-\\rangle, \\]\nただし $|\\Phi^\\pm\\rangle=(|00\\rangle\\pm|11\\rangle)/\\sqrt2$，$|\\Psi^\\pm\\rangle=(|01\\rangle\\pm|10\\rangle)/\\sqrt2$．\n\\begin{enumerate}\n\\item 一般にベル対角状態 $\\rho'=\\sum_ip_i|B_i\\rangle\\langle B_i|$ の部分転置の固有値が $\\frac12-p_i$ であることを示せ．\n\\item $\\rho'=U\\rho U^\\dagger$ の部分転置の最小固有値 $\\lambda_{\\min}(\\alpha)$ を求め，$\\rho'$ がもつれ状態になる $\\alpha$ の範囲を求めよ．\n\\item この「もつれの発生」は熱力学的な相転移と言えるか．$\\lambda_{\\min}$ と状態 $\\rho'$ 自体の $\\alpha$ 依存性の解析性に注目して論ぜよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $\\lambda_{\\min}=\\dfrac12-\\dfrac{e^{\\alpha}}{e^\\alpha+e^{-\\alpha}+2}=\\dfrac12-\\dfrac{e^{\\alpha}}{4\\cosh^2(\\alpha/2)}$．もつれるのは $\\alpha>\\ln(1+\\sqrt2)\\approx0.881$．\n(3) 相転移ではない（$\\rho'$ は $\\alpha$ の解析関数で，鋭いのは「分離可能集合の境界を横切る」ことだけ）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} 部分転置（第 1 系）で $|00\\rangle\\langle11|\\to|10\\rangle\\langle01|$ などとなる．$|\\Phi^\\pm\\rangle\\langle\\Phi^\\pm|=\\frac12(|00\\rangle\\langle00|+|11\\rangle\\langle11|\\pm|00\\rangle\\langle11|\\pm|11\\rangle\\langle00|)$，$|\\Psi^\\pm\\rangle\\langle\\Psi^\\pm|=\\frac12(|01\\rangle\\langle01|+|10\\rangle\\langle10|\\pm|01\\rangle\\langle10|\\pm|10\\rangle\\langle01|)$．部分転置後，$\\rho'^{T_1}$ は $\\{|00\\rangle,|11\\rangle\\}$ 部分で対角成分 $\\frac{p_{\\Phi^+}+p_{\\Phi^-}}2$，非対角 $\\frac{p_{\\Psi^+}-p_{\\Psi^-}}2$，$\\{|01\\rangle,|10\\rangle\\}$ 部分で対角 $\\frac{p_{\\Psi^+}+p_{\\Psi^-}}2$，非対角 $\\frac{p_{\\Phi^+}-p_{\\Phi^-}}2$．固有値は例えば $\\frac{p_{\\Phi^+}+p_{\\Phi^-}}2\\pm\\frac{p_{\\Psi^+}-p_{\\Psi^-}}2=\\frac12-p_{\\Psi^\\mp}$（$\\sum p=1$ を使用）で，同様に残り 2 つは $\\frac12-p_{\\Phi^\\mp}$．\\\\\n\\textbf{(2)} エネルギーは $|00\\rangle$：$+\\hbar\\omega$，$|01\\rangle,|10\\rangle$：$0$，$|11\\rangle$：$-\\hbar\\omega$．$Z=e^{\\alpha}+e^{-\\alpha}+2=4\\cosh^2(\\alpha/2)$．$\\rho'$ はベル対角で最大の重みは基底状態由来の $p_{\\Phi^+}=e^\\alpha/Z$．よって\n\\[ \\lambda_{\\min}=\\frac12-\\frac{e^\\alpha}{e^\\alpha+e^{-\\alpha}+2}. \\]\n2 量子ビットでは部分転置の正値性は分離可能性の必要十分条件なので，もつれ $\\iff\\lambda_{\\min}<0\\iff e^\\alpha>e^{-\\alpha}+2$．$x=e^\\alpha$ として $x^2-2x-1>0$，$x>1+\\sqrt2$，すなわち $\\alpha>\\ln(1+\\sqrt2)={\\rm arcsinh}\\,1\\approx0.881$．$\\alpha\\to\\infty$ で $\\lambda_{\\min}\\to-1/2$（純粋なベル状態）．\\\\\n\\textbf{(3)} $\\rho'(\\alpha)$ の成分はすべて $\\alpha$ の解析関数で，自由エネルギーなどに特異性はない．もつれの尺度（ネガティビティ $\\max(0,-\\lambda_{\\min})$ など）が $\\alpha_c$ で折れ曲がるのは，滑らかな軌跡が凸集合（分離可能状態の集合）の境界を横切るためで，尺度の定義に $\\max$ が入っていることによる．有限自由度・非相互作用の系なので熱力学的相転移ではない．"
+   }
+  ],
+  "idea": {
+   "tex": "ベル対角状態の部分転置固有値は 1/2−p_i で，熱平衡の基底状態重みが 1/2 を超える温度でもつれが現れる．その「転移」は凸集合の境界を横切るだけで相転移ではない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "部分転置",
+   "PPT判定",
+   "もつれ",
+   "ベル対角状態",
+   "熱平衡状態"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-082",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "もつれ補助の分散計算と雑音耐性",
+  "topic": "もつれ補助の分散計算と雑音耐性",
+  "statement": {
+   "tex": "離れた二人 A，B がランダムな 1 ビット $x$，$y$ をそれぞれ受け取り，相談なしに 1 ビット $a$，$b$ を出力する．目標は $a\\oplus b=x\\wedge y$（AND）が成り立つ確率（$x,y$ について平均）を最大にすることである．二人は状態 $|\\Phi^+\\rangle=(|00\\rangle+|11\\rangle)/\\sqrt2$ を共有し，入力に応じて自分の量子ビットに実回転 $R(\\theta)=\\begin{pmatrix}\\cos\\theta&-\\sin\\theta\\\\ \\sin\\theta&\\cos\\theta\\end{pmatrix}$（A は角度 $\\theta_x$，B は $\\varphi_y$）を施して計算基底で測定する．\n\\begin{enumerate}\n\\item $P(a=b)=\\cos^2(\\theta_x-\\varphi_y)$ を示せ．\n\\item 角度 $\\theta_0=0,\\ \\theta_1=\\pi/4,\\ \\varphi_0=\\pi/8,\\ \\varphi_1=-\\pi/8$ を選ぶと成功確率が $\\cos^2(\\pi/8)\\approx0.854$ になることを示せ．また，共有乱数のみを使う古典的戦略では $3/4$ を超えられないことを示せ．\n\\item 共有状態が雑音で $\\rho=V|\\Phi^+\\rangle\\langle\\Phi^+|+(1-V)I/4$ に劣化した．(2) の角度での成功確率を $V$ の関数で求め，古典的限界を上回るために必要な $V$ の条件を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) 4 通りすべての入力で成功確率 $\\cos^2(\\pi/8)=\\frac12+\\frac{1}{2\\sqrt2}$．古典的には最大 $3/4$．\n(3) $P=\\dfrac12+\\dfrac{V}{2\\sqrt2}$，$V>1/\\sqrt2\\approx0.707$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} 実直交行列 $O$ に対し $(O\\otimes I)|\\Phi^+\\rangle=(I\\otimes O^T)|\\Phi^+\\rangle$．よって $(R(\\theta)\\otimes R(\\varphi))|\\Phi^+\\rangle=(I\\otimes R(\\varphi)R(-\\theta))|\\Phi^+\\rangle=(I\\otimes R(\\varphi-\\theta))|\\Phi^+\\rangle$．これを展開すると $\\frac{1}{\\sqrt2}[\\cos(\\varphi-\\theta)(|00\\rangle+|11\\rangle)+\\sin(\\varphi-\\theta)(|01\\rangle-|10\\rangle)]$ で，$P(a=b)=\\cos^2(\\theta-\\varphi)$．\\\\\n\\textbf{(2)} $(x,y)=(0,0),(0,1),(1,0)$ では $a=b$ が正解で，角度差は $-\\pi/8,\\ \\pi/8,\\ \\pi/8$，成功確率 $\\cos^2(\\pi/8)$．$(1,1)$ では $a\\ne b$ が正解で差は $3\\pi/8$，成功確率 $\\sin^2(3\\pi/8)=\\cos^2(\\pi/8)$．平均も $\\cos^2(\\pi/8)=\\frac{1+\\cos(\\pi/4)}2\\approx0.854$．\\\\\n古典的には，共有乱数を固定すれば決定論的戦略 $a=f(x)$，$b=g(y)$ の混合である．決定論的戦略で 4 条件 $f(0)\\oplus g(0)=0$，$f(0)\\oplus g(1)=0$，$f(1)\\oplus g(0)=0$，$f(1)\\oplus g(1)=1$ をすべて足すと左辺は $0$（各値が 2 回ずつ），右辺は $1$ で矛盾．よって高々 3 つしか満たせず成功確率 $\\le3/4$．混合しても平均は $3/4$ を超えない．\\\\\n\\textbf{(3)} $I/4$ 成分では $a,b$ は独立一様で各入力の成功確率は $1/2$．よって\n\\[ P=V\\cos^2\\frac{\\pi}8+(1-V)\\frac12=\\frac12+V\\Big(\\cos^2\\frac\\pi8-\\frac12\\Big)=\\frac12+\\frac{V}{2\\sqrt2}. \\]\n$P>3/4\\iff V>1/\\sqrt2$．この閾値は CHSH 不等式を破るのに必要な可視度と一致する（このゲームは CHSH ゲームそのもの）．"
+   }
+  ],
+  "idea": {
+   "tex": "AND の分散計算はCHSHゲームそのもので，量子戦略はツィレルソン限界cos²(π/8)に達し，雑音に対しては可視度1/√2が古典超えの閾値になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "CHSH",
+   "もつれ",
+   "通信計算量",
+   "ツィレルソン限界",
+   "ヴェルナー状態"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-083",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "演算子和表現とT1・T2緩和",
+  "topic": "演算子和表現とT1・T2緩和",
+  "statement": {
+   "tex": "量子ビット（基底 $|0\\rangle$ が基底状態，$|1\\rangle$ が励起状態）の密度行列 $\\rho$ を考える．ブロッホベクトル $\\boldsymbol r$ を $\\rho=\\tfrac12(I+\\boldsymbol r\\cdot\\boldsymbol\\sigma)$ で定義する（$r_z=+1$ が $|0\\rangle$）．\n\\begin{enumerate}\n\\item 系と環境量子ビット（初期状態 $|0\\rangle_E$）が $U=|0\\rangle\\langle0|\\otimes I+|1\\rangle\\langle1|\\otimes e^{-i\\phi\\sigma_x^E}$ で相互作用する．環境をトレースアウトした演算 $\\mathcal E(\\rho)=\\sum_kE_k\\rho E_k^\\dagger$ のクラウス演算子 $E_0,E_1$ を求め，ブロッホベクトルの変換を書け．また，このような衝突が率 $r$ でランダムに（互いに独立な新しい環境量子ビットと）起こるとき，コヒーレンスの減衰時間 $T_\\phi$ を $\\phi,r$ で表せ．\n\\item 振幅減衰 $E_0^{\\mathrm{AD}}=\\begin{pmatrix}1&0\\\\0&\\sqrt{1-\\gamma}\\end{pmatrix}$，$E_1^{\\mathrm{AD}}=\\begin{pmatrix}0&\\sqrt\\gamma\\\\0&0\\end{pmatrix}$ と位相減衰 $E_0^{\\mathrm{PD}}=\\begin{pmatrix}1&0\\\\0&\\sqrt{1-\\lambda}\\end{pmatrix}$，$E_1^{\\mathrm{PD}}=\\begin{pmatrix}0&0\\\\0&\\sqrt\\lambda\\end{pmatrix}$ を続けて作用させたときのブロッホベクトルの変換を求めよ（順序に依存するか）．$1-\\gamma=e^{-t/T_1}$，$\\sqrt{1-\\lambda}=e^{-t/T_\\phi}$ として横緩和時間 $T_2$ を $T_1,T_\\phi$ で表し，$T_2\\le2T_1$ を示せ．\n\\item ある量子ビットで $T_1=50\\,\\mu\\mathrm s$，$T_2=60\\,\\mu\\mathrm s$ が測定された．$T_\\phi$ を求めよ．さらにこの純粋位相緩和が (1) の衝突モデルで率 $r=1.0\\times10^5\\,\\mathrm{s^{-1}}$ によるものとすると，$\\phi$ はいくらか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_0=\\mathrm{diag}(1,\\cos\\phi)$，$E_1=\\mathrm{diag}(0,-i\\sin\\phi)$；$(r_x,r_y,r_z)\\to(r_x\\cos\\phi,\\,r_y\\cos\\phi,\\,r_z)$（$\\lambda=\\sin^2\\phi$ の位相減衰）．$1/T_\\phi=-r\\ln\\cos\\phi\\simeq r\\phi^2/2$\n(2) $(r_x,r_y,r_z)\\to(\\sqrt{(1-\\gamma)(1-\\lambda)}\\,r_x,\\ \\sqrt{(1-\\gamma)(1-\\lambda)}\\,r_y,\\ \\gamma+(1-\\gamma)r_z)$，順序によらない．$1/T_2=1/(2T_1)+1/T_\\phi$，$T_\\phi>0$ より $T_2\\le2T_1$\n(3) $T_\\phi=150\\,\\mu\\mathrm s$，$\\phi\\approx0.36\\,\\mathrm{rad}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $E_k={}_E\\langle k|U|0\\rangle_E$．$e^{-i\\phi\\sigma_x}|0\\rangle=\\cos\\phi|0\\rangle-i\\sin\\phi|1\\rangle$ なので\n\\[ E_0=|0\\rangle\\langle0|+\\cos\\phi|1\\rangle\\langle1|=\\begin{pmatrix}1&0\\\\0&\\cos\\phi\\end{pmatrix},\\quad E_1=-i\\sin\\phi|1\\rangle\\langle1|=\\begin{pmatrix}0&0\\\\0&-i\\sin\\phi\\end{pmatrix}. \\]\n$E_0^\\dagger E_0+E_1^\\dagger E_1=I$ を満たす．$\\rho=\\begin{pmatrix}a&b\\\\b^*&c\\end{pmatrix}$ に作用させると対角成分は不変，非対角成分は $b\\to b\\cos\\phi$（$E_1$ は非対角成分に寄与しない）．よって $(r_x,r_y,r_z)\\to(r_x\\cos\\phi,r_y\\cos\\phi,r_z)$ で，$\\sqrt{1-\\lambda}=\\cos\\phi$，すなわち $\\lambda=\\sin^2\\phi$ の位相減衰と同じである．時間 $t$ の間の衝突回数は平均 $rt$ で，各衝突は独立なので（大数の法則で）コヒーレンスは $\\cos^{rt}\\phi=e^{rt\\ln\\cos\\phi}$ と減衰する．よって $1/T_\\phi=-r\\ln\\cos\\phi\\simeq r\\phi^2/2$．\n(2) 振幅減衰：$a'=a+\\gamma c$，$c'=(1-\\gamma)c$，$b'=\\sqrt{1-\\gamma}\\,b$．$r_z=a-c=2a-1$ より $r_z'=1-2(1-\\gamma)c=\\gamma+(1-\\gamma)r_z$．位相減衰：対角は不変，$b\\to\\sqrt{1-\\lambda}\\,b$．どちらも非対角成分を定数倍し対角成分は非対角に混ざらないので，合成は順序によらず\n\\[ (r_x,r_y,r_z)\\to\\left(\\sqrt{(1-\\gamma)(1-\\lambda)}\\,r_x,\\ \\sqrt{(1-\\gamma)(1-\\lambda)}\\,r_y,\\ \\gamma+(1-\\gamma)r_z\\right). \\]\nコヒーレンスの減衰因子は $e^{-t/T_2}=e^{-t/(2T_1)}e^{-t/T_\\phi}$ なので $\\dfrac1{T_2}=\\dfrac1{2T_1}+\\dfrac1{T_\\phi}\\ge\\dfrac1{2T_1}$，すなわち $T_2\\le2T_1$（等号は純粋位相緩和がないとき）．ブロッホ球は中心 $(0,0,\\gamma)$，半軸 $\\sqrt{(1-\\gamma)(1-\\lambda)}$（横）と $1-\\gamma$（縦）の回転楕円体に縮む．\n(3) $\\dfrac1{T_\\phi}=\\dfrac1{60}-\\dfrac1{100}=\\dfrac{1}{150}\\,\\mu\\mathrm s^{-1}$ より $T_\\phi=150\\,\\mu\\mathrm s$．$-\\ln\\cos\\phi=\\dfrac{1}{rT_\\phi}=\\dfrac{1}{10^5\\cdot1.5\\times10^{-4}}=\\dfrac1{15}$，$\\cos\\phi=e^{-1/15}=0.9355$，$\\phi=0.361\\,\\mathrm{rad}$（小角近似 $\\phi\\simeq\\sqrt{2/15}=0.365$ とほぼ一致）．"
+   }
+  ],
+  "idea": {
+   "tex": "制御回転型の系-環境結合は位相減衰そのものであり，振幅減衰と合成すると横緩和は 1/T2=1/2T1+1/Tφ に分解され T2≤2T1 の一般的制約が出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "密度行列",
+   "クラウス演算子",
+   "振幅減衰",
+   "位相減衰",
+   "T1",
+   "T2",
+   "ブロッホ球",
+   "デコヒーレンス"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-084",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "制御 Y の制御と標的の入れかえ：CY₂₁ = (SH⊗HS†) CY₁₂ (HS†⊗SH)",
+  "topic": "制御 Y の制御と標的の入れかえ：CY₂₁ = (SH⊗HS†) CY₁₂ (HS†⊗SH)",
+  "statement": {
+   "tex": "$CY_{12}$（1が制御，2が標的）と $CY_{21}$ を考える．$CX_{21}=(H\\otimes H)CX_{12}(H\\otimes H)$ を用いる．\n\\begin{enumerate}\n\\item $CZ_{12}=CZ_{21}$ を示せ．\n\\item $CY_{12}=(I\\otimes S)CX_{12}(I\\otimes S^\\dagger)$ を示せ．\n\\item $CY_{21}=(A\\otimes B)CY_{12}(A^\\dagger\\otimes B^\\dagger)$ となる $A,B$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) どちらも $\\mathrm{diag}(1,1,1,-1)$　(2) $SXS^\\dagger=Y$　(3) $A=SH$，$B=HS^\\dagger$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $CY_{21}=(S\\otimes I)CX_{21}(S^\\dagger\\otimes I)$ に代入（数値で確認）．"
+   }
+  ],
+  "idea": {
+   "tex": "制御と標的の入れかえはクリフォードゲートの共役で実現できる．原題の $V,W$ を探す問題を，構成的に導かせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "量子回路",
+   "制御ゲート",
+   "クリフォード群"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-085",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 35,
+  "theme": "和が0になる3つのクトリット状態の識別：成功確率 2/3",
+  "topic": "和が0になる3つのクトリット状態の識別：成功確率 2/3",
+  "statement": {
+   "tex": "$|\\psi_k\\rangle=\\frac{|k\\rangle-|k+1\\rangle}{\\sqrt2}$（$k=0,1,2$，添字は mod 3）が等確率で与えられる．\n\\begin{enumerate}\n\\item グラム行列とその固有値を求めよ．\n\\item 平方根測定の成功確率 $\\frac1{9}\\left(\\sum\\sqrt{\\lambda_i}\\right)^2$ を求めよ．\n\\item 原題の $\\frac{|k\\rangle+|k+1\\rangle}{\\sqrt2}$（$8/9$）より低い理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 対角 $1$，非対角 $-\\frac12$；固有値 $0,\\frac32,\\frac32$　(2) $\\frac23$　(3) 3つの状態の和が $0$ で2次元に収まるため"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\frac19(2\\sqrt{1.5})^2=\\frac23$（対称な状態では平方根測定が最適）．"
+   }
+  ],
+  "idea": {
+   "tex": "非直交状態の識別の限界はグラム行列で決まる．原題の符号を変えると状態が平面に縮退する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 2/3\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "量子状態の識別",
+   "平方根測定",
+   "グラム行列",
+   "クトリット"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-086",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "1回の使用でユニタリを識別：I と S，I と 60° 回転",
+  "topic": "1回の使用でユニタリを識別：I と S，I と 60° 回転",
+  "statement": {
+   "tex": "2つのユニタリ $U_0=I$，$U_1$ のどちらかを1回使える．成功確率は $\\frac12\\left(1+\\sqrt{1-\\min_\\psi|\\langle\\psi|U_1|\\psi\\rangle|^2}\\right)$ である．\n\\begin{enumerate}\n\\item $U_1=S=\\mathrm{diag}(1,i)$ のとき最適な成功確率を求めよ．\n\\item $U_1$ が角度 $\\pi/3$ の実回転のときを求めよ．\n\\item $U_1=H$ では完全に識別できる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac12(1+\\frac1{\\sqrt2})\\approx0.854$　(2) $\\frac12(1+\\sin\\frac\\pi3)\\approx0.933$　(3) 固有値 $\\pm1$ を結ぶ線分が原点を通り，$\\langle\\psi|H|\\psi\\rangle=0$ の状態がある"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 固有値 $1,i$ を結ぶ線分と原点の距離 $\\frac1{\\sqrt2}$．\n\n(2) 固有値 $e^{\\pm i\\pi/3}$，最小値 $\\cos\\frac\\pi3$．"
+   }
+  ],
+  "idea": {
+   "tex": "ユニタリの識別は固有値の凸包（数域）と原点の距離で決まる．原題の具体例を，一般的な原理で計算させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ユニタリの識別",
+   "数域",
+   "量子クエリ"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-087",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "3^n を法とする量子フーリエ変換の回路の数え上げ",
+  "topic": "3^n を法とする量子フーリエ変換の回路の数え上げ",
+  "statement": {
+   "tex": "$n$ 個のクトリットで $F_{3^n}$ を実装する．\n\\begin{enumerate}\n\\item $F_{3^n}|x\\rangle$ が積状態 $\\bigotimes_{l=1}^n\\frac1{\\sqrt3}\\sum_{k}e^{2\\pi ik\\,x/3^l}|k\\rangle$ の形（順序の入れかえを除く）に書けることを示せ．\n\\item 必要な $F_3$ の数と制御位相ゲートの数を求めよ．\n\\item $n=2$（$F_9$）の回路を書け．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $y=\\sum y_l3^{l-1}$ と展開し $e^{2\\pi ixy/3^n}$ を因数分解　(2) $F_3$ が $n$ 個，制御位相が $\\frac{n(n-1)}2$ 個（＋入れかえ）で $O(n^2)$　(3) 上位桁に $F_3$，下位桁を制御とする位相 $e^{2\\pi ijk/9}$，下位桁に $F_3$，最後に入れかえ"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $2^n$ の場合と同じ構造で，各桁が $x$ の下位の桁だけに依存する．"
+   }
+  ],
+  "idea": {
+   "tex": "量子フーリエ変換は基数によらず同じ再帰構造で作れる．原題の一般の $3^n$ を，数え上げと $n=2$ の具体例にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "量子フーリエ変換",
+   "クトリット",
+   "量子回路"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-088",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "素数 p = 5 で一次関数の傾きを1回の量子クエリで求める",
+  "topic": "素数 p = 5 で一次関数の傾きを1回の量子クエリで求める",
+  "statement": {
+   "tex": "$f(x)=ax+b\\pmod 5$ の $a$ を求めたい．$U|x\\rangle|y\\rangle=|x\\rangle|y+f(x)\\rangle$．\n\\begin{enumerate}\n\\item 古典的には2回必要であることを示せ．\n\\item 標的を $|\\hat1\\rangle=F_5^\\dagger|1\\rangle$ に用意すると，$U$ で位相 $\\omega^{f(x)}$（$\\omega=e^{2\\pi i/5}$）が出ることを示せ．\n\\item 第1レジスタを $F_5|0\\rangle$ にして $U$ をかけ，$F_5^\\dagger$ で測ると $a$ が得られることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 1点だけでは $b$ との区別がつかない　(2) $|\\hat1\\rangle$ は加算の固有状態　(3) $\\frac1{\\sqrt5}\\sum\\omega^{ax}|x\\rangle=F_5|a\\rangle$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $|\\hat1\\rangle=\\frac1{\\sqrt5}\\sum\\omega^{-y}|y\\rangle$ をずらすと $\\omega^{f}$ 倍．"
+   }
+  ],
+  "idea": {
+   "tex": "位相キックバックで関数の値を位相に移し，フーリエ変換で読み出す．原題の一般の素数を $p=5$ で具体化した．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "量子フーリエ変換",
+   "位相キックバック",
+   "量子クエリ",
+   "有限体"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-089",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "m = 15 の周期発見：F₁₅ の後の測定値から周期 3 を求める",
+  "topic": "m = 15 の周期発見：F₁₅ の後の測定値から周期 3 を求める",
+  "statement": {
+   "tex": "$m=15=pq$，$p=3$，$q=5$ とし，$f$ は周期 $p$ をもつとする．\n\\begin{enumerate}\n\\item 第2レジスタを測った後の第1レジスタが $|\\psi_s\\rangle=\\frac1{\\sqrt5}\\sum_{x=0}^4|s+3x\\rangle$ になることを示せ．\n\\item $F_{15}|\\psi_0\\rangle=\\frac1{\\sqrt3}(|0\\rangle+|5\\rangle+|10\\rangle)$ を示せ．\n\\item 測定値 $z\\neq0$ から $p$ を求める方法を述べよ．$s\\neq0$ ではどうか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $f$ の値が同じ $x$ の重ね合わせ　(2) $\\sum_x\\omega^{3xy}$ は $5\\mid y$ のときだけ残る　(3) $\\gcd(z,15)=5=q$ から $p=15/q=3$；$s\\neq0$ では位相 $\\omega^{sy}$ がつくだけで確率は同じ"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 数値でも確認．"
+   }
+  ],
+  "idea": {
+   "tex": "周期発見の本質は，フーリエ変換後に周期の倍数だけが残ることである．原題の一般論を最小の具体例で確認させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "周期発見",
+   "量子フーリエ変換",
+   "ショアのアルゴリズム",
+   "最大公約数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-090",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "W 状態から測定でベル状態を取り出す：成功確率 2/3",
+  "topic": "W 状態から測定でベル状態を取り出す：成功確率 2/3",
+  "statement": {
+   "tex": "アリス，ボブ，キャロルが $|W\\rangle=\\frac1{\\sqrt3}(|100\\rangle+|010\\rangle+|001\\rangle)$ を共有する．\n\\begin{enumerate}\n\\item キャロルが去ったときのアリスとボブの状態（密度行列）を求めよ．\n\\item キャロルが計算基底で測ると，アリスとボブにベル状態が残る確率を求めよ．\n\\item GHZ 状態では確率1でできる（原題）ことと比べ，違いを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac23|\\Psi^+\\rangle\\langle\\Psi^+|+\\frac13|00\\rangle\\langle00|$　(2) 結果 $0$ で $|\\Psi^+\\rangle$，確率 $\\frac23$　(3) GHZ は X 測定と補正で必ずベル状態，W は確率的にしか得られないが1つの粒子を失ってももつれが残る"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 結果 $1$（確率 $\\frac13$）では $|00\\rangle$ の積状態．"
+   }
+  ],
+  "idea": {
+   "tex": "3者のもつれには GHZ 型と W 型があり，取り出せるもつれの性質が違う．原題の GHZ を W 状態に変えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "W状態",
+   "GHZ状態",
+   "もつれの分配",
+   "一夫一婦性"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-091",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "X 基底の脱位相と完全脱分極の混合ユニタリ表示とクラウス演算子の最小数",
+  "topic": "X 基底の脱位相と完全脱分極の混合ユニタリ表示とクラウス演算子の最小数",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item クラウス演算子 $|+\\rangle\\langle+|$，$|-\\rangle\\langle-|$ のチャネルを，$\\sqrt pU$ の形のクラウス演算子で表せ．\n\\item すべての $\\rho$ を $I/2$ に写すチャネルを4つのパウリ行列で表せ．\n\\item (2) のチャネルのチョイ行列の階数を求め，クラウス演算子が3つでは書けない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac1{\\sqrt2}I$，$\\frac1{\\sqrt2}X$　(2) $\\frac12I,\\frac12X,\\frac12Y,\\frac12Z$　(3) チョイ行列は $I/2\\otimes I/2$ に比例し階数4；クラウス演算子の数はチョイ行列の階数以上"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\frac12(\\rho+X\\rho X)$ は X 基底の非対角成分を消す．\n\n(2) $\\frac14\\sum_P P\\rho P=\\frac{\\mathrm{tr}\\rho}2I$．"
+   }
+  ],
+  "idea": {
+   "tex": "同じチャネルに多くのクラウス表示があり，最小数はチョイ行列の階数で決まる．原題の Z 基底を X 基底にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) {(1/2)I, (1/2)X, (1/2)Y, (1/2)Z}\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "量子チャネル",
+   "クラウス演算子",
+   "混合ユニタリ",
+   "チョイ行列"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-092",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 35,
+  "theme": "3入力の非局所ゲームで測定角の最適な間隔が π/3 であること",
+  "topic": "3入力の非局所ゲームで測定角の最適な間隔が π/3 であること",
+  "statement": {
+   "tex": "アリスとボブが $s,t\\in\\{0,1,2\\}$ を受け取り，$s=t$ なら $a=b$，$s\\neq t$ なら $a\\neq b$ で勝つ．\n\\begin{enumerate}\n\\item 古典の最大勝率 $7/9$ を確かめよ（決定論的戦略を数え上げよ）．\n\\item $|\\Phi^+\\rangle$ を共有し，入力 $k$ に対し角度 $k\\varphi$ の基底で測る．勝率を $\\varphi$ の関数として求めよ．\n\\item 最適な $\\varphi$ と勝率を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2^6$ 通りを調べて $7/9$　(2) $\\frac13+\\frac49\\sin^2\\varphi+\\frac29\\sin^22\\varphi$　(3) $\\varphi=\\frac\\pi3$，$\\frac56$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $P(a\\neq b)=\\sin^2(\\Delta)$．差が $\\varphi$ の組が4，$2\\varphi$ が2．\n\n(3) 微分して $\\sin2\\varphi(1+2\\cos2\\varphi)=0$．"
+   }
+  ],
+  "idea": {
+   "tex": "もつれによる非局所ゲームの優位は測定角の最適化で求まる．原題の与えられた戦略を，最適化として導かせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 1/3+(4/9) sin(φ)^2+(2/9) sin(φ)^22\n(3) $\\varphi$：π/3 ; 5/6"
+  },
+  "methods": [],
+  "tags": [
+   "非局所ゲーム",
+   "ベル不等式",
+   "もつれ",
+   "最適化"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-093",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ショア符号が訂正できる X 型の誤りの数",
+  "topic": "ショア符号が訂正できる X 型の誤りの数",
+  "statement": {
+   "tex": "ショアの9量子ビット符号（3量子ビットのブロックが3つ）を考える．\n\\begin{enumerate}\n\\item 重み1の Z 誤りで，シンドロームが一意に決まらないのはなぜか．それでも訂正できる理由を述べよ．\n\\item $X$ と $I$ だけからなる誤りのうち訂正できるものの数を求めよ．\n\\item 訂正できる $X$ 型の誤りの最大の重みと例を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 同じブロック内の Z は符号空間に同じ作用（縮退符号）で，どれと推定しても正しく戻る　(2) 各ブロックで「なし」または3か所のどれか1つ：$4^3=64$　(3) 3；例 $X_1X_4X_7$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) ビット反転の訂正は各ブロックで多数決．"
+   }
+  ],
+  "idea": {
+   "tex": "ショア符号は縮退符号で，シンドロームが同じでも訂正できる．原題の重み2の数え上げを，X 型に限った数え上げにした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "量子誤り訂正",
+   "ショア符号",
+   "ビット反転",
+   "シンドローム"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-094",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "スティーン符号に2つのビット反転 X₃X₆：論理 X になる",
+  "topic": "スティーン符号に2つのビット反転 X₃X₆：論理 X になる",
+  "statement": {
+   "tex": "7量子ビットのハミング符号（パリティ検査行列の第 $j$ 列が $j$ の2進表示）で $\\alpha|0\\rangle+\\beta|1\\rangle$ を符号化し，誤り $X_3X_6$ が起こる．\n\\begin{enumerate}\n\\item ビット反転のシンドロームを求め，復号器がどの量子ビットを反転するか答えよ．\n\\item 全体の作用 $X_3X_5X_6$ が論理演算になることを示し，復号した状態を求めよ．\n\\item 誤りが $Z_3Z_6$ なら復号した状態はどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $011\\oplus110=101$ で量子ビット5を反転　(2) $\\{3,5,6\\}$ は重み3の符号語（双対符号に含まれない）で論理 $X$；$\\beta|0\\rangle+\\alpha|1\\rangle$　(3) 論理 $Z$：$\\alpha|0\\rangle-\\beta|1\\rangle$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 数値で符号語であることを確認．"
+   }
+  ],
+  "idea": {
+   "tex": "距離を超える誤りは誤訂正で論理誤りになる．原題の X と Z の組合せ（実は訂正できる）を，同種の2つの誤りに変えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "スティーン符号",
+   "CSS符号",
+   "シンドローム",
+   "論理演算"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-095",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "隠れた傾き：p = 7 で測定結果から a を求める",
+  "topic": "隠れた傾き：p = 7 で測定結果から a を求める",
+  "statement": {
+   "tex": "$\\frac1{\\sqrt p}\\sum_j|j\\rangle|aj+b\\rangle$（mod $p$）に $F_p\\otimes F_p$ をかけて測る．\n\\begin{enumerate}\n\\item 結果 $(k,l)$ が $k+la\\equiv0$ をみたすことを示せ．\n\\item $p=7$ で $(k,l)=(1,2)$ が得られたとき $a$ を求めよ．\n\\item 確率1で $a$ がわかる方法がない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\sum_j\\omega^{j(k+la)}=p\\,\\delta$　(2) $a=-k\\,l^{-1}=-1\\cdot4=3$　(3) 確率 $1/p$ で $l=0$ になり情報が得られない（状態の内積が $0$ でない）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $2^{-1}=4$（mod 7）．\n\n(3) 異なる $a$ の状態は直交しない．"
+   }
+  ],
+  "idea": {
+   "tex": "フーリエ変換は直線の傾きを双対空間の直線に変える．原題の存在証明を，具体的な数値の計算にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "量子フーリエ変換",
+   "隠れた構造",
+   "有限体"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-096",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "頻繁に確認するグローバー探索は二乗の加速を失う",
+  "topic": "頻繁に確認するグローバー探索は二乗の加速を失う",
+  "statement": {
+   "tex": "$N$ 個中 $M$ 個が解のグローバー探索で，$\\sin\\theta=\\sqrt{M/N}$ とする．$K$ から $2K$ ステップごと（$K\\ll1/\\theta$）に解かどうかだけを測る．\n\\begin{enumerate}\n\\item 1回の確認で解が見つかる確率を見積もれ．\n\\item 解が見つかるまでの全ステップ数を見積もれ．\n\\item $K=1$ と $K\\sim\\sqrt{N/M}$ の場合を比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\sin^2((2t+1)\\theta)\\approx4t^2\\theta^2\\sim K^2M/N$　(2) $\\sim\\frac N{KM}$　(3) $K=1$ では古典と同じ $N/M$，$K\\sim\\sqrt{N/M}$ でグローバーの $\\sqrt{N/M}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 確認の回数 $\\sim\\frac N{K^2M}$，各 $K$ ステップ．"
+   }
+  ],
+  "idea": {
+   "tex": "頻繁な測定は振幅の蓄積を壊し（ゼノン効果），加速を失わせる．原題の定性的な問いを定量的にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "グローバー探索",
+   "量子ゼノン効果",
+   "測定",
+   "計算時間"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-097",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 35,
+  "theme": "2量子ビットの振幅減衰符号：事後選択で忠実度1",
+  "topic": "2量子ビットの振幅減衰符号：事後選択で忠実度1",
+  "statement": {
+   "tex": "振幅減衰 $E_0=\\mathrm{diag}(1,\\sqrt{1-\\gamma})$，$E_1=\\sqrt\\gamma|0\\rangle\\langle1|$ を考える．\n\\begin{enumerate}\n\\item 符号化しない $|+\\rangle$ の忠実度を求め，$\\gamma=0.1$ の値を求めよ．\n\\item $|0_L\\rangle=|01\\rangle$，$|1_L\\rangle=|10\\rangle$ で各量子ビットが減衰するとき，$|00\\rangle$ でない結果を事後選択した状態と成功確率を求めよ．\n\\item $\\gamma=0.1$ で比べ，この符号の意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\left(\\frac{1+\\sqrt{1-\\gamma}}2\\right)^2+\\frac\\gamma4$，$0.974$　(2) 元の状態そのもの（忠実度1），成功確率 $1-\\gamma$　(3) 確率0.9で誤りのない状態を得る：1回の減衰を検出する符号"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $E_0\\otimes E_0$ は $a|01\\rangle+b|10\\rangle$ を $\\sqrt{1-\\gamma}$ 倍するだけ．減衰が起きると $|00\\rangle$ に落ちる．"
+   }
+  ],
+  "idea": {
+   "tex": "符号化により，減衰を検出して捨てれば完全な状態が残る．原題の忠実度の計算を，事後選択の効果の比較にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "振幅減衰",
+   "誤り検出",
+   "忠実度",
+   "事後選択"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-098",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "射影平面上の位相符号は1つの論理量子ビットを符号化する",
+  "topic": "射影平面上の位相符号は1つの論理量子ビットを符号化する",
+  "statement": {
+   "tex": "辺に量子ビットを置き，面の Z と頂点の X をスタビライザーとする．面の積と頂点の積に1つずつ関係があるとする．\n\\begin{enumerate}\n\\item 独立なスタビライザーの数を $E,F,V$ で表し，論理量子ビット数 $k=E-F-V+2$ を示せ．\n\\item オイラー標数 $\\chi=V-E+F$ を使って $k=2-\\chi$ と書け．\n\\item 射影平面（$\\chi=1$）とトーラス（$\\chi=0$）の $k$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $k=E-(F-1)-(V-1)$　(2) $k=2-\\chi$　(3) 射影平面 $1$，トーラス $2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $k$ は $\\mathbb Z_2$ 係数の1次ホモロジーの次元に一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "位相符号の論理量子ビット数は曲面のトポロジーで決まる．原題の図に依存する問いを，一般的な数え上げにした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $k$：E-(F-1)-(V-1)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "位相符号",
+   "射影平面",
+   "オイラー標数",
+   "ホモロジー"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-099",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ベーコン＝ショア符号の最小重みの論理演算子と距離",
+  "topic": "ベーコン＝ショア符号の最小重みの論理演算子と距離",
+  "statement": {
+   "tex": "3×3 に並べた9量子ビットで，スタビライザー $g_1=XXXXXXIII$，$g_2=IIIXXXXXX$，$g_3=ZZIZZIZZI$，$g_4=IZZIZZIZZ$ とする．\n\\begin{enumerate}\n\\item スタビライザー4，ゲージ量子ビット4，論理量子ビット1で合計が9になることを確かめよ．\n\\item $\\bar Z=Z_1Z_4Z_7$（列），$\\bar X=X_1X_2X_3$（行）がスタビライザーと可換で，互いに反可換であることを示せ．\n\\item 符号の距離を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $4+4+1=9$　(2) どのスタビライザーとも重なりが偶数，$\\bar Z$ と $\\bar X$ は1か所で重なる　(3) 3"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 数値で確認．\n\n(3) 重み3の論理演算子があり，重み2以下にはない．"
+   }
+  ],
+  "idea": {
+   "tex": "ゲージ自由度をもつ符号では，論理演算子を行や列に縮められる．原題の重み9の表示を，最小重みの表示にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 3"
+  },
+  "methods": [],
+  "tags": [
+   "ベーコン＝ショア符号",
+   "サブシステム符号",
+   "ゲージ量子ビット",
+   "距離"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-100",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "フレドキンゲートによるパウリ演算子の共役：クリフォードに写る",
+  "topic": "フレドキンゲートによるパウリ演算子の共役：クリフォードに写る",
+  "statement": {
+   "tex": "$U_F=|0\\rangle\\langle0|\\otimes I+|1\\rangle\\langle1|\\otimes\\mathrm{SWAP}$ とする．\n\\begin{enumerate}\n\\item $U_F(Z\\otimes I\\otimes I)U_F^\\dagger$ を求めよ．\n\\item $U_F(I\\otimes I\\otimes Z)U_F^\\dagger=|0\\rangle\\langle0|\\otimes IZ+|1\\rangle\\langle1|\\otimes ZI$ を示し，これがクリフォード演算であることを述べよ．\n\\item $U_F(X\\otimes I\\otimes I)U_F^\\dagger$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $ZII$（不変）　(2) $=(IIZ)\\cdot C(ZZ)$（第1量子ビットで制御された $Z\\otimes Z$）　(3) $X\\otimes\\mathrm{SWAP}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2)(3) 数値で確認．パウリがクリフォードに写るので，テレポーテーションで実装できる（第3階層のゲート）．"
+   }
+  ],
+  "idea": {
+   "tex": "フレドキンゲートはパウリをクリフォードに写すので，テレポーテーションで耐故障に実装できる．原題の X の場合に Z の場合を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ZII\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "フレドキンゲート",
+   "クリフォード群",
+   "テレポーテーションゲート"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-101",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "N = 21，y = 2 の位数発見：キタエフの位相推定の確率",
+  "topic": "N = 21，y = 2 の位数発見：キタエフの位相推定の確率",
+  "statement": {
+   "tex": "$U|m\\rangle=|2m\\bmod21\\rangle$ を考える．\n\\begin{enumerate}\n\\item 2 の位数 $r$ を求めよ．\n\\item 固有状態 $|\\lambda_k\\rangle$ を入力し，補助ビットで $H$，制御 $U$，$H$ を行うと $0$ が出る確率が $\\cos^2(\\pi k/r)$ になることを使い，$k=1$ の値を求めよ．\n\\item 補助ビットに位相 $e^{2\\pi i\\theta}$ を加えて $\\theta=k/r$ とすると確率はいくらか．\n\\item $r$ から 21 の因数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $r=6$　(2) $\\cos^2\\frac\\pi6=\\frac34$　(3) $1$　(4) $\\gcd(2^3\\pm1,21)=7,3$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 補助ビットの振幅 $\\frac{1\\pm e^{-2\\pi i\\phi}}2$．\n\n(3) 位相が打ち消して $p_0=\\cos^2\\pi(\\phi-\\theta)=1$．"
+   }
+  ],
+  "idea": {
+   "tex": "位相推定の測定確率は固有位相の関数で，適応的な位相の調整で効率が上がる．原題の $N=143$ を小さな例にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $r$：6\n(2) 記述\n(3) 1\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "位相推定",
+   "位数発見",
+   "ショアのアルゴリズム"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-102",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 3,
+  "minutes": 30,
+  "theme": "N = 16 のグローバー探索：3回で成功確率 0.961，ガルペリンのビリヤードの衝突数 31 と 314",
+  "topic": "N = 16 のグローバー探索：3回で成功確率 0.961，ガルペリンのビリヤードの衝突数 31 と 314",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $N$ 個から1個を探すグローバーの反復の回転角 $\\theta$（$\\sin\\frac\\theta2=\\frac1{\\sqrt N}$）と，$n$ 回後の成功確率を求めよ．\n\\item $N=16$ で $n=1,2,3,4$ の成功確率を求め，最適な回数を求めよ．\n\\item 質量比 $100$ と $10^4$ の2つのブロックと壁の弾性衝突の総数を数値で数え，$\\pi$ との関係を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\sin^2\\frac{(2n+1)\\theta}2$　(2) $0.473$，$0.908$，$0.961$，$0.582$；$n=3$　(3) $31$，$314$（$\\pi$ の桁）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) どちらも位相空間での回転（角度 $\\theta=\\arctan\\sqrt{m_2/m_1}$ の倍数）で理解できる．"
+   }
+  ],
+  "idea": {
+   "tex": "量子探索と古典の衝突は同じ幾何学をもつ．原題の対応を数値で確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) sin((2n+1)θ/2)^2\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "グローバーのアルゴリズム",
+   "振幅増幅",
+   "弾性衝突",
+   "ガルペリンのビリヤード"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "QM-10-010",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -766,6 +5051,159 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-103",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 4,
+  "minutes": 35,
+  "theme": "射影平面上の位相符号（半立方体）",
+  "topic": "射影平面上の位相符号（半立方体）",
+  "statement": {
+   "tex": "閉曲面 $\\Sigma$ の胞体分割（頂点 $V$ 個，辺 $E$ 個，面 $F$ 個）の各辺に量子ビットを置き，面 $f$ ごとに $A_f=\\prod_{e\\in\\partial f}Z_e$，頂点 $v$ ごとに $B_v=\\prod_{e\\ni v}X_e$ をスタビライザーとする符号を考える．各辺はちょうど2つの異なる面の境界に現れ，各辺の両端は異なる頂点とする．\n\\begin{enumerate}\n\\item 生成元の間の関係が $\\prod_fA_f=1$，$\\prod_vB_v=1$ のみであるとして，符号化される論理量子ビット数 $k$ をオイラー標数 $\\chi=V-E+F$ で表せ．球面・射影平面・トーラスでの $k$ を答えよ．\n\\item 完全グラフ $K_4$（頂点 1,2,3,4，辺6本）に，3つのハミルトン閉路 $(1\\,2\\,3\\,4)$，$(1\\,2\\,4\\,3)$，$(1\\,3\\,2\\,4)$ を面として貼ると射影平面の胞体分割（半立方体）になる．$\\chi$ を計算し，各辺がちょうど2面に属すること，および $A_f$ と $B_v$ が可換であることを確かめよ．\n\\item (2) の符号の $Z$ 型論理演算子と $X$ 型論理演算子の最小重みをそれぞれ求め，符号パラメータ $[[N,k,d]]$ を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $k=E-(F-1)-(V-1)=2-\\chi$．球面 0，射影平面 1，トーラス 2．\n(2) $\\chi=4-6+3=1$．各辺は3つの閉路のうち2つに含まれる．$A_f$ と $B_v$ の共有辺数は0か2．\n(3) $Z$ 型最小重み3（三角形），$X$ 型最小重み2．$[[6,1,2]]$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} 量子ビット数は $E$．独立な $Z$ 型生成元は $F-1$ 個，$X$ 型は $V-1$ 個（関係はそれぞれの全積のみ）．よって\n\\[k=E-(F-1)-(V-1)=2-(V-E+F)=2-\\chi.\\]\n球面 $\\chi=2$ で $k=0$，射影平面 $\\chi=1$ で $k=1$，トーラス $\\chi=0$ で $k=2$．（$\\mathbb Z_2$ 係数の1次ホモロジーの次元に一致する．）\n\\textbf{(2)} $V=4,E=6,F=3$ より $\\chi=1$．$K_4$ のハミルトン閉路は，含まない2本の辺（完全マッチング）で決まる：$(1234)$ は $\\{13,24\\}$，$(1243)$ は $\\{14,23\\}$，$(1324)$ は $\\{12,34\\}$ を含まない．3つのマッチングは辺を分割するので，各辺はちょうど1つの閉路から外れ，残り2つの閉路に含まれる．\n可換性：面 $f$ は閉路なので，頂点 $v$ を通るときはちょうど2本の辺を使い，通らなければ0本．$Z$ と $X$ の重なりが偶数個なので $[A_f,B_v]=0$．\n\\textbf{(3)} $Z$ 型論理演算子 $Z(c)=\\prod_{e\\in c}Z_e$ は全 $B_v$ と可換，すなわち各頂点で $c$ の辺数が偶数（$c$ はサイクル）で，面の境界の和でないもの．$K_4$ のサイクル空間の次元は $E-V+1=3$，面の境界が張る空間は $F-1=2$ 次元．4辺のサイクルは面そのものなので自明．3辺の三角形，例えば $\\{12,23,31\\}$ はどの面の和とも異なる（2つの面は2辺を共有するので和も4辺，3つの面の和は各辺が2回現れて空．よって面の和の重みは0か4のみ）．重み1,2のサイクルは存在しないので最小重み $d_Z=3$．\n$X$ 型論理演算子 $X(s)$ は全 $A_f$ と可換（各面と偶数本で交わる）で，頂点の星の和でないもの．重み1は，どの辺も2面に属するので不可．重み2：$\\{13,24\\}$（面 $(1234)$ から外れる2辺）は，面 $(1234)$ と0本，$(1243)$ と2本（$13,24$ を含む），$(1324)$ と2本で交わり，全 $A_f$ と可換．星 $B_v$ は3辺で，2つの星は1辺を共有するので和は4辺，3つの星の和は残る1頂点の星と同じ3辺，4つ全部の和は空．よって星の和の重みは0,3,4のみで，重み2の $\\{13,24\\}$ は非自明．ゆえに $d_X=2$．\n符号距離 $d=\\min(3,2)=2$，パラメータは $[[6,1,2]]$．"
+   }
+  ],
+  "idea": {
+   "tex": "位相符号の論理量子ビット数は曲面のトポロジー（2−χ）だけで決まり，射影平面では非可縮ループが1種類だけ存在する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "位相符号",
+   "射影平面",
+   "オイラー標数",
+   "トーリック符号"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-104",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 4,
+  "minutes": 40,
+  "theme": "0 か 7/8 の重みかを1回の量子クエリで確実に判定する",
+  "topic": "0 か 7/8 の重みかを1回の量子クエリで確実に判定する",
+  "statement": {
+   "tex": "$f:\\{0,1\\}^n\\to\\{0,1\\}$ が恒等的に $0$ か，ちょうど $\\frac78\\cdot2^n$ 個で $1$ かのどちらかである（$n\\geqq3$）．\n\\begin{enumerate}\n\\item 誤りなしの古典アルゴリズムに必要なクエリ数を求めよ．\n\\item 標的を $|t\\rangle$ として $\\frac1{\\sqrt N}\\sum|x\\rangle|t\\rangle$ にオラクル（$|y\\rangle\\to|y\\oplus f\\rangle$）を1回かけた状態の，2つの場合の内積を求めよ．\n\\item 内積を $0$ にする $|t\\rangle$ の条件を求め，1回で確実に判定できることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac{2^n}8+1$ 回　(2) $\\frac18+\\frac78\\langle t|X|t\\rangle$　(3) $\\langle t|X|t\\rangle=-\\frac17$（例 $2\\mathrm{Re}(\\bar c_0c_1)=-\\frac17$）で直交し，完全に識別できる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\frac{2^n}8$ 個の $0$ を見ても区別できない．\n\n(3) 直交する状態は測定で確実に区別できる．"
+   }
+  ],
+  "idea": {
+   "tex": "標的の状態を工夫すると，振幅の打ち消しで厳密なアルゴリズムが作れる．原題の 3/4 を 7/8 に変えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "量子クエリ",
+   "厳密アルゴリズム",
+   "振幅",
+   "オラクル"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-10-105",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-97",
+  "level": 4,
+  "minutes": 40,
+  "theme": "トーリック符号の領域のエンタングルメント・エントロピーと位相的項 γ",
+  "topic": "トーリック符号の領域のエンタングルメント・エントロピーと位相的項 γ",
+  "statement": {
+   "tex": "トーリック符号の基底状態で，境界の辺の数が $n_\\partial$ の単連結な領域 $A$ を考える．スタビライザー状態では $S(\\rho_A)=(n_A-m_A)$ ビット（$n_A$ は $A$ の量子ビット数，$m_A$ は $A$ に収まるスタビライザー群の独立な生成元の数）である．\n\\begin{enumerate}\n\\item $A$ の内側の頂点と面の生成元から，$m_A=n_A-n_\\partial+1$ となる理由を述べよ．\n\\item $S=n_\\partial-\\gamma$ の形に書き，$\\gamma$ を求めよ．\n\\item $\\gamma$ が位相的な秩序を表す理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 境界上の星演算子の積が内部に収まる1つの関係で，独立な生成元が1つ増える　(2) $\\gamma=1$ ビット（$\\ln2$）　(3) 領域の形や大きさによらない定数で，局所的な摂動で変わらない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 境界をまたぐ星演算子は $n_\\partial$ 個の制約を破るが，その全体の積は内部の演算子で表せる．"
+   }
+  ],
+  "idea": {
+   "tex": "トポロジカル秩序はエントロピーの面積則からの定数のずれとして現れる．原題の正方形の領域を一般の境界で扱った．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "トーリック符号",
+   "トポロジカル秩序",
+   "エンタングルメントエントロピー",
+   "スタビライザー"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false

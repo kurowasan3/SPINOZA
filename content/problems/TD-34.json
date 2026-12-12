@@ -459,6 +459,111 @@
   }
  },
  {
+  "id": "TD-03-082",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 1,
+  "minutes": 25,
+  "theme": "定圧熱容量の分解と負の熱膨張",
+  "topic": "定圧熱容量の分解と負の熱膨張",
+  "statement": {
+   "tex": "単純流体（独立変数 $T,P$ または $T,V$）を考える．$\\alpha=V^{-1}(\\partial V/\\partial T)_P$，$\\kappa_T=-V^{-1}(\\partial V/\\partial P)_T$ とする．\n\\begin{enumerate}\n\\item 第1法則から $C_P=\\left(\\frac{\\partial U}{\\partial T}\\right)_P+\\alpha PV$ を示せ．水 1 mol を 1 気圧，2℃（$\\alpha\\approx-1.6\\times10^{-5}\\ \\mathrm{K^{-1}}$，$V\\approx1.8\\times10^{-5}\\ \\mathrm{m^3}$）で考えるとき，$C_P-(\\partial U/\\partial T)_P$ を見積もれ．\n\\item $\\left(\\frac{\\partial U}{\\partial V}\\right)_T=T\\left(\\frac{\\partial P}{\\partial T}\\right)_V-P$ を用いて $C_P-C_V=\\dfrac{TV\\alpha^2}{\\kappa_T}$ を示せ．$C_P-(\\partial U/\\partial T)_P$ は負になりうるのに，$C_P-C_V$ が負になりえない理由を述べよ．\n\\item ファン・デル・ワールス気体（$U=C_VT-an^2/V$）について，$C_P-C_V$ を $P,V,n,a,\\alpha$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．$C_P-(\\partial U/\\partial T)_P\\approx-2.9\\times10^{-5}\\ \\mathrm{J/K}$（負）．\n(2) 証明（解説参照）．$\\kappa_T>0$（力学的安定性）と $\\alpha^2\\ge0$ による．\n(3) $C_P-C_V=\\left(P+\\dfrac{an^2}{V^2}\\right)V\\alpha$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\delta Q=dU+P\\,dV$．定圧で $T$ について微分すると\n\\[ C_P=\\left(\\frac{\\partial U}{\\partial T}\\right)_P+P\\left(\\frac{\\partial V}{\\partial T}\\right)_P=\\left(\\frac{\\partial U}{\\partial T}\\right)_P+\\alpha PV. \\]\n差 $\\alpha PV$ は熱膨張で外にする仕事．$\\alpha<0$（4℃以下の水）ならば，温めると収縮して外から仕事をされるので差は負になる．数値：$(-1.6\\times10^{-5})(1.0\\times10^5)(1.8\\times10^{-5})\\approx-2.9\\times10^{-5}\\ \\mathrm{J/K}$．$C_P\\approx75\\ \\mathrm{J/(mol\\,K)}$ に比べ非常に小さい．\n(2) $U(T,V)$ について $\\left(\\frac{\\partial U}{\\partial T}\\right)_P=C_V+\\left(\\frac{\\partial U}{\\partial V}\\right)_T\\left(\\frac{\\partial V}{\\partial T}\\right)_P$．(1) と合わせて\n\\[ C_P-C_V=\\left[\\left(\\frac{\\partial U}{\\partial V}\\right)_T+P\\right]V\\alpha=T\\left(\\frac{\\partial P}{\\partial T}\\right)_VV\\alpha. \\]\n循環関係より $\\left(\\frac{\\partial P}{\\partial T}\\right)_V=-\\frac{(\\partial V/\\partial T)_P}{(\\partial V/\\partial P)_T}=\\frac{\\alpha}{\\kappa_T}$．よって $C_P-C_V=\\frac{TV\\alpha^2}{\\kappa_T}$．\n$\\alpha$ の符号によらず $\\alpha^2\\ge0$，また安定な系では $\\kappa_T>0$ なので $C_P\\ge C_V$．一方 $(\\partial U/\\partial T)_P$ は「熱膨張による内部エネルギー変化」も含む量で，仕事の項 $\\alpha PV$ だけが分離されているので符号は $\\alpha$ で決まる．$\\alpha=0$（4℃の水）では $C_P=C_V$ となる．\n(3) $\\left(\\frac{\\partial U}{\\partial V}\\right)_T=\\frac{an^2}{V^2}$ なので (2) の途中式より\n\\[ C_P-C_V=\\left(\\frac{an^2}{V^2}+P\\right)V\\alpha. \\]\n（$a\\to0$ で $PV\\alpha=PV/T=nR$ となり，理想気体のマイヤーの関係に戻る．）"
+   }
+  ],
+  "idea": {
+   "tex": "C_P と (∂U/∂T)_P の差は膨張仕事 αPV で α の符号に従うが，C_P−C_V=TVα²/κ_T は安定性から常に非負である．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱容量",
+   "マイヤーの関係",
+   "熱膨張係数",
+   "等温圧縮率",
+   "水の密度異常",
+   "ファン・デル・ワールス気体"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-083",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 1,
+  "minutes": 20,
+  "theme": "氷の圧力融解とスケートの検証",
+  "topic": "氷の圧力融解とスケートの検証",
+  "statement": {
+   "tex": "$0^\\circ\\mathrm C$（$273.15\\ \\mathrm K$）で水の比体積 $v_l=1.000\\times10^{-3}\\ \\mathrm{m^3/kg}$，氷の比体積 $v_s=1.091\\times10^{-3}\\ \\mathrm{m^3/kg}$，融解熱 $L=333.6\\ \\mathrm{kJ/kg}$ とする．\n\\begin{enumerate}\n\\item 融点の圧力係数 $dT/dp$ を求め，1 atm あたりの融点変化に換算せよ．なぜ符号が負になるか．\n\\item 質量 $60\\ \\mathrm{kg}$ の人がスケート刃（接触面積 $3.0\\times10^{-5}\\ \\mathrm{m^2}$）で立つとき，刃の下の圧力と融点降下を求めよ（$g=9.8\\ \\mathrm{m/s^2}$，線形近似）．\n\\item $-10^\\circ\\mathrm C$ の氷を圧力だけで融かすのに必要な圧力と，(2) の面積でそれを実現する質量を求めよ．この結果からスケートが滑る主な理由について何がいえるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $dT/dp\\approx-7.45\\times10^{-8}\\ \\mathrm{K/Pa}$（$\\approx-0.0075\\ \\mathrm{K/atm}$）　(2) $p\\approx2.0\\times10^7\\ \\mathrm{Pa}$，$\\Delta T\\approx-1.5\\ \\mathrm K$　(3) $\\approx1.3\\times10^8\\ \\mathrm{Pa}$，約 $410\\ \\mathrm{kg}$；圧力融解だけでは説明できない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) Clausius-Clapeyron より\n\\[\n\\frac{dT}{dp}=\\frac{T(v_l-v_s)}{L}=\\frac{273.15\\times(-0.091\\times10^{-3})}{3.336\\times10^5}\\approx-7.45\\times10^{-8}\\ \\mathrm{K/Pa},\n\\]\n1 atm あたり $\\approx-0.0075\\ \\mathrm K$．融解で体積が減る（$v_l<v_s$）ので，加圧は体積の小さい液相を有利にし，融点が下がる．\n\n(2) $p=\\dfrac{60\\times9.8}{3.0\\times10^{-5}}\\approx1.96\\times10^7\\ \\mathrm{Pa}$（約 190 atm），$\\Delta T\\approx-7.45\\times10^{-8}\\times1.96\\times10^7\\approx-1.5\\ \\mathrm K$．\n\n(3) $p=\\dfrac{10}{7.45\\times10^{-8}}\\approx1.34\\times10^8\\ \\mathrm{Pa}$，質量 $=\\dfrac{pA}{g}\\approx\\dfrac{1.34\\times10^8\\times3.0\\times10^{-5}}{9.8}\\approx4.1\\times10^2\\ \\mathrm{kg}$．\n普通の体重では融点降下は 1〜2 K 程度にすぎず，$-10^\\circ\\mathrm C$ の氷上でも滑れる事実は圧力融解では説明できない．摩擦熱による融解や氷表面の擬似液体層が主因と考えられる．"
+   }
+  ],
+  "idea": {
+   "tex": "Clausius-Clapeyron の数値評価から，圧力融解はスケートの滑りを説明するには桁が足りないことが分かる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Clausius-Clapeyron",
+   "融点",
+   "氷",
+   "圧力融解",
+   "オーダー評価"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "TD-03-009",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -2583,6 +2688,1868 @@
   }
  },
  {
+  "id": "TD-03-084",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 25,
+  "theme": "可積分条件から決める強磁性体の状態方程式",
+  "topic": "可積分条件から決める強磁性体の状態方程式",
+  "statement": {
+   "tex": "キュリー温度 $T_c$ 付近の一軸強磁性体について，次の 2 つの偏導関数が測定された（$a,b>0$ は定数，$M$ は磁化，$H$ は磁場）．\n\\[ \\left(\\frac{\\partial H}{\\partial M}\\right)_T=a(T-T_c)+3bM^2,\\qquad \\left(\\frac{\\partial H}{\\partial T}\\right)_M=f(M). \\]\nただし $H(M,T)$ は状態関数で，$H(0,T)=0$ とする．\n\\begin{enumerate}\n\\item 可積分条件から $f(M)$ を決め，$H(M,T)$ を求めよ．\n\\item $H=0$ での自発磁化 $M_s(T)$（$T<T_c$）を求めよ．また零磁場帯磁率 $\\chi=(\\partial M/\\partial H)_T$ を $T>T_c$ と $T<T_c$ で求め，$T_c$ から等距離の点での比 $\\chi(T_c+\\Delta)/\\chi(T_c-\\Delta)$ を求めよ．\n\\item 循環関係を用いて $(\\partial M/\\partial T)_H$ を $f$ と $(\\partial H/\\partial M)_T$ で表し，$H=0,\\ T<T_c$ で評価せよ．(2) の $M_s(T)$ を直接微分した結果と一致することを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $f(M)=aM$，$H=a(T-T_c)M+bM^3$．\n(2) $M_s=\\pm\\sqrt{a(T_c-T)/b}$．$\\chi=\\dfrac{1}{a(T-T_c)}$（$T>T_c$），$\\chi=\\dfrac{1}{2a(T_c-T)}$（$T<T_c$），比は $2$．\n(3) $(\\partial M/\\partial T)_H=-f/(\\partial H/\\partial M)_T=-\\dfrac{aM}{a(T-T_c)+3bM^2}$．$H=0,T<T_c$ で $-\\dfrac12\\sqrt{\\dfrac{a}{b(T_c-T)}}$（$M_s>0$ の枝）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $H$ が状態関数なので $\\frac{\\partial}{\\partial T}\\left(\\frac{\\partial H}{\\partial M}\\right)_T=\\frac{\\partial}{\\partial M}\\left(\\frac{\\partial H}{\\partial T}\\right)_M$．左辺は $a$，右辺は $f'(M)$．よって $f(M)=aM+c$．$(\\partial H/\\partial M)_T$ を $M$ で積分すると $H=a(T-T_c)M+bM^3+g(T)$，$H(0,T)=0$ から $g=0$．このとき $(\\partial H/\\partial T)_M=aM$ なので $c=0$，$f(M)=aM$：\n\\[ H(M,T)=a(T-T_c)M+bM^3. \\]\n(2) $H=0$：$M[a(T-T_c)+bM^2]=0$．$T<T_c$ では $M_s=\\pm\\sqrt{a(T_c-T)/b}$（$M=0$ は $\\partial H/\\partial M<0$ で不安定）．\n$\\chi^{-1}=(\\partial H/\\partial M)_T$ を零磁場の平衡点で評価する．$T>T_c$（$M=0$）：$\\chi^{-1}=a(T-T_c)$．$T<T_c$（$M^2=M_s^2$）：$\\chi^{-1}=a(T-T_c)+3a(T_c-T)=2a(T_c-T)$．\n\\[ \\frac{\\chi(T_c+\\Delta)}{\\chi(T_c-\\Delta)}=\\frac{1/(a\\Delta)}{1/(2a\\Delta)}=2. \\]\nこれは平均場理論に特有の普遍的な振幅比で，係数 $a,b$ によらない．\n(3) 循環関係 $\\left(\\frac{\\partial M}{\\partial T}\\right)_H\\left(\\frac{\\partial T}{\\partial H}\\right)_M\\left(\\frac{\\partial H}{\\partial M}\\right)_T=-1$ より\n\\[ \\left(\\frac{\\partial M}{\\partial T}\\right)_H=-\\frac{(\\partial H/\\partial T)_M}{(\\partial H/\\partial M)_T}=-\\frac{aM}{a(T-T_c)+3bM^2}. \\]\n$H=0$，$M=M_s>0$ では分母 $=2a(T_c-T)$ なので\n\\[ \\left(\\frac{\\partial M}{\\partial T}\\right)_{H=0}=-\\frac{aM_s}{2a(T_c-T)}=-\\frac12\\sqrt{\\frac{a}{b}}\\frac{1}{\\sqrt{T_c-T}}. \\]\n直接微分：$\\frac{d}{dT}\\sqrt{a(T_c-T)/b}=-\\frac12\\sqrt{\\frac ab}(T_c-T)^{-1/2}$．一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "状態関数の可積分条件（混合偏微分の一致）から未知関数を決めると，ランダウ型状態方程式が得られ，帯磁率の振幅比2などの普遍的結果が導かれる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "状態方程式",
+   "可積分条件",
+   "マクスウェル関係",
+   "強磁性",
+   "平均場理論",
+   "臨界現象"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-085",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 30,
+  "theme": "断熱消磁の到達温度",
+  "topic": "断熱消磁の到達温度",
+  "statement": {
+   "tex": "キュリー則 $M=aH/T$ に従う常磁性体を考える．仕事は $\\delta W=H\\,dM$ とする．格子振動は無視するが，スピン間の弱い相互作用のため，磁化一定での熱容量は $C_M=c/T^2$（$c>0$）とする．\n\\begin{enumerate}\n\\item マクスウェル関係を用いて $(\\partial S/\\partial M)_T$ を求め，$T\\to\\infty,\\ M=0$ でのエントロピーを $S_0$ として $S(T,M)$ を求めよ．\n\\item $C_H-C_M$ を $T,H$ で表せ．\n\\item 温度 $T_0$，磁場 $H_0$ の状態から，準静的断熱的に磁場を $0$ まで下げた．到達温度 $T_f$ を求めよ．$c\\to0$（相互作用なし）の極限で何が起こるか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(\\partial S/\\partial M)_T=-M/a$，$S=S_0-\\dfrac{c}{2T^2}-\\dfrac{M^2}{2a}$．\n(2) $C_H-C_M=\\dfrac{aH^2}{T^2}$．\n(3) $T_f=T_0\\sqrt{\\dfrac{c}{c+aH_0^2}}$．$c\\to0$ で $T_f\\to0$（相互作用が最低到達温度を決める）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $dF=-S\\,dT+H\\,dM$ より $(\\partial S/\\partial M)_T=-(\\partial H/\\partial T)_M$．$H=MT/a$ なので $(\\partial S/\\partial M)_T=-M/a$．また $(\\partial S/\\partial T)_M=C_M/T=c/T^3$．積分して\n\\[ S(T,M)=S_0-\\frac{c}{2T^2}-\\frac{M^2}{2a}. \\]\n（混合偏微分 $\\partial^2S/\\partial T\\partial M=0$ で整合的．）\n(2) $H$ 一定で $M=aH/T$ を代入すると $S=S_0-\\frac{c}{2T^2}-\\frac{aH^2}{2T^2}$．\n\\[ C_H=T\\left(\\frac{\\partial S}{\\partial T}\\right)_H=\\frac{c+aH^2}{T^2},\\qquad C_H-C_M=\\frac{aH^2}{T^2}. \\]\n（一般式 $C_H-C_M=-T(\\partial H/\\partial T)_M(\\partial M/\\partial T)_H=-T\\cdot\\frac Ma\\cdot\\left(-\\frac{aH}{T^2}\\right)=\\frac{MH}{T}=\\frac{aH^2}{T^2}$ とも一致．）\n(3) 断熱で $S$ 一定．$H$ の関数として $S=S_0-\\frac{c+aH^2}{2T^2}$ だから\n\\[ \\frac{c+aH_0^2}{T_0^2}=\\frac{c}{T_f^2}\\ \\Rightarrow\\ T_f=T_0\\sqrt{\\frac{c}{c+aH_0^2}}. \\]\n強い磁場 $aH_0^2\\gg c$ では $T_f\\approx T_0\\sqrt c/(\\sqrt aH_0)$．$c\\to0$ では $T_f\\to0$ となるが，これは理想常磁性体のエントロピーが $H/T$ だけの関数であるためで，非現実的である．実際にはスピン間相互作用（$c$）が内部磁場 $H_{\\rm int}\\sim\\sqrt{c/a}$ を与え，到達温度を $T_0H_{\\rm int}/H_0$ 程度に制限する．"
+   }
+  ],
+  "idea": {
+   "tex": "マクスウェル関係でエントロピーの磁化依存性を求めると，断熱消磁の到達温度は相互作用による熱容量 c/T² で決まる有限値になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "断熱消磁",
+   "キュリー則",
+   "マクスウェル関係",
+   "エントロピー",
+   "磁性体の熱力学",
+   "低温物理"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-086",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 25,
+  "theme": "断熱音波に伴う温度振動と断熱圧縮率",
+  "topic": "断熱音波に伴う温度振動と断熱圧縮率",
+  "statement": {
+   "tex": "等方的な固体の状態方程式が $V=V_0(1+\\alpha T-\\kappa P)$（$\\alpha,\\kappa$ は正の定数）で与えられ，定積熱容量を単位体積あたり $c_v=C_V/V_0$ とする．周波数の高い音波では山と谷の間の熱伝導が無視でき，各体積要素の状態変化は可逆断熱とみなせる．\n\\begin{enumerate}\n\\item 音波に伴う圧力振幅 $\\Delta P$ と温度振幅 $\\Delta T$ の比 $\\Delta T/\\Delta P$ を $\\alpha,\\kappa,T,c_v$ で表せ．\n\\item 断熱圧縮率 $\\kappa_S=-\\frac1{V_0}(\\partial V/\\partial P)_S$ を求め，断熱音速と等温音速の比 $v_S/v_T=\\sqrt{\\kappa/\\kappa_S}$ を求めよ．\n\\item $\\alpha=5.0\\times10^{-5}\\,\\mathrm{K^{-1}}$，$\\kappa=7.3\\times10^{-12}\\,\\mathrm{Pa^{-1}}$，$c_v=3.4\\times10^6\\,\\mathrm{J\\,m^{-3}K^{-1}}$，$T=300\\,\\mathrm{K}$ のとき，$\\Delta P=1.0\\times10^5\\,\\mathrm{Pa}$ に伴う $\\Delta T$ と $v_S/v_T$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{\\Delta T}{\\Delta P}=\\dfrac{T\\alpha}{c_v+T\\alpha^2/\\kappa}$ (2) $\\kappa_S=\\dfrac{\\kappa c_v}{c_v+T\\alpha^2/\\kappa}$，$v_S/v_T=\\sqrt{1+T\\alpha^2/(\\kappa c_v)}$ (3) $\\Delta T\\approx4.3\\times10^{-4}\\,\\mathrm K$，$v_S/v_T\\approx1.015$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "状態方程式から $(\\partial P/\\partial T)_V=\\alpha/\\kappa$．エントロピーを $(T,V)$ の関数とみると，マクスウェルの関係 $(\\partial S/\\partial V)_T=(\\partial P/\\partial T)_V$ より\n\\[ T\\,dS=C_V\\,dT+T\\frac{\\alpha}{\\kappa}\\,dV . \\]\n(1) 断熱 $dS=0$ で $dV=V_0(\\alpha\\,dT-\\kappa\\,dP)$ を代入：\n\\[ C_V\\,dT=-T\\frac{\\alpha}{\\kappa}V_0(\\alpha\\,dT-\\kappa\\,dP)\\ \\Rightarrow\\ \\left(c_v+\\frac{T\\alpha^2}{\\kappa}\\right)dT=T\\alpha\\,dP . \\]\nよって $\\Delta T/\\Delta P=T\\alpha/(c_v+T\\alpha^2/\\kappa)$．なお分母は $C_P/V_0$ に等しく（$C_P-C_V=TV_0\\alpha^2/\\kappa$），$(\\partial T/\\partial P)_S=TV\\alpha/C_P$ の形に一致する．\n\n(2) $\\kappa_S=-(\\alpha\\,dT/dP-\\kappa)=\\kappa-\\dfrac{T\\alpha^2}{c_v+T\\alpha^2/\\kappa}=\\dfrac{\\kappa c_v}{c_v+T\\alpha^2/\\kappa}$．\nしたがって $\\kappa/\\kappa_S=1+T\\alpha^2/(\\kappa c_v)=C_P/C_V=\\gamma$，$v_S/v_T=\\sqrt\\gamma$．\n\n(3) $T\\alpha^2/\\kappa=300\\times2.5\\times10^{-9}/7.3\\times10^{-12}=1.03\\times10^5\\,\\mathrm{J\\,m^{-3}K^{-1}}$．\n$\\Delta T/\\Delta P=300\\times5\\times10^{-5}/(3.4\\times10^6+1.03\\times10^5)=4.28\\times10^{-9}\\,\\mathrm{K/Pa}$ より $\\Delta T\\approx4.3\\times10^{-4}\\,\\mathrm K$．\n$\\gamma=1+1.03\\times10^5/3.4\\times10^6=1.030$，$v_S/v_T=1.015$．固体では断熱と等温の区別による音速の差は1\\%程度にすぎない．"
+   }
+  ],
+  "idea": {
+   "tex": "T dS 方程式とマクスウェル関係で断熱的温度振動を求めると，分母がC_Pになり，κ/κ_S=γ が自然に現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "音波",
+   "断熱圧縮率",
+   "マクスウェルの関係",
+   "比熱比"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-087",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 25,
+  "theme": "2次元ファンデルワールス膜の自由膨張",
+  "topic": "2次元ファンデルワールス膜の自由膨張",
+  "statement": {
+   "tex": "面積 $A$ の吸着単分子膜が表面張力（膜を面積 $dA$ 広げるとき膜になされる仕事が $\\sigma\\,dA$）\n\\[ \\sigma(T,A)=-\\frac{NkT}{A-b}+\\frac{aN^2}{A^2} \\]\nをもつとする（$a,b>0$ は定数）．膜の熱容量 $C_A$ は $T$ にも $A$ にも依らない定数 $Nk$ とする．\n\\begin{enumerate}\n\\item $(\\partial U/\\partial A)_T$ と $(\\partial S/\\partial A)_T$ を求め，$U(T,A)$ と $S(T,A)$ を（定数を除いて）求めよ．\n\\item 膜を外界から断熱し，仕事もしない条件で面積 $A_1$ から $A_2(>A_1)$ へ不可逆的に広げた（2次元の自由膨張）．終温度 $T_f$ を始温度 $T_i$ で表せ．\n\\item 同じ面積変化を可逆断熱的に行った場合の終温度を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(\\partial U/\\partial A)_T=aN^2/A^2$，$(\\partial S/\\partial A)_T=Nk/(A-b)$；$U=NkT-aN^2/A+\\text{const}$，$S=Nk\\ln T+Nk\\ln(A-b)+\\text{const}$ (2) $T_f=T_i-\\dfrac{aN}{k}\\left(\\dfrac1{A_1}-\\dfrac1{A_2}\\right)$ (3) $T_f=T_i\\dfrac{A_1-b}{A_2-b}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "基本関係は $dU=T\\,dS+\\sigma\\,dA$，ヘルムホルツ自由エネルギーは $dF=-S\\,dT+\\sigma\\,dA$．\n\n(1) $dF$ からマクスウェル関係 $(\\partial S/\\partial A)_T=-(\\partial\\sigma/\\partial T)_A=Nk/(A-b)$．\n$(\\partial U/\\partial A)_T=T(\\partial S/\\partial A)_T+\\sigma=\\dfrac{NkT}{A-b}-\\dfrac{NkT}{A-b}+\\dfrac{aN^2}{A^2}=\\dfrac{aN^2}{A^2}$．\nこれは $T$ に依らないので $(\\partial C_A/\\partial A)_T=\\partial^2U/\\partial T\\partial A=0$ と整合する．積分して\n\\[ U=NkT-\\frac{aN^2}{A}+U_0,\\qquad S=Nk\\ln T+Nk\\ln(A-b)+S_0 . \\]\n\n(2) 熱も仕事も出入りしないので $U$ が保存：$NkT_f-aN^2/A_2=NkT_i-aN^2/A_1$．よって\n\\[ T_f=T_i-\\frac{aN}{k}\\left(\\frac1{A_1}-\\frac1{A_2}\\right)<T_i . \\]\n引力（$a$ 項）に逆らって分子間距離が広がる分だけ運動エネルギーが減る．$a=0$ なら温度は変わらない．\n\n(3) $S$ 一定より $T(A-b)=\\text{const}$，$T_f=T_i(A_1-b)/(A_2-b)$．可逆過程では膜が外に仕事をするため，引力が無くても冷える点が(2)と異なる．"
+   }
+  ],
+  "idea": {
+   "tex": "2次元版の状態方程式でも dF からのマクスウェル関係で U の面積依存は引力項だけから生じ，自由膨張の冷却は引力のみ，可逆断熱は排除面積を含む形で冷える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "表面張力",
+   "マクスウェルの関係",
+   "自由膨張",
+   "2次元気体"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-088",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 25,
+  "theme": "化学ポテンシャルを含む偏微分の書き換え",
+  "topic": "化学ポテンシャルを含む偏微分の書き換え",
+  "statement": {
+   "tex": "1成分系の熱力学を考える．\n\\begin{enumerate}\n\\item $\\left(\\frac{\\partial S}{\\partial\\mu}\\right)_{V,N}$ を，$\\mu$ を含まない量（$C_V$ と $\\left(\\frac{\\partial S}{\\partial N}\\right)_{T,V}$ など）で表せ．\n\\item 単原子古典理想気体（$S=Nk_B\\left[\\ln\\frac{V}{N\\lambda^3}+\\frac52\\right]$，$\\lambda\\propto T^{-1/2}$）について (1) を具体的に計算し，その符号を答えよ．\n\\item ファン・デル・ワールス気体 $P=\\frac{Nk_BT}{V-Nb}-\\frac{aN^2}{V^2}$ について，$\\left(\\frac{\\partial\\mu}{\\partial V}\\right)_{T,N}$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\left(\\frac{\\partial S}{\\partial\\mu}\\right)_{V,N}=-\\frac{C_V/T}{(\\partial S/\\partial N)_{T,V}}$．　(2) $-\\frac{3N}{2T}\\Big/\\left[\\ln\\frac{V}{N\\lambda^3}+\\frac32\\right]$（古典領域 $V/N\\lambda^3\\gg1$ で負）．　(3) $\\left(\\frac{\\partial\\mu}{\\partial V}\\right)_{T,N}=-\\frac{k_BT}{V-Nb}-\\frac{Nbk_BT}{(V-Nb)^2}+\\frac{2aN}{V^2}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $V,N$ 固定では $S$ と $\\mu$ はともに $T$ だけの関数なので\n\\[ \\left(\\frac{\\partial S}{\\partial\\mu}\\right)_{V,N}=\\frac{(\\partial S/\\partial T)_{V,N}}{(\\partial\\mu/\\partial T)_{V,N}}. \\]\n$dF=-SdT-PdV+\\mu dN$ からマクスウェル関係 $\\left(\\frac{\\partial\\mu}{\\partial T}\\right)_{V,N}=-\\left(\\frac{\\partial S}{\\partial N}\\right)_{T,V}$．また $(\\partial S/\\partial T)_{V,N}=C_V/T$．よって\n\\[ \\left(\\frac{\\partial S}{\\partial\\mu}\\right)_{V,N}=-\\frac{C_V/T}{(\\partial S/\\partial N)_{T,V}}. \\]\n(2) $C_V/T=\\frac{3Nk_B}{2T}$．$\\left(\\frac{\\partial S}{\\partial N}\\right)_{T,V}=k_B\\left[\\ln\\frac{V}{N\\lambda^3}+\\frac52\\right]-k_B=k_B\\left[\\ln\\frac{V}{N\\lambda^3}+\\frac32\\right]$．\n\\[ \\left(\\frac{\\partial S}{\\partial\\mu}\\right)_{V,N}=-\\frac{3N}{2T\\left[\\ln\\frac{V}{N\\lambda^3}+\\frac32\\right]}. \\]\n古典気体では $V/N\\lambda^3\\gg1$ で分母が正なので負．実際 $\\mu=k_BT\\ln(N\\lambda^3/V)$ は $V,N$ 固定で $T$ を上げると減少し（$\\lambda^3\\propto T^{-3/2}$），一方 $S$ は増加するので，$\\mu$ を上げることは $T$ を下げること，すなわち $S$ の減少に対応する．\n(3) $dF$ から $\\left(\\frac{\\partial\\mu}{\\partial V}\\right)_{T,N}=-\\left(\\frac{\\partial P}{\\partial N}\\right)_{T,V}$．\n\\[ \\left(\\frac{\\partial P}{\\partial N}\\right)_{T,V}=\\frac{k_BT}{V-Nb}+\\frac{Nk_BTb}{(V-Nb)^2}-\\frac{2aN}{V^2} \\]\nより\n\\[ \\left(\\frac{\\partial\\mu}{\\partial V}\\right)_{T,N}=-\\frac{k_BT}{V-Nb}-\\frac{Nbk_BT}{(V-Nb)^2}+\\frac{2aN}{V^2}. \\]\n$a=b=0$ で理想気体の $-k_BT/V$ に戻る．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\mu$ を含む偏微分は，自然な変数の熱力学ポテンシャルから得られるマクスウェル関係と連鎖律で測定可能量に書き換えられる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "マクスウェル関係式",
+   "化学ポテンシャル",
+   "理想気体",
+   "ファン・デル・ワールス気体"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-089",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 25,
+  "theme": "エネルギー密度が温度のみの物質の熱力学",
+  "topic": "エネルギー密度が温度のみの物質の熱力学",
+  "statement": {
+   "tex": "ある物質の内部エネルギーは $U=V\\,u(T)$（$u$ は温度だけの関数）の形をもち，圧力は定数 $\\gamma>0$ を用いて $P=\\gamma\\,u(T)$ と書けることが分かっている．$T\\to0$ で $u\\to0$，$S\\to0$ とする．\n\\begin{enumerate}\n\\item 熱力学の関係式だけを用いて $u(T)$ の温度依存性を決定せよ．\n\\item エントロピー $S(T,V)$ を $U$ と $T$ で表し，さらにこの物質のギブズ自由エネルギー $G$ を求めよ．この結果は粒子数 $N$ についてどんな物理的意味をもつか．\n\\item 可逆断熱変化において $PV^{\\kappa}=$ 一定となる指数 $\\kappa$ を求めよ．$\\gamma=1/3$（光子気体），$\\gamma=2/3$（凝縮相にある理想ボース気体）の場合を確認せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $u=c\\,T^{(1+\\gamma)/\\gamma}$（$c$ は定数）．　(2) $S=(1+\\gamma)U/T$，$G=0$（化学ポテンシャル $\\mu=0$）．　(3) $\\kappa=1+\\gamma$（$\\gamma=1/3$ で $4/3$，$\\gamma=2/3$ で $5/3$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) エネルギー方程式 $\\left(\\frac{\\partial U}{\\partial V}\\right)_T=T\\left(\\frac{\\partial P}{\\partial T}\\right)_V-P$ に代入すると\n\\[ u=\\gamma T u'(T)-\\gamma u \\quad\\Longrightarrow\\quad \\frac{u'}{u}=\\frac{1+\\gamma}{\\gamma}\\frac{1}{T}, \\]\nよって $u=c\\,T^{(1+\\gamma)/\\gamma}$．\n\n(2) $\\left(\\frac{\\partial S}{\\partial T}\\right)_V=\\frac{1}{T}\\left(\\frac{\\partial U}{\\partial T}\\right)_V=\\frac{1+\\gamma}{\\gamma}cV\\,T^{1/\\gamma-1}$ を積分し，$T\\to0$ で $S\\to0$ とすると\n\\[ S=(1+\\gamma)cV\\,T^{1/\\gamma}=\\frac{(1+\\gamma)U}{T}. \\]\n（マクスウェルの関係 $(\\partial S/\\partial V)_T=(\\partial P/\\partial T)_V=(1+\\gamma)cT^{1/\\gamma}$ と整合する．）\nしたがって $G=U-TS+PV=U-(1+\\gamma)U+\\gamma U=0$．$G=\\mu N$ なので $\\mu=0$ であり，この物質の「粒子数」は保存せず，熱平衡で自由に増減する（光子，凝縮相のボース気体で $\\mu=0$ に固定される状況に対応）．\n\n(3) $S\\propto VT^{1/\\gamma}=$ 一定 より $T\\propto V^{-\\gamma}$．$P\\propto T^{(1+\\gamma)/\\gamma}\\propto V^{-(1+\\gamma)}$ なので $PV^{1+\\gamma}=$ 一定，$\\kappa=1+\\gamma$．光子気体では $4/3$，凝縮相のボース気体では $5/3$．"
+   }
+  ],
+  "idea": {
+   "tex": "状態方程式の形 P=γu(T) だけからエネルギー方程式で温度依存性・エントロピー・μ=0 が決まる．元問題の T^{5/2} 則を一般化して光子気体と統一する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $S$：(1+γ)U/T ; $G$：0\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "エネルギー方程式",
+   "マクスウェルの関係式",
+   "光子気体",
+   "ボース凝縮",
+   "化学ポテンシャル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-090",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 30,
+  "theme": "単分子膜の断熱変化と比熱の差",
+  "topic": "単分子膜の断熱変化と比熱の差",
+  "statement": {
+   "tex": "水面上の面積 $A$ を占める $N$ 個の分子からなる単分子膜を考える．膜の表面張力は\n\\[ \\gamma(T,A)=\\gamma_0-\\frac{Nk_BT}{A-bN}+\\frac{aN^2}{A^2} \\]\n（$\\gamma_0,a,b$ は正の定数），面積一定の熱容量は $C_A=cNk_B$（$c$ は定数）とする．膜に対する仕事は $\\gamma\\,dA$ で与えられる．\n\\begin{enumerate}\n\\item エントロピー $S(T,A)$ を（付加定数を除いて）求めよ．\n\\item 膜を可逆断熱的に面積 $A_1$ から $A_2$ に圧縮する．初温を $T_1$ として終温 $T_2$ を求めよ．\n\\item 表面張力一定の熱容量 $C_\\gamma$ と $C_A$ の差 $C_\\gamma-C_A$ を求めよ．$a\\to0$ の場合と，分母が0となる条件の意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $S=cNk_B\\ln T+Nk_B\\ln(A-bN)+$const．　(2) $T_2=T_1\\left(\\dfrac{A_1-bN}{A_2-bN}\\right)^{1/c}$．　(3) $C_\\gamma-C_A=\\dfrac{Nk_B}{1-\\dfrac{2aN(A-bN)^2}{k_BTA^3}}$．$a\\to0$ で $Nk_B$．分母0は $(\\partial\\gamma/\\partial A)_T=0$，すなわち膜の安定限界（スピノーダル）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $dF=-S\\,dT+\\gamma\\,dA$ よりマクスウェルの関係 $\\left(\\frac{\\partial S}{\\partial A}\\right)_T=-\\left(\\frac{\\partial\\gamma}{\\partial T}\\right)_A=\\frac{Nk_B}{A-bN}$．また $\\left(\\frac{\\partial S}{\\partial T}\\right)_A=C_A/T=cNk_B/T$．両者を積分して\n\\[ S=cNk_B\\ln T+Nk_B\\ln(A-bN)+\\text{const}. \\]\n（$a$ の項は温度によらないので $S$ に寄与しない．）\n\n(2) $S$ 一定より $T^c(A-bN)=$ 一定．よって $T_2=T_1\\left[(A_1-bN)/(A_2-bN)\\right]^{1/c}$．圧縮 $A_2<A_1$ で温度は上がる．\n\n(3) $C_\\gamma=T(\\partial S/\\partial T)_\\gamma=C_A+T(\\partial S/\\partial A)_T(\\partial A/\\partial T)_\\gamma$．$(\\partial A/\\partial T)_\\gamma=-(\\partial\\gamma/\\partial T)_A/(\\partial\\gamma/\\partial A)_T$ と $(\\partial S/\\partial A)_T=-(\\partial\\gamma/\\partial T)_A$ を用いて\n\\[ C_\\gamma-C_A=\\frac{T\\left(\\partial\\gamma/\\partial T\\right)_A^2}{\\left(\\partial\\gamma/\\partial A\\right)_T}. \\]\n$(\\partial\\gamma/\\partial T)_A=-\\frac{Nk_B}{A-bN}$，$(\\partial\\gamma/\\partial A)_T=\\frac{Nk_BT}{(A-bN)^2}-\\frac{2aN^2}{A^3}$ を代入すると\n\\[ C_\\gamma-C_A=\\frac{Nk_B}{1-\\dfrac{2aN(A-bN)^2}{k_BTA^3}}. \\]\n$a\\to0$ では $Nk_B$（2次元理想気体の $C_P-C_V$ に対応）．分母が0になるのは $(\\partial\\gamma/\\partial A)_T=0$ のときで，膜の「圧縮率」が発散する安定限界であり，ファン・デル・ワールス気体のスピノーダルの2次元版である．"
+   }
+  ],
+  "idea": {
+   "tex": "表面張力を圧力の符号反転として扱えば，C_P−C_V の一般公式と断熱線が膜にもそのまま移植でき，引力項が安定限界を生む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "表面張力",
+   "マクスウェルの関係式",
+   "断熱変化",
+   "比熱の差",
+   "スピノーダル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-091",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 25,
+  "theme": "応答関数から張力の状態方程式を復元",
+  "topic": "応答関数から張力の状態方程式を復元",
+  "statement": {
+   "tex": "長さ $L$ の弾性棒に張力 $F$ がかかり，温度 $T$ にある．棒に対する仕事は $dW=F\\,dL$ とする．実験から次が分かっている．\n・等温ヤング率：$L\\left(\\dfrac{\\partial F}{\\partial L}\\right)_T=L(a+bT)$（$a,b>0$ は定数）．\n・張力一定での線膨張係数：\n\\[ \\frac{1}{L}\\left(\\frac{\\partial L}{\\partial T}\\right)_F=\\frac{\\gamma(a+bT)-b\\,(L-\\ell-\\gamma T)}{L\\,(a+bT)} \\]\n（$\\ell,\\gamma>0$ は定数）．\n・自然長（$F=0$ となる長さ）は $L_{\\rm n}(T)=\\ell+\\gamma T$ である．\n\\begin{enumerate}\n\\item 張力 $F(T,L)$ を求めよ．\n\\item 温度 $T$ を保ったまま，棒を自然長 $L_{\\rm n}(T)$ から $L_{\\rm n}(T)+\\Delta$ まで準静的に伸ばす．棒が吸収する熱 $Q(\\Delta)$ を求めよ．\n\\item 少し伸ばすと棒は熱を吸収するが，さらに伸ばすと正味の吸熱が $0$ になる伸び $\\Delta^*$ が存在する（熱弾性反転）．$\\Delta^*$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $F=(a+bT)(L-\\ell-\\gamma T)$　(2) $Q=T\\Delta\\left[\\gamma(a+bT)-\\dfrac{b\\Delta}{2}\\right]$　(3) $\\Delta^*=\\dfrac{2\\gamma(a+bT)}{b}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(\\partial F/\\partial L)_T=a+bT$ より $F=(a+bT)L+g(T)$．循環関係\n\\[ \\left(\\frac{\\partial L}{\\partial T}\\right)_F=-\\frac{(\\partial F/\\partial T)_L}{(\\partial F/\\partial L)_T} \\]\nから $(\\partial F/\\partial T)_L=-(a+bT)\\cdot L\\alpha=b(L-\\ell-\\gamma T)-\\gamma(a+bT)$．一方 $F=(a+bT)L+g$ より $(\\partial F/\\partial T)_L=bL+g'(T)$．比較して $g'(T)=-b\\ell-2b\\gamma T-a\\gamma$，すなわち $g=-b\\ell T-b\\gamma T^2-a\\gamma T+C$．自然長条件 $F(T,\\ell+\\gamma T)=0$ から $C=-a\\ell$．まとめると\n\\[ F=(a+bT)(L-\\ell-\\gamma T). \\]\n(2) $dU=T\\,dS+F\\,dL$ から自由エネルギー $A=U-TS$ について $dA=-S\\,dT+F\\,dL$，マクスウェル関係 $(\\partial S/\\partial L)_T=-(\\partial F/\\partial T)_L$．伸び $X=L-\\ell-\\gamma T$ とおくと $(\\partial F/\\partial T)_L=bX-\\gamma(a+bT)$．よって\n\\[ Q=T\\int_0^{\\Delta}\\left[\\gamma(a+bT)-bX\\right]dX=T\\Delta\\left[\\gamma(a+bT)-\\frac{b\\Delta}{2}\\right]. \\]\n(3) $Q(\\Delta^*)=0$，$\\Delta^*\\neq 0$ より $\\Delta^*=2\\gamma(a+bT)/b$．小さい伸びでは自然長の熱膨張（エネルギー的弾性）による吸熱が勝ち，大きい伸びではエントロピー弾性（$b>0$）による発熱が勝つ．"
+   }
+  ],
+  "idea": {
+   "tex": "自然長が温度とともに変わる弾性体では，熱膨張とエントロピー弾性が競合し，等温伸長の吸熱の符号が伸びの大きさで反転する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "弾性体",
+   "マクスウェル関係",
+   "循環関係",
+   "熱弾性反転",
+   "状態方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-092",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 25,
+  "theme": "キュリー・ワイス常磁性体の断熱消磁",
+  "topic": "キュリー・ワイス常磁性体の断熱消磁",
+  "statement": {
+   "tex": "磁性体の状態方程式がキュリー・ワイス則\n\\[ M=\\frac{aH}{T-\\theta}\\qquad (T>\\theta) \\]\nで与えられる（$a>0,\\ \\theta>0$ は定数）．磁性体への仕事は $H\\,dM$ とし，磁化一定の熱容量 $C_M$ は $T,M$ によらない定数とする．\n\\begin{enumerate}\n\\item エントロピー $S(T,M)$ を（定数を除いて）求めよ．\n\\item $(\\partial U/\\partial M)_T$ を求め，理想的なキュリー常磁性体（$\\theta=0$）との違いを述べよ．\n\\item 温度 $T_0$，磁場 $H_0$ の状態から，磁場を準静的・断熱的に $0$ まで下げる．最終温度 $T_f$ を $T_0,H_0,a,\\theta,C_M$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $S=C_M\\ln T-\\dfrac{M^2}{2a}+$const　(2) $(\\partial U/\\partial M)_T=-\\dfrac{\\theta M}{a}$　(3) $T_f=T_0\\exp\\!\\left[-\\dfrac{aH_0^2}{2C_M(T_0-\\theta)^2}\\right]$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $dU=T\\,dS+H\\,dM$ より $d(U-TS)=-S\\,dT+H\\,dM$，マクスウェル関係 $(\\partial S/\\partial M)_T=-(\\partial H/\\partial T)_M$．$H=M(T-\\theta)/a$ より $(\\partial H/\\partial T)_M=M/a$，よって $(\\partial S/\\partial M)_T=-M/a$．また $(\\partial S/\\partial T)_M=C_M/T$．両者を積分して\n\\[ S=C_M\\ln T-\\frac{M^2}{2a}+\\text{const}. \\]\n（$\\theta$ によらない．）\n(2) $(\\partial U/\\partial M)_T=T(\\partial S/\\partial M)_T+H=-\\dfrac{TM}{a}+\\dfrac{M(T-\\theta)}{a}=-\\dfrac{\\theta M}{a}$．$\\theta=0$ ならば $0$（内部エネルギーは $M$ によらない）だが，キュリー・ワイス型では磁化により交換相互作用エネルギー $-\\theta M^2/(2a)$ が下がる．\n(3) 初期磁化 $M_0=aH_0/(T_0-\\theta)$，最終 $M=0$．$S$ 一定より $C_M\\ln T_0-M_0^2/(2a)=C_M\\ln T_f$，\n\\[ T_f=T_0\\exp\\!\\left(-\\frac{M_0^2}{2aC_M}\\right)=T_0\\exp\\!\\left[-\\frac{aH_0^2}{2C_M(T_0-\\theta)^2}\\right]. \\]\n同じ $H_0$ でも $T_0$ が $\\theta$ に近いほど大きく磁化しているので冷却が大きい．"
+   }
+  ],
+  "idea": {
+   "tex": "$(\\partial H/\\partial T)_M$ が θ によらないので S(T,M) はキュリー則と同じ形になり，違いは U と初期磁化の大きさにだけ現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "断熱消磁",
+   "キュリー・ワイス則",
+   "マクスウェル関係",
+   "磁性体"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-093",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 25,
+  "theme": "灰色遮蔽板を重ねた放射断熱",
+  "topic": "灰色遮蔽板を重ねた放射断熱",
+  "statement": {
+   "tex": "真空を隔てて向かい合う2枚の無限に広い黒体板が温度 $T_H,T_C$ に保たれている．その間に，両面とも吸収率 $\\alpha$（$0<\\alpha<1$，反射率 $1-\\alpha$，透過なし，波長によらない灰色体）の薄い導体シートを平行に置く．シート間の熱のやりとりは放射のみとする．\n\\begin{enumerate}\n\\item シートが1枚のとき，定常状態のシート温度 $T$ を求めよ．$T$ が $\\alpha$ によらないことを確かめよ．\n\\item シートが $n$ 枚のとき，板間の熱流がシートなしの場合の何倍 $F_n$ になるか求めよ．\n\\item $\\alpha=0.05$ のとき，熱流を $1/1000$ 以下にするには最低何枚のシートが必要か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T=\\left(\\dfrac{T_H^4+T_C^4}{2}\\right)^{1/4}$（$\\alpha$ によらない）　(2) $F_n=\\dfrac{1}{n\\left(\\frac2\\alpha-1\\right)+1}$　(3) 26枚"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "放射率 $e_1,e_2$ の不透明な灰色平行平面の間の正味の熱流は，多重反射を足し合わせて\n\\[ q=\\frac{\\sigma(T_1^4-T_2^4)}{\\frac1{e_1}+\\frac1{e_2}-1} \\]\n（キルヒホッフの法則により放射率 $=$ 吸収率 $\\alpha$）．\n(1) 黒体板（$e=1$）とシートの間では $q=\\alpha\\sigma(T_H^4-T^4)$，反対側では $q=\\alpha\\sigma(T^4-T_C^4)$．定常では両者が等しく，$T^4=(T_H^4+T_C^4)/2$．両側の係数がともに $\\alpha$ なので打ち消し合い，$T$ は $\\alpha$ によらない．熱流は $q=\\frac\\alpha2\\sigma(T_H^4-T_C^4)$，すなわち $F_1=\\alpha/2$．\n(2) 各すき間を熱抵抗 $R=\\frac1{e_1}+\\frac1{e_2}-1$ の直列とみなす（$\\sigma T^4$ が「電位」）．両端の2つのすき間は $R=1/\\alpha$，シート間の $n-1$ 個は $R=2/\\alpha-1$．合計 $R_{\\rm tot}=\\frac2\\alpha+(n-1)\\left(\\frac2\\alpha-1\\right)=n\\left(\\frac2\\alpha-1\\right)+1$．シートなしは $R=1$ なので $F_n=1/R_{\\rm tot}$．\n(3) $\\frac2\\alpha-1=39$．$39n+1\\ge1000$ より $n\\ge25.6$，よって最低26枚．"
+   }
+  ],
+  "idea": {
+   "tex": "灰色面間の放射熱流は熱抵抗 1/e1+1/e2−1 の直列回路として扱え，シート1枚の温度は吸収率に依らず σT^4 の平均で決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $F_n$：1/(n(2/α-1)+1)\n(3) 26枚"
+  },
+  "methods": [],
+  "tags": [
+   "熱放射",
+   "キルヒホッフの法則",
+   "シュテファン・ボルツマン則",
+   "放射遮蔽",
+   "熱抵抗"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-094",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 20,
+  "theme": "内部磁場のある常磁性体の断熱消磁の限界",
+  "topic": "内部磁場のある常磁性体の断熱消磁の限界",
+  "statement": {
+   "tex": "高温領域の常磁性塩が，キュリー則 $M=aH/T$ に従い，ゼロ磁場での熱容量が $C_{H=0}=A/T^2$（スピン間相互作用による）である．$h\\equiv\\sqrt{A/a}$ を内部磁場とよぶ．\n\\begin{enumerate}\n\\item エントロピー $S(T,H)$ を求めよ．\n\\item 温度 $1.0\\,$K，磁場 $8000\\,$G から $20\\,$G まで断熱的に磁場を下げる．$h=50\\,$G として最終温度を求めよ．理想常磁性体（$h=0$）の場合と比べよ．\n\\item 磁場を完全に $0$ まで下げたときの到達温度を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $S=S_0-\\dfrac{a(H^2+h^2)}{2T^2}$　(2) $T_f=T_i\\sqrt{\\dfrac{H_f^2+h^2}{H_i^2+h^2}}\\approx6.7\\,$mK（理想なら $2.5\\,$mK）　(3) $T_f=\\dfrac{T_ih}{\\sqrt{H_i^2+h^2}}\\approx6.25\\,$mK"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $G=U-TS-HM$ から $(\\partial S/\\partial H)_T=(\\partial M/\\partial T)_H=-aH/T^2$．積分して $S=f(T)-aH^2/(2T^2)$．$H=0$ で $T\\,f'(T)=A/T^2$ より $f=S_0-A/(2T^2)$．よって\n\\[ S=S_0-\\frac{A+aH^2}{2T^2}=S_0-\\frac{a(H^2+h^2)}{2T^2}. \\]\n(2) $S$ 一定から $(H^2+h^2)/T^2$ が一定：\n\\[ T_f=T_i\\sqrt{\\frac{H_f^2+h^2}{H_i^2+h^2}}=1.0\\times\\sqrt{\\frac{400+2500}{6.4\\times10^7+2500}}\\approx6.7\\times10^{-3}\\,\\text{K}. \\]\n理想常磁性体では $S$ は $H/T$ だけの関数なので $T_f=T_iH_f/H_i=2.5\\,$mK．内部磁場があると最終磁場 $20\\,$G が実効的に $\\sqrt{20^2+50^2}\\approx54\\,$G となり，冷却が約2.7倍弱まる．\n(3) $H_f=0$ で $T_f=T_ih/\\sqrt{H_i^2+h^2}\\approx6.25\\,$mK．理想常磁性体では $0\\,$K に向かうはずが，内部磁場が到達温度の下限を決める．"
+   }
+  ],
+  "idea": {
+   "tex": "スピン間相互作用は実効的な内部磁場 h として働き，S が (H²+h²)/T² の関数になるため，断熱消磁の到達温度は T_i h/H_i 程度で頭打ちになる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "断熱消磁",
+   "常磁性体",
+   "内部磁場",
+   "マクスウェル関係",
+   "キュリー則"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-095",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 25,
+  "theme": "弾性糸の断熱伸長と温度変化",
+  "topic": "弾性糸の断熱伸長と温度変化",
+  "statement": {
+   "tex": "弾性をもつ糸を一定の変位 $x$ だけ伸ばしておくのに必要な張力 $J$ が，ある温度範囲で\n\\[ J(T,x)=ax-bT+cTx+dT^2x \\]\n（$a,b,c,d$ は正の定数）で与えられるとする．糸の熱力学的恒等式は $dE=T\\,dS+J\\,dx$ である．変位一定での熱容量 $C_x$ は $x=0$ において $C_x(T,0)=AT$（$A$ は定数）であることが分かっている．\n\\begin{enumerate}\n\\item 適切なマクスウェル関係式を用いて，$C_x(T,x)$ を求めよ．$C_x$ が $x$ に依存するかどうかが $J$ のどの項で決まるかも述べよ．\n\\item $S(0,0)=S_0$ として，エントロピー $S(T,x)$ を求めよ．\n\\item 温度 $T_i$，変位 $0$ の状態から，糸を準静的かつ断熱的に変位 $x_1$ まで伸ばした．到達温度 $T_f$ を求めよ．また $d=0$ のとき，伸ばし始め（$x_1$ が小さいとき）に糸の温度は上がるか下がるか答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $C_x=AT-dTx^2$．$x$ 依存性は $\\partial^2J/\\partial T^2$ に比例する項（$dT^2x$）だけで決まる．　(2) $S=S_0+AT+bx-\\tfrac{c}{2}x^2-dTx^2$　(3) $T_f=\\dfrac{AT_i-bx_1+\\tfrac{c}{2}x_1^2}{A-dx_1^2}$．$d=0$ では $T_f\\simeq T_i-bx_1/A$ で温度は下がる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 自由エネルギー $F=E-TS$ について $dF=-S\\,dT+J\\,dx$ なので，マクスウェル関係式\n\\[ \\left.\\frac{\\partial S}{\\partial x}\\right|_T=-\\left.\\frac{\\partial J}{\\partial T}\\right|_x=b-cx-2dTx . \\]\n$C_x=T(\\partial S/\\partial T)_x$ より\n\\[ \\left.\\frac{\\partial C_x}{\\partial x}\\right|_T=T\\frac{\\partial}{\\partial T}\\left.\\frac{\\partial S}{\\partial x}\\right|_T=-T\\left.\\frac{\\partial^2 J}{\\partial T^2}\\right|_x=-2dTx . \\]\nこれを $x$ で積分し $C_x(T,0)=AT$ を使うと $C_x=AT-dTx^2$．$J$ が $T$ について1次（$d=0$）なら $C_x$ は $x$ によらない．\n\n(2) $(\\partial S/\\partial T)_x=C_x/T=A-dx^2$ を $T$ で積分すると $S=AT-dTx^2+g(x)$．これを $x$ で微分して(1)の関係式と比べると $g'(x)=b-cx$，よって\n\\[ S(T,x)=S_0+AT+bx-\\frac{c}{2}x^2-dTx^2 . \\]\n\n(3) 準静的断熱過程では $S$ 一定：$S(T_i,0)=S(T_f,x_1)$ より\n\\[ AT_i=AT_f+bx_1-\\frac{c}{2}x_1^2-dT_fx_1^2\\ \\Longrightarrow\\ T_f=\\frac{AT_i-bx_1+\\frac{c}{2}x_1^2}{A-dx_1^2}. \\]\n$d=0$ で $x_1$ が小さければ $T_f\\simeq T_i-bx_1/A<T_i$．$(\\partial S/\\partial x)_T=b>0$（伸ばすとエントロピーが増える構造）なので，断熱的に伸ばすとその分を温度低下で補う．"
+   }
+  ],
+  "idea": {
+   "tex": "張力の温度依存性がマクスウェル関係式を通して熱容量の変位依存性 $\\partial C_x/\\partial x=-T\\partial^2J/\\partial T^2$ を決める．断熱伸長での温度変化はエントロピーの変位依存性の符号で決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "マクスウェル関係式",
+   "弾性糸",
+   "熱容量",
+   "断熱過程",
+   "エントロピー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-096",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 30,
+  "theme": "ファンデルワールス気体の断熱線と C_P−C_V",
+  "topic": "ファンデルワールス気体の断熱線と C_P−C_V",
+  "statement": {
+   "tex": "粒子数 $N$ 一定の気体がファンデルワールスの状態方程式\n\\[ P=\\frac{Nk_BT}{V-Nb}-\\frac{aN^2}{V^2}\\qquad(a,b>0) \\]\nに従い，定積熱容量 $C_V$ は定数であるとする．\n\\begin{enumerate}\n\\item 内部エネルギー $E(T,V)$ を求めよ（$E$ の付加定数は $E_0$ とせよ）．\n\\item 準静的断熱過程で一定に保たれる量を $T,V$ で表し，さらに $P,V$ で表せ．\n\\item $C_P-C_V$ を $T,V$ の関数として求めよ．$C_P$ が発散するのはどのような条件のときか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E=C_VT-\\dfrac{aN^2}{V}+E_0$ (2) $T(V-Nb)^{Nk_B/C_V}=$一定，$\\left(P+\\dfrac{aN^2}{V^2}\\right)(V-Nb)^{\\gamma_0}=$一定（$\\gamma_0=1+Nk_B/C_V$） (3) $C_P-C_V=\\dfrac{Nk_B}{1-\\dfrac{2aN(V-Nb)^2}{k_BTV^3}}$．$k_BTV^3=2aN(V-Nb)^2$（スピノーダル，$(\\partial P/\\partial V)_T=0$）で発散．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $dE=T\\,dS-P\\,dV$ と $(\\partial S/\\partial V)_T=(\\partial P/\\partial T)_V$（$F$ からのマクスウェル関係式）より\n\\[ \\left.\\frac{\\partial E}{\\partial V}\\right|_T=T\\left.\\frac{\\partial P}{\\partial T}\\right|_V-P=\\frac{Nk_BT}{V-Nb}-P=\\frac{aN^2}{V^2}. \\]\n$(\\partial E/\\partial T)_V=C_V$（定数）と合わせて積分すると $E=C_VT-aN^2/V+E_0$．\n\n(2) $dS=\\dfrac{C_V}{T}dT+\\left.\\dfrac{\\partial P}{\\partial T}\\right|_VdV=\\dfrac{C_V}{T}dT+\\dfrac{Nk_B}{V-Nb}dV$．$dS=0$ を積分して\n\\[ C_V\\ln T+Nk_B\\ln(V-Nb)=\\text{一定}\\iff T(V-Nb)^{Nk_B/C_V}=\\text{一定}. \\]\n状態方程式から $Nk_BT=(P+aN^2/V^2)(V-Nb)$ を代入すると $(P+aN^2/V^2)(V-Nb)^{1+Nk_B/C_V}=$一定．\n\n(3) 一般公式 $C_P-C_V=-T\\dfrac{(\\partial P/\\partial T)_V^2}{(\\partial P/\\partial V)_T}$ を用いる．\n\\[ \\left.\\frac{\\partial P}{\\partial T}\\right|_V=\\frac{Nk_B}{V-Nb},\\qquad \\left.\\frac{\\partial P}{\\partial V}\\right|_T=-\\frac{Nk_BT}{(V-Nb)^2}+\\frac{2aN^2}{V^3}. \\]\nよって\n\\[ C_P-C_V=\\frac{Nk_B}{1-\\dfrac{2aN(V-Nb)^2}{k_BTV^3}}. \\]\n$a=0$ なら $Nk_B$（理想気体型）に戻る．分母が0，すなわち $(\\partial P/\\partial V)_T=0$（等温圧縮率の発散する安定限界）で $C_P$ が発散する．"
+   }
+  ],
+  "idea": {
+   "tex": "内部エネルギーの体積依存性はマクスウェル関係式から状態方程式だけで決まり，引力項が $-aN^2/V$ を生む．$C_P-C_V$ は等温圧縮率を通じてスピノーダルで発散する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ファンデルワールス気体",
+   "マクスウェル関係式",
+   "断熱過程",
+   "熱容量",
+   "スピノーダル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-097",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 25,
+  "theme": "界面活性剤膜の等温伸長",
+  "topic": "界面活性剤膜の等温伸長",
+  "statement": {
+   "tex": "面積 $A$ の液膜の表面張力が，界面活性剤分子（$N$ 個，2次元理想気体とみなす）の寄与を含めて\n\\[ \\sigma(A,T)=\\sigma_0-cT-\\frac{Nk_BT}{A} \\]\nで与えられるとする（$\\sigma_0,c>0$ は定数）．面積を $dA$ 増やすとき膜になされる仕事は $\\sigma\\,dA$ である．\n\\begin{enumerate}\n\\item マクスウェルの関係式を用いて $(\\partial S/\\partial A)_T$ を求めよ（$S$ はエントロピー）．\n\\item 温度 $T$ で面積を $A_1$ から $A_2$ へ準静的に等温伸長するとき，膜が吸収する熱 $Q$ と膜になされる仕事 $W$ を求めよ．\n\\item 内部エネルギー変化 $\\Delta E$ を求め，それが $T$ や $N$ によらないことを示せ．その物理的理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(\\partial S/\\partial A)_T=-(\\partial\\sigma/\\partial T)_A=c+Nk_B/A$．\n(2) $Q=T\\left[c(A_2-A_1)+Nk_B\\ln(A_2/A_1)\\right]$，$W=(\\sigma_0-cT)(A_2-A_1)-Nk_BT\\ln(A_2/A_1)$．\n(3) $\\Delta E=\\sigma_0(A_2-A_1)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 自由エネルギー $F=E-TS$ について $dF=-S\\,dT+\\sigma\\,dA$．交差微分より\n\\[ \\left(\\frac{\\partial S}{\\partial A}\\right)_T=-\\left(\\frac{\\partial\\sigma}{\\partial T}\\right)_A=c+\\frac{Nk_B}{A}. \\]\n\n(2) 等温準静的なので\n\\[ Q=T\\int_{A_1}^{A_2}\\left(c+\\frac{Nk_B}{A}\\right)dA=T\\left[c(A_2-A_1)+Nk_B\\ln\\frac{A_2}{A_1}\\right], \\]\n\\[ W=\\int_{A_1}^{A_2}\\sigma\\,dA=(\\sigma_0-cT)(A_2-A_1)-Nk_BT\\ln\\frac{A_2}{A_1}. \\]\n\n(3) $\\Delta E=Q+W=\\sigma_0(A_2-A_1)$．界面活性剤の寄与 $\\pm Nk_BT\\ln(A_2/A_1)$ は熱と仕事で打ち消し合う．これは2次元理想気体の内部エネルギーが面積によらない（等温膨張で吸った熱をすべて仕事として外に出す）ためである．同様に $-cT$ 項はエントロピー的な寄与で，エネルギーには効かない．エネルギー的な表面張力 $\\left(\\partial E/\\partial A\\right)_T=\\sigma-T(\\partial\\sigma/\\partial T)_A=\\sigma_0$ であることからも分かる．"
+   }
+  ],
+  "idea": {
+   "tex": "表面張力のうち温度に比例する部分はエントロピー起源であり，界面活性剤（2次元理想気体）は表面張力を下げてもエネルギー的表面張力を変えない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "表面張力",
+   "界面活性剤",
+   "マクスウェル関係式",
+   "2次元理想気体"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-098",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 30,
+  "theme": "Dieterici気体の臨界点と共存曲線",
+  "topic": "Dieterici気体の臨界点と共存曲線",
+  "statement": {
+   "tex": "Dieterici の状態方程式 $P(v-b)=k_BT\\exp\\!\\left(-\\dfrac{a}{k_BTv}\\right)$（$v=V/N$）を考える．\n\\begin{enumerate}\n\\item 臨界点 $(v_c,T_c,P_c)$ と臨界圧縮因子 $Z_c=P_cv_c/(k_BT_c)$ を求めよ．\n\\item 第2ビリアル係数とボイル温度 $T_B$ を求め，比 $T_B/T_c$ を van der Waals 気体の値 $27/8$ と比べよ．\n\\item $t=(T-T_c)/T_c$，$\\delta=(v-v_c)/v_c$ として臨界点のまわりで $P/P_c$ を展開し，$t\\to0^-$ における共存する気体と液体の比体積の差 $(v_g-v_l)/v_c$ の主要項を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $v_c=2b$，$k_BT_c=a/(4b)$，$P_c=a/(4e^2b^2)$，$Z_c=2/e^2\\approx0.271$．\n(2) $B_2=b-a/(k_BT)$，$k_BT_B=a/b$，$T_B/T_c=4$（vdW の 3.375 より大）．\n(3) $P/P_c\\simeq1+3t-2t\\delta-\\tfrac23\\delta^3$ より $(v_g-v_l)/v_c\\simeq2\\sqrt{3|t|}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\ln P=\\ln k_BT-\\ln(v-b)-a/(k_BTv)$．$\\partial_v\\ln P=-\\frac1{v-b}+\\frac{a}{k_BTv^2}=0$ と，その $v$ 微分も0（$\\partial_vP=0$ のもとで $\\partial_v^2P=0\\Leftrightarrow\\partial_v^2\\ln P=0$）：$\\frac1{(v-b)^2}-\\frac{2a}{k_BTv^3}=0$．比をとると $\\frac{v}{2}=v-b$ より $v_c=2b$，すると $k_BT_c=a(v_c-b)/v_c^2=a/(4b)$．$P_c=\\frac{k_BT_c}{b}e^{-a/(k_BT_c 2b)}=\\frac{a}{4b^2}e^{-2}$．$Z_c=\\frac{P_c\\cdot2b}{k_BT_c}=2e^{-2}$．\n(2) $1/v$ で展開：$\\frac{P}{k_BT}=\\frac1v(1+\\frac bv)(1-\\frac{a}{k_BTv})+\\cdots$ より $B_2=b-\\frac{a}{k_BT}$．$B_2=0$ で $k_BT_B=a/b$，$T_B/T_c=4$．\n(3) $v=2b(1+\\delta)$，$T=T_c(1+t)$ を代入して展開すると（$\\delta^2$ の係数は臨界点で0）\n\\[ \\frac{P}{P_c}=1+3t-2t\\delta-\\frac23\\delta^3+\\cdots. \\]\n主要次では $\\delta$ の奇関数部分だけなので，共存体積は $\\pm\\delta_0$ と対称になり，等圧条件 $-2t\\delta_0-\\frac23\\delta_0^3=+2t\\delta_0+\\frac23\\delta_0^3$ より $\\delta_0^2=-3t$（等面積則も奇関数の積分なので自動的に満たされる）．よって $(v_g-v_l)/v_c=2\\delta_0=2\\sqrt{3|t|}$．vdW の $4\\sqrt{|t|}$ と指数は同じ（平均場の $\\beta=1/2$）だが係数が異なる．"
+   }
+  ],
+  "idea": {
+   "tex": "平均場の臨界指数は普遍だが，Z_c，T_B/T_c，共存曲線の振幅などの係数はモデルに依存することを Dieterici で具体的に見る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Dieterici",
+   "臨界点",
+   "ボイル温度",
+   "マクスウェル構成",
+   "平均場"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-099",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 25,
+  "theme": "状態方程式 P=wu の放射的気体の熱力学",
+  "topic": "状態方程式 P=wu の放射的気体の熱力学",
+  "statement": {
+   "tex": "空洞内の一様な気体（または放射）について，エネルギー密度 $u=E/V$ は温度 $T$ のみの関数で，圧力は $P=wu$（$w>0$ は定数）とする．光子気体は $w=1/3$ にあたる．\n\\begin{enumerate}\n\\item $dS=(dE+P\\,dV)/T$ が完全微分であることを用いて $u(T)=CT^{(1+w)/w}$（$C$ は定数）を示せ．\n\\item エントロピーを $u,V,T$ で表し，準静的断熱過程で成り立つ $P$ と $V$ の関係を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $u=CT^{(1+w)/w}$（証明は解説参照）．　(2) $S=(1+w)uV/T$，断熱過程で $PV^{1+w}=$ 一定（$VT^{1/w}=$ 一定）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $E=u(T)V$ より $dE=Vu'\\,dT+u\\,dV$．\n\\[ dS=\\frac{Vu'}{T}dT+\\frac{(1+w)u}{T}dV . \\]\n完全微分の条件 $\\frac{\\partial}{\\partial V}\\left(\\frac{Vu'}{T}\\right)=\\frac{\\partial}{\\partial T}\\left(\\frac{(1+w)u}{T}\\right)$ より\n\\[ \\frac{u'}{T}=(1+w)\\left(\\frac{u'}{T}-\\frac{u}{T^2}\\right)\\ \\Longrightarrow\\ w\\,u'=(1+w)\\frac uT . \\]\n積分して $u=CT^{(1+w)/w}$．$w=1/3$ で $u\\propto T^4$（シュテファン＝ボルツマン則），$w=1$ では $u\\propto T^2$．\n(2) $S=(1+w)uV/T=(1+w)CVT^{1/w}$ とおくと，$\\partial_TS=(1+w)CV\\frac1wT^{1/w-1}=\\frac{V}{T}u'$，$\\partial_VS=(1+w)u/T$ となり上の $dS$ と一致する（$T\\to0$ で $S\\to0$）．断熱過程では $VT^{1/w}=$ 一定．$P=wCT^{(1+w)/w}\\propto (T^{1/w})^{1+w}\\propto V^{-(1+w)}$ より $PV^{1+w}=$ 一定．光子気体では $PV^{4/3}=$ 一定．"
+   }
+  ],
+  "idea": {
+   "tex": "熱力学第1・第2法則の可積分条件だけから，P=wu という状態方程式がエネルギー密度の温度依存性を一意に決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $u$：CT^((1+w)/w)\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱力学関係式",
+   "黒体放射",
+   "シュテファン=ボルツマン則",
+   "断熱過程",
+   "エントロピー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-100",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ディーテリチ気体の臨界点・ボイル温度・逆転温度",
+  "topic": "ディーテリチ気体の臨界点・ボイル温度・逆転温度",
+  "statement": {
+   "tex": "モル体積 $v$ の気体がディーテリチの状態方程式\n\\[ P=\\frac{RT}{v-b}\\exp\\!\\left(-\\frac{a}{RTv}\\right) \\]\nに従うとする（$a,b>0$）．\n\\begin{enumerate}\n\\item 臨界点 $(v_c,T_c,P_c)$ を求め，臨界圧縮因子 $Z_c=P_cv_c/RT_c$ を計算せよ．ファン・デル・ワールス気体の値と比較せよ．\n\\item 低密度での展開 $Pv/RT=1+B(T)/v+\\cdots$ の第2ビリアル係数 $B(T)$ を求め，ボイル温度 $T_B$（$B=0$）を $T_c$ で表せ．\n\\item 低密度極限でのジュール＝トムソン逆転温度 $T_{\\rm inv}$ は $B-T\\,dB/dT=0$ で与えられる．$T_{\\rm inv}/T_c$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $v_c=2b$，$T_c=\\dfrac{a}{4Rb}$，$P_c=\\dfrac{a}{4e^2b^2}$，$Z_c=2/e^2\\approx0.271$（vdW は $3/8=0.375$） (2) $B=b-\\dfrac{a}{RT}$，$T_B=4T_c$ (3) $T_{\\rm inv}=8T_c$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\ln P=\\ln RT-\\ln(v-b)-\\dfrac{a}{RTv}$．$(\\partial\\ln P/\\partial v)_T=-\\dfrac1{v-b}+\\dfrac{a}{RTv^2}$．臨界点では $(\\partial P/\\partial v)_T=(\\partial^2P/\\partial v^2)_T=0$ で，これは $\\partial_v\\ln P=0$ かつ $\\partial_v^2\\ln P=0$ と同値．\n\\[ \\frac{a}{RT}=\\frac{v^2}{v-b},\\qquad \\frac1{(v-b)^2}-\\frac{2a}{RTv^3}=0\\Rightarrow\\frac{1}{(v-b)^2}=\\frac{2}{v(v-b)}\\Rightarrow v=2(v-b). \\]\nよって $v_c=2b$，$T_c=\\dfrac{a(v_c-b)}{Rv_c^2}=\\dfrac{a}{4Rb}$，$P_c=\\dfrac{RT_c}{b}e^{-2}=\\dfrac{a}{4e^2b^2}$．$Z_c=\\dfrac{P_c\\cdot2b}{RT_c}=\\dfrac{2}{e^2}=0.271$．実在気体の典型値 0.27–0.29 に近く，vdW の 0.375 より良い．\n\n(2) $\\dfrac{Pv}{RT}=\\left(1-\\dfrac bv\\right)^{-1}e^{-a/RTv}=1+\\dfrac1v\\left(b-\\dfrac a{RT}\\right)+O(v^{-2})$．$B=b-a/RT$，$T_B=a/(Rb)=4T_c$．\n\n(3) $B-TB'=b-\\dfrac{a}{RT}-\\dfrac{a}{RT}=b-\\dfrac{2a}{RT}=0$ より $T_{\\rm inv}=\\dfrac{2a}{Rb}=8T_c$．（vdW と同じ低密度の比 $T_{\\rm inv}=2T_B$ となるのは，両者の $B(T)$ が同じ形だからである．）"
+   }
+  ],
+  "idea": {
+   "tex": "ln P を使うと臨界条件が簡単になる．低密度展開で第2ビリアル係数を取り出すと，ボイル温度・逆転温度が臨界温度の整数倍で決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ディーテリチ方程式",
+   "臨界点",
+   "ビリアル展開",
+   "ジュール・トムソン効果"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-101",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 25,
+  "theme": "比熱差と van der Waals 気体・水",
+  "topic": "比熱差と van der Waals 気体・水",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item マクスウェルの関係式を用いて $C_P-C_V=-T\\dfrac{(\\partial V/\\partial T)_P^2}{(\\partial V/\\partial P)_T}=\\dfrac{TV\\alpha^2}{\\kappa_T}$ を示せ（$\\alpha$ は体膨張率，$\\kappa_T$ は等温圧縮率）．また $C_P/C_V=\\kappa_T/\\kappa_S$ を示せ．\n\\item 1 mol の van der Waals 気体 $p=\\dfrac{RT}{v-b}-\\dfrac{a}{v^2}$ について $C_P-C_V$ を $T,v$ で表し，$v\\to\\infty$ と，スピノーダル線（$(\\partial p/\\partial v)_T=0$）に近づくときの振る舞いを述べよ．CO$_2$（$a=0.364\\ \\mathrm{Pa\\,m^6/mol^2}$，$b=4.27\\times10^{-5}\\ \\mathrm{m^3/mol}$）の $T=300$ K，$v=1.0\\times10^{-3}\\ \\mathrm{m^3/mol}$ での $(C_P-C_V)/R$ を求めよ．\n\\item $25^\\circ$C の水（$\\alpha=2.57\\times10^{-4}\\ \\mathrm{K^{-1}}$，$\\kappa_T=4.52\\times10^{-10}\\ \\mathrm{Pa^{-1}}$，モル体積 $1.807\\times10^{-5}\\ \\mathrm{m^3/mol}$，$C_P=75.3$ J/(mol K)）について $C_P-C_V$ と $C_P/C_V$ を求めよ．また $4^\\circ$C 付近ではどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $C_P-C_V=\\dfrac{R}{1-\\dfrac{2a(v-b)^2}{RTv^3}}$；$v\\to\\infty$ で $R$，スピノーダルで発散；CO$_2$ の例で $\\approx1.37R$．　(3) $C_P-C_V\\approx0.79$ J/(mol K)，$C_P/C_V\\approx1.011$；$4^\\circ$C では $\\alpha=0$ なので $C_P=C_V$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $S(T,V(T,P))$ より $C_P=C_V+T(\\partial S/\\partial V)_T(\\partial V/\\partial T)_P$．マクスウェルの関係式 $(\\partial S/\\partial V)_T=(\\partial P/\\partial T)_V$ と循環関係 $(\\partial P/\\partial T)_V=-(\\partial V/\\partial T)_P/(\\partial V/\\partial P)_T$ から\n\\[ C_P-C_V=-T\\frac{(\\partial V/\\partial T)_P^2}{(\\partial V/\\partial P)_T}=\\frac{TV\\alpha^2}{\\kappa_T}. \\]\nまた $\\kappa_S/\\kappa_T=\\dfrac{(\\partial V/\\partial P)_S}{(\\partial V/\\partial P)_T}$ をヤコビアンで書くと $\\dfrac{\\partial(V,S)}{\\partial(P,S)}\\dfrac{\\partial(P,T)}{\\partial(V,T)}=\\dfrac{\\partial(V,S)}{\\partial(V,T)}\\dfrac{\\partial(P,T)}{\\partial(P,S)}=\\dfrac{C_V/T}{C_P/T}$，よって $C_P/C_V=\\kappa_T/\\kappa_S$．\n(2) $C_P-C_V=-T(\\partial p/\\partial T)_v^2/(\\partial p/\\partial v)_T$（$(\\partial v/\\partial T)_p=-(\\partial p/\\partial T)_v/(\\partial p/\\partial v)_T$ を代入）．$(\\partial p/\\partial T)_v=R/(v-b)$，$(\\partial p/\\partial v)_T=-RT/(v-b)^2+2a/v^3$ より\n\\[ C_P-C_V=\\frac{R^2T/(v-b)^2}{RT/(v-b)^2-2a/v^3}=\\frac{R}{1-\\dfrac{2a(v-b)^2}{RTv^3}}. \\]\n$v\\to\\infty$ で $R$（理想気体）．スピノーダルでは分母 $\\to0$ で発散（$\\kappa_T\\to\\infty$）．CO$_2$：$2a(v-b)^2/(RTv^3)=2\\times0.364\\times(9.573\\times10^{-4})^2/(8.314\\times300\\times10^{-9})=0.2675$，$(C_P-C_V)/R=1/0.7325\\approx1.37$（このとき $p\\approx2.2$ MPa）．\n(3) $C_P-C_V=TV\\alpha^2/\\kappa_T=298.15\\times1.807\\times10^{-5}\\times(2.57\\times10^{-4})^2/4.52\\times10^{-10}\\approx0.79$ J/(mol K)．$C_P/C_V=75.3/(75.3-0.79)\\approx1.011$．$4^\\circ$C では密度最大で $\\alpha=0$ なので $C_P=C_V$ となる．"
+   }
+  ],
+  "idea": {
+   "tex": "比熱差の一般式 $TV\\alpha^2/\\kappa_T$ を，臨界現象に近づく van der Waals 気体（発散）と体膨張率が0になる水（一致）という対照的な例に適用する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱力学関係式",
+   "マクスウェルの関係式",
+   "比熱",
+   "van der Waals",
+   "圧縮率"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-102",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 25,
+  "theme": "マクスウェル関係式から状態方程式へ",
+  "topic": "マクスウェル関係式から状態方程式へ",
+  "statement": {
+   "tex": "一成分の単純系（変数 $T,V,P,S,U$）を考える．\n\\begin{enumerate}\n\\item マクスウェルの関係式を用いて $\\left(\\dfrac{\\partial U}{\\partial V}\\right)_T=T\\left(\\dfrac{\\partial P}{\\partial T}\\right)_V-P$ を導け．さらに，ある物質で $\\left(\\dfrac{\\partial U}{\\partial V}\\right)_T=\\dfrac{a}{V^2}$（$a$ は定数）が全ての $T,V$ で成り立つとき，状態方程式の最も一般的な形を求めよ．\n\\item 断熱圧縮での温度変化 $\\left(\\dfrac{\\partial T}{\\partial P}\\right)_S$ を，体膨張率 $\\alpha=\\frac1V\\left(\\frac{\\partial V}{\\partial T}\\right)_P$，定圧熱容量 $C_P$，$T,V$ で表せ．理想気体の場合に，断熱過程の関係 $TP^{-R/C_P}=$一定（1モル）と整合することを確かめよ．\n\\item 水の質量あたり定圧比熱を $c_P=4.18\\times10^3\\ \\mathrm{J\\,kg^{-1}K^{-1}}$，密度を $\\rho=1.00\\times10^3\\ \\mathrm{kg\\,m^{-3}}$ とする．$20^\\circ\\mathrm C$（$\\alpha=2.07\\times10^{-4}\\ \\mathrm{K^{-1}}$）の水を $100\\ \\mathrm{MPa}$ だけ急激に（断熱的に）加圧したときの温度変化を見積もれ．また $4^\\circ\\mathrm C$ 以下の水ではどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P=T\\,g(V)-\\dfrac{a}{V^2}$（$g$ は $V$ の任意関数）　(2) $\\left(\\dfrac{\\partial T}{\\partial P}\\right)_S=\\dfrac{TV\\alpha}{C_P}$　(3) 約 $+1.5\\ \\mathrm K$．$4^\\circ\\mathrm C$ では温度変化なし，それ以下（$\\alpha<0$）では断熱圧縮で冷える"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $dU=TdS-PdV$ より $\\left(\\frac{\\partial U}{\\partial V}\\right)_T=T\\left(\\frac{\\partial S}{\\partial V}\\right)_T-P$．ヘルムホルツ自由エネルギー $dF=-SdT-PdV$ からマクスウェル関係式 $\\left(\\frac{\\partial S}{\\partial V}\\right)_T=\\left(\\frac{\\partial P}{\\partial T}\\right)_V$ を得て，与式が従う．\n条件より $T\\left(\\frac{\\partial P}{\\partial T}\\right)_V-P=\\frac{a}{V^2}$．これは $T^2\\frac{\\partial}{\\partial T}\\left(\\frac PT\\right)_V=\\frac{a}{V^2}$ と書けるので，$\\frac PT=-\\frac{a}{TV^2}+g(V)$，すなわち\n\\[ P=T\\,g(V)-\\frac{a}{V^2}. \\]\n（$g=R/(V-b)$ がファン・デル・ワールス気体．$a=0$ なら $P=Tg(V)$ で，内部エネルギーが体積によらない物質は必ずこの形．）\n(2) $dH=TdS+VdP$ より $\\left(\\frac{\\partial T}{\\partial P}\\right)_S=\\left(\\frac{\\partial V}{\\partial S}\\right)_P=\\frac{(\\partial V/\\partial T)_P}{(\\partial S/\\partial T)_P}=\\frac{V\\alpha}{C_P/T}=\\frac{TV\\alpha}{C_P}$．\n理想気体（1モル）では $\\alpha=1/T$，$V=RT/P$ なので $\\left(\\frac{\\partial T}{\\partial P}\\right)_S=\\frac{RT}{PC_P}$，すなわち $\\frac{dT}{T}=\\frac{R}{C_P}\\frac{dP}{P}$ を積分して $TP^{-R/C_P}=$一定．整合する．\n(3) 質量あたりで $V\\to1/\\rho$，$C_P\\to c_P$ として\n\\[ \\Delta T\\approx\\frac{T\\alpha}{\\rho c_P}\\Delta P=\\frac{293\\times2.07\\times10^{-4}}{1.00\\times10^3\\times4.18\\times10^3}\\times1.0\\times10^8\\approx1.5\\ \\mathrm K. \\]\n$4^\\circ\\mathrm C$ では $\\alpha=0$ なので（1次では）温度は変わらず，$0$–$4^\\circ\\mathrm C$ では $\\alpha<0$ なので断熱圧縮で温度が下がる．"
+   }
+  ],
+  "idea": {
+   "tex": "マクスウェル関係式を「(∂U/∂V)_T から状態方程式を決める」逆問題として使う．断熱圧縮の温度変化は α の符号で決まり，4℃以下の水では冷える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "マクスウェルの関係式",
+   "状態方程式",
+   "断熱圧縮",
+   "体膨張率",
+   "水の密度異常"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-103",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ファンデルワールス気体の比熱差と断熱線",
+  "topic": "ファンデルワールス気体の比熱差と断熱線",
+  "statement": {
+   "tex": "$N$ 分子のファンデルワールス気体\n\\[ \\Big(P+\\frac{aN^2}{V^2}\\Big)(V-Nb)=Nk_BT \\]\nを考える．定積熱容量 $C_V$ は一定とする．\n\\begin{enumerate}\n\\item 一般の関係式 $C_P-C_V=-T\\dfrac{(\\partial P/\\partial T)_V^2}{(\\partial P/\\partial V)_T}$ を用いて，$C_P-C_V$ を $T,V$ の関数として求めよ．理想気体の値との大小を論じ，$C_P-C_V$ が発散する条件の物理的意味を述べよ．\n\\item 可逆断熱過程で一定に保たれる $T$ と $V$ の組合せを求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $C_P-C_V=\\dfrac{Nk_B}{1-\\dfrac{2aN(V-Nb)^2}{k_BTV^3}}$．引力 $a>0$ のため理想気体の $Nk_B$ より大きく，分母が $0$ になるのは $(\\partial P/\\partial V)_T=0$（スピノーダル線，等温圧縮率の発散）　(2) $T(V-Nb)^{Nk_B/C_V}=\\text{一定}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(\\partial P/\\partial T)_V=\\dfrac{Nk_B}{V-Nb}$，$(\\partial P/\\partial V)_T=-\\dfrac{Nk_BT}{(V-Nb)^2}+\\dfrac{2aN^2}{V^3}$．代入して\n\\[ C_P-C_V=\\frac{T N^2k_B^2/(V-Nb)^2}{\\dfrac{Nk_BT}{(V-Nb)^2}-\\dfrac{2aN^2}{V^3}}=\\frac{Nk_B}{1-\\dfrac{2aN(V-Nb)^2}{k_BTV^3}}. \\]\n安定な状態では $(\\partial P/\\partial V)_T<0$ なので分母は $0$ と $1$ の間にあり，$C_P-C_V>Nk_B$．分母が $0$，すなわち $(\\partial P/\\partial V)_T=0$ となるスピノーダル線で等温圧縮率が発散し，定圧で加熱すると体積が際限なく変わるため $C_P$ が発散する．$a\\to0$ で理想気体の $Nk_B$ に戻る（$b$ は結果に影響しない）．\n\n(2) マクスウェル関係式 $(\\partial S/\\partial V)_T=(\\partial P/\\partial T)_V$ より\n\\[ dS=\\frac{C_V}{T}dT+\\frac{Nk_B}{V-Nb}dV. \\]\n$dS=0$ を積分して $C_V\\ln T+Nk_B\\ln(V-Nb)=\\text{一定}$，すなわち $T(V-Nb)^{Nk_B/C_V}=\\text{一定}$．理想気体の $TV^{\\gamma-1}$ 一定で $V\\to V-Nb$ と置き換えた形であり，引力定数 $a$ は現れない．"
+   }
+  ],
+  "idea": {
+   "tex": "比熱差の一般公式を相互作用のある気体に適用し，引力が比熱差を増やしスピノーダルで発散すること，断熱線は排除体積だけで決まることを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱力学",
+   "ファンデルワールス気体",
+   "比熱",
+   "マクスウェル関係式",
+   "断熱過程"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-104",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 20,
+  "theme": "P=wu の気体のエネルギー密度の温度依存性",
+  "topic": "P=wu の気体のエネルギー密度の温度依存性",
+  "statement": {
+   "tex": "空洞内の「気体」が，圧力とエネルギー密度 $u(T)=U/V$ の間に $P=w\\,u(T)$（$w>0$ は定数）という関係をもち，$u$ は温度だけの関数であるとする．\n\\begin{enumerate}\n\\item 熱力学第1・第2法則とマクスウェル関係式 $(\\partial S/\\partial V)_T=(\\partial P/\\partial T)_V$ から，$u(T)$ の従う微分方程式を導き，解け．\n\\item 可逆断熱膨張で $T$ と $V$ の間に成り立つ関係を求めよ．\n\\item 1次元の空洞（長さ $V$）中の光子気体では $P=u$ である．このとき $u$ は $T$ の何乗に比例するか．3次元の光子気体（$w=1/3$）と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $w\\,T\\,\\dfrac{du}{dT}=(1+w)u$，$u=aT^{(1+w)/w}$　(2) $TV^{w}=\\text{一定}$　(3) $u\\propto T^2$（3次元では $T^4$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $dU=TdS-PdV$ より $(\\partial U/\\partial V)_T=T(\\partial S/\\partial V)_T-P=T(\\partial P/\\partial T)_V-P$．$U=Vu(T)$ だから左辺は $u$，右辺は $wTu'-wu$．よって\n\\[ u=wTu'-wu\\ \\Longrightarrow\\ wTu'=(1+w)u\\ \\Longrightarrow\\ u=aT^{(1+w)/w}. \\]\n$w=1/3$ で $u=aT^4$（ステファン–ボルツマン則）．\n\n(2) $S$ を求める．$(\\partial S/\\partial V)_T=(\\partial P/\\partial T)_V=wu'$，また $(\\partial S/\\partial T)_V=Vu'/T$．$S=\\dfrac{(1+w)}{w}\\cdot\\dfrac{V u}{T}$ がこれらを満たすことは $u'=(1+w)u/(wT)$ を使って確かめられる．$Vu/T\\propto VT^{1/w}$ なので，断熱では $VT^{1/w}=\\text{一定}$，すなわち $TV^{w}=\\text{一定}$．\n\n(3) $w=1$ を代入して $u\\propto T^{2}$．一般に $d$ 次元の光子気体では $w=1/d$ で $u\\propto T^{d+1}$ となり，$d=3$ で $T^4$，$d=1$ で $T^2$．"
+   }
+  ],
+  "idea": {
+   "tex": "状態方程式 P=wu と熱力学恒等式だけでエネルギー密度の温度べきが決まり，次元によって T^{d+1} となる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱力学",
+   "マクスウェル関係式",
+   "黒体輻射",
+   "ステファン=ボルツマン則",
+   "状態方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-105",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ジュール＝トムソン効果と第2ビリアル係数",
+  "topic": "ジュール＝トムソン効果と第2ビリアル係数",
+  "statement": {
+   "tex": "1 mol の気体の状態方程式が第 2 ビリアル近似 $V=\\dfrac{RT}{p}+B(T)$ で与えられ，定圧モル熱容量 $c_p$ は一定とみなせるとする．気体を多孔質の栓を通して断熱的に高圧側から低圧側へ流す（絞り過程）．\n\\begin{enumerate}\n\\item エンタルピー一定の条件から，ジュール＝トムソン係数 $\\mu=(\\partial T/\\partial p)_H$ が $\\mu=\\dfrac{1}{c_p}\\Bigl(T\\dfrac{dB}{dT}-B\\Bigr)$ となることを示せ．\n\\item $B(T)=b-\\dfrac{a}{RT}$（$a,b>0$）のとき，逆転温度 $T_{\\rm inv}$（絞り膨張で冷却が起きる上限温度）と，$B=0$ となるボイル温度 $T_B$ を求め，比 $T_{\\rm inv}/T_B$ を求めよ．\n\\item $B(T)=b-\\dfrac{a}{RT^2}$ の場合に同じ比を求め，比の値が引力項の温度依存性 $T^{-n}$ の $n$ によってどう決まるかを一般に答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $T_{\\rm inv}=\\dfrac{2a}{Rb}$，$T_B=\\dfrac{a}{Rb}$，比 $2$．\n(3) 比 $\\sqrt3$；一般に $B=b-a/(RT^n)$ で $T_{\\rm inv}/T_B=(n+1)^{1/n}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $dH=T\\,dS+V\\,dp$ と $(\\partial S/\\partial p)_T=-(\\partial V/\\partial T)_p$ より\n\\[ dH=c_p\\,dT+\\Bigl[V-T\\Bigl(\\frac{\\partial V}{\\partial T}\\Bigr)_p\\Bigr]dp . \\]\n$dH=0$ として $\\mu=\\dfrac{1}{c_p}\\Bigl[T\\Bigl(\\dfrac{\\partial V}{\\partial T}\\Bigr)_p-V\\Bigr]$．$V=RT/p+B$ なら $T(\\partial V/\\partial T)_p=RT/p+TB'$，よって $\\mu=(TB'-B)/c_p$．理想気体項は打ち消し合い，$\\mu$ は非理想性のみで決まる．\n(2) $TB'=a/(RT)$，$TB'-B=\\dfrac{2a}{RT}-b$．絞り膨張では $dp<0$ なので冷却 ($dT<0$) には $\\mu>0$，すなわち $T<T_{\\rm inv}=2a/(Rb)$．ボイル温度は $B=0$ より $T_B=a/(Rb)$．比は $2$．\n(3) $TB'=2a/(RT^2)$，$TB'-B=3a/(RT^2)-b$ より $T_{\\rm inv}=\\sqrt{3a/(Rb)}$，$T_B=\\sqrt{a/(Rb)}$，比 $\\sqrt3$．一般に $B=b-a/(RT^n)$ で $TB'-B=(n+1)a/(RT^n)-b$，$T_{\\rm inv}^n=(n+1)a/(Rb)$，$T_B^n=a/(Rb)$ より $T_{\\rm inv}/T_B=(n+1)^{1/n}$（$n\\to0$ で $e$ に近づく）．"
+   }
+  ],
+  "idea": {
+   "tex": "絞り過程の冷却可否は B(T) の T B'-B の符号で決まり，逆転温度とボイル温度の比が引力項の温度依存性だけで普遍的に決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ジュール＝トムソン効果",
+   "エンタルピー",
+   "ビリアル係数",
+   "逆転温度",
+   "ボイル温度"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-106",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 25,
+  "theme": "温度依存の引力をもつ気体の熱容量とジュール膨張",
+  "topic": "温度依存の引力をもつ気体の熱容量とジュール膨張",
+  "statement": {
+   "tex": "状態方程式\n\\[p=\\frac{Nk_BT}{V-Nb}-\\frac{N^2a}{TV^2}\\qquad(a,b>0)\\]\nに従う気体を考える．$V\\to\\infty$ で定積熱容量は単原子理想気体の値 $C_V\\to\\frac32Nk_B$ に近づくとする．\n\\begin{enumerate}\n\\item $\\left(\\dfrac{\\partial C_V}{\\partial V}\\right)_T=T\\left(\\dfrac{\\partial^2p}{\\partial T^2}\\right)_V$ を示し，$C_V(T,V)$ を求めよ．\n\\item 内部エネルギー $U(T,V)$ とエントロピー $S(T,V)$ を求めよ（定数を除く）．\n\\item 体積 $V$ から $2V$ への断熱自由膨張（ジュール膨張）後の温度 $T_f$ を始めの温度 $T_i$ で表し，$T_f<T_i$ を示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $C_V=\\dfrac32Nk_B+\\dfrac{2N^2a}{T^2V}$　(2) $U=\\dfrac32Nk_BT-\\dfrac{2N^2a}{TV}$，$S=\\dfrac32Nk_B\\ln T+Nk_B\\ln(V-Nb)-\\dfrac{N^2a}{T^2V}$　(3) $T_f=\\dfrac{3k_BT_i^2V-4Na+\\sqrt{9k_B^2T_i^4V^2+16N^2a^2}}{6k_BT_iV}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) マクスウェルの関係式 $(\\partial S/\\partial V)_T=(\\partial p/\\partial T)_V$ と $C_V=T(\\partial S/\\partial T)_V$ から $(\\partial C_V/\\partial V)_T=T\\frac{\\partial^2S}{\\partial V\\partial T}=T(\\partial^2p/\\partial T^2)_V$．$\\partial p/\\partial T=\\frac{Nk_B}{V-Nb}+\\frac{N^2a}{T^2V^2}$，$\\partial^2p/\\partial T^2=-\\frac{2N^2a}{T^3V^2}$．よって $(\\partial C_V/\\partial V)_T=-\\frac{2N^2a}{T^2V^2}$．$V=\\infty$ から積分して $C_V=\\frac32Nk_B+\\frac{2N^2a}{T^2V}$．（引力が温度に依存する気体では $C_V$ は体積に依存せざるを得ない．）\n(2) $(\\partial U/\\partial V)_T=T(\\partial p/\\partial T)_V-p=\\frac{N^2a}{TV^2}+\\frac{N^2a}{TV^2}=\\frac{2N^2a}{TV^2}$．$U=\\frac32Nk_BT-\\frac{2N^2a}{TV}$ とおくと，$(\\partial U/\\partial T)_V=\\frac32Nk_B+\\frac{2N^2a}{T^2V}=C_V$ とも整合．$S$ は $(\\partial S/\\partial T)_V=C_V/T$，$(\\partial S/\\partial V)_T=\\partial p/\\partial T$ を満たすものとして答えの形（両式を微分して確認できる）．\n(3) ジュール膨張では $U$ が保存：$\\frac32Nk_BT_i-\\frac{2N^2a}{T_iV}=\\frac32Nk_BT_f-\\frac{N^2a}{T_fV}$．$T_f$ をかけて2次方程式 $3k_BT_iV\\,T_f^2-(3k_BT_i^2V-4Na)T_f-2NaT_i=0$ を得る（$N$ で割って整理）．正の根が答え．また $U(T_i,2V)-U(T_i,V)=\\frac{N^2a}{T_iV}>0$ で，$U$ は $T$ の増加関数（$C_V>0$）なので，$U(T_f,2V)=U(T_i,V)<U(T_i,2V)$ から $T_f<T_i$．"
+   }
+  ],
+  "idea": {
+   "tex": "状態方程式の温度に関する2階微分が熱容量の体積依存性を決めるため，C_V を勝手に定数とおけない場合がある．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "マクスウェルの関係式",
+   "熱容量",
+   "内部エネルギー",
+   "ジュール膨張",
+   "ベルテロ気体"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-107",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 25,
+  "theme": "表面項による示量性の破れとLaplace圧",
+  "topic": "表面項による示量性の破れとLaplace圧",
+  "statement": {
+   "tex": "半径 $R$ の液滴（体積 $V=\\frac43\\pi R^3$，表面積 $A=4\\pi R^2$）を，自由エネルギー\n\\[ F(T,V,N)=N f_b\\!\\left(T,\\frac VN\\right)+\\sigma A(V) \\]\nで記述する．第1項はバルクの寄与（$f_b$ は任意関数），$\\sigma>0$ は表面張力である．$p\\equiv-\\partial F/\\partial V|_{T,N}$，$\\mu\\equiv\\partial F/\\partial N|_{T,V}$ とする．\n\\begin{enumerate}\n\\item $G\\equiv F+pV$ と $\\mu N$ の差を $\\sigma,A$ で表せ．\n\\item $p$ とバルク圧力 $p_b\\equiv-\\partial(Nf_b)/\\partial V$ の差を $\\sigma,R$ で表し，その物理的意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $G-\\mu N=\\dfrac13\\sigma A$　(2) $p_b-p=\\dfrac{2\\sigma}{R}$（Laplace圧：液滴内部の圧力が外圧より $2\\sigma/R$ 高い）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) バルク項は $(V,N)$ について1次同次なので $V\\partial_V+N\\partial_N$ を作用させると自分自身に戻る．表面項 $\\sigma A\\propto V^{2/3}$ は $N$ によらず $V$ について $2/3$ 次同次で，$V\\partial_V(\\sigma A)=\\frac23\\sigma A$．よって\n\\[ F-V\\partial_VF-N\\partial_NF=\\sigma A-\\frac23\\sigma A=\\frac13\\sigma A, \\]\n左辺 $=F+pV-\\mu N=G-\\mu N$．示量性が破れると $G=\\mu N$ は成り立たず，表面の寄与が残る．\n\n(2) $p=p_b-\\sigma\\frac{dA}{dV}$，$\\frac{dA}{dV}=\\frac{8\\pi R\\,dR}{4\\pi R^2dR}=\\frac2R$．よって $p_b-p=\\frac{2\\sigma}{R}$．$p$ は液滴と釣り合う外部の圧力，$p_b$ は内部のバルク物質の圧力であり，表面張力のため内部が $2\\sigma/R$ だけ高圧になる（Young–Laplaceの式）．"
+   }
+  ],
+  "idea": {
+   "tex": "Eulerの関係 G=μN は1次同次性の帰結であり，V^{2/3} の表面項があると σA/3 のずれと Laplace 圧が現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $p_b-p$：2σ/R"
+  },
+  "methods": [],
+  "tags": [
+   "示量性",
+   "Euler関係式",
+   "Gibbs自由エネルギー",
+   "表面張力",
+   "Laplace圧"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-108",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 25,
+  "theme": "磁性体のマクスウェル関係式と断熱消磁",
+  "topic": "磁性体のマクスウェル関係式と断熱消磁",
+  "statement": {
+   "tex": "常磁性体の全磁気モーメントを $M$，外部磁場を $B$ とし，内部エネルギーの微小変化を $dE=T\\,dS+B\\,dM$ とする（体積変化は無視）．この物質はキュリー則 $M=aB/T$ に従い，$M$ 一定での熱容量が $C_M=b/T^2$（$a,b>0$ は定数）で与えられる．\n\\begin{enumerate}\n\\item 適切な熱力学ポテンシャルを用いて $\\left(\\dfrac{\\partial S}{\\partial M}\\right)_T=-\\left(\\dfrac{\\partial B}{\\partial T}\\right)_M$ と $\\left(\\dfrac{\\partial S}{\\partial B}\\right)_T=\\left(\\dfrac{\\partial M}{\\partial T}\\right)_B$ を導け．\n\\item エントロピー $S(T,B)$ を（定数を除いて）求め，$C_B-C_M$ を計算せよ．\n\\item 温度 $T_i$，磁場 $B_i$ から断熱準静的に磁場を $0$ まで下げたときの到達温度 $T_f$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $S=-\\dfrac{b+aB^2}{2T^2}+{\\rm const}$，$C_B-C_M=\\dfrac{aB^2}{T^2}$．　(3) $T_f=T_i\\sqrt{\\dfrac{b}{b+aB_i^2}}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $F=E-TS$ で $dF=-S\\,dT+B\\,dM$．混合偏微分の一致から $(\\partial S/\\partial M)_T=-(\\partial B/\\partial T)_M$．$G=F-BM$ で $dG=-S\\,dT-M\\,dB$ より $(\\partial S/\\partial B)_T=(\\partial M/\\partial T)_B$．\n\n(2) $B=MT/a$ なので $(\\partial B/\\partial T)_M=M/a$，$(\\partial S/\\partial M)_T=-M/a$．また $(\\partial S/\\partial T)_M=C_M/T=b/T^3$．積分して\n\\[S(T,M)=-\\frac{b}{2T^2}-\\frac{M^2}{2a}+{\\rm const}=-\\frac{b+aB^2}{2T^2}+{\\rm const}.\\]\n（$(\\partial S/\\partial B)_T=-aB/T^2=(\\partial M/\\partial T)_B$ でマクスウェル関係式とも整合．）$C_B=T(\\partial S/\\partial T)_B=(b+aB^2)/T^2$ より $C_B-C_M=aB^2/T^2$．\nこれは一般式 $C_B-C_M=T\\left(\\frac{\\partial M}{\\partial T}\\right)_B^2\\Big/\\left(\\frac{\\partial M}{\\partial B}\\right)_T=T\\frac{a^2B^2/T^4}{a/T}$ とも一致する．\n\n(3) 断熱で $(b+aB^2)/T^2$ が一定．$B_i\\to0$ で $b/T_f^2=(b+aB_i^2)/T_i^2$，よって $T_f=T_i\\sqrt{b/(b+aB_i^2)}$．$b$（スピン間相互作用などによる内部場の大きさ）が小さいほど強く冷える．"
+   }
+  ],
+  "idea": {
+   "tex": "磁場と磁化を圧力と体積に対応させたマクスウェル関係式から $S(T,B)$ が決まり，断熱消磁による冷却が定量的に求まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "マクスウェル関係式",
+   "磁性体",
+   "断熱消磁",
+   "キュリー則"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-109",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 25,
+  "theme": "密度極大をもつ液体の熱容量",
+  "topic": "密度極大をもつ液体の熱容量",
+  "statement": {
+   "tex": "ある液体の体積が，温度 $T$ と圧力 $p$ の関数として\n\\[V(T,p)=V_0\\left[1+a(T-T_0)^2-\\kappa p\\right]\\]\n（$V_0,a,\\kappa,T_0>0$ は定数，補正項は 1 に比べ小さい）で与えられる．$T_0$ は密度が最大になる温度である．\n\\begin{enumerate}\n\\item $C_p-C_V$ を求めよ．$C_p=C_V$ となる温度はどこか．\n\\item 圧力 $p=0$ での定圧熱容量が温度によらず $c_0$ であるとき，任意の圧力での $C_p(T,p)$ を求めよ．\n\\item $(\\partial E/\\partial p)_T$ を求め，$T=T_0$ で圧縮すると内部エネルギーは増えるか減るかを答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $C_p-C_V=\\dfrac{4a^2V_0T(T-T_0)^2}{\\kappa}$；$T=T_0$．　(2) $C_p=c_0-2aV_0Tp$．　(3) $(\\partial E/\\partial p)_T=-2aV_0T(T-T_0)+\\kappa V_0p$；$T=T_0$ では $\\kappa V_0p>0$ なので増加する．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(\\partial V/\\partial T)_p=2aV_0(T-T_0)$，$(\\partial V/\\partial p)_T=-\\kappa V_0$．\n\\[C_p-C_V=-T\\left(\\frac{\\partial V}{\\partial T}\\right)_p^2\\left(\\frac{\\partial p}{\\partial V}\\right)_T=T\\frac{4a^2V_0^2(T-T_0)^2}{\\kappa V_0}=\\frac{4a^2V_0T(T-T_0)^2}{\\kappa}.\\]\n熱膨張率が $0$ となる密度最大の温度 $T=T_0$ で $C_p=C_V$．\n\n(2) $(\\partial C_p/\\partial p)_T=-T(\\partial^2V/\\partial T^2)_p=-2aV_0T$．$p$ で積分して $C_p(T,p)=c_0-2aV_0Tp$．\n\n(3) $dE=T\\,dS-p\\,dV$ と $(\\partial S/\\partial p)_T=-(\\partial V/\\partial T)_p$ より\n\\[\\left(\\frac{\\partial E}{\\partial p}\\right)_T=-T\\left(\\frac{\\partial V}{\\partial T}\\right)_p-p\\left(\\frac{\\partial V}{\\partial p}\\right)_T=-2aV_0T(T-T_0)+\\kappa V_0p.\\]\n$T=T_0$ では第 1 項が消え，$\\kappa V_0p>0$（$p>0$）なので圧縮で $E$ は増える．$T>T_0$ で低圧なら，等温圧縮で熱が放出され $E$ が減る．"
+   }
+  ],
+  "idea": {
+   "tex": "熱力学恒等式 $C_p-C_V\\propto(\\partial V/\\partial T)_p^2$ と $(\\partial C_p/\\partial p)_T=-TV_{TT}$ を，熱膨張率が符号を変える液体に適用する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱容量",
+   "マクスウェル関係式",
+   "熱膨張",
+   "水の密度極大"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-110",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 30,
+  "theme": "断熱帯磁率と理想常磁性体",
+  "topic": "断熱帯磁率と理想常磁性体",
+  "statement": {
+   "tex": "磁性体の熱力学（$dE=TdS-MdB$ の符号規約，$E$ は外場中のエンタルピーに相当）を考える．熱容量 $C_B=T(\\partial S/\\partial T)_B$，$C_M=T(\\partial S/\\partial T)_M$，等温帯磁率 $\\chi_T=(\\partial M/\\partial B)_T$，断熱帯磁率 $\\chi_S=(\\partial M/\\partial B)_S$ を定義する．\n\\begin{enumerate}\n\\item $\\chi_T(C_B-C_M)=T\\left(\\frac{\\partial M}{\\partial T}\\right)_B^2$ および $\\dfrac{\\chi_S}{\\chi_T}=\\dfrac{C_M}{C_B}$ を示せ．\n\\item スピン $1/2$，磁気モーメント $\\mu$ の独立なスピン $N$ 個からなる理想常磁性体について，$S$ と $M$ がともに $B/T$ だけの関数であることを示し，$C_M=0$ を結論せよ．さらに (1) の第1式を具体的な $M,C_B,\\chi_T$ で直接確かめよ．\n\\item 理想常磁性体の $\\chi_S$ はいくらか．この結果と断熱消磁による冷却との関係を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $S,M$ は $x=\\mu B/T$ のみの関数なので $(\\partial S/\\partial T)_M=0$，$C_M=0$．$M=N\\mu\\tanh x$，$C_B=Nx^2/\\cosh^2x$，$\\chi_T=N\\mu^2/(T\\cosh^2x)$ で恒等式が成立．\n(3) $\\chi_S=0$．断熱過程では $B/T$ が一定に保たれ，$B$ を下げると $T$ が比例して下がる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $S=S(T,B)$ として $dS=\\left(\\frac{\\partial S}{\\partial T}\\right)_BdT+\\left(\\frac{\\partial S}{\\partial B}\\right)_TdB$．$M$ 一定の変化では $dB=-\\frac{(\\partial M/\\partial T)_B}{(\\partial M/\\partial B)_T}dT$ なので\n\\[ C_M=C_B-T\\left(\\frac{\\partial S}{\\partial B}\\right)_T\\frac{(\\partial M/\\partial T)_B}{\\chi_T}. \\]\n$F=E-TS$ より $dF=-SdT-MdB$，マクスウェル関係式 $(\\partial S/\\partial B)_T=(\\partial M/\\partial T)_B$ を代入して $\\chi_T(C_B-C_M)=T(\\partial M/\\partial T)_B^2$．\n次に $\\chi_S=\\frac{\\partial(M,S)}{\\partial(B,S)}=\\frac{\\partial(M,S)/\\partial(T,B)}{\\partial(B,S)/\\partial(T,B)}$．$\\frac{\\partial(M,S)}{\\partial(T,B)}$ は $\\frac{\\partial(M,S)}{\\partial(T,M)}\\cdot\\frac{\\partial(T,M)}{\\partial(T,B)}=\\left(-\\frac{C_M}{T}\\right)\\cdot\\chi_T$ と書け，分母 $\\frac{\\partial(B,S)}{\\partial(T,B)}=-\\frac{C_B}{T}$．よって $\\chi_S=\\chi_TC_M/C_B$．\n(2) 1スピンの分配関数 $2\\cosh(\\mu B/T)$ より $F=-NT\\ln2\\cosh x$，$x=\\mu B/T$（$k_B=1$）．$M=N\\mu\\tanh x$，$S=N[\\ln2\\cosh x-x\\tanh x]$ はともに $x$ のみの関数．$M$ 一定なら $x$ 一定，したがって $S$ 一定で $C_M=0$．具体的に $C_B=T\\partial_TS|_B=Nx^2/\\cosh^2x$，$\\chi_T=N\\mu^2/(T\\cosh^2x)$，$(\\partial M/\\partial T)_B=-N\\mu x/(T\\cosh^2x)$．左辺 $\\chi_TC_B=N^2\\mu^2x^2/(T\\cosh^4x)$，右辺 $T(\\partial M/\\partial T)^2_B=N^2\\mu^2x^2/(T\\cosh^4x)$ で一致．\n(3) $\\chi_S=\\chi_TC_M/C_B=0$：$S$ 一定では $x$ が固定され，$M$ も変わらない．断熱消磁では $B/T$ が一定に保たれるため，$B$ を $B_i\\to B_f$ に下げると $T_f=T_iB_f/B_i$ と冷える．実際の物質では相互作用（内部場）があるため $C_M\\ne0$ となり，到達温度は内部場の程度で制限される．"
+   }
+  ],
+  "idea": {
+   "tex": "磁性体での $C_B-C_M$ と $\\chi_T-\\chi_S$ の一般関係を，理想常磁性体（$S,M$ が $B/T$ のみの関数）という極端な例に当てはめると $C_M=\\chi_S=0$ となり断熱消磁の原理が出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱力学",
+   "マクスウェル関係式",
+   "熱容量",
+   "帯磁率",
+   "断熱消磁",
+   "常磁性体"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-111",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 25,
+  "theme": "帯電シャボン膜の平衡半径と安定性",
+  "topic": "帯電シャボン膜の平衡半径と安定性",
+  "statement": {
+   "tex": "真空中に置かれた半径 $r$ の球形シャボン膜（表裏 2 枚の表面をもち，各面の表面張力は $\\gamma$，膜の厚さは無視）を考える．膜は導体とみなし，全電荷は膜の外側表面に一様に分布するとする．温度は一定で，$\\gamma$ は電荷によらないとする．\n\\begin{enumerate}\n\\item 膜の内部に気体がない場合（内部も真空），膜に一定電荷 $q$ を与えたときの平衡半径 $r_*$ を自由エネルギー最小条件から求め，その平衡が半径方向の変化に対して安定かどうかを判定せよ．$q=1.0\\times10^{-8}\\,\\mathrm{C}$，$\\gamma=0.025\\,\\mathrm{N/m}$ のときの $r_*$ の値も求めよ．\n\\item 内部に気体がない膜を，無限遠を基準とした一定電位 $V$ に保つ（電源につないだまま）場合の平衡半径を求め，安定性を判定せよ．$V=10\\,\\mathrm{kV}$，$\\gamma=0.025\\,\\mathrm{N/m}$ のときの値も求めよ．\n\\item 膜の内部に $n$ モルの理想気体（温度 $T$）が閉じ込められている場合を考える．無帯電のときの平衡半径を $r_0$ とする．半径をちょうど $2r_0$ にするために必要な電荷 $q$ を $\\varepsilon_0,\\gamma,r_0$ で表し，$r_0=1.0\\,\\mathrm{cm}$，$\\gamma=0.025\\,\\mathrm{N/m}$ のときの値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $r_*=\\left(\\dfrac{q^2}{128\\pi^2\\varepsilon_0\\gamma}\\right)^{1/3}\\approx7.1\\,\\mathrm{mm}$，$F''=48\\pi\\gamma>0$ で安定．　(2) $r=\\varepsilon_0V^2/(8\\gamma)\\approx4.4\\,\\mathrm{mm}$，$F''=16\\pi\\gamma>0$ で安定．　(3) $q=16\\sqrt3\\,\\pi\\sqrt{\\varepsilon_0\\gamma r_0^3}\\approx4.1\\times10^{-8}\\,\\mathrm{C}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "膜の表面エネルギーは表裏 2 面で $2\\cdot4\\pi r^2\\gamma=8\\pi\\gamma r^2$．孤立導体球の容量は $C=4\\pi\\varepsilon_0 r$．\n\\begin{enumerate}\n\\item 電荷一定なら静電エネルギーは $q^2/(2C)=q^2/(8\\pi\\varepsilon_0 r)$ で，\n\\[F(r)=8\\pi\\gamma r^2+\\frac{q^2}{8\\pi\\varepsilon_0 r},\\quad F'(r)=16\\pi\\gamma r-\\frac{q^2}{8\\pi\\varepsilon_0r^2}=0\\ \\Rightarrow\\ r_*^3=\\frac{q^2}{128\\pi^2\\varepsilon_0\\gamma}.\\]\n$F''(r_*)=16\\pi\\gamma+\\dfrac{q^2}{4\\pi\\varepsilon_0r_*^3}=16\\pi\\gamma+32\\pi\\gamma=48\\pi\\gamma>0$ なので安定（表面張力が縮めようとし，静電反発が広げようとする釣り合い．これは外向きの静電圧 $\\sigma^2/2\\varepsilon_0$ と内向きの $4\\gamma/r$ の釣り合いと同値）．数値は $r_*^3=10^{-16}/(128\\pi^2\\cdot8.854\\times10^{-12}\\cdot0.025)\\approx3.58\\times10^{-7}\\,\\mathrm{m^3}$ より $r_*\\approx7.1\\,\\mathrm{mm}$．\n\\item 電位一定では電源のした仕事を含めた自由エネルギー $\\tilde F=U-qV$ を最小化する．$U_{\\rm es}=\\tfrac12CV^2$，$q=CV$ より\n\\[\\tilde F(r)=8\\pi\\gamma r^2-\\tfrac12 CV^2=8\\pi\\gamma r^2-2\\pi\\varepsilon_0V^2r.\\]\n$\\tilde F'=16\\pi\\gamma r-2\\pi\\varepsilon_0V^2=0$ より $r=\\varepsilon_0V^2/(8\\gamma)$，$\\tilde F''=16\\pi\\gamma>0$ で安定．数値は $8.854\\times10^{-12}\\times10^8/0.2\\approx4.4\\times10^{-3}\\,\\mathrm{m}$．\n\\item 気体の自由エネルギー（等温）は $-nRT\\ln V_{\\rm gas}+$const，$V_{\\rm gas}=\\tfrac43\\pi r^3$．外圧 0 なので\n\\[F=-nRT\\ln\\!\\left(\\tfrac43\\pi r^3\\right)+8\\pi\\gamma r^2+\\frac{q^2}{8\\pi\\varepsilon_0 r},\\]\n$F'=0$ に $r/(4\\pi)$ を掛けて\n\\[\\frac{3nRT}{4\\pi}=4\\gamma r^2-\\frac{q^2}{32\\pi^2\\varepsilon_0 r}.\\]\n無帯電では $3nRT/(4\\pi)=4\\gamma r_0^2$．$r=2r_0$ とおくと $16\\gamma r_0^2-\\dfrac{q^2}{64\\pi^2\\varepsilon_0r_0}=4\\gamma r_0^2$，よって $q^2=768\\pi^2\\varepsilon_0\\gamma r_0^3$，$q=16\\sqrt3\\,\\pi\\sqrt{\\varepsilon_0\\gamma r_0^3}$．数値は $\\sqrt{8.854\\times10^{-12}\\cdot0.025\\cdot10^{-6}}=4.70\\times10^{-10}$ に $16\\sqrt3\\pi\\approx87.1$ を掛けて $q\\approx4.1\\times10^{-8}\\,\\mathrm{C}$．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "表面張力・気体・静電エネルギーの自由エネルギー最小化で平衡半径を決め，電荷一定と電位一定で正しい熱力学ポテンシャル（Legendre 変換）を使い分ける．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "表面張力",
+   "シャボン玉",
+   "静電エネルギー",
+   "自由エネルギー",
+   "安定性",
+   "Legendre変換"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-112",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 30,
+  "theme": "van der Waals気体の等温仕事と自由エネルギー",
+  "topic": "van der Waals気体の等温仕事と自由エネルギー",
+  "statement": {
+   "tex": "1 mol の van der Waals 気体の Helmholtz 自由エネルギーは $F=-RT\\ln(V-b)-\\dfrac aV+f(T)$ で与えられる．温度 $T=300\\ \\mathrm K$ の熱浴に接したまま，体積を $V_1=1.00\\times10^{-3}\\ \\mathrm{m^3}$ から $V_2=3.00\\times10^{-3}\\ \\mathrm{m^3}$ に変える．$a=0.137\\ \\mathrm{Pa\\,m^6/mol^2}$，$b=3.87\\times10^{-5}\\ \\mathrm{m^3/mol}$ とする．\n\\begin{enumerate}\n\\item 準静的等温膨張で気体が外にする仕事 $W_{\\mathrm{rev}}=-\\Delta F$ を求め，同じ条件の理想気体の値と比べよ．\n\\item この過程で気体が吸収する熱 $Q$ と内部エネルギー変化 $\\Delta U$ を求めよ．\n\\item 外圧を突然 $p(V_2,T)$ に下げ，一定外圧のもとで $V_2$ まで等温的に膨張させる場合の仕事 $W_{\\mathrm{irr}}$ を求め，$W_{\\mathrm{irr}}\\le-\\Delta F$ を確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $W_{\\mathrm{rev}}=RT\\ln\\dfrac{V_2-b}{V_1-b}-a\\left(\\dfrac1{V_1}-\\dfrac1{V_2}\\right)\\approx2.71\\times10^3\\ \\mathrm J$（理想気体 $2.74\\times10^3\\ \\mathrm J$）　(2) $Q\\approx2.81\\times10^3\\ \\mathrm J$，$\\Delta U\\approx91.3\\ \\mathrm J$　(3) $W_{\\mathrm{irr}}\\approx1.65\\times10^3\\ \\mathrm J$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $T$ 一定で $dF=-p\\,dV$ だから，準静的等温変化の仕事は $-\\Delta F$：\n\\[W_{\\mathrm{rev}}=RT\\ln\\frac{V_2-b}{V_1-b}+\\frac{a}{V_2}-\\frac{a}{V_1}.\\]\n$RT\\ln(2.9613/0.9613)=2494.2\\times1.1251=2806.2\\ \\mathrm J$，$a(1/V_1-1/V_2)=0.137\\times666.7=91.3\\ \\mathrm J$ より $W_{\\mathrm{rev}}\\approx2715\\ \\mathrm J$．理想気体では $RT\\ln3=2740\\ \\mathrm J$．排除体積は仕事を増やし，分子間引力は仕事を減らす．\n\n(2) $S=-(\\partial F/\\partial T)_V=R\\ln(V-b)-f'(T)$ より $Q=T\\Delta S=RT\\ln\\dfrac{V_2-b}{V_1-b}\\approx2806\\ \\mathrm J$．$\\Delta U=Q-W_{\\mathrm{rev}}=a\\left(\\dfrac1{V_1}-\\dfrac1{V_2}\\right)\\approx91.3\\ \\mathrm J$（$U=-a/V+$ $T$ の関数，と一致）．\n\n(3) $p(V_2,T)=\\dfrac{RT}{V_2-b}-\\dfrac{a}{V_2^2}=8.42\\times10^5-1.52\\times10^4\\approx8.27\\times10^5\\ \\mathrm{Pa}$．$W_{\\mathrm{irr}}=p(V_2)(V_2-V_1)\\approx1654\\ \\mathrm J<2715\\ \\mathrm J$．一般に等温過程では $\\Delta S\\ge Q/T$ から $W=Q-\\Delta U\\le T\\Delta S-\\Delta U=-\\Delta F$ で，等号は可逆の場合に限る．"
+   }
+  ],
+  "idea": {
+   "tex": "等温過程で取り出せる最大仕事が自由エネルギーの減少であることを，実在気体と不可逆膨張の比較で具体的に確かめる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Helmholtz自由エネルギー",
+   "等温過程",
+   "van der Waals気体",
+   "最大仕事"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-113",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 30,
+  "theme": "Cp−Cvの一般公式の応用（実在気体と水）",
+  "topic": "Cp−Cvの一般公式の応用（実在気体と水）",
+  "statement": {
+   "tex": "一般に $C_p-C_V=-T\\left(\\dfrac{\\partial V}{\\partial T}\\right)_p^2\\Big/\\left(\\dfrac{\\partial V}{\\partial p}\\right)_T$ が成り立つ．これを体膨張率 $\\alpha=\\frac1V(\\partial V/\\partial T)_p$ と等温圧縮率 $\\kappa_T=-\\frac1V(\\partial V/\\partial p)_T$ で表すと $C_p-C_V=TV\\alpha^2/\\kappa_T$ となる．\n\\begin{enumerate}\n\\item 1 mol の van der Waals 気体 $p=\\dfrac{RT}{V-b}-\\dfrac a{V^2}$ について $C_p-C_V$ を $T,V$ の関数として求め，$a\\to0$ で $R$ になることを確かめよ．\n\\item $20\\ {}^\\circ\\mathrm C$ の水（比体積 $1.002\\times10^{-3}\\ \\mathrm{m^3/kg}$，$\\alpha=2.07\\times10^{-4}\\ \\mathrm{K^{-1}}$，$\\kappa_T=4.59\\times10^{-10}\\ \\mathrm{Pa^{-1}}$）について比熱の差 $c_p-c_v$ を求め，$c_p\\approx4182\\ \\mathrm{J/(kg\\,K)}$ と比べよ．\n\\item 約 $4\\ {}^\\circ\\mathrm C$ の水では $c_p=c_v$ となる理由を述べよ．また，どのような物質でも $C_p\\ge C_V$ である理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $C_p-C_V=\\dfrac{R}{1-\\dfrac{2a(V-b)^2}{RTV^3}}$　(2) $c_p-c_v\\approx27.4\\ \\mathrm{J/(kg\\,K)}$（$c_p$ の約 $0.66\\%$）　(3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $V$ を独立変数とするので $(\\partial V/\\partial T)_p=-(\\partial p/\\partial T)_V/(\\partial p/\\partial V)_T$ を使うと $C_p-C_V=-T(\\partial p/\\partial T)_V^2/(\\partial p/\\partial V)_T$．\n$(\\partial p/\\partial T)_V=\\dfrac{R}{V-b}$，$(\\partial p/\\partial V)_T=-\\dfrac{RT}{(V-b)^2}+\\dfrac{2a}{V^3}$ より\n\\[C_p-C_V=\\frac{TR^2/(V-b)^2}{RT/(V-b)^2-2a/V^3}=\\frac{R}{1-\\dfrac{2a(V-b)^2}{RTV^3}}.\\]\n$a\\to0$ で $R$（Mayer の関係）．$a>0$ では $R$ より大きく，臨界点（$(\\partial p/\\partial V)_T=0$）に近づくと発散する．\n\n(2) $c_p-c_v=Tv\\alpha^2/\\kappa_T=293.15\\times1.002\\times10^{-3}\\times(2.07\\times10^{-4})^2/(4.59\\times10^{-10})\\approx27.4\\ \\mathrm{J/(kg\\,K)}$．$c_p$ の約 $0.66\\%$ で，液体では差が小さい．\n\n(3) 水は約 $4\\ {}^\\circ\\mathrm C$ で密度が最大となり $\\alpha=0$ なので，$C_p-C_V\\propto\\alpha^2=0$．熱しても膨張しないので，圧力一定でも体積一定でも同じ熱量で同じだけ温度が上がる．一般には，熱力学的安定性から $\\kappa_T>0$，また $T>0$，$\\alpha^2\\ge0$ なので $C_p-C_V\\ge0$ である（$\\alpha$ の符号にはよらない）．"
+   }
+  ],
+  "idea": {
+   "tex": "Cp−Cv の一般公式を実在気体と液体に適用し，α=0 の水や臨界点近傍での振る舞い，安定性との関係を読み取る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "比熱",
+   "Cp-Cv",
+   "van der Waals気体",
+   "熱膨張率",
+   "圧縮率"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-114",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 30,
+  "theme": "ヤコビアンによる関係式とvan der Waals気体のスピノーダル",
+  "topic": "ヤコビアンによる関係式とvan der Waals気体のスピノーダル",
+  "statement": {
+   "tex": "1 mol の van der Waals 気体 $p=\\dfrac{RT}{V-b}-\\dfrac{a}{V^2}$ を考える．定積モル比熱 $C_V$ は定数で，エントロピーは $S=C_V\\ln T+R\\ln(V-b)+\\text{const}$ である．\n\\begin{enumerate}\n\\item 任意の単純系について $\\dfrac{\\partial(T,S)}{\\partial(p,V)}=1$ が成り立つことを示せ．これは Maxwell の関係式 4 つをまとめて表す恒等式であることを説明せよ．\n\\item この気体について，$J\\equiv\\dfrac{\\partial(T,p)}{\\partial(S,V)}$ を $T,V$ の関数として具体的に求めよ．\n\\item $J=0$ となる点の集合（スピノーダル曲線）を $T=T_s(V)$ の形で表し，$T_s(V)$ の最大値とそれを与える $V$ を求めよ．この点の物理的意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) $J=\\dfrac{T}{C_V}\\left(\\dfrac{2a}{V^3}-\\dfrac{RT}{(V-b)^2}\\right)$　(3) $T_s=\\dfrac{2a(V-b)^2}{RV^3}$，最大値 $\\dfrac{8a}{27Rb}$（$V=3b$）＝臨界点"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $dU=TdS-pdV$ より $\\left(\\dfrac{\\partial T}{\\partial V}\\right)_S=-\\left(\\dfrac{\\partial p}{\\partial S}\\right)_V$．ヤコビアンで書くと $\\dfrac{\\partial(T,S)}{\\partial(V,S)}=-\\dfrac{\\partial(p,V)}{\\partial(S,V)}=\\dfrac{\\partial(p,V)}{\\partial(V,S)}$，両辺に $\\dfrac{\\partial(V,S)}{\\partial(p,V)}$ を掛けて $\\dfrac{\\partial(T,S)}{\\partial(p,V)}=1$．逆に，この恒等式の分母分子に $\\partial(x,y)$（$x,y$ は $T,S,p,V$ から 1 つずつ選ぶ）を挟むと，例えば\n\\[\n\\frac{\\partial(T,S)}{\\partial(T,V)}\\Big/\\frac{\\partial(p,V)}{\\partial(T,V)}=1\\ \\Rightarrow\\ \\left(\\frac{\\partial S}{\\partial V}\\right)_T=\\left(\\frac{\\partial p}{\\partial T}\\right)_V\n\\]\nのように 4 つの Maxwell の関係式がすべて得られる．\n\n(2) 独立変数を $(T,V)$ にとると\n\\[\nJ=\\frac{\\partial(T,p)}{\\partial(T,V)}\\Big/\\frac{\\partial(S,V)}{\\partial(T,V)}=\\frac{(\\partial p/\\partial V)_T}{(\\partial S/\\partial T)_V}=\\frac{T}{C_V}\\left(\\frac{\\partial p}{\\partial V}\\right)_T\n=\\frac{T}{C_V}\\left(\\frac{2a}{V^3}-\\frac{RT}{(V-b)^2}\\right).\n\\]\n\n(3) $J=0\\iff(\\partial p/\\partial V)_T=0$ より $T_s(V)=\\dfrac{2a(V-b)^2}{RV^3}$．$\\dfrac{d}{dV}\\dfrac{(V-b)^2}{V^3}=\\dfrac{(V-b)(3b-V)}{V^4}=0$ より $V=3b$ で最大，$T_s(3b)=\\dfrac{2a\\cdot4b^2}{R\\cdot27b^3}=\\dfrac{8a}{27Rb}$．これは臨界温度 $T_c$ であり，スピノーダル曲線（局所的安定性の限界 $(\\partial p/\\partial V)_T=0$）の頂点が臨界点に一致する．$T>T_c$ ではどの体積でも $J<0$ で安定である．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\partial(T,S)/\\partial(p,V)=1$ は Maxwell 関係式の統一表現であり，$\\partial(T,p)/\\partial(S,V)\\propto(\\partial p/\\partial V)_T$ の零点がスピノーダル，その頂点が臨界点になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ヤコビアン",
+   "Maxwellの関係式",
+   "van der Waals",
+   "スピノーダル",
+   "臨界点"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-115",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 30,
+  "theme": "Gibbs自由エネルギーの凹性と安定条件",
+  "topic": "Gibbs自由エネルギーの凹性と安定条件",
+  "statement": {
+   "tex": "一成分系の Gibbs 自由エネルギー $G(T,p)$（物質量一定）の 2 階微分について考える．熱膨張率 $\\alpha=\\dfrac1V\\left(\\dfrac{\\partial V}{\\partial T}\\right)_p$，等温圧縮率 $\\kappa_T=-\\dfrac1V\\left(\\dfrac{\\partial V}{\\partial p}\\right)_T$，定圧・定積熱容量を $C_p,C_V$ とする．\n\\begin{enumerate}\n\\item $G_{TT},\\ G_{pp},\\ G_{Tp}$ を $C_p,\\alpha,\\kappa_T,V,T$ で表せ．\n\\item 関係式 $C_p-C_V=\\dfrac{TV\\alpha^2}{\\kappa_T}$ を用いて，ヘッセ行列式 $D=G_{TT}G_{pp}-G_{Tp}^2$ を $C_V,\\kappa_T,V,T$ だけで表せ．系が熱的・力学的に安定（$C_V>0,\\ \\kappa_T>0$）なとき，$G(T,p)$ は $(T,p)$ の関数として凸か凹か，理由とともに答えよ．\n\\item 単原子理想気体 1 mol（$G=RT\\ln p-\\frac52RT\\ln T+cT$，$c$ は定数）について $D$ を直接計算し，(2) の結果と一致することを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $G_{TT}=-C_p/T,\\ G_{pp}=-V\\kappa_T,\\ G_{Tp}=V\\alpha$　(2) $D=\\dfrac{C_VV\\kappa_T}{T}>0$，$G_{TT}<0$ と合わせて $G$ は凹（負定値）　(3) $D=\\dfrac{3R^2}{2p^2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $dG=-SdT+Vdp$ より $G_T=-S,\\ G_p=V$．したがって\n\\[\nG_{TT}=-\\left(\\frac{\\partial S}{\\partial T}\\right)_p=-\\frac{C_p}{T},\\quad G_{pp}=\\left(\\frac{\\partial V}{\\partial p}\\right)_T=-V\\kappa_T,\\quad G_{Tp}=\\left(\\frac{\\partial V}{\\partial T}\\right)_p=V\\alpha .\n\\]\n\n(2)\n\\[\nD=\\frac{C_pV\\kappa_T}{T}-V^2\\alpha^2=\\frac{V\\kappa_T}{T}\\left(C_p-\\frac{TV\\alpha^2}{\\kappa_T}\\right)=\\frac{C_VV\\kappa_T}{T}.\n\\]\nこれは $-\\dfrac{C_V}{T}\\Big/\\left(\\dfrac{\\partial p}{\\partial V}\\right)_T$ に等しい．安定なら $D>0$ かつ $G_{TT}=-C_p/T<0$ なので，ヘッセ行列は負定値であり，$G(T,p)$ は凹関数である（$\\delta^2G<0$）．すなわち安定条件は「$\\delta^2G>0$」ではなく「$G$ の 2 次形式が負定値」，その行列式条件として $D>0$ が現れる．$G$ が最小になるのは $T,p$ を固定して内部変数を動かしたときであり，自然な変数 $T,p$ についてはルジャンドル変換により凹となる．\n\n(3) $G_T=R\\ln p-\\frac52R\\ln T-\\frac52R+c$，$G_p=RT/p$ より\n\\[\nG_{TT}=-\\frac{5R}{2T},\\quad G_{pp}=-\\frac{RT}{p^2},\\quad G_{Tp}=\\frac Rp,\\quad D=\\frac{5R^2}{2p^2}-\\frac{R^2}{p^2}=\\frac{3R^2}{2p^2}.\n\\]\n一方 (2) で $C_V=\\frac32R,\\ V=RT/p,\\ \\kappa_T=1/p$ とすると $D=\\frac32R\\cdot\\frac{RT}{p}\\cdot\\frac1p\\cdot\\frac1T=\\frac{3R^2}{2p^2}$ で一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "安定条件の行列式は C_V κ_T V/T に帰着し，G(T,p) はヘッセ行列が負定値の凹関数になる（δ²G>0 ではない）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) $D$：3R^2/(2p^2)"
+  },
+  "methods": [],
+  "tags": [
+   "Gibbs自由エネルギー",
+   "安定条件",
+   "凹性",
+   "ヘッセ行列",
+   "圧縮率"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-116",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 25,
+  "theme": "積分形Clausius-Clapeyronと沸点の気圧依存",
+  "topic": "積分形Clausius-Clapeyronと沸点の気圧依存",
+  "statement": {
+   "tex": "水の蒸発熱を $L=2257\\ \\mathrm{kJ/kg}$（温度によらない），モル質量 $M=18.0\\ \\mathrm{g/mol}$，$1\\ \\mathrm{atm}=101.3\\ \\mathrm{kPa}$ で沸点 $373.15\\ \\mathrm K$ とする．\n\\begin{enumerate}\n\\item 水蒸気を理想気体，液体の体積を無視して Clausius-Clapeyron の式を積分し，蒸気圧 $p(T)$ の式を求めよ．\n\\item 気圧 $0.63\\ \\mathrm{atm}$ の山頂での沸点を求めよ．また，$100^\\circ\\mathrm C$ での比体積 $v_g=1.673\\ \\mathrm{m^3/kg}$ を用いた勾配 $dp/dT$ で直線近似した場合の沸点と比較せよ．\n\\item 圧力鍋で沸点を $120^\\circ\\mathrm C$ にするには，鍋内の圧力を何 atm にすればよいか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\ln\\dfrac{p}{p_0}=-\\dfrac{ML}{R}\\left(\\dfrac1T-\\dfrac1{T_0}\\right)$　(2) 約 $87^\\circ\\mathrm C$（$360\\ \\mathrm K$）；直線近似では約 $90^\\circ\\mathrm C$　(3) 約 $1.95\\ \\mathrm{atm}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{dp}{dT}=\\dfrac{L}{Tv_g}$，$v_g=\\dfrac{RT}{Mp}$ より $\\dfrac{dp}{p}=\\dfrac{ML}{R}\\dfrac{dT}{T^2}$．積分して\n\\[\n\\ln\\frac{p}{p_0}=-\\frac{ML}{R}\\left(\\frac1T-\\frac1{T_0}\\right),\\qquad \\frac{ML}{R}=\\frac{0.0180\\times2.257\\times10^6}{8.314}\\approx4.89\\times10^3\\ \\mathrm K .\n\\]\n\n(2) $\\dfrac1T=\\dfrac1{373.15}-\\dfrac{\\ln0.63}{4.89\\times10^3}=2.680\\times10^{-3}+9.45\\times10^{-5}$，$T\\approx360\\ \\mathrm K\\approx87^\\circ\\mathrm C$．\n直線近似：$\\dfrac{dp}{dT}=\\dfrac{L}{T(v_g-v_l)}=\\dfrac{2.257\\times10^6}{373.15\\times1.672}\\approx3.62\\times10^3\\ \\mathrm{Pa/K}$．$\\Delta p=-0.37\\times101.3\\ \\mathrm{kPa}\\approx-3.75\\times10^4\\ \\mathrm{Pa}$ より $\\Delta T\\approx-10.4\\ \\mathrm K$，沸点 $\\approx89.6^\\circ\\mathrm C$．$p(T)$ は下に凸なので，直線近似は沸点の低下を過小評価する．\n\n(3) $\\ln\\dfrac p{p_0}=4.89\\times10^3\\left(\\dfrac1{373.15}-\\dfrac1{393.15}\\right)\\approx0.667$，$p\\approx1.95\\ \\mathrm{atm}$．"
+   }
+  ],
+  "idea": {
+   "tex": "理想気体近似で積分した蒸気圧曲線は指数的で，接線近似は大きな圧力変化で沸点降下を過小評価する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Clausius-Clapeyron",
+   "沸点",
+   "蒸気圧",
+   "圧力鍋",
+   "高山"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-117",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 30,
+  "theme": "内部エネルギー U(S,V) からヘルムホルツ自由エネルギーと状態方程式を導く",
+  "topic": "内部エネルギー U(S,V) からヘルムホルツ自由エネルギーと状態方程式を導く",
+  "statement": {
+   "tex": "理想気体の $U(S,V)=U_0+\\alpha nRT_0\\left[\\left(\\frac{V_0}V\\right)^{1/\\alpha}e^{\\frac{S-S_0}{\\alpha nR}}-1\\right]$ を考える．\n\\begin{enumerate}\n\\item $T=\\partial U/\\partial S$ から $S(T,V)$ を求めよ．\n\\item $F=U-TS$ を求めよ．\n\\item $P=-\\partial F/\\partial V$ と $C_V$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $S=S_0+\\alpha nR\\ln\\left[\\frac T{T_0}\\left(\\frac V{V_0}\\right)^{1/\\alpha}\\right]$　(2) $F=U_0+\\alpha nR(T-T_0)-TS(T,V)$　(3) $P=\\dfrac{nRT}V$，$C_V=\\alpha nR$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $T=T_0(V_0/V)^{1/\\alpha}e^{(S-S_0)/\\alpha nR}$．\n\n(3) $\\partial S/\\partial V=\\frac{nR}V$．"
+   }
+  ],
+  "idea": {
+   "tex": "ルジャンドル変換で自然な変数を変えると，状態方程式が導かれる．原題の自由エネルギーの計算に，状態方程式と比熱を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) $P$：nRT/V ; $C_V$：αnR"
+  },
+  "methods": [],
+  "tags": [
+   "ルジャンドル変換",
+   "ヘルムホルツ自由エネルギー",
+   "理想気体",
+   "状態方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-118",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 25,
+  "theme": "シャンパンの栓を抜く：12 °C，6 bar の CO₂ が断熱膨張で 189 K に（ドライアイスの昇華点 195 K 以下）",
+  "topic": "シャンパンの栓を抜く：12 °C，6 bar の CO₂ が断熱膨張で 189 K に（ドライアイスの昇華点 195 K 以下）",
+  "statement": {
+   "tex": "瓶の上部の CO$_2$（$\\gamma=1.3$）が $P_i$ から $1$ bar へ断熱可逆に膨張する．\n\\begin{enumerate}\n\\item 最終温度を求める式を書け．\n\\item $12$ °C，$6$ bar と $6$ °C，$4.69$ bar の値を求めよ．\n\\item CO$_2$ の 1 bar での昇華点 $194.7$ K と比べ，栓を抜いたときに何が見えるか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T_f=T_i(P_0/P_i)^{(\\gamma-1)/\\gamma}$　(2) $189$ K，$195$ K　(3) 前者は昇華点より低く，ドライアイスの微粒子の霧（散乱で青っぽく見えうる）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 指数 $0.231$．"
+   }
+  ],
+  "idea": {
+   "tex": "断熱膨張の冷却で固体の霧ができる．原題の温度を変えて判定させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "断熱膨張",
+   "ドライアイス",
+   "霧の発生"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-119",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ジュール＝トムソン効果：ファンデルワールスのヘリウムの逆転温度 2a/Rb ≈ 35 K",
+  "topic": "ジュール＝トムソン効果：ファンデルワールスのヘリウムの逆転温度 2a/Rb ≈ 35 K",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 多孔質の栓を通る絞り膨張で保存する量を示せ．\n\\item 低圧のファンデルワールス気体で $\\mu_{JT}=\\frac1{C_p}\\left(\\frac{2a}{RT}-b\\right)$ から逆転温度を求めよ．\n\\item ヘリウム（$a=0.00346$ Pa m$^6$/mol$^2$，$b=2.38\\times10^{-5}$ m$^3$/mol）の値を求め，室温で膨張させると温まることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) エンタルピー $U+PV$　(2) $T_{\\rm inv}=\\frac{2a}{Rb}$　(3) $35$ K（実測は約 $45$ K）；室温で $\\mu<0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 押し込む仕事 $P_1V_1$ と押し出す仕事 $P_2V_2$．"
+   }
+  ],
+  "idea": {
+   "tex": "ヘリウムを冷やすには予冷が必要である．原題のグラフの読み取りを，模型での計算にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ジュール＝トムソン効果",
+   "エンタルピー",
+   "逆転温度"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "TD-03-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -3771,6 +5738,1196 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-120",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 3,
+  "minutes": 35,
+  "theme": "比熱・帯磁率の関係と平均場の比熱の跳び",
+  "topic": "比熱・帯磁率の関係と平均場の比熱の跳び",
+  "statement": {
+   "tex": "磁性体の基本関係 $dE=TdS-MdB$ に基づき，$C_B=T(\\partial S/\\partial T)_B$，$C_M=T(\\partial S/\\partial T)_M$，等温帯磁率 $\\chi_T=(\\partial M/\\partial B)_T$，断熱帯磁率 $\\chi_S=(\\partial M/\\partial B)_S$ を定義する．\n\\begin{enumerate}\n\\item $\\chi_T/\\chi_S=C_B/C_M$ を示せ．\n\\item $S(T,M)=\\frac{b}{3}T^3-\\frac{M^2}{2c}$，$M=cB/T$（$b,c>0$）で表される常磁性体について $C_B$ と $\\chi_S$ を求め，(1)を確かめよ．\n\\item ランダウ理論 $f=a t\\,m^2+b'm^4-Bm$（$t=(T-T_c)/T_c$）で，$T<T_c,B=0$ における $T(\\partial M/\\partial T)_B^2/\\chi_T$ を求め，$T\\to T_c^-$ でそれが比熱 $C_B$ の跳びに等しいことを示せ．このことから $C_M$ について何が言えるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）\n(2) $C_B=bT^3+\\dfrac{cB^2}{T^2}$，$\\chi_S=\\dfrac{c}{T}\\cdot\\dfrac{bT^5}{bT^5+cB^2}$\n(3) $T(\\partial M/\\partial T)^2/\\chi_T=\\dfrac{Ta^2}{2b'T_c^2}\\to\\dfrac{a^2}{2b'T_c}=\\Delta C_B$．$C_M$ は転移点で跳ばない（$C_B$ の跳びはすべて $C_B-C_M$ 由来）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ヤコビアンを用いると\n\\[ \\frac{C_B}{C_M}=\\frac{\\partial(S,B)/\\partial(T,B)}{\\partial(S,M)/\\partial(T,M)}=\\frac{\\partial(S,B)}{\\partial(S,M)}\\cdot\\frac{\\partial(T,M)}{\\partial(T,B)}=\\frac{(\\partial M/\\partial B)_T}{(\\partial M/\\partial B)_S}=\\frac{\\chi_T}{\\chi_S}. \\]\n（同様の操作と $(\\partial S/\\partial B)_T=(\\partial M/\\partial T)_B$ から $C_B-C_M=T(\\partial M/\\partial T)_B^2/\\chi_T$ も得られる．）\n(2) $S(T,B)=\\frac b3T^3-\\frac{cB^2}{2T^2}$ より $C_B=T\\partial_TS=bT^3+\\frac{cB^2}{T^2}$，$C_M=T\\partial_TS|_M=bT^3$．断熱条件 $dS=0$: $(\\partial T/\\partial B)_S=-\\frac{\\partial_BS}{\\partial_TS}=\\frac{cB/T^2}{C_B/T}$．$\\chi_S=\\chi_T+(\\partial M/\\partial T)_B(\\partial T/\\partial B)_S=\\frac cT-\\frac{cB}{T^2}\\cdot\\frac{cB}{TC_B}=\\frac cT\\cdot\\frac{C_B-cB^2/T^2}{C_B}=\\frac cT\\cdot\\frac{bT^3}{C_B}$．よって $\\chi_T/\\chi_S=C_B/(bT^3)=C_B/C_M$．\n(3) $T<T_c$: $m^2=\\frac{a|t|}{2b'}$，$\\frac{\\partial m^2}{\\partial T}=-\\frac{a}{2b'T_c}$，$\\left(\\frac{\\partial m}{\\partial T}\\right)^2=\\frac{(\\partial_Tm^2)^2}{4m^2}=\\frac{a}{8b'T_c^2|t|}$．$\\chi_T^{-1}=f''=2at+12b'm^2=4a|t|$．したがって\n\\[ T\\left(\\frac{\\partial M}{\\partial T}\\right)^2\\chi_T^{-1}=T\\cdot\\frac{a}{8b'T_c^2|t|}\\cdot4a|t|=\\frac{Ta^2}{2b'T_c^2}. \\]\n一方 $f_{\\min}=-\\frac{a^2t^2}{4b'}$（$T<T_c$），$0$（$T>T_c$）より $C_B=-T\\partial_T^2f$ の跳びは $\\frac{Ta^2}{2b'T_c^2}\\to\\frac{a^2}{2b'T_c}$．両者が一致するので $C_M=C_B-T(\\partial M/\\partial T)^2/\\chi_T$ は $T_c$ で連続：比熱の跳びは磁化を固定したときには現れず，磁化が温度とともに変わることによる．"
+   }
+  ],
+  "idea": {
+   "tex": "$C_B-C_M=T(\\partial_TM)^2/\\chi$ を平均場に適用すると，比熱の跳びはすべて磁化の温度変化に由来し，$C_M$ は跳ばないことが分かる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱力学",
+   "マクスウェル関係式",
+   "比熱",
+   "帯磁率",
+   "ランダウ理論",
+   "ラシュブルック不等式"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-121",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 3,
+  "minutes": 30,
+  "theme": "Grüneisen関係と負の熱膨張",
+  "topic": "Grüneisen関係と負の熱膨張",
+  "statement": {
+   "tex": "体積 $V$ の固体の格子振動を独立な量子調和振動子モード（角振動数 $\\omega_n(V)$）の集まりとし，各モードに Grüneisen パラメータ $\\gamma_n=-\\frac{V}{\\omega_n}\\frac{\\partial\\omega_n}{\\partial V}$ を定義する（$\\gamma_n$ はモードごとに異なってよく，$V$ によらない定数とする）．体積弾性率 $\\kappa=-V(\\partial P/\\partial V)_T$ は温度によらず正の定数とみなす．\n\\begin{enumerate}\n\\item 熱膨張率 $\\alpha=\\frac1V(\\partial V/\\partial T)_P$ が\n\\[ \\alpha=\\frac{1}{\\kappa V}\\sum_n\\gamma_nC_n \\]\n（$C_n$ はモード $n$ の熱容量）となることを示せ．\n\\item モードが2種類だけあるとする：角振動数 $\\omega_1$，$\\gamma_1=-1$ のモードが $M$ 個，角振動数 $\\omega_2=5\\omega_1$，$\\gamma_2=+2$ のモードが $M$ 個．低温極限と高温極限で $\\alpha$ の符号を求めよ．\n\\item $\\alpha$ の符号が変わる温度 $T^*$ を $\\hbar\\omega_1/k_B$ の何倍か数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) 低温で $\\alpha<0$，高温で $\\alpha>0$（$\\alpha\\to Mk_B/(\\kappa V)$）．\n(3) $k_BT^*\\approx1.64\\,\\hbar\\omega_1$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $dG=-SdT+VdP$ の Maxwell 関係 $(\\partial V/\\partial T)_P=-(\\partial S/\\partial P)_T=-(\\partial S/\\partial V)_T(\\partial V/\\partial P)_T$ と $(\\partial V/\\partial P)_T=-V/\\kappa$ より $\\alpha\\kappa=(\\partial S/\\partial V)_T$．\n各モードのエントロピーは $x_n=\\hbar\\omega_n/k_BT$ のみの関数 $S_n=k_Bs(x_n)$．したがって\n\\[ \\left(\\frac{\\partial S_n}{\\partial V}\\right)_T=k_Bs'(x_n)\\frac{x_n}{\\omega_n}\\frac{\\partial\\omega_n}{\\partial V}=-\\frac{\\gamma_n}{V}k_Bx_ns'(x_n), \\]\n\\[ C_n=T\\left(\\frac{\\partial S_n}{\\partial T}\\right)_V=-k_Bx_ns'(x_n). \\]\nよって $(\\partial S/\\partial V)_T=\\frac1V\\sum_n\\gamma_nC_n$ で，$\\alpha=\\frac{1}{\\kappa V}\\sum_n\\gamma_nC_n$．\n(2) Einstein 型の熱容量 $C(x)=k_B\\dfrac{x^2e^x}{(e^x-1)^2}$．$x_1=\\hbar\\omega_1/k_BT$ として\n\\[ \\alpha\\kappa V=Mk_B\\left[-c(x_1)+2c(5x_1)\\right],\\quad c(x)=\\frac{x^2e^x}{(e^x-1)^2}. \\]\n低温（$x_1\\gg1$）では $c(x)\\simeq x^2e^{-x}$ で，$c(5x_1)/c(x_1)\\simeq25e^{-4x_1}\\to0$．低振動数の $\\gamma<0$ モードが支配し $\\alpha<0$（負の熱膨張）．高温では $c\\to1$ で $\\alpha\\kappa V\\to Mk_B(-1+2)>0$．\n(3) $-c(x)+2c(5x)=0$ を数値的に解くと $x_1^*=0.6107$，すなわち\n\\[ k_BT^*=\\frac{\\hbar\\omega_1}{0.6107}\\approx1.64\\,\\hbar\\omega_1. \\]\nこれより低温で固体は加熱により収縮する．"
+   }
+  ],
+  "idea": {
+   "tex": "Grüneisenの関係をモードごとに一般化し，負のγをもつ低振動数モードが低温で熱膨張を負にし，ある温度で符号反転することを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Grüneisen",
+   "熱膨張",
+   "負の熱膨張",
+   "Maxwell関係式",
+   "Einstein模型",
+   "フォノン"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-122",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 3,
+  "minutes": 30,
+  "theme": "絞り膨張と自由膨張の冷却比較",
+  "topic": "絞り膨張と自由膨張の冷却比較",
+  "statement": {
+   "tex": "$N$ 個の単原子分子からなる van der Waals 気体\n\\[ P=\\frac{NkT}{V-Nb}-\\frac{aN^2}{V^2},\\qquad E=\\frac32NkT-\\frac{aN^2}{V} \\]\nを考える（$a,b>0$）．以下では数密度 $n=N/V$ について一次の精度で計算せよ．\n\\begin{enumerate}\n\\item 1分子あたりのエンタルピー $h=(E+PV)/N$ を，温度 $T$ と圧力 $P$ の関数として $n$ の一次まで（すなわち $P$ の一次まで）求めよ．\n\\item 温度 $T_1$，圧力 $P_1$（数密度 $n_1\\simeq P_1/kT_1$）の気体を多孔質栓を通して圧力がほぼ $0$ の領域へ定常的に絞り膨張させる．温度変化 $\\Delta T_{\\rm th}$ を $n_1,T_1,a,b,k$ で表し，冷却が起こる条件を求めよ．\n\\item 同じ初期状態の気体を，断熱容器内で真空へ自由膨張させ体積を無限大にする．温度変化 $\\Delta T_{\\rm J}$ を求め，(2) と比較せよ．特に $T_1\\to0$ 側（ただし一次近似の範囲内）で両者の冷却量の比 $\\Delta T_{\\rm th}/\\Delta T_{\\rm J}$ はいくらか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $h=\\dfrac52kT+P\\left(b-\\dfrac{2a}{kT}\\right)$　(2) $\\Delta T_{\\rm th}=\\dfrac{2n_1}{5}\\left(bT_1-\\dfrac{2a}{k}\\right)$，冷却条件 $T_1<\\dfrac{2a}{kb}$　(3) $\\Delta T_{\\rm J}=-\\dfrac{2an_1}{3k}$（常に冷却），比は $\\dfrac65$（$T_1\\to0$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $V-Nb=V(1-nb)$ より $PV\\simeq NkT(1+nb)-aNn$．よって\n\\[ h=\\frac{E+PV}{N}=\\frac32kT-an+kT+nbkT-an=\\frac52kT+n(bkT-2a). \\]\n一次の精度で $n=P/kT$ とおいてよいので\n\\[ h(T,P)=\\frac52kT+P\\left(b-\\frac{2a}{kT}\\right). \\]\n（$\\mu_{\\rm JT}=-(\\partial h/\\partial P)_T/(\\partial h/\\partial T)_P\\simeq\\frac{2}{5k}\\left(\\frac{2a}{kT}-b\\right)$ となり，逆転温度 $2a/kb$ を再現する．）\n\n(2) 絞り膨張では $h$ が保存される（押し込む仕事 $P_1V_1$ と押し出す仕事 $P_2V_2$ の差が内部エネルギー変化に等しい）．終状態 $P_2\\to0$ では $h=\\frac52kT_2$ なので\n\\[ \\frac52kT_2=\\frac52kT_1+P_1\\left(b-\\frac{2a}{kT_1}\\right)\\ \\Rightarrow\\ \\Delta T_{\\rm th}=\\frac{2P_1}{5k}\\left(b-\\frac{2a}{kT_1}\\right)=\\frac{2n_1}{5}\\left(bT_1-\\frac{2a}{k}\\right). \\]\n冷却（$\\Delta T_{\\rm th}<0$）は $T_1<T_{\\rm inv}=2a/(kb)$ のとき．\n\n(3) 自由膨張では $E$ が保存される．$V\\to\\infty$ で $E=\\frac32NkT_2$ だから\n\\[ \\frac32NkT_2=\\frac32NkT_1-aNn_1\\ \\Rightarrow\\ \\Delta T_{\\rm J}=-\\frac{2an_1}{3k}<0. \\]\nこれは $b$ によらず常に冷却である（排除体積は内部エネルギーに入らない）．比較すると\n\\[ \\frac{\\Delta T_{\\rm th}}{\\Delta T_{\\rm J}}=\\frac{\\frac{2n_1}{5}\\left(\\frac{2a}{k}-bT_1\\right)}{\\frac{2an_1}{3k}}=\\frac65\\left(1-\\frac{T_1}{T_{\\rm inv}}\\right). \\]\n$T_1\\ll T_{\\rm inv}$ では比は $6/5$ となり，絞り膨張の方が自由膨張より大きく冷える．これは絞り膨張では引力ポテンシャル $-an$ に加え，流れの仕事 $PV$ の中の $-an$ も熱運動から奪われる一方，冷却を受け止める比熱が $\\frac52k$ と大きいことの兼ね合い（$2\\cdot\\frac{2}{5}=\\frac45$ 対 $\\frac23$）による．逆に $T_1=\\frac16T_{\\rm inv}$ では等しく，$T_1>T_{\\rm inv}$ では絞り膨張は加熱に転じる．"
+   }
+  ],
+  "idea": {
+   "tex": "エンタルピー保存と内部エネルギー保存の違いを低密度展開で定量比較し，低温では絞り膨張の方が6/5倍よく冷えることを見出す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ジュール・トムソン効果",
+   "自由膨張",
+   "van der Waals気体",
+   "エンタルピー",
+   "逆転温度"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-123",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 3,
+  "minutes": 30,
+  "theme": "キュリー＝ワイス常磁性体の断熱消磁",
+  "topic": "キュリー＝ワイス常磁性体の断熱消磁",
+  "statement": {
+   "tex": "常磁性体の状態方程式が $M=\\dfrac{AH}{T-T_0}$（$A>0$，$T>T_0$ で有効）で与えられ，磁化に対する仕事を $dW=H\\,dM$ とする．磁化一定の熱容量は $C_M(T)=D/T^2$（$D>0$ は定数）であるとする．\n\\begin{enumerate}\n\\item 温度 $T$ を保ったまま磁化を $0$ から $M$ まで増やす．外部がした仕事 $W$，系が吸収した熱 $Q$，内部エネルギー変化 $\\Delta E$ を求めよ．\n\\item 温度 $T_i$，磁場 $H_i$ の状態から断熱可逆的に磁場を $0$ まで下げたときの終温度 $T_f$ を求めよ．\n\\item 状態方程式の有効範囲 $T_f>T_0$ を保つために許される $H_i$ の上限を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $W=\\dfrac{(T-T_0)M^2}{2A}$，$Q=-\\dfrac{TM^2}{2A}$，$\\Delta E=-\\dfrac{T_0M^2}{2A}$ (2) $\\dfrac1{T_f^2}=\\dfrac1{T_i^2}+\\dfrac{AH_i^2}{D(T_i-T_0)^2}$ (3) $H_i<(T_i-T_0)\\sqrt{\\dfrac DA\\left(\\dfrac1{T_0^2}-\\dfrac1{T_i^2}\\right)}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$dE=T\\,dS+H\\,dM$，$dF=-S\\,dT+H\\,dM$．$H=M(T-T_0)/A$．\nマクスウェル関係：$(\\partial S/\\partial M)_T=-(\\partial H/\\partial T)_M=-M/A$．\n$(\\partial E/\\partial M)_T=T(\\partial S/\\partial M)_T+H=-\\dfrac{TM}A+\\dfrac{M(T-T_0)}A=-\\dfrac{T_0M}{A}$．\n$(\\partial E/\\partial M)_T$ は $T$ に依らないので $(\\partial C_M/\\partial M)_T=\\partial_T(\\partial E/\\partial M)_T=0$，すなわち $C_M$ は $M$ に依らず（仮定 $C_M=D/T^2$ と整合），\n\\[ E=E_0(T)-\\frac{T_0M^2}{2A},\\qquad S=S_0(T)-\\frac{M^2}{2A},\\quad S_0(T)=\\int\\frac{C_M}{T}dT=-\\frac{D}{2T^2}. \\]\n\n(1) $W=\\int_0^MH\\,dM=\\dfrac{(T-T_0)M^2}{2A}$，$Q=T\\Delta S=-\\dfrac{TM^2}{2A}$（熱を放出），$\\Delta E=Q+W=-\\dfrac{T_0M^2}{2A}$．$T_0>0$（強磁性的相互作用）のときは磁化によって内部エネルギーが下がる点がキュリー常磁性体（$T_0=0$，$\\Delta E=0$）との違いである．\n\n(2) 始状態の磁化は $M_i=AH_i/(T_i-T_0)$，終状態は $M=0$．$S$ 一定より\n\\[ -\\frac{D}{2T_f^2}=-\\frac{D}{2T_i^2}-\\frac{M_i^2}{2A}\\ \\Rightarrow\\ \\frac1{T_f^2}=\\frac1{T_i^2}+\\frac{AH_i^2}{D(T_i-T_0)^2}. \\]\n(3) $T_f>T_0$ すなわち $1/T_f^2<1/T_0^2$ を要求すると $\\dfrac{AH_i^2}{D(T_i-T_0)^2}<\\dfrac1{T_0^2}-\\dfrac1{T_i^2}$．よって $H_i<(T_i-T_0)\\sqrt{\\frac DA\\left(\\frac1{T_0^2}-\\frac1{T_i^2}\\right)}$．これ以上強く磁化しておくと，消磁で $T_0$ 付近まで冷えて平均場の状態方程式が破綻する（秩序化が起こる）ことを意味する．"
+   }
+  ],
+  "idea": {
+   "tex": "Curie–Weiss則でもC_MはM非依存で，S=S_0(T)−M²/2A により断熱消磁の到達温度とキュリー＝ワイス温度による限界が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "常磁性",
+   "キュリー＝ワイス則",
+   "断熱消磁",
+   "マクスウェルの関係"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-124",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 3,
+  "minutes": 30,
+  "theme": "応答関数から状態方程式を再構成し比熱差を求める",
+  "topic": "応答関数から状態方程式を再構成し比熱差を求める",
+  "statement": {
+   "tex": "表面に吸着した $N$ 個の極性分子からなる層の全双極子モーメント $P$ を，表面に垂直な電場 $E$ と温度 $T$ の関数として求めたい．実験から次の2つの応答関数が得られた（$a,b,c$ は正の定数）．\n\\[ \\left(\\frac{\\partial P}{\\partial E}\\right)_T=N\\left(a+\\frac{b}{T}\\right),\\qquad \\left(\\frac{\\partial T}{\\partial E}\\right)_P=\\frac{aT^2+bT}{bE+c}. \\]\nまた $E=0$，$T=T_0$ で $P=P_0$ であり，$E=0$ のまま $T\\to\\infty$ とすると $P\\to0$ になる．この系の仕事は $dW=E\\,dP$（系がされる仕事）とする．\n\\begin{enumerate}\n\\item $(\\partial P/\\partial T)_E$ を求めよ．\n\\item $P(T,E)$ を求め，$c$ を $P_0,T_0,N$ で表せ．\n\\item 定電場比熱 $C_E$ と定分極比熱 $C_P$ の差 $C_E-C_P=T\\left(\\frac{\\partial P}{\\partial T}\\right)_E^2\\Big/\\left(\\frac{\\partial P}{\\partial E}\\right)_T$ を導き，具体的に計算せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\left(\\frac{\\partial P}{\\partial T}\\right)_E=-\\frac{N(bE+c)}{T^2}$．　(2) $P=N\\left(a+\\frac bT\\right)E+\\frac{Nc}{T}$，$c=\\frac{P_0T_0}{N}$．　(3) $C_E-C_P=\\frac{N(bE+c)^2}{T^2(aT+b)}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 循環関係 $\\left(\\frac{\\partial P}{\\partial T}\\right)_E=-\\left(\\frac{\\partial P}{\\partial E}\\right)_T\\Big/\\left(\\frac{\\partial T}{\\partial E}\\right)_P$ より\n\\[ \\left(\\frac{\\partial P}{\\partial T}\\right)_E=-N\\frac{aT+b}{T}\\cdot\\frac{bE+c}{T(aT+b)}=-\\frac{N(bE+c)}{T^2}. \\]\n(2) 第1式を $E$ で積分：$P=N\\left(a+\\frac bT\\right)E+g(T)$．$T$ で微分して (1) と比べると $-\\frac{NbE}{T^2}+g'(T)=-\\frac{N(bE+c)}{T^2}$，$g'(T)=-\\frac{Nc}{T^2}$，$g=\\frac{Nc}{T}+g_0$．\n（なお，与えられた2式が同じ関数 $P$ から来るための可積分条件 $\\partial_T(\\partial_EP)=\\partial_E(\\partial_TP)=-Nb/T^2$ が満たされていることも確かめられる．）\n条件 $P(T_0,0)=P_0$：$\\frac{Nc}{T_0}+g_0=P_0$．$E=0$，$T\\to\\infty$ で $P\\to0$ という条件から $g_0=0$，したがって $c=P_0T_0/N$．\n\\[ P(T,E)=N\\left(a+\\frac bT\\right)E+\\frac{P_0T_0}{T}. \\]\n(3) $dU=TdS+EdP$．$S(T,E)$ として $TdS=C_EdT+T\\left(\\frac{\\partial S}{\\partial E}\\right)_TdE$．$G=U-TS-EP$ から $dG=-SdT-PdE$，マクスウェル関係 $\\left(\\frac{\\partial S}{\\partial E}\\right)_T=\\left(\\frac{\\partial P}{\\partial T}\\right)_E$．$P$ 一定では $dE=-\\frac{(\\partial P/\\partial T)_E}{(\\partial P/\\partial E)_T}dT$ なので\n\\[ C_P=C_E-T\\frac{(\\partial P/\\partial T)_E^2}{(\\partial P/\\partial E)_T}. \\]\n代入すると\n\\[ C_E-C_P=T\\frac{N^2(bE+c)^2/T^4}{N(aT+b)/T}=\\frac{N(bE+c)^2}{T^2(aT+b)}>0. \\]"
+   }
+  ],
+  "idea": {
+   "tex": "2つの応答関数は循環関係で第3の偏微分を与え，それを積分すると状態方程式が積分定数を除いて再構成できる．同じ偏微分が比熱差も決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "状態方程式",
+   "応答関数",
+   "偏微分の循環関係",
+   "マクスウェル関係式",
+   "比熱差",
+   "誘電体"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-125",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 3,
+  "minutes": 30,
+  "theme": "U(P,V)から断熱線と温度を構成",
+  "topic": "U(P,V)から断熱線と温度を構成",
+  "statement": {
+   "tex": "ある流体系の内部エネルギーが $U=AP^2V$（$A>0$ は定数）で与えられる．\n\\begin{enumerate}\n\\item 準静的断熱過程の曲線を $P$-$V$ 平面上で $g(P,V)=$一定 の形で求めよ．\n\\item さらにエントロピーが $S=\\sigma\\ln\\left[(1+AP)^2V/V_0\\right]$（$\\sigma,V_0$ は定数）であることが分かった．温度 $T(P,V)$ を求め，$dU=T\\,dS-P\\,dV$ と矛盾しないことを確かめよ．\n\\item 定積熱容量 $C_V$ を $P$ の関数として求め，$AP\\gg1$ での値を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(1+AP)\\sqrt V=$一定　(2) $T=\\dfrac{PV(1+AP)}{\\sigma}$　(3) $C_V=\\dfrac{2AP\\sigma}{1+2AP}$，$AP\\gg1$ で $C_V\\to\\sigma$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 断熱では $dU=-P\\,dV$．$dU=2APV\\,dP+AP^2\\,dV$ より $2APV\\,dP=-(AP^2+P)dV$，\n\\[ \\frac{2A\\,dP}{1+AP}=-\\frac{dV}{V}\\ \\Rightarrow\\ 2\\ln(1+AP)+\\ln V=\\text{const}\\ \\Rightarrow\\ (1+AP)\\sqrt V=\\text{const}. \\]\n(2) $S$ は (1) の不変量 $(1+AP)^2V$ の関数なので断熱線上で一定．$V$ 一定で $T=(\\partial U/\\partial S)_V=(\\partial U/\\partial P)_V/(\\partial S/\\partial P)_V=\\dfrac{2APV}{2A\\sigma/(1+AP)}=\\dfrac{PV(1+AP)}{\\sigma}$．\n検証：$P$ 一定での $V$ 微分で $(\\partial U/\\partial V)_P=AP^2$，一方 $T(\\partial S/\\partial V)_P-P=\\dfrac{PV(1+AP)}{\\sigma}\\cdot\\dfrac{\\sigma}{V}-P=AP^2$．一致．\n(3) $V$ 一定で $(\\partial T/\\partial P)_V=V(1+2AP)/\\sigma$，$(\\partial U/\\partial P)_V=2APV$ より\n\\[ C_V=\\frac{2APV}{V(1+2AP)/\\sigma}=\\frac{2AP\\sigma}{1+2AP}. \\]\n$AP\\gg1$ で $C_V\\to\\sigma$．このとき $T\\simeq AP^2V/\\sigma=U/\\sigma$ で，$U=\\sigma T$ と整合する．"
+   }
+  ],
+  "idea": {
+   "tex": "断熱線は U(P,V) だけから決まるが，温度は S をどの断熱線の関数にとるかで決まる．与えられた S から T を構成し整合性を確認する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "断熱過程",
+   "積分因子",
+   "温度の定義",
+   "熱容量",
+   "熱力学の一般関係"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-126",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 3,
+  "minutes": 25,
+  "theme": "自発分極層の状態方程式と電気熱量効果",
+  "topic": "自発分極層の状態方程式と電気熱量効果",
+  "statement": {
+   "tex": "表面に吸着した $N$ 個の極性分子が双極子層をつくり，表面に垂直な外部電場 $E$ のもとで全双極子モーメント $\\mathcal P$ をもつ．系への仕事は $E\\,d\\mathcal P$ とする．測定から\n\\[ \\left(\\frac{\\partial\\mathcal P}{\\partial E}\\right)_T=N\\left(a+\\frac bT\\right),\\qquad \\left(\\frac{\\partial\\mathcal P}{\\partial T}\\right)_E=-N\\left(c+\\frac{bE}{T^2}\\right) \\]\n（$a,b,c>0$ は定数）が得られ，$T=T_0,\\ E=0$ で $\\mathcal P=\\mathcal P_0$ であった．\n\\begin{enumerate}\n\\item 2つの応答関数が両立することを確かめ，$\\mathcal P(T,E)$ を求めよ．\n\\item 温度 $T$ を保って電場を $0$ から $E$ まで準静的にかけるときのエントロピー変化 $\\Delta S$ を求めよ．\n\\item 断熱的に弱い電場 $E$ をかけたときの温度変化 $\\Delta T$ を $E$ の1次まで求めよ．$E$ 一定の熱容量を $C_E$ とする．温度は上がるか下がるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathcal P=\\mathcal P_0+N\\left[aE+\\dfrac{bE}{T}-c(T-T_0)\\right]$　(2) $\\Delta S=-N\\left(cE+\\dfrac{bE^2}{2T^2}\\right)$　(3) $\\Delta T\\simeq\\dfrac{NcT}{C_E}E>0$（上がる）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 両立条件は $\\partial_T(\\partial_E\\mathcal P)=\\partial_E(\\partial_T\\mathcal P)$：左辺 $=-Nb/T^2$，右辺 $=-Nb/T^2$ で一致．第1式を $E$ で積分し $\\mathcal P=N(aE+bE/T)+h(T)$，第2式と比べて $h'(T)=-Nc$．条件 $\\mathcal P(T_0,0)=\\mathcal P_0$ から\n\\[ \\mathcal P=\\mathcal P_0+N\\left[aE+\\frac{bE}{T}-c(T-T_0)\\right]. \\]\n(2) $G=U-TS-E\\mathcal P$ について $dG=-S\\,dT-\\mathcal P\\,dE$ なので $(\\partial S/\\partial E)_T=(\\partial\\mathcal P/\\partial T)_E$．\n\\[ \\Delta S=\\int_0^E-N\\left(c+\\frac{bE'}{T^2}\\right)dE'=-N\\left(cE+\\frac{bE^2}{2T^2}\\right). \\]\n(3) $S$ 一定で $dT=-\\dfrac{(\\partial S/\\partial E)_T}{(\\partial S/\\partial T)_E}dE=\\dfrac{T}{C_E}N\\left(c+\\dfrac{bE}{T^2}\\right)dE$．1次まで $\\Delta T\\simeq NcTE/C_E>0$．自発分極が温度とともに減る（$c>0$）ことが，電場で分極をそろえると秩序が増えてエントロピーが下がることと表裏一体で，断熱では格子が温まる（電気熱量効果）．"
+   }
+  ],
+  "idea": {
+   "tex": "応答関数を積分して状態方程式を得て，マクスウェル関係 (∂S/∂E)_T = (∂P/∂T)_E から等温・断熱の電場印加の熱効果を読む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "マクスウェル関係",
+   "誘電体",
+   "電気熱量効果",
+   "完全微分",
+   "応答関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-127",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ゴム状棒の可逆断熱伸長と急な解放",
+  "topic": "ゴム状棒の可逆断熱伸長と急な解放",
+  "statement": {
+   "tex": "弾性棒の張力と内部エネルギーが，$x=L-L_0$ として\n\\[ F=(a+bT)x,\\qquad U=cT^4+\\frac a2x^2 \\]\nで与えられる（$a,b,c,L_0>0$ は定数，仕事は $F\\,dL$）．\n\\begin{enumerate}\n\\item この $F$ と $U$ が熱力学的に両立することを示し，エントロピー $S(T,L)$ を求めよ．\n\\item 温度 $T_i$，長さ $L_0$ の棒を，準静的かつ断熱的に $2L_0$ まで伸ばす．最終温度を求めよ．\n\\item 温度 $T_i$ で等温的に $2L_0$ まで伸ばした棒の一端を，断熱した状態で突然はなす．棒は自由に縮んで $L_0$ に戻り（外部への仕事なし），やがて平衡になる．最終温度を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $S=\\dfrac43cT^3-\\dfrac b2x^2+$const　(2) $T_f=\\left(T_i^3+\\dfrac{3bL_0^2}{8c}\\right)^{1/3}$　(3) $T_f'=\\left(T_i^4+\\dfrac{aL_0^2}{2c}\\right)^{1/4}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $dA=-S\\,dT+F\\,dL$（$A=U-TS$）から $(\\partial S/\\partial L)_T=-(\\partial F/\\partial T)_L=-bx$，エネルギー方程式 $(\\partial U/\\partial L)_T=F-T(\\partial F/\\partial T)_L=(a+bT)x-bTx=ax$ は与えられた $U$ と一致し，両立する．$C_L=(\\partial U/\\partial T)_L=4cT^3$ より $(\\partial S/\\partial T)_L=4cT^2$．積分して\n\\[ S=\\frac43cT^3-\\frac b2x^2+\\text{const}. \\]\n(2) $S$ 一定：$\\frac43cT_i^3=\\frac43cT_f^3-\\frac b2L_0^2$ より $T_f^3=T_i^3+\\dfrac{3bL_0^2}{8c}$．断熱伸長で温度が上がる（エントロピー弾性）．\n(3) 解放過程は断熱・仕事なしなので $U$ が保存：$cT_i^4+\\frac a2L_0^2=cT_f'^4$．よって $T_f'=\\left(T_i^4+\\dfrac{aL_0^2}{2c}\\right)^{1/4}$．等温伸長で棒に蓄えられた内部エネルギー $aL_0^2/2$（エネルギー弾性部分）が熱に変わる．エントロピー変化は $\\frac43c(T_f'^3-T_i^3)+\\frac b2L_0^2>0$ で不可逆．"
+   }
+  ],
+  "idea": {
+   "tex": "F と U の両立をエネルギー方程式で確かめて S を構成し，可逆断熱（S保存）と自由収縮（U保存）を対比する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "弾性体",
+   "エントロピー弾性",
+   "断熱過程",
+   "不可逆過程",
+   "エネルギー方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-128",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 3,
+  "minutes": 30,
+  "theme": "指数型状態方程式の流体のエネルギーと自由膨張",
+  "topic": "指数型状態方程式の流体のエネルギーと自由膨張",
+  "statement": {
+   "tex": "ある流体の状態方程式が近似的に\n\\[ V(T,P)=V_1\\exp\\left(\\frac T{T_1}-\\frac P{P_1}\\right) \\]\nで表され（$V_1,T_1,P_1$ は定数），定積熱容量は $C_V=DT^3$ である．\n\\begin{enumerate}\n\\item エントロピー $S(T,V)$ と定圧熱容量 $C_P(T,V)$ を求めよ．\n\\item 内部エネルギー $U(T,V)$ を求め，$(\\partial U/\\partial V)_T$ が温度によらないことを示せ．\n\\item この流体を体積 $V_a$ から $V_b$ へ断熱自由膨張させたときの，初温 $T_i$ と終温 $T_f$ の関係式を書け．$V_1<V_a<V_b$ のとき温度は上がるか下がるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $S=\\frac D3T^3+\\dfrac{P_1}{T_1}V+$const，$C_P=DT^3+\\dfrac{P_1TV}{T_1^2}$　(2) $U=\\frac D4T^4+P_1V\\left(\\ln\\frac V{V_1}-1\\right)+$const，$(\\partial U/\\partial V)_T=P_1\\ln\\frac V{V_1}$　(3) $\\frac D4(T_f^4-T_i^4)=-P_1\\left[V\\left(\\ln\\frac V{V_1}-1\\right)\\right]_{V_a}^{V_b}$，温度は下がる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "応答関数：$\\alpha=\\frac1V(\\partial V/\\partial T)_P=1/T_1$，$\\kappa_T=-\\frac1V(\\partial V/\\partial P)_T=1/P_1$．状態方程式は $P=P_1\\left(\\frac T{T_1}-\\ln\\frac V{V_1}\\right)$．\n(1) $(\\partial S/\\partial V)_T=(\\partial P/\\partial T)_V=\\alpha/\\kappa_T=P_1/T_1$，$(\\partial S/\\partial T)_V=DT^2$．積分して $S=\\frac D3T^3+\\frac{P_1}{T_1}V+$const．$C_P=C_V+TV\\alpha^2/\\kappa_T=DT^3+P_1TV/T_1^2$．\n(2) $(\\partial U/\\partial V)_T=T(\\partial P/\\partial T)_V-P=\\frac{P_1T}{T_1}-P_1\\left(\\frac T{T_1}-\\ln\\frac V{V_1}\\right)=P_1\\ln\\frac V{V_1}$（$T$ によらない）．$(\\partial U/\\partial T)_V=DT^3$ と合わせ\n\\[ U=\\frac D4T^4+P_1V\\left(\\ln\\frac V{V_1}-1\\right)+\\text{const}. \\]\n(3) 自由膨張は $U$ 保存なので $\\frac D4(T_f^4-T_i^4)=-P_1\\left[V(\\ln\\frac V{V_1}-1)\\right]_{V_a}^{V_b}=-P_1\\int_{V_a}^{V_b}\\ln\\frac V{V_1}dV$．$V>V_1$ では被積分関数が正なので右辺 $<0$，$T_f<T_i$（冷える）．"
+   }
+  ],
+  "idea": {
+   "tex": "α と κ_T が定数の状態方程式から，エネルギー方程式で (∂U/∂V)_T を求めると温度に依らない「内部圧」が現れ，自由膨張の温度変化が閉じた形になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "状態方程式",
+   "マクスウェル関係",
+   "エネルギー方程式",
+   "定圧熱容量",
+   "自由膨張"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-129",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 3,
+  "minutes": 30,
+  "theme": "弱相互作用ボース気体の断熱圧縮率と第三法則",
+  "topic": "弱相互作用ボース気体の断熱圧縮率と第三法則",
+  "statement": {
+   "tex": "粒子数一定の弱く斥力相互作用するボース気体のエントロピーと等温圧縮率が\n\\[ S(T,V)=\\frac52aT^{3/2}V,\\qquad \\kappa_T=\\frac{V^2}{2c} \\]\nで与えられる（$a,c>0$ は定数）．低温・大体積の極限で $P\\to0$，$U/V\\to0$ とする．\n\\begin{enumerate}\n\\item 状態方程式 $P(T,V)$ と内部エネルギー $U(T,V)$ を求めよ．\n\\item $C_P-C_V$ を求め，低温での温度依存性を答えよ．\n\\item 断熱圧縮率 $\\kappa_S$ を求め，$T\\to0$ の極限値を答えよ．また，このモデルが熱力学第三法則と矛盾しないか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P=aT^{5/2}+\\dfrac c{V^2}$，$U=\\frac32aT^{5/2}V+\\dfrac cV$　(2) $C_P-C_V=\\dfrac{25a^2T^4V^3}{8c}\\propto T^4$　(3) $\\kappa_S=\\dfrac{3V^2}{6c+5aT^{5/2}V^2}\\to\\dfrac{V^2}{2c}$；$S\\to0$，$C_V\\to0$，$\\alpha\\to0$ なので矛盾しない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(\\partial P/\\partial T)_V=(\\partial S/\\partial V)_T=\\frac52aT^{3/2}$，$(\\partial P/\\partial V)_T=-1/(V\\kappa_T)=-2c/V^3$．積分し $P\\to0$ の条件から $P=aT^{5/2}+c/V^2$．エネルギー方程式 $(\\partial U/\\partial V)_T=T(\\partial P/\\partial T)_V-P=\\frac32aT^{5/2}-c/V^2$，$C_V=T(\\partial S/\\partial T)_V=\\frac{15}4aT^{3/2}V=(\\partial U/\\partial T)_V$ と合わせ，$U/V\\to0$ から $U=\\frac32aT^{5/2}V+c/V$．\n(2) $\\alpha=\\kappa_T(\\partial P/\\partial T)_V=\\frac{V^2}{2c}\\cdot\\frac52aT^{3/2}$．\n\\[ C_P-C_V=\\frac{TV\\alpha^2}{\\kappa_T}=TV\\cdot\\frac{V^2}{2c}\\left(\\frac52aT^{3/2}\\right)^2=\\frac{25a^2T^4V^3}{8c}\\propto T^4. \\]\n$C_V\\propto T^{3/2}$ よりずっと速く消える．\n(3) $\\kappa_S=\\kappa_TC_V/C_P$．$C_V=\\frac{15}4aT^{3/2}V$ を代入して\n\\[ \\kappa_S=\\frac{V^2}{2c}\\cdot\\frac{\\frac{15}4aT^{3/2}V}{\\frac{15}4aT^{3/2}V+\\frac{25a^2T^4V^3}{8c}}=\\frac{3V^2}{6c+5aT^{5/2}V^2}\\ \\xrightarrow{T\\to0}\\ \\frac{V^2}{2c}. \\]\n$T\\to0$ で $\\kappa_S\\to\\kappa_T$ となり，相互作用 $c$ による有限の圧縮率（有限の音速）が残る．また $S\\propto T^{3/2}\\to0$（$V$ によらず一定値 $0$），$C_V\\to0$，$\\alpha\\to0$ で，第三法則と矛盾しない．"
+   }
+  ],
+  "idea": {
+   "tex": "S と κ_T から状態方程式と U を復元し，C_P − C_V = TVα²/κ_T が T^4 で消えて κ_S→κ_T となることを見る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $P$：aT^(5/2)+c/V^2 ; $U$：(3/2)aT^(5/2)V+c/V\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "第三法則",
+   "断熱圧縮率",
+   "定圧熱容量",
+   "ボース気体",
+   "エネルギー方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-130",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 3,
+  "minutes": 30,
+  "theme": "C_Vの体積依存性",
+  "topic": "C_Vの体積依存性",
+  "statement": {
+   "tex": "熱力学関係式 $(\\partial C_V/\\partial V)_T=T(\\partial^2P/\\partial T^2)_V$ を用いて次に答えよ．\n\\begin{enumerate}\n\\item 定積熱容量 $C_V$ が体積によらず温度だけの関数となるような，最も一般的な状態方程式 $P(T,V)$ の形を求めよ．\n\\item ディーテリチ気体 $\\displaystyle P=\\frac{Nk_BT}{V-Nb}\\exp\\!\\left(-\\frac{aN}{Vk_BT}\\right)$ に対し，$V\\to\\infty$ で理想気体の値 $C_V^{(0)}(T)$ に近づくとして，$C_V(T,V)$ の補正の主要項を $1/V$ の最低次で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P=Tf(V)+g(V)$（$f,g$ は任意関数）．\n(2) $C_V\\simeq C_V^{(0)}(T)-\\dfrac{N^3a^2}{2k_BT^2V^2}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "まず関係式の導出：$dF=-S\\,dT-P\\,dV$ より $(\\partial S/\\partial V)_T=(\\partial P/\\partial T)_V$．$C_V=T(\\partial S/\\partial T)_V$ を $V$ で微分して $(\\partial C_V/\\partial V)_T=T\\partial^2 S/\\partial V\\partial T=T(\\partial^2P/\\partial T^2)_V$．\n\n(1) $C_V$ が $V$ によらない $\\Leftrightarrow$ $\\partial^2P/\\partial T^2=0$ $\\Leftrightarrow$ $P=Tf(V)+g(V)$．ファン・デル・ワールス気体（$f=Nk_B/(V-Nb)$，$g=-aN^2/V^2$）はこれに含まれる．\n\n(2) $x=1/V$ とおき $P$ を $x$ で展開する．指数を展開すると\n\\[ P=Nk_BTx(1+Nbx+\\cdots)\\left[1-\\frac{aNx}{k_BT}+\\frac12\\left(\\frac{aNx}{k_BT}\\right)^2-\\cdots\\right]. \\]\n$T$ について1次以下の項は $\\partial^2/\\partial T^2$ で消える．$x^1$ の項 $Nk_BTx$ と $x^2$ の項 $N^2k_BTbx^2-aN^2x^2$ は $T$ について1次以下．最初に寄与するのは $x^3$ の項 $\\dfrac{N^3a^2x^3}{2k_BT}$ で，\n\\[ T\\frac{\\partial^2P}{\\partial T^2}=\\frac{N^3a^2}{k_BT^2V^3}+O(V^{-4}). \\]\n$V=\\infty$ から積分して\n\\[ C_V-C_V^{(0)}=\\int_\\infty^V\\frac{N^3a^2}{k_BT^2V'^3}dV'=-\\frac{N^3a^2}{2k_BT^2V^2}. \\]\nディーテリチ気体は (1) の形でないため $C_V$ が体積依存し，その効果は $a^2$ の2次から現れる．"
+   }
+  ],
+  "idea": {
+   "tex": "$C_V$ の体積依存性は状態方程式の温度に関する非線形性で決まり，ディーテリチ気体ではファン・デル・ワールス気体と違って引力の2次から補正が出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "状態方程式",
+   "熱容量",
+   "マクスウェル関係式",
+   "ディーテリチ気体"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-131",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 3,
+  "minutes": 30,
+  "theme": "3次の状態方程式とスピノーダル・共存曲線",
+  "topic": "3次の状態方程式とスピノーダル・共存曲線",
+  "statement": {
+   "tex": "流体の状態方程式が $P=k_BTn-\\dfrac b2n^2+\\dfrac c6n^3$（$b,c>0$ は定数，$n$ は数密度）で与えられるとする．\n\\begin{enumerate}\n\\item 臨界点 $(n_c,T_c,P_c)$ を求め，$n=n_c(1+\\delta)$，$t=(T-T_c)/T_c$ としたとき $P-P_c$ が $t$ と $\\delta$ の簡単な多項式で厳密に書けることを示せ．\n\\item $T<T_c$ のスピノーダル（$\\partial P/\\partial n=0$）の密度を厳密に求めよ．\n\\item $t\\to0^-$ で共存する2相の密度が $n_c(1\\pm\\delta_0)$，$\\delta_0\\simeq\\sqrt{3|t|}$ となることを示し，スピノーダルの幅との比を求めよ．また，同じ $|t|$ での等温圧縮率の臨界点直上（$n=n_c$）と共存曲線上の比を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $n_c=b/c$，$k_BT_c=b^2/(2c)$，$P_c=b^3/(6c^2)$；$P-P_c=P_c[3t(1+\\delta)+\\delta^3]$．\n(2) $n_{sp}=\\dfrac{b\\pm\\sqrt{b^2-2ck_BT}}{c}$，すなわち $\\delta_{sp}=\\pm\\sqrt{-t}$．\n(3) $\\delta_0/\\delta_{sp}=\\sqrt3$；$\\kappa_T(\\text{直上})/\\kappa_T(\\text{共存})\\to2$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\partial_nP=k_BT-bn+\\frac c2n^2=0$，$\\partial_n^2P=-b+cn=0$ より $n_c=b/c$，$k_BT_c=b^2/(2c)$．$P_c=\\frac{b^3}{2c^2}-\\frac{b^3}{2c^2}+\\frac{b^3}{6c^2}=\\frac{b^3}{6c^2}$．$P$ は $n$ の3次式で $n_c$ における2階微分が温度によらず0，3階微分は $c$ なので\n\\[ P=P_c+k_B(T-T_c)n+\\frac{c}{6}(n-n_c)^3=P_c\\left[1+3t(1+\\delta)+\\delta^3\\right] \\]\n（$k_BT_cn_c=3P_c$，$\\frac c6n_c^3=P_c$ を使った）．\n(2) $\\partial_\\delta P=P_c(3t+3\\delta^2)=0$ より $\\delta_{sp}=\\pm\\sqrt{-t}$，すなわち $n_{sp}=n_c(1\\pm\\sqrt{-t})=\\frac{b\\pm\\sqrt{b^2-2ck_BT}}{c}$．\n(3) 化学ポテンシャルは $d\\mu=dP/n$．主要次では $1/n\\simeq1/n_c$ として，$P$ の $\\delta$ 依存の奇関数部分 $3t\\delta+\\delta^3$ に対して等圧・等化学ポテンシャルの解は $\\pm\\delta_0$ で，$3t\\delta_0+\\delta_0^3=-(3t\\delta_0+\\delta_0^3)$ から $\\delta_0^2=-3t$．よって $\\delta_0/\\delta_{sp}=\\sqrt3$．\n$\\kappa_T=\\frac{1}{n\\,\\partial_nP}$．直上 $n=n_c$：$\\partial_\\delta P=3P_ct$．共存曲線上：$\\partial_\\delta P=P_c(3t+3\\delta_0^2)=P_c(3t-9t)=6P_c|t|$．同じ $|t|$ で比は $6/3=2$（平均場の振幅比）．"
+   }
+  ],
+  "idea": {
+   "tex": "3次の状態方程式では臨界点まわりの展開が厳密に有限項で終わり，共存とスピノーダルの幅の比 √3，圧縮率の振幅比 2 という平均場の普遍比が見える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "臨界点",
+   "スピノーダル",
+   "マクスウェル構成",
+   "平均場",
+   "振幅比"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-132",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 3,
+  "minutes": 30,
+  "theme": "オイラー関係式の破れと液滴の蒸気圧",
+  "topic": "オイラー関係式の破れと液滴の蒸気圧",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $G(T,P,N)$ が $N$ について1次同次であるとき $G=N\\mu$ となることを示せ．\n\\item 半径 $r$ の液滴（分子数 $N$，1分子あたりの体積 $v$ は一定）のギブズエネルギーを，表面張力 $\\gamma$ を用いて $G=Ng_0(T,P)+\\gamma\\cdot4\\pi r^2$ とモデル化する．$4\\pi r^2=cN^{2/3}$ となる定数 $c$ を $v$ で表し，液滴中の分子の化学ポテンシャル $\\mu=(\\partial G/\\partial N)_{T,P}$ を求めよ．$G-N\\mu$ はいくらか．\n\\item 液滴と，その周囲の理想気体の蒸気との平衡を考え，液滴の平衡蒸気圧 $P_r$ と平らな液面の飽和蒸気圧 $P_\\infty$ の比を求めよ．水（$\\gamma=0.072\\,\\mathrm{N/m}$，$v=3.0\\times10^{-29}\\,\\mathrm{m^3}$），$T=300\\,\\mathrm{K}$，$r=10\\,\\mathrm{nm}$ のとき数値も求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照） (2) $c=(36\\pi v^2)^{1/3}$，$\\mu=g_0+\\dfrac{2\\gamma v}{r}$，$G-N\\mu=\\tfrac13\\gamma\\cdot4\\pi r^2\\neq0$ (3) $P_r/P_\\infty=\\exp\\!\\left(\\dfrac{2\\gamma v}{rk_BT}\\right)\\approx1.11$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $G(T,P,\\lambda N)=\\lambda G(T,P,N)$ を $\\lambda$ で微分し $\\lambda=1$ とおくと $N(\\partial G/\\partial N)_{T,P}=G$．$dG=-SdT+VdP+\\mu dN$ より $(\\partial G/\\partial N)_{T,P}=\\mu$ なので $G=N\\mu$．\n\n(2) $\\tfrac43\\pi r^3=Nv$ から $r=(3Nv/4\\pi)^{1/3}$，$4\\pi r^2=4\\pi(3v/4\\pi)^{2/3}N^{2/3}=(36\\pi v^2)^{1/3}N^{2/3}$．\n\\[ \\mu=g_0+\\tfrac23\\gamma cN^{-1/3}=g_0+\\frac{2\\gamma}{3N}\\cdot4\\pi r^2=g_0+\\frac{2\\gamma}{3}\\cdot\\frac{3v}{r}=g_0+\\frac{2\\gamma v}{r}. \\]\n$G-N\\mu=\\gamma cN^{2/3}-\\tfrac23\\gamma cN^{2/3}=\\tfrac13\\gamma\\cdot4\\pi r^2$．表面項は $N^{2/3}$ に比例して示量的でないため，1次同次性が破れオイラー関係式 $G=N\\mu$ が成り立たない．\n\n(3) 平衡では蒸気の化学ポテンシャルと等しい：$\\mu_{\\rm gas}=\\mu^\\circ(T)+k_BT\\ln P$．平らな液面では $g_0=\\mu^\\circ+k_BT\\ln P_\\infty$．液滴では $g_0+2\\gamma v/r=\\mu^\\circ+k_BT\\ln P_r$．差をとり（$g_0$ の圧力依存は無視）\n\\[ \\ln\\frac{P_r}{P_\\infty}=\\frac{2\\gamma v}{rk_BT}\\quad(\\text{ケルビンの式}). \\]\n数値：$\\dfrac{2\\times0.072\\times3.0\\times10^{-29}}{10^{-8}\\times1.381\\times10^{-23}\\times300}=0.104$，$P_r/P_\\infty\\approx1.11$．小さな液滴ほど蒸発しやすく，過飽和なしに霧が生じにくい理由となる．"
+   }
+  ],
+  "idea": {
+   "tex": "G=Nμ は示量性（1次同次性）の帰結であり，表面項がある系では破れる．そのずれが化学ポテンシャルの上昇としてケルビンの式を与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ギブズエネルギー",
+   "オイラー関係式",
+   "表面張力",
+   "ケルビンの式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-133",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ディーテリチ気体の定積比熱の体積依存",
+  "topic": "ディーテリチ気体の定積比熱の体積依存",
+  "statement": {
+   "tex": "1モルの気体の状態方程式が，ディーテリチ型\n\\[p=\\frac{RT}{v-b}\\exp\\!\\left(-\\frac{a}{RTv}\\right)\\]\nで与えられるとする（$a,b>0$ は定数）．$v\\to\\infty$ の理想気体極限での定積モル比熱を $c_v^{0}(T)$ とする．\n\\begin{enumerate}\n\\item 一般の気体で，$c_v$ が体積によらない（温度だけの関数）ための必要十分条件を，$p(T,v)$ の形として述べよ．\n\\item ディーテリチ気体について $c_v(T,v)-c_v^{0}(T)$ を $a$ の2次まで（$b$ については厳密に）求めよ．符号にも注意せよ．\n\\item $\\left(\\partial u/\\partial v\\right)_T$ が厳密に $\\dfrac{a\\,p}{RTv}$ と書けることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(\\partial^2p/\\partial T^2)_v=0$，すなわち $p=Tf(v)+g(v)$ の形．　(2) $c_v-c_v^0=-\\dfrac{a^2}{RT^2}\\left[\\dfrac{1}{b^2}\\ln\\dfrac{v}{v-b}-\\dfrac1{bv}\\right]+O(a^3)$（負，$b\\to0$ で $-a^2/(2RT^2v^2)$）．　(3) 証明（解説参照）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $c_v=T(\\partial s/\\partial T)_v$ とマクスウェル関係 $(\\partial s/\\partial v)_T=(\\partial p/\\partial T)_v$ から\n\\[\\left(\\frac{\\partial c_v}{\\partial v}\\right)_T=T\\frac{\\partial^2 s}{\\partial T\\partial v}=T\\left(\\frac{\\partial^2p}{\\partial T^2}\\right)_v .\\]\nよって $c_v$ が $v$ によらない $\\iff(\\partial^2p/\\partial T^2)_v=0\\iff p=Tf(v)+g(v)$（ファン・デル・ワールス気体はこの形）．\n(2) $x=a/(RTv)$ として $e^{-x}=1-x+x^2/2-\\cdots$ より $p=\\frac{RT}{v-b}-\\frac{a}{v(v-b)}+\\frac{a^2}{2RTv^2(v-b)}+O(a^3)$．$T$ で2回微分すると第1・2項は消え $\\partial_T^2p=\\frac{a^2}{RT^3v^2(v-b)}+O(a^3)$．\n$c_v(T,v)-c_v^0=\\int_\\infty^v T\\partial_T^2p\\,dv'=-\\frac{a^2}{RT^2}\\int_v^\\infty\\frac{dv'}{v'^2(v'-b)}$．部分分数 $\\frac1{v'^2(v'-b)}=\\frac1{b^2}\\left(\\frac1{v'-b}-\\frac1{v'}\\right)-\\frac1{bv'^2}$ より積分は $\\frac1{b^2}\\ln\\frac v{v-b}-\\frac1{bv}$（正）．よって $c_v<c_v^0$．$b\\to0$ では $\\frac1{b^2}\\ln\\frac{v}{v-b}-\\frac{1}{bv}\\to\\frac1{2v^2}$．\n(3) $(\\partial u/\\partial v)_T=T(\\partial p/\\partial T)_v-p$．$\\ln p=\\ln RT-\\ln(v-b)-a/(RTv)$ より $\\frac1p\\partial_Tp=\\frac1T+\\frac{a}{RT^2v}$．よって $T\\partial_Tp-p=p\\cdot\\frac{a}{RTv}$．"
+   }
+  ],
+  "idea": {
+   "tex": "cv の体積依存は ∂²p/∂T² で決まり，T について線形でないディーテリチ型では a² の次数で現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "マクスウェルの関係式",
+   "定積比熱",
+   "ディーテリチ状態方程式",
+   "実在気体",
+   "内部エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-134",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 3,
+  "minutes": 25,
+  "theme": "ゴムひもの断熱伸長と負の熱膨張",
+  "topic": "ゴムひもの断熱伸長と負の熱膨張",
+  "statement": {
+   "tex": "ゴムひもの張力 $H$ が長さ $L$ と温度 $T$ の関数として $H=aT(L-L_0)$（$a>0$，$L\\ge L_0$）で与えられ，長さ一定の熱容量 $C_L$ は定数とする．基本関係式は $dU=T\\,dS+H\\,dL$ である．\n\\begin{enumerate}\n\\item 内部エネルギーが $T$ のみの関数であることを示し，温度 $T$ で長さを $L_0$ から $L_1$ まで等温的にゆっくり伸ばすときに外へ放出される熱 $Q$ を求めよ．\n\\item 温度 $T_i$，長さ $L_0$ から断熱的に $L_1$ まで伸ばしたときの最終温度 $T_f$ を求めよ．\n\\item 張力一定のもとでの長さの温度係数 $(\\partial L/\\partial T)_H$ を求め，その符号の意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(\\partial U/\\partial L)_T=0$；$Q=\\frac12aT(L_1-L_0)^2$（加えた仕事に等しい）　(2) $T_f=T_i\\exp\\!\\left[\\dfrac{a(L_1-L_0)^2}{2C_L}\\right]$　(3) $(\\partial L/\\partial T)_H=-\\dfrac{L-L_0}{T}<0$（温めると縮む）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $F=U-TS$，$dF=-S\\,dT+H\\,dL$ よりマクスウェル関係 $(\\partial S/\\partial L)_T=-(\\partial H/\\partial T)_L=-a(L-L_0)$．\n\\[ \\left(\\frac{\\partial U}{\\partial L}\\right)_T=T\\left(\\frac{\\partial S}{\\partial L}\\right)_T+H=-aT(L-L_0)+aT(L-L_0)=0 . \\]\nよって $U=U(T)$．等温では $\\Delta U=0$ なので放出熱は加えた仕事に等しい：\n\\[ Q=-T\\Delta S=T\\int_{L_0}^{L_1}a(L-L_0)dL=\\tfrac12aT(L_1-L_0)^2 . \\]\n(2) $dS=\\dfrac{C_L}{T}dT+\\left(\\dfrac{\\partial S}{\\partial L}\\right)_TdL=\\dfrac{C_L}{T}dT-a(L-L_0)dL=0$．\n\\[ \\ln\\frac{T_f}{T_i}=\\frac{a}{C_L}\\int_{L_0}^{L_1}(L-L_0)dL=\\frac{a(L_1-L_0)^2}{2C_L}. \\]\n断熱伸長で温度は上がる（エントロピー弾性のため）．\n(3) $(\\partial L/\\partial T)_H=-\\dfrac{(\\partial H/\\partial T)_L}{(\\partial H/\\partial L)_T}=-\\dfrac{a(L-L_0)}{aT}=-\\dfrac{L-L_0}{T}<0$．おもりを吊るしたゴムを温めると縮む（負の熱膨張）．ゴムの張力は高分子鎖の配置エントロピーに由来し，温度が上がるほど縮もうとする力が強まるためである．"
+   }
+  ],
+  "idea": {
+   "tex": "張力が T に比例するエントロピー弾性ではエネルギーが長さに依らず，断熱伸長で昇温し，一定張力で加熱すると縮む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ゴム弾性",
+   "マクスウェル関係式",
+   "断熱過程",
+   "エントロピー弾性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-135",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 3,
+  "minutes": 35,
+  "theme": "ファンデルワールス気体の逆転曲線",
+  "topic": "ファンデルワールス気体の逆転曲線",
+  "statement": {
+   "tex": "ファンデルワールス気体 $\\left(p+\\dfrac{a}{v^2}\\right)(v-b)=k_BT$（$v=V/N$）を考える．臨界点で規格化した換算変数 $p_r=p/p_c$，$v_r=v/v_c$，$T_r=T/T_c$ を用いると状態方程式は $\\left(p_r+\\dfrac{3}{v_r^2}\\right)(3v_r-1)=8T_r$ となる．\n\\begin{enumerate}\n\\item ジュール・トムソン係数 $\\mu_{JT}=(\\partial T/\\partial p)_H$ の符号が変わる条件（逆転条件）が $T\\left(\\dfrac{\\partial v}{\\partial T}\\right)_p=v$ であることを示せ．\n\\item 逆転曲線を $p_r$ と $T_r$ の関係として求めよ．\n\\item 冷却（$\\mu_{JT}>0$）が可能となる最高圧力 $p_r$ と，$p_r\\to0$ での上限・下限の逆転温度 $T_r$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $p_r=24\\sqrt{3T_r}-12T_r-27$（媒介変数表示 $p_r=9(2v_r-1)/v_r^2$）．　(3) 最高圧力 $p_r=9$（$T_r=3$）；$p_r\\to0$ で $T_r=27/4$ と $T_r=3/4$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $dH=T\\,dS+V\\,dp$ と $(\\partial S/\\partial p)_T=-(\\partial V/\\partial T)_p$ より $(\\partial H/\\partial p)_T=V-T(\\partial V/\\partial T)_p$．したがって\n\\[\\mu_{JT}=-\\frac{(\\partial H/\\partial p)_T}{(\\partial H/\\partial T)_p}=\\frac{T(\\partial V/\\partial T)_p-V}{C_p}.\\]\n$C_p>0$ なので符号が変わるのは $T(\\partial v/\\partial T)_p=v$ のとき．\n\n(2) $8T_r=(p_r+3/v_r^2)(3v_r-1)$ を $p_r$ 一定で $v_r$ について微分すると\n\\[8\\frac{\\partial T_r}{\\partial v_r}=3\\left(p_r+\\frac{3}{v_r^2}\\right)-\\frac{6}{v_r^3}(3v_r-1).\\]\n逆転条件 $T_r=v_r(\\partial T_r/\\partial v_r)_p$ に代入：\n\\[\\left(p_r+\\frac{3}{v_r^2}\\right)(3v_r-1)=3v_r\\left(p_r+\\frac{3}{v_r^2}\\right)-\\frac{6(3v_r-1)}{v_r^2}.\\]\n整理すると $p_r+\\frac{3}{v_r^2}=\\frac{6(3v_r-1)}{v_r^2}$，すなわち $p_r=\\dfrac{9(2v_r-1)}{v_r^2}$．このとき $8T_r=\\frac{6(3v_r-1)^2}{v_r^2}$ より $\\sqrt{3T_r}=\\frac{3(3v_r-1)}{2v_r}$，$\\frac1{v_r}=3-\\frac{2}{3}\\sqrt{3T_r}$．これを $p_r=\\frac{18}{v_r}-\\frac{9}{v_r^2}$ に入れて\n\\[p_r=24\\sqrt{3T_r}-12T_r-27.\\]\n\n(3) $dp_r/dT_r=\\frac{12\\sqrt3}{\\sqrt{T_r}}-12=0$ より $T_r=3$，$p_r=72-36-27=9$．$p_r=0$：$y=\\sqrt{3T_r}$ として $4y^2-24y+27=0$，$y=9/2,\\,3/2$，よって $T_r=27/4,\\,3/4$．曲線の内側（$p_r<9$ かつ両逆転温度の間）で $\\mu_{JT}>0$ となり冷却できる．上限 $T_r=27/4$ は低密度展開で得られる $k_BT_{\\rm inv}=2a/b$ と一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "逆転条件 $T(\\partial v/\\partial T)_p=v$ をファンデルワールス式に適用すると，換算変数で物質によらない逆転曲線が得られる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ジュール・トムソン効果",
+   "ファンデルワールス気体",
+   "逆転温度",
+   "エンタルピー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-136",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 3,
+  "minutes": 30,
+  "theme": "熱容量の条件から状態方程式を決める逆問題",
+  "topic": "熱容量の条件から状態方程式を決める逆問題",
+  "statement": {
+   "tex": "1 モルの流体を考え，気体定数を $R$ とする．\n\\begin{enumerate}\n\\item 定積熱容量 $C_V$ が体積によらない（$(\\partial C_V/\\partial V)_T=0$）ための必要十分条件は，状態方程式が $p=T\\,f(V)-h(V)$ の形であることを示せ．\n\\item さらに $C_p-C_V=R$ がすべての状態で成り立つとき，状態方程式が $(p+a)(V+b)=RT$（$a,b$ は定数）の形に限られることを示せ．\n\\item (2) の流体で $C_V$ が定数のとき，内部エネルギー $E(T,V)$ とエントロピー $S(T,V)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) 証明（解説参照）．　(3) $E=C_VT+aV+{\\rm const}$，$S=C_V\\ln T+R\\ln(V+b)+{\\rm const}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $C_V=T(\\partial S/\\partial T)_V$ と $(\\partial S/\\partial V)_T=(\\partial p/\\partial T)_V$ より\n\\[\\left(\\frac{\\partial C_V}{\\partial V}\\right)_T=T\\frac{\\partial^2S}{\\partial V\\partial T}=T\\left(\\frac{\\partial^2p}{\\partial T^2}\\right)_V.\\]\nこれが $0$ であることは $p$ が $T$ の 1 次式であること，すなわち $p=Tf(V)-h(V)$ と同値．\n\n(2) $(\\partial p/\\partial T)_V=f$，$(\\partial p/\\partial V)_T=Tf'-h'$．\n\\[C_p-C_V=-T\\frac{(\\partial p/\\partial T)_V^2}{(\\partial p/\\partial V)_T}=-\\frac{Tf^2}{Tf'-h'}=R\\]\nを整理すると $T(f^2+Rf')=Rh'$．これが任意の $T,V$ で成り立つには $f^2+Rf'=0$ かつ $h'=0$ が必要．$f\\neq0$（さもなくば $C_p-C_V=0$）として $(1/f)'=1/R$，$f=R/(V+b)$．$h=a$（定数）．よって $p=\\dfrac{RT}{V+b}-a$，すなわち $(p+a)(V+b)=RT$．\n\n(3) $(\\partial E/\\partial V)_T=T(\\partial p/\\partial T)_V-p=\\frac{RT}{V+b}-\\frac{RT}{V+b}+a=a$，$(\\partial E/\\partial T)_V=C_V$ より $E=C_VT+aV+{\\rm const}$．\n$(\\partial S/\\partial T)_V=C_V/T$，$(\\partial S/\\partial V)_T=R/(V+b)$ より $S=C_V\\ln T+R\\ln(V+b)+{\\rm const}$．"
+   }
+  ],
+  "idea": {
+   "tex": "$C_V$ の体積非依存性は $p$ の $T$ についての線形性と同値であり，$C_p-C_V$ 一定という条件を加えると状態方程式が微分方程式として一意に決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱容量",
+   "状態方程式",
+   "マクスウェル関係式",
+   "逆問題"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-137",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 3,
+  "minutes": 35,
+  "theme": "Clausius状態方程式の臨界圧縮因子の可動域",
+  "topic": "Clausius状態方程式の臨界圧縮因子の可動域",
+  "statement": {
+   "tex": "1 mol の気体に対する状態方程式\n\\[ p=\\frac{RT}{V-a}-\\frac{c}{T(V+b)^2}\\qquad(a,\\ b,\\ c>0\\ \\text{は定数}) \\]\nを考える．\n\\begin{enumerate}\n\\item 第二ビリアル係数 $B(T)$ と Boyle 温度 $T_B$ を求めよ．\n\\item 臨界点の $V_c,\\ T_c,\\ p_c$ を $a,\\ b,\\ c,\\ R$ で表せ．\n\\item 臨界圧縮因子 $Z_c=p_cV_c/(RT_c)$ を $r=b/a$ の関数として表し，$r$ を $0$ から $\\infty$ まで動かしたときの $Z_c$ のとりうる範囲を求めよ．\n\\item CO$_2$ の実測 $Z_c=0.274$ を再現する $r$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $B=a-\\dfrac{c}{RT^2}$，$T_B=\\sqrt{\\dfrac{c}{aR}}$　(2) $V_c=3a+2b$，$T_c=\\sqrt{\\dfrac{8c}{27R(a+b)}}$，$p_c=\\dfrac{RT_c}{8(a+b)}$　(3) $Z_c=\\dfrac{3+2r}{8(1+r)}$，$\\tfrac14<Z_c<\\tfrac38$　(4) $r=\\dfrac{3-8Z_c}{8Z_c-2}=4.21$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $1/V$ で展開すると $\\dfrac{pV}{RT}=1+\\left(a-\\dfrac{c}{RT^2}\\right)\\dfrac1V+\\cdots$．よって $B=a-\\dfrac{c}{RT^2}$，$B=0$ より $T_B=\\sqrt{c/(aR)}$．\n\n(2) 臨界点では $p=p_c$，$T=T_c$ のとき $V$ についての方程式 $(pV-ap-RT)(V+b)^2+\\dfrac{c}{T}(V-a)=0$ が三重根 $V_c$ をもつ．すなわち左辺が $p_c(V-V_c)^3$ と恒等的に等しい．係数を比べると\n\\[ V^2:\\ p_c(2b-a)-RT_c=-3p_cV_c,\\quad V^1:\\ p_c(b^2-2ab)-2bRT_c+\\frac{c}{T_c}=3p_cV_c^2,\\quad V^0:\\ -p_cab^2-RT_cb^2-\\frac{ca}{T_c}=-p_cV_c^3 . \\]\nこれを解くと $V_c=3a+2b$，$\\dfrac{p_c}{RT_c}=\\dfrac{1}{8(a+b)}$，$RT_c^2=\\dfrac{8c}{27(a+b)}$．（$\\partial p/\\partial V=\\partial^2p/\\partial V^2=0$ を代入しても確かめられる．）\n\n(3) $Z_c=\\dfrac{p_cV_c}{RT_c}=\\dfrac{3a+2b}{8(a+b)}=\\dfrac{3+2r}{8(1+r)}$．これは $r$ について単調減少で，$r=0$ で $3/8$（Berthelot 型），$r\\to\\infty$ で $1/4$．よって $\\tfrac14<Z_c\\le\\tfrac38$（$r>0$ なら $\\tfrac14<Z_c<\\tfrac38$）．van der Waals 方程式の $3/8$ に固定されず，実在気体の典型値 $0.27$--$0.29$ を表せる．\n\n(4) $8Z_c(1+r)=3+2r$ より $r=\\dfrac{3-8Z_c}{8Z_c-2}=\\dfrac{0.808}{0.192}=4.21$．"
+   }
+  ],
+  "idea": {
+   "tex": "3定数の状態方程式では臨界圧縮因子が1パラメータで動き，実在気体の値に合わせられる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $B$：a-c/(RT^2) ; $T_B$：sqrt(c/(aR))\n(2) 記述\n(3) 記述\n(4) $r$：4.21"
+  },
+  "methods": [],
+  "tags": [
+   "Clausius状態方程式",
+   "ビリアル係数",
+   "Boyle温度",
+   "臨界点",
+   "臨界圧縮因子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-138",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 3,
+  "minutes": 35,
+  "theme": "Dieterici方程式の第三ビリアル係数とBoyle温度",
+  "topic": "Dieterici方程式の第三ビリアル係数とBoyle温度",
+  "statement": {
+   "tex": "1 mol の気体に対する Dieterici の状態方程式\n\\[ p=\\frac{RT}{V-b}\\exp\\left(-\\frac{a}{RTV}\\right)\\qquad(a,\\ b>0) \\]\nを考える．\n\\begin{enumerate}\n\\item 第二ビリアル係数 $B(T)$，第三ビリアル係数 $C(T)$（$pV/RT=1+B/V+C/V^2+\\cdots$）を求めよ．\n\\item $C(T)$ はすべての温度で正であることを示し，$C$ が最小となる温度とその最小値を求めよ．その温度は何という温度と一致するか．\n\\item 臨界点 $V_c,\\ T_c,\\ p_c$ を求め，(2) の温度と $T_c$ の比を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $B=b-\\dfrac{a}{RT}$，$C=b^2-\\dfrac{ab}{RT}+\\dfrac{a^2}{2R^2T^2}$　(2) $T=\\dfrac{a}{Rb}$ で最小値 $\\dfrac{b^2}{2}$．Boyle 温度と一致　(3) $V_c=2b$，$T_c=\\dfrac{a}{4Rb}$，$p_c=\\dfrac{a}{4e^2b^2}$；比は $4$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $x=a/(RT)$ とおくと\n\\[ \\frac{pV}{RT}=\\left(1-\\frac bV\\right)^{-1}e^{-x/V}=\\left(1+\\frac bV+\\frac{b^2}{V^2}+\\cdots\\right)\\left(1-\\frac xV+\\frac{x^2}{2V^2}-\\cdots\\right). \\]\nよって $B=b-x=b-\\dfrac{a}{RT}$，$C=b^2-bx+\\dfrac{x^2}{2}$．\n\n(2) $C=\\dfrac12(x-b)^2+\\dfrac{b^2}{2}>0$．最小は $x=b$，すなわち $T=\\dfrac{a}{Rb}$ で $C_{\\min}=b^2/2$．この温度は $B=0$ となる Boyle 温度 $T_B$ そのものである．\n\n(3) $\\ln p=\\ln RT-\\ln(V-b)-\\dfrac{a}{RTV}$．$\\left(\\dfrac{\\partial p}{\\partial V}\\right)_T=0$ より $\\dfrac{1}{V-b}=\\dfrac{a}{RTV^2}$，すなわち $RTV^2=a(V-b)$．さらに $\\left(\\dfrac{\\partial^2 p}{\\partial V^2}\\right)_T=0$ の条件から（$\\partial p/\\partial V=0$ のもとで $\\partial^2\\ln p/\\partial V^2=0$）$\\dfrac{1}{(V-b)^2}=\\dfrac{2a}{RTV^3}$．2 式の比から $V-b=V/2$，$V_c=2b$，$T_c=\\dfrac{a(V_c-b)}{RV_c^2}=\\dfrac{a}{4Rb}$，$p_c=\\dfrac{RT_c}{b}e^{-2}=\\dfrac{a}{4e^2b^2}$．よって $T_B/T_c=4$．"
+   }
+  ],
+  "idea": {
+   "tex": "ビリアル展開を2次まで進めると C は完全平方で常に正，その最小温度が Boyle 温度に一致する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $B$：b-a/(RT) ; $C$：b^2-ab/(RT)+a^2/(2R^2T^2)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Dieterici",
+   "ビリアル係数",
+   "Boyle温度",
+   "臨界点"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-139",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 3,
+  "minutes": 30,
+  "theme": "Berthelot気体の定積比熱の体積依存性",
+  "topic": "Berthelot気体の定積比熱の体積依存性",
+  "statement": {
+   "tex": "1 mol の気体の状態方程式が Berthelot の式 $p=\\dfrac{RT}{V-b}-\\dfrac{a}{TV^2}$（$a,b$ は正の定数）で与えられ，$V\\to\\infty$ で定積モル比熱が定数 $C_V^0$ に近づくとする．\n\\begin{enumerate}\n\\item $(\\partial C_V/\\partial V)_T=T(\\partial^2p/\\partial T^2)_V$ を用いて $C_V(T,V)$ を求めよ．\n\\item エネルギー方程式 $(\\partial U/\\partial V)_T=T(\\partial p/\\partial T)_V-p$ を用いて $U(T,V)$ を求め，(1) と整合することを確かめよ．\n\\item 一般に，$C_V$ が体積によらず温度だけの関数となるための，状態方程式に対する必要十分条件を述べよ．van der Waals 気体はそれを満たすか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $C_V=C_V^0+\\dfrac{2a}{T^2V}$　(2) $U=C_V^0T-\\dfrac{2a}{TV}+$ 定数　(3) $p$ が $T$ の一次式 $p=Tf(V)+g(V)$ であること．van der Waals 気体は満たす"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(\\partial p/\\partial T)_V=\\dfrac{R}{V-b}+\\dfrac{a}{T^2V^2}$，$(\\partial^2p/\\partial T^2)_V=-\\dfrac{2a}{T^3V^2}$ より $(\\partial C_V/\\partial V)_T=-\\dfrac{2a}{T^2V^2}$．$V$ で積分し $V\\to\\infty$ で $C_V^0$ となる条件から\n\\[C_V=C_V^0+\\frac{2a}{T^2V}.\\]\n(2) $(\\partial U/\\partial V)_T=T\\left(\\dfrac{R}{V-b}+\\dfrac{a}{T^2V^2}\\right)-\\dfrac{RT}{V-b}+\\dfrac{a}{TV^2}=\\dfrac{2a}{TV^2}$．積分して $U=u(T)-\\dfrac{2a}{TV}$，$V\\to\\infty$ で $C_V\\to C_V^0$ より $u(T)=C_V^0T+$ 定数．\n\\[\\left(\\frac{\\partial U}{\\partial T}\\right)_V=C_V^0+\\frac{2a}{T^2V}\\]\nは (1) と一致する．引力項が温度に依存するため，ポテンシャルエネルギー $-2a/(TV)$ が温度とともに変わり，比熱に寄与する．\n\n(3) $(\\partial C_V/\\partial V)_T=0\\iff(\\partial^2p/\\partial T^2)_V=0\\iff p=Tf(V)+g(V)$．van der Waals の式は $f=R/(V-b)$，$g=-a/V^2$ の形なので満たし，$C_V$ は $T$ だけの関数である（Berthelot の式は満たさない）．"
+   }
+  ],
+  "idea": {
+   "tex": "状態方程式から比熱の体積依存性を決める関係を，引力項が温度依存する Berthelot 気体に適用し，エネルギー方程式との整合性を確かめる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "定積比熱",
+   "Maxwellの関係式",
+   "エネルギー方程式",
+   "Berthelot気体"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-140",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 3,
+  "minutes": 30,
+  "theme": "定圧比熱の圧力依存性とJoule–Thomson効果",
+  "topic": "定圧比熱の圧力依存性とJoule–Thomson効果",
+  "statement": {
+   "tex": "低密度の実在気体 1 mol の状態方程式を $V=\\dfrac{RT}{p}+b-\\dfrac{a}{RT}$（$a,b$ は正の定数）と近似する．$p\\to0$ での定圧モル比熱を $C_p^0$（定数）とする．\n\\begin{enumerate}\n\\item $(\\partial C_p/\\partial p)_T=-T(\\partial^2V/\\partial T^2)_p$ を用いて $C_p(T,p)$ を求めよ．\n\\item Joule–Thomson 係数 $\\mu=(\\partial T/\\partial p)_H=\\dfrac{T(\\partial V/\\partial T)_p-V}{C_p}$ を求め，逆転温度 $T_{\\mathrm{inv}}$ を求めよ．\n\\item 窒素（$a=0.137\\ \\mathrm{Pa\\,m^6/mol^2}$，$b=3.87\\times10^{-5}\\ \\mathrm{m^3/mol}$）について，$T_{\\mathrm{inv}}$ と，$300\\ \\mathrm K$ で圧力を $0$ から $10\\ \\mathrm{MPa}$ にしたときの $C_p$ の増加量を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $C_p=C_p^0+\\dfrac{2ap}{RT^2}$　(2) $\\mu=\\dfrac{2a/(RT)-b}{C_p}$，$T_{\\mathrm{inv}}=\\dfrac{2a}{Rb}$　(3) $T_{\\mathrm{inv}}\\approx852\\ \\mathrm K$，$\\Delta C_p\\approx3.66\\ \\mathrm{J/(mol\\,K)}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(\\partial V/\\partial T)_p=\\dfrac Rp+\\dfrac{a}{RT^2}$，$(\\partial^2V/\\partial T^2)_p=-\\dfrac{2a}{RT^3}$．よって $(\\partial C_p/\\partial p)_T=\\dfrac{2a}{RT^2}$，$p$ で積分して\n\\[C_p=C_p^0+\\frac{2ap}{RT^2}.\\]\n（$(\\partial C_p/\\partial p)_T=-T(\\partial^2V/\\partial T^2)_p$ は $C_p=T(\\partial S/\\partial T)_p$ と Maxwell の関係 $(\\partial S/\\partial p)_T=-(\\partial V/\\partial T)_p$ から導かれる．）\n\n(2) $T(\\partial V/\\partial T)_p-V=\\dfrac{RT}{p}+\\dfrac{a}{RT}-\\dfrac{RT}{p}-b+\\dfrac{a}{RT}=\\dfrac{2a}{RT}-b$．\n\\[\\mu=\\frac{1}{C_p}\\left(\\frac{2a}{RT}-b\\right).\\]\n$T<T_{\\mathrm{inv}}=2a/(Rb)$ では $\\mu>0$（膨張で冷える），$T>T_{\\mathrm{inv}}$ では $\\mu<0$（膨張で温まる）．\n\n(3) $T_{\\mathrm{inv}}=2\\times0.137/(8.314\\times3.87\\times10^{-5})\\approx852\\ \\mathrm K$．$\\Delta C_p=2\\times0.137\\times10^7/(8.314\\times300^2)\\approx3.66\\ \\mathrm{J/(mol\\,K)}$（$C_p^0\\approx29.1\\ \\mathrm{J/(mol\\,K)}$ の約 $13\\%$）．実測の窒素の逆転温度（低圧で約 $620\\ \\mathrm K$）より大きく出るのは van der Waals 型近似の限界である．"
+   }
+  ],
+  "idea": {
+   "tex": "状態方程式の T についての曲率が Cp の圧力依存性と Joule–Thomson 係数を同時に決めることを，低密度の実在気体で示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "定圧比熱",
+   "Joule-Thomson効果",
+   "逆転温度",
+   "Maxwellの関係式"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-141",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 3,
+  "minutes": 40,
+  "theme": "Maxwellの等面積則の数値解と臨界近傍",
+  "topic": "Maxwellの等面積則の数値解と臨界近傍",
+  "statement": {
+   "tex": "換算変数による van der Waals 方程式 $\\left(\\pi+\\dfrac{3}{v^2}\\right)(3v-1)=8\\tau$（$\\pi=p/p_c$，$v=V/V_c$，$\\tau=T/T_c$）を考える．$\\tau<1$ の等温線上で液相・気相の共存体積を $v_l<v_g$，共存圧力を $\\pi_s$ とする．\n\\begin{enumerate}\n\\item 両相の Gibbs 自由エネルギーが等しい条件 $\\displaystyle\\int_{l\\to g}V\\,dp=0$（等温線に沿う）が，等面積則 $\\pi_s(v_g-v_l)=\\displaystyle\\int_{v_l}^{v_g}\\pi\\,dv$ と同値であることを示し，右辺を $v_l,v_g,\\tau$ で陽に表せ．\n\\item $\\tau=0.9$ のとき $v_l,v_g,\\pi_s$ を数値的に求めよ（有効数字 3 桁）．\n\\item $\\tau=1-\\varepsilon$（$0<\\varepsilon\\ll1$）のとき $v_g-v_l\\approx c\\sqrt\\varepsilon$ となる．定数 $c$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\int\\pi\\,dv=\\frac{8\\tau}3\\ln\\frac{3v_g-1}{3v_l-1}+3\\left(\\frac1{v_g}-\\frac1{v_l}\\right)$　(2) $v_l\\approx0.603$，$v_g\\approx2.35$，$\\pi_s\\approx0.647$　(3) $c=4$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 部分積分により $\\displaystyle\\int V\\,dp=[pV]-\\int p\\,dV$．両端の圧力が等しい（$=p_s$）ので $\\int_{l\\to g}V\\,dp=p_s(V_g-V_l)-\\int_{V_l}^{V_g}p\\,dV$．これが 0 であることが等面積則．換算形で $\\pi=\\dfrac{8\\tau}{3v-1}-\\dfrac3{v^2}$ を積分すると\n\\[\n\\int_{v_l}^{v_g}\\pi\\,dv=\\frac{8\\tau}{3}\\ln\\frac{3v_g-1}{3v_l-1}+3\\left(\\frac1{v_g}-\\frac1{v_l}\\right).\n\\]\n\n(2) 未知数 $v_l,v_g$ に対し，$\\pi(v_l)=\\pi(v_g)$ と (1) の等面積条件の 2 式を連立して数値的に解く（Newton 法）．$\\tau=0.9$ で\n\\[\nv_l\\approx0.603,\\quad v_g\\approx2.35,\\quad \\pi_s\\approx0.647 .\n\\]\n\n(3) 臨界点近傍で $v=1+x$，$\\tau=1-\\varepsilon$ と展開すると $\\pi\\approx1-4\\varepsilon+6\\varepsilon x-\\frac32x^3$（$\\varepsilon x^2$ 以上の高次項は無視；$\\varepsilon=0$ での $x^2$ の項は臨界点の条件で消える）．これは $x$ について奇関数部分のみを持つので，等面積則は $x_g=-x_l=x_0$ で満たされ，$\\pi(x_0)=\\pi(-x_0)$ から $6\\varepsilon x_0=\\frac32x_0^3$，$x_0=2\\sqrt\\varepsilon$．よって $v_g-v_l\\approx4\\sqrt\\varepsilon$，$c=4$（数値でも $\\varepsilon=10^{-4}$ で比が 4.001）．密度差が $(T_c-T)^{1/2}$ に比例する（平均場の臨界指数 $\\beta=1/2$）．"
+   }
+  ],
+  "idea": {
+   "tex": "等面積則は G の等号条件の部分積分であり，vdW では共存幅が (T_c−T)^{1/2} で閉じる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) $c$：4"
+  },
+  "methods": [],
+  "tags": [
+   "van der Waals",
+   "Maxwellの等面積則",
+   "気液共存",
+   "臨界指数",
+   "数値解"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-03-142",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-34",
+  "level": 3,
+  "minutes": 35,
+  "theme": "飽和蒸気の比熱と負の比熱",
+  "topic": "飽和蒸気の比熱と負の比熱",
+  "statement": {
+   "tex": "液体と蒸気が共存曲線 $p=p_s(T)$ に沿って変化する場合を考える．単位質量あたりの蒸発熱を $L(T)$，共存曲線に沿って温度を $dT$ 上げるとき単位質量の飽和蒸気・飽和液体が吸収する熱を $c_g^{\\rm sat}dT,\\ c_l^{\\rm sat}dT$ とする．\n\\begin{enumerate}\n\\item $s_g-s_l=L/T$ を用いて，$c_g^{\\rm sat}-c_l^{\\rm sat}=\\dfrac{dL}{dT}-\\dfrac LT$ を導け．\n\\item 蒸気を理想気体，$v_g\\gg v_l$ とし，Clausius-Clapeyron の式を用いて $c_g^{\\rm sat}\\approx c_{p,g}-\\dfrac LT$ を示せ（$c_{p,g}$ は蒸気の定圧比熱）．また $c_l^{\\rm sat}\\approx c_{p,l}$ として $\\dfrac{dL}{dT}\\approx c_{p,g}-c_{p,l}$ を導け．\n\\item 水（$T=373\\ \\mathrm K$，$L=2257\\ \\mathrm{J/g}$，$c_{p,g}=1.87\\ \\mathrm{J/(g\\,K)}$，$c_{p,l}=4.22\\ \\mathrm{J/(g\\,K)}$）について $c_g^{\\rm sat}$ と $dL/dT$ を求めよ．飽和水蒸気を断熱膨張させると何が起こるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)　(2) 導出（解説参照）　(3) $c_g^{\\rm sat}\\approx-4.18\\ \\mathrm{J/(g\\,K)}$，$dL/dT\\approx-2.35\\ \\mathrm{J/(g\\,K)}$；断熱膨張で過飽和になり凝結する"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 共存曲線に沿って $L=T(s_g-s_l)$ を $T$ で微分すると，$T\\dfrac{ds_g}{dT}=c_g^{\\rm sat}$，$T\\dfrac{ds_l}{dT}=c_l^{\\rm sat}$ より\n\\[\n\\frac{dL}{dT}=(s_g-s_l)+(c_g^{\\rm sat}-c_l^{\\rm sat})=\\frac LT+c_g^{\\rm sat}-c_l^{\\rm sat}.\n\\]\n\n(2) 蒸気のエントロピー $s_g(T,p)$ を共存曲線に沿って微分すると\n\\[\nc_g^{\\rm sat}=T\\frac{ds_g}{dT}=c_{p,g}+T\\left(\\frac{\\partial s_g}{\\partial p}\\right)_T\\frac{dp_s}{dT}=c_{p,g}-T\\left(\\frac{\\partial v_g}{\\partial T}\\right)_p\\frac{dp_s}{dT}.\n\\]\n理想気体で $(\\partial v_g/\\partial T)_p=v_g/T$，Clausius-Clapeyron で $dp_s/dT=L/(Tv_g)$ だから $c_g^{\\rm sat}\\approx c_{p,g}-L/T$．液体は $(\\partial v_l/\\partial T)_p$ が小さく $c_l^{\\rm sat}\\approx c_{p,l}$．(1) に代入して $dL/dT\\approx c_{p,g}-c_{p,l}$．\n\n(3) $L/T=2257/373\\approx6.05\\ \\mathrm{J/(g\\,K)}$ より $c_g^{\\rm sat}\\approx1.87-6.05\\approx-4.18\\ \\mathrm{J/(g\\,K)}$，$dL/dT\\approx1.87-4.22=-2.35\\ \\mathrm{J/(g\\,K)}$（蒸発熱は温度とともに減少）．\n$c_g^{\\rm sat}<0$ は，飽和を保ったまま温度を上げるには熱を「奪う」必要があることを意味する．逆に飽和蒸気を断熱膨張（温度低下）させると，飽和状態を保つには熱を与える必要があるのに断熱なので不足し，蒸気は過飽和となって一部が凝結する（霧箱・雲の生成の原理）．"
+   }
+  ],
+  "idea": {
+   "tex": "共存曲線に沿う比熱は L/T の項で大きく下がり，水蒸気では負になるため断熱膨張で凝結が起こる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Clausius-Clapeyron",
+   "蒸発熱",
+   "飽和蒸気",
+   "負の比熱",
+   "霧箱"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
    "origin": "derived",
    "rights": "unverified"
   },

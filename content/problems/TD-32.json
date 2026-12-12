@@ -1129,6 +1129,569 @@
   }
  },
  {
+  "id": "TD-01-107",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 1,
+  "minutes": 20,
+  "theme": "第0法則と経験温度：3系の平衡関係",
+  "topic": "第0法則と経験温度：3系の平衡関係",
+  "statement": {
+   "tex": "次の 3 つの系を考える．\n・A：常磁性体（磁場 $H$，磁化 $M$）\n・B：ゴムひも（張力 $F$，長さ $L$）\n・C：$n$ mol の気体（圧力 $P$，体積 $V$）\n実験の結果，熱平衡の条件は次のとおりであった（$C,K,L_0,a,b,R$ は正の定数）．\n\\[ \\text{A–C}:\\ nRCH-M\\left(P+\\frac{an^2}{V^2}\\right)(V-nb)=0,\\qquad \\text{B–C}:\\ nRF-K\\left(\\frac{L}{L_0}-\\frac{L_0^2}{L^2}\\right)\\left(P+\\frac{an^2}{V^2}\\right)(V-nb)=0. \\]\n\\begin{enumerate}\n\\item 平衡時に等しくなる各系の状態関数 $\\theta_A(H,M)$，$\\theta_B(F,L)$，$\\theta_C(P,V)$ を求めよ．\n\\item 熱力学第0法則を用いて，A と B が平衡にあるための条件を $H,M,F,L$ の関係式として予言せよ．\n\\item 共通の値を絶対温度 $T$ とみなすと，各系の状態方程式は何を表すか．特に B について，長さを一定に保ったまま温めると張力はどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\theta_A=\\dfrac{CH}{M}$，$\\theta_B=\\dfrac{F}{K(L/L_0-L_0^2/L^2)}$，$\\theta_C=\\dfrac{(P+an^2/V^2)(V-nb)}{nR}$．\n(2) $MF=CKH\\left(\\dfrac{L}{L_0}-\\dfrac{L_0^2}{L^2}\\right)$．\n(3) A：キュリー則 $M=CH/T$，C：ファン・デル・ワールス方程式，B：$F=KT(L/L_0-L_0^2/L^2)$．張力は $T$ に比例して増える．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) A–C の式を $nRM$ で割ると $\\frac{CH}{M}=\\frac{(P+an^2/V^2)(V-nb)}{nR}$．左辺は A の変数だけ，右辺は C の変数だけなので，$\\theta_A=\\frac{CH}{M}$，$\\theta_C=\\frac{(P+an^2/V^2)(V-nb)}{nR}$ とおける．同様に B–C の式を $nRK(L/L_0-L_0^2/L^2)$ で割ると\n\\[ \\theta_B=\\frac{F}{K(L/L_0-L_0^2/L^2)}=\\theta_C. \\]\n(2) 第0法則より，A と C，B と C がそれぞれ平衡なら A と B も平衡．平衡条件は $\\theta_A=\\theta_B$：\n\\[ \\frac{CH}{M}=\\frac{F}{K(L/L_0-L_0^2/L^2)}\\iff MF=CKH\\left(\\frac{L}{L_0}-\\frac{L_0^2}{L^2}\\right). \\]\n実際，A–C の式から $P$ を解いて B–C の式に代入すると，$P,V$ が消えてこの関係が得られる．\n(3) $\\theta=T$ とおくと：A は $M=CH/T$（キュリー則），C は $(P+an^2/V^2)(V-nb)=nRT$（ファン・デル・ワールス方程式），B は\n\\[ F=KT\\left(\\frac{L}{L_0}-\\frac{L_0^2}{L^2}\\right). \\]\n$L$ を一定にして温めると張力は $T$ に比例して増える．これはゴムの張力が主にエントロピーに由来することの表れである．なお経験温度は単調関数による付け替え $\\theta\\to f(\\theta)$ の自由度を持ち，第0法則だけでは目盛りは決まらない．"
+   }
+  ],
+  "idea": {
+   "tex": "平衡条件を各系の変数だけの関数に分離すると経験温度が得られ，第0法則により未測定の系の組の平衡条件を予言できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱力学第0法則",
+   "経験温度",
+   "状態方程式",
+   "キュリー則",
+   "ファン・デル・ワールス気体",
+   "ゴム弾性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-108",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 1,
+  "minutes": 20,
+  "theme": "固体の圧縮仕事：サイクルの正味の仕事",
+  "topic": "固体の圧縮仕事：サイクルの正味の仕事",
+  "statement": {
+   "tex": "固体の体積変化が $dV=-V\\kappa_T\\,dP+V\\alpha\\,dT$（$\\kappa_T,\\alpha$ は定数）で与えられ，体積変化は小さいので右辺の $V$ を一定値 $V_1$ とみなせるとする．\n\\begin{enumerate}\n\\item $P$–$T$ 平面で長方形のサイクル $(P_1,T_1)\\to(P_2,T_1)\\to(P_2,T_2)\\to(P_1,T_2)\\to(P_1,T_1)$ を 1 周する間に固体になされる正味の仕事 $W=-\\oint P\\,dV$ を求めよ．\n\\item $(P_1,T_1)$ から $(P_2,T_2)$ へ $P$–$T$ 平面で直線的に変化させたときの仕事を求め，先に等温，後に等圧で変化させる経路との差を求めよ．\n\\item 銅 $1\\ \\mathrm{cm^3}$（$\\alpha=5\\times10^{-5}\\ \\mathrm{K^{-1}}$）について，$P_2-P_1=1\\times10^{8}\\ \\mathrm{Pa}$，$T_2-T_1=100\\ \\mathrm K$ のとき (1) の値を求めよ．また，固体が外に正味の仕事をする（熱機関として働く）のは，$P$ を横軸，$T$ を縦軸とした平面でサイクルを時計回り・反時計回りのどちらにたどるときか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $W=-V_1\\alpha(P_2-P_1)(T_2-T_1)$．\n(2) $W_{\\rm line}=\\frac12V_1\\kappa_T(P_2^2-P_1^2)-\\frac12V_1\\alpha(P_1+P_2)(T_2-T_1)$．等温→等圧経路との差は $W_{\\rm line}-W_{\\rm iso\\to isobar}=\\frac12V_1\\alpha(P_2-P_1)(T_2-T_1)$．\n(3) $W=-0.5\\ \\mathrm J$．(1) の向き（反時計回り）のとき固体は外に $0.5\\ \\mathrm J$ の仕事をし，熱機関として働く．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$dW=-P\\,dV=V_1(\\kappa_TP\\,dP-\\alpha P\\,dT)$．\n(1) 各辺：\n・$T=T_1$，$P_1\\to P_2$：$\\frac12V_1\\kappa_T(P_2^2-P_1^2)$\n・$P=P_2$，$T_1\\to T_2$：$-V_1\\alpha P_2(T_2-T_1)$\n・$T=T_2$，$P_2\\to P_1$：$-\\frac12V_1\\kappa_T(P_2^2-P_1^2)$\n・$P=P_1$，$T_2\\to T_1$：$+V_1\\alpha P_1(T_2-T_1)$\n和をとると $\\kappa_T$ の項は打ち消し合い\n\\[ W=-V_1\\alpha(P_2-P_1)(T_2-T_1). \\]\n$\\kappa_TP\\,dP=d(\\frac12\\kappa_TP^2)$ は完全微分なので周回積分に寄与せず，$-\\alpha P\\,dT$ だけが残る．グリーンの定理で $-\\oint\\alpha P\\,dT=-\\alpha\\iint dP\\,dT\\cdot(\\pm1)$ となり，長方形の面積に比例する．\n(2) $P=P_1+(P_2-P_1)s$，$T=T_1+(T_2-T_1)s$（$0\\le s\\le1$）とおくと\n\\[ W_{\\rm line}=\\frac12V_1\\kappa_T(P_2^2-P_1^2)-V_1\\alpha(T_2-T_1)\\int_0^1P\\,ds=\\frac12V_1\\kappa_T(P_2^2-P_1^2)-\\frac12V_1\\alpha(P_1+P_2)(T_2-T_1). \\]\n等温→等圧の経路では $W=\\frac12V_1\\kappa_T(P_2^2-P_1^2)-V_1\\alpha P_2(T_2-T_1)$．差は\n\\[ W_{\\rm line}-W=\\frac12V_1\\alpha(P_2-P_1)(T_2-T_1), \\]\nすなわち (1) のサイクルの半分の大きさで，二つの経路が囲む三角形の面積に対応する．\n(3) $W=-10^{-6}\\times5\\times10^{-5}\\times10^8\\times100=-0.5\\ \\mathrm J$．(1) の順序（高圧で昇温，低圧で降温）は $P$–$T$ 平面で $(P_1,T_1)\\to(P_2,T_1)\\to(P_2,T_2)$ と進むので，$P$ 横軸・$T$ 縦軸で反時計回りにあたる．このとき $W<0$ で，固体は外に正味 $0.5\\ \\mathrm J$ の仕事をする（熱機関）．時計回りにたどると $W=+0.5\\ \\mathrm J$ となり，外から仕事をされる．したがって熱機関として働くのは反時計回りのときである．"
+   }
+  ],
+  "idea": {
+   "tex": "−P dV のうち圧縮項は完全微分で周回積分に寄与せず，熱膨張項 −αP dT だけが P–T 平面の囲む面積に比例する正味の仕事を生む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "仕事",
+   "経路依存性",
+   "完全微分",
+   "熱膨張",
+   "等温圧縮率",
+   "グリーンの定理"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-109",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 1,
+  "minutes": 20,
+  "theme": "エネルギー密度の体積依存性から圧力を決める",
+  "topic": "エネルギー密度の体積依存性から圧力を決める",
+  "statement": {
+   "tex": "断熱的なピストン付き容器にある物質のエネルギー密度 $u$ は，体積 $V$ を準静的に変えたとき $u\\propto V^{-3/2}$ に従うとする．\n\\begin{enumerate}\n\\item 体積を $V$ から $V+\\Delta V$ に増やしたときの全エネルギー変化 $\\Delta U$ と，物質が外にした仕事 $p\\Delta V$ のつり合いから，圧力 $p$ を $u$ で表せ．\n\\item 一般に $u(V)$ が任意の関数のとき $p$ を $u$ と $du/dV$ で表せ．これを用いて，$u$ が体積に依らない物質と，$U=uV$ が体積に依らない物質の圧力をそれぞれ求めよ．\n\\item 互いに相互作用しない放射（$p=u/3$）と (1) の物質が，体積 $V_0$ で等しいエネルギー密度をもつ．体積が $8V_0$ に断熱膨張したときの全体の実効的な $w_{\\rm eff}=p_{\\rm tot}/u_{\\rm tot}$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p=u/2$．　(2) $p=-u-V\\frac{du}{dV}$；$u$ 一定なら $p=-u$，$U$ 一定なら $p=0$．　(3) $w_{\\rm eff}=\\frac{1+\\sqrt2}{6}\\approx0.402$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $U=uV\\propto V^{-1/2}$ なので $\\Delta U=-\\frac12\\frac{U}{V}\\Delta V=-\\frac12u\\Delta V$．断熱過程でエネルギー保存 $\\Delta U=-p\\Delta V$ より $p=u/2$．（一般に $u\\propto V^{-(1+w)}$ なら $p=wu$．ここでは $w=1/2$．）\n\n(2) $p=-\\frac{dU}{dV}=-\\frac{d(uV)}{dV}=-u-V\\frac{du}{dV}$．$u$ 一定（真空のエネルギー）なら $p=-u$（負圧）．$U$ 一定（塵）なら $p=0$．\n\n(3) 体積 $8V_0$ で $u_r=u_0(1/8)^{4/3}=u_0/16$，$u_x=u_0(1/8)^{3/2}=u_0/(16\\sqrt2)$．\n\\[w_{\\rm eff}=\\frac{u_r/3+u_x/2}{u_r+u_x}=\\frac{\\frac13+\\frac{1}{2\\sqrt2}}{1+\\frac1{\\sqrt2}}=\\frac{2\\sqrt2+3}{6(\\sqrt2+1)}=\\frac{(\\sqrt2+1)^2}{6(\\sqrt2+1)}=\\frac{1+\\sqrt2}{6}\\approx0.402.\\]\n膨張とともに薄まりにくい放射（$w=1/3$）の割合が増え，$w_{\\rm eff}$ は $1/2$ と $1/3$ の平均 $5/12$ から $1/3$ へ向かって減っていく．"
+   }
+  ],
+  "idea": {
+   "tex": "断熱膨張のエネルギー収支 dU=-p dV が，エネルギー密度の体積依存性から状態方程式を一意に決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $p$：u/2\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "状態方程式",
+   "断熱膨張",
+   "圧力",
+   "宇宙論的流体"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-110",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 1,
+  "minutes": 15,
+  "theme": "滝の落下による水温上昇と蒸発による相殺",
+  "topic": "滝の落下による水温上昇と蒸発による相殺",
+  "statement": {
+   "tex": "川の水が流速 $u=3.0\\ \\mathrm{m/s}$ で滝の上端に達し，高さ $h=50\\ \\mathrm{m}$ を落下して滝つぼに入る．水の比熱を $c=4186\\ \\mathrm{J/(kg\\,K)}$，重力加速度を $g=9.81\\ \\mathrm{m/s^2}$ とし，空気抵抗による空気への散逸は無視する．\n\\begin{enumerate}\n\\item 水の力学的エネルギーがすべて水自身の内部エネルギーになるとき，滝つぼでの水温上昇 $\\Delta T$ を求めよ．\n\\item 同じ条件（流速 $u$ を含む）で $\\Delta T=1.0\\ \\mathrm{K}$ となるには，落差は何 m 必要か．\n\\item 実際には滝つぼでしぶきの一部が蒸発する．落下した水の質量のうち割合 $f$ が蒸発するとき，残りの水の温度が全く上がらないための $f$ を求めよ．蒸発熱を $L=2.26\\times10^{6}\\ \\mathrm{J/kg}$ とし，蒸発する水自身の温度変化は無視する．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Delta T\\approx0.118\\ \\mathrm{K}$　(2) 約 $426\\ \\mathrm{m}$　(3) $f\\approx2.2\\times10^{-4}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 水 1 kg あたりの力学的エネルギーは\n\\[ e=gh+\\tfrac12u^2=9.81\\times50+4.5=495\\ \\mathrm{J/kg}. \\]\nこれがすべて熱になるので $\\Delta T=e/c=495/4186\\approx0.118\\ \\mathrm{K}$．\n\n(2) $gh+\\tfrac12u^2=c\\times1.0$ より $h=(4186-4.5)/9.81\\approx426\\ \\mathrm{m}$．1 K 上げるには 400 m を超える落差が要る．これは熱の仕事当量 $4.19\\ \\mathrm{J/cal}$ が「1 g の水を 1 K 上げる熱 ≒ 1 g の物体を約 427 m 持ち上げる仕事」に等しいことの言い換えである．\n\n(3) 1 kg あたりのエネルギー収支は，残りの水 $(1-f)$ kg の温度上昇を $\\Delta T'$ として\n\\[ (1-f)c\\,\\Delta T'=e-fL. \\]\n$\\Delta T'=0$ より $f=e/L=495/(2.26\\times10^6)\\approx2.2\\times10^{-4}$．わずか 0.02％ の蒸発で温度上昇が打ち消されるので，滝つぼで温度上昇を実測するのは難しい．"
+   }
+  ],
+  "idea": {
+   "tex": "落下による温度上昇は 1 K あたり約 430 m の落差を要するほど小さく，蒸発潜熱が約 4600 倍大きいため，ごくわずかな蒸発で相殺される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱の仕事当量",
+   "エネルギー保存",
+   "潜熱",
+   "蒸発"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-111",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 1,
+  "minutes": 20,
+  "theme": "弾丸の衝突による融解と状態量としての終状態",
+  "topic": "弾丸の衝突による融解と状態量としての終状態",
+  "statement": {
+   "tex": "質量 $m=10\\ \\mathrm{g}$ の鉛の弾丸（温度 $27\\ ^\\circ\\mathrm{C}$）がある．鉛の比熱 $c=130\\ \\mathrm{J/(kg\\,K)}$（固体・液体とも一定），融点 $327.5\\ ^\\circ\\mathrm{C}$，融解熱 $L_{\\mathrm{Pb}}=2.47\\times10^{4}\\ \\mathrm{J/kg}$，氷の融解熱 $L=3.34\\times10^{5}\\ \\mathrm{J/kg}$ とする．\n\\begin{enumerate}\n\\item 弾丸が剛体の壁に当たって止まり，運動エネルギーがすべて弾丸自身の内部エネルギーになるとする．弾丸がちょうど全部融ける速さ $v_0$ を求めよ．\n\\item 速さ $v_0$ の同じ弾丸が $0\\ ^\\circ\\mathrm{C}$ の大きな氷塊に打ち込まれて止まり，最終的に弾丸も $0\\ ^\\circ\\mathrm{C}$ になった．融ける氷の質量を求めよ．\n\\item (2) の途中で弾丸が一時的に融けたかどうかは，(2) の答えに影響するか．理由とともに答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $v_0\\approx357\\ \\mathrm{m/s}$　(2) 約 $2.0\\ \\mathrm{g}$　(3) 影響しない（終状態だけで決まる）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $27\\ ^\\circ\\mathrm{C}$ から融点までの加熱と融解に要する熱は 1 kg あたり\n\\[ c(327.5-27)+L_{\\mathrm{Pb}}=130\\times300.5+24700\\approx6.38\\times10^{4}\\ \\mathrm{J/kg}. \\]\n$\\tfrac12v_0^2$ をこれに等しくおいて $v_0=\\sqrt{2\\times6.38\\times10^4}\\approx357\\ \\mathrm{m/s}$．\n\n(2) 始状態（速さ $v_0$，$27\\ ^\\circ\\mathrm{C}$ の固体の弾丸と $0\\ ^\\circ\\mathrm{C}$ の氷）から終状態（$0\\ ^\\circ\\mathrm{C}$ の固体の弾丸，$0\\ ^\\circ\\mathrm{C}$ の氷と水）へのエネルギー収支は\n\\[ \\tfrac12mv_0^2+mc(27-0)=M L. \\]\n$\\tfrac12v_0^2=6.38\\times10^4\\ \\mathrm{J/kg}$，$c\\times27=3.5\\times10^3\\ \\mathrm{J/kg}$ より\n\\[ M=\\frac{0.010\\times(6.38\\times10^4+3.5\\times10^3)}{3.34\\times10^5}\\approx2.0\\times10^{-3}\\ \\mathrm{kg}. \\]\n\n(3) 影響しない．内部エネルギーは状態量なので，始状態と終状態が同じならエネルギー収支は途中の経路（弾丸が一時的に融けて再び固まったかどうか）によらない．一時的に融けても，再凝固のときに鉛の融解熱が氷に戻されるだけである．"
+   }
+  ],
+  "idea": {
+   "tex": "運動エネルギーが熱になる問題でも，最終的な融解量は内部エネルギーが状態量であることから始状態と終状態だけで決まり，途中の相変化には依存しない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱の仕事当量",
+   "融解熱",
+   "状態量",
+   "エネルギー保存"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-112",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 1,
+  "minutes": 20,
+  "theme": "体膨張率3αの適用範囲：空洞と有限温度差",
+  "topic": "体膨張率3αの適用範囲：空洞と有限温度差",
+  "statement": {
+   "tex": "線膨張率 $\\alpha$ の等方的な固体について考える．\n\\begin{enumerate}\n\\item この固体でできた中空の容器（内部は空洞）の内容積は，同じ物質で中まで詰まった物体と同じく体膨張率 $3\\alpha$ で増加することを示せ．\n\\item アルミニウム（$\\alpha=2.3\\times10^{-5}\\ \\mathrm{K^{-1}}$，一定とする）の立方体を $\\Delta T=500\\ \\mathrm{K}$ 加熱する．長さが $l=l_0(1+\\alpha\\Delta T)$ に従うとして，体積の相対変化の厳密値を求め，近似式 $3\\alpha\\Delta T$ の相対誤差を求めよ．\n\\item 同じ立方体の表面積の膨張率（1 次近似）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) 厳密値 $0.03490$，近似 $0.0345$，相対誤差約 $1.1\\%$　(3) $2\\alpha$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 等方的で一様な温度変化では，物体内の任意の 2 点間距離が同じ割合 $1+\\alpha\\Delta T$ で伸びる（相似拡大）．空洞の境界面も物質の点からなるので，空洞は同じ倍率で相似に拡大し，その体積は $(1+\\alpha\\Delta T)^3\\simeq1+3\\alpha\\Delta T$ 倍になる．つまり空洞は「同じ物質で埋めた場合」と同じに膨張する．\n\n(2) $\\alpha\\Delta T=0.0115$．厳密値 $(1+0.0115)^3-1=0.0345+3(0.0115)^2+(0.0115)^3=0.03490$．近似値は $0.0345$ なので相対誤差 $\\dfrac{0.03490-0.0345}{0.03490}=1.1\\%$．誤差の主項は $3\\alpha^2\\Delta T^2$ で，相対誤差はおよそ $\\alpha\\Delta T$ 程度である．\n\n(3) 面積 $S\\propto l^2$ より $\\dfrac{dS}{S}=2\\dfrac{dl}{l}$，面膨張率は $2\\alpha$．"
+   }
+  ],
+  "idea": {
+   "tex": "等方膨張は相似拡大なので空洞も物質と同じに膨張する．β=3αは1次近似で，誤差は αΔT の程度．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 証明\n(2) 記述\n(3) 2α"
+  },
+  "methods": [],
+  "tags": [
+   "熱膨張",
+   "線膨張率",
+   "体膨張率",
+   "相似拡大"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-113",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 1,
+  "minutes": 20,
+  "theme": "定圧加熱の熱と仕事の比から自由度を読む",
+  "topic": "定圧加熱の熱と仕事の比から自由度を読む",
+  "statement": {
+   "tex": "理想気体を一定圧力のもとで加熱するとき，吸収した熱 $Q$ と外にした仕事 $W$ の比 $Q/W$ を考える．\n\\begin{enumerate}\n\\item $Q/W$ を比熱比 $\\gamma$ で表し，物質量や温度変化によらないことを示せ．\n\\item ある気体で $Q/W=4.0$ であった．$\\gamma$ と，エネルギー等分配則で寄与する自由度の数 $f$ を求め，どんな分子が考えられるか述べよ．\n\\item He 1 mol と N$_2$ 1 mol の混合気体（常温）について $Q/W$ と混合気体の $\\gamma$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $Q/W=\\dfrac{\\gamma}{\\gamma-1}=C_p/R$　(2) $\\gamma=4/3$，$f=6$（非直線形の多原子分子）　(3) $Q/W=3.0$，$\\gamma=1.5$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $n$ mol の気体で $W=p\\Delta V=nR\\Delta T$，$Q=nC_p\\Delta T$．よって $Q/W=C_p/R=\\dfrac{\\gamma}{\\gamma-1}$（$C_p-C_V=R$ を使った）．\n\n(2) $\\dfrac{\\gamma}{\\gamma-1}=4$ より $\\gamma=4/3$．$C_p=4R$，$C_V=3R=\\dfrac f2R$ より $f=6$（並進 3＋回転 3）．H$_2$O，CH$_4$ などの非直線形多原子分子（振動は凍結）．\n\n(3) 混合気体の $C_p$ は物質量の重み付き平均：$C_p=\\dfrac{\\frac52R+\\frac72R}{2}=3R$．よって $Q/W=3.0$，$C_V=2R$，$\\gamma=1.5$．$\\gamma$ は各成分の $\\gamma$ の平均 $(1.667+1.4)/2=1.53$ にはならないことに注意．"
+   }
+  ],
+  "idea": {
+   "tex": "定圧過程の Q/W = Cp/R は分子の自由度を直接表す．混合気体では γ ではなく比熱を平均する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $\\gamma$：4/3 ; $f$：6\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "定圧過程",
+   "比熱比",
+   "自由度",
+   "混合気体"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-114",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 1,
+  "minutes": 15,
+  "theme": "比熱と比熱比から気体の分子量を同定",
+  "topic": "比熱と比熱比から気体の分子量を同定",
+  "statement": {
+   "tex": "未知の理想気体の単位質量あたりの定圧比熱 $c_p$ と比熱比 $\\gamma$ を測定した．\n\\begin{enumerate}\n\\item モル質量 $M$ を $c_p,\\ \\gamma,\\ R$ で表せ．\n\\item $c_p=1.04\\times10^3\\ \\mathrm{J/(kg\\,K)}$，$\\gamma=1.40$ の気体と，$c_p=5.19\\times10^3\\ \\mathrm{J/(kg\\,K)}$，$\\gamma=1.667$ の気体の $M$ を求め，気体を推定せよ．\n\\item 前者の気体の単位質量あたりの定積比熱を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $M=\\dfrac{\\gamma R}{(\\gamma-1)c_p}$　(2) $2.80\\times10^{-2}\\ \\mathrm{kg/mol}$（N$_2$），$4.00\\times10^{-3}\\ \\mathrm{kg/mol}$（He）　(3) $743\\ \\mathrm{J/(kg\\,K)}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 単位質量あたり $c_p-c_V=R/M$，$c_V=c_p/\\gamma$ より $\\dfrac RM=c_p\\left(1-\\dfrac1\\gamma\\right)$，$M=\\dfrac{\\gamma R}{(\\gamma-1)c_p}$．\n\n(2) $M=\\dfrac{1.40\\times8.314}{0.40\\times1.04\\times10^3}=2.80\\times10^{-2}\\ \\mathrm{kg/mol}$．$\\gamma=1.40$ は 2 原子分子なので N$_2$（CO の可能性もある）．$M=\\dfrac{1.667\\times8.314}{0.667\\times5.19\\times10^3}=4.00\\times10^{-3}\\ \\mathrm{kg/mol}$，$\\gamma=5/3$ の単原子分子なので He．\n\n(3) $c_V=c_p/\\gamma=1.04\\times10^3/1.40=743\\ \\mathrm{J/(kg\\,K)}$．"
+   }
+  ],
+  "idea": {
+   "tex": "単位質量あたりの比熱の差は R/M なので，cp と γ の測定から分子量が逆算できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "比熱",
+   "比熱比",
+   "Mayerの関係",
+   "分子量"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-115",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 1,
+  "minutes": 20,
+  "theme": "音速から比熱比と比熱を求める",
+  "topic": "音速から比熱比と比熱を求める",
+  "statement": {
+   "tex": "理想気体中の音速は $c=\\sqrt{\\gamma RT/M}$ で与えられる（断熱的な圧縮・膨張）．\n\\begin{enumerate}\n\\item $300\\ \\mathrm{K}$ の窒素（$M=2.80\\times10^{-2}\\ \\mathrm{kg/mol}$）中で音速 $353\\ \\mathrm{m/s}$ が測定された．$\\gamma$ と単位質量あたりの定積比熱・定圧比熱を求めよ．\n\\item 同温のヘリウム（$M=4.00\\times10^{-3}\\ \\mathrm{kg/mol}$）中の音速 $1019\\ \\mathrm{m/s}$ から $\\gamma$ を求め，単原子気体であることを確かめよ．\n\\item 同温でのヘリウムと窒素の音速の比を，$\\gamma$ の理論値（$5/3$ と $7/5$）から求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\gamma=1.40$，$c_V=744\\ \\mathrm{J/(kg\\,K)}$，$c_p=1.04\\times10^3\\ \\mathrm{J/(kg\\,K)}$　(2) $\\gamma=1.665\\simeq5/3$　(3) $2.89$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\gamma=\\dfrac{c^2M}{RT}=\\dfrac{353^2\\times2.80\\times10^{-2}}{8.314\\times300}=1.399\\simeq1.40$．$c_V=\\dfrac{R}{M(\\gamma-1)}=\\dfrac{8.314}{2.80\\times10^{-2}\\times0.399}=744\\ \\mathrm{J/(kg\\,K)}$，$c_p=\\gamma c_V=1.04\\times10^3\\ \\mathrm{J/(kg\\,K)}$．\n\n(2) $\\gamma=\\dfrac{1019^2\\times4.00\\times10^{-3}}{8.314\\times300}=1.665$，$5/3$ に一致し単原子気体である．\n\n(3) $\\dfrac{c_{\\mathrm{He}}}{c_{\\mathrm{N_2}}}=\\sqrt{\\dfrac{(5/3)/4.00\\times10^{-3}}{(7/5)/2.80\\times10^{-2}}}=\\sqrt{\\dfrac{25}{3}}=2.89$．"
+   }
+  ],
+  "idea": {
+   "tex": "音速は断熱圧縮率で決まり γ を含むので，音速測定から比熱比，さらに Mayer の関係で比熱そのものが求まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 2.89"
+  },
+  "methods": [],
+  "tags": [
+   "比熱比",
+   "音速",
+   "Mayerの関係",
+   "比熱"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-116",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 1,
+  "minutes": 20,
+  "theme": "気温が高さとともに 6.5 K/km 下がる大気：p = p₀(1 − Γz/T₀)^{mg/RΓ}，気圧が 1/e になる高さ 7.67 km（等温なら 8.43 km）",
+  "topic": "気温が高さとともに 6.5 K/km 下がる大気：p = p₀(1 − Γz/T₀)^{mg/RΓ}，気圧が 1/e になる高さ 7.67 km（等温なら 8.43 km）",
+  "statement": {
+   "tex": "気温が $T=T_0-\\Gamma z$（$T_0=288$ K，$\\Gamma=6.5$ K/km）の理想気体の大気（$m=0.029$ kg/mol）を考える．\n\\begin{enumerate}\n\\item 圧力の高さ依存性を求めよ．\n\\item 気圧が地表の $e^{-1}$ になる高さを求めよ．\n\\item $T_0$ の等温大気の値と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p=p_0\\left(1-\\frac{\\Gamma z}{T_0}\\right)^{mg/(R\\Gamma)}$（指数 $5.26$）　(2) $7.67$ km　(3) $\\frac{RT_0}{mg}=8.43$ km"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\frac{dp}{dz}=-\\frac{mpg}{RT}$．"
+   }
+  ],
+  "idea": {
+   "tex": "上空が冷えると気圧は速く下がる．原題の等温大気を減率のある大気にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "静水圧平衡",
+   "大気",
+   "減率"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-117",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 1,
+  "minutes": 25,
+  "theme": "熱気球の上昇：浮く温度 338 K，10 K 上げたときの最大高度は厳密に 1.28 km（1次近似 1.42 km）",
+  "topic": "熱気球の上昇：浮く温度 338 K，10 K 上げたときの最大高度は厳密に 1.28 km（1次近似 1.42 km）",
+  "statement": {
+   "tex": "体積 $V=2800$ m$^3$，全質量 $M=500$ kg の気球が，等温（$T_0=288$ K，地上の密度 $1.2$ kg/m$^3$，スケールハイト $8.4$ km）の大気にある．気球の中の圧力は外と同じ．\n\\begin{enumerate}\n\\item 地上でつり合う中の温度 $T_G$ を求めよ．\n\\item 中の温度を $T_G+10$ K に保つとき，最大の高さを厳密に求めよ．\n\\item $\\Delta T/T_G$ の1次の近似 $H\\frac{T_0\\Delta T}{T_G(T_G-T_0)}$ と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac{T_0}{1-M/(\\rho_0V)}=338$ K　(2) $1.28$ km　(3) $1.42$ km（約 $11$\\% 大きい）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\rho_0e^{-z/H}V\\left(1-\\frac{T_0}{T_G+\\Delta T}\\right)=M$．"
+   }
+  ],
+  "idea": {
+   "tex": "近似の精度を数値で確かめる．原題の1次の近似を厳密な値と比べさせた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "浮力",
+   "熱気球",
+   "等温大気"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "TD-01-009",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -4061,6 +4624,1697 @@
   }
  },
  {
+  "id": "TD-01-118",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 30,
+  "theme": "直線経路での熱の出入りと負の熱容量",
+  "topic": "直線経路での熱の出入りと負の熱容量",
+  "statement": {
+   "tex": "$N$ 個の単原子理想気体（$U=\\frac32NkT$）を，$P$–$V$ 平面で状態 $a=(V_1,3P_1)$ から状態 $b=(3V_1,P_1)$ へ直線に沿って準静的に変化させる．$T_a=3P_1V_1/Nk$ とする．\n\\begin{enumerate}\n\\item 全過程で気体が吸収する正味の熱を $NkT_a$ で表せ．\n\\item 途中で気体が熱を吸収する過程から放出する過程に切り替わる．その点の体積を求め，吸収熱と放出熱をそれぞれ求めよ．\n\\item この経路に沿った熱容量 $C=\\delta Q/dT$ を $x=V/V_1$ の関数として求めよ．$C$ が発散する点と負になる区間を求め，物理的に説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac43NkT_a$．\n(2) $V=\\frac52V_1$．吸収 $\\frac32NkT_a$，放出 $\\frac16NkT_a$．\n(3) $C=Nk\\,\\dfrac{5-2x}{2-x}$．$x=2$（温度最大点）で発散，$2<x<\\frac52$ で負．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "直線は $P=P_1(4-x)$，$x=V/V_1\\in[1,3]$．$PV=P_1V_1x(4-x)$，$T=PV/Nk=\\frac{T_a}{3}x(4-x)$．$T_a=T_b$ である．\n(1) $\\Delta U=0$（始終点の温度が等しい）．仕事は台形の面積 $\\frac{3P_1+P_1}{2}\\cdot2V_1=4P_1V_1$．よって $Q=4P_1V_1=\\frac43NkT_a$．\n(2) $\\delta Q=dU+P\\,dV=\\frac32d(PV)+P\\,dV$．$x$ について\n\\[ \\frac{\\delta Q}{dx}=P_1V_1\\left[\\frac32(4-2x)+(4-x)\\right]=P_1V_1(10-4x). \\]\n$x<\\frac52$ で吸熱，$x>\\frac52$ で放熱．\n\\[ Q_{\\rm in}=P_1V_1\\int_1^{5/2}(10-4x)dx=\\frac92P_1V_1=\\frac32NkT_a,\\qquad Q_{\\rm out}=-P_1V_1\\int_{5/2}^3(10-4x)dx=\\frac12P_1V_1=\\frac16NkT_a. \\]\n差 $4P_1V_1$ は (1) と一致する．\n(3) $dT/dx=\\frac{T_a}{3}(4-2x)=\\frac{P_1V_1}{Nk}(4-2x)$ より\n\\[ C=\\frac{\\delta Q/dx}{dT/dx}=Nk\\frac{10-4x}{4-2x}=Nk\\frac{5-2x}{2-x}. \\]\n$x=1$ では $C=3Nk$．$x=2$ で温度が最大（$T_{\\max}=\\frac43T_a$）となり $dT=0$ だが $\\delta Q\\ne0$ なので $C$ は発散する．$2<x<\\frac52$ では温度は下がっているのに熱を吸収しているので $C<0$：吸収した熱以上の仕事を外にしている．$x=\\frac52$ で $C=0$（経路が断熱線に接する），$x>\\frac52$ では冷えながら熱を放出し $C>0$ に戻る．$C$ は状態量ではなく経路に依存する量であることがよくわかる．"
+   }
+  ],
+  "idea": {
+   "tex": "直線経路では熱の出入りの切替点（断熱線との接点）と温度最大点がずれ，その間で経路に沿った熱容量が負になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱容量",
+   "理想気体",
+   "準静的過程",
+   "経路依存性",
+   "負の熱容量",
+   "第1法則"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-119",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 25,
+  "theme": "vdW気体の自由膨張と断熱再圧縮",
+  "topic": "vdW気体の自由膨張と断熱再圧縮",
+  "statement": {
+   "tex": "単原子ファンデルワールス気体 $P=\\dfrac{NkT}{V-bN}-\\dfrac{aN^2}{V^2}$（$a,b>0$）を考える．定積熱容量は $\\frac32Nk$ とする．断熱容器内で体積 $V_1$，温度 $T_i$ にあった気体を，真空の部分へ自由膨張させて体積 $V_2$ とし，平衡に達した後，ピストンで可逆断熱的にゆっくり体積 $V_1$ まで押し戻した．\n\\begin{enumerate}\n\\item 自由膨張後の温度 $T_f$ と，自由膨張でのエントロピー増加 $\\Delta S$ を求めよ．\n\\item 再圧縮後の温度 $T_3$ を求めよ．\n\\item $T_3>T_i$ であることを，計算に頼らない熱力学的議論で示せ．さらに $Nk=1$，$aN^2=0.5$，$bN=0.05$，$V_1=1$，$V_2=3$，$T_i=1$（すべて同じ単位系）で $T_f$，$T_3$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T_f=T_i-\\dfrac{2aN}{3k}\\left(\\dfrac1{V_1}-\\dfrac1{V_2}\\right)$，$\\Delta S=Nk\\ln\\dfrac{V_2-bN}{V_1-bN}+\\frac32Nk\\ln\\dfrac{T_f}{T_i}$ (2) $T_3=T_f\\left(\\dfrac{V_2-bN}{V_1-bN}\\right)^{2/3}$ (3) 証明（解説参照）；$T_f\\approx0.778$，$T_3\\approx1.655$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$(\\partial E/\\partial V)_T=T(\\partial P/\\partial T)_V-P=aN^2/V^2$ より $E=\\frac32NkT-\\frac{aN^2}{V}$．$(\\partial S/\\partial V)_T=(\\partial P/\\partial T)_V=Nk/(V-bN)$ より $S=\\frac32Nk\\ln T+Nk\\ln(V-bN)+\\text{const}$．\n\n(1) 自由膨張では $Q=W=0$ で $E$ 保存：$\\frac32NkT_f-\\frac{aN^2}{V_2}=\\frac32NkT_i-\\frac{aN^2}{V_1}$ より\n$T_f=T_i-\\frac{2aN}{3k}\\left(\\frac1{V_1}-\\frac1{V_2}\\right)$．エントロピー変化は上の $S$ の式から $\\Delta S=Nk\\ln\\frac{V_2-bN}{V_1-bN}+\\frac32Nk\\ln\\frac{T_f}{T_i}$．\n\n(2) 可逆断熱では $S$ 一定，$T(V-bN)^{2/3}=\\text{const}$．よって $T_3=T_f\\left(\\frac{V_2-bN}{V_1-bN}\\right)^{2/3}$．\n\n(3) 全過程で熱の出入りはなく，外部は再圧縮で正の仕事 $W>0$ をする（圧縮過程で $P>0$）．第一法則より $E_3-E_i=W>0$．体積は始めと同じ $V_1$ なので $E_3-E_i=\\frac32Nk(T_3-T_i)$，ゆえに $T_3>T_i$．（エントロピーで言えば $S_3=S_f>S_i$ で同体積なので温度が高い．）\n数値：$T_f=1-\\frac23\\times0.5\\times(1-\\frac13)=0.778$，$T_3=0.778\\times(2.95/0.95)^{2/3}=1.655$．"
+   }
+  ],
+  "idea": {
+   "tex": "自由膨張で失った温度は可逆圧縮で取り戻す以上に上がる：不可逆過程で生じたエントロピーが同じ体積での高温として残る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ファンデルワールス気体",
+   "自由膨張",
+   "可逆断熱",
+   "エントロピー生成"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-120",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 25,
+  "theme": "実在気体モデルの整合性・断熱線・断熱仕事",
+  "topic": "実在気体モデルの整合性・断熱線・断熱仕事",
+  "statement": {
+   "tex": "ある気体（粒子数一定）の内部エネルギーと圧力が，正の定数 $a,b$ を用いて\n\\[ U(T,V)=\\frac{a}{V}+bV^{1/2}T^2,\\qquad P(T,V)=\\frac{a}{V^2}+\\frac{bT^2}{2V^{1/2}} \\]\nで与えられるとする．\n\\begin{enumerate}\n\\item エネルギー方程式 $\\left(\\frac{\\partial U}{\\partial V}\\right)_T=T\\left(\\frac{\\partial P}{\\partial T}\\right)_V-P$ が満たされることを確かめよ．\n\\item 点 $(T_0,V_0)$ を通る準静的断熱線 $V(T)$ を求めよ．\n\\item この断熱線に沿って $V_0$ から $4V_0$ まで膨張するとき，気体が外にする仕事を2通り（$\\int P\\,dV$ と $-\\Delta U$）で求め，一致を確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 両辺とも $-\\frac{a}{V^2}+\\frac{bT^2}{2V^{1/2}}$．　(2) $V^{1/2}T$ 一定，$V=V_0(T_0/T)^2$．　(3) $W=\\frac{3a}{4V_0}+\\frac12bV_0^{1/2}T_0^2$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\left(\\frac{\\partial U}{\\partial V}\\right)_T=-\\frac{a}{V^2}+\\frac{bT^2}{2V^{1/2}}$．右辺：$T\\left(\\frac{\\partial P}{\\partial T}\\right)_V=\\frac{bT^2}{V^{1/2}}$，これから $P$ を引くと $-\\frac{a}{V^2}+\\frac{bT^2}{2V^{1/2}}$．一致する．（実際，$F=\\frac aV-bV^{1/2}T^2$ から $S=2bV^{1/2}T$，$U=F+TS$，$P=-\\partial F/\\partial V$ が得られる．）\n(2) $dU+PdV=0$：\n\\[ 2bV^{1/2}T\\,dT+\\left(-\\frac{a}{V^2}+\\frac{bT^2}{2V^{1/2}}+\\frac{a}{V^2}+\\frac{bT^2}{2V^{1/2}}\\right)dV=2bV^{1/2}TdT+\\frac{bT^2}{V^{1/2}}dV=0. \\]\n$\\frac{2dT}{T}+\\frac{dV}{V}=0$ より $VT^2$ 一定（$S=2bV^{1/2}T$ 一定と同じ），$V=V_0(T_0/T)^2$．$a$ は断熱線に現れない．\n(3) 断熱線上 $T=T_0\\sqrt{V_0/V}$．\n\\[ \\int_{V_0}^{4V_0}P\\,dV=\\int_{V_0}^{4V_0}\\left(\\frac{a}{V^2}+\\frac{bT_0^2V_0}{2V^{3/2}}\\right)dV=a\\left(\\frac1{V_0}-\\frac1{4V_0}\\right)+bT_0^2V_0\\left(\\frac{1}{V_0^{1/2}}-\\frac{1}{2V_0^{1/2}}\\right)=\\frac{3a}{4V_0}+\\frac12bV_0^{1/2}T_0^2. \\]\n一方，終状態 $T=T_0/2$，$V=4V_0$ で $U_f=\\frac{a}{4V_0}+b(2V_0^{1/2})\\frac{T_0^2}{4}=\\frac{a}{4V_0}+\\frac12bV_0^{1/2}T_0^2$，$U_i=\\frac a{V_0}+bV_0^{1/2}T_0^2$．\n\\[ -\\Delta U=\\frac{3a}{4V_0}+\\frac12bV_0^{1/2}T_0^2, \\]\n一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "与えられた $U$ と $P$ の熱力学的整合性をエネルギー方程式で確認し，断熱条件 $dU+PdV=0$ を積分すると，引力項 $a$ が消えて断熱線が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "状態方程式",
+   "エネルギー方程式",
+   "断熱過程",
+   "第一法則",
+   "仕事"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-121",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 30,
+  "theme": "断熱減率・断熱大気の高さ・浮力振動",
+  "topic": "断熱減率・断熱大気の高さ・浮力振動",
+  "statement": {
+   "tex": "空気を2原子分子の理想気体（比熱比 $\\gamma=7/5$，分子の平均質量 $m=5\\times10^{-26}\\,{\\rm kg}$）とし，$g=9.8\\,{\\rm m/s^2}$，$k_B=1.38\\times10^{-23}\\,{\\rm J/K}$ とする．大気は静水圧平衡 $dP/dz=-\\rho g$ にある．\n\\begin{enumerate}\n\\item 空気塊が周囲と圧力を等しく保ちながら断熱的に上昇するとき，温度の高さ変化率 $\\Gamma=-dT/dz$ が周囲の温度分布によらない定数になることを示し，$\\Gamma$ を ${\\rm K/km}$ 単位で求めよ．\n\\item 大気全体がこの断熱的な温度分布 $T(z)=T_0-\\Gamma z$ をもつとき，大気には上端がある．$T_0=300\\,{\\rm K}$ のとき上端の高さと，圧力分布 $P(z)$ を求めよ．\n\\item 等温大気（温度 $T$）中で空気塊を鉛直に少しずらすと，断熱的に振動する．角振動数 $N$ を $g,\\Gamma,T$ で表し，$T=300\\,{\\rm K}$ での周期を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Gamma=\\dfrac{\\gamma-1}{\\gamma}\\dfrac{mg}{k_B}\\approx10\\,{\\rm K/km}$．　(2) 上端 $z=T_0/\\Gamma\\approx30\\,{\\rm km}$，$P=P_0(1-\\Gamma z/T_0)^{7/2}$．　(3) $N=\\sqrt{g\\Gamma/T}\\approx1.8\\times10^{-2}\\,{\\rm s^{-1}}$，周期 $\\approx3.5\\times10^2\\,{\\rm s}$（約6分）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 断熱過程で $T\\propto P^{(\\gamma-1)/\\gamma}$，すなわち $\\frac{dT}{T}=\\frac{\\gamma-1}{\\gamma}\\frac{dP}{P}$．空気塊の圧力は周囲と等しく，$dP/dz=-\\rho g=-\\frac{Pm}{k_BT_e}g$（$T_e$：周囲の温度）．空気塊がその高さで周囲と同じ温度なら（出発点の近傍）\n\\[ \\frac{dT}{dz}=-\\frac{\\gamma-1}{\\gamma}\\frac{mg}{k_B}\\cdot\\frac{T}{T_e}\\approx-\\frac{\\gamma-1}{\\gamma}\\frac{mg}{k_B}, \\]\nで，周囲の温度分布によらない（$=mg/c_p$，$c_p=\\frac{7}{2}k_B$）．数値：$\\frac27\\cdot\\frac{5\\times10^{-26}\\times9.8}{1.38\\times10^{-23}}=1.01\\times10^{-2}\\,{\\rm K/m}\\approx10\\,{\\rm K/km}$．\n(2) 大気全体が断熱分布なら $T=T_0-\\Gamma z$ は $z=T_0/\\Gamma=300/0.0101\\approx2.96\\times10^4\\,{\\rm m}\\approx30\\,{\\rm km}$ で $0$．$P\\propto T^{\\gamma/(\\gamma-1)}=T^{7/2}$ より $P=P_0(1-\\Gamma z/T_0)^{7/2}$ で，上端で $P=0$．\n(3) 高さ $\\xi$ だけ上げた空気塊の温度は $T-\\Gamma\\xi$，周囲（等温）は $T$．圧力が等しいので密度比は温度の逆比で，単位質量あたりの浮力加速度は\n\\[ \\ddot\\xi=g\\frac{\\rho_e-\\rho_p}{\\rho_p}=g\\frac{T_p-T_e}{T_e}=-\\frac{g\\Gamma}{T}\\xi . \\]\n$N=\\sqrt{g\\Gamma/T}=\\sqrt{9.8\\times0.0101/300}\\approx1.82\\times10^{-2}\\,{\\rm s^{-1}}$，周期 $2\\pi/N\\approx345\\,{\\rm s}$．一般には $N^2=\\frac gT\\left(\\frac{dT_e}{dz}+\\Gamma\\right)$ で，周囲の温度減率が $\\Gamma$ を超えると不安定（対流）になる．"
+   }
+  ],
+  "idea": {
+   "tex": "断熱減率は温度によらない定数 mg/c_p であり，それを基準に断熱大気の有限な高さや成層大気の浮力振動数が求まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "断熱減率",
+   "静水圧平衡",
+   "浮力振動数",
+   "大気安定度",
+   "理想気体"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-122",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 20,
+  "theme": "実在気体の自由膨張と温度降下",
+  "topic": "実在気体の自由膨張と温度降下",
+  "statement": {
+   "tex": "断熱壁で囲まれた容積 $V_1=1.00\\,\\mathrm{L}$ の容器に酸素 $n=1.00\\,\\mathrm{mol}$ が温度 $T_1=300\\,\\mathrm{K}$ で入っている．これを同じく断熱された真空容器とバルブでつなぎ，全容積 $V_2=2.00\\,\\mathrm{L}$ に気体を広げて平衡に達するまで待つ．酸素はファン・デル・ワールス気体\n\\[ \\left(P+\\frac{an^2}{V^2}\\right)(V-nb)=nRT,\\qquad a=0.138\\,\\mathrm{Pa\\,m^6\\,mol^{-2}},\\ b=3.18\\times10^{-5}\\,\\mathrm{m^3\\,mol^{-1}} \\]\nとみなし，定積モル熱容量は $C_V=\\tfrac52R$（温度・体積によらない）とする．$R=8.314\\,\\mathrm{J\\,mol^{-1}K^{-1}}$．\n\\begin{enumerate}\n\\item この気体の内部エネルギーが $U=nC_VT-an^2/V$ と書けることを，$(\\partial U/\\partial V)_T=T(\\partial P/\\partial T)_V-P$ から示せ．\n\\item 膨張後の温度 $T_2$ を求めよ．理想気体の場合との違いの物理的理由を述べよ．\n\\item 気体のエントロピー変化 $\\Delta S$ を求め，同じ膨張を理想気体で行った場合の値 $nR\\ln 2$ と比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照） (2) $T_2\\approx296.7\\,\\mathrm{K}$（約 $3.3\\,\\mathrm{K}$ 低下） (3) $\\Delta S\\approx5.67\\,\\mathrm{J/K}$（理想気体の $5.76\\,\\mathrm{J/K}$ より小さいが正）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 状態方程式より $P=\\dfrac{nRT}{V-nb}-\\dfrac{an^2}{V^2}$，$T(\\partial P/\\partial T)_V=\\dfrac{nRT}{V-nb}$．よって $(\\partial U/\\partial V)_T=an^2/V^2$．積分して $U=f(T)-an^2/V$，$(\\partial U/\\partial T)_V=nC_V$ より $U=nC_VT-an^2/V$（定数は省略）．\n\n(2) 断熱容器で外部に仕事もしないので $\\Delta U=0$：\n\\[ nC_V(T_2-T_1)=an^2\\left(\\frac1{V_2}-\\frac1{V_1}\\right)\\ \\Rightarrow\\ T_2-T_1=-\\frac{an}{C_V}\\left(\\frac1{V_1}-\\frac1{V_2}\\right). \\]\n数値：$\\frac1{V_1}-\\frac1{V_2}=500\\,\\mathrm{m^{-3}}$，$C_V=20.79\\,\\mathrm{J/(mol\\,K)}$ より $\\Delta T=-0.138\\times500/20.79=-3.32\\,\\mathrm{K}$，$T_2=296.7\\,\\mathrm{K}$．分子間引力のポテンシャルエネルギー $-an^2/V$ が膨張で増える（0 に近づく）分を運動エネルギーで賄うため冷える．理想気体では引力が無いので $\\Delta T=0$．\n\n(3) $S$ は状態量なので可逆経路で計算する．$dS=\\dfrac{nC_V}{T}dT+\\left(\\dfrac{\\partial P}{\\partial T}\\right)_VdV=\\dfrac{nC_V}{T}dT+\\dfrac{nR}{V-nb}dV$ より\n\\[ \\Delta S=nC_V\\ln\\frac{T_2}{T_1}+nR\\ln\\frac{V_2-nb}{V_1-nb}. \\]\n第1項 $=20.79\\ln(296.68/300)=-0.232\\,\\mathrm{J/K}$，第2項 $=8.314\\ln(1.9682/0.9682)=5.899\\,\\mathrm{J/K}$．合計 $\\Delta S\\approx5.67\\,\\mathrm{J/K}$．排除体積で実効的な体積比が 2 より大きくなる効果（増加）と，温度低下の効果（減少）が競合し，この条件では後者が勝って理想気体の $nR\\ln2=5.76\\,\\mathrm{J/K}$ よりわずかに小さい．過程は不可逆なので $\\Delta S>0$ である．"
+   }
+  ],
+  "idea": {
+   "tex": "真空への自由膨張は ΔU=0 だが，引力のある実在気体では温度が下がる．エントロピーは状態量として可逆経路で計算する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ジュール膨張",
+   "ファン・デル・ワールス気体",
+   "エントロピー",
+   "内部エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-123",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 25,
+  "theme": "断熱大気の上端と浮力振動",
+  "topic": "断熱大気の上端と浮力振動",
+  "statement": {
+   "tex": "地表（高さ $h=0$）で温度 $T_0=288\\,\\mathrm K$，圧力 $P_0$ の大気を，乾燥空気（モル質量 $M=0.029\\,\\mathrm{kg/mol}$，$\\gamma=C_P/C_V=1.4$）の理想気体とみなす．重力加速度 $g=9.80\\,\\mathrm{m/s^2}$ は一定，気体定数 $R=8.314\\,\\mathrm{J/(mol\\,K)}$ とする．\n\\begin{enumerate}\n\\item 大気全体が，可逆断熱的に上下に動かした空気塊が浮きも沈みもしない状態（中立成層）にあるとする．$T(h)$ と $P(h)$ を求め，この大気が有限の高さ $H$ で終わることを示し，$H$ を数値で求めよ．\n\\item (1) の大気で $P=P_0/2$ となる高さを求め，温度一定 $T_0$ の大気の場合と比較せよ．また，どちらの大気でも単位面積あたりの空気柱の質量が $P_0/g$ であることを示せ．\n\\item 温度一定 $T_0$ の大気中で，空気塊を鉛直に小さく変位させると（変化は可逆断熱的とする）浮力によって振動する．その角振動数 $N$ を $g$，定圧比熱（単位質量あたり）$c_p$，$T_0$ で表し，周期を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T=T_0(1-h/H)$，$P=P_0(1-h/H)^{\\gamma/(\\gamma-1)}$，$H=\\dfrac{\\gamma}{\\gamma-1}\\dfrac{RT_0}{Mg}\\approx29.5$ km（減率 $\\approx9.76$ K/km）　(2) 断熱大気 $h_{1/2}=H(1-2^{-(\\gamma-1)/\\gamma})\\approx5.30$ km，等温大気 $\\dfrac{RT_0}{Mg}\\ln2\\approx5.84$ km　(3) $N=\\dfrac{g}{\\sqrt{c_pT_0}}\\approx1.82\\times10^{-2}\\,\\mathrm{s^{-1}}$，周期 $\\approx345$ s"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 静水圧平衡 $dP/dh=-\\rho g$，理想気体 $\\rho=PM/(RT)$．中立成層では環境の $T$–$P$ 関係が断熱関係 $T\\propto P^{(\\gamma-1)/\\gamma}$ に一致する．対数微分して $\\dfrac{dT}{T}=\\dfrac{\\gamma-1}{\\gamma}\\dfrac{dP}{P}=-\\dfrac{\\gamma-1}{\\gamma}\\dfrac{Mg}{RT}dh$，よって\n\\[\\frac{dT}{dh}=-\\frac{\\gamma-1}{\\gamma}\\frac{Mg}{R}\\equiv-\\Gamma\\approx-9.76\\ \\mathrm{K/km}.\\]\n$T=T_0(1-h/H)$，$H=T_0/\\Gamma=\\dfrac{\\gamma}{\\gamma-1}\\dfrac{RT_0}{Mg}\\approx29.5$ km．$P=P_0(T/T_0)^{\\gamma/(\\gamma-1)}=P_0(1-h/H)^{3.5}$ は $h=H$ で0になり，大気はそこで終わる．\n(2) 断熱大気：$(1-h/H)^{\\gamma/(\\gamma-1)}=1/2$ より $h_{1/2}=H(1-2^{-0.2857})\\approx29.5\\times0.180\\approx5.30$ km．等温大気：$P=P_0e^{-Mgh/(RT_0)}$ より $h_{1/2}=\\frac{RT_0}{Mg}\\ln2\\approx8.43\\times0.693\\approx5.84$ km．断熱大気は上空ほど冷たく密度の減り方が速いので半減高度が低い．\n空気柱の質量は $\\int\\rho\\,dh=-\\frac1g\\int dP=\\frac{P_0-P_{\\rm top}}{g}=\\frac{P_0}{g}$（$P_{\\rm top}=0$）で，温度分布によらない．\n(3) 高さ $h_0$ の空気塊を $\\xi$ だけ持ち上げると，圧力は周囲と同じ $P_0'+\\delta P$（$\\delta P=-\\rho_0g\\xi$）．空気塊の密度は断熱的に $\\delta\\rho_p/\\rho_0=\\frac1\\gamma\\delta P/P_0'$，等温の周囲は $\\delta\\rho_e/\\rho_0=\\delta P/P_0'$．浮力による加速度は\n\\[\\ddot\\xi=-g\\frac{\\rho_p-\\rho_e}{\\rho_0}=-g\\Bigl(\\frac1\\gamma-1\\Bigr)\\frac{\\delta P}{P_0'}=-g^2\\frac{\\gamma-1}{\\gamma}\\frac{M}{RT_0}\\xi .\\]\n$c_p=\\frac{\\gamma}{\\gamma-1}\\frac RM$ を使うと $N^2=\\dfrac{g^2}{c_pT_0}$．$c_p\\approx1.00\\times10^3$ J/(kg K) で $N\\approx9.80/\\sqrt{1003\\times288}\\approx1.82\\times10^{-2}\\,\\mathrm{s^{-1}}$，周期 $2\\pi/N\\approx345$ s．中立成層 (1) では $N=0$ となる．"
+   }
+  ],
+  "idea": {
+   "tex": "断熱減率に一致した大気は約30kmで終わる有限の大気になり，等温大気は断熱変位に対して安定で浮力振動（ブラント=バイサラ振動）をもつ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "断熱減率",
+   "静水圧平衡",
+   "理想気体",
+   "ブラント=バイサラ振動数",
+   "大気"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-124",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 25,
+  "theme": "断熱大気の気圧分布と大気の上端",
+  "topic": "断熱大気の気圧分布と大気の上端",
+  "statement": {
+   "tex": "理想気体（モル質量 $M$，比熱比 $\\gamma$）の大気が，対流により「断熱平衡」（どの高さでも空気塊の可逆断熱変化と整合する温度分布）にあるとする．$g$ は一定，地表で温度 $T_0$，圧力 $P_0$ とする．\n\\begin{enumerate}\n\\item 温度の減率 $\\Gamma=-dT/dh$ を求め，$P(h)$ を求めよ．\n\\item この大気には有限の「上端」があることを示し，その高さを求めよ．$\\gamma=1.4$，$M=0.029\\,$kg/mol，$g=9.80\\,$m/s$^2$，$R=8.31\\,$J/(mol·K)，$T_0=288\\,$K で数値を求めよ．\n\\item 同じ数値で，高度 $5\\,$km の $P/P_0$ を断熱大気と等温大気（$T=T_0$）でそれぞれ求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Gamma=\\dfrac{\\gamma-1}{\\gamma}\\dfrac{Mg}{R}$，$P=P_0\\big(1-\\Gamma h/T_0\\big)^{\\gamma/(\\gamma-1)}$．　(2) $h_{\\max}=T_0/\\Gamma$；$\\Gamma\\approx9.77\\,$K/km，$h_{\\max}\\approx29.5\\,$km．　(3) 断熱 $\\approx0.522$，等温 $\\approx0.552$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 静水圧平衡 $dP/dh=-\\rho g=-\\frac{MgP}{RT}$．断熱関係 $T\\propto P^{(\\gamma-1)/\\gamma}$ より $\\frac{dT}{T}=\\frac{\\gamma-1}{\\gamma}\\frac{dP}{P}$．合わせて $\\frac{dT}{dh}=-\\frac{\\gamma-1}{\\gamma}\\frac{Mg}{R}\\equiv-\\Gamma$（一定）．$T=T_0-\\Gamma h$，$P=P_0(T/T_0)^{\\gamma/(\\gamma-1)}=P_0(1-\\Gamma h/T_0)^{\\gamma/(\\gamma-1)}$．\n\n(2) $T$ が直線的に下がり $h=T_0/\\Gamma$ で $T=0$，$P=0$ となる．それ以上に気体はない．$\\Gamma=\\frac{0.4}{1.4}\\cdot\\frac{0.029\\times9.80}{8.31}\\approx9.77\\times10^{-3}\\,$K/m，$h_{\\max}=288/0.00977\\approx29.5\\,$km．（実際の大気は成層圏で温度が上がるのでこの模型は対流圏のみに当てはまる．）\n\n(3) 断熱：$1-\\Gamma h/T_0=1-48.8/288=0.830$，指数 $3.5$ で $0.830^{3.5}\\approx0.522$．等温：$\\exp(-Mgh/RT_0)=\\exp(-0.594)\\approx0.552$．断熱大気は上空が冷たく密度が下がりにくいので，圧力は等温大気より速く減る．"
+   }
+  ],
+  "idea": {
+   "tex": "断熱減率から気圧分布を積分し，等温大気と違って有限の上端を持つことを示す（ポリトロープ大気）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "断熱減率",
+   "静水圧平衡",
+   "ポリトロープ",
+   "大気"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-125",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 30,
+  "theme": "van der Waals気体のカルノーサイクル",
+  "topic": "van der Waals気体のカルノーサイクル",
+  "statement": {
+   "tex": "1 mol の van der Waals 気体を換算変数 $p_r=p/p_c$，$v_r=v/v_c$，$T_r=T/T_c$ で表すと $(p_r+3/v_r^2)(3v_r-1)=8T_r$ である．定積モル比熱 $c_v=\\frac32R$（一定）とし，$RT_c=\\frac83p_cv_c$ を用いてよい．\n\\begin{enumerate}\n\\item 内部エネルギーが $u=c_vT-a/v$ であることを用いて，可逆断熱過程で $T_r(v_r-\\frac13)^{2/3}$ が一定であることを示せ．\n\\item 状態1 $(T_r=2,\\ v_r=1)$ から $T_r=2$ で $v_r=3$（状態2）まで等温膨張し，断熱膨張で $T_r=1.2$（状態3）へ，$T_r=1.2$ で等温圧縮して状態4へ，断熱圧縮で状態1へ戻るカルノーサイクルを考える．$v_{r3},v_{r4}$，高温側で吸収する熱 $Q_h$，低温側で放出する熱 $Q_c$（$RT_c$ 単位），効率を求めよ．\n\\item 過程1→2で気体がする仕事 $W_{12}$ と内部エネルギー変化 $\\Delta U_{12}$ を $RT_c$ 単位で求めよ．また同じ温度・体積比の理想気体の吸熱と比べて $Q_h$ が大きい理由を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $v_{r4}=\\frac13+\\frac23(5/3)^{3/2}=1.768$，$v_{r3}=\\frac13+\\frac83(5/3)^{3/2}=6.071$，$Q_h=2\\ln4=2.773\\,RT_c$，$Q_c=1.2\\ln4=1.664\\,RT_c$，$\\eta=0.4=1-T_c/T_h$．　(3) $\\Delta U_{12}=0.750\\,RT_c$，$W_{12}=2.023\\,RT_c$；理想気体なら $2\\ln3=2.197\\,RT_c$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 第1法則 $dq=du+p\\,dv=c_vdT+\\frac{a}{v^2}dv+\\left(\\frac{RT}{v-b}-\\frac{a}{v^2}\\right)dv=c_vdT+\\frac{RT}{v-b}dv$．$dq=0$ より $\\frac{c_v}{R}\\ln T+\\ln(v-b)=$ 一定，$T(v-b)^{R/c_v}=$ 一定．$b=v_c/3$，$R/c_v=2/3$ より $T_r(v_r-\\frac13)^{2/3}=$ 一定．\n\\item 断熱線より $v_{r3}-\\frac13=(v_{r2}-\\frac13)(T_h/T_c)^{3/2}=\\frac83(5/3)^{3/2}=5.738$，$v_{r3}=6.071$．同様に $v_{r4}-\\frac13=\\frac23(5/3)^{3/2}$，$v_{r4}=1.768$．\n等温過程の熱は $q=\\int RT\\,dv/(v-b)=RT\\ln\\frac{v_f-b}{v_i-b}$．\n\\[ Q_h=2RT_c\\ln\\frac{8/3}{2/3}=2\\ln4\\,RT_c=2.773\\,RT_c,\\quad Q_c=1.2RT_c\\ln\\frac{v_{r3}-1/3}{v_{r4}-1/3}=1.2\\ln4\\,RT_c=1.664\\,RT_c. \\]\n断熱線の性質から2つの比は等しく（ともに4），$\\eta=1-Q_c/Q_h=1-1.2/2=0.4$ で理想気体のカルノー効率と一致．\n\\item $\\Delta U_{12}=a(1/v_1-1/v_2)$．$a=\\frac{27}{8}RT_cb$，$v=3bv_r$ より $\\Delta U_{12}/RT_c=\\frac98(1-\\frac13)=0.750$．$W_{12}=Q_h-\\Delta U_{12}=2.773-0.750=2.023\\,RT_c$．理想気体の吸熱 $2\\ln3=2.197\\,RT_c$ より大きいのは，実効的な自由体積 $v-b$ の比 $4$ が体積比 $3$ より大きくエントロピー増加が大きいことによる．引力分子間の位置エネルギー増加 $\\Delta U_{12}$ に熱が使われ，仕事はその分だけ吸熱より少ない．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "van der Waals 気体でも内部エネルギーが体積に依存するにもかかわらず，断熱線が T(v−b)^{R/cv}=一定 となるため等温過程の比が揃い，カルノー効率が理想気体と一致することを具体的数値で確認する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "van der Waals気体",
+   "カルノーサイクル",
+   "換算状態方程式",
+   "断熱過程",
+   "第1法則"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-126",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 30,
+  "theme": "火星の太陽光+蓄電と原子炉の質量比較",
+  "topic": "火星の太陽光+蓄電と原子炉の質量比較",
+  "statement": {
+   "tex": "火星の赤道域の基地に，一定電力 $P=150\\ \\mathrm{kW}$ を $730$ 日間（地球日）連続供給したい．1 火星日（ソル）を $S=24.66\\ \\mathrm{h}$ とし，昼の長さを $D=S/2$ とする．水平に置いた太陽電池アレイの発電電力は，昼の間（$0\\le t\\le D$）$g(t)=G\\sin(\\pi t/D)$，夜は $0$ とする（$G$ はピーク出力）．発電が $P$ を超える分は蓄電池に貯め，不足分は蓄電池から供給する．蓄電池の充放電損失は無視する．\n\\begin{enumerate}\n\\item 1 ソルでエネルギー収支が釣り合うための $G/P$ を求めよ．\n\\item 1 ソルの間に蓄電池から供給しなければならないエネルギー $E_b$ を，$P$，$D$ を用いた閉じた式で求め，数値（kWh）を出せ．これは「夜の間の消費 $PD$」より大きいか小さいか．\n\\item 砂塵の堆積でアレイ出力は $e^{-t/\\tau_d}$（$\\tau_d=1500$ 日）で低下するので，730 日後にも (1) を満たすよう設計する．アレイの比出力を初期ピーク出力あたり $90\\ \\mathrm{W/kg}$，蓄電池の比エネルギーを $200\\ \\mathrm{Wh/kg}$（放電深度は $80\\%$ まで）とする．太陽光システムの総質量を求め，$10\\ \\mathrm{kW}$ あたり $1500\\ \\mathrm{kg}$ の核分裂炉で賄う場合の質量と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $G/P=\\pi$　(2) $E_b=PD\\bigl[2\\sqrt{1-1/\\pi^2}-1+\\frac{2}{\\pi}\\arcsin\\frac{1}{\\pi}\\bigr]\\approx1.102PD\\approx2.04\\times10^3\\ \\mathrm{kWh}$，夜間消費より約 10% 大きい　(3) アレイ約 $8.5$ t＋蓄電池約 $12.7$ t＝約 $21.3$ t，原子炉 $22.5$ t でほぼ同等（太陽光がわずかに軽い）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 1 ソルの発電量 $\\int_0^D G\\sin(\\pi t/D)\\,dt=2GD/\\pi$ が消費 $PS=2PD$ に等しいので $G=\\pi P$．\n\\item 蓄電池からの供給は「発電が $P$ を下回る全時間の不足分」である．$g(t)=P$ となる時刻は $\\sin(\\pi t_1/D)=1/\\pi$，$t_1=(D/\\pi)\\arcsin(1/\\pi)$ と $D-t_1$．発電のうち直接負荷に使われる分は\n\\[ \\int_0^D\\min(g,P)\\,dt=2\\int_0^{t_1}G\\sin\\frac{\\pi t}{D}dt+P(D-2t_1)=2PD\\Bigl(1-\\sqrt{1-\\tfrac{1}{\\pi^2}}\\Bigr)+P(D-2t_1). \\]\n$E_b=2PD-(\\text{上式})=PD\\bigl[2\\sqrt{1-1/\\pi^2}-1+\\tfrac{2}{\\pi}\\arcsin\\tfrac1\\pi\\bigr]=1.1022\\,PD$．$PD=150\\times12.33=1849.5\\ \\mathrm{kWh}$ より $E_b=2.04\\times10^3\\ \\mathrm{kWh}$．朝夕の出力不足分があるため夜間消費より約 10% 大きい．\n\\item 終了時に $G=\\pi P=471\\ \\mathrm{kW}$ が必要なので，初期ピーク出力は $471/e^{-730/1500}=471/0.615=767\\ \\mathrm{kW}$，アレイ質量 $767\\times10^3/90=8.52\\times10^3\\ \\mathrm{kg}$．蓄電池容量 $E_b/0.8=2548\\ \\mathrm{kWh}$，質量 $2548/0.2=1.27\\times10^4\\ \\mathrm{kg}$．合計約 $2.13\\times10^4\\ \\mathrm{kg}$．原子炉は $15$ 基で $2.25\\times10^4\\ \\mathrm{kg}$．砂嵐を考えない楽観的条件でも太陽光の優位は約 5% にすぎず，砂嵐への余裕や蓄電池の劣化を入れれば原子炉の方が有利になりうる．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "正弦的な日射では，平均を合わせるにはピークを π 倍にする必要があり，蓄電池は夜だけでなく朝夕の不足分も賄うため夜間消費より大きな容量が要る．砂塵劣化を含めると太陽光と原子炉の質量は拮抗する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "火星",
+   "太陽光発電",
+   "蓄電池",
+   "エネルギー収支",
+   "原子炉",
+   "最小質量設計"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-127",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 25,
+  "theme": "2回の羽根車実験から水の比熱と熱量計の熱容量を同時決定",
+  "topic": "2回の羽根車実験から水の比熱と熱量計の熱容量を同時決定",
+  "statement": {
+   "tex": "羽根車つき熱量計で次の 2 回の実験を行った．どちらも羽根車には大きさ $12\\ \\mathrm{N\\,m}$ の一定トルクを加え，熱の損失は無視できるとする．\n\n実験 A：水 $0.92\\ \\mathrm{kg}$ を入れ，420 回転させたら水温が $8.03\\ \\mathrm{K}$ 上昇した．\n\n実験 B：水 $0.40\\ \\mathrm{kg}$ を入れ，200 回転させたら水温が $8.52\\ \\mathrm{K}$ 上昇した．\n\\begin{enumerate}\n\\item 各実験で羽根車がした仕事を求めよ．\n\\item 水の比熱 $c_w$ と，熱量計（容器・羽根車・温度計）の熱容量 $C$ を求めよ．また $C$ を水当量（g）で表せ．\n\\item 温度上昇の読みが $\\pm0.01\\ \\mathrm{K}$ ずれうるとき，$C$ の値はどの程度信頼できるか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $W_A\\approx3.17\\times10^4\\ \\mathrm{J}$，$W_B\\approx1.51\\times10^4\\ \\mathrm{J}$　(2) $c_w\\approx4.18\\times10^3\\ \\mathrm{J/(kg\\,K)}$，$C\\approx98\\ \\mathrm{J/K}$（水当量約 23 g）　(3) $C$ は差の形で決まるため誤差が大きい（解説参照）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) トルク $\\tau$ で $N$ 回転させた仕事は $W=2\\pi N\\tau$．\n\\[ W_A=2\\pi\\times420\\times12\\approx3.167\\times10^4\\ \\mathrm{J},\\qquad W_B=2\\pi\\times200\\times12\\approx1.508\\times10^4\\ \\mathrm{J}. \\]\n\n(2) 各実験で $W=(m c_w+C)\\Delta T$ が成り立つ．\n\\[ m_Ac_w+C=\\frac{W_A}{\\Delta T_A}=3943.6\\ \\mathrm{J/K},\\qquad m_Bc_w+C=\\frac{W_B}{\\Delta T_B}=1769.9\\ \\mathrm{J/K}. \\]\n辺々引いて $(0.92-0.40)c_w=2173.7$ より $c_w\\approx4.18\\times10^3\\ \\mathrm{J/(kg\\,K)}$．これを戻して $C=3943.6-0.92\\times4180\\approx98\\ \\mathrm{J/K}$．水当量は $C/c_w\\approx0.023\\ \\mathrm{kg}=23\\ \\mathrm{g}$．\n\n(3) $C$ は約 $3900\\ \\mathrm{J/K}$ という大きな数から同程度の数を引いた残り（約 $100\\ \\mathrm{J/K}$）として得られる．$\\Delta T$ の $0.01\\ \\mathrm{K}$（約 0.1％）の誤差は $W_A/\\Delta T_A$ を約 $5\\ \\mathrm{J/K}$，$W_B/\\Delta T_B$ を約 $2\\ \\mathrm{J/K}$ 変え，これが差 $0.52c_w$ を通して $c_w$ に約 $\\pm13\\ \\mathrm{J/(kg\\,K)}$ の誤差を生み，さらに $0.92c_w$ を引く段階で拡大されるので，$C$ は $90$〜$105\\ \\mathrm{J/K}$ 程度の幅（約 $\\pm8\\%$）をもつ．一方 $c_w$ の相対誤差は 0.2％ 程度にとどまる．熱量計の熱容量を精度よく求めるには，水の量を大きく変える，または水を少なくして $C$ の寄与を相対的に大きくする工夫がいる．"
+   }
+  ],
+  "idea": {
+   "tex": "$W=(mc_w+C)\\Delta T$ を水量の異なる 2 実験に適用すると連立方程式で $c_w$ と $C$ を分離できるが，$C$ は大きな数の差として決まるため誤差に敏感である．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱の仕事当量",
+   "水当量",
+   "熱容量",
+   "逆問題",
+   "誤差"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-128",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 25,
+  "theme": "二つの熱量計への順次投入で比熱と炉温を同時決定",
+  "topic": "二つの熱量計への順次投入で比熱と炉温を同時決定",
+  "statement": {
+   "tex": "温度のわからない炉で加熱した質量 $m=0.100\\ \\mathrm{kg}$ の金属片（比熱 $c$ も未知）を，まず熱量計 1 に入れ，平衡後すばやく取り出して熱量計 2 に移した．移す間の熱の出入りは無視する．熱量計 1 は水 $0.40\\ \\mathrm{kg}$ と水当量 $0.02\\ \\mathrm{kg}$，熱量計 2 は水 $0.30\\ \\mathrm{kg}$ と水当量 $0.02\\ \\mathrm{kg}$ からなり，どちらも初めは $15.00\\ ^\\circ\\mathrm{C}$ であった．平衡温度は熱量計 1 で $T_1=22.11\\ ^\\circ\\mathrm{C}$，熱量計 2 で $T_2=15.23\\ ^\\circ\\mathrm{C}$ であった．水の比熱を $c_w=4186\\ \\mathrm{J/(kg\\,K)}$ とする．\n\\begin{enumerate}\n\\item 金属の比熱 $c$ を求めよ．\n\\item 炉の温度 $t$ を求めよ．\n\\item 熱量計 1 だけの測定では $c$ と $t$ を決められないことを説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $c\\approx4.5\\times10^2\\ \\mathrm{J/(kg\\,K)}$　(2) $t\\approx3.0\\times10^2\\ ^\\circ\\mathrm{C}$　(3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "熱量計 $i$ の熱容量を $K_i=(\\text{水}+\\text{水当量})c_w$ とおくと $K_1=0.42c_w=1758\\ \\mathrm{J/K}$，$K_2=0.32c_w=1340\\ \\mathrm{J/K}$．\n\n(1) 熱量計 2 では金属の初温 $T_1$ がわかっているので\n\\[ mc(T_1-T_2)=K_2(T_2-15.00)\\ \\Rightarrow\\ c=\\frac{1340\\times0.23}{0.100\\times6.88}\\approx4.5\\times10^{2}\\ \\mathrm{J/(kg\\,K)}. \\]\n\n(2) 熱量計 1 について $mc(t-T_1)=K_1(T_1-15.00)$ より\n\\[ t=T_1+\\frac{K_1(T_1-15.00)}{mc}=22.11+\\frac{1758\\times7.11}{0.100\\times448}\\approx3.0\\times10^{2}\\ ^\\circ\\mathrm{C}. \\]\n\n(3) 熱量計 1 の式 $mc(t-T_1)=K_1(T_1-15)$ には未知数が $c$ と $t$ の 2 つあり，決まるのは積 $c(t-T_1)$ だけである．2 段目の測定で初温が既知の状態から $c$ を独立に決めることで初めて $t$ も決まる．なお $T_2-15$ が $0.23\\ \\mathrm{K}$ と小さいので，$c$ の精度は $T_2$ の読みの精度でほぼ決まる．"
+   }
+  ],
+  "idea": {
+   "tex": "未知の初温と未知の比熱は 1 回の混合では積でしか現れないが，初温が既知になった 2 段目の混合で比熱が分離され，逆算で炉温が求まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "混合法",
+   "比熱",
+   "水当量",
+   "逆問題"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-129",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 25,
+  "theme": "比熱の温度依存を考慮した混合法による高温測定",
+  "topic": "比熱の温度依存を考慮した混合法による高温測定",
+  "statement": {
+   "tex": "高温の気体流の温度 $t$ を測るため，質量 $0.100\\ \\mathrm{kg}$ の鉄塊を気体流中に十分長くつるしてから，水 $0.500\\ \\mathrm{kg}$・水当量 $0.040\\ \\mathrm{kg}$ の熱量計（初温 $15.0\\ ^\\circ\\mathrm{C}$）に入れたところ，$18.0\\ ^\\circ\\mathrm{C}$ になった．水の比熱を $c_w=4186\\ \\mathrm{J/(kg\\,K)}$ とする．\n\\begin{enumerate}\n\\item 鉄の比熱を一定値 $c_0=440\\ \\mathrm{J/(kg\\,K)}$ とみなして $t$ を求めよ．\n\\item 鉄の比熱が実は $c(\\theta)=c_0(1+\\beta\\theta)$（$\\theta$ はセルシウス温度，$\\beta=1.0\\times10^{-3}\\ \\mathrm{K^{-1}}$）と温度に依存するとして $t$ を求め直せ．\n\\item (1) の推定は真の温度より高いか低いか．その理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $t\\approx172\\ ^\\circ\\mathrm{C}$　(2) $t\\approx160\\ ^\\circ\\mathrm{C}$　(3) 高く出る（解説参照）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "熱量計が得た熱は $Q=(0.500+0.040)\\times4186\\times3.0=6.78\\times10^{3}\\ \\mathrm{J}$．\n\n(1) $0.100\\times440\\times(t-18)=Q$ より $t=18+154=172\\ ^\\circ\\mathrm{C}$．\n\n(2) 鉄が $t$ から $18\\ ^\\circ\\mathrm{C}$ まで冷えるときに出す熱は\n\\[ m\\int_{18}^{t}c_0(1+\\beta\\theta)\\,d\\theta=mc_0\\left[(t-18)+\\frac{\\beta}{2}(t^2-18^2)\\right]=Q. \\]\n整理すると 2 次方程式\n\\[ \\frac{\\beta}{2}t^2+t-\\left(18+\\frac{\\beta}{2}18^2+\\frac{Q}{mc_0}\\right)=0 \\]\nとなり，正の根は $t\\approx160\\ ^\\circ\\mathrm{C}$．\n\n(3) 高温ほど比熱が大きいので，実際の鉄は同じ温度差でもより多くの熱を出す．比熱を低温での値 $c_0$ に固定すると，同じ $Q$ を説明するのにより大きな温度差が必要になり，推定温度は高く出る（ここでは約 $12\\ \\mathrm{K}$）．平均比熱 $c_0\\{1+\\beta(t+18)/2\\}$ を使うのと同等である．"
+   }
+  ],
+  "idea": {
+   "tex": "放出熱は比熱の温度積分で決まり，比熱が温度とともに増える物質を定数比熱で扱うと高温側の推定が系統的に高く出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "混合法",
+   "比熱の温度依存",
+   "温度測定",
+   "系統誤差"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-130",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 30,
+  "theme": "初温を変えた2回の混合で固相比熱と融解熱を分離",
+  "topic": "初温を変えた2回の混合で固相比熱と融解熱を分離",
+  "statement": {
+   "tex": "氷の融解熱 $L$ と氷の比熱 $c_s$ を混合法で同時に求めたい．熱量計は水 $0.500\\ \\mathrm{kg}$ と熱容量 $200\\ \\mathrm{J/K}$ の容器からなり，初温はいつも $40.00\\ ^\\circ\\mathrm{C}$ にそろえる．水の比熱 $c_l=4186\\ \\mathrm{J/(kg\\,K)}$，氷の融点 $0\\ ^\\circ\\mathrm{C}$ とし，熱の損失は無視する．\n\\begin{enumerate}\n\\item 初温 $t_0$ の氷 $m$ を入れて最終温度 $t_2$ になったときの熱の収支式を書け．また，同じ $t_0$ のまま氷の質量 $m$ だけを変えた 2 回の実験では $c_s$ と $L$ を分離できないことを示せ．\n\\item $-20\\ ^\\circ\\mathrm{C}$ の氷 $0.050\\ \\mathrm{kg}$ を入れると $29.14\\ ^\\circ\\mathrm{C}$，$-80\\ ^\\circ\\mathrm{C}$ の氷 $0.050\\ \\mathrm{kg}$ を入れると $26.62\\ ^\\circ\\mathrm{C}$ になった．$c_s$ と $L$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $m\\{c_s(0-t_0)+L+c_lt_2\\}=K(40-t_2)$，解説参照　(2) $c_s\\approx2.1\\times10^3\\ \\mathrm{J/(kg\\,K)}$，$L\\approx3.34\\times10^5\\ \\mathrm{J/kg}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 熱量計の熱容量を $K=0.500\\times4186+200=2293\\ \\mathrm{J/K}$ とする．氷が $t_0$ から $0\\ ^\\circ\\mathrm{C}$ まで温まり，融け，水として $t_2$ まで温まる熱が熱量計の失う熱に等しいので\n\\[ m\\{c_s(-t_0)+L+c_lt_2\\}=K(40-t_2). \\]\nこれを $X\\equiv c_s(-t_0)+L$ について解くと $X=K(40-t_2)/m-c_lt_2$ であり，実験から決まるのは組み合わせ $X$ だけである．$t_0$ が同じなら $m$ を変えても同じ $X$ が得られるだけで，$c_s$ と $L$ の 2 つは分離できない．\n\n(2) 2 回の実験から\n\\[ X_1=\\frac{2293\\times10.86}{0.050}-4186\\times29.14=3.761\\times10^5, \\]\n\\[ X_2=\\frac{2293\\times13.38}{0.050}-4186\\times26.62=5.022\\times10^5\\ \\mathrm{J/kg}. \\]\n$X_1=20c_s+L$，$X_2=80c_s+L$ より $60c_s=1.261\\times10^5$，$c_s\\approx2.1\\times10^3\\ \\mathrm{J/(kg\\,K)}$，$L=X_1-20c_s\\approx3.34\\times10^5\\ \\mathrm{J/kg}$．"
+   }
+  ],
+  "idea": {
+   "tex": "混合法の熱収支には $c_s(t_m-t_0)+L$ という組み合わせしか現れないので，質量ではなく固相の初温を変えて初めて固相比熱と潜熱が分離できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "混合法",
+   "融解熱",
+   "比熱",
+   "逆問題",
+   "識別可能性"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-131",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 25,
+  "theme": "氷熱量計の較正定数と微小発熱の測定",
+  "topic": "氷熱量計の較正定数と微小発熱の測定",
+  "statement": {
+   "tex": "$0\\ ^\\circ\\mathrm{C}$ の氷と水が共存する容器の体積変化を，内断面積 $A=1.0\\ \\mathrm{mm^2}$ の毛細管中の水銀柱の移動で読みとる氷熱量計がある．$0\\ ^\\circ\\mathrm{C}$ での氷の密度 $\\rho_i=916\\ \\mathrm{kg/m^3}$，水の密度 $\\rho_w=999.8\\ \\mathrm{kg/m^3}$，氷の融解熱 $L=3.34\\times10^{5}\\ \\mathrm{J/kg}$ とする．\n\\begin{enumerate}\n\\item 熱量計に熱 $Q$ が入ったときの水銀柱の移動距離 $x$ を求め，$1\\ \\mathrm{mm}$ の移動に対応する熱量を求めよ．\n\\item 温度 $T$ の銅片 $2.0\\ \\mathrm{g}$（比熱 $385\\ \\mathrm{J/(kg\\,K)}$）を入れたところ，水銀柱が $21.1\\ \\mathrm{mm}$ 移動した．$T$ を求めよ．\n\\item 微量の放射性試料を入れたままにしたところ，水銀柱が一定の速さ $0.80\\ \\mathrm{mm/h}$ で動き続けた．試料の発熱率を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $x=\\dfrac{Q}{AL}\\left(\\dfrac1{\\rho_i}-\\dfrac1{\\rho_w}\\right)$，約 $3.65\\ \\mathrm{J/mm}$　(2) $T\\approx100\\ ^\\circ\\mathrm{C}$　(3) 約 $0.81\\ \\mathrm{mW}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 熱 $Q$ で融ける氷は $Q/L$．質量 $M$ の氷が水になると体積は $M(1/\\rho_i-1/\\rho_w)$ だけ減るので，水銀柱の移動距離は\n\\[ x=\\frac{Q}{AL}\\left(\\frac1{\\rho_i}-\\frac1{\\rho_w}\\right). \\]\n$1/\\rho_i-1/\\rho_w=9.15\\times10^{-5}\\ \\mathrm{m^3/kg}$ なので，体積変化 $1\\ \\mathrm{m^3}$ あたりの熱は $L/(9.15\\times10^{-5})=3.65\\times10^{9}\\ \\mathrm{J/m^3}$，すなわち $3.65\\ \\mathrm{J/mm^3}$．$A=1.0\\ \\mathrm{mm^2}$ だから $1\\ \\mathrm{mm}$ あたり $3.65\\ \\mathrm{J}$．\n\n(2) 銅片は $0\\ ^\\circ\\mathrm{C}$ まで冷えるので $mcT=3.65\\times21.1$．$T=77.0/(2.0\\times10^{-3}\\times385)\\approx100\\ ^\\circ\\mathrm{C}$．\n\n(3) $P=3.65\\ \\mathrm{J/mm}\\times0.80\\ \\mathrm{mm}/3600\\ \\mathrm{s}\\approx8.1\\times10^{-4}\\ \\mathrm{W}$．氷熱量計は温度変化を測らずに熱量を積算するので，長時間の微小発熱でも熱量計の熱容量に関係なく測定できる．"
+   }
+  ],
+  "idea": {
+   "tex": "氷熱量計は熱量を「融けた氷の体積の減少」に変換するので，密度差 $1/\\rho_i-1/\\rho_w$ で決まる較正定数だけで，温度変化を伴わずに熱量や発熱率が測れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ブンゼン氷熱量計",
+   "融解熱",
+   "密度変化",
+   "熱量測定"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-132",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 25,
+  "theme": "実在気体のモル体積の外挿による気体定数の決定",
+  "topic": "実在気体のモル体積の外挿による気体定数の決定",
+  "statement": {
+   "tex": "$0\\ ^\\circ\\mathrm{C}$（$273.15\\ \\mathrm{K}$）の酸素 1 mol のモル体積を精密に測ったところ，圧力 $p_1=101325\\ \\mathrm{Pa}$ で $22.3920\\ \\mathrm{L}$，$p_2=50662.5\\ \\mathrm{Pa}$ で $44.8059\\ \\mathrm{L}$ であった．低圧では状態方程式が $pV_m=RT+B(T)\\,p$（$B$ は第二ビリアル係数）で表せるとする．\n\\begin{enumerate}\n\\item 各圧力で $pV_m$ を計算し，$R$ と $B$ を求めよ．\n\\item 1 気圧のデータだけを理想気体の式に当てはめて $R$ を求めると，何 ％ の誤差になるか．\n\\item 酸素の $B$ が負であることは，分子間力について何を意味するか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R\\approx8.314\\ \\mathrm{J/(mol\\,K)}$，$B\\approx-2.2\\times10^{-5}\\ \\mathrm{m^3/mol}$　(2) 約 $-0.1\\%$（$8.306$）　(3) 引力が優勢（解説参照）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $p_1V_1=101325\\times0.0223920=2268.87\\ \\mathrm{J/mol}$，$p_2V_2=50662.5\\times0.0448059=2269.98\\ \\mathrm{J/mol}$．$pV_m$ は $p$ の 1 次式なので\n\\[ B=\\frac{p_1V_1-p_2V_2}{p_1-p_2}=\\frac{-1.11}{50662.5}\\approx-2.2\\times10^{-5}\\ \\mathrm{m^3/mol}, \\]\n$RT=p_1V_1-Bp_1=2268.87+2.22=2271.09$ より $R=2271.09/273.15\\approx8.314\\ \\mathrm{J/(mol\\,K)}$．$p\\to0$ へ外挿することで実在気体の測定から理想気体の $R$ が得られる．\n\n(2) $R'=p_1V_1/T=8.306\\ \\mathrm{J/(mol\\,K)}$．相対誤差は $Bp_1/(RT)\\approx-1.0\\times10^{-3}$，すなわち約 $-0.1\\%$．\n\n(3) $pV_m<RT$ は，同じ温度・体積で理想気体より圧力が低いことを意味する．ファン・デル・ワールス型で考えると $B=b-a/(RT)$ で，$0\\ ^\\circ\\mathrm{C}$ の酸素では分子間引力の効果 $a/(RT)$ が排除体積 $b$ を上回っている（ボイル温度より低温）．"
+   }
+  ],
+  "idea": {
+   "tex": "実在気体の $pV_m$ は低圧で $p$ の 1 次式になるので，2 圧力の測定を $p\\to0$ に外挿すると気体定数と第二ビリアル係数が同時に求まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "気体定数",
+   "ビリアル展開",
+   "実在気体",
+   "外挿",
+   "ボイル温度"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-133",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 30,
+  "theme": "密閉容器の空気を冷やしたときの露点",
+  "topic": "密閉容器の空気を冷やしたときの露点",
+  "statement": {
+   "tex": "温度 $25.0\\ ^\\circ\\mathrm{C}$，相対湿度 60％ の空気を剛体容器に密閉した．水の飽和蒸気圧は\n\\[ p_s(t)=610.94\\exp\\left(\\frac{17.625\\,t}{t+243.04}\\right)\\ \\mathrm{Pa}\\quad(t\\ \\text{はセルシウス温度}) \\]\nで与えられるとする．容器の体積変化は無視する．\n\\begin{enumerate}\n\\item 容器を $40\\ ^\\circ\\mathrm{C}$ に温めたときの相対湿度を求めよ．\n\\item 容器を冷やしていくとき，水滴ができ始める温度を求めよ．\n\\item 大気中（圧力一定）で同じ空気を冷やした場合の露点と比べて，(2) の温度は高いか低いか．差はおよそ何 K か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 約 27％　(2) 約 $16.2\\ ^\\circ\\mathrm{C}$　(3) 低い，約 $0.5\\ \\mathrm{K}$（大気中の露点 約 $16.7\\ ^\\circ\\mathrm{C}$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "初めの水蒸気分圧は $p_{v0}=0.60\\,p_s(25)=0.60\\times3162=1897\\ \\mathrm{Pa}$．密閉容器では水蒸気の量と体積が一定なので，凝結が起こるまで分圧は絶対温度に比例する：$p_v(T)=p_{v0}T/298.15$．\n\n(1) $p_v=1897\\times313.15/298.15=1993\\ \\mathrm{Pa}$，$p_s(40)=7377\\ \\mathrm{Pa}$ より相対湿度 $\\approx27\\%$．\n\n(2) $p_{v0}\\dfrac{t+273.15}{298.15}=p_s(t)$ を数値的に解くと $t\\approx16.2\\ ^\\circ\\mathrm{C}$．\n\n(3) 大気中では全圧が一定で水蒸気のモル分率も一定なので分圧は $1897\\ \\mathrm{Pa}$ のまま．$p_s(t)=1897$ より露点は約 $16.7\\ ^\\circ\\mathrm{C}$．密閉容器では冷えるにつれて分圧自体も下がる（$289/298$ 倍で約 3％ 減）ため，露点は約 $0.5\\ \\mathrm{K}$ 低くなる．"
+   }
+  ],
+  "idea": {
+   "tex": "密閉容器では水蒸気分圧が絶対温度に比例して変わるので，露点は圧力一定の大気中より低くなり，その差は飽和蒸気圧曲線の傾きで決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "湿度",
+   "飽和蒸気圧",
+   "露点",
+   "ボイル・シャルルの法則"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-134",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 30,
+  "theme": "氷水中での急激な圧縮と融ける氷の量・エントロピー生成",
+  "topic": "氷水中での急激な圧縮と融ける氷の量・エントロピー生成",
+  "statement": {
+   "tex": "$0\\ ^\\circ\\mathrm{C}$ の氷水の中に，ピストンつきの金属製シリンダー（内半径 $7.0\\ \\mathrm{cm}$）が沈めてある．中には初め $0\\ ^\\circ\\mathrm{C}$，$1$ 気圧（$1.013\\times10^5\\ \\mathrm{Pa}$）の空気が長さ $70\\ \\mathrm{cm}$ にわたって入っている．空気は理想気体とし，氷の融解熱を $3.34\\times10^5\\ \\mathrm{J/kg}$ とする．\n\\begin{enumerate}\n\\item ピストンをゆっくり押して空気の体積を $1/10$ にしたとき，融ける氷の質量を求めよ．\n\\item 代わりに，ピストンの外側に一定の圧力 10 気圧を急に加えて体積が $1/10$ になったところで止め（止め金で固定），氷水と熱平衡になるまで待った．融ける氷の質量を求めよ．\n\\item (2) の過程で生じた全体（空気＋氷水）のエントロピー変化を求めよ．また，始状態と終状態がこれと同じで，熱を氷水とだけやりとりする過程の中で，融ける氷が最も少ないのはどのような過程か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 約 $7.5\\ \\mathrm{g}$　(2) 約 $29\\ \\mathrm{g}$　(3) 約 $+27\\ \\mathrm{J/K}$，準静的等温過程（(1) の過程）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "空気の初めの体積は $V_0=\\pi\\times0.070^2\\times0.70=1.078\\times10^{-2}\\ \\mathrm{m^3}$，$p_0V_0=1092\\ \\mathrm{J}$．始状態と終状態で空気の温度はともに $0\\ ^\\circ\\mathrm{C}$ なので内部エネルギーは変わらず，外からされた仕事 $W$ がそのまま熱として氷水に渡る．\n\n(1) $W_1=p_0V_0\\ln10=1092\\times2.303=2.51\\times10^3\\ \\mathrm{J}$．融ける氷は $W_1/L\\approx7.5\\times10^{-3}\\ \\mathrm{kg}$．\n\n(2) 外圧一定 $10p_0$ で体積が $0.9V_0$ 減るので $W_2=10p_0\\times0.9V_0=9p_0V_0=9.83\\times10^3\\ \\mathrm{J}$．融ける氷は $W_2/L\\approx2.9\\times10^{-2}\\ \\mathrm{kg}$，(1) の $9/\\ln10\\approx3.9$ 倍．\n\n(3) 空気のエントロピー変化は状態量なので経路によらず $\\Delta S_{\\text{gas}}=-nR\\ln10=-p_0V_0\\ln10/T_0=-W_1/T_0$．氷水は温度 $T_0$ のまま熱 $W_2$ を受け取るので $\\Delta S_{\\text{bath}}=W_2/T_0$．合計\n\\[ \\Delta S=\\frac{W_2-W_1}{T_0}=\\frac{9.83\\times10^3-2.51\\times10^3}{273.15}\\approx27\\ \\mathrm{J/K}>0. \\]\n氷水が受け取る熱を $Q$ とすると，第二法則から $\\Delta S_{\\text{gas}}+Q/T_0\\ge0$，すなわち $Q\\ge W_1$．等号は可逆過程のときなので，融ける氷が最小になるのは (1) の準静的等温圧縮である．"
+   }
+  ],
+  "idea": {
+   "tex": "始終状態が同じでも不可逆な圧縮では余分な仕事が熱として熱浴に捨てられ，その差 $(W-W_{\\text{rev}})/T_0$ がエントロピー生成になる．融ける氷の量はエントロピー生成の直接の目安になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "等温圧縮",
+   "不可逆過程",
+   "エントロピー生成",
+   "融解熱",
+   "第二法則"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-135",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 20,
+  "theme": "容積の異なる連結容器の片側加熱と圧力上限",
+  "topic": "容積の異なる連結容器の片側加熱と圧力上限",
+  "statement": {
+   "tex": "容積 $V$ のガラス球 A と容積 $2V$ のガラス球 B を，容積の無視できる細管でつなぐ．はじめ全体に温度 $T_0=273\\ \\mathrm{K}$，圧力 $p_0$ の理想気体が封入されている．B を $T_0$ に保ったまま A だけを温度 $T$ に加熱する（球の熱膨張は無視）．\n\\begin{enumerate}\n\\item 平衡後の圧力 $p$ を $p_0,\\ T_0,\\ T$ で表せ．\n\\item 圧力を $1.2p_0$ にするには A を何 K にすればよいか．\n\\item A をいくら高温にしても圧力が超えられない上限を求め，そのとき A 内の気体の物質量がどうなるか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p=\\dfrac{3p_0}{2+T_0/T}$　(2) $T=2T_0=546\\ \\mathrm{K}$　(3) 上限 $\\tfrac32p_0$．A 内の物質量は $0$ に近づく（気体はほぼすべて B へ移る）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 全物質量は保存する．はじめ $n=\\dfrac{p_0\\cdot 3V}{RT_0}$．平衡後は両球の圧力が等しく $p$ なので\n\\[ \\frac{pV}{RT}+\\frac{p\\cdot 2V}{RT_0}=\\frac{3p_0V}{RT_0}\\quad\\Rightarrow\\quad p=\\frac{3p_0}{2+T_0/T}. \\]\n(2) $\\dfrac{3}{2+T_0/T}=1.2$ より $T_0/T=0.5$，$T=2T_0=546\\ \\mathrm{K}$．\n\n(3) $T\\to\\infty$ で $T_0/T\\to0$ なので $p\\to \\tfrac32 p_0$．A 内の物質量 $n_A=pV/(RT)\\to0$ であり，気体はほぼすべて冷たい B（容積 $2V$）に押し込まれる．B だけに全量 $n$ が入れば $p\\cdot2V=nRT_0$ より $p=\\tfrac32p_0$ で，これが上限になる．加熱をいくら強くしても圧力が有限にとどまるのは，熱い側の気体が冷たい側へ逃げるためである．"
+   }
+  ],
+  "idea": {
+   "tex": "全物質量の保存と圧力の一致．加熱側の物質量が0に近づくため，圧力は冷たい側だけで決まる有限の上限をもつ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "理想気体",
+   "状態方程式",
+   "連結容器",
+   "極限"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-136",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 25,
+  "theme": "蒸発熱のうち膨張仕事に使われる割合",
+  "topic": "蒸発熱のうち膨張仕事に使われる割合",
+  "statement": {
+   "tex": "1 気圧（$p=1.013\\times10^5\\ \\mathrm{Pa}$），$373.15\\ \\mathrm{K}$ で水を蒸発させる．水の蒸発熱は $L=2.257\\times10^6\\ \\mathrm{J/kg}$，モル質量は $M=1.8015\\times10^{-2}\\ \\mathrm{kg/mol}$ とし，液体の体積は無視する．\n\\begin{enumerate}\n\\item 水蒸気を理想気体とみなし，蒸発熱のうち外気を押しのける仕事に使われる割合 $f$ を $R,\\ T,\\ M,\\ L$ で表して数値を求めよ．\n\\item Clausius--Clapeyron の式 $\\dfrac{dp}{dT}=\\dfrac{L}{T\\Delta v}$（$\\Delta v$ は単位質量あたりの体積変化）を用いると，気体の状態方程式を仮定せずに $f=\\left(\\dfrac{d\\ln p}{d\\ln T}\\right)^{-1}$ と書けることを示せ．\n\\item $100^\\circ\\mathrm{C}$ 付近で実測の飽和蒸気圧曲線の傾きは $dp/dT=3.62\\times10^3\\ \\mathrm{Pa/K}$ である．(2) から $f$ を求め，(1) と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $f=\\dfrac{RT}{ML}=0.0763$　(2) 証明（解説参照）　(3) $f=0.0750$．(1) の理想気体近似より約 2% 小さい"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 単位質量の蒸発で外にする仕事は $p\\Delta v\\simeq p\\,v_g=RT/M$．よって\n\\[ f=\\frac{p\\,\\Delta v}{L}=\\frac{RT}{ML}=\\frac{8.314\\times373.15}{1.8015\\times10^{-2}\\times2.257\\times10^6}=0.0763 . \\]\n(2) $f=p\\Delta v/L$ に Clausius--Clapeyron の式 $\\Delta v=\\dfrac{L}{T\\,dp/dT}$ を代入すると\n\\[ f=\\frac{p}{T\\,dp/dT}=\\left(\\frac{d\\ln p}{d\\ln T}\\right)^{-1}. \\]\n蒸気の状態方程式を使っていないので，実在の蒸気にも成り立つ．\n\n(3) $f=\\dfrac{1.013\\times10^5}{373.15\\times3.62\\times10^3}=0.0750$．約 7.5% が仕事，残り約 92.5% が内部エネルギー（分子間の結合を切る）に使われる．(1) との差（約 2%）は，水蒸気が理想気体からずれている（実際の比体積が $RT/(Mp)$ より小さい）ことを表す．"
+   }
+  ],
+  "idea": {
+   "tex": "蒸発熱のうち仕事分は pΔv/L．Clausius–Clapeyron を使うと飽和蒸気圧曲線の対数勾配の逆数として状態方程式なしに表せる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $f$：0.0763\n(2) 証明\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "蒸発熱",
+   "第一法則",
+   "Clausius-Clapeyron",
+   "飽和蒸気圧"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-137",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 25,
+  "theme": "湿り空気は乾燥空気より軽い：仮温度",
+  "topic": "湿り空気は乾燥空気より軽い：仮温度",
+  "statement": {
+   "tex": "温度 $T$，全圧 $p$ の湿り空気中の水蒸気分圧を $e$ とする．乾燥空気と水蒸気はともに理想気体で，モル質量の比を $\\varepsilon=M_w/M_a=0.622$ とする．\n\\begin{enumerate}\n\\item 同じ $T,\\ p$ の乾燥空気の密度を $\\rho_d$ とするとき，湿り空気の密度は $\\rho=\\rho_d\\left\\{1-(1-\\varepsilon)\\dfrac{e}{p}\\right\\}$ となることを示せ．\n\\item $T=300\\ \\mathrm{K}$，$p=1.010\\times10^5\\ \\mathrm{Pa}$，相対湿度 80%（飽和水蒸気圧 $3.55\\times10^3\\ \\mathrm{Pa}$），$M_a=2.897\\times10^{-2}\\ \\mathrm{kg/mol}$ のとき，$\\rho_d$ と $\\rho$ を求めよ．\n\\item 同じ圧力で湿り空気と同じ密度をもつ乾燥空気の温度（仮温度）$T_v$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) $\\rho_d=1.173\\ \\mathrm{kg/m^3}$，$\\rho=1.161\\ \\mathrm{kg/m^3}$　(3) $T_v=\\dfrac{T}{1-(1-\\varepsilon)e/p}=303.2\\ \\mathrm{K}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 各成分の密度は $\\rho_w=\\dfrac{eM_w}{RT}$，$\\rho_a=\\dfrac{(p-e)M_a}{RT}$．和をとると\n\\[ \\rho=\\frac{M_a}{RT}\\{(p-e)+\\varepsilon e\\}=\\frac{pM_a}{RT}\\left\\{1-(1-\\varepsilon)\\frac{e}{p}\\right\\}. \\]\n$\\rho_d=pM_a/(RT)$ なのでよい．$\\varepsilon<1$ ゆえ湿り空気は同温同圧の乾燥空気より軽い（軽い水分子が重い空気分子と置き換わる）．\n\n(2) $\\rho_d=\\dfrac{1.010\\times10^5\\times2.897\\times10^{-2}}{8.314\\times300}=1.173\\ \\mathrm{kg/m^3}$．$e=0.8\\times3.55\\times10^3=2.84\\times10^3\\ \\mathrm{Pa}$ より\n\\[ \\rho=1.173\\times\\left(1-0.378\\times\\frac{2.84\\times10^3}{1.010\\times10^5}\\right)=1.161\\ \\mathrm{kg/m^3}. \\]\n(3) $\\dfrac{pM_a}{RT_v}=\\rho$ とおくと $T_v=\\dfrac{T}{1-(1-\\varepsilon)e/p}=\\dfrac{300}{1-0.01063}=303.2\\ \\mathrm{K}$．湿気は空気を約 $3\\ \\mathrm{K}$ 暖めたのと同じ浮力効果をもつ．"
+   }
+  ],
+  "idea": {
+   "tex": "分圧ごとの密度の和．水蒸気が空気を置換するので湿り空気は軽く，その効果は温度上昇に換算できる（仮温度）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "湿り空気",
+   "分圧",
+   "密度",
+   "仮温度"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-138",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 25,
+  "theme": "臨界温度・圧力からのvan der Waals定数と臨界密度の予測",
+  "topic": "臨界温度・圧力からのvan der Waals定数と臨界密度の予測",
+  "statement": {
+   "tex": "CO$_2$ の臨界温度は $T_c=304.1\\ \\mathrm{K}$，臨界圧力は $p_c=7.38\\ \\mathrm{MPa}$，モル質量は $4.401\\times10^{-2}\\ \\mathrm{kg/mol}$，実測の臨界密度は $464\\ \\mathrm{kg/m^3}$ である．\n\\begin{enumerate}\n\\item van der Waals 方程式 $\\left(p+\\dfrac{a}{V^2}\\right)(V-b)=RT$（$V$ はモル体積）の定数 $a,\\ b$ を $T_c$ と $p_c$ だけから定めよ．\n\\item (1) の $a,\\ b$ が予言する臨界密度を求め，実測値と比べよ．\n\\item 実測値から臨界圧縮因子 $Z_c=p_cV_c/(RT_c)$ を計算し，van der Waals 方程式の値と比較して (2) のずれの原因を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $a=\\dfrac{27R^2T_c^2}{64p_c}=0.365\\ \\mathrm{Pa\\,m^6/mol^2}$，$b=\\dfrac{RT_c}{8p_c}=4.28\\times10^{-5}\\ \\mathrm{m^3/mol}$　(2) $343\\ \\mathrm{kg/m^3}$（実測の約 0.74 倍）　(3) $Z_c=0.277$（vdW は $3/8=0.375$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) van der Waals 方程式の臨界点は $V_c=3b$，$T_c=\\dfrac{8a}{27Rb}$，$p_c=\\dfrac{a}{27b^2}$．$T_c,\\ p_c$ から $V_c$ を消去すると\n\\[ b=\\frac{RT_c}{8p_c}=\\frac{8.314\\times304.1}{8\\times7.38\\times10^6}=4.28\\times10^{-5}\\ \\mathrm{m^3/mol},\\qquad a=\\frac{27R^2T_c^2}{64p_c}=0.365\\ \\mathrm{Pa\\,m^6/mol^2}. \\]\n(2) $V_c=3b=1.285\\times10^{-4}\\ \\mathrm{m^3/mol}$ より $\\rho_c=\\dfrac{4.401\\times10^{-2}}{1.285\\times10^{-4}}=343\\ \\mathrm{kg/m^3}$．実測 $464\\ \\mathrm{kg/m^3}$ より約 26% 小さい．\n\n(3) $Z_c=\\dfrac{p_cM}{\\rho_cRT_c}=\\dfrac{7.38\\times10^6\\times4.401\\times10^{-2}}{464\\times8.314\\times304.1}=0.277$．van der Waals 方程式では $Z_c=p_c\\cdot3b/(RT_c)=3/8$ に固定される．3 つの臨界量のうち 2 つを合わせると残り 1 つは $Z_c$ の比だけずれ，$V_c$ が $0.375/0.277\\simeq1.35$ 倍に過大評価される．（$a,b$ を $T_c$ と $\\rho_c$ から決めると，今度は $p_c$ がずれる．）"
+   }
+  ],
+  "idea": {
+   "tex": "2パラメータの状態方程式は臨界圧縮因子を固定するので，臨界3量を同時には再現できない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) $Z_c$：0.277"
+  },
+  "methods": [],
+  "tags": [
+   "van der Waals",
+   "臨界点",
+   "臨界圧縮因子",
+   "CO2"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-139",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 25,
+  "theme": "溢れ出た水銀からガラスの体膨張率を逆算",
+  "topic": "溢れ出た水銀からガラスの体膨張率を逆算",
+  "statement": {
+   "tex": "$0^\\circ\\mathrm{C}$ でガラス容器を水銀で満たすと，中の水銀の質量は $m_0=680.0\\ \\mathrm{g}$ であった．全体を $100^\\circ\\mathrm{C}$ に熱すると水銀が溢れ，容器内に残った水銀の質量は $m'=669.6\\ \\mathrm{g}$ になった．水銀の体膨張率を $\\beta_l=1.82\\times10^{-4}\\ \\mathrm{K^{-1}}$，ガラスの体膨張率を $\\beta_g$ とし，体積はそれぞれ $V=V_0(1+\\beta t)$ に従うとする．\n\\begin{enumerate}\n\\item $m'/m_0$ を $\\beta_l,\\ \\beta_g,\\ t$ で表せ．\n\\item $\\beta_g$ を求めよ．\n\\item 溢れた質量から定まる「見かけの膨張率」$\\beta_{\\mathrm{app}}=\\dfrac{m_0-m'}{m't}$ を計算し，$\\beta_l-\\beta_g$ と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{m'}{m_0}=\\dfrac{1+\\beta_gt}{1+\\beta_lt}$　(2) $\\beta_g=2.63\\times10^{-5}\\ \\mathrm{K^{-1}}$　(3) $\\beta_{\\mathrm{app}}=1.553\\times10^{-4}\\ \\mathrm{K^{-1}}$，$\\beta_l-\\beta_g=1.557\\times10^{-4}\\ \\mathrm{K^{-1}}$（ほぼ一致）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 容器の内容積は $V_0(1+\\beta_gt)$，水銀の密度は $\\rho_0/(1+\\beta_lt)$．残った質量は $m'=\\dfrac{\\rho_0V_0(1+\\beta_gt)}{1+\\beta_lt}$，$m_0=\\rho_0V_0$ より\n\\[ \\frac{m'}{m_0}=\\frac{1+\\beta_gt}{1+\\beta_lt}. \\]\n(2) $\\beta_g=\\dfrac{1}{t}\\left\\{\\dfrac{m'}{m_0}(1+\\beta_lt)-1\\right\\}=\\dfrac{1}{100}\\left(\\dfrac{669.6}{680.0}\\times1.0182-1\\right)=2.63\\times10^{-5}\\ \\mathrm{K^{-1}}$．\n\n(3) (1) より $\\dfrac{m_0-m'}{m'}=\\dfrac{(\\beta_l-\\beta_g)t}{1+\\beta_gt}$，よって $\\beta_{\\mathrm{app}}=\\dfrac{\\beta_l-\\beta_g}{1+\\beta_gt}\\simeq\\beta_l-\\beta_g$．数値は $\\beta_{\\mathrm{app}}=\\dfrac{10.4}{669.6\\times100}=1.553\\times10^{-4}$，$\\beta_l-\\beta_g=1.557\\times10^{-4}$．溢れ量が測るのは液体と容器の膨張率の差である．"
+   }
+  ],
+  "idea": {
+   "tex": "溢れ出し量は液体と容器の膨張率の差（見かけの膨張）を測る．既知の液体の膨張率から容器の膨張率を逆算できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱膨張",
+   "見かけの膨張",
+   "膨張計",
+   "逆問題"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-140",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 25,
+  "theme": "液体で補償した空気室と過補償の効果",
+  "topic": "液体で補償した空気室と過補償の効果",
+  "statement": {
+   "tex": "容積 $V=2.00\\ \\mathrm{L}$ のガラス容器（線膨張率 $\\alpha=9.0\\times10^{-6}\\ \\mathrm{K^{-1}}$）に水銀（体膨張率 $\\beta=1.82\\times10^{-4}\\ \\mathrm{K^{-1}}$，密度 $1.36\\times10^4\\ \\mathrm{kg/m^3}$）と空気を入れて密閉する．\n\\begin{enumerate}\n\\item 温度が変わっても空気の占める体積が変わらないための水銀の体積 $x$ と質量を求めよ．また，このような補償が可能であるための条件を述べよ．\n\\item 水銀を (1) の 2 倍入れた場合，温度を $\\Delta T$ 上げると空気の体積はどう変わるか．$\\alpha,\\ V,\\ \\Delta T$ で表せ．\n\\item (2) の場合，はじめ $300\\ \\mathrm{K}$，$1.013\\times10^5\\ \\mathrm{Pa}$ の空気を $350\\ \\mathrm{K}$ にしたときの空気の圧力を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $x=\\dfrac{3\\alpha V}{\\beta}=0.297\\ \\mathrm{L}$，$4.04\\ \\mathrm{kg}$；条件 $\\beta>3\\alpha$　(2) $\\Delta V_{\\mathrm{air}}=-3\\alpha V\\Delta T$（減少）　(3) $1.184\\times10^5\\ \\mathrm{Pa}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 容器の内容積の増加 $3\\alpha V\\Delta T$ と水銀の体積増加 $\\beta x\\Delta T$ が等しければよい：$x=\\dfrac{3\\alpha V}{\\beta}=\\dfrac{3\\times9.0\\times10^{-6}\\times2.00}{1.82\\times10^{-4}}=0.297\\ \\mathrm{L}$．質量は $0.297\\times10^{-3}\\times1.36\\times10^4=4.04\\ \\mathrm{kg}$．$x<V$ が必要なので $\\beta>3\\alpha$．\n\n(2) $\\Delta V_{\\mathrm{air}}=3\\alpha V\\Delta T-\\beta(2x)\\Delta T=3\\alpha V\\Delta T-6\\alpha V\\Delta T=-3\\alpha V\\Delta T$．空気の体積は減る（補償量を超えた分だけ逆向きに効く）．\n\n(3) 空気の体積は $V_a=2.00-0.593=1.407\\ \\mathrm{L}$，変化は $-3\\times9.0\\times10^{-6}\\times2.00\\times50=-2.7\\times10^{-3}\\ \\mathrm{L}$．\n\\[ p=1.013\\times10^5\\times\\frac{350}{300}\\times\\frac{1.407}{1.407-0.0027}=1.184\\times10^5\\ \\mathrm{Pa}. \\]\n体積変化の効果は約 0.2% で，圧力変化の大部分は温度による．"
+   }
+  ],
+  "idea": {
+   "tex": "容器の膨張を液体の膨張で打ち消す補償条件 βx=3αV．過剰に入れると逆符号になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱膨張",
+   "補償",
+   "理想気体",
+   "線膨張率"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-141",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 25,
+  "theme": "露出部補正を自己無撞着に解く温度計",
+  "topic": "露出部補正を自己無撞着に解く温度計",
+  "statement": {
+   "tex": "水銀温度計で高温の液体の温度を測る．温度計は $30^\\circ\\mathrm{C}$ の目盛りまで液体に浸かり，それより上の部分（露出部）の平均温度は $60^\\circ\\mathrm{C}$ である．読みは $180.0^\\circ\\mathrm{C}$ であった．水銀の体膨張率 $1.82\\times10^{-4}\\ \\mathrm{K^{-1}}$，ガラスの線膨張率 $7\\times10^{-6}\\ \\mathrm{K^{-1}}$ とする．\n\\begin{enumerate}\n\\item 露出部の水銀の見かけの膨張率 $k$ を求めよ．\n\\item 補正量を読みの温度で近似して計算し，真の温度を推定せよ．\n\\item 露出部の水銀は真の温度との差だけ膨張不足になることを用いて，真の温度 $T$ が満たす式を立てて解け．(2) との差はいくらか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $k=1.61\\times10^{-4}\\ \\mathrm{K^{-1}}$　(2) 補正 $+2.90\\ \\mathrm{K}$，$182.90^\\circ\\mathrm{C}$　(3) $T=180.0+k\\cdot150\\,(T-60)$ より $T=182.97^\\circ\\mathrm{C}$，差 約 $0.07\\ \\mathrm{K}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ガラス管内の水銀柱の伸びは見かけの膨張率 $k=\\beta_{\\mathrm{Hg}}-3\\alpha_g=1.82\\times10^{-4}-2.1\\times10^{-5}=1.61\\times10^{-4}\\ \\mathrm{K^{-1}}$ で決まる．\n\n(2) 露出部は $n=180-30=150$ 度分．全体が測定温度にあれば露出部はさらに $kn(T-60)$ 度分伸びるはず．$T\\simeq180$ として $1.61\\times10^{-4}\\times150\\times120=2.90$，真の温度 $\\simeq182.90^\\circ\\mathrm{C}$．\n\n(3) 正確には膨張不足は真の温度との差で決まるので\n\\[ T=180.0+kn(T-60)\\quad\\Rightarrow\\quad T=\\frac{180.0-60kn}{1-kn}=\\frac{180.0-1.449}{0.97585}=182.97^\\circ\\mathrm{C}. \\]\n(2) との差は約 $0.07\\ \\mathrm{K}$．補正量が大きいときは反復（自己無撞着）計算が必要になる．（露出部の長さ自体の変化はさらに高次で無視した．）"
+   }
+  ],
+  "idea": {
+   "tex": "露出部補正は真の温度に依存するので，自己無撞着な1次方程式として解ける．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "温度計",
+   "露出部補正",
+   "熱膨張",
+   "見かけの膨張"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-142",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 25,
+  "theme": "異方性結晶の膨張しない方向",
+  "topic": "異方性結晶の膨張しない方向",
+  "statement": {
+   "tex": "一軸性結晶は，結晶軸（$c$ 軸）方向の線膨張率 $\\alpha_\\parallel$ と，それに垂直な任意の方向の線膨張率 $\\alpha_\\perp$ をもつ．方解石では $\\alpha_\\parallel=2.5\\times10^{-5}\\ \\mathrm{K^{-1}}$，$\\alpha_\\perp=-5.4\\times10^{-6}\\ \\mathrm{K^{-1}}$ である．\n\\begin{enumerate}\n\\item 体膨張率を求めよ．\n\\item $c$ 軸と角 $\\theta$ をなす方向の線膨張率 $\\alpha(\\theta)$ を（1 次近似で）求めよ．\n\\item 温度を変えても長さが変わらない方向が存在することを示し，その $\\theta$ を求めよ．また，この結晶から切り出した球は加熱によってどんな形になるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\alpha_\\parallel+2\\alpha_\\perp=1.42\\times10^{-5}\\ \\mathrm{K^{-1}}$　(2) $\\alpha(\\theta)=\\alpha_\\parallel\\cos^2\\theta+\\alpha_\\perp\\sin^2\\theta$　(3) $\\tan^2\\theta=-\\alpha_\\parallel/\\alpha_\\perp$ より $\\theta=65.1^\\circ$；$c$ 軸方向に伸び，垂直方向に縮んだ回転楕円体"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 直交 3 方向の伸びの積から $\\beta=\\alpha_\\parallel+2\\alpha_\\perp=2.5\\times10^{-5}-1.08\\times10^{-5}=1.42\\times10^{-5}\\ \\mathrm{K^{-1}}$．\n\n(2) $c$ 軸を $z$ 軸にとる．温度変化 $\\Delta T$ で点 $(x,y,z)$ は $(x(1+\\alpha_\\perp\\Delta T),\\ y(1+\\alpha_\\perp\\Delta T),\\ z(1+\\alpha_\\parallel\\Delta T))$ に移る．$c$ 軸と角 $\\theta$ をなす長さ $l$ の線分 $(l\\sin\\theta,0,l\\cos\\theta)$ の長さの 2 乗は 1 次の範囲で $l^2\\{1+2\\Delta T(\\alpha_\\perp\\sin^2\\theta+\\alpha_\\parallel\\cos^2\\theta)\\}$．よって $\\alpha(\\theta)=\\alpha_\\parallel\\cos^2\\theta+\\alpha_\\perp\\sin^2\\theta$．\n\n(3) $\\alpha_\\parallel>0>\\alpha_\\perp$ なので $\\alpha(\\theta)$ は $\\theta=0$ で正，$\\theta=90^\\circ$ で負となり，途中で 0 になる．$\\alpha(\\theta)=0$ より $\\tan^2\\theta=-\\alpha_\\parallel/\\alpha_\\perp=4.63$，$\\theta=65.1^\\circ$．この方向（$c$ 軸を軸とする円錐面）は長さが変わらない．球は $c$ 軸方向に伸び垂直方向に縮む回転楕円体になる．"
+   }
+  ],
+  "idea": {
+   "tex": "線膨張率は2階テンソルで方向依存 α(θ)=α∥cos²θ+α⊥sin²θ．符号の異なる主値があれば膨張しない方向が存在する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱膨張",
+   "異方性",
+   "テンソル",
+   "結晶"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-143",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 25,
+  "theme": "異種金属の台に張った弦の張力の温度変化",
+  "topic": "異種金属の台に張った弦の張力の温度変化",
+  "statement": {
+   "tex": "アルミニウムの台（線膨張率 $\\alpha_b=2.3\\times10^{-5}\\ \\mathrm{K^{-1}}$）の上の 2 本の支柱の間に，鋼の弦（線膨張率 $\\alpha_w=1.2\\times10^{-5}\\ \\mathrm{K^{-1}}$，Young 率 $E=2.0\\times10^{11}\\ \\mathrm{Pa}$，断面積 $A=1.0\\times10^{-7}\\ \\mathrm{m^2}$）を張力 $F_0=100\\ \\mathrm{N}$ で張る．支柱間の距離は台の膨張だけで決まるとし，弦の伸びは小さいとする．\n\\begin{enumerate}\n\\item 温度が $\\Delta T$ 変化したときの張力 $F$ を求めよ．\n\\item 温度を上げると張力は増えるか減るか．弦がたるむ温度変化を求め，その意味を述べよ．\n\\item 温度が $20\\ \\mathrm{K}$ 上がったとき，弦の基本振動数は何 % 変わるか（張力変化のみを考える）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $F=F_0+EA(\\alpha_b-\\alpha_w)\\Delta T=100+0.22\\Delta T\\ [\\mathrm{N}]$　(2) 増える．たるむのは $\\Delta T=-455\\ \\mathrm{K}$ で，室温からは到達不能（実際にはたるまない）　(3) 約 $+2.2\\%$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 自然長は $L(1+\\alpha_w\\Delta T)$，支柱間距離は $L(1+\\alpha_b\\Delta T)$．余分な伸びのひずみが $(\\alpha_b-\\alpha_w)\\Delta T$ だけ増えるので\n\\[ F=F_0+EA(\\alpha_b-\\alpha_w)\\Delta T=100+2.0\\times10^{11}\\times1.0\\times10^{-7}\\times1.1\\times10^{-5}\\,\\Delta T=100+0.22\\,\\Delta T\\ \\mathrm{N}. \\]\n(2) $\\alpha_b>\\alpha_w$ なので加熱で張力が増える（固定端の場合の「冷やすと張る」と逆）．$F=0$ は $\\Delta T=-100/0.22=-455\\ \\mathrm{K}$．室温（約 $293\\ \\mathrm{K}$）から $455\\ \\mathrm{K}$ 下げることは不可能なので，この弦は冷やしてもたるまない（実際には低温で膨張率も変わる）．\n\n(3) $f\\propto\\sqrt{F}$ より $\\dfrac{f'}{f}=\\sqrt{\\dfrac{104.4}{100}}=1.0218$，約 $2.2\\%$ 高くなる．"
+   }
+  ],
+  "idea": {
+   "tex": "張力変化を決めるのは弦と支持体の膨張率の差．支持体の方がよく膨張すれば加熱で張力が増える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱応力",
+   "線膨張率",
+   "Young率",
+   "弦の振動"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-144",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 25,
+  "theme": "van der Waals気体の等温膨張で吸収する熱",
+  "topic": "van der Waals気体の等温膨張で吸収する熱",
+  "statement": {
+   "tex": "1 mol の van der Waals 気体 $\\left(p+\\dfrac{a}{V^2}\\right)(V-b)=RT$ の内部エネルギーは $U=C_VT-\\dfrac{a}{V}$（$C_V$ は定数）で与えられるとする．温度 $T$ で体積 $V_1$ から $V_2$ まで準静的に等温膨張させる．\n\\begin{enumerate}\n\\item 気体がする仕事 $W$，内部エネルギーの変化 $\\Delta U$，吸収する熱 $Q$ を求めよ．\n\\item CO$_2$（$a=0.364\\ \\mathrm{Pa\\,m^6/mol^2}$，$b=4.27\\times10^{-5}\\ \\mathrm{m^3/mol}$）について，$T=300\\ \\mathrm{K}$，$V_1=1.00\\ \\mathrm{L}$，$V_2=10.0\\ \\mathrm{L}$ の場合の値を求めよ．\n\\item 同条件の理想気体の吸収熱と比べ，差の原因を 2 つの項に分けて説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $W=RT\\ln\\dfrac{V_2-b}{V_1-b}-a\\left(\\dfrac1{V_1}-\\dfrac1{V_2}\\right)$，$\\Delta U=a\\left(\\dfrac1{V_1}-\\dfrac1{V_2}\\right)$，$Q=RT\\ln\\dfrac{V_2-b}{V_1-b}$　(2) $W=5.51\\times10^3\\ \\mathrm{J}$，$\\Delta U=328\\ \\mathrm{J}$，$Q=5.84\\times10^3\\ \\mathrm{J}$　(3) 理想気体 $5.74\\times10^3\\ \\mathrm{J}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $p=\\dfrac{RT}{V-b}-\\dfrac{a}{V^2}$ より\n\\[ W=\\int_{V_1}^{V_2}p\\,dV=RT\\ln\\frac{V_2-b}{V_1-b}-a\\left(\\frac1{V_1}-\\frac1{V_2}\\right). \\]\n$\\Delta U=-\\dfrac{a}{V_2}+\\dfrac{a}{V_1}=a\\left(\\dfrac1{V_1}-\\dfrac1{V_2}\\right)>0$．第一法則 $Q=\\Delta U+W$ より引力項が打ち消し合い $Q=RT\\ln\\dfrac{V_2-b}{V_1-b}$．\n\n(2) $\\ln\\dfrac{10^{-2}-4.27\\times10^{-5}}{10^{-3}-4.27\\times10^{-5}}=2.3418$．$Q=8.314\\times300\\times2.3418=5.84\\times10^3\\ \\mathrm{J}$，$\\Delta U=0.364\\times(1000-100)=328\\ \\mathrm{J}$，$W=Q-\\Delta U=5.51\\times10^3\\ \\mathrm{J}$．\n\n(3) 理想気体では $Q=RT\\ln10=5.74\\times10^3\\ \\mathrm{J}$．van der Waals 気体の $Q$ が大きいのは排除体積 $b$ のため（実効的な体積比 $(V_2-b)/(V_1-b)$ が 10 より大きい）．引力 $a$ は仕事を減らす一方で内部エネルギー（分子間ポテンシャル）を同じだけ増やすので，吸収熱には現れない．"
+   }
+  ],
+  "idea": {
+   "tex": "等温でも実在気体は内部エネルギーが変わる．引力項は仕事とΔUで相殺し，吸収熱は排除体積だけで決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "第一法則",
+   "van der Waals",
+   "等温過程",
+   "内部エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-145",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 30,
+  "theme": "温度依存する比熱をもつ気体の断熱圧縮",
+  "topic": "温度依存する比熱をもつ気体の断熱圧縮",
+  "statement": {
+   "tex": "1 mol の理想気体の定積モル比熱が $C_V(T)=A+BT$（$A=19.0\\ \\mathrm{J/(mol\\,K)}$，$B=6.0\\times10^{-3}\\ \\mathrm{J/(mol\\,K^2)}$）と温度に依存するとする．\n\\begin{enumerate}\n\\item 準静的断熱変化で保存される量を $T,\\ V$ の関数として求めよ．\n\\item $300\\ \\mathrm{K}$ から体積を $1/20$ に断熱圧縮したときの温度を求めよ．$C_V$ を $300\\ \\mathrm{K}$ での値に固定した場合と比べよ．\n\\item (2) の圧縮に要する仕事を，両方の場合について求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $A\\ln T+BT+R\\ln V=$ 一定（$T^Ae^{BT}V^R=$ 一定）　(2) $916\\ \\mathrm{K}$；定数比熱 ($20.8$) では $993\\ \\mathrm{K}$　(3) $1.395\\times10^4\\ \\mathrm{J}$；定数比熱では $1.442\\times10^4\\ \\mathrm{J}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 断熱なら $dU=-p\\,dV$，$C_V(T)dT=-\\dfrac{RT}{V}dV$．$\\dfrac{A+BT}{T}dT+R\\dfrac{dV}{V}=0$ を積分して $A\\ln T+BT+R\\ln V=$ 一定．\n\n(2) $A\\ln\\dfrac{T_2}{300}+B(T_2-300)=R\\ln20=24.91$ を数値的に解くと $T_2=916\\ \\mathrm{K}$．$C_V$ を $C_V(300)=20.8$ に固定すると $T_2=300\\times20^{R/20.8}=993\\ \\mathrm{K}$．高温で比熱が増え，同じ仕事でも温度が上がりにくくなるため低くなる．\n\n(3) 仕事は内部エネルギー増加に等しい．$W=\\displaystyle\\int_{300}^{T_2}(A+BT)dT=A(T_2-300)+\\frac B2(T_2^2-300^2)=1.395\\times10^4\\ \\mathrm{J}$．定数比熱の場合 $W=20.8\\times(993-300)=1.442\\times10^4\\ \\mathrm{J}$．"
+   }
+  ],
+  "idea": {
+   "tex": "比熱が温度依存しても断熱条件は CV(T)dT/T + R dV/V = 0 の積分で得られる．定数比熱の公式は高温を過大評価する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "断熱変化",
+   "比熱の温度依存",
+   "第一法則",
+   "ディーゼル"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-146",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ポリトロープ過程の負の比熱",
+  "topic": "ポリトロープ過程の負の比熱",
+  "statement": {
+   "tex": "1 mol の理想気体（比熱比 $\\gamma$）が $pV^n=$ 一定（$n\\ne1$）の過程を準静的に行う．\n\\begin{enumerate}\n\\item この過程のモル比熱 $C_n$（$dQ=C_n\\,dT$）を $C_V,\\ \\gamma,\\ n$ で表し，$C_n<0$ となる $n$ の範囲を求めよ．\n\\item 膨張の際，気体が吸収する熱が気体のする仕事のちょうど半分になる $n$ を $\\gamma$ で表せ．\n\\item $\\gamma=1.40$ として (2) の $n$ と $C_n/R$ を求め，この過程で $300\\ \\mathrm{K}$ から $250\\ \\mathrm{K}$ まで膨張するときの仕事と吸収熱を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $C_n=C_V\\dfrac{n-\\gamma}{n-1}$，$1<n<\\gamma$ で負　(2) $n=\\dfrac{\\gamma+1}{2}$　(3) $n=1.2$，$C_n=-2.5R$，$W=2.08\\times10^3\\ \\mathrm{J}$，$Q=1.04\\times10^3\\ \\mathrm{J}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $pV=RT$ と $pV^n=$ 一定から $p\\,dV=-\\dfrac{R\\,dT}{n-1}$．$dQ=C_VdT+p\\,dV=\\left(C_V-\\dfrac{R}{n-1}\\right)dT$，$R=(\\gamma-1)C_V$ より $C_n=C_V\\dfrac{n-\\gamma}{n-1}$．$C_n<0$ は $1<n<\\gamma$．このとき熱を吸収しながら温度が下がる（仕事が吸収熱を上回る）．\n\n(2) 微小過程で $\\dfrac{dQ}{dW}=\\dfrac{C_ndT}{-R\\,dT/(n-1)}=\\dfrac{\\gamma-n}{\\gamma-1}$．これが $\\tfrac12$ となるのは $n=\\dfrac{\\gamma+1}{2}$．\n\n(3) $n=1.2$，$C_n=\\dfrac{R}{0.4}\\cdot\\dfrac{-0.2}{0.2}=-2.5R$．$W=\\dfrac{R(T_1-T_2)}{n-1}=\\dfrac{8.314\\times50}{0.2}=2.08\\times10^3\\ \\mathrm{J}$，$Q=C_n(T_2-T_1)=-2.5\\times8.314\\times(-50)=1.04\\times10^3\\ \\mathrm{J}=W/2$．不足分は内部エネルギーの減少 $C_V\\times50=1.04\\times10^3\\ \\mathrm{J}$ で賄われる．"
+   }
+  ],
+  "idea": {
+   "tex": "ポリトロープ過程の比熱 Cn=CV(n−γ)/(n−1) は 1<n<γ で負．Q/W=(γ−n)/(γ−1) は過程を通じて一定．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $n$：(γ+1)/2\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ポリトロープ過程",
+   "負の比熱",
+   "第一法則"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-147",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 35,
+  "theme": "定圧・等温・ポリトロープからなるサイクルの効率",
+  "topic": "定圧・等温・ポリトロープからなるサイクルの効率",
+  "statement": {
+   "tex": "単原子理想気体 $n$ mol が次のサイクルを準静的に行う．状態 A $(p_1,\\ V_0,\\ T_A)$ から定圧で体積 $2V_0$ の状態 B まで膨張し，B から等温で体積 $4V_0$ の状態 C まで膨張し，C から $pV^m=$ 一定 の過程で A に戻る．\n\\begin{enumerate}\n\\item C の圧力を求め，C→A の過程の指数 $m$ を求めよ．\n\\item 各過程で気体が吸収する熱，気体のする仕事，内部エネルギーの増加を $p_1V_0$ を単位として求めよ．\n\\item サイクルの効率を求め，最高温度と最低温度の熱源の間の Carnot 効率と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p_C=p_1/2$，$m=1/2$　(2) A→B：$Q=\\tfrac52$，$W=1$，$\\Delta U=\\tfrac32$；B→C：$Q=W=2\\ln2$，$\\Delta U=0$；C→A：$Q=-\\tfrac72$，$W=-2$，$\\Delta U=-\\tfrac32$（単位 $p_1V_0$）　(3) $\\eta=\\dfrac{2\\ln2-1}{\\frac52+2\\ln2}=0.0994$，Carnot 効率 $0.5$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $T_B=2T_A$，B→C は等温なので $p_C\\cdot4V_0=p_1\\cdot2V_0$，$p_C=p_1/2$．$p_1V_0^m=\\dfrac{p_1}{2}(4V_0)^m$ より $4^m=2$，$m=\\tfrac12$．\n\n(2) $p_1V_0=nRT_A$ を単位とする．\nA→B：$W=p_1V_0=1$，$\\Delta U=\\tfrac32nR(2T_A-T_A)=\\tfrac32$，$Q=\\tfrac52$．\nB→C：$\\Delta U=0$，$Q=W=nR(2T_A)\\ln2=2\\ln2$．\nC→A：$W=\\dfrac{nR(T_C-T_A)}{m-1}=\\dfrac{1}{-1/2}=-2$（直接 $\\int_{4V_0}^{V_0}p_1\\sqrt{V_0/V}\\,dV=-2p_1V_0$ でも確かめられる），$\\Delta U=-\\tfrac32$，$Q=-\\tfrac72$．この過程のモル比熱は $C_V\\dfrac{m-\\gamma}{m-1}=\\tfrac72R>0$ で温度が単調に下がるので，途中で熱を吸収することはない．\n\n(3) 正味の仕事 $1+2\\ln2-2=2\\ln2-1=0.386$，吸収熱 $\\tfrac52+2\\ln2=3.886$．$\\eta=0.0994$．最高温度 $2T_A$，最低温度 $T_A$ の Carnot 効率 $0.5$ に比べはるかに小さい．定圧加熱と C→A の放熱が温度差のある熱源との熱のやりとりを含むためである．"
+   }
+  ],
+  "idea": {
+   "tex": "サイクルを閉じる条件からポリトロープ指数を決め，各過程の熱の符号を比熱の符号で判断して効率を求める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "サイクル",
+   "ポリトロープ過程",
+   "熱効率",
+   "第一法則"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-148",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 30,
+  "theme": "太陽熱の煙突：効率 η = gh/(cT)，高さ 1000 m で 3.3%，7 km の集熱面で 250 MW，空気の温度上昇 23 K",
+  "topic": "太陽熱の煙突：効率 η = gh/(cT)，高さ 1000 m で 3.3%，7 km の集熱面で 250 MW，空気の温度上昇 23 K",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 煙突の中の速さ $v=\\sqrt{2gh\\Delta T/T}$ を使い，太陽熱の煙突の効率が $\\frac{gh}{cT}$ になることを示せ．\n\\item 高さ $1000$ m，集熱面の直径 $7.0$ km，日射 $200$ W/m$^2$，$c=1012$ J/(kg·K)，$T=295$ K の効率と運動エネルギーの流れを求めよ．\n\\item 煙突の半径 $50$ m，熱い空気の密度 $1.1$ kg/m$^3$ のとき，温度上昇と速さを求めよ．\n\\item 炉が $300^\\circ$C の煙突の高さが $-20^\\circ$C の地域で $80$ m なら，$35^\\circ$C の地域でいくら必要か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 運動エネルギーの流れ $\\frac12\\dot mv^2=\\dot mgh\\frac{\\Delta T}T$，熱 $\\dot mc\\Delta T$　(2) $3.3$\\%，$250$ MW　(3) $23$ K，$39$ m/s　(4) $118$ m"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $GS=\\rho Ac\\Delta T\\sqrt{2gh\\Delta T/T}$ から $\\Delta T^{3/2}$．(4) $h\\propto\\frac{T_{air}}{\\Delta T}$．"
+   }
+  ],
+  "idea": {
+   "tex": "効率は温度差によらず高さだけで決まる．原題の試作機を大型の計画にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "煙突効果",
+   "ベルヌーイの定理",
+   "エネルギー変換"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-149",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 30,
+  "theme": "大気の浮力振動の周期（Λ = 3 K/km で 6.9 分）と箱モデルの汚染：1時間で 2.4 mg/m³，排出が止まると半分になるまで 2.9 時間",
+  "topic": "大気の浮力振動の周期（Λ = 3 K/km で 6.9 分）と箱モデルの汚染：1時間で 2.4 mg/m³，排出が止まると半分になるまで 2.9 時間",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 乾燥断熱減率 $\\Gamma=g/c_p$ を求めよ（2原子，$29$ g/mol）．\n\\item 気温が $\\Lambda=3$ K/km で下がる安定な大気（$290$ K）で，持ち上げた空気塊の振動の周期を求めよ．\n\\item 長さ $L=15$ km，幅 $W=8$ km，高さ $H=150$ m の箱に毎秒 $M$ の CO が出て，風速 $u=1$ m/s で運ばれる．$M=8\\times10^5\\times5\\times12$ g/h のとき，1時間後の濃度を求めよ．\n\\item その後に排出が止まると，濃度が半分になるまでの時間を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $9.8$ K/km　(2) $N^2=\\frac gT(\\Gamma-\\Lambda)$，$415$ s　(3) $\\frac M{uWH}(1-e^{-ut/L})=2.4$ mg/m$^3$　(4) $\\frac{L\\ln2}u=2.9$ h"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $\\frac{dC}{dt}=\\frac M{LWH}-\\frac{uC}L$．"
+   }
+  ],
+  "idea": {
+   "tex": "安定な大気では空気塊が振動する．原題の混合層の高さの議論に振動と減衰を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "断熱減率",
+   "ブラント・バイサラ振動数",
+   "箱モデル"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-150",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 2,
+  "minutes": 25,
+  "theme": "体積が一定の（スーパープレッシャー）気球の浮く高さ：η = 5.5 の大気で 10.3 km",
+  "topic": "体積が一定の（スーパープレッシャー）気球の浮く高さ：η = 5.5 の大気で 10.3 km",
+  "statement": {
+   "tex": "気温が高さとともに直線的に下がり $z_0=49$ km で $0$ になる大気で，$P=P_0(1-z/z_0)^\\eta$ とする（$P_0=1.01\\times10^5$ Pa，$\\rho_0=1.16$ kg/m$^3$）．\n\\begin{enumerate}\n\\item $\\eta$ を求め，密度の高さ依存性を求めよ．\n\\item 体積 $3.0$ m$^3$ が変わらない気球（ヘリウムを含む全質量 $1.2$ kg）が浮く高さを求めよ．\n\\item 体積が膨らめる気球と比べて，体積一定の気球の高さが安定な理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\eta=\\frac{z_0\\rho_0g}{P_0}=5.5$，$\\rho=\\rho_0(1-z/z_0)^{\\eta-1}$　(2) $\\rho=0.40$ kg/m$^3$ の高さで $10.3$ km　(3) 上がると浮力が減り，下がると増える"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $(1-z/z_0)^{4.52}=0.345$．"
+   }
+  ],
+  "idea": {
+   "tex": "膜の張力を考える代わりに体積を固定した．原題のゴム風船を硬い気球にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "浮力",
+   "大気の構造",
+   "気球"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "TD-01-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -5144,6 +7398,317 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-151",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 3,
+  "minutes": 25,
+  "theme": "応答関数から状態方程式とジュール膨張",
+  "topic": "応答関数から状態方程式とジュール膨張",
+  "statement": {
+   "tex": "低温の弱く斥力相互作用するボース気体（粒子数一定）について，膨張率と等温圧縮率が\n\\[ \\alpha\\equiv\\frac1V\\left(\\frac{\\partial V}{\\partial T}\\right)_P=\\frac{V^2}{2c}\\left(\\frac52 aT^{3/2}+3bT^2\\right),\\qquad \\kappa_T\\equiv-\\frac1V\\left(\\frac{\\partial V}{\\partial P}\\right)_T=\\frac{V^2}{2c} \\]\nで与えられる（$a,b,c>0$ は定数）．また，低温かつ大体積の極限で $P\\to0$ となる．\n\\begin{enumerate}\n\\item 状態方程式 $P(T,V)$ を求めよ．\n\\item $(\\partial U/\\partial V)_T$ を求めよ．\n\\item この気体を断熱容器内で真空中へ自由膨張させる（ジュール膨張）．十分低温では気体の温度は上がるか下がるか．$(\\partial T/\\partial V)_U$ の符号から答えよ（$C_V>0$ とする）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P=aT^{5/2}+bT^3+\\dfrac{c}{V^2}$　(2) $(\\partial U/\\partial V)_T=\\dfrac32aT^{5/2}+2bT^3-\\dfrac{c}{V^2}$　(3) $(\\partial T/\\partial V)_U=\\dfrac{1}{C_V}\\left(\\dfrac{c}{V^2}-\\dfrac32aT^{5/2}-2bT^3\\right)$ は低温で正なので，温度は上がる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(\\partial P/\\partial V)_T=-1/(V\\kappa_T)=-2c/V^3$．また $(\\partial P/\\partial T)_V=\\alpha/\\kappa_T=\\frac52aT^{3/2}+3bT^2$．前者を積分して $P=c/V^2+h(T)$，後者から $h'(T)=\\frac52aT^{3/2}+3bT^2$，$h=aT^{5/2}+bT^3+h_0$．$T\\to0,V\\to\\infty$ で $P\\to0$ より $h_0=0$：\n\\[ P=aT^{5/2}+bT^3+\\frac{c}{V^2}. \\]\n(2) エネルギー方程式 $(\\partial U/\\partial V)_T=T(\\partial P/\\partial T)_V-P$ より\n\\[ \\left(\\frac{\\partial U}{\\partial V}\\right)_T=\\frac52aT^{5/2}+3bT^3-aT^{5/2}-bT^3-\\frac{c}{V^2}=\\frac32aT^{5/2}+2bT^3-\\frac{c}{V^2}. \\]\n(3) $(\\partial T/\\partial V)_U=-(\\partial U/\\partial V)_T/C_V=\\dfrac{1}{C_V}\\left(\\dfrac{c}{V^2}-\\dfrac32aT^{5/2}-2bT^3\\right)$．$T\\to0$ で括弧内は $c/V^2>0$ が支配し，$(\\partial T/\\partial V)_U>0$：自由膨張で温度が上がる．斥力相互作用エネルギー $c/V$ が膨張で解放され，熱運動に回るためである（引力が支配的なファンデルワールス気体とは逆）．"
+   }
+  ],
+  "idea": {
+   "tex": "κ_T と α から (∂P/∂V)_T と (∂P/∂T)_V を得て積分し，エネルギー方程式で相互作用の符号がジュール膨張の向きを決めることを見る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $P$：aT^(5/2)+bT^3+c/V^2\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "状態方程式",
+   "応答関数",
+   "エネルギー方程式",
+   "ジュール膨張",
+   "ボース気体"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-152",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 3,
+  "minutes": 25,
+  "theme": "可逆と不可逆の断熱圧縮",
+  "topic": "可逆と不可逆の断熱圧縮",
+  "statement": {
+   "tex": "温度 $T_1=300\\ \\mathrm K$，圧力 $P_1$ の二原子理想気体（$C_V=\\tfrac52R$）が断熱容器内のピストンに閉じ込められている．\n\\begin{enumerate}\n\\item 準静的断熱圧縮で体積を $1/32$ にしたときの温度を求めよ．\n\\item 外圧を突然一定値 $P_{\\rm ext}=pP_1$ に上げ，気体が新たな平衡（圧力 $P_{\\rm ext}$）に達するまで一定外圧で圧縮する．最終温度 $T_2$ と圧縮比 $V_1/V_2$ を $p$ の関数として求め，この方法ではどんなに大きな $p$ でも圧縮比が $7/2$ を超えられないことを示せ．\n\\item (2) の方法で圧縮比 3 を実現するときの $p$，$T_2$，およびエントロピー変化 $\\Delta S/nR$ を求め，同じ圧縮比の準静的断熱圧縮での温度と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1200\\ \\mathrm K$ (2) $T_2=T_1\\dfrac{C_V+pR}{C_V+R}$，$\\dfrac{V_1}{V_2}=\\dfrac{p(C_V+R)}{C_V+pR}\\to\\dfrac{C_V+R}{R}=\\dfrac72$ (3) $p=15$，$T_2=1500\\ \\mathrm K$，$\\Delta S/nR=\\tfrac52\\ln5-\\ln3\\approx2.92$；準静的なら $300\\times3^{0.4}\\approx466\\ \\mathrm K$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $TV^{\\gamma-1}=$ 一定，$\\gamma=7/5$ より $T=300\\times32^{2/5}=300\\times4=1200\\ \\mathrm K$．\n\n(2) 断熱なので $\\Delta U=W$：$nC_V(T_2-T_1)=P_{\\rm ext}(V_1-V_2)$．$P_{\\rm ext}V_2=nRT_2$，$V_1=nRT_1/P_1$ を代入し\n\\[ C_V(T_2-T_1)=RT_1p-RT_2\\ \\Rightarrow\\ T_2=T_1\\frac{C_V+pR}{C_V+R}. \\]\n\\[ \\frac{V_1}{V_2}=\\frac{P_{\\rm ext}}{P_1}\\frac{T_1}{T_2}=\\frac{p(C_V+R)}{C_V+pR}, \\]\nこれは $p$ について単調増加で，$p\\to\\infty$ の極限 $(C_V+R)/R=7/2$ を超えない．外圧が大きいほど気体は強く加熱され，その熱圧力が体積の減少を妨げるためである．\n\n(3) $\\dfrac{3.5p}{2.5+p}=3$ より $p=15$．$T_2=300\\times\\dfrac{2.5+15}{3.5}=1500\\ \\mathrm K$．\n\\[ \\frac{\\Delta S}{nR}=\\frac52\\ln\\frac{T_2}{T_1}+\\ln\\frac{V_2}{V_1}=\\frac52\\ln5-\\ln3\\approx2.92>0 . \\]\n同じ圧縮比の準静的断熱圧縮なら $T=300\\times3^{0.4}\\approx466\\ \\mathrm K$．不可逆圧縮では余分な仕事 $P_{\\rm ext}\\Delta V$ が散逸して大きな温度上昇とエントロピー生成を生む．したがって「瞬時の大きな圧縮比」を可逆断熱で見積もるのは，ピストン速度が音速に比べて遅い場合に限られる．"
+   }
+  ],
+  "idea": {
+   "tex": "一定外圧での不可逆断熱圧縮では到達できる圧縮比に上限 $(C_V+R)/R$ があり，同じ圧縮比でも可逆過程よりはるかに高温になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "断熱圧縮",
+   "不可逆過程",
+   "エントロピー生成",
+   "理想気体",
+   "第一法則"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-153",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 3,
+  "minutes": 35,
+  "theme": "ファン・デル・ワールス気体の等温仕事とボイル温度",
+  "topic": "ファン・デル・ワールス気体の等温仕事とボイル温度",
+  "statement": {
+   "tex": "1 mol のファン・デル・ワールス気体 $\\left(p+\\dfrac{a}{V^2}\\right)(V-b)=RT$ が，温度 $T$ を一定に保ったまま体積 $V_1$ から $V_2\\ (>V_1)$ へ準静的に膨張する．\n\\begin{enumerate}\n\\item 気体が外にする仕事 $W$ を求めよ．\n\\item 二酸化炭素（$a=0.3640\\ \\mathrm{Pa\\,m^6/mol^2}$，$b=4.267\\times10^{-5}\\ \\mathrm{m^3/mol}$）が $T=300\\ \\mathrm{K}$ で $1.00\\ \\mathrm{L}$ から $10.0\\ \\mathrm{L}$ へ膨張するときの $W$ を求め，理想気体の場合と比べよ．\n\\item $W$ が理想気体の値に等しくなる温度 $T^*$ を $a,b,V_1,V_2$ で表し，(2) の体積での値を求めよ．また $V_1,V_2\\gg b$ の極限で $T^*$ が何に近づくかを示し，その意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $W=RT\\ln\\dfrac{V_2-b}{V_1-b}-a\\left(\\dfrac1{V_1}-\\dfrac1{V_2}\\right)$　(2) $W\\approx5.51\\ \\mathrm{kJ}$（理想気体 $5.74\\ \\mathrm{kJ}$）　(3) $T^*=\\dfrac{a(1/V_1-1/V_2)}{R\\ln\\frac{V_1(V_2-b)}{V_2(V_1-b)}}\\approx1.0\\times10^3\\ \\mathrm{K}$，極限で $a/(Rb)$（ボイル温度）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $p=\\dfrac{RT}{V-b}-\\dfrac{a}{V^2}$ を積分して\n\\[ W=\\int_{V_1}^{V_2}p\\,dV=RT\\ln\\frac{V_2-b}{V_1-b}-a\\left(\\frac1{V_1}-\\frac1{V_2}\\right). \\]\n\n(2) 第 1 項 $=8.314\\times300\\times\\ln\\dfrac{9.957\\times10^{-3}}{0.957\\times10^{-3}}=5841\\ \\mathrm{J}$，第 2 項 $=0.3640\\times900=327.6\\ \\mathrm{J}$ で $W\\approx5.51\\times10^3\\ \\mathrm{J}$．理想気体では $RT\\ln10=5.74\\times10^3\\ \\mathrm{J}$．排除体積は仕事を増やし，引力は減らすが，300 K では引力の効果が勝つ．\n\n(3) $W=RT\\ln(V_2/V_1)$ とおくと\n\\[ T^*=\\frac{a(1/V_1-1/V_2)}{R\\left\\{\\ln\\frac{V_2-b}{V_1-b}-\\ln\\frac{V_2}{V_1}\\right\\}}. \\]\n(2) の値では分母の括弧は $\\ln10.401-\\ln10=0.0393$ なので $T^*=\\dfrac{327.6}{8.314\\times0.0393}\\approx1.0\\times10^3\\ \\mathrm{K}$．\n$V\\gg b$ では $\\ln\\dfrac{V-b}{V}\\approx-\\dfrac bV$ より分母の括弧 $\\approx b\\left(\\dfrac1{V_1}-\\dfrac1{V_2}\\right)$，よって\n\\[ T^*\\to\\frac{a}{Rb}=T_B. \\]\nこれはファン・デル・ワールス気体のボイル温度（第二ビリアル係数 $B=b-a/(RT)$ が 0 になる温度，$=\\tfrac{27}{8}T_c$）である．低密度では $pV=RT+Bp$ なので，$B=0$ の温度で気体は理想気体と同じ仕事をする．"
+   }
+  ],
+  "idea": {
+   "tex": "ファン・デル・ワールス気体の等温仕事は排除体積で増え引力で減り，両者が打ち消し合う温度は低密度極限でボイル温度 $a/(Rb)$ に一致する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ファン・デル・ワールス状態方程式",
+   "等温変化",
+   "仕事",
+   "ボイル温度",
+   "第二ビリアル係数"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-154",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 3,
+  "minutes": 35,
+  "theme": "多段断熱圧縮と中間冷却による等温圧縮への接近",
+  "topic": "多段断熱圧縮と中間冷却による等温圧縮への接近",
+  "statement": {
+   "tex": "$0\\ ^\\circ\\mathrm{C}$，$1$ 気圧（$1.013\\times10^5\\ \\mathrm{Pa}$）の空気 $1.00\\ \\mathrm{m^3}$ を，シリンダー内で最終的に $0\\ ^\\circ\\mathrm{C}$，体積 $0.100\\ \\mathrm{m^3}$（10 気圧）の状態にしたい．空気は比熱比 $\\gamma=1.40$ の理想気体とし，圧縮はすべて準静的とする．\n\\begin{enumerate}\n\\item 等温圧縮で行うときに必要な仕事を求めよ．\n\\item 断熱圧縮で体積を $0.100\\ \\mathrm{m^3}$ にしてから体積一定で $0\\ ^\\circ\\mathrm{C}$ まで冷やす場合の仕事と，断熱圧縮直後の温度を求めよ．\n\\item 「断熱圧縮で体積を $V_m$ にする → 体積一定で $0\\ ^\\circ\\mathrm{C}$ に冷やす → 断熱圧縮で $0.100\\ \\mathrm{m^3}$ にする → 体積一定で冷やす」の 2 段で行う．仕事を最小にする $V_m$ と最小仕事を求めよ．さらに同様の $N$ 段（各段の圧縮比が等しい）で $N\\to\\infty$ とすると仕事が (1) に一致することを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 約 $2.33\\times10^5\\ \\mathrm{J}$　(2) 約 $3.83\\times10^5\\ \\mathrm{J}$，約 $686\\ \\mathrm{K}$（$413\\ ^\\circ\\mathrm{C}$）　(3) $V_m=1/\\sqrt{10}\\ \\mathrm{m^3}\\approx0.316\\ \\mathrm{m^3}$，約 $2.96\\times10^5\\ \\mathrm{J}$，極限は証明（解説参照）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$p_0V_0=1.013\\times10^5\\ \\mathrm{J}$ とおく．\n\n(1) $W=p_0V_0\\ln10=1.013\\times10^5\\times2.303\\approx2.33\\times10^5\\ \\mathrm{J}$．\n\n(2) 断熱圧縮では外からの仕事が内部エネルギーの増加になる．$TV^{\\gamma-1}$ 一定より $T=273.15\\times10^{0.4}\\approx686\\ \\mathrm{K}$．\n\\[ W=\\frac{p_0V_0}{\\gamma-1}\\left(10^{\\gamma-1}-1\\right)=2.5\\times1.013\\times10^5\\times1.512\\approx3.83\\times10^5\\ \\mathrm{J}. \\]\nその後の冷却では仕事はしない．\n\n(3) 体積の圧縮比を $x=V_0/V_m$ とする．各断熱段の初めは温度 $0\\ ^\\circ\\mathrm{C}$ で $pV=p_0V_0$ が共通なので\n\\[ W(x)=\\frac{p_0V_0}{\\gamma-1}\\left\\{x^{\\gamma-1}+\\left(\\frac{10}{x}\\right)^{\\gamma-1}-2\\right\\}. \\]\n相加相乗平均（または微分）より最小は $x=\\sqrt{10}$，すなわち $V_m=1/\\sqrt{10}\\approx0.316\\ \\mathrm{m^3}$ で\n\\[ W_{\\min}=\\frac{2p_0V_0}{\\gamma-1}\\left(10^{(\\gamma-1)/2}-1\\right)\\approx2.96\\times10^5\\ \\mathrm{J}. \\]\n$N$ 段なら $W_N=\\dfrac{Np_0V_0}{\\gamma-1}\\left(10^{(\\gamma-1)/N}-1\\right)$．$N\\to\\infty$ で $10^{\\varepsilon}-1\\approx\\varepsilon\\ln10$（$\\varepsilon=(\\gamma-1)/N$）より $W_N\\to p_0V_0\\ln10$ で (1) に一致する．段数を増やすほど高温の気体を冷やして捨てる熱が減り，等温圧縮という最小仕事に近づく（$N=3$ で $2.73\\times10^5$，$N=10$ で $2.44\\times10^5\\ \\mathrm{J}$）．"
+   }
+  ],
+  "idea": {
+   "tex": "同じ始終状態でも経路で仕事は異なり，断熱圧縮と中間冷却を細かく繰り返すほど等温圧縮の最小仕事 $p_0V_0\\ln(V_0/V)$ に近づく．最適な中間点は圧縮比の幾何平均．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "等温圧縮",
+   "断熱圧縮",
+   "仕事",
+   "中間冷却",
+   "多段圧縮"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-155",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 3,
+  "minutes": 30,
+  "theme": "一定外圧への不可逆断熱膨張と可逆断熱膨張",
+  "topic": "一定外圧への不可逆断熱膨張と可逆断熱膨張",
+  "statement": {
+   "tex": "断熱壁のシリンダー内の 1 mol の理想気体（比熱比 $\\gamma$）がはじめ圧力 $p_1$，温度 $T_1$ にある．ピストンの外圧を突然 $p_2\\ (<p_1)$ に下げて一定に保つと，気体は不可逆的に膨張して圧力 $p_2$ の平衡に達する．\n\\begin{enumerate}\n\\item 終温度 $T_2'$ を求めよ．\n\\item $\\gamma=1.40$，$T_1=400\\ \\mathrm{K}$，$p_2/p_1=0.10$ のとき，$T_2'$ と気体のした仕事を，準静的断熱膨張で同じ圧力まで下げた場合と比べよ．\n\\item $p_2\\to0$ の極限で $T_2'\\to T_1/\\gamma$ となり，真空への自由膨張（温度不変）と一致しない．この理由を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T_2'=\\dfrac{T_1}{\\gamma}\\left\\{1+(\\gamma-1)\\dfrac{p_2}{p_1}\\right\\}$　(2) 不可逆：$297\\ \\mathrm{K}$，$2.14\\times10^3\\ \\mathrm{J}$；可逆：$207\\ \\mathrm{K}$，$4.01\\times10^3\\ \\mathrm{J}$　(3) 解説参照（極限でも外部への仕事 $p_2V_2=RT_2'$ が残る）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 外圧一定なので気体のした仕事は $p_2(V_2-V_1)=R\\left(T_2'-T_1\\dfrac{p_2}{p_1}\\right)$．断熱だから $C_V(T_2'-T_1)=-R\\left(T_2'-T_1\\dfrac{p_2}{p_1}\\right)$．$C_p=C_V+R$ を用いて\n\\[ T_2'=\\frac{C_V+Rp_2/p_1}{C_p}T_1=\\frac{T_1}{\\gamma}\\left\\{1+(\\gamma-1)\\frac{p_2}{p_1}\\right\\}. \\]\n(2) $T_2'=\\dfrac{400}{1.4}(1+0.04)=297\\ \\mathrm{K}$，仕事 $C_V(T_1-T_2')=20.79\\times102.9=2.14\\times10^3\\ \\mathrm{J}$．可逆では $T_2=400\\times0.1^{0.2857}=207\\ \\mathrm{K}$，仕事 $20.79\\times192.8=4.01\\times10^3\\ \\mathrm{J}$．不可逆膨張は仕事が少なく，終温度が高い（エントロピーが増える）．\n\n(3) 外圧 $p_2$ がどれほど小さくても，ピストンを押しのけて体積は $V_2=RT_2'/p_2\\to\\infty$ まで膨張し，外部にする仕事 $p_2V_2=RT_2'$ は有限に残る．よって $C_V(T_1-T_2')=RT_2'-0$ から $T_2'=T_1C_V/C_p=T_1/\\gamma$．真空への自由膨張ではピストンがなく仕事が厳密に 0 なので $T$ は変わらない．「外圧 $\\to0$」と「外圧 $=0$」は極限が交換しない．"
+   }
+  ],
+  "idea": {
+   "tex": "一定外圧に対する不可逆断熱膨張はエネルギー収支だけで解ける．外圧→0 でも仕事 p2V2 が有限に残るため自由膨張と一致しない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "断熱膨張",
+   "不可逆過程",
+   "自由膨張",
+   "第一法則"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TD-01-156",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TD-32",
+  "level": 3,
+  "minutes": 35,
+  "theme": "中間冷却付き2段圧縮機の最適中間圧",
+  "topic": "中間冷却付き2段圧縮機の最適中間圧",
+  "statement": {
+   "tex": "圧縮機が，圧力 $p_1$ の理想気体（比熱比 $\\gamma$）を体積 $V_1$ だけ吸い込み，圧力 $p_2$ まで可逆断熱圧縮して定圧で全部吐き出す．吸い込み・吐き出しを含めた 1 サイクルにピストンがする仕事は $W_1=\\dfrac{\\gamma}{\\gamma-1}p_1V_1\\left\\{\\left(\\dfrac{p_2}{p_1}\\right)^{(\\gamma-1)/\\gamma}-1\\right\\}$ である．\nいま圧縮を 2 段に分け，中間圧力 $p_m$ まで断熱圧縮した後，定圧のまま吸い込み温度まで冷却し（中間冷却），続いて $p_2$ まで断熱圧縮して吐き出す．\n\\begin{enumerate}\n\\item 全仕事 $W_2(p_m)$ を求め，それを最小にする $p_m$ を求めよ．\n\\item $p_1=1.0\\times10^5\\ \\mathrm{Pa}$，$p_2=16p_1$，$V_1=1.0\\ \\mathrm{m^3}$，$\\gamma=1.40$ のとき，1 段断熱圧縮，最適 2 段圧縮，等温圧縮の仕事をそれぞれ求めよ．\n\\item 段数 $N\\to\\infty$（各段で中間冷却）の極限で仕事が等温圧縮の値に近づくことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $W_2=\\dfrac{\\gamma}{\\gamma-1}p_1V_1\\left\\{\\left(\\dfrac{p_m}{p_1}\\right)^k+\\left(\\dfrac{p_2}{p_m}\\right)^k-2\\right\\}$（$k=\\frac{\\gamma-1}{\\gamma}$），最小は $p_m=\\sqrt{p_1p_2}$　(2) $4.23\\times10^5\\ \\mathrm{J}$，$3.40\\times10^5\\ \\mathrm{J}$，$2.77\\times10^5\\ \\mathrm{J}$　(3) 証明（解説参照）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 中間冷却後の気体は温度が吸い込み時と同じなので $p_mV_m=p_1V_1$．2 段目は「圧力 $p_m$，体積 $V_m$ を吸い込む」1 段圧縮と同じだから，$k=(\\gamma-1)/\\gamma$ として\n\\[ W_2=\\frac{1}{k}p_1V_1\\left\\{\\left(\\frac{p_m}{p_1}\\right)^k-1\\right\\}+\\frac1kp_1V_1\\left\\{\\left(\\frac{p_2}{p_m}\\right)^k-1\\right\\}. \\]\n$x=p_m/p_1$ について $x^k+(p_2/p_1)^kx^{-k}$ を最小化すると，相加相乗平均より $x^k=(p_2/p_1)^k x^{-k}$，$p_m=\\sqrt{p_1p_2}$．このとき各段の圧力比が等しく仕事も等分される．\n\n(2) $1/k=3.5$．1 段：$3.5\\times10^5\\times(16^{0.2857}-1)=4.23\\times10^5\\ \\mathrm{J}$．2 段：$2\\times3.5\\times10^5\\times(4^{0.2857}-1)=3.40\\times10^5\\ \\mathrm{J}$．等温：$p_1V_1\\ln16=2.77\\times10^5\\ \\mathrm{J}$．\n\n(3) $N$ 段で各段の圧力比を $r=(p_2/p_1)^{1/N}$ とすると $W_N=\\dfrac{N}{k}p_1V_1(r^k-1)$．$r^k=\\exp\\left(\\dfrac kN\\ln\\dfrac{p_2}{p_1}\\right)=1+\\dfrac kN\\ln\\dfrac{p_2}{p_1}+O(N^{-2})$ より $W_N\\to p_1V_1\\ln\\dfrac{p_2}{p_1}$（等温圧縮の仕事）．"
+   }
+  ],
+  "idea": {
+   "tex": "中間冷却で圧縮を分割すると仕事が減り，最適中間圧は幾何平均．無限段で等温圧縮に一致する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "圧縮機",
+   "断熱圧縮",
+   "等温圧縮",
+   "最適化",
+   "開いた系の仕事"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
    "origin": "derived",
    "rights": "unverified"
   },

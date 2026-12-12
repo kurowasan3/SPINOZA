@@ -102,6 +102,56 @@
   }
  },
  {
+  "id": "PM-02-039",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 0,
+  "minutes": 10,
+  "theme": "V^{ab}S_ab = V^{(ab)}S_ab を具体的な 2×2 の数値で確かめる",
+  "topic": "V^{ab}S_ab = V^{(ab)}S_ab を具体的な 2×2 の数値で確かめる",
+  "statement": {
+   "tex": "$V=\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$，$S=\\begin{pmatrix}1&5\\\\5&2\\end{pmatrix}$，$A=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$ とする．\n\\begin{enumerate}\n\\item $V^{ab}S_{ab}$ と $V^{(ab)}S_{ab}$ を求めよ．\n\\item $V^{ab}A_{ab}$ と $V^{[ab]}A_{ab}$ を求めよ．\n\\item $V^{(ab)}A_{ab}$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) どちらも $34$　(2) どちらも $-1$　(3) $0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $V^{(ab)}=\\begin{pmatrix}1&2.5\\\\2.5&4\\end{pmatrix}$．"
+   }
+  ],
+  "idea": {
+   "tex": "対称と反対称の縮約は互いに消える．原題の一般の証明を数値で確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 0"
+  },
+  "methods": [],
+  "tags": [
+   "テンソル",
+   "対称化",
+   "反対称化"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "PM-02-008",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -601,6 +651,716 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-040",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 1,
+  "minutes": 20,
+  "theme": "縮退があるときの同時固有ベクトル",
+  "topic": "縮退があるときの同時固有ベクトル",
+  "statement": {
+   "tex": "3次元の複素ベクトル空間で，エルミート行列\n\\[ A=\\begin{pmatrix}2&1&0\\\\1&2&0\\\\0&0&3\\end{pmatrix},\\qquad B=\\begin{pmatrix}0&0&1\\\\0&0&1\\\\1&1&0\\end{pmatrix} \\]\nを考える．\n\\begin{enumerate}\n\\item $[A,B]=0$ を確かめ，$A$ の固有値を求めよ．\n\\item $e_2=(1,1,0)^{\\rm T}/\\sqrt2$ は $A$ の固有ベクトルであるが $B$ の固有ベクトルではないことを示せ．これは「可換なら固有ベクトルを共有する」という主張と矛盾しないか．\n\\item $A,B$ の同時固有ベクトルの正規直交基底を求め，各ベクトルの固有値の組 $(a,b)$ を答えよ．$B$ の任意の固有ベクトルが自動的に $A$ の固有ベクトルになる理由も述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $AB=BA$，固有値 $1,3,3$．　(2) $Be_2=(0,0,\\sqrt2)^{\\rm T}$ は $e_2$ に比例しない．縮退した固有空間内では基底の選び方が自由なので矛盾しない．　(3) $(1,-1,0)/\\sqrt2$：$(1,0)$，$(1,1,\\sqrt2)/2$：$(3,\\sqrt2)$，$(1,1,-\\sqrt2)/2$：$(3,-\\sqrt2)$．$B$ の固有値は非縮退だから．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $AB=\\begin{pmatrix}0&0&3\\\\0&0&3\\\\3&3&0\\end{pmatrix}=BA$．$A$ の左上 $2\\times2$ ブロックの固有値は $2\\pm1$，右下は $3$．よって $1,3,3$（$3$ が2重縮退）．固有ベクトル $e_1=(1,-1,0)/\\sqrt2$（$a=1$），$e_2=(1,1,0)/\\sqrt2$，$e_3=(0,0,1)$（$a=3$）．\n\n(2) $Be_2=(0,0,2/\\sqrt2)=\\sqrt2\\,e_3$，$e_2$ に比例しない．定理が保証するのは「$A$ が非縮退ならその固有ベクトルは $B$ の固有ベクトル」であり，縮退があるときは「同時固有ベクトルからなる基底が存在する」ことだけである．$B$ は $a=3$ の固有空間 $\\mathrm{span}(e_2,e_3)$ を保つ（$Be_2=\\sqrt2e_3$，$Be_3=\\sqrt2e_2$）が，その中で対角とは限らない．\n\n(3) $a=3$ の部分空間で $B$ は $\\begin{pmatrix}0&\\sqrt2\\\\\\sqrt2&0\\end{pmatrix}$，固有ベクトル $(e_2\\pm e_3)/\\sqrt2=(1,1,\\pm\\sqrt2)/2$，固有値 $\\pm\\sqrt2$．$Be_1=0$．よって\n$(1,-1,0)/\\sqrt2$：$(1,0)$，$(1,1,\\sqrt2)/2$：$(3,\\sqrt2)$，$(1,1,-\\sqrt2)/2$：$(3,-\\sqrt2)$．\n$B$ の固有値 $0,\\pm\\sqrt2$ は互いに異なる（非縮退）ので，$Bv=bv$ なら $B(Av)=A(Bv)=b(Av)$ から $Av\\propto v$．したがって $B$ の固有ベクトルは必ず $A$ の固有ベクトルであり，組 $(a,b)$ で状態が一意に指定される（完全可換系）．"
+   }
+  ],
+  "idea": {
+   "tex": "可換性が固有ベクトルの共有を強制するのは非縮退な側からであり，縮退した演算子には第2の演算子で縮退を解く基底選びが必要．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "交換関係",
+   "同時固有状態",
+   "縮退",
+   "完全可換系",
+   "線形代数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-041",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 1,
+  "minutes": 20,
+  "theme": "基底によらない量と特性多項式",
+  "topic": "基底によらない量と特性多項式",
+  "statement": {
+   "tex": "3次元ベクトル空間上の線形作用素 $T$ が，基底 $(v_1,v_2,v_3)$ で行列\n\\[ T=\\begin{pmatrix}1&2&0\\\\0&1&3\\\\1&0&2\\end{pmatrix} \\]\nで表される．新しい基底を $u_k=\\sum_i A_{ik}v_i$ とし，$A=\\begin{pmatrix}1&0&0\\\\1&1&0\\\\0&0&2\\end{pmatrix}$ とする．\n\\begin{enumerate}\n\\item 新基底での行列 $T'$ を $A$ と $T$ で表し，具体的に計算せよ．\n\\item 特性多項式 $\\det(\\lambda-T)$ が基底によらないことを示し，その係数（$\\mathrm{tr}\\,T$，$\\frac12[(\\mathrm{tr}T)^2-\\mathrm{tr}T^2]$，$\\det T$）を $T$ と $T'$ の両方で計算して一致を確かめよ．\n\\item 全成分の和 $\\sum_{ij}T_{ij}$ は基底によらない量か．$T$ と $T'$ で比較して答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T'=A^{-1}TA=\\begin{pmatrix}3&2&0\\\\-2&-1&6\\\\1/2&0&2\\end{pmatrix}$　(2) $\\det(\\lambda-T)=\\lambda^3-4\\lambda^2+5\\lambda-8$（係数4,5,8は両基底で一致）　(3) 不変でない（$10$ と $21/2$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $Tu_k=\\sum_iA_{ik}Tv_i=\\sum_{i,j}A_{ik}T_{ji}v_j$．一方 $Tu_k=\\sum_lT'_{lk}u_l=\\sum_{l,j}T'_{lk}A_{jl}v_j$．比べて $TA=AT'$，すなわち $T'=A^{-1}TA$．$A^{-1}=\\begin{pmatrix}1&0&0\\\\-1&1&0\\\\0&0&1/2\\end{pmatrix}$，$TA=\\begin{pmatrix}3&2&0\\\\1&1&6\\\\1&0&4\\end{pmatrix}$ なので\n\\[ T'=\\begin{pmatrix}3&2&0\\\\-2&-1&6\\\\1/2&0&2\\end{pmatrix}. \\]\n\n(2) $\\det(\\lambda-T')=\\det(A^{-1}(\\lambda-T)A)=\\det A^{-1}\\det(\\lambda-T)\\det A=\\det(\\lambda-T)$．係数はすべて不変．\n$T$：$T^2=\\begin{pmatrix}1&4&6\\\\3&1&9\\\\3&2&4\\end{pmatrix}$ より $\\mathrm{tr}T=4$，$\\mathrm{tr}T^2=6$，$\\frac12(16-6)=5$，$\\det T=1\\cdot(2-0)-2\\cdot(0-3)=8$．\n$T'$：$\\mathrm{tr}T'=3-1+2=4$．$T'^2$ の対角成分は $(T'^2)_{11}=9-4=5$，$(T'^2)_{22}=-4+1+0=-3$，$(T'^2)_{33}=0+0+4=4$ で $\\mathrm{tr}T'^2=6$，よって $\\frac12(16-6)=5$．$\\det T'=3(-2-0)-2(-4-3)=-6+14=8$．\n特性多項式は $\\lambda^3-4\\lambda^2+5\\lambda-8$．\n\n(3) $\\sum_{ij}T_{ij}=10$，$\\sum_{ij}T'_{ij}=3+2-2-1+6+\\tfrac12+2=\\tfrac{21}{2}$．異なるので不変量ではない．行列成分の和は基底ベクトル $\\sum_iv_i$ との「行列要素」にすぎず，基底の取り方に依存する．不変なのは特性多項式の係数（固有値の対称式）だけである．"
+   }
+  ],
+  "idea": {
+   "tex": "相似変換T'=A^{-1}TAの導出と，特性多項式の係数のみが不変で成分和のような量は不変でないことを具体例で確かめる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "基底変換",
+   "相似変換",
+   "トレース",
+   "行列式",
+   "特性多項式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-042",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 1,
+  "minutes": 20,
+  "theme": "トレースと可換エルミート行列",
+  "topic": "トレースと可換エルミート行列",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 有限次元（$N$ 次元）の複素ベクトル空間上の線形演算子 $\\hat X,\\hat P$ で $[\\hat X,\\hat P]=i\\hbar\\,\\mathbb{1}$ を満たすものは存在しないことを，トレースが基底によらないこと（$\\mathrm{Tr}(AB)=\\mathrm{Tr}(BA)$）を用いて示せ．\n\\item $3\\times3$ エルミート行列\n\\[ A_1=\\begin{pmatrix}1&0&1\\\\0&0&0\\\\1&0&1\\end{pmatrix} \\]\nと可換なエルミート行列 $A_2$ について，標準基底での成分のうち $(A_2)_{11}=2,\\ (A_2)_{12}=-i,\\ (A_2)_{13}=1,\\ (A_2)_{22}=0$ だけが分かっている．$A_2$ のすべての成分を決定し，$A_2$ の固有値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）：左辺のトレース 0，右辺 $i\\hbar N\\neq0$．　(2) $A_2=\\begin{pmatrix}2&-i&1\\\\ i&0&-i\\\\1&i&2\\end{pmatrix}$，固有値 $3,\\,2,\\,-1$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathrm{Tr}(AB)=\\sum_{ij}A_{ij}B_{ji}=\\mathrm{Tr}(BA)$ より $\\mathrm{Tr}[\\hat X,\\hat P]=0$．一方 $\\mathrm{Tr}(i\\hbar\\mathbb 1)=i\\hbar N\\ne0$．矛盾．（無限次元ではトレースが収束せずこの議論は使えない．）\n\n(2) $A_1$ の固有値・固有ベクトル：$u_1=\\frac1{\\sqrt2}(1,0,1)^T$（固有値 2），$u_2=\\frac1{\\sqrt2}(-1,0,1)^T$，$u_3=(0,1,0)^T$（いずれも固有値 0）．$A_2$ は $A_1$ と可換なので各固有空間を保つ．$u_1$ の固有空間は 1 次元なので $A_2u_1=\\alpha u_1$，$\\{u_2,u_3\\}$ 上では $2\\times2$ エルミート行列 $\\begin{pmatrix}b&c+id\\\\c-id&e\\end{pmatrix}$．標準基底に戻すと\n\\[ A_2=\\begin{pmatrix}\\frac{\\alpha+b}2&-\\frac{c+id}{\\sqrt2}&\\frac{\\alpha-b}2\\\\[2pt] -\\frac{c-id}{\\sqrt2}&e&\\frac{c-id}{\\sqrt2}\\\\[2pt] \\frac{\\alpha-b}2&\\frac{c+id}{\\sqrt2}&\\frac{\\alpha+b}2\\end{pmatrix}. \\]\n条件より $\\alpha+b=4$，$\\alpha-b=2$ ⇒ $\\alpha=3,\\ b=1$．$-(c+id)/\\sqrt2=-i$ ⇒ $c=0,\\ d=\\sqrt2$．$e=0$．よって\n\\[ A_2=\\begin{pmatrix}2&-i&1\\\\ i&0&-i\\\\1&i&2\\end{pmatrix}. \\]\n固有値は $\\alpha=3$ と，$\\begin{pmatrix}1&\\sqrt2 i\\\\-\\sqrt2 i&0\\end{pmatrix}$ の固有値 $\\lambda^2-\\lambda-2=0$ ⇒ $\\lambda=2,-1$．したがって $3,2,-1$．（$\\mathrm{Tr}A_2=4=3+2-1$ で整合．）"
+   }
+  ],
+  "idea": {
+   "tex": "可換性から固有空間ごとのブロック構造が決まり，わずかな成分情報で行列が一意に決まる．トレースの基底不変性は正準交換関係の有限次元実現を禁じる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "トレース",
+   "可換行列",
+   "同時対角化",
+   "正準交換関係"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-043",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 1,
+  "minutes": 20,
+  "theme": "分極恒等式と二次形式による演算子の決定",
+  "topic": "分極恒等式と二次形式による演算子の決定",
+  "statement": {
+   "tex": "複素ベクトル空間上の線形演算子 $T$ について $Q(w)=\\langle w|T|w\\rangle$ とする．\n\\begin{enumerate}\n\\item $\\langle u|T|v\\rangle$ を $Q(u\\pm v),\\ Q(u\\pm iv)$ で表す式（分極恒等式）を導き，これを用いて「すべての $w$ で $Q(w)$ が実数 ⇔ $T$ はエルミート」を示せ．\n\\item $\\mathbb C^2$ の演算子 $T$ について $Q(e_1)=1$，$Q(e_2)=3$，$Q(e_1+e_2)=4+2i$，$Q(e_1+ie_2)=2$ が分かっている（$e_1,e_2$ は正規直交基底）．$T$ の行列を求めよ．\n\\item 実ベクトル空間 $\\mathbb R^2$ では，すべての $v$ について $v^TMv=0$ となる $2\\times2$ 実行列 $M$ をすべて求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\langle u|T|v\\rangle=\\frac14[Q(u+v)-Q(u-v)-iQ(u+iv)+iQ(u-iv)]$；証明（解説参照）．　(2) $T=\\begin{pmatrix}1&2i\\\\0&3\\end{pmatrix}$．　(3) $M=c\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$（$c\\in\\mathbb R$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $Q(u+\\lambda v)=Q(u)+|\\lambda|^2Q(v)+\\lambda\\langle u|T|v\\rangle+\\bar\\lambda\\langle v|T|u\\rangle$．$\\lambda=\\pm1$：$Q(u+v)-Q(u-v)=2(T_{uv}+T_{vu})$．$\\lambda=\\pm i$：$Q(u+iv)-Q(u-iv)=2i(T_{uv}-T_{vu})$．よって\n\\[ T_{uv}=\\tfrac14[Q(u+v)-Q(u-v)-iQ(u+iv)+iQ(u-iv)]. \\]\n$T$ エルミートなら $Q=\\langle w|T|w\\rangle=\\overline{\\langle w|T|w\\rangle}$ で実．逆に $Q$ が常に実なら，$T^\\dagger$ の二次形式 $\\overline{Q}$ は $Q$ に一致し，分極恒等式（$T^\\dagger$ にも同じ式が成り立つ）から $\\langle u|T|v\\rangle=\\langle u|T^\\dagger|v\\rangle$ が全成分で成り立つので $T=T^\\dagger$．\n(2) $T_{11}=Q(e_1)=1$，$T_{22}=3$．$Q(e_1+e_2)=T_{11}+T_{22}+T_{12}+T_{21}$ ⇒ $T_{12}+T_{21}=2i$．$Q(e_1+ie_2)=T_{11}+T_{22}+iT_{12}-iT_{21}$ ⇒ $i(T_{12}-T_{21})=-2$ ⇒ $T_{12}-T_{21}=2i$．よって $T_{12}=2i,\\ T_{21}=0$．\n(3) $v^TMv$ は $M$ の対称部分 $\\frac{M+M^T}2$ だけで決まり，これが二次形式として 0 なら対称部分は 0．よって $M$ は反対称 $M=c\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$（90° 回転の定数倍）．実空間では二次形式が反対称部分を見ないので演算子を決定できない；複素空間では $\\lambda=\\pm i$ の組合せが反対称部分を拾う．"
+   }
+  ],
+  "idea": {
+   "tex": "複素係数 $\\pm i$ を使えることが二次形式から演算子全体を復元できる理由であり，実空間では反対称部分が見えない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "分極恒等式",
+   "二次形式",
+   "エルミート演算子",
+   "線形代数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-044",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 1,
+  "minutes": 20,
+  "theme": "可換演算子の同時固有基底",
+  "topic": "可換演算子の同時固有基底",
+  "statement": {
+   "tex": "$\\mathbb C^3$ 上のエルミート行列\n\\[ A=\\begin{pmatrix}2&1&0\\\\1&2&0\\\\0&0&3\\end{pmatrix},\\qquad B=\\begin{pmatrix}1&1&0\\\\1&1&0\\\\0&0&-2\\end{pmatrix} \\]\nを考える．\n\\begin{enumerate}\n\\item $[A,B]=0$ を確かめ，$A$ の固有値と縮退を求めよ．$A$ の固有ベクトルを任意に選ぶと $B$ の固有ベクトルにならない例を挙げよ．\n\\item $A,B$ の同時固有ベクトルの正規直交基底を求め，各ベクトルの固有値の組 $(a,b)$ を答えよ．$\\{A,B\\}$ が完全な可換観測量の組になっていることを説明せよ．\n\\item 有限次元では $[X,Y]=c\\,\\mathbb 1$（$c\\neq0$）を満たす行列が存在しないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 固有値 $3$（2重），$1$．例：$(1,1,1)/\\sqrt3$．　(2) $(1,1,0)/\\sqrt2:(3,2)$，$(0,0,1):(3,-2)$，$(1,-1,0)/\\sqrt2:(1,0)$．　(3) 証明（解説参照）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $AB=\\begin{pmatrix}3&3&0\\\\3&3&0\\\\0&0&-6\\end{pmatrix}=BA$ より $[A,B]=0$．$A$ の上左ブロックの固有値は $3,1$，右下は $3$．よって固有値 $3$（2重，固有空間は $(1,1,0)$ と $(0,0,1)$ の張る平面），$1$（$(1,-1,0)$）．縮退空間内の $v=(1,1,1)/\\sqrt3$ は $Av=3v$ だが $Bv=(2,2,-2)/\\sqrt3\\not\\parallel v$．\n(2) 縮退空間上で $B$ を対角化する：$B(1,1,0)=2(1,1,0)$，$B(0,0,1)=-2(0,0,1)$，$B(1,-1,0)=0$．よって\n\\[ u_1=\\tfrac1{\\sqrt2}(1,1,0):(3,2),\\quad u_2=(0,0,1):(3,-2),\\quad u_3=\\tfrac1{\\sqrt2}(1,-1,0):(1,0). \\]\n3つの組 $(a,b)$ はすべて異なるので，固有値の組を指定すれば状態が（位相を除いて）一意に決まる．$A$ だけでは縮退が残るが，$B$ を加えることでそれが解ける：完全な可換観測量の組．\n(3) $\\mathrm{tr}(XY)=\\mathrm{tr}(YX)$ より $\\mathrm{tr}[X,Y]=0$．一方 $\\mathrm{tr}(c\\mathbb 1_N)=cN\\ne0$ で矛盾．したがって正準交換関係 $[x,p]=i\\hbar$ は無限次元空間でしか実現できない．"
+   }
+  ],
+  "idea": {
+   "tex": "縮退があると一方の固有ベクトルは他方の固有ベクトルとは限らず，縮退空間内での対角化が必要；トレースの議論で正準交換関係の無限次元性が分かる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "交換子",
+   "同時固有状態",
+   "縮退",
+   "完全可換観測量",
+   "トレース"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-045",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 1,
+  "minutes": 20,
+  "theme": "ハミング球の大きさ 2^{nH(p)} を n = 100 で確かめる",
+  "topic": "ハミング球の大きさ 2^{nH(p)} を n = 100 で確かめる",
+  "statement": {
+   "tex": "重み $pn$ 以下の $n$ ビット列の数は $2^{nH_2(p)}$ 程度である．\n\\begin{enumerate}\n\\item スターリングの公式から $\\binom n{pn}\\approx2^{nH_2(p)}$ を示せ．\n\\item $n=100$，$p=0.1$ で $nH_2(p)$ と正確な $\\log_2\\sum_{k\\leqq10}\\binom{100}k$ を比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\log\\binom n{pn}\\approx n\\log n-pn\\log pn-(1-p)n\\log(1-p)n$　(2) $46.9$ と $44.1$（差は多項式の因子）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 数値で計算．"
+   }
+  ],
+  "idea": {
+   "tex": "ハミング球の体積はエントロピーで決まり，符号の限界を与える．原題の導出を数値で確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ハミング重み",
+   "エントロピー",
+   "スターリングの公式",
+   "符号理論"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-046",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 1,
+  "minutes": 20,
+  "theme": "部分空間の判定と基底・次元",
+  "topic": "部分空間の判定と基底・次元",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $V=\\{(x,y,z):x+2y-z=0,\\ x-y+z=0\\}$ の基底と次元を求めよ．\n\\item $p(1)=0$ をみたす3次以下の多項式全体の次元を求めよ．\n\\item $(1,2,3),(2,3,4),(3,4,5)$ は線形独立か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 基底 $(-1,2,3)$，次元 1　(2) 3　(3) 独立でない（階数2）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 零空間を計算．\n\n(3) $(1,2,3)-2(2,3,4)+(3,4,5)=0$．"
+   }
+  ],
+  "idea": {
+   "tex": "部分空間の次元は条件の数を引いて求まる．原題の個別の判定を組み合わせた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 3\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "部分空間",
+   "基底",
+   "次元",
+   "線形独立"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-047",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 1,
+  "minutes": 20,
+  "theme": "3重対角行列の行列式と連立方程式",
+  "topic": "3重対角行列の行列式と連立方程式",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $\\det\\begin{pmatrix}2&1&0\\\\1&2&1\\\\0&1&2\\end{pmatrix}$ を求めよ．\n\\item 同じ型の $n\\times n$ 行列の行列式 $D_n$ の漸化式と一般形を求めよ．\n\\item $\\det(AB)=\\det A\\det B$ から，$\\det(A^{-1})$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $4$　(2) $D_n=2D_{n-1}-D_{n-2}$，$D_n=n+1$　(3) $1/\\det A$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 第1行で展開．$D_1=2$，$D_2=3$．"
+   }
+  ],
+  "idea": {
+   "tex": "行列式の展開から漸化式が得られる．原題の個別の計算を一般の $n$ にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 4\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "行列式",
+   "逆行列",
+   "連立1次方程式"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-048",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 1,
+  "minutes": 15,
+  "theme": "(1,1) テンソルのトレースと行列式は基底によらない",
+  "topic": "(1,1) テンソルのトレースと行列式は基底によらない",
+  "statement": {
+   "tex": "線形写像 $\\hat T:T_pM\\to T_pM$ は $(1,1)$ テンソル $T^a{}_b$ を定める．\n\\begin{enumerate}\n\\item 基底を $A$ で変えたときの成分の変換を求めよ．\n\\item $T=\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$，$A=\\begin{pmatrix}1&1\\\\0&2\\end{pmatrix}$ で新しい成分を求め，トレースと行列式を確かめよ．\n\\item 恒等写像が与えるテンソルを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T'=ATA^{-1}$　(2) $\\begin{pmatrix}4&1\\\\6&1\\end{pmatrix}$；$\\mathrm{tr}=5$，$\\det=-2$　(3) $\\delta^a{}_b$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $A^{-1}=\\begin{pmatrix}1&-1/2\\\\0&1/2\\end{pmatrix}$，$AT=\\begin{pmatrix}4&6\\\\6&8\\end{pmatrix}$．"
+   }
+  ],
+  "idea": {
+   "tex": "成分は変わるが不変量は変わらない．原題の定義の確認を，具体的な数値で確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "テンソル",
+   "線形写像",
+   "不変量"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-049",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 1,
+  "minutes": 15,
+  "theme": "(2,0) テンソルが直積かを判定する：小行列式がすべて 0",
+  "topic": "(2,0) テンソルが直積かを判定する：小行列式がすべて 0",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $K^{ab}=A^aB^b$ となる条件を成分で述べよ．\n\\item $K=\\begin{pmatrix}2&4&6\\\\1&2&3\\\\3&6&9\\end{pmatrix}$ を直積で表せ．\n\\item $n$ 次元の $\\delta^{ab}$ を表すのに最低何個の直積が必要か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) すべての $2\\times2$ 小行列式 $K^{ab}K^{cd}-K^{ad}K^{cb}=0$（階数1）　(2) $A=(2,1,3)$，$B=(1,2,3)$　(3) $n$ 個"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) 直積の和の個数は行列の階数以上．"
+   }
+  ],
+  "idea": {
+   "tex": "直積かどうかは基底によらない階数の条件で決まる．原題の判定法を，具体例で使わせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $A$：(2, 1, 3) ; $B$：(1, 2, 3)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "テンソル",
+   "直積",
+   "階数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-050",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 1,
+  "minutes": 20,
+  "theme": "回転で動く行列 L(t) = U diag(1,2) U⁻¹ のラックス方程式",
+  "topic": "回転で動く行列 L(t) = U diag(1,2) U⁻¹ のラックス方程式",
+  "statement": {
+   "tex": "$A=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$，$U=e^{-At}$，$L(t)=U\\,\\mathrm{diag}(1,2)\\,U^{-1}$ とする．\n\\begin{enumerate}\n\\item $L(t)$ を求めよ．\n\\item $L_t=[L,A]$ を確かめよ．\n\\item 固有値が一定であることを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\begin{pmatrix}1+\\sin^2t&-\\frac12\\sin2t\\\\-\\frac12\\sin2t&1+\\cos^2t\\end{pmatrix}$　(2) 成り立つ　(3) トレース $3$，行列式 $2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $U=\\begin{pmatrix}\\cos t&-\\sin t\\\\\\sin t&\\cos t\\end{pmatrix}$．"
+   }
+  ],
+  "idea": {
+   "tex": "ラックス方程式はユニタリな相似変換である．原題の一般論を2×2で確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラックス対",
+   "等スペクトル変形",
+   "回転"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-051",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 1,
+  "minutes": 15,
+  "theme": "反対称な速度勾配（回転）の固有値は 0, ±i|ω|/2 で，実の固有ベクトルは渦度の向き",
+  "topic": "反対称な速度勾配（回転）の固有値は 0, ±i|ω|/2 で，実の固有ベクトルは渦度の向き",
+  "statement": {
+   "tex": "回転テンソル $a_{ij}=\\frac12\\left(\\frac{\\partial v_i}{\\partial x_j}-\\frac{\\partial v_j}{\\partial x_i}\\right)$ について，\n\\begin{enumerate}\n\\item 固有値が $0$ か純虚数であることを示せ．\n\\item 固有値を渦度 $\\boldsymbol\\omega$ で表せ．\n\\item 固有値 $0$ の固有ベクトルを求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $A\\boldsymbol x=\\lambda\\boldsymbol x$ で $\\bar{\\boldsymbol x}^TA\\boldsymbol x$ が純虚数　(2) $0,\\pm\\frac i2|\\boldsymbol\\omega|$　(3) $\\boldsymbol\\omega$ の向き"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $A\\boldsymbol x=\\frac12\\boldsymbol\\omega\\times\\boldsymbol x$．"
+   }
+  ],
+  "idea": {
+   "tex": "対称なら実数，反対称なら純虚数．原題の変形テンソルの性質を回転テンソルで考えさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "反対称テンソル",
+   "固有値",
+   "渦度"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-052",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 1,
+  "minutes": 20,
+  "theme": "振幅で周波数が変わるホップ分岐：θ̇ = Ω + γr² では極限周期の周波数が Ω + γR",
+  "topic": "振幅で周波数が変わるホップ分岐：θ̇ = Ω + γr² では極限周期の周波数が Ω + γR",
+  "statement": {
+   "tex": "$\\dot x=(R-x^2-y^2)x-(\\Omega+\\gamma(x^2+y^2))y$，$\\dot y=(\\Omega+\\gamma(x^2+y^2))x+(R-x^2-y^2)y$ を考える．\n\\begin{enumerate}\n\\item 極座標の方程式を求めよ．\n\\item 極限周期の周波数を求めよ．\n\\item $r(0)=r_0$ の解 $r(t)$ を用いて $\\theta(t)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dot r=r(R-r^2)$，$\\dot\\theta=\\Omega+\\gamma r^2$　(2) $\\Omega+\\gamma R$　(3) $r^2=\\frac{Rr_0^2}{r_0^2+(R-r_0^2)e^{-2Rt}}$，$\\theta=\\theta_0+(\\Omega+\\gamma R)t+\\frac\\gamma2\\ln\\frac{r_0^2+(R-r_0^2)e^{-2Rt}}{R}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $\\int r^2dt$ を計算する．"
+   }
+  ],
+  "idea": {
+   "tex": "非線形の周波数のずれは振幅に比例する．原題の極座標化に周波数の項を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ホップ分岐",
+   "極座標",
+   "振幅依存性"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-053",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 1,
+  "minutes": 20,
+  "theme": "2回の回転（z 軸まわり 30°，新しい x 軸まわり 45°）の変換行列：A = (1,2,3) は (1.866, 2.993, 1.250) になり大きさ √14 は不変",
+  "topic": "2回の回転（z 軸まわり 30°，新しい x 軸まわり 45°）の変換行列：A = (1,2,3) は (1.866, 2.993, 1.250) になり大きさ √14 は不変",
+  "statement": {
+   "tex": "座標系を $z$ 軸のまわりに $30^\\circ$ 回し，さらに新しい $x'$ 軸のまわりに $45^\\circ$ 回す．\n\\begin{enumerate}\n\\item 2つの回転の変換行列と，その積を求めよ．\n\\item $\\boldsymbol A=(1,2,3)$ の新しい成分を求めよ．\n\\item 変換行列が直交行列であることと，大きさが保たれることを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R=R_x(45^\\circ)R_z(30^\\circ)$　(2) $(1.866,\\ 2.993,\\ 1.250)$　(3) $R^{\\rm T}R=I$，$|\\boldsymbol A|=\\sqrt{14}=3.742$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 数値で積を計算した．"
+   }
+  ],
+  "idea": {
+   "tex": "原題は一般の変換公式だった．2回の回転の合成にして具体的に計算する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) (1.866, 2.993, 1.25)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "座標変換",
+   "直交行列",
+   "不変量"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
    "origin": "derived",
    "rights": "unverified"
   },
@@ -1497,6 +2257,1226 @@
   }
  },
  {
+  "id": "PM-02-054",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 2,
+  "minutes": 20,
+  "theme": "最大固有値の下界とその等号条件",
+  "topic": "最大固有値の下界とその等号条件",
+  "statement": {
+   "tex": "$n$ 頂点の無向単純グラフの隣接行列を $A$，最大固有値を $\\kappa_1$，次数を $k_i$，$\\langle k\\rangle=\\frac1n\\sum k_i$，$\\langle k^2\\rangle=\\frac1n\\sum k_i^2$ とする．\n\\begin{enumerate}\\item Rayleigh 商を用いて $\\kappa_1\\ge\\langle k\\rangle$ と $\\kappa_1\\ge\\sqrt{\\langle k^2\\rangle}$ を示せ．\\item 完全2部グラフ $K_{p,q}$ について $\\kappa_1,\\langle k\\rangle,\\sqrt{\\langle k^2\\rangle}$ を求めよ．正則でないのに第2の不等式が等号になることを確かめ，その理由を述べよ．\\item 4頂点の道グラフ $P_4$ について3つの量を求め，大小を比較せよ．\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照） (2) $\\kappa_1=\\sqrt{pq}=\\sqrt{\\langle k^2\\rangle}$，$\\langle k\\rangle=\\frac{2pq}{p+q}$ (3) $\\kappa_1=\\frac{1+\\sqrt5}2\\approx1.618>\\sqrt{\\langle k^2\\rangle}=\\sqrt{5/2}\\approx1.581>\\langle k\\rangle=1.5$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $A$ は実対称なので $\\kappa_1=\\max_{v\\neq0}\\frac{v^{\\mathsf T}Av}{v^{\\mathsf T}v}$．$v=\\mathbf 1$ で $\\frac{\\sum_{ij}A_{ij}}{n}=\\langle k\\rangle$．また $A^2$ の最大固有値は $\\kappa_1^2$（$\\kappa_1\\ge|\\kappa_i|$，Perron–Frobenius）なので $\\kappa_1^2\\ge\\frac{\\mathbf1^{\\mathsf T}A^2\\mathbf1}{n}=\\frac{\\|A\\mathbf1\\|^2}{n}=\\langle k^2\\rangle$．\n(2) $p$ 個の頂点は次数 $q$，$q$ 個は次数 $p$．$\\langle k\\rangle=\\frac{2pq}{p+q}$，$\\langle k^2\\rangle=\\frac{pq^2+qp^2}{p+q}=pq$．固有値は $\\pm\\sqrt{pq}$ と0 なので $\\kappa_1=\\sqrt{pq}$．等号 $\\kappa_1^2=\\langle k^2\\rangle$ は $\\mathbf 1$ が $A^2$ の最大固有値の固有ベクトルであるとき，すなわち各頂点の「隣接点の次数和」$\\sum_jA_{ij}k_j$ が一定のとき成り立つ．$K_{p,q}$ ではどの頂点でもこれが $pq$ で一定．（$\\langle k\\rangle\\le\\sqrt{pq}$ は相加相乗平均で，$p\\ne q$ なら狭義．）\n(3) $P_4$ の固有値は $2\\cos\\frac{j\\pi}5\\ (j=1,\\dots,4)$ で $\\kappa_1=2\\cos\\frac\\pi5=\\frac{1+\\sqrt5}2$．次数 $(1,2,2,1)$ より $\\langle k\\rangle=\\frac32$，$\\langle k^2\\rangle=\\frac{10}4$．よって $1.618>1.581>1.5$ で全て狭義（隣接次数和が $(2,3,3,2)$ で一定でない）．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\sqrt{\\langle k^2\\rangle}$ の下界は $A^2$ の Rayleigh 商で，等号条件は「隣接点の次数和が一定」．正則性より弱く，完全2部グラフでも成り立つ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "隣接行列",
+   "最大固有値",
+   "Rayleigh商",
+   "完全2部グラフ",
+   "スペクトルグラフ理論"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-055",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 2,
+  "minutes": 20,
+  "theme": "線形写像とテンソル：不変なトレース",
+  "topic": "線形写像とテンソル：不変なトレース",
+  "statement": {
+   "tex": "2次元ベクトル空間 $V$ の基底 $\\{e_1,e_2\\}$ と双対基底 $\\{f^1,f^2\\}$ を考える．\n\\begin{enumerate}\n\\item 線形写像 $A:V\\to V$ から $A(\\omega,X)=\\omega(AX)$ によって $(1,1)$ テンソルが定まることを示し，その縮約 $A^\\mu{}_\\mu$ が基底によらないことを示せ．また恒等写像から得られるテンソルの成分は，どの基底でも $\\delta^\\mu{}_\\nu$ であることを示せ．\n\\item 一方，$(0,2)$ テンソル $H$ がある基底で $H_{\\mu\\nu}=\\delta_{\\mu\\nu}$ であったとする．新しい基底 $e'_1=e_1+e_2$，$e'_2=e_2$ での成分 $H'_{\\mu\\nu}$ を求め，$\\sum_\\mu H'_{\\mu\\mu}$ が元の値 2 と一致しないことを確かめよ．\n\\item 同じ基底変換で，$(1,1)$ テンソル $A^\\mu{}_\\nu=\\begin{pmatrix}2&1\\\\0&3\\end{pmatrix}$ の新しい成分を求め，縮約が不変であることを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $H'=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$，対角和 $3\\neq2$．　(3) $A'=\\begin{pmatrix}3&1\\\\0&2\\end{pmatrix}$，トレース $5$ で不変"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $A(\\omega,X)=\\omega(AX)$ は $\\omega$ について線形（双対空間の線形性），$X$ について線形（$A$ の線形性）なので $(1,1)$ テンソル．成分は $A^\\mu{}_\\nu=f^\\mu(Ae_\\nu)$．基底変換 $e'_\\nu=\\Lambda^\\rho{}_\\nu e_\\rho$，$f'^\\mu=(\\Lambda^{-1})^\\mu{}_\\sigma f^\\sigma$ のもとで $A'^\\mu{}_\\nu=(\\Lambda^{-1})^\\mu{}_\\sigma A^\\sigma{}_\\rho\\Lambda^\\rho{}_\\nu$，すなわち行列の相似変換なので $A'^\\mu{}_\\mu=\\mathrm{tr}(\\Lambda^{-1}A\\Lambda)=\\mathrm{tr}A$．恒等写像では $\\delta'^\\mu{}_\\nu=f'^\\mu(e'_\\nu)=\\delta^\\mu{}_\\nu$（双対基底の定義）．\n\n(2) $(0,2)$ テンソルは $H'_{\\mu\\nu}=\\Lambda^\\rho{}_\\mu\\Lambda^\\sigma{}_\\nu H_{\\rho\\sigma}$，行列で $H'=\\Lambda^TH\\Lambda$．$\\Lambda=\\begin{pmatrix}1&0\\\\1&1\\end{pmatrix}$（列が $e'_\\mu$ の成分）より\n\\[ H'=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}\\begin{pmatrix}1&0\\\\1&1\\end{pmatrix}=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}. \\]\n対角和は 3 で，2 と異なる．$(0,2)$ テンソルの「対角和」は計量なしには定義できない量である．\n\n(3) $\\Lambda^{-1}=\\begin{pmatrix}1&0\\\\-1&1\\end{pmatrix}$ より\n\\[ A'=\\Lambda^{-1}A\\Lambda=\\begin{pmatrix}1&0\\\\-1&1\\end{pmatrix}\\begin{pmatrix}3&1\\\\3&3\\end{pmatrix}=\\begin{pmatrix}3&1\\\\0&2\\end{pmatrix}, \\]\nトレースは $5=2+3$ で不変．"
+   }
+  ],
+  "idea": {
+   "tex": "上下の添字を1つずつ持つテンソルの縮約だけが基底不変で，$(0,2)$ テンソルの対角和は不変ではない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "テンソル",
+   "双対基底",
+   "基底変換",
+   "縮約"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-056",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 2,
+  "minutes": 25,
+  "theme": "拡大演算子の固有関数",
+  "topic": "拡大演算子の固有関数",
+  "statement": {
+   "tex": "正の実数 $\\lambda\\,(\\ne1)$ に対し，$x>0$ 上の関数に作用する拡大演算子 $\\hat\\Lambda_\\lambda$ を $\\hat\\Lambda_\\lambda f(x)=f(\\lambda x)$ で定義する．\n\\begin{enumerate}\n\\item $\\hat\\Lambda_\\lambda$ が線形であることを示し，$\\hat\\Lambda_\\lambda=\\exp\\left(\\ln\\lambda\\;x\\dfrac{d}{dx}\\right)$（右辺は指数関数のテイラー展開で定義）を示せ．\n\\item $\\hat\\Lambda_\\lambda$ の固有関数の一般形が $f(x)=x^{s}\\,h(\\ln x)$（$s$ は複素数，$h$ は周期 $\\ln\\lambda$ の周期関数）であることを示し，固有値を求めよ．\n\\item $\\hat\\Lambda_\\lambda$ の固有関数で，$(0,\\infty)$ 上で 2 乗可積分なもの（$h\\not\\equiv0$）は存在しないことを示せ．一方，$\\hat U_\\lambda f(x)=\\sqrt\\lambda\\,f(\\lambda x)$ は $\\int_0^\\infty|f|^2dx$ を保つことを示し，$\\hat U_\\lambda$ の「固有関数」$x^{-1/2+i\\mu}$（$\\mu$ 実数）の固有値の絶対値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) 固有値 $\\lambda^{s}$　(3) 2 乗可積分な固有関数なし；$\\hat U_\\lambda$ はノルム保存，$|\\text{固有値}|=1$（固有値 $\\lambda^{i\\mu}$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\hat\\Lambda_\\lambda(af+bg)(x)=af(\\lambda x)+bg(\\lambda x)$ より線形．$x=e^{t}$ とおくと $x\\frac{d}{dx}=\\frac{d}{dt}$，$f(\\lambda x)=F(t+\\ln\\lambda)$（$F(t)=f(e^t)$）．テイラー展開より\n\\[ F(t+\\ln\\lambda)=\\sum_{n}\\frac{(\\ln\\lambda)^n}{n!}\\frac{d^nF}{dt^n}=\\exp\\left(\\ln\\lambda\\frac{d}{dt}\\right)F=\\exp\\left(\\ln\\lambda\\,x\\frac{d}{dx}\\right)f. \\]\nすなわち拡大は $\\ln x$ 方向の平行移動であり，$x\\,d/dx$ がその生成子である．\n(2) $f(\\lambda x)=cf(x)$ を $t=\\ln x$ で書くと $F(t+\\ln\\lambda)=cF(t)$．$c=\\lambda^{s}=e^{s\\ln\\lambda}$ と書き，$h(t)=e^{-st}F(t)$ とおくと $h(t+\\ln\\lambda)=e^{-s(t+\\ln\\lambda)}cF(t)=h(t)$．したがって $F(t)=e^{st}h(t)$，すなわち $f(x)=x^{s}h(\\ln x)$（$h$ は周期 $\\ln\\lambda$）で，固有値は $\\lambda^{s}$．逆にこの形なら $f(\\lambda x)=\\lambda^sx^sh(\\ln x+\\ln\\lambda)=\\lambda^sf(x)$．（平行移動演算子の固有関数がブロッホ型 $e^{\\beta x}g(x)$ になることの対数版である．）\n(3) $f=x^sh(\\ln x)$，$\\sigma=\\mathrm{Re}\\,s$ とすると $t=\\ln x$ で\n\\[ \\int_0^\\infty|f|^2dx=\\int_{-\\infty}^{\\infty}e^{(2\\sigma+1)t}|h(t)|^2dt. \\]\n$|h|^2$ は周期 $\\ell=|\\ln\\lambda|$ の周期関数で恒等的に $0$ ではないから，1 周期分の積分 $c_0=\\int_0^{\\ell}|h|^2dt>0$．$2\\sigma+1\\ge0$ なら $t\\ge0$ で $e^{(2\\sigma+1)t}\\ge1$ なので，区間 $[n\\ell,(n+1)\\ell]$（$n=0,1,2,\\dots$）の寄与はそれぞれ $c_0$ 以上となり和は発散する．$2\\sigma+1<0$ なら $t\\le0$ で $e^{(2\\sigma+1)t}\\ge1$ なので，負の側の区間について同様に発散する．よって 2 乗可積分な固有関数は存在しない．\n$\\int_0^\\infty|\\sqrt\\lambda f(\\lambda x)|^2dx=\\int_0^\\infty|f(y)|^2dy$（$y=\\lambda x$）なのでノルムを保つ（ユニタリ）．$\\hat U_\\lambda x^{-1/2+i\\mu}=\\sqrt\\lambda\\,\\lambda^{-1/2+i\\mu}x^{-1/2+i\\mu}=\\lambda^{i\\mu}x^{-1/2+i\\mu}$ より固有値は $\\lambda^{i\\mu}$，絶対値 $1$．これは運動量固有関数 $e^{ikx}$ と同様の規格化不能な「一般化固有関数」である．"
+   }
+  ],
+  "idea": {
+   "tex": "拡大演算子は $\\ln x$ 方向の平行移動であり，固有関数はブロッホ型の対数版 $x^sh(\\ln x)$ となる；ユニタリ化すると固有値は単位円上に乗る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "線形演算子",
+   "固有関数",
+   "拡大変換",
+   "ブロッホの定理",
+   "ユニタリ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-057",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 2,
+  "minutes": 25,
+  "theme": "補空間の非一意性と無限次元性",
+  "topic": "補空間の非一意性と無限次元性",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $V=\\mathbb R^3$，$W=\\mathrm{span}\\{(0,0,1)\\}$ とする．$V=U\\oplus W$ を満たす2次元部分空間 $U$ をすべて求め，それらが2つの実パラメータで表されることを示せ．一般に $\\dim V=n$，$\\dim W=k$ のとき，$W$ の補空間全体は何個の実パラメータで表されるか．\n\\item 線形写像 $T$ が単射であることと $\\mathrm{null}\\,T=\\{0\\}$ が同値であることを示せ．\n\\item 数列空間 $\\mathbb F^\\infty=\\{(x_1,x_2,\\dots)\\}$ 上の右シフト $R(x_1,x_2,\\dots)=(0,x_1,x_2,\\dots)$ と左シフト $L(x_1,x_2,\\dots)=(x_2,x_3,\\dots)$ を考える．$LR=I$ だが $RL\\ne I$ であることを示し，(2) と有限次元の次元定理を用いて $\\mathbb F^\\infty$ が無限次元であることを結論せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $U_{a,b}=\\mathrm{span}\\{(1,0,a),(0,1,b)\\}$ $(a,b\\in\\mathbb R)$，一般に $k(n-k)$ 個　(2) 証明（解説参照）　(3) 証明（解説参照）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $U\\cap W=\\{0\\}$ かつ $\\dim U=2$ が条件．$U$ の $z$ 軸への射影 $\\pi:(x,y,z)\\mapsto(x,y)$ を考えると，$U\\cap W=\\{0\\}$ より $\\pi|_U$ は単射，次元が等しいので全単射．よって各 $(x,y)$ に対し $U$ の元がただ1つ決まり，それは線形に $z=ax+by$ と書ける．すなわち $U=U_{a,b}=\\{(x,y,ax+by)\\}=\\mathrm{span}\\{(1,0,a),(0,1,b)\\}$．逆に任意の $a,b$ で $\\det\\begin{pmatrix}1&0&a\\\\0&1&b\\\\0&0&1\\end{pmatrix}=1\\ne0$ なので直和になる．$(a,b)$ が異なれば $U$ も異なるから，補空間は一意でなく2パラメータ族をなす．一般には，1つの補空間 $U_0$ を固定すると，任意の補空間は線形写像 $A:U_0\\to W$ のグラフ $\\{u+Au\\}$ として一意に表されるので，パラメータ数は $\\dim\\mathrm{Hom}(U_0,W)=k(n-k)$．\n\n(2) 単射なら $T0=0$ より $\\mathrm{null}\\,T=\\{0\\}$．逆に $\\mathrm{null}\\,T=\\{0\\}$ で $Tu=Tv$ なら $T(u-v)=0$ より $u=v$．\n\n(3) $LRx=L(0,x_1,\\dots)=(x_1,x_2,\\dots)=x$ より $LR=I$．一方 $RL(1,0,0,\\dots)=R(0,0,\\dots)=0$ なので $RL\\neq I$．$R$ は $LR=I$ より単射（$Rx=0\\Rightarrow x=LRx=0$）だが，$(1,0,0,\\dots)$ が像に入らず全射でない．もし $\\dim\\mathbb F^\\infty=n<\\infty$ なら，次元定理 $\\dim\\mathrm{null}R+\\dim\\mathrm{range}R=n$ と (2) より $\\dim\\mathrm{range}R=n$，すなわち $R$ は全射になって矛盾．よって $\\mathbb F^\\infty$ は無限次元．（量子力学では，調和振動子の $a^\\dagger$ がこの右シフトと同型な構造をもち，$[a,a^\\dagger]=1$ が有限次元で実現できない理由と通じる：有限次元ならトレースを取って $0=n$ となる．）"
+   }
+  ],
+  "idea": {
+   "tex": "補空間がHom(U0,W)で媒介変数づけられることと，シフト作用素の片側逆元の存在から無限次元性を示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "直和",
+   "補空間",
+   "単射",
+   "シフト作用素",
+   "無限次元"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-058",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 2,
+  "minutes": 25,
+  "theme": "二次形式と偏極恒等式",
+  "topic": "二次形式と偏極恒等式",
+  "statement": {
+   "tex": "内積は第1引数について反線形とする．$Q_T(v)=(v,Tv)$ を作用素 $T$ の二次形式と呼ぶ．\n\\begin{enumerate}\n\\item 複素内積空間で，任意の $u,w$ に対し\n\\[ (u,Tw)=\\tfrac14\\left[Q_T(u+w)-Q_T(u-w)-iQ_T(u+iw)+iQ_T(u-iw)\\right] \\]\nが成り立つことを示し，$Q_T\\equiv0$ なら $T=0$ を結論せよ．\n\\item (1) を用いて，複素内積空間ではすべての $v$ に対し $(v,Tv)$ が実数ならば $T$ はエルミートであることを示せ．\n\\item 実内積空間 $\\mathbb R^n$ では，$(u,Su)=0$ が任意の $u$ で成り立つ実行列 $S$ の全体を求め，その次元を答えよ．$n=3$ で，零でないそのような $S$ が角運動量とどう関係するか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) 証明（解説参照）　(3) 反対称行列全体，次元 $n(n-1)/2$；$n=3$ では $Su=\\boldsymbol\\omega\\times u$（回転の生成子）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 展開すると $Q_T(u\\pm w)=Q_T(u)+Q_T(w)\\pm[(u,Tw)+(w,Tu)]$，$Q_T(u\\pm iw)=Q_T(u)+Q_T(w)\\pm i[(u,Tw)-(w,Tu)]$（$(iw,Tu)=-i(w,Tu)$ に注意）．よって\n$Q_T(u+w)-Q_T(u-w)=2[(u,Tw)+(w,Tu)]$，$-i[Q_T(u+iw)-Q_T(u-iw)]=2[(u,Tw)-(w,Tu)]$．足して $4(u,Tw)$ となり与式を得る．$Q_T\\equiv0$ なら全ての $(u,Tw)=0$，$u=Tw$ と取って $Tw=0$，よって $T=0$．\n\n(2) $T^\\dagger$ について $Q_{T^\\dagger}(v)=(v,T^\\dagger v)=(Tv,v)=\\overline{(v,Tv)}=\\overline{Q_T(v)}$．$Q_T$ が実なら $Q_{T-T^\\dagger}=Q_T-\\overline{Q_T}=0$，(1) より $T=T^\\dagger$．（期待値が常に実な演算子はエルミート．）\n\n(3) $(u,Su)=\\sum_{ij}u_iS_{ij}u_j=\\sum_{ij}u_iS^{\\rm s}_{ij}u_j$（$S^{\\rm s}=(S+S^T)/2$）．対称部分の二次形式は実の偏極恒等式 $(u,S^{\\rm s}w)=\\frac14[Q(u+w)-Q(u-w)]$ で決まるので，$Q\\equiv0\\iff S^{\\rm s}=0$．よって求める集合は反対称行列 $S^T=-S$ 全体で，次元 $n(n-1)/2$．実数では $iw$ が使えないため反対称部分が捉えられない．\n$n=3$ では $S=\\begin{pmatrix}0&-\\omega_3&\\omega_2\\\\\\omega_3&0&-\\omega_1\\\\-\\omega_2&\\omega_1&0\\end{pmatrix}$ で $Su=\\boldsymbol\\omega\\times u$，$u\\cdot(\\boldsymbol\\omega\\times u)=0$．これは無限小回転の生成子で，$S=-\\frac{i}{\\hbar}\\boldsymbol\\omega\\cdot\\boldsymbol L$（$(L_k)_{ij}=-i\\hbar\\epsilon_{kij}$）と書くとエルミートな角運動量行列になる．複素化すれば (1) より $Q\\equiv0$ は成り立たなくなる（例えば $u=(1,i,0)$ で $(u,S u)\\ne0$）．"
+   }
+  ],
+  "idea": {
+   "tex": "複素空間ではiwを使う偏極恒等式で二次形式が作用素を完全に決めるが，実空間では反対称部分（回転生成子）が見えないことを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "偏極恒等式",
+   "エルミート演算子",
+   "二次形式",
+   "反対称行列",
+   "回転生成子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-059",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 2,
+  "minutes": 25,
+  "theme": "斜交射影のノルムと角度",
+  "topic": "斜交射影のノルムと角度",
+  "statement": {
+   "tex": "線形作用素 $P$ が $P^2=P$ を満たすとき射影という．\n\\begin{enumerate}\n\\item $V=\\mathrm{null}\\,P\\oplus\\mathrm{range}\\,P$ を示せ．\n\\item $\\mathbb R^2$（標準内積）上の $P=\\begin{pmatrix}1&t\\\\0&0\\end{pmatrix}$（$t$ 実数）は射影であることを確かめ，$\\mathrm{range}\\,P$ と $\\mathrm{null}\\,P$ のなす角 $\\vartheta$（$0<\\vartheta\\le\\pi/2$）を求めよ．演算子ノルム $\\|P\\|=\\max_{v\\ne0}|Pv|/|v|$ を計算し，$\\|P\\|=1/\\sin\\vartheta$ を示せ．\n\\item 同じ $P$ について $\\|I-P\\|$ を求めよ．$P$ が直交射影でない（$t\\neq0$）とき，$|Pv|\\le|v|$ を破る具体的な $v$ を1つ示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) $\\sin\\vartheta=1/\\sqrt{1+t^2}$，$\\|P\\|=\\sqrt{1+t^2}=1/\\sin\\vartheta$　(3) $\\|I-P\\|=\\sqrt{1+t^2}$；例 $v=(1,t)$ で $|Pv|=1+t^2>|v|$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 任意の $v$ を $v=(v-Pv)+Pv$ と分ける．$P(v-Pv)=Pv-P^2v=0$ より $v-Pv\\in\\mathrm{null}P$，$Pv\\in\\mathrm{range}P$．交わり：$w=Pu\\in\\mathrm{null}P$ なら $w=Pu=P^2u=Pw=0$．よって直和．\n\n(2) $P^2=\\begin{pmatrix}1&t\\\\0&0\\end{pmatrix}$ で射影．$\\mathrm{range}P=\\mathrm{span}\\{(1,0)\\}$，$\\mathrm{null}P=\\mathrm{span}\\{(-t,1)\\}$．$\\cos\\vartheta=\\frac{|(1,0)\\cdot(-t,1)|}{\\sqrt{1+t^2}}=\\frac{|t|}{\\sqrt{1+t^2}}$ より $\\sin\\vartheta=\\frac1{\\sqrt{1+t^2}}$．\n$|Pv|^2=(v_1+tv_2)^2\\le(1+t^2)(v_1^2+v_2^2)$（シュワルツ，等号 $v\\propto(1,t)$）．よって $\\|P\\|=\\sqrt{1+t^2}=1/\\sin\\vartheta$．値域と核が近づく（$\\vartheta\\to0$）ほど射影は大きく引き伸ばす．$t=0$（直交射影）のときのみ $\\|P\\|=1$．\n\n(3) $I-P=\\begin{pmatrix}0&-t\\\\0&1\\end{pmatrix}$，$|(I-P)v|^2=(1+t^2)v_2^2\\le(1+t^2)|v|^2$（等号 $v=(0,1)$）．よって $\\|I-P\\|=\\sqrt{1+t^2}=\\|P\\|$．（一般に $0\\ne P\\ne I$ の射影で $\\|P\\|=\\|I-P\\|$ が成り立つ．）\n$v=(1,t)$ では $Pv=(1+t^2,0)$，$|Pv|=1+t^2>\\sqrt{1+t^2}=|v|$（$t\\ne0$）．"
+   }
+  ],
+  "idea": {
+   "tex": "P^2=Pだけでは直交性は保証されず，斜交射影のノルムが値域と核のなす角で1/sinθと決まることを2次元で具体化する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "射影",
+   "斜交射影",
+   "演算子ノルム",
+   "直和分解"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-060",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 2,
+  "minutes": 25,
+  "theme": "2×2行列のパウリ展開と行列関数",
+  "topic": "2×2行列のパウリ展開と行列関数",
+  "statement": {
+   "tex": "$2\\times2$ 複素行列全体の空間 $V$ に内積 $\\langle A,B\\rangle=\\mathrm{Tr}(A^\\dagger B)$ を入れる．$\\sigma_0=1$，$\\sigma_1,\\sigma_2,\\sigma_3$ をパウリ行列とし，任意の $A\\in V$ を $A=a_0\\sigma_0+\\boldsymbol{a}\\cdot\\boldsymbol{\\sigma}$（$a_0\\in\\mathbb{C}$，$\\boldsymbol{a}\\in\\mathbb{C}^3$）と展開する．\n\\begin{enumerate}\n\\item $\\{\\sigma_\\mu/\\sqrt2\\}_{\\mu=0}^{3}$ が $V$ の正規直交基底であることを示し，係数 $a_\\mu$ を $A$ のトレースで表せ．さらに\n\\[ A=\\begin{pmatrix}3 & 1-2i\\\\ 1+2i & -1\\end{pmatrix} \\]\nの $a_0,\\boldsymbol a$ を求めよ．\n\\item 一般の（複素係数の）$A$ の固有値が $a_0\\pm\\sqrt{\\boldsymbol a\\cdot\\boldsymbol a}$（$\\boldsymbol a\\cdot\\boldsymbol a=\\sum_i a_i^2$，複素共役はとらない）であることを示せ．また，$\\boldsymbol a\\neq 0$ でありながら $A$ が対角化できないのはどのような場合か．具体例を1つ挙げよ．\n\\item (1) の行列 $A$ について $e^{i\\pi A/6}$ をパウリ行列で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $a_\\mu=\\tfrac12\\mathrm{Tr}(\\sigma_\\mu A)$；$a_0=1$，$\\boldsymbol a=(1,2,2)$．\n(2) 証明（解説参照）；$\\boldsymbol a\\cdot\\boldsymbol a=0$ かつ $\\boldsymbol a\\ne0$ のとき（例：$\\boldsymbol a=(1,i,0)$，$A=\\begin{pmatrix}0&2\\\\0&0\\end{pmatrix}$）．\n(3) $e^{i\\pi A/6}=\\dfrac{i\\,e^{i\\pi/6}}{3}(\\sigma_1+2\\sigma_2+2\\sigma_3)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathrm{Tr}(\\sigma_\\mu^\\dagger\\sigma_\\nu)=\\mathrm{Tr}(\\sigma_\\mu\\sigma_\\nu)=2\\delta_{\\mu\\nu}$（$\\sigma_i\\sigma_j=\\delta_{ij}+i\\epsilon_{ijk}\\sigma_k$ と $\\mathrm{Tr}\\,\\sigma_k=0$ による）．よって $\\sigma_\\mu/\\sqrt2$ は正規直交な4個の元で，$\\dim V=4$ なので基底．$A=\\sum_\\mu a_\\mu\\sigma_\\mu$ に $\\sigma_\\nu$ をかけてトレースをとると $\\mathrm{Tr}(\\sigma_\\nu A)=2a_\\nu$．与えられた $A$ では $\\mathrm{Tr}A=2$ より $a_0=1$，$\\mathrm{Tr}(\\sigma_1A)=A_{21}+A_{12}=2$，$\\mathrm{Tr}(\\sigma_2A)=i(A_{12}-A_{21})=i(-4i)=4$，$\\mathrm{Tr}(\\sigma_3A)=A_{11}-A_{22}=4$．ゆえに $\\boldsymbol a=(1,2,2)$．\n\n(2) $(\\boldsymbol a\\cdot\\boldsymbol\\sigma)^2=\\sum_{ij}a_ia_j\\sigma_i\\sigma_j=(\\boldsymbol a\\cdot\\boldsymbol a)\\,1$（反対称部分は $a_ia_j$ の対称性で消える）．よって $(A-a_0)^2=(\\boldsymbol a\\cdot\\boldsymbol a)1$ であり，固有値 $\\lambda$ は $(\\lambda-a_0)^2=\\boldsymbol a\\cdot\\boldsymbol a$ を満たす．$\\mathrm{Tr}(A-a_0)=0$ から2つの固有値は $a_0\\pm\\sqrt{\\boldsymbol a\\cdot\\boldsymbol a}$．$\\boldsymbol a\\cdot\\boldsymbol a=0$ なら固有値は $a_0$ に縮退するが，$N=A-a_0=\\boldsymbol a\\cdot\\boldsymbol\\sigma\\neq0$ かつ $N^2=0$ なので $N$ は零でない冪零行列で，$A$ は対角化できない．例：$\\boldsymbol a=(1,i,0)$ で $\\sigma_1+i\\sigma_2=\\begin{pmatrix}0&2\\\\0&0\\end{pmatrix}$．（エルミートなら $\\boldsymbol a$ は実で $\\boldsymbol a\\cdot\\boldsymbol a=|\\boldsymbol a|^2$ なのでこれは起こらない．）\n\n(3) $|\\boldsymbol a|=3$，$\\hat{\\boldsymbol n}=(1,2,2)/3$ とすると $(\\hat{\\boldsymbol n}\\cdot\\boldsymbol\\sigma)^2=1$ より\n\\[ e^{i\\theta A}=e^{i\\theta a_0}\\left[\\cos(3\\theta)+i\\sin(3\\theta)\\,\\hat{\\boldsymbol n}\\cdot\\boldsymbol\\sigma\\right]. \\]\n$\\theta=\\pi/6$ で $\\cos(\\pi/2)=0,\\ \\sin(\\pi/2)=1$ より $e^{i\\pi A/6}=i e^{i\\pi/6}(\\sigma_1+2\\sigma_2+2\\sigma_3)/3$．"
+   }
+  ],
+  "idea": {
+   "tex": "ヒルベルト・シュミット内積でパウリ行列が正規直交基底をなすことと，$(\\boldsymbol a\\cdot\\boldsymbol\\sigma)^2=\\boldsymbol a\\cdot\\boldsymbol a$ が固有値・行列関数・非対角化可能性（複素 $\\boldsymbol a$ の零ベクトル）をすべて決めること．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "パウリ行列",
+   "ヒルベルト・シュミット内積",
+   "行列指数関数",
+   "冪零行列"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-061",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 2,
+  "minutes": 25,
+  "theme": "縮退した可換行列と完全な量子数の組",
+  "topic": "縮退した可換行列と完全な量子数の組",
+  "statement": {
+   "tex": "実対称行列\n\\[ A=\\begin{pmatrix}2&-1&-1\\\\-1&2&-1\\\\-1&-1&2\\end{pmatrix},\\qquad B=\\begin{pmatrix}1&-1&2\\\\-1&1&2\\\\2&2&-2\\end{pmatrix} \\]\nを考える．\n\\begin{enumerate}\n\\item $[A,B]=0$ を確かめ，$A$ と $B$ の固有値を求めよ．どちらも縮退していることを示せ．\n\\item $A$ だけ，あるいは $B$ だけでは固有基底が一意に決まらないが，組 $(A,B)$ の同時固有値で状態が一意に区別されることを示し，同時固有ベクトルの正規直交基底を求めよ．\n\\item 実数 $c$ について $C=A+cB$ が縮退した固有値をもつ $c$ をすべて求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $A$：$0,3,3$；$B$：$-4,2,2$．\n(2) $u_1=\\tfrac{1}{\\sqrt3}(1,1,1)$：$(0,2)$，$u_2=\\tfrac1{\\sqrt2}(1,-1,0)$：$(3,2)$，$u_3=\\tfrac1{\\sqrt6}(1,1,-2)$：$(3,-4)$．\n(3) $c=0,\\ 1/2$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 直接計算で $AB=BA=\\begin{pmatrix}0&-6&6\\\\-6&0&6\\\\6&6&-12\\end{pmatrix}$ となる．$A=3\\cdot1-J$（$J$ は全成分1の行列）で，$J$ の固有値は $3,0,0$ なので $A$ の固有値は $0$（$(1,1,1)$）と $3$（二重，$(1,1,1)$ に直交する平面）．$B$ は $\\mathrm{Tr}B=0$，$Bu_3=-4u_3$（$u_3\\propto(1,1,-2)$：$B(1,1,-2)=(-4,-4,8)$），$B(1,1,1)=(2,2,2)$，$B(1,-1,0)=(2,-2,0)$ より固有値 $2$（二重），$-4$．\n(2) $A$ の固有値3の固有空間は $(1,1,1)^\\perp$ で，その中の任意の直交基底が $A$ の固有基底になりうる．$B$ の固有値2の固有空間は $(1,1,-2)^\\perp$ でやはり任意性がある．しかし $B$ を $A$ の固有値3の空間に制限すると固有値 $2$（$u_2$）と $-4$（$u_3$）に分かれ，3つの同時固有値の組 $(0,2),(3,2),(3,-4)$ はすべて異なる．よって $\\{A,B\\}$ は完全な可換観測量の組をなし，基底は位相を除き一意：$u_1,u_2,u_3$（上記）．\n(3) 同時固有基底で $C$ の固有値は $2c,\\ 3+2c,\\ 3-4c$．$2c=3+2c$ は不可能，$2c=3-4c\\Rightarrow c=1/2$，$3+2c=3-4c\\Rightarrow c=0$．よって $c=0,1/2$．それ以外の $c$ では $C$ 単独で非縮退となり，その固有ベクトルが同時固有基底を与える（同時対角化の実用的な方法）．"
+   }
+  ],
+  "idea": {
+   "tex": "どちらも縮退した2つの可換行列でも，組として同時固有値が全て異なれば基底が確定する．線形結合が縮退する例外的な係数も同時固有値から読める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) $c$：{0, 1/2}"
+  },
+  "methods": [],
+  "tags": [
+   "同時対角化",
+   "完全可換観測量",
+   "縮退"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-062",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 2,
+  "minutes": 25,
+  "theme": "べき乗法の収束とシフトによる加速",
+  "topic": "べき乗法の収束とシフトによる加速",
+  "statement": {
+   "tex": "対称正定値行列 $C$ の固有値を $\\lambda_1>\\lambda_2\\ge\\cdots\\ge\\lambda_n>0$ とする．主固有ベクトルを求める反復 $x\\leftarrow (C-\\sigma I)x/\\|(C-\\sigma I)x\\|$（$\\sigma$ は実定数のシフト）を考える．\n\\begin{enumerate}\n\\item $\\sigma=0$ のとき，$x$ の主固有ベクトル以外の成分と主成分の比（角度の正接）が1反復ごとに何倍になるか．$\\lambda=(10,9,1)$ のとき，この比を初期値の $10^{-6}$ 倍以下にするのに必要な最小反復回数を求めよ．\n\\item 収束率を最良にする $\\sigma$ を求め，同じ固有値で必要な最小反復回数を求めよ．\n\\item どのようなシフトを選んでも収束率が $\\dfrac{\\lambda_2-\\lambda_n}{2\\lambda_1-\\lambda_2-\\lambda_n}$ より良くならないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 最悪で $\\lambda_2/\\lambda_1$ 倍．$0.9^k\\le10^{-6}$ より $k=132$．\n(2) $\\sigma^*=(\\lambda_2+\\lambda_n)/2=5$，率 $0.8$，$k=62$．\n(3) 証明（解説参照）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $x=\\sum_kc_kv_k$ と固有展開すると，$k$ 回後 $c_j\\to(\\lambda_j-\\sigma)^kc_j$．比 $|c_j/c_1|$ は $|(\\lambda_j-\\sigma)/(\\lambda_1-\\sigma)|^k$ 倍．$\\sigma=0$ では最も遅い成分は $j=2$ で率 $\\lambda_2/\\lambda_1$．$\\lambda=(10,9,1)$ では $0.9^k\\le10^{-6}$ より $k\\ge\\ln10^{-6}/\\ln0.9=131.1$，よって $k=132$．\n\n\\textbf{(2)} 収束率 $\\rho(\\sigma)=\\max_{j\\ge2}|\\lambda_j-\\sigma|/|\\lambda_1-\\sigma|$．$\\sigma<\\lambda_1$ の範囲で分子の最大値は $\\max(|\\lambda_2-\\sigma|,|\\lambda_n-\\sigma|)$ で，$\\sigma=(\\lambda_2+\\lambda_n)/2$ で最小値 $(\\lambda_2-\\lambda_n)/2$ をとる．$\\lambda=(10,9,1)$：$\\sigma^*=5$，$\\rho=4/5=0.8$．$0.8^k\\le10^{-6}$ より $k\\ge61.9$，$k=62$．加速は約2.1倍．\n\n\\textbf{(3)} 任意の $\\sigma$ について，分母 $|\\lambda_1-\\sigma|$ と分子の関係を見る．(i) $\\sigma\\le(\\lambda_2+\\lambda_n)/2$ のとき，$\\max_{j\\ge2}|\\lambda_j-\\sigma|\\ge\\lambda_2-\\sigma$ で，$f(\\sigma)=(\\lambda_2-\\sigma)/(\\lambda_1-\\sigma)$ は $\\sigma$ について減少関数（$f'=(\\lambda_2-\\lambda_1)/(\\lambda_1-\\sigma)^2<0$）なので $\\rho\\ge f\\big(\\frac{\\lambda_2+\\lambda_n}2\\big)$．(ii) $(\\lambda_2+\\lambda_n)/2\\le\\sigma<\\lambda_1$ のとき，分子 $\\ge\\sigma-\\lambda_n$ で，$(\\sigma-\\lambda_n)/(\\lambda_1-\\sigma)$ は $\\sigma$ について増加関数なので中点での値以上．(iii) $\\sigma\\ge\\lambda_1$ のとき，$|\\lambda_n-\\sigma|=\\sigma-\\lambda_n>\\sigma-\\lambda_1=|\\lambda_1-\\sigma|$ より $\\rho>1$ で主固有ベクトルに収束しない．いずれの場合も $\\rho\\ge\\dfrac{(\\lambda_2-\\lambda_n)/2}{\\lambda_1-(\\lambda_2+\\lambda_n)/2}=\\dfrac{\\lambda_2-\\lambda_n}{2\\lambda_1-\\lambda_2-\\lambda_n}$．"
+   }
+  ],
+  "idea": {
+   "tex": "べき乗法の収束率は固有値の比で決まり，定数シフトは残りのスペクトルの中央に置くのが最良で，その限界も明示できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "べき乗法",
+   "固有値",
+   "主成分分析",
+   "シフト",
+   "収束率"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-063",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 2,
+  "minutes": 20,
+  "theme": "トレース不変量から固有値を復元",
+  "topic": "トレース不変量から固有値を復元",
+  "statement": {
+   "tex": "実対称な2階テンソル $T_{ij}$（3次元）について $\\alpha=T_{ii}$，$\\beta=T_{ij}T_{ji}$，$\\gamma=T_{ij}T_{jk}T_{ki}$ とする．\n\\begin{enumerate}\n\\item $\\det T$ を $\\alpha,\\beta,\\gamma$ で表せ．\n\\item 4次の不変量 $\\eta=T_{ij}T_{jk}T_{kl}T_{li}$ は独立な不変量ではなく，$\\alpha,\\beta,\\gamma$ で表せることを示し，その式を求めよ．\n\\item ある $T$ で $\\alpha=6$，$\\beta=14$，$\\gamma=36$ であった．$T$ の固有値と $\\eta$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\det T=\\frac16(\\alpha^3-3\\alpha\\beta+2\\gamma)$．　(2) $\\eta=\\alpha\\gamma-\\frac12(\\alpha^2-\\beta)\\beta+\\frac16(\\alpha^3-3\\alpha\\beta+2\\gamma)\\alpha$．　(3) 固有値 $1,2,3$，$\\eta=98$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "対角化して固有値 $\\lambda_a$ をとると，各量は回転で不変なので $\\alpha=\\sum\\lambda_a$，$\\beta=\\sum\\lambda_a^2$，$\\gamma=\\sum\\lambda_a^3$（べき和 $p_1,p_2,p_3$）．基本対称式を $e_1,e_2,e_3$ とする．\n\\begin{enumerate}\n\\item ニュートンの恒等式 $e_1=p_1$，$2e_2=e_1p_1-p_2$，$3e_3=e_2p_1-e_1p_2+p_3$ より $e_2=\\frac12(\\alpha^2-\\beta)$，$e_3=\\frac16(\\alpha^3-3\\alpha\\beta+2\\gamma)=\\det T$．\n\\item ケーリー・ハミルトンの定理 $T^3=e_1T^2-e_2T+e_3I$ に $T$ を掛けてトレースをとると\n\\[ \\eta=\\operatorname{tr}T^4=e_1\\gamma-e_2\\beta+e_3\\alpha, \\]\nこれに (1) を代入すればよい．\n\\item $e_1=6$，$e_2=\\frac12(36-14)=11$，$e_3=\\frac16(216-252+72)=6$．固有方程式 $\\lambda^3-6\\lambda^2+11\\lambda-6=(\\lambda-1)(\\lambda-2)(\\lambda-3)=0$．$\\eta=6\\cdot36-11\\cdot14+6\\cdot6=98$（$=1+16+81$ と一致）．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "3次元ではトレース不変量は3個しか独立でなく，高次のものはケーリー・ハミルトンで低次に還元される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "不変量",
+   "固有値",
+   "ケーリー・ハミルトン",
+   "ニュートンの恒等式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-064",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 2,
+  "minutes": 25,
+  "theme": "タンパク質の2状態とその分解：安定性と定常値",
+  "topic": "タンパク質の2状態とその分解：安定性と定常値",
+  "statement": {
+   "tex": "タンパク質が状態 $x_1\\rightleftarrows x_2$（$x_1\\to x_2$ の率 $k_{21}$，逆 $k_{12}$）を移り，$x_2$ は率 $K$ で分解され，入力 $u$ で $x_2$ が加わる．\n\\begin{enumerate}\n\\item 状態方程式 $\\dot{\\boldsymbol x}=A\\boldsymbol x+\\boldsymbol bu$ を書け．\n\\item $A$ の固有値の実部が負である条件を求めよ．\n\\item $u$ が一定のときの定常値を求めよ．$K=0$ では何が起こるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $A=\\begin{pmatrix}-k_{21}&k_{12}\\\\k_{21}&-(k_{12}+K)\\end{pmatrix}$，$\\boldsymbol b=(0,1)^T$　(2) $\\mathrm{tr}A<0$，$\\det A=k_{21}K>0$：$K>0$　(3) $x_2=\\dfrac uK$，$x_1=\\dfrac{k_{12}}{k_{21}}\\dfrac uK$；$K=0$ では固有値 $0$（総量が保存）で $u>0$ なら無限に増える"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 2次元の安定条件．\n\n(3) $\\dot x_1=0$ から $x_1=\\frac{k_{12}}{k_{21}}x_2$，和の式から $Kx_2=u$．"
+   }
+  ],
+  "idea": {
+   "tex": "質量作用の線形な反応系は行列の固有値で安定性が決まる．原題の一般の議論を具体的な2状態系で計算させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "反応速度論",
+   "状態空間",
+   "安定性",
+   "固有値"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-065",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 2,
+  "minutes": 25,
+  "theme": "微分作用素の行列表示と核・像",
+  "topic": "微分作用素の行列表示と核・像",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $D=\\frac d{dx}:P_3\\to P_3$ の基底 $1,x,x^2,x^3$ での行列を書き，核と像の次元を求めよ．\n\\item $T(x,y,z)=(x+y,\\ y+z,\\ x-z)$ の核と階数を求め，次元定理を確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 上三角で対角の1つ上に $1,2,3$；核は定数（次元1），像は2次以下（次元3）　(2) 核 $(1,-1,1)$，階数2；$2+1=3$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 第3成分 $=$ 第1 $-$ 第2．"
+   }
+  ],
+  "idea": {
+   "tex": "微分も線形写像で，行列で表せる．原題の $P_3\\to P_2$ を $P_3\\to P_3$ にして核を考えさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "線形写像",
+   "表現行列",
+   "核",
+   "階数・退化次数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-066",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 2,
+  "minutes": 25,
+  "theme": "状態フィードバックで極を −3，−4 に置く",
+  "topic": "状態フィードバックで極を −3，−4 に置く",
+  "statement": {
+   "tex": "$A=\\begin{pmatrix}0&1\\\\-2&-3\\end{pmatrix}$，$B=\\begin{pmatrix}0\\\\1\\end{pmatrix}$ に $u=-Kx$ を加える．\n\\begin{enumerate}\n\\item 閉ループの特性多項式を $K=(k_1,k_2)$ で表せ．\n\\item 極を $-3,-4$ にする $K$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $s^2+(3+k_2)s+(2+k_1)$　(2) $K=(10,\\ 4)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $s^2+7s+12$ と比較．"
+   }
+  ],
+  "idea": {
+   "tex": "可制御正準形では極配置が係数比較だけでできる．原題の極を変えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $K$：(10, 4)"
+  },
+  "methods": [],
+  "tags": [
+   "極配置",
+   "状態フィードバック",
+   "可制御正準形"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-067",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 2,
+  "minutes": 25,
+  "theme": "対角化による Aⁿ と対角化できない行列",
+  "topic": "対角化による Aⁿ と対角化できない行列",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $A=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$ を対角化し，$A^n$ を求めよ．\n\\item $B=\\begin{pmatrix}2&1\\\\0&2\\end{pmatrix}$ の固有値の代数的・幾何的重複度を求め，$B^n$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 固有値 $1,3$；$A^n=\\frac12\\begin{pmatrix}3^n+1&3^n-1\\\\3^n-1&3^n+1\\end{pmatrix}$　(2) 代数2，幾何1（対角化不能）；$B^n=\\begin{pmatrix}2^n&n2^{n-1}\\\\0&2^n\\end{pmatrix}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $B=2I+N$，$N^2=0$ で二項展開．"
+   }
+  ],
+  "idea": {
+   "tex": "対角化できない行列でも冪はジョルダン分解で計算できる．原題の対角行列を，非自明な例にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "固有値",
+   "対角化",
+   "ジョルダン標準形",
+   "行列の冪"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-068",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 2,
+  "minutes": 25,
+  "theme": "リアプノフ方程式 AᵀP + PA = −I を解く",
+  "topic": "リアプノフ方程式 AᵀP + PA = −I を解く",
+  "statement": {
+   "tex": "$A=\\begin{pmatrix}0&1\\\\-2&-3\\end{pmatrix}$ とする．\n\\begin{enumerate}\n\\item $A^TP+PA=-I$ をみたす対称行列 $P$ を求めよ．\n\\item $P$ が正定値であることを確かめ，$V=x^TPx$ がリアプノフ関数であることを述べよ．\n\\item 振り子 $\\ddot\\theta+0.5\\dot\\theta+\\sin\\theta=0$ を $\\theta=0$ で線形化し，安定性を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P=\\begin{pmatrix}5/4&1/4\\\\1/4&1/4\\end{pmatrix}$　(2) 対角成分正，$\\det P=\\frac14>0$；$\\dot V=-|x|^2<0$　(3) $\\ddot\\theta+0.5\\dot\\theta+\\theta=0$，漸近安定"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 3つの未知数の連立方程式（SymPy で確認）．"
+   }
+  ],
+  "idea": {
+   "tex": "リアプノフ方程式の解の正定値性が安定性を保証する．原題の一般の問いを具体的な行列で解かせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "リアプノフ方程式",
+   "リアプノフ関数",
+   "安定性"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-069",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 2,
+  "minutes": 25,
+  "theme": "3本のベクトルのグラム＝シュミットと平面への射影",
+  "topic": "3本のベクトルのグラム＝シュミットと平面への射影",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $(1,1,0),(1,0,1),(0,1,1)$ をグラム＝シュミットで正規直交化せよ．\n\\item $(1,2,3)$ を平面 $x+y+z=0$ に射影せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac1{\\sqrt2}(1,1,0)$，$\\frac1{\\sqrt6}(1,-1,2)$，$\\frac1{\\sqrt3}(-1,1,1)$　(2) $(-1,0,1)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 法線成分 $\\frac{6}{3}(1,1,1)$ を引く．"
+   }
+  ],
+  "idea": {
+   "tex": "グラム＝シュミットと射影は同じ操作である．原題の2本を3本にし，射影を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) (-1, 0, 1)"
+  },
+  "methods": [],
+  "tags": [
+   "グラム＝シュミット",
+   "正規直交基底",
+   "射影"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-070",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 2,
+  "minutes": 20,
+  "theme": "振動子をオイラー法で離散化すると不安定になる",
+  "topic": "振動子をオイラー法で離散化すると不安定になる",
+  "statement": {
+   "tex": "$x_{k+1}=Ax_k$ は $A$ の固有値がすべて単位円の内側にあるとき安定である．\n\\begin{enumerate}\n\\item $A=\\begin{pmatrix}1&h\\\\-h&1\\end{pmatrix}$（$\\dot x=y$，$\\dot y=-x$ の陽的オイラー法）の固有値の大きさを求めよ．\n\\item $h=0.1$ で 100 ステップ後に振幅は約何倍になるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\sqrt{1+h^2}>1$（不安定）　(2) $(1.01)^{50}\\approx1.64$ 倍"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 固有値 $1\\pm ih$．"
+   }
+  ],
+  "idea": {
+   "tex": "連続系で安定でも，離散化の方法によって不安定になる．原題の一般の条件を，数値計算の例で示した．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) sqrt(1+h^2)>1\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "離散時間系",
+   "安定性",
+   "オイラー法",
+   "固有値"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-071",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 2,
+  "minutes": 20,
+  "theme": "SO(p,q) と Sp(2n) の次元：Sp(4) と SO(3,2) はともに 10 次元",
+  "topic": "SO(p,q) と Sp(2n) の次元：Sp(4) と SO(3,2) はともに 10 次元",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $SO(p,q)$ のリー代数の条件を書き，次元を求めよ．\n\\item $Sp(2n,\\mathbb R)$ のリー代数の次元を求めよ．\n\\item $Sp(4,\\mathbb R)$ と $SO(3,2)$，$SO(3,1)$ と $SL(2,\\mathbb C)$（実次元）の次元を比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $X^T\\eta+\\eta X=0$，$\\frac{n(n-1)}2$（$n=p+q$）　(2) $n(2n+1)$　(3) どちらも $10$；どちらも $6$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\eta X$ が反対称．\n\n(2) $JX$ が対称．"
+   }
+  ],
+  "idea": {
+   "tex": "次元の一致は低次元の同型の手がかりになる．原題の計算を，同型の確認に広げた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) n(2n+1)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "リー代数",
+   "次元",
+   "シンプレクティック群",
+   "直交群"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-072",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 2,
+  "minutes": 25,
+  "theme": "オイラー方程式 ẇ₁ = w₂w₃ 等の保存量と w₁ = w₂ = w₃ の爆発時刻",
+  "topic": "オイラー方程式 ẇ₁ = w₂w₃ 等の保存量と w₁ = w₂ = w₃ の爆発時刻",
+  "statement": {
+   "tex": "$\\dot w_1=w_2w_3$，$\\dot w_2=w_1w_3$，$\\dot w_3=w_1w_2$ を考える．\n\\begin{enumerate}\n\\item $w_1^2-w_2^2$ と $w_1^2-w_3^2$ が保存することを示せ．\n\\item $w_1=w_2=w_3=w$，$w(0)=1$ の解と発散する時刻を求めよ．\n\\item $(0.3,0.5,0.9)$ から $t=0.5$ まで数値積分し，$w_1^2-w_2^2$ を確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac d{dt}(w_1^2-w_2^2)=2w_1w_2w_3-2w_2w_1w_3=0$　(2) $w=\\frac1{1-t}$，$t=1$　(3) $-0.16$ のまま"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\dot w=w^2$．"
+   }
+  ],
+  "idea": {
+   "tex": "ナーム方程式の解は有限時間で極をもつ（単極子の境界）．原題の保存量に，具体的な解を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $w$：1/(1-t) ; $t$：1\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ナーム方程式",
+   "オイラー方程式",
+   "保存量",
+   "爆発"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-073",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 2,
+  "minutes": 25,
+  "theme": "su(2) の 1 形式で Tr(A∧A) = 0 だが Tr(A∧A∧A) = 3/2 vol",
+  "topic": "su(2) の 1 形式で Tr(A∧A) = 0 だが Tr(A∧A∧A) = 3/2 vol",
+  "statement": {
+   "tex": "$A=T_1dx+T_2dy+T_3dz$，$T_\\alpha=\\frac i2\\sigma_\\alpha$ とする．\n\\begin{enumerate}\n\\item $\\mathrm{Tr}(A\\wedge A)=0$ を示せ．\n\\item $\\mathrm{Tr}(A\\wedge A\\wedge A)$ を求めよ．\n\\item 一般の $su(2)$ 値 1 形式で $\\mathrm{Tr}(A^4)=0$ となる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathrm{Tr}[T_i,T_j]=0$　(2) $\\frac32dx\\wedge dy\\wedge dz$　(3) 循環性で $\\mathrm{Tr}(A^4)=-\\mathrm{Tr}(A^4)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\mathrm{Tr}(T_1T_2T_3)=\\frac14$，$\\mathrm{Tr}(T_1T_3T_2)=-\\frac14$，$\\epsilon$ の和で $6\\cdot\\frac14=\\frac32$．"
+   }
+  ],
+  "idea": {
+   "tex": "チャーン＝サイモンズ形式の3次の項は一般に $0$ でない．原題の確認に，具体的な値を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "チャーン＝サイモンズ形式",
+   "外積",
+   "リー代数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-074",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 2,
+  "minutes": 25,
+  "theme": "2成分スピノル：ヌルベクトル V = (5, 3, 0, 4) を λ^A ξ^{A′} に分解する",
+  "topic": "2成分スピノル：ヌルベクトル V = (5, 3, 0, 4) を λ^A ξ^{A′} に分解する",
+  "statement": {
+   "tex": "$V^{AA'}=\\frac1{\\sqrt2}\\begin{pmatrix}t+z&x+iy\\\\x-iy&t-z\\end{pmatrix}$ とする．\n\\begin{enumerate}\n\\item $\\det V^{AA'}$ を $t,x,y,z$ で表せ．\n\\item $(t,x,y,z)=(5,3,0,4)$ がヌルであることを示し，$V=\\lambda\\xi^T$ と分解せよ．\n\\item $\\tau_{AB}=\\tau_{(AB)}+\\frac12\\tau\\epsilon_{AB}$ の $\\tau$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac12(t^2-x^2-y^2-z^2)$　(2) $\\frac1{\\sqrt2}\\begin{pmatrix}9&3\\\\3&1\\end{pmatrix}$，$\\lambda=\\xi\\propto(3,1)$　(3) $\\tau=\\tau_{AB}\\epsilon^{AB}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $25-9-16=0$ で階数1．"
+   }
+  ],
+  "idea": {
+   "tex": "ヌル条件は行列の階数1と同じである．原題の一般の証明を，具体的なベクトルで確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) (1/2)(t^2-x^2-y^2-z^2)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "2成分スピノル",
+   "ヌルベクトル",
+   "階数1"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-075",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 2,
+  "minutes": 25,
+  "theme": "四元数による回転：(1,1,1) 軸まわり 120° で x 軸が y 軸へ",
+  "topic": "四元数による回転：(1,1,1) 軸まわり 120° で x 軸が y 軸へ",
+  "statement": {
+   "tex": "単位四元数 $q=\\cos\\frac\\theta2+\\sin\\frac\\theta2(\\hat n\\cdot\\mathbf v)$ でベクトルを $\\mathbf v'=q\\mathbf vq^*$ と回転する．\n\\begin{enumerate}\n\\item 積 $q_1q_2=(s_1s_2-\\mathbf v_1\\cdot\\mathbf v_2,\\ s_1\\mathbf v_2+s_2\\mathbf v_1+\\mathbf v_1\\times\\mathbf v_2)$ を用いて，$\\hat n=\\frac1{\\sqrt3}(1,1,1)$，$\\theta=120^\\circ$ の $q$ を求めよ．\n\\item $\\mathbf v=(1,0,0)$ の像を求めよ．\n\\item $q$ と $-q$ が同じ回転を表すことを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac12(1,1,1,1)$　(2) $(0,1,0)$　(3) $q\\mathbf vq^*$ は $q$ の2次式（$SU(2)\\to SO(3)$ の2対1）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 3軸を巡回的に入れ替える回転．"
+   }
+  ],
+  "idea": {
+   "tex": "四元数は回転を簡潔に表す．原題の代数を回転の計算に使わせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) (0, 1, 0)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "四元数",
+   "回転",
+   "SU(2)"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-076",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 2,
+  "minutes": 25,
+  "theme": "亜臨界ホップ分岐：ṙ = r(R + r² − r⁴) は R = −1/4 で大振幅の周期解が現れ，R = 0 で原点が不安定になる（ヒステリシス）",
+  "topic": "亜臨界ホップ分岐：ṙ = r(R + r² − r⁴) は R = −1/4 で大振幅の周期解が現れ，R = 0 で原点が不安定になる（ヒステリシス）",
+  "statement": {
+   "tex": "$\\dot r=r(R+r^2-r^4)$，$\\dot\\theta=\\Omega$ を考える．\n\\begin{enumerate}\n\\item 原点の線形安定性を述べよ．\n\\item 周期解の半径を求め，それらが存在する $R$ の範囲と安定性を述べよ．\n\\item $R$ を $-1/2$ から増やして $0$ を越え，また減らすときの振る舞いを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R<0$ で安定，$R>0$ で不安定　(2) $r_\\pm^2=\\frac{1\\pm\\sqrt{1+4R}}2$，$-\\frac14<R$ で $r_+$（安定）が，$-\\frac14<R<0$ で $r_-$（不安定）が存在　(3) $R=0$ で大振幅 $r=1$ に跳び，減らすと $R=-\\frac14$ まで振動が残る"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $g(r)=R+r^2-r^4$ の $r$ についての傾きで安定性が決まる．"
+   }
+  ],
+  "idea": {
+   "tex": "3次の項の符号が逆だと跳びとヒステリシスが起こる．原題の超臨界の分岐を亜臨界にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ホップ分岐",
+   "亜臨界",
+   "ヒステリシス"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-077",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 2,
+  "minutes": 30,
+  "theme": "ローレンツ系の対流解の安定限界 r_H = σ(σ+b+3)/(σ−b−1)：σ = 10，b = 8/3 で 24.74，σ = 16，b = 4 で 33.45",
+  "topic": "ローレンツ系の対流解の安定限界 r_H = σ(σ+b+3)/(σ−b−1)：σ = 10，b = 8/3 で 24.74，σ = 16，b = 4 で 33.45",
+  "statement": {
+   "tex": "ローレンツ方程式の対流の定常解 $X=Y=\\pm\\sqrt{b(r-1)}$，$Z=r-1$ を考える．\n\\begin{enumerate}\n\\item 線形化した特性方程式 $q^3+(\\sigma+b+1)q^2+b(\\sigma+r)q+2\\sigma b(r-1)=0$ を導け．\n\\item 純虚数の根をもつ $r$ を求めよ．\n\\item $\\sigma=10$，$b=8/3$ と $\\sigma=16$，$b=4$ の値を求め，$\\sigma<b+1$ ではどうなるか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) ヤコビ行列の行列式　(2) $q=i\\omega$ を代入し $r_H=\\frac{\\sigma(\\sigma+b+3)}{\\sigma-b-1}$　(3) $24.74$，$33.45$．$\\sigma<b+1$ では対流解は不安定にならない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $r_H$ の前後で固有値の実部が符号を変えることを数値で確かめた．"
+   }
+  ],
+  "idea": {
+   "tex": "定常対流が振動に移る点を求める．原題の定常解の安定性を臨界値まで進めた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ローレンツ方程式",
+   "ホップ分岐",
+   "定常解の安定性"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "PM-02-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -1705,6 +3685,260 @@
   }
  },
  {
+  "id": "PM-02-078",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 3,
+  "minutes": 35,
+  "theme": "車の駐車：Steer, Drive の交換子 Left による横移動 ε²/l",
+  "topic": "車の駐車：Steer, Drive の交換子 Left による横移動 ε²/l",
+  "statement": {
+   "tex": "$\\text{Steer}=\\frac1l\\partial_\\theta$，$\\text{Drive}=\\cos\\theta\\,\\partial_a-\\sin\\theta\\,\\partial_b$ とする．\n\\begin{enumerate}\n\\item $\\text{Left}=[\\text{Steer},\\text{Drive}]$ と，$[\\text{Steer},\\text{Left}]$，$[\\text{Drive},\\text{Left}]$ を求めよ．\n\\item 操作「操舵 $\\varepsilon$，前進 $\\varepsilon$，操舵 $-\\varepsilon$，後退 $\\varepsilon$」の後の位置のずれを $\\varepsilon^2$ まで求めよ．\n\\item $l=2$，$\\varepsilon=0.01$，$\\theta=0$ での数値と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\text{Left}=-\\frac1l(\\sin\\theta\\,\\partial_a+\\cos\\theta\\,\\partial_b)$；$-\\frac1{l^2}\\text{Drive}$；$0$　(2) $\\varepsilon^2\\,\\text{Left}$（横に $\\varepsilon^2/l$）　(3) $(a,b)/\\varepsilon^2\\approx(-0.001,-0.500)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 流れの交換子は $\\varepsilon^2[X,Y]+O(\\varepsilon^3)$．"
+   }
+  ],
+  "idea": {
+   "tex": "直接横に動けなくても，交換子で横に動ける．原題の駐車を，数値で確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ユークリッド群",
+   "リー括弧",
+   "非ホロノミック",
+   "駐車"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-079",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 3,
+  "minutes": 30,
+  "theme": "SU(2) の写像 g² の写像度 2 と，単位元での 3 形式の値",
+  "topic": "SU(2) の写像 g² の写像度 2 と，単位元での 3 形式の値",
+  "statement": {
+   "tex": "$g=x_4+i(x_1\\sigma_1+x_2\\sigma_2+x_3\\sigma_3)$（$|x|=1$），$\\deg g=\\frac1{24\\pi^2}\\int_{S^3}\\mathrm{Tr}((dg\\,g^{-1})^3)$ とする．\n\\begin{enumerate}\n\\item $x_4=1$ で $\\mathrm{Tr}((dg\\,g^{-1})^3)=12\\,dx_1dx_2dx_3$ を示し，$\\deg g=1$ を確かめよ．\n\\item $h=g^2$ の $x_4=1$ での値を求めよ．\n\\item $h$ の写像度を，$h=\\mathbb 1$ の逆像から求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $i^3\\mathrm{Tr}(\\sigma_a\\sigma_b\\sigma_c)\\epsilon_{abc}=12$；$12\\cdot2\\pi^2/24\\pi^2=1$　(2) $96\\,dx_1dx_2dx_3$　(3) $g=\\pm\\mathbb 1$ の2点で，ともに向きを保つので $2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $x_4=1$ では $dh\\,h^{-1}=2\\,dg\\,g^{-1}$．密度は一様でないので，1点の値から写像度は決まらない．"
+   }
+  ],
+  "idea": {
+   "tex": "写像度は積分で決まり，局所の値だけでは分からない．原題の正規化の確認に，2重写像を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "写像度",
+   "SU(2)",
+   "マウラー＝カルタン形式",
+   "ホモトピー"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-080",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 3,
+  "minutes": 30,
+  "theme": "σ_ab の自己双対性と σ_ab σ_ac = −¾δ_bc − σ_bc の数値確認",
+  "topic": "σ_ab の自己双対性と σ_ab σ_ac = −¾δ_bc − σ_bc の数値確認",
+  "statement": {
+   "tex": "$T_\\alpha=\\frac i2\\sigma_\\alpha$，$\\sigma_{\\alpha\\beta}=\\epsilon_{\\alpha\\beta\\gamma}T_\\gamma$，$\\sigma_{\\alpha4}=T_\\alpha$ とする．\n\\begin{enumerate}\n\\item $[T_\\alpha,T_\\beta]=-\\epsilon_{\\alpha\\beta\\gamma}T_\\gamma$ を確かめよ．\n\\item $\\sigma_{ab}=\\frac12\\epsilon_{abcd}\\sigma_{cd}$ を示せ．\n\\item $\\sum_a\\sigma_{ab}\\sigma_{ac}$ を求め，$\\sum_{a,b}\\sigma_{ab}\\sigma_{ab}$ の値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)　(2) 成り立つ　(3) $-\\frac34\\delta_{bc}\\mathbb 1-\\sigma_{bc}$；$-3\\cdot\\mathbb 1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $b=c$：$3T^2=-\\frac34$．$b\\ne c$ の例 $\\sum_a\\sigma_{a1}\\sigma_{a2}=-\\sigma_{12}$ を数値で確かめる．"
+   }
+  ],
+  "idea": {
+   "tex": "自己双対の2形式は $su(2)$ をなす．原題の恒等式を，具体的な行列で検算させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "自己双対",
+   "so(4)",
+   "パウリ行列",
+   "リー代数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-081",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ax + b 群の左・右不変形式：dσ^i = −σ⁰∧σ^i，dρ^i = +ρ⁰∧ρ^i",
+  "topic": "ax + b 群の左・右不変形式：dσ^i = −σ⁰∧σ^i，dρ^i = +ρ⁰∧ρ^i",
+  "statement": {
+   "tex": "$g=\\begin{pmatrix}x^0&x^1&x^2\\\\0&1&0\\\\0&0&1\\end{pmatrix}$（$x^0>0$）とする．\n\\begin{enumerate}\n\\item 左不変形式 $g^{-1}dg$ の成分 $\\sigma^a$ を求め，$d\\sigma^a$ を求めよ．\n\\item 右不変形式 $dg\\,g^{-1}$ の成分 $\\rho^a$ を求め，$d\\rho^a$ を求めよ．\n\\item リー代数の構造定数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\sigma^0=\\frac{dx^0}{x^0}$，$\\sigma^i=\\frac{dx^i}{x^0}$；$d\\sigma^0=0$，$d\\sigma^i=-\\sigma^0\\wedge\\sigma^i$　(2) $\\rho^0=\\frac{dx^0}{x^0}$，$\\rho^i=dx^i-\\frac{x^i}{x^0}dx^0$；$d\\rho^i=\\rho^0\\wedge\\rho^i$　(3) $[X_0,X_i]=X_i$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $g^{-1}=\\begin{pmatrix}1/x^0&-x^T/x^0\\\\0&\\mathbb 1\\end{pmatrix}$．"
+   }
+  ],
+  "idea": {
+   "tex": "左と右の不変形式は構造方程式の符号が逆になる．原題の左不変形式に右不変形式を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "リー群",
+   "左不変形式",
+   "マウラー＝カルタン方程式",
+   "構造定数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-082",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 3,
+  "minutes": 30,
+  "theme": "可換な場合のバーコフ分解 f = h − h̃ の不定性は定数項だけ（ゲージ変換）",
+  "topic": "可換な場合のバーコフ分解 f = h − h̃ の不定性は定数項だけ（ゲージ変換）",
+  "statement": {
+   "tex": "1次元の場合，貼り合わせ関数 $F=e^{f}$，$f(\\lambda)=a\\lambda^{-1}+b+c\\lambda$（$a,b,c$ は時空の関数）とする．\n\\begin{enumerate}\n\\item $F=\\tilde H^{-1}H$，$H$ は $\\lambda$ について原点で正則，$\\tilde H$ は $\\infty$ で正則となる分解を1つ求めよ．\n\\item 分解の不定性を求めよ．\n\\item その不定性が接続のゲージ変換になることを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $H=e^{c\\lambda+\\beta}$，$\\tilde H=e^{-a\\lambda^{-1}+\\beta-b}$　(2) $\\beta(x)$ の選び方：$H\\to gH$，$\\tilde H\\to g\\tilde H$（$g=e^{\\beta}$）　(3) $A\\to A+d\\beta$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\log H-\\log\\tilde H=f$．定数項 $b$ をどちらに分けるかが自由．"
+   }
+  ],
+  "idea": {
+   "tex": "分解の不定性は時空の関数による左からの掛け算だけである．原題の行列の場合を，可換で具体化した．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ワード対応",
+   "バーコフ分解",
+   "ゲージ変換"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "PM-02-012",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -1852,6 +4086,57 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PM-02-083",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PM-02",
+  "level": 4,
+  "minutes": 40,
+  "theme": "8×8 ガンマ行列の質量項は1次元だけ：A = m ε⊗σ₀⊗σ₁",
+  "topic": "8×8 ガンマ行列の質量項は1次元だけ：A = m ε⊗σ₀⊗σ₁",
+  "statement": {
+   "tex": "$\\varepsilon=i\\sigma_2$ として，$\\gamma_1=\\sigma_0\\otimes\\sigma_1\\otimes\\sigma_3$，$\\gamma_2=\\varepsilon\\otimes\\varepsilon\\otimes\\sigma_3$，$\\gamma_3=\\sigma_0\\otimes\\sigma_3\\otimes\\sigma_3$，$Q=\\varepsilon\\otimes\\sigma_0\\otimes\\sigma_0$，$T=\\sigma_3\\otimes\\varepsilon\\otimes\\sigma_0$ とする．\n\\begin{enumerate}\n\\item $\\gamma_i$ が実対称で $\\{\\gamma_i,\\gamma_j\\}=2\\delta_{ij}$ を満たすこと，$\\{\\gamma_i,T\\}=0$，$[\\gamma_i,Q]=0$ を確かめよ．\n\\item $A$ が実反対称で $\\{A,\\gamma_i\\}=\\{A,T\\}=0$，$[A,Q]=0$ を満たすとき，解の空間の次元と $A$ の形を求めよ．\n\\item $A^2$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 成り立つ　(2) 1次元，$A=m\\,\\varepsilon\\otimes\\sigma_0\\otimes\\sigma_1$　(3) $A^2=-m^2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 28次元の実反対称行列に線形条件を課すと，解は1つの方向だけ．$\\{A,TQ\\}=0$ も自動的に成り立つ．\n\n(3) $\\varepsilon^2=-1$，$\\sigma_1^2=1$．"
+   }
+  ],
+  "idea": {
+   "tex": "対称性が強いと質量項は符号だけで決まり，2つの相に分かれる．原題の一般論を，具体的な行列で解の空間を求めさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "トポロジカル絶縁体",
+   "質量項",
+   "分類空間",
+   "ガンマ行列"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false

@@ -154,6 +154,412 @@
   }
  },
  {
+  "id": "SM-07-024",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 1,
+  "minutes": 25,
+  "theme": "停止確率をもつ跳躍の厳密分布",
+  "topic": "停止確率をもつ跳躍の厳密分布",
+  "statement": {
+   "tex": "結晶中の不純物原子に，ある操作を1回施すごとに，確率 $q$ でその場にとどまり，確率 $1-q$ で正の向きに距離 $X$ だけ移動する．$X$ は平均 $a$ の指数分布 $p(X)=a^{-1}e^{-X/a}$（$X\\ge0$）に従い，各回は独立である．\n\\begin{enumerate}\n\\item 1回の操作での変位 $x$ の平均と分散を $q,a$ で表せ．\n\\item $q=1/3$ のとき，2回の操作後の総変位 $d$ の確率分布を厳密に（デルタ関数部分も含めて）書き，$d>a$ となる確率を求めよ．\n\\item $n$ 回後に一度も動いていない確率と，中心極限定理によるガウス近似が与える「$d\\le0$」の確率を，$q=1/3$，$n=36$ で比較し，ガウス近似の限界を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\langle x\\rangle=(1-q)a$，$\\mathrm{Var}(x)=(1-q^2)a^2$．　(2) $p(d)=\\frac19\\delta(d)+\\frac49\\frac{e^{-d/a}}{a}+\\frac49\\frac{d\\,e^{-d/a}}{a^2}$，$P(d>a)=\\frac{4}{3e}\\approx0.491$．　(3) 厳密には $3^{-36}\\approx6.7\\times10^{-18}$，ガウス近似では $\\Phi(-24/\\sqrt{32})\\approx1.1\\times10^{-5}$；裾は中心極限定理では再現できない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\langle x\\rangle=(1-q)\\langle X\\rangle=(1-q)a$，$\\langle x^2\\rangle=(1-q)\\langle X^2\\rangle=2(1-q)a^2$．よって $\\mathrm{Var}=2(1-q)a^2-(1-q)^2a^2=(1-q)(1+q)a^2=(1-q^2)a^2$．\n\n(2) 2回のうち実際に動いた回数 $k$ は二項分布：$P(k=0)=q^2=1/9$，$P(k=1)=2q(1-q)=4/9$，$P(k=2)=(1-q)^2=4/9$．$k$ 個の独立な指数変数の和はガンマ分布 $\\frac{d^{k-1}e^{-d/a}}{(k-1)!a^k}$ なので\n\\[ p(d)=\\frac19\\delta(d)+\\frac49\\frac{e^{-d/a}}{a}+\\frac49\\frac{d\\,e^{-d/a}}{a^2}. \\]\n$\\int_a^\\infty\\frac{e^{-d/a}}{a}dd=e^{-1}$，$\\int_a^\\infty\\frac{de^{-d/a}}{a^2}dd=2e^{-1}$ より\n\\[ P(d>a)=\\frac49e^{-1}+\\frac49\\cdot2e^{-1}=\\frac{4}{3e}\\approx0.491. \\]\n\n(3) 一度も動かない確率は $q^n=3^{-36}\\approx6.7\\times10^{-18}$．一方ガウス近似では平均 $n(1-q)a=24a$，分散 $n(1-q^2)a^2=32a^2$ で，$P(d\\le0)\\approx\\Phi(-24/\\sqrt{32})=\\Phi(-4.24)\\approx1.1\\times10^{-5}$．ガウス近似は分布の中心付近（平均から標準偏差の数倍以内）では良いが，$d=0$ のデルタ関数や $d<0$ に確率を与えるなど，裾では桁違いに誤る．"
+   }
+  ],
+  "idea": {
+   "tex": "デルタ関数つきの混合分布を独立に重ねると，二項分布×ガンマ分布で厳密に書け，中心極限定理の近似が裾で破綻する様子が定量的に分かる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "確率分布",
+   "デルタ関数",
+   "ガンマ分布",
+   "中心極限定理",
+   "ランダムウォーク"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-025",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 1,
+  "minutes": 20,
+  "theme": "ミスフォールド状態が平衡で多数派になる条件",
+  "topic": "ミスフォールド状態が平衡で多数派になる条件",
+  "statement": {
+   "tex": "エンタルピー $-\\nu$（$0<\\nu<\\varepsilon$）のミスフォールド状態が $N_m$ 個ある．\n\\begin{enumerate}\n\\item 平衡の比 $p_F/p_M$ を求めよ．\n\\item $\\varepsilon=315$，$\\nu=310$ kJ/mol，$N_m=10^4$，$T=310$ K の値を求めよ．\n\\item 正しく折りたたまれた状態が多数派になる $N_m$ の条件を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{e^{\\beta(\\varepsilon-\\nu)}}{N_m}$　(2) $\\approx7.0\\times10^{-4}$　(3) $N_m<e^{\\beta(\\varepsilon-\\nu)}\\approx7$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $e^{5/(8.314\\times10^{-3}\\times310)}=e^{1.94}=6.96$．\n\n(3) 数が多いミスフォールド状態はエントロピーで勝つ．"
+   }
+  ],
+  "idea": {
+   "tex": "平衡では状態の数の多いミスフォールドが優勢になりうる．原題の数値を変え，多数派となる条件を求めさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ミスフォールド",
+   "平衡分布",
+   "ボルツマン因子"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-026",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 1,
+  "minutes": 20,
+  "theme": "1時間を精度 10⁻³ で測る時計の最小コストと ATP の数",
+  "topic": "1時間を精度 10⁻³ で測る時計の最小コストと ATP の数",
+  "statement": {
+   "tex": "定常な熱力学的力で駆動される時計では $C\\varepsilon^2\\geqq2$（$k_BT$ 単位）である．\n\\begin{enumerate}\n\\item 1時間を相対誤差 $\\varepsilon=10^{-3}$ で測る最小コストを求めよ．\n\\item ATP 1分子を $20k_BT$ として，必要な ATP の数を求めよ．\n\\item 刻みの速い時計と遅い時計で下限が変わらない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2\\times10^6k_BT$　(2) $10^5$ 個　(3) 下限は精度だけで決まり，刻みの数に依存しない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $C\\geqq2/\\varepsilon^2$．\n\n(3) 速い時計は1刻みの誤差が大きくてよいが，刻みが多く総コストは同じ下限．"
+   }
+  ],
+  "idea": {
+   "tex": "精度を10倍にするにはコストが100倍必要である．原題の $\\varepsilon=10^{-2}$ を $10^{-3}$ にして比較させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱力学的不確定性関係",
+   "コスト",
+   "ATP",
+   "精度"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-027",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 1,
+  "minutes": 20,
+  "theme": "3サイトの環の上の偏ったランダムウォーク：一様な定常分布と流れ",
+  "topic": "3サイトの環の上の偏ったランダムウォーク：一様な定常分布と流れ",
+  "statement": {
+   "tex": "3つのサイトが環をなし，各ステップで確率 $p$ で時計回り，$q=1-p$ で反時計回りに移る．\n\\begin{enumerate}\n\\item 遷移行列を書き，定常分布を求めよ．\n\\item 詳細つり合いが成り立つ条件を求めよ．\n\\item 定常状態での1ステップあたりの正味の流れを求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 定常分布は一様 $\\frac13$（行列は二重確率的）　(2) $p=q=\\frac12$　(3) $\\frac{p-q}3$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\frac13p=\\frac13q$．$p\\neq q$ では一様でも流れのある非平衡定常状態．"
+   }
+  ],
+  "idea": {
+   "tex": "定常でも詳細つり合いが破れると循環する流れが残る．原題の直線の3サイトを環に変えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $p$：1/2 ; $q$：1/2\n(3) (p-q)/3"
+  },
+  "methods": [],
+  "tags": [
+   "マルコフ連鎖",
+   "定常分布",
+   "詳細つり合い",
+   "確率の流れ"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-028",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 1,
+  "minutes": 20,
+  "theme": "±1 と ±2 の跳躍があるランダムウォークの拡散係数",
+  "topic": "±1 と ±2 の跳躍があるランダムウォークの拡散係数",
+  "statement": {
+   "tex": "$\\dot p_n=a_1(p_{n-1}+p_{n+1}-2p_n)+a_2(p_{n-2}+p_{n+2}-2p_n)$ とする．\n\\begin{enumerate}\n\\item $\\langle n\\rangle$ と $\\langle n^2\\rangle$ の時間変化を求めよ．\n\\item 拡散係数 $D$（$\\langle n^2\\rangle=2Dt$）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\langle n\\rangle=0$，$\\langle n^2\\rangle=2(a_1+4a_2)t$　(2) $D=a_1+4a_2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $n^2$ を掛けて和：跳躍の2乗の平均と率の積．"
+   }
+  ],
+  "idea": {
+   "tex": "拡散係数は跳躍の2次のモーメントで決まる．原題の最近接の跳躍に，2つ先への跳躍を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ランダムウォーク",
+   "マスター方程式",
+   "拡散係数",
+   "モーメント"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-029",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 1,
+  "minutes": 20,
+  "theme": "拡散する調和振動子の分散が平衡値の 90% に達する時間",
+  "topic": "拡散する調和振動子の分散が平衡値の 90% に達する時間",
+  "statement": {
+   "tex": "$\\partial_tp=D\\partial_x^2p+\\gamma\\partial_x(xp)$（$\\gamma=D\\beta m\\omega^2$）の解は平均 $x_0e^{-\\gamma t}$，分散 $\\alpha(t)$ のガウス分布である．\n\\begin{enumerate}\n\\item $\\alpha(t)$ を求めよ．\n\\item 平衡の分散が等分配則と一致することを確かめよ．\n\\item 分散が平衡値の 90\\% に達する時間を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\alpha=\\frac D\\gamma(1-e^{-2\\gamma t})$　(2) $\\frac D\\gamma=\\frac1{\\beta m\\omega^2}$　(3) $t=\\frac{\\ln10}{2\\gamma}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dot\\alpha=2D-2\\gamma\\alpha$．"
+   }
+  ],
+  "idea": {
+   "tex": "分散は平均の2倍の速さで緩和する．原題の導出に，緩和時間の評価を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $\\alpha$：(D/γ)(1-e^(-2γt))\n(2) 記述\n(3) $t$：log(10)/(2γ)"
+  },
+  "methods": [],
+  "tags": [
+   "オルンシュタイン＝ウーレンベック過程",
+   "フォッカー＝プランク方程式",
+   "緩和"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-030",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 1,
+  "minutes": 20,
+  "theme": "重力のもとで壁の上に沈降するコロイドの平衡分布",
+  "topic": "重力のもとで壁の上に沈降するコロイドの平衡分布",
+  "statement": {
+   "tex": "$x\\geqq0$ で一定の力 $F<0$（壁に向かう）を受けて拡散する粒子（$x=0$ は反射壁）を考える．\n\\begin{enumerate}\n\\item フォッカー＝プランク方程式と，壁での境界条件を書け．\n\\item 平衡分布を求め，平均の高さを求めよ．\n\\item 浮力を引いた重さ $10^{-14}$ N の粒子の $300$ K での平均の高さを求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\partial_tp=D\\partial_x^2p-\\frac{DF}{k_BT}\\partial_xp$；壁で流れ $0$　(2) $p\\propto e^{-\\beta|F|x}$，$\\langle x\\rangle=\\frac{k_BT}{|F|}$　(3) $\\approx0.41$ $\\mu$m"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $4.14\\times10^{-21}/10^{-14}$．"
+   }
+  ],
+  "idea": {
+   "tex": "一定の力のもとの拡散は，壁があると沈降平衡になる．原題の無限区間を半無限にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "沈降平衡",
+   "ボルツマン分布",
+   "反射壁",
+   "フォッカー＝プランク方程式"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-031",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 1,
+  "minutes": 15,
+  "theme": "ガウス変数の特性関数：⟨eᵃˣ⟩ と ⟨cos kx⟩",
+  "topic": "ガウス変数の特性関数：⟨eᵃˣ⟩ と ⟨cos kx⟩",
+  "statement": {
+   "tex": "$x$ は平均 $0$，分散 $g$ のガウス変数とする．\n\\begin{enumerate}\n\\item $\\langle e^{ax}\\rangle$ を求め，$\\langle x^{2n}\\rangle=(2n-1)!!\\,g^n$ を導け．\n\\item $\\langle\\cos kx\\rangle$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $e^{a^2g/2}$　(2) $e^{-k^2g/2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $a^{2n}$ の係数を比べる．"
+   }
+  ],
+  "idea": {
+   "tex": "ガウス変数のモーメントは母関数で一度に求まる．原題に特性関数を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) e^(a^2g/2)\n(2) e^(-k^2g/2)"
+  },
+  "methods": [],
+  "tags": [
+   "ガウス分布",
+   "モーメント",
+   "特性関数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "SM-07-004",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -498,6 +904,1225 @@
   ],
   "provenance": {
    "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-032",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 2,
+  "minutes": 25,
+  "theme": "脱離を伴うランダム堆積の分布",
+  "topic": "脱離を伴うランダム堆積の分布",
+  "statement": {
+   "tex": "基板上の各吸着サイトに，原子が単位時間あたり率 $d$ でランダムに（ポアソン過程として）降ってきて積もる．さらに積もった各原子は互いに独立に率 $\\gamma$ で表面から脱離する．各サイトは独立とし，時刻 $t=0$ で基板は空とする．\n\\begin{enumerate}\n\\item サイトの原子数が $m$ である確率 $p_m(t)$ の満たすマスター方程式を書き，その解が平均 $\\lambda(t)=\\dfrac{d}{\\gamma}\\left(1-e^{-\\gamma t}\\right)$ のポアソン分布であることを示せ．\n\\item 時刻 $t$ で原子に全く覆われていないサイトの割合と，膜厚（原子数）の分散を求めよ．$t\\to\\infty$ の値も答えよ．\n\\item 脱離がない場合（$\\gamma=0$）と比べて，長時間での膜厚の相対ゆらぎ（標準偏差/平均）はどう振る舞うか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dot p_m=d(p_{m-1}-p_m)+\\gamma[(m+1)p_{m+1}-mp_m]$，解はポアソン分布（解説参照） (2) 被覆されていない割合 $e^{-\\lambda(t)}$，分散 $\\lambda(t)$；$t\\to\\infty$ で $e^{-d/\\gamma}$，$d/\\gamma$ (3) $\\gamma>0$ では $\\sqrt{\\gamma/d}$ に収束し一定，$\\gamma=0$ では $1/\\sqrt{dt}\\to0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 堆積で $m-1\\to m$（率 $d$），脱離で $m+1\\to m$（率 $(m+1)\\gamma$）の流入，$m$ からの流出（率 $d+m\\gamma$）を考えて\n\\[ \\frac{dp_m}{dt}=d\\,(p_{m-1}-p_m)+\\gamma\\left[(m+1)p_{m+1}-mp_m\\right],\\qquad p_{-1}\\equiv0 . \\]\n母関数 $G(z,t)=\\sum_m p_mz^m$ を導入すると\n\\[ \\partial_tG=d(z-1)G-\\gamma(z-1)\\partial_zG . \\]\n$G=e^{\\lambda(t)(z-1)}$ を代入すると $\\dot\\lambda(z-1)G=d(z-1)G-\\gamma\\lambda(z-1)G$，すなわち $\\dot\\lambda=d-\\gamma\\lambda$ が成り立てばよい．初期条件 $\\lambda(0)=0$（$G=1$，空の基板）から $\\lambda=\\frac d\\gamma(1-e^{-\\gamma t})$．$G=e^{\\lambda(z-1)}$ は平均 $\\lambda$ のポアソン分布の母関数である．\n\n(2) 覆われていない割合 $p_0=e^{-\\lambda(t)}$．ポアソン分布の分散は平均に等しく $\\lambda(t)$．$t\\to\\infty$ で $\\lambda\\to d/\\gamma$ なので $p_0\\to e^{-d/\\gamma}$，分散 $\\to d/\\gamma$．脱離がある限り，いつまでも一定割合の裸のサイトが残る．\n\n(3) 相対ゆらぎは $1/\\sqrt{\\lambda}$．$\\gamma>0$ では $\\sqrt{\\gamma/d}$ に収束して一定値にとどまり，膜は平滑にならない．$\\gamma=0$ では $\\lambda=dt$ で $1/\\sqrt{dt}\\to0$（ただし分散 $dt$ 自体は増え続ける）．"
+   }
+  ],
+  "idea": {
+   "tex": "流入がポアソン的で各粒子が独立に消える過程（移入–死滅過程）では，分布は常にポアソン分布で，平均だけが緩和方程式に従う．母関数で一発で示せる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ポアソン分布",
+   "マスター方程式",
+   "母関数",
+   "ランダム堆積",
+   "確率過程"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-033",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 2,
+  "minutes": 25,
+  "theme": "離散化Langevin方程式と揺動散逸",
+  "topic": "離散化Langevin方程式と揺動散逸",
+  "statement": {
+   "tex": "質量 $M$ の重い粒子が温度 $T$（$k_B=1$）の熱浴中を1次元で運動する．数値計算で速度を時間刻み $\\Delta t$ ごとに\n\\[ V_{n+1}=(1-a)V_n+b\\,\\xi_n \\qquad (0<a<1,\\ b>0) \\]\nと更新する．$\\xi_n$ は互いに独立で平均 $0$，分散 $1$ のGauss乱数である．\n\\begin{enumerate}\n\\item $n\\to\\infty$ での $V_n$ の分布の分散 $\\sigma^2_\\infty$ を $a,b$ で表せ．\n\\item 摩擦係数 $\\nu$ と拡散係数 $D$ をもつ連続極限の Fokker--Planck 方程式 $\\partial_t f=\\nu\\partial_v(vf)+D\\partial_v^2 f$ に対応させるため $a=\\nu\\Delta t$，$b^2=2D\\Delta t$ とする．$\\Delta t\\to0$ で定常分布が温度 $T$ のMaxwell分布になるための $D$ を求めよ．さらに，その $D$ のまま有限の $a$ で計算すると，得られる定常分布の「有効温度」$T_{\\rm eff}$ は $T$ の何倍になるか．$a=0.3$ の値も示せ．また有限の $a$ で厳密に温度 $T$ を再現する $b$ を求めよ．\n\\item 連続極限で初速度 $v_0$ が確定した状態から出発したとき，$\\langle v^2\\rangle(t)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\sigma^2_\\infty=b^2/[a(2-a)]$．　(2) $D=\\nu T/M$；$T_{\\rm eff}=T/(1-a/2)$，$a=0.3$ で $1.18T$；厳密には $b^2=(T/M)\\,a(2-a)$．　(3) $\\langle v^2\\rangle=T/M+(v_0^2-T/M)e^{-2\\nu t}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $V_n$ と $\\xi_n$ は独立なので $\\mathrm{Var}(V_{n+1})=(1-a)^2\\mathrm{Var}(V_n)+b^2$．定常値は $\\sigma^2=(1-a)^2\\sigma^2+b^2$ より\n\\[ \\sigma^2_\\infty=\\frac{b^2}{1-(1-a)^2}=\\frac{b^2}{a(2-a)}. \\]\n平均は $(1-a)^n\\to0$．線形写像とGauss雑音なので定常分布はGauss分布．\n\\item 連続極限の定常解は $\\nu vf+D\\partial_vf=0$ より $f\\propto\\exp(-\\nu v^2/2D)$．Maxwell分布 $\\exp(-Mv^2/2T)$ と一致するには $D=\\nu T/M$（揺動散逸関係）．\nこの $D$ で $b^2=2a\\,T/M$ とすると (1) より\n\\[ \\sigma^2_\\infty=\\frac{2aT/M}{a(2-a)}=\\frac{T/M}{1-a/2},\\qquad T_{\\rm eff}=\\frac{T}{1-a/2}. \\]\n$a=0.3$ で $T_{\\rm eff}=T/0.85=1.176T$（約18\\%高温）．離散化誤差で系が加熱される．厳密に $\\sigma^2_\\infty=T/M$ とするには $b^2=(T/M)a(2-a)$．\n\\item Fokker--Planck方程式に $v^2$ を掛けて積分し部分積分すると\n\\[ \\frac{d\\langle v^2\\rangle}{dt}=-2\\nu\\langle v^2\\rangle+2D=-2\\nu\\left(\\langle v^2\\rangle-\\frac TM\\right). \\]\n初期値 $v_0^2$ で解いて $\\langle v^2\\rangle=T/M+(v_0^2-T/M)e^{-2\\nu t}$．緩和時間は $1/(2\\nu)$．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "Fokker–Planck方程式の抵抗項と拡散項の比が揺動散逸関係で決まることを，離散化した確率更新則の定常分散から導き，有限刻みによる有効温度のずれを求める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Fokker-Planck方程式",
+   "Langevin方程式",
+   "揺動散逸定理",
+   "Ornstein-Uhlenbeck過程",
+   "数値計算"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-034",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 2,
+  "minutes": 25,
+  "theme": "一定の外力を受けるブラウン粒子の速度のフォッカー＝プランク方程式",
+  "topic": "一定の外力を受けるブラウン粒子の速度のフォッカー＝プランク方程式",
+  "statement": {
+   "tex": "質量 $m$ の粒子の速度の分布が $\\partial_tP=\\partial_v\\left[\\left(\\gamma v-\\frac Fm\\right)P+a\\,\\partial_vP\\right]$ に従う（一定の外力 $F$）．\n\\begin{enumerate}\n\\item 定常分布が温度 $T$ のマクスウェル分布（平均がずれたもの）になる $a$ を求めよ．\n\\item $v(0)=v_0$ として $\\langle v(t)\\rangle$ と分散 $\\sigma_v^2(t)$ を求めよ．\n\\item 終端速度と移動度 $\\mu=v_\\infty/F$ を求め，アインシュタインの関係 $D=\\mu k_BT$（$D=a/\\gamma^2$）を確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $a=\\dfrac{\\gamma k_BT}m$　(2) $\\langle v\\rangle=v_\\infty+(v_0-v_\\infty)e^{-\\gamma t}$，$\\sigma_v^2=\\dfrac{k_BT}m(1-e^{-2\\gamma t})$　(3) $v_\\infty=\\dfrac F{m\\gamma}$，$\\mu=\\dfrac1{m\\gamma}$，$D=\\dfrac{k_BT}{m\\gamma}=\\mu k_BT$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 定常で流れ $0$：$P\\propto\\exp\\left[-\\frac{\\gamma}{2a}\\left(v-\\frac F{m\\gamma}\\right)^2\\right]$．分散 $a/\\gamma=k_BT/m$．\n\n(2) $v$ と $v^2$ を掛けて積分：$\\dot{\\langle v\\rangle}=-\\gamma\\langle v\\rangle+F/m$，$\\dot\\sigma_v^2=-2\\gamma\\sigma_v^2+2a$．\n\n(3) 位置の拡散係数は $D=\\int_0^\\infty\\langle\\delta v(t)\\delta v(0)\\rangle dt=\\frac{k_BT}m\\cdot\\frac1\\gamma$．"
+   }
+  ],
+  "idea": {
+   "tex": "外力による平均のずれと熱ゆらぎの大きさが，摩擦係数を通して結ばれる（揺動散逸関係）．原題の外力のない場合に，一定の外力と移動度を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "フォッカー＝プランク方程式",
+   "オルンシュタイン＝ウーレンベック過程",
+   "揺動散逸関係",
+   "モーメント方程式"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-035",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 2,
+  "minutes": 30,
+  "theme": "冪的な跳躍確率 |n|^{-α} のランダムウォークがふつうの拡散になる条件",
+  "topic": "冪的な跳躍確率 |n|^{-α} のランダムウォークがふつうの拡散になる条件",
+  "statement": {
+   "tex": "格子間隔 $a$ の1次元格子で，時間 $\\tau$ ごとに $n\\neq0$ 格子だけ跳ぶ．跳躍確率は $p(n)=C|n|^{-\\alpha}$（左右対称）とする．\n\\begin{enumerate}\n\\item 規格化できる $\\alpha$ の範囲と $C$ を $\\zeta$ 関数で表せ．\n\\item $\\langle n^2\\rangle$ が有限になる条件を求め，$\\alpha=5$ のとき拡散係数 $D=\\frac{a^2\\langle n^2\\rangle}{2\\tau}$ を求めよ．\n\\item $p(n)=Cq^{|n|}$（$0<q<1$）の場合の $C$ と $\\langle n^2\\rangle$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\alpha>1$，$C=\\dfrac1{2\\zeta(\\alpha)}$　(2) $\\alpha>3$；$D=\\dfrac{\\zeta(3)}{\\zeta(5)}\\dfrac{a^2}{2\\tau}\\approx0.580\\dfrac{a^2}{\\tau}$　(3) $C=\\dfrac{1-q}{2q}$，$\\langle n^2\\rangle=\\dfrac{1+q}{(1-q)^2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\sum_{n\\neq0}|n|^{-\\alpha}=2\\zeta(\\alpha)$．\n\n(2) $\\sum n^2|n|^{-\\alpha}=2\\zeta(\\alpha-2)$．$\\alpha\\leqq3$ では発散し，中心極限定理が使えずレヴィ飛行になる．\n\n(3) $\\sum_{n\\geqq1}n^2q^n=\\frac{q(1+q)}{(1-q)^3}$．"
+   }
+  ],
+  "idea": {
+   "tex": "跳躍の分布の裾が重いと，分散が発散して拡散の法則が破れる．原題の4つの場合を，境界の指数と具体的な拡散係数の計算にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) α>1 ; $C$：1/(2ζα)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ランダムウォーク",
+   "レヴィ飛行",
+   "拡散係数",
+   "ゼータ関数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-036",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 2,
+  "minutes": 30,
+  "theme": "断片化がないとプリオンの線維は指数関数的に増えない",
+  "topic": "断片化がないとプリオンの線維は指数関数的に増えない",
+  "statement": {
+   "tex": "線維の数 $P$ と総質量 $M$ は $\\dot P=k_-M-3k_-P+k_nm^2$，$\\dot M=2k_+mP-2k_-P+2k_nm^2$ に従う（$m$ は単量体濃度）．\n\\begin{enumerate}\n\\item 断片化がない（$k_-=0$）とき，$m\\approx M_{\\rm tot}$ として $P(t)$，$M(t)$ を求めよ．\n\\item $k_->0$ では短時間で $\\ddot P=\\kappa^2P+\\cdots$ となることを示し，$\\kappa$ を求めよ．\n\\item 断片化が病気の進行にとって本質的である理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P=k_nM_{\\rm tot}^2t$，$M=2k_nM_{\\rm tot}^2t+k_+k_nM_{\\rm tot}^3t^2$（多項式的）　(2) $\\kappa=\\sqrt{2k_+k_-M_{\\rm tot}}$　(3) 断片化で線維の端が増え，成長が自己触媒的（指数関数的）になる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dot P=k_nM_{\\rm tot}^2$ を積分し，$\\dot M=2k_+M_{\\rm tot}P+2k_nM_{\\rm tot}^2$．\n\n(2) $\\dot P\\approx k_-M+k_nM_{\\rm tot}^2$ を微分し $\\dot M$ を代入：$\\ddot P=2k_+k_-M_{\\rm tot}P+\\cdots$．\n\n(3) 端が成長点なので，線維を切ると成長点が増える．"
+   }
+  ],
+  "idea": {
+   "tex": "断片化が指数関数的な増殖の源である．原題のモーメント方程式の導出に，断片化のない場合との比較を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "プリオン",
+   "アミロイド",
+   "モーメント方程式",
+   "断片化"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-037",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 2,
+  "minutes": 25,
+  "theme": "感染した線維の種を入れると潜伏期がなくなる",
+  "topic": "感染した線維の種を入れると潜伏期がなくなる",
+  "statement": {
+   "tex": "前問の模型で，初期に $M(0)=10^{-7}$ M，$P(0)=10^{-8}$ M の種を入れる（$M_{\\rm tot}=5.1\\times10^{-6}$ M）．\n\\begin{enumerate}\n\\item 種がないときと比べ，$M$ が $M_{\\rm tot}$ の半分に達する時間を数値的に求めて比べよ．\n\\item 種が潜伏期をなくす理由を，指数成長の初期値の観点から説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 種なし約65年，種あり約1.7年　(2) 初期の線維の数が自発的な核形成でできる量よりはるかに多く，増殖が最初から指数関数の後半から始まる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 差分法で計算（$\\delta t=10^{-3}$ yr）．\n\n(2) 自発的な核形成 $k_nM_{\\rm tot}^2$ はきわめて遅く，潜伏期の大部分はこの待ち時間．"
+   }
+  ],
+  "idea": {
+   "tex": "感染性は核形成の待ち時間を飛ばすことで生じる．原題の観察を，時間の定量的な比較にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "プリオン",
+   "感染",
+   "種まき",
+   "指数成長"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-038",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 2,
+  "minutes": 30,
+  "theme": "2状態の折りたたみ模型の融解温度（ε = 330 kJ/mol）",
+  "topic": "2状態の折りたたみ模型の融解温度（ε = 330 kJ/mol）",
+  "statement": {
+   "tex": "折りたたまれた状態1つ（エンタルピー $-\\varepsilon$）と，ほどけた状態 $N_u$ 個（$0$）がある．$k_u/k_f=e^{-\\beta\\varepsilon}$．\n\\begin{enumerate}\n\\item $p_U(t)$（$p_U(0)=1$）を求めよ．\n\\item 平衡の $p_U^{\\rm eq}$ を求め，融解温度 $T_m$（$p_U=\\frac12$）を求めよ．\n\\item $\\varepsilon=330$ kJ/mol，$N_u=3^{100}$ で $T_m$ と，$310$ K でほどけている割合を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p_U=\\dfrac{N_uk_u+k_fe^{-(k_f+N_uk_u)t}}{k_f+N_uk_u}$　(2) $p_U^{\\rm eq}=\\dfrac{N_ue^{-\\beta\\varepsilon}}{1+N_ue^{-\\beta\\varepsilon}}$，$T_m=\\dfrac{\\varepsilon}{k_B\\ln N_u}$　(3) $361$ K（88℃），$1.3\\times10^{-8}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dot p_U=N_uk_up_F-k_fp_U$．\n\n(2) 詳細つり合い．エンタルピーとエントロピー $k_B\\ln N_u$ のつり合い．\n\n(3) $8.314\\times10^{-3}\\times100\\ln3=0.913$ kJ/mol/K．"
+   }
+  ],
+  "idea": {
+   "tex": "融解はエンタルピーと配置のエントロピーの競合である．原題の数値を変えて，融解温度と折りたたみの安定性を求めさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "タンパク質の折りたたみ",
+   "融解温度",
+   "エントロピー",
+   "ボルツマン分布"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-039",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 2,
+  "minutes": 25,
+  "theme": "2種の分岐過程の平均：成長率が等しい縮退した場合",
+  "topic": "2種の分岐過程の平均：成長率が等しい縮退した場合",
+  "statement": {
+   "tex": "細胞 A は $\\langle m\\rangle'=\\lambda_1\\langle m\\rangle$，変異細胞 B は $\\langle n\\rangle'=\\nu\\langle m\\rangle+\\lambda_2\\langle n\\rangle$ に従う（$\\langle m\\rangle(0)=1$，$\\langle n\\rangle(0)=0$）．\n\\begin{enumerate}\n\\item $\\lambda_1\\neq\\lambda_2$ の解を求めよ．\n\\item $\\lambda_1=\\lambda_2=\\lambda$ の解を求めよ．\n\\item $\\lambda_1<0<\\lambda_2$ のとき，長時間で B が支配的になることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\langle m\\rangle=e^{\\lambda_1t}$，$\\langle n\\rangle=\\dfrac\\nu{\\lambda_1-\\lambda_2}(e^{\\lambda_1t}-e^{\\lambda_2t})$　(2) $\\langle n\\rangle=\\nu te^{\\lambda t}$　(3) $\\langle n\\rangle\\approx\\frac\\nu{\\lambda_2-\\lambda_1}e^{\\lambda_2t}$ が増え，$\\langle m\\rangle\\to0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 定数変化法．\n\n(2) (1) で $\\lambda_2\\to\\lambda_1$ の極限（ロピタル）．\n\n(3) 確認．"
+   }
+  ],
+  "idea": {
+   "tex": "変異による種類の移り変わりは線形の方程式で表され，縮退した場合に $t$ に比例する因子が現れる．原題の一般解に，縮退の場合を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "分岐過程",
+   "腫瘍",
+   "突然変異",
+   "平均場"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-040",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 2,
+  "minutes": 30,
+  "theme": "臨界分岐過程の母関数から分布を求める",
+  "topic": "臨界分岐過程の母関数から分布を求める",
+  "statement": {
+   "tex": "臨界（分裂率＝死亡率 $\\alpha$）の分岐過程の母関数は $B(y,t)=\\dfrac{y+\\alpha t(1-y)}{1+\\alpha t(1-y)}$ である．\n\\begin{enumerate}\n\\item $P_0(t)$ と $n\\geqq1$ の $P_n(t)$ を求めよ．\n\\item 平均と分散を求めよ．\n\\item 生き残った系の平均個体数を求め，絶滅しない系で個体数が増える理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P_0=\\dfrac{\\alpha t}{1+\\alpha t}$，$P_n=\\dfrac{(\\alpha t)^{n-1}}{(1+\\alpha t)^{n+1}}$　(2) 平均 $1$，分散 $2\\alpha t$　(3) $1+\\alpha t$：大部分が絶滅し，残りが大きくなって平均を保つ"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $y$ で展開．\n\n(2) $\\partial_yB|_1=1$，$\\partial_y^2B|_1=2\\alpha t$．\n\n(3) $\\frac1{1-P_0}=1+\\alpha t$．"
+   }
+  ],
+  "idea": {
+   "tex": "臨界分岐過程は平均が一定でも，ほとんどが絶滅し一部が大きく育つ．原題の数値的な逆フーリエ変換を，解析的な分布の導出にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $P_0$：αt/(1+αt) ; $P_n$：(αt)^(n-1)/(1+αt)^(n+1)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "臨界分岐過程",
+   "母関数",
+   "幾何分布",
+   "絶滅"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-041",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 2,
+  "minutes": 30,
+  "theme": "プリオンの自己触媒反応：潜伏期と死亡までの差が用量によらない理由",
+  "topic": "プリオンの自己触媒反応：潜伏期と死亡までの差が用量によらない理由",
+  "statement": {
+   "tex": "$A+B\\xrightarrow{K}2B$，$a+b=\\rho$ 一定とする．\n\\begin{enumerate}\n\\item $\\dot b$ を $b$ だけで書け．\n\\item $b(0)=b_0$ から $b=b_I$ に達する時間 $T_I$ を求めよ．\n\\item $b=b_D$ に達する時間 $T_D$ との差が $b_0$ によらないことを示し，その理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dot b=Kb(\\rho-b)$　(2) $T_I=\\dfrac1{K\\rho}\\ln\\dfrac{b_I(\\rho-b_0)}{b_0(\\rho-b_I)}$　(3) $T_D-T_I=\\dfrac1{K\\rho}\\ln\\dfrac{b_D(\\rho-b_I)}{b_I(\\rho-b_D)}$；同じ軌道を時間だけずらしたものだから"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) ロジスティック方程式の部分分数分解．\n\n(3) 自律系の解は初期値の違いを時間の平行移動で吸収する．"
+   }
+  ],
+  "idea": {
+   "tex": "自己触媒反応では，初期量は開始時刻をずらすだけである．原題の導出を，用量によらない量の発見にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "自己触媒反応",
+   "ロジスティック方程式",
+   "潜伏期",
+   "プリオン"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-042",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 2,
+  "minutes": 30,
+  "theme": "強く活性化された連鎖の定常応答はミカエリス＝メンテン型",
+  "topic": "強く活性化された連鎖の定常応答はミカエリス＝メンテン型",
+  "statement": {
+   "tex": "$\\dot X_i=\\alpha_iX_{i-1}(1-X_i/C_i)-\\beta_iX_i$ の定常状態を考える（$X_0=R$）．\n\\begin{enumerate}\n\\item $X_i$ を $X_{i-1}$ で表し，$X_i>X_{i-1}$（増幅）の条件を求めよ．\n\\item $\\alpha_1=\\alpha_2=1$，$\\beta_1=\\beta_2=0.3$，$C_1=C_2=1$ で $X_1(R)$ と $X_2(R)$ を求めよ．\n\\item $X_2=X_2^{\\max}\\dfrac{R}{K+R}$ の形に書き，$X_2^{\\max}$ と $K$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $X_i=\\dfrac{\\alpha_iX_{i-1}}{\\alpha_iX_{i-1}/C_i+\\beta_i}$；$X_{i-1}<C_i(1-\\beta_i/\\alpha_i)$　(2) $X_1=\\dfrac R{R+0.3}$，$X_2=\\dfrac R{1.3R+0.09}$　(3) $X_2^{\\max}=\\frac1{1.3}\\approx0.77$，$K\\approx0.069$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\frac1{X_2}=\\frac1{C_2}+\\frac{\\beta_2}{\\alpha_2}\\frac1{X_1}=1+0.3\\left(1+\\frac{0.3}R\\right)$．\n\n(3) $K$ は段を重ねると小さくなり，弱い入力でも飽和しやすい．"
+   }
+  ],
+  "idea": {
+   "tex": "強く活性化された連鎖の応答は各段の積み重ねで鋭くなる．原題の一般式を具体的な2段で計算させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $X_1$：R/(R+0.3) ; $X_2$：R/(1.3R+0.09)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "信号伝達",
+   "ミカエリス＝メンテン",
+   "増幅",
+   "キナーゼ"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-043",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 2,
+  "minutes": 25,
+  "theme": "3次元のゲル中の細菌の走化性：餌が消える前に届くための走行時間",
+  "topic": "3次元のゲル中の細菌の走化性：餌が消える前に届くための走行時間",
+  "statement": {
+   "tex": "細菌が速さ $v=10$ 体長/s で直進と方向転換を繰りかえし，3次元のゲル中を広がる．栄養は 100 体長先にあり，半減期 2 分で分解する．\n\\begin{enumerate}\n\\item 栄養の 95\\% が分解するまでの時間を求めよ．\n\\item 3次元のランダムウォークで有効拡散係数 $D=\\frac{v\\delta}6$（$\\delta=v\\tau$）として，その時間内に $\\sqrt{\\langle R^2\\rangle}=100$ 体長に届くための $\\tau$，$\\delta$，$D$ の最小値を求めよ．\n\\item まっすぐ泳げば何秒で届くか．ランダムウォークの意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2\\log_220$ 分 $\\approx519$ s　(2) $D\\geqq3.2$ 体長$^2$/s，$\\tau\\geqq0.19$ s，$\\delta\\geqq1.9$ 体長　(3) 10 s；方向がわからないので広く探索するが，距離の2乗に比例して時間がかかる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $2^{-t/T_{1/2}}=0.05$．\n\n(2) $6Dt=100^2$：$D=\\frac{10^4}{6\\times519}$，$\\tau=\\frac{6D}{v^2}$．"
+   }
+  ],
+  "idea": {
+   "tex": "走化性の探索はランダムウォークの拡散で見積もれる．原題の2次元・半減期1分を，3次元・2分に変えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "走化性",
+   "ランダムウォーク",
+   "有効拡散係数",
+   "半減期"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-044",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 2,
+  "minutes": 25,
+  "theme": "光ピンセットの粒子の平均2乗変位と緩和時間",
+  "topic": "光ピンセットの粒子の平均2乗変位と緩和時間",
+  "statement": {
+   "tex": "半径 $0.5$ $\\mu$m のビーズが水（$\\eta=10^{-3}$ Pa s）中でばね定数 $k=0.05$ pN/nm のトラップにある（$k_BT=4.1$ pN nm）．\n\\begin{enumerate}\n\\item ボルツマン分布から $\\langle x^2\\rangle$ と根平均2乗変位を求めよ．\n\\item 過減衰のランジュバン方程式から緩和時間 $\\tau=\\gamma/k$（$\\gamma=6\\pi\\eta a$）を求めよ．\n\\item 時間差 $t$ の平均2乗変位 $\\langle[x(t)-x(0)]^2\\rangle$ を求め，短時間と長時間の振る舞いを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac{k_BT}k=82$ nm$^2$，$9.1$ nm　(2) $\\tau\\approx1.9\\times10^{-4}$ s　(3) $\\frac{2k_BT}k(1-e^{-t/\\tau})$：$t\\ll\\tau$ で $2Dt$（自由拡散），$t\\gg\\tau$ で $2k_BT/k$ に飽和"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\gamma=9.4\\times10^{-6}$ pN s/nm．\n\n(3) 相関 $\\langle x(t)x(0)\\rangle=\\frac{k_BT}ke^{-t/\\tau}$．"
+   }
+  ],
+  "idea": {
+   "tex": "閉じこめられた拡散は短時間では自由，長時間では飽和する．原題の静的な分布に，時間依存の平均2乗変位を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "光ピンセット",
+   "等分配則",
+   "オルンシュタイン＝ウーレンベック過程",
+   "平均2乗変位"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-045",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 2,
+  "minutes": 30,
+  "theme": "4サイトの鎖の平均初到達時間 (3a² + 2ab + b²)/a³",
+  "topic": "4サイトの鎖の平均初到達時間 (3a² + 2ab + b²)/a³",
+  "statement": {
+   "tex": "サイト $A_1,\\ldots,A_4$ の鎖で，前へ率 $a$，後ろへ率 $b$（$A_1$ からは前のみ）で移り，$A_4$ で吸収される．\n\\begin{enumerate}\n\\item $A_1$ からの平均初到達時間を求めよ．\n\\item 3サイトの場合 $\\frac{2a+b}{a^2}$ と比べ，$b=0$ と $b\\gg a$ の極限を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{3a^2+2ab+b^2}{a^3}$　(2) $b=0$ で $3/a$；$b\\gg a$ で $b^2/a^3$（後戻りで指数的に長くなる）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\tau_1=\\frac1a+\\tau_2$，$\\tau_2=\\frac{1+a\\tau_3+b\\tau_1}{a+b}$，$\\tau_3=\\frac{1+b\\tau_2}{a+b}$（SymPy で確認）．"
+   }
+  ],
+  "idea": {
+   "tex": "初到達時間は後ろ向き方程式の連立で求まる．原題の3サイトを4サイトにした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) (3a^2+2ab+b^2)/a^3\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "平均初到達時間",
+   "後ろ向き方程式",
+   "鎖"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-046",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 2,
+  "minutes": 25,
+  "theme": "フーリエ変換で解く OU 過程：特性関数から平均と分散",
+  "topic": "フーリエ変換で解く OU 過程：特性関数から平均と分散",
+  "statement": {
+   "tex": "$\\tilde p(k,t)=\\int e^{-ikx}p\\,dx$ は $\\partial_t\\tilde p=-Dk^2\\tilde p-\\gamma k\\partial_k\\tilde p$ に従う．\n\\begin{enumerate}\n\\item 特性曲線 $k(t)=k_0e^{\\gamma t}$ に沿って解き，$\\tilde p=\\exp[-ikx_0e^{-\\gamma t}-\\frac{Dk^2}{2\\gamma}(1-e^{-2\\gamma t})]$ を示せ．\n\\item 対数の展開から平均と分散を読みとれ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 特性曲線法　(2) 平均 $x_0e^{-\\gamma t}$，分散 $\\frac D\\gamma(1-e^{-2\\gamma t})$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\ln\\tilde p=-ik\\mu-\\frac{k^2}2\\sigma^2$．"
+   }
+  ],
+  "idea": {
+   "tex": "1次の偏微分方程式は特性曲線法で解け，ガウス性が直接わかる．原題の手順を特性関数の読みとりにまとめた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "特性関数",
+   "フーリエ変換",
+   "特性曲線法"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-047",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 2,
+  "minutes": 30,
+  "theme": "ランジュバン粒子の速度相関と平均2乗変位（弾道から拡散へ）",
+  "topic": "ランジュバン粒子の速度相関と平均2乗変位（弾道から拡散へ）",
+  "statement": {
+   "tex": "$m\\dot v=-\\zeta v+f$，$\\langle f(t)f(t')\\rangle=g\\delta(t-t')$，$\\gamma=\\zeta/m$ とする．\n\\begin{enumerate}\n\\item 平衡で $g=2\\zeta k_BT$ を示せ．\n\\item 平衡での $\\langle v(t)v(0)\\rangle$ を求めよ．\n\\item 平均2乗変位を求め，短時間と長時間の振る舞いを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\langle v^2\\rangle=\\frac g{2\\zeta m}=\\frac{k_BT}m$　(2) $\\frac{k_BT}me^{-\\gamma|t|}$　(3) $2D\\left[t-\\frac{1-e^{-\\gamma t}}\\gamma\\right]$（$D=k_BT/\\zeta$）：短時間 $\\frac{k_BT}mt^2$，長時間 $2Dt$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $\\langle\\Delta x^2\\rangle=2\\int_0^t(t-s)C(s)ds$．"
+   }
+  ],
+  "idea": {
+   "tex": "慣性の時間尺度より短いと弾道的，長いと拡散的になる．原題の一定の力の場合から，ゆらぎの部分を取り出した．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ランジュバン方程式",
+   "速度自己相関",
+   "平均2乗変位",
+   "揺動散逸定理"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-048",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 2,
+  "minutes": 25,
+  "theme": "白色雑音を指数関数で重みづけた積分もガウス変数",
+  "topic": "白色雑音を指数関数で重みづけた積分もガウス変数",
+  "statement": {
+   "tex": "$A(t)=\\int_0^te^{-\\gamma(t-\\tau)}f(\\tau)d\\tau$（$\\langle ff\\rangle=g\\delta$）を考える．\n\\begin{enumerate}\n\\item $A$ がガウス変数である理由を述べよ．\n\\item 分散を求めよ．\n\\item $v(0)=0$ の粒子の $t$ での速度分布を書け．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) ガウス変数の線形結合　(2) $\\frac g{2\\gamma}(1-e^{-2\\gamma t})$　(3) $v=A/m$ で分散 $\\frac{k_BT}m(1-e^{-2\\gamma t})$ のガウス分布"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $g\\int_0^te^{-2\\gamma(t-\\tau)}d\\tau$．"
+   }
+  ],
+  "idea": {
+   "tex": "白色雑音の線形汎関数はガウス的である．原題の単純な積分を，指数の重みつきにした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) (g/(2γ))(1-e^(-2γt))\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "白色雑音",
+   "ガウス過程",
+   "分散"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-049",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 2,
+  "minutes": 30,
+  "theme": "構造因子 S(0) = ρk_BTχ_T とランダウ＝プラチェク比 γ − 1",
+  "topic": "構造因子 S(0) = ρk_BTχ_T とランダウ＝プラチェク比 γ − 1",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 理想気体で $S(k\\to0)=\\rho k_BT\\chi_T$ を計算せよ．\n\\item 臨界点で $S(0)$ がどうなるか述べよ．\n\\item ランダウ＝プラチェク比 $\\gamma-1$ を，単原子理想気体と2原子理想気体で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\chi_T=\\frac1P$ で $S(0)=1$　(2) $\\chi_T\\to\\infty$ で発散（臨界タンパク光）　(3) $\\frac23$，$\\frac25$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) 中央のレイリー線とブリルアン線の強度比．"
+   }
+  ],
+  "idea": {
+   "tex": "密度ゆらぎは熱力学量で決まり，光散乱で測れる．原題の導出の結果を，具体的な系で評価させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "構造因子",
+   "圧縮率",
+   "光散乱",
+   "ランダウ＝プラチェク比"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-050",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 2,
+  "minutes": 25,
+  "theme": "自由粒子の自己中間散乱関数 F_s = exp(−k²k_BT t²/2M)",
+  "topic": "自由粒子の自己中間散乱関数 F_s = exp(−k²k_BT t²/2M)",
+  "statement": {
+   "tex": "$F_s(k,t)=\\langle e^{-ik[z(t)-z(0)]}\\rangle$ を考える．\n\\begin{enumerate}\n\\item 自由粒子では $z(t)-z(0)=v_zt$ として $F_s$ を求めよ．\n\\item 短時間展開の係数 $\\omega_0^2$ を求めよ．\n\\item 拡散する粒子の長時間の $F_s$ と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\exp\\left(-\\frac{k^2k_BT}{2M}t^2\\right)$　(2) $\\omega_0^2=\\frac{k^2k_BT}M$　(3) $e^{-Dk^2t}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) マクスウェル分布で平均．"
+   }
+  ],
+  "idea": {
+   "tex": "散乱関数は短時間で弾道的，長時間で拡散的な形になる．原題の一般の展開を，自由粒子で具体的に計算させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) e^(-Dk^2t)"
+  },
+  "methods": [],
+  "tags": [
+   "中間散乱関数",
+   "自由粒子",
+   "ガウス近似"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-051",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 2,
+  "minutes": 25,
+  "theme": "オルンシュタイン＝ウーレンベック過程の平均2乗変位：t = 1/γ で 0.736 D/γ",
+  "topic": "オルンシュタイン＝ウーレンベック過程の平均2乗変位：t = 1/γ で 0.736 D/γ",
+  "statement": {
+   "tex": "$\\dot V=-\\gamma V+\\xi(t)$，$\\langle\\xi\\xi\\rangle=2\\gamma\\frac TM\\delta$ の粒子（$V(0)$ は熱平衡）を考え，$D=\\frac T{M\\gamma}$ とする．\n\\begin{enumerate}\n\\item $\\langle(X(t)-X(0))^2\\rangle=2D\\left(t-\\frac{1-e^{-\\gamma t}}\\gamma\\right)$ を示せ．\n\\item 短時間と長時間の極限を述べよ．\n\\item $t=1/\\gamma$ の値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\langle V(t)V(0)\\rangle=\\frac TMe^{-\\gamma|t|}$ を2回積分　(2) $\\frac TMt^2$（弾道的），$2Dt$（拡散的）　(3) $\\frac{2D}{e\\gamma}\\approx0.736D/\\gamma$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\int_0^t\\int_0^tC(t_1-t_2)$．"
+   }
+  ],
+  "idea": {
+   "tex": "慣性のあるブラウン運動は弾道から拡散へ移る．原題のフォッカー＝プランクの議論を，変位の計算にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ブラウン運動",
+   "ランジュバン方程式",
+   "平均2乗変位",
+   "フォッカー＝プランク方程式"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-052",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 2,
+  "minutes": 25,
+  "theme": "正則グラフ上の SIS 模型の平均場：閾値 λ_c = 1/k，指数 β = 1，δ = 2",
+  "topic": "正則グラフ上の SIS 模型の平均場：閾値 λ_c = 1/k，指数 β = 1，δ = 2",
+  "statement": {
+   "tex": "次数 $k$ の正則グラフの SIS 模型を平均場で $\\dot x=\\lambda kx(1-x)-x+p(1-x)$ とする（$x$ は感染者の割合，$p$ は自発感染率）．\n\\begin{enumerate}\n\\item $p=0$ の定常解と閾値 $\\lambda_c$ を求めよ．\n\\item $x^*\\propto(\\lambda-\\lambda_c)^\\beta$ の $\\beta$ を求めよ．\n\\item $\\lambda=\\lambda_c$ で $x^*\\propto p^{1/\\delta}$ の $\\delta$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $x^*=1-\\frac1{\\lambda k}$，$\\lambda_c=\\frac1k$　(2) $\\beta=1$　(3) $\\delta=2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $-\\lambda_ckx^2+p\\approx0$．"
+   }
+  ],
+  "idea": {
+   "tex": "伝染の閾値は連続相転移と同じ構造をもつ．原題の閾値つきの模型を，基本の SIS にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $\\beta$：1\n(3) $\\delta$：2"
+  },
+  "methods": [],
+  "tags": [
+   "感染症模型",
+   "相転移",
+   "平均場近似",
+   "臨界指数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-053",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 2,
+  "minutes": 25,
+  "theme": "偏りのある酔歩の破産問題：+10 に届く確率 (2/3)¹⁰ と，−10 より先に +10 に届く確率",
+  "topic": "偏りのある酔歩の破産問題：+10 に届く確率 (2/3)¹⁰ と，−10 より先に +10 に届く確率",
+  "statement": {
+   "tex": "右に $p=0.4$，左に $q=0.6$ で進む酔歩が原点から出発する．\n\\begin{enumerate}\n\\item いつか $+10$ に届く確率を求めよ．\n\\item $-10$ に届く前に $+10$ に届く確率を求めよ．\n\\item 2つの値がほぼ等しい理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(p/q)^{10}=0.0173$　(2) $\\frac{(q/p)^{10}-1}{(q/p)^{20}-1}=0.0170$　(3) 左への偏りで，$-10$ に先に届く経路の寄与が小さい"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $P_n=(p/q)^n$ は $P_n=pP_{n+1}+qP_{n-1}$ の有界な解．"
+   }
+  ],
+  "idea": {
+   "tex": "吸収壁の有無で確率がどう変わるかを比べる．原題に有限の吸収壁を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "酔歩",
+   "破産問題",
+   "吸収壁"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-054",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ペランの実験：半径 0.5 μm の粒子の 60 秒の平均2乗変位 5.0×10⁻¹¹ m² から N_A = 6.2×10²³",
+  "topic": "ペランの実験：半径 0.5 μm の粒子の 60 秒の平均2乗変位 5.0×10⁻¹¹ m² から N_A = 6.2×10²³",
+  "statement": {
+   "tex": "水（$\\eta=1.0\\times10^{-3}$ Pa s，$T=293$ K）中の半径 $a=0.5\\ \\mu$m の球を考える．\n\\begin{enumerate}\n\\item $D=\\frac{RT}{N_A6\\pi\\eta a}$ を述べよ．\n\\item 1次元で $\\Delta t=60$ s の平均2乗変位が $5.0\\times10^{-11}$ m$^2$ のとき $N_A$ を求めよ．\n\\item 真の $N_A$ での rms 変位を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) アインシュタイン＝ストークスの関係　(2) $6.2\\times10^{23}$　(3) $7.2\\ \\mu$m"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $N_A=\\frac{2RT\\Delta t}{6\\pi\\eta a\\langle\\Delta x^2\\rangle}$．"
+   }
+  ],
+  "idea": {
+   "tex": "ブラウン運動から分子の数を数えられる．原題のヒストグラムの読み取りを数値問題にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 6.2*10^23\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ブラウン運動",
+   "アインシュタインの関係式",
+   "アボガドロ数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-055",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 2,
+  "minutes": 25,
+  "theme": "1次元のラン＆タンブル運動：D_eff = u₀²δ₀/2 + D と弾道から拡散への移行",
+  "topic": "1次元のラン＆タンブル運動：D_eff = u₀²δ₀/2 + D と弾道から拡散への移行",
+  "statement": {
+   "tex": "微生物が速さ $u_0$ で走り，時間 $\\delta_0$ ごとに向きをランダムに選び直す（1次元）．熱拡散係数を $D$ とする．\n\\begin{enumerate}\n\\item 長時間の有効拡散係数を求めよ．\n\\item $u_0=20\\ \\mu$m/s，$\\delta_0=1$ s，$D=0.4\\ \\mu$m$^2$/s の値を比べよ．\n\\item 平均2乗変位の短・中・長時間のべきを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $D+\\frac{u_0^2\\delta_0}2$　(2) 能動的な寄与 $200\\ \\mu$m$^2$/s が熱拡散の500倍　(3) $t^1$（熱拡散），$t^2$（弾道），$t^1$（有効拡散）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 各区間の変位 $\\pm u_0\\delta_0$ の酔歩．"
+   }
+  ],
+  "idea": {
+   "tex": "能動的な運動は熱拡散よりはるかに大きな拡散を生む．原題の定性的な問いを定量化した．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "アクティブマター",
+   "ラン＆タンブル",
+   "有効拡散係数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
    "origin": "derived",
    "rights": "unverified"
   },
@@ -874,6 +2499,1544 @@
   }
  },
  {
+  "id": "SM-07-056",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 3,
+  "minutes": 30,
+  "theme": "リセット付き3次元拡散の定常分布",
+  "topic": "リセット付き3次元拡散の定常分布",
+  "statement": {
+   "tex": "原点にある巣から出発し，拡散係数 $D$ の3次元ブラウン運動で餌を探す動物を考える．1回の探索の継続時間 $t$ は確率密度 $\\tau^{-1}e^{-t/\\tau}$ の指数分布に従い，探索が終わると瞬時に巣へ戻ってすぐ次の探索に出る（帰巣と滞在の時間は無視する）．\n\\begin{enumerate}\n\\item 時刻 $t$ に巣から位置 $\\boldsymbol r$ にいる確率密度 $P(\\boldsymbol r,t)$（1回の探索内，出発から時間 $t$ 後）を書け．\n\\item $\\tau$ より十分長い時間がたった後，任意の瞬間に動物が位置 $\\boldsymbol r$ にいる確率密度 $\\rho(\\boldsymbol r)$ を，探索の経過時間 $t$ の分布を用いて求め，$r=|\\boldsymbol r|$ の初等関数で閉じた形に表せ．\n\\item $\\rho$ を用いて $\\langle r^2\\rangle$ を求め，探索1回の終了時点での $\\langle r^2\\rangle$ と比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P=(4\\pi Dt)^{-3/2}e^{-r^2/4Dt}$ (2) $\\rho(\\boldsymbol r)=\\dfrac{e^{-r/\\sqrt{D\\tau}}}{4\\pi D\\tau\\,r}$ (3) $\\langle r^2\\rangle=6D\\tau$．探索終了時点の値も $6D\\tau$ で等しい．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 3次元の拡散方程式の基本解 $P(\\boldsymbol r,t)=(4\\pi Dt)^{-3/2}\\exp[-r^2/(4Dt)]$．\n\n(2) 探索が指数分布でリセットされる定常過程では，ある瞬間における「現在の探索の経過時間」$t$ の分布もまた $\\tau^{-1}e^{-t/\\tau}$ である（指数分布の無記憶性；過去へさかのぼったリセットまでの時間も率 $1/\\tau$ のポアソン過程の待ち時間）．よって\n\\[ \\rho(\\boldsymbol r)=\\int_0^\\infty\\frac{dt}{\\tau}e^{-t/\\tau}(4\\pi Dt)^{-3/2}e^{-r^2/4Dt}. \\]\n公式 $\\int_0^\\infty t^{-3/2}e^{-\\alpha t-\\beta/t}dt=\\sqrt{\\pi/\\beta}\\,e^{-2\\sqrt{\\alpha\\beta}}$ に $\\alpha=1/\\tau$，$\\beta=r^2/4D$ を代入すると\n\\[ \\rho=\\frac{1}{\\tau(4\\pi D)^{3/2}}\\cdot\\frac{2\\sqrt{\\pi D}}{r}e^{-r/\\sqrt{D\\tau}}=\\frac{e^{-r/\\sqrt{D\\tau}}}{4\\pi D\\tau\\,r}. \\]\n（同じ結果は $D\\nabla^2\\rho-\\rho/\\tau=-\\delta^3(\\boldsymbol r)/\\tau$ の湯川型の解としても得られる．）規格化 $\\int4\\pi r^2\\rho\\,dr=\\frac{1}{D\\tau}\\int_0^\\infty re^{-r/\\sqrt{D\\tau}}dr=1$ も確認できる．\n\n(3) $\\ell=\\sqrt{D\\tau}$ として $\\langle r^2\\rangle=\\frac{1}{\\ell^2}\\int_0^\\infty r^3e^{-r/\\ell}dr=6\\ell^2=6D\\tau$．探索終了時点では $\\langle r^2\\rangle=\\int\\frac{dt}{\\tau}e^{-t/\\tau}6Dt=6D\\tau$ で同じ．経過時間の分布が終了時間の分布と同じ（無記憶性）ことの反映である．"
+   }
+  ],
+  "idea": {
+   "tex": "指数分布のリセットでは任意の瞬間の経過時間も同じ指数分布になり，ガウス分布のラプラス変換が3次元では湯川型 $e^{-r/\\ell}/r$ に正確に積分できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ランダムウォーク",
+   "拡散",
+   "確率リセット",
+   "ラプラス変換",
+   "定常分布"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-057",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 3,
+  "minutes": 35,
+  "theme": "減衰する共振器のマスター方程式の解",
+  "topic": "減衰する共振器のマスター方程式の解",
+  "statement": {
+   "tex": "光子の漏れ率 $\\Gamma$ の単一モード共振器の密度行列は，回転系で\n\\[ \\dot\\rho=\\Gamma\\left(a\\rho a^\\dagger-\\tfrac12a^\\dagger a\\rho-\\tfrac12\\rho a^\\dagger a\\right) \\]\nに従う．\n\\begin{enumerate}\n\\item $\\langle a\\rangle$ と $\\langle a^\\dagger a\\rangle$ の時間発展を求めよ．初期状態がコヒーレント状態 $|\\alpha_0\\rangle$ なら，常に純粋なコヒーレント状態 $|\\alpha_0e^{-\\Gamma t/2}\\rangle$ のままであることを示せ．\n\\item 初期状態がフォック状態 $|n\\rangle$ のとき，時刻 $t$ での光子数分布 $P_k(t)$ を求めよ．\n\\item 初期状態が猫状態 $\\mathcal N(|\\alpha\\rangle+|-\\alpha\\rangle)$（$\\alpha$ 実数）のとき，時刻 $t$ の状態は $|\\pm\\beta\\rangle$（$\\beta=\\alpha e^{-\\Gamma t/2}$）の混合と干渉項からなる．干渉項の係数が $\\exp[-2\\alpha^2(1-e^{-\\Gamma t})]$ 倍に減ることを示し，$\\Gamma t\\ll1$ での減衰率を求めよ．$\\alpha=2$ での減衰率は光子数の減衰率の何倍か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\langle a\\rangle=\\langle a\\rangle_0e^{-\\Gamma t/2}$，$\\langle n\\rangle=\\langle n\\rangle_0e^{-\\Gamma t}$；証明（解説参照）\n(2) $P_k=\\binom nk\\eta^k(1-\\eta)^{n-k}$，$\\eta=e^{-\\Gamma t}$\n(3) 証明（解説参照）．減衰率 $2\\alpha^2\\Gamma$；$\\alpha=2$ で $8$ 倍"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\frac{d}{dt}\\langle A\\rangle=\\Gamma\\langle a^\\dagger Aa-\\frac12\\{a^\\dagger a,A\\}\\rangle$．$A=a$：$a^\\dagger aa-\\frac12(a^\\dagger aa+aa^\\dagger a)=\\frac12[a^\\dagger,a]a=-\\frac12a$ より $\\langle a\\rangle\\propto e^{-\\Gamma t/2}$．$A=a^\\dagger a$：$a^\\dagger a^\\dagger aa-a^\\dagger aa^\\dagger a=-a^\\dagger a$ より $\\langle n\\rangle\\propto e^{-\\Gamma t}$．\n$\\rho=|\\beta(t)\\rangle\\langle\\beta(t)|$，$\\beta=\\alpha_0e^{-\\Gamma t/2}$ を試す．まず$a\\rho a^\\dagger=|\\beta|^2\\rho$，$a^\\dagger a\\rho=\\beta a^\\dagger\\rho$，$\\rho a^\\dagger a=\\beta^*\\rho a$ なので右辺 $=\\Gamma(|\\beta|^2\\rho-\\frac12\\beta a^\\dagger\\rho-\\frac12\\beta^*\\rho a)$．左辺は $\\frac{d}{dt}(|\\beta\\rangle\\langle\\beta|)$ で，$|\\beta\\rangle=e^{-|\\beta|^2/2}e^{\\beta a^\\dagger}|0\\rangle$ を微分して $\\frac{d}{dt}|\\beta\\rangle=(\\dot\\beta a^\\dagger-\\frac12\\frac{d|\\beta|^2}{dt})|\\beta\\rangle=-\\frac\\Gamma2(\\beta a^\\dagger-|\\beta|^2)|\\beta\\rangle$．よって左辺 $=-\\frac\\Gamma2(\\beta a^\\dagger\\rho+\\beta^*\\rho a)+\\Gamma|\\beta|^2\\rho$ で右辺と一致する．したがって純粋状態のまま振幅だけが減衰する（コヒーレント状態は消滅演算子の固有状態であり，光子が漏れても状態が変わらないため）．\n\n(2) 各光子は独立に確率 $\\eta=e^{-\\Gamma t}$ で残る（$\\langle n\\rangle$ の式と，ビームスプリッタ模型の等価性）．よって二項分布 $P_k=\\binom nk\\eta^k(1-\\eta)^{n-k}$．$\\langle n\\rangle=n\\eta$，分散 $n\\eta(1-\\eta)$ で，初期にゼロだった光子数ゆらぎが途中で最大 $n/4$ になり，最後は真空に戻る．\n\n(3) 減衰はビームスプリッタ（透過振幅 $\\sqrt\\eta$）で環境の真空モードに光を逃がすことと等価で，$|\\alpha\\rangle|0\\rangle_E\\to|\\sqrt\\eta\\alpha\\rangle|\\sqrt{1-\\eta}\\,\\alpha\\rangle_E$．猫状態 $\\mathcal N(|\\alpha\\rangle+|-\\alpha\\rangle)$ では\n\\[ \\rho(t)=\\mathcal N^2\\left(|\\beta\\rangle\\langle\\beta|+|-\\beta\\rangle\\langle-\\beta|+c\\,|\\beta\\rangle\\langle-\\beta|+c\\,|-\\beta\\rangle\\langle\\beta|\\right), \\]\n$c=\\langle-\\gamma|\\gamma\\rangle_E$，$\\gamma=\\sqrt{1-\\eta}\\,\\alpha$．$\\langle-\\gamma|\\gamma\\rangle=e^{-2\\gamma^2}$ より $c=\\exp[-2\\alpha^2(1-e^{-\\Gamma t})]$．$\\Gamma t\\ll1$ で $c\\simeq e^{-2\\alpha^2\\Gamma t}$，減衰率 $2\\alpha^2\\Gamma$．光子数（$\\propto e^{-\\Gamma t}$）の減衰率 $\\Gamma$ の $2\\alpha^2$ 倍で，$\\alpha=2$ では 8 倍．巨視的に異なる重ね合わせほど，最初の1光子が漏れるだけで「どちらの成分か」の情報が環境に渡るため，干渉が急速に失われる．\n（パリティ $\\langle(-1)^n\\rangle=\\mathcal N^2(2e^{-2\\beta^2}+2c)$ を通じて $c$ は測定可能である．）"
+   }
+  ],
+  "idea": {
+   "tex": "減衰共振器ではコヒーレント状態は純粋なまま縮み，フォック状態は二項分布に，猫状態の干渉項は 2α²Γ の速さで消える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "マスター方程式",
+   "リンドブラッド",
+   "共振器減衰",
+   "コヒーレント状態",
+   "猫状態",
+   "デコヒーレンス"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-058",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 3,
+  "minutes": 30,
+  "theme": "線形出生死亡過程の分散と絶滅確率",
+  "topic": "線形出生死亡過程の分散と絶滅確率",
+  "statement": {
+   "tex": "個体数 $n$ の集団で，各個体が独立に速度 $\\alpha$ で分裂（$n\\to n+1$）し，速度 $\\beta$ で死ぬ（$n\\to n-1$）とする（$\\alpha>\\beta$）．初期個体数を $n_0$ とする．\n\\begin{enumerate}\n\\item 平均 $\\langle n\\rangle(t)$ と分散 $V(t)$ を求めよ．\n\\item 最終的に絶滅する確率 $q$ を求めよ．\n\\item 2つの株 A（$\\alpha=2,\\beta=1$）と B（$\\alpha=1.5,\\beta=0.5$）を $n_0=1$ から育てる（単位 $\\mathrm{h^{-1}}$）．平均の増え方が同じであることを確かめ，$t=1\\ \\mathrm h$ での分散と，絶滅確率を比較せよ．集団の記述に $\\alpha-\\beta$ だけで十分か答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\langle n\\rangle=n_0e^{(\\alpha-\\beta)t}$，$V=n_0\\dfrac{\\alpha+\\beta}{\\alpha-\\beta}e^{(\\alpha-\\beta)t}\\bigl(e^{(\\alpha-\\beta)t}-1\\bigr)$．　(2) $q=(\\beta/\\alpha)^{n_0}$．　(3) 平均はどちらも $e^{t}$．$V$：A $3e(e-1)\\approx14.0$，B $2e(e-1)\\approx9.34$．絶滅確率 A $1/2$，B $1/3$．$\\alpha-\\beta$ だけでは不十分．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 出生 $f_n=\\alpha n$，死亡 $g_n=\\beta n$ のマスター方程式から\n\\[\\frac{d\\langle n\\rangle}{dt}=\\langle f_n-g_n\\rangle=(\\alpha-\\beta)\\langle n\\rangle,\\quad \\frac{d\\langle n^2\\rangle}{dt}=2\\langle n(f_n-g_n)\\rangle+\\langle f_n+g_n\\rangle=2(\\alpha-\\beta)\\langle n^2\\rangle+(\\alpha+\\beta)\\langle n\\rangle.\\]\n$r=\\alpha-\\beta$ として $\\langle n\\rangle=n_0e^{rt}$．$V=\\langle n^2\\rangle-\\langle n\\rangle^2$ は $\\dot V=2rV+(\\alpha+\\beta)n_0e^{rt}$，$V(0)=0$ を満たすので\n\\[V(t)=n_0\\frac{\\alpha+\\beta}{r}e^{rt}(e^{rt}-1).\\]\n\n(2) 1個体の系統が絶滅する確率を $q_1$ とする．最初の事象は確率 $\\frac\\alpha{\\alpha+\\beta}$ で分裂（以後独立な2系統），$\\frac\\beta{\\alpha+\\beta}$ で死亡なので $q_1=\\frac{\\alpha}{\\alpha+\\beta}q_1^2+\\frac\\beta{\\alpha+\\beta}$．根は $1$ と $\\beta/\\alpha$ で，$\\alpha>\\beta$ では小さい方 $q_1=\\beta/\\alpha$ が正しい（ランダムウォークの破産問題の $N\\to\\infty$ 極限と同じ）．各系統は独立なので $q=(\\beta/\\alpha)^{n_0}$．\n\n(3) 両株とも $r=1$ で $\\langle n\\rangle=e^t$．$t=1$：A は $V=3e(e-1)\\approx14.01$，B は $V=2e(e-1)\\approx9.34$．絶滅確率は A $1/2$，B $1/3$．平均だけは $\\alpha-\\beta$ で決まるが，ゆらぎ（$\\alpha+\\beta$ に比例）と絶滅確率（$\\beta/\\alpha$）は別の組み合わせに依存するので，$\\alpha$ と $\\beta$ の両方が必要である．代謝回転が速い（$\\alpha+\\beta$ が大きい）株ほど，同じ純増殖率でもゆらぎが大きく絶滅しやすい．"
+   }
+  ],
+  "idea": {
+   "tex": "線形出生死亡過程の平均は純増殖率だけで決まるが，分散は $\\alpha+\\beta$，絶滅確率は $\\beta/\\alpha$ で決まり，同じ平均成長でも運命が異なる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "出生死亡過程",
+   "分枝過程",
+   "絶滅確率",
+   "モーメント方程式",
+   "集団動態"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-059",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 3,
+  "minutes": 30,
+  "theme": "偏りのある酔歩の原点再訪回数",
+  "topic": "偏りのある酔歩の原点再訪回数",
+  "statement": {
+   "tex": "1次元格子上の酔歩を考える．各ステップで粒子は確率 $p$ で $+L$，確率 $q=1-p$ で $-L$ だけ独立に移動する．時刻 $0$ に原点にいるとし，$N$ ステップ後の位置を $X$ とする．\n\\begin{enumerate}\n\\item 1ステップの変位の特性関数 $\\tilde P(k)=\\langle e^{-ikx}\\rangle$ を求め，$N$ ステップ後に原点にいる確率 $u_N=\\mathrm{Prob}(X=0\\,|\\,N)$ を $\\tilde P(k)$ の積分として表し，それを評価して $u_{2n}$ を求めよ（$u_{2n+1}=0$）．\n\\item 時刻 $0$ を含めた原点訪問回数の期待値 $\\displaystyle \\mathcal N=\\sum_{N=0}^{\\infty}u_N$ を $p\\neq q$ のとき $p,q$ で表せ．$p\\to 1/2$ でどうなるか．\n\\item 原点を出発した粒子が，いつか再び原点に戻ってくる確率 $R$ を求めよ．$p=0.7$ のときの値も答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\tilde P(k)=pe^{-ikL}+qe^{ikL}$，$u_N=\\int_{-\\pi}^{\\pi}\\frac{d\\theta}{2\\pi}\\,(pe^{-i\\theta}+qe^{i\\theta})^N$（$\\theta=kL$），$u_{2n}=\\binom{2n}{n}(pq)^n$．　(2) $\\mathcal N=1/|p-q|$．$p\\to1/2$ で発散．　(3) $R=1-|p-q|$．$p=0.7$ で $R=0.6$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\tilde P(k)=pe^{-ikL}+qe^{ikL}$．$N$ ステップの変位は独立な変位の和なので特性関数は $\\tilde P(k)^N$ であり，$X$ は $L$ の整数倍の値しか取らないから，逆変換は1周期分の積分で\n\\[ \\mathrm{Prob}(X=jL\\,|\\,N)=\\int_{-\\pi}^{\\pi}\\frac{d\\theta}{2\\pi}\\,e^{ij\\theta}\\,(pe^{-i\\theta}+qe^{i\\theta})^N,\\qquad \\theta=kL. \\]\n$j=0$ として二項展開 $(pe^{-i\\theta}+qe^{i\\theta})^N=\\sum_{r}\\binom{N}{r}p^r q^{N-r}e^{i(N-2r)\\theta}$ を代入すると，$\\theta$ 積分は $N=2r$ の項だけを残す．よって $u_{2n}=\\binom{2n}{n}p^nq^n$，奇数 $N$ では $0$．\n(2) 母関数 $\\displaystyle\\sum_{n=0}^\\infty\\binom{2n}{n}x^n=\\frac{1}{\\sqrt{1-4x}}$（$|x|<1/4$）を用いる．$x=pq$ とおくと $1-4pq=(p+q)^2-4pq=(p-q)^2$ なので\n\\[ \\mathcal N=\\sum_n\\binom{2n}{n}(pq)^n=\\frac{1}{|p-q|}. \\]\n$p=q=1/2$ では $x=1/4$ となり級数は発散する（$u_{2n}\\sim 1/\\sqrt{\\pi n}$ で，和が発散）．\n(3) 原点を出発した粒子がいつか戻る確率を $R$ とする．マルコフ性により，原点を訪れるたびに「再び戻る」かどうかは独立に確率 $R$ で決まるので，訪問回数（初回を含む）は幾何分布 $\\mathrm{Prob}(k\\text{ 回})=R^{k-1}(1-R)$ に従い，期待値は $\\mathcal N=1/(1-R)$．したがって\n\\[ R=1-\\frac{1}{\\mathcal N}=1-|p-q|. \\]\n$p=0.7$ で $R=1-0.4=0.6$．$p=1/2$ では $R=1$（再帰的），偏りがあると有限の確率 $|p-q|$ で無限遠へ逃げ去る（過渡的）．"
+   }
+  ],
+  "idea": {
+   "tex": "特性関数の $N$ 乗から原点滞在確率を得て，その和（母関数）が再帰確率と幾何分布で結び付くことを使い，偏りのある酔歩の再帰確率 $1-|p-q|$ を導く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ランダムウォーク",
+   "特性関数",
+   "母関数",
+   "再帰性",
+   "二項分布"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-060",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 3,
+  "minutes": 30,
+  "theme": "偏りのある酔歩と壁際の定常分布",
+  "topic": "偏りのある酔歩と壁際の定常分布",
+  "statement": {
+   "tex": "格子間隔 $a$ の1次元格子上の粒子が，時間 $\\tau$ ごとに確率 $p$ で右へ，確率 $q$ で左へ1サイト跳び，確率 $1-p-q$ でその場にとどまる．\n\\begin{enumerate}\n\\item $N$ ステップ後の変位の平均と分散を求め，連続極限で確率密度 $P(x,t)$ が従う方程式 $\\partial_tP=-v\\,\\partial_xP+D\\,\\partial_x^2P$ の $v$，$D$ を求めよ．\n\\item $p<q$ とし，$x=0$ に反射壁を置く（サイト $0$ から左への跳躍は試みても失敗してその場にとどまる）．(1) の連続方程式を反射境界条件のもとで解いて，定常状態での平均位置 $\\langle x\\rangle_{\\rm cont}$ を求めよ．\n\\item 同じ状況の格子上の定常分布を厳密に求め，平均位置 $\\langle x\\rangle_{\\rm latt}$ を求めよ．$p=0.2$，$q=0.35$ のとき (2)(3) の値を比較し，両者が一致する条件を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 平均 $Na(p-q)$，分散 $Na^2[(p+q)-(p-q)^2]$；$v=a(p-q)/\\tau$，$D=a^2[(p+q)-(p-q)^2]/(2\\tau)$．　(2) $\\langle x\\rangle_{\\rm cont}=D/|v|=\\dfrac{a[(p+q)-(p-q)^2]}{2(q-p)}$．　(3) $\\pi_n\\propto(p/q)^n$，$\\langle x\\rangle_{\\rm latt}=\\dfrac{ap}{q-p}$；$p=0.2,q=0.35$ で $1.758a$ と $1.333a$．$q-p\\ll p$ の極限で一致．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 1ステップの変位 $\\xi\\in\\{a,-a,0\\}$ の平均 $a(p-q)$，2次モーメント $a^2(p+q)$，分散 $a^2[(p+q)-(p-q)^2]$．独立なので $N$ ステップで平均・分散はそれぞれ $N$ 倍．連続極限では平均 $vt$，分散 $2Dt$ のガウス分布に近づき，それはドリフト拡散方程式の解なので $v=a(p-q)/\\tau$，$D=a^2[(p+q)-(p-q)^2]/(2\\tau)$．\n(2) 定常状態では確率流 $J=vP-DP'$ が一定で，反射壁で $J=0$．$P'=(v/D)P$，$v<0$ より $P=\\frac{|v|}{D}e^{-|v|x/D}$（$x\\ge0$）．平均 $D/|v|=\\frac{a[(p+q)-(p-q)^2]}{2(q-p)}$．\n(3) 隣接サイト間の詳細つり合い $p\\pi_n=q\\pi_{n+1}$ が壁を含めて成立する（壁での失敗はサイト $0$ にとどまるだけで流れを生まない）．よって $\\pi_n=(1-r)r^n$，$r=p/q$．平均 $a\\,r/(1-r)=ap/(q-p)$．\n数値：$p=0.2,q=0.35$ で $\\langle x\\rangle_{\\rm cont}=a(0.55-0.0225)/0.3=1.758a$，$\\langle x\\rangle_{\\rm latt}=0.2a/0.15=1.333a$．連続近似は分布が格子間隔に比べて広いとき，すなわち $r=p/q\\to1$（$q-p\\ll p$）で正しく，このとき両者とも $\\simeq ap/(q-p)$ に一致する．偏りが強いと分布の減衰長が $a$ 程度になり連続近似が破れる．"
+   }
+  ],
+  "idea": {
+   "tex": "ドリフト拡散係数を酔歩から導き，反射壁での定常分布を連続近似と格子の厳密解（詳細つり合い）で比べ，連続近似の破れを見る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ランダムウォーク",
+   "拡散方程式",
+   "ドリフト",
+   "Fokker-Planck",
+   "詳細つり合い",
+   "定常分布"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-061",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 3,
+  "minutes": 30,
+  "theme": "偏ったウォークの到達確率と条件付き時間",
+  "topic": "偏ったウォークの到達確率と条件付き時間",
+  "statement": {
+   "tex": "整数格子上の粒子が原点から出発し，各ステップで確率 $q=0.6$ で左へ，確率 $p=0.4$ で右へ1つ動く．\n\\begin{enumerate}\n\\item 粒子がいつか $+n$ に到達する確率 $P_n$ を求め，$n=10$ の値を求めよ．\n\\item 「いつか $+n$ に到達する」という条件のもとでの粒子の運動は，各ステップで右へ確率 $q$，左へ確率 $p$ で動く（偏りが反転した）ランダムウォークと同じ分布に従うことを示せ．\n\\item $+10$ に到達するという条件のもとで，到達までの平均ステップ数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P_n=(p/q)^n$，$P_{10}=(2/3)^{10}\\approx0.0173$ (2) 証明（解説参照） (3) $50$ ステップ"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $+1$ に到達する確率を $P_1$ とする．1歩目で右なら到達，左なら $+1$ に2段上る必要があり，各段は独立かつ同じ確率なので $P_1=p+qP_1^2$．根は $1$ と $p/q$．$p<q$ では $P_1=p/q$（$1$ は不適：左への流れで $x\\to-\\infty$）．よって $P_n=P_1^n=(p/q)^n$，$P_{10}=(2/3)^{10}=0.01734$．\n\\item 位置 $x\\ (<n)$ から $+n$ に到達する確率は $h(x)=(p/q)^{n-x}$．条件付けた遷移確率は\n\\[ \\tilde P(x\\to x+1)=p\\frac{h(x+1)}{h(x)}=p\\cdot\\frac{q}{p}=q,\\qquad \\tilde P(x\\to x-1)=q\\frac{h(x-1)}{h(x)}=q\\cdot\\frac{p}{q}=p. \\]\nこれは位置によらないので，条件付き過程は右 $q$，左 $p$ の一様なランダムウォークである（ドゥーブの $h$ 変換）．\n\\item 条件付き過程は平均速度 $q-p=0.2$ で右へ進む．到達時刻を $\\tau$ とすると，ワルドの等式 $E[\\tau](q-p)=n$ より $E[\\tau]=n/(q-p)=10/0.2=50$ ステップ．すなわち稀に起こる「到達」は，偏りがちょうど逆転したかのように最も効率よく起こる．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "偏ったウォークの到達確率は (p/q)^n．到達で条件付けると h 変換により偏りが反転し，条件付き平均到達時間は n/(q−p) になるという意外な結論．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ランダムウォーク",
+   "到達確率",
+   "ギャンブラーの破産",
+   "h変換",
+   "ワルドの等式"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-062",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 3,
+  "minutes": 35,
+  "theme": "分裂と凝集 A→2A，2A→A：吸収状態のないロジスティック成長",
+  "topic": "分裂と凝集 A→2A，2A→A：吸収状態のないロジスティック成長",
+  "statement": {
+   "tex": "反応 $A\\xrightarrow{\\lambda}2A$ と $2A\\xrightarrow{\\kappa}A$ を考える．分子数 $n$ の確率を $\\rho(n,t)$ とする．\n\\begin{enumerate}\n\\item 遷移率を $n\\to n+1$：$\\lambda n$，$n\\to n-1$：$\\kappa n(n-1)$ としてマスター方程式を書け．\n\\item 平均場（大きい $n$）で $\\mu(t)=\\langle n\\rangle$ の方程式を求め，$n(0)=n_0$ の解と定常値を求めよ．\n\\item 反応 $2A\\to0$（$n\\to n-2$）の場合と比べ，$n=0$ が吸収状態かどうかの違いを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dot\\rho_n=\\lambda(n-1)\\rho_{n-1}+\\kappa(n+1)n\\rho_{n+1}-[\\lambda n+\\kappa n(n-1)]\\rho_n$　(2) $\\dot\\mu=\\lambda\\mu-\\kappa\\mu^2$ で $\\mu(t)=\\dfrac{n^*}{1+(n^*/n_0-1)e^{-\\lambda t}}$，$n^*=\\lambda/\\kappa$　(3) 凝集では $n=1$ から減れないので $0$ に到達しない；$2A\\to0$ では偶奇によって $n=0$ に吸収されうる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 1次のモーメント：$\\dot{\\langle n\\rangle}=\\lambda\\langle n\\rangle-\\kappa\\langle n(n-1)\\rangle\\approx\\lambda n-\\kappa n^2$．ロジスティック方程式を解く．\n\n(3) $n=1$ で凝集の率 $\\kappa\\cdot1\\cdot0=0$．$2A\\to0$ では $n=2\\to0$ で吸収状態に入り，十分長い時間で必ず絶滅する（偶数から始めた場合）．"
+   }
+  ],
+  "idea": {
+   "tex": "確率的な模型では，平均場が同じでも吸収状態の有無で長時間の振る舞いが変わる．原題の対消滅を凝集に変え，その違いを考えさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "マスター方程式",
+   "ロジスティック成長",
+   "系の大きさ展開",
+   "吸収状態"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-063",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 3,
+  "minutes": 35,
+  "theme": "生成消滅過程のポアソン分布と WKB・ガウス近似の裾での誤差",
+  "topic": "生成消滅過程のポアソン分布と WKB・ガウス近似の裾での誤差",
+  "statement": {
+   "tex": "生成率 $q$，個体ごとの消滅率 $\\gamma$ の過程の定常分布はポアソン分布（平均 $\\bar n=q/\\gamma$）である．\n\\begin{enumerate}\n\\item $P_n\\approx e^{-S(n)}$ とおき，スターリングの公式で $S(n)=n\\ln\\frac n{\\bar n}-n+\\bar n$ を示せ．\n\\item $S$ を $\\bar n$ のまわりで2次まで展開し，ガウス近似の分散を求めよ．\n\\item $\\bar n=10$ で $P_0$ の厳密値とガウス近似の値を比べ，ずれの理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明　(2) 分散 $\\bar n$　(3) 厳密 $e^{-10}\\approx4.5\\times10^{-5}$，ガウス $\\frac{e^{-5}}{\\sqrt{20\\pi}}\\approx8.5\\times10^{-4}$（約19倍）；裾 $|n-\\bar n|\\gg\\sqrt{\\bar n}$ では $S$ の3次以上の項が効く"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\ln P_n=n\\ln\\bar n-\\bar n-\\ln n!$．\n\n(2) $S''(\\bar n)=1/\\bar n$．\n\n(3) ガウス近似は $\\sqrt{\\bar n}$ 程度のずれでは正しいが，まれな事象の確率（大偏差）は作用 $S$ 全体で決まる．"
+   }
+  ],
+  "idea": {
+   "tex": "WKB 近似は大偏差の確率を正しく与え，ガウス近似は中心付近だけで正しい．原題の時間依存の WKB を，定常分布の裾の比較にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "WKB近似",
+   "大偏差",
+   "ポアソン分布",
+   "ガウス近似"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-064",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 3,
+  "minutes": 35,
+  "theme": "偏りのあるランダムウォークの母関数とベッセル関数による厳密解",
+  "topic": "偏りのあるランダムウォークの母関数とベッセル関数による厳密解",
+  "statement": {
+   "tex": "1次元格子で右へ率 $r$，左へ率 $l$ で跳ぶ：$\\dot P_j=rP_{j-1}+lP_{j+1}-(r+l)P_j$，$P_j(0)=\\delta_{j0}$．\n\\begin{enumerate}\n\\item 母関数 $F(z,t)=\\sum z^jP_j$ を求めよ．\n\\item $P_j(t)=e^{-(r+l)t}\\left(\\frac rl\\right)^{j/2}I_j(2\\sqrt{rl}\\,t)$ を示せ．\n\\item 平均と分散を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $F=\\exp[(rz+l/z-r-l)t]$　(2) $z=\\sqrt{l/r}\\,w$ とおき $e^{\\frac x2(w+1/w)}=\\sum I_jw^j$ を使う　(3) 平均 $(r-l)t$，分散 $(r+l)t$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dot F=(rz+l/z-r-l)F$．\n\n(2) $rz+l/z=\\sqrt{rl}(w+1/w)$．係数比較で与式（数値で規格化と平均を確認）．\n\n(3) $\\partial_z\\ln F|_{z=1}$ 等から．"
+   }
+  ],
+  "idea": {
+   "tex": "母関数は線形のマスター方程式を一気に解く．原題の対称なランダムウォークを，偏りのある場合に一般化した．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ランダムウォーク",
+   "母関数",
+   "変形ベッセル関数",
+   "マスター方程式"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-065",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 3,
+  "minutes": 35,
+  "theme": "過減衰の場合の経路の合体：リャプノフ指数は常に負",
+  "topic": "過減衰の場合の経路の合体：リャプノフ指数は常に負",
+  "statement": {
+   "tex": "過減衰の粒子が $\\dot x=f(x,t)$ に従い，$\\langle f(x,t)f(x',t')\\rangle=2De^{-(x-x')^2/2\\ell^2}\\delta(t-t')$ とする．\n\\begin{enumerate}\n\\item 近い2粒子の間隔 $\\Delta x$ の方程式を書け．\n\\item $f'=\\partial_xf$ の相関を求め，伊藤の公式で $\\ln\\Delta x$ の平均の増加率（リャプノフ指数）を求めよ．\n\\item 慣性のある場合（原題）と比べた違いを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dot{\\Delta x}=f'(x,t)\\Delta x$　(2) $\\langle f'f'\\rangle=\\frac{2D}{\\ell^2}\\delta(t-t')$；$\\lambda=-\\dfrac D{\\ell^2}$　(3) 過減衰では常に $\\lambda<0$ で必ず合体；慣性があると $\\lambda$ の符号が変わる転移がある"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\partial_x\\partial_{x'}e^{-(x-x')^2/2\\ell^2}|_{x=x'}=1/\\ell^2$．$d\\ln\\Delta x=f'dt-\\frac12\\cdot\\frac{2D}{\\ell^2}dt$．\n\n(3) 慣性では $z=\\Delta v/\\Delta x$ が発散と回帰を繰りかえし，強い雑音で $\\lambda>0$ になる．"
+   }
+  ],
+  "idea": {
+   "tex": "同じ雑音を受ける粒子の経路が合体する現象は，リャプノフ指数の符号で判定できる．原題の慣性のある場合を，計算できる過減衰の場合にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "経路の合体",
+   "リャプノフ指数",
+   "伊藤の公式",
+   "空間相関のある雑音"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-066",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 3,
+  "minutes": 35,
+  "theme": "キネシンのランダムネスとエントロピー生成：熱力学的不確定性関係の確認",
+  "topic": "キネシンのランダムネスとエントロピー生成：熱力学的不確定性関係の確認",
+  "statement": {
+   "tex": "分子モーターが前へ率 $k_+$，後ろへ率 $k_-$ で歩幅 $d$ のステップを踏む．\n\\begin{enumerate}\n\\item 位置の平均と分散の時間変化を求め，速度 $v$ と拡散係数 $D$ を求めよ．\n\\item $k_+=100$ s$^{-1}$，$k_-=5$ s$^{-1}$，$d=8$ nm で $v$，$D$，ランダムネス $r=2D/(vd)$ を求めよ．\n\\item エントロピー生成率 $\\sigma=k_B(k_+-k_-)\\ln(k_+/k_-)$ を求め，$\\dfrac{\\mathrm{Var}(n)}{\\langle n\\rangle^2}\\cdot\\frac{\\sigma t}{k_B}\\geqq2$ を確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\langle n\\rangle=(k_+-k_-)t$，$\\mathrm{Var}=(k_++k_-)t$；$v=(k_+-k_-)d$，$D=\\frac12(k_++k_-)d^2$　(2) $760$ nm/s，$3360$ nm$^2$/s，$r\\approx1.11$　(3) $\\sigma\\approx285k_B$/s；左辺 $\\approx3.31\\geqq2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $n$，$n^2$ を掛けて和．\n\n(3) $\\frac{k_++k_-}{k_+-k_-}\\ln\\frac{k_+}{k_-}=\\frac{105}{95}\\ln20\\approx3.31$．精度を上げるには散逸が必要（TUR）．"
+   }
+  ],
+  "idea": {
+   "tex": "モーターのゆらぎと散逸は熱力学的不確定性関係で結ばれる．原題の平均・分散の計算に，実際の値と TUR を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "分子モーター",
+   "ランダムウォーク",
+   "エントロピー生成",
+   "熱力学的不確定性関係"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-067",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 3,
+  "minutes": 35,
+  "theme": "正方格子の自己回避ウォークを数え上げ，指数 ν を見積もる",
+  "topic": "正方格子の自己回避ウォークを数え上げ，指数 ν を見積もる",
+  "statement": {
+   "tex": "正方格子上の長さ $N$ の自己回避ウォークを考える．\n\\begin{enumerate}\n\\item $N=1,2,3$ のウォークの数 $c_N$ と平均2乗端間距離 $\\langle R^2\\rangle$ を手で求めよ．\n\\item 計算機で $N=12$ まで数え上げると $\\langle R^2\\rangle_{11}=30.02$，$\\langle R^2\\rangle_{12}=34.19$ である．$\\langle R^2\\rangle\\propto N^{2\\nu}$ として $\\nu$ を見積もれ．\n\\item 2次元の厳密値 $\\nu=\\frac34$ およびランダムウォークの $\\nu=\\frac12$ と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $c_N=4,12,36$；$\\langle R^2\\rangle=1,\\frac83,\\frac{41}9$　(2) 隣り合う $N$ の比で $0.70$〜$0.75$（偶奇で振動，平均 $\\approx0.73$）　(3) $\\frac34$ に近く，排除体積で高分子が広がる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $N=2$：直進4本（$R^2=4$），曲がる8本（$R^2=2$）で $\\frac{32}{12}$．$N=3$ も同様に数え上げる（計算機で確認）．\n\n(2) $\\nu\\approx\\frac{\\ln(34.19/30.02)}{2\\ln(12/11)}\\approx0.75$，$N=10,11$ では $0.70$．\n\n(3) フローリー近似 $\\nu=\\frac3{d+2}=\\frac34$ は2次元で厳密値と一致．"
+   }
+  ],
+  "idea": {
+   "tex": "自己回避ウォークの数え上げから臨界指数が見積もれる．原題の数え上げに，指数の推定を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "自己回避ウォーク",
+   "高分子",
+   "フローリー指数",
+   "数え上げ"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-068",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 3,
+  "minutes": 30,
+  "theme": "遮蔽された高分子電解質：フローリー理論で R ∝ N^{3/5}",
+  "topic": "遮蔽された高分子電解質：フローリー理論で R ∝ N^{3/5}",
+  "statement": {
+   "tex": "高分子電解質の自由エネルギーを $\\beta F=\\frac{R^2}{Nb^2}+(\\text{静電項})$ とする．\n\\begin{enumerate}\n\\item 遮蔽がなく静電項が $\\ell_BN^2q^2/R$ のとき，$R$ の $N$ 依存を求めよ．\n\\item デバイ長 $\\kappa^{-1}\\ll R$ では静電相互作用が短距離になり，静電項は $\\dfrac{4\\pi\\ell_Bq^2}{\\kappa^2}\\dfrac{N^2}{R^3}$ となる．$R$ の $N$ 依存を求めよ．\n\\item 2つの場合の違いを物理的に説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R=\\left(\\frac{\\ell_Bq^2b^2}2\\right)^{1/3}N\\propto N$　(2) $R\\propto N^{3/5}$　(3) 遮蔽なしでは長距離の反発で棒状に伸び，遮蔽されると排除体積と同じ形になる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\frac{2R}{Nb^2}=\\frac{\\ell_BN^2q^2}{R^2}$．\n\n(2) $\\frac{2R}{Nb^2}\\propto\\frac{N^2}{R^4}$：$R^5\\propto N^3$．"
+   }
+  ],
+  "idea": {
+   "tex": "静電相互作用の遮蔽が高分子のスケーリングを変える．原題の遮蔽なしの場合に，遮蔽された場合を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "高分子電解質",
+   "フローリー理論",
+   "デバイ遮蔽",
+   "スケーリング"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-069",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 3,
+  "minutes": 35,
+  "theme": "促進拡散：3次元ジャンプが速いときの最適な解離率",
+  "topic": "促進拡散：3次元ジャンプが速いときの最適な解離率",
+  "statement": {
+   "tex": "滑り（係数 $D$）と3次元ジャンプ（時間 $\\tau_j$）を繰りかえして長さ $L$ の DNA 上の標的を探す．解離率を $\\gamma$ とし，1回の滑りで標的を見つける確率を $\\rho=c\\sqrt{2D/\\gamma}/L$ とする．\n\\begin{enumerate}\n\\item 平均探索時間 $\\tau(\\gamma)$ を求めよ．\n\\item $\\tau$ を最小にする $\\gamma^*$ と最小値を求めよ．\n\\item $L=1000$ nm，$D=10^4$ nm$^2$/s，$c=1$ で，$\\tau_j=0.008$ s と $\\tau_j=0.002$ s の $\\gamma^*$ と $\\tau_{\\min}$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\tau=\\dfrac{L}{c\\sqrt{2D/\\gamma}}\\left(\\frac1\\gamma+\\tau_j\\right)$　(2) $\\gamma^*=1/\\tau_j$（DNA 上の時間＝3次元の時間），$\\tau_{\\min}=\\dfrac{2L\\sqrt{\\tau_j}}{c\\sqrt{2D}}$　(3) $125$ s$^{-1}$，$1.26$ s；$500$ s$^{-1}$，$0.63$ s"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 1サイクルの平均時間 $\\frac1\\gamma+\\tau_j$，必要な回数 $M=1/\\rho$．\n\n(2) $u=1/\\gamma$ として $\\frac{u+\\tau_j}{\\sqrt u}$ を最小化：$u=\\tau_j$．\n\n(3) $\\sqrt{2D\\tau_j}=12.6$ nm で $\\frac{2\\times0.008\\times1000}{12.6}$．"
+   }
+  ],
+  "idea": {
+   "tex": "1次元と3次元の探索を組み合わせると，どちらか単独より速くなり，最適点では両者に同じ時間をかける．原題の数値シミュレーションを，解析的な最適化にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "促進拡散",
+   "最適化",
+   "探索戦略",
+   "ラック・リプレッサー"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-070",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 3,
+  "minutes": 35,
+  "theme": "プリオンの潜伏期 t_lag と断片化率への依存",
+  "topic": "プリオンの潜伏期 t_lag と断片化率への依存",
+  "statement": {
+   "tex": "短時間の近似で $P=A_1e^{\\kappa t}+A_2e^{-\\kappa t}+A_3$，$\\kappa=\\sqrt{2k_+k_-M_{\\rm tot}}$，$A_1=\\frac12\\left(\\frac{k_nM_{\\rm tot}}{k_+}+\\frac{k_nM_{\\rm tot}^2}\\kappa\\right)$ であり，$M\\approx\\frac{\\kappa A_1}{k_-}e^{\\kappa t}$ となる．\n\\begin{enumerate}\n\\item $M(t_{\\rm lag})=M_{\\rm tot}$ から $t_{\\rm lag}$ を求めよ．\n\\item $k_+=2\\times10^7$ M$^{-1}$yr$^{-1}$，$k_-=7\\times10^{-5}$ yr$^{-1}$，$k_n=10^{-2}$ M$^{-1}$yr$^{-1}$，$M_{\\rm tot}=5\\times10^{-6}$ M で $\\kappa$ と $t_{\\rm lag}$ を求めよ．\n\\item $k_-$ を10倍にすると $t_{\\rm lag}$ はどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $t_{\\rm lag}=\\dfrac1\\kappa\\ln\\dfrac{k_-M_{\\rm tot}}{\\kappa A_1}$　(2) $\\kappa\\approx0.118$ yr$^{-1}$，$t_{\\rm lag}\\approx67$ 年　(3) $\\kappa\\approx0.374$，$t_{\\rm lag}\\approx27$ 年（ほぼ $k_-^{-1/2}$ で短くなる）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 数値で計算．\n\n(3) 頭部の外傷などで断片化が増えると潜伏期が大きく縮む．"
+   }
+  ],
+  "idea": {
+   "tex": "潜伏期は増殖率の逆数で決まり，断片化率に敏感である．原題の数値計算を，パラメータを変えた比較にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "プリオン",
+   "潜伏期",
+   "指数成長",
+   "外傷"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-071",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 3,
+  "minutes": 35,
+  "theme": "メチル化の生成消滅の連鎖で完全適応が起こる条件",
+  "topic": "メチル化の生成消滅の連鎖で完全適応が起こる条件",
+  "statement": {
+   "tex": "受容体のメチル化状態 $m=0,\\ldots,M$ を考える．活性を $a_m(c)$ とし，メチル化の率を $g_m=\\gamma(1-a_m)$，脱メチル化の率を $r_m=\\rho a_m$ とする．\n\\begin{enumerate}\n\\item 定常状態の流れ $J_{m+1,m}=g_mp_m-r_{m+1}p_{m+1}=0$ から，$p_{m+1}=\\nu_mp_m$ の $\\nu_m$ を求めよ．\n\\item $\\sum_{m=0}^{M-1}J_{m+1,m}=0$ から平均活性が $\\bar a=\\dfrac\\gamma{\\gamma+\\rho}+\\dfrac{\\rho\\,p_0a_0-\\gamma\\,p_M(1-a_M)}{\\gamma+\\rho}$ となることを示せ．\n\\item 完全適応（$\\bar a$ が $c$ によらない）となる条件を述べよ．$\\gamma=0.1$，$\\rho=0.2$ s$^{-1}$ のときの適応した活性を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\nu_m=\\dfrac{\\gamma(1-a_m)}{\\rho a_{m+1}}$　(2) 証明　(3) 両端の確率 $p_0$，$p_M$ が $0$ のとき $\\bar a=\\frac\\gamma{\\gamma+\\rho}=\\frac13$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\sum_{m=0}^{M-1}[\\gamma(1-a_m)p_m-\\rho a_{m+1}p_{m+1}]=\\gamma(1-\\bar a)-\\gamma(1-a_M)p_M-\\rho\\bar a+\\rho a_0p_0=0$．\n\n(3) 活性だけでメチル化の率が決まる積分フィードバック．端に分布が溜まると破れる．"
+   }
+  ],
+  "idea": {
+   "tex": "完全適応は，メチル化の率が活性だけに依存する積分フィードバックから生じる．原題の数値計算の前に，適応の条件を式で示させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "走化性",
+   "完全適応",
+   "詳細つり合い",
+   "メチル化"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-072",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 3,
+  "minutes": 35,
+  "theme": "受容体のクラスターでの適応の上限濃度 c*",
+  "topic": "受容体のクラスターでの適応の上限濃度 c*",
+  "statement": {
+   "tex": "$N$ 個の受容体のクラスターで，活性の比が $\\dfrac{p_I}{p_A}=\\exp\\left[-N\\left(\\varepsilon(\\bar m)-\\ln\\frac{1+c/K_I}{1+c/K_A}\\right)\\right]$，$\\varepsilon(m)=\\mu+\\sigma m$（$m=0,\\ldots,8$）とする．\n\\begin{enumerate}\n\\item $N\\to\\infty$ で活性が $0$ か $1$ に近づくことを説明し，メチル化で活性を中間に保てる条件を述べよ．\n\\item 最大メチル化 $m=8$ でも補償できなくなる濃度 $c^*$ の式を求めよ．\n\\item $\\mu=-1$，$\\sigma=0.5$（$k_BT$ 単位），$K_I=20$，$K_A=500$ $\\mu$M で $c^*$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 指数が $N$ 倍され，$\\varepsilon(\\bar m)=\\ln\\frac{1+c/K_I}{1+c/K_A}$ の付近でだけ中間の値をとる；その $\\bar m$ が $[0,8]$ にあること　(2) $\\dfrac{1+c^*/K_I}{1+c^*/K_A}=e^{\\mu+8\\sigma}$　(3) $c^*\\approx1.9\\times10^3$ $\\mu$M"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 下限側は $e^{\\mu}<1\\leqq$ 比 なので常に満たされる．\n\n(3) $1+\\frac c{20}=e^3\\left(1+\\frac c{500}\\right)$：$c=\\frac{e^3-1}{0.05-e^3/500}\\approx1942$．"
+   }
+  ],
+  "idea": {
+   "tex": "クラスターは適応を鋭くするが，メチル化の範囲で補償できる濃度に上限がある．原題の模型を，閾値が明示的に求まる形にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "走化性",
+   "MWC模型",
+   "適応の限界",
+   "受容体クラスター"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-073",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 3,
+  "minutes": 35,
+  "theme": "ブラウン時計の精度とコスト：Cε² = (A/N) coth(A/2N)",
+  "topic": "ブラウン時計の精度とコスト：Cε² = (A/N) coth(A/2N)",
+  "statement": {
+   "tex": "$N$ 状態の環を前へ $k_+$，後ろへ $k_-$ で回る時計を考える（1周で $X$ が $1$ 増える）．1周の自由エネルギー $A$，$C=A\\langle X\\rangle$（$k_BT$ 単位），$\\varepsilon^2=2D/(J^2T)$．\n\\begin{enumerate}\n\\item $J=\\frac{k_+-k_-}N$，$D=\\frac{k_++k_-}{2N^2}$，$\\frac AN=\\ln\\frac{k_+}{k_-}$ から $C\\varepsilon^2=\\frac AN\\coth\\frac A{2N}$ を示せ．\n\\item $C\\varepsilon^2\\geqq\\max(2,A/N)$ を示せ．\n\\item 平衡から遠い場合に $\\varepsilon\\leqq0.05$ を実現する最小の状態数 $N_{\\min}$ を，$\\langle X\\rangle=10$ と $100$ で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $C\\varepsilon^2=\\frac{2DA}J=\\frac AN\\frac{k_++k_-}{k_+-k_-}$　(2) $x\\coth x\\geqq1$ と $\\coth x>1$　(3) $\\varepsilon^2\\geqq\\frac1{N\\langle X\\rangle}$ より $N_{\\min}=40$，$4$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\frac{k_++k_-}{k_+-k_-}=\\coth\\frac{A}{2N}$．\n\n(2) $x=\\frac A{2N}$ で $2x\\coth x\\geqq2$ と $\\geqq2x$．\n\n(3) $C\\varepsilon^2\\geqq A/N$ と $C=A\\langle X\\rangle$．"
+   }
+  ],
+  "idea": {
+   "tex": "時計の精度にはエネルギーと状態数の両方の下限がある．原題の導出に，具体的な最小状態数の計算を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ブラウン時計",
+   "熱力学的不確定性関係",
+   "エントロピー生成",
+   "精度"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-074",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 3,
+  "minutes": 35,
+  "theme": "1種の生死過程の母関数と絶滅確率",
+  "topic": "1種の生死過程の母関数と絶滅確率",
+  "statement": {
+   "tex": "細胞が率 $\\alpha$ で分裂し率 $\\beta$ で死ぬ．1個から始めたときの母関数 $A(x,t)=\\sum x^mP_m(t)$ は後ろ向き方程式 $\\partial_tA=\\alpha A^2+\\beta-(\\alpha+\\beta)A$，$A(x,0)=x$ に従う．\n\\begin{enumerate}\n\\item 固定点を求め，$t\\to\\infty$ の $A(0,t)$（絶滅確率）を求めよ．\n\\item $\\alpha=2\\beta$ の絶滅確率を求めよ．\n\\item 平均 $\\partial_xA|_{x=1}$ の方程式を導け．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $A=1$ と $\\beta/\\alpha$；$\\alpha>\\beta$ で $\\beta/\\alpha$，$\\alpha\\leqq\\beta$ で $1$　(2) $\\frac12$　(3) $\\dot{\\langle m\\rangle}=(\\alpha-\\beta)\\langle m\\rangle$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\alpha A^2-(\\alpha+\\beta)A+\\beta=(\\alpha A-\\beta)(A-1)$．$A(0,t)$ は $0$ から単調に小さい方の固定点へ．\n\n(3) $\\partial_x$ して $x=1$（$A(1,t)=1$）．"
+   }
+  ],
+  "idea": {
+   "tex": "平均が増える場合でも，最初の数個のうちに絶滅する確率がある．原題の2種の方程式の導出を，1種の絶滅確率の計算にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 1/2\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "分岐過程",
+   "母関数",
+   "絶滅確率",
+   "コルモゴロフ後ろ向き方程式"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-075",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 3,
+  "minutes": 30,
+  "theme": "跳ね返りを繰りかえす分子が受容体に捕まる確率",
+  "topic": "跳ね返りを繰りかえす分子が受容体に捕まる確率",
+  "statement": {
+   "tex": "半径 $a$ の細胞の表面から距離 $s$ にある分子が再び細胞に当たる確率は $\\frac a{a+s}$ である．各衝突で受容体に当たる確率を被覆率 $f=\\frac{Ns^2}{4a^2}$ とする．\n\\begin{enumerate}\n\\item ちょうど $n$ 回当たってから逃げる確率と平均回数 $\\bar n$ を求めよ．\n\\item 逃げる確率を $(1-f)^{\\bar n}$ と近似して，捕獲の割合を求めよ．\n\\item 電気的なモデル $\\frac{Ns}{Ns+\\pi a}$ と，$Ns/4a$ が小さい場合に比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P_n=\\left(\\frac a{a+s}\\right)^n\\frac s{a+s}$，$\\bar n=\\frac as$　(2) $1-e^{-Ns/4a}$　(3) どちらも $\\approx\\frac{Ns}{\\pi a}$ と $\\frac{Ns}{4a}$ で，係数が $4/\\pi$ 違うだけ"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $(1-f)^{a/s}\\approx e^{-fa/s}=e^{-Ns/4a}$．"
+   }
+  ],
+  "idea": {
+   "tex": "細胞表面での繰りかえしの衝突が少ない受容体を有効にする．原題の確率モデルを，電気的モデルとの比較にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "確率モデル",
+   "幾何分布",
+   "化学受容",
+   "拡散"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-076",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 3,
+  "minutes": 35,
+  "theme": "表面での2段階捕獲が有利になる吸着エネルギー",
+  "topic": "表面での2段階捕獲が有利になる吸着エネルギー",
+  "statement": {
+   "tex": "表面に吸着した分子が2次元で拡散して受容体に至る．1段階の流れ $J\\approx4NDsc_\\infty$，2段階 $J'\\approx\\dfrac{4\\pi ND_0dc_\\infty e^{E_A/k_BT}}{\\ln(a^2/Ns^2)}$．\n\\begin{enumerate}\n\\item 円環 $s<r<b$（$r=s$ で吸収，$r=b$ で反射）での平均捕獲時間 $\\tau(r)$ を求めよ．\n\\item $J'>J$ となる $E_A$ の条件を求めよ．\n\\item $\\ln(a^2/Ns^2)=10$，$\\pi d/s=1$ とし，$D_0/D=0.1$ と $0.01$ で必要な $E_A$ を eV で求め，水素結合（0.04〜0.22 eV）と比べよ（$k_BT=0.0259$ eV）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\tau=\\dfrac1{2D_0}\\left[b^2\\ln\\dfrac rs-\\dfrac{r^2-s^2}2\\right]$　(2) $e^{E_A/k_BT}>\\dfrac{D\\,s\\ln(a^2/Ns^2)}{\\pi D_0d}$　(3) $0.12$ eV，$0.18$ eV；水素結合の範囲内で実現しうる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\frac1r(r\\tau')'=-\\frac1{D_0}$ から $r\\tau'=\\frac{b^2-r^2}{2D_0}$（$\\tau'(b)=0$），積分して $\\tau(s)=0$．（原文の式は第2項の符号が逆で，$D_0\\nabla^2\\tau=+1$ になってしまう．）\n\n(3) $e^{E/k_BT}>100$ で $4.6k_BT$，$>1000$ で $6.9k_BT$．"
+   }
+  ],
+  "idea": {
+   "tex": "次元を下げた探索は，吸着が十分強ければ有利になる．原題の数値を変えて，必要な結合の強さを比べさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "2段階捕獲",
+   "次元の還元",
+   "吸着エネルギー",
+   "平均捕獲時間"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-077",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 3,
+  "minutes": 35,
+  "theme": "ヘリカーゼと DNA 分岐点の距離の定常分布（硬い壁）",
+  "topic": "ヘリカーゼと DNA 分岐点の距離の定常分布（硬い壁）",
+  "statement": {
+   "tex": "ヘリカーゼ（前 $k_+$，後 $k_-$）と分岐点（開く $\\alpha$，閉じる $\\beta$）の距離 $j\\geqq1$ を考え，$j=0$ は硬い壁（ヘリカーゼが分岐点を越えられない）とする．\n\\begin{enumerate}\n\\item $j\\to j+1$ の率と $j+1\\to j$ の率を挙げ，定常で $P_{j+1}=cP_j$，$c=\\dfrac{\\alpha+k_-}{\\beta+k_+}$ となることを示せ．\n\\item $P_j$ を規格化し，平均距離 $\\langle j\\rangle$ を求めよ．\n\\item $\\beta=10^4$ s$^{-1}$，$\\alpha=\\beta e^{-2}$，$k_+=100$，$k_-=1$ s$^{-1}$ で $c$ と $\\langle j\\rangle$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 増える：分岐点が開く $\\alpha$ とヘリカーゼの後退 $k_-$；減る：閉じる $\\beta$ と前進 $k_+$　(2) $P_j=(1-c)c^{j-1}$，$\\langle j\\rangle=\\dfrac1{1-c}$　(3) $c\\approx0.134$，$\\langle j\\rangle\\approx1.15$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 1次元の鎖で流れ $0$ の条件．\n\n(3) ヘリカーゼはほぼ分岐点に接している．"
+   }
+  ],
+  "idea": {
+   "tex": "分岐点との距離の分布は簡単な幾何分布になる．原題のマスター方程式の導出の先で，具体的な分布を計算させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ヘリカーゼ",
+   "マスター方程式",
+   "詳細つり合い",
+   "幾何分布"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-078",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 3,
+  "minutes": 35,
+  "theme": "受動的なヘリカーゼの巻き戻し速度と相互作用による上限",
+  "topic": "受動的なヘリカーゼの巻き戻し速度と相互作用による上限",
+  "statement": {
+   "tex": "硬い壁の場合の巻き戻し速度は $v_{\\rm HW}=\\dfrac{\\alpha k_+-\\beta k_-}{\\beta+k_+}$，柔らかい相互作用での上限は $v_{\\max}=v_{\\rm HW}/c$ である（$c$ は前問）．\n\\begin{enumerate}\n\\item $v_{\\rm HW}>0$ の条件が $E<\\Delta\\mu$（$\\alpha/\\beta=e^{-E}$，$k_+/k_-=e^{\\Delta\\mu}$）であることを示せ．\n\\item 前問の値で $v_{\\rm HW}$ と $v_{\\max}$ を求めよ．\n\\item 相互作用で速くなる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\alpha k_+>\\beta k_-$　(2) $v_{\\rm HW}\\approx12.4$ bp/s，$v_{\\max}\\approx92.5$ bp/s（約7.5倍）　(3) ヘリカーゼが分岐点を押して閉じる率 $\\beta$ を下げ，開く率を上げる（能動的な巻き戻し）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\frac{1353\\times100-10^4}{10100}$，$\\frac{125335}{1354}$．"
+   }
+  ],
+  "idea": {
+   "tex": "ヘリカーゼが分岐点に力を及ぼすと，受動的な場合より大幅に速く巻き戻せる．原題の式を具体的な数値で比較させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ヘリカーゼ",
+   "分子モーター",
+   "巻き戻し速度",
+   "ATP"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-079",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 3,
+  "minutes": 35,
+  "theme": "転位と転換の率が異なる木村の2パラメータ模型",
+  "topic": "転位と転換の率が異なる木村の2パラメータ模型",
+  "statement": {
+   "tex": "塩基 A，G，C，T の置換で，転位（A↔G，C↔T）の率を $a$，転換（それ以外の2つ）をそれぞれ率 $b$ とする．\n\\begin{enumerate}\n\\item 遷移行列 $\\Omega$ を書け．\n\\item 時刻 $t$ で元の塩基のままである確率を求めよ．\n\\item $a=b$ の場合（ジュークス＝カンター）に帰着することを確かめ，$t\\to\\infty$ の値を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 対角 $-(a+2b)$，転位 $a$，転換 $b$　(2) $P_{\\rm same}=\\frac14+\\frac14e^{-4bt}+\\frac12e^{-2(a+b)t}$　(3) $\\frac14+\\frac34e^{-4at}$；$\\frac14$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\Omega$ の固有値 $0$，$-4b$，$-2(a+b)$（2重）．固有ベクトルは $(1,1,1,1)$，プリン・ピリミジンの差，各組内の差．"
+   }
+  ],
+  "idea": {
+   "tex": "置換の種類の違いで減衰が2つの時間尺度をもつ．原題の全ての率が等しい模型を，より現実的な木村模型にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "分子進化",
+   "マルコフ連鎖",
+   "遷移行列",
+   "木村模型"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-080",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 3,
+  "minutes": 35,
+  "theme": "類似度が一定の水準まで下がる平均初到達時間",
+  "topic": "類似度が一定の水準まで下がる平均初到達時間",
+  "statement": {
+   "tex": "長さ $N=100$ の配列で一致数 $i$ は $i\\to i+1$ を率 $(N-i)\\mu/3$，$i\\to i-1$ を率 $i\\mu$ で変わる（$\\mu=10^{-3}$）．\n\\begin{enumerate}\n\\item $i=100$ から $i_f$ に初めて達する平均時間 $\\tau$ の方程式を書け．\n\\item $i_f=90,50,30,25$ の値を数値的に求めよ．\n\\item $i_f$ が平衡値 $25$ に近づくと時間が急に長くなる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Omega^T\\boldsymbol\\tau=-\\boldsymbol1$（$\\tau_{i_f}=0$）　(2) 約 $107$，$810$，$1850$，$2580$ ステップ　(3) 平衡のまわりでは下向きの偏りが消え，ゆらぎで到達するのを待つから"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 3重対角の連立方程式を解く．\n\n(3) 平均の減衰 $\\frac14+\\frac34e^{-4\\mu t/3}$ は $25$ に漸近するだけで到達しない．"
+   }
+  ],
+  "idea": {
+   "tex": "平均の軌道が漸近するだけの値への到達は，ゆらぎによって決まる．原題の計算を具体的な値で行い，その意味を考えさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "平均初到達時間",
+   "出生死亡過程",
+   "分子進化",
+   "数値計算"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-081",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 3,
+  "minutes": 35,
+  "theme": "弱く活性化された2段のキナーゼ連鎖の信号時間と幅",
+  "topic": "弱く活性化された2段のキナーゼ連鎖の信号時間と幅",
+  "statement": {
+   "tex": "受容体 $R=e^{-\\lambda t}$ と $\\dot X_i=\\alpha_iX_{i-1}-\\beta_iX_i$（$X_0=R$）を考える．\n\\begin{enumerate}\n\\item $X_1(t)$ を求めよ．\n\\item ラプラス変換を使い，$I_n=\\int X_n dt$，信号時間 $\\langle\\tau_n\\rangle$，幅 $\\theta_n^2$ を求めよ．\n\\item $\\lambda=1$，$\\beta_1=\\beta_2=2$ s$^{-1}$ で $\\langle\\tau_2\\rangle$ と $\\theta_2$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $X_1=\\dfrac{\\alpha_1(e^{-\\lambda t}-e^{-\\beta_1t})}{\\beta_1-\\lambda}$　(2) $I_n=\\dfrac1\\lambda\\prod\\dfrac{\\alpha_k}{\\beta_k}$，$\\langle\\tau_n\\rangle=\\dfrac1\\lambda+\\sum\\dfrac1{\\beta_k}$，$\\theta_n^2=\\dfrac1{\\lambda^2}+\\sum\\dfrac1{\\beta_k^2}$　(3) $2$ s，$\\sqrt{1.5}\\approx1.22$ s"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\tilde X_n(s)=\\frac1{s+\\lambda}\\prod\\frac{\\alpha_k}{s+\\beta_k}$．$\\langle\\tau\\rangle=-\\frac{d}{ds}\\ln\\tilde X|_0$，$\\theta^2=\\frac{d^2}{ds^2}\\ln\\tilde X|_0$（キュムラント）．"
+   }
+  ],
+  "idea": {
+   "tex": "連鎖の各段は信号時間と幅に独立に加わる（キュムラントの加法性）．原題の DSolve による計算を，ラプラス変換で一般的に解かせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "信号伝達",
+   "キナーゼ連鎖",
+   "線形応答",
+   "信号時間"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-082",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 3,
+  "minutes": 30,
+  "theme": "単純立方格子のランダムウォークの回帰確率（ポリアの定理）",
+  "topic": "単純立方格子のランダムウォークの回帰確率（ポリアの定理）",
+  "statement": {
+   "tex": "$d$ 次元格子のランダムウォークで，原点に戻る確率は $R=1-1/u$（$u=\\int_0^\\infty p_0(t)\\,\\alpha\\,dt$ に比例する量）で与えられる．\n\\begin{enumerate}\n\\item 長時間で $p_0(t)\\propto t^{-d/2}$ から，$d\\leqq2$ で $R=1$ となる理由を述べよ．\n\\item 3次元の単純立方格子では $u=\\frac1{\\pi^3}\\iiint_0^\\pi\\frac{dk}{1-\\frac13\\sum\\cos k_i}$ のワトソン積分 $u\\approx1.516$ である．$R$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\int^\\infty t^{-d/2}dt$ が発散し $u=\\infty$　(2) $R\\approx0.340$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $1-1/1.5164$．"
+   }
+  ],
+  "idea": {
+   "tex": "ランダムウォークの再帰性は次元で決まる．原題の証明に，3次元の具体的な値を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ポリアの定理",
+   "回帰確率",
+   "ワトソン積分",
+   "次元"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-083",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 3,
+  "minutes": 35,
+  "theme": "原点に吸収壁がある OU 過程の生存確率と減衰率 γ",
+  "topic": "原点に吸収壁がある OU 過程の生存確率と減衰率 γ",
+  "statement": {
+   "tex": "前問の OU 過程で $x=0$ を吸収壁とし，$x_0>0$ から出発する．\n\\begin{enumerate}\n\\item 鏡像法で解を書け．\n\\item 生存確率 $S(t)=\\mathrm{erf}\\left(\\dfrac{x_0e^{-\\gamma t}}{\\sqrt{2\\alpha(t)}}\\right)$ を示せ．\n\\item 長時間で $S\\propto e^{-\\gamma t}$ となることを示し，その理由を固有関数で述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p=G(x;x_0,t)-G(x;-x_0,t)$　(2) 積分　(3) $\\mathrm{erf}(z)\\approx\\frac{2z}{\\sqrt\\pi}$；吸収壁を満たす最低の固有関数は奇関数で，固有値 $\\gamma$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 方程式は $x\\to-x$ で不変．"
+   }
+  ],
+  "idea": {
+   "tex": "対称なポテンシャルでは鏡像法が使え，減衰率は奇の固有関数で決まる．原題の平均初到達時間の前段を，生存確率の解析にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "吸収境界",
+   "鏡像法",
+   "生存確率",
+   "固有値"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-084",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 3,
+  "minutes": 30,
+  "theme": "オーム的な熱浴では記憶核がデルタ関数になる",
+  "topic": "オーム的な熱浴では記憶核がデルタ関数になる",
+  "statement": {
+   "tex": "系と調和振動子の熱浴の模型で，記憶核は $\\zeta(t)=\\sum_i\\frac{c_i^2}{m_i\\omega_i^2}\\cos\\omega_it$ である．スペクトル密度を $J(\\omega)=\\frac\\pi2\\sum_i\\frac{c_i^2}{m_i\\omega_i}\\delta(\\omega-\\omega_i)$ とする．\n\\begin{enumerate}\n\\item $\\zeta(t)=\\frac2\\pi\\int_0^\\infty\\frac{J(\\omega)}\\omega\\cos\\omega t\\,d\\omega$ を示せ．\n\\item $J=\\eta\\omega$（オーム的）のとき $\\zeta(t)=2\\eta\\delta(t)$ を示し，マルコフ的な摩擦になることを述べよ．\n\\item ゆらぎの力の相関 $\\langle f(t)f(0)\\rangle=k_BT\\zeta(t)$ の意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 和を積分に置きかえる　(2) $\\int_0^\\infty\\cos\\omega t\\,d\\omega=\\pi\\delta(t)$　(3) 第2種の揺動散逸定理"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\int_0^t\\zeta(t-\\tau)\\dot q\\,d\\tau=\\eta\\dot q$．"
+   }
+  ],
+  "idea": {
+   "tex": "熱浴のスペクトル密度が摩擦の記憶を決める．原題の導出に，オーム的な場合を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "系＋熱浴模型",
+   "一般化ランジュバン方程式",
+   "スペクトル密度",
+   "記憶核"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-085",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 3,
+  "minutes": 35,
+  "theme": "指数関数の記憶核をもつ一般化ランジュバン方程式の振動条件と拡散係数",
+  "topic": "指数関数の記憶核をもつ一般化ランジュバン方程式の振動条件と拡散係数",
+  "statement": {
+   "tex": "$\\dot C(t)=-\\int_0^t\\gamma(t-\\tau)C(\\tau)d\\tau$，$\\gamma(t)=\\gamma_0e^{-t/\\tau}$ とする．\n\\begin{enumerate}\n\\item $\\hat C(s)=\\dfrac{C(0)}{s+\\hat\\gamma(s)}$ を求めよ．\n\\item $C(t)$ が振動する条件を求めよ．\n\\item 拡散係数 $D=\\hat C(0)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\hat\\gamma=\\frac{\\gamma_0\\tau}{1+s\\tau}$　(2) 分母 $s^2+s/\\tau+\\gamma_0$ の判別式が負：$4\\gamma_0\\tau^2>1$　(3) $D=\\dfrac{C(0)}{\\gamma_0\\tau}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\hat C=\\frac{C(0)(s+1/\\tau)}{s^2+s/\\tau+\\gamma_0}$．"
+   }
+  ],
+  "idea": {
+   "tex": "記憶があると速度相関が振動しうる（籠効果）．原題の解の形に，振動の条件と拡散係数を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "一般化ランジュバン方程式",
+   "記憶核",
+   "ラプラス変換",
+   "拡散係数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "SM-07-010",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -1025,6 +4188,108 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-086",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 4,
+  "minutes": 40,
+  "theme": "離散時間の経路の合体：リャプノフ指数が 0 になる σ/η ≈ 1.56",
+  "topic": "離散時間の経路の合体：リャプノフ指数が 0 になる σ/η ≈ 1.56",
+  "statement": {
+   "tex": "$x_j(t+\\delta t)=x_j(t)+f_l(x_j)$，$f_l$ は分散 $\\sigma^2$，相関長 $\\eta$ のなめらかなガウス乱数場とする．\n\\begin{enumerate}\n\\item 近い2点の間隔が $\\Delta x_{l+1}=(1+f_l'(x))\\Delta x_l$ に従い，$f_l'$ が分散 $\\sigma^2/\\eta^2$ のガウス分布に従うことを示せ．\n\\item $\\lambda=\\langle\\ln|1+sg|\\rangle$（$s=\\sigma/\\eta$，$g\\sim N(0,1)$）を $s$ が小さいとき展開せよ．\n\\item $\\lambda=0$ となる $s$ を数値的に求め，その意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明　(2) $\\lambda\\approx-\\frac{s^2}2$　(3) $s_c\\approx1.56$；$s<s_c$ で経路が合体，$s>s_c$ で分離（カオス的）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\langle f'f'\\rangle=\\sigma^2\\partial_x\\partial_{x'}e^{-(x-x')^2/2\\eta^2}=\\sigma^2/\\eta^2$．\n\n(2) $\\ln(1+sg)\\approx sg-\\frac{s^2g^2}2$．\n\n(3) 数値積分で $\\lambda(1)\\approx-0.21$，$\\lambda(2)\\approx0.18$，根 $1.556$．"
+   }
+  ],
+  "idea": {
+   "tex": "経路の合体の転移はリャプノフ指数の符号の変化で，簡単な積分で位置がわかる．原題のシミュレーションを，解析的・数値的な評価にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "経路の合体",
+   "リャプノフ指数",
+   "相転移",
+   "ガウス乱数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SM-07-087",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SM-94",
+  "level": 4,
+  "minutes": 45,
+  "theme": "シャペロンの非平衡サイクル：折りたたみの比の増大と平均時間",
+  "topic": "シャペロンの非平衡サイクル：折りたたみの比の増大と平均時間",
+  "statement": {
+   "tex": "状態 F，U，M，C（シャペロン結合）を考える．遷移率は U→F：$k_f$，U→M：$a$，M→U：$b$，M→C：$g_1$，C→U：$g_2$（ATP で駆動，逆過程なし）とし，F→U は無視する．\n\\begin{enumerate}\n\\item 定常状態で M→C→U のループの流れ $J=g_1p_M$ を用いて $p_M$ と $p_U$ の比を求め，シャペロンがないとき（$g_1=0$）と比べてミスフォールドが何倍減るか答えよ．\n\\item U から F への平均初到達時間 $\\tau_U$ を求めよ．\n\\item $k_f=10$，$a=100$，$b=10^{-3}$，$g_1=1$，$g_2=0.07$ s$^{-1}$ で $\\tau_U$，ループの平均回数，1ループ ATP 7個として ATP 消費を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{p_M}{p_U}=\\dfrac a{b+g_1}$；$1+g_1/b$ 分の1　(2) $\\tau_U=\\dfrac{ag_1+ag_2+bg_2+g_1g_2}{g_2k_f(b+g_1)}$　(3) $\\tau_U\\approx153$ s，約10回，約70 ATP"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) M の収支 $ap_U=(b+g_1)p_M$．\n\n(2) $\\tau_U=\\frac1{k_f+a}+\\frac a{k_f+a}\\tau_M$，$\\tau_M=\\frac{1+b\\tau_U+g_1\\tau_C}{b+g_1}$，$\\tau_C=\\frac1{g_2}+\\tau_U$ を解く（SymPy）．\n\n(3) U から折りたたむ確率 $\\frac{k_f}{k_f+a}=\\frac1{11}$ で，ミスフォールドは平均10回．1ループ約 $\\frac1{g_1}+\\frac1{g_2}=15.3$ s．"
+   }
+  ],
+  "idea": {
+   "tex": "ATP で駆動される非平衡サイクルが，平衡では不利な折りたたみ状態を増やす．原題の模型を，流れと平均時間が明確に計算できる形に整理した．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "シャペロン",
+   "非平衡定常状態",
+   "平均初到達時間",
+   "ATP"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false

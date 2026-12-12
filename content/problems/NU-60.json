@@ -1605,6 +1605,58 @@
   }
  },
  {
+  "id": "NU-02-048",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-60",
+  "level": 2,
+  "minutes": 25,
+  "theme": "スピン軌道力と魔法数の生成則",
+  "topic": "スピン軌道力と魔法数の生成則",
+  "statement": {
+   "tex": "原子核の殻模型を，3次元等方調和振動子（主量子数 $\\mathcal N=0,1,2,\\dots$，エネルギー $(\\mathcal N+\\tfrac32)\\hbar\\omega$）にスピン軌道相互作用を加えたものとして考える．核子のスピンは $1/2$ である．\n\\begin{enumerate}\n\\item スピン軌道相互作用がないとき，殻 $\\mathcal N$ の縮退度（スピン込み）と，殻 $\\mathcal N$ までを満たしたときの核子数 $S(\\mathcal N)$ を求めよ．\n\\item 強いスピン軌道相互作用により，$\\mathcal N\\ge3$ の各殻で軌道角運動量が最大 $l=\\mathcal N$ の軌道のうち $j=\\mathcal N+\\tfrac12$ の準位だけが1つ下の殻のすぐ上まで下がる（他の準位は元の殻にとどまる）と仮定する．このとき $\\mathcal N\\ge3$ で現れる新しい魔法数 $S'(\\mathcal N)$ の一般式を求め，$\\mathcal N=3,\\dots,7$ の値を列挙せよ．\n\\item この模型で，調和振動子の魔法数 $40$ はどうなるか．また $^{48}\\mathrm{Ca}$ と $^{208}\\mathrm{Pb}$ がいずれも二重魔法核であることを，(1)(2) の結果で説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 縮退度 $(\\mathcal N+1)(\\mathcal N+2)$，$S(\\mathcal N)=\\frac{(\\mathcal N+1)(\\mathcal N+2)(\\mathcal N+3)}{3}$：2, 8, 20, 40, 70, 112, 168．　(2) $S'(\\mathcal N)=\\frac{(\\mathcal N+1)(\\mathcal N^2+2\\mathcal N+6)}{3}$：28, 50, 82, 126, 184．　(3) 40 は $\\mathcal N=3$ 殻の残り（12状態）を満たした所で，すぐ上に $g_{9/2}$（10状態）が来るため弱い副殻閉鎖に格下げされる．$^{48}$Ca は $Z=20$（振動子），$N=28$（スピン軌道）．$^{208}$Pb は $Z=82$，$N=126$（ともにスピン軌道）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 殻 $\\mathcal N$ には $l=\\mathcal N,\\mathcal N-2,\\dots$ が含まれ，空間的縮退度は $(\\mathcal N+1)(\\mathcal N+2)/2$，スピンを含めて $(\\mathcal N+1)(\\mathcal N+2)$．よって\n\\[ S(\\mathcal N)=\\sum_{n=0}^{\\mathcal N}(n+1)(n+2)=\\frac{(\\mathcal N+1)(\\mathcal N+2)(\\mathcal N+3)}{3}, \\]\n値は $2,8,20,40,70,112,168$．$\\mathcal N\\le2$ までの $2,8,20$ は実際の魔法数と一致するが，その先は一致しない．\n\n(2) 殻 $\\mathcal N$ の $l=\\mathcal N$，$j=\\mathcal N+\\tfrac12$ 準位の縮退度は $2j+1=2\\mathcal N+2$．これが殻 $\\mathcal N-1$ のすぐ上に下がり，その上に大きなギャップが開くので，新しい閉殻は殻 $\\mathcal N-1$ までの全状態とこの侵入準位の和：\n\\[ S'(\\mathcal N)=S(\\mathcal N-1)+2(\\mathcal N+1)=\\frac{\\mathcal N(\\mathcal N+1)(\\mathcal N+2)}{3}+2(\\mathcal N+1)=\\frac{(\\mathcal N+1)(\\mathcal N^2+2\\mathcal N+6)}{3}. \\]\n$\\mathcal N=3$：$20+8=28$（$f_{7/2}$），$\\mathcal N=4$：$40+10=50$（$g_{9/2}$），$\\mathcal N=5$：$70+12=82$（$h_{11/2}$），$\\mathcal N=6$：$112+14=126$（$i_{13/2}$），$\\mathcal N=7$：$168+16=184$（$j_{15/2}$）．よって $2,8,20,28,50,82,126$ が再現され，さらに $184$ が予言される（超重核の「安定の島」の中性子数候補）．\n\n(3) $\\mathcal N=3$ 殻は $f_{7/2}$（8状態）が抜けて残り $20-8=12$ 状態（$p_{3/2},f_{5/2},p_{1/2}$）．28 の後これを満たすと $28+12=40=S(3)$ で，殻 $\\mathcal N=3$ は完全に埋まる．しかしそのすぐ上に $\\mathcal N=4$ から下がってきた $g_{9/2}$ があるため，40 と 50 の間隔は小さく，40 は弱い副殻閉鎖にすぎなくなる（50 の方が主たる閉殻）．\n$^{48}\\mathrm{Ca}$：$Z=20$ は振動子の閉殻 $S(2)$，$N=28$ は $S'(3)$ で，両方閉じている．$^{208}\\mathrm{Pb}$：$Z=82=S'(5)$，$N=126=S'(6)$ で，ともにスピン軌道による閉殻である．"
+   }
+  ],
+  "idea": {
+   "tex": "各殻の最大 j 準位が一段下がるという規則だけから，魔法数の一般式 (N+1)(N^2+2N+6)/3 が出て 28〜126 を再現し 184 を予言する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "殻模型",
+   "魔法数",
+   "スピン軌道相互作用",
+   "調和振動子",
+   "二重魔法核"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "NU-02-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -2166,6 +2218,318 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-02-049",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-60",
+  "level": 3,
+  "minutes": 30,
+  "theme": "剛体回転子と同位体回転子による原子核のスケーリング",
+  "topic": "剛体回転子と同位体回転子による原子核のスケーリング",
+  "statement": {
+   "tex": "大きなバリオン数 $B=A$ のスカーミオンを，一様密度の剛体球（質量 $M=Am_N$，半径 $R=r_0A^{1/3}$）として回転させ，同時に同位体回転子として量子化する．$m_N=939\\,\\mathrm{MeV}$，$r_0=1.2\\,\\mathrm{fm}$，$\\hbar c=197.3\\,\\mathrm{MeV\\,fm}$ とする．\n\\begin{enumerate}\n\\item 陽子数 $Z$，中性子数 $N$ と $B$，同位体スピン第 3 成分 $I_3$（陽子を $+\\tfrac12$）の関係を書け．スピン慣性モーメント $\\mathcal I_{\\rm spin}$ の $A$ 依存性を求め，$A=40$ での最低 $2^+$ 状態の励起エネルギー $E(2^+)=3\\hbar^2/\\mathcal I_{\\rm spin}$ を MeV で見積もれ．また $A=8$ と $A=64$ の $E(2^+)$ の比を求めよ．\n\\item 同位体回転のエネルギー $\\hbar^2I(I+1)/(2\\mathcal I_{\\rm iso})$ を，ベーテ・ヴァイツゼッカー公式の対称エネルギー $a_{\\rm sym}(N-Z)^2/A$（$a_{\\rm sym}=23\\,\\mathrm{MeV}$）と大きな $|N-Z|$ で一致させて $\\mathcal I_{\\rm iso}$ を定め，$A=40$ で $\\mathcal I_{\\rm spin}/\\mathcal I_{\\rm iso}$ を求めよ．\n\\item 基底状態で $I=|I_3|$ とすると，量子化された同位体回転エネルギーには $(N-Z)^2$ 項に加えて $|N-Z|$ に比例する項が現れる．その係数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $B=Z+N$，$I_3=(Z-N)/2$；$\\mathcal I_{\\rm spin}=\\frac25Mr_0^2A^{2/3}\\propto A^{5/3}$（$\\approx0.0139A^{5/3}\\,\\hbar^2/\\mathrm{MeV}$），$A=40$ で $\\mathcal I_{\\rm spin}\\approx6.5\\,\\hbar^2/\\mathrm{MeV}$，$E(2^+)\\approx0.46\\,\\mathrm{MeV}$；比 $E(8)/E(64)=32$．\n(2) $\\mathcal I_{\\rm iso}=\\hbar^2A/(8a_{\\rm sym})$，$A=40$ で $0.217\\,\\hbar^2/\\mathrm{MeV}$，比 $\\approx30$．\n(3) $E=a_{\\rm sym}\\bigl[(N-Z)^2+2|N-Z|\\bigr]/A$，係数 $2a_{\\rm sym}/A$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) バリオン数は核子数なので $B=Z+N$．陽子 $+\\frac12$，中性子 $-\\frac12$ より $I_3=\\frac{Z-N}{2}$．\n一様剛体球：$\\mathcal I_{\\rm spin}=\\frac25MR^2=\\frac25m_Nr_0^2A^{5/3}$．数値は\n\\[ \\frac{\\mathcal I_{\\rm spin}}{\\hbar^2}=\\frac{0.4\\times939\\times1.44}{197.3^2}A^{5/3}\\,\\mathrm{MeV^{-1}}\\approx0.0139A^{5/3}\\,\\mathrm{MeV^{-1}} . \\]\n$A=40$：$40^{5/3}\\approx468$ で $\\mathcal I_{\\rm spin}\\approx6.50\\,\\hbar^2/\\mathrm{MeV}$，$E(2^+)=3/6.50\\approx0.46\\,\\mathrm{MeV}$．$E(2^+)\\propto A^{-5/3}$ なので $E(8)/E(64)=8^{5/3}=32$．\n\n(2) $I\\simeq|I_3|=|N-Z|/2$ が大きいとき $\\frac{I^2}{2\\mathcal I_{\\rm iso}}=\\frac{(N-Z)^2}{8\\mathcal I_{\\rm iso}}$．これを $a_{\\rm sym}(N-Z)^2/A$ と等置して $\\mathcal I_{\\rm iso}=\\frac{A}{8a_{\\rm sym}}\\hbar^2\\propto A$．$A=40$：$40/184\\approx0.217\\,\\hbar^2/\\mathrm{MeV}$．比 $6.50/0.217\\approx30$（$\\propto A^{2/3}$ で増大）．同位体回転は空間回転よりはるかに「硬い」．\n\n(3) $I=|N-Z|/2$ として\n\\[ \\frac{I(I+1)}{2\\mathcal I_{\\rm iso}}=4a_{\\rm sym}\\frac{I^2+I}{A}=\\frac{a_{\\rm sym}}{A}\\bigl[(N-Z)^2+2|N-Z|\\bigr]. \\]\n$|N-Z|$ の係数は $2a_{\\rm sym}/A$．これは原子核質量公式のウィグナー項（$|N-Z|$ に比例するカスプ）と同じ形で，$I(I+1)$ という量子化から自然に現れる．"
+   }
+  ],
+  "idea": {
+   "tex": "スカーミオンの回転・同位体回転の慣性モーメントのA依存性から，回転励起と対称エネルギーのスケーリングを導き，量子化によるI(I+1)がウィグナー型の|N-Z|項を生むことを見る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "スカーミオン",
+   "慣性モーメント",
+   "対称エネルギー",
+   "ウィグナー項",
+   "原子核の回転"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-02-050",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-60",
+  "level": 3,
+  "minutes": 30,
+  "theme": "半経験質量公式と対称核分裂の発熱条件",
+  "topic": "半経験質量公式と対称核分裂の発熱条件",
+  "statement": {
+   "tex": "半経験的質量公式で中性原子の質量を\n\\[ M(A,Z)=(A-Z)m_n+Z(m_p+m_e)-a_VA+a_SA^{2/3}+a_C\\frac{Z^2}{A^{1/3}}+a_A\\frac{(A-2Z)^2}{4A} \\]\nとする（対項は無視．$a_V=15.67,\\ a_S=17.23,\\ a_C=0.714,\\ a_A=93.15$，単位 MeV，$m_n-m_p-m_e=0.782\\,\\mathrm{MeV}$）．\n\\begin{enumerate}\n\\item 質量数 $A$ を固定したときに $M$ を最小にする $Z_0(A)$ を求め，$A=56,\\,208,\\,238$ で数値を出せ．\n\\item 安定線上の核 $(A,Z_0(A))$ が，陽子数・中性子数とも半分ずつの2つの同一核 $(A/2,\\,Z_0(A)/2)$ に分裂する過程を考える．$Q(A)=M(A,Z_0)-2M(A/2,Z_0/2)$ を体積・表面・クーロン・対称項の寄与に分けて書け．\n\\item $Q(A)>0$（分裂が発熱的）となる $A$ の下限を数値的に求めよ．どの2項の競合で決まるか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $Z_0=\\dfrac{a_A+(m_n-m_p-m_e)}{2a_A/A+2a_CA^{-1/3}}$；$Z_0(56)\\approx25.4$，$Z_0(208)\\approx82.6$，$Z_0(238)\\approx92.7$ (2) $Q=a_SA^{2/3}(1-2^{1/3})+a_C\\frac{Z_0^2}{A^{1/3}}(1-2^{-2/3})$（体積・対称・静止質量項は相殺） (3) $A\\gtrsim89$（表面項とクーロン項の競合）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\partial M/\\partial Z=-(m_n-m_p-m_e)+2a_CZ/A^{1/3}-a_A(A-2Z)/A=0$ より\n\\[ Z_0=\\frac{a_A+(m_n-m_p-m_e)}{2a_A/A+2a_CA^{-1/3}}=\\frac{93.93}{186.3/A+1.428A^{-1/3}}. \\]\n$A=56$：$Z_0=25.4$，$A=208$：$82.6$，$A=238$：$92.7$（実際の Fe, Pb, U に近い）．\n\n(2) 核子の静止質量項と体積項は $A,Z$ に線形なので分裂で相殺．対称項 $a_A(A-2Z)^2/(4A)$ は $A,Z$ を半分にすると半分になり，2つ合わせて元と等しいので相殺．残るのは\n\\[ Q=a_SA^{2/3}\\left(1-2\\cdot2^{-2/3}\\right)+a_C\\frac{Z_0^2}{A^{1/3}}\\left(1-2\\cdot\\frac{1/4}{2^{-1/3}}\\right)=a_SA^{2/3}(1-2^{1/3})+a_C\\frac{Z_0^2}{A^{1/3}}(1-2^{-2/3}). \\]\n第1項は負（表面積が増える），第2項は正（クーロンエネルギーが減る）．\n\n(3) $Q=0$ ⇔ $\\dfrac{Z_0^2}{A}=\\dfrac{a_S(2^{1/3}-1)}{a_C(1-2^{-2/3})}=\\dfrac{17.23\\times0.2599}{0.714\\times0.3700}=16.95$．$Z_0(A)$ を代入して解くと $A\\approx88.5$，$Z_0\\approx38.7$．よって $A\\gtrsim89$ で対称分裂は発熱的になる（実際の自発核分裂がずっと重い核でしか起きないのは障壁の高さのため）．"
+   }
+  ],
+  "idea": {
+   "tex": "対称分裂では体積項と対称項が厳密に相殺し，表面項とクーロン項の競合だけで発熱の境界 Z²/A≈17 が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "半経験的質量公式",
+   "β安定線",
+   "核分裂",
+   "Z^2/A"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-02-051",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-60",
+  "level": 3,
+  "minutes": 35,
+  "theme": "半経験的質量公式による崩壊様式判定",
+  "topic": "半経験的質量公式による崩壊様式判定",
+  "statement": {
+   "tex": "半経験的質量公式（対エネルギー項は無視する）\n\\[ B(Z,A)=a_vA-a_sA^{2/3}-a_c\\frac{Z^2}{A^{1/3}}-a_a\\frac{(A-2Z)^2}{A} \\]\nを $a_v=15.75$，$a_s=17.8$，$a_c=0.711$，$a_a=23.7$（単位 MeV）として用い，原子質量を $M(Z,A)c^2=ZM_{\\mathrm H}c^2+(A-Z)m_nc^2-B(Z,A)$ で表す．ここで $M_{\\mathrm H}c^2=938.783\\,\\mathrm{MeV}$，$m_nc^2=939.565\\,\\mathrm{MeV}$，$^4\\mathrm{He}$ 原子の質量は $3728.40\\,\\mathrm{MeV}/c^2$ とする．$Z=96$，$A=250$ の原子核について次に答えよ．\n\\begin{enumerate}\n\\item 質量数 $A$ を固定したとき原子質量を最小にする $Z_0(A)$ を導き，$A=250$ での値を求めよ．これより，この原子核がβ崩壊に対して安定か，不安定ならどの型のβ崩壊を起こすかを判断し，その $Q$ 値を求めよ．\n\\item α崩壊の $Q$ 値をこの公式で見積もれ．\n\\item 2つの等しい破片（$Z=48$，$A=125$）への対称核分裂の $Q$ 値を見積もれ．さらに核分裂性パラメータ $x=E_c/(2E_s)$（$E_c$ はクーロン項，$E_s$ は表面項）を求め，$Q$ 値が巨大でもこの核が瞬時には分裂しない理由を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $Z_0=\\dfrac{4a_a+(m_n-M_{\\mathrm H})c^2}{2a_cA^{-1/3}+8a_a/A}\\approx97.1$．$Z=96<Z_0$ なので中性子過剰で β$^-$ 崩壊（$Q_{\\beta^-}\\approx0.61\\,\\mathrm{MeV}$，EC は $Q<0$ で禁止）．　(2) $Q_\\alpha\\approx5.2\\,\\mathrm{MeV}$．　(3) $Q_f\\approx201\\,\\mathrm{MeV}$，$x\\approx0.74<1$ で核分裂障壁が残り，トンネル効果による自発核分裂しか起こらない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $A$ 固定で $Mc^2$ を $Z$ で微分して $0$ とおく．\n\\[ \\frac{\\partial Mc^2}{\\partial Z}=M_{\\mathrm H}c^2-m_nc^2+\\frac{2a_cZ}{A^{1/3}}-\\frac{4a_a(A-2Z)}{A}=0 \\]\nより\n\\[ Z_0=\\frac{4a_a+(m_n-M_{\\mathrm H})c^2}{2a_cA^{-1/3}+8a_a/A}. \\]\n$A=250$ では $A^{1/3}=6.300$，分子 $=94.8+0.782=95.58$，分母 $=2\\times0.711/6.300+8\\times23.7/250=0.2257+0.7584=0.9841$ なので $Z_0=97.1$．\n$Z=96<Z_0$ なので陽子が足りない（中性子過剰）側にあり，β$^-$ 崩壊 $(96,250)\\to(97,250)$ が起こり得る．原子質量どうしの差をとれば電子の質量は自動的に考慮され，\n\\[ Q_{\\beta^-}=[M(96,250)-M(97,250)]c^2=(m_n-M_{\\mathrm H})c^2+\\left[B(97,250)-B(96,250)\\right]. \\]\nここで\n\\[ B(97)-B(96)=-a_c\\frac{97^2-96^2}{A^{1/3}}-\\frac{a_a}{A}\\left[56^2-58^2\\right]=-21.78+21.61=-0.17\\,\\mathrm{MeV} \\]\nなので $Q_{\\beta^-}=0.782-0.17=0.61\\,\\mathrm{MeV}>0$．逆に電子捕獲 $(96\\to95)$ は $Q=-1.60\\,\\mathrm{MeV}<0$ で起こらない．\n\n(2) $Q_\\alpha=[M(96,250)-M(94,246)-M(^4\\mathrm{He})]c^2$．$B(96,250)=1872.04\\,\\mathrm{MeV}$，$B(94,246)=1848.92\\,\\mathrm{MeV}$ を用いると，構成粒子の質量の項は $^4$He の $2M_{\\mathrm H}+2m_n=3756.70\\,\\mathrm{MeV}$ と打ち消し合い，\n\\[ Q_\\alpha=B(94,246)+B_{\\mathrm{He}}-B(96,250),\\quad B_{\\mathrm{He}}=3756.70-3728.40=28.30\\,\\mathrm{MeV} \\]\nより $Q_\\alpha=1848.92+28.30-1872.04\\approx5.2\\,\\mathrm{MeV}>0$．α崩壊も可能である．\n\n(3) $Q_f=[M(96,250)-2M(48,125)]c^2=2B(48,125)-B(96,250)$．$B(48,125)=1036.67\\,\\mathrm{MeV}$ より $Q_f=2073.34-1872.04\\approx201\\,\\mathrm{MeV}$．\n表面項 $E_s=a_sA^{2/3}=17.8\\times39.69=706\\,\\mathrm{MeV}$，クーロン項 $E_c=a_cZ^2/A^{1/3}=0.711\\times9216/6.300=1040\\,\\mathrm{MeV}$ なので\n\\[ x=\\frac{E_c}{2E_s}=\\frac{1040}{1413}=0.74 . \\]\n球をわずかに変形すると表面エネルギーは $\\tfrac25E_s\\epsilon^2$ 増え，クーロンエネルギーは $\\tfrac15E_c\\epsilon^2$ 減るので，$x<1$ なら球形は変形に対して安定で，分裂の途中に障壁が存在する．$Q_f$ が約 $200\\,\\mathrm{MeV}$ と非常に大きくても，障壁をトンネルするしかないため自発核分裂は遅い過程になる（$Z^2/A=36.9$ は臨界値 $2a_s/a_c=50$ より小さい）．このように1つの核で β$^-$，α，自発核分裂の3つが同時にエネルギー的に許され，実際の分岐はトンネル確率や遷移の性質で決まる．"
+   }
+  ],
+  "idea": {
+   "tex": "質量公式1本で β 安定線，α崩壊，核分裂の Q 値と核分裂性パラメータを同時に評価し，重い核で複数の崩壊様式が競合することを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "半経験的質量公式",
+   "β安定線",
+   "α崩壊",
+   "自発核分裂",
+   "核分裂性パラメータ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-02-052",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-60",
+  "level": 3,
+  "minutes": 30,
+  "theme": "準位密度パラメータと中性子過剰",
+  "topic": "準位密度パラメータと中性子過剰",
+  "statement": {
+   "tex": "原子核を，半径 $R=r_0A^{1/3}$（$r_0=1.12\\ {\\rm fm}$）の球内に閉じ込められた非相対論的な陽子・中性子の理想フェルミ気体（スピン縮退2）とみなす．核子質量 $mc^2=939\\ {\\rm MeV}$，$\\hbar c=197.3\\ {\\rm MeV\\,fm}$．\n\\begin{enumerate}\n\\item $N=Z=A/2$ のとき，フェルミエネルギー $\\varepsilon_F$ を数値で求めよ．また低温での励起エネルギーが $E^*=a\\,(k_BT)^2$ と書けるとき，準位密度パラメータ $a$ を $A,\\varepsilon_F$ で表し，$A/a$ を MeV 単位で求めよ．\n\\item $A=208$，$E^*=20\\ {\\rm MeV}$ の核温度 $k_BT$ を求めよ．\n\\item $A$ を固定して $N\\ne Z$ とすると，陽子と中性子は別々のフェルミ準位をもつ（両者の半径は共通とする）．$a(N,Z)/a(A/2,A/2)$ を $N,Z,A$ で表し，$a$ が $N=Z$ で最大になることを示せ．$N=126,Z=82$ で比を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\varepsilon_F\\approx38\\ {\\rm MeV}$，$a=\\dfrac{\\pi^2A}{4\\varepsilon_F}$，$A/a\\approx15.5\\ {\\rm MeV}$．　(2) $k_BT\\approx1.2\\ {\\rm MeV}$．　(3) $\\dfrac{a}{a_0}=\\dfrac12\\left[\\left(\\dfrac{2N}{A}\\right)^{1/3}+\\left(\\dfrac{2Z}{A}\\right)^{1/3}\\right]$（$t^{1/3}$ の凹性より $N=Z$ で最大），$\\approx0.995$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 核子数密度 $n=3/(4\\pi r_0^3)=0.170\\ {\\rm fm^{-3}}$．陽子・中性子それぞれ密度 $n/2$，スピン縮退2なので $k_F=(3\\pi^2 n/2)^{1/3}=1.36\\ {\\rm fm^{-1}}$，$\\varepsilon_F=\\dfrac{(\\hbar c k_F)^2}{2mc^2}\\approx38.4\\ {\\rm MeV}$．\nフェルミ準位での状態密度は1種あたり $g_i(\\varepsilon_F)=\\dfrac{3N_i}{2\\varepsilon_F}$ で，合計 $g(\\varepsilon_F)=\\dfrac{3A}{2\\varepsilon_F}$．ゾンマーフェルト展開より $E^*=\\dfrac{\\pi^2}{6}g(\\varepsilon_F)(k_BT)^2$，よって $a=\\dfrac{\\pi^2A}{4\\varepsilon_F}$，$A/a=4\\varepsilon_F/\\pi^2\\approx15.5\\ {\\rm MeV}$．\n(2) $a=208/15.5=13.4\\ {\\rm MeV^{-1}}$，$k_BT=\\sqrt{E^*/a}=\\sqrt{20/13.4}\\approx1.22\\ {\\rm MeV}$．\n(3) 体積共通で $\\varepsilon_{F,i}\\propto N_i^{2/3}$：$\\varepsilon_{Fn}=\\varepsilon_F(2N/A)^{2/3}$，$\\varepsilon_{Fp}=\\varepsilon_F(2Z/A)^{2/3}$．$a=\\dfrac{\\pi^2}{4}\\left(\\dfrac{N}{\\varepsilon_{Fn}}+\\dfrac{Z}{\\varepsilon_{Fp}}\\right)$ より\n\\[ a=\\frac{\\pi^2}{4\\varepsilon_F}\\cdot\\frac{A}{2}\\left[\\left(\\frac{2N}{A}\\right)^{1/3}+\\left(\\frac{2Z}{A}\\right)^{1/3}\\right],\\qquad \\frac{a}{a_0}=\\frac12\\left[\\left(\\frac{2N}{A}\\right)^{1/3}+\\left(\\frac{2Z}{A}\\right)^{1/3}\\right] \\]\n（$a_0=\\pi^2A/(4\\varepsilon_F)$）．\n$f(t)=t^{1/3}$ は凹なので $\\frac12[f(1+\\delta)+f(1-\\delta)]\\le f(1)=1$，等号は $\\delta=0$（$N=Z$）．$N=126,Z=82$：$(1.2115)^{1/3}=1.0661$，$(0.7885)^{1/3}=0.9238$，比 $\\approx0.995$．中性子過剰による準位密度の減少は 0.5% 程度にすぎない．"
+   }
+  ],
+  "idea": {
+   "tex": "準位密度パラメータはフェルミ面の状態密度で決まり a=π^2A/(4ε_F)．中性子過剰は状態密度を減らすが，凹関数の性質から効果は二次で小さい．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "フェルミ気体",
+   "準位密度",
+   "核温度",
+   "ゾンマーフェルト展開",
+   "中性子過剰"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-02-053",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-60",
+  "level": 3,
+  "minutes": 30,
+  "theme": "破砕片の運動量幅（ゴールドハーバー則）",
+  "topic": "破砕片の運動量幅（ゴールドハーバー則）",
+  "statement": {
+   "tex": "原子核（核子数 $A$）を，フェルミ運動量 $p_F$ の一様なフェルミ球をなす核子の集まりとみなす．\n\\begin{enumerate}\n\\item 1核子について $\\langle|\\boldsymbol p|\\rangle$ と $\\langle p_z^2\\rangle$ を $p_F$ で表せ．\n\\item 核内の $A$ 個の核子の運動量の $z$ 成分は，互いに入れ替えても統計的性質が変わらず（交換可能），各々の分散が $\\sigma_1^2$ で，全運動量は厳密に $\\sum_{i=1}^Ap_{iz}=0$ とする．$A_f$ 個の核子が突然はぎ取られて破砕片となるとき，破砕片の全運動量 $z$ 成分の分散が\n\\[ \\sigma^2=\\sigma_1^2\\frac{A_f(A-A_f)}{A-1} \\]\nとなることを示せ．\n\\item $\\sigma_1^2=p_F^2/5$，フェルミエネルギー $38\\ {\\rm MeV}$（核子質量 $939\\ {\\rm MeV}/c^2$）として，$A=208$ の核から $A_f=16$ の破砕片が生じるときの $\\sigma$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\langle|\\boldsymbol p|\\rangle=\\frac34p_F$，$\\langle p_z^2\\rangle=\\frac15p_F^2$．　(2) 証明（解説参照）．　(3) $p_F\\approx267\\ {\\rm MeV}/c$，$\\sigma\\approx4.6\\times10^2\\ {\\rm MeV}/c$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) フェルミ球内で一様分布：確率密度 $\\propto p^2dp$（$0<p<p_F$）．$\\langle p\\rangle=\\dfrac{\\int_0^{p_F}p^3dp}{\\int_0^{p_F}p^2dp}=\\frac34p_F$，$\\langle p^2\\rangle=\\frac35p_F^2$，等方性より $\\langle p_z^2\\rangle=\\frac13\\langle p^2\\rangle=\\frac15p_F^2$．\n(2) 異なる核子間の共分散を $c=\\langle p_{iz}p_{jz}\\rangle$（$i\\ne j$，交換可能性より共通）とする．全運動量 $0$ より\n\\[ 0={\\rm Var}\\Big(\\sum_{i=1}^Ap_{iz}\\Big)=A\\sigma_1^2+A(A-1)c\\ \\Rightarrow\\ c=-\\frac{\\sigma_1^2}{A-1}. \\]\n破砕片（$A_f$ 個）について\n\\[ \\sigma^2=A_f\\sigma_1^2+A_f(A_f-1)c=A_f\\sigma_1^2\\left[1-\\frac{A_f-1}{A-1}\\right]=\\sigma_1^2\\frac{A_f(A-A_f)}{A-1}. \\]\n$A_f=A$ で $0$（全運動量保存），$A_f=1$ で $\\sigma_1^2$ となり整合する．\n(3) $p_Fc=\\sqrt{2\\cdot939\\cdot38}\\approx267\\ {\\rm MeV}$，$\\sigma_1=p_F/\\sqrt5\\approx119.6\\ {\\rm MeV}/c$．$\\sqrt{16\\cdot192/207}=3.85$ より $\\sigma\\approx461\\ {\\rm MeV}/c$．"
+   }
+  ],
+  "idea": {
+   "tex": "全運動量ゼロの拘束は核子間に負の相関 -σ1^2/(A-1) を生み，破砕片の運動量幅は A_f(A-A_f)/(A-1) で決まる．これはフェルミ運動を破砕反応の運動量分布から読み取る基礎となる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "フェルミ運動",
+   "破砕反応",
+   "ゴールドハーバー則",
+   "有限サンプル補正",
+   "運動量分布"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NU-02-054",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NU-60",
+  "level": 3,
+  "minutes": 35,
+  "theme": "自由フェルミ気体のβ平衡と陽子比",
+  "topic": "自由フェルミ気体のβ平衡と陽子比",
+  "statement": {
+   "tex": "陽子・中性子（質量 $m$，$mc^2=939\\ {\\rm MeV}$，スピン1/2）と電子からなる電気的に中性な一様物質を，温度 $0$ の相互作用のない理想フェルミ気体の混合として扱う．核子数密度を $n=0.16\\ {\\rm fm^{-3}}$，陽子の割合を $x=Z/A$ とし，$\\hbar c=197.3\\ {\\rm MeV\\,fm}$ とする．電子は超相対論的（$\\varepsilon=\\hbar ck$）とし，核子は非相対論的とする．\n\\begin{enumerate}\n\\item 核子の運動エネルギーの総和 $E$ を中性子過剰 $\\delta=(N-Z)/A$ について2次まで展開し，$E/A=\\frac35\\varepsilon_F\\left(1+\\frac59\\delta^2\\right)$（$\\varepsilon_F$ は $\\delta=0$ のフェルミエネルギー）を示せ．$\\varepsilon_F$ と対称エネルギー係数 $a_{\\rm sym}=\\varepsilon_F/3$ の値を求めよ．\n\\item β平衡 $n\\leftrightarrow p+e^-+\\bar\\nu$（ニュートリノは逃げる）の条件と電荷中性から $x$ を決める方程式を書き，数値的に解け（有効数字2桁）．\n\\item (1) の2次近似 $\\mu_n-\\mu_p\\simeq4a_{\\rm sym}\\delta$ を用いた場合の $x$ を求め，(2) と比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\varepsilon_F\\approx37\\ {\\rm MeV}$，$a_{\\rm sym}\\approx12\\ {\\rm MeV}$．　(2) $\\dfrac{\\hbar^2}{2m}(3\\pi^2n)^{2/3}\\left[(1-x)^{2/3}-x^{2/3}\\right]=\\hbar c(3\\pi^2nx)^{1/3}$，$x\\approx5.0\\times10^{-3}$．　(3) $x\\approx3.2\\times10^{-3}$（2次近似は $\\delta\\approx1$ で不正確で，陽子比を約4割過小評価する）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 各成分（スピン2）について $\\varepsilon_F^{(i)}=\\frac{\\hbar^2}{2m}(3\\pi^2n_i)^{2/3}$，運動エネルギー $\\frac35N_i\\varepsilon_F^{(i)}$．$n_n=\\frac n2(1+\\delta)$，$n_p=\\frac n2(1-\\delta)$ とすると\n\\[ \\frac EA=\\frac35\\varepsilon_F\\cdot\\frac12\\left[(1+\\delta)^{5/3}+(1-\\delta)^{5/3}\\right]=\\frac35\\varepsilon_F\\left[1+\\frac59\\delta^2+\\cdots\\right], \\]\n$\\varepsilon_F=\\frac{\\hbar^2}{2m}(3\\pi^2n/2)^{2/3}$．$n=0.16$ で $k_F=(1.5\\pi^2\\cdot0.16)^{1/3}=1.33\\ {\\rm fm^{-1}}$，$\\varepsilon_F=\\frac{(197.3\\times1.33)^2}{2\\times939}\\approx36.8\\ {\\rm MeV}$．2次の係数 $\\frac35\\cdot\\frac59\\varepsilon_F=\\frac{\\varepsilon_F}{3}\\approx12.3\\ {\\rm MeV}$ が（運動エネルギー由来の）対称エネルギー係数．\n(2) β平衡 $\\mu_n=\\mu_p+\\mu_e$，電荷中性 $n_e=n_p=xn$ より $k_{F,e}=k_{F,p}$．\n\\[ \\frac{\\hbar^2}{2m}(3\\pi^2n)^{2/3}\\left[(1-x)^{2/3}-x^{2/3}\\right]=\\hbar c(3\\pi^2nx)^{1/3}. \\]\n$(\\hbar c)^2(3\\pi^2n)^{2/3}/2m=(197.3)^2(4.737)^{2/3}/1878\\approx58.5\\ {\\rm MeV}$，右辺は $\\hbar c(4.737x)^{1/3}=330x^{1/3}\\ {\\rm MeV}$．数値的に解くと $x\\approx4.98\\times10^{-3}$．\n(3) $E\\simeq A\\cdot\\frac35\\varepsilon_F+Aa_{\\rm sym}\\delta^2$．$A$ を変えずに中性子1個を陽子1個に置き換えると $\\delta$ は $2/A$ 変わるので $\\mu_n-\\mu_p=\\frac{\\partial E}{\\partial\\delta}\\cdot\\frac2A=2Aa_{\\rm sym}\\delta\\cdot\\frac2A=4a_{\\rm sym}\\delta$．$4\\times12.28\\,(1-2x)=330x^{1/3}$ を解くと $x\\approx3.2\\times10^{-3}$．$\\delta\\approx0.99$ では2次展開が悪く（厳密な $\\mu_n-\\mu_p$ は $58.5[(1-x)^{2/3}-x^{2/3}]\\approx57$ MeV，2次近似は約 $49$ MeV），陽子比を約4割過小評価する．いずれにせよ自由フェルミ気体では陽子は1％未満で，中性子星物質はほぼ中性子からなる．"
+   }
+  ],
+  "idea": {
+   "tex": "フェルミ気体の対称エネルギー $\\varepsilon_F/3$ と電子のフェルミエネルギーの釣り合いが中性子星物質の陽子比を決め，その値は1％未満で2次展開では不正確になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "核物質",
+   "対称エネルギー",
+   "β平衡",
+   "中性子星",
+   "フェルミ気体",
+   "数値解"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
    "origin": "derived",
    "rights": "unverified"
   },

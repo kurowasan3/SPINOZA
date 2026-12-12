@@ -1653,6 +1653,521 @@
   }
  },
  {
+  "id": "AM-05-078",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-21",
+  "level": 2,
+  "minutes": 25,
+  "theme": "HJ法による放物運動と安全放物線",
+  "topic": "HJ法による放物運動と安全放物線",
+  "statement": {
+   "tex": "鉛直面内（$x$：水平，$y$：鉛直上向き）で一様重力 $g$ を受ける質量 $m$ の質点を，原点から速さ $v_0$ で打ち出す．\n\\begin{enumerate}\n\\item ハミルトン＝ヤコビ方程式を変数分離し，特性関数 $W(x,y;E,\\alpha_x)$ を求めよ．$\\partial W/\\partial\\alpha_x=\\beta$ から，原点を通る軌道の方程式を打ち出し角 $\\theta$ を用いて導け．\n\\item $\\theta$ を変えたときの軌道の族の包絡線（到達可能領域の境界）を求めよ．\n\\item 包絡線の内側の点 $(x_1,y_1)$（$x_1>0$）に当てる打ち出し角を求めよ．$v_0=10\\,\\mathrm{m/s}$，$g=9.8\\,\\mathrm{m/s^2}$，$(x_1,y_1)=(5\\,\\mathrm m,2\\,\\mathrm m)$ の数値も求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $W=\\alpha_xx+\\int\\sqrt{2m(E-mgy)-\\alpha_x^2}\\,dy$；$y=x\\tan\\theta-\\frac{gx^2}{2v_0^2\\cos^2\\theta}$．　(2) $y=\\frac{v_0^2}{2g}-\\frac{gx^2}{2v_0^2}$．　(3) $\\tan\\theta=\\frac{v_0^2\\pm\\sqrt{v_0^4-g(gx_1^2+2v_0^2y_1)}}{gx_1}$；数値 $\\theta\\approx38.8^\\circ,\\ 73.0^\\circ$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $H=\\frac{p_x^2+p_y^2}{2m}+mgy$．$S=W-Et$，$W=W_x(x)+W_y(y)$ とおくと $W_x'=\\alpha_x$（$x$ は循環座標），$\\frac{1}{2m}(\\alpha_x^2+W_y'^2)+mgy=E$．よって\n\\[ W=\\alpha_xx+\\int\\sqrt{2m(E-mgy)-\\alpha_x^2}\\,dy=\\alpha_xx-\\frac{[2m(E-mgy)-\\alpha_x^2]^{3/2}}{3m^2g}. \\]\n$\\beta=\\partial W/\\partial\\alpha_x=x+\\frac{\\alpha_x}{m^2g}\\sqrt{2m(E-mgy)-\\alpha_x^2}$．$\\alpha_x=mv_0\\cos\\theta$，$E=\\frac12mv_0^2$，原点を通る条件から $\\beta=\\frac{v_0^2\\sin\\theta\\cos\\theta}{g}$（上昇中の枝で符号を選ぶ）．$\\sqrt{\\cdots}=m\\sqrt{v_0^2\\sin^2\\theta-2gy}$ を代入して $\\frac{v_0\\cos\\theta}{g}\\sqrt{v_0^2\\sin^2\\theta-2gy}=\\pm(\\beta-x)$，2乗して整理すると\n\\[ v_0^2\\cos^2\\theta(v_0^2\\sin^2\\theta-2gy)=g^2\\Big(x-\\frac{v_0^2\\sin\\theta\\cos\\theta}{g}\\Big)^2\\ \\Rightarrow\\ y=x\\tan\\theta-\\frac{gx^2}{2v_0^2\\cos^2\\theta}. \\]\n（時間依存は $\\partial S/\\partial E=\\beta'$ から $x=v_0\\cos\\theta\\,t$，$y=v_0\\sin\\theta\\,t-\\frac12gt^2$．）\n\n(2) $T=\\tan\\theta$ で $y=xT-\\frac{gx^2}{2v_0^2}(1+T^2)$．$\\partial y/\\partial T=0$ から $T=v_0^2/(gx)$，代入して $y=\\frac{v_0^2}{2g}-\\frac{gx^2}{2v_0^2}$．\n\n(3) $y_1=x_1T-\\frac{gx_1^2}{2v_0^2}(1+T^2)$ を $T$ の2次方程式として解くと答えの式．包絡線の内側では根号内が正で2解がある．数値：$v_0^4=10^4$，$g(gx_1^2+2v_0^2y_1)=9.8(245+400)=6321$，$\\sqrt{3679}=60.65$，$T=(100\\pm60.65)/49=3.279,\\ 0.803$，すなわち $\\theta=\\arctan3.279\\approx73.0^\\circ$ と $\\theta=\\arctan0.803\\approx38.8^\\circ$（高い弾道と低い弾道）．"
+   }
+  ],
+  "idea": {
+   "tex": "HJの完全解から軌道族を得て，打ち出し角をパラメータとする族の包絡線が到達領域の境界になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ハミルトン＝ヤコビ方程式",
+   "放物運動",
+   "包絡線",
+   "変数分離"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-05-079",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-21",
+  "level": 2,
+  "minutes": 30,
+  "theme": "振動外力下の主関数とドリフト速度",
+  "topic": "振動外力下の主関数とドリフト速度",
+  "statement": {
+   "tex": "質量 $m$ の粒子が一様だが時間変化する力 $F(t)$ を受ける：$H=\\frac{p^2}{2m}-F(t)x$．$I(t)=\\int_0^tF(t')dt'$ とする．\n\\begin{enumerate}\n\\item $S=(\\beta+I(t))x+g(t)$ の形を仮定して，ハミルトン＝ヤコビ方程式の完全解（$\\beta$ を分離定数とする）を求めよ．\n\\item $\\partial S/\\partial\\beta=\\gamma$（定数）から $x(t)$ を求め，$x(0)=0$，$\\dot x(0)=0$ の初期条件を課せ．\n\\item $F(t)=F_0\\sin(\\omega t+\\varphi)$ の場合に，粒子の長時間平均速度（ドリフト速度）を求めよ．$\\varphi=0$ と $\\varphi=\\pi/2$ で比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $S=(\\beta+I(t))x-\\frac{1}{2m}\\int_0^t(\\beta+I(t'))^2dt'$．　(2) $x(t)=\\frac1m\\int_0^tI(t')dt'$（$\\beta=0,\\gamma=0$）．　(3) $\\bar v=\\frac{F_0\\cos\\varphi}{m\\omega}$；$\\varphi=0$ で $F_0/(m\\omega)$，$\\varphi=\\pi/2$ で0．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) HJ方程式 $\\frac{1}{2m}(\\partial_xS)^2-F(t)x+\\partial_tS=0$ に代入すると，$\\partial_xS=\\beta+I$，$\\partial_tS=F(t)x+\\dot g$ なので $F(t)x$ が打ち消し合い，$\\dot g=-\\frac{(\\beta+I)^2}{2m}$．よって\n\\[ S=(\\beta+I(t))x-\\frac{1}{2m}\\int_0^t(\\beta+I(t'))^2dt' . \\]\n\n(2) $\\gamma=\\partial S/\\partial\\beta=x-\\frac1m\\int_0^t(\\beta+I)dt'$ より $x=\\gamma+\\frac{\\beta t}{m}+\\frac1m\\int_0^tI\\,dt'$．運動量 $p=\\partial_xS=\\beta+I(t)$．$x(0)=0\\Rightarrow\\gamma=0$，$p(0)=0\\Rightarrow\\beta=0$．$x(t)=\\frac1m\\int_0^tI(t')dt'$．\n\n(3) $I(t)=\\frac{F_0}{\\omega}[\\cos\\varphi-\\cos(\\omega t+\\varphi)]$．$\\dot x=I/m$ の時間平均は $\\frac{F_0\\cos\\varphi}{m\\omega}$（振動項の平均は0）．$\\varphi=0$（力が0から立ち上がる）では $x=\\frac{F_0}{m\\omega}t-\\frac{F_0}{m\\omega^2}\\sin\\omega t$ と一定速度で流れ，$\\varphi=\\pi/2$（力が最大の瞬間に開始）ではドリフトは0．平均0の力でも，開始位相によって正味の運動量 $F_0\\cos\\varphi/\\omega$ が与えられる．"
+   }
+  ],
+  "idea": {
+   "tex": "線形ポテンシャルのHJ解は運動量が β+∫F dt に等しいことを示し，平均0の振動力でも開始位相によりドリフトが生じる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ハミルトン＝ヤコビ方程式",
+   "ハミルトンの主関数",
+   "時間依存ハミルトニアン",
+   "ドリフト"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-05-080",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-21",
+  "level": 2,
+  "minutes": 25,
+  "theme": "非対称V字ポテンシャルの周期と断熱不変量",
+  "topic": "非対称V字ポテンシャルの周期と断熱不変量",
+  "statement": {
+   "tex": "質量 $m$ の粒子が1次元ポテンシャル\n\\[ V(x)=\\begin{cases}F_1x&(x\\ge0)\\\\-F_2x&(x<0)\\end{cases}\\qquad(F_1,F_2>0) \\]\nの中で周期運動する．作用変数を $J=\\oint p\\,dx$ とする．\n\\begin{enumerate}\n\\item $J$ をエネルギー $E$ の関数として求めよ．\n\\item 周期 $\\tau(E)$ を求め，次元を確認せよ．$F_2\\to\\infty$（硬い床で跳ねるボール）の極限を調べよ．\n\\item $F_1=F_2=F$ とし，$F$ を周期に比べて十分ゆっくり2倍にした．エネルギーは何倍になるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $J=\\frac{4\\sqrt{2m}}{3}E^{3/2}\\Big(\\frac1{F_1}+\\frac1{F_2}\\Big)$．　(2) $\\tau=2\\sqrt{2mE}\\Big(\\frac1{F_1}+\\frac1{F_2}\\Big)$；$F_2\\to\\infty$ で $\\tau=2\\sqrt{2mE}/F_1$．　(3) $2^{2/3}\\approx1.59$ 倍．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $x\\ge0$ の転回点は $E/F_1$．$\\int_0^{E/F_1}\\sqrt{2m(E-F_1x)}\\,dx=\\frac{\\sqrt{2m}}{F_1}\\cdot\\frac23E^{3/2}$．往復で2倍し，左側も同様に加えて\n\\[ J=\\frac{4\\sqrt{2m}}{3}E^{3/2}\\Big(\\frac1{F_1}+\\frac1{F_2}\\Big). \\]\n\n(2) $\\tau=\\partial J/\\partial E=2\\sqrt{2m}E^{1/2}\\big(\\frac1{F_1}+\\frac1{F_2}\\big)$．次元：$\\sqrt{\\mathrm{kg}\\cdot\\mathrm J}/\\mathrm N=\\mathrm{kg\\,m\\,s^{-1}}/(\\mathrm{kg\\,m\\,s^{-2}})=\\mathrm s$．直接の検算：原点での運動量 $\\sqrt{2mE}$ が力 $F_1$ で0になるまでの時間 $\\sqrt{2mE}/F_1$，往復で2倍．$F_2\\to\\infty$ では左側の滞在時間が0となり，$\\tau=2\\sqrt{2mE}/F_1=2\\sqrt{2h/g}$（$E=mgh$，$F_1=mg$）で，跳ねるボールの周期に一致する．\n\n(3) ゆっくりした変化では $J$ が断熱不変量．$J\\propto E^{3/2}/F$ が一定なので $E\\propto F^{2/3}$，$F\\to2F$ で $E\\to2^{2/3}E\\approx1.59E$．"
+   }
+  ],
+  "idea": {
+   "tex": "作用変数 J∝E^{3/2}(1/F1+1/F2) から周期と断熱不変性 E∝F^{2/3} が一挙に出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "作用・角変数",
+   "周期",
+   "断熱不変量",
+   "跳ねるボール"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-05-081",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-21",
+  "level": 2,
+  "minutes": 30,
+  "theme": "調和振動子の古典作用とハミルトン・ヤコビの関係",
+  "topic": "調和振動子の古典作用とハミルトン・ヤコビの関係",
+  "statement": {
+   "tex": "1自由度の正準作用 $S=\\displaystyle\\int_{t_1}^{t_2}\\left[p\\dot q-H(p,q)\\right]dt$ を考える．\n\\begin{enumerate}\n\\item $p$ と $q$ を独立に変分し，端点で $\\delta q=0$ とするとき，$\\delta S=0$ から正準方程式が出ることを示せ．また被積分関数を $-q\\dot p-H$ に置き換えると，端点で何を固定すべきか答えよ．\n\\item 調和振動子 $H=\\dfrac{p^2}{2m}+\\dfrac12m\\omega^2q^2$ について，$q(0)=q_1$，$q(T)=q_2$ を満たす古典解に沿った作用（古典作用）$S_{\\rm cl}(q_2,T;q_1)$ を求めよ（$0<\\omega T<\\pi$）．\n\\item $\\partial S_{\\rm cl}/\\partial q_2=p(T)$，$\\partial S_{\\rm cl}/\\partial T=-E$（$E$ はエネルギー）を確かめよ．また $\\omega T\\to\\pi$ で $S_{\\rm cl}$ が発散する物理的理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dot q=\\partial H/\\partial p$，$\\dot p=-\\partial H/\\partial q$；端点で $p$ を固定．　(2) $S_{\\rm cl}=\\dfrac{m\\omega}{2\\sin\\omega T}\\left[(q_1^2+q_2^2)\\cos\\omega T-2q_1q_2\\right]$．　(3) 確認（解説参照）；$\\omega T=\\pi$ ではすべての解が $q_1$ から $-q_1$ に到達し，一般の $q_2$ へ行く解が存在しない（焦点）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\delta S=\\int\\left[\\delta p\\left(\\dot q-\\frac{\\partial H}{\\partial p}\\right)+p\\,\\delta\\dot q-\\frac{\\partial H}{\\partial q}\\delta q\\right]dt$．部分積分 $\\int p\\,\\delta\\dot q\\,dt=[p\\delta q]_{t_1}^{t_2}-\\int\\dot p\\,\\delta q\\,dt$ で，端点で $\\delta q=0$ より\n\\[ \\delta S=\\int\\left[\\delta p\\left(\\dot q-\\frac{\\partial H}{\\partial p}\\right)-\\delta q\\left(\\dot p+\\frac{\\partial H}{\\partial q}\\right)\\right]dt=0. \\]\n$\\delta p,\\delta q$ は独立なので正準方程式を得る．$-q\\dot p$ は $p\\dot q$ と全微分 $d(pq)/dt$ だけ異なり，境界項が $[-q\\delta p]$ になるので，端点で $p$ を固定すればよい．\n\n(2) 解は $q(t)=\\dfrac{q_1\\sin\\omega(T-t)+q_2\\sin\\omega t}{\\sin\\omega T}$．運動方程式 $\\ddot q=-\\omega^2q$ を使うと $\\int(\\tfrac12m\\dot q^2-\\tfrac12m\\omega^2q^2)dt=\\tfrac m2[q\\dot q]_0^T$（部分積分）．\n$\\dot q(0)=\\dfrac{\\omega(q_2-q_1\\cos\\omega T)}{\\sin\\omega T}$，$\\dot q(T)=\\dfrac{\\omega(q_2\\cos\\omega T-q_1)}{\\sin\\omega T}$ より\n\\[ S_{\\rm cl}=\\frac m2\\left[q_2\\dot q(T)-q_1\\dot q(0)\\right]=\\frac{m\\omega}{2\\sin\\omega T}\\left[(q_1^2+q_2^2)\\cos\\omega T-2q_1q_2\\right]. \\]\n\n(3) $\\dfrac{\\partial S_{\\rm cl}}{\\partial q_2}=\\dfrac{m\\omega(q_2\\cos\\omega T-q_1)}{\\sin\\omega T}=m\\dot q(T)=p(T)$．\n$\\dfrac{\\partial S_{\\rm cl}}{\\partial T}=-\\dfrac{m\\omega^2}{2\\sin^2\\omega T}\\left[(q_1^2+q_2^2)-2q_1q_2\\cos\\omega T\\right]$．一方 $E=\\tfrac12m\\dot q(0)^2+\\tfrac12m\\omega^2q_1^2=\\dfrac{m\\omega^2}{2\\sin^2\\omega T}\\left[(q_2-q_1\\cos\\omega T)^2+q_1^2\\sin^2\\omega T\\right]=\\dfrac{m\\omega^2}{2\\sin^2\\omega T}\\left[q_1^2+q_2^2-2q_1q_2\\cos\\omega T\\right]$ で，$\\partial S_{\\rm cl}/\\partial T=-E$．\n$\\omega T=\\pi$ では初速度によらず $q(T)=-q_1$（半周期後の焦点）．$q_2\\ne-q_1$ への解は存在せず，$q_2=-q_1$ への解は無数にあるので，境界値問題が特異になり $S_{\\rm cl}$ が発散する．"
+   }
+  ],
+  "idea": {
+   "tex": "古典作用は終点の関数として運動量とエネルギーを生成する（ハミルトン・ヤコビ）．調和振動子では半周期ごとに全軌道が一点に集まる焦点があり，そこで古典作用が特異になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準方程式",
+   "変分原理",
+   "古典作用",
+   "ハミルトン・ヤコビ",
+   "調和振動子",
+   "焦点"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-05-082",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-21",
+  "level": 2,
+  "minutes": 25,
+  "theme": "糸の短縮と加速するエレベーター内の振り子",
+  "topic": "糸の短縮と加速するエレベーター内の振り子",
+  "statement": {
+   "tex": "エレベーターの天井の小穴に通した軽い糸の先に小さなおもりをつけ，長さ $l_1$ の単振り子として振幅角 $\\theta_1$（$\\ll1$）で振動させる．はじめエレベーターは静止している（重力加速度 $g$）．\n\\begin{enumerate}\n\\item 糸を穴からゆっくり引き上げて長さを $l_1/4$ にした．振幅角 $\\theta_2$ と，おもりの水平方向の振幅の比（後／前）を求めよ．\n\\item 続いてエレベーターの上向き加速度を $0$ からゆっくり $3g$ まで増やした（糸の長さは $l_1/4$ のまま）．振幅角 $\\theta_3$ を求めよ．\n\\item 振動のエネルギー $E_{\\mathrm{osc}}=\\tfrac12mg_{\\mathrm{eff}}l\\theta^2$ は最初の何倍になったか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\theta_2=2\\sqrt2\\,\\theta_1$，水平振幅比 $1/\\sqrt2$．　(2) $\\theta_3=2\\theta_1$．　(3) 4倍．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "小振動の振り子では $E_{\\mathrm{osc}}=\\tfrac12mg_{\\mathrm{eff}}l\\theta^2$，$\\omega=\\sqrt{g_{\\mathrm{eff}}/l}$ で，断熱不変量は $I=E_{\\mathrm{osc}}/\\omega\\propto g_{\\mathrm{eff}}^{1/2}l^{3/2}\\theta^2$．\n(1) $g_{\\mathrm{eff}}=g$ 一定で $l^{3/2}\\theta^2$ 一定，よって $\\theta\\propto l^{-3/4}$：$\\theta_2=\\theta_1\\cdot4^{3/4}=2\\sqrt2\\,\\theta_1$．水平振幅 $l\\theta\\propto l^{1/4}$ より比は $(1/4)^{1/4}=1/\\sqrt2$．\n(2) エレベーター系では有効重力 $g_{\\mathrm{eff}}=g+a$ が $g$ から $4g$ へゆっくり変わる．$l$ 一定で $g_{\\mathrm{eff}}^{1/2}\\theta^2$ 一定なので $\\theta\\propto g_{\\mathrm{eff}}^{-1/4}$：$\\theta_3=\\theta_2\\cdot4^{-1/4}=2\\theta_1$．\n(3) $I$ 一定より $E_{\\mathrm{osc}}\\propto\\omega=\\sqrt{g_{\\mathrm{eff}}/l}$．$\\omega$ は $\\sqrt{4g/(l_1/4)}/\\sqrt{g/l_1}=4$ 倍なので $E_{\\mathrm{osc}}$ も4倍．（検算：$\\tfrac12m(4g)(l_1/4)(2\\theta_1)^2/\\left(\\tfrac12mgl_1\\theta_1^2\\right)=4$．）"
+   }
+  ],
+  "idea": {
+   "tex": "可変長の振り子では作用 E/ω が保存し，振幅角は l^{-3/4}，g_eff^{-1/4} に比例して変わる．エネルギーは振動数に比例して増える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 4倍"
+  },
+  "methods": [],
+  "tags": [
+   "断熱不変量",
+   "振り子",
+   "可変長振り子",
+   "有効重力"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-05-083",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-21",
+  "level": 2,
+  "minutes": 25,
+  "theme": "V字ポテンシャルの作用変数と断熱変化",
+  "topic": "V字ポテンシャルの作用変数と断熱変化",
+  "statement": {
+   "tex": "ハミルトニアン $H=\\dfrac{p^2}{2m}+F|q|$（$F>0$）の1次元運動を考える．\n\\begin{enumerate}\n\\item 作用変数 $I=\\dfrac1{2\\pi}\\oint p\\,dq$ をエネルギー $E$ の関数として求め，$E(I)$ を書け．\n\\item 周期 $T$ を $\\omega=\\partial E/\\partial I$ から求め，運動を直接考えて得られる値と一致することを確かめよ．\n\\item $F$ をゆっくり $F_1$ から $F_2=8F_1$ に増やすと，エネルギーと最大到達点 $q_{\\max}$ はそれぞれ何倍になるか．一般に $V=\\lambda|q|^\\nu$ で $\\lambda$ をゆっくり変えるとき $E\\propto\\lambda^{\\kappa}$ となる指数 $\\kappa$ も求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $I=\\dfrac{4\\sqrt{2m}}{3\\pi F}E^{3/2}$，$E=\\left(\\dfrac{3\\pi FI}{4\\sqrt{2m}}\\right)^{2/3}$．　(2) $T=\\dfrac{4\\sqrt{2mE}}{F}$．　(3) $E$ は4倍，$q_{\\max}$ は $1/2$ 倍．$\\kappa=\\dfrac{2}{\\nu+2}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 転回点は $q=\\pm E/F$．対称性から\n\\[ I=\\frac{4}{2\\pi}\\int_0^{E/F}\\sqrt{2m(E-Fq)}\\,dq=\\frac{2}{\\pi}\\sqrt{2m}\\cdot\\frac{2}{3F}E^{3/2}=\\frac{4\\sqrt{2m}}{3\\pi F}E^{3/2}. \\]\n(2) $\\dfrac{dI}{dE}=\\dfrac{2\\sqrt{2m}}{\\pi F}E^{1/2}$，$T=\\dfrac{2\\pi}{\\omega}=2\\pi\\dfrac{dI}{dE}=\\dfrac{4\\sqrt{2mE}}{F}$．直接：原点での運動量 $p_0=\\sqrt{2mE}$ が一定の力 $F$ で $0$ になるまで $p_0/F$，1周期はその4倍で一致．\n(3) $I\\propto E^{3/2}/F$ が一定なので $E\\propto F^{2/3}$：$8^{2/3}=4$ 倍．$q_{\\max}=E/F\\propto F^{-1/3}$：$1/2$ 倍．一般に $I\\propto\\int_0^{(E/\\lambda)^{1/\\nu}}\\sqrt{E-\\lambda q^\\nu}\\,dq\\propto E^{1/2+1/\\nu}\\lambda^{-1/\\nu}$ なので，$I$ 一定から $E^{(\\nu+2)/(2\\nu)}\\propto\\lambda^{1/\\nu}$，$\\kappa=\\dfrac{2}{\\nu+2}$（$\\nu=1$ で $2/3$，$\\nu=2$ で $1/2$ すなわち $E\\propto\\omega$，$\\nu=4$ で $1/3$）．"
+   }
+  ],
+  "idea": {
+   "tex": "べき型ポテンシャルでは作用変数のスケーリングだけで周期とエネルギーの断熱変化が決まる．V字ポテンシャルは厳密に計算でき，一般則 E∝λ^{2/(ν+2)} の検証例になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $I$：(4sqrt(2m)/(3πF))E^(3/2) ; $E$：(3πFI/(4sqrt(2m)))^(2/3)\n(2) $T$：4sqrt(2mE)/F\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "作用変数",
+   "断熱不変量",
+   "べきポテンシャル",
+   "周期"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-05-084",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-21",
+  "level": 2,
+  "minutes": 30,
+  "theme": "短縮作用とビリアル定理",
+  "topic": "短縮作用とビリアル定理",
+  "statement": {
+   "tex": "一次元のポテンシャル $V(x)=a|x|^n$（$a>0$，$n>0$）中を質量 $m$ の粒子がエネルギー $E$，周期 $T$ で往復運動する．$J=\\oint p\\,dx$ を一周期の短縮作用とする．\n\\begin{enumerate}\n\\item $J=2\\displaystyle\\int_0^T K\\,dt$（$K$ は運動エネルギー）を示せ．\n\\item ビリアル定理 $2\\langle K\\rangle=n\\langle V\\rangle$（$\\langle\\ \\rangle$ は時間平均）を用いて $J=\\dfrac{2n}{n+2}ET$ を導け．\n\\item $T=dJ/dE$ を用いて $J$ と $T$ の $E$ 依存性（べき指数）を求めよ．$n=2$ と，$n$ を形式的に $-1$ とした場合（Kepler 型）の結果を既知の事実と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)　(2) 証明（解説参照）　(3) $J\\propto E^{(n+2)/2n}$，$T\\propto E^{(2-n)/2n}$．$n=2$ で $T$ は $E$ によらない，$n=-1$ で $T\\propto|E|^{-3/2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $p=m\\dot x$ より $p\\,dx=m\\dot x^2dt=2K\\,dt$．一周期で積分して $J=2\\int_0^TK\\,dt$．\n\n(2) $\\frac{d}{dt}(xp)=2K-xV'(x)$ を一周期平均すると左辺は $0$．$xV'=n\\,a|x|^n=nV$ より $2\\langle K\\rangle=n\\langle V\\rangle$．$\\langle K\\rangle+\\langle V\\rangle=E$ と合わせて $\\langle K\\rangle=\\frac{n}{n+2}E$．よって\n\\[ J=2T\\langle K\\rangle=\\frac{2n}{n+2}ET . \\]\n(3) $T=dJ/dE$ を代入すると $J=\\dfrac{2n}{n+2}E\\dfrac{dJ}{dE}$ で，$J\\propto E^{(n+2)/2n}$．$T=dJ/dE\\propto E^{(n+2)/2n-1}=E^{(2-n)/2n}$．\n$n=2$：$T\\propto E^0$，調和振動子の等時性．$n=-1$（$a<0$ のとき $E<0$ で $|E|$ に置き換え）：$T\\propto|E|^{-3/2}$，Kepler の第三法則（長半径 $\\propto1/|E|$ より $T\\propto a^{3/2}$）と一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "短縮作用は $2\\int K\\,dt$ であり，ビリアル定理と $T=dJ/dE$ を組み合わせると，積分を実行せずにべき型ポテンシャルでの周期のエネルギー依存性が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "作用関数",
+   "短縮作用",
+   "ビリアル定理",
+   "周期",
+   "べき型ポテンシャル",
+   "スケーリング"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-05-085",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-21",
+  "level": 2,
+  "minutes": 30,
+  "theme": "HJ方程式による放物運動と包絡線",
+  "topic": "HJ方程式による放物運動と包絡線",
+  "statement": {
+   "tex": "鉛直上向きに $z$ 軸，水平に $x$ 軸をとり，一様重力 $V=mgz$ 中の質量 $m$ の質点の平面運動を Hamilton-Jacobi の方法で扱う．\n\\begin{enumerate}\n\\item $W(x,z)=\\alpha_1x+w(z)$ と変数分離して，エネルギー $E$，$p_x=\\alpha_1$ に対する特性関数 $W$ を求めよ（積分を実行した形で）．\n\\item $\\partial W/\\partial\\alpha_1=\\beta$（一定）から軌道 $z(x)$ を求め，放物線になることを示せ．$\\alpha_1=mv_x$ とおき，頂点の高さを $E,v_x$ で表せ．\n\\item 原点から一定の速さ $v_0$ であらゆる方向に投げ上げた軌道の族の包絡線（到達可能領域の境界）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $W=\\alpha_1x-\\dfrac{\\left(2mE-\\alpha_1^2-2m^2gz\\right)^{3/2}}{3m^2g}$ (2) $z=h-\\dfrac{g(x-\\beta)^2}{2v_x^2}$，$h=\\dfrac{2E/m-v_x^2}{2g}$ (3) $z=\\dfrac{v_0^2}{2g}-\\dfrac{gx^2}{2v_0^2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) Hamilton-Jacobi 方程式 $\\dfrac{1}{2m}\\left[\\left(\\dfrac{\\partial W}{\\partial x}\\right)^2+\\left(\\dfrac{\\partial W}{\\partial z}\\right)^2\\right]+mgz=E$ に代入して $w'(z)=\\sqrt{2mE-\\alpha_1^2-2m^2gz}$．積分して\n\\[ W=\\alpha_1x-\\frac{(2mE-\\alpha_1^2-2m^2gz)^{3/2}}{3m^2g} . \\]\n(2) \\[ \\frac{\\partial W}{\\partial\\alpha_1}=x+\\frac{\\alpha_1}{m^2g}\\sqrt{2mE-\\alpha_1^2-2m^2gz}=\\beta . \\]\n二乗して整理すると\n\\[ z=\\frac{2mE-\\alpha_1^2}{2m^2g}-\\frac{m^2g}{2\\alpha_1^2}(x-\\beta)^2 . \\]\n$\\alpha_1=mv_x$ で $z=h-\\dfrac{g(x-\\beta)^2}{2v_x^2}$，$h=\\dfrac{2E/m-v_x^2}{2g}$（鉛直方向の運動エネルギーがすべて位置エネルギーに変わる高さ）．\n\n(3) 打ち上げ角 $\\theta$ の軌道は $z=x\\tan\\theta-\\dfrac{gx^2}{2v_0^2}(1+\\tan^2\\theta)$．$\\tan\\theta$ で微分して $0$ とおくと $\\tan\\theta=v_0^2/(gx)$．代入して\n\\[ z=\\frac{v_0^2}{2g}-\\frac{gx^2}{2v_0^2} . \\]\nこれは原点を焦点とする放物線（安全放物線）である．"
+   }
+  ],
+  "idea": {
+   "tex": "Hamilton-Jacobi の特性関数の定数微分から軌道が出る．定数（打ち上げ方向）を動かした軌道族の包絡線が到達可能領域の境界を与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Hamilton-Jacobi方程式",
+   "変数分離",
+   "放物運動",
+   "包絡線",
+   "安全放物線"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-05-086",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-21",
+  "level": 2,
+  "minutes": 30,
+  "theme": "跳ねるボールの作用・角変数",
+  "topic": "跳ねるボールの作用・角変数",
+  "statement": {
+   "tex": "重力加速度 $g$ のもとで，床 $z=0$ で完全弾性的に跳ね返り続ける質量 $m$ のボール（$z\\ge0$，$V=mgz$）の鉛直運動を考える．エネルギーを $E$ とする．\n\\begin{enumerate}\n\\item 作用変数 $J=\\oint p\\,dz$ を $E$ で表し，$E$ を $J$ の関数として書け．\n\\item 振動数 $\\nu=\\partial E/\\partial J$ を求め，周期が最高点の高さ $h$ を用いて $T=2\\sqrt{2h/g}$ となることを確かめよ．\n\\item 上昇中の位置 $z$ における角変数 $w=\\partial S(z,J)/\\partial J$（$S=\\int_0^z p\\,dz$）が $\\nu t$（$t$ は床を離れてからの時間）に等しいことを示せ．\n\\item 重力加速度が（例えば加速するエレベーターの中で）一周期に比べてゆっくりと $g$ から $2g$ に変化したとき，最高点の高さは何倍になるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $J=\\dfrac{4\\sqrt2}{3}\\dfrac{E^{3/2}}{g\\sqrt m}$，$E=\\left(\\dfrac{3g\\sqrt m\\,J}{4\\sqrt2}\\right)^{2/3}$ (2) $\\nu=\\dfrac{g}{2}\\sqrt{\\dfrac{m}{2E}}$ (3) 証明（解説参照） (4) $2^{-1/3}\\approx0.79$ 倍"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $p=\\pm\\sqrt{2m(E-mgz)}$，$0\\le z\\le h=E/mg$．\n\\[ J=2\\int_0^h\\sqrt{2m(E-mgz)}\\,dz=2\\sqrt{2m}\\cdot\\frac{2}{3}\\frac{E^{3/2}}{mg}=\\frac{4\\sqrt2}{3}\\frac{E^{3/2}}{g\\sqrt m} . \\]\n(2) $dJ/dE=\\dfrac{2\\sqrt2}{g}\\sqrt{\\dfrac{E}{m}}$ より $\\nu=\\dfrac{g}{2\\sqrt2}\\sqrt{\\dfrac mE}$．$E=mgh$ を代入すると $T=1/\\nu=\\dfrac{2\\sqrt2}{g}\\sqrt{gh}=2\\sqrt{2h/g}$．これは自由落下で高さ $h$ を往復する時間に一致する．\n\n(3) $\\dfrac{\\partial S}{\\partial J}=\\dfrac{dE}{dJ}\\dfrac{\\partial S}{\\partial E}=\\nu\\int_0^z\\frac{m\\,dz}{\\sqrt{2m(E-mgz)}}=\\nu\\int_0^z\\frac{dz}{\\dot z}=\\nu t .$\n\n(4) 断熱不変性より $J\\propto E^{3/2}/g$ が一定，よって $E\\propto g^{2/3}$，$h=E/(mg)\\propto g^{-1/3}$．$g\\to2g$ で $h$ は $2^{-1/3}\\approx0.794$ 倍．エネルギーは $2^{2/3}\\approx1.59$ 倍に増える．"
+   }
+  ],
+  "idea": {
+   "tex": "非調和な周期運動では作用変数から振動数がエネルギーに依存する．作用の断熱不変性から，ゆっくり変わる重力のもとでの高さの変化が積分なしで分かる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $J$：(4sqrt(2)/3)E^(3/2)/(g sqrt(m)) ; $E$：(3g sqrt(m)J/(4sqrt(2)))^(2/3)\n(2) 記述\n(3) 証明\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "作用変数",
+   "角変数",
+   "断熱不変量",
+   "跳ねるボール",
+   "周期運動"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-05-087",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-21",
+  "level": 2,
+  "minutes": 25,
+  "theme": "糸を引き上げて長さを 1/4 にした振り子の振動数と振幅",
+  "topic": "糸を引き上げて長さを 1/4 にした振り子の振動数と振幅",
+  "statement": {
+   "tex": "単振り子の糸をゆっくり引き上げ，長さを $l$ から $l/4$ にする．\n\\begin{enumerate}\n\\item 断熱不変量を述べよ．\n\\item 振動数，角振幅，線振幅はそれぞれ何倍になるか．\n\\item エネルギーは何倍になるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E/\\omega$　(2) $2$ 倍，$4^{3/4}\\approx2.83$ 倍，$4^{-1/4}\\approx0.707$ 倍　(3) $2$ 倍"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\omega\\propto l^{-1/2}$，$E=\\frac12mgl\\theta_0^2\\propto\\omega$ より $\\theta_0\\propto l^{-3/4}$，$l\\theta_0\\propto l^{1/4}$．"
+   }
+  ],
+  "idea": {
+   "tex": "断熱不変量から変化の倍率が分かる．原題の定性的な議論を，具体的な倍率の計算にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) E/ω\n(2) 記述\n(3) 2倍"
+  },
+  "methods": [],
+  "tags": [
+   "断熱不変量",
+   "振り子",
+   "作用変数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "AM-05-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -3534,6 +4049,784 @@
   }
  },
  {
+  "id": "AM-05-088",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-21",
+  "level": 3,
+  "minutes": 35,
+  "theme": "磁場中の調和振動子の作用変数と振動数",
+  "topic": "磁場中の調和振動子の作用変数と振動数",
+  "statement": {
+   "tex": "電荷 $q$，質量 $m$ の粒子が平面内で中心力ポテンシャル $\\frac12m\\omega_0^2r^2$ と，平面に垂直な一様磁場 $B$（ベクトルポテンシャル $\\boldsymbol A=\\frac12\\boldsymbol B\\times\\boldsymbol r$）を受ける．$\\omega_c=qB/m$，$\\Omega=\\sqrt{\\omega_0^2+\\omega_c^2/4}$ とする．\n\\begin{enumerate}\n\\item 極座標でハミルトニアンが $H=\\frac{p_r^2}{2m}+\\frac{p_\\theta^2}{2mr^2}-\\frac{\\omega_c}{2}p_\\theta+\\frac12m\\Omega^2r^2$ となることを示し，ハミルトン＝ヤコビ方程式を変数分離せよ．\n\\item 作用変数を $I_r=\\frac{1}{2\\pi}\\oint p_r\\,dr$，$I_\\theta=p_\\theta$ と定義する．エネルギーを $E=\\Omega(2I_r+|I_\\theta|)-\\frac{\\omega_c}{2}I_\\theta$ と表せることを示せ．\n\\item 動径方向と角度方向の角振動数 $\\omega_r,\\omega_\\theta$ を求め，$I_\\theta>0$ と $I_\\theta<0$ で比較せよ．$\\omega_0\\to0$（純粋な磁場）の極限で何が起こるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）；$W=p_\\theta\\theta+\\int\\sqrt{2m(E+\\frac{\\omega_c}{2}p_\\theta)-\\frac{p_\\theta^2}{r^2}-m^2\\Omega^2r^2}\\,dr$．　(2) 証明（解説参照）．　(3) $\\omega_r=2\\Omega$，$\\omega_\\theta=\\Omega\\,\\mathrm{sgn}(I_\\theta)-\\omega_c/2$；$\\omega_0\\to0$ で $I_\\theta>0$ 側の $\\omega_\\theta\\to0$（軌道中心が動かず，円軌道が原点を囲まない）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $L=\\frac m2(\\dot r^2+r^2\\dot\\theta^2)+q\\dot{\\boldsymbol r}\\cdot\\boldsymbol A-\\frac12m\\omega_0^2r^2$，$\\boldsymbol A=\\frac B2r\\hat\\theta$ より $q\\dot{\\boldsymbol r}\\cdot\\boldsymbol A=\\frac{qB}{2}r^2\\dot\\theta$．$p_\\theta=mr^2\\dot\\theta+\\frac{qB}{2}r^2$．\n\\[ H=\\frac{p_r^2}{2m}+\\frac{(p_\\theta-\\frac{qB}{2}r^2)^2}{2mr^2}+\\frac12m\\omega_0^2r^2=\\frac{p_r^2}{2m}+\\frac{p_\\theta^2}{2mr^2}-\\frac{\\omega_c}{2}p_\\theta+\\frac12m\\Big(\\omega_0^2+\\frac{\\omega_c^2}{4}\\Big)r^2 . \\]\n$\\theta$ は循環座標なので $W=p_\\theta\\theta+W_r(r)$，$\\frac{1}{2m}W_r'^2+\\frac{p_\\theta^2}{2mr^2}-\\frac{\\omega_c}{2}p_\\theta+\\frac12m\\Omega^2r^2=E$ から答えの $W$．\n\n(2) $E'=E+\\frac{\\omega_c}{2}p_\\theta$ は，角振動数 $\\Omega$ の2次元等方調和振動子のエネルギーである．$u=r^2$ とおくと $2mE'-\\frac{p_\\theta^2}{u}-m^2\\Omega^2u=\\frac{m^2\\Omega^2(u-u_-)(u_+-u)}{u}$（$u_\\pm$ は転回点），$dr=\\frac{du}{2\\sqrt u}$ なので\n\\[ I_r=\\frac1\\pi\\int_{r_-}^{r_+}\\sqrt{2mE'-\\frac{p_\\theta^2}{r^2}-m^2\\Omega^2r^2}\\,dr=\\frac{m\\Omega}{2\\pi}\\int_{u_-}^{u_+}\\frac{\\sqrt{(u-u_-)(u_+-u)}}{u}\\,du . \\]\n公式 $\\int_{u_-}^{u_+}\\frac{\\sqrt{(u-u_-)(u_+-u)}}{u}du=\\frac\\pi2(u_-+u_+)-\\pi\\sqrt{u_-u_+}$ と $u_\\pm$ の和・積 $u_-+u_+=\\frac{2E'}{m\\Omega^2}$，$u_-u_+=\\frac{p_\\theta^2}{m^2\\Omega^2}$ を用いて\n\\[ I_r=\\frac{m\\Omega}{2}\\Big(\\frac{E'}{m\\Omega^2}-\\frac{|p_\\theta|}{m\\Omega}\\Big)=\\frac{E'}{2\\Omega}-\\frac{|p_\\theta|}{2}. \\]\nよって $E'=\\Omega(2I_r+|I_\\theta|)$，$E=\\Omega(2I_r+|I_\\theta|)-\\frac{\\omega_c}{2}I_\\theta$．\n\n(3) $\\omega_r=\\partial E/\\partial I_r=2\\Omega$，$\\omega_\\theta=\\partial E/\\partial I_\\theta=\\Omega\\,\\mathrm{sgn}(I_\\theta)-\\frac{\\omega_c}{2}$．$I_\\theta>0$ では $\\omega_\\theta=\\Omega-\\omega_c/2$，$I_\\theta<0$ では $-(\\Omega+\\omega_c/2)$ で，回転の向きにより角速度の大きさが異なる（直交座標での2つの基準振動数 $\\Omega\\pm\\omega_c/2$ に対応）．$\\omega_0\\to0$ で $\\Omega\\to\\omega_c/2$，$I_\\theta>0$ 側で $\\omega_\\theta\\to0$：原点を囲まないサイクロトロン円運動では，原点から見た平均角速度が0になり，軌道中心（案内中心）は動かない．このとき振動数が縮退し，案内中心の方位を表す角が新たな保存量となる．"
+   }
+  ],
+  "idea": {
+   "tex": "磁場は2次元等方振動子にラーモア項 −(ωc/2)pθ を加えるだけで，E=Ω(2Ir+|Iθ|)−(ωc/2)Iθ から回転方向で異なる振動数が出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ハミルトン＝ヤコビ方程式",
+   "作用・角変数",
+   "磁場",
+   "ラーモア",
+   "サイクロトロン"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-05-089",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-21",
+  "level": 3,
+  "minutes": 35,
+  "theme": "sech²井戸の作用変数と量子化",
+  "topic": "sech²井戸の作用変数と量子化",
+  "statement": {
+   "tex": "質量 $m$ の粒子が1次元ポテンシャル $V(x)=-V_0\\,\\mathrm{sech}^2(x/x_0)$（$V_0,x_0>0$）の中で，エネルギー $-V_0<E<0$ の束縛運動をする．$J=\\oint p\\,dx$ とする．\n\\begin{enumerate}\n\\item $J=2\\pi x_0\\big(\\sqrt{2mV_0}-\\sqrt{2m|E|}\\big)$ を示せ．\n\\item 角振動数 $\\omega(E)$ を求め，微小振幅の極限および $E\\to0^-$ の極限を調べよ．\n\\item ボーア＝ゾンマーフェルトの条件 $J=2\\pi\\hbar(n+\\frac12)$ によるエネルギー準位を求め，厳密な量子力学の準位 $E_n=-\\frac{\\hbar^2}{2mx_0^2}(s-n)^2$（$s(s+1)=2mV_0x_0^2/\\hbar^2$）と比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $\\omega=\\frac{1}{x_0}\\sqrt{\\frac{2|E|}{m}}$；$E\\to-V_0$ で $\\sqrt{2V_0/(mx_0^2)}$（調和近似と一致），$E\\to0^-$ で $\\omega\\to0$（周期発散）．　(3) $E_n^{\\rm BS}=-\\frac{\\hbar^2}{2mx_0^2}(\\lambda-n-\\frac12)^2$，$\\lambda=x_0\\sqrt{2mV_0}/\\hbar$；厳密解の $s=\\sqrt{\\lambda^2+\\frac14}-\\frac12\\simeq\\lambda-\\frac12+\\frac1{8\\lambda}$ と大きい $\\lambda$ で一致．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\xi=\\sinh(x/x_0)$ と置換すると $\\mathrm{sech}^2=1/(1+\\xi^2)$，$dx=x_0\\,d\\xi/\\sqrt{1+\\xi^2}$．\n\\[ J=2\\int\\sqrt{2m\\Big(\\frac{V_0}{1+\\xi^2}-|E|\\Big)}\\frac{x_0\\,d\\xi}{\\sqrt{1+\\xi^2}}=2x_0\\sqrt{2m}\\int_{-\\xi_t}^{\\xi_t}\\frac{\\sqrt{(V_0-|E|)-|E|\\xi^2}}{1+\\xi^2}d\\xi , \\]\n$\\xi_t^2=(V_0-|E|)/|E|$．公式 $\\int_{-c}^{c}\\frac{\\sqrt{c^2-\\xi^2}}{1+\\xi^2}d\\xi=\\pi(\\sqrt{1+c^2}-1)$ を用いると（$\\sqrt{|E|}$ をくくり出して $c=\\xi_t$，$\\sqrt{1+c^2}=\\sqrt{V_0/|E|}$）\n\\[ J=2x_0\\sqrt{2m|E|}\\,\\pi\\Big(\\sqrt{V_0/|E|}-1\\Big)=2\\pi x_0\\big(\\sqrt{2mV_0}-\\sqrt{2m|E|}\\big). \\]\n\n(2) $|E|=\\frac{1}{2m}\\big(\\sqrt{2mV_0}-\\frac{J}{2\\pi x_0}\\big)^2$，$E=-|E|$ より $\\nu=\\frac{\\partial E}{\\partial J}=\\frac{1}{2\\pi x_0 m}\\sqrt{2m|E|}$，$\\omega=2\\pi\\nu=\\frac{1}{x_0}\\sqrt{\\frac{2|E|}{m}}$．$E\\to-V_0$ で $\\omega\\to\\sqrt{2V_0/(mx_0^2)}$．底での曲率 $V''(0)=2V_0/x_0^2$ による調和振動数 $\\sqrt{V''(0)/m}$ と一致．$E\\to0^-$ では粒子が遠方まで行き戻るのに無限の時間がかかり $\\omega\\to0$．\n\n(3) $\\sqrt{2m|E|}=\\sqrt{2mV_0}-\\frac{\\hbar}{x_0}(n+\\frac12)$ より $E_n^{\\rm BS}=-\\frac{\\hbar^2}{2mx_0^2}(\\lambda-n-\\frac12)^2$（$n<\\lambda-\\frac12$）．厳密解は $s=-\\frac12+\\sqrt{\\frac14+\\lambda^2}=\\lambda-\\frac12+\\frac{1}{8\\lambda}+O(\\lambda^{-3})$ なので，両者の差は $s$ の $1/(8\\lambda)$ のずれのみ．例えば $\\lambda=10$ で $s=9.5125$ に対しBSは $9.5$ を与える．"
+   }
+  ],
+  "idea": {
+   "tex": "sech²井戸の作用変数は E に関して √|E| の1次式となり，振動数 ∝√|E| と，ほぼ厳密な半古典準位が得られる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "作用・角変数",
+   "ペシュル＝テラー",
+   "ボーア＝ゾンマーフェルト",
+   "半古典近似"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-05-090",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-21",
+  "level": 3,
+  "minutes": 35,
+  "theme": "1:2共鳴振動子の縮退角変数と放物線軌道",
+  "topic": "1:2共鳴振動子の縮退角変数と放物線軌道",
+  "statement": {
+   "tex": "質量 $m$ の2次元調和振動子 $H=\\frac{p_x^2+p_y^2}{2m}+\\frac12k_1x^2+\\frac12k_2y^2$ を考える．作用・角変数を $I_i=\\frac1{2\\pi}\\oint p_i\\,dq_i$，共役な角 $\\vartheta_i$（周期 $2\\pi$）とし，$x=\\sqrt{2I_1/(m\\omega_1)}\\sin\\vartheta_1$，$p_x=\\sqrt{2mI_1\\omega_1}\\cos\\vartheta_1$（$y$ も同様）と書く．\n\\begin{enumerate}\n\\item $\\omega_i=\\sqrt{k_i/m}$ として $H=\\omega_1I_1+\\omega_2I_2$ を示せ．\n\\item $k_2=4k_1$ とする．新しい角 $\\vartheta_a=\\vartheta_1$，$\\vartheta_b=2\\vartheta_1-\\vartheta_2$ に共役な作用 $I_a,I_b$ を，変換が正準になるように $I_1,I_2$ の線形結合で定め，$H$ が $I_a$ だけに依存すること，したがって $\\vartheta_b$ が運動の定数になることを示せ．\n\\item $\\vartheta_b=\\pi/2$ のとき，軌道 $y(x)$ が放物線の一部になることを示せ．$\\vartheta_b=0$ のときの軌道の形も述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $I_a=I_1+2I_2$，$I_b=-I_2$；$H=\\omega_1I_a$，$\\dot\\vartheta_b=0$．　(3) $A=\\sqrt{2I_1/(m\\omega_1)}$，$B=\\sqrt{2I_2/(m\\omega_2)}$ として $y=B(2x^2/A^2-1)$；$\\vartheta_b=0$ では $y=\\frac{2B}{A}x\\sqrt{1-x^2/A^2}$（8の字）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\frac{p_x^2}{2m}+\\frac12k_1x^2=I_1\\omega_1\\cos^2\\vartheta_1+\\frac12m\\omega_1^2\\frac{2I_1}{m\\omega_1}\\sin^2\\vartheta_1=\\omega_1I_1$．$y$ も同様．（$\\{x,p_x\\}_{\\vartheta,I}=\\frac{\\partial x}{\\partial\\vartheta_1}\\frac{\\partial p_x}{\\partial I_1}-\\frac{\\partial x}{\\partial I_1}\\frac{\\partial p_x}{\\partial\\vartheta_1}=1$ も確かめられる．）\n\n(2) 角の線形変換 $\\boldsymbol\\vartheta'=M\\boldsymbol\\vartheta$，$M=\\begin{pmatrix}1&0\\\\2&-1\\end{pmatrix}$ に対し，正準性（母関数 $F_2=\\sum_\\alpha I_\\alpha(M\\boldsymbol\\vartheta)_\\alpha$）から $I_i=\\sum_\\alpha M_{\\alpha i}I_\\alpha$，すなわち $I_1=I_a+2I_b$，$I_2=-I_b$．よって $I_b=-I_2$，$I_a=I_1+2I_2$．$\\det M=-1$ で整数行列なので新しい角も周期 $2\\pi$ をもつ．$\\{\\vartheta_a,I_a\\}=1$，$\\{\\vartheta_b,I_b\\}=2\\cdot0-1\\cdot(-1)=1$，$\\{\\vartheta_a,I_b\\}=0$，$\\{\\vartheta_b,I_a\\}=2\\cdot1-1\\cdot2=0$ を確認できる．$\\omega_2=2\\omega_1$ なので $H=\\omega_1(I_1+2I_2)=\\omega_1I_a$．$\\dot\\vartheta_b=\\partial H/\\partial I_b=0$：$\\vartheta_b$ は運動の定数（縮退に伴う追加の保存量）．\n\n(3) $\\vartheta_2=2\\vartheta_1-\\vartheta_b$．$x=A\\sin\\vartheta_1$，$y=B\\sin(2\\vartheta_1-\\vartheta_b)$．$\\vartheta_b=\\pi/2$：$y=-B\\cos2\\vartheta_1=-B(1-2\\sin^2\\vartheta_1)=B\\Big(\\frac{2x^2}{A^2}-1\\Big)$，$|x|\\le A$ の放物線の弧を往復する．$\\vartheta_b=0$：$y=B\\sin2\\vartheta_1=\\frac{2B}{A}x\\cos\\vartheta_1=\\pm\\frac{2B}{A}x\\sqrt{1-x^2/A^2}$，原点で交差する8の字（リサジュー図形）．"
+   }
+  ],
+  "idea": {
+   "tex": "共鳴振動子では整数行列で角変数を組み替えると，一つの角が保存量となり閉じた軌道の形（放物線・8の字）を決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "作用・角変数",
+   "縮退",
+   "共鳴",
+   "リサジュー図形",
+   "正準変換"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-05-091",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "横振動するばね系の非線形振動数シフト",
+  "topic": "横振動するばね系の非線形振動数シフト",
+  "statement": {
+   "tex": "滑らかな水平面上で，質量 $m$ の質点が $y$ 軸上だけを動けるように拘束されている．質点は 2 本の同じばね（ばね定数 $k$，自然長 $b$）で点 $(\\pm a,0)$ に結ばれている．ただし $a\\ge b$ とする．\n\\begin{enumerate}\n\\item ポテンシャル $V(y)$ を $y$ について 4 次まで展開し，$V=V_0+\\tfrac12 m\\omega_0^2y^2+\\lambda y^4$ の形で $\\omega_0,\\lambda$ を求めよ．\n\\item $a>b$ とする．作用変数 $J$ を用いた 1 次の正準摂動論で振動数 $\\omega(J)$ を求め，振幅 $A$ を用いた相対シフト $\\Delta\\omega/\\omega_0$ を $a,b,A$ で表せ．また，摂動論が使える振幅の目安を述べよ．\n\\item $a=b$（ばねが自然長で張られている）のとき，小振幅 $A$ の振動の周期 $T$ を求めよ．$\\displaystyle\\int_0^1\\frac{du}{\\sqrt{1-u^4}}=\\frac{\\Gamma(1/4)^2}{4\\sqrt{2\\pi}}\\simeq1.311$ を用いてよい．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_0^2=\\dfrac{2k(a-b)}{ma}$，$\\lambda=\\dfrac{kb}{4a^3}$　(2) $\\omega(J)=\\omega_0+\\dfrac{3\\lambda J}{m^2\\omega_0^2}$，$\\dfrac{\\Delta\\omega}{\\omega_0}=\\dfrac{3bA^2}{16a^2(a-b)}$（$A^2\\ll a(a-b)/b$）　(3) $T\\simeq\\dfrac{4\\times1.311\\,a}{A}\\sqrt{\\dfrac{2m}{k}}\\approx\\dfrac{7.42\\,a}{A}\\sqrt{\\dfrac mk}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 各ばねの長さは $\\sqrt{a^2+y^2}=a+\\frac{y^2}{2a}-\\frac{y^4}{8a^3}+\\cdots$．よって\n\\[V=2\\cdot\\frac k2\\left(\\sqrt{a^2+y^2}-b\\right)^2=k\\left[(a-b)+\\frac{y^2}{2a}-\\frac{y^4}{8a^3}\\right]^2=k(a-b)^2+\\frac{k(a-b)}{a}y^2+\\frac{kb}{4a^3}y^4+O(y^6).\\]\nしたがって $\\frac12m\\omega_0^2=k(a-b)/a$ より $\\omega_0^2=2k(a-b)/(ma)$，$\\lambda=kb/(4a^3)$．$a=b$ でも 4 次項は残る点に注意．\n\n(2) 無摂動系の作用角変数は $y=\\sqrt{2J/(m\\omega_0)}\\sin\\phi$，$H_0=\\omega_0J$．1 次の補正は摂動の角変数平均で，$\\langle\\sin^4\\phi\\rangle=3/8$ より\n\\[\\langle\\lambda y^4\\rangle=\\lambda\\frac38\\left(\\frac{2J}{m\\omega_0}\\right)^2=\\frac{3\\lambda J^2}{2m^2\\omega_0^2},\\qquad \\omega(J)=\\frac{\\partial}{\\partial J}\\Big(\\omega_0J+\\frac{3\\lambda J^2}{2m^2\\omega_0^2}\\Big)=\\omega_0+\\frac{3\\lambda J}{m^2\\omega_0^2}.\\]\n平均化されたハミルトニアンは $\\phi$ を含まないので $J$（したがって振幅）に永年変化はない．$J=m\\omega_0A^2/2$ を代入して\n\\[\\frac{\\Delta\\omega}{\\omega_0}=\\frac{3\\lambda A^2}{2m\\omega_0^2}=\\frac{3bA^2}{16a^2(a-b)}.\\]\n4 次項が 2 次項に比べ小さい条件 $\\lambda A^2\\ll m\\omega_0^2$ から $A^2\\ll a(a-b)/b$ 程度が目安．$a\\to b$ でシフトは発散し，摂動論は破綻する．\n\n(3) $a=b$ では $\\omega_0=0$ で，小振幅では $V-V_0\\simeq\\lambda y^4$，$\\lambda=k/(4a^2)$ の純 4 次振動子．エネルギー保存 $\\frac12m\\dot y^2+\\lambda y^4=\\lambda A^4$ より\n\\[T=4\\int_0^A\\frac{dy}{\\sqrt{2\\lambda(A^4-y^4)/m}}=\\frac4A\\sqrt{\\frac m{2\\lambda}}\\int_0^1\\frac{du}{\\sqrt{1-u^4}}=\\frac{4a}{A}\\sqrt{\\frac{2m}{k}}\\times1.311.\\]\n周期は振幅に反比例し，振幅ゼロで無限大になる（調和近似が存在しない）．"
+   }
+  ],
+  "idea": {
+   "tex": "横振動では $a>b$ の張力が線形復元力を与え，ばねの幾何学的非線形性が常に正の 4 次項を作る．張力ゼロの極限では摂動論が破綻し純 4 次振動子になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準摂動論",
+   "作用角変数",
+   "非線形振動",
+   "振動数シフト",
+   "4次振動子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-05-092",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ケプラー問題の動径作用変数",
+  "topic": "ケプラー問題の動径作用変数",
+  "statement": {
+   "tex": "質量 $m$，ポテンシャル $-\\alpha/r$ の平面運動（角運動量 $L>0$）を動径の位相平面 $(r,p_r)$ で考える．\n\\begin{enumerate}\n\\item 位相平面の平衡点 $(r_0,0)$ とそのエネルギー $E_{\\min}$ を求めよ．\n\\item $E_{\\min}<E<0$ の閉軌道が囲む面積 $J_r=\\oint p_r\\,dr$ を計算し，$J_r=2\\pi\\left(\\alpha\\sqrt{\\dfrac{m}{2|E|}}-L\\right)$ を示せ．\n\\item $I_r=J_r/2\\pi$ を用いて $E(I_r,L)$ を求め，動径運動の角振動数 $\\omega_r=\\partial E/\\partial I_r$ と方位運動の角振動数 $\\omega_\\varphi=\\partial E/\\partial L$ が等しいことを示せ．これは軌道について何を意味するか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $r_0=L^2/(m\\alpha)$，$E_{\\min}=-m\\alpha^2/(2L^2)$．　(2) 証明（解説参照）．　(3) $E=-\\dfrac{m\\alpha^2}{2(I_r+L)^2}$，$\\omega_r=\\omega_\\varphi=\\dfrac{m\\alpha^2}{(I_r+L)^3}$．縮退により束縛軌道はすべて閉じる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $p_r^2=2m(E+\\alpha/r)-L^2/r^2$．平衡点は $V_{\\rm eff}=\\frac{L^2}{2mr^2}-\\frac\\alpha r$ の最小点：$V'_{\\rm eff}=0$ より $r_0=L^2/(m\\alpha)$，$E_{\\min}=V_{\\rm eff}(r_0)=-\\dfrac{m\\alpha^2}{2L^2}$．\n\n(2) $J_r=2\\displaystyle\\int_{r_1}^{r_2}\\frac{\\sqrt{2mEr^2+2m\\alpha r-L^2}}{r}dr$．$\\sqrt{-(Ar^2-Br+C)}$ 型で，$A=2m|E|$，$B=2m\\alpha$，$C=L^2$．公式\n\\[\\int_{r_1}^{r_2}\\frac{\\sqrt{-A(r-r_1)(r-r_2)}}{r}dr=\\frac\\pi2\\left(\\frac{B}{\\sqrt A}-2\\sqrt C\\right)\\]\n（$r_1r_2=C/A$，$r_1+r_2=B/A$）を用いると\n$J_r=\\pi\\left(\\dfrac{2m\\alpha}{\\sqrt{2m|E|}}-2L\\right)=2\\pi\\left(\\alpha\\sqrt{\\dfrac{m}{2|E|}}-L\\right)$．\n\n(3) $I_r+L=\\alpha\\sqrt{m/2|E|}$ より $E=-\\dfrac{m\\alpha^2}{2(I_r+L)^2}$．$E$ は $I_r+L$ だけの関数なので\n$\\omega_r=\\partial E/\\partial I_r=\\dfrac{m\\alpha^2}{(I_r+L)^3}=\\partial E/\\partial L=\\omega_\\varphi$．\n動径の1周期の間に方位角がちょうど $2\\pi$ 進むので，すべての束縛軌道が閉じる（近点移動がない）．これは $1/r$ ポテンシャル特有の縮退である．"
+   }
+  ],
+  "idea": {
+   "tex": "位相図の閉曲線の面積が動径作用変数であり，E が I_r+L のみに依存する縮退がケプラー軌道の閉性を説明する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "作用角変数",
+   "ケプラー問題",
+   "位相図",
+   "縮退"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-05-093",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-21",
+  "level": 3,
+  "minutes": 35,
+  "theme": "一様磁場中の古典作用とその焦点",
+  "topic": "一様磁場中の古典作用とその焦点",
+  "statement": {
+   "tex": "質量 $m$，電荷 $q$ の粒子が一様磁場 $\\boldsymbol{B}=B\\hat z$ 中で $xy$ 平面内を運動する．対称ゲージ $\\boldsymbol{A}=\\frac B2(-y,x,0)$ をとり（ガウス単位），ラグランジアンを\n\\[ L=\\frac m2(\\dot x^2+\\dot y^2)+\\frac{qB}{2c}(x\\dot y-y\\dot x) \\]\nとする．$\\omega_c=qB/(mc)>0$ とおく．\n\\begin{enumerate}\n\\item 時刻 $0$ に $\\boldsymbol r_0=(x_0,y_0)$，時刻 $T$ に $\\boldsymbol r_1=(x_1,y_1)$ を通る古典軌道（$0<\\omega_cT<2\\pi$）に沿った作用が\n\\[ S_{\\rm cl}=\\frac{m\\omega_c}{4}\\cot\\frac{\\omega_cT}{2}\\,|\\boldsymbol r_1-\\boldsymbol r_0|^2+\\frac{qB}{2c}(x_0y_1-y_0x_1) \\]\nとなることを示せ．\n\\item $E=-\\partial S_{\\rm cl}/\\partial T$ を求め，円軌道の幾何から物理的に解釈せよ．\n\\item $\\omega_c\\to0$ の極限，および $T\\to2\\pi/\\omega_c$ のときに何が起こるかを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）\n(2) $E=\\dfrac{m\\omega_c^2|\\boldsymbol r_1-\\boldsymbol r_0|^2}{8\\sin^2(\\omega_cT/2)}$（半径 $R$ の円運動のエネルギー $m\\omega_c^2R^2/2$，弦長 $2R\\sin(\\omega_cT/2)$）\n(3) $\\omega_c\\to0$ で自由粒子の $m|\\Delta\\boldsymbol r|^2/(2T)$．$T\\to2\\pi/\\omega_c$ では全軌道が出発点に戻る焦点となり，$\\boldsymbol r_1\\ne\\boldsymbol r_0$ には有限エネルギーで到達できず $S_{\\rm cl}\\to-\\infty$ 的に発散．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 運動方程式は $m\\ddot x=\\frac{qB}{c}\\dot y$，$m\\ddot y=-\\frac{qB}{c}\\dot x$．$z=x+iy$ とすると $\\ddot z=-i\\omega_c\\dot z$ で，$\\dot z=we^{-i\\omega_ct}$．$\\theta=\\omega_cT$ とおき境界条件を課すと $z_1-z_0=w(1-e^{-i\\theta})/(i\\omega_c)$，$1-e^{-i\\theta}=2ie^{-i\\theta/2}\\sin\\frac\\theta2$ より\n\\[ v_0=w=\\frac{\\omega_c\\,\\Delta z\\,e^{i\\theta/2}}{2\\sin(\\theta/2)},\\qquad v_1=we^{-i\\theta}=\\frac{\\omega_c\\,\\Delta z\\,e^{-i\\theta/2}}{2\\sin(\\theta/2)}\\quad(\\Delta z=z_1-z_0). \\]\n$L$ は $(\\boldsymbol r,\\dot{\\boldsymbol r})$ の2次同次式なので，運動方程式を使うと $L=\\frac12\\frac{d}{dt}(\\boldsymbol p\\cdot\\boldsymbol r)$（$\\boldsymbol p=\\partial L/\\partial\\dot{\\boldsymbol r}$）．ここで $\\boldsymbol p\\cdot\\boldsymbol r=m\\boldsymbol v\\cdot\\boldsymbol r+\\frac{qB}{2c}(-yx+xy)=m\\boldsymbol v\\cdot\\boldsymbol r$ だから\n\\[ S_{\\rm cl}=\\frac m2\\left[\\boldsymbol v_1\\cdot\\boldsymbol r_1-\\boldsymbol v_0\\cdot\\boldsymbol r_0\\right]=\\frac m2\\mathrm{Re}\\left[\\bar z_1v_1-\\bar z_0v_0\\right]. \\]\n$c=\\cos\\frac\\theta2,\\ s=\\sin\\frac\\theta2$ として\n\\[ \\mathrm{Re}\\!\\left[(|z_1|^2-\\bar z_1z_0)e^{-i\\theta/2}-(\\bar z_0z_1-|z_0|^2)e^{i\\theta/2}\\right]=c|\\Delta z|^2-2s\\,\\mathrm{Im}(\\bar z_1z_0)=c|\\Delta z|^2+2s(x_0y_1-y_0x_1). \\]\nよって $S_{\\rm cl}=\\frac{m\\omega_c}{4s}\\left[c|\\Delta z|^2+2s(x_0y_1-y_0x_1)\\right]$ となり，$m\\omega_c/2=qB/(2c)$ を用いて与式を得る．\n\\item 第2項は $T$ によらないので\n\\[ E=-\\frac{\\partial S_{\\rm cl}}{\\partial T}=\\frac{m\\omega_c}{4}\\cdot\\frac{\\omega_c}{2\\sin^2(\\omega_cT/2)}|\\Delta\\boldsymbol r|^2=\\frac{m\\omega_c^2|\\Delta\\boldsymbol r|^2}{8\\sin^2(\\omega_cT/2)}. \\]\n軌道は半径 $R$ のサイクロトロン円で，時間 $T$ に中心角 $\\omega_cT$ だけ回るから弦長 $|\\Delta\\boldsymbol r|=2R\\sin(\\omega_cT/2)$．速さ $\\omega_cR$ なので $E=\\frac12m\\omega_c^2R^2$ と一致する．\n\\item $\\omega_c\\to0$ では $\\cot(\\omega_cT/2)\\simeq2/(\\omega_cT)$ より第1項 $\\to m|\\Delta\\boldsymbol r|^2/(2T)$，第2項 $\\to0$ で自由粒子の作用に戻る．$\\omega_cT\\to2\\pi$ では $\\sin(\\omega_cT/2)\\to0$ で，(2) より $\\boldsymbol r_1\\neq\\boldsymbol r_0$ に達するには $E\\to\\infty$ が必要．これは周期 $2\\pi/\\omega_c$ 後にどの初速度の軌道も出発点に戻る（焦点・コースティック）ためで，伝播関数の前因子 $\\propto1/\\sin(\\omega_cT/2)$ もここで発散する．第2項はゲージ依存で，ゲージ変換により端点の関数の差だけ変わる．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "2次ラグランジアンでは S=½[p·r] と端点量だけで作用が書ける．サイクロトロン周期で全軌道が再集束し作用が特異になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "古典作用",
+   "ランダウ問題",
+   "対称ゲージ",
+   "ハミルトン・ヤコビ",
+   "コースティック"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-05-094",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "逆二乗反発つき調和振動子の等時性",
+  "topic": "逆二乗反発つき調和振動子の等時性",
+  "statement": {
+   "tex": "$q>0$ 上を運動する質量 $m$ の粒子のハミルトニアンを\n\\[ H=\\frac{p^2}{2m}+\\frac12kq^2+\\frac{\\lambda}{2q^2}\\qquad(k,\\lambda>0) \\]\nとし，$\\omega=\\sqrt{k/m}$ とおく．\n\\begin{enumerate}\n\\item $Q=q^2$ が $\\ddot Q=\\dfrac{4E}{m}-4\\omega^2Q$ を満たすことを示し，$q(t)^2$ を求めよ（$E$ はエネルギー）．周期が振幅によらないことを示し，その値を求めよ．\n\\item 作用変数 $J=\\dfrac1{2\\pi}\\oint p\\,dq$ を求め，$E$ を $J$ で表せ．\n\\item $\\lambda\\to0$ の極限で，周期が通常の調和振動子の周期の半分になる理由を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $q^2=\\dfrac{E+\\sqrt{E^2-k\\lambda}\\cos 2\\omega t}{k}$（時刻原点を最大点に選ぶ），周期 $\\pi/\\omega=\\pi\\sqrt{m/k}$（振幅によらない）．\n(2) $J=\\dfrac{E}{2\\omega}-\\dfrac{\\sqrt{m\\lambda}}{2}$，$E=2\\omega J+\\omega\\sqrt{m\\lambda}$．\n(3) $\\lambda\\to0$ で壁 $q=0$ での完全弾性反射となり，調和振動子の片側半周期の往復だけが残るため．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\ddot Q=2\\dot q^2+2q\\ddot q$．運動方程式 $m\\ddot q=-kq+\\lambda/q^3$ とエネルギー $\\tfrac12m\\dot q^2=E-\\tfrac12kQ-\\lambda/(2Q)$ を代入：\n\\[ \\ddot Q=\\frac4m\\Big(E-\\frac{kQ}2-\\frac{\\lambda}{2Q}\\Big)-\\frac{2kQ}{m}+\\frac{2\\lambda}{mQ}=\\frac{4E}{m}-4\\omega^2Q . \\]\nよって $Q=E/k+C\\cos(2\\omega t+\\delta)$．転回点（$\\dot q=0$）は $\\tfrac12kQ^2-EQ+\\tfrac\\lambda2=0$ の根 $Q_\\pm=(E\\pm\\sqrt{E^2-k\\lambda})/k$ なので $C=\\sqrt{E^2-k\\lambda}/k$．$q=\\sqrt Q$ の周期は $\\pi/\\omega$ で $E$ によらない．\n\n(2) $2m(E-\\tfrac12kQ-\\tfrac{\\lambda}{2Q})=\\dfrac{mk}{Q}(Q_+-Q)(Q-Q_-)$，$dq=dQ/(2\\sqrt Q)$ より\n\\[ \\int_{q_-}^{q_+}p\\,dq=\\frac{\\sqrt{mk}}2\\int_{Q_-}^{Q_+}\\frac{\\sqrt{(Q_+-Q)(Q-Q_-)}}{Q}dQ=\\frac{\\sqrt{mk}}2\\,\\pi\\Big(\\frac{Q_++Q_-}2-\\sqrt{Q_+Q_-}\\Big). \\]\n$Q_++Q_-=2E/k,\\ Q_+Q_-=\\lambda/k$ を使い，$J=\\frac{2}{2\\pi}\\times$(上式) $=\\dfrac{E}{2\\omega}-\\dfrac{\\sqrt{m\\lambda}}2$．$\\partial E/\\partial J=2\\omega$ は (1) の周期 $\\pi/\\omega$ と整合．\n\n(3) $\\lambda\\to0$ では $q>0$ の調和振動子に $q=0$ の反射壁を付けた系になり，$q=0$ から最大点へ行って戻る運動（調和振動子の半周期）を繰り返す．これは3次元等方振動子の動径運動（$\\lambda=L^2/m$）と同じ構造である．"
+   }
+  ],
+  "idea": {
+   "tex": "Q=q² が調和振動子になる変換で，逆二乗反発を加えても周期が振幅によらない（等時ポテンシャル）ことを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $J$：E/(2ω)-sqrt(mλ)/2 ; $E$：2ωJ+ω sqrt(mλ)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "等時性",
+   "作用変数",
+   "isotonic oscillator",
+   "遠心力ポテンシャル",
+   "ハミルトン力学"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-05-095",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-21",
+  "level": 3,
+  "minutes": 35,
+  "theme": "極座標での作用変数と縮退",
+  "topic": "極座標での作用変数と縮退",
+  "statement": {
+   "tex": "質量 $m$，角振動数 $\\omega$ の2次元等方調和振動子 $H=\\dfrac{p_r^2}{2m}+\\dfrac{p_\\varphi^2}{2mr^2}+\\dfrac12m\\omega^2r^2$ を極座標 $(r,\\varphi)$ で考える．\n\\begin{enumerate}\n\\item ハミルトン–ヤコビ方程式を変数分離し，作用変数 $J_\\varphi=\\oint p_\\varphi\\,d\\varphi$ と $J_r=\\oint p_r\\,dr$ を，エネルギー $E$ と角運動量 $\\ell\\,(\\ge0)$ で表せ．\n\\item $H$ を $J_r,J_\\varphi$ で表し，2つの基本振動数 $\\nu_r,\\nu_\\varphi$ を求めよ．$\\nu_r/\\nu_\\varphi$ の値は軌道の形について何を意味するか．\n\\item 量子化条件 $J_r=2\\pi\\hbar(n_r+\\tfrac12)$，$J_\\varphi=2\\pi\\hbar|m_\\ell|$（$n_r=0,1,\\dots$，$m_\\ell\\in\\mathbb Z$）を課したときのエネルギー準位と，$E=3\\hbar\\omega$ の準位の縮退度を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $J_\\varphi=2\\pi\\ell$，$J_r=\\pi\\left(\\dfrac{E}{\\omega}-\\ell\\right)$．\n(2) $H=\\dfrac{\\omega}{2\\pi}(2J_r+J_\\varphi)$，$\\nu_r=\\omega/\\pi$，$\\nu_\\varphi=\\omega/2\\pi$；$\\nu_r/\\nu_\\varphi=2$ で，1公転に動径が2往復する閉じた軌道（中心が原点の楕円）．\n(3) $E=\\hbar\\omega(2n_r+|m_\\ell|+1)$；$E=3\\hbar\\omega$ は $(n_r,m_\\ell)=(1,0),(0,\\pm2)$ の3重縮退．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $W=W_r(r)+\\ell\\varphi$ とおくとHJ方程式は $\\dfrac{1}{2m}\\left(W_r'^2+\\dfrac{\\ell^2}{r^2}\\right)+\\dfrac12m\\omega^2r^2=E$．$p_\\varphi=\\ell$ は一定なので $J_\\varphi=2\\pi\\ell$．\n$p_r=\\sqrt{2mE-\\ell^2/r^2-m^2\\omega^2r^2}$．$u=r^2$ と置くと $dr=du/(2\\sqrt u)$ で\n$p_r=\\dfrac{m\\omega\\sqrt{(u-u_-)(u_+-u)}}{\\sqrt u}$（$u_\\pm$ は $m^2\\omega^2u^2-2mEu+\\ell^2=0$ の根）なので\n\\[ J_r=2\\int_{r_-}^{r_+}p_r\\,dr=m\\omega\\int_{u_-}^{u_+}\\frac{\\sqrt{(u-u_-)(u_+-u)}}{u}\\,du. \\]公式 $\\int_{u_-}^{u_+}\\frac{\\sqrt{(u-u_-)(u_+-u)}}{u}du=\\frac{\\pi}{2}(u_++u_--2\\sqrt{u_+u_-})$ と $u_++u_-=2E/(m\\omega^2)$，$\\sqrt{u_+u_-}=\\ell/(m\\omega)$ を用いると\n\\[ J_r=m\\omega\\cdot\\frac{\\pi}{2}\\left(\\frac{2E}{m\\omega^2}-\\frac{2\\ell}{m\\omega}\\right)=\\pi\\left(\\frac{E}{\\omega}-\\ell\\right). \\]\n(2) $E=\\omega\\left(\\dfrac{J_r}{\\pi}+\\dfrac{J_\\varphi}{2\\pi}\\right)=\\dfrac{\\omega}{2\\pi}(2J_r+J_\\varphi)$．$\\nu_r=\\partial H/\\partial J_r=\\omega/\\pi$，$\\nu_\\varphi=\\partial H/\\partial J_\\varphi=\\omega/(2\\pi)$．比が有理数（2）なので全ての軌道が閉じ，1公転の間に $r$ が2周期振動する．これはデカルト座標で見た中心が原点の楕円と整合する（周期 $2\\pi/\\omega$ の間に原点からの距離は最大を2回とる）．\n(3) $E=\\frac{\\omega}{2\\pi}\\cdot2\\pi\\hbar\\,(2n_r+1+|m_\\ell|)=\\hbar\\omega(2n_r+|m_\\ell|+1)$．$2n_r+|m_\\ell|=2$ を満たすのは $(1,0),(0,2),(0,-2)$ の3つ．これはデカルト座標の $\\hbar\\omega(n_x+n_y+1)$ の $n_x+n_y=2$ の縮退度3と一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "等方振動子を極座標で作用変数化すると H が 2J_r+J_φ の組合せにしか依存せず，振動数比 2 が軌道の閉性と量子準位の縮退を同時に説明する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ハミルトン–ヤコビ方程式",
+   "作用変数",
+   "等方調和振動子",
+   "縮退",
+   "EBK量子化"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-05-096",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "急変と断熱変化での位相空間分布の比較",
+  "topic": "急変と断熱変化での位相空間分布の比較",
+  "statement": {
+   "tex": "1次元調和ポテンシャル $V=\\tfrac12m\\omega^2x^2$ 中に相互作用しない多数の粒子があり，はじめ $\\omega=\\omega_1$ で，エネルギーが $E_1$ 以下の領域に位相空間密度 $f_1$ で一様に分布している．\n\\begin{enumerate}\n\\item 粒子数 $N$ と1粒子あたりの平均エネルギー $\\langle E\\rangle$ を求めよ．\n\\item $\\omega$ を $\\omega_1$ から $\\omega_2$ へ十分ゆっくり変えた後の平均エネルギーと，粒子の最大エネルギーを求めよ．\n\\item 逆に $\\omega$ を瞬間的に $\\omega_2$ へ変えた場合，直後の平均エネルギーと最大エネルギーを求めよ．どちらの場合でも，急変の方が平均エネルギーが大きいか等しいことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $N=\\dfrac{2\\pi E_1f_1}{\\omega_1}$，$\\langle E\\rangle=\\dfrac{E_1}{2}$．　(2) 平均 $\\dfrac{\\omega_2}{2\\omega_1}E_1$，最大 $\\dfrac{\\omega_2}{\\omega_1}E_1$．　(3) 平均 $\\dfrac{E_1}{4}\\left(1+\\dfrac{\\omega_2^2}{\\omega_1^2}\\right)$，最大 $E_1\\max\\left(1,\\dfrac{\\omega_2^2}{\\omega_1^2}\\right)$；$\\frac14(1+r^2)-\\frac r2=\\frac14(1-r)^2\\ge0$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) エネルギー $E$ 以下の領域は楕円で，面積は $\\pi\\sqrt{2mE}\\sqrt{2E/(m\\omega^2)}=2\\pi E/\\omega$．よって $N=f_1\\cdot2\\pi E_1/\\omega_1$．エネルギー $E$ と $E+dE$ の間の面積は $2\\pi dE/\\omega_1$ で $E$ によらないので，分布は $[0,E_1]$ 上で一様，$\\langle E\\rangle=E_1/2$．\n(2) 各粒子の作用 $I=E/\\omega$ が断熱不変量なので $E\\to E\\,\\omega_2/\\omega_1$．エネルギー分布は一様のまま $[0,E_1\\omega_2/\\omega_1]$ に伸縮し，平均 $\\dfrac{\\omega_2}{2\\omega_1}E_1$，最大 $\\dfrac{\\omega_2}{\\omega_1}E_1$．（占有面積 $2\\pi E_1/\\omega_1$ は不変．）\n(3) 急変の瞬間 $(x,p)$ は変わらない．無次元化 $p=\\sqrt{2mE_1}\\,\\rho\\cos\\phi$，$x=\\sqrt{2E_1/(m\\omega_1^2)}\\,\\rho\\sin\\phi$（$0\\le\\rho\\le1$）とすると一様分布は円板上一様で，$\\langle\\rho^2\\cos^2\\phi\\rangle=\\langle\\rho^2\\sin^2\\phi\\rangle=\\tfrac14$．新しいエネルギーは\n\\[ E'=E_1\\rho^2\\left(\\cos^2\\phi+r^2\\sin^2\\phi\\right),\\qquad r=\\omega_2/\\omega_1 \\]\nなので $\\langle E'\\rangle=\\dfrac{E_1}{4}(1+r^2)$，最大は $\\rho=1$ で $E_1\\max(1,r^2)$．断熱変化との差は $\\dfrac{E_1}{4}(1+r^2)-\\dfrac{E_1}{2}r=\\dfrac{E_1}{4}(1-r)^2\\ge0$ で，$\\omega$ を上げる場合も下げる場合も急変の方が大きい（等号は $r=1$）．急変では位相空間の楕円が新しいエネルギー面と合わず，余分な仕事がなされる．"
+   }
+  ],
+  "idea": {
+   "tex": "位相空間体積は急変でも断熱変化でも保存するが，エネルギー面との整合の仕方が違うため平均エネルギーに差が生じ，その差は常に非負（断熱変化が最小仕事）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "断熱不変量",
+   "リウヴィルの定理",
+   "調和振動子",
+   "急変近似",
+   "位相空間分布"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-05-097",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-21",
+  "level": 3,
+  "minutes": 35,
+  "theme": "質量放出する星のまわりの軌道：断熱と急変",
+  "topic": "質量放出する星のまわりの軌道：断熱と急変",
+  "statement": {
+   "tex": "質量 $m$ の小天体が質量 $M\\ (\\gg m)$ の恒星（原点に固定）のまわりをポテンシャル $V=-GMm/r$ の下で平面運動している．\n\\begin{enumerate}\n\\item 束縛軌道 $(E<0)$ について，動径の作用変数 $I_r=\\dfrac1{2\\pi}\\oint p_r\\,dr$ が $I_r=-L+GMm\\sqrt{\\dfrac{m}{-2E}}$（$L=p_\\theta$）となることを用いて，恒星が質量をゆっくり失うとき $E$，長半径 $a$，離心率 $e$ がそれぞれ $M$ にどう依存するか求めよ．\n\\item 離心率 $e_0$ の軌道で，天体が近点にいる瞬間に恒星の質量が瞬時に $\\mu M$（$0<\\mu<1$）になった．新しい軌道が束縛されるための $\\mu$ の条件を求めよ．\n\\item 同じことが遠点で起きた場合の条件を求め，円軌道 $(e_0=0)$ の場合と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E\\propto M^2$，$a\\propto M^{-1}$，$e$ は不変．　(2) $\\mu>\\dfrac{1+e_0}{2}$．　(3) $\\mu>\\dfrac{1-e_0}{2}$；円軌道ではどちらも $\\mu>1/2$（半分以上失うと脱出）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ゆっくりした変化では $L$（厳密な保存量，中心力のまま）と $I_r$ が不変．よって $GMm^{3/2}/\\sqrt{-2E}$ が一定，$-E\\propto M^2$．$a=\\dfrac{GMm}{-2E}\\propto M^{-1}$．離心率は $1-e^2=\\dfrac{-2EL^2}{G^2M^2m^3}$ で，分子 $\\propto M^2$，分母 $\\propto M^2$ なので $e$ は一定．\n(2) 近点 $r_p=a(1-e_0)$ で速さは $v_p^2=\\dfrac{GM(1+e_0)}{a(1-e_0)}$．瞬間的な変化で位置・速度は変わらないから，新しいエネルギーは\n\\[ E'=\\frac m2v_p^2-\\frac{\\mu GMm}{r_p}=\\frac{GMm}{a(1-e_0)}\\left(\\frac{1+e_0}{2}-\\mu\\right). \\]\n$E'<0$ の条件は $\\mu>\\dfrac{1+e_0}{2}$．\n(3) 遠点 $r_a=a(1+e_0)$，$v_a^2=\\dfrac{GM(1-e_0)}{a(1+e_0)}$ より $E'=\\dfrac{GMm}{a(1+e_0)}\\left(\\dfrac{1-e_0}2-\\mu\\right)$，条件は $\\mu>\\dfrac{1-e_0}{2}$．円軌道ではいずれも $\\mu>1/2$．速い近点での急変ほど脱出しやすい．急変では $I_r$ は保存せず，断熱不変量の議論は使えない．"
+   }
+  ],
+  "idea": {
+   "tex": "ケプラー運動の作用変数から，ゆっくりした質量放出では離心率が保たれ軌道が相似に広がることが分かる．急変では位置と速度を引き継いだエネルギー計算になり，近点・遠点で脱出条件が異なる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "断熱不変量",
+   "ケプラー問題",
+   "作用変数",
+   "質量放出",
+   "軌道"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-05-098",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-21",
+  "level": 3,
+  "minutes": 40,
+  "theme": "三次元調和振動子の作用変数",
+  "topic": "三次元調和振動子の作用変数",
+  "statement": {
+   "tex": "三次元等方調和振動子 $V(r)=\\frac12 m\\omega^2r^2$ 中の質点を極座標の Hamilton-Jacobi 理論で扱う．角運動量の大きさを $\\alpha_2$，その $x_3$ 成分を $\\alpha_3$，エネルギーを $W$ とし，角度部分の作用変数は $J_\\theta=2\\pi(\\alpha_2-\\alpha_3)$，$J_\\phi=2\\pi\\alpha_3$ である．\n\\begin{enumerate}\n\\item 動径の作用変数 $J_r=\\oint p_r\\,dr$，$p_r=\\sqrt{2m\\left(W-\\frac12 m\\omega^2r^2\\right)-\\alpha_2^2/r^2}$ を計算し，$J_r=\\pi\\left(\\dfrac{W}{\\omega}-\\alpha_2\\right)$ を示せ．（ヒント：$s=r^2$ と置き換える．）\n\\item $W$ を $J_r,J_\\theta,J_\\phi$ で表し，動径運動の振動数 $\\nu_r$ と角度運動の振動数 $\\nu_\\theta=\\partial W/\\partial J_\\theta$ を求めよ．\n\\item $\\nu_r/\\nu_\\theta$ の値から，軌道が閉じること，さらに $r$ が一周の間に何回極大になるかを答えよ．Coulomb ポテンシャルの場合（$W=-2\\pi^2 mk^2/(J_r+J_\\theta+J_\\phi)^2$，$V=-k/r$）と比較し，軌道の形の違いを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照） (2) $W=\\dfrac{\\omega}{2\\pi}(2J_r+J_\\theta+J_\\phi)$，$\\nu_r=\\dfrac{\\omega}{\\pi}$，$\\nu_\\theta=\\dfrac{\\omega}{2\\pi}$ (3) $\\nu_r/\\nu_\\theta=2$，閉軌道，一周で $r$ は2回極大（中心が原点の楕円）．Coulomb では比 1 で1回極大（焦点が原点の楕円）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $s=r^2$ とおくと $dr=ds/(2\\sqrt s)$，\n\\[ J_r=2\\int_{r_1}^{r_2}p_r\\,dr=\\int_{s_1}^{s_2}\\frac{\\sqrt{-m^2\\omega^2s^2+2mWs-\\alpha_2^2}}{s}\\,ds . \\]\n公式 $\\displaystyle\\int_{s_1}^{s_2}\\frac{\\sqrt{-As^2+Bs-C}}{s}ds=\\frac{\\pi}{2}\\left(\\frac{B}{\\sqrt A}-2\\sqrt C\\right)$（$s_1,s_2$ は根）で $A=m^2\\omega^2$，$B=2mW$，$C=\\alpha_2^2$ とおけば\n\\[ J_r=\\frac{\\pi}{2}\\left(\\frac{2W}{\\omega}-2\\alpha_2\\right)=\\pi\\left(\\frac W\\omega-\\alpha_2\\right) . \\]\n(2) $\\alpha_2=(J_\\theta+J_\\phi)/2\\pi$ より\n\\[ W=\\frac{\\omega}{\\pi}J_r+\\omega\\alpha_2=\\frac{\\omega}{2\\pi}(2J_r+J_\\theta+J_\\phi) . \\]\n$\\nu_r=\\partial W/\\partial J_r=\\omega/\\pi$，$\\nu_\\theta=\\nu_\\phi=\\omega/2\\pi$．\n\n(3) $\\nu_r/\\nu_\\theta=2$（有理数）なので運動は周期的で軌道は閉じる．角度が一周する間に $r$ は2回振動し，$r$ の極大は2回．実際，直交座標では各成分が角振動数 $\\omega$ の単振動なので軌道は中心が原点の楕円で，長軸の両端で2回極大となる．\nCoulomb の場合 $W$ は $J_r+J_\\theta+J_\\phi$ だけの関数で $\\nu_r=\\nu_\\theta$．$r$ は一周で1回だけ振動し，軌道は原点を焦点とする楕円（近日点・遠日点が各1回）．どちらも振動数が縮退した特別なポテンシャル（Bertrand の定理の二例）である．"
+   }
+  ],
+  "idea": {
+   "tex": "作用変数でエネルギーを書くと振動数比が直接読める．調和振動子では $\\nu_r=2\\nu_\\theta$，Coulomb では $\\nu_r=\\nu_\\theta$ で，いずれも縮退により閉軌道になるが形が異なる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Hamilton-Jacobi方程式",
+   "作用変数",
+   "中心力",
+   "調和振動子",
+   "縮退",
+   "閉軌道",
+   "Kepler問題"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-05-099",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-21",
+  "level": 3,
+  "minutes": 40,
+  "theme": "放物線座標のHJ方程式とRutherford散乱の影",
+  "topic": "放物線座標のHJ方程式とRutherford散乱の影",
+  "statement": {
+   "tex": "電荷 $Z_1e$，質量 $m$ の粒子が，原点に固定された電荷 $Z_2e$ の原子核（$Z_1Z_2>0$，斥力）によって散乱される．$k=\\dfrac{Z_1Z_2e^2}{4\\pi\\varepsilon_0}$，粒子のエネルギーを $W=\\frac12mv_0^2$ とし，運動は $x_1x_2$ 面内で考える．放物線座標 $\\xi=\\dfrac{r-x_1}{2}$，$\\eta=\\dfrac{r+x_1}{2}$（$r=\\sqrt{x_1^2+x_2^2}$）を用いると，Hamiltonian は\n\\[ H=\\frac{1}{2m}\\frac{\\xi p_\\xi^2+\\eta p_\\eta^2}{\\xi+\\eta}+\\frac{k}{\\xi+\\eta} \\]\nとなる．\n\\begin{enumerate}\n\\item Hamilton–Jacobi 方程式を $S=F(\\xi)+G(\\eta)$ と変数分離し，$F,G$ が満たす常微分方程式を分離定数 $\\alpha,\\beta$（$\\alpha+\\beta=2mk$）を用いて書け．\n\\item 粒子は $x_1=-\\infty$ から $x_1$ 軸に平行に入射する．この場合 $\\beta=0$ となることを説明し，衝突径数 $b$ によらず，すべての軌道が $\\xi\\ge k/W$ を満たすことを示せ．このことから，粒子が決して入れない領域（古典的な「影」）の境界面の方程式を $r$ と $x_1$ で書け．\n\\item 散乱角を $\\theta$ とすると $\\tan(\\theta/2)=k/(2Wb)$ である．これを用いて，$\\theta\\ge\\pi/2$ に散乱される（後方に跳ね返される）全断面積 $\\sigma_{\\rm back}$ を求めよ．\n\\item $5.0\\ \\mathrm{MeV}$ の $\\alpha$ 粒子（$Z_1=2$）が金（$Z_2=79$）の原子核で散乱されるとき，影の頂点と原子核の距離，および $\\sigma_{\\rm back}$ を数値で求めよ．$e^2/(4\\pi\\varepsilon_0)=1.44\\ \\mathrm{MeV\\cdot fm}$，$1\\ \\mathrm b=100\\ \\mathrm{fm}^2$ とする．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\xi F'^2=2mW\\xi-\\alpha$，$\\eta G'^2=2mW\\eta-\\beta$．　(2) $\\beta=0$ より $\\alpha=2mk$，$\\xi\\ge\\alpha/(2mW)=k/W$．影の境界は回転放物面 $r-x_1=2k/W$（内側 $r-x_1<2k/W$ には入れない）．　(3) $\\sigma_{\\rm back}=\\dfrac{\\pi k^2}{4W^2}$．　(4) 頂点までの距離 $k/W\\approx45.5\\ \\mathrm{fm}$，$\\sigma_{\\rm back}\\approx1.63\\times10^3\\ \\mathrm{fm}^2\\approx16\\ \\mathrm b$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item HJ 方程式 $H(\\xi,\\eta,\\partial_\\xi S,\\partial_\\eta S)=W$ に $\\xi+\\eta$ を掛けて $2m$ 倍すると\n\\[ \\xi F'^2-2mW\\xi=-\\left(\\eta G'^2-2mW\\eta\\right)-2mk \\]\nを得る．左辺は $\\xi$ のみ，右辺は $\\eta$ のみの関数なので両辺は定数 $-\\alpha$ に等しく，\n\\[ \\xi F'^2=2mW\\xi-\\alpha,\\qquad \\eta G'^2=2mW\\eta-\\beta,\\qquad \\alpha+\\beta=2mk. \\]\n\\item $p_\\eta=G'(\\eta)$ より $\\eta p_\\eta^2=2mW\\eta-\\beta$．入射時 $x_1\\to-\\infty$ では $\\eta=(r+x_1)/2\\simeq b^2/(4|x_1|)\\to0$ であり，$p_\\eta=\\boldsymbol p\\cdot\\partial\\boldsymbol r/\\partial\\eta$ は有限（$\\partial x_1/\\partial\\eta=1$ 程度）なので $\\eta p_\\eta^2\\to0$．よって $\\beta=0$，$\\alpha=2mk$．すると $\\xi p_\\xi^2=2mW\\xi-2mk\\ge0$ から，$b$ によらず\n\\[ \\xi\\ge\\frac{k}{W}\\quad\\Longleftrightarrow\\quad r-x_1\\ge\\frac{2k}{W}. \\]\n等号 $\\xi=k/W$ は $p_\\xi=0$ となる点（$\\xi$ の折り返し点）で各軌道が実際に到達する．したがってすべての双曲線軌道は回転放物面 $r-x_1=2k/W$ に接し，この放物面が軌道族の包絡面となる．その内側（原子核の背後を含む）は古典的に粒子が入れない「影」で，頂点は $x_2=0$，$x_1=-k/W$ にある．これは正面衝突（$b=0$）の折り返し点（最近接距離 $k/W$）そのものであり，放物面は $x_1>0$ 側へ開いて原子核の背後を覆う．\n\\item $\\theta$ は $b$ について単調減少で，$\\theta\\ge\\pi/2\\iff b\\le b_{90}$，$b_{90}=\\dfrac{k}{2W}\\cot\\dfrac\\pi4=\\dfrac{k}{2W}$．よって\n\\[ \\sigma_{\\rm back}=\\pi b_{90}^2=\\frac{\\pi k^2}{4W^2}. \\]\nこれは Rutherford 断面積 $\\dfrac{d\\sigma}{d\\Omega}=\\left(\\dfrac{k}{4W}\\right)^2\\dfrac{1}{\\sin^4(\\theta/2)}$ を $\\theta\\ge\\pi/2$ で積分しても得られる．\n\\item $k=2\\times79\\times1.44=227.5\\ \\mathrm{MeV\\,fm}$，影の頂点までの距離は $k/W=45.5\\ \\mathrm{fm}$，$b_{90}=k/(2W)=22.8\\ \\mathrm{fm}$．$\\sigma_{\\rm back}=\\pi(22.8\\ \\mathrm{fm})^2\\approx1.63\\times10^3\\ \\mathrm{fm}^2\\approx16\\ \\mathrm b$．金原子の断面積（$\\sim10^{-20}\\ \\mathrm m^2=10^{8}\\ \\mathrm b$）に比べ極めて小さく，大角度散乱がまれである理由がわかる．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "放物線座標で HJ 方程式を分離すると，平行入射では分離定数が衝突径数によらず一つに決まり，全軌道が同じ回転放物面に接する（古典的な影）ことが直ちにわかる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Hamilton-Jacobi方程式",
+   "放物線座標",
+   "Rutherford散乱",
+   "包絡面",
+   "散乱断面積"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-05-100",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-21",
+  "level": 3,
+  "minutes": 35,
+  "theme": "作用変数と縮退の解け方（逆2乗補正）",
+  "topic": "作用変数と縮退の解け方（逆2乗補正）",
+  "statement": {
+   "tex": "質量 $m$ の粒子が平面内でポテンシャル\n\\[ V(r)=\\frac12 m\\omega^2 r^2+\\frac{\\alpha}{r^2}\\qquad(\\alpha>0) \\]\nの中を運動する（$r$ は原点からの距離）．極座標 $(r,\\theta)$ で Hamilton-Jacobi の方程式を変数分離し，エネルギーを $E$，角運動量を $M$ とする．\n\\begin{enumerate}\n\\item 作用変数 $J_\\theta=\\oint p_\\theta\\,d\\theta$ と $J_r=\\oint p_r\\,dr$ を求め，$E$ を $J_r,\\,J_\\theta$ で表せ．\n\\item $\\alpha\\to0$ とし，Bohr-Sommerfeld の条件 $J_r=n_r h\\ (n_r=0,1,2,\\dots)$，$J_\\theta=n_\\theta h\\ (n_\\theta=0,\\pm1,\\pm2,\\dots)$ で量子化する．$E=N\\hbar\\omega$ となる状態 $(n_r,n_\\theta)$ の数を求め，直交座標で $J_x=n_xh,\\ J_y=n_yh$ と量子化した場合の数と比べよ．\n\\item $\\alpha$ が小さく $\\lambda\\equiv 2m\\alpha/\\hbar^2\\ll1$ のとき，(2) の準位 $E=N\\hbar\\omega$ は何本の準位に分裂するか．また各準位の縮退度を答えよ．この系を直交座標で量子化できない理由も述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $J_\\theta=2\\pi M$，$J_r=\\pi\\left(\\dfrac{E}{\\omega}-\\sqrt{M^2+2m\\alpha}\\right)$，$E=\\dfrac{\\omega}{2\\pi}\\left(2J_r+\\sqrt{J_\\theta^2+8\\pi^2 m\\alpha}\\right)$．\n(2) $N+1$ 個（直交座標でも $N+1$ 個で一致）．\n(3) $\\lfloor N/2\\rfloor+1$ 本．$|n_\\theta|\\ge1$ の準位は 2 重縮退，$n_\\theta=0$（$N$ 偶数のみ）の準位は縮退なし．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item Hamilton-Jacobi 方程式は\n\\[ \\left(\\frac{\\partial S}{\\partial r}\\right)^2+\\frac1{r^2}\\left(\\frac{\\partial S}{\\partial\\theta}\\right)^2+m^2\\omega^2r^2+\\frac{2m\\alpha}{r^2}=2mE. \\]\n$S=S_r(r)+M\\theta$ とおくと $J_\\theta=\\oint M\\,d\\theta=2\\pi M$．動径部分は\n\\[ p_r=\\sqrt{2mE-m^2\\omega^2r^2-\\frac{M^2+2m\\alpha}{r^2}} \\]\nで，$\\alpha$ の項は $M^2\\to M^2+2m\\alpha$ の置き換えとして入るだけである．$u=r^2$ とおくと $dr=du/(2\\sqrt u)$ で\n\\[ J_r=2\\int_{r_1}^{r_2}p_r\\,dr=m\\omega\\int_{u_1}^{u_2}\\frac{\\sqrt{-u^2+2Bu-A}}{u}\\,du,\\quad B=\\frac{E}{m\\omega^2},\\ A=\\frac{M^2+2m\\alpha}{m^2\\omega^2}. \\]\n公式 $\\int_{u_1}^{u_2}\\sqrt{(u_2-u)(u-u_1)}\\,du/u=\\frac{\\pi}{2}(u_1+u_2)-\\pi\\sqrt{u_1u_2}$ と $u_1+u_2=2B,\\ u_1u_2=A$ から\n\\[ J_r=m\\omega\\pi\\left(B-\\sqrt A\\right)=\\pi\\left(\\frac{E}{\\omega}-\\sqrt{M^2+2m\\alpha}\\right). \\]\n$M=J_\\theta/2\\pi$ を代入して $E=\\dfrac{\\omega}{2\\pi}\\left(2J_r+\\sqrt{J_\\theta^2+8\\pi^2m\\alpha}\\right)$．\n\\item $\\alpha=0$ では $E=\\hbar\\omega(2n_r+|n_\\theta|)$．$2n_r+|n_\\theta|=N$ を満たすのは $n_\\theta=N,N-2,\\dots,-N$ の $N+1$ 個（各 $n_\\theta$ に対し $n_r$ は一意）．直交座標では $E=\\hbar\\omega(n_x+n_y)$ で $n_x+n_y=N$ の解も $N+1$ 個．許される軌道（楕円）の形は二つの量子化で異なるが，各エネルギーの状態数は一致する．\n\\item $E/\\hbar\\omega=2n_r+\\sqrt{n_\\theta^2+\\lambda}$ であり（$8\\pi^2m\\alpha/h^2=\\lambda$），$|n_\\theta|\\ge1$ なら $\\sqrt{n_\\theta^2+\\lambda}\\simeq|n_\\theta|+\\lambda/(2|n_\\theta|)$，$n_\\theta=0$ なら $\\sqrt\\lambda$ だけずれる．ずれは $|n_\\theta|$ だけで決まり，$|n_\\theta|$ ごとに異なるから，準位 $N$ は $|n_\\theta|\\in\\{N,N-2,\\dots\\}$ の数，すなわち $\\lfloor N/2\\rfloor+1$ 本に分かれる．$\\pm n_\\theta$ は回転の向きの違いで縮退が残り（2 重），$n_\\theta=0$ は 1 重．等方振動子の「偶然縮退」が $1/r^2$ 摂動で解け，回転対称性による縮退だけが残るわけである．$\\alpha/r^2$ 項は $x,y$ について分離できないので直交座標では作用変数が定義できず，Bohr の量子化は変数分離のできる座標系でしか一意に使えない．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "等方振動子では直交座標と極座標の量子化が同じ状態数を与えるのは縮退のおかげ．$1/r^2$ 項を加えると $M^2\\to M^2+2m\\alpha$ の置換だけで作用変数が求まり，偶然縮退が解ける．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "作用変数",
+   "Hamilton-Jacobi",
+   "Bohr-Sommerfeld量子化",
+   "縮退",
+   "2次元調和振動子"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-05-101",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-21",
+  "level": 3,
+  "minutes": 35,
+  "theme": "β/(2r²) を加えたケプラー問題の作用変数と近日点の歳差",
+  "topic": "β/(2r²) を加えたケプラー問題の作用変数と近日点の歳差",
+  "statement": {
+   "tex": "$H=\\frac{p_\\varphi^2+\\beta}{2r^2}+\\frac{p_r^2}2-\\frac\\alpha r$（$\\beta>0$）を考える．\n\\begin{enumerate}\n\\item 作用変数 $I_\\varphi=p_\\varphi$ と $I_r=\\frac1\\pi\\int_{r_1}^{r_2}p_rdr$ を求めよ．\n\\item $H$ を作用変数で表し，2つの振動数の比を求めよ．\n\\item $\\alpha=1$，$E=-0.2$，$p_\\varphi=1$，$\\beta=0.44$ で $I_r$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $I_r=\\frac{\\alpha}{\\sqrt{-2E}}-\\sqrt{p_\\varphi^2+\\beta}$　(2) $H=-\\frac{\\alpha^2}{2(I_r+\\sqrt{I_\\varphi^2+\\beta})^2}$，$\\frac{\\omega_\\varphi}{\\omega_r}=\\frac{I_\\varphi}{\\sqrt{I_\\varphi^2+\\beta}}$　(3) $0.3811$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ケプラーの $I_r$ で $p_\\varphi^2\\to p_\\varphi^2+\\beta$．\n\n(2) 比が1でないので軌道は閉じず歳差する．"
+   }
+  ],
+  "idea": {
+   "tex": "振動数の一致がケプラー軌道の閉じる理由である．原題に摂動を加え，それが崩れることを見せる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 0.3811"
+  },
+  "methods": [],
+  "tags": [
+   "作用・角変数",
+   "ケプラー問題",
+   "歳差運動",
+   "アーノルド＝リウヴィルの定理"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-05-102",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-21",
+  "level": 3,
+  "minutes": 35,
+  "theme": "V = λq⁶ の作用変数とエネルギー：E ∝ λ^{1/4}，周期 ∝ E^{−1/3}λ^{−1/6}",
+  "topic": "V = λq⁶ の作用変数とエネルギー：E ∝ λ^{1/4}，周期 ∝ E^{−1/3}λ^{−1/6}",
+  "statement": {
+   "tex": "$H=\\frac{p^2}{2m}+\\lambda q^{2n}$ で $E=\\lambda^{1/(n+1)}\\left(\\frac{n\\pi I}{J_n}\\right)^{2n/(n+1)}\\left(\\frac1{2m}\\right)^{n/(n+1)}$ が成り立つ．$n=3$ とする．\n\\begin{enumerate}\n\\item $\\lambda$ をゆっくり2倍にしたとき $E$ は何倍になるか．\n\\item $\\lambda$ 一定で周期 $T=2\\pi\\,dI/dE$ の $E,\\lambda$ 依存性を求めよ．\n\\item $m=\\lambda=E=1$ で $I$ を数値積分で求め，公式と一致することを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2^{1/4}\\approx1.19$ 倍　(2) $T\\propto E^{-1/3}\\lambda^{-1/6}$　(3) $I\\approx0.820$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $I\\propto E^{2/3}\\lambda^{-1/6}$．\n\n(3) $I=\\frac1\\pi\\int_{-1}^1\\sqrt{2(1-q^6)}\\,dq$．"
+   }
+  ],
+  "idea": {
+   "tex": "べきポテンシャルではスケーリングで断熱的な振る舞いが決まる．原題の4次を6次にし，数値で確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "作用変数",
+   "断熱不変量",
+   "非調和振動子",
+   "周期"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "AM-05-012",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -3884,6 +5177,58 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-05-103",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-21",
+  "level": 4,
+  "minutes": 40,
+  "theme": "振り子の H(J) の2次摂動と符号反転",
+  "topic": "振り子の H(J) の2次摂動と符号反転",
+  "statement": {
+   "tex": "長さ $a$ の質量のない棒の先に質量 $m$ をつけた単振り子を考える．$I=ma^2$，$\\omega_0^2=g/a$ とし，鉛直からの角度を $\\theta$，振幅を $\\theta_0$ とする．ハミルトニアンを $H=\\frac{p_\\theta^2}{2I}+I\\omega_0^2(1-\\cos\\theta)=\\frac{p_\\theta^2}{2I}+\\frac12I\\omega_0^2\\theta^2+\\Delta H_1+\\Delta H_2+\\cdots$（$\\Delta H_1\\propto\\theta^4$，$\\Delta H_2\\propto\\theta^6$）と書く．調和振動子の作用変数を $J$ とする．\n\\begin{enumerate}\n\\item $\\Delta H_1$ の 1 次摂動から得られる $H(J)$ の $J^2$ の項を求めよ．\n\\item 厳密な周期 $T=\\dfrac{4}{\\omega_0}K(k)$（$k=\\sin(\\theta_0/2)$，$K(k)=\\frac\\pi2\\left(1+\\frac{k^2}4+\\frac{9k^4}{64}+\\cdots\\right)$）から，振動数 $\\omega(\\theta_0)$ を $\\theta_0^4$ の次数まで求めよ．\n\\item $\\omega=dE/dJ$ を用いて，$H(J)=\\omega_0J+c_2\\dfrac{J^2}{I}+c_3\\dfrac{J^3}{I^2\\omega_0}+\\cdots$ の $c_2,c_3$ を決定せよ．さらに，$\\Delta H_2$ の 1 次摂動（角変数平均）が与える $J^3$ の係数を求め，それと $c_3$ を比べて，$\\Delta H_1$ の 2 次摂動の寄与を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-\\dfrac{J^2}{16I}$　(2) $\\omega=\\omega_0\\left(1-\\dfrac{\\theta_0^2}{16}+\\dfrac{\\theta_0^4}{3072}\\right)$　(3) $c_2=-\\dfrac1{16}$，$c_3=-\\dfrac1{256}$；$\\Delta H_2$ の 1 次は $+\\dfrac{1}{288}$，$\\Delta H_1$ の 2 次は $-\\dfrac{17}{2304}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $1-\\cos\\theta=\\frac{\\theta^2}2-\\frac{\\theta^4}{24}+\\frac{\\theta^6}{720}-\\cdots$ より $\\Delta H_1=-\\frac{I\\omega_0^2}{24}\\theta^4$，$\\Delta H_2=\\frac{I\\omega_0^2}{720}\\theta^6$．$\\theta=\\sqrt{2J/(I\\omega_0)}\\sin\\phi$，$\\langle\\sin^4\\rangle=3/8$ から\n\\[\\langle\\Delta H_1\\rangle=-\\frac{I\\omega_0^2}{24}\\cdot\\frac38\\cdot\\frac{4J^2}{I^2\\omega_0^2}=-\\frac{J^2}{16I}.\\]\n\n(2) $k^2=\\sin^2(\\theta_0/2)=\\frac{\\theta_0^2}4-\\frac{\\theta_0^4}{48}+\\cdots$，$k^4=\\frac{\\theta_0^4}{16}+\\cdots$．\n\\[\\frac{T}{T_0}=1+\\frac{k^2}4+\\frac{9k^4}{64}=1+\\frac{\\theta_0^2}{16}+\\theta_0^4\\left(-\\frac1{192}+\\frac9{1024}\\right)=1+\\frac{\\theta_0^2}{16}+\\frac{11\\theta_0^4}{3072}.\\]\n逆数をとり $\\frac{\\omega}{\\omega_0}=1-\\frac{\\theta_0^2}{16}+\\theta_0^4\\left(\\frac1{256}-\\frac{11}{3072}\\right)=1-\\frac{\\theta_0^2}{16}+\\frac{\\theta_0^4}{3072}$．\n\n(3) $I=\\omega_0=1$ の単位で計算する．$E=1-\\cos\\theta_0$ で，$dJ=dE/\\omega$ なので\n\\[J=\\int_0^{\\theta_0}\\frac{\\sin\\theta'\\,d\\theta'}{\\omega(\\theta')}=\\frac{\\theta_0^2}2-\\frac{5\\theta_0^4}{192}+\\frac{23\\theta_0^6}{92160}+\\cdots.\\]\n$E=J+c_2J^2+c_3J^3$ に代入し $E=\\frac{\\theta_0^2}2-\\frac{\\theta_0^4}{24}+\\frac{\\theta_0^6}{720}$ と比べると，$\\theta_0^4$：$-\\frac5{192}+\\frac{c_2}4=-\\frac1{24}$ より $c_2=-\\frac1{16}$（(1) と一致）．$\\theta_0^6$ の係数比較から $c_3=-\\frac1{256}$．このとき $\\omega(J)=\\omega_0-\\frac{J}{8I}-\\frac{3J^2}{256I^2\\omega_0}$．\n\n$\\Delta H_2$ の 1 次：$\\langle\\sin^6\\rangle=\\frac5{16}$ より\n\\[\\langle\\Delta H_2\\rangle=\\frac{I\\omega_0^2}{720}\\cdot\\frac5{16}\\cdot\\frac{8J^3}{I^3\\omega_0^3}=+\\frac{J^3}{288I^2\\omega_0}.\\]\nしたがって $\\Delta H_1$ の 2 次摂動の寄与は $-\\frac1{256}-\\frac1{288}=-\\frac{17}{2304}$（単位 $J^3/(I^2\\omega_0)$）．$\\theta^6$ の項を素朴に 1 次で足すだけでは符号すら合わず，$\\theta^4$ 摂動の 2 次効果が支配的である．"
+   }
+  ],
+  "idea": {
+   "tex": "厳密周期からの逆算で H(J) を決め，2 次摂動の寄与を「差」として取り出す．素朴な θ^6 項の 1 次寄与とは符号が逆になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) -J^2/(16I)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準摂動論",
+   "2次摂動",
+   "作用変数",
+   "振り子",
+   "楕円積分"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
    "origin": "derived",
    "rights": "unverified"
   },

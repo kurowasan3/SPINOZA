@@ -4147,6 +4147,1447 @@
   }
  },
  {
+  "id": "AM-01-160",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 2,
+  "minutes": 25,
+  "theme": "車の切り返しとLie括弧",
+  "topic": "車の切り返しとLie括弧",
+  "statement": {
+   "tex": "平面上の車の配置を $(x,y,\\theta)$（$\\theta$ は進行方向が $x$ 軸となす角）で表す．車は「前進」 $D=\\cos\\theta\\,\\partial_x+\\sin\\theta\\,\\partial_y$ と「その場回転」 $R=\\partial_\\theta$ の2つの操作しかできないとする．\n\\begin{enumerate}\n\\item $L=[D,R]$，$[R,L]$，$[D,L]$ を計算し，$\\{D,R,L\\}$ が Euclid 群 $E(2)$ の Lie 代数をなすことを示せ．\n\\item 原点 $(0,0,0)$ から，「$D$ で距離 $\\varepsilon$ 前進 → $R$ で角 $\\varepsilon$ 回転 → $D$ で距離 $\\varepsilon$ 後退 → $R$ で角 $\\varepsilon$ 逆回転」の操作を行った後の配置を厳密に求め，$\\varepsilon^2$ のオーダーで $\\varepsilon^2L$ だけ移動することを確かめよ．\n\\item 車が横方向（$y$ 方向）に距離 $\\delta$ だけ平行移動したいとき，(2) の操作を $N$ 回繰り返すとして，$N\\to\\infty$ で姿勢と $x$ 方向のずれを0に保ったまま $y$ 方向に $-\\delta$ だけ動けることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L=\\sin\\theta\\,\\partial_x-\\cos\\theta\\,\\partial_y$，$[R,L]=D$，$[D,L]=0$．\n(2) $\\bigl(\\varepsilon(1-\\cos\\varepsilon),\\;-\\varepsilon\\sin\\varepsilon,\\;0\\bigr)=(0,-\\varepsilon^2,0)+O(\\varepsilon^3)$．\n(3) $\\varepsilon=\\sqrt{\\delta/N}$ とすると $y\\to-\\delta$，$x$ のずれ $\\approx N\\varepsilon^3/2=\\delta^{3/2}/(2\\sqrt N)\\to0$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $[A,B]^i=A^j\\partial_jB^i-B^j\\partial_jA^i$．$D$ の成分は $\\theta$ のみに依存し $R$ は定数なので $[D,R]=-R(D)=-\\partial_\\theta(\\cos\\theta,\\sin\\theta,0)=(\\sin\\theta,-\\cos\\theta,0)$，すなわち $L=\\sin\\theta\\,\\partial_x-\\cos\\theta\\,\\partial_y$（車の右向き）．$[R,L]=\\partial_\\theta L=(\\cos\\theta,\\sin\\theta,0)=D$．$D,L$ は $x,y$ に依存しないので $[D,L]=D^\\theta\\partial_\\theta L-L^\\theta\\partial_\\theta D=0$．\nこれは $E(2)$ の Lie 代数（並進 $P_1,P_2$ と回転 $J$：$[P_1,P_2]=0$，$[J,P_1]=P_2$，$[J,P_2]=-P_1$）と同じ構造：$J\\leftrightarrow R$，$P_1\\leftrightarrow D$，$P_2\\leftrightarrow -L$ とすれば $[R,D]=-L=P_2$，$[R,-L]=-D=-P_1$．$D,R,L$ は各点で1次独立なので，2つの操作だけで3次元の配置空間全体に到達できる（Chow の定理）．\n\n(2) $D$ の流れ（距離 $s$）は $(x,y,\\theta)\\mapsto(x+s\\cos\\theta,y+s\\sin\\theta,\\theta)$，$R$ は $\\theta\\mapsto\\theta+s$．順に\n$(0,0,0)\\to(\\varepsilon,0,0)\\to(\\varepsilon,0,\\varepsilon)\\to(\\varepsilon-\\varepsilon\\cos\\varepsilon,-\\varepsilon\\sin\\varepsilon,\\varepsilon)\\to(\\varepsilon(1-\\cos\\varepsilon),-\\varepsilon\\sin\\varepsilon,0)$．\n展開すると $(\\varepsilon^3/2,-\\varepsilon^2+O(\\varepsilon^4),0)$．$\\varepsilon^2L|_{\\theta=0}=(0,-\\varepsilon^2,0)$ と2次で一致（流れの交換子 $e^{-\\varepsilon R}e^{-\\varepsilon D}e^{\\varepsilon R}e^{\\varepsilon D}=e^{\\varepsilon^2[D,R]+O(\\varepsilon^3)}$）．\n\n(3) 各サイクル後 $\\theta=0$ に戻るので，$N$ 回の移動は単純に加算され $(N\\varepsilon(1-\\cos\\varepsilon),-N\\varepsilon\\sin\\varepsilon,0)$．$\\varepsilon=\\sqrt{\\delta/N}$ とすると $y=-N\\varepsilon\\sin\\varepsilon=-\\delta+O(\\delta^2/N)$，$x=N\\varepsilon^3/2+\\dots=\\dfrac{\\delta^{3/2}}{2\\sqrt N}\\to0$．よって細かい切り返しを繰り返すことで，横に $\\delta$ だけ平行移動（縦列駐車）できる．逆向き（$+y$）には操作の順序を入れ替えればよい．"
+   }
+  ],
+  "idea": {
+   "tex": "2つの制御ベクトル場の交換子が新しい方向（横移動）を生み，有限の操作列の厳密な合成で2次の効果として確認できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Lie括弧",
+   "非ホロノミック拘束",
+   "Euclid群",
+   "縦列駐車",
+   "Chowの定理"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-161",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 2,
+  "minutes": 25,
+  "theme": "斜面レール上の台車振り子の平衡と振動",
+  "topic": "斜面レール上の台車振り子の平衡と振動",
+  "statement": {
+   "tex": "水平と角 $\\beta$ をなす，なめらかな直線レールの上を質量 $m_1$ の台車が滑る．台車から長さ $l$ の軽い棒で質量 $m_2$ の振り子をつるす．運動はレールを含む鉛直面内に限る．重力加速度を $g$ とする．\n\\begin{enumerate}\n\\item 振り子が台車に対して静止したまま一緒に滑り降りる運動が存在することを示し，そのときの棒の向きと加速度を求めよ．\n\\item その運動のまわりの振り子の微小振動の角振動数を求めよ．$\\beta=0$ のときの結果も確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 棒はレールに垂直（鉛直から坂の上側へ角 $\\beta$ 傾く），加速度はレールに沿って $g\\sin\\beta$．　(2) $\\omega^2=\\dfrac{(m_1+m_2)g\\cos\\beta}{m_1l}$．$\\beta=0$ で $\\omega^2=\\dfrac{(m_1+m_2)g}{m_1l}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "レールに沿って坂を下る向きに座標 $s$，振り子の棒の鉛直下向きからの角を $\\theta$（坂を下る向きを正）とする．台車の速度は $\\dot s(\\cos\\beta,-\\sin\\beta)$，振り子の相対速度は $l\\dot\\theta(\\cos\\theta,\\sin\\theta)$ で，内積は $\\cos(\\theta+\\beta)$．$\\psi=\\theta+\\beta$ とおくと\n\\[ L=\\tfrac12(m_1+m_2)\\dot s^2+m_2l\\dot s\\dot\\theta\\cos\\psi+\\tfrac12m_2l^2\\dot\\theta^2+(m_1+m_2)gs\\sin\\beta+m_2gl\\cos\\theta . \\]\n運動方程式：\n\\[ (m_1+m_2)\\ddot s+m_2l(\\ddot\\theta\\cos\\psi-\\dot\\theta^2\\sin\\psi)=(m_1+m_2)g\\sin\\beta,\\qquad l\\ddot\\theta+\\ddot s\\cos\\psi=-g\\sin\\theta . \\]\n(1) $\\dot\\theta=\\ddot\\theta=0$ とすると第1式から $\\ddot s=g\\sin\\beta$．第2式は $g\\sin\\beta\\cos\\psi=-g\\sin(\\psi-\\beta)$，展開して $\\sin\\psi\\cos\\beta=0$，よって $\\psi=0$，すなわち $\\theta=-\\beta$：棒はレールに垂直．このとき系全体が加速度 $g\\sin\\beta$ で滑り，棒の張力はレール方向の成分をもたない．\n(2) $\\psi$ を小さいとして線形化：\n\\[ (m_1+m_2)\\ddot s+m_2l\\ddot\\psi=(m_1+m_2)g\\sin\\beta,\\qquad l\\ddot\\psi+\\ddot s=-g(\\psi\\cos\\beta-\\sin\\beta). \\]\n第1式から $\\ddot s$ を消去すると $l\\ddot\\psi\\left(1-\\dfrac{m_2}{m_1+m_2}\\right)=-g\\cos\\beta\\,\\psi$，すなわち\n\\[ \\omega^2=\\frac{(m_1+m_2)g\\cos\\beta}{m_1l}. \\]\n$\\beta=0$ で水平レールの既知の結果に一致．斜面では実効重力が $g\\cos\\beta$（レールに垂直な成分）になったのと同じである．"
+   }
+  ],
+  "idea": {
+   "tex": "台車と振り子が一緒に $g\\sin\\beta$ で落ちる系では重力のレール方向成分が消え，実効重力 $g\\cos\\beta$ がレールに垂直に働く水平レールの問題と等価になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラグランジアン",
+   "拘束運動",
+   "加速度系",
+   "微小振動",
+   "実効重力"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-162",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 2,
+  "minutes": 30,
+  "theme": "ばね振り子の2:1内部共鳴",
+  "topic": "ばね振り子の2:1内部共鳴",
+  "statement": {
+   "tex": "自然長 $l_0$，ばね定数 $k$ の軽いばねの一端を固定点に，他端に質量 $m$ のおもりを付け，鉛直面内で運動させる（重力加速度 $g$）．固定点からおもりまでの距離を $r$，鉛直下向きからの角を $\\varphi$ とする．\n\\begin{enumerate}\n\\item ラグランジアンと運動方程式を求めよ．\n\\item 平衡点のまわりの微小振動の2つの角振動数（伸縮モードと振り子モード）を求めよ．\n\\item 伸縮モードの振動数が振り子モードのちょうど2倍になる（エネルギーが2つのモード間で行き来する内部共鳴が起こる）ための $k$ を $m,g,l_0$ で表せ．運動方程式のどの非線形項が2つのモードを結合させるかも指摘せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathcal L=\\frac m2(\\dot r^2+r^2\\dot\\varphi^2)+mgr\\cos\\varphi-\\frac k2(r-l_0)^2$；$m\\ddot r=mr\\dot\\varphi^2+mg\\cos\\varphi-k(r-l_0)$，$r\\ddot\\varphi+2\\dot r\\dot\\varphi=-g\\sin\\varphi$\n(2) $\\omega_r=\\sqrt{k/m}$，$\\omega_\\varphi=\\sqrt{g/r_0}$（$r_0=l_0+mg/k$）\n(3) $k=3mg/l_0$．結合項は $mr\\dot\\varphi^2$，$-\\frac{mg}2\\varphi^2$（$\\cos\\varphi$ の展開），$2\\dot r\\dot\\varphi$ など"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 位置 $(r\\sin\\varphi,-r\\cos\\varphi)$ より $T=\\frac m2(\\dot r^2+r^2\\dot\\varphi^2)$，$V=-mgr\\cos\\varphi+\\frac k2(r-l_0)^2$．オイラー＝ラグランジュ方程式から\n\\[ m\\ddot r=mr\\dot\\varphi^2+mg\\cos\\varphi-k(r-l_0),\\qquad \\frac{d}{dt}(mr^2\\dot\\varphi)=-mgr\\sin\\varphi. \\]\n後者は $r\\ddot\\varphi+2\\dot r\\dot\\varphi=-g\\sin\\varphi$．\n(2) 平衡点 $\\varphi=0$，$r_0=l_0+mg/k$．$r=r_0+\\rho$ として1次まで：$m\\ddot\\rho=-k\\rho$，$r_0\\ddot\\varphi=-g\\varphi$．よって $\\omega_r=\\sqrt{k/m}$，$\\omega_\\varphi=\\sqrt{g/r_0}$．\n(3) $\\omega_r=2\\omega_\\varphi$：$\\frac km=\\frac{4g}{l_0+mg/k}$ より $kl_0+mg=4mg$，$k=\\frac{3mg}{l_0}$．\n2次の項として，$\\rho$ の方程式に $mr_0\\dot\\varphi^2-\\frac{mg}{2}\\varphi^2$ が現れ，これは振り子モードの振動数の2倍で振動する「外力」として伸縮モードを駆動する．逆に $\\varphi$ の方程式の $-\\frac{1}{r_0}(\\rho\\ddot\\varphi+2\\dot\\rho\\dot\\varphi)$（$\\rho\\varphi$ 型の項）は振り子モードをパラメトリックに励振する．$\\omega_r=2\\omega_\\varphi$ でこれらが共鳴し，エネルギーが周期的に移り合う．"
+   }
+  ],
+  "idea": {
+   "tex": "ラグランジュ形式で得た運動方程式の2次の結合項が，振動数比2:1のときに内部共鳴を起こす．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラグランジアン",
+   "ばね振り子",
+   "内部共鳴",
+   "パラメトリック共鳴",
+   "非線形振動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-163",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 2,
+  "minutes": 25,
+  "theme": "粘性抵抗下の球面振り子の角運動量",
+  "topic": "粘性抵抗下の球面振り子の角運動量",
+  "statement": {
+   "tex": "長さ $l$ の質量の無視できる剛体棒の先に質量 $m$ の質点がつけられた球面振り子が，粘性流体中で速度に比例する抵抗 $-\\beta\\boldsymbol v$ を受けながら重力 $g$ のもとで運動する．鉛直下向きからの棒の角度を $\\theta$，方位角を $\\varphi$ とする．\n\\begin{enumerate}\n\\item レイリーの散逸関数 $\\mathcal F$ を書き，$\\theta,\\varphi$ に対する運動方程式を導け．また全力学的エネルギー $E$ の時間変化率を $\\mathcal F$ で表せ．\n\\item 鉛直軸まわりの角運動量 $L_z$ は，$\\theta$ の運動がどれほど複雑であっても厳密に $L_z(t)=L_z(0)e^{-\\beta t/m}$ に従うことを示せ．\n\\item 振り子がはじめ小さな頂角 $\\theta_0$ の円錐振り子運動をしていた．$\\beta$ が小さいとき，運動はほぼ円錐振り子のまま頂角が減少していく．$\\theta(t)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathcal F=\\frac\\beta2l^2(\\dot\\theta^2+\\sin^2\\theta\\,\\dot\\varphi^2)$，$\\dot E=-2\\mathcal F$ (2) 証明（解説参照） (3) $\\theta(t)\\simeq\\theta_0e^{-\\beta t/2m}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathcal F=\\frac\\beta2v^2=\\frac\\beta2l^2(\\dot\\theta^2+\\sin^2\\theta\\,\\dot\\varphi^2)$．$L=\\frac m2l^2(\\dot\\theta^2+\\sin^2\\theta\\dot\\varphi^2)+mgl\\cos\\theta$ と $\\frac{d}{dt}\\frac{\\partial L}{\\partial\\dot q}-\\frac{\\partial L}{\\partial q}=-\\frac{\\partial\\mathcal F}{\\partial\\dot q}$ より\n\\[ ml^2\\ddot\\theta-ml^2\\sin\\theta\\cos\\theta\\,\\dot\\varphi^2+mgl\\sin\\theta=-\\beta l^2\\dot\\theta, \\]\n\\[ \\frac{d}{dt}\\left(ml^2\\sin^2\\theta\\,\\dot\\varphi\\right)=-\\beta l^2\\sin^2\\theta\\,\\dot\\varphi. \\]\n$\\mathcal F$ は速度の 2 次同次式なので $\\dot E=-\\sum_i\\dot q_i\\partial\\mathcal F/\\partial\\dot q_i=-2\\mathcal F$．\n(2) $L_z=ml^2\\sin^2\\theta\\dot\\varphi$ であり，第 2 式の右辺は $-(\\beta/m)L_z$ に等しい．よって $\\dot L_z=-(\\beta/m)L_z$ が $\\theta(t)$ によらず厳密に成り立ち，$L_z(t)=L_z(0)e^{-\\beta t/m}$．（棒の張力と重力は $z$ 軸まわりのトルクをもたず，抵抗のトルクは $-\\beta\\,(\\boldsymbol r\\times\\boldsymbol v)_z=-(\\beta/m)L_z$ だから，と言ってもよい．）\n(3) 小角の円錐振り子では $\\dot\\varphi\\simeq\\sqrt{g/l}$（頂角によらない）なので $L_z\\simeq ml^2\\theta^2\\sqrt{g/l}$．$\\beta$ が小さく，運動が各瞬間でほぼ円錐振り子であるとすると，(2) から $\\theta^2\\propto e^{-\\beta t/m}$，すなわち\n\\[ \\theta(t)\\simeq\\theta_0e^{-\\beta t/2m}. \\]\nこれは 2 次元減衰振動子の振幅の減衰率 $\\beta/2m$ とも一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "散逸関数で運動方程式を立てたうえで，抵抗が速度に比例する限り角運動量が軌道の詳細によらず厳密に指数減衰するという意外な結論を導く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "レイリー散逸関数",
+   "球面振り子",
+   "粘性抵抗",
+   "角運動量",
+   "円錐振り子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-164",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 2,
+  "minutes": 25,
+  "theme": "点変換に対するオイラー–ラグランジュ方程式の共変性",
+  "topic": "点変換に対するオイラー–ラグランジュ方程式の共変性",
+  "statement": {
+   "tex": "1自由度系 $L(q,\\dot q,t)$ に対し，時間に依存してよい点変換 $q=q(Q,t)$ を行い，$\\tilde L(Q,\\dot Q,t)=L(q(Q,t),\\dot q,t)$ とする．\n\\begin{enumerate}\n\\item $\\dot q=\\dfrac{\\partial q}{\\partial Q}\\dot Q+\\dfrac{\\partial q}{\\partial t}$ を用いて，$\\dfrac{\\partial\\dot q}{\\partial\\dot Q}=\\dfrac{\\partial q}{\\partial Q}$ および $\\dfrac{\\partial\\dot q}{\\partial Q}=\\dfrac{d}{dt}\\dfrac{\\partial q}{\\partial Q}$ を示せ．\n\\item これを用いて\n\\[\\frac{d}{dt}\\frac{\\partial\\tilde L}{\\partial\\dot Q}-\\frac{\\partial\\tilde L}{\\partial Q}=\\frac{\\partial q}{\\partial Q}\\left(\\frac{d}{dt}\\frac{\\partial L}{\\partial\\dot q}-\\frac{\\partial L}{\\partial q}\\right)\\]\nを示せ．\n\\item $L=\\tfrac12m\\dot q^2-V(q)$，$q=Q^2$ のとき，$Q$ についての運動方程式を直接導き，それが $2Q\\,[m\\ddot q+V'(q)]=0$ に一致することを確かめよ．$Q=0$ で何が起こるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)　(2) 証明（解説参照）　(3) $4mQ^2\\ddot Q+4mQ\\dot Q^2+2QV'(Q^2)=0=2Q[m\\ddot q+V'(q)]$．$Q=0$ では $\\partial q/\\partial Q=0$ で変換が特異となり，$Q$ の方程式は情報を失う"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dot q=q_Q\\dot Q+q_t$（添字は偏微分）．$\\dot Q$ で偏微分すると $q_Q$．$Q$ で偏微分すると $q_{QQ}\\dot Q+q_{Qt}=\\dfrac{d}{dt}q_Q$．\n\n(2) $\\dfrac{\\partial\\tilde L}{\\partial\\dot Q}=\\dfrac{\\partial L}{\\partial\\dot q}\\dfrac{\\partial\\dot q}{\\partial\\dot Q}=\\dfrac{\\partial L}{\\partial\\dot q}q_Q$．$\\dfrac{\\partial\\tilde L}{\\partial Q}=\\dfrac{\\partial L}{\\partial q}q_Q+\\dfrac{\\partial L}{\\partial\\dot q}\\dfrac{\\partial\\dot q}{\\partial Q}=\\dfrac{\\partial L}{\\partial q}q_Q+\\dfrac{\\partial L}{\\partial\\dot q}\\dfrac{d q_Q}{dt}$．\nよって $\\dfrac{d}{dt}\\dfrac{\\partial\\tilde L}{\\partial\\dot Q}-\\dfrac{\\partial\\tilde L}{\\partial Q}=\\Big(\\dfrac{d}{dt}\\dfrac{\\partial L}{\\partial\\dot q}\\Big)q_Q+\\dfrac{\\partial L}{\\partial\\dot q}\\dfrac{dq_Q}{dt}-\\dfrac{\\partial L}{\\partial q}q_Q-\\dfrac{\\partial L}{\\partial\\dot q}\\dfrac{dq_Q}{dt}=q_Q\\Big(\\dfrac{d}{dt}\\dfrac{\\partial L}{\\partial\\dot q}-\\dfrac{\\partial L}{\\partial q}\\Big)$．$q_Q\\neq0$ の範囲で，両座標の方程式は同値である．\n\n(3) $\\dot q=2Q\\dot Q$，$\\tilde L=2mQ^2\\dot Q^2-V(Q^2)$．$\\dfrac{\\partial\\tilde L}{\\partial\\dot Q}=4mQ^2\\dot Q$，$\\dfrac{\\partial\\tilde L}{\\partial Q}=4mQ\\dot Q^2-2QV'(Q^2)$ より\n\\[4mQ^2\\ddot Q+8mQ\\dot Q^2-4mQ\\dot Q^2+2QV'=4mQ^2\\ddot Q+4mQ\\dot Q^2+2QV'=0 .\\]\n一方 $\\ddot q=2Q\\ddot Q+2\\dot Q^2$ なので $2Q[m\\ddot q+V']=4mQ^2\\ddot Q+4mQ\\dot Q^2+2QV'$ で一致する（(2) で $q_Q=2Q$）．$Q=0$（$q=0$）では $q_Q=0$ となり，$Q$ の方程式は自明に満たされ $q$ の運動方程式を再現しない．点変換はヤコビアンが 0 でない領域でのみ正当である．"
+   }
+  ],
+  "idea": {
+   "tex": "偏微分と全微分の交換則 $\\partial\\dot q/\\partial Q=d(\\partial q/\\partial Q)/dt$ がEL方程式の共変性の本質で，ヤコビアン 0 の点では同値性が壊れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "点変換",
+   "オイラー–ラグランジュ方程式",
+   "共変性",
+   "微分の交換"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-165",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 2,
+  "minutes": 25,
+  "theme": "台車振り子への撃力と最大振れ角",
+  "topic": "台車振り子への撃力と最大振れ角",
+  "statement": {
+   "tex": "摩擦のない水平レール上を動く質量 $M$ の台車に，長さ $l$ の質量の無視できる剛体棒が摩擦のない軸で取り付けられ，棒の先に質量 $m$ のおもりが付いている．重力加速度を $g$，台車の位置を $x$，棒の鉛直下向きからの角を $\\theta$ とする．\nはじめ全体は静止し $\\theta=0$ である．時刻 $t=0$ に**台車**に水平方向の撃力（力積 $J>0$）を加える．\n\\begin{enumerate}\n\\item 撃力直後の $\\dot x$ と $\\dot\\theta$ を求めよ．\n\\item その後の運動で $\\theta$ の最大値 $\\theta_{\\max}$ を求めよ（$\\theta_{\\max}<\\pi$ とする）．\n\\item おもりが最上点（$\\theta=\\pi$）を越えて回転し続けるための $J$ の条件を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dot x=J/M,\\ \\dot\\theta=-J/(Ml)$　(2) $1-\\cos\\theta_{\\max}=\\dfrac{J^2}{2glM(M+m)}$　(3) $J^2>4glM(M+m)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\theta=0$ で棒は鉛直であり，両端が自由に回転できる質量のない棒は棒方向の力しか伝えない．よって撃力の間におもりに水平方向の力積は働かず，おもりの水平速度は0のまま：$\\dot x+l\\dot\\theta\\cos0=0$．台車の運動量変化は $M\\dot x=J$．よって $\\dot x=J/M$，$\\dot\\theta=-J/(Ml)$（おもりは台車に対して後方へ振れ始める）．\n(2) 水平方向に外力が無いので水平運動量 $P=(M+m)\\dot x+ml\\dot\\theta\\cos\\theta=J$ が保存．$\\theta$ が最大のとき $\\dot\\theta=0$ で，台車とおもりは共通の速度 $V=J/(M+m)$．エネルギー保存：\n\\[ \\frac{J^2}{2M}=\\frac{J^2}{2(M+m)}+mgl(1-\\cos\\theta_{\\max}) \\]\nより $1-\\cos\\theta_{\\max}=\\dfrac{J^2}{2gl}\\left(\\dfrac1M-\\dfrac1{M+m}\\right)\\dfrac1m=\\dfrac{J^2}{2glM(M+m)}$．\n(3) $\\theta=\\pi$ に $\\dot\\theta=0$ で到達するのが境界なので，(2) の式で $1-\\cos\\theta_{\\max}=2$ とおく．最上点を越えるには $J^2>4glM(M+m)$．\n（参考：おもりに撃力を与えた場合と異なり，台車に与えた撃力は直後にはおもりを動かさない．）"
+   }
+  ],
+  "idea": {
+   "tex": "自由回転する棒は棒方向の力しか伝えないので撃力直後はおもりの速度が不変．以後は水平運動量とエネルギーの2保存則で最大振れ角が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "撃力",
+   "運動量保存",
+   "台車振り子",
+   "ラグランジアン"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-166",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 2,
+  "minutes": 20,
+  "theme": "全時間微分の判定と磁気的力",
+  "topic": "全時間微分の判定と磁気的力",
+  "statement": {
+   "tex": "実数パラメータ $\\lambda$ を含む関数\n\\[ G(t;x,y;\\dot x,\\dot y)=(3x^2y+\\lambda y^3+t)\\,\\dot x+(x^3+3xy^2+t)\\,\\dot y+(x+y) \\]\nを考える．\n\\begin{enumerate}\n\\item $G$ がある関数 $F(t,x,y)$ の全時間微分 $dF/dt$ となる $\\lambda$ を求め，そのときの $F$ を求めよ．\n\\item 一般の $\\lambda$ について，自由粒子のラグランジアンに $G$ を加えた $L=\\frac m2(\\dot x^2+\\dot y^2)+G$ の運動方程式を求めよ．\n\\item (2) の運動方程式が $z$ 方向の（非一様な）磁場から受ける電荷 $q$ のローレンツ力と同じ形であることを示し，$qB_z(x,y)$ を求めよ．また運動エネルギー $\\frac m2(\\dot x^2+\\dot y^2)$ が保存することを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\lambda=1$，$F=x^3y+xy^3+t(x+y)$ (2) $m\\ddot x=3(1-\\lambda)y^2\\dot y,\\ m\\ddot y=-3(1-\\lambda)y^2\\dot x$ (3) $qB_z=3(1-\\lambda)y^2$，$\\frac{d}{dt}\\frac m2v^2=0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $G=G_1\\cdot\\dot{\\boldsymbol q}+G_0$ と書くと $G_{1x}=3x^2y+\\lambda y^3+t,\\ G_{1y}=x^3+3xy^2+t,\\ G_0=x+y$．全時間微分であるための条件は $\\partial_t G_{1i}=\\partial_i G_0$ と $\\partial_y G_{1x}=\\partial_x G_{1y}$．前者は $1=1$ で常に成立．後者は $3x^2+3\\lambda y^2=3x^2+3y^2$ より $\\lambda=1$．このとき $\\partial_xF=3x^2y+y^3+t$ を積分して $F=x^3y+xy^3+tx+h(t,y)$，$\\partial_yF=x^3+3xy^2+\\partial_yh=x^3+3xy^2+t$ より $h=ty+k(t)$，$\\partial_tF=x+y+k'$ より $k$ は定数．よって $F=x^3y+xy^3+t(x+y)$．\n\n(2) $G=G|_{\\lambda=1}+(\\lambda-1)y^3\\dot x$ と分けると，前半は全時間微分なので運動方程式に寄与しない．残り $\\Delta=(\\lambda-1)y^3\\dot x$ について\n\\[ \\frac{d}{dt}\\frac{\\partial\\Delta}{\\partial\\dot x}-\\frac{\\partial\\Delta}{\\partial x}=3(\\lambda-1)y^2\\dot y,\\qquad \\frac{d}{dt}\\frac{\\partial\\Delta}{\\partial\\dot y}-\\frac{\\partial\\Delta}{\\partial y}=-3(\\lambda-1)y^2\\dot x. \\]\nよって $m\\ddot x=3(1-\\lambda)y^2\\dot y,\\ m\\ddot y=-3(1-\\lambda)y^2\\dot x$．\n\n(3) $q\\boldsymbol v\\times B_z\\hat{\\boldsymbol z}=(q\\dot yB_z,\\,-q\\dot xB_z,0)$ なので $qB_z=3(1-\\lambda)y^2$ とすれば一致する（$\\Delta$ はベクトルポテンシャル $qA_x=(\\lambda-1)y^3$ に対応し，$B_z=-\\partial_yA_x$）．また $\\frac{d}{dt}\\frac m2(\\dot x^2+\\dot y^2)=\\dot x\\cdot3(1-\\lambda)y^2\\dot y+\\dot y\\cdot(-3(1-\\lambda)y^2\\dot x)=0$．"
+   }
+  ],
+  "idea": {
+   "tex": "速度に1次の項が全時間微分かどうかは『回転』成分（実効磁場）の有無で決まり，非可積分部分は磁気的な仕事をしない力を生む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $\\lambda$：1 ; $F$：x^3y+xy^3+t(x+y)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "全時間微分",
+   "ラグランジアンの不定性",
+   "ベクトルポテンシャル",
+   "ローレンツ力"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-167",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 2,
+  "minutes": 25,
+  "theme": "未定乗数で求める球面からの離脱点",
+  "topic": "未定乗数で求める球面からの離脱点",
+  "statement": {
+   "tex": "半径 $a$ のなめらかな球の外側の表面上を，質量 $m$ の質点が重力（$-g\\hat{\\boldsymbol z}$）のもとで運動する．球の中心を原点とし，拘束を $f=x^2+y^2+z^2-a^2=0$ と表す（質点が球面から離れるまでは等式で扱う）．\n\\begin{enumerate}\n\\item ラグランジュの未定乗数 $\\lambda$ を用いた運動方程式を書き，$\\lambda$ を質点の高さ $z$ と速さ $v$ で表せ．\n\\item 高さ $z_0$ の点から，球面に接する任意の向きに速さ $v_0$ で動き出すとき，質点が球面を離れる高さ $z_*$ を求めよ．$z_*$ が初速度の向き（したがって角運動量 $L_z$）によらないことを説明せよ．\n\\item 頂上（$z_0=a$）から出発するとき，質点が直ちに球面を離れるための $v_0$ の条件を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $m\\ddot{\\boldsymbol r}=-mg\\hat{\\boldsymbol z}+2\\lambda\\boldsymbol r$，$\\lambda=\\dfrac{m(gz-v^2)}{2a^2}$　(2) $z_*=\\dfrac{v_0^2+2gz_0}{3g}$　(3) $v_0\\ge\\sqrt{ga}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $L=\\tfrac m2\\dot{\\boldsymbol r}^2-mgz$，$\\dfrac{d}{dt}\\dfrac{\\partial L}{\\partial\\dot x_i}-\\dfrac{\\partial L}{\\partial x_i}=\\lambda\\dfrac{\\partial f}{\\partial x_i}$ より\n\\[ m\\ddot x=2\\lambda x,\\quad m\\ddot y=2\\lambda y,\\quad m\\ddot z=-mg+2\\lambda z. \\]\n$\\boldsymbol r$ との内積をとる．拘束 $\\boldsymbol r\\cdot\\boldsymbol r=a^2$ を 2 回微分すると $\\boldsymbol r\\cdot\\ddot{\\boldsymbol r}=-\\dot{\\boldsymbol r}^2=-v^2$．よって $-mv^2=-mgz+2\\lambda a^2$，\n\\[ \\lambda=\\frac{m(gz-v^2)}{2a^2}. \\]\n拘束力は $2\\lambda\\boldsymbol r$ で，外向き垂直抗力 $N=2\\lambda a$．\n\n(2) 球面から離れるのは $N=0$，すなわち $\\lambda=0$：$v^2=gz$．エネルギー保存 $v^2=v_0^2+2g(z_0-z)$ と合わせて $gz_*=v_0^2+2gz_0-2gz_*$，\n\\[ z_*=\\frac{v_0^2+2gz_0}{3g}. \\]\n$\\lambda$ は $z$ と $v$ のみで決まり，$v$ はエネルギー保存で $z$ の関数になるので，方位方向の速度成分（$L_z$）は離脱高さに影響しない．方位方向に回り込む運動でも，同じ高さで離れる．\n\n(3) $z_0=a$ で $\\lambda\\le0$ すなわち $v_0^2\\ge ga$．"
+   }
+  ],
+  "idea": {
+   "tex": "未定乗数を内積で消去すると拘束力が高さと速さだけで決まり，離脱高さが初速度の向き（角運動量）によらないという意外な一般化が得られる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラグランジュの未定乗数",
+   "拘束力",
+   "球面",
+   "エネルギー保存",
+   "離脱条件"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-168",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 2,
+  "minutes": 25,
+  "theme": "回転する円形ワイヤー上のビーズ",
+  "topic": "回転する円形ワイヤー上のビーズ",
+  "statement": {
+   "tex": "水平面内に置かれた半径 $R$ の円形ワイヤーが，その中心 C から距離 $d$（$d>0$）の点 O を通る鉛直軸のまわりに一定の角速度 $\\omega$ で回される（O とワイヤーは剛体の枠でつながれ，$d$ は $R$ より大きくても小さくてもよい）．ワイヤーには質量 $m$ のビーズがなめらかに通っている．重力は無視してよい．C からビーズへ向かう半径が，O から C へ向かう向きとなす角を $\\theta$ とする．\n\\begin{enumerate}\n\\item ラグランジアンと $\\theta$ の運動方程式を求めよ．\n\\item 平衡点を求め，安定な平衡のまわりの微小振動の角振動数 $\\Omega$ を求めよ．\n\\item ヤコビ積分（エネルギー積分）を求め，$\\theta=0$ から相対角速度 $\\dot\\theta_0$ で動き出したビーズがワイヤー上を一周し続けるための $\\dot\\theta_0$ の条件を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L=\\frac m2[R^2(\\omega+\\dot\\theta)^2+d^2\\omega^2+2Rd\\,\\omega(\\omega+\\dot\\theta)\\cos\\theta]$，$\\ddot\\theta+\\dfrac dR\\omega^2\\sin\\theta=0$　(2) $\\theta=0$（安定，O から最も遠い点），$\\theta=\\pi$（不安定）；$\\Omega=\\omega\\sqrt{d/R}$　(3) $h=\\frac m2R^2\\dot\\theta^2-mRd\\,\\omega^2\\cos\\theta+\\text{const}$；$|\\dot\\theta_0|>2\\omega\\sqrt{d/R}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 時刻 $t$ に O から C へ向かう単位ベクトルの角を $\\phi=\\omega t$ とすると\n\\[ \\boldsymbol r=d(\\cos\\phi,\\sin\\phi)+R(\\cos(\\phi+\\theta),\\sin(\\phi+\\theta)), \\]\n\\[ |\\dot{\\boldsymbol r}|^2=d^2\\omega^2+R^2(\\omega+\\dot\\theta)^2+2Rd\\,\\omega(\\omega+\\dot\\theta)\\cos\\theta. \\]\n$L=\\frac m2|\\dot{\\boldsymbol r}|^2$．$\\partial L/\\partial\\dot\\theta=mR^2(\\omega+\\dot\\theta)+mRd\\,\\omega\\cos\\theta$，$\\partial L/\\partial\\theta=-mRd\\,\\omega(\\omega+\\dot\\theta)\\sin\\theta$ より\n\\[ mR^2\\ddot\\theta-mRd\\,\\omega\\dot\\theta\\sin\\theta+mRd\\,\\omega(\\omega+\\dot\\theta)\\sin\\theta=0\\ \\Rightarrow\\ \\ddot\\theta+\\frac dR\\omega^2\\sin\\theta=0. \\]\nこれは「重力加速度 $g/\\ell\\to(d/R)\\omega^2$」の単振り子と同じ方程式である．\n(2) 平衡は $\\sin\\theta=0$：$\\theta=0$（ビーズが O から最も遠い点）は安定，$\\theta=\\pi$（最も近い点）は不安定．$\\theta=0$ のまわりで $\\ddot\\theta=-(d/R)\\omega^2\\theta$ より $\\Omega=\\omega\\sqrt{d/R}$．$d=R$（O がワイヤー上）なら $\\Omega=\\omega$．\n(3) $L$ は時間を陽に含まないので $h=\\dot\\theta\\,\\partial L/\\partial\\dot\\theta-L$ が保存：\n\\[ h=\\frac m2R^2\\dot\\theta^2-mRd\\,\\omega^2\\cos\\theta-\\frac m2(R^2+d^2)\\omega^2. \\]\nすなわち $\\frac12\\dot\\theta^2-\\frac dR\\omega^2\\cos\\theta=$ 一定．$\\theta=\\pi$ を越えるには $\\frac12\\dot\\theta_0^2-\\frac dR\\omega^2>\\frac dR\\omega^2$，よって $|\\dot\\theta_0|>2\\omega\\sqrt{d/R}$．"
+   }
+  ],
+  "idea": {
+   "tex": "回転するワイヤー上の相対運動は，遠心力ポテンシャルの効果で厳密に単振り子と同型になり，回転軸の偏心距離 $d$ が実効重力 $d\\omega^2/R$ を決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回転座標系",
+   "ラグランジアン",
+   "ヤコビ積分",
+   "単振り子",
+   "遠心力"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-169",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 2,
+  "minutes": 25,
+  "theme": "回転支点をもつ振り子の相対運動",
+  "topic": "回転支点をもつ振り子の相対運動",
+  "statement": {
+   "tex": "滑らかな水平面上（重力は無視できる）で，半径 $R$ の円周上を一定角速度 $\\omega$ で回る点 $P(t)=(R\\cos\\omega t,R\\sin\\omega t)$ に長さ $l$ の軽い糸の一端を固定し，他端に質量 $m$ の質点をつける．糸は常に張っているとし，糸の向きを $x$ 軸からの角度 $\\theta$ で表す．\n\\begin{enumerate}\n\\item ラグランジアンを書き，$\\theta$ の運動方程式を求めよ．\n\\item 相対角 $\\varphi=\\theta-\\omega t$ が単振り子と同じ方程式に従うことを示し，安定な相対平衡と，そのまわりの微小振動の角振動数を求めよ．\n\\item 時刻 $0$ に $\\varphi=0$，$\\dot\\varphi=\\dot\\varphi_0$ のとき，質点が支点まわりを（回転系から見て）一周し続けるための $|\\dot\\varphi_0|$ の条件を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L=\\tfrac12m[R^2\\omega^2+l^2\\dot\\theta^2+2Rl\\omega\\dot\\theta\\cos(\\theta-\\omega t)]$，$l\\ddot\\theta=-R\\omega^2\\sin(\\theta-\\omega t)$．\n(2) $\\ddot\\varphi=-(R\\omega^2/l)\\sin\\varphi$．安定平衡 $\\varphi=0$（糸が動径外向き），$\\Omega=\\omega\\sqrt{R/l}$．\n(3) $|\\dot\\varphi_0|>2\\omega\\sqrt{R/l}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 質点の位置 $\\boldsymbol r=(R\\cos\\omega t+l\\cos\\theta,\\ R\\sin\\omega t+l\\sin\\theta)$．\n$\\dot{\\boldsymbol r}^2=R^2\\omega^2+l^2\\dot\\theta^2+2Rl\\omega\\dot\\theta(\\sin\\omega t\\sin\\theta+\\cos\\omega t\\cos\\theta)=R^2\\omega^2+l^2\\dot\\theta^2+2Rl\\omega\\dot\\theta\\cos(\\theta-\\omega t)$．\n$\\partial L/\\partial\\dot\\theta=ml^2\\dot\\theta+mRl\\omega\\cos(\\theta-\\omega t)$，その時間微分は $ml^2\\ddot\\theta-mRl\\omega(\\dot\\theta-\\omega)\\sin(\\theta-\\omega t)$．$\\partial L/\\partial\\theta=-mRl\\omega\\dot\\theta\\sin(\\theta-\\omega t)$．差をとって\n\\[ ml^2\\ddot\\theta+mRl\\omega^2\\sin(\\theta-\\omega t)=0. \\]\n\n(2) $\\ddot\\varphi=\\ddot\\theta$ なので $\\ddot\\varphi=-(R\\omega^2/l)\\sin\\varphi$．これは「重力加速度」$R\\omega^2$ の単振り子の式で，有効重力は回転中心から外向きの遠心加速度に対応する．$\\varphi=0$（糸が支点の動径方向外向き）が安定，$\\varphi=\\pi$ が不安定．微小振動は $\\Omega=\\sqrt{R\\omega^2/l}=\\omega\\sqrt{R/l}$．\n\n(3) 第一積分 $\\tfrac12\\dot\\varphi^2-\\Omega^2\\cos\\varphi=\\text{const}$．$\\varphi=0$ から出発して $\\varphi=\\pi$ を越えるには $\\tfrac12\\dot\\varphi_0^2-\\Omega^2>\\Omega^2$，すなわち $|\\dot\\varphi_0|>2\\Omega=2\\omega\\sqrt{R/l}$．"
+   }
+  ],
+  "idea": {
+   "tex": "回転する支点に吊るした振り子は，相対角について遠心加速度Rω²を重力とする単振り子になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回転支点",
+   "振り子",
+   "相対座標",
+   "遠心力",
+   "有効重力"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-170",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 2,
+  "minutes": 30,
+  "theme": "可動支点振り子の軌道と加速支点",
+  "topic": "可動支点振り子の軌道と加速支点",
+  "statement": {
+   "tex": "滑らかな水平レール上を動ける質量 $M$ の台車に，長さ $l$ の軽い棒で質量 $m$ のおもりが吊られ，鉛直面内で振動する．台車の位置を $x$，棒の鉛直下向きからの角度を $\\theta$ とする．\n\\begin{enumerate}\n\\item 系の重心が静止している場合，おもりの軌跡が楕円の一部になることを示し，その半軸を求めよ．また微小振動の角振動数を求めよ．\n\\item 台車を外力で動かし，一定加速度 $a$ で $+x$ 方向に運動させる．おもりの平衡角 $\\theta_0$ と，そのまわりの微小振動の角振動数 $\\omega_a$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{X^2}{(Ml/(M+m))^2}+\\dfrac{Y^2}{l^2}=1$（$X$：重心からの水平距離，$Y$：支持レールからの高さ），半軸 $Ml/(M+m)$ と $l$．$\\omega^2=\\dfrac{(M+m)g}{Ml}$．\n(2) $\\tan\\theta_0=-a/g$（後方に傾く），$\\omega_a=\\sqrt{\\sqrt{g^2+a^2}/l}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ラグランジアン $L=\\tfrac12(M+m)\\dot x^2+ml\\dot x\\dot\\theta\\cos\\theta+\\tfrac12ml^2\\dot\\theta^2+mgl\\cos\\theta$．$x$ は循環座標で，全運動量 0（重心静止）なら重心 $x_G=x+\\frac{m}{M+m}l\\sin\\theta$ が一定（$=0$ とする）．おもりの座標は\n\\[ X=x+l\\sin\\theta=\\frac{M}{M+m}l\\sin\\theta,\\qquad Y=-l\\cos\\theta. \\]\nよって $\\frac{X^2}{(Ml/(M+m))^2}+\\frac{Y^2}{l^2}=1$：水平半軸 $Ml/(M+m)$，鉛直半軸 $l$ の楕円．\n$\\theta$ の運動方程式に $\\ddot x=-\\frac{ml}{M+m}(\\ddot\\theta\\cos\\theta-\\dot\\theta^2\\sin\\theta)$ を代入し線形化すると $l\\ddot\\theta\\bigl(1-\\frac{m}{M+m}\\bigr)=-g\\theta$，すなわち $\\omega^2=\\frac{(M+m)g}{Ml}$．\n\n(2) 支点の運動が与えられたので $x=\\tfrac12at^2$ を代入し，$\\theta$ だけの式\n\\[ ml^2\\ddot\\theta+mla\\cos\\theta=-mgl\\sin\\theta\\ \\Rightarrow\\ l\\ddot\\theta=-g\\sin\\theta-a\\cos\\theta. \\]\n平衡：$g\\sin\\theta_0+a\\cos\\theta_0=0$，$\\tan\\theta_0=-a/g$（$\\theta_0\\in(-\\pi/2,0)$ が安定，進行方向と逆に傾く）．$f(\\theta)=-g\\sin\\theta-a\\cos\\theta=-\\sqrt{g^2+a^2}\\sin(\\theta-\\theta_0)$ と書けるので，平衡まわりで $l\\ddot\\eta=-\\sqrt{g^2+a^2}\\,\\eta$，$\\omega_a^2=\\sqrt{g^2+a^2}/l$．加速系では有効重力 $\\sqrt{g^2+a^2}$ の単振り子に等しい（台車の質量 $M$ によらない）．"
+   }
+  ],
+  "idea": {
+   "tex": "重心静止の条件からおもりの軌跡が楕円になることを示し，加速する支点では有効重力の大きさで振動数が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "可動支点",
+   "重心",
+   "楕円軌道",
+   "加速系",
+   "有効重力"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-171",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 2,
+  "minutes": 30,
+  "theme": "重い上段をもつ2重振り子のうなり",
+  "topic": "重い上段をもつ2重振り子のうなり",
+  "statement": {
+   "tex": "長さ $l$ の軽い糸で質量 $M$ の質点 1 を固定点からつるし，さらに質点 1 から長さ $l$ の軽い糸で質量 $m$ の質点 2 をつるす．鉛直面内の運動を考え，2本の糸が鉛直下向きとなす角を $\\varphi_1,\\varphi_2$ とする．$n^2=g/l$，$\\mu=m/M$ とおき，微小振動のみ考える．\n\\begin{enumerate}\n\\item 基準振動の角振動数 $\\nu_\\pm$ と，各基準振動での振幅比 $\\varphi_2/\\varphi_1$ を求めよ．\n\\item 時刻 $0$ に $\\varphi_1=0,\\ \\varphi_2=\\varphi_0$ で静かに放す．$\\varphi_1(t),\\varphi_2(t)$ を求め，下の質点が初めて（包絡線の意味で）振動を止める時刻 $T_*$ を求めよ．$\\mu\\ll1$ での近似式も示せ．\n\\item 時刻 $T_*$ で上の質点の振幅（角）$\\Phi_1$ を求め，そのときの系のエネルギーが初めのエネルギーと $\\mu$ によらず厳密に一致することを確かめよ．\n\\item $\\mu=0.01$，$l=1.0\\,\\mathrm{m}$，$g=9.8\\,\\mathrm{m/s^2}$ のとき $T_*$ と $\\Phi_1/\\varphi_0$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\nu_\\pm^2=n^2\\bigl(1+\\mu\\pm\\sqrt{\\mu(1+\\mu)}\\bigr)$，$\\varphi_2/\\varphi_1=\\mp\\sqrt{(1+\\mu)/\\mu}$（$\\nu_-$ で同位相，$\\nu_+$ で逆位相）．　(2) $s=\\sqrt{\\mu/(1+\\mu)}$ として $\\varphi_1=\\tfrac{s\\varphi_0}{2}(\\cos\\nu_-t-\\cos\\nu_+t)$，$\\varphi_2=\\tfrac{\\varphi_0}{2}(\\cos\\nu_-t+\\cos\\nu_+t)$，$T_*=\\pi/(\\nu_+-\\nu_-)\\approx\\pi/(n\\sqrt\\mu)$．　(3) $\\Phi_1=\\sqrt{\\mu/(1+\\mu)}\\,\\varphi_0$，エネルギーはともに $\\tfrac12 mgl\\varphi_0^2$．　(4) $T_*\\approx10.0\\,\\mathrm{s}$，$\\Phi_1/\\varphi_0\\approx0.0995$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 2次までとったラグランジアンは\n\\[ L=\\tfrac12(M+m)l^2\\dot\\varphi_1^2+ml^2\\dot\\varphi_1\\dot\\varphi_2+\\tfrac12ml^2\\dot\\varphi_2^2-\\tfrac12(M+m)gl\\varphi_1^2-\\tfrac12mgl\\varphi_2^2 . \\]\n運動方程式を $M l^2$ で割ると\n\\[ (1+\\mu)\\ddot\\varphi_1+\\mu\\ddot\\varphi_2+(1+\\mu)n^2\\varphi_1=0,\\qquad \\ddot\\varphi_1+\\ddot\\varphi_2+n^2\\varphi_2=0. \\]\n$\\varphi_i\\propto\\cos\\nu t$ とおくと，振幅 $A,B$ に対し $(1+\\mu)(n^2-\\nu^2)A-\\mu\\nu^2B=0$，$-\\nu^2A+(n^2-\\nu^2)B=0$．行列式 $=0$ より $(1+\\mu)(n^2-\\nu^2)^2=\\mu\\nu^4$，すなわち $n^2-\\nu^2=\\pm s\\nu^2$，$s=\\sqrt{\\mu/(1+\\mu)}$．これを解いて\n\\[ \\nu_\\pm^2=\\frac{n^2}{1\\mp s}=n^2\\bigl(1+\\mu\\pm\\sqrt{\\mu(1+\\mu)}\\bigr). \\]\n第2式から $B/A=\\nu^2/(n^2-\\nu^2)=\\pm1/s$ で，$\\nu_-$（$n^2-\\nu^2>0$）では $B/A=+\\sqrt{(1+\\mu)/\\mu}$，$\\nu_+$ では $-\\sqrt{(1+\\mu)/\\mu}$．$\\mu\\to0$ で2つの振動数は $n$ に縮退し，下の質点の振幅が圧倒的に大きいモードになる．\n\\item 静止から放すので $\\varphi_1=A_1\\cos\\nu_-t+A_2\\cos\\nu_+t$，$\\varphi_2=s^{-1}(A_1\\cos\\nu_-t-A_2\\cos\\nu_+t)$．$\\varphi_1(0)=0$ から $A_2=-A_1$，$\\varphi_2(0)=2A_1/s=\\varphi_0$ から $A_1=s\\varphi_0/2$．よって\n\\[ \\varphi_1=s\\varphi_0\\sin\\frac{(\\nu_+-\\nu_-)t}{2}\\sin\\frac{(\\nu_++\\nu_-)t}{2},\\qquad \\varphi_2=\\varphi_0\\cos\\frac{(\\nu_+-\\nu_-)t}{2}\\cos\\frac{(\\nu_++\\nu_-)t}{2}. \\]\n$\\varphi_2$ の包絡線が初めて $0$ になるのは $T_*=\\pi/(\\nu_+-\\nu_-)$．$\\mu\\ll1$ では $\\nu_\\pm\\approx n(1\\pm\\tfrac12\\sqrt\\mu)$ なので $T_*\\approx\\pi/(n\\sqrt\\mu)$．\n\\item $t=T_*$ で $\\varphi_2$ の包絡線は $0$，$\\varphi_1$ の包絡線は最大で $\\Phi_1=s\\varphi_0$．このとき下の糸は鉛直のままで，2質点は一体となって上の糸で振れるので，エネルギーは $\\tfrac12(M+m)gl\\Phi_1^2=\\tfrac12(M+m)gl\\dfrac{\\mu}{1+\\mu}\\varphi_0^2=\\tfrac12 mgl\\varphi_0^2$．これは初めの位置エネルギー $\\tfrac12mgl\\varphi_0^2$ と厳密に一致し，エネルギーは完全に上段へ移る．上段が重いほど振れ角は $\\sqrt\\mu$ 倍に小さくなるが，移る時間は $1/\\sqrt\\mu$ 倍に長くなる．\n\\item $n=3.130\\,\\mathrm{s^{-1}}$，$\\sqrt{\\mu(1+\\mu)}=0.1005$ より $\\nu_+=3.299$，$\\nu_-=2.985\\,\\mathrm{s^{-1}}$，$T_*=\\pi/0.3134=10.02\\,\\mathrm{s}$（近似式では $10.04\\,\\mathrm{s}$）．$\\Phi_1/\\varphi_0=\\sqrt{0.01/1.01}=0.0995$．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "2重振り子の基準振動はうなりを作り，質量比 $\\mu$ が小さいとき移行時間は $\\pi/(n\\sqrt\\mu)$，上段の振幅は $\\sqrt{\\mu/(1+\\mu)}\\varphi_0$ でエネルギーは厳密に全移行する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "2重振り子",
+   "基準振動",
+   "うなり",
+   "エネルギー移行",
+   "微小振動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-172",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 2,
+  "minutes": 25,
+  "theme": "自由落下系と全微分項・ブースト保存量",
+  "topic": "自由落下系と全微分項・ブースト保存量",
+  "statement": {
+   "tex": "一様な重力（加速度 $g$，$-z$ 向き）のもとの質量 $m$ の質点を考える．\n\\begin{enumerate}\n\\item Cartesian 座標で Lagrangian を書き，保存する運動量を挙げよ．\n\\item 自由落下する座標 $Z=z+\\tfrac12gt^2$ を導入する．Lagrangian が $L=\\tfrac m2(\\dot x^2+\\dot y^2+\\dot Z^2)+\\dfrac{dW}{dt}$ の形に書けることを示し，関数 $W(Z,t)$ を求めよ．これから $(x,y,Z)$ での運動がどうなるかを述べよ．\n\\item $z$ 方向のガリレイ変換 $z\\to z+\\varepsilon t$ で $L$ が全微分だけ変わることを示し，対応する保存量 $K$ を求めよ．$K$ の物理的意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L=\\tfrac m2(\\dot x^2+\\dot y^2+\\dot z^2)-mgz$，$p_x=m\\dot x,\\ p_y=m\\dot y$ が保存．　(2) $W=-mgtZ+\\tfrac13mg^2t^3$；$(x,y,Z)$ では等速直線運動（$\\dot z+gt=$ 一定）．　(3) $\\delta L=\\varepsilon\\frac{d}{dt}(mz-\\tfrac12mgt^2)$，$K=m\\dot z\\,t-mz+\\tfrac12mgt^2$（$=-mz(0)$，初期位置の保存）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $L=\\frac m2(\\dot x^2+\\dot y^2+\\dot z^2)-mgz$ は $x,y$ を含まない（循環座標）ので $p_x=m\\dot x$，$p_y=m\\dot y$ が保存．$z$ については $m\\ddot z=-mg$．\n\\item $z=Z-\\frac12gt^2$，$\\dot z=\\dot Z-gt$ を代入すると\n\\[ \\tfrac m2\\dot z^2-mgz=\\tfrac m2\\dot Z^2-mgt\\dot Z+\\tfrac12mg^2t^2-mgZ+\\tfrac12mg^2t^2=\\tfrac m2\\dot Z^2-mg(t\\dot Z+Z)+mg^2t^2. \\]\n$t\\dot Z+Z=\\frac{d}{dt}(tZ)$，$mg^2t^2=\\frac{d}{dt}(\\frac13mg^2t^3)$ なので $W=-mgtZ+\\frac13mg^2t^3$．全微分項は運動方程式に寄与しないから，$(x,y,Z)$ では自由粒子と同じく $\\ddot x=\\ddot y=\\ddot Z=0$：自由落下系では重力が消える（等価原理）．$\\dot Z=\\dot z+gt$ が一定であることは $\\dot z=v_{0z}-gt$ と一致．\n\\item $z\\to z+\\varepsilon t$ で $\\dot z\\to\\dot z+\\varepsilon$，1次で $\\delta L=\\varepsilon(m\\dot z-mgt)=\\varepsilon\\frac{d}{dt}\\bigl(mz-\\frac12mgt^2\\bigr)$．Noether の定理より $K=p_z\\,\\delta z/\\varepsilon-(mz-\\frac12mgt^2)=m\\dot z\\,t-mz+\\frac12mgt^2$ が保存する．実際 $\\dot K=m\\ddot zt+m\\dot z-m\\dot z+mgt=0$．$t=0$ で $K=-mz(0)$ だから，$K$ は「初期位置」を表す保存量であり，重心定理（全運動量一定なら重心が等速運動）の重力場版である．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "Lagrangian の全微分の不定性により，自由落下系では重力が消えることが見える．ガリレイブーストは全微分だけ変える対称性で，保存量は初期位置になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "B",
+   "Lagrange方程式",
+   "全微分",
+   "等価原理",
+   "Noetherの定理",
+   "ガリレイ変換"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-173",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 2,
+  "minutes": 25,
+  "theme": "等方調和振動子の極座標解析と閉軌道",
+  "topic": "等方調和振動子の極座標解析と閉軌道",
+  "statement": {
+   "tex": "平面内で弾性力 $-k\\boldsymbol r$ を受ける質量 $m$ の質点を，平面極座標 $(r,\\varphi)$ の Lagrange 方程式で調べる．$\\omega_0=\\sqrt{k/m}$，角運動量を $h=mr^2\\dot\\varphi$ とする．\n\\begin{enumerate}\n\\item $r$ の運動方程式を $h$ を用いて書け．\n\\item 円軌道の半径 $r_c$ と角速度を求めよ．角速度が半径によらないことを確かめよ．\n\\item 円軌道からの $r$ の微小振動の角振動数 $\\omega_r$ を求め，近点（$r$ 最小）から次の近点までに質点が回る角を求めよ．\n\\item 一般の束縛運動で $r$ の最大値・最小値を $r_{\\max},r_{\\min}$ とすると $r_{\\max}r_{\\min}=h/(m\\omega_0)$ となることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $m\\ddot r-\\dfrac{h^2}{mr^3}+kr=0$．　(2) $r_c=\\sqrt{h/(m\\omega_0)}$，角速度 $\\omega_0$．　(3) $\\omega_r=2\\omega_0$，近点間の角は $\\pi$．　(4) 証明（解説参照）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $L=\\frac m2(\\dot r^2+r^2\\dot\\varphi^2)-\\frac k2r^2$．$\\varphi$ は循環座標で $h=mr^2\\dot\\varphi$ 一定．$r$ の方程式 $m\\ddot r-mr\\dot\\varphi^2+kr=0$ に $\\dot\\varphi=h/(mr^2)$ を入れて $m\\ddot r=\\frac{h^2}{mr^3}-kr$．\n\\item $\\ddot r=0$ より $r_c^4=h^2/(mk)$，$r_c=\\sqrt{h/(m\\omega_0)}$．角速度 $h/(mr_c^2)=\\sqrt{k/m}=\\omega_0$ で $h$（半径）によらない．\n\\item 有効ポテンシャル $U_{\\rm eff}=\\frac{h^2}{2mr^2}+\\frac k2r^2$ の2階微分は $r_c$ で $\\frac{3h^2}{mr_c^4}+k=4k$．よって $\\omega_r^2=4k/m$，$\\omega_r=2\\omega_0$．$r$ の1周期 $\\pi/\\omega_0$ の間に $\\varphi$ は $\\omega_0\\cdot\\pi/\\omega_0=\\pi$ だけ進む．近点が半回転ごとに現れ，軌道は原点を中心とする閉曲線（楕円）になる．\n\\item エネルギー $E=\\frac m2\\dot r^2+\\frac{h^2}{2mr^2}+\\frac k2r^2$．転回点では $\\dot r=0$ なので，$x=r^2$ として $\\frac k2x^2-Ex+\\frac{h^2}{2m}=0$．2根の積は $x_1x_2=\\frac{h^2}{mk}$，よって $r_{\\max}^2r_{\\min}^2=h^2/(m^2\\omega_0^2)$，$r_{\\max}r_{\\min}=h/(m\\omega_0)$．これは Cartesian 解 $x=A\\cos\\omega_0t,\\ y=B\\sin\\omega_0t$ に対して $h=m\\omega_0AB$ となることと一致する．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "等方調和振動子では $\\omega_r=2\\omega_\\varphi$ となり軌道は閉じ，近点間角は Kepler の $2\\pi$ に対して $\\pi$．転回点の積は角運動量だけで決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "B",
+   "調和振動子",
+   "有効ポテンシャル",
+   "閉軌道",
+   "中心力"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-174",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 2,
+  "minutes": 30,
+  "theme": "ばねで結ばれた回転ダンベルの安定性",
+  "topic": "ばねで結ばれた回転ダンベルの安定性",
+  "statement": {
+   "tex": "質量 $m_1,m_2$ の2質点が，自然長 $\\ell$，ばね定数 $k$ の軽いばねで結ばれ，一様な重力のもとで空間を運動する．換算質量を $\\mu=m_1m_2/(m_1+m_2)$ とする．\n\\begin{enumerate}\n\\item 重心座標と相対座標で Lagrangian を分離し，重心の運動と相対運動の保存量を述べよ．\n\\item 2質点が距離一定のまま角速度 $\\Omega$ で回転する定常運動の距離 $r_0$ を求め，$\\Omega$ の満たすべき条件を述べよ．\n\\item 定常回転からの距離 $r$ の微小振動の角振動数 $\\omega_r$ を求めよ．\n\\item 距離の最大が回転方向に「閉じた」図形を描く条件として $\\omega_r=j\\Omega$（$j$ は整数）を考える．$j=2$ は実現不可能であることを示し，$j=3$ となる $\\Omega$ と $r_0$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L=\\tfrac{m_1+m_2}{2}\\dot{\\boldsymbol R}^2-(m_1+m_2)gZ+\\tfrac\\mu2(\\dot r^2+r^2\\dot\\theta^2+r^2\\sin^2\\theta\\dot\\varphi^2)-\\tfrac k2(r-\\ell)^2$；重心は放物運動，相対運動は角運動量（ベクトル）とエネルギーが保存．(2) $r_0=\\dfrac{k\\ell}{k-\\mu\\Omega^2}$，$\\Omega^2<k/\\mu$．(3) $\\omega_r^2=\\dfrac k\\mu+3\\Omega^2$．(4) $j=2$ は $\\Omega^2=k/\\mu$ を要し (2) に反する；$j=3$：$\\Omega^2=k/(6\\mu)$，$r_0=\\tfrac65\\ell$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $\\boldsymbol R=(m_1\\boldsymbol r_1+m_2\\boldsymbol r_2)/(m_1+m_2)$，$\\boldsymbol r=\\boldsymbol r_2-\\boldsymbol r_1$ で $T=\\frac{m_1+m_2}{2}\\dot{\\boldsymbol R}^2+\\frac\\mu2\\dot{\\boldsymbol r}^2$，重力の位置エネルギーは $(m_1+m_2)gZ$ のみに依存する．よって重心は加速度 $-g$ の放物運動，相対運動は中心力 $-k(r-\\ell)$ の運動で，角運動量とエネルギーが保存する．運動は角運動量に垂直な平面内に限られるので，その面内の極座標 $(r,\\varphi)$ を使えばよい．\n\\item 面内で $L_{\\rm rel}=\\frac\\mu2(\\dot r^2+r^2\\dot\\varphi^2)-\\frac k2(r-\\ell)^2$．$r$ の方程式 $\\mu\\ddot r=\\mu r\\dot\\varphi^2-k(r-\\ell)$．$\\ddot r=0,\\ \\dot\\varphi=\\Omega$ で $\\mu r_0\\Omega^2=k(r_0-\\ell)$，$r_0=\\frac{k\\ell}{k-\\mu\\Omega^2}$．正の $r_0$ のため $\\Omega^2<k/\\mu$（これを超えるとばねは回転を保持できない）．\n\\item $h=\\mu r^2\\dot\\varphi$ 一定として有効ポテンシャル $U_{\\rm eff}=\\frac{h^2}{2\\mu r^2}+\\frac k2(r-\\ell)^2$．$U_{\\rm eff}''(r_0)=\\frac{3h^2}{\\mu r_0^4}+k=3\\mu\\Omega^2+k$．よって $\\omega_r^2=k/\\mu+3\\Omega^2$．\n\\item $\\omega_r^2-4\\Omega^2=k/\\mu-\\Omega^2>0$ が (2) の条件そのものなので，常に $\\omega_r>2\\Omega$，$j=2$ は実現しない（近点間の回転角 $2\\pi\\Omega/\\omega_r$ は常に $\\pi$ より小さい）．$j=3$：$k/\\mu+3\\Omega^2=9\\Omega^2$ から $\\Omega^2=k/(6\\mu)$，$r_0=\\frac{k\\ell}{k-k/6}=\\frac65\\ell$．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "ばね結合2体の定常回転では $\\omega_r^2=k/\\mu+3\\Omega^2$ となり，回転限界 $\\Omega^2<k/\\mu$ が $\\omega_r>2\\Omega$ と同値になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "B",
+   "2体問題",
+   "換算質量",
+   "有効ポテンシャル",
+   "安定性",
+   "ばね"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-175",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 2,
+  "minutes": 30,
+  "theme": "回転する斜め直線上の質点とJacobi積分",
+  "topic": "回転する斜め直線上の質点とJacobi積分",
+  "statement": {
+   "tex": "鉛直軸上の点 O を通り，上向き鉛直と角 $\\beta$（$0<\\beta<\\pi/2$）をなすなめらかな直線の針金が，鉛直軸のまわりに一定角速度 $\\omega$ で回される．針金に通した質量 $m$ の小環の O からの距離を $r$（O より上側を正）とする．重力加速度を $g$ とする．\n\\begin{enumerate}\n\\item $r$ の運動方程式を求めよ．\n\\item 針金に対して静止できる位置 $r_*$ を求め，その安定性を調べよ．$r=r_0$ で針金に対して静かに放したときの $r(t)$ を求めよ．\n\\item 力学的エネルギー $E$ は保存しないが，ある量 $J$ が保存することを示し，$E-J$ を求めよ．\n\\item 針金を回すモーターが，小環が $r_1$ から $r_2$ まで動く間にする仕事を求めよ．$m=0.10\\,\\mathrm{kg}$，$\\beta=60^\\circ$，$\\omega=3.0\\,\\mathrm{rad/s}$，$g=9.8\\,\\mathrm{m/s^2}$，$r_1=1.01r_*$，$r_2=2r_*$ のとき数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\ddot r=\\omega^2\\sin^2\\beta\\,r-g\\cos\\beta$．　(2) $r_*=\\dfrac{g\\cos\\beta}{\\omega^2\\sin^2\\beta}$，不安定；$r=r_*+(r_0-r_*)\\cosh(\\omega t\\sin\\beta)$．　(3) $J=\\tfrac m2(\\dot r^2-\\omega^2r^2\\sin^2\\beta)+mgr\\cos\\beta$，$E-J=m\\omega^2r^2\\sin^2\\beta$．　(4) $W=m\\omega^2\\sin^2\\beta\\,(r_2^2-r_1^2)\\approx1.06\\,\\mathrm{J}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 小環の位置は $(r\\sin\\beta\\cos\\omega t,\\ r\\sin\\beta\\sin\\omega t,\\ r\\cos\\beta)$（$z$ 鉛直上向き）．\n\\[ L=\\tfrac m2(\\dot r^2+\\omega^2r^2\\sin^2\\beta)-mgr\\cos\\beta \\]\nから $m\\ddot r=m\\omega^2r\\sin^2\\beta-mg\\cos\\beta$．\n\\item $\\ddot r=0$ より $r_*=\\frac{g\\cos\\beta}{\\omega^2\\sin^2\\beta}$．$r=r_*+\\xi$ とすると $\\ddot\\xi=\\omega^2\\sin^2\\beta\\,\\xi$ で指数的に離れるので不安定．$\\dot r(0)=0$ の解は $r=r_*+(r_0-r_*)\\cosh(\\omega t\\sin\\beta)$．\n\\item $L$ は $t$ を陽に含まないので Jacobi 積分 $J=\\dot r\\,\\partial L/\\partial\\dot r-L=\\frac m2(\\dot r^2-\\omega^2r^2\\sin^2\\beta)+mgr\\cos\\beta$ が保存する．一方 $E=\\frac m2(\\dot r^2+\\omega^2r^2\\sin^2\\beta)+mgr\\cos\\beta$ なので $E-J=m\\omega^2r^2\\sin^2\\beta$．\n\\item 小環に仕事をするのは針金からの抗力（回転方向成分）であり，それはモーターの仕事に等しい．$J$ 一定より $W=\\Delta E=m\\omega^2\\sin^2\\beta(r_2^2-r_1^2)$．これは回転の運動エネルギー $\\frac12m\\omega^2r^2\\sin^2\\beta$ の増加の2倍で，残り半分は動径方向の運動エネルギーと位置エネルギーに回る．数値：$\\omega^2\\sin^2\\beta=6.75\\,\\mathrm{s^{-2}}$，$r_*=4.9/6.75=0.726\\,\\mathrm m$，$W=0.1\\times6.75\\times(4-1.0201)\\times0.527=1.06\\,\\mathrm J$．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "回転拘束では Lagrangian が時間を陽に含まないため Jacobi 積分が保存し，$E-J$ の変化からモーターの仕事が回転エネルギー増加のちょうど2倍と分かる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "C",
+   "回転座標",
+   "Jacobi積分",
+   "不安定平衡",
+   "仕事"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-176",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 2,
+  "minutes": 25,
+  "theme": "中心外の点まわりに回る円管内の質点",
+  "topic": "中心外の点まわりに回る円管内の質点",
+  "statement": {
+   "tex": "半径 $a$ のなめらかな円形の細管が水平面内にあり，管の中心 G から距離 $d$ の点 O（管の内外を問わない）を通る鉛直軸のまわりに一定角速度 $\\omega$ で回される．管の中の質量 $m$ の小球の位置を，G から見て直線 OG の延長方向（O から遠ざかる向き）から測った角 $\\varphi$ で表す．外力（重力以外）ははたらかないとする．\n\\begin{enumerate}\n\\item $\\varphi$ の運動方程式を Lagrange の方法で求めよ．\n\\item 安定なつりあいの位置と，そのまわりの微小振動の周期を求めよ．\n\\item $\\varphi=\\pi/2$ で管に対して静かに放したとき，$\\varphi=0$ を通過する瞬間の管に対する速さを求めよ．\n\\item $d=0$（管がその中心のまわりに回る）のとき運動はどうなるか．慣性系から見て説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\ddot\\varphi+\\dfrac da\\omega^2\\sin\\varphi=0$．　(2) $\\varphi=0$（O から最も遠い点），周期 $\\dfrac{2\\pi}{\\omega}\\sqrt{\\dfrac ad}$．　(3) $\\omega\\sqrt{2ad}$．　(4) $\\dot\\varphi=$ 一定：小球は慣性系での角速度を保ち，管に対して一定の速さで回る．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item O を原点，OG の向きを角 $\\omega t$ として，小球の位置は\n\\[ x=d\\cos\\omega t+a\\cos(\\omega t+\\varphi),\\quad y=d\\sin\\omega t+a\\sin(\\omega t+\\varphi). \\]\n\\[ T=\\tfrac m2(\\dot x^2+\\dot y^2)=\\tfrac m2\\bigl\\{d^2\\omega^2+a^2(\\omega+\\dot\\varphi)^2+2ad\\omega(\\omega+\\dot\\varphi)\\cos\\varphi\\bigr\\}. \\]\n$\\partial T/\\partial\\dot\\varphi=m\\{a^2(\\omega+\\dot\\varphi)+ad\\omega\\cos\\varphi\\}$，$\\partial T/\\partial\\varphi=-mad\\omega(\\omega+\\dot\\varphi)\\sin\\varphi$．Lagrange の方程式は $a^2\\ddot\\varphi-ad\\omega\\dot\\varphi\\sin\\varphi+ad\\omega(\\omega+\\dot\\varphi)\\sin\\varphi=0$，すなわち $\\ddot\\varphi+\\frac da\\omega^2\\sin\\varphi=0$．回転系で見ると，遠心力ポテンシャル $-\\frac12m\\omega^2|\\mathrm{OP}|^2=-\\frac12m\\omega^2(a^2+d^2+2ad\\cos\\varphi)$ による振り子であり，Coriolis 力は管に垂直で仕事をしない．\n\\item 遠心ポテンシャルが最小の $\\varphi=0$ が安定．微小振動は $\\ddot\\varphi=-\\frac da\\omega^2\\varphi$ で周期 $\\frac{2\\pi}{\\omega}\\sqrt{\\frac ad}$．$d=a$（回転軸が管上）では $2\\pi/\\omega$．\n\\item 第1積分 $\\dot\\varphi^2=\\frac{2d}{a}\\omega^2(\\cos\\varphi-\\cos\\varphi_0)$，$\\varphi_0=\\pi/2$，$\\varphi=0$ で $\\dot\\varphi^2=\\frac{2d}{a}\\omega^2$．管に対する速さ $a|\\dot\\varphi|=\\omega\\sqrt{2ad}$．\n\\item $d=0$ で $\\ddot\\varphi=0$．管の壁はなめらかで力は常に中心 G 向き（管に垂直）なので，G まわりの角運動量 $ma^2(\\omega+\\dot\\varphi)$ が保存し，小球の慣性系での角速度は一定．管がいくら回っても小球の運動は影響を受けない．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "回転円管内の質点は遠心ポテンシャルの振り子となり，実効的な重力の強さは軸からの距離 $d$ に比例する（$\\omega^2d/a$）．$d=0$ では角運動量保存で管の回転は無関係．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) ω sqrt(2ad)\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "C",
+   "回転拘束",
+   "遠心力",
+   "振り子",
+   "角運動量"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-177",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 2,
+  "minutes": 25,
+  "theme": "伸縮する円環上の質点の回転角",
+  "topic": "伸縮する円環上の質点の回転角",
+  "statement": {
+   "tex": "なめらかな水平面上に，中心が固定され半径が時間とともに変わる円形の針金 $R(t)$ がある．針金に通した質量 $m$ の小環は針金に沿ってなめらかに動く．$t=0$ で $R=a$，小環の針金に沿う（接線方向の）速さは $u$ である．\n\\begin{enumerate}\n\\item 角運動量 $mR^2\\dot\\varphi$ が保存することを Lagrange の方程式から示せ．\n\\item $R=a(1+kt)$（$k>0$）のとき，$t\\to\\infty$ までに小環が回る全角度を求めよ．\n\\item $R=a(1-kt)$（$0\\le t<1/k$）のとき $\\varphi(t)$ を求め，半径が $a/2$ になるまでの回転数を求めよ．半径が $0$ になるまでには何回まわるか．\n\\item (3) で半径が $a$ から $a/2$ になる間に針金が小環にした仕事を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $u/(ak)$（有限）．　(3) $\\varphi=\\dfrac{ut}{a(1-kt)}$，回転数 $\\dfrac{u}{2\\pi ak}$；無限回．　(4) $\\dfrac32mu^2$（$k$ によらない）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 位置 $(R\\cos\\varphi,R\\sin\\varphi)$ で $T=\\frac m2(\\dot R^2+R^2\\dot\\varphi^2)$．$R(t)$ は既知関数なので自由度は $\\varphi$ のみで，$\\varphi$ は循環座標．$\\frac{d}{dt}(mR^2\\dot\\varphi)=0$．拘束力は針金に垂直（動径方向）で中心まわりのモーメントをもたないことに対応する．$t=0$ の値から $R^2\\dot\\varphi=au$．\n\\item $\\dot\\varphi=\\frac{au}{a^2(1+kt)^2}$，$\\varphi(\\infty)=\\frac ua\\int_0^\\infty\\frac{dt}{(1+kt)^2}=\\frac{u}{ak}$．無限に時間をかけても有限の角度しか回らない．\n\\item $\\varphi=\\frac ua\\int_0^t\\frac{dt'}{(1-kt')^2}=\\frac ua\\cdot\\frac1k\\Bigl(\\frac1{1-kt}-1\\Bigr)=\\frac{ut}{a(1-kt)}$．$R=a/2$ は $t=1/(2k)$ で $\\varphi=u/(ak)$，回転数 $u/(2\\pi ak)$．$t\\to1/k$ で $\\varphi\\to\\infty$：半径 $0$ までに無限回まわる．\n\\item 運動エネルギー $T=\\frac m2\\bigl(a^2k^2+\\frac{a^2u^2}{R^2}\\bigr)$（$\\dot R^2=a^2k^2$ 一定）．$R=a\\to a/2$ で $\\Delta T=\\frac m2u^2(4-1)=\\frac32mu^2$．水平面上で他に仕事をする力はないので，これが針金のした仕事．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "時間依存拘束でも拘束力が中心力なら角運動量は保存し $R^2\\dot\\varphi$ 一定．膨張では回転角が有限に収束し，収縮では有限時間で無限回転する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 証明\n(2) u/(ak)\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "C",
+   "時間依存拘束",
+   "角運動量保存",
+   "循環座標",
+   "仕事"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-178",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 2,
+  "minutes": 30,
+  "theme": "平行四辺形リンクの等価振り子",
+  "topic": "平行四辺形リンクの等価振り子",
+  "statement": {
+   "tex": "質量 $m$，長さ $2a$ の一様な棒 AB，CD と，質量 $n$，長さ $2b$ の一様な棒 AD，BC を，A，B，C，D でなめらかな蝶番によりつないで平行四辺形 ABCD をつくる．AB の中点 O を鉛直面内の固定軸とし，全体を鉛直面内で動かす．AB が鉛直上向きとなす角を $\\theta$，AD が鉛直下向きとなす角を $\\varphi$ とする．\n\\begin{enumerate}\n\\item 全系の運動エネルギーと位置エネルギーを $\\theta,\\varphi$ で表せ．\n\\item $\\dot\\theta$ が一定であることを示せ．AB が回転していても $\\varphi$ の運動に影響しないことを確かめよ．\n\\item $\\varphi$ の運動は長さ $L_{\\rm eq}$ の単振り子と同じであることを示し，$L_{\\rm eq}$ を求めよ．$m,n$ をどう選んでも $\\frac43b\\le L_{\\rm eq}\\le2b$ であることを示し，両端の場合を解釈せよ．\n\\item $m=n$，$b=0.30\\,\\mathrm m$，$g=9.8\\,\\mathrm{m/s^2}$ のとき，微小振動の周期を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T=\\bigl(\\tfrac m3+n\\bigr)a^2\\dot\\theta^2+\\bigl(2m+\\tfrac43n\\bigr)b^2\\dot\\varphi^2$，$U=-2(m+n)gb\\cos\\varphi$（＋定数）．　(2) $\\theta$ は循環座標で $\\dot\\theta$ 一定．　(3) $L_{\\rm eq}=\\dfrac{2(3m+2n)}{3(m+n)}b$；$n=0$ で $2b$，$m=0$ で $\\tfrac43b$．　(4) $L_{\\rm eq}=0.50\\,\\mathrm m$，周期 $1.42\\,\\mathrm s$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $\\boldsymbol e=(\\sin\\theta,\\cos\\theta)$，$\\boldsymbol d=(\\sin\\varphi,-\\cos\\varphi)$ とすると $\\mathrm A=-a\\boldsymbol e$，$\\mathrm B=a\\boldsymbol e$，$\\mathrm D=\\mathrm A+2b\\boldsymbol d$，$\\mathrm C=\\mathrm B+2b\\boldsymbol d$．AB：O まわりの回転で $\\frac16ma^2\\dot\\theta^2$．CD：AB と平行のまま中心が O を中心とする半径 $2b$ の円を動くので $\\frac12m(2b)^2\\dot\\varphi^2+\\frac16ma^2\\dot\\theta^2$．AD，BC：中心は $\\mp a\\boldsymbol e+b\\boldsymbol d$，速さの2乗の和は $2(a^2\\dot\\theta^2+b^2\\dot\\varphi^2)$（交差項が打ち消す），回転エネルギーは各 $\\frac16nb^2\\dot\\varphi^2$．合計して\n\\[ T=\\Bigl(\\frac m3+n\\Bigr)a^2\\dot\\theta^2+\\Bigl(2m+\\frac43n\\Bigr)b^2\\dot\\varphi^2. \\]\n重心の高さは AB：$0$，CD：$-2b\\cos\\varphi$，AD，BC：$\\mp a\\cos\\theta-b\\cos\\varphi$ なので $U=-2(m+n)gb\\cos\\varphi$．\n\\item $L=T-U$ は $\\theta$ を含まず，$\\dot\\theta$ の係数も定数なので $\\dot\\theta=$ 一定．$T,U$ に $\\theta$ と $\\varphi$ の交差項がないから2つの運動は完全に独立である．\n\\item $\\varphi$ の式 $2\\bigl(2m+\\frac43n\\bigr)b^2\\ddot\\varphi+2(m+n)gb\\sin\\varphi=0$ より $\\ddot\\varphi+\\frac{3(m+n)g}{2(3m+2n)b}\\sin\\varphi=0$，$L_{\\rm eq}=\\frac{2(3m+2n)}{3(m+n)}b$．$x=n/(m+n)\\in[0,1]$ とすると $L_{\\rm eq}=\\frac{2(3-x)}{3}b$ で $x$ について単調，$x=0$ で $2b$，$x=1$ で $\\frac43b$．$n=0$：質量は CD だけで，それが半径 $2b$ の円上を平行移動するので質点の振り子（長さ $2b$）．$m=0$：端で支えた長さ $2b$ の棒の振り子で等価長は $\\frac23\\cdot2b$．\n\\item $L_{\\rm eq}=\\frac{2\\cdot5}{6}\\times0.30=0.50\\,\\mathrm m$，周期 $2\\pi\\sqrt{0.50/9.8}=1.42\\,\\mathrm s$（$a$ や $\\dot\\theta$ によらない）．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "平行四辺形リンクでは AB の回転と横棒の振れが運動エネルギー・位置エネルギーの両方で完全に分離し，振れは等価長 $\\frac43b$〜$2b$ の単振り子になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "C",
+   "剛体系",
+   "リンク機構",
+   "等価振り子",
+   "循環座標"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-179",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 2,
+  "minutes": 25,
+  "theme": "Lagrangianの非一意性と保存量",
+  "topic": "Lagrangianの非一意性と保存量",
+  "statement": {
+   "tex": "一次元のポテンシャル $V(x)$ の中の質量 $m$ の粒子に対して，通常とは異なる次の Lagrangian を考える．\n\\[ L(x,\\dot x)=\\frac{m^2}{12}\\dot x^4+m\\dot x^2V(x)-V(x)^2 . \\]\nエネルギーを $E=\\frac12 m\\dot x^2+V(x)$ と書く．\n\\begin{enumerate}\n\\item この $L$ の Lagrange 方程式が $\\left(m\\ddot x+V'(x)\\right)\\cdot 2E=0$ の形に因数分解されることを示せ．$E\\neq 0$ の運動では Newton の運動方程式と同値であることを確かめよ．\n\\item 正準運動量 $p=\\partial L/\\partial\\dot x$ を求め，$V=0$ のとき $p\\neq m\\dot x$ であることを確かめよ．\n\\item この $L$ から作った Hamiltonian $H=\\dot x p-L$ を $E$ で表せ．$H$ は保存されるが，エネルギーそのものではないことを説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照） (2) $p=\\frac{m^2}{3}\\dot x^3+2m\\dot xV$，$V=0$ では $p=m^2\\dot x^3/3$ (3) $H=E^2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{\\partial L}{\\partial\\dot x}=\\dfrac{m^2}{3}\\dot x^3+2m\\dot xV$，$\\dfrac{\\partial L}{\\partial x}=m\\dot x^2V'-2VV'$．\n\\[ \\frac{d}{dt}\\frac{\\partial L}{\\partial\\dot x}=m^2\\dot x^2\\ddot x+2mV\\ddot x+2m\\dot x^2V' . \\]\nよって Lagrange 方程式は\n\\[ m^2\\dot x^2\\ddot x+2mV\\ddot x+m\\dot x^2V'+2VV'=(m\\ddot x+V')(m\\dot x^2+2V)=0 . \\]\n$m\\dot x^2+2V=2E$ なので $(m\\ddot x+V')\\cdot 2E=0$．$E\\ne0$ なら $m\\ddot x=-V'$ となり Newton 方程式と一致する．\n\n(2) 上の計算より $p=\\frac{m^2}{3}\\dot x^3+2m\\dot xV$．$V=0$ なら $p=m^2\\dot x^3/3$ であり，正準運動量は必ずしも $m\\dot x$ ではない（次元も異なる）．\n\n(3) \\[ H=\\dot xp-L=\\frac{m^2}{3}\\dot x^4+2m\\dot x^2V-\\frac{m^2}{12}\\dot x^4-m\\dot x^2V+V^2=\\frac{m^2}{4}\\dot x^4+m\\dot x^2V+V^2=\\left(\\tfrac12 m\\dot x^2+V\\right)^2=E^2 . \\]\n$L$ が $t$ を陽に含まないので $H$ は保存量であるが，その値は $E^2$ であってエネルギーではない．同じ運動方程式を与える Lagrangian は一意ではなく，「Hamiltonian ＝ エネルギー」は $L=K-V$ の形を選んだときの性質である．"
+   }
+  ],
+  "idea": {
+   "tex": "Lagrange 方程式が同じでも Lagrangian は一意でない．$L=K-V$ 以外の Lagrangian では正準運動量も Hamiltonian も別物（ここでは $H=E^2$）になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 証明\n(2) 記述\n(3) $H$：E^2"
+  },
+  "methods": [],
+  "tags": [
+   "Lagrangian",
+   "Lagrange方程式",
+   "非一意性",
+   "保存量",
+   "正準運動量"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-180",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 2,
+  "minutes": 30,
+  "theme": "回転するひし形の調速機：つり合いの角度",
+  "topic": "回転するひし形の調速機：つり合いの角度",
+  "statement": {
+   "tex": "長さ $l$ の4本の軽い棒のひし形 ABCD（各頂点に質量 $m$）で A を固定し，C は A の真下を滑る．系は鉛直軸のまわりに $\\omega$ で回る．$\\theta$ を AB と鉛直のなす角とする．\n\\begin{enumerate}\n\\item ラグランジアンを書け．\n\\item $\\theta\\neq0$ のつり合いの角度と存在条件を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L=ml^2\\dot\\theta^2(1+2\\sin^2\\theta)+ml^2\\omega^2\\sin^2\\theta+4mgl\\cos\\theta$　(2) $\\cos\\theta=\\dfrac{2g}{l\\omega^2}$，$\\omega^2>\\dfrac{2g}l$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) B，D は $(\\pm l\\sin\\theta,-l\\cos\\theta)$ で回転の速度 $l\\omega\\sin\\theta$，C は $(0,-2l\\cos\\theta)$．A は固定で運動エネルギーなし．\n\n(2) 有効ポテンシャル $-ml^2\\omega^2\\sin^2\\theta-4mgl\\cos\\theta$ の極値．"
+   }
+  ],
+  "idea": {
+   "tex": "回転系では遠心力のポテンシャルを加えてつり合いを調べる．原題のラグランジアンの導出の先を計算させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回転座標",
+   "有効ポテンシャル",
+   "つり合い",
+   "遠心力"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-181",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 2,
+  "minutes": 30,
+  "theme": "回転する輪の上のビーズ：傾いたつり合いのまわりの振動数",
+  "topic": "回転する輪の上のビーズ：傾いたつり合いのまわりの振動数",
+  "statement": {
+   "tex": "半径 $a$ の輪が鉛直軸のまわりに $\\omega$ で回り，ビーズの位置を下向き鉛直からの角度 $\\psi$ で表す．\n\\begin{enumerate}\n\\item 運動方程式 $\\ddot\\psi=\\sin\\psi\\left(\\omega^2\\cos\\psi-\\frac ga\\right)$ を導け．\n\\item $\\omega^2>g/a$ での傾いたつり合いの角度を求めよ．\n\\item そのまわりの微小振動の角振動数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L=\\frac12ma^2(\\dot\\psi^2+\\omega^2\\sin^2\\psi)+mga\\cos\\psi$　(2) $\\cos\\psi_0=\\dfrac g{a\\omega^2}$　(3) $\\Omega^2=\\omega^2\\sin^2\\psi_0=\\omega^2-\\dfrac{g^2}{a^2\\omega^2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) 右辺を $\\psi_0$ のまわりで展開：$\\frac{d}{d\\psi}[\\ldots]=-\\omega^2\\sin^2\\psi_0$．"
+   }
+  ],
+  "idea": {
+   "tex": "回転の速さで平衡点が分岐する（ピッチフォーク分岐）．原題の運動方程式の導出の先を計算させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $\\cos\\psi_0$：g/(aω^2)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回転する輪",
+   "分岐",
+   "微小振動",
+   "有効ポテンシャル"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-182",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 2,
+  "minutes": 30,
+  "theme": "等しい2重振り子の基準振動",
+  "topic": "等しい2重振り子の基準振動",
+  "statement": {
+   "tex": "長さ $l$，質量 $m$ が等しい2重振り子の微小振動を考える．\n\\begin{enumerate}\n\\item 微小角でのラグランジアンを書け．\n\\item 基準振動数を求めよ．\n\\item 各モードの振幅の比を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L=ml^2\\dot\\theta_1^2+\\frac12ml^2\\dot\\theta_2^2+ml^2\\dot\\theta_1\\dot\\theta_2-mgl\\theta_1^2-\\frac12mgl\\theta_2^2$　(2) $\\omega^2=\\frac gl(2\\mp\\sqrt2)$　(3) $\\theta_2/\\theta_1=\\pm\\sqrt2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\det\\begin{pmatrix}2g/l-2\\omega^2&-\\omega^2\\\\-\\omega^2&g/l-\\omega^2\\end{pmatrix}=0$．"
+   }
+  ],
+  "idea": {
+   "tex": "2重振り子の微小振動は基準振動に分かれる．原題のラグランジアンの導出に，振動数と形を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "2重振り子",
+   "基準振動",
+   "連成振動"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-183",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 2,
+  "minutes": 25,
+  "theme": "回転する円板につけた振り子の運動方程式",
+  "topic": "回転する円板につけた振り子の運動方程式",
+  "statement": {
+   "tex": "半径 $R$ の円板の縁（角速度 $\\omega$）に支点をもつ振り子（長さ $l$，質量 $m$）を考える．\n\\begin{enumerate}\n\\item ラグランジアンを書き，運動方程式を求めよ．\n\\item $R=0$ と $\\omega=0$ の極限を確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\ddot\\theta=\\frac{R\\omega^2}l\\cos(\\theta-\\omega t)-\\frac gl\\sin\\theta$　(2) どちらも単振り子 $\\ddot\\theta=-\\frac gl\\sin\\theta$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 支点 $(R\\cos\\omega t,R\\sin\\omega t)$，質点はそこから $(l\\sin\\theta,-l\\cos\\theta)$．"
+   }
+  ],
+  "idea": {
+   "tex": "動く支点は時間に依存する外力として現れる．原題の導出に極限での確認を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "振り子",
+   "強制振動",
+   "回転する支点"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-184",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ばねでつないだ2つの輪の上の粒子：相対角の振動数",
+  "topic": "ばねでつないだ2つの輪の上の粒子：相対角の振動数",
+  "statement": {
+   "tex": "質量 $m_1$ が半径 $R_1$ の円（$z=0$），$m_2$ が半径 $R_2$ の同軸の円（$z=c$）を動き，ばね $V=\\frac12\\omega^2d^2$ でつながる．\n\\begin{enumerate}\n\\item ラグランジアンを書き，保存量を挙げよ．\n\\item 相対角 $\\phi=\\theta_1-\\theta_2$ の微小振動の角振動数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L=\\frac12m_1R_1^2\\dot\\theta_1^2+\\frac12m_2R_2^2\\dot\\theta_2^2-\\frac12\\omega^2[R_1^2+R_2^2+c^2-2R_1R_2\\cos(\\theta_1-\\theta_2)]$；全角運動量 $m_1R_1^2\\dot\\theta_1+m_2R_2^2\\dot\\theta_2$　(2) $\\Omega^2=\\omega^2R_1R_2\\left(\\dfrac1{m_1R_1^2}+\\dfrac1{m_2R_2^2}\\right)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 換算慣性モーメント $I=\\frac{I_1I_2}{I_1+I_2}$．"
+   }
+  ],
+  "idea": {
+   "tex": "回転対称性から全角運動量が保存し，相対運動が1自由度になる．原題の $a=0$ の場合の保存量の先を計算させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "循環座標",
+   "換算慣性モーメント",
+   "微小振動"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-185",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 2,
+  "minutes": 30,
+  "theme": "穴を通したひもでつないだ2粒子：円軌道のまわりの振動",
+  "topic": "穴を通したひもでつないだ2粒子：円軌道のまわりの振動",
+  "statement": {
+   "tex": "机の上の粒子（距離 $r$，角度 $\\psi$）と穴の真下にぶら下がる粒子（各質量 $m$）が長さ $l$ のひもでつながる．\n\\begin{enumerate}\n\\item ラグランジアンと $r$ の運動方程式を書け．\n\\item 半径 $r_0$ の円運動の角速度を求めよ．\n\\item そのまわりの微小振動の角振動数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L=m\\dot r^2+\\frac12mr^2\\dot\\psi^2-mg(r-l)$；$2\\ddot r=r\\dot\\psi^2-g$　(2) $\\dot\\psi_0^2=g/r_0$　(3) $\\Omega^2=\\dfrac{3g}{2r_0}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $h=r^2\\dot\\psi$ 保存，$2\\ddot r=\\frac{h^2}{r^3}-g$ を線形化：$2\\delta\\ddot r=-\\frac{3h^2}{r_0^4}\\delta r$．"
+   }
+  ],
+  "idea": {
+   "tex": "有効ポテンシャルで円運動の安定性が判定できる．原題のラグランジアンの導出の先を計算させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "中心力",
+   "有効ポテンシャル",
+   "円軌道の安定性"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-186",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 2,
+  "minutes": 25,
+  "theme": "滑る台につるした振り子の振動数と加速度での傾き",
+  "topic": "滑る台につるした振り子の振動数と加速度での傾き",
+  "statement": {
+   "tex": "水平レールを滑る質量 $M$ の台に長さ $l$，質量 $m$ の振り子をつるす．\n\\begin{enumerate}\n\\item 微小振動の0でない角振動数を求めよ．\n\\item 台が一定の加速度 $a$ で動かされるとき，振り子のつり合いの角度を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega^2=\\dfrac gl\\left(1+\\dfrac mM\\right)$　(2) $\\tan\\theta=\\dfrac ag$（後ろ向き）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 水平運動量の保存で台の運動を消去．\n\n(2) 台の系で慣性力 $-ma$．"
+   }
+  ],
+  "idea": {
+   "tex": "動ける支点は振動数を上げる．原題の計算を確認させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $\\tan\\theta$：a/g"
+  },
+  "methods": [],
+  "tags": [
+   "運動量保存",
+   "換算質量",
+   "非慣性系"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-187",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 2,
+  "minutes": 25,
+  "theme": "遠心調速機の2つの保存量",
+  "topic": "遠心調速機の2つの保存量",
+  "statement": {
+   "tex": "鉛直軸のまわりに回るひし形の調速機（角度 $\\theta$，回転角 $\\phi$）を考える．\n\\begin{enumerate}\n\\item ラグランジアンが $\\phi$ を含まないことから保存量を挙げよ．\n\\item もう1つの保存量を挙げ，その理由を述べよ．\n\\item 回転が速くなると $\\theta$ が大きくなる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p_\\phi=I(\\theta)\\dot\\phi$（角運動量）　(2) エネルギー（$L$ が時間を陽に含まない）　(3) 遠心力が増え，玉が外に開く"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $I(\\theta)$ は $\\theta$ とともに増える．"
+   }
+  ],
+  "idea": {
+   "tex": "調速機は循環座標の保存量と有効ポテンシャルで理解できる．原題の構成を一般的な性質として問う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "循環座標",
+   "保存量",
+   "遠心調速機"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "AM-01-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -7565,6 +9006,1980 @@
   }
  },
  {
+  "id": "AM-01-188",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 30,
+  "theme": "可動なお椀の中を転がる球",
+  "topic": "可動なお椀の中を転がる球",
+  "statement": {
+   "tex": "質量 $M$，内半径 $R$ の滑らかなお椀が，摩擦のない水平な台の上を水平方向に自由に動ける（お椀は回転しない）．お椀の内面を，質量 $m$，半径 $r$ の一様な球が滑らずに転がる．運動は全て一つの鉛直面内で起こるとし，お椀の中心（内面の球面の中心）の水平座標を $X$，お椀の中心から球の中心へ向かう線分が鉛直下向きとなす角を $\\varphi$，$\\rho=R-r$ とおく．重力加速度を $g$ とする．\n\\begin{enumerate}\n\\item 転がり条件を用いてラグランジアンを $X,\\varphi$ で書け．\n\\item 平衡点まわりの微小振動の角振動数 $\\omega$ を求めよ．\n\\item $M\\to\\infty$ と $M\\to0$ の極限での $\\omega$ を求めよ．また全運動量が 0 のとき，お椀の振幅 $X_0$ と $\\varphi$ の振幅 $\\varphi_0$ の比を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L=\\tfrac12(M+m)\\dot X^2+m\\rho\\dot X\\dot\\varphi\\cos\\varphi+\\tfrac{7}{10}m\\rho^2\\dot\\varphi^2+mg\\rho\\cos\\varphi$．　(2) $\\omega^2=\\dfrac{5g(M+m)}{\\rho(7M+2m)}$．　(3) $M\\to\\infty$：$\\omega^2=\\dfrac{5g}{7\\rho}$，$M\\to0$：$\\omega^2=\\dfrac{5g}{2\\rho}$；$X_0/\\varphi_0=-\\dfrac{m\\rho}{M+m}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 球の中心は $(X+\\rho\\sin\\varphi,\\,-\\rho\\cos\\varphi)$．お椀は並進のみなので，接点で球の速度がお椀の速度に等しい条件は，お椀に対する球の中心の相対速さ $\\rho\\dot\\varphi$ と球の角速度 $\\Omega$ の間の $r\\Omega=\\rho\\dot\\varphi$（大きさ）．回転の運動エネルギーは $\\tfrac12\\cdot\\tfrac25mr^2\\Omega^2=\\tfrac15m\\rho^2\\dot\\varphi^2$．よって\n\\[ T=\\tfrac12M\\dot X^2+\\tfrac12m\\left[(\\dot X+\\rho\\dot\\varphi\\cos\\varphi)^2+\\rho^2\\dot\\varphi^2\\sin^2\\varphi\\right]+\\tfrac15m\\rho^2\\dot\\varphi^2, \\]\n\\[ L=\\tfrac12(M+m)\\dot X^2+m\\rho\\dot X\\dot\\varphi\\cos\\varphi+\\tfrac{7}{10}m\\rho^2\\dot\\varphi^2+mg\\rho\\cos\\varphi. \\]\n(2) $X$ は循環座標で $p_X=(M+m)\\dot X+m\\rho\\dot\\varphi\\cos\\varphi$ が保存．微小振動では $(M+m)\\ddot X+m\\rho\\ddot\\varphi=0$，$\\varphi$ の方程式は $\\tfrac75m\\rho^2\\ddot\\varphi+m\\rho\\ddot X+mg\\rho\\varphi=0$．$\\ddot X$ を消去して\n\\[ \\rho\\left(\\frac75-\\frac{m}{M+m}\\right)\\ddot\\varphi+g\\varphi=0,\\qquad \\omega^2=\\frac{g}{\\rho\\left(\\frac75-\\frac{m}{M+m}\\right)}=\\frac{5g(M+m)}{\\rho(7M+2m)}. \\]\n(3) $M\\to\\infty$ で $5g/(7\\rho)$（固定したお椀の中を転がる球の結果）．$M\\to0$ で $5g/(2\\rho)$：質量のないお椀は球の重心を水平に動かさないので，有効慣性は回転分 $\\tfrac25$ だけが残り，固定お椀の場合より $\\sqrt{7/2}$ 倍速く振動する．全運動量 0 なら $(M+m)X+m\\rho\\varphi=$ 一定 なので $X_0/\\varphi_0=-m\\rho/(M+m)$（逆位相）．"
+   }
+  ],
+  "idea": {
+   "tex": "転がりの回転慣性（7/5）とお椀の反跳（$-m/(M+m)$）が有効慣性で引き算として競合する．質量ゼロのお椀では並進慣性が消え回転慣性だけが残る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラグランジアン",
+   "循環座標",
+   "転がり",
+   "微小振動",
+   "運動量保存",
+   "反跳"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-189",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 30,
+  "theme": "回転する2節リンクの微小振動と折り返し配置",
+  "topic": "回転する2節リンクの微小振動と折り返し配置",
+  "statement": {
+   "tex": "なめらかな水平面上で，固定点 $O$ に一端を自由に回転できるように留めた長さ $a$ の軽い剛体棒の他端に質点 $m$ をつけ，さらにその質点に長さ $b$ の軽い剛体棒を自由に回転できるようにつなぎ，先端に質点 $M$ をつける．重力と摩擦は考えない．$x$ 軸から測った棒 $Om$ の角を $\\theta$，棒 $Om$ の向きから測った棒 $mM$ の向きの角を $\\alpha$ とする．\n\\begin{enumerate}\n\\item 2本の棒が一直線（$\\alpha=0$）のまま一定角速度 $\\Omega$ で回転する運動のまわりの微小振動の角振動数 $\\omega$（$0$ 以外）を求めよ．結果が $O$ のまわりの全慣性モーメント $I_O$ を用いて簡潔に書けることを示せ．\n\\item $b<a$ とする．折り返した配置（$\\alpha=\\pi$，質点 $M$ は $O$ から距離 $a-b$）のまま一定角速度 $\\Omega$ で回転する運動も運動方程式の解であることを示し，その安定性を調べよ．不安定ならば摂動の指数関数的成長率 $\\lambda$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega^2=\\Omega^2\\dfrac{ma^2+M(a+b)^2}{mab}=\\Omega^2\\dfrac{I_O}{mab}$．　(2) 解である．常に不安定で，$\\lambda=\\Omega\\sqrt{\\dfrac{ma^2+M(a-b)^2}{mab}}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$M$ の位置は $a(\\cos\\theta,\\sin\\theta)+b(\\cos(\\theta+\\alpha),\\sin(\\theta+\\alpha))$ なので\n\\[ L=\\tfrac12 ma^2\\dot\\theta^2+\\tfrac12M\\left[a^2\\dot\\theta^2+b^2(\\dot\\theta+\\dot\\alpha)^2+2ab\\,\\dot\\theta(\\dot\\theta+\\dot\\alpha)\\cos\\alpha\\right]. \\]\n$\\theta$ は循環座標で\n\\[ p_\\theta=\\left[ma^2+M(a^2+b^2+2ab\\cos\\alpha)\\right]\\dot\\theta+Mb(b+a\\cos\\alpha)\\dot\\alpha=\\text{一定}. \\]\n$\\alpha$ の方程式は $\\partial L/\\partial\\alpha=-Mab\\,\\dot\\theta(\\dot\\theta+\\dot\\alpha)\\sin\\alpha$ を用いて整理すると\n\\[ b(\\ddot\\theta+\\ddot\\alpha)+a\\ddot\\theta\\cos\\alpha+a\\dot\\theta^2\\sin\\alpha=0. \\]\n$\\alpha=\\alpha_0\\in\\{0,\\pi\\}$，$\\dot\\theta=\\Omega$ を代入すると $\\sin\\alpha_0=0$ より $\\alpha$ の式は満たされ，$p_\\theta$ も一定なので，どちらも解である（(2)の前半）．\n$c=\\cos\\alpha_0=\\pm1$，$\\theta=\\Omega t+\\varepsilon$，$\\alpha=\\alpha_0+\\eta$ として1次まで残す．$\\cos\\alpha$ の変化は2次なので，$I_c\\equiv ma^2+M(a+cb)^2$ とおくと\n\\[ I_c\\ddot\\varepsilon+Mb(b+ac)\\ddot\\eta=0,\\qquad (b+ac)\\ddot\\varepsilon+b\\ddot\\eta+ac\\,\\Omega^2\\eta=0. \\]\n第1式で $\\ddot\\varepsilon$ を消去すると，$(b+ac)^2=(a+cb)^2$ に注意して\n\\[ \\frac{b\\,[I_c-M(a+cb)^2]}{I_c}\\ddot\\eta+ac\\Omega^2\\eta=\\frac{ma^2b}{I_c}\\ddot\\eta+ac\\Omega^2\\eta=0\\ \\Longrightarrow\\ \\ddot\\eta+c\\,\\Omega^2\\frac{I_c}{mab}\\eta=0 . \\]\n（$I_c-M(a+cb)^2=ma^2$ を用いた．）この他に $\\varepsilon$ が時間の1次関数となる零振動数モード（角速度の変化）がある．\n(1) $c=+1$：$I_{+1}=ma^2+M(a+b)^2$ はまさに直線配置の $O$ まわりの慣性モーメント $I_O$ で，$\\omega^2=\\Omega^2I_O/(mab)$．$a=b$ なら $\\omega=\\Omega\\sqrt{(m+4M)/m}$．\n(2) $c=-1$：$\\ddot\\eta=\\Omega^2\\dfrac{ma^2+M(a-b)^2}{mab}\\eta$ で係数が常に正なので不安定，成長率 $\\lambda=\\Omega\\sqrt{[ma^2+M(a-b)^2]/(mab)}$．回転系で見ると，折り返し配置では内側の棒 $mM$ が圧縮され，倒立振子と同じ機構で不安定になる．"
+   }
+  ],
+  "idea": {
+   "tex": "回転系では遠心力が棒の張力の役割を果たし，直線配置の振動数は $\\omega^2=\\Omega^2I_O/(mab)$ にまとまる．折り返し配置では棒が圧縮となり必ず不安定．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラグランジアン",
+   "循環座標",
+   "回転系",
+   "線形安定性",
+   "二重振り子"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-190",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 30,
+  "theme": "円錐運動まわりの振動と軌道の閉じる条件",
+  "topic": "円錐運動まわりの振動と軌道の閉じる条件",
+  "statement": {
+   "tex": "半径 $R$ の球面の内側（下半球）を質量 $m$ の質点がなめらかに動く．球の最下点から測った極角を $\\alpha$（$0<\\alpha<\\pi/2$），方位角を $\\varphi$ とし，重力加速度を $g$ とする．\n\\begin{enumerate}\n\\item $\\alpha=\\alpha_0$ 一定で周回する運動（円錐運動）の角速度 $\\Omega$ を求めよ．\n\\item この運動のまわりの $\\alpha$ の微小振動の角振動数 $\\omega$ を求め，$\\alpha$ が1回振動する間に方位角が進む角 $\\Delta\\varphi$ を求めよ．$\\alpha_0\\to0$ と $\\alpha_0\\to\\pi/2$ の極限の意味を述べよ．\n\\item 線形近似で，$\\alpha$ がちょうど3回振動する間に方位角がちょうど2周して軌道が閉じる $\\alpha_0$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Omega^2=\\dfrac{g}{R\\cos\\alpha_0}$．　(2) $\\omega^2=\\Omega^2(1+3\\cos^2\\alpha_0)$，$\\Delta\\varphi=\\dfrac{2\\pi}{\\sqrt{1+3\\cos^2\\alpha_0}}$；$\\alpha_0\\to0$ で $\\pi$，$\\alpha_0\\to\\pi/2$ で $2\\pi$．　(3) $\\cos\\alpha_0=\\sqrt{5/12}$，$\\alpha_0\\approx49.8^\\circ$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$L=\\tfrac12mR^2(\\dot\\alpha^2+\\sin^2\\alpha\\,\\dot\\varphi^2)+mgR\\cos\\alpha$．$\\varphi$ は循環座標で $h=\\sin^2\\alpha\\,\\dot\\varphi$ が保存し，\n\\[ \\ddot\\alpha=\\frac{h^2\\cos\\alpha}{\\sin^3\\alpha}-\\frac gR\\sin\\alpha\\equiv F(\\alpha). \\]\n(1) $F(\\alpha_0)=0$ より $h^2=\\dfrac gR\\dfrac{\\sin^4\\alpha_0}{\\cos\\alpha_0}$，$\\Omega^2=\\dot\\varphi^2=\\dfrac{h^2}{\\sin^4\\alpha_0}=\\dfrac g{R\\cos\\alpha_0}$．\n(2) $F'(\\alpha)=-\\dfrac{h^2}{\\sin^2\\alpha}-\\dfrac{3h^2\\cos^2\\alpha}{\\sin^4\\alpha}-\\dfrac gR\\cos\\alpha$．$\\alpha_0$ で $h^2/\\sin^2\\alpha_0=\\Omega^2\\sin^2\\alpha_0$，$h^2\\cos^2\\alpha_0/\\sin^4\\alpha_0=\\Omega^2\\cos^2\\alpha_0$，$(g/R)\\cos\\alpha_0=\\Omega^2\\cos^2\\alpha_0$ なので\n\\[ \\omega^2=-F'(\\alpha_0)=\\Omega^2(\\sin^2\\alpha_0+4\\cos^2\\alpha_0)=\\Omega^2(1+3\\cos^2\\alpha_0). \\]\n1振動 $2\\pi/\\omega$ の間に方位角は $\\Delta\\varphi=2\\pi\\Omega/\\omega=2\\pi/\\sqrt{1+3\\cos^2\\alpha_0}$ 進む．\n$\\alpha_0\\to0$：$\\Delta\\varphi\\to\\pi$．最下点近くでは2次元等方調和振動子となり，軌道は中心のある楕円で，1周の間に半径が2回振動する．$\\alpha_0\\to\\pi/2$：$\\Delta\\varphi\\to2\\pi$（遠心力が支配的で，ケプラー軌道のように1周1振動）．\n(3) 2周（$4\\pi$）で3振動なので $\\Delta\\varphi=4\\pi/3$，$\\sqrt{1+3\\cos^2\\alpha_0}=3/2$，$\\cos^2\\alpha_0=5/12$，$\\alpha_0=\\arccos\\sqrt{5/12}\\approx49.8^\\circ$．"
+   }
+  ],
+  "idea": {
+   "tex": "円錐運動のまわりの振動数比 $\\omega/\\Omega=\\sqrt{1+3\\cos^2\\alpha_0}$ が，調和振動子型（比2）からケプラー型（比1）へ連続的に変わり，軌道の閉じ方（近点移動）を決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "球面振り子",
+   "円錐振り子",
+   "循環座標",
+   "微小振動",
+   "閉じた軌道"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-191",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 35,
+  "theme": "回転する管から飛び出す棒の回転角",
+  "topic": "回転する管から飛び出す棒の回転角",
+  "statement": {
+   "tex": "水平面内で鉛直軸 O のまわりに摩擦なく回転できる細い管があり，O まわりの慣性モーメントは $J$ である．管の中を質量 $M$，長さ $l$ の一様な細い棒が摩擦なく滑る（棒は常に管に沿っている）．棒の重心と O の距離を $r$，管の回転角を $\\theta$ とし，$h\\equiv\\dfrac{J}{M}+\\dfrac{l^2}{12}$ とおく．初め $r=r_0$（$0<r_0\\ll\\sqrt h$），$\\dot r=0$，$\\dot\\theta=\\omega_0$ であった．管は十分長く，重力は運動に関係しない．\n\\begin{enumerate}\n\\item 保存量を2つ挙げ，$\\dot r$ を $r$ の関数として求めよ．十分時間が経ったときの $\\dot r$ と $\\dot\\theta$ を求めよ．\n\\item 運動の全過程で管が回転する全角度 $\\Delta\\theta$ を，第1種完全楕円積分 $K(k)=\\displaystyle\\int_0^{\\pi/2}\\frac{d\\phi}{\\sqrt{1-k^2\\sin^2\\phi}}$ で表せ．\n\\item $r_0\\to0$ で $\\Delta\\theta$ はどう振る舞うか．$K(k)\\simeq\\ln(4/k')$（$k'=\\sqrt{1-k^2}\\to0$）を用いて主要項を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 角運動量 $M(r^2+h)\\dot\\theta$ とエネルギー．$\\dot r^2=\\omega_0^2(r_0^2+h)\\dfrac{r^2-r_0^2}{r^2+h}$．$t\\to\\infty$ で $\\dot r\\to\\omega_0\\sqrt{r_0^2+h}$，$\\dot\\theta\\to0$　(2) $\\Delta\\theta=K(k)$，$k=\\sqrt{\\dfrac{h}{h+r_0^2}}$　(3) $\\Delta\\theta\\simeq\\ln\\dfrac{4\\sqrt h}{r_0}$（対数的に発散）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "ラグランジアンは $\\mathcal L=\\tfrac12M\\dot r^2+\\tfrac12M(r^2+h)\\dot\\theta^2$（$\\tfrac12J\\dot\\theta^2$ と棒の重心まわりの回転 $\\tfrac1{24}Ml^2\\dot\\theta^2$ をまとめた）．\n\\begin{enumerate}\n\\item $\\theta$ は循環座標なので $p_\\theta=M(r^2+h)\\dot\\theta=M(r_0^2+h)\\omega_0$ が保存．時間に陽によらないのでエネルギー $E=\\tfrac12M\\dot r^2+\\tfrac12M(r^2+h)\\dot\\theta^2=\\tfrac12M(r_0^2+h)\\omega_0^2$ も保存．$\\dot\\theta$ を消去して\n\\[ \\dot r^2=(r_0^2+h)\\omega_0^2-\\frac{(r_0^2+h)^2\\omega_0^2}{r^2+h}=\\omega_0^2(r_0^2+h)\\frac{r^2-r_0^2}{r^2+h}. \\]\n$r\\to\\infty$ で $\\dot r\\to\\omega_0\\sqrt{r_0^2+h}$，$\\dot\\theta=\\dfrac{(r_0^2+h)\\omega_0}{r^2+h}\\to0$．回転エネルギーがすべて動径方向の運動エネルギーに移る．\n\\item $\\dfrac{d\\theta}{dr}=\\dfrac{\\dot\\theta}{\\dot r}=\\dfrac{\\sqrt{r_0^2+h}}{\\sqrt{(r^2+h)(r^2-r_0^2)}}$．積分 $\\displaystyle I=\\int_b^\\infty\\frac{dr}{\\sqrt{(r^2+a^2)(r^2-b^2)}}$ で $r=b/\\cos\\phi$ と置換すると，$r^2-b^2=b^2\\tan^2\\phi$，$r^2+a^2=(b^2+a^2\\cos^2\\phi)/\\cos^2\\phi$，$dr=b\\sin\\phi\\,d\\phi/\\cos^2\\phi$ より\n\\[ I=\\int_0^{\\pi/2}\\frac{d\\phi}{\\sqrt{b^2+a^2\\cos^2\\phi}}=\\frac{1}{\\sqrt{a^2+b^2}}\\int_0^{\\pi/2}\\frac{d\\phi}{\\sqrt{1-\\frac{a^2}{a^2+b^2}\\sin^2\\phi}}=\\frac{1}{\\sqrt{a^2+b^2}}K\\!\\left(\\frac{a}{\\sqrt{a^2+b^2}}\\right). \\]\nこれを $a^2=h$，$b=r_0$ に用いると\n\\[ \\Delta\\theta=\\int_{r_0}^{\\infty}\\frac{d\\theta}{dr}dr=K(k),\\qquad k=\\sqrt{\\frac{h}{h+r_0^2}}. \\]\n$r\\to\\infty$ で被積分関数が $1/r^2$ で減るので，$\\dot\\theta\\to0$ と合わせて全回転角は有限である．\n\\item $k'=r_0/\\sqrt{h+r_0^2}\\simeq r_0/\\sqrt h$ なので $\\Delta\\theta\\simeq\\ln(4\\sqrt h/r_0)$．棒がほぼ中心にあるほど，指数関数的に離れ始めるまでの「待ち時間」（$\\sim\\omega_0^{-1}\\ln(\\sqrt h/r_0)$）の間に管が回り続けるので，回転角は対数的に増える．$r_0=0$ ちょうどは不安定平衡で，永久に回り続ける．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "循環座標とエネルギーの2保存則で軌道方程式を求積すると，全回転角が完全楕円積分になり，不安定平衡に近いほど対数発散する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラグランジアン",
+   "循環座標",
+   "角運動量保存",
+   "楕円積分",
+   "不安定平衡",
+   "回転管"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-192",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 30,
+  "theme": "一様外場中の二体問題の分離",
+  "topic": "一様外場中の二体問題の分離",
+  "statement": {
+   "tex": "質量 $m_1,m_2$，電荷 $q_1,q_2$（$q_1q_2<0$）の 2 粒子が互いにクーロン力 $-k\\hat{\\boldsymbol r}/r^2$（$k=-q_1q_2/4\\pi\\varepsilon_0>0$，$\\boldsymbol r=\\boldsymbol r_1-\\boldsymbol r_2$）で引き合い，さらに $z$ 方向の一様な電場 $E$ の中にある．重力と放射は無視する．\n\\begin{enumerate}\n\\item 重心座標 $\\boldsymbol R$ と相対座標 $\\boldsymbol r$ でラグランジアンを書け．重心運動と相対運動が完全に分離する（相対運動が電場の影響を受けない）ための条件を求めよ．\n\\item 一般の場合，相対運動は換算質量 $\\mu$ の粒子が中心力と一様な力 $F\\hat{\\boldsymbol z}$ を受ける運動に帰着することを示し，$F$ を求めよ．保存量を 2 つ挙げよ．\n\\item (2) の運動で，$z=h$ の平面内を半径 $\\rho$ で一定角速度 $\\omega$ で回る円軌道が存在することを示し，$r=\\sqrt{\\rho^2+h^2}$ を用いて $h$ と $\\omega$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $q_1/m_1=q_2/m_2$ (2) $F=\\mu(q_1/m_1-q_2/m_2)E$；エネルギー $E_{\\mathrm{rel}}$ と $z$ 軸まわりの角運動量 $\\ell_z$ (3) $h=Fr^3/k$，$\\omega^2=k/(\\mu r^3)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $M=m_1+m_2$，$\\mu=m_1m_2/M$，$\\boldsymbol r_1=\\boldsymbol R+\\frac{m_2}{M}\\boldsymbol r$，$\\boldsymbol r_2=\\boldsymbol R-\\frac{m_1}{M}\\boldsymbol r$．電場のポテンシャルは $-(q_1z_1+q_2z_2)E$ なので\n\\[ L=\\frac M2\\dot{\\boldsymbol R}^2+(q_1+q_2)EZ+\\frac\\mu2\\dot{\\boldsymbol r}^2+\\frac kr+\\frac{q_1m_2-q_2m_1}{M}Ez. \\]\n最後の項は $\\mu(q_1/m_1-q_2/m_2)Ez$ に等しい．これが消えるのは $q_1/m_1=q_2/m_2$ のときで，このとき相対運動は外場を感じず純粋なケプラー運動になる．ただし $q_1q_2<0$ ではこれは $q_1=q_2=0$ を意味するので，引き合う荷電 2 体は必ず相対運動に外場の影響を受ける（重力と一様重力の場合は $m$ と「重力電荷」が比例するので常に分離する）．\n(2) 相対部分 $L_r=\\frac\\mu2\\dot{\\boldsymbol r}^2+\\frac kr+Fz$，$F=\\mu(q_1/m_1-q_2/m_2)E$．これは中心力と一様力 $F\\hat{\\boldsymbol z}$ を受ける質量 $\\mu$ の粒子のラグランジアンである．時間に陽によらないのでエネルギー $\\frac\\mu2\\dot{\\boldsymbol r}^2-\\frac kr-Fz$ が保存し，$z$ 軸まわりの回転対称性から $\\ell_z=\\mu(x\\dot y-y\\dot x)$ が保存する（全角運動量の大きさは保存しない）．\n(3) 円柱座標 $(\\rho,\\varphi,z)$ で運動方程式は\n\\[ \\mu(\\ddot\\rho-\\rho\\dot\\varphi^2)=-\\frac{k\\rho}{r^3},\\qquad \\mu\\ddot z=-\\frac{kz}{r^3}+F. \\]\n$\\rho,z=h$ 一定，$\\dot\\varphi=\\omega$ を代入すると，$\\mu\\omega^2=k/r^3$，$kh/r^3=F$．よって\n\\[ h=\\frac{Fr^3}{k},\\qquad \\omega^2=\\frac{k}{\\mu r^3}. \\]\n$h>0$（$F>0$ のとき）なので軌道面は力の向きにずれ，角速度は同じ $r$ のケプラー円軌道と同じになる．$h<r$ が必要なので $Fr^2<k$ が存在条件である．"
+   }
+  ],
+  "idea": {
+   "tex": "一様外場が重心と相対運動を分離するのは比電荷が等しいときだけであり，そうでなければ相対運動にシュタルク効果型の一様力が残る．その下での変位した円軌道を求める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "二体問題",
+   "換算質量",
+   "重心分離",
+   "一様電場",
+   "円軌道",
+   "保存量"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-193",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 30,
+  "theme": "円柱上を転がる輪の滑り出しと離脱",
+  "topic": "円柱上を転がる輪の滑り出しと離脱",
+  "statement": {
+   "tex": "水平に固定された半径 $R$ の円柱の最上部に，半径 $r$，質量 $m$，中心まわりの慣性モーメント $\\kappa mr^2$ の輪（または円板）が，円柱の軸と平行な姿勢で静止して置かれている．わずかな乱れで輪は円柱の上を（はじめは）滑らずに転がり落ち始める．輪の中心の位置を，円柱の中心から見た鉛直からの角度 $\\theta$ で表す．重力加速度を $g$ とする．\n\\begin{enumerate}\n\\item 輪の中心の動径座標 $\\rho$，$\\theta$，輪の回転角 $\\psi$ を一般化座標とし，接触条件と転がり条件をラグランジュの未定乗数で扱って，垂直抗力 $N$ と摩擦力 $f$ を $\\theta$ の関数として求めよ．\n\\item 摩擦が十分大きく滑らないと仮定したときに輪が円柱から離れる角度を求めよ（輪 $\\kappa=1$ の場合の値も答えよ）．\n\\item 実際には静止摩擦係数 $\\mu$ は有限である．$\\mu$ がどれほど大きくても，輪は円柱から離れる前に必ず滑り始めることを示せ．$\\kappa=1$，$\\mu=1/2$ のとき滑り始める角度を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $N=\\dfrac{mg[(3+\\kappa)\\cos\\theta-2]}{1+\\kappa}$，$f=\\dfrac{\\kappa mg\\sin\\theta}{1+\\kappa}$ (2) $\\cos\\theta=\\dfrac{2}{3+\\kappa}$（輪では $60^\\circ$） (3) $N\\to0$ で $f/N\\to\\infty$ のため；$\\cos\\theta=4/5$，$\\theta\\approx36.9^\\circ$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $L=\\frac m2(\\dot\\rho^2+\\rho^2\\dot\\theta^2)+\\frac12\\kappa mr^2\\dot\\psi^2-mg\\rho\\cos\\theta$．拘束は $g_1=\\rho-(R+r)=0$（接触），$g_2=(R+r)\\theta-r\\psi=0$（滑らない条件，$\\psi$ は輪の回転角）．未定乗数 $\\lambda_1,\\lambda_2$ を用いて\n\\[ m\\ddot\\rho-m\\rho\\dot\\theta^2+mg\\cos\\theta=\\lambda_1,\\quad \\frac{d}{dt}(m\\rho^2\\dot\\theta)-mg\\rho\\sin\\theta=\\lambda_2(R+r),\\quad \\kappa mr^2\\ddot\\psi=-\\lambda_2r. \\]\n$\\lambda_1=N$ は垂直抗力，$\\lambda_2=-f$ は接触点の摩擦力（運動を妨げる向きを正とした $f$）である．$\\rho=R+r$，$\\psi=(R+r)\\theta/r$ を入れると第 3 式より $f=\\kappa m(R+r)\\ddot\\theta$，第 2 式より $m(R+r)\\ddot\\theta=mg\\sin\\theta-f$．よって $(1+\\kappa)(R+r)\\ddot\\theta=g\\sin\\theta$，積分して $(R+r)\\dot\\theta^2=\\frac{2g(1-\\cos\\theta)}{1+\\kappa}$．これらから\n\\[ f=\\frac{\\kappa mg\\sin\\theta}{1+\\kappa},\\qquad N=mg\\cos\\theta-m(R+r)\\dot\\theta^2=\\frac{mg[(3+\\kappa)\\cos\\theta-2]}{1+\\kappa}. \\]\n(2) $N=0$ より $\\cos\\theta=2/(3+\\kappa)$．輪（$\\kappa=1$）では $\\cos\\theta=1/2$，$\\theta=60^\\circ$．\n(3) 滑らない条件は $f\\le\\mu N$，すなわち\n\\[ \\frac fN=\\frac{\\kappa\\sin\\theta}{(3+\\kappa)\\cos\\theta-2}\\le\\mu. \\]\n離脱角に近づくと分母 $\\to0$，分子は有限正なので $f/N\\to+\\infty$ となる．したがって有限の $\\mu$ では必ず離脱角より手前で $f/N=\\mu$ に達し，滑り始める．$\\kappa=1$，$\\mu=1/2$ では $\\sin\\theta=2\\cos\\theta-1$．両辺を 2 乗して $1-x^2=(2x-1)^2$（$x=\\cos\\theta$）より $5x^2-4x=0$，$x=4/5$（$\\sin\\theta=3/5>0$ で元の式を満たす）．よって $\\theta=\\arccos(4/5)\\approx36.9^\\circ$．"
+   }
+  ],
+  "idea": {
+   "tex": "未定乗数として垂直抗力と摩擦力を同時に求め，離脱直前に N→0 で f/N が発散するため『転がったまま離れる』ことは実際には起こらないという意外な結論を導く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $\\cos\\theta$：2/(3+κ)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラグランジュの未定乗数",
+   "転がり拘束",
+   "垂直抗力",
+   "摩擦力",
+   "離脱条件"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-194",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 35,
+  "theme": "倒れる梯子の離脱角の普遍性",
+  "topic": "倒れる梯子の離脱角の普遍性",
+  "statement": {
+   "tex": "長さ $2h$，質量 $M$ の剛体棒が，一端を滑らかな水平床に，他端を滑らかな鉛直壁に接して，床と角度 $\\theta_0$ をなす状態で静かに放される．棒の重心は中点にあり，重心まわりの慣性モーメントは $\\kappa Mh^2$ とする（一様な棒では $\\kappa=1/3$，両端に質量が集中したダンベルでは $\\kappa=1$）．\n\\begin{enumerate}\n\\item 重心座標 $(x,y)$ と角度 $\\theta$ を座標とし，2 つの接触拘束を未定乗数で扱って，壁からの抗力 $N_x$ と床からの抗力 $N_y$ を（壁に接している間）$\\theta$ の関数として求めよ．\n\\item 棒が壁から離れる角度を求め，それが $\\kappa$ によらないことを示せ．\n\\item 壁から離れる瞬間の床の抗力 $N_y$ を求め，$\\theta_0$ にもよらないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $N_x=\\dfrac{Mg\\cos\\theta(3\\sin\\theta-2\\sin\\theta_0)}{1+\\kappa}$，$N_y=\\dfrac{Mg(\\kappa+3\\sin^2\\theta-2\\sin\\theta\\sin\\theta_0)}{1+\\kappa}$ (2) $\\sin\\theta=\\frac23\\sin\\theta_0$ (3) $N_y=\\dfrac{\\kappa}{1+\\kappa}Mg$（一様棒で $Mg/4$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 壁を $x=0$，床を $y=0$ とすると，拘束は $x-h\\cos\\theta=0$（上端が壁上），$y-h\\sin\\theta=0$（下端が床上）．\n\\[ L=\\frac M2(\\dot x^2+\\dot y^2)+\\frac12\\kappa Mh^2\\dot\\theta^2-Mgy \\]\nに未定乗数 $\\lambda_x,\\lambda_y$ を入れると $M\\ddot x=\\lambda_x=N_x$，$M\\ddot y=-Mg+\\lambda_y$（$N_y=\\lambda_y$），$\\kappa Mh^2\\ddot\\theta=(\\text{抗力のトルク})$．エネルギー保存\n\\[ \\frac12(1+\\kappa)Mh^2\\dot\\theta^2+Mgh\\sin\\theta=Mgh\\sin\\theta_0 \\]\nより $\\dot\\theta^2=\\frac{2g(\\sin\\theta_0-\\sin\\theta)}{(1+\\kappa)h}$，$\\ddot\\theta=-\\frac{g\\cos\\theta}{(1+\\kappa)h}$．$x=h\\cos\\theta$，$y=h\\sin\\theta$ を 2 回微分して\n\\[ N_x=M h(-\\cos\\theta\\,\\dot\\theta^2-\\sin\\theta\\,\\ddot\\theta)=\\frac{Mg\\cos\\theta(3\\sin\\theta-2\\sin\\theta_0)}{1+\\kappa}, \\]\n\\[ N_y=Mg+Mh(-\\sin\\theta\\,\\dot\\theta^2+\\cos\\theta\\,\\ddot\\theta)=\\frac{Mg(\\kappa+3\\sin^2\\theta-2\\sin\\theta\\sin\\theta_0)}{1+\\kappa}. \\]\n（$\\cos^2\\theta=1-\\sin^2\\theta$ を用いた．）\n(2) $\\theta$ が減少して $N_x=0$ となるのは $\\sin\\theta=\\frac23\\sin\\theta_0$．$\\kappa$ は全体の係数 $1/(1+\\kappa)$ にしか現れないので，離脱角は質量分布によらない．これは重心が半径 $h$ の円上を動き，重心の水平速度 $h\\sin\\theta|\\dot\\theta|\\propto\\sin\\theta\\sqrt{\\sin\\theta_0-\\sin\\theta}$ が最大になる点が $\\kappa$ によらないためである．\n(3) $\\sin\\theta=\\frac23\\sin\\theta_0$ を代入すると $3\\sin^2\\theta-2\\sin\\theta\\sin\\theta_0=\\frac43\\sin^2\\theta_0-\\frac43\\sin^2\\theta_0=0$．よって\n\\[ N_y=\\frac{\\kappa}{1+\\kappa}Mg \\]\nで，$\\theta_0$ によらない．一様な棒では $Mg/4$，ダンベルでは $Mg/2$．$N_y>0$ なので，この瞬間に棒が床から浮くことはない．"
+   }
+  ],
+  "idea": {
+   "tex": "倒れる梯子の離脱角 sinθ=(2/3)sinθ0 が慣性モーメントによらないこと，および離脱瞬間の床反力が κ/(1+κ)Mg と初期角によらない普遍的な値をとることを未定乗数から導く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) $N_y$：(κ/(1+κ))Mg"
+  },
+  "methods": [],
+  "tags": [
+   "ラグランジュの未定乗数",
+   "梯子",
+   "拘束力",
+   "離脱条件",
+   "慣性モーメント"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-195",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 35,
+  "theme": "自由回転する遠心調速機とラウス関数",
+  "topic": "自由回転する遠心調速機とラウス関数",
+  "statement": {
+   "tex": "鉛直な回転軸上の固定点 $O$ に，長さ $a$ の質量の無視できる2本の上腕が取り付けられ，その先端にそれぞれ質量 $m_1$ の球がある．各球からさらに長さ $a$ の下腕が伸び，その下端は軸に沿って滑らかに上下できる質量 $m_2$ のスリーブに共通につながれている．4本の腕と軸は常に同一の鉛直面内にあり，上腕が鉛直下向きとなす角を $\\theta$（$0<\\theta<\\pi/2$）とすると，球は軸から距離 $a\\sin\\theta$，$O$ から下に $a\\cos\\theta$ の位置に，スリーブは $O$ から下に $2a\\cos\\theta$ の位置にある．重力加速度を $g$ とし，関節の摩擦は無視する．\nこの装置全体が，モーターで駆動されず**鉛直軸のまわりに自由に回転できる**場合（回転角 $\\phi$）を考える．\n\\begin{enumerate}\n\\item ラグランジアン $L(\\theta,\\dot\\theta,\\dot\\phi)$ を書き，保存量を2つ挙げよ．\n\\item 角運動量 $\\ell=\\partial L/\\partial\\dot\\phi$ を一定値とすると，$\\theta$ の運動は有効ポテンシャル $U_{\\rm eff}(\\theta)$ の中の1次元運動になる．$U_{\\rm eff}$ を求め，平衡角 $\\theta_0$ が満たす式を $\\ell$ で表せ．\n\\item 平衡点のまわりの微小振動の角振動数を $\\omega_{\\rm free}$ とする．同じ $\\theta_0$ を，回転角速度を $\\Omega=\\dot\\phi$ に固定して（モーター駆動で）実現した場合の微小振動の角振動数を $\\omega_{\\rm drv}$ とするとき，比 $\\omega_{\\rm free}^2/\\omega_{\\rm drv}^2$ を $\\theta_0$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L=m_1a^2(\\dot\\theta^2+\\dot\\phi^2\\sin^2\\theta)+2m_2a^2\\dot\\theta^2\\sin^2\\theta+2(m_1+m_2)ga\\cos\\theta$；保存量は $\\ell=2m_1a^2\\dot\\phi\\sin^2\\theta$ とエネルギー　(2) $U_{\\rm eff}=\\dfrac{\\ell^2}{4m_1a^2\\sin^2\\theta}-2(m_1+m_2)ga\\cos\\theta$，$\\ell^2\\cos\\theta_0=4m_1(m_1+m_2)ga^3\\sin^4\\theta_0$　(3) $\\dfrac{\\omega_{\\rm free}^2}{\\omega_{\\rm drv}^2}=\\dfrac{1+3\\cos^2\\theta_0}{\\sin^2\\theta_0}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 球の速度の2乗は $a^2(\\dot\\theta^2+\\dot\\phi^2\\sin^2\\theta)$（2個），スリーブの速度は $\\frac{d}{dt}(2a\\cos\\theta)=-2a\\sin\\theta\\,\\dot\\theta$．重力ポテンシャル（下向きを正の深さとして）は $-2m_1ga\\cos\\theta-2m_2ga\\cos\\theta$．よって\n\\[ L=m_1a^2(\\dot\\theta^2+\\dot\\phi^2\\sin^2\\theta)+2m_2a^2\\sin^2\\theta\\,\\dot\\theta^2+2(m_1+m_2)ga\\cos\\theta. \\]\n$\\phi$ は循環座標なので $\\ell=\\partial L/\\partial\\dot\\phi=2m_1a^2\\sin^2\\theta\\,\\dot\\phi$ が保存．また $L$ は $t$ を陽に含まずエネルギー $E=T+V$ が保存．\n(2) ラウス関数 $\\mathcal R=L-\\ell\\dot\\phi$ に $\\dot\\phi=\\ell/(2m_1a^2\\sin^2\\theta)$ を代入すると\n\\[ \\mathcal R=(m_1a^2+2m_2a^2\\sin^2\\theta)\\dot\\theta^2-U_{\\rm eff},\\quad U_{\\rm eff}=\\frac{\\ell^2}{4m_1a^2\\sin^2\\theta}-2(m_1+m_2)ga\\cos\\theta. \\]\n$U_{\\rm eff}'=-\\dfrac{\\ell^2\\cos\\theta}{2m_1a^2\\sin^3\\theta}+2(m_1+m_2)ga\\sin\\theta=0$ より $\\ell^2\\cos\\theta_0=4m_1(m_1+m_2)ga^3\\sin^4\\theta_0$．左辺/右辺の比 $\\cos\\theta/\\sin^4\\theta$ は $(0,\\pi/2)$ で $\\infty$ から $0$ へ単調減少するので，任意の $\\ell>0$ に対し平衡角はただ1つ存在する（駆動の場合のような臨界角速度は無い）．\n(3) 有効質量は $2(m_1a^2+2m_2a^2\\sin^2\\theta_0)\\equiv2K$．平衡条件で $\\ell^2$ を消去すると\n\\[ U_{\\rm eff}''(\\theta_0)=2(m_1+m_2)ga\\left(3\\cos\\theta_0+\\frac1{\\cos\\theta_0}\\right)>0, \\]\nよって $\\omega_{\\rm free}^2=U_{\\rm eff}''/(2K)$．\n駆動の場合は $\\Omega$ 固定で $L$ に $\\dot\\phi$ の自由度が無く，$h$ に対応する有効ポテンシャルは $U_{\\rm d}=-m_1a^2\\Omega^2\\sin^2\\theta-2(m_1+m_2)ga\\cos\\theta$．平衡条件 $m_1a\\Omega^2\\cos\\theta_0=(m_1+m_2)g$ を用いると $U_{\\rm d}''(\\theta_0)=2(m_1+m_2)ga\\,\\sin^2\\theta_0/\\cos\\theta_0$，$\\omega_{\\rm drv}^2=U_{\\rm d}''/(2K)$．\nよって\n\\[ \\frac{\\omega_{\\rm free}^2}{\\omega_{\\rm drv}^2}=\\frac{3\\cos\\theta_0+1/\\cos\\theta_0}{\\sin^2\\theta_0/\\cos\\theta_0}=\\frac{1+3\\cos^2\\theta_0}{\\sin^2\\theta_0}>1 . \\]\n自由回転では $\\theta$ が増えると $\\ell$ 保存で $\\dot\\phi$ が減り遠心力が弱まるため，復元力が強くなる．"
+   }
+  ],
+  "idea": {
+   "tex": "角運動量保存（自由回転）と角速度固定（駆動）では同じ平衡でも有効ポテンシャルの曲率が異なり，自由回転の方が硬い．ラウス関数で循環座標を消去する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラウス関数",
+   "遠心調速機",
+   "有効ポテンシャル",
+   "循環座標",
+   "微小振動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-196",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 30,
+  "theme": "駆動遠心調速機の分岐と臨界減速",
+  "topic": "駆動遠心調速機の分岐と臨界減速",
+  "statement": {
+   "tex": "鉛直な回転軸上の固定点 $O$ に長さ $a$ の質量の無視できる2本の上腕が取り付けられ，先端にそれぞれ質量 $m_1$ の球がある．各球から長さ $a$ の下腕が伸び，下端は軸に沿って滑らかに上下できる質量 $m_2$ のスリーブに共通につながれている．腕と軸は同一鉛直面内にあり，上腕が鉛直下向きとなす角を $\\theta$ とすると，球は軸から距離 $a\\sin\\theta$，$O$ から下に $a\\cos\\theta$，スリーブは $O$ から下に $2a\\cos\\theta$ の位置にある．重力加速度を $g$ とする．装置全体をモーターで一定角速度 $\\Omega$ で回転させる．$\\Omega_c^2\\equiv\\dfrac{(m_1+m_2)g}{m_1a}$ とおく．\n\\begin{enumerate}\n\\item $\\Omega<\\Omega_c$ のとき，平衡点 $\\theta=0$ のまわりの微小振動の角振動数 $\\omega$ を求めよ．\n\\item $\\Omega>\\Omega_c$ のとき，$\\theta\\neq0$ の平衡点 $\\theta_0$ を求め，そのまわりの微小振動の角振動数 $\\omega$ を $\\Omega,\\Omega_c,m_1,m_2$ で表せ．\n\\item $\\Omega$ が $\\Omega_c$ に下から近づくとき・上から近づくときの $\\omega^2$ の振る舞いを $|\\Omega-\\Omega_c|$ の1次で求め，その比を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega^2=\\Omega_c^2-\\Omega^2$　(2) $\\cos\\theta_0=\\Omega_c^2/\\Omega^2$，$\\omega^2=\\dfrac{m_1\\Omega^2(1-\\Omega_c^4/\\Omega^4)}{m_1+2m_2(1-\\Omega_c^4/\\Omega^4)}$　(3) 下から $\\omega^2\\simeq2\\Omega_c(\\Omega_c-\\Omega)$，上から $\\omega^2\\simeq4\\Omega_c(\\Omega-\\Omega_c)$；比は $1:2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$\\phi=\\Omega t$ を代入したラグランジアンは\n\\[ L=(m_1a^2+2m_2a^2\\sin^2\\theta)\\dot\\theta^2-V_{\\rm eff},\\quad V_{\\rm eff}=-m_1a^2\\Omega^2\\sin^2\\theta-2(m_1+m_2)ga\\cos\\theta. \\]\n$\\theta$ の微小振動の角振動数は $\\omega^2=V_{\\rm eff}''(\\theta_0)/[2(m_1a^2+2m_2a^2\\sin^2\\theta_0)]$．\n$V_{\\rm eff}'=-2m_1a^2\\Omega^2\\sin\\theta\\cos\\theta+2(m_1+m_2)ga\\sin\\theta=2m_1a^2\\sin\\theta(\\Omega_c^2-\\Omega^2\\cos\\theta)$．\n(1) $\\theta=0$：$V_{\\rm eff}''(0)=2m_1a^2(\\Omega_c^2-\\Omega^2)$，有効質量 $2m_1a^2$ なので $\\omega^2=\\Omega_c^2-\\Omega^2$（$\\Omega<\\Omega_c$ で安定）．\n(2) $\\theta_0\\ne0$：$\\cos\\theta_0=\\Omega_c^2/\\Omega^2$（$\\Omega>\\Omega_c$ で存在）．$V_{\\rm eff}''(\\theta_0)=2m_1a^2\\Omega^2\\sin^2\\theta_0$（$\\sin\\theta\\cdot\\frac{d}{d\\theta}(\\Omega_c^2-\\Omega^2\\cos\\theta)$ の項のみ残る）．よって\n\\[ \\omega^2=\\frac{m_1\\Omega^2\\sin^2\\theta_0}{m_1+2m_2\\sin^2\\theta_0},\\quad\\sin^2\\theta_0=1-\\frac{\\Omega_c^4}{\\Omega^4}. \\]\n（これは $\\omega^2=\\dfrac{(m_1+m_2)ga\\cos\\theta_0-m_1a^2\\Omega^2\\cos2\\theta_0}{m_1a^2+2m_2a^2\\sin^2\\theta_0}$ と同値．）\n(3) 下から：$\\Omega_c^2-\\Omega^2\\simeq2\\Omega_c(\\Omega_c-\\Omega)$．上から：$\\sin^2\\theta_0=1-\\Omega_c^4/\\Omega^4\\simeq4(\\Omega-\\Omega_c)/\\Omega_c$ は小さいので分母 $\\simeq m_1$ で $\\omega^2\\simeq\\Omega_c^2\\cdot4(\\Omega-\\Omega_c)/\\Omega_c=4\\Omega_c(\\Omega-\\Omega_c)$．比は $2:4=1:2$．いずれも $\\Omega\\to\\Omega_c$ で $\\omega\\to0$（臨界減速）であり，超臨界ピッチフォーク分岐の典型的な振る舞い（ランダウ理論の「下側：上側 $=1:2$」）である．"
+   }
+  ],
+  "idea": {
+   "tex": "安定平衡のまわりの微小振動数を求め，分岐点 Ω_c の前後で ω^2 が線形に0になり傾きが 1:2 となる（ピッチフォーク分岐の臨界減速）ことを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "遠心調速機",
+   "微小振動",
+   "ピッチフォーク分岐",
+   "臨界減速",
+   "有効ポテンシャル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-197",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 25,
+  "theme": "全時間微分とゲージ・角運動量",
+  "topic": "全時間微分とゲージ・角運動量",
+  "statement": {
+   "tex": "一様磁場 $\\boldsymbol{B}=B\\hat{\\boldsymbol z}$ 中で $xy$ 平面内を運動する質量 $m$，電荷 $q$ の粒子を考える．次の2つのラグランジアンはどちらもこの運動を記述する：\n\\[ L_{\\rm S}=\\frac m2(\\dot x^2+\\dot y^2)+\\frac{qB}{2}(x\\dot y-y\\dot x),\\qquad L_{\\rm L}=\\frac m2(\\dot x^2+\\dot y^2)+qB\\,x\\dot y . \\]\n\\begin{enumerate}\n\\item $L_{\\rm L}-L_{\\rm S}=\\dfrac{d}{dt}F(x,y)$ となる関数 $F$ を求めよ．\n\\item $L_{\\rm L}$ に対する正準運動量 $p_x,p_y$ を用いて $\\ell_{\\rm L}=xp_y-yp_x$ を定義する．運動方程式を用いて $d\\ell_{\\rm L}/dt$ を $x,y,\\dot x,\\dot y$ で表せ．系は回転対称なのに $\\ell_{\\rm L}$ が保存しない理由を述べよ．\n\\item $\\ell_{\\rm L}+G(x,y)$ が保存するような2次式 $G$ を求め，その保存量を $x,y,\\dot x,\\dot y$ で表して，$L_{\\rm S}$ の正準角運動量と一致することを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $F=\\tfrac{qB}{2}xy$ (2) $\\dot\\ell_{\\rm L}=qB(x\\dot x-y\\dot y)$ (3) $G=-\\tfrac{qB}{2}(x^2-y^2)$，保存量 $m(x\\dot y-y\\dot x)+\\tfrac{qB}{2}(x^2+y^2)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $L_{\\rm L}-L_{\\rm S}=\\frac{qB}{2}(x\\dot y+y\\dot x)=\\frac{d}{dt}\\left(\\frac{qB}{2}xy\\right)$．よって $F=\\frac{qB}{2}xy$（定数の差を除く）．全時間微分の差なのでオイラー・ラグランジュ方程式は同じで，いずれも $m\\ddot x=qB\\dot y,\\ m\\ddot y=-qB\\dot x$ を与える．\n\n(2) $p_x=m\\dot x,\\ p_y=m\\dot y+qBx$．よって $\\ell_{\\rm L}=m(x\\dot y-y\\dot x)+qBx^2$．\n\\[ \\dot\\ell_{\\rm L}=m(x\\ddot y-y\\ddot x)+2qBx\\dot x=m\\left(-\\frac{qB}{m}x\\dot x-\\frac{qB}{m}y\\dot y\\right)+2qBx\\dot x=qB(x\\dot x-y\\dot y). \\]\n$L_{\\rm L}$ 自体は回転 $\\delta x=-\\epsilon y,\\ \\delta y=\\epsilon x$ で不変でなく，$\\delta L_{\\rm L}=\\epsilon qB(x\\dot x-y\\dot y)=\\frac{d}{dt}\\left[\\frac{\\epsilon qB}{2}(x^2-y^2)\\right]$ と全微分だけ変わる（ゲージ $\\boldsymbol A=(0,Bx)$ が回転対称でない）．ネーターの定理ではこの全微分項を差し引く必要があるので，素朴な $xp_y-yp_x$ は保存しない．\n\n(3) $\\frac{d}{dt}\\left[-\\frac{qB}{2}(x^2-y^2)\\right]=-qB(x\\dot x-y\\dot y)$ なので $G=-\\frac{qB}{2}(x^2-y^2)$．保存量は\n\\[ \\ell=m(x\\dot y-y\\dot x)+qBx^2-\\frac{qB}{2}(x^2-y^2)=m(x\\dot y-y\\dot x)+\\frac{qB}{2}(x^2+y^2). \\]\n一方 $L_{\\rm S}$ では $p_x^{\\rm S}=m\\dot x-\\frac{qB}{2}y,\\ p_y^{\\rm S}=m\\dot y+\\frac{qB}{2}x$ で，$xp_y^{\\rm S}-yp_x^{\\rm S}=m(x\\dot y-y\\dot x)+\\frac{qB}{2}(x^2+y^2)$ となり一致する．なお力学的角運動量 $m(x\\dot y-y\\dot x)$ 単独は保存しない．"
+   }
+  ],
+  "idea": {
+   "tex": "ラグランジアンに全時間微分を加えても運動方程式は不変だが，正準運動量やネーター保存量の形は変わり，対称性が全微分だけ破れる場合は補正項が必要になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $F$：(qB/2)xy\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ゲージ変換",
+   "全時間微分",
+   "ネーターの定理",
+   "磁場中の荷電粒子",
+   "正準角運動量"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-198",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 30,
+  "theme": "水平面内で回転する支点の振り子",
+  "topic": "水平面内で回転する支点の振り子",
+  "statement": {
+   "tex": "水平面（重力は無関係）内で，半径 $r$ の円周上を一定角速度 $\\omega$ で回る点 $(r\\cos\\omega t,\\ r\\sin\\omega t)$ に，長さ $l$ の軽い棒の一端を自由に回転できるようにつなぎ，他端に質量 $m$ のおもりをつける．棒の向きを $x$ 軸からの角 $\\varphi$ で表す．\n\\begin{enumerate}\n\\item ラグランジアンを書き，$\\varphi$ の運動方程式を求めよ．\n\\item 相対角 $\\psi=\\varphi-\\omega t$ の方程式が単振り子と同じ形になることを示せ．安定な平衡の向きと，その周りの微小振動の角振動数 $\\Omega$ を求めよ．\n\\item $\\psi=0$ で相対角速度 $\\dot\\psi_0$ を与えたとき，おもりが支点の周りを相対的に一回転し続けるための条件を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L=\\dfrac m2\\left[r^2\\omega^2+l^2\\dot\\varphi^2+2rl\\omega\\dot\\varphi\\cos(\\varphi-\\omega t)\\right]$，$\\ddot\\varphi=-\\dfrac{r\\omega^2}{l}\\sin(\\varphi-\\omega t)$　(2) $\\ddot\\psi=-\\dfrac{r\\omega^2}{l}\\sin\\psi$，安定な向きは半径方向外向き（$\\psi=0$），$\\Omega=\\omega\\sqrt{r/l}$　(3) $|\\dot\\psi_0|>2\\omega\\sqrt{r/l}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) おもりの位置 $(r\\cos\\omega t+l\\cos\\varphi,\\ r\\sin\\omega t+l\\sin\\varphi)$．速度の 2 乗は\n\\[ v^2=r^2\\omega^2+l^2\\dot\\varphi^2+2rl\\omega\\dot\\varphi\\cos(\\varphi-\\omega t). \\]\n$L=\\tfrac m2v^2$．$\\dfrac{\\partial L}{\\partial\\dot\\varphi}=ml^2\\dot\\varphi+mrl\\omega\\cos(\\varphi-\\omega t)$，その時間微分は $ml^2\\ddot\\varphi-mrl\\omega(\\dot\\varphi-\\omega)\\sin(\\varphi-\\omega t)$．$\\dfrac{\\partial L}{\\partial\\varphi}=-mrl\\omega\\dot\\varphi\\sin(\\varphi-\\omega t)$．よって\n\\[ ml^2\\ddot\\varphi+mrl\\omega^2\\sin(\\varphi-\\omega t)=0. \\]\n(2) $\\ddot\\psi=\\ddot\\varphi$ より $\\ddot\\psi=-\\dfrac{r\\omega^2}{l}\\sin\\psi$．単振り子で $g/l\\to r\\omega^2/l$ と置き換えた形．安定点 $\\psi=0$ は棒が回転中心から外向き（支点の動径方向）を向く状態で，遠心力が「重力」の役割をする．微小振動は $\\Omega=\\omega\\sqrt{r/l}$．\n\n(3) 第一積分 $\\tfrac12\\dot\\psi^2-\\dfrac{r\\omega^2}{l}\\cos\\psi=$ 一定．$\\psi=\\pi$ を越えるには $\\tfrac12\\dot\\psi_0^2-\\dfrac{r\\omega^2}{l}>\\dfrac{r\\omega^2}{l}$，すなわち $|\\dot\\psi_0|>2\\omega\\sqrt{r/l}$．（この第一積分は回転系のヤコビ積分に相当する．）"
+   }
+  ],
+  "idea": {
+   "tex": "回転する支点の強制振り子は，回転座標の相対角で見ると遠心力を重力とする自律的な単振り子になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラグランジアン",
+   "強制振り子",
+   "回転座標系",
+   "遠心力",
+   "ヤコビ積分"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-199",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 30,
+  "theme": "回転軸につるした棒：駆動回転と自由回転の比較",
+  "topic": "回転軸につるした棒：駆動回転と自由回転の比較",
+  "statement": {
+   "tex": "長さ $\\ell$，質量 $M$ の一様な細い棒の上端が鉛直軸上の点に蝶番で留められ，棒は鉛直軸とのなす角 $\\theta$（真下が $\\theta=0$）と軸まわりの方位角 $\\varphi$ の2自由度をもつ．重力加速度を $g$ とする．\n\\begin{enumerate}\n\\item ラグランジアンを $\\theta,\\varphi$ で書け．\n\\item 軸をモーターで一定の角速度 $\\omega$ で回し，$\\varphi=\\omega t$ を強制する．$\\theta=0$ 以外の平衡角 $\\theta_0$ が現れる $\\omega$ の条件と $\\cos\\theta_0$，およびそのまわりの微小振動の角振動数 $\\Omega_{\\rm d}$ を求めよ．\n\\item 軸が自由に回る場合（$\\varphi$ も自由）に，同じ $\\theta_0$，$\\dot\\varphi=\\omega$ の定常円錐運動のまわりの $\\theta$ の微小振動の角振動数 $\\Omega_{\\rm f}$ を求めよ．$\\omega^2=3g/\\ell$ のとき $\\Omega_{\\rm d}$ と $\\Omega_{\\rm f}$ を $\\omega$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L=\\frac12I(\\dot\\theta^2+\\sin^2\\theta\\,\\dot\\varphi^2)+\\frac12Mg\\ell\\cos\\theta$，$I=\\frac13M\\ell^2$．\n(2) $\\omega^2>\\dfrac{3g}{2\\ell}$，$\\cos\\theta_0=\\dfrac{3g}{2\\ell\\omega^2}$，$\\Omega_{\\rm d}=\\omega\\sin\\theta_0$．\n(3) $\\Omega_{\\rm f}=\\omega\\sqrt{1+3\\cos^2\\theta_0}$．$\\omega^2=3g/\\ell$ で $\\Omega_{\\rm d}=\\frac{\\sqrt3}{2}\\omega$，$\\Omega_{\\rm f}=\\frac{\\sqrt7}{2}\\omega$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 端点まわりの慣性モーメントは $I=\\frac13M\\ell^2$．棒が角 $\\theta$ 傾いているとき，鉛直軸まわりの慣性モーメントは $I\\sin^2\\theta$（各要素の軸からの距離が $s\\sin\\theta$）．重心の高さは $-\\frac\\ell2\\cos\\theta$．よって $L=\\frac12I(\\dot\\theta^2+\\sin^2\\theta\\,\\dot\\varphi^2)+\\frac12Mg\\ell\\cos\\theta$．\n(2) $\\dot\\varphi=\\omega$ を代入すると $L=\\frac12I\\dot\\theta^2-U(\\theta)$，$U=-\\frac12I\\omega^2\\sin^2\\theta-\\frac12Mg\\ell\\cos\\theta$．\n$U'=\\sin\\theta\\left(-I\\omega^2\\cos\\theta+\\frac12Mg\\ell\\right)=0$ より $\\cos\\theta_0=\\frac{Mg\\ell}{2I\\omega^2}=\\frac{3g}{2\\ell\\omega^2}$．これが $1$ 未満となる $\\omega^2>3g/(2\\ell)$ で傾いた平衡が現れる．\n$U''(\\theta_0)=-I\\omega^2\\cos2\\theta_0+\\frac12Mg\\ell\\cos\\theta_0=-I\\omega^2(2c^2-1)+I\\omega^2c^2=I\\omega^2(1-c^2)$（$c=\\cos\\theta_0$）．よって $\\Omega_{\\rm d}^2=\\omega^2\\sin^2\\theta_0$．\n(3) $\\varphi$ は循環座標で $p_\\varphi=I\\sin^2\\theta\\,\\dot\\varphi$ が保存．ラウシアンにより $\\theta$ の有効ポテンシャルは $U_{\\rm f}=\\frac{p_\\varphi^2}{2I\\sin^2\\theta}-\\frac12Mg\\ell\\cos\\theta$．$p_\\varphi=I\\omega\\sin^2\\theta_0$ とすると $U_{\\rm f}'(\\theta_0)=0$ は (2) と同じ $\\cos\\theta_0=\\frac{3g}{2\\ell\\omega^2}$ を与える．\n$U_{\\rm f}''=\\frac{p_\\varphi^2}{2I}\\frac{d^2}{d\\theta^2}\\sin^{-2}\\theta+\\frac12Mg\\ell\\cos\\theta$，$\\frac{d^2}{d\\theta^2}\\sin^{-2}\\theta=\\frac{2(1+2\\cos^2\\theta)}{\\sin^4\\theta}$ より\n$U_{\\rm f}''(\\theta_0)=I\\omega^2(1+2c^2)+I\\omega^2c^2=I\\omega^2(1+3c^2)$．よって $\\Omega_{\\rm f}=\\omega\\sqrt{1+3\\cos^2\\theta_0}$．\n$\\omega^2=3g/\\ell$ で $c=1/2$：$\\Omega_{\\rm d}=\\omega\\sqrt{3/4}=\\frac{\\sqrt3}2\\omega$，$\\Omega_{\\rm f}=\\omega\\sqrt{7/4}=\\frac{\\sqrt7}2\\omega$．\n違いの理由：自由回転では $\\theta$ が増えると角運動量保存により $\\dot\\varphi$ が減り，遠心効果が弱まって余分な復元力が生じる．駆動回転ではモーターが $\\dot\\varphi$ を一定に保つためこの効果がなく，代わりにモーターが仕事をして角運動量を出し入れする．同じ平衡でも拘束の仕方で振動数が異なる．"
+   }
+  ],
+  "idea": {
+   "tex": "同じ定常円錐運動でも，回転を強制するか角運動量を保存させるかで有効ポテンシャルが変わり，微小振動数が ω sinθ0 と ω√(1+3cos²θ0) に分かれる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラグランジアン",
+   "ラウシアン",
+   "回転座標系",
+   "円錐振り子",
+   "微小振動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-200",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 25,
+  "theme": "滑る台の円形溝を回る質点",
+  "topic": "滑る台の円形溝を回る質点",
+  "statement": {
+   "tex": "水平でなめらかな床の上を，質量 $M$ の台が $x$ 方向にだけ滑る．台には鉛直面（$xy$ 面，$y$ 軸鉛直上向き）内に半径 $R$ の円形のなめらかな溝（管）がくり抜かれており，質量 $m$ の質点がその中を溝から離れずに運動する．重力加速度を $g$ とする．台の位置を $X$，質点の位置を溝の中心から見た角度 $\\phi$（最下点で $\\phi=0$）で表すと，質点の座標は $(X+R\\sin\\phi,\\,-R\\cos\\phi)$ である．はじめ台は静止しており，質点は最下点で台に対して速さ $v_0$（$+x$ 向き）をもつ．\n\\begin{enumerate}\n\\item 質点が溝を1周できる（$\\phi$ が単調に増え続ける）ための $v_0$ の条件を求めよ．\n\\item 最下点まわりの微小振動の角振動数を求めよ．\n\\item $M\\to 0$ の極限では (1) の条件はどうなるか．このとき質点の高さが最下点から全く上がらないことを，運動量と力学的エネルギーだけを使って直接説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $v_0^2>4gR\\,\\dfrac{M+m}{M}$．　(2) $\\omega=\\sqrt{\\dfrac{g}{R}\\dfrac{M+m}{M}}$．　(3) 必要な $v_0\\to\\infty$（1周も振動もできず，質点は最下点の高さのまま台と一緒に進む）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "ラグランジアンは\n\\[ L=\\tfrac12(M+m)\\dot X^2+mR\\cos\\phi\\,\\dot X\\dot\\phi+\\tfrac12 mR^2\\dot\\phi^2+mgR\\cos\\phi . \\]\n$X$ は循環座標で $P_X=(M+m)\\dot X+mR\\cos\\phi\\,\\dot\\phi$ が保存．初期値 $\\dot X=0,\\ R\\dot\\phi=v_0$ より $P_X=mv_0$．$\\dot X=(P_X-mR\\cos\\phi\\,\\dot\\phi)/(M+m)$ をエネルギーに代入すると\n\\[ E=\\frac{P_X^2}{2(M+m)}+\\frac12 mR^2\\frac{M+m\\sin^2\\phi}{M+m}\\dot\\phi^2-mgR\\cos\\phi . \\]\n初期の $E=\\tfrac12 mv_0^2-mgR$ を用いて\n\\[ \\frac12 mR^2\\frac{M+m\\sin^2\\phi}{M+m}\\dot\\phi^2=\\frac12 mv_0^2\\frac{M}{M+m}-mgR(1-\\cos\\phi). \\]\n(1) 右辺が $\\phi=\\pi$ でも正なら $\\dot\\phi\\neq0$ のまま1周する：$\\tfrac12 mv_0^2\\frac{M}{M+m}>2mgR$，すなわち $v_0^2>4gR(M+m)/M$．\n\n(2) $\\phi$ が小さいとき有効慣性は $mR^2M/(M+m)$，ポテンシャルは $\\tfrac12 mgR\\phi^2$ なので $\\omega^2=\\dfrac{g(M+m)}{RM}$．\n\n(3) $M\\to0$ で (1) の右辺 $\\to\\infty$，(2) の $\\omega\\to\\infty$．直接の説明：水平方向の全運動量 $mv_0$ が保存し，$M\\to 0$ では台の運動量は無視できるので，質点の水平速度は常に $v_0$．したがって質点の運動エネルギーは常に $\\tfrac12 mv_0^2$ 以上であり，全エネルギー（最下点基準で $\\tfrac12mv_0^2$）から，位置エネルギー $mgh$ は $h\\le0$ に限られる．よって質点は持ち上がらず，台が質点を下に保ったまま一緒に動く．"
+   }
+  ],
+  "idea": {
+   "tex": "循環座標の保存運動量で台の速度を消去すると有効慣性が φ 依存になり，回転条件が (M+m)/M 倍に．台が軽いと質点は全く登れない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $\\omega$：sqrt((g/R)(M+m)/M)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラグランジアン",
+   "循環座標",
+   "運動量保存",
+   "有効慣性",
+   "微小振動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-201",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 30,
+  "theme": "弾性棒でつながれた溝内質点と台の反跳",
+  "topic": "弾性棒でつながれた溝内質点と台の反跳",
+  "statement": {
+   "tex": "重力のない状況で，なめらかな直線レール上を $x$ 方向に滑る質量 $M$ の台がある．台には半径 $R$ の円形のなめらかな溝があり，質量 $m$ の質点が溝に沿って運動する．台の位置を $X$，溝の中心から見た質点の角度を $\\phi$ とし，質点の座標を $(X+R\\sin\\phi,\\,-R\\cos\\phi)$ とする．質点は，台に固定された点 $A$（溝の中心から $+y$ 方向に距離 $a$，$0<a<R$）と，ばね定数 $k$，自然長 $l_0$ の質量の無視できる伸縮棒でつながれている．全系ははじめ静止している．\n\\begin{enumerate}\n\\item 質点と $A$ の距離 $d(\\phi)$ を求め，安定なつり合いの位置を $l_0$ の値によって分類せよ．\n\\item $R-a<l_0<R+a$ のとき，安定なつり合いのまわりの微小振動の角振動数を求めよ（台の反跳を含めること）．\n\\item (2) の角振動数の $M\\to\\infty$ と $M\\to0$ の極限を比べ，その比を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $d^2=R^2+a^2+2aR\\cos\\phi$．$l_0\\ge R+a$：$\\phi=0$；$l_0\\le R-a$：$\\phi=\\pi$；$R-a<l_0<R+a$：$\\cos\\phi_*=\\dfrac{l_0^2-R^2-a^2}{2aR}$ の2点 $\\pm\\phi_*$．\n(2) $\\omega^2=\\dfrac{k a^2\\sin^2\\phi_*}{m l_0^2}\\cdot\\dfrac{M+m}{M+m\\sin^2\\phi_*}$．\n(3) $\\omega_{M\\to\\infty}^2=\\dfrac{ka^2\\sin^2\\phi_*}{ml_0^2}$，$\\omega_{M\\to0}^2=\\dfrac{ka^2}{ml_0^2}$，比 $\\omega_{M\\to0}/\\omega_{M\\to\\infty}=1/\\sin\\phi_*$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $d^2=R^2\\sin^2\\phi+(a+R\\cos\\phi)^2=R^2+a^2+2aR\\cos\\phi$．$d$ は $\\phi=0$ で最大 $R+a$，$\\phi=\\pi$ で最小 $R-a$．$U=\\tfrac12k(d-l_0)^2$ なので，$l_0$ が $d$ の値域内なら $d=l_0$ となる点で $U=0$（最小）．値域外なら $|d-l_0|$ を最小にする端点が安定：$l_0\\ge R+a$ なら $\\phi=0$，$l_0\\le R-a$ なら $\\phi=\\pi$．\n\n(2) ラグランジアン $L=\\tfrac12(M+m)\\dot X^2+mR\\cos\\phi\\dot X\\dot\\phi+\\tfrac12mR^2\\dot\\phi^2-U(\\phi)$．$X$ は循環座標で，初期静止より $P_X=0$，$\\dot X=-mR\\cos\\phi\\,\\dot\\phi/(M+m)$．代入すると $\\phi$ の有効運動エネルギーは\n\\[ \\tfrac12 I(\\phi)\\dot\\phi^2,\\qquad I(\\phi)=mR^2\\frac{M+m\\sin^2\\phi}{M+m}. \\]\n$d'=-aR\\sin\\phi/d$ と $d(\\phi_*)=l_0$ から $U''(\\phi_*)=k\\,d'^2=k a^2R^2\\sin^2\\phi_*/l_0^2$．よって $\\omega^2=U''(\\phi_*)/I(\\phi_*)$ が答え．\n\n(3) $M\\to\\infty$ で $I\\to mR^2$，$M\\to0$ で $I\\to mR^2\\sin^2\\phi_*$．後者では $\\sin^2\\phi_*$ が約分され $\\omega^2=ka^2/(ml_0^2)$ と $\\phi_*$ によらない．比は $1/\\sin\\phi_*$．台が軽いと，質点の水平運動が台の反跳で打ち消され，溝の接線方向のうち鉛直成分だけが慣性として効くためである．"
+   }
+  ],
+  "idea": {
+   "tex": "保存運動量で台を消去した有効慣性 mR²(M+m sin²φ)/(M+m) により，台が軽い極限では振動数がつり合い位置によらなくなる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラグランジアン",
+   "循環座標",
+   "微小振動",
+   "有効慣性",
+   "分岐"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-202",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 30,
+  "theme": "進行波の水面に乗る小舟",
+  "topic": "進行波の水面に乗る小舟",
+  "statement": {
+   "tex": "水面の高さが進行波 $y=h\\sin k(x-ut)$（$h,k,u>0$）で与えられ，質量 $m$ の小舟（質点とみなす）が水面に沿って摩擦なく運動する（水面から離れない）．ラグランジアンは $L=\\tfrac12m(\\dot x^2+\\dot y^2)-mgy$，$y=y(x,t)$ である．\n\\begin{enumerate}\n\\item $\\xi=x-ut$ を新しい座標とすると，運動方程式が静止した曲線 $y=h\\sin k\\xi$ 上のビーズの方程式と同じになることを示せ．これから，元の変数で書いた保存量を1つ求めよ．\n\\item $t=0$ で小舟が波の谷にあり，地面に対して静止しているとき，小舟が波に運ばれ続ける（ある谷に留まる）ための $u$ の条件を求めよ．\n\\item 条件が満たされないとき，小舟が波の山を通過する瞬間の地面に対する速度を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 保存量 $C=\\tfrac12m\\big(1+y_\\xi^2\\big)(\\dot x-u)^2+mgy$（$y_\\xi=hk\\cos k\\xi$）．　(2) $u<2\\sqrt{gh}$．　(3) $\\dot x=u-\\sqrt{u^2-4gh}$（波の進む向きを正）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $y$ は $\\xi$ だけの関数なので $\\dot y=y_\\xi\\dot\\xi$，$\\dot x=\\dot\\xi+u$．\n\\[ L=\\tfrac12m(1+y_\\xi^2)\\dot\\xi^2+mu\\dot\\xi+\\tfrac12mu^2-mgy(\\xi). \\]\n$mu\\dot\\xi=\\frac{d}{dt}(mu\\xi)$ は全微分，$\\tfrac12mu^2$ は定数なので運動方程式に寄与しない．残りは静止曲線上のビーズのラグランジアン $L'=\\tfrac12m(1+y_\\xi^2)\\dot\\xi^2-mgy$ で，時間を陽に含まないからエネルギー $C=\\tfrac12m(1+y_\\xi^2)\\dot\\xi^2+mgy$ が保存．$\\dot\\xi=\\dot x-u$ を戻せば答え（波と共に動く系でのエネルギー）．\n\n(2) 谷では $y=-h,\\ y_\\xi=0,\\ \\dot\\xi=-u$ なので $C=\\tfrac12mu^2-mgh$．山（$y=h$）を越えるには $C>mgh$ が必要．したがって $u<2\\sqrt{gh}$ なら波の系で小舟は谷の中で往復し，地面から見ると平均して速さ $u$ で運ばれる．\n\n(3) $u>2\\sqrt{gh}$ のとき山（$y_\\xi=0$）で $\\tfrac12m\\dot\\xi^2=\\tfrac12mu^2-2mgh$，$\\dot\\xi<0$ のままなので $\\dot\\xi=-\\sqrt{u^2-4gh}$．地面系で $\\dot x=u-\\sqrt{u^2-4gh}$（正：波の進行方向に押されつつ，波に追い越される）．"
+   }
+  ],
+  "idea": {
+   "tex": "波と共に動く座標に移るとラグランジアンの時間依存が全微分に吸収され，ヤコビ積分が保存．波乗りの臨界速度 2√(gh) が得られる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) u<2sqrt(gh)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "時間依存束縛",
+   "ガリレイ変換",
+   "全微分",
+   "ヤコビ積分",
+   "進行波"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-203",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 25,
+  "theme": "べき乗運動項と等時性",
+  "topic": "べき乗運動項と等時性",
+  "statement": {
+   "tex": "1次元の系 $L=\\alpha|\\dot x|^s-k|x|^n$（$\\alpha,k>0$，$s>1$，$n>0$）を考える．\n\\begin{enumerate}\n\\item 保存するエネルギー関数 $E$ を求めよ．$s=1$ のときに何が起こるか述べよ．\n\\item 振幅 $A$ の振動の周期 $T(A)$ が $A^{1-n/s}$ に比例することを示し，周期が振幅によらない条件を求めよ．\n\\item $s=n=4$ のとき周期を閉じた形で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E=(s-1)\\alpha|\\dot x|^s+k|x|^n$．$s=1$ では $E=k|x|^n$ となり速度を含まず，$\\partial^2L/\\partial\\dot x^2=0$ でルジャンドル変換が不可能，運動方程式は $U'=0$ を要求し一般には解をもたない．\n(2) $T=4\\Big(\\dfrac{(s-1)\\alpha}{k}\\Big)^{1/s}A^{1-n/s}\\displaystyle\\int_0^1\\frac{du}{(1-u^n)^{1/s}}$；等時条件 $n=s$．\n(3) $T=\\sqrt2\\,\\pi\\Big(\\dfrac{3\\alpha}{k}\\Big)^{1/4}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $E=\\dot x\\,\\partial L/\\partial\\dot x-L=s\\alpha|\\dot x|^s-\\alpha|\\dot x|^s+k|x|^n$．$L$ が時間を陽に含まないので保存．$s=1$ では $\\partial L/\\partial\\dot x=\\alpha\\,\\mathrm{sgn}\\,\\dot x$ が速度の大きさによらず，EL方程式 $\\frac{d}{dt}(\\alpha\\,\\mathrm{sgn}\\,\\dot x)=-kn|x|^{n-1}\\mathrm{sgn}\\,x$ の左辺は（向きが変わる瞬間を除き）$0$ なので，力がゼロの点以外で矛盾する．\n\n(2) $E=kA^n$，$|\\dot x|=\\big[k(A^n-|x|^n)/((s-1)\\alpha)\\big]^{1/s}$．$x=Au$ として\n\\[ T=4\\int_0^A\\frac{dx}{|\\dot x|}=4A\\Big(\\frac{(s-1)\\alpha}{kA^n}\\Big)^{1/s}\\int_0^1\\frac{du}{(1-u^n)^{1/s}}\\propto A^{1-n/s}. \\]\nよって $n=s$ のとき，そのときに限り等時（$s=n=2$ が通常の調和振動子）．\n\n(3) $s=n=4$：$T=4(3\\alpha/k)^{1/4}\\int_0^1(1-u^4)^{-1/4}du$．$v=u^4$ とすると積分は $\\frac14B(\\tfrac14,\\tfrac34)=\\frac14\\Gamma(\\tfrac14)\\Gamma(\\tfrac34)=\\frac14\\frac{\\pi}{\\sin(\\pi/4)}=\\frac{\\pi}{2\\sqrt2}$．よって $T=\\sqrt2\\pi(3\\alpha/k)^{1/4}$．"
+   }
+  ],
+  "idea": {
+   "tex": "運動項とポテンシャルのべきが等しいと次元解析的に周期が振幅に依存しなくなる．s=1（作用∝経路長）ではルジャンドル変換が退化する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "エネルギー関数",
+   "ルジャンドル変換",
+   "等時性",
+   "次元解析",
+   "ベータ関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-204",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 30,
+  "theme": "反発し合う振り子の対称性の破れ",
+  "topic": "反発し合う振り子の対称性の破れ",
+  "statement": {
+   "tex": "共通の支点 O から，長さ $\\ell$ の質量の無視できる剛体棒で質量 $m$ のおもりを2つ吊るす．2つのおもりは同じ鉛直面内を運動し，鉛直下向きから測った棒の角度を $\\theta_1,\\theta_2$ とする．重力加速度は $g$．おもりどうしの距離を $d$ として，相互作用ポテンシャル $V=-\\kappa d^2/2$（$\\kappa>0$，反発的）がはたらく（棒どうしは互いにすり抜けられるとする）．\n\\begin{enumerate}\n\\item 全位置エネルギーを $\\theta_1,\\theta_2$ で表せ．$\\theta_1=\\theta_2=0$ のまわりの2つの基準振動の角振動数を求め，この平衡が安定となる $\\kappa$ の範囲（臨界値 $\\kappa_c$）を示せ．\n\\item $\\kappa>\\kappa_c$ のとき，$\\theta_1=-\\theta_2=\\varphi$（$0<\\varphi<\\pi$）の「開いた」平衡が存在することを示し，$\\cos\\varphi$ を求めよ．\n\\item (2) の平衡のまわりの2つの基準振動の角振動数を $\\varphi$ を用いて表し，安定であることを示せ．また $\\kappa\\to\\kappa_c+0$ で各振動数がどうなるか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $U=-mg\\ell(\\cos\\theta_1+\\cos\\theta_2)-\\kappa\\ell^2[1-\\cos(\\theta_1-\\theta_2)]$；同位相 $\\omega^2=g/\\ell$，逆位相 $\\omega^2=g/\\ell-2\\kappa/m$；$\\kappa_c=mg/(2\\ell)$（$\\kappa<\\kappa_c$ で安定）　(2) $\\cos\\varphi=\\dfrac{mg}{2\\kappa\\ell}$　(3) 同位相 $\\omega^2=\\dfrac g\\ell\\cos\\varphi$，逆位相 $\\omega^2=\\dfrac{2\\kappa}{m}\\sin^2\\varphi$；$\\kappa\\to\\kappa_c$ で逆位相の振動数 $\\to0$（ソフトモード），同位相は $\\to\\sqrt{g/\\ell}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $d^2=2\\ell^2[1-\\cos(\\theta_1-\\theta_2)]$ より\n\\[ U=-mg\\ell(\\cos\\theta_1+\\cos\\theta_2)-\\kappa\\ell^2[1-\\cos(\\theta_1-\\theta_2)]. \\]\n運動エネルギーは $T=\\frac{m\\ell^2}{2}(\\dot\\theta_1^2+\\dot\\theta_2^2)$．原点でのヘッセ行列は\n\\[ U_{ij}=\\begin{pmatrix} mg\\ell-\\kappa\\ell^2 & \\kappa\\ell^2\\\\ \\kappa\\ell^2 & mg\\ell-\\kappa\\ell^2\\end{pmatrix}. \\]\n固有ベクトル $(1,1)$ で $mg\\ell$，$(1,-1)$ で $mg\\ell-2\\kappa\\ell^2$．$m\\ell^2$ で割って\n\\[ \\omega_+^2=\\frac g\\ell,\\qquad \\omega_-^2=\\frac g\\ell-\\frac{2\\kappa}{m}. \\]\n$\\omega_-^2>0$ が必要なので安定条件は $\\kappa<\\kappa_c=\\dfrac{mg}{2\\ell}$．\n(2) 平衡条件は\n\\[ \\partial_{\\theta_1}U=mg\\ell\\sin\\theta_1-\\kappa\\ell^2\\sin(\\theta_1-\\theta_2)=0,\\quad \\partial_{\\theta_2}U=mg\\ell\\sin\\theta_2+\\kappa\\ell^2\\sin(\\theta_1-\\theta_2)=0. \\]\n$\\theta_1=-\\theta_2=\\varphi$ を代入すると $mg\\sin\\varphi=\\kappa\\ell\\sin2\\varphi=2\\kappa\\ell\\sin\\varphi\\cos\\varphi$．$\\sin\\varphi\\ne0$ なら $\\cos\\varphi=mg/(2\\kappa\\ell)$ で，これが $(0,1)$ に解をもつのは $\\kappa>\\kappa_c$ のときに限る．\n(3) $c=\\cos\\varphi$ とおくと $\\cos(\\theta_1-\\theta_2)=\\cos2\\varphi=2c^2-1$．ヘッセ行列成分は\n\\[ U_{11}=U_{22}=mg\\ell c-\\kappa\\ell^2(2c^2-1)=\\kappa\\ell^2,\\qquad U_{12}=\\kappa\\ell^2(2c^2-1) \\]\n（$mg\\ell=2\\kappa\\ell^2c$ を用いた）．同位相 $(1,1)$：$U_{11}+U_{12}=2\\kappa\\ell^2c^2$，逆位相 $(1,-1)$：$U_{11}-U_{12}=2\\kappa\\ell^2(1-c^2)$．$m\\ell^2$ で割り，$2\\kappa c/m=g/\\ell$ を使うと\n\\[ \\omega_{\\rm in}^2=\\frac{2\\kappa c^2}{m}=\\frac g\\ell\\cos\\varphi,\\qquad \\omega_{\\rm anti}^2=\\frac{2\\kappa}{m}\\sin^2\\varphi. \\]\nいずれも正なので安定．$\\kappa\\to\\kappa_c+0$ では $\\varphi\\to0$ で $\\omega_{\\rm anti}\\to0$，$\\omega_{\\rm in}\\to\\sqrt{g/\\ell}$．臨界点の両側で逆位相モードの振動数がゼロに落ちる（ソフトモード）．これは鉛直平衡が不安定化して対称性が自発的に破れる分岐（ピッチフォーク分岐）である．"
+   }
+  ],
+  "idea": {
+   "tex": "反発相互作用を強めると鉛直平衡が逆位相モードから不安定化し，開いた平衡が生まれる．分岐点で振動数がゼロになるソフトモードが現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "微小振動",
+   "基準振動",
+   "分岐",
+   "ソフトモード",
+   "自発的対称性の破れ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-205",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 30,
+  "theme": "球面振り子の近円軌道と歳差",
+  "topic": "球面振り子の近円軌道と歳差",
+  "statement": {
+   "tex": "長さ $l$ の軽い棒の先に質量 $m$ の質点をつけた球面振り子を考える．鉛直下向きから測った極角を $\\theta$，方位角を $\\phi$ とし，重力加速度を $g$ とする．\n\\begin{enumerate}\n\\item 質点が $\\theta=\\theta_0$（$0<\\theta_0<\\pi/2$）を保って一定角速度 $\\Omega$ で回る円錐振り子運動が可能であるための $\\Omega$ を求めよ．\n\\item この円運動に，$L_z$ を保ったまま小さな摂動を加えると，$\\theta$ は $\\theta_0$ のまわりで角振動数 $\\omega$ の振動をする．比 $\\omega/\\Omega$ を $\\theta_0$ で表せ．\n\\item 摂動を受けた軌道では，$\\theta$ が相次いで極大をとる間に方位角が $\\Delta\\phi$ だけ進む．$0<\\theta_0<\\pi/2$ で常に $\\pi<\\Delta\\phi<2\\pi$ であることを示し，$\\Delta\\phi=4\\pi/3$ となる $\\theta_0$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Omega^2=\\dfrac{g}{l\\cos\\theta_0}$　(2) $\\omega/\\Omega=\\sqrt{1+3\\cos^2\\theta_0}$　(3) $\\Delta\\phi=2\\pi/\\sqrt{1+3\\cos^2\\theta_0}\\in(\\pi,2\\pi)$；$\\cos\\theta_0=\\sqrt{5/12}$，$\\theta_0\\approx 49.8^\\circ$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "ラグランジアンは\n\\[ L=\\tfrac12 ml^2(\\dot\\theta^2+\\sin^2\\theta\\,\\dot\\phi^2)+mgl\\cos\\theta . \\]\n$\\phi$ は循環座標なので $L_z=ml^2\\sin^2\\theta\\,\\dot\\phi$ が保存する．$\\dot\\phi$ を消去すると $\\theta$ の運動は有効ポテンシャル\n\\[ U_{\\rm eff}(\\theta)=\\frac{L_z^2}{2ml^2\\sin^2\\theta}-mgl\\cos\\theta \\]\nで決まる（ラウシアン）．\n(1) $U_{\\rm eff}'(\\theta_0)=0$ より $\\dfrac{L_z^2\\cos\\theta_0}{ml^2\\sin^3\\theta_0}=mgl\\sin\\theta_0$．$L_z=ml^2\\sin^2\\theta_0\\,\\Omega$ を代入して $\\Omega^2=g/(l\\cos\\theta_0)$．\n(2) $ml^2\\ddot\\theta=-U_{\\rm eff}'(\\theta)$ を $\\theta_0$ まわりで線形化すると $\\omega^2=U_{\\rm eff}''(\\theta_0)/(ml^2)$．\n\\[ U_{\\rm eff}''=\\frac{L_z^2}{ml^2}\\,\\frac{1+2\\cos^2\\theta}{\\sin^4\\theta}+mgl\\cos\\theta . \\]\n$L_z^2/(ml^2)=ml^2\\Omega^2\\sin^4\\theta_0$ を用いると\n\\[ \\omega^2=\\Omega^2(1+2\\cos^2\\theta_0)+\\frac{g}{l}\\cos\\theta_0=\\Omega^2(1+2\\cos^2\\theta_0)+\\Omega^2\\cos^2\\theta_0=\\Omega^2(1+3\\cos^2\\theta_0). \\]\n(3) 摂動の1次では $\\dot\\phi\\simeq\\Omega$ なので，$\\theta$ の1周期 $2\\pi/\\omega$ の間に $\\Delta\\phi=2\\pi\\Omega/\\omega=2\\pi/\\sqrt{1+3\\cos^2\\theta_0}$．$0<\\cos^2\\theta_0<1$ より $1<\\sqrt{1+3\\cos^2\\theta_0}<2$，よって $\\pi<\\Delta\\phi<2\\pi$．（$\\theta_0\\to0$ では等方2次元調和振動子の閉じた楕円 $\\Delta\\phi=\\pi$，$\\theta_0\\to\\pi/2$ では $\\Delta\\phi\\to2\\pi$．）$\\Delta\\phi=4\\pi/3$ は $1+3\\cos^2\\theta_0=9/4$，すなわち $\\cos^2\\theta_0=5/12$，$\\theta_0\\approx49.8^\\circ$．このとき軌道は $\\phi$ が $4\\pi$ 進むごとに閉じる．"
+   }
+  ],
+  "idea": {
+   "tex": "循環座標を消去した有効ポテンシャルの曲率から，近円軌道の振動数と方位角の歳差（アプシス角）を求める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "球面振り子",
+   "有効ポテンシャル",
+   "ラウシアン",
+   "アプシス角",
+   "微小振動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-206",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 30,
+  "theme": "自由回転するフープ上のビーズの安定性",
+  "topic": "自由回転するフープ上のビーズの安定性",
+  "statement": {
+   "tex": "半径 $R$ の細い円形フープが，鉛直な直径を回転軸として摩擦なく自由に回転できる．フープ自身の回転軸まわりの慣性モーメントは $I_0$ である．フープには質量 $m$ のビーズが通してあり，フープに沿って摩擦なく動く．ビーズの位置を最下点から測った角度 $\\theta$，フープの回転角を $\\varphi$ とし，重力加速度を $g$ とする．系の鉛直軸まわりの全角運動量を $J$ とする．\n\\begin{enumerate}\n\\item $J$ が保存されることを示し，$\\theta$ だけの有効ポテンシャル $U_{\\rm eff}(\\theta)$ を求めよ．$0<\\theta<\\pi/2$ の平衡点 $\\theta_0$ が満たす条件を，平衡点でのフープの角速度 $\\Omega=\\dot\\varphi$ を用いて表せ．\n\\item $\\theta_0$ のまわりの微小振動の角振動数 $\\omega_{\\rm osc}$ を $\\Omega,\\theta_0,m,R,I_0$ で表せ．\n\\item フープの角速度を外部から一定値 $\\Omega$ に固定した場合の微小振動の角振動数と比較し，自由回転の場合の方が大きいか小さいかを答えよ．また $I_0\\to\\infty$ の極限で両者が一致することを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $U_{\\rm eff}=\\dfrac{J^2}{2(I_0+mR^2\\sin^2\\theta)}-mgR\\cos\\theta$，平衡条件 $\\Omega^2\\cos\\theta_0=g/R$．\n(2) $\\omega_{\\rm osc}^2=\\Omega^2\\sin^2\\theta_0\\left(1+\\dfrac{4mR^2\\cos^2\\theta_0}{I_0+mR^2\\sin^2\\theta_0}\\right)$．\n(3) 固定回転では $\\omega^2=\\Omega^2\\sin^2\\theta_0$．自由回転の方が大きい．$I_0\\to\\infty$ で括弧内 $\\to1$ となり一致．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ビーズの位置は $(R\\sin\\theta\\cos\\varphi,R\\sin\\theta\\sin\\varphi,-R\\cos\\theta)$（回転軸の中心を原点）．ラグランジアンは\n\\[ L=\\tfrac12 mR^2\\dot\\theta^2+\\tfrac12\\left(I_0+mR^2\\sin^2\\theta\\right)\\dot\\varphi^2+mgR\\cos\\theta . \\]\n$\\varphi$ は循環座標なので $J=\\partial L/\\partial\\dot\\varphi=(I_0+mR^2\\sin^2\\theta)\\dot\\varphi$ が保存する．ラウシアン $L-J\\dot\\varphi$ を $\\theta$ について読むと，$\\theta$ の運動は\n\\[ mR^2\\ddot\\theta=-U_{\\rm eff}'(\\theta),\\quad U_{\\rm eff}=\\frac{J^2}{2K(\\theta)}-mgR\\cos\\theta,\\quad K=I_0+mR^2\\sin^2\\theta \\]\nに従う（遠心項の符号に注意：$\\dot\\varphi$ を消去するのはラグランジアンではなくエネルギーまたはラウシアンで行う）．\n\\[ U_{\\rm eff}'=-\\frac{J^2mR^2\\sin\\theta\\cos\\theta}{K^2}+mgR\\sin\\theta \\]\nで，$\\sin\\theta_0\\ne0$ の平衡点では $J^2/K^2=\\Omega^2$ を使って $\\Omega^2\\cos\\theta_0=g/R$．形は角速度固定の場合と同じである．\n\n(2) 二階微分は\n\\[ U_{\\rm eff}''=-\\frac{J^2mR^2(\\cos^2\\theta-\\sin^2\\theta)}{K^2}+\\frac{4J^2m^2R^4\\sin^2\\theta\\cos^2\\theta}{K^3}+mgR\\cos\\theta . \\]\n平衡点で $J^2/K^2=\\Omega^2$，$g/R=\\Omega^2\\cos\\theta_0$ を代入すると第1項と第3項の $\\cos^2$ 部分が打ち消し，\n\\[ U_{\\rm eff}''(\\theta_0)=mR^2\\Omega^2\\sin^2\\theta_0+\\frac{4m^2R^4\\Omega^2\\sin^2\\theta_0\\cos^2\\theta_0}{K(\\theta_0)} . \\]\nしたがって $\\omega_{\\rm osc}^2=U''_{\\rm eff}/(mR^2)=\\Omega^2\\sin^2\\theta_0\\left(1+\\dfrac{4mR^2\\cos^2\\theta_0}{I_0+mR^2\\sin^2\\theta_0}\\right)$．\n\n(3) 角速度固定のときは $U=-\\tfrac12 mR^2\\Omega^2\\sin^2\\theta-mgR\\cos\\theta$ で，同様に $\\omega^2=\\Omega^2\\sin^2\\theta_0$．自由回転では，ビーズが外に出ると $K$ が増えて $\\dot\\varphi$ が減り（角運動量保存），遠心力が弱まって復元的に働くため，括弧内の余分な項だけ振動数が大きい．$I_0\\to\\infty$ ではフープの角速度はビーズに影響されず，括弧 $\\to1$ で一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "フープが自由回転すると角運動量保存により遠心力がビーズ位置に応じて変わり，平衡条件は同じでも微小振動数が増える．ラウシアン（有効ポテンシャル）の符号の扱いが要点．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラウシアン",
+   "有効ポテンシャル",
+   "循環座標",
+   "微小振動",
+   "回転フープ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-207",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 25,
+  "theme": "半球面上の円運動と安定性",
+  "topic": "半球面上の円運動と安定性",
+  "statement": {
+   "tex": "半径 $R$ のなめらかな半球面状のボウルの内面を質量 $m$ の質点が運動する．重力加速度 $g$ は鉛直下向き．ボウルの中心から最下点へ向かう鉛直下向きの軸から測った極角を $\\theta$（$0\\le\\theta<\\pi/2$），方位角を $\\phi$ とする．\n\\begin{enumerate}\n\\item ラグランジアンを書き，保存量を2つ挙げよ．\n\\item 質点が一定の $\\theta=\\theta_0$ で水平な円運動をするための角速度 $\\dot\\phi$ を求めよ．\n\\item この円運動から $\\theta$ をわずかにずらしたとき，$\\theta$ は角振動数 $\\Omega$ で微小振動する．$\\Omega$ を求め，$\\Omega/\\dot\\phi$ が $\\theta_0\\to0$ と $\\theta_0\\to\\pi/2$ でそれぞれどの値に近づくかを答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L=\\frac12mR^2(\\dot\\theta^2+\\sin^2\\theta\\,\\dot\\phi^2)+mgR\\cos\\theta$；$p_\\phi=mR^2\\sin^2\\theta\\,\\dot\\phi$ とエネルギー　(2) $\\dot\\phi^2=\\dfrac{g}{R\\cos\\theta_0}$　(3) $\\Omega^2=\\dfrac{g}{R}\\dfrac{1+3\\cos^2\\theta_0}{\\cos\\theta_0}$，$\\Omega/\\dot\\phi=\\sqrt{1+3\\cos^2\\theta_0}$ は $\\theta_0\\to0$ で $2$，$\\theta_0\\to\\pi/2$ で $1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 質点の高さは $z=-R\\cos\\theta$ なので\n\\[ L=\\tfrac12mR^2(\\dot\\theta^2+\\sin^2\\theta\\,\\dot\\phi^2)+mgR\\cos\\theta. \\]\n$\\phi$ は循環座標なので $p_\\phi=mR^2\\sin^2\\theta\\,\\dot\\phi\\equiv \\ell$ が保存し，$L$ は時間を陽に含まないのでエネルギー $E=\\frac12mR^2(\\dot\\theta^2+\\sin^2\\theta\\dot\\phi^2)-mgR\\cos\\theta$ も保存する．\n(2) $\\theta$ の運動方程式は\n\\[ mR^2\\ddot\\theta=mR^2\\sin\\theta\\cos\\theta\\,\\dot\\phi^2-mgR\\sin\\theta . \\]\n$\\ddot\\theta=0,\\ \\theta=\\theta_0\\neq0$ より $\\dot\\phi^2=g/(R\\cos\\theta_0)$．\n(3) $\\dot\\phi=\\ell/(mR^2\\sin^2\\theta)$ を代入すると\n\\[ R^2\\ddot\\theta=F(\\theta)\\equiv\\frac{\\ell^2\\cos\\theta}{m^2R^2\\sin^3\\theta}-gR\\sin\\theta . \\]\n$\\theta=\\theta_0+\\eta$ と線形化すると $R^2\\ddot\\eta=F'(\\theta_0)\\eta$．\n\\[ F'(\\theta)=-\\frac{\\ell^2}{m^2R^2}\\frac{\\sin^2\\theta+3\\cos^2\\theta}{\\sin^4\\theta}-gR\\cos\\theta . \\]\n$\\ell^2/(m^2R^2)=gR\\sin^4\\theta_0/\\cos\\theta_0$（(2)より）を用いて\n\\[ \\Omega^2=-\\frac{F'(\\theta_0)}{R^2}=\\frac gR\\left[\\frac{\\sin^2\\theta_0+3\\cos^2\\theta_0}{\\cos\\theta_0}+\\cos\\theta_0\\right]=\\frac gR\\,\\frac{1+3\\cos^2\\theta_0}{\\cos\\theta_0}>0 \\]\nなので円運動は常に安定．$\\Omega^2/\\dot\\phi^2=1+3\\cos^2\\theta_0$．$\\theta_0\\to0$ では $2$（底付近の2次元等方振動子の楕円軌道に対応して1周に2回振動），$\\theta_0\\to\\pi/2$ では $1$．"
+   }
+  ],
+  "idea": {
+   "tex": "保存される角運動量を代入して1自由度の有効運動に帰着させ，線形化で円運動まわりの振動数を得る．比 Ω/φ̇ が等方振動子極限で2になることを確認する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラグランジアン",
+   "循環座標",
+   "円運動",
+   "安定性",
+   "微小振動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-208",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 30,
+  "theme": "棒振り子上のばね付きリングの内部共鳴",
+  "topic": "棒振り子上のばね付きリングの内部共鳴",
+  "statement": {
+   "tex": "質量の無視できる剛体棒の上端が固定点 O で支えられ，棒は O を通る鉛直面内で自由に回転できる．質量 $m$ の小さなリングが棒に沿って摩擦なく滑り，リングと O はばね定数 $k$，自然長 $r_0$ の軽いばねでつながれている（ばねは棒に沿う）．O からリングまでの距離を $r$，棒が鉛直下向きとなす角を $\\theta$ とする．\n\\begin{enumerate}\n\\item ラグランジアンを書き，鉛直つりあい位置 $r_e$ と，そのまわりの $r$ 方向・$\\theta$ 方向の微小振動の角振動数 $\\omega_r,\\omega_\\theta$ を求めよ．\n\\item $\\omega_r=2\\omega_\\theta$（2:1 内部共鳴）となる $k$ を $m,g,r_0$ で表せ．\n\\item $\\theta=\\Theta\\cos\\omega_\\theta t$（$\\Theta\\ll1$）と振れているとき，$x=r-r_e$ の運動方程式に $\\Theta^2$ の次数で現れる外力項を求め，そのうち角振動数 $2\\omega_\\theta$ の成分の振幅を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $r_e=r_0+mg/k$，$\\omega_r^2=k/m$，$\\omega_\\theta^2=g/r_e$\n(2) $k=3mg/r_0$\n(3) 外力項 $m(r_e\\dot\\theta^2-\\tfrac12 g\\theta^2)=mg\\Theta^2\\left(\\tfrac14-\\tfrac34\\cos2\\omega_\\theta t\\right)$．$2\\omega_\\theta$ 成分の振幅は $\\tfrac34 mg\\Theta^2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $L=\\tfrac12 m(\\dot r^2+r^2\\dot\\theta^2)+mgr\\cos\\theta-\\tfrac12k(r-r_0)^2$．運動方程式は\n\\[ m\\ddot r=mr\\dot\\theta^2+mg\\cos\\theta-k(r-r_0),\\qquad \\frac{d}{dt}(mr^2\\dot\\theta)=-mgr\\sin\\theta. \\]\nつりあい $\\theta=0$，$k(r_e-r_0)=mg$ より $r_e=r_0+mg/k$．1次まで線形化すると $m\\ddot x=-kx$，$r_e\\ddot\\theta=-g\\theta$ と分離し，$\\omega_r^2=k/m$，$\\omega_\\theta^2=g/r_e$．\n\\textbf{(2)} $k/m=4g/(r_0+mg/k)$．$u=mg/k$ とおくと $g/u=4g/(r_0+u)$ より $u=r_0/3$，すなわち $k=3mg/r_0$．\n\\textbf{(3)} 動径方程式を $x$ と $\\theta$ について2次まで展開すると（$\\cos\\theta\\simeq1-\\theta^2/2$）\n\\[ m\\ddot x+kx=m r_e\\dot\\theta^2-\\tfrac12 mg\\theta^2. \\]\n$\\theta=\\Theta\\cos\\omega_\\theta t$，$r_e\\omega_\\theta^2=g$ を代入：\n\\[ r_e\\dot\\theta^2-\\tfrac12g\\theta^2=g\\Theta^2\\left(\\sin^2\\omega_\\theta t-\\tfrac12\\cos^2\\omega_\\theta t\\right)=g\\Theta^2\\left(\\tfrac14-\\tfrac34\\cos2\\omega_\\theta t\\right). \\]\nよって定数項 $\\tfrac14mg\\Theta^2$（ばねの平均伸びの増加）と，振幅 $\\tfrac34mg\\Theta^2$ の $2\\omega_\\theta$ 振動外力が現れる．(2) の条件のもとではこれが動径振動と共鳴し，振り子運動とばね振動の間でエネルギーが周期的に移り合う（オートパラメトリック共鳴）．"
+   }
+  ],
+  "idea": {
+   "tex": "ばね振り子では角度振動の2乗が動径方向に2ω_θの強制力を生むため，ω_r=2ω_θのとき内部共鳴でエネルギー交換が起こる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラグランジアン",
+   "微小振動",
+   "内部共鳴",
+   "ばね振り子",
+   "非線形結合"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-209",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 30,
+  "theme": "運動エネルギー型ラグランジアンと測地線",
+  "topic": "運動エネルギー型ラグランジアンと測地線",
+  "statement": {
+   "tex": "上半平面 $y>0$ 上を運動する質点の（ポテンシャルのない）ラグランジアンを\n\\[ L=\\frac{\\dot x^2+\\dot y^2}{2y^2} \\]\nとする（パラメータ $t$ による微分を $\\dot{}$ で表す）．これは計量 $g_{ab}=\\delta_{ab}/y^2$ に対する運動エネルギー型ラグランジアン $L=\\tfrac12 g_{ab}\\dot q^a\\dot q^b$ である．\n\\begin{enumerate}\n\\item オイラー＝ラグランジュ方程式を $\\ddot q^a+\\Gamma^a{}_{bc}\\dot q^b\\dot q^c=0$ の形に書き，0 でないクリストッフェル記号 $\\Gamma^a{}_{bc}$ をすべて求めよ．\n\\item 保存量を2つ挙げ，それを用いて $\\dot x\\neq 0$ となる軌道が $x$ 軸上に中心をもつ半円 $(x-x_0)^2+y^2=R^2$ であることを示せ．\n\\item $x(t)=x_0+R\\tanh t,\\ y(t)=R/\\cosh t$ が運動方程式の厳密解であることを確かめ，この解に沿って $x$ 軸（$y=0$）に到達するのに要するパラメータ時間を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Gamma^x{}_{xy}=\\Gamma^x{}_{yx}=-1/y$，$\\Gamma^y{}_{xx}=1/y$，$\\Gamma^y{}_{yy}=-1/y$．\n(2) $p_x=\\dot x/y^2$ と $E=(\\dot x^2+\\dot y^2)/(2y^2)$．軌道は $(x-x_0)^2+y^2=R^2$，$R=\\sqrt{2E}/|p_x|$．\n(3) 解である．$y\\to0$ は $t\\to\\pm\\infty$ でしか起こらず，有限時間では到達しない（無限大）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\partial L/\\partial\\dot x=\\dot x/y^2$，$\\partial L/\\partial x=0$ より $\\frac{d}{dt}(\\dot x/y^2)=0$，すなわち $\\ddot x-\\frac{2}{y}\\dot x\\dot y=0$．\n$\\partial L/\\partial \\dot y=\\dot y/y^2$，$\\partial L/\\partial y=-(\\dot x^2+\\dot y^2)/y^3$ より\n\\[ \\frac{\\ddot y}{y^2}-\\frac{2\\dot y^2}{y^3}+\\frac{\\dot x^2+\\dot y^2}{y^3}=0\\ \\Rightarrow\\ \\ddot y+\\frac{1}{y}\\dot x^2-\\frac{1}{y}\\dot y^2=0. \\]\n$\\ddot x+2\\Gamma^x{}_{xy}\\dot x\\dot y=0$ と比べ $\\Gamma^x{}_{xy}=\\Gamma^x{}_{yx}=-1/y$．$y$ の式から $\\Gamma^y{}_{xx}=1/y$，$\\Gamma^y{}_{yy}=-1/y$．他は 0．（公式 $\\Gamma^a{}_{bc}=\\tfrac12g^{ad}(\\partial_cg_{bd}+\\partial_bg_{cd}-\\partial_dg_{bc})$ に $g=\\delta/y^2$ を入れても同じ．）\n\n(2) $x$ は循環座標なので $p_x=\\dot x/y^2$ が保存．$L$ は $t$ を陽に含まず運動エネルギーのみなので $E=L=(\\dot x^2+\\dot y^2)/(2y^2)$ も保存．\n$\\dot x=p_xy^2$ を $E$ に代入して $\\dot y^2=2Ey^2-p_x^2y^4$．よって\n\\[ \\left(\\frac{dy}{dx}\\right)^2=\\frac{\\dot y^2}{\\dot x^2}=\\frac{2E-p_x^2y^2}{p_x^2y^2}=\\frac{R^2-y^2}{y^2},\\qquad R^2\\equiv\\frac{2E}{p_x^2}. \\]\n$y\\,dy/\\sqrt{R^2-y^2}=\\pm dx$ を積分して $-\\sqrt{R^2-y^2}=\\pm(x-x_0)$，すなわち $(x-x_0)^2+y^2=R^2$．\n\n(3) $\\dot x=R\\,\\mathrm{sech}^2t$，$y^2=R^2\\mathrm{sech}^2t$ より $\\dot x/y^2=1/R$（一定）．$\\dot y=-R\\,\\mathrm{sech}\\,t\\tanh t$ で $\\dot x^2+\\dot y^2=R^2\\mathrm{sech}^2t(\\mathrm{sech}^2t+\\tanh^2t)=R^2\\mathrm{sech}^2t=y^2$．よって $E=1/2$ 一定．$x$ の式は $p_x$ 一定から成立，$y$ の式も直接代入すると\n$\\ddot y=R\\,\\mathrm{sech}\\,t(\\tanh^2t-\\mathrm{sech}^2t)$，$(\\dot y^2-\\dot x^2)/y=R\\,\\mathrm{sech}\\,t(\\tanh^2t-\\mathrm{sech}^2t)$ で一致する．\n$y=R/\\cosh t>0$ はすべての有限の $t$ で正であり，$y\\to0$ は $t\\to\\pm\\infty$ のときのみ．すなわち境界 $y=0$ は「無限遠」であり，到達時間は無限大である（計量 $ds=|d\\boldsymbol r|/y$ に沿う長さ $\\int dy/y$ が対数発散することに対応）．"
+   }
+  ],
+  "idea": {
+   "tex": "運動エネルギー型ラグランジアンのEL方程式は測地線方程式．双曲平面では保存量から測地線が半円と分かり，境界には有限パラメータで到達しない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "測地線方程式",
+   "クリストッフェル記号",
+   "双曲平面",
+   "保存量",
+   "循環座標"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-210",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 25,
+  "theme": "非標準ラグランジアンの一意性",
+  "topic": "非標準ラグランジアンの一意性",
+  "statement": {
+   "tex": "1次元ポテンシャル $V(x)$ 中の質量 $m$ の粒子について，定数 $\\alpha,\\beta$ を含むラグランジアン\n\\[ L=\\alpha\\,m^2\\dot x^4+\\beta\\,m\\dot x^2V(x)-V(x)^2 \\]\nを考える．\n\\begin{enumerate}\n\\item オイラー＝ラグランジュ方程式が恒等的に $\\Phi(x,\\dot x)\\,\\bigl(m\\ddot x+V'(x)\\bigr)=0$ の形に因数分解されるための $\\alpha,\\beta$ をすべて求め，そのときの $\\Phi$ を求めよ．\n\\item (1) の場合に，エネルギー関数 $h=\\dot x\\,\\partial L/\\partial\\dot x-L$ を通常の力学的エネルギー $E=\\tfrac12m\\dot x^2+V$ で表せ．\n\\item (1) の場合，$\\Phi=0$ となる状態では $\\ddot x$ が運動方程式から決まらない．それはどんな $E$ の値の状態か．また，そのような状態を通る解もニュートン方程式を満たすことを（$\\dot x\\ne0$ として）示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\alpha=1/12,\\ \\beta=1$ のみ．$\\Phi=m\\dot x^2+2V$．\n(2) $h=E^2$．\n(3) $\\Phi=2E$ なので $\\Phi=0\\iff E=0$（$T=-V$ の状態）．$E=0$ が保たれれば $\\dot E=\\dot x(m\\ddot x+V')=0$ よりニュートン方程式が従う．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\partial L/\\partial\\dot x=4\\alpha m^2\\dot x^3+2\\beta m\\dot xV$ より\n\\[ \\frac{d}{dt}\\frac{\\partial L}{\\partial\\dot x}=(12\\alpha m^2\\dot x^2+2\\beta mV)\\ddot x+2\\beta m\\dot x^2V',\\qquad \\frac{\\partial L}{\\partial x}=\\beta m\\dot x^2V'-2VV'. \\]\nEL方程式は\n\\[ (12\\alpha m^2\\dot x^2+2\\beta mV)\\ddot x+(\\beta m\\dot x^2+2V)V'=0. \\]\nこれが $\\Phi\\,(m\\ddot x+V')$ に等しいためには $\\ddot x$ の係数 $=m\\times(V'$ の係数$)$，すなわち $12\\alpha m^2\\dot x^2+2\\beta mV=\\beta m^2\\dot x^2+2mV$ が任意の $\\dot x,V$ で成り立つ必要があり，$\\beta=1$，$12\\alpha=\\beta$．よって $\\alpha=1/12,\\beta=1$ で $\\Phi=m\\dot x^2+2V$．\n\n(2) $\\dot x\\,\\partial L/\\partial\\dot x=\\tfrac13m^2\\dot x^4+2m\\dot x^2V$．よって\n\\[ h=\\tfrac13m^2\\dot x^4+2m\\dot x^2V-\\tfrac1{12}m^2\\dot x^4-m\\dot x^2V+V^2=\\tfrac14m^2\\dot x^4+m\\dot x^2V+V^2=\\Bigl(\\tfrac12m\\dot x^2+V\\Bigr)^2=E^2. \\]\n\n(3) $\\Phi=m\\dot x^2+2V=2(\\tfrac12m\\dot x^2+V)=2E$ なので，$\\Phi=0\\iff E=0$．（このとき $\\partial^2L/\\partial\\dot x^2=m(m\\dot x^2+2V)=0$ でラグランジアンが退化する．）\n$h=E^2$ は保存するので，ある時刻に $E=0$ なら常に $E=0$．すると $0=\\dot E=\\dot x(m\\ddot x+V')$ で，$\\dot x\\ne0$ なら $m\\ddot x=-V'$．よって $E=0$ 面上の解もニュートン方程式を満たし，運動方程式は完全に同値である．"
+   }
+  ],
+  "idea": {
+   "tex": "異なるラグランジアンが同じ運動方程式を与える例で，係数は一意に決まり，そのエネルギー関数は通常のエネルギーの2乗になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $h$：E^2\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "非標準ラグランジアン",
+   "運動方程式の同値性",
+   "エネルギー関数",
+   "退化"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-211",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 35,
+  "theme": "回転する菱形リンクの定常回転と安定性",
+  "topic": "回転する菱形リンクの定常回転と安定性",
+  "statement": {
+   "tex": "質量 $m$，長さ $2a$ の一様な棒4本を蝶番で結んだ菱形 $ABCD$ がある．頂点 $A$ は固定され，対頂点 $C$ は $A$ の真下の鉛直軸上をなめらかに動ける．菱形は鉛直軸のまわりに自由に回転できる．$AB$ と鉛直下向きのなす角を $\\theta$，鉛直軸まわりの回転角を $\\varphi$ とする．このとき運動エネルギーとポテンシャルは\n\\[ T=\\tfrac83ma^2\\bigl[(1+3\\sin^2\\theta)\\dot\\theta^2+\\sin^2\\theta\\,\\dot\\varphi^2\\bigr],\\qquad V=-8mga\\cos\\theta \\]\nである（必要なら確かめてよい）．\n\\begin{enumerate}\n\\item 角速度 $\\Omega$ で定常回転（$\\theta=\\theta_0$ 一定，$\\theta_0\\ne0$）するための条件を求め，それが可能な $\\Omega$ の範囲を求めよ．\n\\item 角運動量 $p_\\varphi$ を保ったまま定常回転から少しずらしたときの $\\theta$ の微小振動の角振動数 $\\omega$ を $\\Omega,\\theta_0$ で表せ．\n\\item $\\Omega$ を (1) の範囲内から臨界値に近づけた極限で $\\omega/\\Omega$ はいくらに近づくか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\cos\\theta_0=\\dfrac{3g}{2a\\Omega^2}$，$\\Omega^2>\\dfrac{3g}{2a}$．\n(2) $\\omega^2=\\Omega^2\\,\\dfrac{4-3\\sin^2\\theta_0}{1+3\\sin^2\\theta_0}$．\n(3) $\\Omega^2\\downarrow3g/(2a)$ で $\\theta_0\\to0$，$\\omega/\\Omega\\to2$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\varphi$ は循環座標で $p_\\varphi=\\frac{16}3ma^2\\sin^2\\theta\\,\\dot\\varphi$ が保存．$\\theta$ の方程式は $\\dot\\theta=0$ で\n\\[ 0=\\frac{\\partial L}{\\partial\\theta}=\\frac{16}{3}ma^2\\sin\\theta\\cos\\theta\\,\\Omega^2-8mga\\sin\\theta. \\]\n$\\sin\\theta_0\\neq0$ より $\\cos\\theta_0=\\frac{3g}{2a\\Omega^2}$．$\\cos\\theta_0<1$ が必要で $\\Omega^2>3g/(2a)$．\n\n(2) $p_\\varphi$ 一定として $\\dot\\varphi$ を消去すると，$\\theta$ の1自由度系\n\\[ E=\\tfrac12\\mu(\\theta)\\dot\\theta^2+V_{\\rm eff}(\\theta),\\quad \\mu=\\tfrac{16}3ma^2(1+3\\sin^2\\theta),\\quad V_{\\rm eff}=\\frac{p_\\varphi^2}{2I(\\theta)}-8mga\\cos\\theta,\\ I=\\tfrac{16}{3}ma^2\\sin^2\\theta. \\]\n$\\omega^2=V_{\\rm eff}''(\\theta_0)/\\mu(\\theta_0)$．$p_\\varphi^2/(2I)=\\frac{3p_\\varphi^2}{32ma^2}\\sin^{-2}\\theta$ の2階微分は $\\frac{3p_\\varphi^2}{32ma^2}\\cdot\\frac{2(1+2\\cos^2\\theta)}{\\sin^4\\theta}$．$p_\\varphi=\\frac{16}3ma^2\\sin^2\\theta_0\\Omega$ を代入して $\\frac{16}{3}ma^2\\Omega^2(1+2\\cos^2\\theta_0)$．重力項は $8mga\\cos\\theta_0=\\frac{16}{3}ma^2\\Omega^2\\cos^2\\theta_0$（(1)を使用）．よって\n\\[ V_{\\rm eff}''=\\tfrac{16}3ma^2\\Omega^2(1+3\\cos^2\\theta_0)=\\tfrac{16}3ma^2\\Omega^2(4-3\\sin^2\\theta_0) \\]\nであり，$\\omega^2=\\Omega^2\\frac{4-3\\sin^2\\theta_0}{1+3\\sin^2\\theta_0}>0$（常に安定）．\n\n(3) 定常回転は $\\Omega^2>3g/(2a)$ でのみ存在し，$\\Omega^2\\to3g/(2a)$ で $\\theta_0\\to0$．このとき $\\omega^2\\to4\\Omega^2$，$\\omega/\\Omega\\to2$（小さな $\\theta$ では系は2次元等方振動子とみなせ，回転円軌道からのずれの振動数が公転の2倍になることに対応）．"
+   }
+  ],
+  "idea": {
+   "tex": "菱形リンクの定常回転の存在条件と，角運動量一定での有効ポテンシャルによる安定性解析．臨界付近で振動数比が2になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "循環座標",
+   "定常回転",
+   "有効ポテンシャル",
+   "安定性",
+   "剛体リンク"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-212",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ひし形の枠を対角の糸で支える",
+  "topic": "ひし形の枠を対角の糸で支える",
+  "statement": {
+   "tex": "長さ $2l$，重さ $W$ の等しい一様な棒4本の端をなめらかなちょうつがいで結んでひし形 ABCD の枠を作り，頂点 A を固定点につるす．このままでは枠はつぶれて鉛直な線状になってしまうので，A と真下の頂点 C を糸で結び，ひし形の形を保つ．各棒が鉛直となす角を $\\varphi$ とする．\n\\begin{enumerate}\n\\item 仮想仕事の原理を用いて，糸の張力 $T$ を求めよ．\n\\item ちょうつがい B で棒 AB と棒 BC が及ぼし合う力を求めよ．\n\\item 糸を A と C ではなく B と D の間に張った場合，ひし形を保てるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T=2W$（$\\varphi$ によらない）　(2) 水平で大きさ $\\dfrac W2\\tan\\varphi$　(3) 保てない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) A を原点に鉛直上向きを正とすると，上の2本の重心の高さは $-l\\cos\\varphi$，下の2本は $-3l\\cos\\varphi$．重力の位置エネルギーは $U=-W(2l+6l)\\cos\\varphi=-8Wl\\cos\\varphi$．AC の長さは $4l\\cos\\varphi$ で，張力 $T$ の糸がする仮想仕事は $-T\\,\\delta(\\mathrm{AC})=4Tl\\sin\\varphi\\,\\delta\\varphi$．仮想仕事の原理より\n\\[ -\\delta U+4Tl\\sin\\varphi\\,\\delta\\varphi=(-8Wl+4Tl)\\sin\\varphi\\,\\delta\\varphi=0\\quad\\Rightarrow\\quad T=2W. \\]\n張力は形（$\\varphi$）によらない．つまり糸の長さを変えれば任意の形で静止させられる．\\\\\n(2) 棒 BC について考える．C のちょうつがいでは糸が上向き $T=2W$ を，対称性から BC と DC で半分ずつ受け持つので BC は C で上向き $W$ と水平力 $X$ を受ける．B で AB から受ける力を $(B_x,B_y)$ とすると，鉛直方向のつりあいから $B_y=0$．C のまわりのモーメント（B は C から水平に $2l\\sin\\varphi$，鉛直に $2l\\cos\\varphi$ 上）：\n\\[ B_x\\cdot2l\\cos\\varphi=W\\cdot l\\sin\\varphi\\quad\\Rightarrow\\quad|B_x|=\\frac W2\\tan\\varphi. \\]\nよって B で及ぼし合う力は水平で大きさ $\\frac W2\\tan\\varphi$（正方形 $\\varphi=45^\\circ$ なら $W/2$）．AB は B で外向きに押し出され，BC は内向きに押される．\\\\\n(3) BD の長さは $4l\\sin\\varphi$．糸は引っぱる力しか出せないので，張力 $T'>0$ の仮想仕事は $-T'\\delta(\\mathrm{BD})=-4T'l\\cos\\varphi\\,\\delta\\varphi$．つりあい条件 $-8Wl\\sin\\varphi-4T'l\\cos\\varphi=0$ は $T'<0$ を要求するので不可能．重力は枠を細長くする（$\\varphi$ を減らす）向きに働き，B，D を引き寄せる糸も同じ向きに働くからである．BD 間に必要なのは糸ではなく押し広げる支柱（圧縮力 $2W\\tan\\varphi$）である．"
+   }
+  ],
+  "idea": {
+   "tex": "なめらかに連結した機構は自由度をもち，形を保つには内部拘束が必要．仮想仕事の原理で拘束力を直接求めると，対角の糸の張力は形によらない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $T$：2W\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "剛体のつりあい",
+   "仮想仕事",
+   "ちょうつがい",
+   "機構"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-213",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 35,
+  "theme": "棒につるした2振り子の連成振動",
+  "topic": "棒につるした2振り子の連成振動",
+  "statement": {
+   "tex": "水平な天井の2点から，長さ $l$ の等しい2本の軽い糸で質量 $M$ の一様な棒を水平につるす（2本の糸は平行で，つりあいでは鉛直）．棒上の2点から長さ $l'$ の等しい2本の軽い糸で質量 $m$ の質点を1つずつつるす．すべて同一鉛直面内で微小振動するとし，棒は常に水平に平行移動する（棒をつる糸の鉛直からの角を $\\theta$ とする）．下の糸の鉛直からの角を $\\varphi_1,\\varphi_2$ とする．\n\\begin{enumerate}\n\\item 棒が全く動かない基準振動が存在することを示し，その角振動数を求めよ．\n\\item 残りの2つの基準振動の角振動数を $\\nu_1>\\nu_2$ とする．$\\nu_1^2,\\nu_2^2$ が満たす方程式を求め，$l\\ne l'$ でも $l=l'$ でも常に $\\nu_2^2<\\min(g/l,g/l')$，$\\nu_1^2>\\max(g/l,g/l')$ が成り立つことを示せ．\n\\item $M\\ll m$ の極限で $\\nu_1,\\nu_2$ はどうなるか．物理的に解釈せよ．\n\\item $M=m$，$l=l'$ とする．初め $\\theta=0$，$\\varphi_1=\\varphi_0$，$\\varphi_2=0$ で静かに放したとき，$\\theta(t)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\varphi_1=-\\varphi_2$，$\\theta=0$ のモードで $\\nu=\\sqrt{g/l'}$．　(2) $\\kappa=1+2m/M$ として $\\nu^4-\\kappa g\\left(\\frac1l+\\frac1{l'}\\right)\\nu^2+\\kappa\\frac{g^2}{ll'}=0$．左辺を $f(x)$ ($x=\\nu^2$) とすると $f(g/l)=-(\\kappa-1)g^2/l^2<0$，$f(g/l')=-(\\kappa-1)g^2/l'^2<0$．　(3) $\\nu_1\\to\\infty$，$\\nu_2^2\\to g/(l+l')$．　(4) $\\theta=\\dfrac{\\sqrt6}{12}\\varphi_0\\left(\\cos\\nu_2t-\\cos\\nu_1t\\right)$，$\\nu_{1,2}^2=(3\\pm\\sqrt6)g/l$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "棒の重心の水平変位は $l\\theta$，質点の水平変位は $l\\theta+l'\\varphi_i$．2次までで\n\\[ L=\\tfrac12(M+2m)l^2\\dot\\theta^2+\\tfrac12ml'^2(\\dot\\varphi_1^2+\\dot\\varphi_2^2)+mll'\\dot\\theta(\\dot\\varphi_1+\\dot\\varphi_2)-\\tfrac12(M+2m)gl\\theta^2-\\tfrac12mgl'(\\varphi_1^2+\\varphi_2^2). \\]\n運動方程式は\n\\[ \\Bigl(1+\\tfrac{2m}{M}\\Bigr)\\Bigl(\\ddot\\theta+\\tfrac gl\\theta\\Bigr)+\\tfrac{ml'}{Ml}(\\ddot\\varphi_1+\\ddot\\varphi_2)=0,\\qquad l\\ddot\\theta+l'\\ddot\\varphi_i+g\\varphi_i=0\\quad(i=1,2). \\]\n\\begin{enumerate}\n\\item 後の2式の差から $l'(\\ddot\\varphi_1-\\ddot\\varphi_2)+g(\\varphi_1-\\varphi_2)=0$．$\\varphi_1+\\varphi_2=0$，$\\theta=0$ とおくと第1式も満たされるので，$\\varphi_1=-\\varphi_2\\propto\\cos(\\sqrt{g/l'}\\,t)$ は棒が静止したままの基準振動．2つの質点が棒に及ぼす水平力が打ち消し合うからである．\n\\item $\\psi=\\varphi_1+\\varphi_2$ とおくと，$\\kappa(\\ddot\\theta+\\frac gl\\theta)+\\frac{ml'}{Ml}\\ddot\\psi=0$，$2l\\ddot\\theta+l'\\ddot\\psi+g\\psi=0$．$\\theta=B\\cos\\nu t$，$\\psi=C\\cos\\nu t$ とし，$\\kappa-1=2m/M$ を使って行列式をつくると\n\\[ \\nu^4-\\kappa g\\Bigl(\\frac1l+\\frac1{l'}\\Bigr)\\nu^2+\\kappa\\frac{g^2}{ll'}=0. \\]\n$f(x)=x^2-\\kappa g(\\frac1l+\\frac1{l'})x+\\kappa\\frac{g^2}{ll'}$ に $x=g/l$ を代入すると $f=\\frac{g^2}{l^2}-\\kappa\\frac{g^2}{l^2}=-(\\kappa-1)\\frac{g^2}{l^2}<0$，同様に $f(g/l')=-(\\kappa-1)g^2/l'^2<0$．$f$ は下に凸な2次関数だから，$g/l$ と $g/l'$ はともに2根の間にある．すなわち結合は必ず振動数を「押し広げ」，$\\nu_2^2<\\min(g/l,g/l')\\le\\max(g/l,g/l')<\\nu_1^2$．\n\\item $M\\to0$ では $\\kappa\\to\\infty$．方程式を $\\kappa$ で割ると $\\nu^4/\\kappa-g(\\frac1l+\\frac1{l'})\\nu^2+\\frac{g^2}{ll'}\\to0$．有限な根は $\\nu_2^2=g/(l+l')$，もう一方は $\\nu_1^2\\approx\\kappa g(\\frac1l+\\frac1{l'})\\to\\infty$．質量のない棒は質点に引かれて糸と一直線になり，長さ $l+l'$ の1つの振り子として振れる．$\\nu_1$ のモードは慣性のない棒の運動で凍結される．\n\\item $\\kappa=3$，$l=l'$ で $\\nu^4-6\\frac gl\\nu^2+3\\frac{g^2}{l^2}=0$，$\\nu_{1,2}^2=(3\\pm\\sqrt6)\\frac gl$．$B:C=(\\frac gl-\\nu^2):2\\nu^2$ より $B/C=\\frac12\\bigl(\\frac{g}{l\\nu^2}-1\\bigr)=\\frac12\\bigl(\\frac{3\\mp\\sqrt6}{3}-1\\bigr)=\\mp\\frac{\\sqrt6}{6}$．静止から放すので $\\psi=C_1\\cos\\nu_1t+C_2\\cos\\nu_2t$，$\\theta=-\\frac{\\sqrt6}{6}C_1\\cos\\nu_1t+\\frac{\\sqrt6}{6}C_2\\cos\\nu_2t$．$\\theta(0)=0$ から $C_1=C_2$，$\\psi(0)=\\varphi_0$ から $C_1=C_2=\\varphi_0/2$．よって\n\\[ \\theta(t)=\\frac{\\sqrt6}{12}\\varphi_0\\bigl(\\cos\\nu_2t-\\cos\\nu_1t\\bigr). \\]\n反対称成分 $\\varphi_1-\\varphi_2$ は棒に影響しない．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "反対称モードは棒を動かさず，対称な2モードの振動数は必ず $g/l$，$g/l'$ を挟む（準位反発）．棒の質量 $\\to0$ で一方のモードが無限大に逃げ，長さ $l+l'$ の振り子に帰着する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連成振動",
+   "基準振動",
+   "準位反発",
+   "極限",
+   "微小振動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-214",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 35,
+  "theme": "放物線座標での一般化力と運動方程式",
+  "topic": "放物線座標での一般化力と運動方程式",
+  "statement": {
+   "tex": "放物線座標 $(\\xi,\\eta,\\varphi)$（$\\xi,\\eta\\ge0$）を\n\\[ x=\\sqrt{\\xi\\eta}\\cos\\varphi,\\quad y=\\sqrt{\\xi\\eta}\\sin\\varphi,\\quad z=\\tfrac12(\\xi-\\eta) \\]\nで定める（$\\xi=r+z$，$\\eta=r-z$ である）．質量 $m$ の質点に力 $\\boldsymbol F$ がはたらき，その円柱座標成分を $(F_\\rho,F_\\varphi,F_z)$ とする（$\\rho=\\sqrt{x^2+y^2}$）．\n\\begin{enumerate}\n\\item 運動エネルギーが $T=\\dfrac m8(\\xi+\\eta)\\left(\\dfrac{\\dot\\xi^2}{\\xi}+\\dfrac{\\dot\\eta^2}{\\eta}\\right)+\\dfrac m2\\xi\\eta\\dot\\varphi^2$ となることを示せ．\n\\item 一般化力 $Q_\\xi,Q_\\eta,Q_\\varphi$ を $F_\\rho,F_\\varphi,F_z$ で表せ．\n\\item $\\xi$ と $\\varphi$ についての Lagrange の運動方程式を書き，$\\varphi$ の式が $z$ 軸まわりの角運動量の式であることを示せ．\n\\item 一様な力 $\\boldsymbol F=F\\boldsymbol e_z$ のもとで，点 $\\rho=\\rho_0,\\ z=0$ から静かに放した．$t=0$ での $\\ddot\\xi,\\ddot\\eta$ を (3) の方程式から求め，直接の計算（$z=Ft^2/2m$，$\\rho=\\rho_0$）と一致することを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $Q_\\xi=\\tfrac12\\bigl(\\sqrt{\\eta/\\xi}\\,F_\\rho+F_z\\bigr)$，$Q_\\eta=\\tfrac12\\bigl(\\sqrt{\\xi/\\eta}\\,F_\\rho-F_z\\bigr)$，$Q_\\varphi=\\rho F_\\varphi$．　(3) $\\dfrac{d}{dt}\\Bigl[\\dfrac{m(\\xi+\\eta)\\dot\\xi}{4\\xi}\\Bigr]-\\dfrac m8\\Bigl(\\dfrac{\\dot\\xi^2}{\\xi}+\\dfrac{\\dot\\eta^2}{\\eta}\\Bigr)+\\dfrac{m(\\xi+\\eta)\\dot\\xi^2}{8\\xi^2}-\\dfrac m2\\eta\\dot\\varphi^2=Q_\\xi$，$\\dfrac{d}{dt}(m\\xi\\eta\\dot\\varphi)=\\rho F_\\varphi$．　(4) $\\ddot\\xi(0)=F/m$，$\\ddot\\eta(0)=-F/m$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $\\rho=\\sqrt{\\xi\\eta}$ より $\\dot\\rho=\\dfrac{\\dot\\xi\\eta+\\xi\\dot\\eta}{2\\sqrt{\\xi\\eta}}$，$\\dot z=\\tfrac12(\\dot\\xi-\\dot\\eta)$．\n\\[ \\dot\\rho^2+\\dot z^2=\\frac{\\dot\\xi^2\\eta^2+2\\xi\\eta\\dot\\xi\\dot\\eta+\\xi^2\\dot\\eta^2}{4\\xi\\eta}+\\frac{\\dot\\xi^2-2\\dot\\xi\\dot\\eta+\\dot\\eta^2}{4}=\\frac{\\xi+\\eta}{4}\\Bigl(\\frac{\\dot\\xi^2}{\\xi}+\\frac{\\dot\\eta^2}{\\eta}\\Bigr) \\]\n（交差項は打ち消す）．$T=\\frac m2(\\dot\\rho^2+\\dot z^2+\\rho^2\\dot\\varphi^2)$ に代入すればよい．\n\\item 一般化力は $Q_q=\\boldsymbol F\\cdot\\partial\\boldsymbol r/\\partial q$．$\\partial\\boldsymbol r/\\partial\\xi=\\frac{\\partial\\rho}{\\partial\\xi}\\boldsymbol e_\\rho+\\frac{\\partial z}{\\partial\\xi}\\boldsymbol e_z=\\frac12\\sqrt{\\eta/\\xi}\\,\\boldsymbol e_\\rho+\\frac12\\boldsymbol e_z$，$\\partial\\boldsymbol r/\\partial\\eta=\\frac12\\sqrt{\\xi/\\eta}\\,\\boldsymbol e_\\rho-\\frac12\\boldsymbol e_z$，$\\partial\\boldsymbol r/\\partial\\varphi=\\rho\\,\\boldsymbol e_\\varphi$．よって\n\\[ Q_\\xi=\\tfrac12\\bigl(\\sqrt{\\eta/\\xi}\\,F_\\rho+F_z\\bigr),\\quad Q_\\eta=\\tfrac12\\bigl(\\sqrt{\\xi/\\eta}\\,F_\\rho-F_z\\bigr),\\quad Q_\\varphi=\\rho F_\\varphi. \\]\n\\item $\\partial T/\\partial\\dot\\xi=\\frac{m(\\xi+\\eta)\\dot\\xi}{4\\xi}$，$\\partial T/\\partial\\xi=\\frac m8\\bigl(\\frac{\\dot\\xi^2}{\\xi}+\\frac{\\dot\\eta^2}{\\eta}\\bigr)-\\frac{m(\\xi+\\eta)\\dot\\xi^2}{8\\xi^2}+\\frac m2\\eta\\dot\\varphi^2$ から答えの式を得る（$\\eta$ の式は $\\xi\\leftrightarrow\\eta$，$Q_\\xi\\to Q_\\eta$）．$\\varphi$ については $\\partial T/\\partial\\dot\\varphi=m\\xi\\eta\\dot\\varphi=m\\rho^2\\dot\\varphi$，$\\partial T/\\partial\\varphi=0$ なので $\\frac{d}{dt}(m\\rho^2\\dot\\varphi)=\\rho F_\\varphi$．左辺は角運動量の $z$ 成分の時間変化，右辺は力のモーメントの $z$ 成分である．\n\\item $t=0$ では $\\xi=\\eta=\\rho_0$，速度はすべて $0$ なので (3) の速度の2乗の項は消え，$\\frac{m\\cdot2\\rho_0}{4\\rho_0}\\ddot\\xi=Q_\\xi=\\frac F2$，すなわち $\\ddot\\xi(0)=F/m$．同様に $\\ddot\\eta(0)=-F/m$．直接には $\\xi=\\sqrt{\\rho_0^2+z^2}+z$，$z=Ft^2/2m$ で，$\\frac{d^2}{dt^2}\\sqrt{\\rho_0^2+z^2}=\\frac{z\\ddot z+\\dot z^2}{r}-\\frac{(z\\dot z)^2}{r^3}$ は $t=0$ で $0$ だから $\\ddot\\xi(0)=\\ddot z=F/m$，$\\ddot\\eta(0)=-F/m$ で一致する．（実は SymPy 等で確かめると，この運動は全時刻で (3) を満たす．）\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "一般化力は $\\boldsymbol F\\cdot\\partial\\boldsymbol r/\\partial q$ で，曲線座標では $\\partial\\boldsymbol r/\\partial q$ の大きさ（尺度因子）が入る．放物線座標では $\\xi,\\eta$ の力が $F_\\rho$ と $F_z$ の混合になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "一般化座標",
+   "一般化力",
+   "放物線座標",
+   "Lagrange方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-215",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 35,
+  "theme": "長さが変わる振り子と断熱不変量",
+  "topic": "長さが変わる振り子と断熱不変量",
+  "statement": {
+   "tex": "質量 $m$ の質点を糸でつるし，糸を固定点 O の小さな穴に通して上から引き，O から質点までの長さを与えられた関数 $l(t)$ に変える．鉛直面内の運動を考え，糸が鉛直下向きとなす角を $\\varphi$ とする．\n\\begin{enumerate}\n\\item Lagrange の方法で $\\varphi$ の運動方程式を導け．\n\\item 力学的エネルギー $E=\\frac m2(\\dot l^2+l^2\\dot\\varphi^2)-mgl\\cos\\varphi$ の時間変化率が，糸の張力 $S$ のする仕事率 $-S\\dot l$ に等しいことを示し，$S$ を求めよ．\n\\item 微小振動で $l$ の変化が周期に比べて十分ゆっくりなとき，振動のエネルギー $E_{\\rm osc}=\\frac12ml^2\\dot\\varphi^2+\\frac12mgl\\varphi^2$ の1周期平均の変化率を求め，$E_{\\rm osc}/\\omega$（$\\omega=\\sqrt{g/l}$）が一定に保たれることを示せ．\n\\item 長さをゆっくり2倍にすると，角振幅と弧の振幅はそれぞれ何倍になるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $l\\ddot\\varphi+2\\dot l\\dot\\varphi+g\\sin\\varphi=0$．　(2) $S=m(g\\cos\\varphi+l\\dot\\varphi^2-\\ddot l)$，$\\dot E=-S\\dot l$．　(3) $\\langle\\dot E_{\\rm osc}\\rangle=-\\dfrac{\\dot l}{2l}E_{\\rm osc}$，よって $E_{\\rm osc}\\propto l^{-1/2}\\propto\\omega$．　(4) 角振幅 $2^{-3/4}\\approx0.59$ 倍，弧の振幅 $2^{1/4}\\approx1.19$ 倍．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $l(t)$ は与えられた関数なので自由度は $\\varphi$ のみ．$x=l\\sin\\varphi$，$y=l\\cos\\varphi$（$y$ 鉛直下向き）で\n\\[ L=\\tfrac m2(\\dot l^2+l^2\\dot\\varphi^2)+mgl\\cos\\varphi. \\]\n$\\frac{d}{dt}(ml^2\\dot\\varphi)+mgl\\sin\\varphi=0$，すなわち $l\\ddot\\varphi+2\\dot l\\dot\\varphi+g\\sin\\varphi=0$．$L$ が陽に $t$ を含むのでエネルギーは保存しない．\n\\item 動径方向の運動方程式 $m(\\ddot l-l\\dot\\varphi^2)=mg\\cos\\varphi-S$ から $S=m(g\\cos\\varphi+l\\dot\\varphi^2-\\ddot l)$．$E$ を微分し (1) を使うと\n\\[ \\dot E=m\\dot l\\ddot l+ml\\dot l\\dot\\varphi^2+ml^2\\dot\\varphi\\ddot\\varphi-mg\\dot l\\cos\\varphi+mgl\\sin\\varphi\\,\\dot\\varphi=m\\dot l\\ddot l-ml\\dot l\\dot\\varphi^2-mg\\dot l\\cos\\varphi=-S\\dot l. \\]\n糸を引き込む（$\\dot l<0$）と正の仕事が入る．\n\\item 微小振動では $l\\ddot\\varphi=-2\\dot l\\dot\\varphi-g\\varphi$．\n\\[ \\dot E_{\\rm osc}=ml\\dot l\\dot\\varphi^2+ml^2\\dot\\varphi\\ddot\\varphi+\\tfrac12mg\\dot l\\varphi^2+mgl\\varphi\\dot\\varphi=-ml\\dot l\\dot\\varphi^2+\\tfrac12mg\\dot l\\varphi^2. \\]\nゆっくりした変化では1周期の間 $l,\\dot l$ を一定とみなせ，調和振動の平均 $\\langle\\frac12ml^2\\dot\\varphi^2\\rangle=\\langle\\frac12mgl\\varphi^2\\rangle=\\frac12E_{\\rm osc}$ を使うと\n\\[ \\langle\\dot E_{\\rm osc}\\rangle=-\\frac{\\dot l}{l}E_{\\rm osc}+\\frac{\\dot l}{2l}E_{\\rm osc}=-\\frac{\\dot l}{2l}E_{\\rm osc}. \\]\nよって $E_{\\rm osc}\\propto l^{-1/2}$．$\\omega\\propto l^{-1/2}$ なので $E_{\\rm osc}/\\omega$ は一定（断熱不変量）．\n\\item $E_{\\rm osc}=\\frac12mgl\\Phi^2\\propto l^{-1/2}$ より $\\Phi\\propto l^{-3/4}$：$2^{-3/4}=0.595$ 倍．弧の振幅 $l\\Phi\\propto l^{1/4}$：$2^{1/4}=1.19$ 倍．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "時間に依存する拘束では Lagrangian が陽に $t$ を含みエネルギーは保存しないが，ゆっくりした変化では $E_{\\rm osc}/\\omega$ が保存し，振幅は $l^{-3/4}$ に従う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "B",
+   "単振り子",
+   "時間依存拘束",
+   "断熱不変量",
+   "仕事"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-216",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 35,
+  "theme": "ばね支点の振り子：質量ある支点と準位反発",
+  "topic": "ばね支点の振り子：質量ある支点と準位反発",
+  "statement": {
+   "tex": "なめらかな水平レール上を動く質量 $M$ の台が，ばね定数 $k$ のばねで壁につながれている．台の上の点を支点とし，長さ $l$ の軽い糸で質量 $m$ の質点をつるす（運動はレールを含む鉛直面内）．台のつりあいからの変位を $x_0$，糸の鉛直からの角を $\\varphi$ とする．\n\\begin{enumerate}\n\\item Lagrangian を書き，微小振動の運動方程式を求めよ．\n\\item 基準振動の角振動数 $\\lambda$ の満たす方程式を求め，2つの $\\lambda^2$ が常に $g/l$ と $k/M$ の両方を挟むことを示せ．\n\\item $M\\to0$ の極限で $\\lambda$ を求め，ばねの役割を「振り子の長さ」として解釈せよ．\n\\item $M=m$，$k=mg/l$ のとき2つの角振動数の比を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L=\\tfrac M2\\dot x_0^2+\\tfrac m2\\bigl(\\dot x_0^2+2l\\dot x_0\\dot\\varphi\\cos\\varphi+l^2\\dot\\varphi^2\\bigr)+mgl\\cos\\varphi-\\tfrac k2x_0^2$；$(M+m)\\ddot x_0+ml\\ddot\\varphi+kx_0=0$，$\\ddot x_0+l\\ddot\\varphi+g\\varphi=0$．　(2) $Ml\\lambda^4-\\{(M+m)g+kl\\}\\lambda^2+kg=0$；$x=g/l$ で $-mg^2/l<0$，$x=k/M$ で $-mgk/M<0$．　(3) $\\lambda^2=\\dfrac{g}{l+mg/k}$（もう一方は $\\infty$）．　(4) $\\lambda_+/\\lambda_-=(3+\\sqrt5)/2\\approx2.618$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 質点の位置は $(x_0+l\\sin\\varphi,\\ l\\cos\\varphi)$（$y$ 鉛直下向き）．答えの $L$ を得る．2次まで残すと $\\cos\\varphi\\to1$ として\n\\[ (M+m)\\ddot x_0+ml\\ddot\\varphi+kx_0=0,\\qquad ml^2\\ddot\\varphi+ml\\ddot x_0+mgl\\varphi=0. \\]\n\\item $x_0,\\varphi\\propto e^{i\\lambda t}$ とおき行列式を $0$ とすると\n\\[ \\{k-(M+m)\\lambda^2\\}(g-l\\lambda^2)-ml\\lambda^4=0\\iff f(\\lambda^2)\\equiv Ml\\lambda^4-\\{(M+m)g+kl\\}\\lambda^2+kg=0. \\]\n$f(g/l)=\\frac{Mg^2}{l}-\\frac{(M+m)g^2}{l}-kg+kg=-\\frac{mg^2}{l}<0$，$f(k/M)=\\frac{lk^2}{M}-\\frac{(M+m)gk}{M}-\\frac{k^2l}{M}+kg=-\\frac{mgk}{M}<0$．$f$ は下に凸（$Ml>0$）なので，$g/l$ と $k/M$（固定支点の振り子と質点をつけない台の振動数の2乗）はともに2根の間にある．結合により振動数は必ず押し広げられる．\n\\item $M\\to0$ で $f\\to-(mg+kl)\\lambda^2+kg$，$\\lambda^2=\\dfrac{kg}{mg+kl}=\\dfrac{g}{l+mg/k}$．もう一つの根は $\\approx\\{(M+m)g+kl\\}/(Ml)\\to\\infty$ で消える．支点に $\\varphi$ だけ傾いた張力の水平成分 $\\approx mg\\varphi$ がかかり，ばねが $mg\\varphi/k$ だけ縮む．質点の水平変位は $(l+mg/k)\\varphi$ となり，長さ $l+mg/k$ の振り子と同じになる．\n\\item $Ml=ml$，$(M+m)g+kl=3mg$，$kg=mg^2/l$ より $\\lambda^4-3\\frac gl\\lambda^2+\\frac{g^2}{l^2}=0$，$\\lambda_\\pm^2=\\frac{3\\pm\\sqrt5}{2}\\frac gl$．$\\lambda_+^2/\\lambda_-^2=\\bigl(\\frac{3+\\sqrt5}{2}\\bigr)^2$ なので $\\lambda_+/\\lambda_-=\\frac{3+\\sqrt5}{2}=2.618$（黄金比の2乗）．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "支点の質量 $M$ を入れると2自由度になり，振動数は $g/l$ と $k/M$ を必ず挟む．$M\\to0$ では一方のモードが消え，ばねのたわみが実効的な振り子の長さ $mg/k$ を加える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "B",
+   "連成振動",
+   "振り子",
+   "ばね",
+   "極限",
+   "準位反発"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-217",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 35,
+  "theme": "揺れるアトウッド機械の平均つりあい",
+  "topic": "揺れるアトウッド機械の平均つりあい",
+  "statement": {
+   "tex": "長さ一定の軽い糸を，水平に固定したなめらかで細い釘にかける．一端には質量 $m_1$ の質点をつけ，これは鉛直のなめらかな細管の中を上下にのみ動く．他端には質量 $m_2$ の質点をつけ，鉛直面内で自由に振れる．釘から $m_2$ までの糸の長さを $s$，その部分の糸が鉛直下向きとなす角を $\\varphi$ とする．\n\\begin{enumerate}\n\\item Lagrange の運動方程式を求めよ．\n\\item $m_2$ が $s\\approx s_0$ のまま小さな角振幅 $\\varphi_0$ で振動しているとき，1周期平均した $\\ddot s$ が $0$ となる（平均として $s$ がつりあう）質量比 $m_1/m_2$ を $\\varphi_0^2$ の1次まで求めよ．\n\\item この結果を，振れている側の糸の張力の時間平均として解釈せよ．\n\\item $\\varphi_0=0.20\\,\\mathrm{rad}$ のとき $m_1/m_2$ を求めよ．また $m_1=m_2$ のとき $s$ はどちらに動き出すか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(m_1+m_2)\\ddot s=m_2s\\dot\\varphi^2+m_2g\\cos\\varphi-m_1g$，$\\frac{d}{dt}(s^2\\dot\\varphi)+gs\\sin\\varphi=0$．　(2) $m_1/m_2=1+\\varphi_0^2/4$．　(3) 張力の平均が $m_2g(1+\\varphi_0^2/4)$ で，静止時の $m_2g$ より大きい．　(4) $1.01$；$m_1=m_2$ では $s$ が増え $m_2$ 側が下がる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 糸の全長 $l$ として $m_1$ は釘の下 $l-s$．\n\\[ L=\\tfrac12(m_1+m_2)\\dot s^2+\\tfrac12m_2s^2\\dot\\varphi^2+m_1g(l-s)+m_2gs\\cos\\varphi. \\]\n$s$：$(m_1+m_2)\\ddot s-m_2s\\dot\\varphi^2+m_1g-m_2g\\cos\\varphi=0$．$\\varphi$：$\\frac{d}{dt}(m_2s^2\\dot\\varphi)+m_2gs\\sin\\varphi=0$．\n\\item $s\\approx s_0$ では $\\varphi\\approx\\varphi_0\\cos\\omega t$，$\\omega^2=g/s_0$．平均すると $\\langle s\\dot\\varphi^2\\rangle=s_0\\omega^2\\varphi_0^2/2=g\\varphi_0^2/2$，$\\langle\\cos\\varphi\\rangle\\approx1-\\langle\\varphi^2\\rangle/2=1-\\varphi_0^2/4$．よって\n\\[ (m_1+m_2)\\langle\\ddot s\\rangle=m_2g\\Bigl(1+\\frac{\\varphi_0^2}{2}-\\frac{\\varphi_0^2}{4}\\Bigr)-m_1g. \\]\n$0$ となるのは $m_1/m_2=1+\\varphi_0^2/4$．\n\\item $m_1$ 側では $m_1\\ddot y=m_1g-S$ なので，$s$ が平均として静止するには $\\langle S\\rangle=m_1g$．一方 $m_2$ の糸方向の運動方程式から $S=m_2(g\\cos\\varphi+s\\dot\\varphi^2-\\ddot s)$ で，振動による遠心力の寄与 $m_2s\\dot\\varphi^2$ の平均（$+\\varphi_0^2/2$）が，$\\cos\\varphi<1$ による重力成分の減少（$-\\varphi_0^2/4$）に勝つ．振れている物体は「重く」なる．\n\\item $1+0.04/4=1.01$．$m_1=m_2$ では $\\langle\\ddot s\\rangle>0$ なので $s$ が増加し，振れる側が下がっていく（振れ角が小さくなり加速は弱まるが，下がり続ける）．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "振れる質点の糸の張力は平均で $m_2g(1+\\varphi_0^2/4)$ となり，わずかに重いおもりと平均的につりあう（遠心力の平均が重力成分の減少の2倍）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "B",
+   "アトウッド機械",
+   "平均化",
+   "振り子",
+   "張力"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-218",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 35,
+  "theme": "ばね支点の剛体振り子と自由支点の極限",
+  "topic": "ばね支点の剛体振り子と自由支点の極限",
+  "statement": {
+   "tex": "長さ $L$，質量 $m$ の一様な細い棒の一端を支点とし，鉛直面内で振れるようにする．支点は質量の無視できる台に付いており，台はなめらかな水平レール上をばね定数 $k$ のばねに引かれて動く．台のつりあいからの変位を $x_0$，棒が鉛直下向きとなす角を $\\varphi$ とする．\n\\begin{enumerate}\n\\item 微小振動の運動方程式を Lagrange の方法で求めよ．\n\\item $k=0$（支点が自由に水平移動）のとき基準振動を求め，固定支点の場合と比べよ．何が保存しているか．\n\\item 一般の $k$ で角振動数 $\\lambda$ の方程式を求め，$k\\to\\infty$ で固定支点の結果に戻ることを確かめよ．\n\\item $k=mg/L$ のとき $\\lambda^2$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\ddot x_0+\\tfrac L2\\ddot\\varphi+\\tfrac km x_0=0$，$\\tfrac{L^2}{3}\\ddot\\varphi+\\tfrac L2\\ddot x_0+\\tfrac{gL}{2}\\varphi=0$．　(2) $\\lambda=0$ と $\\lambda=\\sqrt{6g/L}$（固定支点 $\\sqrt{3g/2L}$ の2倍）；水平運動量（重心の水平速度）が保存．　(3) $\\dfrac{L^2}{12}\\lambda^4-\\Bigl(\\dfrac{gL}2+\\dfrac{kL^2}{3m}\\Bigr)\\lambda^2+\\dfrac{kgL}{2m}=0$，$k\\to\\infty$ で $\\lambda^2=3g/(2L)$．　(4) $\\lambda^2=(5\\pm\\sqrt{19})\\,g/L$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 支点から重心までの距離 $h=L/2$，支点まわりの慣性モーメント $I=mL^2/3$，重心まわり $I_G=mL^2/12$．重心の位置 $(x_0+h\\sin\\varphi,\\ h\\cos\\varphi)$ を使い\n\\[ \\mathcal L=\\tfrac12\\bigl\\{I_G\\dot\\varphi^2+m(\\dot x_0^2+h^2\\dot\\varphi^2+2h\\dot x_0\\dot\\varphi\\cos\\varphi)\\bigr\\}+mgh\\cos\\varphi-\\tfrac12kx_0^2 \\]\n（台の質量は $0$）．2次まで残して Lagrange の方程式をつくると答えの2式（$x_0$ の式を $m$ で，$\\varphi$ の式を $m$ で割った）を得る．\n\\item $k=0$ では第1式が $\\frac{d}{dt}(\\dot x_0+h\\dot\\varphi)=0$：重心の水平速度が一定（外力に水平成分がない）．$\\ddot x_0=-h\\ddot\\varphi$ を第2式に入れて $(I/m-h^2)\\ddot\\varphi+gh\\varphi=0$，$\\lambda^2=\\frac{mgh}{I_G}=\\frac{gL/2}{L^2/12}=\\frac{6g}{L}$．もう一方は $\\lambda=0$（一様な並進）．重心が水平に動かないので棒は実質的に重心まわりに回り，固定支点の $\\lambda^2=3g/(2L)$ の4倍，振動数は2倍になる．\n\\item $x_0,\\varphi\\propto e^{i\\lambda t}$ で行列式 $=0$：$(gh-l_0^2\\lambda^2)(k/m-\\lambda^2)-h^2\\lambda^4=0$（$l_0^2=I/m=L^2/3$）．\n\\[ (l_0^2-h^2)\\lambda^4-\\Bigl(gh+\\frac km l_0^2\\Bigr)\\lambda^2+\\frac km gh=0\\iff\\frac{L^2}{12}\\lambda^4-\\Bigl(\\frac{gL}{2}+\\frac{kL^2}{3m}\\Bigr)\\lambda^2+\\frac{kgL}{2m}=0. \\]\n$k$ で割って $k\\to\\infty$ とすると $-\\frac{L^2}{3m}\\lambda^2+\\frac{gL}{2m}=0$，$\\lambda^2=\\frac{3g}{2L}$（もう一方の根は $\\infty$）．\n\\item $k/m=g/L$ を代入して $12/L^2$ 倍すると $\\lambda^4-10\\frac gL\\lambda^2+6\\frac{g^2}{L^2}=0$，$\\lambda^2=(5\\pm\\sqrt{19})g/L$，すなわち $\\lambda^2\\approx9.36\\,g/L$ と $0.641\\,g/L$．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "支点が水平に自由なら重心の水平位置が保存し，棒は重心まわりに振動して振動数が固定支点の2倍になる．ばね定数 $k$ はこの2つの極限をつなぐ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "B",
+   "剛体振り子",
+   "連成振動",
+   "運動量保存",
+   "極限"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-219",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 35,
+  "theme": "円輪内の質点：転がりと滑りの比較",
+  "topic": "円輪内の質点：転がりと滑りの比較",
+  "statement": {
+   "tex": "質量 $M$，半径 $a$ の薄い円輪が鉛直面内で水平な床の上に立ち，その内側を質量 $m$ の小球がなめらかに動く（小球と円輪の間に摩擦はない）．小球の位置を，円輪の中心から見た鉛直下向きからの角 $\\varphi$ で表す．\n\\begin{enumerate}\n\\item 円輪が床の上を滑らずに転がる場合，微小振動の角振動数 $\\omega_{\\rm roll}$ を求めよ．\n\\item 床がなめらかで円輪が滑る場合，円輪は回転しないことを示し，微小振動の角振動数 $\\omega_{\\rm slide}$ を求めよ．\n\\item $M=m$ のとき $\\omega_{\\rm roll}/\\omega_{\\rm slide}$ を求めよ．\n\\item 小球を $\\varphi=\\varphi_0$ で静かに放す（$\\varphi_0$ は小さくなくてよい）．(1)，(2) の各場合に，円輪の中心が往復する水平距離を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_{\\rm roll}^2=\\dfrac ga\\Bigl(1+\\dfrac m{2M}\\Bigr)$．　(2) $\\omega_{\\rm slide}^2=\\dfrac ga\\Bigl(1+\\dfrac mM\\Bigr)$．　(3) $\\sqrt{3}/2\\approx0.866$．　(4) 転がり：$\\dfrac{2ma\\sin\\varphi_0}{2M+m}$，滑り：$\\dfrac{2ma\\sin\\varphi_0}{M+m}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 円輪の回転角を $\\theta$ とし，中心の水平座標を $a\\theta$ とする．小球の位置は $(a\\theta+a\\sin\\varphi,\\ a-a\\cos\\varphi)$．円輪の運動エネルギーは接点まわりの回転として $\\frac12(2Ma^2)\\dot\\theta^2$．\n\\[ L=\\frac{a^2}{2}\\bigl\\{(m+2M)\\dot\\theta^2+m\\dot\\varphi^2+2m\\dot\\theta\\dot\\varphi\\cos\\varphi\\bigr\\}-mga(1-\\cos\\varphi). \\]\n$\\theta$ は循環座標で $(m+2M)\\dot\\theta+m\\dot\\varphi\\cos\\varphi=$ 一定（静止から始めれば $0$）．微小振動では $(m+2M)\\ddot\\theta+m\\ddot\\varphi=0$，$\\ddot\\varphi+\\ddot\\theta+\\frac ga\\varphi=0$．$\\ddot\\theta$ を消去して $\\frac{2M}{2M+m}\\ddot\\varphi+\\frac ga\\varphi=0$，$\\omega_{\\rm roll}^2=\\frac ga\\frac{2M+m}{2M}$．\n\\item 小球が円輪に及ぼす力は（なめらかなので）中心を通り，床の垂直抗力も中心を通る鉛直線上にある．重力も中心にかかるから中心まわりのモーメントは $0$ で，初め回転していなければ円輪は回転しない．中心の座標を $X$ として\n\\[ L=\\tfrac M2\\dot X^2+\\tfrac m2\\bigl\\{(\\dot X+a\\dot\\varphi\\cos\\varphi)^2+(a\\dot\\varphi\\sin\\varphi)^2\\bigr\\}-mga(1-\\cos\\varphi). \\]\n$(M+m)\\dot X+ma\\dot\\varphi\\cos\\varphi=$ 一定．微小振動で $(M+m)\\ddot X+ma\\ddot\\varphi=0$，$\\ddot X+a\\ddot\\varphi+g\\varphi=0$ から $\\omega_{\\rm slide}^2=\\frac ga\\frac{M+m}{M}$．\n\\item $\\omega_{\\rm roll}^2/\\omega_{\\rm slide}^2=\\frac{(2M+m)/2M}{(M+m)/M}=\\frac{3/2}{2}=\\frac34$，比 $\\sqrt3/2$．転がる円輪は回転の慣性のため「重く」振る舞い，小球の振動を速める効果が小さい．\n\\item 転がり：$(m+2M)\\theta+m\\sin\\varphi=m\\sin\\varphi_0$ と積分でき，中心の変位 $a\\theta=\\frac{ma}{2M+m}(\\sin\\varphi_0-\\sin\\varphi)$．$\\varphi$ は $\\varphi_0$ と $-\\varphi_0$ の間を往復するので往復距離は $\\frac{2ma\\sin\\varphi_0}{2M+m}$．滑り：$(M+m)X+ma\\sin\\varphi=$ 一定（全体の重心の水平位置が不変）から $\\frac{2ma\\sin\\varphi_0}{M+m}$．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "転がり拘束では円輪の慣性が $M\\to2M$ と実効的に倍になり，振動数・円輪の変位ともに $M\\to2M$ の置き換えで滑りの場合と結ばれる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "C",
+   "転がり拘束",
+   "運動量保存",
+   "連成振動",
+   "剛体"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-220",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 40,
+  "theme": "蝶番でつないだ回転2棒の反転",
+  "topic": "蝶番でつないだ回転2棒の反転",
+  "statement": {
+   "tex": "長さ $2l$，質量 $M$ の等しい一様な2本の棒 AB，AC を端 A で自由に回る蝶番でつなぎ，なめらかな水平面上に置く．各棒の中心まわりの回転半径を $\\kappa$（$\\kappa^2=l^2/3$）とする．角 $\\angle\\mathrm{BAC}$ の半分を $\\alpha$，全体の重心 G から A への向きが固定方向となす角を $\\phi$ とする．初め G は静止し，$\\alpha=\\alpha_0=30^\\circ$，$\\dot\\alpha=0$，全体が $\\dot\\phi=\\omega_0$ で回転していた．\n\\begin{enumerate}\n\\item 運動エネルギーを $\\alpha,\\phi$ とその時間微分で表せ．\n\\item 保存量を2つ挙げよ．\n\\item $\\alpha$ は $\\alpha_0$ と $\\pi-\\alpha_0$ の間を往復する（2本の棒が一直線を通り抜けて反対側に開く）ことを示せ．\n\\item $\\alpha=\\pi/2$（一直線）の瞬間の $\\dot\\phi$ と $\\dot\\alpha$ を $\\omega_0$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T=M\\{(l^2\\cos^2\\alpha+\\kappa^2)\\dot\\alpha^2+(l^2\\sin^2\\alpha+\\kappa^2)\\dot\\phi^2\\}$．　(2) 角運動量 $2M(l^2\\sin^2\\alpha+\\kappa^2)\\dot\\phi$ と運動エネルギー $T$．　(3) 証明（解説参照）．　(4) $\\dot\\phi=\\dfrac{7}{16}\\omega_0$，$\\dot\\alpha=\\pm\\dfrac{3\\sqrt7}{8}\\omega_0\\approx\\pm0.992\\omega_0$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 棒の中心 M，N は G から距離 $l\\sin\\alpha$，GA に垂直な向きにある．その G に対する運動エネルギーは各 $\\frac M2(l^2\\cos^2\\alpha\\,\\dot\\alpha^2+l^2\\sin^2\\alpha\\,\\dot\\phi^2)$．棒の向きは $\\phi\\mp\\alpha$（＋定数）なので回転エネルギーは $\\frac M2\\kappa^2(\\dot\\phi\\mp\\dot\\alpha)^2$，和をとると交差項が消える．G は静止したまま（外力の水平成分なし）なので答えの式を得る．\n\\item $\\phi$ は循環座標で $p_\\phi=2M(l^2\\sin^2\\alpha+\\kappa^2)\\dot\\phi$（G まわりの角運動量）が保存．$L=T$ は時間を陽に含まずエネルギー $T$ も保存．\n\\item $C\\equiv(l^2\\sin^2\\alpha+\\kappa^2)\\dot\\phi$，$A^2\\equiv T/M$ とおくと初期値から $C=(l^2\\sin^2\\alpha_0+\\kappa^2)\\omega_0$，$A^2=(l^2\\sin^2\\alpha_0+\\kappa^2)\\omega_0^2$．エネルギー式から\n\\[ (l^2\\cos^2\\alpha+\\kappa^2)\\dot\\alpha^2=A^2-\\frac{C^2}{l^2\\sin^2\\alpha+\\kappa^2}. \\]\n$\\dot\\alpha=0$ となるのは $l^2\\sin^2\\alpha+\\kappa^2=C^2/A^2=l^2\\sin^2\\alpha_0+\\kappa^2$，すなわち $\\sin\\alpha=\\sin\\alpha_0$：$\\alpha=\\alpha_0,\\ \\pi-\\alpha_0$．その間では右辺 $>0$．$\\alpha_0$ で $\\ddot\\alpha\\propto l^2\\sin\\alpha\\cos\\alpha\\,\\dot\\phi^2>0$ なので棒は開き始め，$\\alpha=\\pi/2$ を通過して $\\pi-\\alpha_0$ まで達し戻ってくる．（$\\alpha>\\pi/2$ は A が G の反対側に来た，逆向きに折れた配置．）\n\\item $\\sin^2\\alpha_0=\\frac14$，$\\kappa^2=\\frac{l^2}{3}$ より $l^2\\sin^2\\alpha_0+\\kappa^2=\\frac7{12}l^2$．$\\alpha=\\pi/2$ で $l^2+\\kappa^2=\\frac43l^2$，$\\dot\\phi=\\frac{7/12}{4/3}\\omega_0=\\frac7{16}\\omega_0$．$\\kappa^2\\dot\\alpha^2=A^2-\\frac{C^2}{l^2+\\kappa^2}=l^2\\omega_0^2\\bigl(\\frac7{12}-\\frac{49}{144}\\cdot\\frac34\\bigr)=\\frac{21}{64}l^2\\omega_0^2$ から $\\dot\\alpha^2=\\frac{63}{64}\\omega_0^2$，$\\dot\\alpha=\\pm\\frac{3\\sqrt7}{8}\\omega_0$．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "回転による遠心効果で蝶番は開き，角運動量とエネルギーの保存から転回点は $\\sin\\alpha=\\sin\\alpha_0$，つまり棒は一直線を越えて鏡像の配置まで反転する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "C",
+   "剛体系",
+   "蝶番",
+   "角運動量保存",
+   "エネルギー保存",
+   "循環座標"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-221",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 35,
+  "theme": "自由な対称剛体の歳差：Euler角とLagrange",
+  "topic": "自由な対称剛体の歳差：Euler角とLagrange",
+  "statement": {
+   "tex": "外力のはたらかない剛体の重心を固定点とし，重心まわりの主慣性モーメントを $A=B\\ne C$（対称軸が第3軸）とする．Euler 角 $(\\theta,\\varphi,\\psi)$ を用い，体固定系の角速度成分が\n\\[ \\omega_1=-\\dot\\varphi\\sin\\theta\\cos\\psi+\\dot\\theta\\sin\\psi,\\quad \\omega_2=\\dot\\varphi\\sin\\theta\\sin\\psi+\\dot\\theta\\cos\\psi,\\quad \\omega_3=\\dot\\varphi\\cos\\theta+\\dot\\psi \\]\nで与えられるとする．\n\\begin{enumerate}\n\\item Lagrangian を Euler 角で表し，循環座標と対応する保存量を挙げよ．\n\\item $\\theta$ 一定の運動が可能であることを示し，そのときの $\\dot\\varphi$，$\\dot\\psi$ を $\\omega_3$ と $\\theta$ で表せ．\n\\item (2) の $\\dot\\psi$ が，Euler の方程式から求めた「体固定系で角速度ベクトルが対称軸のまわりを回る角速度」と一致することを確かめよ．\n\\item 地球を $(C-A)/A=1/305$ の剛体とみなすと，体固定系での自転軸の歳差周期は何日か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L=\\tfrac A2(\\dot\\theta^2+\\dot\\varphi^2\\sin^2\\theta)+\\tfrac C2(\\dot\\varphi\\cos\\theta+\\dot\\psi)^2$；$\\varphi,\\psi$ が循環座標，$p_\\psi=C\\omega_3$，$p_\\varphi=A\\dot\\varphi\\sin^2\\theta+C\\omega_3\\cos\\theta$ が保存．　(2) $\\dot\\varphi=\\dfrac{C\\omega_3}{A\\cos\\theta}$，$\\dot\\psi=\\dfrac{A-C}{A}\\omega_3$．　(3) 一致（解説参照）．　(4) 約305日．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $\\omega_1^2+\\omega_2^2=\\dot\\theta^2+\\dot\\varphi^2\\sin^2\\theta$ なので $T=\\frac A2(\\omega_1^2+\\omega_2^2)+\\frac C2\\omega_3^2$ は答えの形．$L=T$ は $\\varphi,\\psi$ を含まない．$p_\\psi=\\partial L/\\partial\\dot\\psi=C\\omega_3$ より $\\omega_3$ 一定，$p_\\varphi=A\\dot\\varphi\\sin^2\\theta+C\\omega_3\\cos\\theta$ は空間固定軸まわりの角運動量．\n\\item $\\theta$ の方程式は\n\\[ A\\ddot\\theta-A\\dot\\varphi^2\\sin\\theta\\cos\\theta+C\\omega_3\\dot\\varphi\\sin\\theta=0. \\]\n$\\ddot\\theta=0$，$\\sin\\theta\\ne0$ とおくと $\\dot\\varphi(A\\dot\\varphi\\cos\\theta-C\\omega_3)=0$．$\\dot\\varphi\\ne0$ の解は $\\dot\\varphi=\\frac{C\\omega_3}{A\\cos\\theta}$（一定）．$p_\\varphi$ 一定とも矛盾しない．$\\dot\\psi=\\omega_3-\\dot\\varphi\\cos\\theta=\\omega_3-\\frac CA\\omega_3=\\frac{A-C}{A}\\omega_3$．\n\\item Euler の方程式は $A\\dot\\omega_1=(A-C)\\omega_2\\omega_3$，$A\\dot\\omega_2=(C-A)\\omega_3\\omega_1$．$\\Omega=\\frac{C-A}{A}\\omega_3$ とおくと $\\dot\\omega_1=-\\Omega\\omega_2$，$\\dot\\omega_2=\\Omega\\omega_1$ で，$(\\omega_1,\\omega_2)$ は角速度 $\\Omega$ で回る．一方 $\\theta$ 一定のとき $\\omega_1=-\\dot\\varphi\\sin\\theta\\cos\\psi$，$\\omega_2=\\dot\\varphi\\sin\\theta\\sin\\psi$ だから $\\dot\\omega_1=\\dot\\psi\\omega_2$，$\\dot\\omega_2=-\\dot\\psi\\omega_1$．比べると $\\dot\\psi=-\\Omega=\\frac{A-C}{A}\\omega_3$ で (2) と一致する．\n\\item 体固定系の歳差角速度 $|\\Omega|=\\frac{C-A}{A}\\omega_3=\\frac{\\omega_3}{305}$，周期は自転周期（1日）の305倍で約305日（Euler 周期）．（実測の Chandler 周期は約433日で，地球の弾性による．）\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "対称剛体の自由運動は2つの循環座標をもち，$\\theta$ 一定解の $\\dot\\psi$ が Euler 方程式の体固定系歳差 $(C-A)\\omega_3/A$ と一致する．地球では約305日．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "C",
+   "剛体",
+   "Euler角",
+   "Euler方程式",
+   "歳差",
+   "循環座標"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-222",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 30,
+  "theme": "異なるラグランジアンが同じ運動方程式を与える条件",
+  "topic": "異なるラグランジアンが同じ運動方程式を与える条件",
+  "statement": {
+   "tex": "$L=\\frac1{12}m^2\\dot x^4+m\\dot x^2V-V^2$ とする．\n\\begin{enumerate}\n\\item オイラー＝ラグランジュ方程式が $(m\\dot x^2+2V)(m\\ddot x+V')=0$ に因数分解されることを示せ．\n\\item 通常のラグランジアンと同じ運動を与えない軌道はどれか．エネルギーで答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) SymPy で確認　(2) $m\\dot x^2+2V=2E=0$，すなわちエネルギー $0$ の軌道"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $E\\neq0$ ではニュートンの方程式と同値．"
+   }
+  ],
+  "idea": {
+   "tex": "同じ運動を与えるラグランジアンは一意ではないが，例外がありうる．原題の確認を，因数分解と例外の特定にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラグランジアンの非一意性",
+   "運動方程式",
+   "エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-223",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 30,
+  "theme": "回転する枠の辺上のばねつきビーズ：安定なつり合いの条件",
+  "topic": "回転する枠の辺上のばねつきビーズ：安定なつり合いの条件",
+  "statement": {
+   "tex": "一辺 $2a$ の正方形の枠が頂点 A を通る鉛直軸のまわりに $\\omega$ で回る．辺 BC 上のビーズ（質量 $m$）が中点からの変位 $\\eta$ をもち，B と C に自然長 $a$，ばね定数 $k$ のばねでつながる．\n\\begin{enumerate}\n\\item ラグランジアンが $L=\\frac12m\\dot\\eta^2+\\frac12m\\omega^2(a+\\eta)^2-k\\eta^2$ となることを示せ（定数・全微分を除く）．\n\\item つり合いの位置と，安定で辺上にある条件を求めよ．\n\\item 微小振動の角振動数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 軸からの距離 $r^2=4a^2+(a+\\eta)^2$，交差項は全微分　(2) $\\eta_0=\\dfrac{m\\omega^2a}{2k-m\\omega^2}$；$m\\omega^2<k$　(3) $\\sqrt{\\dfrac{2k}m-\\omega^2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 安定には $2k>m\\omega^2$，さらに $\\eta_0<a$ から $m\\omega^2<k$．"
+   }
+  ],
+  "idea": {
+   "tex": "遠心力とばねの力のつり合いが回転速度の上限を与える．原題の定性的な記述を，定量的な条件にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) sqrt(2k/m-ω^2)"
+  },
+  "methods": [],
+  "tags": [
+   "回転座標",
+   "遠心力",
+   "つり合い",
+   "微小振動"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-224",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 35,
+  "theme": "球形の椀の中の粒子：円軌道とそのまわりの微小振動の振動数",
+  "topic": "球形の椀の中の粒子：円軌道とそのまわりの微小振動の振動数",
+  "statement": {
+   "tex": "$L=\\frac12ma^2\\dot\\theta^2+\\frac12ma^2\\sin^2\\theta\\,\\dot\\phi^2+mga\\cos\\theta$ とする．\n\\begin{enumerate}\n\\item 2つの保存量を挙げよ．\n\\item 角度 $\\theta_0$ の円軌道の $\\dot\\phi$ を求めよ．\n\\item 円軌道のまわりの $\\theta$ の微小振動の角振動数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p_\\phi=ma^2\\sin^2\\theta\\dot\\phi$ とエネルギー　(2) $\\dot\\phi^2=\\dfrac g{a\\cos\\theta_0}$　(3) $\\omega^2=\\dfrac g{a\\cos\\theta_0}(1+3\\cos^2\\theta_0)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) 有効ポテンシャル $\\frac{p_\\phi^2}{2ma^2\\sin^2\\theta}-mga\\cos\\theta$ の2階微分を $ma^2$ で割る（SymPy で確認）．"
+   }
+  ],
+  "idea": {
+   "tex": "有効ポテンシャルで円軌道の安定性と振動数が求まる．原題の保存量とハミルトニアンの先を計算させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "保存量",
+   "有効ポテンシャル",
+   "円軌道",
+   "微小振動"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-225",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 3,
+  "minutes": 30,
+  "theme": "トーラス上の自由運動：c = 2, a = 1 で外側の赤道から内側に届く条件 ψ > 70.5°",
+  "topic": "トーラス上の自由運動：c = 2, a = 1 で外側の赤道から内側に届く条件 ψ > 70.5°",
+  "statement": {
+   "tex": "トーラス $x=(c+a\\cos v)\\cos u$，$y=(c+a\\cos v)\\sin u$，$z=a\\sin v$ 上を速さ $s$ で自由に動く粒子を考える．\n\\begin{enumerate}\n\\item 保存量 $h=(c+a\\cos v)^2\\dot u$ と $v$ の1次元の運動方程式を求めよ．\n\\item 外側の赤道（$v=0$）から $u$ 方向と角 $\\psi$ をなして出発した粒子が内側の赤道（$v=\\pi$）に届く条件を求めよ．\n\\item $c=2$，$a=1$ の値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $a^2\\dot v^2+\\frac{h^2}{(c+a\\cos v)^2}=s^2$　(2) $\\cos\\psi<\\frac{c-a}{c+a}$　(3) $\\psi>70.5^\\circ$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $h=s(c+a)\\cos\\psi$，$v=\\pi$ で $\\frac{h}{c-a}<s$．"
+   }
+  ],
+  "idea": {
+   "tex": "保存量と有効ポテンシャルで軌道を分類する．原題の到達時間の代わりに，到達の条件を求めさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "束縛運動",
+   "保存量",
+   "有効ポテンシャル",
+   "測地線"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "AM-01-012",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -8070,6 +11485,59 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-01-226",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-17",
+  "level": 4,
+  "minutes": 35,
+  "theme": "単極子による散乱：円錐上の運動と偏向角",
+  "topic": "単極子による散乱：円錐上の運動と偏向角",
+  "statement": {
+   "tex": "原点に固定された磁気単極子のつくる磁場 $\\boldsymbol B=g\\,\\boldsymbol x/r^3$ の中を，質量 $m$，電荷 $e$ の粒子が運動する（ガウス単位系，運動方程式 $m\\ddot{\\boldsymbol x}=\\dfrac ec\\dot{\\boldsymbol x}\\times\\boldsymbol B$）．$s=eg/c$ とおく．粒子は無限遠から速さ $v$，衝突パラメータ $b$ で入射する．\n\\begin{enumerate}\n\\item $\\boldsymbol J=m\\,\\boldsymbol x\\times\\dot{\\boldsymbol x}-s\\,\\hat{\\boldsymbol x}$ が保存することを示し，$|\\boldsymbol J|$ を $m,v,b,s$ で表せ．また $\\boldsymbol J\\cdot\\hat{\\boldsymbol x}$ が一定であることから，粒子は $\\boldsymbol J$ を軸とする円錐面上を動くことを示し，その半頂角 $\\alpha$（軸と母線のなす角，$0<\\alpha<\\pi/2$）について $\\sin\\alpha$ を求めよ．\n\\item 原点への最接近距離を求めよ．\n\\item 入射から無限遠へ去るまでに，粒子の位置ベクトルが $\\boldsymbol J$ 軸のまわりに回る全方位角 $\\Delta\\varphi$ を求めよ．$s\\to0$ と $s\\to\\infty$ でどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $|\\boldsymbol J|=\\sqrt{(mvb)^2+s^2}$，$\\boldsymbol J\\cdot\\hat{\\boldsymbol x}=-s$，$\\sin\\alpha=\\dfrac{mvb}{\\sqrt{(mvb)^2+s^2}}$．　(2) $b$．　(3) $\\Delta\\varphi=\\dfrac{\\pi}{\\sin\\alpha}=\\pi\\sqrt{1+\\left(\\dfrac{s}{mvb}\\right)^2}$；$s\\to0$ で $\\pi$（直進），$s\\to\\infty$ で発散（軸のまわりを何周もする）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{d}{dt}(m\\boldsymbol x\\times\\dot{\\boldsymbol x})=\\boldsymbol x\\times m\\ddot{\\boldsymbol x}=\\dfrac{s}{r^3}\\boldsymbol x\\times(\\dot{\\boldsymbol x}\\times\\boldsymbol x)=\\dfrac{s}{r^3}\\left[r^2\\dot{\\boldsymbol x}-(\\boldsymbol x\\cdot\\dot{\\boldsymbol x})\\boldsymbol x\\right]=s\\dfrac{d\\hat{\\boldsymbol x}}{dt}$．よって $\\dot{\\boldsymbol J}=0$．$\\boldsymbol x\\times\\dot{\\boldsymbol x}\\perp\\hat{\\boldsymbol x}$ なので $|\\boldsymbol J|^2=m^2|\\boldsymbol x\\times\\dot{\\boldsymbol x}|^2+s^2$．磁気力は仕事をせず速さ $v$ は一定，無限遠で $|\\boldsymbol x\\times\\dot{\\boldsymbol x}|=bv$ なので $|\\boldsymbol J|=\\sqrt{(mvb)^2+s^2}$．また $\\boldsymbol J\\cdot\\hat{\\boldsymbol x}=-s$ は一定なので，$\\hat{\\boldsymbol x}$ と $\\boldsymbol J$ のなす角 $\\theta$ は $\\cos\\theta=-s/|\\boldsymbol J|$ で一定．粒子は $-\\boldsymbol J$ 方向を軸とする円錐上にあり，半頂角は $\\alpha=\\pi-\\theta$，$\\sin\\alpha=\\sin\\theta=\\dfrac{mvb}{|\\boldsymbol J|}$．\n(2) $|\\boldsymbol x\\times\\dot{\\boldsymbol x}|=bv$ が一定（$|\\boldsymbol J|$ と $s$ が一定だから）．最接近点では $\\dot{\\boldsymbol x}\\perp\\boldsymbol x$ なので $r_{\\min}v=bv$，すなわち $r_{\\min}=b$．\n(3) 力 $\\propto\\dot{\\boldsymbol x}\\times\\boldsymbol x$ は円錐面に垂直（面の法線方向）で，面内の加速度成分はない．よって粒子は円錐面上の測地線を一定の速さで動く．円錐を切り開くと頂角 $2\\pi\\sin\\alpha$ の扇形になり，測地線は直線である．無限遠から来て無限遠へ去る直線は扇形の中心から見て角度 $\\pi$ を張る．扇形上の角 $\\psi$ と軸まわりの方位角 $\\varphi$ は $\\psi=\\varphi\\sin\\alpha$ で対応するので\n\\[ \\Delta\\varphi=\\frac{\\pi}{\\sin\\alpha}=\\pi\\sqrt{1+\\frac{s^2}{(mvb)^2}}. \\]\n$s\\to0$ で $\\alpha\\to\\pi/2$（円錐が平面），$\\Delta\\varphi\\to\\pi$ で直進に一致．$s\\to\\infty$ で円錐が細くなり $\\Delta\\varphi\\to\\infty$．"
+   }
+  ],
+  "idea": {
+   "tex": "単極子の場では力学的角運動量でなく J が保存し，運動は円錐面上の測地線になる．円錐を展開すれば偏向の全方位角が初等的に求まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) b\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "磁気単極子",
+   "保存量",
+   "角運動量",
+   "円錐",
+   "測地線",
+   "散乱"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
    "origin": "derived",
    "rights": "unverified"
   },

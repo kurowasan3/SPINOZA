@@ -452,6 +452,110 @@
   }
  },
  {
+  "id": "QF-02-016",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-113",
+  "level": 2,
+  "minutes": 20,
+  "theme": "カシミール力による電子模型の検討",
+  "topic": "カシミール力による電子模型の検討",
+  "statement": {
+   "tex": "電子を，一辺 $L$ の正方形の導体板2枚が間隔 $a$ で平行に向かい合ったものとみなし，各板に同符号の電荷 $e/2$ が一様に分布しているとする（ガウス単位，$L\\gg a$ を仮定して端の効果は無視）．板間には引力のカシミール力 $F_C=\\dfrac{\\pi^2\\hbar c}{240a^4}L^2$ が，電荷間には斥力の静電力が働く．\n\\begin{enumerate}\n\\item 静電斥力 $F_E$ を求め，$F_C=F_E$ のつり合いから微細構造定数 $\\alpha=e^2/\\hbar c$ を $L/a$ で表せ．$L=a$ の場合の値と，$\\alpha=1/137.036$ を再現する $L/a$ を求めよ．\n\\item 電子を半径 $a$ の導体球殻とみなし，カシミールエネルギーが仮に $E_C=-C\\hbar c/a$（$C>0$）であったとする．静電エネルギー $e^2/2a$ との和が $a$ に依存しない条件から $\\alpha$ を $C$ で表せ．実際の計算では球殻のカシミールエネルギーは $E_C=+0.0462\\,\\hbar c/a$ であることが知られている．この模型がどうなるか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $F_E=\\dfrac{\\pi e^2}{2L^2}$，$\\alpha=\\dfrac{\\pi}{120}\\left(\\dfrac La\\right)^4$；$L=a$ で $\\alpha=\\pi/120\\approx0.0262$（$1/\\alpha\\approx38$），$\\alpha=1/137$ には $L/a\\approx0.727$（$L\\gg a$ の仮定と矛盾）\n(2) $\\alpha=2C$；実際は $E_C>0$（斥力）なので静電斥力とつり合わず，模型は成立しない（仮に $C=0.0462$ なら $\\alpha\\approx0.092$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 一様な面電荷 $\\sigma=q/L^2$ の板が作る電場は $2\\pi\\sigma$（ガウス単位）．もう一方の板の電荷 $q$ に働く力は $F_E=2\\pi q^2/L^2$，$q=e/2$ で $F_E=\\pi e^2/(2L^2)$．つり合い\n\\[ \\frac{\\pi^2\\hbar cL^2}{240a^4}=\\frac{\\pi e^2}{2L^2}\\ \\Rightarrow\\ \\alpha=\\frac{e^2}{\\hbar c}=\\frac{\\pi}{120}\\left(\\frac La\\right)^4. \\]\n$L=a$ では $\\alpha=\\pi/120=0.0262$，$1/\\alpha=38.2$ で，実際の $1/137$ と桁は合うが約 3.6 倍大きい．$\\alpha=1/137.036$ には $(L/a)^4=120/(137.036\\pi)=0.279$，$L/a=0.727$．これは $L<a$ で平行板近似の前提 $L\\gg a$ と矛盾するため，この模型では矛盾なく $\\alpha$ を再現できない．\n注目すべき点は，両方の力が同じ $a$ 依存性を持つ（平行板の静電力は $a$ によらず，$F_C\\propto a^{-4}$ だが $L/a$ を固定したスケーリングでは両者とも $L^{-2}$）ため，つり合いが「サイズ」ではなく無次元数 $\\alpha$ を決めることである．\n\n(2) $E=e^2/2a-C\\hbar c/a=(\\hbar c/a)(\\alpha/2-C)$．全エネルギーが $a$ によらない（力がつり合う）のは $\\alpha=2C$ のとき．ボイヤーの計算では球殻のカシミールエネルギーは正（$E_C=+0.0462\\,\\hbar c/a$，すなわち $C=-0.0462<0$ で外向きの圧力）であり，静電斥力と同じ向きに働くので，つり合いの解は存在しない．仮に符号が負だったとしても $\\alpha=0.092$（$1/\\alpha\\approx10.8$）となり実際の値とは合わない．"
+   }
+  ],
+  "idea": {
+   "tex": "カシミール力と静電力はともにサイズの同じべきでスケールするため，つり合いは無次元数αを決める．球殻では符号が逆で模型は破綻する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "カシミール効果",
+   "微細構造定数",
+   "電子模型",
+   "ボイヤー",
+   "平行板"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-02-017",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-113",
+  "level": 2,
+  "minutes": 20,
+  "theme": "カシミール力で電子を支える模型",
+  "topic": "カシミール力で電子を支える模型",
+  "statement": {
+   "tex": "電子を，一辺 $a$ の正方形の導体板 2 枚を間隔 $a$ で平行に置いたものとみなし，電子の電荷 $e$ を 2 枚の板に $fe$ と $(1-f)e$（$0<f<1$）に分けて持たせる模型を考える．板間に働く力は，平行平板間のカシミール引力（単位面積あたり $\\frac{\\pi^2\\hbar c}{240a^4}$）と，一様に帯電した無限平面とみなしたときのクーロン斥力とし，端の効果は無視する（ガウス単位）．\n\\begin{enumerate}\n\\item 力の釣り合いから微細構造定数 $\\alpha=e^2/\\hbar c$ を $f$ で表し，$f=1/2$ での値を求めよ．\n\\item 釣り合いの条件が板の大きさ $a$ に依らないことを示し，この模型が電子の大きさについて何も決められない理由を説明せよ．\n\\item $f$ を変えて実際の $\\alpha\\approx1/137$ を再現できるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\alpha=\\dfrac{\\pi}{480f(1-f)}$；$f=1/2$ で $\\alpha=\\pi/120\\approx1/38.2$．\n(2) 両方の力が $a^{-2}$ に比例するため（解説参照）．\n(3) できない．$f(1-f)=137\\pi/480\\approx0.90>1/4$ が必要で不可能．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} 面電荷 $\\sigma_1=fe/a^2$ の無限平面が作る場は $2\\pi\\sigma_1$ で，もう一方の板（電荷 $(1-f)e$）に働く斥力は\n\\[ F_C=2\\pi\\frac{fe}{a^2}(1-f)e=\\frac{2\\pi f(1-f)e^2}{a^2}. \\]\nカシミール引力は $F_{\\rm Cas}=\\frac{\\pi^2\\hbar c}{240a^4}\\cdot a^2=\\frac{\\pi^2\\hbar c}{240a^2}$．$F_C=F_{\\rm Cas}$ より\n\\[ \\frac{e^2}{\\hbar c}=\\frac{\\pi}{480f(1-f)}. \\]\n$f=1/2$ で $\\pi/120=0.0262\\approx1/38.2$．\\\\\n\\textbf{(2)} カシミール力は $\\hbar c$ と長さ $a$ だけから作られ，次元解析から力は $\\hbar c/a^2$ に比例する．クーロン力も $e^2/a^2$．$e^2$ と $\\hbar c$ が同じ次元（エネルギー×長さ）なので両者の比は無次元数で，$a$ は落ちる．したがって釣り合いは $a$ によらず成り立つ（または成り立たない）中立的なもので，大きさは決まらず，安定性も議論できない．\\\\\n\\textbf{(3)} $\\alpha=1/137.036$ には $f(1-f)=\\frac{137.036\\pi}{480}\\approx0.897$ が必要だが，$f(1-f)\\le1/4$ なので不可能．模型の $\\alpha$ は最小でも $\\pi/120$ で実際の約 3.6 倍である．つまり実際の電荷ではクーロン斥力がカシミール引力より弱すぎ，模型は板を潰す方向に崩れる．"
+   }
+  ],
+  "idea": {
+   "tex": "カシミール力とクーロン力はともに 1/a² に比例するので比は無次元数だけで決まり，電荷配分を変えても模型の α は π/120 より小さくならない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "カシミール効果",
+   "微細構造定数",
+   "次元解析",
+   "電子模型",
+   "零点エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "QF-02-010",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -605,6 +709,1200 @@
   }
  },
  {
+  "id": "QF-02-018",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-113",
+  "level": 3,
+  "minutes": 25,
+  "theme": "運動量項を加えたハミルトニアンの分散",
+  "topic": "運動量項を加えたハミルトニアンの分散",
+  "statement": {
+   "tex": "実スカラー場 $\\phi(\\boldsymbol x)$ と共役運動量 $\\pi(\\boldsymbol x)$ が同時刻交換関係 $[\\phi(\\boldsymbol x),\\pi(\\boldsymbol y)]=i\\delta^{(3)}(\\boldsymbol x-\\boldsymbol y)$ を満たすとし，ハミルトニアンを\n\\[ H=\\int d^3x\\left[\\frac12\\pi^2+\\frac12(\\nabla\\phi)^2+\\frac12m^2\\phi^2+v\\,\\pi\\,\\partial_z\\phi\\right]\\qquad(v\\ \\text{は実定数}) \\]\nとする．\n\\begin{enumerate}\n\\item Heisenberg 方程式 $\\dot\\phi=i[H,\\phi]$，$\\dot\\pi=i[H,\\pi]$ を計算し，$\\phi$ が満たす2階の方程式を導け．\n\\item 平面波 $e^{-i\\omega t+i\\boldsymbol k\\cdot\\boldsymbol x}$ に対する正振動数解の分散関係 $\\omega(\\boldsymbol k)$ を求め，$0<v<1$ のとき 1 粒子励起エネルギーの最小値とそれを与える $k_z$ を求めよ．\n\\item $|v|>1$ のときに何が起こるか述べ，この $H$ が自由場のハミルトニアン $H_0$ と運動量 $P_z=-\\int d^3x\\,\\pi\\partial_z\\phi$ でどう書けるかに基づいて結果を解釈せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dot\\phi=\\pi+v\\partial_z\\phi$，$\\dot\\pi=\\nabla^2\\phi-m^2\\phi+v\\partial_z\\pi$，よって $(\\partial_t-v\\partial_z)^2\\phi=(\\nabla^2-m^2)\\phi$．\n(2) $\\omega=\\sqrt{\\boldsymbol k^2+m^2}-vk_z$．最小値 $m\\sqrt{1-v^2}$（$k_z=mv/\\sqrt{1-v^2}$，$k_x=k_y=0$）．\n(3) $H=H_0-vP_z$．$|v|>1$ では $k_z\\to\\infty$ で $\\omega\\to-\\infty$ となりエネルギーが下に有界でない（真空が不安定）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $[\\tfrac12\\int\\pi^2,\\phi(\\boldsymbol x)]=-i\\pi(\\boldsymbol x)$，また\n$[\\int v\\pi\\partial_z\\phi,\\phi(\\boldsymbol x)]=v\\int d^3y\\,[\\pi(\\boldsymbol y),\\phi(\\boldsymbol x)]\\partial_z\\phi(\\boldsymbol y)=-iv\\partial_z\\phi(\\boldsymbol x)$．よって $\\dot\\phi=i[H,\\phi]=\\pi+v\\partial_z\\phi$．\n同様に，通常の項から $\\nabla^2\\phi-m^2\\phi$ が出て，追加項は\n$[\\int v\\pi\\partial_z\\phi,\\pi(\\boldsymbol x)]=v\\int d^3y\\,\\pi(\\boldsymbol y)\\partial_{z_y}(i\\delta^{(3)}(\\boldsymbol y-\\boldsymbol x))=-iv\\partial_z\\pi(\\boldsymbol x)$（部分積分）．したがって $\\dot\\pi=\\nabla^2\\phi-m^2\\phi+v\\partial_z\\pi$．\n2式は $(\\partial_t-v\\partial_z)\\phi=\\pi$，$(\\partial_t-v\\partial_z)\\pi=(\\nabla^2-m^2)\\phi$ と書けるので\n\\[ (\\partial_t-v\\partial_z)^2\\phi=(\\nabla^2-m^2)\\phi. \\]\n\n(2) 平面波を代入すると $-(\\omega+vk_z)^2=-(\\boldsymbol k^2+m^2)$，正振動数の枝は $\\omega=E_k-vk_z$（$E_k=\\sqrt{\\boldsymbol k^2+m^2}$）．\n$k_x=k_y=0$ で最小となり，$\\partial\\omega/\\partial k_z=k_z/E_k-v=0$ から $k_z=vE_k$，すなわち $k_z=mv/\\sqrt{1-v^2}$，$E_k=m/\\sqrt{1-v^2}$．\n最小値は $E_k(1-v^2)=m\\sqrt{1-v^2}$．\n\n(3) $H_0=\\int[\\frac12\\pi^2+\\frac12(\\nabla\\phi)^2+\\frac12m^2\\phi^2]$，$P_z=-\\int\\pi\\partial_z\\phi$ とすれば $H=H_0-vP_z$．\nこれは $z$ 方向に速度 $v$ で動く観測者の時間並進生成子（$t'=t$，$z'=z-vt$ に沿った発展）に相当し，各モードのエネルギーが $E_k-vk_z$ にずれる．\n$|v|<1$ なら $E_k>|k_z|$ より常に正だが，$|v|>1$ だと $k_z\\to+\\infty$ で $\\omega\\approx(1-v)k_z\\to-\\infty$ となり，粒子をつくるほどエネルギーが下がる．\n物理的には「光速を超えて動く系」で測ったエネルギーに相当し，Lorentz 不変な理論では許されない（Cherenkov 的不安定性）．"
+   }
+  ],
+  "idea": {
+   "tex": "運動量演算子を足したハミルトニアンは各モードのエネルギーを $-v k_z$ だけずらし，$|v|<1$ でのみ下に有界になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Heisenberg方程式",
+   "Klein-Gordon方程式",
+   "分散関係",
+   "運動量演算子",
+   "真空の安定性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-02-019",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-113",
+  "level": 3,
+  "minutes": 25,
+  "theme": "スカラー粒子の角運動量固有状態",
+  "topic": "スカラー粒子の角運動量固有状態",
+  "statement": {
+   "tex": "質量 $m$ の自由実スカラー場の全角運動量演算子は，正規順序をとると\n\\[ \\boldsymbol J=-i\\int\\frac{d^3p}{(2\\pi)^3}\\,a^\\dagger_{\\boldsymbol p}\\,(\\boldsymbol p\\times\\nabla_{\\boldsymbol p})\\,a_{\\boldsymbol p} \\]\nと書ける（$[a_{\\boldsymbol p},a^\\dagger_{\\boldsymbol q}]=(2\\pi)^3\\delta^{(3)}(\\boldsymbol p-\\boldsymbol q)$）．滑らかな関数 $f$ に対し1粒子状態 $|f\\rangle=\\int\\frac{d^3p}{(2\\pi)^3}f(\\boldsymbol p)a^\\dagger_{\\boldsymbol p}|0\\rangle$ を考える．\n\\begin{enumerate}\n\\item $\\boldsymbol J|f\\rangle=|\\boldsymbol Lf\\rangle$，$\\boldsymbol L=-i\\boldsymbol p\\times\\nabla_{\\boldsymbol p}$ を示せ．\n\\item $g$ を $|\\boldsymbol p|$ のみの関数として，$f_1=g\\,(p_x+ip_y)$，$f_2=g\\,(p_x+ip_y)^2$，$f_3=g\\,(p_x^2+p_y^2-2p_z^2)$ の $J_z$ と $\\boldsymbol J^2$ の固有値を求めよ．また $|f_1\\rangle$ の運動量期待値を求めよ．\n\\item 1粒子状態の $J_z$ 固有値は整数に限られることを示せ．$J_z=1$ の状態が存在するにもかかわらず，この粒子のスピンが 0 と言える理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $f_1$：$J_z=1$，$\\boldsymbol J^2=2$．$f_2$：$J_z=2$，$\\boldsymbol J^2=6$．$f_3$：$J_z=0$，$\\boldsymbol J^2=6$．$\\langle\\boldsymbol P\\rangle_{f_1}=0$．\n(3) $\\boldsymbol L$ は運動量空間の方位角 $\\varphi$ について $L_z=-i\\partial_\\varphi$ で，一価性から $e^{in\\varphi}$（$n\\in\\mathbb Z$）．静止した粒子（$f$ が等方的に $\\boldsymbol p=0$ に集中）では $\\boldsymbol J=0$ だからスピン 0．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $J^i=-i\\epsilon^{ijk}\\int\\frac{d^3p}{(2\\pi)^3}a^\\dagger_{\\boldsymbol p}p^j\\partial_{p^k}a_{\\boldsymbol p}$ を $|f\\rangle$ に作用させる．$a_{\\boldsymbol p}|f\\rangle=\\int\\frac{d^3q}{(2\\pi)^3}f(\\boldsymbol q)(2\\pi)^3\\delta^{(3)}(\\boldsymbol p-\\boldsymbol q)|0\\rangle=f(\\boldsymbol p)|0\\rangle$ なので，$\\partial_{p^k}a_{\\boldsymbol p}|f\\rangle=\\partial_{p^k}f(\\boldsymbol p)|0\\rangle$．したがって\n\\[ J^i|f\\rangle=\\int\\frac{d^3p}{(2\\pi)^3}a^\\dagger_{\\boldsymbol p}\\,(-i\\epsilon^{ijk}p^j\\partial_{p^k}f(\\boldsymbol p))|0\\rangle=|L^if\\rangle. \\]\nすなわち1粒子波動関数への作用は $\\boldsymbol L=-i\\boldsymbol p\\times\\nabla_{\\boldsymbol p}$．これは位置表示の $-i\\boldsymbol x\\times\\nabla$ と運動量表示で同じ形をとる軌道角運動量である．\n\n(2) $\\boldsymbol L$ は $|\\boldsymbol p|$ の関数に作用しないので $g$ は素通りし，角度部分だけが効く．\n$p_x+ip_y\\propto\\sin\\theta e^{i\\varphi}\\propto Y_{1,1}$，$(p_x+ip_y)^2\\propto Y_{2,2}$，$p_x^2+p_y^2-2p_z^2\\propto(1-3\\cos^2\\theta)\\propto Y_{2,0}$．\nよって $f_1$：$(J_z,\\boldsymbol J^2)=(1,2)$，$f_2$：$(2,6)$，$f_3$：$(0,6)$．\n運動量期待値は $\\langle\\boldsymbol P\\rangle\\propto\\int\\frac{d^3p}{(2\\pi)^3}\\boldsymbol p|g|^2(p_x^2+p_y^2)$ で被積分関数が $\\boldsymbol p\\to-\\boldsymbol p$ に奇なので $0$．\n\n(3) 極座標で $L_z=-i\\partial_\\varphi$．固有関数は $e^{im\\varphi}$ で，$f$ が運動量空間で一価であるためには $m\\in\\mathbb Z$．よって半整数は現れない．\n$J_z=1$ の状態 $|f_1\\rangle$ は，さまざまな方向の運動量をもつ平面波の重ね合わせであり，角運動量はすべて軌道部分である．\nスピンは静止系での角運動量であり，$\\boldsymbol p=0$ に集中した波束は（等方的な $g$ の極限として）$\\boldsymbol Lf=0$ を満たし，$J=0$ しか取らない．Dirac 場では同じ構成でスピン行列の項が加わり $\\pm\\frac12$ が残るのと対照的である．"
+   }
+  ],
+  "idea": {
+   "tex": "運動量空間の1粒子波動関数に作用する角運動量は軌道角運動量のみで，静止極限で 0 になることがスピン 0 の意味である．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "角運動量",
+   "Noetherカレント",
+   "球面調和関数",
+   "スピン",
+   "1粒子状態"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-02-020",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-113",
+  "level": 3,
+  "minutes": 35,
+  "theme": "共振器モードの真空揺らぎと場の非可換性",
+  "topic": "共振器モードの真空揺らぎと場の非可換性",
+  "statement": {
+   "tex": "長さ $L$，断面積 $S$（体積 $V=LS$）の共振器内の単一モード\n\\[ E_x(z,t)=A\\,\\omega\\,q(t)\\sin kz,\\qquad cB_y(z,t)=A\\,p(t)\\cos kz,\\qquad A=\\sqrt{\\frac{2}{\\varepsilon_0V}},\\ \\omega=ck,\\ k=\\frac{n\\pi}L \\]\nを考える．\n\\begin{enumerate}\n\\item 真空中のマクスウェル方程式から $\\dot q=p$，$\\dot p=-\\omega^2q$ を導き，場のエネルギー $\\int_V\\frac{\\varepsilon_0}2(E^2+c^2B^2)dV$ が $\\frac12(p^2+\\omega^2q^2)$ となることを示せ．\n\\item $[\\hat q,\\hat p]=i\\hbar$ で量子化する．数状態 $|N\\rangle$ における $\\langle\\hat E_x(z)\\rangle$，$\\langle\\hat E_x^2(z)\\rangle$，$\\langle c^2\\hat B_y^2(z)\\rangle$ を求め，エネルギー密度の空間分布について述べよ．\n\\item 同時刻交換子 $[\\hat E_x(z),\\hat B_y(z')]$ を求めよ．電場と磁場を同時に任意の精度で測れないのはどの点の組か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $\\langle E_x\\rangle=0$，$\\langle E_x^2\\rangle=\\frac{2\\hbar\\omega}{\\varepsilon_0V}(N+\\tfrac12)\\sin^2kz$，$\\langle c^2B_y^2\\rangle=\\frac{2\\hbar\\omega}{\\varepsilon_0V}(N+\\tfrac12)\\cos^2kz$；和は一様．　(3) $\\frac{2i\\hbar\\omega}{\\varepsilon_0Vc}\\sin kz\\cos kz'$；$\\sin kz\\cos kz'\\ne0$ の組．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\nabla\\times\\boldsymbol E=-\\partial_t\\boldsymbol B$ の $y$ 成分：$\\partial_zE_x=Ak\\omega q\\cos kz=-\\frac Ac\\dot p\\cos kz$ より $\\dot p=-ck\\omega q=-\\omega^2q$．$\\nabla\\times\\boldsymbol B=c^{-2}\\partial_t\\boldsymbol E$ の $x$ 成分：$-\\partial_zB_y=\\frac Ac kp\\sin kz=\\frac{A\\omega}{c^2}\\dot q\\sin kz$ より $\\dot q=ckp/\\omega=p$．$\\nabla\\cdot\\boldsymbol E=\\nabla\\cdot\\boldsymbol B=0$ は自明．$z=0,L$ で $E_x=0$（導体壁）．\nエネルギー：$\\int_0^L\\sin^2kz\\,dz=\\int_0^L\\cos^2kz\\,dz=L/2$ より $\\frac{\\varepsilon_0}2A^2S\\frac L2(\\omega^2q^2+p^2)=\\frac12(p^2+\\omega^2q^2)$．質量1の振動子のハミルトニアン．\n\n(2) $\\hat q=\\sqrt{\\hbar/2\\omega}(\\hat a+\\hat a^\\dagger)$，$\\hat p=i\\sqrt{\\hbar\\omega/2}(\\hat a^\\dagger-\\hat a)$．$|N\\rangle$ で $\\langle\\hat q\\rangle=\\langle\\hat p\\rangle=0$ なので $\\langle\\hat E_x\\rangle=0$（光子が多くても場の平均は0）．$\\langle\\hat q^2\\rangle=\\frac\\hbar\\omega(N+\\frac12)$，$\\langle\\hat p^2\\rangle=\\hbar\\omega(N+\\frac12)$．よって $\\langle\\hat E_x^2\\rangle=A^2\\omega^2\\sin^2kz\\cdot\\frac\\hbar\\omega(N+\\frac12)=\\frac{2\\hbar\\omega}{\\varepsilon_0V}(N+\\frac12)\\sin^2kz$，同様に $\\langle c^2\\hat B_y^2\\rangle=\\frac{2\\hbar\\omega}{\\varepsilon_0V}(N+\\frac12)\\cos^2kz$．電場と磁場のエネルギー密度は節・腹が逆で，和 $\\frac{\\varepsilon_0}{2}\\langle E^2+c^2B^2\\rangle=\\frac{\\hbar\\omega(N+1/2)}{V}$ は場所によらない．$N=0$ でも有限（真空揺らぎ）．\n\n(3) $[\\hat E_x(z),\\hat B_y(z')]=\\frac{A^2\\omega}{c}\\sin kz\\cos kz'[\\hat q,\\hat p]=\\frac{2i\\hbar\\omega}{\\varepsilon_0Vc}\\sin kz\\cos kz'$．$\\sin kz\\cos kz'\\ne0$ の点の組では不確定性関係が課される．$E_x$ の節（$\\sin kz=0$）や $B_y$ の節（$\\cos kz'=0$）では可換．"
+   }
+  ],
+  "idea": {
+   "tex": "共振器モードは振動子そのもの．数状態では場の平均は0だが2乗平均は(N+1/2)に比例し，E と B は異なる点でも非可換．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "電磁場の量子化",
+   "共振器",
+   "真空揺らぎ",
+   "光子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-02-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-113",
+  "level": 3,
+  "minutes": 30,
+  "theme": "1+1次元のPauli–Jordan関数",
+  "topic": "1+1次元のPauli–Jordan関数",
+  "statement": {
+   "tex": "1+1次元の質量 $m$ の実スカラー場\n\\[ \\phi(x,t)=\\int\\frac{dk}{2\\pi}\\frac{1}{\\sqrt{2\\omega_k}}\\left(a_ke^{-i\\omega_kt+ikx}+a_k^\\dagger e^{i\\omega_kt-ikx}\\right),\\quad \\omega_k=\\sqrt{k^2+m^2} \\]\nを考える．$[a_k,a_{k'}^\\dagger]=2\\pi\\delta(k-k')$，$[a_k,a_{k'}]=0$ とする．\n\\begin{enumerate}\n\\item $D(x,t)\\equiv[\\phi(x,t),\\phi(0,0)]$ が c 数であることを示し，$k$ についての実積分で表せ．$t=0$ で $D=0$ であることと Lorentz 不変性から，$|x|>|t|$ で $D=0$ となることを説明せよ．\n\\item 公式（$t>0$）\n\\[ \\int_0^\\infty\\frac{\\cos kx\\,\\sin\\!\\left(t\\sqrt{k^2+m^2}\\right)}{\\sqrt{k^2+m^2}}dk=\\frac\\pi2J_0\\!\\left(m\\sqrt{t^2-x^2}\\right)\\theta(t-|x|) \\]\nを用いて，すべての $t$ について $D(x,t)$ を閉じた形で求めよ．\n\\item $t\\to0^+$ で $\\partial_tD(x,t)$ が $-i\\delta(x)$ に近づくことを示し，正準交換関係との整合性を確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $D=-\\dfrac{i}{\\pi}\\displaystyle\\int_0^\\infty\\frac{\\cos kx\\,\\sin\\omega_kt}{\\omega_k}dk$（c 数）．\n(2) $D(x,t)=-\\dfrac i2\\,{\\rm sgn}(t)\\,J_0\\!\\left(m\\sqrt{t^2-x^2}\\right)\\theta(t^2-x^2)$．\n(3) $\\partial_tD\\to-i\\delta(x)$．これは $[\\dot\\phi(x,0),\\phi(0,0)]=-i\\delta(x)$ に一致する．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 交換子で残るのは $[a_k,a_{k'}^\\dagger]$ の項だけで，\n\\[ D=\\int\\frac{dk}{2\\pi}\\frac{1}{2\\omega_k}\\left(e^{-i\\omega_kt+ikx}-e^{i\\omega_kt-ikx}\\right)=-i\\int\\frac{dk}{2\\pi}\\frac{\\sin(\\omega_kt-kx)}{\\omega_k}. \\]\nこれは演算子を含まない c 数である．$\\sin(\\omega t-kx)=\\sin\\omega t\\cos kx-\\cos\\omega t\\sin kx$ で，第2項は $k$ について奇関数なので消え，\n\\[ D=-\\frac i\\pi\\int_0^\\infty\\frac{\\cos kx\\,\\sin\\omega_kt}{\\omega_k}dk. \\]\n$t=0$ では $D=0$（同時刻で場は可換）．$D$ は $(x,t)$ について Lorentz 不変な関数である（測度 $dk/2\\omega$ と $k\\cdot x$ が不変）．空間的な点 $(x,t)$，$|x|>|t|$ は，連続的なブーストで $t=0$ の点 $(\\pm\\sqrt{x^2-t^2},0)$ に移せる．したがって $D=0$ である．\n(2) $t>0$ では公式から $D=-\\frac i\\pi\\cdot\\frac\\pi2J_0(m\\sqrt{t^2-x^2})\\theta(t-|x|)$．$D$ は $t$ について奇関数（$\\sin\\omega t$）なので\n\\[ D(x,t)=-\\frac i2\\,{\\rm sgn}(t)\\,J_0\\!\\left(m\\sqrt{t^2-x^2}\\right)\\theta(t^2-x^2). \\]\n質量0では $J_0\\to1$ となり，光円錐の内側で一定値 $\\mp i/2$ をとる．\n(3) $t>0$ で $\\partial_t$ を作用させる．$\\theta(t-|x|)$ の微分は $\\delta(t-x)+\\delta(t+x)$ を与え，そこでは $J_0(0)=1$．$J_0$ の微分項は幅 $2t$ の区間に限られ有界なので，$t\\to0^+$ で消える．したがって\n\\[ \\partial_tD\\to-\\frac i2\\left[\\delta(t-x)+\\delta(t+x)\\right]\\to-i\\delta(x). \\]\n一方 $[\\dot\\phi(x,0),\\phi(0,0)]=[\\pi(x),\\phi(0)]=-i\\delta(x)$ なので整合する．"
+   }
+  ],
+  "idea": {
+   "tex": "生成消滅演算子の交換関係から逆に場の非同時刻交換子を構成する．1+1次元では光円錐内部に $J_0$ の尾が残り，外部では厳密に0になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Pauli-Jordan関数",
+   "因果律",
+   "交換関係",
+   "1+1次元"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-02-022",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-113",
+  "level": 3,
+  "minutes": 30,
+  "theme": "零点エネルギーと真空圧力",
+  "topic": "零点エネルギーと真空圧力",
+  "statement": {
+   "tex": "3+1次元の自由実スカラー場（質量 $m$，$\\eta={\\rm diag}(-1,1,1,1)$）の真空 $|0\\rangle$ を考える．正規順序をとらない場合，ハミルトニアンは\n\\[ H=\\int\\frac{d^3k}{(2\\pi)^3}\\frac{\\omega_{\\boldsymbol k}}{2}\\left(a_{\\boldsymbol k}^\\dagger a_{\\boldsymbol k}+a_{\\boldsymbol k}a_{\\boldsymbol k}^\\dagger\\right),\\quad [a_{\\boldsymbol k},a_{\\boldsymbol k'}^\\dagger]=(2\\pi)^3\\delta^{(3)}(\\boldsymbol k-\\boldsymbol k') \\]\nである．運動量積分には $|\\boldsymbol k|<\\Lambda$ のカットオフを入れる．\n\\begin{enumerate}\n\\item 体積 $V$ について $(2\\pi)^3\\delta^{(3)}(\\boldsymbol 0)=V$ とおき，真空のエネルギー密度 $\\varepsilon_0=\\langle0|H|0\\rangle/V$ を $m,\\Lambda$ の閉じた式で求めよ．\n\\item $\\Lambda\\gg m$ で $\\varepsilon_0$ を展開し，$\\Lambda^4,\\Lambda^2,\\ln\\Lambda$ の項と定数項を求めよ．\n\\item $m=0$ として，真空の圧力 $p_0=\\langle0|T^{xx}|0\\rangle$（$T^{\\mu\\nu}=\\partial^\\mu\\phi\\partial^\\nu\\phi+\\eta^{\\mu\\nu}\\mathcal L$）を求めよ．Lorentz不変な真空では $\\langle T^{\\mu\\nu}\\rangle\\propto\\eta^{\\mu\\nu}$，すなわち $p_0=-\\varepsilon_0$ であるべきことと比較して，結果の意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\varepsilon_0=\\dfrac{1}{32\\pi^2}\\left[\\Lambda(2\\Lambda^2+m^2)\\sqrt{\\Lambda^2+m^2}-m^4\\,{\\rm arcsinh}\\dfrac{\\Lambda}{m}\\right]$．\n(2) $\\varepsilon_0=\\dfrac{\\Lambda^4}{16\\pi^2}+\\dfrac{m^2\\Lambda^2}{16\\pi^2}+\\dfrac{m^4}{32\\pi^2}\\ln\\dfrac{m}{2\\Lambda}+\\dfrac{m^4}{128\\pi^2}+O(\\Lambda^{-2})$．\n(3) $p_0=\\Lambda^4/(48\\pi^2)=\\varepsilon_0/3$．$-\\varepsilon_0$ と一致しないので，運動量カットオフが Lorentz 不変性を破っていることを示す．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $a a^\\dagger=a^\\dagger a+(2\\pi)^3\\delta^{(3)}(0)$ より $\\langle0|H|0\\rangle=\\int\\frac{d^3k}{(2\\pi)^3}\\frac{\\omega_k}{2}V$．したがって\n\\[ \\varepsilon_0=\\frac12\\int_{|k|<\\Lambda}\\frac{d^3k}{(2\\pi)^3}\\omega_k=\\frac{1}{4\\pi^2}\\int_0^\\Lambda k^2\\sqrt{k^2+m^2}\\,dk. \\]\n$\\int_0^\\Lambda k^2\\sqrt{k^2+m^2}dk=\\frac18\\left[\\Lambda(2\\Lambda^2+m^2)\\sqrt{\\Lambda^2+m^2}-m^4{\\rm arcsinh}(\\Lambda/m)\\right]$ を使うと答えを得る．\n(2) $\\sqrt{\\Lambda^2+m^2}=\\Lambda(1+\\frac{m^2}{2\\Lambda^2}-\\frac{m^4}{8\\Lambda^4}+\\cdots)$ より $\\Lambda(2\\Lambda^2+m^2)\\sqrt{\\Lambda^2+m^2}=2\\Lambda^4+2m^2\\Lambda^2+\\frac{m^4}{4}+O(\\Lambda^{-2})$．また ${\\rm arcsinh}(\\Lambda/m)=\\ln(2\\Lambda/m)+O(m^2/\\Lambda^2)$．よって\n\\[ \\varepsilon_0=\\frac{\\Lambda^4}{16\\pi^2}+\\frac{m^2\\Lambda^2}{16\\pi^2}+\\frac{m^4}{128\\pi^2}-\\frac{m^4}{32\\pi^2}\\ln\\frac{2\\Lambda}{m}+O(\\Lambda^{-2}). \\]\n(3) $\\mathcal L=\\frac12(\\dot\\phi^2-(\\nabla\\phi)^2-m^2\\phi^2)$，$T^{xx}=(\\partial_x\\phi)^2+\\mathcal L$．真空期待値は\n\\[ \\langle\\dot\\phi^2\\rangle=\\int\\frac{d^3k}{(2\\pi)^3}\\frac{\\omega}{2},\\quad\\langle(\\partial_i\\phi)^2\\rangle=\\int\\frac{d^3k}{(2\\pi)^3}\\frac{k_i^2}{2\\omega},\\quad\\langle\\phi^2\\rangle=\\int\\frac{d^3k}{(2\\pi)^3}\\frac{1}{2\\omega}. \\]\n$\\langle\\mathcal L\\rangle=\\frac12\\int\\frac{\\omega^2-\\boldsymbol k^2-m^2}{2\\omega}=0$ なので，等方性から $k_x^2\\to k^2/3$ として\n\\[ p_0=\\int\\frac{d^3k}{(2\\pi)^3}\\frac{k^2}{6\\omega}. \\]\n$m=0$ では $p_0=\\frac{1}{6}\\cdot\\frac{1}{2\\pi^2}\\int_0^\\Lambda k^3dk=\\frac{\\Lambda^4}{48\\pi^2}$，$\\varepsilon_0=\\frac{\\Lambda^4}{16\\pi^2}$ なので $p_0=\\varepsilon_0/3$．これは放射の状態方程式であり，Lorentz不変な真空に必要な $p_0=-\\varepsilon_0$ とは異なる．3次元運動量カットオフは特定の慣性系を選ぶので，発散する零点エネルギーの見かけの値は真空の Lorentz 不変性を破る．Lorentz 不変な正則化（次元正則化など）では冪発散が消え，$p_0=-\\varepsilon_0\\propto m^4\\ln m$ 型の項だけが残る．"
+   }
+  ],
+  "idea": {
+   "tex": "零点エネルギーを運動量カットオフで評価すると，$\\varepsilon$ と $p$ が $p=-\\varepsilon$ を満たさない．正則化が Lorentz 対称性を破ることが定量的に分かる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "零点エネルギー",
+   "カットオフ",
+   "真空のエネルギー運動量テンソル",
+   "宇宙項"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-02-023",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-113",
+  "level": 3,
+  "minutes": 30,
+  "theme": "平滑化場の揺らぎと次元依存性",
+  "topic": "平滑化場の揺らぎと次元依存性",
+  "statement": {
+   "tex": "自由実スカラー場の真空 $|0\\rangle$ で，Gauss関数で平滑化した場の揺らぎ $\\tilde\\sigma^2=\\langle0|\\tilde\\phi^2|0\\rangle$ を調べる．$d$ 次元空間（$d=1,3$）で\n\\[ \\tilde\\phi(\\boldsymbol x)=\\frac{1}{(\\sqrt\\pi a)^d}\\int d^dy\\,\\phi(\\boldsymbol y,0)\\,e^{-|\\boldsymbol x-\\boldsymbol y|^2/a^2},\\qquad\\langle0|\\phi(\\boldsymbol x)\\phi(\\boldsymbol y)|0\\rangle=\\int\\frac{d^dk}{(2\\pi)^d}\\frac{e^{i\\boldsymbol k\\cdot(\\boldsymbol x-\\boldsymbol y)}}{2\\omega_k} \\]\nとする．\n\\begin{enumerate}\n\\item $\\tilde\\sigma^2=\\int\\frac{d^dk}{(2\\pi)^d}\\frac{e^{-k^2a^2/2}}{2\\omega_k}$ を示し，$d=3$，$m=0$ のとき閉じた形で求めよ．\n\\item $d=1$，$m>0$ のとき，公式 $\\int_0^\\infty\\frac{e^{-pk^2}}{\\sqrt{k^2+m^2}}dk=\\frac12e^{pm^2/2}K_0(pm^2/2)$ を用いて $\\tilde\\sigma^2$ を求めよ．$ma\\ll1$ での漸近形を $\\ln(1/ma)$ と定数項まで求めよ（$K_0(z)\\simeq-\\ln(z/2)-\\gamma$，$\\gamma$ はEuler定数）．\n\\item (2)の結果から，1+1次元の質量0のスカラー場について何が言えるか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\tilde\\sigma^2=\\dfrac{1}{4\\pi^2a^2}$．\n(2) $\\tilde\\sigma^2=\\dfrac{1}{4\\pi}e^{m^2a^2/4}K_0\\!\\left(\\dfrac{m^2a^2}{4}\\right)\\simeq\\dfrac{1}{2\\pi}\\left[\\ln\\dfrac{1}{ma}+\\dfrac{3\\ln2-\\gamma}{2}\\right]$．\n(3) $m\\to0$ で $\\tilde\\sigma^2$ は対数発散する．平滑化しても場の値の揺らぎは赤外発散し，$\\phi$ 自体は良い観測量ではない（$\\partial\\phi$ や $e^{i\\beta\\phi}$ などを用いる）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 1次元あたり $\\frac{1}{\\sqrt\\pi a}\\int dy\\,e^{-y^2/a^2}e^{-iky}=e^{-k^2a^2/4}$ なので，平滑化はFourier空間で $e^{-k^2a^2/4}$ をかけることに等しい．2点関数に2回かかって\n\\[ \\tilde\\sigma^2=\\int\\frac{d^dk}{(2\\pi)^d}\\frac{e^{-k^2a^2/2}}{2\\omega_k}. \\]\n$d=3$，$m=0$ では\n\\[ \\tilde\\sigma^2=\\frac{4\\pi}{(2\\pi)^3}\\int_0^\\infty\\frac{k^2}{2k}e^{-k^2a^2/2}dk=\\frac{1}{4\\pi^2}\\int_0^\\infty ke^{-k^2a^2/2}dk=\\frac{1}{4\\pi^2a^2}. \\]\n$a\\to0$ で発散する（紫外発散）が，有限の $a$ では有限である．\n(2) $d=1$：$\\tilde\\sigma^2=\\frac{1}{2\\pi}\\int_0^\\infty\\frac{e^{-k^2a^2/2}}{\\omega_k}dk$．$p=a^2/2$ として\n\\[ \\tilde\\sigma^2=\\frac{1}{4\\pi}e^{m^2a^2/4}K_0\\!\\left(\\frac{m^2a^2}{4}\\right). \\]\n$z=m^2a^2/4\\ll1$ で $e^z\\simeq1$，$K_0(z)\\simeq-\\ln(m^2a^2/8)-\\gamma=2\\ln\\frac1{ma}+3\\ln2-\\gamma$．したがって\n\\[ \\tilde\\sigma^2\\simeq\\frac{1}{2\\pi}\\left[\\ln\\frac{1}{ma}+\\frac{3\\ln2-\\gamma}{2}\\right]. \\]\n（参考：$ma\\gg1$ では $K_0(z)\\simeq\\sqrt{\\pi/2z}\\,e^{-z}$ より $\\tilde\\sigma^2\\simeq\\frac{1}{2\\sqrt{2\\pi}\\,ma}$．）\n(3) $a$ を固定して $m\\to0$ とすると $\\tilde\\sigma^2\\sim\\frac{1}{2\\pi}\\ln\\frac1{ma}\\to\\infty$．発散の原因は $k\\to0$ の $\\int dk/k$ で，赤外発散である．3+1次元では $k^2dk/k$ なので赤外で収束する．2次元の質量0スカラー場では場の値そのものの真空揺らぎが無限大になる．これは連続対称性の自発的破れが2次元で起きないこと（Coleman–Mermin–Wagnerの定理）の背景にある．"
+   }
+  ],
+  "idea": {
+   "tex": "平滑化は紫外発散を取り除くが，1+1次元の質量0の場では $\\int dk/k$ の赤外発散が残る．揺らぎの次元依存性を明示的に比較する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "真空のゆらぎ",
+   "平滑化場",
+   "赤外発散",
+   "Coleman定理",
+   "1+1次元"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-02-024",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-113",
+  "level": 3,
+  "minutes": 30,
+  "theme": "1 次元カシミール力：境界条件で反発へ",
+  "topic": "1 次元カシミール力：境界条件で反発へ",
+  "statement": {
+   "tex": "1+1 次元の質量ゼロ実スカラー場（$\\hbar=c=1$）を，長さ $L$ の円周上に置く（周期境界条件）．$x=0$ に場を $0$ にする板（ディリクレ），$x=a$ に場の微分を $0$ にする板（ノイマン）を置き，領域を $[0,a]$ と $[a,L]$ に分ける．各領域のモード $\\omega$ に対し零点エネルギーを $\\tfrac12\\sum\\omega\\,e^{-\\omega/\\Lambda}$ で正則化する．\n\\begin{enumerate}\n\\item 区間 $[0,a]$（一端ディリクレ・他端ノイマン）の固有振動数と正則化零点エネルギー $\\varepsilon_{DN}(a)$ を求め，$\\Lambda\\to\\infty$ で発散項と有限項に展開せよ．\n\\item 板のない円周の零点エネルギー $E_0$ も同様に展開し，$U(a)=\\varepsilon_{DN}(a)+\\varepsilon_{DN}(L-a)-E_0$ が $\\Lambda$ によらず有限であることを示せ．$L\\to\\infty$ で板間の力を求め，引力か斥力か答えよ．\n\\item 両端ディリクレの区間の有限部分 $-\\pi/(24a)$ を既知として，$\\varepsilon_{DN}(a)$ の有限部分を「長さ $2a$ と $a$ のディリクレ区間のスペクトルの差」から再導出せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_n=(n+\\tfrac12)\\pi/a$（$n\\ge0$），$\\varepsilon_{DN}(a)=\\dfrac{a\\Lambda^2}{2\\pi}+\\dfrac{\\pi}{48a}+O(\\Lambda^{-2})$．　(2) $E_0=\\dfrac{L\\Lambda^2}{2\\pi}-\\dfrac{\\pi}{6L}$，$U(a)\\to\\dfrac{\\pi}{48a}$，力 $F=-dU/da=+\\dfrac{\\pi}{48a^2}$（斥力）．　(3) $-\\dfrac{\\pi}{24\\cdot2a}+\\dfrac{\\pi}{24a}=\\dfrac{\\pi}{48a}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\phi(0)=0$，$\\phi'(a)=0$ より $\\phi\\propto\\sin kx$，$\\cos ka=0$，$k_n=(n+\\tfrac12)\\pi/a$，$\\omega_n=k_n$．$X=\\pi/(a\\Lambda)$ とおくと\n\\[ \\varepsilon_{DN}=\\frac{\\pi}{2a}\\sum_{n\\ge0}(n+\\tfrac12)e^{-(n+\\frac12)X}=\\frac{\\pi}{2a}\\left(-\\frac{d}{dX}\\frac{1}{2\\sinh(X/2)}\\right)=\\frac{\\pi}{2a}\\left(\\frac1{X^2}+\\frac1{24}+O(X^2)\\right), \\]\n（$\\frac{1}{2\\sinh(X/2)}=\\frac1X-\\frac X{24}+\\cdots$）．よって $\\varepsilon_{DN}=\\dfrac{a\\Lambda^2}{2\\pi}+\\dfrac{\\pi}{48a}+O(\\Lambda^{-2})$．\n\n(2) 円周：$\\omega_n=2\\pi|n|/L$，$E_0=\\sum_{n\\ge1}\\frac{2\\pi n}{L}e^{-ny}$（$y=2\\pi/(L\\Lambda)$）$=\\frac{2\\pi}{L}\\left(\\frac1{y^2}-\\frac1{12}+\\cdots\\right)=\\dfrac{L\\Lambda^2}{2\\pi}-\\dfrac{\\pi}{6L}$．\n外側 $[a,L]$ も一端ノイマン（$x=a$）・一端ディリクレ（$x=L\\equiv0$）なので同じ形．\n\\[ U=\\frac{\\Lambda^2}{2\\pi}(a+L-a-L)+\\frac{\\pi}{48a}+\\frac{\\pi}{48(L-a)}+\\frac{\\pi}{6L}, \\]\n発散項は打ち消す．$L\\to\\infty$ で $U(a)=\\pi/(48a)$，$F=-dU/da=\\pi/(48a^2)>0$ で斥力（両端ディリクレの $-\\pi/(24a)$，引力と符号が逆で大きさ半分）．\n\n(3) $(n+\\tfrac12)\\pi/a=(2n+1)\\pi/(2a)$ は長さ $2a$ のディリクレ区間のスペクトル $m\\pi/(2a)$ の奇数番目．偶数番目 $2n\\pi/(2a)=n\\pi/a$ は長さ $a$ のディリクレのスペクトル．よって $\\varepsilon_{DN}(a)=\\varepsilon_{DD}(2a)-\\varepsilon_{DD}(a)$．同じカットオフで発散項は $\\frac{\\Lambda^2}{2\\pi}(2a-a)=\\frac{a\\Lambda^2}{2\\pi}$，有限部分は $-\\frac{\\pi}{48a}+\\frac{\\pi}{24a}=\\frac{\\pi}{48a}$ で (1) と一致．"
+   }
+  ],
+  "idea": {
+   "tex": "カシミールエネルギーの符号は境界条件で決まり，ディリクレ・ノイマン混合では斥力になる．スペクトルの包含関係から有限部分が導ける．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "カシミール効果",
+   "零点エネルギー",
+   "正則化",
+   "境界条件",
+   "斥力"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-02-025",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-113",
+  "level": 3,
+  "minutes": 25,
+  "theme": "1+1次元で平滑化した場の分散",
+  "topic": "1+1次元で平滑化した場の分散",
+  "statement": {
+   "tex": "1+1 次元の質量 $m$ の自由実スカラー場 $\\phi(x,t)$ を考え，幅 $a$ のガウス関数で平滑化した場\n\\[ \\tilde\\phi_a(x)=\\frac{1}{\\sqrt\\pi\\,a}\\int_{-\\infty}^{\\infty}dy\\,\\phi(y,0)\\,e^{-(y-x)^2/a^2} \\]\nの真空での分散 $\\sigma^2=\\langle0|\\tilde\\phi_a^2|0\\rangle$ を調べる．場の展開は $\\phi(x,0)=\\int\\frac{dk}{2\\pi}\\frac{1}{\\sqrt{2E_k}}(a_ke^{ikx}+a_k^\\dagger e^{-ikx})$，$[a_k,a_q^\\dagger]=2\\pi\\delta(k-q)$ とする．公式 $\\int_0^\\infty\\frac{e^{-\\alpha k^2}}{\\sqrt{k^2+m^2}}dk=\\frac12e^{\\alpha m^2/2}K_0\\!\\left(\\frac{\\alpha m^2}{2}\\right)$ を使ってよい．\n\\begin{enumerate}\n\\item $\\sigma^2$ を $k$ 積分で表し，変形ベッセル関数 $K_0$ を用いて閉じた形で求めよ．\n\\item $ma\\ll1$ と $ma\\gg1$ での漸近形を求めよ（小さい側は定数項まで）．\n\\item $a$ を固定して $m\\to0$ とすると何が起こるか．3+1 次元の場合（小さい $a$ で $\\sigma^2\\propto a^{-2}$）と比べ，1+1 次元の無質量スカラー場について何が言えるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\sigma^2=\\frac{1}{4\\pi}\\int_{-\\infty}^\\infty dk\\frac{e^{-k^2a^2/2}}{\\sqrt{k^2+m^2}}=\\frac{1}{4\\pi}e^{m^2a^2/4}K_0\\!\\left(\\frac{m^2a^2}{4}\\right)$．　(2) $ma\\ll1$：$\\sigma^2\\simeq\\frac{1}{2\\pi}\\left[\\ln\\frac{1}{ma}+\\frac32\\ln2-\\frac\\gamma2\\right]$；$ma\\gg1$：$\\sigma^2\\simeq\\frac{1}{2\\sqrt{2\\pi}\\,ma}$．　(3) $\\ln(1/m)$ で発散（赤外発散）．1+1 次元の無質量場 $\\phi$ 自体はゆらぎが有限でなく，よい観測量ではない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\tilde\\phi_a(x)=\\int\\frac{dk}{2\\pi}\\frac{1}{\\sqrt{2E_k}}\\left(a_k\\tilde w(k)e^{ikx}+\\text{h.c.}\\right)$，ただし $\\tilde w(k)=\\frac{1}{\\sqrt\\pi a}\\int dy\\,e^{-y^2/a^2}e^{iky}=e^{-k^2a^2/4}$．よって\n\\[ \\sigma^2=\\int\\frac{dk}{2\\pi}\\frac{|\\tilde w(k)|^2}{2E_k}=\\frac{1}{4\\pi}\\int_{-\\infty}^{\\infty}dk\\frac{e^{-k^2a^2/2}}{\\sqrt{k^2+m^2}}. \\]\n与えられた公式で $\\alpha=a^2/2$ とし偶関数の積分を 2 倍すれば $\\sigma^2=\\frac{1}{4\\pi}e^{x}K_0(x)$，$x=m^2a^2/4$．\n\n(2) $x\\to0$：$K_0(x)\\simeq-\\ln(x/2)-\\gamma$，$e^x\\simeq1$．$-\\ln(m^2a^2/8)=2\\ln\\frac{1}{ma}+3\\ln2$ なので $\\sigma^2\\simeq\\frac{1}{2\\pi}\\left[\\ln\\frac{1}{ma}+\\frac32\\ln2-\\frac\\gamma2\\right]$．紫外側では対数的に増える（3+1 次元の $a^{-2}$ よりずっと弱い）．\n$x\\to\\infty$：$K_0(x)\\simeq\\sqrt{\\pi/2x}\\,e^{-x}$ より $\\sigma^2\\simeq\\frac{1}{4\\pi}\\sqrt{\\frac{2\\pi}{m^2a^2}}=\\frac{1}{2\\sqrt{2\\pi}\\,ma}$．平滑化領域の長さ $a$ に含まれる独立な相関長 $1/m$ の区画数 $\\sim ma$ に反比例し，大スケールでは古典的になる．\n\n(3) (2) の小さい $x$ の式は $m\\to0$ で $\\frac{1}{2\\pi}\\ln\\frac1m$ と発散する．$k\\to0$ で被積分関数 $\\sim1/|k|$ となる赤外発散である．したがって 1+1 次元の無質量スカラー場では $\\phi$ のゆらぎが有限に定まらず，$\\langle\\phi\\rangle$ の値で区別される真空の対称性の破れは起きない（コールマンの定理と同根）．物理的な観測量は $\\partial_\\mu\\phi$ や $e^{i\\beta\\phi}$ のような組み合わせになる．"
+   }
+  ],
+  "idea": {
+   "tex": "平滑化場の分散は |w̃(k)|²/2E の積分で，1+1次元では紫外・赤外とも対数的になり，無質量極限で赤外発散する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "真空のゆらぎ",
+   "平滑化",
+   "ベッセル関数",
+   "赤外発散",
+   "1+1次元"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-02-026",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-113",
+  "level": 3,
+  "minutes": 25,
+  "theme": "混合境界条件での斥力カシミール力",
+  "topic": "混合境界条件での斥力カシミール力",
+  "statement": {
+   "tex": "1+1 次元の無質量実スカラー場を区間 $0\\le x\\le L$ に閉じ込め，$x=0$ でディリクレ条件 $\\phi=0$，$x=L$ でノイマン条件 $\\partial_x\\phi=0$ を課す．零点エネルギーをカットオフ因子つきで $E_0(L)=\\frac12\\sum_n\\omega_ne^{-\\omega_n/\\omega_c}$ と定める．\n\\begin{enumerate}\n\\item 固有振動数 $\\omega_n$ を求め，$E_0(L)$ を閉じた形で求めよ．\n\\item $\\omega_c\\to\\infty$ で $E_0(L)=A\\,\\omega_c^2L+\\dfrac{B}{L}+O(\\omega_c^{-2})$ と展開し，$A,B$ を求めよ．\n\\item $x=0$ と $x=L$ にディリクレ壁があり，$x=a$ に両面でノイマン条件を課す薄い可動板を置く．$\\omega_c\\to\\infty$ のあと $L\\to\\infty$ として板に働く力 $F=-\\partial E/\\partial a$ を求め，引力か斥力かを答えよ．両端ディリクレの場合（有限部分 $-\\pi/24a$）と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_n=(n+\\frac12)\\pi/L$（$n=0,1,\\dots$），$E_0(L)=\\dfrac{\\pi\\cosh(\\pi/2\\omega_cL)}{8L\\sinh^2(\\pi/2\\omega_cL)}$．　(2) $A=\\frac{1}{2\\pi}$，$B=+\\frac{\\pi}{48}$．　(3) $F=+\\frac{\\pi}{48a^2}$（壁から遠ざける斥力）．ディリクレ–ディリクレの引力 $-\\pi/24a^2$ と符号が逆で大きさは半分．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\phi\\propto\\sin kx$ で $\\cos kL=0$ より $k_n=(n+\\frac12)\\pi/L$，$\\omega_n=k_n$．$\\varepsilon=\\pi/(\\omega_cL)$ とおくと\n\\[ E_0=\\frac{\\pi}{2L}\\sum_{n=0}^\\infty\\left(n+\\tfrac12\\right)e^{-(n+\\frac12)\\varepsilon}=\\frac{\\pi}{2L}\\left(-\\frac{d}{d\\varepsilon}\\right)\\frac{e^{-\\varepsilon/2}}{1-e^{-\\varepsilon}}=\\frac{\\pi}{2L}\\left(-\\frac{d}{d\\varepsilon}\\right)\\frac{1}{2\\sinh(\\varepsilon/2)}=\\frac{\\pi}{2L}\\frac{\\cosh(\\varepsilon/2)}{4\\sinh^2(\\varepsilon/2)}. \\]\n(2) $\\frac{\\cosh(\\varepsilon/2)}{4\\sinh^2(\\varepsilon/2)}=\\frac{1}{\\varepsilon^2}+\\frac{1}{24}-\\frac{7\\varepsilon^2}{1920}+\\cdots$．よって\n\\[ E_0=\\frac{\\pi}{2L}\\frac{\\omega_c^2L^2}{\\pi^2}+\\frac{\\pi}{48L}+O(\\omega_c^{-2})=\\frac{\\omega_c^2L}{2\\pi}+\\frac{\\pi}{48L}+\\cdots. \\]\n（ディリクレ両端では $\\sum n\\,e^{-n\\varepsilon}=\\varepsilon^{-2}-\\frac1{12}+\\cdots$ で有限部分が $-\\pi/24L$．半整数モードでは $\\zeta(-1,\\frac12)=+\\frac1{24}$ に対応して符号が逆になる．）\n\n(3) 板の左右とも一端ディリクレ・他端ノイマンなので $E=E_0(a)+E_0(L-a)$．$\\omega_c^2$ の項は $\\frac{\\omega_c^2}{2\\pi}(a+L-a)$ で $a$ によらない．\n\\[ F=-\\frac{\\partial E}{\\partial a}=\\frac{\\pi}{48a^2}-\\frac{\\pi}{48(L-a)^2}\\xrightarrow{L\\to\\infty}\\frac{\\pi}{48a^2}>0. \\]\n$a$ を増やす向きの力なので斥力．両端ディリクレの場合の $E=-\\pi/24a$ による引力 $-\\pi/24a^2$ と比べ，境界条件の種類だけで符号が反転し大きさは $1/2$ になる（3+1 次元電磁場で導体板と透磁板を向かい合わせたときのボイヤーの斥力に対応）．"
+   }
+  ],
+  "idea": {
+   "tex": "カシミールエネルギーの有限部分はモードの間隔のずれ（整数→半整数）に敏感で，混合境界では符号が反転し斥力になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $A$：1/(2π) ; $B$：π/48\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "カシミール効果",
+   "境界条件",
+   "零点エネルギー",
+   "正則化",
+   "斥力"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-02-027",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-113",
+  "level": 3,
+  "minutes": 35,
+  "theme": "電磁場カシミール圧と熱輻射圧の比較",
+  "topic": "電磁場カシミール圧と熱輻射圧の比較",
+  "statement": {
+   "tex": "間隔 $a$ の平行な完全導体板（$z=0,\\ z=a$，面積 $A\\to\\infty$）の間の電磁場の零点エネルギーを考える（$\\hbar=c=1$）．板に平行な波数を $\\boldsymbol{k}_\\parallel$，$k_z=n\\pi/a$（$n=0,1,2,\\dots$）とする．\n\\begin{enumerate}\n\\item 各 $n\\ge1$ には 2 つの偏光があり，$n=0$ には 1 つしかないことを説明せよ．滑らかなカットオフ $F(k)$（小さい $k$ では $F=1$，$k\\to\\infty$ で速く 0）を入れ，単位面積あたりのエネルギーを\n\\[ \\frac{E}{A}=\\frac12f(0)+\\sum_{n=1}^\\infty f(n),\\qquad f(n)=\\frac{1}{2\\pi}\\int_{n\\pi/a}^\\infty du\\,u^2F(u) \\]\nと書けることを示せ．\n\\item オイラー–マクローリンの公式 $\\frac12f(0)+\\sum_{n\\ge1}f(n)=\\int_0^\\infty f\\,dn-\\frac{B_2}{2!}f'(0)-\\frac{B_4}{4!}f'''(0)-\\cdots$（$B_2=\\frac16,\\ B_4=-\\frac1{30}$）を用いて，$a$ に比例する体積項を除いた $E/A$ を求め，板に働く単位面積あたりの力を求めよ．\n\\item $a=1\\,\\mu\\mathrm{m}$ のとき，(2) の圧力の大きさを SI 単位で求めよ．また，この圧力が温度 $T$ の黒体輻射の圧力 $\\frac{\\pi^2}{45}\\frac{(k_BT)^4}{(\\hbar c)^3}$ と等しくなる温度 $T^*$ を $a$ の関数として求め，数値も示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $E/A=-\\dfrac{\\pi^2}{720a^3}$，力は $-\\dfrac{\\pi^2}{240a^4}$（引力）．　(3) $|P|=\\frac{\\pi^2\\hbar c}{240a^4}\\approx1.3\\times10^{-3}\\,\\mathrm{Pa}$，$T^*=(3/16)^{1/4}\\frac{\\hbar c}{k_Ba}\\approx1.5\\times10^{3}\\,\\mathrm{K}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 導体面では $E_\\parallel=0,\\ B_\\perp=0$．$k_z=n\\pi/a$ の定在波で $n\\ge1$ なら横波の独立な偏光（TE と TM）が 2 つある．$n=0$ では場は $z$ によらず，$E_x,E_y$ は $z=0$ で 0 なので恒等的に 0；残るのは $E_z$ をもつ TM モード 1 つだけ（TE モードは $\\sin(0)=0$ で消える）．モード $\\omega=\\sqrt{k_\\parallel^2+(n\\pi/a)^2}$ ごとに $\\frac12\\omega$ なので\n\\[ \\frac EA=\\int\\frac{d^2k_\\parallel}{(2\\pi)^2}\\left[\\tfrac12\\omega_0F+\\sum_{n\\ge1}\\omega_nF\\right]. \\]\n$\\int\\frac{d^2k}{(2\\pi)^2}=\\frac{1}{2\\pi}\\int k\\,dk$ で $u=\\omega$ とおくと $k\\,dk=u\\,du$ より $f(n)=\\frac{1}{2\\pi}\\int_{n\\pi/a}^\\infty u^2F(u)\\,du$．\n\n(2) $f'(n)=-\\frac{1}{2\\pi}\\frac{\\pi}{a}\\left(\\frac{n\\pi}{a}\\right)^2F\\!\\left(\\frac{n\\pi}{a}\\right)=-\\frac{\\pi^2n^2}{2a^3}F\\!\\left(\\frac{n\\pi}{a}\\right)$．$F$ は 0 付近で 1 なので $f'(0)=0$，$f'''(0)=-\\frac{\\pi^2}{2a^3}\\cdot2=-\\frac{\\pi^2}{a^3}$，5 階以上の微分は 0．$\\int_0^\\infty f\\,dn$ は $a$ に比例する（$n=a\\kappa/\\pi$ と置換）体積項で，板の外側の領域のエネルギーと合わせると $a$ によらない．よって\n\\[ \\frac EA\\Big|_{\\text{有限}}=-\\frac{B_4}{4!}f'''(0)=-\\frac{-1/30}{24}\\cdot\\left(-\\frac{\\pi^2}{a^3}\\right)=-\\frac{\\pi^2}{720a^3}. \\]\n力（$a$ 増加方向を正）は $-\\frac{d}{da}(E/A)=-\\frac{\\pi^2}{240a^4}$ で引力．結果はカットオフ関数の形によらない．\n\n(3) $\\hbar c=3.16\\times10^{-26}\\,\\mathrm{J\\,m}$ より $|P|=\\frac{\\pi^2}{240}\\frac{3.16\\times10^{-26}}{(10^{-6})^4}\\approx1.30\\times10^{-3}\\,\\mathrm{Pa}$．等置すると $\\frac{\\pi^2}{240a^4}=\\frac{\\pi^2T^4}{45}$ より $T^{*4}=\\frac{3}{16a^4}$，$T^*=(3/16)^{1/4}\\frac{\\hbar c}{k_Ba}$．$\\hbar c/k_B=2.29\\times10^{-3}\\,\\mathrm{m\\,K}$ より $a=1\\,\\mu$m で $T^*\\approx0.658\\times2290\\approx1.5\\times10^3\\,$K．室温の熱輻射圧よりはるかに大きく，ミクロンスケールでは零点ゆらぎが支配的である．"
+   }
+  ],
+  "idea": {
+   "tex": "モード数え上げ（n=0 は1偏光）とオイラー–マクローリン公式で −π²/720a³ を得，カットオフ非依存性と熱輻射圧との比較で物理的大きさを把握する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "カシミール効果",
+   "電磁場",
+   "オイラー–マクローリン公式",
+   "零点エネルギー",
+   "黒体輻射"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-02-028",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-113",
+  "level": 3,
+  "minutes": 30,
+  "theme": "古典源による粒子放出数とポアソン分布",
+  "topic": "古典源による粒子放出数とポアソン分布",
+  "statement": {
+   "tex": "3+1 次元の無質量実スカラー場が古典的な外部源 $j(x)$ と結合し $\\Box\\phi=j$ に従う．$[a(\\boldsymbol p),a^\\dagger(\\boldsymbol q)]=(2\\pi)^32E_p\\delta^3(\\boldsymbol p-\\boldsymbol q)$ と規格化すると，最初真空にあった系は十分後に\n\\[ |\\psi\\rangle=e^{-\\bar N/2}\\exp\\left[\\int\\frac{d^3p}{(2\\pi)^32E_p}\\,i\\tilde j(p)\\,a^\\dagger(\\boldsymbol p)\\right]|0\\rangle,\\qquad\\tilde j(p)=\\int d^4y\\,e^{ip\\cdot y}j(y)\\Big|_{p^0=E_p} \\]\nとなることが知られている（$\\bar N$ は規格化定数）．\n\\begin{enumerate}\n\\item 放出される粒子数の分布がポアソン分布であることを示し，平均 $\\bar N$ を $\\tilde j$ で表せ．\n\\item 点状でガウス型の時間変化をもつ源 $j(x)=g\\,\\delta^3(\\boldsymbol x)\\,e^{-t^2/2\\tau^2}$（$g$ は無次元定数）について $\\bar N$ を求めよ．$\\tau$ 依存性について何が言えるか．\n\\item 同じ源について放出エネルギーの期待値 $\\langle E\\rangle$ と，粒子を 1 個も放出しない確率を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P_n=e^{-\\bar N}\\bar N^n/n!$，$\\bar N=\\int\\frac{d^3p}{(2\\pi)^32E_p}|\\tilde j(p)|^2$．　(2) $\\bar N=\\frac{g^2}{4\\pi}$（$\\tau$ によらない）．　(3) $\\langle E\\rangle=\\frac{g^2}{8\\sqrt\\pi\\,\\tau}$，放出なしの確率 $e^{-g^2/4\\pi}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $B^\\dagger=\\int\\frac{d^3p}{(2\\pi)^32E_p}i\\tilde ja^\\dagger$ とおくと $[B,B^\\dagger]=\\int\\frac{d^3p}{(2\\pi)^32E_p}|\\tilde j|^2\\equiv\\bar N$（c 数）．$N=\\int\\frac{d^3p}{(2\\pi)^32E_p}a^\\dagger a$ について $(B^\\dagger)^n|0\\rangle$ は $N$ の固有値 $n$ の状態で，$\\|(B^\\dagger)^n|0\\rangle\\|^2=n!\\bar N^n$（$[B,(B^\\dagger)^n]=n\\bar N(B^\\dagger)^{n-1}$ から帰納的に）．よって $|\\psi\\rangle=e^{-\\bar N/2}\\sum_n\\frac{(B^\\dagger)^n}{n!}|0\\rangle$ の $n$ 粒子確率は $e^{-\\bar N}\\frac{\\bar N^n}{n!}$ でポアソン分布，平均は $\\bar N$（規格化定数 $e^{-\\bar N/2}$ もこれで整合）．\n\n(2) $\\tilde j(p)=g\\int dt\\,e^{iE_pt}e^{-t^2/2\\tau^2}=\\sqrt{2\\pi}\\,g\\tau\\,e^{-E_p^2\\tau^2/2}$．無質量で $E_p=p$：\n\\[ \\bar N=\\int\\frac{4\\pi p^2dp}{(2\\pi)^3}\\frac{2\\pi g^2\\tau^2e^{-p^2\\tau^2}}{2p}=\\frac{g^2\\tau^2}{2\\pi}\\int_0^\\infty pe^{-p^2\\tau^2}dp=\\frac{g^2}{4\\pi}. \\]\n$\\tau$ によらない．無質量場では $\\int d^3p/E_p\\propto\\int p\\,dp$ が源のスペクトル幅 $1/\\tau$ の 2 乗に比例し $\\tau^2$ と打ち消すため（スケール不変性）で，ゆっくりした源でも速い源でも同数の粒子を出し，粒子のエネルギーだけが変わる．\n\n(3) 各粒子のエネルギー $E_p$ を掛けて\n\\[ \\langle E\\rangle=\\int\\frac{d^3p}{(2\\pi)^3}\\frac{|\\tilde j|^2}{2}=\\frac{g^2\\tau^2}{2\\pi}\\int_0^\\infty p^2e^{-p^2\\tau^2}dp=\\frac{g^2\\tau^2}{2\\pi}\\cdot\\frac{\\sqrt\\pi}{4\\tau^3}=\\frac{g^2}{8\\sqrt\\pi\\,\\tau}. \\]\n1 粒子あたり平均 $\\langle E\\rangle/\\bar N=\\sqrt\\pi/(2\\tau)\\sim1/\\tau$．放出なしの確率は $P_0=e^{-\\bar N}=e^{-g^2/4\\pi}$．"
+   }
+  ],
+  "idea": {
+   "tex": "古典源が作るコヒーレント状態の粒子数はポアソン分布で，無質量場では点源の平均放出数が時間スケールに依存しない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "コヒーレント状態",
+   "古典源",
+   "ポアソン分布",
+   "粒子生成",
+   "無質量スカラー場"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-02-029",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-113",
+  "level": 3,
+  "minutes": 25,
+  "theme": "ガウス型点源からの無質量粒子放出",
+  "topic": "ガウス型点源からの無質量粒子放出",
+  "statement": {
+   "tex": "$\\hbar=c=1$ とする．質量ゼロの実スカラー場 $\\phi$ が古典的な点源\n\\[ j(t,\\boldsymbol{x}) = g\\,\\delta^3(\\boldsymbol{x})\\,e^{-t^2/(2\\tau^2)} \\]\nと $\\Box\\phi = j$ によって結合している（$g,\\tau>0$）．$t\\to-\\infty$ で真空にあった場は，$t\\to+\\infty$ では粒子を含む．終状態の粒子数 $N$ はポアソン分布 $P(N)=\\lambda^N e^{-\\lambda}/N!$ に従い，運動量 $\\boldsymbol{p}$ 付近の粒子数の期待値密度は\n\\[ \\frac{dn}{d^3p} = \\frac{|\\tilde j(\\boldsymbol{p})|^2}{(2\\pi)^3\\,2E_p},\\qquad \\tilde j(\\boldsymbol{p}) = \\int d^4y\\, e^{ip\\cdot y} j(y),\\quad p^0=E_p=|\\boldsymbol{p}| \\]\nで与えられ，$\\lambda=\\int d^3p\\,(dn/d^3p)$ である．\n\\begin{enumerate}\n\\item $\\lambda$ を求め，$\\tau$ に依存しないことを示せ．\n\\item 放出される全エネルギーの期待値 $\\langle E\\rangle$ を求めよ．\n\\item エネルギーが $E_0$ 以上の粒子が1個も放出されない確率を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\lambda = g^2/(4\\pi)$（$\\tau$ に依らない）．　(2) $\\langle E\\rangle = \\dfrac{g^2}{8\\sqrt{\\pi}\\,\\tau}$．　(3) $\\exp\\!\\left[-\\dfrac{g^2}{4\\pi}e^{-E_0^2\\tau^2}\\right]$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $e^{ip\\cdot y}=e^{iE_p t-i\\boldsymbol{p}\\cdot\\boldsymbol{y}}$ であり，空間積分はデルタ関数で $1$ になるので\n\\[ \\tilde j(\\boldsymbol{p}) = g\\int dt\\, e^{iE_pt}e^{-t^2/(2\\tau^2)} = g\\sqrt{2\\pi}\\,\\tau\\, e^{-E_p^2\\tau^2/2}. \\]\nよって $|\\tilde j|^2 = 2\\pi g^2\\tau^2 e^{-E^2\\tau^2}$（$E=|\\boldsymbol p|$）．$d^3p = 4\\pi E^2 dE$ を使うと\n\\[ \\lambda = \\int_0^\\infty \\frac{4\\pi E^2\\,dE}{(2\\pi)^3\\,2E}\\,2\\pi g^2\\tau^2 e^{-E^2\\tau^2} = \\frac{g^2\\tau^2}{2\\pi}\\int_0^\\infty E\\,e^{-E^2\\tau^2}dE = \\frac{g^2\\tau^2}{2\\pi}\\cdot\\frac{1}{2\\tau^2}=\\frac{g^2}{4\\pi}. \\]\n$\\tau$ が消えるのは，無質量場では $\\tau$ 以外にスケールがなく，$\\lambda$ が無次元だからである（ゆっくりスイッチしても放出粒子数は減らない；ただし典型エネルギーは $1/\\tau$ に下がる）．\n\n(2) エネルギー期待値は数密度に $E$ を掛けて積分すればよい：\n\\[ \\langle E\\rangle = \\frac{g^2\\tau^2}{2\\pi}\\int_0^\\infty E^2 e^{-E^2\\tau^2}dE = \\frac{g^2\\tau^2}{2\\pi}\\cdot\\frac{\\sqrt{\\pi}}{4\\tau^3} = \\frac{g^2}{8\\sqrt{\\pi}\\,\\tau}. \\]\n（ポアソン過程なので $\\langle E\\rangle=\\int d^3p\\,E\\,dn/d^3p$．）\n\n(3) 生成振幅が $\\prod_i\\tilde j(\\boldsymbol p_i)\\,e^{-\\lambda/2}$ の形（コヒーレント状態）であることから，運動量空間を互いに素な領域に分けると各領域の粒子数は独立なポアソン分布に従い，その平均は領域上の $dn/d^3p$ の積分である．$E\\ge E_0$ の領域の平均は\n\\[ \\lambda_{>} = \\frac{g^2\\tau^2}{2\\pi}\\int_{E_0}^\\infty E e^{-E^2\\tau^2}dE = \\frac{g^2}{4\\pi}e^{-E_0^2\\tau^2}, \\]\nしたがって求める確率は $P=e^{-\\lambda_>}=\\exp[-\\tfrac{g^2}{4\\pi}e^{-E_0^2\\tau^2}]$．"
+   }
+  ],
+  "idea": {
+   "tex": "古典源による放射はコヒーレント状態であり，運動量空間の各領域の粒子数が独立なポアソン分布になる．無質量場ではスイッチ時間を変えても平均粒子数が変わらない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $\\lambda$：g^2/(4π)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "古典源",
+   "コヒーレント状態",
+   "ポアソン分布",
+   "粒子生成",
+   "スカラー場"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-02-030",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-113",
+  "level": 3,
+  "minutes": 25,
+  "theme": "カシミールで表現(j+,j-)を判定",
+  "topic": "カシミールで表現(j+,j-)を判定",
+  "statement": {
+   "tex": "ローレンツ群のエルミートな回転生成子 $J^i$ とブースト生成子 $K^i$ は\n\\[ [J^i,J^j]=i\\epsilon^{ijk}J^k,\\quad [K^i,K^j]=-i\\epsilon^{ijk}J^k,\\quad [J^i,K^j]=i\\epsilon^{ijk}K^k \\]\nを満たす．$\\boldsymbol{J}_\\pm=\\tfrac12(\\boldsymbol J\\pm i\\boldsymbol K)$ はそれぞれ $SU(2)$ 代数を満たし互いに可換で，有限次元既約表現は $\\boldsymbol J_\\pm^2=j_\\pm(j_\\pm+1)$ によるラベル $(j_+,j_-)$ で分類される．\n\\begin{enumerate}\n\\item $\\boldsymbol J_+^2+\\boldsymbol J_-^2=\\tfrac12(\\boldsymbol J^2-\\boldsymbol K^2)$，$\\boldsymbol J_+^2-\\boldsymbol J_-^2=i\\,\\boldsymbol J\\cdot\\boldsymbol K$ を示し，既約表現 $(j_+,j_-)$ 上での $\\boldsymbol J^2-\\boldsymbol K^2$ と $\\boldsymbol J\\cdot\\boldsymbol K$ の値を $j_\\pm$ で表せ．\n\\item 4元ベクトル上の生成子 $(J^{\\mu\\nu})^\\alpha{}_\\beta=i(g^{\\mu\\alpha}\\delta^\\nu_\\beta-g^{\\nu\\alpha}\\delta^\\mu_\\beta)$（$g=\\mathrm{diag}(1,-1,-1,-1)$），$J^i=\\tfrac12\\epsilon^{ijk}J^{jk}$，$K^i=J^{0i}$ について $\\boldsymbol J^2-\\boldsymbol K^2$ と $\\boldsymbol J\\cdot\\boldsymbol K$ を計算し，4元ベクトルが $(\\tfrac12,\\tfrac12)$ であることを確かめよ．\n\\item 反対称テンソル $F^{\\alpha\\beta}$（6次元）上で $\\boldsymbol J^2-\\boldsymbol K^2$ と $\\boldsymbol J\\cdot\\boldsymbol K$ の固有値を求め，この表現を既約分解せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\boldsymbol J^2-\\boldsymbol K^2=2[j_+(j_++1)+j_-(j_-+1)]$，$\\boldsymbol J\\cdot\\boldsymbol K=-i[j_+(j_++1)-j_-(j_-+1)]$．　(2) $\\boldsymbol J^2-\\boldsymbol K^2=3$，$\\boldsymbol J\\cdot\\boldsymbol K=0$ → $(\\tfrac12,\\tfrac12)$．　(3) $\\boldsymbol J^2-\\boldsymbol K^2=4$（6重），$\\boldsymbol J\\cdot\\boldsymbol K=\\pm2i$（各3重）→ $(1,0)\\oplus(0,1)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol J_\\pm^2=\\tfrac14(\\boldsymbol J^2-\\boldsymbol K^2\\pm i(\\boldsymbol J\\cdot\\boldsymbol K+\\boldsymbol K\\cdot\\boldsymbol J))$．$[J^i,K^i]=i\\epsilon^{iik}K^k=0$（和をとらない）より $\\boldsymbol K\\cdot\\boldsymbol J=\\boldsymbol J\\cdot\\boldsymbol K$．よって和は $\\tfrac12(\\boldsymbol J^2-\\boldsymbol K^2)$，差は $i\\boldsymbol J\\cdot\\boldsymbol K$．これを $\\boldsymbol J_\\pm^2=j_\\pm(j_\\pm+1)$ について解けば答えの式を得る．\n\n(2) $J^i$ は空間成分に通常のスピン1回転として作用し，時間成分 $e_0$ には $0$ を与えるので $\\boldsymbol J^2=\\mathrm{diag}(0,2,2,2)$．$K^1=J^{01}$ の成分は $(K^1)^0{}_1=i$，$(K^1)^1{}_0=i$ だけなので $(K^1)^2=-(E_{00}+E_{11})$（$E_{\\alpha\\alpha}$ は対角射影）．3方向を足して $\\boldsymbol K^2=-\\mathrm{diag}(3,1,1,1)$．ゆえに $\\boldsymbol J^2-\\boldsymbol K^2=3\\cdot\\mathbf 1$．また $K^1$ は $e_0\\leftrightarrow e_1$ を移すだけで，$J^1$ は $e_0,e_1$ をともに消すので $J^1K^1=0$，同様に $\\boldsymbol J\\cdot\\boldsymbol K=0$．(1) より $j_+(j_++1)=j_-(j_-+1)=3/4$，すなわち $(\\tfrac12,\\tfrac12)$（次元 $2\\cdot2=4$ と整合）．\n\n(3) $E^i=F^{0i}$，$B^i=-\\tfrac12\\epsilon^{ijk}F^{jk}$ と分けると，回転では $\\boldsymbol E,\\boldsymbol B$ はともにベクトル（$\\boldsymbol J^2=2$）．無限小ブースト（速度 $\\boldsymbol v$）では $\\delta\\boldsymbol E=\\boldsymbol v\\times\\boldsymbol B$, $\\delta\\boldsymbol B=-\\boldsymbol v\\times\\boldsymbol E$ の型で混ざるので $\\delta(\\boldsymbol E\\pm i\\boldsymbol B)=\\mp i\\,\\boldsymbol v\\times(\\boldsymbol E\\pm i\\boldsymbol B)$ となり，$\\boldsymbol E\\pm i\\boldsymbol B$ はそれぞれ3次元の不変部分空間で，その上でブースト生成子は回転生成子の $\\pm i$ 倍（$\\boldsymbol K=\\pm' i\\boldsymbol J$）として働く．すると $\\boldsymbol K^2=-\\boldsymbol J^2=-2$, $\\boldsymbol J^2-\\boldsymbol K^2=4$, $\\boldsymbol J\\cdot\\boldsymbol K=\\pm' 2i$．(1) より $j_+(j_++1)+j_-(j_-+1)=2$, $j_+(j_++1)-j_-(j_-+1)=\\pm2$，すなわち $(j_+,j_-)=(1,0)$ または $(0,1)$．よって 6 次元表現は $(1,0)\\oplus(0,1)$（自己双対・反自己双対部分）に分解する．$6\\times6$ 行列の数値対角化でも固有値 $4$（6重），$\\pm2i$（各3重）が得られる．"
+   }
+  ],
+  "idea": {
+   "tex": "二つのカシミール J²−K² と J·K の値だけで (j+,j−) が決まる．電磁場テンソルは E±iB に分かれて (1,0)⊕(0,1) になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ローレンツ群",
+   "表現論",
+   "カシミール演算子",
+   "自己双対",
+   "電磁場テンソル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-02-031",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-113",
+  "level": 3,
+  "minutes": 30,
+  "theme": "自由場の正規順序積のOPEと3点関数での検証",
+  "topic": "自由場の正規順序積のOPEと3点関数での検証",
+  "statement": {
+   "tex": "4次元 Euclid 空間の質量 0 の自由実スカラー場 $S=\\int d^4x\\,\\frac12(\\partial\\phi)^2$ を考える．2点関数は $\\langle\\phi(x)\\phi(0)\\rangle=G(x)=\\dfrac{1}{4\\pi^2x^2}$ である．\n\\begin{enumerate}\n\\item Wick の定理を用いて，$:\\!\\phi^3(x)\\!:\\;:\\!\\phi^3(0)\\!:$ を $G(x)$ と正規順序積 $:\\!\\phi^{3-k}(x)\\phi^{3-k}(0)\\!:$（$k=0,1,2,3$）の和で表せ（各項の組合せ係数を求めよ）．\n\\item $|x|\\to0$ での演算子積展開 $:\\!\\phi^3(x)\\!:\\;:\\!\\phi^3(0)\\!:=\\sum_nC_n(x)\\,\\mathcal{O}_n(0)$ のうち，正準次元 $\\Delta_n\\le4$ の演算子 $\\mathcal O_n$ とその係数 $C_n(x)$ をすべて求めよ．$\\Delta=3$ の演算子が全微分（下位の演算子の微分）であることにも注意せよ．\n\\item (2) の OPE を使って3点関数 $\\langle:\\!\\phi^3(x)\\!:\\;:\\!\\phi^3(0)\\!:\\;:\\!\\phi^2(y)\\!:\\rangle$ の $|x|\\ll|y|$ での振る舞いを $O(|x|)$ の相対補正まで求め，Wick の定理による厳密な結果を展開したものと比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $6G^3+18G^2:\\!\\phi(x)\\phi(0)\\!:+9G:\\!\\phi^2(x)\\phi^2(0)\\!:+:\\!\\phi^3(x)\\phi^3(0)\\!:$．\n(2) $\\mathbf 1$：$\\dfrac{6}{(4\\pi^2)^3x^6}$；$:\\!\\phi^2\\!:$：$\\dfrac{18}{16\\pi^4x^4}$；$:\\!\\phi\\partial_\\mu\\phi\\!:=\\frac12\\partial_\\mu:\\!\\phi^2\\!:$：$\\dfrac{18x^\\mu}{16\\pi^4x^4}$；$:\\!\\phi\\partial_\\mu\\partial_\\nu\\phi\\!:$：$\\dfrac{9x^\\mu x^\\nu}{16\\pi^4x^4}$；$:\\!\\phi^4\\!:$：$\\dfrac{9}{4\\pi^2x^2}$．\n(3) $36G(x)^2G(y)^2\\big[1+\\frac{2x\\cdot y}{y^2}+O(x^2)\\big]$．厳密な結果 $36G(x)^2G(y)G(x-y)$ の展開と一致．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $x$ の3つの $\\phi$ と $0$ の3つの $\\phi$ の間で $k$ 本の縮約を作る方法は，各側から $k$ 個を選ぶ $\\binom3k^2$ 通りと組合せ方 $k!$ 通りで $\\binom3k^2k!$．$k=3,2,1,0$ でそれぞれ $6,18,9,1$：\n\\[ :\\!\\phi^3(x)\\!::\\!\\phi^3(0)\\!:=6G^3+18G^2:\\!\\phi(x)\\phi(0)\\!:+9G:\\!\\phi^2(x)\\phi^2(0)\\!:+:\\!\\phi^3(x)\\phi^3(0)\\!:. \\]\n（同じ点どうしの縮約は正規順序で除かれている．）\n\n\\textbf{(2)} 正規順序積の中では $\\phi(x)$ を Taylor 展開してよい：$\\phi(x)=\\phi(0)+x^\\mu\\partial_\\mu\\phi+\\frac12x^\\mu x^\\nu\\partial_\\mu\\partial_\\nu\\phi+\\cdots$．$[\\phi]=1$ なので次元を数えると\n・$6G^3=\\dfrac{6}{(4\\pi^2)^3x^6}$：単位演算子（$\\Delta=0$）．\n・$18G^2:\\!\\phi(x)\\phi(0)\\!:$ から $\\Delta=2,3,4$：$18G^2\\big[:\\!\\phi^2\\!:+x^\\mu:\\!\\partial_\\mu\\phi\\,\\phi\\!:+\\frac12x^\\mu x^\\nu:\\!\\partial_\\mu\\partial_\\nu\\phi\\,\\phi\\!:\\big]$，$G^2=\\frac{1}{16\\pi^4x^4}$．\n・$9G:\\!\\phi^2(x)\\phi^2(0)\\!:\\to9G:\\!\\phi^4\\!:$（$\\Delta=4$，微分付きは $\\Delta\\ge5$）．\n・$:\\!\\phi^3\\phi^3\\!:$ は $\\Delta\\ge6$ で除外．\nよって答えの係数を得る．$:\\!\\phi\\partial_\\mu\\phi\\!:=\\frac12\\partial_\\mu:\\!\\phi^2\\!:$ は $:\\!\\phi^2\\!:$ の微分（子孫演算子）で，その係数は $C_{\\phi^2}$ の $x^\\mu$ 倍で，$C_{\\phi^2}\\big[:\\!\\phi^2\\!:+\\frac12x^\\mu\\partial_\\mu:\\!\\phi^2\\!:\\big]$ は $C_{\\phi^2}:\\!\\phi^2(x/2)\\!:$ の展開の最初の2項（中点まわりの展開）に当たるので，主要な係数 $C_{\\phi^2}$ から自動的に決まる．\n\n\\textbf{(3)} $\\langle\\mathcal O_n(0):\\!\\phi^2(y)\\!:\\rangle$ が 0 でないのは $\\phi$ を2個含む演算子のみ．$\\langle:\\!\\phi^2(0)\\!::\\!\\phi^2(y)\\!:\\rangle=2G(y)^2$，$\\langle:\\!\\partial_\\mu\\phi\\,\\phi(0)\\!::\\!\\phi^2(y)\\!:\\rangle=2\\,\\partial_\\mu G(z-y)|_{z=0}\\,G(y)=2\\cdot\\frac{2y_\\mu}{y^2}G(y)^2$．したがって\n\\[ \\langle\\cdots\\rangle\\simeq18G(x)^2\\Big[2G(y)^2+x^\\mu\\frac{4y_\\mu}{y^2}G(y)^2\\Big]=36G(x)^2G(y)^2\\Big[1+\\frac{2x\\cdot y}{y^2}+O(x^2)\\Big]. \\]\n厳密には，$:\\!\\phi^2(y)\\!:$ の2つの $\\phi$ は $x$ と $0$ に1本ずつ縮約する必要があり（片側に2本だと残りの本数が合わない），$3\\cdot3\\cdot2=18$ 通り，残る $x$ と $0$ の2本ずつの縮約が $2!$ 通りで\n\\[ \\langle\\cdots\\rangle=36\\,G(x)^2G(x-y)G(y). \\]\n$G(x-y)=G(y)\\big[1+\\frac{2x\\cdot y}{y^2}+O(x^2)\\big]$ より OPE の結果と $O(|x|)$ まで一致する．OPE は短距離の特異性 $G(x)^2\\sim x^{-4}$ と長距離の情報（$y$ 依存性）をきれいに分離する．"
+   }
+  ],
+  "idea": {
+   "tex": "自由場の正規順序積の OPE は縮約の組合せと Taylor 展開で決まり，次元 ≤4 の係数だけで3点関数の短距離挙動を補正項まで再現できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "演算子積展開",
+   "Wickの定理",
+   "正規順序積",
+   "自由場",
+   "共形次元"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-02-032",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-113",
+  "level": 3,
+  "minutes": 25,
+  "theme": "負の4次結合とコヒーレント状態",
+  "topic": "負の4次結合とコヒーレント状態",
+  "statement": {
+   "tex": "1自由度の量子系 $H=\\frac{p^2}{2}+\\frac{\\omega^2}{2}x^2-\\frac{g}{4}x^4$（$g>0$，$\\hbar=1$）を考える．調和部分の消滅演算子 $a=\\sqrt{\\omega/2}\\,x+ip/\\sqrt{2\\omega}$ を用いたコヒーレント状態 $|\\alpha\\rangle$（$a|\\alpha\\rangle=\\alpha|\\alpha\\rangle$，$\\alpha$ は実数）で $\\langle x\\rangle=x_0=\\alpha\\sqrt{2/\\omega}$ とする．\n\\begin{enumerate}\n\\item $\\langle\\alpha|H|\\alpha\\rangle$ を $x_0,\\omega,g$ で表せ．\n\\item $\\langle H\\rangle$ が下に有界でないことを示し，$\\langle H\\rangle$ が再び $\\omega/2$ に等しくなる $x_0^2$ を $g$ の最低次まで求めよ．\n\\item 体積 $V$ の箱の中の実スカラー場 $\\mathcal H=\\frac12\\pi^2+\\frac12(\\nabla\\phi)^2+\\frac12m^2\\phi^2-\\frac{g}{4}\\phi^4$（$g>0$，正規順序積）で，一様な期待値 $\\langle\\phi\\rangle=\\phi_0$ を持つコヒーレント状態のエネルギー期待値を求め，場の理論では不安定性がどう強まるかを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\langle H\\rangle=\\dfrac\\omega2+\\dfrac{\\omega^2x_0^2}{2}-\\dfrac g4\\Bigl(x_0^4+\\dfrac{3x_0^2}{\\omega}+\\dfrac{3}{4\\omega^2}\\Bigr)$．　(2) $x_0\\to\\infty$ で $-\\frac g4x_0^4\\to-\\infty$；$x_0^2\\simeq\\dfrac{2\\omega^2}{g}-\\dfrac3\\omega$．　(3) $\\langle:H:\\rangle=V\\bigl(\\frac12m^2\\phi_0^2-\\frac g4\\phi_0^4\\bigr)$；体積に比例して $-\\infty$ に向かう．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $x=(a+a^\\dagger)/\\sqrt{2\\omega}$．コヒーレント状態では $x=x_0+\\delta x$，$\\delta x$ の分布は基底状態と同じガウス分布で $\\langle\\delta x^2\\rangle=\\sigma^2=\\frac1{2\\omega}$，奇数次モーメントは0，$\\langle\\delta x^4\\rangle=3\\sigma^4$．よって\n\\[ \\langle x^2\\rangle=x_0^2+\\sigma^2,\\quad \\langle x^4\\rangle=x_0^4+6x_0^2\\sigma^2+3\\sigma^4. \\]\n運動エネルギーと調和項は $\\langle\\frac{p^2}2+\\frac{\\omega^2x^2}2\\rangle=\\omega(\\alpha^2+\\frac12)=\\frac\\omega2+\\frac{\\omega^2x_0^2}{2}$．合わせて\n\\[ \\langle H\\rangle=\\frac\\omega2+\\frac{\\omega^2x_0^2}{2}-\\frac g4\\Bigl(x_0^4+\\frac{3x_0^2}{\\omega}+\\frac{3}{4\\omega^2}\\Bigr). \\]\n(2) $x_0\\to\\infty$ で $-\\frac g4x_0^4$ が支配し $\\langle H\\rangle\\to-\\infty$．変分原理より $H$ の固有値（があるとしても）の下限は存在しない．$u=x_0^2$ として $\\langle H\\rangle=\\frac\\omega2$ の条件は $\\frac g4u^2+(\\frac{3g}{4\\omega}-\\frac{\\omega^2}2)u+\\frac{3g}{16\\omega^2}=0$．大きい根を $g$ で展開すると\n\\[ u=\\frac{\\omega^3-\\frac{3g}2+\\sqrt{\\omega^6-3g\\omega^3+\\frac32g^2}}{g\\omega}\\simeq\\frac{2\\omega^2}{g}-\\frac3\\omega. \\]\n主要項は古典的な $V(x)=\\frac{\\omega^2}2x^2-\\frac g4x^4=0$ の点 $x^2=2\\omega^2/g$ で，量子揺らぎによる補正が $-3/\\omega$．\n(3) 場をモード展開すると，一様なコヒーレント状態は各モードについて上と同じ構造を持ち，正規順序積 $:\\phi^n:$ のコヒーレント状態期待値は古典値 $\\phi_0^n$ そのもの（ずれ部分の縮約は正規順序で除かれている）．勾配項は一様なので0．よって $\\langle:H:\\rangle=V\\bigl(\\frac12m^2\\phi_0^2-\\frac g4\\phi_0^4\\bigr)$．$\\phi_0^2>2m^2/g$ で負となり，その値は体積 $V$ に比例していくらでも負になる．量子力学的にはトンネルで「落ちる」先が無限に低いことに加え，場の理論では局在した泡（有限体積の領域だけ $\\phi_0$ を大きくした状態）を作ることで任意に低いエネルギー状態が構成でき，真空の崩壊が局所的に起こり得る．"
+   }
+  ],
+  "idea": {
+   "tex": "負の4次結合はコヒーレント状態という具体的な試行状態でエネルギーを下に非有界にし，場の理論では体積倍される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "真空の安定性",
+   "コヒーレント状態",
+   "4次結合",
+   "変分原理",
+   "正規順序"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-02-033",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-113",
+  "level": 3,
+  "minutes": 30,
+  "theme": "境界条件が決めるカシミール力の符号",
+  "topic": "境界条件が決めるカシミール力の符号",
+  "statement": {
+   "tex": "1 次元の質量ゼロのスカラー場（分散 $\\omega=c|\\kappa|$）の零点エネルギー $E=\\sum_n\\frac12\\hbar c\\kappa_n$ を，熱核型の切断 $e^{-\\kappa_na}$（$a\\ll L$）で正則化する．\n\\begin{enumerate}\n\\item 長さ $L$ の区間の一端で場が 0（ディリクレ），他端で微分が 0（ノイマン）の場合，モードは $\\kappa_n=(n+\\tfrac12)\\pi/L$（$n=0,1,\\dots$）である．$E(L)$ を $a\\to0$ で展開し，発散項と有限項を求めよ．壁にはたらく力は引力か斥力か．\n\\item 周長 $L$ のリング上で，周期境界条件（$\\kappa=2\\pi n/L$，$n\\in\\mathbb Z$）と反周期境界条件（$\\kappa=2\\pi(n+\\tfrac12)/L$）のそれぞれについて有限部分を求めよ．\n\\item (1)(2) の結果と，両端ディリクレの結果 $-\\pi\\hbar c/24L$ を比較して，有限項の符号を決める要因を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E=\\dfrac{\\hbar cL}{2\\pi a^2}+\\dfrac{\\pi\\hbar c}{48L}+O(a^2/L^3)$；$F=+\\dfrac{\\pi\\hbar c}{48L^2}$ で斥力．\n(2) 周期：$-\\dfrac{\\pi\\hbar c}{6L}$，反周期：$+\\dfrac{\\pi\\hbar c}{12L}$（発散項はともに $\\hbar cL/2\\pi a^2$）．\n(3) モードが整数格子のとき負，半整数だけずれると正（$\\sum n\\to-\\frac1{12}$，$\\sum(n+\\frac12)\\to+\\frac1{24}$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $t=\\pi a/L$ とおくと $E=\\frac{\\pi\\hbar c}{2L}\\sum_{n\\ge0}(n+\\tfrac12)e^{-(n+1/2)t}$．$\\sum_{n\\ge0}e^{-(n+1/2)t}=\\frac{1}{2\\sinh(t/2)}$ を $t$ で微分して符号を変えると\n\\[ \\sum_{n\\ge0}(n+\\tfrac12)e^{-(n+\\frac12)t}=\\frac{\\cosh(t/2)}{4\\sinh^2(t/2)}=\\frac{1}{t^2}+\\frac{1}{24}+O(t^2). \\]\nよって $E=\\frac{\\pi\\hbar c}{2L}\\left(\\frac{L^2}{\\pi^2a^2}+\\frac1{24}\\right)=\\frac{\\hbar cL}{2\\pi a^2}+\\frac{\\pi\\hbar c}{48L}$．発散項は $L$ に比例し（外側の場の寄与と合わせると力に効かない体積項），力は $F=-\\partial E_{\\text{fin}}/\\partial L=+\\frac{\\pi\\hbar c}{48L^2}>0$：$L$ を広げる向きの斥力．\n\n(2) 周期：$n=0$ は寄与 0，$\\pm n$ が同じなので $E=2\\cdot\\frac{\\hbar c}{2}\\frac{2\\pi}{L}\\sum_{n\\ge1}ne^{-nt'}$，$t'=2\\pi a/L$．$\\sum ne^{-nt'}=\\frac{e^{-t'}}{(1-e^{-t'})^2}=\\frac{1}{t'^2}-\\frac1{12}+O(t'^2)$ より\n\\[ E=\\frac{2\\pi\\hbar c}{L}\\left(\\frac{L^2}{4\\pi^2a^2}-\\frac1{12}\\right)=\\frac{\\hbar cL}{2\\pi a^2}-\\frac{\\pi\\hbar c}{6L}. \\]\n反周期：$\\kappa=\\pm2\\pi(n+\\frac12)/L$（$n\\ge0$）で，(1) の級数を $t'$ で使い\n\\[ E=\\frac{2\\pi\\hbar c}{L}\\left(\\frac{1}{t'^2}+\\frac1{24}\\right)=\\frac{\\hbar cL}{2\\pi a^2}+\\frac{\\pi\\hbar c}{12L}. \\]\n\n(3) 発散項はどの場合も $\\hbar cL/2\\pi a^2$（単位長さあたりのモード密度は境界条件によらない）．有限項は正則化された $\\sum n=-1/12$ と $\\sum(n+\\frac12)=+1/24$（フルヴィッツのゼータ $\\zeta(-1,\\frac12)$）の符号の違いから来る．同種の境界条件（DD，周期）では引力的・負のエネルギー，モードが半整数シフトする混合境界条件（DN，反周期）では斥力的・正のエネルギーとなる．DN の値 $+\\pi\\hbar c/48L$ は DD の $-1/2$ 倍である．"
+   }
+  ],
+  "idea": {
+   "tex": "カシミールエネルギーの有限部分の符号はモード格子のずれで決まり，整数格子（DD・周期）は引力，半整数格子（DN・反周期）は斥力になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "カシミール効果",
+   "零点エネルギー",
+   "正則化",
+   "ゼータ関数",
+   "境界条件"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-02-034",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-113",
+  "level": 3,
+  "minutes": 30,
+  "theme": "弦の量子化とゼータ正則化真空エネルギー",
+  "topic": "弦の量子化とゼータ正則化真空エネルギー",
+  "statement": {
+   "tex": "長さ $L$ の弦（両端固定，波の速さ $c$，$\\hbar=1$）の横振動を基準振動で展開すると，ハミルトニアンは\n\\[ H=\\sum_{n=1}^{\\infty}\\tfrac12\\left(p_n^2+\\omega_n^2q_n^2\\right),\\qquad \\omega_n=\\frac{n\\pi c}{L} \\]\nとなる．$[q_n,p_m]=i\\delta_{nm}$ とし，$a_n=\\sqrt{\\omega_n/2}\\,q_n+ip_n/\\sqrt{2\\omega_n}$ を導入する．\n\\begin{enumerate}\n\\item $H=\\sum_n\\omega_n(a_n^\\dagger a_n+\\tfrac12)$ と書けることを用いて，零点エネルギー $E_0=\\tfrac12\\sum_n\\omega_n$ をリーマンのゼータ関数の解析接続 $\\sum_{n\\ge1}n^{-s}\\to\\zeta(s)$ で有限化せよ．\n\\item 端点を動かして $L$ を変えるとき，弦が端点に及ぼす力 $F=-\\partial E_0/\\partial L$ を求め，引力か斥力か答えよ．\n\\item 真空からのエネルギーが $4\\omega_1$ および $5\\omega_1$ の状態の縮退度をそれぞれ求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_0=\\frac{\\pi c}{2L}\\zeta(-1)=-\\frac{\\pi c}{24L}$ (2) $F=-\\frac{\\pi c}{24L^2}$（$L$ を縮める向き＝引力） (3) 5 重，7 重"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $a_n^\\dagger a_n=\\frac{\\omega_n}{2}q_n^2+\\frac{p_n^2}{2\\omega_n}+\\frac{i}{2}[q_n,p_n]=\\frac{1}{\\omega_n}\\left(\\tfrac12 p_n^2+\\tfrac12\\omega_n^2q_n^2\\right)-\\tfrac12$ より $H=\\sum_n\\omega_n(a_n^\\dagger a_n+\\frac12)$．基底状態 $a_n|0\\rangle=0$ のエネルギーは\n\\[ E_0=\\frac12\\sum_{n=1}^\\infty\\frac{n\\pi c}{L}=\\frac{\\pi c}{2L}\\sum_n n\\;\\to\\;\\frac{\\pi c}{2L}\\zeta(-1)=\\frac{\\pi c}{2L}\\left(-\\frac1{12}\\right)=-\\frac{\\pi c}{24L}. \\]\n(2) $F=-\\dfrac{\\partial E_0}{\\partial L}=-\\dfrac{\\pi c}{24L^2}<0$．$L$ が減る向きの力，すなわち端点どうしを引き寄せる引力（1 次元カシミール力）．\n(3) $[H,a_n^\\dagger]=\\omega_na_n^\\dagger$ より，$\\prod_n(a_n^\\dagger)^{l_n}|0\\rangle$ の励起エネルギーは $\\sum_n l_n\\omega_n=\\omega_1\\sum_n n\\,l_n$．よって励起エネルギー $N\\omega_1$ の縮退度は $\\sum_n n l_n=N$ を満たす $(l_n)$ の数＝整数 $N$ の分割数 $p(N)$．$p(4)=5$（$4,3+1,2+2,2+1+1,1+1+1+1$），$p(5)=7$．"
+   }
+  ],
+  "idea": {
+   "tex": "独立調和振動子の集まりとしての量子化に，ゼータ正則化による零点エネルギーと分割数による縮退を組み合わせた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $E_0$：-πc/(24L)\n(2) $F$：-πc/(24L^2)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "調和振動子",
+   "生成消滅演算子",
+   "零点エネルギー",
+   "カシミール効果",
+   "ゼータ正則化",
+   "分割数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-02-035",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-113",
+  "level": 3,
+  "minutes": 35,
+  "theme": "円周上のスカラー場のモード規格化と相関関数",
+  "topic": "円周上のスカラー場のモード規格化と相関関数",
+  "statement": {
+   "tex": "周長 $L$ の円周（$x\\sim x+L$）上の $1+1$ 次元実スカラー場を考える．ハミルトニアンは $H=\\int_0^L dx\\,\\left[\\frac12\\pi^2+\\frac12(\\partial_x\\phi)^2+\\frac12m^2\\phi^2\\right]$，$k_n=2\\pi n/L$（$n\\in\\mathbb Z$），$\\omega_n=\\sqrt{k_n^2+m^2}$ とする．場を\n\\[ \\phi(x)=\\sum_n N_n\\left(a_ne^{ik_nx}+a_n^\\dagger e^{-ik_nx}\\right),\\quad \\pi(x)=\\sum_n(-i)M_n\\left(a_ne^{ik_nx}-a_n^\\dagger e^{-ik_nx}\\right) \\]\nと展開する（$N_n,M_n>0$ は $n\\to-n$ で不変，$[a_n,a_m^\\dagger]=\\delta_{nm}$）．\n\\begin{enumerate}\n\\item $[\\phi(x),\\pi(y)]=i\\delta(x-y)$ が成り立ち，かつ $H$ が $a_na_{-n}$ 型の項を含まない（対角的な）ことから $N_n,M_n$ を決定せよ．\n\\item 真空相関 $G(x)=\\langle0|\\phi(x)\\phi(0)|0\\rangle$ をモード和で表し，$m\\to0$ でどの項がどのように発散するか述べよ．\n\\item $m\\to0$ で $n=0$ の項を除いた部分 $G'(x)$ を閉じた形で求め，$x\\to0$ での振る舞いを答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $N_n=1/\\sqrt{2L\\omega_n}$，$M_n=\\sqrt{\\omega_n/(2L)}$ (2) $G=\\sum_n e^{ik_nx}/(2L\\omega_n)$，$n=0$ 項 $1/(2Lm)$ が発散 (3) $G'(x)=-\\frac1{2\\pi}\\ln\\left|2\\sin\\frac{\\pi x}{L}\\right|$，$x\\to0$ で $-\\frac1{2\\pi}\\ln(2\\pi x/L)$ の対数発散"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $[\\phi(x),\\pi(y)]=\\sum_n N_nM_n(-i)\\left(-e^{ik_n(x-y)}-e^{-ik_n(x-y)}\\right)=i\\sum_n2N_nM_ne^{ik_n(x-y)}$（$n\\to-n$ 対称性を使用）．$\\delta(x-y)=\\frac1L\\sum_ne^{ik_n(x-y)}$ と比べて $N_nM_n=\\frac1{2L}$．次に $H$ に代入すると，$a_na_{-n}$ の係数は $\\frac L2\\left(-M_n^2+(k_n^2+m^2)N_n^2\\right)$ に比例するので，消えるには $M_n=\\omega_nN_n$．よって $N_n=1/\\sqrt{2L\\omega_n}$，$M_n=\\sqrt{\\omega_n/2L}$，このとき $H=\\sum_n\\omega_n(a_n^\\dagger a_n+\\frac12)$．\n(2) $G(x)=\\sum_nN_n^2e^{ik_nx}=\\sum_n\\dfrac{e^{ik_nx}}{2L\\omega_n}$．$n\\ne0$ の項は $m\\to0$ で有限だが，$n=0$（零モード）の項 $1/(2Lm)$ が $m\\to0$ で発散する．零モードは復元力のない自由粒子（$\\frac12\\pi_0^2$）となり，規格化可能な基底状態が無いことの反映．\n(3) $G'=\\sum_{n\\ne0}\\dfrac{e^{2\\pi inx/L}}{2L\\cdot2\\pi|n|/L}=\\dfrac1{2\\pi}\\sum_{n\\ge1}\\dfrac{\\cos(2\\pi nx/L)}{n}=-\\dfrac1{2\\pi}\\ln\\left|2\\sin\\dfrac{\\pi x}{L}\\right|$（$\\sum_{n\\ge1}\\cos(n\\theta)/n=-\\ln|2\\sin(\\theta/2)|$）．$x\\to0$ で $-\\frac1{2\\pi}\\ln(2\\pi x/L)$ と対数的に発散し，2 次元無質量場の対数型相関を再現する．"
+   }
+  ],
+  "idea": {
+   "tex": "場の交換関係とハミルトニアンの対角性からモード規格化を逆に決め，有限体積での零モード問題と2次元の対数相関を導く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "モード展開",
+   "正準交換関係",
+   "零モード",
+   "2次元スカラー場",
+   "相関関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-02-036",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-113",
+  "level": 3,
+  "minutes": 30,
+  "theme": "真空のエネルギー密度と圧力（カットオフ）",
+  "topic": "真空のエネルギー密度と圧力（カットオフ）",
+  "statement": {
+   "tex": "質量 $m$ の自由実スカラー場（$\\mathcal L=\\frac12\\partial_\\mu\\phi\\partial^\\mu\\phi-\\frac12m^2\\phi^2$，計量 $(+,-,-,-)$）のエネルギー運動量テンソル $T^{\\mu\\nu}=\\partial^\\mu\\phi\\partial^\\nu\\phi-\\eta^{\\mu\\nu}\\mathcal L$ を，正規順序化せずに真空で期待値をとる．\n\\begin{enumerate}\n\\item $\\rho=\\langle0|T^{00}|0\\rangle$ と $P\\,\\delta^{ij}=\\langle0|T^{ij}|0\\rangle$ を運動量積分で表せ．\n\\item $|\\vec p|<\\Lambda$ のカットオフを入れ，$\\rho$ を $\\Lambda\\gg m$ で $m^4$ の次数まで展開せよ．\n\\item $m=0$ のとき $P/\\rho$ を求めよ．ローレンツ不変な真空なら $\\langle T^{\\mu\\nu}\\rangle\\propto\\eta^{\\mu\\nu}$ となるはずだが，それと比べて何が言えるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\rho=\\int\\frac{d^3p}{(2\\pi)^3}\\frac{E_p}2$，$P=\\int\\frac{d^3p}{(2\\pi)^3}\\frac{p^2}{6E_p}$ (2) $\\rho=\\frac{\\Lambda^4}{16\\pi^2}+\\frac{m^2\\Lambda^2}{16\\pi^2}-\\frac{m^4}{32\\pi^2}\\ln\\frac{2\\Lambda}{m}+\\frac{m^4}{128\\pi^2}+O(m^6/\\Lambda^2)$ (3) $P/\\rho=1/3$（放射と同じ）．$\\eta^{\\mu\\nu}$ 型なら $P=-\\rho$ なので，カットオフ正則化はローレンツ不変性を破る"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\langle0|\\phi(x)\\phi(y)|0\\rangle=\\int\\frac{d^3p}{(2\\pi)^3}\\frac{1}{2E_p}e^{-ip\\cdot(x-y)}$ を微分して一致点極限をとると，$\\langle\\dot\\phi^2\\rangle=\\int\\frac{E^2}{2E}$，$\\langle\\partial_i\\phi\\partial_j\\phi\\rangle=\\int\\frac{p_ip_j}{2E}=\\delta_{ij}\\int\\frac{p^2}{6E}$，$\\langle\\phi^2\\rangle=\\int\\frac1{2E}$（$\\int\\equiv\\int\\frac{d^3p}{(2\\pi)^3}$）．\n$\\langle\\mathcal L\\rangle=\\frac12\\int\\frac{E^2-p^2-m^2}{2E}=0$．$T^{00}=\\frac12\\dot\\phi^2+\\frac12(\\nabla\\phi)^2+\\frac12m^2\\phi^2$ より $\\rho=\\frac12\\int\\frac{E^2+p^2+m^2}{2E}=\\int\\frac{E}{2}$．$T^{ij}=\\partial_i\\phi\\partial_j\\phi+\\delta^{ij}\\mathcal L$ より $P=\\int\\frac{p^2}{6E}$．\n(2) $\\rho=\\frac{1}{4\\pi^2}\\int_0^\\Lambda p^2\\sqrt{p^2+m^2}\\,dp$．原始関数を展開すると $\\int_0^\\Lambda p^2\\sqrt{p^2+m^2}dp=\\frac{\\Lambda^4}4+\\frac{m^2\\Lambda^2}4-\\frac{m^4}8\\ln\\frac{2\\Lambda}m+\\frac{m^4}{32}+O(m^6/\\Lambda^2)$．$4\\pi^2$ で割って答えを得る．\n(3) $\\int\\frac{d^3p}{(2\\pi)^3}=\\frac1{2\\pi^2}\\int p^2dp$ に注意して，$m=0$ で $\\rho=\\frac1{2\\pi^2}\\int_0^\\Lambda\\frac{p^3}{2}dp=\\frac{\\Lambda^4}{16\\pi^2}$，$P=\\frac1{2\\pi^2}\\int_0^\\Lambda\\frac{p^3}{6}dp=\\frac{\\Lambda^4}{48\\pi^2}$．よって $P/\\rho=1/3$．ローレンツ不変な真空では $\\langle T^{\\mu\\nu}\\rangle=-\\rho\\,\\eta^{\\mu\\nu}$，すなわち $P=-\\rho$（宇宙定数型）でなければならない．$P=\\rho/3$ になったのは，運動量カットオフが特定の慣性系を選び，ローレンツ不変性を破ったためである（次元正則化なら $P=-\\rho$ となる）．"
+   }
+  ],
+  "idea": {
+   "tex": "正規順序化で捨てる真空期待値を実際に計算し，カットオフ正則化が真空の状態方程式を w=1/3 にしてローレンツ不変性を壊すことを見る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "エネルギー運動量テンソル",
+   "真空エネルギー",
+   "正規順序",
+   "カットオフ",
+   "宇宙定数問題"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-02-037",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-113",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ハイゼンベルク方程式と移動系の分散関係",
+  "topic": "ハイゼンベルク方程式と移動系の分散関係",
+  "statement": {
+   "tex": "実スカラー場に対し，次のハミルトニアンを考える（$c>0$，$g$ は実定数）．\n\\[ H=\\int d^3x\\left[\\frac12\\pi^2+\\frac{c^2}2(\\nabla\\phi)^2+\\frac12m^2\\phi^2+g\\,\\pi\\,\\partial_x\\phi\\right] \\]\n等時刻交換関係は $[\\phi(\\vec x),\\pi(\\vec y)]=i\\delta^{(3)}(\\vec x-\\vec y)$（他は 0）とする．\n\\begin{enumerate}\n\\item ハイゼンベルク方程式 $\\dot{\\mathcal O}=i[H,\\mathcal O]$ から $\\dot\\phi$ と $\\dot\\pi$ を求めよ．\n\\item $\\phi$ が満たす 2 階の波動方程式を導き，平面波 $e^{-i\\omega t+i\\vec k\\cdot\\vec x}$ の分散関係 $\\omega(\\vec k)$ を求めよ．\n\\item 正ノルム側の枝 $\\omega_+(\\vec k)$ がすべての $\\vec k$ で非負となるための $g$ の条件と，そのときの $\\omega_+$ の最小値を求めよ．条件を破るとどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dot\\phi=\\pi+g\\partial_x\\phi$，$\\dot\\pi=c^2\\nabla^2\\phi-m^2\\phi+g\\partial_x\\pi$ (2) $(\\partial_t-g\\partial_x)^2\\phi=c^2\\nabla^2\\phi-m^2\\phi$，$\\omega=-gk_x\\pm\\sqrt{c^2k^2+m^2}$ (3) $|g|\\le c$，最小値 $m\\sqrt{1-g^2/c^2}$．$|g|>c$ では $\\omega_+$ が下に有界でなく，ハミルトニアンが下に有界でなくなる（不安定）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $[\\pi(\\vec x),\\phi(\\vec y)]=-i\\delta$ を用いる．$i[\\frac12\\int\\pi^2,\\phi(\\vec y)]=\\pi(\\vec y)$，$i[g\\int\\pi\\partial_x\\phi,\\phi(\\vec y)]=ig(-i)\\partial_y\\phi(\\vec y)=g\\partial_x\\phi$．よって $\\dot\\phi=\\pi+g\\partial_x\\phi$．\n同様に $i[\\frac{c^2}2\\int(\\nabla\\phi)^2+\\frac{m^2}2\\int\\phi^2,\\pi(\\vec y)]=c^2\\nabla^2\\phi-m^2\\phi$（部分積分）．$i[g\\int\\pi\\partial_x\\phi,\\pi(\\vec y)]=ig\\int\\pi(\\vec x)\\partial_{x}\\left(i\\delta(\\vec x-\\vec y)\\right)=-g\\int\\pi\\,\\partial_x\\delta=g\\partial_x\\pi(\\vec y)$．よって $\\dot\\pi=c^2\\nabla^2\\phi-m^2\\phi+g\\partial_x\\pi$．\n(2) $(\\partial_t-g\\partial_x)\\phi=\\pi$，$(\\partial_t-g\\partial_x)\\pi=c^2\\nabla^2\\phi-m^2\\phi$ より $(\\partial_t-g\\partial_x)^2\\phi=c^2\\nabla^2\\phi-m^2\\phi$．平面波を代入すると $-(\\omega+gk_x)^2=-c^2k^2-m^2$，$\\omega=-gk_x\\pm\\sqrt{c^2k^2+m^2}$．これは静止系の Klein–Gordon 場を速度 $g$ で動く系（ガリレイ的移動）から見たもの．\n(3) $\\omega_+=\\sqrt{c^2k^2+m^2}-gk_x$．$\\vec k=(k,0,0)$ で最小化：$c^2k/\\sqrt{c^2k^2+m^2}=g$ より $k=\\dfrac{gm}{c\\sqrt{c^2-g^2}}$（$|g|<c$ のとき存在），最小値 $\\omega_{\\min}=m\\sqrt{1-g^2/c^2}\\ge0$．$|g|\\le c$ なら全 $\\vec k$ で $\\omega_+\\ge0$．$|g|>c$ では $k\\to\\pm\\infty$ で $\\omega_+\\approx(c-|g|)|k|\\to-\\infty$ となり，正ノルム量子を作るほどエネルギーが下がる（媒質が波より速く動くときのチェレンコフ／超放射型不安定性）．"
+   }
+  ],
+  "idea": {
+   "tex": "ハイゼンベルク方程式から運動方程式を導く手順を，π∂φ 項を持つ非自明なハミルトニアンに適用し，安定性条件まで読み取る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ハイゼンベルク方程式",
+   "Klein-Gordon方程式",
+   "分散関係",
+   "エネルギーの有界性",
+   "超放射"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-02-038",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-113",
+  "level": 3,
+  "minutes": 25,
+  "theme": "複合演算子 :φ²: の行列要素と質量シフト",
+  "topic": "複合演算子 :φ²: の行列要素と質量シフト",
+  "statement": {
+   "tex": "自由実スカラー場（質量 $m$）で，相対論的規格化 $|p\\rangle=\\sqrt{2E_p}\\,a_{\\vec p}^\\dagger|0\\rangle$，$|p,q\\rangle=\\sqrt{2E_p2E_q}\\,a_{\\vec p}^\\dagger a_{\\vec q}^\\dagger|0\\rangle$（$\\vec p\\ne\\vec q$）を用いる．\n\\begin{enumerate}\n\\item $\\langle p|:\\phi(x)^2:|q\\rangle$ を求めよ．\n\\item $\\langle0|:\\phi(x)^2:|p,q\\rangle$ を求めよ．\n\\item 摂動 $H'=\\frac{\\delta m^2}{2}\\int d^3x:\\phi^2:$ による 1 粒子状態のエネルギーの 1 次の変化を求め，$E=\\sqrt{\\vec p^2+m^2+\\delta m^2}$ の展開と一致することを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2e^{i(p-q)\\cdot x}$ (2) $2e^{-i(p+q)\\cdot x}$ (3) $\\Delta E=\\delta m^2/(2E_p)$（$\\partial E/\\partial m^2=1/(2E)$ と一致）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$\\phi=\\phi^++\\phi^-$，$\\phi^+(x)=\\int\\frac{d^3k}{(2\\pi)^3}\\frac{a_ke^{-ik\\cdot x}}{\\sqrt{2E_k}}$，$\\phi^-=(\\phi^+)^\\dagger$ とすると $:\\phi^2:=\\phi^-\\phi^-+2\\phi^-\\phi^++\\phi^+\\phi^+$．$\\phi^+(x)|q\\rangle=e^{-iq\\cdot x}|0\\rangle$（$[a_k,a_q^\\dagger]=(2\\pi)^3\\delta$ による），$\\langle p|\\phi^-(x)=e^{ip\\cdot x}\\langle0|$．\n(1) 1 粒子間で残るのは $2\\phi^-\\phi^+$ のみ：$\\langle p|2\\phi^-\\phi^+|q\\rangle=2e^{ip\\cdot x}e^{-iq\\cdot x}=2e^{i(p-q)\\cdot x}$．\n(2) 残るのは $\\phi^+\\phi^+$：$\\phi^+\\phi^+|p,q\\rangle=2e^{-i(p+q)\\cdot x}|0\\rangle$（$\\phi^+$ が $p,q$ のどちらを消すかで 2 通り）．\n(3) $t=0$ で $\\int d^3x\\,\\langle p|:\\phi^2:|q\\rangle=2(2\\pi)^3\\delta^{(3)}(\\vec p-\\vec q)$，よって $\\langle p|H'|q\\rangle=\\delta m^2(2\\pi)^3\\delta^{(3)}(\\vec p-\\vec q)$．$\\langle p|q\\rangle=2E_p(2\\pi)^3\\delta^{(3)}(\\vec p-\\vec q)$ で割って $\\Delta E=\\delta m^2/(2E_p)$．一方 $\\sqrt{p^2+m^2+\\delta m^2}=E_p+\\frac{\\delta m^2}{2E_p}+\\cdots$ で一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "⟨0|φ|p⟩=e^{-ipx} の計算を複合演算子に拡張し，それを質量項の摂動として読み直すと分散関係の展開と整合する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "1粒子状態",
+   "相対論的規格化",
+   "正規順序積",
+   "行列要素",
+   "摂動論"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-02-039",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-113",
+  "level": 3,
+  "minutes": 30,
+  "theme": "スカラー場を反交換子で量子化すると",
+  "topic": "スカラー場を反交換子で量子化すると",
+  "statement": {
+   "tex": "実スカラー場 $\\phi(\\vec x)=\\int\\frac{d^3p}{(2\\pi)^3}\\frac1{\\sqrt{2E_p}}(a_pe^{i\\vec p\\cdot\\vec x}+a_p^\\dagger e^{-i\\vec p\\cdot\\vec x})$，$\\pi=\\int\\frac{d^3p}{(2\\pi)^3}(-i)\\sqrt{\\frac{E_p}2}(a_pe^{i\\vec p\\cdot\\vec x}-a_p^\\dagger e^{-i\\vec p\\cdot\\vec x})$ を，誤って反交換関係 $\\{a_p,a_q^\\dagger\\}=(2\\pi)^3\\delta^{(3)}(\\vec p-\\vec q)$，$\\{a_p,a_q\\}=0$ で量子化したとする．\n\\begin{enumerate}\n\\item 正規順序化しない $H=\\frac12\\int d^3x[\\pi^2+(\\nabla\\phi)^2+m^2\\phi^2]$ を $a,a^\\dagger$ で書き，何が起こるか述べよ．\n\\item 等時刻の $\\{\\phi(\\vec x),\\pi(\\vec y)\\}$ を求めよ．\n\\item $m=0$ のとき，等時刻の $\\{\\phi(\\vec x),\\phi(\\vec y)\\}$ を $r=|\\vec x-\\vec y|$ の関数として求め，因果律の観点から論ぜよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $H=\\frac12\\int E_p(a^\\dagger a+aa^\\dagger)$ は c 数になり，ダイナミクスが消える (2) $0$ (3) $\\frac{1}{2\\pi^2r^2}\\ne0$．空間的に離れた観測量が交換せず，因果律に反する"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 通常と同様の計算で（$a_pa_{-p}$ 型の項は $E^2-p^2-m^2=0$ で消える）$H=\\frac12\\int\\frac{d^3p}{(2\\pi)^3}E_p(a_p^\\dagger a_p+a_pa_p^\\dagger)=\\frac12\\int E_p\\{a_p,a_p^\\dagger\\}$ ＝ 定数（c 数）．$H$ が恒等演算子に比例するので，$[H,a_p^\\dagger]=0$ となり状態にエネルギーの差が無く，時間発展も自明．ボソン的な場の構造（$H=\\int E\\,a^\\dagger a$）が成立しない．\n(2) $\\{\\phi(\\vec x),\\pi(\\vec y)\\}=\\int\\frac{d^3p}{(2\\pi)^3}\\frac{-i}{2}\\left[-e^{i\\vec p\\cdot(\\vec x-\\vec y)}+e^{-i\\vec p\\cdot(\\vec x-\\vec y)}\\right]=0$（$\\vec p\\to-\\vec p$）．正準構造 $[\\phi,\\pi]=i\\delta$ の類似物が得られない．\n(3) $\\{\\phi(\\vec x),\\phi(\\vec y)\\}=\\int\\frac{d^3p}{(2\\pi)^3}\\frac{1}{2E}\\left(e^{i\\vec p\\cdot\\vec r}+e^{-i\\vec p\\cdot\\vec r}\\right)=2D(\\vec r)$．$m=0$ で $D(\\vec r)=\\frac{1}{4\\pi^2r}\\int_0^\\infty\\sin(pr)\\,dp=\\frac1{4\\pi^2r^2}$（収束因子 $e^{-\\epsilon p}$ で評価）．よって $\\frac{1}{2\\pi^2r^2}\\ne0$．観測量は場の偶数次の積で作られるので，$[\\phi(x)\\phi(x),\\phi(y)\\phi(y)]$ は $\\{\\phi,\\phi\\}$ を通じて 0 にならず，空間的に離れた測定が互いに影響してしまう．整数スピンの場は交換子で量子化しなければならない（スピンと統計の定理）．"
+   }
+  ],
+  "idea": {
+   "tex": "ディラック場を交換子で量子化したときの破綻の裏返しとして，スカラー場を反交換子で量子化すると H が自明になり因果律も破れることを具体的に計算する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 0\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "スピンと統計",
+   "反交換関係",
+   "因果律",
+   "微視的因果性",
+   "ハミルトニアン"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-02-040",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-113",
+  "level": 3,
+  "minutes": 30,
+  "theme": "横δ関数とCoulombゲージの非局所性",
+  "topic": "横δ関数とCoulombゲージの非局所性",
+  "statement": {
+   "tex": "ベクトル場を $\\mathbf f=\\mathbf f_T+\\mathbf f_L$（$\\nabla\\cdot\\mathbf f_T=0$，$\\nabla\\times\\mathbf f_L=0$）と分解し，横成分への射影を $f_{T,i}(\\mathbf x)=\\int d^3y\\,\\delta^T_{ij}(\\mathbf x-\\mathbf y)f_j(\\mathbf y)$ と書く．\n\\begin{enumerate}\n\\item 運動量空間で $\\delta^T_{ij}$ を求めよ．\n\\item 位置空間で $\\delta^T_{ij}(\\mathbf x)=\\frac23\\delta_{ij}\\delta^3(\\mathbf x)-\\dfrac{\\delta_{ij}-3\\hat x_i\\hat x_j}{4\\pi r^3}$ となることを示せ．（$\\partial_i\\partial_j\\frac1r$ の超関数としての $\\delta$ 関数部分に注意．）\n\\item Coulomb ゲージでは $[A_i(\\mathbf x),E_j(\\mathbf y)]=-i\\delta^T_{ij}(\\mathbf x-\\mathbf y)$ となる．このとき $[E_i(\\mathbf x),B_j(\\mathbf y)]$ は局所的（$\\mathbf x\\ne\\mathbf y$ で 0）であることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\delta_{ij}-k_ik_j/\\mathbf k^2$．　(2) 証明（解説参照）．　(3) 証明（解説参照）：$[B_j(\\mathbf y),E_i(\\mathbf x)]\\propto\\epsilon_{jkl}\\partial_k\\delta_{il}\\delta^3$ で横成分の非局所部分は回転で消える．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathbf f_L=\\nabla h$ は Fourier 空間で $\\mathbf k$ に平行，$\\mathbf f_T\\perp\\mathbf k$．よって $\\tilde f_{T,i}=(\\delta_{ij}-k_ik_j/k^2)\\tilde f_j$，すなわち $\\tilde\\delta^T_{ij}(\\mathbf k)=\\delta_{ij}-k_ik_j/k^2$．\n(2) $1/k^2$ の逆 Fourier 変換は $1/(4\\pi r)$，$-k_ik_j\\to\\partial_i\\partial_j$ なので\n\\[ \\delta^T_{ij}(\\mathbf x)=\\delta_{ij}\\delta^3(\\mathbf x)+\\partial_i\\partial_j\\frac{1}{4\\pi r}. \\]\n$r\\ne0$ では $\\partial_i\\partial_j\\frac1r=\\frac{3x_ix_j-r^2\\delta_{ij}}{r^5}$．原点の超関数部分は，トレースが $\\nabla^2\\frac1r=-4\\pi\\delta^3$ であり，回転対称性から $\\delta_{ij}$ に比例するので $-\\frac{4\\pi}{3}\\delta_{ij}\\delta^3$．まとめて\n\\[ \\partial_i\\partial_j\\frac1{4\\pi r}=-\\frac{\\delta_{ij}-3\\hat x_i\\hat x_j}{4\\pi r^3}-\\frac13\\delta_{ij}\\delta^3(\\mathbf x), \\]\n\\[ \\delta^T_{ij}=\\frac23\\delta_{ij}\\delta^3(\\mathbf x)-\\frac{\\delta_{ij}-3\\hat x_i\\hat x_j}{4\\pi r^3}. \\]\n（検算：トレースは $2\\delta^3-0$ で横方向の自由度2に一致．）\n(3) $B_j=\\epsilon_{jkl}\\partial_kA_l$ より\n\\[ [E_i(\\mathbf x),B_j(\\mathbf y)]=\\epsilon_{jkl}\\partial^y_k[E_i(\\mathbf x),A_l(\\mathbf y)]=i\\epsilon_{jkl}\\partial^y_k\\delta^T_{li}(\\mathbf y-\\mathbf x). \\]\n$\\delta^T_{li}=\\delta_{li}\\delta^3+\\partial_l\\partial_i\\frac1{4\\pi r}$ の第2項は $\\epsilon_{jkl}\\partial_k\\partial_l=0$ で消えるので\n\\[ [E_i(\\mathbf x),B_j(\\mathbf y)]=i\\epsilon_{jki}\\partial^y_k\\delta^3(\\mathbf y-\\mathbf x), \\]\nこれは局所的．ゲージ不変な場同士の交換関係は因果的で，非局所性はゲージ固定したポテンシャルにのみ現れる．"
+   }
+  ],
+  "idea": {
+   "tex": "横δ関数は1/r³の長距離尾を持つが，その非局所部分は勾配型なので回転をとると消え，物理的な E,B の交換関係は局所的になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Helmholtz分解",
+   "Coulombゲージ",
+   "横δ関数",
+   "正準量子化",
+   "局所性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "QF-02-013",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -752,6 +2050,214 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-02-041",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-113",
+  "level": 4,
+  "minutes": 30,
+  "theme": "エネルギー運動量テンソルの1粒子行列要素",
+  "topic": "エネルギー運動量テンソルの1粒子行列要素",
+  "statement": {
+   "tex": "質量 $m$ の自由実スカラー場 $\\phi$ を考え，相対論的に規格化した1粒子状態 $|p\\rangle=\\sqrt{2E_{\\boldsymbol p}}\\,a^\\dagger_{\\boldsymbol p}|0\\rangle$（$\\langle p|q\\rangle=2E_{\\boldsymbol p}(2\\pi)^3\\delta^{(3)}(\\boldsymbol p-\\boldsymbol q)$）を用いる．計量は $\\eta=\\mathrm{diag}(+,-,-,-)$，正準エネルギー運動量テンソルは\n\\[ T^{\\mu\\nu}=:\\partial^\\mu\\phi\\,\\partial^\\nu\\phi:-\\eta^{\\mu\\nu}:\\mathcal L:,\\qquad \\mathcal L=\\tfrac12\\partial_\\alpha\\phi\\partial^\\alpha\\phi-\\tfrac12m^2\\phi^2 \\]\nとする．\n\\begin{enumerate}\n\\item $\\langle p|T^{\\mu\\nu}(x)|q\\rangle$ を求めよ（$p,q$ はともにオンシェル）．\n\\item (1) の結果が $\\partial_\\mu T^{\\mu\\nu}=0$ と整合することを確かめ，$\\boldsymbol p=\\boldsymbol q$ の極限から $P^\\mu=\\int d^3x\\,T^{0\\mu}$ の期待値が正しく出ることを示せ．\n\\item $m=0$ のとき $\\langle p|T^\\mu{}_\\mu|q\\rangle\\neq0$ を示せ．さらに $\\Theta^{\\mu\\nu}=T^{\\mu\\nu}-\\xi(\\partial^\\mu\\partial^\\nu-\\eta^{\\mu\\nu}\\partial^2):\\phi^2:$ の行列要素がトレースレスになる $\\xi$ を求め，この修正が $P^\\mu$ を変えない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\langle p|T^{\\mu\\nu}(x)|q\\rangle=e^{i(p-q)\\cdot x}\\left[p^\\mu q^\\nu+p^\\nu q^\\mu-\\eta^{\\mu\\nu}(p\\cdot q-m^2)\\right]$．\n(2) オンシェル（$p^2=q^2=m^2$）で $(p-q)_\\mu[\\cdots]=0$．対角では $2p^\\mu p^\\nu$ となり $\\langle p|P^\\mu|q\\rangle=p^\\mu\\langle p|q\\rangle$．\n(3) トレース $=-2p\\cdot q$．$\\xi=1/6$．修正項は全微分で，$p=q$ では行列要素が消える．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\phi(x)=\\int\\frac{d^3k}{(2\\pi)^3}\\frac{1}{\\sqrt{2E_k}}(a_ke^{-ik\\cdot x}+a_k^\\dagger e^{ik\\cdot x})$．$:\\!\\partial^\\mu\\phi\\partial^\\nu\\phi\\!:$ のうち $a^\\dagger a$ 項のみが1粒子間の行列要素に寄与し，\n$\\langle p|a^\\dagger_ka_l|q\\rangle=\\sqrt{2E_p2E_q}(2\\pi)^6\\delta^{(3)}(\\boldsymbol k-\\boldsymbol p)\\delta^{(3)}(\\boldsymbol l-\\boldsymbol q)$．\n$a^\\dagger_k$ には $\\partial^\\mu e^{ik\\cdot x}=ik^\\mu e^{ik\\cdot x}$，$a_l$ には $-il^\\mu$ が付き，$a^\\dagger$ がどちらの因子から来るかで2通りあるので\n\\[ \\langle p|:\\partial^\\mu\\phi\\partial^\\nu\\phi:|q\\rangle=(p^\\mu q^\\nu+p^\\nu q^\\mu)e^{i(p-q)\\cdot x},\\quad \\langle p|:\\phi^2:|q\\rangle=2e^{i(p-q)\\cdot x}. \\]\nよって $\\langle p|:\\mathcal L:|q\\rangle=(p\\cdot q-m^2)e^{i(p-q)\\cdot x}$ で，\n\\[ \\langle p|T^{\\mu\\nu}(x)|q\\rangle=e^{i(p-q)\\cdot x}\\left[p^\\mu q^\\nu+p^\\nu q^\\mu-\\eta^{\\mu\\nu}(p\\cdot q-m^2)\\right]. \\]\n\n(2) $\\partial_\\mu$ は $i(p-q)_\\mu$ を掛けることに等しい．\n\\[ (p-q)_\\mu\\left[p^\\mu q^\\nu+p^\\nu q^\\mu-\\eta^{\\mu\\nu}(p\\cdot q-m^2)\\right]=q^\\nu(p^2-p\\cdot q)+p^\\nu(p\\cdot q-q^2)-(p-q)^\\nu(p\\cdot q-m^2). \\]\n$p^2=q^2=m^2$ を入れると $(p\\cdot q-m^2)[-q^\\nu+p^\\nu-(p-q)^\\nu]=0$．\n$\\int d^3x\\,e^{i(\\boldsymbol q-\\boldsymbol p)\\cdot\\boldsymbol x}=(2\\pi)^3\\delta^{(3)}(\\boldsymbol p-\\boldsymbol q)$ により $p=q$ が強制され，そこで括弧は $2p^\\mu p^\\nu-\\eta^{\\mu\\nu}(m^2-m^2)=2p^\\mu p^\\nu$．\nしたがって $\\langle p|P^\\nu|q\\rangle=2p^0p^\\nu(2\\pi)^3\\delta^{(3)}=p^\\nu\\langle p|q\\rangle$ で，$P^\\nu$ の固有値 $p^\\nu$ が再現される．\n\n(3) $m=0$ でトレースをとると $2p\\cdot q-4p\\cdot q=-2p\\cdot q$．$\\boldsymbol p\\neq\\boldsymbol q$ なら $p\\cdot q\\neq0$ であり，質量ゼロでも正準テンソルはトレースレスでない．\n修正項：$\\partial\\to i(p-q)$ より\n$\\langle p|(\\partial^\\mu\\partial^\\nu-\\eta^{\\mu\\nu}\\partial^2):\\phi^2:|q\\rangle=2[-(p-q)^\\mu(p-q)^\\nu+\\eta^{\\mu\\nu}(p-q)^2]e^{i(p-q)\\cdot x}$，トレースは $6(p-q)^2=-12p\\cdot q$（$m=0$）．\n$\\Theta$ のトレース $=-2p\\cdot q+12\\xi\\,p\\cdot q=0$ から $\\xi=1/6$．\n修正項は $\\partial_\\mu(\\partial^\\mu\\partial^\\nu-\\eta^{\\mu\\nu}\\partial^2)=0$ を恒等的に満たして保存則を壊さず，$\\nu=0$ 成分 $\\partial^0\\partial^\\mu-\\eta^{0\\mu}\\partial^2$ は空間微分の全微分になる（行列要素も $(p-q)$ に比例して $p=q$ で消える）ので，$P^\\mu$ は不変．"
+   }
+  ],
+  "idea": {
+   "tex": "1粒子行列要素は運動量移行の関数として形状因子を与え，質量ゼロでも正準テンソルのトレースは消えず，改良項 $\\xi=1/6$ が必要になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "エネルギー運動量テンソル",
+   "行列要素",
+   "形状因子",
+   "共形改良",
+   "トレース"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-02-042",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-113",
+  "level": 4,
+  "minutes": 35,
+  "theme": "正規順序積の平滑化と分散の有限性",
+  "topic": "正規順序積の平滑化と分散の有限性",
+  "statement": {
+   "tex": "3+1 次元の無質量自由実スカラー場を考え，$D(x-y)=\\langle0|\\phi(x)\\phi(y)|0\\rangle=\\int\\frac{d^3p}{(2\\pi)^32|\\boldsymbol p|}e^{-ip\\cdot(x-y)}$ とする．\n\\begin{enumerate}\n\\item $\\langle0|:\\!\\phi^n(x)\\!:\\,:\\!\\phi^n(y)\\!:|0\\rangle=n!\\,D(x-y)^n$ を示せ．\n\\item 同時刻の空間平滑化 $O_n=\\int d^3x\\,w(\\boldsymbol x):\\!\\phi^n(\\boldsymbol x,0)\\!:$（$w$ は滑らかで速く減衰）の分散 $\\langle0|O_n^2|0\\rangle$ が有限になるのはどの $n$ か．同時刻で $D=\\frac{1}{4\\pi^2r^2}$ であることを用いよ．空間 $d$ 次元（$d\\ge2$）の無質量場ではどうなるか．\n\\item 時空で平滑化した $O=\\int d^4x\\,w(x):\\!\\phi^2(x)\\!:$，$w(x)=\\frac{1}{\\pi^2a^4}e^{-(t^2+|\\boldsymbol x|^2)/a^2}$ について $\\langle0|O^2|0\\rangle$ が有限であることを示し，その値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $n=1$ のみ．一般に $n(d-1)<d$ のとき有限（$d\\ge2$ では $n=1$ のみ）．　(3) $\\langle O^2\\rangle=\\dfrac{\\pi-2}{64\\pi^4a^4}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\phi=\\phi^++\\phi^-$（$\\phi^+$ は消滅部分）と分けると，$:\\!\\phi^n(x)\\!:$ では $\\phi^-$ がすべて左にある．$\\langle0|$ は $\\phi^-$ で消され，$|0\\rangle$ は $\\phi^+$ で消されるので，残るのは $x$ 側の $n$ 個の $\\phi^+(x)$ と $y$ 側の $n$ 個の $\\phi^-(y)$ をすべて交換する項のみ．$[\\phi^+(x),\\phi^-(y)]=D(x-y)$（c 数）で，対の作り方は $n!$ 通りなので $n!D^n$．\n\n(2) $\\langle O_n^2\\rangle=n!\\int d^3x\\,d^3y\\,w(\\boldsymbol x)w(\\boldsymbol y)\\left(\\frac{1}{4\\pi^2|\\boldsymbol x-\\boldsymbol y|^2}\\right)^n$．$r=|\\boldsymbol x-\\boldsymbol y|\\to0$ 近傍で $\\int r^2dr\\,r^{-2n}$ が収束するのは $2n<3$，すなわち $n=1$ のみ（大きい $r$ は $w$ で抑えられる）．$d$ 次元では $D\\propto r^{-(d-1)}$ なので $\\int r^{d-1}r^{-n(d-1)}dr$ の収束条件 $n(d-1)<d$．$d\\ge2$ では $n=1$ のみで，同時刻平滑化では $:\\!\\phi^2\\!:$ すら定義できない．\n\n(3) 運動量表示で $\\langle O^2\\rangle=2\\int\\frac{d^3p\\,d^3q}{(2\\pi)^6\\,4|\\boldsymbol p||\\boldsymbol q|}|\\tilde w(P)|^2$，$P=(|\\boldsymbol p|+|\\boldsymbol q|,\\ \\boldsymbol p+\\boldsymbol q)$，$\\tilde w(k^0,\\boldsymbol k)=e^{-a^2(k_0^2+|\\boldsymbol k|^2)/4}$．$\\boldsymbol p,\\boldsymbol q$ の大きさ $p,q$ と間の角 $c=\\cos\\theta$ で $|\\boldsymbol p+\\boldsymbol q|^2=p^2+q^2+2pqc$ なので\n\\[ \\langle O^2\\rangle=\\frac{2\\cdot4\\pi\\cdot2\\pi}{4(2\\pi)^6}\\int pq\\,dp\\,dq\\int_{-1}^1dc\\,e^{-a^2(p^2+q^2+pq+pqc)}=\\frac{1}{8\\pi^4a^2}\\int_0^\\infty\\!\\!\\int_0^\\infty e^{-a^2(p^2+q^2+pq)}\\sinh(a^2pq)\\,dp\\,dq. \\]\n$\\sinh$ を展開し $p=u/a,\\ q=v/a$ とおくと\n\\[ \\langle O^2\\rangle=\\frac{1}{16\\pi^4a^4}\\int\\!\\!\\int\\left[e^{-(u^2+v^2)}-e^{-(u+v)^2}\\right]du\\,dv=\\frac{1}{16\\pi^4a^4}\\left(\\frac\\pi4-\\frac12\\right)=\\frac{\\pi-2}{64\\pi^4a^4}. \\]\n時間方向の平滑化で $\\tilde w$ が全エネルギー $p+q$ について指数的に減衰するので積分は収束する．$a^{-4}$ 依存は $:\\!\\phi^2\\!:$ の質量次元 2 と無質量理論のスケール不変性から予想されるとおり．"
+   }
+  ],
+  "idea": {
+   "tex": "正規順序積の 2 点関数は D^n で，短距離特異性のため同時刻平滑化では n≥2 が発散し，時空平滑化で初めて有限な演算子になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正規順序積",
+   "複合演算子",
+   "ウィックの定理",
+   "演算子値超関数",
+   "平滑化"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-02-043",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-113",
+  "level": 4,
+  "minutes": 40,
+  "theme": "スカラー場の角運動量と軌道角運動量状態",
+  "topic": "スカラー場の角運動量と軌道角運動量状態",
+  "statement": {
+   "tex": "自由実スカラー場の角運動量を $\\vec Q=\\int d^3x\\,\\vec x\\times\\vec{\\mathcal P}$，運動量密度 $\\mathcal P^k=T^{0k}=-\\pi\\,\\partial_k\\phi$ で定義する（計量 $(+,-,-,-)$，$\\phi=\\int\\frac{d^3p}{(2\\pi)^3}\\frac{1}{\\sqrt{2E_p}}(a_pe^{i\\vec p\\cdot\\vec x}+a_p^\\dagger e^{-i\\vec p\\cdot\\vec x})$，$t=0$）．\n\\begin{enumerate}\n\\item 正規順序化した $Q^3$ が $Q^3=-i\\int\\frac{d^3p}{(2\\pi)^3}a_{\\vec p}^\\dagger\\frac{\\partial}{\\partial\\varphi_p}a_{\\vec p}$ となることを示せ．$\\varphi_p$ は $\\vec p$ の方位角．\n\\item 1 粒子状態 $|f\\rangle=\\int\\frac{d^3p}{(2\\pi)^3}f(\\vec p)a_{\\vec p}^\\dagger|0\\rangle$ で，$f=(p_x+ip_y)e^{-\\vec p^2/2\\sigma^2}$ のときの $Q^3$ の固有値を求めよ．$f=p_ze^{-\\vec p^2/2\\sigma^2}$ ではどうか．\n\\item 同じ $f=(p_x+ip_y)e^{-\\vec p^2/2\\sigma^2}$ を 2 個詰めた状態 $\\int\\!\\int f(\\vec p)f(\\vec q)a_p^\\dagger a_q^\\dagger|0\\rangle$ の $Q^3$ の固有値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照） (2) $+1$；$0$ (3) $+2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $Q^3=\\int(xT^{0y}-yT^{0x})=-\\int d^3x\\,\\pi\\,(x\\partial_y-y\\partial_x)\\phi$．$\\pi\\supset i\\sqrt{E_p/2}\\,a_p^\\dagger e^{-i\\vec p\\cdot\\vec x}$，$\\phi\\supset a_qe^{i\\vec q\\cdot\\vec x}/\\sqrt{2E_q}$ の積を考える．$(x\\partial_y-y\\partial_x)e^{i\\vec q\\cdot\\vec x}=i(xq_y-yq_x)e^{i\\vec q\\cdot\\vec x}=(q_y\\partial_{q_x}-q_x\\partial_{q_y})e^{i\\vec q\\cdot\\vec x}$．$\\int d^3x$ で $(2\\pi)^3\\delta(\\vec q-\\vec p)$ を作ってから $\\vec q$ について部分積分すると（$D\\equiv p_y\\partial_{p_x}-p_x\\partial_{p_y}$ は $E_p$ に作用しても 0），$a^\\dagger a$ 部分は $\\frac i2\\int a_p^\\dagger Da_p$．同様に $a\\,a^\\dagger$ 部分も正規順序化・部分積分後に $\\frac i2\\int a_p^\\dagger Da_p$ を与える（$aa$, $a^\\dagger a^\\dagger$ 部分は $\\vec p\\to-\\vec p$ の反対称性で消える）．よって $Q^3=i\\int a^\\dagger Da=-i\\int a_p^\\dagger\\partial_{\\varphi_p}a_p$（$\\partial_\\varphi=p_x\\partial_{p_y}-p_y\\partial_{p_x}=-D$）．\n（確認：これは 1 粒子の運動量表示で $L_z=xp_y-yp_x$，$\\vec x=i\\nabla_p$ としたもの $-i\\partial_\\varphi$ に一致する．）\n(2) $Q^3|f\\rangle=\\int\\frac{d^3p}{(2\\pi)^3}(-i\\partial_\\varphi f)a_p^\\dagger|0\\rangle$（$a_p|f\\rangle=f(\\vec p)|0\\rangle$ を使い，$\\partial_\\varphi$ を $f$ に作用させる）．$p_x+ip_y=p_\\perp e^{i\\varphi}$ なので $-i\\partial_\\varphi f=f$，固有値 $+1$．$p_z$ は $\\varphi$ によらず固有値 0．\n(3) $Q^3$ は 1 体演算子なので各粒子に作用して和をとる：$1+1=2$．\n注：スピン 0 であることは，$f$ が等方的なら $Q^i=0$ となることから分かる．非零の値はすべて軌道角運動量であり，$Y_l^m$ 型の波束で整数値 $m$ をとる．"
+   }
+  ],
+  "idea": {
+   "tex": "場の角運動量演算子を生成消滅演算子で書き，波束の角度依存性から整数の軌道角運動量固有値を読み取る（符号は 1 粒子量子力学との対応で確認）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 証明\n(2) 記述\n(3) 2"
+  },
+  "methods": [],
+  "tags": [
+   "角運動量",
+   "ネーターカレント",
+   "回転対称性",
+   "軌道角運動量",
+   "スピン0"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QF-02-044",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QF-113",
+  "level": 4,
+  "minutes": 40,
+  "theme": "Rindler 座標とボゴリューボフ係数・トールマン温度",
+  "topic": "Rindler 座標とボゴリューボフ係数・トールマン温度",
+  "statement": {
+   "tex": "$1+1$ 次元ミンコフスキー時空 $ds^2=-dt^2+dx^2$（$c=\\hbar=k_B=1$）の右楔 $x>|t|$ に座標 $(\\tau,\\eta)$ を\n\\[ t=\\frac1a e^{a\\eta}\\sinh a\\tau,\\qquad x=\\frac1a e^{a\\eta}\\cosh a\\tau \\]\nで導入する（$a>0$ は定数）．光円錐座標 $u=t-x$，$\\bar u=\\tau-\\eta$ を用いる．\n\\begin{enumerate}\n\\item 計量を $(\\tau,\\eta)$ で書き，$u$ を $\\bar u$ で表せ．また $\\eta=\\eta_0$ に静止した観測者の固有加速度を求めよ．\n\\item 右向きに進む無質量スカラー場のミンコフスキー正振動数モード $e^{-i\\omega u}$ と，Rindler 正振動数モード $e^{-i\\Omega\\bar u}$ のボゴリューボフ係数は，$\\Gamma$ 関数を用いた積分 $\\int_0^\\infty y^{s-1}e^{\\mp i\\omega y}dy=\\Gamma(s)(\\pm i\\omega)^{-s}$（$s=i\\Omega/a$ を含む解析接続）に比例する．負振動数係数と正振動数係数の比 $|\\beta_{\\omega\\Omega}/\\alpha_{\\omega\\Omega}|$ を求め，Rindler 観測者が見る粒子数 $n_\\Omega$ を導け．\n\\item $\\eta=\\eta_0$ の観測者が自分の固有時で測る温度を求め，それが地平線からの固有距離 $\\ell$ だけで決まることを示せ．$\\ell=1\\ \\mathrm{m}$ のときの温度を SI 単位で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $ds^2=e^{2a\\eta}(-d\\tau^2+d\\eta^2)$，$u=-\\frac1a e^{-a\\bar u}$，固有加速度 $ae^{-a\\eta_0}$．　(2) $|\\beta/\\alpha|=e^{-\\pi\\Omega/a}$，$n_\\Omega=1/(e^{2\\pi\\Omega/a}-1)$．　(3) $T=\\frac{a e^{-a\\eta_0}}{2\\pi}=\\frac{1}{2\\pi\\ell}$；$\\ell=1$ m で $T=\\hbar c/(2\\pi k_B\\ell)\\approx3.6\\times10^{-4}$ K．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $dt=e^{a\\eta}(\\cosh a\\tau\\,d\\tau+\\sinh a\\tau\\,d\\eta)$，$dx=e^{a\\eta}(\\sinh a\\tau\\,d\\tau+\\cosh a\\tau\\,d\\eta)$ より $ds^2=e^{2a\\eta}(-d\\tau^2+d\\eta^2)$（共形平坦）．$t-x=-\\frac1ae^{a\\eta}e^{-a\\tau}=-\\frac1a e^{-a(\\tau-\\eta)}$，すなわち $u=-\\frac1ae^{-a\\bar u}$．$\\eta=\\eta_0$ の世界線は $x^2-t^2=\\rho^2$，$\\rho=\\frac1ae^{a\\eta_0}$ の双曲線で，固有加速度は $1/\\rho=ae^{-a\\eta_0}$．\n\n(2) $u\\in(-\\infty,0)$ で $y=-u>0$，$\\bar u=-\\frac1a\\ln(ay)$．Rindler モード $e^{-i\\Omega\\bar u}=(ay)^{i\\Omega/a}$ を $e^{\\mp i\\omega u}=e^{\\pm i\\omega y}$ に射影すると，係数は\n\\[ \\alpha_{\\omega\\Omega}\\propto\\int_0^\\infty y^{s-1}e^{-i\\omega y}dy=\\Gamma(s)(i\\omega)^{-s},\\quad \\beta_{\\omega\\Omega}\\propto\\int_0^\\infty y^{s-1}e^{+i\\omega y}dy=\\Gamma(s)(-i\\omega)^{-s} \\]\n（$s=i\\Omega/a$，共通因子は同じ）．$(\\pm i)^{-s}=e^{\\mp i\\pi s/2}=e^{\\pm\\pi\\Omega/2a}$ だから $|\\beta/\\alpha|=e^{-\\pi\\Omega/a}$．規格化条件 $\\int d\\omega(|\\alpha|^2-|\\beta|^2)=\\delta$ と，$|\\beta|^2=e^{-2\\pi\\Omega/a}|\\alpha|^2$ より\n\\[ n_\\Omega=\\frac{\\int|\\beta|^2d\\omega}{\\int(|\\alpha|^2-|\\beta|^2)d\\omega}=\\frac{1}{e^{2\\pi\\Omega/a}-1}, \\]\nこれは座標時間 $\\tau$ に関する温度 $T_\\tau=a/2\\pi$ のボース分布．\n\n(3) $\\eta_0$ の観測者の固有時は $d\\tau_p=e^{a\\eta_0}d\\tau$．振動数は $\\Omega_p=\\Omega e^{-a\\eta_0}$ に，温度も同じ因子で $T=\\frac{a}{2\\pi}e^{-a\\eta_0}$（トールマン則 $T\\sqrt{-g_{\\tau\\tau}}=$ 一定）．地平線 $\\rho=0$ からの固有距離は $\\ell=\\rho=\\frac1ae^{a\\eta_0}$ なので $T=\\frac1{2\\pi\\ell}$ で $a$ によらない．SI では $T=\\frac{\\hbar c}{2\\pi k_B\\ell}$，$\\ell=1$ m で $T\\approx3.64\\times10^{-4}$ K．（参考：$g=9.8\\ \\mathrm{m/s^2}$ の加速度に対応する $\\hbar g/(2\\pi ck_B)\\approx4\\times10^{-20}$ K．）"
+   }
+  ],
+  "idea": {
+   "tex": "Rindler 座標での指数的な光円錐座標の関係からボゴリューボフ係数の比 e^{-πΩ/a} が出てアンルー温度が得られ，局所温度は地平線からの固有距離だけで決まる（トールマン則）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "アンルー効果",
+   "Rindler座標",
+   "ボゴリューボフ変換",
+   "トールマン則",
+   "無質量スカラー場"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false

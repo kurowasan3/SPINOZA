@@ -514,6 +514,261 @@
   }
  },
  {
+  "id": "EX-03-019",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-50",
+  "level": 2,
+  "minutes": 30,
+  "theme": "正規方程式とWiener-Hopf",
+  "topic": "正規方程式とWiener-Hopf",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item データ $(x_i,y_i)$（$i=1,\\dots,N$）に直線 $y=\\theta_0+\\theta_1x$ を最小二乗であてはめる．設計行列 $A$ を用いた正規方程式 $A^{\\mathsf T}A\\boldsymbol\\theta=A^{\\mathsf T}\\boldsymbol y$ を解き，$\\theta_1=\\mathrm{Cov}(x,y)/\\mathrm{Var}(x)$（標本共分散・標本分散）を示せ．\n\\item 真の関係が $y=2x+0.3+\\epsilon$（$x\\sim$ 区間 $[0,1]$ の一様分布，$\\epsilon$ は独立な雑音）であるが，入力が観測誤差を含み $\\tilde x=x+\\eta$（$\\eta\\sim N(0,0.2^2)$，独立）しか測れないとする．$N\\to\\infty$ で $y$ を $\\tilde x$ に回帰したときの傾きを求めよ．\n\\item 定常な入力列 $s_t$ が平均0，分散1，自己相関 $\\langle s_ts_{t-m}\\rangle=\\rho^{|m|}$ をもち，出力が $y_t=w_0s_t+w_1s_{t-1}+\\epsilon_t$ であるとする．1タップのフィルタ $\\hat y_t=h_0s_t$ だけで最小二乗推定したときの $h_0$ を求めよ．$\\rho=0.6$，$w_0=1$，$w_1=0.5$ の値も示せ．2タップで推定すると何が得られるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\theta_1=\\mathrm{Cov}(x,y)/\\mathrm{Var}(x)$，$\\theta_0=\\bar y-\\theta_1\\bar x$．　(2) $2\\times\\frac{1/12}{1/12+0.04}=\\frac{50}{37}\\approx1.35$．　(3) $h_0=w_0+\\rho w_1=1.3$；2タップでは $(w_0,w_1)=(1,0.5)$ が正しく得られる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $A$ の第 $i$ 行は $(1,x_i)$．\n\\[ A^{\\mathsf T}A=\\begin{pmatrix}N&\\sum x_i\\\\ \\sum x_i&\\sum x_i^2\\end{pmatrix},\\quad A^{\\mathsf T}\\boldsymbol y=\\begin{pmatrix}\\sum y_i\\\\ \\sum x_iy_i\\end{pmatrix}. \\]\n第1式から $\\theta_0=\\bar y-\\theta_1\\bar x$．第2式に代入して $N$ で割ると $\\overline{xy}-\\bar x\\bar y=\\theta_1(\\overline{x^2}-\\bar x^2)$，すなわち $\\theta_1=\\mathrm{Cov}(x,y)/\\mathrm{Var}(x)$．\n\n(2) $N\\to\\infty$ で $\\theta_1\\to\\mathrm{Cov}(\\tilde x,y)/\\mathrm{Var}(\\tilde x)$．$\\eta$ は独立なので $\\mathrm{Cov}(\\tilde x,y)=\\mathrm{Cov}(x,y)=2\\mathrm{Var}(x)=2/12$，$\\mathrm{Var}(\\tilde x)=1/12+0.04$．\n\\[ \\theta_1\\to2\\cdot\\frac{1/12}{1/12+0.04}=\\frac{50}{37}\\approx1.35. \\]\n入力の雑音は傾きを系統的に小さく見積もらせる（回帰希釈）．データ数を増やしても解消しない．\n\n(3) 1タップの正規方程式は $\\langle s_t^2\\rangle h_0=\\langle s_ty_t\\rangle$（Wiener–Hopf方程式の1次元版）．$\\langle s_ty_t\\rangle=w_0+w_1\\rho$ なので $h_0=w_0+\\rho w_1=1+0.6\\times0.5=1.3$．入力が相関していると，欠けたタップの効果が残りのタップに混入する．\n2タップでは $\\begin{pmatrix}1&\\rho\\\\ \\rho&1\\end{pmatrix}\\begin{pmatrix}h_0\\\\h_1\\end{pmatrix}=\\begin{pmatrix}w_0+\\rho w_1\\\\ \\rho w_0+w_1\\end{pmatrix}$ で，解は $(h_0,h_1)=(w_0,w_1)$．$A^{\\mathsf T}A$ が入力の自己相関行列，$A^{\\mathsf T}\\boldsymbol y$ が入出力の相互相関に対応する．"
+   }
+  ],
+  "idea": {
+   "tex": "正規方程式＝Wiener–Hopf方程式であり，入力雑音や入力相関＋モデルの不足が推定値に系統的な偏りをもたらす．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "最小二乗法",
+   "正規方程式",
+   "Wiener-Hopf方程式",
+   "回帰希釈",
+   "自己相関"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-03-020",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-50",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ハムスターの潜伏期のデータから反応率 Ka₀ を求める",
+  "topic": "ハムスターの潜伏期のデータから反応率 Ka₀ を求める",
+  "statement": {
+   "tex": "用量 $x$（初期濃度 $b_0=10^x\\beta_{\\min}$）に対し $T_I=C-\\frac{\\ln10}{Ka_0}x$ とする．データ（日）：\n$x=3,\\ldots,10$ で $T_I=102,94,87,80,73,65,58,51$，$T_D=117,110,103,96,88,81,74,67$．\n\\begin{enumerate}\n\\item 最小二乗法で $T_I$ の傾きと $Ka_0$ を求めよ．\n\\item $T_D$ についても求めよ．\n\\item $T_D-T_I$ の平均を求め，前問の予言と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 傾き $-7.26$ 日，$Ka_0\\approx0.317$ /日　(2) $-7.19$ 日，$0.320$ /日　(3) 約 $16$ 日でほぼ一定：予言と一致"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 回帰直線を計算．\n\n(3) 全データでは $16.6$ 日．"
+   }
+  ],
+  "idea": {
+   "tex": "モデルの予言をデータで検証する．原題のグラフの読み取りを，最小二乗法による定量的な推定にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "最小二乗法",
+   "対数依存性",
+   "プリオン",
+   "データ解析"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-03-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-50",
+  "level": 2,
+  "minutes": 25,
+  "theme": "砂のクレーターの直径 D ∝ E^{1/4}，ガラス玉の落下高さの上限 1.39 m，中空球の斜面の時間 1.40 s",
+  "topic": "砂のクレーターの直径 D ∝ E^{1/4}，ガラス玉の落下高さの上限 1.39 m，中空球の斜面の時間 1.40 s",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item エネルギー $10^{-3},10^{-2},10^{-1}$ J の球でクレーターの直径が $2.00,3.56,6.32$ cm であった．べき指数を求めよ．\n\\item 空気抵抗 $\\frac18\\pi d^2\\rho_0C_xv^2$ が重さの 10% を超えない落下高さの上限を，直径 $10$ mm のガラス玉（密度 $2500$，$C_x=1$）で求めよ．\n\\item 中空の薄い球が $5^\\circ$ の斜面を $50$ cm 転がる時間を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.25$（$D\\propto E^{1/4}$）　(2) $h_{\\max}=\\frac{0.4m}{\\pi d^2\\rho_0C_x}=1.39$ m　(3) $a=\\frac35g\\sin\\theta$，$1.40$ s"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $v^2\\le0.1v_t^2$，$h=v^2/2g$．"
+   }
+  ],
+  "idea": {
+   "tex": "スケーリング則と単純な力学で実験条件を設計する．原題の鋼球を別の物体にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 0.25\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "スケーリング則",
+   "両対数グラフ",
+   "空気抵抗",
+   "転がり"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-03-022",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-50",
+  "level": 2,
+  "minutes": 25,
+  "theme": "銅棒のフィン：減衰長 1/λ = 0.35 m とサーミスタのバンドギャップ 0.68 eV",
+  "topic": "銅棒のフィン：減衰長 1/λ = 0.35 m とサーミスタのバンドギャップ 0.68 eV",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 半径 $r$ の棒の温度が $\\theta-\\theta_b\\propto e^{-\\lambda x}$，$\\lambda=\\sqrt{\\frac{2h}{kr}}$ となることを示し，銅（$k=400$ W/(m K)，$r=6$ mm，$h=10$ W/(m$^2$K)）の $1/\\lambda$ を求めよ．\n\\item サーミスタの抵抗が $R\\propto e^{E_g/2k_BT}$ で，$25$ °C で $10.0$ k$\\Omega$，$50$ °C で $3.60$ k$\\Omega$ のとき $E_g$ を求めよ．\n\\item 減衰長を測って $h/k$ を求める方法を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.35$ m　(2) $0.68$ eV　(3) 片対数プロットの傾きから $\\lambda$，$h/k=\\lambda^2r/2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $kA\\theta''=h(2\\pi r)\\theta$．\n\n(2) $E_g=\\frac{2k_B\\ln(R_1/R_2)}{1/T_1-1/T_2}$．"
+   }
+  ],
+  "idea": {
+   "tex": "実験の解析部分を数値問題にした．原題の測定の物理を計算で確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "フィン",
+   "熱伝導",
+   "熱伝達",
+   "サーミスタ"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-03-023",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-50",
+  "level": 2,
+  "minutes": 25,
+  "theme": "水晶板の複屈折：隣り合う消光波長 500.0 と 476.2 nm から次数 20，厚さ 1.10 mm",
+  "topic": "水晶板の複屈折：隣り合う消光波長 500.0 と 476.2 nm から次数 20，厚さ 1.10 mm",
+  "statement": {
+   "tex": "複屈折 $\\Delta n=0.0091$（一定とする）の水晶板を直交偏光子の間に置くと，$\\lambda_m=\\Delta nL/m$ で消光する．\n\\begin{enumerate}\n\\item 隣り合う消光波長 $500.0$ nm と $476.2$ nm の次数を求めよ．\n\\item 厚さを求めよ．\n\\item 格子定数 $1.00\\ \\mu$m，$\\alpha=40^\\circ$ の分光器 $\\lambda=2d\\sin\\frac\\alpha2\\cos(\\frac\\alpha2-\\theta)$ の最長波長と，$500$ nm の $\\theta$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $m=\\frac{\\lambda_{m+1}}{\\lambda_m-\\lambda_{m+1}}=20$　(2) $1.10$ mm　(3) $684$ nm，$\\theta=-23.0^\\circ$（または $63.0^\\circ$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $m\\lambda_m=(m+1)\\lambda_{m+1}$．"
+   }
+  ],
+  "idea": {
+   "tex": "消光の並びから板の厚さが分かる．原題の測定を数値で解析させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $m$：20\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "複屈折",
+   "波長板",
+   "回折格子"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "EX-03-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -655,6 +910,56 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-03-024",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-50",
+  "level": 3,
+  "minutes": 30,
+  "theme": "傾けたガラス板の縞の数 m ∝ θ²：傾き 400 から厚さ 1.54 mm，液中の傾き 200 から屈折率 1.316",
+  "topic": "傾けたガラス板の縞の数 m ∝ θ²：傾き 400 から厚さ 1.54 mm，液中の傾き 200 から屈折率 1.316",
+  "statement": {
+   "tex": "厚さ $h$，屈折率 $n=1.51$ のガラス板を，屈折率 $N$ の媒質中で角 $\\theta$ だけ傾けると，縞の移動数は小角で $m=\\frac{hN}{2\\lambda}\\left(1-\\frac Nn\\right)\\theta^2$ となる（$\\lambda=650$ nm）．\n\\begin{enumerate}\n\\item この式を導け．\n\\item 空気中で $m$ 対 $\\theta^2$ の傾きが $400$ のとき $h$ を求めよ．\n\\item 液中で傾きが $200$ のとき $N$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\sqrt{n^2-N^2\\theta^2}-N\\cos\\theta\\approx(n-N)+\\frac{N\\theta^2}2\\left(1-\\frac Nn\\right)$　(2) $1.54$ mm　(3) $1.316$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $N-\\frac{N^2}n=0.1689$ の物理的な解．$\\theta=0.1$ の厳密な値 $4.008$ と近似 $4.000$ も一致．"
+   }
+  ],
+  "idea": {
+   "tex": "縞の数のグラフの傾きから厚さと屈折率が分かる．原題の測定を数値で解析させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 1.316"
+  },
+  "methods": [],
+  "tags": [
+   "干渉",
+   "位相差",
+   "屈折率の測定"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
    "origin": "derived",
    "rights": "unverified"
   },

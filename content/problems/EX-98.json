@@ -785,6 +785,422 @@
   }
  },
  {
+  "id": "EX-06-030",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-98",
+  "level": 2,
+  "minutes": 25,
+  "theme": "頂点被覆QUBOの罰則係数の閾値",
+  "topic": "頂点被覆QUBOの罰則係数の閾値",
+  "statement": {
+   "tex": "無向グラフ $G=(V,E)$ の各頂点に $x_v\\in\\{0,1\\}$ を置き，\n\\[ H=A\\sum_{(u,v)\\in E}(1-x_u)(1-x_v)+B\\sum_{v\\in V}x_v\\qquad(A,B>0) \\]\nを考える（$x_v=1$ の頂点集合 $S$ が全ての辺を覆うとき頂点被覆という）．\n\\begin{enumerate}\\item スピン $s_v=2x_v-1\\in\\{\\pm1\\}$ で $H=\\sum_{(u,v)\\in E}J_{uv}s_us_v+\\sum_vh_vs_v+\\text{const}$ と書くとき，$J_{uv},h_v$ と定数を求めよ（$d_v$ は頂点 $v$ の次数）．\\item 星グラフ $K_{1,n}$（中心1個と葉 $n\\ge2$ 個）について，$H$ の基底状態が最小頂点被覆（中心のみ）に一意に一致するための $A/B$ の条件を求めよ．\\item 5頂点の閉路 $C_5$ について同じ条件を求めよ．さらに，任意のグラフで $A>B$ が十分条件であることを示せ．\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $J_{uv}=\\frac A4$，$h_v=\\frac B2-\\frac{Ad_v}4$，定数 $\\frac{A|E|}4+\\frac{B|V|}2$ (2) $A>B/n$ (3) $A>B$．十分性は証明（解説参照）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $1-x=\\frac{1-s}{2}$ より $(1-x_u)(1-x_v)=\\frac14(1-s_u-s_v+s_us_v)$，$x_v=\\frac{1+s_v}2$．辺についての和で $-s_u-s_v$ を頂点ごとに集めると $-\\sum_vd_vs_v$．よって\n\\[ H=\\frac A4\\sum_{(u,v)\\in E}s_us_v+\\sum_v\\Big(\\frac B2-\\frac{Ad_v}4\\Big)s_v+\\frac{A|E|}4+\\frac{B|V|}2 . \\]\n(2) 候補を比べる．中心のみ：$B$．中心を含む他の状態は $B$ より大．中心を含まず葉 $k$ 個：$kB+(n-k)A$．$k\\ge1$ なら $kB+(n-k)A>B$（$n\\ge2$）．$k=0$（空集合）：$nA$．よって基底状態が中心のみである条件は $nA>B$，すなわち $A>B/n$．罰則が葉の数だけ重なるので小さな $A$ でよい．\n(3) $C_5$ の最小被覆は3頂点でエネルギー $3B$．非隣接2頂点は4辺を覆い $2B+A$，1頂点は $B+3A$，空集合は $5A$，隣接2頂点は $2B+2A$．$3B$ が最小となる条件は $A>B,\\ A>\\frac23B,\\ A>\\frac35B$ より $A>B$．\n十分性：被覆でない状態 $x$ に覆われない辺が $k\\ge1$ 本あるとき，各辺の端点を1つずつ加えると頂点数の増加は高々 $k$，罰則は $kA$ 減るので $H$ は $kA-kB>0$ 以上減少する．よって基底状態は被覆であり，被覆の中では $H=B|S|$ なので最小頂点被覆となる．$C_5$ の例から，一般のグラフに対してこれ以上弱い一様な条件はない．"
+   }
+  ],
+  "idea": {
+   "tex": "罰則係数の必要な大きさはグラフ構造で変わる：1頂点を外すと何本の辺が露出するかが閾値を決め，星では $B/n$，閉路では $B$．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "QUBO",
+   "Ising模型",
+   "頂点被覆",
+   "罰則法",
+   "組合せ最適化"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-06-031",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-98",
+  "level": 2,
+  "minutes": 25,
+  "theme": "2次元イジングのメトロポリス法と検証用厳密値",
+  "topic": "2次元イジングのメトロポリス法と検証用厳密値",
+  "statement": {
+   "tex": "正方格子上の強磁性イジング模型 $E=-J\\sum_{\\langle ij\\rangle}s_is_j$（$B=0$，$k_B=1$）を単一スピン反転のメトロポリス法でシミュレーションする．臨界温度は $\\beta_cJ=\\frac12\\ln(1+\\sqrt2)$ である．\n\\begin{enumerate}\n\\item 1スピン反転によるエネルギー変化 $\\Delta E$ のとり得る値をすべて挙げ，$\\beta=\\beta_c$ における各場合の受理確率 $\\min(1,e^{-\\beta\\Delta E})$ を $\\sqrt2$ を用いた厳密な形で求めよ．\n\\item メトロポリス法の遷移確率が詳細つり合いを満たすことを示せ．\n\\item プログラムの検証用に，周期境界条件の $2\\times2$ 格子（各最近接対が2本のボンドで結ばれる）の分配関数と，$\\beta=\\beta_c$ での平均エネルギーを厳密に求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Delta E\\in\\{-8J,-4J,0,4J,8J\\}$；受理確率は $\\Delta E\\le0$ で1，$4J$ で $3-2\\sqrt2\\approx0.172$，$8J$ で $17-12\\sqrt2\\approx0.0294$\n(2) 証明（解説参照）\n(3) $Z=2e^{8\\beta J}+12+2e^{-8\\beta J}$；$\\beta_c$ で $Z=80$，$\\langle E\\rangle=-\\dfrac{24\\sqrt2}{5}J\\approx-6.79J$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) スピン $s$ の4つの近接スピンの和を $h\\in\\{-4,-2,0,2,4\\}$ とすると，反転で $\\Delta E=2Jsh\\in\\{-8J,-4J,0,4J,8J\\}$．$e^{2\\beta_cJ}=1+\\sqrt2$ より $e^{-4\\beta_cJ}=(1+\\sqrt2)^{-2}=3-2\\sqrt2$，$e^{-8\\beta_cJ}=(3-2\\sqrt2)^2=17-12\\sqrt2$．\n(2) 状態 $a\\to b$ の提案確率は対称 $g(a\\to b)=g(b\\to a)$．$E_b\\ge E_a$ なら $P(a\\to b)=g\\,e^{-\\beta(E_b-E_a)}$，$P(b\\to a)=g$ なので $e^{-\\beta E_a}P(a\\to b)=g\\,e^{-\\beta E_b}=e^{-\\beta E_b}P(b\\to a)$．$E_b<E_a$ も同様．よってボルツマン分布が定常分布となる．\n(3) $2\\times2$ 周期格子では各隣接対が2回数えられ $E=-2J(s_1s_2+s_1s_3+s_2s_4+s_3s_4)$（$1,2$ が上段，$3,4$ が下段）．全揃い（2状態）$E=-8J$，市松（2状態）$E=+8J$，1個反転（8状態）と隣接2個反転（4状態）は $E=0$．よって $Z=2e^{8\\beta J}+12+2e^{-8\\beta J}$．$\\beta_c$ では $e^{\\pm8\\beta_cJ}=17\\pm12\\sqrt2$ なので $Z=68+12=80$，\n\\[ \\langle E\\rangle=\\frac{-16Je^{8\\beta J}+16Je^{-8\\beta J}}{Z}=\\frac{-16J\\cdot24\\sqrt2}{80}=-\\frac{24\\sqrt2}{5}J. \\]"
+   }
+  ],
+  "idea": {
+   "tex": "臨界点の受理確率は $1+\\sqrt2$ の冪で厳密に書け，極小格子の厳密解がシミュレーションのコード検証に使える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "モンテカルロ法",
+   "メトロポリス法",
+   "詳細つり合い",
+   "2次元イジング模型"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-06-032",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-98",
+  "level": 2,
+  "minutes": 30,
+  "theme": "2スピン系の遷移行列と緩和",
+  "topic": "2スピン系の遷移行列と緩和",
+  "statement": {
+   "tex": "結合 $K>0$ の2つのイジングスピン（$-\\beta H=K\\sigma_1\\sigma_2$）を，状態 $(++),(+-),(-+),(--)$ の4状態のマルコフ連鎖でシミュレーションする．\n\\begin{enumerate}\n\\item 各ステップで2つのスピンの一方を確率 $1/2$ ずつ選び，メトロポリス法で反転を試みる．遷移行列 $W$（$W_{ab}$ は $a\\to b$ の確率）を書き，ボルツマン分布が定常であることを確かめ，$W$ の固有値をすべて求めよ．低温での緩和時間（ステップ数）はどう振る舞うか．\n\\item 確率 $p$ で2スピン同時反転（$\\Delta E=0$ なので常に受理），確率 $1-p$ で (1) の操作を行う．固有値をすべて求めよ．\n\\item 1以外の固有値の絶対値の最大値を最小にする $p$ を求め，そのときの値を $K\\to\\infty$ で評価せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 固有値 $1,\\ 1-e^{-2K},\\ 0,\\ -e^{-2K}$．緩和時間 $\\tau\\simeq e^{2K}$．\n(2) $1,\\ -p,\\ p-(1-p)e^{-2K},\\ (1-p)(1-e^{-2K})-p$．\n(3) $p^*=\\dfrac{1-e^{-2K}}{3-e^{-2K}}$，そのとき最大値 $=p^*\\to1/3$（緩和時間 $O(1)$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $e=e^{-2K}$ と書く．揃った状態からの反転は $\\beta\\Delta E=2K$ で受理確率 $e$，反平行からは必ず受理．\n\\[ W=\\begin{pmatrix}1-e&e/2&e/2&0\\\\ 1/2&0&0&1/2\\\\ 1/2&0&0&1/2\\\\ 0&e/2&e/2&1-e\\end{pmatrix}. \\]\n$\\pi=(e^{K},e^{-K},e^{-K},e^{K})$ について $(\\pi W)_1=e^K(1-e)+\\frac12e^{-K}+\\frac12e^{-K}=e^K$，$(\\pi W)_2=e^K\\frac e2+e^K\\frac e2=e^{-K}$ などで $\\pi W=\\pi$（詳細つり合い $\\pi_aW_{ab}=\\pi_bW_{ba}$ も成立）．\n対称性で分ける：反対称ベクトル $(0,1,-1,0)$ は固有値 $0$．全反転で奇な $(1,0,0,-1)$ は $W$ の右固有ベクトルで固有値 $1-e$．全反転で偶な部分空間 $u_1=(1,0,0,1),u_2=(0,1,1,0)$ では $W u_1=(1-e)u_1+u_2$，$Wu_2=e\\,u_1$ なので行列 $\\begin{pmatrix}1-e&e\\\\1&0\\end{pmatrix}$ で固有値 $1$ と $-e$．\nよって $\\{1,1-e,0,-e\\}$．最も遅いモードは「磁化 $\\sigma_1+\\sigma_2$ の反転」で $\\tau=-1/\\ln(1-e^{-2K})\\simeq e^{2K}$ と低温で指数関数的に長くなる．\n(2) 同時反転の行列 $W_2$ は $(++)\\leftrightarrow(--)$，$(+-)\\leftrightarrow(-+)$ の置換．$W=(1-p)W_1+pW_2$ も上の対称なベクトルで分けられる：奇な $(1,0,0,-1)$ に対し $W_2$ の固有値 $-1$ なので $(1-p)(1-e)-p$．反対称 $(0,1,-1,0)$ は $-p$．偶部分空間 $u_1=(1,0,0,1),\\ u_2=(0,1,1,0)$ では $Wu_1=[(1-p)(1-e)+p]u_1+(1-p)u_2$，$Wu_2=(1-p)e\\,u_1+p\\,u_2$ なので行列 $\\begin{pmatrix}(1-p)(1-e)+p&(1-p)e\\\\1-p&p\\end{pmatrix}$．固有値の一つは $1$，トレースから他方は $(1-p)(1-e)+2p-1=p-(1-p)e$．$\\pi$ は $W_2$ でも不変なので定常性は保たれる．\n(3) 1以外の固有値 $-p$，$p-(1-p)e$，$\\lambda_a=(1-p)(1-e)-p=1-e-p(2-e)$．$|p-(1-p)e|\\le p$ なので，$|\\lambda_a|$ と $p$ の大きい方を最小化すればよい．$\\lambda_a$ は $p$ について減少，$p$ は増加なので $1-e-p(2-e)=p$ で最小：$p^*=\\frac{1-e}{3-e}$，最大値 $p^*$．$K\\to\\infty$ で $p^*\\to1/3$．同時反転を混ぜると，エネルギー障壁を越えない経路で磁化が反転し，緩和時間が $e^{2K}$ から $O(1)$ に下がる（クラスター更新の原型）．"
+   }
+  ],
+  "idea": {
+   "tex": "小さな遷移行列を対称性で対角化して緩和スペクトルを求め，非局所な更新がエネルギー障壁による臨界減速を解消することを定量化する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "マルコフ連鎖",
+   "メトロポリス法",
+   "詳細つり合い",
+   "緩和時間",
+   "クラスター更新"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-06-033",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-98",
+  "level": 2,
+  "minutes": 20,
+  "theme": "k平均法の局所解と初期値依存",
+  "topic": "k平均法の局所解と初期値依存",
+  "statement": {
+   "tex": "数直線上の3点 $0,\\ 1,\\ 1+d$（$d>0$）を $k=2$ のk平均法（Lloyd法：各点を最も近い中心に割り当て，中心を各クラスタの平均に更新する，を収束まで繰り返す）でクラスタリングする．コストは各点と所属クラスタ中心との距離の2乗和とする．\n\\begin{enumerate}\n\\item 分割 $\\{0\\},\\{1,1+d\\}$ と $\\{0,1\\},\\{1+d\\}$ のコストを求め，それぞれが Lloyd法の固定点である $d$ の範囲を求めよ．\n\\item 両方が固定点になる $d$ の範囲で，大域最小がどちらかを $d$ で場合分けして答えよ．\n\\item $d=0.8$ とする．初期中心を3点から異なる2点を等確率で選ぶとき，大域最小でない分割に収束する確率を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) コスト $d^2/2$（$d<2$ で固定点），$1/2$（$d>1/2$ で固定点）．\n(2) $1/2<d<2$ で共存．$d<1$ なら $\\{0\\},\\{1,1+d\\}$，$d>1$ なら $\\{0,1\\},\\{1+d\\}$ が大域最小．\n(3) $1/3$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $\\{0\\},\\{1,1+d\\}$：中心 $0,\\ 1+d/2$．コスト $2(d/2)^2=d^2/2$．固定点である条件は点 $1$ が $1+d/2$ に近いこと：$d/2<1$，すなわち $d<2$．（点 $0$，$1+d$ は自明に正しく割り当てられる．）\n$\\{0,1\\},\\{1+d\\}$：中心 $1/2,\\ 1+d$．コスト $2(1/2)^2=1/2$．点 $1$ が $1/2$ に近い条件は $1/2<d$．\n\n\\textbf{(2)} $1/2<d<2$ で両方が固定点．$d^2/2<1/2\\iff d<1$．よって $1/2<d<1$ では $\\{0\\},\\{1,1+d\\}$ が大域最小で $\\{0,1\\},\\{1+d\\}$ は局所解，$1<d<2$ では逆．\n\n\\textbf{(3)} $d=0.8$．初期中心の組は3通り．\n・$\\{0,1\\}$：点 $1.8$ は $1$ に近く $\\{0\\},\\{1,1.8\\}$ → コスト $0.32$（大域最小）．\n・$\\{0,1.8\\}$：点 $1$ は $1.8$ に近い（距離 $0.8<1$）→ $\\{0\\},\\{1,1.8\\}$（大域最小）．\n・$\\{1,1.8\\}$：点 $0$ は $1$ に近く $\\{0,1\\},\\{1.8\\}$ → 中心 $0.5,1.8$．点 $1$ は $0.5$ に近い（$0.5<0.8$）のでこのまま固定 → コスト $0.5$（局所解）．\nよって確率 $1/3$．"
+   }
+  ],
+  "idea": {
+   "tex": "たった3点でも，点間隔の比によって Lloyd 法の固定点が2つ共存し，初期値によって大域最小でない解に落ちる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 1/3"
+  },
+  "methods": [],
+  "tags": [
+   "k平均法",
+   "Lloyd法",
+   "局所最小",
+   "初期値依存",
+   "クラスタリング"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-06-034",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-98",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ロジスティック出力の飽和と誤差関数",
+  "topic": "ロジスティック出力の飽和と誤差関数",
+  "statement": {
+   "tex": "1入力1出力のユニット $\\hat y=\\sigma(w)$（入力は常に $1$，$\\sigma(u)=1/(1+e^{-u})$）を目標 $y=1$ に合わせる．誤差関数として\n\\[ E_{\\rm SE}=\\tfrac12(y-\\hat y)^2,\\qquad E_{\\rm CE}=-y\\ln\\hat y-(1-y)\\ln(1-\\hat y) \\]\nの2通りを考え，連続時間の勾配流 $\\dot w=-\\partial E/\\partial w$ で学習させる．\n\\begin{enumerate}\n\\item それぞれの $\\partial E/\\partial w$ を $\\hat y$ で表し，$w=-10$ での値を比べよ．\n\\item $w=-10$ から $w=0$ に達するまでの時間 $t_{\\rm SE},t_{\\rm CE}$ を求めよ．\n\\item 多クラス出力でも交差エントロピーでは勾配が「出力−目標」になる理由を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\partial E_{\\rm SE}/\\partial w=-(1-\\hat y)^2\\hat y\\approx-4.54\\times10^{-5}$，$\\partial E_{\\rm CE}/\\partial w=-(1-\\hat y)\\approx-1.000$．\n(2) $t_{\\rm SE}=e^{10}+32.5-3e^{-10}-\\tfrac12e^{-20}\\approx2.206\\times10^4$，$t_{\\rm CE}=11-e^{-10}\\approx11.00$．\n(3) 解説参照（$\\sigma'=\\sigma(1-\\sigma)$ が交差エントロピーの分母と打ち消す）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $\\sigma'(w)=\\hat y(1-\\hat y)$．$\\partial E_{\\rm SE}/\\partial w=-(1-\\hat y)\\hat y(1-\\hat y)=-(1-\\hat y)^2\\hat y$．$\\partial E_{\\rm CE}/\\partial w=-\\frac{1}{\\hat y}\\hat y(1-\\hat y)=-(1-\\hat y)$．$w=-10$ では $\\hat y=4.54\\times10^{-5}$ なので，前者は $\\approx-4.54\\times10^{-5}$，後者は $\\approx-0.99995$．誤差が最大なのに2乗誤差では勾配がほぼ消える（飽和）．\n\n\\textbf{(2)} 2乗誤差：$\\dot w=(1-\\hat y)^2\\hat y=e^{-2w}/(1+e^{-w})^3$．\n\\[ t_{\\rm SE}=\\int_{-10}^0(1+e^{-w})^3e^{2w}\\,dw=\\int_{-10}^0\\big(e^{2w}+3e^{w}+3+e^{-w}\\big)dw\n=\\Big[\\tfrac{e^{2w}}2+3e^w+3w-e^{-w}\\Big]_{-10}^0 \\]\n\\[ =\\tfrac52-\\big(\\tfrac{e^{-20}}2+3e^{-10}-30-e^{10}\\big)=e^{10}+32.5-3e^{-10}-\\tfrac12e^{-20}\\approx22059 . \\]\n交差エントロピー：$\\dot w=1-\\hat y$，$1/(1-\\hat y)=1+e^{w}$ なので $t_{\\rm CE}=\\int_{-10}^0(1+e^w)dw=10+1-e^{-10}\\approx11.00$．約2000倍の差である．\n\n\\textbf{(3)} 出力 $\\hat y_i=\\sigma(a_i)$，$a_i=\\sum_jW_{ij}x_j+b_i$ に対し $E_{\\rm CE}=-\\sum_i[y_i\\ln\\hat y_i+(1-y_i)\\ln(1-\\hat y_i)]$ とすると\n\\[ \\frac{\\partial E}{\\partial a_i}=-\\frac{y_i}{\\hat y_i}\\hat y_i(1-\\hat y_i)+\\frac{1-y_i}{1-\\hat y_i}\\hat y_i(1-\\hat y_i)=\\hat y_i-y_i . \\]\n$\\sigma'$ の因子が対数の微分の分母と打ち消すため，$\\partial E/\\partial W_{ij}=(\\hat y_i-y_i)x_j$ となり飽和による勾配消失が起こらない．2乗誤差では $(\\hat y_i-y_i)\\hat y_i(1-\\hat y_i)x_j$ と $\\sigma'$ が残る．"
+   }
+  ],
+  "idea": {
+   "tex": "シグモイド出力に2乗誤差を使うと誤答で飽和した領域で勾配が指数的に小さくなり，学習時間が e^{|w|} 程度に爆発する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ロジスティック関数",
+   "交差エントロピー",
+   "2乗誤差",
+   "勾配消失",
+   "勾配流"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-06-035",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-98",
+  "level": 2,
+  "minutes": 25,
+  "theme": "厳密直線探索の最急降下とジグザグ",
+  "topic": "厳密直線探索の最急降下とジグザグ",
+  "statement": {
+   "tex": "$E(w)=\\frac12w^TQw$，$Q=\\dfrac{1}{25}\\begin{pmatrix}13&12\\\\12&13\\end{pmatrix}$ を，各ステップで勾配方向に沿って $E$ を厳密に最小化する最急降下法\n\\[ w_{k+1}=w_k-\\alpha_kg_k,\\quad g_k=Qw_k,\\quad \\alpha_k=\\arg\\min_\\alpha E(w_k-\\alpha g_k) \\]\nで最小化する．初期値は $w_0=(13,-12)^T$．\n\\begin{enumerate}\n\\item $\\alpha_k$ を $g_k$ と $Q$ で表し，連続する勾配が直交すること $g_{k+1}\\cdot g_k=0$ を示せ．\n\\item $Q$ の固有値・固有ベクトルを求め，この初期値では毎ステップ $E_{k+1}/E_k$ が一定であることを示してその値を求めよ．\n\\item 学習率を固定した勾配降下 $w_{k+1}=w_k-\\eta Qw_k$ を最適な $\\eta$ で行った場合の $E_{k+1}/E_k$ と比べ，結果を解釈せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\alpha_k=\\dfrac{g_k^Tg_k}{g_k^TQg_k}$；$g_{k+1}\\cdot g_k=g_k^Tg_k-\\alpha_kg_k^TQg_k=0$．\n(2) 固有値 $1$（$(1,1)/\\sqrt2$），$0.04$（$(1,-1)/\\sqrt2$）．$E_{k+1}/E_k=(12/13)^2\\approx0.852$．\n(3) $\\eta=2/1.04$ でも $(12/13)^2$ で同じ．この初期値は直線探索の最悪ケース．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $E(w-\\alpha g)=E(w)-\\alpha g^Tg+\\frac{\\alpha^2}2g^TQg$ を $\\alpha$ で最小化して $\\alpha_k=g_k^Tg_k/g_k^TQg_k$．$g_{k+1}=Q(w_k-\\alpha_kg_k)=g_k-\\alpha_kQg_k$ より $g_{k+1}\\cdot g_k=g_k^Tg_k-\\alpha_kg_k^TQg_k=0$．\n\n\\textbf{(2)} $Q(1,1)^T=(1,1)^T$，$Q(1,-1)^T=\\frac1{25}(1,-1)^T$．固有値 $\\lambda_1=1$（$v_1=(1,1)/\\sqrt2$），$\\lambda_2=0.04$（$v_2=(1,-1)/\\sqrt2$）．$w_0=(13,-12)$ は $w_0=\\frac{1}{\\sqrt2}(v_1+25v_2)$ と展開でき（$\\frac12(1,1)+\\frac{25}2(1,-1)=(13,-12)$），$g_0=Qw_0=\\frac1{\\sqrt2}(v_1+v_2)$ は両固有方向に等しい重みを持つ．このとき\n\\[ \\frac{E_{k+1}}{E_k}=1-\\frac{(g^Tg)^2}{(g^TQg)(g^TQ^{-1}g)}=1-\\frac{4}{(\\lambda_1+\\lambda_2)(\\lambda_1^{-1}+\\lambda_2^{-1})}=\\Big(\\frac{\\lambda_1-\\lambda_2}{\\lambda_1+\\lambda_2}\\Big)^2 . \\]\n（$E=\\frac12g^TQ^{-1}g$ を用いた．）$\\alpha_0=2/1.04$，$w_1=w_0-\\alpha_0g_0$ の成分は $v_1$ 方向 $\\frac1{\\sqrt2}(1-\\frac{2}{1.04})=-\\frac{12}{13}\\frac1{\\sqrt2}$，$v_2$ 方向 $\\frac{25}{\\sqrt2}(1-\\frac{0.08}{1.04})=\\frac{12}{13}\\frac{25}{\\sqrt2}$ となり，比が保たれて符号だけ入れ替わる．よって以後も同じ比 $\\big(\\frac{0.96}{1.04}\\big)^2=(12/13)^2\\approx0.852$ で減少する（ジグザグ）．\n\n\\textbf{(3)} 固定学習率の最適値 $\\eta=2/(\\lambda_1+\\lambda_2)=2/1.04$ では各成分が $1-\\eta\\lambda_1=-12/13$，$1-\\eta\\lambda_2=12/13$ 倍になるので $E_{k+1}/E_k=(12/13)^2$ で全く同じ．実はこの初期値では直線探索の $\\alpha_k$ が毎回 $2/1.04$ に一致する．厳密直線探索は1ステップの最適化としては最良だが，Kantorovich の不等式が示す最悪率 $((\\kappa-1)/(\\kappa+1))^2$ をこの初期値で実現してしまい，最適固定学習率より速くならない．"
+   }
+  ],
+  "idea": {
+   "tex": "厳密直線探索でも勾配が両固有方向に等重みの初期値では毎ステップ最悪率が実現し，最適な固定学習率と全く同じ収束になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "最急降下法",
+   "直線探索",
+   "ジグザグ",
+   "Kantorovich不等式",
+   "条件数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-06-036",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-98",
+  "level": 2,
+  "minutes": 25,
+  "theme": "劣決定線形回帰と勾配降下の暗黙の正則化",
+  "topic": "劣決定線形回帰と勾配降下の暗黙の正則化",
+  "statement": {
+   "tex": "線形ユニット $\\hat y=w\\cdot x$（$w\\in\\mathbb R^2$）を，1個のデータ $x=(1,2)^T$，$y=5$ だけでコスト $E=\\frac12(y-w\\cdot x)^2$ の勾配降下 $w\\leftarrow w+\\eta(y-w\\cdot x)x$ で学習させる．\n\\begin{enumerate}\n\\item $E=\\frac12w^TAw-b^Tw+\\text{const}$ の $A,b$ を求め，$A$ の固有値を求めよ．更新が収束する $\\eta$ の範囲を答えよ．\n\\item 初期値 $w_0$ から出発したときの収束先 $w_\\infty$ を $w_0$ で表せ．$w_0=0$ と $w_0=(1,0)^T$ の場合を求めよ．\n\\item $w_0=0$ のときの収束先が，$E=0$ を満たす $w$ の中でノルム最小のものであることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $A=xx^T=\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$，$b=yx=(5,10)^T$．固有値 $5,0$．$0<\\eta<2/5$．\n(2) $w_\\infty=w_0+\\dfrac{y-x\\cdot w_0}{|x|^2}x$．$w_0=0$ で $(1,2)$，$w_0=(1,0)$ で $(1.8,1.6)$．\n(3) 証明（解説参照）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $E=\\frac12(y^2-2yx\\cdot w+w^Txx^Tw)$ より $A=xx^T=\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$，$b=yx=(5,10)^T$．$A$ の固有値は $|x|^2=5$（固有ベクトル $x$）と $0$（固有ベクトル $(2,-1)$）．$x$ 方向の成分は $(1-5\\eta)$ 倍されるので収束条件は $|1-5\\eta|<1$，すなわち $0<\\eta<2/5$．固有値 $0$ の方向は更新されない．\n\n\\textbf{(2)} 更新は常に $x$ 方向なので $x$ に直交する成分は $w_0$ のまま保存される．$x$ 方向の成分は $E=0$ を満たす値 $x\\cdot w=y$ に収束する．よって\n\\[ w_\\infty=w_0+\\frac{y-x\\cdot w_0}{|x|^2}x . \\]\n$w_0=0$：$w_\\infty=\\frac55(1,2)=(1,2)$．$w_0=(1,0)$：$x\\cdot w_0=1$，$w_\\infty=(1,0)+\\frac45(1,2)=(1.8,1.6)$．どちらも $x\\cdot w=5$ を満たすが異なる解に収束する．\n\n\\textbf{(3)} $E=0$ の解集合は直線 $\\{w:x\\cdot w=5\\}=\\{(1,2)+c(2,-1)\\}$．$|w|^2=|(1,2)|^2+c^2|(2,-1)|^2$（直交するため）は $c=0$ で最小．$w_0=0$ からの収束先 $(1,2)$ はちょうどこれである．一般に初期値 $0$ からの勾配降下は $x$ の張る空間（$A$ の値域）から出ないため，最小ノルム解 $A^+b$ に収束する（暗黙の正則化）．"
+   }
+  ],
+  "idea": {
+   "tex": "劣決定問題では勾配降下は Hessian の零固有方向を動かさないので，収束先は初期値に依存し，ゼロ初期値なら最小ノルム解になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "線形回帰",
+   "勾配降下",
+   "最小ノルム解",
+   "擬似逆行列",
+   "暗黙の正則化"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-06-037",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-98",
+  "level": 2,
+  "minutes": 25,
+  "theme": "2次元Ising模型のMC更新則と検証値",
+  "topic": "2次元Ising模型のMC更新則と検証値",
+  "statement": {
+   "tex": "正方格子上の2次元強磁性イジング模型 $H=-J\\sum_{\\langle ij\\rangle}s_is_j$（$B=0$）を1スピン更新のモンテカルロ法でシミュレーションする．厳密な臨界点は $\\sinh(2\\beta_cJ)=1$，すなわち $e^{2\\beta_cJ}=1+\\sqrt2$ である．\n\\begin{enumerate}\n\\item スピン1個の反転によるエネルギー変化 $\\Delta E$ がとりうる正の値を挙げ，$\\beta=\\beta_c$ でのメトロポリス法の受理確率を根号を含む厳密な形で求めよ．\n\\item 熱浴法（反転後の状態を確率 $e^{-\\beta E_{\\rm new}}/(e^{-\\beta E_{\\rm new}}+e^{-\\beta E_{\\rm old}})$ で選ぶ）について，同じ $\\Delta E$ に対する反転確率を $\\beta=\\beta_c$ で求め，両方法がともに詳細つり合いを満たすことを示せ．\n\\item シミュレーションの検証用に，$T=0.9\\,T_c$ での自発磁化の厳密値 $M=\\big[1-\\sinh^{-4}(2\\beta J)\\big]^{1/8}$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Delta E=4J,8J$．受理確率 $e^{-4\\beta_cJ}=3-2\\sqrt2\\approx0.1716$，$e^{-8\\beta_cJ}=17-12\\sqrt2\\approx0.0294$（$\\Delta E\\le0$ は1）．\n(2) $\\Delta E=4J$：$\\dfrac{2-\\sqrt2}{4}\\approx0.1464$，$\\Delta E=8J$：$\\dfrac{1}{1+(1+\\sqrt2)^4}\\approx0.0286$．\n(3) $M\\approx0.896$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 注目スピンの4近傍の和を $h=\\sum_{j}s_j\\in\\{0,\\pm2,\\pm4\\}$ とすると $\\Delta E=2Js_ih$．正の値は $4J,8J$．メトロポリス法の受理確率は $\\min(1,e^{-\\beta\\Delta E})$．$e^{-2\\beta_cJ}=\\frac{1}{1+\\sqrt2}=\\sqrt2-1$ なので $e^{-4\\beta_cJ}=(\\sqrt2-1)^2=3-2\\sqrt2$，$e^{-8\\beta_cJ}=(3-2\\sqrt2)^2=17-12\\sqrt2$．\n(2) 熱浴法の反転確率は $p=\\frac{1}{1+e^{\\beta\\Delta E}}$．$\\Delta E=4J$：$e^{4\\beta_cJ}=(1+\\sqrt2)^2=3+2\\sqrt2$ より $p=\\frac{1}{4+2\\sqrt2}=\\frac{2-\\sqrt2}{4}$．$\\Delta E=8J$：$p=\\frac{1}{1+(1+\\sqrt2)^4}=\\frac{1}{18+12\\sqrt2}$．\n詳細つり合い：状態 $a\\to b$ の確率を $W$ として $W(a\\to b)/W(b\\to a)=e^{-\\beta(E_b-E_a)}$ が要求される．メトロポリスでは $\\Delta E>0$ のとき $e^{-\\beta\\Delta E}/1$，熱浴では $\\frac{1/(1+e^{\\beta\\Delta E})}{1/(1+e^{-\\beta\\Delta E})}=e^{-\\beta\\Delta E}$ で，ともに満たす．メトロポリスの方が受理率が高く（$0.1716>0.1464$）一般に緩和が速い．\n(3) $\\beta J=\\beta_cJ/0.9$，$\\beta_cJ=\\frac12\\ln(1+\\sqrt2)\\approx0.4407$ より $2\\beta J\\approx0.9793$，$\\sinh(2\\beta J)\\approx1.1462$，$\\sinh^{-4}\\approx0.5821$，$M=(0.4179)^{1/8}\\approx0.896$．臨界点に近くても $M$ は $1$ に近い値をとる（$\\beta=1/8$ が小さいため）．有限サイズ $L$ の系では $\\langle|m|\\rangle$ がこの値に近づくことで更新則の正しさを確認できる．"
+   }
+  ],
+  "idea": {
+   "tex": "2次元イジング模型の臨界点では $e^{2\\beta_cJ}=1+\\sqrt2$ によりMC遷移確率が根号で厳密に書け，オンサーガーの自発磁化がシミュレーションの検証値になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "モンテカルロ法",
+   "メトロポリス法",
+   "熱浴法",
+   "詳細つり合い",
+   "2次元Ising模型",
+   "オンサーガー解"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "EX-06-007",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -1190,6 +1606,215 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-06-038",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-98",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ナップサック問題の対数符号化と罰則閾値",
+  "topic": "ナップサック問題の対数符号化と罰則閾値",
+  "statement": {
+   "tex": "重さ $w_\\alpha\\in\\mathbb{Z}_{\\ge1}$，価値 $c_\\alpha>0$ の品物 $\\alpha=1,\\dots,N$ と容量 $W\\in\\mathbb{Z}_{\\ge1}$ がある．$M=\\lfloor\\log_2W\\rfloor+1$ とし，補助ビット $y_0,\\dots,y_{M-1}\\in\\{0,1\\}$ で\n\\[ S(y)=\\sum_{k=0}^{M-2}2^ky_k+(W+1-2^{M-1})\\,y_{M-1},\\qquad H=B\\Big(S(y)-\\sum_\\alpha w_\\alpha x_\\alpha\\Big)^2-\\sum_\\alpha c_\\alpha x_\\alpha \\]\nとおく（$x_\\alpha\\in\\{0,1\\}$）．\n\\begin{enumerate}\\item $S(y)$ がちょうど $0,1,\\dots,W$ の全ての値をとる（それ以外はとらない）ことを示し，必要なスピン数を「重さごとに1スピン」の符号化と比べよ．\\item $B>\\max_\\alpha c_\\alpha$ なら $H$ の基底状態は最適解を与えることを示せ．\\item $w=(3,4,5,2)$，$c=(4,5,7,2)$，$W=9$ のとき，$S$ の係数，最適解，基底状態が最適解となる $B$ の正確な下限 $B_c$ を求めよ．\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．スピン数 $N+\\lfloor\\log_2W\\rfloor+1$（一方 $N+W$） (2) 証明（解説参照） (3) 係数 $(1,2,4,2)$，最適解は品物2,3（価値12，重さ9），$B_c=1$（$B>1$ が必要十分）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $2^{M-1}\\le W<2^M$．前の $M-1$ ビットで $0,\\dots,2^{M-1}-1$ が全てとれる．最後の係数 $r=W+1-2^{M-1}$ は $1\\le r\\le2^{M-1}$．$y_{M-1}=1$ では $r,\\dots,r+2^{M-1}-1=W$ をとる．$r\\le2^{M-1}$ なので2つの区間は隙間なくつながり，値域はちょうど $\\{0,\\dots,W\\}$．スピン数は $N+M=N+\\lfloor\\log_2W\\rfloor+1$ で，one-hot 符号化の $N+W$ より指数的に少ない．\n(2) 実行可能な $x$（$\\sum w x\\le W$）は $y$ を選べば罰則0にでき，$H=-c(x)$．実行不能な $x$ の超過量を $d=\\sum wx-W\\ge1$ とすると罰則は少なくとも $Bd^2$．$x$ から品物を1つずつ除くと重さは毎回1以上減るので，高々 $d$ 個除けば実行可能な $x'$ になり $c(x)-c(x')\\le d\\,c_{\\max}$．最適値を $C^*$ とすると\n\\[ H(x,y)\\ge Bd^2-c(x)\\ge Bd^2-C^*-dc_{\\max}>-C^* \\]\n（$Bd^2>c_{\\max}d^2\\ge c_{\\max}d$）．よって基底エネルギーは $-C^*$ で，最適解でのみ達成される．\n(3) $M=4$，係数 $(1,2,4,9+1-8)=(1,2,4,2)$．実行可能解の中で最大価値は $\\{2,3\\}$（重さ9，価値12）で一意．実行不能な状態の条件 $Bd^2-c(x)>-12$ を調べると：$\\{1,3,4\\}$（重さ10，$d=1$，価値13）から $B>1$，$\\{2,3,4\\}$（重さ11，$d=2$，価値14）から $B>1/2$，$\\{1,2,3\\}$（重さ12，$d=3$，価値16）から $B>4/9$，全部（重さ14，$d=5$，価値18）から $B>6/25$．よって $B_c=1$．一般的な十分条件 $B>7$ よりずっと緩い．"
+   }
+  ],
+  "idea": {
+   "tex": "補助変数を2進数で持つと，最後の桁の重みを調整して値域を $0..W$ にぴったり合わせられる．罰則係数は「超過1あたりの価値増加」で抑えれば十分．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "QUBO",
+   "ナップサック問題",
+   "対数符号化",
+   "罰則法",
+   "Ising模型"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-06-039",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-98",
+  "level": 3,
+  "minutes": 30,
+  "theme": "バイアス付きLMS学習と入力の中心化",
+  "topic": "バイアス付きLMS学習と入力の中心化",
+  "statement": {
+   "tex": "入力 $x\\in\\mathbb R^d$ の各成分は独立で平均 $\\mu$，分散 $s^2$ とする．出力 $\\hat y=w\\cdot x+b$ を目標 $y$ に近づけるため，コスト $E=\\frac12\\langle(y-w\\cdot x-b)^2\\rangle$ の勾配降下 $\\Delta w=-\\eta\\,\\partial E/\\partial w$，$\\Delta b=-\\eta\\,\\partial E/\\partial b$ を考える（$\\langle\\cdot\\rangle$ は入力分布での平均）．\n\\begin{enumerate}\n\\item $\\Delta w,\\Delta b$ を書き，拡大ベクトル $\\tilde x=(x,1)$ の相関行列 $\\tilde R=\\langle\\tilde x\\tilde x^T\\rangle$ を用いて平均の更新が $\\Delta\\tilde w=\\eta(\\tilde p-\\tilde R\\tilde w)$ と書けることを示せ（$\\tilde w=(w,b)$，$\\tilde p=\\langle y\\tilde x\\rangle$）．\n\\item $\\tilde R$ の固有値をすべて求めよ．\n\\item $d=100$，$\\mu=0.5$，$s^2=0.25$ のとき，安定な最大の $\\eta$ と，$\\tilde R$ の条件数を求めよ．また入力を中心化（$\\mu=0$）した場合の条件数と比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Delta w=\\eta\\langle(y-\\hat y)x\\rangle$，$\\Delta b=\\eta\\langle y-\\hat y\\rangle$．\n(2) $s^2$（重複度 $d-1$），$\\lambda_\\pm=\\frac12\\big[S\\pm\\sqrt{S^2-4s^2}\\big]$，$S=s^2+d\\mu^2+1$．\n(3) $\\lambda_+\\approx26.24$，$\\lambda_-\\approx0.00953$，$\\eta_{\\max}=2/\\lambda_+\\approx0.0762$，条件数 $\\approx2754$．中心化すると固有値 $0.25,1$ で条件数 $4$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $\\partial E/\\partial w=-\\langle(y-\\hat y)x\\rangle$，$\\partial E/\\partial b=-\\langle y-\\hat y\\rangle$ より\n\\[ \\Delta w=\\eta\\langle(y-\\hat y)x\\rangle,\\qquad \\Delta b=\\eta\\langle y-\\hat y\\rangle . \\]\nバイアスは「常に $1$ をとる入力」に対する重みとみなせ，$\\hat y=\\tilde w\\cdot\\tilde x$．よって $\\Delta\\tilde w=\\eta\\langle(y-\\tilde w\\cdot\\tilde x)\\tilde x\\rangle=\\eta(\\tilde p-\\tilde R\\tilde w)$．誤差 $\\tilde w-\\tilde w^*$ は $(I-\\eta\\tilde R)$ 倍で更新される．\n\n\\textbf{(2)} $\\langle x_ix_j\\rangle=s^2\\delta_{ij}+\\mu^2$，$\\langle x_i\\rangle=\\mu$ なので\n\\[ \\tilde R=\\begin{pmatrix}s^2I_d+\\mu^2\\mathbf 1\\mathbf 1^T&\\mu\\mathbf 1\\\\ \\mu\\mathbf 1^T&1\\end{pmatrix}. \\]\n$x$ 部分で $\\mathbf 1$ に直交するベクトル（最後の成分 $0$）は固有値 $s^2$（重複度 $d-1$）．残りは $u=\\mathbf 1/\\sqrt d$ と $e_{d+1}$ が張る2次元部分空間で\n\\[ \\begin{pmatrix}s^2+d\\mu^2&\\sqrt d\\mu\\\\ \\sqrt d\\mu&1\\end{pmatrix},\\quad \\mathrm{tr}=S=s^2+d\\mu^2+1,\\ \\det=s^2 . \\]\n固有値 $\\lambda_\\pm=\\frac12\\big[S\\pm\\sqrt{S^2-4s^2}\\big]$．\n\n\\textbf{(3)} $S=0.25+25+1=26.25$，$\\sqrt{S^2-1}=26.2309$ より $\\lambda_+=26.2405$，$\\lambda_-=0.25/\\lambda_+=0.009527$．平均の更新が安定なのは $|1-\\eta\\lambda|<1$ が全固有値で成り立つとき，すなわち $\\eta<2/\\lambda_+\\approx0.0762$．条件数 $\\lambda_+/\\lambda_-\\approx2754$ で，最も遅いモード（主にバイアスと平均方向の組合せ）は1ステップに $1-\\eta\\lambda_-\\approx1-2\\times0.00953/26.24$ 程度しか縮まず極めて遅い．中心化すると $\\tilde R=\\mathrm{diag}(s^2I_d,1)$ で固有値 $0.25,1$，条件数 $4$ となり，収束は数百倍以上速くなる．"
+   }
+  ],
+  "idea": {
+   "tex": "入力の平均がゼロでないと，バイアスを含む相関行列に巨大な固有値と極小の固有値が対で現れ，勾配学習が著しく遅くなる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "LMS",
+   "デルタ則",
+   "バイアス",
+   "条件数",
+   "入力の中心化",
+   "パーセプトロン"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-06-040",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-98",
+  "level": 3,
+  "minutes": 35,
+  "theme": "二次形式上の重球法（運動量法）",
+  "topic": "二次形式上の重球法（運動量法）",
+  "statement": {
+   "tex": "$E(w)=\\frac12w^TQw$（$Q$ は対称正定値，固有値 $\\lambda_{\\min}\\le\\lambda\\le\\lambda_{\\max}$，$\\kappa=\\lambda_{\\max}/\\lambda_{\\min}$）を最小化する．\n\\begin{enumerate}\n\\item 定数学習率の勾配降下 $w_{t+1}=w_t-\\eta Qw_t$ で，最悪の固有モードの縮小率を最小にする $\\eta$ とそのときの縮小率を求めよ．\n\\item 運動量項を加えた反復 $w_{t+1}=w_t-\\eta Qw_t+\\beta(w_t-w_{t-1})$ について，固有値 $\\lambda$ のモードの $2\\times2$ 遷移行列を書き，$\\eta=\\dfrac{4}{(\\sqrt{\\lambda_{\\max}}+\\sqrt{\\lambda_{\\min}})^2}$，$\\beta=\\Big(\\dfrac{\\sqrt\\kappa-1}{\\sqrt\\kappa+1}\\Big)^2$ のとき全てのモードの縮小率（スペクトル半径）が $\\sqrt\\beta$ になることを示せ．\n\\item $\\lambda_{\\max}=1$，$\\lambda_{\\min}=0.04$ のとき，誤差を $10^{-6}$ 倍にするのに必要な反復回数を(1)，(2)で比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\eta^*=\\dfrac{2}{\\lambda_{\\max}+\\lambda_{\\min}}$，縮小率 $\\dfrac{\\kappa-1}{\\kappa+1}$．\n(2) 遷移行列 $\\begin{pmatrix}1+\\beta-\\eta\\lambda&-\\beta\\\\1&0\\end{pmatrix}$；固有値が複素共役で $|\\mu|^2=\\beta$（解説参照）．\n(3) 勾配降下 $173$ 回（率 $12/13$），重球法 $35$ 回（率 $2/3$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} 固有モードは $(1-\\eta\\lambda)$ 倍される．$\\max_\\lambda|1-\\eta\\lambda|=\\max(|1-\\eta\\lambda_{\\min}|,|1-\\eta\\lambda_{\\max}|)$ を最小にするのは両者が等しいとき：$1-\\eta\\lambda_{\\min}=\\eta\\lambda_{\\max}-1$，$\\eta^*=2/(\\lambda_{\\max}+\\lambda_{\\min})$．率 $(\\lambda_{\\max}-\\lambda_{\\min})/(\\lambda_{\\max}+\\lambda_{\\min})=(\\kappa-1)/(\\kappa+1)$．\n\n\\textbf{(2)} モード成分 $a_t$ は $a_{t+1}=(1+\\beta-\\eta\\lambda)a_t-\\beta a_{t-1}$．$(a_{t+1},a_t)^T=T_\\lambda(a_t,a_{t-1})^T$，$T_\\lambda=\\begin{pmatrix}1+\\beta-\\eta\\lambda&-\\beta\\\\1&0\\end{pmatrix}$．特性方程式 $\\mu^2-(1+\\beta-\\eta\\lambda)\\mu+\\beta=0$．判別式が負，すなわち $(1+\\beta-\\eta\\lambda)^2\\le4\\beta\\iff(1-\\sqrt\\beta)^2\\le\\eta\\lambda\\le(1+\\sqrt\\beta)^2$ ならば根は複素共役で $|\\mu|^2=\\mu\\bar\\mu=\\beta$，$|\\mu|=\\sqrt\\beta$．与えられた値では $\\sqrt\\beta=\\frac{\\sqrt\\kappa-1}{\\sqrt\\kappa+1}$，$1\\pm\\sqrt\\beta=\\frac{2\\sqrt\\kappa}{\\sqrt\\kappa+1},\\ \\frac{2}{\\sqrt\\kappa+1}$．\n\\[ \\eta\\lambda_{\\min}=\\frac{4\\lambda_{\\min}}{(\\sqrt{\\lambda_{\\max}}+\\sqrt{\\lambda_{\\min}})^2}=\\frac{4}{(\\sqrt\\kappa+1)^2}=(1-\\sqrt\\beta)^2,\\quad \\eta\\lambda_{\\max}=\\frac{4\\kappa}{(\\sqrt\\kappa+1)^2}=(1+\\sqrt\\beta)^2 . \\]\nよって全ての $\\lambda\\in[\\lambda_{\\min},\\lambda_{\\max}]$ で条件を満たし，縮小率は一様に $\\sqrt\\beta=(\\sqrt\\kappa-1)/(\\sqrt\\kappa+1)$．（端点では重根となり，率は同じだが $t$ に比例する前因子がつく．）\n\n\\textbf{(3)} $\\kappa=25$．勾配降下：率 $24/26=12/13$，$k\\ge\\ln10^{-6}/\\ln(12/13)=172.6$ より $173$ 回．重球法：$\\eta=4/1.44=2.78$，$\\beta=4/9$，率 $(5-1)/(5+1)=2/3$，$k\\ge\\ln10^{-6}/\\ln(2/3)=34.07$ より $35$ 回．条件数への依存が $\\kappa$ から $\\sqrt\\kappa$ に改善される．"
+   }
+  ],
+  "idea": {
+   "tex": "運動量を加えると各モードが減衰振動となり，全スペクトルで固有値の絶対値をそろえることで収束率の κ 依存が √κ に改善する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "勾配降下",
+   "運動量法",
+   "重球法",
+   "条件数",
+   "収束率"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-06-041",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-98",
+  "level": 3,
+  "minutes": 35,
+  "theme": "随伴法による軌道学習の勾配",
+  "topic": "随伴法による軌道学習の勾配",
+  "statement": {
+   "tex": "2次元線形系 $\\dot x=Wx$，\n\\[ W=\\begin{pmatrix}-\\gamma&-\\omega\\\\ \\omega&-\\gamma\\end{pmatrix},\\qquad x(0)=(1,0)^T \\]\nの時刻 $T$ での状態を目標 $d=(0,1)^T$ に一致させたい．コストを $R=\\frac12|x(T)-d|^2$ とする．\n\\begin{enumerate}\n\\item 随伴変数 $s(t)$ を $-\\dot s=W^Ts$，$s(T)=x(T)-d$ で定義すると，$W$ の任意のパラメータ $p$ について\n\\[ \\frac{\\partial R}{\\partial p}=\\int_0^Ts(t)^T\\frac{\\partial W}{\\partial p}x(t)\\,dt \\]\nとなることを示せ．\n\\item $R(\\gamma,\\omega)$ を陽に求め，$\\partial R/\\partial\\omega$，$\\partial R/\\partial\\gamma$ を計算せよ．$T=1$，$\\gamma=0.3$，$\\omega=1.2$ で数値を求めよ．\n\\item $(\\gamma,\\omega)$ の勾配降下の停留点をすべて求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $R=\\frac12\\big(e^{-2\\gamma T}-2e^{-\\gamma T}\\sin\\omega T+1\\big)$；$\\partial_\\omega R=-Te^{-\\gamma T}\\cos\\omega T\\approx-0.2684$，$\\partial_\\gamma R=-Te^{-2\\gamma T}+Te^{-\\gamma T}\\sin\\omega T\\approx0.1417$．\n(3) $\\gamma=0$，$\\omega T=\\frac\\pi2+2\\pi n$（$R=0$ の大域最小のみ）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} パラメータ $p$ を変えたときの摂動 $\\delta x$ は $\\dot{\\delta x}=W\\delta x+\\frac{\\partial W}{\\partial p}x\\,\\delta p$，$\\delta x(0)=0$ に従う．$\\frac{d}{dt}(s^T\\delta x)=\\dot s^T\\delta x+s^T\\dot{\\delta x}=-s^TW\\delta x+s^TW\\delta x+s^T\\frac{\\partial W}{\\partial p}x\\,\\delta p=s^T\\frac{\\partial W}{\\partial p}x\\,\\delta p$．$0$ から $T$ まで積分して\n\\[ s(T)^T\\delta x(T)=\\delta p\\int_0^Ts^T\\frac{\\partial W}{\\partial p}x\\,dt . \\]\n$\\delta R=(x(T)-d)^T\\delta x(T)=s(T)^T\\delta x(T)$ なので題意が成り立つ．（離散時間では時間逆向きの逆伝播 BPTT に対応する．）\n\n\\textbf{(2)} $W=-\\gamma I+\\omega J$（$J$ は $90^\\circ$ 回転）なので $x(t)=e^{-\\gamma t}(\\cos\\omega t,\\sin\\omega t)$．\n\\[ R=\\tfrac12\\big[e^{-2\\gamma T}\\cos^2\\omega T+(e^{-\\gamma T}\\sin\\omega T-1)^2\\big]=\\tfrac12\\big(e^{-2\\gamma T}-2e^{-\\gamma T}\\sin\\omega T+1\\big). \\]\n\\[ \\frac{\\partial R}{\\partial\\omega}=-Te^{-\\gamma T}\\cos\\omega T,\\qquad \\frac{\\partial R}{\\partial\\gamma}=-Te^{-2\\gamma T}+Te^{-\\gamma T}\\sin\\omega T . \\]\n$T=1,\\gamma=0.3,\\omega=1.2$：$e^{-0.3}=0.74082$，$\\cos1.2=0.36236$，$\\sin1.2=0.93204$ より $\\partial_\\omega R=-0.26844$，$\\partial_\\gamma R=-0.54881+0.69047=0.14166$．\n（随伴法での確認：$s(t)=e^{W^T(T-t)}s(T)$．$\\partial W/\\partial\\omega=J$，$\\partial W/\\partial\\gamma=-I$ を(1)に代入して積分しても同じ値になる．）\n\n\\textbf{(3)} $\\partial_\\omega R=0\\Rightarrow\\cos\\omega T=0\\Rightarrow\\sin\\omega T=\\pm1$．$\\partial_\\gamma R=0\\Rightarrow e^{-\\gamma T}=\\sin\\omega T$．$\\sin\\omega T=-1$ では $e^{-\\gamma T}>0$ と矛盾．$\\sin\\omega T=1$ なら $e^{-\\gamma T}=1$，$\\gamma=0$．よって停留点は $\\gamma=0$，$\\omega T=\\pi/2+2\\pi n$ のみで，いずれも $R=0$ の大域最小．学習された系は減衰のない回転であり，線形系では軌道は中立安定な円にしかならない（安定なリミットサイクルには非線形性が必要）．"
+   }
+  ],
+  "idea": {
+   "tex": "随伴変数を時間逆向きに解けば任意のパラメータの勾配が1回の積分で得られ，線形回転系では勾配が陽に書けて随伴法の結果と照合できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "随伴法",
+   "BPTT",
+   "リカレントネットワーク",
+   "勾配",
+   "リミットサイクル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
    "origin": "derived",
    "rights": "unverified"
   },

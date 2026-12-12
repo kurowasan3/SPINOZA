@@ -307,6 +307,315 @@
   }
  },
  {
+  "id": "BP-04-016",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 1,
+  "minutes": 20,
+  "theme": "ベルヌーイスパイク列の統計的ゆらぎ",
+  "topic": "ベルヌーイスパイク列の統計的ゆらぎ",
+  "statement": {
+   "tex": "ニューロンの発火を時間幅 $\\Delta t=0.1$ ms のビンに区切り，各ビンでスパイクがある（$x_i=1$）かない（$x_i=0$）かの2値列で表す．各ビンで独立に確率 $p$ で発火するとし，平均発火率は $200$ Hz，記録時間は $T=10$ s とする．\n\\begin{enumerate}\n\\item $p$ と，2値列 $x_i$ の標本平均・分散の期待値（$N\\to\\infty$ の値）を求めよ．\n\\item 記録の前半 5 s だけから求めた発火率推定値の標準偏差を求めよ．また前半と後半から別々に求めた発火率の差の標準偏差を求め，「前半と後半で発火率が 15 Hz 違った」ことが有意な変化といえるか判断せよ．\n\\item 記録開始から数えて 100 番目のスパイクの時刻の平均と標準偏差を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p=0.02$，平均 $0.02$，分散 $p(1-p)=0.0196$．\n(2) 約 $6.3$ Hz；差は約 $8.9$ Hz．15 Hz は約 $1.7\\sigma$ で，有意とはいえない．\n(3) 平均 $500$ ms，標準偏差 約 $49.5$ ms．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $p=200\\ \\mathrm{Hz}\\times10^{-4}\\ \\mathrm{s}=0.02$．$E[x]=p=0.02$，$x^2=x$ より $\\mathrm{Var}(x)=p-p^2=0.0196$．\n(2) 前半のビン数 $n=5\\times10^4$．スパイク数 $N\\sim\\mathrm{Bin}(n,p)$ で $\\mathrm{SD}(N)=\\sqrt{np(1-p)}=\\sqrt{980}\\approx31.3$．発火率 $N/5\\,\\mathrm{s}$ の標準偏差は $31.3/5\\approx6.26$ Hz．前半と後半は独立なので差の標準偏差は $\\sqrt2\\times6.26\\approx8.85$ Hz．15 Hz は $15/8.85\\approx1.7$ 標準偏差で，5% 両側検定の基準 $1.96$ に届かず，有意な変化とはいえない．\n(3) 100 番目のスパイクまでのビン数 $K$ は負の二項分布に従い，$E[K]=100/p=5000$，$\\mathrm{Var}(K)=100(1-p)/p^2$．よって平均 $5000\\times0.1$ ms $=500$ ms，標準偏差 $\\sqrt{100\\times0.98}/0.02\\times0.1$ ms $\\approx49.5$ ms．（連続ポアソン過程の極限ではガンマ分布で $\\sqrt{100}/200$ s $=50$ ms．）"
+   }
+  ],
+  "idea": {
+   "tex": "2値スパイク列の分散 p(1−p) から発火率推定の統計誤差と k 番目のスパイク時刻の分布を求める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "スパイク列",
+   "ベルヌーイ過程",
+   "発火率",
+   "負の二項分布",
+   "統計誤差"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-017",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 1,
+  "minutes": 20,
+  "theme": "2値信号の分散と相関の上限",
+  "topic": "2値信号の分散と相関の上限",
+  "statement": {
+   "tex": "2値をとる確率変数を考える．\n\\begin{enumerate}\n\\item $x\\in\\{\\alpha,\\beta\\}$ で $P(x=\\beta)=p$ のとき $\\mathrm{Var}(x)=(\\beta-\\alpha)^2p(1-p)$ を示し，$\\{0,1\\}$ 値の場合に分散の最大値とそれを与える $p$ を求めよ．\n\\item 2つの $\\{0,1\\}$ 値の確率変数 $x,y$ の平均を $p,q$（$p\\le q$）とする．相関係数 $r_{xy}$ の取りうる最大値を $p,q$ で表せ．\n\\item 発火確率がビンあたり $0.02$ と $0.05$ の2つのニューロンのスパイク列（同一ビン）の相関係数の最大値と最小値を求めよ．弱く発火するニューロン同士では，完全に同期していても相関係数が小さくなりうることを説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）；最大値 $1/4$（$p=1/2$）．\n(2) $r_{\\max}=\\sqrt{\\dfrac{p(1-q)}{q(1-p)}}$．\n(3) 最大 $\\approx0.623$，最小 $\\approx-0.033$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $x=\\alpha+(\\beta-\\alpha)b$，$b\\in\\{0,1\\}$ と書ける．$b^2=b$ より $E[b^2]=E[b]=p$，$\\mathrm{Var}(b)=p-p^2$．よって $\\mathrm{Var}(x)=(\\beta-\\alpha)^2p(1-p)$．$p(1-p)$ は $p=1/2$ で最大値 $1/4$．\n(2) $\\mathrm{Cov}(x,y)=P(x=1,y=1)-pq$．同時確率は $\\max(0,p+q-1)\\le P(1,1)\\le\\min(p,q)=p$．最大は $x=1$ のとき必ず $y=1$ の場合で\n\\[ r_{\\max}=\\frac{p-pq}{\\sqrt{p(1-p)q(1-q)}}=\\sqrt{\\frac{p(1-q)}{q(1-p)}}. \\]\n$p\\ne q$ なら $r_{\\max}<1$．\n(3) $p=0.02,q=0.05$：$r_{\\max}=\\sqrt{0.02\\times0.95/(0.05\\times0.98)}\\approx0.623$．最小は $P(1,1)=0$ で $r_{\\min}=-pq/\\sqrt{p(1-p)q(1-q)}\\approx-0.0328$．\n発火確率が異なると，一方の全スパイクがもう一方のスパイクと同期していても（$x=1\\Rightarrow y=1$），$y$ だけが発火するビンが残るため $r<1$．また低発火率では負の相関の下限が $-\\sqrt{pq/((1-p)(1-q))}$ と0に近く，相関係数は対称な指標になっていない．このため同期の度合いを相関係数だけで比較するのは危険である．"
+   }
+  ],
+  "idea": {
+   "tex": "2値変数では x²=x から分散が平均で決まり，相関係数の取りうる範囲も周辺確率で制限される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "2値信号",
+   "分散",
+   "相関係数",
+   "同期発火"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-018",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 1,
+  "minutes": 20,
+  "theme": "閾値交差モデルの発火と刺激の位相",
+  "topic": "閾値交差モデルの発火と刺激の位相",
+  "statement": {
+   "tex": "刺激 $s(t)=s_0+A\\sin\\omega t$（$A>0$）を受けるニューロンが，$s(t)$ が閾値 $\\theta$ を下から上へ横切るたびに1発スパイクを出すとする．\n\\begin{enumerate}\n\\item 平均発火率 $f$ を $s_0$ の関数として求め，グラフの概形を述べよ．$f$ は $s_0$ について線形か．\n\\item $|\\theta-s_0|<A$ のとき，スパイクが出る位相 $\\phi^*=\\omega t^*$（$\\bmod 2\\pi$）と，スパイク時刻での刺激の傾き $\\dot s(t^*)$ を求めよ．\n\\item 多数の試行で $s_0$ が区間 $(\\theta-A,\\theta+A)$ に一様に分布するとき，スパイク時刻での刺激の傾きの平均を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $|\\theta-s_0|<A$ で $f=\\omega/2\\pi$，それ以外で $0$（階段状，非線形）．\n(2) $\\phi^*=\\arcsin\\dfrac{\\theta-s_0}{A}\\in(-\\pi/2,\\pi/2)$，$\\dot s(t^*)=\\omega\\sqrt{A^2-(\\theta-s_0)^2}>0$．\n(3) $\\dfrac{\\pi}{4}A\\omega$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $s$ の値域は $[s_0-A,s_0+A]$．$\\theta$ がこの範囲の内部にあれば1周期に1回だけ上向きに横切るので $f=\\omega/2\\pi$．範囲外なら横切らず $f=0$（$|\\theta-s_0|=A$ は接するだけで横切らない）．したがって $f(s_0)$ は幅 $2A$ の矩形で，$s_0$ について線形ではない．入力の平均値を変えても発火率は変わらず，刺激の「変化」にのみ反応する．\n(2) 交差点では $\\sin\\phi^*=(\\theta-s_0)/A$．上向きに横切るには $\\dot s=A\\omega\\cos\\phi^*>0$，すなわち $\\cos\\phi^*>0$ の解 $\\phi^*=\\arcsin((\\theta-s_0)/A)$ をとる．$\\dot s(t^*)=A\\omega\\cos\\phi^*=\\omega\\sqrt{A^2-(\\theta-s_0)^2}$．スパイクは必ず刺激の立ち上がりで出る．\n(3) $u=\\theta-s_0$ が $(-A,A)$ で一様なら\n\\[ \\langle\\dot s(t^*)\\rangle=\\frac{\\omega}{2A}\\int_{-A}^{A}\\sqrt{A^2-u^2}\\,du=\\frac{\\omega}{2A}\\cdot\\frac{\\pi A^2}{2}=\\frac{\\pi}{4}A\\omega. \\]\nスパイク直前に刺激が平均的に増加していることは，刺激とスパイク列の相互相関でスパイクの前後に符号が変わる形として現れる．"
+   }
+  ],
+  "idea": {
+   "tex": "閾値の上向き交差で発火する単純なモデルでは，発火率は入力平均について非線形で，スパイクは常に刺激の立ち上がりに位相固定される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) (π/4)Aω"
+  },
+  "methods": [],
+  "tags": [
+   "閾値モデル",
+   "位相固定",
+   "スパイク誘発平均",
+   "発火率"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-019",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 1,
+  "minutes": 20,
+  "theme": "矩形・指数フィルタとの畳み込み",
+  "topic": "矩形・指数フィルタとの畳み込み",
+  "statement": {
+   "tex": "畳み込みを $(f*g)(t)=\\int_{-\\infty}^{\\infty}f(\\tau)g(t-\\tau)\\,d\\tau$ で定義する．$\\Pi_a(t)$ を $0\\le t<a$ で1，それ以外で0の関数，$h(t)=\\tau^{-1}e^{-t/\\tau}\\Theta(t)$（$\\Theta$ は階段関数）とする．\n\\begin{enumerate}\n\\item $a\\ge b>0$ として $\\Pi_a*\\Pi_b$ を求め，その形と面積を答えよ．\n\\item $h*\\Pi_T$ を求め，最大値を答えよ．\n\\item 時刻 $0$ と $\\Delta>0$ の2発のスパイク $\\delta(t)+\\delta(t-\\Delta)$ を $h$ で畳み込んだ膜電位 $V(t)$ が閾値 $V_{\\rm th}$（$1/\\tau<V_{\\rm th}<2/\\tau$）を超えて発火するための $\\Delta$ の条件を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 台形：$0\\ (t<0)$，$t\\ (0\\le t<b)$，$b\\ (b\\le t<a)$，$a+b-t\\ (a\\le t<a+b)$，$0\\ (t\\ge a+b)$；面積 $ab$．\n(2) $0\\le t\\le T$ で $1-e^{-t/\\tau}$，$t>T$ で $(e^{T/\\tau}-1)e^{-t/\\tau}$；最大値 $1-e^{-T/\\tau}$．\n(3) $\\Delta<-\\tau\\ln(\\tau V_{\\rm th}-1)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(\\Pi_a*\\Pi_b)(t)$ は区間 $[0,a)$ と $[t-b,t)$ の重なりの長さ．$0\\le t<b$ で $t$，$b\\le t<a$ で $b$，$a\\le t<a+b$ で $a-(t-b)=a+b-t$，それ以外 0．台形（$a=b$ なら三角形）で，面積は $\\int\\Pi_a\\cdot\\int\\Pi_b=ab$．\n(2) $(h*\\Pi_T)(t)=\\int_0^{\\min(t,T)}\\tau^{-1}e^{-(t-s)/\\tau}ds$．$0\\le t\\le T$ では $1-e^{-t/\\tau}$，$t>T$ では $e^{-t/\\tau}(e^{T/\\tau}-1)$．後者は減少関数なので最大値は $t=T$ での $1-e^{-T/\\tau}$．\n(3) $V(t)=h(t)+h(t-\\Delta)$．$t\\ge\\Delta$ では $\\tau^{-1}e^{-t/\\tau}(1+e^{\\Delta/\\tau})$ で減少するから，最大は $t=0$ の $1/\\tau$ か $t=\\Delta$ の $\\tau^{-1}(1+e^{-\\Delta/\\tau})$．$V_{\\rm th}>1/\\tau$ より後者が閾値を超える条件は $1+e^{-\\Delta/\\tau}>\\tau V_{\\rm th}$，すなわち $\\Delta<-\\tau\\ln(\\tau V_{\\rm th}-1)$．膜の時定数程度以内に来た2発だけが加算されて発火を起こす（同時検出）．"
+   }
+  ],
+  "idea": {
+   "tex": "畳み込みを重なりの長さや指数減衰の重ね合わせとして具体的に計算し，時間加算による同時検出の条件を導く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "畳み込み",
+   "指数フィルタ",
+   "矩形フィルタ",
+   "時間加算",
+   "同時検出"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-020",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 1,
+  "minutes": 20,
+  "theme": "離散VIスケジュールの報酬間隔",
+  "topic": "離散VIスケジュールの報酬間隔",
+  "statement": {
+   "tex": "離散試行の課題で，標的は「餌あり」「餌なし」のいずれかの状態にある．各試行で動物はこの標的を確率 $p$ で（他の試行と独立に）選び，餌ありの標的を選べば報酬を得て標的は餌なしになる．各試行の終わりに標的が餌なしなら，確率 $P$ で餌ありに戻る（報酬を得たその試行の終わりも含む）．\n\\begin{enumerate}\n\\item ある試行で報酬を得てから，標的が再び餌ありになるまでに「失敗した再装填判定」の回数 $n$（$n=0,1,2,\\dots$）の分布を求め，それが無記憶性 $\\Pr(n\\ge j+l\\mid n\\ge j)=\\Pr(n\\ge l)$ をもつことを示せ．\n\\item 連続する2回の報酬の間の試行数 $T$ の平均と分散を求めよ．\n\\item $P=0.2$，$p=0.4$ のとき，1試行あたりの平均報酬（収入）$H=1/\\langle T\\rangle$ を求めよ．$p\\to0$ と $p\\to1$ での $H$ の振る舞いを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Pr(n)=(1-P)^nP$，$\\Pr(n\\ge l)=(1-P)^l$ から無記憶．　(2) $\\langle T\\rangle=\\frac1P+\\frac1p-1$，$\\mathrm{Var}\\,T=\\frac{1-P}{P^2}+\\frac{1-p}{p^2}$．　(3) $\\langle T\\rangle=6.5$，$H=2/13\\approx0.154$；$p\\to0$ で $H\\approx p$，$p\\to1$ で $H\\to P$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 報酬を得た試行の終わりから判定が始まり，各判定は独立に確率 $P$ で成功する．最初の成功までの失敗数 $n$ は $\\Pr(n)=(1-P)^nP$（$n\\ge0$）．$\\Pr(n\\ge l)=\\sum_{m\\ge l}(1-P)^mP=(1-P)^l$ なので\n\\[ \\Pr(n\\ge j+l\\mid n\\ge j)=\\frac{(1-P)^{j+l}}{(1-P)^j}=(1-P)^l=\\Pr(n\\ge l). \\]\n(2) 報酬試行を第0試行とすると，標的は第 $n$ 試行の終わりに餌ありになる．その後，第 $n+1$ 試行以降で初めて選ばれるまでの試行数 $m\\ge1$ は $\\Pr(m)=(1-p)^{m-1}p$．報酬間隔は $T=n+m$ で，$n,m$ は独立．\n\\[ \\langle T\\rangle=\\frac{1-P}{P}+\\frac1p=\\frac1P+\\frac1p-1,\\qquad \\mathrm{Var}\\,T=\\frac{1-P}{P^2}+\\frac{1-p}{p^2}. \\]\n(3) $\\langle T\\rangle=5+2.5-1=6.5$，$H=1/6.5=2/13\\approx0.154$（$\\mathrm{Var}\\,T=20+3.75=23.75$）．\n$H=\\dfrac{1}{1/p+1/P-1}$ より，$p\\to0$ では $H\\approx p$（選べば必ず餌があるので選択頻度で律速），$p\\to1$ では $H\\to P$（再装填で律速）．収入は $p$ について飽和する凹関数で，これが選択配分問題での「VIスケジュールは訪れすぎると無駄」という性質の源になる．"
+   }
+  ],
+  "idea": {
+   "tex": "報酬間隔は「再装填待ち（幾何分布）」と「選択待ち（幾何分布）」の独立な和で，収入は選択確率に対して飽和する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "幾何分布",
+   "無記憶性",
+   "変動間隔スケジュール",
+   "オペラント条件づけ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 1,
+  "minutes": 20,
+  "theme": "非補償電荷と電気的中性の破れる大きさ",
+  "topic": "非補償電荷と電気的中性の破れる大きさ",
+  "statement": {
+   "tex": "膜の比容量を $C_m=1\\ \\mu\\mathrm F/\\mathrm{cm}^2$，細胞内のイオン濃度を $c=0.1\\ \\mathrm M$，ファラデー定数を $F=9.65\\times10^{4}\\ \\mathrm{C/mol}$ とする．膜電位 $V$ を担う電荷（非補償電荷）はすべて膜表面にあるとする．\n\\begin{enumerate}\n\\item 半径 $r$ の球形細胞について，非補償電荷のモル数と細胞内イオンの総モル数の比 $\\epsilon(r)$ を $C_m,V,c,F,r$ で表せ．$V=100\\ \\mathrm{mV}$ で $\\epsilon=1\\%$ になる半径を求めよ．\n\\item 半径 $a$ の長い円柱状軸索で，活動電位により膜電位が $\\Delta V=100\\ \\mathrm{mV}$ 変化する間に流入した Na$^+$ がすべて膜電位変化に使われるとする．細胞内 Na$^+$ 濃度の増加 $\\Delta c$ を $a=0.5\\ \\mu\\mathrm m$ について求めよ．\n\\item (2)の結果を細胞内 Na$^+$ 濃度（約10 mM）と比べ，細い軸索ほど活動電位の繰り返しでイオン濃度が変わりやすい理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\epsilon=\\frac{3C_mV}{Fcr}$；$r\\approx31\\ \\mathrm{nm}$．　(2) $\\Delta c=\\frac{2C_m\\Delta V}{Fa}\\approx4.1\\times10^{-2}\\ \\mathrm{mol/m^3}=41\\ \\mu\\mathrm M$．　(3) 1回では約0.4%だが，$\\Delta c\\propto1/a$ なので細い軸索ほど少ない回数で濃度が変わる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 非補償電荷のモル数は $C_mV\\cdot4\\pi r^2/F$，総イオンのモル数は $c\\cdot\\frac43\\pi r^3$．\n\\[ \\epsilon=\\frac{3C_mV}{Fcr}. \\]\nSI単位で $C_m=10^{-2}\\ \\mathrm{F/m^2}$，$c=100\\ \\mathrm{mol/m^3}$．$\\epsilon=0.01$ とおくと\n\\[ r=\\frac{3C_mV}{Fc\\epsilon}=\\frac{3\\times10^{-2}\\times0.1}{9.65\\times10^4\\times100\\times0.01}\\approx3.1\\times10^{-8}\\ \\mathrm m=31\\ \\mathrm{nm}. \\]\n半径 $10\\ \\mu\\mathrm m$ の細胞では $\\epsilon\\approx6\\times10^{-5}$ で電気的中性はきわめてよい近似だが，シナプス小胞や細いスパイン頸部程度の大きさになると破れはじめる．\n\n(2) 単位長さあたりで，必要な電荷 $C_m\\Delta V\\cdot2\\pi a$，体積 $\\pi a^2$ より\n\\[ \\Delta c=\\frac{2C_m\\Delta V}{Fa}=\\frac{2\\times10^{-2}\\times0.1}{9.65\\times10^4\\times5\\times10^{-7}}\\approx4.1\\times10^{-2}\\ \\mathrm{mol/m^3}=41\\ \\mu\\mathrm M. \\]\n(3) 10 mM に対して1回あたり約0.4%．実際には Na$^+$ と K$^+$ の電流が重なるので流入量はこの数倍になる．$\\Delta c$ は表面積/体積比に比例して $1/a$ で増えるので，細い軸索や樹状突起では数十〜数百回の発火で濃度が有意に変わり，ポンプによる回復が必要になる．"
+   }
+  ],
+  "idea": {
+   "tex": "非補償電荷と総イオン量の比は表面積/体積比 $\\propto1/r$ で決まり，ナノスケールで初めて電気的中性が破れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "膜容量",
+   "電気的中性",
+   "非補償電荷",
+   "活動電位",
+   "イオン濃度"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "BP-04-007",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -456,6 +765,1090 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-022",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 2,
+  "minutes": 25,
+  "theme": "移動平均による発火率推定の分散と周波数特性",
+  "topic": "移動平均による発火率推定の分散と周波数特性",
+  "statement": {
+   "tex": "ビン幅 1 ms のスパイク列 $x_i\\in\\{0,1\\}$ が，各ビンで独立に確率 $p_i$ で発火する．奇数 $W$ ビンの中心化移動平均 $\\hat p_i=\\frac1W\\sum_{k=-(W-1)/2}^{(W-1)/2}x_{i+k}$ で発火確率を推定する．\n\\begin{enumerate}\n\\item $p_i=p_0$（一定）のとき，$\\hat p_i$ の平均と分散を求めよ．\n\\item $p_i=p_0(1+m\\cos\\omega i)$ のとき，$E[\\hat p_i]=p_0(1+mG\\cos\\omega i)$ となる利得 $G(W,\\omega)$ を求めよ．\n\\item $p_0=0.02$，変調周波数 5 Hz（$\\omega=2\\pi\\times0.005$ rad/ビン）とする．$W=11,101,1001$ のそれぞれについて $G$ と $\\hat p$ の標準偏差（変調なしの値）を求めよ．また $G=0$ となる最小の窓幅 $W$ を答えよ（ここでは $W$ の偶奇を問わない）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 平均 $p_0$，分散 $p_0(1-p_0)/W$．\n(2) $G=\\dfrac{\\sin(W\\omega/2)}{W\\sin(\\omega/2)}$．\n(3) $W=11$：$G\\approx0.995$，SD $\\approx0.042$；$W=101$：$G\\approx0.630$，SD $\\approx0.0139$；$W=1001$：$G\\approx-0.001$，SD $\\approx0.0044$．$G=0$ となる最小の窓幅は $W=200$（変調の1周期）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $x$ は独立で $E[x]=p_0$，$\\mathrm{Var}(x)=p_0(1-p_0)$．よって $E[\\hat p]=p_0$，$\\mathrm{Var}(\\hat p)=p_0(1-p_0)/W$．\n(2) 線形性より $E[\\hat p_i]=\\frac1W\\sum_kp_{i+k}=p_0+\\frac{p_0m}{W}\\mathrm{Re}\\left[e^{i\\omega i}\\sum_{k=-h}^{h}e^{i\\omega k}\\right]$（$h=(W-1)/2$）．等比級数 $\\sum_{k=-h}^{h}e^{i\\omega k}=\\frac{\\sin(W\\omega/2)}{\\sin(\\omega/2)}$（実数）より $G=\\frac{\\sin(W\\omega/2)}{W\\sin(\\omega/2)}$（ディリクレ核）．\n(3) $\\omega/2=0.01571$．\n$W=11$：$G=\\sin(0.1728)/(11\\times0.01571)\\approx0.995$，SD $=\\sqrt{0.0196/11}\\approx0.0422$．\n$W=101$：$G=\\sin(1.587)/(101\\times0.01571)\\approx0.630$，SD $\\approx0.0139$．\n$W=1001$：$G=\\sin(15.72)/(1001\\times0.01571)\\approx-0.001$，SD $\\approx0.0044$．\n$G=0$ となるのは $W\\omega/2=\\pi$，すなわち $W=2\\pi/\\omega=200$（窓が変調のちょうど1周期）．\n変調振幅 $p_0m$ に対して，短い窓は雑音が大きく，長い窓は信号を消す．$W$ の選択は「統計誤差」と「時間分解能」のトレードオフである．"
+   }
+  ],
+  "idea": {
+   "tex": "移動平均は分散を 1/W にする一方，周波数 ω の変調をディリクレ核で減衰させる．窓幅の選択はバイアスと分散のトレードオフ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $G$：sin(Wω/2)/(W sin(ω/2))\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "移動平均",
+   "発火率推定",
+   "ディリクレ核",
+   "バイアス・分散トレードオフ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-023",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 2,
+  "minutes": 25,
+  "theme": "スパイク列の線形回帰とスパイク誘発平均",
+  "topic": "スパイク列の線形回帰とスパイク誘発平均",
+  "statement": {
+   "tex": "刺激 $s_i$（平均0，分散 $\\sigma^2$，自己相関 $\\sigma^2c^{|k|}$）のもとで，スパイク列 $x_i\\in\\{0,1\\}$ が各ビン独立に確率 $\\bar p+as_i$ で発火する．十分長いデータで最小二乗法を行う．\n\\begin{enumerate}\n\\item $x_i$ を $s_i$ に線形回帰した $x\\approx\\alpha s+\\beta$ の $\\alpha,\\beta$ と相関係数を求めよ．$\\bar p=0.05$，$a\\sigma=0.015$ のときの相関係数の値も求めよ．\n\\item 奇数 $W$ の移動平均 $\\hat p_i$ を $s_i$ に回帰したときの傾き $\\alpha_W$ を求め，$\\alpha_W=\\alpha$ がよい近似となる条件を述べよ．$c=e^{-1/20}$，$W=101$ のとき $\\alpha_W/\\alpha$ はいくらか．\n\\item 逆に $s_i$ を $x_i$ に回帰したときの傾きが，「スパイクのあるビンでの刺激の平均」と「スパイクのないビンでの刺激の平均」の差に等しいことを示し，$\\sigma=1$ のときのスパイク時の刺激の平均 $E[s\\,|\\,x=1]$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\alpha=a$，$\\beta=\\bar p$，$r=a\\sigma/\\sqrt{\\bar p(1-\\bar p)}\\approx0.069$．\n(2) $\\alpha_W=a\\,S_1(W)/W$，$S_1=\\sum_{|k|\\le(W-1)/2}c^{|k|}$；$W$ が相関時間より十分短いとき．$W=101$ で $\\approx0.364$．\n(3) 証明（解説参照）；$E[s|x=1]=a\\sigma^2/\\bar p=0.3$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\alpha=\\mathrm{Cov}(x,s)/\\mathrm{Var}(s)=a\\sigma^2/\\sigma^2=a$，$\\beta=E[x]-\\alpha E[s]=\\bar p$．回帰係数は偏りなく真の値に一致する．相関係数は $\\mathrm{Var}(x)=\\bar p(1-\\bar p)$ より $r=a\\sigma/\\sqrt{\\bar p(1-\\bar p)}=0.015/\\sqrt{0.0475}\\approx0.069$．相関が小さいのはスパイク列の2値雑音のためで，モデルが悪いからではない．\n(2) $\\mathrm{Cov}(\\hat p_i,s_i)=a\\sigma^2S_1/W$ より $\\alpha_W=aS_1/W$，切片は $\\bar p$．$S_1/W\\approx1$ となるのは $c^{h}\\approx1$，すなわち窓の半幅が刺激の相関時間より十分短いとき．$W=101$，$c=e^{-0.05}$ では $S_1=1+2c(1-c^{50})/(1-c)\\approx36.8$，$\\alpha_W/\\alpha\\approx0.364$ と大きく減衰する．\n(3) 説明変数が2値のとき，最小二乗の傾きは $\\mathrm{Cov}(s,x)/\\mathrm{Var}(x)$．$E[s]=E[s|1]\\bar p+E[s|0](1-\\bar p)$，$\\mathrm{Cov}(s,x)=E[sx]-E[s]\\bar p=\\bar p(1-\\bar p)(E[s|1]-E[s|0])$．$\\mathrm{Var}(x)=\\bar p(1-\\bar p)$ で割れば $E[s|1]-E[s|0]$．\n$E[sx]=E[s(\\bar p+as)]=a\\sigma^2$ なので $E[s|x=1]=E[sx]/\\bar p=a\\sigma^2/\\bar p=0.015/0.05=0.3$（$\\sigma$ 単位）．相関係数は $0.07$ と小さいが，スパイク時の刺激は平均より $0.3\\sigma$ も高い．"
+   }
+  ],
+  "idea": {
+   "tex": "スパイク列の回帰は係数としては偏りがなく相関が小さいだけ．平滑化は相関を上げるが係数を減衰させうる．逆回帰はスパイク誘発平均に一致する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "線形回帰",
+   "スパイク列",
+   "スパイク誘発平均",
+   "相関係数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-024",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 2,
+  "minutes": 25,
+  "theme": "制約付き最適刺激",
+  "topic": "制約付き最適刺激",
+  "statement": {
+   "tex": "線形ニューロンの応答が $r=\\sum_jd_js_j$（$d_j$ は既知のカーネル，$s_j$ は刺激）で与えられる．\n\\begin{enumerate}\n\\item 刺激のエネルギー $\\sum_js_j^2=1$ と平均ゼロ $\\sum_js_j=0$ の2つの制約のもとで $r$ を最大にする $s$ と最大値を求めよ．\n\\item $d=(4,2,1,1)$ のとき，(1) の最適刺激と最大応答を求め，平均ゼロの制約がない場合の最大応答と比較せよ．\n\\item 刺激成分ごとに作るコストが異なり，制約が $\\sum_ja_js_j^2=1$（$a_j>0$）である場合（平均ゼロ制約なし）の最適刺激と最大応答を求め，$d=(4,2,1,1)$，$a=(1,1,4,4)$ の場合の値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $s=\\dfrac{d-\\bar d\\mathbf 1}{\\|d-\\bar d\\mathbf 1\\|}$，$r_{\\max}=\\|d-\\bar d\\mathbf1\\|$（$\\bar d$ は $d_j$ の平均）．\n(2) $s=(2,0,-1,-1)/\\sqrt6$，$r_{\\max}=\\sqrt6\\approx2.45$（制約なしは $\\sqrt{22}\\approx4.69$）．\n(3) $s_j\\propto d_j/a_j$，$r_{\\max}=\\sqrt{\\sum_jd_j^2/a_j}$；$s\\approx(0.883,0.442,0.055,0.055)$，$r_{\\max}=\\sqrt{20.5}\\approx4.53$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathcal L=\\sum d_js_j-\\frac{\\lambda}{2}(\\sum s_j^2-1)-\\mu\\sum s_j$．$\\partial\\mathcal L/\\partial s_j=d_j-\\lambda s_j-\\mu=0$ より $s_j=(d_j-\\mu)/\\lambda$．$\\sum s_j=0$ から $\\mu=\\bar d$．規格化で $\\lambda=\\pm\\|d-\\bar d\\mathbf1\\|$，最大は正の符号．$r=\\sum d_js_j=\\sum(d_j-\\bar d)s_j=\\|d-\\bar d\\mathbf1\\|$（コーシー・シュワルツの等号条件）．\n(2) $\\bar d=2$，$d-\\bar d=(2,0,-1,-1)$，ノルム $\\sqrt6$．$s=(2,0,-1,-1)/\\sqrt6$，$r_{\\max}=\\sqrt6\\approx2.449$．制約なしでは $s=d/\\|d\\|$，$r_{\\max}=\\sqrt{22}\\approx4.690$．差はカーネルの直流成分 $\\bar d$ の寄与（$\\|d\\|^2=\\|d-\\bar d\\|^2+N\\bar d^2=6+16$）．\n(3) $\\mathcal L=\\sum d_js_j-\\frac\\lambda2(\\sum a_js_j^2-1)$ から $s_j=d_j/(\\lambda a_j)$．$\\sum a_js_j^2=\\lambda^{-2}\\sum d_j^2/a_j=1$ より $\\lambda=\\sqrt{\\sum d_j^2/a_j}$，$r_{\\max}=\\sum d_j^2/(\\lambda a_j)=\\sqrt{\\sum d_j^2/a_j}$．\n数値：$\\sum d_j^2/a_j=16+4+0.25+0.25=20.5$，$r_{\\max}\\approx4.528$．$s=(4,2,0.25,0.25)/4.528=(0.883,0.442,0.055,0.055)$．コストの高い成分は $1/a_j$ で抑えられ，最適刺激はカーネルの形からずれる．"
+   }
+  ],
+  "idea": {
+   "tex": "最適刺激は制約の計量で決まる：エネルギー制約ではカーネルに比例，平均ゼロでは直流成分を除いた形，重みつき制約では A^{-1}d に比例する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "最適刺激",
+   "ラグランジュ未定乗数法",
+   "受容野",
+   "コーシー・シュワルツ不等式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-025",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 2,
+  "minutes": 25,
+  "theme": "DoG受容野の最適空間周波数",
+  "topic": "DoG受容野の最適空間周波数",
+  "statement": {
+   "tex": "網膜神経節細胞の中心‐周辺型受容野を，1次元の差ガウス（DoG）関数\n\\[ D(x)=\\frac{A_1}{\\sqrt{2\\pi}\\,\\sigma_1}e^{-x^2/2\\sigma_1^2}-\\frac{A_2}{\\sqrt{2\\pi}\\,\\sigma_2}e^{-x^2/2\\sigma_2^2}\\qquad(A_1,A_2>0,\\ 0<\\sigma_1<\\sigma_2) \\]\nでモデル化する．刺激 $s(x)=\\cos kx$（$k\\ge 0$）に対する線形応答の振幅を $R(k)=\\int_{-\\infty}^{\\infty}D(x)\\cos kx\\,dx$ とする．\n\\begin{enumerate}\n\\item $R(k)$ を求めよ．一様照明（$k=0$）への応答が $0$ になる条件を述べよ．\n\\item $R(k)$ が $k>0$ に極大をもつ（帯域通過型になる）ための $A_1,A_2,\\sigma_1,\\sigma_2$ の条件と，そのときの最適波数 $k^*$ を求めよ．中心と周辺が釣り合っていなくても（$A_1\\neq A_2$）帯域通過型になりうることに注意せよ．\n\\item $A_1=A_2$，$\\sigma_2=2\\sigma_1$ のとき $k^*\\sigma_1$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R(k)=A_1e^{-k^2\\sigma_1^2/2}-A_2e^{-k^2\\sigma_2^2/2}$，$R(0)=0\\iff A_1=A_2$．　(2) 条件 $A_2\\sigma_2^2>A_1\\sigma_1^2$，$k^{*2}=\\dfrac{2\\ln(A_2\\sigma_2^2/A_1\\sigma_1^2)}{\\sigma_2^2-\\sigma_1^2}$．　(3) $k^*\\sigma_1=\\sqrt{4\\ln2/3}\\approx0.961$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ガウス積分 $\\int \\frac{1}{\\sqrt{2\\pi}\\sigma}e^{-x^2/2\\sigma^2}\\cos kx\\,dx=e^{-k^2\\sigma^2/2}$ より\n\\[ R(k)=A_1e^{-k^2\\sigma_1^2/2}-A_2e^{-k^2\\sigma_2^2/2}. \\]\n$R(0)=A_1-A_2$ なので一様照明に応答しない条件は $A_1=A_2$（中心と周辺の積分が釣り合う）．\n\n(2) $u=k^2\\ge0$ とおくと $\\frac{dR}{du}=-\\frac{A_1\\sigma_1^2}{2}e^{-u\\sigma_1^2/2}+\\frac{A_2\\sigma_2^2}{2}e^{-u\\sigma_2^2/2}$．$u\\to\\infty$ では $\\sigma_1<\\sigma_2$ より第1項が支配して負．$u=0$ で正，すなわち $A_2\\sigma_2^2>A_1\\sigma_1^2$ なら，$dR/du=0$ の根がただ一つ存在して極大になる：\n\\[ e^{u(\\sigma_2^2-\\sigma_1^2)/2}=\\frac{A_2\\sigma_2^2}{A_1\\sigma_1^2}\\ \\Rightarrow\\ k^{*2}=\\frac{2\\ln(A_2\\sigma_2^2/A_1\\sigma_1^2)}{\\sigma_2^2-\\sigma_1^2}. \\]\n$A_2\\sigma_2^2\\le A_1\\sigma_1^2$ なら $R$ は $k$ について単調減少（低域通過型）．したがって $A_2<A_1$（周辺が弱い）でも，周辺が十分広ければ帯域通過型になる．\n\n(3) $A_1=A_2$，$\\sigma_2=2\\sigma_1$ で $k^{*2}\\sigma_1^2=\\frac{2\\ln4}{3}=\\frac{4\\ln2}{3}$，$k^*\\sigma_1\\approx0.961$．このとき $R(k^*)\\approx0.472A_1$．"
+   }
+  ],
+  "idea": {
+   "tex": "DoG のフーリエ変換は2つのガウスの差であり，「周辺の重み×幅²」が中心のそれを上回ることが帯域通過の条件になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "差ガウス関数",
+   "受容野",
+   "フーリエ変換",
+   "空間周波数",
+   "帯域通過"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-026",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 2,
+  "minutes": 25,
+  "theme": "偶Gabor関数の周波数応答",
+  "topic": "偶Gabor関数の周波数応答",
+  "statement": {
+   "tex": "単純型細胞の受容野を偶のGabor関数 $g(x)=e^{-x^2/2\\sigma^2}\\cos k_0x$（$\\sigma,k_0>0$）で表す．刺激 $\\cos qx$（$q\\ge0$）に対する応答を $G(q)=\\int_{-\\infty}^{\\infty}g(x)\\cos qx\\,dx$ とする．\n\\begin{enumerate}\n\\item $G(q)$ を求めよ．\n\\item $q=0$ が $G(q)$ の極小になる（すなわち一様照明より有限の空間周波数によく応答する）ための条件を $k_0\\sigma$ で表せ．\n\\item $k_0\\sigma=2$ のとき，一様照明への応答と $q=k_0$ への応答の比 $G(0)/G(k_0)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $G(q)=\\frac{\\sqrt{2\\pi}\\sigma}{2}\\left[e^{-(q-k_0)^2\\sigma^2/2}+e^{-(q+k_0)^2\\sigma^2/2}\\right]$．　(2) $k_0\\sigma>1$．　(3) $\\dfrac{2e^{-2}}{1+e^{-8}}\\approx0.271$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\cos k_0x\\cos qx=\\frac12[\\cos(q-k_0)x+\\cos(q+k_0)x]$ と $\\int e^{-x^2/2\\sigma^2}\\cos px\\,dx=\\sqrt{2\\pi}\\sigma e^{-p^2\\sigma^2/2}$ より\n\\[ G(q)=\\frac{\\sqrt{2\\pi}\\sigma}{2}\\left[e^{-(q-k_0)^2\\sigma^2/2}+e^{-(q+k_0)^2\\sigma^2/2}\\right]=\\sqrt{2\\pi}\\sigma\\,e^{-(q^2+k_0^2)\\sigma^2/2}\\cosh(qk_0\\sigma^2). \\]\n(2) $\\ln G=\\mathrm{const}-\\frac{\\sigma^2q^2}{2}+\\ln\\cosh(qk_0\\sigma^2)$．$q=0$ のまわりで $\\ln\\cosh y\\simeq y^2/2$ なので\n\\[ \\ln G\\simeq\\mathrm{const}+\\frac{q^2}{2}\\left(k_0^2\\sigma^4-\\sigma^2\\right). \\]\n$G$ は偶関数で $q=0$ が停留点．極小となる条件は $k_0^2\\sigma^4>\\sigma^2$，すなわち $k_0\\sigma>1$．$k_0\\sigma<1$ では包絡線が狭すぎて1周期も入らず，見かけは縞模様でも低域通過フィルタになる．\n\n(3) $G(0)=\\sqrt{2\\pi}\\sigma e^{-k_0^2\\sigma^2/2}$，$G(k_0)=\\frac{\\sqrt{2\\pi}\\sigma}{2}(1+e^{-2k_0^2\\sigma^2})$．比は\n\\[ \\frac{G(0)}{G(k_0)}=\\frac{2e^{-k_0^2\\sigma^2/2}}{1+e^{-2k_0^2\\sigma^2}}=\\frac{2e^{-2}}{1+e^{-8}}\\approx0.271. \\]\n偶Gaborは平均がゼロでないので，一様照明にも無視できない応答（約27%）が残る．"
+   }
+  ],
+  "idea": {
+   "tex": "偶Gaborのフーリエ変換は $\\pm k_0$ に置いた2つのガウスの和で，両者が $q=0$ で重なりすぎると（$k_0\\sigma<1$）低域通過になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Gabor関数",
+   "単純型細胞",
+   "フーリエ変換",
+   "DC応答"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-027",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 2,
+  "minutes": 25,
+  "theme": "時空間分離性と方向選択性",
+  "topic": "時空間分離性と方向選択性",
+  "statement": {
+   "tex": "時空間受容野 $D(x,t)=\\cos kx\\cos\\omega t+a\\sin kx\\sin\\omega t$（$k,\\omega>0$，$0\\le a\\le1$）を考える．$D$ が $f(x)h(t)$ の形に書けるとき「時空間分離可能」という．刺激 $s_\\pm(x,t)=\\cos(kx\\mp\\omega t+\\phi)$ に対する応答の大きさを，1空間周期 $L=2\\pi/k$・1時間周期 $T=2\\pi/\\omega$ にわたる重なり\n\\[ R_\\pm(\\phi)=\\frac{1}{LT}\\int_0^L\\!\\!\\int_0^T D(x,t)\\,s_\\pm(x,t)\\,dt\\,dx \\]\nの位相 $\\phi$ についての最大値 $R_\\pm^{\\max}$ で定義する．\n\\begin{enumerate}\n\\item $D$ が時空間分離可能となる $a$ の値を求めよ．分離不可能なとき，$D$ を格子上で離散化した行列の階数はいくつか．\n\\item $R_+^{\\max},R_-^{\\max}$ を求め，方向選択性指数 $\\mathrm{DSI}=(R_+^{\\max}-R_-^{\\max})/(R_+^{\\max}+R_-^{\\max})$ を $a$ で表せ．\n\\item 分離可能な受容野が方向選択性をもたないことを，$D=f(x)h(t)$ として一般に示せ（$f,h$ は1周期の三角多項式としてよい）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $a=0$ のみ．$a\\neq0$ では階数2．　(2) $R_\\pm^{\\max}=(1\\pm a)/4$，$\\mathrm{DSI}=a$．　(3) 証明（解説参照）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\cos kx,\\sin kx$ と $\\cos\\omega t,\\sin\\omega t$ はそれぞれ一次独立なので，$D$ を「空間関数×時間関数」の和に分けた最小項数（行列の階数）は $a=0$ なら1，$a\\neq0$ なら2．よって分離可能なのは $a=0$ のみ．$a=1$ のとき $D=\\cos(kx-\\omega t)$ で純粋な進行波．\n\n(2) $s_+=\\cos(kx-\\omega t)\\cos\\phi-\\sin(kx-\\omega t)\\sin\\phi$ で，\n$\\cos(kx-\\omega t)=\\cos kx\\cos\\omega t+\\sin kx\\sin\\omega t$，$\\sin(kx-\\omega t)=\\sin kx\\cos\\omega t-\\cos kx\\sin\\omega t$．\n周期平均で $\\langle\\cos^2\\rangle=\\langle\\sin^2\\rangle=1/2$，交差項は0なので\n\\[ \\frac{1}{LT}\\iint D\\cos(kx-\\omega t)=\\frac14+\\frac a4,\\qquad \\frac{1}{LT}\\iint D\\sin(kx-\\omega t)=0. \\]\nよって $R_+(\\phi)=\\frac{1+a}{4}\\cos\\phi$，$R_+^{\\max}=\\frac{1+a}{4}$．同様に $\\cos(kx+\\omega t)=\\cos kx\\cos\\omega t-\\sin kx\\sin\\omega t$ から $R_-^{\\max}=\\frac{1-a}{4}$．\n\\[ \\mathrm{DSI}=\\frac{(1+a)-(1-a)}{(1+a)+(1-a)}=a. \\]\n(3) $D=f(x)h(t)$ のとき，$s_\\pm$ を展開すると $\\cos(kx\\mp\\omega t+\\phi)=\\cos(kx+\\phi)\\cos\\omega t\\pm\\sin(kx+\\phi)\\sin\\omega t$．\n$F_c(\\phi)=\\langle f\\cos(kx+\\phi)\\rangle$，$F_s(\\phi)=\\langle f\\sin(kx+\\phi)\\rangle$，$H_c=\\langle h\\cos\\omega t\\rangle$，$H_s=\\langle h\\sin\\omega t\\rangle$ とおくと $R_\\pm(\\phi)=F_c(\\phi)H_c\\pm F_s(\\phi)H_s$．$f$ の $k$ 成分を $f_k\\cos(kx-\\alpha)$ と書けば $F_c=\\frac{f_k}{2}\\cos(\\phi+\\alpha)$，$F_s=\\frac{f_k}{2}\\sin(\\phi+\\alpha)$．同様に $H_c=\\frac{h_\\omega}{2}\\cos\\beta$，$H_s=\\frac{h_\\omega}{2}\\sin\\beta$．\n\\[ R_\\pm=\\frac{f_kh_\\omega}{4}\\left[\\cos(\\phi+\\alpha)\\cos\\beta\\pm\\sin(\\phi+\\alpha)\\sin\\beta\\right]=\\frac{f_kh_\\omega}{4}\\cos(\\phi+\\alpha\\mp\\beta) \\]\nとなり，$\\phi$ について最大化すると $R_+^{\\max}=R_-^{\\max}=f_kh_\\omega/4$．よって $\\mathrm{DSI}=0$．方向選択性には分離不可能な（傾いた）時空間受容野が必要である．"
+   }
+  ],
+  "idea": {
+   "tex": "分離可能な2つの受容野を空間・時間ともに直交位相で足すと階数2の傾いた受容野になり，DSIが混合比 $a$ そのものになる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "時空間受容野",
+   "分離可能性",
+   "方向選択性",
+   "特異値分解"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-028",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 2,
+  "minutes": 30,
+  "theme": "VIとVRの並行スケジュールでの最大化vsマッチング",
+  "topic": "VIとVRの並行スケジュールでの最大化vsマッチング",
+  "statement": {
+   "tex": "2つの選択肢 A，B がある．各試行で動物は確率 $p$ で A，$1-p$ で B を選ぶ．A は離散変動間隔スケジュールで，1試行あたりの収入（平均報酬）は\n\\[ H_A(p)=\\frac{p}{1+cp},\\qquad c=\\frac1P-1 \\]\nで与えられる（$P$ は再装填確率）．B は変動比率スケジュールで，B を選ぶたびに独立に確率 $q$ で報酬が出る．報酬の大きさはどちらも1とする．\n\\begin{enumerate}\n\\item 総収入 $H_{\\rm tot}(p)$ を最大にする $p_{\\max}$ が満たす条件を，「A の選択1回あたりの限界収入」と B の1回あたり報酬で表し，$p_{\\max}$ を求めよ．\n\\item 「選択の比が収入の比に等しい」というマッチング則 $p/(1-p)=H_A/H_B$ を満たす $p_{\\rm match}$ を求めよ．\n\\item $P=0.1$，$q=0.25$ のとき $p_{\\max},p_{\\rm match}$ と，それぞれの総収入を求めよ．マッチングは最適か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $dH_A/dp=q$，すなわち $H_A/p=\\sqrt q$；$p_{\\max}=\\frac{1/\\sqrt q-1}{c}$．　(2) $H_A/p=q$；$p_{\\rm match}=\\frac{1/q-1}{c}$．　(3) $p_{\\max}=1/9$（$H_{\\rm tot}=5/18\\approx0.278$），$p_{\\rm match}=1/3$（$H_{\\rm tot}=1/4$）．マッチングは A を選びすぎて最適でない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $H_{\\rm tot}=H_A(p)+q(1-p)$．$\\frac{dH_A}{dp}=\\frac{1}{(1+cp)^2}=\\left(\\frac{H_A}{p}\\right)^2$ なので，最大条件 $dH_{\\rm tot}/dp=0$ は\n\\[ \\frac{dH_A}{dp}=q\\iff\\frac{H_A}{p}=\\frac{1}{1+cp}=\\sqrt q\\iff p_{\\max}=\\frac{1/\\sqrt q-1}{c}. \\]\n（$H_A$ は凹なのでこれは最大．$p_{\\max}\\le1$ を仮定．）A の選択1回の「限界」収入が B の1回あたり報酬 $q$ に等しくなる．\n\n(2) $H_B=q(1-p)$ なので $\\frac{p}{1-p}=\\frac{H_A}{q(1-p)}$ は $\\frac{H_A}{p}=q$，すなわち A の「平均」収入（1回あたり）が B と等しい：$\\frac{1}{1+cp}=q\\Rightarrow p_{\\rm match}=\\frac{1/q-1}{c}$．\n\n(3) $c=9$，$\\sqrt q=1/2$ より $p_{\\max}=1/9$，$p_{\\rm match}=3/9=1/3$．\n$H_{\\rm tot}(1/9)=\\frac{1/9}{2}+0.25\\cdot\\frac89=\\frac1{18}+\\frac29=\\frac5{18}\\approx0.278$，\n$H_{\\rm tot}(1/3)=\\frac{1/3}{4}+0.25\\cdot\\frac23=\\frac1{12}+\\frac16=\\frac14$．\n$q<1$ なので $\\sqrt q>q$，常に $p_{\\rm match}>p_{\\max}$．マッチング（平均収益の均等化）と最大化（限界収益の均等化）は，2つの VI スケジュールの組では一致するが，VI と VR の組では一致しない．"
+   }
+  ],
+  "idea": {
+   "tex": "最大化は限界収益の均等化，マッチングは平均収益の均等化であり，収益関数が $p$ に比例しない選択肢が入ると両者は分離する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "マッチング則",
+   "最大化",
+   "並行スケジュール",
+   "限界収益",
+   "変動比率"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-029",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 2,
+  "minutes": 25,
+  "theme": "円錐形微小電極の抵抗",
+  "topic": "円錐形微小電極の抵抗",
+  "statement": {
+   "tex": "ガラス微小電極の先端部を，半径が軸方向の距離に比例して広がる円錐 $r(x)=kx$（$k\\ll1$）とみなす．先端の開口半径を $r_0$，電極内溶液の抵抗率を $\\rho$ とし，電流は各断面で一様とする．\n\\begin{enumerate}\n\\item 半径 $r_0$ から $r_1$ までの円錐部分の抵抗 $R(r_1)$ を求め，$r_1\\to\\infty$ での値を示せ．\n\\item 全抵抗（$r_1\\to\\infty$）の半分が先端からどれだけの距離に集中しているか求めよ．$r_0=0.25\\ \\mu\\mathrm m$，$k=0.1$ の値も示せ．\n\\item 先端の開口から外の浴（抵抗率 $\\rho$ と同じ）に電流が広がる「アクセス抵抗」を，半無限空間に接する半径 $r_0$ の円板電極の拡がり抵抗 $\\rho/(4r_0)$ で近似する．$\\rho=50\\ \\Omega\\,\\mathrm{cm}$，$r_0=0.25\\ \\mu\\mathrm m$，$k=0.1$ で円錐部分の抵抗とアクセス抵抗を求め，比を $k$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R(r_1)=\\frac{\\rho}{\\pi k}\\left(\\frac1{r_0}-\\frac1{r_1}\\right)$，$R_\\infty=\\frac{\\rho}{\\pi kr_0}$．　(2) 半径が $2r_0$ になるまで，距離 $r_0/k=2.5\\ \\mu\\mathrm m$．　(3) 円錐 $\\approx6.4\\ \\mathrm{M\\Omega}$，アクセス $0.5\\ \\mathrm{M\\Omega}$，比 $\\pi k/4\\approx0.08$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 厚さ $dx$ の円板の抵抗は $dR=\\rho\\,dx/(\\pi r^2)$．$dr=k\\,dx$ より\n\\[ R(r_1)=\\int_{r_0}^{r_1}\\frac{\\rho}{\\pi r^2}\\frac{dr}{k}=\\frac{\\rho}{\\pi k}\\left(\\frac1{r_0}-\\frac1{r_1}\\right)\\to\\frac{\\rho}{\\pi kr_0}. \\]\n（積分は先端の位置 $x_0=r_0/k$ から始まることに注意．）\n\n(2) $\\frac1{r_0}-\\frac1{r}=\\frac{1}{2r_0}$ より $r=2r_0$．このときの先端からの距離は $(2r_0-r_0)/k=r_0/k=2.5\\ \\mu\\mathrm m$．$1/r^2$ 依存性のため，抵抗の半分はわずか数 μm の先端部に集中しており，先端がわずかに折れるだけで抵抗が大きく下がる．\n\n(3) $\\rho=0.5\\ \\Omega\\,\\mathrm m$，$r_0=2.5\\times10^{-7}\\ \\mathrm m$．\n\\[ R_{\\rm cone}=\\frac{0.5}{\\pi\\times0.1\\times2.5\\times10^{-7}}\\approx6.4\\times10^6\\ \\Omega,\\qquad R_{\\rm acc}=\\frac{0.5}{4\\times2.5\\times10^{-7}}=5.0\\times10^5\\ \\Omega. \\]\n比は $\\frac{R_{\\rm acc}}{R_{\\rm cone}}=\\frac{\\rho/4r_0}{\\rho/\\pi kr_0}=\\frac{\\pi k}{4}\\approx0.079$．細く尖った（$k$ が小さい）電極ほど円錐内部の抵抗が支配的になる．合計は約 $6.9\\ \\mathrm{M\\Omega}$．"
+   }
+  ],
+  "idea": {
+   "tex": "抵抗は $\\int dr/r^2$ で先端の数 μm に集中し，外部への拡がり抵抗との比はテーパー $k$ だけで決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "微小電極",
+   "抵抗",
+   "円錐",
+   "拡がり抵抗",
+   "電気生理"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-030",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 2,
+  "minutes": 30,
+  "theme": "積分発火モデルのf-I曲線の漸近形",
+  "topic": "積分発火モデルのf-I曲線の漸近形",
+  "statement": {
+   "tex": "積分発火ニューロン $C\\frac{dV}{dt}=-g_L(V-V_L)+I$ が，$V$ が閾値 $V_\\theta$ に達すると発火して $V_0$（$V_L<V_0<V_\\theta$）にリセットされる（不応期なし）．$I$ は一定とする．\n\\begin{enumerate}\n\\item 発火が起こる最小電流 $I_\\theta$ と，$I>I_\\theta$ での発火率 $\\nu(I)$ を求めよ．$I\\to I_\\theta+0$ で $d\\nu/dI$ はどうなるか．\n\\item $I$ が大きいとき $\\nu(I)$ を $1/I$ の0次まで展開し，漸近直線\n\\[ \\nu\\simeq\\frac{I-I_{\\rm a}}{C(V_\\theta-V_0)} \\]\nの $I_{\\rm a}$ を求めよ．$I_{\\rm a}$ はどんな電位で決まるか．\n\\item $C=200\\ \\mathrm{pF}$，$g_L=10\\ \\mathrm{nS}$，$V_L=-65\\ \\mathrm{mV}$，$V_\\theta=-50\\ \\mathrm{mV}$，$V_0=-55\\ \\mathrm{mV}$，$I=0.5\\ \\mathrm{nA}$ で，厳密な $\\nu$ と(2)の近似値を比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $I_\\theta=g_L(V_\\theta-V_L)$，$\\nu=\\left[\\tau\\ln\\frac{V_\\infty-V_0}{V_\\infty-V_\\theta}\\right]^{-1}$（$\\tau=C/g_L$，$V_\\infty=V_L+I/g_L$）；$d\\nu/dI\\to+\\infty$．　(2) $I_{\\rm a}=g_L\\left(\\frac{V_\\theta+V_0}{2}-V_L\\right)$．　(3) 厳密 374.4 Hz，近似 375.0 Hz．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 解は $V(t)=V_\\infty+(V_0-V_\\infty)e^{-t/\\tau}$．発火には $V_\\infty>V_\\theta$，すなわち $I>I_\\theta=g_L(V_\\theta-V_L)$．$V=V_\\theta$ に達する時間が周期で\n\\[ T=\\tau\\ln\\frac{V_\\infty-V_0}{V_\\infty-V_\\theta},\\qquad\\nu=1/T. \\]\n$I\\to I_\\theta$ で $V_\\infty-V_\\theta=(I-I_\\theta)/g_L\\to0$ より $\\nu\\approx\\left[\\tau\\ln\\frac{g_L(V_\\theta-V_0)}{I-I_\\theta}\\right]^{-1}\\to0$．$\\frac{d\\nu}{dI}=\\frac{\\nu^2\\tau}{I-I_\\theta}$ で，$\\nu^2\\propto1/\\ln^2$ の減少は $1/(I-I_\\theta)$ の発散に負けるので $d\\nu/dI\\to+\\infty$（対数的特異性）．\n\n(2) $X=V_\\infty-V_\\theta$，$\\Delta=V_\\theta-V_0$ とすると $T=\\tau\\ln(1+\\Delta/X)$．$X\\to\\infty$ で\n\\[ \\frac{1}{\\ln(1+\\Delta/X)}=\\frac{X}{\\Delta}+\\frac12-\\frac{\\Delta}{12X}+\\cdots \\]\nなので $\\nu\\simeq\\frac1\\tau\\left(\\frac{X}{\\Delta}+\\frac12\\right)=\\frac{I-g_L(V_\\theta-V_L)+g_L\\Delta/2}{C\\Delta}$．よって\n\\[ I_{\\rm a}=g_L\\left(\\frac{V_\\theta+V_0}{2}-V_L\\right). \\]\n漸近直線は，膜電位を閾値とリセットの中点に保つのに必要なリーク電流の位置で $I$ 軸と交わる．補正は $O(1/I)$ で，この近似は先頭項だけの近似より格段に良い．\n\n(3) $\\tau=20\\ \\mathrm{ms}$，$V_\\infty=-65+50=-15\\ \\mathrm{mV}$，$T=20\\ln\\frac{40}{35}=2.671\\ \\mathrm{ms}$，$\\nu=374.4\\ \\mathrm{Hz}$．\n近似：$I_{\\rm a}=10\\ \\mathrm{nS}\\times12.5\\ \\mathrm{mV}=0.125\\ \\mathrm{nA}$，$C\\Delta=200\\ \\mathrm{pF}\\times5\\ \\mathrm{mV}=1\\ \\mathrm{pC}$ より $\\nu\\approx0.375\\ \\mathrm{nA}/1\\ \\mathrm{pC}=375.0\\ \\mathrm{Hz}$．差は0.15%．（先頭項 $I/(C\\Delta)=500\\ \\mathrm{Hz}$ だけでは大きくずれる．）"
+   }
+  ],
+  "idea": {
+   "tex": "f-I曲線の高電流漸近線は「閾値とリセットの中点の電位」で決まるオフセットをもち，閾値付近では対数特異性で傾きが発散する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "積分発火モデル",
+   "f-I曲線",
+   "漸近展開",
+   "発火率"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-031",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 2,
+  "minutes": 30,
+  "theme": "積分発火モデルのオイラー法の誤差",
+  "topic": "積分発火モデルのオイラー法の誤差",
+  "statement": {
+   "tex": "積分発火モデル $\\tau\\frac{dV}{dt}=V_\\infty-V$（$\\tau=20\\ \\mathrm{ms}$，$V_\\infty=-22\\ \\mathrm{mV}$）を，閾値 $V_\\theta=-50\\ \\mathrm{mV}$，リセット電位 $V_0=-60\\ \\mathrm{mV}$ で計算する．前進オイラー法 $V_{n+1}=V_n+\\frac{\\Delta t}{\\tau}(V_\\infty-V_n)$（$\\Delta t=0.5\\ \\mathrm{ms}$）で，$V_n\\ge V_\\theta$ となったステップ $n$ の時刻をスパイク時刻とし，その場で $V_0$ にリセットする．\n\\begin{enumerate}\n\\item 厳密な発火間隔 $T$ を求めよ．\n\\item オイラー法の解 $V_n$ を閉じた形で書き，リセットから閾値を越えるまでのステップ数 $n$ と，得られる発火間隔 $n\\Delta t$ を求めよ．\n\\item 閾値を越えた直前と直後の2点を線形補間してスパイク時刻を求めると，間隔はいくらになるか．これが厳密値より短くなる理由を述べ，誤差を減らす方法を一つ挙げよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T=\\tau\\ln\\frac{38}{28}\\approx6.108\\ \\mathrm{ms}$．　(2) $V_n=V_\\infty-38(0.975)^n$ mV，$n=13$，間隔 $6.5\\ \\mathrm{ms}$．　(3) 約 $6.031\\ \\mathrm{ms}$；オイラー法は $e^{-\\Delta t/\\tau}$ を $1-\\Delta t/\\tau$（より小さい）で近似して減衰を速めるため．指数積分法（厳密な減衰因子 $e^{-\\Delta t/\\tau}$ を使う）などで改善．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $V(t)=V_\\infty-(V_\\infty-V_0)e^{-t/\\tau}$ より $T=\\tau\\ln\\frac{V_\\infty-V_0}{V_\\infty-V_\\theta}=20\\ln\\frac{38}{28}\\approx6.108\\ \\mathrm{ms}$．\n\n(2) $V_\\infty-V_{n+1}=(1-\\Delta t/\\tau)(V_\\infty-V_n)$ より $V_n=V_\\infty-38\\times0.975^n$（mV）．$V_n\\ge-50$ は $38\\times0.975^n\\le28$，\n\\[ n\\ge\\frac{\\ln(28/38)}{\\ln0.975}\\approx12.06\\ \\Rightarrow\\ n=13. \\]\n$V_{12}\\approx-50.044$，$V_{13}\\approx-49.343$ mV．間隔は $13\\times0.5=6.5\\ \\mathrm{ms}$（厳密値より約0.39 ms長い）．スパイク時刻が格子に量子化されるためで，$\\Delta t$ 程度の誤差が生じる．\n\n(3) 補間：$t^*=12\\Delta t+\\Delta t\\frac{V_\\theta-V_{12}}{V_{13}-V_{12}}=6+0.5\\times\\frac{0.044}{0.701}\\approx6.031\\ \\mathrm{ms}$．\nこれは厳密値6.108 msより短い．オイラー法の1ステップの減衰因子 $1-\\Delta t/\\tau=0.975$ は厳密な $e^{-\\Delta t/\\tau}\\approx0.97531$ より小さく，$V$ が $V_\\infty$ に速く近づきすぎるからである（連続時間に換算した交差時刻 $\\Delta t\\ln(28/38)/\\ln0.975\\approx6.031$ ms と一致）．線形ODEなので，$V_{n+1}=V_\\infty+(V_n-V_\\infty)e^{-\\Delta t/\\tau}$ という指数積分法を使えば格子点上で厳密になり，補間（さらに厳密な逆算 $t^*=t_n+\\tau\\ln\\frac{V_\\infty-V_n}{V_\\infty-V_\\theta}$）で誤差をほぼ0にできる．"
+   }
+  ],
+  "idea": {
+   "tex": "積分発火モデルの数値計算では，スパイク時刻の格子量子化（$O(\\Delta t)$）とオイラー法の減衰因子の誤差が逆向きに効く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "オイラー法",
+   "積分発火モデル",
+   "数値誤差",
+   "スパイク時刻補間",
+   "指数積分法"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-032",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 2,
+  "minutes": 25,
+  "theme": "A型K電流の不活性化と前過分極",
+  "topic": "A型K電流の不活性化と前過分極",
+  "statement": {
+   "tex": "一過性 K$^+$ 電流（A電流）$I_A=\\bar g_Aa^3b\\,(V-E_A)$ の定常活性化・不活性化を\n\\[ a_\\infty(V)=\\left[\\frac{0.0761\\,e^{(V+94.22)/31.84}}{1+e^{(V+1.17)/28.93}}\\right]^{1/3},\\qquad b_\\infty(V)=\\left[1+e^{(V+53.3)/14.54}\\right]^{-4} \\]\n（$V$ は mV）とする．$\\bar g_A=0.477\\ \\mathrm{mS/mm^2}$，$E_A=-75\\ \\mathrm{mV}$．$a$ は速く $a=a_\\infty(V)$ に従い，$b$ は遅いとする．\n\\begin{enumerate}\n\\item 静止電位 $V=-68\\ \\mathrm{mV}$ での $a_\\infty$，$b_\\infty$ と A コンダクタンス，A 電流を求めよ．\n\\item $-68\\ \\mathrm{mV}$ または $-90\\ \\mathrm{mV}$ に十分長く保持した後，$-50\\ \\mathrm{mV}$ にステップしたとする．ステップ直後のピーク A コンダクタンスをそれぞれ求め，$-50\\ \\mathrm{mV}$ での定常値と比べよ．\n\\item (2)の結果から，前過分極が最初のスパイクの潜時に及ぼす効果を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $a_\\infty\\approx0.540$，$b_\\infty\\approx0.289$，$g_A\\approx0.0217\\ \\mathrm{mS/mm^2}$，$I_A\\approx0.15\\ \\mu\\mathrm A/\\mathrm{mm^2}$（外向き）．　(2) $-68$ から：$\\approx0.036$，$-90$ から：$\\approx0.090\\ \\mathrm{mS/mm^2}$（約2.5倍），定常値 $\\approx0.0048$．　(3) 前過分極で潜時が延びる（解説参照）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $a_\\infty(-68)$：$0.0761e^{26.22/31.84}=0.0761\\times2.278\\approx0.1734$，分母 $1+e^{-66.83/28.93}\\approx1.099$，比 $0.1577$，立方根 $0.540$．\n$b_\\infty(-68)=(1+e^{-14.7/14.54})^{-4}=(1.364)^{-4}\\approx0.289$．\n$g_A=0.477\\times0.1577\\times0.289\\approx0.0217\\ \\mathrm{mS/mm^2}$，$I_A=g_A(V-E_A)=0.0217\\times7\\approx0.15\\ \\mu\\mathrm A/\\mathrm{mm^2}$（外向き）．\n\n(2) $a_\\infty(-50)^3\\approx0.2575$（$0.0761e^{44.22/31.84}=0.3052$，分母 $1+e^{-48.83/28.93}\\approx1.185$），$b_\\infty(-50)=(1+e^{3.3/14.54})^{-4}\\approx0.0387$，$b_\\infty(-90)=(1+e^{-36.7/14.54})^{-4}\\approx0.735$．\nステップ直後は $a$ だけが新しい値になり $b$ は保持値のまま：\n・$-68$ から：$0.477\\times0.2575\\times0.289\\approx0.036\\ \\mathrm{mS/mm^2}$\n・$-90$ から：$0.477\\times0.2575\\times0.735\\approx0.090\\ \\mathrm{mS/mm^2}$（$b$ の比 $0.735/0.289\\approx2.5$ 倍）\n・$-50$ での定常値：$0.477\\times0.2575\\times0.0387\\approx0.0048\\ \\mathrm{mS/mm^2}$\nピークは定常値の7〜19倍で，$b$ の時定数で不活性化しながら減衰する．\n\n(3) 前過分極で不活性化が除去されると（$b\\to$ 大），脱分極時に大きな外向き A 電流が一時的に流れ，膜電位の上昇が遅れる．$b$ がゆっくり不活性化するにつれて脱分極が進むので，最初のスパイクの潜時が延び，弱い刺激では長い遅延の後に低頻度で発火する．この機構により f-I 曲線が0から連続的に立ち上がる（タイプI型の発火）．"
+   }
+  ],
+  "idea": {
+   "tex": "A 電流のピークは保持電位での不活性化変数 $b_\\infty$ に比例するので，前過分極で利用可能な外向き電流が数倍になり発火を遅らせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "A電流",
+   "一過性カリウム電流",
+   "不活性化",
+   "スパイク潜時",
+   "ゲート変数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-033",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 2,
+  "minutes": 25,
+  "theme": "スパイク誘発適応電流の平均場解析",
+  "topic": "スパイク誘発適応電流の平均場解析",
+  "statement": {
+   "tex": "適応をもたないときの発火率が入力電流に対し $\\nu=\\kappa(I-I_\\theta)$（$I>I_\\theta$）で与えられるニューロンに，スパイク誘発の外向き適応電流 $z$ を加える．$z$ はスパイクごとに $\\Delta$ だけ増え，時定数 $\\tau_z$ で減衰する：$\\frac{dz}{dt}=-\\frac{z}{\\tau_z}+\\Delta\\sum_k\\delta(t-t_k)$．実効入力は $I-z$ とし，$\\tau_z$ は発火間隔より十分長いとして $z$ をその平均で置き換える（平均場近似）．\n\\begin{enumerate}\n\\item ステップ入力の直後（$z=0$）と定常状態での発火率 $\\nu_0,\\nu_\\infty$ を求めよ．\n\\item 発火率が $\\nu_0$ から $\\nu_\\infty$ へ緩和する時定数 $\\tau_{\\rm eff}$ を求めよ．\n\\item $\\kappa=0.2\\ \\mathrm{Hz/pA}$，$\\Delta=100\\ \\mathrm{pA}$，$\\tau_z=100\\ \\mathrm{ms}$，$I-I_\\theta=300\\ \\mathrm{pA}$ のとき $\\nu_0,\\nu_\\infty,\\tau_{\\rm eff}$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\nu_0=\\kappa(I-I_\\theta)$，$\\nu_\\infty=\\frac{\\kappa(I-I_\\theta)}{1+\\kappa\\Delta\\tau_z}$．　(2) $\\tau_{\\rm eff}=\\frac{\\tau_z}{1+\\kappa\\Delta\\tau_z}$．　(3) $\\nu_0=60\\ \\mathrm{Hz}$，$\\nu_\\infty=20\\ \\mathrm{Hz}$，$\\tau_{\\rm eff}\\approx33\\ \\mathrm{ms}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 直後は $z=0$ で $\\nu_0=\\kappa(I-I_\\theta)$．平均場で $\\frac{dz}{dt}=-\\frac{z}{\\tau_z}+\\Delta\\nu$，定常で $z=\\Delta\\tau_z\\nu$．$\\nu=\\kappa(I-I_\\theta-z)$ に代入して\n\\[ \\nu_\\infty=\\frac{\\kappa(I-I_\\theta)}{1+\\kappa\\Delta\\tau_z}. \\]\n適応は f-I 曲線の傾き（ゲイン）を $1/(1+\\kappa\\Delta\\tau_z)$ 倍に下げ，線形性を保つ．\n\n(2) $\\frac{dz}{dt}=-\\frac{z}{\\tau_z}+\\Delta\\kappa(I-I_\\theta-z)=-\\left(\\frac1{\\tau_z}+\\kappa\\Delta\\right)z+\\Delta\\kappa(I-I_\\theta)$．$z$ は時定数 $\\tau_{\\rm eff}=\\frac{\\tau_z}{1+\\kappa\\Delta\\tau_z}$ で定常値に近づき，$\\nu$ も同じ時定数で緩和する．負帰還のため，観測される適応は $\\tau_z$ より速い．\n\n(3) $\\kappa\\Delta\\tau_z=0.2\\times100\\times0.1=2$．$\\nu_0=60\\ \\mathrm{Hz}$，$\\nu_\\infty=20\\ \\mathrm{Hz}$，$\\tau_{\\rm eff}=100/3\\approx33\\ \\mathrm{ms}$．発火率の時間経過から適応電流の時定数を読み取ると3倍も短く見積もってしまう．"
+   }
+  ],
+  "idea": {
+   "tex": "スパイク誘発の適応はゲインを $1+\\kappa\\Delta\\tau_z$ で割る負帰還で，観測される適応時定数も同じ因子だけ短縮される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "スパイク頻度適応",
+   "適応電流",
+   "平均場近似",
+   "負帰還",
+   "f-I曲線"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-034",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ポアソン入力コンダクタンスの揺らぎ",
+  "topic": "ポアソン入力コンダクタンスの揺らぎ",
+  "statement": {
+   "tex": "積分発火ニューロンが $N$ 本の興奮性シナプスから入力を受ける．各シナプス前ニューロンは互いに独立な発火率 $\\nu$ のポアソン過程で発火し，1回の入力ごとにコンダクタンス（膜の漏れコンダクタンスで規格化した無次元量）$g(t)$ が $\\bar g$ だけ跳ね上がり，その後は時定数 $\\tau_s$ で指数減衰する：\n\\[ g(t)=\\bar g\\sum_k e^{-(t-t_k)/\\tau_s}\\,\\theta(t-t_k). \\]\n膜電位は\n\\[ \\tau_m\\frac{dV}{dt}=V_{\\rm rest}-V+g_{\\rm ex}(t)(E_{\\rm ex}-V)+g_{\\rm in}(t)(E_{\\rm in}-V) \\]\nに従う．$\\tau_m=20\\,$ms，$V_{\\rm rest}=E_{\\rm in}=-70\\,$mV，$E_{\\rm ex}=0\\,$mV，閾値 $V_{\\rm th}=-54\\,$mV とする．\n\\begin{enumerate}\n\\item 定常状態での $g(t)$ の平均 $\\langle g\\rangle$ と分散 $\\mathrm{Var}\\,g$ を $N,\\nu,\\bar g,\\tau_s$ で表せ．\n\\item 興奮性入力について $N=1000$，$\\nu=10\\,$Hz，$\\bar g=0.015$，$\\tau_s=5\\,$ms のとき，$g_{\\rm ex}$ の変動係数 $\\mathrm{CV}=\\sqrt{\\mathrm{Var}\\,g}/\\langle g\\rangle$ を求めよ．次に，平均 $\\langle g\\rangle$ を保ったまま $\\bar g\\to k\\bar g$，$\\nu\\to\\nu/k$ と「少数の強いシナプス」に置き換えると CV はどう変わるか．$k=10$ の値も求めよ．\n\\item $\\langle g_{\\rm ex}\\rangle$ を (2) の値に固定し，抑制性入力（$N_{\\rm in}=200$，$\\bar g_{\\rm in}=0.05$，$\\tau_s=5\\,$ms）の発火率 $\\nu_{\\rm in}$ を調節する．コンダクタンスを平均値で置き換えたときの膜電位の平衡値 $V_\\infty$ が閾値より $2\\,$mV 低い $-56\\,$mV になる $\\nu_{\\rm in}$ を求めよ．このとき出力ニューロンが発火するのはどのような機構によるか，発火の規則性とあわせて述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\langle g\\rangle=N\\nu\\bar g\\tau_s$，$\\mathrm{Var}\\,g=N\\nu\\bar g^2\\tau_s/2$．\n(2) $\\mathrm{CV}=1/\\sqrt{2N\\nu\\tau_s}=0.10$．置き換え後 $\\mathrm{CV}\\propto\\sqrt{k}$ で，$k=10$ なら $\\approx0.32$．\n(3) $\\langle g_{\\rm in}\\rangle=2$ より $\\nu_{\\rm in}=40\\,$Hz．平均では閾値に届かず，揺らぎによって閾値を越える（揺らぎ駆動）ので，発火はポアソン的で不規則になる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) キャンベルの定理を使う．応答核を $h(t)=\\bar g e^{-t/\\tau_s}\\theta(t)$ とすると，率 $\\lambda=N\\nu$ のポアソン列（独立なポアソン過程の和もポアソン過程）について\n\\[ \\langle g\\rangle=\\lambda\\int_0^\\infty h\\,dt=N\\nu\\bar g\\tau_s,\\qquad \\mathrm{Var}\\,g=\\lambda\\int_0^\\infty h^2dt=N\\nu\\bar g^2\\frac{\\tau_s}{2}. \\]\n(2) $\\mathrm{CV}=\\sqrt{N\\nu\\bar g^2\\tau_s/2}/(N\\nu\\bar g\\tau_s)=1/\\sqrt{2N\\nu\\tau_s}$．$N\\nu\\tau_s=1000\\times0.01\\,{\\rm ms^{-1}}\\times5\\,{\\rm ms}=50$ より $\\mathrm{CV}=1/10=0.10$（$\\langle g\\rangle=0.75$，標準偏差 $0.075$）．$\\bar g\\to k\\bar g,\\ \\nu\\to\\nu/k$ では平均は不変，分散は $k$ 倍になるので $\\mathrm{CV}\\to\\sqrt{k}\\,\\mathrm{CV}$．$k=10$ で $\\mathrm{CV}=\\sqrt{10}\\times0.1\\approx0.32$．平均入力が同じでも，入力事象の数が減ると揺らぎが相対的に大きくなる．\n(3) コンダクタンスを定数とみなすと\n\\[ V_\\infty=\\frac{V_{\\rm rest}+g_{\\rm ex}E_{\\rm ex}+g_{\\rm in}E_{\\rm in}}{1+g_{\\rm ex}+g_{\\rm in}}. \\]\n$g_{\\rm ex}=0.75$，$V_{\\rm rest}=E_{\\rm in}=-70$ を代入して $V_\\infty=-56$ とおくと\n\\[ -70(1+g_{\\rm in})=-56(1.75+g_{\\rm in})\\ \\Rightarrow\\ 14g_{\\rm in}=28,\\ g_{\\rm in}=2. \\]\n$\\langle g_{\\rm in}\\rangle=N_{\\rm in}\\nu_{\\rm in}\\bar g_{\\rm in}\\tau_s=200\\times0.05\\times5\\,{\\rm ms}\\times\\nu_{\\rm in}=50\\,{\\rm ms}\\,\\nu_{\\rm in}=2$ より $\\nu_{\\rm in}=0.04\\,{\\rm ms^{-1}}=40\\,$Hz．\nこのとき平均だけでは膜電位は閾値の $2\\,$mV 下に留まり，発火は (1)(2) のコンダクタンスの揺らぎが膜電位を一時的に閾値の上へ押し上げたときにだけ起こる．このような揺らぎ駆動の発火は閾値越えがランダムな事象になるので，スパイク間隔はばらつき（ポアソン過程に近く，CV は 1 に近づく），規則的な発火にはならない．一方，$V_\\infty$ が閾値より十分高い平均駆動の場合は，リセット後に決定論的に閾値へ戻るので発火は規則的になる．"
+   }
+  ],
+  "idea": {
+   "tex": "コンダクタンス入力の平均と揺らぎをキャンベルの定理で評価し，平均駆動（規則発火）と揺らぎ駆動（不規則発火）の切り替えを抑制入力で実現する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "積分発火モデル",
+   "ポアソン過程",
+   "キャンベルの定理",
+   "ショット雑音",
+   "興奮抑制バランス",
+   "不規則発火"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-035",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 2,
+  "minutes": 25,
+  "theme": "平均場近似による発火率曲線",
+  "topic": "平均場近似による発火率曲線",
+  "statement": {
+   "tex": "コンダクタンス入力を受ける積分発火ニューロン\n\\[ \\tau_m\\frac{dV}{dt}=V_{\\rm rest}-V+g_{\\rm ex}(E_{\\rm ex}-V)+g_{\\rm in}(E_{\\rm in}-V) \\]\nを考える（$g$ は漏れコンダクタンスで規格化した無次元量）．$V$ が $V_{\\rm th}$ に達すると発火して直ちに $V_{\\rm reset}$ に戻る（不応期なし）．$\\tau_m=20\\,$ms，$V_{\\rm rest}=E_{\\rm in}=-70\\,$mV，$E_{\\rm ex}=0\\,$mV，$V_{\\rm th}=-54\\,$mV，$V_{\\rm reset}=-60\\,$mV とし，コンダクタンスは時間平均 $g_{\\rm ex}=N_{\\rm ex}\\nu_{\\rm ex}\\bar g_{\\rm ex}\\tau_s$，$g_{\\rm in}=0.5$ の定数で置き換える．ここで $N_{\\rm ex}=1000$，$\\bar g_{\\rm ex}=0.015$，$\\tau_s=5\\,$ms，$\\nu_{\\rm ex}$ は興奮性入力 1 本あたりの発火率である．\n\\begin{enumerate}\n\\item 発火周期 $T$ と出力発火率 $r=1/T$ を $g_{\\rm ex},g_{\\rm in}$ で表せ．\n\\item 出力ニューロンが発火し始める入力率 $\\nu_{\\rm ex}^{*}$ を求めよ．また $\\nu_{\\rm ex}=10\\,$Hz のときの $r$ を数値で求めよ．\n\\item $\\nu_{\\rm ex}\\to\\infty$ で $r$ は $\\nu_{\\rm ex}$ に比例して増える（飽和しない）ことを示し，その比例係数 $dr/d\\nu_{\\rm ex}$ を求めよ．さらに，実際のニューロンでは発火率が飽和する理由をこのモデルに欠けている要素から説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $r^{-1}=T=\\dfrac{\\tau_m}{1+g_{\\rm ex}+g_{\\rm in}}\\ln\\dfrac{V_\\infty-V_{\\rm reset}}{V_\\infty-V_{\\rm th}}$，$V_\\infty=\\dfrac{V_{\\rm rest}+g_{\\rm ex}E_{\\rm ex}+g_{\\rm in}E_{\\rm in}}{1+g_{\\rm ex}+g_{\\rm in}}$（$V_\\infty>V_{\\rm th}$ のとき）．\n(2) $g_{\\rm ex}^*=\\tfrac{8}{27}(1+g_{\\rm in})=4/9$，$\\nu_{\\rm ex}^*=5.93\\,$Hz．$\\nu_{\\rm ex}=10\\,$Hz で $r\\approx188\\,$Hz．\n(3) $dr/d\\nu_{\\rm ex}\\to\\dfrac{N_{\\rm ex}\\bar g_{\\rm ex}\\tau_s}{\\tau_m\\ln[(E_{\\rm ex}-V_{\\rm reset})/(E_{\\rm ex}-V_{\\rm th})]}=\\dfrac{75}{20\\ln(10/9)}\\approx35.6$．飽和は不応期（およびスパイク幅）が無いためモデルに現れない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) コンダクタンスが一定なら方程式は線形で，$g_{\\rm tot}=1+g_{\\rm ex}+g_{\\rm in}$，$\\tau_{\\rm eff}=\\tau_m/g_{\\rm tot}$ として\n\\[ \\tau_{\\rm eff}\\frac{dV}{dt}=V_\\infty-V,\\qquad V(t)=V_\\infty+(V_{\\rm reset}-V_\\infty)e^{-t/\\tau_{\\rm eff}}. \\]\n$V(T)=V_{\\rm th}$ とおけば $T=\\tau_{\\rm eff}\\ln\\frac{V_\\infty-V_{\\rm reset}}{V_\\infty-V_{\\rm th}}$，$r=1/T$．$V_\\infty\\le V_{\\rm th}$ なら発火しない（$r=0$）．\n(2) 発火条件 $V_\\infty>V_{\\rm th}$ は\n\\[ g_{\\rm ex}(E_{\\rm ex}-V_{\\rm th})>(V_{\\rm th}-V_{\\rm rest})+g_{\\rm in}(V_{\\rm th}-E_{\\rm in}) \\]\nで，数値を入れると $54g_{\\rm ex}>16(1+g_{\\rm in})$，$g_{\\rm ex}^*=\\frac{8}{27}\\times1.5=\\frac49$．$g_{\\rm ex}=1000\\times0.015\\times5\\,{\\rm ms}\\times\\nu_{\\rm ex}=75\\,{\\rm ms}\\,\\nu_{\\rm ex}$ なので $\\nu_{\\rm ex}^*=\\frac{4/9}{75}\\,{\\rm ms^{-1}}=5.93\\,$Hz．\n$\\nu_{\\rm ex}=10\\,$Hz では $g_{\\rm ex}=0.75$，$g_{\\rm tot}=2.25$，$V_\\infty=(-70-35)/2.25=-46.67\\,$mV，$\\tau_{\\rm eff}=8.89\\,$ms，\n\\[ T=8.89\\ln\\frac{13.33}{7.33}=8.89\\times0.598=5.31\\,{\\rm ms},\\qquad r\\approx188\\,{\\rm Hz}. \\]\n(3) $g_{\\rm ex}\\to\\infty$ で $V_\\infty\\to E_{\\rm ex}=0$，$\\tau_{\\rm eff}\\approx\\tau_m/g_{\\rm ex}$ なので\n\\[ T\\approx\\frac{\\tau_m}{g_{\\rm ex}}\\ln\\frac{E_{\\rm ex}-V_{\\rm reset}}{E_{\\rm ex}-V_{\\rm th}}=\\frac{\\tau_m}{g_{\\rm ex}}\\ln\\frac{60}{54},\\qquad r\\approx\\frac{g_{\\rm ex}}{\\tau_m\\ln(10/9)}=\\frac{75\\,\\nu_{\\rm ex}}{20\\ln(10/9)}. \\]\nよって $r$ は $\\nu_{\\rm ex}$ に比例し，$dr/d\\nu_{\\rm ex}\\to75/(20\\ln(10/9))\\approx35.6$．膜の時定数がコンダクタンス増大で短縮され続けるため，充電時間はいくらでも短くなる．実際のニューロンでは発火後の絶対不応期 $\\tau_{\\rm ref}$（および有限のスパイク幅，Na チャネルの不活性化）があるので，$r=1/(T+\\tau_{\\rm ref})\\le1/\\tau_{\\rm ref}$ で飽和する．"
+   }
+  ],
+  "idea": {
+   "tex": "コンダクタンス入力では入力増大が膜時定数を縮めるため，不応期のない積分発火モデルの発火率は飽和せず線形に増え続ける．発火開始点も解析的に決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "積分発火モデル",
+   "平均場近似",
+   "発火率",
+   "f-I曲線",
+   "シャンティング"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-036",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 2,
+  "minutes": 25,
+  "theme": "積分発火モデルのf–I曲線の補正",
+  "topic": "積分発火モデルのf–I曲線の補正",
+  "statement": {
+   "tex": "積分発火ニューロンの膜電位 $V$ は閾値以下で $C\\dfrac{dV}{dt}=-g_L(V-V_L)+I$（$I$ は一定）に従い，$V$ が $V_\\theta$ に達すると瞬時に $V_0$（$<V_\\theta$）にリセットされる．$C=500\\ \\mathrm{pF}$，$g_L=25\\ \\mathrm{nS}$，$V_L=-74\\ \\mathrm{mV}$，$V_\\theta=-54\\ \\mathrm{mV}$，$V_0=-60\\ \\mathrm{mV}$ とし，$\\tau=C/g_L$，$\\Delta V=V_\\theta-V_0$，$V_{1/2}=(V_\\theta+V_0)/2$ とおく．\n\\begin{enumerate}\n\\item 発火の閾電流 $I_\\theta$ と，発火頻度 $f(I)$ の厳密式を求めよ．\n\\item 大電流の展開 $f\\approx\\dfrac{I-g_L(V_{1/2}-V_L)}{C\\Delta V}+\\delta f$ の次の補正 $\\delta f$ を $I-I_\\theta$ で表し，$I=1.0\\ \\mathrm{nA}$ で厳密値・線形近似・補正込みの値を比べよ．\n\\item $f=20\\ \\mathrm{Hz}$ を与える電流を閉じた式で求め，$I_\\theta$ との差を評価せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $I_\\theta=g_L(V_\\theta-V_L)=0.50\\ \\mathrm{nA}$；$f=\\left[\\tau\\ln\\dfrac{I-g_L(V_0-V_L)}{I-I_\\theta}\\right]^{-1}$．　(2) $\\delta f=-\\dfrac{g_L^2\\Delta V}{12C(I-I_\\theta)}$；$I=1.0\\ \\mathrm{nA}$ で厳密 $190.6$，線形 $191.7$，補正込み $190.4\\ \\mathrm{Hz}$．　(3) $I=\\dfrac{I_\\theta e^{X}-I_0}{e^X-1}$（$X=1/f\\tau$，$I_0=g_L(V_0-V_L)$）$\\approx0.5135\\ \\mathrm{nA}$，$I_\\theta$ より約 $2.7\\%$ 大きいだけ．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $V_\\infty=V_L+I/g_L$ へ時定数 $\\tau=20\\ \\mathrm{ms}$ で緩和．$V_\\infty>V_\\theta$ なら発火，よって $I_\\theta=g_L(V_\\theta-V_L)=25\\ \\mathrm{nS}\\times20\\ \\mathrm{mV}=0.50\\ \\mathrm{nA}$．$V_0$ から $V_\\theta$ までの時間は\n\\[ T=\\tau\\ln\\frac{V_\\infty-V_0}{V_\\infty-V_\\theta}=\\tau\\ln\\frac{I-I_0}{I-I_\\theta},\\quad I_0=g_L(V_0-V_L)=0.35\\ \\mathrm{nA}, \\]\n$f=1/T$．\n\n(2) $A=I-I_\\theta$，$z=g_L\\Delta V/A$ とすると $T=\\tau\\ln(1+z)$．$[\\ln(1+z)]^{-1}=\\frac1z+\\frac12-\\frac{z}{12}+O(z^2)$ より\n\\[ f=\\frac{A}{C\\Delta V}+\\frac{g_L}{2C}-\\frac{g_L^2\\Delta V}{12CA}. \\]\nはじめの2項の和は $\\frac{I-g_L(V_\\theta-V_L)+g_L\\Delta V/2}{C\\Delta V}=\\frac{I-g_L(V_{1/2}-V_L)}{C\\Delta V}$（線形近似）で，$\\delta f=-\\frac{g_L^2\\Delta V}{12C(I-I_\\theta)}$．\n$I=1.0\\ \\mathrm{nA}$：$\\tau=0.02\\ \\mathrm s$，$\\frac{I-I_0}{I-I_\\theta}=1.3$，厳密 $f=1/(0.02\\ln1.3)=190.6\\ \\mathrm{Hz}$．線形 $\\frac{1.0-0.425}{3.0\\times10^{-3}}$（nA/pC）$=191.7\\ \\mathrm{Hz}$．$\\delta f=-\\frac{(25)^2\\cdot6}{12\\cdot500\\cdot0.5}\\ \\mathrm{Hz}=-1.25\\ \\mathrm{Hz}$ で $190.4\\ \\mathrm{Hz}$．補正で誤差が約 $1.1$ Hz から $0.16$ Hz に減る（ただし $z>1$ となる閾値近傍では展開は使えない）．\n\n(3) $\\frac{I-I_0}{I-I_\\theta}=e^X$，$X=\\frac{1}{f\\tau}=2.5$ を解いて $I=\\frac{I_\\theta e^X-I_0}{e^X-1}=\\frac{0.5\\times12.18-0.35}{11.18}=0.5134\\ \\mathrm{nA}$．閾値のすぐ上では $f\\approx1/[\\tau\\ln(g_L\\Delta V/(I-I_\\theta))]$ と対数的にしか増えないので，わずかな電流超過でもかなりの頻度になる．"
+   }
+  ],
+  "idea": {
+   "tex": "LIFのf–I曲線は大電流で線形，次の補正は1/(I−I_θ)に比例し，閾値近傍では対数特異性をもつ．低頻度の電流は閉じた式で逆算できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "積分発火モデル",
+   "f-I曲線",
+   "漸近展開",
+   "神経細胞"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-037",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 2,
+  "minutes": 25,
+  "theme": "シナプスコンダクタンスの揺らぎと時定数",
+  "topic": "シナプスコンダクタンスの揺らぎと時定数",
+  "statement": {
+   "tex": "シナプスコンダクタンス $g$ は $dg/dt=-g/\\tau$ に従って減衰し，前シナプスのスパイクごとに $\\alpha/\\tau$ だけ跳ね上がる．入力の平均頻度を $f=25\\ \\mathrm{Hz}$ とする．\n\\begin{enumerate}\n\\item 入力が周期 $1/f$ の規則的スパイク列のとき，定常状態での $g$ の最大値 $g_{\\max}$，最小値 $g_{\\min}$，時間平均 $\\langle g\\rangle$ を求めよ．\n\\item (1) で相対リップル $(g_{\\max}-g_{\\min})/\\langle g\\rangle$ を $f\\tau$ で表し，$10\\%$ 以下にする $\\tau$ を求めよ．\n\\item 入力が平均頻度 $f$ のポアソン過程のとき，$g$ の平均と変動係数 $\\mathrm{CV}=\\sqrt{\\mathrm{Var}\\,g}/\\langle g\\rangle$ を求め，$\\mathrm{CV}\\le10\\%$ に必要な $\\tau$ を (2) と比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $g_{\\max}=\\dfrac{\\alpha/\\tau}{1-e^{-1/f\\tau}}$，$g_{\\min}=g_{\\max}e^{-1/f\\tau}$，$\\langle g\\rangle=\\alpha f$．　(2) $1/(f\\tau)$；$\\tau\\ge0.4\\ \\mathrm s$．　(3) $\\langle g\\rangle=\\alpha f$，$\\mathrm{CV}=1/\\sqrt{2f\\tau}$；$\\tau\\ge2\\ \\mathrm s$（規則入力の5倍）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 定常では，スパイク直後の値 $g_{\\max}$ が周期 $T=1/f$ の間に $g_{\\max}e^{-T/\\tau}$ まで減衰し，次のスパイクで $\\alpha/\\tau$ 増えて元に戻る：$g_{\\max}=g_{\\max}e^{-T/\\tau}+\\alpha/\\tau$．よって $g_{\\max}=\\frac{\\alpha/\\tau}{1-e^{-1/f\\tau}}$，$g_{\\min}=g_{\\max}e^{-1/f\\tau}$．時間平均：\n\\[ \\langle g\\rangle=\\frac1T\\int_0^Tg_{\\max}e^{-t/\\tau}dt=\\frac{g_{\\max}\\tau(1-e^{-T/\\tau})}{T}=\\alpha f . \\]\n（各スパイクの寄与の面積が $\\alpha$ だから，というのが直観的理由．）\n\n(2) $g_{\\max}-g_{\\min}=\\alpha/\\tau$ なので $\\dfrac{g_{\\max}-g_{\\min}}{\\langle g\\rangle}=\\dfrac{1}{f\\tau}$（厳密）．$\\le0.1$ には $\\tau\\ge10/f=0.4\\ \\mathrm s$．\n\n(3) Campbell の定理：インパルス応答 $k(t)=\\frac{\\alpha}{\\tau}e^{-t/\\tau}$ のショット雑音では $\\langle g\\rangle=f\\int k\\,dt=\\alpha f$，$\\mathrm{Var}\\,g=f\\int k^2dt=f\\frac{\\alpha^2}{\\tau^2}\\frac{\\tau}{2}=\\frac{\\alpha^2f}{2\\tau}$．\n\\[ \\mathrm{CV}=\\frac{\\sqrt{\\alpha^2f/2\\tau}}{\\alpha f}=\\frac{1}{\\sqrt{2f\\tau}}. \\]\n$\\le0.1$ には $f\\tau\\ge50$，$\\tau\\ge2\\ \\mathrm s$．（数値シミュレーション：$\\tau=0.2\\ \\mathrm s$ で CV $=0.316$，理論 $0.316$．）\n規則入力ではリップルが $1/(f\\tau)$ で減るのに，ポアソン入力では $1/\\sqrt{f\\tau}$ でしか減らない．$g$ を入力頻度に比例する滑らかな量 $x$ とみなす近似（$\\tau\\dot x+x=f$）には，不規則入力ほど長い $\\tau$（$f\\tau\\gg1$）が必要．"
+   }
+  ],
+  "idea": {
+   "tex": "シナプスを漏れ積分器とみると平均は常にαfだが，揺らぎは規則入力で1/(fτ)，ポアソン入力で1/√(2fτ)となり，発火率近似の成立条件が入力統計に依存する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "シナプスモデル",
+   "ショット雑音",
+   "Campbellの定理",
+   "発火率近似"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-038",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 2,
+  "minutes": 25,
+  "theme": "シャント抑制は引き算か割り算か",
+  "topic": "シャント抑制は引き算か割り算か",
+  "statement": {
+   "tex": "ニューロン $i$ の膜電位がシナプス入力を受けて\n\\[ C\\frac{dV}{dt}=-g_L(V-V_L)-\\sum_jg_{j}(V-E_j) \\]\nに従う（$g_j$ はゆっくり変化するシナプスコンダクタンス，$E_j$ は反転電位）．閾値 $V_\\theta$ でスパイクし $V_0$ にリセットされる積分発火モデルとし，$C=500\\ \\mathrm{pF}$，$g_L=25\\ \\mathrm{nS}$，$V_L=-74\\ \\mathrm{mV}$，$V_\\theta=-54\\ \\mathrm{mV}$，$V_0=-60\\ \\mathrm{mV}$，$V_{1/2}=-57\\ \\mathrm{mV}$ とする．\n\\begin{enumerate}\n\\item この式を $C\\dot V=-g_{\\rm tot}(V-V_L)+I_{\\rm eff}$ の形に書き，$g_{\\rm tot}$ と $I_{\\rm eff}$ を求めよ．\n\\item 反転電位が $V_L$ に等しいシャント型抑制 $g_s$ を加える．大電流の線形近似 $f\\approx[I_{\\rm eff}-g_{\\rm tot}(V_{1/2}-V_L)]/(C\\Delta V)$（$\\Delta V=V_\\theta-V_0$）を用い，シャントが f–I 曲線を「割り算的」でなく「引き算的」に変えることを示せ．$g_s=10\\ \\mathrm{nS}$ のときの頻度の減少量と閾電流の増加量を求めよ．\n\\item 厳密な LIF の f–I 関係を用いて，外部電流 $I=1.5\\ \\mathrm{nA}$ と $2.5\\ \\mathrm{nA}$ でのシャント有無の頻度を計算し，(2) を検証せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $g_{\\rm tot}=g_L+\\sum_jg_j$，$I_{\\rm eff}=\\sum_jg_j(E_j-V_L)$（＋外部電流）．　(2) 傾き $1/(C\\Delta V)$ は不変で，$f$ が一律 $g_s(V_{1/2}-V_L)/(C\\Delta V)\\approx56.7\\ \\mathrm{Hz}$ 減る；閾電流は $g_s(V_\\theta-V_L)=0.20\\ \\mathrm{nA}$ 増える．　(3) $1.5\\ \\mathrm{nA}$：$357.8\\to300.3\\ \\mathrm{Hz}$（$-57.4$），$2.5\\ \\mathrm{nA}$：$691.4\\to634.4\\ \\mathrm{Hz}$（$-57.0$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $-g_j(V-E_j)=-g_j(V-V_L)+g_j(E_j-V_L)$ と分けると\n\\[ C\\dot V=-\\Bigl(g_L+\\sum_jg_j\\Bigr)(V-V_L)+\\sum_jg_j(E_j-V_L), \\]\nよって $g_{\\rm tot}=g_L+\\sum g_j$，$I_{\\rm eff}=\\sum_jg_j(E_j-V_L)$．$g_j$ が $dt$ の間一定なら，漏れコンダクタンスと注入電流をもつ元のモデルと同じ形．\n\n(2) $E_s=V_L$ なら $I_{\\rm eff}$ への寄与は $0$ で，$g_{\\rm tot}$ だけが $g_s$ 増える．線形近似では\n\\[ f=\\frac{I_{\\rm eff}-g_L(V_{1/2}-V_L)}{C\\Delta V}-\\frac{g_s(V_{1/2}-V_L)}{C\\Delta V}, \\]\n傾き $1/(C\\Delta V)$ は不変で，定数だけ減る（引き算的）．数値：$\\frac{10\\ \\mathrm{nS}\\times17\\ \\mathrm{mV}}{500\\ \\mathrm{pF}\\times6\\ \\mathrm{mV}}=\\frac{170\\ \\mathrm{pA}}{3\\ \\mathrm{pC}}=56.7\\ \\mathrm{Hz}$．閾電流 $g_{\\rm tot}(V_\\theta-V_L)$ は $0.50\\to0.70\\ \\mathrm{nA}$（$+0.20\\ \\mathrm{nA}$）．膜時定数は $C/g_{\\rm tot}=20\\to14.3\\ \\mathrm{ms}$ に短縮するが，閾値上の大電流領域では頻度は $\\Delta V$ を充電する速さ $I/C$ で決まるため傾きが変わらない．\n\n(3) $f=\\left[\\frac{C}{g}\\ln\\frac{I-g(V_0-V_L)}{I-g(V_\\theta-V_L)}\\right]^{-1}$ に $g=25$ と $35\\ \\mathrm{nS}$ を入れる．\n$I=1.5\\ \\mathrm{nA}$：$g=25$：$\\ln\\frac{1.15}{1.0}$ から $357.8\\ \\mathrm{Hz}$；$g=35$：$\\tau=14.29\\ \\mathrm{ms}$，$\\ln\\frac{1.01}{0.80}$ から $300.3\\ \\mathrm{Hz}$．\n$I=2.5\\ \\mathrm{nA}$：$691.4\\to634.4\\ \\mathrm{Hz}$．減少量 $57.4$，$57.0\\ \\mathrm{Hz}$ はいずれも $56.7\\ \\mathrm{Hz}$ に近く，ほぼ平行移動（引き算的）であることが確かめられる．"
+   }
+  ],
+  "idea": {
+   "tex": "シャント抑制は膜コンダクタンスを増やすだけだが，LIFの大電流領域ではf–I曲線を平行移動させるだけで傾きを変えない（割り算的にならない）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "積分発火モデル",
+   "シャント抑制",
+   "シナプスコンダクタンス",
+   "f-I曲線"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-039",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 2,
+  "minutes": 30,
+  "theme": "発火率モデルの結合係数の符号",
+  "topic": "発火率モデルの結合係数の符号",
+  "statement": {
+   "tex": "積分発火ニューロンの網で，ニューロン $i$ の発火頻度を大電流の線形近似 $f_i=\\left[\\dfrac{I_{\\rm eff}-g_{\\rm tot}(V_{1/2}-V_L)}{C\\Delta V}\\right]_+$（$g_{\\rm tot}=g_L+\\sum_jg_{ij}$，$I_{\\rm eff}=\\sum_jg_{ij}(E_{ij}-V_L)$）で表す．シナプスコンダクタンスは $g_{ij}=\\alpha_{ij}x_j$ で，$x_j$ はシナプス前ニューロン $j$ の発火頻度を時定数 $\\tau$ で平滑化した量 $\\tau\\dot x_j+x_j=f_j$ に従う．$C=500\\ \\mathrm{pF}$，$\\Delta V=6\\ \\mathrm{mV}$，$g_L=25\\ \\mathrm{nS}$，$V_L=-74\\ \\mathrm{mV}$，$V_{1/2}=-57\\ \\mathrm{mV}$ とする．\n\\begin{enumerate}\n\\item $\\tau\\dot x_i+x_i=[b_i+\\sum_jW_{ij}x_j]_+$ の形を導き，$b_i$，$W_{ij}$ を求めよ．\n\\item $\\alpha_{ij}=0.020\\ \\mathrm{nS\\cdot s}$ のとき，$E_{ij}=0\\ \\mathrm{mV}$ のシナプスと $E_{ij}=-65\\ \\mathrm{mV}$ のシナプスの $W_{ij}$ を求め，後者の意外な性質を説明せよ．また $b_i$ を数値で求めよ．\n\\item 1個のニューロンが自分自身に $E=0\\ \\mathrm{mV}$ のシナプス（(2) の $W$）を持ち，外部入力で $b$ が $160\\ \\mathrm{Hz}$ 増えたとする．定常発火率 $x^*$ とその安定性，および摂動の緩和時間を $\\tau$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $b_i=-\\dfrac{g_L(V_{1/2}-V_L)}{C\\Delta V}$，$W_{ij}=\\dfrac{\\alpha_{ij}(E_{ij}-V_{1/2})}{C\\Delta V}$．　(2) $W=0.38$（$E=0$），$W\\approx-0.053$（$E=-65\\ \\mathrm{mV}$：脱分極性だが実効的に抑制）；$b\\approx-141.7\\ \\mathrm{Hz}$．　(3) $x^*=(b+160)/(1-W)\\approx29.6\\ \\mathrm{Hz}$，$W<1$ で安定，緩和時間 $\\tau/(1-W)\\approx1.61\\tau$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $I_{\\rm eff}-g_{\\rm tot}(V_{1/2}-V_L)=\\sum_jg_{ij}(E_{ij}-V_L)-g_L(V_{1/2}-V_L)-\\sum_jg_{ij}(V_{1/2}-V_L)=\\sum_jg_{ij}(E_{ij}-V_{1/2})-g_L(V_{1/2}-V_L)$．$g_{ij}=\\alpha_{ij}x_j$ を代入し，$x_i$ が $\\tau\\dot x_i+x_i=f_i$ に従うことから\n\\[ \\tau\\dot x_i+x_i=\\Bigl[b_i+\\sum_jW_{ij}x_j\\Bigr]_+,\\quad b_i=-\\frac{g_L(V_{1/2}-V_L)}{C\\Delta V},\\quad W_{ij}=\\frac{\\alpha_{ij}(E_{ij}-V_{1/2})}{C\\Delta V}. \\]\n結合の符号を決めるのは $E_{ij}-V_L$（静止電位との比較）ではなく $E_{ij}-V_{1/2}$（発火中の平均膜電位との比較）である．\n\n(2) $C\\Delta V=3.0\\ \\mathrm{pC}$．$E=0$：$W=\\frac{0.020\\ \\mathrm{nS\\,s}\\times57\\ \\mathrm{mV}}{3.0\\ \\mathrm{pC}}=\\frac{1.14\\ \\mathrm{pC}}{3.0\\ \\mathrm{pC}}=0.38$．\n$E=-65\\ \\mathrm{mV}$：$W=\\frac{0.020\\times(-8)}{3.0}=-0.053$．このシナプスは静止電位 $-74\\ \\mathrm{mV}$ より高い反転電位をもつので静止時には脱分極させるが，発火中の膜電位（$V_0$〜$V_\\theta$ の平均 $-57\\ \\mathrm{mV}$）より低いため，発火率を下げる（実効的に抑制性）．$V_L<E<V_{1/2}$ のシナプスはすべてこの性質をもつ．\n$b=-\\frac{25\\ \\mathrm{nS}\\times17\\ \\mathrm{mV}}{3.0\\ \\mathrm{pC}}=-\\frac{425\\ \\mathrm{pA}}{3.0\\ \\mathrm{pC}}=-141.7\\ \\mathrm{Hz}$（入力なしでは発火しない）．\n\n(3) $\\tau\\dot x+x=[b'+Wx]_+$，$b'=-141.7+160=18.3\\ \\mathrm{Hz}$．$x^*=b'/(1-W)=18.3/0.62=29.6\\ \\mathrm{Hz}$（$b'+Wx^*>0$ を満たす）．摂動 $\\delta$ は $\\tau\\dot\\delta=-(1-W)\\delta$ に従うので $W<1$ で安定，緩和時間 $\\tau/(1-W)=1.61\\tau$．自己興奮は定常率を $1/(1-W)$ 倍に増幅し，応答も同じ因子だけ遅くする（$W\\to1$ で積分器的になる）．"
+   }
+  ],
+  "idea": {
+   "tex": "LIF網から発火率モデルを導くと結合の符号は反転電位とV_{1/2}の大小で決まり，静止電位より上でもV_{1/2}より下のシナプスは抑制として働く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "発火率モデル",
+   "積分発火モデル",
+   "シナプス結合",
+   "反転電位",
+   "自己興奮"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-040",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 2,
+  "minutes": 30,
+  "theme": "線形分離可能性とパリティ",
+  "topic": "線形分離可能性とパリティ",
+  "statement": {
+   "tex": "入力 $X_1,\\dots,X_n\\in\\{0,1\\}$ に対し，単純パーセプトロンは $y=\\Theta(w_0+\\sum_i w_iX_i)$（$\\Theta(u)=1\\ (u>0)$，$0\\ (u\\le 0)$）を出力する．$n$ 入力のブール関数（$2^{2^n}$ 個ある）のうち，ある実数 $w_0,\\dots,w_n$ で実現できるものを「線形分離可能」とよぶ．\n\\begin{enumerate}\n\\item $n=2$ の 16 個のブール関数のうち線形分離可能なものの個数を求め，分離不可能なものをすべて挙げよ．\n\\item $n=3$ では線形分離可能な関数は 256 個中 104 個であることが知られている．3 入力パリティ（$X_1+X_2+X_3$ が奇数なら 1）が線形分離不可能であることを，連立不等式の矛盾として示せ．\n\\item 隠れ層の単位 $h_k=\\Theta\\!\\left(\\sum_i X_i-k+\\tfrac12\\right)$（$k=1,2,3$）を用いて，3 入力パリティを出力する 2 層ネットワーク（出力層も単純パーセプトロン）の重みとバイアスを 1 組与えよ．また，このネットワークは $n$ 入力パリティに一般化すると隠れ単位何個で済むか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 14 個．分離不可能なのは XOR と XNOR の 2 個．　(2) 証明（解説参照）．　(3) $y=\\Theta(h_1-h_2+h_3-\\tfrac12)$．一般に隠れ単位 $n$ 個（$y=\\Theta(\\sum_k(-1)^{k+1}h_k-\\tfrac12)$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 2 入力の関数 16 個のうち，定数 0,1（2 個），1 変数のみに依存する $X_1,\\bar X_1,X_2,\\bar X_2$（4 個），AND 型の 4 個（$X_1X_2$, $X_1\\bar X_2$, $\\bar X_1X_2$, $\\bar X_1\\bar X_2$），OR 型の 4 個はいずれも 1 本の直線で分けられる．計 14 個．残る XOR（$X_1\\oplus X_2$）と XNOR は，対角に位置する 2 点ずつを分けねばならず，(2) と同様の議論で不可能．\n\n(2) $u(X)=w_0+\\sum w_iX_i$ とおく．パリティが実現できたとすると，奇数個の 1 を持つ点で $u>0$，偶数個で $u\\le0$：\n\\[ w_0\\le0,\\quad w_0+w_i>0\\ (i=1,2,3),\\quad w_0+w_i+w_j\\le 0\\ (i<j),\\quad w_0+w_1+w_2+w_3>0. \\]\n$w_0+w_1>0$ と $w_0+w_2>0$ を足すと $2w_0+w_1+w_2>0$，一方 $w_0+w_1+w_2\\le 0$ と $w_0\\le0$ を足すと $2w_0+w_1+w_2\\le 0$．矛盾．よってパリティは線形分離不可能（この部分は 2 入力 XOR の矛盾と同じ構造である）．\n\n(3) $s=\\sum X_i\\in\\{0,1,2,3\\}$ とすると $h_k=1\\iff s\\ge k$．したがって $h_1-h_2+h_3$ は $s=0,1,2,3$ に対して $0,1,0,1$ を取り，これはパリティそのもの．出力層の重み $(1,-1,1)$，バイアス $-\\tfrac12$ で $y=\\Theta(h_1-h_2+h_3-\\tfrac12)$．\n一般の $n$ でも $h_k=\\Theta(s-k+\\tfrac12)$（$k=1,\\dots,n$）とおけば $\\sum_k(-1)^{k+1}h_k=s\\bmod 2$ なので，隠れ単位 $n$ 個で済む．$2^{n-1}$ 個の奇数点を個別に検出する素朴な構成（AND の OR）に比べ，入力の対称性（$s$ のみに依存）を使うことで指数的に節約できる．"
+   }
+  ],
+  "idea": {
+   "tex": "XOR の非分離性をパリティに一般化し，対称関数は和 s の閾値の交代和で n 個の隠れ単位で書けることを見る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "パーセプトロン",
+   "線形分離可能性",
+   "XOR",
+   "パリティ",
+   "多層ネットワーク"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-041",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 2,
+  "minutes": 30,
+  "theme": "非正規結合行列と過渡増幅",
+  "topic": "非正規結合行列と過渡増幅",
+  "statement": {
+   "tex": "2 個のニューロンの線形ネットワーク $\\tau\\dot{\\boldsymbol x}+\\boldsymbol x=\\boldsymbol b+W\\boldsymbol x$ を考える．結合行列を\n\\[ W=\\begin{pmatrix} 1/2 & 3\\\\ 0 & 0\\end{pmatrix} \\]\nとする（ニューロン 2 からニューロン 1 への一方向の強い結合と，ニューロン 1 の自己結合のみ）．\n\\begin{enumerate}\n\\item $W$ の固有値と，各固有モードの定常利得 $1/(1-\\lambda)$ を求めよ．また右固有ベクトル・左固有ベクトルを求め，それらが双直交することを確かめよ．\n\\item 定常応答 $\\boldsymbol x=(I-W)^{-1}\\boldsymbol b$ について，$|\\boldsymbol b|=1$ の入力に対する $|\\boldsymbol x|$ の最大値を求めよ．これは固有モード利得の最大値の何倍か．\n\\item (2) の最大を与える入力方向は，どちらの右固有ベクトルとも一致しない．その理由を，入力を右固有ベクトルで展開したときの係数の大きさの観点から説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\lambda=1/2$（利得 2，右 $(1,0)^T$，左 $(1,6)$），$\\lambda=0$（利得 1，右 $(-6,1)^T$，左 $(0,1)$）．　(2) $\\sqrt{(41+3\\sqrt{185})/2}\\approx6.40$，最大固有利得 2 の約 3.2 倍．　(3) 解説参照（右固有ベクトルが非直交なため展開係数が入力ノルムより大きくなる）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 上三角なので固有値は $1/2,\\ 0$．利得は $1/(1-1/2)=2$，$1/(1-0)=1$．右固有ベクトル：$\\lambda=1/2$ で $(1,0)^T$，$\\lambda=0$ で $W\\boldsymbol v=0$ より $(-6,1)^T$．左固有ベクトル $\\boldsymbol u^TW=\\lambda\\boldsymbol u^T$：$\\lambda=1/2$ で $(u_1/2,3u_1)=(u_1/2,u_2/2)$ から $(1,6)$，$\\lambda=0$ で $(0,1)$．$(1,6)\\cdot(-6,1)^T=0$，$(0,1)\\cdot(1,0)^T=0$ で双直交．\n\n(2) $M=(I-W)^{-1}=\\begin{pmatrix}1/2&-3\\\\0&1\\end{pmatrix}^{-1}=\\begin{pmatrix}2&6\\\\0&1\\end{pmatrix}$．$\\max_{|\\boldsymbol b|=1}|M\\boldsymbol b|$ は $M$ の最大特異値で，\n\\[ M^TM=\\begin{pmatrix}4&12\\\\12&37\\end{pmatrix},\\quad \\sigma^2=\\frac{41\\pm\\sqrt{41^2-4\\cdot4}}{2}=\\frac{41\\pm3\\sqrt{185}}{2}. \\]\nよって $\\sigma_{\\max}=\\sqrt{(41+3\\sqrt{185})/2}\\approx 6.395$．最大固有利得 2 の約 3.2 倍．\n\n(3) 右固有ベクトル $\\boldsymbol v_1=(1,0)^T$, $\\boldsymbol v_2=(-6,1)^T/\\sqrt{37}$ はほぼ平行（なす角の余弦 $6/\\sqrt{37}\\approx0.99$）．入力 $\\boldsymbol b=c_1\\boldsymbol v_1+c_2\\boldsymbol v_2$ の係数は左固有ベクトルとの内積 $c_i\\propto\\boldsymbol u_i\\cdot\\boldsymbol b$ で決まり，$\\boldsymbol b$ が $\\boldsymbol v_1,\\boldsymbol v_2$ に「ほぼ垂直」な方向（最大を与える方向 $\\approx(0.31,0.95)$）を向くと，$|c_1|,|c_2|$ は $|\\boldsymbol b|$ よりずっと大きく，互いに打ち消し合う大きな成分の組になる．それぞれに異なる利得 $2,1$ を掛けると打ち消しが崩れ，大きな出力が残る．対称（正規）行列なら固有ベクトルが直交し $|c_i|\\le|\\boldsymbol b|$ なので，応答の増幅率は最大固有利得を超えない．非正規な結合（一方向の結合）があると固有値だけでは増幅率が決まらない．"
+   }
+  ],
+  "idea": {
+   "tex": "非対称結合では右固有ベクトルが非直交になり，定常増幅率は固有値ではなく特異値で決まる（非正規増幅）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "線形ネットワーク",
+   "固有モード",
+   "左固有ベクトル",
+   "非正規行列",
+   "特異値"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-042",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 2,
+  "minutes": 25,
+  "theme": "赤血球数の保存量と遅延モデルの成長率",
+  "topic": "赤血球数の保存量と遅延モデルの成長率",
+  "statement": {
+   "tex": "1日ごとの循環赤血球数 $R_n$ と骨髄での新規生産数 $M_n$ が\n\\[ R_{n+1}=(1-f)R_n+M_n,\\qquad M_{n+1}=\\gamma fR_n \\]\nに従う（$0<f<1$ は1日に脾臓で除去される割合，$\\gamma$ は失われた1個あたりの生産数）．\n\\begin{enumerate}\n\\item $\\gamma=1$ のとき，ある線形結合 $pR_n+qM_n$ が保存されることを示し，$R_n$ の長時間後の値を $R_0,M_0,f$ で表せ．\n\\item $\\gamma=1+\\varepsilon$（$|\\varepsilon|\\ll1$）のとき，$R_n$ の1日あたりの成長率 $\\lambda_+-1$ を $\\varepsilon$ の1次まで求めよ．\n\\item 連続時間版 $\\dot R(t)=-fR(t)+\\gamma fR(t-T)$ で，$\\gamma=1+\\varepsilon$ のときの成長率 $\\sigma$（$R\\propto e^{\\sigma t}$）を $\\varepsilon$ の1次まで求め，$T=1$ 日で(2)と一致することを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R_n+M_n$ が保存，$R_\\infty=\\dfrac{R_0+M_0}{1+f}$　(2) $\\lambda_+-1\\simeq\\dfrac{f\\varepsilon}{1+f}$　(3) $\\sigma\\simeq\\dfrac{f\\varepsilon}{1+fT}$，$T=1$ で $\\dfrac{f\\varepsilon}{1+f}$ に一致"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $R_{n+1}+M_{n+1}=(1-f)R_n+M_n+fR_n=R_n+M_n$ で保存．（行列 $\\begin{pmatrix}1-f&1\\\\ f&0\\end{pmatrix}$ の固有値1の左固有ベクトルが $(1,1)$．）もう一つの固有値は $-f$ で $|{-f}|<1$ なので交互に符号を変えながら減衰し，定常状態 $M=fR$ に近づく．保存量から $R_\\infty(1+f)=R_0+M_0$，$R_\\infty=\\dfrac{R_0+M_0}{1+f}$．\n(2) 特性方程式 $\\lambda^2-(1-f)\\lambda-\\gamma f=0$．$\\lambda=1+\\delta$ を代入し1次まで：$1+2\\delta-(1-f)(1+\\delta)-(1+\\varepsilon)f\\simeq\\delta(1+f)-\\varepsilon f=0$，$\\delta=\\dfrac{f\\varepsilon}{1+f}$．\n(3) $R=e^{\\sigma t}$ を代入：$\\sigma=-f+\\gamma fe^{-\\sigma T}$．$\\sigma$ は小さいので $e^{-\\sigma T}\\simeq1-\\sigma T$：$\\sigma\\simeq-f+(1+\\varepsilon)f(1-\\sigma T)$，$\\sigma(1+fT)\\simeq\\varepsilon f$，\n\\[ \\sigma\\simeq\\frac{f\\varepsilon}{1+fT}. \\]\n$T=1$ 日で(2)と一致する．分母の $1+fT$ は，生産の遅れの間に「仕掛かり中」の細胞（$M$ に相当）にも増加分が配分されるため成長が遅くなることを表す．"
+   }
+  ],
+  "idea": {
+   "tex": "γ=1 の赤血球モデルは R+M（循環＋生産中）が保存され，最終値は初期の総量で決まる．γ≠1 の成長率は離散・遅延連続モデルで同じ形 fε/(1+fT) になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "赤血球",
+   "差分方程式",
+   "保存量",
+   "遅延微分方程式",
+   "成長率"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false
@@ -612,6 +2005,940 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-043",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 3,
+  "minutes": 35,
+  "theme": "平滑化した発火確率と刺激の相関の最適窓幅",
+  "topic": "平滑化した発火確率と刺激の相関の最適窓幅",
+  "statement": {
+   "tex": "刺激 $s_i$ は平均0・分散 $\\sigma^2$ の定常ガウス過程で，自己相関が $E[s_is_{i+k}]=\\sigma^2c^{|k|}$（$0<c<1$）であるとする．スパイク列 $x_i\\in\\{0,1\\}$ は，$s$ が与えられたもとで各ビン独立に確率 $p_i=\\bar p+as_i$ で発火する（$p_i$ が $[0,1]$ に収まる程度に $a\\sigma$ は小さいとする）．奇数 $W$ ビンの中心化移動平均 $\\hat p_i=\\frac1W\\sum_{|k|\\le h}x_{i+k}$（$h=(W-1)/2$）と $s_i$ の相関係数 $r(W)$ を考える．\n\\begin{enumerate}\n\\item $S_1(W)=\\sum_{|k|\\le h}c^{|k|}$，$S_2(W)=\\sum_{|k|,|l|\\le h}c^{|k-l|}$ を用いて $r(W)$ を表せ．\n\\item $W=1$ と $W\\to\\infty$ での $r$ の値（または振る舞い）を求め，$r(W)$ が有限の $W$ で最大になる理由を説明せよ．\n\\item $c=e^{-1/20}$，$\\bar p=0.05$，$a\\sigma=0.015$ のとき，$r(1),r(11),r(101),r(1001)$ を数値で求め，$r$ を最大にする（奇数の）$W$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $r(W)=\\dfrac{a\\sigma S_1/W}{\\sqrt{a^2\\sigma^2S_2/W^2+[\\bar p(1-\\bar p)-a^2\\sigma^2]/W}}$．\n(2) $r(1)=a\\sigma/\\sqrt{\\bar p(1-\\bar p)}$；$W\\to\\infty$ で $r\\propto W^{-1/2}\\to0$．\n(3) $r\\approx0.069,\\ 0.196,\\ 0.235,\\ 0.080$；最適 $W\\approx47$（$r_{\\max}\\approx0.263$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $E[x_i|s]=\\bar p+as_i$ より $\\mathrm{Cov}(x_j,s_i)=a\\sigma^2c^{|j-i|}$．よって $\\mathrm{Cov}(\\hat p_i,s_i)=a\\sigma^2S_1/W$．\n分散：$x_j=\\bar p+as_j+\\epsilon_j$ と書くと $\\epsilon_j$ は $s$ のもとで平均0，ビン間で無相関．$\\mathrm{Var}(x_j)=\\bar p(1-\\bar p)$（2値）なので $\\mathrm{Var}(\\epsilon_j)=\\bar p(1-\\bar p)-a^2\\sigma^2$．\n\\[ \\mathrm{Var}(\\hat p)=\\frac{a^2\\sigma^2S_2}{W^2}+\\frac{\\bar p(1-\\bar p)-a^2\\sigma^2}{W}. \\]\n$r=\\mathrm{Cov}/\\sqrt{\\sigma^2\\mathrm{Var}(\\hat p)}$ から与式．\n(2) $W=1$：$S_1=S_2=1$ で $r=a\\sigma/\\sqrt{\\bar p(1-\\bar p)}$（スパイク列そのもの，非常に小さい）．\n$W\\to\\infty$：$S_1\\to(1+c)/(1-c)$ と有限，$S_2\\approx W(1+c)/(1-c)$ なので分子 $\\propto1/W$，分母 $\\propto1/\\sqrt W$ で $r\\propto W^{-1/2}\\to0$．\n小さい $W$ では2値性による雑音（第2項）が支配的で，平滑化で雑音が減るほど $r$ は上がる．$W$ が相関時間 $1/(-\\ln c)$ を超えると，窓内で刺激自体が平均化されて信号が失われる．この両者の兼ね合いで最大が生じる．\n(3) $c=e^{-0.05}$，$\\bar p(1-\\bar p)=0.0475$．数値計算で $r(1)\\approx0.0688$，$r(11)\\approx0.196$，$r(101)\\approx0.235$，$r(1001)\\approx0.080$．$W$ を奇数で走査すると $W=47$ で最大 $r\\approx0.263$（相関時間 20 ビンの約2倍）．"
+   }
+  ],
+  "idea": {
+   "tex": "移動平均の窓幅は2値雑音の平均化と刺激の平均化の兼ね合いで決まり，刺激の相関時間程度で相関が最大になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "発火率推定",
+   "相関係数",
+   "移動平均",
+   "最適窓幅",
+   "線形モデル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-044",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 3,
+  "minutes": 30,
+  "theme": "周期スキップ発火の自己相関",
+  "topic": "周期スキップ発火の自己相関",
+  "statement": {
+   "tex": "周期 $T_0$ の搬送波に位相固定して発火するニューロンを考える．時間を幅 $T_0/K$ のビンに分け，各周期の決まった1ビンでのみ発火しうるとする．第 $j$ 周期に発火するかを $y_j\\in\\{0,1\\}$ とし，ビンごとのスパイク列 $x_i$ の自己相関 $R(k)=E[x_ix_{i+k}]$（$i$ についても平均）を考える．\n\\begin{enumerate}\n\\item $y_j$ が周期ごとに独立に確率 $q$ で1となるとき，すべての $k$ について $R(k)$ を求め，自己共分散 $R(k)-\\bar x^2$ が $k=mK$（$m\\ne0$）でもピークをもつことを示せ．\n\\item 発火した次の周期には決して発火せず，発火しなかった周期の次には確率 $u$ で発火するマルコフ過程とする．定常発火確率 $q$ と，$P(y_{j+m}=1|y_j=1)$ を $m,u$ で表せ．\n\\item $u=0.5$ のとき，$m=1,2,3,4$ に対する $R(mK)/R(0)$ を求め，(1) の場合と比べてどのような違いが自己相関に現れるか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R(0)=q/K$，$R(mK)=q^2/K\\ (m\\ne0)$，その他 $0$．自己共分散は $k=mK$ で $q^2/K-q^2/K^2$，それ以外 $-q^2/K^2$．\n(2) $q=\\dfrac{u}{1+u}$，$P=q+(1-q)(-u)^m$．\n(3) $0,\\ 0.5,\\ 0.25,\\ 0.375$（独立なら常に $q=1/3$）．第1ピークが消え，$q$ のまわりを振動しながら収束する．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\bar x=q/K$．$x_ix_{i+k}$ が1になりうるのは $i$ が発火ビンで $k$ が $K$ の倍数のときだけ．$R(0)=E[x_i^2]=q/K$．$k=mK$（$m\\ne0$）なら異なる周期の独立な発火で $R=\\frac1K q^2$．それ以外は $0$．自己共分散は $R-q^2/K^2$ なので，$k=mK$ で $q^2/K(1-1/K)>0$，その他で $-q^2/K^2$．周期ごとの発火が独立でも，位相固定により $T_0$ の倍数にピークの列が現れる．\n(2) 遷移行列（状態0：非発火，1：発火）は $P(0\\to1)=u$，$P(1\\to1)=0$．定常条件 $q=(1-q)u$ より $q=u/(1+u)$．遷移行列 $\\begin{pmatrix}1-u&u\\\\1&0\\end{pmatrix}$ の固有値は $1$ と $-u$．$P_m\\equiv P(y_{j+m}=1|y_j=1)$ は $P_m=q+C(-u)^m$ の形で，$P_0=1$ から $C=1-q$．よって $P_m=q+(1-q)(-u)^m$．（確認：$P_1=q-u(1-q)=0$．）\n(3) $u=0.5$：$q=1/3$．$R(mK)/R(0)=P_m=\\frac13+\\frac23(-0.5)^m$ で，$m=1,2,3,4$ に対し $0,\\ 0.5,\\ 0.25,\\ 0.375$．独立な場合は $R(mK)/R(0)=q=1/3$ で一定．マルコフの場合は第1ピーク（$T_0$）が消え，$2T_0$ のピークが高く，以降 $q$ に振動しつつ近づく．したがってピークの「存在」は位相固定を，ピークの「高さの $m$ 依存性」は周期間の相関（不応性）を表す．"
+   }
+  ],
+  "idea": {
+   "tex": "位相固定した発火の自己相関には周期の倍数のピークが並ぶ．ピークの高さの並びから周期間の相関（不応性）が読み取れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $q$：u/(1+u) ; $P$：q+(1-q)(-u)^m\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "自己相関",
+   "位相固定",
+   "マルコフ連鎖",
+   "不応期",
+   "スパイク列"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-045",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 3,
+  "minutes": 30,
+  "theme": "微分に反応するニューロンのスパイク誘発平均",
+  "topic": "微分に反応するニューロンのスパイク誘発平均",
+  "statement": {
+   "tex": "刺激 $s(t)$ は平均0の定常ガウス過程で，自己相関 $C(\\tau)=E[s(t)s(t+\\tau)]=\\sigma^2e^{-\\tau^2/2\\tau_c^2}$ をもつ．ニューロンは刺激の時間微分に反応し，瞬時発火率が $\\lambda(t)=\\lambda_0\\exp(\\beta\\dot s(t))$ のポアソン過程で発火する．\n\\begin{enumerate}\n\\item ガウス変数 $X,Y$ について $E[Xe^{\\beta Y}]/E[e^{\\beta Y}]=\\beta\\,\\mathrm{Cov}(X,Y)$（$E[X]=0$）を用いて，スパイク誘発平均 $A(\\tau)=E[s(t+\\tau)\\,|\\,t\\text{ にスパイク}]$ を求めよ．\n\\item $A(\\tau)$ の符号の $\\tau$ 依存性から，スパイク時刻の前後で刺激が平均的にどう変化しているかを述べ，$|A|$ が最大となる $\\tau$ を求めよ．\n\\item 平均発火率 $\\bar\\lambda$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $A(\\tau)=-\\beta C'(\\tau)=\\dfrac{\\beta\\sigma^2\\tau}{\\tau_c^2}e^{-\\tau^2/2\\tau_c^2}$．\n(2) スパイク前（$\\tau<0$）は負，後は正で，刺激は平均値を下から上へ横切る立ち上がりで発火する；$\\tau=\\pm\\tau_c$．\n(3) $\\bar\\lambda=\\lambda_0\\exp\\left(\\dfrac{\\beta^2\\sigma^2}{2\\tau_c^2}\\right)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) スパイク誘発平均は発火率で重みをつけた平均：$A(\\tau)=E[s(t+\\tau)\\lambda(t)]/E[\\lambda(t)]$．$X=s(t+\\tau)$，$Y=\\dot s(t)$ は結合ガウスなので $A=\\beta\\,\\mathrm{Cov}(s(t+\\tau),\\dot s(t))$．\n\\[ \\mathrm{Cov}(s(t+\\tau),\\dot s(t))=\\frac{\\partial}{\\partial u}C(t+\\tau-u)\\Big|_{u=t}=-C'(\\tau)=\\frac{\\sigma^2\\tau}{\\tau_c^2}e^{-\\tau^2/2\\tau_c^2}. \\]\nよって $A(\\tau)=\\beta\\sigma^2\\tau\\,e^{-\\tau^2/2\\tau_c^2}/\\tau_c^2$．\n(2) $\\beta>0$ なら $\\tau<0$ で $A<0$，$\\tau=0$ で $0$，$\\tau>0$ で $A>0$．スパイク時刻を中心に刺激が負から正へ増加している（平均値を上向きに横切る）．$\\frac{d}{d\\tau}[\\tau e^{-\\tau^2/2\\tau_c^2}]=(1-\\tau^2/\\tau_c^2)e^{-\\tau^2/2\\tau_c^2}=0$ より $\\tau=\\pm\\tau_c$，$|A|_{\\max}=\\beta\\sigma^2e^{-1/2}/\\tau_c$．\n注：スパイク誘発平均はフィルタ（ここでは微分）そのものではなく，フィルタと刺激の自己相関の畳み込みになっている．\n(3) $\\dot s$ はガウスで分散 $-C''(0)=\\sigma^2/\\tau_c^2$．$E[e^{\\beta Y}]=e^{\\beta^2\\mathrm{Var}(Y)/2}$ より $\\bar\\lambda=\\lambda_0\\exp(\\beta^2\\sigma^2/2\\tau_c^2)$．"
+   }
+  ],
+  "idea": {
+   "tex": "指数非線形とガウス刺激ではスパイク誘発平均が共分散で厳密に書け，微分に反応するニューロンは刺激の立ち上がりで発火する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "スパイク誘発平均",
+   "相互相関",
+   "LNPモデル",
+   "ガウス過程"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-046",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 3,
+  "minutes": 30,
+  "theme": "スパイク誘発平均とその限界",
+  "topic": "スパイク誘発平均とその限界",
+  "statement": {
+   "tex": "$n$ 次元の刺激ベクトル $\\boldsymbol{s}$ が各成分独立な正規分布 $N(0,\\sigma^2)$ に従い，ニューロンの発火率が $r=F(\\boldsymbol{k}\\cdot\\boldsymbol{s})$（$\\boldsymbol k\\neq0$ は受容野，$F\\ge0$）で与えられるとする．スパイク誘発平均を $\\mathrm{STA}=\\langle\\boldsymbol{s}\\,r\\rangle/\\langle r\\rangle$（$\\langle\\cdot\\rangle$ は刺激分布での平均）と定義する．\n\\begin{enumerate}\n\\item $F(z)=e^{z}$ のとき STA を求めよ．\n\\item $F(z)=\\max(z,0)$ のとき STA を求めよ．\n\\item $F(z)=z^2$ のとき STA が $\\boldsymbol 0$ になることを示し，代わりにスパイク誘発2次モーメント $C=\\langle\\boldsymbol s\\boldsymbol s^{\\mathsf T}r\\rangle/\\langle r\\rangle$ を計算せよ．$\\boldsymbol k$ 方向とそれに直交する方向の固有値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\sigma^2\\boldsymbol k$．　(2) $\\sigma\\sqrt{\\pi/2}\\,\\hat{\\boldsymbol k}$（$\\hat{\\boldsymbol k}=\\boldsymbol k/|\\boldsymbol k|$）．　(3) $C=\\sigma^2I+2\\sigma^2\\hat{\\boldsymbol k}\\hat{\\boldsymbol k}^{\\mathsf T}$；$\\hat{\\boldsymbol k}$ 方向 $3\\sigma^2$，直交方向 $\\sigma^2$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "ガウス変数に対するスタインの補題 $\\langle \\boldsymbol s\\,F(\\boldsymbol k\\cdot\\boldsymbol s)\\rangle=\\sigma^2\\boldsymbol k\\,\\langle F'(z)\\rangle$（$z=\\boldsymbol k\\cdot\\boldsymbol s\\sim N(0,\\sigma^2|\\boldsymbol k|^2)$）を用いる（部分積分 $\\int s_ie^{-s_i^2/2\\sigma^2}(\\cdots)ds_i=\\sigma^2\\int e^{-s_i^2/2\\sigma^2}\\partial_{s_i}(\\cdots)ds_i$ による）．\n\n(1) $F'=F$ なので $\\mathrm{STA}=\\sigma^2\\boldsymbol k\\langle e^z\\rangle/\\langle e^z\\rangle=\\sigma^2\\boldsymbol k$．非線形性が強くても STA は受容野に正確に比例する．\n\n(2) $F'(z)=\\Theta(z)$，$\\langle\\Theta\\rangle=1/2$，$\\langle\\max(z,0)\\rangle=\\frac{\\sigma|\\boldsymbol k|}{\\sqrt{2\\pi}}$．\n\\[ \\mathrm{STA}=\\frac{\\sigma^2\\boldsymbol k/2}{\\sigma|\\boldsymbol k|/\\sqrt{2\\pi}}=\\sigma\\sqrt{\\frac{\\pi}{2}}\\,\\hat{\\boldsymbol k}. \\]\n(3) $F'(z)=2z$，$\\langle z\\rangle=0$ より STA $=\\boldsymbol 0$．対称な非線形性では STA は受容野を検出できない．\n2次モーメントはイッサーリスの定理より\n\\[ \\langle s_is_j z^2\\rangle=\\sum_{a,b}k_ak_b\\langle s_is_js_as_b\\rangle=\\sigma^4\\left(\\delta_{ij}|\\boldsymbol k|^2+2k_ik_j\\right), \\]\n$\\langle r\\rangle=\\langle z^2\\rangle=\\sigma^2|\\boldsymbol k|^2$ なので $C=\\sigma^2I+2\\sigma^2\\hat{\\boldsymbol k}\\hat{\\boldsymbol k}^{\\mathsf T}$．固有値は $\\hat{\\boldsymbol k}$ 方向で $3\\sigma^2$，直交する $n-1$ 方向で $\\sigma^2$（刺激分散と同じ）．事前分布の共分散 $\\sigma^2I$ との差を対角化すれば受容野方向が得られる（スパイク誘発共分散解析）．"
+   }
+  ],
+  "idea": {
+   "tex": "ガウス白色刺激ではスタインの補題により STA $\\propto\\boldsymbol k\\langle F'\\rangle$ となり，偶関数型非線形では消えて2次の統計が必要になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "スパイク誘発平均",
+   "LNモデル",
+   "スタインの補題",
+   "スパイク誘発共分散"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-047",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 3,
+  "minutes": 35,
+  "theme": "マッチング学習則の平均場固定点",
+  "topic": "マッチング学習則の平均場固定点",
+  "statement": {
+   "tex": "2つの選択肢 A，B が離散変動間隔スケジュール（再装填確率 $P_A=0.1$，$P_B=0.2$）にある．選択確率 $p$ を一定に保ったときの1試行あたりの収入は\n\\[ H_A(p)=\\frac{p}{1+c_Ap},\\quad H_B(p)=\\frac{1-p}{1+c_B(1-p)},\\qquad c_X=\\frac{1}{P_X}-1 \\]\nである．動物は各選択肢の収入の推定値 $\\hat H_A,\\hat H_B$ を割引因子 $\\beta$（$1-\\beta\\ll1$）の指数移動平均で更新し，\n\\[ \\frac{p}{1-p}=\\left(\\frac{\\hat H_A}{\\hat H_B}\\right)^{\\gamma}\\qquad(\\gamma>0) \\]\nで選ぶとする．$\\beta\\to1$ の極限（推定値が定常収入に追従する平均場近似）で考える．\n\\begin{enumerate}\n\\item 総収入 $H_A+H_B$ を最大にする $p^*$ と最大値を求めよ．\n\\item $\\gamma=1$ の学習則の固定点が $p^*$ と一致することを示せ．\n\\item $\\gamma=1/2$（過小マッチング）のときの固定点 $p_\\gamma$ と総収入を求め，最大値からの損失を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p^*=\\frac{c_B}{c_A+c_B}=\\frac4{13}$，最大値 $\\frac{13}{49}\\approx0.2653$．　(2) 証明（解説参照）．　(3) $p_\\gamma=\\sqrt2-1\\approx0.414$，総収入 $\\frac{30-3\\sqrt2}{98}\\approx0.2628$，損失 $\\approx0.0025$（約0.9%）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\frac{dH_A}{dp}=\\frac{1}{(1+c_Ap)^2}$，$\\frac{dH_B}{dp}=-\\frac{1}{(1+c_B(1-p))^2}$．最大条件は $1+c_Ap=1+c_B(1-p)$，よって $p^*=\\frac{c_B}{c_A+c_B}$．$c_A=9$，$c_B=4$ で $p^*=4/13$．このとき $1+c_Ap^*=\\frac{49}{13}$ で\n\\[ H_A+H_B=\\frac{p^*+(1-p^*)}{49/13}=\\frac{13}{49}\\approx0.2653. \\]\n(2) 平均場では $\\hat H_X=H_X(p)$．$\\gamma=1$ の固定点は $\\frac{p}{1-p}=\\frac{H_A}{H_B}=\\frac{p\\,(1+c_B(1-p))}{(1-p)(1+c_Ap)}$，すなわち $1+c_Ap=1+c_B(1-p)$．これは(1)の最大条件と同じなので固定点は $p^*$ に一致する（2つの VI スケジュールではマッチングが最大化を実現する）．\n\n(3) オッズ $o=p/(1-p)$ とすると $\\frac{H_A}{H_B}=o\\,\\frac{1+4(1-p)}{1+9p}=o\\,\\frac{5-4p}{1+9p}$．固定点条件 $o=(H_A/H_B)^{1/2}$ は $o^2=o\\frac{5-4p}{1+9p}$，すなわち\n\\[ \\frac{p}{1-p}=\\frac{5-4p}{1+9p}\\ \\Rightarrow\\ p(1+9p)=(1-p)(5-4p)\\ \\Rightarrow\\ p^2+2p-1=0, \\]\n$p_\\gamma=\\sqrt2-1\\approx0.414$．総収入は\n\\[ \\frac{p_\\gamma}{1+9p_\\gamma}+\\frac{1-p_\\gamma}{5-4p_\\gamma}=\\frac{30-3\\sqrt2}{98}\\approx0.2628. \\]\n損失は $13/49-0.2628\\approx0.0025$（約0.9%）．過小マッチングにより豊かな選択肢 B を選ぶ頻度が下がる（$p_\\gamma>p^*$）が，収入曲線の最大付近は平坦なので損失は小さい．"
+   }
+  ],
+  "idea": {
+   "tex": "VI スケジュールの収入関数の形のため，マッチング固定点が自動的に総収入最大になり，ずれた学習則でも損失は2次でしか効かない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "マッチング則",
+   "強化学習",
+   "平均場近似",
+   "過小マッチング",
+   "並行VIスケジュール"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-048",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 3,
+  "minutes": 35,
+  "theme": "2次積分発火モデルの発火開始と双安定",
+  "topic": "2次積分発火モデルの発火開始と双安定",
+  "statement": {
+   "tex": "無次元化した2次積分発火モデル $\\frac{dV}{dt}=V^2+I$ を考える．$V$ が $+\\infty$ に達した時刻をスパイクとし，直ちに $V=V_r$ にリセットする．\n\\begin{enumerate}\n\\item $V_r<0$ とする．$I>0$ での周期 $T(I)$ を求め，$I\\to0^+$ で発火率が $\\nu\\simeq\\sqrt I/\\pi$ と振る舞う（発火を任意に低い頻度で始める）ことを示せ．\n\\item $V_r>0$ とする．$I=0$ での発火率を求めよ．また $-V_r^2<I<0$ では静止状態と反復発火が共存する（双安定）ことを示し，この範囲での周期を求めよ．\n\\item $V_r=1$，$I=-1/2$ のときの周期を数値で求めよ．$I\\to-V_r^2$ で周期はどう発散するか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T=\\frac{1}{\\sqrt I}\\left[\\frac\\pi2-\\arctan\\frac{V_r}{\\sqrt I}\\right]$，$I\\to0^+$ で $T\\simeq\\pi/\\sqrt I$．　(2) $\\nu(0)=V_r$；周期 $T=\\frac{1}{2\\sqrt{|I|}}\\ln\\frac{V_r+\\sqrt{|I|}}{V_r-\\sqrt{|I|}}$．　(3) $T=\\frac{1}{\\sqrt2}\\ln(3+2\\sqrt2)\\approx1.246$；$I\\to-V_r^2$ で対数発散．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $T=\\int_{V_r}^{\\infty}\\frac{dV}{V^2+I}=\\frac{1}{\\sqrt I}\\left[\\frac\\pi2-\\arctan\\frac{V_r}{\\sqrt I}\\right]$．$V_r<0$ では $I\\to0^+$ で $\\arctan(V_r/\\sqrt I)\\to-\\pi/2$ なので $T\\simeq\\pi/\\sqrt I$，$\\nu\\simeq\\sqrt I/\\pi\\to0$．$I=0$ で平衡点 $V=0$ が鞍点‐結節分岐で生まれ，ボトルネック通過時間が $\\pi/\\sqrt I$ で発散する（タイプIの発火開始）．\n\n(2) $I=0$ では $T=\\int_{V_r}^\\infty dV/V^2=1/V_r$，$\\nu=V_r>0$：発火率は有限値から始まる．\n$I<0$ では $V=-\\sqrt{|I|}$（安定）と $V=+\\sqrt{|I|}$（不安定）の平衡点がある．$V<\\sqrt{|I|}$ から出発すれば安定点に落ちて静止する．一方，リセット点が不安定点より上 $V_r>\\sqrt{|I|}$（すなわち $I>-V_r^2$）なら，スパイク後も $V$ は再び発散して反復発火が続く．よって $-V_r^2<I<0$ で双安定．周期は\n\\[ T=\\int_{V_r}^\\infty\\frac{dV}{V^2-|I|}=\\frac{1}{2\\sqrt{|I|}}\\ln\\frac{V_r+\\sqrt{|I|}}{V_r-\\sqrt{|I|}}. \\]\n(3) $\\sqrt{|I|}=1/\\sqrt2$：$T=\\frac{1}{\\sqrt2}\\ln\\frac{1+1/\\sqrt2}{1-1/\\sqrt2}=\\frac1{\\sqrt2}\\ln(3+2\\sqrt2)\\approx1.246$．\n$I\\to-V_r^2$ では $V_r-\\sqrt{|I|}\\to0$ で $T\\simeq\\frac{1}{2V_r}\\ln\\frac{2V_r}{V_r-\\sqrt{|I|}}$ と対数的に発散する（リセット軌道が鞍点に当たるホモクリニック分岐）．双安定域の下端では発火率は0に近づくが，対数的に急峻に落ちる．"
+   }
+  ],
+  "idea": {
+   "tex": "同じ2次モデルでも，リセットが鞍点の下か上かで発火開始がタイプI（√型）にも，有限頻度＋双安定にもなる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "2次積分発火モデル",
+   "鞍点結節分岐",
+   "f-I曲線",
+   "双安定性",
+   "ホモクリニック分岐"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-049",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 3,
+  "minutes": 30,
+  "theme": "閾値・潜時と強さ‐時間曲線",
+  "topic": "閾値・潜時と強さ‐時間曲線",
+  "statement": {
+   "tex": "無次元の膜電位モデル $\\frac{dV}{dt}=V^2-b^2+I(t)$（$b>0$）を考える．$I=0$ のとき静止電位は $V=-b$ で，$V\\to+\\infty$ をスパイクとみなす．\n\\begin{enumerate}\n\\item $I=0$ で初期電位 $V(0)=V_0$ を与える．スパイクが起こる $V_0$ の閾値と，$V_0>b$ でのスパイク潜時を求めよ．$V_0=1.1b$（$b=1$）の潜時を数値で示せ．\n\\item 静止状態から，振幅 $I_p>b^2$，幅 $\\Delta$ の矩形電流パルスを与える．スパイクを起こす最小幅 $\\Delta_{\\min}(I_p)$ を求めよ．$b=1$，$I_p=2$ の値も示せ．\n\\item $I_p\\to\\infty$ と $I_p\\to b^2$ での $\\Delta_{\\min}$ の振る舞いから，閾値電荷（chronaxie 側）と基電流（rheobase）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 閾値 $V_0=b$；潜時 $\\frac{1}{2b}\\ln\\frac{V_0+b}{V_0-b}$，$V_0=1.1$ で $\\frac12\\ln21\\approx1.522$．　(2) $\\Delta_{\\min}=\\frac{2}{\\omega}\\arctan\\frac{b}{\\omega}$（$\\omega=\\sqrt{I_p-b^2}$），$I_p=2$ で $\\pi/2$．　(3) 大振幅で $I_p\\Delta_{\\min}\\to2b$，$I_p\\to b^2$ で $\\Delta_{\\min}\\to\\infty$（基電流 $b^2$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $I=0$ の平衡点は $-b$（安定）と $+b$（不安定）．$V_0>b$ なら発散，$V_0<b$ なら静止へ戻るので閾値は不安定平衡点 $V_0=b$．潜時は\n\\[ t=\\int_{V_0}^\\infty\\frac{dV}{V^2-b^2}=\\frac{1}{2b}\\ln\\frac{V_0+b}{V_0-b}, \\]\n$V_0=1.1$，$b=1$ で $\\frac12\\ln21\\approx1.522$．閾値に近づくと潜時は対数的に発散する．\n\n(2) パルス中は $\\dot V=V^2+\\omega^2$ で，解は $V(t)=\\omega\\tan\\left(\\omega t-\\arctan\\frac{b}{\\omega}\\right)$（$V(0)=-b$）．パルス終了時に $V(\\Delta)>b$ であれば，その後 $I=0$ で発散する．$V(\\Delta)=b$ となる条件は $\\omega\\Delta-\\arctan\\frac b\\omega=\\arctan\\frac b\\omega$，よって\n\\[ \\Delta_{\\min}=\\frac{2}{\\omega}\\arctan\\frac{b}{\\omega}. \\]\n$b=1$，$I_p=2$ では $\\omega=1$，$\\Delta_{\\min}=2\\cdot\\frac{\\pi}{4}=\\frac\\pi2\\approx1.571$．\n\n(3) $I_p\\to\\infty$：$\\arctan(b/\\omega)\\approx b/\\omega$ より $\\Delta_{\\min}\\approx2b/\\omega^2\\approx2b/I_p$，電荷 $I_p\\Delta_{\\min}\\to2b$（短いパルスでは $V$ を $-b$ から $b$ まで $2b$ だけ持ち上げる電荷で決まる）．\n$I_p\\to b^2$：$\\omega\\to0$ で $\\arctan(b/\\omega)\\to\\pi/2$，$\\Delta_{\\min}\\simeq\\pi/\\omega\\to\\infty$．$I_p\\le b^2$ の一定電流では（鞍点‐結節分岐前なので）発火しないため，基電流は $b^2$．こうして双曲線的な強さ‐時間曲線が得られる．"
+   }
+  ],
+  "idea": {
+   "tex": "1次元興奮系では閾値は不安定平衡点そのもので，パルス刺激の閾値は電荷（短パルス）と基電流（長パルス）の2つの極限をもつ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "閾値",
+   "スパイク潜時",
+   "強さ時間曲線",
+   "基電流",
+   "電荷閾値"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-050",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 3,
+  "minutes": 35,
+  "theme": "遅い負帰還による抑制後リバウンド",
+  "topic": "遅い負帰還による抑制後リバウンド",
+  "statement": {
+   "tex": "膜電位 $v$（静止電位からのずれ）と遅い負帰還変数 $w$ をもつ線形モデル\n\\[ \\tau_m\\frac{dv}{dt}=-v-aw+\\frac{I}{g_L},\\qquad \\tau_w\\frac{dw}{dt}=v-w \\]\nを考える（$a=4$，$\\tau_w=10\\tau_m$）．$w$ は過分極で除去され脱分極で強まる外向き電流（または過分極で除去される内向き電流の不活性化）を表す．時間は $\\tau_m$ 単位で測る．\n\\begin{enumerate}\n\\item 一定の負電流 $I=-I_0$ を十分長く流したときの定常状態 $v_s=w_s$ を求めよ．\n\\item $t=0$ に電流を切った後の $v(t)$ を求めよ．\n\\item $v$ が最初に到達する最大値 $v_{\\max}$ を $|v_s|$ の倍数で求めよ．発火閾値が静止電位より $\\theta=10\\ \\mathrm{mV}$ 上にあるとき，リバウンド発火に必要な最小の過分極 $|v_s|$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $v_s=w_s=-\\frac{I_0}{g_L(1+a)}=-\\frac{I_0}{5g_L}$．　(2) $v(t)=v_se^{-\\alpha t}\\left(\\cos\\beta t-B\\sin\\beta t\\right)$，$\\alpha=0.55$，$\\beta=\\sqrt{0.1975}\\approx0.444$，$B=(1+a-\\alpha)/\\beta\\approx10.01$．　(3) $v_{\\max}\\approx2.41|v_s|$（$t\\approx1.75\\tau_m$）；最小過分極 $\\approx4.1\\ \\mathrm{mV}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 定常で $w=v$，$0=-v-av-I_0/g_L$ より $v_s=w_s=-\\frac{I_0}{g_L(1+a)}$．\n\n(2) $I=0$ で $\\dot{\\boldsymbol x}=M\\boldsymbol x$，$M=\\begin{pmatrix}-1&-4\\\\0.1&-0.1\\end{pmatrix}$．$\\mathrm{tr}M=-1.1$，$\\det M=0.5$ より固有値 $\\lambda=-0.55\\pm i\\sqrt{0.5-0.3025}=-\\alpha\\pm i\\beta$，$\\beta=\\sqrt{0.1975}\\approx0.4444$．$v=e^{-\\alpha t}(c_1\\cos\\beta t+c_2\\sin\\beta t)$ とおくと $c_1=v_s$，$\\dot v(0)=-v_s-aw_s=-(1+a)v_s=-\\alpha c_1+\\beta c_2$ より $c_2=-\\frac{(1+a-\\alpha)v_s}{\\beta}=-Bv_s$．\n\\[ v(t)=v_se^{-\\alpha t}(\\cos\\beta t-B\\sin\\beta t),\\quad B=\\frac{4.45}{0.4444}\\approx10.01. \\]\n(3) $\\dot v=0$：$\\frac{d}{dt}[e^{-\\alpha t}(\\cos\\beta t-B\\sin\\beta t)]=-e^{-\\alpha t}[(\\alpha+B\\beta)\\cos\\beta t+(\\beta-\\alpha B)\\sin\\beta t]=0$ より $\\tan\\beta t=\\frac{\\alpha+B\\beta}{\\alpha B-\\beta}$，最初の根は $t^*\\approx1.753$．代入して $v_{\\max}=|v_s|\\,e^{-\\alpha t^*}(B\\sin\\beta t^*-\\cos\\beta t^*)\\approx2.41|v_s|$．\n電流を切った瞬間，$v$ と $w$ はともに $v_s$ だが，過分極によって外向き電流 $aw$ が減っている（$w<0$）．$w$ は遅いので $v$ は回復した $w$ の効果が戻るまで静止電位を大きく越えてしまう．発火条件 $2.41|v_s|\\ge10\\ \\mathrm{mV}$ より $|v_s|\\ge4.1\\ \\mathrm{mV}$．"
+   }
+  ],
+  "idea": {
+   "tex": "過分極中に遅い負帰還（外向き電流の除去・内向き電流の不活性化解除）がたまり，解放直後の脱分極方向の駆動が閾値を越えるのが抑制後リバウンドの本質．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "抑制後リバウンド",
+   "線形化モデル",
+   "固有値",
+   "遅い負帰還",
+   "共鳴"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-051",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 3,
+  "minutes": 30,
+  "theme": "自己興奮による双安定と発火開始の型",
+  "topic": "自己興奮による双安定と発火開始の型",
+  "statement": {
+   "tex": "あるニューロンの定常 f-I 曲線を，$I<I_\\theta$ で $\\nu=0$，$I\\ge I_\\theta$ で $\\nu=\\nu_m+\\kappa(I-I_\\theta)$（$\\nu_m\\ge0$ は発火開始時の最小発火率）とする．遅い興奮性の自己結合（または持続性内向き電流）により，実効入力が $I+w\\nu$（$w>0$）になるとし，$\\kappa w<1$ とする．\n\\begin{enumerate}\n\\item 発火状態の発火率 $\\nu^*(I)$ を求めよ．\n\\item 静止状態（$\\nu=0$）と発火状態が共存する外部電流 $I$ の範囲を求めよ．$\\nu_m=0$ のとき双安定は起こるか．\n\\item $I_\\theta=100\\ \\mathrm{pA}$，$\\nu_m=20\\ \\mathrm{Hz}$，$\\kappa=0.1\\ \\mathrm{Hz/pA}$，$w=4\\ \\mathrm{pA/Hz}$ のとき，双安定の範囲と $I=90\\ \\mathrm{pA}$ での発火状態の発火率を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\nu^*=\\frac{\\nu_m+\\kappa(I-I_\\theta)}{1-\\kappa w}$．　(2) $I_\\theta-w\\nu_m\\le I<I_\\theta$；$\\nu_m=0$ では起こらない．　(3) $20\\ \\mathrm{pA}\\le I<100\\ \\mathrm{pA}$，$\\nu^*(90)=95/3\\approx31.7\\ \\mathrm{Hz}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 発火状態は $I+w\\nu\\ge I_\\theta$ で $\\nu=\\nu_m+\\kappa(I+w\\nu-I_\\theta)$ を満たす．解いて\n\\[ \\nu^*=\\frac{\\nu_m+\\kappa(I-I_\\theta)}{1-\\kappa w}. \\]\n$\\kappa w<1$ なので帰還を回る増幅率が1未満で，この状態は安定．\n\n(2) 静止状態は $I<I_\\theta$ で存在する（入力 $I+0<I_\\theta$）．発火状態は自己無撞着条件 $I+w\\nu^*\\ge I_\\theta$ が必要．等号の場合\n\\[ (I-I_\\theta)(1-\\kappa w)+w\\nu_m+w\\kappa(I-I_\\theta)=0\\Rightarrow I=I_\\theta-w\\nu_m. \\]\n（このとき $\\nu^*=\\nu_m$．）よって双安定は $I_\\theta-w\\nu_m\\le I<I_\\theta$，幅 $w\\nu_m$．$\\nu_m=0$（f-I 曲線が0から連続的に立ち上がるタイプI）では幅0で，$\\kappa w<1$ の範囲では双安定は起こらない．発火開始時の不連続（タイプII的）と正帰還の組み合わせが双安定を生む．\n\n(3) 下端 $100-4\\times20=20\\ \\mathrm{pA}$．範囲は $20\\le I<100\\ \\mathrm{pA}$（$I=0$ は含まれないので，電流0で双安定にするにはさらに強い帰還か大きな $\\nu_m$ が必要）．$I=90$：$\\nu^*=\\frac{20+0.1\\times(-10)}{1-0.4}=\\frac{19}{0.6}\\approx31.7\\ \\mathrm{Hz}$．\n一過性の脱分極パルスで発火状態へ，過分極パルスで静止状態へ切り替えられる．"
+   }
+  ],
+  "idea": {
+   "tex": "正帰還による双安定の幅は「帰還の強さ×発火開始時の最小発火率」で決まり，連続的に立ち上がる f-I 曲線では弱い帰還で双安定は起こらない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "双安定性",
+   "自己興奮",
+   "f-I曲線",
+   "持続活動",
+   "正帰還"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-052",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ホップフィールド模型の自己結合と容量",
+  "topic": "ホップフィールド模型の自己結合と容量",
+  "statement": {
+   "tex": "$N$ 個の $\\pm1$ ニューロンからなるホップフィールド網に，独立一様ランダムな $P$ 個のパターン $\\xi^\\mu\\in\\{\\pm1\\}^N$ をヘッブ則\n\\[ W_{ij}=\\frac1N\\sum_{\\mu=1}^P\\xi_i^\\mu\\xi_j^\\mu \\]\nで記憶させる．パターン $\\xi^\\nu$ を網に与えたとき，ニューロン $i$ の局所場 $h_i=\\sum_jW_{ij}\\xi_j^\\nu$ の符号が $\\xi_i^\\nu$ と食い違う確率を $P_{\\rm err}$ とする．$N,P\\gg1$，$\\alpha=P/N$ とし，クロストーク項はガウス分布で近似する．\n\\begin{enumerate}\n\\item 自己結合を除いた場合（$W_{ii}=0$）に $\\xi_i^\\nu h_i$ の平均と分散を求め，$P_{\\rm err}=0.01$ となる $\\alpha$ を求めよ．\n\\item 自己結合を残した場合（$W_{ii}=P/N$）に $\\xi_i^\\nu h_i$ の平均と分散を求め，$P_{\\rm err}=0.01$ を与える $\\alpha$ をすべて求めよ．\n\\item (2) の結果は自己結合によって「容量が増えた」ように見えるが，これが記憶網として見かけ倒しである理由を，$\\alpha$ が大きい側の解の意味とあわせて述べよ．\n\\end{enumerate}\n必要なら $\\Phi^{-1}(0.99)=2.326$（$\\Phi$ は標準正規分布の累積分布関数）を用いよ．"
+  },
+  "answer": {
+   "tex": "(1) 平均 $1$，分散 $\\approx\\alpha$；$P_{\\rm err}=\\Phi(-1/\\sqrt\\alpha)$ より $\\alpha=1/2.326^2\\approx0.185$．\n(2) 平均 $1+\\alpha$，分散 $\\approx\\alpha$；$(1+\\alpha)/\\sqrt\\alpha=2.326$ より $\\alpha\\approx0.324$ または $3.09$．\n(3) 自己結合は各ニューロンが現在の自分の状態を保持しようとする項で，記憶パターン以外の任意の状態も同じだけ安定化する．$\\alpha>3.09$ では誤り率がむしろ 0 に向かい，ほぼすべての状態が固定点になって想起（引き込み）機能が失われる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\xi_i^\\nu h_i=\\frac1N\\sum_{j\\ne i}\\sum_\\mu\\xi_i^\\nu\\xi_i^\\mu\\xi_j^\\mu\\xi_j^\\nu$．$\\mu=\\nu$ の項は $(N-1)/N\\approx1$．$\\mu\\ne\\nu$ の項は $\\frac1N\\sum_{j\\ne i}\\sum_{\\mu\\ne\\nu}(\\pm1)$ 型の独立な $\\pm1$ の和で，平均 $0$，分散 $(N-1)(P-1)/N^2\\approx\\alpha$．よって $\\xi_i^\\nu h_i\\sim\\mathcal N(1,\\alpha)$，\n\\[ P_{\\rm err}=\\Pr[\\xi_i^\\nu h_i<0]=\\Phi(-1/\\sqrt\\alpha). \\]\n$P_{\\rm err}=0.01$ は $1/\\sqrt\\alpha=2.326$，すなわち $\\alpha=0.185$．\n(2) $j=i$ の項が加わる：$\\frac1N\\sum_\\mu\\xi_i^\\nu\\xi_i^\\mu\\xi_i^\\mu\\xi_i^\\nu=P/N=\\alpha$（$\\mu=\\nu$ 分の $1/N$ は無視）．これはランダムでない正の定数なので，平均 $1+\\alpha$，分散は $\\alpha$ のまま．\n\\[ P_{\\rm err}=\\Phi\\!\\left(-\\frac{1+\\alpha}{\\sqrt\\alpha}\\right)=0.01\\iff \\frac{1+\\alpha}{\\sqrt\\alpha}=2.326\\iff\\alpha^2-3.411\\alpha+1=0, \\]\n\\[ \\alpha=\\frac{3.411\\mp\\sqrt{3.411^2-4}}{2}=0.324,\\ 3.09. \\]\n$(1+\\alpha)/\\sqrt\\alpha$ は $\\alpha=1$ で最小値 $2$ をとるので，$P_{\\rm err}$ は $\\alpha=1$ で最大値 $\\Phi(-2)\\approx0.023$ をとり，それより大きい $\\alpha$ では再び減少する．\n(3) 自己結合項 $\\alpha\\,s_i$ は，網の状態がどんなベクトル $s$ であっても $s_ih_i$ に $+\\alpha$ を加える．したがって記憶パターンだけでなくランダムな状態の安定性も同様に高まり，ノイズの入った入力から記憶へ引き込む能力（引き込み領域）が失われる．特に $\\alpha$ が大きい側の解 $\\alpha>3.09$ では自己結合が局所場を支配し，ほぼ任意の状態が固定点になる．これは「何でも覚えている」のではなく「何も変化しない」状態であり，(2) の見かけの容量増は記憶能力の向上ではない．"
+   }
+  ],
+  "idea": {
+   "tex": "ヘッブ則の自己結合は信号に定数 α を足すだけで雑音は変えず，誤り率が見かけ上下がるが，任意の状態を安定化して連想記憶を壊す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ホップフィールド模型",
+   "連想記憶",
+   "記憶容量",
+   "クロストーク",
+   "ヘッブ則"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-053",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 3,
+  "minutes": 30,
+  "theme": "スパース符号の共分散則と容量",
+  "topic": "スパース符号の共分散則と容量",
+  "statement": {
+   "tex": "$N$ 個の $\\{0,1\\}$ ニューロンに，各パターンでちょうど $Nf$ 個のニューロンが 1（他は 0）であるランダムなパターン $\\xi^\\mu$（$\\mu=1,\\dots,P$）を，共分散則\n\\[ W_{ij}=\\frac{1}{Nf(1-f)}\\sum_\\mu(\\xi_i^\\mu-f)(\\xi_j^\\mu-f)\\quad(i\\ne j),\\qquad W_{ii}=0 \\]\nで記憶させる．状態更新は $x_i\\leftarrow H\\bigl(\\sum_jW_{ij}x_j-\\theta\\bigr)$（$H$ は階段関数）とする．$N\\gg1$，$f\\ll1$ とする．\n\\begin{enumerate}\n\\item パターン $\\xi^\\nu$ を与えたときの局所場 $h_i=\\sum_jW_{ij}\\xi_j^\\nu$ を「信号 + クロストーク」に分け，クロストークの平均と分散を（$f\\ll1$ の主要項で）求めよ．\n\\item パターンが安定に保たれやすい一様なしきい値 $\\theta$ を求めよ．\n\\item 「本来 0 のニューロンが誤って 1 になる確率が $f$ に等しい」ことを許容限界とする．$z_f=\\Phi^{-1}(1-f)$ を用いて最大パターン数 $P_{\\max}$ を表し，$f=0.05$，$N=1000$ のときの値を求めよ．さらに $f\\to0$ の主要漸近形が $P_{\\max}\\simeq N/(8f|\\ln f|)$ となることを示せ．$\\Phi^{-1}(0.95)=1.645$ を用いてよい．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 信号 $\\xi_i^\\nu-f$，クロストークは平均 $0$，分散 $\\approx Pf/N$．\n(2) $\\theta\\approx\\tfrac12$（正確には $(1-2f)/2$）．\n(3) $P_{\\max}=\\dfrac{N}{4fz_f^2}$；$f=0.05,N=1000$ で $P_{\\max}\\approx1.8\\times10^3$．$z_f^2\\simeq2|\\ln f|$ より $P_{\\max}\\simeq N/(8f|\\ln f|)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $h_i=\\frac{1}{Nf(1-f)}\\sum_\\mu(\\xi_i^\\mu-f)\\sum_{j\\ne i}(\\xi_j^\\mu-f)\\xi_j^\\nu$．\n$\\mu=\\nu$：$\\sum_j(\\xi_j^\\nu-f)\\xi_j^\\nu=(1-f)\\cdot Nf$（活動数が $Nf$ に固定）なので，寄与は $\\xi_i^\\nu-f$（$O(1/N)$ を除く）．これが信号．\n$\\mu\\ne\\nu$：$C_{\\mu\\nu}=\\sum_j(\\xi_j^\\mu-f)\\xi_j^\\nu$ は，$\\xi^\\nu$ の活動ニューロン $Nf$ 個について $\\xi_j^\\mu-f$（平均 0，分散 $f(1-f)$）を足したものなので平均 0，分散 $\\approx Nf\\cdot f(1-f)$．これに独立な $(\\xi_i^\\mu-f)$（分散 $f(1-f)$）が掛かるので，1 パターンあたりの分散は\n\\[ \\frac{f(1-f)\\cdot Nf^2(1-f)}{N^2f^2(1-f)^2}=\\frac fN, \\]\n平均は 0．$P-1\\approx P$ 個の独立な寄与の和で，クロストークは平均 $0$，分散 $\\sigma^2=Pf/N$．\n(2) 信号は $\\xi_i^\\nu=1$ なら $1-f$，$0$ なら $-f$．雑音の分散は両者で等しいので，誤り確率の和を最小にするしきい値は中点 $\\theta=\\frac{(1-f)+(-f)}{2}=\\frac{1-2f}{2}\\approx\\frac12$．\n(3) 本来 0 のニューロンが誤って 1 になる確率は $\\Pr[-f+\\eta>\\theta]\\approx\\Phi\\bigl(-\\frac{1}{2\\sigma}\\bigr)$．これを $f$ とおくと $\\frac{1}{2\\sigma}=z_f$，$\\sigma^2=\\frac{Pf}{N}=\\frac{1}{4z_f^2}$ より\n\\[ P_{\\max}=\\frac{N}{4fz_f^2}. \\]\n$f=0.05$：$z_f=1.645$，$P_{\\max}=\\frac{1000}{4\\times0.05\\times2.706}\\approx1.85\\times10^3$（スパース符号ではパターン数が $N$ を超えうる）．\n$f\\to0$ では $1-\\Phi(z)\\simeq\\frac{e^{-z^2/2}}{z\\sqrt{2\\pi}}$ より $z_f^2=2|\\ln f|-\\ln(4\\pi|\\ln f|)+\\cdots\\simeq2|\\ln f|$．よって主要項は $P_{\\max}\\simeq\\frac{N}{8f|\\ln f|}$．ただし対数補正の収束は遅く，$f=0.05$ では漸近式は $0.83N$ と正確な値の半分以下になる．"
+   }
+  ],
+  "idea": {
+   "tex": "共分散則ではクロストーク分散が Pf/N と f に比例して小さくなるため，スパースな符号ほど多くのパターンを記憶でき，容量は 1/(f|ln f|) で増大する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連想記憶",
+   "スパース符号",
+   "共分散則",
+   "記憶容量",
+   "クロストーク"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-054",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 3,
+  "minutes": 35,
+  "theme": "非共分散ヘッブ則のバイアス雑音",
+  "topic": "非共分散ヘッブ則のバイアス雑音",
+  "statement": {
+   "tex": "$N$ 個の $\\{0,1\\}$ ニューロンに，各パターンでちょうど $Nf$ 個が 1 であるランダムなパターン $\\xi^\\mu$（$\\mu=1,\\dots,P$）を，次の規則で記憶させる：\n\\[ W_{ij}=\\frac{1}{Nf}\\sum_\\mu\\bigl(\\xi_i^\\mu\\xi_j^\\mu-f^2\\bigr)\\quad(i\\ne j),\\qquad W_{ii}=0. \\]\n$N\\gg1$，$f\\ll1$ とし，$O(1/N)$ の補正は無視してよい．\n\\begin{enumerate}\n\\item パターン $\\xi^\\nu$ を与えたときの局所場 $h_i=\\sum_jW_{ij}\\xi_j^\\nu$ を信号とクロストークに分け，クロストークが\n\\[ b_i=f\\sum_{\\mu\\ne\\nu}(\\xi_i^\\mu-f) \\]\nと平均 0 の残りの項の和になることを示し，それぞれの分散を求めよ．\n\\item 全ニューロンに一様なしきい値を用いるとき，クロストーク分散を許容値 $\\sigma_*^2$ 以下に抑えられる最大パターン数を求め，$N\\to\\infty$ でも容量が $N$ に比例して増えないことを示せ．\n\\item 各ニューロンが自分の過去の活動だけから計算できるしきい値の補正 $\\theta_i=\\theta+\\delta\\theta_i$ を選ぶと，容量の上限が (2) と比べて大きく改善されることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 信号 $\\approx\\xi_i^\\nu$；$\\mathrm{Var}\\,b_i\\approx Pf^3(1-f)$，残りの項の分散 $\\approx Pf/N$．\n(2) $P_{\\max}=\\sigma_*^2/(f/N+f^3(1-f))\\to\\sigma_*^2/f^3$（$N$ によらず頭打ち）．\n(3) $\\delta\\theta_i=f\\sum_\\mu(\\xi_i^\\mu-f)$（自分の発火回数 $n_i$ を用いて $f(n_i-Pf)$）とすれば $b_i$ が相殺され，残る分散は $Pf/N$ で $P_{\\max}\\simeq\\sigma_*^2N/f$ と $N$ に比例する．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $A=\\sum_j\\xi_j^\\nu=Nf$ を使う．\n\\[ h_i=\\frac1{Nf}\\sum_\\mu\\Bigl[\\xi_i^\\mu\\sum_j\\xi_j^\\mu\\xi_j^\\nu-f^2A\\Bigr]=\\frac1{Nf}\\sum_\\mu\\bigl[\\xi_i^\\mu C_{\\mu\\nu}-Nf^3\\bigr]. \\]\n$\\mu=\\nu$：$C_{\\nu\\nu}=Nf$ より $\\xi_i^\\nu-f^2\\approx\\xi_i^\\nu$（信号）．\n$\\mu\\ne\\nu$：重なり $C_{\\mu\\nu}=\\sum_j\\xi_j^\\mu\\xi_j^\\nu$ は平均 $Nf^2$，分散 $\\approx Nf^2(1-f)^2$．$C_{\\mu\\nu}=Nf^2+\\delta_{\\mu\\nu}$ と書くと\n\\[ \\frac{\\xi_i^\\mu(Nf^2+\\delta_{\\mu\\nu})-Nf^3}{Nf}=f(\\xi_i^\\mu-f)+\\frac{\\xi_i^\\mu\\delta_{\\mu\\nu}}{Nf}. \\]\n第 1 項を $\\mu\\ne\\nu$ で足したものが $b_i$ で，平均 0，分散 $(P-1)f^2\\cdot f(1-f)\\approx Pf^3(1-f)$．第 2 項は平均 0，1 パターンあたりの分散 $f\\cdot Nf^2(1-f)^2/(Nf)^2\\approx f/N$，合計 $Pf/N$．両者は無相関なので全分散は $P\\bigl(f/N+f^3(1-f)\\bigr)$．\n(2) $P\\bigl(f/N+f^3(1-f)\\bigr)\\le\\sigma_*^2$ より $P_{\\max}=\\sigma_*^2/(f/N+f^3(1-f))$．$N\\to\\infty$ で $P_{\\max}\\to\\sigma_*^2/(f^3(1-f))$ と $N$ によらない定数に頭打ちになる．原因は $b_i$ が $N$ で割られない「ニューロンごとのバイアス」であること：$-f^2$ の差し引きは平均だけを合わせ，ニューロン $i$ が過去に何回活動したか（$n_i=\\sum_\\mu\\xi_i^\\mu$）の揺らぎが局所場に $f$ 倍で直接入る．\n(3) $b_i$ はどのパターン $\\nu$ を想起するかにほとんどよらず（$\\mu=\\nu$ の 1 項 $f(\\xi_i^\\nu-f)=O(f)$ を除く），ニューロン $i$ 自身の活動履歴 $n_i$ だけで決まる．そこで\n\\[ \\theta_i=\\theta+f\\sum_\\mu(\\xi_i^\\mu-f)=\\theta+f(n_i-Pf) \\]\nとすれば $b_i$ は（$O(f)$ の 1 項を除いて）打ち消され，残るクロストーク分散は $Pf/N$ となる．よって $P_{\\max}\\simeq\\sigma_*^2N/f$ と $N$ に比例し，共分散則と同じ性能に戻る．$n_i$ は各ニューロンが局所的に記録できる量なので，これは恒常的なしきい値適応として生物学的にも実現可能な補正である．"
+   }
+  ],
+  "idea": {
+   "tex": "平均だけを差し引くヘッブ則ではニューロンごとの活動履歴の揺らぎが N によらないバイアス雑音を生み，容量が頭打ちになる．ニューロン固有のしきい値適応でこれを除ける．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連想記憶",
+   "スパース符号",
+   "ヘッブ則",
+   "しきい値適応",
+   "記憶容量"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-055",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 3,
+  "minutes": 25,
+  "theme": "シナプスあたりの記憶情報量の比較",
+  "topic": "シナプスあたりの記憶情報量の比較",
+  "statement": {
+   "tex": "$N$ ニューロンの全結合網（結合数 $N^2$ とみなす）に記憶できる情報量を，シナプス 1 個あたりのビット数 $I=\\dfrac{P\\,N\\,h(f)}{N^2}$ で比べる．ここで $P$ は記憶できるパターン数，$h(f)=-f\\log_2f-(1-f)\\log_2(1-f)$ は 1 ニューロンあたりのパターンのエントロピーである（$\\pm1$ パターンでは $f=1/2$，$h=1$）．\n\\begin{enumerate}\n\\item $\\pm1$ ニューロンのヘッブ型ホップフィールド網の容量を $P=0.138N$ として $I$ を求めよ．\n\\item スパースな $\\{0,1\\}$ パターンを共分散則で記憶する網の容量を $P=N/(2f|\\ln f|)$ とする．$f\\to0$ の極限での $I$ を求めよ．\n\\item 共分散でなく $W_{ij}\\propto\\sum_\\mu(\\xi_i^\\mu\\xi_j^\\mu-f^2)$ で記憶し，しきい値を全ニューロン共通にした網では，容量が $P\\simeq c/f^3$（$c$ は $N$ によらない定数）で頭打ちになる．この網の $I$ が $N\\to\\infty$ でどうなるかを答え，3 つの網を情報効率の観点で比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $I=0.138$ bit．\n(2) $I\\to\\dfrac{1}{2\\ln2}\\approx0.72$ bit．\n(3) $I\\simeq c\\,h(f)/(f^3N)\\to0$．効率は (2) スパース共分散則 $>$ (1) $\\pm1$ ホップフィールド $\\gg$ (3)．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $I=\\frac{0.138N\\cdot N\\cdot1}{N^2}=0.138$ bit/シナプス．\n(2) $I=\\frac{h(f)}{2f|\\ln f|}$．$f\\to0$ で $h(f)\\simeq f\\log_2(1/f)+f/\\ln2$（後者は $-(1-f)\\log_2(1-f)\\simeq f/\\ln2$ から）なので主要項は\n\\[ I\\simeq\\frac{f\\ln(1/f)/\\ln2}{2f\\ln(1/f)}=\\frac1{2\\ln2}\\approx0.721\\ \\text{bit}. \\]\nスパースにするとパターン 1 個の情報量 $Nh(f)$ は減るが，それ以上に記憶できるパターン数が増え，$\\pm1$ 網の約 5 倍の効率になる．\n(3) $P\\simeq c/f^3$ は $N$ によらないので $I=\\frac{(c/f^3)Nh(f)}{N^2}=\\frac{c\\,h(f)}{f^3N}\\to0$（$N\\to\\infty$）．結合数 $N^2$ は増えるのにパターン数が増えないので，シナプスあたりの情報量はゼロに落ちる．\n比較：スパース共分散則（$\\approx0.72$ bit）$>$ $\\pm1$ ホップフィールド（$0.138$ bit）$\\gg$ 平均だけを差し引く規則＋一様しきい値（$\\to0$）．共分散（平均を引いた活動同士の積）で学習するか，ニューロンごとのしきい値適応でバイアスを除くことが，大規模網で情報を効率よく蓄える鍵である．"
+   }
+  ],
+  "idea": {
+   "tex": "容量をシナプスあたりの情報量に換算すると，スパース共分散則は 1/(2 ln 2) bit に達し，±1 網より効率が高い一方，バイアス雑音のある規則は大規模網で効率ゼロになる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述\n(5) 記述\n(6) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連想記憶",
+   "情報量",
+   "スパース符号",
+   "記憶容量",
+   "エントロピー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-056",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 3,
+  "minutes": 35,
+  "theme": "側抑制鎖の安定性とインパルス応答",
+  "topic": "側抑制鎖の安定性とインパルス応答",
+  "statement": {
+   "tex": "ニューロン $i$ が両隣から強さ $\\beta>0$ の抑制を受ける線形ネットワーク\n\\[ \\tau\\dot x_i+x_i=b_i-\\beta(x_{i+1}+x_{i-1}) \\]\nを考える．\n\\begin{enumerate}\n\\item $N$ 個のニューロンを環状に並べる（$x_{N+1}\\equiv x_1$）．フーリエモードの固有値を求め，ネットワークが安定であるための $\\beta$ の上限 $\\beta_c(N)$ を，$N$ が偶数の場合と奇数の場合に分けて求めよ．$N=5$ での値は何か．\n\\item 無限鎖で $b_0=1$，他は $b_i=0$ のとき，定常解 $x_i=c\\gamma^{|i|}$（$|\\gamma|<1$）を求めよ．さらに $\\sum_i x_i$ を求め，それが一様入力に対する利得と一致することを示せ．\n\\item $\\beta=0.4$ のとき $x_0$，$x_1/x_0$，$\\sum_ix_i$ の値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 固有値 $\\lambda_k=-2\\beta\\cos(2\\pi k/N)$．$N$ 偶数: $\\beta_c=1/2$．$N$ 奇数: $\\beta_c=1/(2\\cos(\\pi/N))$．$N=5$ で $(\\sqrt5-1)/2\\approx0.618$．　(2) $\\gamma=(\\sqrt{1-4\\beta^2}-1)/(2\\beta)$，$c=1/\\sqrt{1-4\\beta^2}$，$\\sum x_i=1/(1+2\\beta)$．　(3) $x_0=5/3$，$x_1/x_0=-1/2$，$\\sum x_i=5/9$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $W_{ij}=-\\beta(\\delta_{j,i+1}+\\delta_{j,i-1})$ は循環行列で，$v_j=e^{2\\pi ikj/N}$ が固有ベクトル，固有値 $\\lambda_k=-\\beta(e^{2\\pi ik/N}+e^{-2\\pi ik/N})=-2\\beta\\cos(2\\pi k/N)$．安定条件は全モードで $1-\\lambda_k>0$，すなわち $1+2\\beta\\cos(2\\pi k/N)>0$．最も危険なのは $\\cos$ が最小のモード．$N$ 偶数なら $k=N/2$ で $\\cos=-1$ となり $\\beta<1/2$．$N$ 奇数なら $\\cos$ の最小は $k=(N\\pm1)/2$ での $-\\cos(\\pi/N)$ なので $\\beta<1/(2\\cos(\\pi/N))$．交互符号の「市松」モードが奇数環ではフラストレートして作れないため，抑制を強くできる．$N=5$：$\\cos(\\pi/5)=(1+\\sqrt5)/4$ より $\\beta_c=2/(1+\\sqrt5)=(\\sqrt5-1)/2\\approx0.618$．\n\n(2) $i\\ne0$ では $x_i+\\beta(x_{i+1}+x_{i-1})=0$．$x_i=c\\gamma^{|i|}$ を代入して $\\beta\\gamma^2+\\gamma+\\beta=0$，$|\\gamma|<1$ の根は $\\gamma=(\\sqrt{1-4\\beta^2}-1)/(2\\beta)$（$\\beta<1/2$）．$i=0$ では $c(1+2\\beta\\gamma)=1$．$1+2\\beta\\gamma=\\sqrt{1-4\\beta^2}$ より $c=1/\\sqrt{1-4\\beta^2}$．\n和は $\\sum_i x_i=c\\left(1+\\frac{2\\gamma}{1-\\gamma}\\right)=c\\frac{1+\\gamma}{1-\\gamma}$．一方，全式を $i$ について足すと $\\sum x_i+2\\beta\\sum x_i=\\sum b_i=1$ なので $\\sum x_i=1/(1+2\\beta)$（$k=0$ モードの利得）．直接計算でも一致する．\n\n(3) $\\beta=0.4$：$\\sqrt{1-0.64}=0.6$，$\\gamma=(0.6-1)/0.8=-1/2$，$x_0=c=1/0.6=5/3$，$x_1/x_0=-1/2$，$\\sum x_i=1/1.8=5/9$（検算：$\\frac53\\cdot\\frac{1/2}{3/2}=\\frac59$）．符号が交互になり，$x_{\\pm2}>0$ は脱抑制による．"
+   }
+  ],
+  "idea": {
+   "tex": "環の偶奇で最不安定モードが変わり（フラストレーション），インパルス応答の総和は一様モードの利得に等しい．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $\\gamma$：(sqrt(1-4β^2)-1)/(2β) ; $c$：1/sqrt(1-4β^2) ; $\\sum x_i$：1/(1+2β)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "側抑制",
+   "循環行列",
+   "フーリエモード",
+   "脱抑制",
+   "安定性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-057",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 3,
+  "minutes": 30,
+  "theme": "抑制性介在ニューロンと鞍点力学",
+  "topic": "抑制性介在ニューロンと鞍点力学",
+  "statement": {
+   "tex": "1 個の興奮性ニューロン $x$ と 1 個の抑制性ニューロン $y$ が\n\\[ \\dot x+x=[\\,b+\\alpha x-\\beta y\\,]_+,\\qquad \\tau\\dot y+y=\\beta x \\]\nに従う（$b>0$，$\\alpha>1$，$\\beta>0$）．\n\\begin{enumerate}\n\\item $S(x,y)=\\tfrac12(1-\\alpha)x^2-bx+\\beta xy-\\tfrac12y^2$ とおくと，$x>0$ の領域で $\\dot x=-\\partial S/\\partial x$，$\\tau\\dot y=\\partial S/\\partial y$ と書けることを示せ．また $V(x)=\\max_yS(x,y)$ を求め，$\\tau\\to0$ の極限の力学と比べよ．\n\\item $\\beta^2>\\alpha-1$ とする．$x>0$ の定常点を求め，その線形安定性を調べて，安定性が失われる臨界値 $\\tau_c$ と，そのときの振動の角振動数 $\\omega$ を求めよ．\n\\item $\\alpha=2$，$\\beta=2$，$b=1$ のとき，定常点，$\\tau_c$，$\\omega$ を求めよ．$\\tau>\\tau_c$ ではどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $V=\\tfrac12(1-\\alpha+\\beta^2)x^2-bx$；$\\tau\\to0$ で $\\dot x=-V'(x)$ の勾配降下．　(2) $x^*=b/(1-\\alpha+\\beta^2)$，$y^*=\\beta x^*$；$\\tau_c=1/(\\alpha-1)$，$\\omega=\\sqrt{(\\alpha-1)(1-\\alpha+\\beta^2)}$．　(3) $x^*=1/3$，$y^*=2/3$，$\\tau_c=1$，$\\omega=\\sqrt3$．$\\tau>1$ で定常点は不安定となり，整流で振幅が抑えられた持続振動（リミットサイクル）になる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\partial S/\\partial x=(1-\\alpha)x-b+\\beta y$ なので $-\\partial S/\\partial x=b+\\alpha x-\\beta y-x$．$x>0$ で整流が効かない領域では $\\dot x=b+\\alpha x-\\beta y-x$ と一致．$\\partial S/\\partial y=\\beta x-y=\\tau\\dot y$．$S$ は $y$ について上に凸で，$y=\\beta x$ で最大：$V(x)=\\tfrac12(1-\\alpha)x^2-bx+\\tfrac12\\beta^2x^2=\\tfrac12(1-\\alpha+\\beta^2)x^2-bx$．$\\tau\\to0$ では $y=\\beta x$ に即座に従い，$\\dot x=-V'(x)$ という $V$ の勾配降下になる．$1-\\alpha+\\beta^2>0$ なら $V$ は凸で唯一の最小に収束する．\n\n(2) 定常点：$y^*=\\beta x^*$，$(1-\\alpha)x^*+\\beta^2x^*=b$，$x^*=b/(1-\\alpha+\\beta^2)>0$．ヤコビ行列\n\\[ J=\\begin{pmatrix}\\alpha-1&-\\beta\\\\ \\beta/\\tau&-1/\\tau\\end{pmatrix},\\quad \\mathrm{tr}J=\\alpha-1-\\frac1\\tau,\\quad\\det J=\\frac{1-\\alpha+\\beta^2}{\\tau}>0. \\]\n$\\det>0$ なので安定性は $\\mathrm{tr}J<0\\iff\\tau<1/(\\alpha-1)$ で決まる．$\\tau_c=1/(\\alpha-1)$ で固有値が虚軸を横切る（ホップ分岐）．そのとき固有値 $\\pm i\\omega$，$\\omega^2=\\det J=(\\alpha-1)(1-\\alpha+\\beta^2)$．\n$x$ については $S$ を下げ，$y$ については $S$ を上げる鞍点探索は，$y$ の更新が遅いと $x$ の自己興奮（$S$ が $x$ について凹）を抑えきれず振動する．$V$ が凸でも $\\tau$ が大きいと鞍点に収束しない．\n\n(3) $1-\\alpha+\\beta^2=3$：$x^*=1/3$，$y^*=2/3$，$\\tau_c=1$，$\\omega=\\sqrt{1\\cdot3}=\\sqrt3$．$\\tau>1$ では定常点が不安定な渦状点となり，振動が成長して $x$ が 0 に触れると整流で抑えられ，有界な持続振動（リミットサイクル）に落ち着く．"
+   }
+  ],
+  "idea": {
+   "tex": "大域抑制を遅い介在ニューロンで実装すると鞍点（min-max）力学になり，抑制の時定数が臨界値を超えるとホップ分岐で振動する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "リャプノフ関数",
+   "鞍点",
+   "min-max",
+   "抑制性介在ニューロン",
+   "ホップ分岐"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-058",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 3,
+  "minutes": 35,
+  "theme": "適応つき相互抑制の緩和振動",
+  "topic": "適応つき相互抑制の緩和振動",
+  "statement": {
+   "tex": "2つのニューロン活動 $x_1,x_2\\ge 0$ と適応変数 $z_1,z_2$ が\n\\[ \\dot x_1+x_1=[\\,b-\\beta x_2-\\gamma z_1\\,]_+,\\quad \\dot x_2+x_2=[\\,b-\\beta x_1-\\gamma z_2\\,]_+, \\]\n\\[ \\tau\\dot z_1+z_1=x_1,\\quad \\tau\\dot z_2+z_2=x_2 \\]\nに従う（$[u]_+=\\max(u,0)$）．入力は対称 $b>0$，相互抑制 $\\beta>1$，適応の強さは $\\gamma=1$ とし，$\\tau\\gg 1$ の極限を考える．このとき系は「一方が勝ち他方が完全に抑制される」状態を交互に繰り返す．\n\\begin{enumerate}\n\\item $x_1$ が勝っている相（$x_2=0$）で $z_1,z_2$ が従う遅い方程式を書き，それぞれの緩和の時定数を求めよ．\n\\item この相が終わる（$x_2$ が立ち上がる）条件を $z_1,z_2$ で表せ．\n\\item 振動の周期 $T$ を $\\tau,\\beta$ で表し，振動が起こる $\\beta$ の範囲を求めよ．また $\\beta=1.5$ のとき $T/\\tau$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\tau\\dot z_1=b-2z_1$（時定数 $\\tau/2$，$z_1\\to b/2$），$\\tau\\dot z_2=-z_2$（時定数 $\\tau$）．\n(2) $b-\\beta(b-z_1)-z_2=0$．\n(3) $T=2\\tau\\ln(1/u)$，$u=\\dfrac{1-\\beta+\\sqrt{-7\\beta^2+18\\beta-7}}{2(2\\beta-1)}$．振動は $1<\\beta<2$．$\\beta=1.5$ で $T/\\tau\\approx1.881$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $\\tau\\gg1$ なので $x$ は $z$ を固定した速い方程式の安定解に即座に追従する．$x_1$ が勝ち $x_2=0$ の相では $x_1=b-z_1$（$>0$）．したがって\n\\[ \\tau\\dot z_1=x_1-z_1=b-2z_1,\\qquad \\tau\\dot z_2=-z_2 . \\]\n$z_1$ は時定数 $\\tau/(1+\\gamma)=\\tau/2$ で $z^*=b/2$ へ，$z_2$ は時定数 $\\tau$ で $0$ へ緩和する．（勝者の適応変数の時定数が $\\tau$ でなく $\\tau/(1+\\gamma)$ になるのは，$x_1$ 自身が $z_1$ に負帰還されているためである．）\n\n\\textbf{(2)} $x_2=0$ が速い方程式の解であり続ける条件は $b-\\beta x_1-z_2\\le0$．これが破れる瞬間\n\\[ b-\\beta(b-z_1)-z_2=0\\iff \\beta z_1-z_2=(\\beta-1)b \\]\nで $x_2$ が立ち上がり，相互抑制の正帰還で一気に勝者が入れ替わる．（入れ替わり直後，$x_1$ への入力は $b-z_1-\\beta(b-z_2)=-(1+\\beta)(z_1-z_2)<0$ となり，確かに $x_1$ は完全抑制される．）\n\n\\textbf{(3)} 対称な周期解を考える．相の開始時に勝者の $z$ を $L$，敗者の $z$ を $H$ とすると，相の終わりには値が入れ替わって勝者が $H$，敗者が $L$ になる．相の長さを $s\\tau$，$u=e^{-s}$ とおくと\n\\[ Hu=L,\\qquad \\tfrac b2+(L-\\tfrac b2)u^2=H . \\]\nこれより $H=\\dfrac{b}{2}\\dfrac{1-u^2}{1-u^3}$．切替条件 $\\beta H-L=(\\beta-1)b$，すなわち $H(\\beta-u)=(\\beta-1)b$ に代入して $1-u$ で割ると\n\\[ (1+u)(\\beta-u)=2(\\beta-1)(1+u+u^2)\\iff (2\\beta-1)u^2+(\\beta-1)u+(\\beta-2)=0 . \\]\n正の根は\n\\[ u=\\frac{1-\\beta+\\sqrt{-7\\beta^2+18\\beta-7}}{2(2\\beta-1)} . \\]\n$0<u<1$ となるのは $1<\\beta<2$（$\\beta\\to2$ で $u\\to0$，$T\\to\\infty$：勝者が永久に勝つ．$\\beta\\ge 2=1+\\gamma$ では勝者の定常値 $b/2$ でも敗者を抑えられる）．周期は2相分で\n\\[ T=2\\tau\\ln\\frac1u . \\]\n$\\beta=1.5$：$u=(-0.5+\\sqrt{4.25})/4=0.3904$，$T/\\tau=2\\times0.9406\\approx1.881$．"
+   }
+  ],
+  "idea": {
+   "tex": "勝者側の適応は自己負帰還で時定数が τ/(1+γ) に短縮されることに気づけば，周期が二次方程式の根で閉じた形に求まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "相互抑制",
+   "適応",
+   "緩和振動",
+   "両眼視野闘争",
+   "スローファスト"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-059",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 3,
+  "minutes": 35,
+  "theme": "スパース符号の信号雑音比と容量",
+  "topic": "スパース符号の信号雑音比と容量",
+  "statement": {
+   "tex": "$N$ 個の $0/1$ ユニットに，各成分が独立に確率 $f$ で $1$ となる $P$ 個のランダムパターン $\\xi^\\mu\\in\\{0,1\\}^N$ を共分散則\n\\[ W_{ij}=\\frac{1}{Nf(1-f)}\\sum_{\\mu=1}^P(\\xi_i^\\mu-f)(\\xi_j^\\mu-f)\\quad(i\\ne j),\\qquad W_{ii}=0 \\]\nで記憶させる．状態をパターン $\\xi^\\nu$ に置いたときの局所場 $h_i=\\sum_jW_{ij}\\xi_j^\\nu$ を閾値 $\\theta$ と比べ，$h_i>\\theta$ なら $1$ とする．$N,P\\to\\infty$，$\\alpha=P/N$ 一定とし，クロストークはガウス分布で近似する．\n\\begin{enumerate}\n\\item $h_i$ を信号項とクロストーク項に分け，信号項と，クロストークの分散 $\\sigma^2$ を $\\alpha,f$ で表せ．\n\\item $\\theta=\\frac12-f$ とするとき，1ビットあたりの誤り率が $0.01$ 以下となる最大の $\\alpha$ を $f$ で表し，$f=0.05$ での値を求めよ．$\\pm1$ ユニットのヘッブ則（信号 $1$，雑音分散 $\\alpha$）で同じ基準を用いた場合の値と比べ，スパース符号が有利になる $f$ の範囲を答えよ．（標準正規分布の上側 $1\\%$ 点を $z=2.326$ とせよ．）\n\\item パターン全体の平均誤り率を最小にする閾値 $\\theta^*$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 信号 $\\xi_i^\\nu-f$，$\\sigma^2=\\alpha f$．\n(2) $\\alpha_{\\max}=\\dfrac{1}{4fz^2}$，$f=0.05$ で $\\approx0.924$．$\\pm1$ では $1/z^2\\approx0.185$．比は $1/(4f)$ なので $f<1/4$ で有利．\n(3) $\\theta^*=\\tfrac12-f+\\alpha f\\ln\\dfrac{1-f}{f}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $\\mu=\\nu$ の項は，$(\\xi_j^\\nu)^2=\\xi_j^\\nu$ と大数の法則 $\\sum_j(\\xi_j^\\nu-f)\\xi_j^\\nu\\simeq Nf(1-f)$ により\n\\[ \\frac{(\\xi_i^\\nu-f)}{Nf(1-f)}\\sum_j(\\xi_j^\\nu-f)\\xi_j^\\nu\\simeq\\xi_i^\\nu-f . \\]\nこれが信号（$\\xi_i^\\nu=1$ なら $1-f$，$0$ なら $-f$）．$\\mu\\ne\\nu$ の項 $C_i$ がクロストークで，$\\xi^\\mu$ と $\\xi^\\nu$ の独立性から平均 $0$．1つの $\\mu$ について $\\operatorname{Var}(\\xi_i^\\mu-f)=f(1-f)$，$\\xi^\\nu$ の活性な約 $Nf$ 個の $j$ にわたる和 $\\sum_j(\\xi_j^\\mu-f)\\xi_j^\\nu$ の分散は $Nf\\cdot f(1-f)$．よって1項の分散は\n\\[ \\frac{f(1-f)\\cdot Nf^2(1-f)}{N^2f^2(1-f)^2}=\\frac fN, \\]\n$P-1\\simeq P$ 項の和で $\\sigma^2=Pf/N=\\alpha f$．\n\n\\textbf{(2)} $\\theta=\\frac12-f$ は2つの信号値 $-f,\\,1-f$ の中点で，どちらのビットも距離 $\\frac12$ だけ離れている．誤り率は $Q\\big(\\frac{1}{2\\sigma}\\big)$（$Q$ は標準正規の上側確率）．$Q\\le0.01\\iff \\frac{1}{2\\sigma}\\ge z$，すなわち\n\\[ \\alpha f\\le\\frac{1}{4z^2}\\ \\Rightarrow\\ \\alpha_{\\max}=\\frac{1}{4fz^2}. \\]\n$f=0.05$：$\\alpha_{\\max}=1/(0.2\\times5.411)\\approx0.924$．$\\pm1$ 模型では信号 $1$，閾値 $0$ で $Q(1/\\sqrt\\alpha)\\le0.01$ より $\\alpha_{\\max}=1/z^2\\approx0.185$．比は $1/(4f)$ で，$f<1/4$ ならスパース符号の容量が大きい（$f=0.05$ でちょうど5倍）．\n\n\\textbf{(3)} 平均誤り率 $\\varepsilon(\\theta)=(1-f)\\,Q\\!\\big(\\frac{\\theta+f}{\\sigma}\\big)+f\\,Q\\!\\big(\\frac{1-f-\\theta}{\\sigma}\\big)$．$\\varepsilon'(\\theta)=0$ より\n\\[ (1-f)\\,e^{-(\\theta+f)^2/2\\sigma^2}=f\\,e^{-(1-f-\\theta)^2/2\\sigma^2}\n\\iff \\frac{(\\theta+f)^2-(1-f-\\theta)^2}{2\\sigma^2}=\\ln\\frac{1-f}{f}. \\]\n左辺の分子は $(2\\theta+2f-1)\\cdot1$ なので\n\\[ \\theta^*=\\frac12-f+\\sigma^2\\ln\\frac{1-f}{f}=\\frac12-f+\\alpha f\\ln\\frac{1-f}{f}. \\]\n$0$ ビットの方が多いので，閾値は中点より上にずらすのが最適である．"
+   }
+  ],
+  "idea": {
+   "tex": "共分散則のクロストーク分散が αf と f に比例して小さくなるため，スパース符号では容量が 1/f に比例して増える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Hopfield模型",
+   "スパース符号",
+   "記憶容量",
+   "信号雑音比",
+   "共分散則"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-04-060",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-108",
+  "level": 3,
+  "minutes": 35,
+  "theme": "二重リング積分器のバンプ移動速度",
+  "topic": "二重リング積分器のバンプ移動速度",
+  "statement": {
+   "tex": "$N$ 個ずつのユニットからなる2つのリング（右 $x^r$，左 $x^l$）を考える．$\\theta_i=2\\pi i/N$ とし，結合を\n\\[ (W_r)_{ij}=J\\cos(\\theta_i-\\theta_j-\\phi),\\qquad (W_l)_{ij}=J\\cos(\\theta_i-\\theta_j+\\phi)\\quad(0<\\phi<\\pi/2) \\]\nとする．全ユニットは線形領域にあり，右リングのゲインを $g_r$，左リングのゲインを $g_l$ として\n\\[ \\tau\\dot x^r=-x^r+g_r(W_rx^r+W_lx^l)+c_r,\\qquad \\tau\\dot x^l=-x^l+g_l(W_rx^r+W_lx^l)+c_l \\]\nに従う（$c_r,c_l$ は一様な定数入力）．活動の第1フーリエ成分 $A_{r,l}=\\sum_jx^{r,l}_je^{-i\\theta_j}$ に着目し，$\\kappa=NJ$ とおく．\n\\begin{enumerate}\n\\item $A_r,A_l$ の従う線形方程式を導き，その固有値を求めよ．\n\\item バンプが減衰も増大もしない（周辺安定）条件を求めよ．\n\\item (2)の条件のもと $g_r=g(1-\\varepsilon)$，$g_l=g(1+\\varepsilon)$ とする．バンプ中心 $\\Theta=\\arg\\sum_j(x^r_j+x^l_j)e^{i\\theta_j}$ の角速度 $\\dot\\Theta$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\tau\\dot{\\boldsymbol A}=(-1+M)\\boldsymbol A$，$M=\\frac\\kappa2\\begin{pmatrix}g_re^{-i\\phi}&g_re^{i\\phi}\\\\ g_le^{-i\\phi}&g_le^{i\\phi}\\end{pmatrix}$．固有値 $-1$ と $\\lambda=-1+\\frac\\kappa2\\big[(g_r+g_l)\\cos\\phi+i(g_l-g_r)\\sin\\phi\\big]$（単位 $1/\\tau$）．\n(2) $\\frac\\kappa2(g_r+g_l)\\cos\\phi=1$．\n(3) $\\dot\\Theta=-\\dfrac{\\varepsilon\\tan\\phi}{\\tau}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $\\sum_j\\cos(\\theta_i-\\theta_j-\\phi)x_j=\\mathrm{Re}\\big(e^{i\\theta_i}e^{-i\\phi}A\\big)$．これに $e^{-i\\theta_i}$ を掛けて $i$ で和をとると，$\\sum_ie^{-i\\theta_i}\\mathrm{Re}(e^{i\\theta_i}c)=\\frac N2c$ より $\\frac N2e^{-i\\phi}A$．一様入力 $c_{r,l}$ は第1成分に寄与しない．よって\n\\[ \\tau\\dot A_r=-A_r+\\tfrac\\kappa2g_r\\big(e^{-i\\phi}A_r+e^{i\\phi}A_l\\big),\\quad\n\\tau\\dot A_l=-A_l+\\tfrac\\kappa2g_l\\big(e^{-i\\phi}A_r+e^{i\\phi}A_l\\big). \\]\n係数行列 $M=\\frac\\kappa2\\begin{pmatrix}g_re^{-i\\phi}&g_re^{i\\phi}\\\\ g_le^{-i\\phi}&g_le^{i\\phi}\\end{pmatrix}$ は階数1なので固有値は $0$ と $\\mathrm{tr}M$．したがって $\\tau\\dot{\\boldsymbol A}=(-1+M)\\boldsymbol A$ の固有値は\n\\[ -1,\\qquad \\lambda=-1+\\frac\\kappa2\\big[(g_r+g_l)\\cos\\phi+i(g_l-g_r)\\sin\\phi\\big]. \\]\n\n\\textbf{(2)} モード $\\propto e^{\\lambda t/\\tau}$ の振幅が一定であるには $\\mathrm{Re}\\lambda=0$：\n\\[ \\frac\\kappa2(g_r+g_l)\\cos\\phi=1 . \\]\n$g_r=g_l=g$ なら $\\kappa g\\cos\\phi=1$ で，このとき $\\mathrm{Im}\\lambda=0$ となり，バンプは任意の位置で静止する（連続アトラクタ）．\n\n\\textbf{(3)} $g_r+g_l=2g$ なので(2)は $\\kappa g\\cos\\phi=1$．$\\mathrm{Im}\\lambda=\\frac\\kappa2\\cdot2\\varepsilon g\\sin\\phi=\\varepsilon\\tan\\phi$．$A\\propto e^{i\\varepsilon\\tan\\phi\\,t/\\tau}$ で，バンプ中心が $\\Theta$ のとき $A\\propto e^{-i\\Theta}$ だから\n\\[ \\dot\\Theta=-\\frac{\\varepsilon\\tan\\phi}{\\tau}. \\]\n速度は入力差によるゲイン差 $\\varepsilon$ に比例し（積分器），比例係数は結合のずれ角 $\\phi$ で $\\tan\\phi$ と決まる．$\\varepsilon$ の符号を反転すると逆向きに動く．"
+   }
+  ],
+  "idea": {
+   "tex": "二つのリングの結合を逆向きにずらすと，第1フーリエモードの行列が階数1になり，ゲイン差が固有値の虚部すなわちバンプ速度に直結する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "リングアトラクタ",
+   "神経積分器",
+   "頭方向細胞",
+   "フーリエモード",
+   "連続アトラクタ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false

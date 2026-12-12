@@ -359,6 +359,212 @@
   }
  },
  {
+  "id": "EX-04-023",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-51",
+  "level": 1,
+  "minutes": 15,
+  "theme": "サイコロの和と最大値の分布",
+  "topic": "サイコロの和と最大値の分布",
+  "statement": {
+   "tex": "$n$ 面の公正なサイコロ（出目 $1,2,\\dots,n$ が等確率）を考える．\n\\begin{enumerate}\n\\item 1 個を振ったときの出目 $s$ の期待値 $\\langle s\\rangle$ と標準偏差 $\\Delta s$ を $n$ で表せ．$N$ 個を振った出目の和 $S$ の $\\langle S\\rangle$ と $\\Delta S$ を求めよ．\n\\item 2 個を振ったときの出目の大きい方 $M=\\max(s_1,s_2)$ の確率分布 $P(M=j)$ を求め，$\\langle M\\rangle$ を $n$ で表せ．\n\\item $n=12$ のとき，2 個の和 $S$ と最大値 $M$ のそれぞれについて期待値と標準偏差を数値で求めよ．（$M$ の分散は $\\dfrac{(n^2-1)(2n^2+1)}{36n^2}$ を用いてよいが，$n=12$ で直接計算して確かめよ．）\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\langle s\\rangle=\\frac{n+1}{2}$，$\\Delta s=\\sqrt{\\frac{n^2-1}{12}}$；$\\langle S\\rangle=\\frac{N(n+1)}{2}$，$\\Delta S=\\sqrt{\\frac{N(n^2-1)}{12}}$　(2) $P(M=j)=\\frac{2j-1}{n^2}$，$\\langle M\\rangle=\\frac{(n+1)(4n-1)}{6n}$　(3) $S$：$13$，$4.88$；$M$：$611/72\\approx8.49$，$2.82$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\langle s\\rangle=\\frac1n\\sum_{j=1}^n j=\\frac{n+1}{2}$，$\\langle s^2\\rangle=\\frac{(n+1)(2n+1)}{6}$ より $(\\Delta s)^2=\\frac{(n+1)(2n+1)}{6}-\\frac{(n+1)^2}{4}=\\frac{n^2-1}{12}$．独立な和では期待値も分散も加算的なので $\\langle S\\rangle=N\\frac{n+1}{2}$，$(\\Delta S)^2=N\\frac{n^2-1}{12}$．相対揺らぎは $1/\\sqrt N$ で小さくなる．\n(2) $P(M\\le j)=(j/n)^2$ なので $P(M=j)=\\frac{j^2-(j-1)^2}{n^2}=\\frac{2j-1}{n^2}$．\n\\[ \\langle M\\rangle=\\frac1{n^2}\\sum_{j=1}^n j(2j-1)=\\frac1{n^2}\\left[\\frac{n(n+1)(2n+1)}{3}-\\frac{n(n+1)}{2}\\right]=\\frac{(n+1)(4n-1)}{6n}. \\]\n(3) $n=12$：和 $S$ は $\\langle S\\rangle=13$，$(\\Delta S)^2=2\\times143/12=143/6$，$\\Delta S\\approx4.88$．\n最大値 $M$ は $\\langle M\\rangle=13\\cdot47/72=611/72\\approx8.49$．$\\langle M^2\\rangle=\\frac{1}{144}\\sum j^2(2j-1)=\\frac{1}{144}(2\\cdot6084-650)=\\frac{11518}{144}$ で，$(\\Delta M)^2=\\frac{11518}{144}-\\left(\\frac{611}{72}\\right)^2=\\frac{41327}{5184}\\approx7.97$，$\\Delta M\\approx2.82$．公式 $\\frac{143\\cdot289}{36\\cdot144}=\\frac{41327}{5184}$ と一致．"
+   }
+  ],
+  "idea": {
+   "tex": "和は分散が加算的で揺らぎが $\\sqrt N$ で育つが，最大値の分布は累積分布の 2 乗から求まり，期待値が上に偏る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "確率分布",
+   "期待値",
+   "標準偏差",
+   "順序統計"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-04-024",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-51",
+  "level": 1,
+  "minutes": 20,
+  "theme": "単体上の分布の周辺・条件付き分布と相関",
+  "topic": "単体上の分布の周辺・条件付き分布と相関",
+  "statement": {
+   "tex": "$x\\ge0,\\ y\\ge0,\\ x+y\\le1$ の三角形上で，同時確率密度が $p(x,y)=C(1-x-y)^n$（$n$ は正の整数）で与えられる．\n\\begin{enumerate}\n\\item $C$ と周辺密度 $p(x)$ を求めよ．\n\\item 条件付き密度 $p(y|x)$ と条件付き平均 $\\langle y\\rangle_x=\\int y\\,p(y|x)dy$ を求めよ．\n\\item $x$ と $y$ の相関係数を求めよ．相関が負になる理由と，$n\\to\\infty$ で相関が消える理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $C=(n+1)(n+2)$，$p(x)=(n+2)(1-x)^{n+1}$（$0\\le x\\le1$）．\n(2) $p(y|x)=\\dfrac{(n+1)(1-x-y)^n}{(1-x)^{n+1}}$（$0\\le y\\le 1-x$），$\\langle y\\rangle_x=\\dfrac{1-x}{n+2}$．\n(3) $\\rho=-\\dfrac{1}{n+2}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\int_0^{1-x}(1-x-y)^ndy=\\frac{(1-x)^{n+1}}{n+1}$，$\\int_0^1\\frac{(1-x)^{n+1}}{n+1}dx=\\frac{1}{(n+1)(n+2)}$．よって $C=(n+1)(n+2)$，\n\\[ p(x)=C\\frac{(1-x)^{n+1}}{n+1}=(n+2)(1-x)^{n+1}. \\]\n(2) $p(y|x)=\\frac{p(x,y)}{p(x)}=\\frac{(n+1)(1-x-y)^n}{(1-x)^{n+1}}$．$u=y/(1-x)$ とおくと $p(u)=(n+1)(1-u)^n$，$\\langle u\\rangle=\\frac{1}{n+2}$ なので\n\\[ \\langle y\\rangle_x=\\frac{1-x}{n+2}. \\]\n(3) 対称性から $x,y$ は同じ分布．$p(x)$ はベータ分布 $\\mathrm{Beta}(1,n+2)$ で，$\\langle x\\rangle=\\frac{1}{n+3}$，$\\langle x^2\\rangle=\\frac{2}{(n+3)(n+4)}$．\n\\[ \\mathrm{Var}(x)=\\frac{2}{(n+3)(n+4)}-\\frac{1}{(n+3)^2}=\\frac{n+2}{(n+3)^2(n+4)}. \\]\n$\\langle xy\\rangle=\\langle x\\langle y\\rangle_x\\rangle=\\frac{\\langle x\\rangle-\\langle x^2\\rangle}{n+2}=\\frac{1}{n+2}\\cdot\\frac{n+2}{(n+3)(n+4)}=\\frac{1}{(n+3)(n+4)}$．\n\\[ \\mathrm{Cov}=\\frac{1}{(n+3)(n+4)}-\\frac{1}{(n+3)^2}=-\\frac{1}{(n+3)^2(n+4)},\\qquad \\rho=\\frac{\\mathrm{Cov}}{\\mathrm{Var}}=-\\frac{1}{n+2}. \\]\n負の相関は拘束 $x+y\\le1$ による：$x$ が大きいと $y$ の取りうる範囲が狭まる（(2) の $\\langle y\\rangle_x$ が $x$ の減少関数）．$n$ が大きいと分布は原点近くに集中し（典型値 $\\sim1/n$），拘束 $x+y\\le1$ はほとんど効かなくなるので，$x,y$ はほぼ独立な指数分布に近づき相関は $1/n$ で消える．これは $(x,y,1-x-y)$ をディリクレ分布 $\\mathrm{Dir}(1,1,n+1)$ とみなすことに対応する．"
+   }
+  ],
+  "idea": {
+   "tex": "単体上の分布の負の相関は拘束条件から生じ，分布が頂点付近に集中すると拘束が効かず相関 −1/(n+2) が消える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $C$：(n+1)(n+2) ; $p(x)$：(n+2)(1-x)^(n+1)\n(2) 記述\n(3) $\\rho$：-1/(n+2)"
+  },
+  "methods": [],
+  "tags": [
+   "同時確率密度",
+   "周辺分布",
+   "条件付き分布",
+   "相関係数",
+   "ディリクレ分布"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-04-025",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-51",
+  "level": 1,
+  "minutes": 20,
+  "theme": "無相関と独立の違い・剰余和の独立性",
+  "topic": "無相関と独立の違い・剰余和の独立性",
+  "statement": {
+   "tex": "公正なサイコロ（目 $1,\\dots,6$ が等確率）を独立に2回振り，目を $n_1,n_2$ とする．\n\\begin{enumerate}\n\\item $S=n_1+n_2$，$D=n_1-n_2$ の共分散 $\\mathrm{Cov}(S,D)$ を求めよ．また $S$ と $D$ が独立かどうかを，具体的な同時確率を1つ挙げて判定せよ．\n\\item $S$ と $D$ の相互情報量 $I(S;D)=H(S)+H(D)-H(S,D)$ をビット単位で数値で求めよ（$H$ はシャノンエントロピー）．\n\\item 各目の出る確率が $p_1,\\dots,p_6$（すべて正）の偏ったサイコロを2回振る．$M=(n_1+n_2)\\bmod 6$ と $n_1\\bmod 6$ が独立になるための $p_k$ の必要十分条件を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathrm{Cov}(S,D)=0$．だが独立でない（例：$P(S=12,D=0)=1/36\\neq P(S=12)P(D=0)=1/216$）　(2) $I(S;D)\\approx1.379$ ビット　(3) $p_1=\\dots=p_6=1/6$（公正なサイコロのときに限る）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathrm{Cov}(S,D)=\\mathrm{Cov}(n_1+n_2,n_1-n_2)=\\mathrm{Var}(n_1)-\\mathrm{Var}(n_2)=0$．しかし $S=12$ なら必ず $n_1=n_2=6$ で $D=0$．$P(S=12,D=0)=1/36$ に対し $P(S=12)=1/36$，$P(D=0)=6/36=1/6$ でその積は $1/216$．等しくないので独立ではない（無相関だが従属）．\n\n(2) $(n_1,n_2)\\mapsto(S,D)$ は全単射なので $H(S,D)=H(n_1,n_2)=\\log_2 36$．$S$ も $D$ も確率 $k/36$（$k=1,2,\\dots,6,\\dots,2,1$）の三角分布で\n\\[ H(S)=H(D)=-\\sum_k\\frac{k}{36}\\log_2\\frac{k}{36}\\approx3.2744\\ \\text{ビット}. \\]\nよって $I(S;D)=2\\times3.2744-\\log_2 36\\approx6.5488-5.1699\\approx1.379$ ビット．共分散が $0$ でも，$S$ を知ると $D$ についてかなりの情報（$D$ のエントロピー約 $3.27$ ビットのうち約 $1.38$ ビット）が得られる．\n\n(3) $a=M$，$b=n_1\\bmod 6$ と書き，目を $\\bmod 6$ で $0,\\dots,5$ に読み替えた確率を $p_b$ とする．$P(M=a,\\,n_1\\equiv b)=p_bp_{a-b}$（添字は $\\bmod 6$）．独立性は $p_bp_{a-b}=P(M=a)\\,p_b$，すなわち $p_{a-b}=P(M=a)$ がすべての $b$ について成り立つことと同値．$a$ を固定して $b$ を動かすと $p_{a-b}$ はすべての添字を走るので，全ての $p_k$ が等しいこと，すなわち $p_k=1/6$ が必要．逆に $p_k=1/6$ なら $P(M=a,n_1\\equiv b)=1/36=\\frac16\\cdot\\frac16$ で独立．よって公正なサイコロに限る．"
+   }
+  ],
+  "idea": {
+   "tex": "無相関でも従属な例を相互情報量で定量化し，剰余和の独立性が一様分布の性質（群上の一様測度の不変性）に起因することを逆向きに示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) $p_1$：1/6"
+  },
+  "methods": [],
+  "tags": [
+   "確率変数",
+   "独立性",
+   "共分散",
+   "相互情報量",
+   "エントロピー",
+   "剰余"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-04-026",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-51",
+  "level": 1,
+  "minutes": 20,
+  "theme": "長時間の類似度の二項分布のゆらぎ：長さ 400 の配列",
+  "topic": "長時間の類似度の二項分布のゆらぎ：長さ 400 の配列",
+  "statement": {
+   "tex": "長時間後に各サイトが元と一致する確率は $p=\\frac14$ である．\n\\begin{enumerate}\n\\item 一致するサイト数 $X$ の平均と分散を求めよ．\n\\item 長さ $n=400$ の配列で類似度 $X/n$ の平均と標準偏差を求めよ．\n\\item $n=100$ と比べ，標準偏差が何倍か答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $np$，$np(1-p)$　(2) $0.25$，$\\approx0.022$　(3) $\\frac12$ 倍（$\\propto n^{-1/2}$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\sqrt{\\frac{0.25\\times0.75}{400}}=0.0217$．"
+   }
+  ],
+  "idea": {
+   "tex": "類似度のゆらぎは配列の長さの平方根に反比例する．原題の $n=100$ を変えて比較させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "二項分布",
+   "中心極限定理",
+   "分子進化"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "EX-04-009",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -774,6 +980,622 @@
   }
  },
  {
+  "id": "EX-04-027",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-51",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ローレンツ分布と中心極限定理の破れ",
+  "topic": "ローレンツ分布と中心極限定理の破れ",
+  "statement": {
+   "tex": "確率密度 $p(x)=\\dfrac{b}{\\pi(x^2+b^2)}$（$b>0$）に独立に従う $N$ 個の変数 $x_1,\\dots,x_N$ の標本平均 $\\bar x=\\frac1N\\sum_i x_i$ を考える．\n\\begin{enumerate}\n\\item 特性関数 $\\phi(k)=\\langle e^{ikx}\\rangle$ を求めよ．\n\\item $\\bar x$ の確率密度を求め，$N$ に依存しないことを示せ．\n\\item 確率 $\\mathrm{Prob}(|\\bar x|<b)$ を $N$ の関数として求めよ．多数回の測定を平均してもピーク位置の推定が改善しない理由を，中心極限定理の仮定と関連づけて述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\phi(k)=e^{-b|k|}$．\n(2) $\\langle e^{ik\\bar x}\\rangle=[\\phi(k/N)]^N=e^{-b|k|}$ より $p(\\bar x)=\\dfrac{b}{\\pi(\\bar x^2+b^2)}$（元と同じ）．\n(3) $\\frac12$（$N$ によらない）．分散が発散し中心極限定理の前提が成り立たないため．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $k>0$ のとき，複素積分で上半平面の極 $x=ib$ を拾うと\n\\[ \\phi(k)=\\int_{-\\infty}^{\\infty}\\frac{b}{\\pi}\\frac{e^{ikx}}{(x-ib)(x+ib)}dx=2\\pi i\\cdot\\frac{b}{\\pi}\\frac{e^{-kb}}{2ib}=e^{-bk}. \\]\n$p$ は偶関数なので $\\phi(-k)=\\phi(k)$，よって $\\phi(k)=e^{-b|k|}$．\n(2) 独立性から\n\\[ \\langle e^{ik\\bar x}\\rangle=\\prod_{i=1}^N\\langle e^{ikx_i/N}\\rangle=\\left(e^{-b|k|/N}\\right)^N=e^{-b|k|}. \\]\n特性関数が一致するので $\\bar x$ の密度は $p(\\bar x)=\\frac{b}{\\pi(\\bar x^2+b^2)}$ で $N$ によらない．\n(3) 累積関数 $P(x)=\\frac12+\\frac1\\pi\\arctan\\frac{x}{b}$ を用いて\n\\[ \\mathrm{Prob}(|\\bar x|<b)=\\frac1\\pi\\left[\\arctan 1-\\arctan(-1)\\right]=\\frac12. \\]\nこれは $N=1$ でも $N=10^6$ でも同じである．中心極限定理は各変数の分散が有限であることを仮定し，標本平均の幅が $\\sigma/\\sqrt N$ で縮むことを導く．ローレンツ分布では $\\langle x^2\\rangle=\\int\\frac{b x^2}{\\pi(x^2+b^2)}dx$ が発散するので仮定が破れ，平均は安定分布（ローレンツ分布自身）にとどまる．裾の重い外れ値が平均を支配するためで，ピーク推定には中央値などを用いる必要がある．"
+   }
+  ],
+  "idea": {
+   "tex": "ローレンツ分布の特性関数 e^{-b|k|} はN乗とk/Nの置換で不変なので，標本平均は同じ分布に従い，中心極限定理が破れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ローレンツ分布",
+   "コーシー分布",
+   "特性関数",
+   "中心極限定理",
+   "安定分布"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-04-028",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-51",
+  "level": 2,
+  "minutes": 25,
+  "theme": "順序統計量の条件付き分布と計数統計",
+  "topic": "順序統計量の条件付き分布と計数統計",
+  "statement": {
+   "tex": "ある崩壊過程で2個の粒子が生成され，それぞれのエネルギーは互いに独立に平均 $\\Delta$ の指数分布 $\\frac{1}{\\Delta}e^{-\\varepsilon/\\Delta}$（$\\varepsilon>0$）に従う．検出器は2個を区別できず，大きいほうのエネルギー $E_A$ と小さいほうのエネルギー $E_B$ だけを記録する．\n\\begin{enumerate}\n\\item 同時確率密度 $p(E_A,E_B)$（$E_A>E_B>0$）と周辺分布 $p(E_B)$ を求めよ．$\\langle E_A\\rangle$ と $\\langle E_B\\rangle$ を求めよ．\n\\item 条件付き確率密度 $p(E_A\\mid E_B)$ を求めよ．$E_A$ と $E_B$ は独立か．差 $D=E_A-E_B$ と $E_B$ は独立か．\n\\item 衝突は毎時 $R=10^6$ 回の一定率で独立に起こり，各衝突は確率 $f$ でこの崩壊を起こし（検出効率100\\%，背景なし），測定値 $\\hat f$ は崩壊事象数を衝突数で割って求める．$f=10^{-2}$ のとき，$\\hat f$ の相対標準偏差を $10^{-3}$ にするには何時間測定すればよいか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p=\\frac{2}{\\Delta^2}e^{-(E_A+E_B)/\\Delta}$，$p(E_B)=\\frac{2}{\\Delta}e^{-2E_B/\\Delta}$，$\\langle E_A\\rangle=\\frac32\\Delta$，$\\langle E_B\\rangle=\\frac12\\Delta$．　(2) $p(E_A|E_B)=\\frac1\\Delta e^{-(E_A-E_B)/\\Delta}$（$E_A>E_B$）．$E_A,E_B$ は独立でないが，$D$ と $E_B$ は独立．　(3) $t=\\frac{1-f}{fR\\epsilon^2}=99$ 時間．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 独立な2つのエネルギー $\\varepsilon_1,\\varepsilon_2$ の同時密度は $\\frac{1}{\\Delta^2}e^{-(\\varepsilon_1+\\varepsilon_2)/\\Delta}$．$(E_A,E_B)$ には $(\\varepsilon_1,\\varepsilon_2)$ の2通りの並びが対応するので\n\\[ p(E_A,E_B)=\\frac{2}{\\Delta^2}e^{-(E_A+E_B)/\\Delta}\\quad(E_A>E_B>0). \\]\n\\[ p(E_B)=\\int_{E_B}^\\infty p\\,dE_A=\\frac{2}{\\Delta}e^{-2E_B/\\Delta}, \\]\nすなわち最小値は平均 $\\Delta/2$ の指数分布．$\\langle E_B\\rangle=\\Delta/2$，$\\langle E_A\\rangle=\\langle\\varepsilon_1+\\varepsilon_2\\rangle-\\langle E_B\\rangle=2\\Delta-\\Delta/2=\\frac32\\Delta$．\n(2) \n\\[ p(E_A|E_B)=\\frac{p(E_A,E_B)}{p(E_B)}=\\frac1\\Delta e^{-(E_A-E_B)/\\Delta}\\quad(E_A>E_B). \\]\nこれは $E_B$ に依存する（台 $E_A>E_B$ が $E_B$ で決まる）ので，$E_A$ と $E_B$ は独立でない．しかし $D=E_A-E_B$ の条件付き分布は $\\frac1\\Delta e^{-D/\\Delta}$ で $E_B$ によらないので，$D$ と $E_B$ は独立（指数分布の無記憶性）．\n(3) 時間 $t$ の衝突数 $N=Rt$，崩壊数は二項分布で $\\mathrm{Var}(\\hat f)=\\frac{f(1-f)}{N}$．相対標準偏差 $\\epsilon=\\sqrt{\\frac{1-f}{fN}}$ より\n\\[ t=\\frac{1-f}{fR\\epsilon^2}=\\frac{0.99}{10^{-2}\\times10^6\\times10^{-6}}\\,\\mathrm{h}=99\\,\\mathrm{h}. \\]\n（衝突数も揺らぐとしてポアソン計数で扱うと $1/(fR\\epsilon^2)=100$ 時間で，ほぼ同じ．）"
+   }
+  ],
+  "idea": {
+   "tex": "指数分布の順序統計量では大小のエネルギーは独立でないが，差は最小値と独立になる（無記憶性）．計数実験の必要時間は二項（ポアソン）統計から決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "確率密度",
+   "条件付き確率",
+   "順序統計量",
+   "指数分布",
+   "二項分布",
+   "計数統計"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-04-029",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-51",
+  "level": 2,
+  "minutes": 25,
+  "theme": "2次元確率密度の最大値の分布と条件付き分布",
+  "topic": "2次元確率密度の最大値の分布と条件付き分布",
+  "statement": {
+   "tex": "一辺 $L$ の正方形の基板上で，量子ドットの位置 $(x,y)$（$0\\le x,y\\le L$）の確率密度が\n\\[ p(x,y)=\\frac{3(x^2+y^2)}{2L^4} \\]\nで与えられる（領域外では0）．\n\\begin{enumerate}\n\\item 条件付き確率密度 $p(x\\mid y)$ を求めよ．$x$ と $y$ は統計的に独立か．\n\\item $M=\\max(x,y)$ の確率密度 $q(m)$ と平均 $\\langle M\\rangle$ を求めよ．\n\\item $M=m$ であるという条件のもとで，もう一方の座標（小さいほう）$u$ の確率密度を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p(x|y)=\\frac{3(x^2+y^2)}{L(L^2+3y^2)}$，$y$ に依存するので独立でない．　(2) $q(m)=\\frac{4m^3}{L^4}$，$\\langle M\\rangle=\\frac45L$．　(3) $p(u|M=m)=\\frac{3(m^2+u^2)}{4m^3}$（$0\\le u\\le m$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 周辺分布 $p(y)=\\int_0^Lp\\,dx=\\frac{3}{2L^4}\\left(\\frac{L^3}{3}+y^2L\\right)=\\frac{L^2+3y^2}{2L^3}$．\n\\[ p(x|y)=\\frac{p(x,y)}{p(y)}=\\frac{3(x^2+y^2)}{L(L^2+3y^2)}. \\]\nこれは $y$ に依存するので $p(x|y)\\ne p(x)$，独立でない（$p(x,y)$ は $x$ の関数と $y$ の関数の積に分解できない）．\n(2) $P(M\\le m)=P(x\\le m,y\\le m)=\\frac{3}{2L^4}\\int_0^m\\int_0^m(x^2+y^2)dxdy=\\frac{3}{2L^4}\\cdot\\frac{2m^4}{3}=\\frac{m^4}{L^4}$．\n\\[ q(m)=\\frac{4m^3}{L^4}\\ (0\\le m\\le L),\\qquad\\langle M\\rangle=\\int_0^Lm\\frac{4m^3}{L^4}dm=\\frac45L. \\]\n(3) $M\\in[m,m+dm]$ となるのは「$x=m$ で $y=u<m$」または「$y=m$ で $x=u<m$」．$p$ は対称なので密度は $2p(m,u)\\propto m^2+u^2$．$\\int_0^m(m^2+u^2)du=\\frac43m^3$ で規格化して\n\\[ p(u|M=m)=\\frac{3(m^2+u^2)}{4m^3}\\quad(0\\le u\\le m). \\]\n（規格化定数は $q(m)=2\\int_0^mp(m,u)du=\\frac{3}{L^4}\\cdot\\frac43m^3=\\frac{4m^3}{L^4}$ で，(2) と整合する．）"
+   }
+  ],
+  "idea": {
+   "tex": "最大値の分布は累積分布 $P(x\\le m,y\\le m)$ から直接得られ，最大値を条件とした残りの座標の分布は境界上の密度から決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "確率密度",
+   "条件付き確率",
+   "独立性",
+   "最大値の分布",
+   "累積分布関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-04-030",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-51",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ガンマ混合指数分布とベイズ逆推定",
+  "topic": "ガンマ混合指数分布とベイズ逆推定",
+  "statement": {
+   "tex": "2つの正の確率変数 $A,B$ がある．$B$ は形状 $k>0$，尺度 $\\theta$ のガンマ分布 $p(B)=\\dfrac{B^{k-1}e^{-B/\\theta}}{\\Gamma(k)\\theta^k}$ に従い，$B$ が与えられたとき $A$ はレート $B$ の指数分布 $p(A|B)=Be^{-AB}$ に従う．\n\\begin{enumerate}\n\\item $A$ の周辺分布 $p(A)$ を求めよ．$A$ の $m$ 次モーメント $\\langle A^m\\rangle$ が有限となる条件を求め，$k>1$ のとき $\\langle A\\rangle$ を求めよ．\n\\item 条件付き分布 $p(B|A)$ を求め，$\\langle B|A\\rangle$ を求めよ．\n\\item $A,B$ は独立か．$p(A|B)$ はいずれも指数関数的に減衰するのに，$p(A)$ が冪で減衰する理由を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p(A)=\\dfrac{k\\theta}{(1+\\theta A)^{k+1}}$，$\\langle A^m\\rangle<\\infty\\iff m<k$，$\\langle A\\rangle=\\dfrac{1}{(k-1)\\theta}$．　(2) $p(B|A)=\\dfrac{B^k}{\\Gamma(k+1)}\\left(\\dfrac{1+\\theta A}{\\theta}\\right)^{k+1}e^{-B(1+\\theta A)/\\theta}$，$\\langle B|A\\rangle=\\dfrac{(k+1)\\theta}{1+\\theta A}$．　(3) 独立でない．小さな $B$ が確率 $\\propto B^{k-1}$ で現れ，その場合 $A$ が非常に大きくなるため．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) \n\\[ p(A)=\\int_0^\\infty Be^{-AB}\\frac{B^{k-1}e^{-B/\\theta}}{\\Gamma(k)\\theta^k}dB=\\frac{\\Gamma(k+1)}{\\Gamma(k)\\theta^k}\\left(A+\\frac1\\theta\\right)^{-(k+1)}=\\frac{k\\theta}{(1+\\theta A)^{k+1}}. \\]\n大きな $A$ で $p(A)\\sim A^{-(k+1)}$ なので $\\int A^mp(A)dA$ が収束するのは $m<k$．$k>1$ では\n\\[ \\langle A\\rangle=\\int_0^\\infty\\frac{k\\theta A}{(1+\\theta A)^{k+1}}dA=\\frac{1}{(k-1)\\theta}. \\]\n（別解：$\\langle A\\rangle=\\langle\\langle A|B\\rangle\\rangle=\\langle1/B\\rangle=\\frac{1}{(k-1)\\theta}$．）\n\n(2) ベイズの定理 $p(B|A)=p(A|B)p(B)/p(A)$ より\n\\[ p(B|A)\\propto B^ke^{-B(A+1/\\theta)}, \\]\nすなわち形状 $k+1$，尺度 $\\theta/(1+\\theta A)$ のガンマ分布であり，正規化すると与式．$\\langle B|A\\rangle=(k+1)\\theta/(1+\\theta A)$．\n\n(3) $p(A|B)$ が $B$ に依存するので独立でない．$p(A)$ は異なるレートの指数分布の重ね合わせであり，レートが小さい $B\\to0$ の領域の重み $\\propto B^{k-1}$ が，大きな $A$ の裾を冪的に持ち上げる．とくに $k\\le1$ では平均すら発散する．"
+   }
+  ],
+  "idea": {
+   "tex": "同時分布の周辺化で、指数分布のレートを揺らすと冪的な重い裾が生まれ，モーメントの存在条件が形状パラメータで決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "同時確率分布",
+   "周辺分布",
+   "条件付き確率",
+   "ベイズの定理",
+   "重い裾"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-04-031",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-51",
+  "level": 2,
+  "minutes": 30,
+  "theme": "順序統計量とポアソン計数の精度",
+  "topic": "順序統計量とポアソン計数の精度",
+  "statement": {
+   "tex": "ある衝突で2個の粒子が生成され，そのエネルギー $E_1,E_2$ は独立に同じ分布 $p(E)=\\dfrac{E}{\\Delta^2}e^{-E/\\Delta}$（$E\\ge0$）に従う．\n\\begin{enumerate}\n\\item 2粒子のうち小さい方のエネルギー $E_<=\\min(E_1,E_2)$ の確率密度を求め，$\\langle E_<\\rangle$ と $\\langle E_>\\rangle$（大きい方）を求めよ．\n\\item $(E_>,E_<)$ の同時分布は独立か．理由とともに答えよ．\n\\item 衝突は毎時 $R$ 回，独立に起こり，その一部 $f$ だけが目的の事象を生む．目的の事象と区別できない背景事象が毎時 $b$ 回（正確に既知）独立に起こる．$f$ を相対誤差 $\\epsilon$ で決めるのに必要な測定時間 $t$ を求めよ．$R=10^6\\,\\mathrm{h^{-1}}$，$f=10^{-3}$，$b=10^3\\,\\mathrm{h^{-1}}$，$\\epsilon=10^{-2}$ の場合を計算せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p(E_<)=\\dfrac{2u(1+u)e^{-2u}}{\\Delta}$（$u=E_</\\Delta$），$\\langle E_<\\rangle=\\frac54\\Delta$，$\\langle E_>\\rangle=\\frac{11}{4}\\Delta$．　(2) 独立でない（$E_>\\ge E_<$ の制約で台が三角形）．　(3) $t=\\dfrac{fR+b}{(fR\\epsilon)^2}$，数値 $t=20$ 時間．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $P(E>x)=\\int_x^\\infty\\frac{E}{\\Delta^2}e^{-E/\\Delta}dE=(1+u)e^{-u}$（$u=x/\\Delta$）．独立性より $P(E_<>x)=(1+u)^2e^{-2u}$．微分して\n\\[ p(E_<)=-\\frac{1}{\\Delta}\\frac{d}{du}\\left[(1+u)^2e^{-2u}\\right]=\\frac{2u(1+u)e^{-2u}}{\\Delta}. \\]\n$\\langle E_<\\rangle=\\int_0^\\infty P(E_<>x)dx=\\Delta\\int_0^\\infty(1+u)^2e^{-2u}du=\\Delta\\left(\\frac12+\\frac12+\\frac14\\right)=\\frac54\\Delta$．$E_<+E_>=E_1+E_2$ で $\\langle E_1+E_2\\rangle=4\\Delta$ なので $\\langle E_>\\rangle=\\frac{11}{4}\\Delta$．\n\n(2) 同時分布は $p(E_>,E_<)=2p(E_>)p(E_<)$（$E_>\\ge E_<$），それ以外0．台が $E_>\\ge E_<$ に限られるため，$p(E_<|E_>)$ は $E_>$ に依存し（$E_<\\le E_>$ で打ち切られる），積の形に因数分解できない．元の $E_1,E_2$ が独立でも，並べ替えた量は独立でない．\n\n(3) 時間 $t$ での計数 $N$ はポアソン分布で平均・分散とも $(fR+b)t$．推定量 $\\hat f=(N-bt)/(Rt)$ の標準偏差は $\\sqrt{(fR+b)t}/(Rt)$．相対誤差 $\\epsilon$ を要求すると\n\\[ \\frac{\\sqrt{(fR+b)t}}{fRt}=\\epsilon\\ \\Rightarrow\\ t=\\frac{fR+b}{(fR\\epsilon)^2}. \\]\n数値：$fR=10^3$，$fR+b=2\\times10^3$，$(fR\\epsilon)^2=100$ より $t=20$ 時間（背景がなければ10時間）．"
+   }
+  ],
+  "idea": {
+   "tex": "独立な変数を並べ替えた順序統計量は独立でなくなる．背景つきポアソン計数では信号と背景の和が揺らぎを決め，必要時間は (信号+背景)/(信号×精度)^2 になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "順序統計量",
+   "同時確率分布",
+   "独立性",
+   "ポアソン分布",
+   "計数誤差"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-04-032",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-51",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ラプラス分布とコーシー分布の和",
+  "topic": "ラプラス分布とコーシー分布の和",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item ラプラス分布 $p(x)=\\dfrac1{2a}e^{-|x|/a}$ の特性関数 $\\tilde p(k)=\\langle e^{-ikx}\\rangle$ を求め，すべてのキュムラント $\\kappa_m$ を求めよ．尖度 $\\kappa_4/\\kappa_2^2$ はいくらか．\n\\item 独立で同じ指数分布（平均 $a$）に従う $y_1,y_2\\ge0$ の差 $y_1-y_2$ がラプラス分布に従うことを特性関数で示せ．\n\\item 独立で同じコーシー分布 $p(x)=\\dfrac{a}{\\pi(x^2+a^2)}$ に従う $N$ 個の変数の算術平均 $\\bar x=\\frac1N\\sum x_i$ の分布を求めよ．中心極限定理との関係を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\tilde p(k)=1/(1+a^2k^2)$；奇数次は0，$\\kappa_{2n}=2(2n-1)!\\,a^{2n}$；尖度 $=3$．\n(2) 証明（解説参照）．\n(3) $\\bar x$ は元と同じコーシー分布（幅 $a$）に従う．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\tilde p(k)=\\frac1{2a}\\int e^{-|x|/a}e^{-ikx}dx=\\frac1a\\int_0^\\infty e^{-x/a}\\cos kx\\,dx=\\dfrac{1}{1+a^2k^2}$．\n\\[ \\ln\\tilde p=-\\ln(1+a^2k^2)=\\sum_{n\\ge1}\\frac{(-1)^n}{n}a^{2n}k^{2n}. \\]\n$\\ln\\tilde p=\\sum_m\\frac{(-ik)^m}{m!}\\kappa_m$ と比べると，$(-ik)^{2n}=(-1)^nk^{2n}$ より $\\kappa_{2n}/(2n)!=a^{2n}/n$，すなわち $\\kappa_{2n}=2(2n-1)!\\,a^{2n}$，奇数次は0．$\\kappa_2=2a^2$，$\\kappa_4=12a^4$，$\\kappa_4/\\kappa_2^2=3$（ガウス分布は0）．\n\n(2) 指数分布 $q(y)=e^{-y/a}/a$ の特性関数は $\\tilde q(k)=1/(1+iak)$．$-y_2$ の特性関数は $1/(1-iak)$．独立和の特性関数は積なので $\\frac{1}{(1+iak)(1-iak)}=\\frac{1}{1+a^2k^2}$ で，(1) と一致する．\n\n(3) コーシー分布の特性関数は $\\tilde p(k)=e^{-a|k|}$．$\\bar x$ の特性関数は $\\left[\\tilde p(k/N)\\right]^N=e^{-a|k|}$ で，元と同じ．すなわち何個平均しても幅は縮まない．コーシー分布は分散（平均も）が発散するため中心極限定理・大数の法則の前提を満たさず，安定分布（指数1）として和に対して形を保つ．"
+   }
+  ],
+  "idea": {
+   "tex": "ラプラス分布は指数分布の差であり全キュムラントが閉じた形で書け，コーシー分布は平均をとっても幅が縮まない安定分布である．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "特性関数",
+   "キュムラント",
+   "ラプラス分布",
+   "コーシー分布",
+   "安定分布"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-04-033",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-51",
+  "level": 2,
+  "minutes": 20,
+  "theme": "片側チェビシェフ不等式",
+  "topic": "片側チェビシェフ不等式",
+  "statement": {
+   "tex": "平均 $\\lambda$，分散 $\\sigma^2$ をもつ任意の確率分布について次を考える（$n>0$）．\n\\begin{enumerate}\n\\item 片側の不等式（カンテリの不等式）$\\displaystyle \\mathrm{Prob}(x-\\lambda\\ge n\\sigma)\\le\\frac{1}{1+n^2}$ を示せ．（ヒント：任意の $u\\ge0$ について $\\mathrm{Prob}(x-\\lambda\\ge n\\sigma)\\le\\langle (x-\\lambda+u)^2\\rangle/(n\\sigma+u)^2$ を用い，$u$ を最適化せよ．）\n\\item 上限 $1/(1+n^2)$ を等号で達成する2点分布を具体的に構成し，平均と分散が条件を満たすことを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．$u=\\sigma/n$ が最適．\n(2) $x=\\lambda+n\\sigma$（確率 $\\frac1{1+n^2}$），$x=\\lambda-\\sigma/n$（確率 $\\frac{n^2}{1+n^2}$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $y=x-\\lambda$ とおく（$\\langle y\\rangle=0$，$\\langle y^2\\rangle=\\sigma^2$）．$u\\ge0$ に対し，$y\\ge n\\sigma$ なら $y+u\\ge n\\sigma+u>0$ なので $(y+u)^2/(n\\sigma+u)^2\\ge1$，それ以外でもこの量は非負．よって\n\\[ \\mathrm{Prob}(y\\ge n\\sigma)\\le\\frac{\\langle(y+u)^2\\rangle}{(n\\sigma+u)^2}=\\frac{\\sigma^2+u^2}{(n\\sigma+u)^2}. \\]\n右辺を $u$ で微分して0とおくと $u(n\\sigma+u)-(\\sigma^2+u^2)=0$，すなわち $u=\\sigma/n$．代入すると\n\\[ \\frac{\\sigma^2(1+1/n^2)}{\\sigma^2(n+1/n)^2}=\\frac{1}{1+n^2}. \\]\n両側のチェビシェフ不等式 $1/n^2$ より常に強い（片側では $n<1$ でも自明でない上限を与える）．\n\n(2) $y=n\\sigma$ を確率 $p=1/(1+n^2)$，$y=-\\sigma/n$ を確率 $1-p=n^2/(1+n^2)$ でとる．平均：$\\frac{n\\sigma}{1+n^2}-\\frac{\\sigma}{n}\\frac{n^2}{1+n^2}=0$．分散：$\\frac{n^2\\sigma^2}{1+n^2}+\\frac{\\sigma^2}{n^2}\\frac{n^2}{1+n^2}=\\sigma^2$．このとき $\\mathrm{Prob}(y\\ge n\\sigma)=1/(1+n^2)$ で等号成立．上限は改善できない．"
+   }
+  ],
+  "idea": {
+   "tex": "補助パラメータ $u$ を入れたマルコフ型評価を最適化すると片側では $1/(1+n^2)$ という鋭い上限が出て，2点分布で等号が成立する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $x$：{λ+nσ, λ-σ/n}"
+  },
+  "methods": [],
+  "tags": [
+   "チェビシェフ不等式",
+   "カンテリ不等式",
+   "確率論",
+   "最適化"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-04-034",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-51",
+  "level": 2,
+  "minutes": 25,
+  "theme": "不均等な確率でのクーポン収集と分散",
+  "topic": "不均等な確率でのクーポン収集と分散",
+  "statement": {
+   "tex": "サイコロを振って面の色を集める遊びを考える．\n\\begin{enumerate}\n\\item 6 面のうち 3 面が赤，2 面が青，1 面が緑に塗られた公正なサイコロがある．3 色すべてが少なくとも 1 回出るまでに振る回数の期待値を求めよ．\n\\item 6 面がすべて異なる色の公正なサイコロで，6 色すべてが出るまでに振る回数を $N$ とする．$N$ の分散を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $73/10=7.3$ 回　(2) $\\mathrm{Var}\\,N=3899/100=38.99$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 各色の出る確率を $p_1=\\tfrac12,\\ p_2=\\tfrac13,\\ p_3=\\tfrac16$ とする．振る操作を率 1 のポアソン過程に埋め込むと，色 $i$ の初出現時刻は独立な指数分布（率 $p_i$）になり，全色がそろう時刻の期待値は離散の場合の期待回数に等しい：\n\\[ E[N]=\\int_0^\\infty\\Big(1-\\prod_i(1-e^{-p_it})\\Big)dt=\\sum_i\\frac1{p_i}-\\sum_{i<j}\\frac1{p_i+p_j}+\\frac1{p_1+p_2+p_3}. \\]\n数値を入れて\n\\[ E[N]=(2+3+6)-\\Big(\\tfrac65+\\tfrac32+2\\Big)+1=\\tfrac{73}{10}=7.3. \\]\n\n(2) すでに $j-1$ 色そろった状態から新しい色が出るまでの回数 $N_j$ は成功確率 $q_j=(7-j)/6$ の幾何分布で，各段階は独立．幾何分布の分散は $(1-q)/q^2$ なので\n\\[ \\mathrm{Var}\\,N=\\sum_{j=1}^{6}\\frac{1-q_j}{q_j^2}=\\sum_{m=1}^{6}\\frac{1-m/6}{(m/6)^2}=36\\sum_{m=1}^6\\frac1{m^2}-6\\sum_{m=1}^6\\frac1m. \\]\n$\\sum 1/m^2=5369/3600$，$\\sum1/m=49/20$ より $\\mathrm{Var}\\,N=\\tfrac{5369}{100}-\\tfrac{1470}{100}=\\tfrac{3899}{100}=38.99$（標準偏差約 6.2 回）．"
+   }
+  ],
+  "idea": {
+   "tex": "不均等確率では指数時刻への埋め込みと包除原理で期待値が求まり，均等な場合は各段階が独立な幾何分布なので分散も和で求まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "クーポン収集問題",
+   "包除原理",
+   "幾何分布",
+   "ポアソン化"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-04-035",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-51",
+  "level": 2,
+  "minutes": 25,
+  "theme": "牛の BSE の潜伏期の対数正規分布の幅 σ",
+  "topic": "牛の BSE の潜伏期の対数正規分布の幅 σ",
+  "statement": {
+   "tex": "規格化した潜伏期 $t$ の分布を $G(t)=\\dfrac{1}{\\sigma\\sqrt{2\\pi}\\,t}\\exp\\left[-\\frac12\\left(\\frac{\\ln t+\\sigma^2/2}{\\sigma}\\right)^2\\right]$ とする．\n\\begin{enumerate}\n\\item $\\langle t\\rangle=1$ を示せ．\n\\item 反応率 $K$ が対数正規分布でばらつくと $T_I\\propto1/K$ も対数正規分布になる理由を述べよ．\n\\item $t=0.2,\\ldots,1.8$ のデータ $G=0,0,0.375,1.6,1.5,0.8,0.375,0.2,0.5$ に当てはめて $\\sigma$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\ln t\\sim N(-\\sigma^2/2,\\sigma^2)$ で $\\langle t\\rangle=e^{-\\sigma^2/2+\\sigma^2/2}=1$　(2) $\\ln T_I=-\\ln K+$ 定数　(3) $\\sigma\\approx0.26$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) 非線形最小二乗法．"
+   }
+  ],
+  "idea": {
+   "tex": "個体差が積で効くと分布は対数正規になる．原題のシミュレーションの代わりに，分布の性質と当てはめを扱った．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "対数正規分布",
+   "非線形フィッティング",
+   "潜伏期",
+   "ばらつき"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-04-036",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-51",
+  "level": 2,
+  "minutes": 20,
+  "theme": "2000 K の Cu 原子のドップラー幅 3.5 GHz と，550 m/s のビームのドップラーシフト 0.64 pm",
+  "topic": "2000 K の Cu 原子のドップラー幅 3.5 GHz と，550 m/s のビームのドップラーシフト 0.64 pm",
+  "statement": {
+   "tex": "$^{63}$Cu の遷移 $\\lambda_0=350$ nm を考える．\n\\begin{enumerate}\n\\item $T=2000$ K の気体のドップラー幅（半値全幅）$\\Delta\\nu=\\nu_0\\sqrt{\\frac{8k_BT\\ln2}{mc^2}}$ を求めよ．\n\\item 速さ $550$ m/s で光源に向かう原子を励起するための実験室の波長のずれを求めよ．\n\\item 自然幅 $21.6$ MHz と比べ，ビーム分光の利点を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $3.46$ GHz　(2) 長波長側に $0.64$ pm　(3) ドップラー幅が自然幅の約160倍；直交するビームなら幅を抑えられ，超微細構造が分解できる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\Delta\\lambda=\\lambda_0v/c$．"
+   }
+  ],
+  "idea": {
+   "tex": "ドップラー幅は分光の分解能を制限する．原題の幾何を，幅の評価にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ドップラー効果",
+   "ドップラー幅",
+   "レーザー分光"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-04-037",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-51",
+  "level": 2,
+  "minutes": 25,
+  "theme": "対向する2つの検出器の幾何平均で減衰の深さ依存性が消える",
+  "topic": "対向する2つの検出器の幾何平均で減衰の深さ依存性が消える",
+  "statement": {
+   "tex": "厚さ $T$ の物体（減衰係数 $\\mu$）の中の深さ $d$ に点線源（放射能 $A$）がある．両側の検出器の計数を $I_1=kAe^{-\\mu d}$，$I_2=kAe^{-\\mu(T-d)}$ とする．\n\\begin{enumerate}\n\\item $\\sqrt{I_1I_2}$ を求め，$d$ によらないことを示せ．\n\\item $\\mu=0.15$ cm$^{-1}$，$T=20$ cm の減衰因子を求めよ．\n\\item $I_1/I_2$ から深さを求める式を書け．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $kAe^{-\\mu T/2}$　(2) $0.223$　(3) $d=\\frac T2-\\frac1{2\\mu}\\ln\\frac{I_1}{I_2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 指数の和が $-\\mu T$．"
+   }
+  ],
+  "idea": {
+   "tex": "2方向の測定を組み合わせると未知の深さが消える．原題の積分表示を，臨床の手法にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) kAe^(-μT/2)\n(2) 0.223\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "核医学",
+   "減衰補正",
+   "幾何平均法"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-04-038",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-51",
+  "level": 2,
+  "minutes": 25,
+  "theme": "光子計数の S/N = 10：読み出し雑音 10，暗電流 0.01/s，露光 1000 s で必要な光子率 0.166/s",
+  "topic": "光子計数の S/N = 10：読み出し雑音 10，暗電流 0.01/s，露光 1000 s で必要な光子率 0.166/s",
+  "statement": {
+   "tex": "露光時間 $\\tau$ の計数で，読み出し雑音 $\\sigma_r$，暗電流 $i_d$，光子率 $p$ とする．\n\\begin{enumerate}\n\\item 全体の不確かさを書け．\n\\item $\\sigma_r=10$，$i_d=0.01$ /s，$\\tau=1000$ s で，$p\\tau=10\\sigma_t$ となる $p$ を求めよ．\n\\item 露光を長くしたときの利点と限界を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\sigma_t=\\sqrt{\\sigma_r^2+i_d\\tau+p\\tau}$　(2) $0.166$ /s　(3) 読み出し雑音の比重が下がるが，暗電流が増える"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $x^2=100(110+x)$，$x=166$．"
+   }
+  ],
+  "idea": {
+   "tex": "雑音の源を足し合わせて検出限界を決める．原題の数値を変えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ポアソン雑音",
+   "信号対雑音比",
+   "CCD"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "EX-04-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -869,6 +1691,58 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EX-04-039",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EX-51",
+  "level": 3,
+  "minutes": 30,
+  "theme": "記録更新の間隔の統計",
+  "topic": "記録更新の間隔の統計",
+  "statement": {
+   "tex": "連続分布に従う独立同分布の確率変数列 $x_1,x_2,\\dots$ において，$x_n$ がそれ以前のすべての値より大きいとき「記録」と呼ぶ（$x_1$ は常に記録）．\n\\begin{enumerate}\n\\item 最初の $N$ 個のうち記録がちょうど1個である確率と，$N$ 個すべてが記録である確率を求めよ．\n\\item 2番目の記録が起こる番号を $n_2$ とする．$P(n_2>n)$ を求め，$n_2$ の期待値が発散すること，および中央値を求めよ．\n\\item $n_2=k$ が分かっているとき，3番目の記録の番号 $n_3$ について $P(n_3>m\\mid n_2=k)$（$m\\ge k$）を求め，$n_3\\le2k$ となる条件付き確率を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1/N$，$1/N!$ (2) $P(n_2>n)=1/n$，$\\langle n_2\\rangle=\\sum_n 1/n=\\infty$，中央値 $2$（$P(n_2\\le2)=1/2$） (3) $P(n_3>m\\mid n_2=k)=k/m$，$P(n_3\\le2k\\mid n_2=k)=1/2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "連続分布なので同値は確率0で，$x_1,\\dots,x_n$ の大小順序の $n!$ 通りは等確率である．$x_n$ が記録 $\\iff$ $x_n$ が最初の $n$ 個の最大，その確率は $1/n$．また記録の指示変数 $R_n$ は互いに独立であることが知られている（$R_n$ は「$x_n$ の最初の $n$ 個の中での順位」が1かどうかで，各 $x_n$ の相対順位は独立な一様分布）．\n\n(1) 記録が1個（$x_1$ のみ）$\\iff$ $x_1$ が $N$ 個の最大：確率 $1/N$．（独立性からも $\\prod_{n=2}^N(1-1/n)=1/N$．）全部が記録 $\\iff$ 狭義単調増加：$1/N!$．\n\n(2) $n_2>n\\iff x_2,\\dots,x_n$ のどれも記録でない $\\iff x_1$ が最初の $n$ 個の最大．よって $P(n_2>n)=1/n$．\n\\[ \\langle n_2\\rangle=\\sum_{n\\ge0}P(n_2>n)=1+\\sum_{n\\ge1}\\frac1n=\\infty . \\]\n$P(n_2=n)=\\frac1{n-1}-\\frac1n=\\frac{1}{n(n-1)}$（裾が $n^{-2}$）なので平均は発散する．$P(n_2\\le2)=1-1/2=1/2$ より中央値は $2$．\n\n(3) 指示変数の独立性から，$n_2=k$ という条件は $R_{k+1},R_{k+2},\\dots$ に影響しない．\n\\[ P(n_3>m\\mid n_2=k)=\\prod_{j=k+1}^m\\left(1-\\frac1j\\right)=\\frac km . \\]\n$m=2k$ とすると $P(n_3\\le2k\\mid n_2=k)=1-\\tfrac12=\\tfrac12$．記録の間隔は前の記録の番号に比例して伸び（スケール不変），$\\ln n$ の上で見ると記録はほぼ一定の割合で起こる．"
+   }
+  ],
+  "idea": {
+   "tex": "記録の指示変数は独立で確率 $1/n$ を持つため，次の記録までの待ち時間は $1/n$ の裾をもち平均が発散するが，対数スケールでは等間隔的（スケール不変）になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "極値統計",
+   "記録",
+   "独立性",
+   "裾の重い分布",
+   "スケール不変"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false

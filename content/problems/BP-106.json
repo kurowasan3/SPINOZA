@@ -306,6 +306,57 @@
   }
  },
  {
+  "id": "BP-02-016",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-106",
+  "level": 1,
+  "minutes": 20,
+  "theme": "つま先立ちのアキレス腱張力と足首関節力",
+  "topic": "つま先立ちのアキレス腱張力と足首関節力",
+  "statement": {
+   "tex": "体重 $W$ の人が片足でつま先立ちしている．足を剛体のてことみなし，足の重さは無視する．床は足の母指球の点 $B$ で鉛直上向きに $W$ を支える．足首関節の点 $A$ は $B$ から水平に後方へ $b$ の位置にあり，アキレス腱はかかとの点 $H$（$A$ から水平に後方へ $d$，$A$ と同じ高さ）に付着し，水平面から角 $\\alpha$ の向きに後上方へ引く．関節 $A$ には脛の骨から力 $\\boldsymbol F$ が働く．\n\\begin{enumerate}\n\\item アキレス腱の張力 $T$ を求めよ．\n\\item 関節力 $\\boldsymbol F$ の鉛直成分が $\\alpha$ によらず $W(1+b/d)$ となることを示せ．\n\\item $W=700\\ \\mathrm{N}$，$b=12\\ \\mathrm{cm}$，$d=5.0\\ \\mathrm{cm}$，$\\alpha=70^\\circ$ のとき，$T$，$|\\boldsymbol F|$ および $\\boldsymbol F$ が鉛直となす角を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T=\\dfrac{Wb}{d\\sin\\alpha}$　(2) 証明（解説参照）　(3) $T\\approx1.79\\times10^3\\ \\mathrm{N}$，$|\\boldsymbol F|\\approx2.46\\times10^3\\ \\mathrm{N}$，鉛直から約 $14^\\circ$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "前方を $+x$，上を $+y$ とする．$B=(b,0)$，$H=(-d,0)$（$A$ を原点）．腱の力は $T(-\\cos\\alpha,\\ \\sin\\alpha)$．\n\n(1) $A$ まわりのモーメントのつり合い：床反力 $W$ は $B$ で反時計回り $Wb$，腱の鉛直成分は $H$ で時計回り $T\\sin\\alpha\\cdot d$（水平成分は $A$ と同じ高さで作用しモーメント 0）．$Wb=Td\\sin\\alpha$ より $T=\\dfrac{Wb}{d\\sin\\alpha}$．\n\n(2) 鉛直方向のつり合い：$W+T\\sin\\alpha+F_y=0$，$T\\sin\\alpha=Wb/d$ なので $F_y=-W(1+b/d)$．大きさ $W(1+b/d)$ は $\\alpha$ によらない（下向きに骨を押し付ける圧縮力）．水平方向は $F_x=T\\cos\\alpha$．\n\n(3) $T=700\\times0.12/(0.05\\times\\sin70^\\circ)=1788\\ \\mathrm{N}$（体重の 2.55 倍）．$|F_y|=700\\times3.4=2380\\ \\mathrm{N}$，$F_x=1788\\cos70^\\circ=611\\ \\mathrm{N}$，$|\\boldsymbol F|=\\sqrt{2380^2+611^2}=2457\\ \\mathrm{N}$，鉛直から $\\arctan(611/2380)=14.4^\\circ$．\nてこの腕の比 $b/d$ が大きいため，つま先立ちでは関節に体重の 3 倍以上の力がかかる．"
+   }
+  ],
+  "idea": {
+   "tex": "短い腕で長い腕の荷重を支えるてこでは腱と関節に体重の数倍の力が生じる．関節力の鉛直成分は腱の角度によらない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "静力学",
+   "力のモーメント",
+   "生体力学",
+   "アキレス腱"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "BP-02-007",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -453,6 +504,422 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-02-017",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-106",
+  "level": 2,
+  "minutes": 25,
+  "theme": "精密調整モデルの完全適応範囲",
+  "topic": "精密調整モデルの完全適応範囲",
+  "statement": {
+   "tex": "大腸菌の受容体複合体は，メチル化レベル2と3の2状態をとり，それぞれのリン酸化速度定数は誘引物質 $L$ の結合割合 $f=L/(L+K_D)$ を用いて\n\\[ k_a(L)=(1-f)k_0,\\qquad k_b(L)=(1-f)\\cdot3k_0+f\\cdot\\frac35k_0 \\]\n（レベル2の受容体はリガンドが結合するとリン酸化されない）とする．メチル化がゆっくり平衡に達したときのレベル3の割合を $\\alpha$ とすると，実効リン酸化速度は $k_p=(1-\\alpha)k_a+\\alpha k_b$．脱リン酸化速度は $L$ によらない．完全適応のためには $k_p$ が $L$ によらず $k_p=k_0$ に保たれる必要がある．\n\\begin{enumerate}\n\\item 完全適応に必要な $\\alpha$ を $f$ の関数として求めよ．\n\\item $0\\le\\alpha\\le1$ の制約から，完全適応が可能な $L$ の上限を $K_D$ で表せ．\n\\item $L=K_D$ のときの $\\alpha$ の値を求めよ．また $L=0$ での値も述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\alpha=\\dfrac{5f}{10-7f}$．　(2) $f\\le5/6$，すなわち $L\\le5K_D$．　(3) $L=K_D$ で $\\alpha=5/13$，$L=0$ で $\\alpha=0$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $k_0=(1-\\alpha)k_a+\\alpha k_b$ より $\\alpha=\\dfrac{k_0-k_a}{k_b-k_a}$．$k_0-k_a=fk_0$，$k_b-k_a=2(1-f)k_0+\\frac35fk_0=\\bigl(2-\\frac75f\\bigr)k_0$．よって\n\\[ \\alpha=\\frac{f}{2-\\frac75f}=\\frac{5f}{10-7f}. \\]\n\n(2) $\\alpha$ は $f$ について単調増加．$\\alpha\\le1$：$5f\\le10-7f\\Rightarrow f\\le\\frac56$．$f=L/(L+K_D)\\le5/6\\iff L\\le5K_D$．これより強い刺激では，全受容体をレベル3にしても $k_p$ を $k_0$ に戻せず適応は不完全になる．\n\n(3) $L=K_D$ で $f=1/2$：$\\alpha=\\dfrac{5/2}{10-7/2}=\\dfrac{5}{13}\\approx0.385$．$L=0$ では $f=0$ で $\\alpha=0$（全てレベル2で $k_a=k_0$ が既に目標値）．\nこのモデルでの完全適応は，$\\alpha(L)$ がこの特定の関数形に「精密に調整」されることを要求する．"
+   }
+  ],
+  "idea": {
+   "tex": "精密調整型の適応モデルでは，実効速度を一定に保つメチル化割合 α(L) が一意に決まり，α≤1 の制約から完全適応が可能なリガンド濃度に上限（ここでは5K_D）が生じる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $\\alpha$：5f/(10-7f)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "走化性",
+   "完全適応",
+   "メチル化",
+   "受容体",
+   "精密調整"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-02-018",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-106",
+  "level": 2,
+  "minutes": 30,
+  "theme": "分解のある点源からの濃度勾配感知",
+  "topic": "分解のある点源からの濃度勾配感知",
+  "statement": {
+   "tex": "半径 $r_p$ の微小ピペット先端から誘引物質が溶液中に放出され，先端表面で濃度が $c_p$ に保たれている．溶液中で誘引物質は拡散係数 $D$ で拡散し，同時に一次反応で分解される（速度定数 $k$）．遮蔽長を $\\ell=\\sqrt{D/k}$ とする．\n\\begin{enumerate}\n\\item 定常状態の濃度 $c(r)$（$r$ は先端中心からの距離，$c(\\infty)=0$）と，先端から放出される全流束 $F$ を求めよ．\n\\item 先端から距離 $R$（$R\\gg\\rho_0$）にある半径 $\\rho_0$ の細胞が，前後（先端側と反対側）の濃度差の相対値 $\\Delta c/c$ を感知する．線形近似で $\\Delta c/c$ を求めよ．\n\\item $\\rho_0=5\\ \\mu\\mathrm m$，$r_p=0.5\\ \\mu\\mathrm m$，$c_p=10\\ \\mu\\mathrm M$，$\\ell=1000\\ \\mu\\mathrm m$ とする．細胞が向きを判断するには $\\Delta c/c\\ge0.02$ かつ $c(R)\\ge1\\ \\mathrm{nM}$ が必要であるとき，向きを判断できる $R$ の上限を求め，どちらの条件が律速か答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $c(r)=c_p\\dfrac{r_p}{r}e^{-(r-r_p)/\\ell}$，$F=4\\pi Dc_pr_p\\left(1+\\dfrac{r_p}{\\ell}\\right)$　(2) $\\Delta c/c=2\\rho_0\\left(\\dfrac1R+\\dfrac1\\ell\\right)$　(3) $R\\le1000\\ \\mu\\mathrm m$（相対勾配の条件が律速．濃度条件だけなら約 $1330\\ \\mu\\mathrm m$ まで可）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 定常方程式は $D\\nabla^2c-kc=0$，球対称で $\\dfrac{1}{r^2}\\dfrac{d}{dr}\\left(r^2\\dfrac{dc}{dr}\\right)=\\dfrac{c}{\\ell^2}$．$c=u/r$ とおくと $u''=u/\\ell^2$，$c(\\infty)=0$ より $u\\propto e^{-r/\\ell}$．$c(r_p)=c_p$ から\n\\[ c(r)=c_p\\frac{r_p}{r}e^{-(r-r_p)/\\ell}. \\]\n$c'(r)=-c\\left(\\dfrac1r+\\dfrac1\\ell\\right)$ なので先端からの全流束は\n\\[ F=-4\\pi r_p^2Dc'(r_p)=4\\pi Dc_pr_p\\left(1+\\frac{r_p}{\\ell}\\right). \\]\n分解のない場合（$\\ell\\to\\infty$）の $4\\pi Dc_pr_p$ より大きいのは，分解で失われる分を補給し続けるため．\n(2) 細胞の前後は $R\\mp\\rho_0$．$\\Delta c\\approx2\\rho_0|c'(R)|$ より\n\\[ \\frac{\\Delta c}{c}=2\\rho_0\\left(\\frac1R+\\frac1\\ell\\right). \\]\n分解があると相対勾配は遠方でも $2\\rho_0/\\ell$ 以上に保たれるが，絶対濃度は指数関数的に下がる．\n(3) 相対勾配：$10\\,(1/R+10^{-3})\\ge0.02\\iff 1/R\\ge10^{-3}\\iff R\\le1000\\ \\mu\\mathrm m$．濃度：$c(R)=\\dfrac{5}{R}e^{-(R-0.5)/1000}\\ \\mu\\mathrm M\\ge10^{-3}\\ \\mu\\mathrm M$．$R e^{R/1000}\\le5000e^{0.0005}$ を数値的に解くと $R\\le1327\\ \\mu\\mathrm m$（$R\\approx1000\\,W(5)$）．したがって上限は $R=1000\\ \\mu\\mathrm m$ で，相対勾配の条件が律速．"
+   }
+  ],
+  "idea": {
+   "tex": "分解（遮蔽）がある点源では相対勾配が遠方で一定値に下げ止まり，感知範囲を決めるのが相対勾配か絶対濃度かが入れ替わりうる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "拡散方程式",
+   "遮蔽長",
+   "点源",
+   "走化性",
+   "濃度勾配"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-02-019",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-106",
+  "level": 2,
+  "minutes": 25,
+  "theme": "細菌の惰性・熱運動と遊泳",
+  "topic": "細菌の惰性・熱運動と遊泳",
+  "statement": {
+   "tex": "半径 $a=1\\ \\mu\\mathrm m$，密度 $\\rho=10^3\\ \\mathrm{kg/m^3}$ の球形の細菌が，粘性率 $\\eta=10^{-3}\\ \\mathrm{Pa\\,s}$，密度 $\\rho$ の水中を速さ $v=30\\ \\mu\\mathrm m/\\mathrm s$ で泳いでいる．抵抗はストークス抵抗 $6\\pi\\eta av$，$k_BT=4.1\\times10^{-21}\\ \\mathrm J$ とする．\n\\begin{enumerate}\n\\item レイノルズ数 $\\mathrm{Re}=\\rho va/\\eta$ を求めよ．推進をやめたとき，速度が減衰する時定数と，止まるまでに進む距離を求めよ．\n\\item この細菌の熱運動の速度（1方向の根二乗平均）$\\sqrt{k_BT/m}$ を求めよ．これは遊泳速度より大きいが，それでも遊泳が意味をもつのはなぜか．1秒間の拡散による変位（1方向の根二乗平均）と遊泳距離を比べて答えよ．\n\\item 推進力の大きさ $6\\pi\\eta av$ と，粘性だけで作られる力の尺度 $\\eta^2/\\rho$ の比を $\\mathrm{Re}$ で表し，数値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathrm{Re}=3\\times10^{-5}$，時定数 $2.2\\times10^{-7}\\ \\mathrm s$，距離 $6.7\\times10^{-12}\\ \\mathrm m$（原子より小さい）．　(2) 約 $1\\ \\mathrm{mm/s}$．拡散変位 $\\approx0.66\\ \\mu\\mathrm m$ ≪ 遊泳 $30\\ \\mu\\mathrm m$．　(3) $6\\pi\\,\\mathrm{Re}\\approx5.7\\times10^{-4}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathrm{Re}=10^3\\cdot3\\times10^{-5}\\cdot10^{-6}/10^{-3}=3\\times10^{-5}$．質量 $m=\\frac43\\pi a^3\\rho=4.19\\times10^{-15}\\ \\mathrm{kg}$，$\\zeta=6\\pi\\eta a=1.885\\times10^{-8}\\ \\mathrm{kg/s}$．$m\\dot u=-\\zeta u$ より時定数 $\\tau=m/\\zeta=\\frac{2\\rho a^2}{9\\eta}=2.2\\times10^{-7}\\ \\mathrm s$．進む距離 $d=v\\tau=6.7\\times10^{-12}\\ \\mathrm m$（約 0.07 Å）．慣性は事実上ゼロで，推進をやめた瞬間に止まる．\n\n(2) $\\sqrt{k_BT/m}=\\sqrt{4.1\\times10^{-21}/4.19\\times10^{-15}}\\approx1.0\\times10^{-3}\\ \\mathrm{m/s}$（遊泳速度の約30倍）．しかしこの速度は $\\tau\\sim10^{-7}\\ \\mathrm s$ で向きを失うので，変位にはほとんど寄与しない．長時間では拡散係数 $D=k_BT/\\zeta=2.2\\times10^{-13}\\ \\mathrm{m^2/s}$ の拡散になり，1秒での1方向の変位は $\\sqrt{2Dt}\\approx0.66\\ \\mu\\mathrm m$．一方遊泳は向きを保つ限り距離が時間に比例し 1 秒で $30\\ \\mu\\mathrm m$ 進む．時間に比例する変位は $\\sqrt t$ の変位にいずれ勝つので，遊泳は有効である．（同じ理由で，各ステップが独立というブラウン運動の仮定は $\\tau$ より長い時間刻みでよく成り立つ．）\n\n(3) $\\dfrac{6\\pi\\eta av}{\\eta^2/\\rho}=6\\pi\\dfrac{\\rho va}{\\eta}=6\\pi\\,\\mathrm{Re}$．数値は $6\\pi\\cdot3\\times10^{-5}=5.7\\times10^{-4}$（$\\zeta v=5.65\\times10^{-13}\\ \\mathrm N$，$\\eta^2/\\rho=10^{-9}\\ \\mathrm N$）．低レイノルズ数とは，物体にかかる力が粘性の力の尺度に比べて非常に小さい状況だと言い換えられる．"
+   }
+  ],
+  "idea": {
+   "tex": "細菌の慣性緩和時間は 0.2 μs で惰性距離は原子以下．熱速度は遊泳より速いが相関が瞬時に失われるため，長時間では遊泳（∝t）が拡散（∝√t）に勝つ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "低レイノルズ数",
+   "ストークス抵抗",
+   "ブラウン運動",
+   "細菌遊泳",
+   "次元解析"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-02-020",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-106",
+  "level": 2,
+  "minutes": 20,
+  "theme": "沈降とブラウン運動の競合",
+  "topic": "沈降とブラウン運動の競合",
+  "statement": {
+   "tex": "半径 $a$，密度 $\\rho_b$ の球形コロイド粒子が，密度 $\\rho_w\\,(<\\rho_b)$，粘性率 $\\eta$ の水中を沈降する．温度を $T$，重力加速度を $g$ とし，浮力を差し引いた正味の重力を $F=\\frac{4}{3}\\pi a^3\\Delta\\rho\\, g$（$\\Delta\\rho=\\rho_b-\\rho_w$）と書く．慣性は無視し，抵抗はストークス則に従うとする．\n\\begin{enumerate}\n\\item 時刻 $0$ に $z=0$ から出発した粒子の鉛直下向き変位について，平均（沈降によるドリフト）と標準偏差（拡散によるゆらぎ）が等しくなる時刻 $t^*$ と，そのときのドリフト距離 $z^*$ を求めよ．$z^*$ は沈降長 $\\ell=k_BT/F$ を用いて表せ．\n\\item 底のある十分高い容器内で平衡に達したときの粒子濃度 $c(z)$（$z$ は底から上向きの高さ）を，沈降流束と拡散流束のつり合いから求めよ．得られた分布がボルツマン分布と一致するための条件が，ストークス抵抗と拡散係数の間のどんな関係であるかを述べよ．\n\\item $\\Delta\\rho=50\\ \\mathrm{kg/m^3}$，$T=300\\ \\mathrm{K}$，$g=9.81\\ \\mathrm{m/s^2}$ のとき，沈降長が容器の高さ $H=1\\ \\mathrm{cm}$ に等しくなる粒子半径 $a_c$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $t^*=2D/v^2$，$z^*=2D/v=2\\ell$（$v=F/6\\pi\\eta a$，$D=k_BT/6\\pi\\eta a$）　(2) $c(z)=c(0)e^{-z/\\ell}$，$D=k_BT/\\zeta$（$\\zeta=6\\pi\\eta a$，アインシュタインの関係）　(3) $a_c\\approx 5.9\\times10^{-8}\\ \\mathrm{m}\\approx 59\\ \\mathrm{nm}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 抵抗係数を $\\zeta=6\\pi\\eta a$ とすると，終端速度は $v=F/\\zeta$，拡散係数は $D=k_BT/\\zeta$．平均変位は $vt$，分散は $2Dt$ なので\n\\[ vt^*=\\sqrt{2Dt^*}\\ \\Rightarrow\\ t^*=\\frac{2D}{v^2}=\\frac{2k_BT\\,\\zeta}{F^2}. \\]\nこのときのドリフト距離は $z^*=vt^*=2D/v=2k_BT/F=2\\ell$．すなわち，粒子の大きさや粘性によらず，「沈降長の2倍」より短い距離ではゆらぎが，長い距離ではドリフトが支配する（$\\eta$ は $t^*$ にだけ入る）．\n\n(2) 上向きを正とすると，沈降による流束は $-vc$，拡散流束は $-D\\,dc/dz$．平衡では全流束がゼロなので\n\\[ -vc-D\\frac{dc}{dz}=0\\ \\Rightarrow\\ c(z)=c(0)\\exp\\!\\left(-\\frac{v}{D}z\\right). \\]\n$v/D=(F/\\zeta)/D$ である．ボルツマン分布 $c\\propto e^{-Fz/k_BT}$ と一致するには $D\\zeta=k_BT$，すなわち $D=k_BT/(6\\pi\\eta a)$（アインシュタインの関係）が必要で，このとき減衰長は $\\ell=k_BT/F$ になる．\n\n(3) $\\ell=H$ より\n\\[ a_c=\\left(\\frac{3k_BT}{4\\pi\\Delta\\rho\\, g H}\\right)^{1/3}=\\left(\\frac{3\\times 4.14\\times10^{-21}}{4\\pi\\times 50\\times 9.81\\times 0.01}\\right)^{1/3}\\approx 5.9\\times10^{-8}\\ \\mathrm{m}. \\]\nこれより大きい粒子は底に溜まり，小さい粒子は容器全体にほぼ一様に分散する．"
+   }
+  ],
+  "idea": {
+   "tex": "ドリフトと拡散の比較は沈降長 $k_BT/F$ だけで決まり，その長さはアインシュタインの関係を通して平衡分布の減衰長と一致する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ストークス抵抗",
+   "拡散",
+   "沈降平衡",
+   "アインシュタインの関係",
+   "ペクレ数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-02-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-106",
+  "level": 2,
+  "minutes": 20,
+  "theme": "臨界力とレイノルズ数のスケーリング",
+  "topic": "臨界力とレイノルズ数のスケーリング",
+  "statement": {
+   "tex": "密度 $\\rho$，粘性率 $\\eta$ の液体中を，半径 $a$ の物体が一定の推進力 $F$ で速度 $v$ で動いている．\n\\begin{enumerate}\n\\item $\\rho$ と $\\eta$ だけから作られる力の次元をもつ量 $F_c$ を求め，水（$\\rho=10^3\\ \\mathrm{kg/m^3}$，$\\eta=10^{-3}\\ \\mathrm{Pa\\,s}$）での値を求めよ．\n\\item 抵抗がストークス則 $F=6\\pi\\eta av$ に従う場合と，慣性抵抗 $F\\sim\\rho v^2a^2$（数係数は1とする）に従う場合のそれぞれで，レイノルズ数 $\\mathrm{Re}=\\rho va/\\eta$ を $F/F_c$ で表せ．ストークスの場合，$\\mathrm{Re}$ は物体の大きさに依存するか．$F=1\\ \\mathrm{pN}$ の分子モーターで駆動される物体の $\\mathrm{Re}$ を求めよ．\n\\item 半径 $a=1\\ \\mathrm{\\mu m}$，密度 $\\rho_b=1.1\\times10^3\\ \\mathrm{kg/m^3}$ の細菌が $v=30\\ \\mathrm{\\mu m/s}$ で泳いでいて，突然推進を止めた．惰性で進む距離 $d$ を求め，$d/a$ を $\\mathrm{Re}$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $F_c=\\eta^2/\\rho$，水で $10^{-9}\\ \\mathrm{N}$　(2) ストークス：$\\mathrm{Re}=\\dfrac{F}{6\\pi F_c}$（大きさによらない），$1\\ \\mathrm{pN}$ で $\\mathrm{Re}\\approx5\\times10^{-5}$．慣性抵抗：$\\mathrm{Re}=\\sqrt{F/F_c}$　(3) $d=\\dfrac{2\\rho_ba^2v}{9\\eta}\\approx7\\times10^{-12}\\ \\mathrm{m}$，$\\dfrac da=\\dfrac29\\dfrac{\\rho_b}{\\rho}\\mathrm{Re}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $[\\rho]=\\mathrm{kg\\,m^{-3}}$，$[\\eta]=\\mathrm{kg\\,m^{-1}s^{-1}}$．$\\eta^2/\\rho$ の次元は $\\mathrm{kg^2m^{-2}s^{-2}}/(\\mathrm{kg\\,m^{-3}})=\\mathrm{kg\\,m\\,s^{-2}}=\\mathrm N$．よって $F_c=\\eta^2/\\rho$ で，水では $(10^{-3})^2/10^3=10^{-9}\\ \\mathrm N$．\n\n(2) ストークスでは $v=F/(6\\pi\\eta a)$ なので\n\\[ \\mathrm{Re}=\\frac{\\rho a}{\\eta}\\cdot\\frac{F}{6\\pi\\eta a}=\\frac{\\rho F}{6\\pi\\eta^2}=\\frac{F}{6\\pi F_c}. \\]\n$a$ が消えるので，力が与えられれば Re は大きさによらない．$F=10^{-12}\\ \\mathrm N$ では $\\mathrm{Re}=10^{-12}/(6\\pi\\times10^{-9})\\approx5.3\\times10^{-5}$．慣性抵抗では $va=\\sqrt{F/\\rho}$ なので $\\mathrm{Re}=\\frac{\\rho}{\\eta}\\sqrt{F/\\rho}=\\sqrt{\\rho F}/\\eta=\\sqrt{F/F_c}$．どちらの場合も $F\\ll F_c$ なら $\\mathrm{Re}\\ll1$ で，Re は「力が $F_c$ に比べてどれだけ大きいか」で決まる．\n\n(3) 運動方程式 $m\\dot v=-6\\pi\\eta av$ より $v$ は時定数 $\\tau=m/(6\\pi\\eta a)$ で減衰し，進む距離は $d=v\\tau$．$m=\\frac43\\pi a^3\\rho_b$ より\n\\[ d=\\frac{2\\rho_ba^2v}{9\\eta}=\\frac{2\\times1.1\\times10^3\\times10^{-12}\\times3\\times10^{-5}}{9\\times10^{-3}}\\approx7.3\\times10^{-12}\\ \\mathrm m, \\]\nこれは原子の大きさより小さい．$\\dfrac da=\\dfrac29\\dfrac{\\rho_b}{\\rho}\\cdot\\dfrac{\\rho va}{\\eta}=\\dfrac29\\dfrac{\\rho_b}{\\rho}\\mathrm{Re}$（$\\mathrm{Re}=3\\times10^{-5}$，$d/a\\approx7\\times10^{-6}$）．"
+   }
+  ],
+  "idea": {
+   "tex": "液体固有の力 $\\eta^2/\\rho$ を基準にすると，ストークス領域の Re は物体の大きさによらず推進力だけで決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "レイノルズ数",
+   "次元解析",
+   "ストークス抵抗",
+   "細菌遊泳",
+   "臨界力"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-02-022",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-106",
+  "level": 2,
+  "minutes": 30,
+  "theme": "封じた水路での濃度緩和の初期と後期",
+  "topic": "封じた水路での濃度緩和の初期と後期",
+  "statement": {
+   "tex": "長さ $L$ の細い水路（$0\\le x\\le L$）で細菌の濃度 $C(x,t)$ が拡散方程式 $\\partial_tC=D\\partial_x^2C$ に従う．$t=0$ で濃度は線形 $C(x,0)=C_0+(C_1-C_0)x/L$ であり，同時に両端を封じた（$\\partial_xC=0$）．\n\\begin{enumerate}\n\\item 解を余弦級数で求め，中点 $x=L/2$ の濃度が全時刻で一定であることを，級数と対称性の両方から説明せよ．\n\\item 端の濃度差 $\\Delta(t)=C(L,t)-C(0,t)$ が初期値の1\\%になる時刻を，主要項の近似で $L^2/D$ を単位として求めよ．\n\\item ごく初期（$Dt\\ll L^2$）の端点濃度 $C(0,t)$ のふるまいを求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $C=C_0+(C_1-C_0)\\left[\\dfrac12-\\displaystyle\\sum_{n\\,\\text{奇数}}\\dfrac{4}{n^2\\pi^2}\\cos\\dfrac{n\\pi x}{L}e^{-n^2\\pi^2Dt/L^2}\\right]$，中点で $\\cos(n\\pi/2)=0$ より $C=(C_0+C_1)/2$　(2) $t\\simeq\\dfrac{\\ln(800/\\pi^2)}{\\pi^2}\\dfrac{L^2}{D}\\approx0.445\\,\\dfrac{L^2}{D}$　(3) $C(0,t)\\simeq C_0+(C_1-C_0)\\dfrac{2}{L}\\sqrt{\\dfrac{Dt}{\\pi}}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $C=\\sum_n a_n\\cos\\frac{n\\pi x}{L}e^{-n^2\\pi^2Dt/L^2}$ は境界条件を満たす．初期値 $x/L$ を展開すると $a_0=\\tfrac12$，$a_n=\\dfrac2L\\int_0^L\\dfrac xL\\cos\\dfrac{n\\pi x}{L}dx=\\dfrac{2((-1)^n-1)}{n^2\\pi^2}$，すなわち奇数 $n$ で $-4/(n^2\\pi^2)$，偶数で 0．これに $C_1-C_0$ をかけて $C_0$ を加えれば上の解を得る．\n$x=L/2$ では奇数 $n$ に対し $\\cos(n\\pi/2)=0$ なので $C(L/2,t)=(C_0+C_1)/2$．対称性からは：$u=C-\\frac{C_0+C_1}2$ は初期に $x\\to L-x$ で反対称で，方程式と境界条件はこの反転で不変なので $u$ は常に反対称，よって中点で 0．\n(2) $\\Delta(t)=(C_1-C_0)\\sum_{n\\,\\text{奇数}}\\dfrac{8}{n^2\\pi^2}e^{-n^2\\pi^2Dt/L^2}$（$t=0$ で $\\sum8/(n^2\\pi^2)=1$）．主要項 $\\dfrac{8}{\\pi^2}e^{-\\pi^2Dt/L^2}=0.01$ より\n\\[ t=\\frac{L^2}{\\pi^2D}\\ln\\frac{800}{\\pi^2}=\\frac{4.395}{\\pi^2}\\frac{L^2}{D}\\approx0.445\\frac{L^2}{D}. \\]\nこのとき $n=3$ 項は $e^{-9\\times4.395}$ 程度で無視できる．\n(3) 初期には端から $\\sqrt{Dt}$ 程度の範囲しか境界の影響を受けないので，$x=0$ 近傍を半無限 $x>0$，初期値 $C_0+gx$（$g=(C_1-C_0)/L$），$\\partial_xC=0$ と見なせる．鏡像法で初期値を偶関数 $C_0+g|x|$ に拡張すると，熱核との畳み込みで\n\\[ C(0,t)=C_0+g\\,\\mathrm E|X|,\\quad X\\sim N(0,2Dt),\\quad \\mathrm E|X|=\\sqrt{\\frac{2\\cdot2Dt}{\\pi}}=2\\sqrt{\\frac{Dt}{\\pi}}. \\]\nよって $C(0,t)\\simeq C_0+(C_1-C_0)\\dfrac2L\\sqrt{\\dfrac{Dt}{\\pi}}$．封じた端では濃度勾配が急に 0 になり，端に向かって流れていた細菌がたまって濃度が $\\sqrt t$ で上がる．"
+   }
+  ],
+  "idea": {
+   "tex": "線形初期分布の緩和では中点の濃度が対称性で厳密に固定され，初期は鏡像法による √t の端点上昇，後期は最低モードの指数減衰で記述される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "拡散方程式",
+   "ノイマン境界条件",
+   "フーリエ級数",
+   "鏡像法",
+   "緩和時間"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-02-023",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-106",
+  "level": 2,
+  "minutes": 30,
+  "theme": "点源からの拡散信号の到達時刻",
+  "topic": "点源からの拡散信号の到達時刻",
+  "statement": {
+   "tex": "細胞が時刻 $t=0$ に原点からシグナル分子を量 $M$ だけ瞬間的に放出し，分子は $d$ 次元空間で拡散係数 $D$ で拡散する．\n\\begin{enumerate}\n\\item 相似解 $C=t^{-p}F(\\xi)$，$\\xi=r/\\sqrt{Dt}$ を仮定して，全量の保存から $p$ を決め，$F$ を求めて $C(r,t)$ を書け．\n\\item 距離 $r$ にある受容細胞で濃度が最大になる時刻 $t^*$ を求めよ．$d=3$ での最大濃度を $M,r$ で表せ．\n\\item 3次元で，放出が瞬間的でなく $t>0$ で一定の割合 $Q$ で続く場合，距離 $r$ での濃度が定常値の半分に達する時刻を $r^2/D$ を単位として数値で求めよ．（$\\mathrm{erfc}(z)=1/2$ の解は $z\\approx0.4769$）\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p=d/2$，$C=\\dfrac{M}{(4\\pi Dt)^{d/2}}e^{-r^2/4Dt}$　(2) $t^*=\\dfrac{r^2}{2dD}$，$d=3$ で $C_{\\max}=\\left(\\dfrac{3}{2\\pi e}\\right)^{3/2}\\dfrac{M}{r^3}\\approx0.0736\\,\\dfrac{M}{r^3}$　(3) $C=\\dfrac{Q}{4\\pi Dr}\\mathrm{erfc}\\dfrac{r}{\\sqrt{4Dt}}$，半分になるのは $t\\approx1.10\\,r^2/D$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 全量 $\\int C\\,d^dx=t^{-p}(Dt)^{d/2}\\int F(\\xi)d^d\\xi$ が $t$ によらないためには $p=d/2$．$\\partial_tC=\\dfrac{D}{r^{d-1}}\\partial_r(r^{d-1}\\partial_rC)$ に代入すると\n\\[ -\\frac d2F-\\frac\\xi2F'=\\frac{1}{\\xi^{d-1}}(\\xi^{d-1}F')'\\iff\\left(\\xi^{d-1}F'+\\frac{\\xi^d}{2}F\\right)'=0. \\]\n$\\xi\\to0$ で括弧内 $\\to0$ なので $F'=-\\frac\\xi2F$，$F\\propto e^{-\\xi^2/4}$．規格化して $C=\\dfrac{M}{(4\\pi Dt)^{d/2}}e^{-r^2/4Dt}$．\n(2) $\\ln C=\\text{const}-\\frac d2\\ln t-\\frac{r^2}{4Dt}$ を $t$ で微分して 0：$-\\frac{d}{2t}+\\frac{r^2}{4Dt^2}=0$，$t^*=\\dfrac{r^2}{2dD}$．$d=3$ で $t^*=r^2/6D$，\n\\[ C_{\\max}=\\frac{M}{(4\\pi Dr^2/6D)^{3/2}}e^{-3/2}=\\left(\\frac{3}{2\\pi e}\\right)^{3/2}\\frac{M}{r^3}\\approx0.0736\\frac{M}{r^3}. \\]\n$D$ によらず，信号の強さは $r^{-3}$ で急速に弱まる．\n(3) 重ね合わせで $C(r,t)=\\int_0^tQ\\dfrac{e^{-r^2/4Ds}}{(4\\pi Ds)^{3/2}}ds$．$u=r/\\sqrt{4Ds}$ と置換すると $ds=-\\dfrac{r^2}{2D}u^{-3}du$ で\n\\[ C=\\frac{Q}{4\\pi Dr}\\cdot\\frac{2}{\\sqrt\\pi}\\int_{r/\\sqrt{4Dt}}^\\infty e^{-u^2}du=\\frac{Q}{4\\pi Dr}\\mathrm{erfc}\\frac{r}{\\sqrt{4Dt}}. \\]\n定常値は $Q/(4\\pi Dr)$．半分は $r/\\sqrt{4Dt}=0.4769$，$t=\\dfrac{r^2}{4D(0.4769)^2}\\approx1.10\\,\\dfrac{r^2}{D}$．瞬間放出のピーク時刻 $r^2/6D$ より約6.6倍遅い．"
+   }
+  ],
+  "idea": {
+   "tex": "次元 d の拡散で点源信号のピーク到達時刻は r²/(2dD) で，連続放出では定常値の半分に達するまでにその数倍かかる．相似解と重ね合わせで陽に求まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "拡散方程式",
+   "相似解",
+   "点源",
+   "グリーン関数",
+   "細胞間シグナル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-02-024",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-106",
+  "level": 2,
+  "minutes": 20,
+  "theme": "高重力惑星での四足動物の大きさと歩行",
+  "topic": "高重力惑星での四足動物の大きさと歩行",
+  "statement": {
+   "tex": "質量が地球の 8 倍，半径が地球の 2 倍の岩石惑星がある．この惑星の陸上四足動物を，地球の四足動物と幾何学的に相似（全長さの比 $\\lambda$，密度は同じ）であるとしてモデル化する．\n\\begin{enumerate}\n\\item 惑星の表面重力加速度と平均密度は地球の何倍か．また，脚の骨にかかる最大応力（体重 / 骨断面積）が地球の動物と同じになるための $\\lambda$ と，体重（質量）の比を求めよ．\n\\item 歩行を倒立振り子とみなすと，歩行から走行に切り替わる速さはフルード数 $\\mathrm{Fr}=v^2/(gh)$（$h$ は脚の長さ）が一定値 $0.5$ に達するときである．地球で $h=1.0\\ \\mathrm{m}$ の動物の切り替え速さと，(1) の相似な惑星の動物の切り替え速さを求めよ．また，脚の振り子としての自然な振動周期は何倍になるか．\n\\item 逆に，地球と同じ大きさ（$\\lambda=1$）のまま応力を同じに保つには，骨の断面積と直径をそれぞれ何倍にすればよいか（体重増加は無視してよい）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $g$ は 2 倍，密度は 1 倍，$\\lambda=1/2$，質量は $1/8$　(2) 地球 $2.2\\ \\mathrm{m/s}$，惑星も $2.2\\ \\mathrm{m/s}$（同じ），周期は $1/2$ 倍　(3) 断面積 2 倍，直径 $\\sqrt2$ 倍"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $g\\propto M/R^2$ より $g'/g = 8/2^2 = 2$．$\\rho\\propto M/R^3 = 8/8 = 1$．\n骨の応力 $\\sigma \\sim mg/A \\propto (\\rho L^3) g / L^2 = \\rho g L$．$\\sigma$ を同じにするには $gL$ を一定にすればよく，$\\lambda = L'/L = g/g' = 1/2$．質量比は $\\lambda^3 = 1/8$．\n\n(2) 地球：$v=\\sqrt{\\mathrm{Fr}\\,gh}=\\sqrt{0.5\\times9.8\\times1.0}=2.2\\ \\mathrm{m/s}$．\n惑星：$g'h' = (2g)(h/2) = gh$ なので $v'=v=2.2\\ \\mathrm{m/s}$．応力一定の条件 $gL=$ 一定とフルード相似 $v^2\\propto gL$ が同じ組合せ $gL$ を含むため，体が半分になっても歩行速度は変わらない．\n振り子の周期 $T\\propto\\sqrt{h/g}$ は $\\sqrt{(1/2)/2}=1/2$ 倍．つまり脚を 2 倍の頻度で振り，歩幅が半分で同じ速さになる．\n\n(3) $\\sigma = mg/A$ で $m$ 一定，$g$ が 2 倍なので $A$ を 2 倍にすればよい．直径は $\\sqrt{2}\\approx1.41$ 倍．"
+   }
+  ],
+  "idea": {
+   "tex": "骨の応力一定は gL 一定を要求し，歩行のフルード相似 v^2∝gL と同じ組合せなので，高重力惑星の動物は小型化しても歩行速度が変わらない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "スケーリング則",
+   "フルード数",
+   "骨の応力",
+   "表面重力",
+   "生物力学"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false
@@ -615,6 +1082,1044 @@
   }
  },
  {
+  "id": "BP-02-025",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-106",
+  "level": 3,
+  "minutes": 35,
+  "theme": "ドナン平衡と浸透圧の不安定性",
+  "topic": "ドナン平衡と浸透圧の不安定性",
+  "statement": {
+   "tex": "膜は K$^+$ と Cl$^-$ を通すが，大きな陰イオン A$^-$ を通さない．はじめ，内側（体積 $V_i$）に K$^+$A$^-$ 100 mM と KCl 100 mM，外側（体積 $V_o=V_i$）に KCl 200 mM がある．水の移動は無視し，温度は $T=298\\ \\mathrm K$（$RT/F=25.7\\ \\mathrm{mV}$）とする．\n\\begin{enumerate}\n\\item ドナン平衡での内外の K$^+$，Cl$^-$ 濃度と，膜電位 $V_m=\\phi_i-\\phi_o$ を求めよ．\n\\item 平衡での内外の浸透圧差 $\\Delta\\Pi=RT\\Delta c_{\\rm tot}$ を求めよ（理想溶液）．\n\\item 今度は外側が十分大きな KCl 200 mM の浴で，水が自由に出入りして細胞体積が変わるとする（A$^-$ の量は一定）．ドナン平衡と浸透平衡が同時に成立する体積が存在しないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 内：K$^+$ 1600/7 ≈ 228.6 mM，Cl$^-$ 900/7 ≈ 128.6 mM；外：K$^+$=Cl$^-$=1200/7 ≈ 171.4 mM；$V_m\\approx-7.4\\ \\mathrm{mV}$．　(2) $\\Delta c_{\\rm tot}=800/7\\approx114\\ \\mathrm{mM}$，$\\Delta\\Pi\\approx2.8\\times10^5\\ \\mathrm{Pa}$（約2.8気圧，内側が高い）．　(3) 証明（解説参照）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 外から内へ KCl が $y$ mM 移るとする（等体積）．内：$[\\mathrm K]_i=200+y$，$[\\mathrm{Cl}]_i=100+y$；外：$[\\mathrm K]_o=[\\mathrm{Cl}]_o=200-y$．K と Cl のネルンスト電位が等しい条件 $[\\mathrm K]_i[\\mathrm{Cl}]_i=[\\mathrm K]_o[\\mathrm{Cl}]_o$ より\n\\[ (200+y)(100+y)=(200-y)^2\\Rightarrow 700y=20000,\\ y=\\frac{200}{7}\\approx28.6. \\]\nよって内 K$^+=1600/7\\approx228.6$，Cl$^-=900/7\\approx128.6$，A$^-=100$；外 K$^+$=Cl$^-=1200/7\\approx171.4$（mM）．\n\\[ V_m=\\frac{RT}{F}\\ln\\frac{[\\mathrm K]_o}{[\\mathrm K]_i}=25.7\\ln\\frac34\\approx-7.4\\ \\mathrm{mV}. \\]\n(2) 内の総濃度 $228.6+128.6+100=457.1$，外 $342.9$ mM．差 $800/7\\approx114.3\\ \\mathrm{mM}=114.3\\ \\mathrm{mol/m^3}$．\n$\\Delta\\Pi=RT\\Delta c=8.314\\times298\\times114.3\\approx2.8\\times10^5\\ \\mathrm{Pa}$．水は内側へ入ろうとする．\n\n(3) 内側の濃度を $K,\\ C,\\ a$（A$^-$）とする．電気的中性 $K=C+a$，ドナン条件 $KC=200^2$，浸透平衡 $K+C+a=400$（mM）．相加相乗平均より $K+C\\ge2\\sqrt{KC}=400$ なので，浸透平衡には $a\\le0$ が必要．$a>0$ では常に内側の浸透圧が高く，水が流入して体積が増えても $a$ は薄まるだけで0にはならない．したがって細胞は際限なく膨潤する．実際の細胞は Na$^+$/K$^+$ ポンプで Na$^+$ を実効的に非透過にする（二重ドナン）ことでこの不安定性を回避している．"
+   }
+  ],
+  "idea": {
+   "tex": "非透過イオンがある限り，ドナン平衡では内側の総濃度が必ず外側を上回り，浸透平衡と両立しない（ポンプが必要な理由）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ドナン平衡",
+   "ネルンスト電位",
+   "浸透圧",
+   "細胞体積調節",
+   "ナトリウムポンプ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-02-026",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-106",
+  "level": 3,
+  "minutes": 35,
+  "theme": "伝達関数と適応の破れ",
+  "topic": "伝達関数と適応の破れ",
+  "statement": {
+   "tex": "走化性ネットワークの線形化モデル\n\\[ \\frac{d\\,\\delta C}{dt}=-(k_++k_m')\\delta C+k_-\\delta C^*+\\Gamma\\,\\delta L,\\qquad \\frac{d\\,\\delta C^*}{dt}=k_+\\delta C-(k_-+k_m)\\delta C^*-\\Gamma\\,\\delta L \\]\nを考える（$C^*$ は活性受容体，$\\Gamma$ はリガンド感受性の定数，$k_m'$ は非活性型の脱メチル化速度）．$\\delta L\\propto e^{i\\omega t}$ に対する伝達関数を $T(\\omega)=\\delta C^*/\\delta L$ とする．\n\\begin{enumerate}\n\\item $T(\\omega)$ を求めよ．\n\\item ステップ刺激に対する定常応答 $T(0)$ を求め，完全適応（$T(0)=0$）の条件を述べよ．\n\\item $k_m'=0$ のとき $|T(\\omega)|$ を最大にする $\\omega^*$ と最大値を求めよ．$k_+=8\\,{\\rm s^{-1}}$，$k_-=2\\,{\\rm s^{-1}}$，$k_m=0.02\\,{\\rm s^{-1}}$ で $\\omega^*$ を求め，次に $k_m'=0.002\\,{\\rm s^{-1}}$ としたとき $|T(0)|$ が $k_m'=0$ のピーク値 $|T(\\omega^*)|$ の何倍かを求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T(\\omega)=\\dfrac{-\\Gamma(i\\omega+k_m')}{(i\\omega+k_++k_m')(i\\omega+k_-+k_m)-k_+k_-}$．　(2) $T(0)=\\dfrac{-\\Gamma k_m'}{k_+k_m+k_m'(k_-+k_m)}$，完全適応は $k_m'=0$．　(3) $\\omega^*=\\sqrt{k_+k_m}$，$|T|_{\\max}=\\dfrac{|\\Gamma|}{k_++k_-+k_m}$；$\\omega^*=0.4\\,{\\rm s^{-1}}$，比 $\\approx0.122$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\delta C,\\delta C^*\\propto e^{i\\omega t}$ として\n\\[ \\begin{pmatrix}i\\omega+k_++k_m' & -k_-\\\\ -k_+ & i\\omega+k_-+k_m\\end{pmatrix}\\begin{pmatrix}\\delta C\\\\ \\delta C^*\\end{pmatrix}=\\Gamma\\delta L\\begin{pmatrix}1\\\\ -1\\end{pmatrix}. \\]\nクラメルの公式で $\\delta C^*=\\Gamma\\delta L\\,\\dfrac{(i\\omega+k_++k_m')(-1)+k_+}{D}=\\dfrac{-\\Gamma(i\\omega+k_m')}{D}\\delta L$，$D=(i\\omega+k_++k_m')(i\\omega+k_-+k_m)-k_+k_-$．\n\n(2) $\\omega=0$：$D(0)=(k_++k_m')(k_-+k_m)-k_+k_-=k_+k_m+k_m'k_-+k_m'k_m$．\n\\[ T(0)=\\frac{-\\Gamma k_m'}{k_+k_m+k_m'(k_-+k_m)}, \\]\n$k_m'=0$ のときに限り $T(0)=0$ で完全適応（活性型だけが脱メチル化されるという積分フィードバックの構造）．\n\n(3) $k_m'=0$ で $D=-\\omega^2+i\\omega(k_++k_-+k_m)+k_+k_m$，\n\\[ |T|^2=\\frac{\\Gamma^2\\omega^2}{(k_+k_m-\\omega^2)^2+\\omega^2(k_++k_-+k_m)^2}=\\frac{\\Gamma^2}{\\bigl(\\frac{k_+k_m}{\\omega}-\\omega\\bigr)^2+(k_++k_-+k_m)^2}. \\]\n最大は $\\omega^2=k_+k_m$ で，$|T|_{\\max}=|\\Gamma|/(k_++k_-+k_m)$（帯域通過フィルター）．数値：$\\omega^*=\\sqrt{8\\times0.02}=0.4\\,{\\rm s^{-1}}$（周期約16 s），$|T|_{\\max}=|\\Gamma|/10.02$．\n$k_m'=0.002$：$|T(0)|=\\dfrac{0.002|\\Gamma|}{0.16+0.002\\times2.02}=\\dfrac{0.002|\\Gamma|}{0.16404}$．比は\n\\[ \\frac{|T(0)|}{|T|_{\\max}}=\\frac{0.002\\times10.02}{0.16404}\\approx0.122. \\]\n非活性型の脱メチル化がわずか $k_m/10$ でも，ステップ刺激への残留応答は最も感度の高い周波数での応答の約12%に達する．"
+   }
+  ],
+  "idea": {
+   "tex": "走化性ネットワークの伝達関数は ω→0 で k_m' に比例する残留応答をもち，k_m'=0 のとき √(k_+k_m) にピークをもつ帯域通過（微分器）となる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "走化性",
+   "伝達関数",
+   "完全適応",
+   "帯域通過フィルター",
+   "積分フィードバック"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-02-027",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-106",
+  "level": 3,
+  "minutes": 30,
+  "theme": "一様勾配中の細胞による勾配の増幅",
+  "topic": "一様勾配中の細胞による勾配の増幅",
+  "statement": {
+   "tex": "外部の拡散係数 $D_o$ の溶液中に，遠方で一様な勾配 $c\\to c_0+Gx$ をもつ定常濃度場がある．原点に半径 $a$ の細胞を置く．細胞内部では同じ物質が拡散係数 $D_i$ で拡散でき，表面では濃度と法線方向の流束が連続とする（生成・分解はない）．\n\\begin{enumerate}\n\\item 細胞が球のとき，細胞表面の濃度が $c_0+\\alpha Ga\\cos\\theta$（$\\theta$ は $x$ 軸からの角度）となることを示し，$\\alpha$ を $D_o,D_i$ で表せ．\n\\item 細胞が $z$ 軸方向に無限に長い円柱（基板上を這う扁平な細胞の2次元モデル）のとき，同様に $\\alpha$ を求めよ．\n\\item 不透過な細胞（$D_i=0$）では，球と円柱で表面の前後濃度差は細胞がない場合の何倍になるか．また，$D_i>D_o$ のとき何が起こるか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\alpha=\\dfrac{3D_o}{2D_o+D_i}$　(2) $\\alpha=\\dfrac{2D_o}{D_o+D_i}$　(3) 球 $3/2$ 倍，円柱 $2$ 倍；$D_i>D_o$ では $\\alpha<1$ で差は縮小"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 外部・内部とも $\\nabla^2c=0$．遠方条件と $\\cos\\theta$ 依存性から\n\\[ c_{\\rm out}=c_0+G\\left(r+\\frac{B}{r^2}\\right)\\cos\\theta,\\qquad c_{\\rm in}=c_0+Cr\\cos\\theta \\]\n（内部は原点で正則）．$r=a$ での濃度連続：$G(a+B/a^2)=Ca$．流束連続：$D_oG(1-2B/a^3)=D_iC$．$B$ を消去する（第1式から $B/a^3=C/G-1$，第2式に代入：$D_oG(3-2C/G)=D_iC$）\n\\[ C=\\frac{3D_o}{2D_o+D_i}G. \\]\n表面濃度は $c_0+Ca\\cos\\theta$ なので $\\alpha=\\dfrac{3D_o}{2D_o+D_i}$．（誘電体球の内部電場と同じ構造．）\n(2) 2次元では $c_{\\rm out}=c_0+G(r+B/r)\\cos\\theta$，$c_{\\rm in}=c_0+Cr\\cos\\theta$．$G(a+B/a)=Ca$，$D_oG(1-B/a^2)=D_iC$．$B/a^2=C/G-1$ を代入して $D_oG(2-C/G)=D_iC$，\n\\[ C=\\frac{2D_o}{D_o+D_i}G,\\qquad\\alpha=\\frac{2D_o}{D_o+D_i}. \\]\n(3) $D_i=0$：球 $\\alpha=3/2$，円柱 $\\alpha=2$．不透過な細胞は流れを迂回させ，前面にたまり背面で欠乏するので表面の前後差が拡大する（2次元の方が迂回の効果が大きい）．$D_i=D_o$ なら $\\alpha=1$ で細胞は見えない．$D_i>D_o$ では $\\alpha<1$：細胞内部が流束の「近道」になり，内部で濃度が平坦化して表面の前後差はむしろ小さくなる．"
+   }
+  ],
+  "idea": {
+   "tex": "細胞を誘電体球（円柱）と同じ境界値問題として扱うと，内部拡散の有無と次元で勾配の増幅率が 3/2, 2 などに変わる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラプラス方程式",
+   "境界値問題",
+   "双極子",
+   "走化性",
+   "勾配増幅"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-02-028",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-106",
+  "level": 3,
+  "minutes": 30,
+  "theme": "局所興奮・大域抑制モデルの応答",
+  "topic": "局所興奮・大域抑制モデルの応答",
+  "statement": {
+   "tex": "半径1の円形細胞の膜上（角度 $\\theta$）に，外部シグナル $c(\\theta,t)$ に比例して作られる局所興奮因子 $a$ と大域抑制因子 $i$ がある：\n\\[ \\partial_ta=\\gamma_a(c-a)+D_a\\partial_\\theta^2a,\\qquad \\partial_ti=\\gamma_i(c-i)+D_i\\partial_\\theta^2i. \\]\n細胞の応答は比 $r=a/i$ で決まるとする．\n\\begin{enumerate}\n\\item 一様なシグナルを時刻 0 に $c_0$ から $\\lambda c_0$（$\\lambda>1$）に変える．$r(t)$ を求め，応答が $c_0$ によらず $\\lambda$ だけで決まること，および $\\gamma_a>\\gamma_i$ なら $r$ の最大値が $\\lambda$ によらず $\\gamma_a/\\gamma_i$ を超えないことを示せ．（$\\gamma_a=5,\\ \\gamma_i=1,\\ \\lambda=2$ のときの最大値も数値で示せ．）\n\\item 定常シグナル $c=c_0+c_n\\cos n\\theta$（$c_n\\ll c_0$）に対する定常応答を $r\\approx1+S_n\\dfrac{c_n}{c_0}\\cos n\\theta$ と書くとき，$S_n$ を求めよ．\n\\item $\\gamma_a=\\gamma_i=1,\\ D_a=0.01,\\ D_i=1$ のとき，$S_n$ を最大にする正の整数 $n$ を求めよ．この結果は細胞がどのような空間パターンに最も敏感であることを意味するか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $r(t)=\\dfrac{\\lambda-(\\lambda-1)e^{-\\gamma_at}}{\\lambda-(\\lambda-1)e^{-\\gamma_it}}$，$r<\\gamma_a/\\gamma_i$；$\\lambda=2$ で最大 $\\approx1.41$（$t\\approx0.316$）　(2) $S_n=\\dfrac{\\gamma_a}{\\gamma_a+n^2D_a}-\\dfrac{\\gamma_i}{\\gamma_i+n^2D_i}$　(3) $n=3$（$S_3\\approx0.817$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 一様なら拡散項は消え，$a(0)=i(0)=c_0$ から $a=c_0[\\lambda-(\\lambda-1)e^{-\\gamma_at}]$，$i$ も同様．比をとると $c_0$ が消え\n\\[ r(t)=\\frac{\\lambda-(\\lambda-1)e^{-\\gamma_at}}{\\lambda-(\\lambda-1)e^{-\\gamma_it}}\\xrightarrow{t\\to\\infty}1 \\]\n（完全適応，かつ倍率だけに応答する）．$p=(\\lambda-1)/\\lambda\\in(0,1)$ とおくと $r=\\dfrac{1-pe^{-\\gamma_at}}{1-pe^{-\\gamma_it}}$．$x=e^{-\\gamma_i t}$，$\\kappa=\\gamma_a/\\gamma_i>1$ として $r=\\dfrac{1-px^\\kappa}{1-px}$．$1-px^\\kappa<\\kappa(1-px)$ を示せばよい．$\\phi(p)=\\kappa(1-px)-(1-px^\\kappa)$ は $p$ について線形で，$\\phi(0)=\\kappa-1>0$，$\\phi(1)=\\kappa(1-x)-(1-x^\\kappa)\\ge0$（$1-x^\\kappa\\le\\kappa(1-x)$ は $x^\\kappa$ の凸性から）．よって $0<p<1$ で $\\phi>0$，$r<\\kappa=\\gamma_a/\\gamma_i$．$\\lambda\\to\\infty$，$t\\to0$ でこの上限に近づく．$\\gamma_a=5,\\gamma_i=1,\\lambda=2$ では $u=e^{-t}$ として $dr/du=0\\iff2u^5-5u^4+1=0$，$u\\approx0.729$，$t\\approx0.316$，$r_{\\max}\\approx1.41$．\n(2) $a=c_0+\\beta_a\\cos n\\theta$ を代入すると $\\partial_\\theta^2\\to-n^2$ で，定常では $0=\\gamma_a(c_n-\\beta_a)-n^2D_a\\beta_a$，$\\beta_a=\\dfrac{\\gamma_a c_n}{\\gamma_a+n^2D_a}$．$i$ も同様．1次まで $r\\approx1+(\\beta_a-\\beta_i)\\cos n\\theta/c_0$ より\n\\[ S_n=\\frac{\\gamma_a}{\\gamma_a+n^2D_a}-\\frac{\\gamma_i}{\\gamma_i+n^2D_i}. \\]\n(3) $S_n=\\dfrac{1}{1+0.01n^2}-\\dfrac{1}{1+n^2}$：$S_1=0.490,\\ S_2=0.762,\\ S_3=0.817,\\ S_4=0.803,\\ S_5=0.762$．連続変数 $m=n^2$ で微分すると $(1+m)=10(1+0.01m)$，$m=10$ が極大で，整数では $n=3$．小さい $n$（なだらかな勾配）は速く拡散する $i$ が平均化しきれず，大きい $n$（細かい模様）は遅い $a$ まで拡散で均されるので，細胞は中間の空間スケール（周長の約1/3の波長）に最も敏感なバンドパスフィルタとして働く．"
+   }
+  ],
+  "idea": {
+   "tex": "LEGI 型の比による応答は倍率検出・完全適応を示し，空間的には拡散長の異なる2因子の差としてバンドパス特性を持つ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) $n$：3"
+  },
+  "methods": [],
+  "tags": [
+   "完全適応",
+   "倍率検出",
+   "局所興奮大域抑制",
+   "走化性",
+   "反応拡散"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-02-029",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-106",
+  "level": 3,
+  "minutes": 35,
+  "theme": "双安定系のトリガー波の進行方向",
+  "topic": "双安定系のトリガー波の進行方向",
+  "statement": {
+   "tex": "抑制変数を一定値 $i$ に固定した（抑制が非常に遅い極限）1次元の反応拡散方程式\n\\[ \\partial_tc=f(c)+D\\,\\partial_x^2c,\\qquad f(c)=\\frac{c^2}{b+c^2}-c\\quad(b=\\beta i^2>0) \\]\nを考える（適当な単位）．\n\\begin{enumerate}\n\\item 一様定常状態が3つ（$c=0$ と2つの正の値）存在し，$c=0$ と大きい方 $c_+$ が安定となる $b$ の範囲を求めよ．\n\\item $c_+$ の領域と $c=0$ の領域をつなぐ形を保って速度 $v$ で進む進行波 $c(x-vt)$ を考える．$x\\to-\\infty$ で $c_+$，$x\\to+\\infty$ で $0$ のとき，$v$ の符号が $\\displaystyle\\int_0^{c_+}f(c)\\,dc$ の符号と一致することを示せ．\n\\item 興奮状態が静止領域に広がる（$v>0$）ための $b$ のしきい値 $b^*$ を数値で求めよ（有効数字3桁）．また $v$ が $D$ にどう依存するか答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0<b<1/4$　(2) 証明（解説参照）　(3) $b^*\\approx0.211$（$b<b^*$ で $v>0$）；$v\\propto\\sqrt D$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $f(c)=0$：$c=0$ または $c^2-c+b=0$，$c_\\pm=\\dfrac{1\\pm\\sqrt{1-4b}}{2}$．正の2根が存在するのは $0<b<1/4$．$f'(0)=-1<0$ で $0$ は安定．$f(c)=c\\,\\dfrac{c-(b+c^2)}{b+c^2}$ は $(c_-,c_+)$ で正，$c>c_+$ で負なので $c_+$ は安定，$c_-$ は不安定．\n(2) $\\xi=x-vt$，$c=U(\\xi)$ とすると $-vU'=f(U)+DU''$．両辺に $U'$ を掛けて $\\xi$ について積分：\n\\[ -v\\int_{-\\infty}^{\\infty}U'^2d\\xi=\\int f(U)U'd\\xi+\\frac D2\\big[U'^2\\big]_{-\\infty}^{\\infty}=\\int_{c_+}^{0}f(c)\\,dc. \\]\n境界で $U'\\to0$．よって\n\\[ v=\\frac{\\int_0^{c_+}f(c)\\,dc}{\\int U'^2d\\xi}, \\]\n分母は正なので $v$ の符号は $\\int_0^{c_+}f\\,dc$ の符号に一致する（正なら興奮領域が右へ広がる）．\n(3) $\\displaystyle\\Phi(b)=\\int_0^{c_+}\\left(\\frac{c^2}{b+c^2}-c\\right)dc=c_+-\\sqrt b\\arctan\\frac{c_+}{\\sqrt b}-\\frac{c_+^2}{2}$．$\\Phi(0.1)\\approx0.105>0$，$\\Phi(0.24)\\approx-0.014<0$ で，$\\Phi(b^*)=0$ を数値的に解くと $b^*\\approx0.2114$．$b<b^*$（抑制が弱い）で $v>0$．$\\xi\\to\\xi/\\sqrt D$ のスケール変換で方程式から $D$ が消えるので $v\\propto\\sqrt D$．（数値シミュレーションでも $b=0.205$ で前進，$b=0.218$ で後退を確認．）"
+   }
+  ],
+  "idea": {
+   "tex": "双安定な反応拡散系の波面の進行方向はポテンシャルの面積（マクスウェル則）で決まり，抑制の強さが閾値を超えると興奮波が伝わらなくなる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 0<b<1/4\n(2) 証明\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "反応拡散",
+   "トリガー波",
+   "双安定性",
+   "マクスウェル則",
+   "cAMP波"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-02-030",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-106",
+  "level": 3,
+  "minutes": 30,
+  "theme": "細菌の惰性距離とBerg–Purcellの受容体数",
+  "topic": "細菌の惰性距離とBerg–Purcellの受容体数",
+  "statement": {
+   "tex": "水（粘性率 $\\eta=1.0\\times10^{-3}\\ \\mathrm{Pa\\,s}$，密度 $10^3\\ \\mathrm{kg/m^3}$）中の半径 $a=1\\ \\mu\\mathrm m$，密度 $1.1\\times10^3\\ \\mathrm{kg/m^3}$ の球形細菌を考える．\n\\begin{enumerate}\n\\item 速さ $v=30\\ \\mu\\mathrm m/\\mathrm s$ で泳ぐ細菌が推進を止めたとき，Stokes 抵抗のもとで止まるまでの距離と時定数を求めよ．レイノルズ数も評価せよ．\n\\item 半径 $R=1\\ \\mu\\mathrm m$ の吸収球が濃度 $c_0$ の分子を拡散で取り込む最大流量は $J_{\\max}=4\\pi DRc_0$ である．表面に半径 $s=1\\ \\mathrm{nm}$ の円形吸収パッチ（受容体）が $N$ 個まばらに散らばるとき，流量は $J=J_{\\max}\\dfrac{Ns}{Ns+\\pi R}$ となる．$J=J_{\\max}/2$ となる $N$ と，そのとき受容体が覆う表面積の割合を求めよ．\n\\item (2) の結果が，平らな面に開いた半径 $s$ の穴1個の流量 $4Dsc_0$ と球全体の流量の比からどう理解できるか，「拡散抵抗の直列」として説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 時定数 $\\approx2.4\\times10^{-7}\\ \\mathrm s$，距離 $\\approx7\\times10^{-12}\\ \\mathrm m$（原子より小さい），$Re\\sim7\\times10^{-5}$　(2) $N=\\pi R/s\\approx3.1\\times10^3$，面積割合 $\\pi s/(4R)\\approx7.9\\times10^{-4}$　(3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 質量 $m=\\frac43\\pi a^3\\rho=4.6\\times10^{-15}\\ \\mathrm{kg}$，抵抗係数 $\\zeta=6\\pi\\eta a=1.88\\times10^{-8}\\ \\mathrm{N\\,s/m}$．$m\\dot v=-\\zeta v$ より時定数 $\\tau=m/\\zeta\\approx2.4\\times10^{-7}\\ \\mathrm s$，惰性距離 $v\\tau\\approx7\\times10^{-12}\\ \\mathrm m=0.07\\ \\text{Å}$．$Re=\\rho v(2a)/\\eta\\approx7\\times10^{-5}$．慣性は完全に無視でき，推進をやめた瞬間に止まる．\n(2) $\\frac{Ns}{Ns+\\pi R}=\\frac12\\Rightarrow N=\\pi R/s=3.14\\times10^3$．面積割合 $\\frac{N\\pi s^2}{4\\pi R^2}=\\frac{\\pi s}{4R}\\approx7.9\\times10^{-4}$．表面の 0.08% を覆うだけで最大の半分の取り込みが得られる．\n(3) 流量 = 駆動 $c_0$ / 抵抗．遠方から球の近傍までの抵抗は $1/(4\\pi DR)$，球表面近傍から $N$ 個の穴へ入る抵抗は並列で $1/(4DsN)$．直列なので\n\\[ J=\\frac{c_0}{\\frac1{4\\pi DR}+\\frac1{4DsN}}=4\\pi DRc_0\\frac{Ns}{Ns+\\pi R}. \\]\n穴の抵抗は面積でなく半径 $s$ に反比例するので，まばらな受容体でも効率よく吸収できる．"
+   }
+  ],
+  "idea": {
+   "tex": "低Reでは慣性は無意味で、拡散流は面積でなく線寸法に比例するため少数の受容体で吸収がほぼ飽和する。"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "低レイノルズ数",
+   "Stokes抵抗",
+   "拡散律速",
+   "Berg–Purcell"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-02-031",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-106",
+  "level": 3,
+  "minutes": 30,
+  "theme": "完全適応モデルとメチル化酵素の過剰発現",
+  "topic": "完全適応モデルとメチル化酵素の過剰発現",
+  "statement": {
+   "tex": "細菌走化性の受容体複合体のメチル化レベル $M$ と活性 $A$ を考える．メチル化酵素 R は飽和しており一定速度 $V_RR$ でメチル化し，脱メチル化酵素 B は活性な受容体だけを Michaelis–Menten 型で脱メチル化する：\n\\[ \\frac{dM}{dt}=V_RR-V_BB\\frac{A}{K_B+A},\\qquad A=\\phi(L)M, \\]\nここで $\\phi(L)$ はリガンド濃度 $L$ に依存する減少関数である．タンブル頻度は $A$ の増加関数とする．\n\\begin{enumerate}\n\\item 定常活性 $A_{\\rm st}$ を求め，$L$ によらない（完全適応）ことを示せ．定常状態が存在する条件も述べよ．\n\\item はじめ $V_BB=3V_RR$ であった．R を 1.5 倍に過剰発現させたとき，$A_{\\rm st}$ は何倍になるか．タンブル頻度はどう変わるか．\n\\item 線形化して適応の時定数 $\\tau$ を求めよ．同じ $\\phi$ のもとで (2) の過剰発現は $\\tau$ を何倍にするか．また適応精度（刺激後/刺激前のタンブル頻度）はどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $A_{\\rm st}=\\frac{K_BV_RR}{V_BB-V_RR}$（$V_BB>V_RR$ が必要）　(2) $K_B/2\\to K_B$ で 2 倍，タンブル頻度は増加　(3) $\\tau=\\frac{(K_B+A_{\\rm st})^2}{V_BBK_B\\phi}$；$16/9\\approx1.78$ 倍；精度は 1 のまま"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 定常で $V_RR=V_BB\\frac{A}{K_B+A}$ より $A_{\\rm st}=\\frac{K_BV_RR}{V_BB-V_RR}$．$\\phi(L)$ を含まないので，$L$ が変わっても $M$ が $A_{\\rm st}/\\phi(L)$ に調整され活性は元に戻る（完全適応）．これは (i) R が飽和して $M$ に依存しない，(ii) B が活性受容体にのみ作用する，という構造から生じ，パラメータの微調整を要しない．正の解には $V_BB>V_RR$ が必要．\n(2) はじめ $A_{\\rm st}=K_B\\frac{1}{3-1}=K_B/2$．R を 1.5 倍にすると $V_BB=2V_RR'$ で $A_{\\rm st}=K_B$．2倍になり，定常タンブル頻度は増える．\n(3) $\\delta M$ について $\\frac{d\\delta M}{dt}=-V_BB\\frac{K_B}{(K_B+A)^2}\\phi\\,\\delta M$ より\n\\[ \\tau=\\frac{(K_B+A_{\\rm st})^2}{V_BBK_B\\phi}. \\]\n比は $\\frac{(2K_B)^2}{(1.5K_B)^2}=\\frac{16}{9}\\approx1.78$ 倍（適応が遅くなる）．一方 $A_{\\rm st}$ は $L$ に依存しないので適応精度は 1 のまま（ロバスト）．"
+   }
+  ],
+  "idea": {
+   "tex": "完全適応は構造で保証される一方、定常活性と適応時間は酵素量に依存して変わる（ロバストな量とそうでない量の区別）。"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "走化性",
+   "完全適応",
+   "Barkai–Leibler",
+   "ロバスト性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-02-032",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-106",
+  "level": 3,
+  "minutes": 25,
+  "theme": "完全適応モデルと酵素量の効果",
+  "topic": "完全適応モデルと酵素量の効果",
+  "statement": {
+   "tex": "細菌走化性の受容体複合体の活性 $A\\ (0<A<1)$ が，無次元のメチル化度 $X$ と誘引物質濃度 $L$ によって\n\\[ A=\\frac{1}{1+\\exp\\!\\left[-\\left(X-\\ln(1+L/K)\\right)\\right]} \\]\nと決まるとする（$K$ は定数）．メチル化酵素は不活性な受容体だけに，脱メチル化酵素は活性な受容体だけに作用し，\n\\[ \\frac{dX}{dt}=k_R\\,(1-A)-k_B\\,A \\]\nに従うとする．回転（タンブル）頻度は $A$ の増加関数である．\n\\begin{enumerate}\n\\item 定常状態での $A^*$ と $X^*$ を求め，$A^*$ が $L$ によらない（完全適応する）ことを示せ．\n\\item 定常状態からの小さなずれが減衰する時間（適応時間）$\\tau$ を $k_R,k_B$ で表せ．\n\\item はじめ $k_R=k_B=k$ であった細胞で，メチル化酵素を2倍に過剰発現させた（$k_R\\to 2k$）．$A^*$ と $\\tau$ はそれぞれどう変わるか．また，適応の「精度」（刺激前後の定常タンブル頻度の比）はどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $A^*=\\dfrac{k_R}{k_R+k_B}$，$X^*=\\ln\\dfrac{k_R}{k_B}+\\ln(1+L/K)$　(2) $\\tau=\\dfrac{k_R+k_B}{k_Rk_B}$　(3) $A^*:1/2\\to2/3$（定常タンブル頻度は上がる），$\\tau:2/k\\to3/(2k)$（0.75倍），精度は1のまま（完全適応は保たれる）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 定常条件 $k_R(1-A^*)=k_BA^*$ より $A^*=k_R/(k_R+k_B)$．これは $L$ を含まない．$A$ の式を逆に解くと $X-\\ln(1+L/K)=\\ln\\frac{A}{1-A}$ なので\n\\[ X^*=\\ln\\frac{k_R}{k_B}+\\ln\\!\\left(1+\\frac{L}{K}\\right). \\]\n誘引物質による活性の低下は，メチル化度 $X^*$ が $\\ln(1+L/K)$ だけ増えることで完全に打ち消される．これは酵素がそれぞれ活性状態・不活性状態だけに作用するという構造（$dX/dt$ が $A$ だけの関数）から来る性質で，パラメータの微調整を要しない．\n\n(2) $G(X)=k_R(1-A)-k_BA$ を $X^*$ のまわりで線形化する．$dA/dX=A(1-A)$ より\n\\[ G'(X^*)=-(k_R+k_B)A^*(1-A^*)=-(k_R+k_B)\\frac{k_Rk_B}{(k_R+k_B)^2}=-\\frac{k_Rk_B}{k_R+k_B}. \\]\nよって $\\tau=1/|G'|=(k_R+k_B)/(k_Rk_B)$．\n\n(3) 元は $A^*=1/2$，$\\tau=2/k$．$k_R=2k$ では $A^*=2/3$，$\\tau=3k/(2k^2)=3/(2k)$ で，適応は速くなる（0.75倍）．定常活性は酵素量に依存するので定常タンブル頻度は変わる．しかし任意の $L$ について同じ $A^*$ に戻るという性質（(1)）は $k_R$ の値によらないので，刺激前後の定常頻度の比は常に1であり，適応の精度は頑健に保たれる．頑健なのは「定常値そのもの」ではなく「適応の正確さ」であることに注意．"
+   }
+  ],
+  "idea": {
+   "tex": "積分フィードバック型の構造により，完全適応という性質は酵素量に頑健だが，定常活性そのものと適応時間は酵素量に依存する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "走化性",
+   "完全適応",
+   "頑健性",
+   "積分フィードバック",
+   "Barkai-Leiblerモデル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-02-033",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-106",
+  "level": 3,
+  "minutes": 30,
+  "theme": "孔を通る拡散流と受容体の多数配置",
+  "topic": "孔を通る拡散流と受容体の多数配置",
+  "statement": {
+   "tex": "拡散係数 $D$ の分子が十分遠方で濃度 $c_\\infty$ をもつ．\n\\begin{enumerate}\n\\item 平らな膜にあいた半径 $s$ の円形の孔に入った分子がすべて吸収される（孔の上で濃度 $0$）とする．単位時間あたりの吸収数 $J_1$ が $D,s,c_\\infty$ にどうスケールするかを次元解析で求めよ．厳密な係数は $J_1=4Dsc_\\infty$ である．面積に比例しないことの意味を述べよ．\n\\item 半径 $a$ の球状細胞の表面に，半径 $s\\ (\\ll a)$ の吸収パッチ（受容体）が $N$ 個，互いに十分離れて一様に分布する．細胞を半径 $a$ の外側の拡散場で見ると，各パッチは「孔」としての抵抗 $1/(4Ds)$ をもち，それらが並列に並んだうえで，球全体の抵抗 $1/(4\\pi Da)$ と直列になる．全吸収流 $J_N$ を求めよ．\n\\item 全面吸収の場合の半分の流量を得るのに必要なパッチ数 $N_{1/2}$ と，そのときパッチが表面積に占める割合を求めよ．$a=1\\ \\mu{\\rm m}$，$s=1\\ {\\rm nm}$ で数値も示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $J_1\\propto Dsc_\\infty$（長さの1乗）　(2) $J_N=4\\pi Dac_\\infty\\dfrac{Ns}{Ns+\\pi a}$　(3) $N_{1/2}=\\pi a/s$，被覆率 $\\pi s/(4a)\\approx7.9\\times10^{-4}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $J$ の次元は [個/時間]，$c_\\infty$ は [個/長さ$^3$]，$D$ は [長さ$^2$/時間]．$J=Dc_\\infty\\times$[長さ] なので，唯一の長さ $s$ を用いて $J_1\\propto Dsc_\\infty$．流量は孔の面積 $s^2$ ではなく半径 $s$ に比例する．小さな孔ほど面積あたりの流量が大きい（孔の縁に濃度勾配が集中する）ことを意味する．\n(2) 拡散は電気伝導と同じ形（$\\nabla^2c=0$，流量=コンダクタンス×濃度差）．パッチ1個のコンダクタンスは $4Ds$，$N$ 個並列で $4DsN$．遠方から半径 $a$ までのコンダクタンスは $4\\pi Da$．直列合成で\n\\[ \\frac{c_\\infty}{J_N}=\\frac{1}{4\\pi Da}+\\frac{1}{4DNs}\\ \\Rightarrow\\ J_N=4\\pi Dac_\\infty\\frac{Ns}{Ns+\\pi a}. \\]\n(3) $J_N=\\frac12\\cdot4\\pi Dac_\\infty$ より $Ns=\\pi a$，$N_{1/2}=\\pi a/s$．被覆率は $N_{1/2}\\pi s^2/(4\\pi a^2)=\\pi s/(4a)$．数値は $\\pi\\times10^{-9}/(4\\times10^{-6})\\approx7.9\\times10^{-4}$，$N_{1/2}\\approx3.1\\times10^3$．表面のわずか $0.08\\%$ を受容体で覆うだけで最大の半分の捕捉率が得られる．"
+   }
+  ],
+  "idea": {
+   "tex": "孔の拡散流は半径に比例するので，わずかな面積の受容体で球全体の吸収の大部分が実現する（Berg–Purcell）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "拡散律速",
+   "Berg-Purcell",
+   "次元解析",
+   "受容体"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-02-034",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-106",
+  "level": 3,
+  "minutes": 35,
+  "theme": "アリー効果と押す波・引く波",
+  "topic": "アリー効果と押す波・引く波",
+  "statement": {
+   "tex": "個体群密度 $n(x,t)$（飽和密度で規格化）が\n\\[ \\partial_tn=D\\partial_x^2n+r\\,n(1-n)(n-a) \\]\nに従う（$a$ は定数）．\n\\begin{enumerate}\n\\item $n=1/(1+e^{k(x-vt)})$ の形の進行波解が存在するような $k>0$ と $v$ を求めよ．\n\\item $0<a<1$ のとき，侵入が後退に転じる $a$ を求めよ．\n\\item $-1<a<0$ のとき，前線先端の線形化から得られる最小速度 $v_{\\rm lin}$ を求め，(1) の速度と比較せよ．前線が「押す波」（実際の速度が線形速度より大きい）から「引く波」に切り替わる $a$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $k=\\sqrt{r/(2D)}$，$v=\\sqrt{rD/2}\\,(1-2a)$　(2) $a=1/2$　(3) $v_{\\rm lin}=2\\sqrt{rD|a|}$；$a>-1/2$ で $v>v_{\\rm lin}$（押す波），$a<-1/2$ で引く波"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\xi=x-vt$，$n(\\xi)$ とすると $Dn''+vn'+rn(1-n)(n-a)=0$．$n=1/(1+e^{k\\xi})$ は $n'=-kn(1-n)$，$n''=k^2n(1-n)(1-2n)$ をみたす．代入して $n(1-n)$ で割ると\n\\[ Dk^2(1-2n)-vk+r(n-a)=0 \\]\nが全ての $n$ で成り立つ必要がある．$n$ の係数：$-2Dk^2+r=0$ より $k=\\sqrt{r/(2D)}$．定数項：$Dk^2-vk-ra=0$ より $v=(Dk^2-ra)/k=\\sqrt{rD/2}\\,(1-2a)$．\n(2) $v>0$ は侵入（$n=1$ 領域が広がる）．$a=1/2$ で $v=0$，$a>1/2$ では後退．アリー閾値が飽和密度の半分を超えると個体群は広がれない．\n(3) $a<0$ では先端（$n\\ll1$）の線形化 $\\partial_tn=Dn''+r|a|n$ から，Fisher–KPP と同様に $v_{\\rm lin}=2\\sqrt{Dr|a|}$．$u=-a$ とおき (1) の速度と比べると\n\\[ v^2-v_{\\rm lin}^2=rD\\left[\\frac{(1+2u)^2}{2}-4u\\right]=\\frac{rD}{2}(1-2u)^2\\ge0. \\]\n$-1/2<a<0$ では (1) の解が選ばれ（先端は $e^{-k\\xi}$ で速く減衰し，前線全体の成長が押す），$v>v_{\\rm lin}$ の押す波．$a<-1/2$ では (1) の解の減衰率が遅い枝になり選ばれず，速度は $v_{\\rm lin}$ の引く波．切り替わりは $a=-1/2$（両者が一致）．アリー効果がある（$a\\ge0$）場合は常に押す波で，先端の個体は拡大にほとんど寄与しない．"
+   }
+  ],
+  "idea": {
+   "tex": "成長項の形を変えると厳密な進行波解が得られ，線形速度との比較から押す波・引く波の転移が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $a$：1/2\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "アリー効果",
+   "進行波",
+   "Fisher-KPP",
+   "押す波",
+   "引く波",
+   "反応拡散"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-02-035",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-106",
+  "level": 3,
+  "minutes": 35,
+  "theme": "反射外壁をもつ球殻での標的到達時間",
+  "topic": "反射外壁をもつ球殻での標的到達時間",
+  "statement": {
+   "tex": "拡散係数 $D$ の粒子が 3 次元で，半径 $R_0$ の吸収球（標的）と半径 $R_1$ の同心球の間 $R_0<r<R_1$ を動く．\n\\begin{enumerate}\n\\item 外球も吸収壁のとき，位置 $r$ から出発した粒子が内球に先に吸収される確率 $\\Pi_0(r)$ を求めよ．$R_0=1$，$R_1=3$，$r=2$ での値を求めよ．\n\\item 外球が反射壁のとき，内球に到達するまでの平均時間 $T(r)$ を求めよ．\n\\item (2) で出発点が殻内に一様分布するとき，平均到達時間 $\\bar T$ を $R_0/R_1\\to0$ で主要項と次の項まで求めよ．主要項の意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Pi_0=\\dfrac{1/r-1/R_1}{1/R_0-1/R_1}$，値 $1/4$　(2) $T(r)=\\dfrac{R_1^3}{3D}\\left(\\dfrac1{R_0}-\\dfrac1r\\right)-\\dfrac{r^2-R_0^2}{6D}$　(3) $\\bar T\\simeq\\dfrac{R_1^3}{3DR_0}-\\dfrac{3R_1^2}{5D}$；主要項は $V/(4\\pi DR_0)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Pi_0$ は球対称ラプラス方程式 $\\frac1{r^2}(r^2\\Pi_0')'=0$ を満たし，$\\Pi_0=A+B/r$．$\\Pi_0(R_0)=1$，$\\Pi_0(R_1)=0$ より $\\Pi_0=\\frac{1/r-1/R_1}{1/R_0-1/R_1}$．数値：$(1/2-1/3)/(1-1/3)=1/4$．\n(2) $D\\nabla^2T=-1$，$T(R_0)=0$，$T'(R_1)=0$．$(r^2T')'=-r^2/D$ より $r^2T'=\\frac{R_1^3-r^3}{3D}$（$r=R_1$ で $0$）．積分して\n\\[ T(r)=\\frac{R_1^3}{3D}\\left(\\frac1{R_0}-\\frac1r\\right)-\\frac{r^2-R_0^2}{6D}. \\]\n(3) 一様平均 $\\bar T=\\frac{3}{R_1^3-R_0^3}\\int_{R_0}^{R_1}T(r)r^2dr$．$R_0\\to0$ で，$\\frac{R_1^3}{3DR_0}$ の項は平均しても残り，$-\\frac{R_1^3}{3D}\\langle1/r\\rangle=-\\frac{R_1^3}{3D}\\cdot\\frac{3}{2R_1}=-\\frac{R_1^2}{2D}$，$-\\frac{\\langle r^2\\rangle}{6D}=-\\frac{3R_1^2/5}{6D}=-\\frac{R_1^2}{10D}$．合計\n\\[ \\bar T\\simeq\\frac{R_1^3}{3DR_0}-\\frac{3R_1^2}{5D}. \\]\n主要項は $\\frac{V}{4\\pi DR_0}$（$V=\\frac43\\pi R_1^3$）で，小さな標的への到達は「体積を探索する時間」を標的への拡散律速捕捉率 $4\\pi DR_0$ で割ったものになる．標的の大きさに反比例し，$R_0^2$（面積）ではない．"
+   }
+  ],
+  "idea": {
+   "tex": "反射外壁をもつ平均到達時間は体積/(4πDR0) で決まり，標的の半径に反比例する（拡散律速の探索）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "平均初到達時間",
+   "分配確率",
+   "拡散",
+   "後ろ向き方程式",
+   "探索時間"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-02-036",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-106",
+  "level": 3,
+  "minutes": 30,
+  "theme": "持続性のある走行–転回運動の拡散と走化性",
+  "topic": "持続性のある走行–転回運動の拡散と走化性",
+  "statement": {
+   "tex": "大腸菌は速さ $v$ で直進（走行）し，転回して向きを変えることを繰り返す．走行時間 $t_r$ と転回時間 $t_t$ は独立で，それぞれ平均 $\\tau_r$，$\\tau_t$ の分布\n\\[ p(t)=\\frac{4t}{\\tau^2}e^{-2t/\\tau} \\]\nに従う（$\\tau=\\tau_r$ または $\\tau_t$）．新しい走行方向 $\\hat{\\boldsymbol n}'$ は直前の方向 $\\hat{\\boldsymbol n}$ に対して回転対称に分布し，$\\langle\\hat{\\boldsymbol n}'\\cdot\\hat{\\boldsymbol n}\\rangle=\\alpha$（$0\\le\\alpha<1$）とする．転回中は移動しない．\n\\begin{enumerate}\n\\item 長時間の拡散係数 $D$ を $v,\\tau_r,\\tau_t,\\alpha$ で表せ．\n\\item 誘引物質の勾配により，平均走行時間が方向に依存して $\\tau_r(\\hat{\\boldsymbol n})=\\tau_0+g\\,\\hat{\\boldsymbol n}\\cdot\\hat{\\boldsymbol z}$ となる（走行時間の分布の形は同じ）．長時間の平均ドリフト速度を求め，それが $\\alpha$ によらないことを示せ．\n\\item $v=25\\ \\mu$m/s，$\\tau_r=\\tau_0=1$ s，$\\tau_t=0.1$ s，$\\alpha=0.33$，$g=0.2$ s のとき，$D$（$g=0$ として），$\\alpha=0$ の場合の $D$，ドリフト速度を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $D=\\dfrac{v^2}{6(\\tau_r+\\tau_t)}\\left[\\dfrac32\\tau_r^2+\\dfrac{2\\alpha}{1-\\alpha}\\tau_r^2\\right]$．\n(2) $v_d=\\dfrac{vg}{3(\\tau_0+\\tau_t)}$（$\\alpha$ によらない）．\n(3) $D\\approx2.4\\times10^2\\ \\mu$m$^2$/s（$\\alpha=0$ では $1.4\\times10^2$），$v_d\\approx1.5\\ \\mu$m/s．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $i$ 番目の走行の変位は $\\boldsymbol X_i=vt_i\\hat{\\boldsymbol n}_i$．周期 $T=\\tau_r+\\tau_t$ ごとに独立でない変位が加わるので\n\\[ D=\\frac{1}{6T}\\left[\\langle X_0^2\\rangle+2\\sum_{k\\ge1}\\langle\\boldsymbol X_0\\cdot\\boldsymbol X_k\\rangle\\right]. \\]\n分布 $p$ はガンマ分布（形状 2）で $\\langle t^2\\rangle=\\frac32\\tau_r^2$．方向の相関は1回ごとに $\\alpha$ 倍なので $\\langle\\hat{\\boldsymbol n}_0\\cdot\\hat{\\boldsymbol n}_k\\rangle=\\alpha^k$，走行時間は独立で $\\langle\\boldsymbol X_0\\cdot\\boldsymbol X_k\\rangle=v^2\\tau_r^2\\alpha^k$．$\\sum_{k\\ge1}\\alpha^k=\\alpha/(1-\\alpha)$ より与式．\n\n(2) 方向の列は走行時間とは無関係なマルコフ連鎖で，回転対称な遷移核の定常分布は球面上一様である．したがって長時間平均は一様分布で計算できる．1走行の $z$ 変位の平均は $v\\langle\\tau_r(\\hat{\\boldsymbol n})n_z\\rangle=v\\langle(\\tau_0+gn_z)n_z\\rangle=vg/3$，1周期の平均時間は $\\tau_0+g\\langle n_z\\rangle+\\tau_t=\\tau_0+\\tau_t$．よって\n\\[ v_d=\\frac{vg}{3(\\tau_0+\\tau_t)} . \\]\n$\\alpha$ は方向の時間相関を変えるが，方向の定常分布と各走行の平均変位を変えないので，ドリフトに影響しない（走行時間が現在の方向だけで決まるこの模型では，持続性は拡散を増やすがドリフトは増やさない）．\n\n(3) $v^2=625$，$T=1.1$ s．$\\alpha=0.33$：$\\frac32+\\frac{0.66}{0.67}=2.485$，$D=625\\times2.485/6.6=2.35\\times10^2\\ \\mu$m$^2$/s．$\\alpha=0$：$625\\times1.5/6.6=1.42\\times10^2\\ \\mu$m$^2$/s．$v_d=25\\times0.2/3.3=1.52\\ \\mu$m/s．"
+   }
+  ],
+  "idea": {
+   "tex": "変位の相関和で拡散係数を求めると持続性は拡散を $2\\alpha/(1-\\alpha)$ だけ増やすが，方向の定常分布が一様であるためドリフトには持続性が現れない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "走化性",
+   "大腸菌",
+   "run-and-tumble",
+   "持続性ランダムウォーク",
+   "拡散係数",
+   "ガンマ分布"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-02-037",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-106",
+  "level": 3,
+  "minutes": 30,
+  "theme": "多次元多孔質媒体方程式の相似解",
+  "topic": "多次元多孔質媒体方程式の相似解",
+  "statement": {
+   "tex": "濃度 $C(\\boldsymbol{r},t)$ が $d$ 次元空間で，拡散係数が濃度に比例する非線形拡散方程式\n\\[ \\partial_t C=\\nabla\\cdot\\left(kC\\,\\nabla C\\right)\\qquad(k>0) \\]\nに従う．時刻 $t=0$ に総量 $N$ が原点に集中しており，総量 $\\int C\\,d^d r=N$ は保存される．$r=|\\boldsymbol{r}|$ とする．\n\\begin{enumerate}\n\\item 球対称な相似解 $C=\\dfrac{N}{(kNt)^{d\\alpha}}F(\\xi)$，$\\xi=\\dfrac{r}{(kNt)^{\\alpha}}$ を仮定する．$\\xi$ が無次元であることと方程式の両辺の釣り合いから，指数 $\\alpha$ を $d$ で表せ．\n\\item $F$ の満たす常微分方程式を1回積分し，原点で正則で，ある $\\xi_0$ の外側で $F=0$ となる解を定数 $A$ を含む形で求めよ．\n\\item $d=3$ のとき $A$，$\\xi_0$ の値と前線半径 $r_0(t)$ を求めよ．また，通常の線形拡散の広がり $r\\propto t^{1/2}$ と比べて何が質的に異なるかを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\alpha=1/(d+2)$　(2) $F=A-\\dfrac{\\xi^2}{2(d+2)}$（$\\xi<\\xi_0=\\sqrt{2(d+2)A}$），外側で $F=0$　(3) $A=\\left(\\dfrac{3}{16\\pi\\sqrt{10}}\\right)^{2/5}\\approx0.204$，$\\xi_0=\\sqrt{10A}\\approx1.43$，$r_0(t)\\approx1.43\\,(kNt)^{1/5}$．前線は有限の位置にあり（有限伝播速度），広がりは $t^{1/5}$ と遅い．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $kC$ は拡散係数（次元 $L^2/T$）なので，$k$ の次元は $L^{2+d}/(T\\cdot[N])$．よって $kNt$ は $L^{d+2}$ の次元をもち，$\\xi=r/(kNt)^{\\alpha}$ が無次元となるには $\\alpha=1/(d+2)$．方程式に代入しても，左辺 $\\partial_tC\\sim C/t$，右辺 $\\sim kC^2/r^2\\sim kN(kNt)^{-(d+2)\\alpha}\\,C$ となり，両辺が釣り合う条件 $kN(kNt)^{-(d+2)\\alpha}=1/t$ からも同じ結論を得る．\n\n(2) $T=kNt$ とおくと\n\\[ \\partial_tC=-\\frac{\\alpha}{t}\\frac{N}{T^{d\\alpha}}\\left(dF+\\xi F'\\right)=-\\frac{\\alpha}{t}\\frac{N}{T^{d\\alpha}}\\,\\xi^{1-d}\\left(\\xi^dF\\right)', \\]\n\\[ \\nabla\\cdot(kC\\nabla C)=k\\frac{N^2}{T^{2d\\alpha+2\\alpha}}\\xi^{1-d}\\left(\\xi^{d-1}FF'\\right)'=\\frac{1}{t}\\frac{N}{T^{d\\alpha}}\\xi^{1-d}\\left(\\xi^{d-1}FF'\\right)' \\]\n（$kN/T^{(d+2)\\alpha}=1/t$ を用いた）．よって $-\\alpha(\\xi^dF)'=(\\xi^{d-1}FF')'$．積分して $-\\alpha\\xi^dF=\\xi^{d-1}FF'+c$ で，$\\xi=0$ での正則性から $c=0$．したがって $F(F'+\\alpha\\xi)=0$ となり，$F>0$ の領域では $F=A-\\alpha\\xi^2/2=A-\\dfrac{\\xi^2}{2(d+2)}$．これが $0$ になる $\\xi_0=\\sqrt{2(d+2)A}$ の外側では $F=0$ と接続する（流束 $FF'$ も連続に $0$ になる）．\n\n(3) $d=3$ では $F=A-\\xi^2/10$，$\\xi_0=\\sqrt{10A}$．規格化 $\\int F\\,d^3\\xi=1$ より\n\\[ 4\\pi\\int_0^{\\xi_0}\\xi^2\\left(A-\\frac{\\xi^2}{10}\\right)d\\xi=4\\pi\\xi_0^3A\\left(\\frac13-\\frac15\\right)=\\frac{8\\pi}{15}10^{3/2}A^{5/2}=1, \\]\nよって $A=\\left(\\dfrac{3}{16\\pi\\sqrt{10}}\\right)^{2/5}\\approx0.2043$，$\\xi_0\\approx1.429$．前線は $r_0(t)=\\xi_0(kNt)^{1/5}\\approx1.43(kNt)^{1/5}$．\n線形拡散ではガウス分布の裾が瞬時に全空間へ広がるが，この非線形拡散では $C\\to0$ で拡散係数が $0$ になるため，濃度は有限の半径の内側に限られ，鋭い前線が有限速度 $\\dot r_0\\propto t^{-4/5}$ で進む．また広がりの指数は $1/2$ でなく $1/5$ と小さい．"
+   }
+  ],
+  "idea": {
+   "tex": "濃度依存拡散 $D\\propto C$ の相似解（Barenblatt 解）を $d$ 次元に一般化し，指数 $1/(d+2)$ と有限の前線をもつことを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $\\alpha$：1/(d+2)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "非線形拡散",
+   "相似解",
+   "Barenblatt解",
+   "次元解析",
+   "有限伝播速度"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-02-038",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-106",
+  "level": 3,
+  "minutes": 30,
+  "theme": "死亡を伴う個体群拡散の最終到達半径",
+  "topic": "死亡を伴う個体群拡散の最終到達半径",
+  "statement": {
+   "tex": "平面上の動物個体群の密度 $n(\\boldsymbol{r},t)$ が，混み合いを避ける移動（密度に比例する拡散係数）と一定の死亡率 $\\mu>0$ をもち，\n\\[ \\partial_t n=D\\,\\nabla\\cdot\\left(n\\nabla n\\right)-\\mu n\\qquad(D>0) \\]\nに従う．初期に $N$ 個体が原点に放たれた：$n(\\boldsymbol{r},0)=N\\delta^{(2)}(\\boldsymbol{r})$．\n\\begin{enumerate}\n\\item $n=e^{-\\mu t}R(\\boldsymbol{r},\\tau)$ とおき，$\\tau(0)=0$ を満たす新しい時間 $\\tau(t)$ を適切に選ぶと，$R$ が死亡項のない方程式 $\\partial_\\tau R=D\\nabla\\cdot(R\\nabla R)$ に従うことを示し，$\\tau(t)$ を求めよ．\n\\item 相似解 $R=\\dfrac{N}{\\sqrt{DN\\tau}}F(\\xi)$，$\\xi=\\dfrac{r}{(DN\\tau)^{1/4}}$ を用いて，個体群が占める領域の半径 $r_0(t)$ を求めよ．\n\\item 個体数は指数関数的に減り続けるが，$r_0(t)$ は有限の値 $r_\\infty$ に近づく．$r_\\infty$ を求め，前線が $r_\\infty$ の $90\\%$ に達する時刻を $\\mu$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\tau=(1-e^{-\\mu t})/\\mu$　(2) $r_0(t)=2\\pi^{-1/4}(DN\\tau)^{1/4}=2\\pi^{-1/4}\\left[\\dfrac{DN(1-e^{-\\mu t})}{\\mu}\\right]^{1/4}$　(3) $r_\\infty=2\\pi^{-1/4}(DN/\\mu)^{1/4}\\approx1.50(DN/\\mu)^{1/4}$，$t_{90}=-\\ln(1-0.9^4)/\\mu\\approx1.07/\\mu$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $n=e^{-\\mu t}R(\\boldsymbol r,\\tau(t))$ を代入すると\n\\[ e^{-\\mu t}\\left(\\tau'\\partial_\\tau R-\\mu R\\right)=De^{-2\\mu t}\\nabla\\cdot(R\\nabla R)-\\mu e^{-\\mu t}R. \\]\n死亡項は打ち消し合い，$\\tau'\\partial_\\tau R=De^{-\\mu t}\\nabla\\cdot(R\\nabla R)$．$\\tau'=e^{-\\mu t}$ と選べば $\\partial_\\tau R=D\\nabla\\cdot(R\\nabla R)$ となり，$\\tau(0)=0$ から $\\tau=(1-e^{-\\mu t})/\\mu$．初期条件は $R(\\boldsymbol r,0)=N\\delta^{(2)}$．\n\n(2) $T=DN\\tau$ とし，相似形を代入する．2次元で $\\partial_\\tau R=-\\dfrac{1}{4\\tau}\\dfrac{N}{T^{1/2}}\\xi^{-1}(\\xi^2F)'$，$D\\nabla\\cdot(R\\nabla R)=\\dfrac{1}{\\tau}\\dfrac{N}{T^{1/2}}\\xi^{-1}(\\xi FF')'$ より $-\\frac14(\\xi^2F)'=(\\xi FF')'$．積分して（原点で正則）$F(F'+\\xi/4)=0$，よって $F=A-\\xi^2/8$（$\\xi<\\xi_0=\\sqrt{8A}$），外側で $0$．規格化\n\\[ \\int_0^{\\xi_0}2\\pi\\xi\\left(A-\\frac{\\xi^2}{8}\\right)d\\xi=2\\pi\\left(4A^2-2A^2\\right)=4\\pi A^2=1 \\]\nより $A=\\dfrac{1}{2\\sqrt\\pi}$，$\\xi_0=\\sqrt{8A}=2\\pi^{-1/4}$．よって $r_0=2\\pi^{-1/4}(DN\\tau)^{1/4}$ に (1) の $\\tau$ を代入する．\n\n(3) $t\\to\\infty$ で $\\tau\\to1/\\mu$ なので $r_\\infty=2\\pi^{-1/4}(DN/\\mu)^{1/4}\\approx1.502(DN/\\mu)^{1/4}$．$r_0/r_\\infty=(1-e^{-\\mu t})^{1/4}=0.9$ より $e^{-\\mu t}=1-0.6561=0.3439$，$t_{90}=\\ln(1/0.3439)/\\mu\\approx1.067/\\mu$．\n物理的には，密度が下がるほど拡散が弱くなるため，死亡で密度が下がると広がりが止まり，個体群は有限の円内に閉じ込められたまま消えていく．"
+   }
+  ],
+  "idea": {
+   "tex": "指数因子と時間の付け替えで線形の減衰項を消去し，死亡があると非線形拡散の前線が有限半径で停止することを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $\\tau$：(1-e^(-μt))/μ\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "非線形拡散",
+   "個体群動態",
+   "相似解",
+   "時間変換",
+   "死亡率"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-02-039",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-106",
+  "level": 3,
+  "minutes": 30,
+  "theme": "Allee効果の侵入波と逆問題",
+  "topic": "Allee効果の侵入波と逆問題",
+  "statement": {
+   "tex": "Allee 効果をもつ個体群密度 $p(x,t)$（$0\\le p\\le1$ に規格化）が\n\\[ \\partial_tp=D\\,\\partial_x^2p+g(p),\\qquad g(p)=k\\,p(1-p)(p-r)\\quad(D,k>0,\\ 0<r<1) \\]\nに従う．$\\xi=x-ct$，$p=f(\\xi)$ とし，$f(-\\infty)=1$，$f(+\\infty)=0$ とする（$c>0$ なら $p=1$ の状態が $p=0$ の領域へ侵入する）．\n\\begin{enumerate}\n\\item 進行波の方程式に $f'$ を掛けて積分し，$c$ の符号が $\\int_0^1g(p)\\,dp$ の符号と一致することを示せ．侵入が起こる $r$ の範囲を求めよ．\n\\item $f'=-a f(1-f)$（$a>0$）を満たす解を探し，$a$，$c$，$f(\\xi)$ を求めよ．\n\\item 野外観測で，$r=1/4$ が分かっている個体群について，前線の速さ $c=1.0\\ \\mathrm{km/年}$，前線の幅 $L\\equiv1/\\max|\\partial_xp|=8\\ \\mathrm{km}$ が得られた．$D$ と $k$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $c\\displaystyle\\int f'^2d\\xi=\\int_0^1g\\,dp=\\frac{k(1-2r)}{12}$ より $r<1/2$ で侵入（$c>0$）　(2) $a=\\sqrt{k/(2D)}$，$c=(1-2r)\\sqrt{kD/2}$，$f=\\dfrac{1}{1+e^{a\\xi}}$　(3) $D=\\dfrac{cL}{4(1-2r)}=4\\ \\mathrm{km^2/年}$，$k=\\dfrac{8c}{(1-2r)L}=2\\ \\mathrm{年^{-1}}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 進行波の方程式は $Df''+cf'+g(f)=0$．$f'$ を掛けて $\\xi$ で $-\\infty$ から $\\infty$ まで積分すると，$\\int Df''f'd\\xi=\\frac D2[f'^2]_{-\\infty}^{\\infty}=0$，$\\int g(f)f'd\\xi=\\int_1^0g\\,df=-\\int_0^1g\\,dp$ なので\n\\[ c\\int_{-\\infty}^{\\infty}f'^2d\\xi=\\int_0^1g(p)\\,dp=k\\left(\\frac1{12}-\\frac r6\\right)=\\frac{k(1-2r)}{12}. \\]\n左辺の積分は正なので $\\mathrm{sgn}\\,c=\\mathrm{sgn}\\int_0^1g$．侵入（$c>0$）は $r<1/2$，$r>1/2$ では逆に $p=0$ が広がり（後退），$r=1/2$ で前線は静止する．\n\n(2) $f'=-af(1-f)$ のとき $f''=-a(1-2f)f'=a^2f(1-f)(1-2f)$．代入して $f(1-f)$ で割ると\n\\[ Da^2(1-2f)-ca+k(f-r)=0 \\]\nが全ての $f$ で成り立つ必要がある．$f$ の係数から $k=2Da^2$，すなわち $a=\\sqrt{k/(2D)}$．定数項から $ca=Da^2-kr=k(\\tfrac12-r)$，よって $c=\\dfrac{k(1-2r)}{2a}=(1-2r)\\sqrt{\\dfrac{kD}{2}}$．方程式を解くと $f=\\dfrac{1}{1+e^{a\\xi}}$（平行移動は任意）．検算：$\\int f'^2d\\xi=\\int_0^1af(1-f)df=a/6$ を (1) に入れると $c=k(1-2r)/(2a)$ で一致する．\n\n(3) $|f'|$ の最大は $f=1/2$ で $a/4$ なので $L=4/a=4\\sqrt{2D/k}$，すなわち $D/k=L^2/32$．また $kD=2c^2/(1-2r)^2$．両者から\n\\[ D=\\frac{cL}{4(1-2r)},\\qquad k=\\frac{8c}{(1-2r)L}. \\]\n$r=1/4$，$c=1$，$L=8$ を入れて $D=8/2=4\\ \\mathrm{km^2/年}$，$k=8/4=2\\ \\mathrm{年^{-1}}$．（検算：$a=\\sqrt{2/8}=1/2$，$L=8$，$c=\\tfrac12\\sqrt{4}=1$．）"
+   }
+  ],
+  "idea": {
+   "tex": "双安定反応拡散の進行波で，速度の符号がポテンシャル差 $\\int g$ で決まることと厳密解を使い，観測される速度と幅からパラメータを逆推定する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $a$：sqrt(k/(2D)) ; $c$：(1-2r) sqrt(kD/2) ; $f$：1/(1+e^(aξ))\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "進行波",
+   "双安定",
+   "Allee効果",
+   "Nagumo方程式",
+   "逆問題"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-02-040",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-106",
+  "level": 3,
+  "minutes": 35,
+  "theme": "潜伏期をもつ感染症の伝播波速度",
+  "topic": "潜伏期をもつ感染症の伝播波速度",
+  "statement": {
+   "tex": "1次元の地域で，感受性者 $S$，潜伏者 $E$，感染者 $I$ の密度が\n\\[ \\partial_tS=-\\beta SI,\\qquad \\partial_tE=\\beta SI-\\sigma E,\\qquad \\partial_tI=\\sigma E-\\nu I+D\\,\\partial_x^2I \\]\nに従う（感染者のみが移動する）．感染の波が $S=N$，$E=I=0$ の未感染領域に一定速度 $c$ で進入するとし，前線の先端では $E,I\\propto e^{-\\lambda(x-ct)}$（$\\lambda>0$）と振る舞うとする．\n\\begin{enumerate}\n\\item 先端で方程式を線形化し，$c$ と $\\lambda$ の関係式を導け．波が存在するために必要な $R_0=\\beta N/\\nu$ の条件を述べよ．\n\\item 系は可能な最小速度 $c^*$ を選ぶとする．$\\sigma\\to\\infty$（潜伏期なし）の極限で $c^*=2\\sqrt{D\\nu(R_0-1)}$ となることを示せ．\n\\item $D=1$，$\\nu=1$，$\\beta N=3$，$\\sigma=1$（無次元）のとき $c^*$ を数値的に求め，潜伏期のない場合と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(c\\lambda+\\nu-D\\lambda^2)(c\\lambda+\\sigma)=\\sigma\\beta N$，$R_0>1$ が必要　(2) $c=D\\lambda+(\\beta N-\\nu)/\\lambda$ の最小値 $2\\sqrt{D(\\beta N-\\nu)}$　(3) $c^*\\approx1.30$（$\\lambda\\approx1.01$），潜伏期なしの $2\\sqrt2\\approx2.83$ の約 $46\\%$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 先端では $S\\approx N$ なので $\\beta SI\\approx\\beta NI$．$E=E_0e^{-\\lambda\\zeta}$，$I=I_0e^{-\\lambda\\zeta}$（$\\zeta=x-ct$）とおくと $\\partial_t\\to c\\lambda$，$\\partial_x^2\\to\\lambda^2$ で\n\\[ c\\lambda E_0=\\beta NI_0-\\sigma E_0,\\qquad c\\lambda I_0=\\sigma E_0-\\nu I_0+D\\lambda^2I_0. \\]\n第1式から $E_0=\\beta NI_0/(c\\lambda+\\sigma)$．第2式に代入して\n\\[ (c\\lambda+\\nu-D\\lambda^2)(c\\lambda+\\sigma)=\\sigma\\beta N. \\]\n左辺は $c>0$ について単調増加し，$c=0$ で $(\\nu-D\\lambda^2)\\sigma<\\sigma\\nu$．正の $c$ が任意の $\\lambda>0$ で存在するには（$\\lambda\\to0$ を考えて）$\\beta N>\\nu$，すなわち $R_0>1$ が必要．$R_0<1$ では先端で感染者が増えず，波は立たない．先端で $I\\ge0$ を保つには $\\lambda$ が実数でなければならず，許される速度は $c\\ge c^*=\\min_{\\lambda>0}c(\\lambda)$．\n\n(2) 両辺を $\\sigma$ で割って $\\sigma\\to\\infty$ とすると $c\\lambda+\\nu-D\\lambda^2=\\beta N$，よって $c(\\lambda)=D\\lambda+\\dfrac{\\beta N-\\nu}{\\lambda}$．相加相乗平均より最小値は $\\lambda=\\sqrt{(\\beta N-\\nu)/D}$ で $c^*=2\\sqrt{D(\\beta N-\\nu)}=2\\sqrt{D\\nu(R_0-1)}$．\n\n(3) $F(c,\\lambda)=(c\\lambda+1-\\lambda^2)(c\\lambda+1)-3$ とし，各 $\\lambda$ で $F=0$ の正の根 $c(\\lambda)$ を求めて最小化する．最小点では $\\partial_\\lambda F=0$，すなわち $(c-2\\lambda)(c\\lambda+1)+c(c\\lambda+1-\\lambda^2)=0$ も満たす．連立を数値的に解くと $\\lambda\\approx1.014$，$c^*\\approx1.303$．潜伏期がなければ $c^*=2\\sqrt{1\\cdot2}\\approx2.828$ なので，平均潜伏期 $1/\\sigma$ が感染期間 $1/\\nu$ と同程度あるだけで伝播速度は半分以下になる．潜伏中の個体は動かず感染力もないため，増殖の“遅れ”が前線の先端での実効成長率を下げることによる．"
+   }
+  ],
+  "idea": {
+   "tex": "Fisher-KPP 型の線形化による最小波速の議論を，潜伏段階を含む2成分系に拡張し，遅れが波速を大きく下げることを定量化する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "SIRモデル",
+   "SEIR",
+   "感染波",
+   "最小波速",
+   "線形化"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-02-041",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-106",
+  "level": 3,
+  "minutes": 30,
+  "theme": "基質枯渇型Turing不安定と領域サイズ",
+  "topic": "基質枯渇型Turing不安定と領域サイズ",
+  "statement": {
+   "tex": "活性因子 $u$ と基質 $v$ の反応拡散系\n\\[ \\partial_tu=\\nabla^2u+u^2v-u,\\qquad \\partial_tv=d\\,\\nabla^2v+b-u^2v\\qquad(b>0,\\ d>0) \\]\nを考える．\n\\begin{enumerate}\n\\item 一様定常解 $(u_0,v_0)$ を求め，拡散がないときに安定である条件を求めよ．\n\\item Turing 不安定が起こる条件が $d>d_c=(3+2\\sqrt2)b^2$ であることを示し，$d=d_c$ での臨界波数 $k_c$ が $b$ によらないことを示せ．\n\\item $b=2$，$d=100$ とする．不安定な波数の範囲を求めよ．さらに1次元区間 $0<x<L$（両端で $\\partial_xu=\\partial_xv=0$）で空間パターンが成長しうる最小の $L$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(u_0,v_0)=(b,1/b)$，$b>1$ で安定　(2) $d>(1+\\sqrt2)^2b^2$，$k_c^2=\\sqrt2-1$　(3) $k^2\\in\\left(\\dfrac{12-\\sqrt{119}}{25},\\dfrac{12+\\sqrt{119}}{25}\\right)$，すなわち $0.209<k<0.957$；$L_{\\min}=\\pi/0.957\\approx3.28$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $b-u^2v=0$ と $u^2v-u=0$ から $u_0=b$，$v_0=1/b$．ヤコビ行列は\n\\[ J=\\begin{pmatrix}2u_0v_0-1 & u_0^2\\\\ -2u_0v_0 & -u_0^2\\end{pmatrix}=\\begin{pmatrix}1&b^2\\\\-2&-b^2\\end{pmatrix}. \\]\n$\\mathrm{tr}J=1-b^2$，$\\det J=-b^2+2b^2=b^2>0$．安定条件は $\\mathrm{tr}J<0$，すなわち $b>1$．\n\n(2) 摂動 $\\propto e^{\\sigma t+i\\boldsymbol k\\cdot\\boldsymbol r}$ に対し，$J-\\mathrm{diag}(k^2,dk^2)$ の行列式\n\\[ h(k^2)=dk^4-(d-b^2)k^2+b^2 \\]\nが負となる $k$ があれば不安定（トレースは常に負）．そのためには $d-b^2>0$ かつ $h$ の最小値 $b^2-(d-b^2)^2/(4d)<0$，すなわち $d-b^2>2b\\sqrt d$．$\\sqrt d$ の2次不等式 $(\\sqrt d)^2-2b\\sqrt d-b^2>0$ より $\\sqrt d>(1+\\sqrt2)b$，$d>d_c=(1+\\sqrt2)^2b^2=(3+2\\sqrt2)b^2$．\n臨界では $h$ の最小点 $k_c^2=\\dfrac{d_c-b^2}{2d_c}=\\dfrac{(2+2\\sqrt2)}{2(3+2\\sqrt2)}=\\dfrac{1+\\sqrt2}{(1+\\sqrt2)^2}=\\sqrt2-1$ で，$b$ によらない．\n\n(3) $b=2$，$d=100$：$h=100k^4-96k^2+4<0$．根は $k^2=\\dfrac{96\\pm\\sqrt{9216-1600}}{200}=\\dfrac{12\\pm\\sqrt{119}}{25}$，すなわち $k^2\\in(0.0437,\\,0.916)$，$k\\in(0.209,\\,0.957)$．\nNeumann 条件ではモードは $\\cos(n\\pi x/L)$（$n=1,2,\\dots$，$n=0$ は一様で安定）で波数 $k=n\\pi/L$．$L$ を小さくすると最小の非一様波数 $\\pi/L$ が大きくなるので，パターンが可能なのは $\\pi/L<0.957$，すなわち\n\\[ L>L_{\\min}=\\frac{5\\pi}{\\sqrt{12+\\sqrt{119}}}\\approx3.28. \\]\n（$L$ がこれより小さい胚・組織ではパターンは形成されない．）"
+   }
+  ],
+  "idea": {
+   "tex": "Turing 条件を具体的な系で解き，臨界波数がパラメータに依らないこと，および有限領域でのモード選択から最小サイズが決まることを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Turing不安定",
+   "反応拡散",
+   "パターン形成",
+   "Schnakenberg",
+   "Neumann境界"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-02-042",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-106",
+  "level": 3,
+  "minutes": 30,
+  "theme": "自己触媒的餌と抑制者のTuring条件",
+  "topic": "自己触媒的餌と抑制者のTuring条件",
+  "statement": {
+   "tex": "自己触媒的に増える植物プランクトン $u$ と，それを餌にして増えるが自身は線形に減衰する捕食者 $v$ のモデル\n\\[ \\partial_tu=\\nabla^2u+u+u^2-\\gamma uv,\\qquad \\partial_tv=d\\,\\nabla^2v+\\beta u-v\\qquad(\\beta,\\gamma,d>0) \\]\nを考える．$K=\\beta\\gamma$ とおく．\n\\begin{enumerate}\n\\item $u_0,v_0>0$ の一様定常解が存在し，拡散なしで安定となる条件を $K$ で表せ．\n\\item Turing 不安定の閾値 $d_c$ と，閾値での臨界波数 $k_c$ を $K$ だけで表せ．\n\\item $K=5$ のとき $d_c$，$k_c$，臨界パターンの波長を数値で求めよ．$\\beta$，$\\gamma$ を個別に変えても結果が変わらないのはなぜか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $u_0=\\dfrac1{K-1}$，$v_0=\\dfrac{\\beta}{K-1}$；$K>2$　(2) $d_c=(K-1)\\left(\\sqrt K+\\sqrt{K-1}\\right)^2$，$k_c^2=d_c^{-1/2}=\\dfrac{\\sqrt K-\\sqrt{K-1}}{\\sqrt{K-1}}$　(3) $d_c=36+16\\sqrt5\\approx71.8$，$k_c^2=(\\sqrt5-2)/2\\approx0.118$，$k_c\\approx0.344$，波長 $2\\pi/k_c\\approx18.3$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $v_0=\\beta u_0$ と $1+u_0-\\gamma v_0=0$ から $u_0(K-1)=1$．正の解には $K>1$．ヤコビ行列（$1+u_0-\\gamma v_0=0$ を使う）：\n\\[ J=\\begin{pmatrix}1+2u_0-\\gamma v_0&-\\gamma u_0\\\\ \\beta&-1\\end{pmatrix}=\\begin{pmatrix}u_0&-\\gamma u_0\\\\ \\beta&-1\\end{pmatrix}. \\]\n$\\det J=-u_0+K u_0=1>0$，$\\mathrm{tr}J=u_0-1<0\\iff u_0<1\\iff K>2$．よって条件は $K=\\beta\\gamma>2$．\n\n(2) $h(k^2)=\\det\\left(J-\\mathrm{diag}(k^2,dk^2)\\right)=dk^4-(du_0-1)k^2+1$．Turing 不安定は $du_0-1>2\\sqrt d$．$s=\\sqrt d$ として $u_0s^2-2s-1>0$，$s>\\dfrac{1+\\sqrt{1+u_0}}{u_0}=(K-1)+\\sqrt{K(K-1)}$．したがって\n\\[ d_c=\\left[(K-1)+\\sqrt{K(K-1)}\\right]^2=(K-1)\\left(\\sqrt K+\\sqrt{K-1}\\right)^2. \\]\n閾値では $h$ の最小値が $0$ で，最小点 $k_c^2=(du_0-1)/(2d)$ は $k_c^4=\\det J/d=1/d_c$ を満たすので $k_c^2=d_c^{-1/2}=\\dfrac{1}{\\sqrt{K-1}(\\sqrt K+\\sqrt{K-1})}=\\dfrac{\\sqrt K-\\sqrt{K-1}}{\\sqrt{K-1}}$．\n\n(3) $K=5$：$d_c=4(\\sqrt5+2)^2=36+16\\sqrt5\\approx71.78$，$k_c^2=(\\sqrt5-2)/2\\approx0.1180$，$k_c\\approx0.3436$，波長 $2\\pi/k_c\\approx18.3$．\n$J$ で $\\beta,\\gamma$ は非対角成分 $-\\gamma u_0$，$\\beta$ にしか現れず，安定性・分散関係には積 $(-\\gamma u_0)\\beta=-Ku_0$ だけが入る．$u_0$ も $K$ のみで決まるので，結果は $K$ だけに依存する（$v$ の尺度を変えれば $\\beta$ と $\\gamma$ は積としてしか効かないことの反映）．活性因子は餌 $u$ なので，抑制者である捕食者の方が十分速く拡散する（$d\\gg1$）ことが必要である．"
+   }
+  ],
+  "idea": {
+   "tex": "自己触媒をもつ被食者と線形の抑制者の系で，Turing 閾値と臨界波数が積 $\\beta\\gamma$ だけで閉じた形に書けることを見出す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $u_0$：1/(K-1) ; $v_0$：β/(K-1) ; K>2\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Turing不安定",
+   "捕食者被食者",
+   "プランクトン",
+   "臨界波数",
+   "スケーリング"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-02-043",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-106",
+  "level": 3,
+  "minutes": 30,
+  "theme": "増殖の有無で変わる走化性不安定",
+  "topic": "増殖の有無で変わる走化性不安定",
+  "statement": {
+   "tex": "細胞密度 $n$ と誘引物質濃度 $a$ の無次元化された走化性モデル\n\\[ \\partial_tn=\\partial_x^2n-\\chi\\,\\partial_x\\left(n\\,\\partial_xa\\right)+\\epsilon\\,n(1-n),\\qquad \\partial_ta=\\delta\\,\\partial_x^2a+\\gamma(n-a) \\]\nを考える（$\\chi,\\delta,\\gamma>0$，$\\epsilon$ は $1$ または $0$）．一様状態 $n=a=1$ の線形安定性を調べる．\n\\begin{enumerate}\n\\item 増殖あり（$\\epsilon=1$）のとき，不安定となる条件 $\\chi>\\chi_c$ と閾値での臨界波数 $k_c$ を求めよ．\n\\item 増殖なし（$\\epsilon=0$）のとき，不安定の条件と不安定な波数の範囲を求め，(1) との質的な違いを述べよ．\n\\item $\\epsilon=1$，$\\delta=\\gamma=1$，$\\chi=5$ のとき不安定な波数帯を求めよ．長さ $20$ の周期境界の領域で成長するフーリエモード $e^{2\\pi i mx/20}$ の $m\\ (\\ge1)$ をすべて挙げよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\chi_c=\\dfrac{(\\sqrt\\gamma+\\sqrt\\delta)^2}{\\gamma}$，$k_c=(\\gamma/\\delta)^{1/4}$　(2) $\\chi>1$ で $0<k^2<\\gamma(\\chi-1)/\\delta$ が不安定（長波長まで不安定）　(3) $\\dfrac{\\sqrt5-1}{2}<k<\\dfrac{\\sqrt5+1}{2}$，$m=2,3,4,5$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "摂動 $(\\delta n,\\delta a)\\propto e^{st+ikx}$ を入れると，線形化行列は\n\\[ M(k)=\\begin{pmatrix}-k^2-\\epsilon & \\chi k^2\\\\ \\gamma & -\\delta k^2-\\gamma\\end{pmatrix} \\]\n（$\\epsilon n(1-n)$ の $n=1$ での微分は $-\\epsilon$，走化性項は $-\\chi n_0\\partial_x^2\\delta a\\to+\\chi k^2\\delta a$）．$\\mathrm{tr}M<0$ なので，不安定 $\\iff\\det M<0$．\n\n(1) $\\det M=(k^2+1)(\\delta k^2+\\gamma)-\\chi\\gamma k^2=\\delta k^4+(\\delta+\\gamma-\\chi\\gamma)k^2+\\gamma$．負になりうるのは $\\chi\\gamma-\\delta-\\gamma>2\\sqrt{\\delta\\gamma}$，すなわち $\\chi\\gamma>(\\sqrt\\gamma+\\sqrt\\delta)^2$．閾値では最小点 $k_c^4=\\gamma/\\delta$，$k_c=(\\gamma/\\delta)^{1/4}$．\n\n(2) $\\epsilon=0$ では $\\det M=k^2(\\delta k^2+\\gamma-\\chi\\gamma)$．これが負になるのは $\\chi>1$ かつ $0<k^2<\\gamma(\\chi-1)/\\delta$．閾値 $\\chi=1$ は $\\delta$ によらず，不安定帯は $k\\to0$ までつながる（$k\\to0$ で成長率 $\\to0$ だが，系全体を一点に集めるような大域的な凝集が起こる）．増殖があると，密度の低い所は増殖で，高い所は飽和で一様状態に引き戻されるため長波長が安定化され，不安定帯は有限の $k$ の範囲に限られ，有限の間隔をもつ斑点パターンになる．\n\n(3) $\\det M=k^4-3k^2+1<0$ より $k^2\\in\\left(\\frac{3-\\sqrt5}2,\\frac{3+\\sqrt5}2\\right)$．$\\frac{3\\pm\\sqrt5}{2}=\\left(\\frac{\\sqrt5\\pm1}{2}\\right)^2$ なので $0.618<k<1.618$（黄金比とその逆数）．周期 $20$ では $k=2\\pi m/20=0.3142m$ なので $1.967<m<5.15$，すなわち $m=2,3,4,5$．"
+   }
+  ],
+  "idea": {
+   "tex": "走化性不安定の閾値を求め，ロジスティック増殖の有無で長波長モードの安定性が変わり，凝集から有限波長パターンへ質的に移ることを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) (sqrt(5)-1)/2<k<(sqrt(5)+1)/2 ; $m$：{2, 3, 4, 5}"
+  },
+  "methods": [],
+  "tags": [
+   "走化性",
+   "Keller-Segel",
+   "線形安定性",
+   "パターン形成",
+   "モード選択"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-02-044",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-106",
+  "level": 3,
+  "minutes": 30,
+  "theme": "細胞表面の受容体が有限個の場合の吸収率（バーグ＝パーセル）",
+  "topic": "細胞表面の受容体が有限個の場合の吸収率（バーグ＝パーセル）",
+  "statement": {
+   "tex": "半径 $R$ の細胞のまわりで分子が拡散し $c(\\infty)=c_0$ とする．\n\\begin{enumerate}\n\\item 表面で部分的に吸収される境界条件 $Dc'(R)=\\kappa c(R)$ のもとで吸収率 $J$ を求めよ．\n\\item 半径 $s$ の受容体が $N$ 個あるときは $\\kappa=\\dfrac{Ns D}{\\pi R^2}$ に相当する．$J=4\\pi DRc_0\\dfrac{Ns}{Ns+\\pi R}$ を示せ．\n\\item 完全吸収の半分の率になる $N$ を，$R=1\\ \\mu$m，$s=1$ nm で求め，表面積の何割が受容体か答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $J=4\\pi DRc_0\\dfrac{\\kappa R}{D+\\kappa R}$　(2) 代入　(3) $N=\\pi R/s\\approx3100$；$\\frac{N\\pi s^2}{4\\pi R^2}\\approx0.08\\%$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $c=c_0(1-A/r)$，境界条件から $A=\\frac{\\kappa R^2}{D+\\kappa R}$，$J=4\\pi DAc_0$．\n\n(3) $Ns=\\pi R$．わずかな受容体で十分に吸収できる．"
+   }
+  ],
+  "idea": {
+   "tex": "受容体が表面のごく一部を覆うだけで拡散律速の吸収に近づく．原題の完全吸収を，有限個の受容体の場合にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "拡散律速反応",
+   "スモルコフスキー",
+   "受容体",
+   "バーグ＝パーセル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "BP-02-013",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -765,6 +2270,59 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-02-045",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-106",
+  "level": 4,
+  "minutes": 40,
+  "theme": "積分フィードバックによる完全適応とその破れ",
+  "topic": "積分フィードバックによる完全適応とその破れ",
+  "statement": {
+   "tex": "大腸菌の化学受容体の平均メチル化度を $m$（無次元），受容体複合体の活性を $A$ とし，\n\\[A=\\frac{1}{1+e^{F}},\\qquad F=-\\varepsilon m+\\ell,\\qquad \\ell=\\ln\\Bigl(1+\\frac{L}{K_L}\\Bigr)\\]\nとする（$L$ は誘引物質濃度，$\\varepsilon>0$）．メチル化酵素は飽和した一定速度 $\\nu$ で働き，脱メチル化酵素は活性型受容体だけに作用して速度 $bA$ で働く．さらに，活性によらない一次の脱メチル化 $k'm$ がある場合も考える：\n\\[\\frac{dm}{dt}=\\nu-bA-k'm.\\]\n\\begin{enumerate}\n\\item $k'=0$ のとき，定常活性が $L$ によらないこと（完全適応）を示し，その値を求めよ．また，定常点近傍での適応の緩和速度を $b,\\varepsilon,A^*$ で表せ．\n\\item $k'>0$ のとき，定常活性の誘引物質感受性 $dA^*/d\\ell$ を $\\varepsilon,b,k',A^*$ で表せ．\n\\item $\\varepsilon=1$，$b=1$，$\\nu=1/3$，$k'=0.01$（$b,\\nu,k'$ は同じ時間単位），$\\ell=\\ln2$ で $A^*=1/3$ となっている．このとき $dA^*/d\\ell$ を求め，メチル化を固定した（適応しない）場合の感受性と比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $A^*=\\nu/b$（$L$ によらない）．緩和速度 $b\\varepsilon A^*(1-A^*)$．　(2) $\\dfrac{dA^*}{d\\ell}=-\\dfrac{1}{\\varepsilon b/k'+1/[A^*(1-A^*)]}$．　(3) $-1/104.5\\approx-9.6\\times10^{-3}$．固定時は $-A^*(1-A^*)=-2/9\\approx-0.222$ で，約 23 分の 1 に抑えられる（ただし完全適応ではない）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $k'=0$ で定常状態は $\\nu-bA^*=0$，$A^*=\\nu/b$．$L$ が変わると $F$ が変わるが，$m$ が $\\varepsilon m=\\ell+\\ln(1/A^*-1)$ まで調節されて活性は元に戻る．$dm/dt$ は活性の誤差 $\\nu/b-A$ の積分であり（積分フィードバック），パラメータを微調整しなくても完全適応が成り立つ．\n緩和：$dA/dm=-A(1-A)\\,dF/dm=\\varepsilon A(1-A)$ なので，$\\delta m$ について $\\frac{d\\delta m}{dt}=-b\\varepsilon A^*(1-A^*)\\delta m$．緩和速度は $b\\varepsilon A^*(1-A^*)$．\n\n(2) 定常条件は $A=(\\nu-k'm)/b$ と $\\ln(1/A-1)=-\\varepsilon m+\\ell$．$\\ell$ で微分すると\n\\[-\\frac{dA}{A(1-A)}=-\\varepsilon\\,dm+d\\ell,\\qquad dA=-\\frac{k'}{b}dm\\ \\Rightarrow\\ dm=-\\frac{b}{k'}dA.\\]\n代入して $-\\frac{dA}{A(1-A)}=\\frac{\\varepsilon b}{k'}dA+d\\ell$，よって\n\\[\\frac{dA^*}{d\\ell}=-\\frac{1}{\\varepsilon b/k'+1/[A^*(1-A^*)]}.\\]\n$k'\\to0$ で 0（完全適応）になる．\n\n(3) $A^*=1/3$ で $1/[A^*(1-A^*)]=9/2=4.5$，$\\varepsilon b/k'=100$．$dA^*/d\\ell=-1/104.5\\approx-9.57\\times10^{-3}$．メチル化を固定すると $dA/d\\ell=-A(1-A)=-2/9\\approx-0.222$．適応によって定常応答は約 $0.222/0.00957\\approx23$ 分の 1 になるが 0 ではない．活性型だけを脱メチル化する（飽和した酵素の）積分フィードバックの構造が完全適応のロバスト性を生み，活性によらない一次の脱メチル化はこの構造を破る．"
+   }
+  ],
+  "idea": {
+   "tex": "飽和したメチル化と活性依存の脱メチル化は活性誤差の積分になり，微調整なしで完全適応を生む．一次の項を加えると積分器が漏れて適応誤差が $k'/(\\varepsilon b)$ 程度で生じる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "化学走性",
+   "完全適応",
+   "積分フィードバック",
+   "ロバスト性",
+   "Barkai-Leiblerモデル",
+   "メチル化"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false

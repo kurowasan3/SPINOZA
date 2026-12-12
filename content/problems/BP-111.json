@@ -614,6 +614,58 @@
   }
  },
  {
+  "id": "BP-07-016",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-111",
+  "level": 3,
+  "minutes": 35,
+  "theme": "ラジカル対の一重項収率と磁場効果",
+  "topic": "ラジカル対の一重項収率と磁場効果",
+  "statement": {
+   "tex": "ラジカル対の2個の電子スピン $\\hat{\\boldsymbol S}_1,\\hat{\\boldsymbol S}_2$（各 $1/2$）を考える．電子1だけがスピン $1/2$ の核 $\\hat{\\boldsymbol I}$ と等方的超微細相互作用をもち，ハミルトニアンは\n\\[\\hat H=\\hbar a\\,\\hat{\\boldsymbol S}_1\\cdot\\hat{\\boldsymbol I}+\\hbar\\omega(\\hat S_{1z}+\\hat S_{2z})\\qquad(a>0,\\ \\omega=g\\mu_BB/\\hbar)\\]\nとする．時刻 $0$ で電子対は一重項 $|S\\rangle$，核は無偏極（密度行列 $\\hat\\rho(0)=|S\\rangle\\langle S|\\otimes\\tfrac12\\hat 1_N$）である．一重項確率を $P_S(t)=\\mathrm{Tr}[\\hat P_S\\hat\\rho(t)]$ とする．\n\\begin{enumerate}\n\\item $B=0$ のとき $P_S(t)$ を求めよ．\n\\item $\\omega\\gg a$ の強磁場では超微細項のうち $\\hbar a\\hat S_{1z}\\hat I_z$ だけを残してよい．このときの $P_S(t)$ を求めよ．\n\\item ラジカル対の寿命が確率密度 $ke^{-kt}$ で分布するとき，一重項収率 $\\Phi_S=\\int_0^\\infty ke^{-kt}P_S(t)\\,dt$ をゼロ磁場・強磁場それぞれで求め，$k\\ll a$ のとき磁場をかけると一重項収率が何 \\% 変化するか答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P_S=\\tfrac58+\\tfrac38\\cos at$．\n(2) $P_S=\\tfrac12+\\tfrac12\\cos\\tfrac{at}{2}=\\cos^2\\tfrac{at}{4}$．\n(3) $\\Phi_S(0)=\\tfrac58+\\tfrac38\\dfrac{k^2}{k^2+a^2}$，$\\Phi_S(\\infty)=\\tfrac12+\\tfrac12\\dfrac{k^2}{k^2+a^2/4}$；$k\\ll a$ で $5/8\\to1/2$，$20\\%$ 減少．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} 一重項射影は $\\hat P_S=\\tfrac14-\\hat{\\boldsymbol S}_1\\cdot\\hat{\\boldsymbol S}_2$．$B=0$ では $\\hat{\\boldsymbol S}_2$ は $\\hat H$ と可換で時間変化しないので，$P_S(t)=\\tfrac14-\\sum_\\alpha\\langle\\hat S_{1\\alpha}(t)\\hat S_{2\\alpha}\\rangle$（Heisenberg 描像）．\n一重項では $\\hat S_{2\\alpha}|S\\rangle=-\\hat S_{1\\alpha}|S\\rangle$ で，電子1の縮約状態は $\\tfrac12\\hat 1$．核も無偏極なので，電子1と核に作用する任意の演算子 $\\hat O$ に対し $\\langle\\hat O\\hat S_{2\\alpha}\\rangle=-\\tfrac14\\mathrm{Tr}_{1N}[\\hat O\\hat S_{1\\alpha}]$．よって\n\\[\\sum_\\alpha\\langle\\hat S_{1\\alpha}(t)\\hat S_{2\\alpha}\\rangle=-\\frac14\\sum_\\alpha\\mathrm{Tr}\\bigl[e^{i\\hat Ht/\\hbar}\\hat S_{1\\alpha}e^{-i\\hat Ht/\\hbar}\\hat S_{1\\alpha}\\bigr]=-\\frac14\\sum_{m,n}|\\langle m|\\hat{\\boldsymbol S}_1|n\\rangle|^2e^{i(E_m-E_n)t/\\hbar}.\\]\n$\\hat{\\boldsymbol F}=\\hat{\\boldsymbol S}_1+\\hat{\\boldsymbol I}$ の固有状態で $\\hbar a\\hat{\\boldsymbol S}_1\\cdot\\hat{\\boldsymbol I}$ は $F=1$ で $\\hbar a/4$，$F=0$ で $-3\\hbar a/4$（差 $\\hbar a$）．全和 $\\sum|\\cdot|^2=\\mathrm{Tr}\\,\\hat{\\boldsymbol S}_1^2=\\tfrac34\\times4=3$．$F=1$ 内では射影定理より $\\hat{\\boldsymbol S}_1=\\tfrac12\\hat{\\boldsymbol F}$ で，その寄与は $\\tfrac14\\mathrm{Tr}_{F=1}\\hat{\\boldsymbol F}^2=\\tfrac14\\cdot3\\cdot2=\\tfrac32$（時間変化なし）．$F=0$ 内は $0$．残り $\\tfrac32$ が $F=1\\leftrightarrow0$ 間で $\\cos at$ で振動する．したがって\n\\[\\sum_\\alpha\\langle\\hat S_{1\\alpha}(t)\\hat S_{2\\alpha}\\rangle=-\\tfrac14\\bigl(\\tfrac32+\\tfrac32\\cos at\\bigr),\\qquad P_S(t)=\\tfrac14+\\tfrac38+\\tfrac38\\cos at=\\tfrac58+\\tfrac38\\cos at.\\]\n\n\\textbf{(2)} $\\hat H=\\hbar a\\hat S_{1z}\\hat I_z+\\hbar\\omega(\\hat S_{1z}+\\hat S_{2z})$ はすべて $z$ 成分で，$|S\\rangle$ と $|T_0\\rangle$ は $S_{1z}+S_{2z}=0$ の部分空間にあり Zeeman 項を感じない．核が $m_I=\\pm\\tfrac12$ のとき，$|{\\uparrow\\downarrow}\\rangle,|{\\downarrow\\uparrow}\\rangle$ のエネルギーは $\\pm\\hbar a m_I/2$ で差 $\\hbar a/2$．$|S\\rangle=(|{\\uparrow\\downarrow}\\rangle-|{\\downarrow\\uparrow}\\rangle)/\\sqrt2$ は相対位相 $e^{\\mp i at/2}$ を得て，$P_S=\\bigl|\\tfrac12(1+e^{\\pm iat/2})\\bigr|^2=\\cos^2(at/4)$．これは $m_I$ によらないので核の平均をとっても $P_S=\\tfrac12+\\tfrac12\\cos\\tfrac{at}{2}$．\n\n\\textbf{(3)} $\\int_0^\\infty ke^{-kt}\\cos\\Omega t\\,dt=\\dfrac{k^2}{k^2+\\Omega^2}$ より\n\\[\\Phi_S(0)=\\frac58+\\frac38\\frac{k^2}{k^2+a^2},\\qquad \\Phi_S(\\infty)=\\frac12+\\frac12\\frac{k^2}{k^2+a^2/4}.\\]\n$k\\ll a$ では $\\Phi_S(0)\\to5/8$，$\\Phi_S(\\infty)\\to1/2$．強磁場で $T_\\pm$ が Zeeman 分裂で切り離され，一重項が混ざれる相手が $T_0$ だけになるためで，変化率は $(1/2-5/8)/(5/8)=-20\\%$．"
+   }
+  ],
+  "idea": {
+   "tex": "一重項射影を S1·S2 で書き，超微細結合した F=1,0 準位の分裂で振動を求める．強磁場ではT±が切り離されS-T0混合のみとなり，一重項収率が5/8から1/2へ下がる（磁場効果）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $P_S$：5/8+(3/8) cos(at)\n(2) $P_S$：cos(at/4)^2\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラジカル対",
+   "超微細相互作用",
+   "一重項-三重項混合",
+   "磁場効果",
+   "射影定理"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "BP-07-013",
   "schema": "lemma.problem/1",
   "kind": "written",

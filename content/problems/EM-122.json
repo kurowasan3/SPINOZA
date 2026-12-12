@@ -1,0 +1,2972 @@
+[
+ {
+  "id": "EM-09-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 2,
+  "minutes": 25,
+  "theme": "電離層ゾンデと見かけの反射高度",
+  "topic": "電離層ゾンデと見かけの反射高度",
+  "statement": {
+   "tex": "冷たいプラズマ中の電磁波は分散関係 $\\omega^2=\\omega_p^2+c^2k^2$ に従う（$\\omega_p$ はプラズマ角振動数）．\n\\begin{enumerate}\n\\item 位相速度 $v_p$ と群速度 $v_g$ の積が $\\omega$ によらず $c^2$ になることを示せ．\n\\item 地表 $z=0$ から上空へ，電子密度が高さに比例して増え，$\\omega_p^2(z)=\\omega_0^2 z/D$（$D,\\omega_0$ は定数）となる電離層モデルを考える．角振動数 $\\omega\\,(<\\omega_0)$ の短いパルスを鉛直上向きに送ると，パルスはある高さ $z_r$ で反射して地表に戻る．$z_r$ を求めよ．\n\\item WKB 近似の範囲で，パルスが地表を出て戻るまでの時間 $\\tau$ を求めよ．観測者が「パルスは真空中を光速で往復した」と仮定して算出する見かけの反射高度 $h'=c\\tau/2$ と真の反射高度 $z_r$ の比を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $v_pv_g=c^2$ (2) $z_r=D\\omega^2/\\omega_0^2$ (3) $\\tau=4z_r/c$，$h'/z_r=2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $k=\\sqrt{\\omega^2-\\omega_p^2}/c$ より $v_p=\\omega/k=c\\omega/\\sqrt{\\omega^2-\\omega_p^2}$．$d\\omega/dk$ は $2\\omega\\,d\\omega=2c^2k\\,dk$ より $v_g=c^2k/\\omega=c\\sqrt{\\omega^2-\\omega_p^2}/\\omega$．よって $v_pv_g=c^2$．\n\n(2) 波数が 0（屈折率 $n=\\sqrt{1-\\omega_p^2/\\omega^2}$ が 0）になる点で波は伝搬できなくなり反射する．$\\omega_p^2(z_r)=\\omega^2$ より $z_r=D\\omega^2/\\omega_0^2$．このとき $n(z)=\\sqrt{1-z/z_r}$．\n\n(3) パルスは局所群速度 $v_g=cn(z)$ で進むので\n\\[ \\tau=2\\int_0^{z_r}\\frac{dz}{c\\sqrt{1-z/z_r}}=\\frac{2}{c}\\cdot 2z_r=\\frac{4z_r}{c}. \\]\n（$\\int_0^{z_r}(1-z/z_r)^{-1/2}dz=2z_r$．反射点付近で $v_g\\to0$ だが積分は収束する．）見かけの高度 $h'=c\\tau/2=2z_r$ で，比は 2．群速度が反射点に近づくほど遅くなるため，見かけの高度は真の高度より常に高く出る．"
+   }
+  ],
+  "idea": {
+   "tex": "プラズマの屈折率が0になる点が反射点であり，群速度の遅れを積分すると見かけの高度が真の高度の2倍になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "プラズマ振動数",
+   "分散関係",
+   "群速度",
+   "電離層",
+   "WKB"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 2,
+  "minutes": 25,
+  "theme": "古典・理想プラズマ領域の三重点",
+  "topic": "古典・理想プラズマ領域の三重点",
+  "statement": {
+   "tex": "電子密度 $n$，温度 $T$ の電子プラズマについて，デバイ長 $\\lambda_D=\\sqrt{\\varepsilon_0kT/ne^2}$，プラズマパラメータ $\\Lambda=n\\lambda_D^3$，熱的ド・ブロイ波長 $\\lambda_{\\rm th}=h/\\sqrt{2\\pi m_ekT}$ を考える．$(n,T)$ 平面上の2本の境界線\n・$\\Lambda=1$（これより下で強結合）\n・$n\\lambda_{\\rm th}^3=1$（これより上で量子縮退）\nを考える．\n\\begin{enumerate}\n\\item 2本の線の交点の温度 $kT_*$ を基本定数で表し，リュードベリ・エネルギー $\\mathrm{Ry}=\\dfrac{m_ee^4}{8\\varepsilon_0^2h^2}$ の何倍かを求めよ．$kT_*$（eV），$T_*$（K），$n_*$（m$^{-3}$）を数値で求めよ．\n\\item 交点ではデバイ長と平均粒子間距離 $n^{-1/3}$ はどう関係するか．また $\\hbar\\omega_p/kT_*$（$\\omega_p$ は電子プラズマ周波数）が普遍的な数になることを示し，その値を求めよ．\n\\item $T<T_*$ の温度で密度を上げていくとき，古典的・理想的なプラズマから出発して最初にどちらの境界を横切るか．理由とともに答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $kT_*=\\dfrac{2\\pi m_ee^4}{\\varepsilon_0^2h^2}=16\\pi\\,\\mathrm{Ry}\\approx684\\ \\mathrm{eV}$，$T_*\\approx7.9\\times10^6$ K，$n_*\\approx5.4\\times10^{31}\\ \\mathrm{m^{-3}}$　(2) $\\lambda_D=n^{-1/3}$，$\\hbar\\omega_p/kT_*=1/\\sqrt{2\\pi}\\approx0.399$　(3) 強結合の線 $\\Lambda=1$ を先に横切る"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Lambda=1$：$n\\left(\\dfrac{\\varepsilon_0kT}{ne^2}\\right)^{3/2}=1\\Rightarrow n=\\left(\\dfrac{\\varepsilon_0kT}{e^2}\\right)^3\\propto T^3$．\n縮退線：$n=\\left(\\dfrac{2\\pi m_ekT}{h^2}\\right)^{3/2}\\propto T^{3/2}$．等置すると\n\\[ \\left(\\frac{\\varepsilon_0kT}{e^2}\\right)^3=\\left(\\frac{2\\pi m_ekT}{h^2}\\right)^{3/2}\\Rightarrow kT_*=\\frac{2\\pi m_ee^4}{\\varepsilon_0^2h^2}=16\\pi\\,\\mathrm{Ry}. \\]\n$\\mathrm{Ry}=13.606$ eV より $kT_*\\approx683.9$ eV，$T_*\\approx7.94\\times10^6$ K．$n_*=(\\varepsilon_0kT_*/e^2)^3\\approx5.40\\times10^{31}\\ \\mathrm{m^{-3}}$（固体密度の約1000倍：白色矮星・慣性核融合の領域）．\n(2) $\\Lambda=1$ より $\\lambda_D^3=1/n$，つまり $\\lambda_D=n^{-1/3}$．\n$\\omega_p^2=\\dfrac{ne^2}{\\varepsilon_0m_e}=\\dfrac{\\varepsilon_0^2(kT)^3}{e^4m_e}$ だから\n\\[ \\left(\\frac{\\hbar\\omega_p}{kT_*}\\right)^2=\\frac{\\hbar^2\\varepsilon_0^2kT_*}{e^4m_e}=\\frac{\\hbar^2\\varepsilon_0^2}{e^4m_e}\\cdot\\frac{2\\pi m_ee^4}{\\varepsilon_0^2h^2}=\\frac{2\\pi\\hbar^2}{h^2}=\\frac1{2\\pi}. \\]\nよって $\\hbar\\omega_p/kT_*=1/\\sqrt{2\\pi}\\approx0.399$：交点ではプラズマ振動の量子 $\\hbar\\omega_p$ も熱エネルギーと同程度になり，古典・理想の近似がすべて同時に破れる．\n(3) $T<T_*$ では $n_\\Lambda=(\\varepsilon_0kT/e^2)^3$ と $n_{\\rm deg}=(2\\pi m_ekT/h^2)^{3/2}$ の比が $n_\\Lambda/n_{\\rm deg}=(T/T_*)^{3/2}<1$．したがって密度を上げると先に $n=n_\\Lambda$ に達し，強結合（$\\Lambda<1$）の領域に入る．逆に $T>T_*$ では先に縮退線を横切り，縮退した弱結合プラズマ（金属電子・白色矮星内部のような状態）になる．"
+   }
+  ],
+  "idea": {
+   "tex": "強結合線 $n\\propto T^3$ と縮退線 $n\\propto T^{3/2}$ の交点が $16\\pi$ Ry に現れ，そこで $\\hbar\\omega_p/kT=1/\\sqrt{2\\pi}$ という普遍値になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "プラズマパラメータ",
+   "デバイ長",
+   "量子縮退",
+   "強結合プラズマ",
+   "プラズマ周波数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 2,
+  "minutes": 25,
+  "theme": "強結合と縮退の境界",
+  "topic": "強結合と縮退の境界",
+  "statement": {
+   "tex": "電子プラズマ（密度 $n$，温度 $T$）について，古典的な理想性の目安 $\\Lambda=n\\lambda_D^3$（$\\lambda_D=\\sqrt{\\varepsilon_0k_BT/ne^2}$）と，量子縮退の目安 $k_BT$ と $E_F=\\hbar^2(3\\pi^2n)^{2/3}/2m_e$ の大小を考える．\n\\begin{enumerate}\n\\item $(\\log n,\\log T)$ 平面で $\\Lambda=1$ の線と $k_BT=E_F$ の線の傾きを求め，両者の交点 $(n_*,T_*)$ を数値で求めよ．\n\\item 縮退した電子（$k_BT\\ll E_F$）では，結合の強さは粒子間クーロンエネルギー $e^2/(4\\pi\\varepsilon_0a)$（$a=(3/4\\pi n)^{1/3}$）と $E_F$ の比で測る．この比の $n$ 依存性を示し，$n=10^{29}\\,\\mathrm{m^{-3}}$（金属）と $10^{33}\\,\\mathrm{m^{-3}}$ で値を求めよ．高密度ほどどうなるか．\n\\item $n=10^{33}\\,\\mathrm{m^{-3}}$，$T=10^{7.5}\\,\\mathrm K$（恒星内部）について $E_F/k_BT$ と $\\Lambda$ を求め，この電子プラズマの性質を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Lambda=1$：$T\\propto n^{1/3}$（傾き 1/3），$k_BT=E_F$：$T\\propto n^{2/3}$（傾き 2/3）．交点 $n_*\\approx1.2\\times10^{32}\\,\\mathrm{m^{-3}}$，$T_*\\approx1.0\\times10^7\\,\\mathrm K$．\n(2) 比 $\\propto n^{-1/3}$．$n=10^{29}$：約 1.37，$10^{33}$：約 0.064．高密度ほど理想的（弱結合）になる．\n(3) $E_F/k_BT\\approx1.3$，$\\Lambda\\approx1.8$：縮退も結合も中程度で，古典理想プラズマとしても完全縮退としても扱えない境界領域．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Lambda=(\\varepsilon_0k_BT/e^2)^{3/2}n^{-1/2}=1\\Rightarrow k_BT=e^2n^{1/3}/\\varepsilon_0$（$T\\propto n^{1/3}$）．$k_BT=E_F\\propto n^{2/3}$．\n交点：$e^2n^{1/3}/\\varepsilon_0=\\hbar^2(3\\pi^2)^{2/3}n^{2/3}/2m_e$ より\n\\[ n_*^{1/3}=\\frac{2m_ee^2}{\\varepsilon_0\\hbar^2(3\\pi^2)^{2/3}},\\qquad n_*\\approx1.22\\times10^{32}\\,\\mathrm{m^{-3}},\\quad T_*=\\frac{e^2n_*^{1/3}}{\\varepsilon_0k_B}\\approx1.04\\times10^{7}\\,\\mathrm K. \\]\n交点より低密度側では $T$ を下げると先に強結合（$\\Lambda<1$）になり，高密度側では先に縮退する．\n\n(2) $e^2/(4\\pi\\varepsilon_0a)\\propto n^{1/3}$，$E_F\\propto n^{2/3}$ なので比 $\\propto n^{-1/3}$．数値は $n=10^{29}$：$a=1.34\\times10^{-10}$ m でクーロン 10.7 eV，$E_F=7.8$ eV，比 $\\approx1.37$．$n=10^{33}$：比 $\\approx0.064$．縮退プラズマは密度が高いほど理想気体に近づく（古典プラズマと逆）．\n\n(3) $E_F=\\hbar^2(3\\pi^2\\cdot10^{33})^{2/3}/2m_e\\approx5.8\\times10^{-16}$ J，$k_BT=4.37\\times10^{-16}$ J で比 $\\approx1.34$．$\\lambda_D=\\sqrt{\\varepsilon_0k_BT/ne^2}\\approx1.23\\times10^{-11}$ m，$\\Lambda\\approx1.85$．どちらも 1 程度で，部分縮退かつ中程度の結合．（(1) の交点の近くにある．）"
+   }
+  ],
+  "idea": {
+   "tex": "Λ=1 と kT=E_F の線は傾きが異なり交差する．縮退側ではクーロン/フェルミ比が n^{-1/3} で減り，高密度ほど理想的になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "プラズマパラメータ",
+   "デバイ長",
+   "強結合",
+   "縮退",
+   "フェルミエネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 2,
+  "minutes": 25,
+  "theme": "多種成分プラズマのデバイ遮蔽と不純物",
+  "topic": "多種成分プラズマのデバイ遮蔽と不純物",
+  "statement": {
+   "tex": "電子（電荷 $-e$，温度 $T_e$，数密度 $n_e$），1価イオン（$+e$，$T_i$，$n_i$），$Z$ 価の不純物イオン（$+Ze$，温度 $T_i$，$n_Z$）からなる準中性 $n_e=n_i+Zn_Z$ のプラズマに，点電荷 $Q$ を置く．各粒子はボルツマン分布 $n_s=n_{s0}e^{-q_s\\phi/T_s}$ に従い，$|q_s\\phi|\\ll T_s$ とする．\n\\begin{enumerate}\n\\item 線形化したポアソン方程式を解いて $\\phi(r)=\\dfrac{Q}{4\\pi\\epsilon_0r}e^{-r/\\lambda}$ となることを示し，$\\lambda^{-2}$ を各成分の寄与の和として書け．\n\\item $T_e=T_i$，$Z=10$ のとき，不純物の寄与が電子と1価イオンの寄与の和に等しくなる $n_Z/n_e$ を求めよ．このとき $\\lambda$ は不純物が無い場合（$n_i=n_e$）の何倍か．\n\\item 遮蔽雲の誘起電荷の総量 $\\int\\rho_{\\rm ind}\\,dV$ を計算せよ．結果は $\\lambda$ によるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\lambda^{-2}=\\dfrac{e^2}{\\epsilon_0}\\left(\\dfrac{n_e}{T_e}+\\dfrac{n_i}{T_i}+\\dfrac{Z^2n_Z}{T_i}\\right)$．　(2) $n_Z/n_e=1/55\\approx0.018$，$\\lambda$ は約 $0.74$ 倍．　(3) $-Q$（$\\lambda$ によらない）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 誘起電荷密度を線形化すると $\\rho_{\\rm ind}=\\sum_sq_sn_{s0}(e^{-q_s\\phi/T_s}-1)\\simeq-\\sum_s\\frac{q_s^2n_{s0}}{T_s}\\phi$（準中性より0次は打ち消す）．ポアソン方程式 $-\\epsilon_0\\nabla^2\\phi=Q\\delta(\\boldsymbol r)+\\rho_{\\rm ind}$ は $\\nabla^2\\phi-\\lambda^{-2}\\phi=-Q\\delta/\\epsilon_0$ となり，\n\\[ \\lambda^{-2}=\\sum_s\\frac{q_s^2n_{s0}}{\\epsilon_0T_s}=\\frac{e^2}{\\epsilon_0}\\left(\\frac{n_e}{T_e}+\\frac{n_i}{T_i}+\\frac{Z^2n_Z}{T_i}\\right). \\]\n球対称解で原点近くがクーロン型になるものは $\\phi=\\frac{Q}{4\\pi\\epsilon_0r}e^{-r/\\lambda}$（実際 $\\frac1{r^2}(r^2\\phi')'=\\phi/\\lambda^2$，$r\\ne0$）．\n\n(2) $f=n_Z/n_e$ とおくと $n_i=n_e(1-Zf)$．$T$ 共通で，条件は $Z^2f=1+(1-Zf)$，すなわち $100f=2-10f$，$f=1/55\\approx0.018$．このとき $\\lambda^{-2}\\propto1+(1-10/55)+100/55=1+\\frac{45}{55}+\\frac{100}{55}=\\frac{200}{55}$．不純物なしでは $\\propto2$．よって $\\lambda/\\lambda_0=\\sqrt{2\\cdot55/200}=\\sqrt{0.55}\\approx0.74$．わずか 2\\% 程度の高価数不純物が遮蔽を大きく強める（寄与が $Z^2$ に比例するため）．\n\n(3) $\\rho_{\\rm ind}=-\\epsilon_0\\phi/\\lambda^2=-\\frac{Q}{4\\pi\\lambda^2r}e^{-r/\\lambda}$．\n\\[ \\int\\rho_{\\rm ind}dV=-\\frac{Q}{\\lambda^2}\\int_0^\\infty re^{-r/\\lambda}dr=-Q. \\]\n$\\lambda$ によらず点電荷はちょうど打ち消される（完全遮蔽）．"
+   }
+  ],
+  "idea": {
+   "tex": "遮蔽長には各成分が $q_s^2n_s/T_s$ で寄与するので，少量でも高価数の不純物が支配し得る．一方，遮蔽電荷の総量は常に $-Q$．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) -Q"
+  },
+  "methods": [],
+  "tags": [
+   "デバイ遮蔽",
+   "多成分プラズマ",
+   "不純物",
+   "ポアソン方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 2,
+  "minutes": 25,
+  "theme": "デバイ長補正と多種イオンのイオン音波",
+  "topic": "デバイ長補正と多種イオンのイオン音波",
+  "statement": {
+   "tex": "非磁化プラズマ中の低周波静電波を考える．電子は温度 $T_e$ のボルツマン分布 $n_e=n_{e0}e^{e\\phi/T_e}$ に従い，イオンは冷たい（圧力なし）流体とする．擾乱は $e^{i(kx-\\omega t)}$ に比例するとする．\n\\begin{enumerate}\n\\item 1 種類の 1 価イオン（質量 $m_i$）の場合に，準中性を仮定せずポアソン方程式を用いて分散関係を求め，$\\omega(k)$ と群速度を電子デバイ長 $\\lambda_D=\\sqrt{\\varepsilon_0T_e/n_{e0}e^2}$，$c_s=\\sqrt{T_e/m_i}$ で表せ．$k\\lambda_D\\gg1$ の極限で何になるか．\n\\item 準中性 $k\\lambda_D\\ll1$ のもとで，陽子（質量 $m_p$）と完全電離ヘリウム（質量 $4m_p$，電荷 $2e$）が混ざったプラズマを考える．ヘリウムの数密度を $n_{\\rm He}=fn_{e0}$ とするとき，波の位相速度を $f$ を用いて表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega^2=\\dfrac{k^2c_s^2}{1+k^2\\lambda_D^2}$，$v_g=\\dfrac{c_s}{(1+k^2\\lambda_D^2)^{3/2}}$．$k\\lambda_D\\gg1$ で $\\omega\\to\\omega_{pi}=\\sqrt{n_{e0}e^2/\\varepsilon_0m_i}$（イオンプラズマ振動）．\n(2) $\\omega/k=\\sqrt{(1-f)T_e/m_p}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 線形化すると $n_{e1}=n_{e0}e\\phi/T_e$．冷たいイオンの運動方程式 $-i\\omega m_iv=-ike\\phi$ と連続の式 $-i\\omega n_{i1}+ikn_{0}v=0$ から $n_{i1}=n_0ek^2\\phi/(m_i\\omega^2)$．ポアソン方程式 $k^2\\varepsilon_0\\phi=e(n_{i1}-n_{e1})$ に代入し $n_0=n_{e0}$ とすると\n\\[ k^2\\varepsilon_0=\\frac{n_0e^2k^2}{m_i\\omega^2}-\\frac{n_0e^2}{T_e}\\ \\Rightarrow\\ 1+\\frac{1}{k^2\\lambda_D^2}=\\frac{\\omega_{pi}^2}{\\omega^2}. \\]\n$\\omega_{pi}^2\\lambda_D^2=T_e/m_i=c_s^2$ を用いて $\\omega^2=k^2c_s^2/(1+k^2\\lambda_D^2)$．微分すると\n\\[ v_g=\\frac{d\\omega}{dk}=\\frac{c_s}{(1+k^2\\lambda_D^2)^{3/2}}. \\]\n$k\\lambda_D\\gg1$ では $\\omega^2\\to c_s^2/\\lambda_D^2=\\omega_{pi}^2$：電子が遮蔽できない短波長ではイオンだけのプラズマ振動になり，群速度は 0 に近づく．\n(2) 各イオン種 $j$（電荷 $Z_je$，質量 $m_j$，密度 $n_j$）について $n_{j1}=n_jZ_jek^2\\phi/(m_j\\omega^2)$．準中性 $n_{e1}=\\sum_jZ_jn_{j1}$ より\n\\[ \\frac{n_{e0}e\\phi}{T_e}=\\frac{e\\phi k^2}{\\omega^2}\\sum_j\\frac{Z_j^2n_j}{m_j}\\ \\Rightarrow\\ \\frac{\\omega^2}{k^2}=\\frac{T_e}{n_{e0}}\\sum_j\\frac{Z_j^2n_j}{m_j}. \\]\n電荷中性 $n_{\\rm H}+2n_{\\rm He}=n_{e0}$ より $n_{\\rm H}=(1-2f)n_{e0}$．よって\n\\[ \\frac{\\omega^2}{k^2}=T_e\\left[\\frac{1-2f}{m_p}+\\frac{4f}{4m_p}\\right]=\\frac{(1-f)T_e}{m_p}. \\]\nヘリウムは「電荷あたりの質量」が陽子の 2 倍なので，混ぜるほど音速が下がる．"
+   }
+  ],
+  "idea": {
+   "tex": "準中性を外してデバイ長補正を入れ，さらに多種イオンへの一般化で音速が電荷・質量比の重み付き平均になることを見る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "イオン音波",
+   "デバイ長",
+   "イオンプラズマ振動",
+   "多種イオン",
+   "準中性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 2,
+  "minutes": 20,
+  "theme": "粒子細分化と超粒子シミュレーションの衝突性",
+  "topic": "粒子細分化と超粒子シミュレーションの衝突性",
+  "statement": {
+   "tex": "電子プラズマ（電荷 $q$，質量 $m$，数密度 $n$，温度 $T$）に対し，パラメータ $N>0$ を用いた変換\n\\[ q\\to q/N,\\quad m\\to m/N,\\quad n\\to Nn,\\quad T\\to T/N \\]\nを考える（$N>1$ は粒子の細分化，$N<1$ は複数の粒子を 1 個の「超粒子」にまとめることに当たる）．\n\\begin{enumerate}\n\\item 熱速度 $v_t=\\sqrt{T/m}$，プラズマ振動数 $\\omega_p$，デバイ長 $\\lambda_D=\\sqrt{\\varepsilon_0T/nq^2}$，サイクロトロン振動数 $\\Omega=qB/m$ が不変であり，分布関数を $f\\to Nf$ と変換すると無衝突ブラソフ方程式とポアソン方程式が不変であることを示せ．\n\\item デバイ球内の粒子数 $N_D=\\frac43\\pi n\\lambda_D^3$ はどう変換されるか．衝突周波数が $\\nu/\\omega_p\\sim(\\ln N_D)/N_D$ と振る舞うとして，この変換で何が変わるか述べよ．\n\\item $n=1.0\\times10^{20}\\,\\mathrm{m^{-3}}$，$T=1.0\\,\\mathrm{keV}$ の電子プラズマの $\\lambda_D$ と $N_D$ を求めよ．これを粒子シミュレーションで $N_D=100$ となる超粒子で模擬するとき，1 個の超粒子は何個の電子を表すか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $N_D\\to NN_D$．$\\nu/\\omega_p$ は約 $1/N$ 倍（対数を除く）になり，$N\\to\\infty$ で無衝突極限．\n(3) $\\lambda_D\\approx2.35\\times10^{-5}\\,\\mathrm m$，$N_D\\approx5.4\\times10^{6}$，超粒子 1 個は約 $5.4\\times10^{4}$ 個の電子．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $T/m$，$nq^2/m$，$T/(nq^2)$，$q/m$ はいずれも分子と分母が同じべきの $N$ で変わるので不変．したがって $v_t,\\omega_p,\\lambda_D,\\Omega$ は不変．ブラソフ方程式\n\\[ \\partial_tf+\\boldsymbol v\\cdot\\nabla f+\\frac qm(\\boldsymbol E+\\boldsymbol v\\times\\boldsymbol B)\\cdot\\partial_{\\boldsymbol v}f=0 \\]\nは $f$ について線形で係数に $q/m$ しか現れないので，$f\\to Nf$ でも不変．電荷密度 $q\\int f\\,d^3v\\to(q/N)N\\int f=q\\int f$ と電流密度も不変なので，マクスウェル方程式も同じ場を与える．\n(2) $\\lambda_D$ 不変，$n\\to Nn$ より $N_D\\to NN_D$．離散性（粒子間の相関）が弱まり，衝突周波数の比 $\\nu/\\omega_p\\sim\\ln N_D/N_D$ はほぼ $1/N$ 倍になる．すなわち集団運動はそのままで，衝突効果だけが消える．逆に超粒子（$N<1$）では衝突性が人工的に増す．\n(3) $T=1.0\\times10^3\\times1.602\\times10^{-19}\\,\\mathrm J$ として\n\\[ \\lambda_D=\\sqrt{\\frac{8.854\\times10^{-12}\\times1.602\\times10^{-16}}{10^{20}\\times(1.602\\times10^{-19})^2}}\\approx2.35\\times10^{-5}\\,\\mathrm m, \\]\n$N_D=\\frac43\\pi\\times10^{20}\\times(2.35\\times10^{-5})^3\\approx5.4\\times10^{6}$．超粒子化（$N=1/w$）で $N_D\\to N_D/w$ なので $w=5.4\\times10^6/100\\approx5.4\\times10^4$．このときシミュレーションの衝突性は実プラズマより約 $5\\times10^4$ 倍強いことに注意が必要である．"
+   }
+  ],
+  "idea": {
+   "tex": "ブラソフ方程式を不変に保つ変換で集団量は不変・離散性だけが変わることを使い，粒子シミュレーションの超粒子の重みを見積もる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ブラソフ方程式",
+   "スケーリング則",
+   "デバイ長",
+   "プラズマパラメータ",
+   "粒子シミュレーション"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 2,
+  "minutes": 25,
+  "theme": "反射計測による磁場と密度勾配の決定",
+  "topic": "反射計測による磁場と密度勾配の決定",
+  "statement": {
+   "tex": "$z$ 方向の一様磁場 $B$ 中に，密度が $x$ 方向にだけ $n(x)=n_0e^{x/l}$ と変化するプラズマがある（$kl\\gg1$）．真空側（$x\\to-\\infty$）から $x$ 方向に，角周波数 $\\omega$ の電磁波を正常波（$\\boldsymbol{E}\\parallel\\boldsymbol{B}$）と異常波（$\\boldsymbol{E}\\perp\\boldsymbol{B}$）として入射する．イオンの応答は無視する．$\\omega_{pe}(x)$ を位置 $x$ の電子プラズマ周波数とする．\n\\begin{enumerate}\n\\item $\\omega>\\omega_{ce}$ のとき，正常波と異常波の反射位置 $x_O,x_X$ を求めよ．両者の差 $\\Delta=x_O-x_X$ から $\\omega_{ce}$ を求める式を導け．\n\\item $l=5$ cm，$f=\\omega/2\\pi=75$ GHz で $\\Delta=2.0$ cm が測定された．電子サイクロトロン周波数と磁場の強さを求めよ．\n\\item $\\omega<\\omega_{ce}$ の場合，異常波が到達できる最大の深さを求め，同じ周波数の正常波より $l\\ln(1+\\omega_{ce}/\\omega)$ だけ深く入ることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $x_O=l\\ln(\\omega^2/\\omega_{pe0}^2)$，$x_X=l\\ln[\\omega(\\omega-\\omega_{ce})/\\omega_{pe0}^2]$（$\\omega_{pe0}$ は $x=0$ の値），$\\omega_{ce}=\\omega(1-e^{-\\Delta/l})$\n(2) $f_{ce}\\approx24.7$ GHz，$B\\approx0.88$ T\n(3) $x_{\\max}=l\\ln[\\omega(\\omega+\\omega_{ce})/\\omega_{pe0}^2]$（L カットオフ），正常波との差 $l\\ln(1+\\omega_{ce}/\\omega)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 正常波は $\\omega_{pe}^2=\\omega^2$ でカットオフ．異常波の屈折率は $n^2=RL/S$ で，真空側から入る $\\omega>\\omega_{ce}$ の波は最初に R カットオフ $\\omega_{pe}^2=\\omega(\\omega-\\omega_{ce})$ に達して反射する（上限混成共鳴 $\\omega_{pe}^2=\\omega^2-\\omega_{ce}^2$ はそれより奥）．$\\omega_{pe}^2(x)=\\omega_{pe0}^2e^{x/l}$ より\n\\[ x_O=l\\ln\\frac{\\omega^2}{\\omega_{pe0}^2},\\qquad x_X=l\\ln\\frac{\\omega(\\omega-\\omega_{ce})}{\\omega_{pe0}^2}. \\]\n差は $\\Delta=l\\ln\\frac{\\omega}{\\omega-\\omega_{ce}}$，よって $\\omega_{ce}=\\omega(1-e^{-\\Delta/l})$．密度の絶対値 $n_0$ によらず，勾配長と反射位置差だけから磁場が決まる．\n(2) $f_{ce}=75\\times(1-e^{-0.4})=75\\times0.3297=24.7$ GHz．$B=2\\pi f_{ce}m_e/e=24.7\\times10^9/(2.80\\times10^{10})\\approx0.88$ T．\n(3) $\\omega<\\omega_{ce}$ では $R=1+\\frac{\\omega_{pe}^2}{\\omega(\\omega_{ce}-\\omega)}>0$，$S=1+\\frac{\\omega_{pe}^2}{\\omega_{ce}^2-\\omega^2}>0$ は常に正で R カットオフも上限混成共鳴もない．$L=1-\\frac{\\omega_{pe}^2}{\\omega(\\omega+\\omega_{ce})}$ が0になる L カットオフで初めて $n^2=0$ となるから\n\\[ x_{\\max}=l\\ln\\frac{\\omega(\\omega+\\omega_{ce})}{\\omega_{pe0}^2}. \\]\n正常波の $x_O=l\\ln(\\omega^2/\\omega_{pe0}^2)$ との差は $l\\ln(1+\\omega_{ce}/\\omega)>0$．"
+   }
+  ],
+  "idea": {
+   "tex": "O波とX波の反射位置の差は密度の絶対値によらず磁場だけで決まる（逆問題）．ω<ω_ce のX波はLカットオフまで届く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "反射計測",
+   "カットオフ",
+   "正常波",
+   "異常波",
+   "磁化プラズマ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-008",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 2,
+  "minutes": 25,
+  "theme": "プラズマパラメータと衝突周波数の比",
+  "topic": "プラズマパラメータと衝突周波数の比",
+  "statement": {
+   "tex": "電子温度 $T$（エネルギー単位），密度 $n$ のプラズマで，デバイ長 $\\lambda_D=\\sqrt{\\varepsilon_0T/(ne^2)}$，プラズマ周波数 $\\omega_{pe}=\\sqrt{ne^2/(\\varepsilon_0m_e)}$，デバイ球内の粒子数の目安 $N_D=n\\lambda_D^3$ を用いる．電子・イオン衝突周波数を\n\\[ \\nu_{ei}=\\frac{\\sqrt2\\,ne^4\\ln\\Lambda}{12\\pi^{3/2}\\varepsilon_0^2m_e^{1/2}T^{3/2}} \\]\nとする．\n\\begin{enumerate}\n\\item $\\nu_{ei}/\\omega_{pe}$ を $N_D$ と $\\ln\\Lambda$ だけで表せ．\n\\item $n=10^{19}\\ \\mathrm{m^{-3}}$，$T=100$ eV，$\\ln\\Lambda=10$ のとき $N_D$ と $\\nu_{ei}/\\omega_{pe}$ を求めよ．\n\\item クーロン対数を $\\ln\\Lambda=\\ln(12\\pi N_D)$ とおくと，$\\nu_{ei}/\\omega_{pe}$ は $N_D$ によらずある値を超えないことを示し，その最大値を求めよ．この結果の物理的意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\nu_{ei}/\\omega_{pe}=\\dfrac{\\ln\\Lambda}{6\\sqrt2\\,\\pi^{3/2}N_D}$\n(2) $N_D\\approx1.3\\times10^5$，$\\nu_{ei}/\\omega_{pe}\\approx1.6\\times10^{-6}$\n(3) 最大値 $\\sqrt2/(\\sqrt\\pi\\,e)\\approx0.29$（$N_D=e/(12\\pi)$ で）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $T^{3/2}=\\lambda_D^3(ne^2)^{3/2}/\\varepsilon_0^{3/2}$ を代入すると\n\\[ \\nu_{ei}=\\frac{\\sqrt2\\,e\\ln\\Lambda}{12\\pi^{3/2}\\varepsilon_0^{1/2}m_e^{1/2}n^{1/2}\\lambda_D^3},\\qquad \\frac{\\nu_{ei}}{\\omega_{pe}}=\\frac{\\sqrt2\\ln\\Lambda}{12\\pi^{3/2}n\\lambda_D^3}=\\frac{\\ln\\Lambda}{6\\sqrt2\\,\\pi^{3/2}N_D}. \\]\n(2) $\\lambda_D=\\sqrt{8.854\\times10^{-12}\\times100\\times1.602\\times10^{-19}/(10^{19}\\times(1.602\\times10^{-19})^2)}=2.35\\times10^{-5}$ m，$N_D=10^{19}\\times(2.35\\times10^{-5})^3\\approx1.3\\times10^5$．$\\nu_{ei}/\\omega_{pe}=10/(6\\sqrt2\\pi^{3/2}\\times1.3\\times10^5)=10/(47.2\\times1.3\\times10^5)\\approx1.6\\times10^{-6}$．\n(3) $g(N)=\\frac{\\ln(12\\pi N)}{6\\sqrt2\\pi^{3/2}N}$．$g'=0$ は $\\ln(12\\pi N)=1$，$N=e/(12\\pi)$．最大値 $g=\\frac{1}{6\\sqrt2\\pi^{3/2}}\\cdot\\frac{12\\pi}{e}=\\frac{\\sqrt2}{\\sqrt\\pi\\,e}\\approx0.294$．クーロン対数で書かれた衝突理論（小角散乱の累積）が成り立つのは $N_D\\gg1$ の弱結合の場合であり，その枠内では衝突は常にプラズマ振動より遅い．衝突が振動と同程度になるのは $N_D\\lesssim1$ の強結合領域で，そこではこの式自体が破綻する．"
+   }
+  ],
+  "idea": {
+   "tex": "ν/ω_pe は ln Λ/N_D に比例し，弱結合プラズマでは集団運動が衝突より常に速い．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "プラズマパラメータ",
+   "デバイ長",
+   "クーロン対数",
+   "衝突周波数",
+   "弱結合"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-009",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 2,
+  "minutes": 30,
+  "theme": "横波のエネルギー分配と過密層トンネル",
+  "topic": "横波のエネルギー分配と過密層トンネル",
+  "statement": {
+   "tex": "磁場のない冷たいプラズマ（電子プラズマ周波数 $\\omega_{pe}$，イオンは静止）中の横波電磁波は $\\omega^2=\\omega_{pe}^2+k^2c^2$ に従う．\n\\begin{enumerate}\n\\item 振幅 $E$ の波について，電場・磁場・電子の振動運動エネルギーの時間平均エネルギー密度をそれぞれ求め，各割合を $\\omega,k,\\omega_{pe}$ で表せ．また群速度と全エネルギー密度の積が時間平均ポインティングベクトルに等しいことを示せ．\n\\item 周波数 $\\omega<\\omega_{pe}$ の波が，厚さ $d$ の一様な過密プラズマ層（両側は真空）に垂直入射する．電力透過率が\n\\[ T=\\Bigl[1+\\Bigl(\\frac{k_0^2+\\kappa^2}{2k_0\\kappa}\\Bigr)^2\\sinh^2\\kappa d\\Bigr]^{-1},\\quad k_0=\\frac{\\omega}{c},\\ \\kappa=\\frac{\\sqrt{\\omega_{pe}^2-\\omega^2}}{c} \\]\nとなることを境界条件から示せ．\n\\item 2.45 GHz の電磁波が，密度がカットオフ密度の2倍で厚さ 1 cm の層に入射するとき，$T$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 電場 $\\varepsilon_0E^2/4$（割合 $1/2$），磁場 $\\varepsilon_0E^2k^2c^2/(4\\omega^2)$（$k^2c^2/2\\omega^2$），運動 $\\varepsilon_0E^2\\omega_{pe}^2/(4\\omega^2)$（$\\omega_{pe}^2/2\\omega^2$），全 $\\varepsilon_0E^2/2$．$v_gW=\\langle S\\rangle=E^2k/(2\\mu_0\\omega)$\n(2) 証明（解説参照）\n(3) $\\kappa\\approx51.3\\ \\mathrm{m^{-1}}$，$T\\approx0.78$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $B=kE/\\omega$，電子速度 $v=eE/(m_e\\omega)$（振幅）．時間平均で\n\\[ w_E=\\frac{\\varepsilon_0E^2}{4},\\quad w_B=\\frac{B^2}{4\\mu_0}=\\frac{\\varepsilon_0c^2k^2E^2}{4\\omega^2},\\quad w_K=\\frac{nm_ev^2}{4}=\\frac{\\varepsilon_0\\omega_{pe}^2E^2}{4\\omega^2}. \\]\n和は $\\frac{\\varepsilon_0E^2}{4}\\bigl(1+\\frac{c^2k^2+\\omega_{pe}^2}{\\omega^2}\\bigr)=\\frac{\\varepsilon_0E^2}{2}$．割合は $1/2,\\ c^2k^2/(2\\omega^2),\\ \\omega_{pe}^2/(2\\omega^2)$．群速度 $v_g=c^2k/\\omega$ より $v_gW=\\frac{c^2k}{\\omega}\\frac{\\varepsilon_0E^2}{2}=\\frac{kE^2}{2\\mu_0\\omega}$．一方 $\\langle S\\rangle=\\frac{EB}{2\\mu_0}=\\frac{kE^2}{2\\mu_0\\omega}$ で一致．カットオフ $k\\to0$ では磁場エネルギーが0，電場と運動のエネルギーが半分ずつで，$v_g\\to0$．\n(2) 層内では $k^2=(\\omega^2-\\omega_{pe}^2)/c^2=-\\kappa^2$，$E=Ae^{\\kappa x}+Be^{-\\kappa x}$．入射側 $E=e^{ik_0x}+re^{-ik_0x}$，透過側 $te^{ik_0x}$．$x=0,d$ で $E$ と $dE/dx$（接線磁場）が連続．転送行列で解くと\n\\[ t\\,e^{ik_0d}=\\Bigl[\\cosh\\kappa d+\\frac{i}{2}\\Bigl(\\frac{\\kappa}{k_0}-\\frac{k_0}{\\kappa}\\Bigr)\\sinh\\kappa d\\Bigr]^{-1}, \\]\n$|t|^2=\\bigl[\\cosh^2\\kappa d+\\frac14(\\frac{\\kappa}{k_0}-\\frac{k_0}{\\kappa})^2\\sinh^2\\kappa d\\bigr]^{-1}$．$\\cosh^2=1+\\sinh^2$ と $1+\\frac14(\\frac{\\kappa}{k_0}-\\frac{k_0}{\\kappa})^2=\\frac14(\\frac{\\kappa}{k_0}+\\frac{k_0}{\\kappa})^2$ から与式を得る．\n(3) $n=2n_c$ なら $\\omega_{pe}^2=2\\omega^2$，$\\kappa=\\omega/c=k_0=2\\pi\\times2.45\\times10^9/3\\times10^8=51.3\\ \\mathrm{m^{-1}}$．$\\kappa=k_0$ で係数 $(2k_0^2/2k_0^2)^2=1$．$\\kappa d=0.513$，$\\sinh^2(0.513)=0.288$．$T=1/1.288=0.78$．過密でも層が薄ければ大部分が透過する．"
+   }
+  ],
+  "idea": {
+   "tex": "横波のエネルギーは電場・磁場・電子運動に分配され，v_gW=S が成り立つ．過密層はトンネル効果で部分的に透過する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "電磁波",
+   "カットオフ",
+   "波動エネルギー",
+   "群速度",
+   "トンネル効果"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-010",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 2,
+  "minutes": 25,
+  "theme": "クーロン対数の古典・量子切替えエネルギー",
+  "topic": "クーロン対数の古典・量子切替えエネルギー",
+  "statement": {
+   "tex": "クーロン対数 $\\ln\\Lambda=\\ln(\\lambda_D/b_{\\min})$ の最小衝突径数 $b_{\\min}$ は，古典的な $90^\\circ$ 散乱の衝突径数 $b_{90}=\\dfrac{e^2}{4\\pi\\varepsilon_0m_rv^2}$ と，量子的な $b_q=\\dfrac{\\hbar}{2m_rv}$ の大きい方をとる（$m_r$ は換算質量，$v$ は相対速さ）．\n\\begin{enumerate}\n\\item $b_{90}=b_q$ となる相対速さ $v_*$ を微細構造定数 $\\alpha$ と $c$ で表し，電子・陽子衝突（$m_r\\simeq m_e$）でこれに対応する電子の運動エネルギーをリュードベリエネルギー $\\mathrm{Ry}=\\frac12m_e\\alpha^2c^2=13.6\\,\\mathrm{eV}$ で表せ．\n\\item 密度 $n=10^{20}\\,\\mathrm{m^{-3}}$ の水素プラズマで，相対速さを $v=\\sqrt{3T_e/m_e}$，遮蔽長を電子デバイ長として，$T_e=10\\,\\mathrm{eV}$ と $T_e=10\\,\\mathrm{keV}$ の電子・イオン衝突の $\\ln\\Lambda$ を求めよ．それぞれどちらの $b_{\\min}$ が使われるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $v_*=2\\alpha c\\approx4.4\\times10^6\\,\\mathrm{m/s}$，運動エネルギー $4\\,\\mathrm{Ry}\\approx54\\,\\mathrm{eV}$．　(2) $10\\,\\mathrm{eV}$：$\\ln\\Lambda\\approx10.8$（古典 $b_{90}$）．$10\\,\\mathrm{keV}$：$\\ln\\Lambda\\approx18.4$（量子 $b_q$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{e^2}{4\\pi\\varepsilon_0m_rv^2}=\\dfrac{\\hbar}{2m_rv}$ より\n\\[ v_*=\\frac{e^2}{2\\pi\\varepsilon_0\\hbar}=2\\cdot\\frac{e^2}{4\\pi\\varepsilon_0\\hbar c}c=2\\alpha c\\approx4.38\\times10^6\\,\\mathrm{m/s}. \\]\n$m_r$ に依存しない．電子の運動エネルギーは $\\frac12m_e(2\\alpha c)^2=4\\cdot\\frac12m_e\\alpha^2c^2=4\\,\\mathrm{Ry}\\approx54\\,\\mathrm{eV}$．これより速い（高温の）衝突では古典軌道の近接距離がド・ブロイ波長より小さくなり，量子的切断を使う．\n\n(2) $\\lambda_D=\\sqrt{\\varepsilon_0T_e/(ne^2)}$．\n・$T_e=10\\,\\mathrm{eV}$：$\\lambda_D=2.35\\times10^{-6}\\,\\mathrm{m}$，$v=2.30\\times10^6\\,\\mathrm{m/s}<v_*$ なので $b_{90}=e^2/(4\\pi\\varepsilon_0m_ev^2)=4.8\\times10^{-11}\\,\\mathrm{m}$（$b_q=2.5\\times10^{-11}\\,\\mathrm{m}$ より大）．$\\ln\\Lambda=\\ln(2.35\\times10^{-6}/4.8\\times10^{-11})\\approx10.8$．\n・$T_e=10\\,\\mathrm{keV}$：$\\lambda_D=7.43\\times10^{-5}\\,\\mathrm{m}$，$v=7.26\\times10^7\\,\\mathrm{m/s}>v_*$ なので $b_q=\\hbar/(2m_ev)=8.0\\times10^{-13}\\,\\mathrm{m}$（$b_{90}=4.8\\times10^{-14}\\,\\mathrm{m}$ より大）．$\\ln\\Lambda=\\ln(7.43\\times10^{-5}/8.0\\times10^{-13})\\approx18.4$．\n$T_e=10\\,\\mathrm{eV}$ は $\\frac32T_e=15\\,\\mathrm{eV}$ が $54\\,\\mathrm{eV}$ より小さいので古典側，と (1) から判断できる．"
+   }
+  ],
+  "idea": {
+   "tex": "古典的最近接距離とド・ブロイ波長が一致するのは電子エネルギー 4Ry で，それが ln Λ の公式の切替え点になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "クーロン対数",
+   "衝突径数",
+   "ド・ブロイ波長",
+   "微細構造定数",
+   "リュードベリ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-011",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 35,
+  "theme": "磁化プラズマのホイスラー波と群速度",
+  "topic": "磁化プラズマのホイスラー波と群速度",
+  "statement": {
+   "tex": "一様な静磁場 $\\boldsymbol B_0=B_0\\hat{\\boldsymbol z}$ 中の冷たい電子プラズマ（電子数密度 $n_0$，イオンは静止，衝突なし）を $z$ 方向に伝わる横波を考える．$\\omega_p^2=n_0e^2/(\\varepsilon_0m)$，$\\omega_c=eB_0/m$ とし，波の磁場が電子に及ぼす力は無視する．\n\\begin{enumerate}\n\\item 電場ベクトルが（$z$ 軸の正の側から見て）電子のサイクロトロン運動と同じ向きに回転する円偏光（同回転波）と，逆向きに回転する円偏光（逆回転波）それぞれについて，分散関係 $k^2c^2=\\omega^2-\\cdots$ を導け．\n\\item $\\omega_p\\gg\\omega_c$ とする．$\\omega<\\omega_c$ の同回転波は $\\omega<\\omega_p$ でも伝わることを示せ．さらに $\\omega_p^2\\gg\\omega\\omega_c$ のとき $c^2k^2\\simeq\\omega_p^2\\omega/(\\omega_c-\\omega)$ と近似し，群速度 $v_g(\\omega)$ を求めよ．\n\\item 雷で生じたパルスが磁力線に沿って距離 $\\ell$ を伝わるとき，到着時刻 $T(\\omega)=\\ell/v_g$ が最小となる角振動数と，その最小値を求めよ．また $\\omega\\ll\\omega_c$ では高い周波数ほど早く届くことを示せ（「ホイスラー」の下降音）．$\\omega_p/\\omega_c=30$，$\\ell=2.0\\times10^7\\ \\mathrm m$ のとき最小到着時間を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 同回転：$k^2c^2=\\omega^2-\\dfrac{\\omega_p^2\\omega}{\\omega-\\omega_c}$，逆回転：$k^2c^2=\\omega^2-\\dfrac{\\omega_p^2\\omega}{\\omega+\\omega_c}$．\n(2) $\\omega<\\omega_c$ で同回転波は $k^2>0$．$v_g=\\dfrac{2c\\sqrt{\\omega}\\,(\\omega_c-\\omega)^{3/2}}{\\omega_p\\omega_c}$．\n(3) $\\omega=\\omega_c/4$ で最小，$T_{\\min}=\\dfrac{8\\omega_p\\ell}{3\\sqrt3\\,c\\,\\omega_c}\\approx3.1\\ \\mathrm s$．$\\omega\\ll\\omega_c$ で $T\\propto\\omega^{-1/2}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $u=v_x+iv_y$，$\\mathcal E=E_x+iE_y$ と複素化する．$\\boldsymbol v\\times\\boldsymbol B_0$ の複素化は $B_0(v_y-iv_x)=-iB_0u$ なので運動方程式は\n\\[ m\\dot u=-e\\mathcal E+ieB_0u. \\]\n外場なしでは $u\\propto e^{i\\omega_ct}$ で，電子は $z$ 軸正側から見て反時計回りに回る．$\\mathcal E\\propto e^{i\\sigma\\omega t}$（$\\sigma=+1$ が同回転，$\\sigma=-1$ が逆回転）とすると定常解は\n\\[ u=\\frac{ie\\,\\mathcal E}{m(\\sigma\\omega-\\omega_c)},\\qquad j=-n_0eu=-\\frac{in_0e^2}{m(\\sigma\\omega-\\omega_c)}\\mathcal E. \\]\n波動方程式 $\\nabla^2\\boldsymbol E-c^{-2}\\partial_t^2\\boldsymbol E=\\mu_0\\partial_t\\boldsymbol j$ に代入すると $\\partial_t\\to i\\sigma\\omega$ で\n\\[ -k^2+\\frac{\\omega^2}{c^2}=\\mu_0\\frac{\\sigma\\omega\\,n_0e^2}{m(\\sigma\\omega-\\omega_c)}\\ \\Rightarrow\\ k^2c^2=\\omega^2-\\frac{\\omega_p^2\\,\\sigma\\omega}{\\sigma\\omega-\\omega_c}. \\]\n$\\sigma=\\pm1$ で答えの式を得る．\n(2) 同回転波で $\\omega<\\omega_c$ なら $-\\omega_p^2\\omega/(\\omega-\\omega_c)=\\omega_p^2\\omega/(\\omega_c-\\omega)>0$ で，$k^2c^2=\\omega^2+\\omega_p^2\\omega/(\\omega_c-\\omega)>0$．$\\omega<\\omega_p$ でも伝搬する（ホイスラーモード）．$\\omega_p^2\\gg\\omega\\omega_c$ なら第1項を落として $k=\\frac{\\omega_p}{c}\\sqrt{\\frac{\\omega}{\\omega_c-\\omega}}$．\n\\[ \\frac{dk}{d\\omega}=\\frac{\\omega_p}{2c}\\sqrt{\\frac{\\omega_c-\\omega}{\\omega}}\\,\\frac{\\omega_c}{(\\omega_c-\\omega)^2}\\ \\Rightarrow\\ v_g=\\frac{2c\\sqrt\\omega\\,(\\omega_c-\\omega)^{3/2}}{\\omega_p\\omega_c}. \\]\n(3) $\\ln v_g=\\frac12\\ln\\omega+\\frac32\\ln(\\omega_c-\\omega)+$定数を微分して $0$：$\\frac{1}{2\\omega}=\\frac{3}{2(\\omega_c-\\omega)}$，$\\omega=\\omega_c/4$．このとき\n\\[ v_{g,\\max}=\\frac{2c}{\\omega_p\\omega_c}\\cdot\\frac{\\sqrt{\\omega_c}}{2}\\left(\\frac{3\\omega_c}{4}\\right)^{3/2}=\\frac{3\\sqrt3}{8}\\frac{c\\,\\omega_c}{\\omega_p},\\qquad T_{\\min}=\\frac{8\\omega_p\\ell}{3\\sqrt3\\,c\\,\\omega_c}. \\]\n$\\omega\\ll\\omega_c$ では $v_g\\simeq2c\\sqrt{\\omega\\omega_c}/\\omega_p\\propto\\sqrt\\omega$，$T\\propto\\omega^{-1/2}$ なので高い音ほど先に届き，下降する音になる．数値：$T_{\\min}=\\frac{8\\times30\\times2.0\\times10^7}{5.196\\times3.0\\times10^8}\\approx3.1\\ \\mathrm s$．（$\\omega_c/4$ を境に，これより高い周波数では逆に遅れる「ノーズ・ホイスラー」となる．）"
+   }
+  ],
+  "idea": {
+   "tex": "電子のサイクロトロン運動と同じ向きに回る円偏光は，$\\omega<\\omega_c$ で誘電率が正になりプラズマ振動数以下でも伝わる．その群速度は $\\omega_c/4$ で最大となり，到着時刻の周波数依存が特徴的な音を生む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "磁化プラズマ",
+   "円偏光",
+   "ホイスラー波",
+   "群速度",
+   "サイクロトロン共鳴",
+   "分散関係"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-012",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 30,
+  "theme": "プラズマ層の電磁波トンネル透過",
+  "topic": "プラズマ層の電磁波トンネル透過",
+  "statement": {
+   "tex": "電子（質量 $m$，電荷 $-e$，数密度 $n$）と静止イオンからなる衝突のない冷たいプラズマがある．角振動数 $\\omega$ の平面電磁波（$x$ 偏光）が $z$ 方向に進むとする．\n\\begin{enumerate}\n\\item 複素伝導率 $\\sigma(\\omega)$（$\\boldsymbol j=\\sigma\\boldsymbol E$，時間依存 $e^{-i\\omega t}$）を求め，横波の分散関係が $\\omega^2=c^2k^2+\\omega_p^2$ となることを示せ．$\\omega_p$ を求めよ．\n\\item 真空中の $0<z<d$ に厚さ $d$ のプラズマ層があり，波が $z<0$ から垂直入射する．$\\omega<\\omega_p$ のとき，層を透過する強度の割合（透過率）$T$ が\n\\[ T=\\left[1+\\frac{\\omega_p^4}{4\\omega^2(\\omega_p^2-\\omega^2)}\\sinh^2(\\kappa d)\\right]^{-1},\\qquad \\kappa=\\frac{\\sqrt{\\omega_p^2-\\omega^2}}{c} \\]\nとなることを示せ．\n\\item $\\omega=\\omega_p/\\sqrt2$，$d=c/\\omega_p$ のときの $T$ を数値で求めよ．また $\\kappa d\\gg1$ での $T$ の振る舞いを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\sigma=\\dfrac{ine^2}{m\\omega}$，$\\omega_p^2=\\dfrac{ne^2}{\\varepsilon_0m}$．\n(2) 証明（解説参照）．\n(3) $T=1/\\cosh^2(1/\\sqrt2)\\approx0.63$．$\\kappa d\\gg1$ で $T\\simeq\\dfrac{16\\omega^2(\\omega_p^2-\\omega^2)}{\\omega_p^4}e^{-2\\kappa d}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $m\\dot{\\boldsymbol v}=-e\\boldsymbol E$ で $\\partial_t\\to-i\\omega$ とすると $-i\\omega m\\boldsymbol v=-e\\boldsymbol E$ より $\\boldsymbol v=\\frac{e\\boldsymbol E}{i\\omega m}=-\\frac{ie\\boldsymbol E}{m\\omega}$．$\\boldsymbol j=-ne\\boldsymbol v=\\frac{ine^2}{m\\omega}\\boldsymbol E$．波動方程式 $\\nabla^2\\boldsymbol E-c^{-2}\\partial_t^2\\boldsymbol E=\\mu_0\\partial_t\\boldsymbol j$ に代入して\n\\[ -k^2+\\frac{\\omega^2}{c^2}=\\mu_0(-i\\omega)\\frac{ine^2}{m\\omega}=\\frac{\\mu_0ne^2}{m}=\\frac{\\omega_p^2}{c^2}. \\]\nよって $\\omega^2=c^2k^2+\\omega_p^2$，$\\omega_p^2=ne^2/(\\varepsilon_0m)$．屈折率は $N^2=1-\\omega_p^2/\\omega^2$．\n(2) $\\omega<\\omega_p$ で層内の場は $e^{\\pm\\kappa z}$．層内で $E=Ae^{\\kappa z}+Be^{-\\kappa z}$，入射側 $E=e^{ik_0z}+re^{-ik_0z}$，透過側 $E=te^{ik_0z}$（$k_0=\\omega/c$）．境界で $E$ と $\\partial_zE$（$\\propto B$）が連続．標準的な転送行列（層の位相 $Nk_0d=i\\kappa d$，$N=iq$，$q=\\kappa c/\\omega$）を用いると\n\\[ \\frac1t e^{-ik_0d}=\\cos(Nk_0d)-\\frac i2\\left(N+\\frac1N\\right)\\sin(Nk_0d)=\\cosh\\kappa d+\\frac i2\\left(q-\\frac1q\\right)\\sinh\\kappa d. \\]\nしたがって\n\\[ T=|t|^2=\\frac{1}{\\cosh^2\\kappa d+\\frac14(q-q^{-1})^2\\sinh^2\\kappa d}=\\frac{1}{1+\\frac14(q+q^{-1})^2\\sinh^2\\kappa d}. \\]\n$(q+q^{-1})^2=\\frac{(q^2+1)^2}{q^2}=\\frac{(\\omega_p^2/\\omega^2)^2}{(\\omega_p^2-\\omega^2)/\\omega^2}=\\frac{\\omega_p^4}{\\omega^2(\\omega_p^2-\\omega^2)}$ を代入して与式を得る（量子力学の矩形障壁のトンネル透過と同じ形）．\n(3) $\\omega=\\omega_p/\\sqrt2$ では $q=1$，係数 $\\frac{\\omega_p^4}{4\\omega^2(\\omega_p^2-\\omega^2)}=1$．$\\kappa d=\\frac{\\omega_p}{\\sqrt2c}\\cdot\\frac{c}{\\omega_p}=\\frac1{\\sqrt2}$ で\n\\[ T=\\frac{1}{1+\\sinh^2(1/\\sqrt2)}=\\frac{1}{\\cosh^2(0.7071)}\\approx0.63. \\]\n$\\kappa d\\gg1$ では $\\sinh^2\\kappa d\\simeq e^{2\\kappa d}/4$ より $T\\simeq\\frac{16\\omega^2(\\omega_p^2-\\omega^2)}{\\omega_p^4}e^{-2\\kappa d}$ と指数的に小さくなり，半無限プラズマの全反射に移行する．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\omega<\\omega_p$ のプラズマ中では波数が虚数になり，有限厚さの層は量子力学のポテンシャル障壁と同型のトンネル透過を示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "プラズマ振動数",
+   "複素伝導率",
+   "エバネッセント波",
+   "トンネル効果",
+   "転送行列",
+   "電離層"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-013",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 30,
+  "theme": "電離層の見かけの高さと最高使用周波数",
+  "topic": "電離層の見かけの高さと最高使用周波数",
+  "statement": {
+   "tex": "電離層を，水平に層状化したプラズマとしてモデル化する．電子密度 $n_e$ に対する誘電率は $\\varepsilon_r(\\omega)=1-\\omega_p^2/\\omega^2$，$\\omega_p^2=n_ee^2/(\\varepsilon_0 m_e)$ とし，地表は平面とみなす．\n\\begin{enumerate}\n\\item 高さ $z$ における電子密度が $h_0<z<h_0+D$ で $n_e(z)=n_m(z-h_0)/D$（$z<h_0$ では $0$）で与えられる．プラズマ周波数の最大値を $\\omega_{pm}$ とし，$\\omega<\\omega_{pm}$ の短いパルスを真下から鉛直に打ち上げる．パルスは群速度 $v_g=c\\sqrt{\\varepsilon_r}$ で進み，$\\varepsilon_r=0$ となる高さで反射される．エコーの往復時間 $t_e$ から定義される見かけの高さ $h'=ct_e/2$ を求め，実際の反射高度と比べよ．\n\\item 層の密度分布によらず，入射角 $\\theta_0$ で斜めに入射した周波数 $\\omega$ の波が反射されて地上に戻る条件が $\\omega\\le\\omega_{pm}\\sec\\theta_0$ であることを示せ（正割法則）．\n\\item $n_e$ の最大値が $1.0\\times10^{6}\\ \\mathrm{cm^{-3}}$ の層を，有効高度 300 km の鏡とみなす．1000 km 離れた2地点間で通信に使える最高周波数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 実際の反射高度 $z_r=h_0+D\\omega^2/\\omega_{pm}^2$，見かけの高さ $h'=h_0+2D\\omega^2/\\omega_{pm}^2$（層内の部分が2倍に見える）．　(2) 証明（解説参照）．　(3) $f_p\\approx8.98$ MHz，最高周波数 $\\approx17.5$ MHz．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 層内で $\\varepsilon_r=1-\\dfrac{\\omega_{pm}^2}{\\omega^2}\\dfrac{z-h_0}{D}$．$\\varepsilon_r=0$ となる高さは $z_r=h_0+a$，$a\\equiv D\\omega^2/\\omega_{pm}^2$．このとき $\\varepsilon_r=1-(z-h_0)/a$．片道の時間は\n\\[ \\frac{t_e}{2}=\\frac{h_0}{c}+\\int_{h_0}^{h_0+a}\\frac{dz}{c\\sqrt{1-(z-h_0)/a}}=\\frac{h_0}{c}+\\frac{2a}{c}. \\]\nよって $h'=h_0+2a=h_0+2D\\omega^2/\\omega_{pm}^2$．群速度が反射点に近づくほど遅くなるため，層内の経路長 $a$ が2倍に見積もられる．\n\n(2) 水平層状媒質では界面に平行な波数成分が保存するので，$n(z)\\sin\\theta(z)=\\sin\\theta_0$（スネルの法則，地表付近で $n=1$）．波が引き返す（$\\theta=90^\\circ$）のは $n(z)=\\sqrt{\\varepsilon_r(z)}=\\sin\\theta_0$ となる高さ，すなわち $\\omega_p^2(z)=\\omega^2\\cos^2\\theta_0$ となる高さである．このような高さが層内に存在するには $\\omega^2\\cos^2\\theta_0\\le\\omega_{pm}^2$，すなわち $\\omega\\le\\omega_{pm}\\sec\\theta_0$．これを超えると波は層を突き抜ける．\n\n(3) $n_e=1.0\\times10^{12}\\ \\mathrm{m^{-3}}$ で $f_p=\\dfrac{1}{2\\pi}\\sqrt{\\dfrac{n_ee^2}{\\varepsilon_0m_e}}\\approx8.98$ MHz．鏡の高さ 300 km，水平距離の半分 500 km より $\\tan\\theta_0=5/3$，$\\sec\\theta_0=\\sqrt{1+25/9}=1.944$．最高周波数は $f_{\\max}=f_p\\sec\\theta_0\\approx17.5$ MHz．"
+   }
+  ],
+  "idea": {
+   "tex": "群速度 $c\\sqrt{\\varepsilon_r}$ が反射点で0になるため，線形密度層では見かけの高さが層内の深さを2倍に見積もる．斜入射の反射条件はスネルの法則から正割法則になり，遠距離ほど高い周波数が使える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "プラズマ周波数",
+   "電離層",
+   "群速度",
+   "スネルの法則",
+   "正割法則",
+   "見かけの高さ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-014",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 30,
+  "theme": "プラズマ層の電磁波トンネル効果",
+  "topic": "プラズマ層の電磁波トンネル効果",
+  "statement": {
+   "tex": "誘電率 $\\varepsilon(\\omega)=1-\\omega_p^2/\\omega^2$ をもつ厚さ $d$ のプラズマ層（$0<z<d$，両側は真空）に，角振動数 $\\omega<\\omega_p$ の平面波が垂直入射する．透磁率は 1 とする．\n\\begin{enumerate}\n\\item 半無限のプラズマに入射する場合，反射率が 1 であることを示し，反射波の位相のずれを求めよ．\n\\item 層の透過率 $T$ を求めよ．$k=\\omega/c$，$\\kappa=\\sqrt{\\omega_p^2-\\omega^2}/c$ を用いよ．\n\\item $\\omega=0.8\\,\\omega_p$，$d=2c/\\omega_p$ のとき $T$ を求めよ．また $\\kappa d\\gg1$ での $T$ の近似式を書け．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $r=\\dfrac{k-i\\kappa}{k+i\\kappa}$，$|r|=1$，位相 $-2\\arctan(\\kappa/k)$ (2) $T=\\Big[1+\\dfrac{(k^2+\\kappa^2)^2}{4k^2\\kappa^2}\\sinh^2\\kappa d\\Big]^{-1}$ (3) $T\\approx0.29$；$T\\simeq\\dfrac{16k^2\\kappa^2}{(k^2+\\kappa^2)^2}e^{-2\\kappa d}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "垂直入射では $E_x(z)$ が $E''+\\frac{\\omega^2}{c^2}\\varepsilon E=0$ を満たし，$E$ と $dE/dz$（$\\propto B_y$）が境界で連続．プラズマ中では $\\varepsilon\\omega^2/c^2=-\\kappa^2$．\n\\begin{enumerate}\n\\item 真空 $E=e^{ikz}+re^{-ikz}$，プラズマ $E=te^{-\\kappa z}$．連続条件 $1+r=t$，$ik(1-r)=-\\kappa t$ より $r=\\frac{k-i\\kappa}{k+i\\kappa}$．$|r|=1$（全反射），位相 $\\arg r=-2\\arctan(\\kappa/k)$．エバネッセント波はエネルギーを運ばない．\n\\item 層内 $E=Ae^{\\kappa z}+Be^{-\\kappa z}$，透過側 $te^{ikz}$．4つの連続条件を解く（量子力学の矩形障壁と同じ構造）と\n\\[ T=|t|^2=\\Big[1+\\Big(\\frac{k^2+\\kappa^2}{2k\\kappa}\\Big)^2\\sinh^2\\kappa d\\Big]^{-1},\\qquad k^2+\\kappa^2=\\frac{\\omega_p^2}{c^2}. \\]\n\\item $k=0.8\\,\\omega_p/c$，$\\kappa=0.6\\,\\omega_p/c$，$\\kappa d=1.2$．係数 $\\big(\\frac{1}{2\\cdot0.48}\\big)^2=1.085$，$\\sinh^21.2=2.278$，$T=1/(1+2.472)=0.288$．$\\kappa d\\gg1$ では $\\sinh\\kappa d\\simeq e^{\\kappa d}/2$ で $T\\simeq\\frac{16k^2\\kappa^2}{(k^2+\\kappa^2)^2}e^{-2\\kappa d}=\\frac{16\\omega^2(\\omega_p^2-\\omega^2)}{\\omega_p^4}e^{-2\\kappa d}$．カットオフ以下でも薄い層なら電磁波は「トンネル」して透過する．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "カットオフ以下のプラズマ層は電磁波にとってポテンシャル障壁と同じで，量子トンネル効果と同形の透過率が得られる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "プラズマ",
+   "カットオフ",
+   "エバネッセント波",
+   "トンネル効果",
+   "転送行列"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-015",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 35,
+  "theme": "高速イオン減速とイオン・電子へのエネルギー配分",
+  "topic": "高速イオン減速とイオン・電子へのエネルギー配分",
+  "statement": {
+   "tex": "プラズマ中を速度 $v$ で走る高速イオン（質量 $m_b$）の減速を\n\\[ \\frac{dv}{dt}=-(\\nu_{be}+\\nu_{bi})v,\\qquad \\nu_{be}=\\nu_e\\ (\\text{一定}),\\qquad \\nu_{bi}=\\nu_e\\left(\\frac{v_c}{v}\\right)^3 \\]\nでモデル化する（電子との衝突は $v$ によらず，イオンとの衝突は低速ほど強い）．$v_c$ に対応するエネルギーを臨界エネルギー $E_c=\\tfrac12m_bv_c^2$ とする．電子・イオンへ渡るパワーは $dU_e/dt=2\\nu_{be}U_b$，$dU_i/dt=2\\nu_{bi}U_b$（$U_b=\\tfrac12m_bv^2$）とする．初期エネルギーを $E_0$，$x_0=\\sqrt{E_0/E_c}$ とおく．\n\\begin{enumerate}\n\\item $v(t)$ を求め，粒子が止まるまでの時間 $t_s$ を $\\nu_e$ と $x_0$ で表せ．\n\\item 止まるまでにイオンへ渡る割合 $f_i$ を $x_0$ の閉じた関数として求めよ．また $x_0\\gg1$ での漸近形を示せ．\n\\item D-T プラズマ中の $3.5\\,\\mathrm{MeV}$ のアルファ粒子で $E_c=480\\,\\mathrm{keV}$ のとき $f_i$ を数値で求めよ．また $f_i=1/2$ となる $E_0/E_c$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $v^3=(v_0^3+v_c^3)e^{-3\\nu_et}-v_c^3$，$t_s=\\dfrac{1}{3\\nu_e}\\ln(1+x_0^3)$．　(2) $f_i=\\dfrac{2}{x_0^2}\\left[\\tfrac16\\ln\\dfrac{x_0^2-x_0+1}{(x_0+1)^2}+\\tfrac{1}{\\sqrt3}\\arctan\\dfrac{2x_0-1}{\\sqrt3}+\\dfrac{\\pi}{6\\sqrt3}\\right]$，$x_0\\gg1$ で $f_i\\approx\\dfrac{4\\pi}{3\\sqrt3}\\dfrac{E_c}{E_0}$．　(3) $f_i\\approx0.23$；$f_i=1/2$ は $E_0/E_c\\approx2.41$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $\\dot v=-\\nu_e(v+v_c^3/v^2)$ より $\\frac{d(v^3)}{dt}=3v^2\\dot v=-3\\nu_e(v^3+v_c^3)$．よって $v^3+v_c^3=(v_0^3+v_c^3)e^{-3\\nu_e t}$．$v=0$ で $t_s=\\frac1{3\\nu_e}\\ln\\frac{v_0^3+v_c^3}{v_c^3}=\\frac1{3\\nu_e}\\ln(1+x_0^3)$．\n\\textbf{(2)} $dU_b/dt=-2(\\nu_{be}+\\nu_{bi})U_b$ だから $dU_i=-\\frac{\\nu_{bi}}{\\nu_{be}+\\nu_{bi}}dU_b=-\\frac{v_c^3}{v^3+v_c^3}m_bv\\,dv$．$x=v/v_c$ として\n\\[ U_i=m_bv_c^2\\int_0^{x_0}\\frac{x\\,dx}{1+x^3},\\qquad f_i=\\frac{U_i}{E_0}=\\frac{2}{x_0^2}\\int_0^{x_0}\\frac{x\\,dx}{1+x^3}. \\]\n部分分数 $\\frac{x}{1+x^3}=-\\frac{1}{3(1+x)}+\\frac{x+1}{3(x^2-x+1)}$ を積分して\n\\[ \\int_0^{X}\\frac{x\\,dx}{1+x^3}=-\\tfrac13\\ln(1+X)+\\tfrac16\\ln(X^2-X+1)+\\tfrac1{\\sqrt3}\\arctan\\frac{2X-1}{\\sqrt3}+\\frac{\\pi}{6\\sqrt3}. \\]\n$X\\to\\infty$ でこの積分は $\\frac{\\pi}{2\\sqrt3}+\\frac{\\pi}{6\\sqrt3}=\\frac{2\\pi}{3\\sqrt3}$ に収束するので $f_i\\approx\\frac{4\\pi}{3\\sqrt3}\\frac{E_c}{E_0}\\approx2.42\\,E_c/E_0$．\n\\textbf{(3)} $x_0^2=3500/480=7.29$，$x_0=2.700$．積分値 $=0.8434$ より $f_i=2\\times0.8434/7.29=0.231$．すなわち約 $23\\%$ がイオンへ，$77\\%$ が電子へ渡る（漸近式では $0.33$ と過大評価になる点に注意）．$f_i=1/2$ を数値的に解くと $x_0=1.552$，$E_0/E_c\\approx2.41$．"
+   }
+  ],
+  "idea": {
+   "tex": "v^3 についての線形方程式に帰着でき，イオンへの配分は ∫x/(1+x^3)dx の閉じた形で与えられる．E_0≫E_c でも f_i∝E_c/E_0 で漸近するが係数 4π/(3√3) は自明でない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "減速",
+   "臨界エネルギー",
+   "アルファ粒子",
+   "核融合",
+   "クーロン衝突"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-016",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 30,
+  "theme": "高速ビームの横方向拡散と減速の比",
+  "topic": "高速ビームの横方向拡散と減速の比",
+  "statement": {
+   "tex": "質量 $m_b$，電荷 $Z_be$，速さ $v$ のビーム粒子が，静止した標的粒子（質量 $m_t$，電荷 $Z_te$，数密度 $n_t$）の中を進む．小角クーロン散乱のみを考え，衝突パラメータ $b$ についての積分は $\\int db/b=\\ln\\Lambda$ で打ち切る（$O(1/\\ln\\Lambda)$ の補正は無視）．\n\\begin{enumerate}\n\\item 直線軌道近似で1回の衝突でビームが受ける横方向運動量 $\\Delta p_\\perp$ を求め，$\\langle dv_\\perp^2/dt\\rangle$ を求めよ．これが $m_t$ によらないことを確認せよ．\n\\item エネルギー保存から1回の衝突での平行速度変化 $\\Delta v_\\parallel$ を $\\Delta p_\\perp$ で表し，\n\\[ R\\equiv\\frac{\\langle dv_\\perp^2/dt\\rangle}{-v\\langle dv_\\parallel/dt\\rangle} \\]\nを質量だけで表せ．\n\\item 重水素ビーム（$m_b=2m_p$）が，ビーム速度が電子・イオンの熱速度より十分大きい水素プラズマ（$n_e=n_i$）を通るとき，(i) 横方向拡散への電子の寄与の割合，(ii) 減速への電子の寄与の割合を数値で求めよ（$m_p/m_e=1836$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Delta p_\\perp=\\dfrac{Z_bZ_te^2}{2\\pi\\varepsilon_0bv}$，$\\left\\langle\\dfrac{dv_\\perp^2}{dt}\\right\\rangle=\\dfrac{n_tZ_b^2Z_t^2e^4\\ln\\Lambda}{2\\pi\\varepsilon_0^2m_b^2v}$（$m_t$ によらない）．　(2) $m_bv\\Delta v_\\parallel=-\\dfrac{\\Delta p_\\perp^2}{2}\\left(\\dfrac1{m_t}+\\dfrac1{m_b}\\right)$，$R=\\dfrac{2m_t}{m_t+m_b}$．　(3) (i) $1/2$，(ii) 約 $0.9992$（ほぼすべて電子）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} 直線軌道 $x=vt$ に沿って横方向の力 $F_\\perp=\\frac{Z_bZ_te^2}{4\\pi\\varepsilon_0}\\frac{b}{(b^2+v^2t^2)^{3/2}}$ を積分すると $\\Delta p_\\perp=\\frac{Z_bZ_te^2}{4\\pi\\varepsilon_0}\\frac{2}{bv}=\\frac{Z_bZ_te^2}{2\\pi\\varepsilon_0bv}$．標的の質量は現れない．\n\\[ \\Big\\langle\\frac{dv_\\perp^2}{dt}\\Big\\rangle=n_tv\\int2\\pi b\\,db\\Big(\\frac{\\Delta p_\\perp}{m_b}\\Big)^2=\\frac{n_tZ_b^2Z_t^2e^4\\ln\\Lambda}{2\\pi\\varepsilon_0^2m_b^2v}. \\]\n\\textbf{(2)} 標的は運動量 $\\Delta p\\simeq\\Delta p_\\perp$（反対向き）を得てエネルギー $\\Delta p_\\perp^2/2m_t$ を持ち去る．ビームのエネルギー $\\frac12m_b[(v+\\Delta v_\\parallel)^2+(\\Delta p_\\perp/m_b)^2]$ が $\\frac12m_bv^2-\\Delta p_\\perp^2/2m_t$ に等しいので，1次まで $m_bv\\Delta v_\\parallel=-\\frac{\\Delta p_\\perp^2}{2}(\\frac1{m_t}+\\frac1{m_b})$．同じ重み $\\int2\\pi b\\,db$ で平均すると $A\\equiv n_tv\\int2\\pi b\\,db\\,\\Delta p_\\perp^2$ として $\\langle dv_\\perp^2/dt\\rangle=A/m_b^2$，$-v\\langle dv_\\parallel/dt\\rangle=A(\\frac1{m_t}+\\frac1{m_b})/(2m_b)$．よって\n\\[ R=\\frac{2/m_b}{1/m_t+1/m_b}=\\frac{2m_t}{m_t+m_b}. \\]\n重い標的（$m_t\\to\\infty$）では $R\\to2$：エネルギーを失わない純粋な偏向（$|\\boldsymbol v|$ 一定なら $v_\\perp^2$ の増加が $-2v\\Delta v_\\parallel$ に等しい）．軽い標的では $R\\ll1$：主に減速．\n\\textbf{(3)} (i) 横拡散は $n_tZ_t^2$ のみに比例し質量によらない．$n_e=n_i$，$Z=1$ なので電子とイオンが同じだけ寄与し，電子の割合は $1/2$．\n(ii) 減速は $\\propto n_tZ_t^2(1/m_t+1/m_b)$．$m_e=1$ 単位で $1/m_e+1/m_b=1+1/3672$，$1/m_p+1/m_b=1/1836+1/3672$．割合 $=\\frac{1.000272}{1.000272+0.000817}=0.99918$．"
+   }
+  ],
+  "idea": {
+   "tex": "小角クーロン散乱の横方向運動量移行は標的の質量によらないが，減速は標的質量に強く依存するため，偏向と減速の比が 2m_t/(m_t+m_b) という単純な式になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "クーロン散乱",
+   "横方向拡散",
+   "減速",
+   "ビーム",
+   "クーロン対数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-017",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 30,
+  "theme": "電子ビームの速い波・遅い波と負エネルギー波",
+  "topic": "電子ビームの速い波・遅い波と負エネルギー波",
+  "statement": {
+   "tex": "冷たい電子ビーム（平衡密度 $n_0$，速度 $v_0\\hat{\\boldsymbol x}$）が，動かないイオンの一様な中和背景の中を流れている．1次元の縦波（静電波）$\\propto e^{i(kx-\\omega t)}$ を，冷たい電子流体の連続の式・運動方程式とガウスの法則で考える．$\\omega_p^2=n_0e^2/(\\varepsilon_0m)$．\n\\begin{enumerate}\n\\item 分散関係を求めよ．$\\omega>0,\\ k>0$ の2つの分枝を $\\Omega\\equiv\\omega-kv_0=\\pm\\omega_p$ で区別する．\n\\item 電場振幅 $E$（実数）の波について，時間平均した2次の波動エネルギー密度\n\\[ W=\\tfrac12mn_0\\langle v_1^2\\rangle+mv_0\\langle n_1v_1\\rangle+\\tfrac12\\varepsilon_0\\langle E_1^2\\rangle \\]\nを計算し，$W=\\pm\\dfrac{\\varepsilon_0E^2}{2}\\dfrac{\\omega}{\\omega_p}$ となることを示せ（第2項はビームの平均運動と摂動の相関から生じる）．遅い波のエネルギーの符号は何を意味するか．\n\\item 各分枝で全電流 $J_1+\\varepsilon_0\\partial E_1/\\partial t$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega=kv_0\\pm\\omega_p$．　(2) $W=\\pm\\frac{\\varepsilon_0E^2}{2}\\frac{\\omega}{\\omega_p}$；遅い波（$\\Omega=-\\omega_p$，$\\omega>0$）は $W<0$ の負エネルギー波で，ビームからエネルギーを取り去るほど振幅が増える（散逸が成長を引き起こしうる）．　(3) どちらも $0$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} 線形化：$-i\\Omega n_1+ikn_0v_1=0$，$-i\\Omega mv_1=-eE_1$，$ikE_1=-en_1/\\varepsilon_0$．$v_1=-\\frac{ieE_1}{m\\Omega}$，$n_1=\\frac{kn_0}{\\Omega}v_1$．ガウスの法則に代入して $ik E_1=-\\frac{e k n_0}{\\varepsilon_0\\Omega}\\frac{-ieE_1}{m\\Omega}$，すなわち $1=\\omega_p^2/\\Omega^2$．よって $\\omega=kv_0\\pm\\omega_p$（速い波・遅い波）．\n\\textbf{(2)} 複素振幅の積の時間平均は $\\langle ab\\rangle=\\frac12{\\rm Re}(ab^*)$．$|v_1|^2=\\frac{e^2E^2}{m^2\\omega_p^2}$，$n_1v_1^*=\\frac{kn_0}{\\Omega}|v_1|^2$（実数）．$mn_0|v_1|^2=\\varepsilon_0E^2$ を使うと\n\\[ W=\\frac{\\varepsilon_0E^2}{4}\\Big(1+\\frac{2kv_0}{\\Omega}\\Big)+\\frac{\\varepsilon_0E^2}{4}=\\frac{\\varepsilon_0E^2}{2}\\frac{\\Omega+kv_0}{\\Omega}=\\pm\\frac{\\varepsilon_0E^2}{2}\\frac{\\omega}{\\omega_p}. \\]\nこれは誘電関数 $\\varepsilon=1-\\omega_p^2/\\Omega^2$ による公式 $W=\\frac{\\varepsilon_0E^2}{4}\\omega\\frac{\\partial\\varepsilon}{\\partial\\omega}$（$\\partial\\varepsilon/\\partial\\omega=2\\omega_p^2/\\Omega^3=\\pm2/\\omega_p$）とも一致する．遅い波では $W<0$：波が存在する状態の全エネルギーが，波の無い一様ビームより低い．したがって抵抗などでエネルギーを失うと振幅が増大する（抵抗壁不安定性の機構）．\n\\textbf{(3)} $J_1=-e(n_0v_1+v_0n_1)=-en_0v_1\\frac{\\Omega+kv_0}{\\Omega}=-en_0v_1\\frac{\\omega}{\\Omega}$．一方 $\\varepsilon_0\\partial_tE_1=-i\\omega\\varepsilon_0E_1$．$-en_0v_1=\\frac{ie^2n_0E_1}{m\\Omega}=\\frac{i\\varepsilon_0\\omega_p^2E_1}{\\Omega}$ だから $J_1=\\frac{i\\varepsilon_0\\omega\\omega_p^2}{\\Omega^2}E_1=i\\omega\\varepsilon_0E_1$．和は $0$．1次元縦波では $\\nabla\\times\\boldsymbol B$ の源が消えるので磁場は生じず，静電近似が厳密に成り立つ．"
+   }
+  ],
+  "idea": {
+   "tex": "ドップラーシフトした2つのプラズマ振動のうち遅い波は負のエネルギーをもつ．波動エネルギーをビームの運動エネルギー摂動から直接計算して誘電関数の公式と一致させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ビームプラズマ",
+   "速い波",
+   "遅い波",
+   "負エネルギー波",
+   "静電波"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-018",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 30,
+  "theme": "圧力入り電子＋可動イオンの2分枝分散",
+  "topic": "圧力入り電子＋可動イオンの2分枝分散",
+  "statement": {
+   "tex": "一様プラズマで，電子を圧力 $p_e\\propto n_e^{\\gamma}$（温度 $T_e$）をもつ流体，イオンを冷たい流体（質量 $m_i$，電荷 $e$）として扱い，1次元の縦波 $\\propto e^{i(kx-\\omega t)}$ を考える．$a^2\\equiv\\gamma T_e/m_e$，$\\omega_{pe}^2,\\ \\omega_{pi}^2$ をそれぞれ電子・イオンのプラズマ周波数の2乗とする．\n\\begin{enumerate}\n\\item 線形化して分散関係\n\\[ 1=\\frac{\\omega_{pe}^2}{\\omega^2-k^2a^2}+\\frac{\\omega_{pi}^2}{\\omega^2} \\]\nを導け．\n\\item 2つの解 $\\omega_\\pm^2$ について，和 $\\omega_+^2+\\omega_-^2$ と積 $\\omega_+^2\\omega_-^2$ を求め，$k\\to0$ と $k\\to\\infty$ での各分枝の振る舞いを答えよ．\n\\item 低い分枝を $k\\lambda$ の関数として近似的に書け（$\\lambda^2\\equiv a^2/\\omega_{pe}^2$，$m_e\\ll m_i$）．$\\gamma$ にはどの値を使うのが自然か，理由とともに述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(2) $\\omega_+^2+\\omega_-^2=\\omega_{pe}^2+\\omega_{pi}^2+k^2a^2$，$\\omega_+^2\\omega_-^2=k^2a^2\\omega_{pi}^2$．$k\\to0$：$\\omega_+^2\\to\\omega_{pe}^2+\\omega_{pi}^2$，$\\omega_-\\approx k\\sqrt{\\gamma T_e/m_i}$；$k\\to\\infty$：$\\omega_+^2\\approx k^2a^2$，$\\omega_-\\to\\omega_{pi}$．(3) $\\omega_-^2\\approx\\dfrac{k^2\\gamma T_e/m_i}{1+k^2\\lambda^2}$．イオン音波は $\\omega/k\\ll a$ なので電子は等温的で $\\gamma=1$ が自然（高い分枝では1次元断熱 $\\gamma=3$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} 電子：$-i\\omega n_{e1}+ikn_0v_{e1}=0$，$-i\\omega m_en_0v_{e1}=-en_0E-ik\\gamma T_en_{e1}$．$v_{e1}=\\frac{\\omega}{kn_0}n_{e1}$ を運動方程式に代入すると $-\\frac{im_e}{k}(\\omega^2-k^2a^2)n_{e1}=-en_0E$，よって $n_{e1}=\\frac{-iekn_0E}{m_e(\\omega^2-k^2a^2)}$．イオン：$n_{i1}=\\frac{iekn_0E}{m_i\\omega^2}$．ガウス $ikE=\\frac{e}{\\varepsilon_0}(n_{i1}-n_{e1})$ に代入し $ikE$ で割ると\n\\[ 1=\\frac{\\omega_{pe}^2}{\\omega^2-k^2a^2}+\\frac{\\omega_{pi}^2}{\\omega^2}. \\]\n\\textbf{(2)} $W=\\omega^2$ で分母を払うと $W^2-(\\omega_{pe}^2+\\omega_{pi}^2+k^2a^2)W+k^2a^2\\omega_{pi}^2=0$．根と係数の関係から和と積が得られる．$k\\to0$：積 $\\to0$ なので一方は $\\omega_+^2\\to\\omega_{pe}^2+\\omega_{pi}^2$，他方は $\\omega_-^2\\approx\\frac{k^2a^2\\omega_{pi}^2}{\\omega_{pe}^2+\\omega_{pi}^2}\\approx k^2\\frac{\\gamma T_e}{m_i}$（$a^2\\omega_{pi}^2/\\omega_{pe}^2=\\gamma T_e/m_i$）．$k\\to\\infty$：和 $\\approx k^2a^2$ が $\\omega_+^2$ を与え，$\\omega_-^2=k^2a^2\\omega_{pi}^2/\\omega_+^2\\to\\omega_{pi}^2$．\n\\textbf{(3)} $\\omega_-^2\\ll\\omega_{pe}^2,k^2a^2$ として分散式の第1項を $\\omega^2$ を無視して展開：$1\\approx-\\frac{\\omega_{pe}^2}{k^2a^2}+\\frac{\\omega_{pi}^2}{\\omega^2}$ より $\\omega_-^2=\\frac{k^2a^2\\omega_{pi}^2}{\\omega_{pe}^2+k^2a^2}=\\frac{k^2\\gamma T_e/m_i}{1+k^2\\lambda^2}$．長波長でイオン音波，短波長でイオンプラズマ振動 $\\omega_{pi}$ に飽和．低い分枝は位相速度が電子熱速度よりずっと小さく電子が熱伝導で温度を均すため $\\gamma=1$（等温）．高い分枝（Bohm-Gross 波）は位相速度が熱速度より大きく1自由度の断熱圧縮なので $\\gamma=3$．"
+   }
+  ],
+  "idea": {
+   "tex": "圧力付き電子と可動イオンの2流体では，根と係数の関係から高い分枝(Bohm-Gross)と低い分枝(イオン音波→ω_pi)が一挙に整理できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "記述"
+  },
+  "methods": [],
+  "tags": [
+   "Bohm-Gross",
+   "イオン音波",
+   "2流体",
+   "分散関係",
+   "デバイ長"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-019",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 30,
+  "theme": "反磁性ループとポロイダルベータ",
+  "topic": "反磁性ループとポロイダルベータ",
+  "statement": {
+   "tex": "半径 $a$ の直線スクリューピンチ（軸方向外部磁場 $B_0$，プラズマ電流 $I$）を考える．平衡は径方向の力のつり合い\n\\[ \\frac{d}{dr}\\Big(p+\\frac{B_z^2+B_\\theta^2}{2\\mu_0}\\Big)+\\frac{B_\\theta^2}{\\mu_0r}=0 \\]\nで，$p(a)=0$，$B_z(a)=B_0$，$B_\\theta(a)=B_{\\theta a}=\\mu_0I/(2\\pi a)$．断面平均を $\\langle f\\rangle=\\frac{2}{a^2}\\int_0^arf\\,dr$ とし，$B_z=B_0+\\delta B_z$（$|\\delta B_z|\\ll B_0$）とする．\n\\begin{enumerate}\n\\item 上式に $r^2$ を掛けて積分し，ポロイダルベータ $\\beta_p\\equiv2\\mu_0\\langle p\\rangle/B_{\\theta a}^2$ について $\\beta_p=1-\\dfrac{2B_0\\langle\\delta B_z\\rangle}{B_{\\theta a}^2}$ を示せ．$\\beta_p>1$ と $\\beta_p<1$ でプラズマは反磁性・常磁性のどちらか．\n\\item 断面積 $0.25\\,\\mathrm{m^2}$，$B_0=5\\,\\mathrm T$，$I=0.5\\,\\mathrm{MA}$．プラズマ表面に沿って巻いた10巻きコイルを時定数 $\\tau=0.1\\,\\mathrm s$ の理想積分器（出力 $V=\\frac1\\tau\\int V_{\\rm coil}dt$，$V_{\\rm coil}=N\\,d\\Phi/dt$）に繋ぐと，放電後の出力は $-90\\,\\mathrm{mV}$ だった．密度 $n_e=n_i=10^{20}\\,\\mathrm{m^{-3}}$，$T_e=T_i=T$ として $T$ を求めよ．\n\\item 同じ圧力のまま電流を変えるとき，コイルの信号がゼロになる電流 $I^*$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）；$\\beta_p>1$ で反磁性（$\\langle\\delta B_z\\rangle<0$），$\\beta_p<1$ で常磁性．　(2) $\\langle\\delta B_z\\rangle=-3.6\\,\\mathrm{mT}$，$\\langle p\\rangle\\approx6.43\\times10^4\\,\\mathrm{Pa}$，$\\beta_p\\approx1.29$，$T\\approx2.0\\,\\mathrm{keV}$．　(3) $I^*\\approx0.57\\,\\mathrm{MA}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $X=p+B_z^2/2\\mu_0$ とおくと $\\frac{dX}{dr}+\\frac{1}{2\\mu_0r^2}\\frac{d(r^2B_\\theta^2)}{dr}=0$．$r^2$ を掛けて $0$ から $a$ まで積分：$\\int_0^ar^2X'dr=a^2X(a)-2\\int_0^arX\\,dr$，第2項は $\\frac{a^2B_{\\theta a}^2}{2\\mu_0}$．よって\n\\[ \\langle p\\rangle+\\frac{\\langle B_z^2\\rangle}{2\\mu_0}=\\frac{B_0^2}{2\\mu_0}+\\frac{B_{\\theta a}^2}{2\\mu_0}. \\]\n$\\langle B_z^2\\rangle\\approx B_0^2+2B_0\\langle\\delta B_z\\rangle$ として $\\langle p\\rangle=\\frac{B_{\\theta a}^2}{2\\mu_0}-\\frac{B_0\\langle\\delta B_z\\rangle}{\\mu_0}$，すなわち $\\beta_p=1-2B_0\\langle\\delta B_z\\rangle/B_{\\theta a}^2$．$\\beta_p>1$ ならプラズマ内の軸方向磁場が減る（反磁性），$\\beta_p<1$ なら電流の螺旋成分で増える（常磁性）．\n\\textbf{(2)} 出力 $V=N\\Delta\\Phi/\\tau$ より $\\Delta\\Phi=V\\tau/N=-0.090\\times0.1/10=-9.0\\times10^{-4}\\,\\mathrm{Wb}$，$\\langle\\delta B_z\\rangle=\\Delta\\Phi/S=-3.6\\times10^{-3}\\,\\mathrm T$．$a=\\sqrt{S/\\pi}=0.2821\\,\\mathrm m$，$B_{\\theta a}=\\mu_0I/(2\\pi a)=0.3545\\,\\mathrm T$，$B_{\\theta a}^2/2\\mu_0=5.00\\times10^4\\,\\mathrm{Pa}$．$B_0\\langle\\delta B_z\\rangle/\\mu_0=-1.43\\times10^4\\,\\mathrm{Pa}$ なので $\\langle p\\rangle=6.43\\times10^4\\,\\mathrm{Pa}$（$\\beta_p=1.29$，反磁性）．$p=2nT$ から $T=\\frac{6.43\\times10^4}{2\\times10^{20}\\times1.602\\times10^{-19}}\\,\\mathrm{eV}\\approx2.0\\,\\mathrm{keV}$．\n\\textbf{(3)} 信号ゼロは $\\langle\\delta B_z\\rangle=0$，すなわち $\\beta_p=1$：$B_{\\theta a}^2/2\\mu_0=\\langle p\\rangle$．$I^*=\\frac{2\\pi a}{\\mu_0}\\sqrt{2\\mu_0\\langle p\\rangle}=\\frac{2\\pi\\times0.2821}{1.257\\times10^{-6}}\\times0.4020\\,\\mathrm{A}\\approx5.7\\times10^5\\,\\mathrm A$．このとき電流による常磁性と圧力による反磁性がちょうど釣り合い，反磁性ループは圧力を検知できなくなる（圧力を測るには電流の寄与を差し引く必要がある）．"
+   }
+  ],
+  "idea": {
+   "tex": "仮想的な r^2 重み積分（ビリアル型）で平均圧力を境界のポロイダル磁場と軸方向磁束変化だけで表し，反磁性/常磁性の境界が β_p=1 であることを使う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "反磁性ループ",
+   "ポロイダルベータ",
+   "スクリューピンチ",
+   "磁気計測",
+   "MHD平衡"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-020",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 30,
+  "theme": "弦の類推によるアルフヴェン波とファイアホース",
+  "topic": "弦の類推によるアルフヴェン波とファイアホース",
+  "statement": {
+   "tex": "一様磁場 $\\boldsymbol B_0=B_0\\hat{\\boldsymbol z}$ 中の質量密度 $\\rho$ のプラズマで，断面積 $A$ の細い磁束管を「弦」とみなし，横変位 $y(z,t)$（$|\\partial y/\\partial z|\\ll1$）の波を考える．\n\\begin{enumerate}\n\\item マクスウェル応力の $zz$ 成分 $B_0^2/\\mu_0-B_0^2/2\\mu_0$ を断面で積分したものを弦の張力とすると，位相速度が $c_A/\\sqrt2$（$c_A=B_0/\\sqrt{\\mu_0\\rho}$）になる．欠けている力は何か．それを含めて，曲率 $\\kappa\\simeq\\partial^2y/\\partial z^2$ の管に働く単位体積あたりの復元力が $(B_0^2/\\mu_0)\\kappa$ となり，$\\omega=kc_A$ を与えることを説明せよ．\n\\item 圧力が異方的（磁力線方向 $p_\\parallel$，垂直方向 $p_\\perp$）な場合，圧力テンソル $\\mathsf P=p_\\perp\\mathsf I+(p_\\parallel-p_\\perp)\\hat{\\boldsymbol b}\\hat{\\boldsymbol b}$ による力も弦に働く．$\\omega^2$ を求め，不安定条件を $\\beta_\\parallel=2\\mu_0p_\\parallel/B_0^2$，$\\beta_\\perp=2\\mu_0p_\\perp/B_0^2$ で表せ．\n\\item 水素プラズマ $n=10^{19}\\,\\mathrm{m^{-3}}$，$B_0=0.1\\,\\mathrm T$ で，(i) $\\beta_\\parallel=1.5,\\ \\beta_\\perp=0.5$ のときの位相速度，(ii) $\\beta_\\parallel=3.5,\\ \\beta_\\perp=0.5$，波長 $1\\,\\mathrm m$ のときの成長率を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 曲がった管の側面にかかる磁気圧 $B_0^2/2\\mu_0$ による横向きの力（曲率中心向き，大きさ $(B_0^2/2\\mu_0)\\kappa$）が欠けている．合計 $(B_0^2/\\mu_0)\\kappa$ で $\\omega^2=k^2B_0^2/(\\mu_0\\rho)$．　(2) $\\omega^2=\\dfrac{k^2}{\\rho}\\Big(\\dfrac{B_0^2}{\\mu_0}+p_\\perp-p_\\parallel\\Big)=k^2c_A^2\\Big(1-\\dfrac{\\beta_\\parallel-\\beta_\\perp}{2}\\Big)$，不安定条件 $\\beta_\\parallel-\\beta_\\perp>2$（ファイアホース不安定）．　(3) $c_A=6.90\\times10^5\\,\\mathrm{m/s}$；(i) $4.88\\times10^5\\,\\mathrm{m/s}$，(ii) $\\gamma\\approx3.1\\times10^6\\,\\mathrm{s^{-1}}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} 張力 $T=(B_0^2/2\\mu_0)A$ だけなら $\\rho A\\ddot y=Ty''$ で $\\omega^2=k^2B_0^2/(2\\mu_0\\rho)$．管が曲がると，管の外側（凸側）と内側（凹側）の側面の面積が異なり，周囲の全圧 $B_0^2/2\\mu_0$ の合力が曲率中心向きに $(B_0^2/2\\mu_0)A\\kappa$（単位長さあたり）生じる．これを加えると単位体積あたり $(B_0^2/\\mu_0)\\kappa$ となり，これはローレンツ力 $\\frac{1}{\\mu_0}(\\boldsymbol B\\cdot\\nabla)\\boldsymbol B=\\frac{B^2}{\\mu_0}\\boldsymbol\\kappa$（磁気張力）そのものである．$\\rho\\ddot y=(B_0^2/\\mu_0)y''$ より $\\omega=kc_A$．\n\\textbf{(2)} $-\\nabla\\cdot\\mathsf P$ の横成分は，一様な $p_\\parallel,p_\\perp$ では $-(p_\\parallel-p_\\perp)\\nabla\\cdot(\\hat{\\boldsymbol b}\\hat{\\boldsymbol b})=-(p_\\parallel-p_\\perp)\\boldsymbol\\kappa$（$\\nabla\\cdot\\hat{\\boldsymbol b}$ は1次で横成分を作らない）．物理的には磁力線に沿って走る粒子が曲がった磁力線から受ける遠心力で，消防ホースの水流と同じく張力を減らす．運動方程式 $\\rho\\ddot y=(B_0^2/\\mu_0+p_\\perp-p_\\parallel)y''$ より\n\\[ \\omega^2=k^2c_A^2\\Big(1-\\frac{\\beta_\\parallel-\\beta_\\perp}{2}\\Big). \\]\n有効張力が負，すなわち $\\beta_\\parallel-\\beta_\\perp>2$ で $\\omega^2<0$ となり不安定．\n\\textbf{(3)} $\\rho=nm_p=1.673\\times10^{-8}\\,\\mathrm{kg/m^3}$，$c_A=0.1/\\sqrt{4\\pi\\times10^{-7}\\times1.673\\times10^{-8}}=6.90\\times10^5\\,\\mathrm{m/s}$．(i) 因子 $1-0.5=0.5$ で $c_A/\\sqrt2=4.88\\times10^5\\,\\mathrm{m/s}$（(1)の誤った張力と同じ値になるのは偶然）．(ii) 因子 $1-1.5=-0.5$，$\\gamma=kc_A\\sqrt{0.5}=2\\pi\\times4.88\\times10^5=3.06\\times10^6\\,\\mathrm{s^{-1}}$．"
+   }
+  ],
+  "idea": {
+   "tex": "磁束管の弦モデルで欠けるのは曲がった管の側面にかかる磁気圧であり，異方圧力の遠心力項を加えると張力が減ってファイアホース不安定性が現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "アルフヴェン波",
+   "磁気張力",
+   "ファイアホース不安定性",
+   "異方圧力",
+   "弦の類推"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 30,
+  "theme": "粘性・抵抗によるシアアルフヴェン波の減衰",
+  "topic": "粘性・抵抗によるシアアルフヴェン波の減衰",
+  "statement": {
+   "tex": "一様磁場 $B_0\\hat{\\boldsymbol z}$ 中の非圧縮プラズマ（密度 $\\rho$）で，磁場方向に伝わるシアアルフヴェン波 $\\propto e^{i(kz-\\omega t)}$ を考える．磁気拡散率 $\\eta_m=\\eta/\\mu_0$（$\\eta$ は抵抗率）と動粘性率 $\\nu$ を含む線形方程式は\n\\[ \\partial_t v_1=\\frac{B_0}{\\mu_0\\rho}\\partial_zB_1+\\nu\\partial_z^2v_1,\\qquad \\partial_tB_1=B_0\\partial_zv_1+\\eta_m\\partial_z^2B_1 \\]\nである（$v_1,B_1$ は $x$ 成分）．$c_A=B_0/\\sqrt{\\mu_0\\rho}$．\n\\begin{enumerate}\n\\item 分散関係を導け．\n\\item $k$ が実数のとき $\\omega$ を求め，減衰率と，波が振動せずに減衰する（過減衰）条件を示せ．磁気プラントル数 $P_m=\\nu/\\eta_m=1$ のときどうなるか．\n\\item $\\omega$ が実数で散逸が弱い（$(\\nu+\\eta_m)\\omega\\ll c_A^2$）とき，空間減衰率 ${\\rm Im}\\,k$ を1次まで求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(\\omega+i\\nu k^2)(\\omega+i\\eta_mk^2)=k^2c_A^2$．　(2) $\\omega=-\\dfrac{i(\\nu+\\eta_m)k^2}{2}\\pm\\sqrt{k^2c_A^2-\\dfrac{(\\nu-\\eta_m)^2k^4}{4}}$；減衰率 $(\\nu+\\eta_m)k^2/2$，過減衰は $|\\nu-\\eta_m|k>2c_A$．$P_m=1$ ではどの $k$ でも過減衰にならない．　(3) ${\\rm Im}\\,k\\approx\\dfrac{(\\nu+\\eta_m)\\omega^2}{2c_A^3}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} 代入して $(-i\\omega+\\nu k^2)v_1=\\frac{ikB_0}{\\mu_0\\rho}B_1$，$(-i\\omega+\\eta_mk^2)B_1=ikB_0v_1$．辺々掛けて $(-i\\omega+\\nu k^2)(-i\\omega+\\eta_mk^2)=-k^2c_A^2$，すなわち $(\\omega+i\\nu k^2)(\\omega+i\\eta_mk^2)=k^2c_A^2$．\n\\textbf{(2)} 展開すると $\\omega^2+i(\\nu+\\eta_m)k^2\\omega-\\nu\\eta_mk^4-k^2c_A^2=0$．解の公式で\n\\[ \\omega=-\\frac{i(\\nu+\\eta_m)k^2}{2}\\pm\\sqrt{k^2c_A^2+\\nu\\eta_mk^4-\\frac{(\\nu+\\eta_m)^2k^4}{4}}=-\\frac{i(\\nu+\\eta_m)k^2}{2}\\pm\\sqrt{k^2c_A^2-\\frac{(\\nu-\\eta_m)^2k^4}{4}}. \\]\n根号内が正なら減衰率 $\\gamma=(\\nu+\\eta_m)k^2/2$ で振動し，$|\\nu-\\eta_m|k>2c_A$ で純虚数（過減衰）．$P_m=1$ では根号内は常に $k^2c_A^2>0$ で，どれほど短波長でも振動が残る：$v_1$ と $B_1$ が同じ拡散率で減衰するので，変数 $v_1\\pm B_1/\\sqrt{\\mu_0\\rho}$（エルザッサー変数）が拡散しながら $\\pm c_A$ で伝わるだけになるからである．\n\\textbf{(3)} $k^2$ について解き，散逸の1次まで展開：$k^2c_A^2=\\omega^2+i(\\nu+\\eta_m)k^2\\omega+O(\\epsilon^2)$，$k^2\\approx\\frac{\\omega^2}{c_A^2-i(\\nu+\\eta_m)\\omega}$．$k\\approx\\frac{\\omega}{c_A}\\Big(1+\\frac{i(\\nu+\\eta_m)\\omega}{2c_A^2}\\Big)$，よって ${\\rm Im}\\,k=\\frac{(\\nu+\\eta_m)\\omega^2}{2c_A^3}$．抵抗と粘性は1次では和としてのみ現れる．"
+   }
+  ],
+  "idea": {
+   "tex": "抵抗と粘性は減衰率には和で効くが，過減衰の条件には差で効くため，P_m=1 では短波長でも過減衰しないという意外な結論になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "アルフヴェン波",
+   "抵抗減衰",
+   "粘性",
+   "磁気プラントル数",
+   "分散関係"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-022",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 35,
+  "theme": "ICRF速波のカットオフ密度",
+  "topic": "ICRF速波のカットオフ密度",
+  "statement": {
+   "tex": "重水素プラズマ（$n_e=n_D=2\\times10^{20}\\,\\mathrm{m^{-3}}$，$B=5.5$ T）の冷たいプラズマ誘電テンソルの成分\n\\[ R=1-\\sum_s\\frac{\\omega_{ps}^2}{\\omega(\\omega+\\epsilon_s\\omega_{cs})},\\quad L=1-\\sum_s\\frac{\\omega_{ps}^2}{\\omega(\\omega-\\epsilon_s\\omega_{cs})},\\quad S=\\frac{R+L}{2} \\]\n（$\\epsilon_s$ は電荷の符号，$\\omega_{cs}>0$）を考える．$P\\to\\infty$ とみなせる周波数域で，屈折率の平行成分 $n_\\parallel$ を与えたとき速波（fast wave）は\n\\[ n_\\perp^2=\\frac{(R-n_\\parallel^2)(L-n_\\parallel^2)}{S-n_\\parallel^2} \\]\nに従う．\n\\begin{enumerate}\n\\item $\\omega_{ci}<\\omega\\ll\\sqrt{\\omega_{ci}\\omega_{ce}}$ では $R\\simeq\\dfrac{c^2}{v_A^2}\\dfrac{\\omega_{ci}}{\\omega+\\omega_{ci}}$，$L\\simeq-\\dfrac{c^2}{v_A^2}\\dfrac{\\omega_{ci}}{\\omega-\\omega_{ci}}$ となることを示せ（$v_A$ はアルフヴェン速度）．\n\\item $\\omega=2\\omega_{ci}$ で $R$，$L$，$S$ を数値で求め，速波が伝播できる $n_\\parallel^2$ の範囲を答えよ．\n\\item アンテナが $k_\\parallel=10\\,\\mathrm{m^{-1}}$ の波を $\\omega=2\\omega_{ci}$ で励起する．密度が低い周辺部では速波はエバネッセントになる．伝播できるようになる密度（速波カットオフ密度）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $f_{ci}\\approx41.9$ MHz，$R\\approx834$，$L\\approx-2495$，$S\\approx-831$．伝播は $n_\\parallel^2<R\\approx834$．\n(3) $n_\\parallel^2\\approx32.4$，カットオフ密度 $\\approx7.8\\times10^{18}\\,\\mathrm{m^{-3}}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) イオン項：$\\omega_{pi}^2/[\\omega(\\omega\\pm\\omega_{ci})]$．電子項：$\\omega\\ll\\omega_{ce}$ で $\\dfrac{\\omega_{pe}^2}{\\omega(\\omega\\mp\\omega_{ce})}\\simeq\\mp\\dfrac{\\omega_{pe}^2}{\\omega\\omega_{ce}}\\left(1\\pm\\dfrac{\\omega}{\\omega_{ce}}\\right)$．準中性 $\\omega_{pe}^2/\\omega_{ce}=\\omega_{pi}^2/\\omega_{ci}$ を使うと，$R$ では\n\\[ R\\simeq1-\\frac{\\omega_{pi}^2}{\\omega(\\omega+\\omega_{ci})}+\\frac{\\omega_{pi}^2}{\\omega\\omega_{ci}}=1+\\frac{\\omega_{pi}^2}{\\omega_{ci}(\\omega+\\omega_{ci})}, \\]\n$L\\simeq1-\\dfrac{\\omega_{pi}^2}{\\omega_{ci}(\\omega-\\omega_{ci})}$．$\\omega_{pi}^2/\\omega_{ci}^2=c^2/v_A^2\\gg1$ なので 1 を落として与式．（$\\omega_{pe}^2/\\omega_{ce}^2$ の補正は $\\omega\\ll\\sqrt{\\omega_{ci}\\omega_{ce}}$ で無視できる．）\n\n(2) $\\omega_{ci}=eB/m_D=2.64\\times10^8\\,\\mathrm{s^{-1}}$（41.9 MHz）．$c^2/v_A^2=\\mu_0n m_Dc^2/B^2\\approx2497$．厳密式で $R\\approx834$，$L\\approx-2495$，$S\\approx-831$（近似式 $2497/3=832$，$-2497$ と一致）．\n$L<0$, $S<0$ なので，$n_\\parallel^2<R$ なら分子 $(+)(-)$，分母 $(-)$ で $n_\\perp^2>0$．$n_\\parallel^2>R$ では $n_\\perp^2<0$．よって伝播は $n_\\parallel^2<R\\approx834$（$n_\\parallel<28.9$）．\n\n(3) $\\omega=2\\omega_{ci}=5.27\\times10^8$ s$^{-1}$，$n_\\parallel=k_\\parallel c/\\omega=10\\times3.00\\times10^8/5.27\\times10^8=5.69$，$n_\\parallel^2=32.4$．$R\\propto n$（1 を無視）なので $R(n_c)=n_\\parallel^2$ より\n\\[ n_c\\simeq2\\times10^{20}\\times\\frac{32.4}{834}\\approx7.8\\times10^{18}\\,\\mathrm{m^{-3}}. \\]\nこれより低密度の周辺部では波はトンネルしなければならず，$k_\\parallel$ が大きいほどカットオフ密度は上がり結合が悪くなる．"
+   }
+  ],
+  "idea": {
+   "tex": "イオンサイクロトロン域の速波はカットオフ n∥²=R≈(c²/v_A²)ω_ci/(ω+ω_ci) をもち，R が密度に比例することから周辺のエバネッセント層の位置が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "冷たいプラズマ",
+   "誘電テンソル",
+   "速波",
+   "ICRF",
+   "カットオフ",
+   "アルフヴェン速度"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-023",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 30,
+  "theme": "高速イオンビームの角度散乱とエネルギー損失",
+  "topic": "高速イオンビームの角度散乱とエネルギー損失",
+  "statement": {
+   "tex": "質量 $m_b$，電荷 $Z_b e$ のイオンが速さ $v_0$ で，電子密度 $n_e$，イオン（電荷 $Ze$，質量 $m_i$，密度 $n_i=n_e/Z$）からなる準中性プラズマに入射する．$v_0$ は電子・イオンの熱速度より十分大きく，標的粒子は衝突前に静止しているとみなす．衝突は小角散乱の積み重ねとして直線軌道近似で扱い，衝突径数の積分から生じる対数をクーロン対数 $\\ln\\Lambda$（標的種によらず共通）とし，$1/\\ln\\Lambda$ の補正は無視する．\n\\begin{enumerate}\n\\item 電荷 $q_f$ の標的1個との衝突径数 $b$ の衝突で入射粒子が受ける横方向運動量 $\\Delta p_\\perp$ を求め，横方向速度の2乗の増加率 $\\dfrac{d\\langle v_\\perp^2\\rangle}{dt}$ と，$\\nu_\\perp\\equiv \\dfrac{1}{v_0^2}\\dfrac{d\\langle v_\\perp^2\\rangle}{dt}$ を，標的の種類ごとの寄与の和として表せ．標的の質量はどう入るか．\n\\item 同じ近似で，標的粒子が受け取る運動エネルギー（入射粒子のエネルギー損失）の率 $-dE/dt$ を種ごとに求めよ．角度散乱とエネルギー損失それぞれについて，（イオンの寄与）/（電子の寄与）の比を $Z$, $m_e/m_i$ で表し，両者の対照的な振る舞いを述べよ．\n\\item 水素プラズマ（$Z=1$, $m_i=m_p$），$n_e=1.0\\times10^{19}\\,\\mathrm{m^{-3}}$，$\\ln\\Lambda=15$ に 1.0 MeV の陽子が入射する場合の $\\nu_\\perp$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Delta p_\\perp=\\dfrac{Z_b e q_f}{2\\pi\\varepsilon_0 b v_0}$，$\\nu_\\perp=\\dfrac{Z_b^2e^4\\ln\\Lambda}{2\\pi\\varepsilon_0^2m_b^2v_0^3}\\sum_s n_sZ_s^2=\\dfrac{Z_b^2e^4 n_e(1+Z)\\ln\\Lambda}{2\\pi\\varepsilon_0^2m_b^2v_0^3}$．標的質量によらない．\n(2) $-\\dfrac{dE}{dt}=\\sum_s\\dfrac{n_sZ_s^2Z_b^2e^4\\ln\\Lambda}{4\\pi\\varepsilon_0^2m_sv_0}$．角度散乱の比 $=Z$，エネルギー損失の比 $=Zm_e/m_i$．\n(3) $v_0=1.38\\times10^7\\,\\mathrm{m/s}$，$\\nu_\\perp\\approx5.4\\times10^{-2}\\,\\mathrm{s^{-1}}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 入射粒子が直線 $x=v_0t$, 衝突径数 $b$ で静止電荷 $q_f$ のそばを通るとき，横方向の電場成分 $E_\\perp=\\dfrac{q_f}{4\\pi\\varepsilon_0}\\dfrac{b}{(b^2+v_0^2t^2)^{3/2}}$ を時間積分して\n\\[\\Delta p_\\perp=Z_be\\int_{-\\infty}^{\\infty}E_\\perp dt=\\frac{Z_beq_f}{4\\pi\\varepsilon_0}\\frac{2}{bv_0}=\\frac{Z_beq_f}{2\\pi\\varepsilon_0bv_0}.\\]\n単位時間に $b\\sim b+db$ の衝突は $n_sv_0\\,2\\pi b\\,db$ 回なので\n\\[\\frac{d\\langle v_\\perp^2\\rangle}{dt}=\\sum_s n_sv_0\\int 2\\pi b\\,db\\left(\\frac{Z_bZ_se^2}{2\\pi\\varepsilon_0 m_b b v_0}\\right)^2=\\sum_s\\frac{n_sZ_s^2Z_b^2e^4}{2\\pi\\varepsilon_0^2m_b^2v_0}\\ln\\Lambda .\\]\nよって $\\nu_\\perp=\\dfrac{Z_b^2e^4\\ln\\Lambda}{2\\pi\\varepsilon_0^2m_b^2v_0^3}\\sum_sn_sZ_s^2$．電子 $n_e\\cdot1$，イオン $n_iZ^2=n_eZ$ なので和は $n_e(1+Z)$．衝量は標的の質量によらないため，$\\nu_\\perp$ に標的質量は（$\\ln\\Lambda$ の中を除き）現れない．\n(2) 標的は運動量 $\\Delta p$（主に横向き）を受け，エネルギー $(\\Delta p)^2/2m_s$ を得る．\n\\[-\\frac{dE}{dt}=\\sum_sn_sv_0\\int2\\pi b\\,db\\,\\frac{1}{2m_s}\\left(\\frac{Z_bZ_se^2}{2\\pi\\varepsilon_0bv_0}\\right)^2=\\sum_s\\frac{n_sZ_s^2Z_b^2e^4\\ln\\Lambda}{4\\pi\\varepsilon_0^2m_sv_0}.\\]\n角度散乱の比は $n_iZ^2/n_e=Z$（イオンと電子が同程度に効く），エネルギー損失の比は $(n_iZ^2/m_i)/(n_e/m_e)=Zm_e/m_i\\ll1$（電子が支配）．同じ衝量でも，軽い標的ほど多くのエネルギーを持ち去るためである．つまり高速ビームは主に電子で減速され，角度は電子とイオンの両方で拡がる．\n(3) $v_0=\\sqrt{2E/m_p}=\\sqrt{2\\times1.602\\times10^{-13}/1.673\\times10^{-27}}=1.38\\times10^7\\,\\mathrm{m/s}$．\n\\[\\nu_\\perp=\\frac{2n_ee^4\\ln\\Lambda}{2\\pi\\varepsilon_0^2m_p^2v_0^3}=\\frac{2\\times10^{19}\\times(1.602\\times10^{-19})^4\\times15}{2\\pi(8.854\\times10^{-12})^2(1.673\\times10^{-27})^2(1.384\\times10^7)^3}\\approx5.4\\times10^{-2}\\,\\mathrm{s^{-1}}.\\]\n（電子温度が例えば 10 eV なら電子熱速度 $\\sim2\\times10^6$ m/s で，$v_0$ はこれより十分大きく仮定は妥当．）"
+   }
+  ],
+  "idea": {
+   "tex": "直線軌道近似の衝量は標的質量に依らないので角度散乱には電子とイオンが同程度（比 Z）で効くが，エネルギー移行は 1/m_s で電子が支配する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "クーロン衝突",
+   "ビーム",
+   "角度散乱",
+   "阻止能",
+   "クーロン対数",
+   "プラズマ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-024",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 30,
+  "theme": "電子ビーム上の空間電荷波と負エネルギー波",
+  "topic": "電子ビーム上の空間電荷波と負エネルギー波",
+  "statement": {
+   "tex": "一様な正イオン背景（密度 $n_0$，不動）の中を，密度 $n_0$ の冷たい電子ビームが $x$ 方向に一定速度 $v_0$ で流れている．1次元の静電的摂動 $\\propto e^{i(kx-\\omega t)}$（$k>0$）を考え，$\\omega_p^2=n_0e^2/(\\varepsilon_0m)$ とする．\n\\begin{enumerate}\n\\item 線形化した流体方程式とガウスの法則から分散関係を求めよ．また，このとき変位電流と伝導電流の和 $\\varepsilon_0\\partial E_1/\\partial t+J_1$ が恒等的に $0$ になることを，分散関係を使わない一般的な論法で示せ．\n\\item ビームの誘電関数 $\\varepsilon(\\omega,k)$ を求め，波のエネルギー密度（時間平均）$W=\\dfrac{\\varepsilon_0|E_1|^2}{4}\\,\\omega\\dfrac{\\partial\\varepsilon}{\\partial\\omega}$ を2つの波それぞれについて求めよ．$kv_0>\\omega_p$ のとき，遅い波のエネルギーが負になることを示せ．\n\\item 同じ $k$, $|E_1|$ の遅い波と速い波のエネルギー比 $W_{\\rm slow}/W_{\\rm fast}$ を求めよ．また，ビームと共に動く系で見ると両波のエネルギーはどうなるか，波の作用 $W/(\\omega-kv_0)$ の観点から符号反転を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(\\omega-kv_0)^2=\\omega_p^2$，$\\omega=kv_0\\pm\\omega_p$；$\\nabla\\cdot(\\varepsilon_0\\partial_t\\mathbf E+\\mathbf J)=0$ かつ1次元・振動成分なので $0$．\n(2) $\\varepsilon=1-\\dfrac{\\omega_p^2}{(\\omega-kv_0)^2}$，$W_\\pm=\\pm\\dfrac{\\varepsilon_0|E_1|^2}{2}\\dfrac{\\omega}{\\omega_p}$（速い波 $+$，遅い波 $-$）．遅い波は $\\omega=kv_0-\\omega_p>0$ のとき $W<0$．\n(3) $W_{\\rm slow}/W_{\\rm fast}=-\\dfrac{kv_0-\\omega_p}{kv_0+\\omega_p}$．ビーム系では両方とも $+\\varepsilon_0|E_1|^2/2$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 連続の式 $-i\\omega n_1+ikn_0v_1+ikv_0n_1=0$，運動方程式 $m(-i\\omega+ikv_0)v_1=-eE_1$，ガウス $ik\\varepsilon_0E_1=-en_1$．$\\Omega\\equiv\\omega-kv_0$ とおくと $n_1=n_0kv_1/\\Omega$，$v_1=eE_1/(im\\Omega)$，よって\n\\[ik\\varepsilon_0E_1=-\\frac{e n_0k}{\\Omega}\\frac{eE_1}{im\\Omega}\\Rightarrow 1-\\frac{\\omega_p^2}{\\Omega^2}=0,\\quad \\omega=kv_0\\pm\\omega_p.\\]\n次に，連続の式とガウスの法則から $\\partial_t\\rho+\\nabla\\cdot\\mathbf J=0$，$\\rho=\\varepsilon_0\\nabla\\cdot\\mathbf E$ なので $\\nabla\\cdot(\\varepsilon_0\\partial_t\\mathbf E+\\mathbf J)=0$．1次元では $\\partial_x(\\varepsilon_0\\partial_tE_1+J_1)=0$ で，$e^{ikx}$ 依存（$k\\ne0$）の量の $x$ 微分が $0$ ならその量は $0$．よってアンペールの法則の源 $\\nabla\\times\\mathbf B_1$ は $0$ で，磁場は生じない（純粋に静電的）．\n(2) 上の計算から $\\varepsilon(\\omega,k)=1-\\omega_p^2/(\\omega-kv_0)^2$．$\\partial\\varepsilon/\\partial\\omega=2\\omega_p^2/\\Omega^3$，$\\Omega=\\pm\\omega_p$ を代入して $\\omega\\partial_\\omega\\varepsilon=\\pm2\\omega/\\omega_p$．よって\n\\[W_\\pm=\\pm\\frac{\\varepsilon_0|E_1|^2}{2}\\frac{\\omega}{\\omega_p}=\\pm\\frac{\\varepsilon_0|E_1|^2}{2}\\,\\frac{kv_0\\pm\\omega_p}{\\omega_p}.\\]\nすなわち $W_{\\rm fast}=\\frac{\\varepsilon_0|E_1|^2}{2}\\frac{kv_0+\\omega_p}{\\omega_p}>0$，$W_{\\rm slow}=-\\frac{\\varepsilon_0|E_1|^2}{2}\\frac{kv_0-\\omega_p}{\\omega_p}$ で，$kv_0>\\omega_p$（実験室系で遅い波が前進する $\\omega>0$）なら負．負エネルギー波は，波が存在すると平均のビーム運動エネルギーが減ることを意味し，散逸でエネルギーを失うと振幅が増大する．\n(3) 比は $W_{\\rm slow}/W_{\\rm fast}=-(kv_0-\\omega_p)/(kv_0+\\omega_p)$．ビーム静止系ではただの冷たいプラズマ振動（$\\Omega=\\pm\\omega_p$, 位相の向きが逆なだけ）で，エネルギーは電場と運動エネルギーで等分され $W'=\\varepsilon_0|E_1|^2/2>0$．ガリレイ変換で不変なのは波の作用（作用密度 $W/\\Omega=W_{\\rm lab}/\\omega$）であり，$W_{\\rm lab}=W'\\,\\omega/\\Omega$．遅い波は $\\Omega=-\\omega_p<0$ なので，作用 $W'/\\Omega$ が負，したがって実験室系のエネルギー $W'\\omega/\\Omega$ は $\\omega>0$ で負になる．これは (2) の結果 $W_\\pm=\\frac{\\varepsilon_0|E_1|^2}{2}\\frac{\\omega}{\\pm\\omega_p}$ と一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "ビーム上の空間電荷波はドップラー偏移したプラズマ振動で，遅い波は実験室系で負エネルギー波になる（波の作用 W/Ω の符号で理解）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "空間電荷波",
+   "ビームプラズマ",
+   "負エネルギー波",
+   "波の作用",
+   "誘電関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-025",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 30,
+  "theme": "電離層の斜入射反射とトンネル透過",
+  "topic": "電離層の斜入射反射とトンネル透過",
+  "statement": {
+   "tex": "誘電率 $\\varepsilon=\\varepsilon_0(1-\\omega_p^2/\\omega^2)$ の一様プラズマに，真空から角周波数 $\\omega$ の平面電磁波が入射する．\n\\begin{enumerate}\n\\item プラズマが半無限（$z>0$）のとき，入射角 $\\theta$，電場が入射面に垂直（s偏光）として反射係数 $\\Gamma=E_{\\rm ref}/E_{\\rm inc}$ を求め，全反射となる周波数の上限が $\\omega_p/\\cos\\theta$ であることを示せ．電子密度 $1.0\\times10^{12}\\,\\mathrm{m^{-3}}$，$\\theta=45^\\circ$ のときの上限周波数 $f$ を求めよ．\n\\item プラズマが厚さ $d$ の板（$0<z<d$，両側真空）で，垂直入射・$\\omega<\\omega_p$ のとき，透過率 $T$ を求めよ．\n\\item (2) で電子密度 $1.0\\times10^{12}\\,\\mathrm{m^{-3}}$，$f=8.0$ MHz，$d=30$ m のときの $T$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Gamma=\\dfrac{\\cos\\theta-\\sqrt{\\cos^2\\theta-\\omega_p^2/\\omega^2}}{\\cos\\theta+\\sqrt{\\cos^2\\theta-\\omega_p^2/\\omega^2}}$；$\\omega<\\omega_p/\\cos\\theta$ で $|\\Gamma|=1$．$f_p=8.98$ MHz，上限 $12.7$ MHz．\n(2) $T=\\left[1+\\left(\\dfrac{\\omega_p^2}{2\\omega\\sqrt{\\omega_p^2-\\omega^2}}\\right)^2\\sinh^2\\kappa d\\right]^{-1}$，$\\kappa=\\sqrt{\\omega_p^2-\\omega^2}/c$．\n(3) $\\kappa=0.0854\\,\\mathrm{m^{-1}}$，$\\kappa d=2.56$，$T\\approx1.5\\times10^{-2}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 界面に沿う波数 $k_x=k_0\\sin\\theta$（$k_0=\\omega/c$）は保存．プラズマ中で $k_x^2+k_z^2=k_0^2(1-\\omega_p^2/\\omega^2)$ より $k_z=k_0\\sqrt{\\cos^2\\theta-\\omega_p^2/\\omega^2}$．s偏光では $E_y$ と $H_x\\propto\\partial_zE_y$ の連続から $1+\\Gamma=\\tau$，$k_0\\cos\\theta(1-\\Gamma)=k_z\\tau$．よって\n\\[\\Gamma=\\frac{k_0\\cos\\theta-k_z}{k_0\\cos\\theta+k_z}=\\frac{\\cos\\theta-\\sqrt{\\cos^2\\theta-\\omega_p^2/\\omega^2}}{\\cos\\theta+\\sqrt{\\cos^2\\theta-\\omega_p^2/\\omega^2}}.\\]\n$\\omega<\\omega_p/\\cos\\theta$ なら根号内が負で $k_z=i\\kappa$，$\\Gamma=(\\cos\\theta-i\\kappa')/(\\cos\\theta+i\\kappa')$ は絶対値1で全反射．$\\omega_p=\\sqrt{ne^2/\\varepsilon_0m_e}=5.64\\times10^7\\,\\mathrm{s^{-1}}$，$f_p=8.98$ MHz，上限 $f_p/\\cos45^\\circ=12.7$ MHz（斜入射ほど高い周波数まで反射される：正割法則）．\n(2) 板内で $E=Ae^{\\kappa z}+Be^{-\\kappa z}$，外側で $E=e^{ik_0z}+re^{-ik_0z}$（$z<0$），$te^{ik_0z}$（$z>d$）．$E,\\ \\partial_zE$ の連続を解く標準計算（転送行列）により\n\\[\\frac{1}{T}=\\frac{1}{|t|^2}=1+\\left(\\frac{k_0^2+\\kappa^2}{2k_0\\kappa}\\right)^2\\sinh^2\\kappa d.\\]\n$k_0^2+\\kappa^2=\\omega_p^2/c^2$，$k_0\\kappa=\\omega\\sqrt{\\omega_p^2-\\omega^2}/c^2$ を入れて答えの形になる．遮断周波数以下でも有限厚さなら波はトンネル透過し，$d\\to\\infty$ で $T\\propto e^{-2\\kappa d}\\to0$．\n(3) $\\omega=5.03\\times10^7\\,\\mathrm{s^{-1}}$，$\\kappa=\\sqrt{\\omega_p^2-\\omega^2}/c=0.0854\\,\\mathrm{m^{-1}}$，$\\kappa d=2.56$，$\\sinh\\kappa d=6.44$．係数 $\\frac{k_0^2+\\kappa^2}{2k_0\\kappa}=\\frac{(0.188)^2}{2\\times0.1677\\times0.0854}=1.24$．$1/T=1+(1.24\\times6.44)^2\\approx64.5$，$T\\approx1.5\\times10^{-2}$．"
+   }
+  ],
+  "idea": {
+   "tex": "プラズマの遮断は斜入射では ω_p/cosθ に上がり（正割法則），有限厚さの遮断層は量子トンネルと同型の sinh 型透過を示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "プラズマ周波数",
+   "遮断",
+   "電離層",
+   "斜入射",
+   "トンネル効果",
+   "転送行列"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-026",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 30,
+  "theme": "高密度トカマクの特性周波数と遮断",
+  "topic": "高密度トカマクの特性周波数と遮断",
+  "statement": {
+   "tex": "磁場 $B=5.0$ T，重水素プラズマ（$m_D=2.014\\,\\mathrm u$）の冷たいプラズマ模型を考える．Stix の $R=1-\\sum_s\\dfrac{\\omega_{ps}^2}{\\omega(\\omega+\\epsilon_s\\omega_{cs})}$，$L=1-\\sum_s\\dfrac{\\omega_{ps}^2}{\\omega(\\omega-\\epsilon_s\\omega_{cs})}$（$\\epsilon_s$ は電荷の符号），$S=(R+L)/2$ を用いる．\n\\begin{enumerate}\n\\item 電子密度 $n_e=1.0\\times10^{20}\\,\\mathrm{m^{-3}}$ で，低域混成 $\\omega_{LH}$（$S=0$，$\\omega_{ci}<\\omega<\\omega_{ce}$），$L$ 遮断，$\\omega_{pe}$，$\\omega_{ce}$，高域混成 $\\omega_{UH}$，$R$ 遮断の $\\log_{10}(\\omega/\\omega_{ci})$ を求めよ．また高密度近似 $\\omega_{LH}\\approx\\sqrt{\\omega_{ci}\\omega_{ce}}$ がどれだけずれるか，理由とともに述べよ．\n\\item $\\omega\\to0$ での速波の屈折率 $n^2=1+c^2/v_A^2$ の $\\log_{10}n^2$ を $n_e=1.0\\times10^{20}$ と $4.0\\times10^{20}\\,\\mathrm{m^{-3}}$ について求めよ．\n\\item 電子サイクロトロン基本波の O モードが遮断される（$\\omega_{pe}>\\omega_{ce}$）密度の下限を求め，$n_e=4.0\\times10^{20}\\,\\mathrm{m^{-3}}$ で何が起こるか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_{LH}:1.51$，$L$遮断:$3.06$，$\\omega_{pe}:3.37$，$\\omega_{ce}:3.56$，$\\omega_{UH}:3.64$，$R$遮断:$3.68$．$\\sqrt{\\omega_{ci}\\omega_{ce}}$ は $1.78$ で約 $0.27$ 桁（約1.9倍）過大．\n(2) $3.18$（$n^2\\approx1.5\\times10^3$），$3.78$（$n^2\\approx6.0\\times10^3$）．\n(3) $n_e>2.43\\times10^{20}\\,\\mathrm{m^{-3}}$．$4\\times10^{20}$ では $f_{pe}=180$ GHz $>f_{ce}=140$ GHz で，基本波 O モードは遮断される．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\omega_{ci}=eB/m_D=2.40\\times10^8\\,\\mathrm{s^{-1}}$，$\\omega_{ce}=8.79\\times10^{11}$，$\\omega_{pe}=5.64\\times10^{11}$，$\\omega_{pi}=\\omega_{pe}\\sqrt{m_e/m_D}$．$S=0$，$L=0$，$R=0$ を数値的に解くと $\\log_{10}(\\omega/\\omega_{ci})$ は $\\omega_{LH}=1.51$，$\\omega_L=3.06$，$\\omega_{pe}=3.37$，$\\omega_{ce}=3.56$，$\\omega_{UH}=\\sqrt{\\omega_{pe}^2+\\omega_{ce}^2}\\to3.64$，$\\omega_R=3.68$．\n$\\omega_{ci}\\ll\\omega\\ll\\omega_{ce}$ で $S\\approx1+\\dfrac{\\omega_{pe}^2}{\\omega_{ce}^2}-\\dfrac{\\omega_{pi}^2}{\\omega^2}=0$ より\n\\[\\omega_{LH}^2\\approx\\frac{\\omega_{pi}^2}{1+\\omega_{pe}^2/\\omega_{ce}^2}=\\omega_{ci}\\omega_{ce}\\frac{\\omega_{pe}^2}{\\omega_{pe}^2+\\omega_{ce}^2}\\]\n（$\\omega_{pi}^2\\omega_{ce}^2/\\omega_{pe}^2=\\omega_{ci}\\omega_{ce}$ を使用）．$\\sqrt{\\omega_{ci}\\omega_{ce}}$ は $\\omega_{pe}\\gg\\omega_{ce}$ でのみ正しいが，ここでは $\\omega_{pe}/\\omega_{ce}=0.64$ で係数 $\\sqrt{0.41/1.41}=0.54$，すなわち $\\log$ で $-0.27$ ずれ，$1.78\\to1.51$．\n(2) $v_A=B/\\sqrt{\\mu_0n_em_D}$．$n_e=10^{20}$：$v_A=7.7\\times10^6$ m/s，$n^2=1+c^2/v_A^2=1.51\\times10^3$，$\\log n^2=3.18$．密度に比例して $n^2\\approx6.04\\times10^3$，$\\log n^2=3.78$．縦軸を $\\log n^2<3$ に取った図では，低周波の速波（アルヴェン）枝ははみ出すことに注意．\n(3) $\\omega_{pe}=\\omega_{ce}$ から $n_c=\\varepsilon_0m_e\\omega_{ce}^2/e^2=\\varepsilon_0B^2/m_e=2.43\\times10^{20}\\,\\mathrm{m^{-3}}$．$4\\times10^{20}$ では $f_{pe}=180$ GHz，$f_{ce}=140$ GHz．O モードの遮断は $\\omega=\\omega_{pe}$ なので，基本波 ECE/ECRH の O モードは伝搬できない（さらに $\\omega_L$ も $3.51$ に上がり $\\omega_{ce}$ 直下に来る）．このため高密度では第2高調波や X モード，Bernstein 波への変換などが必要となる．"
+   }
+  ],
+  "idea": {
+   "tex": "冷たいプラズマの特性周波数を実機パラメータで数値的に並べると，教科書的近似（ω_LH≈√(ω_ciω_ce)）の破れや高密度でのECサイクロトロン基本波遮断が現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "冷たいプラズマ",
+   "Stix",
+   "遮断と共鳴",
+   "低域混成",
+   "ECRH",
+   "トカマク"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-027",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 25,
+  "theme": "摩擦力下の位相空間体積とVlasov型方程式",
+  "topic": "摩擦力下の位相空間体積とVlasov型方程式",
+  "statement": {
+   "tex": "荷電粒子が電磁場によるローレンツ力に加えて，速度に比例する摩擦力（減衰率 $\\gamma>0$）を受けて運動している．加速度は\n\\[ \\boldsymbol a(\\boldsymbol r,\\boldsymbol v,t)=\\frac{q}{m}\\left(\\boldsymbol E+\\boldsymbol v\\times\\boldsymbol B\\right)-\\gamma\\boldsymbol v \\]\nである（$\\boldsymbol E,\\boldsymbol B$ は $\\boldsymbol r,t$ のみの関数）．位相空間の分布関数を $f(\\boldsymbol r,\\boldsymbol v,t)$ とする．\n\\begin{enumerate}\n\\item 位相空間の微小体積 $\\Delta V=\\Delta^3 r\\,\\Delta^3 v$ を粒子の軌道に沿って運ぶとき，$\\dfrac{D\\,\\Delta V}{Dt}$ を $\\Delta V$ で表せ．ローレンツ力だけの場合との違いを述べよ．\n\\item 粒子数保存 $\\dfrac{D}{Dt}(f\\,\\Delta V)=0$ から，$f$ が従う方程式を $\\partial_t f+\\boldsymbol v\\cdot\\nabla f+\\nabla_v\\cdot(\\boldsymbol a f)=0$ の形に書けることを示せ．また，軌道に沿って $f$ は一定でないことを示し，$Df/Dt$ を求めよ．\n\\item $\\boldsymbol E=\\boldsymbol B=0$，空間一様で，$t=0$ に温度 $T_0$ のマクスウェル分布 $f(\\boldsymbol v,0)=n\\left(\\frac{m}{2\\pi T_0}\\right)^{3/2}e^{-mv^2/2T_0}$ であった．$f(\\boldsymbol v,t)$ を厳密に求め，「温度」$T(t)$ と速度原点での値 $f(\\boldsymbol 0,t)$ の時間変化を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $D\\Delta V/Dt=-3\\gamma\\,\\Delta V$（ローレンツ力のみなら 0）．　(2) $Df/Dt=3\\gamma f$．　(3) $f=e^{3\\gamma t}f_0(\\boldsymbol v e^{\\gamma t})$，$T(t)=T_0e^{-2\\gamma t}$，$f(\\boldsymbol 0,t)=f(\\boldsymbol 0,0)e^{3\\gamma t}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 時間 $\\Delta t$ の間に $\\boldsymbol r'=\\boldsymbol r+\\boldsymbol v\\Delta t$，$\\boldsymbol v'=\\boldsymbol v+\\boldsymbol a\\Delta t$ と写像される．ヤコビアンは\n\\[ \\det\\frac{\\partial(\\boldsymbol r',\\boldsymbol v')}{\\partial(\\boldsymbol r,\\boldsymbol v)}=1+\\Delta t\\,(\\nabla_r\\cdot\\boldsymbol v+\\nabla_v\\cdot\\boldsymbol a)+O(\\Delta t^2). \\]\n$\\nabla_r\\cdot\\boldsymbol v=0$（独立変数）．$\\nabla_v\\cdot\\boldsymbol a$ のうちローレンツ力部分は $\\partial_{v_i}(\\epsilon_{ijk}v_jB_k)=\\epsilon_{iik}B_k=0$，摩擦部分は $\\nabla_v\\cdot(-\\gamma\\boldsymbol v)=-3\\gamma$．よって\n\\[ \\frac{D\\,\\Delta V}{Dt}=-3\\gamma\\,\\Delta V. \\]\nローレンツ力だけなら右辺は 0（リウヴィルの定理）で，摩擦があると位相空間体積は $e^{-3\\gamma t}$ で縮む．\n\n(2) $\\frac{D}{Dt}(f\\Delta V)=\\Delta V\\frac{Df}{Dt}+f\\frac{D\\Delta V}{Dt}=0$ より $\\frac{Df}{Dt}=-(\\nabla_v\\cdot\\boldsymbol a)f=3\\gamma f$．$\\frac{Df}{Dt}=\\partial_tf+\\boldsymbol v\\cdot\\nabla f+\\boldsymbol a\\cdot\\nabla_vf$ なので\n\\[ \\partial_tf+\\boldsymbol v\\cdot\\nabla f+\\boldsymbol a\\cdot\\nabla_v f+(\\nabla_v\\cdot\\boldsymbol a)f=\\partial_tf+\\boldsymbol v\\cdot\\nabla f+\\nabla_v\\cdot(\\boldsymbol af)=0. \\]\n軌道に沿って $f\\propto e^{3\\gamma t}$ と増大し，一定ではない（体積が縮むので密度が上がる）．\n\n(3) 一様・無場で $\\partial_t f=\\gamma\\nabla_v\\cdot(\\boldsymbol v f)$．特性曲線は $\\boldsymbol v(t)=\\boldsymbol v_0e^{-\\gamma t}$，その上で $f=e^{3\\gamma t}f_0(\\boldsymbol v_0)$．したがって\n\\[ f(\\boldsymbol v,t)=e^{3\\gamma t}f_0(\\boldsymbol ve^{\\gamma t})=n\\left(\\frac{m}{2\\pi T_0}\\right)^{3/2}e^{3\\gamma t}\\exp\\!\\left(-\\frac{mv^2e^{2\\gamma t}}{2T_0}\\right). \\]\nこれは温度 $T(t)=T_0e^{-2\\gamma t}$ のマクスウェル分布で，$\\left(\\frac{m}{2\\pi T}\\right)^{3/2}=\\left(\\frac{m}{2\\pi T_0}\\right)^{3/2}e^{3\\gamma t}$ なので正規化 $n$ も保たれている．$f(\\boldsymbol 0,t)=f(\\boldsymbol 0,0)e^{3\\gamma t}$ と指数的に増大する（拡散項が無いので冷却が無限に続く）．"
+   }
+  ],
+  "idea": {
+   "tex": "摩擦のような散逸力は $\\nabla_v\\cdot\\boldsymbol a\\neq0$ を与え，リウヴィルの定理が破れて位相空間体積が縮む．その結果，分布は軌道上で一定でなくなる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Vlasov方程式",
+   "リウヴィルの定理",
+   "位相空間",
+   "摩擦力",
+   "ヤコビアン"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-028",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 25,
+  "theme": "粘性加熱と温度方程式",
+  "topic": "粘性加熱と温度方程式",
+  "statement": {
+   "tex": "一種類の粒子からなる流体（数密度 $n$，流速 $\\boldsymbol u$，温度 $T$（エネルギー単位））の内部エネルギーの式は，圧力テンソル $\\Pi_{ij}$，熱流束 $\\boldsymbol q$，他との衝突によるエネルギー交換率 $Q$ を用いて\n\\[ \\frac{\\partial}{\\partial t}\\left(\\tfrac32nT+\\tfrac12mnu^2\\right)+\\nabla\\cdot\\left[\\left(\\tfrac32nT+\\tfrac12mnu^2\\right)\\boldsymbol u+\\Pi\\cdot\\boldsymbol u+\\boldsymbol q\\right]=nF\\cdot\\boldsymbol u+Q \\]\nと書ける（$\\boldsymbol F$ は1粒子あたりの外力）．運動量の式は $mn\\frac{d\\boldsymbol u}{dt}=-\\nabla\\cdot\\Pi+n\\boldsymbol F$，$\\frac{d}{dt}=\\partial_t+\\boldsymbol u\\cdot\\nabla$ とする．\n\\begin{enumerate}\n\\item 連続の式と運動量の式を用いて，$\\frac32n\\frac{dT}{dt}=-\\Pi_{ij}\\partial_ju_i-\\nabla\\cdot\\boldsymbol q+Q$ を導け．\n\\item $\\Pi_{ij}=p\\delta_{ij}+\\pi_{ij}$，粘性応力 $\\pi_{xy}=\\pi_{yx}=-\\eta\\,\\partial u_x/\\partial y$（他の成分は 0）とする．$n,T$ が一様な平面クエット流 $\\boldsymbol u=(Sy,0,0)$（$S$ 一定）で，$\\boldsymbol q=0$，$Q=0$ のときの温度上昇率 $dT/dt$ を求めよ．\n\\item さらに壁との熱交換 $Q=-\\tfrac32n\\nu(T-T_w)$（$\\nu,T_w$ 一定）があり，$t=0$ で $T=T_w$ とする．$T(t)$ と定常温度を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $\\dfrac{dT}{dt}=\\dfrac{2\\eta S^2}{3n}$．　(3) $T(t)=T_w+\\dfrac{2\\eta S^2}{3n\\nu}\\left(1-e^{-\\nu t}\\right)$，定常 $T_w+\\dfrac{2\\eta S^2}{3n\\nu}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 運動エネルギー部分：連続の式 $\\partial_tn+\\nabla\\cdot(n\\boldsymbol u)=0$ を使うと，任意の $\\psi$ について $\\partial_t(n\\psi)+\\nabla\\cdot(n\\psi\\boldsymbol u)=n\\frac{d\\psi}{dt}$．$\\psi=\\frac12mu^2$ とすると\n\\[ \\partial_t(\\tfrac12mnu^2)+\\nabla\\cdot(\\tfrac12mnu^2\\boldsymbol u)=mn\\boldsymbol u\\cdot\\frac{d\\boldsymbol u}{dt}=-\\boldsymbol u\\cdot(\\nabla\\cdot\\Pi)+n\\boldsymbol F\\cdot\\boldsymbol u. \\]\nこれを元の式から引き，恒等式 $\\nabla\\cdot(\\Pi\\cdot\\boldsymbol u)=\\boldsymbol u\\cdot(\\nabla\\cdot\\Pi)+\\Pi_{ij}\\partial_ju_i$（$\\Pi$ は対称）を使うと\n\\[ \\partial_t(\\tfrac32nT)+\\nabla\\cdot(\\tfrac32nT\\boldsymbol u)=-\\Pi_{ij}\\partial_ju_i-\\nabla\\cdot\\boldsymbol q+Q. \\]\n左辺は再び $\\psi=\\frac32T$ として $\\frac32n\\frac{dT}{dt}$ になる．\n\n(2) $\\partial_yu_x=S$ だけが 0 でない．$-\\Pi_{ij}\\partial_ju_i=-p\\nabla\\cdot\\boldsymbol u-\\pi_{xy}\\partial_yu_x=0+\\eta S^2$．また一様なので $\\boldsymbol u\\cdot\\nabla T=0$．よって $\\frac32n\\frac{dT}{dt}=\\eta S^2$，$\\frac{dT}{dt}=\\frac{2\\eta S^2}{3n}$．圧縮が無くても粘性散逸で加熱される．\n\n(3) $\\frac32n\\dot T=\\eta S^2-\\frac32n\\nu(T-T_w)$，すなわち $\\dot T=-\\nu(T-T_w)+\\frac{2\\eta S^2}{3n}$．$T(0)=T_w$ で解くと\n\\[ T(t)=T_w+\\frac{2\\eta S^2}{3n\\nu}\\left(1-e^{-\\nu t}\\right), \\]\n定常温度は $T_w+\\dfrac{2\\eta S^2}{3n\\nu}$．"
+   }
+  ],
+  "idea": {
+   "tex": "温度方程式の $-\\Pi_{ij}\\partial_ju_i$ 項は，非圧縮の剪断流でも粘性による不可逆な加熱 $\\eta S^2$ を与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "流体方程式",
+   "エネルギー方程式",
+   "圧力テンソル",
+   "粘性加熱",
+   "クエット流"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-029",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 25,
+  "theme": "平均自由行程とプラズマパラメータ",
+  "topic": "平均自由行程とプラズマパラメータ",
+  "statement": {
+   "tex": "電子の運動量緩和時間を\n\\[ \\tau_e=\\frac{6\\sqrt2\\,\\pi^{3/2}\\epsilon_0^2m_e^{1/2}T^{3/2}}{e^4n\\ln\\Lambda} \\]\n（$T$ はエネルギー単位，$n$ は電子密度，イオンは1価），熱速度を $v_{te}=\\sqrt{T/m_e}$，平均自由行程を $\\lambda_e=v_{te}\\tau_e$ とする．イオンについても同じ形で $m_e\\to m_i$ とした $\\tau_i$，$v_{ti}=\\sqrt{T/m_i}$ を用いる．\n\\begin{enumerate}\n\\item $\\lambda_e$ を求め，$T_e=T_i$ のとき電子とイオンの平均自由行程が等しいことを示せ．\n\\item $\\lambda_e/\\lambda_D$（$\\lambda_D=\\sqrt{\\epsilon_0T/ne^2}$）をデバイ球内の粒子数の指標 $N_D=n\\lambda_D^3$ と $\\ln\\Lambda$ だけで表し，プラズマでこの比が常に大きい理由を述べよ．\n\\item $n=1.0\\times10^{19}\\ \\mathrm{m^{-3}}$，$\\ln\\Lambda=15$ のプラズマで，$\\lambda_e$ が磁力線の接続長 $30\\ \\mathrm m$ に等しくなる温度を求めよ．また $T=4\\ \\mathrm{keV}$，$n=10^{20}\\ \\mathrm{m^{-3}}$，$\\ln\\Lambda=17$ の炉心での $\\lambda_e$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\lambda_e=\\dfrac{6\\sqrt2\\pi^{3/2}\\epsilon_0^2T^2}{e^4n\\ln\\Lambda}$（質量によらないので $\\lambda_i=\\lambda_e$）．　(2) $\\lambda_e/\\lambda_D=6\\sqrt2\\pi^{3/2}N_D/\\ln\\Lambda$．　(3) 約 $177\\ \\mathrm{eV}$，約 $1.4\\ \\mathrm{km}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\lambda_e=\\sqrt{T/m_e}\\,\\tau_e=\\frac{6\\sqrt2\\pi^{3/2}\\epsilon_0^2T^2}{e^4n\\ln\\Lambda}$．$m_e^{1/2}$ が $v_{te}\\propto m_e^{-1/2}$ と打ち消し，質量によらない．イオンも $\\tau_i\\propto m_i^{1/2}$，$v_{ti}\\propto m_i^{-1/2}$ で同じ式になるから，$T_e=T_i$ なら $\\lambda_i=\\lambda_e$（イオンは遅いが，その分衝突も少ない）．\n\n(2) $\\epsilon_0T=ne^2\\lambda_D^2$ を使うと $\\epsilon_0^2T^2=n^2e^4\\lambda_D^4$．\n\\[ \\frac{\\lambda_e}{\\lambda_D}=\\frac{6\\sqrt2\\pi^{3/2}n^2e^4\\lambda_D^4}{e^4n\\ln\\Lambda\\,\\lambda_D}=\\frac{6\\sqrt2\\pi^{3/2}}{\\ln\\Lambda}n\\lambda_D^3=\\frac{6\\sqrt2\\pi^{3/2}N_D}{\\ln\\Lambda}. \\]\nプラズマとして振る舞う（集団的遮蔽が成り立つ）条件が $N_D\\gg1$ であり，$\\ln\\Lambda\\sim\\ln N_D$ は対数でしか増えないので，比は必ず大きい．すなわち弱結合プラズマでは衝突は遮蔽よりはるかに長い距離スケールで起こる．\n\n(3) $\\lambda_e=L_c$ を $T$ について解くと $T=\\sqrt{\\frac{L_ce^4n\\ln\\Lambda}{6\\sqrt2\\pi^{3/2}\\epsilon_0^2}}$．数値は $T=2.83\\times10^{-17}\\ \\mathrm J=177\\ \\mathrm{eV}$．これより高温では電子は1回も衝突せずに磁力線に沿って端まで達する．このとき $N_D=3.0\\times10^5$，$\\lambda_e/\\lambda_D=9.6\\times10^5$ で (2) と整合．\n炉心：$\\lambda_e=\\frac{6\\sqrt2\\pi^{3/2}\\epsilon_0^2(4000e)^2}{e^4\\cdot10^{20}\\cdot17}=1.36\\times10^3\\ \\mathrm m\\approx1.4\\ \\mathrm{km}$（装置寸法の数百倍）．"
+   }
+  ],
+  "idea": {
+   "tex": "平均自由行程は $T^2/n$ に比例し粒子の質量によらない．デバイ長との比は $N_D/\\ln\\Lambda$ に比例し，プラズマ条件 $N_D\\gg1$ そのものが衝突の稀さを保証する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "平均自由行程",
+   "衝突時間",
+   "デバイ長",
+   "プラズマパラメータ",
+   "クーロン対数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-030",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ループ電圧と逃走電子の臨界電場",
+  "topic": "ループ電圧と逃走電子の臨界電場",
+  "statement": {
+   "tex": "小半径 $a=0.30\\ \\mathrm m$，大半径 $R=1.2\\ \\mathrm m$ の円形断面トーラスの水素プラズマ（$T_e=1.0\\ \\mathrm{keV}$ 一様，$\\ln\\Lambda=16$）に，トロイダル電流 $I=4.0\\times10^5\\ \\mathrm A$ を一様に流す．スピッツァー抵抗率 $\\eta=5.2\\times10^{-5}\\,\\ln\\Lambda/T_e^{3/2}\\ \\Omega\\,\\mathrm m$（$T_e$ は eV）を用い，$a/R$ の最低次で考える．\n\\begin{enumerate}\n\\item 必要なトロイダル電場 $E$ とループ電圧 $V$ を求めよ．\n\\item 速さ $v$ の電子が受ける衝突摩擦力を $F(v)=\\dfrac{ne^4\\ln\\Lambda}{4\\pi\\epsilon_0^2m_ev^2}$ とする（非相対論）．$n=1.0\\times10^{19}\\ \\mathrm{m^{-3}}$ で，電場による加速が摩擦に勝って電子が逃走する最小エネルギー $W_r$ を求めよ．非相対論近似は妥当か．\n\\item 相対論的には摩擦力は $v\\to c$ で最小値 $F(c)$ をとる．$eE<F(c)$ なら逃走電子は生じない．このときの臨界電場 $E_c$ と，(1) の $E$ で逃走が起こり得なくなる密度 $n_c$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E\\approx3.7\\times10^{-2}\\ \\mathrm{V/m}$，$V\\approx0.28\\ \\mathrm V$．　(2) $W_r=\\dfrac{ne^3\\ln\\Lambda}{8\\pi\\epsilon_0^2E}\\approx56\\ \\mathrm{keV}$（$v\\approx0.47c$ でぎりぎり）．　(3) $E_c=\\dfrac{ne^3\\ln\\Lambda}{4\\pi\\epsilon_0^2m_ec^2}\\approx8.2\\times10^{-3}\\ \\mathrm{V/m}$，$n_c\\approx4.6\\times10^{19}\\ \\mathrm{m^{-3}}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\eta=5.2\\times10^{-5}\\cdot16/1000^{3/2}=2.63\\times10^{-8}\\ \\Omega\\,\\mathrm m$．$J=I/(\\pi a^2)=1.41\\times10^6\\ \\mathrm{A/m^2}$．$E=\\eta J=3.72\\times10^{-2}\\ \\mathrm{V/m}$，$V=2\\pi RE=0.28\\ \\mathrm V$．\n\n(2) $eE=F(v)$ から $v^2=\\frac{ne^3\\ln\\Lambda}{4\\pi\\epsilon_0^2m_eE}$，したがって\n\\[ W_r=\\frac12m_ev^2=\\frac{ne^3\\ln\\Lambda}{8\\pi\\epsilon_0^2E}. \\]\n数値は $W_r=9.0\\times10^{-15}\\ \\mathrm J=56\\ \\mathrm{keV}$．これ以上の電子は摩擦が電場に負け，加速され続ける．$v=\\sqrt{2W_r/m_e}=0.47c$ なので相対論補正は 10\\% 程度で，非相対論はおおよその目安としてのみ妥当．なお熱エネルギー 1 keV の約 56 倍で，テール電子のごく一部だけが逃走する．\n\n(3) $F(c)=\\frac{ne^4\\ln\\Lambda}{4\\pi\\epsilon_0^2m_ec^2}$ より $E_c=\\frac{ne^3\\ln\\Lambda}{4\\pi\\epsilon_0^2m_ec^2}=8.2\\times10^{-3}\\ \\mathrm{V/m}$．$E/E_c=4.6$ なので逃走は可能．$E_c\\propto n$ だから，$E=E_c$ となる密度は\n\\[ n_c=\\frac{4\\pi\\epsilon_0^2m_ec^2E}{e^3\\ln\\Lambda}=4.6\\times10^{19}\\ \\mathrm{m^{-3}}. \\]\nこれより高密度にすると（同じ電場でも）どんなに速い電子も逃走しない．非相対論の議論では $W_r$ が上がるだけで閾値は存在しないので，臨界密度の存在は相対論的な摩擦の下限による．"
+   }
+  ],
+  "idea": {
+   "tex": "非相対論では逃走エネルギーが $1/E$ に比例するだけだが，相対論では摩擦力に下限 $F(c)$ があり，$E<E_c\\propto n$ では逃走電子が全く生じない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ループ電圧",
+   "スピッツァー抵抗",
+   "逃走電子",
+   "臨界電場",
+   "トカマク"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-031",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 25,
+  "theme": "自由度 d の運動論から断熱指数を導く",
+  "topic": "自由度 d の運動論から断熱指数を導く",
+  "statement": {
+   "tex": "粒子が $d$ 次元の速度空間で運動する（たとえば強磁場中で磁力線方向だけに熱運動する場合は $d=1$ とみなせる）衝突の多い気体を考える．熱流束と粘性は無視し，分布は等方的とする．内部エネルギー密度は $\\frac d2nT$，圧力は $p=nT$ である．\n\\begin{enumerate}\n\\item エネルギーのモーメント方程式から運動エネルギー部分を引き，$\\frac d2n\\frac{dT}{dt}=-p\\nabla\\cdot\\boldsymbol u$ を得て，これから $\\frac{d}{dt}\\left(p\\rho^{-\\gamma}\\right)=0$ となる $\\gamma$ を $d$ で表せ（$\\rho=mn$）．\n\\item 一様に膨張する流れで $n(t)=n_0/(1+\\alpha t)$ のとき（$\\nabla\\cdot\\boldsymbol u=\\alpha/(1+\\alpha t)$），(1) の温度方程式を解いて $T(t)$ を求め，$p\\rho^{-\\gamma}$ が一定であることを確かめよ．\n\\item $d=1,2,3$ のそれぞれについて $\\gamma$ と音速 $c_s=\\sqrt{\\gamma p/\\rho}$ を $\\sqrt{T/m}$ の倍数で答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\gamma=1+\\dfrac2d$．　(2) $T=T_0(1+\\alpha t)^{-2/d}$．　(3) $d=1$：$\\gamma=3$，$c_s=\\sqrt3\\sqrt{T/m}$；$d=2$：$\\gamma=2$，$\\sqrt2\\sqrt{T/m}$；$d=3$：$\\gamma=5/3$，$\\sqrt{5/3}\\sqrt{T/m}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) エネルギー式 $\\partial_t\\left(\\frac d2nT+\\frac12mnu^2\\right)+\\nabla\\cdot\\left[\\left(\\frac d2nT+\\frac12mnu^2+p\\right)\\boldsymbol u\\right]=nq\\boldsymbol E\\cdot\\boldsymbol u$ から，$\\boldsymbol u\\cdot$（運動量の式）と連続の式で得られる $\\partial_t(\\frac12mnu^2)+\\nabla\\cdot(\\frac12mnu^2\\boldsymbol u)=-\\boldsymbol u\\cdot\\nabla p+nq\\boldsymbol E\\cdot\\boldsymbol u$ を引くと，$\\nabla\\cdot(p\\boldsymbol u)-\\boldsymbol u\\cdot\\nabla p=p\\nabla\\cdot\\boldsymbol u$ より\n\\[ \\frac d2n\\frac{dT}{dt}=-p\\nabla\\cdot\\boldsymbol u=nT\\frac{1}{n}\\frac{dn}{dt}. \\]\nよって $\\frac{d}{dt}\\ln T=\\frac2d\\frac{d}{dt}\\ln n$，$T\\propto n^{2/d}$，$p\\propto n^{1+2/d}$．すなわち $\\frac{d}{dt}(p\\rho^{-\\gamma})=0$，$\\gamma=1+\\frac2d=\\frac{d+2}{d}$．\n\n(2) $\\frac d2\\dot T=-T\\frac{\\alpha}{1+\\alpha t}$ を解いて $T=T_0(1+\\alpha t)^{-2/d}$．$p\\rho^{-\\gamma}\\propto nT\\,n^{-1-2/d}=Tn^{-2/d}\\propto(1+\\alpha t)^{-2/d}(1+\\alpha t)^{2/d}=$ 一定．\n\n(3) $c_s^2=\\gamma p/\\rho=\\gamma T/m$．$d=1$：$\\gamma=3$，$c_s=\\sqrt{3T/m}$（1次元圧縮では磁力線方向温度は $T_\\parallel\\propto n^2$）．$d=2$：$\\gamma=2$，$c_s=\\sqrt{2T/m}$（垂直2自由度）．$d=3$：$\\gamma=5/3$，$c_s=\\sqrt{5T/3m}$．"
+   }
+  ],
+  "idea": {
+   "tex": "断熱指数は速度空間の自由度だけで $\\gamma=1+2/d$ と決まり，磁化プラズマの1次元・2次元圧縮では $\\gamma=3,2$ になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "断熱方程式",
+   "モーメント方程式",
+   "比熱比",
+   "自由度",
+   "プラズマ流体"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-032",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 30,
+  "theme": "Zピンチ平衡とベネット関係・ビリアル定理",
+  "topic": "Zピンチ平衡とベネット関係・ビリアル定理",
+  "statement": {
+   "tex": "半径 $a$ の円柱プラズマに $z$ 方向の電流が放物型分布\n\\[ J_z(r)=J_0\\left(1-\\frac{r^2}{a^2}\\right)\\ (r<a),\\qquad J_z=0\\ (r>a) \\]\nで流れ，全電流は $I$ である．静的な理想MHD平衡 $dp/dr=-J_zB_\\theta$，$p(a)=0$ を考える．\n\\begin{enumerate}\n\\item $J_0$，$B_\\theta(r)$，$p(r)$ を $I,a$ で表し，$B_\\theta$ が最大となる半径と軸上の圧力 $p(0)$ を求めよ．\n\\item 単位長さあたりの $\\int p\\,dA$ を計算し，結果が $\\mu_0I^2/(8\\pi)$ となることを確かめよ（ベネット関係）．単位長さあたりの粒子数（電子数）$N=1.0\\times10^{20}\\ \\mathrm{m^{-1}}$，$I=1.0\\ \\mathrm{MA}$，$T_e=T_i=T$ のとき $T$ を求めよ．\n\\item 「自分自身の電流だけでプラズマを閉じ込めることはできない」というビリアル定理と，この平衡が矛盾しない理由を，遠方の磁場 $B_\\theta\\propto1/r$ に着目して説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $J_0=\\dfrac{2I}{\\pi a^2}$，$B_\\theta=\\dfrac{\\mu_0Ir(2a^2-r^2)}{2\\pi a^4}$（$r<a$），$\\dfrac{\\mu_0I}{2\\pi r}$（$r>a$）；$p=\\dfrac{\\mu_0I^2(a^2-r^2)^2(5a^2-2r^2)}{12\\pi^2a^8}$；最大は $r=\\sqrt{2/3}\\,a$，$p(0)=\\dfrac{5\\mu_0I^2}{12\\pi^2a^2}$．　(2) $T=\\mu_0I^2/(16\\pi N)\\approx1.6\\ \\mathrm{keV}$．　(3) 解説参照（外部の磁場の面積分が無限遠で消えない）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $I=\\int_0^aJ_0(1-r^2/a^2)2\\pi r\\,dr=\\frac{\\pi a^2J_0}{2}$ より $J_0=\\frac{2I}{\\pi a^2}$．$I(r)=\\int_0^r J_z2\\pi r'dr'=\\frac{Ir^2(2a^2-r^2)}{a^4}$，$B_\\theta=\\frac{\\mu_0I(r)}{2\\pi r}=\\frac{\\mu_0Ir(2a^2-r^2)}{2\\pi a^4}$（$r=a$ で $\\mu_0I/2\\pi a$ に連続）．$dB_\\theta/dr=0$ から $2a^2-3r^2=0$，$r=\\sqrt{2/3}\\,a$，$B_{\\max}=\\frac{2\\sqrt6\\,\\mu_0I}{9\\pi a}$．\n$p(r)=\\int_r^aJ_zB_\\theta dr'$ を計算すると\n\\[ p(r)=\\frac{\\mu_0I^2(a^2-r^2)^2(5a^2-2r^2)}{12\\pi^2a^8},\\qquad p(0)=\\frac{5\\mu_0I^2}{12\\pi^2a^2}. \\]\n\n(2) $\\int_0^ap\\,2\\pi r\\,dr=\\frac{\\mu_0I^2}{8\\pi}$（実際に積分して確認できる）．一般に $\\frac{d}{dr}\\left(r^2p\\right)$ と力のつり合いを組み合わせると $\\int p\\,dA=\\frac{\\mu_0I^2}{8\\pi}$ が分布によらず成り立つ．$\\int p\\,dA=N(T_e+T_i)=2NT$ なので\n\\[ T=\\frac{\\mu_0I^2}{16\\pi N}=\\frac{4\\pi\\times10^{-7}\\cdot10^{12}}{16\\pi\\cdot10^{20}}\\ \\mathrm J=2.5\\times10^{-16}\\ \\mathrm J\\approx1.6\\ \\mathrm{keV}. \\]\n\n(3) ビリアル定理は，体積 $V$ 内で $\\int(3p+B^2/2\\mu_0)dV$ が境界面上の面積分（磁気応力と圧力）に等しいことを述べ，場が遠方で十分速く（$B\\sim r^{-2}$ 以上）減衰して面積分が消えるなら正値の左辺は 0 になり得ず，孤立した平衡は不可能となる．Zピンチでは外部の $B_\\theta=\\mu_0I/2\\pi r$ が $1/r$ でしか減衰せず，半径 $r$，長さ $\\ell$ の円柱面での磁気応力の面積分は $\\sim\\frac{B_\\theta^2}{2\\mu_0}\\cdot2\\pi r\\ell\\cdot r\\propto$ 一定 となって消えない．さらに無限に長い電流は遠方の帰還電流（外部導体）なしには実現しない．つまりこの平衡は無限遠の場・帰還電流という「外部」に支えられており，ビリアル定理と矛盾しない．"
+   }
+  ],
+  "idea": {
+   "tex": "Zピンチの圧力と電流の関係 $\\int p\\,dA=\\mu_0I^2/8\\pi$ は分布によらない（ベネット関係）．ビリアル定理の矛盾は $1/r$ で減衰する外部磁場の面積分で解消される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Zピンチ",
+   "MHD平衡",
+   "ベネット関係",
+   "ビリアル定理",
+   "アンペールの法則"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-033",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 25,
+  "theme": "分極ドリフトとアルフベン波のエネルギー分配",
+  "topic": "分極ドリフトとアルフベン波のエネルギー分配",
+  "statement": {
+   "tex": "一様磁場 $\\boldsymbol{B}_0=B_0\\hat{\\boldsymbol z}$ 中の冷たい完全電離プラズマ（質量密度 $\\rho$，イオン質量 $m_i$，イオンサイクロトロン角振動数 $\\Omega_i$）を考える．角振動数 $\\omega\\ll\\Omega_i$ の磁場に垂直な電場 $\\boldsymbol E_\\perp e^{-i\\omega t}$ に対し，プラズマの垂直応答はイオンの分極ドリフト $\\boldsymbol v_p=\\dfrac{1}{\\Omega_i B_0}\\dfrac{d\\boldsymbol E_\\perp}{dt}$ による電流だけで決まるとする（$\\boldsymbol E\\times\\boldsymbol B$ ドリフトは電子・イオンで等しく電流を生まない）．真空の誘電率を $\\varepsilon_0$，透磁率を $\\mu_0$，$v_A=B_0/\\sqrt{\\mu_0\\rho}$，$c=1/\\sqrt{\\mu_0\\varepsilon_0}$ とする．\n\\begin{enumerate}\n\\item 垂直方向の電気伝導度 $\\sigma_\\perp$ と，変位電流も含めた有効比誘電率 $\\varepsilon_\\perp$ を $\\omega,\\rho,B_0,\\varepsilon_0$ などで表せ．\n\\item $\\boldsymbol k\\parallel\\boldsymbol B_0$ に伝わる横波の分散関係を求め，位相速度を $v_A$ と $c$ で表せ．$v_A\\to\\infty$（極めて希薄・強磁場）の極限で何が起こるか述べよ．\n\\item この波について，周期平均した (i) イオンの運動エネルギー密度（流速は $\\boldsymbol E\\times\\boldsymbol B$ ドリフト），(ii) 電場エネルギー密度，(iii) 摂動磁場のエネルギー密度 を電場振幅 $E$ で表し，(iii) が (i) と (ii) の和に厳密に等しいことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\sigma_\\perp=-i\\omega\\rho/B_0^2$，$\\varepsilon_\\perp=1+c^2/v_A^2$．\n(2) $\\omega^2/k^2=v_A^2/(1+v_A^2/c^2)$．$v_A\\to\\infty$ で位相速度は $c$ に近づき，通常の光波に移行する．\n(3) $\\langle u_K\\rangle=\\rho E^2/(4B_0^2)$，$\\langle u_E\\rangle=\\varepsilon_0E^2/4$，$\\langle u_B\\rangle=\\dfrac{E^2}{4\\mu_0}\\left(\\dfrac1{v_A^2}+\\dfrac1{c^2}\\right)=\\langle u_K\\rangle+\\langle u_E\\rangle$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Omega_i=eB_0/m_i$ なので，イオン数密度 $n$ の分極電流は\n\\[ \\boldsymbol J=ne\\boldsymbol v_p=\\frac{nm_i}{B_0^2}\\frac{d\\boldsymbol E_\\perp}{dt}=-i\\omega\\frac{\\rho}{B_0^2}\\boldsymbol E_\\perp . \\]\nよって $\\sigma_\\perp=-i\\omega\\rho/B_0^2$．アンペールの法則の右辺 $\\boldsymbol J-i\\omega\\varepsilon_0\\boldsymbol E=-i\\omega\\varepsilon_0\\varepsilon_\\perp\\boldsymbol E$ と書くと\n\\[ \\varepsilon_\\perp=1+\\frac{i\\sigma_\\perp}{\\omega\\varepsilon_0}=1+\\frac{\\rho}{\\varepsilon_0B_0^2}=1+\\frac{c^2}{v_A^2}. \\]\n(2) 横波 $\\boldsymbol k\\parallel \\boldsymbol B_0$, $\\boldsymbol E\\perp\\boldsymbol k$ に対し，マクスウェル方程式から $k^2c^2=\\omega^2\\varepsilon_\\perp$．よって\n\\[ \\frac{\\omega^2}{k^2}=\\frac{c^2}{1+c^2/v_A^2}=\\frac{v_A^2}{1+v_A^2/c^2}. \\]\n$v_A\\ll c$ では $\\omega=kv_A$（アルフベン波），$v_A\\to\\infty$ では媒質の分極が無視でき $\\omega/k\\to c$ となり真空中の光に連続的につながる．\n(3) 実振幅 $E$ の振動場で周期平均すると $\\langle\\cos^2\\rangle=1/2$．\n(i) 流速 $|\\boldsymbol v|=E/B_0$ より $\\langle u_K\\rangle=\\frac12\\rho\\frac{E^2}{B_0^2}\\cdot\\frac12=\\frac{\\rho E^2}{4B_0^2}$．\n(ii) $\\langle u_E\\rangle=\\varepsilon_0E^2/4$．\n(iii) ファラデー則から $B_1=kE/\\omega$，$\\langle u_B\\rangle=\\frac{k^2E^2}{4\\mu_0\\omega^2}$．(2) より $k^2/\\omega^2=1/v_A^2+1/c^2$ なので\n\\[ \\langle u_B\\rangle=\\frac{E^2}{4\\mu_0}\\left(\\frac{\\mu_0\\rho}{B_0^2}+\\mu_0\\varepsilon_0\\right)=\\frac{\\rho E^2}{4B_0^2}+\\frac{\\varepsilon_0E^2}{4}=\\langle u_K\\rangle+\\langle u_E\\rangle. \\]\nMHD 極限で知られる「運動エネルギーと磁場エネルギーの等分配」は，電場エネルギーを運動エネルギー側に加えた形で厳密に成り立つ．"
+   }
+  ],
+  "idea": {
+   "tex": "分極ドリフト電流を誘電率とみなすとアルフベン波は光波と連続につながり，磁気エネルギー＝運動エネルギー＋電場エネルギーの厳密な等分配が出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "分極ドリフト",
+   "アルフベン波",
+   "誘電率",
+   "エネルギー等分配",
+   "冷たいプラズマ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-034",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 30,
+  "theme": "共鳴層のトンネル吸収の上限",
+  "topic": "共鳴層のトンネル吸収の上限",
+  "statement": {
+   "tex": "磁化プラズマ中を伝わる異常波が，カットオフと上限混成共鳴が近接した層を通過する．共鳴を原点とした座標 $x$ で，波の電場 $E(x)$ は近似的に\n\\[ \\frac{d^2E}{dx^2}+k_0^2\\Bigl(1+\\frac{\\Delta}{x}\\Bigr)E=0\\qquad(k_0,\\Delta>0) \\]\nに従う（共鳴 $x=0$ では弱い衝突により因果律に従う側へ分岐を選ぶ）．\n\\begin{enumerate}\n\\item 伝搬領域と減衰（エバネッセント）領域を求めよ．WKB 近似で，減衰領域を通る振幅の透過因子 $\\exp(-\\int|k|dx)$ を計算し，$\\eta=k_0\\Delta$ で表せ．\n\\item この方程式の厳密解から，電力透過率は入射方向によらず $T=e^{-\\pi\\eta}$，カットオフ側から入射したときの電力反射率は $R=(1-e^{-\\pi\\eta})^2$，共鳴側から入射したときは $R=0$ であることが知られている．各場合の吸収率 $A$ を求め，カットオフ側から入射したときの吸収率の最大値と，それを与える $\\eta$ を求めよ．\n\\item 周波数 140 GHz の波でカットオフ側から入射する場合，(2) の最大吸収を実現するカットオフ・共鳴間距離 $\\Delta$ を求めよ．実際の装置で $\\Delta$ が数 cm 程度であるとき，この入射方法は加熱に有効か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $x<-\\Delta$ と $x>0$ が伝搬，$-\\Delta<x<0$ が減衰．透過因子 $e^{-\\pi\\eta/2}$（電力 $e^{-\\pi\\eta}$）\n(2) カットオフ側：$A=e^{-\\pi\\eta}(1-e^{-\\pi\\eta})$，共鳴側：$A=1-e^{-\\pi\\eta}$．カットオフ側の最大は $A=1/4$（$\\eta=\\ln2/\\pi$）\n(3) $\\Delta=\\ln2/(\\pi k_0)\\approx7.5\\times10^{-5}$ m（約0.075 mm）．数cmでは $\\eta\\sim10^3$ で $T\\approx0$，ほぼ全反射し吸収されないので無効"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 局所波数は $k^2=k_0^2(1+\\Delta/x)$．$x>0$ で $k^2>k_0^2$，$x<-\\Delta$ で $0<k^2<k_0^2$ は伝搬，$-\\Delta<x<0$ で $k^2<0$ は減衰．$x=-\\Delta$ がカットオフ，$x=0$ が共鳴．減衰領域で\n\\[ \\int_{-\\Delta}^{0}|k|dx=k_0\\int_{-\\Delta}^0\\sqrt{-1-\\frac{\\Delta}{x}}\\,dx . \\]\n$x=-\\Delta u$ とおくと $=k_0\\Delta\\int_0^1\\sqrt{\\frac1u-1}\\,du=k_0\\Delta\\cdot\\frac{\\pi}{2}$（$u=\\sin^2\\phi$ で $\\int_0^{\\pi/2}2\\cos^2\\phi\\,d\\phi=\\pi/2$）．振幅透過因子は $e^{-\\pi\\eta/2}$，電力では $e^{-\\pi\\eta}$ で，厳密解の結果と一致する．\n(2) $\\tau=e^{-\\pi\\eta}$ とおく．カットオフ側：$A=1-R-T=1-(1-\\tau)^2-\\tau=\\tau-\\tau^2=\\tau(1-\\tau)$．共鳴側：$A=1-\\tau$．$\\tau(1-\\tau)$ は $\\tau=1/2$ で最大 $1/4$．よって $\\eta=\\ln2/\\pi\\approx0.22$ で最大吸収 25%．\n(3) $k_0=2\\pi f/c=2\\pi\\times1.4\\times10^{11}/3\\times10^8=2.93\\times10^3\\ \\mathrm{m^{-1}}$．$\\Delta=\\ln2/(\\pi k_0)=0.693/(9.21\\times10^3)\\approx7.5\\times10^{-5}$ m．$\\Delta=3$ cm なら $\\eta=k_0\\Delta\\approx88$，$\\tau=e^{-276}\\approx0$ で，$R\\approx1$，$A\\approx0$．カットオフ側からの入射では波はカットオフでほぼ完全に反射され，加熱に使えない．共鳴側（強磁場側）から入射すれば $A=1-\\tau\\approx1$ で効率よく吸収される．"
+   }
+  ],
+  "idea": {
+   "tex": "WKBの減衰積分がバッデン問題の厳密な透過率を再現し，カットオフ側入射では吸収率がτ(1−τ)で上限25%になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "バッデン問題",
+   "トンネル効果",
+   "上限混成共鳴",
+   "WKB",
+   "異常波"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-035",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 30,
+  "theme": "温かい二流体の静電波の2分枝",
+  "topic": "温かい二流体の静電波の2分枝",
+  "statement": {
+   "tex": "電子（質量 $m_e$，温度 $T_e$，比熱比 $\\gamma_e$）とイオン（質量 $m_i$，電荷 $+e$，温度 $T_i$，比熱比 $\\gamma_i$）からなる一様プラズマ（数密度 $n_0$）の縦波を，両者を断熱流体として扱って考える．摂動は $\\exp(-i\\omega t+ikx)$ とする．\n\\begin{enumerate}\n\\item 連続の式・運動方程式・状態方程式 $p_sn_s^{-\\gamma_s}=$一定・ポアソン方程式を線形化し，分散関係が\n\\[ 1=\\frac{\\omega_{pe}^2}{\\omega^2-k^2a_e^2}+\\frac{\\omega_{pi}^2}{\\omega^2-k^2a_i^2},\\qquad a_s^2=\\frac{\\gamma_sT_s}{m_s} \\]\nとなることを示せ．\n\\item 長波長 $k\\to0$ での2つの分枝の $\\omega^2$ を $k^2$ の1次まで求めよ．とくに低周波分枝の位相速度を，電子質量を無視せずに正確に表せ．\n\\item 短波長 $k\\to\\infty$ で低周波分枝の位相速度はどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 導出（解説参照）\n(2) 高周波：$\\omega^2\\simeq\\omega_{pe}^2+\\omega_{pi}^2+k^2\\dfrac{m_i a_e^2+m_e a_i^2}{m_e+m_i}$；低周波：$\\omega^2\\simeq k^2\\dfrac{\\gamma_eT_e+\\gamma_iT_i}{m_e+m_i}$\n(3) $\\omega/k\\to\\min(a_e,a_i)$（通常は $a_i=\\sqrt{\\gamma_iT_i/m_i}$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 種 $s$（電荷 $q_s$）について $-i\\omega n_1+ikn_0v_1=0$，$-i\\omega m_sn_0v_1=q_sn_0E_1-ikp_1$，$p_1=\\gamma_sp_0n_1/n_0=\\gamma_sT_sn_1$．連続の式から $v_1=\\omega n_1/(kn_0)$ を運動方程式に代入すると $n_1\\bigl(-i m_s\\omega^2/k+ik\\gamma_sT_s\\bigr)=q_sn_0E_1$，すなわち $n_{s1}=\\dfrac{ikq_sn_0}{m_s(\\omega^2-k^2a_s^2)}E_1$．ポアソン方程式 $ik\\varepsilon_0E_1=\\sum_sq_sn_{s1}$ に代入すると\n\\[ ik\\varepsilon_0E_1=\\sum_s\\frac{ikq_s^2n_0}{m_s(\\omega^2-k^2a_s^2)}E_1\\Rightarrow 1=\\sum_s\\frac{\\omega_{ps}^2}{\\omega^2-k^2a_s^2}. \\]\n(2) $W=\\omega^2$ として $(W-k^2a_e^2)(W-k^2a_i^2)-\\omega_{pe}^2(W-k^2a_i^2)-\\omega_{pi}^2(W-k^2a_e^2)=0$．$k=0$ で $W=0$ と $W=\\omega_{pe}^2+\\omega_{pi}^2$．低周波分枝は $W=O(k^2)$ として $W^2$ 項を落とすと\n\\[ W\\simeq k^2\\frac{\\omega_{pe}^2a_i^2+\\omega_{pi}^2a_e^2}{\\omega_{pe}^2+\\omega_{pi}^2}=k^2\\frac{a_i^2/m_e+a_e^2/m_i}{1/m_e+1/m_i}=k^2\\frac{\\gamma_iT_i+\\gamma_eT_e}{m_e+m_i}. \\]\n根の和が $k^2(a_e^2+a_i^2)+\\omega_{pe}^2+\\omega_{pi}^2$ なので高周波分枝は $W\\simeq\\omega_{pe}^2+\\omega_{pi}^2+k^2\\Bigl(a_e^2+a_i^2-\\frac{\\gamma_eT_e+\\gamma_iT_i}{M}\\Bigr)=\\omega_{pe}^2+\\omega_{pi}^2+k^2\\frac{m_ia_e^2+m_ea_i^2}{M}$（$M=m_e+m_i$）．$m_e\\ll m_i$ ではボーム・グロス $\\omega^2=\\omega_{pe}^2+k^2\\gamma_eT_e/m_e$ に戻る．低周波分枝の位相速度は全質量 $m_e+m_i$ に対する「全圧力」の音速で，電子とイオンが一体として振動することを表す．\n(3) $k\\to\\infty$ では $W/k^2$ が $(W/k^2-a_e^2)(W/k^2-a_i^2)=0$ の根に近づき，低い分枝は $\\omega/k\\to\\min(a_e,a_i)$．通常 $a_i<a_e$ なのでイオン熱速度に近づく（遮蔽が効かなくなりイオンのプラズマ振動的な振る舞いへ移行する）．"
+   }
+  ],
+  "idea": {
+   "tex": "二流体分散式は ω² の2次式で，長波長の低周波分枝は全質量・全圧力の音速，短波長では遅い方の熱速度に漸近する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ボーム・グロス",
+   "イオン音波",
+   "二流体モデル",
+   "分散関係",
+   "断熱指数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-036",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 30,
+  "theme": "対称二流不安定性とブネマン不安定性",
+  "topic": "対称二流不安定性とブネマン不安定性",
+  "statement": {
+   "tex": "冷たいプラズマの縦波（$\\exp(-i\\omega t+ikx)$，$k>0$）を考える．\n\\begin{enumerate}\n\\item 静止したイオン背景のもとで，電子が密度 $n/2$ ずつ速度 $+V$ と $-V$ の2つのビームに分かれている（全電子のプラズマ周波数 $\\omega_p$）．分散関係を求め，不安定となる $k$ の範囲，最大成長率とそれを与える $kV$ を求めよ．\n\\item 静止した電子（$\\omega_{pe}$）の中を，冷たいイオン（$\\omega_{pi}$）が速度 $V$ で流れる場合の分散関係 $1=\\omega_{pe}^2/\\omega^2+\\omega_{pi}^2/(\\omega-kV)^2$ を，電子の静止系とイオンの静止系とで比較し，イオン静止系で $kV\\simeq\\omega_{pe}$ 付近の根を $|\\omega|\\ll\\omega_{pe}$ として求めよ．最大成長率を $m_e/m_i$ で表せ．\n\\item 水素プラズマで (2) の最大成長率と (1) の最大成長率の比を求めよ（ともに $\\omega_p=\\omega_{pe}$ とする）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega^2=k^2V^2+\\tfrac{\\omega_p^2}{2}\\pm\\tfrac{\\omega_p}{\\sqrt2}\\sqrt{\\tfrac{\\omega_p^2}{2}+4k^2V^2}$；不安定 $kV<\\omega_p$，最大成長率 $\\gamma=\\omega_p/(2\\sqrt2)$（$kV=\\sqrt{3/8}\\,\\omega_p$）\n(2) イオン静止系で $\\omega'\\simeq\\bigl(\\tfrac{m_e}{2m_i}\\bigr)^{1/3}\\omega_{pe}e^{2\\pi i/3}$，$\\gamma_{\\max}\\simeq\\tfrac{\\sqrt3}{2}\\bigl(\\tfrac{m_e}{2m_i}\\bigr)^{1/3}\\omega_{pe}$\n(3) 約0.16"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $1=\\frac{\\omega_b^2}{(\\omega-kV)^2}+\\frac{\\omega_b^2}{(\\omega+kV)^2}$，$\\omega_b^2=\\omega_p^2/2$．通分して $W=\\omega^2$，$x=k^2V^2$ とすると $(W-x)^2=2\\omega_b^2(W+x)$，すなわち $W=x+\\omega_b^2\\pm\\omega_b\\sqrt{\\omega_b^2+4x}$．負号の根が負になるのは $(x+\\omega_b^2)^2<\\omega_b^2(\\omega_b^2+4x)\\iff x<2\\omega_b^2=\\omega_p^2$，つまり $kV<\\omega_p$．$-W$ の最大：$\\frac{d}{dx}(x+\\omega_b^2-\\omega_b\\sqrt{\\omega_b^2+4x})=1-\\frac{2\\omega_b}{\\sqrt{\\omega_b^2+4x}}=0\\Rightarrow x=\\frac34\\omega_b^2$．このとき $W=-\\omega_b^2/4$，$\\gamma=\\omega_b/2=\\omega_p/(2\\sqrt2)\\approx0.354\\omega_p$，$kV=\\sqrt{3/8}\\,\\omega_p$．\n(2) イオン静止系では電子が $-V$ で流れ，$1=\\omega_{pi}^2/\\omega'^2+\\omega_{pe}^2/(\\omega'+kV)^2$（$\\omega'=\\omega-kV$）で同じ形（ドップラーずれのみ）．$kV=\\omega_{pe}$ とし $|\\omega'|\\ll\\omega_{pe}$ で $\\frac{\\omega_{pe}^2}{(\\omega_{pe}+\\omega')^2}\\simeq1-\\frac{2\\omega'}{\\omega_{pe}}$．これより $\\frac{\\omega_{pi}^2}{\\omega'^2}=\\frac{2\\omega'}{\\omega_{pe}}$，$\\omega'^3=\\frac{\\omega_{pi}^2\\omega_{pe}}{2}=\\frac{m_e}{2m_i}\\omega_{pe}^3$．3つの立方根 $(\\frac{m_e}{2m_i})^{1/3}\\omega_{pe}\\times\\{1,e^{\\pm2\\pi i/3}\\}$ のうち $e^{2\\pi i/3}$ のものが成長し，$\\gamma=\\frac{\\sqrt3}{2}\\bigl(\\frac{m_e}{2m_i}\\bigr)^{1/3}\\omega_{pe}$，実部 $-\\frac12(\\frac{m_e}{2m_i})^{1/3}\\omega_{pe}$（イオン静止系で，電子の流れの向きに伝わる）．電子静止系の式とはガリレイ変換 $\\omega=\\omega'+kV$ で移り合い，成長率は同じ．\n(3) $m_e/m_i=1/1836$：$(1/3672)^{1/3}=0.0648$，$\\gamma_{(2)}=0.0561\\omega_{pe}$．比 $0.0561/0.354=0.159\\approx0.16$．イオンが重いため成長は遅いが，質量比の $1/3$ 乗でしか小さくならない．"
+   }
+  ],
+  "idea": {
+   "tex": "対称二流では最大成長率が ω_p/(2√2)，電子–イオン間のブネマン型では (m_e/2m_i)^{1/3} 則になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "二流不安定性",
+   "ブネマン不安定性",
+   "冷たいプラズマ",
+   "分散関係",
+   "成長率"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-037",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 30,
+  "theme": "電流線まわりの環状プラズマの反磁性電流",
+  "topic": "電流線まわりの環状プラズマの反磁性電流",
+  "statement": {
+   "tex": "半径の無視できる直線導線（$z$ 軸）を電流 $I$ が流れ，その周りの環状領域 $a<r<b$ に等温でない水素プラズマが静止平衡にある．圧力 $p(r)$ は $r=a,b$ で $0$ になる．プラズマ電流による磁場の変化は小さいとして，磁場は $B_\\varphi=\\mu_0I/(2\\pi r)$ で近似してよい．\n\\begin{enumerate}\n\\item 力のつり合い $\\boldsymbol J\\times\\boldsymbol B=\\nabla p$ から，プラズマ中の電流密度 $J_z(r)$ を求めよ．\n\\item プラズマを流れる全電流 $I_p$ が圧力分布の形によらず\n\\[ I_p=\\frac{4\\pi\\mathcal P}{\\mu_0I},\\qquad \\mathcal P=\\int p\\,dA \\]\nとなることを示せ．$I_p$ は $I$ と同じ向きか逆向きか．\n\\item $I=1\\,\\mathrm{MA}$，単位長さあたりのイオン数 $10^{19}\\,\\mathrm{m^{-1}}$，$T_e=T_i=1\\,\\mathrm{keV}$ のとき $I_p$ を求め，近似の妥当性を評価せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $J_z=-\\dfrac{p'(r)}{B_\\varphi}=-\\dfrac{2\\pi r\\,p'(r)}{\\mu_0I}$．　(2) 証明（解説参照）；同じ向き．　(3) $I_p\\approx3.2\\times10^4\\,\\mathrm{A}$，$I_p/I\\approx0.03$ で近似は妥当．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol J=J_z\\hat{\\boldsymbol z}$ とすると $\\boldsymbol J\\times\\boldsymbol B=J_zB_\\varphi\\hat{\\boldsymbol z}\\times\\hat{\\boldsymbol\\varphi}=-J_zB_\\varphi\\hat{\\boldsymbol r}$．これが $p'(r)\\hat{\\boldsymbol r}$ に等しいので\n\\[ J_z=-\\frac{p'}{B_\\varphi}=-\\frac{2\\pi r\\,p'}{\\mu_0I}. \\]\n（反磁性電流 $\\boldsymbol B\\times\\nabla p/B^2$ と同じ．）\n\n(2)\n\\[ I_p=\\int_a^bJ_z2\\pi r\\,dr=-\\frac{4\\pi^2}{\\mu_0I}\\int_a^br^2p'\\,dr=-\\frac{4\\pi^2}{\\mu_0I}\\left([r^2p]_a^b-2\\int_a^brp\\,dr\\right)=\\frac{4\\pi}{\\mu_0I}\\int_a^bp\\,2\\pi r\\,dr. \\]\n境界で $p=0$ を使った．分布の形によらず $\\mathcal P$ だけで決まる．$\\mathcal P>0$ なので $I_p$ は $I$ と同符号で同じ向き（圧力が増加する内側 $p'>0$ では $J_z<0$，減少する外側 $p'<0$ では $J_z>0$ だが，被積分関数 $r^2p'$ の重みで外側が勝ち，正味は正になる）．物理的には，平行電流が引き合う力で圧力を支える $z$ ピンチと同じ構造である．\n\n(3) $\\mathcal P=N(T_e+T_i)=10^{19}\\times2\\times1.602\\times10^{-16}\\,\\mathrm{J/m}=3.2\\times10^3\\,\\mathrm{J/m}$．\n\\[ I_p=\\frac{4\\pi\\times3.2\\times10^3}{4\\pi\\times10^{-7}\\times10^6}=3.2\\times10^4\\,\\mathrm{A}. \\]\n$I_p/I\\approx3\\%$ なので磁場の補正は小さく，$B_\\varphi\\simeq\\mu_0I/2\\pi r$ とした近似は妥当．"
+   }
+  ],
+  "idea": {
+   "tex": "反磁性電流の総量は圧力分布の形によらず全圧力（線密度×温度）だけで決まる，ベネット関係に類似した積分則．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "反磁性電流",
+   "MHD平衡",
+   "zピンチ",
+   "ベネット関係",
+   "部分積分"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-038",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 30,
+  "theme": "磁化電流と∇Bドリフト電流による反磁性電流",
+  "topic": "磁化電流と∇Bドリフト電流による反磁性電流",
+  "statement": {
+   "tex": "磁場 $\\boldsymbol B=B(x)\\hat{\\boldsymbol z}$ が $x$ 方向にゆっくり変化し，圧力 $p(x)$（垂直方向，全粒子種の和）も $x$ だけに依存する無衝突の静止平衡プラズマを考える．各粒子は案内中心のまわりを旋回し，磁気モーメント $\\mu=W_\\perp/B$ をもつ．流体としての垂直電流は $\\boldsymbol J_\\perp=\\boldsymbol B\\times\\nabla p/B^2$ で与えられる．これを粒子の描像から再現する．\n\\begin{enumerate}\n\\item 旋回運動による単位体積あたりの磁化 $\\boldsymbol M$ を $p$ と $B$ で表せ．\n\\item 磁化電流 $\\nabla\\times\\boldsymbol M$ を求めよ．$B$ が一様なら流体の結果と一致するが，$B'\\ne0$ では一致しないことを示せ．\n\\item 案内中心の $\\nabla B$ ドリフトによる電流を加えると，$B'$ に比例する項がちょうど打ち消し合い，流体の結果 $J_y=p'/B$ に一致することを示せ．このとき案内中心の流れ（ドリフト電流）が存在するのに，一様磁場の場合と同じ全電流になる理由を一言で述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\boldsymbol M=-\\dfrac{p}{B}\\hat{\\boldsymbol z}$．　(2) $(\\nabla\\times\\boldsymbol M)_y=\\dfrac{p'}{B}-\\dfrac{pB'}{B^2}$．　(3) $\\nabla B$ ドリフト電流 $J_y=pB'/B^2$ を加えて $p'/B$．全電流は力のつり合い $\\boldsymbol J\\times\\boldsymbol B=\\nabla p$ だけで決まるため．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 旋回する荷電粒子の磁気モーメントは電荷によらず $-\\mu\\hat{\\boldsymbol b}$（反磁性）．単位体積で和をとると $\\sum n_s\\langle W_\\perp\\rangle_s/B=p/B$（$\\langle W_\\perp\\rangle=T_\\perp$，$p=\\sum n_sT_{\\perp s}$）．よって $\\boldsymbol M=-(p/B)\\hat{\\boldsymbol z}$．\n\n(2) $\\nabla\\times(M_z\\hat{\\boldsymbol z})=-\\partial_xM_z\\hat{\\boldsymbol y}$ なので\n\\[ (\\nabla\\times\\boldsymbol M)_y=\\frac{d}{dx}\\frac{p}{B}=\\frac{p'}{B}-\\frac{pB'}{B^2}. \\]\n流体の結果 $\\boldsymbol B\\times\\nabla p/B^2=B\\hat{\\boldsymbol z}\\times p'\\hat{\\boldsymbol x}/B^2=(p'/B)\\hat{\\boldsymbol y}$ と比べると，$B'\\ne0$ では $-pB'/B^2$ だけ足りない．\n\n(3) $\\nabla B$ ドリフト：$\\boldsymbol v_{\\nabla B}=\\dfrac{W_\\perp}{q_sB}\\dfrac{\\boldsymbol B\\times\\nabla B}{B^2}=\\dfrac{W_\\perp B'}{q_sB^2}\\hat{\\boldsymbol y}$．電流は $\\sum n_sq_s\\langle\\boldsymbol v_{\\nabla B}\\rangle=\\dfrac{pB'}{B^2}\\hat{\\boldsymbol y}$（電荷が打ち消し，正負とも同じ向きの電流）．合計\n\\[ J_y=\\frac{p'}{B}-\\frac{pB'}{B^2}+\\frac{pB'}{B^2}=\\frac{p'}{B}. \\]\n磁力線は直線なので曲率ドリフトは無い．全電流は運動の詳細ではなく，力のつり合い $\\boldsymbol J\\times\\boldsymbol B=\\nabla p$ という巨視的条件だけで決まり，磁化電流と案内中心電流への分け方が $B'$ に依存して変わるだけである．"
+   }
+  ],
+  "idea": {
+   "tex": "流体の反磁性電流は，磁化電流と案内中心ドリフト電流の和として粒子描像から再現され，∇B の寄与は両者で相殺する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "反磁性電流",
+   "磁化電流",
+   "∇Bドリフト",
+   "案内中心",
+   "磁気モーメント"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-039",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 30,
+  "theme": "一般化オームの法則の各項の大きさと比",
+  "topic": "一般化オームの法則の各項の大きさと比",
+  "statement": {
+   "tex": "一般化オームの法則\n\\[ \\boldsymbol E+\\boldsymbol V\\times\\boldsymbol B=\\eta\\boldsymbol j+\\frac{\\boldsymbol j\\times\\boldsymbol B-\\nabla p_e}{ne}+\\frac{m_e}{ne^2}\\frac{\\partial\\boldsymbol j}{\\partial t} \\]\nの各項を，次の水素プラズマで評価する：$T_e=T_i=1\\,\\mathrm{keV}$，$n=5\\times10^{19}\\,\\mathrm{m^{-3}}$，密度勾配の長さ $L=0.2\\,\\mathrm m$（$|\\nabla p_e|=nT_e/L$），トロイダル磁場 $2\\,\\mathrm T$，ポロイダル磁場 $0.2\\,\\mathrm T$，時間スケール $1\\,\\mathrm s$．抵抗率は $\\eta=5.2\\times10^{-5}\\ln\\Lambda/T_e[\\mathrm{eV}]^{3/2}\\,\\Omega\\,\\mathrm m$，$\\ln\\Lambda=17$ とする．$\\boldsymbol V=0$．\n\\begin{enumerate}\n\\item 電流 $j=10^6\\,\\mathrm{A/m^2}$ がトロイダル方向を向くとき，抵抗項・ホール項・電子圧力項・電子慣性項の大きさを求めよ．\n\\item ホール項と抵抗項の比が $\\omega_{ce}/\\nu_{ei}$（$\\omega_{ce}=eB_\\perp/m_e$，$\\nu_{ei}=ne^2\\eta/m_e$）に等しいことを示し，値を求めよ．\n\\item 代わりに電流が磁場に垂直で $\\boldsymbol j\\times\\boldsymbol B=\\nabla p$（$p=p_e+p_i$）を満たすとき，ホール項と電子圧力項の和がイオン圧力勾配の項 $\\nabla p_i/(ne)$ に等しくなることを示し，その大きさと必要な $j_\\perp$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 抵抗項 $\\approx0.028\\,\\mathrm{V/m}$，ホール項 $\\approx2.5\\times10^4\\,\\mathrm{V/m}$，電子圧力項 $5\\times10^3\\,\\mathrm{V/m}$，慣性項 $\\approx7\\times10^{-7}\\,\\mathrm{V/m}$．　(2) 比 $\\approx8.9\\times10^5$．　(3) $(\\boldsymbol j\\times\\boldsymbol B-\\nabla p_e)/ne=\\nabla p_i/ne$，大きさ $5\\times10^3\\,\\mathrm{V/m}$，$j_\\perp\\approx4\\times10^4\\,\\mathrm{A/m^2}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\eta=5.2\\times10^{-5}\\times17/1000^{3/2}=2.8\\times10^{-8}\\,\\Omega\\,\\mathrm m$，$\\eta j=0.028\\,\\mathrm{V/m}$．\nホール項：トロイダル電流はトロイダル磁場と平行なのでポロイダル磁場だけが効き，$jB_\\theta/(ne)=10^6\\times0.2/(5\\times10^{19}\\times1.602\\times10^{-19})=2.5\\times10^4\\,\\mathrm{V/m}$．\n電子圧力項：$T_e/(eL)=1000\\,\\mathrm V/0.2\\,\\mathrm m=5\\times10^3\\,\\mathrm{V/m}$．\n慣性項：$m_ej/(ne^2\\tau)=9.11\\times10^{-31}\\times10^6/(5\\times10^{19}\\times(1.602\\times10^{-19})^2\\times1)=7.1\\times10^{-7}\\,\\mathrm{V/m}$．\n\n(2) $\\dfrac{jB_\\perp/(ne)}{\\eta j}=\\dfrac{B_\\perp}{ne\\eta}=\\dfrac{eB_\\perp/m_e}{ne^2\\eta/m_e}=\\dfrac{\\omega_{ce}}{\\nu_{ei}}$．$\\nu_{ei}=ne^2\\eta/m_e=3.9\\times10^4\\,\\mathrm{s^{-1}}$，$\\omega_{ce}=3.5\\times10^{10}\\,\\mathrm{s^{-1}}$ で比 $8.9\\times10^5$．電子が衝突までに約 $10^5$ 回旋回するので，垂直方向の電子運動は抵抗ではなくホール効果に支配される．\n\n(3) $\\boldsymbol j\\times\\boldsymbol B=\\nabla p_e+\\nabla p_i$ を代入すると $(\\boldsymbol j\\times\\boldsymbol B-\\nabla p_e)/(ne)=\\nabla p_i/(ne)$．大きさは $T_i/(eL)=5\\times10^3\\,\\mathrm{V/m}$．必要な垂直電流は $j_\\perp=|\\nabla p|/B=2nT/(LB)$，$B=\\sqrt{2^2+0.2^2}=2.01\\,\\mathrm T$ で $j_\\perp=4.0\\times10^4\\,\\mathrm{A/m^2}$．このとき $\\eta j_\\perp\\approx1\\times10^{-3}\\,\\mathrm{V/m}$，慣性項 $\\approx3\\times10^{-8}\\,\\mathrm{V/m}$ とさらに小さい．大きなホール項と電子圧力項が部分的に打ち消し，残りはイオン圧力の項だけになる（静止平衡ではこれが $\\boldsymbol E$ と釣り合う）．"
+   }
+  ],
+  "idea": {
+   "tex": "ホール項と抵抗項の比は ω_ce/ν_ei（ホールパラメータ）であり，力のつり合いがあるとホール項と電子圧力項の和はイオン圧力項に帰着する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "一般化オームの法則",
+   "ホール効果",
+   "ホールパラメータ",
+   "スピッツァー抵抗",
+   "オーダー評価"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-040",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 25,
+  "theme": "θピンチのベータ上限と磁束拘束",
+  "topic": "θピンチのベータ上限と磁束拘束",
+  "statement": {
+   "tex": "半径 $a$ の円柱プラズマが軸方向磁場 $\\boldsymbol{B}=B(r)\\hat{\\boldsymbol{z}}$ のみによって静的 MHD 平衡 $\\nabla p=\\boldsymbol{j}\\times\\boldsymbol{B}$ にある（θピンチ）．$p(a)=0$ で，プラズマ外 $r>a$ の磁場は一様な $B_a$ とする．断面平均を $\\langle X\\rangle=\\dfrac{2}{a^2}\\displaystyle\\int_0^a X\\,r\\,dr$，ベータ値を $\\beta=2\\mu_0\\langle p\\rangle/B_a^2$ と定義する．\n\\begin{enumerate}\n\\item 磁場分布の形によらず $\\beta=1-\\langle B^2\\rangle/B_a^2$ が成り立つことを示せ．\n\\item プラズマ内部（$r<a$）を貫く軸方向全磁束が $\\Phi=\\kappa\\,\\pi a^2B_a$（$0<\\kappa<1$ は与えられた定数）に固定されているとき，あらゆる分布 $B(r)$ について $\\beta$ の上限を $\\kappa$ で表し，上限を与える分布を述べよ．\n\\item $B(r)=B_0+(B_a-B_0)\\,r^2/a^2$ 型の分布で磁束が (2) の値をとるとき，$B_0$，$\\beta$，方位角電流密度 $j_\\theta(r)$ を $\\kappa$ で表せ（$B_0\\ge 0$ となる $\\kappa$ の範囲で考える）．また $\\kappa=3/4$ のときの $\\beta$ を (2) の上限と比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $\\beta\\le 1-\\kappa^2$．等号は $B=\\kappa B_a$ 一様（圧力一様で境界に表面電流）．　(3) $B_0=(2\\kappa-1)B_a$（$1/2\\le\\kappa<1$），$\\beta=\\frac{2}{3}(1-\\kappa)(1+2\\kappa)$，$j_\\theta=-\\dfrac{4(1-\\kappa)B_a r}{\\mu_0a^2}$．$\\kappa=3/4$ で $\\beta=5/12\\approx0.417$，上限 $7/16\\approx0.438$ より小さい．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mu_0\\boldsymbol{j}=\\nabla\\times\\boldsymbol{B}$ より $j_\\theta=-\\mu_0^{-1}dB/dr$，よって $(\\boldsymbol{j}\\times\\boldsymbol{B})_r=j_\\theta B=-\\frac{d}{dr}\\frac{B^2}{2\\mu_0}$．平衡式は\n\\[ \\frac{d}{dr}\\left(p+\\frac{B^2}{2\\mu_0}\\right)=0 . \\]\n全圧力は $r=a$ で連続なので $p+B^2/2\\mu_0=B_a^2/2\\mu_0$．断面平均をとると $\\langle p\\rangle=(B_a^2-\\langle B^2\\rangle)/2\\mu_0$，すなわち $\\beta=1-\\langle B^2\\rangle/B_a^2$．\n\n(2) $\\Phi=\\int_0^a 2\\pi rB\\,dr=\\pi a^2\\langle B\\rangle$ より $\\langle B\\rangle=\\kappa B_a$．$\\langle(B-\\langle B\\rangle)^2\\rangle\\ge0$ から $\\langle B^2\\rangle\\ge\\langle B\\rangle^2=\\kappa^2B_a^2$，よって $\\beta\\le1-\\kappa^2$．等号は $B$ が一様 $\\kappa B_a$ のとき．このとき内部圧力は一様 $p=(1-\\kappa^2)B_a^2/2\\mu_0$ で，$r=a$ で $0$ に跳ぶので電流は境界の表面電流に集中する（鋭い境界のプラズマ）．\n\n(3) $s=r^2/a^2$ とおくと $\\langle X\\rangle=\\int_0^1X\\,ds$．$B=B_0+\\Delta\\,s$，$\\Delta=B_a-B_0$．\n$\\langle B\\rangle=B_0+\\Delta/2=\\kappa B_a$ より $B_0=(2\\kappa-1)B_a$，$\\Delta=2(1-\\kappa)B_a$．$B_0\\ge0$ には $\\kappa\\ge1/2$．\n\\[ \\langle B^2\\rangle=B_0^2+B_0\\Delta+\\frac{\\Delta^2}{3}=B_a^2\\left[(2\\kappa-1)^2+2(2\\kappa-1)(1-\\kappa)+\\frac{4(1-\\kappa)^2}{3}\\right] \\]\nから\n\\[ \\beta=1-\\frac{\\langle B^2\\rangle}{B_a^2}=\\frac{2}{3}(1-\\kappa)(1+2\\kappa). \\]\n電流は $j_\\theta=-\\mu_0^{-1}dB/dr=-\\dfrac{2\\Delta r}{\\mu_0a^2}=-\\dfrac{4(1-\\kappa)B_ar}{\\mu_0a^2}$（反磁性電流，外側ほど強い）．\n$\\kappa=3/4$ では $\\beta=\\frac{2}{3}\\cdot\\frac14\\cdot\\frac52=\\frac{5}{12}$，上限は $1-\\frac{9}{16}=\\frac{7}{16}$．分布が一様からずれる分だけ $\\langle B^2\\rangle$ が増え，$\\beta$ は上限より小さくなる．"
+   }
+  ],
+  "idea": {
+   "tex": "θピンチでは全圧力一定から β は ⟨B²⟩ だけで決まり，磁束を固定すると Cauchy–Schwarz 不等式で β の上限 1−κ² が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "θピンチ",
+   "MHD平衡",
+   "ベータ値",
+   "磁束保存",
+   "不等式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-041",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 25,
+  "theme": "zピンチの電流分布と圧力の尖り",
+  "topic": "zピンチの電流分布と圧力の尖り",
+  "statement": {
+   "tex": "軸方向磁場をもたない円柱プラズマ（z ピンチ）が静的 MHD 平衡にあり，電流密度が\n\\[ j_z(r)=j_0\\left[1-\\left(\\frac{r}{a}\\right)^n\\right]\\quad(0\\le r\\le a,\\ n>0) \\]\nで与えられる．$p(a)=0$，断面平均を $\\langle p\\rangle=\\frac{2}{a^2}\\int_0^a p\\,r\\,dr$ とする．\n\\begin{enumerate}\n\\item 方位角磁場 $B_\\theta(r)$ を求めよ．\n\\item 中心圧力 $p(0)$ を $n$ の関数として求めよ．$n=1$ の値も書け．\n\\item 尖り度 $p(0)/\\langle p\\rangle$ を $n$ で表し，$n\\to\\infty$ と $n\\to0$ の極限値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $B_\\theta=\\mu_0j_0\\left[\\dfrac r2-\\dfrac{r^{n+1}}{(n+2)a^n}\\right]$．　(2) $p(0)=\\dfrac{\\mu_0j_0^2a^2\\,n^2(n+3)}{4(n+1)(n+2)^2}$，$n=1$ で $\\mu_0j_0^2a^2/18$．　(3) $p(0)/\\langle p\\rangle=\\dfrac{2(n+3)}{n+1}$；$n\\to\\infty$ で $2$，$n\\to0$ で $6$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) アンペールの法則 $\\frac1r\\frac{d}{dr}(rB_\\theta)=\\mu_0j_z$ を積分（$rB_\\theta\\to0$ at $r=0$）：\n\\[ rB_\\theta=\\mu_0j_0\\left[\\frac{r^2}{2}-\\frac{r^{n+2}}{(n+2)a^n}\\right]. \\]\n(2) 平衡式 $dp/dr=-j_zB_\\theta$ と $p(a)=0$ から $p(0)=\\int_0^a j_zB_\\theta\\,dr$．$\\rho=r/a$ として\n\\[ p(0)=\\mu_0j_0^2a^2\\int_0^1(1-\\rho^n)\\left[\\frac\\rho2-\\frac{\\rho^{n+1}}{n+2}\\right]d\\rho\n=\\mu_0j_0^2a^2\\left[\\frac14-\\frac{1}{2(n+2)}-\\frac{1}{(n+2)^2}+\\frac{1}{(n+2)(2n+2)}\\right] \\]\nこれを整理して $p(0)=\\dfrac{\\mu_0j_0^2a^2n^2(n+3)}{4(n+1)(n+2)^2}$．$n=1$ では $\\frac{1\\cdot4}{4\\cdot2\\cdot9}=\\frac1{18}$．\n\n(3) $\\langle p\\rangle$ は部分積分で求める：$\\int_0^a 2rp\\,dr=[r^2p]_0^a-\\int_0^a r^2p'\\,dr=\\int_0^a r^2j_zB_\\theta\\,dr$．$r^2j_zB_\\theta=\\frac{1}{2\\mu_0}\\frac{d}{dr}(rB_\\theta)^2$ を使えば\n\\[ \\langle p\\rangle=\\frac{(aB_\\theta(a))^2}{2\\mu_0a^2}=\\frac{\\mu_0I^2}{8\\pi^2a^2},\\qquad I=2\\pi\\int_0^a j_zr\\,dr=\\frac{\\pi j_0a^2n}{n+2}, \\]\nよって $\\langle p\\rangle=\\dfrac{\\mu_0j_0^2a^2n^2}{8(n+2)^2}$．したがって\n\\[ \\frac{p(0)}{\\langle p\\rangle}=\\frac{2(n+3)}{n+1}. \\]\n$n\\to\\infty$（一様電流）では $2$（放物型圧力 $p\\propto1-r^2/a^2$ の値）．$n\\to0$ では $j_z\\approx -j_0n\\ln(r/a)$ と軸付近に鋭く集中し，比は $6$ に近づく（圧力自体は $O(n^2)$ で小さくなるが，分布の形は軸に尖る）．"
+   }
+  ],
+  "idea": {
+   "tex": "zピンチの中心圧力は電流分布に依存するが，平均圧力は全電流だけで決まる（Bennett）ので，比 p(0)/⟨p⟩ が電流分布の尖り度を表す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "zピンチ",
+   "MHD平衡",
+   "Bennett関係",
+   "電流分布"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-042",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 30,
+  "theme": "無力磁場の曲率と磁場強度勾配",
+  "topic": "無力磁場の曲率と磁場強度勾配",
+  "statement": {
+   "tex": "磁力線方向の単位ベクトルを $\\boldsymbol b=\\boldsymbol B/B$，曲率ベクトルを $\\boldsymbol\\kappa=(\\boldsymbol b\\cdot\\nabla)\\boldsymbol b$，磁力線に垂直な勾配を $\\nabla_\\perp=\\nabla-\\boldsymbol b(\\boldsymbol b\\cdot\\nabla)$ とする．\n\\begin{enumerate}\n\\item 無力磁場（$\\boldsymbol j\\times\\boldsymbol B=\\boldsymbol 0$，$\\mu_0\\boldsymbol j=\\nabla\\times\\boldsymbol B$）では $\\nabla_\\perp\\ln B=\\boldsymbol\\kappa$ が成り立つことを示せ．これより $\\nabla B$ は磁力線の接触平面（$\\boldsymbol b$ と $\\boldsymbol\\kappa$ が張る平面）内にあることを結論せよ．\n\\item 圧力のある平衡 $\\nabla p=\\boldsymbol j\\times\\boldsymbol B$ では (1) の関係がどう修正されるか，$\\nabla_\\perp(p+B^2/2\\mu_0)$ を $\\boldsymbol\\kappa$ で表せ．\n\\item 円柱座標 $(r,\\theta,z)$ で $\\boldsymbol B=B_0\\bigl(0,\\ J_1(\\alpha r),\\ J_0(\\alpha r)\\bigr)$（$J_\\nu$ はベッセル関数，$\\alpha$ は定数）とする．$\\nabla\\times\\boldsymbol B=\\alpha\\boldsymbol B$ を確かめ，半径 $r$ の磁力線の曲率ベクトル $\\boldsymbol\\kappa$ と $\\partial_r\\ln B$ を具体的に計算して (1) が成り立つことを確認せよ．また $B$ が $r$ について単調非増加であることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\nabla_\\perp\\ln B=\\boldsymbol\\kappa$（証明は解説参照），ゆえに $\\nabla B=B\\boldsymbol\\kappa+\\boldsymbol b(\\boldsymbol b\\cdot\\nabla B)$ は接触平面内．　(2) $\\nabla_\\perp\\left(p+\\dfrac{B^2}{2\\mu_0}\\right)=\\dfrac{B^2}{\\mu_0}\\boldsymbol\\kappa$．　(3) $\\boldsymbol\\kappa=-\\dfrac{J_1^2}{r(J_0^2+J_1^2)}\\hat{\\boldsymbol r}$，$\\partial_r\\ln B=-\\dfrac{J_1^2}{r(J_0^2+J_1^2)}$ で一致；右辺 $\\le0$ なので $B$ は単調非増加．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ベクトル恒等式 $(\\nabla\\times\\boldsymbol B)\\times\\boldsymbol B=(\\boldsymbol B\\cdot\\nabla)\\boldsymbol B-\\nabla(B^2/2)$．無力条件よりこれが $0$．\n\\[ (\\boldsymbol B\\cdot\\nabla)\\boldsymbol B=B(\\boldsymbol b\\cdot\\nabla)(B\\boldsymbol b)=B^2\\boldsymbol\\kappa+\\boldsymbol b\\,(\\boldsymbol b\\cdot\\nabla)\\tfrac{B^2}{2}. \\]\nよって $\\nabla(B^2/2)=B^2\\boldsymbol\\kappa+\\boldsymbol b(\\boldsymbol b\\cdot\\nabla)(B^2/2)$．$\\boldsymbol\\kappa\\perp\\boldsymbol b$（$|\\boldsymbol b|=1$ より）なので垂直成分をとって $B\\nabla_\\perp B=B^2\\boldsymbol\\kappa$，すなわち $\\nabla_\\perp\\ln B=\\boldsymbol\\kappa$．したがって $\\nabla B=B\\boldsymbol\\kappa+\\boldsymbol b(\\boldsymbol b\\cdot\\nabla B)$ は $\\boldsymbol b$ と $\\boldsymbol\\kappa$ の一次結合で，接触平面内にある．\n\n(2) $\\nabla p=\\boldsymbol j\\times\\boldsymbol B=\\mu_0^{-1}[(\\boldsymbol B\\cdot\\nabla)\\boldsymbol B-\\nabla(B^2/2)]$ の垂直成分をとると\n\\[ \\nabla_\\perp\\Bigl(p+\\frac{B^2}{2\\mu_0}\\Bigr)=\\frac{B^2}{\\mu_0}\\boldsymbol\\kappa . \\]\n磁気張力が全圧力の垂直勾配とつり合う．$p=0$ で (1) に戻る．\n\n(3) $B_r=0$，$B_\\theta=B_0J_1(\\alpha r)$，$B_z=B_0J_0(\\alpha r)$ は $r$ のみの関数．\n$(\\nabla\\times\\boldsymbol B)_r=0$，$(\\nabla\\times\\boldsymbol B)_\\theta=-\\partial_rB_z=-B_0\\alpha J_0'(\\alpha r)=B_0\\alpha J_1=\\alpha B_\\theta$，\n$(\\nabla\\times\\boldsymbol B)_z=\\frac1r\\partial_r(rB_\\theta)=B_0\\alpha J_0=\\alpha B_z$（$\\frac{d}{dx}(xJ_1)=xJ_0$ を使用）．よって $\\nabla\\times\\boldsymbol B=\\alpha\\boldsymbol B$ で $\\boldsymbol j\\parallel\\boldsymbol B$，無力場．\n磁力線は半径 $r$ の螺旋．$\\boldsymbol b=(0,b_\\theta,b_z)$ が $r$ だけの関数なので $(\\boldsymbol b\\cdot\\nabla)\\boldsymbol b=\\frac{b_\\theta}{r}\\partial_\\theta(b_\\theta\\hat{\\boldsymbol\\theta}+b_z\\hat{\\boldsymbol z})=-\\frac{b_\\theta^2}{r}\\hat{\\boldsymbol r}$．したがって\n\\[ \\boldsymbol\\kappa=-\\frac{J_1^2}{r(J_0^2+J_1^2)}\\hat{\\boldsymbol r}. \\]\n一方 $B^2=B_0^2(J_0^2+J_1^2)$，$x=\\alpha r$ で $J_0'=-J_1$，$J_1'=J_0-J_1/x$ より\n\\[ \\partial_r\\ln B=\\frac{\\alpha(J_0J_0'+J_1J_1')}{J_0^2+J_1^2}=\\frac{\\alpha(-J_0J_1+J_1J_0-J_1^2/x)}{J_0^2+J_1^2}=-\\frac{J_1^2}{r(J_0^2+J_1^2)}. \\]\n$\\nabla\\ln B$ は $\\hat{\\boldsymbol r}$ 方向のみで $\\boldsymbol b$ に垂直だから $\\nabla_\\perp\\ln B=\\partial_r\\ln B\\,\\hat{\\boldsymbol r}=\\boldsymbol\\kappa$ が確かに成立．右辺は $\\le0$ で，$J_1(\\alpha r)=0$ の点でのみ $0$．よって $B$ は軸上で最大，外向きに単調非増加．"
+   }
+  ],
+  "idea": {
+   "tex": "無力場では磁気圧勾配の垂直成分が磁気張力とつり合うので，∇_⊥ln B が曲率ベクトルに等しく，∇B は接触平面に入る．Lundquist場で具体的に検証できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "無力磁場",
+   "磁力線曲率",
+   "接触平面",
+   "Lundquist場",
+   "ベッセル関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-043",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 25,
+  "theme": "Bennett関係と半径によらない電流",
+  "topic": "Bennett関係と半径によらない電流",
+  "statement": {
+   "tex": "軸方向磁場のない z ピンチ（半径 $a$，$p(a)=0$，全電流 $I$）を考える．\n\\begin{enumerate}\n\\item 電流分布によらず断面平均圧力が $\\langle p\\rangle=\\dfrac{\\mu_0I^2}{8\\pi^2a^2}$ となることを示せ．ただし $\\langle p\\rangle=\\frac{2}{a^2}\\int_0^a p\\,r\\,dr$．\n\\item $p=nk_B(T_e+T_i)$ として，線密度 $N=\\int_0^a 2\\pi rn\\,dr$ と密度重み平均温度 $\\bar T=\\frac1N\\int_0^a2\\pi r\\,nT\\,dr$ を用いると $\\dfrac{\\mu_0I^2}{8\\pi}=Nk_B(\\bar T_e+\\bar T_i)$ となり，$a$ が現れないことを示せ．\n\\item 重水素プラズマで $n=n_0(1-r^2/a^2)$，$T_e=T_i=T_0(1-r^2/a^2)$，$n_0=1.0\\times10^{20}\\ \\mathrm{m^{-3}}$，$k_BT_0=5.0\\ \\mathrm{keV}$，$a=2.0\\ \\mathrm{cm}$ のとき，平衡に必要な電流 $I$ を求めよ．また，同じ電流・同じ線密度のまま分布の形を保って半径が $1.0\\ \\mathrm{cm}$ に圧縮された場合，$T_0$ はどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) 証明（解説参照）．　(3) $I\\approx3.66\\times10^4\\ \\mathrm{A}$（約 $37\\ \\mathrm{kA}$）；$N$ と $I$ が同じなら $\\bar T$ も同じなので $T_0=5.0\\ \\mathrm{keV}$ のまま（$n_0$ が4倍になる）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $dp/dr=-j_zB_\\theta$，$\\mu_0j_z=\\frac1r\\frac{d}{dr}(rB_\\theta)$ より\n\\[ r^2\\frac{dp}{dr}=-\\frac{1}{2\\mu_0}\\frac{d}{dr}(rB_\\theta)^2 . \\]\n$0$ から $a$ まで積分．左辺は部分積分で $[r^2p]_0^a-\\int_0^a2rp\\,dr=-a^2\\langle p\\rangle$（$p(a)=0$）．右辺は $-\\frac{(aB_a)^2}{2\\mu_0}$，$B_a=\\mu_0I/2\\pi a$．よって $\\langle p\\rangle=\\dfrac{B_a^2}{2\\mu_0}=\\dfrac{\\mu_0I^2}{8\\pi^2a^2}$．\n\n(2) $\\pi a^2\\langle p\\rangle=\\int_0^a2\\pi r\\,nk_B(T_e+T_i)dr=Nk_B(\\bar T_e+\\bar T_i)$．左辺に (1) を入れると $\\mu_0I^2/8\\pi=Nk_B(\\bar T_e+\\bar T_i)$．$a$ は消える．\n\n(3) $s=r^2/a^2$ とすると $\\langle p\\rangle=\\int_0^1 2n_0k_BT_0(1-s)^2ds=\\frac23n_0k_BT_0$．$k_BT_0=5.0\\times10^3\\times1.602\\times10^{-19}=8.01\\times10^{-16}\\ \\mathrm J$ より $\\langle p\\rangle=5.34\\times10^4\\ \\mathrm{Pa}$．\n\\[ I=\\sqrt{\\frac{8\\pi^2a^2\\langle p\\rangle}{\\mu_0}}=\\sqrt{\\frac{8\\pi^2(0.02)^2(5.34\\times10^4)}{4\\pi\\times10^{-7}}}\\approx3.66\\times10^4\\ \\mathrm A. \\]\n（検算：$N=\\pi a^2n_0/2=6.28\\times10^{16}\\ \\mathrm{m^{-1}}$，$\\bar T=\\frac{\\int(1-s)^2ds}{\\int(1-s)ds}T_0=\\frac23T_0$ で Bennett 関係からも同じ値．）\n圧縮後も $I$，$N$ が同じなら (2) より $\\bar T_e+\\bar T_i$ は不変．形が同じなら $\\bar T=\\frac23T_0$ なので $T_0=5.0\\ \\mathrm{keV}$ のまま．$N=\\pi a^2n_0/2$ 一定から $n_0$ は $4$ 倍の $4.0\\times10^{20}\\ \\mathrm{m^{-3}}$．"
+   }
+  ],
+  "idea": {
+   "tex": "zピンチの平均圧力は全電流のみで決まり，線密度×温度に書き直すと半径が消える（Bennett関係）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "zピンチ",
+   "Bennett関係",
+   "ビリアル",
+   "核融合プラズマ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-044",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 3,
+  "minutes": 35,
+  "theme": "磁化プラズマのホイッスラー波",
+  "topic": "磁化プラズマのホイッスラー波",
+  "statement": {
+   "tex": "一様な静磁場 $\\boldsymbol B_0=B_0\\hat z$ 中の冷たい電子プラズマ（電子密度 $n$，イオンは静止）を，$z$ 方向に伝わる円偏光波が進む．SI 単位で $\\omega_p^2=ne^2/(\\varepsilon_0m)$，$\\omega_B=eB_0/m$ とし，衝突は無視する．\n\\begin{enumerate}\\item 電子の回転と同じ向きに電場が回る円偏光について，屈折率の2乗が\n\\[ n^2=1-\\frac{\\omega_p^2}{\\omega(\\omega-\\omega_B)} \\]\nとなることを示せ．\n\\item $\\omega<\\omega_B$，$\\omega_p^2\\gg\\omega\\omega_B$ の領域では $n^2\\simeq\\omega_p^2/[\\omega(\\omega_B-\\omega)]$ と近似できる．群速度 $v_g$ が最大になる角周波数と，その最大値を求めよ．\n\\item 雷で発生した広帯域パルスがこの波（ホイッスラー波）として距離 $D$ だけ伝わる．$\\omega\\ll\\omega_B$ での到着時刻 $t(\\omega)$ を求め，観測される音（周波数）が時間とともに上がるか下がるかを答えよ．\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $\\omega=\\omega_B/4$ で最大，$v_{g,\\max}=\\dfrac{3\\sqrt3}{8}\\dfrac{c\\,\\omega_B}{\\omega_p}$．\n(3) $t(\\omega)\\simeq\\dfrac{D\\,\\omega_p}{2c\\sqrt{\\omega\\,\\omega_B}}$；高い周波数ほど早く着くので音は時間とともに下がる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 電子の運動方程式 $m\\dot{\\boldsymbol v}=-e(\\boldsymbol E+\\boldsymbol v\\times\\boldsymbol B_0)$．$v_\\pm=v_x\\pm iv_y$，$E_\\pm=E_x\\pm iE_y$，時間依存 $e^{-i\\omega t}$ とすると，$(\\boldsymbol v\\times\\hat z)_x\\pm i(\\boldsymbol v\\times\\hat z)_y=v_y\\mp iv_x=\\mp i v_\\pm$ より\n\\[ -i\\omega v_\\pm=-\\frac em E_\\pm\\pm i\\omega_Bv_\\pm\\ \\Rightarrow\\ v_\\pm=\\frac{-ieE_\\pm/m}{\\omega\\pm\\omega_B}. \\]\n電流 $J_\\pm=-nev_\\pm=\\sigma_\\pm E_\\pm$，$\\sigma_\\pm=\\dfrac{i\\varepsilon_0\\omega_p^2}{\\omega\\pm\\omega_B}$．有効誘電率 $\\varepsilon/\\varepsilon_0=1+i\\sigma/(\\varepsilon_0\\omega)=1-\\dfrac{\\omega_p^2}{\\omega(\\omega\\pm\\omega_B)}$．$\\boldsymbol B_0=B_0\\hat z$ 中で電子は $\\hat z$ まわりに反時計回りに回る．反時計回りに回る電場 $\\boldsymbol E\\propto(\\hat x+i\\hat y)e^{-i\\omega t}$ は $E_+=0$，$E_-\\ne0$ の成分なので，電子と同じ向きに回る偏光は下符号で $n^2=1-\\omega_p^2/[\\omega(\\omega-\\omega_B)]$．$\\omega<\\omega_B$ では $n^2>1$ で伝播する．\n(2) $k=\\dfrac{\\omega n}{c}=\\dfrac{\\omega_p}{c}\\sqrt{\\dfrac{\\omega}{\\omega_B-\\omega}}$．\n\\[ \\frac{dk}{d\\omega}=\\frac{\\omega_p}{c}\\cdot\\frac{\\omega_B}{2\\sqrt\\omega\\,(\\omega_B-\\omega)^{3/2}}. \\]\n$v_g$ 最大 $\\iff$ $f(\\omega)=\\sqrt\\omega(\\omega_B-\\omega)^{3/2}$ 最大．$\\ln f$ の微分 $\\frac1{2\\omega}-\\frac{3}{2(\\omega_B-\\omega)}=0$ より $\\omega=\\omega_B/4$．このとき $f=\\frac12\\sqrt{\\omega_B}\\cdot(\\frac34\\omega_B)^{3/2}=\\frac{3\\sqrt3}{16}\\omega_B^2$，$v_g=\\dfrac{2cf}{\\omega_p\\omega_B}=\\dfrac{3\\sqrt3}{8}\\dfrac{c\\omega_B}{\\omega_p}$．\n(3) $\\omega\\ll\\omega_B$ で $dk/d\\omega\\simeq\\dfrac{\\omega_p}{2c\\sqrt{\\omega\\omega_B}}$，到着時刻 $t=D\\,dk/d\\omega=\\dfrac{D\\omega_p}{2c\\sqrt{\\omega\\omega_B}}\\propto\\omega^{-1/2}$．高い周波数が先に届き，低い周波数が遅れて届くので，下降する口笛のような音になる．"
+   }
+  ],
+  "idea": {
+   "tex": "磁化プラズマ中の右回り円偏光はω<ω_Bで伝播し，その分散 t∝ω^{-1/2} が下降音のホイッスラーを生む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "プラズマ",
+   "サイクロトロン周波数",
+   "円偏光",
+   "群速度",
+   "ホイッスラー波"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-045",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 4,
+  "minutes": 35,
+  "theme": "ゲート付き2次元電子系のプラズモン",
+  "topic": "ゲート付き2次元電子系のプラズモン",
+  "statement": {
+   "tex": "面密度 $n$ の2次元電子ガス（電子の質量 $m$，電荷 $-e$）が平面 $z=0$ にある．$z>0$ は誘電率 $\\varepsilon_1$ の誘電体，$-h<z<0$ は誘電率 $\\varepsilon_2$ の誘電体で，$z=-h$ に接地された完全導体板（ゲート）がある．電子ガスの面電荷密度の小さな揺らぎ $\\delta\\sigma=a\\,e^{i(kx-\\omega t)}$（$k>0$）を考え，電子は古典的に運動し，磁場と圧力の効果は無視する．\n\\begin{enumerate}\n\\item 揺らぎが作る電位 $\\phi(x,z,t)$ を求めよ．\n\\item 電子の運動方程式と連続の式を線形化し，分散関係 $\\omega(k)$ を求めよ．\n\\item 長波長 $kh\\ll1$ と短波長 $kh\\gg1$ の極限で $\\omega(k)$ の振る舞いを答え，長波長での波の速さを求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $z>0$: $\\phi=Ae^{-kz}e^{i(kx-\\omega t)}$，$-h<z<0$: $\\phi=A\\dfrac{\\sinh k(z+h)}{\\sinh kh}e^{i(kx-\\omega t)}$，$A=\\dfrac{a}{k(\\varepsilon_1+\\varepsilon_2\\coth kh)}$．　(2) $\\omega^2=\\dfrac{ne^2k}{m(\\varepsilon_1+\\varepsilon_2\\coth kh)}$．　(3) $kh\\ll1$: $\\omega=k\\sqrt{\\dfrac{ne^2h}{m\\varepsilon_2}}$（音波的），$kh\\gg1$: $\\omega^2=\\dfrac{ne^2k}{m(\\varepsilon_1+\\varepsilon_2)}$（$\\propto\\sqrt k$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $z\\neq0$ でラプラス方程式．$e^{ikx}$ 依存性なので $\\partial_z^2\\phi=k^2\\phi$．$z\\to\\infty$ で有界，$z=-h$ で $\\phi=0$ より\n$z>0$: $\\phi=Ae^{-kz}$，$-h<z<0$: $\\phi=B\\sinh k(z+h)$（共通因子 $e^{i(kx-\\omega t)}$ を省略）．\n$z=0$ で電位連続：$A=B\\sinh kh$．電束の不連続：$-\\varepsilon_1\\partial_z\\phi|_{0^+}+\\varepsilon_2\\partial_z\\phi|_{0^-}=\\delta\\sigma$ より $\\varepsilon_1kA+\\varepsilon_2kB\\cosh kh=a$．よって\n\\[A=\\frac{a}{k(\\varepsilon_1+\\varepsilon_2\\coth kh)}.\\]\n\\item 速度 $v=v_0e^{i(kx-\\omega t)}$．連続の式 $\\partial_t\\delta\\sigma+\\partial_x(\\sigma_0v)=0$，$\\sigma_0=-ne$ より $-i\\omega a-ikne\\,v_0=0$，すなわち $a=-\\dfrac{kne}{\\omega}v_0$．\n運動方程式 $m\\partial_tv=-eE_x=-e(-ik\\phi(0))$：$-i\\omega mv_0=ikeA$．\n$A$ を代入：$-i\\omega mv_0=\\dfrac{ie}{\\varepsilon_1+\\varepsilon_2\\coth kh}\\left(-\\dfrac{kne}{\\omega}v_0\\right)$ より\n\\[\\omega^2=\\frac{ne^2k}{m(\\varepsilon_1+\\varepsilon_2\\coth kh)}.\\]\n\\item $kh\\ll1$：$\\coth kh\\simeq1/(kh)$ が支配的で $\\omega^2\\simeq\\dfrac{ne^2h}{m\\varepsilon_2}k^2$．線形分散（音響型プラズモン）で，速さ $v=\\sqrt{ne^2h/(m\\varepsilon_2)}$．ゲートが長距離のクーロン相互作用を遮蔽し，平行板コンデンサー（容量 $\\varepsilon_2/h$）の局所的な復元力に変わるため．\n$kh\\gg1$：$\\coth kh\\to1$，$\\omega^2=\\dfrac{ne^2k}{m(\\varepsilon_1+\\varepsilon_2)}$．ゲートのない2次元プラズモンの $\\omega\\propto\\sqrt k$ に戻る．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "金属ゲートが長波長のクーロン相互作用を遮蔽し，2次元プラズモンの $\\sqrt k$ 分散を線形（音響型）分散に変える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "2次元電子系",
+   "プラズモン",
+   "分散関係",
+   "ラプラス方程式",
+   "遮蔽"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-046",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 4,
+  "minutes": 35,
+  "theme": "Zピンチの電流：案内中心ドリフト＋磁化電流",
+  "topic": "Zピンチの電流：案内中心ドリフト＋磁化電流",
+  "statement": {
+   "tex": "無限に長い軸対称Zピンチ（半径 $a$）を考える．電流密度 $\\boldsymbol J=J(r)\\hat{\\boldsymbol z}$，磁場 $\\boldsymbol B=B_\\theta(r)\\hat{\\boldsymbol\\theta}$，等方圧力 $p(r)$（$p(a)=0$），流れなしの MHD 平衡とする．粒子描像では，電流は案内中心ドリフト電流\n\\[ \\boldsymbol J_{gc}=p\\,\\frac{\\boldsymbol B\\times\\nabla B}{B^3}+p\\,\\frac{\\boldsymbol B\\times\\boldsymbol\\kappa}{B^2}\\qquad(\\boldsymbol\\kappa=(\\hat{\\boldsymbol b}\\cdot\\nabla)\\hat{\\boldsymbol b}) \\]\n（$\\nabla B$ ドリフトと曲率ドリフトの和を全粒子種で足したもの）と，磁化電流 $\\boldsymbol J_M=\\nabla\\times\\boldsymbol M$，$\\boldsymbol M=-\\dfrac{p}{B}\\hat{\\boldsymbol b}$ の和で表される．\n\\begin{enumerate}\n\\item $J_{gc,z}$ と $J_{M,z}$ を $p,\\ B_\\theta$ とその導関数で表せ．\n\\item 一様電流 $J=J_0$ のとき $B_\\theta,\\ p$ を求め，$J_{gc}$ と $J_M$ をそれぞれ計算せよ．反磁性電流 $\\boldsymbol B\\times\\nabla p/B^2$ とも比較せよ．\n\\item $J=J_0(1-r^2/a^2)$ のとき，$r=a/2$ での $J_{gc,z}$ と $J_{M,z}$ を $J_0$ の有理数倍で求め，和が $J(a/2)$ に一致することを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $J_{gc,z}=p\\left(\\dfrac{1}{rB_\\theta}-\\dfrac{B_\\theta'}{B_\\theta^2}\\right)$，$J_{M,z}=-\\dfrac1r\\dfrac{d}{dr}\\!\\left(\\dfrac{rp}{B_\\theta}\\right)$．　(2) $B_\\theta=\\mu_0J_0r/2$，$p=\\mu_0J_0^2(a^2-r^2)/4$，$J_{gc}=0$，$J_M=J_0$（反磁性電流も $J_0$）．　(3) $J_{gc,z}=\\frac{27}{196}J_0$，$J_{M,z}=\\frac{30}{49}J_0$，和 $=\\frac34J_0=J(a/2)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $\\hat{\\boldsymbol b}=\\hat{\\boldsymbol\\theta}$，$\\boldsymbol\\kappa=-\\hat{\\boldsymbol r}/r$，$\\nabla B=B_\\theta'\\hat{\\boldsymbol r}$，$\\hat{\\boldsymbol\\theta}\\times\\hat{\\boldsymbol r}=-\\hat{\\boldsymbol z}$．よって\n$\\boldsymbol B\\times\\nabla B/B^3=-\\frac{B_\\theta'}{B_\\theta^2}\\hat{\\boldsymbol z}$，$\\boldsymbol B\\times\\boldsymbol\\kappa/B^2=\\frac{1}{rB_\\theta}\\hat{\\boldsymbol z}$，$J_{gc,z}=p\\big(\\frac{1}{rB_\\theta}-\\frac{B_\\theta'}{B_\\theta^2}\\big)$．\n$M_\\theta=-p/B_\\theta$ で $(\\nabla\\times\\boldsymbol M)_z=\\frac1r\\frac{d}{dr}(rM_\\theta)=-\\frac1r\\frac{d}{dr}\\frac{rp}{B_\\theta}$．\n（一般に和は $J_{gc,z}+J_{M,z}=-p'/B_\\theta$ となり，平衡式 $p'=-JB_\\theta$ から $J$ に一致する．実際 $-\\frac1r(\\frac{rp}{B})'=-\\frac{p'}{B}-\\frac{p}{rB}+\\frac{pB'}{B^2}$．）\n\\textbf{(2)} アンペール則 $\\frac1r(rB_\\theta)'=\\mu_0J_0$ より $B_\\theta=\\mu_0J_0r/2$．$p'=-J_0B_\\theta=-\\mu_0J_0^2r/2$，$p(a)=0$ で $p=\\mu_0J_0^2(a^2-r^2)/4$．$B_\\theta'=B_\\theta/r$ なので $\\frac{1}{rB}-\\frac{B'}{B^2}=0$，すなわち $J_{gc}=0$：$\\nabla B$ ドリフトと曲率ドリフトが打ち消す．$rp/B_\\theta=J_0(a^2-r^2)/2$ より $J_M=-\\frac1r\\cdot(-J_0r)=J_0$．全電流が磁化電流で担われる．反磁性電流 $-p'/B_\\theta=J_0$ は $J_{gc}+J_M$ に等しく，「流体のドリフト電流」は粒子の案内中心の運動ではなくラーマー運動の重ね合わせ（磁化）として実現している．\n\\textbf{(3)} $I(r)=\\pi J_0(r^2-\\frac{r^4}{2a^2})$，$B_\\theta=\\frac{\\mu_0J_0r(2a^2-r^2)}{4a^2}$．$p=-\\int_r^a(-JB_\\theta)dr$ を計算して $p=\\frac{\\mu_0J_0^2}{48a^4}(5a^6-12a^4r^2+9a^2r^4-2r^6)$．$r=a/2$ で $B_\\theta=\\frac{7}{32}\\mu_0J_0a$，$B_\\theta'=\\frac{\\mu_0J_0(2a^2-3r^2)}{4a^2}=\\frac{5}{16}\\mu_0J_0$，$p(a/2)=\\frac{\\mu_0J_0^2a^2}{48}\\big(5-3+\\frac{9}{16}-\\frac{2}{64}\\big)=\\frac{\\mu_0J_0^2a^2}{48}\\cdot\\frac{81}{32}$．\n$J_{gc}=p\\big(\\frac{1}{rB}-\\frac{B'}{B^2}\\big)=\\frac{81\\mu_0J_0^2a^2}{1536}\\Big(\\frac{64}{7\\mu_0J_0a^2}-\\frac{5/16}{(49/1024)\\mu_0J_0a^2}\\Big)=\\frac{81J_0}{1536}\\cdot\\frac{64\\cdot7-320}{49}=\\frac{81J_0}{1536}\\cdot\\frac{128}{49}=\\frac{27}{196}J_0$．\n$J_M=J-J_{gc}=\\frac34J_0-\\frac{27}{196}J_0=\\frac{120}{196}J_0=\\frac{30}{49}J_0$（$-\\frac1r(rp/B)'$ を直接微分しても同じ値になる）．"
+   }
+  ],
+  "idea": {
+   "tex": "MHDの J は粒子描像では案内中心ドリフト電流と磁化電流の和で，一様電流Zピンチでは∇Bドリフトと曲率ドリフトが厳密に打ち消し合い，電流はすべて磁化電流になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Zピンチ",
+   "磁化電流",
+   "ドリフト電流",
+   "MHD平衡",
+   "案内中心"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-047",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 4,
+  "minutes": 30,
+  "theme": "Zピンチのソーセージ(m=0)安定性",
+  "topic": "Zピンチのソーセージ(m=0)安定性",
+  "statement": {
+   "tex": "$B_z=0$ の直線Zピンチ（半径 $a$）の $m=0$ 摂動を考える．平衡は $p'=-JB_\\theta$，$\\frac1r(rB_\\theta)'=\\mu_0J$ を満たす．エネルギー原理（Kadomtsev）によれば，すべての $0<r<a$ で\n\\[ -\\frac{r\\,p'}{p}<\\frac{4\\gamma}{2+\\gamma\\beta},\\qquad\\beta=\\frac{2\\mu_0p}{B_\\theta^2} \\]\nが成り立つことが $m=0$ 安定の必要十分条件である（$\\gamma$ は比熱比）．\n\\begin{enumerate}\n\\item 非圧縮の極限 $\\gamma\\to\\infty$ で，安定条件を $B_\\theta$ だけを用いた条件に書き換え，さらに「半径 $r$ 内部の平均電流密度 $\\bar J(r)$」と $J(r)$ の大小関係として解釈せよ．\n\\item $J=J_0(1+\\alpha r^2/a^2)$（$\\alpha\\ge-1$）について，非圧縮極限で安定となる $\\alpha$ の範囲を求めよ．\n\\item 一様電流 $J=J_0$ の場合，有限の $\\gamma$ に対しては $0<r<a$ のすべての点で安定条件が破れることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{d}{dr}\\Big(\\dfrac{B_\\theta}{r}\\Big)<0$，すなわち $J(r)<\\bar J(r)$（電流が中心に集中していること）．　(2) $-1\\le\\alpha<0$（$\\alpha=0$ は限界安定）．　(3) $s=r^2/a^2$ として 右辺$-$左辺 $=-\\dfrac{2s^2}{(1-s)[\\gamma(1-s)+s]}<0$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $\\gamma\\to\\infty$ で右辺は $4/\\beta=\\frac{2B_\\theta^2}{\\mu_0p}$．条件は $-p'<\\frac{2B_\\theta^2}{\\mu_0r}$．平衡式 $-p'=JB_\\theta=\\frac{B_\\theta}{\\mu_0r}(rB_\\theta)'$ を代入すると $(rB_\\theta)'<2B_\\theta$，すなわち $rB_\\theta'<B_\\theta$，$\\frac{d}{dr}(B_\\theta/r)<0$．$B_\\theta/r=\\frac{\\mu_0I(r)}{2\\pi r^2}=\\frac{\\mu_0}{2}\\bar J(r)$ なので条件は $\\bar J'(r)<0$．$\\bar J=\\frac{2}{r^2}\\int_0^rJr'dr'$ より $\\bar J'=\\frac{2}{r}(J-\\bar J)$，よって $J(r)<\\bar J(r)$：各半径で局所の電流密度が内側の平均より小さい（中心集中した）分布なら安定，中空電流なら不安定．\n\\textbf{(2)} $\\bar J=J_0(1+\\alpha r^2/2a^2)$，$J-\\bar J=J_0\\alpha r^2/2a^2$．安定には $\\alpha<0$．$J\\ge0$ の要請と合わせて $-1\\le\\alpha<0$．$\\alpha=0$（一様）は $d(B_\\theta/r)/dr=0$ で限界安定．\n\\textbf{(3)} $B_\\theta=\\mu_0J_0r/2$，$p=\\mu_0J_0^2(a^2-r^2)/4$ より $-rp'/p=\\frac{2s}{1-s}$，$\\beta=\\frac{2(1-s)}{s}$．右辺 $=\\frac{4\\gamma}{2+2\\gamma(1-s)/s}=\\frac{2\\gamma s}{s+\\gamma(1-s)}$．差は\n\\[ \\frac{2\\gamma s}{s+\\gamma(1-s)}-\\frac{2s}{1-s}=\\frac{2s[\\gamma(1-s)-s-\\gamma(1-s)]}{(1-s)[s+\\gamma(1-s)]}=-\\frac{2s^2}{(1-s)[\\gamma(1-s)+s]}<0. \\]\nしたがって一様電流Zピンチは非圧縮では限界安定だが，有限の $\\gamma$ では全半径で不安定になる（圧縮を許すと δW がさらに下がる）．"
+   }
+  ],
+  "idea": {
+   "tex": "m=0安定条件は非圧縮極限で「局所電流密度が内側平均より小さい」という幾何学的条件に帰着し，一様電流は非圧縮で限界安定・圧縮性を入れると不安定になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) -1<=α<0\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Zピンチ",
+   "ソーセージ不安定性",
+   "エネルギー原理",
+   "Kadomtsev条件",
+   "MHD安定性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-048",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 4,
+  "minutes": 40,
+  "theme": "同種粒子衝突による垂直熱拡散",
+  "topic": "同種粒子衝突による垂直熱拡散",
+  "statement": {
+   "tex": "一様磁場 $B\\hat{\\boldsymbol z}$ 中で，同じ質量 $m$・電荷 $q$ の2粒子の衝突を考える．粒子1は速度 $V\\hat{\\boldsymbol x}$（磁場に垂直），粒子2は静止している．衝突は短時間で，衝突中の磁場の影響は無視する．衝突後，粒子1の速度が $x$ 軸となす角を $\\theta$（実験室系，$0\\le\\theta\\le\\pi/2$）とし，運動はすべて $xy$ 面内とする．$\\omega_c=qB/m$，$E=\\frac12mV^2$．\n\\begin{enumerate}\n\\item 衝突後の速度と各粒子のエネルギー $E_1',E_2'$ を求めよ．案内中心変位を用いて「エネルギー双極子」$\\boldsymbol D\\equiv E_1'\\Delta\\boldsymbol r_{g1}+E_2'\\Delta\\boldsymbol r_{g2}$ の大きさを $E,V,\\omega_c,\\theta$ で表し，$|\\boldsymbol D|$ を最大にする $\\sin^2\\theta$ を求めよ．\n\\item クーロン衝突では $\\tan\\theta=b_0/b$，$b_0=\\dfrac{q^2}{2\\pi\\varepsilon_0mV^2}$（$b$ は衝突パラメータ）．熱拡散率の目安を $\\chi\\equiv nV\\displaystyle\\int_0^{b_{\\max}}\\frac{|\\boldsymbol D|^2}{E^2}2\\pi b\\,db$ と定義する（$n$ は標的密度）．$b_{\\max}=\\Lambda b_0$，$\\Lambda\\gg1$ として $\\chi$ を $\\ln\\Lambda$ の主要項まで求めよ．\n\\item 温度の等しい重水素プラズマでイオンと電子の $\\chi$ の比を見積もれ（$V^2=2T/m$ とし，$\\ln\\Lambda$ の差は無視．$m_D/m_e=3672$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\boldsymbol v_1'=V\\cos\\theta(\\cos\\theta,\\sin\\theta)$，$\\boldsymbol v_2'=V\\sin\\theta(\\sin\\theta,-\\cos\\theta)$，$E_1'=E\\cos^2\\theta$，$E_2'=E\\sin^2\\theta$；$|\\boldsymbol D|=\\dfrac{EV}{\\omega_c}\\sin\\theta\\,|\\cos2\\theta|$，最大は $\\sin^2\\theta=1/6$．　(2) $\\chi\\approx\\dfrac{2\\pi nb_0^2V^3\\ln\\Lambda}{\\omega_c^2}=\\dfrac{nq^4\\ln\\Lambda}{2\\pi\\varepsilon_0^2m^2V\\omega_c^2}$．　(3) $\\chi_i/\\chi_e=\\sqrt{m_D/m_e}\\approx61$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} 等質量弾性衝突では衝突後の速度は直交し，運動量保存 $\\boldsymbol v_1'+\\boldsymbol v_2'=V\\hat{\\boldsymbol x}$．$|\\boldsymbol v_1'|=V\\cos\\theta$ で上の式を得る．$E_1'=E\\cos^2\\theta$，$E_2'=E\\sin^2\\theta$．\n$\\Delta\\boldsymbol r_{gj}=\\frac{m\\Delta\\boldsymbol v_j\\times\\boldsymbol B}{qB^2}$，$\\Delta\\boldsymbol v_2=-\\Delta\\boldsymbol v_1$ なので $\\Delta\\boldsymbol r_{g2}=-\\Delta\\boldsymbol r_{g1}$（粒子拡散なし）．$|\\Delta\\boldsymbol v_1|=|\\boldsymbol v_1'-V\\hat{\\boldsymbol x}|=V\\sin\\theta$ より $|\\Delta\\boldsymbol r_{g1}|=V\\sin\\theta/\\omega_c$．$\\boldsymbol D=(E_1'-E_2')\\Delta\\boldsymbol r_{g1}$，$|\\boldsymbol D|=E\\cos2\\theta\\cdot V\\sin\\theta/\\omega_c$．$f=\\sin\\theta(1-2\\sin^2\\theta)$ の極値 $f'\\propto1-6\\sin^2\\theta=0$ より $\\sin^2\\theta=1/6$（最大値 $f=\\frac{2}{3\\sqrt6}\\approx0.272$）．エネルギーの等しい分配（$\\theta=\\pi/4$）ではエネルギーは運ばれない．\n\\textbf{(2)} $\\sin^2\\theta=\\frac{b_0^2}{b^2+b_0^2}$，$\\cos2\\theta=\\frac{b^2-b_0^2}{b^2+b_0^2}$．$u=b^2/b_0^2$ とおくと\n\\[ \\chi=nV\\frac{V^2}{\\omega_c^2}\\pi b_0^2\\int_0^{\\Lambda^2}\\frac{(u-1)^2}{(u+1)^3}du,\\quad \\int_0^U\\frac{(u-1)^2}{(u+1)^3}du=\\ln(1+U)-2+\\frac{4U+2}{(1+U)^2}. \\]\n$U=\\Lambda^2\\gg1$ で $\\approx2\\ln\\Lambda-2$．主要項は $\\chi\\approx\\frac{2\\pi nb_0^2V^3\\ln\\Lambda}{\\omega_c^2}$．$b_0$ を代入して $\\chi=\\frac{nq^4\\ln\\Lambda}{2\\pi\\varepsilon_0^2m^2V\\omega_c^2}$．被積分関数は $b\\to0$ で有限なので下限の切断は不要．\n\\textbf{(3)} $m^2V\\omega_c^2=q^2B^2V$，$V=\\sqrt{2T/m}$ より $\\chi\\propto\\frac{1}{V}\\propto\\sqrt m$（$n,T,B,q^2$ 共通）．$\\chi_i/\\chi_e=\\sqrt{3672}\\approx61$．イオンの熱拡散が支配的（ラーマー半径の2乗 $\\propto m$ が衝突周波数 $\\propto m^{-1/2}$ に勝つ）．"
+   }
+  ],
+  "idea": {
+   "tex": "同種粒子衝突は案内中心を逆向きに同量動かすので粒子は拡散しないが，衝突後のエネルギーが不均等なため「エネルギー双極子」が生じ熱が拡散する．イオン熱拡散が √(m_i/m_e) 倍支配的．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "熱拡散",
+   "古典輸送",
+   "同種粒子衝突",
+   "案内中心",
+   "クーロン対数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-049",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 4,
+  "minutes": 35,
+  "theme": "線形電離層での反射位相と仮想高度",
+  "topic": "線形電離層での反射位相と仮想高度",
+  "statement": {
+   "tex": "鉛直上向き $z$ に電子密度が $z<0$ で $0$，$z>0$ で $n(z)=n'z$（$n'$ 一定）となる電離層モデルに，角周波数 $\\omega$ の横波が下から垂直入射する（$e^{-i\\omega t}$，地磁気・衝突は無視）．電場は $E''+k^2(z)E=0$，$k^2=\\frac{\\omega^2}{c^2}\\big(1-\\frac{\\omega_p^2(z)}{\\omega^2}\\big)$ に従う．反射点を $z_r$（$\\omega_p(z_r)=\\omega$）とし，$\\Phi_0=\\int_0^{z_r}k\\,dz$ とする．\n\\begin{enumerate}\n\\item 反射点近くで方程式が Airy 方程式になることを用い，$z>z_r$ で減衰する解を選んで，$z<0$ で $E\\propto e^{ik_0z}+\\Gamma e^{-ik_0z}$ と書いたときの反射係数が $\\Gamma=e^{i(2\\Phi_0-\\pi/2)}$ となることを示せ（$\\Phi_0\\gg1$．$x\\to+\\infty$ で ${\\rm Ai}(-x)\\simeq\\pi^{-1/2}x^{-1/4}\\sin(\\frac23x^{3/2}+\\frac\\pi4)$ を用いてよい）．\n\\item パルスの往復の群遅延 $\\tau=d\\,(\\arg\\Gamma)/d\\omega$ から仮想高度 $h'=c\\tau/2$ を求め，真の反射高度 $z_r$ との比を答えよ．\n\\item $n'=10^{12}\\,\\mathrm{m^{-3}}/(100\\,\\mathrm{km})$ のとき，$f=5\\,\\mathrm{MHz}$ の $z_r$ と $h'$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）；$|\\Gamma|=1$，位相 $2\\Phi_0-\\pi/2$．　(2) $\\Phi_0=\\dfrac{2\\omega z_r}{3c}$（$z_r\\propto\\omega^2$）より $h'=2z_r$．　(3) $n_c=3.10\\times10^{11}\\,\\mathrm{m^{-3}}$，$z_r\\approx31\\,\\mathrm{km}$，$h'\\approx62\\,\\mathrm{km}$（いずれも層の下端から）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $\\omega_p^2\\propto z$ なので $k^2=k_0^2(1-z/z_r)$（$k_0=\\omega/c$）．$\\ell=(z_r/k_0^2)^{1/3}$，$x=(z_r-z)/\\ell$ とおけば $d^2E/dx^2+xE=0$，すなわち $E={\\rm Ai}(-x)$ が $z>z_r$（$x<0$）で減衰する解．$x>0$ では $\\frac23x^{3/2}=\\int_z^{z_r}k\\,dz'\\equiv\\Phi(z)$ で，$\\Phi(z)=\\Phi_0-\\psi(z)$，$\\psi=\\int_0^zk\\,dz'$．漸近形\n\\[ \\sin(\\Phi+\\tfrac\\pi4)=\\frac{1}{2i}\\Big[e^{i(\\Phi_0+\\pi/4)}e^{-i\\psi}-e^{-i(\\Phi_0+\\pi/4)}e^{i\\psi}\\Big]. \\]\n$e^{i\\psi}$ が上向き（入射），$e^{-i\\psi}$ が下向き（反射）．$z\\le0$ では $\\psi=k_0z$．比をとって $\\Gamma=-e^{2i\\Phi_0+i\\pi/2}=e^{i(2\\Phi_0-\\pi/2)}$．厳密な Airy 解なので $|\\Gamma|=1$（全反射）．$-\\pi/2$ は転回点での位相の飛びである．\n\\textbf{(2)} $\\Phi_0=k_0\\int_0^{z_r}\\sqrt{1-z/z_r}\\,dz=\\frac23k_0z_r=\\frac{2\\omega z_r}{3c}$．$z_r=\\omega^2/(\\omega_p^2\\text{の勾配})\\propto\\omega^2$ なので $\\Phi_0\\propto\\omega^3$，$\\frac{d(2\\Phi_0)}{d\\omega}=\\frac{6\\Phi_0}{\\omega}=\\frac{4z_r}{c}$．$h'=c\\tau/2=2z_r$：群速度 $v_g=c\\sqrt{1-\\omega_p^2/\\omega^2}$ が反射点で $0$ になり遅れるため，見かけの高さは真の高さの2倍．\n\\textbf{(3)} $n_c=\\varepsilon_0m_e\\omega^2/e^2=3.10\\times10^{11}\\,\\mathrm{m^{-3}}$．$n'=10^{7}\\,\\mathrm{m^{-4}}$ より $z_r=n_c/n'=3.10\\times10^4\\,\\mathrm m=31\\,\\mathrm{km}$，$h'=62\\,\\mathrm{km}$．（なお層の密度が $10^{12}\\,\\mathrm{m^{-3}}$ で頭打ちなら，反射できる最大周波数は $f_p\\approx9.0\\,\\mathrm{MHz}$．）"
+   }
+  ],
+  "idea": {
+   "tex": "線形密度勾配では転回点近傍が Airy 関数で厳密に扱え，反射係数の位相 2Φ0−π/2 の周波数微分から仮想高度がちょうど真の反射高度の2倍になることが分かる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "電離層",
+   "Airy関数",
+   "WKB",
+   "プラズマ周波数",
+   "仮想高度"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-050",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 4,
+  "minutes": 40,
+  "theme": "密度勾配中のX波：到達深さとトンネル",
+  "topic": "密度勾配中のX波：到達深さとトンネル",
+  "statement": {
+   "tex": "$x>0$ に密度が線形に増えるプラズマ $\\omega_{pe}^2(x)=\\omega^2x/L$ があり，$\\boldsymbol B=B_0\\hat{\\boldsymbol z}$（一様）．角振動数 $\\omega$ の波が真空側から $x$ 方向に入射する（$k_\\parallel=0$）．電子の応答のみ考え，$X=\\omega_{pe}^2/\\omega^2$，$Y=\\omega_{ce}/\\omega$ とする．$kL\\gg1$ で局所分散関係（WKB）を使う．\n\\begin{enumerate}\n\\item 異常波（X 波）の屈折率 $n^2=RL/S$ を $X,Y$ の有理式として因数分解された形で書け．\n\\item $Y>1$ のとき，X 波が到達できる最大深さを求めよ．\n\\item $Y<1$ のとき，X 波はまず R カットオフに達し，その奥の高域混成共鳴までの間でエバネッセントになる．この層の WKB 減衰指数 $\\eta=\\displaystyle\\int\\kappa\\,dx$（$\\kappa=\\sqrt{-n^2}\\,\\omega/c$）を，$Y\\ll1$ の主要項として $\\eta=\\mathcal C\\,(\\omega L/c)Y^{3/2}$ の形で求め，数値係数 $\\mathcal C$ を与えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $n^2=\\dfrac{(1-Y-X)(1+Y-X)}{1-Y^2-X}$．\n(2) L カットオフ $x_{\\max}=L(1+Y)=L(1+\\omega_{ce}/\\omega)$．\n(3) $\\mathcal C=\\displaystyle\\int_0^1\\sqrt{\\frac{s(2-s)}{1-s}}ds\\approx1.748$；透過率 $\\sim e^{-2\\eta}=\\exp[-3.50(\\omega L/c)Y^{3/2}]$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 電子のみで $R=1-\\dfrac{X}{1-Y}=\\dfrac{1-Y-X}{1-Y}$，$L=\\dfrac{1+Y-X}{1+Y}$，$S=\\dfrac{R+L}2=\\dfrac{1-Y^2-X}{1-Y^2}$．よって\n\\[ n^2=\\frac{RL}{S}=\\frac{(1-Y-X)(1+Y-X)}{1-Y^2-X}. \\]\n（$1-X(1-X)/(1-X-Y^2)$ と同じ．）零点は R カットオフ $X=1-Y$，L カットオフ $X=1+Y$，極は高域混成共鳴 $X=1-Y^2$．\n\n(2) $Y>1$ では $1-Y<0$，$1-Y^2<0$ なので $X>0$ の範囲に R カットオフも共鳴もない．$0<X<1+Y$ で分子 $(-)(+)$，分母 $(-)$ により $n^2>0$．$X=1+Y$ の L カットオフで反射される．$X=x/L$ なので $x_{\\max}=L(1+Y)$．（O 波の到達深さ $x=L$ より深い．）\n\n(3) $Y<1$：$X$ を増やすと $X_R=1-Y$ で $n^2=0$，$X_R<X<X_{UH}=1-Y^2$ では $(1-Y-X)<0$，$(1+Y-X)>0$，分母 $>0$ で $n^2<0$．$dx=L\\,dX$ より\n\\[ \\eta=\\frac{\\omega L}{c}\\int_{X_R}^{X_{UH}}\\sqrt{\\frac{(X-X_R)(X_L-X)}{X_{UH}-X}}\\,dX. \\]\n$X=1-Y+Ys$ とおくと $X-X_R=Ys$，$X_L-X=Y(2-s)$，$X_{UH}-X=Y(1-Y-s)\\simeq Y(1-s)$，$dX=Y\\,ds$，積分区間 $0<s<1-Y\\simeq1$．よって\n\\[ \\eta\\simeq\\frac{\\omega L}{c}Y^{3/2}\\int_0^1\\sqrt{\\frac{s(2-s)}{1-s}}ds=1.748\\,\\frac{\\omega L}{c}Y^{3/2}. \\]\n（共鳴での特異性 $(1-s)^{-1/2}$ は可積分．）弱磁場ほどエバネッセント層が薄く，トンネル透過しやすい．"
+   }
+  ],
+  "idea": {
+   "tex": "X 波の n² は (X−X_R)(X−X_L)/(X−X_UH) に因数分解でき，Y>1 で到達深さ L(1+Y)，Y<1 でカットオフ‐共鳴間のトンネル指数が Y^{3/2} に比例する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "X波",
+   "O波",
+   "カットオフ",
+   "高域混成共鳴",
+   "トンネル効果",
+   "WKB",
+   "Budden問題"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-051",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 4,
+  "minutes": 40,
+  "theme": "ローレンツ分布でのイオン音波不安定性",
+  "topic": "ローレンツ分布でのイオン音波不安定性",
+  "statement": {
+   "tex": "1 次元の静電波 $\\propto e^{ikx-i\\omega t}$（$k>0$）を考える．電子とイオンの速度分布はともにローレンツ型\n\\[ F_e(v)=\\frac{v_e}{\\pi}\\frac{1}{(v-u)^2+v_e^2},\\qquad F_i(v)=\\frac{v_i}{\\pi}\\frac{1}{v^2+v_i^2} \\]\n（規格化済み；電子は速度 $u$ でドリフト）とする．各種の感受率は $\\chi_s=-\\dfrac{\\omega_{ps}^2}{k^2}\\displaystyle\\int\\frac{F_s'(v)}{v-\\omega/k}dv$（$\\mathrm{Im}\\,\\omega>0$ で定義し解析接続）である．\n\\begin{enumerate}\n\\item $\\chi_e=-\\dfrac{\\omega_{pe}^2}{(\\omega-ku+ikv_e)^2}$ を示せ．イオンを動かないとし $u=0$ のときの分散関係の解 $\\omega(k)$ を求めよ．\n\\item $|\\omega-ku|\\ll kv_e$ として $\\chi_e$ を 1 次まで展開し，イオン音波の $\\omega=\\omega_r+i\\gamma$ を $v_i\\ll\\omega_r/k$ の範囲で求めよ．$\\lambda=v_e/\\omega_{pe}$，$c_s=v_e\\sqrt{m_e/m_i}$ を用いよ．\n\\item 不安定（$\\gamma>0$）となる臨界ドリフト $u_c$ を求めよ．イオンの速度幅 $v_i$ の寄与にかかる大きな因子は何か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega=\\pm\\omega_{pe}-ikv_e$（厳密，常に減衰）．\n(2) $\\omega_r=\\dfrac{kc_s}{\\sqrt{1+k^2\\lambda^2}}$，$\\gamma=-kv_i+\\dfrac{c_s(ku-\\omega_r)}{v_e(1+k^2\\lambda^2)^{3/2}}$．\n(3) $u_c=\\dfrac{c_s}{\\sqrt{1+k^2\\lambda^2}}+v_i\\sqrt{\\dfrac{m_i}{m_e}}(1+k^2\\lambda^2)^{3/2}$；因子 $\\sqrt{m_i/m_e}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\zeta=\\omega/k$（$\\mathrm{Im}\\,\\zeta>0$）とする．部分積分で $\\displaystyle\\int\\frac{F'}{v-\\zeta}dv=\\int\\frac{F}{(v-\\zeta)^2}dv$．被積分関数の極は $v=\\zeta$（上半面）と $F$ の極 $v=u\\pm iv_e$．下半面で閉じると $v=u-iv_e$ だけを拾い，留数 $\\dfrac{v_e}{\\pi}\\dfrac{1}{-2iv_e}\\dfrac{1}{(u-iv_e-\\zeta)^2}$ に $-2\\pi i$ を掛けて\n\\[ \\int\\frac{F'}{v-\\zeta}dv=\\frac{1}{(\\zeta-u+iv_e)^2},\\qquad \\chi_e=-\\frac{\\omega_{pe}^2}{k^2}\\frac{k^2}{(\\omega-ku+ikv_e)^2}=-\\frac{\\omega_{pe}^2}{(\\omega-ku+ikv_e)^2}. \\]\n（冷たい極限 $v_e\\to0$ で $-\\omega_{pe}^2/(\\omega-ku)^2$ に一致．）有理式なので $\\mathrm{Im}\\,\\omega<0$ への接続もこの式のまま．$u=0$，イオン静止で $1+\\chi_e=0$ から $(\\omega+ikv_e)^2=\\omega_{pe}^2$，$\\omega=\\pm\\omega_{pe}-ikv_e$．\n\n(2) $\\delta=\\omega-ku$，$|\\delta|\\ll kv_e$：$(ikv_e+\\delta)^{-2}=-\\dfrac{1}{k^2v_e^2}\\left(1-\\dfrac{2\\delta}{ikv_e}\\right)$ より\n\\[ \\chi_e\\simeq\\frac{1}{k^2\\lambda^2}\\left(1+\\frac{2i(\\omega-ku)}{kv_e}\\right). \\]\n同様に $\\chi_i=-\\omega_{pi}^2/(\\omega+ikv_i)^2$．$K=1+1/(k^2\\lambda^2)$ とおくと $1+\\chi_e+\\chi_i=0$ は\n\\[ (\\omega+ikv_i)^2=\\frac{\\omega_{pi}^2}{K}\\left[1+\\frac{2i(\\omega-ku)}{k^3\\lambda^2v_eK}\\right]^{-1}. \\]\n主要項 $\\omega_r=\\omega_{pi}/\\sqrt K=kc_s/\\sqrt{1+k^2\\lambda^2}$（$\\omega_{pi}\\lambda=c_s$）．1 次の虚部は\n\\[ \\gamma=-kv_i-\\frac{\\omega_r(\\omega_r-ku)}{k^3\\lambda^2v_eK}=-kv_i+\\frac{c_s(ku-\\omega_r)}{v_e(1+k^2\\lambda^2)^{3/2}},\n\\]\nここで $\\omega_r/(k^3\\lambda^2K)=c_s/(1+k^2\\lambda^2)^{3/2}$ を用いた．\n\n(3) $\\gamma=0$ より $ku_c-\\omega_r=\\dfrac{kv_iv_e(1+k^2\\lambda^2)^{3/2}}{c_s}$．$v_e/c_s=\\sqrt{m_i/m_e}$ を用いて\n\\[ u_c=\\frac{c_s}{\\sqrt{1+k^2\\lambda^2}}+v_i\\sqrt{\\frac{m_i}{m_e}}(1+k^2\\lambda^2)^{3/2}. \\]\n電子の逆ランダウ減衰による成長は $\\sqrt{m_e/m_i}$ だけ弱いので，わずかなイオン速度幅でも $\\sqrt{m_i/m_e}\\approx43$（水素）倍に拡大されて閾値を押し上げる．"
+   }
+  ],
+  "idea": {
+   "tex": "ローレンツ分布では感受率が有理式になり分散関係が代数方程式になる．電子ドリフトによるイオン音波不安定性の閾値で，イオン減衰が √(m_i/m_e) 倍に効くことが見える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ランダウ減衰",
+   "ローレンツ分布",
+   "イオン音波",
+   "電流駆動不安定性",
+   "分散関係"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-052",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 4,
+  "minutes": 35,
+  "theme": "同種粒子衝突による磁場横断熱拡散",
+  "topic": "同種粒子衝突による磁場横断熱拡散",
+  "statement": {
+   "tex": "一様磁場 $\\mathbf B=B\\hat{\\mathbf z}$ 中の同種粒子（質量 $m$，電荷 $q>0$，$\\omega_c=qB/m$）の2体クーロン衝突を考える．ラーマー半径はデバイ長より十分大きく，衝突は同一点で瞬間的に起こるとする．案内中心は $\\mathbf r_g=\\mathbf r+\\mathbf v\\times\\hat{\\mathbf z}/\\omega_c$ で与えられる．\n\\begin{enumerate}\n\\item 衝突の前後で2粒子の案内中心の和 $\\mathbf r_{g1}+\\mathbf r_{g2}$ が変わらないことを示し，同種粒子衝突だけでは粒子拡散が起きないことを説明せよ．\n\\item 粒子1が速度 $v\\hat{\\mathbf x}$，粒子2が静止の状態から，粒子1が実験室系で角度 $\\theta$ だけ曲げられる弾性衝突（$xy$ 面内）をした．エネルギー重み付きの案内中心 $\\mathbf Q=E_1\\mathbf r_{g1}+E_2\\mathbf r_{g2}$（$E_i$ は運動エネルギー）の変化の大きさ $|\\Delta\\mathbf Q|$ を求めよ．さらに衝突径数 $b$ と $\\tan\\theta=b_0/b$（$b_0=q^2/(2\\pi\\varepsilon_0mv^2)$）の関係を用いて，$\\langle|\\Delta \\mathbf Q|^2\\rangle$ の増加率 $n v\\int 2\\pi b\\,db\\,|\\Delta\\mathbf Q|^2$（上限 $b=\\Lambda b_0$, $\\Lambda\\gg1$）を主要項で求めよ．\n\\item (2) から熱拡散係数は $\\chi\\sim\\nu\\rho^2$（$\\nu$：衝突周波数，$\\rho$：ラーマー半径）と評価される．$\\nu\\propto nq^4\\ln\\Lambda/(m^{1/2}T^{3/2})$ を用いて $\\chi$ の $m, T, B$ 依存性を求め，重水素プラズマ（$m_i/m_e=3670$）で $T_i=T_e/4$ のときの $\\chi_i/\\chi_e$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 運動量保存 $\\mathbf v_1+\\mathbf v_2$ 一定より $\\Delta(\\mathbf r_{g1}+\\mathbf r_{g2})=0$．\n(2) $|\\Delta\\mathbf Q|=\\dfrac{Ev}{2\\omega_c}|\\sin2\\theta|$（$E=mv^2/2$），増加率 $\\simeq2\\pi nvb_0^2\\left(\\dfrac{Ev}{\\omega_c}\\right)^2\\ln\\Lambda$．\n(3) $\\chi\\propto nm^{1/2}T^{-1/2}B^{-2}$，$\\chi_i/\\chi_e=\\sqrt{3670}\\times2\\approx1.2\\times10^2$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 衝突は同一点で起こるので位置 $\\mathbf r$ は共通，$\\Delta(\\mathbf r_{g1}+\\mathbf r_{g2})=(\\Delta\\mathbf v_1+\\Delta\\mathbf v_2)\\times\\hat{\\mathbf z}/\\omega_c$．同種粒子なので運動量保存は $\\Delta\\mathbf v_1+\\Delta\\mathbf v_2=0$ を意味し，和は不変．案内中心の「重心」が動かないので正味の粒子束は生じない（異種粒子衝突では $\\omega_c$ が異なるためこの相殺が起こらない）．\n(2) 等質量の弾性衝突で一方が静止していると，衝突後の速度は直交し $\\mathbf v_1'=v\\cos\\theta(\\cos\\theta,\\sin\\theta)$，$\\mathbf v_2'=v\\sin\\theta(\\sin\\theta,-\\cos\\theta)$，$E_1'=E\\cos^2\\theta$，$E_2'=E\\sin^2\\theta$．位置項は $(E_1'+E_2'-E)\\mathbf r=0$ で消え，\n\\[\\Delta\\mathbf Q=\\frac{1}{\\omega_c}\\left(E_1'\\mathbf v_1'+E_2'\\mathbf v_2'-E v\\hat{\\mathbf x}\\right)\\times\\hat{\\mathbf z}.\\]\n括弧内 $=Ev\\left(\\cos^4\\theta+\\sin^4\\theta-1,\\ \\sin\\theta\\cos\\theta(\\cos^2\\theta-\\sin^2\\theta)\\right)=\\frac{Ev}{2}\\sin2\\theta(-\\sin2\\theta,\\cos2\\theta)$．よって $|\\Delta\\mathbf Q|=\\dfrac{Ev}{2\\omega_c}|\\sin2\\theta|$．エネルギーが粒子間で移るとき，その移った先の案内中心がずれるので熱は輸送される．\n$\\tan\\theta=b_0/b$ より $\\sin2\\theta=\\dfrac{2bb_0}{b^2+b_0^2}$．\n\\[nv\\int_0^{\\Lambda b_0}2\\pi b\\,db\\frac{E^2v^2}{4\\omega_c^2}\\frac{4b^2b_0^2}{(b^2+b_0^2)^2}=2\\pi nv\\frac{E^2v^2}{\\omega_c^2}b_0^2\\int_0^{\\Lambda b_0}\\frac{b^3db}{(b^2+b_0^2)^2}.\\]\n積分 $=\\frac12\\left[\\ln(1+\\Lambda^2)-\\frac{\\Lambda^2}{1+\\Lambda^2}\\right]\\simeq\\ln\\Lambda-\\frac12$．主要項は $2\\pi nvb_0^2(Ev/\\omega_c)^2\\ln\\Lambda$．\n(3) これを $E^2$ で割ると $\\nu\\rho^2$ の形（$\\nu=2\\pi nvb_0^2\\ln\\Lambda$，$\\rho=v/\\omega_c$）で，$\\chi\\sim\\nu\\rho^2$．$\\rho^2\\sim mT/(q^2B^2)$ なので\n\\[\\chi\\propto\\frac{nq^4\\ln\\Lambda}{m^{1/2}T^{3/2}}\\cdot\\frac{mT}{q^2B^2}\\propto\\frac{n\\,m^{1/2}}{T^{1/2}B^2}.\\]\n$\\chi_i/\\chi_e=\\sqrt{m_i/m_e}\\sqrt{T_e/T_i}=\\sqrt{3670}\\times2=60.6\\times2\\approx121$．イオンの熱拡散が支配的である（ラーマー半径の大きさが衝突頻度の小ささに勝つ）．"
+   }
+  ],
+  "idea": {
+   "tex": "同種粒子衝突は運動量保存で案内中心の和を保つので粒子拡散を生まないが，エネルギー重み付き案内中心は動くので熱拡散 χ~νρ² が生じ，イオンが支配する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "古典輸送",
+   "熱拡散",
+   "案内中心",
+   "クーロン衝突",
+   "磁化プラズマ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-053",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 4,
+  "minutes": 35,
+  "theme": "衝突によるアルヴェン波の減衰",
+  "topic": "衝突によるアルヴェン波の減衰",
+  "statement": {
+   "tex": "一様磁場 $B\\hat{\\mathbf z}$ 中の冷たい完全電離水素プラズマ（密度 $n$）を考える．電子・イオン間の衝突周波数を $\\nu_{ei}$，$\\nu_{ie}=(m_e/m_i)\\nu_{ei}$ とし，磁場に平行に伝わる低周波（$\\omega\\ll\\omega_{ci}$）のアルヴェン波の弱い減衰を求める．\n\\begin{enumerate}\n\\item 主要次数で両種は同じ $\\mathbf E\\times\\mathbf B$ ドリフトをするので摩擦は働かない．イオンだけが持つ分極ドリフト $\\mathbf v_p=\\dfrac{1}{\\omega_{ci}B}\\dfrac{\\partial\\mathbf E_\\perp}{\\partial t}$ が相対速度を与えることに着目し，摩擦による散逸と波のエネルギー（運動エネルギーと磁気エネルギーが等分）の比から振幅減衰率 $\\gamma$ を求め，$\\gamma/\\omega$ を $\\nu_{ie},\\omega,\\omega_{ci}$ で表せ．\n\\item この結果が抵抗率 $\\eta=m_e\\nu_{ei}/(ne^2)$ の抵抗性MHDの減衰率 $\\eta k^2/(2\\mu_0)$（$k=\\omega/v_A$）と一致することを示せ．\n\\item $n=1.0\\times10^{19}\\,\\mathrm{m^{-3}}$，$B=0.50$ T，$\\nu_{ei}=2.0\\times10^5\\,\\mathrm{s^{-1}}$，$\\omega=0.01\\,\\omega_{ci}$ のとき $\\gamma$ と減衰長 $v_A/\\gamma$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\gamma=\\dfrac{\\nu_{ie}\\omega^2}{2\\omega_{ci}^2}$，$\\gamma/\\omega=\\dfrac{\\nu_{ie}\\omega}{2\\omega_{ci}^2}$．\n(2) $\\dfrac{\\eta k^2}{2\\mu_0}=\\dfrac{\\nu_{ei}\\omega^2}{2\\omega_{ce}\\omega_{ci}}=\\dfrac{\\nu_{ie}\\omega^2}{2\\omega_{ci}^2}$（一致）．\n(3) $\\omega_{ci}=4.79\\times10^7\\,\\mathrm{s^{-1}}$，$\\gamma\\approx5.4\\times10^{-3}\\,\\mathrm{s^{-1}}$，$v_A=3.45\\times10^6$ m/s，減衰長 $\\approx6.3\\times10^8$ m．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 摩擦力密度は $\\mathbf F=-nm_e\\nu_{ei}(\\mathbf v_e-\\mathbf v_i)$ で，散逸パワー密度は $nm_e\\nu_{ei}|\\mathbf v_i-\\mathbf v_e|^2$．相対速度は分極ドリフトで，$E_\\perp=E_0\\cos\\omega t$ なら振幅 $\\omega E_0/(\\omega_{ci}B)$，時間平均散逸\n\\[P=\\frac12nm_e\\nu_{ei}\\frac{\\omega^2E_0^2}{\\omega_{ci}^2B^2}.\\]\n波のエネルギーは運動エネルギー $\\frac14nm_i(E_0/B)^2$ の2倍で $W=\\frac12nm_iE_0^2/B^2$．振幅減衰率は $\\gamma=P/(2W)$：\n\\[\\gamma=\\frac{m_e\\nu_{ei}\\omega^2}{2m_i\\omega_{ci}^2}=\\frac{\\nu_{ie}\\omega^2}{2\\omega_{ci}^2},\\qquad\\frac{\\gamma}{\\omega}=\\frac{\\nu_{ie}\\omega}{2\\omega_{ci}^2}.\\]\n周波数の2乗に比例するので，高周波成分ほど速く減衰する．\n(2) $\\eta/\\mu_0=\\nu_{ei}m_e/(\\mu_0ne^2)=\\nu_{ei}c^2/\\omega_{pe}^2$，$k^2=\\omega^2/v_A^2$，$c^2/v_A^2=\\omega_{pi}^2/\\omega_{ci}^2$ より\n\\[\\frac{\\eta k^2}{2\\mu_0}=\\frac{\\nu_{ei}\\omega^2}{2}\\frac{\\omega_{pi}^2}{\\omega_{pe}^2\\omega_{ci}^2}=\\frac{\\nu_{ei}\\omega^2}{2}\\frac{m_e}{m_i\\omega_{ci}^2}=\\frac{\\nu_{ie}\\omega^2}{2\\omega_{ci}^2}.\\]\n分極電流がアルヴェン波の垂直電流そのものであり，それが抵抗でジュール加熱を受けると見ても同じである．\n(3) $\\omega_{ci}=eB/m_p=4.79\\times10^7\\,\\mathrm{s^{-1}}$，$\\omega=4.79\\times10^5\\,\\mathrm{s^{-1}}$，$\\nu_{ie}=2.0\\times10^5/1836=1.09\\times10^2\\,\\mathrm{s^{-1}}$．$\\gamma=\\nu_{ie}(\\omega/\\omega_{ci})^2/2=109\\times10^{-4}/2=5.4\\times10^{-3}\\,\\mathrm{s^{-1}}$．$v_A=B/\\sqrt{\\mu_0nm_p}=3.45\\times10^6$ m/s，減衰長 $v_A/\\gamma\\approx6.3\\times10^8$ m．"
+   }
+  ],
+  "idea": {
+   "tex": "E×B ドリフトは両種共通で摩擦を生まず，イオンの分極ドリフトだけが相対速度を作るため，アルヴェン波の衝突減衰は ν_ie ω²/(2ω_ci²) と小さく，抵抗性MHDの ηk²/2μ0 に一致する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "アルヴェン波",
+   "衝突減衰",
+   "分極ドリフト",
+   "抵抗性MHD",
+   "二流体"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-054",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 4,
+  "minutes": 35,
+  "theme": "SOL二点モデルとシース境界",
+  "topic": "SOL二点モデルとシース境界",
+  "statement": {
+   "tex": "トカマクのダイバータに向かう磁力線に沿った1次元モデルを考える．上流（$x=0$）からダイバータ板（$x=L$）まで，磁力線方向の熱流束 $q$ は一定で，熱伝導 $q=-\\kappa_0T^{5/2}\\,dT/dx$ だけで運ばれる（$T_e=T_i=T$，$T$ は eV 単位）．$L=10\\ \\mathrm{m}$，$q=500\\ \\mathrm{MW/m^2}$，$\\kappa_0=2000\\ \\mathrm{W\\,m^{-1}\\,eV^{-7/2}}$ とする．\n\\begin{enumerate}\n\\item 上流温度 $T_u$ と板の温度 $T_t$ の関係を求めよ．$T_t\\ll T_u$ のとき，$T_u$ は $T_t$ にほとんど依存しないことを示し，$T_u$ の値を求めよ．\n\\item 板の前のシースでは $q=\\gamma n_tT_tc_s$（$\\gamma=7$，$c_s=\\sqrt{2T_t/m_p}$，水素），磁力線に沿った全圧力保存は $2n_tT_t=n_uT_u$ である．上流密度 $n_u=3\\times10^{20}\\ \\mathrm{m^{-3}}$ のとき，$T_t$ を $q,\\gamma,n_u,T_u,m_p$ で表して数値を求め，(1) の近似が成り立つことを確かめよ．板前面の密度 $n_t$ も求めよ．\n\\item 上流温度を $T_u=50\\ \\mathrm{eV}$ に固定したまま同じ $q$ を伝導で運ぼうとすると何が起こるか．温度が 0 に達する距離を見積もって答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T_u^{7/2}=T_t^{7/2}+\\frac72\\frac{qL}{\\kappa_0}$，$T_u\\approx(7qL/2\\kappa_0)^{2/7}\\approx96\\ \\mathrm{eV}$．　(2) $T_t=\\frac{m_p}{2}\\left(\\frac{2q}{\\gamma n_uT_u}\\right)^2\\approx5.0\\ \\mathrm{eV}$，$n_t\\approx2.9\\times10^{21}\\ \\mathrm{m^{-3}}$．　(3) 約 $1.0\\ \\mathrm{m}$ で $T\\to0$ となり 10 m を伝導だけでは運べない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $q$ 一定で $-\\kappa_0T^{5/2}dT=q\\,dx$ を積分すると $\\frac27\\kappa_0(T_u^{7/2}-T(x)^{7/2})=qx$．$x=L$ で\n\\[ T_u^{7/2}=T_t^{7/2}+\\frac{7qL}{2\\kappa_0}. \\]\n$T_t\\ll T_u$ なら $T_t^{7/2}$ は無視でき（7/2 乗で効くので極めて小さい），$T_u\\simeq\\left(\\frac{7qL}{2\\kappa_0}\\right)^{2/7}=(8.75\\times10^6)^{2/7}\\approx96\\ \\mathrm{eV}$．上流温度は熱流束と長さに $2/7$ 乗でしか依存せず，非常に「固い」．\n\n(2) 圧力保存から $n_t=n_uT_u/(2T_t)$．シース条件に代入：\n\\[ q=\\gamma\\frac{n_uT_u}{2T_t}T_t\\sqrt{\\frac{2T_t}{m_p}}=\\frac{\\gamma n_uT_u}{2}\\sqrt{\\frac{2T_t}{m_p}}\\ \\Rightarrow\\ T_t=\\frac{m_p}{2}\\left(\\frac{2q}{\\gamma n_uT_u}\\right)^2. \\]\nSI で $T_u=96\\ \\mathrm{eV}=1.54\\times10^{-17}\\ \\mathrm J$，$\\frac{2q}{\\gamma n_uT_u}=\\frac{10^9}{7\\cdot3\\times10^{20}\\cdot1.54\\times10^{-17}}\\approx3.09\\times10^4\\ \\mathrm{m/s}$．$T_t=\\frac{1.67\\times10^{-27}}{2}(3.09\\times10^4)^2\\ \\mathrm J\\approx8.0\\times10^{-19}\\ \\mathrm J\\approx5.0\\ \\mathrm{eV}$．$T_t/T_u\\approx0.05$ で，$(T_t/T_u)^{7/2}\\sim10^{-5}$ なので (1) の近似は十分よい．$n_t=\\frac{3\\times10^{20}\\cdot96}{2\\cdot5.0}\\approx2.9\\times10^{21}\\ \\mathrm{m^{-3}}$（上流の約10倍に密度が上がる「高リサイクリング」状態）．\n\n(3) $T(x)^{7/2}=T_u^{7/2}-\\frac{7q}{2\\kappa_0}x$ が 0 になる距離は\n\\[ x_c=\\frac{2\\kappa_0T_u^{7/2}}{7q}=\\frac{2\\cdot2000\\cdot50^{7/2}}{7\\cdot5\\times10^8}\\approx1.0\\ \\mathrm m. \\]\n$x_c\\ll L$ なので，上流 50 eV では伝導だけで 500 MW/m$^2$ を 10 m 運ぶことはできない．定常解が存在するには上流温度が自動的に上がる（(1) より約 96 eV）か，途中で放射損失などにより $q$ が減る必要がある．"
+   }
+  ],
+  "idea": {
+   "tex": "伝導律速では $T_u\\propto(qL)^{2/7}$ と上流温度が固く決まり，シース条件と圧力保存を組み合わせると板温度は $T_t\\propto q^2/(n_uT_u)^2$ と強く変化する（二点モデル）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "SOL",
+   "ダイバータ",
+   "二点モデル",
+   "Spitzer熱伝導",
+   "シース"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-055",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 4,
+  "minutes": 35,
+  "theme": "ビーム・プラズマ不安定性の冷たい極限と運動論的極限",
+  "topic": "ビーム・プラズマ不安定性の冷たい極限と運動論的極限",
+  "statement": {
+   "tex": "密度 $n_p$ の冷たい電子プラズマ（プラズマ振動数 $\\omega_p$）に，密度 $n_b\\ll n_p$，平均速度 $u_b$ の電子ビームが入射する．イオンは静止背景とし，1 次元の静電波 $e^{i(kx-\\omega t)}$ を考える．$\\delta\\equiv n_b/n_p$ とする．\n\\begin{enumerate}\n\\item ビームも冷たい場合の分散関係 $1=\\dfrac{\\omega_p^2}{\\omega^2}+\\dfrac{\\delta\\,\\omega_p^2}{(\\omega-ku_b)^2}$ において，$ku_b=\\omega_p$ の共鳴条件で $\\omega=\\omega_p+\\Delta$ と置き，最大成長率が $\\gamma_{\\max}=\\dfrac{\\sqrt3}{2^{4/3}}\\delta^{1/3}\\omega_p$ となることを示せ．\n\\item ビームが温度をもち，1 次元速度分布が $F_b(u)=\\dfrac{\\delta}{\\sqrt\\pi v_b}e^{-(u-u_b)^2/v_b^2}$（全電子密度で規格化）の場合，弱成長率の式 $\\gamma=\\dfrac{\\pi}{2}\\omega_p\\dfrac{\\omega_p^2}{k^2}F'\\!\\left(\\dfrac{\\omega_p}{k}\\right)$ を用いて，$u_b\\gg v_b$ のときの最大成長率を求めよ．\n\\item (1) と (2) のどちらの描像が適用できるかを決める条件を，$v_b/u_b$ と $\\delta$ の関係として求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Delta^3=\\frac{\\delta}{2}\\omega_p^3$ の複素根から $\\gamma_{\\max}=\\frac{\\sqrt3}{2^{4/3}}\\delta^{1/3}\\omega_p$．\n(2) $\\gamma_{\\max}\\simeq\\sqrt{\\dfrac{\\pi}{2e}}\\,\\delta\\left(\\dfrac{u_b}{v_b}\\right)^2\\omega_p$（位相速度 $u_b-v_b/\\sqrt2$）．\n(3) 運動論的描像は $\\gamma\\ll kv_b$，すなわち $v_b/u_b\\gg\\delta^{1/3}$ のとき；逆に $v_b/u_b\\ll\\delta^{1/3}$ なら冷たいビーム（流体）描像．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $ku_b=\\omega_p$，$\\omega=\\omega_p+\\Delta$（$|\\Delta|\\ll\\omega_p$）とすると $\\omega-ku_b=\\Delta$，$1-\\omega_p^2/\\omega^2\\simeq2\\Delta/\\omega_p$．分散関係は\n\\[ \\frac{2\\Delta}{\\omega_p}=\\frac{\\delta\\omega_p^2}{\\Delta^2}\\ \\Rightarrow\\ \\Delta^3=\\frac{\\delta}{2}\\omega_p^3. \\]\n根 $\\Delta=(\\delta/2)^{1/3}\\omega_pe^{2\\pi i/3}$ の虚部が $\\gamma=\\frac{\\sqrt3}{2}\\left(\\frac\\delta2\\right)^{1/3}\\omega_p=\\frac{\\sqrt3}{2^{4/3}}\\delta^{1/3}\\omega_p$（共鳴からずれると成長率は下がるのでこれが最大）．\n(2) 本体のプラズマは冷たく $u\\approx u_b$ で寄与しない．$F_b'(u)=-\\frac{2(u-u_b)}{v_b^2}F_b$ は $u-u_b=-v_b/\\sqrt2$ で最大値 $\\frac{\\delta}{\\sqrt\\pi v_b}\\frac{\\sqrt2}{v_b}e^{-1/2}$ をとる．このとき $\\omega_p/k\\simeq u_b$（$u_b\\gg v_b$）なので\n\\[ \\gamma_{\\max}\\simeq\\frac\\pi2\\omega_pu_b^2\\cdot\\frac{\\sqrt2\\,\\delta}{\\sqrt\\pi v_b^2}e^{-1/2}=\\sqrt{\\frac{\\pi}{2e}}\\,\\delta\\left(\\frac{u_b}{v_b}\\right)^2\\omega_p\\approx0.76\\,\\delta\\left(\\frac{u_b}{v_b}\\right)^2\\omega_p. \\]\n(3) 弱成長（ランダウ型）の式は，波の成長時間の間にビーム粒子が速度幅 $v_b$ に応じて位相混合するとき，すなわち $\\gamma\\ll kv_b\\simeq\\omega_pv_b/u_b$ で正しい．(2) の $\\gamma$ を代入すると $\\delta(u_b/v_b)^2\\ll v_b/u_b$，つまり $v_b/u_b\\gg\\delta^{1/3}$．逆に $v_b/u_b\\ll\\delta^{1/3}$ では速度幅が効かず (1) の冷たいビームの反応的不安定性になる．境界 $v_b/u_b\\sim\\delta^{1/3}$ で両式はともに $\\gamma\\sim\\delta^{1/3}\\omega_p$ を与え，滑らかにつながる．"
+   }
+  ],
+  "idea": {
+   "tex": "同じビーム・プラズマ系の成長率が δ^{1/3}（流体的）と δ(u_b/v_b)^2（運動論的）に分かれ，その境界が v_b/u_b ~ δ^{1/3} であることを導く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "バンプオンテイル不安定性",
+   "ビーム・プラズマ不安定性",
+   "ランダウ成長",
+   "分散関係",
+   "運動論"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-056",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 4,
+  "minutes": 35,
+  "theme": "電流駆動イオン音波不安定性の臨界ドリフト",
+  "topic": "電流駆動イオン音波不安定性の臨界ドリフト",
+  "statement": {
+   "tex": "水素プラズマ（$m_i/m_e=1836$）の電子が静止イオンに対して速度 $u_d$ でドリフトしている．1 次元速度分布を\n\\[ F_e=\\frac{1}{\\sqrt\\pi v_e}e^{-(u-u_d)^2/v_e^2},\\quad F_i=\\frac{1}{\\sqrt\\pi v_i}e^{-u^2/v_i^2},\\quad v_e^2=\\frac{2T_e}{m_e},\\ v_i^2=\\frac{2T_i}{m_i} \\]\nとし，$k\\lambda_D\\ll1$ のイオン音波 $\\omega_r=kc_s$（$c_s=\\sqrt{T_e/m_i}$）を考える．弱成長率は $\\gamma=\\dfrac{\\pi\\omega_r^3}{2k^2\\omega_{pi}^2}\\sum_s\\omega_{ps}^2F_s'(\\omega_r/k)$ で与えられる．\n\\begin{enumerate}\n\\item $|c_s-u_d|\\ll v_e$ として，$\\gamma/\\omega_r$ を $m_e/m_i$，$u_d/c_s$，$\\tau\\equiv T_e/T_i$ で表せ．\n\\item 不安定になる臨界ドリフト $u_c$ を求め，$\\tau=5,10,20$ での $u_c/c_s$ を数値で答えよ．\n\\item $u_c/c_s$ を $\\tau$ の関数とみたとき最大となる $\\tau$ とその値を求め，それが電子熱速度 $v_e/c_s$ より小さいことを確かめよ．この結果は実験上どういう意味をもつか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{\\gamma}{\\omega_r}=\\sqrt{\\dfrac\\pi8}\\left[\\sqrt{\\dfrac{m_e}{m_i}}\\left(\\dfrac{u_d}{c_s}-1\\right)-\\tau^{3/2}e^{-\\tau/2}\\right]$．\n(2) $u_c/c_s=1+\\sqrt{m_i/m_e}\\,\\tau^{3/2}e^{-\\tau/2}$；$\\tau=5:\\ 40.3$，$\\tau=10:\\ 10.1$，$\\tau=20:\\ 1.17$．\n(3) $\\tau=3$ で最大 $u_c/c_s\\approx50.7$；$v_e/c_s=\\sqrt{2m_i/m_e}\\approx60.6$ より小さい．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 電子：$F_e'(c_s)\\simeq-\\frac{2(c_s-u_d)}{\\sqrt\\pi v_e^3}$．イオン：$F_i'(c_s)=-\\frac{2c_s}{\\sqrt\\pi v_i^3}e^{-c_s^2/v_i^2}$．$\\omega_r^3/k^2=\\omega_rc_s^2$，$\\omega_{pe}^2/\\omega_{pi}^2=m_i/m_e$ より\n\\[ \\frac{\\gamma}{\\omega_r}=\\frac{\\pi c_s^2}{2}\\left[\\frac{m_i}{m_e}\\frac{2(u_d-c_s)}{\\sqrt\\pi v_e^3}-\\frac{2c_s}{\\sqrt\\pi v_i^3}e^{-c_s^2/v_i^2}\\right]. \\]\n$\\frac{m_i}{m_e}\\frac{c_s^2}{v_e^2}=\\frac12$，$v_e=c_s\\sqrt{2m_i/m_e}$，$c_s^2/v_i^2=\\tau/2$ を用いると\n\\[ \\frac{\\gamma}{\\omega_r}=\\sqrt{\\frac\\pi8}\\left[\\sqrt{\\frac{m_e}{m_i}}\\left(\\frac{u_d}{c_s}-1\\right)-\\tau^{3/2}e^{-\\tau/2}\\right]. \\]\n第 1 項は電子ドリフトによる逆ランダウ減衰（成長），第 2 項はイオンランダウ減衰．\n(2) $\\gamma=0$ より $u_c/c_s=1+\\sqrt{m_i/m_e}\\,\\tau^{3/2}e^{-\\tau/2}$．$\\sqrt{1836}=42.85$ を用いて\n$\\tau=5$：$5^{1.5}e^{-2.5}=0.918$ → $40.3$；$\\tau=10$：$0.213$ → $10.1$；$\\tau=20$：$0.00406$ → $1.17$．\n$T_e\\gg T_i$ ほどイオン減衰が指数的に消え，$u_d$ が音速程度でも不安定になる．\n(3) $h(\\tau)=\\tau^{3/2}e^{-\\tau/2}$ は $h'/h=\\frac{3}{2\\tau}-\\frac12=0$ より $\\tau=3$ で最大 $h=3^{3/2}e^{-3/2}=1.159$．このとき $u_c/c_s=1+42.85\\times1.159\\approx50.7<v_e/c_s=\\sqrt{2\\times1836}\\approx60.6$．\n（ただし $u_d\\sim v_e$ に近いと (1) の展開は精度を失う．）意味：$T_e\\lesssim T_i$ に近い（$\\tau$ が小さい）プラズマでは，イオン音波不安定性を起こすのにほぼ電子熱速度に匹敵するドリフト（大電流）が必要で，その場合は別の不安定性（ブネマン型など）と競合する．$\\tau\\gtrsim10$ になって初めて，小さな電流でイオン音波乱流（異常抵抗）が生じる．"
+   }
+  ],
+  "idea": {
+   "tex": "電子の逆ランダウ減衰とイオンランダウ減衰の釣り合いから臨界ドリフトを求め，その温度比依存の最大値が τ=3 にあることを見つける．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "イオン音波不安定性",
+   "電流駆動不安定性",
+   "ランダウ減衰",
+   "臨界ドリフト",
+   "温度比"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EM-09-057",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-122",
+  "level": 4,
+  "minutes": 35,
+  "theme": "ローレンツ分布の電流駆動イオン音波不安定性",
+  "topic": "ローレンツ分布の電流駆動イオン音波不安定性",
+  "statement": {
+   "tex": "1次元プラズマで，電子とイオンの速度分布がローレンツ型\n\\[ f_e(v)=n_e\\frac{v_e/\\pi}{(v-V)^2+v_e^2},\\qquad f_i(v)=n_i\\frac{v_i/\\pi}{v^2+v_i^2} \\]\nで与えられる．イオンの電荷を $Ze$，$n_e=Zn_i$ とし，電子は速度 $V>0$ でドリフトしている．摂動は $\\exp(-i\\omega t+ikx)$（$k>0$ 実数）とする．\n\\begin{enumerate}\n\\item $\\mathrm{Im}\\,\\omega>0$ に対し，電子の感受率が $\\chi_e=-\\omega_{pe}^2/(\\omega-kV+ikv_e)^2$ となることを示せ（イオンも同様）．\n\\item 準中性条件 $\\chi_e+\\chi_i=0$（低周波）のもとで分散関係を解き，$\\mu^2\\equiv\\omega_{pi}^2/\\omega_{pe}^2$ を用いて $\\omega(k)$ を求めよ．$\\mu^2$ を $Z,m_e,m_i$ で表せ．\n\\item 不安定になる臨界ドリフト速度 $V_c$ を求め，臨界点での位相速度を求めよ．臨界値が $k$ によらないことの意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）\n(2) $\\mu^2=Zm_e/m_i$，$\\omega=\\dfrac{k\\mu(\\mu V+v_e-v_i)+ik(\\mu V-\\mu^2v_e-v_i)}{1+\\mu^2}$（および常に減衰する他の根）\n(3) $V_c=\\mu v_e+v_i/\\mu$，臨界点の位相速度 $\\omega/k=\\mu v_e$（$=\\sqrt{Z}\\,v_e\\sqrt{m_e/m_i}$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\chi_e=-\\dfrac{\\omega_{pe}^2}{k^2}\\displaystyle\\int\\frac{\\hat f_e'(v)}{v-\\omega/k}dv$（$\\hat f_e=f_e/n_e$）．部分積分で $=-\\dfrac{\\omega_{pe}^2}{k^2}\\int\\frac{\\hat f_e}{(v-\\omega/k)^2}dv$．$\\hat f_e=\\frac{1}{2\\pi i}\\bigl[\\frac{1}{v-V-iv_e}-\\frac{1}{v-V+iv_e}\\bigr]$ の極は $v=V\\pm iv_e$．$\\mathrm{Im}\\,\\omega>0$ なので $\\omega/k$ は上半面．下半面で閉じると極 $v=V-iv_e$ のみが寄与し（時計回り），\n\\[ \\int\\frac{\\hat f_e}{(v-\\omega/k)^2}dv=\\frac{1}{(V-iv_e-\\omega/k)^2}. \\]\nよって $\\chi_e=-\\dfrac{\\omega_{pe}^2}{(\\omega-kV+ikv_e)^2}$．イオンは $V\\to0,\\ v_e\\to v_i$ で $\\chi_i=-\\omega_{pi}^2/(\\omega+ikv_i)^2$．\n(2) $\\omega_{pi}^2/\\omega_{pe}^2=\\dfrac{n_iZ^2e^2/m_i}{n_ee^2/m_e}=\\dfrac{Zm_e}{m_i}=\\mu^2$．準中性条件は $\\mu^2(\\omega-kV+ikv_e)^2=-(\\omega+ikv_i)^2$，すなわち $\\mu(\\omega-kV+ikv_e)=\\pm i(\\omega+ikv_i)$．＋符号では $\\omega(\\mu-i)=\\mu kV-kv_i-i\\mu kv_e$，両辺に $(\\mu+i)$ を掛けて\n\\[ \\omega=\\frac{k\\mu(\\mu V+v_e-v_i)+ik(\\mu V-\\mu^2v_e-v_i)}{1+\\mu^2}. \\]\n−符号では $\\mathrm{Im}\\,\\omega=-k(\\mu V+\\mu^2v_e+v_i)/(1+\\mu^2)<0$ で常に減衰．\n(3) $\\mathrm{Im}\\,\\omega>0\\iff\\mu V>\\mu^2v_e+v_i$，すなわち\n\\[ V>V_c=\\mu v_e+\\frac{v_i}{\\mu}. \\]\n$V=V_c$ で $\\mu V-v_i=\\mu^2v_e$ だから $\\omega/k=\\mu(\\mu^2v_e+v_e)/(1+\\mu^2)=\\mu v_e$．これはローレンツ分布でのイオン音速 $c_s=\\omega_{pi}\\lambda$（$\\lambda=v_e/\\omega_{pe}$）に一致する．臨界条件は電子分布の傾き（ドリフトで位相速度付近の電子の逆勾配が生じる）とイオンの減衰の釣り合いで決まり，準中性近似の範囲（$k\\lambda\\ll1$）では成長率が $k$ に比例し閾値は波長によらない．$Z$ が大きいほど $\\mu$ が増え，$v_i/\\mu$ 項（イオン減衰）が小さくなる．"
+   }
+  ],
+  "idea": {
+   "tex": "ローレンツ分布では感受率が閉じた形になり，準中性分散式が1次式に帰着して臨界ドリフトが厳密に求まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "イオン音波",
+   "電流駆動不安定性",
+   "ローレンツ分布",
+   "ランダウ減衰",
+   "準中性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

@@ -355,6 +355,106 @@
   }
  },
  {
+  "id": "AM-04-087",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 1,
+  "minutes": 20,
+  "theme": "{L_x, L_y} = L_z：2つの保存量の括弧も保存量になる",
+  "topic": "{L_x, L_y} = L_z：2つの保存量の括弧も保存量になる",
+  "statement": {
+   "tex": "3次元の粒子の $L_i=\\epsilon_{ijk}x_jp_k$ を考える．\n\\begin{enumerate}\n\\item $\\{L_x,L_y\\}$ を求めよ．\n\\item 中心力のハミルトニアンで $L_x,L_y$ が保存するなら $L_z$ も保存することを，ヤコビ恒等式から示せ．\n\\item $H=\\frac{p^2}2+V(x^2+y^2,z)$ で保存する角運動量の成分を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $L_z$　(2) $\\{\\{L_x,L_y\\},H\\}=0$　(3) $L_z$ だけ"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) ヤコビ恒等式で $\\{H,\\{L_x,L_y\\}\\}=-\\{L_x,\\{L_y,H\\}\\}-\\{L_y,\\{H,L_x\\}\\}=0$．"
+   }
+  ],
+  "idea": {
+   "tex": "保存量の括弧は保存量である．原題の一般論を角運動量で具体化した．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ポアソン括弧",
+   "ヤコビ恒等式",
+   "角運動量",
+   "保存量"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-088",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 1,
+  "minutes": 20,
+  "theme": "具体的な3つの関数でヤコビ恒等式の各項を計算する",
+  "topic": "具体的な3つの関数でヤコビ恒等式の各項を計算する",
+  "statement": {
+   "tex": "$f=q^2p$，$g=p^2$，$h=qp^3$ とする．\n\\begin{enumerate}\n\\item $\\{f,\\{g,h\\}\\}$，$\\{g,\\{h,f\\}\\}$，$\\{h,\\{f,g\\}\\}$ をそれぞれ求めよ．\n\\item 和が $0$ になることを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-16qp^4$，$20qp^4$，$-4qp^4$　(2) $0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\{g,h\\}=-2p\\cdot p^3=-2p^4$，$\\{h,f\\}=p^3\\cdot q^2-3qp^2\\cdot2qp=-5q^2p^3$，$\\{f,g\\}=4qp^2$．"
+   }
+  ],
+  "idea": {
+   "tex": "ヤコビ恒等式は項ごとには $0$ でない．原題の一般の証明を，具体的な計算で確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 0"
+  },
+  "methods": [],
+  "tags": [
+   "ポアソン括弧",
+   "ヤコビ恒等式"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "AM-04-009",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -2473,6 +2573,1129 @@
   }
  },
  {
+  "id": "AM-04-089",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 2,
+  "minutes": 30,
+  "theme": "べき型正準変換とゲージ変換の母関数",
+  "topic": "べき型正準変換とゲージ変換の母関数",
+  "statement": {
+   "tex": "1自由度の正準変数 $(q,p)$（$q,p>0$）から $(Q,P)$ への変換を考える．\n\\begin{enumerate}\n\\item $Q=q^kp^f$，$P=q^mp^n$ が正準変換となるための $k,f,m,n$ の条件を求め，この族が実質1パラメータ $k$ で $Q=q^kp^{k-1}$，$P=q^{1-k}p^{2-k}$ と書けることを示せ．\n\\item $k=2$ の変換について，第1種母関数 $F_1(q,Q)$（$p=\\partial F_1/\\partial q$，$P=-\\partial F_1/\\partial Q$）を求めよ．\n\\item 電荷 $e$，質量 $\\mu$ の粒子が $x$ 方向の一様電場 $E$ 中にある．スカラーポテンシャル $\\varphi=-Ex$，$\\boldsymbol A=0$ の記述から，$\\varphi'=0$ となるゲージへ移るゲージ関数 $f(x,t)$（$\\boldsymbol A'=\\boldsymbol A+\\nabla f$，$\\varphi'=\\varphi-\\partial_tf$）を求めよ．対応する正準変換の第2種母関数 $F_2(x,P,t)$ と新しいハミルトニアン $K$ を求め，新旧の正準運動量の関係を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $k+m=1$，$f+n=1$，$kn-fm=1$（$\\Rightarrow f=k-1$）．　(2) $F_1=-Q/q$．　(3) $f=-Ext$，$\\boldsymbol A'=-Et\\,\\hat x$；$F_2=xP+eExt$，$K=\\frac{(P+eEt)^2}{2\\mu}$，$P=p-eEt$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 正準である条件は $\\{Q,P\\}_{q,p}=1$．\n\\[ \\{Q,P\\}=\\partial_qQ\\,\\partial_pP-\\partial_pQ\\,\\partial_qP=(kn-fm)\\,q^{k+m-1}p^{f+n-1} . \\]\nこれが恒等的に1となるには $k+m=1$，$f+n=1$，$kn-fm=1$．前2式を代入すると $k(1-f)-f(1-k)=k-f=1$，よって $f=k-1$，$m=1-k$，$n=2-k$．\n\n(2) $k=2$：$Q=q^2p$，$P=q^{-1}$．$p=Q/q^2$ を $\\partial F_1/\\partial q$ とおくと $F_1=-Q/q+g(Q)$．$P=-\\partial F_1/\\partial Q=1/q-g'(Q)$ が $1/q$ に一致するので $g=$ 定数．$F_1=-Q/q$．\n\n(3) $\\boldsymbol A'=\\nabla f$，$\\varphi'=-Ex-\\partial_tf=0$ から $f=-Ext$（定数を除く），$\\boldsymbol A'=-Et\\,\\hat x$．運動学的運動量 $p-eA$ がゲージ不変であることから新しい正準運動量は $P=p+e\\,\\partial_xf=p-eEt$．これを生む母関数は $F_2=xP-ef(x,t)=xP+eExt$：実際 $p=\\partial F_2/\\partial x=P+eEt$，$X=\\partial F_2/\\partial P=x$．\n\\[ K=H+\\frac{\\partial F_2}{\\partial t}=\\frac{p^2}{2\\mu}-eEx+eEx=\\frac{(P+eEt)^2}{2\\mu}=\\frac{(P-eA'_x)^2}{2\\mu}+e\\varphi' . \\]\n$K$ は $X$ を含まないので $P$ が保存し，$p=P+eEt$ は時間とともに増える．すなわち正準運動量はゲージ依存で，同じ運動が一方のゲージでは「保存量」，他方では「一様に増加する量」として現れる．"
+   }
+  ],
+  "idea": {
+   "tex": "{Q,P}=1 の指数条件からべき型変換の族が1パラメータに縮む．ゲージ変換は F2=xP−ef の正準変換で，正準運動量の保存性もゲージ依存．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $F_1$：-Q/q\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "母関数",
+   "ポアソン括弧",
+   "ゲージ変換"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-090",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 2,
+  "minutes": 25,
+  "theme": "運動の定数の構成とハミルトニアンの分解",
+  "topic": "運動の定数の構成とハミルトニアンの分解",
+  "statement": {
+   "tex": "2自由度系のハミルトニアン\n\\[ H=q_1p_1-q_2p_2+aq_1^2+bq_2^2 \\]\n（$a,b$ は定数）を考える．\n\\begin{enumerate}\n\\item $(p_1+cq_1)/q_2$ が運動の定数となる $c$，および $(p_2+c'q_2)/q_1$ が運動の定数となる $c'$ を求めよ．また $u_2=q_1q_2$ も運動の定数であることを示せ．\n\\item (1)で得た $u_1=(p_1+cq_1)/q_2$，$u_3=(p_2+c'q_2)/q_1$ と $u_2$ を用いて $H$ を表せ．\n\\item ポアソン括弧 $\\{u_1,u_2\\}$，$\\{u_2,u_3\\}$，$\\{u_1,u_3\\}$ を計算し，ポアソンの定理（運動の定数の括弧は運動の定数）と矛盾しないことを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $c=a$，$c'=-b$．　(2) $H=u_2(u_1-u_3)$．　(3) $\\{u_1,u_2\\}=-1$，$\\{u_2,u_3\\}=1$，$\\{u_1,u_3\\}=(u_3-u_1)/u_2=-H/u_2^2$（いずれも運動の定数）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "正準方程式：$\\dot q_1=q_1$，$\\dot p_1=-p_1-2aq_1$，$\\dot q_2=-q_2$，$\\dot p_2=p_2-2bq_2$．\n\n(1) $\\frac{d}{dt}(p_1+cq_1)=-p_1+(c-2a)q_1$．これが $-(p_1+cq_1)$ に等しければ $p_1+cq_1\\propto e^{-t}$，$q_2\\propto e^{-t}$ で比が一定．条件 $c-2a=-c$ から $c=a$．同様に $\\frac{d}{dt}(p_2+c'q_2)=p_2-(2b+c')q_2$ を $p_2+c'q_2$ に等しくすると $c'=-b$，これは $e^{t}$ で増え $q_1\\propto e^{t}$ と比が一定．$\\frac{d}{dt}(q_1q_2)=q_1q_2-q_1q_2=0$．\n\n(2) $H=q_1(p_1+aq_1)-q_2(p_2-bq_2)=q_1q_2\\,u_1-q_1q_2\\,u_3=u_2(u_1-u_3)$．\n\n(3) $\\{u_1,u_2\\}=-\\frac{\\partial u_1}{\\partial p_1}\\frac{\\partial u_2}{\\partial q_1}=-\\frac{1}{q_2}q_2=-1$．$\\{u_2,u_3\\}=\\frac{\\partial u_2}{\\partial q_2}\\frac{\\partial u_3}{\\partial p_2}=q_1\\cdot\\frac1{q_1}=1$．\n\\[ \\{u_1,u_3\\}=\\frac{\\partial u_1}{\\partial q_1}\\frac{\\partial u_3}{\\partial p_1}-\\frac{\\partial u_1}{\\partial p_1}\\frac{\\partial u_3}{\\partial q_1}+\\frac{\\partial u_1}{\\partial q_2}\\frac{\\partial u_3}{\\partial p_2}-\\frac{\\partial u_1}{\\partial p_2}\\frac{\\partial u_3}{\\partial q_2}=-\\frac1{q_2}\\Big(-\\frac{u_3}{q_1}\\Big)+\\Big(-\\frac{u_1}{q_2}\\Big)\\frac{1}{q_1}=\\frac{u_3-u_1}{u_2}. \\]\n(2)より $=-H/u_2^2$．いずれも運動の定数の関数であり，ポアソンの定理と整合する（新しい独立な定数は生まれない）．2自由度系で独立な時間によらない運動の定数は高々3個であり，$u_1,u_2,u_3$ がそれに当たり，$H$ はそれらの関数となる．"
+   }
+  ],
+  "idea": {
+   "tex": "成長・減衰する組合せの比をとると運動の定数が作れ，H もそれらで u2(u1−u3) と分解される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ポアソン括弧",
+   "運動の定数",
+   "ポアソンの定理",
+   "正準方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-091",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 2,
+  "minutes": 20,
+  "theme": "多変数ルジャンドル変換とヘッセ行列",
+  "topic": "多変数ルジャンドル変換とヘッセ行列",
+  "statement": {
+   "tex": "滑らかな凸関数 $F(x_1,\\dots,x_n)$ に対し，$s_i=\\partial F/\\partial x_i$ が $x$ について一意に解けるとし，$G(s)=\\sum_i x_is_i-F$ と定める（$\\partial G/\\partial s_i=x_i$ は既知としてよい）．\n\\begin{enumerate}\n\\item $G$ のヘッセ行列 $\\left(\\partial^2G/\\partial s_i\\partial s_j\\right)$ が $F$ のヘッセ行列 $\\left(\\partial^2F/\\partial x_i\\partial x_j\\right)$ の逆行列であることを示せ．\n\\item $n=2$，$F=\\tfrac12\\boldsymbol{x}^{\\mathsf T}A\\boldsymbol{x}+\\boldsymbol{b}\\cdot\\boldsymbol{x}$（$A=\\begin{pmatrix}a&c\\\\c&b\\end{pmatrix}$ は正定値，$\\boldsymbol b=(b_1,b_2)$）のとき $G(s_1,s_2)$ を求めよ．\n\\item $n=1$，$F(x)=e^x$ のとき $G(s)$ を求め，$G''(s)\\,F''(x)=1$ を確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $G=\\tfrac12(\\boldsymbol s-\\boldsymbol b)^{\\mathsf T}A^{-1}(\\boldsymbol s-\\boldsymbol b)$．　(3) $G=s\\ln s-s$（$s>0$），$G''=1/s=e^{-x}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\partial G/\\partial s_i=x_i(s)$ なので $\\partial^2G/\\partial s_i\\partial s_j=\\partial x_i/\\partial s_j$．一方 $s_i=\\partial F/\\partial x_i$ より $\\partial s_i/\\partial x_j=\\partial^2F/\\partial x_i\\partial x_j\\equiv H_{ij}$．写像 $x\\mapsto s$ とその逆写像のヤコビ行列は互いに逆行列なので $(\\partial x_i/\\partial s_j)=H^{-1}$．よって $G$ のヘッセ行列は $H^{-1}$．特に $F$ が凸（$H$ 正定値）なら $G$ も凸．\n\n(2) $\\boldsymbol s=A\\boldsymbol x+\\boldsymbol b$ より $\\boldsymbol x=A^{-1}(\\boldsymbol s-\\boldsymbol b)$．\n\\[G=\\boldsymbol s\\cdot\\boldsymbol x-\\tfrac12\\boldsymbol x^{\\mathsf T}A\\boldsymbol x-\\boldsymbol b\\cdot\\boldsymbol x=(\\boldsymbol s-\\boldsymbol b)\\cdot\\boldsymbol x-\\tfrac12\\boldsymbol x^{\\mathsf T}A\\boldsymbol x=\\tfrac12(\\boldsymbol s-\\boldsymbol b)^{\\mathsf T}A^{-1}(\\boldsymbol s-\\boldsymbol b).\\]\nヘッセ行列は $A^{-1}$ で (1) と整合．成分では $A^{-1}=\\frac{1}{ab-c^2}\\begin{pmatrix}b&-c\\\\-c&a\\end{pmatrix}$．\n\n(3) $s=e^x$ より $x=\\ln s$（$s>0$ のみ定義される）．$G=s\\ln s-s$．$G''(s)=1/s$，$F''(x)=e^x=s$ なので積は1．"
+   }
+  ],
+  "idea": {
+   "tex": "ルジャンドル変換は勾配写像の逆写像を作る操作なので，2階微分（ヘッセ行列）が互いに逆行列になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ルジャンドル変換",
+   "凸関数",
+   "ヘッセ行列"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-092",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 2,
+  "minutes": 25,
+  "theme": "位相空間面積と断熱不変量",
+  "topic": "位相空間面積と断熱不変量",
+  "statement": {
+   "tex": "質量 $m$，ばね定数 $k$ の調和振動子 $H=\\dfrac{p^2}{2m}+\\dfrac12kx^2$ を考える．\n\\begin{enumerate}\n\\item エネルギー $E$ の軌道が位相空間 $(x,p)$ で囲む面積 $J=\\oint p\\,dx$ を求め，$J=2\\pi E/\\omega$（$\\omega=\\sqrt{k/m}$）を示せ．\n\\item ばね定数を周期より十分ゆっくりと $k_0$ から $4k_0$ に変化させる．$J$ が断熱不変量であることを用いて，最終エネルギーと最終振幅を初期値 $E_0$，$A_0$ で表せ．\n\\item 逆に $k$ を一瞬で $k_0\\to4k_0$ に変えた場合，$x=A_0$（静止）の瞬間に変えたときと $x=0$ の瞬間に変えたときの最終エネルギーをそれぞれ求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $J=\\pi\\sqrt{2mE}\\sqrt{2E/k}=2\\pi E/\\omega$．　(2) $E_f=2E_0$，$A_f=A_0/\\sqrt2$．　(3) $x=A_0$ で変えると $E_f=4E_0$，$x=0$ で変えると $E_f=E_0$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 軌道は $\\dfrac{p^2}{2mE}+\\dfrac{x^2}{2E/k}=1$ の楕円で，半軸 $\\sqrt{2mE}$，$\\sqrt{2E/k}$．面積 $J=\\pi\\sqrt{2mE}\\sqrt{2E/k}=2\\pi E\\sqrt{m/k}=2\\pi E/\\omega$．\n\n(2) $J$ 一定より $E\\propto\\omega\\propto\\sqrt k$．$k$ が4倍で $\\omega$ は2倍，よって $E_f=2E_0$．振幅は $E=\\frac12kA^2$ より $A^2=2E/k$，$A_f^2=2\\cdot2E_0/(4k_0)=A_0^2/2$，$A_f=A_0/\\sqrt2$．\n\n(3) 一瞬の変化では $x,p$ は連続．$x=A_0,p=0$ のとき：$E_f=\\frac12(4k_0)A_0^2=4E_0$．$x=0,p=\\sqrt{2mE_0}$ のとき：$E_f=p^2/2m=E_0$．位相に依存し，位相平均すると $\\frac12(4E_0+E_0)=\\frac52E_0$ となり，断熱過程の $2E_0$ より大きい（急激な変化では位相空間面積は保存されない）．"
+   }
+  ],
+  "idea": {
+   "tex": "位相空間で軌道が囲む面積は作用変数であり，パラメータをゆっくり変えると保存される（断熱不変量）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $J$：2πE/ω\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "位相空間",
+   "断熱不変量",
+   "作用変数",
+   "調和振動子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-093",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 2,
+  "minutes": 25,
+  "theme": "べき関数と2次形式のルジャンドル変換",
+  "topic": "べき関数と2次形式のルジャンドル変換",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $\\alpha>1$ とし，$v>0$ の関数 $F(v)=v^\\alpha/\\alpha$ のルジャンドル変換 $G(w)=wv-F(v)$（$w=F'(v)$）を求めよ．$G(w)=w^\\beta/\\beta$ の形になることを示し，$\\alpha$ と $\\beta$ の関係を求めよ．また $\\alpha=2$ のときの意味を述べよ．\n\\item 能動変数 $u,v$，受動変数 $x,y$ をもつ関数 $F(x,y;u,v)=\\frac12(xu^2+2kuv+yv^2)$（$k$ は定数）を，$u,v$ についてルジャンドル変換した $G(x,y;w_x,w_y)$ を求め，変換が定義できる条件を述べよ．さらに受動変数についての関係 $\\partial G/\\partial x=-\\partial F/\\partial x$ を確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $G=w^\\beta/\\beta$，$\\frac1\\alpha+\\frac1\\beta=1$．$\\alpha=2$ で自己双対 (2) $G=\\dfrac{yw_x^2-2kw_xw_y+xw_y^2}{2(xy-k^2)}$，条件 $xy\\ne k^2$；$\\partial_xG=-\\frac12u^2=-\\partial_xF$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $w=F'(v)=v^{\\alpha-1}$ より $v=w^{1/(\\alpha-1)}$．$G=wv-\\frac{v^\\alpha}\\alpha=w^{\\alpha/(\\alpha-1)}\\left(1-\\frac1\\alpha\\right)$．$\\beta=\\frac{\\alpha}{\\alpha-1}$ とおくと $1-\\frac1\\alpha=\\frac1\\beta$ なので $G=\\frac{w^\\beta}\\beta$，$\\frac1\\alpha+\\frac1\\beta=1$（ヤングの不等式 $vw\\le\\frac{v^\\alpha}\\alpha+\\frac{w^\\beta}\\beta$ の等号条件に対応）．$\\alpha=2$ では $\\beta=2$ で，$\\frac{v^2}2$ は自己双対（運動エネルギー $\\frac m2v^2\\leftrightarrow\\frac{p^2}{2m}$）．\n\n(2) $w_x=xu+kv,\\ w_y=ku+yv$．係数行列 $\\begin{pmatrix}x&k\\\\k&y\\end{pmatrix}$ が正則（$xy\\ne k^2$）なら逆に解けて $u=\\frac{yw_x-kw_y}{xy-k^2},\\ v=\\frac{xw_y-kw_x}{xy-k^2}$．2次形式なので $G=w_xu+w_yv-F=\\frac12(w_xu+w_yv)$ より\n\\[ G=\\frac{yw_x^2-2kw_xw_y+xw_y^2}{2(xy-k^2)}. \\]\n$xy=k^2$ ではヘッセ行列が退化し変換は定義できない（例：$k=3/2$ なら $xy=9/4$ 上）．受動変数：\n\\[ \\frac{\\partial G}{\\partial x}=\\frac{w_y^2}{2(xy-k^2)}-\\frac{y(yw_x^2-2kw_xw_y+xw_y^2)}{2(xy-k^2)^2}=-\\frac{(yw_x-kw_y)^2}{2(xy-k^2)^2}=-\\frac{u^2}2=-\\frac{\\partial F}{\\partial x}. \\]\n同様に $\\partial G/\\partial y=-v^2/2=-\\partial F/\\partial y$．"
+   }
+  ],
+  "idea": {
+   "tex": "ルジャンドル変換はべき乗則の指数を共役指数に移し，2次形式では係数行列を逆行列に置き換える；受動変数の微分は符号が反転する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ルジャンドル変換",
+   "共役指数",
+   "2次形式",
+   "受動変数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-094",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 2,
+  "minutes": 25,
+  "theme": "双曲型ハミルトニアンの保存量の括弧代数",
+  "topic": "双曲型ハミルトニアンの保存量の括弧代数",
+  "statement": {
+   "tex": "2自由度系のハミルトニアン\n\\[ H=C_2q_2^2-C_1q_1^2+q_1p_1-q_2p_2 \\]\n（$C_1,C_2$ は定数）を考える．\n\\begin{enumerate}\n\\item $f_1=q_1q_2$，$f_2=(p_2-C_2q_2)/q_1$，$f_3=(p_1-C_1q_1)/q_2$ がいずれも保存量であることを示し，ポアソン括弧 $\\{f_1,f_2\\}$，$\\{f_1,f_3\\}$，$\\{f_2,f_3\\}$ を求めよ．$\\{f_2,f_3\\}$ は $f_1,f_2,f_3$ で表せ．\n\\item 第2種母関数 $F_2(q,P)=q_1P_1+q_2P_2+\\frac12(C_1q_1^2+C_2q_2^2)$ による正準変換で新しいハミルトニアン $K$ を求めよ．新変数で $f_2,f_3$ はどう表されるか．\n\\item 初期条件 $q_1(0)=q_2(0)=1$，$p_1(0)=p_2(0)=0$ のもとで $q_1,q_2,p_1,p_2$ を時間の関数として求め，$f_1,f_2,f_3$ の値を確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\{f_1,f_2\\}=1$，$\\{f_1,f_3\\}=1$，$\\{f_2,f_3\\}=(f_3-f_2)/f_1$．\n(2) $K=Q_1P_1-Q_2P_2$，$f_2=P_2/Q_1$，$f_3=P_1/Q_2$．\n(3) $q_1=e^t$，$q_2=e^{-t}$，$p_1=2C_1\\sinh t$，$p_2=-2C_2\\sinh t$；$f_1=1$，$f_2=-C_2$，$f_3=-C_1$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "正準方程式：$\\dot q_1=q_1$，$\\dot q_2=-q_2$，$\\dot p_1=2C_1q_1-p_1$，$\\dot p_2=p_2-2C_2q_2$．\n(1) $\\dot f_1=\\dot q_1q_2+q_1\\dot q_2=q_1q_2-q_1q_2=0$．\n$u=p_2-C_2q_2$ とおくと $\\dot u=p_2-2C_2q_2+C_2q_2=u$ なので $\\dot f_2=\\frac{\\dot u}{q_1}-\\frac{u\\dot q_1}{q_1^2}=\\frac{u}{q_1}-\\frac{u}{q_1}=0$．同様に $w=p_1-C_1q_1$ は $\\dot w=2C_1q_1-p_1-C_1q_1=-w$，$\\dot f_3=\\frac{-w}{q_2}-\\frac{w(-q_2)}{q_2^2}=0$．（$\\{f_i,H\\}=0$ と同値．）\n括弧：$f_1$ は運動量を含まないので $\\{f_1,g\\}=\\sum_i\\frac{\\partial f_1}{\\partial q_i}\\frac{\\partial g}{\\partial p_i}$．$\\{f_1,f_2\\}=q_1\\cdot\\frac{1}{q_1}=1$，$\\{f_1,f_3\\}=q_2\\cdot\\frac1{q_2}=1$．\n$\\{f_2,f_3\\}=\\frac{\\partial f_2}{\\partial q_1}\\frac{\\partial f_3}{\\partial p_1}-\\frac{\\partial f_2}{\\partial p_2}\\frac{\\partial f_3}{\\partial q_2}=-\\frac{u}{q_1^2}\\cdot\\frac{1}{q_2}+\\frac1{q_1}\\cdot\\frac{w}{q_2^2}=\\frac{q_1w-q_2u}{q_1^2q_2^2}=\\frac{f_3-f_2}{f_1}$．\n保存量の括弧が再び保存量の関数になっていることはポアソンの定理と整合する．なお $\\{f_1,f_2\\}=1$ なので $(f_1,f_2)$ は正準共役な保存量の対をなす．\n(2) $p_i=\\partial F_2/\\partial q_i$ より $p_1=P_1+C_1q_1$，$p_2=P_2+C_2q_2$，$Q_i=\\partial F_2/\\partial P_i=q_i$．代入すると\n$H=C_2Q_2^2-C_1Q_1^2+Q_1(P_1+C_1Q_1)-Q_2(P_2+C_2Q_2)=Q_1P_1-Q_2P_2$．$F_2$ は時間によらないので $K=Q_1P_1-Q_2P_2$．$p_2-C_2q_2=P_2$，$p_1-C_1q_1=P_1$ だから $f_2=P_2/Q_1$，$f_3=P_1/Q_2$．$K$ の流れは $Q_1\\propto e^t,P_1\\propto e^{-t},Q_2\\propto e^{-t},P_2\\propto e^t$ なので保存は自明．\n(3) $Q_1=e^t$，$Q_2=e^{-t}$，$P_1=P_1(0)e^{-t}$，$P_2=P_2(0)e^{t}$．初期値 $P_1(0)=p_1(0)-C_1q_1(0)=-C_1$，$P_2(0)=-C_2$．よって\n$p_1=P_1+C_1q_1=C_1(e^t-e^{-t})=2C_1\\sinh t$，$p_2=P_2+C_2q_2=-C_2(e^t-e^{-t})=-2C_2\\sinh t$．\n確認：$f_1=e^te^{-t}=1$，$f_2=(-2C_2\\sinh t-C_2e^{-t})/e^t=-C_2$，$f_3=(2C_1\\sinh t-C_1e^t)/e^{-t}=-C_1$．いずれも一定．"
+   }
+  ],
+  "idea": {
+   "tex": "保存量どうしの括弧が閉じた代数をなし，簡単な母関数で双曲型の Q P 型ハミルトニアンに帰着すると保存量の意味が透けて見える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ポアソン括弧",
+   "保存量",
+   "ポアソンの定理",
+   "正準変換",
+   "双曲型流れ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-095",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 2,
+  "minutes": 25,
+  "theme": "第1種母関数で線形化されるハミルトニアン",
+  "topic": "第1種母関数で線形化されるハミルトニアン",
+  "statement": {
+   "tex": "$q>0$，$p>0$ の領域で第1種母関数 $F_1(q,Q)=e^Q\\ln q$ による正準変換を考える．\n\\begin{enumerate}\n\\item $Q,P$ を $q,p$ で表し，$\\{Q,P\\}_{q,p}=1$ を確かめよ．\n\\item ハミルトニアン $H=\\alpha\\,qp\\ln q+\\beta\\ln(qp)$（$\\alpha,\\beta$ は定数）を新変数で表し，$Q(t)$，$P(t)$ を求めよ．\n\\item 初期条件 $q(0)=q_0$，$p(0)=p_0$ に対し $q(t)$，$p(t)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $Q=\\ln(qp)$，$P=-qp\\ln q$．\n(2) $K=-\\alpha P+\\beta Q$，$Q=Q_0-\\alpha t$，$P=P_0-\\beta t$（$Q_0=\\ln(q_0p_0)$，$P_0=-q_0p_0\\ln q_0$）．\n(3) $\\ln q(t)=e^{\\alpha t}\\left(\\ln q_0+\\dfrac{\\beta t}{q_0p_0}\\right)$，$p(t)=\\dfrac{q_0p_0e^{-\\alpha t}}{q(t)}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $p=\\partial F_1/\\partial q=e^Q/q$，$P=-\\partial F_1/\\partial Q=-e^Q\\ln q$．第1式より $e^Q=qp$，すなわち $Q=\\ln(qp)$，$P=-qp\\ln q$．\n$\\{Q,P\\}=\\frac{\\partial Q}{\\partial q}\\frac{\\partial P}{\\partial p}-\\frac{\\partial Q}{\\partial p}\\frac{\\partial P}{\\partial q}=\\frac1q(-q\\ln q)-\\frac1p\\left(-p\\ln q-p\\right)=-\\ln q+\\ln q+1=1$．\n(2) $qp\\ln q=-P$，$\\ln(qp)=Q$ なので，$F_1$ が時間によらないことから $K=H=-\\alpha P+\\beta Q$．\n$\\dot Q=\\partial K/\\partial P=-\\alpha$，$\\dot P=-\\partial K/\\partial Q=-\\beta$．よって $Q=Q_0-\\alpha t$，$P=P_0-\\beta t$．\n(3) 逆変換は $qp=e^Q$，$\\ln q=-P/(qp)=-Pe^{-Q}$．代入すると\n\\[ \\ln q(t)=-(P_0-\\beta t)e^{-Q_0+\\alpha t}=\\frac{(q_0p_0\\ln q_0+\\beta t)e^{\\alpha t}}{q_0p_0}=e^{\\alpha t}\\left(\\ln q_0+\\frac{\\beta t}{q_0p_0}\\right), \\]\n$p(t)=e^{Q}/q=q_0p_0e^{-\\alpha t}/q(t)$．\n検算（$\\beta=0$）：$H=\\alpha qp\\ln q$ より $\\dot q=\\alpha q\\ln q$，すなわち $\\frac{d}{dt}\\ln q=\\alpha\\ln q$ で $\\ln q=e^{\\alpha t}\\ln q_0$ と一致．$\\alpha=0$ なら $\\dot q=\\beta/p$，$\\dot p=-\\beta/q$ で $qp$ が一定，$\\ln q=\\ln q_0+\\beta t/(q_0p_0)$ と一致．"
+   }
+  ],
+  "idea": {
+   "tex": "与えられた母関数の新変数が H の構成要素そのものになるように H を選ぶと，非線形な系が新変数で一様運動になる（逆向きの設計）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $Q$：log(qp) ; $P$：-qp log(q)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "第1種母関数",
+   "ポアソン括弧",
+   "ハミルトン方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-096",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 2,
+  "minutes": 30,
+  "theme": "相対論的粒子の正準形式と運動",
+  "topic": "相対論的粒子の正準形式と運動",
+  "statement": {
+   "tex": "静止質量 $m$ の粒子の一次元相対論的運動を $L=-mc^2\\sqrt{1-\\dot x^2/c^2}-V(x)$ で記述する．\n\\begin{enumerate}\n\\item 正準運動量 $p$ と Hamiltonian $H(x,p)$ を求めよ．\n\\item 一定の力 $F$（$V=-Fx$）を受け，$t=0$ に $x=0$ で静止していた粒子の $x(t)$ を正準方程式から求めよ．$t\\to\\infty$ で速さはどうなるか．\n\\item $V=\\frac12 kx^2$ の相対論的振動子を考え，振幅 $A$ を与える．$\\frac12 kA^2\\ll mc^2$ と $\\frac12 kA^2\\gg mc^2$ の二つの極限で周期 $T$ の主要項を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p=\\dfrac{m\\dot x}{\\sqrt{1-\\dot x^2/c^2}}$，$H=c\\sqrt{p^2+m^2c^2}+V$ (2) $x=\\dfrac{mc^2}{F}\\left(\\sqrt{1+(Ft/mc)^2}-1\\right)$，速さは $c$ に近づく (3) $T\\approx2\\pi\\sqrt{m/k}$，$T\\approx4A/c$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $p=\\partial L/\\partial\\dot x=m\\dot x/\\sqrt{1-\\dot x^2/c^2}$．これを解くと $\\dot x=cp/\\sqrt{p^2+m^2c^2}$ で，\n\\[ H=\\dot xp-L=\\frac{mc^2}{\\sqrt{1-\\dot x^2/c^2}}+V=c\\sqrt{p^2+m^2c^2}+V(x) . \\]\n(2) 正準方程式 $\\dot p=-\\partial H/\\partial x=F$ より $p=Ft$．$\\dot x=\\partial H/\\partial p=\\dfrac{cFt}{\\sqrt{(Ft)^2+m^2c^2}}$ を積分して\n\\[ x(t)=\\frac{mc^2}{F}\\left(\\sqrt{1+\\left(\\frac{Ft}{mc}\\right)^2}-1\\right) \\]\n（双曲線運動）．$t\\to\\infty$ で $\\dot x\\to c$．速さは光速を超えない．\n\n(3) エネルギー保存 $\\mathcal E=mc^2+\\frac12kA^2=c\\sqrt{p^2+m^2c^2}+\\frac12kx^2$ より，$\\dot x=c\\sqrt{1-\\left(\\dfrac{mc^2}{\\mathcal E-kx^2/2}\\right)^2}$．\n\\[ T=4\\int_0^A\\frac{dx}{\\dot x} . \\]\n$\\frac12 kA^2\\ll mc^2$ では非相対論的極限 $\\dot x^2\\approx(k/m)(A^2-x^2)$ となり $T\\approx2\\pi\\sqrt{m/k}$．\n$\\frac12kA^2\\gg mc^2$ では $\\mathcal E-\\frac12kx^2\\gg mc^2$ がほぼ全区間で成り立ち $\\dot x\\approx c$．速さが $c$ より小さいのは転回点近くの幅 $\\sim mc^2/(kA)\\ll A$ の領域だけなので，$T\\approx 4A/c$（振幅に比例して周期が伸びる）．"
+   }
+  ],
+  "idea": {
+   "tex": "相対論的 Hamiltonian $c\\sqrt{p^2+m^2c^2}+V$ から，一定力では双曲線運動，強く励起した振動子では周期 $4A/c$ という非等時性が出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "特殊相対論",
+   "Hamiltonian",
+   "双曲線運動",
+   "相対論的振動子",
+   "正準方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-097",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 2,
+  "minutes": 30,
+  "theme": "極座標の正準運動量と角運動量",
+  "topic": "極座標の正準運動量と角運動量",
+  "statement": {
+   "tex": "三次元の直交座標 $\\boldsymbol x=(x_1,x_2,x_3)$，運動量 $\\boldsymbol p$ と極座標 $(r,\\theta,\\phi)$（$x_1=r\\sin\\theta\\cos\\phi$，$x_2=r\\sin\\theta\\sin\\phi$，$x_3=r\\cos\\theta$）を，母関数 $U'(r,\\theta,\\phi,p_1,p_2,p_3)=\\boldsymbol p\\cdot\\boldsymbol x(r,\\theta,\\phi)$ による点変換で結ぶ．角運動量を $\\boldsymbol L=\\boldsymbol x\\times\\boldsymbol p$，単位ベクトルを $\\boldsymbol e_\\theta=(\\cos\\theta\\cos\\phi,\\cos\\theta\\sin\\phi,-\\sin\\theta)$，$\\boldsymbol e_\\phi=(-\\sin\\phi,\\cos\\phi,0)$ とする．\n\\begin{enumerate}\n\\item $p_r=\\dfrac{\\boldsymbol x\\cdot\\boldsymbol p}{r}$，$p_\\phi=L_3$，$p_\\theta=\\boldsymbol L\\cdot\\boldsymbol e_\\phi$ を示せ．\n\\item $\\boldsymbol L\\cdot\\boldsymbol e_\\theta=-p_\\phi/\\sin\\theta$ を示し，$|\\boldsymbol L|^2=p_\\theta^2+\\dfrac{p_\\phi^2}{\\sin^2\\theta}$ を導け．\n\\item (1)(2) を使って $|\\boldsymbol p|^2=p_r^2+\\dfrac{1}{r^2}\\left(p_\\theta^2+\\dfrac{p_\\phi^2}{\\sin^2\\theta}\\right)$ を，成分の計算をせずに導け．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)　(2)　(3) 証明（解説参照）．$p_r=\\boldsymbol x\\cdot\\boldsymbol p/r$，$p_\\theta=\\boldsymbol L\\cdot\\boldsymbol e_\\phi$，$p_\\phi=L_3$，$|\\boldsymbol L|^2=p_\\theta^2+p_\\phi^2/\\sin^2\\theta$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $p_q=\\partial U'/\\partial q=\\boldsymbol p\\cdot\\partial\\boldsymbol x/\\partial q$．$\\partial\\boldsymbol x/\\partial r=\\boldsymbol x/r$ より $p_r=\\boldsymbol x\\cdot\\boldsymbol p/r$．\n$\\partial\\boldsymbol x/\\partial\\phi=(-x_2,x_1,0)$ より $p_\\phi=x_1p_2-x_2p_1=L_3$．\n$\\partial\\boldsymbol x/\\partial\\theta=r\\boldsymbol e_\\theta$ で，$\\boldsymbol e_\\theta=\\boldsymbol e_\\phi\\times\\boldsymbol e_r$（$\\boldsymbol e_r=\\boldsymbol x/r$）だから\n\\[ p_\\theta=r\\boldsymbol p\\cdot(\\boldsymbol e_\\phi\\times\\boldsymbol e_r)=\\boldsymbol e_\\phi\\cdot(\\boldsymbol x\\times\\boldsymbol p)=\\boldsymbol L\\cdot\\boldsymbol e_\\phi . \\]\n(2) $\\boldsymbol e_3=\\cos\\theta\\,\\boldsymbol e_r-\\sin\\theta\\,\\boldsymbol e_\\theta$ で，$\\boldsymbol L\\perp\\boldsymbol e_r$ だから $L_3=-\\sin\\theta\\,\\boldsymbol L\\cdot\\boldsymbol e_\\theta$，すなわち $\\boldsymbol L\\cdot\\boldsymbol e_\\theta=-p_\\phi/\\sin\\theta$．$\\boldsymbol L$ は $\\boldsymbol e_\\theta,\\boldsymbol e_\\phi$ の張る面内にあるので\n\\[ |\\boldsymbol L|^2=(\\boldsymbol L\\cdot\\boldsymbol e_\\theta)^2+(\\boldsymbol L\\cdot\\boldsymbol e_\\phi)^2=\\frac{p_\\phi^2}{\\sin^2\\theta}+p_\\theta^2 . \\]\n(3) ベクトル恒等式 $|\\boldsymbol x\\times\\boldsymbol p|^2=r^2|\\boldsymbol p|^2-(\\boldsymbol x\\cdot\\boldsymbol p)^2$ より $|\\boldsymbol p|^2=p_r^2+|\\boldsymbol L|^2/r^2$．(2) を代入して求める式を得る．"
+   }
+  ],
+  "idea": {
+   "tex": "極座標の正準運動量は $\\boldsymbol x\\cdot\\boldsymbol p/r$ と角運動量の成分そのものであり，運動エネルギーの分解は $|\\boldsymbol p|^2=p_r^2+L^2/r^2$ の言い換えにすぎない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "極座標",
+   "角運動量",
+   "母関数",
+   "点変換"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-098",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 2,
+  "minutes": 30,
+  "theme": "無限小回転の生成子と角運動量",
+  "topic": "無限小回転の生成子と角運動量",
+  "statement": {
+   "tex": "三次元の粒子の正準変数 $(\\boldsymbol x,\\boldsymbol p)$ に対し，単位ベクトル $\\boldsymbol n$ と無限小量 $\\varepsilon$ を用いた母関数\n\\[ U'(\\boldsymbol x,\\boldsymbol p')=\\boldsymbol x\\cdot\\boldsymbol p'+\\varepsilon\\,\\boldsymbol n\\cdot(\\boldsymbol x\\times\\boldsymbol p') \\]\n（$\\boldsymbol p=\\partial U'/\\partial\\boldsymbol x$，$\\boldsymbol x'=\\partial U'/\\partial\\boldsymbol p'$）を考える．\n\\begin{enumerate}\n\\item $\\varepsilon$ の一次までで $\\boldsymbol x'=\\boldsymbol x+\\varepsilon\\,\\boldsymbol n\\times\\boldsymbol x$，$\\boldsymbol p'=\\boldsymbol p+\\varepsilon\\,\\boldsymbol n\\times\\boldsymbol p$ となることを示し，これが $\\boldsymbol n$ まわりの角 $\\varepsilon$ の回転であることを説明せよ．\n\\item 一般に，関数 $G$ について $U'=\\boldsymbol x\\cdot\\boldsymbol p'+\\varepsilon G(\\boldsymbol x,\\boldsymbol p')$ の変換による任意の関数 $f$ の変化が，一次で $\\delta f=\\varepsilon[f,G]$（Poisson 括弧 $[u,v]=\\sum_k(\\partial_{x_k}u\\,\\partial_{p_k}v-\\partial_{x_k}v\\,\\partial_{p_k}u)$）となることを示せ．\n\\item $[x_1,L_2]$，$[x_1,L_3]$，$[L_1,L_2]$ を計算せよ．また $H=\\boldsymbol p^2/2m+V(|\\boldsymbol x|)$ なら $[H,\\boldsymbol n\\cdot\\boldsymbol L]=0$ となり $\\boldsymbol n\\cdot\\boldsymbol L$ が保存することを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)　(2) 証明（解説参照）　(3) $[x_1,L_2]=x_3$，$[x_1,L_3]=-x_2$，$[L_1,L_2]=L_3$，$[H,\\boldsymbol n\\cdot\\boldsymbol L]=0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol n\\cdot(\\boldsymbol x\\times\\boldsymbol p')=\\boldsymbol p'\\cdot(\\boldsymbol n\\times\\boldsymbol x)=\\boldsymbol x\\cdot(\\boldsymbol p'\\times\\boldsymbol n)$ より\n\\[ \\boldsymbol x'=\\frac{\\partial U'}{\\partial\\boldsymbol p'}=\\boldsymbol x+\\varepsilon\\,\\boldsymbol n\\times\\boldsymbol x,\\qquad \\boldsymbol p=\\frac{\\partial U'}{\\partial\\boldsymbol x}=\\boldsymbol p'+\\varepsilon\\,\\boldsymbol p'\\times\\boldsymbol n . \\]\n後者から一次で $\\boldsymbol p'=\\boldsymbol p+\\varepsilon\\,\\boldsymbol n\\times\\boldsymbol p$．$\\boldsymbol x\\mapsto\\boldsymbol x+\\varepsilon\\,\\boldsymbol n\\times\\boldsymbol x$ は $\\boldsymbol n$ まわりの角 $\\varepsilon$ の回転（$\\alpha_{kj}=\\delta_{kj}+\\delta w_{kj}$ の $\\delta w$ が反対称）であり，運動量も同じく回転する．\n\n(2) $\\boldsymbol x'=\\boldsymbol x+\\varepsilon\\,\\partial G/\\partial\\boldsymbol p$，$\\boldsymbol p'=\\boldsymbol p-\\varepsilon\\,\\partial G/\\partial\\boldsymbol x$（一次では $\\boldsymbol p'$ と $\\boldsymbol p$ の区別は不要）．\n\\[ \\delta f=\\sum_k\\left(\\frac{\\partial f}{\\partial x_k}\\varepsilon\\frac{\\partial G}{\\partial p_k}-\\frac{\\partial f}{\\partial p_k}\\varepsilon\\frac{\\partial G}{\\partial x_k}\\right)=\\varepsilon[f,G] . \\]\n(1) は $G=\\boldsymbol n\\cdot\\boldsymbol L$ の場合で，角運動量が回転の生成子である．\n\n(3) $L_2=x_3p_1-x_1p_3$，$L_3=x_1p_2-x_2p_1$ より $[x_1,L_2]=\\partial L_2/\\partial p_1=x_3$，$[x_1,L_3]=\\partial L_3/\\partial p_1=-x_2$．\n$[L_1,L_2]=[x_2p_3-x_3p_2,\\,x_3p_1-x_1p_3]=x_1p_2-x_2p_1=L_3$．\n$\\boldsymbol p^2$ と $|\\boldsymbol x|$ は回転で不変なので $\\delta H=\\varepsilon[H,\\boldsymbol n\\cdot\\boldsymbol L]=0$．$d(\\boldsymbol n\\cdot\\boldsymbol L)/dt=[\\boldsymbol n\\cdot\\boldsymbol L,H]=0$ で保存する．"
+   }
+  ],
+  "idea": {
+   "tex": "回転の無限小正準変換の母関数の一次の項が $\\boldsymbol n\\cdot\\boldsymbol L$ であり，角運動量は回転の生成子として Poisson 括弧の代数 $[L_1,L_2]=L_3$ を満たす．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "回転",
+   "生成子",
+   "角運動量",
+   "Poisson括弧",
+   "保存則"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-099",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 2,
+  "minutes": 25,
+  "theme": "鏡像・時間反転と正準性",
+  "topic": "鏡像・時間反転と正準性",
+  "statement": {
+   "tex": "一自由度の正準変数 $(q,p)$ について考える．\n\\begin{enumerate}\n\\item 定数 $a,b\\ (\\ne0)$ による線形変換 $q'=aq$，$p'=bp$ が正準変換となる条件を Poisson 括弧 $[q',p']=1$ から求めよ．またそのとき，$p=\\partial U'/\\partial q$，$q'=\\partial U'/\\partial p'$ を満たす母関数 $U'(q,p')$ を求めよ．\n\\item 鏡像 $(q,p)\\to(-q,-p)$ は正準変換であるが，「時間反転」$(q,p)\\to(q,-p)$ は正準変換でないことを示せ．それでも $H(q,-p)=H(q,p)$ なら，時間反転した軌道 $\\tilde q(t)=q(-t)$，$\\tilde p(t)=-p(-t)$ は同じ Hamiltonian の正準方程式を満たすことを示せ．\n\\item 座標と運動量の入れ替え $q'=p$，$p'=-q$ が正準変換であることを示し，$p=\\partial F/\\partial q$，$p'=-\\partial F/\\partial q'$ を満たす母関数 $F(q,q')$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $ab=1$，$U'=aqp'$ (2) 証明（解説参照） (3) $[q',p']=1$，$F=qq'$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $[q',p']=\\dfrac{\\partial(aq)}{\\partial q}\\dfrac{\\partial(bp)}{\\partial p}-0=ab$．正準となる条件は $ab=1$．$U'=aqp'$ とすると $p=\\partial U'/\\partial q=ap'$ つまり $p'=p/a=bp$，$q'=\\partial U'/\\partial p'=aq$．\n\n(2) 鏡像は $a=b=-1$ で $ab=1$ だから正準（母関数 $U'=-qp'$）．時間反転は $a=1,b=-1$ で $[q',p']=-1$ となり正準でない（Poisson 括弧の符号を反転する「反正準」変換）．\n一方，$\\dot{\\tilde q}(t)=-\\dot q(-t)=-\\partial_pH(q(-t),p(-t))$．$H(q,-p)=H(q,p)$ なら $\\partial_pH$ は $p$ の奇関数なので $-\\partial_pH(q,p)=\\partial_pH(q,-p)=\\partial_pH(\\tilde q,\\tilde p)$．同様に $\\dot{\\tilde p}(t)=\\dot p(-t)=-\\partial_qH(q(-t),p(-t))=-\\partial_qH(\\tilde q,\\tilde p)$（$\\partial_qH$ は $p$ の偶関数）．よって正準方程式を満たす．変換が正準でない分を $t\\to-t$ が補っている．\n\n(3) $[q',p']=[p,-q]=-\\left(\\dfrac{\\partial p}{\\partial q}\\dfrac{\\partial q}{\\partial p}-\\dfrac{\\partial p}{\\partial p}\\dfrac{\\partial q}{\\partial q}\\right)=1$ で正準．$F=qq'$ とすると $p=\\partial F/\\partial q=q'$，$p'=-\\partial F/\\partial q'=-q$ となり求める変換を与える．位置と運動量の区別は正準形式では本質的でない．"
+   }
+  ],
+  "idea": {
+   "tex": "線形変換 $q'=aq,p'=bp$ の正準性は $ab=1$ で決まる．鏡像は正準だが時間反転は反正準で，$t\\to-t$ と組み合わせて初めて力学の対称性になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "鏡像",
+   "反転",
+   "時間反転",
+   "Poisson括弧",
+   "母関数"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-100",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 2,
+  "minutes": 30,
+  "theme": "片側に斜面をもつ箱の作用積分と断熱変化",
+  "topic": "片側に斜面をもつ箱の作用積分と断熱変化",
+  "statement": {
+   "tex": "質量 $m$ の粒子が $x$ 軸上を運動する．$x=0$ には完全反射する剛い壁があり，ポテンシャルは\n\\[ V(x)=\\begin{cases} 0 & (0<x\\le L) \\\\ F\\,(x-L) & (x>L) \\end{cases} \\qquad (F>0) \\]\nである．粒子のエネルギーを $W$ とする．\n\\begin{enumerate}\n\\item 作用積分 $J(W)=\\oint p\\,dx$ を求めよ．また $F\\to\\infty$ の極限を確かめよ．\n\\item $dJ/dW$ を計算し，それが運動の周期 $T$ に一致することを，直接 $T$ を求めて確かめよ．\n\\item はじめ $F$ は非常に大きく（$F\\to\\infty$ とみなせる），粒子のエネルギーは $W_0$ であった．$F$ を周期に比べて十分ゆっくり $F_1=W_0/(6L)$ まで減らしたとき，粒子のエネルギー $W_1$ を求めよ．\n\\item さらに $F$ を十分ゆっくり $0$ に近づけていくと，$W$ は $F$ のどのようなべきで $0$ に近づくか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $J=2L\\sqrt{2mW}+\\dfrac{4\\sqrt{2m}}{3}\\dfrac{W^{3/2}}{F}$，$F\\to\\infty$ で $2L\\sqrt{2mW}$．　(2) $T=\\sqrt{2m}\\left(\\dfrac{L}{\\sqrt W}+\\dfrac{2\\sqrt W}{F}\\right)$．　(3) $W_1=W_0/4$．　(4) $W\\propto F^{2/3}$（$W\\simeq W_0\\,(3FL/2W_0)^{2/3}$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $0<x<L$ では $|p|=\\sqrt{2mW}$，$L<x<x_{\\max}=L+W/F$ では $|p|=\\sqrt{2m(W-F(x-L))}$．位相空間の軌跡は上下対称なので\n\\[ J=2\\left[\\sqrt{2mW}\\,L+\\int_L^{x_{\\max}}\\sqrt{2m(W-F(x-L))}\\,dx\\right]=2L\\sqrt{2mW}+\\frac{4\\sqrt{2m}}{3}\\frac{W^{3/2}}{F}. \\]\n$F\\to\\infty$ では第2項が消え，幅 $L$ の箱（往復距離 $2L$）の値 $2L\\sqrt{2mW}$ になる．\n\\item $\\dfrac{dJ}{dW}=\\sqrt{2m}\\left(\\dfrac{L}{\\sqrt W}+\\dfrac{2\\sqrt W}{F}\\right)$．一方，平坦部の往復時間は $2L/v=2L\\sqrt{m/(2W)}=\\sqrt{2m}\\,L/\\sqrt W$，斜面部では加速度 $F/m$ で減速して戻るので $2v/(F/m)=2\\sqrt{2mW}/F$．和は $dJ/dW$ に一致する．\n\\item 断熱不変量 $J$ が保存する：$2L\\sqrt{2mW_0}=2L\\sqrt{2mW_1}+\\frac{4\\sqrt{2m}}{3}W_1^{3/2}/F_1$．$s=\\sqrt{W_1/W_0}$ とおき $F_1=W_0/(6L)$ を代入すると\n\\[ 1=s+\\frac{2}{3}\\frac{W_0}{F_1L}s^3=s+4s^3 . \\]\n左辺の関数は単調増加で $s=1/2$ が唯一の正根．よって $W_1=W_0/4$．斜面が緩むほど粒子の運動領域が広がり，エネルギーは失われる（壁がゆっくり後退するときと同じ「断熱冷却」）．\n\\item $c=\\frac{2W_0}{3F L}\\to\\infty$ のとき $s+cs^3=1$ の根は $s\\simeq c^{-1/3}$．したがって $W\\simeq W_0 c^{-2/3}=W_0(3FL/2W_0)^{2/3}\\propto F^{2/3}$．これは純粋な一様力場（壁＋斜面のみ）で $J\\propto W^{3/2}/F$ が一定となることと一致する．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "1次元周期運動の作用積分は位相空間軌跡の面積であり，パラメータをゆっくり変えても保存する．形の異なる2つの極限（箱と一様力場）を J 一定でつなぐ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $T$：sqrt(2m)(L/sqrt(W)+2sqrt(W)/F)\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "作用積分",
+   "断熱不変量",
+   "位相空間",
+   "周期運動",
+   "一様力場"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-101",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 2,
+  "minutes": 30,
+  "theme": "Poisson括弧による正準性判定と母関数",
+  "topic": "Poisson括弧による正準性判定と母関数",
+  "statement": {
+   "tex": "自由度1の系で，変換 $(q,p)\\to(Q,P)$\n\\[ Q=q^{\\alpha}\\cos\\beta p,\\qquad P=q^{\\alpha}\\sin\\beta p \\qquad (q>0,\\ \\alpha,\\beta \\text{ は正の定数}) \\]\nを考える．Poisson 括弧は $[u,v]=\\dfrac{\\partial u}{\\partial q}\\dfrac{\\partial v}{\\partial p}-\\dfrac{\\partial u}{\\partial p}\\dfrac{\\partial v}{\\partial q}$ とする．\n\\begin{enumerate}\n\\item $[Q,P]$ を計算し，この変換が正準となる $\\alpha,\\beta$ を定めよ．また $[Q,P]$ が（$1$ でなくとも）定数になる条件を述べ，そのとき変換が位相空間の面積に何を引き起こすか答えよ．\n\\item (1) で定めた正準変換について，$Q\\,dP-q\\,dp$ が全微分 $dU(q,p)$ であることを示し，$U$ を求めよ．\n\\item $0<2p<\\pi$ の範囲で，$p=\\partial F_1/\\partial q$，$P=-\\partial F_1/\\partial Q$ を満たす母関数 $F_1(q,Q)$ を求めよ．\n\\item Hamiltonian $H=\\omega q$（$\\omega>0$）の運動を $(Q,P)$ で見るとどんな運動になるか．角振動数を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $[Q,P]=\\alpha\\beta\\,q^{2\\alpha-1}$．正準 $\\Leftrightarrow \\alpha=1/2,\\ \\beta=2$．$\\alpha=1/2$ なら任意の $\\beta$ で $[Q,P]=\\beta/2$（面積が一様に $\\beta/2$ 倍）．　(2) $U=\\dfrac{q}{4}\\sin 4p$（＋定数）．　(3) $F_1=\\dfrac12\\left[q\\arccos\\dfrac{Q}{\\sqrt q}-Q\\sqrt{q-Q^2}\\right]$．　(4) $K=\\omega(Q^2+P^2)$ の調和振動子，$(Q,P)$ は原点まわりを角振動数 $2\\omega$ で時計回りに等速円運動．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $\\partial_q Q=\\alpha q^{\\alpha-1}\\cos\\beta p$，$\\partial_p P=\\beta q^\\alpha\\cos\\beta p$，$\\partial_p Q=-\\beta q^\\alpha\\sin\\beta p$，$\\partial_q P=\\alpha q^{\\alpha-1}\\sin\\beta p$ より\n\\[ [Q,P]=\\alpha\\beta q^{2\\alpha-1}(\\cos^2\\beta p+\\sin^2\\beta p)=\\alpha\\beta\\,q^{2\\alpha-1}. \\]\n自由度1では $[Q,Q]=[P,P]=0$ は自明なので，正準条件は $[Q,P]=1$，すなわち $2\\alpha-1=0$ かつ $\\alpha\\beta=1$：$\\alpha=1/2,\\ \\beta=2$．$[Q,P]$ は変換のヤコビアン $\\partial(Q,P)/\\partial(q,p)$ に等しいから，$\\alpha=1/2$ で $\\beta$ 任意なら面積要素が一様に $\\beta/2$ 倍され，正準変換に尺度変換を合成したもの（Hamilton 方程式は $H\\to(\\beta/2)H$ として保たれる）になる．\n\\item $Q=\\sqrt q\\cos2p$，$P=\\sqrt q\\sin 2p$．\n\\[ Q\\frac{\\partial P}{\\partial q}=\\frac{\\sin2p\\cos2p}{2}=\\frac{\\sin4p}{4},\\qquad Q\\frac{\\partial P}{\\partial p}-q=2q\\cos^2 2p-q=q\\cos4p. \\]\n$\\partial_p(\\sin4p/4)=\\cos4p=\\partial_q(q\\cos4p)$ なので回転がなく全微分．積分して $U=\\frac q4\\sin4p$．実際 $dU=\\frac{\\sin4p}{4}dq+q\\cos4p\\,dp$．\n\\item $\\cos2p=Q/\\sqrt q$ より $p=\\frac12\\arccos(Q/\\sqrt q)$．与えた $F_1$ を微分すると，$u=Q/\\sqrt q$，$\\sqrt{1-u^2}=\\sqrt{q-Q^2}/\\sqrt q$ を用いて\n\\[ \\frac{\\partial F_1}{\\partial q}=\\frac12\\arccos\\frac{Q}{\\sqrt q}+\\frac{Q}{4\\sqrt{q-Q^2}}-\\frac{Q}{4\\sqrt{q-Q^2}}=p, \\qquad -\\frac{\\partial F_1}{\\partial Q}=\\sqrt{q-Q^2}=\\sqrt q\\,\\sin2p=P. \\]\n（$0<2p<\\pi$ で $\\sin2p>0$ なので符号も合う．）\n\\item $q=Q^2+P^2$ なので新 Hamiltonian は $K=\\omega(Q^2+P^2)$（変換が時間によらないので $K=H$）．元の変数では $\\dot q=0$，$\\dot p=-\\omega$ だから $p=p_0-\\omega t$．よって $Q+iP=\\sqrt q\\,e^{2ip}=\\sqrt q\\,e^{i(2p_0-2\\omega t)}$ で，角振動数 $2\\omega$ の時計回り等速円運動．$K$ から直接 $\\dot Q=2\\omega P,\\ \\dot P=-2\\omega Q$ を得ても同じ．$q$ は（尺度を除き）振動子の作用変数，$-p$ は角変数にあたる．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "Poisson 括弧＝ヤコビアンの条件から正準性を判定し，Q dP − q dp の全微分性から母関数を構成する．得られた変換は作用・角変数への変換になっている．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $U$：(q/4) sin(4p)\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "Poisson括弧",
+   "母関数",
+   "作用角変数",
+   "調和振動子"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-102",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 2,
+  "minutes": 25,
+  "theme": "1次の作用 a_i ξ̇_i から一般化ポアソン括弧を導き，正準の場合を確かめる",
+  "topic": "1次の作用 a_i ξ̇_i から一般化ポアソン括弧を導き，正準の場合を確かめる",
+  "statement": {
+   "tex": "$L=a_i(\\xi)\\dot\\xi_i-H(\\xi)$ の運動方程式は $b_{ij}\\dot\\xi_j=\\partial_iH$（$b_{ij}=\\partial_ia_j-\\partial_ja_i$）である．\n\\begin{enumerate}\n\\item $\\dot O=b^{ij}\\partial_iO\\,\\partial_jH$ を示し，$[A,B]=b^{ij}\\partial_iA\\partial_jB$ が反対称であることを示せ．\n\\item $\\xi=(q,p)$，$a_q=p$，$a_p=0$ のとき $b_{ij}$ と $[q,p]$ を求めよ．\n\\item $H$ が保存すること，および $[O,H]=0$ の量も保存することを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dot\\xi_j=b^{ji}\\partial_iH$；$b^{ij}$ は反対称　(2) $b_{qp}=-1$，$b_{pq}=1$；$[q,p]=1$　(3) $[H,H]=0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $b_{qp}=\\partial_qa_p-\\partial_pa_q=-1$，逆行列 $b^{qp}=1$．"
+   }
+  ],
+  "idea": {
+   "tex": "1階の作用から一般の相空間の力学と量子化の対応が得られる．原題の一般論を正準座標で確認させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "相空間ラグランジアン",
+   "ポアソン括弧",
+   "シンプレクティック形式",
+   "保存則"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-103",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 2,
+  "minutes": 25,
+  "theme": "回転の正準変換の母関数 F(q,Q) とスクイーズの母関数",
+  "topic": "回転の正準変換の母関数 F(q,Q) とスクイーズの母関数",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $Q=q\\cos\\beta-p\\sin\\beta$，$P=q\\sin\\beta+p\\cos\\beta$ の第1種母関数 $F(q,Q)$（$p=\\partial_qF$，$P=-\\partial_QF$）を求めよ．\n\\item $\\beta=\\pi/2$ の場合を求め，$\\beta=0$ で定義できない理由を述べよ．\n\\item $Q=e^sq$，$P=e^{-s}p$ の第2種母関数 $F_2(q,P)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $F=\\frac{(q^2+Q^2)\\cos\\beta-2qQ}{2\\sin\\beta}$　(2) $-qQ$；恒等変換では $q,Q$ が独立でない　(3) $F_2=e^sqP$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $p=\\frac{q\\cos\\beta-Q}{\\sin\\beta}$ を確かめる．\n\n(3) $p=\\partial_qF_2$，$Q=\\partial_PF_2$．"
+   }
+  ],
+  "idea": {
+   "tex": "母関数の種類は変換によって使える・使えないがある．原題の回転に，スクイーズを加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $F$：((q^2+Q^2) cos(β)-2qQ)/(2sin(β))\n(2) 記述\n(3) $F_2$：e^sqP"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "母関数",
+   "位相空間の回転"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-104",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 2,
+  "minutes": 30,
+  "theme": "2次元等方振動子の動径作用 I_r = (E/ω − |p_φ|)/2 と ω₁:ω₂ = 2:3 の周期",
+  "topic": "2次元等方振動子の動径作用 I_r = (E/ω − |p_φ|)/2 と ω₁:ω₂ = 2:3 の周期",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $H=\\frac12(p_1^2+\\omega_1^2q_1^2+p_2^2+\\omega_2^2q_2^2)$ で $\\omega_1=2$，$\\omega_2=3$ のとき，すべての解の共通周期を求めよ．\n\\item 極座標の $H=\\frac{p_\\varphi^2}{2r^2}+\\frac{p_r^2}2+\\frac12\\omega^2r^2$ の $I_r$ を求め，$H$ を作用変数で表せ．\n\\item $E=5$，$\\omega=1$，$p_\\varphi=1$ で $I_r$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2\\pi$　(2) $I_r=\\frac12\\left(\\frac E\\omega-|p_\\varphi|\\right)$，$H=\\omega(2I_r+|I_\\varphi|)$　(3) $2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 周期 $\\pi$ と $2\\pi/3$ の最小公倍数．\n\n(2) 与えられた積分公式で $a,b$ は $r^2$ の根．\n\n(3) 数値積分でも $2.000$．"
+   }
+  ],
+  "idea": {
+   "tex": "動径の振動数は角度の2倍で，軌道は閉じる．原題の等方の場合に，非等方の共通周期を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 2π\n(2) 記述\n(3) 2"
+  },
+  "methods": [],
+  "tags": [
+   "作用・角変数",
+   "調和振動子",
+   "周期軌道"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-105",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 2,
+  "minutes": 25,
+  "theme": "2次元のポアソン構造 {x,y} = 1 + x² + y² の回転は半径で速さが変わる",
+  "topic": "2次元のポアソン構造 {x,y} = 1 + x² + y² の回転は半径で速さが変わる",
+  "statement": {
+   "tex": "$\\mathbb R^2$ で $\\{x,y\\}=f(x,y)$ とする．\n\\begin{enumerate}\n\\item $f$ が任意でもヤコビ恒等式が成り立つことを示せ．\n\\item $f=1+x^2+y^2$，$H=\\frac12(x^2+y^2)$ の運動方程式を求めよ．\n\\item 半径 $r$ の円軌道の周期を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 2次元では $\\{x,\\{x,y\\}\\}$ 型の項が打ち消す（3つの関数のうち2つが同じ座標になる）　(2) $\\dot x=fy$，$\\dot y=-fx$　(3) $\\frac{2\\pi}{1+r^2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ヤコビ恒等式は座標関数で確かめれば十分で，2次元では添字が必ず重なる．"
+   }
+  ],
+  "idea": {
+   "tex": "2次元ではどんな非退化な構造もポアソン構造になる．原題の主張を，具体的な運動で確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 2π/(1+r^2)"
+  },
+  "methods": [],
+  "tags": [
+   "ポアソン構造",
+   "ヤコビ恒等式",
+   "ハミルトン方程式"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-106",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 2,
+  "minutes": 20,
+  "theme": "ベクトル場の表象 p f(x) とポアソン括弧：f = 1, g = x² で確かめる",
+  "topic": "ベクトル場の表象 p f(x) とポアソン括弧：f = 1, g = x² で確かめる",
+  "statement": {
+   "tex": "$\\pi(f)=pf(x)$ とし，$\\{x,p\\}=1$ とする．\n\\begin{enumerate}\n\\item $[f\\partial_x,g\\partial_x]$ と $\\{pf,pg\\}$ を求めよ．\n\\item $f=1$，$g=x^2$ で両方を計算せよ．\n\\item $\\pi$ が（符号を含めて）リー代数の準同型になることを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(fg'-gf')\\partial_x$；$p(f'g-fg')$　(2) $2x\\partial_x$；$-2px$　(3) $\\pi([V,W])=-\\{\\pi V,\\pi W\\}$（反準同型．括弧の符号を逆にとれば準同型）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\{pf,pg\\}=\\partial_x(pf)\\partial_p(pg)-\\partial_p(pf)\\partial_x(pg)$．"
+   }
+  ],
+  "idea": {
+   "tex": "ベクトル場は余接束の1次関数としてポアソン代数に埋め込める．原題の主張を，符号に注意して確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ベクトル場",
+   "ポアソン括弧",
+   "表象",
+   "リー代数の準同型"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-107",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 2,
+  "minutes": 25,
+  "theme": "S² の SO(3) 作用のハミルトニアン x, y, z とポアソン括弧 {x,y} = −z",
+  "topic": "S² の SO(3) 作用のハミルトニアン x, y, z とポアソン括弧 {x,y} = −z",
+  "statement": {
+   "tex": "$S^2$ に $(z,\\psi)$（$z=\\cos\\theta$）をとり，$\\{f,g\\}=\\partial_zf\\partial_\\psi g-\\partial_\\psi f\\partial_zg$ とする．\n\\begin{enumerate}\n\\item $x=\\sqrt{1-z^2}\\cos\\psi$，$y=\\sqrt{1-z^2}\\sin\\psi$ として $\\{x,y\\}$，$\\{y,z\\}$，$\\{z,x\\}$ を求めよ．\n\\item $H=z$ のハミルトン流を求めよ．\n\\item 括弧が $so(3)$ と同型であることを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-z$，$-x$，$-y$　(2) $\\dot\\psi=-1$ の $z$ 軸まわりの一様回転（符号は規約による）　(3) 符号を入れ替えると $\\{L_i,L_j\\}=\\epsilon_{ijk}L_k$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\dot\\psi=\\{\\psi,H\\}=-\\partial_zH$．"
+   }
+  ],
+  "idea": {
+   "tex": "回転の生成子は座標関数そのものである．原題の主張を，括弧の計算で確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ハミルトンベクトル場",
+   "シンプレクティック形式",
+   "運動量写像",
+   "球面"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-108",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 2,
+  "minutes": 25,
+  "theme": "シンプレクティック条件：n = 1 では det = 1，Sp(4) の次元は 10",
+  "topic": "シンプレクティック条件：n = 1 では det = 1，Sp(4) の次元は 10",
+  "statement": {
+   "tex": "$\\mathcal J=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$（各ブロック $n\\times n$）とし，正準変換の条件を $\\mathbf J\\mathcal J\\mathbf J^T=\\mathcal J$ とする．\n\\begin{enumerate}\n\\item $n=1$ の線形変換 $Q=aq+bp$，$P=cq+dp$ が正準である条件を求めよ．\n\\item $\\mathbf J=e^{\\epsilon X}$ とおき，$X$ の満たす条件を求めよ．\n\\item そのような $X$ の空間の次元を $n=1,2$ で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $ad-bc=1$　(2) $X\\mathcal J+\\mathcal JX^T=0$（$\\mathcal JX$ が対称）　(3) $n(2n+1)$：$3$，$10$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 1次の項．\n\n(3) $\\mathcal J X$ は $2n\\times2n$ の対称行列．"
+   }
+  ],
+  "idea": {
+   "tex": "正準変換は $Sp(2n)$ をなす．原題の一般の証明を，次元の数え上げで具体化した．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "シンプレクティック行列",
+   "正準変換",
+   "リー代数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-109",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 2,
+  "minutes": 20,
+  "theme": "Q = q^α cos βp，P = q^α sin βp が正準となる α, β",
+  "topic": "Q = q^α cos βp，P = q^α sin βp が正準となる α, β",
+  "statement": {
+   "tex": "$Q=q^\\alpha\\cos\\beta p$，$P=q^\\alpha\\sin\\beta p$（$q>0$）とする．\n\\begin{enumerate}\n\\item $\\{Q,P\\}$ を求めよ．\n\\item 正準となる $\\alpha,\\beta$ を求めよ．\n\\item そのとき $H=\\frac12(Q^2+P^2)$ を $q,p$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\alpha\\beta q^{2\\alpha-1}$　(2) $\\alpha=\\frac12$，$\\beta=2$　(3) $H=\\frac q2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\alpha q^{\\alpha-1}\\cos\\beta p\\cdot\\beta q^\\alpha\\cos\\beta p+\\beta q^\\alpha\\sin\\beta p\\cdot\\alpha q^{\\alpha-1}\\sin\\beta p$．"
+   }
+  ],
+  "idea": {
+   "tex": "作用・角変数への変換を自分で組み立てる．原題の確認の問題を，正準になる条件を求める問題にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) αβq^(2α-1)\n(2) $\\alpha$：1/2 ; $\\beta$：2\n(3) $H$：q/2"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "ポアソン括弧"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-110",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 2,
+  "minutes": 25,
+  "theme": "逆さ調和ポテンシャルで正方形の相空間領域がつぶれても面積は 4ab",
+  "topic": "逆さ調和ポテンシャルで正方形の相空間領域がつぶれても面積は 4ab",
+  "statement": {
+   "tex": "$H=\\frac{p^2}{2m}-\\frac12m\\kappa^2z^2$ の粒子の集団が $-a\\le z\\le a$，$-b\\le p\\le b$ にある．\n\\begin{enumerate}\n\\item 時刻 $t$ の $(z,p)$ を初期値の線形変換で表せ．\n\\item 領域の像を求め，面積が $4ab$ であることを示せ．\n\\item $\\kappa t\\gg1$ で像がどの方向に伸びるかを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $z(t)=z\\cosh\\kappa t+\\frac{p}{m\\kappa}\\sinh\\kappa t$，$p(t)=m\\kappa z\\sinh\\kappa t+p\\cosh\\kappa t$　(2) 平行四辺形，行列式 $\\cosh^2-\\sinh^2=1$　(3) $p=m\\kappa z$ の方向に伸び，直交方向に縮む"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) 固有値 $e^{\\pm\\kappa t}$，固有ベクトル $(1,\\pm m\\kappa)$．"
+   }
+  ],
+  "idea": {
+   "tex": "面積は保たれるが形は指数的に変わる．原題の自由落下（せん断）を双曲的な変形にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $z(t)$：z cosh(κt)+(p/(mκ)) sinh(κt) ; $p(t)$：mκz sinh(κt)+p cosh(κt)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "リウヴィルの定理",
+   "相空間",
+   "逆さ調和振動子"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "AM-04-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -4042,6 +5265,2183 @@
   }
  },
  {
+  "id": "AM-04-111",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 25,
+  "theme": "複素正準変数とU(1)破れによる粒子数増大",
+  "topic": "複素正準変数とU(1)破れによる粒子数増大",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 1自由度の正準変数 $(q,p)$ に対し $a=\\alpha q+i\\beta p$（$\\alpha,\\beta$ は正の実数）とおく．ハミルトン方程式が $i\\lambda\\dot a=\\partial H/\\partial a^*$ と書けるような $\\lambda$ と，ポアソン括弧 $\\{a,a^*\\}$ を求めよ．\n\\item 複素場 $\\psi(\\mathbf r,t)$ が $i\\partial_t\\psi=\\delta H/\\delta\\psi^*$ に従うとき，$N=\\int|\\psi|^2d\\mathbf r$ について\n\\[ \\frac{dN}{dt}=i\\int\\left(\\psi\\frac{\\delta H}{\\delta\\psi}-\\psi^*\\frac{\\delta H}{\\delta\\psi^*}\\right)d\\mathbf r \\]\nを示せ．\n\\item 単一モード $H=\\omega|a|^2+\\frac{\\kappa}{2}(a^2+a^{*2})$（$\\omega,\\kappa>0$）に対し $i\\dot a=\\partial H/\\partial a^*$ を解く．$N=|a|^2$ が指数関数的に増大する条件と，そのときの $N$ の長時間での増大率（$N\\propto e^{\\Gamma t}$ の $\\Gamma$）を求めよ．このとき $H$ が保存しているのに $N$ が増え続けられる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\lambda=\\dfrac{1}{2\\alpha\\beta}$，$\\{a,a^*\\}=-2i\\alpha\\beta$．　(2) 証明（解説参照）．　(3) $\\kappa>\\omega$ のとき増大，$\\Gamma=2\\sqrt{\\kappa^2-\\omega^2}$．$H$ が不定符号のため．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $q=(a+a^*)/(2\\alpha)$，$p=(a-a^*)/(2i\\beta)$ より $\\frac{\\partial H}{\\partial a^*}=\\frac{1}{2\\alpha}\\frac{\\partial H}{\\partial q}-\\frac{1}{2i\\beta}\\frac{\\partial H}{\\partial p}=\\frac{1}{2\\alpha}(-\\dot p)+\\frac{i}{2\\beta}\\dot q$．一方 $i\\dot a=i\\alpha\\dot q-\\beta\\dot p$．両者を比べると $\\frac{\\partial H}{\\partial a^*}=\\frac{1}{2\\alpha\\beta}(i\\alpha\\dot q-\\beta\\dot p)=\\frac{1}{2\\alpha\\beta}i\\dot a$．よって $\\lambda=1/(2\\alpha\\beta)$．また $\\{a,a^*\\}=\\{\\alpha q+i\\beta p,\\alpha q-i\\beta p\\}=-i\\alpha\\beta\\{q,p\\}+i\\beta\\alpha\\{p,q\\}=-2i\\alpha\\beta$．\n(2) $\\dot N=\\int(\\psi^*\\dot\\psi+\\psi\\dot\\psi^*)$．$\\dot\\psi=-i\\,\\delta H/\\delta\\psi^*$，$\\dot\\psi^*=i\\,\\delta H/\\delta\\psi$（$H$ は実）を代入すれば与式を得る．（参考：$H$ が $\\psi\\to e^{i\\varphi}\\psi$ で不変なら，$\\varphi$ で微分して $0=\\int(i\\psi\\,\\delta H/\\delta\\psi-i\\psi^*\\delta H/\\delta\\psi^*)$ となり，右辺が消えて $N$ は保存する．）\n(3) $i\\dot a=\\omega a+\\kappa a^*$．$a=x+iy$ とおくと $\\dot x=(\\omega-\\kappa)y$，$\\dot y=-(\\omega+\\kappa)x$．よって $\\ddot x=-(\\omega^2-\\kappa^2)x$．$\\kappa>\\omega$ なら $x,y\\propto e^{\\pm\\sqrt{\\kappa^2-\\omega^2}\\,t}$ となり，一般の初期条件で増大モードが勝つので $N=x^2+y^2\\propto e^{2\\sqrt{\\kappa^2-\\omega^2}t}$，$\\Gamma=2\\sqrt{\\kappa^2-\\omega^2}$．$\\kappa<\\omega$ なら有界な振動．(2) の式を単一モードに使うと $\\partial H/\\partial a=\\omega a^*+\\kappa a$ より $\\dot N=i[a(\\omega a^*+\\kappa a)-a^*(\\omega a+\\kappa a^*)]=i\\kappa(a^2-a^{*2})=-2\\kappa\\,\\mathrm{Im}(a^2)$ となり，$U(1)$ を破る $\\kappa$ 項のために $N$ は保存しない．$H=(\\omega+\\kappa)x^2+(\\omega-\\kappa)y^2$ は $\\kappa>\\omega$ で不定符号であり，$H$ 一定の双曲線に沿って $x,y$ がともに無限に大きくなれる（パラメトリック増幅）．"
+   }
+  ],
+  "idea": {
+   "tex": "複素正準変数の規格化定数の導出と，位相対称性を破る項による粒子数非保存・パラメトリック不安定性．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "複素正準変数",
+   "ポアソン括弧",
+   "ネーターの定理",
+   "U(1)対称性",
+   "パラメトリック増幅"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-112",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 30,
+  "theme": "Witt代数とsl(2)部分代数・Poisson表現",
+  "topic": "Witt代数とsl(2)部分代数・Poisson表現",
+  "statement": {
+   "tex": "正の実数直線 $x>0$ 上のベクトル場 $e_n=x^{n+1}\\dfrac{d}{dx}$（$n\\in\\mathbb Z$）を考える．\n\\begin{enumerate}\n\\item 1径数変換 $x\\mapsto x+t$，$x\\mapsto e^tx$，$x\\mapsto x/(1-tx)$ を生成するベクトル場をそれぞれ $e_n$ で表し，$[e_m,e_n]$ を求めよ．\n\\item 任意の正整数 $k$ について $\\{e_{-k},e_0,e_k\\}$ が $\\mathfrak{sl}(2,\\mathbb R)$ と同型な部分代数を張ることを示せ．また座標変換 $y=x^k$ によってこれらが $\\partial_y,\\,y\\partial_y,\\,y^2\\partial_y$ の定数倍になることを示し，$e_k$ の生成する有限変換を $x$ について求めよ．\n\\item 相空間 $(x,p)$ 上の Poisson 括弧を $\\{x,p\\}=1$ とし，$\\pi(f\\,\\partial_x)=p\\,f(x)$ とおく．$\\{\\pi(e_m),\\pi(e_n)\\}$ を $\\pi([e_m,e_n])$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $e_{-1},e_0,e_1$．$[e_m,e_n]=(n-m)e_{m+n}$．\n(2) $[e_0,e_{\\pm k}]=\\pm ke_{\\pm k}$，$[e_{-k},e_k]=2ke_0$．$y=x^k$ で $e_{-k}=k\\partial_y$，$e_0=ky\\partial_y$，$e_k=ky^2\\partial_y$．有限変換 $x\\mapsto x(1-ktx^k)^{-1/k}$．\n(3) $\\{\\pi(e_m),\\pi(e_n)\\}=-\\pi([e_m,e_n])$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\frac{d}{dt}(x+t)=1$，$\\frac{d}{dt}(e^tx)|_0=x$，$\\frac{d}{dt}\\frac{x}{1-tx}|_0=x^2$ より生成子は $e_{-1},e_0,e_1$．$[f\\partial,g\\partial]=(fg'-gf')\\partial$ なので\n\\[ [e_m,e_n]=\\bigl(x^{m+1}(n+1)x^n-x^{n+1}(m+1)x^m\\bigr)\\partial=(n-m)e_{m+n}. \\]\n（$L_n=-e_n$ とおけば Witt 代数 $[L_m,L_n]=(m-n)L_{m+n}$．）\n\n(2) (1) より $[e_0,e_k]=ke_k$，$[e_0,e_{-k}]=-ke_{-k}$，$[e_{-k},e_k]=2ke_0$ で閉じる．$h=\\frac{2}{k}e_0$，$E=\\frac1ke_k$，$F=-\\frac1ke_{-k}$ とおくと $[h,E]=2E$，$[h,F]=-2F$，$[E,F]=-\\frac1{k^2}[e_k,e_{-k}]=-\\frac1{k^2}(-2k\\,e_0)=\\frac2ke_0=h$ となり，$\\mathfrak{sl}(2,\\mathbb R)$ の標準関係を満たす．簡潔には，$y=x^k$ により $\\frac{d}{dx}=kx^{k-1}\\frac{d}{dy}$ なので\n\\[ e_{-k}=x^{1-k}kx^{k-1}\\partial_y=k\\partial_y,\\quad e_0=kx^k\\partial_y=ky\\partial_y,\\quad e_k=kx^{2k}\\partial_y=ky^2\\partial_y \\]\nとなり，$\\{\\partial_y,y\\partial_y,y^2\\partial_y\\}$（$y$ の Möbius 変換の生成子，$\\mathfrak{sl}(2,\\mathbb R)$）と同じ代数をなす．$e_k$ の流れは $\\dot y=ky^2$ より $y(t)=\\dfrac{y}{1-kty}$，$x$ に戻して $x\\mapsto\\dfrac{x}{(1-ktx^k)^{1/k}}$．$k=1$ で元の $x/(1-tx)$ に一致．\n\n(3) $\\{pf,pg\\}=\\partial_x(pf)\\partial_p(pg)-\\partial_p(pf)\\partial_x(pg)=p(f'g-fg')$．一方 $[f\\partial,g\\partial]=(fg'-gf')\\partial$ なので $\\{\\pi(V),\\pi(W)\\}=-\\pi([V,W])$．特に $\\{\\pi(e_m),\\pi(e_n)\\}=-(n-m)\\,p\\,x^{m+n+1}=(m-n)\\pi(e_{m+n})$．すなわち $\\pi(e_n)=px^{n+1}$ は（括弧の符号を反転すれば）ベクトル場の Lie 代数の準同型であり，$L_n\\mapsto-\\pi(e_n)$ は Witt 代数 $[L_m,L_n]=(m-n)L_{m+n}$ の Poisson 表現 $\\{-\\pi(e_m),-\\pi(e_n)\\}=(m-n)(-\\pi(e_{m+n}))$ を与える．"
+   }
+  ],
+  "idea": {
+   "tex": "Witt代数は各kごとにsl(2)部分代数を含み，それは座標変換y=x^kで標準的なMöbius生成子に帰着する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Witt代数",
+   "sl(2)",
+   "ベクトル場",
+   "Möbius変換",
+   "Poisson括弧"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-113",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 30,
+  "theme": "球面上の回転とスピンの前量子化",
+  "topic": "球面上の回転とスピンの前量子化",
+  "statement": {
+   "tex": "単位球面 $S^2$ を $(z,\\psi)$（$z=\\cos\\theta$，$\\psi$ は方位角）で表し，シンプレクティック形式 $\\omega_s=s\\,dz\\wedge d\\psi$（$s>0$）を与える．Darboux 座標 $q=\\psi$，$p=sz$ を用いて Poisson 括弧を $\\{F,G\\}=\\partial_qF\\,\\partial_pG-\\partial_pF\\,\\partial_qG$，時間発展を $\\dot F=\\{F,H\\}$ とする．$S^2\\subset\\mathbb R^3$ の座標関数を $x_1=\\sqrt{1-z^2}\\cos\\psi$，$x_2=\\sqrt{1-z^2}\\sin\\psi$，$x_3=z$ とする．\n\\begin{enumerate}\n\\item $\\{x_i,x_j\\}$ を求めよ．$H_i=s\\,x_i$ が第 $i$ 軸まわりの角速度1の回転を生成することを確かめ，$\\{H_i,H_j\\}$ を計算せよ．\n\\item $H_3$ の値が $[h,h+dh]$ に入る領域の $\\omega_s$ による面積を求めよ（Archimedes の定理）．全面積はいくらか．\n\\item 前量子化条件 $\\frac1{2\\pi}\\int_{S^2}\\omega_s\\in\\mathbb Z$ から許される $s$ を求め，量子スピンの状態数 $2s+1$ と比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\{x_i,x_j\\}=\\epsilon_{ijk}x_k/s$，$\\{H_i,H_j\\}=\\epsilon_{ijk}H_k$．\n(2) $2\\pi\\,dh$（$h$ によらず一様），全面積 $4\\pi s$．\n(3) $2s\\in\\mathbb Z$（$s$ は整数または半整数）．古典的な位相空間体積/$2\\pi$ は $2s$ で，量子の $2s+1$ と $1$ だけずれる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\partial_p=s^{-1}\\partial_z$ なので $\\{F,G\\}=s^{-1}(\\partial_\\psi F\\partial_zG-\\partial_zF\\partial_\\psi G)$．\n$\\{x_1,x_2\\}=s^{-1}\\bigl[(-\\sqrt{1-z^2}\\sin\\psi)\\cdot\\frac{-z}{\\sqrt{1-z^2}}\\sin\\psi-\\frac{-z}{\\sqrt{1-z^2}}\\cos\\psi\\cdot\\sqrt{1-z^2}\\cos\\psi\\bigr]=z/s=x_3/s$．同様に $\\{x_2,x_3\\}=x_1/s$，$\\{x_3,x_1\\}=x_2/s$．よって $\\{x_i,x_j\\}=\\epsilon_{ijk}x_k/s$．\n$\\dot x_j=\\{x_j,sx_i\\}=\\epsilon_{jik}x_k=(\\boldsymbol e_i\\times\\boldsymbol x)_j$．例えば $i=3$：$\\dot x_1=\\{x_1,sx_3\\}=-x_2$，$\\dot x_2=\\{x_2,sx_3\\}=x_1$，$\\dot x_3=0$ で第3軸まわり角速度1の回転（$\\dot{\\boldsymbol x}=\\boldsymbol e_3\\times\\boldsymbol x$）．一般に $\\dot{\\boldsymbol x}=\\boldsymbol e_i\\times\\boldsymbol x$．\n$\\{H_i,H_j\\}=s^2\\epsilon_{ijk}x_k/s=\\epsilon_{ijk}H_k$：$\\mathfrak{so}(3)$ と同型（$H_i$ は角運動量 $s\\,\\boldsymbol x$ の成分）．\n\n(2) $H_3=sz$ なので $h\\le H_3\\le h+dh$ は $dz=dh/s$ の帯．面積 $\\int s\\,dz\\,d\\psi=s\\cdot\\frac{dh}{s}\\cdot2\\pi=2\\pi\\,dh$ で $h\\in[-s,s]$ について一様（球帯の面積は高さに比例するという Archimedes の定理）．全面積 $=2\\pi\\cdot2s=4\\pi s$．\n\n(3) $\\frac{1}{2\\pi}\\cdot4\\pi s=2s\\in\\mathbb Z$．すなわち $s=0,\\frac12,1,\\frac32,\\dots$ で，量子スピンの大きさと一致する．Bohr–Sommerfeld 的に「位相空間体積 $/2\\pi\\hbar$」を状態数と見ると $2s$ だが，実際の状態数は $2s+1$（Riemann–Roch による補正，あるいは $J_z$ の固有値 $-s,\\dots,s$ の個数）．(2) の一様分布は $J_z$ の固有値が等間隔に並ぶことの古典対応である．"
+   }
+  ],
+  "idea": {
+   "tex": "球面上の面積形式が回転の運動量写像を与え，Poisson代数がso(3)になる．全面積の量子化がスピンの整数・半整数性を再現する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "シンプレクティック形式",
+   "運動量写像",
+   "so(3)",
+   "前量子化",
+   "Archimedesの定理"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-114",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 25,
+  "theme": "3次元Poisson構造とJacobi恒等式",
+  "topic": "3次元Poisson構造とJacobi恒等式",
+  "statement": {
+   "tex": "$\\mathbb R^3$ 上のベクトル場 $\\boldsymbol v(\\boldsymbol x)$ を用いて括弧 $\\{f,g\\}=\\boldsymbol v\\cdot(\\nabla f\\times\\nabla g)$（すなわち $\\{x_i,x_j\\}=\\epsilon_{ijk}v_k$）を定める．\n\\begin{enumerate}\n\\item この括弧が反対称性と Leibniz 則を満たすことを確かめ，Jacobi 恒等式が成り立つための必要十分条件が $\\boldsymbol v\\cdot(\\nabla\\times\\boldsymbol v)=0$ であることを示せ．\n\\item $\\boldsymbol v=g\\nabla C$（$g,C$ は関数）なら Jacobi 恒等式が成り立ち，$C$ が Casimir 関数（全ての $f$ と Poisson 可換）であることを示せ．\n\\item $\\boldsymbol v=(z,\\,0,\\,x+cy)$（$c$ は定数）が Poisson 構造を与える $c$ を求め，その場合の Casimir 関数を一つ求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) Jacobi 和 $\\{x,\\{y,z\\}\\}+\\text{巡回}=-\\boldsymbol v\\cdot(\\nabla\\times\\boldsymbol v)$ なので条件は $\\boldsymbol v\\cdot\\nabla\\times\\boldsymbol v=0$．\n(2) 証明（解説参照）．\n(3) $c=0$，Casimir $C=xz$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\nabla f\\times\\nabla g$ は $f,g$ について反対称．$\\nabla(fg)=f\\nabla g+g\\nabla f$ より $\\{fg,h\\}=f\\{g,h\\}+g\\{f,h\\}$（Leibniz）．両変数について微分作用素なので，Jacobi 和 $\\mathrm{Jac}(f,g,h)$ は各変数について1階の微分のみを含む反対称3重線形形式（3ベクトル場）になる（2階微分の項は反対称性で打ち消し合う）．よって座標関数で確かめれば十分．\n$\\{x,\\{y,z\\}\\}=\\{x,v_x\\}=\\epsilon_{1jk}v_k\\partial_jv_x=v_z\\partial_yv_x-v_y\\partial_zv_x$．巡回和は\n\\[ v_z(\\partial_yv_x-\\partial_xv_y)+v_x(\\partial_zv_y-\\partial_yv_z)+v_y(\\partial_xv_z-\\partial_zv_x)=-\\boldsymbol v\\cdot(\\nabla\\times\\boldsymbol v). \\]\nよって Jacobi $\\Leftrightarrow\\boldsymbol v\\cdot(\\nabla\\times\\boldsymbol v)=0$（Frobenius の可積分条件：$\\boldsymbol v$ に直交する平面場が積分可能）．\n\n(2) $\\nabla\\times(g\\nabla C)=\\nabla g\\times\\nabla C$ は $\\nabla C$ と直交するので $\\boldsymbol v\\cdot\\nabla\\times\\boldsymbol v=g\\nabla C\\cdot(\\nabla g\\times\\nabla C)=0$．また $\\{f,C\\}=g\\nabla C\\cdot(\\nabla f\\times\\nabla C)=0$ なので $C$ は Casimir．シンプレクティック葉は $C=$ 一定の面．\n\n(3) $\\nabla\\times\\boldsymbol v=(\\partial_y(x+cy)-0,\\;\\partial_zz-\\partial_x(x+cy),\\;0-\\partial_yz)=(c,0,0)$．$\\boldsymbol v\\cdot\\nabla\\times\\boldsymbol v=cz$ が恒等的に0となるのは $c=0$．このとき $\\boldsymbol v=(z,0,x)=\\nabla(xz)$ なので $C=xz$ が Casimir（確認：$\\{x,xz\\}=\\boldsymbol v\\cdot(\\boldsymbol e_x\\times(z,0,x))=\\boldsymbol v\\cdot(0,-x,0)=0$ など）．"
+   }
+  ],
+  "idea": {
+   "tex": "3次元の反対称括弧はベクトル場で表され，Jacobi恒等式はFrobeniusの可積分条件 v·curl v=0 に帰着する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Poisson構造",
+   "Jacobi恒等式",
+   "Casimir関数",
+   "Frobeniusの定理",
+   "シンプレクティック葉"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-115",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 25,
+  "theme": "交換子とポアソン括弧の対応の破れ",
+  "topic": "交換子とポアソン括弧の対応の破れ",
+  "statement": {
+   "tex": "1次元で $[x,p]=i\\hbar$ とする．古典的ポアソン括弧を $\\{A,B\\}=\\partial_xA\\,\\partial_pB-\\partial_pA\\,\\partial_xB$ と書く．また演算子の対称化 $S\\equiv\\frac12(x^2p^2+p^2x^2)$ と，$x,x,p,p$ のすべての並べ方（6通り）の平均であるワイル順序 $W(x^2p^2)$ を用いる．\n\\begin{enumerate}\n\\item $[x^2,p^2]$ を計算し，$\\{x^2,p^2\\}=4xp$ をワイル順序 $W(xp)=\\frac12(xp+px)$ で演算子にしたもの $\\times i\\hbar$ に厳密に一致することを示せ．\n\\item $[x^3,p^3]=\\frac92i\\hbar(x^2p^2+p^2x^2)+\\kappa\\hbar^3$ と書けることを示し，定数 $\\kappa$ を求めよ．\n\\item $pxxp$ や $W(x^2p^2)$ はいずれもエルミートで，$S$ との差は $\\hbar^2$ に比例する定数であることを示せ（差を求めよ）．$[x^3,p^3]=i\\hbar\\big(9W(x^2p^2)+c\\hbar^2\\big)$ の $c$ を求め，「ポアソン括弧 $\\to$ $\\frac1{i\\hbar}$ 交換子」という置き換えが，エルミート性の要請だけでは $\\hbar^3$ の項まで決まらないことを説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $[x^2,p^2]=2i\\hbar(xp+px)=i\\hbar\\,W(4xp)$　(2) $\\kappa=3i$　(3) $pxxp=S+\\hbar^2$，$W(x^2p^2)=S+\\frac{\\hbar^2}2$，$c=-\\frac32$；ハーミートな順序の選び方で $\\hbar^3$ の項が変わる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $[x^2,p]=2i\\hbar x$ を用いて $[x^2,p^2]=p[x^2,p]+[x^2,p]p=2i\\hbar(px+xp)$．古典的には $\\{x^2,p^2\\}=2x\\cdot2p=4xp$ で，$i\\hbar\\cdot4\\cdot\\frac12(xp+px)$ と一致する．\n(2) $[x^3,p]=3i\\hbar x^2$ より\n\\[ [x^3,p^3]=[x^3,p]p^2+p[x^3,p]p+p^2[x^3,p]=3i\\hbar(x^2p^2+px^2p+p^2x^2). \\]\n$px^2p=x^2p^2-[x^2,p]p=x^2p^2-2i\\hbar xp$．また $x^2p^2-p^2x^2=[x^2,p^2]=2i\\hbar(xp+px)$ より $x^2p^2=S+i\\hbar(xp+px)$．したがって\n\\[ px^2p=S+i\\hbar(xp+px)-2i\\hbar xp=S+i\\hbar(px-xp)=S+\\hbar^2 \\]\n（$\\psi(x)$ に作用させても確認できる：$px^2p\\psi=-\\hbar^2(x^2\\psi')'$，$S\\psi=-\\frac{\\hbar^2}2[x^2\\psi''+(x^2\\psi)'']$，差は $\\hbar^2\\psi$）．よって\n\\[ [x^3,p^3]=3i\\hbar(2S+S+\\hbar^2)=\\frac92i\\hbar(x^2p^2+p^2x^2)+3i\\hbar^3,\\qquad\\kappa=3i. \\]\n(3) $pxxp=S+\\hbar^2$ は上で示した．6通りの平均は $W=\\frac16(xxpp+ppxx+xpxp+pxpx+xppx+pxxp)$．各項を $\\psi$ に作用させて $S$ と比べると $xxpp+ppxx=2S$，$xppx=S+\\hbar^2$，$pxxp=S+\\hbar^2$，$xpxp+pxpx=2S+\\hbar^2$ となり，和は $6S+3\\hbar^2$，$W=S+\\frac{\\hbar^2}2$．\nしたがって $[x^3,p^3]=i\\hbar(9S+3\\hbar^2)=i\\hbar\\big(9W-\\frac92\\hbar^2+3\\hbar^2\\big)=i\\hbar\\big(9W(x^2p^2)-\\frac32\\hbar^2\\big)$，$c=-\\frac32$．\n古典的には $\\{x^3,p^3\\}=9x^2p^2$ で，これを演算子化するとき $S$，$W$，$pxxp$ などどれもエルミートだが互いに $\\hbar^2$ の定数だけ異なる．$i[x^3,p^3]$ のエルミート性はどれを選んでも満たされるので，エルミート性の要請からは $\\hbar^3$ の項が一意に決まらない．しかもどの対称化を選んでも，$[x^3,p^3]=i\\hbar\\,\\mathcal O(\\{x^3,p^3\\})$ がすべての多項式について同時に成り立つ規則 $\\mathcal O$ は存在しない（ワイル順序では $-\\frac32\\hbar^2$ のずれが残り，これは位相空間のモヤル括弧 $\\{x^3,p^3\\}_M=9x^2p^2-\\frac32\\hbar^2$ の高次補正に相当する）．"
+   }
+  ],
+  "idea": {
+   "tex": "2次までは「ポアソン括弧×iħ＝交換子」がワイル順序で厳密に成り立つが，3次では $\\hbar^3$ の補正が現れ，エルミートな順序の任意性ではそれを決められない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準量子化",
+   "演算子順序",
+   "ワイル順序",
+   "ポアソン括弧",
+   "モヤル括弧"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-116",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 30,
+  "theme": "逆さ振動子を対角化する実正準変換",
+  "topic": "逆さ振動子を対角化する実正準変換",
+  "statement": {
+   "tex": "逆さの調和ポテンシャル中の粒子 $H=\\frac{p^2}{2m}-\\frac12m\\kappa^2q^2$（$\\kappa>0$）を考える．$a>0$ を定数とし，$u=p+aq$，$v=p-aq$ により\n\\[ Q=\\frac{v}{u},\\qquad P=c\\,u^2 \\]\nと定める（$u\\ne0$ の領域）．\n\\begin{enumerate}\n\\item この変換が正準となる定数 $c$ を求めよ．\n\\item $a=m\\kappa$ と選ぶとき，新しいハミルトニアン $K(Q,P)$ を求め，$Q(t),P(t)$ を解け．それを用いて $q(t),p(t)$ を初期値 $q_0,p_0$ で表せ．\n\\item 粒子が頂上 $q=0$ に無限時間かけて漸近する（越えも引き返しもしない）ための初期条件を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $c=-1/(4a)$．　(2) $K=-2\\kappa QP$，$Q=Q_0e^{-2\\kappa t}$，$P=P_0e^{2\\kappa t}$；$q=\\frac{u_0e^{\\kappa t}-v_0e^{-\\kappa t}}{2m\\kappa}$，$p=\\frac{u_0e^{\\kappa t}+v_0e^{-\\kappa t}}{2}$（$u_0=p_0+m\\kappa q_0$，$v_0=p_0-m\\kappa q_0$）．　(3) $p_0=-m\\kappa q_0$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\{v,u\\}=\\{p-aq,p+aq\\}=a\\{p,q\\}-a\\{q,p\\}=-2a$，すなわち $\\{u,v\\}=2a$．$f(u,v)$，$g(u,v)$ に対し $\\{f,g\\}=(f_ug_v-f_vg_u)\\{u,v\\}$．$f=v/u$，$g=cu^2$ で $f_ug_v-f_vg_u=0-\\frac1u\\cdot2cu=-2c$．よって $\\{Q,P\\}=-4ac=1$，$c=-1/(4a)$．\n\n(2) $a=m\\kappa$ のとき $uv=p^2-m^2\\kappa^2q^2=2mH$．$uv=Qu^2=-4aQP$ より $K=H=\\frac{-4m\\kappa QP}{2m}=-2\\kappa QP$（変換は時間に依存しない）．正準方程式 $\\dot Q=\\partial K/\\partial P=-2\\kappa Q$，$\\dot P=-\\partial K/\\partial Q=2\\kappa P$ より $Q=Q_0e^{-2\\kappa t}$，$P=P_0e^{2\\kappa t}$．$P\\propto u^2$ なので $u=u_0e^{\\kappa t}$，$v=Qu=v_0e^{-\\kappa t}$．$q=(u-v)/(2a)$，$p=(u+v)/2$ から答えを得る．（検算：$\\dot q=\\kappa(u+v)/(2m\\kappa)=p/m$，$\\dot p=\\kappa(u-v)/2=m\\kappa^2q$．）\n\n(3) $t\\to\\infty$ で $q\\to0$ となるには増大項の係数 $u_0=0$，すなわち $p_0=-m\\kappa q_0$（このとき $Q$ は定義されないが，$(u,v)$ では $v$ のみの指数減衰で $q=-\\frac{v_0}{2m\\kappa}e^{-\\kappa t}\\to0$）．これはエネルギー0のセパラトリクスで，$u=0$ と $v=0$ の2本の直線が双曲点の安定・不安定多様体に対応する．"
+   }
+  ],
+  "idea": {
+   "tex": "u=p+aq, v=p−aq は逆さ振動子の不安定・安定方向で，Q=v/u, P∝u² により H=−2κQP と対角化される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $c$：-1/(4a)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "ポアソン括弧",
+   "逆さ振動子",
+   "セパラトリクス",
+   "双曲点"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-117",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 35,
+  "theme": "ルンゲ＝レンツベクトルと隠れたso(4)",
+  "topic": "ルンゲ＝レンツベクトルと隠れたso(4)",
+  "statement": {
+   "tex": "換算質量 $\\mu$ のケプラー問題 $H=\\frac{p^2}{2\\mu}-\\frac kr$ で，角運動量 $\\boldsymbol L=\\boldsymbol r\\times\\boldsymbol p$ とルンゲ＝レンツベクトル $\\boldsymbol A=\\boldsymbol p\\times\\boldsymbol L-\\mu k\\,\\boldsymbol r/r$ を考える．$\\{L_i,L_j\\}=\\epsilon_{ijk}L_k$，$\\{L_i,A_j\\}=\\epsilon_{ijk}A_k$，$\\{A_i,H\\}=0$ は用いてよい．\n\\begin{enumerate}\n\\item $\\{A_i,A_j\\}=-2\\mu H\\,\\epsilon_{ijk}L_k$ を示せ．\n\\item 束縛状態（$H=E<0$）で $\\boldsymbol D=\\boldsymbol A/\\sqrt{-2\\mu E}$ とおき，$\\boldsymbol M=(\\boldsymbol L+\\boldsymbol D)/2$，$\\boldsymbol N=(\\boldsymbol L-\\boldsymbol D)/2$ が互いに可換な2つの角運動量代数をなすことを示せ．\n\\item $\\boldsymbol A^2=\\mu^2k^2+2\\mu H\\boldsymbol L^2$ と $\\boldsymbol L\\cdot\\boldsymbol A=0$ を用いて，$\\boldsymbol M^2=\\boldsymbol N^2$ および $E=-\\frac{\\mu k^2}{8\\boldsymbol M^2}$（$\\boldsymbol M^2=\\boldsymbol N^2$ は古典量）を示せ．軌道の離心率 $e$ を $E$ と $L$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $\\{M_i,M_j\\}=\\epsilon_{ijk}M_k$，$\\{N_i,N_j\\}=\\epsilon_{ijk}N_k$，$\\{M_i,N_j\\}=0$．　(3) $\\boldsymbol M^2=\\boldsymbol N^2=\\frac{\\mu k^2}{-8E}$，$e=\\sqrt{1+2EL^2/(\\mu k^2)}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol p\\times\\boldsymbol L=\\boldsymbol r\\,p^2-\\boldsymbol p(\\boldsymbol r\\cdot\\boldsymbol p)$ より $A_i=x_ip^2-p_i(\\boldsymbol x\\cdot\\boldsymbol p)-\\mu kx_i/r$．$\\{A_1,A_2\\}$ を直接計算すると，$p$ の3次の項から $-p^2L_3$，ポテンシャルとの交差項から $+\\frac{2\\mu k}{r}L_3$ が出て，\n\\[ \\{A_1,A_2\\}=-\\Big(p^2-\\frac{2\\mu k}{r}\\Big)L_3=-2\\mu\\Big(\\frac{p^2}{2\\mu}-\\frac kr\\Big)L_3=-2\\mu HL_3 . \\]\n回転対称性（$\\boldsymbol A$ がベクトル，$\\{L_i,A_j\\}=\\epsilon_{ijk}A_k$）から一般に $\\{A_i,A_j\\}=-2\\mu H\\epsilon_{ijk}L_k$．（SymPy による直接計算で確認できる．）\n\n(2) $E<0$ 一定の面上では $\\{D_i,D_j\\}=\\frac{-2\\mu E}{-2\\mu E}\\epsilon_{ijk}L_k=\\epsilon_{ijk}L_k$（$H$ は保存量で，その面上で定数として扱える），$\\{L_i,D_j\\}=\\epsilon_{ijk}D_k$．よって\n\\[ \\{M_i,M_j\\}=\\tfrac14(\\epsilon_{ijk}L_k+\\epsilon_{ijk}D_k+\\epsilon_{ijk}D_k+\\epsilon_{ijk}L_k)=\\epsilon_{ijk}M_k, \\]\n同様に $\\{N_i,N_j\\}=\\epsilon_{ijk}N_k$，$\\{M_i,N_j\\}=\\tfrac14(\\epsilon_{ijk}L_k-\\epsilon_{ijk}D_k+\\epsilon_{ijk}D_k-\\epsilon_{ijk}L_k)=0$（$\\{D_i,L_j\\}=\\epsilon_{ijk}D_k$ を使用）．これは $so(4)\\simeq so(3)\\oplus so(3)$．\n\n(3) $\\boldsymbol M^2-\\boldsymbol N^2=\\boldsymbol L\\cdot\\boldsymbol D=0$．$\\boldsymbol M^2=\\frac14(\\boldsymbol L^2+\\boldsymbol D^2)$，$\\boldsymbol D^2=\\frac{\\mu^2k^2+2\\mu E\\boldsymbol L^2}{-2\\mu E}=\\frac{\\mu k^2}{-2E}-\\boldsymbol L^2$．よって $\\boldsymbol M^2=\\frac{\\mu k^2}{-8E}$，$E=-\\frac{\\mu k^2}{8\\boldsymbol M^2}$．（量子論では $\\boldsymbol M^2=\\boldsymbol N^2=\\hbar^2j(j+1)$ となり，演算子の順序による補正を含めると $E=-\\frac{\\mu k^2}{2\\hbar^2(2j+1)^2}$，$n=2j+1$ として水素原子のスペクトルが得られる．）$\\boldsymbol A$ は近点方向を向き $|\\boldsymbol A|=\\mu ke$ なので $e=|\\boldsymbol A|/(\\mu k)=\\sqrt{1+2EL^2/(\\mu k^2)}$．"
+   }
+  ],
+  "idea": {
+   "tex": "A同士のポアソン括弧が −2μH L を与え，負エネルギー面で so(3)⊕so(3) に分解する．カシミールからエネルギーが角運動量によらないことが従う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ルンゲ＝レンツベクトル",
+   "ポアソン括弧",
+   "so(4)",
+   "ケプラー問題",
+   "隠れた対称性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-118",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 35,
+  "theme": "指数関数の壁での反射と実効壁位置",
+  "topic": "指数関数の壁での反射と実効壁位置",
+  "statement": {
+   "tex": "質量 $1/2$ の粒子が $x$ 軸上でハミルトニアン $H=p^2+e^{x}$ に従って運動する（$x\\to-\\infty$ で自由，右側に指数関数の壁）．\n\\begin{enumerate}\n\\item $p>0$ の領域で，新しいハミルトニアンが $K=P^2$ となる第2種母関数 $F_2(x,P)$（$p=\\partial F_2/\\partial x$，$Q=\\partial F_2/\\partial P$）を閉じた形で求め，$Q(x,P)$ を書け．\n\\item 時刻 $t=0$ に転回点に達するとして $x(t),p(t)$ を求めよ．\n\\item $t\\to\\pm\\infty$ の漸近形を，位置 $x_w$ にある完全反射の硬い壁で跳ね返る自由粒子 $x=x_w-2P|t|$ と比べ，実効的な壁の位置 $x_w$ を求めよ．転回点 $x_t$ との差 $x_w-x_t$ はエネルギーによるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $s=\\sqrt{P^2-e^x}$ として $F_2=2s-P\\ln\\frac{P+s}{P-s}$，$Q=-\\ln\\frac{P+s}{P-s}$．　(2) $x=2\\ln P-2\\ln\\cosh(Pt)$，$p=-P\\tanh(Pt)$．　(3) $x_w=2\\ln(2P)$，$x_w-x_t=2\\ln2$（エネルギーによらない）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $K=P^2=H$ とするので $P=\\sqrt E$．$p=\\partial F_2/\\partial x=\\sqrt{P^2-e^x}=s$．$F_2=\\int s\\,dx$ を $s$ で置換すると $e^x=P^2-s^2$，$dx=-\\frac{2s\\,ds}{P^2-s^2}$ より\n\\[ F_2=\\int\\frac{-2s^2}{P^2-s^2}ds=\\int\\Big(2-\\frac{2P^2}{P^2-s^2}\\Big)ds=2s-P\\ln\\frac{P+s}{P-s}. \\]\n（$\\partial F_2/\\partial x=s$ は直接微分で確認できる．）$Q=\\partial F_2/\\partial P$：$\\partial s/\\partial P=P/s$ と $\\frac{\\partial}{\\partial P}\\ln\\frac{P+s}{P-s}=\\frac{1+P/s}{P+s}-\\frac{1-P/s}{P-s}=\\frac2s$ を用いると $Q=\\frac{2P}{s}-\\ln\\frac{P+s}{P-s}-\\frac{2P}{s}=-\\ln\\frac{P+s}{P-s}$（$s\\to0$ の転回点で $Q=0$）．\n\n(2) $\\dot Q=\\partial K/\\partial P=2P$，$\\dot P=0$．転回点 $t=0$ で $Q=0$ なので $Q=2Pt$（$t<0$，$p>0$ の枝）．$-\\ln\\frac{P+s}{P-s}=2Pt$ より $s/P=-\\tanh(Pt)$，$e^x=P^2-s^2=P^2\\,\\mathrm{sech}^2(Pt)$．よって $x=2\\ln P-2\\ln\\cosh(Pt)$，$p=\\dot x/2=-P\\tanh(Pt)$（$t>0$ も同じ式で解析接続でき，$\\dot p=-P^2\\mathrm{sech}^2(Pt)=-e^x$ を満たす）．\n\n(3) $|t|\\to\\infty$ で $\\ln\\cosh(Pt)\\to P|t|-\\ln2$ なので $x\\to2\\ln(2P)-2P|t|$．よって $x_w=2\\ln(2P)$．転回点は $e^{x_t}=P^2$ より $x_t=2\\ln P$．$x_w-x_t=2\\ln2\\approx1.39$ はエネルギーによらない．すなわち柔らかい指数壁は，転回点より常に $2\\ln2$ だけ奥にある硬い壁と同じ時間遅れを与える．"
+   }
+  ],
+  "idea": {
+   "tex": "指数ポテンシャルは厳密に解け，反射の時間遅れは転回点より 2ln2 奥の硬い壁と等価になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "母関数",
+   "指数ポテンシャル",
+   "散乱",
+   "時間遅れ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-119",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 30,
+  "theme": "角運動量とルンゲ＝レンツ代数",
+  "topic": "角運動量とルンゲ＝レンツ代数",
+  "statement": {
+   "tex": "3次元の正準変数 $(\\boldsymbol r,\\boldsymbol p)$ に対しポアソン括弧を $\\{f,g\\}=\\sum_i\\left(\\dfrac{\\partial f}{\\partial r_i}\\dfrac{\\partial g}{\\partial p_i}-\\dfrac{\\partial f}{\\partial p_i}\\dfrac{\\partial g}{\\partial r_i}\\right)$ と定める．$\\boldsymbol L=\\boldsymbol r\\times\\boldsymbol p$，$H=\\dfrac{p^2}{2m}-\\dfrac{\\alpha}{r}$，$\\boldsymbol A=\\boldsymbol p\\times\\boldsymbol L-m\\alpha\\dfrac{\\boldsymbol r}{r}$ とする．\n\\begin{enumerate}\n\\item $\\{L_x,L_y\\}=L_z$ を示せ．\n\\item $\\{A_z,H\\}=0$ を示せ（$\\boldsymbol A$ は保存）．\n\\item $\\{A_x,A_y\\}=-2mH\\,L_z$ を示せ．束縛状態（$H=E<0$）で $\\boldsymbol D=\\boldsymbol A/\\sqrt{-2mE}$ とおくと $\\{D_x,D_y\\}$ は何になるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)(2)(3) 証明（解説参照）．$\\{D_x,D_y\\}=L_z$（$\\boldsymbol L,\\boldsymbol D$ は so(4) を成す）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $L_x=yp_z-zp_y$，$L_y=zp_x-xp_z$．$\\{L_x,L_y\\}$ で寄与するのは共役な対 $(z,p_z)$ のみ：\n$\\{L_x,L_y\\}=\\dfrac{\\partial L_x}{\\partial z}\\dfrac{\\partial L_y}{\\partial p_z}-\\dfrac{\\partial L_x}{\\partial p_z}\\dfrac{\\partial L_y}{\\partial z}=(-p_y)(-x)-(y)(p_x)=xp_y-yp_x=L_z$．\n\n(2) $\\{\\boldsymbol L,H\\}=0$ を使うと $\\{(\\boldsymbol p\\times\\boldsymbol L)_z,H\\}=(\\{\\boldsymbol p,H\\}\\times\\boldsymbol L)_z$．$\\{p_i,H\\}=-\\partial H/\\partial r_i=-\\alpha r_i/r^3$，すなわち $\\dot{\\boldsymbol p}=-\\alpha\\boldsymbol r/r^3$．よって\n$\\dfrac{d}{dt}(\\boldsymbol p\\times\\boldsymbol L)=-\\dfrac{\\alpha}{r^3}\\boldsymbol r\\times(\\boldsymbol r\\times m\\dot{\\boldsymbol r})=-\\dfrac{m\\alpha}{r^3}\\left[\\boldsymbol r(\\boldsymbol r\\cdot\\dot{\\boldsymbol r})-r^2\\dot{\\boldsymbol r}\\right]=m\\alpha\\dfrac{d}{dt}\\dfrac{\\boldsymbol r}{r}$．\nしたがって $\\dot{\\boldsymbol A}=\\{\\boldsymbol A,H\\}=0$，特に $\\{A_z,H\\}=0$．\n\n(3) 成分を書いて直接計算する（SymPy で確認）と $\\{A_x,A_y\\}=-2m\\left(\\dfrac{p^2}{2m}-\\dfrac\\alpha r\\right)L_z=-2mHL_z$．\n$H=E<0$ の相空間領域では $\\{D_x,D_y\\}=\\dfrac{-2mE}{-2mE}L_z=L_z$．同様に $\\{L_i,D_j\\}=\\varepsilon_{ijk}D_k$ となり，$(\\boldsymbol L,\\boldsymbol D)$ は4次元回転群の代数 so(4) を成す（水素原子の縮退の古典的起源）．"
+   }
+  ],
+  "idea": {
+   "tex": "ルンゲ＝レンツベクトルは保存し，角運動量とともに束縛状態でso(4)代数を閉じる——ケプラー問題の隠れた対称性．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "記述"
+  },
+  "methods": [],
+  "tags": [
+   "ポアソン括弧",
+   "角運動量",
+   "ルンゲ＝レンツベクトル",
+   "隠れた対称性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-120",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 30,
+  "theme": "正準変換族の決定と母関数",
+  "topic": "正準変換族の決定と母関数",
+  "statement": {
+   "tex": "1自由度で，変換 $Q=\\ln\\dfrac{f(p)}{q}$，$P=q\\,g(p)$（$q>0$，$f>0$）を考える．ポアソン括弧は $\\{Q,P\\}_{q,p}=\\dfrac{\\partial Q}{\\partial q}\\dfrac{\\partial P}{\\partial p}-\\dfrac{\\partial Q}{\\partial p}\\dfrac{\\partial P}{\\partial q}$ とする．\n\\begin{enumerate}\n\\item 正準変換である条件が $\\dfrac{d}{dp}\\big(f g\\big)=-f$ であることを示せ．\n\\item $f=\\sin p$ および $f=e^p$ のとき，$g$ の一般形を求めよ．\n\\item $f=\\sin p$ の一般解に対して，$q=-\\partial F_4/\\partial p$，$Q=\\partial F_4/\\partial P$ を満たす母関数 $F_4(p,P)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $f=\\sin p$：$g=\\cot p+\\dfrac{C}{\\sin p}$；$f=e^p$：$g=-1+Ce^{-p}$．　(3) $F_4=P\\ln(\\cos p+C)-P\\ln P+P$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\partial Q/\\partial q=-1/q$，$\\partial Q/\\partial p=f'/f$，$\\partial P/\\partial q=g$，$\\partial P/\\partial p=qg'$．\n$\\{Q,P\\}=(-1/q)(qg')-(f'/f)g=-\\dfrac{f g'+f'g}{f}=-\\dfrac{(fg)'}{f}$．これが1に等しい条件は $(fg)'=-f$．\n\n(2) $f=\\sin p$：$(g\\sin p)'=-\\sin p\\Rightarrow g\\sin p=\\cos p+C$，$g=\\cot p+C/\\sin p$．$C=0$ が $P=q\\cot p$ の場合．\n$f=e^p$：$(ge^p)'=-e^p\\Rightarrow ge^p=-e^p+C$，$g=-1+Ce^{-p}$．\n\n(3) $P=qg$ より $q=P/g=\\dfrac{P\\sin p}{\\cos p+C}$，$Q=\\ln\\dfrac{\\sin p}{q}=\\ln\\dfrac{\\cos p+C}{P}$．\n$-\\partial F_4/\\partial p=q$ より $F_4=P\\ln(\\cos p+C)+h(P)$（$\\partial_p\\ln(\\cos p+C)=-\\sin p/(\\cos p+C)$）．\n$\\partial F_4/\\partial P=\\ln(\\cos p+C)+h'(P)=\\ln(\\cos p+C)-\\ln P$ より $h'=-\\ln P$，$h=-P\\ln P+P$．\nよって $F_4=P\\ln(\\cos p+C)-P\\ln P+P$（定数は任意）．"
+   }
+  ],
+  "idea": {
+   "tex": "ポアソン括弧条件を関数方程式として解くと，与えられた一例を含む正準変換の1パラメータ族と母関数がまとめて得られる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "母関数",
+   "ポアソン括弧"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-121",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 25,
+  "theme": "非正準位相空間と案内中心の非可換性",
+  "topic": "非正準位相空間と案内中心の非可換性",
+  "statement": {
+   "tex": "一般に位相空間ラグランジアン $L=a_i(\\xi)\\dot\\xi_i-H(\\xi)$ の運動方程式は $b_{ij}\\dot\\xi_j=\\partial_i H$（$b_{ij}=\\partial_i a_j-\\partial_j a_i$）であり，$b_{ij}$ の逆行列 $b^{ij}$ を用いて括弧 $[A,C]\\equiv b^{ij}\\,\\partial_iA\\,\\partial_jC$ を定義すると $\\dot O=[O,H]$ となる．\n\n一様磁場 $B$（$z$ 方向，電荷 1，$\\hbar=1$）中の 2 次元粒子を，4 次元位相空間 $\\xi=(x,y,p_x,p_y)$ 上の次のラグランジアンで記述する（$p$ は力学的運動量）：\n\\[ L=p_x\\dot x+p_y\\dot y+\\frac{B}{2}(x\\dot y-y\\dot x)-\\frac{p_x^2+p_y^2}{2m}. \\]\n\\begin{enumerate}\n\\item $b_{ij}$ と $b^{ij}$ を求め，$[x,p_x]$，$[p_x,p_y]$，$[x,y]$ を計算せよ．また運動方程式を書け．\n\\item $X=x+p_y/B$，$Y=y-p_x/B$ が保存量であることを示し，$[X,Y]$ を求めよ．\n\\item この括弧を $[\\,\\cdot,\\cdot\\,]\\to -i[\\,\\cdot,\\cdot\\,]_{\\text{量子}}$ の対応で量子化したとき，面積 $A$ の領域に案内中心をもつ状態（同一ランダウ準位内）は何個あるか．不確定性関係から評価せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $b^{ij}$ は解説の行列．$[x,p_x]=[y,p_y]=1$，$[p_x,p_y]=B$，$[x,y]=0$；$\\dot x=p_x/m,\\ \\dot y=p_y/m,\\ \\dot p_x=Bp_y/m,\\ \\dot p_y=-Bp_x/m$．\n(2) $[X,H]=[Y,H]=0$，$[X,Y]=-1/B$．\n(3) $BA/2\\pi$ 個．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $a=(p_x-\\tfrac{B}{2}y,\\ p_y+\\tfrac{B}{2}x,\\ 0,\\ 0)$ である．$b_{ij}=\\partial_ia_j-\\partial_ja_i$ を $(x,y,p_x,p_y)$ の順に並べると\n\\[ b=\\begin{pmatrix}0&B&-1&0\\\\-B&0&0&-1\\\\1&0&0&0\\\\0&1&0&0\\end{pmatrix},\\qquad b^{-1}=\\begin{pmatrix}0&0&1&0\\\\0&0&0&1\\\\-1&0&0&B\\\\0&-1&-B&0\\end{pmatrix}. \\]\nよって $[x,p_x]=b^{13}=1$，$[y,p_y]=1$，$[p_x,p_y]=b^{34}=B$，$[x,y]=b^{12}=0$．運動量どうしが可換でないことが磁場の効果である．\n$\\dot\\xi_i=b^{ij}\\partial_jH$ から $\\dot x=p_x/m$，$\\dot y=p_y/m$，$\\dot p_x=[p_x,H]=b^{34}\\partial_{p_y}H=Bp_y/m$，$\\dot p_y=-Bp_x/m$（ローレンツ力 $\\boldsymbol v\\times\\boldsymbol B$ に一致）．\n\n(2) $\\dot X=\\dot x+\\dot p_y/B=p_x/m-p_x/m=0$，$\\dot Y=\\dot y-\\dot p_x/B=0$．括弧は双線形性と (1) から\n\\[ [X,Y]=[x,y]-\\tfrac1B[x,p_x]+\\tfrac1B[p_y,y]-\\tfrac{1}{B^2}[p_y,p_x]=0-\\tfrac1B-\\tfrac1B+\\tfrac{1}{B^2}B=-\\tfrac1B. \\]\n座標 $x,y$ 自体は可換なのに，運動方程式の保存量である案内中心座標は非可換になる．\n\n(3) 量子化すると $[\\hat X,\\hat Y]=-i/B$．これは $\\hat X$ と $B\\hat Y$ が（符号を除き）正準共役であることを意味し，$\\Delta X\\,\\Delta Y\\gtrsim 1/(2B)$，すなわち 1 状態が案内中心平面で面積 $2\\pi/B$（位相空間セル $2\\pi\\hbar$ に相当）を占める．したがって面積 $A$ 内の状態数は $A/(2\\pi/B)=BA/2\\pi$（磁束量子数 $\\Phi/\\Phi_0$）であり，ランダウ準位の縮退度を与える．"
+   }
+  ],
+  "idea": {
+   "tex": "磁場を位相空間の2形式に入れると運動量が非可換になり，保存量である案内中心が非可換座標となって縮退度 BA/2π を与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "位相空間ラグランジアン",
+   "ポアソン括弧",
+   "案内中心",
+   "ランダウ準位",
+   "シンプレクティック形式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-122",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 30,
+  "theme": "時間依存ラグランジアンの隠れた保存量",
+  "topic": "時間依存ラグランジアンの隠れた保存量",
+  "statement": {
+   "tex": "1 自由度系のラグランジアン\n\\[ L=e^{2\\gamma t}\\left(\\frac m2\\dot q^2-\\frac k2q^2\\right)\\qquad(\\gamma>0) \\]\nを考える．\n\\begin{enumerate}\n\\item 運動方程式を求めよ．また，正準運動量 $p$ と力学的運動量 $m\\dot q$ の関係を述べ，$(q,p)$ 相空間の体積は保存されるが $(q,m\\dot q)$ 平面の面積は $e^{-2\\gamma t}$ に比例して縮むことを説明せよ．\n\\item 量\n\\[ I=e^{2\\gamma t}\\left(\\frac m2\\dot q^2+m\\gamma q\\dot q+\\frac k2q^2\\right) \\]\nが運動の定数であることを示せ．（ヒント：$s=qe^{\\gamma t}$ と変換すると，ラグランジアンが時刻を陽に含まなくなる．）\n\\item 臨界減衰 $k=m\\gamma^2$ のとき，一般解 $q=(A+Bt)e^{-\\gamma t}$ に対して $I$ の値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $m\\ddot q+2m\\gamma\\dot q+kq=0$，$p=me^{2\\gamma t}\\dot q$（面積の議論は解説参照）　(2) 証明（解説参照）　(3) $I=\\dfrac{mB^2}{2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\partial L/\\partial\\dot q=me^{2\\gamma t}\\dot q$，$\\partial L/\\partial q=-ke^{2\\gamma t}q$．$\\dfrac{d}{dt}(me^{2\\gamma t}\\dot q)=-ke^{2\\gamma t}q$ より $m\\ddot q+2m\\gamma\\dot q+kq=0$（減衰振動）．正準運動量 $p=me^{2\\gamma t}\\dot q$．ハミルトニアン $H=e^{-2\\gamma t}\\dfrac{p^2}{2m}+e^{2\\gamma t}\\dfrac k2q^2$ による時間発展は正準変換なので，リウヴィルの定理より $(q,p)$ の相空間体積は保存する．$m\\dot q=e^{-2\\gamma t}p$ なので，$(q,m\\dot q)$ 平面の面積は $(q,p)$ の面積の $e^{-2\\gamma t}$ 倍となり縮む（減衰によるアトラクターへの収縮）．\n\n(2) $s=qe^{\\gamma t}$ とおくと $q=se^{-\\gamma t}$，$\\dot q=(\\dot s-\\gamma s)e^{-\\gamma t}$ より\n\\[ L'=\\frac m2(\\dot s-\\gamma s)^2-\\frac k2s^2. \\]\n$L'$ は $t$ を陽に含まないので，ヤコビ積分 $h=\\dot s\\,\\partial L'/\\partial\\dot s-L'$ が保存する：\n\\[ h=m\\dot s(\\dot s-\\gamma s)-\\frac m2(\\dot s-\\gamma s)^2+\\frac k2s^2=\\frac m2(\\dot s^2-\\gamma^2s^2)+\\frac k2s^2. \\]\n$\\dot s=(\\dot q+\\gamma q)e^{\\gamma t}$ を代入すると\n\\[ h=e^{2\\gamma t}\\left[\\frac m2(\\dot q^2+2\\gamma q\\dot q)+\\frac k2q^2\\right]=I. \\]\n直接にも，運動方程式 $\\ddot q=-2\\gamma\\dot q-(k/m)q$ を用いて $dI/dt=e^{2\\gamma t}[2\\gamma(\\tfrac m2\\dot q^2+m\\gamma q\\dot q+\\tfrac k2q^2)+m\\dot q\\ddot q+m\\gamma\\dot q^2+m\\gamma q\\ddot q+kq\\dot q]=0$ が確かめられる．\n\n(3) $k=m\\gamma^2$，$q=(A+Bt)e^{-\\gamma t}$ では $\\dot q+\\gamma q=Be^{-\\gamma t}$．$I=e^{2\\gamma t}\\left[\\tfrac m2(\\dot q+\\gamma q)^2-\\tfrac m2\\gamma^2q^2+\\tfrac k2q^2\\right]$ と書けるので，$k=m\\gamma^2$ で後ろ 2 項が打ち消し\n\\[ I=e^{2\\gamma t}\\cdot\\frac m2B^2e^{-2\\gamma t}=\\frac{mB^2}{2}. \\]"
+   }
+  ],
+  "idea": {
+   "tex": "減衰振動を記述する時間依存ラグランジアンは点変換で自律系になり，そのヤコビ積分が元の変数では非自明な保存量 I になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 証明\n(3) $I$：mB^2/2"
+  },
+  "methods": [],
+  "tags": [
+   "Caldirola-Kanai",
+   "減衰振動",
+   "点変換",
+   "ヤコビ積分",
+   "リウヴィルの定理",
+   "保存量"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-123",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 30,
+  "theme": "母関数で非線形系を調和振動子に帰着",
+  "topic": "母関数で非線形系を調和振動子に帰着",
+  "statement": {
+   "tex": "1自由度系（$q>0$）のハミルトニアンが\n\\[ H=\\frac{p^2}{2m}\\left(\\frac{\\ell}{q}\\right)^2+\\frac{m\\omega^2}{2}\\left(\\frac{q^2}{2\\ell}-a\\right)^2 \\]\nで与えられる（$\\ell,a,\\omega>0$ は定数）．\n\\begin{enumerate}\n\\item 新しい運動量が $P=p\\ell/q$ となるような第2種母関数 $F_2(q,P)$ を求め，新しい座標 $Q$ と新しいハミルトニアン $K(Q,P)$ を求めよ．\n\\item 初期条件 $q(0)=q_0,\\ p(0)=0$ のもとで $q(t),\\ p(t)$ を求めよ．\n\\item $q$ が運動中に $0$ に達しないための $q_0$ の条件を求めよ．条件を満たすとき，$q$ の振動の周期は振幅によるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $F_2=\\dfrac{q^2P}{2\\ell}$，$Q=\\dfrac{q^2}{2\\ell}$，$K=\\dfrac{P^2}{2m}+\\dfrac{m\\omega^2}{2}(Q-a)^2$　(2) $q(t)=\\sqrt{2\\ell\\left[a+\\left(\\frac{q_0^2}{2\\ell}-a\\right)\\cos\\omega t\\right]}$，$p(t)=-\\dfrac{m\\omega q(t)}{\\ell}\\left(\\dfrac{q_0^2}{2\\ell}-a\\right)\\sin\\omega t$　(3) $q_0<2\\sqrt{\\ell a}$．周期は $2\\pi/\\omega$ で振幅によらない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $p=\\partial F_2/\\partial q=Pq/\\ell$ となればよいので $F_2=\\frac{q^2P}{2\\ell}$．$Q=\\partial F_2/\\partial P=\\frac{q^2}{2\\ell}$．$F_2$ は時間を含まないので $K=H$：$\\frac{p^2\\ell^2}{2mq^2}=\\frac{P^2}{2m}$，$\\frac{q^2}{2\\ell}=Q$ より\n\\[ K=\\frac{P^2}{2m}+\\frac{m\\omega^2}{2}(Q-a)^2. \\]\n（確認：$\\{Q,P\\}=\\frac{q}{\\ell}\\cdot\\frac{\\ell}{q}=1$．）\n(2) $Q$ は $a$ を中心とする調和振動．$Q(0)=q_0^2/(2\\ell)$，$P(0)=0$ より $Q=a+(Q_0-a)\\cos\\omega t$，$P=m\\dot Q=-m\\omega(Q_0-a)\\sin\\omega t$．元に戻すと $q=\\sqrt{2\\ell Q}$，$p=Pq/\\ell$ で答えの式を得る．\n(3) $Q\\ge0$ が保たれる必要がある．$Q$ の最小値は $a-|Q_0-a|$．$Q_0<a$ なら最小値 $Q_0>0$ で問題ない．$Q_0>a$ なら最小値 $2a-Q_0>0$ が必要，すなわち $Q_0<2a$，$q_0<2\\sqrt{\\ell a}$．（$q_0=2\\sqrt{\\ell a}$ では $t=\\pi/\\omega$ にちょうど $q=0$ に達する．）条件を満たすとき $q^2$ が単振動するので，$q$ の周期は振幅によらず $2\\pi/\\omega$（等時性）．"
+   }
+  ],
+  "idea": {
+   "tex": "運動エネルギーの位置依存性を吸収する母関数で Q=q²/2ℓ に移すと系は調和振動子になり，非線形に見える q の運動が等時的になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "母関数",
+   "調和振動子",
+   "等時性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-124",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 30,
+  "theme": "正準性の条件と母関数・位相空間での回帰",
+  "topic": "正準性の条件と母関数・位相空間での回帰",
+  "statement": {
+   "tex": "位相空間の変換 $Q=q^{\\mu}\\cos(\\nu p),\\ P=q^{\\mu}\\sin(\\nu p)$（$q>0$）を考える．\n\\begin{enumerate}\n\\item この変換が正準変換となる $\\mu,\\nu$ を求めよ．\n\\item (1) の $\\mu,\\nu$ について，第1種母関数 $F_1(q,Q)$（$p=\\partial F_1/\\partial q,\\ P=-\\partial F_1/\\partial Q$）を $0<\\nu p<\\pi$ の範囲で求めよ．\n\\item ハミルトニアンが $H=\\frac q2\\left[\\sin^2(\\nu p)+\\omega^2\\cos^2(\\nu p)\\right]$（$\\omega>0$）のとき，初期条件 $q(0)=q_0,\\ p(0)=0$ で $q(t)$ を求めよ．また $q$ の周期と，状態 $(q,p)$ が（$p$ の周期 $\\pi$ を同一視して）初めて初期状態に戻る時刻を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mu=\\frac12,\\ \\nu=2$　(2) $F_1=\\dfrac12\\left[q\\arccos\\dfrac{Q}{\\sqrt q}-Q\\sqrt{q-Q^2}\\right]$　(3) $q(t)=q_0\\left(\\cos^2\\omega t+\\omega^2\\sin^2\\omega t\\right)$，$q$ の周期 $\\pi/\\omega$，初期状態への回帰は $t=2\\pi/\\omega$（$t=\\pi/\\omega$ では $p=\\pi/2$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\{Q,P\\}_{q,p}=\\partial_qQ\\,\\partial_pP-\\partial_pQ\\,\\partial_qP=\\mu\\nu q^{2\\mu-1}(\\cos^2+\\sin^2)=\\mu\\nu q^{2\\mu-1}$．これが恒等的に $1$ であるには $2\\mu-1=0,\\ \\mu\\nu=1$：$\\mu=\\frac12,\\ \\nu=2$．\n(2) $\\cos2p=Q/\\sqrt q$ より $p=\\frac12\\arccos(Q/\\sqrt q)$，$P=\\sqrt q\\sin2p=\\sqrt{q-Q^2}$（$0<2p<\\pi$）．$F_1=\\frac12[q\\arccos(Q/\\sqrt q)-Q\\sqrt{q-Q^2}]$ とおくと，\n$\\partial_qF_1=\\frac12\\arccos\\frac{Q}{\\sqrt q}+\\frac{Q}{4\\sqrt{q-Q^2}}-\\frac{Q}{4\\sqrt{q-Q^2}}=\\frac12\\arccos\\frac{Q}{\\sqrt q}=p$，\n$-\\partial_QF_1=\\frac12\\left[\\frac{q}{\\sqrt{q-Q^2}}+\\sqrt{q-Q^2}-\\frac{Q^2}{\\sqrt{q-Q^2}}\\right]=\\frac12\\left[\\sqrt{q-Q^2}+\\sqrt{q-Q^2}\\right]=\\sqrt{q-Q^2}=P$．\n(3) $Q^2=q\\cos^22p,\\ P^2=q\\sin^22p$ より $H=K=\\frac12(P^2+\\omega^2Q^2)$：調和振動子．$Q(0)=\\sqrt{q_0},\\ P(0)=0$ から $Q=\\sqrt{q_0}\\cos\\omega t$，$P=\\dot Q=-\\omega\\sqrt{q_0}\\sin\\omega t$．$q=Q^2+P^2=q_0(\\cos^2\\omega t+\\omega^2\\sin^2\\omega t)$．$q$ は周期 $\\pi/\\omega$ で $q_0$ と $\\omega^2q_0$ の間を振動する．しかし $t=\\pi/\\omega$ では $(Q,P)=(-\\sqrt{q_0},0)$，すなわち $\\cos2p=-1$，$p=\\pi/2$ で初期状態とは異なる．$(Q,P)$ が戻る $t=2\\pi/\\omega$ で初めて $(q,p)$ も（$p$ の周期 $\\pi$ を同一視して）初期状態に戻る．"
+   }
+  ],
+  "idea": {
+   "tex": "作用・角変数型の正準変換で系が調和振動子になり，q の周期と位相空間での回帰時間が2倍異なる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "ポアソン括弧",
+   "母関数",
+   "調和振動子",
+   "位相空間"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-125",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 25,
+  "theme": "非線形振動子の作用角変数と回帰時間",
+  "topic": "非線形振動子の作用角変数と回帰時間",
+  "statement": {
+   "tex": "位相空間の変換 $Q=\\arctan\\dfrac qp,\\ P=\\dfrac{q^2+p^2}{2}$ を考える．\n\\begin{enumerate}\n\\item ポアソン括弧 $\\{Q,P\\}$ を計算し，正準変換であることを示せ．第1種母関数 $F_1(q,Q)$ を求めよ．\n\\item ハミルトニアン $H=\\dfrac{\\omega_0}{2}(q^2+p^2)+\\dfrac{g}{4}(q^2+p^2)^2$（$\\omega_0,g>0$）の運動を新変数で解き，初期状態 $(q_0,p_0)$ に初めて戻る時刻を求めよ．\n\\item 初期状態 $(a,0)$ と $(a+\\delta,0)$（$\\delta\\ll a$）から出発した2点の，新座標 $Q$ の差の時間変化を求めよ．位相空間で2点はどのように離れていくか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\{Q,P\\}=1$，$F_1=\\dfrac{q^2}{2}\\cot Q$　(2) $Q=Q_0+(\\omega_0+2gP_0)t$，回帰時刻 $T=\\dfrac{2\\pi}{\\omega_0+g(q_0^2+p_0^2)}$　(3) $\\Delta Q(t)\\approx2ga\\delta\\,t$（時間に比例）．同じ円周上で位相がずれ続け，間隔が線形に増える（シア）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\partial_qQ=\\frac{p}{q^2+p^2}$，$\\partial_pQ=-\\frac{q}{q^2+p^2}$，$\\partial_qP=q$，$\\partial_pP=p$ より $\\{Q,P\\}=\\frac{p^2+q^2}{q^2+p^2}=1$．$p=q\\cot Q$ なので $F_1=\\frac{q^2}{2}\\cot Q$ とおくと $\\partial_qF_1=q\\cot Q=p$，$-\\partial_QF_1=\\frac{q^2}{2\\sin^2Q}=\\frac{q^2}{2}(1+\\cot^2Q)=\\frac{q^2+p^2}{2}=P$．\n(2) $K=\\omega_0P+gP^2$．$\\dot P=-\\partial K/\\partial Q=0$，$\\dot Q=\\partial K/\\partial P=\\omega_0+2gP$．よって $P=P_0$，$Q=Q_0+(\\omega_0+2gP_0)t$．$\\tan Q=q/p$ で $(q,p)$ は $Q$ について周期 $2\\pi$（$q=\\sqrt{2P}\\sin Q,\\ p=\\sqrt{2P}\\cos Q$）．回帰時刻 $T=\\frac{2\\pi}{\\omega_0+2gP_0}=\\frac{2\\pi}{\\omega_0+g(q_0^2+p_0^2)}$ は初期状態に依存する（非等時性）．\n(3) $P_0=a^2/2$ と $(a+\\delta)^2/2$ の差は $a\\delta$．角振動数の差は $2g\\cdot a\\delta$ なので $\\Delta Q=2ga\\delta\\,t$（$Q_0$ は両方とも $\\pi/2$）．位相空間での距離は動径方向 $\\delta$ のまま，角度方向に $a\\Delta Q=2ga^2\\delta\\,t$ と線形に増大する．指数関数的ではない（可積分系の位相シア）．"
+   }
+  ],
+  "idea": {
+   "tex": "作用角変数への正準変換で非線形振動子は一様回転になり，振動数の振幅依存性が回帰時間の初期値依存と位相空間でのシアを生む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "作用角変数",
+   "非線形振動子",
+   "母関数",
+   "位相シア"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-126",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 30,
+  "theme": "位置依存質量系の等時性（正準変換で調和化）",
+  "topic": "位置依存質量系の等時性（正準変換で調和化）",
+  "statement": {
+   "tex": "1自由度系のハミルトニアン\n\\[ H=\\frac{p^2}{2m}\\left(1+\\frac{q^2}{\\ell^2}\\right)+\\frac{k\\ell^2}{2}\\left[\\mathrm{arsinh}\\frac q\\ell\\right]^2 \\]\nを考える（$m,k,\\ell>0$）．\n\\begin{enumerate}\n\\item 第2種母関数 $F_2(q,P)$ を選んで，新しいハミルトニアンが $K=\\dfrac{P^2}{2}+W(Q)$ の形になるようにせよ．$Q(q)$ と $W(Q)$ を求めよ．\n\\item この系の振動の周期が振幅によらないことを示し，周期を求めよ．\n\\item 初期条件 $q(0)=q_0,\\ p(0)=0$ のもとで $q(t)$ を求め，$q_0\\gg\\ell$ のとき $q$ の時間変化がどのような特徴をもつか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $F_2=\\sqrt m\\,\\ell P\\,\\mathrm{arsinh}(q/\\ell)$，$Q=\\sqrt m\\,\\ell\\,\\mathrm{arsinh}(q/\\ell)$，$W=\\dfrac{k}{2m}Q^2$　(2) 周期 $2\\pi\\sqrt{m/k}$（振幅によらない）　(3) $q(t)=\\ell\\sinh\\left[\\mathrm{arsinh}(q_0/\\ell)\\cos\\omega t\\right]$，$\\omega=\\sqrt{k/m}$．$q_0\\gg\\ell$ では折り返し点付近に長く留まり，原点付近を急速に通過する（$|q|$ は指数関数的に変化）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\frac{p^2}{2m}(1+q^2/\\ell^2)=\\frac{P^2}{2}$ となるには $P=\\frac{p}{\\sqrt m}\\sqrt{1+q^2/\\ell^2}$，すなわち $p=\\partial F_2/\\partial q=\\frac{\\sqrt m P}{\\sqrt{1+q^2/\\ell^2}}$．積分して $F_2=\\sqrt m\\,\\ell P\\,\\mathrm{arsinh}(q/\\ell)$．$Q=\\partial F_2/\\partial P=\\sqrt m\\,\\ell\\,\\mathrm{arsinh}(q/\\ell)$．ポテンシャルは $\\frac{k\\ell^2}{2}\\left(\\frac{Q}{\\sqrt m\\ell}\\right)^2=\\frac{k}{2m}Q^2$．よって $K=\\frac{P^2}{2}+\\frac{k}{2m}Q^2$．\n(2) $K$ は角振動数 $\\omega=\\sqrt{k/m}$ の調和振動子なので，$Q$ の振動は振幅によらず周期 $2\\pi/\\omega$．$q=\\ell\\sinh(Q/(\\sqrt m\\ell))$ は $Q$ の単調関数なので，$q$ も同じ周期で振動する．\n(3) $Q(0)=\\sqrt m\\ell\\,\\mathrm{arsinh}(q_0/\\ell)$，$P(0)=0$ より $Q=Q(0)\\cos\\omega t$，$q(t)=\\ell\\sinh[\\mathrm{arsinh}(q_0/\\ell)\\cos\\omega t]$．$q_0\\gg\\ell$ では $A=\\mathrm{arsinh}(q_0/\\ell)\\approx\\ln(2q_0/\\ell)$ が大きく，$|q|\\approx\\frac\\ell2e^{A|\\cos\\omega t|}$ と指数関数的に変わる：折り返し付近に長くいて，原点付近は（$q\\sim\\ell$ の範囲を時間 $\\sim1/(\\omega A)$ で）すばやく通過する．それでも周期は不変である．"
+   }
+  ],
+  "idea": {
+   "tex": "非二次のポテンシャルと位置依存の慣性が正準変換で同時に調和振動子に写り，見かけは非線形でも等時的になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "母関数",
+   "等時性",
+   "位置依存質量"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-127",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 30,
+  "theme": "等方調和振動子の隠れた対称性と軌道楕円",
+  "topic": "等方調和振動子の隠れた対称性と軌道楕円",
+  "statement": {
+   "tex": "質量 $m$ の質点が平面内でハミルトニアン\n\\[ H=\\frac{p_x^2+p_y^2}{2m}+\\frac{k}{2}(x^2+y^2),\\qquad \\omega=\\sqrt{k/m} \\]\nに従って運動する．次の3つの量を考える．\n\\[ S_1=\\frac{p_x^2-p_y^2}{2m}+\\frac{k}{2}(x^2-y^2),\\quad S_2=\\frac{p_xp_y}{m}+kxy,\\quad S_3=\\omega\\,(xp_y-yp_x). \\]\n\\begin{enumerate}\n\\item ポアソン括弧 $\\{S_1,S_2\\}$，$\\{S_2,S_3\\}$，$\\{S_3,S_1\\}$ を計算し，$S_i$ の一次結合で表せ．また各 $S_i$ が保存量であることを示せ．\n\\item 恒等式 $S_1^2+S_2^2+S_3^2=H^2$ を示せ．\n\\item 軌道は原点を中心とする楕円になる．エネルギー $E$ と角運動量 $\\ell=xp_y-yp_x$ が与えられたとき，楕円の長半径 $A$ と短半径 $B$ を $E,\\ell,k,\\omega$ で表せ．また，長軸が $x$ 軸となす角 $\\alpha$ が $\\tan 2\\alpha=S_2/S_1$ を満たすことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\{S_1,S_2\\}=2\\omega S_3$，$\\{S_2,S_3\\}=2\\omega S_1$，$\\{S_3,S_1\\}=2\\omega S_2$．$\\{S_i,H\\}=0$．\n(2) 証明（解説参照）．\n(3) $A^2=\\dfrac{E+\\sqrt{E^2-\\omega^2\\ell^2}}{k}$，$B^2=\\dfrac{E-\\sqrt{E^2-\\omega^2\\ell^2}}{k}$，$\\tan2\\alpha=S_2/S_1$（解説参照）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$H_x=p_x^2/2m+kx^2/2$，$H_y=p_y^2/2m+ky^2/2$ とおくと $H=H_x+H_y$，$S_1=H_x-H_y$．括弧の定義 $\\{f,g\\}=\\sum(\\partial_q f\\,\\partial_p g-\\partial_p f\\,\\partial_q g)$ より $\\{H_x,x\\}=-p_x/m$，$\\{H_x,p_x\\}=kx$．\n(1) $\\{H_x,S_2\\}=\\{H_x,p_x\\}\\frac{p_y}{m}+\\{H_x,x\\}ky=\\frac{k}{m}(xp_y-yp_x)=\\omega^2\\ell$，同様に $\\{H_y,S_2\\}=-\\omega^2\\ell$．よって $\\{S_1,S_2\\}=2\\omega^2\\ell=2\\omega S_3$．\n次に $\\{S_2,S_3\\}$：$\\{x p_y-yp_x,\\,f\\}$ は回転の生成子の作用で，$S_2$ を角度 $\\theta$ 回すと $(S_1,S_2)$ は角度 $2\\theta$ で回る（2階対称テンソルの成分だから）．具体的に計算すると $\\{S_2,\\ell\\}=\\frac{p_x^2-p_y^2}{m}+k(x^2-y^2)=2S_1$，$\\{\\ell,S_1\\}=2S_2$．よって $\\{S_2,S_3\\}=2\\omega S_1$，$\\{S_3,S_1\\}=2\\omega S_2$．\n保存：$\\{H_x,H_y\\}=0$ より $\\{S_1,H\\}=0$．$\\{S_2,H\\}=\\{S_2,H_x\\}+\\{S_2,H_y\\}=-\\omega^2\\ell+\\omega^2\\ell=0$．$\\ell$ は回転対称性から保存．\n(2) $H^2-S_1^2=(H+S_1)(H-S_1)=4H_xH_y=\\frac{p_x^2p_y^2}{m^2}+\\frac{k}{m}(p_x^2y^2+x^2p_y^2)+k^2x^2y^2$．一方\n$S_2^2=\\frac{p_x^2p_y^2}{m^2}+\\frac{2k}{m}xyp_xp_y+k^2x^2y^2$，$S_3^2=\\frac{k}{m}(x^2p_y^2-2xyp_xp_y+y^2p_x^2)$．和をとると交差項が消え $S_2^2+S_3^2=4H_xH_y$．よって $S_1^2+S_2^2+S_3^2=H^2$．\n(3) 長軸を $x'$ 軸にとる回転座標では解は $x'=A\\cos\\omega t$，$y'=B\\sin\\omega t$（時刻原点を適当に選ぶ）．このとき $E=\\frac{k}{2}(A^2+B^2)$，$\\ell=m\\omega AB$．また回転座標での値は $S_1'=H_{x'}-H_{y'}=\\frac{k}{2}(A^2-B^2)$，$S_2'=\\frac{p_{x'}p_{y'}}{m}+kx'y'=-m\\omega^2AB\\sin\\omega t\\cos\\omega t+kAB\\cos\\omega t\\sin\\omega t=0$（$m\\omega^2=k$）．(1) の結果より $(S_1,S_2)$ は座標回転 $\\alpha$ で角度 $2\\alpha$ 回るので，元の座標で $S_1=S_1'\\cos2\\alpha$，$S_2=S_1'\\sin2\\alpha$，すなわち $\\tan2\\alpha=S_2/S_1$．\nさらに (2) から $S_1^2+S_2^2=E^2-\\omega^2\\ell^2$ なので $\\frac{k}{2}(A^2-B^2)=\\sqrt{E^2-\\omega^2\\ell^2}$．$A^2+B^2=2E/k$ と合わせて\n\\[ A^2=\\frac{E+\\sqrt{E^2-\\omega^2\\ell^2}}{k},\\qquad B^2=\\frac{E-\\sqrt{E^2-\\omega^2\\ell^2}}{k}. \\]\n検算：$A^2B^2=\\omega^2\\ell^2/k^2=\\ell^2/(m\\omega)^2$ で $\\ell=m\\omega AB$ と一致．円軌道（$B=A$）は $E=\\omega|\\ell|$ のとき．"
+   }
+  ],
+  "idea": {
+   "tex": "等方振動子の保存量 S_i が su(2) 代数をなし，Casimir が H^2 になる．これを使うと軌道楕円の形と向きが代数だけで決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ポアソン括弧",
+   "等方調和振動子",
+   "隠れた対称性",
+   "su(2)",
+   "楕円軌道"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-128",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 35,
+  "theme": "sinh²相互作用の正準変換と周期の楕円積分",
+  "topic": "sinh²相互作用の正準変換と周期の楕円積分",
+  "statement": {
+   "tex": "直線上の質量 $m$ の2粒子が\n\\[ H=\\frac{p_1^2+p_2^2}{2m}+\\frac12m\\omega^2\\sinh^2(x_1-x_2) \\]\nで運動する．\n\\begin{enumerate}\n\\item $Q_1=\\sinh(x_1-x_2)$，$Q_2=(x_1+x_2)/2$ と選ぶとき，正準変換になるように $P_1,P_2$ を $(x_i,p_i)$ で定め，新しいハミルトニアン $K(Q,P)$ を求めよ．\n\\item 重心静止系（$P_2=0$）で相対運動のエネルギーを $E$ とする．相対運動の周期が\n\\[ T(E)=\\frac{4}{\\Omega}\\frac{K(\\kappa)}{\\sqrt{1+E/A}},\\qquad \\Omega=\\sqrt2\\,\\omega,\\ A=\\frac12m\\omega^2,\\ \\kappa^2=\\frac{E}{A+E} \\]\nとなることを示せ．ただし $K(\\kappa)=\\int_0^{\\pi/2}d\\phi/\\sqrt{1-\\kappa^2\\sin^2\\phi}$ である．\n\\item $E\\ll A$ のとき $T$ を $E$ の1次まで展開せよ．振幅を大きくすると周期は長くなるか短くなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P_1=\\dfrac{p_1-p_2}{2\\cosh(x_1-x_2)}$，$P_2=p_1+p_2$，$K=\\dfrac{P_2^2}{4m}+\\dfrac{(1+Q_1^2)P_1^2}{m}+\\dfrac12m\\omega^2Q_1^2$．\n(2) 証明（解説参照）．\n(3) $T\\simeq\\dfrac{2\\pi}{\\sqrt2\\,\\omega}\\left(1-\\dfrac{E}{2m\\omega^2}\\right)$．短くなる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 第2種母関数 $F_2=P_1\\sinh(x_1-x_2)+P_2\\frac{x_1+x_2}{2}$ をとると $Q_i=\\partial F_2/\\partial P_i$ は与えられた形になり，\n$p_1=\\partial F_2/\\partial x_1=P_1\\cosh u+P_2/2$，$p_2=-P_1\\cosh u+P_2/2$（$u=x_1-x_2$）．よって $P_2=p_1+p_2$，$P_1=(p_1-p_2)/(2\\cosh u)$．\n$p_1^2+p_2^2=2P_1^2\\cosh^2u+P_2^2/2$，$\\cosh^2u=1+Q_1^2$ より\n\\[ K=\\frac{P_2^2}{4m}+\\frac{(1+Q_1^2)P_1^2}{m}+\\frac12m\\omega^2Q_1^2. \\]\n(2) $P_2=0$ で $E=\\frac{(1+Q^2)P^2}{m}+AQ^2$（$Q=Q_1,P=P_1$）．$\\dot Q=\\partial K/\\partial P=2(1+Q^2)P/m$ より\n\\[ \\dot Q^2=\\frac{4(1+Q^2)^2P^2}{m^2}=\\frac4m(1+Q^2)(E-AQ^2). \\]\n転回点は $Q=\\pm b$，$b^2=E/A$．周期は\n\\[ T=4\\int_0^b\\frac{dQ}{\\dot Q}=2\\sqrt{\\frac{m}{A}}\\int_0^b\\frac{dQ}{\\sqrt{(1+Q^2)(b^2-Q^2)}}. \\]\n$Q=b\\cos\\phi$ とおくと $\\sqrt{b^2-Q^2}=b\\sin\\phi$ で，積分 $=\\int_0^{\\pi/2}\\frac{d\\phi}{\\sqrt{1+b^2\\cos^2\\phi}}=\\int_0^{\\pi/2}\\frac{d\\phi}{\\sqrt{(1+b^2)-b^2\\sin^2\\phi}}=\\frac{K(\\kappa)}{\\sqrt{1+b^2}}$，$\\kappa^2=\\frac{b^2}{1+b^2}=\\frac{E}{A+E}$．\n$2\\sqrt{m/A}=2\\sqrt2/\\omega=4/\\Omega$ なので与式を得る．（$\\Omega$ は相対座標の換算質量 $m/2$ と $\\sinh^2u\\simeq u^2$ からくる微小振動の角振動数．）\n(3) $K(\\kappa)\\simeq\\frac\\pi2(1+\\kappa^2/4)$，$\\kappa^2\\simeq b^2$，$(1+b^2)^{-1/2}\\simeq1-b^2/2$ より\n\\[ T\\simeq\\frac{2\\pi}{\\Omega}\\left(1-\\frac{b^2}{4}\\right)=\\frac{2\\pi}{\\sqrt2\\,\\omega}\\left(1-\\frac{E}{2m\\omega^2}\\right). \\]\n$\\sinh^2u=u^2+u^4/3+\\cdots$ は調和型より硬い（4次項が正）ので，振幅が増すと周期は短くなる．"
+   }
+  ],
+  "idea": {
+   "tex": "sinh を新座標にとる正準変換で位置依存の質量をもつ調和型に書き換え，周期を完全楕円積分で閉じた形に求める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "母関数",
+   "非線形振動",
+   "楕円積分",
+   "周期の振幅依存性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-129",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ラグランジアンを持たない系と逆さ振動子",
+  "topic": "ラグランジアンを持たない系と逆さ振動子",
+  "statement": {
+   "tex": "ハミルトニアン\n\\[ H=xp_x-yp_y-ax^2+by^2\\qquad(a,b\\ \\text{は定数}) \\]\nで表される2自由度系を考える．\n\\begin{enumerate}\n\\item この系に対し，$(x,y,\\dot x,\\dot y)$ の関数としてのラグランジアンをルジャンドル変換で構成できないことを示せ．\n\\item 正準変換を2段階で行う．まず第2種母関数 $F_2(x,y,P_X,P_Y)$ を適当に選んで $H$ を $K_0=XP_X-YP_Y$ にせよ．次に線形の正準変換で $K_0$ を $K=\\frac12(P_1^2-Q_1^2)+\\frac12(P_2^2-Q_2^2)$ に変換せよ．$K$ に対応するラグランジアン $L(Q,\\dot Q)$ を求めよ．\n\\item 初期条件 $x(0)=x_0$，$y(0)=y_0$，$p_x(0)=p_y(0)=0$ のもとで $x,y,p_x,p_y$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dot x=x$，$\\dot y=-y$ が運動量によらず，$\\partial^2H/\\partial p_i\\partial p_j=0$ で速度から運動量を解けないため（解説参照）．\n(2) $F_2=xP_X+yP_Y+\\frac a2x^2+\\frac b2y^2$，$X=\\frac{Q_1+P_1}{\\sqrt2}$，$P_X=\\frac{P_1-Q_1}{\\sqrt2}$，$Y=\\frac{Q_2-P_2}{\\sqrt2}$，$P_Y=\\frac{Q_2+P_2}{\\sqrt2}$；$L=\\frac12(\\dot Q_1^2+\\dot Q_2^2)+\\frac12(Q_1^2+Q_2^2)$．\n(3) $x=x_0e^t$，$y=y_0e^{-t}$，$p_x=2ax_0\\sinh t$，$p_y=-2by_0\\sinh t$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 正準方程式の前半は $\\dot x=\\partial H/\\partial p_x=x$，$\\dot y=-y$ で，運動量を含まない．ルジャンドル変換には $\\dot q_i=\\partial H/\\partial p_i$ を $p$ について解く必要があるが，ヘッセ行列 $\\partial^2H/\\partial p_i\\partial p_j$ が恒等的に $0$ なので解けない．しかも $\\dot x=x$ は速度と位置の拘束で，$(x,\\dot x)$ を独立な初期データとして選べない．したがって $L(x,y,\\dot x,\\dot y)$ をもつ通常の（正則な）ラグランジアンは存在しない．\n(2) $p_x=\\partial F_2/\\partial x=P_X+ax$，$p_y=P_Y+by$，$X=x$，$Y=y$．代入すると $H=x(P_X+ax)-y(P_Y+by)-ax^2+by^2=XP_X-YP_Y$．\n次に $(X,P_X)$ について $X=\\frac{Q_1+P_1}{\\sqrt2}$，$P_X=\\frac{P_1-Q_1}{\\sqrt2}$：$\\{X,P_X\\}_{Q,P}=\\frac12(1\\cdot1-1\\cdot(-1))=1$ で正準，$XP_X=\\frac12(P_1^2-Q_1^2)$．\n$(Y,P_Y)$ について $Y=\\frac{Q_2-P_2}{\\sqrt2}$，$P_Y=\\frac{Q_2+P_2}{\\sqrt2}$：$\\{Y,P_Y\\}=\\frac12(1\\cdot1-(-1)\\cdot1)=1$，$YP_Y=\\frac12(Q_2^2-P_2^2)$．よって\n\\[ K=\\tfrac12(P_1^2-Q_1^2)+\\tfrac12(P_2^2-Q_2^2), \\]\n2つの逆さ調和振動子．$\\dot Q_i=P_i$ と解けるので $L=\\sum P_i\\dot Q_i-K=\\frac12(\\dot Q_1^2+\\dot Q_2^2)+\\frac12(Q_1^2+Q_2^2)$．\n正準変換は $q$ と $p$ を混ぜるため，「正則なラグランジアンが存在するか」は正準変換で不変でない（点変換なら不変）．\n(3) $x=X=x_0e^t$，$y=y_0e^{-t}$．$P_X$ は $\\dot P_X=-\\partial K_0/\\partial X=-P_X$ より $P_X=P_X(0)e^{-t}$，$P_X(0)=p_x(0)-ax_0=-ax_0$．よって $p_x=P_X+ax=ax_0(e^t-e^{-t})=2ax_0\\sinh t$．\n同様に $\\dot P_Y=P_Y$，$P_Y(0)=-by_0$ より $p_y=-by_0e^t+by_0e^{-t}=-2by_0\\sinh t$．\n（逆さ振動子側から見ても，$Q_1=(X-P_X)/\\sqrt2$ は $\\ddot Q_1=Q_1$ を満たし $Q_1=\\frac{x_0}{\\sqrt2}(e^t+ae^{-t})$，$X=(Q_1+\\dot Q_1)/\\sqrt2=x_0e^t$ と一致する．）"
+   }
+  ],
+  "idea": {
+   "tex": "運動量に1次のハミルトニアンは正則なラグランジアンを持たないが，q と p を混ぜる正準変換で逆さ振動子に移すとラグランジアンが現れる．ラグランジアンの存在は正準不変でない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ルジャンドル変換",
+   "正準変換",
+   "逆さ振動子",
+   "ラグランジアンの存在",
+   "母関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-130",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 30,
+  "theme": "正準変換の生成子と共鳴的なエネルギー移動",
+  "topic": "正準変換の生成子と共鳴的なエネルギー移動",
+  "statement": {
+   "tex": "2自由度の正準変換（$\\lambda$ は定数）\n\\[ q_1=Q_1\\cos\\lambda+P_2\\sin\\lambda,\\quad q_2=Q_2\\cos\\lambda+P_1\\sin\\lambda,\\quad p_1=-Q_2\\sin\\lambda+P_1\\cos\\lambda,\\quad p_2=-Q_1\\sin\\lambda+P_2\\cos\\lambda \\]\nを考える．\n\\begin{enumerate}\n\\item この変換が，ある関数 $G(q,p)$ を「ハミルトニアン」とする流れのパラメータ $\\lambda$ だけの時間発展になっていることを示し，$G$ を求めよ（これにより正準性も従う）．\n\\item $H_0=\\frac12(q_1^2+q_2^2+p_1^2+p_2^2)$ に対し $\\{H_0,G\\}$ を計算し，新変数で $H_0$ が同じ形になることを説明せよ．\n\\item $H=H_0+\\mu G$（$0<\\mu\\ll1$）とし，初期条件 $q_1=1$，$q_2=p_1=p_2=0$ のもとで $q_1(t),q_2(t),p_1(t),p_2(t)$ を求めよ．$E_1=\\frac12(q_1^2+p_1^2)$ が初めて $0$ になる時刻を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $G=q_1q_2+p_1p_2$．\n(2) $\\{H_0,G\\}=0$．\n(3) $q_1=\\cos\\mu t\\cos t$，$q_2=-\\sin\\mu t\\sin t$，$p_1=-\\cos\\mu t\\sin t$，$p_2=-\\sin\\mu t\\cos t$．$E_1=\\frac12\\cos^2\\mu t$ で，初めて $0$ になるのは $t=\\pi/(2\\mu)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 新変数を固定して $\\lambda$ で微分すると\n$\\frac{dq_1}{d\\lambda}=-Q_1\\sin\\lambda+P_2\\cos\\lambda=p_2$，$\\frac{dq_2}{d\\lambda}=p_1$，$\\frac{dp_1}{d\\lambda}=-(Q_2\\cos\\lambda+P_1\\sin\\lambda)=-q_2$，$\\frac{dp_2}{d\\lambda}=-q_1$．\nこれが $\\frac{dq_i}{d\\lambda}=\\frac{\\partial G}{\\partial p_i}$，$\\frac{dp_i}{d\\lambda}=-\\frac{\\partial G}{\\partial q_i}$ となる $G$ は $G=q_1q_2+p_1p_2$（$\\partial_{p_1}G=p_2$，$\\partial_{p_2}G=p_1$，$\\partial_{q_1}G=q_2$，$\\partial_{q_2}G=q_1$）．$\\lambda=0$ で恒等変換なので，変換は $G$ の流れによる時間 $\\lambda$ の写像であり，ハミルトン流は正準変換だから任意の $\\lambda$ で正準．\n(2) $\\{H_0,G\\}=\\sum_i\\left(\\frac{\\partial H_0}{\\partial q_i}\\frac{\\partial G}{\\partial p_i}-\\frac{\\partial H_0}{\\partial p_i}\\frac{\\partial G}{\\partial q_i}\\right)=q_1p_2+q_2p_1-p_1q_2-p_2q_1=0$．\nしたがって $H_0$ は $G$ の流れで不変：$H_0(q(Q,P),p(Q,P))=H_0(Q,P)$．直接にも $q_1^2+p_2^2=Q_1^2+P_2^2$，$q_2^2+p_1^2=Q_2^2+P_1^2$ と確かめられる．\n(3) $\\{H_0,G\\}=0$ なので $H_0$ と $\\mu G$ の流れは可換で，解は「$G$ の流れを $\\mu t$ だけ」と「$H_0$ の流れを $t$ だけ」の合成．\n$G$ の流れで初期値 $(q_1,q_2,p_1,p_2)=(1,0,0,0)$ は $(q_1,p_2)$ の組が回転し $(\\cos\\mu t,0,0,-\\sin\\mu t)$．続いて $H_0$ の流れ（各 $(q_i,p_i)$ を時計回りに角度 $t$ 回転：$q\\to q\\cos t+p\\sin t$，$p\\to p\\cos t-q\\sin t$）を施すと\n\\[ q_1=\\cos\\mu t\\cos t,\\ p_1=-\\cos\\mu t\\sin t,\\ q_2=-\\sin\\mu t\\sin t,\\ p_2=-\\sin\\mu t\\cos t. \\]\n（正準方程式 $\\dot q_1=p_1+\\mu p_2$ などに代入して直接確認できる．）\n$E_1=\\frac12\\cos^2\\mu t(\\cos^2t+\\sin^2t)=\\frac12\\cos^2\\mu t$．初めて $0$ になるのは $t=\\pi/(2\\mu)$ で，このとき全エネルギーが振動子2に移っている（$E_2=\\frac12\\sin^2\\mu t$）．共鳴した2振動子の間のエネルギー移動を，可換な生成子の合成として正確に解いたことになる．"
+   }
+  ],
+  "idea": {
+   "tex": "与えられた正準変換を生成子 G の流れとして見抜くと，G が H_0 と可換であることから摂動系 H_0+μG が流れの合成で厳密に解ける．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "生成子",
+   "ポアソン括弧",
+   "連成振動子",
+   "エネルギー移動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-131",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 35,
+  "theme": "正準変換による非調和振動子の直流ずれと倍音",
+  "topic": "正準変換による非調和振動子の直流ずれと倍音",
+  "statement": {
+   "tex": "ハミルトニアン\n\\[ H=\\frac{p^2}{2}+\\frac{\\omega^2q^2}{2}+\\alpha\\omega^2q^3+\\beta qp^2\\qquad(|\\alpha|,|\\beta|\\ \\text{は小さい}) \\]\nを考える．第2種母関数 $\\Phi(q,P)=qP+aq^2P+bP^3$（$p=\\partial\\Phi/\\partial q$，$Q=\\partial\\Phi/\\partial P$）を用いる．\n\\begin{enumerate}\n\\item $\\alpha,\\beta$ の1次までで新しいハミルトニアンが $\\frac12(P^2+\\omega^2Q^2)$ となるように $a,b$ を定めよ．\n\\item 新変数の解を $Q=A\\cos\\omega t$，$P=-A\\omega\\sin\\omega t$ とするとき，$q(t)$ を $\\alpha,\\beta$ の1次まで求めよ．\n\\item 振動の1周期にわたる $q$ の時間平均 $\\langle q\\rangle$ と，角振動数 $2\\omega$ の成分の振幅を求めよ．$\\langle q\\rangle=0$ となる $\\beta/\\alpha$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $a=\\alpha$，$b=\\dfrac{2\\alpha+\\beta}{3\\omega^2}$．\n(2) $q=A\\cos\\omega t-\\alpha A^2\\cos^2\\omega t-(2\\alpha+\\beta)A^2\\sin^2\\omega t$．\n(3) $\\langle q\\rangle=-\\dfrac{(3\\alpha+\\beta)A^2}{2}$，$\\cos2\\omega t$ の係数 $\\dfrac{(\\alpha+\\beta)A^2}{2}$．$\\beta/\\alpha=-3$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $p=P+2aqP$，$Q=q+aq^2+3bP^2$．1次までで $q=Q-aQ^2-3bP^2$，$p=P(1+2aQ)$．代入すると（2次の微小量を落として）\n$\\frac{p^2}{2}=\\frac{P^2}{2}+2aQP^2$，$\\frac{\\omega^2q^2}{2}=\\frac{\\omega^2Q^2}{2}-a\\omega^2Q^3-3b\\omega^2QP^2$，$\\alpha\\omega^2q^3\\simeq\\alpha\\omega^2Q^3$，$\\beta qp^2\\simeq\\beta QP^2$．\n\\[ K=\\frac{P^2+\\omega^2Q^2}{2}+(\\alpha-a)\\omega^2Q^3+(2a-3b\\omega^2+\\beta)QP^2. \\]\n3次の項を消すには $a=\\alpha$，$b=\\frac{2a+\\beta}{3\\omega^2}=\\frac{2\\alpha+\\beta}{3\\omega^2}$．\n(2) $q=Q-\\alpha Q^2-\\frac{2\\alpha+\\beta}{\\omega^2}P^2=A\\cos\\omega t-\\alpha A^2\\cos^2\\omega t-(2\\alpha+\\beta)A^2\\sin^2\\omega t$．\n(3) $\\cos^2=\\frac{1+\\cos2\\omega t}{2}$，$\\sin^2=\\frac{1-\\cos2\\omega t}2$ を用いると\n\\[ q=A\\cos\\omega t-\\frac{(3\\alpha+\\beta)A^2}{2}+\\frac{(\\alpha+\\beta)A^2}{2}\\cos2\\omega t. \\]\nよって $\\langle q\\rangle=-\\frac{(3\\alpha+\\beta)A^2}{2}$，倍音の振幅 $\\frac{(\\alpha+\\beta)A^2}{2}$．$\\langle q\\rangle=0$ は $\\beta=-3\\alpha$．\n物理的意味：$\\alpha>0$ の3次ポテンシャルは $q>0$ 側を急にするので平均位置は負側にずれる．$\\beta qp^2$ は $q>0$ 側で実効質量を下げる（$q$ 依存の運動エネルギー）ため，速く通過する $q>0$ 側の滞在時間が短くなりやはり負側にずれる．両者が打ち消し合うのが $\\beta=-3\\alpha$ のとき．また1次では角振動数のずれがないこと（$K$ が調和型）も読み取れる．"
+   }
+  ],
+  "idea": {
+   "tex": "非調和項を1次で消す母関数を求め，逆変換から直流ずれと倍音を読み取る．位置依存質量の項とポテンシャルの3次項が平均位置で打ち消し合う条件が出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $a$：α ; $b$：(2α+β)/(3ω^2)\n(2) $q$：A cos(ωt)-αA^2 cos(ωt)^2-(2α+β)A^2 sin(ωt)^2\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準摂動論",
+   "母関数",
+   "非調和振動子",
+   "倍音",
+   "直流ずれ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-132",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 25,
+  "theme": "ハミルトニアンに共役な時間変数",
+  "topic": "ハミルトニアンに共役な時間変数",
+  "statement": {
+   "tex": "1自由度系 $H=\\dfrac{p^2}{2m}+V(q)$ を考える．ポアソン括弧は $\\{A,B\\}=\\dfrac{\\partial A}{\\partial q}\\dfrac{\\partial B}{\\partial p}-\\dfrac{\\partial A}{\\partial p}\\dfrac{\\partial B}{\\partial q}$ とする．\n\\begin{enumerate}\n\\item $p>0$ の領域で $\\mathcal T(q,p)=\\displaystyle\\int_{q_0}^{q}\\frac{m\\,dq'}{\\sqrt{2m\\,(H(q,p)-V(q'))}}$ と定義すると $\\{\\mathcal T,H\\}=1$ であることを示せ．\n\\item 一様な力 $V=Fq$（$F>0$）のとき，$\\{\\mathcal T,H\\}=1$ を満たす $\\mathcal T$ を $p$ だけの関数として1つ求め，$(q,p)\\to(Q,P)=(\\mathcal T,H)$ が正準変換であることを確かめよ．新しいハミルトニアンでの運動を解き，元の変数 $q(t),p(t)$ を求めよ．\n\\item 調和振動子 $V=\\tfrac12m\\omega^2q^2$ では $\\mathcal T=\\dfrac1\\omega\\arctan\\dfrac{m\\omega q}{p}$ が $\\{\\mathcal T,H\\}=1$ を満たすことを確かめよ．また，原点を除く位相空間全体で一価かつ滑らかな関数 $\\mathcal T$ で $\\{\\mathcal T,H\\}=1$ を満たすものは存在しないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $\\mathcal T=-p/F$．$q=\\dfrac PF-\\dfrac{FQ^2}{2m},\\ p=-FQ$，$K=P$ より $Q=t+Q_0$，$P=E$ で $p(t)=-F(t+Q_0)$，$q(t)=\\dfrac EF-\\dfrac{F(t+Q_0)^2}{2m}$．　(3) 確認は解説参照；周回軌道上で $\\mathcal T$ が $2\\pi/\\omega$ 増えるので一価な解は存在しない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathcal T(q,p)=G(q,E)|_{E=H(q,p)}$，$G(q,E)=\\int^q m\\,dq'/\\sqrt{2m(E-V)}$．$\\partial_q\\mathcal T=G_q+G_EV'$，$\\partial_p\\mathcal T=G_E\\,p/m$．\n\\[ \\{\\mathcal T,H\\}=(G_q+G_EV')\\frac pm-G_E\\frac pm V'=G_q\\frac pm . \\]\n$p>0$ で $G_q=m/\\sqrt{2m(E-V(q))}=m/p$ なので $\\{\\mathcal T,H\\}=1$．\n\n(2) $\\mathcal T=-p/F$：$\\{-p/F,H\\}=-\\big(-\\frac1F\\big)F=1$．$\\{Q,P\\}=\\{\\mathcal T,H\\}=1$ なので正準．逆変換 $p=-FQ$，$q=(P-p^2/2m)/F=P/F-FQ^2/(2m)$．新ハミルトニアン $K=P$ より $\\dot Q=1,\\ \\dot P=0$．代入して答え（一様重力下の放物運動）．\n\n(3) $\\partial_q\\mathcal T=\\dfrac{1}{\\omega}\\dfrac{m\\omega/p}{1+(m\\omega q/p)^2}=\\dfrac{mp}{p^2+m^2\\omega^2q^2}$，$\\partial_p\\mathcal T=-\\dfrac{m q}{p^2+m^2\\omega^2q^2}$．\n\\[ \\{\\mathcal T,H\\}=\\frac{mp}{p^2+m^2\\omega^2q^2}\\frac pm+\\frac{mq}{p^2+m^2\\omega^2q^2}m\\omega^2q=1 . \\]\n一価な $\\mathcal T$ が存在したとすると，任意の軌道に沿って $d\\mathcal T/dt=\\{\\mathcal T,H\\}=1$．軌道は周期 $2\\pi/\\omega$ で閉じているので1周後 $\\mathcal T$ は $2\\pi/\\omega$ 増えるが，同じ点に戻るので一価性に矛盾．（上の $\\arctan$ の表式も $p=0$ で跳びをもつ．）"
+   }
+  ],
+  "idea": {
+   "tex": "{T,H}=1 となる“時間変数”は通過時間の積分で作れるが，周期軌道があると一価に定義できない．一様力では大域的な正準変換になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "ポアソン括弧",
+   "作用角変数",
+   "時間変数",
+   "周期軌道"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-133",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 30,
+  "theme": "磁場＋調和ポテンシャルとラーモア回転",
+  "topic": "磁場＋調和ポテンシャルとラーモア回転",
+  "statement": {
+   "tex": "平面内（$xy$ 面）を運動する質量 $m$，電荷 $q$ の粒子が，一様磁場 $\\boldsymbol B=B\\hat{\\boldsymbol z}$ と等方調和ポテンシャル $\\tfrac12m\\omega_0^2(x^2+y^2)$ の中にある．ベクトルポテンシャルを $\\boldsymbol A=\\tfrac B2(-y,x,0)$ とし，$\\omega_L=qB/(2m)$ とおく．\n\\begin{enumerate}\n\\item ハミルトニアンを $H=H_{\\rm osc}-\\omega_LL_z$（$L_z=xp_y-yp_x$）の形に書き，$H_{\\rm osc}$ がある角振動数 $\\Omega$ の等方調和振動子であることを示して $\\Omega$ を求めよ．\n\\item $\\{H_{\\rm osc},L_z\\}=0$ を用いて運動を解釈し，粒子の運動に現れる2つの角振動数 $\\omega_\\pm$ を求めよ．\n\\item $\\omega_0\\to0$ と $\\omega_L\\ll\\omega_0$ のそれぞれの極限で $\\omega_\\pm$ を求め，物理的に解釈せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $H_{\\rm osc}=\\dfrac{p_x^2+p_y^2}{2m}+\\tfrac12m\\Omega^2(x^2+y^2)$，$\\Omega=\\sqrt{\\omega_0^2+\\omega_L^2}$．　(2) $\\omega_\\pm=\\sqrt{\\omega_0^2+\\omega_L^2}\\pm\\omega_L$．　(3) $\\omega_0\\to0$：$\\omega_+\\to qB/m$（サイクロトロン），$\\omega_-\\to0$（案内中心が静止）；$\\omega_L\\ll\\omega_0$：$\\omega_\\pm\\approx\\omega_0\\pm\\omega_L$（ゼーマン型の分裂）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $H=\\dfrac{(\\boldsymbol p-q\\boldsymbol A)^2}{2m}+\\tfrac12m\\omega_0^2r^2$．$\\boldsymbol A\\cdot\\boldsymbol p=\\tfrac B2L_z$，$q^2A^2=q^2B^2r^2/4$ より\n\\[ H=\\frac{p^2}{2m}-\\frac{qB}{2m}L_z+\\frac{q^2B^2}{8m}r^2+\\tfrac12m\\omega_0^2r^2=\\frac{p^2}{2m}+\\tfrac12m(\\omega_0^2+\\omega_L^2)r^2-\\omega_LL_z . \\]\n\n(2) $H_{\\rm osc}$ は回転対称なので $\\{H_{\\rm osc},L_z\\}=0$．よって流れは $H_{\\rm osc}$ による等方振動（角振動数 $\\Omega$）と $-\\omega_LL_z$ による一様回転（角速度 $\\omega_L$，向きは $q B$ の符号で決まる）の合成になる．等方振動は互いに逆回りの2つの円運動（角速度 $\\pm\\Omega$）の重ね合わせなので，回転系から見た角速度は $\\Omega\\pm\\omega_L$．すなわち $\\omega_\\pm=\\Omega\\pm\\omega_L$．（運動方程式 $\\ddot x=-\\omega_0^2x+2\\omega_L\\dot y$，$\\ddot y=-\\omega_0^2y-2\\omega_L\\dot x$ に $x+iy\\propto e^{-i\\nu t}$ を代入しても $\\nu^2-2\\omega_L\\nu-\\omega_0^2=0$，$\\nu=\\omega_L\\pm\\Omega$ となり同じ大きさの組が得られる．）\n\n(3) $\\omega_0\\to0$：$\\Omega\\to\\omega_L$ なので $\\omega_+\\to2\\omega_L=qB/m$，$\\omega_-\\to0$．円運動の中心（案内中心）が任意の位置で静止できることに対応．$\\omega_L\\ll\\omega_0$：$\\Omega\\approx\\omega_0$ で $\\omega_\\pm\\approx\\omega_0\\pm\\omega_L$，左右回りの縮退が磁場で $2\\omega_L$ だけ分裂する．"
+   }
+  ],
+  "idea": {
+   "tex": "対称ゲージでハミルトニアンが等方振動子−ω_L L_z に分解され（ラーモアの定理），回転系への正準変換で解ける．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラーモアの定理",
+   "ベクトルポテンシャル",
+   "角運動量",
+   "正準変換",
+   "サイクロトロン運動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-134",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 30,
+  "theme": "交差項をもつハミルトニアンの相空間軌道",
+  "topic": "交差項をもつハミルトニアンの相空間軌道",
+  "statement": {
+   "tex": "ハミルトニアン\n\\[ H=\\frac{p^2}{2}+\\frac{\\omega^2q^2}{2}+\\beta pq\\qquad(\\omega,\\beta>0) \\]\nで記述される1自由度系を考える．\n\\begin{enumerate}\n\\item 母関数 $F_2(q,P)=qP-\\frac B2q^2$ による正準変換で新しいハミルトニアン $K(Q,P)$ を求め，$PQ$ の項が消えるように $B$ を選べ．このとき $\\beta<\\omega$ なら運動は角振動数 $\\Omega$ の単振動になることを示し，$\\Omega$ を求めよ．\n\\item $\\beta<\\omega$ のとき，$H=E$ の相空間 $(q,p)$ 上の軌道は傾いた楕円である．その面積 $\\mathcal A$ を求め，$\\mathcal A=2\\pi E/\\Omega$ を確かめよ．\n\\item $\\beta>\\omega$ のとき，原点に指数関数的に近づく解と遠ざかる解が $(q,p)$ 平面上でたどる直線 $p=\\lambda q$ の傾き $\\lambda$ と，それぞれの指数（成長率）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $K=\\frac{P^2}2+\\frac{\\omega^2-\\beta^2}{2}Q^2$（$B=\\beta$），$\\Omega=\\sqrt{\\omega^2-\\beta^2}$　(2) $\\mathcal A=\\dfrac{2\\pi E}{\\sqrt{\\omega^2-\\beta^2}}=\\dfrac{2\\pi E}{\\Omega}$　(3) $\\Lambda=\\sqrt{\\beta^2-\\omega^2}$ として，近づく解：$p=-(\\beta+\\Lambda)q$，$e^{-\\Lambda t}$；遠ざかる解：$p=(\\Lambda-\\beta)q$，$e^{+\\Lambda t}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $p=\\partial F_2/\\partial q=P-Bq$，$Q=\\partial F_2/\\partial P=q$．よって $q=Q$，$p=P-BQ$ で，$F_2$ は時間を含まないので $K=H$：\n\\[ K=\\frac{(P-BQ)^2}{2}+\\frac{\\omega^2Q^2}{2}+\\beta(P-BQ)Q=\\frac{P^2}{2}+(\\beta-B)PQ+\\frac{\\omega^2-2\\beta B+B^2}{2}Q^2. \\]\n$B=\\beta$ とすると $K=\\frac{P^2}{2}+\\frac{\\omega^2-\\beta^2}{2}Q^2$．$\\beta<\\omega$ なら調和振動子で $\\Omega=\\sqrt{\\omega^2-\\beta^2}$．\n（直接確認：$\\dot q=p+\\beta q$，$\\dot p=-\\omega^2q-\\beta p$ より $\\ddot q=-(\\omega^2-\\beta^2)q$．）\n(2) $H=\\frac12(q,p)\\mathsf M(q,p)^{\\mathsf T}$，$\\mathsf M=\\begin{pmatrix}\\omega^2&\\beta\\\\ \\beta&1\\end{pmatrix}$．2次形式 $\\frac12x^{\\mathsf T}\\mathsf Mx=E$ の囲む面積は $\\pi\\cdot2E/\\sqrt{\\det\\mathsf M}$ なので\n\\[ \\mathcal A=\\frac{2\\pi E}{\\sqrt{\\omega^2-\\beta^2}}=\\frac{2\\pi E}{\\Omega}. \\]\n別解：正準変換は面積を保つので，$(Q,P)$ 平面での楕円 $\\frac{P^2}2+\\frac{\\Omega^2Q^2}{2}=E$ の面積 $\\pi\\sqrt{2E}\\sqrt{2E}/\\Omega=2\\pi E/\\Omega$ に等しい．すなわち作用変数は $J=\\mathcal A/2\\pi=E/\\Omega$．\n(3) $\\dot q=\\beta q+p$，$\\dot p=-\\omega^2q-\\beta p$．$p=\\lambda q$ の直線上を $e^{st}$ で動く解は $s=\\beta+\\lambda$，$s\\lambda=-\\omega^2-\\beta\\lambda$ を満たす．第1式を第2式に代入して $s^2=\\beta^2-\\omega^2$，$s=\\pm\\Lambda$，$\\Lambda=\\sqrt{\\beta^2-\\omega^2}$．\n・$s=-\\Lambda$（近づく）：$\\lambda=-(\\beta+\\Lambda)$．\n・$s=+\\Lambda$（遠ざかる）：$\\lambda=\\Lambda-\\beta$（$<0$）．\n両直線はともに第2・第4象限を通る．"
+   }
+  ],
+  "idea": {
+   "tex": "交差項 $\\beta pq$ は点変換に運動量シフトを組み合わせた正準変換で消え，振動数が $\\sqrt{\\omega^2-\\beta^2}$ に下がる．相空間面積の不変性から作用変数が直ちに求まり，$\\beta>\\omega$ では鞍点に変わる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "母関数",
+   "相空間",
+   "作用変数",
+   "鞍点"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-135",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 35,
+  "theme": "磁場中荷電粒子の正準変換とドリフト",
+  "topic": "磁場中荷電粒子の正準変換とドリフト",
+  "statement": {
+   "tex": "質量 $m$，電荷 $e>0$ の粒子が $xy$ 平面内を一様磁場 $\\boldsymbol B=B\\hat{\\boldsymbol z}$ の中で運動する（ガウス単位系）．ベクトルポテンシャルを $\\boldsymbol A=\\frac B2(-y,\\,x,\\,0)$ とし，ハミルトニアンは\n\\[ H_0=\\frac{1}{2m}\\left[\\left(p_x+\\frac{eB}{2c}y\\right)^2+\\left(p_y-\\frac{eB}{2c}x\\right)^2\\right] \\]\nである．$\\omega=eB/(mc)$ とし，次の変換を考える．\n\\[ x=\\frac{\\sqrt{2P_1}\\sin Q_1+P_2}{\\sqrt{m\\omega}},\\quad y=\\frac{\\sqrt{2P_1}\\cos Q_1+Q_2}{\\sqrt{m\\omega}},\\]\n\\[ p_x=\\frac{\\sqrt{m\\omega}}{2}\\left(\\sqrt{2P_1}\\cos Q_1-Q_2\\right),\\quad p_y=\\frac{\\sqrt{m\\omega}}{2}\\left(-\\sqrt{2P_1}\\sin Q_1+P_2\\right). \\]\n\\begin{enumerate}\n\\item この変換で $H_0$ を新変数で表せ．また $X\\equiv P_2/\\sqrt{m\\omega}$，$Y\\equiv Q_2/\\sqrt{m\\omega}$ が円運動の中心（案内中心）の座標であることを示し，ポアソン括弧 $\\{X,Y\\}$（$\\{f,g\\}=\\sum_i(\\partial_{Q_i}f\\,\\partial_{P_i}g-\\partial_{P_i}f\\,\\partial_{Q_i}g)$）を求めよ．\n\\item さらに一様電場 $\\boldsymbol E=E\\hat{\\boldsymbol x}$ を加え，$H=H_0-eEx$ とする．新変数でのハミルトン方程式から $\\dot X,\\ \\dot Y$ を厳密に求め，案内中心のドリフト速度を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $H_0=\\omega P_1$．$\\{X,Y\\}=-\\dfrac{1}{m\\omega}=-\\dfrac{c}{eB}$　(2) $\\dot X=0$，$\\dot Y=-\\dfrac{eE}{m\\omega}=-\\dfrac{cE}{B}$（$\\boldsymbol v_d=c\\,\\boldsymbol E\\times\\boldsymbol B/B^2$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 代入すると\n\\[ p_x+\\frac{eB}{2c}y=p_x+\\frac{m\\omega}{2}y=\\sqrt{m\\omega}\\sqrt{2P_1}\\cos Q_1,\\qquad p_y-\\frac{m\\omega}{2}x=-\\sqrt{m\\omega}\\sqrt{2P_1}\\sin Q_1 \\]\n（$Q_2,P_2$ は打ち消し合う）．よって $H_0=\\frac{1}{2m}m\\omega\\cdot2P_1=\\omega P_1$．変換は全ポアソン括弧 $\\{x,p_x\\}=\\{y,p_y\\}=1$，$\\{x,y\\}=\\{p_x,p_y\\}=\\{x,p_y\\}=\\{y,p_x\\}=0$ を満たし正準である．\n$H_0=\\omega P_1$ より $\\dot Q_1=\\omega$，$P_1,Q_2,P_2$ は一定．$x-X=\\sqrt{2P_1/(m\\omega)}\\sin Q_1$，$y-Y=\\sqrt{2P_1/(m\\omega)}\\cos Q_1$ なので粒子は $(X,Y)$ を中心に半径 $\\sqrt{2P_1/(m\\omega)}$ の円を角速度 $\\omega$ で回る．すなわち $(X,Y)$ は案内中心．\n\\[ \\{X,Y\\}=\\frac{1}{m\\omega}\\{P_2,Q_2\\}=-\\frac{1}{m\\omega}=-\\frac{c}{eB}. \\]\n（案内中心の2座標は互いに正準共役であり，量子化すると非可換になることがランダウ準位の縮退の起源である．）\n(2) $H=\\omega P_1-\\dfrac{eE}{\\sqrt{m\\omega}}\\left(\\sqrt{2P_1}\\sin Q_1+P_2\\right)$．$Q_2$ を含まないので $\\dot P_2=-\\partial H/\\partial Q_2=0$，すなわち $\\dot X=0$．また\n\\[ \\dot Q_2=\\frac{\\partial H}{\\partial P_2}=-\\frac{eE}{\\sqrt{m\\omega}}\\ \\Rightarrow\\ \\dot Y=-\\frac{eE}{m\\omega}=-\\frac{cE}{B}. \\]\nこれは時間平均ではなく厳密に成り立つ．$\\boldsymbol E\\times\\boldsymbol B=EB\\,\\hat{\\boldsymbol x}\\times\\hat{\\boldsymbol z}=-EB\\hat{\\boldsymbol y}$ なので $\\boldsymbol v_d=c\\boldsymbol E\\times\\boldsymbol B/B^2$（$E\\times B$ ドリフト）であり，電荷や質量によらない．"
+   }
+  ],
+  "idea": {
+   "tex": "ランダウ問題を作用角変数＋案内中心座標に分ける正準変換．案内中心座標は互いに共役で，電場を加えると厳密に E×B ドリフトが出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "ポアソン括弧",
+   "案内中心",
+   "E×Bドリフト",
+   "サイクロトロン運動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-136",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 30,
+  "theme": "位相空間の回転と母関数の特異点",
+  "topic": "位相空間の回転と母関数の特異点",
+  "statement": {
+   "tex": "1自由度系の位相空間 $(q,p)$ で，パラメータ $\\alpha$ と定数 $m,\\omega>0$ を含む線形変換\n\\[Q=q\\cos\\alpha+\\frac{p}{m\\omega}\\sin\\alpha,\\qquad P=-m\\omega q\\sin\\alpha+p\\cos\\alpha\\]\nを考える．\n\\begin{enumerate}\n\\item ヤコビ行列 $M$ がシンプレクティック条件 $M^{\\rm T}JM=J$（$J=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$）を満たすことを示し，この変換が正準変換であることを確かめよ．\n\\item $\\sin\\alpha\\neq0$ のとき，$p=\\partial F_1/\\partial q$，$P=-\\partial F_1/\\partial Q$ を満たす第1種母関数 $F_1(q,Q)$ を求めよ．\n\\item $\\alpha=\\omega t$ とおくと，この変換は調和振動子 $H=p^2/(2m)+m\\omega^2q^2/2$ の時間発展そのものになることを示し，$F_1$ と調和振動子の作用（ハミルトンの主関数）との関係を述べよ．また $\\alpha=\\pi$ で $F_1$ が存在しない理由を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\det M=1$ より $M^{\\rm T}JM=J$，正準．　(2) $F_1=-\\dfrac{m\\omega}{2\\sin\\alpha}\\left[(q^2+Q^2)\\cos\\alpha-2qQ\\right]$．　(3) $F_1(q,Q)=-S(Q,q;t)$（$S$ は初期 $q$ から終端 $Q$ への主関数）．$\\alpha=\\pi$ では $Q=-q$ となり $q,Q$ が独立でないため．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $M=\\begin{pmatrix}\\cos\\alpha&\\sin\\alpha/(m\\omega)\\\\-m\\omega\\sin\\alpha&\\cos\\alpha\\end{pmatrix}$．2×2 行列では $M^{\\rm T}JM=(\\det M)J$ が成り立ち，$\\det M=\\cos^2\\alpha+\\sin^2\\alpha=1$．よって $M^{\\rm T}JM=J$，正準変換である（$\\{Q,P\\}_{q,p}=1$ と同値）．\n\n(2) $Q$ の式から $p=\\dfrac{m\\omega(Q-q\\cos\\alpha)}{\\sin\\alpha}$．これを $\\partial F_1/\\partial q$ として積分すると\n\\[F_1=\\frac{m\\omega}{\\sin\\alpha}\\left(qQ-\\frac{q^2}{2}\\cos\\alpha\\right)+f(Q).\\]\n一方 $P=-m\\omega q\\sin\\alpha+p\\cos\\alpha=\\dfrac{m\\omega}{\\sin\\alpha}\\left(Q\\cos\\alpha-q\\right)$（$p$ を代入して整理）．$-\\partial F_1/\\partial Q=-\\dfrac{m\\omega q}{\\sin\\alpha}-f'(Q)$ と比べて $f'(Q)=-\\dfrac{m\\omega Q\\cos\\alpha}{\\sin\\alpha}$．よって\n\\[F_1(q,Q)=-\\frac{m\\omega}{2\\sin\\alpha}\\left[(q^2+Q^2)\\cos\\alpha-2qQ\\right].\\]\n\n(3) 調和振動子の解は $q(t)=q_0\\cos\\omega t+\\frac{p_0}{m\\omega}\\sin\\omega t$，$p(t)=-m\\omega q_0\\sin\\omega t+p_0\\cos\\omega t$ であり，$(q_0,p_0)\\to(Q,P)$ と読めば $\\alpha=\\omega t$ の上の変換そのものである（時間発展は正準変換）．\n調和振動子の主関数（古典作用）は $S(q_f,q_i;t)=\\dfrac{m\\omega}{2\\sin\\omega t}\\left[(q_f^2+q_i^2)\\cos\\omega t-2q_fq_i\\right]$ で，$p_f=\\partial S/\\partial q_f$，$p_i=-\\partial S/\\partial q_i$ を満たす．母関数の規約（旧変数 $q$ について $p=+\\partial F_1/\\partial q$）と比べると，役割が入れ替わって $F_1(q,Q)=-S(Q,q;t)$ となる．\n$\\alpha=\\pi$（半周期後）では $Q=-q$，$P=-p$ となり，$Q$ が $q$ だけで決まってしまう．第1種母関数は $(q,Q)$ を独立変数とすることを前提とするので存在できず，実際 $F_1$ は $1/\\sin\\alpha$ で発散する（$\\alpha=0$ の恒等変換も同様）．このときは $F_2(q,P)$ 型を用いればよい（たとえば $\\alpha=0$ なら $F_2=qP$）．なお $\\alpha=\\pi/2$ では $F_1=m\\omega qQ$ となり，座標と運動量の入れ替え $Q=p/(m\\omega)$，$P=-m\\omega q$ を生成する．"
+   }
+  ],
+  "idea": {
+   "tex": "位相空間の回転＝調和振動子の時間発展であり，その第1種母関数は古典作用で，焦点（半周期）で特異になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "シンプレクティック条件",
+   "母関数",
+   "調和振動子",
+   "ハミルトンの主関数",
+   "焦点"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-137",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 30,
+  "theme": "逆さ振動子の双曲型正準変換",
+  "topic": "逆さ振動子の双曲型正準変換",
+  "statement": {
+   "tex": "ハミルトニアン $H=\\dfrac{p^2}{2m}-\\dfrac12 m\\lambda^2q^2$（$\\lambda>0$，頂上に置かれた粒子のような「逆さ調和振動子」）を考える．領域 $p>m\\lambda|q|$ に限り，新しい変数 $(Q,P)$（$P>0$）を\n\\[q=\\sqrt{\\frac{2P}{m\\lambda}}\\sinh Q,\\qquad p=C\\sqrt{P}\\cosh Q\\]\nで導入する（$C>0$ は定数）．\n\\begin{enumerate}\n\\item ポアソン括弧を用いて，この変換が正準変換となる $C$ を求めよ．\n\\item 新変数でのハミルトニアンを求め，$Q(t),P(t)$ を解いて $q(t)$ を書け．\n\\item この変換を生成する第1種母関数 $F_1(q,Q)$（$p=\\partial F_1/\\partial q$，$P=-\\partial F_1/\\partial Q$）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $C=\\sqrt{2m\\lambda}$．　(2) $K=\\lambda P$，$P=$一定，$Q=\\lambda t+Q_0$，$q=\\sqrt{2P/(m\\lambda)}\\sinh(\\lambda t+Q_0)$．　(3) $F_1=\\dfrac{m\\lambda}{2}q^2\\coth Q$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 正準条件は $\\{q,p\\}_{Q,P}=\\dfrac{\\partial q}{\\partial Q}\\dfrac{\\partial p}{\\partial P}-\\dfrac{\\partial q}{\\partial P}\\dfrac{\\partial p}{\\partial Q}=1$．\n\\[\\frac{\\partial q}{\\partial Q}\\frac{\\partial p}{\\partial P}=\\sqrt{\\frac{2P}{m\\lambda}}\\cosh Q\\cdot\\frac{C\\cosh Q}{2\\sqrt P}=\\frac{C\\cosh^2Q}{\\sqrt{2m\\lambda}},\\quad \\frac{\\partial q}{\\partial P}\\frac{\\partial p}{\\partial Q}=\\frac{\\sinh Q}{\\sqrt{2m\\lambda P}}\\cdot C\\sqrt P\\sinh Q=\\frac{C\\sinh^2Q}{\\sqrt{2m\\lambda}}.\\]\n差は $C/\\sqrt{2m\\lambda}$ なので $C=\\sqrt{2m\\lambda}$．\n\n(2) $\\dfrac{p^2}{2m}=\\lambda P\\cosh^2Q$，$\\dfrac12m\\lambda^2q^2=\\lambda P\\sinh^2Q$ より $K=\\lambda P(\\cosh^2Q-\\sinh^2Q)=\\lambda P$．\nハミルトンの方程式 $\\dot Q=\\partial K/\\partial P=\\lambda$，$\\dot P=-\\partial K/\\partial Q=0$ より $P=E/\\lambda$（一定），$Q=\\lambda t+Q_0$．したがって\n\\[q(t)=\\sqrt{\\frac{2E}{m\\lambda^2}}\\sinh(\\lambda t+Q_0),\\]\n指数関数的に不安定な運動（$e^{\\lambda t}$ で離れる）である．調和振動子の作用・角変数では角変数が一様に回るのに対し，ここでは $Q$ が「双曲角」として一様に増える．\n\n(3) $p/q=\\sqrt{2m\\lambda}\\cosh Q\\big/\\sqrt{2/(m\\lambda)}\\sinh Q=m\\lambda\\coth Q$ より $p=m\\lambda q\\coth Q$．$q$ で積分して $F_1=\\frac{m\\lambda}{2}q^2\\coth Q+g(Q)$．\n\\[-\\frac{\\partial F_1}{\\partial Q}=\\frac{m\\lambda q^2}{2\\sinh^2Q}-g'(Q)\\]\nで，$q^2=\\dfrac{2P}{m\\lambda}\\sinh^2Q$ を入れると第1項はちょうど $P$．よって $g'=0$ で\n\\[F_1(q,Q)=\\frac{m\\lambda}{2}q^2\\coth Q .\\]\n（$\\coth Q>1$ が条件 $p>m\\lambda q$ に，$Q>0$ が $q>0$ に対応する．）"
+   }
+  ],
+  "idea": {
+   "tex": "調和振動子の作用・角変数変換の三角関数を双曲線関数に置き換えると逆さ振動子が $K=\\lambda P$ に化け，母関数は $\\cot\\to\\coth$ となる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $C$：sqrt(2mλ)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "ポアソン括弧",
+   "母関数",
+   "逆さ調和振動子",
+   "双曲線関数",
+   "不安定平衡"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-138",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 30,
+  "theme": "減衰振動子の時間依存正準変換",
+  "topic": "減衰振動子の時間依存正準変換",
+  "statement": {
+   "tex": "ハミルトニアン\n\\[H(q,p,t)=e^{-\\gamma t}\\frac{p^2}{2m}+e^{\\gamma t}\\frac{m\\omega_0^2q^2}{2}\\quad(\\gamma>0)\\]\nで記述される1自由度系を考える．\n\\begin{enumerate}\n\\item 正準方程式から $q$ の運動方程式を導き，これが速度に比例する抵抗を受ける振動子であることを示せ．\n\\item 母関数 $F_2(q,P,t)=e^{\\gamma t/2}qP-\\frac{m\\gamma}{4}e^{\\gamma t}q^2$ による変換で $Q,P$ を $q,p,t$ で表し，$\\{Q,P\\}_{q,p}=1$ を確かめよ．\n\\item 新しいハミルトニアン $K(Q,P)$ を求め，それが時間に依存しないことを示せ．これを用いて，$\\omega_0>\\gamma/2$ のとき $q(t)$ の振動の角振動数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\ddot q+\\gamma\\dot q+\\omega_0^2q=0$　(2) $Q=e^{\\gamma t/2}q$，$P=e^{-\\gamma t/2}p+\\frac{m\\gamma}{2}e^{\\gamma t/2}q$，$\\{Q,P\\}=1$　(3) $K=\\dfrac{P^2}{2m}+\\dfrac m2\\left(\\omega_0^2-\\dfrac{\\gamma^2}{4}\\right)Q^2$，角振動数 $\\sqrt{\\omega_0^2-\\gamma^2/4}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dot q=\\partial H/\\partial p=e^{-\\gamma t}p/m$，$\\dot p=-\\partial H/\\partial q=-e^{\\gamma t}m\\omega_0^2q$．$p=me^{\\gamma t}\\dot q$ を微分して $\\dot p=me^{\\gamma t}(\\ddot q+\\gamma\\dot q)$．よって $\\ddot q+\\gamma\\dot q+\\omega_0^2q=0$．\n(2) $p=\\partial F_2/\\partial q=e^{\\gamma t/2}P-\\frac{m\\gamma}{2}e^{\\gamma t}q$ より $P=e^{-\\gamma t/2}p+\\frac{m\\gamma}2e^{\\gamma t/2}q$．$Q=\\partial F_2/\\partial P=e^{\\gamma t/2}q$．\n$\\{Q,P\\}=\\frac{\\partial Q}{\\partial q}\\frac{\\partial P}{\\partial p}-\\frac{\\partial Q}{\\partial p}\\frac{\\partial P}{\\partial q}=e^{\\gamma t/2}\\cdot e^{-\\gamma t/2}-0=1$．\n(3) $K=H+\\partial F_2/\\partial t$，$\\partial F_2/\\partial t=\\frac\\gamma2e^{\\gamma t/2}qP-\\frac{m\\gamma^2}{4}e^{\\gamma t}q^2$．$q=e^{-\\gamma t/2}Q$，$p=e^{\\gamma t/2}(P-\\frac{m\\gamma}{2}Q)$ を代入すると\n\\[H=\\frac{(P-\\frac{m\\gamma}2Q)^2}{2m}+\\frac{m\\omega_0^2}{2}Q^2,\\quad \\frac{\\partial F_2}{\\partial t}=\\frac\\gamma2QP-\\frac{m\\gamma^2}{4}Q^2.\\]\n和をとると $QP$ の項が打ち消し，$K=\\frac{P^2}{2m}+\\frac m2\\left(\\omega_0^2-\\frac{\\gamma^2}{4}\\right)Q^2$ で時間に依存しない．したがって $Q$ は角振動数 $\\omega_1=\\sqrt{\\omega_0^2-\\gamma^2/4}$ の単振動 $Q=C\\cos(\\omega_1t+\\alpha)$ をし，$q=e^{-\\gamma t/2}C\\cos(\\omega_1t+\\alpha)$．減衰振動の振動数のずれが，正準変換後の「ばね定数の減少」として現れる．"
+   }
+  ],
+  "idea": {
+   "tex": "散逸系を時間依存ハミルトニアンで書き，時間依存正準変換で自律系に変えると減衰振動数が有効ばね定数として読み取れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "母関数",
+   "ポアソン括弧",
+   "減衰振動",
+   "Caldirola-Kanai"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-139",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ヤコビ恒等式と2次元振動子の su(2) 代数",
+  "topic": "ヤコビ恒等式と2次元振動子の su(2) 代数",
+  "statement": {
+   "tex": "2自由度の位相空間 $(q_1,q_2,p_1,p_2)$ 上で，ポアソン括弧を $\\{f,g\\}=\\sum_i\\left(\\dfrac{\\partial f}{\\partial q_i}\\dfrac{\\partial g}{\\partial p_i}-\\dfrac{\\partial f}{\\partial p_i}\\dfrac{\\partial g}{\\partial q_i}\\right)$ とし，次の4つの関数を考える．\n\\[ J_0=\\tfrac14(q_1^2+q_2^2+p_1^2+p_2^2),\\quad J_1=\\tfrac12(q_1q_2+p_1p_2),\\quad J_2=\\tfrac12(q_1p_2-q_2p_1),\\quad J_3=\\tfrac14(q_1^2+p_1^2-q_2^2-p_2^2). \\]\n\\begin{enumerate}\n\\item $\\{J_1,J_2\\},\\ \\{J_2,J_3\\},\\ \\{J_3,J_1\\}$ を計算し，さらに $J_1^2+J_2^2+J_3^2$ を $J_0$ で表せ．\n\\item ヤコビ恒等式を用いて，$f,g$ が（陽に時間によらない）保存量ならば $\\{f,g\\}$ も保存量であることを示せ．これを使うと，ある系で $J_1$ と $J_2$ が保存すれば $J_3$ も自動的に保存することを説明せよ．\n\\item ハミルトニアン $H=2J_0+\\mu J_1$（$\\mu$ は定数）の下で $J_2(t),\\,J_3(t)$ を初期値 $J_2(0),J_3(0)$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\{J_1,J_2\\}=J_3,\\ \\{J_2,J_3\\}=J_1,\\ \\{J_3,J_1\\}=J_2$，$J_1^2+J_2^2+J_3^2=J_0^2$．　(2) 証明（解説参照）．$J_3=\\{J_1,J_2\\}$ より保存．　(3) $J_2(t)=J_2(0)\\cos\\mu t-J_3(0)\\sin\\mu t$，$J_3(t)=J_3(0)\\cos\\mu t+J_2(0)\\sin\\mu t$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 基本括弧 $\\{q_i,p_j\\}=\\delta_{ij}$ を使って直接計算する．例えば\n\\[ \\{J_1,J_2\\}=\\tfrac14\\left[\\{q_1q_2,q_1p_2\\}+\\{q_1q_2,-q_2p_1\\}+\\{p_1p_2,q_1p_2\\}+\\{p_1p_2,-q_2p_1\\}\\right] \\]\nで，$\\{q_1q_2,q_1p_2\\}=q_1^2$，$\\{q_1q_2,-q_2p_1\\}=-q_2^2$，$\\{p_1p_2,q_1p_2\\}=-p_2^2$，$\\{p_1p_2,-q_2p_1\\}=p_1^2$ なので，和は $\\tfrac14(q_1^2+p_1^2-q_2^2-p_2^2)=J_3$．同様に $\\{J_2,J_3\\}=J_1$，$\\{J_3,J_1\\}=J_2$．また\n\\[ J_1^2+J_2^2=\\tfrac14\\left[(q_1q_2+p_1p_2)^2+(q_1p_2-q_2p_1)^2\\right]=\\tfrac14(q_1^2+p_1^2)(q_2^2+p_2^2) \\]\nなので，$A=q_1^2+p_1^2,\\ B=q_2^2+p_2^2$ として $J_1^2+J_2^2+J_3^2=\\tfrac14AB+\\tfrac1{16}(A-B)^2=\\tfrac1{16}(A+B)^2=J_0^2$．\n(2) 時間に陽によらない $F$ について $\\dot F=\\{F,H\\}$．ヤコビ恒等式 $\\{\\{f,g\\},H\\}+\\{\\{g,H\\},f\\}+\\{\\{H,f\\},g\\}=0$ に $\\{f,H\\}=\\{g,H\\}=0$ を代入すれば $\\{\\{f,g\\},H\\}=0$．よって $\\{f,g\\}$ も保存量．(1) より $J_3=\\{J_1,J_2\\}$ なので，$J_1,J_2$ が保存すれば $J_3$ も保存する（保存量全体はポアソン括弧で閉じた代数をなす）．\n(3) $\\{J_0,J_a\\}=0$（$J_0$ はカシミール的）なので $\\dot J_a=\\{J_a,H\\}=\\mu\\{J_a,J_1\\}$．(1) より\n\\[ \\dot J_2=\\mu\\{J_2,J_1\\}=-\\mu J_3,\\qquad \\dot J_3=\\mu\\{J_3,J_1\\}=\\mu J_2 . \\]\nこれは $(J_2,J_3)$ 平面の角速度 $\\mu$ の回転で，$\\ddot J_2=-\\mu^2J_2$．初期条件 $\\dot J_2(0)=-\\mu J_3(0)$ より $J_2(t)=J_2(0)\\cos\\mu t-J_3(0)\\sin\\mu t$，$J_3(t)=J_3(0)\\cos\\mu t+J_2(0)\\sin\\mu t$．"
+   }
+  ],
+  "idea": {
+   "tex": "2次元等方振動子の2次の不変量は su(2) をなし，ヤコビ恒等式（ポアソンの定理）により保存量の括弧も保存量になる．摂動 μJ1 は (J2,J3) を回転させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ポアソン括弧",
+   "ヤコビ恒等式",
+   "ポアソンの定理",
+   "su(2)",
+   "調和振動子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-140",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 30,
+  "theme": "正準性条件の決定と母関数の構成",
+  "topic": "正準性条件の決定と母関数の構成",
+  "statement": {
+   "tex": "1自由度系 $(q,p)$（$q>0$）から $(Q,P)$ への変換\n\\[ Q=q^{\\alpha}\\cos(\\beta p),\\qquad P=q^{\\alpha}\\sin(\\beta p)\\qquad(\\alpha,\\beta>0) \\]\nを考える．\n\\begin{enumerate}\n\\item この変換が正準となる $(\\alpha,\\beta)$ を求めよ．\n\\item (1) の場合について，$0<\\beta p<\\pi$ の範囲で第1種母関数 $F_1(q,Q)$（$p=\\partial F_1/\\partial q,\\ P=-\\partial F_1/\\partial Q$）を求めよ．\n\\item 元の変数でハミルトニアンが $H=q^2$ である系を考える．$(Q,P)$ 平面での軌道と，その上を回る角速度を求め，それが軌道の大きさにどう依存するか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\alpha\\beta=1$ かつ $2\\alpha-1=0$ より $\\alpha=\\tfrac12,\\ \\beta=2$．　(2) $F_1=\\dfrac q2\\arccos\\dfrac{Q}{\\sqrt q}-\\dfrac Q2\\sqrt{q-Q^2}$．　(3) 原点中心の円 $Q^2+P^2=q_0$ 上を，角速度 $4(Q^2+P^2)=4q_0$ で時計回りに回る（振幅依存の非線形振動子）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\{Q,P\\}_{q,p}=Q_qP_p-Q_pP_q=\\alpha q^{\\alpha-1}\\cos(\\beta p)\\cdot\\beta q^\\alpha\\cos(\\beta p)+\\beta q^\\alpha\\sin(\\beta p)\\cdot\\alpha q^{\\alpha-1}\\sin(\\beta p)=\\alpha\\beta\\,q^{2\\alpha-1}$．これが恒等的に $1$ となるには $2\\alpha-1=0$，$\\alpha\\beta=1$，すなわち $\\alpha=1/2,\\ \\beta=2$．\n(2) $Q=\\sqrt q\\cos2p$ より $p=\\tfrac12\\arccos(Q/\\sqrt q)$，$P=\\sqrt q\\sin2p=\\sqrt{q-Q^2}$（$\\sin2p>0$）．$F_1=\\dfrac q2\\arccos\\dfrac{Q}{\\sqrt q}-\\dfrac Q2\\sqrt{q-Q^2}$ とおくと\n\\[ \\frac{\\partial F_1}{\\partial q}=\\frac12\\arccos\\frac{Q}{\\sqrt q}+\\frac{Q}{4\\sqrt{q-Q^2}}-\\frac{Q}{4\\sqrt{q-Q^2}}=\\frac12\\arccos\\frac{Q}{\\sqrt q}=p, \\]\n\\[ \\frac{\\partial F_1}{\\partial Q}=-\\frac{q}{2\\sqrt{q-Q^2}}-\\frac12\\sqrt{q-Q^2}+\\frac{Q^2}{2\\sqrt{q-Q^2}}=-\\sqrt{q-Q^2}=-P. \\]\n(3) $q=Q^2+P^2$ なので新しいハミルトニアンは $K=(Q^2+P^2)^2$．元の変数では $\\dot q=\\partial H/\\partial p=0$，$\\dot p=-2q$．したがって $q=q_0$ 一定で軌道は円 $Q^2+P^2=q_0$，位相 $2p$ は $\\dfrac{d(2p)}{dt}=-4q_0$ で減少する．$(Q,P)=\\sqrt{q_0}(\\cos2p,\\sin2p)$ なので，角速度 $4q_0=4(Q^2+P^2)$ で時計回り．角速度が軌道半径の2乗に比例し，等時性が破れる．（確認：$\\dot Q=\\partial K/\\partial P=4(Q^2+P^2)P$，$\\dot P=-4(Q^2+P^2)Q$．）"
+   }
+  ],
+  "idea": {
+   "tex": "極座標型の変換が正準になる条件は面積要素の保存で一意に決まり，作用・角変数の構成そのものになっている．H を作用の非線形関数にすると振幅依存の振動数が現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $F_1$：(q/2) arccos(Q/sqrt(q))-(Q/2) sqrt(q-Q^2)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "母関数",
+   "作用角変数",
+   "非線形振動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-141",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 30,
+  "theme": "回転型正準変換の生成子とエネルギー移動",
+  "topic": "回転型正準変換の生成子とエネルギー移動",
+  "statement": {
+   "tex": "2自由度系で，パラメータ $\\lambda$ をもつ変換\n\\[ q_1=Q_1\\cos\\lambda+P_2\\sin\\lambda,\\ q_2=Q_2\\cos\\lambda+P_1\\sin\\lambda,\\ p_1=-Q_2\\sin\\lambda+P_1\\cos\\lambda,\\ p_2=-Q_1\\sin\\lambda+P_2\\cos\\lambda \\]\nを考える（これはすべての $\\lambda$ で正準である）．\n\\begin{enumerate}\n\\item この1パラメータ変換族は，ある関数 $G(q,p)$ をハミルトニアンとする「時間」$\\lambda$ の流れ（の逆）として表せる．$\\lambda$ についての微分を $\\lambda=0$ で計算して $G$ を求めよ．\n\\item $H_0=\\tfrac12(q_1^2+q_2^2+p_1^2+p_2^2)$ に対し $\\{H_0,G\\}=0$ を確かめ，弱い結合をもつ系 $H=H_0+\\varepsilon G$（$0<\\varepsilon\\ll1$）の基準振動数を求めよ．\n\\item 初期条件 $q_1=a,\\ q_2=p_1=p_2=0$ のとき，振動子1のエネルギー $E_1=\\tfrac12(q_1^2+p_1^2)$ の時間変化を求め，エネルギーが初めて完全に振動子2へ移る時刻を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $G=q_1q_2+p_1p_2$．　(2) $\\{H_0,G\\}=0$，基準振動数 $1\\pm\\varepsilon$．　(3) $E_1(t)=\\tfrac12a^2\\cos^2(\\varepsilon t)$，$t=\\dfrac{\\pi}{2\\varepsilon}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\lambda=0$ で $(q,p)=(Q,P)$．$\\lambda$ で微分して $\\lambda=0$ とおくと\n\\[ \\frac{dq_1}{d\\lambda}=P_2=p_2,\\ \\frac{dq_2}{d\\lambda}=p_1,\\ \\frac{dp_1}{d\\lambda}=-q_2,\\ \\frac{dp_2}{d\\lambda}=-q_1. \\]\nこれが $\\dfrac{dq_i}{d\\lambda}=\\dfrac{\\partial G}{\\partial p_i},\\ \\dfrac{dp_i}{d\\lambda}=-\\dfrac{\\partial G}{\\partial q_i}$ となる $G$ は $G=q_1q_2+p_1p_2$．各ステップの変換は線形で $\\lambda$ について群をなすので，有限の $\\lambda$ も $G$ の流れで与えられる．\n(2) $\\{H_0,G\\}=\\sum_i(\\partial_{q_i}H_0\\partial_{p_i}G-\\partial_{p_i}H_0\\partial_{q_i}G)=q_1p_2+q_2p_1-p_1q_2-p_2q_1=0$．基準座標 $x_\\pm=(q_1\\pm q_2)/\\sqrt2$，$y_\\pm=(p_1\\pm p_2)/\\sqrt2$ を使うと $G=\\tfrac12(x_+^2+y_+^2)-\\tfrac12(x_-^2+y_-^2)$ なので $H=\\tfrac{1+\\varepsilon}{2}(x_+^2+y_+^2)+\\tfrac{1-\\varepsilon}{2}(x_-^2+y_-^2)$．基準振動数は $1\\pm\\varepsilon$．\n(3) $H_0$ と $G$ が可換なので，$H$ の流れは $H_0$ の流れ（時間 $t$）と $G$ の流れ（時間 $\\varepsilon t$）の合成．$H_0$ の流れは各振動子を同じ角速度で回すだけで $E_1,E_2$ を変えない．$G$ の流れ（(1)の方程式）で初期値 $q_1=a$ から出発すると $q_1=a\\cos s,\\ p_2=-a\\sin s,\\ q_2=p_1=0$（$s=\\varepsilon t$）．よって\n\\[ E_1(t)=\\tfrac12a^2\\cos^2(\\varepsilon t),\\qquad E_2(t)=\\tfrac12a^2\\sin^2(\\varepsilon t). \\]\n初めて $E_1=0$ となるのは $t=\\pi/(2\\varepsilon)$．"
+   }
+  ],
+  "idea": {
+   "tex": "一見複雑な線形正準変換は，H0と可換な保存量 G の生成する流れであり，G を結合項に使うとうなり（エネルギー移動）の周期が変換の角度として読み取れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) $E_1(t)$：(1/2)a^2 cos(εt)^2 ; $t$：π/(2ε)"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "生成子",
+   "結合振動子",
+   "うなり",
+   "ポアソン括弧"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-142",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 35,
+  "theme": "放物線座標とKepler問題の正則化",
+  "topic": "放物線座標とKepler問題の正則化",
+  "statement": {
+   "tex": "平面の直交座標 $(x_1,x_2)$ と放物線座標 $(u,v)$ を $x_1=\\frac12(u^2-v^2)$，$x_2=uv$ で結ぶ．\n\\begin{enumerate}\n\\item 母関数 $U'(u,v,p_1,p_2)=\\frac12 p_1(u^2-v^2)+p_2uv$ が $p_u=\\partial U'/\\partial u$，$p_v=\\partial U'/\\partial v$，$x_k=\\partial U'/\\partial p_k$ の正準変換を与えることを確かめ，$p_u,p_v$ を $p_1,p_2,u,v$ で表せ．\n\\item $p_1^2+p_2^2=\\dfrac{p_u^2+p_v^2}{u^2+v^2}$ を示せ．また $r=\\sqrt{x_1^2+x_2^2}=\\frac12(u^2+v^2)$ を示せ．\n\\item 平面 Kepler 問題 $H=\\dfrac{p_1^2+p_2^2}{2m}-\\dfrac{k}{r}$（$k>0$）の束縛状態 $H=E<0$ を考える．条件 $H=E$ が $(u,v)$ について，独立な二つの調和振動子の「エネルギーの和が一定」という条件と同値であることを示し，その角振動数 $\\Omega$ を $E,m$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p_u=p_1u+p_2v$，$p_v=-p_1v+p_2u$ (2) 証明（解説参照） (3) $\\dfrac{p_u^2}{2m}+\\dfrac{m\\Omega^2}{2}u^2+\\dfrac{p_v^2}{2m}+\\dfrac{m\\Omega^2}{2}v^2=2k$，$\\Omega=\\sqrt{-2E/m}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $x_k=\\partial U'/\\partial p_k$ から $x_1=\\frac12(u^2-v^2)$，$x_2=uv$ が再現される．また\n\\[ p_u=\\frac{\\partial U'}{\\partial u}=p_1u+p_2v,\\qquad p_v=\\frac{\\partial U'}{\\partial v}=-p_1v+p_2u . \\]\n(2) $p_u^2+p_v^2=(p_1^2+p_2^2)(u^2+v^2)$（交差項 $2p_1p_2uv$ が打ち消し合う）．また $x_1^2+x_2^2=\\frac14(u^2-v^2)^2+u^2v^2=\\frac14(u^2+v^2)^2$．\n\n(3) (2) より\n\\[ H=\\frac{p_u^2+p_v^2}{2m(u^2+v^2)}-\\frac{2k}{u^2+v^2} . \\]\n$H=E$ の両辺に $u^2+v^2$ を掛けると\n\\[ \\frac{p_u^2+p_v^2}{2m}-E(u^2+v^2)=2k . \\]\n$E<0$ なので $-E=\\frac12 m\\Omega^2$，$\\Omega=\\sqrt{-2E/m}$ とおけば，$u,v$ 二つの調和振動子のエネルギーの和が $2k$ に等しいという条件になる．$r=0$ の特異点（$1/r$）が消えており，Kepler 問題が調和振動子に写される（Levi-Civita 変換）．"
+   }
+  ],
+  "idea": {
+   "tex": "点変換の母関数から放物線座標の正準運動量を作ると，Kepler 問題の等エネルギー面が二つの調和振動子に写り，衝突特異点が消える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "母関数",
+   "放物線座標",
+   "Kepler問題",
+   "正則化"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-143",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 30,
+  "theme": "時間依存正準変換と等価原理",
+  "topic": "時間依存正準変換と等価原理",
+  "statement": {
+   "tex": "一次元で一定の力 $F$ を受ける質量 $m$ の粒子 $H=\\dfrac{p^2}{2m}-Fx$ を考える．時間に依存する変換\n\\[ x'=x-\\frac{F t^2}{2m},\\qquad p'=p-Ft \\]\n（自由落下する系への移行に相当）を考える．\n\\begin{enumerate}\n\\item この変換を与える母関数 $U'(x,p',t)$（$p=\\partial U'/\\partial x$，$x'=\\partial U'/\\partial p'$）を，$t$ だけの関数 $f(t)$ の不定性を残して求めよ．\n\\item 新しい Hamiltonian $H'=H+\\partial U'/\\partial t$ を求め，$f(t)$ を適当に選べば $H'=p'^2/2m$（自由粒子）となることを示せ．そのときの $f(t)$ を求めよ．\n\\item 平行移動 $x'=x+a$（$a$ 一定）とこの変換の違いを，運動量の変換と Hamiltonian の変化の観点から述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $U'=\\left(x-\\dfrac{Ft^2}{2m}\\right)(p'+Ft)+f(t)$ (2) $H'=\\dfrac{p'^2}{2m}-\\dfrac{F^2t^2}{m}+f'(t)$，$f=\\dfrac{F^2t^3}{3m}$ (3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $p=p'+Ft$，$x'=x-Ft^2/2m$ を満たせばよい．$U'=(x-Ft^2/2m)(p'+Ft)+f(t)$ とすると $\\partial U'/\\partial x=p'+Ft=p$，$\\partial U'/\\partial p'=x-Ft^2/2m=x'$．\n\n(2) \\[ \\frac{\\partial U'}{\\partial t}=-\\frac{Ft}{m}(p'+Ft)+F\\left(x-\\frac{Ft^2}{2m}\\right)+f'(t) . \\]\n$H=(p'+Ft)^2/2m-Fx$ と足し合わせると，$p'$ の一次の項と $x$ の項が打ち消し合って\n\\[ H'=\\frac{p'^2}{2m}+\\frac{F^2t^2}{2m}-\\frac{F^2t^2}{m}-\\frac{F^2t^2}{2m}+f'(t)=\\frac{p'^2}{2m}-\\frac{F^2t^2}{m}+f'(t) . \\]\n$f'(t)=F^2t^2/m$，すなわち $f=F^2t^3/(3m)$ とすれば $H'=p'^2/2m$．一様な力は時間依存の正準変換で消去できる（等価原理の正準形式での表現）．\n\n(3) 平行移動は $U'=(x+a)p'$ で与えられ，$p'=p$ のまま，$U'$ が $t$ を含まないので $H'$ は $H$ を書き換えたものにすぎない（一様な力では $-Fx=-F(x'-a)$ となり力は残る）．本問の変換は運動量を $Ft$ だけずらし，母関数の陽な時間依存によって Hamiltonian の形自体が変わり，力が消える．"
+   }
+  ],
+  "idea": {
+   "tex": "一様な力の場は，加速度系への時間依存の正準変換で自由粒子に写せる．母関数の陽な時間依存が Hamiltonian を変える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "時間依存母関数",
+   "平行移動",
+   "等価原理",
+   "自由落下"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-144",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 35,
+  "theme": "有限時間発展の母関数と焦点",
+  "topic": "有限時間発展の母関数と焦点",
+  "statement": {
+   "tex": "角振動数 $\\omega$ の調和振動子 $H=\\dfrac{p^2}{2m}+\\dfrac12 m\\omega^2q^2$ について，時刻 $0$ の位置 $q$ と時刻 $T$ の位置 $Q$ を指定した実際の運動に沿った作用 $S(q,Q;T)=\\int_0^T L\\,dt$ を考える（$0<\\omega T<\\pi$）．\n\\begin{enumerate}\n\\item $S(q,Q;T)=\\dfrac{m\\omega}{2\\sin\\omega T}\\left[(q^2+Q^2)\\cos\\omega T-2qQ\\right]$ を示せ．\n\\item $P=\\partial S/\\partial Q$，$p=-\\partial S/\\partial q$ がそれぞれ時刻 $T$，$0$ の運動量に等しいこと，すなわち $S$ が時間発展 $(q,p)\\to(Q,P)$ の母関数であることを確かめよ．\n\\item $T\\to0$ で $S$ を $T$ の一次まで展開し，$S\\approx\\dfrac{m(Q-q)^2}{2T}-T\\,\\overline V$ の形になることを示して $\\overline V$ を求めよ．\n\\item $\\omega T=\\pi$ では $S$ が発散する．このとき時間発展はどのような変換になるか．また $(q,P)$ を独立変数とする母関数 $U'(q,P)$（$p=\\partial U'/\\partial q$，$Q=\\partial U'/\\partial P$）で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)　(2) 証明（解説参照）　(3) $\\overline V=\\dfrac{m\\omega^2}{6}(q^2+qQ+Q^2)$　(4) $Q=-q$，$P=-p$（全軌道が反対側の点に集まる），$U'=-qP$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 境界条件を満たす解は $x(t)=\\dfrac{q\\sin\\omega(T-t)+Q\\sin\\omega t}{\\sin\\omega T}$．運動方程式を使うと $L=\\frac m2(\\dot x^2-\\omega^2x^2)$ の積分は部分積分で境界項 $\\frac m2[x\\dot x]_0^T$ になる．\n\\[ \\dot x(0)=\\frac{\\omega(Q-q\\cos\\omega T)}{\\sin\\omega T},\\quad \\dot x(T)=\\frac{\\omega(Q\\cos\\omega T-q)}{\\sin\\omega T} \\]\nより $S=\\frac m2(Q\\dot x(T)-q\\dot x(0))=\\dfrac{m\\omega}{2\\sin\\omega T}[(q^2+Q^2)\\cos\\omega T-2qQ]$．\n\n(2) $\\dfrac{\\partial S}{\\partial Q}=\\dfrac{m\\omega(Q\\cos\\omega T-q)}{\\sin\\omega T}=m\\dot x(T)=P$，$-\\dfrac{\\partial S}{\\partial q}=\\dfrac{m\\omega(Q-q\\cos\\omega T)}{\\sin\\omega T}=m\\dot x(0)=p$．\n\n(3) $\\dfrac{\\omega}{\\sin\\omega T}\\approx\\dfrac1T\\left(1+\\dfrac{\\omega^2T^2}{6}\\right)$，$\\cos\\omega T\\approx1-\\dfrac{\\omega^2T^2}{2}$ を用いて\n\\[ S\\approx\\frac{m(Q-q)^2}{2T}-T\\,\\frac{m\\omega^2}{6}(q^2+qQ+Q^2) . \\]\n$\\overline V=\\frac{m\\omega^2}{6}(q^2+qQ+Q^2)$ は直線 $q\\to Q$ 上のポテンシャルの平均．$p\\approx m(Q-q)/T$ と合わせると，これは $pQ-pq-H\\,T$ に相当し，無限小時間の時間発展が $H$ を生成子とする正準変換であることと一致する．\n\n(4) $\\omega T=\\pi$ では $x(T)=-x(0)$，$\\dot x(T)=-\\dot x(0)$ で，$p$ によらず $Q=-q$ となる（全ての軌道が一点に集まる焦点）．$Q$ が $p$ によらないので $(q,Q)$ を独立変数にとれず $S$ は発散する．変換 $Q=-q$，$P=-p$ は $U'=-qP$ で与えられる（$p=-P$，$Q=-q$）．"
+   }
+  ],
+  "idea": {
+   "tex": "時間発展そのものが正準変換で，その母関数は作用である．無限小時間では $H\\delta t$ の生成子に帰着し，半周期では軌道の焦点で $(q,Q)$ 型の母関数が破綻して反転型になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "時間発展",
+   "作用",
+   "母関数",
+   "調和振動子",
+   "焦点"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-145",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 35,
+  "theme": "角変数による非線形振動数の補正",
+  "topic": "角変数による非線形振動数の補正",
+  "statement": {
+   "tex": "調和振動子 $H_0=\\dfrac{p^2}{2m}+\\dfrac{m\\omega^2}{2}q^2$ に対し，母関数 $U(\\varphi,q)=\\dfrac{m\\omega}{2}q^2\\cot\\varphi$（$p=\\partial U/\\partial q$，$\\alpha=-\\partial U/\\partial\\varphi$）で新変数 $(\\varphi,\\alpha)$ に移る．\n\\begin{enumerate}\n\\item $q=\\sqrt{\\dfrac{2\\alpha}{m\\omega}}\\sin\\varphi$，$p=\\sqrt{2m\\omega\\alpha}\\cos\\varphi$，$H_0=\\omega\\alpha$ を示せ．\n\\item 摂動を加えた $H=H_0+\\varepsilon q^4$（$\\varepsilon$ は小さい正の定数）を $(\\varphi,\\alpha)$ で表せ．\n\\item $H$ を $\\varphi$ について一周期平均した $\\langle H\\rangle(\\alpha)$ から，振動の角振動数 $\\Omega=\\partial\\langle H\\rangle/\\partial\\alpha$ を $\\varepsilon$ の一次まで求めよ．さらにそれを振幅 $A$（$\\varepsilon\\to0$ で $A^2=2\\alpha/m\\omega$）で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照） (2) $H=\\omega\\alpha+\\dfrac{4\\varepsilon\\alpha^2}{m^2\\omega^2}\\sin^4\\varphi$ (3) $\\Omega=\\omega+\\dfrac{3\\varepsilon\\alpha}{m^2\\omega^2}=\\omega+\\dfrac{3\\varepsilon A^2}{2m\\omega}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $p=\\partial U/\\partial q=m\\omega q\\cot\\varphi$，$\\alpha=-\\partial U/\\partial\\varphi=\\dfrac{m\\omega q^2}{2\\sin^2\\varphi}$．後者から $q=\\sqrt{2\\alpha/m\\omega}\\sin\\varphi$，代入して $p=\\sqrt{2m\\omega\\alpha}\\cos\\varphi$．\n$H_0=\\omega\\alpha\\cos^2\\varphi+\\omega\\alpha\\sin^2\\varphi=\\omega\\alpha$（$U$ は $t$ を陽に含まない）．\n\n(2) $q^4=\\dfrac{4\\alpha^2}{m^2\\omega^2}\\sin^4\\varphi$ より $H=\\omega\\alpha+\\dfrac{4\\varepsilon\\alpha^2}{m^2\\omega^2}\\sin^4\\varphi$．\n\n(3) $\\langle\\sin^4\\varphi\\rangle=3/8$ より $\\langle H\\rangle=\\omega\\alpha+\\dfrac{3\\varepsilon\\alpha^2}{2m^2\\omega^2}$．\n\\[ \\Omega=\\frac{\\partial\\langle H\\rangle}{\\partial\\alpha}=\\omega+\\frac{3\\varepsilon\\alpha}{m^2\\omega^2} . \\]\n$\\alpha=m\\omega A^2/2$ を代入して $\\Omega=\\omega+\\dfrac{3\\varepsilon A^2}{2m\\omega}$．振幅が大きいほど振動が速くなる（硬いばね）．$\\varphi$ 依存部分は一周期で平均すると一次では効かず，周波数の補正は平均した Hamiltonian の $\\alpha$ 微分で与えられる．"
+   }
+  ],
+  "idea": {
+   "tex": "作用・角変数に移ると，摂動の一周期平均を作用で微分するだけで非線形振動の振動数補正が得られる（一次の正準摂動論）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 証明\n(2) $H$：ωα+(4εα^2/(m^2ω^2)) sin(φ)^4\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "角変数",
+   "調和振動子",
+   "非線形振動",
+   "摂動論",
+   "Duffing"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-146",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 40,
+  "theme": "Kepler問題のLRLベクトルとPoisson括弧",
+  "topic": "Kepler問題のLRLベクトルとPoisson括弧",
+  "statement": {
+   "tex": "質量 $m$ の質点が引力ポテンシャル $V=-k/r$（$k>0$）の中を運動する．$H=\\dfrac{\\boldsymbol p^2}{2m}-\\dfrac{k}{r}$，$\\boldsymbol L=\\boldsymbol r\\times\\boldsymbol p$ とし，\n\\[ \\boldsymbol A=\\boldsymbol p\\times\\boldsymbol L-mk\\,\\frac{\\boldsymbol r}{r} \\]\nを定義する．Poisson 括弧は $[u,v]=\\sum_i\\left(\\dfrac{\\partial u}{\\partial x_i}\\dfrac{\\partial v}{\\partial p_i}-\\dfrac{\\partial u}{\\partial p_i}\\dfrac{\\partial v}{\\partial x_i}\\right)$ とする．\n\\begin{enumerate}\n\\item $[A_i,H]=0$ を示せ（$\\boldsymbol A$ は運動の定数）．\n\\item $\\boldsymbol A\\cdot\\boldsymbol L=0$ と $\\boldsymbol A^2=m^2k^2+2mH\\boldsymbol L^2$ を示せ．\n\\item $\\boldsymbol r\\cdot\\boldsymbol A$ を計算して軌道の方程式を導き，離心率 $e$ をエネルギー $E$ と $L=|\\boldsymbol L|$ で表せ．\n\\item $[A_x,A_y]=-2mH L_z$ を示せ．さらに $E<0$ の束縛状態で $\\boldsymbol M=\\boldsymbol A/\\sqrt{-2mE}$ とおくと，$[M_x,M_y]$ は何になるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)　(2) 証明（解説参照）．　(3) $\\boldsymbol r\\cdot\\boldsymbol A=L^2-mkr$ より $r=\\dfrac{L^2/(mk)}{1+e\\cos\\varphi}$，$e=\\dfrac{|\\boldsymbol A|}{mk}=\\sqrt{1+\\dfrac{2EL^2}{mk^2}}$（$\\varphi$ は $\\boldsymbol A$ から測った角）．　(4) $[M_x,M_y]=L_z$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "基本括弧 $[x_i,p_j]=\\delta_{ij}$，$[L_i,x_j]=\\epsilon_{ijk}x_k$，$[L_i,p_j]=\\epsilon_{ijk}p_k$ を用いる．\n\\begin{enumerate}\n\\item $\\boldsymbol L$ は中心力場で保存するので $[\\boldsymbol L,H]=0$．$\\dot{\\boldsymbol p}=-k\\boldsymbol r/r^3$ を使うと\n\\[ \\frac{d}{dt}(\\boldsymbol p\\times\\boldsymbol L)=-\\frac{k}{r^3}\\boldsymbol r\\times(\\boldsymbol r\\times\\boldsymbol p)=-\\frac{k}{r^3}\\left[\\boldsymbol r(\\boldsymbol r\\cdot\\boldsymbol p)-r^2\\boldsymbol p\\right], \\]\n\\[ \\frac{d}{dt}\\left(\\frac{mk\\boldsymbol r}{r}\\right)=\\frac{k\\boldsymbol p}{r}-\\frac{k\\boldsymbol r(\\boldsymbol r\\cdot\\boldsymbol p)}{r^3}. \\]\n両者は等しいので $\\dot{\\boldsymbol A}=[\\boldsymbol A,H]=0$．\n\\item $\\boldsymbol p\\times\\boldsymbol L\\perp\\boldsymbol L$，$\\boldsymbol r\\perp\\boldsymbol L$ より $\\boldsymbol A\\cdot\\boldsymbol L=0$．また $|\\boldsymbol p\\times\\boldsymbol L|^2=p^2L^2$（$\\boldsymbol p\\perp\\boldsymbol L$），$(\\boldsymbol p\\times\\boldsymbol L)\\cdot\\boldsymbol r=\\boldsymbol L\\cdot(\\boldsymbol r\\times\\boldsymbol p)=L^2$ なので\n\\[ \\boldsymbol A^2=p^2L^2-\\frac{2mkL^2}{r}+m^2k^2=2mL^2\\left(\\frac{p^2}{2m}-\\frac kr\\right)+m^2k^2=m^2k^2+2mHL^2. \\]\n\\item $\\boldsymbol r\\cdot\\boldsymbol A=L^2-mkr$．$\\boldsymbol A$ は一定ベクトルなので，それと $\\boldsymbol r$ のなす角を $\\varphi$ とすれば $rA\\cos\\varphi=L^2-mkr$，すなわち\n\\[ r=\\frac{L^2/(mk)}{1+e\\cos\\varphi},\\qquad e=\\frac{A}{mk}=\\sqrt{1+\\frac{2EL^2}{mk^2}}. \\]\n$\\boldsymbol A$ は近日点方向を向き，その保存が Kepler 軌道が閉じる（近日点が移動しない）ことを表す．\n\\item $\\boldsymbol A$ はベクトルなので $[L_i,A_j]=\\epsilon_{ijk}A_k$．$[A_x,A_y]$ を成分で直接計算すると（$\\boldsymbol p\\times\\boldsymbol L$ 同士，交差項，$\\boldsymbol r/r$ 同士の括弧 $=0$ に分けて整理）\n\\[ [A_x,A_y]=-\\left(p^2-\\frac{2mk}{r}\\right)L_z=-2mH\\,L_z. \\]\n$H$ は保存量で，$H=E$ の等エネルギー面上では定数とみなせるから $\\boldsymbol M=\\boldsymbol A/\\sqrt{-2mE}$ について $[M_x,M_y]=-2mE L_z/(-2mE)=L_z$．$[L_i,L_j]=\\epsilon_{ijk}L_k$，$[L_i,M_j]=\\epsilon_{ijk}M_k$ と合わせ，$\\boldsymbol L,\\boldsymbol M$ は4次元回転群 $SO(4)$ の代数を張る．これが水素原子の $l$ 縮退の古典的な起源である．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "球座標の Poisson 括弧で示した中心力場の保存量を越えて，Kepler 問題特有の隠れた保存量（LRL ベクトル）の Poisson 代数を計算し SO(4) 対称性に至る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Poisson括弧",
+   "Laplace-Runge-Lenzベクトル",
+   "Kepler問題",
+   "保存量",
+   "SO(4)"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-147",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 35,
+  "theme": "回転座標系への正準変換とLarmorの定理",
+  "topic": "回転座標系への正準変換とLarmorの定理",
+  "statement": {
+   "tex": "質量 $m$，電荷 $e$ の粒子が，一様磁場 $\\boldsymbol B=B\\hat{\\boldsymbol z}$ と等方調和ポテンシャル $V=\\frac12m\\omega_0^2(x^2+y^2+z^2)$ の中を運動する．ベクトルポテンシャルを $\\boldsymbol A=\\frac B2(-y,\\,x,\\,0)$ とすると Hamiltonian は $H=\\dfrac{(\\boldsymbol p-e\\boldsymbol A)^2}{2m}+V$ である．\n\\begin{enumerate}\n\\item $H$ を展開し，$L_z=xp_y-yp_x$ を含む形で書け．\n\\item $z$ 軸のまわりに角速度 $\\Omega$ で回転する座標系 $(\\xi,\\eta,\\zeta)$ への正準変換（$x=\\xi\\cos\\Omega t-\\eta\\sin\\Omega t$，$y=\\xi\\sin\\Omega t+\\eta\\cos\\Omega t$，$z=\\zeta$）を行うと，新しい Hamiltonian は $K=H-\\Omega L_z$ となる（$L_z=\\xi p_\\eta-\\eta p_\\xi$）．$K$ から磁場の1次の項が消えるように $\\Omega$ を選び，そのときの $K$ を求めよ．\n\\item 静止系での $xy$ 面内の基準振動の角振動数をすべて求めよ．\n\\item $\\omega_0\\to0$ の極限で (3) の角振動数はどうなるか．物理的に解釈せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $H=\\dfrac{\\boldsymbol p^2}{2m}-\\omega_LL_z+\\dfrac m2(\\omega_0^2+\\omega_L^2)(x^2+y^2)+\\dfrac m2\\omega_0^2z^2$，$\\omega_L=\\dfrac{eB}{2m}$．　(2) $\\Omega=-\\omega_L$，$K=\\dfrac{\\boldsymbol p^2}{2m}+\\dfrac m2(\\omega_0^2+\\omega_L^2)(\\xi^2+\\eta^2)+\\dfrac m2\\omega_0^2\\zeta^2$．　(3) $\\omega_\\pm=\\sqrt{\\omega_0^2+\\omega_L^2}\\pm\\omega_L$．　(4) $\\omega_+\\to eB/m$（サイクロトロン運動），$\\omega_-\\to0$（回転中心の位置の自由度，ゼロモード）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $(p_x+\\frac{eB}2y)^2+(p_y-\\frac{eB}{2}x)^2=p_x^2+p_y^2-eB(xp_y-yp_x)+\\frac{e^2B^2}{4}(x^2+y^2)$ より，$\\omega_L=eB/(2m)$ として\n\\[ H=\\frac{\\boldsymbol p^2}{2m}-\\omega_LL_z+\\frac m2(\\omega_0^2+\\omega_L^2)(x^2+y^2)+\\frac m2\\omega_0^2z^2. \\]\n\\item 母関数 $U=p_x(\\xi\\cos\\Omega t-\\eta\\sin\\Omega t)+p_y(\\xi\\sin\\Omega t+\\eta\\cos\\Omega t)+p_z\\zeta$ による変換で $K=H-\\partial U/\\partial t$．$-\\partial U/\\partial t=\\Omega(\\eta p_\\xi-\\xi p_\\eta)=-\\Omega L_z$．回転で $\\boldsymbol p^2$，$x^2+y^2$，$L_z$ は不変なので\n\\[ K=\\frac{\\boldsymbol p^2}{2m}-(\\omega_L+\\Omega)L_z+\\frac m2(\\omega_0^2+\\omega_L^2)(\\xi^2+\\eta^2)+\\frac m2\\omega_0^2\\zeta^2. \\]\n$\\Omega=-\\omega_L$（$e>0$ なら $z$ 軸の正の向きから見て時計回り）とすれば $L_z$ 項が消え，$K$ は角振動数 $\\omega_1=\\sqrt{\\omega_0^2+\\omega_L^2}$ の等方振動子（$\\zeta$ 方向は $\\omega_0$）になる．弱磁場で $\\omega_L^2$ を無視すれば「磁場の効果は Larmor 歳差 $\\Omega=-\\omega_L$ に等しい」（Larmor の定理）．$K$ は保存するが，エネルギー $E$ とは $K=E+\\omega_L L_z$ だけ異なる．\n\\item 回転系では $\\xi+i\\eta$ は $e^{\\pm i\\omega_1 t}$ の重ね合わせ．静止系では $x+iy=e^{i\\Omega t}(\\xi+i\\eta)$ なので角振動数は $|\\pm\\omega_1+\\Omega|$，すなわち\n\\[ \\omega_\\pm=\\sqrt{\\omega_0^2+\\omega_L^2}\\pm\\omega_L. \\]\n（運動方程式 $m\\ddot{\\boldsymbol r}=e\\dot{\\boldsymbol r}\\times\\boldsymbol B-m\\omega_0^2\\boldsymbol r$ に $x+iy\\propto e^{\\mp i\\omega t}$ を代入して得る $\\omega^2\\mp2\\omega_L\\omega-\\omega_0^2=0$ の正根としても同じ結果になる．）$z$ 方向は $\\omega_0$ のまま．\n\\item $\\omega_0\\to0$ で $\\omega_+\\to2\\omega_L=eB/m$ はサイクロトロン角振動数，$\\omega_-\\to0$．前者は円運動そのもの，後者は円軌道の中心（案内中心）を動かすモードで，閉じ込めがないと復元力がなく振動数ゼロになる（Landau 準位の縮退に対応）．$\\omega_0\\ll\\omega_L$ では $\\omega_-\\simeq\\omega_0^2/(2\\omega_L)$ の遅いマグネトロン運動になる．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "時間依存の正準変換では Hamiltonian に −∂U/∂t が付加され，回転系では −ΩL_z となる．これで磁場の1次項を打ち消すのが Larmor の定理．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "回転座標系",
+   "Larmorの定理",
+   "磁場中の荷電粒子",
+   "基準振動"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-148",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 30,
+  "theme": "2粒子戸田格子のラックス行列の固有値 −P/4 ± √(4H − P²)/4",
+  "topic": "2粒子戸田格子のラックス行列の固有値 −P/4 ± √(4H − P²)/4",
+  "statement": {
+   "tex": "$N=2$ の戸田格子 $H=\\frac12(p_1^2+p_2^2)+e^{q_1-q_2}$，$L=\\begin{pmatrix}b_1&a_1\\\\a_1&b_2\\end{pmatrix}$（$a_1=\\frac12e^{(q_1-q_2)/2}$，$b_j=-\\frac12p_j$）を考える．\n\\begin{enumerate}\n\\item $L$ の固有値を $P=p_1+p_2$ と $H$ で表せ．\n\\item $P=0$，$H=1$ のときの固有値を求めよ．\n\\item $t\\to\\pm\\infty$ での相対運動量 $|p_1-p_2|$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-\\frac P4\\pm\\frac14\\sqrt{4H-P^2}$　(2) $\\pm\\frac12$　(3) $2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\frac{(b_1-b_2)^2}4+a_1^2=\\frac{4H-P^2}{16}$．\n\n(3) 遠方で $e^{q_1-q_2}\\to0$，$p_1=-p_2$，$p_1^2=1$．"
+   }
+  ],
+  "idea": {
+   "tex": "ラックス行列の固有値は保存量で，散乱の前後で運動量を決める．原題の確認に，散乱の結果を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) {-P/4+(1/4) sqrt(4H-P^2), -P/4-(1/4) sqrt(4H-P^2)}\n(2) {1/2, -1/2}\n(3) 2"
+  },
+  "methods": [],
+  "tags": [
+   "戸田格子",
+   "ラックス対",
+   "保存量",
+   "包合"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-149",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 30,
+  "theme": "磁気単極子の中の荷電粒子は円錐上を動く：半頂角 cos α = eg/|J|",
+  "topic": "磁気単極子の中の荷電粒子は円錐上を動く：半頂角 cos α = eg/|J|",
+  "statement": {
+   "tex": "$\\mathbf B=g\\hat{\\mathbf r}/r^2$ の中の電荷 $e$ の粒子と，$\\mathbf J=m\\mathbf r\\times\\dot{\\mathbf r}-eg\\hat{\\mathbf r}$ を考える．\n\\begin{enumerate}\n\\item $\\mathbf J\\cdot\\hat{\\mathbf r}$ を求めよ．\n\\item 粒子が $-\\mathbf J$ 方向を軸とする円錐上を動くことを示し，半頂角を求めよ．\n\\item $m|\\mathbf r\\times\\dot{\\mathbf r}|=3eg$ のとき半頂角を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-eg$　(2) $\\cos\\alpha=\\frac{eg}{|\\mathbf J|}$（$eg>0$）　(3) $|\\mathbf J|=\\sqrt{10}\\,eg$，$\\alpha=\\arccos\\frac1{\\sqrt{10}}\\approx71.6^\\circ$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\mathbf J$ は一定，$\\hat{\\mathbf r}\\cdot(-\\mathbf J)=eg$ が一定．\n\n(3) $m\\mathbf r\\times\\dot{\\mathbf r}\\perp\\hat{\\mathbf r}$ なので $|\\mathbf J|^2=9+1$（単位 $e^2g^2$）．"
+   }
+  ],
+  "idea": {
+   "tex": "保存量の成分が一定であることから運動の幾何が分かる．原題の保存則の証明に，軌道の幾何を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) -eg\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "磁気単極子",
+   "一般化角運動量",
+   "保存量",
+   "円錐運動"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-150",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 30,
+  "theme": "λ 正準変換で振動数の違う2つの振動子を入れ替える",
+  "topic": "λ 正準変換で振動数の違う2つの振動子を入れ替える",
+  "statement": {
+   "tex": "$q_1=Q_1\\cos\\lambda+P_2\\sin\\lambda$，$q_2=Q_2\\cos\\lambda+P_1\\sin\\lambda$，$p_1=-Q_2\\sin\\lambda+P_1\\cos\\lambda$，$p_2=-Q_1\\sin\\lambda+P_2\\cos\\lambda$ とし，$H=\\frac12(q_1^2+p_1^2)+\\frac32(q_2^2+p_2^2)$ とする．\n\\begin{enumerate}\n\\item $\\{q_1,p_1\\}=\\{q_2,p_2\\}=1$ を確かめよ．\n\\item $\\lambda=\\pi/2$ での新しいハミルトニアンを求めよ．\n\\item $Q_2=P_2=0$ の解を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 成り立つ　(2) $\\frac32(Q_1^2+P_1^2)+\\frac12(Q_2^2+P_2^2)$　(3) $Q_1=A\\cos(3t+\\delta)$，$P_1=-A\\sin(3t+\\delta)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 一般の $\\lambda$ では $(1-\\frac12\\cos2\\lambda)(Q_1^2+P_1^2)+(1+\\frac12\\cos2\\lambda)(Q_2^2+P_2^2)+\\sin2\\lambda(P_1Q_2-P_2Q_1)$．"
+   }
+  ],
+  "idea": {
+   "tex": "原題の等方的な振動子では $H$ が変わらないが，振動数を変えると変換の効果が見える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 証明\n(2) 記述\n(3) $Q_1$：A cos(3t+δ) ; $P_1$：-A sin(3t+δ)"
+  },
+  "methods": [],
+  "tags": [
+   "正準変換",
+   "調和振動子",
+   "ハミルトニアン"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-151",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ℝ³ のポアソン構造 {x,y} = z とカシミール，(0,1,0) の不安定性",
+  "topic": "ℝ³ のポアソン構造 {x,y} = z とカシミール，(0,1,0) の不安定性",
+  "statement": {
+   "tex": "$\\{x,y\\}=z$，$\\{y,z\\}=x$，$\\{z,x\\}=y$，$H=Ax^2+By^2+Cz^2$ とする．\n\\begin{enumerate}\n\\item 運動方程式を求めよ．\n\\item $C=x^2+y^2+z^2$ が全ての関数と可換であることを示せ．\n\\item $A=1$，$B=2$，$C=3$ のとき固定点 $(0,1,0)$ の線形化の成長率を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dot x=2(B-C)yz$，$\\dot y=2(C-A)zx$，$\\dot z=2(A-B)xy$　(2) $\\{x,C\\}=2yz-2zy=0$ など　(3) $2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $\\dot x=-2z$，$\\dot z=-2x$ より $\\ddot x=4x$．"
+   }
+  ],
+  "idea": {
+   "tex": "このポアソン構造はオイラーのこまと同じ方程式を与える．原題の運動方程式に，カシミールと安定性を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 2"
+  },
+  "methods": [],
+  "tags": [
+   "ポアソン構造",
+   "カシミール",
+   "オイラーのこま",
+   "線形安定性"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-152",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 3,
+  "minutes": 35,
+  "theme": "ω をゆっくり 1 から 2 にした振動子：H/ω が保たれ H は2倍",
+  "topic": "ω をゆっくり 1 から 2 にした振動子：H/ω が保たれ H は2倍",
+  "statement": {
+   "tex": "$H=\\frac12(p^2+\\omega^2q^2)$，$a=\\frac{p-i\\omega q}{\\sqrt{2\\omega}}$ とする．\n\\begin{enumerate}\n\\item $\\{a,a^*\\}$ と $aa^*$ を求めよ．\n\\item $\\omega$ 一定で $a(t)$ を求めよ．\n\\item $\\omega(t)=1+t/400$ で $q(0)=0$，$p(0)=1$ から $t=400$ まで解くとき，$H/\\omega$ の終値を予想し，数値積分で確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\{a,a^*\\}=-i$，$aa^*=H/\\omega$　(2) $a(0)e^{-i\\omega t}$　(3) $0.5$（数値 $0.50001$）．$H$ は $0.5$ から $1.0$ へ"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\{p-i\\omega q,p+i\\omega q\\}=-2i\\omega$．\n\n(2) $\\{a,H\\}=-i\\omega a$．"
+   }
+  ],
+  "idea": {
+   "tex": "複素振幅の大きさが断熱不変量である．原題の平均の議論を，数値で確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "断熱不変量",
+   "ポアソン括弧",
+   "複素振幅",
+   "調和振動子"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "AM-04-012",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -4338,6 +7738,161 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-153",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 4,
+  "minutes": 30,
+  "theme": "点渦系の非可換な運動量",
+  "topic": "点渦系の非可換な運動量",
+  "statement": {
+   "tex": "平面上の $N$ 個の点渦（強さ $\\Gamma_i\\ne0$，位置 $(x_i,y_i)$）の運動が，1階のラグランジアン\n\\[ L=\\sum_i\\Gamma_iy_i\\dot x_i-H(\\boldsymbol x,\\boldsymbol y),\\qquad H=-\\frac1{4\\pi}\\sum_{i\\ne j}\\Gamma_i\\Gamma_j\\ln r_{ij} \\]\nで与えられるとする（$r_{ij}$ は渦 $i,j$ の距離）．\n\\begin{enumerate}\n\\item オイラー＝ラグランジュ方程式を書き，これと整合するポアソン括弧 $\\{x_i,y_j\\}$ を求めよ．\n\\item 平行移動に対応する量 $P_x=\\sum_i\\Gamma_iy_i$，$P_y=-\\sum_i\\Gamma_ix_i$ が保存することを示し，$\\{P_x,P_y\\}$ を求めよ．\n\\item $N=2$ のとき，2つの渦が距離 $d$ を保ってある点のまわりを一様回転することを示し，その点と角速度を求めよ．$\\Gamma_1=-\\Gamma_2=\\Gamma$ のときの運動も答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Gamma_i\\dot x_i=\\partial H/\\partial y_i$，$\\Gamma_i\\dot y_i=-\\partial H/\\partial x_i$；$\\{x_i,y_j\\}=\\delta_{ij}/\\Gamma_i$．\n(2) 保存（解説参照），$\\{P_x,P_y\\}=\\sum_i\\Gamma_i$（並進の生成子が可換でない）．\n(3) 渦度中心 $\\dfrac{\\Gamma_1\\boldsymbol r_1+\\Gamma_2\\boldsymbol r_2}{\\Gamma_1+\\Gamma_2}$ のまわりを角速度 $\\dfrac{\\Gamma_1+\\Gamma_2}{2\\pi d^2}$（正なら反時計回り）で回転．$\\Gamma_1=-\\Gamma_2$ では2渦を結ぶ線に垂直に速さ $\\dfrac{\\Gamma}{2\\pi d}$ で並進．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $x_i$ について $\\frac{d}{dt}(\\Gamma_iy_i)=-\\partial H/\\partial x_i$，$y_i$ について $0=\\Gamma_i\\dot x_i-\\partial H/\\partial y_i$．$(x_i,\\Gamma_iy_i)$ が正準対（$L=\\sum p\\dot q-H$ の形）なので $\\{x_i,\\Gamma_jy_j\\}=\\delta_{ij}$，$\\{x_i,y_j\\}=\\delta_{ij}/\\Gamma_i$．実際 $\\dot x_i=\\{x_i,H\\}=\\Gamma_i^{-1}\\partial H/\\partial y_i$ で一致．\n\n(2) $H$ は距離だけの関数なので $\\sum_i\\partial H/\\partial x_i=\\sum_i\\partial H/\\partial y_i=0$．よって $\\dot P_x=\\sum\\Gamma_i\\dot y_i=-\\sum\\partial H/\\partial x_i=0$，$\\dot P_y=-\\sum\\Gamma_i\\dot x_i=-\\sum\\partial H/\\partial y_i=0$．\n\\[ \\{P_x,P_y\\}=-\\sum_{i,j}\\Gamma_i\\Gamma_j\\{y_i,x_j\\}=\\sum_i\\Gamma_i^2\\cdot\\frac1{\\Gamma_i}=\\sum_i\\Gamma_i . \\]\n全渦度がゼロでない限り，$x$ 方向と $y$ 方向の並進は可換でない．\n\n(3) $H=-\\frac{\\Gamma_1\\Gamma_2}{2\\pi}\\ln r$ より $\\dot x_1=-\\frac{\\Gamma_2}{2\\pi}\\frac{y_1-y_2}{r^2}$，$\\dot y_1=\\frac{\\Gamma_2}{2\\pi}\\frac{x_1-x_2}{r^2}$，渦2は添字を入れ替える．相対位置 $\\boldsymbol\\rho=\\boldsymbol r_1-\\boldsymbol r_2$ は\n\\[ \\dot\\rho_x=-\\frac{\\Gamma_1+\\Gamma_2}{2\\pi r^2}\\rho_y,\\quad\\dot\\rho_y=\\frac{\\Gamma_1+\\Gamma_2}{2\\pi r^2}\\rho_x \\]\nで $|\\boldsymbol\\rho|=d$ 一定，角速度 $(\\Gamma_1+\\Gamma_2)/(2\\pi d^2)$．(2) より渦度中心 $(\\Gamma_1\\boldsymbol r_1+\\Gamma_2\\boldsymbol r_2)/(\\Gamma_1+\\Gamma_2)$ は不動．$\\Gamma_1+\\Gamma_2=0$ では相対位置が固定され，各渦の速度は共に $\\frac{\\Gamma}{2\\pi d}$ で $\\boldsymbol\\rho$ に垂直（例：渦1が原点，渦2が $(d,0)$ なら両者 $+y$ 向き）．"
+   }
+  ],
+  "idea": {
+   "tex": "1階ラグランジアンでは位置座標自身が正準対をなし，並進の生成子 P_x, P_y のポアソン括弧が全渦度になる（磁場中の電荷と同じ構造）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "1階ラグランジアン",
+   "点渦",
+   "ポアソン括弧",
+   "ネーターの定理",
+   "シンプレクティック形式"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-154",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 4,
+  "minutes": 40,
+  "theme": "ルンゲ＝レンツ代数からの水素型エネルギー",
+  "topic": "ルンゲ＝レンツ代数からの水素型エネルギー",
+  "statement": {
+   "tex": "ハミルトニアン $H=\\dfrac{|\\boldsymbol p|^2}{2m}-\\dfrac{k}{r}$（$k>0$）の粒子を考え，$\\boldsymbol L=\\boldsymbol x\\times\\boldsymbol p$，$\\boldsymbol A=\\boldsymbol p\\times\\boldsymbol L-mk\\,\\dfrac{\\boldsymbol x}{r}$ とする．$\\{L_i,L_j\\}=\\epsilon_{ijk}L_k$，$\\{L_i,A_j\\}=\\epsilon_{ijk}A_k$，$\\{\\boldsymbol A,H\\}=0$ は既知としてよい．\n\\begin{enumerate}\n\\item $|\\boldsymbol A|^2=m^2k^2+2mH|\\boldsymbol L|^2$ および $\\boldsymbol L\\cdot\\boldsymbol A=0$ を示せ．\n\\item $\\{A_1,A_2\\}=-2mH\\,L_3$ を示せ（一般に $\\{A_i,A_j\\}=-2mH\\,\\epsilon_{ijk}L_k$）．\n\\item 束縛状態 $E<0$ の軌道上で $\\boldsymbol M=\\boldsymbol A/\\sqrt{-2mE}$ とおくと，$\\boldsymbol K_\\pm=\\tfrac12(\\boldsymbol L\\pm\\boldsymbol M)$ は互いに可換な2組の $so(3)$ をなし，$|\\boldsymbol K_+|^2=|\\boldsymbol K_-|^2$ であることを示せ．これを用いて $E$ を $|\\boldsymbol K_+|^2$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) 証明（解説参照）．　(3) $\\{K_{\\pm i},K_{\\pm j}\\}=\\epsilon_{ijk}K_{\\pm k}$，$\\{K_{+i},K_{-j}\\}=0$，$|\\boldsymbol K_\\pm|^2=\\tfrac14(L^2+M^2)$ で等しい．$E=-\\dfrac{mk^2}{8|\\boldsymbol K_+|^2}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol p\\times\\boldsymbol L$ は $\\boldsymbol L$ に垂直，$\\boldsymbol x$ も $\\boldsymbol L$ に垂直なので $\\boldsymbol L\\cdot\\boldsymbol A=0$．また $\\boldsymbol p\\perp\\boldsymbol L$ より $|\\boldsymbol p\\times\\boldsymbol L|^2=p^2L^2$，$(\\boldsymbol p\\times\\boldsymbol L)\\cdot\\boldsymbol x=\\boldsymbol L\\cdot(\\boldsymbol x\\times\\boldsymbol p)=L^2$．よって\n\\[ |\\boldsymbol A|^2=p^2L^2-\\frac{2mk}{r}L^2+m^2k^2=m^2k^2+2mL^2\\left(\\frac{p^2}{2m}-\\frac kr\\right)=m^2k^2+2mHL^2. \\]\n(2) $\\{A_i,A_j\\}$ は反対称で，$\\boldsymbol L,\\boldsymbol A$ に関してベクトル的に変換するので $\\{A_i,A_j\\}=\\epsilon_{ijk}C_k$ の形．直接計算は長いが，$\\boldsymbol A=\\boldsymbol p\\times\\boldsymbol L-mk\\hat{\\boldsymbol x}$ を成分で書き $\\{x_i,p_j\\}=\\delta_{ij}$ を用いて展開すると，$\\{(\\boldsymbol p\\times\\boldsymbol L)_1,(\\boldsymbol p\\times\\boldsymbol L)_2\\}=-p^2L_3$，交差項が $\\{(\\boldsymbol p\\times\\boldsymbol L)_1,-mk\\hat x_2\\}+\\{-mk\\hat x_1,(\\boldsymbol p\\times\\boldsymbol L)_2\\}=\\dfrac{2mk}{r}L_3$，$\\{\\hat x_1,\\hat x_2\\}=0$ となる．したがって\n\\[ \\{A_1,A_2\\}=-\\left(p^2-\\frac{2mk}{r}\\right)L_3=-2mH\\,L_3. \\]\n(3) 束縛軌道上では $H=E$（定数）なので，(2) より $\\{M_i,M_j\\}=\\dfrac{-2mE}{-2mE}\\epsilon_{ijk}L_k=\\epsilon_{ijk}L_k$，また $\\{L_i,M_j\\}=\\epsilon_{ijk}M_k$．これから\n\\[ \\{K_{\\pm i},K_{\\pm j}\\}=\\tfrac14\\epsilon_{ijk}(L_k\\pm 2M_k+L_k)=\\epsilon_{ijk}K_{\\pm k},\\qquad \\{K_{+i},K_{-j}\\}=\\tfrac14\\epsilon_{ijk}(L_k-M_k+M_k-L_k)=0 . \\]\n$|\\boldsymbol K_\\pm|^2=\\tfrac14(L^2+M^2\\pm2\\boldsymbol L\\cdot\\boldsymbol M)=\\tfrac14(L^2+M^2)$（$\\boldsymbol L\\cdot\\boldsymbol M=0$）で両者は等しい．(1) を $M$ で書くと $-2mE\\,M^2=m^2k^2+2mEL^2$，すなわち $L^2+M^2=\\dfrac{mk^2}{-2E}$．よって\n\\[ E=-\\frac{mk^2}{2(L^2+M^2)}=-\\frac{mk^2}{8|\\boldsymbol K_+|^2}. \\]"
+   }
+  ],
+  "idea": {
+   "tex": "ルンゲ＝レンツベクトルの括弧は −2mH L に閉じ，E<0 で so(4)=so(3)⊕so(3) を作る．二つのカシミールが等しいことからエネルギーが角運動量の大きさに依らない形で決まる（パウリの方法の古典版）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ルンゲ＝レンツベクトル",
+   "ケプラー問題",
+   "ポアソン括弧",
+   "so(4)",
+   "隠れた対称性"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AM-04-155",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AM-20",
+  "level": 4,
+  "minutes": 40,
+  "theme": "ルンゲ＝レンツベクトルの括弧 {A_a, A_b} = −2mH ε_abc L_c",
+  "topic": "ルンゲ＝レンツベクトルの括弧 {A_a, A_b} = −2mH ε_abc L_c",
+  "statement": {
+   "tex": "$H=\\frac{p^2}{2m}-\\frac kr$，$\\mathbf A=\\mathbf p\\times\\mathbf L-mk\\hat{\\mathbf r}$ とする．\n\\begin{enumerate}\n\\item $\\{A_a,H\\}=0$ を示せ．\n\\item $\\{A_1,A_2\\}=-2mHL_3$ を示せ．\n\\item $H<0$ で $\\mathbf D=\\mathbf A/\\sqrt{-2mH}$ とおくと，$\\mathbf L,\\mathbf D$ の括弧が閉じることを示し，対応する対称性を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)　(2) 成り立つ　(3) $\\{D_a,D_b\\}=\\epsilon_{abc}L_c$，$\\{L_a,D_b\\}=\\epsilon_{abc}D_c$；$SO(4)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 直接計算．$H$ は括弧と可換なので $\\mathbf D$ の規格化で定数として扱える．"
+   }
+  ],
+  "idea": {
+   "tex": "ケプラー問題の隠れた対称性は括弧の閉じ方から分かる．原題の $\\{L,A\\}$ に $\\{A,A\\}$ を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ルンゲ＝レンツベクトル",
+   "ポアソン括弧",
+   "SO(4)対称性",
+   "ケプラー問題"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
    "origin": "derived",
    "rights": "unverified"
   },

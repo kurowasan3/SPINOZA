@@ -206,6 +206,59 @@
   }
  },
  {
+  "id": "QM-07-034",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-47",
+  "level": 1,
+  "minutes": 20,
+  "theme": "箱の中の2粒子の交換「力」と距離のゆらぎ",
+  "topic": "箱の中の2粒子の交換「力」と距離のゆらぎ",
+  "statement": {
+   "tex": "1次元の無限井戸 $0<x<L$ 中に，相互作用しない2粒子がそれぞれ1粒子状態 $\\phi_1$（基底状態）と $\\phi_2$（第1励起状態）にある．空間波動関数として，区別できる粒子の積状態 $\\Psi_D=\\phi_1(x_1)\\phi_2(x_2)$，対称化 $\\Psi_S$，反対称化 $\\Psi_A$ の3通りを考え，$D_X=\\langle(x_1-x_2)^2\\rangle_X$ とする．\n\\begin{enumerate}\n\\item 一般の直交する実波動関数 $\\phi_\\alpha,\\phi_\\beta$ について，$D_S-D_D$ と $D_A-D_D$ を $x_{\\alpha\\beta}=\\langle\\phi_\\alpha|x|\\phi_\\beta\\rangle$ で表せ．\n\\item 無限井戸の場合に $D_D,D_S,D_A$ を $L^2$ を単位として求めよ．\n\\item 2つの1粒子状態が重ならない領域に局在している場合（例えば遠く離れた2つの井戸にそれぞれ1粒子），(1) の差はどうなるか．このことから，遠く離れた同種粒子について何が言えるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $D_S-D_D=-2x_{\\alpha\\beta}^2$，$D_A-D_D=+2x_{\\alpha\\beta}^2$．　(2) $D_D=\\dfrac{4\\pi^2-15}{24\\pi^2}L^2\\approx0.1033L^2$，$x_{12}=-\\dfrac{16L}{9\\pi^2}$，$D_S\\approx0.0384L^2$，$D_A\\approx0.1682L^2$．　(3) $x_{\\alpha\\beta}=0$ で差は0：遠く離れた同種粒子は対称化を気にせず区別できる粒子として扱ってよい．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(x_1-x_2)^2=x_1^2+x_2^2-2x_1x_2$．$\\Psi_{S,A}=\\frac1{\\sqrt2}[\\phi_\\alpha(x_1)\\phi_\\beta(x_2)\\pm\\phi_\\beta(x_1)\\phi_\\alpha(x_2)]$ では $\\langle x_1^2\\rangle+\\langle x_2^2\\rangle=\\langle x^2\\rangle_\\alpha+\\langle x^2\\rangle_\\beta$ で $\\Psi_D$ と同じ．交差項は\n\\[ \\langle x_1x_2\\rangle_{S,A}=\\langle x\\rangle_\\alpha\\langle x\\rangle_\\beta\\pm x_{\\alpha\\beta}^2. \\]\nよって $D_S=D_D-2x_{\\alpha\\beta}^2$，$D_A=D_D+2x_{\\alpha\\beta}^2$．対称な状態では粒子は近づき，反対称な状態では遠ざかる（相互作用がないのに働く実効的な「交換力」）．\n(2) $\\phi_n=\\sqrt{2/L}\\sin(n\\pi x/L)$ で $\\langle x\\rangle_n=L/2$，$\\langle x^2\\rangle_n=L^2\\bigl(\\frac13-\\frac1{2n^2\\pi^2}\\bigr)$．\n\\[ D_D=L^2\\Bigl(\\frac23-\\frac1{2\\pi^2}-\\frac1{8\\pi^2}\\Bigr)-\\frac{L^2}2=L^2\\Bigl(\\frac16-\\frac5{8\\pi^2}\\Bigr)=\\frac{4\\pi^2-15}{24\\pi^2}L^2=0.10334L^2. \\]\n$x_{12}=\\frac2L\\int_0^Lx\\sin\\frac{\\pi x}L\\sin\\frac{2\\pi x}Ldx=-\\frac{16L}{9\\pi^2}$，$x_{12}^2=\\frac{256}{81\\pi^4}L^2=0.03245L^2$．\n$D_S=0.10334-0.06489=0.03845$（$L^2$ 単位），$D_A=0.10334+0.06489=0.16823$．\n(3) $\\phi_\\alpha\\phi_\\beta\\equiv0$ なら $x_{\\alpha\\beta}=\\int x\\phi_\\alpha\\phi_\\beta dx=0$ で，$D_S=D_A=D_D$．同様に任意の局所的な観測量で交換項が消えるので，遠く離れた同種粒子（宇宙の別の場所の電子など）について対称化を無視しても予言は変わらない．"
+   }
+  ],
+  "idea": {
+   "tex": "同種粒子の（反）対称化は相互作用がなくても粒子間距離を変える（交換項 $\\pm2|x_{\\alpha\\beta}|^2$）．波動関数が重ならなければ交換項は消え，区別できる粒子と同じになる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "同種粒子",
+   "交換相互作用",
+   "対称化",
+   "ボース粒子",
+   "フェルミ粒子",
+   "無限井戸"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "QM-07-009",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -886,6 +939,370 @@
   }
  },
  {
+  "id": "QM-07-035",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-47",
+  "level": 2,
+  "minutes": 25,
+  "theme": "複合粒子の統計とD2のオルト・パラ",
+  "topic": "複合粒子の統計とD2のオルト・パラ",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 中性原子 ${}^4\\mathrm{He}$，${}^3\\mathrm{He}$，${}^6\\mathrm{Li}$，${}^7\\mathrm{Li}$ はそれぞれボソンかフェルミオンか．構成フェルミオンの数から判定し，その根拠を交換の符号で説明せよ．\n\\item 重水素分子 $\\mathrm{D_2}$ の原子核（重陽子，スピン1）の交換を考える．電子状態は核交換に対して対称とし，回転状態 $J$ の空間部分は交換で $(-1)^J$ を得るとする．核スピン状態の対称・反対称の数を求め，偶数 $J$ と奇数 $J$ にそれぞれどれが組み合わさるか答えよ．高温極限での（偶数 $J$ の分子数）/（奇数 $J$ の分子数）を求めよ．\n\\item 回転エネルギーを $E_J=BJ(J+1)$ とし，$k_BT=B$ における同じ比を数値で求めよ（熱平衡を仮定）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) ${}^4\\mathrm{He}$（6個）ボソン，${}^3\\mathrm{He}$（5個）フェルミオン，${}^6\\mathrm{Li}$（9個）フェルミオン，${}^7\\mathrm{Li}$（10個）ボソン．\n(2) 対称6個（$I=0,2$），反対称3個（$I=1$）．偶数 $J$ ↔ 対称，奇数 $J$ ↔ 反対称．高温比 $2$．\n(3) 約 $4.99$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 2つの複合粒子の交換は，構成粒子を1つずつ対応させた交換の積である．フェルミオン対の交換ごとに $-1$，ボソン対では $+1$ なので，全体の符号は $(-1)^{N_f}$（$N_f$ は1個の複合粒子中のフェルミオン数）．陽子・中性子・電子はフェルミオン．${}^4\\mathrm{He}$：$2+2+2=6$ → ボソン．${}^3\\mathrm{He}$：$2+1+2=5$ → フェルミオン．${}^6\\mathrm{Li}$：$3+3+3=9$ → フェルミオン．${}^7\\mathrm{Li}$：$3+4+3=10$ → ボソン．\n(2) 重陽子はボソンなので全波動関数は核交換で対称．スピン1どうしの合成 $I=0,1,2$ の状態は核スピンの交換で $(-1)^{I}$ の符号を得るので，$I=0,2$ が対称（$1+5=6$ 状態），$I=1$ が反対称（3状態）．空間部分 $(-1)^J$ と合わせて対称にするには，偶数 $J$ には対称スピン（重み6），奇数 $J$ には反対称スピン（重み3）．高温では偶奇の回転状態和が等しくなるので，比は $6/3=2$．\n(3) \n\\[ \\frac{N_{\\rm even}}{N_{\\rm odd}}=\\frac{6\\sum_{J\\,{\\rm even}}(2J+1)e^{-J(J+1)}}{3\\sum_{J\\,{\\rm odd}}(2J+1)e^{-J(J+1)}}. \\]\n分子：$1+5e^{-6}+9e^{-20}+\\dots\\approx1.01240$，分母：$3e^{-2}+7e^{-12}+\\dots\\approx0.40606$．比 $=2\\times1.01240/0.40601\\approx4.99$．低温では $J=0$ に落ち込むので偶数 $J$ 側が優勢になる．"
+   }
+  ],
+  "idea": {
+   "tex": "複合粒子の統計を交換符号の積で決め，核スピン統計が回転状態の偶奇と結びつくことで分子の存在比が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "同種粒子",
+   "ボソン",
+   "フェルミオン",
+   "核スピン統計",
+   "オルト・パラ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-07-036",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-47",
+  "level": 2,
+  "minutes": 30,
+  "theme": "交換相関：無限井戸の2粒子",
+  "topic": "交換相関：無限井戸の2粒子",
+  "statement": {
+   "tex": "幅 $L$ の無限井戸（$0<x<L$）の固有関数を $\\varphi_n=\\sqrt{2/L}\\sin(n\\pi x/L)$ とする．相互作用の無い2粒子が，一方は $\\varphi_1$，他方は $\\varphi_2$ を占める．区別できる粒子の状態 $\\psi_D=\\varphi_1(x_1)\\varphi_2(x_2)$，対称状態 $\\psi_S$，反対称状態 $\\psi_A$ を考える．\n\\begin{enumerate}\n\\item $\\langle(x_1-x_2)^2\\rangle$ を3つの状態について求めよ．\n\\item 2粒子が井戸の同じ半分（ともに $x<L/2$，またはともに $x>L/2$）に見つかる確率を3つの状態について求めよ．\n\\item 2粒子がスピン $1/2$ の同種フェルミオンで，弱い接触相互作用 $u\\,\\delta(x_1-x_2)$（$u>0$）がある．全スピン $S=0$ と $S=1$ の状態のエネルギー差を1次摂動で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $D$：$L^2\\left(\\tfrac16-\\tfrac{5}{8\\pi^2}\\right)\\approx0.1033L^2$，$S$：$D$ の値 $-\\tfrac{512}{81\\pi^4}L^2\\approx0.0384L^2$，$A$：$D$ の値 $+\\tfrac{512}{81\\pi^4}L^2\\approx0.1682L^2$．\n(2) $D$：$1/2$，$S$：$\\tfrac12+\\tfrac{32}{9\\pi^2}\\approx0.860$，$A$：$\\tfrac12-\\tfrac{32}{9\\pi^2}\\approx0.140$．\n(3) $E_{S=0}-E_{S=1}=2u/L$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\langle x\\rangle_n=L/2$，$\\langle x^2\\rangle_n=L^2\\left(\\tfrac13-\\tfrac1{2n^2\\pi^2}\\right)$，交換積分 $x_{12}=\\int\\varphi_1x\\varphi_2dx=-\\tfrac{16L}{9\\pi^2}$．\n\\[ \\langle(x_1-x_2)^2\\rangle=\\langle x^2\\rangle_1+\\langle x^2\\rangle_2-2\\langle x\\rangle_1\\langle x\\rangle_2\\mp2|x_{12}|^2 \\]\n（$-$ が対称，$+$ が反対称，$D$ は交換項なし）．$D$：$L^2(\\tfrac23-\\tfrac1{2\\pi^2}-\\tfrac1{8\\pi^2}-\\tfrac12)=L^2(\\tfrac16-\\tfrac5{8\\pi^2})\\approx0.1033L^2$．$2|x_{12}|^2=\\tfrac{512}{81\\pi^4}L^2\\approx0.0649L^2$ なので $S\\approx0.0384L^2$，$A\\approx0.1682L^2$．\n(2) $I_L=\\int_0^{L/2}\\varphi_1\\varphi_2dx=\\tfrac4{3\\pi}$，$I_R=\\int_{L/2}^L\\varphi_1\\varphi_2dx=-\\tfrac4{3\\pi}$．各 $\\varphi_n^2$ は半分ずつに確率 $1/2$．$P(\\text{ともに左})=\\tfrac14\\pm I_L^2$，$P(\\text{ともに右})=\\tfrac14\\pm I_R^2$．合計 $\\tfrac12\\pm\\tfrac{32}{9\\pi^2}$（$D$ は $\\tfrac12$）．ボソン的対称化は「集まり」，反対称化は「避け合い」を生む．\n(3) $S=0$（スピン一重項，反対称）では空間部分が対称 $\\psi_S$，$S=1$ では反対称 $\\psi_A$．$\\psi_A(x,x)=0$ なので $\\langle u\\delta\\rangle_A=0$．\n\\[ \\langle u\\delta(x_1-x_2)\\rangle_S=u\\int|\\psi_S(x,x)|^2dx=2u\\int\\varphi_1^2\\varphi_2^2dx=2u\\cdot\\frac1L. \\]\n（$\\int_0^L\\tfrac4{L^2}\\sin^2\\tfrac{\\pi x}L\\sin^2\\tfrac{2\\pi x}Ldx=\\tfrac1L$．）よって一重項が $2u/L$ だけ高い．スピンに依存しない相互作用でも，交換対称性を通じてスピン依存のエネルギー（交換相互作用）が生じる．"
+   }
+  ],
+  "idea": {
+   "tex": "対称化による見かけの引力・斥力を距離と同じ側に見つかる確率で定量化し，さらに接触相互作用ではスピン状態に依存するエネルギー差（交換相互作用）になることを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "同種粒子",
+   "交換相関",
+   "無限井戸",
+   "交換相互作用",
+   "スピン一重項"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-07-037",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-47",
+  "level": 2,
+  "minutes": 25,
+  "theme": "磁束を貫くリング上の粒子と2粒子基底状態",
+  "topic": "磁束を貫くリング上の粒子と2粒子基底状態",
+  "statement": {
+   "tex": "周長 $L$ のリング上を自由に運動する質量 $m$ の粒子を考える．リングに沿った座標を $x$ とし，リングの中心を磁束が貫いている効果を，境界条件\n\\[ \\psi(x+L)=e^{i\\theta}\\psi(x)\\qquad (0\\le\\theta<2\\pi) \\]\nで表す（$\\theta=0$ が磁束なしの周期境界条件，$\\theta=\\pi$ は反周期境界条件にあたる）．リング上のポテンシャルは $0$ とする．\n\\begin{enumerate}\n\\item エネルギー固有関数と固有値を求めよ．また $\\theta=0$，$\\theta=\\pi$，それ以外の $\\theta$ のそれぞれについて，各準位の縮退度を答えよ．\n\\item 相互作用しないスピンをもたない同種フェルミ粒子 2 個をこのリングに入れる．$0\\le\\theta\\le\\pi$ における 2 粒子基底状態のエネルギー $E_F(\\theta)$ を求め，$E_F$ を最小にする $\\theta$ を答えよ．同種ボース粒子 2 個の場合の基底エネルギー $E_B(\\theta)$ と比べ，両者で $\\theta$ への依存の向きがどう違うか述べよ．\n\\item 2 フェルミ粒子の基底状態の縮退度を $\\theta=0$ と $\\theta=\\pi$ の場合について答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\psi_n=e^{ik_nx}/\\sqrt L$，$k_n=(2\\pi n+\\theta)/L$，$E_n=\\dfrac{\\hbar^2(2\\pi n+\\theta)^2}{2mL^2}$（$n\\in\\mathbb Z$）．$\\theta=0$：基底のみ非縮退，他は2重．$\\theta=\\pi$：全準位2重．それ以外：全て非縮退．\n(2) $E_F=\\dfrac{\\hbar^2}{2mL^2}[\\theta^2+(2\\pi-\\theta)^2]$，最小は $\\theta=\\pi$（$E_F=\\pi^2\\hbar^2/mL^2$）．$E_B=\\hbar^2\\theta^2/(mL^2)$ は $\\theta$ とともに増加（最小は $\\theta=0$），$E_F$ は $0<\\theta<\\pi$ で減少．\n(3) $\\theta=0$：2重縮退，$\\theta=\\pi$：縮退なし．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $V=0$ なので $\\psi=e^{ikx}$ の形．境界条件から $e^{ikL}=e^{i\\theta}$，すなわち $kL=2\\pi n+\\theta$．よって\n\\[ \\psi_n(x)=\\frac{1}{\\sqrt L}e^{ik_nx},\\quad k_n=\\frac{2\\pi n+\\theta}{L},\\quad E_n=\\frac{\\hbar^2(2\\pi n+\\theta)^2}{2mL^2}. \\]\n2 つの準位 $n\\neq n'$ が縮退する条件は $(2\\pi n+\\theta)^2=(2\\pi n'+\\theta)^2$，すなわち $2\\pi(n+n')=-2\\theta$ で，$\\theta/\\pi$ が整数のときに限られる．$\\theta=0$ では $n'=-n$ なので $n=0$ だけ非縮退で他は 2 重．$\\theta=\\pi$ では $n'=-n-1$ で，$|2\\pi n+\\pi|$ は常に $n$ と $-n-1$ の 2 通りから得られ，全準位が 2 重．それ以外の $\\theta$ では縮退は無い（磁束が時間反転対称性を破り，$k$ と $-k$ の縮退が解ける）．\n\n(2) フェルミ粒子は同じ 1 粒子状態に入れないので，1 粒子準位の下から 2 つを占める．$0<\\theta<\\pi$ では $|2\\pi n+\\theta|$ の小さい順に $n=0$（$\\theta$），$n=-1$（$2\\pi-\\theta$）なので\n\\[ E_F(\\theta)=\\frac{\\hbar^2}{2mL^2}\\left[\\theta^2+(2\\pi-\\theta)^2\\right]. \\]\n端点 $\\theta=0,\\pi$ でもこの式は成り立つ（$\\theta=0$ で $n=\\pm1$ のどちらを使っても $4\\pi^2$）．$dE_F/d\\theta=\\frac{\\hbar^2}{2mL^2}(4\\theta-4\\pi)<0$ なので $E_F$ は単調減少し，$\\theta=\\pi$ で最小値 $E_F=\\frac{\\hbar^2}{2mL^2}\\cdot2\\pi^2=\\pi^2\\hbar^2/(mL^2)$ をとる（$\\theta=0$ の値 $2\\pi^2\\hbar^2/(mL^2)$ の半分）．\nボース粒子は 2 個とも最低準位 $n=0$ に入れるので $E_B=2\\cdot\\frac{\\hbar^2\\theta^2}{2mL^2}=\\frac{\\hbar^2\\theta^2}{mL^2}$ で，$\\theta$ とともに増加する（反磁性的）．フェルミ粒子 2 個では逆に磁束を入れるとエネルギーが下がる（常磁性的）．持続電流 $I\\propto-\\partial E/\\partial\\theta$ の向きが粒子統計と粒子数の偶奇で反転することを示している．\n\n(3) $\\theta=0$：1 粒子準位は $0$（$n=0$），$4\\pi^2$（$n=\\pm1$，2 重）．2 粒子基底状態は $n=0$ と，$n=1$ か $n=-1$ のどちらかを占めるので 2 重縮退．$\\theta=\\pi$：最低準位は $n=0,-1$ の 2 重縮退（ともに $\\pi^2$）で，2 個のフェルミ粒子がこの 2 状態をちょうど占めるので，反対称化した状態 $\\frac{1}{\\sqrt2}[\\psi_0(x_1)\\psi_{-1}(x_2)-\\psi_{-1}(x_1)\\psi_0(x_2)]$ ただ 1 つで縮退なし．"
+   }
+  ],
+  "idea": {
+   "tex": "周期境界条件を位相 θ でねじると k↔−k の縮退が解け，2 フェルミ粒子の基底エネルギーは磁束で下がる（ボース粒子と逆向き）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "リング",
+   "境界条件",
+   "磁束",
+   "同種粒子",
+   "フェルミ粒子",
+   "縮退"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-07-038",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-47",
+  "level": 2,
+  "minutes": 30,
+  "theme": "交換相関：フェルミ粒子とボース粒子の距離",
+  "topic": "交換相関：フェルミ粒子とボース粒子の距離",
+  "statement": {
+   "tex": "1 次元調和振動子の規格化された 1 粒子状態\n\\[ \\phi_0(x)=\\pi^{-1/4}x_0^{-1/2}e^{-x^2/2x_0^2},\\qquad \\phi_1(x)=\\sqrt2\\,\\pi^{-1/4}x_0^{-3/2}\\,x\\,e^{-x^2/2x_0^2} \\]\nを，相互作用しない 2 粒子が 1 つずつ占める．次の 3 つの場合を比べる．\n・区別できる粒子：$\\psi_{\\rm D}=\\phi_0(x_1)\\phi_1(x_2)$\n・ボース粒子：$\\psi_{\\rm B}=\\frac{1}{\\sqrt2}[\\phi_0(x_1)\\phi_1(x_2)+\\phi_1(x_1)\\phi_0(x_2)]$\n・スピン偏極したフェルミ粒子：$\\psi_{\\rm F}=\\frac{1}{\\sqrt2}[\\phi_0(x_1)\\phi_1(x_2)-\\phi_1(x_1)\\phi_0(x_2)]$\n\\begin{enumerate}\n\\item それぞれについて $\\langle (x_1-x_2)^2\\rangle$ を求めよ．\n\\item それぞれについて $x_1$ と $x_2$ の相関係数 $\\rho=\\mathrm{Cov}(x_1,x_2)/\\sqrt{\\mathrm{Var}(x_1)\\mathrm{Var}(x_2)}$ を求めよ．相互作用が無いのに相関が生じる理由を述べよ．\n\\item フェルミ粒子の場合，2 粒子が原点の同じ側に見つかる確率 $\\mathrm{Prob}(x_1x_2>0)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 区別可能 $2x_0^2$，ボース $x_0^2$，フェルミ $3x_0^2$．\n(2) 区別可能 $0$，ボース $+\\frac12$，フェルミ $-\\frac12$．\n(3) $\\dfrac12-\\dfrac1\\pi\\approx0.182$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 1 粒子の行列要素：$\\langle0|x^2|0\\rangle=\\frac{x_0^2}{2}$，$\\langle1|x^2|1\\rangle=\\frac{3x_0^2}{2}$，$\\langle0|x|0\\rangle=\\langle1|x|1\\rangle=0$，$\\langle0|x|1\\rangle=\\frac{x_0}{\\sqrt2}$．\n$\\psi_\\pm=\\frac1{\\sqrt2}(\\phi_0\\phi_1\\pm\\phi_1\\phi_0)$ について，対角項と交換項に分けると\n\\[ \\langle x_1^2\\rangle=\\langle x_2^2\\rangle=\\tfrac12\\left(\\tfrac{x_0^2}{2}+\\tfrac{3x_0^2}{2}\\right)=x_0^2,\\qquad \\langle x_1x_2\\rangle=\\langle0|x|0\\rangle\\langle1|x|1\\rangle\\pm|\\langle0|x|1\\rangle|^2=\\pm\\frac{x_0^2}{2}. \\]\nよって $\\langle(x_1-x_2)^2\\rangle=2x_0^2\\mp x_0^2$：ボース $x_0^2$，フェルミ $3x_0^2$．区別可能なら $\\langle x_1x_2\\rangle=0$ で $\\frac{x_0^2}{2}+\\frac{3x_0^2}{2}=2x_0^2$．\n(2) いずれも $\\langle x_i\\rangle=0$．区別可能：$\\mathrm{Var}(x_1)=\\frac{x_0^2}2$，$\\mathrm{Var}(x_2)=\\frac{3x_0^2}{2}$，共分散 $0$ なので $\\rho=0$．ボース・フェルミ：$\\mathrm{Var}(x_i)=x_0^2$，$\\mathrm{Cov}=\\pm\\frac{x_0^2}{2}$ なので $\\rho=\\pm\\frac12$．\n相関は (反)対称化から生じる交換項 $\\pm|\\langle0|x|1\\rangle|^2$ による．力は働いていないが，波動関数が積の形に分解できないため同時確率密度が周辺密度の積にならない．ボース粒子は寄り集まり，フェルミ粒子は避け合う（パウリの排他原理の空間的な現れ，交換孔）．\n(3) $\\psi_{\\rm F}=\\frac{1}{\\sqrt2}\\cdot\\frac{\\sqrt2}{\\sqrt\\pi x_0^2}(x_2-x_1)e^{-(x_1^2+x_2^2)/2x_0^2}$ より\n\\[ p(x_1,x_2)=\\frac{(x_1-x_2)^2}{\\pi x_0^4}e^{-(x_1^2+x_2^2)/x_0^2}. \\]\n$x_0=1$ とし，第1象限の積分は極座標 $x_1=r\\cos\\theta,\\ x_2=r\\sin\\theta$ で\n\\[ \\int_0^{\\pi/2}d\\theta\\int_0^\\infty \\frac{r^2(1-\\sin2\\theta)}{\\pi}e^{-r^2}r\\,dr=\\frac{1}{2\\pi}\\left(\\frac\\pi2-1\\right). \\]\n第3象限も同じなので $\\mathrm{Prob}(x_1x_2>0)=\\frac1\\pi\\left(\\frac\\pi2-1\\right)=\\frac12-\\frac1\\pi\\approx0.182$．独立な粒子の $1/2$ より大きく減っており，フェルミ粒子が互いに反対側へ逃げる傾向を示す．"
+   }
+  ],
+  "idea": {
+   "tex": "(反)対称化による交換項 ±|⟨0|x|1⟩|² が，相互作用なしで位置の正/負の相関（集群と交換孔）を生む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "同種粒子",
+   "交換相関",
+   "パウリの排他原理",
+   "調和振動子",
+   "相関係数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-07-039",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-47",
+  "level": 2,
+  "minutes": 25,
+  "theme": "交換効果と粒子間距離・接触相互作用",
+  "topic": "交換効果と粒子間距離・接触相互作用",
+  "statement": {
+   "tex": "質量 $m$，角振動数 $\\omega$ の1次元調和振動子ポテンシャル中に，相互作用しない2粒子がある．1粒子のエネルギー固有状態を $|n\\rangle$ ($n=0,1,2,\\dots$)，長さの単位を $b=\\sqrt{\\hbar/(m\\omega)}$ とする．直交する2つの1粒子状態 $|\\alpha\\rangle,|\\beta\\rangle$ から\n\\[ |\\Psi_D\\rangle=|\\alpha\\rangle|\\beta\\rangle,\\quad |\\Psi_{S/A}\\rangle=\\tfrac{1}{\\sqrt2}\\left(|\\alpha\\rangle|\\beta\\rangle\\pm|\\beta\\rangle|\\alpha\\rangle\\right) \\]\nを作り，$D_X=\\langle\\Psi_X|(\\hat x_1-\\hat x_2)^2|\\Psi_X\\rangle$ ($X=D,S,A$) とする．\n\\begin{enumerate}\n\\item $|\\alpha\\rangle=|n\\rangle$，$|\\beta\\rangle=|n+1\\rangle$ のとき $D_D,D_S,D_A$ を $n,b$ で表せ．比 $D_A/D_S$ が $n$ によらないことを確かめよ．\n\\item $|\\alpha\\rangle=|n\\rangle$，$|\\beta\\rangle=|n'\\rangle$ で $|n-n'|\\ge 2$ のとき，$D_S=D_D=D_A$ となることを示せ．それでも同種性の効果が消えるわけではないことを，接触相互作用 $V=g\\,\\delta(x_1-x_2)$ の期待値が $S$ と $A$ で異なることから一般的に論ぜよ．\n\\item $|\\alpha\\rangle=|0\\rangle$，$|\\beta\\rangle=|1\\rangle$ のとき，$V=g\\,\\delta(x_1-x_2)$ による1次のエネルギー shift $\\Delta E_D,\\Delta E_S,\\Delta E_A$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $D_D=2(n+1)b^2$，$D_S=(n+1)b^2$，$D_A=3(n+1)b^2$，$D_A/D_S=3$．　(2) 証明（解説参照）．$\\langle V\\rangle_S=2\\langle V\\rangle_D$，$\\langle V\\rangle_A=0$．　(3) $\\Delta E_D=\\dfrac{g}{2\\sqrt{2\\pi}\\,b}$，$\\Delta E_S=\\dfrac{g}{\\sqrt{2\\pi}\\,b}$，$\\Delta E_A=0$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "一般に $\\hat x_1^2,\\hat x_2^2$ の期待値はどの状態でも $\\langle\\alpha|x^2|\\alpha\\rangle+\\langle\\beta|x^2|\\beta\\rangle$．交差項 $-2\\langle x_1x_2\\rangle$ は $D$ で $-2\\langle x\\rangle_\\alpha\\langle x\\rangle_\\beta$，$S/A$ ではこれに交換項 $\\mp2|\\langle\\alpha|x|\\beta\\rangle|^2$ が加わる．したがって\n\\[ D_{S}=D_D-2|x_{\\alpha\\beta}|^2,\\qquad D_A=D_D+2|x_{\\alpha\\beta}|^2 .\\]\n(1) $x=\\frac{b}{\\sqrt2}(a+a^\\dagger)$ より $\\langle n|x^2|n\\rangle=b^2(n+\\tfrac12)$，$\\langle n|x|n\\rangle=0$，$\\langle n|x|n+1\\rangle=b\\sqrt{(n+1)/2}$．よって\n\\[ D_D=b^2\\left(n+\\tfrac12+n+\\tfrac32\\right)=2(n+1)b^2,\\quad 2|x_{\\alpha\\beta}|^2=(n+1)b^2, \\]\n\\[ D_S=(n+1)b^2,\\qquad D_A=3(n+1)b^2,\\qquad D_A/D_S=3 .\\]\n(2) $x$ は $|n\\rangle$ を $|n\\pm1\\rangle$ にしかつながないので，$|n-n'|\\ge2$ なら $x_{\\alpha\\beta}=0$．したがって交換項は消え，$D_S=D_D=D_A$．これは2乗距離という「2次モーメント」に交換項が現れないだけである．相対座標の分布そのものは異なる：$\\Psi_A(x_1,x_2)$ は $x_1=x_2$ で必ず0になるため $\\langle\\delta(x_1-x_2)\\rangle_A=0$．一方 $\\Psi_S(x,x)=\\sqrt2\\,\\alpha(x)\\beta(x)$ より $\\langle\\delta(x_1-x_2)\\rangle_S=2\\int|\\alpha|^2|\\beta|^2dx=2\\langle\\delta\\rangle_D$．（実波動関数のとき．）したがって短距離相互作用には常に交換効果が現れる．\\\\\n(3) $\\psi_0=(\\pi b^2)^{-1/4}e^{-x^2/2b^2}$，$\\psi_1=\\sqrt2\\,(x/b)\\psi_0$ より\n\\[ I=\\int\\psi_0^2\\psi_1^2dx=\\frac{2}{\\sqrt\\pi\\,b^3}\\int x^2e^{-2x^2/b^2}dx=\\frac{2}{\\sqrt\\pi\\,b^3}\\cdot\\frac{\\sqrt\\pi}{4}\\frac{b^3}{2\\sqrt2}=\\frac{1}{2\\sqrt{2\\pi}\\,b}. \\]\nよって $\\Delta E_D=gI=\\dfrac{g}{2\\sqrt{2\\pi}b}$，$\\Delta E_S=2gI=\\dfrac{g}{\\sqrt{2\\pi}b}$，$\\Delta E_A=0$．"
+   }
+  ],
+  "idea": {
+   "tex": "交換項は |<α|x|β>|^2 で決まり，調和振動子では隣接準位のみが寄与する．2次モーメントに交換効果が見えなくても，接触相互作用では反対称状態が必ず0となる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "同種粒子",
+   "交換相互作用",
+   "調和振動子",
+   "対称化",
+   "接触相互作用"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-07-040",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-47",
+  "level": 2,
+  "minutes": 25,
+  "theme": "箱の中の2電子：交換による同じ側の確率",
+  "topic": "箱の中の2電子：交換による同じ側の確率",
+  "statement": {
+   "tex": "幅 $L$ の1次元無限井戸 $0\\le x\\le L$ に2個の電子が入っている．電子間相互作用は無視し，1電子状態は $\\psi_n(x)=\\sqrt{2/L}\\sin(n\\pi x/L)$ とする．\n\\begin{enumerate}\n\\item 全スピン $S=1$（スピン3重項）の状態のうち最低エネルギーのものについて，空間波動関数とエネルギーを書け．\n\\item (1) の状態で，2電子が井戸の同じ半分（ともに $x<L/2$ またはともに $x>L/2$）に見いだされる確率 $P_T$ を求めよ．\n\\item 同じ軌道 $\\psi_1,\\psi_2$ を用いたスピン1重項状態での同じ確率 $P_S$ を求め，$P_S+P_T$ と $P_S-P_T$ の値を答えよ．相互作用がないのに $P_T\\ne P_S$ となる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Psi_T=\\frac1{\\sqrt2}[\\psi_1(x_1)\\psi_2(x_2)-\\psi_2(x_1)\\psi_1(x_2)]$，$E=\\dfrac{5\\pi^2\\hbar^2}{2mL^2}$　(2) $P_T=\\dfrac12-\\dfrac{32}{9\\pi^2}\\approx0.140$　(3) $P_S=\\dfrac12+\\dfrac{32}{9\\pi^2}\\approx0.860$，$P_S+P_T=1$，$P_S-P_T=\\dfrac{64}{9\\pi^2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 3重項はスピン部分が対称なので空間部分は反対称．同じ軌道は使えないから最低は $\\psi_1,\\psi_2$ の反対称化で，$E=\\frac{\\pi^2\\hbar^2}{2mL^2}(1+4)=\\frac{5\\pi^2\\hbar^2}{2mL^2}$．\n(2) 区間 $I=[0,L/2]$ について $A_{ij}=\\int_I\\psi_i\\psi_j\\,dx$ とおく．$A_{11}=A_{22}=\\frac12$（対称性），\n\\[ A_{12}=\\frac2L\\int_0^{L/2}\\sin\\frac{\\pi x}L\\sin\\frac{2\\pi x}L\\,dx=\\frac{4}{3\\pi}. \\]\n$\\Psi_\\pm=\\frac1{\\sqrt2}(\\psi_1\\psi_2\\pm\\psi_2\\psi_1)$ に対して，両方が $I$ にある確率は\n\\[ P_\\pm(I,I)=\\frac12\\left(2A_{11}A_{22}\\pm2A_{12}^2\\right)=\\frac14\\pm\\frac{16}{9\\pi^2}. \\]\n右半分についても同じ値（$A_{12}$ は右半分では $-4/(3\\pi)$ だが2乗で効く）．よって\n\\[ P_T=2\\left(\\frac14-\\frac{16}{9\\pi^2}\\right)=\\frac12-\\frac{32}{9\\pi^2}\\approx0.140. \\]\n(3) $P_S=\\frac12+\\frac{32}{9\\pi^2}\\approx0.860$．$P_S+P_T=1$，$P_S-P_T=\\frac{64}{9\\pi^2}\\approx0.720$．区別できる粒子なら $1/2$ のはずが，反対称な空間波動関数は $x_1=x_2$ 付近で消える（交換孔）ため3重項では2電子が離れやすく，対称な1重項では集まりやすい．これは力ではなく量子統計（交換対称性）の効果である．"
+   }
+  ],
+  "idea": {
+   "tex": "反対称化による交換項 A12^2 が，相互作用なしでも空間相関（交換孔）を生み，スピン状態で同じ側にいる確率が大きく変わる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "同種粒子",
+   "交換対称性",
+   "スピン3重項",
+   "無限井戸"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-07-041",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-47",
+  "level": 2,
+  "minutes": 30,
+  "theme": "一重項・三重項の空間相関と交換効果",
+  "topic": "一重項・三重項の空間相関と交換効果",
+  "statement": {
+   "tex": "区間 $0<x<L$ の1次元無限井戸に2個の電子があり，1個は1粒子準位 $n=1$，もう1個は $n=2$ にある（電子間相互作用は無視）．$\\phi_n(x)=\\sqrt{2/L}\\sin(n\\pi x/L)$ とする．\n\\begin{enumerate}\\item 全スピン $S=0$ と $S=1$ の場合の空間波動関数 $\\Psi_\\pm(x_1,x_2)$ を書き，それぞれ両電子が左半分 $0<x<L/2$ に見出される確率を求めよ．\n\\item $\\langle(x_1-x_2)^2\\rangle$ の一重項と三重項の差を $X_{12}=\\int\\phi_1x\\phi_2\\,dx$ で表し，その値を $L^2$ 単位で求めよ．\n\\item 電子間に弱い接触相互作用 $U=g\\,\\delta(x_1-x_2)$ を加えたとき，一重項と三重項の1次のエネルギー補正を求めよ．\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Psi_\\pm=\\frac1{\\sqrt2}[\\phi_1(x_1)\\phi_2(x_2)\\pm\\phi_2(x_1)\\phi_1(x_2)]$（$+$ が $S=0$）；$P_\\pm=\\frac14\\pm\\frac{16}{9\\pi^2}$（$\\approx0.430$，$0.070$）．\n(2) $\\langle\\cdot\\rangle_{S=0}-\\langle\\cdot\\rangle_{S=1}=-4X_{12}^2=-\\dfrac{1024}{81\\pi^4}L^2\\approx-0.130L^2$．\n(3) 一重項 $2g/L$，三重項 $0$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 電子の全波動関数は反対称．$S=0$ のスピン関数は反対称なので空間は対称 $\\Psi_+$，$S=1$ は空間反対称 $\\Psi_-$．\n\\[ P_\\pm=\\iint_{[0,L/2]^2}|\\Psi_\\pm|^2=\\frac12\\left[2a_1a_2\\pm2b^2\\right]=a_1a_2\\pm b^2, \\]\n$a_n=\\int_0^{L/2}\\phi_n^2dx=\\frac12$，$b=\\int_0^{L/2}\\phi_1\\phi_2dx=\\frac2L\\int_0^{L/2}\\sin\\frac{\\pi x}L\\sin\\frac{2\\pi x}Ldx=\\frac{4}{3\\pi}$．よって $P_\\pm=\\frac14\\pm\\frac{16}{9\\pi^2}$．一重項は同じ側に集まりやすく，三重項は避け合う（交換孔）．\n(2) $\\langle(x_1-x_2)^2\\rangle_\\pm=\\langle x^2\\rangle_1+\\langle x^2\\rangle_2-2\\langle x\\rangle_1\\langle x\\rangle_2\\mp2X_{12}^2$．差は $-4X_{12}^2$．\n$X_{12}=\\frac2L\\int_0^Lx\\sin\\frac{\\pi x}L\\sin\\frac{2\\pi x}Ldx=-\\frac{16L}{9\\pi^2}$．よって差 $=-4\\cdot\\frac{256}{81\\pi^4}L^2=-\\frac{1024}{81\\pi^4}L^2\\approx-0.130L^2$．（相互作用がなくてもフェルミ統計だけで平均距離が変わる．）\n(3) $\\Delta E_\\pm=g\\int_0^L|\\Psi_\\pm(x,x)|^2dx$．$\\Psi_-(x,x)=0$ なので三重項は0．$\\Psi_+(x,x)=\\sqrt2\\phi_1\\phi_2$ より $\\Delta E_+=2g\\int_0^L\\phi_1^2\\phi_2^2dx=2g\\cdot\\frac4{L^2}\\cdot\\frac L4=\\frac{2g}{L}$．接触型の斥力では三重項が低い（フントの規則の1次元版）．"
+   }
+  ],
+  "idea": {
+   "tex": "スピン状態が空間波動関数の対称性を決め，相互作用がなくても同じ側に見出される確率や平均距離が交換積分だけ変わる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "同種粒子",
+   "パウリ原理",
+   "交換相互作用",
+   "一重項",
+   "三重項"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "QM-07-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -1410,6 +1827,215 @@
   }
  },
  {
+  "id": "QM-07-042",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-47",
+  "level": 3,
+  "minutes": 30,
+  "theme": "D₂とH₂の回転線の強度交替",
+  "topic": "D₂とH₂の回転線の強度交替",
+  "statement": {
+   "tex": "等核2原子分子の回転状態 $J$（エネルギー $J(J+1)k_B\\Theta_R$）と，核スピン $I$ の核2個からなる核スピン状態を考える．\n\\begin{enumerate}\n\\item 核スピン $I$ の2核の核スピン状態のうち，交換について対称なもの・反対称なものの数を $I$ で表せ．\n\\item 重水素分子 D$_2$（核はボース粒子，$I=1$）では，偶数 $J$ と奇数 $J$ のどちらにどの核スピン状態が組み合わされるか．回転ラマン線（$\\Delta J=\\pm2$）の強度の交替比（偶数 $J$ 系列：奇数 $J$ 系列）を求めよ．\n\\item 水素分子 H$_2$（$I=1/2$，$\\Theta_R=85.3\\,\\mathrm{K}$）が温度 $50\\,\\mathrm{K}$ で（オルト・パラ変換が起こるとして）完全に熱平衡にあるとき，$J=1$ と $J=0$ の分子数の比を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 対称 $(2I+1)(I+1)$，反対称 $(2I+1)I$．　(2) D$_2$：偶数 $J$ に対称（6状態），奇数 $J$ に反対称（3状態），強度比 $2:1$（偶数 $J$ 系列が強い）．　(3) $N_1/N_0=9e^{-2\\Theta_R/T}\\approx0.30$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 2核の核スピン状態は全部で $(2I+1)^2$．両方が同じ $m$ の $2I+1$ 個は対称，異なる $m$ の組 $\\frac{(2I+1)2I}{2}$ 組からは対称・反対称が1つずつ．\n\\[ N_{\\rm S}=(2I+1)+(2I+1)I=(2I+1)(I+1),\\qquad N_{\\rm A}=(2I+1)I. \\]\n(2) 2核の交換は，回転波動関数に $(-1)^J$ をかけ，核スピン状態に $\\pm1$ をかける．ボース粒子では全体が対称でなければならないので，偶数 $J$ には対称核スピン（$N_{\\rm S}=3\\cdot2=6$），奇数 $J$ には反対称核スピン（$N_{\\rm A}=3\\cdot1=3$）が組む．ラマン遷移 $\\Delta J=\\pm2$ は $J$ の偶奇を保つので，各線の強度は始状態の核スピン重みに比例し，隣り合う線の強度比は $6:3=2:1$（偶数 $J$ 系列が強い）．\n（参考：H$_2$ はフェルミ粒子で $I=1/2$ なので，偶数 $J$ に反対称1状態，奇数 $J$ に対称3状態が組み，比は $1:3$ で奇数側が強い．）\n(3) H$_2$ で $J=0$ の重みは $1\\times1$，$J=1$ の重みは $3\\times(2J+1)=9$．\n\\[ \\frac{N_1}{N_0}=9e^{-2\\Theta_R/T}=9e^{-170.6/50}=9e^{-3.412}\\approx0.30. \\]\n実際には核スピンの反転が極めて遅いので，室温で用意した水素を冷却しても比は $3:1$ 程度に凍結されたまま残る．"
+   }
+  ],
+  "idea": {
+   "tex": "交換対称性により核スピン状態と回転状態の偶奇が結びつき，核スピン縮退度の比が回転スペクトルの強度交替比になる．ボース核とフェルミ核で強い系列が入れ替わる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "同種粒子",
+   "核スピン",
+   "オルト・パラ水素",
+   "回転ラマン散乱",
+   "強度交替"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-07-043",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-47",
+  "level": 3,
+  "minutes": 30,
+  "theme": "接触相互作用からの交換結合と三角格子",
+  "topic": "接触相互作用からの交換結合と三角格子",
+  "statement": {
+   "tex": "幅 $L$ の1次元無限井戸 $0<x<L$ に2個の電子がある．1粒子固有関数 $\\psi_n(x)=\\sqrt{2/L}\\sin(n\\pi x/L)$ のうち $n=1,2$ を1個ずつ占める状態（空間部分の対称・反対称とスピン部分の組合せ，計4状態）を考える．電子間には短距離の斥力 $V=g\\,\\delta(x_1-x_2)$ ($g>0$) がはたらくとする．\n\\begin{enumerate}\n\\item 1次摂動で4状態のエネルギー shift を求めよ．スピン三重項と一重項のどちらが低いか．\n\\item この4状態の分裂を有効ハミルトニアン $H_{\\rm eff}=E_0-\\dfrac{J}{\\hbar^2}\\boldsymbol S_1\\cdot\\boldsymbol S_2$ で表すとき，$E_0$ と $J$ を $g,L$ で表せ．\n\\item 同じ型の結合をもつスピン $1/2$ が3個，正三角形の頂点にあるとする：$H=-\\dfrac{J}{\\hbar^2}(\\boldsymbol S_1\\cdot\\boldsymbol S_2+\\boldsymbol S_2\\cdot\\boldsymbol S_3+\\boldsymbol S_3\\cdot\\boldsymbol S_1)$．全固有値と縮退度を求めよ．また $J<0$ のときの基底状態の縮退度を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 三重項（空間反対称）：$0$（3重），一重項（空間対称）：$2g/L$．三重項が低い．　(2) $E_0=g/(2L)$，$J=2g/L$（強磁性的）．　(3) $S=3/2$：$-\\tfrac34J$（4重），$S=1/2$：$+\\tfrac34J$（4重）．$J<0$ の基底状態は4重縮退．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 空間反対称の波動関数は $x_1=x_2$ で0なので $\\langle V\\rangle=0$．これはスピン三重項と組む．空間対称 $\\Phi_S=\\frac{1}{\\sqrt2}(\\psi_1(x_1)\\psi_2(x_2)+\\psi_2(x_1)\\psi_1(x_2))$ では $\\Phi_S(x,x)=\\sqrt2\\psi_1\\psi_2$ より\n\\[ \\langle V\\rangle_S=2g\\int_0^L\\psi_1^2\\psi_2^2dx=2g\\cdot\\frac{4}{L^2}\\int_0^L\\sin^2\\frac{\\pi x}{L}\\sin^2\\frac{2\\pi x}{L}dx=2g\\cdot\\frac{4}{L^2}\\cdot\\frac L4=\\frac{2g}{L}. \\]\nこれはスピン一重項と組む．よって三重項が低い（直接積分と交換積分が等しく，反対称で完全に相殺する）．\\\\\n(2) $\\boldsymbol S_1\\cdot\\boldsymbol S_2/\\hbar^2$ は三重項で $1/4$，一重項で $-3/4$．$E_0-J/4=0$，$E_0+3J/4=2g/L$ より $J=2g/L$，$E_0=g/(2L)$．$J>0$ なので強磁性的．\\\\\n(3) $\\sum_{i<j}\\boldsymbol S_i\\cdot\\boldsymbol S_j=\\frac12\\left(\\boldsymbol S^2-\\sum_i\\boldsymbol S_i^2\\right)=\\frac{\\hbar^2}{2}\\left(S(S+1)-\\frac94\\right)$．$1/2\\otimes1/2\\otimes1/2=3/2\\oplus1/2\\oplus1/2$．\n\\[ S=\\tfrac32:\\ E=-\\tfrac J2\\left(\\tfrac{15}{4}-\\tfrac94\\right)=-\\tfrac34J\\ (4\\text{重}),\\qquad S=\\tfrac12:\\ E=-\\tfrac J2\\left(\\tfrac34-\\tfrac94\\right)=+\\tfrac34J\\ (2\\times2=4\\text{重}). \\]\n$J<0$（反強磁性）では $S=1/2$ の2つの二重項が基底状態で4重縮退する．三角形では3本の結合すべてを同時に反平行にできない（幾何学的フラストレーション）ことの反映である．"
+   }
+  ],
+  "idea": {
+   "tex": "接触相互作用では直接積分と交換積分が等しく，空間反対称状態でクーロン型エネルギーが完全に消えることから Heisenberg 結合が導かれる．三角形では反強磁性がフラストレートする．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $E_0$：g/(2L) ; $J$：2g/L\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "交換相互作用",
+   "Heisenbergモデル",
+   "スピン",
+   "フラストレーション",
+   "摂動論"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-07-044",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-47",
+  "level": 3,
+  "minutes": 35,
+  "theme": "調和振動子中の2フェルミオンと接触相互作用",
+  "topic": "調和振動子中の2フェルミオンと接触相互作用",
+  "statement": {
+   "tex": "1次元調和ポテンシャル $\\frac12m\\omega^2x^2$ の中に，同種のスピン $1/2$ フェルミオン2個がある．$\\ell=\\sqrt{\\hbar/(m\\omega)}$ とし，粒子間に弱い接触相互作用 $V=g\\,\\delta(x_1-x_2)$（$g>0$）を加える．\n\\begin{enumerate}\n\\item $V$ が無いときの基底準位と第1励起準位のエネルギー・縮退度，およびそれぞれの状態の空間部分とスピン部分の対称性を述べよ．\n\\item $V$ による基底準位の1次のずれ $\\Delta E_0$ を求めよ．\n\\item 第1励起準位が1次摂動でどう分裂するかを答え，一重項のずれが $\\Delta E_0$ と等しくなることを示せ．スピン三重項がずれない理由も述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 基底：$\\hbar\\omega$，縮退なし（空間対称×一重項）；第1励起：$2\\hbar\\omega$，4重（空間対称×一重項 1，空間反対称×三重項 3）\n(2) $\\Delta E_0=\\dfrac{g}{\\sqrt{2\\pi}\\,\\ell}$\n(3) 一重項が $\\dfrac{g}{\\sqrt{2\\pi}\\,\\ell}$ 上がり，三重項（3重）は 0．三重項は空間反対称で $x_1=x_2$ で波動関数が0だから"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "1粒子固有関数 $\\psi_0=(\\pi\\ell^2)^{-1/4}e^{-x^2/2\\ell^2}$，$\\psi_1=\\sqrt2\\frac x\\ell\\psi_0$，エネルギー $(n+\\frac12)\\hbar\\omega$．\n\n(1) 全波動関数は反対称なので，空間対称×スピン一重項，または空間反対称×スピン三重項．基底は $\\psi_0\\psi_0$（空間対称）×一重項でエネルギー $\\hbar\\omega$，縮退なし．第1励起は $(0,1)$ で $2\\hbar\\omega$，空間対称 $\\frac1{\\sqrt2}(\\psi_0\\psi_1+\\psi_1\\psi_0)$×一重項，空間反対称 $\\frac1{\\sqrt2}(\\psi_0\\psi_1-\\psi_1\\psi_0)$×三重項の計4状態．\n\n(2) $\\Delta E_0=g\\int\\psi_0(x)^4dx=\\frac{g}{\\pi\\ell^2}\\int e^{-2x^2/\\ell^2}dx=\\frac{g}{\\pi\\ell^2}\\sqrt{\\frac{\\pi\\ell^2}{2}}=\\frac{g}{\\sqrt{2\\pi}\\ell}$．\n\n(3) $V$ はスピンに作用せず，空間対称・反対称を混ぜないので各状態の期待値を計算すればよい．空間反対称関数は $x_1=x_2$ で0なので三重項のずれは0（同じスピン状態のフェルミオンは同じ点に来られず，接触相互作用を感じない）．一重項は $x_1=x_2=x$ で $\\sqrt2\\psi_0\\psi_1$ なので\n\\[ \\Delta E_{\\rm S}=g\\int2\\psi_0^2\\psi_1^2dx=g\\int\\frac{4x^2}{\\ell^2}\\psi_0^4dx=\\frac{4g}{\\pi\\ell^4}\\int x^2e^{-2x^2/\\ell^2}dx. \\]\nここで $\\int x^2e^{-2x^2/\\ell^2}dx=\\frac{\\sqrt\\pi}{2}\\left(\\frac{\\ell^2}2\\right)^{3/2}=\\frac{\\sqrt{\\pi}\\ell^3}{4\\sqrt2}$ より\n\\[ \\Delta E_{\\rm S}=\\frac{4g}{\\pi\\ell^4}\\cdot\\frac{\\sqrt\\pi\\ell^3}{4\\sqrt2}=\\frac{g}{\\sqrt{2\\pi}\\ell}=\\Delta E_0. \\]\nよって第1励起準位は一重項（$+g/\\sqrt{2\\pi}\\ell$）と三重項（ずれ0）に分裂し，交換分裂の大きさは基底準位のずれと偶然等しい．（重心座標 $X$ と相対座標 $x_r=x_1-x_2$ に分離すると，接触相互作用は相対運動の基底関数にのみ効き，その振幅は重心の励起状態に依らないことの反映．）"
+   }
+  ],
+  "idea": {
+   "tex": "接触相互作用は空間対称（スピン一重項）状態だけに効き，重心と相対運動の分離により励起一重項のずれが基底と等しくなる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "同種粒子",
+   "フェルミオン",
+   "交換相互作用",
+   "摂動論",
+   "調和振動子",
+   "スピン一重項"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-07-045",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-47",
+  "level": 3,
+  "minutes": 30,
+  "theme": "交換孔と相互作用する2電子振動子",
+  "topic": "交換孔と相互作用する2電子振動子",
+  "statement": {
+   "tex": "角振動数 $\\omega$ の1次元調和ポテンシャル中の電子2個（質量 $m$）を考える．\n\\begin{enumerate}\n\\item 相互作用がないとき，最低のスピン一重項状態と最低のスピン三重項状態の空間波動関数を書き，それぞれで $\\langle(x_1-x_2)^2\\rangle$ を求めよ．\n\\item 電子間に $U=\\frac12\\kappa(x_1-x_2)^2$ の相互作用を加える．重心座標と相対座標に分離し，一重項と三重項の最低エネルギーの差を厳密に求めよ．\n\\item (2) の結果を $\\kappa$ について1次まで展開し，(1) の結果を使った1次摂動論と一致することを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 一重項 $\\psi_0(x_1)\\psi_0(x_2)$：$\\hbar/m\\omega$．三重項 $\\frac{1}{\\sqrt2}[\\psi_0(x_1)\\psi_1(x_2)-\\psi_1(x_1)\\psi_0(x_2)]$：$3\\hbar/m\\omega$．\n(2) $\\Delta E=\\hbar\\sqrt{\\omega^2+2\\kappa/m}$．\n(3) $\\Delta E\\approx\\hbar\\omega+\\hbar\\kappa/m\\omega$，摂動論でも $\\frac\\kappa2(3-1)\\frac{\\hbar}{m\\omega}$ だけ増加．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 一重項はスピン反対称なので空間対称：$\\psi_0(x_1)\\psi_0(x_2)$．$\\langle x_1x_2\\rangle=0$，$\\langle x_i^2\\rangle=\\frac{\\hbar}{2m\\omega}$ より $\\langle(x_1-x_2)^2\\rangle=\\frac{\\hbar}{m\\omega}$．\n三重項は空間反対称：$\\frac{1}{\\sqrt2}[\\psi_0\\psi_1-\\psi_1\\psi_0]$．$\\langle x_1^2+x_2^2\\rangle=(\\frac12+\\frac32)\\frac{\\hbar}{m\\omega}$，交換項 $\\langle x_1x_2\\rangle=-|\\langle0|x|1\\rangle|^2=-\\frac{\\hbar}{2m\\omega}$．よって $\\langle(x_1-x_2)^2\\rangle=2\\frac{\\hbar}{m\\omega}+\\frac{\\hbar}{m\\omega}=\\frac{3\\hbar}{m\\omega}$．反対称化で電子が互いを避ける「交換孔」が生じる．\n(2) $X=(x_1+x_2)/2$，$r=x_1-x_2$ とすると $x_1^2+x_2^2=2X^2+r^2/2$．\n\\[ H=\\frac{P^2}{4m}+m\\omega^2X^2+\\frac{p_r^2}{m}+\\frac14m\\omega^2r^2+\\frac12\\kappa r^2 . \\]\n重心は質量 $2m$，角振動数 $\\omega$．相対運動は換算質量 $m/2$ で $\\frac12\\cdot\\frac m2\\omega_r^2=\\frac14m\\omega^2+\\frac12\\kappa$，すなわち $\\omega_r=\\sqrt{\\omega^2+2\\kappa/m}$．入れ替え $r\\to-r$ に対し相対運動の量子数 $n_r$ が偶なら空間対称（一重項），奇なら反対称（三重項）．最低は $n_r=0$ と $n_r=1$ で，差は $\\hbar\\omega_r=\\hbar\\sqrt{\\omega^2+2\\kappa/m}$．\n(3) 展開すると $\\hbar\\omega+\\frac{\\hbar\\kappa}{m\\omega}+O(\\kappa^2)$．1次摂動では $\\langle U\\rangle$ の差 $\\frac\\kappa2\\left(\\frac{3\\hbar}{m\\omega}-\\frac{\\hbar}{m\\omega}\\right)=\\frac{\\hbar\\kappa}{m\\omega}$ で一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "同種粒子の反対称化による交換孔が相互作用エネルギーを変え，2次形式の相互作用では一重項・三重項分裂が厳密に求まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "同種粒子",
+   "交換相互作用",
+   "一重項",
+   "三重項",
+   "重心分離"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "QM-07-012",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -1610,6 +2236,59 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-07-046",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-47",
+  "level": 4,
+  "minutes": 40,
+  "theme": "衝突模型からの共鳴蛍光マスター方程式",
+  "topic": "衝突模型からの共鳴蛍光マスター方程式",
+  "statement": {
+   "tex": "2準位原子（$|g\\rangle,|e\\rangle$，$\\sigma_-=|g\\rangle\\langle e|$，$\\sigma_+=\\sigma_-^\\dagger$）が光子場の1モード（消滅演算子 $a$）と $H=\\hbar\\Omega(\\sigma_-a^\\dagger+\\sigma_+a)$ で相互作用する．次の手順を時間 $\\tau$ ごとに繰り返す：(i) 光子場をコヒーレント状態 $|\\alpha\\rangle$（$\\alpha$ は実数）に用意する，(ii) 時間 $\\tau$ だけ $H$ で発展させる，(iii) 光子場について部分トレースをとる．\n\\begin{enumerate}\n\\item $\\delta\\equiv\\Omega^2\\tau$ と $\\Omega_d\\equiv2\\Omega\\alpha$ を一定に保って $\\tau\\to0$ とすると，原子の密度行列が\n\\[ \\dot\\rho=-\\frac{i\\Omega_d}{2}[\\sigma_x,\\rho]+\\delta\\Bigl(\\sigma_-\\rho\\sigma_+-\\frac12\\{\\sigma_+\\sigma_-,\\rho\\}\\Bigr) \\]\nに従うことを示せ．\n\\item 定常状態の $\\rho_{ee}$ と $\\rho_{ge}$ を求めよ．\n\\item 駆動をどれだけ強くしても $\\rho_{ee}<1/2$ であることを示せ．$\\alpha=0$ ではどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $\\rho_{ee}=\\dfrac{\\Omega_d^2}{\\delta^2+2\\Omega_d^2}$，$\\rho_{ge}=\\dfrac{i\\Omega_d\\delta}{\\delta^2+2\\Omega_d^2}$．　(3) $\\rho_{ee}=\\frac12\\cdot\\frac{2\\Omega_d^2}{\\delta^2+2\\Omega_d^2}<\\frac12$；$\\alpha=0$ では $\\rho\\to|g\\rangle\\langle g|$（純粋な自然放出）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $U=1-\\frac{i\\tau}\\hbar H-\\frac{\\tau^2}{2\\hbar^2}H^2+O(\\tau^3\\Omega^3)$．$P=|\\alpha\\rangle\\langle\\alpha|$ として $\\rho'={\\rm tr}_{\\rm ph}[U(\\rho\\otimes P)U^\\dagger]$．\n1次：${\\rm tr}_{\\rm ph}[H(\\rho\\otimes P)]/\\hbar=\\Omega(\\sigma_-\\langle a^\\dagger\\rangle+\\sigma_+\\langle a\\rangle)\\rho=\\Omega\\alpha\\sigma_x\\rho$ より $-i\\tau\\Omega\\alpha[\\sigma_x,\\rho]=-i\\tau\\frac{\\Omega_d}2[\\sigma_x,\\rho]$．\n2次：$\\tau^2\\Omega^2$ に，光子場の2次の期待値 $\\langle aa^\\dagger\\rangle=1+\\alpha^2$，$\\langle a^\\dagger a\\rangle=\\langle a^2\\rangle=\\alpha^2$ を掛けた項が並ぶ．$\\alpha^2$ を含む項は $\\tau^2\\Omega^2\\alpha^2=\\tau^2\\Omega_d^2/4$ で，$\\tau$ で割っても $\\tau\\to0$ で消える．残るのは $\\langle aa^\\dagger\\rangle$ の「1」からの項で，$\\sigma_-a^\\dagger$ が光子を放出する過程に対応し\n\\[ \\tau^2\\Omega^2\\Bigl(\\sigma_-\\rho\\sigma_+-\\frac12\\{\\sigma_+\\sigma_-,\\rho\\}\\Bigr). \\]\n3次以上は $\\tau^3\\Omega^3=\\delta^{3/2}\\tau^{3/2}$ などで，$\\tau$ で割っても消える．したがって $(\\rho'-\\rho)/\\tau$ の極限が与式（$\\tau\\Omega^2=\\delta$）．\n(2) 成分で書くと（$\\rho_{gg}=1-\\rho_{ee}$）\n\\[ \\dot\\rho_{ee}=-\\delta\\rho_{ee}-\\frac{i\\Omega_d}2(\\rho_{ge}-\\rho_{eg}),\\qquad\\dot\\rho_{ge}=-\\frac\\delta2\\rho_{ge}-\\frac{i\\Omega_d}2(\\rho_{ee}-\\rho_{gg}). \\]\n定常で $\\rho_{ge}=-\\frac{i\\Omega_d}{\\delta}(2\\rho_{ee}-1)$，これは純虚数で $\\rho_{ge}-\\rho_{eg}=2\\rho_{ge}$．第1式に代入して $\\delta\\rho_{ee}=-i\\Omega_d\\rho_{ge}=-\\frac{\\Omega_d^2}{\\delta}(2\\rho_{ee}-1)$，よって\n\\[ \\rho_{ee}=\\frac{\\Omega_d^2}{\\delta^2+2\\Omega_d^2},\\qquad\\rho_{ge}=\\frac{-i\\Omega_d}{\\delta}\\Bigl(\\frac{2\\Omega_d^2}{\\delta^2+2\\Omega_d^2}-1\\Bigr)=\\frac{i\\Omega_d\\delta}{\\delta^2+2\\Omega_d^2}. \\]\n(3) $\\rho_{ee}=\\frac12\\cdot\\frac{2\\Omega_d^2}{\\delta^2+2\\Omega_d^2}<\\frac12$．$\\Omega_d\\to\\infty$ で $1/2$ に近づき $\\rho_{ge}\\to0$（飽和）．コヒーレントな駆動と自然放出だけでは反転分布は作れない．$\\alpha=0$ なら $\\Omega_d=0$ で $\\rho_{ee}\\to0$，原子は基底状態に緩和する（純粋な自然放出，寿命 $1/\\delta$）．"
+   }
+  ],
+  "idea": {
+   "tex": "光子場を毎回コヒーレント状態で入れ替える衝突模型では，1次の項が古典的駆動，2次の項が自然放出を与え，連続極限で共鳴蛍光のリンドブラッド方程式が導かれる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "リンドブラッド方程式",
+   "衝突模型",
+   "共鳴蛍光",
+   "自然放出",
+   "飽和",
+   "開放量子系"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
    "origin": "derived",
    "rights": "unverified"
   },

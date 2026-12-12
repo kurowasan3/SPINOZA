@@ -465,6 +465,110 @@
   }
  },
  {
+  "id": "BP-03-016",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-107",
+  "level": 2,
+  "minutes": 25,
+  "theme": "トレッドミルするフィラメントの消滅確率と寿命",
+  "topic": "トレッドミルするフィラメントの消滅確率と寿命",
+  "statement": {
+   "tex": "アクチンフィラメントの長さ $\\ell$（サブユニット数）が，プラス端での付加（速度 $a$）とマイナス端からの解離（速度 $b$）で1ずつ変わる．最後のサブユニットが外れて $\\ell=0$ になるとフィラメントは消滅し，二度と戻らない．時刻 0 での長さを $\\ell_0$ とする．\n\\begin{enumerate}\n\\item $a<b$ のとき，消滅までの平均時間 $T(\\ell_0)$ を求めよ．\n\\item $a>b$ のとき，いずれ消滅する確率 $\\pi(\\ell_0)$ を求めよ．消滅しなかったフィラメントの長い時間での長さの平均と分散の時間依存性を述べよ．\n\\item $a=1.2$ s$^{-1}$，$b=1.0$ s$^{-1}$，$\\ell_0=5$ のとき消滅確率を，また $a=0.8$ s$^{-1}$，$b=1.0$ s$^{-1}$，$\\ell_0=5$ のとき平均寿命を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T(\\ell_0)=\\dfrac{\\ell_0}{b-a}$．\n(2) $\\pi(\\ell_0)=(b/a)^{\\ell_0}$．生き残ったものは $\\langle\\ell\\rangle\\simeq(a-b)t$，${\\rm Var}\\simeq(a+b)t$．\n(3) 消滅確率 $(5/6)^5\\approx0.40$，平均寿命 25 s．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 次の事象までの平均時間は $1/(a+b)$ で，確率 $a/(a+b)$ で $\\ell+1$，$b/(a+b)$ で $\\ell-1$ へ移る．よって\n\\[ (a+b)T(\\ell)=1+aT(\\ell+1)+bT(\\ell-1),\\qquad T(0)=0 . \\]\n$T(\\ell)=c\\ell$ を代入すると $(a+b)c\\ell=1+ac(\\ell+1)+bc(\\ell-1)$，$c(b-a)=1$．$\\ell\\to\\infty$ で発散が線形を超えない解を選んで $T=\\ell_0/(b-a)$（平均速度 $b-a$ で縮む）．\n\n(2) 消滅確率は $\\pi(\\ell)=\\frac{a}{a+b}\\pi(\\ell+1)+\\frac{b}{a+b}\\pi(\\ell-1)$，$\\pi(0)=1$，$\\pi(\\infty)=0$．$\\pi=\\lambda^\\ell$ とおくと $a\\lambda^2-(a+b)\\lambda+b=0$，$\\lambda=1$ または $b/a$．境界条件から $\\pi=(b/a)^{\\ell_0}$．生き残ったフィラメントは境界から離れていき，独立な2つのポアソン過程の差として $\\langle\\ell\\rangle\\simeq\\ell_0+(a-b)t$，${\\rm Var}(\\ell)\\simeq(a+b)t$．\n\n(3) $(1.0/1.2)^5=0.402$．平均寿命 $5/(1.0-0.8)=25$ s．"
+   }
+  ],
+  "idea": {
+   "tex": "端の付加・解離は1次元のランダムウォークで，吸収壁 ℓ=0 への到達（ギャンブラーの破産問題）として消滅確率 $(b/a)^{\\ell_0}$ と寿命 $\\ell_0/(b-a)$ が得られる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "トレッドミル",
+   "アクチン",
+   "マスター方程式",
+   "第一通過時間",
+   "ギャンブラーの破産"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-03-017",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-107",
+  "level": 2,
+  "minutes": 20,
+  "theme": "ランダムネスパラメータと律速段階の数",
+  "topic": "ランダムネスパラメータと律速段階の数",
+  "statement": {
+   "tex": "分子モーターが，$m$ 個の内部状態を順に不可逆に経て1歩（歩幅 $d$）進む．$i$ 番目の遷移の速度定数を $u_i$ とする（逆反応なし）．ランダムネスパラメータを\n\\[ r=\\lim_{t\\to\\infty}\\frac{\\langle x^2\\rangle-\\langle x\\rangle^2}{d\\langle x\\rangle} \\]\nで定義する．\n\\begin{enumerate}\n\\item 長時間でドリフト速度 $v$，拡散係数 $D$ のドリフト拡散になるとき，$r$ を $v,D,d$ で表せ．\n\\item 1歩の所要時間の平均と分散を用い（再生過程），$r=\\dfrac{\\sum_iu_i^{-2}}{\\left(\\sum_iu_i^{-1}\\right)^2}$ を導け．$r\\ge1/m$ を示し，等号条件を述べよ．測定された $r$ から何が言えるか．\n\\item $m=2$ で，第1段階が ATP 結合 $u_1=k_b[{\\rm ATP}]$，第2段階が一定の $u_2=k_c$ のとき，$r$ を [ATP] の関数として求め，最小値とそれを与える [ATP] を求めよ．この [ATP] が速度のミカエリス定数に等しいことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $r=\\dfrac{2D}{vd}$．\n(2) 証明（解説参照）．等号は全 $u_i$ が等しいとき．$1/r$ は律速的な状態数の下限を与える．\n(3) $r=\\dfrac{u_1^2+u_2^2}{(u_1+u_2)^2}$，最小値 $1/2$ を $[{\\rm ATP}]=k_c/k_b=K_M$ でとる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\langle x\\rangle=vt$，${\\rm Var}(x)=2Dt$ より $r=2Dt/(dvt)=2D/(vd)$．\n\n(2) 1歩の時間 $\\tau=\\sum_i\\tau_i$，$\\tau_i$ は独立な指数分布で平均 $1/u_i$，分散 $1/u_i^2$．再生過程の歩数 $n(t)$ は長時間で平均 $t/\\langle\\tau\\rangle$，分散 $t\\,{\\rm Var}(\\tau)/\\langle\\tau\\rangle^3$．$x=nd$ なので\n\\[ r=\\frac{d^2t{\\rm Var}(\\tau)/\\langle\\tau\\rangle^3}{d\\cdot dt/\\langle\\tau\\rangle}=\\frac{{\\rm Var}(\\tau)}{\\langle\\tau\\rangle^2}=\\frac{\\sum u_i^{-2}}{(\\sum u_i^{-1})^2}. \\]\nCauchy–Schwarz 不等式 $(\\sum_i1\\cdot u_i^{-1})^2\\le m\\sum u_i^{-2}$ より $r\\ge1/m$．等号はすべての $u_i$ が等しいとき．したがって $1/r\\le m$ であり，測定された $1/r$ は内部状態の数の下限を与える（例：$r\\approx1/2$ なら少なくとも2つの同程度の律速段階がある）．\n\n(3) $r=\\frac{u_1^{-2}+u_2^{-2}}{(u_1^{-1}+u_2^{-1})^2}=\\frac{u_1^2+u_2^2}{(u_1+u_2)^2}$．$s=u_1/u_2$ として $(1+s^2)/(1+s)^2$ は $s=1$ で最小値 $1/2$．すなわち $[{\\rm ATP}]=k_c/k_b$．速度は $v=\\frac{d}{1/u_1+1/u_2}=\\frac{dk_c[{\\rm ATP}]}{[{\\rm ATP}]+k_c/k_b}$ なので $K_M=k_c/k_b$ で，$r$ の最小は $K_M$ で起こる（低濃度・高濃度ではそれぞれ1段階だけが律速となり $r\\to1$）．"
+   }
+  ],
+  "idea": {
+   "tex": "1歩の待ち時間の変動係数が r であり，Cauchy–Schwarz により 1/r は律速段階数の下限を与える．2段階模型では r の最小がミカエリス定数で起こる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $r$：2D/(vd)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "分子モーター",
+   "ランダムネスパラメータ",
+   "再生過程",
+   "キネシン",
+   "ミカエリス・メンテン"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "BP-03-010",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -615,6 +719,112 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-03-018",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-107",
+  "level": 3,
+  "minutes": 30,
+  "theme": "動的不安定性：粗視化拡散と厳密分布の比較",
+  "topic": "動的不安定性：粗視化拡散と厳密分布の比較",
+  "statement": {
+   "tex": "微小管は伸長状態（速度 $v_+$）と短縮状態（速度 $v_-$）を確率的に行き来する．伸長→短縮（カタストロフ）の率を $f_{+-}$，短縮→伸長（レスキュー）の率を $f_{-+}$ とし，長さの拡散は無視する．長さ $x$ の確率密度 $p_\\pm(x,t)$ は\n\\[ \\partial_tp_+=-f_{+-}p_++f_{-+}p_--v_+\\partial_xp_+,\\qquad \\partial_tp_-=f_{+-}p_+-f_{-+}p_-+v_-\\partial_xp_- \\]\nに従う．\n\\begin{enumerate}\n\\item $p_\\pm\\propto e^{ikx+\\lambda t}$ とおき，$k\\to0$ で $\\lambda\\to0$ となる分枝を $\\lambda=-ivk-Dk^2+O(k^3)$ と展開して，ドリフト速度 $v$ と有効拡散係数 $D$ を求めよ．\n\\item $v<0$（有界相）とし，$x=0$ に反射壁（核形成中心）があるとする．定常分布が $p_\\pm\\propto e^{-\\Lambda x}$ となることを示し，平均長 $\\langle x\\rangle=1/\\Lambda$ を求めよ．\n\\item 粗視化したドリフト拡散方程式に反射壁を置いた場合の平均長は $D/|v|$ である．$\\Lambda D/|v|$ を求め，これが転移点 $v\\to0$ で 1 に近づくことを示せ．$v_+=2\\ \\mu$m/min，$v_-=20\\ \\mu$m/min，$f_{+-}=0.4$ min$^{-1}$，$f_{-+}=3$ min$^{-1}$ で両者を数値比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $v=\\dfrac{v_+f_{-+}-v_-f_{+-}}{f_{+-}+f_{-+}}$，$D=\\dfrac{f_{+-}f_{-+}(v_++v_-)^2}{(f_{+-}+f_{-+})^3}$．\n(2) $\\Lambda=\\dfrac{f_{+-}}{v_+}-\\dfrac{f_{-+}}{v_-}$，$\\langle x\\rangle=\\dfrac{v_+v_-}{v_-f_{+-}-v_+f_{-+}}$．\n(3) $\\Lambda\\dfrac{D}{|v|}=\\dfrac{f_{+-}f_{-+}(v_++v_-)^2}{v_+v_-(f_{+-}+f_{-+})^2}$．数値：$v=-0.588\\ \\mu$m/min，$D=14.8\\ \\mu$m$^2$/min，$D/|v|=25.1\\ \\mu$m，厳密値 $20.0\\ \\mu$m（比 1.26）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 代入すると $\\lambda$ は行列 $\\begin{pmatrix}-f_{+-}-ikv_+&f_{-+}\\\\f_{+-}&-f_{-+}+ikv_-\\end{pmatrix}$ の固有値．$F\\equiv f_{+-}+f_{-+}$ とし，特性方程式\n$\\lambda^2+\\lambda(F+ik(v_+-v_-))+ik(f_{-+}v_+-f_{+-}v_-)+k^2v_+v_-=0$\nに $\\lambda=c_1k+c_2k^2$ を代入する．$k^1$：$c_1F+i(f_{-+}v_+-f_{+-}v_-)=0$ より $c_1=-iv$，$v=(f_{-+}v_+-f_{+-}v_-)/F$．$k^2$：$c_1^2+c_2F+ic_1(v_+-v_-)+v_+v_-=0$ を整理して\n\\[ D=-c_2=\\frac{f_{+-}f_{-+}(v_++v_-)^2}{F^3}. \\]\n\n(2) 定常で2式を足すと $\\partial_x(-v_+p_++v_-p_-)=0$．壁と無限遠で流束 0 より $v_+p_+=v_-p_-$．第1式に代入すると $v_+p_+'=-f_{+-}p_++f_{-+}\\frac{v_+}{v_-}p_+$，すなわち $p_+'=-\\Lambda p_+$，$\\Lambda=\\frac{f_{+-}}{v_+}-\\frac{f_{-+}}{v_-}$．$v<0\\iff\\Lambda>0$ で規格化可能．$\\langle x\\rangle=1/\\Lambda=\\frac{v_+v_-}{v_-f_{+-}-v_+f_{-+}}$．\n\n(3) $|v|=(v_-f_{+-}-v_+f_{-+})/F$，$\\Lambda=(v_-f_{+-}-v_+f_{-+})/(v_+v_-)$ より\n\\[ \\Lambda\\frac{D}{|v|}=\\frac{f_{+-}f_{-+}(v_++v_-)^2}{v_+v_-F^2}. \\]\n転移点 $f_{-+}=v_-f_{+-}/v_+$ を代入すると $F=f_{+-}(v_++v_-)/v_+$ で，比は $\\frac{f_{+-}^2(v_-/v_+)(v_++v_-)^2}{v_+v_-f_{+-}^2(v_++v_-)^2/v_+^2}=1$．転移点近くでは長さが長くなり粗視化が正当化される．\n数値：$F=3.4$，$v=(6-8)/3.4=-0.588$，$D=0.4\\times3\\times484/39.3=14.8$，$D/|v|=25.1\\ \\mu$m．$\\Lambda=0.2-0.15=0.05\\ \\mu$m$^{-1}$，$\\langle x\\rangle=20.0\\ \\mu$m．転移点から離れると粗視化は 26% 過大評価する．"
+   }
+  ],
+  "idea": {
+   "tex": "2状態の動的不安定性を長波長で展開するとドリフト拡散になるが，反射壁つきの厳密な定常分布と比べると両者は転移点でのみ一致する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "動的不安定性",
+   "微小管",
+   "Dogterom-Leibler模型",
+   "分散関係",
+   "ドリフト拡散",
+   "粗視化"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-03-019",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-107",
+  "level": 3,
+  "minutes": 30,
+  "theme": "2状態モーターの停止力と荷重分配",
+  "topic": "2状態モーターの停止力と荷重分配",
+  "statement": {
+   "tex": "歩幅 $d$ の分子モーターが各サイト $n$ で2状態 $A_n,B_n$ をとり，$A_n\\to B_n$（速度 $u_1$），$B_n\\to A_n$（$w_1$），$B_n\\to A_{n+1}$（$u_2$），$A_{n+1}\\to B_n$（$w_2$）の遷移をする．\n\\begin{enumerate}\n\\item $p_A(n),p_B(n)\\propto e^{iqn+\\lambda t}$ とおき，$q\\to0$ の分枝 $\\lambda=-i(v/d)q-(D/d^2)q^2+\\cdots$ から\n\\[ v=\\frac{d(u_1u_2-w_1w_2)}{\\Sigma},\\qquad D=\\frac{d^2}{2}\\cdot\\frac{u_1u_2+w_1w_2-2(v/d)^2}{\\Sigma},\\quad \\Sigma=u_1+u_2+w_1+w_2 \\]\nを導け．\n\\item 負荷 $f$ のもとで，力の仕事 $fd$ が2番目の遷移に分配され，$u_2\\to u_2e^{-\\theta\\beta fd}$，$w_2\\to w_2e^{(1-\\theta)\\beta fd}$（$0\\le\\theta\\le1$）となるとする．停止力 $f_s$ を求め，それが $\\theta$ によらない理由を述べよ．\n\\item $u_1=200$，$u_2=150$，$w_1=2$，$w_2=1.5$（単位 s$^{-1}$），$d=8$ nm，$k_BT=4.1$ pN nm とする．無負荷の $v$，$D$，ランダムネス $r=2D/(vd)$，$f_s$ を求めよ．また $f=2$ pN での $v$ を $\\theta=0,\\ 1/2,\\ 1$ について求め，結果から何がわかるか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $f_s=\\dfrac{k_BT}{d}\\ln\\dfrac{u_1u_2}{w_1w_2}$（$\\theta$ によらない）．\n(3) $v\\approx679$ nm/s，$D\\approx1.41\\times10^3$ nm$^2$/s，$r\\approx0.52$，$f_s\\approx4.7$ pN．$f=2$ pN で $v\\approx560,\\ 145,\\ 23$ nm/s（$\\theta=0,1/2,1$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 母方程式 $\\dot p_A(n)=-(u_1+w_2)p_A(n)+w_1p_B(n)+u_2p_B(n-1)$，$\\dot p_B(n)=u_1p_A(n)+w_2p_A(n+1)-(w_1+u_2)p_B(n)$．フーリエ成分では\n\\[ \\lambda\\begin{pmatrix}p_A\\\\p_B\\end{pmatrix}=\\begin{pmatrix}-(u_1+w_2)&w_1+u_2e^{-iq}\\\\u_1+w_2e^{iq}&-(w_1+u_2)\\end{pmatrix}\\begin{pmatrix}p_A\\\\p_B\\end{pmatrix}. \\]\n特性方程式は $\\lambda^2+\\Sigma\\lambda+(u_1+w_2)(w_1+u_2)-(w_1+u_2e^{-iq})(u_1+w_2e^{iq})=0$．定数項は $u_1u_2(1-e^{-iq})+w_1w_2(1-e^{iq})=iq(u_1u_2-w_1w_2)+\\frac{q^2}{2}(u_1u_2+w_1w_2)+\\cdots$．$\\lambda=c_1q+c_2q^2$ を代入し，$q^1$：$\\Sigma c_1+i(u_1u_2-w_1w_2)=0$；$q^2$：$c_1^2+\\Sigma c_2+\\frac12(u_1u_2+w_1w_2)=0$．$c_1=-iv/d$ から $v$ が，$c_2=-D/d^2$ から\n$D/d^2=\\frac{1}{\\Sigma}\\left[\\frac12(u_1u_2+w_1w_2)-(v/d)^2\\right]$ が得られ，与式となる．\n\n(2) $v=0\\iff u_1u_2e^{-\\theta\\beta fd}=w_1w_2e^{(1-\\theta)\\beta fd}\\iff e^{\\beta fd}=\\frac{u_1u_2}{w_1w_2}$．よって $f_s=\\frac{k_BT}{d}\\ln\\frac{u_1u_2}{w_1w_2}$．1サイクルの前向き経路と後ろ向き経路の速度の積の比 $u_1u_2/(w_1w_2)=e^{\\beta\\Delta\\mu}$ は1サイクルの自由エネルギー変化で決まる（詳細つり合い）．停止は $\\Delta\\mu=fd$ という熱力学的条件で決まり，荷重がどの遷移にどう分配されるかには依らない．\n\n(3) $\\Sigma=353.5$，$u_1u_2-w_1w_2=29997$，$v=8\\times29997/353.5=679$ nm/s．$D=32\\times(30003-2\\times84.86^2)/353.5=1.41\\times10^3$ nm$^2$/s（$v/d=84.86$ s$^{-1}$）．$r=2\\times1412/(679\\times8)=0.52$（2つの同程度の律速段階を反映）．$f_s=(4.1/8)\\ln10^4=4.72$ pN．\n$f=2$ pN（$\\beta fd=3.90$）：$\\theta=0$ では $w_2$ だけが $e^{3.90}=49.5$ 倍で $v=560$ nm/s，$\\theta=1/2$ で $145$ nm/s，$\\theta=1$ では $u_2$ が 1/49.5 になり $v=23$ nm/s．停止力は同じでも力–速度曲線の形は荷重分配で大きく変わる．したがって停止力だけからは機構（どの段階が力に敏感か）は決まらず，$v(f)$ の形が荷重分配の情報をもつ．"
+   }
+  ],
+  "idea": {
+   "tex": "停止力はサイクルの自由エネルギーだけで決まる熱力学量で荷重分配に依らないが，力–速度曲線の形は荷重がどの遷移に掛かるかで大きく変わる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "分子モーター",
+   "2状態模型",
+   "停止力",
+   "詳細つり合い",
+   "荷重分配",
+   "力-速度曲線"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false

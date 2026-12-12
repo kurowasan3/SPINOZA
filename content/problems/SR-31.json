@@ -1636,6 +1636,313 @@
   }
  },
  {
+  "id": "SR-04-065",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SR-31",
+  "level": 2,
+  "minutes": 25,
+  "theme": "逆向きに動く2本の線電荷の力",
+  "topic": "逆向きに動く2本の線電荷の力",
+  "statement": {
+   "tex": "2本の平行な直線電荷が距離 $d$ 離れており，それぞれの静止系での線電荷密度は $\\lambda_0\\,(>0)$ である．実験室系で一方は速度 $+v\\hat{\\boldsymbol{z}}$，他方は $-v\\hat{\\boldsymbol{z}}$ で線に沿って動いている（SI単位系，$\\gamma=1/\\sqrt{1-v^2/c^2}$）．\n\\begin{enumerate}\n\\item 実験室系で，一方の線が他方から受ける単位長さあたりの電気力と磁気力を求め，合力を求めよ．\n\\item 一方の線の静止系で同じ力を計算し，(1) と一致することを確かめよ（横向きの力と長さの変換に注意）．\n\\item 同じ向きに速度 $v$ で動く場合の合力（$v$ によらず $\\lambda_0^2/(2\\pi\\varepsilon_0d)$）と比べ，$v\\to c$ での振る舞いの違いを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 電気力 $\\dfrac{\\gamma^2\\lambda_0^2}{2\\pi\\varepsilon_0d}$（斥力），磁気力 $\\dfrac{\\gamma^2\\lambda_0^2v^2}{2\\pi\\varepsilon_0c^2d}$（斥力），合力 $\\dfrac{\\lambda_0^2}{2\\pi\\varepsilon_0d}\\cdot\\dfrac{c^2+v^2}{c^2-v^2}$（斥力）．\n(2) 証明（解説参照）．\n(3) 逆向きでは $v\\to c$ で発散，同じ向きでは一定．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 実験室系では各線の密度は $\\gamma\\lambda_0$，電流は $\\pm\\gamma\\lambda_0v$．線1の作る場（線2の位置）：$E=\\frac{\\gamma\\lambda_0}{2\\pi\\varepsilon_0d}$，$B=\\frac{\\mu_0\\gamma\\lambda_0v}{2\\pi d}$．\n電気力/長さ $=\\gamma\\lambda_0E=\\frac{\\gamma^2\\lambda_0^2}{2\\pi\\varepsilon_0d}$．電流は逆向きなので磁気力は斥力で $\\gamma\\lambda_0vB=\\frac{\\mu_0\\gamma^2\\lambda_0^2v^2}{2\\pi d}=\\frac{\\gamma^2\\lambda_0^2v^2}{2\\pi\\varepsilon_0c^2d}$．\n合力 $=\\frac{\\gamma^2\\lambda_0^2}{2\\pi\\varepsilon_0d}\\bigl(1+\\frac{v^2}{c^2}\\bigr)=\\frac{\\lambda_0^2}{2\\pi\\varepsilon_0d}\\cdot\\frac{c^2+v^2}{c^2-v^2}$．\n\n(2) 線2の静止系では線1は相対速度 $u=\\frac{2v}{1+v^2/c^2}$ で動き，$\\gamma_u=\\gamma^2(1+v^2/c^2)$（$1-u^2/c^2=\\frac{(1-v^2/c^2)^2}{(1+v^2/c^2)^2}$ から）．線2は静止しているので電気力のみ：$F'/L'=\\lambda_0\\cdot\\frac{\\gamma_u\\lambda_0}{2\\pi\\varepsilon_0d}$．\n実験室系へ：線2の一部分（静止系で長さ $L'$）は実験室では長さ $L'/\\gamma$，その部分に働く横向きの力は $F'/\\gamma$（静止系で横向きの力 $F'$ を受ける粒子は，速さ $v$ の系で $F'/\\gamma$）．よって単位長さあたりの力は不変：$F/L=F'/L'=\\frac{\\gamma^2(1+v^2/c^2)\\lambda_0^2}{2\\pi\\varepsilon_0d}$．(1) と一致．\n\n(3) 同じ向きでは電気力 $\\gamma^2(\\cdot)$ を磁気引力 $\\gamma^2v^2/c^2(\\cdot)$ が打ち消して $\\gamma^2(1-v^2/c^2)=1$ となる．逆向きでは磁気力も斥力として加わり，$v\\to c$ で $\\gamma^2(1+v^2/c^2)\\to\\infty$ と発散する．相対速度の $\\gamma_u$ が効くためで，力は二つの線の相対運動のみで決まる．"
+   }
+  ],
+  "idea": {
+   "tex": "電気力と磁気力の分け方は系に依るが，単位長さあたりの横向きの力は不変で，相対速度のローレンツ因子だけで決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ローレンツ変換",
+   "線電荷",
+   "磁気力",
+   "速度合成"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SR-04-066",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SR-31",
+  "level": 2,
+  "minutes": 25,
+  "theme": "平行に走る荷電ビーム間の力",
+  "topic": "平行に走る荷電ビーム間の力",
+  "statement": {
+   "tex": "真空中で，線電荷密度 $\\lambda$（実験室系で測った値，$\\lambda>0$）の細い一様な荷電粒子ビーム2本が，距離 $d$ 離れて平行に，同じ速さ $v$ で同じ向きに走っている．ビーム中の1個の粒子（電荷 $q>0$）に，もう一方のビームから働く力を考える．$\\beta=v/c$，$\\gamma=1/\\sqrt{1-\\beta^2}$ とする．\n\\begin{enumerate}\n\\item 実験室系で粒子に働く電気力と磁気力を求め，合力が $F=\\dfrac{q\\lambda}{2\\pi\\varepsilon_0d}(1-\\beta^2)$ の斥力になることを示せ．\n\\item ビームとともに動く系での線電荷密度 $\\lambda'$ と粒子に働く力 $F'$ を求め，$F=F'/\\gamma$ が成り立つことを確かめよ．これが力の変換則（静止系で力 $F'$ を受ける粒子を，速度に垂直な方向について別の系から見た力）と一致する理由を，運動量の横成分と時間の遅れから説明せよ．\n\\item $v=0.6c$ のとき，実験室系での磁気力は電気力の何倍か．また，電荷を持つビームどうしが「平行電流は引き合う」という法則に反して反発する理由を，電気的に中性な導線の場合と比べて述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 電気力 $\\dfrac{q\\lambda}{2\\pi\\varepsilon_0d}$（斥力），磁気力 $qvB=\\dfrac{q\\lambda v^2}{2\\pi\\varepsilon_0c^2d}$（引力），合力 $\\dfrac{q\\lambda}{2\\pi\\varepsilon_0d}(1-\\beta^2)$（斥力）．\n(2) $\\lambda'=\\lambda/\\gamma$，$F'=\\dfrac{q\\lambda}{2\\pi\\varepsilon_0\\gamma d}$，$F=F'(1-\\beta^2)\\gamma=F'/\\gamma$．\n(3) $0.36$ 倍．中性導線では電気力が打ち消し合い磁気力だけが残るが，荷電ビームでは常に電気力が磁気力より大きい（$v<c$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) もう一方のビームが距離 $d$ に作る電場はガウスの法則より $E=\\dfrac{\\lambda}{2\\pi\\varepsilon_0d}$，電流 $I=\\lambda v$ が作る磁場はアンペールの法則より $B=\\dfrac{\\mu_0\\lambda v}{2\\pi d}$．\n電気力 $qE$ は斥力．粒子の速度は電流と同じ向きなので，磁気力 $q\\boldsymbol v\\times\\boldsymbol B$ は相手のビームに向かう引力で大きさ $qvB=\\dfrac{q\\mu_0\\lambda v^2}{2\\pi d}=\\dfrac{q\\lambda}{2\\pi\\varepsilon_0d}\\beta^2$（$\\mu_0\\varepsilon_0=1/c^2$）．合力は\n\\[ F=\\frac{q\\lambda}{2\\pi\\varepsilon_0d}(1-\\beta^2)\\quad(\\text{斥力}). \\]\n\n(2) 共動系では粒子間隔がローレンツ収縮していない固有の長さになり，実験室系より $\\gamma$ 倍長い．よって $\\lambda'=\\lambda/\\gamma$．共動系では電荷が静止しているので磁気力はなく\n\\[ F'=\\frac{q\\lambda'}{2\\pi\\varepsilon_0d}=\\frac{q\\lambda}{2\\pi\\varepsilon_0\\gamma d}. \\]\nすると $F=\\frac{q\\lambda}{2\\pi\\varepsilon_0d}\\cdot\\frac{1}{\\gamma^2}=\\frac{F'}{\\gamma}$．\n理由：速度に垂直な方向の運動量成分 $p_\\perp$ はローレンツ変換で不変．一方，粒子の固有時間 $d\\tau$ に対し実験室系の時間は $dt=\\gamma d\\tau$ と伸びる．したがって $F=dp_\\perp/dt=(dp_\\perp/d\\tau)/\\gamma=F'/\\gamma$．(1) の電場・磁場による計算はこの変換則と整合する．\n\n(3) 磁気力/電気力 $=\\beta^2=0.36$．\n中性の導線では，正イオン（静止）と電子（運動）の電荷密度が打ち消し合うため電場が生じず，運動する電子に働く磁気力だけが残って「平行電流は引き合う」．荷電ビームでは電荷密度が打ち消されていないため，電気的斥力が常に磁気的引力の $1/\\beta^2>1$ 倍あり，合力は斥力になる．$\\beta\\to1$ でのみ両者がつり合う．"
+   }
+  ],
+  "idea": {
+   "tex": "平行電流の引力を，電荷を持つビームに置き換えると電気力と磁気力の比が β² になり，共動系の静電気力と時間の遅れで整合することを確かめる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ローレンツ変換",
+   "力の変換",
+   "平行電流",
+   "ビーム"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SR-04-067",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SR-31",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ヘッドライト効果の定量化",
+  "topic": "ヘッドライト効果の定量化",
+  "statement": {
+   "tex": "ある光源はその静止系で振動数 $\\nu_0$ の光子を等方的に放出する．この光源が実験室系に対し $z$ 軸正方向に速さ $\\beta c$ で動いている．光子の4元運動量のローレンツ変換を用いて以下に答えよ．\n\\begin{enumerate}\n\\item 実験室系で前方半球（$\\cos\\theta>0$，$\\theta$ は $z$ 軸からの角）に入る光子数の割合を $\\beta$ で表せ．\n\\item 全光子の半数が入る前方円錐の半頂角 $\\theta_{1/2}$ を求め，$\\sin\\theta_{1/2}$ を $\\gamma$ で表せ．\n\\item 実験室系での光子の平均エネルギー（光子数で平均）を求めよ．また $\\beta=0.8$ のとき，単位時間に放出されるエネルギーのうち前方半球に入る割合を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(1+\\beta)/2$．　(2) $\\cos\\theta_{1/2}=\\beta$，$\\sin\\theta_{1/2}=1/\\gamma$．　(3) $\\gamma h\\nu_0$；エネルギー割合 $(1+\\beta)^2(2-\\beta)/4=0.972$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "光源静止系の角を $\\theta'$ とすると，光子の4元運動量 $(h\\nu/c)(1,\\sin\\theta\\cos\\phi,\\sin\\theta\\sin\\phi,\\cos\\theta)$ の変換から\n\\[ h\\nu=\\gamma h\\nu_0(1+\\beta\\cos\\theta'),\\qquad \\cos\\theta=\\frac{\\cos\\theta'+\\beta}{1+\\beta\\cos\\theta'} . \\]\n等方放出なので $\\cos\\theta'$ は $[-1,1]$ に一様分布する．\n\n(1) $\\cos\\theta>0\\iff\\cos\\theta'>-\\beta$．割合は $(1-(-\\beta))/2=(1+\\beta)/2$．\n\n(2) 半数は $\\cos\\theta'>0$ の光子．$\\cos\\theta'=0$ は $\\cos\\theta=\\beta$ に写るので $\\cos\\theta_{1/2}=\\beta$，$\\sin\\theta_{1/2}=\\sqrt{1-\\beta^2}=1/\\gamma$．高速では光子の半分が角 $1/\\gamma$ 程度に集中する．\n\n(3) 平均 $\\langle h\\nu\\rangle=\\gamma h\\nu_0\\langle1+\\beta\\cos\\theta'\\rangle=\\gamma h\\nu_0$．各光子は放出時刻に1つずつ数えるので，単位放出あたりのエネルギー割合は\n\\[ \\frac{\\int_{-\\beta}^{1}(1+\\beta x)\\,dx}{\\int_{-1}^{1}(1+\\beta x)\\,dx}=\\frac{(1+\\beta)+\\tfrac{\\beta}{2}(1-\\beta^2)}{2}=\\frac{(1+\\beta)^2(2-\\beta)}{4}. \\]\n$\\beta=0.8$ で $3.24\\times1.2/4=0.972$．"
+   }
+  ],
+  "idea": {
+   "tex": "光行差と Doppler 因子を一様分布に適用すると，ビーミングの割合・半数円錐 sinθ=1/γ・平均エネルギー γhν0 が厳密に出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) (1+β)/2\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "光行差",
+   "ドップラー効果",
+   "ヘッドライト効果",
+   "4元運動量"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SR-04-068",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SR-31",
+  "level": 2,
+  "minutes": 20,
+  "theme": "電流を流す中性導線の4元電流",
+  "topic": "電流を流す中性導線の4元電流",
+  "statement": {
+   "tex": "無限に長い直線導線が $x$ 軸に沿って置かれている．実験室系 S では，正イオンは静止して一様な電荷密度 $\\rho_0\\,(>0)$ をもち，伝導電子は速さ $u$ で $+x$ 方向に一様に流れていて，S での電子の電荷密度は $-\\rho_0$ である（導線は S で電気的に中性）．S に対して $+x$ 方向に速さ $v$ で動く慣性系 S$'$ を考える．$\\gamma_v=1/\\sqrt{1-v^2/c^2}$，$\\gamma_u=1/\\sqrt{1-u^2/c^2}$ とする．\n\\begin{enumerate}\n\\item 電子の固有電荷密度（電子が静止して見える系での電荷密度）$\\rho_e^{(0)}$ を求めよ．\n\\item 4元電流 $j^\\mu=(c\\rho,\\boldsymbol{j})$ のローレンツ変換を用いて，S$'$ での導線の全電荷密度 $\\rho'$ を求めよ．\n\\item 不変量 $j^\\mu j_\\mu=-c^2\\rho^2+|\\boldsymbol{j}|^2$ を計算し，「導線が電流をもたずに見える慣性系」が存在しないことを示せ．また $\\rho'$ が S での何に比例して生じるかを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\rho_e^{(0)}=-\\rho_0/\\gamma_u$　(2) $\\rho'=\\gamma_v\\rho_0uv/c^2$（$v,u$ 同符号なら正）　(3) $j^\\mu j_\\mu=\\rho_0^2u^2>0$（空間的）なので電流ゼロの系は無い．$\\rho'$ は S の電流密度 $j_x=-\\rho_0u$ に比例．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 電荷は不変で，電子が静止する系では電子の列はローレンツ収縮していないので，S での密度は固有密度の $\\gamma_u$ 倍になる：$-\\rho_0=\\gamma_u\\rho_e^{(0)}$．よって $\\rho_e^{(0)}=-\\rho_0/\\gamma_u$．\n\n(2) S では $c\\rho=0$（中性），$j_x=-\\rho_0u$（電子の速度 $+u$ と負電荷）．$+x$ 方向ブーストで\n\\[ c\\rho'=\\gamma_v\\Bigl(c\\rho-\\frac{v}{c}j_x\\Bigr)=\\gamma_v\\frac{v}{c}\\rho_0u \\]\nより $\\rho'=\\gamma_v\\rho_0uv/c^2$．\n確認：イオンは S$'$ で速度 $-v$，密度 $\\gamma_v\\rho_0$．電子は S$'$ での速度 $u'=(u-v)/(1-uv/c^2)$ で，$\\gamma_{u'}=\\gamma_u\\gamma_v(1-uv/c^2)$ だから密度は $\\gamma_{u'}\\rho_e^{(0)}=-\\gamma_v\\rho_0(1-uv/c^2)$．和は $\\gamma_v\\rho_0uv/c^2$ で一致する．\n\n(3) S で $j^\\mu j_\\mu=-0+(\\rho_0u)^2=\\rho_0^2u^2>0$ で，これは全ての慣性系で同じ値．もし $\\boldsymbol{j}'=0$ となる系があれば $j^\\mu j_\\mu=-c^2\\rho'^2\\le 0$ となり矛盾．よってそのような系は存在しない（4元電流が空間的）．$\\rho'$ は S の電流密度 $j_x$ に比例し（$\\rho'=-\\gamma_v vj_x/c^2$），S で中性でも電流があれば他の系では帯電して見える．これが「磁気力は別の系では電気力に見える」ことの起源である．"
+   }
+  ],
+  "idea": {
+   "tex": "電荷の不変性と4元電流の変換から，中性な電流導線が別の系では帯電して見えることと，4元電流が空間的であることを導く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "4元電流",
+   "ローレンツ変換",
+   "電荷密度",
+   "電荷の不変性",
+   "導線"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SR-04-069",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SR-31",
+  "level": 2,
+  "minutes": 25,
+  "theme": "並走する2電荷の力と横方向力の変換",
+  "topic": "並走する2電荷の力と横方向力の変換",
+  "statement": {
+   "tex": "ガウス単位系を用いる．電荷 $e$ が $x$ 軸上を一定速度 $v$ で運動し，時刻 $t$ に $(vt,0,0)$ にある．ローレンツゲージでのポテンシャルは\n\\[ \\phi=\\frac{e}{\\sqrt{(x-vt)^2+(1-\\beta^2)(y^2+z^2)}},\\qquad \\boldsymbol A=\\beta\\phi\\,\\hat x\\quad(\\beta=v/c) \\]\nである．\n\\begin{enumerate}\n\\item 時刻 $t=0$ に，点 $(0,r,0)$ と点 $(r,0,0)$ での電場と，点 $(0,r,0)$ での磁場を求めよ．\n\\item 電荷 $e$ の2粒子が $y$ 方向に距離 $r$ 離れて，ともに速度 $v\\hat x$ で並走している．実験室系で一方が他方から受ける力を求め，静止系での値と比べよ．\n\\item (2) の結果を，静止系で $y$ 方向に及ぶ力が実験室系でどう見えるか（力の変換則・時間の遅れ）から説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(0,r,0)$：$E_y=\\gamma e/r^2$，$B_z=\\gamma\\beta e/r^2$；$(r,0,0)$：$E_x=e/(\\gamma^2r^2)$ (2) $F_y=e^2/(\\gamma r^2)$（静止系の $1/\\gamma$ 倍） (3) 横方向の力は $F_\\perp=F'_\\perp/\\gamma$ と変換される（解説参照）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $\\boldsymbol E=-\\nabla\\phi-\\frac1c\\partial_t\\boldsymbol A$，$\\boldsymbol B=\\nabla\\times\\boldsymbol A$．$D=(x-vt)^2+(1-\\beta^2)(y^2+z^2)$ とする．\n$E_y=-\\partial_y\\phi=e(1-\\beta^2)y/D^{3/2}$．点 $(0,r,0)$ では $D=(1-\\beta^2)r^2$ なので $E_y=\\gamma e/r^2$．\n$E_x=-\\partial_x\\phi-\\beta\\partial_t\\phi/c=e(x-vt)/D^{3/2}-\\beta^2e(x-vt)/D^{3/2}=e(1-\\beta^2)(x-vt)/D^{3/2}$．点 $(r,0,0)$ で $E_x=e(1-\\beta^2)/r^2=e/(\\gamma^2r^2)$．\n$B_z=-\\partial_yA_x=\\beta E_y$ より $(0,r,0)$ で $B_z=\\gamma\\beta e/r^2$．\n\\item 上の粒子（$(0,r,0)$）は $F_y=e(E_y-\\beta B_z)=\\dfrac{\\gamma e^2}{r^2}(1-\\beta^2)=\\dfrac{e^2}{\\gamma r^2}$．静止系では $e^2/r^2$（横方向距離は不変）なので $1/\\gamma$ 倍に弱まる．電気的反発 $\\gamma e^2/r^2$ が平行電流の磁気引力 $\\gamma\\beta^2e^2/r^2$ で一部打ち消される．\n\\item 静止系で $dp'_y/dt'=e^2/r^2$．$p_y$ は横成分なので不変（$p_y=p'_y$），一方実験室の時間は $dt=\\gamma\\,dt'$（粒子は静止系で静止）．よって $F_y=dp_y/dt=F'_y/\\gamma$．時間の遅れだけで (2) の結果が再現され，電場と磁場の分け方は観測者による．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "運動電荷の場の横方向強調と磁気力が組み合わさり，並走電荷の力は時間の遅れと同じ1/γ因子になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $F_y$：e^2/(γr^2)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "運動電荷",
+   "ローレンツゲージ",
+   "力の変換",
+   "時間の遅れ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SR-04-070",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SR-31",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ゲージ変換で静的化と磁場のみの系",
+  "topic": "ゲージ変換で静的化と磁場のみの系",
+  "statement": {
+   "tex": "$c=1$，$\\eta=\\mathrm{diag}(-1,1,1,1)$，$F^{\\mu\\nu}=\\partial^\\mu A^\\nu-\\partial^\\nu A^\\mu$，$\\boldsymbol E=-\\partial_t\\boldsymbol A-\\nabla A^0$，$\\boldsymbol B=\\nabla\\times\\boldsymbol A$ とする．ベクトルポテンシャル\n\\[ A^\\mu=(A^0,A^x,A^y,A^z)=(0,\\,-Et,\\,Bx,\\,0)\\qquad(0<E<B,\\ \\text{定数}) \\]\nを考える．\n\\begin{enumerate}\n\\item この $A^\\mu$ が表す $\\boldsymbol E,\\boldsymbol B$ を求め，ローレンツゲージ条件 $\\partial_\\mu A^\\mu=0$ を満たすか調べよ．\n\\item ローレンツゲージを保ったまま（$\\Box\\phi=0$），ゲージ変換 $A^\\mu\\to A^\\mu+\\partial^\\mu\\phi$ でポテンシャルを時間によらない形にしたい．適当な $\\phi$ を1つ与え，変換後の $A^\\mu$ を書け．\n\\item 不変量 $F_{\\mu\\nu}F^{\\mu\\nu}$ を求め，電場が消える慣性系の速度（大きさと向き）と，その系での磁場の大きさを求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\boldsymbol E=(E,0,0)$，$\\boldsymbol B=(0,0,B)$，ローレンツゲージを満たす．\n(2) $\\phi=Etx$，$A'^\\mu=(-Ex,0,Bx,0)$．\n(3) $F_{\\mu\\nu}F^{\\mu\\nu}=2(B^2-E^2)$；速度 $\\boldsymbol v=\\boldsymbol E\\times\\boldsymbol B/B^2=-(E/B)\\hat y$，磁場 $\\sqrt{B^2-E^2}\\,\\hat z$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol E=-\\partial_t\\boldsymbol A=(E,0,0)$，$\\boldsymbol B=(\\partial_yA^z-\\partial_zA^y,\\partial_zA^x-\\partial_xA^z,\\partial_xA^y-\\partial_yA^x)=(0,0,B)$．$\\partial_\\mu A^\\mu=\\partial_x(-Et)+\\partial_y(Bx)=0$ でローレンツゲージ．\n\n(2) $\\phi=Etx$ とおくと $\\partial^0\\phi=-\\partial_t\\phi=-Ex$，$\\partial^x\\phi=Et$．$A'^\\mu=(0-Ex,\\,-Et+Et,\\,Bx,\\,0)=(-Ex,0,Bx,0)$ で時間によらない．$\\Box\\phi=(-\\partial_t^2+\\partial_x^2)(Etx)=0$ なのでローレンツゲージは保たれる．確認：$\\boldsymbol E=-\\nabla A'^0=(E,0,0)$，$\\boldsymbol B$ は不変．\n\n(3) $F_{\\mu\\nu}F^{\\mu\\nu}=2(B^2-E^2)>0$，$\\boldsymbol E\\cdot\\boldsymbol B=0$．よって電場が消える系が存在し，そこでの磁場は $\\sqrt{B^2-E^2}$．$\\boldsymbol E\\perp\\boldsymbol B$ のとき，速度 $\\boldsymbol v$ の系では $\\boldsymbol E'_\\perp=\\gamma(\\boldsymbol E+\\boldsymbol v\\times\\boldsymbol B)$ なので $\\boldsymbol E+\\boldsymbol v\\times\\boldsymbol B=0$ を解いて $\\boldsymbol v=\\boldsymbol E\\times\\boldsymbol B/B^2=-(E/B)\\hat y$（$\\hat x\\times\\hat z=-\\hat y$）．その系での磁場は $\\boldsymbol B'=\\gamma(\\boldsymbol B-\\boldsymbol v\\times\\boldsymbol E)=\\gamma(B-E^2/B)\\hat z=\\sqrt{B^2-E^2}\\,\\hat z$（$\\gamma=B/\\sqrt{B^2-E^2}$）．これは荷電粒子の $\\boldsymbol E\\times\\boldsymbol B$ ドリフト速度に等しい．"
+   }
+  ],
+  "idea": {
+   "tex": "時間依存するベクトルポテンシャルも調和なゲージ関数で静的にでき，交差電磁場はローレンツ不変量の符号に応じてドリフト速度の系で純磁場になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ゲージ変換",
+   "ローレンツゲージ",
+   "電磁場の不変量",
+   "ExBドリフト"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "SR-04-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -3008,6 +3315,937 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SR-04-071",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SR-31",
+  "level": 3,
+  "minutes": 30,
+  "theme": "すれ違う電荷間の力積の不変性",
+  "topic": "すれ違う電荷間の力積の不変性",
+  "statement": {
+   "tex": "実験室系で，電荷 $Q$ が $x$ 軸上を速度 $-v\\hat{\\boldsymbol x}$ で，電荷 $q$ が直線 $y=d,\\ z=0$ 上を速度 $+v\\hat{\\boldsymbol x}$ で等速運動している（$\\beta=v/c$，$\\gamma=1/\\sqrt{1-\\beta^2}$）．時刻 $t=0$ に両者の $x$ 座標が一致する．速度一定の電荷が作る場の公式（相対位置 $\\boldsymbol R=(X,Y,0)$ に対し $\\boldsymbol E=\\dfrac{Q}{4\\pi\\varepsilon_0}\\dfrac{\\gamma\\boldsymbol R}{(\\gamma^2X^2+Y^2)^{3/2}}$，$\\boldsymbol B=\\boldsymbol u\\times\\boldsymbol E/c^2$，$\\boldsymbol u$ は $Q$ の速度）を用いてよい．相互作用による軌道の変化は無視する．\n\\begin{enumerate}\n\\item 実験室系で，時刻 $t$ に $q$ が受ける力の $y$ 成分 $F_y(t)$ を求めよ．\n\\item $q$ の静止系での $Q$ の速さ $u$ を求めよ．$t=0$ の瞬間に $q$ が受ける力を両系で比べ，比を答えよ．\n\\item すれ違いの間に $q$ が受ける $y$ 方向の力積 $\\Delta p_y$ を両系で計算し，一致することを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $F_y=\\dfrac{qQ}{4\\pi\\varepsilon_0}\\dfrac{\\gamma(1+\\beta^2)d}{(4\\gamma^2v^2t^2+d^2)^{3/2}}$．　(2) $u=\\dfrac{2v}{1+\\beta^2}$，$F'_y/F_y=\\gamma$．　(3) $\\Delta p_y=\\dfrac{qQ(1+\\beta^2)}{4\\pi\\varepsilon_0vd}=\\dfrac{2qQ}{4\\pi\\varepsilon_0ud}$（両系で同じ）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $q$ から見た $Q$ との相対位置は $X=2vt$，$Y=d$．$q$ の位置で $E_y=\\dfrac{Q}{4\\pi\\varepsilon_0}\\dfrac{\\gamma d}{(4\\gamma^2v^2t^2+d^2)^{3/2}}$，$\\boldsymbol B=(-v\\hat{\\boldsymbol x})\\times\\boldsymbol E/c^2$ より $B_z=-\\beta E_y/c$．$q$ の速度 $v\\hat{\\boldsymbol x}$ との外積 $(v\\hat{\\boldsymbol x})\\times(B_z\\hat{\\boldsymbol z})=-vB_z\\hat{\\boldsymbol y}=\\beta^2E_y\\hat{\\boldsymbol y}$．よって\n\\[F_y=q(1+\\beta^2)E_y=\\frac{qQ}{4\\pi\\varepsilon_0}\\frac{\\gamma(1+\\beta^2)d}{(4\\gamma^2v^2t^2+d^2)^{3/2}}.\\]\n\\item 速度の合成 $u=\\dfrac{2v}{1+\\beta^2}$，$\\gamma_u=\\dfrac{1}{\\sqrt{1-u^2/c^2}}=\\gamma^2(1+\\beta^2)$．$q$ は静止しているので電場のみ：$F'_y=\\dfrac{qQ\\gamma_u}{4\\pi\\varepsilon_0d^2}=\\dfrac{qQ\\gamma^2(1+\\beta^2)}{4\\pi\\varepsilon_0d^2}$．実験室系の $t=0$ の値 $F_y=\\dfrac{qQ\\gamma(1+\\beta^2)}{4\\pi\\varepsilon_0d^2}$ との比は $\\gamma$．力は不変ではなく，横方向の力は $F_\\perp=F'_\\perp/\\gamma$ と変換される（$dp_\\perp$ は不変，$dt=\\gamma\\,d\\tau$）．\n\\item 実験室系：$\\int_{-\\infty}^\\infty\\dfrac{d\\,dt}{(A^2t^2+d^2)^{3/2}}=\\dfrac{2}{Ad}$（$A=2\\gamma v$）より\n\\[\\Delta p_y=\\frac{qQ\\gamma(1+\\beta^2)}{4\\pi\\varepsilon_0}\\cdot\\frac{2}{2\\gamma vd}=\\frac{qQ(1+\\beta^2)}{4\\pi\\varepsilon_0vd}.\\]\n静止系：速さ $u$ で通過する電荷の電場を積分して $\\Delta p'_y=\\dfrac{2qQ}{4\\pi\\varepsilon_0ud}=\\dfrac{qQ(1+\\beta^2)}{4\\pi\\varepsilon_0vd}$．両者は一致する．運動方向に垂直な運動量成分はローレンツ変換（$x$ 方向のブースト）で不変であり，衝突前後の漸近状態で比べる力積も不変となる．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "瞬間の力は系ごとに $\\gamma$ 倍異なるが，全力積（横運動量変化）はローレンツ不変で両系の計算が一致する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ローレンツ変換",
+   "運動する電荷の場",
+   "ローレンツ力",
+   "速度合成",
+   "力積"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SR-04-072",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SR-31",
+  "level": 3,
+  "minutes": 30,
+  "theme": "等速運動する電荷の場は「現在位置」から出る",
+  "topic": "等速運動する電荷の場は「現在位置」から出る",
+  "statement": {
+   "tex": "世界線 $y^\\mu(\\tau)$ 上の点電荷 $q$ の Liénard–Wiechert 場は，観測点 $x$ から過去光円錐上の遅延点を見込む単位ベクトル $\\hat{\\mathbf n}$，距離 $R$，$\\boldsymbol\\beta=\\mathbf v/c$，$\\kappa=1-\\hat{\\mathbf n}\\cdot\\boldsymbol\\beta$（すべて遅延時刻で評価）を用いて，加速度が 0 のとき\n\\[ \\mathbf E=\\frac{q}{4\\pi\\varepsilon_0}\\frac{(1-\\beta^2)(\\hat{\\mathbf n}-\\boldsymbol\\beta)}{\\kappa^3R^2},\\qquad \\mathbf B=\\frac1c\\hat{\\mathbf n}\\times\\mathbf E \\]\nで与えられる．電荷が $\\mathbf y(t)=\\mathbf vt$ と等速運動するとする．\n\\begin{enumerate}\n\\item 観測時刻 $t$ における電荷の「現在位置」から観測点へのベクトルを $\\mathbf r_p=\\mathbf x-\\mathbf vt$ とする．$R(\\hat{\\mathbf n}-\\boldsymbol\\beta)=\\mathbf r_p$ を示し，$\\mathbf E$ が遅延位置ではなく現在位置から放射状に出ていることを示せ．\n\\item $\\kappa R=r_p\\sqrt{1-\\beta^2\\sin^2\\psi}$（$\\psi$ は $\\mathbf r_p$ と $\\mathbf v$ のなす角）を示し，\n\\[ \\mathbf E=\\frac{q}{4\\pi\\varepsilon_0}\\frac{1-\\beta^2}{(1-\\beta^2\\sin^2\\psi)^{3/2}}\\frac{\\mathbf r_p}{r_p^3} \\]\nを導け．$\\psi=0$ と $\\psi=\\pi/2$ での場の強さの比を求めよ．\n\\item $\\mathbf B=\\dfrac{1}{c^2}\\mathbf v\\times\\mathbf E$ を示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $E(\\pi/2)/E(0)=(1-\\beta^2)^{-3/2}=\\gamma^3$．　(3) 証明（解説参照）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 遅延時刻 $t_r$ は $c(t-t_r)=R$，$R\\hat{\\mathbf n}=\\mathbf x-\\mathbf vt_r$ で決まる．このとき\n\\[ R(\\hat{\\mathbf n}-\\boldsymbol\\beta)=\\mathbf x-\\mathbf vt_r-\\mathbf v(t-t_r)=\\mathbf x-\\mathbf vt=\\mathbf r_p . \\]\n$\\mathbf E\\propto(\\hat{\\mathbf n}-\\boldsymbol\\beta)\\propto\\mathbf r_p$ なので，電場は現在位置から放射状．（電荷が等速で動き続けたと「外挿」した位置を向く．）\n\n(2) $\\mathbf r_p=R(\\hat{\\mathbf n}-\\boldsymbol\\beta)$ より $r_p^2=R^2(1-2\\hat{\\mathbf n}\\cdot\\boldsymbol\\beta+\\beta^2)$．一方 $\\kappa R=R-\\boldsymbol\\beta\\cdot R\\hat{\\mathbf n}$ で，$R\\hat{\\mathbf n}=\\mathbf r_p+R\\boldsymbol\\beta$ を用いると $\\kappa R=R(1-\\beta^2)-\\boldsymbol\\beta\\cdot\\mathbf r_p$．$R$ は $|\\mathbf r_p+R\\boldsymbol\\beta|=R$，すなわち $R^2(1-\\beta^2)-2R\\,\\boldsymbol\\beta\\cdot\\mathbf r_p-r_p^2=0$ の正根：\n\\[ R(1-\\beta^2)=\\boldsymbol\\beta\\cdot\\mathbf r_p+\\sqrt{(\\boldsymbol\\beta\\cdot\\mathbf r_p)^2+(1-\\beta^2)r_p^2}. \\]\nよって $\\kappa R=\\sqrt{\\beta^2r_p^2\\cos^2\\psi+(1-\\beta^2)r_p^2}=r_p\\sqrt{1-\\beta^2\\sin^2\\psi}$．したがって\n\\[ \\mathbf E=\\frac{q}{4\\pi\\varepsilon_0}\\frac{(1-\\beta^2)\\mathbf r_p}{(\\kappa R)^3}=\\frac{q}{4\\pi\\varepsilon_0}\\frac{1-\\beta^2}{(1-\\beta^2\\sin^2\\psi)^{3/2}}\\frac{\\mathbf r_p}{r_p^3}. \\]\n$\\psi=0$：$E\\propto1-\\beta^2=\\gamma^{-2}$，$\\psi=\\pi/2$：$E\\propto(1-\\beta^2)^{-1/2}=\\gamma$．比は $\\gamma^3$（場が進行方向と垂直な面に集中する）．\n\n(3) $\\hat{\\mathbf n}=(\\mathbf r_p+R\\boldsymbol\\beta)/R$ で，$\\mathbf E\\parallel\\mathbf r_p$ だから $\\hat{\\mathbf n}\\times\\mathbf E=\\boldsymbol\\beta\\times\\mathbf E$．よって $\\mathbf B=\\frac1c\\boldsymbol\\beta\\times\\mathbf E=\\frac{1}{c^2}\\mathbf v\\times\\mathbf E$．"
+   }
+  ],
+  "idea": {
+   "tex": "遅延位置から測った量の組合せ R(n̂-β) が現在位置ベクトルに等しく，等速電荷の場は現在位置から出る Heaviside の場になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "電磁気学",
+   "Liénard-Wiechert",
+   "遅延時刻",
+   "等速運動する電荷",
+   "相対論"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SR-04-073",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SR-31",
+  "level": 3,
+  "minutes": 35,
+  "theme": "後退する鏡での反射：放射圧の仕事と光子数保存",
+  "topic": "後退する鏡での反射：放射圧の仕事と光子数保存",
+  "statement": {
+   "tex": "完全導体の平面鏡が $x=vt$（$0<v<c$，$\\beta=v/c$）で $+x$ 方向に後退している．$x<vt$ の真空から $+x$ 方向に進む直線偏光の入射波 $\\mathbf E_I=\\hat{\\mathbf y}F(t-x/c)$，$\\mathbf B_I=\\hat{\\mathbf z}F(t-x/c)/c$ が鏡に当たる．\n\\begin{enumerate}\n\\item 鏡の静止系で接線電場が 0 となる条件から，反射波が $\\mathbf E_R=-\\hat{\\mathbf y}\\rho^2F\\!\\left(\\rho^2(t+x/c)\\right)$，$\\rho^2=\\frac{1-\\beta}{1+\\beta}$ となることを示せ．単色波 $F=E_0\\cos\\omega t$ の場合，反射波の角振動数と振幅を答えよ．\n\\item 入射波のエネルギー密度（時間平均）を $u_I$ とする．単位面積の鏡が受ける力（放射圧）$\\mathcal P$ を，運動量の流入・流出の収支から求めよ．\n\\item 単位時間・単位面積あたりの「入射波が失うエネルギー」と「反射波が得るエネルギー」の差が $\\mathcal Pv$ に等しいことを示せ．さらに，光子の数（エネルギー密度÷$\\hbar\\times$角振動数）の流束が反射の前後で保存していることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 角振動数 $\\rho^2\\omega=\\frac{1-\\beta}{1+\\beta}\\omega$，振幅 $\\rho^2E_0$．　(2) $\\mathcal P=2u_I\\dfrac{1-\\beta}{1+\\beta}$．　(3) 証明（解説参照）：差 $=2u_Ic\\beta\\frac{1-\\beta}{1+\\beta}=\\mathcal Pv$，光子流束はともに $\\frac{u_I}{\\hbar\\omega}c(1-\\beta)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 反射波を $\\mathbf E_R=\\hat{\\mathbf y}G(t+x/c)$，$\\mathbf B_R=-\\hat{\\mathbf z}G/c$ とおく．鏡の静止系への $x$ 方向ブーストで $E'_y=\\gamma(E_y-vB_z)$．鏡上 $x=vt$ で\n\\[ E'_y=\\gamma\\left[(1-\\beta)F\\big(t(1-\\beta)\\big)+(1+\\beta)G\\big(t(1+\\beta)\\big)\\right]=0 . \\]\n$s=t(1+\\beta)$ とおけば $t(1-\\beta)=\\rho^2s$ なので $G(s)=-\\rho^2F(\\rho^2s)$．よって $\\mathbf E_R=-\\hat{\\mathbf y}\\rho^2F(\\rho^2(t+x/c))$．単色波なら反射波は $-\\rho^2E_0\\cos\\left(\\rho^2\\omega(t+x/c)\\right)$：角振動数 $\\rho^2\\omega$（二重の Doppler 偏移），振幅 $\\rho^2E_0$．\n\n(2) 反射波のエネルギー密度は振幅の2乗に比例し $u_R=\\rho^4u_I$．平面波の運動量密度は $u/c$．鏡の面は速さ $v$ で後退するので，入射波は相対速さ $c-v$ で鏡に流れ込み，運動量 $+u_I(c-v)/c=u_I(1-\\beta)$ を単位時間に持ち込む．反射波の領域は相対速さ $c+v$ で広がるので，$-x$ 向きの運動量 $u_R(1+\\beta)$ を単位時間に生成する．鏡への力は\n\\[ \\mathcal P=u_I(1-\\beta)+u_R(1+\\beta)=u_I(1-\\beta)\\left[1+\\frac{1-\\beta}{1+\\beta}\\right]=2u_I\\frac{1-\\beta}{1+\\beta}. \\]\n\n(3) 入射波が単位時間に失うエネルギー $u_I(c-v)$，反射波が得るエネルギー $u_R(c+v)=u_Ic\\frac{(1-\\beta)^2}{1+\\beta}$．差は\n\\[ u_Ic(1-\\beta)\\left[1-\\frac{1-\\beta}{1+\\beta}\\right]=2u_Ic\\beta\\frac{1-\\beta}{1+\\beta}=\\mathcal Pv . \\]\nすなわち電磁場が失ったエネルギーは鏡を押す仕事になる．光子流束：入射 $\\frac{u_I}{\\hbar\\omega}(c-v)$，反射 $\\frac{u_R}{\\hbar\\rho^2\\omega}(c+v)=\\frac{\\rho^2u_I}{\\hbar\\omega}c(1+\\beta)=\\frac{u_I}{\\hbar\\omega}c(1-\\beta)$．両者は等しく，光子数は保存し，各光子のエネルギーが $\\hbar\\omega\\to\\rho^2\\hbar\\omega$ に減ることがエネルギー損失の起源である．"
+   }
+  ],
+  "idea": {
+   "tex": "後退鏡の境界条件から振幅と振動数がともに ρ² 倍になり，放射圧の仕事と光子数保存が両立する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "電磁気学",
+   "Lorentz変換",
+   "Doppler効果",
+   "放射圧",
+   "運動する鏡"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SR-04-074",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SR-31",
+  "level": 3,
+  "minutes": 25,
+  "theme": "運動する導体のOhm則と誘起電荷",
+  "topic": "運動する導体のOhm則と誘起電荷",
+  "statement": {
+   "tex": "静止系で $\\mathbf J'=\\sigma\\mathbf E'$（$\\sigma$ は Lorentz スカラー）に従う一様な導体が，4元速度 $u^\\mu=\\gamma(c,\\mathbf v)$ で運動している．計量は $\\eta=\\mathrm{diag}(-1,1,1,1)$，$F^{\\mu\\nu}u_\\nu$ の空間成分は $\\gamma(\\mathbf E+\\mathbf v\\times\\mathbf B)$ である．導体の静止系での電荷密度を $\\rho_0$ とする（0 とは限らない）．\n\\begin{enumerate}\n\\item $J^\\mu=\\sigma F^{\\mu\\nu}u_\\nu+\\rho_0u^\\mu$ がすべての慣性系で成り立つことを示し，実験室系での $\\rho$ と $\\mathbf J$ を $\\mathbf E,\\mathbf B,\\mathbf v,\\rho_0$ で表せ．\n\\item $\\mathbf B=0$，$\\mathbf E=E\\hat{\\mathbf x}$ の一様電場中を，静止系で中性（$\\rho_0=0$）な導体が $\\mathbf v=v\\hat{\\mathbf x}$（電場に平行）で動く．実験室系の $\\rho$ と $\\mathbf J$ を求め，静止系の $(\\rho',\\mathbf J')$ を直接 Lorentz 変換した結果と一致することを確かめよ．\n\\item 同じ電場中で導体が $\\mathbf v=v\\hat{\\mathbf y}$（電場に垂直）で動くときの $\\rho$，$\\mathbf J$ を求め，(2) と比べて電荷密度が現れるかどうかの違いを説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\rho=\\gamma\\rho_0+\\dfrac{\\sigma\\gamma}{c^2}\\mathbf v\\cdot\\mathbf E$，$\\mathbf J=\\gamma\\rho_0\\mathbf v+\\sigma\\gamma(\\mathbf E+\\mathbf v\\times\\mathbf B)$．　(2) $\\rho=\\sigma\\gamma vE/c^2$，$\\mathbf J=\\sigma\\gamma E\\hat{\\mathbf x}$．　(3) $\\rho=0$，$\\mathbf J=\\sigma\\gamma E\\hat{\\mathbf x}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 右辺はテンソル式なので，静止系で成立すれば全慣性系で成立する．静止系 $u^\\mu=(c,\\mathbf 0)$ で $F^{\\mu\\nu}u_\\nu$ は $(0,\\mathbf E')$（時間成分 $\\propto\\mathbf E'\\cdot\\mathbf v=0$）であり，$\\rho_0u^\\mu=(\\rho_0c,\\mathbf 0)$．よって $J'^\\mu=(\\rho_0c,\\sigma\\mathbf E')$ を再現する．一般の系では $F^{0\\nu}u_\\nu=\\gamma\\mathbf E\\cdot\\mathbf v/c$ より\n\\[ c\\rho=\\gamma\\rho_0c+\\sigma\\gamma\\frac{\\mathbf E\\cdot\\mathbf v}{c},\\qquad \\mathbf J=\\gamma\\rho_0\\mathbf v+\\sigma\\gamma(\\mathbf E+\\mathbf v\\times\\mathbf B). \\]\n（$J^\\mu u_\\mu=-\\rho_0c^2$ は $F^{\\mu\\nu}u_\\mu u_\\nu=0$ から確認できる．）\n\n(2) $\\rho_0=0$，$\\mathbf v\\parallel\\mathbf E$：$\\rho=\\sigma\\gamma vE/c^2$，$\\mathbf J=\\sigma\\gamma E\\hat{\\mathbf x}$．直接変換：ブースト方向の電場は不変 $E'_x=E$，静止系で $\\rho'=0$，$J'_x=\\sigma E$．$x$ 方向ブーストで $c\\rho=\\gamma(c\\rho'+\\beta J'_x)$，$J_x=\\gamma(J'_x+\\beta c\\rho')$ より $\\rho=\\gamma v\\sigma E/c^2$，$J_x=\\gamma\\sigma E$．一致．\n\n(3) $\\mathbf v\\perp\\mathbf E$：$\\mathbf v\\cdot\\mathbf E=0$ なので $\\rho=0$，$\\mathbf J=\\sigma\\gamma E\\hat{\\mathbf x}$．直接変換：静止系の横電場は $E'_x=\\gamma E$（$\\mathbf B=0$）なので $J'_x=\\sigma\\gamma E$，ブースト（$y$ 方向）に垂直な電流成分は不変で $J_x=\\sigma\\gamma E$，$\\rho=\\gamma(\\rho'+\\beta J'_y/c)=0$．\n違い：電荷密度は4元電流の時間成分であり，ブースト方向の電流成分と混ざる．(2) では静止系の電流がブースト方向にあるため，同時刻の相対性により実験室系で非零の電荷密度 $\\rho=\\gamma vJ'/c^2$ が現れる．(3) では電流がブーストに垂直なので混ざらない．"
+   }
+  ],
+  "idea": {
+   "tex": "Ohm 則の共変形 J=σFu+ρ0u から，静止系で中性な導体でも運動方向に電流が流れると実験室系で電荷密度が生じる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "電磁気学",
+   "共変形式",
+   "Ohmの法則",
+   "4元電流",
+   "Lorentz変換"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SR-04-075",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SR-31",
+  "level": 3,
+  "minutes": 30,
+  "theme": "運動するコンデンサー極板間の力の不変性",
+  "topic": "運動するコンデンサー極板間の力の不変性",
+  "statement": {
+   "tex": "系 $S$ で静止した，十分に広い2枚の平行平板（面 $z=0$ に面電荷密度 $+\\sigma$，面 $z=h$ に $-\\sigma$）がある．系 $S'$ は $S$ に対して $x$ 方向に速さ $v$ で動いている（$\\gamma=1/\\sqrt{1-v^2/c^2}$）．\n\\begin{enumerate}\n\\item $S'$ における極板間の電場 $\\boldsymbol{E}'$ と磁場 $\\boldsymbol{B}'$ を，(a) 電荷・電流密度から直接，(b) 電磁場の変換則から，の2通りで求めて一致を確かめよ．\n\\item $S'$ において，下の極板が上の極板から受ける単位面積あたりの力を求め，$S$ での値 $\\sigma^2/(2\\varepsilon_0)$ と比べよ．結果を力と面積の変換から説明せよ．\n\\item 極板間の電磁場のエネルギー密度の比 $u'/u$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\boldsymbol{E}'=\\dfrac{\\gamma\\sigma}{\\varepsilon_0}\\hat{\\boldsymbol{z}}$，$\\boldsymbol{B}'=\\mu_0\\gamma\\sigma v\\,\\hat{\\boldsymbol{y}}$（極板の外は 0）　(2) $+z$ 向きに $\\sigma^2/(2\\varepsilon_0)$ で $S$ と同じ　(3) $u'/u=\\gamma^2(1+v^2/c^2)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1)(a) $S'$ では極板は $-x$ 方向に速さ $v$ で動き，ローレンツ収縮で $\\sigma'=\\gamma\\sigma$（下），$-\\gamma\\sigma$（上）．面電流は下が $\\boldsymbol{K}=-\\gamma\\sigma v\\hat{\\boldsymbol{x}}$，上が $+\\gamma\\sigma v\\hat{\\boldsymbol{x}}$．各無限平面の場の重ね合わせより，極板間で\n\\[ \\boldsymbol{E}'=\\frac{\\gamma\\sigma}{\\varepsilon_0}\\hat{\\boldsymbol{z}},\\qquad |\\boldsymbol{B}'|=\\mu_0\\gamma\\sigma v, \\]\n極板外ではともに打ち消し合って 0．向き：下板の面電流 $-\\hat{\\boldsymbol{x}}$ は上側に $\\frac{\\mu_0K}{2}(\\hat{\\boldsymbol{K}}\\times\\hat{\\boldsymbol{z}})=\\frac{\\mu_0\\gamma\\sigma v}{2}(-\\hat{\\boldsymbol{x}}\\times\\hat{\\boldsymbol{z}})=+\\frac{\\mu_0\\gamma\\sigma v}{2}\\hat{\\boldsymbol{y}}$ を作り，上板の寄与も同じ向きで $\\boldsymbol{B}'=\\mu_0\\gamma\\sigma v\\hat{\\boldsymbol{y}}$．\n(b) $S$ で $\\boldsymbol{E}=\\frac{\\sigma}{\\varepsilon_0}\\hat{\\boldsymbol{z}}$，$\\boldsymbol{B}=0$．ブースト方向に垂直な成分の変換 $\\boldsymbol{E}'_\\perp=\\gamma(\\boldsymbol{E}+\\boldsymbol{v}\\times\\boldsymbol{B})_\\perp$，$\\boldsymbol{B}'_\\perp=\\gamma(\\boldsymbol{B}-\\boldsymbol{v}\\times\\boldsymbol{E}/c^2)_\\perp$ より $\\boldsymbol{E}'=\\gamma\\sigma/\\varepsilon_0\\,\\hat{\\boldsymbol{z}}$，$\\boldsymbol{B}'=-\\gamma\\frac{v\\sigma}{c^2\\varepsilon_0}(\\hat{\\boldsymbol{x}}\\times\\hat{\\boldsymbol{z}})=\\mu_0\\gamma\\sigma v\\hat{\\boldsymbol{y}}$．一致する．\n(2) 下板の位置での上板だけによる場は $E_z=+\\frac{\\gamma\\sigma}{2\\varepsilon_0}$（上板は負電荷なので電場は上板へ向かう $+z$ 向き），$B_y=\\frac{\\mu_0\\gamma\\sigma v}{2}$．下板の単位面積あたりの力（電荷 $\\gamma\\sigma$，速度 $-v\\hat{\\boldsymbol{x}}$）：\n\\[ f'_z=\\gamma\\sigma\\left[\\frac{\\gamma\\sigma}{2\\varepsilon_0}-vB_y\\right]=\\frac{\\gamma^2\\sigma^2}{2\\varepsilon_0}\\left(1-\\frac{v^2}{c^2}\\right)=\\frac{\\sigma^2}{2\\varepsilon_0} \\]\n（$+z$ 向きの引力，$\\mu_0\\varepsilon_0=1/c^2$）．電気的引力は $\\gamma^2$ 倍に増えるが，平行電流の磁気的な力（反平行面電流なので斥力）が $v^2/c^2$ の割合で打ち消し，$S$ と同じ値になる．説明：静止系で働く横向きの力は $F'_\\perp=F_\\perp/\\gamma$ に変換され，一方 $x$ 方向のローレンツ収縮で面積も $A'=A/\\gamma$．比 $F'/A'$（圧力）は不変である．\n(3) $u'=\\frac{\\varepsilon_0E'^2}{2}+\\frac{B'^2}{2\\mu_0}=\\frac{\\gamma^2\\sigma^2}{2\\varepsilon_0}\\left(1+\\frac{v^2}{c^2}\\right)$，$u=\\frac{\\sigma^2}{2\\varepsilon_0}$ より $u'/u=\\gamma^2(1+v^2/c^2)$．エネルギー密度は不変ではない（応力テンソルの $00$ 成分として変換する）．"
+   }
+  ],
+  "idea": {
+   "tex": "運動系では電気的引力が γ² 倍になるが磁気的斥力がちょうど補い，極板間の圧力は不変に保たれる一方，エネルギー密度は γ²(1+β²) 倍に変わる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "電磁場のローレンツ変換",
+   "平行平板コンデンサー",
+   "ローレンツ力",
+   "圧力の不変性",
+   "エネルギー密度"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SR-04-076",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SR-31",
+  "level": 3,
+  "minutes": 30,
+  "theme": "対向する2本の荷電ビームの間の力",
+  "topic": "対向する2本の荷電ビームの間の力",
+  "statement": {
+   "tex": "それぞれの静止系で線電荷密度 $\\lambda_0\\ (>0)$ をもつ無限に長い2本の直線電荷が，間隔 $d$ で平行に置かれている．実験室系では，線1が線方向に速さ $v$ で，線2が逆向きに速さ $v$ で運動している（$\\beta=v/c$，$\\gamma=1/\\sqrt{1-\\beta^2}$）．\n\\begin{enumerate}\n\\item 実験室系で，線1が線2から受ける単位長さあたりの力（電気力と磁気力の和）を求め，向き（引力か斥力か）を答えよ．\n\\item 線1の静止系で同じ量を計算し，(1) と単位長さあたりの力として一致することを示せ．\n\\item 2本が同じ向きに速さ $v$ で運動する場合の実験室系での力と比べた比を求め，$\\beta=0.6$ の値を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{\\gamma^2(1+\\beta^2)\\lambda_0^2}{2\\pi\\varepsilon_0d}$（斥力）　(2) 一致（解説参照）　(3) $\\dfrac{1+\\beta^2}{1-\\beta^2}=\\gamma^2(1+\\beta^2)$，$\\beta=0.6$ で $2.125$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 実験室系での線電荷密度はローレンツ収縮で $\\lambda=\\gamma\\lambda_0$（両方），電流は $I_1=\\gamma\\lambda_0v$，$I_2=-\\gamma\\lambda_0v$（反平行）．\n電気力（斥力）：$\\dfrac{\\lambda^2}{2\\pi\\varepsilon_0d}=\\dfrac{\\gamma^2\\lambda_0^2}{2\\pi\\varepsilon_0d}$．\n磁気力：反平行電流は反発し，大きさ $\\dfrac{\\mu_0|I_1I_2|}{2\\pi d}=\\dfrac{\\gamma^2\\lambda_0^2v^2}{2\\pi\\varepsilon_0c^2d}$．\n両方とも斥力なので\n\\[ f_{\\text{lab}}=\\frac{\\gamma^2(1+\\beta^2)\\lambda_0^2}{2\\pi\\varepsilon_0d}. \\]\n(2) 線1の静止系では，線2の速さは $u=\\dfrac{2v}{1+\\beta^2}$，$\\gamma_u=\\dfrac{1}{\\sqrt{1-u^2/c^2}}=\\dfrac{1+\\beta^2}{1-\\beta^2}=\\gamma^2(1+\\beta^2)$．線2の密度は $\\gamma_u\\lambda_0$，線1は静止しているので磁気力は働かず\n\\[ f_{1}=\\frac{\\lambda_0\\cdot\\gamma_u\\lambda_0}{2\\pi\\varepsilon_0d}=\\frac{\\gamma^2(1+\\beta^2)\\lambda_0^2}{2\\pi\\varepsilon_0d}. \\]\nこれは (1) と一致．理由：線1の一要素に働く横向きの力は実験室系で $1/\\gamma$ 倍になる（$F_\\perp=F'_\\perp/\\gamma$）が，同じ電荷の乗る長さも $1/\\gamma$ に縮むので，単位長さあたりの力は等しい．\n(3) 同じ向きの場合，電流は平行で磁気力は引力となり $f_{\\text{co}}=\\dfrac{\\gamma^2(1-\\beta^2)\\lambda_0^2}{2\\pi\\varepsilon_0d}=\\dfrac{\\lambda_0^2}{2\\pi\\varepsilon_0d}$（静止系の値そのもの）．比は\n\\[ \\frac{f_{\\text{lab}}}{f_{\\text{co}}}=\\gamma^2(1+\\beta^2)=\\frac{1+\\beta^2}{1-\\beta^2}, \\]\n$\\beta=0.6$ で $1.36/0.64=2.125$．同方向ビームでは磁気力が電気反発をほぼ打ち消す（空間電荷効果が $1/\\gamma^2$ に抑制される）のに対し，対向ビームでは磁気力も反発に加わる．"
+   }
+  ],
+  "idea": {
+   "tex": "対向ビームでは電気力と磁気力がともに反発に働き，相対速度の γ_u で書いた静止系の純粋なクーロン力と一致する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "電磁場の変換",
+   "線電荷",
+   "平行電流",
+   "ビーム",
+   "力の変換"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SR-04-077",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SR-31",
+  "level": 3,
+  "minutes": 30,
+  "theme": "電磁場を平行にする慣性系",
+  "topic": "電磁場を平行にする慣性系",
+  "statement": {
+   "tex": "ある慣性系 $S$ で一様な電磁場 $\\boldsymbol E,\\boldsymbol B$ がある．$c=1$ の単位を用いる．\n\\begin{enumerate}\n\\item $\\boldsymbol E=E_0\\hat{\\boldsymbol y}$，$\\boldsymbol B=B_0\\hat{\\boldsymbol z}$（$E_0=0.6B_0$）のとき，電場が消える慣性系の速度と，その系での磁場の大きさを求めよ．\n\\item $\\boldsymbol E=b\\,\\hat{\\boldsymbol y}$，$\\boldsymbol B=b(\\hat{\\boldsymbol y}+\\hat{\\boldsymbol z})$ のとき，$\\boldsymbol E'\\parallel\\boldsymbol B'$ となる慣性系が $x$ 方向に速さ $\\beta$ で動く系として存在する．$\\beta$ を求め，その系での $|\\boldsymbol E'|$ と $|\\boldsymbol B'|$ を $b$ で表せ．ヒント：不変量 $\\boldsymbol E^2-\\boldsymbol B^2$ と $\\boldsymbol E\\cdot\\boldsymbol B$ を使え．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\boldsymbol v=\\boldsymbol E\\times\\boldsymbol B/B^2=0.6\\,\\hat{\\boldsymbol x}$，$|\\boldsymbol B'|=0.8B_0$．　(2) $\\beta=(3-\\sqrt5)/2\\approx0.382$，$|\\boldsymbol E'|=b/\\sqrt{\\varphi}$，$|\\boldsymbol B'|=b\\sqrt{\\varphi}$（$\\varphi=(1+\\sqrt5)/2$ は黄金比）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$x$ 方向への速さ $\\beta$ のブーストで $E'_x=E_x$，$E'_y=\\gamma(E_y-\\beta B_z)$，$E'_z=\\gamma(E_z+\\beta B_y)$，$B'_x=B_x$，$B'_y=\\gamma(B_y+\\beta E_z)$，$B'_z=\\gamma(B_z-\\beta E_y)$．\n\n(1) $E'_y=\\gamma(E_0-\\beta B_0)=0$ より $\\beta=E_0/B_0=0.6$（向きは $\\boldsymbol E\\times\\boldsymbol B\\propto\\hat{\\boldsymbol x}$）．$B'_z=\\gamma(B_0-0.6E_0)=1.25\\times0.64B_0=0.8B_0$．不変量 $B'^2=B_0^2-E_0^2=0.64B_0^2$ とも一致．\n\n(2) ブーストで $x$ 成分は変わらず $E_x=B_x=0$ のままなので，$\\boldsymbol E'\\parallel\\boldsymbol B'$ は $E'_yB'_z-E'_zB'_y=0$．一般には，$\\boldsymbol E\\times\\boldsymbol B$ 方向のブーストに対しこの条件は $\\dfrac{\\beta}{1+\\beta^2}=\\dfrac{|\\boldsymbol E\\times\\boldsymbol B|}{E^2+B^2}$ となる．\n実際 $E_y=b,E_z=0,B_y=b,B_z=b$ では $E'_y=\\gamma b(1-\\beta)$，$E'_z=\\gamma\\beta b$，$B'_y=\\gamma b$，$B'_z=\\gamma b(1-\\beta)$ で，条件は $(1-\\beta)^2-\\beta=0$，すなわち $\\beta^2-3\\beta+1=0$．$\\beta<1$ の解は $\\beta=(3-\\sqrt5)/2\\approx0.382$（$|\\boldsymbol E\\times\\boldsymbol B|/(E^2+B^2)=b^2/3b^2$ の式とも一致）．\n\nその系で $\\boldsymbol E'\\parallel\\boldsymbol B'$ なので，不変量より $E'^2-B'^2=b^2-2b^2=-b^2$，$E'B'=\\boldsymbol E\\cdot\\boldsymbol B=b^2$．$B'^2$ について $B'^4-b^2B'^2-b^4=0$，$B'^2=\\varphi b^2$．よって $|\\boldsymbol B'|=b\\sqrt\\varphi\\approx1.272b$，$|\\boldsymbol E'|=b^2/B'=b/\\sqrt\\varphi\\approx0.786b$．"
+   }
+  ],
+  "idea": {
+   "tex": "電磁場の2つの不変量により，E=0 となる系や E∥B となる系での場の大きさがブーストを具体的に計算しなくても決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "電磁場のローレンツ変換",
+   "電磁場の不変量",
+   "ドリフト速度"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SR-04-078",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SR-31",
+  "level": 3,
+  "minutes": 30,
+  "theme": "運動電荷の電場とフラックスの集中",
+  "topic": "運動電荷の電場とフラックスの集中",
+  "statement": {
+   "tex": "点電荷 $q$ が $z$ 軸上を一定速度 $v=\\beta c$ で運動しており，時刻 $t=0$ に原点を通過する．$t=0$ における電場は，極角 $\\theta$（$z$ 軸から測る）を用いて\n\\[ \\boldsymbol E=\\frac{q}{4\\pi\\varepsilon_0}\\frac{(1-\\beta^2)}{(1-\\beta^2\\sin^2\\theta)^{3/2}}\\frac{\\boldsymbol r}{r^3} \\]\nで与えられることが知られている．\n\\begin{enumerate}\n\\item 静止系の電場をローレンツ変換してこの式を導け．また $t=0$ での磁場 $\\boldsymbol B$ を求めよ．\n\\item 原点中心の球面上で，赤道面から $|\\cos\\theta|\\le u$ の帯を貫く電気力線束が全束 $q/\\varepsilon_0$ に占める割合 $f(u)$ を求めよ．\n\\item 全束の半分が通る帯の幅を与える $u_{1/2}$ を $\\beta$ で表し，$\\gamma=10$ のとき赤道面からの角度幅（度）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 式は解説参照，$\\boldsymbol B=\\dfrac{\\boldsymbol v\\times\\boldsymbol E}{c^2}$　(2) $f(u)=\\dfrac{u}{\\sqrt{1-\\beta^2+\\beta^2u^2}}$　(3) $u_{1/2}=\\sqrt{\\dfrac{1-\\beta^2}{4-\\beta^2}}$，$\\gamma=10$ で約 $\\pm3.3^\\circ$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 電荷の静止系 $S'$ で $\\boldsymbol E'=k\\boldsymbol r'/r'^3$（$k=q/4\\pi\\varepsilon_0$），$\\boldsymbol B'=0$．$S$ への変換で，運動方向成分は $E_z=E'_z$，垂直成分は $E_\\perp=\\gamma E'_\\perp$，$\\boldsymbol B=\\boldsymbol v\\times\\boldsymbol E/c^2$．$t=0$ では $x'=x,\\ y'=y,\\ z'=\\gamma z$．よって\n\\[ \\boldsymbol E=\\frac{k\\gamma\\,\\boldsymbol r}{(x^2+y^2+\\gamma^2z^2)^{3/2}}. \\]\n$x^2+y^2+\\gamma^2z^2=\\gamma^2r^2(1-\\beta^2\\sin^2\\theta)$ より $\\boldsymbol E=k(1-\\beta^2)\\boldsymbol r/[r^3(1-\\beta^2\\sin^2\\theta)^{3/2}]$．磁場は $\\boldsymbol B=\\boldsymbol v\\times\\boldsymbol E/c^2$（方位角方向）．\n(2) $\\mu=\\cos\\theta$ とすると半径 $r$ の球面での束は\n\\[ \\Phi(u)=2\\pi k\\int_{-u}^{u}\\frac{(1-\\beta^2)\\,d\\mu}{(1-\\beta^2+\\beta^2\\mu^2)^{3/2}}. \\]\n$\\int\\frac{a^2d\\mu}{(a^2+\\beta^2\\mu^2)^{3/2}}=\\frac{\\mu}{\\sqrt{a^2+\\beta^2\\mu^2}}$（$a^2=1-\\beta^2$）より $\\Phi(u)=4\\pi k\\,u/\\sqrt{1-\\beta^2+\\beta^2u^2}$．$u=1$ で $4\\pi k=q/\\varepsilon_0$（ガウスの法則と整合）なので\n\\[ f(u)=\\frac{u}{\\sqrt{1-\\beta^2+\\beta^2u^2}}. \\]\n(3) $f=1/2$：$4u^2=1-\\beta^2+\\beta^2u^2$ より $u_{1/2}=\\sqrt{(1-\\beta^2)/(4-\\beta^2)}$．$\\beta\\to1$ で $u_{1/2}\\approx1/(\\sqrt3\\gamma)$．$\\gamma=10$（$\\beta^2=0.99$）では $u_{1/2}=\\sqrt{0.01/3.01}=0.0576$，赤道面からの角度 $\\arcsin0.0576\\approx3.3^\\circ$．全束の半分が $\\pm3.3^\\circ$ のパンケーキ状の帯に集中する．"
+   }
+  ],
+  "idea": {
+   "tex": "運動する点電荷の電場を変換で導いたうえで，電気力線束の半分が通る帯幅 ~1/(√3γ) を求め，電場のパンケーキ化を定量化する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $f(u)$：u/sqrt(1-β^2+β^2u^2)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "電磁場のローレンツ変換",
+   "運動電荷",
+   "ガウスの法則",
+   "パンケーキ化"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SR-04-079",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SR-31",
+  "level": 3,
+  "minutes": 35,
+  "theme": "傾いたコンデンサの電場変換",
+  "topic": "傾いたコンデンサの電場変換",
+  "statement": {
+   "tex": "慣性系 S で静止した十分大きな平行板コンデンサがあり，極板は $xy$ 面内の単位法線 $\\boldsymbol{n}=(\\sin\\theta,\\cos\\theta,0)$（$0<\\theta<\\pi/2$）に垂直な平面で，極板間の電場は $\\boldsymbol{E}=E_0\\boldsymbol{n}$，磁場はない．S に対して $+x$ 方向に速さ $v$ で動く系 S$'$ を考え，$\\gamma=1/\\sqrt{1-v^2/c^2}$ とする．極板の外側では両系とも電磁場はゼロとする．\n\\begin{enumerate}\n\\item S$'$ における極板間の $\\boldsymbol{E}'$，$\\boldsymbol{B}'$ を求めよ．\n\\item S$'$ で（ある時刻 $t'$ に）見た極板の単位法線 $\\boldsymbol{n}'$ を求め，$\\boldsymbol{E}'$ が極板に垂直でないことを示せ．$\\boldsymbol{E}'$ と $\\boldsymbol{n}'$ のなす角 $\\psi$ について $\\tan\\psi$ を求めよ．\n\\item 電荷の不変性から S$'$ での面電荷密度 $\\sigma'$ を求め（$\\sigma_0=\\varepsilon_0E_0$），$\\boldsymbol{E}'\\cdot\\boldsymbol{n}'=\\sigma'/\\varepsilon_0$ を確かめよ．また $\\boldsymbol{E}'$ の極板接線成分が極板の内外で不連続になる理由を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\boldsymbol{E}'=E_0(\\sin\\theta,\\gamma\\cos\\theta,0)$，$\\boldsymbol{B}'=(0,0,-\\gamma vE_0\\cos\\theta/c^2)$　(2) $\\boldsymbol{n}'\\propto(\\gamma\\sin\\theta,\\cos\\theta,0)$，$\\tan\\psi=\\gamma\\beta^2\\sin\\theta\\cos\\theta$（$\\beta=v/c$）　(3) $\\sigma'=\\gamma\\sigma_0/\\sqrt{\\cos^2\\theta+\\gamma^2\\sin^2\\theta}$；動く極板（面電流）を横切る磁場の跳びのため，$|E'_t|=|u_n||B'_z|$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 場の変換（$+x$ ブースト）：$E'_x=E_x$，$E'_y=\\gamma(E_y-vB_z)$，$B'_z=\\gamma(B_z-vE_y/c^2)$．$E_x=E_0\\sin\\theta$，$E_y=E_0\\cos\\theta$，$\\boldsymbol{B}=0$ より\n\\[ \\boldsymbol{E}'=E_0(\\sin\\theta,\\ \\gamma\\cos\\theta,\\ 0),\\qquad B'_z=-\\gamma\\frac{v}{c^2}E_0\\cos\\theta. \\]\n\n(2) 極板 $x\\sin\\theta+y\\cos\\theta=\\text{const}$ に $x=\\gamma(x'+vt')$，$y=y'$ を代入すると $\\gamma\\sin\\theta\\,x'+\\cos\\theta\\,y'=\\text{const}-\\gamma vt'\\sin\\theta$．よって\n\\[ \\boldsymbol{n}'=\\frac{(\\gamma\\sin\\theta,\\cos\\theta,0)}{\\sqrt{\\gamma^2\\sin^2\\theta+\\cos^2\\theta}}. \\]\n$\\boldsymbol{E}'\\propto(\\sin\\theta,\\gamma\\cos\\theta)$ と $(\\gamma\\sin\\theta,\\cos\\theta)$ は $\\gamma\\ne1$ で平行でない．接線 $\\boldsymbol{t}'\\propto(\\cos\\theta,-\\gamma\\sin\\theta)$ を用いて\n\\[ E'_n=\\frac{\\gamma E_0}{\\sqrt{\\cos^2\\theta+\\gamma^2\\sin^2\\theta}},\\qquad E'_t=-\\frac{(\\gamma^2-1)E_0\\sin\\theta\\cos\\theta}{\\sqrt{\\cos^2\\theta+\\gamma^2\\sin^2\\theta}}, \\]\n$\\tan\\psi=|E'_t|/E'_n=(\\gamma^2-1)\\sin\\theta\\cos\\theta/\\gamma=\\gamma\\beta^2\\sin\\theta\\cos\\theta$．\n\n(3) 極板上の接線ベクトル $(\\cos\\theta,-\\sin\\theta)$ は S$'$ で $x$ 成分のみ $1/\\gamma$ 倍され，長さが $\\sqrt{\\cos^2\\theta/\\gamma^2+\\sin^2\\theta}$ 倍になる（$z$ 方向は不変）．電荷は不変なので\n\\[ \\sigma'=\\frac{\\sigma_0}{\\sqrt{\\cos^2\\theta/\\gamma^2+\\sin^2\\theta}}=\\frac{\\gamma\\sigma_0}{\\sqrt{\\cos^2\\theta+\\gamma^2\\sin^2\\theta}}, \\]\nこれは $\\varepsilon_0E'_n$ と一致し，ガウスの法則が S$'$ でも成り立つ．\n一方，極板外で $\\boldsymbol{E}'=0$ なのに内側で $E'_t\\ne0$．静止境界なら接線成分は連続だが，S$'$ では極板が速度 $\\boldsymbol{u}=(-v,0,0)$ で動き，極板を境に磁場が $0$ から $B'_z$ へ跳ぶ（帯電板の運動が面電流をつくる）．極板をまたぐ細長い閉路にファラデーの法則を適用すると，境界の移動で閉路内の磁束が時間変化するので，$|[E_t]|=|u_n|\\,|[B]|$ が成り立つ．実際 $u_n=\\boldsymbol{u}\\cdot\\boldsymbol{n}'=-\\gamma v\\sin\\theta/\\sqrt{\\cos^2\\theta+\\gamma^2\\sin^2\\theta}$ と $|B'_z|=\\gamma vE_0\\cos\\theta/c^2$ の積は $(\\gamma^2-1)E_0\\sin\\theta\\cos\\theta/\\sqrt{\\cos^2\\theta+\\gamma^2\\sin^2\\theta}=|E'_t|$ に等しい．"
+   }
+  ],
+  "idea": {
+   "tex": "傾いた極板では，変換後の電場が収縮した極板に垂直にならない．法線成分は電荷の不変性とガウスの法則で，接線成分のずれは動く境界での磁場の跳びで説明できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "電磁場のローレンツ変換",
+   "コンデンサ",
+   "電荷の不変性",
+   "ローレンツ収縮",
+   "境界条件"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SR-04-080",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SR-31",
+  "level": 3,
+  "minutes": 25,
+  "theme": "電荷と電流をもつ導線の場が消える系",
+  "topic": "電荷と電流をもつ導線の場が消える系",
+  "statement": {
+   "tex": "ガウス単位系を用いる．無限に長い細い直線導線が $z$ 軸上にあり，実験室系 $S$ で線電荷密度 $\\lambda$ と電流 $I$（いずれも正，電流は $+z$ 向き）をもつ．導線から距離 $r$ の点の場は $E_r=2\\lambda/r$，$B_\\varphi=2I/(cr)$ である．$S$ に対して $+z$ 方向に速さ $v$ で動く系 $S'$ を考える．\n\\begin{enumerate}\n\\item 静止した正イオン（線密度 $\\lambda_0$）と速さ $u$ で $+z$ 向きに流れる電子（実験室系での線密度 $-\\lambda_0$）からなる中性導線がある．電子とともに動く系での導線の線電荷密度を求めよ．\n\\item 一般の $(\\lambda,I)$ に戻る．$|I|>\\lambda c$ のとき，電場が完全に消える慣性系が存在することを示し，その速さ $v$ とその系での電流 $I'$ を $\\lambda, I, c$ で表せ．\n\\item $|I|<\\lambda c$ のとき磁場が消える系の速さと，その系での線電荷密度 $\\lambda'$ を求めよ．$|I|=\\lambda c$ のときはどうなるか，不変量 $E^2-B^2$ を用いて説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\lambda'=\\gamma_u\\beta_u^2\\lambda_0$（$\\beta_u=u/c$） (2) $v=\\lambda c^2/I$，$I'=\\sqrt{I^2-\\lambda^2c^2}$ (3) $v=I/\\lambda$，$\\lambda'=\\sqrt{\\lambda^2-I^2/c^2}$；$|I|=\\lambda c$ では $E^2-B^2=0$ かつ $E\\ne0$ で，どちらかを消す系は存在しない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "4元電流 $(c\\lambda, I)$ の $z$ 方向ブーストにより\n\\[ \\lambda'=\\gamma\\Big(\\lambda-\\frac{vI}{c^2}\\Big),\\qquad I'=\\gamma(I-v\\lambda),\\qquad \\gamma=\\frac{1}{\\sqrt{1-v^2/c^2}}. \\]\n場は導線の静的な場の式 $E'_r=2\\lambda'/r$，$B'_\\varphi=2I'/(cr)$ で与えられ，場の変換則 $E'_r=\\gamma(E_r-\\beta B_\\varphi)$，$B'_\\varphi=\\gamma(B_\\varphi-\\beta E_r)$ とも一致する．\n\\begin{enumerate}\n\\item 実験室系で $\\lambda=0$，$I=-\\lambda_0\\cdot u$（電子の負電荷が $+z$ に流れる）．$v=u$ として $\\lambda'=\\gamma_u(0+u^2\\lambda_0/c^2)=\\gamma_u\\beta_u^2\\lambda_0$．直観的には，イオンは $-u$ で動くので密度が $\\gamma_u\\lambda_0$ に増え，電子は静止系に移るので固有密度 $-\\lambda_0/\\gamma_u$ に減り，和が $\\lambda_0(\\gamma_u-1/\\gamma_u)=\\gamma_u\\beta_u^2\\lambda_0$．中性導線でも電子系では正に帯電し，電子は電場による力を受ける（実験室系では磁気力として見えるもの）．\n\\item $\\lambda'=0$ とすると $v=\\lambda c^2/I$．$v<c$ には $|I|>\\lambda c$ が必要．このとき $\\gamma=|I|/\\sqrt{I^2-\\lambda^2c^2}$ で\n\\[ I'=\\gamma\\Big(I-\\frac{\\lambda^2c^2}{I}\\Big)=\\frac{I}{\\sqrt{I^2-\\lambda^2c^2}}\\cdot\\frac{I^2-\\lambda^2c^2}{I}=\\sqrt{I^2-\\lambda^2c^2}. \\]\nこれは不変量 $B^2-E^2=\\frac{4}{c^2r^2}(I^2-\\lambda^2c^2)$ が $S'$ で $B'^2$ に等しいことと整合する．\n\\item $I'=0$ より $v=I/\\lambda<c$（$|I|<\\lambda c$）．$\\gamma=\\lambda/\\sqrt{\\lambda^2-I^2/c^2}$ で $\\lambda'=\\gamma(\\lambda-I^2/(\\lambda c^2))=\\sqrt{\\lambda^2-I^2/c^2}$．$|I|=\\lambda c$ では $E^2-B^2=0$ だが $E,B\\neq0$ である（$\\boldsymbol E\\cdot\\boldsymbol B=0$ も 0）．どの系でも $E'^2=B'^2$ なので一方だけを 0 にはできず，必要な速さ $v=c$ は到達不能である．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "線電荷・電流の4元ベクトルとしての変換から，E または B を消す系の存在条件が不変量 E^2-B^2 の符号で決まることを導く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ローレンツ変換",
+   "4元電流",
+   "場の不変量",
+   "線電荷"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SR-04-081",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SR-31",
+  "level": 3,
+  "minutes": 30,
+  "theme": "磁場中を動く誘電・磁性体板の電圧",
+  "topic": "磁場中を動く誘電・磁性体板の電圧",
+  "statement": {
+   "tex": "ガウス単位系を用いる．実験室系で一様な静磁場 $\\boldsymbol B=B\\hat z$ があり，電場はない．$0<x<d$ を占める無限に広い板（誘電率 $\\varepsilon$，透磁率 $\\mu$，電気的に中性で電荷は自由に動けない）が，速度 $\\boldsymbol v=v\\hat y$ で等速運動している．板の外は真空とする．\n\\begin{enumerate}\n\\item 板の静止系で，板の外と内の電場と磁場を求めよ（相対論的に正確に）．\n\\item 実験室系での板内部の電場 $E_x$ と，板の両面間の電位差 $V=\\phi(0)-\\phi(d)$ を求めよ．\n\\item 板が誘電体でも磁性体でも $V\\ne0$ となるのに，ある条件では $V=0$ となる．その条件を求め，完全導体板（$\\varepsilon\\to\\infty$）の場合と比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 外：$E'_x=\\gamma vB/c$，$B'_z=\\gamma B$．内：$E'_x=\\gamma vB/(c\\varepsilon)$，$B'_z=\\mu\\gamma B$ (2) $E_x=-\\gamma^2\\frac{vB}{c}\\frac{\\varepsilon\\mu-1}{\\varepsilon}$，$V=-\\gamma^2\\frac{vBd}{c}\\cdot\\frac{\\varepsilon\\mu-1}{\\varepsilon}$ (3) $\\varepsilon\\mu=1$．導体では $V=-\\gamma^2\\mu vBd/c$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 板の静止系 $S'$ は実験室に対し $+y$ 方向に $v$ で動く．$\\boldsymbol E'=\\gamma(\\boldsymbol E+\\boldsymbol\\beta\\times\\boldsymbol B)$，$\\boldsymbol B'_\\perp=\\gamma(\\boldsymbol B-\\boldsymbol\\beta\\times\\boldsymbol E)$ より，板の外（実験室では $E=0$）では\n\\[ \\boldsymbol E'=\\gamma\\beta B\\,(\\hat y\\times\\hat z)=\\gamma\\frac{vB}{c}\\hat x,\\qquad \\boldsymbol B'=\\gamma B\\hat z. \\]\n$S'$ では板は静止した線形媒質．$x$ 方向（法線）の $D$ が連続（自由電荷なし）なので $\\varepsilon E'_{\\rm in}=E'_{\\rm out}$，$E'_{\\rm in}=\\gamma vB/(c\\varepsilon)$．接線成分 $H_z$ が連続なので $B'_{\\rm in}=\\mu\\gamma B$．\n\\item $S'$ から実験室への逆変換（$S'$ から見て実験室は $-v$）：$E_x=\\gamma(E'_x-\\beta B'_z)$．\n\\[ \\text{外：}\\ \\gamma(\\gamma\\beta B-\\beta\\gamma B)=0,\\qquad \\text{内：}\\ E_x=\\gamma^2\\beta B\\Big(\\frac1\\varepsilon-\\mu\\Big)=-\\gamma^2\\frac{vB}{c}\\,\\frac{\\varepsilon\\mu-1}{\\varepsilon}. \\]\n外の場が 0 となり矛盾はない．$V=\\phi(0)-\\phi(d)=\\int_0^dE_x\\,dx=-\\gamma^2\\dfrac{vBd}{c}\\dfrac{\\varepsilon\\mu-1}{\\varepsilon}$．面 $x=0$ の束縛電荷は $\\sigma=E_x/4\\pi$，$x=d$ では $-E_x/4\\pi$．\n\\item $V=0 \\iff \\varepsilon\\mu=1$．分極（$\\varepsilon>1$）と磁化（$\\mu>1$）は，実験室から見ると電場への寄与が同じ向き（動く磁化は電気分極 $\\boldsymbol\\beta\\times\\boldsymbol M$ を伴う）で，$\\varepsilon\\mu-1$ という組み合わせだけが現れる（Wilson–Wilson 型の結果）．完全導体では $E'_{\\rm in}=0$ なので $E_x=-\\gamma^2\\mu vB/c$，$V=-\\gamma^2\\mu vBd/c$ で，$\\varepsilon\\to\\infty$ の極限と一致する．$\\mu=1$ なら導体で $|V|=\\gamma^2 vBd/c$，誘電体ではその $(1-1/\\varepsilon)$ 倍．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "板の静止系で静電・静磁境界条件を課してから変換し戻すと，誘電率と透磁率が εμ−1 の組でしか効かないことが分かる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $E_x$：-γ^2vB/c(εμ-1)/ε ; $V$：-γ^2vBd/c(εμ-1)/ε\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "運動媒質",
+   "ローレンツ変換",
+   "誘電体",
+   "磁性体",
+   "Wilson-Wilson"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SR-04-082",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SR-31",
+  "level": 3,
+  "minutes": 25,
+  "theme": "質量をもつ光子（Proca場）のMaxwell方程式",
+  "topic": "質量をもつ光子（Proca場）のMaxwell方程式",
+  "statement": {
+   "tex": "Gauss 単位系で，光子が質量をもつと仮定した Proca 方程式\n\\[ \\partial_\\mu F^{\\mu\\nu}+\\mu^2A^\\nu=\\frac{4\\pi}{c}J^\\nu,\\qquad F^{\\mu\\nu}=\\partial^\\mu A^\\nu-\\partial^\\nu A^\\mu \\]\nを考える（$\\mu$ は長さの逆数の次元をもつ定数，$A^\\mu=(\\phi,\\boldsymbol{A})$，$J^\\mu=(c\\rho,\\boldsymbol{J})$，$F^{i0}=E^i$）．\n\\begin{enumerate}\n\\item $\\nu=0$ 成分から Gauss の法則がどう修正されるかを $\\boldsymbol{E},\\phi,\\rho$ で書け．\n\\item 電流が保存する（$\\partial_\\nu J^\\nu=0$）とき，Lorenz 条件 $\\partial_\\nu A^\\nu=0$ はゲージ選択ではなく方程式から自動的に従うことを示せ．\n\\item 原点に静止した点電荷 $q$ の静電ポテンシャル $\\phi(r)$ を求めよ．さらに，半径 $R$ の球面を貫く電場の流束 $\\oint\\boldsymbol{E}\\cdot d\\boldsymbol{S}$ を求め，$4\\pi q$ からのずれを解釈せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\nabla\\cdot\\boldsymbol{E}+\\mu^2\\phi=4\\pi\\rho$ (2) 証明（解説参照） (3) $\\phi=q\\,e^{-\\mu r}/r$，流束 $=4\\pi q(1+\\mu R)e^{-\\mu R}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\nu=0$：$\\partial_iF^{i0}+\\mu^2A^0=\\frac{4\\pi}{c}c\\rho$．$F^{i0}=E^i$，$A^0=\\phi$ より $\\nabla\\cdot\\boldsymbol{E}+\\mu^2\\phi=4\\pi\\rho$．\n\n(2) 両辺に $\\partial_\\nu$ を作用させる．$\\partial_\\nu\\partial_\\mu F^{\\mu\\nu}$ は，$\\partial_\\nu\\partial_\\mu$ が $\\mu\\nu$ について対称，$F^{\\mu\\nu}$ が反対称なので，添字を入れ替えて $\\partial_\\nu\\partial_\\mu F^{\\mu\\nu}=\\partial_\\mu\\partial_\\nu F^{\\nu\\mu}=-\\partial_\\mu\\partial_\\nu F^{\\mu\\nu}$ となり $0$．よって $\\mu^2\\partial_\\nu A^\\nu=\\frac{4\\pi}{c}\\partial_\\nu J^\\nu=0$．$\\mu\\ne0$ なので $\\partial_\\nu A^\\nu=0$ が必然的に成り立つ．質量項がゲージ対称性 $A^\\mu\\to A^\\mu+\\partial^\\mu\\Lambda$ を破るため，Lorenz 条件はもはや選択ではなく運動方程式の帰結になる（$\\mu\\to0$ ではこの結論は消える）．\n\n(3) 静的なら $\\boldsymbol{E}=-\\nabla\\phi$ で，(1) より $-\\nabla^2\\phi+\\mu^2\\phi=4\\pi q\\,\\delta^3(\\boldsymbol{r})$．$r>0$ で $\\frac{1}{r}\\frac{d^2}{dr^2}(r\\phi)=\\mu^2\\phi$，無限遠で減衰する解は $\\phi=Ce^{-\\mu r}/r$．原点近傍で Coulomb 型 $q/r$ に一致することから $C=q$：\n\\[ \\phi(r)=\\frac{q\\,e^{-\\mu r}}{r}. \\]\n電場は $E_r=-\\phi'=q\\,e^{-\\mu r}(1+\\mu r)/r^2$ なので，流束は\n\\[ \\oint\\boldsymbol{E}\\cdot d\\boldsymbol{S}=4\\pi R^2E_r(R)=4\\pi q(1+\\mu R)e^{-\\mu R}<4\\pi q. \\]\n(1) を体積積分すると流束 $=4\\pi q-\\mu^2\\int_{r<R}\\phi\\,dV$ であり，$\\mu^2\\phi/4\\pi$ が電荷を遮蔽する「有効な負の電荷密度」として働く．実際 $\\mu^2\\int_0^R 4\\pi r^2\\,\\frac{e^{-\\mu r}}{r}dr=4\\pi[1-(1+\\mu R)e^{-\\mu R}]$ で整合する．$R\\to\\infty$ で流束は $0$ となり，Gauss の法則による電荷の測定が遠方では不可能になる．"
+   }
+  ],
+  "idea": {
+   "tex": "Proca質量項によりLorenz条件が電流保存から強制され，静電場は湯川型に遮蔽されてGaussの法則の流束が距離とともに減少する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Maxwell方程式",
+   "電磁場テンソル",
+   "Proca方程式",
+   "湯川ポテンシャル",
+   "Lorenz条件",
+   "光子質量"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SR-04-083",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SR-31",
+  "level": 3,
+  "minutes": 30,
+  "theme": "アクシオン電磁気学と誘導電流の保存",
+  "topic": "アクシオン電磁気学と誘導電流の保存",
+  "statement": {
+   "tex": "Gauss 単位系で，空間・時間に依存するスカラー場 $\\theta(\\boldsymbol{r},t)$ が電磁場と結合する系（アクシオン電磁気学）を考える．Maxwell 方程式の源の側に，次の誘導電荷・電流が加わる：\n\\[ \\rho_\\theta=-\\frac{\\kappa}{4\\pi}\\nabla\\theta\\cdot\\boldsymbol{B},\\qquad \\boldsymbol{J}_\\theta=\\frac{\\kappa}{4\\pi}\\left(\\dot\\theta\\,\\boldsymbol{B}+c\\,\\nabla\\theta\\times\\boldsymbol{E}\\right), \\]\nここで $\\kappa$ は定数で，斉次方程式 $\\nabla\\cdot\\boldsymbol{B}=0$，$\\nabla\\times\\boldsymbol{E}=-\\frac{1}{c}\\partial_t\\boldsymbol{B}$ はそのまま成り立つ．\n\\begin{enumerate}\n\\item $\\theta$ が任意の関数であっても，$\\partial_t\\rho_\\theta+\\nabla\\cdot\\boldsymbol{J}_\\theta=0$ が恒等的に成り立つことを示せ．（これは，Maxwell 方程式の左辺が反対称テンソルの発散であることから源が保存しなければならない，という整合性条件と矛盾しない．）\n\\item 物質内部 $z<0$ で $\\theta=\\theta_0$，外部 $z>0$ で $\\theta=0$ である（$\\theta=\\theta_0[1-H(z)]$，$H$ は階段関数）．境界面 $z=0$ に一様な場 $\\boldsymbol{E},\\boldsymbol{B}$ がかかっているとき，境界面に現れる面電荷密度 $\\sigma$ と面電流密度 $\\boldsymbol{K}$ を求めよ．\n\\item (2) の面電流は面内電場に垂直に流れる Hall 電流である．面 Hall 伝導度 $\\sigma_H$（$|\\boldsymbol{K}|=\\sigma_H|\\boldsymbol{E}_\\parallel|$）を求めよ．$\\kappa=\\alpha/\\pi$（$\\alpha=e^2/\\hbar c$），$\\theta_0=\\pi$ のとき，$\\sigma_H$ を $e^2/h$ を単位として表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照） (2) $\\sigma=\\frac{\\kappa\\theta_0}{4\\pi}B_z$，$\\boldsymbol{K}=-\\frac{c\\kappa\\theta_0}{4\\pi}\\hat{\\boldsymbol{z}}\\times\\boldsymbol{E}$ (3) $\\sigma_H=\\frac{c\\kappa\\theta_0}{4\\pi}$，$\\theta_0=\\pi$ で $\\sigma_H=\\frac{1}{2}\\frac{e^2}{h}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\partial_t\\rho_\\theta=-\\frac{\\kappa}{4\\pi}\\left(\\nabla\\dot\\theta\\cdot\\boldsymbol{B}+\\nabla\\theta\\cdot\\partial_t\\boldsymbol{B}\\right)$．\n一方 $\\nabla\\cdot(\\dot\\theta\\boldsymbol{B})=\\nabla\\dot\\theta\\cdot\\boldsymbol{B}+\\dot\\theta\\,\\nabla\\cdot\\boldsymbol{B}=\\nabla\\dot\\theta\\cdot\\boldsymbol{B}$，\n$\\nabla\\cdot(\\nabla\\theta\\times\\boldsymbol{E})=\\boldsymbol{E}\\cdot(\\nabla\\times\\nabla\\theta)-\\nabla\\theta\\cdot(\\nabla\\times\\boldsymbol{E})=\\frac{1}{c}\\nabla\\theta\\cdot\\partial_t\\boldsymbol{B}$．\nよって $\\nabla\\cdot\\boldsymbol{J}_\\theta=\\frac{\\kappa}{4\\pi}\\left(\\nabla\\dot\\theta\\cdot\\boldsymbol{B}+\\nabla\\theta\\cdot\\partial_t\\boldsymbol{B}\\right)$ で，和は恒等的に $0$．保存は $\\theta$ の運動方程式によらず，斉次 Maxwell 方程式（すなわち $\\partial_\\mu\\tilde F^{\\mu\\nu}=0$）と回転の発散が $0$ であることだけから従う．共変的には $J_\\theta^\\nu\\propto\\partial_\\mu\\theta\\,\\tilde F^{\\mu\\nu}=\\partial_\\mu(\\theta\\tilde F^{\\mu\\nu})$ で，$\\partial_\\nu\\partial_\\mu(\\theta\\tilde F^{\\mu\\nu})=0$ は $\\tilde F$ の反対称性による．\n\n(2) $\\nabla\\theta=-\\theta_0\\delta(z)\\hat{\\boldsymbol{z}}$，$\\dot\\theta=0$．\n\\[ \\rho_\\theta=\\frac{\\kappa\\theta_0}{4\\pi}\\delta(z)B_z\\ \\Rightarrow\\ \\sigma=\\frac{\\kappa\\theta_0}{4\\pi}B_z, \\]\n\\[ \\boldsymbol{J}_\\theta=-\\frac{c\\kappa\\theta_0}{4\\pi}\\delta(z)\\,\\hat{\\boldsymbol{z}}\\times\\boldsymbol{E}\\ \\Rightarrow\\ \\boldsymbol{K}=-\\frac{c\\kappa\\theta_0}{4\\pi}\\hat{\\boldsymbol{z}}\\times\\boldsymbol{E}. \\]\n$\\hat{\\boldsymbol{z}}\\times\\boldsymbol{E}$ は面内電場 $\\boldsymbol{E}_\\parallel$ だけで決まり，それに垂直である．\n\n(3) $|\\hat{\\boldsymbol{z}}\\times\\boldsymbol{E}|=|\\boldsymbol{E}_\\parallel|$ より $\\sigma_H=\\frac{c\\kappa\\theta_0}{4\\pi}$．$\\kappa=\\alpha/\\pi=\\frac{e^2}{\\pi\\hbar c}$，$\\theta_0=\\pi$ を代入すると\n\\[ \\sigma_H=\\frac{c}{4\\pi}\\cdot\\frac{e^2}{\\pi\\hbar c}\\cdot\\pi=\\frac{e^2}{4\\pi\\hbar}=\\frac{e^2}{2h}. \\]\nすなわち $e^2/h$ の半整数倍の Hall 伝導度が表面に現れる（トポロジカル絶縁体表面の半整数量子 Hall 効果に対応）．また $\\sigma$ は磁場の法線成分に比例する電荷で，磁気単極子が電荷を帯びる Witten 効果と同じ起源をもつ．"
+   }
+  ],
+  "idea": {
+   "tex": "反対称テンソルの発散構造から源の保存が自動的に従うことを，θ項が作る誘導電流で確かめ，θの段差が半整数量子Hall伝導度を生むことを導く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "連続の式",
+   "電荷保存",
+   "アクシオン電磁気学",
+   "θ項",
+   "量子Hall効果",
+   "トポロジカル絶縁体"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SR-04-084",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SR-31",
+  "level": 3,
+  "minutes": 35,
+  "theme": "ラウエの定理と帯電球殻の張力",
+  "topic": "ラウエの定理と帯電球殻の張力",
+  "statement": {
+   "tex": "有界な系（有限領域の外で $T^{\\mu\\nu}=0$）が $\\partial_\\nu T^{\\mu\\nu}=0$ を満たすとする（$c=1$，ガウス単位系）．\n\\begin{enumerate}\n\\item 系が定常（すべての成分が時間によらない）ならば $\\int T^{ij}d^3x=0$ であることを示せ．\n\\item 半径 $R$，電荷 $Q$ の薄い導体球殻の外側の静電場について，電磁場の $\\int T^{ij}_{\\rm EM}d^3x$ を求めよ（電磁場のトレースレス性を用いてよい）．(1) を満たすために球殻の物質が持つべき一様な面張力 $\\sigma$（球殻の接平面内で等方的な2次元応力 $-\\sigma$）を求め，静電気圧とラプラスの式による力の釣り合いの結果と一致することを確かめよ．\n\\item 球殻を含めず電磁場だけで考えると，静止系で $\\int T^{xx}_{\\rm EM}=U/3$（$U$ は静電エネルギー）である．$x$ 方向に速度 $v$ で動く系での電磁場の運動量 $P^x=\\int T'^{0x}d^3x'$ を求め，$v\\ll1$ で $P^x\\simeq\\frac43Uv$ となること（いわゆる 4/3 問題）を示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $\\int T^{ij}_{\\rm EM}=\\frac{Q^2}{6R}\\delta^{ij}$，$\\sigma=\\frac{Q^2}{16\\pi R^3}$（静電気圧 $Q^2/(8\\pi R^4)=2\\sigma/R$ と一致）．\n(3) $P^x=\\gamma v(U+U/3)=\\frac43\\gamma Uv$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\partial_0T^{i0}+\\partial_kT^{ik}=0$ に $x^j$ を掛けて積分し部分積分すると，$\\frac{d}{dt}\\int T^{i0}x^jd^3x=\\int T^{ij}d^3x$（表面項は有界性で消える）．定常なら左辺 $=0$ なので $\\int T^{ij}d^3x=0$．\n\n(2) 静電場 $E=Q/r^2$（$r>R$）のエネルギー $U=\\int_R^\\infty\\frac{E^2}{8\\pi}4\\pi r^2dr=\\frac{Q^2}{2R}$．電磁場では $T^\\mu{}_\\mu=0$ より $\\int T^{ii}=\\int T^{00}=U$，球対称性から $\\int T^{ij}_{\\rm EM}=\\frac U3\\delta^{ij}=\\frac{Q^2}{6R}\\delta^{ij}$（直接 $T^{ij}=\\frac1{4\\pi}(-E^iE^j+\\frac12\\delta^{ij}E^2)$ を角度積分しても同じ）．\n球殻の応力は接平面への射影 $\\delta^{ij}-n^in^j$ に比例し，$\\int T^{ij}_{\\rm shell}=-\\sigma\\oint(\\delta^{ij}-n^in^j)dA=-\\sigma\\cdot4\\pi R^2\\cdot\\frac23\\delta^{ij}$．合計ゼロより\n\\[ \\frac{8\\pi R^2}{3}\\sigma=\\frac{Q^2}{6R}\\quad\\Rightarrow\\quad\\sigma=\\frac{Q^2}{16\\pi R^3}. \\]\n検算：球殻表面には外向きの静電気圧 $p=\\frac{E^2}{8\\pi}=\\frac{Q^2}{8\\pi R^4}$ が働き，ラプラスの式 $p=2\\sigma/R$ より $\\sigma=pR/2=\\frac{Q^2}{16\\pi R^3}$．一致する．\n\n(3) 静止系の $T^{\\mu\\nu}$ を $x$ 方向にブーストすると $T'^{0x}=\\gamma^2v(T^{00}+T^{xx})$（$T^{0x}=0$）．体積はローレンツ収縮で $d^3x'=d^3x/\\gamma$．よって $P^x=\\gamma v\\int(T^{00}+T^{xx})d^3x=\\gamma v(U+U/3)=\\frac43\\gamma Uv$．$v\\ll1$ で $\\frac43Uv$ となり，「質量」$U$ と合わない．球殻の張力（(2)）を含めれば $\\int T^{xx}_{\\rm total}=0$ となり $P^x=\\gamma vU_{\\rm tot}$ で4元ベクトルとして正しく変換する．"
+   }
+  ],
+  "idea": {
+   "tex": "定常系では全応力の体積積分がゼロ（ラウエの定理）．帯電球殻ではポアンカレ応力に相当する張力が必要で，その値は力の釣り合いと一致し，4/3問題を解消する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 証明\n(2) $\\int T^{ij}_{\\rm EM}$：(Q^2/(6R))δ^(ij) ; $\\sigma$：Q^2/(16πR^3)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラウエの定理",
+   "ビリアル恒等式",
+   "ポアンカレ応力",
+   "4/3問題",
+   "マクスウェル応力"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SR-04-085",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SR-31",
+  "level": 3,
+  "minutes": 30,
+  "theme": "異方的応力の回転とブースト（磁場）",
+  "topic": "異方的応力の回転とブースト（磁場）",
+  "statement": {
+   "tex": "静止系で $T^{\\alpha\\beta}=\\mathrm{diag}(\\rho,P_\\parallel,P_\\perp,P_\\perp)$（座標 $(t,x,y,z)$，$c=1$）の異方的な媒質を考える．\n\\begin{enumerate}\n\\item $z$ 軸まわりに角 $\\varphi$ だけ回転した直交座標での $T^{xy}$ を求め，どの回転でも対角であるための条件を述べよ．\n\\item 媒質が実験室系で $x$ 方向に速度 $v$ で動く場合と，$y$ 方向に動く場合のそれぞれについて，運動量密度 $T^{0x}$（または $T^{0y}$）を求めよ．運動量密度を $\\mu_{\\rm eff}\\gamma^2v$ と書いたときの「慣性質量密度」$\\mu_{\\rm eff}$ を答えよ．\n\\item 一様な磁場 $\\boldsymbol B=B\\hat x$ の電磁場（ガウス単位系）では $\\rho=\\frac{B^2}{8\\pi}$，$P_\\parallel=-\\frac{B^2}{8\\pi}$，$P_\\perp=+\\frac{B^2}{8\\pi}$ である．この「媒質」を $x$ 方向と $y$ 方向に動かしたときの運動量密度を求め，結果を電磁場の言葉（ポインティングベクトル）で解釈せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T^{xy}=(P_\\parallel-P_\\perp)\\sin\\varphi\\cos\\varphi$；条件 $P_\\parallel=P_\\perp$．\n(2) $x$ 方向：$\\gamma^2v(\\rho+P_\\parallel)$，$\\mu_{\\rm eff}=\\rho+P_\\parallel$；$y$ 方向：$\\gamma^2v(\\rho+P_\\perp)$，$\\mu_{\\rm eff}=\\rho+P_\\perp$．\n(3) $x$ 方向：$0$；$y$ 方向：$\\gamma^2v\\frac{B^2}{4\\pi}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 回転 $x'=x\\cos\\varphi+y\\sin\\varphi$ 等で $T'^{ij}=R^i{}_kR^j{}_lT^{kl}$．$R=\\begin{pmatrix}\\cos\\varphi&-\\sin\\varphi\\\\\\sin\\varphi&\\cos\\varphi\\end{pmatrix}$ として $T'^{xy}=\\cos\\varphi\\sin\\varphi\\,P_\\parallel-\\sin\\varphi\\cos\\varphi\\,P_\\perp=(P_\\parallel-P_\\perp)\\sin\\varphi\\cos\\varphi$（符号は回転の向きの取り方による）．すべての $\\varphi$ で $0$ となるのは $P_\\parallel=P_\\perp$ のときに限る．\n\n(2) $x$ 方向のブースト（実験室系で媒質が $+v$）：$T^{0x}_{\\rm lab}=\\Lambda^0{}_\\alpha\\Lambda^x{}_\\beta T^{\\alpha\\beta}=\\gamma\\cdot\\gamma v\\rho+\\gamma v\\cdot\\gamma P_\\parallel=\\gamma^2v(\\rho+P_\\parallel)$．同様に $y$ 方向では $\\gamma^2v(\\rho+P_\\perp)$．したがって慣性質量密度は運動方向の圧力を含む $\\mu_{\\rm eff}=\\rho+P_{\\rm 運動方向}$ で，異方的媒質では運動方向によって異なる．\n\n(3) $x$ 方向（磁場に平行）：$\\rho+P_\\parallel=0$ で運動量密度ゼロ．$y$ 方向（磁場に垂直）：$\\rho+P_\\perp=\\frac{B^2}{4\\pi}$，運動量密度 $\\gamma^2v\\frac{B^2}{4\\pi}$．\n解釈：磁場に沿って動いても磁場は変わらず電場も生じないので運動量はない．垂直に動くと実験室系で $\\boldsymbol E=-\\boldsymbol v\\times\\boldsymbol B$ が生じ，運動量密度 $\\frac{\\boldsymbol E\\times\\boldsymbol B}{4\\pi}$ を持つ．例えば $v\\ll1$ で $E=vB$，$|\\boldsymbol E\\times\\boldsymbol B|/4\\pi=vB^2/4\\pi$ で一致する（相対論的には $\\gamma^2$ 因子つき）．磁力線の張力（$P_\\parallel<0$）が慣性を打ち消すことがアルフベン波の相対論的扱いにも現れる．"
+   }
+  ],
+  "idea": {
+   "tex": "慣性質量密度はρ+P（運動方向の圧力）であり，異方的応力では方向依存する．磁場では磁力線方向の張力が慣性を完全に打ち消す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "エネルギー運動量テンソル",
+   "異方的圧力",
+   "慣性質量",
+   "磁気張力",
+   "ポインティングベクトル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SR-04-086",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SR-31",
+  "level": 3,
+  "minutes": 30,
+  "theme": "観測者分解と電場・磁場の平行化",
+  "topic": "観測者分解と電場・磁場の平行化",
+  "statement": {
+   "tex": "$c=1$，$\\eta=\\mathrm{diag}(-1,1,1,1)$ とし，電磁場テンソルを $F^{0i}=E^i$，$F^{ij}=\\epsilon^{ijk}B^k$ で定める．4元速度 $U^\\alpha$ の観測者が測る電場を $E_U^\\alpha=F^{\\alpha\\beta}U_\\beta$ とする．\n\\begin{enumerate}\n\\item $E_U^\\alpha U_\\alpha=0$ を示せ．また，観測者の静止系で $E_U^\\alpha=(0,\\boldsymbol E)$ となることを確かめよ．\n\\item ある慣性系で $\\boldsymbol E=(0,2,0)$，$\\boldsymbol B=(0,1,1)$（同じ単位）である．不変量 $\\boldsymbol E^2-\\boldsymbol B^2$ と $\\boldsymbol E\\cdot\\boldsymbol B$ を求めよ．\n\\item 電場と磁場が平行に見える観測者の速度は，$\\boldsymbol v/(1+v^2)=\\boldsymbol E\\times\\boldsymbol B/(\\boldsymbol E^2+\\boldsymbol B^2)$ を満たす向き・大きさで選べることが知られている．本問の場合の $\\boldsymbol v$ を求め，その系での $|\\boldsymbol E'|$ と $|\\boldsymbol B'|$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) $\\boldsymbol E^2-\\boldsymbol B^2=2$，$\\boldsymbol E\\cdot\\boldsymbol B=2$．\n(3) $\\boldsymbol v=\\frac{3-\\sqrt5}{2}\\hat x\\approx0.382\\hat x$；$|\\boldsymbol E'|=\\sqrt{1+\\sqrt5}\\approx1.80$，$|\\boldsymbol B'|=\\sqrt{\\sqrt5-1}\\approx1.11$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $E_U^\\alpha U_\\alpha=F^{\\alpha\\beta}U_\\alpha U_\\beta=0$（反対称×対称）．静止系では $U_\\beta=(-1,0,0,0)$ なので $E_U^\\alpha=-F^{\\alpha0}=F^{0\\alpha}$，すなわち $E_U^0=0$，$E_U^i=E^i$．\n\n(2) $\\boldsymbol E^2=4$，$\\boldsymbol B^2=2$ より $\\boldsymbol E^2-\\boldsymbol B^2=2$．$\\boldsymbol E\\cdot\\boldsymbol B=2$．\n\n(3) $\\boldsymbol E\\times\\boldsymbol B=(2\\cdot1-0\\cdot1,\\ 0\\cdot0-0\\cdot1,\\ 0\\cdot1-2\\cdot0)=(2,0,0)$，$\\boldsymbol E^2+\\boldsymbol B^2=6$ より $\\frac{v}{1+v^2}=\\frac13$，$v^2-3v+1=0$，$v=\\frac{3-\\sqrt5}{2}$（$v<1$ の根），向きは $+\\hat x$．\nその系で $\\boldsymbol E'\\parallel\\boldsymbol B'$ なので，不変量より $E'^2-B'^2=2$，$E'B'=2$．$E'^2$ について $E'^2-4/E'^2=2$，$E'^4-2E'^2-4=0$，$E'^2=1+\\sqrt5$．$B'^2=E'^2-2=\\sqrt5-1$．よって $|\\boldsymbol E'|=\\sqrt{1+\\sqrt5}\\approx1.799$，$|\\boldsymbol B'|=\\sqrt{\\sqrt5-1}\\approx1.112$．\n（直接確認：$x$ 方向ブーストで $E'_y=\\gamma(E_y-vB_z)$，$E'_z=\\gamma(E_z+vB_y)$，$B'_y=\\gamma(B_y+vE_z)$，$B'_z=\\gamma(B_z-vE_y)$ より $\\boldsymbol E'=\\gamma(0,2-v,v)$，$\\boldsymbol B'=\\gamma(0,1,1-2v)$．平行条件 $(2-v)(1-2v)=v$ は $v^2-3v+1=0$ と同値．）"
+   }
+  ],
+  "idea": {
+   "tex": "E·B≠0の場は適当な系で電場と磁場が平行になり，その大きさは2つのローレンツ不変量だけで決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "電磁場テンソル",
+   "観測者分解",
+   "ローレンツ不変量",
+   "場の変換"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SR-04-087",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SR-31",
+  "level": 3,
+  "minutes": 30,
+  "theme": "E∥Bとなる慣性系と黄金比",
+  "topic": "E∥Bとなる慣性系と黄金比",
+  "statement": {
+   "tex": "ある慣性系で一様・一定の電磁場\n\\[ \\boldsymbol{E}=E_0\\,\\hat{\\boldsymbol{y}},\\qquad \\boldsymbol{B}=\\frac{E_0}{c}(\\hat{\\boldsymbol{y}}+\\hat{\\boldsymbol{z}}) \\]\nが存在する．\n\\begin{enumerate}\n\\item ローレンツ不変量 $E^2-c^2B^2$ と $\\boldsymbol{E}\\cdot\\boldsymbol{B}$ を計算し，電場または磁場の一方が消える慣性系が存在しないことを示せ．\n\\item $x$ 方向に速さ $v=\\beta c$ で動く系 $S'$ で $\\boldsymbol{E}'\\parallel\\boldsymbol{B}'$ となるような $\\beta$ を求めよ．\n\\item その系での $|\\boldsymbol{E}'|$ と $c|\\boldsymbol{B}'|$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E^2-c^2B^2=-E_0^2$，$c\\,\\boldsymbol{E}\\cdot\\boldsymbol{B}=E_0^2\\neq0$　(2) $\\beta=\\dfrac{3-\\sqrt5}{2}=\\varphi^{-2}\\approx0.382$（$\\varphi$ は黄金比）　(3) $|\\boldsymbol{E}'|=E_0/\\sqrt{\\varphi}\\approx0.786E_0$，$c|\\boldsymbol{B}'|=\\sqrt{\\varphi}E_0\\approx1.272E_0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $E^2-c^2B^2=E_0^2-2E_0^2=-E_0^2$，$\\boldsymbol{E}\\cdot\\boldsymbol{B}=E_0^2/c$．$\\boldsymbol{E}\\cdot\\boldsymbol{B}$ は不変量であり，$\\boldsymbol{E}'=0$ または $\\boldsymbol{B}'=0$ なら 0 になるはずなので，そのような系はない．\n(2) $\\boldsymbol{v}=v\\hat{\\boldsymbol{x}}$ の変換は $E'_x=E_x,\\ B'_x=B_x$，$\\boldsymbol{E}'_\\perp=\\gamma(\\boldsymbol{E}+\\boldsymbol{v}\\times\\boldsymbol{B})_\\perp$，$\\boldsymbol{B}'_\\perp=\\gamma(\\boldsymbol{B}-\\boldsymbol{v}\\times\\boldsymbol{E}/c^2)_\\perp$．$\\boldsymbol{v}\\times\\boldsymbol{B}=\\beta E_0(\\hat{\\boldsymbol{x}}\\times(\\hat{\\boldsymbol{y}}+\\hat{\\boldsymbol{z}}))=\\beta E_0(\\hat{\\boldsymbol{z}}-\\hat{\\boldsymbol{y}})$，$\\boldsymbol{v}\\times\\boldsymbol{E}/c=\\beta E_0\\hat{\\boldsymbol{z}}$ より\n\\[ \\boldsymbol{E}'=\\gamma E_0(0,\\,1-\\beta,\\,\\beta),\\qquad c\\boldsymbol{B}'=\\gamma E_0(0,\\,1,\\,1-\\beta). \\]\n平行条件 $(1-\\beta)^2=\\beta$，すなわち $\\beta^2-3\\beta+1=0$，$\\beta<1$ から $\\beta=\\frac{3-\\sqrt5}{2}$．$\\varphi=\\frac{1+\\sqrt5}{2}$ とすると $\\varphi^2=\\varphi+1=\\frac{3+\\sqrt5}{2}$ なので $\\beta=\\varphi^{-2}$．（一般式 $\\beta/(1+\\beta^2)=c|\\boldsymbol{E}\\times\\boldsymbol{B}|/(E^2+c^2B^2)=1/3$ とも一致．）\n(3) 不変量から $e\\equiv|\\boldsymbol{E}'|,\\ b\\equiv c|\\boldsymbol{B}'|$ は $e^2-b^2=-E_0^2$，$eb=E_0^2$（平行なので）．$b^4-E_0^2b^2-E_0^4=0$ より $b^2=\\frac{1+\\sqrt5}{2}E_0^2=\\varphi E_0^2$，$e^2=E_0^4/b^2=E_0^2/\\varphi$．よって $|\\boldsymbol{E}'|=E_0/\\sqrt\\varphi\\approx0.786E_0$，$c|\\boldsymbol{B}'|=\\sqrt\\varphi E_0\\approx1.272E_0$．（(2) の表式に $\\beta=\\varphi^{-2}$ を代入しても同じ．）"
+   }
+  ],
+  "idea": {
+   "tex": "E·B≠0 なら一方を消す系は無いが，E×B 方向のブーストで E∥B の系が作れる．この配置では速度と場の大きさが黄金比で書ける．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ローレンツ変換",
+   "電磁場の不変量",
+   "E×B",
+   "黄金比"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SR-04-088",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SR-31",
+  "level": 3,
+  "minutes": 30,
+  "theme": "運動する導体のオーム則とMHD発電",
+  "topic": "運動する導体のオーム則とMHD発電",
+  "statement": {
+   "tex": "一様な導電媒質（静止系での電気伝導率 $\\sigma$，静止系での電荷密度 0，静止系ではオームの法則 $\\boldsymbol{J}'=\\sigma\\boldsymbol{E}'$ が成り立つ）が，実験室系で速度 $\\boldsymbol{v}=v\\hat{\\boldsymbol{x}}$ で一様に流れている．実験室系には一様な場 $\\boldsymbol{B}=B\\hat{\\boldsymbol{z}}$，$\\boldsymbol{E}=E\\hat{\\boldsymbol{y}}$ がある．$\\gamma=(1-v^2/c^2)^{-1/2}$．\n\\begin{enumerate}\n\\item 電流密度と電荷密度のローレンツ変換を用いて，実験室系での電流密度 $\\boldsymbol{J}$ と電荷密度 $\\rho$ を求めよ．\n\\item この媒質を，$y$ 方向に外部負荷をつないだ発電機（MHD 発電機）とみなす．単位体積あたり負荷へ取り出せる電力 $-\\boldsymbol{J}\\cdot\\boldsymbol{E}$ を $E$ の関数とし，それを最大にする $E$ と最大電力を求めよ．開放（$\\boldsymbol{J}=0$）となる $E$ も求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\boldsymbol{J}=\\sigma\\gamma(E-vB)\\hat{\\boldsymbol{y}}$，$\\rho=0$　(2) $-\\boldsymbol{J}\\cdot\\boldsymbol{E}=\\sigma\\gamma(vB-E)E$，最大は $E=vB/2$ で $\\sigma\\gamma v^2B^2/4$．開放は $E=vB$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 媒質静止系の場：$\\boldsymbol{E}'_\\perp=\\gamma(\\boldsymbol{E}+\\boldsymbol{v}\\times\\boldsymbol{B})_\\perp$．$\\boldsymbol{v}\\times\\boldsymbol{B}=vB(\\hat{\\boldsymbol{x}}\\times\\hat{\\boldsymbol{z}})=-vB\\hat{\\boldsymbol{y}}$ より $\\boldsymbol{E}'=\\gamma(E-vB)\\hat{\\boldsymbol{y}}$，$E'_x=E_x=0$．よって $\\boldsymbol{J}'=\\sigma\\gamma(E-vB)\\hat{\\boldsymbol{y}}$，$\\rho'=0$．\n4元電流 $(c\\rho,\\boldsymbol{J})$ を逆変換すると $\\rho=\\gamma(\\rho'+vJ'_x/c^2)=0$，$J_x=\\gamma(J'_x+v\\rho')=0$，横成分は不変 $J_y=J'_y$．よって\n\\[ \\boldsymbol{J}=\\sigma\\gamma(E-vB)\\hat{\\boldsymbol{y}},\\quad\\rho=0 \\]\n（一般式 $\\boldsymbol{J}=\\rho\\boldsymbol{v}+\\sigma\\gamma[\\boldsymbol{E}+\\boldsymbol{v}\\times\\boldsymbol{B}-(\\boldsymbol{v}\\cdot\\boldsymbol{E})\\boldsymbol{v}/c^2]$ の特別な場合）．$\\rho=0$ は一様場 $\\nabla\\cdot\\boldsymbol{E}=0$ と整合する．実効伝導率が $\\sigma\\gamma$ に増えるのは，静止系の電場が $\\gamma$ 倍されるため．\n(2) $P(E)=-\\boldsymbol{J}\\cdot\\boldsymbol{E}=\\sigma\\gamma(vB-E)E$．$dP/dE=\\sigma\\gamma(vB-2E)=0$ より $E=vB/2$，$P_{\\max}=\\sigma\\gamma v^2B^2/4$．開放 $J=0$ は $E=vB$（静止系で $\\boldsymbol{E}'=0$；$\\gamma$ によらない）．$E=0$（短絡）では $J=-\\sigma\\gamma vB$ だが取り出し電力は 0．"
+   }
+  ],
+  "idea": {
+   "tex": "運動媒質のオーム則は静止系で書いて 4 元電流として変換すれば得られ，交差場配置では電流が σγ(E−vB) となり MHD 発電の最大電力も γ 倍になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "オームの法則",
+   "4元電流",
+   "ローレンツ変換",
+   "MHD発電"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
    "origin": "derived",
    "rights": "unverified"
   },

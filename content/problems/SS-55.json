@@ -561,6 +561,57 @@
   }
  },
  {
+  "id": "SS-03-037",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-55",
+  "level": 1,
+  "minutes": 20,
+  "theme": "ハニカム格子とカゴメ格子：ブラベー格子，単位胞の点の数，壁紙群",
+  "topic": "ハニカム格子とカゴメ格子：ブラベー格子，単位胞の点の数，壁紙群",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item ハニカム格子（グラフェン）のブラベー格子と，単位胞の頂点の数を述べよ．\n\\item カゴメ格子について同じことを述べよ．\n\\item どちらの壁紙群も同じであることを述べ，その名前を挙げよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 三角格子（$\\gamma=120^\\circ$），2点　(2) 三角格子，3点　(3) $p6mm$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) 6回回転軸と鏡映がある．"
+   }
+  ],
+  "idea": {
+   "tex": "格子と基本構造を分けて考える．原題のタイル張りを物理でよく使う格子にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ブラベー格子",
+   "壁紙群",
+   "ハニカム格子",
+   "カゴメ格子"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "SS-03-009",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -1333,6 +1384,573 @@
   }
  },
  {
+  "id": "SS-03-038",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-55",
+  "level": 2,
+  "minutes": 20,
+  "theme": "TF凝縮体の柱状積分密度と原子数",
+  "topic": "TF凝縮体の柱状積分密度と原子数",
+  "statement": {
+   "tex": "トーマス・フェルミ分布 $n(\\boldsymbol r)=n_0\\left(1-\\frac{x^2}{R_x^2}-\\frac{y^2}{R_y^2}-\\frac{z^2}{R_z^2}\\right)$（括弧が正の領域，それ以外は0）の凝縮体を $z$ 方向から吸収撮像する．\n\\begin{enumerate}\n\\item 柱状積分密度 $\\tilde n(x,y)=\\int n\\,dz$ を求めよ．\n\\item さらに $y$ で積分した1次元プロファイル $n_{1}(x)=\\int\\tilde n\\,dy$ を求めよ．\n\\item 画像から中心の柱状密度 $\\tilde n_0$ と半径 $R_x,R_y$ が測られた．全原子数 $N$ をこれらで表せ．比較として，理想気体の基底状態 $n=n_0e^{-x^2/\\ell_x^2-y^2/\\ell_y^2-z^2/\\ell_z^2}$ について同様の式を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\tilde n=\\frac43n_0R_z\\left(1-\\frac{x^2}{R_x^2}-\\frac{y^2}{R_y^2}\\right)^{3/2}$ (2) $n_1=\\frac\\pi2n_0R_yR_z\\left(1-\\frac{x^2}{R_x^2}\\right)^2$ (3) $N=\\frac{2\\pi}5\\tilde n_0R_xR_y$；ガウス型では $N=\\pi\\tilde n_0\\ell_x\\ell_y$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $q=1-x^2/R_x^2-y^2/R_y^2$ とおくと積分範囲は $|z|\\le R_z\\sqrt q$：\n\\[ \\tilde n=n_0\\int_{-R_z\\sqrt q}^{R_z\\sqrt q}\\left(q-\\frac{z^2}{R_z^2}\\right)dz=n_0\\left(2qR_z\\sqrt q-\\frac{2R_zq^{3/2}}{3}\\right)=\\frac43n_0R_zq^{3/2}. \\]\n\n(2) $p=1-x^2/R_x^2$，$y=R_y\\sqrt p\\sin\\theta$ とおくと $\\int(p-y^2/R_y^2)^{3/2}dy=R_yp^2\\int_{-\\pi/2}^{\\pi/2}\\cos^4\\theta\\,d\\theta=\\frac{3\\pi}{8}R_yp^2$．よって $n_1=\\frac43n_0R_z\\cdot\\frac{3\\pi}8R_yp^2=\\frac\\pi2n_0R_yR_zp^2$．\n\n(3) $N=\\int n_1dx=\\frac\\pi2n_0R_yR_z\\cdot\\frac{16}{15}R_x=\\frac{8\\pi}{15}n_0R_xR_yR_z$．$\\tilde n_0=\\frac43n_0R_z$ を代入して $N=\\frac{2\\pi}5\\tilde n_0R_xR_y$．ガウス型では $\\tilde n=\\sqrt\\pi\\ell_zn_0e^{-x^2/\\ell_x^2-y^2/\\ell_y^2}$，$N=\\pi^{3/2}n_0\\ell_x\\ell_y\\ell_z=\\pi\\tilde n_0\\ell_x\\ell_y$．同じ中心柱状密度と半径でも，係数が $2\\pi/5$ と $\\pi$ で異なるので，分布形を誤ると原子数を大きく誤る．"
+   }
+  ],
+  "idea": {
+   "tex": "TF 放物分布は積分のたびに指数が 1/2 ずつ上がり（1→3/2→2），撮像データからの原子数推定の係数が分布形に依存する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "トーマス・フェルミ近似",
+   "吸収撮像",
+   "柱状密度",
+   "原子数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-03-039",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-55",
+  "level": 2,
+  "minutes": 25,
+  "theme": "銅の電子比熱から有効質量を読む",
+  "topic": "銅の電子比熱から有効質量を読む",
+  "statement": {
+   "tex": "銅（密度 $8.96\\ {\\rm g/cm^3}$，原子量 $63.5$，原子1個あたり伝導電子1個）を自由電子気体とみなす．\n\\begin{enumerate}\n\\item フェルミエネルギー $E_F$（eV）とフェルミ温度 $T_F$ を求めよ．\n\\item 低温での電子比熱 $C_e=\\gamma T$ の係数 $\\gamma$（1モルあたり）を自由電子模型で求めよ．実測値 $\\gamma_{\\rm exp}=0.695\\ {\\rm mJ\\,mol^{-1}K^{-2}}$ との比から，電子の熱的有効質量 $m^*/m$ を求めよ．\n\\item 格子比熱がデバイの $T^3$ 則 $C_{\\rm ph}=\\frac{12\\pi^4}5R(T/\\Theta_D)^3$（$\\Theta_D=343\\ {\\rm K}$）に従うとき，電子比熱（実測の $\\gamma$）が格子比熱を上回る温度を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_F\\approx7.05\\ {\\rm eV}$，$T_F\\approx8.2\\times10^4\\ {\\rm K}$．　(2) $\\gamma=\\frac{\\pi^2}2R\\frac{k_B}{E_F}\\approx0.50\\ {\\rm mJ\\,mol^{-1}K^{-2}}$，$m^*/m\\approx1.39$．　(3) $T<3.8\\ {\\rm K}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 電子密度 $n=\\frac{8.96\\ {\\rm g/cm^3}}{63.5\\ {\\rm g/mol}}N_A=8.50\\times10^{22}\\ {\\rm cm^{-3}}=8.50\\times10^{28}\\ {\\rm m^{-3}}$．\n\\[ E_F=\\frac{\\hbar^2}{2m}(3\\pi^2n)^{2/3}=1.13\\times10^{-18}\\ {\\rm J}=7.05\\ {\\rm eV},\\qquad T_F=E_F/k_B=8.2\\times10^4\\ {\\rm K}. \\]\n(2) 低温の電子比熱は $C_e=\\frac{\\pi^2}2Nk_B\\frac{k_BT}{E_F}$．1モル（$N=N_A$）で\n\\[ \\gamma=\\frac{\\pi^2}2R\\frac{k_B}{E_F}=\\frac{9.87}2\\times8.314\\times\\frac{8.617\\times10^{-5}}{7.05}=5.02\\times10^{-4}\\ {\\rm J\\,mol^{-1}K^{-2}}. \\]\n$E_F\\propto1/m$ なので $\\gamma\\propto m$（状態密度 $\\propto m$）．$m^*/m=\\gamma_{\\rm exp}/\\gamma=0.695/0.502=1.39$．バンド構造と電子–フォノン相互作用による質量増強を表す．\n(3) $\\gamma T=\\frac{12\\pi^4}5R\\frac{T^3}{\\Theta_D^3}$ より\n\\[ T^*=\\sqrt{\\frac{5\\gamma\\Theta_D^3}{12\\pi^4R}}=\\sqrt{\\frac{5(6.95\\times10^{-4})(343)^3}{12\\pi^4(8.314)}}=3.8\\ {\\rm K}. \\]\nこれより低温では電子比熱が支配的になり，$C/T$ を $T^2$ に対してプロットした切片から $\\gamma$ が求まる．"
+   }
+  ],
+  "idea": {
+   "tex": "自由電子模型のフェルミエネルギーから電子比熱係数が決まり，実測値との比が有効質量を与える．格子比熱との交差温度は数ケルビンと低い．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "自由電子気体",
+   "フェルミエネルギー",
+   "電子比熱",
+   "有効質量",
+   "デバイ模型",
+   "銅"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-03-040",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-55",
+  "level": 2,
+  "minutes": 25,
+  "theme": "密度パラメータ r_s と「自由」電子近似の妥当性",
+  "topic": "密度パラメータ r_s と「自由」電子近似の妥当性",
+  "statement": {
+   "tex": "一様な正電荷背景中の電子ガス（ジェリウム）の電子1個あたりのエネルギーは，ハートリー–フォック近似で\n\\[ \\frac EN=\\Bigl(\\frac{2.21}{r_s^2}-\\frac{0.916}{r_s}\\Bigr)\\,{\\rm Ry} \\]\nと書ける（第1項は運動エネルギー，第2項は交換エネルギー）．$r_s$ は電子1個あたりの体積を球としたときの半径をボーア半径 $a_0$ で割ったもの，$1\\,{\\rm Ry}=13.6\\ {\\rm eV}$．\n\\begin{enumerate}\n\\item 交換エネルギーと運動エネルギーの比を $r_s$ で表せ．密度が高いほど電子ガスは「自由」に近づくのか遠ざかるのか．\n\\item 銅（$n=8.50\\times10^{28}\\ {\\rm m^{-3}}$）と，質量密度 $1.0\\times10^{9}\\ {\\rm kg/m^3}$ の炭素白色矮星（核子1個あたり電子 $1/2$ 個）について $r_s$ と (1) の比を求めよ．後者で $p_F/(m_ec)$ も求めよ．\n\\item 電子が超相対論的になる極限で，運動エネルギー $\\frac34\\hbar ck_F$ と交換エネルギー $\\frac{3}{4\\pi}\\frac{e^2}{4\\pi\\varepsilon_0}k_F$ の比が密度によらない定数になることを示し，その値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.414\\,r_s$．高密度ほど $r_s$ が小さく自由電子に近づく．　(2) 銅：$r_s\\approx2.67$，比 $\\approx1.1$；白色矮星：$r_s\\approx0.0175$，比 $\\approx0.0072$，$p_F/m_ec\\approx0.80$．　(3) 比 $=\\alpha/\\pi\\approx2.3\\times10^{-3}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 比 $=\\dfrac{0.916/r_s}{2.21/r_s^2}=0.414\\,r_s$．運動エネルギーは $n^{2/3}$，クーロン（交換）エネルギーは $n^{1/3}$ に比例するので，比は $n^{-1/3}\\propto r_s$．直感に反して，電子が詰まった高密度ほどクーロン相互作用は相対的に弱い（パウリ原理による運動エネルギーが勝つ）．\n(2) $r_s=\\bigl(\\frac{3}{4\\pi n}\\bigr)^{1/3}/a_0$．\n銅：$\\bigl(3/(4\\pi\\cdot8.50\\times10^{28})\\bigr)^{1/3}=1.41\\times10^{-10}\\ {\\rm m}$，$r_s=2.67$，比 $1.1$．相互作用は運動エネルギーと同程度で，自由電子模型が定性的に成功するのはフェルミ液体論（準粒子の存在）によるもので，相互作用が小さいからではない．\n白色矮星：$n_e=\\rho/(2m_u)=1.0\\times10^9/(2\\times1.66\\times10^{-27})=3.0\\times10^{35}\\ {\\rm m^{-3}}$，$r_s=0.0175$，比 $0.0072$：ほぼ理想的な自由電子気体．$k_F=(3\\pi^2n_e)^{1/3}=2.07\\times10^{12}\\ {\\rm m^{-1}}$，$p_F/(m_ec)=\\hbar k_F/(m_ec)=0.80$ でほぼ相対論的．\n(3) 超相対論的では運動エネルギー $\\frac34\\hbar ck_F$ もクーロンエネルギーも $k_F\\propto n^{1/3}$ に比例するので比は定数：\n\\[ \\frac{\\frac{3}{4\\pi}\\frac{e^2}{4\\pi\\varepsilon_0}k_F}{\\frac34\\hbar ck_F}=\\frac1\\pi\\cdot\\frac{e^2}{4\\pi\\varepsilon_0\\hbar c}=\\frac\\alpha\\pi\\approx2.3\\times10^{-3}. \\]\n（交換エネルギーの係数 $\\frac{3}{4\\pi}$ は，$0.916/r_s\\,{\\rm Ry}$ を $k_F=(9\\pi/4)^{1/3}/(r_sa_0)$ で書き直したもの．）これ以上密度を上げても比は $\\alpha/\\pi$ より小さくならず，相互作用の効果は微細構造定数で抑えられた一定の補正として残る．"
+   }
+  ],
+  "idea": {
+   "tex": "電子ガスの相互作用の重要度は $r_s\\propto n^{-1/3}$ で測られ，高密度ほど理想気体に近い．超相対論的領域では比が微細構造定数 $\\alpha/\\pi$ に飽和する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "電子ガス",
+   "ジェリウム",
+   "r_s",
+   "交換エネルギー",
+   "白色矮星",
+   "微細構造定数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-03-041",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-55",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ドルーデ緩和時間とフェルミ速度",
+  "topic": "ドルーデ緩和時間とフェルミ速度",
+  "statement": {
+   "tex": "アルミニウム（密度 $2.70\\,\\mathrm{g/cm^3}$，モル質量 $26.98\\,\\mathrm{g/mol}$，価数 $3$）の室温 $T=293\\,\\mathrm K$ での電気抵抗率は $\\rho_e=2.65\\times10^{-8}\\,\\Omega\\,\\mathrm m$ である．伝導電子の質量は自由電子の質量 $m_e$ とする．\n\\begin{enumerate}\n\\item ドルーデ模型により伝導電子密度 $n$ と緩和時間 $\\tau$ を求めよ．\n\\item 平均自由行程を，(i) 古典的な熱速度 $\\sqrt{3k_BT/m_e}$ を用いた場合と，(ii) 自由電子気体のフェルミ速度 $v_F$ を用いた場合とで求め，比を答えよ．どちらが物理的に正しいか，理由とともに述べよ．\n\\item ヴィーデマン・フランツ則（ローレンツ数 $L=\\frac{\\pi^2}{3}(k_B/e)^2$）から電子による熱伝導率を見積もれ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $n=1.81\\times10^{29}\\,\\mathrm{m^{-3}}$，$\\tau=7.4\\times10^{-15}\\,\\mathrm s$ (2) (i) $0.85\\,\\mathrm{nm}$，(ii) $v_F=2.0\\times10^6\\,\\mathrm{m/s}$ で $15\\,\\mathrm{nm}$，比 約 $18$；(ii) が正しい (3) $\\kappa\\approx2.7\\times10^2\\,\\mathrm{W/(m\\,K)}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $n=3\\rho N_A/M=3\\times2700\\times6.022\\times10^{23}/0.02698=1.81\\times10^{29}\\,\\mathrm{m^{-3}}$．$\\sigma=ne^2\\tau/m_e=1/\\rho_e$ より\n\\[ \\tau=\\frac{m_e}{ne^2\\rho_e}=\\frac{9.11\\times10^{-31}}{1.81\\times10^{29}\\times(1.602\\times10^{-19})^2\\times2.65\\times10^{-8}}=7.4\\times10^{-15}\\,\\mathrm s. \\]\n(2) (i) $v_{\\mathrm{th}}=\\sqrt{3k_BT/m_e}=1.15\\times10^5\\,\\mathrm{m/s}$，$\\ell_{\\mathrm{cl}}=v_{\\mathrm{th}}\\tau=8.5\\times10^{-10}\\,\\mathrm m$．\n(ii) $k_F=(3\\pi^2 n)^{1/3}=1.75\\times10^{10}\\,\\mathrm{m^{-1}}$，$v_F=\\hbar k_F/m_e=2.03\\times10^6\\,\\mathrm{m/s}$，$\\ell=v_F\\tau=1.5\\times10^{-8}\\,\\mathrm m$．比は $v_F/v_{\\mathrm{th}}\\approx17.5$．\n電気伝導に寄与するのはパウリ原理によりフェルミ面近傍の電子だけで，それらは $v_F$ で運動する．$T_F\\sim10^5\\,\\mathrm K\\gg T$ なので古典的熱速度は無意味であり，(ii) が正しい．このとき $\\ell$ は原子間距離（約 $0.25\\,\\mathrm{nm}$）の数十倍となり，電子が個々のイオンで散乱されるという古典的描像は破綻する（散乱源はフォノンや不純物）．なお $\\tau$ は $\\sigma$ から直接決まるので，どちらの速度を使っても変わらない．\n(3) $L=\\frac{\\pi^2}{3}(1.381\\times10^{-23}/1.602\\times10^{-19})^2=2.44\\times10^{-8}\\,\\mathrm{W\\,\\Omega/K^2}$．\n\\[ \\kappa=\\frac{LT}{\\rho_e}=\\frac{2.44\\times10^{-8}\\times293}{2.65\\times10^{-8}}\\approx2.7\\times10^{2}\\,\\mathrm{W/(m\\,K)}. \\]"
+   }
+  ],
+  "idea": {
+   "tex": "σ から τ を逆算したのち，平均自由行程をどの速度で評価すべきか（古典熱速度かフェルミ速度か）を問い，縮退電子気体の描像の必然性を数値で示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ドルーデ模型",
+   "緩和時間",
+   "フェルミ速度",
+   "平均自由行程",
+   "ヴィーデマン・フランツ則"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-03-042",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-55",
+  "level": 2,
+  "minutes": 25,
+  "theme": "2次元電子気体の完全スピン偏極",
+  "topic": "2次元電子気体の完全スピン偏極",
+  "statement": {
+   "tex": "絶対零度の 2 次元自由電子気体（質量 $m_e$，相互作用なし）に，面に垂直な一様磁場 $B$ をかける．磁場はスピンにのみ作用し（軌道運動への効果は無視），スピンの向きによるエネルギー差は $2\\mu_BB$ とする．\n\\begin{enumerate}\n\\item 十分大きな系で，基底状態が完全にスピン偏極するための面密度の上限 $n_{\\max}$ を求めよ．$B=10\\,\\mathrm{T}$ での値を求めよ．\n\\item 一辺 $L$ の正方形領域で，(a) 周期境界条件，(b) 辺上で波動関数が 0 となる境界条件のそれぞれについて，完全偏極を保てる最大電子数 $N_{\\max}$ を求めよ．ただし $A=(2\\pi\\hbar)^2/(2m_eL^2)$ として $2\\mu_BB=3.5A$ とする．\n\\item (1) の連続体で $n>n_{\\max}$ のとき，スピン偏極率 $\\mathcal P=(n_\\uparrow-n_\\downarrow)/n$ を $n_{\\max}$ と $n$ で表せ．3 次元の場合と比べて特徴的な点を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $n_{\\max}=\\dfrac{m_e\\mu_BB}{\\pi\\hbar^2}\\approx2.4\\times10^{15}\\,\\mathrm{m^{-2}}$．　(2) (a) 9，(b) 8．　(3) $\\mathcal P=n_{\\max}/n$（2 次元では状態密度が一定なので $n_\\uparrow-n_\\downarrow$ が $n$ によらない）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 相互作用がなければ，基底状態は上向き準位 $\\varepsilon_{\\boldsymbol k}$ と下向き準位 $\\varepsilon_{\\boldsymbol k}+2\\mu_BB$ を下から詰めたもの．完全偏極は上向きスピンのフェルミエネルギーが下向きバンドの底より低いこと，$E_F\\le2\\mu_BB$．2 次元で 1 スピンあたり $n=k_F^2/(4\\pi)$，$E_F=\\hbar^2k_F^2/(2m_e)$ より $n=m_eE_F/(2\\pi\\hbar^2)$．よって\n\\[n_{\\max}=\\frac{m_e\\cdot2\\mu_BB}{2\\pi\\hbar^2}=\\frac{m_e\\mu_BB}{\\pi\\hbar^2}.\\]\n$B=10\\,\\mathrm T$ で $9.109\\times10^{-31}\\cdot9.274\\times10^{-23}/(\\pi\\cdot1.112\\times10^{-68})\\approx2.42\\times10^{15}\\,\\mathrm{m^{-2}}$．\n\\item 判定条件は「$N$ 番目の上向き準位のエネルギー（最低準位から測る）が $2\\mu_BB$ 未満」．\n(a) 周期境界：$\\varepsilon=A(n_x^2+n_y^2)$，$n_{x,y}\\in\\mathbb Z$．$n_x^2+n_y^2=0,1,2,4,\\dots$ の縮退度は $1,4,4,4,\\dots$．$3.5A$ 未満は $0,1,2$ の計 $9$ 状態，次の $4A$ は超える．$N_{\\max}=9$．\n(b) 固定端：$\\varepsilon=\\dfrac{\\pi^2\\hbar^2}{2m_eL^2}(n_x^2+n_y^2)=\\dfrac A4(n_x^2+n_y^2)$，$n_{x,y}\\ge1$．最低 $\\frac A4\\cdot2$ から測った励起は $(n_x^2+n_y^2-2)A/4$ で，$n_x^2+n_y^2=2,5,5,8,10,10,13,13,17,\\dots$ に対し $0,0.75,0.75,1.5,2,2,2.75,2.75,3.75$（単位 $A$）．$3.5A$ 未満は 8 個．$N_{\\max}=8$．\n\\item 1 スピンあたりの状態密度 $g=m_e/(2\\pi\\hbar^2)$ は一定．化学ポテンシャル $\\mu$ で $n_\\uparrow=g\\mu$，$n_\\downarrow=g(\\mu-2\\mu_BB)$，差は $n_\\uparrow-n_\\downarrow=2g\\mu_BB=n_{\\max}$ で密度によらない．よって $\\mathcal P=n_{\\max}/n$．3 次元では状態密度が $\\sqrt\\varepsilon$ に比例するため差が密度に依存し，パウリ磁化率が $n^{1/3}$ に比例するが，2 次元ではパウリ磁化率が密度によらず，飽和点 $n=n_{\\max}$ まで磁化が $B$ に比例したまま折れ曲がる．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "完全偏極条件 E_F ≤ 2μ_B B を2次元に移すと状態密度一定のため磁化が密度に依存しない．有限系では境界条件で縮退構造が変わり許容電子数が変わる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "スピン偏極",
+   "フェルミ気体",
+   "パウリ常磁性",
+   "2次元電子系",
+   "境界条件",
+   "縮退"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-03-043",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-55",
+  "level": 2,
+  "minutes": 25,
+  "theme": "冪乗分散のd次元縮退気体の圧力",
+  "topic": "冪乗分散のd次元縮退気体の圧力",
+  "statement": {
+   "tex": "$d$ 次元（$d$ は正の実数としてよい）の体積 $V$ の系に，分散関係 $\\varepsilon(\\boldsymbol k)=\\varepsilon_F(|\\boldsymbol k|/k_F)^\\alpha$（$\\alpha>0$）をもつ非相互作用フェルミ粒子が $N$ 個あり，絶対零度の基底状態にある．縮退度は $g_s$ とする．\n\\begin{enumerate}\n\\item 単位体積あたりの状態密度 $D(\\varepsilon)$ が $\\varepsilon^{d/\\alpha-1}$ に比例することを示し，比例係数を求めよ．\n\\item 1粒子あたりの基底エネルギー $E/N$ を求めよ．\n\\item 基底状態の圧力 $P=-\\partial E/\\partial V|_N$ について $PV=\\dfrac{\\alpha}{d}E$ を示し，体積弾性率 $B=-V\\,\\partial P/\\partial V$ と $P$ の比を求めよ．グラフェン型（$d=2,\\alpha=1$）で $PA/E$ と $B/P$ の値を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $D(\\varepsilon)=\\dfrac{g_s\\,2^{1-d}k_F^d}{\\pi^{d/2}\\Gamma(d/2)\\,\\alpha\\,\\varepsilon_F^{d/\\alpha}}\\varepsilon^{d/\\alpha-1}$ (2) $E/N=\\dfrac{d}{d+\\alpha}\\varepsilon_F$ (3) $B/P=1+\\alpha/d$；グラフェン型で $PA/E=1/2$，$B/P=3/2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 半径 $k$ 以内の状態数密度は $n(k)=g_s\\dfrac{S_dk^d}{d(2\\pi)^d}$，$S_d=\\dfrac{2\\pi^{d/2}}{\\Gamma(d/2)}$．$k=k_F(\\varepsilon/\\varepsilon_F)^{1/\\alpha}$ を代入して $\\varepsilon$ で微分すると\n\\[ D(\\varepsilon)=\\frac{g_sS_dk_F^d}{\\alpha(2\\pi)^d\\varepsilon_F^{d/\\alpha}}\\varepsilon^{d/\\alpha-1}=\\frac{g_s2^{1-d}k_F^d}{\\pi^{d/2}\\Gamma(d/2)\\alpha\\,\\varepsilon_F^{d/\\alpha}}\\varepsilon^{d/\\alpha-1}. \\]\n$d=2,\\alpha=2$ で定数，$d=2,\\alpha=1$ で $\\propto\\varepsilon$ となり既知の結果に一致．\n\\item $\\dfrac{E}{N}=\\dfrac{\\int_0^{\\varepsilon_F}\\varepsilon\\cdot\\varepsilon^{d/\\alpha-1}d\\varepsilon}{\\int_0^{\\varepsilon_F}\\varepsilon^{d/\\alpha-1}d\\varepsilon}=\\dfrac{d/\\alpha}{d/\\alpha+1}\\varepsilon_F=\\dfrac{d}{d+\\alpha}\\varepsilon_F$．\n\\item $N/V\\propto k_F^d$ より $\\varepsilon_F\\propto k_F^\\alpha\\propto(N/V)^{\\alpha/d}$．よって $E=cN(N/V)^{\\alpha/d}$（$c$ は定数）．\n\\[ P=-\\frac{\\partial E}{\\partial V}=\\frac{\\alpha}{d}\\frac{E}{V},\\qquad P\\propto V^{-1-\\alpha/d}\\Rightarrow B=-V\\frac{\\partial P}{\\partial V}=\\left(1+\\frac{\\alpha}{d}\\right)P. \\]\nグラフェン型では $PA/E=1/2$，$B/P=3/2$．（3次元自由電子 $d=3,\\alpha=2$ では $PV=\\tfrac23E$，$B=\\tfrac53P$ を再現．）\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "分散の冪と次元の比 d/α だけで状態密度・平均エネルギー・状態方程式 PV=(α/d)E が決まる．非整数次元への一般化と縮退圧の一般化．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "状態密度",
+   "フェルミ気体",
+   "グラフェン",
+   "縮退圧",
+   "体積弾性率",
+   "次元解析"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-03-044",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-55",
+  "level": 2,
+  "minutes": 30,
+  "theme": "自由電子気体のフェルミ準位と縮退圧",
+  "topic": "自由電子気体のフェルミ準位と縮退圧",
+  "statement": {
+   "tex": "金属ナトリウム（密度 $9.7\\times10^2\\ \\mathrm{kg/m^3}$，モル質量 $23\\ \\mathrm{g/mol}$）は原子1個あたり1個の自由電子をもつとし，電子をスピン $1/2$ の自由電子気体とみなす．$\\hbar=1.055\\times10^{-34}\\ \\mathrm{J\\,s}$，$m=9.11\\times10^{-31}\\ \\mathrm{kg}$，$k=1.381\\times10^{-23}\\ \\mathrm{J/K}$，$N_A=6.022\\times10^{23}\\ \\mathrm{mol^{-1}}$，$e=1.602\\times10^{-19}\\ \\mathrm C$．\n\\begin{enumerate}\n\\item 電子の数密度 $n$ と，絶対零度でのフェルミエネルギー $\\varepsilon_F$（eV 単位）およびフェルミ温度 $T_F$ を求めよ．\n\\item 絶対零度の電子気体の圧力が $P=\\frac25n\\varepsilon_F$，体積弾性率が $B=-V\\dfrac{\\partial P}{\\partial V}=\\frac23n\\varepsilon_F$ となることを示し，$B$ を GPa 単位で求めよ．\n\\item 面密度 $\\sigma$ の2次元電子気体（スピン $1/2$）では，化学ポテンシャルが任意の温度で $\\mu(T)=kT\\ln\\left(e^{\\varepsilon_F/kT}-1\\right)$（$\\varepsilon_F=\\pi\\hbar^2\\sigma/m$）と厳密に表されることを示せ．また $kT=\\varepsilon_F/10$ のとき $(\\varepsilon_F-\\mu)/\\varepsilon_F$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $n\\approx2.54\\times10^{28}\\ \\mathrm{m^{-3}}$，$\\varepsilon_F\\approx3.15\\ \\mathrm{eV}$，$T_F\\approx3.66\\times10^4\\ \\mathrm K$　(2) $B\\approx8.5\\ \\mathrm{GPa}$　(3) 証明（解説参照）；$\\approx4.5\\times10^{-6}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $n=\\dfrac{9.7\\times10^2}{0.023/6.022\\times10^{23}}\\approx2.54\\times10^{28}\\ \\mathrm{m^{-3}}$．スピン2重度を含めた状態数 $N=2\\cdot\\dfrac{V}{6\\pi^2}k_F^3$ より $k_F=(3\\pi^2n)^{1/3}$，\n\\[\n\\varepsilon_F=\\frac{\\hbar^2}{2m}(3\\pi^2n)^{2/3}\\approx5.05\\times10^{-19}\\ \\mathrm J\\approx3.15\\ \\mathrm{eV},\\qquad T_F=\\frac{\\varepsilon_F}{k}\\approx3.66\\times10^4\\ \\mathrm K .\n\\]\n\n(2) 状態密度 $\\propto\\sqrt\\varepsilon$ より平均エネルギーは $\\frac35\\varepsilon_F$，$U=\\frac35N\\varepsilon_F\\propto V^{-2/3}$．$P=-\\dfrac{\\partial U}{\\partial V}=\\dfrac23\\dfrac UV=\\dfrac25n\\varepsilon_F\\propto V^{-5/3}$．よって $B=-V\\dfrac{\\partial P}{\\partial V}=\\dfrac53P=\\dfrac23n\\varepsilon_F\\approx\\dfrac23(2.54\\times10^{28})(5.05\\times10^{-19})\\approx8.5\\times10^9\\ \\mathrm{Pa}$（実測値 約 $6\\ \\mathrm{GPa}$ と同程度）．\n\n(3) 2次元ではスピンを含めた状態密度が一定：$D=\\dfrac{mA}{\\pi\\hbar^2}$（$A$ は面積）．$T=0$ で $\\sigma A=D\\varepsilon_F$ より $\\varepsilon_F=\\pi\\hbar^2\\sigma/m$．有限温度では\n\\[\n\\sigma A=D\\int_0^\\infty\\frac{d\\varepsilon}{e^{(\\varepsilon-\\mu)/kT}+1}=D\\,kT\\ln\\left(1+e^{\\mu/kT}\\right)\n\\]\nが厳密に積分でき，$\\varepsilon_F/kT=\\ln(1+e^{\\mu/kT})$，すなわち $\\mu=kT\\ln(e^{\\varepsilon_F/kT}-1)$．変形すると $\\mu=\\varepsilon_F+kT\\ln(1-e^{-\\varepsilon_F/kT})$ で，$kT=\\varepsilon_F/10$ では\n\\[\n\\frac{\\varepsilon_F-\\mu}{\\varepsilon_F}=-\\frac1{10}\\ln(1-e^{-10})\\approx\\frac{e^{-10}}{10}\\approx4.5\\times10^{-6}.\n\\]\n3次元で $\\mu$ が $(kT/\\varepsilon_F)^2$ のべきでずれるのに対し，2次元では状態密度が一定なので Sommerfeld 展開のべき補正がすべて消え，ずれは指数関数的に小さい．"
+   }
+  ],
+  "idea": {
+   "tex": "自由電子気体のフェルミエネルギーから縮退圧・体積弾性率が求まり，状態密度が一定の2次元では化学ポテンシャルが閉じた形で得られ温度補正が指数的に小さい．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "自由電子気体",
+   "フェルミエネルギー",
+   "縮退圧",
+   "体積弾性率",
+   "2次元電子系"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-03-045",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-55",
+  "level": 2,
+  "minutes": 25,
+  "theme": "異方的な2次元金属のフェルミ面上の角度依存の状態密度",
+  "topic": "異方的な2次元金属のフェルミ面上の角度依存の状態密度",
+  "statement": {
+   "tex": "$\\xi_{\\boldsymbol k}=\\frac{k_x^2}{2m_x}+\\frac{k_y^2}{2m_y}-\\varepsilon_F$（$\\hbar=1$，スピンあたり）とする．\n\\begin{enumerate}\n\\item 角度 $\\varphi$ 方向の状態密度 $N(\\varphi)=\\dfrac{m(\\varphi)}{(2\\pi)^2}$，$\\dfrac1{m(\\varphi)}=\\dfrac{\\cos^2\\varphi}{m_x}+\\dfrac{\\sin^2\\varphi}{m_y}$ を示せ．\n\\item 全状態密度を求めよ．\n\\item $m_x=4m_y$ で $N(0)/N(\\pi/2)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $d^2k=k\\,dk\\,d\\varphi$，$\\partial\\xi/\\partial k=k/m(\\varphi)$　(2) $\\dfrac{\\sqrt{m_xm_y}}{2\\pi}$　(3) 4"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\int_0^{2\\pi}m(\\varphi)d\\varphi=2\\pi\\sqrt{m_xm_y}$．"
+   }
+  ],
+  "idea": {
+   "tex": "有効質量の異方性は状態密度の角度分布に表れる．原題の一般式に，全状態密度と具体的な比を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 4"
+  },
+  "methods": [],
+  "tags": [
+   "状態密度",
+   "異方的有効質量",
+   "フェルミ面"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-03-046",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-55",
+  "level": 2,
+  "minutes": 20,
+  "theme": "4層グラフェンの層間状態：エネルギー ±1.618t, ±0.618t",
+  "topic": "4層グラフェンの層間状態：エネルギー ±1.618t, ±0.618t",
+  "statement": {
+   "tex": "$N$ 層の層間状態をホッピング $-t$ の強束縛模型で表す．\n\\begin{enumerate}\n\\item 固有値を $N$ で表せ．\n\\item $N=4$ の値を求めよ．\n\\item $N\\to\\infty$ のグラファイトの分散を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-2t\\cos\\frac{n\\pi}{N+1}$　(2) $\\pm1.618t$，$\\pm0.618t$　(3) $-2t\\cos k_zc$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 開いた鎖の定在波 $\\sin\\frac{n\\pi j}{N+1}$．"
+   }
+  ],
+  "idea": {
+   "tex": "層数で反射率の谷の数が変わる．原題の3層を4層にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) -2t cos(nπ/(N+1))\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "強束縛模型",
+   "層間状態",
+   "グラファイト"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-03-047",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-55",
+  "level": 2,
+  "minutes": 25,
+  "theme": "完全スピン偏極する電子気体の最大密度 ∝ B^{3/2}：30 T で 4.6×10²³ m⁻³",
+  "topic": "完全スピン偏極する電子気体の最大密度 ∝ B^{3/2}：30 T で 4.6×10²³ m⁻³",
+  "statement": {
+   "tex": "ゼーマンエネルギー $\\pm\\mu_BB$ だけを考え，$T=0$ の自由電子気体が完全に偏極する条件を考える．\n\\begin{enumerate}\n\\item 偏極した気体のフェルミエネルギーが $2\\mu_BB$ 以下となる条件から最大密度を求めよ．\n\\item $B=8.64$ T と $30$ T の値を求めよ．\n\\item 金属（$10^{28}$ m$^{-3}$ 程度）が完全偏極しない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $n=\\frac{(4m\\mu_BB)^{3/2}}{6\\pi^2\\hbar^3}$　(2) $7.2\\times10^{22}$，$4.6\\times10^{23}$ m$^{-3}$　(3) 必要な磁場が $10^4$ T 以上"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 1スピンの $E_F=\\frac{\\hbar^2(6\\pi^2n)^{2/3}}{2m}$．"
+   }
+  ],
+  "idea": {
+   "tex": "ゼーマンエネルギーとフェルミエネルギーの比べ合い．原題の磁場を変え，スケーリングを確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "パウリ常磁性",
+   "スピン偏極",
+   "フェルミエネルギー"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-03-048",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-55",
+  "level": 2,
+  "minutes": 30,
+  "theme": "渦電流で落ちる磁石から電気伝導率，棒の温度勾配から熱伝導率：アルミのローレンツ数 2.1×10⁻⁸",
+  "topic": "渦電流で落ちる磁石から電気伝導率，棒の温度勾配から熱伝導率：アルミのローレンツ数 2.1×10⁻⁸",
+  "statement": {
+   "tex": "管を落ちる磁石の時間は $t\\approx0.22\\frac{\\pi r_m^2(\\mu_0M)^2wL_0\\sigma}{mg}$ である（$r_m=3$ mm，$\\mu_0M=0.65$ T，$w=7$ mm，$L_0=0.2$ m，$m=1.2$ g）．\n\\begin{enumerate}\n\\item アルミの管で $t=11.8$ s のとき $\\sigma$ を求めよ．\n\\item 直径 $20$ mm のアルミの棒に $9.0$ W を流したとき，温度勾配が $121$ K/m であった．$\\kappa$ を求めよ．\n\\item $300$ K のローレンツ数を求め，ゾンマーフェルトの値 $\\frac{\\pi^2k_B^2}{3e^2}$ と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $3.8\\times10^7$ S/m　(2) $237$ W/(m·K)　(3) $2.1\\times10^{-8}$ W·Ω/K$^2$，理論値 $2.44\\times10^{-8}$ の約 $0.86$ 倍"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) 格子の熱伝導や非弾性散乱で理論値からずれる．"
+   }
+  ],
+  "idea": {
+   "tex": "伝導電子が電気と熱の両方を運ぶ．原題の銅をアルミにした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ヴィーデマン＝フランツ則",
+   "渦電流",
+   "熱伝導"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "SS-03-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -1580,6 +2198,627 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-03-049",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-55",
+  "level": 3,
+  "minutes": 30,
+  "theme": "菱形フェルミ線をもつ2次元金属の熱力学",
+  "topic": "菱形フェルミ線をもつ2次元金属の熱力学",
+  "statement": {
+   "tex": "一辺 $L$（面積 $A=L^2$）の2次元金属中の伝導電子（スピン $1/2$，相互作用なし）の分散が\n\\[ \\varepsilon(\\boldsymbol{k})=\\gamma\\left(|k_x|+|k_y|\\right) \\]\nで与えられるとする（$\\gamma>0$）．周期境界条件をとる．\n\\begin{enumerate}\n\\item 状態密度 $D(\\varepsilon)$（スピン縮退を含む）と，電子数 $N$ のときの $T=0$ のフェルミエネルギー $\\varepsilon_F$ を求めよ．\n\\item $T=0$ の全エネルギー $E_0$ を $N,\\varepsilon_F$ で表し，2次元圧力 $P=-(\\partial E_0/\\partial A)_N$ を求めて $PA$ と $E_0$ の関係を示せ．一般に $d$ 次元で $\\varepsilon\\propto|\\boldsymbol{k}|^s$ 型（等方でなくてもよい斉次関数）のとき $PV=(s/d)E$ となることを説明せよ．\n\\item 低温 $k_BT\\ll\\varepsilon_F$ での電子比熱を $N,\\varepsilon_F,T$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $D(\\varepsilon)=\\frac{2A\\varepsilon}{\\pi^2\\gamma^2}$，$\\varepsilon_F=\\frac{\\pi\\gamma}{L}\\sqrt N$．　(2) $E_0=\\frac23N\\varepsilon_F$，$P=\\frac{E_0}{2A}$ すなわち $PA=E_0/2$．　(3) $C=\\frac{2\\pi^2}{3}Nk_B\\frac{k_BT}{\\varepsilon_F}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\varepsilon(\\boldsymbol k)\\le\\varepsilon$ の領域は $|k_x|+|k_y|\\le\\varepsilon/\\gamma$ の菱形で，面積 $2(\\varepsilon/\\gamma)^2$．波数密度 $A/(2\\pi)^2$ とスピン2を掛けて\n\\[ N(\\varepsilon)=2\\cdot\\frac{A}{4\\pi^2}\\cdot2\\frac{\\varepsilon^2}{\\gamma^2}=\\frac{A\\varepsilon^2}{\\pi^2\\gamma^2},\\qquad D(\\varepsilon)=\\frac{dN}{d\\varepsilon}=\\frac{2A\\varepsilon}{\\pi^2\\gamma^2}. \\]\n$N(\\varepsilon_F)=N$ より $\\varepsilon_F=\\frac{\\pi\\gamma\\sqrt N}{L}$．\n(2) \n\\[ E_0=\\int_0^{\\varepsilon_F}\\varepsilon D(\\varepsilon)d\\varepsilon=\\frac{2A\\varepsilon_F^3}{3\\pi^2\\gamma^2}=\\frac23N\\varepsilon_F. \\]\n$\\varepsilon_F\\propto A^{-1/2}$ なので $E_0\\propto A^{-1/2}$，$P=-\\frac{\\partial E_0}{\\partial A}=\\frac{E_0}{2A}$，すなわち $PA=\\frac12E_0$．\n一般に $\\varepsilon(\\lambda\\boldsymbol k)=\\lambda^s\\varepsilon(\\boldsymbol k)$ なら，体積を $V\\to\\lambda^{-d}V$ と縮めると許される波数がすべて $\\lambda$ 倍になり，各1粒子準位が $\\lambda^s$ 倍になる．すなわち各準位は $V^{-s/d}$ に比例し，$-\\partial\\varepsilon_i/\\partial V=\\frac{s}{d}\\frac{\\varepsilon_i}{V}$．これを占有数で平均すると（任意の温度で）$PV=\\frac{s}{d}E$．本問は $d=2,s=1$ で $PA=E/2$．\n(3) ゾンマーフェルト展開より $C=\\frac{\\pi^2}{3}k_B^2TD(\\varepsilon_F)$，$D(\\varepsilon_F)=\\frac{2A\\varepsilon_F}{\\pi^2\\gamma^2}=\\frac{2N}{\\varepsilon_F}$ より\n\\[ C=\\frac{2\\pi^2}{3}Nk_B\\frac{k_BT}{\\varepsilon_F}. \\]\n（等方的な円錐分散と同じく $D\\propto\\varepsilon$ だが，比熱は $D(\\varepsilon_F)$ だけで決まり $T$ に比例する．）"
+   }
+  ],
+  "idea": {
+   "tex": "フェルミ線の形が菱形でも，分散の斉次次数 $s$ と次元 $d$ だけで状態密度のべきと $PV=(s/d)E$ が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "2次元金属",
+   "フェルミエネルギー",
+   "状態密度",
+   "縮退圧",
+   "ゾンマーフェルト展開"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-03-050",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-55",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ドープしたグラフェンの化学ポテンシャル",
+  "topic": "ドープしたグラフェンの化学ポテンシャル",
+  "statement": {
+   "tex": "グラフェン（面積 $A$）の電子は，ディラック点 $\\varepsilon=0$ のまわりで伝導帯 $\\varepsilon=\\hbar v|\\boldsymbol{k}|$，価電子帯 $\\varepsilon=-\\hbar v|\\boldsymbol{k}|$ をもつ．スピンと谷の縮退をあわせて縮退度4とする．中性（$T=0$ で価電子帯が満ち伝導帯が空）の状態からゲートで面密度 $n>0$ の電子を加える．\n\\begin{enumerate}\n\\item 状態密度 $D(\\varepsilon)$ を求め，$T=0$ の化学ポテンシャル $\\mu_0$ を $n$ で表せ．\n\\item $k_BT\\ll\\mu_0$ で $n$ を一定に保つとき，$\\mu(T)$ の $T^2$ の補正を求めよ（価電子帯の正孔も含めて考えよ）．\n\\item 2層グラフェンでは低エネルギーの分散が $\\varepsilon=\\pm\\hbar^2k^2/2m^*$ になる．このとき $n$ 一定での $\\mu(T)$ はどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $D(\\varepsilon)=\\dfrac{2A|\\varepsilon|}{\\pi\\hbar^2v^2}$，$\\mu_0=\\hbar v\\sqrt{\\pi n}$．　(2) $\\mu(T)\\simeq\\mu_0-\\dfrac{\\pi^2(k_BT)^2}{6\\mu_0}$．　(3) 状態密度が定数 $D_0=\\dfrac{2Am^*}{\\pi\\hbar^2}$ で，すべての温度で厳密に $\\mu(T)=\\mu_0=n\\pi\\hbar^2/(2m^*)$（温度変化なし）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 伝導帯：$D_c(\\varepsilon)=4\\cdot\\frac{A}{(2\\pi)^2}2\\pi k\\frac{dk}{d\\varepsilon}=\\frac{2A\\varepsilon}{\\pi\\hbar^2v^2}$．価電子帯は対称で $D(\\varepsilon)=\\frac{2A|\\varepsilon|}{\\pi\\hbar^2v^2}$．\n\\[ nA=\\int_0^{\\mu_0}D(\\varepsilon)d\\varepsilon=\\frac{A\\mu_0^2}{\\pi\\hbar^2v^2}\\Rightarrow\\mu_0=\\hbar v\\sqrt{\\pi n}. \\]\n\n(2) 過剰電子数は $nA=\\int_{-\\infty}^\\infty D(\\varepsilon)[f(\\varepsilon-\\mu)-\\theta(-\\varepsilon)]d\\varepsilon$．$D$ が全域で $|\\varepsilon|$ に比例し，$\\varepsilon<0$ の寄与は「正孔」として扱える．ゾンマーフェルト展開を用いると（$D$ の折れ目 $\\varepsilon=0$ は $\\mu_0\\gg k_BT$ だけ離れており指数的に小さい補正しか与えない）\n\\[ nA\\simeq\\int_0^{\\mu}D\\,d\\varepsilon+\\frac{\\pi^2}{6}(k_BT)^2D'(\\mu). \\]\n$\\int_0^\\mu D\\,d\\varepsilon\\simeq nA+D(\\mu_0)(\\mu-\\mu_0)$ とおいて\n\\[ \\mu-\\mu_0=-\\frac{\\pi^2}{6}(k_BT)^2\\frac{D'(\\mu_0)}{D(\\mu_0)}=-\\frac{\\pi^2(k_BT)^2}{6\\mu_0}. \\]\n化学ポテンシャルは温度とともにディラック点に向かって下がる（中性 $n=0$ のときだけ対称性で $\\mu=0$ に固定される）．\n\n(3) $D_c=4\\frac{A}{(2\\pi)^2}2\\pi k\\frac{dk}{d\\varepsilon}=\\frac{2Am^*}{\\pi\\hbar^2}\\equiv D_0$（定数）で価電子帯も同じ．\n\\[ nA=D_0\\int_{-\\infty}^{\\infty}[f(\\varepsilon-\\mu)-\\theta(-\\varepsilon)]d\\varepsilon=D_0\\mu \\]\nは（$f(\\varepsilon-\\mu)-\\theta(-\\varepsilon)$ の積分が厳密に $\\mu$ になるので）任意の温度で成り立つ．よって $\\mu(T)=nA/D_0=\\mu_0$ で温度によらない．"
+   }
+  ],
+  "idea": {
+   "tex": "状態密度の傾きがゾンマーフェルト補正の符号と大きさを決める．線形DOSでは μ が下がり，定数DOSが全域で続く2層系では μ は厳密に温度に依らない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "グラフェン",
+   "ディラック電子",
+   "ゾンマーフェルト展開",
+   "化学ポテンシャル",
+   "状態密度"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-03-051",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-55",
+  "level": 3,
+  "minutes": 30,
+  "theme": "菱形フェルミ面をもつ2次元金属",
+  "topic": "菱形フェルミ面をもつ2次元金属",
+  "statement": {
+   "tex": "一辺 $L$ の正方形（面積 $A=L^2$，周期境界条件）に閉じ込められた $N$ 個のスピン $1/2$ 電子の1電子エネルギーが\n\\[ \\varepsilon(\\boldsymbol k)=\\gamma\\left(|k_x|+|k_y|\\right)\\quad(\\gamma>0) \\]\nで与えられる（電子間相互作用は無視）．\n\\begin{enumerate}\n\\item 状態密度 $D(\\varepsilon)$（スピン込み）とフェルミエネルギー $\\varepsilon_F$，$T=0$ の全エネルギー $E_0$ を求めよ．\n\\item $T=0$ での2次元圧力 $\\Pi=-(\\partial E_0/\\partial A)_N$ を $E_0$ と $A$ で表せ．\n\\item 低温（$kT\\ll\\varepsilon_F$）で，粒子数を一定に保つための化学ポテンシャルのずれ $\\mu(T)-\\varepsilon_F$ の主要項を求めよ．また通常の2次元自由電子（$\\varepsilon=\\hbar^2k^2/2m$）ではこのずれがどうなるかを答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $D=\\dfrac{2A\\varepsilon}{\\pi^2\\gamma^2}$，$\\varepsilon_F=\\pi\\gamma\\sqrt{N/A}$，$E_0=\\tfrac23N\\varepsilon_F$\n(2) $\\Pi=\\dfrac{E_0}{2A}$\n(3) $\\mu-\\varepsilon_F\\simeq-\\dfrac{\\pi^2(kT)^2}{6\\varepsilon_F}$．放物型2次元では冪のずれはなく，指数関数的に小さい（$\\mu=kT\\ln(e^{\\varepsilon_F/kT}-1)$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $|k_x|+|k_y|<\\varepsilon/\\gamma$ は対角線長 $2\\varepsilon/\\gamma$ の正方形で面積 $2(\\varepsilon/\\gamma)^2$．状態数（スピン2）は\n\\[ \\mathcal N(\\varepsilon)=2\\cdot\\frac{A}{(2\\pi)^2}\\cdot\\frac{2\\varepsilon^2}{\\gamma^2}=\\frac{A\\varepsilon^2}{\\pi^2\\gamma^2},\\quad D=\\frac{2A\\varepsilon}{\\pi^2\\gamma^2}. \\]\n$\\mathcal N(\\varepsilon_F)=N$ より $\\varepsilon_F=\\pi\\gamma\\sqrt{N/A}$．$E_0=\\int_0^{\\varepsilon_F}\\varepsilon D\\,d\\varepsilon=\\dfrac{2A\\varepsilon_F^3}{3\\pi^2\\gamma^2}=\\tfrac23N\\varepsilon_F$．\n(2) $\\varepsilon_F\\propto A^{-1/2}$ より $E_0\\propto A^{-1/2}$，$\\Pi=-\\partial E_0/\\partial A=E_0/(2A)$．（分散が $k$ の1次なので，フェルミ面の形によらず相対論的2次元気体と同じ関係．）\n(3) ゾンマーフェルト展開：$N=\\int_0^\\mu D\\,d\\varepsilon+\\frac{\\pi^2}{6}(kT)^2D'(\\mu)+\\cdots$．$N$ 一定から\n\\[ \\mu-\\varepsilon_F\\simeq-\\frac{\\pi^2}{6}(kT)^2\\frac{D'(\\varepsilon_F)}{D(\\varepsilon_F)}=-\\frac{\\pi^2(kT)^2}{6\\varepsilon_F}. \\]\n放物型2次元では $D$ が一定で $D'=0$ なので全次数でゾンマーフェルト補正が消え，厳密に $N=Dk T\\ln(1+e^{\\mu/kT})$ から $\\mu=kT\\ln(e^{\\varepsilon_F/kT}-1)\\simeq\\varepsilon_F-kTe^{-\\varepsilon_F/kT}$ と指数関数的に小さいずれしかない．"
+   }
+  ],
+  "idea": {
+   "tex": "状態密度の傾きが化学ポテンシャルの温度変化を決める．線形分散ではフェルミ面の形によらず D∝ε となり，放物型2次元とは定性的に異なる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "2次元金属",
+   "状態密度",
+   "フェルミエネルギー",
+   "ゾンマーフェルト展開",
+   "化学ポテンシャル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-03-052",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-55",
+  "level": 3,
+  "minutes": 35,
+  "theme": "N層菱面体グラフェンの電子比熱",
+  "topic": "N層菱面体グラフェンの電子比熱",
+  "statement": {
+   "tex": "$N$ 層の菱面体（ABC）積層グラフェンの低エネルギー電子は，近似的に\n\\[ E_\\pm(\\boldsymbol k)=\\pm t_\\perp\\Bigl(\\frac{\\hbar vk}{t_\\perp}\\Bigr)^N \\]\nで表される（$v$ は単層の Fermi 速度，$t_\\perp$ は層間ホッピング，$k=|\\boldsymbol k|$ は Dirac 点から測った2次元波数）．縮退度を $g$，試料面積を $A$ とし，電荷中性（$T=0$ で負エネルギー状態がすべて占有）とする．\n\\begin{enumerate}\n\\item 化学ポテンシャルが温度によらず $0$ であることを示し，$E(T)-E(0)$ を $N$ の関数として求めよ．\n\\item 電子比熱 $C_N(T)$ の温度依存性を求めよ．\n\\item 単層（$N=1$）と3層（$N=3$）が同じ面積ずつある試料で，電子比熱が両者で等しくなる温度 $T^*$ を $k_BT^*/t_\\perp$ の数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E(T)-E(0)=\\dfrac{gA\\,t_\\perp^{2-2/N}}{\\pi N(\\hbar v)^2}(k_BT)^{1+2/N}\\Gamma\\!\\left(1+\\tfrac2N\\right)\\eta\\!\\left(1+\\tfrac2N\\right)$，$\\eta(a)=(1-2^{1-a})\\zeta(a)$．\n(2) $C_N=\\left(1+\\tfrac2N\\right)\\dfrac{E(T)-E(0)}{T}\\propto T^{2/N}$．\n(3) $k_BT^*/t_\\perp=\\Bigl[\\dfrac{5\\Gamma(5/3)\\eta(5/3)}{54\\,\\eta(3)}\\Bigr]^{3/4}\\simeq0.140$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) スペクトルが $E\\to-E$ で対称なので，$\\mu=0$ で上のバンドの粒子数と下のバンドの正孔数が等しく（$f(E)=1-f(-E)$），電荷中性が保たれる．励起エネルギーは粒子と正孔の寄与が等しく\n\\[ E(T)-E(0)=2gA\\int\\frac{d^2k}{(2\\pi)^2}\\frac{E_+}{e^{\\beta E_+}+1}=\\frac{gA}{\\pi}\\int_0^\\infty k\\,dk\\frac{E_+}{e^{\\beta E_+}+1}. \\]\n$k=\\frac{t_\\perp}{\\hbar v}(E/t_\\perp)^{1/N}$ より $k\\,dk=\\frac{t_\\perp^{2-2/N}}{N(\\hbar v)^2}E^{2/N-1}dE$．よって\n\\[ E(T)-E(0)=\\frac{gA\\,t_\\perp^{2-2/N}}{\\pi N(\\hbar v)^2}\\int_0^\\infty\\frac{E^{2/N}dE}{e^{\\beta E}+1}=\\frac{gA\\,t_\\perp^{2-2/N}}{\\pi N(\\hbar v)^2}(k_BT)^{1+2/N}\\Gamma(1+\\tfrac2N)\\eta(1+\\tfrac2N). \\]\n(2) $E-E_0\\propto T^{1+2/N}$ より $C_N=(1+\\frac2N)(E-E_0)/T\\propto T^{2/N}$．$N=1$ で $T^2$（Dirac），$N=2$ で $T$（一定の状態密度），$N=3$ で $T^{2/3}$．\n(3) $C_1=3\\cdot\\frac{gAk_B}{\\pi(\\hbar v)^2}(k_BT)^2\\cdot2\\eta(3)$，$C_3=\\frac53\\cdot\\frac{gAk_Bt_\\perp^{4/3}}{3\\pi(\\hbar v)^2}(k_BT)^{2/3}\\Gamma(\\frac53)\\eta(\\frac53)$．等置すると\n\\[ \\Bigl(\\frac{k_BT^*}{t_\\perp}\\Bigr)^{4/3}=\\frac{5\\Gamma(5/3)\\eta(5/3)}{54\\eta(3)}. \\]\n$\\Gamma(5/3)=0.9027$，$\\eta(5/3)=(1-2^{-2/3})\\zeta(5/3)=0.7858$，$\\eta(3)=\\frac34\\zeta(3)=0.9015$ を代入して $k_BT^*/t_\\perp\\simeq0.140$．これより低温では3層が，高温では単層が比熱を支配する（ただし $k_BT\\sim t_\\perp$ では有効模型自体が破綻するので，実際に意味があるのは低温側の支配）．"
+   }
+  ],
+  "idea": {
+   "tex": "分散 $k^N$ は状態密度 $E^{2/N-1}$ を与え，比熱のべきを $T^{2/N}$ にする．多層ほど低温で比熱を支配する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "グラフェン",
+   "Dirac電子",
+   "状態密度",
+   "電子比熱",
+   "菱面体積層"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-03-053",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-55",
+  "level": 3,
+  "minutes": 35,
+  "theme": "二層グラフェンの比熱の線形からT^2へのクロスオーバー",
+  "topic": "二層グラフェンの比熱の線形からT^2へのクロスオーバー",
+  "statement": {
+   "tex": "二層グラフェン（面積 $A$）の低エネルギー側のバンドが，層間ホッピング $t_\\perp$ とディラック速度 $v$ を用いて\n\\[ E_\\pm(k)=\\pm\\left[\\sqrt{\\frac{t_\\perp^2}{4}+\\hbar^2v^2k^2}-\\frac{t_\\perp}2\\right] \\]\nで与えられるとする（縮退度 $g$，$T=0$ で下のバンドが満ち，化学ポテンシャルは0のまま）．\n\\begin{enumerate}\n\\item $\\hbar vk\\ll t_\\perp$ と $\\hbar vk\\gg t_\\perp$ でのこの分散の形を求めよ．\n\\item $k_BT\\ll t_\\perp$ での電子の熱容量 $C(T)$ を求めよ．\n\\item $k_BT\\gg t_\\perp$ での熱容量の主要項を求め，(2)と(3)の2つの漸近形が等しくなる温度 $T_\\times$ を $t_\\perp$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\hbar vk\\ll t_\\perp$：$E_+\\simeq\\hbar^2v^2k^2/t_\\perp$（質量 $m^*=t_\\perp/2v^2$ の2次分散）；$\\hbar vk\\gg t_\\perp$：$E_+\\simeq\\hbar vk-t_\\perp/2$（線形）．\n(2) $C=\\dfrac{\\pi g}{12}\\dfrac{Ak_B^2T\\,t_\\perp}{\\hbar^2v^2}$．\n(3) $C\\simeq\\dfrac{9\\zeta(3)g}{2\\pi}Ak_B\\left(\\dfrac{k_BT}{\\hbar v}\\right)^2$；$k_BT_\\times=\\dfrac{\\pi^2}{54\\zeta(3)}t_\\perp\\approx0.15\\,t_\\perp$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\sqrt{t_\\perp^2/4+\\varepsilon^2}-t_\\perp/2$（$\\varepsilon=\\hbar vk$）を $\\varepsilon\\ll t_\\perp$ で展開すると $\\varepsilon^2/t_\\perp$，すなわち $\\alpha k^2$，$\\alpha=\\hbar^2v^2/t_\\perp$．$\\varepsilon\\gg t_\\perp$ では $\\varepsilon-t_\\perp/2$．\n(2) 2次分散の2次元では状態密度が一定：$A\\frac{d^2k}{(2\\pi)^2}=\\frac{A}{4\\pi\\alpha}dE$．粒子と空孔で2倍：\n\\[ E-E_0=2g\\frac{A}{4\\pi\\alpha}\\int_0^\\infty\\frac{E\\,dE}{e^{\\beta E}+1}=\\frac{gA}{2\\pi\\alpha}\\frac{\\pi^2(k_BT)^2}{12}. \\]\n$C=\\frac{gA\\pi k_B^2T}{12\\alpha}=\\frac{\\pi g}{12}\\frac{Ak_B^2Tt_\\perp}{\\hbar^2v^2}$（金属的な $T$ 線形）．\n(3) 主な寄与は $E\\sim k_BT\\gg t_\\perp$ の線形領域から来るので単層と同じ：$E-E_0\\simeq\\frac{gA}{\\pi}\\frac{(k_BT)^3}{(\\hbar v)^2}\\frac32\\zeta(3)$，$C\\simeq\\frac{9\\zeta(3)g}{2\\pi}Ak_B(k_BT/\\hbar v)^2$．等しくおくと $\\frac{\\pi}{12\\alpha}k_B^2T=\\frac{9\\zeta(3)}{2\\pi}\\frac{k_B^3T^2}{\\hbar^2v^2}$，$k_BT_\\times=\\frac{\\pi^2}{54\\zeta(3)}t_\\perp\\approx0.152\\,t_\\perp$．実際の熱容量は $T_\\times$ 付近で一方の漸近形から他方へ滑らかに移る（数値的に $k_BT=0.152\\,t_\\perp$ で漸近形の約2倍）．"
+   }
+  ],
+  "idea": {
+   "tex": "双曲線型の分散が低エネルギーで2次・高エネルギーで線形になるため，熱容量が T から T^2 にクロスオーバーし，その温度が層間ホッピングで決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "二層グラフェン",
+   "ディラック電子",
+   "熱容量",
+   "クロスオーバー",
+   "状態密度"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-03-054",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-55",
+  "level": 3,
+  "minutes": 30,
+  "theme": "2層2次元電子系の光学・音響プラズモン",
+  "topic": "2層2次元電子系の光学・音響プラズモン",
+  "statement": {
+   "tex": "面密度 $n$，有効質量 $m$ の2次元電子層が，誘電率 $\\kappa$ の一様な媒質中に間隔 $d$ で2枚平行に置かれている（$z=0$ と $z=d$）．電場は3次元空間に広がる．電子は面内では荷電流体（圧力は無視）として扱い，ガウス単位系を用いる．\n\\begin{enumerate}\n\\item まず1層だけのとき，面内波数 $q$ の電荷密度波 $\\delta n\\,e^{i(qx-\\omega t)}\\delta(z)$ がつくる面内ポテンシャルを求め，プラズモンの分散 $\\omega(q)$ を導け．\n\\item 2層系の固有モードの分散を求め，$qd\\ll1$ での振る舞いを調べよ．一方のモードは $\\omega\\propto q$ となることを示し，その速さ $v_s$ を求めよ．\n\\item スピン縮退した電子のフェルミ速度 $v_F$ と有効ボーア半径 $a_B^*=\\kappa\\hbar^2/(me^2)$ を用いて $v_s/v_F$ を表せ．GaAs（$m=0.067m_e$，$\\kappa=12.9$，$n=2\\times10^{11}$ cm$^{-2}$，$d=30$ nm）で $a_B^*$，$v_F$，$v_s$ を数値で求め，$v_s>v_F$ がこの音響的モードにとってなぜ重要か述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 電子のポテンシャルエネルギー $U=-e\\phi=\\dfrac{2\\pi e^2\\delta n}{\\kappa q}e^{-q|z|}$，$\\omega^2=\\dfrac{2\\pi ne^2}{\\kappa m}q$\n(2) $\\omega_\\pm^2=\\dfrac{2\\pi ne^2q}{\\kappa m}(1\\pm e^{-qd})$；$\\omega_+^2\\simeq\\dfrac{4\\pi ne^2}{\\kappa m}q$，$\\omega_-\\simeq v_sq$，$v_s=\\sqrt{\\dfrac{2\\pi ne^2d}{\\kappa m}}$\n(3) $v_s/v_F=\\sqrt{d/a_B^*}$；$a_B^*\\simeq10.2$ nm，$v_F\\simeq1.94\\times10^5$ m/s，$v_s\\simeq3.3\\times10^5$ m/s（比 1.72）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 面電荷 $\\sigma=-e\\,\\delta n\\,e^{iqx}$ に対し，$z\\neq0$ では $\\nabla^2\\phi=0$ より $\\phi\\propto e^{iqx-q|z|}$．境界条件 $-\\kappa[\\partial_z\\phi]_{0^-}^{0^+}=4\\pi\\sigma$ から，$\\phi=-\\dfrac{2\\pi e\\,\\delta n}{\\kappa q}e^{iqx-q|z|}$（電子の電荷の符号を含めた）．電子のポテンシャルエネルギーは $U=-e\\phi=\\dfrac{2\\pi e^2}{\\kappa q}\\delta n$．\n連続の式 $\\partial_t\\delta n+n\\partial_xu=0$ と運動方程式 $m\\partial_tu=-\\partial_xU$ から $\\omega^2\\delta n=\\dfrac{nq^2}{m}U=\\dfrac{2\\pi ne^2q}{\\kappa m}\\delta n$．よって $\\omega^2=2\\pi ne^2q/(\\kappa m)$（$\\omega\\propto\\sqrt q$）．\n(2) 層 $j$ の密度揺らぎ $\\delta n_j$ が層 $i$ に及ぼすポテンシャルエネルギーは $\\dfrac{2\\pi e^2}{\\kappa q}e^{-q|z_i-z_j|}\\delta n_j$．したがって\n\\[ \\omega^2\\begin{pmatrix}\\delta n_1\\\\\\delta n_2\\end{pmatrix}=\\frac{2\\pi ne^2q}{\\kappa m}\\begin{pmatrix}1&e^{-qd}\\\\e^{-qd}&1\\end{pmatrix}\\begin{pmatrix}\\delta n_1\\\\\\delta n_2\\end{pmatrix}. \\]\n固有値は $1\\pm e^{-qd}$（固有ベクトル $(1,\\pm1)$）で，$\\omega_\\pm^2=\\dfrac{2\\pi ne^2q}{\\kappa m}(1\\pm e^{-qd})$．\n$qd\\ll1$ では同相モード $\\omega_+^2\\simeq\\dfrac{2\\pi(2n)e^2}{\\kappa m}q$ は密度 $2n$ の単層と同じ $\\sqrt q$ 型．逆相モードは $1-e^{-qd}\\simeq qd$ より\n\\[ \\omega_-^2\\simeq\\frac{2\\pi ne^2d}{\\kappa m}q^2,\\qquad v_s=\\sqrt{\\frac{2\\pi ne^2d}{\\kappa m}}. \\]\n逆相では遠方で電荷が打ち消し合い（双極子層），長距離クーロン力が遮られて音響的になる．\n(3) $k_F^2=2\\pi n$，$v_F=\\hbar k_F/m$ より $\\dfrac{v_s^2}{v_F^2}=\\dfrac{2\\pi ne^2d/(\\kappa m)}{2\\pi n\\hbar^2/m^2}=\\dfrac{me^2d}{\\kappa\\hbar^2}=\\dfrac{d}{a_B^*}$．\n数値：$a_B^*=0.0529\\times12.9/0.067\\simeq10.2$ nm．$k_F=\\sqrt{2\\pi\\times2\\times10^{15}}=1.12\\times10^8$ m$^{-1}$，$v_F=\\hbar k_F/m\\simeq1.94\\times10^5$ m/s．$v_s=v_F\\sqrt{30/10.2}\\simeq3.3\\times10^5$ m/s．\n電子–正孔対励起の連続帯は（小さい $q$ で）$\\omega<v_Fq$ に広がる．音響モードの速さが $v_F$ より小さいとこの連続帯に埋もれてランダウ減衰で消えるので，$v_s>v_F$（おおよそ $d>a_B^*$）であることが，鋭いモードとして観測されるための条件になる．"
+   }
+  ],
+  "idea": {
+   "tex": "2次元プラズモンは√q型だが，2層の逆相振動では双極子層となって長距離力が遮られ，速さ√(d/a_B*)·v_F の線形な音響プラズモンが現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "2次元電子系",
+   "プラズモン",
+   "音響プラズモン",
+   "2層系",
+   "ランダウ減衰"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-03-055",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-55",
+  "level": 3,
+  "minutes": 30,
+  "theme": "1次元フェルミ気体の比熱とボソン化",
+  "topic": "1次元フェルミ気体の比熱とボソン化",
+  "statement": {
+   "tex": "長さ $L$（周期境界条件）のスピンなし1次元フェルミ気体を考え，フェルミ点 $\\pm k_F$ 近傍で分散を $\\varepsilon=\\pm\\hbar v(k\\mp k_F)$ と線形化する．$k_BT\\ll E_F$ とし，$\\hbar=k_B=1$ の単位を用いる．\n\\begin{enumerate}\n\\item フェルミ準位での状態密度 $\\nu$ を求め，ゾンマーフェルト展開から比熱 $C_F$ を求めよ．\n\\item 同じ系の低エネルギー励起を，波数 $q=2\\pi n/L$（$n=\\pm1,\\pm2,\\dots$）をもち振動数 $\\omega_q=v|q|$ の密度波（ボソン）の理想気体とみなして比熱 $C_B$ を計算し，$C_B=C_F$ を示せ．\n\\item 粒子間に短距離の前方散乱相互作用（フーリエ成分 $V_q=V$ 一定）を加える．密度応答の乱雑位相近似は線形分散の1次元系では厳密であり，非相互作用の密度応答関数は $\\chi_0(q,\\omega)=\\dfrac{vq^2/\\pi}{\\omega^2-v^2q^2}$ である．密度波の分散を求め，比熱の比 $C/C_F$ を $V/(\\pi v)$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\nu=L/(\\pi v)$，$C_F=\\dfrac{\\pi^2}{3}\\nu T=\\dfrac{\\pi LT}{3v}$．　(2) $C_B=\\dfrac{\\pi LT}{3v}$．　(3) $\\omega_q=u|q|$，$u=v\\sqrt{1+V/(\\pi v)}$，$C/C_F=1/\\sqrt{1+V/(\\pi v)}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 各フェルミ点で $dk/d\\varepsilon=1/v$，状態数 $L\\,dk/2\\pi$．二つのフェルミ点で $\\nu=2\\cdot\\frac{L}{2\\pi v}=\\frac{L}{\\pi v}$．ゾンマーフェルト展開より $C_F=\\frac{\\pi^2}{3}\\nu T=\\frac{\\pi LT}{3v}$．\n\n(2) ボソンのエネルギー $E_B=\\sum_{q\\ne0}\\omega_q/(e^{\\omega_q/T}-1)$．$L\\to\\infty$ で $\\sum_q\\to L\\int dq/2\\pi$，正負の $q$ を合わせ\n\\[ E_B=2\\cdot\\frac{L}{2\\pi}\\int_0^\\infty\\frac{vq\\,dq}{e^{vq/T}-1}=\\frac{LT^2}{\\pi v}\\int_0^\\infty\\frac{x\\,dx}{e^x-1}=\\frac{LT^2}{\\pi v}\\cdot\\frac{\\pi^2}{6}=\\frac{\\pi LT^2}{6v}. \\]\nよって $C_B=dE_B/dT=\\pi LT/(3v)=C_F$．（右向き・左向きの粒子–ホール対がそれぞれ $q>0,q<0$ の密度波に対応する．）\n\n(3) RPA の集団モードは $1-V\\chi_0(q,\\omega)=0$：\n\\[ \\omega^2-v^2q^2=\\frac{Vvq^2}{\\pi}\\ \\Rightarrow\\ \\omega_q=u|q|,\\quad u=v\\sqrt{1+\\frac{V}{\\pi v}}. \\]\n比熱は (2) の $v$ を $u$ に置き換えるだけで $C=\\pi LT/(3u)$，\n\\[ \\frac{C}{C_F}=\\frac{v}{u}=\\frac{1}{\\sqrt{1+V/(\\pi v)}}. \\]\n斥力（$V>0$）は音速を上げ比熱を下げる．フェルミ液体と違い，準粒子は存在せず励起はすべて集団モードである．"
+   }
+  ],
+  "idea": {
+   "tex": "線形分散1次元フェルミ気体の比熱は密度波ボソン気体の比熱と厳密に一致し，相互作用は音速の繰り込みだけを通じて比熱に入る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $C_B$：πLT/(3v)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ボソン化",
+   "朝永ラッティンジャー",
+   "比熱",
+   "RPA",
+   "集団励起"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-03-056",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-55",
+  "level": 3,
+  "minutes": 30,
+  "theme": "2次元電子気体の遮蔽とべき的減衰",
+  "topic": "2次元電子気体の遮蔽とべき的減衰",
+  "statement": {
+   "tex": "2次元電子気体（有効質量 $m$，スピン縮退2，ガウス単位系，背景誘電率1）に点電荷 $Q$ を置く．2次元面内でのクーロン相互作用 $e^2/r$ のフーリエ変換は $2\\pi e^2/q$ である．トーマス–フェルミ近似（静的，長波長）を用いる．\n\\begin{enumerate}\n\\item 誘電関数を $\\varepsilon(q)=1+q_{TF}/q$ と書くとき $q_{TF}$ を求め，それが電子密度によらず有効ボーア半径 $a_B=\\hbar^2/(me^2)$ だけで決まることを示せ．\n\\item 遮蔽されたポテンシャルは $\\phi(r)=Q\\displaystyle\\int_0^\\infty\\frac{q\\,J_0(qr)}{q+q_{TF}}\\,dq$ と書ける．$q_{TF}r\\gg1$ での漸近形を求めよ．公式 $\\displaystyle\\int_0^\\infty q^{\\mu}J_0(qr)\\,dq=\\frac{2^{\\mu}\\Gamma\\!\\left(\\frac{1+\\mu}{2}\\right)}{r^{\\mu+1}\\Gamma\\!\\left(\\frac{1-\\mu}{2}\\right)}$（解析接続の意味で）を用いてよい．\n\\item 誘起電荷の総量を求め，遮蔽が完全であることを確かめよ．(2) の結果が3次元の湯川型と質的に異なる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $q_{TF}=2\\pi e^2\\nu=2me^2/\\hbar^2=2/a_B$（$\\nu=m/\\pi\\hbar^2$）．　(2) $\\phi(r)\\simeq\\dfrac{Q}{q_{TF}^2r^3}$．　(3) 誘起電荷 $-Q$（完全遮蔽）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 2次元の状態密度（スピン込み，単位面積）は $\\nu=m/(\\pi\\hbar^2)$．トーマス–フェルミ近似で誘起電荷密度は $\\delta n=-\\nu e\\phi$ なので\n\\[ \\varepsilon(q)=1+\\frac{2\\pi e^2}{q}\\nu=1+\\frac{q_{TF}}{q},\\qquad q_{TF}=2\\pi e^2\\nu=\\frac{2me^2}{\\hbar^2}=\\frac{2}{a_B}. \\]\n2次元の状態密度がエネルギーによらないため，$q_{TF}$ は密度に依存しない．\n\n(2) $\\phi(q)=\\dfrac{2\\pi Q}{q\\,\\varepsilon(q)}=\\dfrac{2\\pi Q}{q+q_{TF}}$，2次元逆フーリエ変換 $\\int\\frac{d^2q}{(2\\pi)^2}e^{i\\mathbf q\\cdot\\mathbf r}=\\int_0^\\infty\\frac{q\\,dq}{2\\pi}J_0(qr)$ により与式を得る．大きな $r$ は小さな $q$ が支配するので\n\\[ \\frac{q}{q+q_{TF}}=\\frac{q}{q_{TF}}-\\frac{q^2}{q_{TF}^2}+\\cdots \\]\nと展開する．公式で $\\mu=1$：$\\Gamma(0)^{-1}=0$ なので寄与0（$r>0$）．$\\mu=2$：$\\dfrac{4\\Gamma(3/2)}{r^3\\Gamma(-1/2)}=\\dfrac{4\\cdot\\sqrt\\pi/2}{r^3\\cdot(-2\\sqrt\\pi)}=-\\dfrac{1}{r^3}$．よって\n\\[ \\phi(r)\\simeq-\\frac{Q}{q_{TF}^2}\\left(-\\frac{1}{r^3}\\right)=\\frac{Q}{q_{TF}^2r^3}. \\]\n\n(3) 誘起電荷密度のフーリエ成分は $\\rho_{\\rm ind}(q)=Q\\left(\\frac{1}{\\varepsilon(q)}-1\\right)=-\\frac{Qq_{TF}}{q+q_{TF}}$，総量は $\\rho_{\\rm ind}(0)=-Q$．よって遠方から見た全電荷は0（完全遮蔽）．それでもポテンシャルが指数関数的でなく $r^{-3}$ で減衰するのは，2次元では $\\phi(q)$ が $q=0$ で $2\\pi Q/q_{TF}-2\\pi Qq/q_{TF}^2+\\cdots$ と $|q|$ の奇数べき（非解析項）を含むからである．3次元では $\\phi(q)=4\\pi Q/(q^2+q_{TF}^2)$ が $q^2$ について解析的で，極 $q=\\pm iq_{TF}$ により指数減衰となる．2次元では電場の力線が面外の3次元空間を通るため $q$ に比例する非解析性が残る．"
+   }
+  ],
+  "idea": {
+   "tex": "2次元ではクーロン相互作用が 2πe²/q と非解析的なため，完全遮蔽でも遮蔽ポテンシャルは指数減衰せず Q/(q_TF² r³) のべき減衰になる．q_TF=2/a_B は密度に依らない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "トーマスフェルミ遮蔽",
+   "2次元電子気体",
+   "誘電関数",
+   "ハンケル変換",
+   "べき減衰"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-03-057",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-55",
+  "level": 3,
+  "minutes": 30,
+  "theme": "静的遮蔽の一般公式とトーマス・フェルミ遮蔽",
+  "topic": "静的遮蔽の一般公式とトーマス・フェルミ遮蔽",
+  "statement": {
+   "tex": "電荷 $q$，質量 $m$ の電子からなる一様プラズマ（中和背景あり）の平衡分布が，エネルギー $\\mathcal E=\\frac12mv^2$ のみの関数 $f_0(\\mathcal E)$ であるとする．原点に静止した試験電荷 $q_T$ を置いたときの定常な線形応答を考える．\n\\begin{enumerate}\n\\item 定常の線形化ブラソフ方程式の解として $f_1=q\\phi\\,f_0'(\\mathcal E)$ が取れることを示し，静的誘電関数が\n\\[ \\varepsilon(k,0)=1+\\frac{k_s^2}{k^2},\\qquad k_s^2=\\frac{q^2}{\\varepsilon_0}\\int d^3v\\left(-\\frac{\\partial f_0}{\\partial\\mathcal E}\\right) \\]\nとなることを示せ．\n\\item マクスウェル分布（温度 $T$）と，完全縮退した電子気体（$f_0=2(m/h)^3\\theta(\\mathcal E_F-\\mathcal E)$）について $k_s^2$ を $n$ を用いて表せ．\n\\item 遮蔽雲の全電荷が $-q_T$ であることを示せ．また $n=8.5\\times10^{28}\\,\\mathrm{m^{-3}}$ の完全縮退電子気体について $\\mathcal E_F$ と遮蔽長 $1/k_s$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) マクスウェル：$k_s^2=nq^2/(\\varepsilon_0T)$（デバイ）．縮退：$k_s^2=3nq^2/(2\\varepsilon_0\\mathcal E_F)$（トーマス・フェルミ）．\n(3) 誘起電荷 $\\tilde\\rho_{\\rm ind}(k)=-q_Tk_s^2/(k^2+k_s^2)\\to-q_T$．$\\mathcal E_F\\approx7.0\\,\\mathrm{eV}$，$1/k_s\\approx5.5\\times10^{-11}\\,\\mathrm m$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 定常で $\\boldsymbol v\\cdot\\nabla f_1-\\frac qm\\nabla\\phi\\cdot\\partial_{\\boldsymbol v}f_0=0$．$\\partial_{\\boldsymbol v}f_0=m\\boldsymbol vf_0'$ なので $\\boldsymbol v\\cdot\\nabla(f_1-q\\phi f_0')=0$ となり，無限遠で 0 になる解として $f_1=q\\phi f_0'$．誘起電荷 $\\rho_1=q\\int f_1d^3v=-\\varepsilon_0k_s^2\\phi$．ポアソン方程式 $\\varepsilon_0k^2\\tilde\\phi=q_T+\\tilde\\rho_1$ より $\\varepsilon_0(k^2+k_s^2)\\tilde\\phi=q_T$，すなわち $\\varepsilon(k,0)=1+k_s^2/k^2$．\n(2) マクスウェル分布 $f_0\\propto e^{-\\mathcal E/T}$ では $-f_0'=f_0/T$，$\\int=n/T$ なので $k_s^2=nq^2/\\varepsilon_0T=\\lambda_D^{-2}$．\n縮退：$-f_0'=2(m/h)^3\\delta(\\mathcal E-\\mathcal E_F)$．$d^3v=4\\pi v^2dv$，$d\\mathcal E=mv\\,dv$ より $\\int d^3v\\,\\delta(\\mathcal E-\\mathcal E_F)=4\\pi v_F/m$．一方 $n=2(m/h)^3\\frac{4\\pi}{3}v_F^3$．比をとって $\\int(-f_0')d^3v=\\frac{3n}{mv_F^2}=\\frac{3n}{2\\mathcal E_F}$．よって $k_s^2=\\frac{3nq^2}{2\\varepsilon_0\\mathcal E_F}$．（温度 $T$ が「$\\frac23\\mathcal E_F$」に置き換わる．）\n(3) $\\tilde\\phi=\\frac{q_T}{\\varepsilon_0(k^2+k_s^2)}$ から $\\phi=\\frac{q_T}{4\\pi\\varepsilon_0r}e^{-k_sr}$．誘起電荷 $\\tilde\\rho_{\\rm ind}=-\\varepsilon_0k_s^2\\tilde\\phi=-q_T\\frac{k_s^2}{k^2+k_s^2}$ で，全電荷 $\\tilde\\rho_{\\rm ind}(0)=-q_T$（完全遮蔽）．\n数値：$\\mathcal E_F=\\frac{\\hbar^2}{2m}(3\\pi^2n)^{2/3}\\approx1.13\\times10^{-18}\\,\\mathrm J\\approx7.0\\,\\mathrm{eV}$．$k_s^2=\\frac{3\\times8.5\\times10^{28}\\times(1.60\\times10^{-19})^2}{2\\times8.85\\times10^{-12}\\times1.13\\times10^{-18}}$ より $1/k_s\\approx5.5\\times10^{-11}\\,\\mathrm m$（原子間距離より短い）．"
+   }
+  ],
+  "idea": {
+   "tex": "静的遮蔽が −∂f0/∂E の速度積分だけで決まる一般公式を作り，デバイ遮蔽とトーマス・フェルミ遮蔽を同じ枠で導く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "デバイ遮蔽",
+   "トーマス・フェルミ遮蔽",
+   "誘電関数",
+   "ブラソフ方程式",
+   "縮退電子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-03-058",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-55",
+  "level": 3,
+  "minutes": 30,
+  "theme": "2次元電子気体のフェルミ準位と化学ポテンシャル",
+  "topic": "2次元電子気体のフェルミ準位と化学ポテンシャル",
+  "statement": {
+   "tex": "面積 $A$ の正方形領域に閉じ込められた $N$ 個の自由電子（質量 $m$，スピン $1/2$）からなる2次元電子気体を考える．面密度 $n=N/A$ とする．\n\\begin{enumerate}\n\\item 周期境界条件のもとでの1電子状態密度 $D(E)$（スピンを含む）を求め，フェルミエネルギー $E_F$ と $T=0$ での1電子あたりの平均エネルギーを求めよ．\n\\item $T=0$ での2次元圧力（単位長さあたりの力）$\\Pi=-(\\partial E_{\\rm tot}/\\partial A)_N$ を $n,E_F$ で表せ．\n\\item 温度 $T$ での化学ポテンシャル $\\mu(T)$ を厳密に求め，低温で $E_F$ からのずれが指数関数的に小さいこと（3次元と異なり $T^2$ の補正がないこと）を示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $D(E)=\\dfrac{mA}{\\pi\\hbar^2}$（一定），$E_F=\\dfrac{\\pi\\hbar^2n}{m}$，平均 $E_F/2$　(2) $\\Pi=\\dfrac12nE_F$　(3) $\\mu=k_BT\\ln\\!\\left(e^{E_F/k_BT}-1\\right)\\approx E_F-k_BTe^{-E_F/k_BT}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 波数は $\\boldsymbol k=\\frac{2\\pi}{\\sqrt A}(n_x,n_y)$，1状態あたり $k$ 空間の面積 $(2\\pi)^2/A$．$E=\\hbar^2k^2/2m$ 以下の状態数（スピン2倍）は $\\mathcal N(E)=2\\cdot\\frac{\\pi k^2}{(2\\pi)^2/A}=\\frac{Ak^2}{2\\pi}=\\frac{mAE}{\\pi\\hbar^2}$．よって $D(E)=mA/(\\pi\\hbar^2)$ で一定．$N=D E_F$ より $E_F=\\pi\\hbar^2n/m$．全エネルギー $E_{\\rm tot}=\\int_0^{E_F}ED\\,dE=\\frac12NE_F$，平均 $E_F/2$．\n(2) $E_{\\rm tot}=\\frac{N}{2}\\frac{\\pi\\hbar^2N}{mA}\\propto A^{-1}$ なので $\\Pi=-\\partial E_{\\rm tot}/\\partial A=E_{\\rm tot}/A=\\frac12nE_F$．\n(3) $N=\\int_0^\\infty\\frac{D\\,dE}{e^{(E-\\mu)/k_BT}+1}=Dk_BT\\ln\\!\\left(1+e^{\\mu/k_BT}\\right)$．$N=DE_F$ と等置して\n\\[ \\mu=k_BT\\ln\\!\\left(e^{E_F/k_BT}-1\\right)=E_F+k_BT\\ln\\!\\left(1-e^{-E_F/k_BT}\\right)\\approx E_F-k_BTe^{-E_F/k_BT}. \\]\nゾンマーフェルト展開の $T^2$ 項は $D'(E_F)$ に比例するが，2次元では $D$ が一定なので消え，ずれは指数関数的に小さい．高温では $\\mu\\approx k_BT\\ln(E_F/k_BT)\\to-\\infty$ と古典気体に移行する．"
+   }
+  ],
+  "idea": {
+   "tex": "2次元では状態密度が一定となり，フェルミ分布の積分が閉じた形で求まる．化学ポテンシャルの低温補正は冪ではなく指数関数的．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "自由電子気体",
+   "状態密度",
+   "フェルミエネルギー",
+   "化学ポテンシャル",
+   "2次元系"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-03-059",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-55",
+  "level": 3,
+  "minutes": 30,
+  "theme": "SSH 鎖 t₁ = 3, t₂ = 2 eV：ギャップ 2 eV と端状態の局在長 2.47 単位胞",
+  "topic": "SSH 鎖 t₁ = 3, t₂ = 2 eV：ギャップ 2 eV と端状態の局在長 2.47 単位胞",
+  "statement": {
+   "tex": "2原子の単位胞で，胞内のホッピング $t_2=2$ eV，胞間のホッピング $t_1=3$ eV の鎖を考える．\n\\begin{enumerate}\n\\item $e(q)=\\pm|t_2+t_1e^{iq}|$ を示し，ギャップを求めよ．\n\\item 巻き数を求め，端に $e=0$ の状態があるか述べよ．\n\\item 端状態の振幅が単位胞ごとに減る割合と局在長を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2|t_1-t_2|=2$ eV　(2) $t_1>t_2$ で巻き数1，端状態あり　(3) $t_2/t_1=\\frac23$，$\\xi=1/\\ln\\frac32=2.47$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $e=0$ の解は片方の副格子だけで $\\psi_{n+1}=-\\frac{t_2}{t_1}\\psi_n$．40胞の数値対角化で確認．"
+   }
+  ],
+  "idea": {
+   "tex": "端状態の存在は巻き数で決まり，その広がりはホッピングの比で決まる．原題の数値を変えて局在長まで求めさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "SSH模型",
+   "トポロジカル絶縁体",
+   "端状態",
+   "巻き数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-03-060",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-55",
+  "level": 3,
+  "minutes": 35,
+  "theme": "球形の銀ナノ粒子のプラズモン ω_p/√(1+2ε_m)：真空 239 nm，水中 294 nm，円柱 195 nm；放射減衰が衝突と同じになる半径 10 nm",
+  "topic": "球形の銀ナノ粒子のプラズモン ω_p/√(1+2ε_m)：真空 239 nm，水中 294 nm，円柱 195 nm；放射減衰が衝突と同じになる半径 10 nm",
+  "statement": {
+   "tex": "銀の自由電子密度を $5.86\\times10^{28}$ m$^{-3}$ とする．\n\\begin{enumerate}\n\\item 球の中で電子の雲が $x$ ずれたときの復元力から共鳴周波数を求めよ．周りが誘電率 $\\varepsilon_m$ の媒質ならどうなるか．\n\\item 真空中と水中（$\\varepsilon_m=1.77$）の共鳴波長を求めよ．\n\\item 軸に垂直な電場の中の長い円柱では $\\omega=\\omega_p/\\sqrt2$ となる．波長を求めよ．\n\\item 放射減衰率 $\\frac{2}{27}\\frac{R^3\\omega_p^4}{c^3}$ が衝突の $1/\\tau$（$\\tau=1.0\\times10^{-14}$ s）と等しくなる半径を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega=\\frac{\\omega_p}{\\sqrt{1+2\\varepsilon_m}}$（真空で $\\omega_p/\\sqrt3$）　(2) $239$ nm，$294$ nm　(3) $195$ nm　(4) $10$ nm"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 球の中の一様な場 $\\frac{nex}{3\\varepsilon_0}$．(4) 放射の反作用 $\\frac{Q^2}{6\\pi\\varepsilon_0c^3}\\dddot x$，$Q^2/m_{tot}=Ne^2/m$．"
+   }
+  ],
+  "idea": {
+   "tex": "形と周りの媒質で色が変わる．原題の真空中の球を一般化した．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "プラズモン",
+   "ドルーデモデル",
+   "放射減衰"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
    "origin": "derived",
    "rights": "unverified"
   },

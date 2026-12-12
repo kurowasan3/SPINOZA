@@ -1074,6 +1074,993 @@
   }
  },
  {
+  "id": "SS-01-030",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-53",
+  "level": 2,
+  "minutes": 25,
+  "theme": "座屈したCuO$_2$面の超格子と回折",
+  "topic": "座屈したCuO$_2$面の超格子と回折",
+  "statement": {
+   "tex": "Cu 原子が $xy$ 平面内の正方格子点 $(ma,\\,na,\\,0)$（$m,n\\in\\mathbb{Z}$）に並び，O 原子が隣接 Cu 間の結合の中点付近にある 2 次元の CuO$_2$ 面を考える．O 原子は面から $z$ 方向にずれており，その位置は\n\\[ \\text{O}_x:\\ \\bigl((m+\\tfrac12)a,\\ na,\\ \\sigma_{mn}\\delta\\bigr),\\qquad \\text{O}_y:\\ \\bigl(ma,\\ (n+\\tfrac12)a,\\ \\sigma_{mn}\\delta\\bigr),\\qquad \\sigma_{mn}=(-1)^{m+n} \\]\nで与えられる（$\\delta>0$ は小さい）．\n\\begin{enumerate}\n\\item この面の 2 次元基本並進ベクトルを一組求め，基本単位胞の面積と，単位胞に含まれる Cu と O の個数を答えよ．比較のため，$\\sigma_{mn}\\equiv 1$（全 O が同じ向きにずれる）場合についても同じ量を答えよ．\n\\item 散乱ベクトル $\\boldsymbol q=(\\pi/a,\\ \\pi/a,\\ q_z)$ に対する構造因子（基本単位胞あたり）$S(\\boldsymbol q)=\\sum_j f_j e^{-i\\boldsymbol q\\cdot\\boldsymbol r_j}$ を求めよ．Cu, O の原子散乱因子を $f_{\\rm Cu}, f_{\\rm O}$（定数）とする．\n\\item (2) の結果から，散乱ベクトルを面内（$q_z=0$）に限った回折では，この座屈による超格子反射が観測されないことを示し，その物理的理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\boldsymbol a_1=(a,a),\\ \\boldsymbol a_2=(a,-a)$，面積 $2a^2$，Cu 2 個・O 4 個．$\\sigma\\equiv1$ なら面積 $a^2$，Cu 1 個・O 2 個．　(2) $S=-4f_{\\rm O}\\sin(q_z\\delta)$（Cu の寄与は 0）．　(3) $q_z=0$ で $S=0$．面内射影では全 O が等価な位置に重なり，周期が $a$ に戻るため．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 位置を保つ並進は $\\sigma_{mn}$ を変えないもの，すなわち $(m,n)\\to(m+p,n+r)$ で $p+r$ が偶数のものに限られる．最小のものは $(1,1),(1,-1)$ で，$\\boldsymbol a_1=(a,a)$，$\\boldsymbol a_2=(a,-a)$．面積は $|\\boldsymbol a_1\\times\\boldsymbol a_2|=2a^2$．元の正方格子（面積 $a^2$，Cu 1 個 + O 2 個）の 2 倍なので，Cu 2 個・O 4 個を含む．例えば Cu: $(0,0,0),(a,0,0)$；O: $(a/2,0,\\delta),(3a/2,0,-\\delta),(0,a/2,\\delta),(a,a/2,-\\delta)$．\n$\\sigma\\equiv1$ なら任意の $(p,r)$ が対称操作なので，周期は $a$ のまま．面積 $a^2$，Cu 1 個・O 2 個．\n\n(2) 上の 6 原子で和をとる．Cu: $1+e^{-i\\pi}=0$．\nO$_x$: $e^{-i\\pi/2}e^{-iq_z\\delta}+e^{-3i\\pi/2}e^{iq_z\\delta}=-ie^{-iq_z\\delta}+ie^{iq_z\\delta}=-2\\sin(q_z\\delta)$．\nO$_y$: $e^{-i\\pi/2}e^{-iq_z\\delta}+e^{-i\\pi}e^{-i\\pi/2}e^{iq_z\\delta}=-ie^{-iq_z\\delta}+ie^{iq_z\\delta}=-2\\sin(q_z\\delta)$．\nよって $S=-4f_{\\rm O}\\sin(q_z\\delta)$，強度 $\\propto16f_{\\rm O}^2\\sin^2(q_z\\delta)$．\n\n(3) $q_z=0$ では $\\sin 0=0$ より $S=0$．面内散乱ベクトルでは位相が $z$ 座標を見ないので，原子を $xy$ 面へ射影した構造が回折を決める．射影すると上向き・下向きの O が同じ 2 次元位置に重なり，射影構造の周期は元の $a$ に戻る．$(\\pi/a,\\pi/a)$ はその逆格子点ではないので反射は消える．座屈を見るには $q_z\\neq0$ の成分をもつ散乱が必要で，強度は小さい $\\delta$ で $\\propto(q_z\\delta)^2$ と弱い．"
+   }
+  ],
+  "idea": {
+   "tex": "上下交互の O 変位は周期を $\\sqrt2\\times\\sqrt2$ に倍化するが，面内射影では見えず，超格子反射の強度は $\\sin^2(q_z\\delta)$ となる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "CuO2面",
+   "超格子",
+   "構造因子",
+   "座屈",
+   "単位胞"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-01-031",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-53",
+  "level": 2,
+  "minutes": 25,
+  "theme": "閃亜鉛鉱構造の構造因子と禁制反射",
+  "topic": "閃亜鉛鉱構造の構造因子と禁制反射",
+  "statement": {
+   "tex": "閃亜鉛鉱（ZnS 型）構造の GaAs を考える．立方単位胞（格子定数 $a$）の中で，Ga は fcc の格子点 $(0,0,0),(0,\\tfrac12,\\tfrac12),(\\tfrac12,0,\\tfrac12),(\\tfrac12,\\tfrac12,0)$ に，As はそれらを $(\\tfrac14,\\tfrac14,\\tfrac14)$ だけずらした位置にある（座標は $a$ 単位）．原子散乱因子は散乱ベクトルによらない定数 $f_{\\rm Ga},f_{\\rm As}$ と近似する．\n\\begin{enumerate}\n\\item 立方単位胞のミラー指数 $(hkl)$ に対する構造因子 $S_{hkl}$ を求め，$h,k,l$ が全て奇数，全て偶数で $h+k+l\\equiv0\\pmod4$，全て偶数で $h+k+l\\equiv2\\pmod 4$ の 3 通りについて $|S_{hkl}|^2$ を $f_{\\rm Ga},f_{\\rm As}$ で表せ．\n\\item $f_{\\rm Ga}=31$，$f_{\\rm As}=33$ として，$(200)$ と $(220)$ の強度比 $I_{200}/I_{220}$（多重度などの補正は無視）を求めよ．\n\\item 2 種の原子を同一の元素に置き換えたダイヤモンド構造（Si など）では，fcc として許される反射のうちどれが消えるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $S=F_{\\rm fcc}\\,(f_{\\rm Ga}+f_{\\rm As}e^{-i\\pi(h+k+l)/2})$，$F_{\\rm fcc}=4$（全偶/全奇），0（混合）．全奇: $16(f_{\\rm Ga}^2+f_{\\rm As}^2)$；$\\equiv0$: $16(f_{\\rm Ga}+f_{\\rm As})^2$；$\\equiv2$: $16(f_{\\rm Ga}-f_{\\rm As})^2$．　(2) $1/1024\\approx9.8\\times10^{-4}$．　(3) 全偶数で $h+k+l\\equiv2\\pmod4$ の反射（(200),(222),(420) など）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 位置 $\\boldsymbol r=\\boldsymbol R_{\\rm fcc}+\\boldsymbol d$ と分解すると\n\\[ S_{hkl}=\\sum_{\\rm fcc}e^{-2\\pi i(hx+ky+lz)}\\,\\bigl(f_{\\rm Ga}+f_{\\rm As}e^{-2\\pi i(h+k+l)/4}\\bigr). \\]\nfcc 部分は $1+e^{-i\\pi(k+l)}+e^{-i\\pi(h+l)}+e^{-i\\pi(h+k)}$ で，$h,k,l$ が全て偶数か全て奇数なら 4，混合なら 0．$N=h+k+l$ とおく．\n・全奇数: $e^{-i\\pi N/2}=\\mp i$ なので $|S|^2=16(f_{\\rm Ga}^2+f_{\\rm As}^2)$．\n・全偶数で $N\\equiv0\\ (4)$: $e^{-i\\pi N/2}=1$，$|S|^2=16(f_{\\rm Ga}+f_{\\rm As})^2$．\n・全偶数で $N\\equiv2\\ (4)$: $e^{-i\\pi N/2}=-1$，$|S|^2=16(f_{\\rm Ga}-f_{\\rm As})^2$．\n\n(2) $(200)$ は $N=2$，$(220)$ は $N=4$．\n\\[ \\frac{I_{200}}{I_{220}}=\\frac{(31-33)^2}{(31+33)^2}=\\frac{4}{4096}=\\frac1{1024}. \\]\nGa と As は原子番号が隣り合うので，(200) はほとんど見えない．\n\n(3) $f_{\\rm Ga}=f_{\\rm As}$ とすると $N\\equiv2\\pmod4$ の全偶数反射で $S=0$．(200),(222),(420) などが消え，残るのは全奇数と $N\\equiv0\\pmod4$ の全偶数（(111),(220),(311),(400),…）．GaAs の (200) が弱いながら現れるのは，2 種の原子が区別できるからである．"
+   }
+  ],
+  "idea": {
+   "tex": "閃亜鉛鉱の (200) 型反射は $f_{\\rm Ga}-f_{\\rm As}$ に比例し，原子番号の近い GaAs ではほぼ消えて，ダイヤモンド構造の禁制反射と結びつく．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "閃亜鉛鉱",
+   "GaAs",
+   "構造因子",
+   "禁制反射",
+   "ダイヤモンド構造"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-01-032",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-53",
+  "level": 2,
+  "minutes": 25,
+  "theme": "蛍石型構造の配位と消えかけの反射",
+  "topic": "蛍石型構造の配位と消えかけの反射",
+  "statement": {
+   "tex": "蛍石（CaF$_2$）構造は，fcc 格子（立方単位胞の辺 $a$）に基底 Ca: $(0,0,0)$，F: $(\\tfrac14,\\tfrac14,\\tfrac14)$，$(\\tfrac34,\\tfrac34,\\tfrac34)$（$a$ 単位）を載せたものである．\n\\begin{enumerate}\n\\item F 原子だけを取り出すと，格子定数 $a/2$ の単純立方格子になることを示せ．また Ca はその小立方体の中心のうちどれだけを占めるか．Ca と F の配位数，最近接 Ca–F 距離を求めよ．\n\\item 立方単位胞の指数 $(hkl)$ に対する構造因子 $S_{hkl}$ を求めよ．原子散乱因子を $f_{\\rm Ca},f_{\\rm F}$ とする．\n\\item 原子散乱因子をイオンの電子数で近似する（Ca$^{2+}$: 18，F$^-$: 10）．$(111)$, $(200)$, $(220)$ の強度比を求め，(200) がほとんど消えることを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) F は $(\\tfrac14+\\tfrac{i}{2},\\ldots)$ の単純立方（間隔 $a/2$）．Ca は小立方体の中心の半分を交互に占める．配位数 Ca 8，F 4，Ca–F $=\\sqrt3a/4$．　(2) $N=h+k+l$ として，fcc 条件（全偶/全奇）の下で $S=4[f_{\\rm Ca}+2f_{\\rm F}(-1)^N\\cos(\\pi N/2)]$（混合指数で 0）．　(3) $I_{111}:I_{200}:I_{220}=324:4:1444$（$I_{200}/I_{111}=1/81$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) F の位置は fcc 並進 + $(\\tfrac14,\\tfrac14,\\tfrac14)$ と fcc 並進 + $(\\tfrac34,\\tfrac34,\\tfrac34)$．立方単位胞内で書き出すと，各座標が $\\tfrac14$ か $\\tfrac34$ の 8 点 $(\\tfrac14\\text{ or }\\tfrac34,\\ \\cdot,\\ \\cdot)$ がすべて現れる（例: $(\\tfrac14,\\tfrac14,\\tfrac14)+(0,\\tfrac12,\\tfrac12)=(\\tfrac14,\\tfrac34,\\tfrac34)$ など）．したがって F は間隔 $a/2$ の単純立方格子．この格子の小立方体（辺 $a/2$）の中心は $(\\tfrac{i}{2},\\tfrac{j}{2},\\tfrac{k}{2})$ で，全部で 8 個/立方単位胞あるが，Ca は fcc の 4 点だけを占めるので半分が空き，Ca 入りと空きが交互に並ぶ．\nCa は小立方体の 8 頂点の F に囲まれ，配位数 8．Ca–F 距離は小立方体の半対角 $\\tfrac{\\sqrt3}{2}\\cdot\\tfrac a2=\\tfrac{\\sqrt3}{4}a$．化学量論 CaF$_2$ より F の配位数は $8/2=4$（四面体配位）．\n\n(2) $S=F_{\\rm fcc}\\,[f_{\\rm Ca}+f_{\\rm F}(e^{-i\\pi N/2}+e^{-3i\\pi N/2})]$．$e^{-i\\pi N/2}+e^{-3i\\pi N/2}=e^{-i\\pi N}\\cdot2\\cos(\\pi N/2)=2(-1)^N\\cos(\\pi N/2)$．fcc 因子は全偶/全奇で 4．よって\n・$N$ 奇数: $S=4f_{\\rm Ca}$．\n・$N\\equiv0\\ (4)$: $S=4(f_{\\rm Ca}+2f_{\\rm F})$．\n・$N\\equiv2\\ (4)$: $S=4(f_{\\rm Ca}-2f_{\\rm F})$．\n\n(3) $(111)$: $4\\cdot18=72$，$|S|^2=5184$．$(200)$: $4(18-20)=-8$，$|S|^2=64$．$(220)$: $4(18+20)=152$，$|S|^2=23104$．比は $5184:64:23104=324:4:1444$．(200) は (111) の $1/81$ にすぎない．2 個の F の電子数の和 20 が Ca$^{2+}$ の 18 とほぼ打ち消し合うためである．"
+   }
+  ],
+  "idea": {
+   "tex": "蛍石構造では (200) 型の反射が $f_{\\rm Ca}-2f_{\\rm F}$ に比例し，イオンの電子数がほぼ釣り合うので消えかける．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "蛍石",
+   "CaF2",
+   "配位数",
+   "構造因子",
+   "X線回折"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-01-033",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-53",
+  "level": 2,
+  "minutes": 25,
+  "theme": "CsCl型二成分剛体球の最大充填率",
+  "topic": "CsCl型二成分剛体球の最大充填率",
+  "statement": {
+   "tex": "CsCl 型構造（単純立方格子の頂点に半径 $R$ の球，体心に半径 $r$ の球，$\\rho=r/R\\le1$）を剛体球で作る．球が互いに重ならないという条件の下で，格子定数 $a$ をできるだけ小さくとる．\n\\begin{enumerate}\n\\item 充填率 $\\eta(\\rho)$（球の体積の割合）を $\\rho$ の関数として求めよ．どの球同士が接するかで場合分けが必要である．\n\\item $\\eta$ が最大になる $\\rho$ とその最大値を求めよ．$\\rho=1$（bcc）の値と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\rho\\le\\sqrt3-1$: $\\eta=\\dfrac{\\pi}{6}(1+\\rho^3)$；$\\rho\\ge\\sqrt3-1$: $\\eta=\\dfrac{\\sqrt3\\pi}{2}\\dfrac{1+\\rho^3}{(1+\\rho)^3}$．　(2) $\\rho=\\sqrt3-1\\approx0.732$ で $\\eta_{\\max}=\\dfrac{\\pi(2\\sqrt3-3)}{2}\\approx0.729$．bcc（$\\sqrt3\\pi/8\\approx0.680$）より大きい．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "単位胞には大球 1 個（頂点 $8\\times\\tfrac18$）と小球 1 個．重ならない条件は\n・頂点同士（距離 $a$）: $a\\ge2R$；\n・頂点と体心（距離 $\\sqrt3a/2$）: $\\sqrt3a/2\\ge R+r$；\n・体心同士（距離 $a$）: $a\\ge 2r$（$\\rho\\le1$ なら上の条件に含まれる）．\nしたがって $a=\\max\\{2R,\\ 2(R+r)/\\sqrt3\\}$．両者が等しいのは $R+r=\\sqrt3R$，すなわち $\\rho=\\sqrt3-1$．\n\n(1) $\\eta=\\dfrac{\\tfrac43\\pi(R^3+r^3)}{a^3}$．\n・$\\rho\\le\\sqrt3-1$: $a=2R$ で $\\eta=\\dfrac{\\pi}{6}(1+\\rho^3)$．\n・$\\rho\\ge\\sqrt3-1$: $a=2R(1+\\rho)/\\sqrt3$ で $\\eta=\\dfrac{4\\pi}{3}\\dfrac{3\\sqrt3(1+\\rho^3)}{8(1+\\rho)^3}=\\dfrac{\\sqrt3\\pi}{2}\\dfrac{1+\\rho^3}{(1+\\rho)^3}$．\n\n(2) 前者は $\\rho$ について増加．後者は $\\dfrac{1+\\rho^3}{(1+\\rho)^3}=\\dfrac{1-\\rho+\\rho^2}{(1+\\rho)^2}$ で，微分の分子が $(2\\rho-1)(1+\\rho)-2(1-\\rho+\\rho^2)=3(\\rho-1)\\le0$ なので減少．よって最大は境界 $\\rho=\\sqrt3-1$．$(\\sqrt3-1)^3=6\\sqrt3-10$ より\n\\[ \\eta_{\\max}=\\frac{\\pi}{6}(6\\sqrt3-9)=\\frac{\\pi(2\\sqrt3-3)}{2}\\approx0.7290. \\]\n$\\rho=1$ では $\\eta=\\sqrt3\\pi\\cdot2/(2\\cdot8)=\\sqrt3\\pi/8\\approx0.680$（bcc）．大きさの違う球をうまく選ぶと，単純立方の骨組みでも fcc の 0.740 に迫る充填ができる．"
+   }
+  ],
+  "idea": {
+   "tex": "大小 2 種の球では接触条件が切り替わる半径比 $\\sqrt3-1$ で充填率が最大となり，bcc を上回る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "充填率",
+   "剛体球",
+   "CsCl構造",
+   "半径比"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-01-034",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-53",
+  "level": 2,
+  "minutes": 20,
+  "theme": "AB積層とABC積層グラファイト",
+  "topic": "AB積層とABC積層グラファイト",
+  "statement": {
+   "tex": "グラフェン層（C–C 結合長 $a_{\\rm cc}=1.42$ Å の蜂の巣格子）を層間距離 $d=3.35$ Å で積み重ねる．各層の副格子を A, B とし，層をずらして積む方法として，2 層周期の AB 積層（通常のグラファイト）と 3 層周期の ABC 積層（菱面体晶グラファイト）を考える．ABC 積層では，各層は直前の層を面内の同じベクトル $\\boldsymbol t$（$|\\boldsymbol t|=a_{\\rm cc}$，結合方向）だけずらしたものとする．\n\\begin{enumerate}\n\\item AB 積層のブラベー格子の種類，格子定数 $a, c$，基本単位胞の原子数を答えよ．\n\\item ABC 積層のブラベー格子の種類と基本単位胞の原子数を答えよ．\n\\item 両者の質量密度を求め（C の原子量 12.01），同じになる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 単純六方，$a=\\sqrt3a_{\\rm cc}=2.46$ Å，$c=2d=6.70$ Å，4 原子．　(2) 菱面体（三方）格子，2 原子．　(3) どちらも $\\approx2.27$ g/cm$^3$．面密度と層間距離が同じだから．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 蜂の巣格子は三角格子（格子定数 $a=\\sqrt3a_{\\rm cc}=2.46$ Å）に 2 原子の基底を載せたもの．AB 積層では第 2 層は第 1 層をずらしたもので，第 3 層が第 1 層に重なるから，並進は面内の三角格子と $c=2d=6.70$ Å の積で，単純六方格子．第 2 層を第 1 層に移す並進（ずらし + $d$）は 3 層目を 1 層目に戻さないので格子並進ではない．基本単位胞は 2 層 × 2 原子 = 4 原子．\n\n(2) ABC 積層では $\\boldsymbol t+d\\hat z$ が結晶全体を自分自身に移す（各層を次の層へ）．$\\boldsymbol t$ を 3 回足すと面内格子ベクトルになる（$3\\boldsymbol t$ は三角格子の格子点）ので，並進群は三角格子と $\\boldsymbol t+d\\hat z$ で生成され，基本並進ベクトル 3 本の長さが等しく互いのなす角も等しい菱面体格子（六方軸で表すと $c=3d$ の R 格子）になる．基本単位胞は 1 層分の体積 $(\\sqrt3/2)a^2d$ で，原子は 2 個．\n\n(3) 1 層 1 単位胞あたりの面積 $A=\\tfrac{\\sqrt3}{2}a^2=5.24$ Å$^2$ に 2 原子．密度\n\\[ \\rho=\\frac{2\\times12.01\\times1.6605\\times10^{-24}\\ {\\rm g}}{A\\,d}=\\frac{3.99\\times10^{-23}}{5.24\\times3.35\\times10^{-24}\\ {\\rm cm^3}}\\approx2.27\\ {\\rm g/cm^3}. \\]\nAB（4 原子/$A\\cdot2d$），ABC（2 原子/$A\\cdot d$）とも同じ．積層の仕方は層の並び方を変えるだけで，面密度と層間距離は変わらないからである．"
+   }
+  ],
+  "idea": {
+   "tex": "同じグラフェン層でも，積層周期によってブラベー格子と基本単位胞の原子数は変わるが，密度は変わらない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "グラファイト",
+   "積層",
+   "菱面体晶",
+   "六方晶",
+   "密度"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-01-035",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-53",
+  "level": 2,
+  "minutes": 25,
+  "theme": "粉末回折による立方晶の判別と正方晶歪み",
+  "topic": "粉末回折による立方晶の判別と正方晶歪み",
+  "statement": {
+   "tex": "単一元素からなる立方晶の結晶について，波長 $\\lambda=1.5406$ Å の X 線で粉末回折を測った．回折角を $2\\theta$ として，小さい角から 7 本のピークの $\\sin^2\\theta$ は\n\\[ 0.090,\\ 0.180,\\ 0.270,\\ 0.360,\\ 0.450,\\ 0.540,\\ 0.630 \\]\nであった．\n\\begin{enumerate}\n\\item この結晶が単純立方（sc），体心立方（bcc），面心立方（fcc）のどれかを判定し，格子定数 $a$ を求めよ．最初の 6 本だけでは判定できない組み合わせがあることにも注意せよ．\n\\item 別の単純立方晶が，わずかに $c$ 軸方向に伸びた正方晶（$a=b$，$c=a(1+\\epsilon)$，$0<\\epsilon\\ll1$）に連続的に変わったとする．立方晶での最初の 4 本のピーク $\\{100\\},\\{110\\},\\{111\\},\\{200\\}$ はそれぞれ何本に分裂するか．分裂した各ピークの多重度（同じ面間隔をもつ $(hkl)$ の個数）と，どちらが低角側に来るかを答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) bcc，$a\\approx3.63$ Å．　(2) $\\{100\\}$: 2 本（低角 $(00\\pm1)$ 多重度 2，高角 4）．$\\{110\\}$: 2 本（低角 $(\\pm1 0\\pm1)$ 型 8，高角 $(\\pm1\\pm10)$ 4）．$\\{111\\}$: 分裂しない（8）．$\\{200\\}$: 2 本（低角 2，高角 4）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 立方晶では $\\sin^2\\theta=\\dfrac{\\lambda^2}{4a^2}(h^2+k^2+l^2)$．観測値の比は $1:2:3:4:5:6:7$．\n・sc: $h^2+k^2+l^2=1,2,3,4,5,6,8,\\ldots$（7 は 3 つの平方数の和で書けない）．\n・bcc（$h+k+l$ 偶数）: $2,4,6,8,10,12,14,\\ldots$，比 $1:2:\\cdots:7$．\n・fcc（全偶/全奇）: $3,4,8,11,12,\\ldots$，比 $1:1.33:2.67:\\ldots$．\nfcc は 2 本目で除外．sc と bcc は 6 本目までは同じ比 $1{:}2{:}\\cdots{:}6$ を与え区別できないが，7 本目の比 7 は sc には現れない（sc なら 7 本目は比 8）．よって bcc．最初の線は (110)，$h^2+k^2+l^2=2$ で\n\\[ a=\\lambda\\sqrt{\\frac{2}{4\\times0.090}}=\\frac{1.5406}{\\sqrt{0.18}}\\approx3.63\\ \\text{Å}. \\]\n\n(2) 正方晶では $\\dfrac1{d^2}=\\dfrac{h^2+k^2}{a^2}+\\dfrac{l^2}{c^2}$．$c>a$ なので $l$ を含む成分が多いほど $1/d$ が小さく，低角側に来る．\n・$\\{100\\}$（6 個）: $(\\pm1,0,0),(0,\\pm1,0)$ の 4 個は $1/a^2$，$(0,0,\\pm1)$ の 2 個は $1/c^2$ → 2 本．低角が多重度 2．\n・$\\{110\\}$（12 個）: $(\\pm1,\\pm1,0)$ の 4 個は $2/a^2$，$(\\pm1,0,\\pm1),(0,\\pm1,\\pm1)$ の 8 個は $1/a^2+1/c^2$ → 2 本．低角が多重度 8．\n・$\\{111\\}$（8 個）: すべて $2/a^2+1/c^2$ → 分裂なし．\n・$\\{200\\}$: $\\{100\\}$ と同様に 2 本（低角 2，高角 4）．\n連続転移なので $\\epsilon$ は 0 から徐々に増え，分裂幅 $\\Delta(\\sin^2\\theta)\\propto\\epsilon$ も 0 から連続的に開く．"
+   }
+  ],
+  "idea": {
+   "tex": "sc と bcc は粉末回折の最初の 6 本で区別できず，3 平方和で書けない 7 の有無が決め手になる．正方晶歪みでは多重度の分かれ方で指数付けできる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "粉末回折",
+   "ブラッグ条件",
+   "bcc",
+   "正方晶歪み",
+   "ピーク分裂"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-01-036",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-53",
+  "level": 2,
+  "minutes": 30,
+  "theme": "水素2s状態の形状因子の零点",
+  "topic": "水素2s状態の形状因子の零点",
+  "statement": {
+   "tex": "水素原子が励起状態 2s にあるときの電子密度 $n(\\boldsymbol r)=|\\psi_{2s}|^2$，\n\\[ \\psi_{2s}(r)=\\frac{1}{\\sqrt{32\\pi a_0^3}}\\Bigl(2-\\frac{r}{a_0}\\Bigr)e^{-r/2a_0}, \\]\nによる X 線の形状因子 $f(q)=\\int n(\\boldsymbol r)e^{-i\\boldsymbol q\\cdot\\boldsymbol r}d^3r$ を考える．\n\\begin{enumerate}\n\\item $f(q)$ を求めよ．\n\\item $q\\to0$ の展開 $f(q)=1-\\dfrac{\\langle r^2\\rangle}{6}q^2+\\cdots$ を用いて $\\langle r^2\\rangle$ を求め，直接計算と一致することを確かめよ．\n\\item 基底状態（1s）の形状因子 $16/(4+q^2a_0^2)^2$ は常に正である．2s の $f(q)$ は $q$ のどの範囲で負になるか．その理由を電子密度の形から説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $f(q)=\\dfrac{(1-q^2a_0^2)(1-2q^2a_0^2)}{(1+q^2a_0^2)^4}$．　(2) $\\langle r^2\\rangle=42a_0^2$．　(3) $1/\\sqrt2<qa_0<1$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 球対称なので角度積分で $e^{-i\\boldsymbol q\\cdot\\boldsymbol r}\\to\\sin(qr)/(qr)$：\n\\[ f(q)=\\frac{4\\pi}{q}\\int_0^\\infty r\\sin(qr)\\,n(r)\\,dr,\\qquad n(r)=\\frac{1}{32\\pi a_0^3}\\Bigl(2-\\frac r{a_0}\\Bigr)^2e^{-r/a_0}. \\]\n$x=r/a_0$，$k=qa_0$ として，$I_n=\\int_0^\\infty x^ne^{-x}\\sin(kx)dx=\\mathrm{Im}\\,\\dfrac{n!}{(1-ik)^{n+1}}$ を使う．$(2-x)^2x=4x-4x^2+x^3$ なので\n\\[ f=\\frac{1}{8k}\\bigl(4I_1-4I_2+I_3\\bigr). \\]\n$I_1=\\dfrac{2k}{(1+k^2)^2}$，$I_2=\\dfrac{2k(3-k^2)}{(1+k^2)^3}$，$I_3=\\dfrac{24k(1-k^2)}{(1+k^2)^4}$ を代入して整理すると\n\\[ f(q)=\\frac{1-3k^2+2k^4}{(1+k^2)^4}=\\frac{(1-k^2)(1-2k^2)}{(1+k^2)^4},\\quad k=qa_0. \\]\n\n(2) $f\\approx(1-3k^2)(1-4k^2)\\approx1-7k^2$．よって $\\langle r^2\\rangle/6=7a_0^2$，$\\langle r^2\\rangle=42a_0^2$．直接計算: $\\langle r^2\\rangle=\\dfrac{4\\pi a_0^5}{32\\pi a_0^3}\\int_0^\\infty x^4(2-x)^2e^{-x}dx=\\dfrac{a_0^2}{8}(4\\cdot24-4\\cdot120+720)=\\dfrac{336}{8}a_0^2=42a_0^2$．一致する．\n\n(3) 分母は正なので符号は $(1-k^2)(1-2k^2)$ で決まり，$1/2<k^2<1$，すなわち $1/\\sqrt2<qa_0<1$ で負．1s の密度 $e^{-2r/a_0}$ は節のない単一の山で，そのフーリエ変換は常に正だが，2s は $r=2a_0$ に節をもち，内側の殻と外側の殻の 2 つの山に分かれる．$q$ が殻間の距離に見合う大きさのとき 2 つの殻からの散乱波が逆位相で干渉し，形状因子が負になる．"
+   }
+  ],
+  "idea": {
+   "tex": "節をもつ 2s 密度は内外 2 殻の干渉により形状因子に零点と負の領域をもち，小 $q$ の係数は $\\langle r^2\\rangle$ を与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "形状因子",
+   "水素原子",
+   "2s状態",
+   "フーリエ変換",
+   "X線散乱"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-01-037",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-53",
+  "level": 2,
+  "minutes": 20,
+  "theme": "非基本単位胞の逆格子と反射条件",
+  "topic": "非基本単位胞の逆格子と反射条件",
+  "statement": {
+   "tex": "菱面体格子は，六方晶の軸（$a,a,c$，$\\gamma=120^\\circ$）でとった体積 $V_{\\rm hex}$ の単位胞に格子点を\n\\[ (0,0,0),\\quad(\\tfrac23,\\tfrac13,\\tfrac13),\\quad(\\tfrac13,\\tfrac23,\\tfrac23) \\]\nの 3 個含むように記述できる（分数座標）．この六方単位胞を単位胞として逆格子を作り，指数 $(hkl)$ を付ける．各格子点に同一の原子が 1 個ずつある結晶を考える．\n\\begin{enumerate}\n\\item 構造因子が 0 にならない条件を $h,k,l$ で表せ．\n\\item 六方単位胞から作った逆格子点のうち，実際に反射が現れるものの割合を求め，菱面体の基本単位胞の体積との関係で説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-h+k+l\\equiv0\\pmod3$．　(2) $1/3$．基本単位胞の体積は $V_{\\rm hex}/3$ で，その逆格子は六方単位胞の逆格子より 3 倍疎であり，余分な逆格子点では $S=0$ となる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $S_{hkl}=f\\bigl[1+e^{-2\\pi i(2h+k+l)/3}+e^{-2\\pi i(h+2k+2l)/3}\\bigr]$．$N=2h+k+l$ とおくと $h+2k+2l\\equiv 2N\\pmod 3$（$2N=4h+2k+2l\\equiv h+2k+2l$）なので\n\\[ S=f\\,(1+\\omega^N+\\omega^{2N}),\\quad \\omega=e^{-2\\pi i/3}. \\]\n$N\\equiv0$ なら $3f$，それ以外は $1+\\omega+\\omega^2=0$．$2h+k+l\\equiv -h+k+l\\pmod3$ なので，条件は $-h+k+l\\equiv0\\pmod3$．\n\n(2) $(h,k)$ を固定すると，$l$ のうち 3 つに 1 つだけが条件を満たすので割合は $1/3$．\n実空間の基本単位胞の体積は $V_{\\rm hex}/3$（3 個の格子点を含む胞の 1/3）．逆格子の単位胞の体積は $(2\\pi)^3/V$ なので，基本単位胞に対する逆格子は単位体積あたり $V_{\\rm hex}/(3(2\\pi)^3)$ 個，六方単位胞に対するものは $V_{\\rm hex}/(2\\pi)^3$ 個．非基本単位胞を使うと逆格子点が 3 倍に増えるが，増えた点では 3 つの格子点からの位相が打ち消し合って $S=0$ となる．したがって実際に観測される反射の集合は単位胞の選び方によらず，真の（基本単位胞の）逆格子に一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "非基本単位胞で作った逆格子の余分な点は構造因子の消滅で正確に取り除かれ，その割合は単位胞に含まれる格子点数の逆数になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "逆格子",
+   "菱面体格子",
+   "消滅則",
+   "基本単位胞",
+   "構造因子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-01-038",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-53",
+  "level": 2,
+  "minutes": 25,
+  "theme": "有心格子の逆格子とブラベー型",
+  "topic": "有心格子の逆格子とブラベー型",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 正方晶の立方単位胞（$a\\times a\\times c$）の底面（$xy$ 面）の中心にも格子点を加えた「底心正方格子」は，新しいブラベー格子ではなく単純正方格子であることを示し，その格子定数を求めよ．また，元の $a\\times a\\times c$ の単位胞で付けた逆格子の指数 $(hkl)$ のうち，反射が現れる（単原子基底の構造因子が 0 でない）条件を答えよ．\n\\item 直方晶の単位胞 $a\\times b\\times c$（$a,b,c$ は全て異なる）の各面の中心に格子点を加えた面心直方格子について，基本並進ベクトルを一組とり，逆格子の基本ベクトルを求めよ．逆格子のブラベー格子の種類と，その慣用単位胞の辺の長さを答えよ．\n\\item (2) の逆格子の基本単位胞の体積が $(2\\pi)^3/V_{\\rm p}$（$V_{\\rm p}$ は実格子の基本単位胞の体積）に一致することを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 単純正方，$a'=a/\\sqrt2$，$c'=c$．条件 $h+k$ 偶数．　(2) $\\boldsymbol b_1=2\\pi(-\\tfrac1a,\\tfrac1b,\\tfrac1c)$ など．体心直方格子，慣用単位胞 $\\tfrac{4\\pi}{a}\\times\\tfrac{4\\pi}{b}\\times\\tfrac{4\\pi}{c}$．　(3) $V^*=32\\pi^3/(abc)=(2\\pi)^3/(abc/4)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 格子点は $(ma,na,lc)$ と $((m+\\tfrac12)a,(n+\\tfrac12)a,lc)$．面内では $(\\tfrac a2,\\tfrac a2,0)$ と $(\\tfrac a2,-\\tfrac a2,0)$ で全点が生成される．両者は長さ $a/\\sqrt2$ で直交するので，$xy$ 面内で $45^\\circ$ 回した辺 $a/\\sqrt2$ の正方格子．$c$ 方向はそのまま．よって単純正方格子 $a'=a/\\sqrt2$，$c'=c$（底心正方が独立なブラベー格子にならない理由）．\n元の単位胞の 2 格子点 $(0,0,0),(\\tfrac12,\\tfrac12,0)$ による構造因子は $1+e^{-i\\pi(h+k)}$ で，$h+k$ 偶数のみ．\n\n(2) 基本並進ベクトル $\\boldsymbol a_1=(0,\\tfrac b2,\\tfrac c2)$，$\\boldsymbol a_2=(\\tfrac a2,0,\\tfrac c2)$，$\\boldsymbol a_3=(\\tfrac a2,\\tfrac b2,0)$．体積 $V_{\\rm p}=|\\boldsymbol a_1\\cdot(\\boldsymbol a_2\\times\\boldsymbol a_3)|=abc/4$．$\\boldsymbol b_i=2\\pi\\,\\boldsymbol a_j\\times\\boldsymbol a_k/V_{\\rm p}$ から\n\\[ \\boldsymbol b_1=2\\pi\\Bigl(-\\frac1a,\\frac1b,\\frac1c\\Bigr),\\ \\boldsymbol b_2=2\\pi\\Bigl(\\frac1a,-\\frac1b,\\frac1c\\Bigr),\\ \\boldsymbol b_3=2\\pi\\Bigl(\\frac1a,\\frac1b,-\\frac1c\\Bigr). \\]\n（$\\boldsymbol a_i\\cdot\\boldsymbol b_j=2\\pi\\delta_{ij}$ を直接確かめられる．）これは辺 $A=4\\pi/a$，$B=4\\pi/b$，$C=4\\pi/c$ の直方体の頂点と体心 $(\\pm\\tfrac A2,\\pm\\tfrac B2,\\pm\\tfrac C2)$ に向かうベクトルであり，逆格子は体心直方格子．$\\boldsymbol b_1+\\boldsymbol b_2=(0,0,4\\pi/c)$ などが慣用単位胞の辺を与える．\n\n(3) 体心直方の慣用単位胞は体積 $(4\\pi)^3/(abc)$ で格子点 2 個を含むので，基本単位胞は $32\\pi^3/(abc)$．一方 $(2\\pi)^3/V_{\\rm p}=8\\pi^3\\cdot4/(abc)=32\\pi^3/(abc)$．一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "有心格子の逆格子は「面心↔体心」と入れ替わり，底心正方は 45° 回した単純正方に帰着する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "逆格子",
+   "ブラベー格子",
+   "面心直方",
+   "体心直方",
+   "底心正方"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-01-039",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-53",
+  "level": 2,
+  "minutes": 25,
+  "theme": "体積弾性率からの反発指数と格子エネルギー",
+  "topic": "体積弾性率からの反発指数と格子エネルギー",
+  "statement": {
+   "tex": "NaCl 型イオン結晶の 1 イオン対あたりのエネルギーを\n\\[ U(R)=-\\frac{\\alpha e^2}{R}+\\frac{A}{R^n} \\]\nと表す（$R$ は最近接距離，$\\alpha=1.7476$ はマーデルング定数，$e^2=14.39$ eV·Å，$A,n$ は未知）．NaCl の実測値は $R_0=2.82$ Å，体積弾性率 $B=2.40\\times10^{10}$ Pa（0 K）とする．\n\\begin{enumerate}\n\\item NaCl 構造で 1 イオン対あたりの体積が $2R^3$ であることを用いて，平衡での体積弾性率が $B=\\dfrac{(n-1)\\alpha e^2}{18R_0^4}$ となることを示せ．\n\\item 実測値から $n$ を決め，自由イオンを基準とした格子エネルギー $-U(R_0)$（1 イオン対あたり，eV）を求めよ．\n\\item 反発項の指数 $n$ を大きく見積もり違えても，格子エネルギーの値はあまり変わらない．その理由を (2) の式から説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $n\\approx7.8$，$-U(R_0)=\\dfrac{\\alpha e^2}{R_0}\\Bigl(1-\\dfrac1n\\Bigr)\\approx7.77$ eV．　(3) $n$ への依存は $1-1/n$ の補正だけで，$n$ が 6 から 12 に変わっても 8% 程度しか変わらないため．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 平衡条件 $U'(R_0)=0$ より $\\dfrac{\\alpha e^2}{R_0^2}=\\dfrac{nA}{R_0^{n+1}}$．$V=2R^3$（$N$ 対では $N$ 倍，以下 1 対あたり）．平衡点では $dU/dV=0$ なので\n\\[ B=V\\frac{d^2U}{dV^2}=V\\Bigl(\\frac{dR}{dV}\\Bigr)^2U''(R_0)=\\frac{2R_0^3}{36R_0^4}U''(R_0). \\]\n$U''(R_0)=-\\dfrac{2\\alpha e^2}{R_0^3}+\\dfrac{n(n+1)A}{R_0^{n+2}}=\\dfrac{\\alpha e^2}{R_0^3}(-2+n+1)=\\dfrac{(n-1)\\alpha e^2}{R_0^3}$．よって $B=\\dfrac{(n-1)\\alpha e^2}{18R_0^4}$．\n\n(2) SI で $e^2=14.39$ eV·Å $=2.306\\times10^{-28}$ J·m．\n\\[ n=1+\\frac{18BR_0^4}{\\alpha e^2}=1+\\frac{18\\times2.40\\times10^{10}\\times(2.82\\times10^{-10})^4}{1.7476\\times2.306\\times10^{-28}}\\approx1+6.78=7.78. \\]\n平衡条件から $A=\\alpha e^2R_0^{n-1}/n$ なので $U(R_0)=-\\dfrac{\\alpha e^2}{R_0}\\Bigl(1-\\dfrac1n\\Bigr)$．\n\\[ -U(R_0)=\\frac{1.7476\\times14.39}{2.82}\\Bigl(1-\\frac1{7.78}\\Bigr)=8.918\\times0.8715\\approx7.77\\ {\\rm eV}. \\]\n（実験値約 7.9 eV と 2% 程度で一致．）\n\n(3) $U(R_0)$ の $n$ 依存は因子 $1-1/n$ だけで，$n=6$ なら 0.833，$n=12$ なら 0.917．マーデルングエネルギーが支配的で，反発は平衡点で引力の $1/n$ 程度を打ち消すだけだからである．逆に言えば，格子エネルギーから $n$ を精度よく決めるのは難しく，曲率（体積弾性率）を使うと $n$ が感度よく決まる．"
+   }
+  ],
+  "idea": {
+   "tex": "体積弾性率は平衡点の曲率として反発指数 $n$ に敏感だが，格子エネルギーは $1-1/n$ でしか $n$ に依存しない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "イオン結晶",
+   "マーデルング定数",
+   "体積弾性率",
+   "格子エネルギー",
+   "反発ポテンシャル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-01-040",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-53",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ブリルアンゾーン体積とフェルミ球の内接",
+  "topic": "ブリルアンゾーン体積とフェルミ球の内接",
+  "statement": {
+   "tex": "3 次元ブラベー格子の基本並進ベクトルを $\\boldsymbol a_1,\\boldsymbol a_2,\\boldsymbol a_3$，逆格子の基本ベクトルを $\\boldsymbol b_i$（$\\boldsymbol a_i\\cdot\\boldsymbol b_j=2\\pi\\delta_{ij}$）とする．\n\\begin{enumerate}\n\\item 単位胞の体積 $v$ と第 1 ブリルアンゾーンの体積 $V_{\\mathrm{BZ}}$ の積が格子によらず $(2\\pi)^3$ であることを示せ．これを用いて，基本単位胞あたり $Z$ 個の伝導電子をもつ自由電子気体のフェルミ球の体積が $V_{\\mathrm{BZ}}$ の $Z/2$ 倍であることを示せ．\n\\item 立方格子定数 $a$ の bcc 格子と fcc 格子のそれぞれについて，原点から第 1 ブリルアンゾーン境界までの最短距離 $d$ を求めよ．\n\\item 単位胞あたりの価電子数 $Z$ を連続パラメータとみなすとき，フェルミ球が第 1 ブリルアンゾーン境界に初めて接する臨界値 $Z_c$ を bcc，fcc それぞれについて求めよ（$a$ によらない数になる）．また 1 価金属（$Z=1$）で $k_F/d$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $vV_{\\mathrm{BZ}}=(2\\pi)^3$，フェルミ球体積 $=\\tfrac{Z}{2}V_{\\mathrm{BZ}}$（証明は解説参照）\n(2) bcc：$d=\\sqrt2\\,\\pi/a$，fcc：$d=\\sqrt3\\,\\pi/a$\n(3) bcc：$Z_c=\\sqrt2\\pi/3\\approx1.48$，fcc：$Z_c=\\sqrt3\\pi/4\\approx1.36$．$Z=1$ で $k_F/d\\approx0.877$（bcc），$0.903$（fcc）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol b_1=2\\pi\\,\\dfrac{\\boldsymbol a_2\\times\\boldsymbol a_3}{v}$ などと書け，行列 $A=(\\boldsymbol a_1\\,\\boldsymbol a_2\\,\\boldsymbol a_3)^T$，$B=(\\boldsymbol b_1\\,\\boldsymbol b_2\\,\\boldsymbol b_3)^T$ に対して $AB^T=2\\pi I$．行列式をとると $|\\det A|\\,|\\det B|=(2\\pi)^3$．$|\\det A|=v$，$|\\det B|$ は逆格子の基本単位胞体積であり，第 1 ブリルアンゾーン（逆格子のウィグナー・ザイツ胞）も基本単位胞なので体積は等しい．よって $vV_{\\mathrm{BZ}}=(2\\pi)^3$．\n周期境界条件のもとで $N$ 個の単位胞をもつ結晶（体積 $Nv$）では，$\\boldsymbol k$ 空間の 1 状態あたりの体積は $(2\\pi)^3/(Nv)=V_{\\mathrm{BZ}}/N$．スピン縮退 2 を含め $NZ$ 個の電子を詰めると，フェルミ球の体積は $\\tfrac{NZ}{2}\\cdot\\tfrac{V_{\\mathrm{BZ}}}{N}=\\tfrac{Z}{2}V_{\\mathrm{BZ}}$．\n(2) ゾーン境界は最短の逆格子ベクトル $\\boldsymbol G$ の垂直二等分面なので $d=|\\boldsymbol G_{\\min}|/2$．bcc の逆格子は fcc で，最短ベクトルは $\\tfrac{2\\pi}{a}(1,1,0)$，$d=\\tfrac{2\\pi}{a}\\tfrac{\\sqrt2}{2}=\\sqrt2\\pi/a$（N 点）．fcc の逆格子は bcc で，最短ベクトルは $\\tfrac{2\\pi}{a}(1,1,1)$，$d=\\sqrt3\\pi/a$（L 点）．\n(3) 接する条件は $\\tfrac43\\pi d^3=\\tfrac{Z_c}{2}V_{\\mathrm{BZ}}$．基本単位胞体積は bcc で $a^3/2$，fcc で $a^3/4$ なので $V_{\\mathrm{BZ}}=2(2\\pi/a)^3$（bcc），$4(2\\pi/a)^3$（fcc）．\n\\[ \\text{bcc}:\\ Z_c=\\frac{2\\cdot\\frac43\\pi(\\sqrt2\\pi)^3}{2(2\\pi)^3}=\\frac{\\sqrt2\\pi}{3}\\approx1.481,\\qquad \\text{fcc}:\\ Z_c=\\frac{2\\cdot\\frac43\\pi(\\sqrt3\\pi)^3}{4(2\\pi)^3}=\\frac{\\sqrt3\\pi}{4}\\approx1.360. \\]\n$Z_c/2$ は「ゾーンに内接する球がゾーン体積に占める割合」そのものである．$Z=1$ のとき $k_F=(3\\pi^2Z/v)^{1/3}$ より bcc で $k_F=(6\\pi^2)^{1/3}/a=3.898/a$，$k_F/d=0.877$；fcc で $k_F=(12\\pi^2)^{1/3}/a=4.911/a$，$k_F/d=0.903$．いずれもフェルミ球はゾーン内に収まり，1 価金属のフェルミ面がほぼ球形であることと整合する．"
+   }
+  ],
+  "idea": {
+   "tex": "vV_BZ=(2π)^3 から，フェルミ球がゾーン体積の Z/2 倍を占めることが格子によらず言え，内接球の充填率がフェルミ球が境界に触れる臨界価電子数を決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ブリルアンゾーン",
+   "逆格子",
+   "フェルミ球",
+   "bcc",
+   "fcc",
+   "1価金属"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-01-041",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-53",
+  "level": 2,
+  "minutes": 25,
+  "theme": "NaCl型と閃亜鉛鉱型の構造因子判別",
+  "topic": "NaCl型と閃亜鉛鉱型の構造因子判別",
+  "statement": {
+   "tex": "立方格子定数 $a$ の fcc ブラベー格子に 2 原子の基底を置いた 2 種類の構造を考える．A 原子は原点，B 原子は NaCl 型では $\\frac a2\\hat x$，閃亜鉛鉱型では $\\frac a4(\\hat x+\\hat y+\\hat z)$ にある．反射を慣用単位胞のミラー指数で $\\boldsymbol K=\\frac{2\\pi}{a}(h,k,l)$ と表す（fcc なので $h,k,l$ は全偶数か全奇数）．原子形状因子を $f_A,f_B$ とする．\n\\begin{enumerate}\n\\item 両構造の基本単位胞あたりの構造因子を $(h,k,l)$ の場合分けで求めよ．\n\\item $f_A=f(1+\\epsilon)$，$f_B=f(1-\\epsilon)$（$0<\\epsilon\\ll1$，形状因子の $|\\boldsymbol K|$ 依存性は無視）として，$(111),(200),(220)$ の強度比を両構造について求めよ．GaAs（$f\\propto$ 原子番号で $Z_{\\mathrm{Ga}}=31$，$Z_{\\mathrm{As}}=33$）で $I(200)/I(220)$ を見積もれ．\n\\item $f_A=f_B$ の場合（閃亜鉛鉱型→ダイヤモンド構造）に観測される反射を $|\\boldsymbol K|$ の小さい順に 4 つ挙げ，$h^2+k^2+l^2$ の比を NaCl 型（$f_A=f_B$）と比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) NaCl 型：全偶数 $f_A+f_B$，全奇数 $f_A-f_B$．閃亜鉛鉱型：全奇数 $f_A\\pm if_B$，全偶数で $h+k+l\\equiv0\\pmod4$ なら $f_A+f_B$，$\\equiv2\\pmod4$ なら $f_A-f_B$\n(2) NaCl 型 $I_{111}:I_{200}:I_{220}=\\epsilon^2:1:1$，閃亜鉛鉱型 $=\\tfrac12(1+\\epsilon^2):\\epsilon^2:1$．GaAs で $I(200)/I(220)=(2/64)^2\\approx1.0\\times10^{-3}$\n(3) ダイヤモンド：$(111),(220),(311),(400)$，比 $3:8:11:16$．NaCl 型（$f_A=f_B$）：$(200),(220),(222),(400)$，比 $4:8:12:16$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 基本単位胞あたり $S_{\\boldsymbol K}=f_A+f_Be^{i\\boldsymbol K\\cdot\\boldsymbol d}$．NaCl 型：$\\boldsymbol K\\cdot\\boldsymbol d=\\pi h$ なので $e^{i\\pi h}=\\pm1$（全偶数で $+$，全奇数で $-$）．閃亜鉛鉱型：$\\boldsymbol K\\cdot\\boldsymbol d=\\frac{\\pi}{2}(h+k+l)$．全奇数なら $h+k+l$ は奇数で $e^{i\\pi(h+k+l)/2}=\\pm i$，$S=f_A\\pm if_B$．全偶数なら $h+k+l\\equiv0\\pmod 4$ で $+1$，$\\equiv2\\pmod4$ で $-1$．\n(2) $I\\propto|S|^2$．NaCl 型：$(111)$ は $(f_A-f_B)^2=4f^2\\epsilon^2$，$(200),(220)$ は $(f_A+f_B)^2=4f^2$．閃亜鉛鉱型：$(111)$ は $f_A^2+f_B^2=2f^2(1+\\epsilon^2)$，$(200)$ は $h+k+l=2$ で $(f_A-f_B)^2=4f^2\\epsilon^2$，$(220)$ は $h+k+l=4$ で $4f^2$．よって\n\\[ \\text{NaCl}:\\ \\epsilon^2:1:1,\\qquad \\text{閃亜鉛鉱}:\\ \\tfrac12(1+\\epsilon^2):\\epsilon^2:1. \\]\nしたがって，$(111)$ が強く $(200)$ がほぼ消えていれば閃亜鉛鉱型，逆なら NaCl 型と判別できる．GaAs では $I(200)/I(220)=(33-31)^2/(33+31)^2=1/1024\\approx1.0\\times10^{-3}$ で，$(200)$ はほぼ禁制に見える．\n(3) $f_A=f_B$ の閃亜鉛鉱型（ダイヤモンド）では，全偶数で $h+k+l\\equiv2\\pmod4$ の反射（$(200),(222)$ など）が消える．残るのは $(111)$ $(3)$，$(220)$ $(8)$，$(311)$ $(11)$，$(400)$ $(16)$ で比 $3:8:11:16$．NaCl 型で $f_A=f_B$ なら全奇数が消え，$(200),(220),(222),(400)$，比 $4:8:12:16=1:2:3:4$ となり，一辺 $a/2$ の単純立方格子と区別がつかない（KCl がこの例）．"
+   }
+  ],
+  "idea": {
+   "tex": "基底ベクトルの位置が K·d の位相を通じて反射ごとに f_A±f_B を選ぶので，弱い反射のパターンから構造が判別でき，f_A≈f_B では強度が ε² に比例して特定の反射が「ほぼ禁制」になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "構造因子",
+   "X線回折",
+   "NaCl型",
+   "閃亜鉛鉱型",
+   "ダイヤモンド構造",
+   "消滅則"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-01-042",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-53",
+  "level": 2,
+  "minutes": 25,
+  "theme": "部分格子の指数と慣用単位胞",
+  "topic": "部分格子の指数と慣用単位胞",
+  "statement": {
+   "tex": "3次元ブラベ格子 $\\Lambda$ の基本ベクトルを $\\boldsymbol a_1,\\boldsymbol a_2,\\boldsymbol a_3$ とし，整数行列 $M$ によって $\\boldsymbol a'_i=\\sum_jM_{ij}\\boldsymbol a_j$ を作る（$\\det M\\ne0$）．\n\\begin{enumerate}\n\\item $\\boldsymbol a'_i$ が張る格子 $\\Lambda'$ は $\\Lambda$ の部分格子であり，$\\Lambda'$ の単位胞1個あたりに $\\Lambda$ の格子点がちょうど $|\\det M|$ 個含まれることを示せ．とくに $\\Lambda'=\\Lambda$ となるための必要十分条件は $\\det M=\\pm1$ であることを導け．\n\\item 立方体の辺 $a$ の面心立方（FCC）格子の基本ベクトルを $\\boldsymbol a_1=\\frac a2(0,1,1)$，$\\boldsymbol a_2=\\frac a2(1,0,1)$，$\\boldsymbol a_3=\\frac a2(1,1,0)$ とする．立方体の辺ベクトル $a\\hat{\\boldsymbol x},a\\hat{\\boldsymbol y},a\\hat{\\boldsymbol z}$ を $\\boldsymbol a_i$ で表す行列 $M$ と $\\det M$ を求めよ．\n\\item 体心立方（BCC）格子 $\\boldsymbol b_1=\\frac a2(-1,1,1)$，$\\boldsymbol b_2=\\frac a2(1,-1,1)$，$\\boldsymbol b_3=\\frac a2(1,1,-1)$ について同様に $M$ と $\\det M$ を求め，(1) の結果と慣用単位胞（立方体）に含まれる格子点数を比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）． (2) $M=\\begin{pmatrix}-1&1&1\\\\1&-1&1\\\\1&1&-1\\end{pmatrix}$，$\\det M=4$． (3) $M=\\begin{pmatrix}0&1&1\\\\1&0&1\\\\1&1&0\\end{pmatrix}$，$\\det M=2$．立方体あたり FCC は4点，BCC は2点．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $M$ が整数行列なので $\\boldsymbol a'_i\\in\\Lambda$，ゆえに $\\Lambda'\\subset\\Lambda$．単位胞の体積は $V'=|\\boldsymbol a'_1\\cdot(\\boldsymbol a'_2\\times\\boldsymbol a'_3)|=|\\det M|\\,V$．十分大きな領域（体積 $\\Omega$）の中の格子点数は $\\Lambda$ で $\\Omega/V$，$\\Lambda'$ で $\\Omega/V'$ なので，$\\Lambda'$ の単位胞1個あたりに $\\Lambda$ の点は $V'/V=|\\det M|$ 個ある（剰余類 $\\Lambda/\\Lambda'$ の個数）．$\\Lambda'=\\Lambda$ なら $|\\det M|=1$．逆に $\\det M=\\pm1$ なら $M^{-1}=\\mathrm{adj}\\,M/\\det M$ も整数行列で，$\\boldsymbol a_i=\\sum_j(M^{-1})_{ij}\\boldsymbol a'_j\\in\\Lambda'$ となり $\\Lambda\\subset\\Lambda'$．\n\n(2) $-\\boldsymbol a_1+\\boldsymbol a_2+\\boldsymbol a_3=\\frac a2(2,0,0)=a\\hat{\\boldsymbol x}$ など：\n\\[ a\\hat{\\boldsymbol x}=-\\boldsymbol a_1+\\boldsymbol a_2+\\boldsymbol a_3,\\quad a\\hat{\\boldsymbol y}=\\boldsymbol a_1-\\boldsymbol a_2+\\boldsymbol a_3,\\quad a\\hat{\\boldsymbol z}=\\boldsymbol a_1+\\boldsymbol a_2-\\boldsymbol a_3 . \\]\n$\\det M=-1(1-1)-1(-1-1)+1(1+1)=4$．立方体（体積 $a^3$）は原始単位胞（体積 $a^3/4$）4個分で，頂点 $8\\times\\frac18$ と面心 $6\\times\\frac12$ の計4点に一致する．\n\n(3) $\\boldsymbol b_2+\\boldsymbol b_3=a\\hat{\\boldsymbol x}$，$\\boldsymbol b_1+\\boldsymbol b_3=a\\hat{\\boldsymbol y}$，$\\boldsymbol b_1+\\boldsymbol b_2=a\\hat{\\boldsymbol z}$．$\\det M=0(0-1)-1(0-1)+1(1-0)=2$．立方体あたり頂点 $8\\times\\frac18$ と体心1個の計2点に一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "整数変換行列の行列式の絶対値は部分格子の指数であり，FCC/BCC の慣用単位胞の格子点数 4, 2 がそのまま現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ブラベ格子",
+   "基本ベクトル",
+   "単位胞",
+   "FCC",
+   "BCC"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-01-043",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-53",
+  "level": 2,
+  "minutes": 30,
+  "theme": "FCCの逆格子とウィグナー・ザイツ胞",
+  "topic": "FCCの逆格子とウィグナー・ザイツ胞",
+  "statement": {
+   "tex": "立方体の辺 $a$ の FCC 格子（基本ベクトル $\\boldsymbol a_1=\\frac a2(0,1,1)$，$\\boldsymbol a_2=\\frac a2(1,0,1)$，$\\boldsymbol a_3=\\frac a2(1,1,0)$）を考える．\n\\begin{enumerate}\n\\item $\\boldsymbol b_i\\cdot\\boldsymbol a_j=2\\pi\\delta_{ij}$ を満たす逆格子の基本ベクトルを求め，逆格子が BCC 格子であることを示し，その立方体の辺の長さを求めよ．第1ブリルアンゾーンの体積も求めよ．\n\\item FCC 格子のウィグナー・ザイツ胞は何枚の面で囲まれるか．中心から面までの距離を求めよ．\n\\item この胞の頂点は2種類あり，$(a/2,0,0)$ 型と $(a/4,a/4,a/4)$ 型である．それぞれの中心からの距離を求め，それぞれが実際に胞の頂点（境界上）であることを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\boldsymbol b_1=\\frac{2\\pi}a(-1,1,1)$，$\\boldsymbol b_2=\\frac{2\\pi}a(1,-1,1)$，$\\boldsymbol b_3=\\frac{2\\pi}a(1,1,-1)$；辺 $4\\pi/a$ の BCC．体積 $32\\pi^3/a^3$． (2) 12面（菱形十二面体），距離 $\\frac{\\sqrt2}{4}a$． (3) $a/2$（6個），$\\frac{\\sqrt3}{4}a$（8個）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $V=\\boldsymbol a_1\\cdot(\\boldsymbol a_2\\times\\boldsymbol a_3)=a^3/4$．$\\boldsymbol b_1=2\\pi\\frac{\\boldsymbol a_2\\times\\boldsymbol a_3}{V}$ で $\\boldsymbol a_2\\times\\boldsymbol a_3=\\frac{a^2}{4}(-1,1,1)$ より $\\boldsymbol b_1=\\frac{2\\pi}{a}(-1,1,1)$．同様に $\\boldsymbol b_2=\\frac{2\\pi}a(1,-1,1)$，$\\boldsymbol b_3=\\frac{2\\pi}a(1,1,-1)$．これは $\\frac{L}{2}(-1,1,1)$ 等の形の BCC の原始ベクトルで，$L=4\\pi/a$．ゾーン体積は $(2\\pi)^3/V=32\\pi^3/a^3$．\n\n(2) ウィグナー・ザイツ胞は，原点と各格子点を結ぶ線分の垂直二等分面で囲まれ，効くのは最近接点．FCC の最近接点は $\\frac a2(\\pm1,\\pm1,0)$ 型の12個（距離 $a/\\sqrt2$）なので12面．面までの距離は半分の $\\frac{a}{2\\sqrt2}=\\frac{\\sqrt2}{4}a$．この立体は菱形十二面体．\n\n(3) $\\boldsymbol x$ が胞内 $\\iff$ 全ての格子点 $\\boldsymbol R\\ne0$ について $\\boldsymbol x\\cdot\\boldsymbol R\\le|\\boldsymbol R|^2/2$．\n・$(a/2,0,0)$：最近接点 $\\frac a2(1,\\pm1,0),\\frac a2(1,0,\\pm1)$ の4つで $\\boldsymbol x\\cdot\\boldsymbol R=a^2/4=|\\boldsymbol R|^2/2$ の等号，さらに $(a,0,0)$ でも等号．他は不等号．等号の面が4枚以上集まるので頂点．距離は $a/2$，$\\pm$ 各軸で6個．\n・$(a/4,a/4,a/4)$：$\\frac a2(1,1,0),\\frac a2(1,0,1),\\frac a2(0,1,1)$ の3つで $\\boldsymbol x\\cdot\\boldsymbol R=a^2/4$ の等号，3面が交わる頂点．距離 $\\frac{\\sqrt3}{4}a$，8個．\n（検算：菱形十二面体の体積は $a^3/4$ で原始単位胞の体積に一致する．）"
+   }
+  ],
+  "idea": {
+   "tex": "FCC の逆格子は BCC であり，FCC のウィグナー・ザイツ胞（菱形十二面体）は 12 の最近接点で決まり，2種類の頂点をもつ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "逆格子",
+   "FCC",
+   "BCC",
+   "ウィグナー・ザイツ胞",
+   "ブリルアンゾーン"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-01-044",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-53",
+  "level": 2,
+  "minutes": 25,
+  "theme": "高次ブリルアンゾーンの判定と還元",
+  "topic": "高次ブリルアンゾーンの判定と還元",
+  "statement": {
+   "tex": "2次元正方格子（格子定数 $a$）の逆格子は辺 $2\\pi/a$ の正方格子である．以下では波数を $2\\pi/a$ を単位として表す．第 $n$ ブリルアンゾーンとは，原点が $n$ 番目に近い逆格子点となるような $\\boldsymbol k$ の領域である．\n\\begin{enumerate}\n\\item 点 $\\boldsymbol k$ が第何ゾーンに属するかは $n(\\boldsymbol k)=1+\\#\\{\\boldsymbol G\\ne0:|\\boldsymbol k-\\boldsymbol G|<|\\boldsymbol k|\\}$ で与えられることを説明し，$\\boldsymbol k=(0.6,0.3)$ と $\\boldsymbol k=(0.9,0.2)$ のゾーン番号と，第1ゾーンへ還元した点を求めよ．\n\\item 第2ゾーンが $|k_x|+|k_y|<1$ の正方形から第1ゾーンを除いた領域であることを示し，その面積が第1ゾーンの面積に等しいことを確かめよ．\n\\item 一般の $n$ で第 $n$ ゾーンの面積が第1ゾーンに等しい理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(0.6,0.3)$：第2ゾーン，還元点 $(-0.4,0.3)$．$(0.9,0.2)$：第3ゾーン，還元点 $(-0.1,0.2)$． (2) 面積 $2-1=1$（単位 $(2\\pi/a)^2$）． (3) 解説参照．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol k$ から見て原点より近い逆格子点の個数が $m$ 個なら，原点は $m+1$ 番目に近い．よって $n(\\boldsymbol k)$ の式が成り立つ．\n・$\\boldsymbol k=(0.6,0.3)$，$|\\boldsymbol k|^2=0.45$．$\\boldsymbol G=(1,0)$：$0.16+0.09=0.25<0.45$．$(1,1)$：$0.16+0.49=0.65$，$(0,1)$：$0.36+0.49=0.85$，他はさらに遠い．$m=1$ で第2ゾーン．最も近い $\\boldsymbol G=(1,0)$ を引いて $(-0.4,0.3)$．\n・$\\boldsymbol k=(0.9,0.2)$，$|\\boldsymbol k|^2=0.85$．$(1,0)$：$0.05$，$(1,1)$：$0.01+0.64=0.65$ で2個が近い．$(1,-1)$：$1.45$，$(0,1)$：$1.45$，$(2,0)$：$1.25$ は遠い．$m=2$ で第3ゾーン．$(1,0)$ を引いて $(-0.1,0.2)$．\n\n(2) 第1ゾーンは $|k_x|,|k_y|<1/2$（$\\boldsymbol G=(\\pm1,0),(0,\\pm1)$ のブラッグ線で囲まれる）．次に効くのは $\\boldsymbol G=(\\pm1,\\pm1)$ のブラッグ線 $\\pm k_x\\pm k_y=1$ で，これと前の4本の外側の $(1,0)$ 型ブラッグ線のみを越えた点が第2ゾーン．$|k_x|+|k_y|<1$ の内部で第1ゾーンの外側の点は，$(1,0)$ 型の1本だけを越えており，第2ゾーンに属する．この正方形（頂点 $(\\pm1,0),(0,\\pm1)$）の面積は2なので第2ゾーンの面積は $2-1=1$．4つの直角二等辺三角形を逆格子ベクトルだけ平行移動すると第1ゾーンをちょうど覆う．\n\n(3) 任意の $\\boldsymbol k$ は $\\boldsymbol k=\\boldsymbol k_0+\\boldsymbol G_0$（$\\boldsymbol k_0$ は第1ゾーン内）と一意に書ける（境界を除く）．$\\boldsymbol k$ のゾーン番号は，$\\boldsymbol k_0$ から見た逆格子点を距離順に並べたときの $\\boldsymbol G_0$ の順位に等しい．固定した $\\boldsymbol k_0$ について，順位 $n$ の逆格子点は（境界を除き）ちょうど1つなので，第 $n$ ゾーンの点を還元すると第1ゾーンの各点にちょうど1回ずつ写る．並進は面積を保つので，第 $n$ ゾーンの面積は第1ゾーンと等しい．"
+   }
+  ],
+  "idea": {
+   "tex": "ゾーン番号は「原点より近い逆格子点の数」で判定でき，還元写像が全単射であることから全てのゾーンが同じ面積をもつ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ブリルアンゾーン",
+   "拡張ゾーン",
+   "還元ゾーン",
+   "逆格子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-01-045",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-53",
+  "level": 2,
+  "minutes": 25,
+  "theme": "CsCl型構造の回折と構造因子",
+  "topic": "CsCl型構造の回折と構造因子",
+  "statement": {
+   "tex": "弾性散乱で，入射波数 $\\boldsymbol k$，散乱波数 $\\boldsymbol k'$，$\\boldsymbol q=\\boldsymbol k-\\boldsymbol k'$ とする．位置 $\\boldsymbol d$ の原子の散乱振幅は原点にある同じ原子の $e^{i\\boldsymbol q\\cdot\\boldsymbol d}$ 倍である．\n\\begin{enumerate}\n\\item 辺 $a$ の単純立方格子の $N\\times N\\times N$ 個の格子点 $\\boldsymbol r=a(n_1,n_2,n_3)$（$0\\le n_i<N$）からなる結晶について $\\Delta(\\boldsymbol q)=\\sum_{\\boldsymbol r}e^{i\\boldsymbol q\\cdot\\boldsymbol r}$ の $|\\Delta|^2$ を求め，ピークの位置・高さ・幅を述べよ．\n\\item CsCl 型構造（単純立方格子の各点に原子1（散乱振幅 $f_1$）を，そこから $\\frac a2(1,1,1)$ ずれた位置に原子2（$f_2$）を置く）について，$\\boldsymbol q=\\frac{2\\pi}{a}(h,k,l)$ での構造因子を求め，(100) と (110) の回折強度比を $f_1,f_2$ で表せ（$f$ の $\\boldsymbol q$ 依存性は無視する）．\n\\item $f_1=f_2$ のとき，どの $(h,k,l)$ が消えるか．これをこの場合の結晶構造から説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $|\\Delta|^2=\\prod_i\\frac{\\sin^2(Nq_ia/2)}{\\sin^2(q_ia/2)}$，$\\boldsymbol q=\\frac{2\\pi}{a}(h,k,l)$ で高さ $N^6$，幅 $\\sim2\\pi/(Na)$． (2) $S=f_1+f_2(-1)^{h+k+l}$，$I_{100}/I_{110}=\\frac{|f_1-f_2|^2}{|f_1+f_2|^2}$． (3) $h+k+l$ 奇数が消える（BCC）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 各方向で等比級数：$\\sum_{n=0}^{N-1}e^{inq_ia}=e^{i(N-1)q_ia/2}\\frac{\\sin(Nq_ia/2)}{\\sin(q_ia/2)}$．よって\n\\[ |\\Delta(\\boldsymbol q)|^2=\\prod_{i=1}^3\\frac{\\sin^2(Nq_ia/2)}{\\sin^2(q_ia/2)} . \\]\n分母が0になる $q_ia\\in2\\pi\\mathbb Z$，すなわち $\\boldsymbol q$ が逆格子ベクトル $\\frac{2\\pi}{a}(h,k,l)$ のとき，各因子は $N^2$ で高さ $N^6$（$=$ 原子数の2乗）．ピークから最初の零点までは $\\delta q_i=2\\pi/(Na)$ で，$N\\to\\infty$ で鋭いピーク（デルタ関数の列）になる．\n\n(2) 単位胞の和：$S(\\boldsymbol q)=f_1+f_2e^{i\\boldsymbol q\\cdot\\frac a2(1,1,1)}=f_1+f_2e^{i\\pi(h+k+l)}=f_1+f_2(-1)^{h+k+l}$．全振幅は $\\Delta(\\boldsymbol q)S(\\boldsymbol q)$．(100) は $h+k+l=1$ で $|f_1-f_2|^2$，(110) は $2$ で $|f_1+f_2|^2$．比は $\\frac{|f_1-f_2|^2}{|f_1+f_2|^2}$．\n\n(3) $f_1=f_2$ なら $h+k+l$ が奇数の反射が消える．このとき全ての原子が等価で，原子配置は辺 $a$ の BCC 格子そのものになる．BCC の原始格子は単純立方より密なので，その逆格子は単純立方の逆格子の部分集合（$h+k+l$ 偶数の FCC）となり，それ以外の点では回折が起きない．$f_1\\ne f_2$ になると「消えていた」反射が $|f_1-f_2|^2$ に比例する弱い超格子反射として現れる（規則合金の秩序の指標）．"
+   }
+  ],
+  "idea": {
+   "tex": "散乱振幅は格子和 $\\Delta(\\boldsymbol q)$ と構造因子の積で，異種原子の差が消滅則を破る超格子反射として現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回折",
+   "構造因子",
+   "逆格子",
+   "CsCl構造",
+   "消滅則"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-01-046",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-53",
+  "level": 2,
+  "minutes": 25,
+  "theme": "変形正方形タイリングの格子と壁紙群",
+  "topic": "変形正方形タイリングの格子と壁紙群",
+  "statement": {
+   "tex": "1辺 $a$ の正三角形と正方形で平面を隙間なく埋め，どの頂点のまわりにも順に「正三角形，正三角形，正方形，正三角形，正方形」が集まるようにしたタイリング（頂点配置 $3.3.4.3.4$）を考える．このタイリングでは正方形はすべて同じ大きさで，隣り合う正方形は互いに逆向きに傾いている．\n\\begin{enumerate}\n\\item 正方形が座標軸から傾いている角度を求め，このタイリングの2次元Bravais格子の種類と基本並進ベクトルの長さ $A$ を $a$ で表せ．\n\\item 基本単位胞に含まれる正方形・正三角形・頂点・辺の数を求め，Euler の関係 $V-E+F=0$（トーラス上）で確かめよ．また，面積のうち正方形が占める割合を求めよ．\n\\item このタイリングの壁紙群（17種の平面結晶群）を，回転中心と鏡映線の位置を述べて決定せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\pm15^\\circ$，正方格子，$A=a\\sqrt{2+\\sqrt3}=\\dfrac{1+\\sqrt3}{\\sqrt2}a\\approx1.932a$．　(2) 正方形2，正三角形4，頂点4，辺10，$4-10+6=0$；正方形の面積割合 $2/(2+\\sqrt3)\\approx0.536$．　(3) $p4g$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 正方形の中心を $(0,0)$ と $(A/2,A/2)$ において，前者を $+15^\\circ$，後者を $-15^\\circ$ 傾けると，2つの正方形の向かい合う頂点の距離がちょうど $a$ になり，間に正三角形が収まる（正方形の辺が $45^\\circ$ 方向の正三角形の辺と $60^\\circ$ をなすことから $15^\\circ=60^\\circ-45^\\circ$）．同じ向きの正方形は $(A,0),(0,A)$ ずつ並ぶので正方格子．格子定数は面積から決まる（(2) 参照）：\n\\[ A^2=2a^2+4\\cdot\\frac{\\sqrt3}{4}a^2=(2+\\sqrt3)a^2,\\quad A=a\\sqrt{2+\\sqrt3}=\\frac{1+\\sqrt3}{\\sqrt2}a\\approx1.932a. \\]\n\\item 傾きの異なる2枚の正方形は並進で移り合わないので単位胞に2枚．各頂点は5枚のタイル（三角形3枚，正方形2枚）に属する．正方形1枚は4頂点をもち各頂点で2枚の正方形に共有されるので，頂点数 $V=2\\cdot4/2=4$．三角形は各頂点で3枚，$F_3=3V/3=4$．辺は各頂点5本で両端共有，$E=5V/2=10$．$V-E+F=4-10+(2+4)=0$ でトーラスのEuler標数と一致．正方形の面積割合 $2a^2/((2+\\sqrt3)a^2)=0.536$．\n\\item 4回回転中心：正方形の中心（2種の正方形は互いに鏡映で移るので同じ軌道）．2回回転中心：単位胞の辺の中点（三角形の対の中心）．正方形が $\\pm15^\\circ$ 傾いているため4回中心を通る鏡映線はない．一方，$45^\\circ$ 方向で正方形と正方形の間を通る鏡映線があり，それらの交点が2回中心になっている．また軸方向に映進がある．4回回転をもち，4回中心を通らない鏡映線をもつ群は $p4g$．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "準正則タイリングの単位胞を面積・頂点共有の数え上げとEuler標数で決め，正方形の傾きのためキラルでない回転＋鏡映の組合せがp4gになることを見抜く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "タイリング",
+   "Bravais格子",
+   "壁紙群",
+   "p4g",
+   "Euler標数",
+   "結晶学"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-01-047",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-53",
+  "level": 2,
+  "minutes": 30,
+  "theme": "面間隔の一般式と立方格子の判別",
+  "topic": "面間隔の一般式と立方格子の判別",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 稜の長さが $a,b,c$ の直方体を単位胞とし，$x,y,z$ 軸を稜に沿ってとった単純直方格子において，ミラー指数 $(hkl)$（公約数のない整数）の格子面の面間隔が\n\\[ d_{hkl}=\\left(\\frac{h^2}{a^2}+\\frac{k^2}{b^2}+\\frac{l^2}{c^2}\\right)^{-1/2} \\]\nとなることを示せ．\n\\item 単純立方格子（$a=b=c$）で，粉末回折線の $\\sin^2\\theta$ は $N=h^2+k^2+l^2$ に比例する．$N$ が 1 から 16 までの整数のうち，とりえない値をすべて挙げよ．\n\\item 体心立方格子を辺 $a$ の立方体の単位胞で記述すると，$h+k+l$ が奇数の反射は消える．許される $N$ を小さい順に 8 個挙げ，単純立方格子との粉末回折パターンの見分け方を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) $N=7,15$　(3) $N=2,4,6,8,10,12,14,16$．$\\sin^2\\theta$ の比が $1:2:3:4:5:6:7:8$ と欠けなく並べば体心立方，$7$ 番目（$N=7$）が欠ければ単純立方"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 原点を通る格子面に最も近い $(hkl)$ 面は，$x,y,z$ 軸と $a/h,\\ b/k,\\ c/l$ で交わる．その方程式は\n\\[ \\frac{h}{a}x+\\frac{k}{b}y+\\frac{l}{c}z=1. \\]\n平面 $\\boldsymbol{n}\\cdot\\boldsymbol{r}=1$（$\\boldsymbol{n}=(h/a,k/b,l/c)$）の原点からの距離は $1/|\\boldsymbol{n}|$ であり，これが面間隔に等しいので与式を得る．$a=b=c$ なら $d=a/\\sqrt{h^2+k^2+l^2}$ に帰着する．\n\n(2) Bragg 条件 $\\lambda=2d\\sin\\theta$ より $\\sin^2\\theta=\\frac{\\lambda^2}{4a^2}N$．3 つの平方数の和で表せない数は $4^m(8n+7)$ 形の数（Legendre の三平方定理）で，1〜16 では $N=7,15$．したがって単純立方では $\\sin^2\\theta$ 比 $1,2,3,4,5,6,8,9,\\dots$ と 7 が抜ける．\n\n(3) $h+k+l$ が偶数の組から $N=2\\,(110),4\\,(200),6\\,(211),8\\,(220),10\\,(310),12\\,(222),14\\,(321),16\\,(400)$．$N/2=1,2,\\dots,8$ と連続する（$N=14$ は $(321)$ で実現）．単純立方の最初の 6 本は比 $1:2:3:4:5:6$ で区別がつかないが，7 本目が単純立方では $8$，体心立方では $7$（$N=14$）になる．"
+   }
+  ],
+  "idea": {
+   "tex": "面間隔は逆格子ベクトルの長さの逆数．三平方和で表せない N=7 の欠落が単純立方と体心立方を見分ける鍵．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 証明\n(2) $N$：{7, 15}\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "面間隔",
+   "ミラー指数",
+   "粉末回折",
+   "消滅則",
+   "体心立方"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-01-048",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-53",
+  "level": 2,
+  "minutes": 25,
+  "theme": "光学的な結晶学：a/b = 3 の格子で 3 の倍数の次数が消え，体心型の2次元格子で h + k が奇数の反射が消える",
+  "topic": "光学的な結晶学：a/b = 3 の格子で 3 の倍数の次数が消え，体心型の2次元格子で h + k が奇数の反射が消える",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 波長 $630$ nm，スクリーン距離 $1.00$ m で隣り合う回折点の間隔が $6.3$ mm のとき格子の周期を求めよ．\n\\item 周期 $a$，開口幅 $b=a/3$ の格子で強度が $0$ になる次数を求めよ．\n\\item 正方格子の単位胞に同じ原子が $(0,0)$ と $(\\frac12,\\frac12)$ にあるとき，構造因子と消える反射を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $a=\\frac{\\lambda L}\\Delta=100\\ \\mu$m　(2) $h=\\pm3,\\pm6,\\ldots$　(3) $F=f(1+e^{i\\pi(h+k)})$；$h+k$ が奇数"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 単スリットの包絡 $\\frac{\\sin(\\pi hb/a)}{\\pi hb/a}$ の零点．"
+   }
+  ],
+  "idea": {
+   "tex": "構造の対称性が回折の消滅則を決める．原題の測定を計算で確かめさせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回折",
+   "構造因子",
+   "消滅則"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "SS-01-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -1212,6 +2199,424 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-01-049",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-53",
+  "level": 3,
+  "minutes": 35,
+  "theme": "ABAC積層（二重六方最密）の消滅則",
+  "topic": "ABAC積層（二重六方最密）の消滅則",
+  "statement": {
+   "tex": "同じ原子の最密層を ABAC ABAC… と積んだ二重六方最密（dhcp）構造を考える．六方格子の基本ベクトルを $\\boldsymbol a_1=a(1,0,0)$，$\\boldsymbol a_2=a(-\\tfrac12,\\tfrac{\\sqrt3}{2},0)$，$\\boldsymbol a_3=c(0,0,1)$ とし，単位胞内の 4 原子の分数座標を\n\\[ \\text{A}:(0,0,0),\\ (0,0,\\tfrac12),\\qquad \\text{B}:(\\tfrac13,\\tfrac23,\\tfrac14),\\qquad \\text{C}:(\\tfrac23,\\tfrac13,\\tfrac34) \\]\nとする．原子散乱因子は定数 $f$ とする．\n\\begin{enumerate}\n\\item 逆格子点 $(hkl)$ に対する構造因子 $S_{hkl}$ を求め，$l$ が奇数のとき，$h-k\\equiv0\\pmod3$ なら $S=0$，そうでなければ $|S|^2=3f^2$ となることを示せ．\n\\item $(00l)$ 反射が $l\\equiv0\\pmod 4$ のときだけ現れることを示し，その物理的意味を述べよ．$l$ が偶数の場合の $|S|^2$ も求めよ．\n\\item 理想的な最密層（層間隔 $\\sqrt{2/3}\\,a$，したがって $c=4\\sqrt{2/3}\\,a$）で，X 線波長 $\\lambda=a/2$ のとき，粉末回折で現れる最小の 3 つの回折角 $2\\theta$ とその指数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $S=f[1+(-1)^l+\\omega^{h+2k}e^{-i\\pi l/2}+\\omega^{2h+k}e^{-3i\\pi l/2}]$（$\\omega=e^{-2\\pi i/3}$）．　(2) $(00l)$ は $l=4n$ のみ（$|S|^2=16f^2$）．$l=2m$ のとき $h-k\\equiv0$: $m$ 偶数で $16f^2$，奇数で 0；$h-k\\not\\equiv0$: $m$ 偶数で $f^2$，奇数で $9f^2$．　(3) $(100)$: $33.56^\\circ$，$(101)$: $34.75^\\circ$，$(004)$: $35.66^\\circ$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $S=f\\sum_j e^{-2\\pi i(hx_j+ky_j+lz_j)}=f\\bigl[1+(-1)^l+\\omega^{h+2k}e^{-i\\pi l/2}+\\omega^{2h+k}e^{-3i\\pi l/2}\\bigr]$，$\\omega=e^{-2\\pi i/3}$．\n$l$ 奇数: $1+(-1)^l=0$，$e^{-3i\\pi l/2}=e^{-i\\pi l/2}e^{-i\\pi l}=-e^{-i\\pi l/2}$ より\n\\[ S=fe^{-i\\pi l/2}\\bigl(\\omega^{h+2k}-\\omega^{2h+k}\\bigr). \\]\n$(2h+k)-(h+2k)=h-k$．$h-k\\equiv0\\pmod3$ なら 2 項が等しく $S=0$．そうでなければ $\\omega^{p}-\\omega^{q}$ は 1 の異なる 3 乗根の差で，$|S|^2=f^2|1-\\omega^{\\pm1}|^2=3f^2$．\n\n(2) $l=2m$: $S=f[2+(-1)^m(\\omega^{h+2k}+\\omega^{2h+k})]$．$(h+2k)+(2h+k)=3(h+k)\\equiv0$ なので 2 つの指数は互いに逆．\n・$h-k\\equiv0$: 両方とも $\\omega^0=1$，$S=f[2+2(-1)^m]$ → $m$ 偶数で $|S|^2=16f^2$，奇数で 0．\n・$h-k\\not\\equiv0$: $\\omega+\\omega^{-1}=-1$，$S=f[2-(-1)^m]$ → $m$ 偶数で $f^2$，奇数で $9f^2$．\n$(00l)$ は $h=k=0$ なので，$l$ 奇数で 0，$l=2m$ で $m$ 奇数なら 0，すなわち $l\\equiv0\\pmod4$ のみ．$c$ 軸方向に射影すると 4 原子は等間隔 $c/4$ に並ぶ（どの層も 1 原子/面内単位胞）ので，$c$ 方向の実効周期が $c/4$ になり，逆格子の $(00l)$ は $4\\cdot2\\pi/c$ ごとにしか残らない．\n\n(3) $\\dfrac{1}{d^2}=\\dfrac{4}{3}\\dfrac{h^2+hk+k^2}{a^2}+\\dfrac{l^2}{c^2}$，$c^2=\\tfrac{32}{3}a^2$，$\\sin\\theta=\\dfrac{\\lambda}{2d}=\\dfrac14\\sqrt{\\tfrac43(h^2+hk+k^2)+\\tfrac{3l^2}{32}}$．\n小さい順に，$(000)$ 以外で $S\\neq0$ のもの:\n・$(100)$（$h-k=1$，$l=0$: $|S|^2=f^2$）: $\\sin\\theta=\\tfrac14\\sqrt{4/3}=0.2887$，$2\\theta=33.56^\\circ$．\n・$(101)$（$l$ 奇数，$h-k\\not\\equiv0$: $3f^2$）: $\\sin\\theta=\\tfrac14\\sqrt{4/3+3/32}=0.2986$，$2\\theta=34.75^\\circ$．\n・$(004)$（$16f^2$）: $\\sin\\theta=\\tfrac14\\sqrt{3/2}=0.3062$，$2\\theta=35.66^\\circ$．\n$(001),(002),(003)$ は (2) により消えるので，これらより小さい角度には何も現れない．"
+   }
+  ],
+  "idea": {
+   "tex": "積層の周期構造（ABAC）は 1 の 3 乗根の位相で消滅則を生み，$c$ 軸への射影周期が $c/4$ であることが $(00l)$ の $l=4n$ 則に現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "dhcp",
+   "六方晶",
+   "構造因子",
+   "消滅則",
+   "粉末回折"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-01-050",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-53",
+  "level": 3,
+  "minutes": 30,
+  "theme": "異種原子間のファンデルワールス力",
+  "topic": "異種原子間のファンデルワールス力",
+  "statement": {
+   "tex": "原子 1, 2 を，それぞれ質量 $m$，ばね定数 $K_1=m\\omega_1^2$，$K_2=m\\omega_2^2$（$\\omega_1\\neq\\omega_2$）で正電荷に束縛された電荷 $-e$ の 1 次元調和振動子で表す（ガウス単位系）．2 原子は振動方向の $x$ 軸上に距離 $R$ 離れて置かれ，双極子間相互作用は最低次で $H'=-\\dfrac{2e^2}{R^3}x_1x_2$ とする（$x_i$ は電子の変位）．\n\\begin{enumerate}\n\\item 結合系の 2 つの基準振動数を求め，零点エネルギーの変化 $\\Delta U(R)$ を $1/R^6$ の最低次まで求めよ．結果を各原子の静的分極率 $\\alpha_i=e^2/K_i$ を用いて $\\Delta U=-C_{12}/R^6$ の形に表せ．\n\\item 同種原子の係数 $C_{11},C_{22}$ を用いて，$C_{12}=\\dfrac{2\\alpha_1\\alpha_2C_{11}C_{22}}{\\alpha_2^2C_{11}+\\alpha_1^2C_{22}}$ が成り立つことを示せ．\n\\item 摂動展開をせずに基準振動数を厳密に扱うと，$R$ がある値 $R_c$ より小さいと系が不安定になる．$R_c$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega_\\pm^2=\\dfrac{\\omega_1^2+\\omega_2^2}{2}\\pm\\sqrt{\\Bigl(\\dfrac{\\omega_1^2-\\omega_2^2}{2}\\Bigr)^2+\\dfrac{\\kappa^2}{m^2}}$（$\\kappa=2e^2/R^3$）．$\\Delta U=-\\dfrac{\\hbar\\kappa^2}{4m^2\\omega_1\\omega_2(\\omega_1+\\omega_2)}=-\\dfrac{\\hbar\\,\\alpha_1\\alpha_2}{R^6}\\dfrac{\\omega_1\\omega_2}{\\omega_1+\\omega_2}$．　(2) 証明（解説参照）．　(3) $R_c=\\bigl(2e^2/\\sqrt{K_1K_2}\\bigr)^{1/3}=(2\\sqrt{\\alpha_1\\alpha_2})^{1/3}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 運動方程式は $m\\ddot x_1=-K_1x_1+\\kappa x_2$，$m\\ddot x_2=-K_2x_2+\\kappa x_1$（$\\kappa=2e^2/R^3$）．$x_i\\propto e^{-i\\omega t}$ とおくと\n\\[ \\det\\begin{pmatrix}\\omega_1^2-\\omega^2&-\\kappa/m\\\\-\\kappa/m&\\omega_2^2-\\omega^2\\end{pmatrix}=0 \\]\nから $\\omega_\\pm^2$ は答えの式．$\\omega_1>\\omega_2$ として $\\kappa$ の 2 次まで展開すると\n\\[ \\omega_+^2\\approx\\omega_1^2+\\frac{\\kappa^2}{m^2(\\omega_1^2-\\omega_2^2)},\\quad \\omega_-^2\\approx\\omega_2^2-\\frac{\\kappa^2}{m^2(\\omega_1^2-\\omega_2^2)}. \\]\n$\\omega_+\\approx\\omega_1+\\dfrac{\\kappa^2}{2m^2\\omega_1(\\omega_1^2-\\omega_2^2)}$，$\\omega_-\\approx\\omega_2-\\dfrac{\\kappa^2}{2m^2\\omega_2(\\omega_1^2-\\omega_2^2)}$．零点エネルギーの変化は\n\\[ \\Delta U=\\frac\\hbar2(\\omega_++\\omega_--\\omega_1-\\omega_2)=\\frac{\\hbar\\kappa^2}{4m^2(\\omega_1^2-\\omega_2^2)}\\Bigl(\\frac1{\\omega_1}-\\frac1{\\omega_2}\\Bigr)=-\\frac{\\hbar\\kappa^2}{4m^2\\omega_1\\omega_2(\\omega_1+\\omega_2)}. \\]\n$\\kappa^2=4e^4/R^6$，$e^4=\\alpha_1\\alpha_2m^2\\omega_1^2\\omega_2^2$ を代入すると\n\\[ \\Delta U=-\\frac{\\hbar\\alpha_1\\alpha_2}{R^6}\\frac{\\omega_1\\omega_2}{\\omega_1+\\omega_2},\\qquad C_{12}=\\hbar\\alpha_1\\alpha_2\\frac{\\omega_1\\omega_2}{\\omega_1+\\omega_2}. \\]\n$\\omega_1=\\omega_2=\\omega_0$ なら $C_{11}=\\hbar\\alpha^2\\omega_0/2$ となり，同種原子の結果 $\\Delta U=-\\hbar\\omega_0\\kappa^2/(8K^2)$ に戻る．\n\n(2) $C_{ii}=\\hbar\\alpha_i^2\\omega_i/2$ より $\\omega_i=2C_{ii}/(\\hbar\\alpha_i^2)$．\n\\[ \\frac{\\omega_1\\omega_2}{\\omega_1+\\omega_2}=\\frac{1}{1/\\omega_1+1/\\omega_2}=\\frac{1}{\\frac{\\hbar\\alpha_1^2}{2C_{11}}+\\frac{\\hbar\\alpha_2^2}{2C_{22}}}=\\frac{2C_{11}C_{22}}{\\hbar(\\alpha_1^2C_{22}+\\alpha_2^2C_{11})}. \\]\nこれに $\\hbar\\alpha_1\\alpha_2$ を掛けて $C_{12}=\\dfrac{2\\alpha_1\\alpha_2C_{11}C_{22}}{\\alpha_2^2C_{11}+\\alpha_1^2C_{22}}$．（異種原子の係数を同種原子の係数と分極率だけで表す混合則．）\n\n(3) $\\omega_-^2=0$ となるのは $\\omega_1^2\\omega_2^2=\\kappa^2/m^2$，すなわち $\\kappa=\\sqrt{K_1K_2}$．$\\kappa$ がこれを超えると $\\omega_-^2<0$ で不安定（分極の破局）．$2e^2/R_c^3=\\sqrt{K_1K_2}$ より\n\\[ R_c=\\Bigl(\\frac{2e^2}{\\sqrt{K_1K_2}}\\Bigr)^{1/3}=\\bigl(2\\sqrt{\\alpha_1\\alpha_2}\\bigr)^{1/3}. \\]\n実際の原子間距離では $R\\gg R_c$ であり，摂動展開が正当化される．"
+   }
+  ],
+  "idea": {
+   "tex": "異種振動子の零点エネルギーの 2 次摂動から London 型の $C_6$ 係数とその混合則が出て，厳密解は短距離での分極の破局を示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ファンデルワールス力",
+   "London力",
+   "零点振動",
+   "分極率",
+   "混合則"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-01-051",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-53",
+  "level": 3,
+  "minutes": 30,
+  "theme": "反発の硬さで決まるAB型イオン結晶の構造",
+  "topic": "反発の硬さで決まるAB型イオン結晶の構造",
+  "statement": {
+   "tex": "1:1 のイオン結晶 AB が CsCl 型（配位数 $z=8$，マーデルング定数 $\\alpha=1.7627$），NaCl 型（$z=6$，$\\alpha=1.7476$），閃亜鉛鉱型（$z=4$，$\\alpha=1.6381$）のいずれかをとるとする．1 イオン対あたりのエネルギーを，最近接イオン間だけに働く反発を含めて\n\\[ U(R)=-\\frac{\\alpha e^2}{R}+\\frac{zB}{R^m} \\]\nとする（$R$ は最近接距離，$B>0$，$m>1$ は構造によらない）．\n\\begin{enumerate}\n\\item 平衡でのエネルギー $U_0$ を求め，構造に依存する部分が $\\alpha^{m/(m-1)}z^{-1/(m-1)}$ の形で入ることを示せ．\n\\item 反発の指数 $m$ に応じて，どの構造が最も安定かを決め，転移が起こる $m$ の値を求めよ．\n\\item 結果を物理的に解釈せよ．イオンの価数を $\\pm q e$ に変えると結論は変わるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $U_0=-\\Bigl(1-\\dfrac1m\\Bigr)(\\alpha e^2)^{m/(m-1)}(mzB)^{-1/(m-1)}$．　(2) $m<6.27$: 閃亜鉛鉱型，$6.27<m<33.4$: NaCl 型，$m>33.4$: CsCl 型．　(3) 柔らかい反発ほど配位数の小さい構造が有利．価数を変えても転移点は変わらない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $U'(R_0)=0$ より $\\dfrac{\\alpha e^2}{R_0^2}=\\dfrac{mzB}{R_0^{m+1}}$，$R_0^{m-1}=\\dfrac{mzB}{\\alpha e^2}$．このとき $\\dfrac{zB}{R_0^m}=\\dfrac{\\alpha e^2}{mR_0}$ なので\n\\[ U_0=-\\frac{\\alpha e^2}{R_0}\\Bigl(1-\\frac1m\\Bigr)=-\\Bigl(1-\\frac1m\\Bigr)(\\alpha e^2)^{\\frac{m}{m-1}}(mzB)^{-\\frac1{m-1}}. \\]\n構造によるのは $Q=\\alpha^{m/(m-1)}z^{-1/(m-1)}$ で，$Q$ が大きいほど安定．\n\n(2) $\\ln Q=\\dfrac{m\\ln\\alpha-\\ln z}{m-1}$．構造 1, 2 が等しくなるのは $m\\ln(\\alpha_1/\\alpha_2)=\\ln(z_1/z_2)$．\n・NaCl 型と閃亜鉛鉱型: $m=\\dfrac{\\ln(6/4)}{\\ln(1.7476/1.6381)}=\\dfrac{0.4055}{0.0647}\\approx6.27$．$m$ が大きいとマーデルング定数の大きい NaCl 型が有利．\n・CsCl 型と NaCl 型: $m=\\dfrac{\\ln(8/6)}{\\ln(1.7627/1.7476)}=\\dfrac{0.2877}{0.00860}\\approx33.4$．\n・CsCl 型と閃亜鉛鉱型の交点は $m=\\ln2/\\ln(1.7627/1.6381)\\approx9.5$ だが，そこでは NaCl 型の方が安定なので関与しない．\nよって $m<6.27$ で閃亜鉛鉱型，$6.27<m<33.4$ で NaCl 型，$m>33.4$ で CsCl 型．\n\n(3) 配位数が大きいとマーデルング引力はわずかに得をするが，最近接の反発が $z$ に比例して増える．反発が柔らかい（$m$ が小さい）ほど反発の総量が平衡距離を押し広げて効くので，配位数の少ない構造が勝つ．反発が硬い（$m\\to\\infty$）と剛体球に近づき，反発コストは $R_0$ をほぼ変えるだけなのでマーデルング定数の大きい CsCl 型が勝つ．ただし CsCl 型が勝つには非現実的に硬い反発（$m>33$）が必要で，この単純な模型では大多数の 1:1 塩が NaCl 型をとることと整合する（実際の CsCl 型の安定化にはイオン半径比や分散力が効く）．\n価数 $\\pm qe$ では $e^2\\to q^2e^2$ となるが，これは全構造に共通の因子 $(q^2e^2)^{m/(m-1)}$ を掛けるだけで $Q$ の比較には入らない．転移点は変わらない．"
+   }
+  ],
+  "idea": {
+   "tex": "平衡エネルギーの構造依存は $\\alpha^{m/(m-1)}z^{-1/(m-1)}$ に集約され，反発の硬さ $m$ だけで配位数の選択が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $U_0$：-(1-1/m)(αe^2)^(m/(m-1))(mzB)^(-1/(m-1))\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "イオン結晶",
+   "構造安定性",
+   "マーデルング定数",
+   "配位数",
+   "相図"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-01-052",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-53",
+  "level": 3,
+  "minutes": 30,
+  "theme": "結晶学的制限と4次元での5回対称",
+  "topic": "結晶学的制限と4次元での5回対称",
+  "statement": {
+   "tex": "結晶格子の回転対称性について考える．\n\\begin{enumerate}\n\\item 3 次元ブラベー格子を自身に移す回転を基本並進ベクトルの基底で表すと整数行列になることに注目して，許される回転の位数 $n$（$2\\pi/n$ 回転）が $1,2,3,4,6$ に限られることを示せ．\n\\item 4 次元では事情が変わる．整数行列\n\\[ C=\\begin{pmatrix}0&0&0&-1\\\\1&0&0&-1\\\\0&1&0&-1\\\\0&0&1&-1\\end{pmatrix} \\]\nが $C^5=I$ を満たすことを示し，$Q=\\sum_{k=0}^{4}(C^k)^TC^k$ を計算して，$C$ がある 4 次元格子（基本ベクトルの内積行列を $Q$ に比例させたもの）の回転対称操作（直交変換）になっていることを示せ．\n\\item 4 次元格子の点群に現れうる有限位数 $n$ をすべて求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $n\\in\\{1,2,3,4,6\\}$（証明は解説参照）\n(2) $C^5=I$，$Q=10I-2J$（対角 8，非対角 $-2$；$J$ は全成分 1 の行列）は正定値で $C^TQC=Q$\n(3) $n\\in\\{1,2,3,4,5,6,8,10,12\\}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 回転 $R$ が格子を保つと，基本ベクトル $\\boldsymbol a_j$ の像は格子点なので $R\\boldsymbol a_j=\\sum_iM_{ij}\\boldsymbol a_i$（$M_{ij}\\in\\mathbb Z$）．トレースは基底によらないので $\\operatorname{tr}M=\\operatorname{tr}R=1+2\\cos(2\\pi/n)$ は整数．よって $2\\cos(2\\pi/n)\\in\\{-2,-1,0,1,2\\}$，すなわち $n=2,3,4,6,1$．\n(2) $C$ は $\\Phi_5(x)=x^4+x^3+x^2+x+1$ のコンパニオン行列で，$e_1\\to e_2\\to e_3\\to e_4\\to-(e_1+e_2+e_3+e_4)\\to e_1$ と巡回する（$C^4e_1=-(e_1+e_2+e_3+e_4)$，$C(-(e_1+\\dots+e_4))=-(e_2+e_3+e_4)+(e_1+e_2+e_3+e_4)=e_1$）．したがって $C^5=I$ で，$k<5$ では $C^ke_1\\ne e_1$．\n$Q=\\sum_{k=0}^4(C^k)^TC^k$ を計算すると\n\\[ Q=\\begin{pmatrix}8&-2&-2&-2\\\\-2&8&-2&-2\\\\-2&-2&8&-2\\\\-2&-2&-2&8\\end{pmatrix}=10I-2J \\]\n（$J$ の固有値は $4,0,0,0$ なので $Q$ の固有値は $2,10,10,10>0$）．和の構成から $C^TQC=\\sum_k(C^{k+1})^TC^{k+1}=Q$（$C^5=I$ を使う）．基本ベクトルの内積を $\\boldsymbol a_i\\cdot\\boldsymbol a_j=Q_{ij}$ と選べば，$C$ は内積を保つ線形写像＝直交変換であり，格子を格子に移す．この格子では 5 回対称が実現する（$A_4$ 型格子）．\n(3) 位数 $n$ の整数行列 $M$ は $M^n=I$ を満たすので対角化可能で，固有値は 1 の冪根．整数係数の固有多項式は円分多項式 $\\Phi_m$（$m\\mid n$）の積に分解し，$n$ は現れる $m$ の最小公倍数，次数の条件は $\\sum_i\\varphi(m_i)=4$（$\\Phi_1,\\Phi_2$ を適宜補って 4 にできるので $\\le4$ でよい）．$\\varphi(m)\\le4$ となる $m$ は $1,2,3,4,5,6,8,10,12$（$\\varphi=1,1,2,2,4,2,4,4,4$）．\n・$\\varphi=4$ の $m=5,8,10,12$ はそれ単独で位数 $5,8,10,12$ を与える．\n・$\\varphi\\le2$ の $m\\in\\{1,2,3,4,6\\}$ を次数和 4 以内で組み合わせると，lcm は $\\{1,2,3,4,6,12\\}$（例：$\\Phi_3\\Phi_4$ で 12）．\nよって $n\\in\\{1,2,3,4,5,6,8,10,12\\}$．$7,9$ などは $\\varphi=6$ で 4 次元に入らない．逆に，任意の有限位数の整数行列 $M$ に対し $Q=\\sum_k(M^k)^TM^k$ は正定値で $M^TQM=Q$ を満たすので，(2) と同様にこれらはすべて実際に 4 次元格子の回転対称として実現される（3 次元では同じ議論で $\\varphi(m)\\le3$ の条件となり $\\{1,2,3,4,6\\}$ に戻る）．"
+   }
+  ],
+  "idea": {
+   "tex": "格子の回転は整数行列で表され，その固有多項式は円分多項式の積となる．3 次元ではトレース条件で n≤6 だが 4 次元では φ(m)≤4 により 5,8,10,12 回対称が現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "結晶学的制限",
+   "点群",
+   "整数行列",
+   "円分多項式",
+   "準結晶",
+   "5回対称"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-01-053",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-53",
+  "level": 3,
+  "minutes": 35,
+  "theme": "CuO2面の座屈による超格子反射",
+  "topic": "CuO2面の座屈による超格子反射",
+  "statement": {
+   "tex": "Cu 原子が一辺 $a$ の正方格子点 $(ma,na,0)$（$m,n\\in\\mathbb Z$）にあり，O 原子が最近接 Cu 間の中点にある CuO$_2$ 面を考える．この面が $z$ 方向に間隔 $c$ で同じ向きのまま積み重なっている（他の原子は無い）．面内の O 原子が次のように $z$ 方向へ $\\delta$ だけ変位する（座屈）：\n\\[ (m+\\tfrac12)a\\,\\hat x+na\\,\\hat y\\ \\text{の O}:\\ +(-1)^{m+n}\\delta\\,\\hat z,\\qquad ma\\,\\hat x+(n+\\tfrac12)a\\,\\hat y\\ \\text{の O}:\\ -(-1)^{m+n}\\delta\\,\\hat z. \\]\n\\begin{enumerate}\n\\item 座屈した結晶の基本並進ベクトルを求め，基本単位胞の体積と基本単位胞中の Cu，O 原子の数を答えよ．逆格子も求めよ．\n\\item Cu，O の原子形状因子を $f_{\\mathrm{Cu}},f_{\\mathrm O}$ とする．座屈によって新たに現れる反射 $\\boldsymbol K=2\\pi\\left(\\frac{h+1/2}{a},\\frac{k+1/2}{a},\\frac{l}{c}\\right)$（$h,k,l\\in\\mathbb Z$）の，基本単位胞あたりの構造因子 $S_{\\boldsymbol K}$ を求めよ．どの $(h,k,l)$ で消滅するか．\n\\item $\\delta\\to0$ で超格子反射の強度はどう振る舞うか．座屈の大きさを X 線で測るにはどの反射を選ぶべきか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\boldsymbol a_1=(a,a,0)$，$\\boldsymbol a_2=(a,-a,0)$，$\\boldsymbol a_3=(0,0,c)$；体積 $2a^2c$，Cu 2 個・O 4 個．逆格子 $\\boldsymbol b_{1,2}=\\frac{\\pi}{a}(1,\\pm1,0)$，$\\boldsymbol b_3=\\frac{2\\pi}{c}\\hat z$\n(2) $|S_{\\boldsymbol K}|=4f_{\\mathrm O}|\\sin(2\\pi l\\delta/c)|$（$h-k$ 奇数），$h-k$ 偶数または $l=0$ で $S_{\\boldsymbol K}=0$\n(3) 強度 $\\approx16f_{\\mathrm O}^2(2\\pi l\\delta/c)^2\\propto\\delta^2l^2$．$h-k$ 奇数かつ $|l|$ の大きい超格子反射を選ぶ"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(a,0,0)$ 並進では $m\\to m+1$ で O の変位の符号が反転するので対称操作でない．$(a,\\pm a,0)$ 並進では $m+n$ の偶奇が保たれ，原子配置は不変．$z$ 方向は $c$ のまま．よって $\\boldsymbol a_1=(a,a,0)$，$\\boldsymbol a_2=(a,-a,0)$，$\\boldsymbol a_3=(0,0,c)$，体積 $|\\boldsymbol a_1\\times\\boldsymbol a_2|c=2a^2c$（元の 2 倍）．胞内には Cu が $(0,0,0),(a,0,0)$ の 2 個，O が $(\\tfrac a2,0,\\delta),(\\tfrac{3a}{2},0,-\\delta),(0,\\tfrac a2,-\\delta),(a,\\tfrac a2,\\delta)$ の 4 個．逆格子は $\\boldsymbol b_1=\\frac{\\pi}{a}(1,1,0)$，$\\boldsymbol b_2=\\frac{\\pi}{a}(1,-1,0)$，$\\boldsymbol b_3=\\frac{2\\pi}{c}\\hat z$．面内の逆格子点は $\\frac{2\\pi}{a}(\\nu_1,\\nu_2)$ で $\\nu_1,\\nu_2$ が共に整数（元の反射）か共に半整数（新しい超格子反射）．\n(2) $q_z=2\\pi l/c$，$\\phi_h=\\pi(h+\\tfrac12)$，$\\phi_k=\\pi(k+\\tfrac12)$ とおく．Cu：$1+e^{2i\\phi_h}=1-1=0$．O（$x$ 方向の結合上）：$e^{i\\phi_h}e^{iq_z\\delta}+e^{3i\\phi_h}e^{-iq_z\\delta}=e^{i\\phi_h}(e^{iq_z\\delta}-e^{-iq_z\\delta})=2ie^{i\\phi_h}\\sin q_z\\delta$（$e^{2i\\phi_h}=-1$）．O（$y$ 方向の結合上）：$e^{i\\phi_k}e^{-iq_z\\delta}+e^{2i\\phi_h}e^{i\\phi_k}e^{iq_z\\delta}=-2ie^{i\\phi_k}\\sin q_z\\delta$．合計\n\\[ S_{\\boldsymbol K}=2if_{\\mathrm O}\\sin(q_z\\delta)\\,(e^{i\\phi_h}-e^{i\\phi_k})=-2f_{\\mathrm O}\\sin(q_z\\delta)\\,[(-1)^h-(-1)^k]. \\]\n$h-k$ 奇数なら $|S_{\\boldsymbol K}|=4f_{\\mathrm O}|\\sin(2\\pi l\\delta/c)|$，$h-k$ 偶数なら 0（座屈パターンが持つ映進型の対称性による付加的な消滅則）．また $l=0$ でも 0：面内に投影すると座屈は見えないからである．\n(3) $\\delta\\ll c$ で $|S|^2\\approx16f_{\\mathrm O}^2(2\\pi l\\delta/c)^2$．強度は $\\delta^2$ に比例し，$\\delta\\to0$ で連続的に消えて元の単純正方晶の回折像に戻る．Cu は寄与しないので軽い O の散乱だけが効く．$\\delta$ の測定には $h-k$ 奇数で $|l|$ の大きい（ただし $q_z\\delta\\lesssim1$ の範囲の）超格子反射を選び，元の反射との強度比から $\\delta$ を求めればよい．"
+   }
+  ],
+  "idea": {
+   "tex": "O の交互座屈は単位胞を √2×√2 に倍化し半整数指数の超格子反射を生むが，Cu は相殺し O の寄与は sin(q_zδ) に比例するので，強度は δ²l² で現れ，h−k 偶数と l=0 で消える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "X線回折",
+   "構造因子",
+   "超格子",
+   "銅酸化物",
+   "CuO2面",
+   "構造相転移"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-01-054",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-53",
+  "level": 3,
+  "minutes": 25,
+  "theme": "回転楕円体のギニエ半径の二重解",
+  "topic": "回転楕円体のギニエ半径の二重解",
+  "statement": {
+   "tex": "半軸が $a$（回転対称軸），$b$，$b$ の一様な回転楕円体が溶液中でランダムに配向している．単位ベクトル $\\hat{\\boldsymbol Q}$ と対称軸のなす角の余弦を $\\mu$ とすると，配向平均した規格化形状因子は\n\\[ P(Q)=\\int_0^1\\left[\\Phi(u)\\right]^2d\\mu,\\quad u=Q\\sqrt{a^2\\mu^2+b^2(1-\\mu^2)},\\quad \\Phi(u)=\\frac{3(\\sin u-u\\cos u)}{u^3}. \\]\n\\begin{enumerate}\n\\item $P(Q)$ を $Q^2$ まで展開して $R_g^2=(a^2+2b^2)/5$ を導け．\n\\item 体積が半径 $R_0$ の球と等しく（$ab^2=R_0^3$），測定された $R_g$ が同体積の球の $R_g$ の $1.2$ 倍であった．軸比 $\\nu=a/b$ を求めよ（解は2つある）．それぞれの $a,b$ を $R_0$ 単位で示せ．\n\\item 2つの解を区別するため $QR_0=3$ で $P$ を数値計算すると，それぞれいくらか．測定値が $P(3/R_0)=0.091$ ならどちらの形か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 導出（解説参照）．　(2) $\\nu\\approx2.39$（扁長：$a\\approx1.79R_0$，$b\\approx0.748R_0$）と $\\nu\\approx0.343$（扁平：$a\\approx0.490R_0$，$b\\approx1.43R_0$）．　(3) 扁長 $P\\approx0.118$，扁平 $P\\approx0.091$ → 扁平楕円体．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Phi(u)^2\\approx1-u^2/5$．$\\int_0^1\\mu^2d\\mu=1/3$，$\\int_0^1(1-\\mu^2)d\\mu=2/3$ より\n\\[ P\\approx1-\\frac{Q^2}{5}\\left(\\frac{a^2}{3}+\\frac{2b^2}{3}\\right)=1-\\frac{Q^2}{3}\\cdot\\frac{a^2+2b^2}{5}, \\]\nよって $R_g^2=(a^2+2b^2)/5$．球（$a=b=R_0$）では $\\frac35R_0^2$．\n\n(2) $a=\\nu b$，$\\nu b^3=R_0^3$ より $b=R_0\\nu^{-1/3}$．\n\\[ R_g^2=\\frac{R_0^2}{5}\\nu^{-2/3}(\\nu^2+2)=1.44\\cdot\\frac35R_0^2\\ \\Longrightarrow\\ \\nu^{-2/3}(\\nu^2+2)=4.32 . \\]\n左辺は $\\nu=1$ で最小値 $3$ をとり，$\\nu\\to0,\\infty$ で発散するので解は $\\nu>1$ と $\\nu<1$ に1つずつ．数値的に $\\nu=2.394$（$b=0.748R_0$，$a=1.790R_0$），$\\nu=0.3432$（$b=1.428R_0$，$a=0.490R_0$）．ギニエ領域だけでは扁長と扁平を区別できない．\n\n(3) 上の $P(Q)$ を数値積分すると，$QR_0=3$ で扁長 $0.118$，扁平 $0.091$（$QR_0=2$ では $0.345$ と $0.317$）．同じ $R_g$ でも扁平体の方が中間 $Q$ で強度が速く落ちる．測定値 $0.091$ は扁平楕円体に対応する．"
+   }
+  ],
+  "idea": {
+   "tex": "ギニエ半径は二次モーメントしか見ないため，同体積・同R_gの扁長・扁平楕円体が区別できず，中間Q領域の形状因子で判別する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "小角散乱",
+   "回転楕円体",
+   "ギニエ半径",
+   "配向平均",
+   "逆問題"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-01-055",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-53",
+  "level": 3,
+  "minutes": 30,
+  "theme": "棒状粒子のHoltzerプラトーと長さ",
+  "topic": "棒状粒子のHoltzerプラトーと長さ",
+  "statement": {
+   "tex": "半径 $R$，長さ $L$ の一様な円柱がランダム配向しているとき，規格化形状因子は\n\\[ P(Q)=\\int_0^1d\\mu\\left[\\frac{\\sin(QL\\mu/2)}{QL\\mu/2}\\right]^2\\left[\\frac{2J_1(QR\\sqrt{1-\\mu^2})}{QR\\sqrt{1-\\mu^2}}\\right]^2 \\]\nで与えられる（$J_1$ は1次ベッセル関数）．\n\\begin{enumerate}\n\\item $Q\\to0$ の展開から $R_g^2=R^2/2+L^2/12$ を導け．\n\\item 細い棒（$R\\to0$）では $x=QL/2$ として $P=\\dfrac{\\mathrm{Si}(2x)}{x}-\\left(\\dfrac{\\sin x}{x}\\right)^2$（$\\mathrm{Si}$ は正弦積分）となる．$x\\gg1$ での展開を $(QL)^{-2}$ の次数まで求め，振動項がこの次数で打ち消し合うことを示せ．\n\\item 棒状ミセル溶液で，前方散乱強度 $I(0)=1.0\\ \\mathrm{cm^{-1}}$，中間領域 $2\\pi/L\\ll Q\\ll1/R$ で $QI(Q)$ が一定値 $1.57\\times10^{-2}\\ \\text{Å}^{-1}\\mathrm{cm^{-1}}$ を示した．棒の長さ $L$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 導出（解説参照）．　(2) $P\\approx\\dfrac{\\pi}{QL}-\\dfrac{2}{(QL)^2}$．　(3) $L=\\pi I(0)/[QI]_{\\rm plateau}\\approx200\\ \\text{Å}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $[\\sin y/y]^2\\approx1-y^2/3$ で $y=QL\\mu/2$ なら $1-Q^2L^2\\mu^2/12$．$[2J_1(z)/z]^2\\approx1-z^2/4$ で $z^2=Q^2R^2(1-\\mu^2)$．積を $\\mu$ で平均（$\\langle\\mu^2\\rangle=1/3$，$\\langle1-\\mu^2\\rangle=2/3$）：\n\\[ P\\approx1-\\frac{Q^2L^2}{36}-\\frac{Q^2R^2}{6}=1-\\frac{Q^2}{3}\\left(\\frac{L^2}{12}+\\frac{R^2}{2}\\right). \\]\n\n(2) $x\\gg1$ で $\\mathrm{Si}(2x)=\\frac\\pi2-\\frac{\\cos2x}{2x}-\\frac{\\sin2x}{4x^2}+\\cdots$．また $\\sin^2x=\\frac{1-\\cos2x}{2}$．よって\n\\[ P=\\frac{\\pi}{2x}-\\frac{\\cos2x}{2x^2}-\\frac{1-\\cos2x}{2x^2}+O(x^{-3})=\\frac{\\pi}{2x}-\\frac{1}{2x^2}+O(x^{-3}). \\]\n$\\cos2x$ を含む項は相殺し，$x=QL/2$ を戻すと $P\\approx\\frac{\\pi}{QL}-\\frac{2}{(QL)^2}$．（数値確認：$x=50$ で厳密値 $0.031217$，近似 $0.031216$．）\n\n(3) $I(Q)=I(0)P(Q)$ で，中間領域では $P\\approx\\pi/(QL)$ なので $QI(Q)\\to\\pi I(0)/L$（Holtzer プラトー）．\n\\[ L=\\frac{\\pi I(0)}{[QI]_{\\rm plateau}}=\\frac{\\pi\\times1.0}{1.57\\times10^{-2}}\\ \\text{Å}\\approx2.0\\times10^2\\ \\text{Å}. \\]\n$I(0)$ は棒の全質量，プラトーは単位長さ当たり質量に比例するので，その比が長さを与える．"
+   }
+  ],
+  "idea": {
+   "tex": "棒状粒子は中間QでP≈π/(QL)となり（Holtzerプラトー），I(0)との比から長さが分かる．補正項では振動が打ち消し合う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "小角散乱",
+   "棒状粒子",
+   "円柱形状因子",
+   "Holtzerプロット",
+   "正弦積分"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-01-056",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-53",
+  "level": 3,
+  "minutes": 30,
+  "theme": "閃亜鉛鉱構造の回折と禁制反射",
+  "topic": "閃亜鉛鉱構造の回折と禁制反射",
+  "statement": {
+   "tex": "立方体の辺 $a$ の FCC 格子 $\\boldsymbol r=\\sum n_i\\boldsymbol a_i$（$\\boldsymbol a_1=\\frac a2(0,1,1)$，$\\boldsymbol a_2=\\frac a2(1,0,1)$，$\\boldsymbol a_3=\\frac a2(1,1,0)$）の各点に原子 A（散乱振幅 $f_A$）を，$\\boldsymbol r+\\boldsymbol d$（$\\boldsymbol d=\\frac a4(1,1,1)$）に原子 B（$f_B$）を置いた閃亜鉛鉱構造を考える．$\\boldsymbol q=\\frac{2\\pi}{a}(h,k,l)$ と書く（$f$ の $\\boldsymbol q$ 依存性は無視）．\n\\begin{enumerate}\n\\item FCC の逆格子点となる $(h,k,l)$ の条件を述べ，構造因子 $S=f_A+f_Be^{i\\boldsymbol q\\cdot\\boldsymbol d}$ の $|S|^2$ を $h+k+l$ の値で分類せよ．\n\\item $|\\boldsymbol q|$ の小さい順に5つの反射 $(h,k,l)$ と $|S|^2$ を挙げよ．\n\\item $f_A=f_B$（ダイヤモンド構造）のとき消える反射はどれか．(200) 反射と (111) 反射の強度比を $f_A,f_B$ で表し，これがダイヤモンド構造と閃亜鉛鉱構造を見分ける手段になることを説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $h,k,l$ が全て偶数か全て奇数．奇数和：$f_A^2+f_B^2$，$h+k+l\\equiv0\\pmod4$：$(f_A+f_B)^2$，$\\equiv2\\pmod4$：$(f_A-f_B)^2$． (2) (111)：$f_A^2+f_B^2$，(200)：$(f_A-f_B)^2$，(220)：$(f_A+f_B)^2$，(311)：$f_A^2+f_B^2$，(222)：$(f_A-f_B)^2$． (3) $h+k+l\\equiv2\\pmod4$ の (200),(222) 等が消える．$I_{200}/I_{111}=\\frac{(f_A-f_B)^2}{f_A^2+f_B^2}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 逆格子ベクトルは $\\boldsymbol q\\cdot\\boldsymbol a_i\\in2\\pi\\mathbb Z$：$\\pi(k+l),\\pi(h+l),\\pi(h+k)\\in2\\pi\\mathbb Z$ より $h,k,l$ は全て同じ偶奇（この点の集合は BCC 格子をなす）．$\\boldsymbol q\\cdot\\boldsymbol d=\\frac{\\pi}{2}(h+k+l)$ なので\n\\[ S=f_A+f_Bi^{\\,h+k+l}. \\]\n・$h+k+l$ 奇数（全て奇数）：$i^{h+k+l}=\\pm i$，$|S|^2=f_A^2+f_B^2$．\n・$h+k+l\\equiv0\\pmod4$：$|S|^2=(f_A+f_B)^2$．\n・$h+k+l\\equiv2\\pmod4$：$|S|^2=(f_A-f_B)^2$．\n\n(2) $h^2+k^2+l^2$ の小さい順：$3$ (111)，$4$ (200)，$8$ (220)，$11$ (311)，$12$ (222)．$h+k+l$ はそれぞれ $3,2,4,5,6$ なので $|S|^2$ は $f_A^2+f_B^2$，$(f_A-f_B)^2$，$(f_A+f_B)^2$，$f_A^2+f_B^2$，$(f_A-f_B)^2$．$|\\boldsymbol q|=\\frac{2\\pi}{a}\\sqrt{3},\\,2,\\,\\sqrt8,\\,\\sqrt{11},\\,\\sqrt{12}$．\n\n(3) $f_A=f_B$ では $h+k+l\\equiv2\\pmod4$ の反射（(200)，(222)，(420) など）が完全に消え，ダイヤモンド構造では FCC で許される反射の一部が禁制になる．（残る最小の4つは (111),(220),(311),(400)．）閃亜鉛鉱では\n\\[ \\frac{I_{200}}{I_{111}}=\\frac{(f_A-f_B)^2}{f_A^2+f_B^2} \\]\nが有限に残るので，(200) 反射の有無で2種類の原子からなる閃亜鉛鉱（例：GaAs，ZnS）とダイヤモンド構造（Si，Ge）を区別できる．$f_A\\approx f_B$（GaAs のように原子番号が近い）では (200) は非常に弱い．"
+   }
+  ],
+  "idea": {
+   "tex": "閃亜鉛鉱の構造因子は $f_A+f_Bi^{h+k+l}$ で，ダイヤモンドでの禁制反射 (200),(222) が $(f_A-f_B)^2$ の強度で復活する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回折",
+   "構造因子",
+   "ダイヤモンド構造",
+   "閃亜鉛鉱構造",
+   "禁制反射"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
    "origin": "derived",
    "rights": "unverified"
   },
@@ -1372,6 +2777,58 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SS-01-057",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SS-53",
+  "level": 4,
+  "minutes": 35,
+  "theme": "三角格子反強磁性体の120度構造とスピン波",
+  "topic": "三角格子反強磁性体の120度構造とスピン波",
+  "statement": {
+   "tex": "格子定数 $a$ の三角格子上のスピン $S$ 反強磁性ハイゼンベルク模型 $H=J\\sum_{\\langle ij\\rangle}\\boldsymbol S_i\\cdot\\boldsymbol S_j$（$J>0$，最近接6本）を考える（$\\hbar=k_B=1$）．\n\\begin{enumerate}\n\\item 古典スピンの基底状態のサイトあたりエネルギーと，秩序変数空間を求めよ．破れる対称性の生成子の数から，ゴールドストーンモードの数を答えよ．\n\\item 線形スピン波分散は\n\\[\\omega_{\\boldsymbol k}=3JS\\sqrt{(1-\\gamma_{\\boldsymbol k})(1+2\\gamma_{\\boldsymbol k})},\\qquad \\gamma_{\\boldsymbol k}=\\frac13\\Bigl[\\cos k_xa+2\\cos\\frac{k_xa}2\\cos\\frac{\\sqrt3k_ya}2\\Bigr]\\]\nとなる．$\\omega_{\\boldsymbol k}=0$ となる波数をすべて挙げ，それぞれの近傍のスピン波速度を求めよ．\n\\item 低温での単位面積あたりの比熱の $T^2$ 項の係数を，$\\Gamma$ 点の速度 $v_0$ で表せ（2次元の線形分散1モードの比熱は $\\frac{3\\zeta(3)}{\\pi}\\frac{T^2}{v^2}$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E/N=-\\frac32JS^2$（120°構造），秩序変数空間 $SO(3)$，ゴールドストーンモード3個．　(2) $\\boldsymbol k=0$：$v_0=\\frac{3\\sqrt3}{2}JSa$；$\\boldsymbol k=\\pm(4\\pi/3a,0)$：$v_K=v_0/\\sqrt2$．　(3) $C=\\dfrac{15\\zeta(3)}{\\pi}\\dfrac{T^2}{v_0^2}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 三角形ごとのエネルギー $J(\\boldsymbol S_1\\cdot\\boldsymbol S_2+\\boldsymbol S_2\\cdot\\boldsymbol S_3+\\boldsymbol S_3\\cdot\\boldsymbol S_1)=\\frac J2[(\\boldsymbol S_1+\\boldsymbol S_2+\\boldsymbol S_3)^2-3S^2]$ は和が0のとき最小 $-\\frac32JS^2$．全格子でボンド数はサイト数の3倍，各ボンドは $JS^2\\cos120^\\circ=-JS^2/2$ なので $E/N=3\\cdot(-\\frac12JS^2)=-\\frac32JS^2$．3副格子のスピンは平面内で互いに120°をなし，その配置は回転行列1つで完全に指定される（共線でないので任意の回転で変わる）：秩序変数空間は $SO(3)$．$SO(3)$ の3つの生成子がすべて破れるのでゴールドストーンモードは3個．\n\\item $\\omega=0$ は $\\gamma=1$（$\\boldsymbol k=0$）か $\\gamma=-\\frac12$（$\\boldsymbol K=\\pm(4\\pi/3a,0)$，ブリルアン域の角）．$\\boldsymbol k=0$ 近傍：$1-\\gamma\\simeq k^2a^2/4$，$1+2\\gamma\\simeq3$ で $\\omega\\simeq3JS\\cdot\\frac{\\sqrt3}{2}ka$，$v_0=\\frac{3\\sqrt3}2JSa$．$\\boldsymbol K$ 近傍：$\\gamma\\simeq-\\frac12+\\frac{q^2a^2}{8}$ で $1+2\\gamma\\simeq q^2a^2/4$，$1-\\gamma\\simeq\\frac32$，$\\omega\\simeq3JS\\sqrt{3/8}\\,qa=\\frac{3\\sqrt3}{2\\sqrt2}JSqa$，$v_K=v_0/\\sqrt2$．（いずれも等方．）$\\Gamma$ の1モードと $\\pm\\boldsymbol K$ の2モードで計3個で，1の数え方と一致する．\n\\item 各モードの寄与を足し $C=\\frac{3\\zeta(3)}{\\pi}T^2\\bigl(\\frac1{v_0^2}+\\frac2{v_K^2}\\bigr)=\\frac{3\\zeta(3)}{\\pi}T^2\\frac{1+4}{v_0^2}=\\frac{15\\zeta(3)}{\\pi}\\frac{T^2}{v_0^2}$．（実際の2次元系では有限温度で長距離秩序は失われるが，相関長より短い波長のスピン波がこの $T^2$ 則を与える．）\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "非共線の120°秩序はSO(3)を完全に破り，Γ点と±K点に速度比√2の3つのゴールドストーンモードが現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "三角格子",
+   "フラストレーション",
+   "120度構造",
+   "ゴールドストーンモード",
+   "スピン波"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false

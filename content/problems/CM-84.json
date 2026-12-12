@@ -103,6 +103,451 @@
   }
  },
  {
+  "id": "CM-07-022",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 0,
+  "minutes": 15,
+  "theme": "周期 10 s のうねりの波長：深さ 1000 m で 156 m（15.6 m/s），深さ 5 m で 67.6 m（6.8 m/s）",
+  "topic": "周期 10 s のうねりの波長：深さ 1000 m で 156 m（15.6 m/s），深さ 5 m で 67.6 m（6.8 m/s）",
+  "statement": {
+   "tex": "分散関係 $\\omega^2=gk\\tanh kh$ を使う．\n\\begin{enumerate}\n\\item 周期 $10$ s の波の波長と位相速度を，深さ $1000$ m と $5$ m で数値的に求めよ．\n\\item それぞれ深水波と浅水波の近似と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $156$ m，$15.6$ m/s；$67.6$ m，$6.8$ m/s　(2) 深水 $\\frac{gT^2}{2\\pi}=156$ m と一致，浅水 $\\sqrt{gh}T=70$ m は $3.5$\\% 大きい"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ニュートン法などで $k$ を解く．"
+   }
+  ],
+  "idea": {
+   "tex": "同じ周期でも浅いと波長が縮む．原題の導出を数値で使わせた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "分散関係",
+   "有限深さ",
+   "数値解"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-023",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 0,
+  "minutes": 15,
+  "theme": "動く底の運動学的条件 w = b_t + ub_x：海底の急な隆起は同じ形の水面の盛り上がりを作る（津波の発生）",
+  "topic": "動く底の運動学的条件 w = b_t + ub_x：海底の急な隆起は同じ形の水面の盛り上がりを作る（津波の発生）",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 底が $z=-h+b(x,t)$ と動くときの運動学的条件を書け．\n\\item 底が短い時間に $b_0(x)$ だけ持ち上がるとき，直後の水面の形を述べよ（水平の波長は深さより十分長い）．\n\\item その後どう伝わるか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $w=b_t+ub_x$（$z=-h+b$）　(2) $\\zeta\\approx b_0(x)$　(3) 半分ずつ $\\pm\\sqrt{gh}$ で左右に伝わる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 非圧縮なので水柱がそのまま持ち上がる．"
+   }
+  ],
+  "idea": {
+   "tex": "水面と同じ条件が底にも成り立つ．原題の自由表面の条件を動く底に使った．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "運動学的境界条件",
+   "津波"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-024",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 0,
+  "minutes": 15,
+  "theme": "分散関係 ω ∝ kⁿ なら c_g/c_p = n：深水の重力波 1/2，浅水 1，表面張力波 3/2，浅い表面張力波 2",
+  "topic": "分散関係 ω ∝ kⁿ なら c_g/c_p = n：深水の重力波 1/2，浅水 1，表面張力波 3/2，浅い表面張力波 2",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $\\omega=Ck^n$ のとき $c_g/c_p$ を求めよ．\n\\item 4つの極限（深水の重力波，浅水波，深水の表面張力波，浅い表面張力波）で $n$ を求めよ．\n\\item 浅い表面張力波の分散関係を書け．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $n$　(2) $\\frac12$，$1$，$\\frac32$，$2$　(3) $\\omega^2=\\frac{Th}\\rho k^4$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $\\tanh kh\\approx kh$，$gk\\ll Tk^3/\\rho$．"
+   }
+  ],
+  "idea": {
+   "tex": "べき乗の指数だけで比が決まる．原題の4つの場合を1つの規則にまとめた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) n\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "群速度",
+   "位相速度",
+   "べき乗則"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-025",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 0,
+  "minutes": 15,
+  "theme": "水銀の表面波の最小位相速度：λ_m = 1.20 cm，c_min = 19.4 cm/s（水は 1.71 cm，23.0 cm/s）",
+  "topic": "水銀の表面波の最小位相速度：λ_m = 1.20 cm，c_min = 19.4 cm/s（水は 1.71 cm，23.0 cm/s）",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 深水の $c_p=\\sqrt{\\frac gk+\\frac{Tk}\\rho}$ の最小値 $c_{\\min}=\\left(\\frac{4gT}\\rho\\right)^{1/4}$ を導け．\n\\item 水（$0.072$ N/m）と水銀（$0.487$ N/m，$13.5\\times10^3$ kg/m$^3$）の $\\lambda_m$ と $c_{\\min}$ を求めよ．\n\\item 流れの中の釣り糸の上流側に短い波，下流側に長い波ができる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $k_m=\\sqrt{\\rho g/T}$　(2) 水 $1.71$ cm，$23.0$ cm/s；水銀 $1.20$ cm，$19.4$ cm/s　(3) 位相速度が流速に等しい波は2つあり，群速度が速い短い波が上流へ出る"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $\\lambda<\\lambda_m$ で $c_g>c_p$．"
+   }
+  ],
+  "idea": {
+   "tex": "最小の速さより遅い流れでは定常な波ができない．原題の性質を水銀と比べさせた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $k_m$：sqrt(ρg/T)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "表面張力波",
+   "最小位相速度"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-026",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 0,
+  "minutes": 15,
+  "theme": "長さ 1 m，深さ 10 cm の水槽の基本の揺れ：厳密に 2.05 s，浅水近似 2.02 s",
+  "topic": "長さ 1 m，深さ 10 cm の水槽の基本の揺れ：厳密に 2.05 s，浅水近似 2.02 s",
+  "statement": {
+   "tex": "長さ $L$，深さ $h$ の水槽の定在波を考える．\n\\begin{enumerate}\n\\item 端の条件から波数と角振動数を求めよ．\n\\item $L=1.0$ m，$h=0.10$ m の基本モードの周期を，厳密な式と浅水近似で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $k_n=\\frac{n\\pi}L$，$\\omega_n=\\sqrt{gk_n\\tanh k_nh}$　(2) $2.05$ s，$2.02$ s"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\tanh(0.314)=0.304$．"
+   }
+  ],
+  "idea": {
+   "tex": "浅い水槽でも分散の補正が少し残る．原題の一般の式に数値を入れた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "定在波",
+   "固有振動",
+   "セイシュ"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-027",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 0,
+  "minutes": 15,
+  "theme": "一端が海に開いた湾の固有振動（4分の1波長）：長さ 10 km，深さ 20 m で周期 48 分",
+  "topic": "一端が海に開いた湾の固有振動（4分の1波長）：長さ 10 km，深さ 20 m で周期 48 分",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 一端が閉じ，他端が海に開いた（水面の変位が $0$）長さ $L$ の湾の最も長い周期を求めよ．\n\\item $L=10$ km，$h=20$ m の値を求めよ．\n\\item 両端が閉じた同じ長さの湖と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac{4L}{\\sqrt{gh}}$　(2) $48$ 分　(3) 湖は $\\frac{2L}{\\sqrt{gh}}$ で半分"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 開いた端が節，閉じた端が腹．"
+   }
+  ],
+  "idea": {
+   "tex": "開いた端の条件で周期が2倍になる．原題の湖を湾にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 4L/sqrt(gh)\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "セイシュ",
+   "4分の1波長",
+   "共鳴"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-028",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 0,
+  "minutes": 10,
+  "theme": "深水波の運動エネルギーの深さ分布 e^{2kz}：90% は 0.18λ より浅い所，半波長で 99.8%",
+  "topic": "深水波の運動エネルギーの深さ分布 e^{2kz}：90% は 0.18λ より浅い所，半波長で 99.8%",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 深水波の運動エネルギー密度の深さ依存性を求めよ．\n\\item 全体の $90$\\% が含まれる深さを波長で表せ．\n\\item 半波長より浅い所の割合を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\propto e^{2kz}$　(2) $\\frac{\\ln10}{2k}=0.18\\lambda$　(3) $1-e^{-2\\pi}=99.8$\\%"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $1-e^{2kz}=0.9$．"
+   }
+  ],
+  "idea": {
+   "tex": "表面波はごく浅い層で起こる．原題の主張を割合の数値で確かめた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "深水波",
+   "エネルギー分布"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-029",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 0,
+  "minutes": 15,
+  "theme": "振動する平板が出す平面波の強さ ½ρcω²A²：振幅 1 μm，1 kHz で空気 8.2 mW/m²，水では 3600 倍",
+  "topic": "振動する平板が出す平面波の強さ ½ρcω²A²：振幅 1 μm，1 kHz で空気 8.2 mW/m²，水では 3600 倍",
+  "statement": {
+   "tex": "平板が $A\\cos\\omega t$ で振動し，$x>0$ に平面波を出す．\n\\begin{enumerate}\n\\item 放射される音波の速度と圧力を求めよ．\n\\item 単位面積あたりの平均放射電力を求めよ．\n\\item $A=1\\ \\mu$m，$f=1$ kHz で空気（$\\rho c=413$）と水（$1.48\\times10^6$）の値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $u=-A\\omega\\sin\\omega(t-x/c)$，$p'=\\rho cu$　(2) $\\frac12\\rho c\\omega^2A^2$　(3) $8.2$ mW/m$^2$，$29$ W/m$^2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) 比は音響インピーダンスの比．"
+   }
+  ],
+  "idea": {
+   "tex": "同じ振動でも媒質で放射の強さが大きく違う．原題の解に数値を入れた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) (1/2)ρcω^2A^2\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "音の放射",
+   "音響インピーダンス"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-030",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 0,
+  "minutes": 15,
+  "theme": "両端が開いた管で 440 Hz：長さ c/(2f) = 39.0 cm，開口端補正 0.6r を入れると 37.8 cm（半径 1 cm）",
+  "topic": "両端が開いた管で 440 Hz：長さ c/(2f) = 39.0 cm，開口端補正 0.6r を入れると 37.8 cm（半径 1 cm）",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 両端が開いた細い管の基本振動数を $440$ Hz にする長さを求めよ（$c=343$ m/s）．\n\\item 半径 $1$ cm で各端に $0.6r$ の補正を入れた長さを求めよ．\n\\item 一端が閉じた管の場合と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $39.0$ cm　(2) $37.8$ cm　(3) $\\frac c{4f}=19.5$ cm（半分）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $39.0-2\\times0.6$ cm．"
+   }
+  ],
+  "idea": {
+   "tex": "端の条件で必要な長さが変わる．原題の閉管を開管にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "気柱の共鳴",
+   "開口端補正"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "CM-07-008",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -201,6 +646,1155 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-031",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 1,
+  "minutes": 15,
+  "theme": "津波の速さ √(gh) とグリーンの法則 A ∝ h^(−1/4)：4000 m から 10 m で振幅 4.5 倍",
+  "topic": "津波の速さ √(gh) とグリーンの法則 A ∝ h^(−1/4)：4000 m から 10 m で振幅 4.5 倍",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 深さ $4000$ m の海での津波の速さを求めよ．\n\\item エネルギーの流れ（$\\propto A^2\\sqrt{gh}$）が保たれるとして，振幅と深さの関係を求めよ．\n\\item 深さ $10$ m に来たときの振幅は何倍か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $198$ m/s　(2) $A\\propto h^{-1/4}$　(3) $4.5$ 倍"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $A^2h^{1/2}$ 一定．"
+   }
+  ],
+  "idea": {
+   "tex": "浅くなると遅くなり，そのぶん高くなる．原題の浅水波を振幅の変化まで扱った．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "浅水波",
+   "グリーンの法則",
+   "エネルギー流"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-032",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 1,
+  "minutes": 20,
+  "theme": "回転座標系の流体：静止した回転流体の水面は放物面，ゆっくりした定常流ではテイラー＝プラウドマンの定理 (Ω·∇)v = 0",
+  "topic": "回転座標系の流体：静止した回転流体の水面は放物面，ゆっくりした定常流ではテイラー＝プラウドマンの定理 (Ω·∇)v = 0",
+  "statement": {
+   "tex": "一定の角速度 $\\boldsymbol\\Omega$ の座標系でのオイラー方程式 $\\frac{D\\boldsymbol v}{Dt}+2\\boldsymbol\\Omega\\times\\boldsymbol v=-\\frac1\\rho\\nabla P$（$P=p-\\frac\\rho2|\\boldsymbol\\Omega\\times\\boldsymbol r|^2+\\rho gz$）を使う．\n\\begin{enumerate}\n\\item 回転系で静止した流体の水面の形を求めよ．\n\\item 定常で慣性項が無視できるとき，$(\\boldsymbol\\Omega\\cdot\\nabla)\\boldsymbol v=0$ を示せ．\n\\item (2) の意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $z=\\frac{\\Omega^2r^2}{2g}+$ 定数　(2) $2\\boldsymbol\\Omega\\times\\boldsymbol v=-\\nabla P/\\rho$ の回転をとり $\\nabla\\cdot\\boldsymbol v=0$ を使う　(3) 流れが回転軸の方向に変わらない（テイラー柱）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\nabla\\times(\\boldsymbol\\Omega\\times\\boldsymbol v)=\\boldsymbol\\Omega(\\nabla\\cdot\\boldsymbol v)-(\\boldsymbol\\Omega\\cdot\\nabla)\\boldsymbol v$．"
+   }
+  ],
+  "idea": {
+   "tex": "速い回転は流れを2次元にする．原題の方程式の導出からその帰結へ進めた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "回転座標系",
+   "コリオリ力",
+   "テイラー＝プラウドマンの定理"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-033",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 1,
+  "minutes": 20,
+  "theme": "地衡風：緯度 35° で 1 hPa/100 km の気圧傾度なら 10 m/s，β = 1.9×10⁻¹¹ /(m·s)，ロスビー数 0.12",
+  "topic": "地衡風：緯度 35° で 1 hPa/100 km の気圧傾度なら 10 m/s，β = 1.9×10⁻¹¹ /(m·s)，ロスビー数 0.12",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 緯度 $\\theta_0$ のコリオリ係数 $f$ と，その南北方向の変化率 $\\beta$ を求めよ．\n\\item コリオリ力と圧力勾配がつり合うとき，流れが等圧線に沿うことを示せ．\n\\item 緯度 $35^\\circ$，$\\rho=1.2$ kg/m$^3$，気圧傾度 $1$ hPa/100 km の風速と，$1000$ km のスケールのロスビー数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $f=2\\Omega\\sin\\theta_0$，$\\beta=\\frac{2\\Omega\\cos\\theta_0}R$　(2) $\\boldsymbol v\\cdot\\nabla P=0$　(3) $f=8.4\\times10^{-5}$ s$^{-1}$，$10$ m/s，$\\beta=1.9\\times10^{-11}$，$Ro=0.12$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $v=\\frac1{\\rho f}\\frac{\\partial p}{\\partial n}$．"
+   }
+  ],
+  "idea": {
+   "tex": "地衡風は等圧線に沿って吹く．原題の導出を数値で確かめた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "コリオリ力",
+   "地衡風",
+   "β面"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-034",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 1,
+  "minutes": 20,
+  "theme": "嵐からのうねりの到着時刻の差で距離を測る：周期 20 s が 10 s より 1 日早く着けば距離 1350 km",
+  "topic": "嵐からのうねりの到着時刻の差で距離を測る：周期 20 s が 10 s より 1 日早く着けば距離 1350 km",
+  "statement": {
+   "tex": "深水波の群速度は $\\frac{gT}{4\\pi}$ である．\n\\begin{enumerate}\n\\item 周期 $20$ s と $10$ s の群速度を求めよ．\n\\item 嵐から来たうねりで，$20$ s の波が $10$ s の波より $1$ 日早く着いた．嵐までの距離を求めよ．\n\\item 位相速度で考えると誤る理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $15.6$ m/s，$7.8$ m/s　(2) $1.35\\times10^3$ km　(3) エネルギーは群速度で運ばれる（深水では位相速度の半分）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\Delta t=d\\left(\\frac1{c_{g2}}-\\frac1{c_{g1}}\\right)$．"
+   }
+  ],
+  "idea": {
+   "tex": "分散があると到着の順番から距離がわかる．原題の群速度の導出を観測に使った．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "群速度",
+   "分散",
+   "うねり"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-035",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 1,
+  "minutes": 20,
+  "theme": "深水波の粒子の円軌道（半径 Ae^{kz}）とストークス・ドリフト ωkA²e^{2kz}：周期 10 s，振幅 1 m で表面 2.5 cm/s",
+  "topic": "深水波の粒子の円軌道（半径 Ae^{kz}）とストークス・ドリフト ωkA²e^{2kz}：周期 10 s，振幅 1 m で表面 2.5 cm/s",
+  "statement": {
+   "tex": "深水波 $\\zeta=A\\cos(kx-\\omega t)$ で $\\Phi=\\frac{A\\omega}ke^{kz}\\sin(kx-\\omega t)$ とする．\n\\begin{enumerate}\n\\item 粒子の軌道が半径 $Ae^{kz}$ の円であることを示せ．\n\\item 軌道の上側と下側の速度の違いから，粒子が平均して進む速さ $u_s=\\omega kA^2e^{2kz}$ を導け．\n\\item 周期 $10$ s，振幅 $1$ m の表面の値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $u=A\\omega e^{kz}\\cos$，$w=A\\omega e^{kz}\\sin$　(2) $\\boldsymbol\\xi\\cdot\\nabla u$ の時間平均　(3) $2.5$ cm/s"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\langle\\xi\\partial_xu+\\eta\\partial_zu\\rangle=\\omega kA^2e^{2kz}$．"
+   }
+  ],
+  "idea": {
+   "tex": "線形の波でも2次で質量が運ばれる．原題の楕円軌道に，ドリフトを加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "粒子の軌道",
+   "ストークス・ドリフト"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-036",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 1,
+  "minutes": 20,
+  "theme": "円筒容器の揺れ（スロッシング）：最低のモードは k = 1.841/R，R = 0.5 m，h = 0.3 m で 0.86 Hz",
+  "topic": "円筒容器の揺れ（スロッシング）：最低のモードは k = 1.841/R，R = 0.5 m，h = 0.3 m で 0.86 Hz",
+  "statement": {
+   "tex": "半径 $R$，深さ $h$ の円筒容器の水の定在波を考える．\n\\begin{enumerate}\n\\item $\\Phi=J_m(kr)\\cos m\\theta\\cosh k(z+h)\\cos\\omega t$ とし，壁の条件から $k$ を決めよ．\n\\item 水面が傾く最低のモード（$m=1$）の $k$ を求めよ（$J_1'$ の最初の零点 $1.841$）．\n\\item $R=0.5$ m，$h=0.3$ m の振動数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $J_m'(kR)=0$　(2) $1.841/R$　(3) $0.86$ Hz"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $\\omega^2=gk\\tanh kh$．"
+   }
+  ],
+  "idea": {
+   "tex": "円形では波数がベッセル関数の零点で決まる．原題の長方形を円にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 1.841/R\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "定在波",
+   "ベッセル関数",
+   "スロッシング"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-037",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 1,
+  "minutes": 25,
+  "theme": "剛体の蓋の下の2層流体の内部波：長波の速さ c² = g′h₁h₂/(h₁+h₂)，密度差 0.2% で 0.42 m/s（表面波の 1/70）",
+  "topic": "剛体の蓋の下の2層流体の内部波：長波の速さ c² = g′h₁h₂/(h₁+h₂)，密度差 0.2% で 0.42 m/s（表面波の 1/70）",
+  "statement": {
+   "tex": "上が剛体の蓋，間隔 $h_1+h_2$ の2層（下 $\\rho_1$，上 $\\rho_2$）の境界の波を考える．\n\\begin{enumerate}\n\\item 分散関係を求めよ．\n\\item 長波の極限の速さを求め，$g'=g\\frac{\\rho_1-\\rho_2}{\\rho_1}$ で表せ（$\\rho_1\\approx\\rho_2$）．\n\\item $h_1=90$ m，$h_2=10$ m，密度差 $0.2$\\% の値を求め，深さ $100$ m の表面波と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\omega^2=\\frac{(\\rho_1-\\rho_2)gk}{\\rho_1\\coth kh_1+\\rho_2\\coth kh_2}$　(2) $\\frac{g'h_1h_2}{h_1+h_2}$　(3) $0.42$ m/s；表面波 $31$ m/s"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 各層で $\\cosh k(z\\pm h)$，境界で圧力と変位を接続．"
+   }
+  ],
+  "idea": {
+   "tex": "わずかな密度差でも遅い内部波ができる．原題の結果を海の躍層に使った．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "内部波",
+   "2層流体",
+   "換算重力"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-038",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 1,
+  "minutes": 25,
+  "theme": "うねりの浅水変形：深水で振幅 1 m，周期 10 s の波は深さ 5 m で群速度 6.3 m/s，振幅 1.11 m",
+  "topic": "うねりの浅水変形：深水で振幅 1 m，周期 10 s の波は深さ 5 m で群速度 6.3 m/s，振幅 1.11 m",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 平均エネルギー密度 $\\frac12\\rho gA^2$ とエネルギー流束 $Ec_g$ の保存から，振幅の変化の式を書け．\n\\item 有限深さの $c_g=\\frac{c_p}2\\left(1+\\frac{2kh}{\\sinh2kh}\\right)$ を使い，周期 $10$ s の波の深さ $5$ m での群速度を求めよ．\n\\item 深水の振幅 $1$ m のとき，深さ $5$ m の振幅を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $A\\sqrt{c_g}=$ 一定　(2) $6.3$ m/s　(3) $1.11$ m"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) 深水の $c_g=7.8$ m/s．"
+   }
+  ],
+  "idea": {
+   "tex": "浅くなると波は一度低くなってから高くなる．原題の保存則を浅水変形に使った．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "エネルギー流束",
+   "浅水変形",
+   "群速度"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-039",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 1,
+  "minutes": 20,
+  "theme": "粘性による波の減衰（振幅の減衰率 2νk²）：さざ波 λ = 1 cm は 1.3 s，うねり λ = 100 m は 4 年",
+  "topic": "粘性による波の減衰（振幅の減衰率 2νk²）：さざ波 λ = 1 cm は 1.3 s，うねり λ = 100 m は 4 年",
+  "statement": {
+   "tex": "深水波のエネルギーの減衰率は $4\\nu k^2$ である．\n\\begin{enumerate}\n\\item 振幅の減衰率を求めよ．\n\\item 水（$\\nu=1.0\\times10^{-6}$ m$^2$/s）で $\\lambda=1$ cm と $100$ m の振幅の $e$ 倍減衰時間を求めよ．\n\\item 遠くの嵐のうねりが大洋を渡れる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2\\nu k^2$　(2) $1.3$ s，$4.0$ 年　(3) 減衰が $k^2$ に比例し，長い波はほとんど減衰しない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $k=628$ m$^{-1}$ と $0.0628$ m$^{-1}$．"
+   }
+  ],
+  "idea": {
+   "tex": "波長で減衰の時間が10桁も違う．原題の導出に数値を入れた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 2νk^2\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "粘性減衰",
+   "散逸",
+   "深水波"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-040",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 1,
+  "minutes": 20,
+  "theme": "幅と深さがゆっくり変わる水路の波の振幅 A ∝ b^{−1/2}h^{−1/4}：幅 10 km → 1 km，深さ 100 m → 10 m で 5.6 倍",
+  "topic": "幅と深さがゆっくり変わる水路の波の振幅 A ∝ b^{−1/2}h^{−1/4}：幅 10 km → 1 km，深さ 100 m → 10 m で 5.6 倍",
+  "statement": {
+   "tex": "水路の波は $\\zeta_{tt}=\\frac gb(bh\\zeta_x)_x$ に従う．\n\\begin{enumerate}\n\\item 幅と深さがゆっくり変わるとき，エネルギー流束の保存から振幅の変化を求めよ．\n\\item 湾の入口で幅 $10$ km，深さ $100$ m，奥で幅 $1$ km，深さ $10$ m のとき振幅は何倍か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $bA^2\\sqrt{gh}$ 一定より $A\\propto b^{-1/2}h^{-1/4}$　(2) $\\sqrt{10}\\times10^{1/4}=5.6$ 倍"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 単位幅のエネルギー $\\frac12\\rho gA^2$，速さ $\\sqrt{gh}$．"
+   }
+  ],
+  "idea": {
+   "tex": "湾の奥で津波が高くなる理由．原題の方程式から振幅の法則を導いた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "グリーンの法則",
+   "水路",
+   "浅水波"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-041",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 1,
+  "minutes": 20,
+  "theme": "球面波のパルス f(t − r/c)/r は形を保つが，円柱波（2次元）には尾が残る（ホイヘンスの原理）",
+  "topic": "球面波のパルス f(t − r/c)/r は形を保つが，円柱波（2次元）には尾が残る（ホイヘンスの原理）",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $\\rho'=\\frac{f(t-r/c)}r$ が3次元の波動方程式を満たすことを示せ．\n\\item 点源から短いパルスを出したとき，3次元の観測点ではパルスがいつ届き，いつ終わるか．\n\\item 2次元のグリーン関数 $\\frac{H(t-r/c)}{2\\pi\\sqrt{t^2-r^2/c^2}}$ を使い，2次元での違いを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $r\\rho'$ が1次元の波動方程式を満たす　(2) $t=r/c$ に届き，同じ長さで終わる　(3) $t>r/c$ の間ずっと $1/t$ 程度の尾が続く"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) 2次元の線源は3次元の線状の点源の重ね合わせで，遠い点からの寄与が遅れて届く．"
+   }
+  ],
+  "idea": {
+   "tex": "次元によって音の聞こえ方が違う．原題の解の形から伝わり方の違いを考えさせた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "球面波",
+   "円柱波",
+   "グリーン関数"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-042",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 1,
+  "minutes": 20,
+  "theme": "剛体の壁の球形の空洞の音響共鳴：tan ka = ka から ka = 4.493，半径 0.5 m で 491 Hz",
+  "topic": "剛体の壁の球形の空洞の音響共鳴：tan ka = ka から ka = 4.493，半径 0.5 m で 491 Hz",
+  "statement": {
+   "tex": "半径 $a$ の剛体の球形の空洞の中の球対称な定在波 $\\rho'=Ae^{-i\\omega t}\\frac{\\sin kr}r$ を考える．\n\\begin{enumerate}\n\\item 壁の条件から固有値の式を求めよ．\n\\item 最低の $ka$ を求めよ．\n\\item $a=0.5$ m，$c=343$ m/s の振動数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 速度 $\\propto\\partial_r\\rho'=0$ より $\\tan ka=ka$　(2) $4.493$　(3) $491$ Hz"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 数値で解いた．"
+   }
+  ],
+  "idea": {
+   "tex": "球の固有振動は超越方程式で決まる．原題の解を境界値問題に使った．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 4.493\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "球面波",
+   "共鳴",
+   "超越方程式"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-043",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 1,
+  "minutes": 25,
+  "theme": "交通流 f = u(1−u) の衝撃波の速さ 1 − u_L − u_R（渋滞の後端は逆向きに進む）と，バーガース方程式の衝撃波の発生時刻",
+  "topic": "交通流 f = u(1−u) の衝撃波の速さ 1 − u_L − u_R（渋滞の後端は逆向きに進む）と，バーガース方程式の衝撃波の発生時刻",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 交通流の模型 $u_t+[u(1-u)]_x=0$（$u$ は密度）の不連続の速さを求めよ．\n\\item $u_L=0.2$，$u_R=0.9$ のとき，渋滞の後端がどちらへ進むか．\n\\item $u_t+uu_x=0$，$u_0=e^{-x^2}$ で不連続ができる時刻を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $S=1-u_L-u_R$　(2) $S=-0.1$，後ろ向き　(3) $t^*=\\frac1{\\max(-u_0')}=\\frac{e^{1/2}}{\\sqrt2}=1.17$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) 特性曲線が交わる最初の時刻，$-u_0'$ の最大は $x=1/\\sqrt2$．"
+   }
+  ],
+  "idea": {
+   "tex": "渋滞の後端は車の向きと逆に動く．原題の一般の条件を交通流に当てはめた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ランキン＝ユゴニオ条件",
+   "交通流",
+   "特性曲線"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-044",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 1,
+  "minutes": 20,
+  "theme": "圧縮性による揚力の変化：亜音速 M = 0.7 で 1/√(1−M²) = 1.40 倍，超音速 M = 1.5 の平板は C_L = 4α/√(M²−1) = 3.58α",
+  "topic": "圧縮性による揚力の変化：亜音速 M = 0.7 で 1/√(1−M²) = 1.40 倍，超音速 M = 1.5 の平板は C_L = 4α/√(M²−1) = 3.58α",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 亜音速の揚力が $\\frac{L_0}{\\sqrt{1-M^2}}$ であることを使い，$M=0.7$ の揚力は非圧縮の何倍か．\n\\item 超音速の平板の揚力係数 $\\frac{4\\alpha}{\\sqrt{M^2-1}}$ を使い，$M=1.5$ と非圧縮の $2\\pi\\alpha$ を比べよ．\n\\item $M\\to1$ でどちらも発散する理由と，実際はどうなるか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.40$ 倍　(2) $3.58\\alpha$ で非圧縮の $0.57$ 倍　(3) 線形理論が破れる（遷音速では非線形の効果と衝撃波が効く）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $\\sqrt{1.5^2-1}=1.118$．"
+   }
+  ],
+  "idea": {
+   "tex": "音速の前後で揚力の振る舞いが変わる．原題の亜音速に超音速を加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "プラントル＝グラウエルト則",
+   "アッカレの理論",
+   "揚力"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-045",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 1,
+  "minutes": 25,
+  "theme": "脈動する球の放射電力 2πρca²U²(ka)²/(1+(ka)²)：半径 10 cm，100 Hz，速度振幅 0.1 m/s で 8.4 mW（低音は効率が悪い）",
+  "topic": "脈動する球の放射電力 2πρca²U²(ka)²/(1+(ka)²)：半径 10 cm，100 Hz，速度振幅 0.1 m/s で 8.4 mW（低音は効率が悪い）",
+  "statement": {
+   "tex": "半径 $a$ の球の表面が速度振幅 $U$，角振動数 $\\omega$ で膨張収縮する．\n\\begin{enumerate}\n\\item 放射電力が $\\frac{2\\pi\\rho ca^2U^2(ka)^2}{1+(ka)^2}$ であることを使い，$ka\\ll1$ と $ka\\gg1$ の振る舞いを述べよ．\n\\item $a=0.1$ m，$f=100$ Hz，$U=0.1$ m/s の値を求めよ．\n\\item スピーカーを箱に入れる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\propto(ka)^2$ と，平面波の値 $\\frac12\\rho cU^2\\cdot4\\pi a^2$　(2) $ka=0.18$，$8.4$ mW　(3) 裏の逆位相の音が回り込んで打ち消し，双極子になるのを防ぐ"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $c=343$ m/s，$\\rho=1.2$ kg/m$^3$．"
+   }
+  ],
+  "idea": {
+   "tex": "小さい音源は低い音を出しにくい．原題の放射を効率の観点で考えさせた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "音の放射",
+   "脈動球",
+   "放射効率"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-046",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 1,
+  "minutes": 20,
+  "theme": "超音速の平板翼（アッカレの理論）：M = 2，迎え角 5° で C_L = 0.20，造波抵抗 C_D = 0.018",
+  "topic": "超音速の平板翼（アッカレの理論）：M = 2，迎え角 5° で C_L = 0.20，造波抵抗 C_D = 0.018",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 超音速の薄翼で表面の圧力係数が $C_p=\\pm\\frac{2\\theta}{\\sqrt{M^2-1}}$（$\\theta$ は流れの曲がり）であることを，特性曲線から説明せよ．\n\\item 迎え角 $\\alpha$ の平板の $C_L$ と $C_D$ を求めよ．\n\\item $M=2$，$\\alpha=5^\\circ$ の値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 乱れはマッハ線に沿って運ばれ，表面の傾きで局所の圧力が決まる　(2) $C_L=\\frac{4\\alpha}{\\sqrt{M^2-1}}$，$C_D=\\frac{4\\alpha^2}{\\sqrt{M^2-1}}$　(3) $0.20$，$0.018$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 上下の圧力差 $\\frac{4\\alpha}{\\sqrt{M^2-1}}$ が平板に垂直にはたらく．"
+   }
+  ],
+  "idea": {
+   "tex": "超音速では非粘性でも抵抗がある．原題の流線の性質から力を求めさせた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $C_L$：4α/sqrt(M^2-1) ; $C_D$：4α^2/sqrt(M^2-1)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "超音速流",
+   "造波抵抗",
+   "特性曲線"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-047",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 1,
+  "minutes": 25,
+  "theme": "M₁ = 2 の垂直衝撃波（γ = 1.4）：密度 2.67 倍，圧力 4.5 倍，温度 1.69 倍，M₂ = 0.577，エントロピー増加 Δs/c_v = 0.131",
+  "topic": "M₁ = 2 の垂直衝撃波（γ = 1.4）：密度 2.67 倍，圧力 4.5 倍，温度 1.69 倍，M₂ = 0.577，エントロピー増加 Δs/c_v = 0.131",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $M_1=2$，$\\gamma=1.4$ の衝撃波の前後の密度比，圧力比，温度比，$M_2$ を求めよ．\n\\item エントロピーの増加 $\\frac{\\Delta s}{c_v}=\\ln\\left[\\frac{p_2}{p_1}\\left(\\frac{\\rho_1}{\\rho_2}\\right)^\\gamma\\right]$ を求めよ．\n\\item 弱い衝撃波で $\\Delta s\\propto(M_1^2-1)^3$ となることの意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2.67$，$4.5$，$1.69$，$0.577$　(2) $0.131$　(3) 弱い衝撃波はほぼ等エントロピーで，$M_1<1$ の膨張衝撃波はエントロピーを減らすので起こらない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 原題の関係式に代入．"
+   }
+  ],
+  "idea": {
+   "tex": "衝撃波ではエントロピーが増える．原題の関係式に数値とエントロピーを加えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 0.131\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "垂直衝撃波",
+   "ランキン＝ユゴニオ",
+   "エントロピー"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-048",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 1,
+  "minutes": 20,
+  "theme": "同じ方程式でも保存量の選び方で衝撃波の速さが変わる：u, u², u³ を保存すると S = u_L/2, 2u_L/3, 3u_L/4",
+  "topic": "同じ方程式でも保存量の選び方で衝撃波の速さが変わる：u, u², u³ を保存すると S = u_L/2, 2u_L/3, 3u_L/4",
+  "statement": {
+   "tex": "$u_t+uu_x=0$，$u(x,0)=u_L$（$x<0$），$0$（$x>0$）とする．\n\\begin{enumerate}\n\\item $(u^n)_t+\\frac n{n+1}(u^{n+1})_x=0$ を示せ．\n\\item 保存量を $u^n$ としたときの衝撃波の速さを求めよ．\n\\item $n=1,2,3$ の値を比べ，正しい保存則の選び方について述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $nu^{n-1}$ を掛ける　(2) $S_n=\\frac n{n+1}u_L$　(3) $\\frac{u_L}2$，$\\frac{2u_L}3$，$\\frac{3u_L}4$．物理的に保存する量（質量や運動量）を使う"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $S=\\frac{[f]}{[u^n]}=\\frac{\\frac n{n+1}u_L^{n+1}}{u_L^n}$．"
+   }
+  ],
+  "idea": {
+   "tex": "なめらかな解では同じでも，不連続では違う．原題の2通りを一般の $n$ にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "弱解",
+   "保存形",
+   "衝撃波の速さ"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-049",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 1,
+  "minutes": 25,
+  "theme": "ピストンが 200 m/s で押す衝撃波：速さ 481 m/s（M₁ = 1.41），圧力比 2.16",
+  "topic": "ピストンが 200 m/s で押す衝撃波：速さ 481 m/s（M₁ = 1.41），圧力比 2.16",
+  "statement": {
+   "tex": "静止した理想気体（音速 $c_1$，$\\gamma$）をピストンが一定の速さ $U$ で押す．\n\\begin{enumerate}\n\\item 衝撃波の速さ $S$ が $S=\\frac{\\gamma+1}4U+\\sqrt{\\left(\\frac{\\gamma+1}4U\\right)^2+c_1^2}$ であることを示せ．\n\\item $U=200$ m/s，$c_1=340$ m/s，$\\gamma=1.4$ の $S$，$M_1$，圧力比を求めよ．\n\\item $U\\ll c_1$ でどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 衝撃波とともに動く系で密度比の式と $u_1-u_2=U$ を使う　(2) $481$ m/s，$1.41$，$2.16$　(3) $S\\to c_1+\\frac{\\gamma+1}4U$（音波）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\frac{U}{S}=1-\\frac{\\rho_1}{\\rho_2}=\\frac{2(M_1^2-1)}{(\\gamma+1)M_1^2}$．"
+   }
+  ],
+  "idea": {
+   "tex": "押す速さから衝撃波の強さが決まる．原題の流れを数値で解いた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "衝撃波",
+   "ピストン問題",
+   "ランキン＝ユゴニオ"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-050",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 1,
+  "minutes": 20,
+  "theme": "信号が青になったときの渋滞の解消（交通流の希薄波）：信号の位置の密度は 1/2 で流量は最大 1/4",
+  "topic": "信号が青になったときの渋滞の解消（交通流の希薄波）：信号の位置の密度は 1/2 で流量は最大 1/4",
+  "statement": {
+   "tex": "$u_t+[u(1-u)]_x=0$ で，$u=1$（$x<0$，満杯の渋滞），$u=0$（$x>0$）から始める．\n\\begin{enumerate}\n\\item 特性速度を求め，衝撃波ができるか判定せよ．\n\\item 希薄波の解を求めよ．\n\\item 信号の位置 $x=0$ の密度と流量を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $a=1-2u$，左が $-1$，右が $1$ で広がるので衝撃波はできない　(2) $u=\\frac12\\left(1-\\frac xt\\right)$（$|x|<t$）　(3) $\\frac12$，$\\frac14$（最大の流量）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $1-2u=x/t$．"
+   }
+  ],
+  "idea": {
+   "tex": "渋滞は希薄波として解ける．原題のバーガース方程式を交通流にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $u$：(1/2)(1-x/t)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "希薄波",
+   "交通流",
+   "リーマン問題"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-051",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 1,
+  "minutes": 20,
+  "theme": "ランダウ方程式 dA/dt = σA − lA³：飽和振幅 √(σ/l) と，初期の振幅 A₀ から 90% に達する時間",
+  "topic": "ランダウ方程式 dA/dt = σA − lA³：飽和振幅 √(σ/l) と，初期の振幅 A₀ から 90% に達する時間",
+  "statement": {
+   "tex": "不安定な撹乱の振幅が $\\dot A=\\sigma A-lA^3$（$\\sigma,l>0$）にしたがう．\n\\begin{enumerate}\n\\item $X=A^{-2}$ とおいて解を求めよ．\n\\item 飽和振幅を求めよ．\n\\item $A_0=10^{-3}A_\\infty$ から $0.9A_\\infty$ になる時間を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $A^2=\\frac{A_\\infty^2}{1+\\left(\\frac{A_\\infty^2}{A_0^2}-1\\right)e^{-2\\sigma t}}$　(2) $A_\\infty=\\sqrt{\\sigma/l}$　(3) $\\frac1{2\\sigma}\\ln\\frac{(10^6-1)\\times0.81}{0.19}=7.6/\\sigma$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dot X=-2\\sigma X+2l$．"
+   }
+  ],
+  "idea": {
+   "tex": "非線形項で成長が止まる．原題の $x^2$ の方程式を3次の振幅方程式にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ランダウ方程式",
+   "弱非線形",
+   "飽和"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-052",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 1,
+  "minutes": 20,
+  "theme": "斜めのケルヴィン＝ヘルムホルツ撹乱：成長率は ½kU|cosφ| で，流れに平行な波が最も不安定",
+  "topic": "斜めのケルヴィン＝ヘルムホルツ撹乱：成長率は ½kU|cosφ| で，流れに平行な波が最も不安定",
+  "statement": {
+   "tex": "密度が等しく，表面張力のない界面の上下が $\\mp U/2$ で動く．波数ベクトル $(k\\cos\\varphi,k\\sin\\varphi)$ の撹乱を考える．\n\\begin{enumerate}\n\\item 成長率を求めよ．\n\\item どの向きの撹乱が最も速く成長するか．\n\\item 表面張力 $T$ を入れたとき，$\\varphi$ のときの安定な波数の範囲を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac12kU|\\cos\\varphi|$　(2) 流れに平行（$\\varphi=0$）　(3) $k>\\frac{\\rho U^2\\cos^2\\varphi}{2T}$ で安定"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 流れの効果は $\\boldsymbol k\\cdot\\boldsymbol U=kU\\cos\\varphi$ だけに入る．"
+   }
+  ],
+  "idea": {
+   "tex": "流れの向きの成分だけが不安定を起こす．原題の $z$ 方向の撹乱を斜めの撹乱にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ケルヴィン＝ヘルムホルツ不安定性",
+   "3次元撹乱",
+   "成長率"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-053",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 1,
+  "minutes": 20,
+  "theme": "浮力振動数（ブラント＝ヴァイサラ振動数）：海の躍層で N = 0.014 s⁻¹（周期 7.5 分），大気で N = 0.010 s⁻¹（周期 11 分）",
+  "topic": "浮力振動数（ブラント＝ヴァイサラ振動数）：海の躍層で N = 0.014 s⁻¹（周期 7.5 分），大気で N = 0.010 s⁻¹（周期 11 分）",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 例題の式から，鉛直に変位した粒子の振動数が $N^2=-\\frac g{\\rho_0}\\frac{d\\rho_B}{dy}$ であることを示せ．\n\\item 海の躍層（$100$ m で密度が $2$ kg/m$^3$ 増える）の周期を求めよ．\n\\item 大気では $N^2=\\frac g\\theta\\frac{d\\theta}{dz}$（$\\theta$ は温位）である．$\\theta=300$ K，$3$ K/km での周期を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\rho_0\\ddot\\zeta=g\\frac{d\\rho_B}{dy}\\zeta$　(2) $N=0.014$ s$^{-1}$，$7.5$ 分　(3) $N=0.0099$ s$^{-1}$，$11$ 分"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $N^2<0$ なら不安定．"
+   }
+  ],
+  "idea": {
+   "tex": "成層は固有の振動数をもつ．原題の安定条件を具体的な振動の周期にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "成層流体",
+   "浮力振動数",
+   "内部波"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false
@@ -408,6 +2002,460 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-054",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ピストン駆動衝撃波と弱い衝撃波のエントロピー",
+  "topic": "ピストン駆動衝撃波と弱い衝撃波のエントロピー",
+  "statement": {
+   "tex": "比熱比 $\\gamma$，音速 $c_1$ の静止した完全気体が一様な管の中にあり，$t=0$ からピストンが一定速度 $V$ で気体に押し込まれる．ピストンの前方には一定速度 $U_s$ で進む衝撃波ができる．衝撃波の静止系での関係式（$M=U_s/c_1$）\n\\[ \\frac{\\rho_2}{\\rho_1}=\\frac{(\\gamma+1)M^2}{(\\gamma-1)M^2+2},\\qquad\\frac{[s]}{c_v}=\\ln P-\\gamma\\ln\\frac{(\\gamma+1)P+(\\gamma-1)}{(\\gamma-1)P+(\\gamma+1)} \\]\n（$P=p_2/p_1$）は用いてよい．\n\\begin{enumerate}\n\\item 衝撃波後方の気体の実験室系での速度が $\\dfrac{2c_1}{\\gamma+1}\\left(M-\\dfrac1M\\right)$ であることを示し，$U_s$ を $V,c_1,\\gamma$ で表せ．\n\\item $V\\gg c_1$ と $V\\ll c_1$ の極限で $U_s$ を求めよ．\n\\item 弱い衝撃波 $P=1+\\epsilon$（$0<\\epsilon\\ll1$）でのエントロピー変化の最低次を求めよ．$V\\ll c_1$ のとき $[s]/c_v$ を $V/c_1$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $U_s=\\dfrac{(\\gamma+1)V+\\sqrt{(\\gamma+1)^2V^2+16c_1^2}}{4}$．　(2) $V\\gg c_1$：$U_s\\simeq\\frac{\\gamma+1}{2}V$；$V\\ll c_1$：$U_s\\simeq c_1+\\frac{\\gamma+1}{4}V$．　(3) $\\dfrac{[s]}{c_v}\\simeq\\dfrac{\\gamma^2-1}{12\\gamma^2}\\epsilon^3\\simeq\\dfrac{\\gamma(\\gamma^2-1)}{12}\\left(\\dfrac{V}{c_1}\\right)^3$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 衝撃波静止系では前方の気体が速さ $U_s$ で流入し，後方では $U_s\\rho_1/\\rho_2$ で流出する．実験室系の後方速度は\n\\[ u_2=U_s\\left(1-\\frac{\\rho_1}{\\rho_2}\\right)=Mc_1\\frac{(\\gamma+1)M^2-(\\gamma-1)M^2-2}{(\\gamma+1)M^2}=\\frac{2c_1}{\\gamma+1}\\left(M-\\frac1M\\right). \\]\nピストンと接する気体の速度は $V$ なので $u_2=V$：$M^2-\\frac{(\\gamma+1)V}{2c_1}M-1=0$，正の根\n$M=\\frac{(\\gamma+1)V+\\sqrt{(\\gamma+1)^2V^2+16c_1^2}}{4c_1}$，$U_s=Mc_1$．\n(2) $V\\gg c_1$：$\\sqrt{\\cdots}\\simeq(\\gamma+1)V$ で $U_s\\simeq\\frac{\\gamma+1}{2}V$（$\\gamma=5/3$ で $\\frac43V$；衝撃波後方は密度4倍で速度 $V$）．$V\\ll c_1$：$\\sqrt{\\cdots}\\simeq4c_1$ で $U_s\\simeq c_1+\\frac{\\gamma+1}{4}V$．\n(3) $\\ln P=\\epsilon-\\epsilon^2/2+\\epsilon^3/3$，第2項も展開して整理すると1次・2次の項は打ち消し合い\n\\[ \\frac{[s]}{c_v}=\\frac{(\\gamma-1)(\\gamma+1)}{12\\gamma^2}\\epsilon^3+O(\\epsilon^4). \\]\n$P=\\frac{2\\gamma M^2-(\\gamma-1)}{\\gamma+1}$ より $M\\simeq1$ で $\\epsilon\\simeq\\frac{4\\gamma}{\\gamma+1}(M-1)$，(2) から $M-1\\simeq\\frac{\\gamma+1}{4}\\frac{V}{c_1}$ なので $\\epsilon\\simeq\\gamma V/c_1$（音波の $\\delta p=\\rho c V$ と同じ）．よって $[s]/c_v\\simeq\\frac{\\gamma(\\gamma^2-1)}{12}(V/c_1)^3$．エントロピー生成は振幅の3乗で，弱い衝撃波はほぼ断熱的．"
+   }
+  ],
+  "idea": {
+   "tex": "ピストン速度＝衝撃波後方の流速という条件から衝撃波の速さが閉じた形で決まる．弱い衝撃波のエントロピー増加は強さの3乗．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ランキン・ユゴニオ",
+   "衝撃波",
+   "ピストン問題",
+   "エントロピー",
+   "弱い衝撃波"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-055",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 2,
+  "minutes": 25,
+  "theme": "d次元爆発波と雷の衝撃波",
+  "topic": "d次元爆発波と雷の衝撃波",
+  "statement": {
+   "tex": "一様密度 $\\rho$ の気体中で，$d$ 次元的な爆発（$d=1$：平面上に面積あたりエネルギー，$d=2$：直線上に長さあたりエネルギー，$d=3$：点にエネルギー）が起こる．放出エネルギーを $E_d$（$d=2$ では単位長さあたり $\\varepsilon$）とし，強い衝撃波の自己相似解を考える．\n\\begin{enumerate}\n\\item 次元解析で衝撃波半径 $R(t)$ の時間べきを $d$ の関数として求めよ．\n\\item 落雷を，長さあたり $\\varepsilon=1\\times10^5\\ \\mathrm{J\\,m^{-1}}$ の円筒爆発（$d=2$）とみなす．空気の密度 $\\rho=1.2\\ \\mathrm{kg\\,m^{-3}}$ として，無次元定数を1とおき，$t=1\\ \\mathrm{ms}$ での衝撃波半径を見積もれ．\n\\item 衝撃波の動圧 $\\rho\\dot R^2$ が大気圧 $P_0=1.013\\times10^5\\ \\mathrm{Pa}$ まで下がると強い衝撃波の近似は破れる．このときの半径 $R_w$ を $\\varepsilon,P_0$ で表し，数値を求めよ．これは雷鳴の音源の太さについて何を示唆するか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R\\propto(E_dt^2/\\rho)^{1/(d+2)}$，すなわち $R\\propto t^{2/(d+2)}$（$d=1,2,3$ で $t^{2/3},t^{1/2},t^{2/5}$）．\n(2) $R\\approx0.54\\ \\mathrm{m}$．\n(3) $R_w=\\tfrac12\\sqrt{\\varepsilon/P_0}\\approx0.5\\ \\mathrm{m}$（到達時刻 $\\approx0.9\\ \\mathrm{ms}$）．強い衝撃波の領域は半径1 m 程度に限られ，その外側では音波（雷鳴）として伝わる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $E_d$ の次元は $\\mathrm{J\\,m^{-(3-d)}}=\\mathrm{kg\\,m^{d-1}s^{-2}}$．$E_d/\\rho$ の次元は $\\mathrm{m^{d+2}s^{-2}}$．よって $R=\\xi_d(E_dt^2/\\rho)^{1/(d+2)}$．\n(2) $d=2$：$R=(\\varepsilon/\\rho)^{1/4}t^{1/2}=(8.33\\times10^4)^{1/4}\\times(10^{-3})^{1/2}=17.0\\times0.0316=0.54\\ \\mathrm{m}$．\n(3) $R=(\\varepsilon/\\rho)^{1/4}t^{1/2}$ より $t=R^2/\\sqrt{\\varepsilon/\\rho}$，$\\dot R=R/(2t)=\\sqrt{\\varepsilon/\\rho}/(2R)$．\n$\\rho\\dot R^2=\\varepsilon/(4R^2)=P_0$ より $R_w=\\tfrac12\\sqrt{\\varepsilon/P_0}=\\tfrac12\\sqrt{10^5/1.013\\times10^5}=0.50\\ \\mathrm{m}$．\nこのとき $t_w=R_w^2/\\sqrt{\\varepsilon/\\rho}=0.247/288.7=8.5\\times10^{-4}\\ \\mathrm{s}$．$R_w$ は $\\rho$ に依らず，エネルギー密度と大気圧の比だけで決まる．強い衝撃波は放電路のまわり約 1 m 以内でしか続かず，その外では弱い衝撃波・音波に移行する．"
+   }
+  ],
+  "idea": {
+   "tex": "爆発波の膨張則を空間次元 d の関数として統一的に導き，円筒爆発を雷に当てはめて，強い衝撃波が終わる半径 √(ε/P0)/2 が密度に依らないことを導く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "爆発波",
+   "次元解析",
+   "円筒衝撃波",
+   "雷",
+   "自己相似"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-056",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 2,
+  "minutes": 25,
+  "theme": "浅い水の表面張力波：c² ≈ gh[1 + (T/(ρgh²) − 1/3)k²h²]，分散の符号は深さ 4.7 mm（ボンド数 1/3）で変わる",
+  "topic": "浅い水の表面張力波：c² ≈ gh[1 + (T/(ρgh²) − 1/3)k²h²]，分散の符号は深さ 4.7 mm（ボンド数 1/3）で変わる",
+  "statement": {
+   "tex": "$\\omega^2=\\left(gk+\\frac T\\rho k^3\\right)\\tanh kh$ を考える．\n\\begin{enumerate}\n\\item $kh\\ll1$ で $c^2$ を $k^2$ の項まで展開せよ．\n\\item 長い波の分散が正常（波長が短いほど遅い）か異常かを決める条件を求めよ．\n\\item 水（$T=0.072$ N/m）でその境の深さを求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $gh+\\left(\\frac{Th}\\rho-\\frac{gh^3}3\\right)k^2$　(2) ボンド数 $\\frac T{\\rho gh^2}<\\frac13$ で短い波ほど遅い　(3) $\\sqrt{3T/(\\rho g)}=4.7$ mm"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) SymPy で展開した．"
+   }
+  ],
+  "idea": {
+   "tex": "浅い薄膜では孤立波の形が変わる．原題の分散関係を長波の展開に使った．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) gh+(Th/ρ-gh^3/3)k^2\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "表面張力波",
+   "分散",
+   "ボンド数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-057",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 2,
+  "minutes": 30,
+  "theme": "深水の波束の広がり：envelope の幅が 2 倍になる時間 √3/(2α|ω″|)，λ = 10 m，α = 10⁻³ m⁻² で 9 分",
+  "topic": "深水の波束の広がり：envelope の幅が 2 倍になる時間 √3/(2α|ω″|)，λ = 10 m，α = 10⁻³ m⁻² で 9 分",
+  "statement": {
+   "tex": "$\\zeta(x,0)=Ae^{-\\alpha x^2}\\cos kx$ の深水波の包絡線は $\\partial_tA+c_g\\partial_xA=\\frac{i\\omega''}2\\partial_x^2A$ に従う．\n\\begin{enumerate}\n\\item ガウス型の解 $\\frac{e^{-\\alpha(x-c_gt)^2/(1+2i\\alpha\\omega''t)}}{\\sqrt{1+2i\\alpha\\omega''t}}$ を確かめよ．\n\\item 包絡線の幅が $2$ 倍になる時間を求めよ．\n\\item $\\lambda=10$ m，$\\alpha=1.0\\times10^{-3}$ m$^{-2}$ の値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 代入　(2) 幅 $\\propto\\sqrt{1+(2\\alpha\\omega''t)^2}$ が $2$ 倍になる $t=\\frac{\\sqrt3}{2\\alpha|\\omega''|}$　(3) $\\omega''=-\\frac{\\sqrt g}4k^{-3/2}=-1.57$ m$^2$/s，$551$ s"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 実部 $\\frac{\\alpha}{1+(2\\alpha\\omega''t)^2}$ が幅を決める．"
+   }
+  ],
+  "idea": {
+   "tex": "群速度で進みながら包絡線は広がる．原題の解析を数値の見積もりにした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "波束",
+   "分散",
+   "群速度"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-058",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 2,
+  "minutes": 25,
+  "theme": "圧縮された領域の広がり：1次元の層は半分ずつ左右に進むが，3次元の球は ρ̃(r−ct)/(2r) の N 波になり負の部分が現れる",
+  "topic": "圧縮された領域の広がり：1次元の層は半分ずつ左右に進むが，3次元の球は ρ̃(r−ct)/(2r) の N 波になり負の部分が現れる",
+  "statement": {
+   "tex": "はじめ静止した空気で，$|x|<a$（1次元）または $r<a$（3次元）の密度だけが $\\tilde\\rho$ 高い．\n\\begin{enumerate}\n\\item 1次元のときの解を求めよ．\n\\item 3次元で $r>a$ の点の密度変化が $\\frac{\\tilde\\rho(r-ct)}{2r}$（$|r-ct|<a$）であることを示せ．\n\\item 3次元で密度が正の時間と負の時間を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 高さ $\\tilde\\rho/2$ の層が $\\pm c$ で進む　(2) $r\\rho'$ の1次元の解を $r\\rho'$ が奇関数になるよう延長　(3) $ct<r$ の前半で正，$ct>r$ の後半で負（N 波）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $r\\rho'(r,0)=r\\tilde\\rho$ の奇延長をダランベールの解で進める．"
+   }
+  ],
+  "idea": {
+   "tex": "3次元の音には膨張の後に必ず希薄が来る．原題の球に1次元を比べた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "初期値問題",
+   "N波",
+   "球面波"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-059",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 2,
+  "minutes": 25,
+  "theme": "リーマン不変量 u ± 2c/(γ−1)：ピストンを引く速さが 2c₀/(γ−1)（空気で 5c₀）を超えると気体が離れる",
+  "topic": "リーマン不変量 u ± 2c/(γ−1)：ピストンを引く速さが 2c₀/(γ−1)（空気で 5c₀）を超えると気体が離れる",
+  "statement": {
+   "tex": "等エントロピーの理想気体の1次元流を考える．\n\\begin{enumerate}\n\\item $u\\pm\\frac{2c}{\\gamma-1}$ が特性曲線 $\\frac{dx}{dt}=u\\pm c$ に沿って保存することを示せ．\n\\item 静止した気体（音速 $c_0$）からピストンを速さ $V$ で引くとき，ピストンに接する気体の音速を求めよ．\n\\item 気体がピストンについて来られなくなる $V$ を求め，空気（$\\gamma=1.4$）の値を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 方程式を特性の方向に組み合わせる　(2) $c_0-\\frac{\\gamma-1}2V$　(3) $\\frac{2c_0}{\\gamma-1}=5c_0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 静止した領域から来る負の特性に沿って $u-\\frac{2c}{\\gamma-1}=-\\frac{2c_0}{\\gamma-1}$．"
+   }
+  ],
+  "idea": {
+   "tex": "希薄波には速さの上限がある．原題の固有値の計算を不変量の応用に進めた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "リーマン不変量",
+   "特性曲線",
+   "希薄波"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-060",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 2,
+  "minutes": 25,
+  "theme": "風による水面波の発生：表面張力があるとケルヴィン＝ヘルムホルツ不安定の最小風速 6.7 m/s，波長 1.7 cm",
+  "topic": "風による水面波の発生：表面張力があるとケルヴィン＝ヘルムホルツ不安定の最小風速 6.7 m/s，波長 1.7 cm",
+  "statement": {
+   "tex": "例題の結果 $\\frac{\\rho_1\\rho_2U^2}{\\rho_1+\\rho_2}>(\\rho_2-\\rho_1)\\frac gk+kT$ で不安定である．\n\\begin{enumerate}\n\\item 右辺を最小にする $k$ と，最小の $U$ を求めよ．\n\\item 空気（$1.2$ kg/m$^3$）と水（$998.8$ kg/m$^3$，$T=0.072$ N/m）での値を求めよ．\n\\item 実際の風波は $1$ m/s 程度の風で生じる．差の原因を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $k=\\sqrt{\\frac{(\\rho_2-\\rho_1)g}T}$，$U^2=\\frac{2(\\rho_1+\\rho_2)}{\\rho_1\\rho_2}\\sqrt{(\\rho_2-\\rho_1)gT}$　(2) $6.7$ m/s，波長 $1.7$ cm　(3) 風の速度分布（シア層）や乱れの圧力変動による"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 相加相乗平均．"
+   }
+  ],
+  "idea": {
+   "tex": "重力と表面張力が短い波と長い波を安定にする．原題の安定条件を具体的な臨界値にした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ケルヴィン＝ヘルムホルツ不安定性",
+   "表面張力",
+   "臨界風速"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-061",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 2,
+  "minutes": 25,
+  "theme": "フィヨルトフトの条件：tanh 型シア層は不安定の可能性があり，sin y（0 < y < π）と放物線は非粘性で安定",
+  "topic": "フィヨルトフトの条件：tanh 型シア層は不安定の可能性があり，sin y（0 < y < π）と放物線は非粘性で安定",
+  "statement": {
+   "tex": "レイリーの定理を強めたフィヨルトフトの定理は，変曲点の流速を $U_s$ として，$U''(U-U_s)<0$ となる点が存在することが不安定の必要条件であるとする．\n\\begin{enumerate}\n\\item レイリー方程式から $\\int\\frac{U''(U-U_s)}{|U-c|^2}|\\phi|^2dy<0$ を導け．\n\\item $U=\\tanh y$，$U=\\sin y$（$0<y<\\pi$），$U=1-y^2$（$-1<y<1$）を判定せよ．\n\\item 平面ポアズイユ流が実際に不安定になる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 実部の式に，虚部の式から $(c_r-U_s)\\int\\frac{U''|\\phi|^2}{|U-c|^2}=0$ を加える　(2) $\\tanh y$：$U''U=-2\\tanh^2y\\,\\mathrm{sech}^2y<0$ で不安定の可能性；$\\sin y$，$1-y^2$：変曲点がなく安定　(3) 粘性による不安定（トルミーン＝シュリヒティング波）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\int\\frac{U''}{|U-c|^2}|\\phi|^2=0$ を使う．"
+   }
+  ],
+  "idea": {
+   "tex": "変曲点の位置まで含めた条件にする．原題のレイリーの定理を強めた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "レイリーの変曲点定理",
+   "フィヨルトフトの定理",
+   "非粘性安定性"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-062",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 2,
+  "minutes": 30,
+  "theme": "ハワードの半円定理：不安定な固有値 c は中心 (Umax+Umin)/2，半径 (Umax−Umin)/2 の半円の中にある",
+  "topic": "ハワードの半円定理：不安定な固有値 c は中心 (Umax+Umin)/2，半径 (Umax−Umin)/2 の半円の中にある",
+  "statement": {
+   "tex": "レイリー方程式の固有値 $c=c_r+ic_i$（$c_i>0$）を考える．\n\\begin{enumerate}\n\\item $\\phi=(U-c)g$ とおき，$\\int(U-c)^2(|g'|^2+k^2|g|^2)dy=0$ を示せ．\n\\item 実部と虚部から $\\left(c_r-\\frac{U_{\\max}+U_{\\min}}2\\right)^2+c_i^2\\le\\left(\\frac{U_{\\max}-U_{\\min}}2\\right)^2$ を導け．\n\\item 成長率 $kc_i$ の上限を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) レイリー方程式に代入して部分積分　(2) $\\int(U-U_{\\min})(U-U_{\\max})Q\\le0$（$Q=|g'|^2+k^2|g|^2$）を使う　(3) $\\frac12k(U_{\\max}-U_{\\min})$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 虚部から $\\int(U-c_r)Q=0$，実部から $\\int[(U-c_r)^2-c_i^2]Q=0$．"
+   }
+  ],
+  "idea": {
+   "tex": "固有値の存在範囲を円で囲む．原題の共役の性質を半円定理に強めた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ハワードの半円定理",
+   "レイリー方程式",
+   "成長率の上限"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false
@@ -833,6 +2881,108 @@
   }
  },
  {
+  "id": "CM-07-063",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 3,
+  "minutes": 35,
+  "theme": "ランキン・ユゴニオ関係とエントロピー跳び",
+  "topic": "ランキン・ユゴニオ関係とエントロピー跳び",
+  "statement": {
+   "tex": "比熱比 $\\gamma$ の理想気体中を進む平面衝撃波を，衝撃波静止系で考える．上流（1）から下流（2）へ質量・運動量・エネルギー流束が保存する：\n\\[ \\rho_1v_1=\\rho_2v_2,\\quad P_1+\\rho_1v_1^2=P_2+\\rho_2v_2^2,\\quad \\tfrac12v_1^2+\\tfrac{\\gamma}{\\gamma-1}\\tfrac{P_1}{\\rho_1}=\\tfrac12v_2^2+\\tfrac{\\gamma}{\\gamma-1}\\tfrac{P_2}{\\rho_2}. \\]\n上流マッハ数を $\\mathcal M=v_1/c_1$（$c_1^2=\\gamma P_1/\\rho_1$）とする．\n\\begin{enumerate}\n\\item $\\rho_2/\\rho_1$ と $P_2/P_1$ を $\\gamma,\\mathcal M$ で表せ．強い衝撃波の極限で密度比の上限を求め，放射優勢気体（$\\gamma=4/3$）での値を答えよ．\n\\item 単位質量あたりのエントロピー跳び $\\Delta s=c_v\\ln\\left[\\dfrac{P_2}{P_1}\\left(\\dfrac{\\rho_1}{\\rho_2}\\right)^{\\gamma}\\right]$ を，弱い衝撃波 $\\epsilon\\equiv\\mathcal M^2-1\\ll1$ について $\\epsilon$ の最低次まで求めよ．\n\\item (2) の結果から，「弱い衝撃波はほぼ断熱的（等エントロピー）な圧縮である」と言える理由と，$\\mathcal M<1$ の「膨張衝撃波」が存在しない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{\\rho_2}{\\rho_1}=\\dfrac{(\\gamma+1)\\mathcal M^2}{(\\gamma-1)\\mathcal M^2+2}$，$\\dfrac{P_2}{P_1}=\\dfrac{2\\gamma\\mathcal M^2-(\\gamma-1)}{\\gamma+1}$．上限 $(\\gamma+1)/(\\gamma-1)$，$\\gamma=4/3$ で $7$．\n(2) $\\Delta s\\simeq c_v\\dfrac{2\\gamma(\\gamma-1)}{3(\\gamma+1)^2}\\epsilon^3$．\n(3) $\\Delta s=O(\\epsilon^3)$ に対し圧力跳びは $O(\\epsilon)$ なので，弱い衝撃波のエントロピー生成は3次の微小量．$\\mathcal M<1$ では $\\epsilon<0$ で $\\Delta s<0$ となり第二法則に反する．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $x\\equiv v_2/v_1=\\rho_1/\\rho_2$ とおく．運動量式を $\\rho_1v_1^2$ で割ると $\\dfrac{P_2}{\\rho_1v_1^2}=\\dfrac{1}{\\gamma\\mathcal M^2}+1-x$，また $\\dfrac{P_2}{\\rho_2v_1^2}=x\\left(\\dfrac{1}{\\gamma\\mathcal M^2}+1-x\\right)$．エネルギー式を $v_1^2$ で割って $2(\\gamma-1)$ を掛けると\n\\[ (\\gamma-1)+\\frac{2}{\\mathcal M^2}=(\\gamma-1)x^2+\\frac{2x}{\\mathcal M^2}+2\\gamma x-2\\gamma x^2 \\]\nすなわち $(\\gamma+1)x^2-2\\left(\\gamma+\\dfrac{1}{\\mathcal M^2}\\right)x+\\left(\\gamma-1+\\dfrac{2}{\\mathcal M^2}\\right)=0$．自明解 $x=1$ 以外の根は $x=\\dfrac{(\\gamma-1)\\mathcal M^2+2}{(\\gamma+1)\\mathcal M^2}$ で，$\\dfrac{\\rho_2}{\\rho_1}=\\dfrac1x=\\dfrac{(\\gamma+1)\\mathcal M^2}{(\\gamma-1)\\mathcal M^2+2}$．これを運動量式に戻すと\n\\[ \\frac{P_2}{P_1}=1+\\gamma\\mathcal M^2\\left(1-x\\right)=\\frac{2\\gamma\\mathcal M^2-(\\gamma-1)}{\\gamma+1}. \\]\n$\\mathcal M\\to\\infty$ で $r\\to(\\gamma+1)/(\\gamma-1)$．$\\gamma=5/3$ で4，$\\gamma=4/3$ で7．\n(2) $\\mathcal M^2=1+\\epsilon$ を代入し展開する．\n$\\ln(P_2/P_1)=\\ln\\left(1+\\tfrac{2\\gamma\\epsilon}{\\gamma+1}\\right)$，$\\ln r=\\ln(1+\\epsilon)-\\ln\\left(1+\\tfrac{(\\gamma-1)\\epsilon}{\\gamma+1}\\right)$．\n$\\ln(P_2/P_1)-\\gamma\\ln r$ を $\\epsilon^3$ まで展開すると，$\\epsilon^1$ の項：$\\tfrac{2\\gamma}{\\gamma+1}-\\gamma\\left(1-\\tfrac{\\gamma-1}{\\gamma+1}\\right)=0$，$\\epsilon^2$ の項：$-\\tfrac{2\\gamma^2}{(\\gamma+1)^2}-\\gamma\\left(-\\tfrac12+\\tfrac{(\\gamma-1)^2}{2(\\gamma+1)^2}\\right)=0$ と打ち消し，最初に残るのは\n\\[ \\frac{\\Delta s}{c_v}=\\frac{2\\gamma(\\gamma-1)}{3(\\gamma+1)^2}\\epsilon^3+O(\\epsilon^4). \\]\n(3) 圧力跳び $\\Delta P/P_1=2\\gamma\\epsilon/(\\gamma+1)$ は1次なので，$\\Delta s\\propto(\\Delta P)^3$．弱い衝撃波は音波に近く，散逸は3次でしか効かない．$\\mathcal M<1$ を仮定すると $\\epsilon<0$ で $\\Delta s<0$，孤立系でエントロピーが減るので不可能．したがって衝撃波は必ず超音速の流れを圧縮する向きにしか存在しない．"
+   }
+  ],
+  "idea": {
+   "tex": "ランキン・ユゴニオ関係を導いたうえで，エントロピー跳びが (M²−1)³ で始まることを示し，弱い衝撃波の準断熱性と膨張衝撃波の不存在を第二法則から結論する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "衝撃波",
+   "ランキン・ユゴニオ",
+   "エントロピー",
+   "マッハ数",
+   "圧縮比"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-064",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 3,
+  "minutes": 30,
+  "theme": "KdV の孤立波 u = (c/2)sech²(√c(x−ct)/2) の確認と，深さ 1 m で高さ 10 cm の孤立波の速さ 3.29 m/s，幅 3.7 m",
+  "topic": "KdV の孤立波 u = (c/2)sech²(√c(x−ct)/2) の確認と，深さ 1 m で高さ 10 cm の孤立波の速さ 3.29 m/s，幅 3.7 m",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $u=\\frac c2\\operatorname{sech}^2\\left[\\frac{\\sqrt c}2(x-ct)\\right]$ が $u_t+6uu_x+u_{xxx}=0$ を満たすことを示せ．\n\\item 高い孤立波ほど速く，細いことを述べよ．\n\\item 浅水の孤立波の速さ $\\sqrt{gh}\\left(1+\\frac a{2h}\\right)$ と幅 $\\sqrt{\\frac{4h^3}{3a}}$ を使い，$h=1$ m，$a=0.1$ m の値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 代入して $0$（SymPy で確かめた）　(2) 高さ $c/2$，幅 $\\propto c^{-1/2}$　(3) $3.29$ m/s，$3.7$ m"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\operatorname{sech}$ の微分を繰り返す．"
+   }
+  ],
+  "idea": {
+   "tex": "非線形と分散がつり合って形が保たれる．原題の導出の先にある解を確かめさせた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "KdV方程式",
+   "孤立波",
+   "非線形波"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "CM-07-012",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -983,6 +3133,111 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-065",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 4,
+  "minutes": 35,
+  "theme": "せん断波の代数的成長とレイリー不安定",
+  "topic": "せん断波の代数的成長とレイリー不安定",
+  "statement": {
+   "tex": "角速度 $\\Omega$ の回転系で，背景流 $-Sx\\,\\boldsymbol e_y$ をもつ非圧縮・非粘性流体の線形摂動をせん断波 $\\propto\\exp[i\\boldsymbol k(t)\\cdot\\boldsymbol x]$ で表す．振幅は\n\\[ \\dot v_x-2\\Omega v_y=-ik_x\\psi,\\quad \\dot v_y+(2\\Omega-S)v_x=-ik_y\\psi,\\quad \\dot v_z=-ik_z\\psi,\\quad \\boldsymbol k\\cdot\\boldsymbol v=0,\\quad \\dot k_x=Sk_y \\]\n（$k_y,k_z$ は一定，$\\psi$ は圧力摂動）に従う．$\\Omega_r^2=2\\Omega(2\\Omega-S)$ とおく．\n\\begin{enumerate}\n\\item $\\psi$ を消去して $\\dfrac{d^2}{dt^2}(k^2v_x)+\\Omega_r^2k_z^2v_x=0$ を導け．\n\\item $S=3\\Omega$（$\\Omega_r^2<0$，レイリー不安定）とする．軸対称摂動（$k_y=0$）の成長率を波数ベクトルの向きの関数として求め，その最大値を求めよ．\n\\item 同じ $S=3\\Omega$ で非軸対称摂動（$k_y\\ne0$）を考える．$t\\to\\infty$ で $v_x\\propto t^{\\gamma}$ となることを示して $\\gamma$ を求め，$v_x$ が増大するための $|k_z/k_y|$ の条件を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 導出（解説参照）．\n(2) 成長率 $\\sqrt2\\,\\Omega|k_z|/k$，最大 $\\sqrt2\\,\\Omega$（$k_x=0$）．\n(3) $\\gamma=-\\tfrac32+\\tfrac12\\sqrt{1+8k_z^2/(9k_y^2)}$．$|k_z/k_y|>3$ で増大（代数的成長のみ）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol k\\cdot\\boldsymbol v=0$ を時間微分：$\\dot k_xv_x+\\boldsymbol k\\cdot\\dot{\\boldsymbol v}=0$．運動方程式を代入して\n\\[ Sk_yv_x+k_x(2\\Omega v_y)-k_y(2\\Omega-S)v_x-ik^2\\psi=0\\ \\Rightarrow\\ ik^2\\psi=2Sk_yv_x+2\\Omega(k_xv_y-k_yv_x). \\]\n次に $k^2v_x$ を微分する．$\\frac{d}{dt}k^2=2k_xSk_y$ より\n\\[ \\frac{d}{dt}(k^2v_x)=2Sk_xk_yv_x+k^2(2\\Omega v_y)-k_x(ik^2\\psi)=2\\Omega(k_y^2+k_z^2)v_y+2\\Omega k_xk_yv_x-2Sk_xk_yv_x+2Sk_xk_yv_x. \\]\n整理して $\\frac{d}{dt}(k^2v_x)=2\\Omega[(k_y^2+k_z^2)v_y+k_xk_yv_x]$．$k_xv_x+k_yv_y+k_zv_z=0$ を使うと $(k_y^2+k_z^2)v_y+k_xk_yv_x=k_z(k_zv_y-k_yv_z)$．$k_zv_y-k_yv_z$（渦度の $x$ 成分 $\\times(-i)$）の時間微分は $\\psi$ を含まず $k_z\\dot v_y-k_y\\dot v_z=-(2\\Omega-S)k_zv_x$．したがって\n\\[ \\frac{d^2}{dt^2}(k^2v_x)=2\\Omega k_z\\cdot\\left[-(2\\Omega-S)k_zv_x\\right]=-\\Omega_r^2k_z^2v_x. \\]\n\n(2) $k_y=0$ では $\\boldsymbol k$ は一定で $\\ddot v_x=-\\Omega_r^2(k_z^2/k^2)v_x$．$S=3\\Omega$ で $\\Omega_r^2=-2\\Omega^2$ なので $v_x\\propto e^{st}$，$s=\\sqrt2\\,\\Omega|k_z|/k=\\sqrt2\\,\\Omega|\\cos\\theta|$（$\\theta$ は $\\boldsymbol k$ と $z$ 軸のなす角）．最大は $k_x=0$（純粋に鉛直な波数）で $s_{\\max}=\\sqrt2\\,\\Omega$．\n\n(3) $t\\to\\infty$ で $k^2\\simeq S^2k_y^2t^2$．$u=k^2v_x$ とおくと $\\ddot u+\\dfrac{q}{t^2}u=0$，$q=\\dfrac{\\Omega_r^2k_z^2}{S^2k_y^2}=-\\dfrac{2k_z^2}{9k_y^2}$．$u\\propto t^{s}$ を代入して $s(s-1)+q=0$，\n\\[ s=\\frac{1\\pm\\sqrt{1-4q}}{2}=\\frac{1\\pm\\sqrt{1+8k_z^2/9k_y^2}}{2}. \\]\n一般の初期条件では大きい方が支配し，$v_x=u/k^2\\propto t^{s-2}$：\n\\[ \\gamma=s-2=-\\frac32+\\frac12\\sqrt{1+\\frac{8k_z^2}{9k_y^2}}. \\]\n$\\gamma>0\\iff\\sqrt{1+8k_z^2/9k_y^2}>3\\iff k_z^2>9k_y^2$，すなわち $|k_z/k_y|>3$．レイリー不安定な流れでも，非軸対称摂動は波数が流されて $k$ が増えるため指数成長できず，十分鉛直に近い波数で代数的に成長するだけである．（例：$k_z/k_y=2$ で $\\gamma\\simeq-0.433$，$k_z/k_y=4$ で $\\gamma\\simeq+0.451$．）"
+   }
+  ],
+  "idea": {
+   "tex": "波数がせん断で流される非軸対称せん断波では k^2 ∝ t^2 となり，指標方程式から冪成長の指数が決まる．レイリー不安定でも指数成長は軸対称のみ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "せん断波",
+   "エピサイクル振動数",
+   "レイリー不安定",
+   "代数的成長",
+   "シアリングシート"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CM-07-066",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CM-84",
+  "level": 4,
+  "minutes": 35,
+  "theme": "Zピンチのソーセージ不安定と電流分布",
+  "topic": "Zピンチのソーセージ不安定と電流分布",
+  "statement": {
+   "tex": "軸方向磁場のない直線Zピンチ（半径 $a$，方位角磁場 $B(r)$，圧力 $p(r)$，$p(a)=0$）の平衡 $p'=-\\dfrac{B}{\\mu_0 r}(rB)'$ を考える．非圧縮の $m=0$（ソーセージ）摂動に対しては，ある区間で\n\\[2\\mu_0p'+\\frac{4B^2}{r}<0\\]\nとなれば不安定（その区間に局在した摂動が成長する）であることが知られている．また圧縮性（比熱比 $\\gamma$）を考慮すると，局所安定条件は Kadomtsev の条件 $-\\dfrac{d\\ln p}{d\\ln r}<\\dfrac{4\\gamma}{2+\\gamma\\beta}$（$\\beta=2\\mu_0p/B^2$）となる．\n\\begin{enumerate}\n\\item 非圧縮の不安定条件が $r\\,\\dfrac{d}{dr}\\!\\left(\\dfrac{B}{r}\\right)>0$ と同値であり，さらに「局所電流密度 $j(r)$ が半径 $r$ 内の平均電流密度 $\\bar j(r)$ を上回る」ことと同値であることを示せ．\n\\item 電流分布 $j=j_0(r/a)^n$（$n>-2$）について $r(B/r)'$ を求め，非圧縮 $m=0$ モードが不安定になる $n$ の範囲を答えよ．中立となる一様電流（$n=0$）の場合の軸上圧力を全電流 $I$ で表せ．\n\\item 一様電流の場合に Kadomtsev の条件を評価し，有限の $\\gamma$ では $0<r<a$ の全域で不安定条件が満たされることを示せ．$\\gamma=5/3$，$r=a/2$ で条件の両辺の値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2\\mu_0p'+4B^2/r=-2B\\,r(B/r)'$，$r(B/r)'=\\dfrac{\\mu_0}{2}r\\,(j-\\bar j)$ より同値（証明は解説参照）．\n(2) $r(B/r)'=\\dfrac{\\mu_0j_0n}{n+2}\\left(\\dfrac{r}{a}\\right)^n$；$n>0$（中空電流）で不安定．$p(0)=\\dfrac{\\mu_0I^2}{4\\pi^2a^2}$．\n(3) $x=r^2/a^2$ として左辺 $2x/(1-x)$，右辺 $2\\gamma x/[x+\\gamma(1-x)]$ で，左辺 $>$ 右辺 $\\Leftrightarrow x>0$．$r=a/2$ で $2/3>5/9$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 平衡式を代入：$2\\mu_0p'=-\\dfrac{2B}{r}(B+rB')$．よって\n\\[2\\mu_0p'+\\frac{4B^2}{r}=\\frac{2B^2}{r}-2BB'=-2B\\left(B'-\\frac{B}{r}\\right)=-2B\\,r\\frac{d}{dr}\\!\\left(\\frac{B}{r}\\right).\\]\n$B>0$ なら左辺 $<0\\Leftrightarrow r(B/r)'>0$．次に $B=\\mu_0I(r)/(2\\pi r)$，$I(r)=\\pi r^2\\bar j(r)$ より $B/r=\\mu_0\\bar j(r)/2$．$\\bar j$ の定義 $\\pi r^2\\bar j=\\int_0^r2\\pi r'j\\,dr'$ を微分して $2\\pi r\\bar j+\\pi r^2\\bar j'=2\\pi rj$，すなわち $r\\bar j'=2(j-\\bar j)$．ゆえに $r(B/r)'=\\frac{\\mu_0}{2}r\\bar j'=\\mu_0(j-\\bar j)$ で，不安定 $\\Leftrightarrow j>\\bar j$．\n(2) $\\bar j=\\dfrac{2}{r^2}\\int_0^rj_0(r'/a)^nr'dr'=\\dfrac{2j_0}{n+2}(r/a)^n$，$j-\\bar j=\\dfrac{n}{n+2}j_0(r/a)^n$．よって $r(B/r)'=\\dfrac{\\mu_0j_0n}{n+2}(r/a)^n$ で，$n>0$（外側ほど電流が強い中空分布）なら全域で不安定，$n<0$（尖った分布）なら安定，$n=0$ で中立．一様電流 $B=\\mu_0jr/2$ では $p'=-\\frac{\\mu_0j^2r}{2}$，$p(a)=0$ から $p=\\frac{\\mu_0j^2}{4}(a^2-r^2)$，$j=I/(\\pi a^2)$ を用いて $p(0)=\\dfrac{\\mu_0I^2}{4\\pi^2a^2}$．\n(3) 一様電流で $p\\propto a^2-r^2$，$B^2=\\mu_0^2j^2r^2/4$．$x=r^2/a^2$ とおくと\n\\[-\\frac{d\\ln p}{d\\ln r}=\\frac{2r^2}{a^2-r^2}=\\frac{2x}{1-x},\\qquad \\beta=\\frac{2(1-x)}{x},\\qquad\\frac{4\\gamma}{2+\\gamma\\beta}=\\frac{2\\gamma x}{x+\\gamma(1-x)}.\\]\n不安定条件 $\\dfrac{2x}{1-x}>\\dfrac{2\\gamma x}{x+\\gamma(1-x)}$ は $x+\\gamma(1-x)>\\gamma(1-x)$，すなわち $x>0$ と同値で，全域で成立（$\\gamma\\to\\infty$ でのみ等号となり非圧縮の中立に戻る）．$\\gamma=5/3$, $x=1/4$：左辺 $=\\frac{1/2}{3/4}=\\frac23$，右辺 $=\\dfrac{(10/3)(1/4)}{1/4+(5/3)(3/4)}=\\dfrac{5/6}{3/2}=\\dfrac59$．$2/3>5/9$ で不安定．非圧縮性という拘束を外すと摂動の自由度が増え，エネルギーをより下げられるためである．"
+   }
+  ],
+  "idea": {
+   "tex": "非圧縮ソーセージ不安定の条件は (B/r)'>0，すなわち局所電流密度が内側平均を上回る中空電流に等価で，一様電流は非圧縮では中立だが有限γでは全域不安定．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Zピンチ",
+   "ソーセージ不安定",
+   "m=0モード",
+   "Kadomtsev条件",
+   "MHD平衡",
+   "エネルギー原理"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false

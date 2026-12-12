@@ -2080,6 +2080,632 @@
   }
  },
  {
+  "id": "PP-03-066",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 2,
+  "minutes": 25,
+  "theme": "エネルギー分解能による振動の消失",
+  "topic": "エネルギー分解能による振動の消失",
+  "statement": {
+   "tex": "2世代のニュートリノ振動を考える（混合角 $\\theta$，質量2乗差 $\\Delta m^2$）．\n\\begin{enumerate}\n\\item 平面波近似で，エネルギー $E\\gg m_i$ の $\\bar\\nu_e$ が距離 $L$ 伝わった後に $\\bar\\nu_e$ として検出される確率（生き残り確率）が $P=1-\\sin^22\\theta\\,\\sin^2\\phi$，$\\phi=\\dfrac{\\Delta m^2L}{4E}$（$\\hbar=c=1$）となることを示せ．\n\\item 実際の測定では $L/E$ が平均 $\\langle L/E\\rangle$ のまわりに相対標準偏差 $\\sigma$ のガウス分布をもつ．平均の生き残り確率が\n\\[ \\langle P\\rangle=1-\\frac{\\sin^22\\theta}{2}\\left[1-e^{-2\\bar\\phi^2\\sigma^2}\\cos2\\bar\\phi\\right],\\qquad \\bar\\phi=\\frac{\\Delta m^2\\langle L/E\\rangle}{4} \\]\nとなることを示し，$\\bar\\phi\\sigma\\gg1$ の極限を述べよ．\n\\item $\\Delta m^2=7.5\\times10^{-5}\\ \\mathrm{eV^2}$，$E=4\\ \\mathrm{MeV}$ の原子炉ニュートリノで，最初に $P$ が最小となる距離 $L_0$ を km で求めよ（$\\hbar c=1.973\\times10^{-7}\\ \\mathrm{eV\\,m}$）．$\\sigma=0.10$ とすると，$n$ 番目（$n=0,1,2,\\ldots$）の極小 $\\bar\\phi=(2n+1)\\pi/2$ での振動の振幅は平面波の何倍に減るか．振幅が $1/e$ 未満に減る最初の $n$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) 証明（解説参照）．$\\bar\\phi\\sigma\\gg1$ で $\\langle P\\rangle\\to1-\\frac12\\sin^22\\theta$．\n(3) $L_0=\\dfrac{2\\pi E}{\\Delta m^2}\\approx66\\ \\mathrm{km}$．振幅は $e^{-2\\bar\\phi^2\\sigma^2}$ 倍：$n=0$ で $0.95$，$n=1$ で $0.64$，$n=2$ で $0.29$．最初に $1/e$ 未満になるのは $n=2$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $|\\nu_e\\rangle=\\cos\\theta|\\nu_1\\rangle+\\sin\\theta|\\nu_2\\rangle$．同じ $E$ で $p_i=\\sqrt{E^2-m_i^2}\\simeq E-\\frac{m_i^2}{2E}$，距離 $L$ で位相 $e^{ip_iL}$．振幅 $\\mathcal A=\\cos^2\\theta\\,e^{ip_1L}+\\sin^2\\theta\\,e^{ip_2L}$，\n\\[ P=|\\mathcal A|^2=1-2\\sin^2\\theta\\cos^2\\theta\\,[1-\\cos((p_1-p_2)L)]=1-\\sin^22\\theta\\sin^2\\frac{\\Delta m^2L}{4E}. \\]\n(2) $\\sin^2\\phi=\\frac12(1-\\cos2\\phi)$．$\\phi=\\frac{\\Delta m^2}{4}\\frac LE$ は $L/E$ に比例するのでガウス分布し，平均 $\\bar\\phi$，標準偏差 $\\bar\\phi\\sigma$．ガウス分布では $\\langle\\cos2\\phi\\rangle=\\mathrm{Re}\\,\\langle e^{2i\\phi}\\rangle=\\cos2\\bar\\phi\\,e^{-\\frac12(2\\bar\\phi\\sigma)^2}=\\cos2\\bar\\phi\\,e^{-2\\bar\\phi^2\\sigma^2}$．よって与式．$\\bar\\phi\\sigma\\gg1$ では指数因子が $0$ になり $\\langle P\\rangle=1-\\frac12\\sin^22\\theta$（振動が平均化され，遠方の太陽ニュートリノなどと同じ非コヒーレントな混合）．\n(3) $\\bar\\phi=\\pi/2$ より $L_0=\\frac{2\\pi E}{\\Delta m^2}$．自然単位で $E/\\Delta m^2=\\frac{4\\times10^6}{7.5\\times10^{-5}}\\ \\mathrm{eV^{-1}}$，$\\hbar c$ を掛けて $1.052\\times10^4\\ \\mathrm m$，$2\\pi$ 倍して $L_0\\approx6.6\\times10^4\\ \\mathrm m=66\\ \\mathrm{km}$．\n振幅（平面波の $\\sin^22\\theta$ に対する比）は $e^{-2\\bar\\phi^2\\sigma^2}$：\n$n=0$：$e^{-2(0.157)^2}=0.952$，$n=1$：$e^{-2(0.471)^2}=0.641$，$n=2$：$e^{-2(0.785)^2}=0.291$．$e^{-1}=0.368$ を下回るのは $n=2$ が最初．遠い極小ほど位相の広がりが $\\bar\\phi$ に比例して大きくなり，振動が見えなくなる．"
+   }
+  ],
+  "idea": {
+   "tex": "振動位相は $L/E$ に比例するので，$L/E$ の広がりは位相の広がりに直結し，ガウス平均で振幅が $e^{-2\\bar\\phi^2\\sigma^2}$ に減衰する．遠方では振動が平均化され $1-\\frac12\\sin^22\\theta$ に落ち着く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ニュートリノ振動",
+   "原子炉ニュートリノ",
+   "デコヒーレンス",
+   "エネルギー分解能",
+   "ガウス平均",
+   "KamLAND"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-067",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 2,
+  "minutes": 25,
+  "theme": "π中間子崩壊のヘリシティ抑制と前方放出条件",
+  "topic": "π中間子崩壊のヘリシティ抑制と前方放出条件",
+  "statement": {
+   "tex": "荷電 $\\pi$ 中間子の2体崩壊 $\\pi^+\\to\\ell^+\\nu_\\ell$（$\\ell=e,\\mu$）を考える．ニュートリノは質量ゼロで左巻き，反レプトン $\\ell^+$ には弱い相互作用で右巻きカイラリティの成分のみが結合する．$m_\\pi=139.57$，$m_\\mu=105.66$，$m_e=0.511$（いずれも $\\mathrm{MeV}/c^2$）とする．\n\\begin{enumerate}\n\\item 崩壊幅が $\\Gamma_\\ell\\propto m_\\ell^2\\,(m_\\pi^2-m_\\ell^2)^2$ と書けることを用いて $R=\\Gamma(\\pi\\to e\\nu)/\\Gamma(\\pi\\to\\mu\\nu)$ を数値で求めよ．位相空間だけなら電子モードの方が有利なのに $R\\ll1$ となる理由を，静止系でのスピンと運動量の向きから説明せよ．\n\\item 飛行中の $\\pi^+$（実験室系での運動量 $p_\\pi=200\\ \\mathrm{MeV}/c$）が $\\mu^+\\nu$ に崩壊するとき，実験室系での $\\mu^+$ のエネルギーがとりうる範囲を求めよ．\n\\item $\\pi^+$ の運動量がある値 $p_c$ を超えると，崩壊で生じる $\\mu^+$ は必ず実験室系で前方（$\\pi$ の進行方向と鋭角）に飛ぶ．$p_c$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R\\approx1.28\\times10^{-4}$（ヘリシティ抑制）　(2) $149\\ \\mathrm{MeV}\\le E_\\mu\\le 235\\ \\mathrm{MeV}$　(3) $p_c=m_\\pi\\beta^*\\gamma^*\\approx 39.4\\ \\mathrm{MeV}/c$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $R=\\dfrac{m_e^2}{m_\\mu^2}\\left(\\dfrac{m_\\pi^2-m_e^2}{m_\\pi^2-m_\\mu^2}\\right)^2=1.28\\times10^{-4}$．\n$\\pi$ はスピン0なので，静止系で背中合わせに出る $\\ell^+$ と $\\nu$ のスピンは逆向きでなければならない．$\\nu$ は左巻き（スピンが運動量と逆）なので，$\\ell^+$ のスピンも自分の運動量と逆向き，すなわち $\\ell^+$ はヘリシティ左巻きでなければならない．ところが弱い相互作用は右巻きカイラリティの反レプトンしか作らず，右巻きカイラリティの状態が左巻きヘリシティ成分をもつ振幅は $m_\\ell/E$ 程度に抑えられる．したがって $|\\mathcal M|^2\\propto m_\\ell^2$ となり，軽い電子モードが強く抑制される．最大のパリティ破れ（$V-A$ 構造）があってはじめてこの抑制が起こる．\n\\item 静止系で $p^*=\\dfrac{m_\\pi^2-m_\\mu^2}{2m_\\pi}=29.79\\ \\mathrm{MeV}$，$E^*=\\dfrac{m_\\pi^2+m_\\mu^2}{2m_\\pi}=109.78\\ \\mathrm{MeV}$．\n$E_\\pi=\\sqrt{200^2+139.57^2}=243.9\\ \\mathrm{MeV}$，$\\gamma=1.747$，$\\beta=0.820$．$E_\\mu=\\gamma(E^*+\\beta p^*\\cos\\theta^*)$ より\n$E_{\\min}=\\gamma(E^*-\\beta p^*)=149.1\\ \\mathrm{MeV}$，$E_{\\max}=\\gamma(E^*+\\beta p^*)=234.5\\ \\mathrm{MeV}$．\n\\item 実験室系での縦運動量 $p_\\parallel=\\gamma(p^*\\cos\\theta^*+\\beta E^*)$ が全ての $\\theta^*$ で正であるには $\\beta>p^*/E^*=\\beta^*=0.2714$．すなわち $\\beta\\gamma>\\beta^*\\gamma^*=0.2820$，\n\\[ p_c=m_\\pi\\beta^*\\gamma^*=139.57\\times0.2820=39.4\\ \\mathrm{MeV}/c. \\]\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "スピン0から2体崩壊するときの角運動量保存とV−A構造によるヘリシティ抑制，およびローレンツ変換で崩壊生成物が前方に集まる条件 $\\beta>\\beta^*$．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "π中間子崩壊",
+   "ヘリシティ抑制",
+   "V-A",
+   "2体崩壊",
+   "ローレンツ変換"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-068",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 2,
+  "minutes": 20,
+  "theme": "偏極ビームによる μ 対生成断面積",
+  "topic": "偏極ビームによる μ 対生成断面積",
+  "statement": {
+   "tex": "重心系エネルギー $\\sqrt s$ の電子・陽電子衝突で，光子1個の交換による $e^+e^-\\to\\mu^+\\mu^-$ を考える．すべての粒子の質量を無視する．\n\\begin{enumerate}\n\\item 始状態の $e^-$，$e^+$ のヘリシティの組は4通り，終状態の $\\mu^-,\\mu^+$ も4通りある．計16通りのヘリシティ振幅のうち0でないものはいくつか．理由とともに答えよ．\n\\item 電子ビームの縦偏極を $P_-$，陽電子ビームの縦偏極を $P_+$（いずれも $P=(N_R-N_L)/(N_R+N_L)$，$N_{R,L}$ は右巻き・左巻きヘリシティの粒子数）とする．断面積が無偏極の場合の $(1-P_-P_+)$ 倍になることを示し，$P_-=+0.8$，$P_+=-0.3$ のときの倍率を求めよ．\n\\item 無偏極の全断面積 $\\sigma=\\dfrac{4\\pi\\alpha^2}{3s}$ を $\\sqrt s=10\\ \\mathrm{GeV}$ で nb 単位で求めよ（$\\alpha=1/137.036$，$(\\hbar c)^2=0.3894\\ \\mathrm{mb\\,GeV^2}$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 4個（始状態・終状態ともヘリシティが逆向きの組 $RL,LR$ のみ）　(2) 倍率 $1.24$　(3) 約 $0.87\\ \\mathrm{nb}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item ベクトル結合 $\\bar\\psi\\gamma^\\mu\\psi=\\bar\\psi_L\\gamma^\\mu\\psi_L+\\bar\\psi_R\\gamma^\\mu\\psi_R$ はカイラリティを保存する．質量ゼロでは粒子のヘリシティ＝カイラリティ，反粒子ではヘリシティが逆になるので，消滅する $e^-$ と $e^+$ のヘリシティは逆向き（$e^-_Re^+_L$ または $e^-_Le^+_R$）でなければならない．終状態も同様に2通り．したがって $2\\times2=4$ 個．スピンの合計は運動方向に $\\pm1$ で，仮想光子のスピン1と整合する．\n\\item 電子が右巻きである確率は $(1+P_-)/2$，陽電子は $(1+P_+)/2$．寄与する組の重み（各組の断面積は等しい）は\n\\[ \\frac{1+P_-}2\\cdot\\frac{1-P_+}2+\\frac{1-P_-}2\\cdot\\frac{1+P_+}2=\\frac{1-P_-P_+}2. \\]\n無偏極 $P_\\pm=0$ では $1/2$ なので，倍率は $1-P_-P_+$．$P_-=0.8$，$P_+=-0.3$ で $1+0.24=1.24$．\n\\item $s=100\\ \\mathrm{GeV^2}$．$\\sigma=\\dfrac{4\\pi}{3\\times137.036^2\\times100}\\ \\mathrm{GeV^{-2}}=2.231\\times10^{-6}\\ \\mathrm{GeV^{-2}}$，$\\times0.3894\\times10^{6}\\ \\mathrm{nb\\,GeV^2}$ で $0.869\\ \\mathrm{nb}$（$\\sigma\\approx86.8\\ \\mathrm{nb}/s[\\mathrm{GeV^2}]$）．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "質量ゼロ極限のベクトル結合ではカイラリティが保存し，消滅する対のヘリシティが逆向きに限られる．これが偏極ビームでの断面積の増減を決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ヘリシティ",
+   "カイラリティ",
+   "偏極ビーム",
+   "e+e-→μ+μ-",
+   "断面積"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-069",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 2,
+  "minutes": 25,
+  "theme": "サージェント則とレプトン普遍性",
+  "topic": "サージェント則とレプトン普遍性",
+  "statement": {
+   "tex": "フェルミ理論でのミュー粒子の崩壊幅（終状態の質量を無視）は\n\\[ \\Gamma(\\mu\\to e\\bar\\nu_e\\nu_\\mu)=\\frac{G_F^2m_\\mu^5}{192\\pi^3}\\quad(\\hbar=c=1) \\]\nである．$G_F=1.16638\\times10^{-5}\\ \\mathrm{GeV^{-2}}$，$m_\\mu=0.105658\\ \\mathrm{GeV}$，$m_\\tau=1.77686\\ \\mathrm{GeV}$，$\\hbar=6.5821\\times10^{-25}\\ \\mathrm{GeV\\,s}$ とする．\n\\begin{enumerate}\n\\item ミュー粒子の寿命を求めよ．この公式を導く際に置いている主な仮定を3つ挙げよ．\n\\item タウ粒子は $e\\bar\\nu\\nu$，$\\mu\\bar\\nu\\nu$，$d\\bar u\\nu$（色3通り）に崩壊できる．各チャネルの幅が同じ式で $m_\\tau$ に置き換えたものに等しいとして，$\\mathrm{BR}(\\tau\\to e\\bar\\nu\\nu)$ と $\\tau$ の寿命を予言せよ．\n\\item 実測の分岐比 $\\mathrm{BR}(\\tau\\to e\\bar\\nu\\nu)=0.1782$ を用いると，$\\tau$ の寿命の予言値はいくらか．実測値 $2.903\\times10^{-13}\\ \\mathrm{s}$ との比較から何が言えるか．また (2) の分岐比が実測より大きい理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\tau_\\mu\\approx2.19\\times10^{-6}\\ \\mathrm{s}$　(2) $\\mathrm{BR}=1/5$，$\\tau_\\tau\\approx3.25\\times10^{-13}\\ \\mathrm{s}$　(3) $2.90\\times10^{-13}\\ \\mathrm{s}$．実測と一致し，$\\mu$ と $\\tau$ の弱結合の普遍性を示す．ハドロンチャネルは QCD 補正などで増え，分岐比が下がる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $\\Gamma=\\dfrac{(1.16638\\times10^{-5})^2(0.105658)^5}{192\\pi^3}=3.009\\times10^{-19}\\ \\mathrm{GeV}$，$\\tau_\\mu=\\hbar/\\Gamma=2.19\\times10^{-6}\\ \\mathrm{s}$．\n仮定：(i) $W$ の伝搬関数を $q^2\\ll M_W^2$ として点相互作用（$G_F/\\sqrt2=g^2/8M_W^2$）で近似，(ii) 電子とニュートリノの質量を無視，(iii) $V-A$ 構造で放射補正（QED 補正，約 $-0.4\\%$）を無視．\n\\item レプトン2チャネルと，クォーク1チャネル×色3で，幅の比は $1:1:3$．$\\mathrm{BR}(e)=1/5$．\n$\\Gamma_\\tau=5\\,\\Gamma_\\mu(m_\\tau/m_\\mu)^5$ より $\\tau_\\tau=\\tau_\\mu(m_\\mu/m_\\tau)^5/5=3.25\\times10^{-13}\\ \\mathrm{s}$．\n\\item $\\tau_\\tau=\\tau_\\mu(m_\\mu/m_\\tau)^5\\times\\mathrm{BR}(e)=2.19\\times10^{-6}\\times7.44\\times10^{-7}\\times0.1782=2.90\\times10^{-13}\\ \\mathrm{s}$．実測と0.2\\%程度で一致し，$\\tau$ と $\\mu$ の荷電カレントの結合が等しい（レプトン普遍性）ことを示す．(2) が外れるのはハドロン部分の幅が強い相互作用の補正（$1+\\alpha_s/\\pi+\\cdots$），$s$ クォークへのカビボ抑制チャネルなどで単純な $3$ より大きくなり，レプトンの分岐比が $1/5$ より小さくなるため．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "崩壊幅の m^5 則で異なる粒子の寿命を結びつけ，分岐比を介してレプトン普遍性を検証する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ミュー粒子崩壊",
+   "タウ粒子",
+   "サージェント則",
+   "フェルミ定数",
+   "レプトン普遍性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-070",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 2,
+  "minutes": 25,
+  "theme": "W/W'崩壊の分岐比と位相空間・QCD補正",
+  "topic": "W/W'崩壊の分岐比と位相空間・QCD補正",
+  "statement": {
+   "tex": "荷電弱ボソンがフェルミオン対 $f\\bar f'$ に崩壊する部分幅は，すべての左巻きフェルミオンが同じ結合を持つとき，色因子 $N_c$（レプトン1，クォーク3）を除いて普遍的であるとする．一方のフェルミオンが質量 $m$，他方が無質量のとき，部分幅は無質量の場合の\n\\[ f(x)=(1-x)^2\\left(1+\\frac{x}{2}\\right),\\qquad x=\\frac{m^2}{M^2} \\]\n倍になる（$M$ はボソン質量）．また，クォーク対チャネルには強い相互作用の補正因子 $K=1+\\alpha_s/\\pi$（$\\alpha_s=0.118$）がかかる．CKM 混合は無視し，クォークは $(u,d),(c,s),(t,b)$ 世代内でのみ結合するとする．$m_t=172.7\\ \\mathrm{GeV}$．\n\\begin{enumerate}\n\\item $W^+$（$M=80.4\\ \\mathrm{GeV}$）について $B(W^+\\to\\mu^+\\nu_\\mu)$ を求めよ．\n\\item 標準模型と同じ結合を持つ仮想的な重い $W'^+$（$M=1.000\\ \\mathrm{TeV}$）について，$B(W'^+\\to\\mu^+\\nu_\\mu)$ と $B(W'^+\\to t\\bar b)$ を求めよ．\n\\item $M\\to\\infty$ の極限で $B(W'^+\\to t\\bar b)$ はいくらに近づくか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $B=1/(3+6K)\\approx0.108$（$t\\bar b$ は $m_t>M_W$ のため閉じている）．\n(2) $B(\\mu\\nu)\\approx0.082$，$B(t\\bar b)\\approx0.244$．\n(3) $K/(1+3K)\\approx0.252$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "無質量レプトン1チャネルの部分幅を $\\Gamma_0$ とすると，各チャネルの幅は $\\Gamma_0\\times N_c\\times(\\text{補正})$．\n\n(1) $m_t=172.7\\ \\mathrm{GeV}>M_W$ なので $t\\bar b$ はエネルギー的に禁止．開いているのはレプトン3チャネル（$e,\\mu,\\tau$），クォーク $u\\bar d,\\ c\\bar s$ の2チャネル（各 $N_c=3$，因子 $K$）．\n\\[ \\Gamma_{\\rm tot}=\\Gamma_0(3+2\\cdot3K),\\quad K=1+\\frac{0.118}{\\pi}=1.0376, \\]\n\\[ B(\\mu\\nu)=\\frac{1}{3+6K}=\\frac{1}{9.226}\\approx0.108. \\]\n（$K=1$ なら単純な数え上げの $1/9\\approx0.111$．）\n\n(2) $x=(0.1727)^2=0.02983$，$f(x)=(0.97017)^2(1.01491)=0.9553$．\n\\[ \\Gamma_{\\rm tot}=\\Gamma_0[3+3K(2+f)]=\\Gamma_0[3+3(1.0376)(2.9553)]=12.199\\,\\Gamma_0. \\]\n\\[ B(\\mu\\nu)=\\frac{1}{12.199}\\approx0.082,\\qquad B(t\\bar b)=\\frac{3Kf}{12.199}=\\frac{2.974}{12.199}\\approx0.244. \\]\n\n(3) $x\\to0$ で $f\\to1$，$\\Gamma_{\\rm tot}\\to\\Gamma_0(3+9K)$，$B(t\\bar b)\\to\\dfrac{3K}{3+9K}=\\dfrac{K}{1+3K}=\\dfrac{1.0376}{4.1128}\\approx0.252$（$K=1$ なら $1/4$）．"
+   }
+  ],
+  "idea": {
+   "tex": "分岐比は開いたチャネルの重み付き数え上げで決まり，色因子・QCD補正・トップの運動学的閉鎖（重いボソンでは位相空間抑制）が数値を変える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Wボソン",
+   "分岐比",
+   "レプトン普遍性",
+   "色因子",
+   "QCD補正",
+   "W'"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-071",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 2,
+  "minutes": 25,
+  "theme": "擬スカラー中間子の2体崩壊とヘリシティ抑制",
+  "topic": "擬スカラー中間子の2体崩壊とヘリシティ抑制",
+  "statement": {
+   "tex": "質量 $M$，崩壊定数 $f_P$ の擬スカラー中間子 $P^-$ が $V-A$ 相互作用で $\\ell^-\\bar\\nu_\\ell$ に崩壊するとき，崩壊幅は\n\\[ \\Gamma(P^-\\to\\ell^-\\bar\\nu)=\\frac{G_F^2|V|^2f_P^2}{8\\pi}\\,M\\,m_\\ell^2\\left(1-\\frac{m_\\ell^2}{M^2}\\right)^2 \\]\nである（$V$ は CKM 行列要素）．$m_e=0.511$ MeV，$m_\\mu=105.66$ MeV，$m_K=493.68$ MeV とする．\n\\begin{enumerate}\n\\item $R_K=\\Gamma(K^-\\to e^-\\bar\\nu)/\\Gamma(K^-\\to\\mu^-\\bar\\nu)$ を求めよ．$m_\\ell^2$ に比例する因子がなぜ現れるか，中間子静止系での角運動量とヘリシティで説明せよ．\n\\item 仮想的な擬スカラー中間子の質量 $M$ を変えると，ある $M$ で $\\Gamma(e\\bar\\nu)=\\Gamma(\\mu\\bar\\nu)$ となる．その $M$ を $m_e,m_\\mu$ で表し，数値を求めよ．この中間子は $\\mu\\bar\\nu$ に崩壊できるか．\n\\item $M$ を固定してレプトン質量 $m_\\ell$ を連続的に変えたとき，$\\Gamma$ が最大になる $m_\\ell$ を求めよ．$K$ 中間子の場合の値を答え，$\\Gamma(K\\to\\mu\\bar\\nu)$ が $\\Gamma(K\\to e\\bar\\nu)$ より大きい理由をこの観点から述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R_K=\\left(\\frac{m_e}{m_\\mu}\\right)^2\\left(\\frac{m_K^2-m_e^2}{m_K^2-m_\\mu^2}\\right)^2\\approx2.57\\times10^{-5}$．　(2) $M^2=m_\\mu^2+m_\\mu m_e+m_e^2$，$M\\approx105.91$ MeV；$M>m_\\mu$ なので崩壊できる．　(3) $m_\\ell=M/\\sqrt3$；$K$ では $\\approx285$ MeV．$m_\\mu$ の方がこの値に近く，$m_e$ ではヘリシティ抑制が強いため．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 共通因子が打ち消し，\n\\[ R_K=\\frac{m_e^2(1-m_e^2/m_K^2)^2}{m_\\mu^2(1-m_\\mu^2/m_K^2)^2}=\\left(\\frac{m_e}{m_\\mu}\\right)^2\\left(\\frac{m_K^2-m_e^2}{m_K^2-m_\\mu^2}\\right)^2. \\]\n$(m_e/m_\\mu)^2=2.339\\times10^{-5}$，第2因子 $=1.098$ なので $R_K\\approx2.57\\times10^{-5}$（放射補正を入れた予言・測定値は約 $2.49\\times10^{-5}$）．\nスピン0の中間子が静止系で2体に崩壊すると，$\\ell^-$ と $\\bar\\nu$ は逆向きに飛び，全角運動量0のためスピンの射影も逆でなければならない．つまり両者のヘリシティは等しい．$V-A$ で $\\bar\\nu$ は右巻き（ヘリシティ $+\\frac12$）なので，$\\ell^-$ もヘリシティ $+\\frac12$ になる．しかし弱い相互作用が結合するのは左巻きのカイラリティ成分であり，その中でヘリシティ $+\\frac12$ の成分の振幅は $m_\\ell/E$ 程度に抑制される．これが振幅の $m_\\ell$，幅の $m_\\ell^2$ を与える．\n\n(2) $m_e^2(M^2-m_e^2)^2=m_\\mu^2(M^2-m_\\mu^2)^2$ の平方根をとり（$M>m_\\mu$ のとき両辺正）$m_e(M^2-m_e^2)=m_\\mu(M^2-m_\\mu^2)$．\n\\[ M^2(m_\\mu-m_e)=m_\\mu^3-m_e^3\\ \\Rightarrow\\ M^2=m_\\mu^2+m_\\mu m_e+m_e^2. \\]\n数値では $M\\approx105.91$ MeV．これは $m_\\mu$ よりわずかに 0.25 MeV 大きいだけで，$\\mu\\bar\\nu$ の位相空間はぎりぎり開いている．位相空間の抑制 $(1-m_\\mu^2/M^2)^2$ が質量の因子 $m_\\mu^2/m_e^2$ とちょうど釣り合う．\n\n(3) $g(m)=m^2(M^2-m^2)^2$ を微分すると $g'(m)=2m(M^2-m^2)(M^2-3m^2)$．$0<m<M$ での最大は $m_\\ell=M/\\sqrt3$．$K$ では $493.68/\\sqrt3\\approx285$ MeV．\n$\\Gamma$ は $m_\\ell=0$ で0（ヘリシティ抑制），$m_\\ell=M$ で0（位相空間なし）で，その間で最大となる．$m_\\mu=106$ MeV は $m_e=0.5$ MeV より最大点にはるかに近いので，$K\\to\\mu\\bar\\nu$ が支配的である．"
+   }
+  ],
+  "idea": {
+   "tex": "V−A によるヘリシティ抑制と位相空間の兼ね合いを，比の計算・等しくなる質量・最大となるレプトン質量の3つの見方で調べる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "K中間子崩壊",
+   "ヘリシティ抑制",
+   "V-A理論",
+   "レプトン崩壊",
+   "分岐比"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-072",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 2,
+  "minutes": 25,
+  "theme": "陽電子のヘリシティとカイラリティ",
+  "topic": "陽電子のヘリシティとカイラリティ",
+  "statement": {
+   "tex": "カイラル表示（$\\gamma_5=\\mathrm{diag}(-1,-1,1,1)$，上 2 成分が左巻き $L$，下 2 成分が右巻き $R$）で反粒子スピノルは\n\\[ v(p)=\\begin{pmatrix}\\sqrt{p\\cdot\\sigma}\\,\\eta\\\\ -\\sqrt{p\\cdot\\bar\\sigma}\\,\\eta\\end{pmatrix},\\qquad p\\cdot\\sigma=E-\\boldsymbol p\\cdot\\boldsymbol\\sigma,\\ p\\cdot\\bar\\sigma=E+\\boldsymbol p\\cdot\\boldsymbol\\sigma \\]\nと書ける．物理的な陽電子のスピンは $\\eta$ のスピンと逆向きである．運動量を $+z$ 方向，大きさ $p$ とする．\n\\begin{enumerate}\n\\item ヘリシティ $+\\tfrac12$ の陽電子の $v$ を書き，その右巻き成分の割合 $|P_Rv|^2/|v|^2$ を $E,p$ で表せ．$E\\gg m$ でどちらのカイラリティになるか．\n\\item 弱い荷電流は左巻き場 $P_L\\psi$ だけを含む．このとき放出される陽電子のヘリシティの期待値 $\\langle h\\rangle$ が $+\\tfrac12\\beta$（$\\beta=p/E$）となることを示せ．\n\\item 運動エネルギー $0.50\\ \\mathrm{MeV}$ の $\\beta^+$ 陽電子（$m_e=0.511\\ \\mathrm{MeV}$）の縦偏極 $2\\langle h\\rangle$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{E-p}{2E}$；$E\\gg m$ で左巻き（$\\gamma_5=-1$）．　(2) 証明（解説参照）．　(3) $\\beta\\approx0.863$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ヘリシティ $+\\tfrac12$ の陽電子には $\\eta=(0,1)^T$（$\\sigma_z=-1$）を使う．$p\\cdot\\sigma\\,\\eta=(E+p)\\eta$，$p\\cdot\\bar\\sigma\\,\\eta=(E-p)\\eta$ だから\n\\[ v=\\begin{pmatrix}\\sqrt{E+p}\\,\\eta\\\\ -\\sqrt{E-p}\\,\\eta\\end{pmatrix}. \\]\n右巻き成分の割合は $\\frac{E-p}{(E+p)+(E-p)}=\\frac{E-p}{2E}\\approx\\frac{m^2}{4E^2}$．高エネルギーでは上成分（左巻き，$\\gamma_5=-1$）になる．正のヘリシティの陽電子が左巻き場に属するのは，$v$ が負エネルギー解でスピンの向きが逆転するためである．\n(2) 左巻き射影 $P_Lv$ を作ると，ヘリシティ $+\\tfrac12$ の $v$ からは振幅 $\\sqrt{E+p}$，ヘリシティ $-\\tfrac12$（$\\eta=(1,0)^T$，$p\\cdot\\sigma\\eta=(E-p)\\eta$）の $v$ からは振幅 $\\sqrt{E-p}$ が残る．確率はそれぞれ $\\propto E+p$，$E-p$ なので\n\\[ \\langle h\\rangle=\\frac12\\frac{(E+p)-(E-p)}{2E}=\\frac{1}{2}\\frac{p}{E}=\\frac12\\beta. \\]\n(3) $E=1.011\\ \\mathrm{MeV}$，$p=\\sqrt{E^2-m_e^2}=0.872\\ \\mathrm{MeV}$，$2\\langle h\\rangle=\\beta=0.863$．$\\beta^-$ 電子では同じ議論で $-\\beta$ となる．"
+   }
+  ],
+  "idea": {
+   "tex": "陽電子では正ヘリシティが左巻き場に属するという逆転を v スピノルで確認し，V−A から β^+ 陽電子の縦偏極 +v/c を導く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ヘリシティ",
+   "カイラリティ",
+   "陽電子",
+   "V-A",
+   "縦偏極"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-073",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 2,
+  "minutes": 25,
+  "theme": "π・K 崩壊のヘリシティ抑制",
+  "topic": "π・K 崩壊のヘリシティ抑制",
+  "statement": {
+   "tex": "荷電擬スカラー中間子 $P$（質量 $M$）のレプトン崩壊 $P\\to\\ell\\bar\\nu$ を考える（ニュートリノは質量 0）．\n\\begin{enumerate}\n\\item V−A 相互作用では崩壊幅が $\\Gamma\\propto m_\\ell^2M\\left(1-\\dfrac{m_\\ell^2}{M^2}\\right)^2$ となることを，角運動量保存とヘリシティから説明せよ．これを用いて $R_\\pi=\\Gamma(\\pi\\to e\\nu)/\\Gamma(\\pi\\to\\mu\\nu)$ と $R_K=\\Gamma(K\\to e\\nu)/\\Gamma(K\\to\\mu\\nu)$ を求めよ（$m_e=0.511$，$m_\\mu=105.66$，$m_\\pi=139.57$，$m_K=493.68$ MeV）．\n\\item もし相互作用が純粋な擬スカラー型（$\\bar\\ell\\gamma_5\\nu$）なら，$|\\mathcal M|^2\\propto p_\\ell\\cdot p_\\nu$ となる．このとき $R_\\pi$，$R_K$ はいくつになるか．\n\\item $\\pi\\to\\mu\\nu$ の静止系でミューオンの運動量を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R_\\pi\\approx1.28\\times10^{-4}$，$R_K\\approx2.57\\times10^{-5}$．　(2) $R_\\pi\\approx5.49$，$R_K\\approx1.10$．　(3) $29.8\\ \\mathrm{MeV}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $P$ のスピンは 0 なので，背中合わせに出る $\\ell^-$ と $\\bar\\nu$ のスピンは逆向き，すなわち同じヘリシティ．$\\bar\\nu$ は右巻き（ヘリシティ $+\\tfrac12$）なので $\\ell^-$ もヘリシティ $+\\tfrac12$ でなければならない．ところが V−A は $\\ell$ の左巻き成分にしか結合せず，ヘリシティ $+\\tfrac12$ 状態の左巻き成分の振幅は $\\propto m_\\ell$．よって $|\\mathcal M|^2\\propto f^2m_\\ell^2(M^2-m_\\ell^2)$．二体位相空間は $p/M^2$，$p=(M^2-m_\\ell^2)/(2M)$ なので $\\Gamma\\propto m_\\ell^2M(1-m_\\ell^2/M^2)^2$．比は\n\\[ R=\\frac{m_e^2}{m_\\mu^2}\\left(\\frac{M^2-m_e^2}{M^2-m_\\mu^2}\\right)^2. \\]\n$R_\\pi=2.339\\times10^{-5}\\times5.487=1.28\\times10^{-4}$，$R_K=2.339\\times10^{-5}\\times1.098=2.57\\times10^{-5}$．\n(2) 擬スカラー型では $2p_\\ell\\cdot p_\\nu=M^2-m_\\ell^2$ なので $\\Gamma\\propto(M^2-m_\\ell^2)^2/M^3$．質量因子 $m_\\ell^2$ が無いので $R=\\left(\\frac{M^2-m_e^2}{M^2-m_\\mu^2}\\right)^2$：$R_\\pi\\approx5.49$，$R_K\\approx1.10$．観測値 $R_\\pi\\approx1.23\\times10^{-4}$（放射補正込み）が V−A を支持し，擬スカラー型を排除する．\n(3) $p_\\mu=(m_\\pi^2-m_\\mu^2)/(2m_\\pi)=29.8\\ \\mathrm{MeV}$．"
+   }
+  ],
+  "idea": {
+   "tex": "ヘリシティ抑制による R_π の小ささを，仮想的な擬スカラー結合なら e 崩壊が逆に優勢になるという対比で際立たせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "π崩壊",
+   "K崩壊",
+   "ヘリシティ抑制",
+   "V-A",
+   "レプトン普遍性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-074",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ヘリシティとカイラリティの厳密な関係",
+  "topic": "ヘリシティとカイラリティの厳密な関係",
+  "statement": {
+   "tex": "質量 $m$，エネルギー $E$，運動量 $p=\\sqrt{E^2-m^2}$ の Dirac 粒子を，Weyl 表示で $u(p)=(\\sqrt{p\\cdot\\sigma}\\,\\xi,\\ \\sqrt{p\\cdot\\bar\\sigma}\\,\\xi)^T$（上2成分が左巻き $L$，下2成分が右巻き $R$）と書く．\n\\begin{enumerate}\n\\item ヘリシティ $\\pm$ の状態を，規格化されたカイラリティ固有状態 $|L\\rangle,|R\\rangle$ の重ね合わせとして，$m/E$ について近似せずに表せ．\n\\item ヘリシティ $+$ の粒子が左巻きカイラリティ成分を持つ確率 $P_w$ を求め，$m\\ll E$ での主要項と比べよ．\n\\item $\\pi^-$ が静止して $\\mu^-\\bar\\nu_\\mu$ に崩壊するとき，$\\mu^-$ のヘリシティを角運動量保存から決め，そのヘリシティ状態が左巻き成分を持つ確率 $P_w$ を $m_\\pi=139.57$ MeV，$m_\\mu=105.66$ MeV で求めよ．$m\\ll E$ の展開式を当てはめた値と比べ，展開が使えるかを論ぜよ．$\\pi^-\\to e^-\\bar\\nu_e$（$m_e=0.511$ MeV）についても求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $|{+}\\rangle=\\sqrt{\\frac{E-p}{2E}}|L\\rangle+\\sqrt{\\frac{E+p}{2E}}|R\\rangle$，$|{-}\\rangle=\\sqrt{\\frac{E+p}{2E}}|L\\rangle+\\sqrt{\\frac{E-p}{2E}}|R\\rangle$　(2) $P_w=\\frac{E-p}{2E}\\simeq\\frac{m^2}{4E^2}$　(3) $\\mu^-$ はヘリシティ $+$．$P_w=\\frac{m_\\mu^2}{m_\\pi^2+m_\\mu^2}=0.364$（展開式では 0.232 となり使えない）．電子では $1.34\\times10^{-5}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ヘリシティ $\\pm$ の2成分スピノル $\\xi_\\pm$ は $(\\hat{\\boldsymbol p}\\cdot\\boldsymbol\\sigma)\\xi_\\pm=\\pm\\xi_\\pm$ を満たすので，$p\\cdot\\sigma\\,\\xi_\\pm=(E\\mp p)\\xi_\\pm$，$p\\cdot\\bar\\sigma\\,\\xi_\\pm=(E\\pm p)\\xi_\\pm$．よって\n\\[ u_\\pm=\\begin{pmatrix}\\sqrt{E\\mp p}\\,\\xi_\\pm\\\\ \\sqrt{E\\pm p}\\,\\xi_\\pm\\end{pmatrix},\\qquad u^\\dagger u=2E . \\]\n規格化して $|{+}\\rangle=\\sqrt{\\frac{E-p}{2E}}|L\\rangle+\\sqrt{\\frac{E+p}{2E}}|R\\rangle$，$|{-}\\rangle=\\sqrt{\\frac{E+p}{2E}}|L\\rangle+\\sqrt{\\frac{E-p}{2E}}|R\\rangle$．\n\n(2) $P_w=\\frac{E-p}{2E}=\\frac{m^2}{2E(E+p)}$．$m\\ll E$ では $E+p\\simeq2E$ より $P_w\\simeq\\frac{m^2}{4E^2}$（振幅 $\\simeq m/2E$）．\n\n(3) $\\pi^-$ はスピン 0．静止系で $\\mu^-$ と $\\bar\\nu_\\mu$ は逆向きに飛び，$\\bar\\nu_\\mu$ はヘリシティ $+$ なので，運動量方向のスピン射影の和が 0 となるには $\\mu^-$ もヘリシティ $+$ でなければならない．弱い荷電カレントが作るのは左巻きカイラリティの $\\mu^-$ なので，振幅は $P_w$ の平方根に比例する．$E_\\mu=\\frac{m_\\pi^2+m_\\mu^2}{2m_\\pi}$，$p=\\frac{m_\\pi^2-m_\\mu^2}{2m_\\pi}$ より $E_\\mu-p=m_\\mu^2/m_\\pi$，したがって\n\\[ P_w=\\frac{m_\\mu^2}{m_\\pi^2+m_\\mu^2}=0.364 . \\]\n展開式 $m_\\mu^2/4E_\\mu^2$ では 0.232 となり 36% も小さい．ミューオンは $E_\\mu=109.8$ MeV でほぼ非相対論的なので，$m\\ll E$ の展開は使えない．厳密な形を使えば $\\Gamma\\propto P_w\\times(\\cdots)$ から崩壊幅の $m_\\ell^2(m_\\pi^2-m_\\ell^2)^2$ 依存性も正しく再現される．電子では $P_w=m_e^2/(m_\\pi^2+m_e^2)=1.34\\times10^{-5}$ で，展開がよく成り立つ．"
+   }
+  ],
+  "idea": {
+   "tex": "ヘリシティ状態に含まれる逆カイラリティ成分の確率は厳密に (E−p)/2E．π崩壊のミューオンのように非相対論的な場合は m/2E の展開が大きく外れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ヘリシティ",
+   "カイラリティ",
+   "Weylスピノル",
+   "π崩壊",
+   "ヘリシティ抑制"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-075",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 2,
+  "minutes": 25,
+  "theme": "擬スカラー中間子のレプトン崩壊比",
+  "topic": "擬スカラー中間子のレプトン崩壊比",
+  "statement": {
+   "tex": "擬スカラー中間子 $M$（質量 $M$）のレプトン崩壊 $M\\to\\ell\\bar\\nu$ は，$V-A$ 相互作用では\n\\[ \\Gamma(M\\to\\ell\\bar\\nu)=\\frac{G_F^2f_M^2|V|^2}{8\\pi}\\,m_\\ell^2M\\Bigl(1-\\frac{m_\\ell^2}{M^2}\\Bigr)^2 \\]\nとなる．質量は $m_e=0.511$，$m_\\mu=105.66$，$m_\\tau=1776.86$，$m_\\pi=139.57$，$m_K=493.68$，$m_{D_s}=1968.35$（MeV）とする．\n\\begin{enumerate}\n\\item 因子 $m_\\ell^2$ と $(1-m_\\ell^2/M^2)^2$ の物理的な起源をそれぞれ説明し，$K\\to e\\nu$ と $K\\to\\mu\\nu$ の比を求めよ．\n\\item $M$ を固定して $m_\\ell$ を変えたとき，崩壊幅が最大になる $m_\\ell$ を求めよ．$D_s^+\\to\\tau^+\\nu$ と $D_s^+\\to\\mu^+\\nu$ の比を求め，重いレプトンのほうが「得をする」理由を述べよ．\n\\item 仮にレプトン部分が擬スカラー型 $\\bar\\ell(1-\\gamma_5)\\nu$ の結合（$|\\mathcal M|^2\\propto p_\\ell\\cdot p_\\nu$）で生じたとすると，$\\pi\\to e\\nu$ と $\\pi\\to\\mu\\nu$ の比はいくらになるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $m_\\ell^2$：ヘリシティ抑制（逆ヘリシティ成分の振幅 $\\propto m_\\ell$），$(1-m_\\ell^2/M^2)^2$：位相空間と行列要素の運動量依存．$R_K=2.57\\times10^{-5}$．　(2) $m_\\ell=M/\\sqrt3$．$\\Gamma(\\tau\\nu)/\\Gamma(\\mu\\nu)\\approx9.75$．　(3) $\\Bigl(\\frac{m_\\pi^2-m_e^2}{m_\\pi^2-m_\\mu^2}\\Bigr)^2\\approx5.49$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) スピン 0 の中間子が静止して崩壊すると，$\\ell$ と $\\bar\\nu$ は逆向きでスピンが打ち消し合うので，$\\ell$ は $\\bar\\nu$ と同じヘリシティを持たなければならない．$V-A$ カレントは左巻きカイラリティの $\\ell$ を作るので，振幅は逆ヘリシティ成分の大きさ $\\propto m_\\ell$ に比例し，幅には $m_\\ell^2$ が現れる（ヘリシティ抑制）．残りは $|\\mathcal M|^2\\propto m_\\ell^2(M^2-m_\\ell^2)$ と2体位相空間 $\\propto p/M^2$，$p=\\frac{M^2-m_\\ell^2}{2M}$ の積で，$\\Gamma\\propto m_\\ell^2(M^2-m_\\ell^2)^2/M^3$ となる．よって\n\\[ R_K=\\frac{m_e^2}{m_\\mu^2}\\Bigl(\\frac{m_K^2-m_e^2}{m_K^2-m_\\mu^2}\\Bigr)^2=2.57\\times10^{-5}. \\]\n\n(2) $f(m)=m^2(M^2-m^2)^2$ を微分すると $2m(M^2-m^2)^2-4m^3(M^2-m^2)=0$，つまり $M^2-m^2=2m^2$ で $m_\\ell=M/\\sqrt3$．$D_s$ では $M/\\sqrt3=1136$ MeV で，$\\tau$ はこれより重いが $\\mu$ よりはるかに有利な位置にある．\n\\[ \\frac{\\Gamma(\\tau\\nu)}{\\Gamma(\\mu\\nu)}=\\frac{m_\\tau^2(m_{D_s}^2-m_\\tau^2)^2}{m_\\mu^2(m_{D_s}^2-m_\\mu^2)^2}\\approx9.75 . \\]\n位相空間は $\\tau$ に不利だが，ヘリシティ抑制が $m_\\ell^2$ で緩むほうが効くので，重いレプトンのほうが崩壊しやすい．\n\n(3) 擬スカラー型では，$\\ell$ と $\\bar\\nu$ が同じカイラリティの組合せで現れ，必要なヘリシティと矛盾しないのでヘリシティ抑制がない．$|\\mathcal M|^2\\propto p_\\ell\\cdot p_\\nu=\\frac{M^2-m_\\ell^2}{2}$ で，位相空間を掛けると $\\Gamma\\propto(M^2-m_\\ell^2)^2/M^3$．よって\n\\[ \\frac{\\Gamma(\\pi\\to e\\nu)}{\\Gamma(\\pi\\to\\mu\\nu)}=\\Bigl(\\frac{m_\\pi^2-m_e^2}{m_\\pi^2-m_\\mu^2}\\Bigr)^2\\approx5.49 . \\]\n実測値 $1.23\\times10^{-4}$ はこれと4桁違い，$V-A$ 構造の決定的な証拠になる．"
+   }
+  ],
+  "idea": {
+   "tex": "ヘリシティ抑制 m_ℓ^2 と位相空間の競合で，崩壊幅は m_ℓ=M/√3 で最大になり，重い中間子では重いレプトンへの崩壊が優勢になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ヘリシティ抑制",
+   "π崩壊",
+   "K崩壊",
+   "D_s崩壊",
+   "V-A"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-076",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 2,
+  "minutes": 30,
+  "theme": "μ崩壊からτ寿命と分岐比を予言",
+  "topic": "μ崩壊からτ寿命と分岐比を予言",
+  "statement": {
+   "tex": "$M_W$ が十分大きいとき，レプトンの崩壊 $\\ell\\to\\ell'\\nu\\bar\\nu$ はフェルミ相互作用で記述される．スピン平均した行列要素の二乗は（$\\ell=\\mu$ の場合）\n\\[ \\overline{|\\mathcal M|^2}=64G_F^2\\,(p_\\mu\\cdot k_{\\bar\\nu_e})(p_e\\cdot k_{\\nu_\\mu}) \\]\nである．質量のない2粒子の位相空間積分の公式\n\\[ \\int\\frac{d^3k_1}{2k_1^0}\\frac{d^3k_2}{2k_2^0}\\,\\delta^4(Q-k_1-k_2)\\,k_1^\\alpha k_2^\\beta=\\frac{\\pi}{24}\\big(g^{\\alpha\\beta}Q^2+2Q^\\alpha Q^\\beta\\big) \\]\nを用いてよい．\n\\begin{enumerate}\n\\item 終状態の荷電レプトンの質量を無視して，電子エネルギースペクトル $d\\Gamma/dx$（$x=2E_e/m_\\mu$）と全崩壊率 $\\Gamma_0$ を求めよ．\n\\item 終状態の荷電レプトン質量を入れると，$\\Gamma=\\Gamma_0 f(\\rho)$，$f(\\rho)=1-8\\rho+8\\rho^3-\\rho^4-12\\rho^2\\ln\\rho$（$\\rho=m_{\\ell'}^2/m_\\ell^2$）となる（この式は与えられたものとしてよい）．レプトン普遍性のもとで $B(\\tau\\to\\mu\\nu\\bar\\nu)/B(\\tau\\to e\\nu\\bar\\nu)$ を予言せよ（$m_\\mu=105.66$ MeV，$m_\\tau=1776.86$ MeV，$m_e=0.511$ MeV）．\n\\item ミューオンの寿命 $\\tau_\\mu=2.1970\\ \\mu$s と，測定値 $B(\\tau\\to e\\nu\\bar\\nu)=0.1782$ から，τ の寿命を予言せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{d\\Gamma}{dx}=\\Gamma_0\\,2x^2(3-2x)$（$0\\le x\\le1$），$\\Gamma_0=\\dfrac{G_F^2m_\\mu^5}{192\\pi^3}$．　(2) 比 $\\approx0.9726$．　(3) $\\tau_\\tau\\approx2.91\\times10^{-13}$ s．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $Q=p_\\mu-p_e$ とし，ニュートリノ対について上の公式で積分する．$\\overline{|\\mathcal M|^2}$ の $p_{\\mu\\alpha}p_{e\\beta}$ と縮約すると\n\\[ p_\\mu\\cdot p_e\\,Q^2+2(p_\\mu\\cdot Q)(p_e\\cdot Q) \\]\nとなる．静止系で $p_\\mu\\cdot p_e=mE$，$Q^2=m^2-2mE$，$p_\\mu\\cdot Q=m^2-mE$，$p_e\\cdot Q=mE$（$m_e=0$）を入れると $m^2E(3m-4E)$ である．崩壊率は\n\\[ \\Gamma=\\frac{1}{2m}\\cdot\\frac{64G_F^2}{(2\\pi)^5}\\cdot\\frac{\\pi}{24}\\int\\frac{d^3p_e}{2E}\\,m^2E(3m-4E),\\qquad\\int\\frac{d^3p_e}{2E}=\\int2\\pi E\\,dE \\]\nとなる．$\\int_0^{m/2}E^2(3m-4E)\\,dE=m^4/16$ より $\\Gamma_0=G_F^2m^5/(192\\pi^3)$ である．$x=2E/m$ で書くと被積分関数は $\\propto x^2(3-2x)$ で，$\\int_0^1 2x^2(3-2x)dx=1$ なので $d\\Gamma/dx=\\Gamma_0\\,2x^2(3-2x)$ となる．\n(2) 終状態の質量は位相空間を狭め，崩壊率を $f(\\rho)\\simeq1-8\\rho-12\\rho^2\\ln\\rho+\\cdots$ だけ減らす．\n\\[ \\frac{B(\\tau\\to\\mu)}{B(\\tau\\to e)}=\\frac{f(m_\\mu^2/m_\\tau^2)}{f(m_e^2/m_\\tau^2)},\\qquad\\frac{m_\\mu^2}{m_\\tau^2}=3.536\\times10^{-3} \\]\nより $f=1-0.02829+0.00085+\\cdots\\approx0.97264$ である．電子側の $f\\approx1$ と合わせて，比は $\\approx0.9726$ となる（実測 $0.1739/0.1782\\approx0.976$ と整合）．\n(3) $\\Gamma(\\tau\\to e\\nu\\bar\\nu)=B_e/\\tau_\\tau$ と，$\\Gamma(\\mu\\to e\\nu\\bar\\nu)=1/\\tau_\\mu$ の比をとると $G_F$ が消えて\n\\[ \\tau_\\tau=B_e\\,\\tau_\\mu\\Big(\\frac{m_\\mu}{m_\\tau}\\Big)^5\\frac{f(m_e^2/m_\\mu^2)}{f(m_e^2/m_\\tau^2)}\\approx0.1782\\times2.1970\\times10^{-6}\\times7.43\\times10^{-7}\\approx2.91\\times10^{-13}\\ \\mathrm{s} \\]\nとなる．実測値 $2.903\\times10^{-13}$ s とよく一致し，レプトン普遍性の検証になる（残りの差は放射補正・$W$ 伝播関数の補正 $\\sim m^2/M_W^2$ による）．"
+   }
+  ],
+  "idea": {
+   "tex": "μ崩壊のフェルミ理論の結果を，質量補正関数を介してτに適用し，寿命と分岐比の比を予言する逆向きの使い方．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ミューオン崩壊",
+   "フェルミ理論",
+   "τレプトン",
+   "レプトン普遍性",
+   "位相空間",
+   "有効場理論"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-077",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ニュートリノ振動とエネルギー分解能による平均化",
+  "topic": "ニュートリノ振動とエネルギー分解能による平均化",
+  "statement": {
+   "tex": "2世代ニュートリノ混合で，電子ニュートリノの残存確率は $P_{ee}=1-\\sin^22\\theta\\,\\sin^2\\phi$，$\\phi=\\dfrac{\\Delta m^2c^4L}{4\\hbar cE}$ である（$L$ は飛行距離，$E$ はエネルギー）．\n\\begin{enumerate}\n\\item 振動長 $L_{\\rm osc}$（$\\phi$ が $\\pi$ 進む距離）を求め，$\\Delta m^2c^4=7.5\\times10^{-5}\\ \\mathrm{eV^2}$，$E=4\\ \\mathrm{MeV}$ のとき km で求めよ．\n\\item 測定される $\\phi$ が平均 $\\phi_0$，標準偏差 $\\sigma$ の正規分布に従うとき $\\langle\\sin^2\\phi\\rangle=\\frac12\\left(1-e^{-2\\sigma^2}\\cos2\\phi_0\\right)$ を示せ．\n\\item 原子炉から $L=180\\ \\mathrm{km}$ の検出器で，$E=4\\ \\mathrm{MeV}$，エネルギー分解能 $\\sigma_E/E=10\\%$（位相の広がりを $\\sigma=0.1\\phi_0$ と線形近似）とする．$\\sin^22\\theta=0.85$ で平均残存確率を求め，分解能が無限に悪いときの値と比べよ．\n\\end{enumerate}\n（$\\hbar c=197.33\\ \\mathrm{MeV\\,fm}$）"
+  },
+  "answer": {
+   "tex": "(1) $L_{\\rm osc}=4\\pi\\hbar cE/(\\Delta m^2c^4)\\approx132\\ \\mathrm{km}$．　(2) 証明（解説参照）．　(3) $\\phi_0\\approx4.28$，$\\sigma\\approx0.43$，$\\langle P_{ee}\\rangle\\approx0.39$（平均化なしでは0.30）．完全平均では $1-\\frac12\\sin^22\\theta=0.575$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\phi=\\pi$ となる $L$：$L_{\\rm osc}=4\\pi\\hbar cE/(\\Delta m^2c^4)=4\\pi\\times197.33\\times10^{-9}\\ \\mathrm{eV\\,m}\\times4\\times10^6\\ \\mathrm{eV}/(7.5\\times10^{-5}\\ \\mathrm{eV^2})\\approx1.32\\times10^5\\ \\mathrm m=132\\ \\mathrm{km}$．\n(2) $\\sin^2\\phi=\\frac12(1-\\cos2\\phi)$．正規分布の特性関数 $\\langle e^{ik\\phi}\\rangle=e^{ik\\phi_0-k^2\\sigma^2/2}$ に $k=2$ を入れ実部をとると $\\langle\\cos2\\phi\\rangle=e^{-2\\sigma^2}\\cos2\\phi_0$．\n(3) $\\phi_0=\\pi L/L_{\\rm osc}=\\pi\\times180/132.25=4.276$，$\\sigma=0.428$．$e^{-2\\sigma^2}=0.694$，$\\cos2\\phi_0=\\cos8.552=-0.651$．$\\langle\\sin^2\\phi\\rangle=\\frac12(1+0.452)=0.726$．$\\langle P_{ee}\\rangle=1-0.85\\times0.726\\approx0.386$．平均化しなければ $1-0.85\\sin^2(4.276)=0.302$．（$E$ 自体を正規分布で平均する厳密計算では0.384．）$\\sigma\\to\\infty$ で $\\langle\\sin^2\\phi\\rangle\\to1/2$，$P_{ee}\\to0.575$ となり振動パターンが消える．太陽ニュートリノのような遠方源ではこの完全平均が実現する．"
+   }
+  ],
+  "idea": {
+   "tex": "検出器の分解能による位相の平均化は $e^{-2\\sigma^2}$ の因子で振動の振幅を減衰させ，遠方では $\\frac12\\sin^22\\theta$ に収束する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ニュートリノ振動",
+   "振動長",
+   "デコヒーレンス",
+   "原子炉ニュートリノ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "PP-03-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -3128,6 +3754,1048 @@
   }
  },
  {
+  "id": "PP-03-078",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 3,
+  "minutes": 35,
+  "theme": "物質中のニュートリノ振動とMSW共鳴",
+  "topic": "物質中のニュートリノ振動とMSW共鳴",
+  "statement": {
+   "tex": "2世代のニュートリノ（$\\nu_e,\\nu_\\mu$）を考え，真空での混合角を $\\theta$，質量2乗差を $\\Delta m^2$ とする．超相対論的なエネルギー $E$ のニュートリノの伝播は，フレーバー基底で\n\\[ H=\\frac{\\Delta m^2c^4}{4E}\\begin{pmatrix}-\\cos2\\theta&\\sin2\\theta\\\\\\sin2\\theta&\\cos2\\theta\\end{pmatrix}+\\begin{pmatrix}V&0\\\\0&0\\end{pmatrix} \\]\nで記述される（単位行列に比例する項は省略）．$V=\\sqrt2G_Fn_e$ は電子による前方散乱のポテンシャルである．\n\\begin{enumerate}\n\\item 物質中の有効混合角 $\\theta_m$ を求め，$\\sin^22\\theta_m=1$ となる共鳴条件を書け．\n\\item $\\Delta m^2=2.5\\times10^{-3}\\,{\\rm eV^2}$，$\\sin^22\\theta=0.09$ とする．地球マントル（$n_e$ に対応して $V=1.7\\times10^{-13}\\,{\\rm eV}$）で共鳴が起こるエネルギーを求めよ．\n\\item 真空中の振動長 $L_{\\rm vac}=4\\pi\\hbar cE/(\\Delta m^2c^4)$ に対し，共鳴時の物質中の振動長を求め，(2) の場合に数値を求めよ（$\\hbar c=1.97\\times10^{-7}\\,{\\rm eV\\,m}$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\tan2\\theta_m=\\dfrac{\\sin2\\theta}{\\cos2\\theta-x}$，$x=\\dfrac{2EV}{\\Delta m^2c^4}$；共鳴は $V=\\dfrac{\\Delta m^2c^4\\cos2\\theta}{2E}$．\n(2) $E_{\\rm res}\\approx6.9\\,{\\rm GeV}$．\n(3) $L_m=L_{\\rm vac}/\\sin2\\theta$；約 $2.3\\times10^4\\,{\\rm km}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $A=\\frac{\\Delta m^2c^4}{4E}$ とおき，$V$ の項から $\\frac V2\\boldsymbol 1$ を除くと\n\\[ H=\\begin{pmatrix}-A\\cos2\\theta+\\frac V2&A\\sin2\\theta\\\\A\\sin2\\theta&A\\cos2\\theta-\\frac V2\\end{pmatrix}=A_m\\begin{pmatrix}-\\cos2\\theta_m&\\sin2\\theta_m\\\\\\sin2\\theta_m&\\cos2\\theta_m\\end{pmatrix}. \\]\nよって $A_m\\sin2\\theta_m=A\\sin2\\theta$，$A_m\\cos2\\theta_m=A\\cos2\\theta-\\frac V2$，$\\tan2\\theta_m=\\frac{\\sin2\\theta}{\\cos2\\theta-x}$（$x=V/2A$），$A_m=A\\sqrt{(\\cos2\\theta-x)^2+\\sin^22\\theta}$．$x=\\cos2\\theta$ で $\\theta_m=\\pi/4$（最大混合）．\n(2) $\\cos2\\theta=\\sqrt{1-0.09}=0.954$．$E_{\\rm res}=\\frac{\\Delta m^2c^4\\cos2\\theta}{2V}=\\frac{2.5\\times10^{-3}\\times0.954}{2\\times1.7\\times10^{-13}}\\,{\\rm eV}\\approx7.0\\times10^9\\,{\\rm eV}$．（$V=1.717\\times10^{-13}$ eV を使えば 6.9 GeV．）\n(3) 振動の位相は $2A_mL/(\\hbar c)$ で，振動長 $L_m=\\frac{2\\pi\\hbar c}{2A_m}$．真空では $L_{\\rm vac}=\\frac{\\pi\\hbar c}{A}=\\frac{4\\pi\\hbar cE}{\\Delta m^2c^4}$．共鳴で $A_m=A\\sin2\\theta$ なので $L_m=L_{\\rm vac}/\\sin2\\theta$．数値：$L_{\\rm vac}=\\frac{4\\pi\\times1.97\\times10^{-7}\\times6.9\\times10^9}{2.5\\times10^{-3}}\\,{\\rm m}\\approx6.9\\times10^6\\,{\\rm m}$，$\\sin2\\theta=0.3$ で $L_m\\approx2.3\\times10^7\\,{\\rm m}=2.3\\times10^4\\,{\\rm km}$（地球の直径の約2倍）．共鳴では変換確率の最大値は1になる．"
+   }
+  ],
+  "idea": {
+   "tex": "物質ポテンシャルは有効磁場のz成分をずらし，ちょうど打ち消すと小さな真空混合でも最大混合になる（MSW共鳴）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ニュートリノ振動",
+   "MSW効果",
+   "混合角",
+   "2準位系"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-079",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ヒッグス随伴生成の Z 偏極と等価定理",
+  "topic": "ヒッグス随伴生成の Z 偏極と等価定理",
+  "statement": {
+   "tex": "重心系エネルギー $\\sqrt s$ の $e^+e^-\\to Z^*\\to Zh$ を最低次で考える．電子質量は無視する．電子ビームを $z$ 軸とし，$Z$ の運動量を $\\boldsymbol p$（$|\\boldsymbol p|=p$，$z$ 軸と角 $\\theta$），エネルギーを $E_Z$ とする．$e^-_Le^+_R$ などヘリシティが決まった始状態では，レプトン流 $J^\\mu=\\bar v\\gamma^\\mu(\\cdots)u$ は重心系で $J^\\mu\\propto(0,1,\\pm i,0)$ の形になり，振幅は $\\mathcal M\\propto J^\\mu\\epsilon^*_\\mu(Z)$ と書ける（$ZZh$ 結合は $g_{\\mu\\nu}$ に比例）．\n\\begin{enumerate}\n\\item $Z$ の2つの横偏極と縦偏極 $\\epsilon_L=(p,E_Z\\hat{\\boldsymbol p})/m_Z$ のそれぞれについて $\\sum|J\\cdot\\epsilon^*|^2$ の角度依存性を求め，合計が $2+(p^2/m_Z^2)\\sin^2\\theta$ に比例することを示せ．\n\\item 角度積分した縦偏極と横偏極の生成断面積の比 $\\sigma_L/\\sigma_T$ を $E_Z,m_Z$ で表せ．$\\sqrt s\\to\\infty$ で何が起こるか，等価定理の観点から説明せよ．\n\\item $\\sqrt s=250\\ \\mathrm{GeV}$，$m_h=125.0\\ \\mathrm{GeV}$，$m_Z=91.19\\ \\mathrm{GeV}$ で $E_Z$ と縦偏極 $Z$ の割合 $\\sigma_L/(\\sigma_L+\\sigma_T)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 横：$1+\\cos^2\\theta$，縦：$\\dfrac{E_Z^2}{m_Z^2}\\sin^2\\theta$．和 $=2+\\dfrac{p^2}{m_Z^2}\\sin^2\\theta$．\n(2) $\\sigma_L/\\sigma_T=\\dfrac{E_Z^2}{2m_Z^2}$．高エネルギーで縦偏極が支配し，角分布は $\\sin^2\\theta$（スカラー対生成型）になる．\n(3) $E_Z\\approx110.4\\ \\mathrm{GeV}$，$\\sigma_L/\\sigma_T\\approx0.733$，縦の割合 $\\approx0.42$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $J=(0,\\boldsymbol J)$，$\\boldsymbol J=(1,\\pm i,0)$，$|\\boldsymbol J|^2=2$．$\\hat{\\boldsymbol p}=(\\sin\\theta,0,\\cos\\theta)$ とする．横偏極ベクトル $\\epsilon_{1,2}=(0,\\boldsymbol e_{1,2})$（$\\boldsymbol e_i\\perp\\hat{\\boldsymbol p}$）について $\\sum_{i}|\\boldsymbol J\\cdot\\boldsymbol e_i|^2=|\\boldsymbol J|^2-|\\boldsymbol J\\cdot\\hat{\\boldsymbol p}|^2=2-\\sin^2\\theta=1+\\cos^2\\theta$．縦偏極では $J^0=0$ より $J\\cdot\\epsilon_L=-\\frac{E_Z}{m_Z}\\boldsymbol J\\cdot\\hat{\\boldsymbol p}$，$|J\\cdot\\epsilon_L|^2=\\frac{E_Z^2}{m_Z^2}\\sin^2\\theta$．和は\n\\[ 1+\\cos^2\\theta+\\frac{E_Z^2}{m_Z^2}\\sin^2\\theta=2+\\frac{E_Z^2-m_Z^2}{m_Z^2}\\sin^2\\theta=2+\\frac{p^2}{m_Z^2}\\sin^2\\theta \\]\n（$-g_{\\mu\\nu}+p_\\mu p_\\nu/m_Z^2$ による偏極和と一致）．\n(2) $\\int_{-1}^1(1+\\cos^2\\theta)d\\cos\\theta=\\frac83$，$\\int_{-1}^1\\sin^2\\theta\\,d\\cos\\theta=\\frac43$ より\n\\[ \\frac{\\sigma_L}{\\sigma_T}=\\frac{E_Z^2}{m_Z^2}\\cdot\\frac{4/3}{8/3}=\\frac{E_Z^2}{2m_Z^2}. \\]\n全体は $\\int_{-1}^1\\left(2+\\frac{p^2}{m_Z^2}\\sin^2\\theta\\right)d\\cos\\theta=4\\left(1+\\frac{p^2}{3m_Z^2}\\right)$ に比例し，$p^2=s\\lambda/4$（$\\lambda$ は2体運動学因子）を用いると全断面積の因子 $1+s\\lambda/(12m_Z^2)$ が再現される．$\\sqrt s\\to\\infty$ では $E_Z\\simeq\\sqrt s/2$ で $\\sigma_L/\\sigma_T\\simeq s/(8m_Z^2)\\to\\infty$．縦偏極 $Z$ はヒッグス機構で食われた南部・ゴールドストーン粒子 $\\chi$ と等価（等価定理）で，過程は実質的に $e^+e^-\\to\\chi h$（スカラー対）となり角分布は $\\sin^2\\theta$ になる．\n(3) $E_Z=\\frac{s+m_Z^2-m_h^2}{2\\sqrt s}=\\frac{62500+8315.6-15625}{500}\\approx110.4\\ \\mathrm{GeV}$．$\\sigma_L/\\sigma_T=\\frac{110.38^2}{2\\times91.19^2}\\approx0.733$，縦の割合 $=0.733/1.733\\approx0.42$．"
+   }
+  ],
+  "idea": {
+   "tex": "$Zh$ 生成の角分布を偏極ごとに分解すると縦偏極の寄与が $E_Z^2/m_Z^2$ で増大し，高エネルギーでゴールドストーン粒子（等価定理）の振る舞いが現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ヒッグス生成",
+   "Zh",
+   "偏極ベクトル",
+   "縦偏極",
+   "等価定理",
+   "角分布"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-080",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 3,
+  "minutes": 35,
+  "theme": "γ-Z 干渉と前後非対称性",
+  "topic": "γ-Z 干渉と前後非対称性",
+  "statement": {
+   "tex": "$e^+e^-\\to\\mu^+\\mu^-$ を光子と $Z$ の交換（木レベル，$Z$ の幅は無視）で考える．フェルミオンの質量は無視する．$Z$ とカイラルフェルミオンの結合を $\\frac{e}{s_wc_w}g_{L,R}$，$g_L=T_3-Qs_w^2$，$g_R=-Qs_w^2$（電子・ミューオンでは $T_3=-\\frac12$，$Q=-1$）とすると，始状態 $e^-$ のカイラリティ $i$ と終状態 $\\mu^-$ のカイラリティ $j$ に対する振幅は共通因子を除いて\n\\[ A_{ij}=1+r\\,g_ig_j,\\qquad r=\\frac{s}{(s-m_Z^2)s_w^2c_w^2} \\]\nとなり，$d\\sigma/d\\cos\\theta\\propto(|A_{LL}|^2+|A_{RR}|^2)(1+\\cos\\theta)^2+(|A_{LR}|^2+|A_{RL}|^2)(1-\\cos\\theta)^2$ である（$\\theta$ は $e^-$ と $\\mu^-$ のなす角）．\n\\begin{enumerate}\n\\item 前後非対称性 $A_{FB}=\\dfrac{\\sigma(\\cos\\theta>0)-\\sigma(\\cos\\theta<0)}{\\sigma}$ を $A_{ij}$ で表せ．\n\\item $|r|\\ll1$ として $r$ の1次まで求め，$A_{FB}\\simeq\\dfrac{3r}{32}$ となることを示せ．\n\\item $\\sqrt s=35\\ \\mathrm{GeV}$，$m_Z=91.19\\ \\mathrm{GeV}$，$s_w^2=0.231$ のとき $A_{FB}$ を求めよ．一方，全断面積に対する干渉項（$r$ の1次）の相対的寄与を求め，$A_{FB}$ と比べて小さい理由を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $A_{FB}=\\dfrac34\\,\\dfrac{(|A_{LL}|^2+|A_{RR}|^2)-(|A_{LR}|^2+|A_{RL}|^2)}{\\sum_{ij}|A_{ij}|^2}$．\n(2) $A_{FB}\\simeq\\dfrac34\\cdot\\dfrac{2r(g_L-g_R)^2}{4}=\\dfrac{3r}{32}$．\n(3) $r\\approx-0.97$，$A_{FB}\\approx-0.091$（厳密な木レベル値 $-0.091$）．全断面積の干渉項の相対寄与は $\\frac r2(g_L+g_R)^2\\approx-7\\times10^{-4}$．$g_L+g_R=-\\frac12+2s_w^2$ がほぼ $0$（電子のベクトル結合が小さい）ため．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\int_0^1(1+c)^2dc=\\frac73$，$\\int_{-1}^0(1+c)^2dc=\\frac13$，全体 $\\frac83$．$(1-c)^2$ では前後が逆．$X=|A_{LL}|^2+|A_{RR}|^2$，$Y=|A_{LR}|^2+|A_{RL}|^2$ とすると $\\sigma_F-\\sigma_B\\propto2(X-Y)$，$\\sigma\\propto\\frac83(X+Y)$ で $A_{FB}=\\frac34\\frac{X-Y}{X+Y}$．\n(2) $|A_{ij}|^2\\simeq1+2rg_ig_j$．$X\\simeq2+2r(g_L^2+g_R^2)$，$Y\\simeq2+4rg_Lg_R$，$X-Y=2r(g_L-g_R)^2=2rT_3^2=r/2$，$X+Y\\simeq4$．よって $A_{FB}\\simeq\\frac34\\cdot\\frac{r/2}{4}=\\frac{3r}{32}$．差 $g_L-g_R=T_3$ は軸性結合で，$s_w$ によらない．\n(3) $s=1225\\ \\mathrm{GeV^2}$，$s-m_Z^2=-7090$，$s_w^2c_w^2=0.1776$ で $r=\\frac{1225}{-7090\\times0.1776}\\approx-0.973$．$A_{FB}\\simeq\\frac{3\\times(-0.973)}{32}\\approx-0.091$（$r^2$ まで含めた木レベルの厳密値も $-0.091$）．\n全断面積：$\\frac{X+Y}{4}\\simeq1+\\frac r2(g_L+g_R)^2$．$g_L+g_R=-\\frac12+2s_w^2=-0.038$ より相対寄与 $\\frac{-0.973}{2}\\times0.00144\\approx-7\\times10^{-4}$．干渉項は電子とミューオンのベクトル結合 $g_V\\propto g_L+g_R$ の積に比例し，これが $1-4s_w^2$ で強く抑制されるのに対し，前後非対称性は軸性結合 $g_L-g_R$ の積に比例して抑制されない．このため $Z$ 極よりずっと低いエネルギーでも，全断面積はほぼ QED のままなのに角分布には $10\\%$ 近い非対称が現れる．"
+   }
+  ],
+  "idea": {
+   "tex": "γ-Z 干渉は全断面積ではベクトル結合（$1-4s_w^2$ で小さい）に，前後非対称性では軸性結合に比例するので，低エネルギーでも角分布にだけ大きな弱い相互作用の効果が現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "γ-Z干渉",
+   "前後非対称性",
+   "ヘリシティ振幅",
+   "ワインバーグ角",
+   "ベクトル結合",
+   "軸性結合"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-081",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 3,
+  "minutes": 35,
+  "theme": "荷電パイ中間子崩壊のヘリシティ抑制と擬スカラー新物理",
+  "topic": "荷電パイ中間子崩壊のヘリシティ抑制と擬スカラー新物理",
+  "statement": {
+   "tex": "低エネルギー有効相互作用\n\\[ \\mathcal{L}=-\\frac{G_F V_{ud}}{\\sqrt2}\\Big[\\bar u\\gamma^\\alpha(1-\\gamma_5)d\\ \\bar\\ell\\gamma_\\alpha(1-\\gamma_5)\\nu+\\epsilon_P\\,\\bar u\\gamma_5 d\\ \\bar\\ell(1-\\gamma_5)\\nu\\Big]+\\text{h.c.} \\]\nによる $\\pi^-\\to\\ell^-\\bar\\nu$（$\\ell=e,\\mu$）を考える．$\\langle0|\\bar u\\gamma^\\alpha\\gamma_5d|\\pi^-(p)\\rangle=-if_\\pi p^\\alpha$ とする．\n\\begin{enumerate}\n\\item $\\epsilon_P=0$ で $\\Gamma(\\pi\\to\\ell\\bar\\nu)=\\frac{G_F^2|V_{ud}|^2}{8\\pi}f_\\pi^2m_\\ell^2m_\\pi\\big(1-\\frac{m_\\ell^2}{m_\\pi^2}\\big)^2$ を導け．$\\tau_\\pi=2.603\\times10^{-8}$ s，$\\mathrm{BR}(\\mu\\nu)=0.99988$，$G_F=1.1664\\times10^{-5}\\,\\mathrm{GeV^{-2}}$，$m_\\pi=139.57$ MeV，$m_\\mu=105.66$ MeV，$V_{ud}=1$ として $f_\\pi$ を求め，$R=\\Gamma(e\\nu)/\\Gamma(\\mu\\nu)$ を数値で求めよ（$m_e=0.511$ MeV）．\n\\item 軸性カレントの発散を使って $\\langle0|\\bar u\\gamma_5d|\\pi^-\\rangle$ を $f_\\pi$ とクォーク質量で表し，$\\epsilon_P\\ne0$ のときの $R$ の変化を $\\epsilon_P$ の1次で求めよ．$m_u+m_d=7$ MeV として，$R$ を $0.1\\%$ の精度で測ると $|\\epsilon_P|$ にどの程度の制限がつくか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 導出（解説参照）．$f_\\pi\\approx128$ MeV，$R_{\\rm SM}=1.283\\times10^{-4}$．\n(2) $\\langle0|\\bar u\\gamma_5d|\\pi^-\\rangle=\\dfrac{if_\\pi m_\\pi^2}{m_u+m_d}$．振幅は $m_\\ell\\to m_\\ell+\\epsilon_P\\dfrac{m_\\pi^2}{m_u+m_d}$ と置き換わり，$\\dfrac{R}{R_{\\rm SM}}\\simeq1+2\\epsilon_P\\dfrac{m_\\pi^2}{m_u+m_d}\\Big(\\dfrac1{m_e}-\\dfrac1{m_\\mu}\\Big)\\approx1+1.08\\times10^4\\,\\epsilon_P$．$|\\epsilon_P|\\lesssim9\\times10^{-8}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} h.c. 項 $\\bar u\\Gamma d\\,\\bar\\ell\\Gamma'\\nu$ が $\\pi^-\\to\\ell^-\\bar\\nu$ を起こす．ベクトル部分の行列要素はパリティで消え，$\\langle0|\\bar u\\gamma^\\alpha(-\\gamma_5)d|\\pi\\rangle=if_\\pi p^\\alpha$．$p=p_\\ell+p_\\nu$ と運動方程式 $\\bar u_\\ell\\not p_\\ell=m_\\ell\\bar u_\\ell$，$\\not p_\\nu(1-\\gamma_5)v_\\nu=(1+\\gamma_5)\\not p_\\nu v_\\nu=0$ より\n\\[ \\mathcal M=-i\\frac{G_FV_{ud}}{\\sqrt2}f_\\pi\\,m_\\ell\\,\\bar u_\\ell(1-\\gamma_5)v_\\nu . \\]\n$\\sum|\\bar u(1-\\gamma_5)v|^2=\\mathrm{tr}[(\\not p_\\ell+m_\\ell)(1-\\gamma_5)\\not p_\\nu(1+\\gamma_5)]=8p_\\ell\\cdot p_\\nu=4(m_\\pi^2-m_\\ell^2)$．2体崩壊 $\\Gamma=\\frac{|\\boldsymbol p|}{8\\pi m_\\pi^2}\\sum|\\mathcal M|^2$，$|\\boldsymbol p|=\\frac{m_\\pi^2-m_\\ell^2}{2m_\\pi}$ より\n\\[ \\Gamma=\\frac{G_F^2|V_{ud}|^2}{8\\pi}f_\\pi^2m_\\ell^2m_\\pi\\Big(1-\\frac{m_\\ell^2}{m_\\pi^2}\\Big)^2. \\]\n$m_\\ell$ に比例するのは，$V-A$ で $\\bar\\nu$ が右巻き，スピン0の崩壊で $\\ell^-$ も右巻きヘリシティを要し，それが質量に比例してしか許されないため．\n数値：$\\Gamma_{\\mu\\nu}=\\hbar\\,\\mathrm{BR}/\\tau=2.528\\times10^{-17}$ GeV から $f_\\pi=128$ MeV（放射補正を含めると約130 MeV）．\n\\[ R_{\\rm SM}=\\frac{m_e^2}{m_\\mu^2}\\Big(\\frac{m_\\pi^2-m_e^2}{m_\\pi^2-m_\\mu^2}\\Big)^2=1.283\\times10^{-4}. \\]\n\n\\textbf{(2)} Dirac 方程式から $\\partial_\\alpha(\\bar u\\gamma^\\alpha\\gamma_5d)=i(m_u+m_d)\\bar u\\gamma_5d$．一方 $\\langle0|\\partial_\\alpha(\\bar u\\gamma^\\alpha\\gamma_5d)(x)|\\pi\\rangle=(-ip_\\alpha)(-if_\\pi p^\\alpha)e^{-ipx}=-f_\\pi m_\\pi^2e^{-ipx}$．よって\n\\[ \\langle0|\\bar u\\gamma_5d|\\pi^-\\rangle=\\frac{if_\\pi m_\\pi^2}{m_u+m_d}. \\]\n擬スカラー項の振幅は $-i\\frac{G_FV_{ud}}{\\sqrt2}f_\\pi\\,\\epsilon_P\\frac{m_\\pi^2}{m_u+m_d}\\bar u_\\ell(1-\\gamma_5)v_\\nu$ で，(1) と同じスピノル構造をもつ．したがって\n\\[ \\Gamma_\\ell\\propto\\Big|m_\\ell+\\epsilon_P\\frac{m_\\pi^2}{m_u+m_d}\\Big|^2\\Big(1-\\frac{m_\\ell^2}{m_\\pi^2}\\Big)^2, \\]\n\\[ \\frac{R}{R_{\\rm SM}}=\\frac{|1+\\epsilon_PX/m_e|^2}{|1+\\epsilon_PX/m_\\mu|^2}\\simeq1+2\\epsilon_PX\\Big(\\frac1{m_e}-\\frac1{m_\\mu}\\Big),\\quad X=\\frac{m_\\pi^2}{m_u+m_d}=2.78\\,\\mathrm{GeV}. \\]\n係数は $2\\times2783\\times(1.957-0.0095)\\approx1.08\\times10^4$．$0.1\\%$ の精度なら $|\\epsilon_P|\\lesssim10^{-3}/1.08\\times10^4\\approx9\\times10^{-8}$．擬スカラー相互作用はヘリシティ抑制を受けず，さらに $m_\\pi^2/(m_u+m_d)$ で増幅されるので，$R$ は極めて敏感な検証になる．"
+   }
+  ],
+  "idea": {
+   "tex": "π→ℓν の m_ℓ 比例（ヘリシティ抑制）は V-A 構造の帰結で，擬スカラー結合はこれを破り，しかも PCAC で m_π^2/(m_u+m_d) だけ増幅されるので e/μ 比が新物理に極端に敏感になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "パイ中間子崩壊",
+   "f_π",
+   "ヘリシティ抑制",
+   "PCAC",
+   "レプトン普遍性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-082",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 3,
+  "minutes": 35,
+  "theme": "カレントの計算と前後方非対称度",
+  "topic": "カレントの計算と前後方非対称度",
+  "statement": {
+   "tex": "質量ゼロのフェルミオンのカイラル表示 $\\gamma^0=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$，$\\gamma^i=\\begin{pmatrix}0&\\sigma^i\\\\-\\sigma^i&0\\end{pmatrix}$ を用いる．重心系で $\\mu^-$ が $\\boldsymbol n=(\\sin\\theta,0,\\cos\\theta)$ 方向，$\\mu^+$ が $-\\boldsymbol n$ 方向にエネルギー $E$ で飛ぶ．$u_R=\\sqrt{2E}\\,(0,\\xi_+)^T$，$u_L=\\sqrt{2E}\\,(\\xi_-,0)^T$（$\\xi_\\pm$ は $\\boldsymbol\\sigma\\cdot\\boldsymbol n$ の固有値 $\\pm1$ の規格化固有ベクトル）とする．\n\\begin{enumerate}\n\\item $j^\\mu=\\bar u(\\mu^-)\\gamma^\\mu v(\\mu^+)$ がヘリシティの同じ組（$\\mu^-_R\\mu^+_R$ など）で0となることを，$\\gamma^0\\gamma^\\mu$ のブロック構造から示せ．\n\\item 光子の代わりに，カイラリティごとに結合定数 $c_L,c_R$ をもつ中性ベクトル粒子だけが交換されるとする．微分断面積が\n\\[ \\frac{d\\sigma}{d\\cos\\theta}\\propto(c_L^{e2}c_L^{\\mu2}+c_R^{e2}c_R^{\\mu2})(1+\\cos\\theta)^2+(c_L^{e2}c_R^{\\mu2}+c_R^{e2}c_L^{\\mu2})(1-\\cos\\theta)^2 \\]\nとなることを用いて，前後方非対称度 $A_{FB}=(\\sigma_F-\\sigma_B)/(\\sigma_F+\\sigma_B)$ が $A_{FB}=\\frac34\\mathcal A_e\\mathcal A_\\mu$，$\\mathcal A_f=\\dfrac{c_L^{f2}-c_R^{f2}}{c_L^{f2}+c_R^{f2}}$ となることを示せ．\n\\item 荷電レプトンの $Z$ 結合 $c_L=-\\frac12+\\sin^2\\theta_W$，$c_R=\\sin^2\\theta_W$ で $\\sin^2\\theta_W=0.2315$ のとき $A_{FB}$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) 証明（解説参照）　(3) $\\mathcal A_\\ell\\approx0.147$，$A_{FB}\\approx0.0162$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $\\gamma^0\\gamma^0=1$（ブロック対角），$\\gamma^0\\gamma^i=\\begin{pmatrix}-\\sigma^i&0\\\\0&\\sigma^i\\end{pmatrix}$（ブロック対角）．よって $\\gamma^0\\gamma^\\mu$ は上（左巻き）成分どうし，下（右巻き）成分どうしを結ぶ．$j^\\mu=u^\\dagger\\gamma^0\\gamma^\\mu v$ が0でないには $u$ と $v$ が同じブロックに成分をもつ必要がある．反粒子のスピノル $v$ では，ヘリシティ $+$ の反粒子は上（左巻きカイラリティ）成分，ヘリシティ $-$ は下成分にのる．$\\mu^-_R$（$u$ は下成分）と $\\mu^+_R$（$v$ は上成分）ではブロックが異なり $j^\\mu=0$．$\\mu^-_L\\mu^+_L$ も同様．逆向きの組では $j^\\mu=2E(0,\\pm\\cos\\theta,-i,\\mp\\sin\\theta)$ 型で0でない．\n\\item $\\cos\\theta=c$ として $f(c)=X(1+c)^2+Y(1-c)^2$，$X=c_L^{e2}c_L^{\\mu2}+c_R^{e2}c_R^{\\mu2}$，$Y=c_L^{e2}c_R^{\\mu2}+c_R^{e2}c_L^{\\mu2}$．\n$\\int_0^1(1+c)^2dc=\\frac73$，$\\int_0^1(1-c)^2dc=\\frac13$ より $\\sigma_F\\propto\\frac73X+\\frac13Y$，$\\sigma_B\\propto\\frac13X+\\frac73Y$．\n\\[ A_{FB}=\\frac{2(X-Y)}{\\frac83(X+Y)}=\\frac34\\frac{X-Y}{X+Y}. \\]\n$X-Y=(c_L^{e2}-c_R^{e2})(c_L^{\\mu2}-c_R^{\\mu2})$，$X+Y=(c_L^{e2}+c_R^{e2})(c_L^{\\mu2}+c_R^{\\mu2})$ なので $A_{FB}=\\frac34\\mathcal A_e\\mathcal A_\\mu$．光子交換では $c_L=c_R$ で $A_{FB}=0$．\n\\item $c_L=-0.2685$，$c_R=0.2315$．$c_L^2=0.07209$，$c_R^2=0.05359$，$\\mathcal A_\\ell=0.01850/0.12568=0.1472$．$A_{FB}=\\frac34(0.1472)^2=0.0162$．$\\sin^2\\theta_W$ が $1/4$ に近いため $c_L^2\\approx c_R^2$ となり，非対称度は小さいが $\\sin^2\\theta_W$ に非常に敏感である．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "ベクトル・軸性結合のカイラル分解で各ヘリシティ振幅の角度依存性が決まり，左右の結合の差が前後方非対称度として現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "カレント",
+   "カイラル表示",
+   "前後方非対称度",
+   "Zボソン",
+   "ワインバーグ角"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-083",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 3,
+  "minutes": 25,
+  "theme": "荷電π中間子崩壊のヘリシティ抑制",
+  "topic": "荷電π中間子崩壊のヘリシティ抑制",
+  "statement": {
+   "tex": "静止した $\\pi^+$（$m_\\pi=139.57\\,\\mathrm{MeV}$）の二体崩壊 $\\pi^+\\to\\ell^+\\nu_\\ell$（$\\ell=e,\\mu$，$m_e=0.511$，$m_\\mu=105.66\\,\\mathrm{MeV}$，ニュートリノ質量は無視，$c=1$）を考える．\n\\begin{enumerate}\n\\item 荷電レプトンの運動量と $1-\\beta_\\ell$ を $m_\\pi,m_\\ell$ で表し，$e$ と $\\mu$ について数値を求めよ．\n\\item ニュートリノは左巻きで，$\\pi$ のスピンは0である．角運動量保存から $\\ell^+$ が「本来の弱い相互作用が好むのと逆」のヘリシティを持つ必要があることを説明し，その振幅が $\\sqrt{1-\\beta_\\ell}$ に比例することから崩壊幅が $\\Gamma_\\ell\\propto m_\\ell^2(m_\\pi^2-m_\\ell^2)^2$ となることを用いて，比 $\\Gamma_e/\\Gamma_\\mu$ を数値で求めよ．\n\\item 位相空間だけで考えると $\\Gamma_e/\\Gamma_\\mu$ は 1 より大きいか小さいか．(2) の結果との違いの意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p=\\dfrac{m_\\pi^2-m_\\ell^2}{2m_\\pi}$，$1-\\beta=\\dfrac{2m_\\ell^2}{m_\\pi^2+m_\\ell^2}$；$e$：$69.8\\,\\mathrm{MeV}$，$2.7\\times10^{-5}$，$\\mu$：$29.8\\,\\mathrm{MeV}$，$0.73$ (2) $\\approx1.28\\times10^{-4}$ (3) 1より大きい（約5.5倍）；ヘリシティ抑制が支配"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $p=\\dfrac{m_\\pi^2-m_\\ell^2}{2m_\\pi}$，$E_\\ell=\\dfrac{m_\\pi^2+m_\\ell^2}{2m_\\pi}$，$\\beta=\\dfrac{m_\\pi^2-m_\\ell^2}{m_\\pi^2+m_\\ell^2}$，$1-\\beta=\\dfrac{2m_\\ell^2}{m_\\pi^2+m_\\ell^2}$．\n$e$：$p=69.78\\,\\mathrm{MeV}$，$1-\\beta=2.68\\times10^{-5}$．$\\mu$：$p=29.79\\,\\mathrm{MeV}$，$1-\\beta=0.729$．\n\n(2) 静止系で $\\ell^+$ と $\\nu$ は逆向きに飛ぶ．$\\nu$ は左巻き（スピンが運動と逆）で，全角運動量0のため $\\ell^+$ のスピンも自分の運動方向と逆，つまり $\\ell^+$ も左巻き．しかし $V-A$ 相互作用は反レプトンを右巻きで作り，左巻き成分の振幅は $\\sqrt{1-\\beta}\\sim m_\\ell/E$ に比例して抑制される．これを位相空間と合わせると $\\Gamma_\\ell\\propto m_\\ell^2(m_\\pi^2-m_\\ell^2)^2$．\n\\[ \\frac{\\Gamma_e}{\\Gamma_\\mu}=\\frac{m_e^2}{m_\\mu^2}\\left(\\frac{m_\\pi^2-m_e^2}{m_\\pi^2-m_\\mu^2}\\right)^2=2.339\\times10^{-5}\\times5.487=1.28\\times10^{-4}. \\]\n\n(3) ヘリシティ抑制が無い（$m_\\ell^2$ の因子が無い）とすると $\\Gamma_\\ell\\propto(m_\\pi^2-m_\\ell^2)^2$ で，比は $(m_\\pi^2-m_e^2)^2/(m_\\pi^2-m_\\mu^2)^2=5.49$ と電子のほうが大きい（運動量も $p_e/p_\\mu=2.34$）．それにも関わらず実際は $10^{-4}$ に抑制される．これは電子がほぼ光速（$1-\\beta\\sim10^{-5}$）でヘリシティがほぼ固定されることの直接の結果で，$V-A$ 構造の証拠となる．"
+   }
+  ],
+  "idea": {
+   "tex": "スピン0粒子の二体レプトン崩壊は角運動量保存と V−A のカイラリティで軽いレプトンほど強く抑制され，位相空間の直感と逆の結果を与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "π中間子崩壊",
+   "ヘリシティ抑制",
+   "V-A",
+   "二体崩壊",
+   "レプトン普遍性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-084",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 3,
+  "minutes": 30,
+  "theme": "タウ寿命と分岐比からQCD補正を抜き出す",
+  "topic": "タウ寿命と分岐比からQCD補正を抜き出す",
+  "statement": {
+   "tex": "ミューオンの崩壊幅は\n\\[ \\Gamma(\\mu\\to e\\nu\\bar\\nu)=\\frac{G_F^2m_\\mu^5}{192\\pi^3} \\]\nで与えられ（電子質量は無視），終状態のレプトン質量 $m$ を取り入れると位相空間因子 $f(x)=1-8x+8x^3-x^4-12x^2\\ln x$（$x=m^2/M^2$，$M$ は親粒子の質量）が掛かる．数値は $m_\\mu=105.66$ MeV，$m_\\tau=1776.9$ MeV，$\\tau_\\mu=2.197\\times10^{-6}$ s とする．タウのハドロン崩壊は $\\tau\\to\\nu_\\tau\\,d'\\bar u$（$d'$ は Cabibbo 回転したクォーク，$|V_{ud}|^2+|V_{us}|^2=1$）とし，$s$ 以外のクォーク質量は無視する．\n\\begin{enumerate}\n\\item 位相空間因子と QCD 補正をすべて無視し，崩壊チャネルの数え上げだけで $B(\\tau\\to e\\nu\\bar\\nu)$ と寿命 $\\tau_\\tau$ を予言せよ．\n\\item 測定値 $B(\\tau\\to e\\nu\\bar\\nu)=0.1782$ を用いる．ミューオンチャネルの位相空間因子を取り入れ，ハドロンチャネルの幅を $N_c(1+\\delta)$ 倍（電子チャネル比）と書いたとき，$N_c=3$ として $\\delta$ を求めよ．$\\delta=\\alpha_s/\\pi$ と見なしたときの $\\alpha_s$ の値はもっともらしいか論ぜよ．\n\\item 測定された寿命 $\\tau_\\tau=290.3$ fs と (2) の分岐比から，タウと弱い相互作用の結合の強さ $g_\\tau$ とミューオンの $g_\\mu$ の比 $g_\\tau/g_\\mu$ を求めよ（$\\Gamma\\propto g_\\ell^2 g_e^2$ とする）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $B_e=\\frac15$，$\\tau_\\tau=\\frac15\\tau_\\mu(m_\\mu/m_\\tau)^5\\approx3.27\\times10^{-13}$ s．　(2) $\\delta\\approx0.213$；1次で $\\alpha_s\\approx0.67$ となり大きすぎ，高次補正が重要（実際 $\\alpha_s(m_\\tau)\\approx0.33$）．　(3) $(g_\\tau/g_\\mu)^2\\approx1.0026$，$g_\\tau/g_\\mu\\approx1.001$（レプトン普遍性と整合）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Gamma_e\\equiv\\Gamma(\\tau\\to e\\nu\\bar\\nu)=G_F^2m_\\tau^5/192\\pi^3$．$\\mu$ チャネルも同じ，ハドロンは $d'\\bar u$ が色3つで $3\\Gamma_e$．全幅 $5\\Gamma_e$ なので $B_e=\\frac15$．\n\\[ \\tau_\\tau=\\frac{B_e}{\\Gamma_e}=\\frac15\\,\\tau_\\mu\\left(\\frac{m_\\mu}{m_\\tau}\\right)^5=\\frac15\\times2.197\\times10^{-6}\\times7.43\\times10^{-7}\\approx3.27\\times10^{-13}\\ \\text{s}. \\]\n（測定値 290 fs より約 13\\% 長い．）\n\n(2) $x_\\mu=(m_\\mu/m_\\tau)^2=3.54\\times10^{-3}$ で $f(x_\\mu)=0.9726$．電子チャネルは $f\\approx1$．\n\\[ \\frac1{B_e}=1+f(x_\\mu)+N_c(1+\\delta)\\ \\Rightarrow\\ 3(1+\\delta)=\\frac1{0.1782}-1-0.9726=3.639 \\]\nよって $\\delta=0.213$．$\\delta=\\alpha_s/\\pi$ とすると $\\alpha_s\\approx0.67$．$m_\\tau$ のスケールでの値（$\\approx0.33$）の2倍で大きすぎる．$\\alpha_s/\\pi\\approx0.1$ と小さくないため $(\\alpha_s/\\pi)^2$ 以上の項（係数が約5.2と大きい）が無視できず，1次の式で抜き出すと過大評価になる．逆に，正しい高次補正を入れたこの量は $\\alpha_s(m_\\tau)$ の精密決定に使われる．\n\n(3) $\\Gamma_e\\propto g_\\tau^2g_e^2m_\\tau^5$，$\\Gamma_\\mu^{\\text{tot}}\\propto g_\\mu^2 g_e^2m_\\mu^5$．$\\Gamma_e=B_e/\\tau_\\tau$，$\\Gamma_\\mu^{\\text{tot}}=1/\\tau_\\mu$ なので\n\\[ \\left(\\frac{g_\\tau}{g_\\mu}\\right)^2=\\frac{B_e\\,\\tau_\\mu}{\\tau_\\tau}\\left(\\frac{m_\\mu}{m_\\tau}\\right)^5=\\frac{0.1782\\times2.197\\times10^{-6}}{2.903\\times10^{-13}}\\times7.43\\times10^{-7}\\approx1.0026. \\]\n$g_\\tau/g_\\mu\\approx1.001$ で，レプトン普遍性が 0.1\\% の精度で成り立つ（電子の位相空間因子の補正は $10^{-6}$ 程度で無視できる）．"
+   }
+  ],
+  "idea": {
+   "tex": "m^5 則でタウ寿命を出すだけでなく，分岐比を逆に使って QCD 補正の大きさとレプトン普遍性を抜き出す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "タウ崩壊",
+   "フェルミ理論",
+   "m^5則",
+   "分岐比",
+   "QCD補正",
+   "レプトン普遍性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-085",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 3,
+  "minutes": 30,
+  "theme": "CKM行列のパラメータ数とJarlskog不変量",
+  "topic": "CKM行列のパラメータ数とJarlskog不変量",
+  "statement": {
+   "tex": "$N$ 世代のクォークの混合行列 $V$（$N\\times N$ ユニタリ行列）を考える．\n\\begin{enumerate}\n\\item 一般の $N\\times N$ ユニタリ行列の実パラメータ数は $N^2$ である．クォーク場の位相の付け替えで消せる位相の個数を考え，物理的なパラメータ数を求めよ．さらにそれを「回転角（実直交行列のパラメータ）」と「複素位相」に分け，$N=2,3,4$ での個数を答えよ．\n\\item $N=3$ で，$s_{ij}=\\sin\\theta_{ij},\\ c_{ij}=\\cos\\theta_{ij}$ として\n\\[ V=\\begin{pmatrix} c_{12}c_{13} & s_{12}c_{13} & s_{13}e^{-i\\delta}\\\\ -s_{12}c_{23}-c_{12}s_{23}s_{13}e^{i\\delta} & c_{12}c_{23}-s_{12}s_{23}s_{13}e^{i\\delta} & s_{23}c_{13}\\\\ s_{12}s_{23}-c_{12}c_{23}s_{13}e^{i\\delta} & -c_{12}s_{23}-s_{12}c_{23}s_{13}e^{i\\delta} & c_{23}c_{13}\\end{pmatrix} \\]\nと書く（行は $u,c,t$，列は $d,s,b$）．$V$ が任意の実数 $\\theta_{ij},\\delta$ に対してユニタリであることを，$V$ が 3 つの回転行列と位相行列の積に分解できることから示せ．また $J\\equiv \\mathrm{Im}\\,(V_{us}V_{cb}V_{ub}^{*}V_{cs}^{*})$ を $\\theta_{ij},\\delta$ で表せ．\n\\item ユニタリ性から得られる 6 つの「ユニタリ三角形」（例えば $\\sum_i V_{id}V_{ib}^{*}=0$）は，形は大きく異なるがすべて面積が等しく $|J|/2$ であることを示せ．$s_{12}=0.2250,\\ s_{23}=0.0418,\\ s_{13}=0.00369,\\ \\delta=1.144$ のとき $J$ の値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(N-1)^2$ 個；角 $N(N-1)/2$，位相 $(N-1)(N-2)/2$．$N=2$: 角1・位相0，$N=3$: 角3・位相1，$N=4$: 角6・位相3．\n(2) $J=c_{12}c_{23}c_{13}^2 s_{12}s_{23}s_{13}\\sin\\delta$．\n(3) 証明（解説参照）．$J\\approx 3.08\\times10^{-5}$（三角形の面積 $\\approx1.54\\times10^{-5}$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $2N$ 個のクォーク場それぞれに位相 $q\\to e^{i\\phi_q}q$ をかけると $V_{ij}\\to e^{i(\\phi_{d_j}-\\phi_{u_i})}V_{ij}$ となる．位相差だけが効き，全体の共通位相（$2N$ 個すべてを同じだけ回す）は $V$ を変えないので，消せる位相は $2N-1$ 個．よって物理的パラメータは $N^2-(2N-1)=(N-1)^2$ 個．実直交行列 $O(N)$ のパラメータ数（回転角）は $N(N-1)/2$ であり，残り\n\\[ (N-1)^2-\\frac{N(N-1)}{2}=\\frac{(N-1)(N-2)}{2} \\]\nが複素位相．$N=2$: $(1,0)$，$N=3$: $(3,1)$，$N=4$: $(6,3)$．特に $N\\le2$ では CP 非保存の位相が存在しない．\n\n(2) $R_{23}(\\theta_{23})$，$R_{12}(\\theta_{12})$ を通常の実回転，$U_\\delta=\\mathrm{diag}(1,1,e^{i\\delta})$ として\n\\[ V=R_{23}\\,\\big(U_\\delta^{\\dagger} R_{13} U_\\delta\\big)\\,R_{12},\\quad R_{13}=\\begin{pmatrix}c_{13}&0&s_{13}\\\\0&1&0\\\\-s_{13}&0&c_{13}\\end{pmatrix} \\]\nと書ける（$U_\\delta^\\dagger R_{13}U_\\delta$ の (1,3) 成分が $s_{13}e^{-i\\delta}$，(3,1) 成分が $-s_{13}e^{i\\delta}$）．各因子はユニタリ（実直交行列，あるいはユニタリ行列による相似変換）で，ユニタリ行列の積はユニタリだから $VV^\\dagger=1$ が任意の実パラメータで成り立つ．直接 $(VV^\\dagger)_{11}=c_{13}^2(c_{12}^2+s_{12}^2)+s_{13}^2=1$ なども確かめられる．\n\n$J$ は $V_{us}=s_{12}c_{13}$，$V_{cb}=s_{23}c_{13}$，$V_{ub}^*=s_{13}e^{i\\delta}$，$V_{cs}^*=c_{12}c_{23}-s_{12}s_{23}s_{13}e^{-i\\delta}$ より\n\\[ V_{us}V_{cb}V_{ub}^*V_{cs}^*=s_{12}s_{23}s_{13}c_{13}^2\\left(c_{12}c_{23}e^{i\\delta}-s_{12}s_{23}s_{13}\\right) \\]\nで，虚部は $J=c_{12}c_{23}c_{13}^2s_{12}s_{23}s_{13}\\sin\\delta$．\n\n(3) 例えば列 $d,b$ の直交性 $z_u+z_c+z_t=0$，$z_i=V_{id}V_{ib}^*$ を考える．3 つの複素数の和が 0 なので複素平面上で閉じた三角形をなし，その面積は $\\frac12|\\mathrm{Im}(z_u z_c^{*})|$（$z_t=-z_u-z_c$ を使えば $\\mathrm{Im}(z_cz_t^*)=\\mathrm{Im}(z_tz_u^*)=\\mathrm{Im}(z_uz_c^*)$ で辺の選び方に依らない）．ここで $\\mathrm{Im}(V_{ij}V_{kl}V_{il}^*V_{kj}^*)$ はユニタリ性から $J\\sum_{m,n}\\epsilon_{ikm}\\epsilon_{jln}$ の形に符号を除いて一意に決まる（任意の 2 行 2 列から作る四重積の虚部は，$\\sum_k V_{ik}V_{jk}^*=\\delta_{ij}$ を使って他の四重積で書き換えると互いに $\\pm$ しか違わない）．よってどの三角形の面積も $|J|/2$．またこれは位相の付け替え $V_{ij}\\to e^{i(\\phi_j-\\phi_i)}V_{ij}$ で不変（各因子の位相が打ち消し合う）なので物理量である．\n\n数値：$c_{12}=0.97436,\\ c_{23}=0.99913,\\ c_{13}\\simeq0.999993$，$\\sin1.144=0.9104$ より\n\\[ J=0.97436\\times0.99913\\times0.99999\\times0.2250\\times0.0418\\times0.00369\\times0.9104\\approx3.08\\times10^{-5}. \\]\n三角形の面積はすべて $1.54\\times10^{-5}$．$N=2$ では位相が無いので $J=0$ で，CP 非保存には少なくとも 3 世代が必要．"
+   }
+  ],
+  "idea": {
+   "tex": "位相の付け替え自由度で物理パラメータを数え，ユニタリ性から全てのユニタリ三角形の面積が単一の位相不変量 J/2 に一致することを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "CKM行列",
+   "ユニタリ性",
+   "Jarlskog不変量",
+   "CP非保存",
+   "ユニタリ三角形"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-086",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 3,
+  "minutes": 30,
+  "theme": "GIM機構の一般世代証明と抑制の大きさ",
+  "topic": "GIM機構の一般世代証明と抑制の大きさ",
+  "statement": {
+   "tex": "中性 K 中間子の稀崩壊 $K_L\\to\\mu^+\\mu^-$ のような $s\\to d$ のフレーバー変化中性カレント過程は，標準模型ではループでのみ起こり，その振幅は上型クォーク $i$ が内線を走る寄与の和\n\\[ \\mathcal{A}=A_0\\sum_{i} \\lambda_i\\,F(x_i),\\qquad \\lambda_i=V_{is}^{*}V_{id},\\quad x_i=\\frac{m_i^2}{M_W^2} \\]\nで与えられるとする（$A_0$ は共通の定数，$F$ は滑らかな関数）．\n\\begin{enumerate}\n\\item 混合行列 $V$ が任意の世代数 $N$ でユニタリなら，$\\mathcal{A}=A_0\\sum_{i\\ne 1}\\lambda_i\\,[F(x_i)-F(x_1)]$ と書けることを示し，すべての上型クォークの質量が等しければ $\\mathcal{A}=0$ となることを示せ．また $V$ が（より大きな行列の一部であるなどの理由で）ユニタリでない場合に何が起こるか述べよ．\n\\item $F(x)=F_0+x$（$F_0=1$）とモデル化する．2 世代（$u,c$，Cabibbo 角 $\\theta_C$）の場合の振幅と，$c$ クォークが存在せず $u$ だけが内線を走る場合の振幅の比 $|\\mathcal{A}_{u,c}/\\mathcal{A}_{u}|$ を求め，崩壊率の抑制因子を数値で評価せよ．$m_u\\to0$，$m_c=1.27\\ \\mathrm{GeV}$，$M_W=80.38\\ \\mathrm{GeV}$ とする．\n\\item 3 世代で同じモデルを用い，$|\\lambda_c|=0.22$，$|\\lambda_t|=3.3\\times10^{-4}$，$m_t=172.7\\ \\mathrm{GeV}$ とする．$t$ の寄与と $c$ の寄与の大きさの比 $|\\lambda_t x_t|/|\\lambda_c x_c|$ を求め，何が言えるか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．非ユニタリなら $\\sum_i\\lambda_i\\ne0$ で質量に依らない $F_0\\sum_i\\lambda_i$ 項が残り，GIM 抑制が破れる．\n(2) $|\\mathcal{A}_{u,c}/\\mathcal{A}_u|=x_c/F_0\\approx2.5\\times10^{-4}$，崩壊率は $\\approx6.2\\times10^{-8}$ 倍．\n(3) $\\approx28$．小さな混合にもかかわらず $t$ の寄与が支配的．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $V$ がユニタリなら $V^\\dagger V=1$ の $(s,d)$ 成分から $\\sum_{i=1}^{N}V_{is}^*V_{id}=0$，すなわち $\\sum_i\\lambda_i=0$（世代数によらない）．よって $\\lambda_1=-\\sum_{i\\ne1}\\lambda_i$ を代入して\n\\[ \\mathcal{A}=A_0\\Big[\\sum_{i\\ne1}\\lambda_iF(x_i)-\\sum_{i\\ne1}\\lambda_iF(x_1)\\Big]=A_0\\sum_{i\\ne1}\\lambda_i\\,[F(x_i)-F(x_1)]. \\]\n全質量が等しければ各括弧が 0 で $\\mathcal{A}=0$．つまり振幅は $F$ に定数を加えても不変で，質量の差（質量の非縮退）だけが FCNC を生む．これが任意の $N$ での GIM 機構．\n$V$ が非ユニタリ（例えば 4 番目の重い世代があって 3×3 部分だけを見ている）の場合，$\\sum_{i=u,c,t}\\lambda_i=-V_{t's}^*V_{t'd}\\ne0$ となり，$F$ の定数部分 $F_0\\sum\\lambda_i$ が抑制なしに残る（全体としてユニタリなら $t'$ の寄与が加わり，結局 $t'$ の質量差に比例する形に戻る）．\n\n(2) 2 世代では $\\lambda_u=\\cos\\theta_C\\sin\\theta_C$，$\\lambda_c=-\\sin\\theta_C\\cos\\theta_C$（符号は規約による）．\n\\[ \\mathcal{A}_{u,c}=A_0 s_Cc_C\\,[F(x_u)-F(x_c)]=-A_0s_Cc_C\\,x_c\\quad(x_u\\to0), \\]\n一方 $c$ が無ければ $\\mathcal{A}_u=A_0s_Cc_C F(0)=A_0s_Cc_CF_0$．比は\n\\[ \\left|\\frac{\\mathcal{A}_{u,c}}{\\mathcal{A}_u}\\right|=\\frac{x_c}{F_0}=\\left(\\frac{1.27}{80.38}\\right)^2=2.50\\times10^{-4}, \\]\n崩壊率は振幅の 2 乗で $6.2\\times10^{-8}$ 倍に抑制される．観測された $K_L\\to\\mu^+\\mu^-$ の小ささはこの抑制を要求し，歴史的に $c$ クォークの予言につながった．\n\n(3) $x_t=(172.7/80.38)^2=4.62$，$x_c=2.50\\times10^{-4}$．\n\\[ \\frac{|\\lambda_t|x_t}{|\\lambda_c|x_c}=\\frac{3.3\\times10^{-4}\\times4.62}{0.22\\times2.50\\times10^{-4}}\\approx 28. \\]\n混合要素は $|\\lambda_t|/|\\lambda_c|\\sim1.5\\times10^{-3}$ と小さいが，GIM 抑制が質量の 2 乗で効くため，重い $t$ が逆に FCNC を支配する．（実際の $F$ は $x\\gg1$ で線形より緩やかに増えるので 28 は過大評価だが，$t$ の寄与が無視できないという結論は変わらない．）"
+   }
+  ],
+  "idea": {
+   "tex": "ユニタリ性 Σλ_i=0 により振幅が F の定数部分に依らず質量差のみに比例すること，そして抑制が m²/M_W² で効くため重い t が小さな混合でも支配的になること．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "GIM機構",
+   "FCNC",
+   "CKM行列",
+   "K中間子",
+   "ループ抑制"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-087",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 3,
+  "minutes": 30,
+  "theme": "Zなし理論での W 対生成の発散",
+  "topic": "Zなし理論での W 対生成の発散",
+  "statement": {
+   "tex": "以下，フェルミオン $f(p_1)\\bar f(p_2)\\to W^-(k_1)W^+(k_2)$ を重心系で考え，$f$ の質量は無視する．$P_{L,R}=(1\\mp\\gamma_5)/2$，$s=(p_1+p_2)^2$，$t=(p_1-k_1)^2$，$u=(p_1-k_2)^2$，$\\theta$ は $f$ と $W^-$ のなす角とする．Z ボソンが存在しない仮想的な理論で $e^-e^+\\to W^-_LW^+_L$（両 $W$ とも縦偏極）を考える．相互作用は次のものだけとする．\n・$W$–$e$–$\\nu$ 頂点：$i\\frac{g}{\\sqrt2}\\gamma^\\mu P_L$（$\\nu$ は質量 0）\n・光子と電子の頂点：$i(-e)\\gamma^\\mu$，$\\gamma W^+W^-$ 頂点（結合定数 $e$）\n振幅の規約として，$\\nu$ の t チャネル交換図を\n\\[ \\mathcal M_t=-\\frac{1}{t}\\,\\bar v(p_2)\\,\\not\\varepsilon_2\\,C\\,\\not q\\,\\not\\varepsilon_1\\,C\\,u(p_1),\\qquad q=p_1-k_1,\\ C=\\tfrac{g}{\\sqrt2}P_L \\]\nとし（$\\varepsilon_{1,2}$ は $W^\\mp$ の偏極ベクトル），縦偏極は高エネルギーで $\\varepsilon_L^\\mu(k)\\simeq k^\\mu/M_W$ と近似する．電子のカイラリティ $h=L,R$ に対し $X_h\\equiv\\bar v(p_2)\\not{k}_1P_hu(p_1)$（$|X_h|\\simeq\\frac{s}{2}\\sin\\theta$）と置く．この規約では，s チャネルで中性ベクトル粒子 V（$VW^+W^-$ 結合 $g_V$，電子との頂点 $i\\gamma^\\mu(c_LP_L+c_RP_R)$）を交換する図の $O(s)$ の主要項が $\\mathcal M_V\\simeq-g_Vc_hX_h/M_W^2$ となることが分かっている．\n\\begin{enumerate}\n\\item $\\mathcal M_t$ の $O(s)$ の主要項を $X_h$ で表せ．\n\\item $h=L$ と $h=R$ のそれぞれについて，$\\mathcal M_t+\\mathcal M_\\gamma$ の $O(s)$ の主要項を求めよ．\n\\item 左巻き電子の主要項が打ち消し合うための $e,g$ の条件を求め，その条件の下でも右巻き電子の振幅が $s$ に比例して増大することを示せ．また $e^2/g^2=0.231$ のとき，左巻きの残る主要項は $\\mathcal M_t$ 単独の主要項の何倍か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathcal M_t\\simeq-\\dfrac{g^2}{2M_W^2}X_L$（$h=R$ では 0）　(2) $L$：$-\\dfrac{1}{M_W^2}\\left(\\dfrac{g^2}{2}-e^2\\right)X_L$，$R$：$+\\dfrac{e^2}{M_W^2}X_R$　(3) $e^2=g^2/2$．このとき右巻きは $e^2X_R/M_W^2\\neq0$ のまま残り増大する．$1-2e^2/g^2=0.538$ 倍．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\varepsilon_i\\to k_i/M_W$ と置く．$C$ が右端の $u$ に作用すると $P_Lu$ が残るので $h=L$ のみ寄与し，\n\\[ \\mathcal M_t\\simeq-\\frac{g^2}{2M_W^2t}\\,\\bar v\\,\\not k_2\\,\\not q\\,\\not k_1P_Lu . \\]\n質量 0 の Dirac 方程式 $\\not p_1P_Lu=0$ から $\\not k_1P_Lu=(\\not p_1-\\not q)P_Lu=-\\not qP_Lu$，よって $\\not q\\not k_1P_Lu=-q^2P_Lu=-tP_Lu$．したがって $\\mathcal M_t\\simeq\\frac{g^2}{2M_W^2}\\bar v\\not k_2P_Lu$．さらに $\\bar v\\not p_2=0$ と $\\not k_2=\\not p_1+\\not p_2-\\not k_1$ を用いると $\\bar v\\not k_2P_Lu=-\\bar v\\not k_1P_Lu=-X_L$．ゆえに\n\\[ \\mathcal M_t\\simeq-\\frac{g^2}{2M_W^2}X_L . \\]\n$1/t$ の極が $\\not q\\not q=t$ で消え，$E^2/M_W^2$ の増大が残ることが本質である．\n\n(2) 光子では $g_V=e$，$c_L=c_R=-e$ なので $\\mathcal M_\\gamma\\simeq+e^2X_h/M_W^2$（両カイラリティ）．よって\n\\[ h=L:\\ \\mathcal M_t+\\mathcal M_\\gamma\\simeq-\\frac{1}{M_W^2}\\Bigl(\\frac{g^2}{2}-e^2\\Bigr)X_L,\\qquad h=R:\\ \\mathcal M_\\gamma\\simeq\\frac{e^2}{M_W^2}X_R . \\]\n\n(3) 左巻きが消える条件は $e^2=g^2/2$（$\\sin^2\\theta_W\\equiv e^2/g^2=1/2$ に相当）．しかし右巻き電子は $W$ と結合しないので t チャネル図がなく，光子図の $e^2X_R/M_W^2\\propto s\\sin\\theta$ を打ち消すものがない．したがって $e,g$ をどう選んでも，光子と $W$ だけでは発散を除けない．$e^2/g^2=0.231$ のとき残差／$\\mathcal M_t$ は $(g^2/2-e^2)/(g^2/2)=1-2\\times0.231=0.538$．"
+   }
+  ],
+  "idea": {
+   "tex": "縦偏極 W の生成振幅は各図ごとに s/M_W^2 で増大する．光子だけでは右巻き電子の増大を消せないので，中性の重いボソン（Z）が必要になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "W対生成",
+   "ユニタリティ",
+   "縦偏極",
+   "ゲージ相殺",
+   "光子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-088",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ユニタリティから Z 結合を決める",
+  "topic": "ユニタリティから Z 結合を決める",
+  "statement": {
+   "tex": "質量の無視できるフェルミオン $f$ による $f\\bar f\\to W^-_LW^+_L$ の $O(s)$ の発散が，各カイラリティ $h=L,R$ ごとに消えるための条件は\n\\[ \\sum_{\\text{t}}a_h^2-\\sum_{\\text{u}}b_h^2+\\sum_{V=\\gamma,Z}g_V\\,c^V_h=0 \\]\nと書ける．ここで $a_h$ は $f$ が $W^-$ を放出して電荷が1大きい粒子になる頂点 $i\\gamma^\\mu a_hP_h$ の係数，$b_h$ は $W^+$ を放出して電荷が1小さい粒子になる頂点の係数，$g_V$ は $VW^+W^-$ 結合，$c^V_h$ は $V$–$f$–$f$ 頂点 $i\\gamma^\\mu c^V_hP_h$ の係数である．$g_\\gamma=e$，$c^\\gamma_h=eQ_f$，$g_Z=g\\cos\\theta_W$，$e=g\\sin\\theta_W$ とし，Z とフェルミオンの結合 $c^Z_h$ は未知とする．\n\\begin{enumerate}\n\\item レプトン $(\\nu,e)$ で，$W$ が左巻きの組 $\\nu_L$–$e_L$ とだけ $a=g/\\sqrt2$ で結合し，$e_R$ は $W$ と結合しないとする．$\\nu_L,e_L,e_R$ の $c^Z$ を求め，$c^Z_h=\\frac{g}{\\cos\\theta_W}(T_3-Q\\sin^2\\theta_W)$ の形になっていることを確かめよ．電子の $\\gamma^\\mu(g_V-g_A\\gamma_5)$ 型の結合での比 $g_V/g_A$ を $\\sin^2\\theta_W=0.231$ で求めよ．\n\\item 左右両方のカイラリティが $W$ と $g/\\sqrt2$ で結合する「ベクトル的」二重項 $(N,E)$（電荷 $0,-1$）では，$E$ と $N$ の Z 結合はどうなるか．$E$ の軸性ベクトル結合 $g_A$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $c^Z_L(\\nu)=\\frac{g}{2\\cos\\theta_W}$，$c^Z_L(e)=\\frac{g}{\\cos\\theta_W}(-\\frac12+\\sin^2\\theta_W)$，$c^Z_R(e)=\\frac{g}{\\cos\\theta_W}\\sin^2\\theta_W$．$g_V/g_A=1-4\\sin^2\\theta_W=0.076$．　(2) $c^Z_L(E)=c^Z_R(E)=\\frac{g}{\\cos\\theta_W}(-\\frac12+\\sin^2\\theta_W)$，$c^Z_L(N)=c^Z_R(N)=\\frac{g}{2\\cos\\theta_W}$．$g_A=0$（純ベクトル）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\nu_L$：$W^+$ を放出して $e$ になる（u チャネル，$b^2=g^2/2$）．光子とは結合しない．$-\\frac{g^2}2+g\\cos\\theta_W\\,c^Z_L=0$ より $c^Z_L(\\nu)=\\frac{g}{2\\cos\\theta_W}$．\n$e_L$：$W^-$ を放出して $\\nu$ になる（t チャネル，$a^2=g^2/2$）．$\\frac{g^2}{2}+e^2(-1)+g\\cos\\theta_Wc^Z_L=0$ より\n\\[ c^Z_L(e)=\\frac{e^2-g^2/2}{g\\cos\\theta_W}=\\frac{g}{\\cos\\theta_W}\\Bigl(-\\frac12+\\sin^2\\theta_W\\Bigr). \\]\n$e_R$：$W$ 交換なし．$-e^2+g\\cos\\theta_Wc^Z_R=0$ より $c^Z_R(e)=\\frac{g}{\\cos\\theta_W}\\sin^2\\theta_W$．\nいずれも $T_3(\\nu_L)=\\frac12$，$T_3(e_L)=-\\frac12$，$T_3(e_R)=0$ として $\\frac{g}{\\cos\\theta_W}(T_3-Q\\sin^2\\theta_W)$ に一致する．\n$c_LP_L+c_RP_R=\\frac{c_L+c_R}2-\\frac{c_L-c_R}2\\gamma_5$ より $g_V=\\frac{c_L+c_R}{2}=\\frac{g}{\\cos\\theta_W}(-\\frac14+\\sin^2\\theta_W)$，$g_A=\\frac{c_L-c_R}2=-\\frac{g}{4\\cos\\theta_W}$．よって $g_V/g_A=1-4\\sin^2\\theta_W=0.076$．Z と電子の結合はほぼ純粋な軸性ベクトルになる．\n\n(2) $E$ では L,R とも t チャネル $a^2=g^2/2$ があるので，どちらも $\\frac{g^2}2-e^2+g\\cos\\theta_Wc^Z_h=0$ となり，$c^Z_L=c^Z_R=\\frac{g}{\\cos\\theta_W}(-\\frac12+\\sin^2\\theta_W)$．$N$ では L,R とも $-\\frac{g^2}{2}+g\\cos\\theta_Wc^Z_h=0$ より $c^Z_h=\\frac{g}{2\\cos\\theta_W}$．左右が同じなので $g_A=(c_L-c_R)/2=0$．Z 結合のパリティの破れは，$W$ 結合のカイラル構造を反映しているだけであることが分かる．"
+   }
+  ],
+  "idea": {
+   "tex": "W 対生成のユニタリティ和則は，W 結合と電荷を与えれば Z 結合を一意に決める．V−A ならほぼ軸性，ベクトル的二重項なら純ベクトルになる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Z結合",
+   "ユニタリティ和則",
+   "弱混合角",
+   "ベクトル的フェルミオン",
+   "軸性ベクトル"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-089",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 3,
+  "minutes": 35,
+  "theme": "Higgs 結合とユニタリティ限界",
+  "topic": "Higgs 結合とユニタリティ限界",
+  "statement": {
+   "tex": "ユニタリーゲージで Higgs 二重項を $\\Phi=(0,(v+h)/\\sqrt2)^T$ と書くと，運動項から\n\\[ |D_\\mu\\Phi|^2\\supset\\frac{g^2}{4}(v+h)^2W^+_\\mu W^{-\\mu}+\\frac{g^2+g'^2}{8}(v+h)^2Z_\\mu Z^\\mu \\]\nが得られる（$v=246.2$ GeV）．\n\\begin{enumerate}\n\\item $M_W,M_Z$ と，$hW^+W^-$，$hZZ$，$hhW^+W^-$，$hhZZ$ 頂点の Feynman 則（$ig^{\\mu\\nu}\\times$ 係数）を $M_W,M_Z,v$ で表せ．\n\\item $h$ の $W,Z$ への結合が標準模型の $\\kappa$ 倍であるとする．$W_L^+W_L^-\\to Z_LZ_L$ の振幅で，$h$ を含まないゲージ部分が高エネルギーで $s/v^2$ になることを用いる．$\\varepsilon_L(k_1)\\cdot\\varepsilon_L(k_2)\\simeq s/(2M^2)$ として $h$ の s チャネル交換図を求め，$s\\gg m_h^2$ での全振幅を求めよ．\n\\item 部分波 $a_0=\\frac1{32\\pi}\\int_{-1}^1\\mathcal M\\,d\\cos\\theta$ に $|a_0|\\le\\frac12$ を課す．$\\kappa=0$ と $\\kappa=0.9$ のときユニタリティが破れるエネルギー $\\sqrt s$ を求めよ．また $\\kappa=1$ の場合，$m_h$ の上限を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $M_W=gv/2$，$M_Z=\\sqrt{g^2+g'^2}\\,v/2$．$hWW$：$2M_W^2/v$，$hZZ$：$2M_Z^2/v$，$hhWW$：$2M_W^2/v^2$，$hhZZ$：$2M_Z^2/v^2$．　(2) $\\mathcal M_h\\simeq-\\kappa^2\\dfrac{s^2}{v^2(s-m_h^2)}$，全体 $\\mathcal M\\simeq\\dfrac{s}{v^2}-\\kappa^2\\dfrac{s^2}{v^2(s-m_h^2)}\\to(1-\\kappa^2)\\dfrac{s}{v^2}$　(3) $\\sqrt s=v\\sqrt{8\\pi/(1-\\kappa^2)}$：$\\kappa=0$ で $1.23$ TeV，$\\kappa=0.9$ で $2.83$ TeV．$\\kappa=1$ では $m_h\\le\\sqrt{8\\pi}\\,v\\approx1.23$ TeV．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $h=0$ の項 $\\frac{g^2v^2}{4}W^+W^-$ と，実場の質量項 $\\frac12M_Z^2Z^2$ に対応する $\\frac{(g^2+g'^2)v^2}{8}Z^2$ から $M_W=gv/2$，$M_Z=\\sqrt{g^2+g'^2}v/2$．$h$ の1次の項は $\\frac{g^2v}{2}hW^+W^-=\\frac{2M_W^2}{v}hW^+W^-$ と $\\frac{(g^2+g'^2)v}{4}hZZ=\\frac{M_Z^2}{v}hZZ$．$ZZ$ は同種の場なので Feynman 則には因子 2 がかかり，$i\\frac{2M_W^2}{v}g^{\\mu\\nu}$，$i\\frac{2M_Z^2}{v}g^{\\mu\\nu}$ となる．2次の項 $\\frac{g^2}{4}h^2W^+W^-$ には $h$ 2個の因子 2，$\\frac{g^2+g'^2}{8}h^2ZZ$ には $2\\times2$ がかかるので，$i\\frac{2M_W^2}{v^2}g^{\\mu\\nu}$，$i\\frac{2M_Z^2}{v^2}g^{\\mu\\nu}$．\n\n(2) s チャネル図は $(i\\kappa\\frac{2M_W^2}{v}\\varepsilon_1\\cdot\\varepsilon_2)\\frac{i}{s-m_h^2}(i\\kappa\\frac{2M_Z^2}{v}\\varepsilon_3^*\\cdot\\varepsilon_4^*)=i\\mathcal M_h$ より\n\\[ \\mathcal M_h=-\\kappa^2\\frac{4M_W^2M_Z^2}{v^2}\\frac{s}{2M_W^2}\\frac{s}{2M_Z^2}\\frac{1}{s-m_h^2}=-\\kappa^2\\frac{s^2}{v^2(s-m_h^2)}. \\]\n全振幅は $\\mathcal M=\\frac{s}{v^2}-\\kappa^2\\frac{s^2}{v^2(s-m_h^2)}$．$\\kappa=1$ では $-\\frac{m_h^2}{v^2}\\frac{s}{s-m_h^2}$ となり増大は消える．一般には $s\\gg m_h^2$ で $\\mathcal M\\to(1-\\kappa^2)s/v^2$ が残る．\n\n(3) $\\mathcal M$ は角度によらないので $a_0=\\mathcal M/(16\\pi)$．$\\frac{(1-\\kappa^2)s}{16\\pi v^2}\\le\\frac12$ より $\\sqrt s\\le v\\sqrt{8\\pi/(1-\\kappa^2)}$．$\\kappa=0$ で $\\sqrt{8\\pi}\\times246.2=1.23$ TeV，$\\kappa=0.9$（$1-\\kappa^2=0.19$）で $1.23/\\sqrt{0.19}=2.83$ TeV．結合がわずかにずれるだけでも，数 TeV で新しい物理が必要になる．$\\kappa=1$ で $s\\gg m_h^2$ のとき $a_0\\to-m_h^2/(16\\pi v^2)$ なので $m_h\\le\\sqrt{8\\pi}\\,v\\approx1.23$ TeV．Higgs が無い場合のユニタリティ限界と，重い Higgs の質量上限は同じスケールになる．"
+   }
+  ],
+  "idea": {
+   "tex": "Higgs 二重項の運動項から hVV 結合が M_V^2/v で決まり，その値がちょうど縦偏極 W の散乱振幅の s 増大を打ち消す．結合が κ 倍にずれると TeV スケールでユニタリティが破れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Higgs結合",
+   "ユニタリティ",
+   "縦偏極散乱",
+   "部分波",
+   "κ枠組み"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-090",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 3,
+  "minutes": 30,
+  "theme": "Zポールでの偏極ビーム非対称度",
+  "topic": "Zポールでの偏極ビーム非対称度",
+  "statement": {
+   "tex": "$\\sqrt s=M_Z$ での $e^-e^+\\to Z\\to\\mu^-\\mu^+$ を考え，光子の寄与は無視する．質量は無視し，Z とフェルミオンの結合を $\\gamma^\\mu(g_LP_L+g_RP_R)$，$g_L=-\\frac12+\\sin^2\\theta_W$，$g_R=\\sin^2\\theta_W$（電子とミューオンで共通）とする．$\\theta$ は $e^-$ と $\\mu^-$ のなす角で，カイラリティ $(e^-_a,\\mu^-_b)$ の組の微分断面積は，$a=b$ のとき $\\propto g_a^2g_b^2(1+\\cos\\theta)^2$，$a\\ne b$ のとき $\\propto g_a^2g_b^2(1-\\cos\\theta)^2$ に比例する．$A_f\\equiv\\frac{g_L^2-g_R^2}{g_L^2+g_R^2}$ とする．\n\\begin{enumerate}\n\\item 角分布のこの形を角運動量保存から説明せよ．\n\\item 完全に左巻きの電子ビーム（$e^-_Le^+_R$）での前後方非対称度 $A_{FB}$ を $A_\\mu$ で表せ．また無偏極ビームでの $A_{FB}$ と，左右非対称度 $A_{LR}=\\frac{\\sigma_L-\\sigma_R}{\\sigma_L+\\sigma_R}$ を求めよ．\n\\item $\\sin^2\\theta_W=0.2315$ として $A_\\ell$，偏極ビームと無偏極ビームの $A_{FB}$ を数値で求め，$\\sin^2\\theta_W$ の測定に偏極ビームが有利な理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 質量 0 では $e^-e^+$ が $J_z=\\pm1$ でしか Z と結合せず，終状態も同様．振幅は $d^1_{\\pm1,\\pm1}=\\frac{1\\pm\\cos\\theta}{2}$．　(2) $A_{FB}^{(L)}=\\frac34A_\\mu$，無偏極 $A_{FB}=\\frac34A_eA_\\mu$，$A_{LR}=A_e$　(3) $A_\\ell=0.147$，$A_{FB}^{(L)}=0.110$，無偏極 $A_{FB}=0.0162$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 質量 0 のベクトル結合ではカイラリティが保存されるので，$e^-_L$ は $e^+_R$ と対になる．ビーム軸方向の角運動量は $J_z=-1$（$e^-_R$ なら $+1$）である．終状態の $\\mu^-_L\\mu^+_R$ は $\\mu^-$ 方向に $J_{z'}=-1$ を持つ．$J=1$ の Z を経由するので，振幅は $d^1_{-1,-1}(\\theta)=\\frac{1+\\cos\\theta}{2}$（同じカイラリティ），異なるカイラリティなら $d^1_{-1,1}=\\frac{1-\\cos\\theta}{2}$ に比例する．結合定数の2乗を掛けると題意の形になる．\n\n(2) $e^-_L$ ビームでは\n\\[ \\frac{d\\sigma}{d\\cos\\theta}\\propto g_L^2\\bigl[g_L^2(1+c)^2+g_R^2(1-c)^2\\bigr]. \\]\n$\\int_0^1(1\\pm c)^2dc=\\frac73,\\frac13$ なので $\\sigma_F\\propto\\frac73g_L^2+\\frac13g_R^2$，$\\sigma_B\\propto\\frac13g_L^2+\\frac73g_R^2$．よって\n\\[ A_{FB}^{(L)}=\\frac{2(g_L^2-g_R^2)}{\\frac83(g_L^2+g_R^2)}=\\frac34A_\\mu . \\]\n$e^-_R$ では前後が入れ替わり $-\\frac34A_\\mu$．無偏極では重み $g_L^2$ と $g_R^2$ で平均して $A_{FB}=\\frac34\\frac{g_L^2-g_R^2}{g_L^2+g_R^2}A_\\mu=\\frac34A_eA_\\mu$．全断面積は $\\sigma_{L,R}\\propto g_{L,R}^2(g_L^2+g_R^2)$ なので $A_{LR}=A_e$（終状態によらない）．\n\n(3) $g_L=-0.2685$，$g_R=0.2315$ より $A_\\ell=0.1472$，$A_{FB}^{(L)}=0.110$，無偏極 $A_{FB}=\\frac34A_\\ell^2=0.0162$．$A_\\ell\\simeq8(\\frac14-\\sin^2\\theta_W)$ は $\\sin^2\\theta_W$ に敏感である．無偏極では $A_\\ell^2$ の形で入るので値が小さく，統計誤差に対して不利である．偏極ビームなら $A_{LR}=A_\\ell$ や $\\frac34A_\\ell$ を1次で測れるので，同じ事象数でも精度がよい．"
+   }
+  ],
+  "idea": {
+   "tex": "カイラリティ保存と J=1 の回転行列で角分布が決まり，Z 結合の左右非対称性 A_f が非対称度に現れる．偏極ビームは A_e を1次で取り出せる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Zポール",
+   "前後方非対称度",
+   "左右非対称度",
+   "偏極ビーム",
+   "弱混合角"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-091",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 3,
+  "minutes": 25,
+  "theme": "Wigner d関数でスピン1と2を区別する",
+  "topic": "Wigner d関数でスピン1と2を区別する",
+  "statement": {
+   "tex": "質量を無視できる $f\\bar f$ が，スピン $J$ の中間状態を経て $\\mu^-\\mu^+$ に対消滅する．始状態はビーム軸方向に $J_z=\\lambda=\\pm1$，終状態は $\\mu^-$ 方向に $\\lambda'=\\pm1$ の射影を持ち，振幅は Wigner の $d$ 関数 $d^J_{\\lambda\\lambda'}(\\theta)$ に比例する．$\\lambda$ と $\\lambda'$ の4通りはすべて同じ強さで寄与するとする（パリティ保存）．\n\\begin{enumerate}\n\\item $J=1$ のとき，無偏極の角分布が $1+\\cos^2\\theta$ に比例することを示せ．\n\\item $J=2$（$d^2_{11}=\\frac{(1+\\cos\\theta)(2\\cos\\theta-1)}{2}$，$d^2_{1,-1}=\\frac{(1-\\cos\\theta)(1+2\\cos\\theta)}{2}$）のときの無偏極角分布を求めよ．$J=2$ でも $J_z=\\pm2$ が現れない理由を述べよ．\n\\item 両者で $d\\sigma(90^\\circ)/d\\sigma(0^\\circ)$ を比べよ．また全事象のうち $|\\cos\\theta|<\\frac12$ に入る割合をそれぞれ求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\propto1+\\cos^2\\theta$　(2) $\\propto1-3\\cos^2\\theta+4\\cos^4\\theta$．質量 0 の $f\\bar f$ はカイラリティ保存のため $J_z=\\pm1$ しか持たない．　(3) どちらも $1/2$ で区別できない．割合は $J=1$：$13/32\\approx0.41$，$J=2$：$1/2$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $d^1_{11}=\\frac{1+\\cos\\theta}{2}$，$d^1_{1,-1}=\\frac{1-\\cos\\theta}{2}$．$|d^J_{-\\lambda,-\\lambda'}|=|d^J_{\\lambda\\lambda'}|$ なので，4通りの和は $2\\bigl[(d^1_{11})^2+(d^1_{1,-1})^2\\bigr]=\\frac{(1+c)^2+(1-c)^2}{2}=1+c^2$（$c=\\cos\\theta$）．\n\n(2) 同様に $2[(d^2_{11})^2+(d^2_{1,-1})^2]$ を展開すると\n\\[ \\frac{(1+c)^2(2c-1)^2+(1-c)^2(2c+1)^2}{2}=1-3c^2+4c^4 . \\]\nベクトル（あるいはテンソル）型の結合では，質量 0 の $f$ と $\\bar f$ は逆カイラリティの組（$f_L\\bar f_R$ など）で結合する．その結果，2つのスピンは平行になり $J_z=\\pm1$ となる．したがって $J=2$ でも $|J_z|=2$ の成分は現れない．\n\n(3) $J=1$：$\\theta=90^\\circ$ で 1，$0^\\circ$ で 2，比は $1/2$．$J=2$：$90^\\circ$ で 1，$0^\\circ$ で $1-3+4=2$，比は同じく $1/2$．したがって前方と横方向の比だけでは区別できない．中央部の割合は\n\\[ J=1:\\ \\frac{\\int_{-1/2}^{1/2}(1+c^2)dc}{\\int_{-1}^{1}(1+c^2)dc}=\\frac{13/12}{8/3}=\\frac{13}{32},\\qquad J=2:\\ \\frac{\\int_{-1/2}^{1/2}(1-3c^2+4c^4)dc}{\\int_{-1}^{1}(1-3c^2+4c^4)dc}=\\frac{4/5}{8/5}=\\frac12 . \\]\n$J=2$ の分布は $c^2=3/8$ に極小があり，中央に比較的多く集まる．この差でスピン 2 の共鳴（例えば重力子的な共鳴）とスピン 1 の $Z'$ を区別できる．"
+   }
+  ],
+  "idea": {
+   "tex": "振幅が d^J_{λλ'} に比例することから角分布が決まる．スピン1と2は端点の比が同じでも，分布の形（中央部の割合）が異なる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Wigner d関数",
+   "角分布",
+   "スピン判定",
+   "重力子",
+   "ヘリシティ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-092",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 3,
+  "minutes": 35,
+  "theme": "ゲージ打ち消しとユニタリー性",
+  "topic": "ゲージ打ち消しとユニタリー性",
+  "statement": {
+   "tex": "高エネルギー極限 $s\\gg M_W^2$ での $f(p_1)\\bar f(p_2)\\to W^-(k_1)W^+(k_2)$（$f$ は質量ゼロ，$W$ はともに縦偏極）を考える．縦偏極ベクトルは $\\epsilon_L^\\mu(k)=k^\\mu/M_W+O(M_W/E)$ と近似してよい．$W$ とフェルミオンの頂点を $\\frac{g}{\\sqrt2}\\gamma^\\mu(c_L P_L+c_R P_R)$（標準模型の二重項では $c_L=1,\\ c_R=0$），中性ベクトル $V$（$\\gamma$ や $Z$）とフェルミオンの頂点を $\\gamma^\\mu(g^V_{L}P_L+g^V_{R}P_R)$，$VWW$ 頂点の結合を $g_{VWW}$（$g_{\\gamma WW}=e,\\ g_{ZWW}=g\\cos\\theta_W$）とする．\n\\begin{enumerate}\n\\item $f$ が $W^-$ を放出して相手 $f'$（電荷 $Q_f+1$）になる $t$ チャネル図（交換運動量 $q=p_1-k_1$）について，振幅のうち $s/M_W^2$ に比例して増大する主要部が\n\\[ \\mathcal M_t\\simeq \\frac{g^2}{2}\\,|c_\\chi|^2\\,\\frac{\\bar v(p_2)\\,\\not{k}_1 P_\\chi u(p_1)}{M_W^2}\\qquad(\\chi=L,R)\\]\nとなること（全体の位相は $s$ チャネル図と共通の規約で $+$ とする）を，ディラック方程式を用いて示せ．\n\\item 光子 $s$ チャネル図の主要部は $\\mathcal M_\\gamma\\simeq e^2Q_f\\,\\bar v\\not{k}_1P_\\chi u/M_W^2$ となる（これは認めてよい）．$Z$ が存在しない仮想的世界で，$f=e^-$（$Q=-1$，相手は $\\nu$）の左巻き・右巻きそれぞれについて，$t$ 図＋光子図の主要部の係数を求めよ．\n\\item 左巻き電子について「光子図を足した後の残り」と「$t$ 図のみ」の主要部の比を $\\sin^2\\theta_W$ で表し，$\\sin^2\\theta_W=0.231$ で数値を求めよ．また $Z$ なしで左巻きの増大が消えるのはどんな $\\sin^2\\theta_W$ のときか．そのときでも右巻きの増大が残ることを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) 左巻き：$\\frac{g^2}{2}-e^2$，右巻き：$-e^2$（いずれも $\\bar v\\not{k}_1P_\\chi u/M_W^2$ の係数）．　(3) 比 $=1-2\\sin^2\\theta_W\\approx0.538$．$\\sin^2\\theta_W=1/2$ で左巻きは消えるが，右巻きの $-e^2$ は残る．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $t$ 図は\n\\[\\mathcal M_t=\\frac{g^2}{2}|c_\\chi|^2\\,\\bar v(p_2)\\not\\epsilon_2^*\\frac{\\not q}{q^2}\\not\\epsilon_1^*P_\\chi u(p_1),\\qquad q=p_1-k_1 .\\]\n$\\epsilon_i\\to k_i/M_W$ と置き，$\\not p_1u(p_1)=0$ を使うと $\\not k_1u=-(\\not p_1-\\not k_1)u=-\\not q\\,u$．よって $\\not q\\not k_1u=-q^2u$ となり\n\\[\\mathcal M_t\\simeq-\\frac{g^2}{2}|c_\\chi|^2\\frac{\\bar v\\not k_2P_\\chi u}{M_W^2}.\\]\nさらに $k_1+k_2=p_1+p_2$ と $\\bar v(p_2)\\not p_2=0$，$\\not p_1u=0$ から $\\bar v\\not k_2u=-\\bar v\\not k_1u$．したがって $\\mathcal M_t\\simeq+\\frac{g^2}{2}|c_\\chi|^2\\bar v\\not k_1P_\\chi u/M_W^2$．$\\bar v\\not k_1 u\\sim E\\cdot E$ なので $\\mathcal M_t\\propto s/M_W^2$ で増大する．\n\n(2) 電子が $W^-$ を放出するとニュートリノになるので $t$ 図の相手は $\\nu$．$c_L=1,\\ c_R=0$．光子図の係数は $e^2Q_e=-e^2$．よって\n左巻き：$\\frac{g^2}{2}-e^2$，右巻き：$0-e^2=-e^2$．\n\n(3) $e=g\\sin\\theta_W$ より\n\\[\\frac{g^2/2-e^2}{g^2/2}=1-2\\sin^2\\theta_W=1-0.462=0.538 .\\]\n光子を足しても増大は約半分しか減らない．$\\sin^2\\theta_W=1/2$ なら左巻きは消えるが，右巻き電子は $t$ 図を持たないため光子図の $-e^2$ がそのまま残り，$Z$ のような別の $s$ チャネル寄与なしでは高エネルギーでユニタリー性が破れる．"
+   }
+  ],
+  "idea": {
+   "tex": "縦偏極を k/M で置き換えると t 図の発散は Dirac 方程式で s 図と同じ構造 v̄k̸u に帰着し，係数の和（ゲージ結合の和則）だけが問題になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "WW対生成",
+   "ユニタリー性",
+   "縦偏極",
+   "ゲージ打ち消し",
+   "ワインバーグ角"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-093",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 3,
+  "minutes": 30,
+  "theme": "三重ゲージ頂点と縦偏極",
+  "topic": "三重ゲージ頂点と縦偏極",
+  "statement": {
+   "tex": "重心系で $W^-(k_1)$，$W^+(k_2)$ が $z$ 軸に沿って出ていくとする：$k_1=(E,0,0,p)$，$k_2=(E,0,0,-p)$，$E^2=p^2+M_W^2$，$s=4E^2$．計量は $(+,-,-,-)$．縦偏極ベクトルは厳密に $\\epsilon_1=(p,0,0,E)/M_W$，$\\epsilon_2=(p,0,0,-E)/M_W$ である．中性ベクトル $V$（運動量 $q=k_1+k_2$ が流入）と2つの $W$ の頂点を，運動量をすべて流入にとって\n\\[\\Gamma_{\\mu\\nu\\lambda}=g_{\\mu\\nu}(q+k_1)_\\lambda+g_{\\nu\\lambda}(k_2-k_1)_\\mu-g_{\\lambda\\mu}(k_2+q)_\\nu\\]\n（添字 $\\mu,\\nu,\\lambda$ はそれぞれ $V,W^-,W^+$）とする．\n\\begin{enumerate}\n\\item $X_\\mu\\equiv\\Gamma_{\\mu\\nu\\lambda}\\epsilon_1^\\nu\\epsilon_2^\\lambda$ が近似なしに $X^\\mu=\\dfrac{s+2M_W^2}{2M_W^2}(k_1-k_2)^\\mu$ となることを示せ．\n\\item 質量 $M_V$ の $V$ の $s$ チャネル振幅は $g_{VWW}\\,g_f^V\\,\\bar v\\gamma_\\mu u\\,X^\\mu/(s-M_V^2)$ に比例する．$\\bar v\\gamma_\\mu u(k_1-k_2)^\\mu=2\\bar v\\not k_1u$ を用いて，$s\\to\\infty$ で $\\bar v\\not k_1u/M_W^2$ に掛かる係数と，その次の補正（$1/s$ 次）を求めよ．\n\\item $\\gamma$ と $Z$ の主要項が打ち消し合った後でも，$1/s$ 補正のために振幅が $s\\to\\infty$ で定数に近づく（増大しない）ことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $g_{VWW}g_f^V\\left[1+\\dfrac{2M_W^2+M_V^2}{s}+O(s^{-2})\\right]$．　(3) 補正項は $\\bar v\\not k_1u\\propto s$ と掛かって $O(s^0)$ の定数になる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 縮約すると\n\\[X_\\mu=\\epsilon_{1\\mu}(q+k_1)\\cdot\\epsilon_2+(\\epsilon_1\\cdot\\epsilon_2)(k_2-k_1)_\\mu-\\epsilon_{2\\mu}(k_2+q)\\cdot\\epsilon_1 .\\]\n$k_i\\cdot\\epsilon_i=0$ より $(q+k_1)\\cdot\\epsilon_2=2k_1\\cdot\\epsilon_2$，$(k_2+q)\\cdot\\epsilon_1=2k_2\\cdot\\epsilon_1$．具体的に\n$k_1\\cdot\\epsilon_2=\\frac{Ep-p(-E)}{M_W}=\\frac{2Ep}{M_W}$，$k_2\\cdot\\epsilon_1=\\frac{2Ep}{M_W}$，$\\epsilon_1\\cdot\\epsilon_2=\\frac{p^2+E^2}{M_W^2}$．\n時間成分：$X^0=\\frac{2Ep}{M_W}\\cdot\\frac{2p}{M_W}-\\frac{2Ep}{M_W}\\cdot\\frac{2p}{M_W}+0=0$．\n$z$ 成分：$X^z=\\frac{4Ep}{M_W}\\frac{E}{M_W}+\\frac{4Ep}{M_W}\\frac{E}{M_W}-\\frac{p^2+E^2}{M_W^2}2p=\\frac{2p(3E^2-p^2)}{M_W^2}=\\frac{2p(2E^2+M_W^2)}{M_W^2}$．\n$(k_1-k_2)^\\mu=(0,0,0,2p)$，$s+2M_W^2=4E^2+2M_W^2$ なので $X^\\mu=\\frac{s+2M_W^2}{2M_W^2}(k_1-k_2)^\\mu$．\n\n(2) 振幅 $\\propto g_{VWW}g^V_f\\frac{s+2M_W^2}{2M_W^2(s-M_V^2)}\\cdot2\\bar v\\not k_1u=g_{VWW}g^V_f\\frac{\\bar v\\not k_1u}{M_W^2}\\cdot\\frac{s+2M_W^2}{s-M_V^2}$．\n\\[\\frac{s+2M_W^2}{s-M_V^2}=1+\\frac{2M_W^2+M_V^2}{s}+O(s^{-2}).\\]\n(3) 主要項は和則 $\\sum(\\text{$t,u$ 図})+\\sum_V g_{VWW}g_f^V=0$ で消える．残る補正は $\\frac{\\bar v\\not k_1u}{M_W^2}\\cdot\\frac{2M_W^2+M_V^2}{s}$ で，$\\bar v\\not k_1u\\sim s$ だから $s\\to\\infty$ で定数．$t$ 図側の補正も同様に $O(1)$ であり，振幅は増大しない（$\\gamma$ と $Z$ で伝播関数が異なってもユニタリー性は保たれる）．"
+   }
+  ],
+  "idea": {
+   "tex": "縦偏極を厳密に扱うと三重ゲージ頂点の縮約は (k1−k2) に比例し，係数 (s+2M²)/(2M²) の主要部だけがユニタリー性を脅かす．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "三重ゲージ頂点",
+   "縦偏極",
+   "s チャネル",
+   "ユニタリー性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-094",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ユニタリー性からZ結合を決定",
+  "topic": "ユニタリー性からZ結合を決定",
+  "statement": {
+   "tex": "$f\\bar f\\to W^-W^+$（縦偏極，$s\\gg M_W^2$）で $s/M_W^2$ に比例する増大が打ち消されるためには，各カイラリティ $\\chi$ ごとに\n\\[\\frac{g^2}{2}\\Big(\\sum_{t\\text{図}}|c|^2-\\sum_{u\\text{図}}|c'|^2\\Big)+e\\,eQ_f+g\\cos\\theta_W\\,g^Z_{f\\chi}=0\\]\nが必要である（$e=g\\sin\\theta_W$）．標準模型のフェルミオンは左巻きが $SU(2)$ 二重項 $(\\nu,e)$，$(u,d)$，右巻きが一重項で，$W$ 結合は左巻きのみ $c=1$．\n\\begin{enumerate}\n\\item この条件だけから $Z$ の結合 $g^Z_{f\\chi}$ を求め，$g^Z_{f\\chi}=\\frac{g}{\\cos\\theta_W}(T_3-Q\\sin^2\\theta_W)$ の形になることを示せ．\n\\item $d$ クォークのベクトル結合・軸性結合（$\\gamma^\\mu(g_V-g_A\\gamma_5)$ の形で，$g/\\cos\\theta_W$ を括り出したもの）を求めよ．\n\\item 以上の結合だけを用い（質量・QCD補正を無視），$\\Gamma(Z\\to d\\bar d)/\\Gamma(Z\\to\\nu\\bar\\nu)$（$\\nu$ は1世代）を $\\sin^2\\theta_W=0.231$ で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $g^Z_{fL}=\\frac{g}{\\cos\\theta_W}(T_3-Q\\sin^2\\theta_W)$，$g^Z_{fR}=-\\frac{g}{\\cos\\theta_W}Q\\sin^2\\theta_W$．　(2) $g_V=-\\frac14+\\frac13\\sin^2\\theta_W$，$g_A=-\\frac14$．　(3) 約 $2.22$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 上成分（$T_3=+\\frac12$：$\\nu,u$）の左巻きは $W^+$ を放出して下成分になるので $u$ 図のみ：$-\\frac{g^2}{2}$．下成分（$T_3=-\\frac12$：$e,d$）は $W^-$ 放出で $t$ 図のみ：$+\\frac{g^2}{2}$．どちらも $-g^2T_3$ とまとめられる．よって\n\\[g\\cos\\theta_W\\,g^Z_{fL}=g^2T_3-e^2Q\\ \\Rightarrow\\ g^Z_{fL}=\\frac{g}{\\cos\\theta_W}\\left(T_3-Q\\sin^2\\theta_W\\right).\\]\n右巻きは $W$ 図が無く $g\\cos\\theta_W\\,g^Z_{fR}=-e^2Q$，すなわち $g^Z_{fR}=\\frac{g}{\\cos\\theta_W}(0-Q\\sin^2\\theta_W)$．$T_3=0$ とすれば同じ形．\n\n(2) $d$：$T_3=-\\frac12,\\ Q=-\\frac13$．$g_L=-\\frac12+\\frac13\\sin^2\\theta_W$，$g_R=\\frac13\\sin^2\\theta_W$．$\\gamma^\\mu(g_LP_L+g_RP_R)=\\gamma^\\mu(g_V-g_A\\gamma_5)$ と比べて $g_V=\\frac{g_L+g_R}{2}=-\\frac14+\\frac13\\sin^2\\theta_W$，$g_A=\\frac{g_L-g_R}{2}=-\\frac14$．\n\n(3) 無質量フェルミオンへの崩壊幅は $N_c(g_L^2+g_R^2)$ に比例．$\\nu$ は $g_L=\\frac12,\\ g_R=0$．\n$g_L^d=-0.423,\\ g_R^d=0.077$ より\n\\[\\frac{\\Gamma(d\\bar d)}{\\Gamma(\\nu\\bar\\nu)}=\\frac{3(0.1789+0.0059)}{0.25}\\approx2.22 .\\]\n（実測値は QCD 補正 $\\approx1+\\alpha_s/\\pi$ を含めて約 $2.29$ で整合．）"
+   }
+  ],
+  "idea": {
+   "tex": "Z の結合はゲージ対称性を仮定しなくても，WW 対生成の高エネルギー振る舞いの打ち消し（ユニタリー性）から一意に逆算できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Z結合",
+   "ユニタリー性",
+   "弱混合角",
+   "Z崩壊幅"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-095",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 3,
+  "minutes": 30,
+  "theme": "4クォーク演算子の混合とラージN",
+  "topic": "4クォーク演算子の混合とラージN",
+  "statement": {
+   "tex": "$W$ を積分して得られる $b\\to c\\bar ud$ 型の4クォーク演算子として，カラー一重項型 $O_A=(\\bar c_iu_i)_{V-A}(\\bar d_jb_j)_{V-A}$ とカラー交差型 $O_B=(\\bar c_iu_j)_{V-A}(\\bar d_jb_i)_{V-A}$ を考える．$C_A(M_W)=1$，$C_B(M_W)=0$ であり，1ループの異常次元行列（$\\frac{dC}{d\\ln\\mu}=\\frac{\\alpha_s}{4\\pi}\\gamma^TC$）はカラー数 $N$ のとき\n\\[ \\gamma=\\begin{pmatrix}-6/N&6\\\\6&-6/N\\end{pmatrix} \\]\nである．\n\\begin{enumerate}\n\\item 異常次元行列を対角化する演算子 $O_\\pm=\\frac12(O_A\\pm O_B)$ の異常次元 $\\gamma_\\pm$ を求めよ．$N=3$ での値を答えよ．\n\\item $C_\\pm=C_A\\pm C_B$ の1ループの解を書き，$\\alpha_s(M_W)=0.12$，$\\alpha_s(m_b)=0.22$，$n_f=5$ として $C_\\pm(m_b)$ と $C_A(m_b)$，$C_B(m_b)$ を求めよ．\n\\item 't Hooft 極限（$N\\to\\infty$，$\\alpha_sN$ 固定）で $C_A$，$C_B$ はどうなるか．これは行列要素の「因子化」とどう関係するか．また，$(\\bar u d)_{V-A}(\\bar e\\nu)_{V-A}$ の係数が QCD 補正を受けない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\gamma_+=6\\frac{N-1}{N}$，$\\gamma_-=-6\\frac{N+1}{N}$；$N=3$ で $\\gamma_+=4$，$\\gamma_-=-8$．\n(2) $C_\\pm(\\mu)=\\left[\\frac{\\alpha_s(M_W)}{\\alpha_s(\\mu)}\\right]^{\\gamma_\\pm/2\\beta_0}$；$C_+\\simeq0.854$，$C_-\\simeq1.372$，$C_A\\simeq1.113$，$C_B\\simeq-0.259$．\n(3) $C_A\\to1$，$C_B\\to0$（補正は $1/N$ で抑制），因子化が正確になる．半レプトン演算子はクォーク部分が保存カレントで異常次元が 0．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\gamma$ の固有ベクトルは $(1,1)$ と $(1,-1)$ で，固有値は $-\\frac6N\\pm6$．$(1,1)$ は $O_A+O_B\\propto O_+$ に，$(1,-1)$ は $O_-$ に対応する．\n\\[ \\gamma_+=6-\\frac6N=\\frac{6(N-1)}{N},\\qquad \\gamma_-=-6-\\frac6N=-\\frac{6(N+1)}{N}. \\]\n$N=3$ で $\\gamma_+=4$，$\\gamma_-=-8$．\n(2) $C_AO_A+C_BO_B=C_+O_++C_-O_-$ より $C_\\pm=C_A\\pm C_B$，$C_\\pm(M_W)=1$．$\\frac{dC_\\pm}{d\\ln\\mu}=\\frac{\\alpha_s}{4\\pi}\\gamma_\\pm C_\\pm$ と $\\frac{d\\alpha_s}{d\\ln\\mu}=-\\frac{2\\beta_0\\alpha_s^2}{4\\pi}$ より $C_\\pm\\propto\\alpha_s^{-\\gamma_\\pm/2\\beta_0}$，すなわち\n\\[ C_\\pm(\\mu)=\\left[\\frac{\\alpha_s(M_W)}{\\alpha_s(\\mu)}\\right]^{\\gamma_\\pm/2\\beta_0}. \\]\n$\\beta_0=23/3$ で $\\frac{\\gamma_+}{2\\beta_0}=\\frac{6}{23}$，$\\frac{\\gamma_-}{2\\beta_0}=-\\frac{12}{23}$．$\\frac{0.12}{0.22}=0.5455$ より $C_+=0.5455^{6/23}\\simeq0.854$，$C_-=0.5455^{-12/23}\\simeq1.372$（$C_-\\simeq C_+^{-2}$ の関係がある）．$C_A=\\frac{C_++C_-}{2}\\simeq1.113$，$C_B=\\frac{C_+-C_-}{2}\\simeq-0.259$．\n(3) 指数は $\\frac{\\alpha_s\\gamma_\\pm}{4\\pi}\\sim\\alpha_s\\cdot O(1)$ で，$\\alpha_s\\sim1/N$ なので $\\ln C_\\pm\\sim O(1/N)\\to0$．よって $C_A\\to1$，$C_B\\to0$．大きな $N$ では行列要素も $\\langle O_A\\rangle\\to\\langle\\bar cu\\rangle\\langle\\bar db\\rangle$（崩壊定数×形状因子）に因子化し，カラー交差型は $1/N$ で抑制される．つまり大きな $N$ では短距離の係数も長距離の行列要素も「素朴な因子化」が正確になる．\n半レプトン演算子 $(\\bar ud)_{V-A}(\\bar e\\nu)_{V-A}$ ではグルーオンはクォークのカレント $\\bar u\\gamma^\\mu(1-\\gamma_5)d$ にしか結合しない．これは（質量を無視すれば）保存するカレントなので，ウォード恒等式によりバーテックス補正と場のくりこみが打ち消し，QCD の異常次元は 0 である（電磁補正は残る）．"
+   }
+  ],
+  "idea": {
+   "tex": "カラー構造の異なる4クォーク演算子はQCDで混合し，固有演算子は逆符号の異常次元をもつ．大きなNではαs〜1/Nのため混合が消えて因子化が正確になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "4クォーク演算子",
+   "演算子混合",
+   "異常次元",
+   "Wilson係数",
+   "ラージN",
+   "因子化"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-096",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 3,
+  "minutes": 30,
+  "theme": "電流×電流演算子の混合と大N極限",
+  "topic": "電流×電流演算子の混合と大N極限",
+  "statement": {
+   "tex": "$b\\to c\\bar ud$ 型の有効ハミルトニアン $\\mathcal H=\\frac{4G_F}{\\sqrt2}V(C_1O_1+C_2O_2)$ で，$O_1=(\\bar c_ib_j)_{V-A}(\\bar d_ju_i)_{V-A}$，$O_2=(\\bar c_ib_i)_{V-A}(\\bar d_ju_j)_{V-A}$ とする（$i,j$ は色添字，$N$ 色）．1ループの異常次元行列は $\\mu\\,d\\boldsymbol C/d\\mu=\\gamma^T\\boldsymbol C$，\n\\[ \\gamma=\\frac{\\alpha_s}{4\\pi}\\begin{pmatrix}-6/N&6\\\\6&-6/N\\end{pmatrix},\\qquad \\mu\\frac{d\\alpha_s}{d\\mu}=-\\frac{\\beta_0\\alpha_s^2}{2\\pi} \\]\nであり，$\\mu=M_W$ で $C_1=0$，$C_2=1$ とする．\n\\begin{enumerate}\n\\item 異常次元行列を対角化して，固有演算子 $O_\\pm$ とその異常次元 $\\gamma_\\pm$ を求めよ．\n\\item $C_\\pm(\\mu)$ を解き，$N=3$，$n_f=5$（$\\beta_0=23/3$），$\\alpha_s(M_W)=0.120$，$\\alpha_s(m_b)=0.215$ で $C_1(m_b)$，$C_2(m_b)$ を求めよ．\n\\item 't Hooft 極限（$\\alpha_sN$ 固定で $N\\to\\infty$）で $C_1$ がどうなるか述べよ．また，ミューオン崩壊の4フェルミ演算子 $(\\bar\\nu_\\mu\\gamma^\\alpha P_L\\mu)(\\bar e\\gamma_\\alpha P_L\\nu_e)$ が $O(\\alpha)$ で異常次元をもたない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $O_\\pm=\\tfrac12(O_2\\pm O_1)$，$\\gamma_+=\\tfrac{\\alpha_s}{4\\pi}\\,6\\tfrac{N-1}{N}$，$\\gamma_-=-\\tfrac{\\alpha_s}{4\\pi}\\,6\\tfrac{N+1}{N}$．　(2) $C_\\pm=[\\alpha_s(M_W)/\\alpha_s(\\mu)]^{\\gamma_\\pm^{(0)}/2\\beta_0}$，指数 $6/23$，$-12/23$．$C_+\\approx0.859$，$C_-\\approx1.356$，$C_2\\approx1.107$，$C_1\\approx-0.248$．　(3) $C_1=O(1/N)$ に抑制される．Fierz 変換で $(\\bar e\\gamma P_L\\mu)(\\bar\\nu_\\mu\\gamma P_L\\nu_e)$ になり，光子は保存するベクトル的カレント1本にしか付かないので繰り込まれない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\begin{pmatrix}a&b\\\\b&a\\end{pmatrix}$ の固有ベクトルは $(1,\\pm1)$，固有値は $a\\pm b$ である．$\\gamma^{(0)}_\\pm=-6/N\\pm6$，すなわち $\\gamma_+^{(0)}=6(N-1)/N$，$\\gamma_-^{(0)}=-6(N+1)/N$ である．$C_1O_1+C_2O_2=C_+O_++C_-O_-$ と書くと $C_\\pm=C_2\\pm C_1$，$O_\\pm=\\tfrac12(O_2\\pm O_1)$ となる．$N=3$ では $\\gamma_+^{(0)}=4$，$\\gamma_-^{(0)}=-8$ である．\n(2) $\\dfrac{dC_\\pm}{d\\alpha_s}=-\\dfrac{\\gamma^{(0)}_\\pm}{2\\beta_0}\\dfrac{C_\\pm}{\\alpha_s}$ より $C_\\pm(\\mu)=\\Big[\\dfrac{\\alpha_s(M_W)}{\\alpha_s(\\mu)}\\Big]^{\\gamma_\\pm^{(0)}/2\\beta_0}$ である（$C_\\pm(M_W)=1$）．指数は $4/(46/3)=6/23$，$-8/(46/3)=-12/23$ である．$r=0.120/0.215=0.5581$ として\n\\[ C_+=r^{6/23}\\approx0.859,\\qquad C_-=r^{-12/23}\\approx1.356 \\]\nとなる．よって $C_2=(C_++C_-)/2\\approx1.107$，$C_1=(C_+-C_-)/2\\approx-0.248$ である．$C_-$ の増大は，色について反対称な組合せの引力（$\\Delta I=1/2$ 増大の類似）を表す．\n(3) $\\alpha_s=\\lambda/N$（$\\lambda$ 固定）とすると $\\gamma_\\pm=\\tfrac{\\lambda}{4\\pi N}(\\pm6+O(1/N))=O(1/N)$ なので，$C_\\pm=1+O(1/N)$，$C_1=O(1/N)$ である．大 $N$ では，色の再配置（$O_1$ への混合）は $T^a_{ij}T^a_{kl}=\\tfrac12(\\delta_{il}\\delta_{kj}-\\tfrac1N\\delta_{ij}\\delta_{kl})$ の第1項から来るが，$g^2\\sim1/N$ のため抑制され，因子化が成り立つ．\nミューオン崩壊の演算子は Fierz 変換（$V-A$ 同士では符号も含め不変）で $(\\bar e\\gamma^\\alpha P_L\\mu)(\\bar\\nu_\\mu\\gamma_\\alpha P_L\\nu_e)$ に書ける．光子は $e,\\mu$ にしか結合せず，両方が同じカレント $\\bar e\\gamma^\\alpha P_L\\mu$ に入っている．紫外発散は質量によらないので，$m_e=m_\\mu$ のとき保存するカレントの場合と同じ（Ward 恒等式 $Z_1=Z_2$）になり，頂点の発散と波動関数の発散が打ち消し合う．よって異常次元は0で，$O(\\alpha)$ 補正は有限である．"
+   }
+  ],
+  "idea": {
+   "tex": "色構造による演算子混合を対角化して Wilson 係数の走りを数値化し，大N でそれが抑制されることと，QED では Fierz＋カレント保存で走りが消えることを対比する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "演算子混合",
+   "異常次元行列",
+   "Wilson係数",
+   "大N極限",
+   "Fierz変換",
+   "4フェルミ演算子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-097",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ΔI=1/2 則と K⁰–K̄⁰ 振動",
+  "topic": "ΔI=1/2 則と K⁰–K̄⁰ 振動",
+  "statement": {
+   "tex": "K 中間子（スピン0，アイソスピン $\\tfrac12$）の $\\pi\\pi$ への非レプトン崩壊は，アイソスピンを $\\Delta I=\\tfrac12$ だけ変える相互作用のみで起こるとする（$\\Delta I=\\tfrac12$ 則）．$\\pi$ はアイソスピン1．\n\\begin{enumerate}\n\\item この規則のもとで $K^+\\to\\pi^+\\pi^0$ が禁止されることを示せ．\n\\item $K_S\\to\\pi\\pi$ について，位相空間の差を無視して $\\Gamma(\\pi^+\\pi^-)/\\Gamma(\\pi^0\\pi^0)$ を求めよ．\n\\item 時刻0に純粋な $K^0$ を用意する．$K_L$ の崩壊を無視（$\\Gamma_L\\to0$）し，$\\Delta m\\,\\tau_S/\\hbar=0.474$ とする．固有時間 $t$ に $\\bar K^0$ として見出される確率 $P(t)$ を書き，その最大値と最大となる $t/\\tau_S$ を求めよ（CP 非保存は無視）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）：終状態は $I=0$ 以外不可だが $I_3=+1$ なので禁止．　(2) 2．　(3) $P=\\tfrac14[e^{-t/\\tau_S}+1-2e^{-t/2\\tau_S}\\cos(\\Delta m\\,t/\\hbar)]$，最大 $\\approx0.281$（$t\\approx4.77\\tau_S$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) スピン0の $K$ が2つのスピン0の $\\pi$ に崩壊するので，角運動量保存から $\\pi\\pi$ の軌道角運動量は $L=0$．ボース統計で全波動関数は対称，空間部分が対称なのでアイソスピン部分も対称で，$I=0$ または $2$．一方 $I=\\tfrac12$ から $\\Delta I=\\tfrac12$ で行けるのは $I=0,1$．両立するのは $I=0$ のみだが，$\\pi^+\\pi^0$ は $I_3=+1$ で $I=0$ を含まない．よって禁止（実際に $K^+\\to\\pi^+\\pi^0$ は $K_S\\to\\pi\\pi$ より数百倍遅い）．\n\n(2) 2つのアイソスピン1の合成で $|0,0\\rangle=\\tfrac1{\\sqrt3}\\big(|1,-1\\rangle-|0,0\\rangle+|-1,1\\rangle\\big)$．$\\pi^+\\pi^-$ には $|1,-1\\rangle$ と $|-1,1\\rangle$ の両方が寄与し確率 $2/3$，$\\pi^0\\pi^0$ は $1/3$．比は2．\n\n(3) $|K^0\\rangle=(|K_S\\rangle+|K_L\\rangle)/\\sqrt2$，$|\\bar K^0\\rangle=(|K_S\\rangle-|K_L\\rangle)/\\sqrt2$（位相規約による）．$K_{S,L}$ は $e^{-im_{S,L}t/\\hbar-\\Gamma_{S,L}t/2}$ で発展するので\n\\[P(t)=\\tfrac14\\big|e^{-im_St/\\hbar-t/2\\tau_S}-e^{-im_Lt/\\hbar}\\big|^2=\\tfrac14\\big[e^{-t/\\tau_S}+1-2e^{-t/2\\tau_S}\\cos(\\Delta m\\,t/\\hbar)\\big].\\]\n$s=t/\\tau_S$，$X=0.474$ として $f(s)=\\tfrac14[e^{-s}+1-2e^{-s/2}\\cos Xs]$．$f'(s)=0$ すなわち $-e^{-s}+e^{-s/2}\\cos Xs+2Xe^{-s/2}\\sin Xs=0$ を数値的に解くと $s\\approx4.77$，$f\\approx0.281$．$s\\to\\infty$ では $1/4$ に近づく（残った $K_L$ の半分が $\\bar K^0$）ので，途中で $1/4$ を超える山がある．"
+   }
+  ],
+  "idea": {
+   "tex": "ボース対称性と ΔI=1/2 則の組合せで荷電K崩壊の抑制を導き，さらに強い相互作用の固有状態の混合時間発展を数値で追う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 2\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "アイソスピン",
+   "ΔI=1/2則",
+   "K中間子",
+   "中性K振動",
+   "CG係数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "PP-03-012",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -3274,6 +4942,265 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-098",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 4,
+  "minutes": 35,
+  "theme": "重いレプトン交換による発散の相殺",
+  "topic": "重いレプトン交換による発散の相殺",
+  "statement": {
+   "tex": "以下，フェルミオン $f(p_1)\\bar f(p_2)\\to W^-(k_1)W^+(k_2)$ を重心系で考え，$f$ の質量は無視する．$P_{L,R}=(1\\mp\\gamma_5)/2$，$s=(p_1+p_2)^2$，$t=(p_1-k_1)^2$，$u=(p_1-k_2)^2$，$\\theta$ は $f$ と $W^-$ のなす角とする．Z ボソンが無く，光子と $W^\\pm$ だけを持つ理論で $e^-e^+\\to W^-_LW^+_L$ を考える．$\\nu_e$ は $i\\frac{g}{\\sqrt2}\\gamma^\\mu P_L$ で $W$ と結合し，光子と電子の頂点は $i(-e)\\gamma^\\mu$，$\\gamma WW$ 結合は $e$ である．発散を消すため，次の新粒子のどちらかを加える．\n・電荷 0 の重いレプトン $N$：電子が $W^-$ を放出して $N$ になる頂点 $i\\gamma^\\mu(a_LP_L+a_RP_R)$（t チャネルで交換される）\n・電荷 $-2$ の重いレプトン $E$：電子が $W^+$ を放出して $E$ になる頂点 $i\\gamma^\\mu(b_LP_L+b_RP_R)$（u チャネルで交換される）\nただし $a,b$ は実数とする．$X_h\\equiv\\bar v(p_2)\\not k_1P_hu(p_1)$ と置くと，$\\varepsilon_L\\simeq k/M_W$ の下で $O(s)$ の主要項は，t チャネル交換図（結合 $a$）が $-a_h^2X_h/M_W^2$，s チャネルの中性ベクトル粒子図（$VWW$ 結合 $g_V$，フェルミオン結合 $c_h$）が $-g_Vc_hX_h/M_W^2$ となる．u チャネル図は\n\\[ \\mathcal M_u=-\\frac1u\\,\\bar v\\,\\not\\varepsilon_1\\,C'\\,\\not q'\\,\\not\\varepsilon_2\\,C'\\,u,\\qquad q'=p_1-k_2,\\ C'=b_LP_L+b_RP_R \\]\nとする．重いレプトンの質量による $O(m\\sqrt s)$ の項は考えない．\n\\begin{enumerate}\n\\item u チャネル図の主要項を求めよ．\n\\item 各カイラリティで $O(s)$ の項が消える条件を書け．$N$ だけを加えた場合の $a_L^2,a_R^2$ を求め，実数解が存在するための $e,g$ の条件を述べよ．このとき $W$–$N$–$e$ 結合の右巻き成分はどんな値か．\n\\item $E$ だけを加えた場合には発散を消せないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathcal M_u\\simeq+b_h^2X_h/M_W^2$　(2) $L$：$\\frac{g^2}{2}+a_L^2-b_L^2-e^2=0$，$R$：$a_R^2-b_R^2-e^2=0$．$N$ のみなら $a_R^2=e^2$，$a_L^2=e^2-g^2/2$ で，$e^2\\ge g^2/2$ が必要．右巻き結合の大きさはちょうど $e$．　(3) $E$ のみでは $b_R^2=-e^2<0$ となり，実数の結合では満たせない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\varepsilon_i\\to k_i/M_W$ と置く．$\\not p_1P_hu=0$ より $\\not k_2P_hu=(\\not p_1-\\not q')P_hu=-\\not q'P_hu$，したがって $\\not q'\\not k_2P_hu=-uP_hu$（$u=q'^2$）．よって\n\\[ \\mathcal M_u\\simeq-\\frac{b_h^2}{M_W^2u}\\,\\bar v\\not k_1(-u)P_hu=+\\frac{b_h^2}{M_W^2}X_h . \\]\nt チャネル図と符号が逆になる．これは $T^+T^-$ と $T^-T^+$ の順序の違い（交換子の構造）を反映している．\n\n(2) 光子は $g_V=e$，$c_h=-e$ なので $-g_Vc_h=+e^2$．全主要項は $-\\frac{X_h}{M_W^2}\\bigl[\\sum_ta^2-\\sum_ub^2+g_Vc_h\\bigr]$ だから，条件は\n\\[ L:\\ \\frac{g^2}{2}+a_L^2-b_L^2-e^2=0,\\qquad R:\\ a_R^2-b_R^2-e^2=0 . \\]\n$N$ のみ（$b=0$）なら $a_R^2=e^2$，$a_L^2=e^2-g^2/2$．$a_L$ が実数であるためには $e^2\\ge g^2/2$，つまり $\\sin^2\\theta\\equiv e^2/g^2\\ge1/2$ が必要．右巻き電子が $W$ と強さ $e$ で結合しなければならず，$W$ がパリティを破る $V-A$ 型だけで結合する，という仮定を捨てる必要がある．結合のベクトル成分は $(a_L+a_R)/2$，軸性ベクトル成分は $(a_R-a_L)/2$ で，$e^2=g^2/2$ の極限では $a_L=0$ となり，$N$ との結合は純粋に右巻きになる．\n\n(3) $a=0$ のとき，R の条件は $-b_R^2-e^2=0$，つまり $b_R^2=-e^2$．実数の結合では満たせない（虚数結合はハミルトニアンのエルミート性に反する）．電荷 $-2$ の相手は u チャネルに入り，光子と同じ符号で寄与するので，打ち消すことができない．"
+   }
+  ],
+  "idea": {
+   "tex": "t・u チャネルのフェルミオン交換は主要項に逆符号で寄与し，光子と同符号で打ち消せるのは t チャネル（電荷が1大きい相手）だけである．Z を使わない模型では，W の右巻き結合が e に固定される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "W対生成",
+   "重いレプトン",
+   "ユニタリティ",
+   "和則",
+   "Georgi-Glashow模型"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-099",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 4,
+  "minutes": 30,
+  "theme": "発散相殺の連鎖と多重項の閉包",
+  "topic": "発散相殺の連鎖と多重項の閉包",
+  "statement": {
+   "tex": "光子と $W^\\pm$ だけを持つ理論（Z は無い）を考える．あるカイラリティ $h$ を固定し，質量の無視できるフェルミオン $\\psi_0,\\psi_1,\\dots,\\psi_n$（電荷 $Q_k=Q_0+k$）が，$\\psi_k$ と $\\psi_{k+1}$ の間だけで $W$ と結合しているとする（頂点 $i\\sqrt{b_k}\\,\\gamma^\\mu P_h$，$b_k\\ge0$．$k=0,\\dots,n-1$）．光子は $\\psi_k$ と $ieQ_k\\gamma^\\mu$ で，$W^+W^-$ と結合定数 $e$ で結合する．\n\n$\\psi_k\\bar\\psi_k\\to W^-_LW^+_L$ の振幅の $O(s)$ の主要項は，t チャネルで交換される粒子（電荷が1大きい $\\psi_{k+1}$）の結合の2乗を $b_k$，u チャネルで交換される粒子（$\\psi_{k-1}$）の結合の2乗を $b_{k-1}$ として\n\\[ \\mathcal M\\propto b_k-b_{k-1}+e^2Q_k \\]\nに比例することが知られている（$b_{-1}=b_n=0$ と約束する）．\n\\begin{enumerate}\n\\item すべての $k$ で主要項が消えるとき，$b_k$ を $Q_0,k,e$ で表せ．\n\\item 有限個の多重項で連鎖が閉じる（$b_n=0$）ための $Q_0$ の条件を求め，そのとき $b_k$ が $b_k=\\frac{e^2}{2}(k+1)(n-k)$ となることを示せ．この結果を SU(2) の昇降演算子の行列要素と比べよ．\n\\item 電荷 $-1/3$ のクォークについて，電荷を1ずつずらしたフェルミオンを何個加えても，この理論では発散を消せないことを示せ．特に，このクォークの右巻き成分が電荷 $+2/3$ の相手と $W$ 結合しない場合，電荷 $-4/3$ の相手に必要な結合の2乗を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $b_k=-e^2\\sum_{j=0}^{k}Q_j=-e^2\\Bigl[(k+1)Q_0+\\frac{k(k+1)}{2}\\Bigr]$　(2) $Q_0=-n/2$（電荷が 0 について対称）．このとき $b_k=\\frac{e^2}{2}(k+1)(n-k)\\ge0$ で，$T=n/2$，$Q=T_3$ とした $\\frac{e^2}{2}|\\langle T_3+1|T^+|T_3\\rangle|^2$ に一致する．　(3) 有限の連鎖では最低電荷が $-n/2\\in\\frac12\\mathbb Z$ でなければならず，$-\\frac13+\\mathbb Z$ の電荷は不可能．右巻きの場合は $b=-e^2/3<0$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 条件は $b_k=b_{k-1}-e^2Q_k$．$b_{-1}=0$ から順に足し上げると\n\\[ b_k=-e^2\\sum_{j=0}^{k}(Q_0+j)=-e^2\\Bigl[(k+1)Q_0+\\frac{k(k+1)}{2}\\Bigr]. \\]\n\n(2) $b_n=0$ より $(n+1)Q_0+\\frac{n(n+1)}2=0$，つまり $Q_0=-\\frac n2$．これは電荷の和 $\\sum_kQ_k=0$ と同じで，電荷の分布が 0 について対称であることを意味する．代入すると\n\\[ b_k=-e^2(k+1)\\Bigl(-\\frac n2+\\frac k2\\Bigr)=\\frac{e^2}{2}(k+1)(n-k)\\ge0 . \\]\nスピン $T=n/2$ の表現で $T_3=-\\frac n2+k$ と置くと $|\\langle T_3+1|T^+|T_3\\rangle|^2=(T-T_3)(T+T_3+1)=(n-k)(k+1)$．したがって $b_k=\\frac{e^2}{2}|\\langle T^+\\rangle|^2$ で，$W^\\pm$ と光子が SU(2) のゲージ場であり $Q=T_3$，$e$ がそのゲージ結合（$W$ の結合は $e/\\sqrt2$ 倍の昇降演算子）である構造が，ユニタリティだけから再現される．$n=2$ が Georgi–Glashow 型の三重項 $(E^+,N^0,e^-)$ に当たる．\n\n(3) 有限の連鎖が閉じるには，最低電荷 $Q_0=-n/2$ が整数か半整数でなければならない．電荷 $-1/3$ のクォークを含む連鎖の電荷は $-\\frac13+\\mathbb Z$ なので，$Q_0=-n/2$ は不可能である．新粒子を加えるたびに，その粒子自身の対生成で新しい発散が生じ，連鎖は終わらない．\n\n右巻きの場合，このクォークは上側（$+2/3$）と結合しないので，連鎖の最上段 $k=n$ にある（$b_n=0$）．条件 $0-b_{n-1}+e^2Q_n=0$ より $b_{n-1}=e^2Q_n=-e^2/3<0$ となり，最初の一歩から実数の結合では満たせない．"
+   }
+  ],
+  "idea": {
+   "tex": "光子だけで縦偏極 W の発散を消す条件は，結合定数の漸化式になる．それが有限で閉じるのは電荷が SU(2) の T_3 として並ぶときに限られ，分数電荷のクォークでは閉じない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ユニタリティ",
+   "和則",
+   "SU(2)",
+   "多重項",
+   "分数電荷"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-100",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 4,
+  "minutes": 40,
+  "theme": "三重ゲージ頂点のWard恒等式と残差",
+  "topic": "三重ゲージ頂点のWard恒等式と残差",
+  "statement": {
+   "tex": "以下，フェルミオン $f(p_1)\\bar f(p_2)\\to W^-(k_1)W^+(k_2)$ を重心系で考え，$f$ の質量は無視する．$P_{L,R}=(1\\mp\\gamma_5)/2$，$s=(p_1+p_2)^2$，$t=(p_1-k_1)^2$，$u=(p_1-k_2)^2$，$\\theta$ は $f$ と $W^-$ のなす角とする．標準模型で，左巻きの $d$ クォーク（$T_3=-\\frac12$，$Q=-\\frac13$）による $d\\bar d\\to W^-W^+$ を考える．$e=g\\sin\\theta_W$，$M_W=M_Z\\cos\\theta_W$ とする．振幅は次の3つの図の和である．\n・t チャネル（$u$ 交換）：$\\mathcal M_t=-\\frac1t\\bar v\\not\\varepsilon_2C\\not q\\not\\varepsilon_1Cu$，$q=p_1-k_1$，$C=\\frac{g}{\\sqrt2}P_L$\n・s チャネル（$V=\\gamma,Z$）：$\\mathcal M_V=-\\dfrac{g_V}{s-M_V^2}\\,J_{V\\lambda}\\,\\Gamma^{\\lambda\\mu\\nu}\\varepsilon_{1\\mu}\\varepsilon_{2\\nu}$，$J_V^\\lambda=\\bar v\\gamma^\\lambda c^V_LP_Lu$\nここで $g_\\gamma=e$，$c^\\gamma_L=eQ$，$g_Z=g\\cos\\theta_W$，$c^Z_L=\\frac{g}{\\cos\\theta_W}(T_3-Q\\sin^2\\theta_W)$ であり，三重ゲージ頂点は（$V$ の運動量 $q=k_1+k_2$ が流入，$W^\\mp$ が流出）\n\\[ \\Gamma^{\\lambda\\mu\\nu}=g^{\\lambda\\mu}(q+k_1)^\\nu+g^{\\mu\\nu}(k_2-k_1)^\\lambda-g^{\\nu\\lambda}(k_2+q)^\\mu . \\]\n\\begin{enumerate}\n\\item 運動量が off-shell でも $k_{2\\nu}\\Gamma^{\\lambda\\mu\\nu}=(q^2g^{\\lambda\\mu}-q^\\lambda q^\\mu)-(k_1^2g^{\\lambda\\mu}-k_1^\\lambda k_1^\\mu)$ が成り立つことを示せ．\n\\item $W^-$ は on-shell で物理的偏極 $\\varepsilon_1$（$k_1\\cdot\\varepsilon_1=0$）を持つとし，$W^+$ の偏極を $\\varepsilon_2\\to k_2/M_W$ で置き換える．$J\\equiv\\bar v\\not\\varepsilon_1P_Lu$ として，3つの図の和が近似なしで\n\\[ \\mathcal M=-\\frac{J}{M_W}\\sum_{V=\\gamma,Z}g_Vc^V_L\\,\\frac{M_V^2-M_W^2}{s-M_V^2} \\]\nとなることを示せ．\n\\item (2) の結果を $e,\\theta_W,Q,T_3$ で書き，$s\\gg M_Z^2$ での主要項が超荷 $Y=Q-T_3$ に比例することを示せ．$d_L$ での係数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) 証明（解説参照．$g^2/2+\\sum_Vg_Vc^V_L=0$ を使う）　(3) $\\mathcal M=-M_We^2J\\Bigl[-\\dfrac{Q}{s}+\\dfrac{T_3-Q\\sin^2\\theta_W}{\\cos^2\\theta_W(s-M_Z^2)}\\Bigr]\\xrightarrow{s\\gg M_Z^2}\\dfrac{e^2Y}{\\cos^2\\theta_W}\\dfrac{M_WJ}{s}$．$d_L$ では $Y=1/6$ なので $\\dfrac{e^2M_WJ}{6\\cos^2\\theta_Ws}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $q=k_1+k_2$ を使って直接縮約する．\n\\[ k_{2\\nu}\\Gamma^{\\lambda\\mu\\nu}=g^{\\lambda\\mu}(q+k_1)\\cdot k_2+k_2^\\mu(k_2-k_1)^\\lambda-k_2^\\lambda(k_2+q)^\\mu . \\]\n$k_2=q-k_1$ を代入して整理する．$g^{\\lambda\\mu}$ の係数は $(q+k_1)\\cdot(q-k_1)=q^2-k_1^2$．テンソル部分は $(q-k_1)^\\mu(q-2k_1)^\\lambda-(q-k_1)^\\lambda(2q-k_1)^\\mu$ で，展開すると $-q^\\lambda q^\\mu+k_1^\\lambda k_1^\\mu$ だけが残る．よって右辺に一致する．これは逆伝播関数の差の形で，Ward 恒等式の tree レベル版である．\n\n(2) t チャネル：$\\not k_2=\\not p_1+\\not p_2-\\not k_1$ と $\\bar v\\not p_2=0$ より $\\bar v\\not k_2=\\bar v\\not q$．$P_L\\not q=\\not qP_R$ より $\\bar v\\not qC\\not q=\\frac{g}{\\sqrt2}\\bar vq^2P_R=\\frac{g}{\\sqrt2}t\\,\\bar vP_R$ となる．したがって\n\\[ \\mathcal M_t=-\\frac{g^2}{2M_W}\\bar v\\not\\varepsilon_1P_Lu=-\\frac{g^2}{2}\\frac{J}{M_W}\\quad(\\text{厳密}). \\]\ns チャネル：(1) で $k_1^2=M_W^2$，$k_1\\cdot\\varepsilon_1=0$ とし，流れの保存 $q\\cdot J_V=0$（質量 0）を使うと $J_{V\\lambda}\\Gamma^{\\lambda\\mu\\nu}\\varepsilon_{1\\mu}k_{2\\nu}=c^V_LJ\\,(s-M_W^2)$．よって\n\\[ \\mathcal M_V=-\\frac{g_Vc^V_LJ}{M_W}\\frac{s-M_W^2}{s-M_V^2}. \\]\n標準模型の結合では $g_\\gamma c^\\gamma_L+g_Zc^Z_L=e^2Q+g^2(T_3-Q\\sin^2\\theta_W)=g^2T_3=-g^2/2$ なので，$\\frac{g^2}{2}=-\\sum_Vg_Vc^V_L$．これを $\\mathcal M_t$ に入れて和をとると\n\\[ \\mathcal M=-\\frac{J}{M_W}\\sum_Vg_Vc^V_L\\Bigl[\\frac{s-M_W^2}{s-M_V^2}-1\\Bigr]=-\\frac{J}{M_W}\\sum_Vg_Vc^V_L\\frac{M_V^2-M_W^2}{s-M_V^2}. \\]\n\n(3) 光子：$e^2Q\\cdot(-M_W^2)/s$．Z：$g^2(T_3-Q\\sin^2\\theta_W)(M_Z^2-M_W^2)/(s-M_Z^2)$ で，$M_Z^2-M_W^2=M_W^2\\sin^2\\theta_W/\\cos^2\\theta_W$，$g^2\\sin^2\\theta_W=e^2$ を使うと $e^2(T_3-Q\\sin^2\\theta_W)M_W^2/[\\cos^2\\theta_W(s-M_Z^2)]$．よって\n\\[ \\mathcal M=-M_We^2J\\Bigl[-\\frac Qs+\\frac{T_3-Q\\sin^2\\theta_W}{\\cos^2\\theta_W(s-M_Z^2)}\\Bigr]. \\]\n$s\\gg M_Z^2$ では括弧内が $\\frac1{s\\cos^2\\theta_W}(-Q\\cos^2\\theta_W+T_3-Q\\sin^2\\theta_W)=\\frac{T_3-Q}{s\\cos^2\\theta_W}=-\\frac{Y}{s\\cos^2\\theta_W}$．したがって\n\\[ \\mathcal M\\simeq\\frac{e^2Y}{\\cos^2\\theta_W}\\frac{M_WJ}{s}. \\]\n$d_L$ では $Y=-\\frac13+\\frac12=\\frac16$ なので $\\mathcal M\\simeq e^2M_WJ/(6\\cos^2\\theta_Ws)$．$k_2^\\nu\\mathcal M_\\nu$ は Goldstone 粒子 $\\phi^+$ の放出振幅（$\\times M_W$）に当たり，高エネルギーで $\\phi^+$ に結合するのは超荷のゲージ場 $B$ だけなので，$Y$ に比例するのは自然である．"
+   }
+  ],
+  "idea": {
+   "tex": "W^+ の偏極を運動量で置き換えると Ward 恒等式によって各図が厳密に簡約され，和は増大しない．残る項は Goldstone 放出振幅で，高エネルギーでは超荷に比例する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Ward恒等式",
+   "三重ゲージ頂点",
+   "等価定理",
+   "超荷",
+   "Goldstone"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-101",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 4,
+  "minutes": 35,
+  "theme": "Zなしでの打ち消しを試みる",
+  "topic": "Zなしでの打ち消しを試みる",
+  "statement": {
+   "tex": "高エネルギー極限 $s\\gg M_W^2$ での $f(p_1)\\bar f(p_2)\\to W^-(k_1)W^+(k_2)$（$f$ は質量ゼロ，$W$ はともに縦偏極）を考える．縦偏極ベクトルは $\\epsilon_L^\\mu(k)=k^\\mu/M_W+O(M_W/E)$ と近似してよい．$W$ とフェルミオンの頂点を $\\frac{g}{\\sqrt2}\\gamma^\\mu(c_L P_L+c_R P_R)$（標準模型の二重項では $c_L=1,\\ c_R=0$），中性ベクトル $V$（$\\gamma$ や $Z$）とフェルミオンの頂点を $\\gamma^\\mu(g^V_{L}P_L+g^V_{R}P_R)$，$VWW$ 頂点の結合を $g_{VWW}$（$g_{\\gamma WW}=e,\\ g_{ZWW}=g\\cos\\theta_W$）とする．\n$Z$ が存在しない世界で $d\\bar d\\to W^-W^+$ の増大を打ち消すことを考える．このとき $t$ 図（$d$ が $W^-$ を放出，相手の電荷 $Q_d+1$）の主要部係数は $+\\frac{g^2}{2}|c_\\chi|^2$，$u$ 図（$d$ が $W^+$ を放出，相手の電荷 $Q_d-1$）の係数は $-\\frac{g^2}{2}|c'_\\chi|^2$，$s$ チャネルの係数は $g_{VWW}g^V_\\chi$ であり，すべて $\\bar v\\not k_1P_\\chi u/M_W^2$ に掛かる．\n\\begin{enumerate}\n\\item $u$ 図の係数が $t$ 図と逆符号になる理由を説明せよ．\n\\item 既知の $u$ クォーク（$t$ 図，$c_L=1,\\ c_R=0$）と光子に加え，電荷 $-4/3$ の新クォーク $d'$ を $u$ 図に導入し，$W^+ d'\\bar d$ 頂点を $\\frac{g}{\\sqrt2}\\gamma^\\mu(v-a\\gamma_5)$ とする．打ち消し条件から $v,a$ が満たす2式を導き，エルミートな相互作用では不可能であることを示せ．\n\\item 代わりに $d$ の左巻きは $d'$ と，右巻きは電荷 $+2/3$ の新クォーク $U$（$t$ 図）とだけ結合させると打ち消しが可能になることを示し，$|c'_L|^2$ と $|c^U_R|^2$ を $\\sin^2\\theta_W$ で表して $\\sin^2\\theta_W=0.231$ で数値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $u$ 図は $t$ 図で $k_1\\leftrightarrow k_2$ としたもので，主要部が $\\bar v\\not k_2u=-\\bar v\\not k_1u$ に比例するため．　(2) $(v+a)^2=1-\\frac23\\sin^2\\theta_W$，$(v-a)^2=-\\frac23\\sin^2\\theta_W<0$ → 実結合では不可能．　(3) $|c'_L|^2=1-\\frac23\\sin^2\\theta_W\\approx0.846$，$|c^U_R|^2=\\frac23\\sin^2\\theta_W\\approx0.154$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $u$ 図は $W^+$ を先に放出する図で，$t$ 図の主要部の計算（$\\not k_2 u=-(\\not p_1-\\not k_2)u$）をそのまま繰り返すと $\\mathcal M_u\\simeq-\\frac{g^2}{2}|c'|^2\\bar v\\not k_1P_\\chi u/M_W^2$．すなわち $\\bar v\\not k_2u=-\\bar v\\not k_1u$ の関係から符号が反転する．群論的には $t-u$ が交換子 $[T^+,T^-]=2T_3$ に対応することの反映である．\n\n(2) $\\gamma^\\mu(v-a\\gamma_5)=\\gamma^\\mu[(v+a)P_L+(v-a)P_R]$（$\\gamma_5P_L=-P_L$）なので $c'_L=v+a,\\ c'_R=v-a$．打ち消し条件は各カイラリティで\n\\[\\frac{g^2}{2}\\left(|c_\\chi|^2-|c'_\\chi|^2\\right)+e^2Q_d=0,\\quad Q_d=-\\tfrac13 .\\]\n左巻き：$\\frac{g^2}{2}(1-(v+a)^2)=\\frac{e^2}{3}\\Rightarrow (v+a)^2=1-\\frac23\\sin^2\\theta_W$．\n右巻き：$-\\frac{g^2}{2}(v-a)^2=\\frac{e^2}{3}\\Rightarrow (v-a)^2=-\\frac23\\sin^2\\theta_W$．\n右辺が負なので $v-a$ は純虚数でなければならず，ラグランジアンがエルミートでなくなる．$u$ 図は常に負の寄与しか与えないので，負の光子寄与 $e^2Q_d$ を打ち消せないのが本質である．\n\n(3) 右巻きは $t$ 図（正の寄与）で打ち消す：$\\frac{g^2}{2}|c^U_R|^2-\\frac{e^2}{3}=0\\Rightarrow |c^U_R|^2=\\frac23\\sin^2\\theta_W=0.154$．\n左巻きは $u$ と $d'$：$|c'_L|^2=1-\\frac23\\sin^2\\theta_W=0.846$（$U$ を左巻きに結合させると $|c^U_L|^2=\\frac23\\sin^2\\theta_W-1<0$ となり不可）．\nしたがって $Z$ の代わりをするには電荷の異なる2種類の新クォークが必要になる．"
+   }
+  ],
+  "idea": {
+   "tex": "t図とu図は逆符号で寄与し，光子寄与の符号に応じてどちらのチャネルの新粒子が必要かが決まる．右巻きdはu図では決して打ち消せない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "WW対生成",
+   "ユニタリー性",
+   "エキゾチッククォーク",
+   "和則",
+   "カイラル結合"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-03-102",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-68",
+  "level": 4,
+  "minutes": 30,
+  "theme": "エキゾチック粒子の連鎖と破綻",
+  "topic": "エキゾチック粒子の連鎖と破綻",
+  "statement": {
+   "tex": "$Z$ が存在しない仮想的世界で，$W^\\pm$ と光子だけで $f\\bar f\\to W^-W^+$（縦偏極）の $s/M_W^2$ 増大を打ち消すことを考える．主要部の係数は，$f$ が $W^-$ を放出する $t$ 図が $+\\frac{g^2}{2}|c|^2$，$W^+$ を放出する $u$ 図が $-\\frac{g^2}{2}|c'|^2$，光子図が $e^2Q_f$ で，各カイラリティごとにその和がゼロでなければならない（$|c|^2$ は頂点 $\\frac{g}{\\sqrt2}c\\,\\gamma^\\mu P_L$ の係数）．左巻きのみ考える．\n\n$d_L$（$Q=-1/3$）から出発し，$u_L$ との結合を $c_0=1$ とする．$d$ の打ち消しに電荷 $-4/3$ の $d^{(1)}$ を $u$ 図に導入すると，今度は $d^{(1)}\\bar d^{(1)}\\to W^-W^+$ の打ち消しに電荷 $-7/3$ の $d^{(2)}$ が必要になる，というように電荷 $Q_n=-\\frac13-n$ の粒子 $d^{(n)}$ の列ができる．$d^{(n-1)}$–$d^{(n)}$ 間の結合を $c_n$ とする．\n\\begin{enumerate}\n\\item $|c_n|^2$ を $n$ と $\\sin^2\\theta_W$ で表せ．\n\\item 列が有限で終わる（ある $N\\ge1$ で $c_N=0$）ための $\\sin^2\\theta_W$ の条件を求め，$N=1,2,3$ の値を挙げよ．\n\\item $\\sin^2\\theta_W=0.231$ のとき，列はどこで破綻するか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $|c_n|^2=1-\\frac{n(3n-1)}{3}\\sin^2\\theta_W$．　(2) $\\sin^2\\theta_W=\\frac{3}{N(3N-1)}$；$N=1$：$3/2$（不可能），$N=2$：$3/10$，$N=3$：$1/8$．　(3) $|c_1|^2=0.846,\\ |c_2|^2=0.230,\\ |c_3|^2=-0.848<0$ となり $n=3$ で破綻（終端もしない）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $d^{(n)}$ に対する条件は（$t$ 図の相手は $d^{(n-1)}$，$u$ 図の相手は $d^{(n+1)}$）\n\\[\\frac{g^2}{2}\\left(|c_n|^2-|c_{n+1}|^2\\right)+e^2Q_n=0\\ \\Rightarrow\\ |c_{n+1}|^2=|c_n|^2-2\\sin^2\\theta_W\\left(n+\\tfrac13\\right).\\]\n$c_0=1$ から\n\\[|c_n|^2=1-2\\sin^2\\theta_W\\sum_{k=0}^{n-1}\\left(k+\\tfrac13\\right)=1-2\\sin^2\\theta_W\\left[\\frac{n(n-1)}{2}+\\frac n3\\right]=1-\\frac{n(3n-1)}{3}\\sin^2\\theta_W .\\]\n(2) $c_N=0$ なら $d^{(N-1)}$ の $u$ 図が消え，列が閉じる：$\\sin^2\\theta_W=3/[N(3N-1)]$．$N=1$ では $3/2>1$ で不可能，$N=2$ で $0.3$，$N=3$ で $0.125$．\n(3) $|c_1|^2=1-\\frac23(0.231)=0.846$，$|c_2|^2=1-\\frac{10}{3}(0.231)=0.230$，$|c_3|^2=1-8(0.231)=-0.848$．$\\sin^2\\theta_W=0.231$ はどの終端条件とも一致せず，$n=3$ で結合の2乗が負になる．すなわち電荷 $-4/3$ のクォークを導入する路線は無限の連鎖か非エルミートな結合を要し，物理的に破綻する．中性の $Z$ を導入する方が自然であることを示している．"
+   }
+  ],
+  "idea": {
+   "tex": "新粒子自身の対生成でも同じ和則が要求され，電荷が下がるごとに光子寄与が大きくなるので結合の2乗が単調減少し，やがて負になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ユニタリー性",
+   "和則",
+   "エキゾチッククォーク",
+   "Z ボソンの必然性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false

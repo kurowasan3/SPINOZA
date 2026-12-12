@@ -568,6 +568,57 @@
   }
  },
  {
+  "id": "PP-01-095",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 1,
+  "minutes": 20,
+  "theme": "崩壊長と運動量・固有寿命",
+  "topic": "崩壊長と運動量・固有寿命",
+  "statement": {
+   "tex": "質量 $m$，固有寿命 $\\tau_0$ の不安定粒子が，実験室で運動量 $p$ をもって飛ぶ．\n\\begin{enumerate}\n\\item 実験室で崩壊までに飛ぶ平均距離 $\\lambda$ を $p,m,c\\tau_0$ で表せ．$\\lambda$ が $\\gamma$ ではなく $p$ に比例することを確かめよ．\n\\item 質量 $mc^2=1.865\\ \\mathrm{GeV}$ の粒子が運動量 $p=15\\ \\mathrm{GeV}/c$ で $1.05\\ \\mathrm{mm}$ 飛んで崩壊した．この粒子が崩壊までに経験した固有時間を求めよ．\n\\item この粒子の $c\\tau_0=123\\ \\mu\\mathrm{m}$ とする．$p=15\\ \\mathrm{GeV}/c$ の粒子が $1.05\\ \\mathrm{mm}$ 以内に崩壊する確率を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\lambda=\\beta\\gamma c\\tau_0=\\dfrac{p}{mc}\\,c\\tau_0$．\n(2) $\\tau=Lm/p=4.35\\times10^{-13}\\ \\mathrm{s}$．\n(3) $\\lambda=0.989\\ \\mathrm{mm}$，確率 $1-e^{-1.06}\\approx0.65$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 実験室での平均寿命は $\\gamma\\tau_0$，速さは $\\beta c$ なので $\\lambda=\\beta\\gamma c\\tau_0$．$p=\\gamma mv=\\beta\\gamma mc$ より $\\beta\\gamma=p/(mc)$，したがって $\\lambda=\\frac{p}{mc}c\\tau_0$．非相対論でも超相対論でも $p$ に比例する（$\\gamma$ に比例するのは $\\beta\\to1$ の極限のみ）．\n\n(2) 固有時間 $\\tau=\\frac{L}{\\beta\\gamma c}=\\frac{Lmc}{pc}=\\frac{L}{c}\\cdot\\frac{mc^2}{pc}=\\frac{1.05\\times10^{-3}}{3.0\\times10^8}\\times\\frac{1.865}{15}=4.35\\times10^{-13}\\ \\mathrm{s}$．速度を測らなくても運動量と質量で固有時間が決まる．\n\n(3) $\\lambda=\\frac{15}{1.865}\\times123\\ \\mu\\mathrm{m}=989\\ \\mu\\mathrm{m}$．崩壊距離は指数分布 $P(\\ell>L)=e^{-L/\\lambda}$ なので，$L=1.05\\ \\mathrm{mm}$ 以内に崩壊する確率は $1-e^{-1050/989}=1-e^{-1.062}=0.65$．"
+   }
+  ],
+  "idea": {
+   "tex": "崩壊長は βγcτ₀=(p/mc)cτ₀ で運動量に比例し，飛跡長と運動量から固有時間が直接得られる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "崩壊長",
+   "固有寿命",
+   "時間の遅れ",
+   "相対論的運動量"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "PP-01-009",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -4086,6 +4137,1146 @@
   }
  },
  {
+  "id": "PP-01-096",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 2,
+  "minutes": 20,
+  "theme": "閾値反応でのπ0崩壊光子の最小開き角",
+  "topic": "閾値反応でのπ0崩壊光子の最小開き角",
+  "statement": {
+   "tex": "静止した陽子に中性子を当てて $n+p\\to d+\\pi^0$ を起こす．核子の質量を $M$（陽子・中性子共通），重陽子の質量を $m_d$，$\\pi^0$ の質量を $m$ とし，$c=1$ とする．生成された $\\pi^0$ はただちに2個の光子に崩壊する．\n\\begin{enumerate}\n\\item 反応がちょうど閾値で起こるとき，$\\pi^0$ のローレンツ因子 $\\gamma$ を求め，2光子のなす角の最小値 $\\theta_{\\min}$ が\n\\[ \\sin\\frac{\\theta_{\\min}}{2}=\\frac{2M}{m_d+m} \\]\nを満たすことを示せ．\n\\item $M=938.9\\ \\mathrm{MeV}$，$m_d=1875.6\\ \\mathrm{MeV}$，$m=135.0\\ \\mathrm{MeV}$ として，閾値の中性子運動量，$\\theta_{\\min}$，および実験室系で観測される光子エネルギーの範囲を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\gamma=\\dfrac{m_d+m}{2M}$，$\\sin(\\theta_{\\min}/2)=1/\\gamma$．　(2) $p_n\\approx769\\ \\mathrm{MeV}/c$，$\\theta_{\\min}\\approx138.1^\\circ$，$46.4\\ \\mathrm{MeV}\\le E_\\gamma\\le98.1\\ \\mathrm{MeV}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $W=m_d+m$ とおく．実験室系で $s=(E_n+M)^2-p_n^2=2M^2+2ME_n$．閾値では $s=W^2$ なので $E_n=(W^2-2M^2)/(2M)$，$E_n+M=W^2/(2M)$．閾値では終状態の粒子はすべて重心系で静止，すなわち重心と同じ速度で動くから\n\\[ \\gamma=\\gamma_{\\rm cm}=\\frac{E_n+M}{\\sqrt s}=\\frac{W}{2M}. \\]\n光子のエネルギーを $E_1,E_2$（$E_1+E_2=\\gamma m$），なす角を $\\theta$ とすると $m^2=(k_1+k_2)^2=2E_1E_2(1-\\cos\\theta)$ より $\\cos\\theta=1-m^2/(2E_1E_2)$．$E_1E_2$ は $E_1=E_2=\\gamma m/2$ で最大なので $\\theta$ はそのとき最小で\n\\[ \\cos\\theta_{\\min}=1-\\frac{2}{\\gamma^2}\\iff\\sin^2\\frac{\\theta_{\\min}}{2}=\\frac1{\\gamma^2}\\iff\\sin\\frac{\\theta_{\\min}}{2}=\\frac{2M}{m_d+m}. \\]\n(2) $W=2010.6$，$\\gamma=2010.6/1877.8=1.0707$．$E_n=(W^2-2M^2)/(2M)=1213.5\\ \\mathrm{MeV}$，$p_n=\\sqrt{E_n^2-M^2}\\approx769\\ \\mathrm{MeV}/c$．$\\sin(\\theta_{\\min}/2)=0.9340$ より $\\theta_{\\min}\\approx138.1^\\circ$．\n$\\pi^0$ の静止系で各光子は $m/2$，向き $\\cos\\theta^*$ なので実験室系で $E_\\gamma=\\gamma\\frac m2(1+\\beta\\cos\\theta^*)$，$\\beta=\\sqrt{1-1/\\gamma^2}=0.357$．よって $\\gamma m(1\\mp\\beta)/2$，すなわち $46.4\\ \\mathrm{MeV}\\le E_\\gamma\\le 98.1\\ \\mathrm{MeV}$．"
+   }
+  ],
+  "idea": {
+   "tex": "閾値では生成粒子が重心と一緒に動くので $\\gamma_\\pi=\\sqrt s/(2M)$ が直ちに決まり，2光子の最小開き角は $\\sin(\\theta_{\\min}/2)=1/\\gamma$ という簡潔な形になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "閾値エネルギー",
+   "不変質量",
+   "π0崩壊",
+   "開き角",
+   "重心系"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-097",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 2,
+  "minutes": 20,
+  "theme": "不変質量と二光子崩壊の最小開き角",
+  "topic": "不変質量と二光子崩壊の最小開き角",
+  "statement": {
+   "tex": "静止質量 $M$ の中性粒子が，実験室系で全エネルギー $E$（$E>Mc^2$）をもって飛び，2個の光子に崩壊する．光子のエネルギーを $E_1,E_2$，実験室系での2光子の運動量のなす角（開き角）を $\\theta$ とする．\n\\begin{enumerate}\n\\item エネルギー・運動量の不変量 $E^2-|\\boldsymbol{p}|^2c^2$ を用いて，$M^2c^4$ を $E_1,E_2,\\theta$ で表せ．\n\\item $E$ を固定したとき，開き角 $\\theta$ がとりうる最小値 $\\theta_{\\min}$ を求めよ．そのときの $E_1,E_2$ も答えよ．\n\\item $Mc^2=135\\ \\mathrm{MeV}$，$E=1.00\\ \\mathrm{GeV}$ のとき $\\theta_{\\min}$ を度で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $M^2c^4=2E_1E_2(1-\\cos\\theta)$　(2) $\\sin(\\theta_{\\min}/2)=Mc^2/E$，$E_1=E_2=E/2$ のとき　(3) $\\theta_{\\min}\\approx 15.5^\\circ$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 光子は $|\\boldsymbol{p}_i|c=E_i$．崩壊前後で4元運動量が保存し，その2乗は不変なので\n\\[ M^2c^4=(E_1+E_2)^2-|\\boldsymbol{p}_1+\\boldsymbol{p}_2|^2c^2=(E_1+E_2)^2-(E_1^2+E_2^2+2E_1E_2\\cos\\theta)=2E_1E_2(1-\\cos\\theta). \\]\n(2) $1-\\cos\\theta=2\\sin^2(\\theta/2)$ より $\\sin^2(\\theta/2)=\\dfrac{M^2c^4}{4E_1E_2}$．$E_1+E_2=E$ 固定のもとで $E_1E_2$ は $E_1=E_2=E/2$ で最大値 $E^2/4$ をとるので，$\\theta$ はそのとき最小で\n\\[ \\sin\\frac{\\theta_{\\min}}{2}=\\frac{Mc^2}{E}. \\]\n(どの $E_1$ でも $\\sin(\\theta/2)\\ge Mc^2/E$ であり，等号は対称崩壊のみ．)\n(3) $\\sin(\\theta_{\\min}/2)=0.135$ より $\\theta_{\\min}=2\\arcsin 0.135\\approx 15.5^\\circ$．高エネルギーほど2光子は細いコーン内に集まり，$\\theta_{\\min}\\approx 2Mc^2/E$ となる．"
+   }
+  ],
+  "idea": {
+   "tex": "4元運動量の2乗が全ての慣性系で不変であることを使い，ローレンツ変換を一切せずに実験室系の観測量（開き角）に制約を付ける．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ローレンツ不変量",
+   "不変質量",
+   "4元運動量",
+   "パイ中間子崩壊"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-098",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 2,
+  "minutes": 20,
+  "theme": "ミューオン崩壊の電子最大エネルギー",
+  "topic": "ミューオン崩壊の電子最大エネルギー",
+  "statement": {
+   "tex": "ミューオンは $\\mu^-\\to e^-+\\bar\\nu_e+\\nu_\\mu$ と崩壊する．$m_\\mu c^2=105.66\\ \\mathrm{MeV}$，$m_ec^2=0.511\\ \\mathrm{MeV}$，ニュートリノの質量は無視する．\n\\begin{enumerate}\n\\item もしこの崩壊が $\\mu^-\\to e^-+\\nu$ の2体崩壊なら，電子のエネルギーはどうなるか．実際の電子エネルギーが連続分布を示すことから何が言えるか．また，生成物を $e^-$ と1個のニュートリノだけにすると破れる保存則を挙げよ．\n\\item ミューオン静止系で電子が得る全エネルギーの最大値 $E_{\\max}$ を求めよ．\n\\item 分子 $\\mathrm{CO_2}$（${}^{12}\\mathrm{C}$，${}^{16}\\mathrm{O}$）に含まれる $u$ クォーク，$d$ クォーク，電子の数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 2体なら単色（$E=(m_\\mu^2+m_e^2)c^2/2m_\\mu$）．連続分布は3体以上を意味する．1個だと電子型とミューオン型のレプトン数を同時には保存できない．　(2) $E_{\\max}=\\dfrac{m_\\mu^2+m_e^2}{2m_\\mu}c^2\\approx52.83\\ \\mathrm{MeV}$．　(3) $u=66$，$d=66$，電子 22．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 2体崩壊では静止系で運動量が釣り合い，不変量から電子のエネルギーは $E=(m_\\mu^2+m_e^2)c^2/(2m_\\mu)$ に一意に決まる（単色）．観測される連続スペクトルは，見えない粒子が2個以上あってエネルギーを分け合うことを示す．$\\mu^-$ はミューオン数 $L_\\mu=1$，電子は $L_e=1$ を持つので，$L_\\mu$ と $L_e$ を別々に保存するには $\\nu_\\mu$（$L_\\mu=1$）と $\\bar\\nu_e$（$L_e=-1$）の2個が必要である．\n\n(2) 電子が最大エネルギーを持つのは，2つのニュートリノが同じ向き（電子と逆向き）に飛び，その不変質量が 0 となるときである．このとき実質2体崩壊 $\\mu\\to e+(\\text{質量0の系})$ なので\n\\[ E_{\\max}=\\frac{m_\\mu^2+m_e^2}{2m_\\mu}c^2=\\frac{105.66^2+0.511^2}{2\\times105.66}\\ \\mathrm{MeV}\\approx52.83\\ \\mathrm{MeV}. \\]\n（運動エネルギーでは約 $52.32\\ \\mathrm{MeV}$．）\n\n(3) 陽子数 $6+2\\times8=22$，中性子数 $6+2\\times8=22$，電子 22．$p=uud$，$n=udd$ より $u=2\\times22+22=66$，$d=22+2\\times22=66$．"
+   }
+  ],
+  "idea": {
+   "tex": "多体崩壊のエネルギー最大値は残りの系の不変質量が最小（0）となる配置で決まり，連続スペクトルが見えない粒子の数を示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ミューオン崩壊",
+   "レプトン数",
+   "不変質量",
+   "クォーク組成"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-099",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 2,
+  "minutes": 25,
+  "theme": "π0→2γ の開き角と不変質量",
+  "topic": "π0→2γ の開き角と不変質量",
+  "statement": {
+   "tex": "静止質量 $m_\\pi c^2=135\\ \\mathrm{MeV}$，平均寿命 $\\tau_0=8.4\\times10^{-17}\\ \\mathrm{s}$ の中性中間子が実験室系でエネルギー $E$ をもって飛び，2つの光子に崩壊する．\n\\begin{enumerate}\n\\item 実験室系で測った2光子のエネルギー $E_1,E_2$ と開き角 $\\psi$ から，親粒子の質量が $m_\\pi^2c^4=2E_1E_2(1-\\cos\\psi)$ で再構成できることを示せ．\n\\item 開き角 $\\psi$ の最小値が $\\sin(\\psi_{\\min}/2)=m_\\pi c^2/E$ で与えられ，そのとき $E_1=E_2$ であることを示せ．\n\\item $E=1.00\\ \\mathrm{GeV}$ のとき，$\\psi_{\\min}$（度）と，崩壊までの平均飛行距離を求めよ．$c=3.00\\times10^8\\ \\mathrm{m/s}$ とする．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照） (2) 証明（解説参照） (3) $\\psi_{\\min}\\approx15.5^\\circ$，平均飛行距離 $\\approx1.85\\times10^{-7}\\ \\mathrm{m}$（約 185 nm）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 4元運動量保存 $p_\\pi=k_1+k_2$ の2乗をとる．$k_i^2=0$ より\n\\[ m_\\pi^2c^4=2k_1\\cdot k_2=2(E_1E_2-c^2\\boldsymbol{k}_1\\cdot\\boldsymbol{k}_2)=2E_1E_2(1-\\cos\\psi). \\]\n(2) $E_1+E_2=E$ 一定のもとで $1-\\cos\\psi=2\\sin^2(\\psi/2)=m_\\pi^2c^4/(2E_1E_2)$．$\\psi$ が最小となるのは $E_1E_2$ が最大，すなわち $E_1=E_2=E/2$ のとき（相加相乗平均）．このとき $\\sin^2(\\psi_{\\min}/2)=m_\\pi^2c^4/E^2$ より $\\sin(\\psi_{\\min}/2)=m_\\pi c^2/E$．\n(3) $\\sin(\\psi_{\\min}/2)=0.135$ より $\\psi_{\\min}=2\\arcsin0.135=15.5^\\circ$．\n$\\gamma=E/m_\\pi c^2=7.41$，$\\beta\\gamma=\\sqrt{\\gamma^2-1}=7.34$．平均飛行距離は\n\\[ d=\\beta\\gamma c\\tau_0=7.34\\times(3.00\\times10^8)(8.4\\times10^{-17})\\approx1.85\\times10^{-7}\\ \\mathrm{m}. \\]\n高エネルギーほど2光子が細く絞られ，飛行距離は伸びても数百 nm 程度にとどまる．"
+   }
+  ],
+  "idea": {
+   "tex": "不変質量の再構成式から，開き角の最小値が親粒子のエネルギーで決まることを導く逆問題．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "中性パイ中間子",
+   "2光子崩壊",
+   "不変質量",
+   "開き角",
+   "時間の遅れ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-100",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 2,
+  "minutes": 20,
+  "theme": "二次ビームの生存率と中性K中間子の純化",
+  "topic": "二次ビームの生存率と中性K中間子の純化",
+  "statement": {
+   "tex": "加速器の標的から運動量 $p=10\\ \\mathrm{GeV}/c$ の荷電二次粒子と中性K中間子が生成される．次の値を用いよ：$m_{\\pi^\\pm}=139.57\\ \\mathrm{MeV}/c^2$，$\\tau_{\\pi^\\pm}=26.03\\ \\mathrm{ns}$，$m_{K^\\pm}=493.68\\ \\mathrm{MeV}/c^2$，$\\tau_{K^\\pm}=12.38\\ \\mathrm{ns}$，$m_{K^0}=497.61\\ \\mathrm{MeV}/c^2$，$c\\tau(K_S^0)=2.684\\ \\mathrm{cm}$，$c\\tau(K_L^0)=15.34\\ \\mathrm{m}$．\n\\begin{enumerate}\n\\item 標的から $100\\ \\mathrm{m}$ 下流まで崩壊せずに到達する $\\pi^+$ と $K^+$ の割合をそれぞれ求めよ（時間の遅れを正しく考慮すること）．\n\\item 標的直後で $K_S^0$ と $K_L^0$ が同数あるとする．$K_S^0$ の数が $K_L^0$ の数の $10^{-3}$ 倍まで減るのは標的から何 m 下流か．\n\\item 時間の遅れを無視して平均飛距離を $c\\tau$ とした場合，(1) の $K^+$ の生存割合はいくらと見積もられるか．この比較から，高エネルギーの二次ビームで $c\\tau$ だけを見ることの危険性を一言で述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\pi^+$：約 $0.836$，$K^+$：約 $0.264$　(2) 約 $3.7\\ \\mathrm{m}$　(3) $e^{-100/3.71}\\approx 2\\times10^{-12}$（実際より桁違いに小さく見積もる）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "崩壊長は $L=\\beta\\gamma c\\tau=(p/m)c\\tau$．\n\\begin{enumerate}\n\\item $\\pi^+$：$c\\tau=7.80\\ \\mathrm{m}$，$p/m=71.65$ より $L_\\pi=559\\ \\mathrm{m}$．生存割合 $e^{-100/559}=0.836$．$K^+$：$c\\tau=3.71\\ \\mathrm{m}$，$p/m=20.26$ より $L_K=75.2\\ \\mathrm{m}$，生存割合 $e^{-100/75.2}=0.264$．\n\\item $p/m=20.10$ より $L_S=0.539\\ \\mathrm{m}$，$L_L=308\\ \\mathrm{m}$．$N_S/N_L=\\exp[-x(1/L_S-1/L_L)]=10^{-3}$ を解いて\n\\[ x=\\frac{\\ln 1000}{1/L_S-1/L_L}=3.73\\ \\mathrm{m}. \\]\n$K_L$ はこの間ほとんど減らない（$e^{-3.73/308}\\approx0.988$）ので，数 m の崩壊空間で純度の高い $K_L$ ビームが得られる．\n\\item $e^{-100/3.71}\\approx 2\\times 10^{-12}$．実際は $\\gamma\\approx 20$ の時間の遅れにより 26\\% 残る．$\\gamma\\gg1$ では崩壊長は $c\\tau$ の $\\beta\\gamma$ 倍になり，$c\\tau$ だけで判断すると生存率を指数関数的に過小評価する．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "崩壊長 $\\beta\\gamma c\\tau$ の評価と，寿命の大きく異なる $K_S$・$K_L$ の指数減衰の差による中性ビームの純化．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "崩壊長",
+   "時間の遅れ",
+   "K中間子",
+   "KS",
+   "KL",
+   "二次ビーム"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-101",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 2,
+  "minutes": 25,
+  "theme": "2体公式による多体崩壊の端点",
+  "topic": "2体公式による多体崩壊の端点",
+  "statement": {
+   "tex": "静止した粒子 $A$ の2体崩壊 $A\\to B+C$ での運動量は\n\\[ p^*=\\frac{\\sqrt{[m_A^2-(m_B+m_C)^2][m_A^2-(m_B-m_C)^2]}}{2m_A} \\]\nである．これを用いて3体崩壊の端点を求めたい（$c=1$）．\n\\begin{enumerate}\n\\item 静止した $A$ の3体崩壊 $A\\to B+C+D$ で，$B$ のエネルギーの最大値が\n\\[ E_B^{\\max}=\\frac{m_A^2+m_B^2-(m_C+m_D)^2}{2m_A} \\]\nとなることを示せ．\n\\item 中性子のベータ崩壊 $n\\to pe^-\\bar\\nu_e$ で，電子の運動エネルギーの最大値と陽子の反跳運動エネルギーの最大値を求めよ．$m_n=939.565$，$m_p=938.272$，$m_e=0.511\\ \\mathrm{MeV}$，$m_\\nu=0$ とする．\n\\item ミュー粒子の崩壊 $\\mu^-\\to e^-\\bar\\nu_e\\nu_\\mu$ での電子の最大エネルギーを求めよ（$m_\\mu=105.658\\ \\mathrm{MeV}$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）　(2) $T_e^{\\max}\\approx0.782\\ \\mathrm{MeV}$，$T_p^{\\max}\\approx751\\ \\mathrm{eV}$　(3) $E_e^{\\max}=(m_\\mu^2+m_e^2)/(2m_\\mu)\\approx52.83\\ \\mathrm{MeV}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $C+D$ をまとめて不変質量 $M_{CD}$ の1つの系とみなすと，$A\\to B+(CD)$ の2体崩壊で\n$E_B=\\dfrac{m_A^2+m_B^2-M_{CD}^2}{2m_A}$．$M_{CD}\\ge m_C+m_D$ で，等号は $C$ と $D$ が相対静止のとき実現できる．$E_B$ は $M_{CD}$ の減少関数なので，最大値は $M_{CD}=m_C+m_D$ のとき\n$E_B^{\\max}=\\dfrac{m_A^2+m_B^2-(m_C+m_D)^2}{2m_A}$．\n\\item 電子：$C+D=p+\\bar\\nu$，$m_C+m_D=m_p$．$E_e^{\\max}=\\dfrac{m_n^2+m_e^2-m_p^2}{2m_n}=1.2926\\ \\mathrm{MeV}$，$T_e^{\\max}=E_e^{\\max}-m_e=0.782\\ \\mathrm{MeV}$．\n陽子：$C+D=e+\\bar\\nu$，$m_C+m_D=m_e$．$E_p^{\\max}=\\dfrac{m_n^2+m_p^2-m_e^2}{2m_n}$，$T_p^{\\max}=E_p^{\\max}-m_p=7.51\\times10^{-4}\\ \\mathrm{MeV}=751\\ \\mathrm{eV}$．\n（$T_e^{\\max}$ は $Q=m_n-m_p-m_e=0.782\\ \\mathrm{MeV}$ とほぼ等しく，陽子の反跳はエネルギーをほとんど持ち去らないが，運動量では電子と同程度であることに注意．）\n\\item 2つのニュートリノの質量和は0なので $E_e^{\\max}=\\dfrac{m_\\mu^2+m_e^2}{2m_\\mu}=52.83\\ \\mathrm{MeV}$（このとき2つのニュートリノは平行に電子と逆向きに出る）．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "多体崩壊の端点は残りの粒子をまとめた不変質量が最小（相対静止）となる配置で実現し，2体公式に帰着する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "2体崩壊",
+   "3体崩壊",
+   "ベータ崩壊",
+   "ミュー粒子崩壊",
+   "運動学"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-102",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 2,
+  "minutes": 25,
+  "theme": "飛行中の陽電子消滅の2光子",
+  "topic": "飛行中の陽電子消滅の2光子",
+  "statement": {
+   "tex": "運動エネルギー $T=1.00\\ \\mathrm{MeV}$ の陽電子が静止した電子と対消滅して2個の光子になる（$m_ec^2=0.511\\ \\mathrm{MeV}$）．\n\\begin{enumerate}\n\\item 陽電子の進行方向から角度 $\\theta$ に放出される光子のエネルギーが\n\\[ E_\\gamma(\\theta)=\\frac{m_e(E+m_e)}{E+m_e-p\\cos\\theta}\\quad(c=1) \\]\nとなることを示し，その最大値と最小値を求めよ．ここで $E,p$ は陽電子のエネルギーと運動量．\n\\item 2光子のなす角（開き角）の最小値を求めよ．\n\\item この過程が1光子では起こらないこと，および静止したポジトロニウムの崩壊で2光子が正確に背中合わせになることを，それぞれ簡潔に説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 最大 $1.72\\ \\mathrm{MeV}$（$\\theta=0$），最小 $0.300\\ \\mathrm{MeV}$（$\\theta=\\pi$）　(2) $2\\arccos\\frac{p}{E+m_e}\\approx90.6^\\circ$　(3) 1光子は不変質量0なので不可．静止系では全運動量0のため背中合わせ"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 始状態の4元運動量 $P=(E+m_e,\\boldsymbol p)$，$P^2=2m_e(E+m_e)$．光子 $k_1$ に対し $k_2=P-k_1$，$k_2^2=0$ より $P^2-2P\\cdot k_1=0$，$P\\cdot k_1=E_\\gamma(E+m_e-p\\cos\\theta)$．よって与式．\n$E=1.511\\ \\mathrm{MeV}$，$p=\\sqrt{E^2-m_e^2}=1.422\\ \\mathrm{MeV}$，$E+m_e=2.022\\ \\mathrm{MeV}$．\n$\\theta=0$：$E_\\gamma=0.511\\times2.022/0.600=1.722\\ \\mathrm{MeV}$．$\\theta=\\pi$：$0.511\\times2.022/3.444=0.300\\ \\mathrm{MeV}$（和は $E+m_e$ に等しい）．\n\\item 開き角最小は2光子のエネルギーが等しい対称配置（$E_\\gamma=(E+m_e)/2$，それぞれ角度 $\\pm\\alpha$）．運動量保存 $p=2E_\\gamma\\cos\\alpha$ より $\\cos\\alpha=p/(E+m_e)=0.7033$，$\\alpha=45.3^\\circ$，開き角 $2\\alpha=90.6^\\circ$．（一般に開き角 $\\psi$ は $1-\\cos\\psi=P^2/(2E_1E_2)$ を満たし，$E_1+E_2$ 一定のもとで $E_1E_2$ 最大のとき最小．）\n\\item 1光子の不変質量は0だが，$e^+e^-$ の不変質量は $\\ge2m_e>0$ なので，エネルギー運動量保存により1光子だけにはなれない（原子核など第3の物体が必要）．静止したポジトロニウムでは全運動量が0なので，2光子の運動量は大きさが等しく（各 $\\approx m_e$）逆向き，すなわち正確に背中合わせになる（PET で用いられる）．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "2光子の不変質量の条件から角度とエネルギーの関係を導き，開き角最小が対称配置で実現することを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "対消滅",
+   "2光子",
+   "相対論的運動学",
+   "開き角",
+   "ポジトロニウム"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-103",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 2,
+  "minutes": 20,
+  "theme": "スカラー玩具模型の2体崩壊幅の最大化",
+  "topic": "スカラー玩具模型の2体崩壊幅の最大化",
+  "statement": {
+   "tex": "3種のスカラー粒子 $A,B,C$（質量 $m_A,m_B,m_C$）が唯一の頂点 $ABC$（結合定数 $g$，質量次元1）で相互作用する玩具模型を考える．自然単位 $\\hbar=c=1$ を用い，最低次で不変振幅は $\\mathcal M = g$ である．$m_A > m_B + m_C$ とする．\n\\begin{enumerate}\n\\item 静止した $A$ の崩壊 $A\\to B+C$ の崩壊幅 $\\Gamma$ を $m_A,m_B,m_C,g$ で表せ．（2体崩壊の公式 $\\Gamma = \\dfrac{|\\mathbf p|}{8\\pi m_A^2}|\\mathcal M|^2$ を用いてよい．）\n\\item $m_B=0$ のとき寿命 $\\tau$ を求めよ．\n\\item $m_B=m_C=m$ を固定して $m_A$ を変えるとき，$\\Gamma$ を最大にする $m_A$ と最大値を求めよ．$m_A\\to\\infty$ で $\\Gamma$ はどう振る舞うか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Gamma = \\dfrac{g^2}{16\\pi m_A^3}\\sqrt{m_A^4+m_B^4+m_C^4-2m_A^2m_B^2-2m_A^2m_C^2-2m_B^2m_C^2}$．　(2) $\\tau = \\dfrac{16\\pi m_A^3}{g^2(m_A^2-m_C^2)}$．　(3) $m_A=2\\sqrt2\\,m$，$\\Gamma_{\\max}=\\dfrac{g^2}{64\\pi m}$；$m_A\\to\\infty$ で $\\Gamma\\simeq g^2/(16\\pi m_A)\\to 0$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 運動量保存とエネルギー保存 $m_A = \\sqrt{m_B^2+p^2}+\\sqrt{m_C^2+p^2}$ を解くと\n\\[ |\\mathbf p| = \\frac{1}{2m_A}\\sqrt{\\lambda},\\quad \\lambda = m_A^4+m_B^4+m_C^4-2m_A^2m_B^2-2m_A^2m_C^2-2m_B^2m_C^2 . \\]\n$|\\mathcal M|^2=g^2$ を代入して $\\Gamma = \\dfrac{g^2\\sqrt\\lambda}{16\\pi m_A^3}$．\n\n(2) $m_B=0$ では $\\sqrt\\lambda = m_A^2 - m_C^2$．よって $\\Gamma = \\dfrac{g^2(m_A^2-m_C^2)}{16\\pi m_A^3}$，$\\tau = 1/\\Gamma = \\dfrac{16\\pi m_A^3}{g^2(m_A^2-m_C^2)}$（通常単位では $\\hbar$ を掛ける）．\n\n(3) $m_B=m_C=m$ で $\\sqrt\\lambda = m_A\\sqrt{m_A^2-4m^2}$，$\\Gamma(m_A) = \\dfrac{g^2}{16\\pi}\\dfrac{\\sqrt{m_A^2-4m^2}}{m_A^2}$．$x=m_A^2$ とおき $f=\\sqrt{x-4m^2}/x$ を微分すると\n\\[ f' = \\frac{x - 2(x-4m^2)}{2x^2\\sqrt{x-4m^2}} = 0 \\;\\Rightarrow\\; x = 8m^2 . \\]\nよって $m_A = 2\\sqrt2\\,m$，$\\Gamma_{\\max} = \\dfrac{g^2}{16\\pi}\\dfrac{2m}{8m^2} = \\dfrac{g^2}{64\\pi m}$．閾値 $m_A=2m$ では位相空間が閉じて $\\Gamma=0$，一方 $m_A\\to\\infty$ では $\\Gamma\\simeq g^2/(16\\pi m_A)\\to 0$（$g$ が質量次元をもつため重い粒子ほど次元解析的に $g^2/m_A$ で抑えられる）．このため $\\Gamma$ は有限の $m_A$ で最大になる．"
+   }
+  ],
+  "idea": {
+   "tex": "次元をもつ結合の3点スカラー模型では2体崩壊幅が閾値と高質量の両極限で消え，中間の質量 $m_A=2\\sqrt2 m$ で最大になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "崩壊幅",
+   "寿命",
+   "ABC理論",
+   "2体崩壊",
+   "位相空間",
+   "ファインマン則"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-104",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 2,
+  "minutes": 30,
+  "theme": "霧箱写真から粒子の電荷と正体を推定",
+  "topic": "霧箱写真から粒子の電荷と正体を推定",
+  "statement": {
+   "tex": "一様な磁場 $B=1.5\\,\\mathrm T$ が紙面（$xy$ 平面）に垂直に，紙面の表から裏へ（$-z$ 方向）かかった霧箱がある．$y=0$ に厚さ $5.0\\,\\mathrm{mm}$ の水平な鉛板が置かれている．1本の飛跡が鉛板を $x=0$ でほぼ垂直に貫いており，鉛板の下側（$y<0$）では曲率半径 $14.0\\,\\mathrm{cm}$，上側（$y>0$）では $4.8\\,\\mathrm{cm}$ の円弧を描く．どちらの円弧も曲率中心は $x<0$ の側にある．飛跡は1つの荷電粒子（電荷の大きさ $e$）によるものとする．\n\\begin{enumerate}\n\\item 鉛板の下側と上側での運動量の大きさを MeV/$c$ 単位で求めよ．\n\\item 粒子の進行方向と電荷の符号を，理由とともに決定せよ．\n\\item 粒子が電子と同じ質量 $0.511\\,\\mathrm{MeV}/c^2$ をもつとして，鉛中のエネルギー損失を「電離による一定の損失 $12.7\\,\\mathrm{MeV/cm}$」と「制動放射による損失 $E/X_0$（放射長 $X_0=0.56\\,\\mathrm{cm}$）」の和でモデル化し，鉛板を出た後の運動量と曲率半径を予測して観測と比べよ．また粒子が陽子だとすると何が起こるはずか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 下側 $63.0\\,\\mathrm{MeV}/c$，上側 $21.6\\,\\mathrm{MeV}/c$．　(2) 運動量は鉛板で減るから下から上へ運動．このとき曲率中心が $-x$ 側なので正電荷．　(3) $E_f=(E_0+aX_0)e^{-d/X_0}-aX_0\\approx21.6\\,\\mathrm{MeV}$，曲率半径 $4.8\\,\\mathrm{cm}$ で観測と一致．陽子なら運動エネルギーは $2.1\\,\\mathrm{MeV}$ しかなく，最低でも $6\\,\\mathrm{MeV}$ 以上の電離損失を受けるので鉛板内で止まり，上側に飛跡は出ない．よって正電荷で電子の質量をもつ粒子（陽電子）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $p=eBr$ より $p\\,[\\mathrm{MeV}/c]=299.8\\,B[\\mathrm T]\\,r[\\mathrm m]$．\n下側：$299.8\\times1.5\\times0.140=63.0\\,\\mathrm{MeV}/c$，上側：$299.8\\times1.5\\times0.048=21.6\\,\\mathrm{MeV}/c$．\n\n(2) 粒子は鉛板でエネルギーを失うだけなので，運動量の大きい側から小さい側へ進む．すなわち下（$y<0$）から上（$y>0$）へ，速度は $x=0$ 付近で $\\boldsymbol v\\parallel+\\hat y$．曲率中心が $x<0$ にあるので力は $-\\hat x$ 向き．\n\\[ \\boldsymbol F=q\\boldsymbol v\\times\\boldsymbol B=q\\,v B\\,\\hat y\\times(-\\hat z)=-qvB\\,\\hat x \\]\nこれが $-\\hat x$ 向きになるのは $q>0$ のとき．よって正電荷．（磁場だけでは「上向きに進む正電荷」と「下向きに進む負電荷」は区別できず，鉛板によるエネルギー損失が進行方向を決める鍵である．）\n\n(3) 鉛中で $\\dfrac{dE}{dx}=-a-\\dfrac{E}{X_0}$（$a=12.7\\,\\mathrm{MeV/cm}$）．解は\n\\[ E(x)=(E_0+aX_0)e^{-x/X_0}-aX_0 . \\]\n$E_0=\\sqrt{63.0^2+0.511^2}=63.0\\,\\mathrm{MeV}$，$aX_0=7.11\\,\\mathrm{MeV}$，$d/X_0=0.5/0.56=0.893$ より\n\\[ E_f=70.07\\times0.4095-7.11=21.6\\,\\mathrm{MeV},\\quad p_f\\approx21.6\\,\\mathrm{MeV}/c,\\quad r_f=\\frac{0.0216}{0.2998\\times1.5}\\,\\mathrm m=4.8\\,\\mathrm{cm} \\]\nで観測と一致する（制動放射だけなら $25.8\\,\\mathrm{MeV}$，電離だけなら $56.6\\,\\mathrm{MeV}$ で，どちらも単独では説明できない．放射が損失の大部分を担う）．\n陽子なら $p=63\\,\\mathrm{MeV}/c$ で運動エネルギーは $\\sqrt{63^2+938.3^2}-938.3=2.1\\,\\mathrm{MeV}$．低速の陽子の電離損失は最小電離の値（$12.7\\,\\mathrm{MeV/cm}$，$5\\,\\mathrm{mm}$ で $6.4\\,\\mathrm{MeV}$）よりさらに大きいので，鉛板の中で確実に止まり，上側の飛跡は存在し得ない．また重い粒子の制動放射は $(m_e/m)^2$ で抑えられるので，大きな損失を説明できるのは電子程度の軽い粒子だけである．以上から，正電荷をもち電子と同じ質量の粒子，すなわち陽電子と結論される．"
+   }
+  ],
+  "idea": {
+   "tex": "鉛板による運動量減少が進行方向を決め，それと曲率の向きから電荷の符号が決まる．電離＋制動放射の損失モデルで電子質量の仮説が定量的に支持される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "霧箱",
+   "陽電子",
+   "磁場中の運動",
+   "制動放射",
+   "放射長",
+   "ベーテ・ブロッホ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-105",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 2,
+  "minutes": 25,
+  "theme": "飛行時間法による質量の再構成",
+  "topic": "飛行時間法による質量の再構成",
+  "statement": {
+   "tex": "運動量 $p$ を磁気スペクトロメータで，飛行時間 $t$ を長さ $L$ の飛行経路の両端に置いたタイミング検出器で測り，粒子の質量を再構成する（$c$ は光速）．運動量の相対誤差を $\\delta p/p$，時間分解能を $\\delta t$ とし，両者は独立とする．\n\\begin{enumerate}\n\\item $m^2$ を $p,t,L$ で表し，$m^2$ の誤差が\n\\[ \\delta(m^2)=\\sqrt{\\left(2m^2\\frac{\\delta p}{p}\\right)^2+\\left(2E^2\\frac{\\delta t}{t}\\right)^2} \\]\n（$E=\\sqrt{p^2+m^2}$，自然単位）となることを示せ．\n\\item $L=10\\ \\mathrm{m}$，$\\delta t=100\\ \\mathrm{ps}$，$\\delta p/p=1\\%$，$p=2\\ \\mathrm{GeV}$ の荷電 K 中間子（$m_K=493.7\\ \\mathrm{MeV}$）について $\\delta(m^2)$ を求め，$m_K^2-m_\\pi^2$（$m_\\pi=139.6\\ \\mathrm{MeV}$）がこの $\\delta(m^2)$ の何倍かを求めよ．どちらの誤差項が支配的か．\n\\item 運動量誤差を無視し，$p\\gg m$ の極限で $\\pi$ と K の飛行時間差が $\\delta t$ の $3$ 倍となる上限運動量 $p_{\\max}$ を $L,\\delta t$ で表し，(2) の値で数値を求めよ．$p_{\\max}$ を 2 倍にするには $L$ を何倍にすればよいか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $m^2=p^2\\left(\\dfrac{c^2t^2}{L^2}-1\\right)$，誤差式は解説参照．　(2) $\\delta(m^2)\\approx2.5\\times10^{4}\\ \\mathrm{MeV^2}$，比 $\\approx8.9$（時間項が支配的）．　(3) $p_{\\max}=\\sqrt{\\dfrac{(m_K^2-m_\\pi^2)L}{6c\\,\\delta t}}\\approx3.5\\ \\mathrm{GeV}$，$L$ を 4 倍．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\beta=L/(ct)$ と $p=\\gamma\\beta m$ より $m^2=p^2(1/\\beta^2-1)=p^2\\left(c^2t^2/L^2-1\\right)$．偏微分すると\n\\[ \\frac{\\partial m^2}{\\partial p}=\\frac{2m^2}{p},\\qquad \\frac{\\partial m^2}{\\partial t}=\\frac{2p^2c^2t}{L^2}=\\frac{2p^2}{\\beta^2 t}=\\frac{2E^2}{t} \\]\n（$p/\\beta=E$）．独立な誤差を二乗和で合成して与式を得る．\n(2) $E_K=\\sqrt{2000^2+493.7^2}=2060\\ \\mathrm{MeV}$，$\\beta=0.971$，$t=L/(\\beta c)=34.36\\ \\mathrm{ns}$．\n運動量項：$2m_K^2\\times0.01=4.87\\times10^3\\ \\mathrm{MeV^2}$．時間項：$2E^2\\,\\delta t/t=2\\times(2060)^2\\times(0.1/34.36)=2.47\\times10^4\\ \\mathrm{MeV^2}$．\n合成すると $\\delta(m^2)=2.52\\times10^4\\ \\mathrm{MeV^2}$．$m_K^2-m_\\pi^2=2.24\\times10^5\\ \\mathrm{MeV^2}$ なので比は約 $8.9$．時間分解能の項が支配的である．\n(3) $p\\gg m$ で $t\\approx\\frac{L}{c}\\left(1+\\frac{m^2}{2p^2}\\right)$ だから $\\Delta t=\\frac{L}{2c}\\frac{m_K^2-m_\\pi^2}{p^2}$．$\\Delta t=3\\delta t$ とおくと\n\\[ p_{\\max}=\\sqrt{\\frac{(m_K^2-m_\\pi^2)L}{6c\\,\\delta t}}=\\sqrt{\\frac{2.24\\times10^5\\ \\mathrm{MeV^2}\\times10\\ \\mathrm{m}}{6\\times0.03\\ \\mathrm{m}}}\\approx3.5\\ \\mathrm{GeV}. \\]\n（厳密式で評価しても分離度は $2.98\\sigma$ でほぼ一致．）$p_{\\max}\\propto\\sqrt{L}$ なので 2 倍にするには $L$ を 4 倍にする必要がある．このため飛行時間法は低運動量でしか使えない．"
+   }
+  ],
+  "idea": {
+   "tex": "飛行時間差の評価を質量二乗の再構成と誤差伝播に置き換え，時間項が E^2 で増大すること・上限運動量が√L でしか伸びないことを見せる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "飛行時間法",
+   "TOF",
+   "粒子識別",
+   "誤差伝播",
+   "検出器"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-106",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 2,
+  "minutes": 25,
+  "theme": "n体位相空間と多体崩壊の抑制",
+  "topic": "n体位相空間と多体崩壊の抑制",
+  "statement": {
+   "tex": "質量 $m$ の粒子が質量の無視できる $n$ 個の粒子に崩壊する．ローレンツ不変な位相空間\n\\[ \\Phi_n(s)=\\int\\prod_{i=1}^n\\frac{d^3p_i}{(2\\pi)^32E_i}(2\\pi)^4\\delta^4\\Big(P-\\sum p_i\\Big),\\qquad s=P^2=m^2 \\]\nについて考える．\n\\begin{enumerate}\n\\item $\\Phi_2=\\frac{1}{8\\pi}$ を示し，漸化式 $\\Phi_n(s)=\\int_0^s\\frac{ds_1}{2\\pi}\\Phi_{n-1}(s_1)\\,\\Phi_2(s;s_1)$（$\\Phi_2(s;s_1)=\\frac{1}{8\\pi}(1-s_1/s)$ は質量 $\\sqrt{s_1}$ と質量0の2体）を用いて\n\\[ \\Phi_n(s)=\\frac{s^{n-2}}{2(4\\pi)^{2n-3}\\,(n-1)!\\,(n-2)!} \\]\nを帰納法で示せ．\n\\item 崩壊振幅が同程度の無次元結合 $g$ で与えられ，$n$ 体の振幅が $\\mathcal{M}_n\\sim g^{n-1}m^{4-n}$（次元解析）とするとき，$\\Gamma_{n+1}/\\Gamma_n$ を求めよ．$n=2$ の場合を数値で答えよ（$g=1$）．\n\\item $n$ 体から $n+1$ 体への比が「ループ因子」$1/16\\pi^2$ に似た形になる理由と，大きな $n$ で比がさらに $1/n^2$ で抑制される理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．$\\Phi_3=\\frac{s}{256\\pi^3}$．\n(2) $\\dfrac{\\Gamma_{n+1}}{\\Gamma_n}=\\dfrac{g^2}{16\\pi^2\\,n(n-1)}$；$n=2$ で $\\dfrac{1}{32\\pi^2}\\simeq3.2\\times10^{-3}$．\n(3) 粒子1個の追加は $\\int\\frac{d^3p}{(2\\pi)^32E}\\sim\\frac{m^2}{16\\pi^2}$ を与えるから；位相空間が $n$ 個の粒子の間で分けられることで $1/(n(n-1))$ が付く．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 重心系で $\\Phi_2=\\int\\frac{d^3p}{(2\\pi)^34E_1E_2}2\\pi\\delta(m-E_1-E_2)=\\frac{4\\pi p^2}{(2\\pi)^2 4E_1E_2}\\left(\\frac{p}{E_1}+\\frac{p}{E_2}\\right)^{-1}$．質量0では $E_1=E_2=p=m/2$ で $\\Phi_2=\\frac{1}{8\\pi}$．一方の質量が $\\sqrt{s_1}$ なら $p=\\frac{s-s_1}{2\\sqrt s}$ となり $\\Phi_2(s;s_1)=\\frac{1}{8\\pi}\\left(1-\\frac{s_1}{s}\\right)$．漸化式に仮定 $\\Phi_{n-1}(s_1)=c_{n-1}s_1^{n-3}$ を入れると\n\\[ \\Phi_n=\\frac{c_{n-1}}{16\\pi^2}\\int_0^sds_1\\,s_1^{n-3}\\left(1-\\frac{s_1}{s}\\right)=\\frac{c_{n-1}}{16\\pi^2}\\frac{s^{n-2}}{(n-2)(n-1)} . \\]\nよって $c_n=\\frac{c_{n-1}}{16\\pi^2(n-1)(n-2)}$．$c_2=\\frac{1}{8\\pi}=\\frac{1}{2(4\\pi)}$ から始めると $c_n=\\frac{1}{2(4\\pi)^{2n-3}(n-1)!(n-2)!}$ となる．$n=3$ で $\\frac{s}{256\\pi^3}$．\n(2) $\\Gamma_n=\\frac{1}{2m}|\\mathcal M_n|^2\\Phi_n(m^2)$（対称因子は無視）．比は\n\\[ \\frac{\\Gamma_{n+1}}{\\Gamma_n}=g^2m^{-2}\\frac{\\Phi_{n+1}}{\\Phi_n}=g^2m^{-2}\\cdot\\frac{m^2}{16\\pi^2n(n-1)}=\\frac{g^2}{16\\pi^2n(n-1)} . \\]\n$n=2$：$\\frac{1}{32\\pi^2}=3.17\\times10^{-3}$．（2体と3体の比は $10^{-3}$ 程度．）\n(3) 粒子を1個加えると積分 $\\int\\frac{d^3p}{(2\\pi)^32E}$ が1つ増え，これは $\\frac{4\\pi}{2(2\\pi)^3}\\int p\\,dp\\sim\\frac{m^2}{16\\pi^2}$ となる．これはループ積分 $\\int\\frac{d^4k}{(2\\pi)^4}$ の角度部分と同じ $\\frac{1}{16\\pi^2}$ である（光学定理で $n+1$ 体の位相空間は $n$ 体振幅のループ補正の虚部に対応する）．さらに，与えられた全エネルギー $m$ を $n+1$ 個の粒子で分け合うので，各粒子の位相空間体積は不変質量の積分 $\\int s_1^{n-2}(1-s_1/s)$ を通じて $1/(n(n-1))$ だけ小さくなり，多体崩壊はさらに抑制される．"
+   }
+  ],
+  "idea": {
+   "tex": "無質量n体位相空間は漸化式で閉じた形になり，粒子1個の追加はループ因子1/16π²と組合せ的な1/n²の抑制を与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "位相空間",
+   "崩壊率",
+   "次元解析",
+   "ナイーブ次元解析",
+   "ループ因子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-107",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 2,
+  "minutes": 30,
+  "theme": "飛行中の崩壊と対消滅の開き角",
+  "topic": "飛行中の崩壊と対消滅の開き角",
+  "statement": {
+   "tex": "以下では $c$ を明記する．\n\\begin{enumerate}\n\\item 静止した質量 $m_\\pi$ の粒子が，質量 $m_\\mu$ の粒子と質量ゼロのニュートリノに2体崩壊する．$\\mu$ のエネルギー $E^*$ と運動量の大きさ $p^*$ を求めよ．\n\\item 同じ粒子が実験室系でエネルギー $E_\\pi$ をもって飛びながら崩壊する．$\\mu$ の実験室系でのエネルギーのとりうる範囲を求めよ．また，$\\mu$ が親粒子の進行方向と逆向きに飛ぶことがありうるための $E_\\pi$ の条件を求めよ．$m_\\pi c^2=139.6\\ \\mathrm{MeV}$，$m_\\mu c^2=105.7\\ \\mathrm{MeV}$，$E_\\pi=500\\ \\mathrm{MeV}$ のときの範囲と，その条件の境界値を数値で答えよ．\n\\item 静止した陽電子に全エネルギー $E$ の電子（静止質量 $m$）が衝突し，2個の光子に対消滅する．2光子の運動方向のなす角 $\\psi$ の最小値 $\\psi_{\\min}$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E^*=\\dfrac{(m_\\pi^2+m_\\mu^2)c^2}{2m_\\pi}$，$p^*=\\dfrac{(m_\\pi^2-m_\\mu^2)c}{2m_\\pi}$　(2) $\\gamma(E^*-\\beta p^*c)\\le E_\\mu\\le\\gamma(E^*+\\beta p^*c)$（$\\gamma=E_\\pi/m_\\pi c^2$）；数値は $290.8\\ \\mathrm{MeV}\\le E_\\mu\\le495.8\\ \\mathrm{MeV}$；後方放出の条件 $E_\\pi<\\dfrac{(m_\\pi^2+m_\\mu^2)c^2}{2m_\\mu}\\simeq145.0\\ \\mathrm{MeV}$　(3) $\\sin^2\\dfrac{\\psi_{\\min}}{2}=\\dfrac{2mc^2}{E+mc^2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 静止系で $m_\\pi c^2=E^*+p^*c$，$E^{*2}=p^{*2}c^2+m_\\mu^2c^4$．$E^*-p^*c=m_\\mu^2c^4/(m_\\pi c^2)$ と合わせて\n\\[ E^*=\\frac{(m_\\pi^2+m_\\mu^2)c^2}{2m_\\pi},\\qquad p^*c=\\frac{(m_\\pi^2-m_\\mu^2)c^2}{2m_\\pi}. \\]\n数値では $E^*=109.8\\ \\mathrm{MeV}$，$p^*c=29.8\\ \\mathrm{MeV}$．\n(2) 親粒子の速度を $\\beta c$，$\\gamma=E_\\pi/(m_\\pi c^2)$ とし，静止系での放出角を $\\theta^*$ とすると $E_\\mu=\\gamma(E^*+\\beta p^*c\\cos\\theta^*)$．$\\cos\\theta^*\\in[-1,1]$ より\n\\[ \\gamma(E^*-\\beta p^*c)\\le E_\\mu\\le\\gamma(E^*+\\beta p^*c). \\]\n$E_\\pi=500\\ \\mathrm{MeV}$ では $\\gamma=3.582$，$\\beta=0.9602$ で $290.8\\ \\mathrm{MeV}\\le E_\\mu\\le495.8\\ \\mathrm{MeV}$．\n実験室系の運動量の進行方向成分は $\\gamma(p^*\\cos\\theta^*+\\beta E^*/c)$．これが負になりうる条件は $\\beta<p^*c/E^*\\equiv\\beta^*=\\dfrac{m_\\pi^2-m_\\mu^2}{m_\\pi^2+m_\\mu^2}$．$\\gamma<\\gamma^*=1/\\sqrt{1-\\beta^{*2}}$ を計算すると，$1-\\beta^{*2}=\\dfrac{4m_\\pi^2m_\\mu^2}{(m_\\pi^2+m_\\mu^2)^2}$ より\n\\[ E_\\pi<\\gamma^*m_\\pi c^2=\\frac{(m_\\pi^2+m_\\mu^2)c^2}{2m_\\mu}\\simeq145.0\\ \\mathrm{MeV}. \\]\n（$\\beta^*\\simeq0.271$．）\n(3) 不変量 $s=(p_-+p_+)^2c^2=2m^2c^4+2Emc^2$ を光子で表すと $s=2E_1E_2(1-\\cos\\psi)$．$E_1+E_2=E+mc^2$ は一定なので，$1-\\cos\\psi=s/(2E_1E_2)$ が最小になるのは $E_1E_2$ 最大，すなわち $E_1=E_2=(E+mc^2)/2$ のとき．\n\\[ 1-\\cos\\psi_{\\min}=2\\sin^2\\frac{\\psi_{\\min}}2=\\frac{2mc^2(E+mc^2)}{(E+mc^2)^2/2}\\ \\Rightarrow\\ \\sin^2\\frac{\\psi_{\\min}}2=\\frac{2mc^2}{E+mc^2}. \\]\n$E=mc^2$（両者静止）で $\\psi_{\\min}=\\pi$（背中合わせ），$E\\to\\infty$ で $\\psi_{\\min}\\to0$．"
+   }
+  ],
+  "idea": {
+   "tex": "静止系で単色の崩壊生成物は，ブーストで一様分布の箱型エネルギー範囲になり，親の速さが生成物の静止系での速さを下回るときだけ後方放出が可能になる．対消滅の開き角は不変質量で下限が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "2体崩壊",
+   "ローレンツ変換",
+   "不変質量",
+   "対消滅",
+   "開き角"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-108",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 2,
+  "minutes": 25,
+  "theme": "飛行中の2体崩壊と後方放出条件",
+  "topic": "飛行中の2体崩壊と後方放出条件",
+  "statement": {
+   "tex": "静止質量 $M$ の粒子が質量 $m_1,m_2$ の2粒子に崩壊する（$c=1$ 単位）．\n\\begin{enumerate}\n\\item 親粒子の静止系での娘粒子1の運動量 $p^*$ を求めよ．特に $m_2\\ll m_1$ のとき，$m_2=0$ からの $p^*$ のずれを $m_2^2$ の1次で求めよ．\n\\item 親粒子が実験室系で速さ $\\beta$ で飛んでいるとき，娘粒子1の実験室系エネルギーのとりうる範囲を求めよ．\n\\item 娘粒子1が実験室系で親粒子の進行方向と逆向きに飛びうるための $\\beta$ の条件を求めよ．$\\pi^-\\to\\mu^-+\\bar\\nu_\\mu$（$M=139.57\\ \\mathrm{MeV}$，$m_1=105.66\\ \\mathrm{MeV}$，$m_2=0$）について，その条件を満たす親粒子の運動量の上限を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p^*=\\dfrac{\\sqrt{[M^2-(m_1+m_2)^2][M^2-(m_1-m_2)^2]}}{2M}$，$\\delta p^*\\simeq-\\dfrac{m_2^2(M^2+m_1^2)}{2M(M^2-m_1^2)}$　(2) $\\gamma(E^*-\\beta p^*)\\le E_1\\le\\gamma(E^*+\\beta p^*)$，$E^*=\\dfrac{M^2+m_1^2-m_2^2}{2M}$　(3) $\\beta<p^*/E^*$；$p^*=29.79$，$E^*=109.78\\ \\mathrm{MeV}$，$\\beta<0.271$，親の運動量 $<39.4\\ \\mathrm{MeV}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 静止系で $M=E_1^*+E_2^*$，$|\\boldsymbol p_1|=|\\boldsymbol p_2|=p^*$．$E_2^{*2}=(M-E_1^*)^2=m_2^2+p^{*2}$ と $E_1^{*2}=m_1^2+p^{*2}$ から $E_1^*=\\frac{M^2+m_1^2-m_2^2}{2M}$，\n\\[ p^{*2}=E_1^{*2}-m_1^2=\\frac{[M^2-(m_1+m_2)^2][M^2-(m_1-m_2)^2]}{4M^2}=\\frac{(M^2-m_1^2)^2-2m_2^2(M^2+m_1^2)+m_2^4}{4M^2}. \\]\n$p_0^*=\\frac{M^2-m_1^2}{2M}$ として $\\delta(p^{*2})=-\\frac{m_2^2(M^2+m_1^2)}{2M^2}$，$\\delta p^*=\\frac{\\delta(p^{*2})}{2p_0^*}=-\\frac{m_2^2(M^2+m_1^2)}{2M(M^2-m_1^2)}$．\n(2) 静止系で放出角を $\\theta^*$ とするとローレンツ変換で $E_1=\\gamma(E^*+\\beta p^*\\cos\\theta^*)$．$\\cos\\theta^*\\in[-1,1]$ より範囲は $\\gamma(E^*\\mp\\beta p^*)$．\n(3) 実験室系の縦運動量は $p_\\parallel=\\gamma(p^*\\cos\\theta^*+\\beta E^*)$．$\\cos\\theta^*=-1$ で負になりうる条件は $\\beta E^*<p^*$，すなわち $\\beta<\\beta^*\\equiv p^*/E^*$（娘粒子の静止系での速さ）．\n数値：$p^*=\\frac{139.57^2-105.66^2}{2\\times139.57}=29.79\\ \\mathrm{MeV}$，$E^*=\\frac{139.57^2+105.66^2}{2\\times139.57}=109.78\\ \\mathrm{MeV}$，$\\beta^*=0.2714$．親の運動量は $p_\\pi=M\\gamma\\beta<139.57\\times\\frac{0.2714}{\\sqrt{1-0.2714^2}}=39.4\\ \\mathrm{MeV}$．これより速い $\\pi$ からのミューオンは必ず前方に飛ぶ（最大放出角が $90^\\circ$ 未満になる）．"
+   }
+  ],
+  "idea": {
+   "tex": "2体崩壊は静止系で単色．飛行中の崩壊ではエネルギーが平坦分布の範囲に広がり，親の速さが娘の静止系速度を超えると後方放出が不可能になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "2体崩壊",
+   "ローレンツ変換",
+   "π中間子崩壊",
+   "ニュートリノ質量",
+   "運動学"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-109",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 2,
+  "minutes": 25,
+  "theme": "Weyl表現の回転・ブースト生成子",
+  "topic": "Weyl表現の回転・ブースト生成子",
+  "statement": {
+   "tex": "$\\sigma^\\mu=(1,\\sigma^i)$，$\\bar\\sigma^\\mu=(1,-\\sigma^i)$，$\\eta^{\\mu\\nu}={\\rm diag}(+1,-1,-1,-1)$ とし，$\\sigma^{\\mu\\nu}=\\frac i4(\\sigma^\\mu\\bar\\sigma^\\nu-\\sigma^\\nu\\bar\\sigma^\\mu)$ と定義する．\n\\begin{enumerate}\n\\item $\\sigma^{0i}$ と $\\sigma^{ij}$ を Pauli 行列で具体的に表せ．\n\\item 回転生成子 $J_i=\\frac12\\epsilon_{ijk}\\sigma^{jk}$ とブースト生成子 $K_i=\\sigma^{0i}$ の関係を求め，$\\mathbf J^\\pm=\\frac12(\\mathbf J\\pm i\\mathbf K)$ のどちらが恒等的に 0 になるか答えよ．これから，この表現が $\\mathfrak{su}(2)\\oplus\\mathfrak{su}(2)$ のどの表現 $(j_+,j_-)$ にあたるか述べよ．\n\\item (1) の結果を用いて $[\\sigma^{12},\\sigma^{03}]$ を計算し，Lorentz 代数 $[\\sigma^{\\mu\\nu},\\sigma^{\\rho\\sigma}]=i(\\eta^{\\nu\\rho}\\sigma^{\\mu\\sigma}-\\eta^{\\nu\\sigma}\\sigma^{\\mu\\rho}+\\eta^{\\mu\\sigma}\\sigma^{\\nu\\rho}-\\eta^{\\mu\\rho}\\sigma^{\\nu\\sigma})$ の右辺と一致することを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\sigma^{0i}=-\\frac i2\\sigma^i$，$\\sigma^{ij}=\\frac12\\epsilon^{ijk}\\sigma^k$．　(2) $\\mathbf K=-i\\mathbf J$，$\\mathbf J^-=0$，$\\mathbf J^+=\\mathbf J$；$(j_+,j_-)=(\\frac12,0)$．　(3) $[\\sigma^{12},\\sigma^{03}]=0$（両辺とも0）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\sigma^{0i}=\\frac i4(\\sigma^0\\bar\\sigma^i-\\sigma^i\\bar\\sigma^0)=\\frac i4(-\\sigma^i-\\sigma^i)=-\\frac i2\\sigma^i$．\n$\\sigma^{ij}=\\frac i4(-\\sigma^i\\sigma^j+\\sigma^j\\sigma^i)=-\\frac i4[\\sigma^i,\\sigma^j]=-\\frac i4\\cdot2i\\epsilon^{ijk}\\sigma^k=\\frac12\\epsilon^{ijk}\\sigma^k$．\n(2) $J_i=\\frac12\\epsilon_{ijk}\\cdot\\frac12\\epsilon_{jkl}\\sigma^l=\\frac12\\sigma^i$，$K_i=-\\frac i2\\sigma^i=-iJ_i$．よって $i\\mathbf K=\\mathbf J$ で\n\\[ \\mathbf J^+=\\tfrac12(\\mathbf J+\\mathbf J)=\\mathbf J,\\qquad \\mathbf J^-=\\tfrac12(\\mathbf J-\\mathbf J)=0. \\]\n$\\mathbf J^+=\\boldsymbol\\sigma/2$ はスピン $\\frac12$，$\\mathbf J^-$ は自明なので $(\\frac12,0)$ 表現（この定義のもとでの左巻きWeyl表現）．\n(3) $\\sigma^{12}=\\frac12\\sigma^3$，$\\sigma^{03}=-\\frac i2\\sigma^3$ は可換なので左辺 $=0$．右辺は $\\mu\\nu=12,\\rho\\sigma=03$ で $\\eta^{20},\\eta^{23},\\eta^{13},\\eta^{10}$ がすべて 0 なので 0．一致する．（回転とその軸方向のブーストは可換．）\nなお，一般に $[\\sigma^{0i},\\sigma^{0j}]=-\\frac14[\\sigma^i,\\sigma^j]=-\\frac i2\\epsilon^{ijk}\\sigma^k=-i\\sigma^{ij}$ で，右辺 $i(\\eta^{00}\\cdot(-\\sigma^{ij}))\\cdots$ からも $-i\\sigma^{ij}$ が得られ，2つのブーストの交換子が回転を与えることも確かめられる．"
+   }
+  ],
+  "idea": {
+   "tex": "σ^{μν} を具体化すると K=−iJ となり，複素化した生成子の一方が消えることから(1/2,0)表現であることが直接読み取れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Lorentz代数",
+   "Weylスピノル",
+   "回転生成子",
+   "ブースト",
+   "表現論"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-110",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ブーストしたDiracスピノルの構成",
+  "topic": "ブーストしたDiracスピノルの構成",
+  "statement": {
+   "tex": "$\\sigma^\\mu=(1,\\sigma^i)$，$\\bar\\sigma^\\mu=(1,-\\sigma^i)$，$\\eta^{\\mu\\nu}={\\rm diag}(+1,-1,-1,-1)$，$\\sigma^{\\mu\\nu}=\\frac i4(\\sigma^\\mu\\bar\\sigma^\\nu-\\sigma^\\nu\\bar\\sigma^\\mu)$，$\\bar\\sigma^{\\mu\\nu}=\\frac i4(\\bar\\sigma^\\mu\\sigma^\\nu-\\bar\\sigma^\\nu\\sigma^\\mu)$ とする．左巻きは $S_L=\\exp(-\\frac i2\\omega_{\\mu\\nu}\\sigma^{\\mu\\nu})$，右巻きは $S_R=\\exp(-\\frac i2\\omega_{\\mu\\nu}\\bar\\sigma^{\\mu\\nu})$ で変換する．\n\\begin{enumerate}\n\\item $\\bar\\sigma^{0i}$，$\\bar\\sigma^{ij}$ を Pauli 行列で表し，$\\bar\\sigma^{\\mu\\nu}=(\\sigma^{\\mu\\nu})^\\dagger$ を確かめよ．\n\\item $\\omega_{03}=-\\omega_{30}=\\eta$（他は0）のとき $S_L$，$S_R$ を求め，$S_R=(S_L^{-1})^\\dagger$ を確かめよ．\n\\item 静止スピノル $\\psi=\\sqrt m(\\xi,\\xi)^T$（$\\psi_L=\\psi_R=\\sqrt m\\,\\xi$）に (2) を作用させた結果が $(\\sqrt{p_\\mu\\sigma^\\mu}\\,\\xi,\\ \\sqrt{p_\\mu\\bar\\sigma^\\mu}\\,\\xi)^T$ と一致するような 4元運動量 $p^\\mu$ を $m,\\eta$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\bar\\sigma^{0i}=\\frac i2\\sigma^i$，$\\bar\\sigma^{ij}=\\frac12\\epsilon^{ijk}\\sigma^k$．　(2) $S_L=e^{-\\eta\\sigma^3/2}$，$S_R=e^{+\\eta\\sigma^3/2}$．　(3) $p^\\mu=(m\\cosh\\eta,0,0,m\\sinh\\eta)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\bar\\sigma^{0i}=\\frac i4(\\sigma^i+\\sigma^i)=\\frac i2\\sigma^i$，$\\bar\\sigma^{ij}=\\frac i4(-\\sigma^i\\sigma^j+\\sigma^j\\sigma^i)=\\frac12\\epsilon^{ijk}\\sigma^k$．一方 $\\sigma^{0i}=-\\frac i2\\sigma^i$，$\\sigma^{ij}=\\frac12\\epsilon^{ijk}\\sigma^k$ なので，Pauli 行列のエルミート性から $(\\sigma^{0i})^\\dagger=\\frac i2\\sigma^i=\\bar\\sigma^{0i}$，$(\\sigma^{ij})^\\dagger=\\bar\\sigma^{ij}$．\n(2) $-\\frac i2\\omega_{\\mu\\nu}\\sigma^{\\mu\\nu}=-\\frac i2\\cdot2\\eta\\sigma^{03}=-i\\eta(-\\frac i2\\sigma^3)=-\\frac\\eta2\\sigma^3$．同様に右巻きは $-i\\eta\\cdot\\frac i2\\sigma^3=+\\frac\\eta2\\sigma^3$．よって $S_L=e^{-\\eta\\sigma^3/2}$，$S_R=e^{\\eta\\sigma^3/2}$．$S_L^{-1}=e^{\\eta\\sigma^3/2}$ はエルミートなので $(S_L^{-1})^\\dagger=S_R$．\n(3) $\\psi_L=\\sqrt m\\,e^{-\\eta\\sigma^3/2}\\xi$，$\\psi_R=\\sqrt m\\,e^{\\eta\\sigma^3/2}\\xi$．$p^\\mu=(E,0,0,p)$ なら $p_\\mu\\sigma^\\mu=E-p\\sigma^3$，$p_\\mu\\bar\\sigma^\\mu=E+p\\sigma^3$．$E=m\\cosh\\eta$，$p=m\\sinh\\eta$ とすると $\\sigma^3=\\pm1$ の固有値で $E\\mp p=me^{\\mp\\eta}$ なので\n\\[ \\sqrt{p_\\mu\\sigma^\\mu}=\\sqrt m\\,e^{-\\eta\\sigma^3/2},\\qquad \\sqrt{p_\\mu\\bar\\sigma^\\mu}=\\sqrt m\\,e^{\\eta\\sigma^3/2}. \\]\n一致する．すなわち $p^\\mu=(m\\cosh\\eta,0,0,m\\sinh\\eta)$（$+z$ 方向，ラピディティ $\\eta$）．"
+   }
+  ],
+  "idea": {
+   "tex": "σ̄^{μν}=(σ^{μν})† から右巻きの変換が(S_L^{-1})†となることを具体的なブーストで確かめ，運動するDiracスピノルの√(p·σ)形を導出する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $S_L$：e^(-ησ^3/2) ; $S_R$：e^(ησ^3/2)\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Weylスピノル",
+   "ブースト",
+   "Diracスピノル",
+   "Lorentz変換"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-111",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 2,
+  "minutes": 25,
+  "theme": "飛行時間法による粒子識別の分解能",
+  "topic": "飛行時間法による粒子識別の分解能",
+  "statement": {
+   "tex": "運動量 $p$ が分かっている荷電粒子の飛行距離 $l$ と飛行時間 $t$ を測って質量を決める（飛行時間法）．時間測定の誤差は標準偏差 $\\sigma_t$ のガウス分布とし，運動量の誤差は無視する．$l=30\\,\\mathrm{m}$，$\\sigma_t=100\\,\\mathrm{ps}$，$m_\\pi=139.6\\,\\mathrm{MeV}/c^2$，$m_K=493.7\\,\\mathrm{MeV}/c^2$ とする．\n\\begin{enumerate}\n\\item 質量を $p,l,t$ で表し，時間誤差による質量の相対誤差が $\\sigma_m/m=\\gamma^2\\sigma_t/t$（$\\gamma$ はローレンツ因子）となることを示せ．\n\\item 同じ運動量の $\\pi$ と $K$ の飛行時間差が $3\\sigma_t$ 以上となる最大の運動量 $p_{\\max}$ を求めよ．$p\\gg mc$ での近似式も示し，近似値と比べよ．\n\\item $p=2.0\\,\\mathrm{GeV}/c$ で，質量の 2 乗 $m^2$ の誤差 $\\sigma_{m^2}$ を求め，$\\pi$ と $K$ の $m^2$ の差が $\\sigma_{m^2}$ の何倍かを求めよ．また $\\beta\\approx1$ では $\\sigma_{m^2}$ が粒子の質量にほとんど依存しないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $m=\\frac{p}{c}\\sqrt{\\left(\\frac{ct}{l}\\right)^2-1}$，証明（解説参照）．\n(2) $p_{\\max}\\simeq6.1\\,\\mathrm{GeV}/c$（厳密に解くと $6.11$，近似式 $p_{\\max}\\approx\\sqrt{\\frac{l(m_K^2-m_\\pi^2)c^3}{2\\cdot3\\sigma_t}}$ で $6.12$）．\n(3) $\\sigma_{m^2}=\\frac{2p^2}{c^2}\\frac{ct}{l}\\frac{c\\sigma_t}{l}\\approx8.2\\times10^{-3}\\,\\mathrm{GeV^2}/c^4$，分離は約 $27\\sigma$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $t=l/(\\beta c)$，$p=\\gamma m\\beta c$ より $\\frac{1}{\\beta^2}=\\left(\\frac{ct}{l}\\right)^2$，$m=\\frac{p}{\\gamma\\beta c}=\\frac{p}{c}\\sqrt{\\frac1{\\beta^2}-1}=\\frac pc\\sqrt{\\left(\\frac{ct}{l}\\right)^2-1}$．\n$\\frac{d\\ln m}{d\\ln t}=\\frac{(ct/l)^2}{(ct/l)^2-1}=\\frac{1/\\beta^2}{1/\\beta^2-1}=\\frac{1}{1-\\beta^2}=\\gamma^2$ なので $\\sigma_m/m=\\gamma^2\\sigma_t/t$．速い粒子ほど（$\\gamma$ が大きいほど）質量分解能は急速に悪化する．\n(2) 自然単位（$c=1$）で $t_i=l\\sqrt{1+m_i^2/p^2}$ なので\n\\[ \\Delta t=\\frac lc\\left(\\sqrt{1+\\frac{m_K^2}{p^2}}-\\sqrt{1+\\frac{m_\\pi^2}{p^2}}\\right). \\]\n$l/c=100.07\\,\\mathrm{ns}$，$\\Delta t=300\\,\\mathrm{ps}$ を数値的に解くと $p_{\\max}=6.11\\,\\mathrm{GeV}/c$．$p\\gg m$ では $\\Delta t\\approx\\frac{l}{c}\\frac{m_K^2-m_\\pi^2}{2p^2}$ より\n\\[ p_{\\max}\\approx\\sqrt{\\frac{l\\,(m_K^2-m_\\pi^2)}{2c\\cdot3\\sigma_t}}=\\sqrt{\\frac{100.07\\times(0.2437-0.0195)}{2\\times0.300}}\\,\\mathrm{GeV}=6.12\\,\\mathrm{GeV}/c \\]\n（時間は ns 単位）．\n(3) $m^2=\\frac{p^2}{c^2}\\left[\\left(\\frac{ct}{l}\\right)^2-1\\right]$ より $\\sigma_{m^2}=\\frac{2p^2}{c^2}\\frac{ct}{l}\\cdot\\frac{c\\sigma_t}{l}$．$c\\sigma_t/l=0.03/30=1.0\\times10^{-3}$，$ct/l=1/\\beta\\approx1$ なので，$\\beta\\approx1$ では $\\sigma_{m^2}\\approx2p^2c\\sigma_t/(lc^2)$ で質量によらない．$p=2.0\\,\\mathrm{GeV}/c$ の K では $ct/l=\\sqrt{1+(0.4937/2)^2}=1.030$ で $\\sigma_{m^2}=2\\times4\\times1.030\\times1.0\\times10^{-3}=8.2\\times10^{-3}\\,\\mathrm{GeV^2}$．$m_K^2-m_\\pi^2=0.224\\,\\mathrm{GeV^2}$ なので分離は約 $27\\sigma$．このため飛行時間法の結果は $m$ ではなく $m^2$ の分布として表示するのが自然である．"
+   }
+  ],
+  "idea": {
+   "tex": "飛行時間による質量決定の分解能はγ²で悪化し，π/K分離の上限運動量はΔt∝(m_K²−m_π²)/p²から決まる．m²分解能は質量に依らない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "飛行時間法",
+   "粒子識別",
+   "相対論的運動学",
+   "誤差伝播",
+   "検出器"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-112",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 2,
+  "minutes": 25,
+  "theme": "K中間子二体崩壊のミューオンのエネルギー分布と到達率",
+  "topic": "K中間子二体崩壊のミューオンのエネルギー分布と到達率",
+  "statement": {
+   "tex": "大気上空で運動エネルギーの大きい $K^+$（エネルギー $E_K=1.000\\,\\mathrm{TeV}$）が $K^+\\to\\mu^+\\nu_\\mu$ と崩壊する．$m_K=493.7\\,\\mathrm{MeV}$，$m_\\mu=105.7\\,\\mathrm{MeV}$，ミューオンの寿命 $\\tau_\\mu=2.197\\,\\mu\\mathrm s$，ニュートリノの質量は 0 とする．\n\\begin{enumerate}\n\\item $K$ の静止系でのミューオンの運動量 $p^*$ と，実験室系でのミューオンのエネルギーの最小値・最大値を求めよ．\n\\item 静止系での崩壊が等方的なとき，実験室系のミューオンのエネルギー分布が最小値と最大値の間で一様になることを示し，ミューオンのエネルギーが $500\\,\\mathrm{GeV}$ を超える割合を求めよ．\n\\item 崩壊が高度 $15\\,\\mathrm{km}$ で起こり，ミューオンは鉛直下向きにエネルギーを失わずに地表まで進むとする．最もエネルギーの低いミューオンが地表に届く確率，および (2) の分布で平均した到達確率を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p^*=\\dfrac{m_K^2-m_\\mu^2}{2m_K}\\approx235.5\\,\\mathrm{MeV}$，$E_{\\min}\\approx45.8\\,\\mathrm{GeV}$，$E_{\\max}\\approx1.000\\,\\mathrm{TeV}$．　(2) $\\approx0.524$．　(3) 最低エネルギー：$\\approx0.949$，平均：$\\approx0.992$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 二体崩壊で $p^*=\\dfrac{m_K^2-m_\\mu^2}{2m_K}=235.5\\,\\mathrm{MeV}$，$E^*=\\dfrac{m_K^2+m_\\mu^2}{2m_K}=258.2\\,\\mathrm{MeV}$．$\\gamma=E_K/m_K=2025.6$，$\\beta\\simeq1$．ローレンツ変換 $E=\\gamma(E^*+\\beta p^*\\cos\\theta^*)$ より\n\\[E_{\\min}=\\gamma(E^*-\\beta p^*)\\approx45.8\\,\\mathrm{GeV},\\qquad E_{\\max}=\\gamma(E^*+\\beta p^*)\\approx1.000\\,\\mathrm{TeV}.\\]\n（$E_{\\min}/E_K\\simeq m_\\mu^2/m_K^2=0.0458$．）\n\\item 等方なら $\\cos\\theta^*$ は $[-1,1]$ で一様で，$E$ は $\\cos\\theta^*$ の 1 次関数なので $E$ も $[E_{\\min},E_{\\max}]$ で一様．割合は $\\dfrac{E_{\\max}-500}{E_{\\max}-E_{\\min}}=\\dfrac{500}{954.2}\\approx0.524$．\n\\item 到達確率 $P(E)=\\exp\\!\\left(-\\dfrac{L m_\\mu}{p c\\tau_\\mu}\\right)$，$L=15\\,\\mathrm{km}$．$k\\equiv Lm_\\mu/(c\\tau_\\mu)=1.5\\times10^4\\times105.7/(658.6)\\,\\mathrm{MeV}\\approx2.41\\,\\mathrm{GeV}$．$E_{\\min}$ で $P=e^{-2.41/45.8}\\approx0.949$．一様分布の平均は $P\\approx1-k/p$ が良い近似で\n\\[\\langle P\\rangle\\approx1-\\frac{k}{E_{\\max}-E_{\\min}}\\ln\\frac{E_{\\max}}{E_{\\min}}=1-\\frac{2.41}{954.2}\\ln21.8\\approx0.992\\]\n（数値積分でも 0.992）．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "二体崩壊の静止系等方性は実験室系で一様なエネルギー分布を生む．時間の遅れで高エネルギーミューオンはほぼすべて地表に届く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "二体崩壊",
+   "ローレンツ変換",
+   "K中間子",
+   "ミューオン",
+   "時間の遅れ",
+   "宇宙線"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-113",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 2,
+  "minutes": 25,
+  "theme": "二体崩壊 π→μν と K→μν の比較",
+  "topic": "二体崩壊 π→μν と K→μν の比較",
+  "statement": {
+   "tex": "静止した $\\pi^+$（$m_\\pi c^2=139.57\\,\\mathrm{MeV}$）および $K^+$（$m_Kc^2=493.68\\,\\mathrm{MeV}$）がそれぞれ $\\mu^+\\nu_\\mu$ に崩壊する．$m_\\mu c^2=105.66\\,\\mathrm{MeV}$，ニュートリノの質量は 0，ミューオンの平均寿命 $\\tau=2.197\\,\\mu\\mathrm s$，$c=2.998\\times10^8\\,\\mathrm{m/s}$．\n\\begin{enumerate}\n\\item 静止質量 $M$ の粒子が質量 $m$ と質量 0 の粒子に二体崩壊するとき，$m$ のエネルギー $E$ と運動量 $p$ を求めよ．\n\\item 各崩壊でのミューオンの運動エネルギーと運動量を求めよ．\n\\item それぞれのミューオンが崩壊するまでに真空中を進む平均距離を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E=\\dfrac{M^2+m^2}{2M}c^2$，$pc=\\dfrac{M^2-m^2}{2M}c^2$　(2) $\\pi$：$4.12\\,\\mathrm{MeV}$，$29.8\\,\\mathrm{MeV}/c$；$K$：$152.5\\,\\mathrm{MeV}$，$235.5\\,\\mathrm{MeV}/c$　(3) $\\pi$：$186\\,\\mathrm m$，$K$：$1.47\\,\\mathrm{km}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $E+pc=Mc^2$（ニュートリノのエネルギー $=pc$），$E^2-p^2c^2=m^2c^4$．後者を $(E-pc)(E+pc)$ と分解して $E-pc=m^2c^2/M$．よって\n\\[E=\\frac{M^2+m^2}{2M}c^2,\\quad pc=\\frac{M^2-m^2}{2M}c^2.\\]\n\n(2) $\\pi$：$E=109.78$，$T=4.12\\,\\mathrm{MeV}$，$pc=29.79\\,\\mathrm{MeV}$．$K$：$E=258.15$，$T=152.5\\,\\mathrm{MeV}$，$pc=235.5\\,\\mathrm{MeV}$．\n\n(3) 平均距離 $L=\\gamma\\beta c\\tau=\\dfrac{p}{mc}c\\tau$，$c\\tau=658.6\\,\\mathrm m$．$\\pi$：$L=(29.79/105.66)\\times658.6=186\\,\\mathrm m$．$K$：$L=(235.5/105.66)\\times658.6=1.47\\times10^3\\,\\mathrm m$．同じ $\\mu$ でも，親の質量が大きいと時間の遅れにより 8 倍近く遠くまで届く．"
+   }
+  ],
+  "idea": {
+   "tex": "二体崩壊ではエネルギー・運動量が質量だけで一意に決まり，$E\\pm pc$ の分解で簡潔に求まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "二体崩壊",
+   "パイ中間子",
+   "K中間子",
+   "ミューオン",
+   "時間の遅れ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-114",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 2,
+  "minutes": 25,
+  "theme": "運動するπ0の崩壊光子のエネルギー範囲と開き角",
+  "topic": "運動するπ0の崩壊光子のエネルギー範囲と開き角",
+  "statement": {
+   "tex": "全エネルギー $E=1.000\\,\\mathrm{GeV}$ で走る $\\pi^0$（$mc^2=134.98\\,\\mathrm{MeV}$）が 2 個の光子に崩壊する．$\\pi^0$ の静止系では光子は等方的に放出される．\n\\begin{enumerate}\n\\item 実験室系での光子 1 個のエネルギーの最小値と最大値を求めよ．\n\\item 実験室系での光子のエネルギー分布が最小値と最大値の間で一様になることを示せ．\n\\item 2 光子の開き角 $\\theta$ の最小値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $4.58\\,\\mathrm{MeV}$，$995.4\\,\\mathrm{MeV}$　(2) 証明（解説参照）　(3) $\\theta_{\\min}=2\\arcsin(mc^2/E)=15.5^\\circ$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "静止系では各光子のエネルギー $mc^2/2$．$\\pi^0$ の速度を $\\beta c$，$\\gamma=E/mc^2=7.409$，$\\beta=0.99085$．静止系での放出角を $\\theta^*$（運動方向から）とすると\n\\[E_\\gamma=\\gamma\\frac{mc^2}{2}(1+\\beta\\cos\\theta^*)=\\frac E2(1+\\beta\\cos\\theta^*).\\]\n(1) $\\cos\\theta^*=\\mp1$ で $E_{\\min,\\max}=\\frac E2(1\\mp\\beta)=4.58,\\ 995.4\\,\\mathrm{MeV}$．\n\n(2) 等方的なので $\\cos\\theta^*$ は $[-1,1]$ に一様に分布する．$E_\\gamma$ は $\\cos\\theta^*$ の一次関数なので，$E_\\gamma$ も $[E_{\\min},E_{\\max}]$ に一様に分布する．\n\n(3) 2 光子のエネルギー $E_1,E_2$，開き角 $\\theta$ について不変質量 $m^2c^4=2E_1E_2(1-\\cos\\theta)$，$E_1+E_2=E$．$\\sin^2(\\theta/2)=m^2c^4/(4E_1E_2)$ は $E_1E_2$ 最大，すなわち $E_1=E_2=E/2$ で最小となり $\\sin(\\theta_{\\min}/2)=mc^2/E$．$\\theta_{\\min}=2\\arcsin(0.13498)=15.5^\\circ$．高エネルギーの $\\pi^0$ ほど 2 光子は近づき，検出器で 1 個の光子と見分けにくくなる．"
+   }
+  ],
+  "idea": {
+   "tex": "ローレンツ変換でエネルギーは放出角余弦の一次関数となり一様分布になる．開き角の下限は不変質量から決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "中性パイ中間子",
+   "ローレンツ変換",
+   "不変質量",
+   "二光子崩壊"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-115",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 2,
+  "minutes": 25,
+  "theme": "運動する陽電子の対消滅と光子エネルギー",
+  "topic": "運動する陽電子の対消滅と光子エネルギー",
+  "statement": {
+   "tex": "運動エネルギー $T=1.00\\,\\mathrm{MeV}$ の陽電子が静止した電子と対消滅して 2 個の光子になる．$m_ec^2=0.511\\,\\mathrm{MeV}$，$hc=1.240\\times10^{-12}\\,\\mathrm{MeV\\,m}$ とする．\n\\begin{enumerate}\n\\item 2 個の光子が陽電子の進行方向の前方と後方に出る場合，それぞれのエネルギーと波長を求めよ．\n\\item 一般の放出角では，光子のエネルギーはどの範囲にあるか．\n\\item $T\\to\\infty$ で後方光子のエネルギーはどの値に近づくか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 前方 $1.722\\,\\mathrm{MeV}$（$7.20\\times10^{-13}\\,\\mathrm m$），後方 $0.300\\,\\mathrm{MeV}$（$4.13\\times10^{-12}\\,\\mathrm m$）　(2) $0.300\\sim1.722\\,\\mathrm{MeV}$　(3) $m_ec^2/2=0.256\\,\\mathrm{MeV}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 全エネルギー $E_{\\rm tot}=T+2m_ec^2=2.022\\,\\mathrm{MeV}$，運動量 $pc=\\sqrt{T^2+2Tm_ec^2}=1.422\\,\\mathrm{MeV}$．同一直線上では $E_1+E_2=E_{\\rm tot}$，$E_1-E_2=pc$ より\n\\[E_{1,2}=\\frac{E_{\\rm tot}\\pm pc}{2}=1.722,\\ 0.300\\,\\mathrm{MeV}.\\]\n波長 $\\lambda=hc/E$：$7.20\\times10^{-13}\\,\\mathrm m$，$4.13\\times10^{-12}\\,\\mathrm m$．\n\n(2) 重心系では各光子 $E^*=\\sqrt{s}/2$ で，実験室系のエネルギーは重心系の放出角の余弦の一次関数となる（前問と同じ構造）．最大・最小は前後方向で実現するので，$0.300\\le E\\le1.722\\,\\mathrm{MeV}$．\n\n(3) $E_2=(E_{\\rm tot}-pc)/2=\\dfrac{E_{\\rm tot}^2-p^2c^2}{2(E_{\\rm tot}+pc)}=\\dfrac{s}{2(E_{\\rm tot}+pc)}$．$s=2m_ec^2(T+2m_ec^2)$，$E_{\\rm tot}+pc\\approx2T$ なので $E_2\\to m_ec^2/2=0.256\\,\\mathrm{MeV}$．どれほど速い陽電子でも，後方の光子は $m_ec^2/2$ 以上のエネルギーを持つ．"
+   }
+  ],
+  "idea": {
+   "tex": "同一直線上の二体終状態では $E_{1,2}=(E\\pm pc)/2$ で，後方光子は不変質量のために下限 $m_ec^2/2$ を持つ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "対消滅",
+   "陽電子",
+   "光子",
+   "相対論的運動学"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-116",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 2,
+  "minutes": 25,
+  "theme": "固定標的と衝突型加速器のしきい値",
+  "topic": "固定標的と衝突型加速器のしきい値",
+  "statement": {
+   "tex": "陽子 $Mc^2=938.3\\,\\mathrm{MeV}$，電子 $m_ec^2=0.511\\,\\mathrm{MeV}$，Z ボソン $M_Zc^2=91.19\\,\\mathrm{GeV}$ とする．\n\\begin{enumerate}\n\\item 静止した陽子に陽子を当て，$p+p\\to p+p+p+\\bar p$ で反陽子をつくるための入射陽子の最小運動エネルギーを求めよ．\n\\item 同じ反応を，等しいエネルギーで正面衝突する 2 本の陽子ビームで起こすとき，各ビームの最小運動エネルギーを求めよ．\n\\item 静止した電子に陽電子を当てて $e^+e^-\\to Z$ を起こすのに必要な陽電子のエネルギーを求め，衝突型（各ビーム $M_Zc^2/2$）と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $6Mc^2=5.63\\,\\mathrm{GeV}$　(2) $Mc^2=0.938\\,\\mathrm{GeV}$　(3) $\\approx M_Z^2c^2/(2m_e)=8.1\\times10^{6}\\,\\mathrm{GeV}$（衝突型では各 $45.6\\,\\mathrm{GeV}$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 不変質量 $s=2Mc^2(E+Mc^2)$ が $(4Mc^2)^2$ 以上：$E\\ge7Mc^2$，運動エネルギー $T\\ge6Mc^2=5.63\\,\\mathrm{GeV}$．\n\n(2) 重心系＝実験室系なので，$2E\\ge4Mc^2$，$E\\ge2Mc^2$，$T\\ge Mc^2=0.938\\,\\mathrm{GeV}$．(1) の $1/6$ で済む．\n\n(3) $s=m_e^2c^4+m_e^2c^4+2Em_ec^2=M_Z^2c^4$ より $E=\\dfrac{M_Z^2-2m_e^2}{2m_e}c^2\\approx\\dfrac{(91190)^2}{2\\times0.511}\\,\\mathrm{MeV}=8.1\\times10^{9}\\,\\mathrm{MeV}=8.1\\times10^{6}\\,\\mathrm{GeV}$．衝突型なら各ビーム $45.6\\,\\mathrm{GeV}$．固定標的では $\\sqrt s\\approx\\sqrt{2Em c^2}$ と入射エネルギーの平方根でしか増えず，軽い標的ほど不利になる．これが高エネルギー物理で衝突型加速器が使われる理由である．"
+   }
+  ],
+  "idea": {
+   "tex": "固定標的では $\\sqrt s\\propto\\sqrt{E}$，衝突型では $\\sqrt s=2E$ となり，必要エネルギーに桁違いの差が生じる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "しきい値",
+   "反陽子",
+   "衝突型加速器",
+   "不変質量"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-117",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 2,
+  "minutes": 25,
+  "theme": "エアロゲル（n = 1.03）のチェレンコフ・リング：5 GeV/c で π 13.8°，K 12.7°，p 9.0°；しきい運動量 0.57，2.0，3.8 GeV/c",
+  "topic": "エアロゲル（n = 1.03）のチェレンコフ・リング：5 GeV/c で π 13.8°，K 12.7°，p 9.0°；しきい運動量 0.57，2.0，3.8 GeV/c",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 屈折率 $n$ の媒質でチェレンコフ光が出るしきい運動量を求めよ．\n\\item $n=1.03$ で π，K，p（$0.140$，$0.494$，$0.938$ GeV/$c^2$）のしきい運動量を求めよ．\n\\item $5.0$ GeV/$c$ でのそれぞれの角度と，焦点距離 $1.0$ m の鏡でのリングの半径（K と p）を求めよ．\n\\item 水（$n=1.33$）でミューオンが光を出す最小の運動エネルギーを求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac{mc}{\\sqrt{n^2-1}}$　(2) $0.57$，$2.0$，$3.8$ GeV/$c$　(3) $13.8^\\circ$，$12.7^\\circ$，$9.0^\\circ$；$0.225$ m，$0.158$ m　(4) $55$ MeV"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $\\cos\\theta=\\frac1{n\\beta}$，$r=f\\tan\\theta$．"
+   }
+  ],
+  "idea": {
+   "tex": "屈折率を選ぶと見分けられる運動量の範囲が変わる．原題の空気をエアロゲルにした．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) mc/sqrt(n^2-1)\n(2) 記述\n(3) 記述\n(4) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "チェレンコフ放射",
+   "粒子識別",
+   "しきい値"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "PP-01-011",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -4588,6 +5779,528 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-118",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 3,
+  "minutes": 35,
+  "theme": "光錐ゲージのローレンツ生成子と補償変換",
+  "topic": "光錐ゲージのローレンツ生成子と補償変換",
+  "statement": {
+   "tex": "質量 $m$ の相対論的点粒子を光錐ゲージで扱う．計量 $\\eta=\\mathrm{diag}(-1,+1,\\dots,+1)$，$x^\\pm=(x^0\\pm x^1)/\\sqrt2$（$\\eta^{+-}=\\eta^{-+}=-1$），横方向 $x^I$ とする．独立な正準変数は $(x^I,p^I)$ と $(x^-,p^+)$ で，Poisson 括弧は\n\\[ \\{x^I,p^J\\}=\\delta^{IJ},\\qquad \\{x^-,p^+\\}=-1 \\]\n（他は $0$），$p^-=\\dfrac{p^Ip^I+m^2}{2p^+}$ は従属変数である．世界線は\n\\[ x^+(\\tau)=\\frac{p^+}{m^2}\\tau,\\quad x^-(\\tau)=x^-+\\frac{p^-}{m^2}\\tau,\\quad x^I(\\tau)=x^I+\\frac{p^I}{m^2}\\tau \\]\n（右辺の $x^-,x^I$ は $\\tau=0$ での値）で，ローレンツ生成子は\n\\[ M^{+-}=-x^-p^+,\\qquad M^{-I}=x^-p^I-x^Ip^- \\]\nで与えられる．共変な理論なら $\\{x^\\rho,M^{\\mu\\nu}\\}=x^\\mu\\eta^{\\rho\\nu}-x^\\nu\\eta^{\\rho\\mu}$ となるはずである．\n\\begin{enumerate}\n\\item $\\{x^\\rho(\\tau),M^{+-}\\}$（$\\rho=+,-,I$）を計算し，共変な期待値と一致することを示せ．\n\\item $\\{x^\\rho(\\tau),M^{-I}\\}$ を計算し，それが「期待されるローレンツ変換＋世界線の再パラメータ化 $\\lambda\\,\\dot x^\\rho(\\tau)$」の形になることを示して，$\\lambda$ を求めよ（$\\lambda$ が $\\rho$ によらず共通であることも確かめよ）．\n\\item $\\{M^{-I},M^{-J}\\}$ と $\\{M^{+-},M^{-I}\\}$ を計算せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\{x^+(\\tau),M^{+-}\\}=-x^+(\\tau)$，$\\{x^-(\\tau),M^{+-}\\}=x^-(\\tau)$，$\\{x^J(\\tau),M^{+-}\\}=0$：補償なしで共変形と一致．\n(2) $\\lambda=-\\dfrac{m^2x^I}{p^+}$（$x^I$ は $\\tau=0$ の値）．\n(3) $\\{M^{-I},M^{-J}\\}=0$，$\\{M^{+-},M^{-I}\\}=-M^{-I}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "準備：$(x^-,p_-=-p^+)$ が正準対なので $\\{x^-,f(p^+)\\}=-f'(p^+)$，$\\{f(p^+),x^-\\}=f'(p^+)$．$p^-=\\frac{p^Ip^I+m^2}{2p^+}$ より\n\\[ \\{x^-,p^-\\}=\\frac{p^-}{p^+},\\qquad \\{x^J,p^-\\}=\\frac{p^J}{p^+},\\qquad \\{p^+,x^-\\}=1. \\]\n(1) $\\{p^+,M^{+-}\\}=-p^+\\{p^+,x^-\\}=-p^+$，$\\{x^-,M^{+-}\\}=-x^-\\{x^-,p^+\\}=x^-$，$\\{p^-,M^{+-}\\}=-p^+\\{p^-,x^-\\}=-p^+\\left(-\\frac{p^-}{p^+}\\right)=p^-$．したがって\n\\[ \\{x^+(\\tau),M^{+-}\\}=-\\frac{p^+\\tau}{m^2}=-x^+(\\tau),\\quad \\{x^-(\\tau),M^{+-}\\}=x^-+\\frac{p^-\\tau}{m^2}=x^-(\\tau),\\quad \\{x^J(\\tau),M^{+-}\\}=0. \\]\n共変形 $\\{x^\\rho,M^{+-}\\}=x^+\\eta^{\\rho-}-x^-\\eta^{\\rho+}$ は $\\rho=+$ で $-x^+$，$\\rho=-$ で $x^-$，$\\rho=J$ で $0$ となり一致する．$M^{+-}$ は $x^+\\propto\\tau$ の形を保つので補償は要らない．\n(2) 共変な期待値 $x^-\\eta^{\\rho I}-x^I\\eta^{\\rho-}$ は，$\\rho=+$：$x^I(\\tau)$，$\\rho=-$：$0$，$\\rho=J$：$\\delta^{IJ}x^-(\\tau)$．一方，\n\\[ \\{p^+,M^{-I}\\}=p^I,\\quad \\{x^-,M^{-I}\\}=-\\frac{x^Ip^-}{p^+},\\quad \\{p^-,M^{-I}\\}=-\\frac{p^-p^I}{p^+}+\\frac{p^-p^I}{p^+}=0, \\]\n\\[ \\{x^J,M^{-I}\\}=\\delta^{IJ}x^--\\frac{x^Ip^J}{p^+},\\quad \\{p^J,M^{-I}\\}=\\delta^{IJ}p^-. \\]\n・$\\rho=+$：$\\{x^+(\\tau),M^{-I}\\}=\\frac{p^I\\tau}{m^2}=x^I(\\tau)-x^I$．$\\lambda\\dot x^+=\\lambda\\frac{p^+}{m^2}=-x^I$ より $\\lambda=-\\frac{m^2x^I}{p^+}$．\n・$\\rho=-$：$\\{x^-(\\tau),M^{-I}\\}=-\\frac{x^Ip^-}{p^+}$．$\\lambda\\dot x^-=-\\frac{m^2x^I}{p^+}\\cdot\\frac{p^-}{m^2}=-\\frac{x^Ip^-}{p^+}$ で，期待値 $0$ と合わせて一致．\n・$\\rho=J$：$\\{x^J(\\tau),M^{-I}\\}=\\delta^{IJ}\\left(x^-+\\frac{p^-\\tau}{m^2}\\right)-\\frac{x^Ip^J}{p^+}=\\delta^{IJ}x^-(\\tau)+\\lambda\\dot x^J$（$\\lambda\\dot x^J=-\\frac{x^Ip^J}{p^+}$）．\n以上より共通の $\\lambda=-m^2x^I/p^+$ で\n\\[ \\{x^\\rho(\\tau),M^{-I}\\}=\\left(x^-\\eta^{\\rho I}-x^I\\eta^{\\rho-}\\right)(\\tau)+\\lambda\\,\\dot x^\\rho(\\tau). \\]\n$M^{-I}$ は $x^+$ を回してゲージ条件 $x^+=p^+\\tau/m^2$ を破るので，世界線の再パラメータ化で補償する必要がある．\n(3) 各項を計算すると\n\\[ \\{x^-p^I,-x^Jp^-\\}=-\\frac{x^Jp^Ip^-}{p^+}+\\delta^{IJ}x^-p^-,\\qquad \\{-x^Ip^-,x^-p^J\\}=\\frac{x^Ip^Jp^-}{p^+}-\\delta^{IJ}x^-p^-, \\]\n\\[ \\{x^Ip^-,x^Jp^-\\}=\\frac{p^-}{p^+}\\left(x^Jp^I-x^Ip^J\\right),\\qquad \\{x^-p^I,x^-p^J\\}=0. \\]\n合計すると $\\{M^{-I},M^{-J}\\}=0$．これはローレンツ代数 $[M^{-I},M^{-J}]=0$ と整合する（弦では同じ括弧が量子的に消える条件から臨界次元が決まる）．また\n\\[ \\{M^{+-},M^{-I}\\}=-p^+\\{x^-,M^{-I}\\}-x^-\\{p^+,M^{-I}\\}=x^Ip^--x^-p^I=-M^{-I}. \\]"
+   }
+  ],
+  "idea": {
+   "tex": "光錐ゲージは x^+ を固定するので，x^+ を回すローレンツ生成子 M^{-I} は補償的な世界線の再パラメータ化を伴う．その λ は全座標で共通にとれ，代数 {M^{-I},M^{-J}}=0 も閉じる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "光錐ゲージ",
+   "ローレンツ生成子",
+   "Poisson括弧",
+   "再パラメータ化",
+   "点粒子",
+   "ローレンツ代数"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-119",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 3,
+  "minutes": 30,
+  "theme": "中性子崩壊とミュー崩壊のスペクトル比較",
+  "topic": "中性子崩壊とミュー崩壊のスペクトル比較",
+  "statement": {
+   "tex": "(a) ミュー粒子の崩壊で，電子のエネルギー分布は $x=2E_e/m_\\mu$（$0\\le x\\le1$，電子質量無視）を用いて $\\dfrac{d\\Gamma}{dx}\\propto x^2(3-2x)$ である．\n(b) 中性子のベータ崩壊の許容遷移で，クーロン補正と陽子の反跳を無視すると，電子の運動エネルギー $T$ の分布は\n$\\dfrac{dN}{dT}\\propto pE\\,(Q-T)^2$（$E=T+m_e$，$p=\\sqrt{E^2-m_e^2}$，$Q=0.7823\\ \\mathrm{MeV}$，$m_e=0.511\\ \\mathrm{MeV}$）である．\n\\begin{enumerate}\n\\item ミュー崩壊の電子の平均エネルギーを $m_\\mu=105.66\\ \\mathrm{MeV}$ として求めよ．\n\\item 中性子崩壊の電子の平均運動エネルギーを数値的に求め，端点エネルギーに対する比をミュー崩壊と比較せよ．違いの原因を説明せよ．\n\\item 崩壊幅は位相空間積分 $f=\\int_1^{W_0}\\sqrt{W^2-1}\\,W(W_0-W)^2dW$（$W=E/m_e$，$W_0=(Q+m_e)/m_e$）に比例する．中性子での $f$ を数値で求め，$Q\\gg m_e$ の近似 $f\\approx W_0^5/30$ が中性子では使えないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\langle x\\rangle=7/10$ で $\\langle E_e\\rangle\\approx37.0\\ \\mathrm{MeV}$　(2) $\\langle T\\rangle\\approx0.303\\ \\mathrm{MeV}$，端点比 約 $0.39$（ミューは $0.70$）　(3) $f\\approx1.64$，近似値 $3.46$ は約2倍の過大評価"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item $\\int_0^1x^2(3-2x)dx=1-\\frac12=\\frac12$，$\\int_0^1x^3(3-2x)dx=\\frac34-\\frac25=\\frac7{20}$．$\\langle x\\rangle=\\frac7{10}$．端点 $E_{\\max}=m_\\mu/2=52.83\\ \\mathrm{MeV}$ より $\\langle E_e\\rangle=0.7\\times52.83=37.0\\ \\mathrm{MeV}$．\n\\item 数値積分で $\\langle T\\rangle=\\dfrac{\\int_0^QT\\,pE(Q-T)^2dT}{\\int_0^QpE(Q-T)^2dT}=0.303\\ \\mathrm{MeV}$，$\\langle T\\rangle/Q=0.39$．ミュー崩壊では $V-A$ の行列要素（ヘリシティ構造）により電子が端点付近に偏る（$x^2(3-2x)$ は $x=1$ で最大）．一方，中性子の許容遷移では行列要素がほぼ一定で統計因子 $pE(Q-T)^2$ だけが形を決め，さらに $Q\\sim m_e$ で電子が非相対論的なので $p$ が低エネルギーで小さく，分布は端点の中ほどにピークをもつ．\n\\item $W_0=(0.7823+0.511)/0.511=2.531$．数値積分で $f=1.636$．$W_0^5/30=3.46$ は約2.1倍の過大評価．$Q\\gg m_e$ の近似は電子質量を無視して $p\\approx E$，下端 $W=0$ としたもので，$W_0$ が1に近い中性子では下端の寄与を大きく誤る．（クーロン補正を入れると $f\\approx1.69$ に近づく．）\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "同じフェルミ型相互作用でも，行列要素の構造と Q と電子質量の比によってスペクトル形と位相空間因子が大きく変わる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "中性子崩壊",
+   "ミュー粒子崩壊",
+   "ベータスペクトル",
+   "位相空間",
+   "ミシェルスペクトル"
+  ],
+  "provenance": {
+   "created": "2026-11-24",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-120",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 3,
+  "minutes": 30,
+  "theme": "オフ軸ニュートリノビームのエネルギー上限",
+  "topic": "オフ軸ニュートリノビームのエネルギー上限",
+  "statement": {
+   "tex": "実験室系で $z$ 軸方向に飛ぶ親粒子（質量 $M$，ローレンツ因子 $\\gamma$，速さ $\\beta$，$c=1$）が二体崩壊 $X\\to \\mu\\nu$ を起こす（ニュートリノ質量は無視，ミューオン質量 $m_\\mu$）．ニュートリノを $z$ 軸から角度 $\\theta\\;(0<\\theta<\\pi/2)$ の方向に置いた検出器で観測する．\n\\begin{enumerate}\n\\item 親粒子静止系でのニュートリノエネルギーを $E^*$ とする．実験室系で角度 $\\theta$ に飛ぶニュートリノのエネルギーが $E=\\dfrac{E^*}{\\gamma(1-\\beta\\cos\\theta)}$ と書けることを示せ．\n\\item 角度 $\\theta$ を固定し，親粒子のエネルギー（$\\gamma$）を変えたとき，$E$ の最大値が $E_{\\max}=E^*/\\sin\\theta$ であり，それが $\\gamma=1/\\sin\\theta$ で実現されることを示せ．この性質が，親粒子のエネルギーが広く分布していても角度 $\\theta$ では狭いエネルギー帯にニュートリノが集中する理由を説明せよ．\n\\item $\\theta=2.5^\\circ$ のとき，$X=\\pi^+$（$M=139.57\\,\\mathrm{MeV}$）と $X=K^+$（$M=493.68\\,\\mathrm{MeV}$）のそれぞれについて $E_{\\max}$ と，それを与える親粒子のエネルギー $\\gamma M$ を求めよ（$m_\\mu=105.66\\,\\mathrm{MeV}$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照） (2) $E_{\\max}=E^*/\\sin\\theta$（$\\gamma=1/\\sin\\theta$），$dE/d\\gamma=0$ で多くの親エネルギーが同じ $E$ に写る (3) $\\pi^+$：$E_{\\max}\\approx0.68\\,\\mathrm{GeV}$（$E_\\pi\\approx3.2\\,\\mathrm{GeV}$），$K^+$：$E_{\\max}\\approx5.4\\,\\mathrm{GeV}$（$E_K\\approx11.3\\,\\mathrm{GeV}$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 静止系で $E^*=(M^2-m_\\mu^2)/(2M)$．ニュートリノの4元運動量 $k$ と親粒子の4元運動量 $P$ の内積はローレンツ不変：静止系で $P\\cdot k=ME^*$，実験室系で $P\\cdot k=\\gamma M E-\\gamma\\beta M E\\cos\\theta=\\gamma M E(1-\\beta\\cos\\theta)$．等置して $E=E^*/[\\gamma(1-\\beta\\cos\\theta)]$．\n\n(2) $\\gamma\\beta=\\sqrt{\\gamma^2-1}$ を使い $f(\\gamma)=\\gamma-\\sqrt{\\gamma^2-1}\\cos\\theta$ を最小化する．\n\\[ f'(\\gamma)=1-\\frac{\\gamma\\cos\\theta}{\\sqrt{\\gamma^2-1}}=0\\ \\Rightarrow\\ \\gamma^2\\sin^2\\theta=1,\\quad \\gamma=\\frac{1}{\\sin\\theta}. \\]\nこのとき $\\sqrt{\\gamma^2-1}=\\cos\\theta/\\sin\\theta$ なので $f=\\dfrac{1-\\cos^2\\theta}{\\sin\\theta}=\\sin\\theta$，よって $E_{\\max}=E^*/\\sin\\theta$．$\\gamma\\to1$ でも $\\gamma\\to\\infty$ でも $E\\to$ 小（後者は $E\\approx E^*/(\\gamma(1-\\cos\\theta))\\to0$）なので確かに最大．最大点では $dE/d\\gamma=0$ なので，その近傍の広い範囲の親粒子エネルギーがほぼ同じ $E\\approx E_{\\max}$ に写る（ヤコビアンピーク）．このため軸外では親粒子スペクトルによらず狭いエネルギー帯にフラックスが集中し，しかも $E\\le E^*/\\sin\\theta$ という上限で高エネルギー成分が切られる．\n\n(3) $\\sin2.5^\\circ=0.04362$．\n$\\pi^+$：$E^*=(139.57^2-105.66^2)/(2\\cdot139.57)=29.79\\,\\mathrm{MeV}$，$E_{\\max}=29.79/0.04362=683\\,\\mathrm{MeV}\\approx0.68\\,\\mathrm{GeV}$，$E_\\pi=M/\\sin\\theta=3.20\\,\\mathrm{GeV}$．\n$K^+$：$E^*=(493.68^2-105.66^2)/(2\\cdot493.68)=235.5\\,\\mathrm{MeV}$，$E_{\\max}=5.40\\,\\mathrm{GeV}$，$E_K=11.3\\,\\mathrm{GeV}$．\n$K$ 由来のニュートリノは同じ角度で一桁高いエネルギーの尾を作る．"
+   }
+  ],
+  "idea": {
+   "tex": "固定角での二体崩壊ニュートリノのエネルギーは親のγの関数として最大値 E*/sinθ を持ち，その停留点がオフ軸ビームの狭帯域ピークを生む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "オフ軸ビーム",
+   "二体崩壊",
+   "ローレンツ変換",
+   "ヤコビアンピーク",
+   "ニュートリノ"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-121",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 3,
+  "minutes": 25,
+  "theme": "p→K⁺ν̄ の水チェレンコフでの見え方",
+  "topic": "p→K⁺ν̄ の水チェレンコフでの見え方",
+  "statement": {
+   "tex": "屈折率 $n=1.33$ の純水 $22.5\\,\\mathrm{kt}$ を用いた水チェレンコフ検出器で，陽子崩壊 $p\\to K^+\\bar\\nu$ を探す（$m_p=938.27$，$m_K=493.68$，$m_\\mu=105.66\\,\\mathrm{MeV}$，$c=1$．核内効果は無視）．\n\\begin{enumerate}\n\\item 静止陽子の崩壊で生じる $K^+$ の運動量を求め，この $K^+$ がチェレンコフ光を出すかを判定せよ．\n\\item $K^+$ は水中で止まった後 $K^+\\to\\mu^+\\nu_\\mu$ と崩壊する．$\\mu^+$ の運動量とチェレンコフ角を求めよ．このモードの典型的な信号が「遅れて現れる単一ミューオン」になる理由を述べよ．\n\\item 陽子の部分寿命が $\\tau/B=10^{34}$ 年のとき，水中の全陽子（自由陽子と酸素核内陽子）から1年あたり期待される崩壊数を求めよ（$H_2O$ の分子量 18.015）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p_K\\approx339\\,\\mathrm{MeV}$，$\\beta_K\\approx0.566<1/n=0.752$ なので光らない (2) $p_\\mu\\approx236\\,\\mathrm{MeV}$，$\\theta_C\\approx34.5^\\circ$ (3) 約 $0.75$ 事象／年"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 二体崩壊で $p_K=\\dfrac{m_p^2-m_K^2}{2m_p}=\\dfrac{938.27^2-493.68^2}{2\\times938.27}=339.3\\,\\mathrm{MeV}$．$\\beta_K=p_K/\\sqrt{p_K^2+m_K^2}=0.566$．チェレンコフ閾値は $\\beta>1/n=0.752$ なので，$K^+$ は光を出さず見えない（反ニュートリノも見えない）．\n\n(2) 静止 $K^+$ の崩壊：$p_\\mu=\\dfrac{m_K^2-m_\\mu^2}{2m_K}=235.5\\,\\mathrm{MeV}$，$\\beta_\\mu=235.5/\\sqrt{235.5^2+105.66^2}=0.912$．$\\cos\\theta_C=1/(n\\beta_\\mu)=0.824$，$\\theta_C=34.5^\\circ$．\n陽子崩壊の瞬間には何も見えず，$K^+$ の寿命（約 12 ns）程度遅れて単色 $236\\,\\mathrm{MeV}$ のミューオンが1本だけ現れる．さらに酸素核内の陽子が崩壊した場合は，残った核の脱励起ガンマ線（約 6 MeV）が崩壊の瞬間に出るので，これを先行信号として使い，時間差のついた2つの信号で背景（大気ニュートリノ）を落とす．\n\n(3) 分子数 $=2.25\\times10^{7}\\,\\mathrm{kg}/(18.015\\times10^{-3}\\,\\mathrm{kg/mol})\\times6.022\\times10^{23}=7.52\\times10^{32}$．陽子は1分子あたり $2+8=10$ 個で $N_p=7.52\\times10^{33}$．期待数 $N_p\\times(1\\,\\mathrm{yr})/(10^{34}\\,\\mathrm{yr})=0.75$ 事象／年．"
+   }
+  ],
+  "idea": {
+   "tex": "崩壊生成粒子の速さがチェレンコフ閾値を下回ると直接は見えず，静止後の二次崩壊の単色ミューオンで間接的に検出することになる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "陽子崩壊",
+   "チェレンコフ放射",
+   "二体崩壊",
+   "大統一理論",
+   "K中間子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-122",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 3,
+  "minutes": 25,
+  "theme": "反陽子生成閾値とフェルミ運動",
+  "topic": "反陽子生成閾値とフェルミ運動",
+  "statement": {
+   "tex": "陽子ビームを標的に当てて $p+p\\to p+p+p+\\bar p$ で反陽子を作る（$m_p=938.27\\,\\mathrm{MeV}$，$c=1$）．\n\\begin{enumerate}\n\\item 標的陽子が静止しているときの閾値ビーム運動エネルギー $T_0$ を求めよ．\n\\item 標的が原子核内の陽子で，ビームと正面から向かってくる運動量 $p_F=250\\,\\mathrm{MeV}$ を持つとする（質量は自由陽子と同じとみなす）．閾値ビーム運動エネルギー $T_F$ を求めよ．\n\\item 同じ反応を対向衝突型（両ビームが等エネルギー）で起こすときの閾値の各ビームの運動エネルギーを求め，(1)(2) と比べて固定標的でフェルミ運動が効く理由を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T_0=6m_p\\approx5.63\\,\\mathrm{GeV}$ (2) $T_F\\approx4.13\\,\\mathrm{GeV}$ (3) $m_p\\approx0.94\\,\\mathrm{GeV}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "終状態の閾値：$s=(4m_p)^2=16m_p^2$．\n\n(1) $s=2m_p^2+2m_pE_b$ より $E_b=7m_p$，$T_0=6m_p=5.63\\,\\mathrm{GeV}$．\n\n(2) 標的 $E_t=\\sqrt{p_F^2+m_p^2}=971.0\\,\\mathrm{MeV}$，正面衝突で $s=2m_p^2+2(E_bE_t+p_bp_F)$．$s=16m_p^2$ を $T_b$ について数値的に解くと $T_F=4.13\\,\\mathrm{GeV}$（静止標的より約 1.5 GeV 低い）．\n\n(3) 対向衝突では $s=4E^2$ で $E=2m_p$，$T=m_p=0.94\\,\\mathrm{GeV}$．固定標的では $s\\simeq2m_pE_b$ と $\\sqrt{s}$ がビームエネルギーの平方根でしか増えず，大半のエネルギーが重心運動に費やされる．標的が向かってくると $s$ に $2p_bp_F$ の項が加わり，$p_b$ が大きいためにわずかな $p_F$ でも閾値が大きく下がる．実際，初めての反陽子観測では閾値よりやや低いビームでも核内標的のフェルミ運動のおかげで生成が見られた．"
+   }
+  ],
+  "idea": {
+   "tex": "固定標的の s は E_b p_F の積で効くため，核内核子のわずかな運動量が閾値を大幅に下げる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "閾値エネルギー",
+   "不変質量",
+   "反陽子",
+   "フェルミ運動",
+   "固定標的"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-123",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 3,
+  "minutes": 30,
+  "theme": "フェルミ運動のブースト平均と λ1 項",
+  "topic": "フェルミ運動のブースト平均と λ1 項",
+  "statement": {
+   "tex": "B 中間子の中の b クォークは小さな運動量 $\\boldsymbol p$（$|\\boldsymbol p|\\ll m_b$）で動いているとみなせる．運動量分布は等方的で $\\langle\\boldsymbol p^2\\rangle=-\\lambda_1$（$\\lambda_1<0$）とする．静止した自由な b クォークの崩壊 $b\\to u\\,e\\,\\bar\\nu$ の電子エネルギースペクトルは $y=2E_e/m_b$ を用いて\n\\[ \\frac{d\\Gamma}{dy}\\Big|_{\\rm rest}=\\Gamma_0\\,f(y),\\qquad f(y)=2y^2(3-2y)\\,\\theta(1-y) \\]\nである．各 b クォークの崩壊を実験室系に単純にローレンツ変換して平均する「運動平均」模型を，$O(\\lambda_1/m_b^2)$ まで考える．\n\\begin{enumerate}\n\\item 実験室系での全崩壊率が $\\Gamma=\\Gamma_0\\,(1+\\lambda_1/2m_b^2)$ となることを示せ．\n\\item 崩壊率で重みをつけた平均 $\\langle y\\rangle$ を求めよ．\n\\item スペクトルの補正を超関数として書き，端点 $y=1$ に $\\delta(1-y)$ と $\\delta'(1-y)$ が現れることを示して，それぞれの係数を求めよ（$\\int dy\\,g(y)\\,\\delta'(1-y)=g'(1)$ と定める）．さらに，色磁気行列要素 $\\lambda_2$ に比例する補正にはこのような $\\delta'$ が現れない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $\\langle y\\rangle=\\tfrac{7}{10}\\big(1-\\lambda_1/2m_b^2\\big)$．　(3) $\\delta\\big(d\\Gamma/dy\\big)/\\Gamma_0=(-\\lambda_1/m_b^2)\\big[-\\tfrac{10}{3}y^3\\theta(1-y)+\\tfrac13\\delta(1-y)+\\tfrac13\\delta'(1-y)\\big]$．$\\lambda_2$ はスピンと色磁場の結合で，運動によるドップラーのぼかしではないので $\\delta'$ を生まない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "b の速度を $\\beta$ とし，$\\gamma=(1-\\beta^2)^{-1/2}\\simeq1+\\beta^2/2$，$\\beta^2=\\boldsymbol p^2/m_b^2$ とおく．静止系で $y^*$ の電子は，実験室系で $y=\\gamma y^*(1+\\beta c)$ になる（$c$ は放出方向と速度のなす角の余弦で，等方的なので $[-1,1]$ に一様）．滑らかな試験関数 $g$ について\n\\[ \\langle g(y)\\rangle_c=g(y^*)+\\frac{\\beta^2}{2}y^*g'(y^*)+\\frac{\\beta^2}{6}y^{*2}g''(y^*)+O(\\beta^4) \\]\nである（$\\delta=y^*(\\beta c+\\beta^2/2)$ の平均が $y^*\\beta^2/2$，二乗の平均が $y^{*2}\\beta^2/3$）．時間の遅れにより崩壊率は $1/\\gamma\\simeq1-\\beta^2/2$ 倍になる．\n(1) $g=1$ とすると $\\Gamma=\\Gamma_0\\langle1/\\gamma\\rangle=\\Gamma_0(1-\\langle\\boldsymbol p^2\\rangle/2m_b^2)=\\Gamma_0(1+\\lambda_1/2m_b^2)$ となる．\n(2) 静止系では $\\int_0^1 y f\\,dy=2(\\tfrac34-\\tfrac25)=\\tfrac{7}{10}$，$\\int_0^1 f\\,dy=1$ なので $\\langle y^*\\rangle=7/10$ である．速度 $\\beta$ の b について，崩壊率で重みをつけた平均は $\\gamma\\langle y^*\\rangle$ である．これをさらに崩壊率 $\\propto1/\\gamma$ で平均すると $\\langle y\\rangle=\\langle y^*\\rangle/\\langle1/\\gamma\\rangle\\simeq\\tfrac7{10}(1+\\langle\\beta^2\\rangle/2)=\\tfrac{7}{10}(1-\\lambda_1/2m_b^2)$ となる．\n(3) 補正項は $\\int dy\\,f(y)\\,\\big[-\\tfrac12g+\\tfrac12yg'+\\tfrac16y^2g''\\big]\\,\\langle\\beta^2\\rangle$ である．部分積分して $g$ の係数として読むと，補正のスペクトルは\n\\[ \\delta\\frac{d\\Gamma}{dy}=\\Gamma_0\\frac{-\\lambda_1}{m_b^2}\\Big[-\\frac12F-\\frac12(yF)'+\\frac16(y^2F)''\\Big],\\qquad F=f\\,\\theta(1-y) \\]\nとなる．$f(1)=2\\neq0$ なので $\\theta(1-y)$ の微分が端点に $\\delta(1-y)$ を，2階微分が $\\delta'(1-y)$ を生む．$h=y^2f=6y^4-4y^5$ とすると $(y^2F)''=h''\\theta(1-y)-h'(1)\\delta(1-y)+h(1)\\delta'(1-y)$ で，$h(1)=2$，$h'(1)=4$ である．また $-(yF)'/2$ は $\\delta(1-y)$ に $+yf|_{1}/2=1$ を与える．まとめると\n\\[ \\frac{\\delta(d\\Gamma/dy)}{\\Gamma_0}=\\frac{-\\lambda_1}{m_b^2}\\Big[-\\frac{10}{3}y^3\\theta(1-y)+\\frac13\\delta(1-y)+\\frac13\\delta'(1-y)\\Big] \\]\nとなる（滑らかな部分は $-\\tfrac12f-\\tfrac12(yf)'+\\tfrac16(y^2f)''=-\\tfrac{10}{3}y^3$）．全積分は $-\\tfrac{10}{12}+\\tfrac13=-\\tfrac12$ で，(1) と一致する．\n$\\delta'$ は，端点で有限の値をもつスペクトルが運動（ドップラー効果）でぼかされ，残余運動量について2次まで展開したことから生じる．$\\lambda_1$ は $\\langle(iD)^2\\rangle$，つまり運動エネルギーの期待値なので，この機構で現れる．一方 $\\lambda_2$ は $\\langle\\bar h\\,\\sigma_{\\mu\\nu}G^{\\mu\\nu}h\\rangle$，すなわちスピンと色磁場の結合（$[D_\\mu,D_\\nu]$ の反対称部分）で，b の運動による平均には含まれない．このため $\\lambda_2$ の項は崩壊のスピン構造を変えるだけで，端点では高々 $\\delta(1-y)$ までしか生じない．"
+   }
+  ],
+  "idea": {
+   "tex": "λ1 の補正はローレンツ不変性（再パラメータ化不変性）でブースト平均に帰着し，端点の δ' はスペクトルのドップラーぼかしの2次項である．λ2 にはこの起源がない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "OPE",
+   "包括的セミレプトニック崩壊",
+   "HQET",
+   "λ1",
+   "λ2",
+   "フェルミ運動"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-124",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 3,
+  "minutes": 35,
+  "theme": "トップ対しきい値：束縛準位と連続性",
+  "topic": "トップ対しきい値：束縛準位と連続性",
+  "statement": {
+   "tex": "$e^+e^-\\to t\\bar t$ のしきい値近傍を非相対論的 QCD で扱う．$t\\bar t$ の相対運動は換算質量 $m/2$，ポテンシャル $V=-C_F\\alpha_s/r$（$C_F=4/3$）の Schrödinger 問題になる．$E=\\sqrt s-2m$ として，原点での Green 関数 $G(E)=\\langle\\boldsymbol 0|(H-E-i0)^{-1}|\\boldsymbol 0\\rangle$ の虚部が断面積に比例する．$m=175$ GeV，$\\alpha_s(m_Z)=0.118$（$m_Z=91.19$ GeV），$\\alpha_s$ は $n_f=5$ の1ループで走らせ，スケール $m\\nu$（$\\nu=0.15$）で評価する．$a\\equiv C_F\\alpha_s(m\\nu)$ とおく．\n\\begin{enumerate}\n\\item $\\alpha_s(m\\nu)$ と $a$，および崩壊幅を無視したときの 1S，2S 準位 $E_n$ と $\\sqrt s$ でのピーク位置を求めよ．\n\\item トップの崩壊幅 $\\Gamma_t=1.5$ GeV と準位間隔 $E_2-E_1$ を比べ，断面積の形について何がいえるか述べよ．それでもしきい値走査でトップ質量を精密に決められる理由を述べよ．\n\\item $\\Gamma_t\\to0$ とする．しきい値の上側では $\\mathrm{Im}\\,G=\\dfrac{m^2v}{4\\pi}S(v)$（$v=\\sqrt{E/m}$，Sommerfeld 因子 $S=\\dfrac{\\pi a/v}{1-e^{-\\pi a/v}}$）である．下側では束縛状態の和 $\\pi\\sum_n|\\psi_n(0)|^2\\delta(E-E_n)$ を準位間隔で平均したものになる．両者が $E\\to0^\\pm$ で同じ値に接続することを示し，その値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\alpha_s(m\\nu)\\approx0.144$，$a\\approx0.192$，$E_n=-ma^2/(4n^2)$：$E_1\\approx-1.61$ GeV，$E_2\\approx-0.40$ GeV．ピークは $\\sqrt s\\approx348.39$ GeV，$349.60$ GeV．　(2) $E_2-E_1\\approx1.21$ GeV $<\\Gamma_t$ なので準位は分離せず，1S 付近の1つの幅広い盛り上がりになる．　(3) 両側とも $m^2a/4$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\beta_0=23/3$，$\\mu=m\\nu=26.25$ GeV である．\n\\[ \\alpha_s(\\mu)=\\frac{0.118}{1+\\frac{\\beta_0\\,0.118}{2\\pi}\\ln\\frac{26.25}{91.19}}=\\frac{0.118}{1-0.1793}\\approx0.1438,\\qquad a=\\tfrac43\\alpha_s\\approx0.1917 \\]\n換算質量 $m/2$ の水素型準位は $E_n=-\\dfrac{(m/2)a^2}{2n^2}=-\\dfrac{ma^2}{4n^2}$ なので，$E_1\\approx-1.608$ GeV，$E_2\\approx-0.402$ GeV である．ピークは $\\sqrt s=2m+E_n\\approx348.39$ GeV，$349.60$ GeV にくる．\n(2) $E_2-E_1\\approx1.21$ GeV は $\\Gamma_t=1.5$ GeV より小さい．ローレンツ型の幅 $\\Gamma_t$ で各準位がぼけるので，2S 以上は1S の裾や連続状態と融合し，1S の位置に1つのなだらかな盛り上がりが残るだけである．別の見方をすると，1S の古典周期 $\\sim2\\pi/|E_1|\\approx3.9$ GeV$^{-1}$ が寿命 $1/\\Gamma_t\\approx0.67$ GeV$^{-1}$ より長く，トポニウムは1周する前に崩壊する．それでも，盛り上がりの位置は $2m+E_1$ で，$m$ に対して1対1に（傾き2で）動く．幅 $\\Gamma_t$ はクーロン相互作用を長距離で切断する赤外カットオフとして働くので，非摂動的な効果にほとんど影響されずに摂動計算できる．このため，しきい値走査で $m$ を $O(100\\ \\mathrm{MeV})$ 以下の精度で決められる．\n(3) 上側では $v\\to0$ で $S\\to\\pi a/v$ なので\n\\[ \\mathrm{Im}\\,G\\to\\frac{m^2v}{4\\pi}\\cdot\\frac{\\pi a}{v}=\\frac{m^2a}{4} \\]\nとなる（自由粒子では $\\mathrm{Im}\\,G=(m/2)p/(2\\pi)$，$p=mv$ なので $m^2v/4\\pi$ である）．下側では，Bohr 運動量 $p_B=(m/2)a$ を用いて $|\\psi_n(0)|^2=p_B^3/(\\pi n^3)$，準位間隔は $dE_n/dn=ma^2/(2n^3)$ である．$\\delta$ 関数を準位間隔で平均すると\n\\[ \\pi\\frac{|\\psi_n(0)|^2}{dE_n/dn}=\\pi\\cdot\\frac{m^3a^3}{8\\pi n^3}\\cdot\\frac{2n^3}{ma^2}=\\frac{m^2a}{4} \\]\nとなり，$n$ によらず上側の極限と一致する．つまり Sommerfeld 増大によって，しきい値の直上の断面積はクーロン準位が密集した下側と滑らかにつながる．$\\Gamma_t$ が有限なら，このつながりが実際に滑らかな曲線として見える．"
+   }
+  ],
+  "idea": {
+   "tex": "幅が準位間隔を上回るとトポニウム準位は融合するが，Sommerfeld 因子によりしきい値上の連続状態と準位密度の平均が同じ値 m²a/4 で滑らかにつながる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "トップクォーク",
+   "NRQCD",
+   "クーロン束縛状態",
+   "Sommerfeld因子",
+   "しきい値走査",
+   "Green関数"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-125",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 3,
+  "minutes": 30,
+  "theme": "飛行中の2体崩壊の最大角と反跳",
+  "topic": "飛行中の2体崩壊の最大角と反跳",
+  "statement": {
+   "tex": "$c=1$ とする．静止質量 $M$ の粒子 $A$ が質量 $m_1,m_2$ の2粒子に崩壊する．\n\\begin{enumerate}\n\\item $A$ の静止系での粒子1の運動量の大きさ $p^*$ とエネルギー $E_1^*$ を求めよ．\n\\item 実験室で $A$ が速さ $\\beta$（ローレンツ因子 $\\gamma$）で飛んでいるとき，粒子1の静止系での速さを $\\beta^*=p^*/E_1^*$，$\\gamma^*=E_1^*/m_1$ とする．$\\beta>\\beta^*$ ならば粒子1の実験室での放出角（$A$ の進行方向から測る）に最大値があり，$\\sin\\theta_{\\max}=\\dfrac{\\gamma^*\\beta^*}{\\gamma\\beta}$ となることを示せ．\n$\\Lambda\\to p+\\pi^-$（$M=1115.68$，$m_1=m_p=938.27$，$m_2=139.57$，単位 MeV）で $\\Lambda$ の運動量が $1.000\\ {\\rm GeV}$ のときの陽子の最大放出角と，陽子が後方にも出得るための $\\Lambda$ の運動量の条件を求めよ．\n\\item 静止した質量 $M$ の原子核が励起エネルギー $\\delta$ の準位から光子を放出して基底状態（質量 $M-\\delta$）に戻る．光子エネルギーの $\\delta$ からのずれを $\\delta^2/M$ の1次で求めよ．同種の静止核がこの光子を共鳴吸収するために必要な光子エネルギーとの差を求め，$^{57}$Fe（$\\delta=14.4\\ {\\rm keV}$，$M\\simeq 56.935\\ {\\rm u}$，励起状態の寿命 $141\\ {\\rm ns}$）について自然幅 $\\hbar/\\tau$ と比較せよ（$1\\,{\\rm u}=931.494\\ {\\rm MeV}$，$\\hbar=6.582\\times10^{-16}\\ {\\rm eV\\,s}$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_1^*=\\dfrac{M^2+m_1^2-m_2^2}{2M}$，$p^*=\\dfrac{\\sqrt{[M^2-(m_1+m_2)^2][M^2-(m_1-m_2)^2]}}{2M}$．\n(2) $p^*\\approx100.6$ MeV，$\\beta^*\\approx0.1066$；$\\sin\\theta_{\\max}\\approx0.1196$，$\\theta_{\\max}\\approx6.87^\\circ$．後方にも出るのは $p_\\Lambda<M\\gamma^*\\beta^*=Mp^*/m_p\\approx119.6$ MeV のとき．\n(3) $h\\nu\\simeq\\delta-\\dfrac{\\delta^2}{2M}$；吸収には $\\delta+\\dfrac{\\delta^2}{2M}$ が必要で差は $\\delta^2/M\\approx3.9\\times10^{-3}$ eV，自然幅 $\\approx4.7\\times10^{-9}$ eV の約 $8\\times10^5$ 倍．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 4元運動量保存 $P=p_1+p_2$ から $p_2^2=(P-p_1)^2$：$m_2^2=M^2+m_1^2-2ME_1^*$ より $E_1^*$．$p^{*2}=E_1^{*2}-m_1^2$ を因数分解して答え．\n\n(2) 静止系での放出角 $\\theta^*$ に対し，実験室では $p_\\perp=p^*\\sin\\theta^*$，$p_\\parallel=\\gamma(p^*\\cos\\theta^*+\\beta E_1^*)$．よって\n\\[ \\tan\\theta=\\frac{\\sin\\theta^*}{\\gamma(\\cos\\theta^*+\\beta/\\beta^*)}. \\]\n$\\beta/\\beta^*>1$ なら分母は常に正で $\\theta<\\pi/2$．$d\\tan\\theta/d\\theta^*=0$ から $\\cos\\theta^*=-\\beta^*/\\beta$ で最大となり，\n\\[ \\tan\\theta_{\\max}=\\frac{\\sqrt{1-\\beta^{*2}/\\beta^2}}{\\gamma(\\beta/\\beta^*-\\beta^*/\\beta)}=\\frac{\\beta^*}{\\gamma\\sqrt{\\beta^2-\\beta^{*2}}}. \\]\n$\\sin\\theta_{\\max}=\\beta^*/\\sqrt{\\beta^{*2}+\\gamma^2(\\beta^2-\\beta^{*2})}$ で，$\\gamma^2\\beta^2-\\beta^{*2}(\\gamma^2-1)=\\gamma^2\\beta^2(1-\\beta^{*2})$ より $\\sin\\theta_{\\max}=\\gamma^*\\beta^*/(\\gamma\\beta)$．\n数値：$E_p^*=943.65$ MeV，$p^*=100.58$ MeV，$\\gamma^*\\beta^*=p^*/m_p=0.10720$．$\\gamma\\beta=p_\\Lambda/M=0.89631$．$\\sin\\theta_{\\max}=0.1196$，$\\theta_{\\max}=6.87^\\circ$．陽子が後方（$\\theta>\\pi/2$）に出るには $\\beta<\\beta^*$，すなわち $\\gamma\\beta<\\gamma^*\\beta^*$：$p_\\Lambda<Mp^*/m_p\\approx119.6$ MeV．（$\\pi^-$ は $\\beta^*_\\pi\\approx0.59$ と大きく，1 GeV では全方向に出得る．）\n\n(3) (1) で $m_1=M-\\delta$，$m_2=0$ とすれば光子のエネルギーは $p^*=\\dfrac{M^2-(M-\\delta)^2}{2M}=\\delta-\\dfrac{\\delta^2}{2M}$（厳密）．反跳エネルギー $\\delta^2/(2M)$ 分だけ不足する．\n吸収：静止核（質量 $M-\\delta$）が光子 $E$ を吸収して質量 $M$ になる条件は $(E+M-\\delta)^2-E^2=M^2$，$E=\\dfrac{M^2-(M-\\delta)^2}{2(M-\\delta)}\\simeq\\delta+\\dfrac{\\delta^2}{2M}$．差は $\\delta^2/M$．\n$^{57}$Fe：$Mc^2=5.3035\\times10^{10}$ eV，$\\delta^2/M=(1.44\\times10^4)^2/5.3035\\times10^{10}\\approx3.91\\times10^{-3}$ eV．自然幅 $\\Gamma=\\hbar/\\tau=6.582\\times10^{-16}/1.41\\times10^{-7}\\approx4.67\\times10^{-9}$ eV．ずれは幅の約 $8.4\\times10^5$ 倍で，自由核では共鳴吸収は起きない．結晶に束縛され反跳を結晶全体（$M\\to\\infty$ 実質）が受けると差が消え共鳴が起きる（メスバウアー効果）．"
+   }
+  ],
+  "idea": {
+   "tex": "飛行中の2体崩壊では娘粒子の静止系速度と親の速度の大小で角度分布が前方に閉じ込められるかが決まり，最大角は γ*β*/(γβ) という簡潔な形をとる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "2体崩壊",
+   "ローレンツ変換",
+   "最大放出角",
+   "Λ粒子",
+   "反跳",
+   "メスバウアー効果"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-126",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 3,
+  "minutes": 30,
+  "theme": "飛行中の2体崩壊",
+  "topic": "飛行中の2体崩壊",
+  "statement": {
+   "tex": "荷電パイ中間子が $\\pi^+\\to\\mu^++\\nu$ と崩壊する（$m_\\pi c^2=139.57\\,\\mathrm{MeV}$，$m_\\mu c^2=105.66\\,\\mathrm{MeV}$，ニュートリノ質量は0とする）．\n\\begin{enumerate}\n\\item パイ中間子の静止系での運動量の大きさ $p^*$，ミューオンのエネルギー $E_\\mu^*$ と速さ $\\beta_\\mu^*$ を求めよ．\n\\item 実験室系でエネルギー $E_\\pi=1\\,\\mathrm{GeV}$ のパイ中間子が崩壊するとき，ニュートリノのエネルギーがとりうる範囲を求めよ．\n\\item 実験室系で後方（パイ中間子の進行方向と逆向き）に飛ぶミューオンが存在しうるのは，パイ中間子の運動エネルギーがいくら以下のときか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p^*c=29.79\\,\\mathrm{MeV}$，$E_\\mu^*=109.78\\,\\mathrm{MeV}$，$\\beta_\\mu^*=0.2714$ \\quad (2) $2.09\\,\\mathrm{MeV}\\le E_\\nu\\le425\\,\\mathrm{MeV}$ \\quad (3) $T_\\pi\\le5.44\\,\\mathrm{MeV}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 静止系で $P_\\pi=P_\\mu+P_\\nu$．$(P_\\pi-P_\\nu)^2=m_\\mu^2$ より（$c=1$）$m_\\pi^2-2m_\\pi E_\\nu^*=m_\\mu^2$，\n\\[ E_\\nu^*=p^*=\\frac{m_\\pi^2-m_\\mu^2}{2m_\\pi}=29.79\\,\\mathrm{MeV},\\quad E_\\mu^*=\\frac{m_\\pi^2+m_\\mu^2}{2m_\\pi}=109.78\\,\\mathrm{MeV},\\quad \\beta_\\mu^*=\\frac{p^*}{E_\\mu^*}=0.2714. \\]\n(2) 静止系での放出角を $\\theta^*$ とすると $E_\\nu=\\gamma_\\pi p^*(1+\\beta_\\pi\\cos\\theta^*)$．$\\gamma_\\pi=1000/139.57=7.165$，$\\beta_\\pi=0.99021$．\n\\[ E_\\nu^{\\max}=\\gamma_\\pi(1+\\beta_\\pi)p^*=424.8\\,\\mathrm{MeV},\\qquad E_\\nu^{\\min}=\\gamma_\\pi(1-\\beta_\\pi)p^*=2.09\\,\\mathrm{MeV}. \\]\n(3) 静止系で真後ろに出たミューオンの実験室系での速度は $\\frac{\\beta_\\pi-\\beta_\\mu^*}{1-\\beta_\\pi\\beta_\\mu^*}$．これが負になりうるのは $\\beta_\\pi<\\beta_\\mu^*$ のとき．境界は $\\gamma_\\pi=1/\\sqrt{1-\\beta_\\mu^{*2}}=E_\\mu^*/m_\\mu=1.0390$，よって $T_\\pi=(\\gamma_\\pi-1)m_\\pi c^2=5.44\\,\\mathrm{MeV}$ 以下．これを超えるとミューオンはすべて前方に出て，最大放出角が生じる．"
+   }
+  ],
+  "idea": {
+   "tex": "静止系での2体崩壊の単色スペクトルがブーストで平坦な箱型分布に広がる．娘粒子が後方に出られるかは親と娘（静止系）の速さの大小で決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "相対論的運動学",
+   "2体崩壊",
+   "パイ中間子",
+   "ブースト",
+   "不変質量"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PP-01-127",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PP-66",
+  "level": 3,
+  "minutes": 35,
+  "theme": "W → eν の質量の条件からニュートリノの p_z を2つ求め，トップクォークの質量 172 GeV の解を選ぶ",
+  "topic": "W → eν の質量の条件からニュートリノの p_z を2つ求め，トップクォークの質量 172 GeV の解を選ぶ",
+  "statement": {
+   "tex": "電子 $(30.0,10.0,20.0)$，ニュートリノの横運動量 $(-40.0,25.0)$，bジェット $(40.0,-80.0,-30.0)$（GeV/$c$，質量 $0$）が観測された．\n\\begin{enumerate}\n\\item $m_W=80.4$ GeV/$c^2$ からニュートリノの $p_z$ を2つ求めよ．\n\\item それぞれでトップクォークの質量を求めよ．\n\\item どちらが妥当か．その解でトップクォーク（寿命 $5\\times10^{-25}$ s）が進む距離を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $110.3$，$-19.0$ GeV/$c$　(2) $224$，$172$ GeV/$c^2$　(3) $172$ の方；$5\\times10^{-17}$ m"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\frac{m_W^2}2+\\vec p_{eT}\\cdot\\vec p_{\\nu T}+p_{ez}p_z=E_e\\sqrt{p_{\\nu T}^2+p_z^2}$ の2次方程式．(3) $p/(mc)\\cdot c\\tau$，$p=61$ GeV/$c$．"
+   }
+  ],
+  "idea": {
+   "tex": "見えない粒子は質量の条件で補う．原題の崩壊のモードと数値を変えた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "不変質量",
+   "ニュートリノ",
+   "トップクォーク"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
    "origin": "derived",
    "rights": "unverified"
   },

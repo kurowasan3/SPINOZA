@@ -306,6 +306,58 @@
   }
  },
  {
+  "id": "BP-01-019",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-105",
+  "level": 1,
+  "minutes": 20,
+  "theme": "二面角の計算と鏡像タンパク質のラマチャンドラン図",
+  "topic": "二面角の計算と鏡像タンパク質のラマチャンドラン図",
+  "statement": {
+   "tex": "タンパク質主鎖の二面角 $\\phi$ は，原子 C$'_{i-1}$，N$_i$，C$^\\alpha_i$，C$'_i$ の4原子で決まる．$\\boldsymbol b_1=\\mathrm{N}-\\mathrm{C}'_{i-1}$，$\\boldsymbol b_2=\\mathrm{C}^\\alpha-\\mathrm{N}$，$\\boldsymbol b_3=\\mathrm{C}'_i-\\mathrm{C}^\\alpha$，$\\boldsymbol n_1=\\boldsymbol b_1\\times\\boldsymbol b_2$，$\\boldsymbol n_2=\\boldsymbol b_2\\times\\boldsymbol b_3$ として\n\\[ \\phi=\\operatorname{atan2}\\!\\left(|\\boldsymbol b_2|\\,\\boldsymbol b_1\\cdot\\boldsymbol n_2,\\ \\boldsymbol n_1\\cdot\\boldsymbol n_2\\right) \\]\nで定義する．\n\\begin{enumerate}\n\\item 座標（Å）が C$'_{i-1}=(-0.69,\\,1.14,\\,0)$，N$=(0,0,0)$，C$^\\alpha=(1.46,0,0)$，C$'_i=(2.00,\\,0.71,\\,-1.23)$ のとき $\\phi$ を求めよ．この値はラマチャンドラン図のどの領域（右巻き α ヘリックス領域 $\\phi\\approx-60^\\circ$，β 領域 $\\phi\\approx-120^\\circ$，左巻き領域 $\\phi\\approx+60^\\circ$）に当たるか．\n\\item すべての原子座標を $\\boldsymbol r\\to-\\boldsymbol r$ と反転した鏡像分子（D-アミノ酸からなるタンパク質）では，各残基の $(\\phi,\\psi)$ が $(-\\phi,-\\psi)$ に変わることを示せ．L-タンパク質の右巻き α ヘリックス $(\\phi,\\psi)\\approx(-57^\\circ,-47^\\circ)$ は鏡像では何に対応するか．\n\\item 天然の L-タンパク質で $\\phi>0$ の領域に現れる残基は主にグリシンであり，プロリンでは $\\phi\\approx-60^\\circ$ 付近に限られる．(2) の対称性も用いて，これらの理由を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\phi\\approx-60^\\circ$（右巻き α ヘリックス領域）．\n(2) 証明（解説参照）．鏡像では $(+57^\\circ,+47^\\circ)$ の左巻き α ヘリックス．\n(3) グリシンは側鎖を持たずアキラルなので図が $(\\phi,\\psi)\\to(-\\phi,-\\psi)$ に対して対称になり $\\phi>0$ も許される．プロリンは側鎖が N に環を作って閉じるため $\\phi$ が約 $-60^\\circ$ に固定される．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol b_1=(0.69,-1.14,0)$，$\\boldsymbol b_2=(1.46,0,0)$，$\\boldsymbol b_3=(0.54,0.71,-1.23)$．\n$\\boldsymbol n_1=\\boldsymbol b_1\\times\\boldsymbol b_2=(0,0,1.664)$，$\\boldsymbol n_2=\\boldsymbol b_2\\times\\boldsymbol b_3=(0,1.796,1.037)$．\n$\\boldsymbol n_1\\cdot\\boldsymbol n_2=1.725$，$|\\boldsymbol b_2|\\,\\boldsymbol b_1\\cdot\\boldsymbol n_2=1.46\\times(-1.14\\times1.796)=-2.989$．\n$\\phi=\\operatorname{atan2}(-2.989,1.725)=-60.0^\\circ$．右巻き α ヘリックス領域．（結合長 1.33, 1.46, 1.52 Å，結合角 121°, 111° の標準的な幾何である．）\n\n(2) $\\boldsymbol r\\to-\\boldsymbol r$ で $\\boldsymbol b_k\\to-\\boldsymbol b_k$．外積 $\\boldsymbol n_1,\\boldsymbol n_2$ は2つの $\\boldsymbol b$ の積なので不変．したがって $\\boldsymbol n_1\\cdot\\boldsymbol n_2$ は不変，$|\\boldsymbol b_2|\\boldsymbol b_1\\cdot\\boldsymbol n_2$ は符号を変える．atan2 の第1引数だけが反転するので $\\phi\\to-\\phi$．$\\psi$ も同様．よってラマチャンドラン図は原点について点対称に写る．右巻き α ヘリックス $(-57^\\circ,-47^\\circ)$ は $(+57^\\circ,+47^\\circ)$，すなわち左巻き α ヘリックスになる（D-タンパク質は左巻きヘリックスを作る）．\n\n(3) L-アミノ酸では C$^\\beta$ と主鎖のカルボニル O などとの立体衝突のため $\\phi>0$ の領域（左巻き領域）は不利である．グリシンは C$^\\beta$ を持たないため鏡像操作で自分自身に移り，(2) より許容領域は原点対称になるので，$\\phi>0$ の領域も同等に許され，ターンやループで現れる．プロリンでは側鎖が主鎖の N に結合して5員環をつくるため，N–C$^\\alpha$ 結合まわりの回転，すなわち $\\phi$ がほぼ $-60^\\circ$ 付近に固定される．"
+   }
+  ],
+  "idea": {
+   "tex": "二面角は2つの外積の向きで決まり，座標の反転で符号が反転する．鏡像タンパク質のラマチャンドラン図は点対称に写り，アキラルなグリシンだけが両側を占める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ラマチャンドラン図",
+   "二面角",
+   "キラリティ",
+   "グリシン",
+   "プロリン"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "BP-01-007",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -454,6 +506,320 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-01-020",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-105",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ファージ内DNA充填の曲げエネルギー",
+  "topic": "ファージ内DNA充填の曲げエネルギー",
+  "statement": {
+   "tex": "ウイルスのカプシドを半径 $R=20$ nm，高さ $h=50$ nm の円筒とみなす．長さ $L=6.6\\ \\mu$m の二本鎖 DNA が，カプシド軸のまわりに巻き付きながら外壁側から内側へ層を重ねて詰め込まれる（逆スプール模型）．DNA 断面は軸に垂直な面内で間隔 $d=2.5$ nm の六方格子をなし，1本あたりの断面積は $\\frac{\\sqrt3}{2}d^2$ とする．DNA の曲げ剛性は $\\kappa=\\ell_Pk_BT$，$\\ell_P=50$ nm とし，半径 $r$ で巻かれた長さ $dL$ の部分の曲げエネルギーを $\\frac{\\kappa}{2r^2}dL$ とする（ピッチの効果は無視）．\n\\begin{enumerate}\n\\item 全長を詰め終えたときに中心に残る空洞の半径 $r_{\\rm in}$ と，このカプシドに詰め得る DNA の最大長を求めよ．\n\\item 全曲げエネルギー $E_b$ を式で表し，$k_BT$ 単位で数値を求めよ．\n\\item 詰め込みの最終段階で，曲げだけから生じるモーターへの負荷力 $F=dE_b/dL$ を pN 単位で求めよ（$k_BT=4.1$ pN nm）．全詰め込み仕事が約 $10^5k_BT$ と測定されることと比べ，DNA 1 nm あたりに必要な平均仕事と比較して結論を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $r_{\\rm in}=\\sqrt{R^2-\\dfrac{\\sqrt3d^2L}{2\\pi h}}\\approx13.1$ nm，最大長 $\\dfrac{2\\pi hR^2}{\\sqrt3d^2}\\approx11.6\\ \\mu$m．\n(2) $E_b=\\dfrac{2\\pi h\\ell_P}{\\sqrt3d^2}\\ln\\dfrac{R}{r_{\\rm in}}\\,k_BT\\approx6.1\\times10^2k_BT$．\n(3) $F=\\dfrac{\\ell_Pk_BT}{2r_{\\rm in}^2}\\approx0.14\\,k_BT/{\\rm nm}\\approx0.6$ pN．必要な平均仕事は約 $15\\,k_BT$/nm（約 60 pN 相当）で，曲げはその 1% 程度にすぎない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 半径 $r$ から $r+dr$ の円環（高さ $h$）の体積 $2\\pi rh\\,dr$ に入る DNA 長は $dL=\\dfrac{2\\pi rh\\,dr}{\\sqrt3d^2/2}=\\dfrac{4\\pi h}{\\sqrt3d^2}r\\,dr$．$r_{\\rm in}$ から $R$ まで積分して\n\\[ L=\\frac{2\\pi h}{\\sqrt3d^2}(R^2-r_{\\rm in}^2)\\ \\Rightarrow\\ r_{\\rm in}^2=R^2-\\frac{\\sqrt3d^2L}{2\\pi h}. \\]\n$\\frac{\\sqrt3}{2}d^2=5.41$ nm$^2$，$\\frac{\\sqrt3d^2L}{2\\pi h}=\\frac{5.41\\times6600}{\\pi\\times50}=227$ nm$^2$，よって $r_{\\rm in}=\\sqrt{400-227}=13.1$ nm．最大長は $r_{\\rm in}=0$ として $\\pi R^2h/5.41=1.16\\times10^4$ nm．\n\n(2) \\[ E_b=\\int_{r_{\\rm in}}^R\\frac{\\kappa}{2r^2}\\frac{4\\pi h}{\\sqrt3d^2}r\\,dr=\\frac{2\\pi h\\kappa}{\\sqrt3d^2}\\ln\\frac{R}{r_{\\rm in}} . \\]\n$\\frac{2\\pi h\\ell_P}{\\sqrt3d^2}=\\frac{\\pi\\times50\\times50}{5.41}=1.45\\times10^3$，$\\ln(20/13.14)=0.42$ より $E_b\\approx6.1\\times10^2k_BT$．\n\n(3) 最後に入る DNA は最内層の半径 $r_{\\rm in}$ に巻かれるから $F=\\kappa/(2r_{\\rm in}^2)=50/(2\\times172.6)\\,k_BT/{\\rm nm}=0.145\\,k_BT/{\\rm nm}=0.59$ pN．\n一方 $10^5k_BT/6600\\ {\\rm nm}\\approx15\\,k_BT/{\\rm nm}\\approx62$ pN．曲げの寄与（総量 $\\sim6\\times10^2k_BT$，最終負荷 $\\sim0.6$ pN）は桁違いに小さく，詰め込み仕事の大部分は間隔 2.5 nm まで近づいた DNA 同士の静電反発・水和反発（と閉じ込めのエントロピー）が担うと結論できる．"
+   }
+  ],
+  "idea": {
+   "tex": "逆スプールの幾何から内径と曲げエネルギーが対数で効くことを示し，曲げだけでは測定される詰め込み力に 2 桁足りないことを定量的に示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ファージ",
+   "DNA充填",
+   "曲げ剛性",
+   "持続長",
+   "逆スプール"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-01-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-105",
+  "level": 2,
+  "minutes": 25,
+  "theme": "格子コンパクト鎖の接触数と凍結温度",
+  "topic": "格子コンパクト鎖の接触数と凍結温度",
+  "statement": {
+   "tex": "タンパク質を立方格子上のコンパクトな自己回避歩行（$L_1\\times L_2\\times L_3$ の直方体の全格子点をちょうど1回ずつ通る，$N=L_1L_2L_3$）で表す．鎖に沿って隣り合わない最近接格子点の対を「接触」と呼び，その数を $n$ とする．\n\\begin{enumerate}\n\\item $n$ が歩行の形によらず $n=2N-(L_1L_2+L_2L_3+L_3L_1)+1$ であることを示せ．$3\\times3\\times3$ の27量体の $n$ を求めよ．また配位数 $q$ の一般の格子で $N\\to\\infty$ のとき $n/N$ はいくらか．\n\\item 各接触のエネルギーが平均 $\\bar U$，分散 $\\sigma_U^2$ のアミノ酸間相互作用表から独立に選ばれるとし，コンパクト構造の数を $g^N$ とするランダムエネルギーモデルで，凍結エネルギー $E_c$ と凍結温度 $T_c$ を $n,N$ で表せ．立方格子で $N\\to\\infty$ の $T_c$ を求めよ．\n\\item $\\sigma_U=0.3$，$\\bar U=-1.0$（エネルギー単位），$g=1.85$ のとき，$N\\to\\infty$ と27量体のそれぞれで $T_c$ を求め，27量体の $E_c$ も求めよ（27量体でも構造数を $g^N$ とする）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．27量体で $n=28$．$n/N\\to(q-2)/2$（立方格子で 2）．\n(2) $E_c=n\\bar U-\\sigma_U\\sqrt{2nN\\ln g}$，$T_c=\\sigma_U\\sqrt{\\dfrac{n}{2N\\ln g}}$．立方格子 $N\\to\\infty$ で $T_c=\\sigma_U/\\sqrt{\\ln g}$．\n(3) $T_c(\\infty)\\approx0.382$，$T_c(27)\\approx0.275$（比 0.72），$E_c(27)\\approx-37.1$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 直方体内の最近接格子点対の総数は $(L_1-1)L_2L_3+L_1(L_2-1)L_3+L_1L_2(L_3-1)=3N-(L_2L_3+L_1L_3+L_1L_2)$．コンパクト歩行は全点を通るので，このうち $N-1$ 対が鎖の結合で，残りすべてが接触．よって $n=3N-(L_1L_2+L_2L_3+L_3L_1)-(N-1)$ で与式．形によらない．27量体：$54-27+1=28$．一般の格子では最近接対の総数が $qN/2$（表面補正を除く）なので $n/N\\to q/2-1=(q-2)/2$．\n\n(2) 構造のエネルギーは $n$ 個の独立な接触の和で，平均 $n\\bar U$，分散 $n\\sigma_U^2$．エントロピー $S(E)=N\\ln g-\\dfrac{(E-n\\bar U)^2}{2n\\sigma_U^2}$ が 0 になる点が $E_c=n\\bar U-\\sigma_U\\sqrt{2nN\\ln g}$．$1/T_c=dS/dE|_{E_c}=\\sqrt{2N\\ln g/(n\\sigma_U^2)}$ より $T_c=\\sigma_U\\sqrt{n/(2N\\ln g)}$．立方格子では $n/N\\to2$ なので $T_c=\\sigma_U/\\sqrt{\\ln g}$．平均 $\\bar U$ は $T_c$ に効かない．\n\n(3) $\\ln1.85=0.6152$．$T_c(\\infty)=0.3/\\sqrt{0.6152}=0.382$．27量体：$T_c=0.3\\sqrt{28/(54\\times0.6152)}=0.275$，比 $\\sqrt{(28/27)/2}=0.720$．$E_c=-28-0.3\\sqrt{2\\times28\\times27\\times0.6152}=-28-9.15=-37.1$．表面の接触欠損のため小さな格子タンパク質は凍結温度が3割近く低い．"
+   }
+  ],
+  "idea": {
+   "tex": "コンパクト歩行の接触数は「全最近接対 − 結合数」で形によらず決まり，表面の欠損が有限サイズ補正として凍結温度を下げる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "格子タンパク質",
+   "コンパクト自己回避歩行",
+   "接触数",
+   "ランダムエネルギーモデル",
+   "有限サイズ効果"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-01-022",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-105",
+  "level": 2,
+  "minutes": 25,
+  "theme": "過伸長転移の協同性の逆推定",
+  "topic": "過伸長転移の協同性の逆推定",
+  "statement": {
+   "tex": "B 型 DNA の各塩基対単位は，長さ $l_1$ の通常状態と長さ $l_2=l_1+\\Delta$ の伸長状態をとり，伸長状態はエネルギーが $U$ 高い．張力 $F$ のもとで考え，$k_BT=4.1$ pN nm，$\\Delta=0.24$ nm とする．伸長状態の割合を $\\theta(F)$，転移の中点を $F^*$，転移幅を $W\\equiv(d\\theta/dF)^{-1}|_{F^*}$ と定義する．\n\\begin{enumerate}\n\\item 各単位が独立なとき $\\theta(F)$，$F^*$，$W$ を求めよ．$F^*=65$ pN から $U$ を求め，$W$ を数値で求めよ．\n\\item 隣り合う単位の状態が異なると境界エネルギー $2J$ がかかる協同的模型（1次元 Ising 模型）では，$W=\\dfrac{4k_BT}{\\Delta}e^{-2\\beta J}$ となることを示せ．\n\\item 実測の転移幅が $W=3$ pN であるとき，$\\beta J$ と，転移中点での1ドメインの平均長（塩基対数）を推定せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\theta=\\dfrac{1}{1+e^{\\beta(U-F\\Delta)}}$，$F^*=U/\\Delta$，$W=4k_BT/\\Delta$．$U=15.6$ pN nm $\\approx3.8k_BT$，$W\\approx68$ pN．\n(2) 証明（解説参照）．\n(3) $e^{2\\beta J}=22.8$，$\\beta J\\approx1.56$，平均ドメイン長 $1+e^{2\\beta J}\\approx24$ bp．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 独立な2状態：$\\theta=e^{-\\beta(U-F\\Delta)}/(1+e^{-\\beta(U-F\\Delta)})$．中点は $U=F^*\\Delta$．$d\\theta/dF=\\beta\\Delta\\theta(1-\\theta)$ は中点で $\\beta\\Delta/4$，$W=4k_BT/\\Delta$．数値：$U=65\\times0.24=15.6$ pN nm $=3.80k_BT$，$W=4\\times4.1/0.24=68$ pN．実測の幅（数 pN）よりはるかに広く，独立模型は実験と合わない．\n\n(2) $\\sigma_i=\\pm1$（$+1$ が伸長）とすると，$\\frac{1+\\sigma_i}{2}(U-F\\Delta)$ は定数を除き $-h\\sigma_i$，$h=(F\\Delta-U)/2$．境界のコストを $-J\\sigma_i\\sigma_{i+1}$ で表す（異なる対は同じ対より $2J$ 高い）．転送行列の最大固有値から1次元 Ising 鎖の磁化は\n\\[ m=\\frac{\\sinh\\beta h}{\\sqrt{\\sinh^2\\beta h+e^{-4\\beta J}}},\\qquad \\left.\\frac{dm}{dh}\\right|_{h=0}=\\beta e^{2\\beta J}. \\]\n$\\theta=(1+m)/2$，$dh/dF=\\Delta/2$ より $d\\theta/dF|_{F^*}=\\frac12\\cdot\\beta e^{2\\beta J}\\cdot\\frac{\\Delta}{2}=\\frac{\\beta\\Delta}{4}e^{2\\beta J}$，$W=\\frac{4k_BT}{\\Delta}e^{-2\\beta J}$．協同性は幅を $e^{-2\\beta J}$ 倍に狭める．\n\n(3) $e^{2\\beta J}=68.3/3=22.8$，$\\beta J=\\frac12\\ln22.8=1.56$（境界1個のコスト $2J\\approx3.1k_BT$）．$h=0$ で隣接対が異なる確率は $e^{-\\beta J}/(e^{\\beta J}+e^{-\\beta J})=1/(1+e^{2\\beta J})$ なので，平均ドメイン長は $1+e^{2\\beta J}\\approx24$ bp．転移は約 20 bp 程度の単位で協同的に起こると推定される．"
+   }
+  ],
+  "idea": {
+   "tex": "転移幅は独立単位なら $4k_BT/\\Delta$ で決まり，実測の狭さから逆にドメイン壁のエネルギーと協同単位の大きさを推定できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "DNA過伸長",
+   "2状態模型",
+   "Ising模型",
+   "協同性",
+   "転送行列",
+   "力分光"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-01-023",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-105",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ヘアピン RNA のジッパー模型と配列の順序効果",
+  "topic": "ヘアピン RNA のジッパー模型と配列の順序効果",
+  "statement": {
+   "tex": "$n$ 塩基対のステムをもつ RNA ヘアピンを，根元から順に1塩基対ずつ開くジッパー模型で表す．$k$ 番目までの塩基対が開いた状態（$k=0,\\dots,n$）では，開いた塩基対の結合自由エネルギーの和だけエネルギーが上がり，1塩基対あたり2塩基の一本鎖が解放されて，それぞれが力方向に $\\delta$ 伸びる（$\\delta$ は力によらず一定とする）．$k_BT=4.1$ pN nm，$\\delta=0.45$ nm，GC 対の結合自由エネルギー $\\varepsilon_{\\rm GC}=3.4k_BT$，AU 対 $\\varepsilon_{\\rm AU}=1.4k_BT$ とする．\n\\begin{enumerate}\n\\item 全塩基対が同じ $\\varepsilon$ のとき，分配関数と開いた塩基対数の平均 $\\langle k\\rangle$ を求め，$\\langle k\\rangle=n/2$ となる力 $F_u$ と，そこでの $d\\langle k\\rangle/dF$ を求めよ．GC と AU の $F_u$ を数値で求めよ．\n\\item $n=20$ で，根元側の10塩基対が AU，ループ側の10塩基対が GC のヘアピンの平衡な力–伸長曲線の形を述べよ．\n\\item 逆に根元側10塩基対が GC，ループ側10塩基対が AU の場合はどうなるか．平衡での開裂力を求め，(2) との違いを $k$ の関数としての自由エネルギーの形から説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $Z=\\sum_{k=0}^ne^{-k\\alpha}$，$\\alpha=\\beta(\\varepsilon-2F\\delta)$，$\\langle k\\rangle=-\\partial\\ln Z/\\partial\\alpha$．$F_u=\\varepsilon/(2\\delta)$，$d\\langle k\\rangle/dF|_{F_u}=2\\beta\\delta\\,n(n+2)/12$．$F_u^{\\rm GC}\\approx15.5$ pN，$F_u^{\\rm AU}\\approx6.4$ pN．\n(2) 約 6.4 pN で $k\\approx10$ まで，約 15.5 pN で $k\\approx20$ まで開く2段階の曲線．\n(3) 中間状態が現れず，$F=\\dfrac{(\\varepsilon_{\\rm GC}+\\varepsilon_{\\rm AU})k_BT}{4\\delta}\\approx10.9$ pN で $k=0$ から $20$ へ一気に開く．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 状態 $k$ のエネルギーは $k(\\varepsilon-2F\\delta)$ なので $Z=\\sum_{k=0}^ne^{-k\\alpha}=\\frac{1-e^{-(n+1)\\alpha}}{1-e^{-\\alpha}}$．$\\langle k\\rangle=-\\partial_\\alpha\\ln Z$ は $\\alpha=0$ で対称性より $n/2$，すなわち $F_u=\\varepsilon/(2\\delta)$．$d\\langle k\\rangle/d\\alpha=-{\\rm Var}(k)$，$\\alpha=0$ では $k$ は $0..n$ の一様分布で ${\\rm Var}=n(n+2)/12$．$d\\alpha/dF=-2\\beta\\delta$ より $d\\langle k\\rangle/dF=2\\beta\\delta\\,n(n+2)/12$．\n数値：$F_u^{\\rm GC}=3.4\\times4.1/0.9=15.5$ pN，$F_u^{\\rm AU}=1.4\\times4.1/0.9=6.4$ pN．\n\n(2) $G(k)=\\sum_{j\\le k}(\\varepsilon_j-2F\\delta)$ は，$k\\le10$ で傾き $\\varepsilon_{\\rm AU}-2\\beta F\\delta$，$k>10$ で傾き $\\varepsilon_{\\rm GC}-2\\beta F\\delta$（$k_BT$ 単位）の折れ線で，傾きが増える（下に凸）．$6.4<F<15.5$ pN では最小が $k=10$ にあり，AU 部分だけ開いた中間状態が安定．よって $F\\approx6.4$ pN で伸長が $10\\times2\\delta=9$ nm 跳び，$F\\approx15.5$ pN でさらに 9 nm 跳ぶ2段の平坦部をもつ曲線になる（数値：$F=10$ pN で $\\langle k\\rangle\\approx9.6$）．\n\n(3) 今度は傾きが $\\varepsilon_{\\rm GC}-2\\beta F\\delta$ から $\\varepsilon_{\\rm AU}-2\\beta F\\delta$ へ減る（上に凸）ので，$G(k)$ の最小は常に端点 $k=0$ か $k=20$ にあり，中間状態は安定にならない．$G(0)=G(20)$ となるのは $10(\\varepsilon_{\\rm GC}+\\varepsilon_{\\rm AU})=20\\cdot2\\beta F\\delta$，すなわち $F=\\frac{(3.4+1.4)\\times4.1}{4\\times0.45}=10.9$ pN．この力で 18 nm の全か無かの跳びが起きる（数値：10 pN で $\\langle k\\rangle\\approx0.8$，12 pN で $\\approx19.4$）．弱い塩基対がループ側にあるとき，強い根元が「蓋」になって一気に開く．実際には $k=10$ 付近の障壁のため速度論的にはヒステリシスが生じやすい．"
+   }
+  ],
+  "idea": {
+   "tex": "ジッパー模型の自由エネルギーは開いた塩基対数の折れ線で，その凸凹（配列の順序）が多段の開裂か全か無かの開裂かを決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "RNAヘアピン",
+   "ジッパー模型",
+   "力分光",
+   "配列依存性",
+   "二状態転移"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-01-024",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-105",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ミスマッチ模型の情報量とゲノム上の偽結合部位",
+  "topic": "ミスマッチ模型の情報量とゲノム上の偽結合部位",
+  "statement": {
+   "tex": "転写因子の結合エネルギーを，長さ $L$ のコンセンサス配列からのミスマッチ1個ごとに $\\varepsilon$ だけ上がる模型 $E(\\boldsymbol s)=\\varepsilon\\,d_H(\\boldsymbol s,\\boldsymbol s_{\\rm cons})$（$d_H$ はハミング距離）で表す．背景 DNA は4種の塩基が等確率で独立に並ぶとする．\n\\begin{enumerate}\n\\item 結合部位の集団が温度 $T$ のボルツマン分布 $\\propto e^{-\\beta E}$ で（背景の頻度を事前分布として）選ばれているとき，各位置でコンセンサス塩基が現れる確率 $f$ と，1位置あたりの情報量 $I_1=2+\\sum_bf_b\\log_2f_b$（ビット）を $\\beta\\varepsilon$ の関数として求めよ．$\\beta\\varepsilon=3$ で $I_1$ を数値で求めよ．\n\\item ゲノム長 $M=4.6\\times10^6$ bp（両鎖を調べる），$L=16$ とし，ミスマッチ $2$ 個以下を「結合」とみなす．ランダムなゲノム上に偶然現れる結合部位の期待数を求めよ．\n\\item ミスマッチを許さない（完全一致のみ結合）場合，偶然の結合部位の期待数が 1 未満になる最小の $L$ と，そのときの情報量 $I=2L$ ビットを $\\log_2(2M)$ と比較して述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $f=\\dfrac{1}{1+3e^{-\\beta\\varepsilon}}$，$I_1=2+f\\log_2f+(1-f)\\log_2\\dfrac{1-f}{3}$．$\\beta\\varepsilon=3$ で $I_1\\approx1.24$ ビット．\n(2) $2M\\cdot4^{-16}\\sum_{k=0}^{2}\\binom{16}{k}3^k=2M\\times1129/4^{16}\\approx2.4$ 個．\n(3) $L=12$（$2M\\cdot4^{-L}<1\\iff L>11.57$），$I=24$ ビット $>\\log_2(2M)\\approx23.1$ ビット．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 各位置は独立で，背景確率 $1/4$ にボルツマン因子を掛けると，コンセンサス塩基の重み 1，他の3種はそれぞれ $e^{-\\beta\\varepsilon}$．よって $f=1/(1+3e^{-\\beta\\varepsilon})$，他の各塩基は $f_o=e^{-\\beta\\varepsilon}/(1+3e^{-\\beta\\varepsilon})=(1-f)/3$．\n\\[ I_1=2+f\\log_2f+3f_o\\log_2f_o . \\]\n$\\beta\\varepsilon=3$：$f=1/(1+3e^{-3})=0.870$，$f_o=0.0433$．$f\\log_2f=-0.175$，$3f_o\\log_2f_o=-0.588$，$I_1=1.24$ ビット．ミスマッチを許す結合では1位置あたり2ビットより少ない情報しかもたない．\n\n(2) 長さ16の窓は両鎖で約 $2M$ 個．ある窓がコンセンサスから $k$ 個違う確率は $\\binom{L}{k}3^k4^{-L}$．$k\\le2$ の和は $1+48+120\\times9=1129$．期待数 $=9.2\\times10^6\\times1129/4.29\\times10^9=2.4$．\n\n(3) 完全一致の確率は $4^{-L}=2^{-I}$．期待数 $2M\\,2^{-I}<1\\iff I>\\log_2(2M)=\\log_2(9.2\\times10^6)=23.1$ ビット，$L>11.57$ より $L=12$（24 ビット）．つまり結合配列の情報量はゲノム中から1か所を選び出すのに必要な情報 $\\log_2(2M)$ を上回る必要がある．(2) のようにミスマッチを許すと同じ $L$ でも有効な情報量が減り，偽部位が増える．"
+   }
+  ],
+  "idea": {
+   "tex": "モチーフの情報量 $I$ は偶然一致する確率 $2^{-I}$ を与え，ゲノム中の偽部位を排除するには $I\\gtrsim\\log_2(\\text{ゲノム長})$ が必要．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "位置重み行列",
+   "情報量",
+   "転写因子",
+   "ハミング距離",
+   "ゲノム"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-01-025",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-105",
+  "level": 2,
+  "minutes": 30,
+  "theme": "みみず鎖・自由回転鎖と持続長・Kuhn長",
+  "topic": "みみず鎖・自由回転鎖と持続長・Kuhn長",
+  "statement": {
+   "tex": "半屈曲性高分子を，弧長 $s\\in[0,L]$ に沿う単位接線ベクトル $\\boldsymbol t(s)$ で表し，相関が $\\langle\\boldsymbol t(s)\\cdot\\boldsymbol t(s')\\rangle=e^{-|s-s'|/l_p}$（$l_p$：持続長）となるモデル（みみず鎖）を考える．末端間ベクトルは $\\boldsymbol R=\\int_0^L\\boldsymbol t(s)\\,ds$．\n\\begin{enumerate}\n\\item 始点の向きへの射影 $\\langle\\boldsymbol R\\cdot\\boldsymbol t(0)\\rangle$ を求め，$L\\to\\infty$ の極限を答えよ．\n\\item $\\langle R^2\\rangle$ を求めよ．$L\\gg l_p$ で，同じ全長 $L$ をもつ自由連結鎖（長さ $b_K$ の剛体棒 $N$ 本を自由につないだ鎖，$Nb_K=L$）と $\\langle R^2\\rangle$ が一致するように $b_K$ を定めよ．\n\\item 長さ $b$ の結合 $N$ 本からなり，隣り合う結合のなす角が一定値 $\\theta$ で，二面角は自由な鎖（自由回転鎖）では $\\langle\\boldsymbol b_i\\cdot\\boldsymbol b_j\\rangle=b^2\\cos^{|i-j|}\\theta$ となる．$\\langle R^2\\rangle$ を $N$ について厳密に求め，$N\\to\\infty$ の主要項を答えよ．また $\\theta\\ll1$ のとき，この鎖を (2) のみみず鎖とみなしたときの持続長 $l_p$ を $b,\\theta$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\langle\\boldsymbol R\\cdot\\boldsymbol t(0)\\rangle=l_p(1-e^{-L/l_p})\\to l_p$　(2) $\\langle R^2\\rangle=2l_pL-2l_p^2(1-e^{-L/l_p})$，$b_K=2l_p$　(3) $\\langle R^2\\rangle=Nb^2\\dfrac{1+c}{1-c}-\\dfrac{2b^2c(1-c^N)}{(1-c)^2}$（$c=\\cos\\theta$），主要項 $Nb^2\\dfrac{1+\\cos\\theta}{1-\\cos\\theta}$，$l_p\\simeq 2b/\\theta^2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\langle\\boldsymbol R\\cdot\\boldsymbol t(0)\\rangle=\\int_0^L e^{-s/l_p}ds=l_p(1-e^{-L/l_p})$．長い鎖では $l_p$ となり，持続長は「始点の向きを鎖がどれだけ覚えているか」の長さである．\n\n(2) \\[ \\langle R^2\\rangle=\\int_0^L\\!\\!\\int_0^L e^{-|s-s'|/l_p}ds\\,ds'=2\\int_0^L du\\int_0^u e^{-(u-s)/l_p}ds=2\\int_0^L l_p(1-e^{-u/l_p})du=2l_pL-2l_p^2(1-e^{-L/l_p}). \\]\n$L\\gg l_p$ で $\\langle R^2\\rangle\\simeq2l_pL$．自由連結鎖は $\\langle R^2\\rangle=Nb_K^2=Lb_K$ なので $b_K=2l_p$（Kuhn長は持続長の2倍）．逆に $L\\ll l_p$ では $\\langle R^2\\rangle\\simeq L^2$ で剛体棒．\n\n(3) $\\langle R^2\\rangle=b^2\\sum_{i,j=1}^N c^{|i-j|}=b^2\\left[N+2\\sum_{k=1}^{N-1}(N-k)c^k\\right]$．\n$\\sum_{k=1}^{N-1}(N-k)c^k=\\frac{Nc}{1-c}-\\frac{c(1-c^N)}{(1-c)^2}$ を用いて\n\\[ \\langle R^2\\rangle=Nb^2\\frac{1+c}{1-c}-\\frac{2b^2c(1-c^N)}{(1-c)^2}. \\]\n$N\\to\\infty$ で $Nb^2(1+\\cos\\theta)/(1-\\cos\\theta)$．みみず鎖と対応させるには，結合 $k$ 本離れた（弧長 $kb$）相関 $c^k=e^{-kb/l_p}$ を要求して $l_p=-b/\\ln\\cos\\theta\\simeq 2b/\\theta^2$．検算として，Kuhn長 $\\langle R^2\\rangle/(Nb)=b(1+c)/(1-c)\\simeq4b/\\theta^2=2l_p$ となり (2) と整合する．"
+   }
+  ],
+  "idea": {
+   "tex": "接線相関の指数減衰を二重積分するとKuhn長=2×持続長が出る．離散的な自由回転鎖も幾何級数で厳密に解け，小角極限でみみず鎖に一致する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "みみず鎖",
+   "持続長",
+   "Kuhn長",
+   "自由回転鎖",
+   "DNA",
+   "高分子統計"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false
@@ -723,6 +1089,529 @@
   }
  },
  {
+  "id": "BP-01-026",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-105",
+  "level": 3,
+  "minutes": 30,
+  "theme": "縮退とタンパク質結合を含むジッパー融解",
+  "topic": "縮退とタンパク質結合を含むジッパー融解",
+  "statement": {
+   "tex": "DNA の二重鎖を $N$ 個の塩基対からなるジッパーとみなす．塩基対は一端から順にしか開けず（$k$ 番目は $1,\\dots,k-1$ 番目がすべて開いているときだけ開ける），開いた塩基対1個はエネルギー $\\varepsilon>0$ を持ち，$G$ 通りの立体配置をとれる．さらに開いた塩基対にはタンパク質が高々1個結合でき，結合の統計的重み（濃度に比例する定数）を $q$ とする．閉じた塩基対には結合しない．温度 $T$，$x\\equiv G(1+q)e^{-\\varepsilon/k_BT}$ とする．\n\\begin{enumerate}\n\\item 分配関数 $Z$ と開いた塩基対の平均数 $\\langle n\\rangle$ を $x,N$ で表せ．\n\\item $N\\gg1$ で $\\langle n\\rangle/N$ が $x=1$ を境にほぼ0から1へ急変することを示し，融解温度 $T_m$ を求めよ．また $x=1$ での $\\langle n\\rangle$ と $d\\langle n\\rangle/d\\ln x$ を求め，転移幅が $N$ とともにどう狭くなるか述べよ．\n\\item 結合タンパク質の平均数 $\\langle N_p\\rangle$ を $\\langle n\\rangle$ で表し，タンパク質の存在で $T_m$ が上がるか下がるか答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $Z=\\frac{1-x^{N+1}}{1-x}$，$\\langle n\\rangle=\\frac{x}{1-x}-\\frac{(N+1)x^{N+1}}{1-x^{N+1}}$．　(2) $T_m=\\varepsilon/[k_B\\ln(G(1+q))]$，$\\langle n\\rangle=N/2$，$d\\langle n\\rangle/d\\ln x=N(N+2)/12$；相対幅 $\\propto1/N$．　(3) $\\langle N_p\\rangle=\\frac{q}{1+q}\\langle n\\rangle$，$T_m$ は下がる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 開いている数 $n$ だけで状態が決まり，その重みは $(Ge^{-\\beta\\varepsilon})^n(1+q)^n=x^n$．\n\\[ Z=\\sum_{n=0}^N x^n=\\frac{1-x^{N+1}}{1-x},\\quad \\langle n\\rangle=x\\frac{\\partial\\ln Z}{\\partial x}=\\frac{x}{1-x}-\\frac{(N+1)x^{N+1}}{1-x^{N+1}}. \\]\n(2) $x<1$ では $N\\to\\infty$ で $\\langle n\\rangle\\to x/(1-x)=O(1)$，すなわち $\\langle n\\rangle/N\\to0$．$x>1$ では $\\langle n\\rangle\\simeq N-1/(x-1)$ で $\\langle n\\rangle/N\\to1$．境は $x=1$：\n\\[ T_m=\\frac{\\varepsilon}{k_B\\ln[G(1+q)]}\\quad(G(1+q)>1). \\]\n$x=1$ では全ての $n$ が等重みなので $\\langle n\\rangle=N/2$，$d\\langle n\\rangle/d\\ln x=\\mathrm{Var}(n)=\\frac{(N+1)^2-1}{12}=\\frac{N(N+2)}{12}$．$d\\ln x/dT=\\varepsilon/k_BT^2$ なので $d(\\langle n\\rangle/N)/dT\\simeq N\\varepsilon/(12k_BT_m^2)$，転移の温度幅は $\\Delta T\\sim12k_BT_m^2/(N\\varepsilon)\\propto1/N$ で，$N\\to\\infty$ で鋭い転移になる（1次元でも長距離の順序制約により転移が生じる）．\n(3) 開いた各塩基対は独立に確率 $q/(1+q)$ で結合しているので $\\langle N_p\\rangle=\\frac{q}{1+q}\\langle n\\rangle$．$\\ln[G(1+q)]$ が増えるので $T_m$ は下がる．開いた状態だけに結合するタンパク質は開状態のエントロピーを増やし融解を促進する．"
+   }
+  ],
+  "idea": {
+   "tex": "順序制約付きの開裂（Kittelジッパー）では縮退と結合が実効フガシティxを作り，x=1で幅1/Nの鋭い融解が起きる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ジッパー模型",
+   "DNA融解",
+   "分配関数",
+   "転移幅",
+   "タンパク質結合"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-01-027",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-105",
+  "level": 3,
+  "minutes": 25,
+  "theme": "高分子電解質のFlory理論と遮蔽",
+  "topic": "高分子電解質のFlory理論と遮蔽",
+  "statement": {
+   "tex": "モノマー数 $N$，ボンド長 $a$ の柔軟な高分子の各モノマーが平均 $f$ 個（$0<f\\le 1$）の素電荷をもつ．溶媒中の Bjerrum 長を $\\ell_B$ とする．高分子の広がりを半径 $R$ の一様帯電球で近似し，自由エネルギー（$k_BT$ 単位）を\n\\[ \\frac{F(R)}{k_BT}=\\frac{3R^2}{2Na^2}+E_{\\rm el}(R) \\]\nとする Flory 型の評価を行う（第1項はエントロピー的弾性）．全電荷は $Q=fN$（素電荷単位）である．\n\\begin{enumerate}\n\\item 塩を含まない溶媒では $E_{\\rm el}=\\dfrac{3}{5}\\dfrac{\\ell_B Q^2}{R}$ である．最適な $R$ を求め，$R\\propto N^{\\nu}$ の指数 $\\nu$ を答えよ．また，この結果が完全伸長長 $Na$ を超えないための $f$ の条件を示せ．\n\\item 遮蔽長 $\\lambda$ の塩溶液中で，電荷間の相互作用が $k_BT\\,\\ell_B e^{-r/\\lambda}/r$ に置き換わり，$\\lambda\\ll R$ とする．一様帯電球の静電エネルギーが $E_{\\rm el}\\simeq \\dfrac{3}{2}\\dfrac{\\ell_B\\lambda^2Q^2}{R^3}$ となることを示し，これがモノマーあたりの有効排除体積 $v_{\\rm eff}$ をもつ中性高分子と等価であることを説明して $v_{\\rm eff}$ を求めよ．さらに最適な $R$ と指数 $\\nu$ を求めよ．\n\\item (1) と (2) の結果がつながる鎖長 $N^*$（遮蔽なしの $R$ が $\\lambda$ に等しくなる $N$）を求め，鎖長を増やしたときの $\\nu$ の変化を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R=\\left(\\dfrac{\\ell_B f^2a^2}{5}\\right)^{1/3}N$，$\\nu=1$．条件 $f<\\sqrt{5a/\\ell_B}$．\n(2) $v_{\\rm eff}=4\\pi\\ell_B\\lambda^2f^2$，$R=\\left(\\dfrac{3}{2}\\ell_B\\lambda^2f^2a^2\\right)^{1/5}N^{3/5}$，$\\nu=3/5$．\n(3) $N^*=\\lambda\\left(\\dfrac{5}{\\ell_B f^2a^2}\\right)^{1/3}$．$N\\ll N^*$ では $\\nu=1$（棒状），$N\\gg N^*$ では $\\nu=3/5$（自己回避鎖）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $F/k_BT=\\dfrac{3R^2}{2Na^2}+\\dfrac{3\\ell_Bf^2N^2}{5R}$ を $R$ で微分して 0 とおくと\n\\[ \\frac{3R}{Na^2}=\\frac{3\\ell_Bf^2N^2}{5R^2}\\ \\Rightarrow\\ R^3=\\frac{\\ell_Bf^2a^2}{5}N^3 . \\]\nよって $R=(\\ell_Bf^2a^2/5)^{1/3}N$，$\\nu=1$ で，鎖は棒のように伸びる．$R<Na$ を要求すると $\\ell_Bf^2/(5a)<1$，すなわち $f<\\sqrt{5a/\\ell_B}$．\n\n(2) 電荷密度 $\\rho=Q/V$（$V=4\\pi R^3/3$）が一様で $\\lambda\\ll R$ なら，各点のまわり $\\lambda$ 程度の範囲の電荷とだけ相互作用するので\n\\[ E_{\\rm el}=\\frac12\\int\\!\\!\\int\\rho^2\\ell_B\\frac{e^{-|\\boldsymbol r-\\boldsymbol r'|/\\lambda}}{|\\boldsymbol r-\\boldsymbol r'|}\\simeq\\frac12\\rho^2V\\int d^3r\\,\\ell_B\\frac{e^{-r/\\lambda}}{r}=\\frac12\\rho^2V\\cdot4\\pi\\ell_B\\lambda^2 . \\]\n$\\rho=Q/V$ を代入すると $E_{\\rm el}=2\\pi\\ell_B\\lambda^2Q^2/V=\\dfrac32\\dfrac{\\ell_B\\lambda^2Q^2}{R^3}$．\nこれは $\\dfrac12\\dfrac{N^2}{V}v_{\\rm eff}$ と書け，$v_{\\rm eff}=4\\pi\\ell_B\\lambda^2f^2$ の排除体積をもつ中性鎖の Flory 自由エネルギーと同形である．\n$\\partial F/\\partial R=0$ より $\\dfrac{3R}{Na^2}=\\dfrac92\\dfrac{\\ell_B\\lambda^2f^2N^2}{R^4}$，すなわち\n\\[ R^5=\\frac32\\ell_B\\lambda^2f^2a^2N^3,\\qquad \\nu=\\frac35 . \\]\n\n(3) (2) は $R\\gg\\lambda$ を仮定している．短い鎖で $R\\ll\\lambda$ なら遮蔽は効かず (1) が成り立つ．$(\\ell_Bf^2a^2/5)^{1/3}N^*=\\lambda$ から $N^*=\\lambda(5/(\\ell_Bf^2a^2))^{1/3}$．鎖長が $N^*$ を超えると，大きさ $\\lambda$ 程度の棒状の部分（静電ブロブ）が自己回避鎖としてつながった構造に移り，見かけの指数は $1$ から $3/5$ へ下がる．"
+   }
+  ],
+  "idea": {
+   "tex": "長距離クーロン力は棒状の伸長（ν=1）を生むが，遮蔽されると短距離の有効排除体積 $4\\pi\\ell_B\\lambda^2f^2$ になり，自己回避鎖の普遍指数 3/5 に戻る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Flory理論",
+   "高分子電解質",
+   "Debye遮蔽",
+   "排除体積",
+   "スケーリング"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-01-028",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-105",
+  "level": 3,
+  "minutes": 30,
+  "theme": "マニング凝縮と対イオン分布のモーメント",
+  "topic": "マニング凝縮と対イオン分布のモーメント",
+  "statement": {
+   "tex": "半径 $a$ の無限に長い棒状高分子が，長さ $b$ ごとに素電荷 $-e$ をもつ．これを半径 $R$，長さ $h$ の同軸円筒容器に入れ，価数 $z$ の対イオン $N$ 個を加える（対イオン同士の相互作用は無視）．棒の中心軸からの距離を $r$ とすると，対イオン1個のポテンシャルエネルギーは\n\\[ \\frac{U(r)}{k_BT}=2\\zeta\\ln\\frac{r}{a},\\qquad \\zeta=\\frac{z\\ell_B}{b} \\]\nである（$\\ell_B$ は Bjerrum 長）．\n\\begin{enumerate}\n\\item 対イオンの動径分布 $p(r)$（$a\\le r\\le R$ で規格化）を求めよ．$\\zeta>1$ のとき $R\\to\\infty$ の極限で，半径 $r$ の内側に見いだされる対イオンの割合 $\\Phi(r)$ を求めよ．\n\\item $R\\gg a$ における平均距離 $\\langle r\\rangle$ の振る舞いを，(i) $\\zeta<1$，(ii) $1<\\zeta<3/2$，(iii) $\\zeta>3/2$ に分けて求めよ．(ii) で何が起きているか説明せよ．\n\\item 容器の壁が受ける圧力 $P$ と理想気体の圧力 $P_{\\rm id}=Nk_BT/(\\pi R^2h)$ の比（浸透係数）$\\phi=P/P_{\\rm id}$ を求め，$R\\gg a$ で $\\zeta<1$ と $\\zeta>1$ の場合の極限形を示せ．さらに，$b=1.7$ Å，$\\ell_B=7$ Å の二本鎖 DNA に3価の対イオンを加えた場合，凝縮した対イオンが $\\zeta$ をちょうど 1 に下げるとして，DNA の電荷のうち中和される割合を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p(r)=\\dfrac{2(1-\\zeta)\\,r^{1-2\\zeta}}{R^{2-2\\zeta}-a^{2-2\\zeta}}$．$\\zeta>1,\\ R\\to\\infty$ で $\\Phi(r)=1-(a/r)^{2(\\zeta-1)}$．\n(2) (i) $\\langle r\\rangle\\simeq\\dfrac{2-2\\zeta}{3-2\\zeta}R$，(ii) $\\langle r\\rangle\\simeq\\dfrac{2(\\zeta-1)}{3-2\\zeta}a^{2\\zeta-2}R^{3-2\\zeta}\\to\\infty$，(iii) $\\langle r\\rangle\\to\\dfrac{2(\\zeta-1)}{2\\zeta-3}a$．\n(3) $\\phi=\\dfrac{(1-\\zeta)R^{2-2\\zeta}}{R^{2-2\\zeta}-a^{2-2\\zeta}}$；$\\zeta<1$ で $\\phi\\to1-\\zeta$，$\\zeta>1$ で $\\phi\\simeq(\\zeta-1)(a/R)^{2(\\zeta-1)}\\to0$．中和率 $1-b/(z\\ell_B)\\approx0.92$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) Boltzmann 因子は $e^{-U/k_BT}=(r/a)^{-2\\zeta}$，円筒の面積要素 $2\\pi r\\,dr$ を含めて $p(r)\\propto r^{1-2\\zeta}$．\n\\[ \\int_a^R r^{1-2\\zeta}dr=\\frac{R^{2-2\\zeta}-a^{2-2\\zeta}}{2-2\\zeta} \\]\nで割れば与式．$\\zeta>1$ では $R^{2-2\\zeta}\\to0$ なので $p(r)=2(\\zeta-1)a^{2\\zeta-2}r^{1-2\\zeta}$ となり規格化可能（対イオンは棒に束縛される）．\n\\[ \\Phi(r)=\\int_a^r p\\,dr'=1-(a/r)^{2(\\zeta-1)} . \\]\n\n(2) $\\langle r\\rangle=\\dfrac{\\int_a^R r^{2-2\\zeta}dr}{\\int_a^R r^{1-2\\zeta}dr}=\\dfrac{2-2\\zeta}{3-2\\zeta}\\cdot\\dfrac{R^{3-2\\zeta}-a^{3-2\\zeta}}{R^{2-2\\zeta}-a^{2-2\\zeta}}$．\n(i) $\\zeta<1$：分子分母とも $R$ の項が支配し $\\langle r\\rangle\\simeq\\frac{2-2\\zeta}{3-2\\zeta}R$．対イオンは容器全体に広がる．\n(ii) $1<\\zeta<3/2$：分母は $-a^{2-2\\zeta}$，分子は $R^{3-2\\zeta}$ が支配し\n$\\langle r\\rangle\\simeq\\frac{2(\\zeta-1)}{3-2\\zeta}a^{2\\zeta-2}R^{3-2\\zeta}$．分布は規格化可能（束縛状態）なのに，裾 $p\\propto r^{1-2\\zeta}$ が重く 1次モーメントが発散する．つまり「凝縮」していても平均位置は容器サイズとともに発散し，$\\langle r\\rangle$ だけでは凝縮を判定できない．\n(iii) $\\zeta>3/2$：分子も $a$ の項が支配し $\\langle r\\rangle\\to\\frac{2(\\zeta-1)}{2\\zeta-3}a$．（$\\zeta=3/2$ では $\\langle r\\rangle\\simeq a\\ln(R/a)$．）\n\n(3) $Z\\propto\\left[2\\pi h\\dfrac{R^{2-2\\zeta}-a^{2-2\\zeta}}{2-2\\zeta}\\right]^N$．$h$ を固定して $V=\\pi R^2h$ を変えると\n\\[ P=k_BT\\frac{\\partial\\ln Z}{\\partial V}=\\frac{k_BT}{2\\pi Rh}\\frac{\\partial\\ln Z}{\\partial R}=\\frac{Nk_BT}{\\pi R^2h}\\cdot\\frac{(1-\\zeta)R^{2-2\\zeta}}{R^{2-2\\zeta}-a^{2-2\\zeta}} . \\]\n$\\zeta<1$ では $\\phi\\to1-\\zeta$（棒の電場が対イオンを引き戻す分だけ圧力が下がる），$\\zeta>1$ では $\\phi=\\frac{(\\zeta-1)R^{2-2\\zeta}}{a^{2-2\\zeta}-R^{2-2\\zeta}}\\simeq(\\zeta-1)(a/R)^{2(\\zeta-1)}\\to0$．\nDNA では $\\zeta=3\\times7/1.7\\approx12.4$．凝縮対イオンが有効線電荷を $\\zeta_{\\rm eff}=1$ まで下げると，残る電荷の割合は $1/\\zeta=b/(z\\ell_B)$，中和率は $1-1.7/21\\approx0.92$．"
+   }
+  ],
+  "idea": {
+   "tex": "対数ポテンシャル中の対イオン分布はべき乗で，ζ=1 で規格化可能性が変わる（マニング凝縮）が，1次モーメントはさらに ζ=3/2 まで発散し，圧力は ζ>1 で消える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "マニング凝縮",
+   "対イオン",
+   "Poisson-Boltzmann",
+   "浸透係数",
+   "DNA"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-01-029",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-105",
+  "level": 3,
+  "minutes": 30,
+  "theme": "静電持続長（OSF）と塩濃度",
+  "topic": "静電持続長（OSF）と塩濃度",
+  "statement": {
+   "tex": "線状高分子に沿って間隔 $b$ で素電荷が並び，任意の2電荷は距離 $d$ で $V(d)=k_BT\\,\\ell_B\\,e^{-d/\\lambda}/d$ の相互作用をする．この高分子を半径 $R$ の円に曲げると，弧長 $s$ だけ離れた2電荷の距離が弦の長さに変わり，静電エネルギーが増える．単位長さあたりの増加を $\\kappa_e/(2R^2)$ と書いて静電的曲げ剛性 $\\kappa_e$ を定義する．\n\\begin{enumerate}\n\\item $R\\gg\\lambda\\gg b$ として，和を積分に置き換えて\n\\[ \\kappa_e=\\frac{1}{12b^2}\\int_0^\\infty\\left(-\\frac{dV}{ds}\\right)s^3\\,ds=\\frac{\\ell_B\\lambda^2}{4b^2}k_BT \\]\nを導け．\n\\item 二本鎖 DNA（$b=0.17$ nm，$\\ell_B=0.7$ nm，$\\lambda=1$ nm）について静電持続長 $\\ell_e=\\kappa_e/k_BT$ を求めよ．次に，対イオン凝縮によって有効電荷間隔が $b\\to\\ell_B$ に繰り込まれるとして $\\ell_e$ を再評価せよ．\n\\item (2) の繰り込み後の式で，$\\ell_e$ が裸の持続長 50 nm と等しくなる遮蔽長 $\\lambda$ と，それに対応する 1:1 塩の濃度を求めよ．ただし $\\lambda=0.304/\\sqrt{c}$ nm（$c$ はモル濃度 M）とする．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．\n(2) 裸の値 $\\ell_e\\approx6.1$ nm，繰り込み後 $\\ell_e=\\lambda^2/(4\\ell_B)\\approx0.36$ nm．\n(3) $\\lambda=\\sqrt{4\\ell_B\\times50\\ {\\rm nm}}\\approx11.8$ nm，$c\\approx6.6\\times10^{-4}$ M（約 0.7 mM）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 弧長 $s$ の2点間の弦は $d=2R\\sin\\frac{s}{2R}\\simeq s-\\frac{s^3}{24R^2}$，すなわち $\\delta d=-s^3/(24R^2)$．対エネルギーの変化は $\\delta V=V'(s)\\delta d=-V'(s)s^3/(24R^2)>0$．単位長さあたりには，ある電荷から見て片側の電荷（$s=mb$，$m\\ge1$）について和をとり，電荷密度 $1/b$ を掛ける：\n\\[ \\frac{\\Delta E}{L}=\\frac1b\\sum_{m\\ge1}\\frac{-V'(mb)(mb)^3}{24R^2}\\simeq\\frac{1}{24R^2b^2}\\int_0^\\infty(-V')s^3ds\\equiv\\frac{\\kappa_e}{2R^2} . \\]\nよって $\\kappa_e=\\frac{1}{12b^2}\\int_0^\\infty(-V')s^3ds$．$-V'=k_BT\\ell_Be^{-s/\\lambda}\\left(\\frac1{s^2}+\\frac1{s\\lambda}\\right)$ より\n\\[ \\int_0^\\infty\\left(s+\\frac{s^2}{\\lambda}\\right)e^{-s/\\lambda}ds=\\lambda^2+2\\lambda^2=3\\lambda^2,\\qquad \\kappa_e=\\frac{\\ell_B\\lambda^2}{4b^2}k_BT . \\]\n（積分は $s\\sim\\lambda$ が支配するので $\\lambda\\gg b$ なら和を積分に置き換えてよい．）\n\n(2) $\\ell_e=0.7\\times1/(4\\times0.0289)=6.1$ nm．凝縮により $\\ell_B/b\\to1$（有効電荷間隔 $\\ell_B$）とすると $\\ell_e=\\ell_B\\lambda^2/(4\\ell_B^2)=\\lambda^2/(4\\ell_B)=1/2.8=0.36$ nm．生理的塩濃度では DNA の持続長 50 nm への静電寄与は小さい．\n\n(3) $\\lambda^2/(4\\ell_B)=50$ nm より $\\lambda=\\sqrt{200\\times0.7}=11.8$ nm．$c=(0.304/11.8)^2=6.6\\times10^{-4}$ M．すなわち 1 mM 以下の低塩濃度で初めて静電寄与が裸の剛性と同程度になる．"
+   }
+  ],
+  "idea": {
+   "tex": "曲げによる弦の短縮 $s^3/24R^2$ を対ポテンシャルの勾配と組み合わせると OSF 持続長 $\\ell_B\\lambda^2/4b^2$ が出る．対イオン凝縮で電荷が繰り込まれると寄与は激減する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "OSF持続長",
+   "静電的曲げ剛性",
+   "Debye-Hückel",
+   "対イオン凝縮",
+   "DNA"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-01-030",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-105",
+  "level": 3,
+  "minutes": 25,
+  "theme": "帯電ヘテロポリマーの凍結温度",
+  "topic": "帯電ヘテロポリマーの凍結温度",
+  "statement": {
+   "tex": "$N$ 個のモノマーからなるヘテロポリマーのコンパクトな状態が $g^N$ 通りあり，各状態のエネルギーが平均 0，分散\n\\[ \\sigma^2=u^2N+c\\frac{Q^2}{R} \\]\nのガウス分布から独立に選ばれるとする（第1項は接触エネルギー，第2項は全電荷 $Q$ のクーロンエネルギーのばらつきの粗い評価，$c$ は定数）．コンパクトな球状なので $R=r_0N^{1/3}$ とする．$k_B=1$．\n\\begin{enumerate}\n\\item エントロピーが 0 になるエネルギー $E_c$ と凍結温度 $T_c$ を $\\sigma,N,g$ で表せ．\n\\item 各モノマーの電荷が独立に平均 $\\bar q$，分散 $q_r^2$ の分布から選ばれる（$\\langle Q^2\\rangle=N^2\\bar q^2+Nq_r^2$）．$T_\\infty\\equiv u/\\sqrt{2\\ln g}$ を用いて $T_c(N)/T_\\infty$ を表し，$\\bar q=0$ と $\\bar q\\neq0$ で大きな $N$ の振る舞いがどう異なるか述べよ．クーロン項が接触項を上回り始める鎖長 $N_\\times$ を求めよ．\n\\item $u=1$，$c=1$，$r_0=1$，$g=1.85$，$\\bar q=0.05$，$q_r=0.3$ のとき，$T_\\infty$，$N_\\times$，$N=10^4$ での $T_c$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_c=-\\sigma\\sqrt{2N\\ln g}$，$T_c=\\sigma/\\sqrt{2N\\ln g}$．\n(2) $\\dfrac{T_c}{T_\\infty}=\\sqrt{1+\\dfrac{c}{u^2r_0}\\left(\\bar q^2N^{2/3}+q_r^2N^{-1/3}\\right)}$．$\\bar q=0$ なら $N\\to\\infty$ で 1 に近づく（クーロン項は無関係），$\\bar q\\ne0$ なら $T_c\\propto N^{1/3}$ で発散．$N_\\times=\\left(\\dfrac{u^2r_0}{c\\bar q^2}\\right)^{3/2}$．\n(3) $T_\\infty\\approx0.90$，$N_\\times=8.0\\times10^3$，$T_c(10^4)\\approx1.33$（$T_c/T_\\infty\\approx1.47$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) エネルギー $E$ の状態数は $g^Np(E)$ より $S(E)=N\\ln g-\\dfrac{E^2}{2\\sigma^2}$（定数項略）．$S(E_c)=0$ より $E_c=-\\sigma\\sqrt{2N\\ln g}$．$T_c^{-1}=dS/dE|_{E_c}=-E_c/\\sigma^2$ より $T_c=\\sigma/\\sqrt{2N\\ln g}$．\n\n(2) $\\sigma^2=u^2N+\\dfrac{c(N^2\\bar q^2+Nq_r^2)}{r_0N^{1/3}}=u^2N\\left[1+\\dfrac{c}{u^2r_0}(\\bar q^2N^{2/3}+q_r^2N^{-1/3})\\right]$．\n$T_c=\\sqrt{\\sigma^2/(2N\\ln g)}$ に代入して与式．$\\bar q=0$（中性ランダム，ポリアンフォライト型）では補正が $N^{-1/3}$ で消え，$T_c$ は $N$ に依存しない極限をもつ．$\\bar q\\neq0$ では $\\bar q^2N^{2/3}$ が支配し $T_c\\propto N^{1/3}$ と増え続ける（実際にはこのような球は不安定で膨潤するはず）．$c\\bar q^2N^{2/3}/r_0=u^2$ より $N_\\times=(u^2r_0/(c\\bar q^2))^{3/2}$．\n\n(3) $\\ln1.85=0.615$，$T_\\infty=1/\\sqrt{1.230}=0.902$．$N_\\times=(1/0.0025)^{3/2}=400^{3/2}=8000$．$N=10^4$：$N^{2/3}=464.2$，$N^{-1/3}=0.0464$，括弧内 $=1+0.0025\\times464.2+0.09\\times0.0464=2.165$，$T_c/T_\\infty=1.471$，$T_c=1.33$．"
+   }
+  ],
+  "idea": {
+   "tex": "中性ランダム電荷ならクーロン項は $N^{-1/3}$ で無関係になるが，わずかな平均電荷 $\\bar q$ でも $N^{2/3}$ で効き，凍結温度は鎖長とともに発散する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) $E_c$：-σ sqrt(2N log(g)) ; $T_c$：σ/sqrt(2N log(g))\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ランダムエネルギーモデル",
+   "凍結温度",
+   "ポリアンフォライト",
+   "クーロン相互作用"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-01-031",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-105",
+  "level": 3,
+  "minutes": 25,
+  "theme": "力–伸長曲線の線形応答と Pincus 則",
+  "topic": "力–伸長曲線の線形応答と Pincus 則",
+  "statement": {
+   "tex": "高分子の両端に力 $\\boldsymbol F$ を加えると，エネルギーに $-\\boldsymbol F\\cdot\\boldsymbol R$（$\\boldsymbol R$ は端間ベクトル）が加わる．$\\beta=1/k_BT$ とする．\n\\begin{enumerate}\n\\item 長さ $a$ の剛体リンク $N$ 本が自由に回転できる自由連結鎖（3次元）について，力方向の平均伸長 $\\langle x\\rangle$ を厳密に求めよ．小さな力での展開の1次と3次の項，大きな力での漸近形を求めよ．\n\\item 一般の（相互作用を含む）高分子を $d$ 次元で考える．力のない状態が等方的であることだけを用いて，$\\langle x\\rangle=\\dfrac{\\beta\\langle R^2\\rangle_0}{d}F+O(F^3)$ を示せ．(1) の1次の項と整合することを確かめよ．\n\\item 自己回避鎖で $\\langle R^2\\rangle_0^{1/2}\\simeq aN^{\\nu}$ とする．スケーリング形 $\\langle x\\rangle=\\langle R^2\\rangle_0^{1/2}\\Phi(\\beta F\\langle R^2\\rangle_0^{1/2})$ と，強い力では $\\langle x\\rangle\\propto N$ となることから，$\\langle x\\rangle\\propto F^{\\gamma}$ の指数 $\\gamma$ を求めよ．Flory 指数 $\\nu=3/(d+2)$ を用いて $d=2,3,4$ の $\\gamma$ を求め，$d=4$ の結果の意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\langle x\\rangle=Na\\,\\mathcal L(\\beta Fa)$，$\\mathcal L(y)=\\coth y-1/y$．小さい力：$\\langle x\\rangle=Na\\left(\\dfrac{\\beta Fa}{3}-\\dfrac{(\\beta Fa)^3}{45}+\\cdots\\right)$．大きい力：$\\langle x\\rangle\\simeq Na\\left(1-\\dfrac{k_BT}{Fa}\\right)$．\n(2) 証明（解説参照）．$\\langle R^2\\rangle_0=Na^2$，$d=3$ で一致．\n(3) $\\gamma=\\dfrac{1-\\nu}{\\nu}$．$\\nu=3/(d+2)$ で $\\gamma=(d-1)/3$：$d=2$ で $1/3$，$d=3$ で $2/3$，$d=4$ で $1$（理想鎖と同じ線形応答，上部臨界次元）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) リンクは独立なので1本ごとに $z_1=\\int d\\Omega\\,e^{\\beta Fa\\cos\\theta}=4\\pi\\sinh(y)/y$（$y=\\beta Fa$）．$\\langle a\\cos\\theta\\rangle=a\\,d\\ln z_1/dy=a(\\coth y-1/y)$．$N$ 倍して $\\langle x\\rangle=Na\\mathcal L(y)$．\n$\\coth y=1/y+y/3-y^3/45+\\cdots$ より $\\mathcal L(y)=y/3-y^3/45+O(y^5)$．$y\\gg1$ で $\\coth y\\to1$ なので $\\mathcal L\\simeq1-1/y$．\n\n(2) $\\langle x\\rangle=\\dfrac{\\langle x\\,e^{\\beta Fx}\\rangle_0}{\\langle e^{\\beta Fx}\\rangle_0}$．$F$ で展開すると $\\langle x\\rangle_0=0$（等方性）なので $\\langle x\\rangle=\\beta F\\langle x^2\\rangle_0+O(F^3)$（偶数次は奇関数の平均として消える）．等方性から $\\langle x^2\\rangle_0=\\langle R^2\\rangle_0/d$．FJC では $\\langle R^2\\rangle_0=Na^2$，$d=3$ で $\\beta FNa^2/3$ となり (1) の1次項と一致．\n\n(3) 強い力で $\\langle x\\rangle\\propto N$ となるには $\\Phi(u)\\propto u^{\\gamma}$ として $N^{\\nu}(N^{\\nu})^{\\gamma}\\propto N$，すなわち $\\nu(1+\\gamma)=1$，$\\gamma=(1-\\nu)/\\nu$．このとき $\\langle x\\rangle\\simeq Na(\\beta Fa)^{(1-\\nu)/\\nu}$（張力ブロブ $\\xi=k_BT/F$ 内は自己回避鎖，ブロブが力方向に並ぶ描像）．$\\nu=3/(d+2)$ で $\\gamma=(d+2)/3-1=(d-1)/3$．$d=3$ では $2/3$（$\\nu=0.588$ なら 0.70）．$d=4$ では $\\nu=1/2$ で $\\gamma=1$，排除体積が無関係になる上部臨界次元で理想鎖の線形バネに戻る．"
+   }
+  ],
+  "idea": {
+   "tex": "線形応答は端間距離の揺らぎだけで決まり，非線形領域の指数は「強い力では N に比例」という条件から $(1-\\nu)/\\nu$ と決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "力-伸長曲線",
+   "自由連結鎖",
+   "Langevin関数",
+   "線形応答",
+   "Pincus則",
+   "スケーリング"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-01-032",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-105",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ホッピングを含む促進拡散の最適探索",
+  "topic": "ホッピングを含む促進拡散の最適探索",
+  "statement": {
+   "tex": "転写因子（直径 10 nm）が長さ $M$ bp のゲノム上の唯一の標的を探す．探索は，細胞質中の3次元拡散（平均時間 $\\tau_3$ でゲノム上のランダムな位置に再結合）と，DNA 上の1次元スライディング（拡散係数 $D_1$）の繰り返しで行われる．1回の結合の滞在時間は平均 $\\tau_1$ の指数分布である．さらに解離のたびに，確率 $p$ で解離した位置そのものに直ちに再結合し（ホップ，所要時間は無視），確率 $1-p$ で3次元拡散に出るとする．\n\\begin{enumerate}\n\\item 細胞質の粘性率を $0.1$ g s$^{-1}$cm$^{-1}$ として，Stokes–Einstein の関係から3次元拡散係数 $D_3$ を $\\mu$m$^2$/s で求めよ（$k_BT=4.1\\times10^{-21}$ J）．\n\\item 1回の3次元拡散から次の3次元拡散までの間に DNA 上で過ごす時間の分布を求め，探索時間を $t\\simeq\\dfrac{M}{\\ell_{\\rm eff}}(\\text{1周期の時間})$，$\\ell_{\\rm eff}$ はその間に走査する長さ（$\\sqrt{D_1\\times\\text{滞在時間}}$ 程度）として見積もれ．$\\tau_1$ について最小化し，最適探索時間が $p$ によらないことを示せ．\n\\item $D_1=1\\ \\mu$m$^2$/s，$\\tau_3=5$ ms，$M=4.6\\times10^6$ bp，$p=0.9$ とする（1 bp $=0.34$ nm）．最適探索時間，最適な $\\tau_1$ を求めよ．非特異的結合の滞在時間が $\\tau_1\\propto e^{\\beta E_{\\rm ns}}$（$E_{\\rm ns}$ は結合の深さ）に従うとして，$p=0$ の場合と比べて最適な $E_{\\rm ns}$ がどれだけ変わるか答えよ．また純粋な3次元探索の時間と比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $D_3=\\dfrac{k_BT}{6\\pi\\eta a}\\approx4.4\\ \\mu$m$^2$/s．\n(2) 平均 $n\\tau_1$（$n=1/(1-p)$）の指数分布．$t\\simeq\\dfrac{M(n\\tau_1+\\tau_3)}{\\sqrt{D_1n\\tau_1}}$，最適 $n\\tau_1=\\tau_3$，$t_{\\rm opt}=2M\\sqrt{\\tau_3/D_1}$（$p$ によらない）．\n(3) $t_{\\rm opt}\\approx2.2\\times10^2$ s，$\\tau_1=0.5$ ms，$E_{\\rm ns}$ は $k_BT\\ln10\\approx2.3k_BT$ だけ浅くなる．純3次元探索 $M\\tau_3\\approx2.3\\times10^4$ s の約 1/100．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\eta=0.1$ g s$^{-1}$cm$^{-1}=0.01$ Pa s，$a=5$ nm．$D_3=\\frac{4.1\\times10^{-21}}{6\\pi\\times0.01\\times5\\times10^{-9}}=4.4\\times10^{-12}$ m$^2$/s $=4.4\\ \\mu$m$^2$/s．\n\n(2) ホップは同じ位置への即時再結合なので，1次元の軌跡は途切れずに続き，その間の DNA 上の総時間は「幾何分布の個数（平均 $n=1/(1-p)$）の独立な指数分布の和」である．指数分布の幾何和は再び指数分布で，平均 $n\\tau_1$．したがって，ホップ付きの探索は滞在時間 $n\\tau_1$ のホップなし探索と厳密に等価である．\n1周期の時間は $n\\tau_1+\\tau_3$，走査長は $\\ell_{\\rm eff}\\simeq\\sqrt{D_1n\\tau_1}$，必要な周期数は $M/\\ell_{\\rm eff}$ なので\n\\[ t(\\tau_1)\\simeq\\frac{M(n\\tau_1+\\tau_3)}{\\sqrt{D_1n\\tau_1}} . \\]\n$T\\equiv n\\tau_1$ の関数 $\\frac{M}{\\sqrt{D_1}}(T^{1/2}+\\tau_3T^{-1/2})$ は $T=\\tau_3$ で最小で $t_{\\rm opt}=2M\\sqrt{\\tau_3/D_1}$．$p$ は最適な $\\tau_1=\\tau_3(1-p)$ を変えるだけで，最短時間そのものは変わらない．\n\n(3) $D_1=1\\ \\mu$m$^2$/s $=(1000/0.34)^2=8.65\\times10^6$ bp$^2$/s．$t_{\\rm opt}=2\\times4.6\\times10^6\\sqrt{5\\times10^{-3}/8.65\\times10^6}=2.2\\times10^2$ s．$n=10$ なので $\\tau_1=0.5$ ms（1回のスライドで約 $\\sqrt{D_1\\tau_1}\\approx66$ bp，ホップでつながった一続きで約 210 bp を走査）．$p=0$ なら最適 $\\tau_1=5$ ms なので，$\\tau_1$ は 1/10，$E_{\\rm ns}$ は $k_BT\\ln10=2.3k_BT$ だけ浅くてよい．純3次元探索 $M\\tau_3=2.3\\times10^4$ s と比べ約 100 倍速い．（数値係数はオーダー評価である．）"
+   }
+  ],
+  "idea": {
+   "tex": "同じ場所への即時再結合（ホップ）は指数分布の幾何和として単に滞在時間を伸ばすだけなので，最適探索時間は変わらず，最適な非特異的結合エネルギーだけが浅くなる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "促進拡散",
+   "転写因子",
+   "標的探索",
+   "Stokes-Einstein",
+   "指数分布",
+   "最適化"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-01-033",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-105",
+  "level": 3,
+  "minutes": 30,
+  "theme": "DNA を大きく曲げるタンパク質が張力で外れる力",
+  "topic": "DNA を大きく曲げるタンパク質が張力で外れる力",
+  "statement": {
+   "tex": "曲げ剛性 $\\kappa$ の DNA（弾性棒）に張力 $F$ をかける．接線と力の方向のなす角を $\\theta(s)$ として，エネルギーは\n\\[ H=\\int\\left[\\frac{\\kappa}{2}\\theta'(s)^2-F\\cos\\theta(s)\\right]ds \\]\nである．$s=0$ にタンパク質が結合して DNA を全角度 $2\\theta_0$ だけ折り曲げ，両側の腕はそれぞれ $\\theta(0)=\\theta_0$ から無限遠で $\\theta\\to0$ となる（両腕は対称）．タンパク質がないときの真っすぐな DNA との $H$ の差を $\\Delta G(F)$，端間距離の差を $\\Delta X$ とする．\n\\begin{enumerate}\n\\item $\\theta_0\\ll1$ のとき，片腕の形 $\\theta(s)$ を求め，$\\Delta G$ と $\\Delta X$ を求めよ．\n\\item 任意の $\\theta_0$ で，第一積分を用いて $\\Delta G=8\\sqrt{\\kappa F}\\left(1-\\cos\\frac{\\theta_0}{2}\\right)$ を導き，$\\Delta X$ も求めよ．$\\partial\\Delta G/\\partial F=-\\Delta X$ を確かめよ．\n\\item 全曲げ角 $160^\\circ$，$\\kappa=50k_BT$ nm，特異的結合エネルギー $20k_BT$ のとき，タンパク質が外れる力（pN）と，外れるときの伸長の跳び（nm）を求めよ（$k_BT=4.1$ pN nm）．小角近似ではどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\theta=\\theta_0e^{-s/\\xi}$，$\\xi=\\sqrt{\\kappa/F}$．$\\Delta G=\\theta_0^2\\sqrt{\\kappa F}$，$\\Delta X=-\\theta_0^2\\xi/2$．\n(2) $\\Delta X=-4\\xi\\left(1-\\cos\\frac{\\theta_0}{2}\\right)$．\n(3) $F_{\\rm pop}=\\dfrac{1}{\\kappa}\\left[\\dfrac{E_b}{8(1-\\cos40^\\circ)}\\right]^2\\approx2.28\\,k_BT/{\\rm nm}\\approx9.4$ pN，跳び約 4.4 nm．小角近似では約 8.6 pN．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) Euler–Lagrange 方程式は $\\kappa\\theta''=F\\sin\\theta\\simeq F\\theta$．$\\theta\\to0$ の解は $\\theta=\\theta_0e^{-s/\\xi}$，$\\xi=\\sqrt{\\kappa/F}$．片腕のエネルギー差（$-F\\cos\\theta+F\\simeq F\\theta^2/2$）は\n\\[ \\int_0^\\infty\\left[\\frac{\\kappa}{2}\\frac{\\theta_0^2}{\\xi^2}+\\frac F2\\theta_0^2\\right]e^{-2s/\\xi}ds=\\frac{\\kappa\\theta_0^2}{4\\xi}+\\frac{F\\theta_0^2\\xi}{4}=\\frac{\\theta_0^2\\sqrt{\\kappa F}}{2} . \\]\n両腕で $\\Delta G=\\theta_0^2\\sqrt{\\kappa F}$．伸長の減少は片腕 $\\int\\theta^2/2\\,ds=\\theta_0^2\\xi/4$，両腕で $\\Delta X=-\\theta_0^2\\xi/2$．\n\n(2) $\\kappa\\theta''=F\\sin\\theta$ に $\\theta'$ を掛けて積分し，無限遠の条件を使うと $\\frac{\\kappa}{2}\\theta'^2=F(1-\\cos\\theta)$．片腕のエネルギー密度は $\\frac\\kappa2\\theta'^2+F(1-\\cos\\theta)=2F(1-\\cos\\theta)$．$ds=d\\theta/|\\theta'|$ と変数変換して\n\\[ \\int_0^{\\theta_0}\\frac{2F(1-\\cos\\theta)}{\\sqrt{2F(1-\\cos\\theta)/\\kappa}}d\\theta=\\sqrt{2\\kappa F}\\int_0^{\\theta_0}\\sqrt2\\sin\\frac\\theta2d\\theta=4\\sqrt{\\kappa F}\\left(1-\\cos\\frac{\\theta_0}{2}\\right). \\]\n両腕で $\\Delta G=8\\sqrt{\\kappa F}(1-\\cos\\frac{\\theta_0}{2})$．同様に片腕の短縮 $\\int(1-\\cos\\theta)ds=\\sqrt{\\kappa/2F}\\int_0^{\\theta_0}\\sqrt{1-\\cos\\theta}\\,d\\theta=2\\xi(1-\\cos\\frac{\\theta_0}2)$ より $\\Delta X=-4\\xi(1-\\cos\\frac{\\theta_0}2)$．\n$\\partial\\Delta G/\\partial F=8(1-\\cos\\frac{\\theta_0}2)\\frac{\\sqrt\\kappa}{2\\sqrt F}=4\\xi(1-\\cos\\frac{\\theta_0}2)=-\\Delta X$ で一致．小角では $1-\\cos\\frac{\\theta_0}{2}\\simeq\\theta_0^2/8$ で (1) に戻る．\n\n(3) $\\theta_0=80^\\circ$，$1-\\cos40^\\circ=0.234$．外れる条件 $\\Delta G(F)=E_b$ より $\\sqrt{\\kappa F}=20/(8\\times0.234)=10.68\\,k_BT$，$F=10.68^2/50=2.28\\,k_BT$/nm $=9.4$ pN．$\\xi=\\sqrt{50/2.28}=4.68$ nm，跳び $|\\Delta X|=4\\times4.68\\times0.234=4.4$ nm．小角近似 $\\theta_0^2\\sqrt{\\kappa F}=E_b$（$\\theta_0=1.396$ rad）では $F=(20/1.949)^2/50=2.11\\,k_BT$/nm $=8.6$ pN．（なお曲げが小さい $\\theta_0=0.25$ rad では約 $5\\times10^2$ pN となり，曲げの弛緩だけではタンパク質は外れない．）"
+   }
+  ],
+  "idea": {
+   "tex": "弾性棒の第一積分から，曲げの自由エネルギーは $\\sqrt{\\kappa F}$ に比例して張力とともに増え，大きく曲げるタンパク質ほど小さな力で外れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "弾性棒",
+   "worm-like chain",
+   "DNA曲げタンパク質",
+   "力分光",
+   "第一積分"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-01-034",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-105",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ガウス環状高分子の散乱関数",
+  "topic": "ガウス環状高分子の散乱関数",
+  "statement": {
+   "tex": "$N$ 個のセグメント（Kuhn 長 $a$）からなるガウス鎖を考える．$P(Q)=\\frac{1}{N^2}\\sum_{i,j}\\langle e^{i\\boldsymbol Q\\cdot\\boldsymbol R_{ij}}\\rangle$ とする．\n\\begin{enumerate}\n\\item 両端をつないだ環状ガウス鎖では，鎖に沿って $n$ 離れた2点間について $\\langle R^2\\rangle=a^2n(N-n)/N$ となる．$N\\gg1$ で\n\\[ P_{\\rm ring}(Q)=\\int_0^1\\exp[-X s(1-s)]\\,ds,\\quad X=\\frac{Q^2Na^2}{6} \\]\nとなることを示せ．\n\\item 環状鎖と同じ $N$ の線状鎖（Debye 関数 $P_{\\rm lin}=\\frac{2}{X^2}(X-1+e^{-X})$）の回転半径の比 $R_{g,\\rm ring}^2/R_{g,\\rm lin}^2$ を求めよ．\n\\item $X\\gg1$ での $P_{\\rm ring}$ と $P_{\\rm lin}$ の展開を $X^{-2}$ の次数まで求め，大きい $Q$ での振る舞いを比較し，その物理的意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 導出（解説参照）．　(2) $R_{g,\\rm ring}^2=Na^2/12$，$R_{g,\\rm lin}^2=Na^2/6$，比 $1/2$．　(3) $P_{\\rm ring}\\approx\\dfrac2X+\\dfrac4{X^2}$，$P_{\\rm lin}\\approx\\dfrac2X-\\dfrac2{X^2}$；主要項 $2/X=12/(Q^2Na^2)$ は共通（局所構造は同じ），差は $X^{-2}$ 以降．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ガウス分布では $\\langle e^{i\\boldsymbol Q\\cdot\\boldsymbol R}\\rangle=e^{-Q^2\\langle R^2\\rangle/6}$．環状鎖ではどの点から見ても同等なので，$i$ を固定して $j$ について和をとり $N$ 倍する．$n=|i-j|$（環に沿った距離）$=Ns$ として和を積分に置き換えると\n\\[ P=\\frac1N\\sum_{n=0}^{N-1}\\exp\\left[-\\frac{Q^2a^2}{6}\\frac{n(N-n)}{N}\\right]\\to\\int_0^1\\exp[-Xs(1-s)]ds . \\]\n（$\\langle R^2\\rangle=a^2n(N-n)/N$ は2つの経路長 $n$ と $N-n$ の「並列接続」に相当し，ブラウン橋の分散．）\n\n(2) $P_{\\rm ring}\\approx1-X\\int_0^1s(1-s)ds=1-X/6$．$P\\approx1-Q^2R_g^2/3$ と比べ $R_g^2=\\frac{3}{6}\\cdot\\frac{Na^2}{6}=\\frac{Na^2}{12}$．線状鎖は $P_{\\rm lin}\\approx1-X/3$ から $R_g^2=Na^2/6$．比は $1/2$．\n\n(3) 環状：被積分関数は $s=0,1$ 付近でのみ寄与．$\\int_0^1=2\\int_0^{1/2}$ で，$e^{-Xs(1-s)}=e^{-Xs}e^{Xs^2}\\approx e^{-Xs}(1+Xs^2)$ から\n\\[ P_{\\rm ring}\\approx2\\left[\\frac1X+X\\cdot\\frac{2}{X^3}\\right]=\\frac2X+\\frac4{X^2}. \\]\n線状：$e^{-X}$ を無視して $P_{\\rm lin}\\approx\\frac2X-\\frac2{X^2}$．\n主要項 $2/X=12/(Q^2Na^2)$ は一致する：大きい $Q$ はセグメント間の短い距離のみを見るので，鎖が閉じているかどうかに依存しない（$P\\propto Q^{-2}$ のガウス鎖の局所フラクタル構造）．差は次の次数に現れ，端の有無（線状鎖の端は相関相手が少ない）が反映される．（数値：$X=1000$ で $P_{\\rm ring}=0.0020040$，$2/X+4/X^2=0.0020040$．）"
+   }
+  ],
+  "idea": {
+   "tex": "環状ガウス鎖では2点間の平均二乗距離がブラウン橋型になり，R_gは線状の半分だが大きいQの漸近形は同じになる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "高分子",
+   "ガウス鎖",
+   "Debye関数",
+   "環状高分子",
+   "散乱関数",
+   "回転半径"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-01-035",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-105",
+  "level": 3,
+  "minutes": 35,
+  "theme": "膜の曲げ弾性率のゆらぎによる軟化",
+  "topic": "膜の曲げ弾性率のゆらぎによる軟化",
+  "statement": {
+   "tex": "2次元の膜の高さ $h(\\mathbf x)$ の自由エネルギーを（$k_BT=1$）\n\\[ F=\\int d^2x\\left[\\frac r2(\\nabla h)^2+\\frac\\lambda2\\frac{(\\nabla^2h)^2}{(1+(\\nabla h)^2)^{p}}\\right]\\simeq\\int d^2x\\left[\\frac r2(\\nabla h)^2+\\frac\\lambda2(\\nabla^2h)^2-\\frac{p\\lambda}{2}(\\nabla h)^2(\\nabla^2h)^2\\right] \\]\nとする（$p>0$ は模型のパラメータ）．\n\\begin{enumerate}\n\\item $r=0$ として，波数 $\\Lambda/\\zeta<k<\\Lambda$ の短波長モード $h^+$ について $\\langle(\\nabla h^+)^2\\rangle_+$ を求めよ．\n\\item 4次項で $(\\nabla h)^2$ を短波長モードについて平均することで $\\lambda$ の補正を求め，$d\\lambda/ds$（$s=\\ln\\zeta$）を導け．これから，曲げ弾性率が0になる長さ（持続長）$\\xi_p$ を格子定数 $a$ と初期値 $\\lambda_0$ で表せ．$p=5/2$，$\\lambda_0=20$ のとき $\\xi_p/a$ を数値で求めよ．\n\\item 張力 $r>0$ があるとき，$0<k<\\Lambda$ の全モードを一度に平均して $\\lambda$ の補正 $\\delta\\lambda$ を求め，軟化が飽和することを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\langle(\\nabla h^+)^2\\rangle_+=\\dfrac{\\ln\\zeta}{2\\pi\\lambda}$．\n(2) $\\dfrac{d\\lambda}{ds}=-\\dfrac{p}{2\\pi}$，$\\xi_p=a\\,e^{2\\pi\\lambda_0/p}$．$p=5/2,\\lambda_0=20$：$\\xi_p/a=e^{16\\pi}\\approx6.8\\times10^{21}$．\n(3) $\\delta\\lambda=-\\dfrac{p}{4\\pi}\\ln\\!\\left(1+\\dfrac{\\lambda\\Lambda^2}{r}\\right)$（有限）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 2次部分 $\\frac\\lambda2(\\nabla^2h)^2$ から $\\langle h_{\\mathbf k}h_{\\mathbf k'}\\rangle=\\frac{(2\\pi)^2\\delta(\\mathbf k+\\mathbf k')}{\\lambda k^4}$．よって\n\\[ \\langle(\\nabla h^+)^2\\rangle_+=\\int_{\\Lambda/\\zeta}^{\\Lambda}\\frac{d^2k}{(2\\pi)^2}\\frac{k^2}{\\lambda k^4}=\\frac{1}{2\\pi\\lambda}\\int_{\\Lambda/\\zeta}^{\\Lambda}\\frac{dk}{k}=\\frac{\\ln\\zeta}{2\\pi\\lambda}. \\]\n(2) 4次項に $h=h^-+h^+$ を代入し，$(\\nabla^2h^-)^2$ に比例する項を拾うと $-\\frac{p\\lambda}{2}\\langle(\\nabla h^+)^2\\rangle_+(\\nabla^2h^-)^2$（$\\langle\\partial_ih^+\\nabla^2h^+\\rangle=0$ なので交差項は寄与しない）．したがって\n\\[ \\frac{\\lambda'}{2}=\\frac\\lambda2-\\frac{p\\lambda}{2}\\cdot\\frac{\\ln\\zeta}{2\\pi\\lambda},\\qquad \\lambda'=\\lambda-\\frac{p}{2\\pi}\\ln\\zeta, \\]\n$d\\lambda/ds=-p/(2\\pi)$（$\\lambda$ は2次元で無次元なので場のくりこみを無視すれば追加の項はない）．積分して $\\lambda(L)=\\lambda_0-\\frac{p}{2\\pi}\\ln(L/a)$，$\\lambda=0$ となる長さが $\\xi_p=a\\,e^{2\\pi\\lambda_0/p}$．$p=5/2$ では $\\frac{d\\lambda}{ds}=-\\frac{5}{4\\pi}$，$\\xi_p=a\\,e^{4\\pi\\lambda_0/5}=a\\,e^{16\\pi}\\approx6.8\\times10^{21}a$．短距離のゆらぎは長距離で膜を柔らかくするが，$\\lambda_0\\gg1$ では軟化は極めて長い長さでしか効かない．（流体膜の正確な取扱いでは係数は $3/(4\\pi)$ となることが知られており，この簡略模型の係数とは異なる．）\n(3) $r>0$ では伝搬関数が $1/(rk^2+\\lambda k^4)$ となり\n\\[ \\langle(\\nabla h)^2\\rangle=\\int_0^\\Lambda\\frac{k\\,dk}{2\\pi}\\frac{k^2}{rk^2+\\lambda k^4}=\\frac{1}{4\\pi\\lambda}\\ln\\!\\left(1+\\frac{\\lambda\\Lambda^2}{r}\\right). \\]\nよって $\\delta\\lambda=-\\frac{p}{4\\pi}\\ln(1+\\lambda\\Lambda^2/r)$ は有限：張力が長波長のゆらぎを $k\\lesssim\\sqrt{r/\\lambda}$ で抑えるため，対数的な軟化は長さ $\\sqrt{\\lambda/r}$ で止まる（$r\\to0$ で $-\\frac{p}{2\\pi}\\ln(\\Lambda\\sqrt{\\lambda/r})$ となり (2) と整合）．"
+   }
+  ],
+  "idea": {
+   "tex": "曲げ弾性率は2次元で無次元なので，高さゆらぎの非線形結合によって対数的に軟化し，持続長は $\\lambda_0$ について指数的に長い．張力はこの対数を切断する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "膜",
+   "曲げ弾性率",
+   "繰り込み群",
+   "持続長",
+   "高さゆらぎ",
+   "ヘルフリッヒ模型"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "BP-01-013",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -875,6 +1764,162 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-01-036",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-105",
+  "level": 4,
+  "minutes": 30,
+  "theme": "配列設計温度と折り畳み温度（REM）",
+  "topic": "配列設計温度と折り畳み温度（REM）",
+  "statement": {
+   "tex": "タンパク質のランダムエネルギーモデルを考える．立体構造は $\\Omega_{\\rm str}=e^{S_0}$ 通り，アミノ酸配列は $\\Omega_{\\rm seq}=e^{S_q}$ 通り（$S_q>S_0\\gg1$）あり，各（配列，構造）の組のエネルギーは互いに独立に平均 0，分散 $\\Sigma^2$ のガウス分布に従う．ある配列について，標的構造（天然構造）以外の構造の集団を「変性状態」とみなす．温度・エネルギーは同じ単位で測り $k_B=1$ とする．\n\\begin{enumerate}\n\\item 標的構造を固定し，配列空間を「設計温度」$\\tau$ でボルツマン重み $e^{-E/\\tau}$ に従ってサンプリングして配列を選ぶ．選ばれた配列の天然構造エネルギー $E_N(\\tau)$ を求めよ．\n\\item 天然エネルギー $E_N$ をもつ配列の変性状態の自由エネルギーは，ガラス転移温度 $T_g=\\Sigma/\\sqrt{2S_0}$ 以上で $F_u(T)=-\\dfrac{\\Sigma^2}{2T}-TS_0$ である．折り畳み温度 $T_f$（$E_N=F_u(T_f)$，$T_f>T_g$）を $\\varepsilon\\equiv-E_N$ で表せ．また，(1) の設計で $T_f>T_g$ が実現する（ガラス化の前に折り畳む）ための $\\tau$ の条件を求めよ．\n\\item $S_0=60$，$S_q=300$ とし，設計を十分低い $\\tau$ で行ったとき（配列空間の最低エネルギー配列），$T_f/T_g$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\tau>\\tau_c\\equiv\\Sigma/\\sqrt{2S_q}$ で $E_N=-\\Sigma^2/\\tau$，$\\tau\\le\\tau_c$ で $E_N=-\\Sigma\\sqrt{2S_q}$．\n(2) $T_f=\\dfrac{\\varepsilon+\\sqrt{\\varepsilon^2-2S_0\\Sigma^2}}{2S_0}$．条件は $\\tau<T_g=\\Sigma/\\sqrt{2S_0}$．\n(3) $T_f/T_g=\\dfrac{\\sqrt{S_q}+\\sqrt{S_q-S_0}}{\\sqrt{S_0}}=2+\\sqrt5\\approx4.24$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 配列空間でのエネルギー $E$ の状態数は $\\Omega_{\\rm seq}p(E)\\propto\\exp[S_q-E^2/(2\\Sigma^2)]$（ミクロカノニカルエントロピー $S(E)=S_q-E^2/2\\Sigma^2$）．温度 $\\tau$ で $dS/dE=1/\\tau$ より $-E/\\Sigma^2=1/\\tau$，$E_N=-\\Sigma^2/\\tau$．ただし $S(E)\\ge0$ が必要で，$E\\ge-\\Sigma\\sqrt{2S_q}$．これは $\\tau\\ge\\tau_c=\\Sigma/\\sqrt{2S_q}$ に対応し，それ以下では最低エネルギー $-\\Sigma\\sqrt{2S_q}$ に凍結する．\n\n(2) $-\\varepsilon=-\\Sigma^2/(2T)-TS_0$ より $S_0T^2-\\varepsilon T+\\Sigma^2/2=0$．\n\\[ T=\\frac{\\varepsilon\\pm\\sqrt{\\varepsilon^2-2S_0\\Sigma^2}}{2S_0} . \\]\n2根の積は $\\Sigma^2/(2S_0)=T_g^2$ なので，大きい根だけが $T_g$ を超え，それが $T_f$．実根が $T_g$ と異なるには $\\varepsilon>\\Sigma\\sqrt{2S_0}$（天然エネルギーが変性状態の最低エネルギー $-\\Sigma\\sqrt{2S_0}$ より低い）が必要．(1) より $\\varepsilon=\\Sigma^2/\\tau$ なので $\\Sigma^2/\\tau>\\Sigma\\sqrt{2S_0}$，すなわち $\\tau<\\Sigma/\\sqrt{2S_0}=T_g$．「配列設計の温度が構造空間のガラス転移温度より低ければ折り畳める」．（$S_q>S_0$ なので $\\tau_c<T_g$ であり，この条件は実現可能．）\n\n(3) $\\varepsilon=\\Sigma\\sqrt{2S_q}$ を代入すると\n\\[ T_f=\\frac{\\Sigma(\\sqrt{2S_q}+\\sqrt{2S_q-2S_0})}{2S_0},\\quad \\frac{T_f}{T_g}=\\frac{\\sqrt{S_q}+\\sqrt{S_q-S_0}}{\\sqrt{S_0}}=\\sqrt5+2\\approx4.24 . \\]\n（$\\Sigma=1$ なら $T_g=0.0913$，$T_f=0.387$．）"
+   }
+  ],
+  "idea": {
+   "tex": "配列空間の REM で設計温度が天然エネルギーを決め，それを構造空間の REM と比べると「設計温度 < 構造空間のガラス温度」が折り畳み可能性の条件になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ランダムエネルギーモデル",
+   "タンパク質設計",
+   "ガラス転移",
+   "折り畳み温度"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-01-037",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-105",
+  "level": 4,
+  "minutes": 40,
+  "theme": "張力下の Poland–Scheraga 模型と力誘起再会合",
+  "topic": "張力下の Poland–Scheraga 模型と力誘起再会合",
+  "statement": {
+   "tex": "長さ $N$ の二本鎖 DNA を，二本鎖の剛体棒部分と一本鎖のバブル（ループ）部分の交互の列として表す．両端に力 $F$ を加え，$x\\equiv\\beta Fa$（$a$ は1塩基あたりの長さ）とする．\n・長さ $\\ell$ の棒：重み $w^\\ell$，向きについて平均して $R(\\ell)=w^\\ell\\dfrac{\\sinh(x\\ell)}{x\\ell}$．\n・長さ $\\ell$ のバブル：2本の一本鎖がそれぞれ $\\ell$ 歩のガウス鎖（1歩 $a$，1塩基あたりの重み込みで2本合わせて $s^\\ell$）で，両端が共通の点につながる．\n鎖は棒で始まり棒で終わるとし，グランドカノニカル（フガシティ $z$）で $\\Xi(z)=\\dfrac{\\tilde R(z)}{1-\\tilde R(z)\\tilde B(z)}$，$\\tilde R=\\sum_\\ell z^\\ell R(\\ell)$，$\\tilde B=\\sum_\\ell z^\\ell B(\\ell)$ を用いる．熱力学極限の相は $\\Xi$ の最小の特異点で決まる．\n\\begin{enumerate}\n\\item バブルの端点間ベクトルについて積分し，$B(\\ell)=A\\,\\ell^{-3/2}\\left(s\\,e^{x^2/12}\\right)^\\ell$（$A$ は定数）となることを示せ．$\\tilde R(z)$ を閉じた形で求めよ．\n\\item 特異点 $z_R$（棒），$z_B$（バブル），$\\tilde R\\tilde B=1$ の極を比較し，二本鎖が完全に解離する条件を求めよ．$F=0$ でこの条件が $r\\equiv w/s<1/(1+A\\zeta(3/2))$ となることを示せ（$\\zeta(3/2)=2.612$）．\n\\item $A=1$，$r=0.25$（力がないときは解離している）とする．小さな力での展開を用いて，弱い力が二本鎖を安定化することを示し，二本鎖が安定な $x$ の範囲を求めよ（数値解でよい）．強い力で再び解離する理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $B(\\ell)=\\left(\\dfrac{3}{4\\pi\\ell a^2}\\right)^{3/2}(se^{x^2/12})^\\ell$（体積因子は $A$ に吸収）．$\\tilde R(z)=\\dfrac{1}{2x}\\ln\\dfrac{1-zwe^{-x}}{1-zwe^{x}}$．\n(2) $z_R=e^{-x}/w$，$z_B=e^{-x^2/12}/s$．解離条件：$z_B<z_R$ かつ $\\tilde R(z_B)A\\zeta(3/2)<1$．$F=0$ で $\\frac{r}{1-r}A\\zeta<1$．\n(3) $\\tilde R(z_B)\\simeq\\dfrac{r}{1-r}+\\dfrac{r(1+3r)}{12(1-r)^3}x^2$（増加）．安定範囲 $0.71\\lesssim x\\lesssim10.40$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\ell$ 歩のガウス鎖の端間分布 $P_\\ell(\\boldsymbol r)=(3/2\\pi\\ell a^2)^{3/2}e^{-3r^2/2\\ell a^2}$．2本が同じ端点間ベクトル $\\boldsymbol r$ をもち，力の項 $e^{\\beta F r_z}$ がかかるので\n\\[ B(\\ell)\\propto s^\\ell\\int d^3r\\,P_\\ell^2e^{\\beta Fr_z}=s^\\ell\\left(\\frac{3}{2\\pi\\ell a^2}\\right)^3\\left(\\frac{\\pi\\ell a^2}{3}\\right)^{3/2}e^{(\\beta F)^2\\ell a^2/12}=s^\\ell\\left(\\frac{3}{4\\pi\\ell a^2}\\right)^{3/2}e^{x^2\\ell/12}. \\]\n（指数部は $-\\frac{3}{\\ell a^2}r_z^2+\\beta Fr_z$ の平方完成で $\\frac{(\\beta F)^2\\ell a^2}{12}$．）\n棒：$\\sinh(x\\ell)/(x\\ell)=(e^{x\\ell}-e^{-x\\ell})/(2x\\ell)$ と $\\sum_\\ell y^\\ell/\\ell=-\\ln(1-y)$ より\n\\[ \\tilde R=\\frac{1}{2x}\\left[-\\ln(1-zwe^{x})+\\ln(1-zwe^{-x})\\right]. \\]\n\n(2) $\\tilde R$ は $z_R=e^{-x}/w$ で対数発散，$\\tilde B=A\\,{\\rm Li}_{3/2}(zse^{x^2/12})$ は $z_B=e^{-x^2/12}/s$ で有限値 $A\\zeta(3/2)$ をとる分岐点．\n・$z_R\\le z_B$ なら，$\\tilde R\\tilde B$ は $z\\to z_R$ で発散するので，それより手前に極 $z_p$ があり，これが支配して二本鎖（棒とバブルが共存し，棒の割合が有限）．\n・$z_B<z_R$ なら，$\\tilde R(z_B)\\tilde B(z_B)=\\tilde R(z_B)A\\zeta>1$ のとき極が $z_B$ の手前にあり二本鎖，$<1$ のとき $z_B$ が支配し，棒の割合が 0（完全解離）．\n$F=0$ では $z_R=1/w$，$z_B=1/s$，$\\tilde R(z_B)=\\sum r^\\ell=r/(1-r)$．$r<1$ で解離条件は $\\frac{r}{1-r}A\\zeta<1\\iff r<\\frac{1}{1+A\\zeta}$．\n\n(3) $A=1$ で臨界値 $1/(1+2.612)=0.277$ なので $r=0.25$ は $F=0$ で解離．$\\tilde R(z_B)=\\sum_\\ell r^\\ell e^{-x^2\\ell/12}\\frac{\\sinh x\\ell}{x\\ell}$ を $x$ で展開すると $\\frac{\\sinh x\\ell}{x\\ell}\\simeq1+\\frac{x^2\\ell^2}{6}$ より\n\\[ \\tilde R(z_B)\\simeq\\sum r^\\ell\\left(1+\\frac{x^2\\ell^2}{6}-\\frac{x^2\\ell}{12}\\right)=\\frac{r}{1-r}+x^2\\left[\\frac{r(1+r)}{6(1-r)^3}-\\frac{r}{12(1-r)^2}\\right]=\\frac{r}{1-r}+\\frac{r(1+3r)}{12(1-r)^3}x^2 . \\]\n係数は常に正：弱い力は棒の重みを $e^{x\\ell}$ 型に（1次で）上げるが，バブルの重みは $x^2$ の効果しかないため，二本鎖が有利になる．$r=0.25$ で $\\tilde R(z_B)\\simeq1/3+0.0864x^2$，これが $1/\\zeta=0.3828$ を超えるのは $x\\approx0.76$（数値解は $x_1=0.712$）．\nさらに $re^{x-x^2/12}\\ge1$，すなわち $1.60\\le x\\le10.40$ では $z_R\\le z_B$ で常に二本鎖．上端 $x=6+\\sqrt{36-12\\ln4}=10.4005$ を越えると $\\tilde R(z_B)$ は急速に有限値へ下がり，$x_2\\approx10.401$ で $1/\\zeta$ を下回って再び解離する．\nよって二本鎖が安定なのは $0.71\\lesssim x\\lesssim10.40$．強い力では，伸びきった棒の利得 $e^{x\\ell}$ よりガウス鎖の利得 $e^{x^2\\ell/12}$ が大きくなるため一本鎖が勝つ（ガウス鎖が無限に伸びられるという模型の性質による）．"
+   }
+  ],
+  "idea": {
+   "tex": "棒は力に1次で，ガウス的なバブルは2次で応答するため，弱い張力はむしろ二本鎖を安定化し（力誘起再会合），強い張力で解離する再入型の相図になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Poland-Scheraga模型",
+   "DNA変性",
+   "力誘起転移",
+   "ポリログ",
+   "特異点解析",
+   "再入転移"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BP-01-038",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BP-105",
+  "level": 4,
+  "minutes": 35,
+  "theme": "張力による RNA 二次構造の融解と臨界挙動",
+  "topic": "張力による RNA 二次構造の融解と臨界挙動",
+  "statement": {
+   "tex": "張力 $F$ のもとの RNA を，力を担う一本鎖の直線部分と，水素結合で畳まれ力を担わない「塊」の交互の列で表す．$x=\\beta Fa$ として\n\\[ P(\\ell)=\\left(g\\,e^{x^2/6}\\right)^\\ell\\ (\\text{直線部分}),\\qquad R(\\ell)=\\frac{f^\\ell}{\\ell^{c}}\\ (\\text{塊},\\ c>1) \\]\nとし，グランドカノニカルで $\\Xi(z)=\\dfrac{\\tilde P(z)}{1-\\tilde P(z)\\tilde R(z)}$ を用いる（$\\tilde P=\\sum_{\\ell\\ge1}z^\\ell P(\\ell)$，$\\tilde R=\\sum_{\\ell\\ge1}z^\\ell R(\\ell)$）．$q\\equiv(g/f)e^{x^2/6}$ とおく．\n\\begin{enumerate}\n\\item 直線部分の割合 $\\theta$ が有限になり始める臨界力 $x_c$ を求めよ（$\\zeta(c)=\\sum_\\ell\\ell^{-c}$）．\n\\item $c=3/2$ のとき，$q$ が臨界値 $q_c$ をわずかに超えた領域で $\\theta\\simeq\\dfrac{(1+\\zeta)^2}{2\\pi}\\dfrac{q-q_c}{q_c}$（$\\zeta=\\zeta(3/2)$）となることを示せ．ただし ${\\rm Li}_{3/2}(e^{-\\epsilon})\\simeq\\zeta-2\\sqrt{\\pi\\epsilon}$ を用いてよい．一般の $1<c<2$ と $c>2$ では，$\\theta$ は臨界点でどう振る舞うか．\n\\item $f/g=5$，$c=3/2$ のとき $x_c$ を求め，$q=1.01q_c$ での $\\theta$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $x_c^2=6\\ln\\dfrac{f}{g(1+\\zeta(c))}$（$f>g(1+\\zeta(c))$ のとき）．\n(2) 証明（解説参照）．$1<c<2$ で $\\theta\\propto(q-q_c)^{(2-c)/(c-1)}$（連続転移），$c>2$ で $\\theta$ は有限値へ跳ぶ（1次転移）．\n(3) $x_c\\approx1.40$，$\\theta\\approx0.021$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\tilde R(z)=\\mathrm{Li}_c(zf)$ は $z=1/f$ で分岐点（値 $\\zeta(c)$），$\\tilde P(z)=\\frac{y}{1-y}$，$y=zge^{x^2/6}$．$z=1/f$ で $y=q$．\n弱い力では $z=1/f$ が支配的特異点で，直線部分は巨視的割合をもたない．極 $\\tilde P\\tilde R=1$ が $z<1/f$ に現れる条件は $\\frac{q}{1-q}\\zeta(c)>1$，すなわち $q>q_c=\\frac{1}{1+\\zeta(c)}$．$\\frac{g}{f}e^{x_c^2/6}=\\frac{1}{1+\\zeta(c)}$ より与式．\n\n(2) 極を $z_p=u/f$，$u=e^{-\\epsilon}$ と書く．各直線サイトが因子 $ge^{x^2/6}$ を運ぶので $\\theta=\\partial\\ln(1/z_p)/\\partial\\ln(ge^{x^2/6})=d\\epsilon/d\\ln q$．極の条件は $h(uq)\\,\\mathrm{Li}_{3/2}(u)=1$，$h(y)=y/(1-y)$．$\\epsilon\\ll1$ で主要項だけ残すと\n\\[ h(q)\\left(\\zeta-2\\sqrt{\\pi\\epsilon}\\right)=1\\ \\Rightarrow\\ \\sqrt\\epsilon=\\frac{h(q)\\zeta-1}{2\\sqrt\\pi\\,h(q)} . \\]\n$h(q_c)\\zeta=1$，$h'(q)=1/(1-q)^2$ より $h(q)\\zeta-1\\simeq\\zeta h'(q_c)\\delta q$，$\\delta q=q-q_c$．よって $\\sqrt\\epsilon\\simeq\\frac{\\zeta^2h'(q_c)}{2\\sqrt\\pi}\\delta q$，$\\epsilon\\simeq\\frac{\\zeta^4h'(q_c)^2}{4\\pi}\\delta q^2$．\n$\\theta=q\\,d\\epsilon/dq\\simeq q_c\\frac{\\zeta^4h'^2}{2\\pi}\\delta q$．$q_c=\\frac1{1+\\zeta}$，$1-q_c=\\frac{\\zeta}{1+\\zeta}$，$h'=\\frac{(1+\\zeta)^2}{\\zeta^2}$ を代入すると $\\theta\\simeq\\frac{(1+\\zeta)^3}{2\\pi}\\delta q=\\frac{(1+\\zeta)^2}{2\\pi}\\frac{\\delta q}{q_c}$．\n一般の $1<c<2$ では $\\mathrm{Li}_c(e^{-\\epsilon})\\simeq\\zeta(c)+\\Gamma(1-c)\\epsilon^{c-1}$ なので $\\epsilon^{c-1}\\propto\\delta q$，$\\epsilon\\propto\\delta q^{1/(c-1)}$，$\\theta\\propto\\delta q^{(2-c)/(c-1)}$（$c=3/2$ で1乗）．$c>2$ では $\\mathrm{Li}_c\\simeq\\zeta(c)-\\zeta(c-1)\\epsilon$ で $\\epsilon\\propto\\delta q$ となり，$\\theta$ は臨界点で有限値に不連続に跳ぶ．\n\n(3) $x_c^2=6\\ln(5/3.612)=1.951$，$x_c=1.40$．$\\theta\\simeq\\frac{3.612^2}{2\\pi}\\times0.01=0.0208$（極の条件を数値的に解くと 0.0200）．"
+   }
+  ],
+  "idea": {
+   "tex": "直線部分と塊の交代列の母関数で，塊のループ指数 $c$ が臨界挙動を決め，$c=3/2$ では変性率が臨界力から線形に立ち上がる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "RNA二次構造",
+   "力誘起変性",
+   "ポリログ",
+   "臨界指数",
+   "Poland-Scheraga型模型"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false

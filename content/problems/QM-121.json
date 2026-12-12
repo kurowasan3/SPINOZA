@@ -1182,6 +1182,56 @@
   }
  },
  {
+  "id": "QM-12-168",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 1,
+  "minutes": 20,
+  "theme": "ナトリウム D 線の幅：自然幅 10 MHz（寿命 16 ns），500 K のドップラー幅 1.7 GHz",
+  "topic": "ナトリウム D 線の幅：自然幅 10 MHz（寿命 16 ns），500 K のドップラー幅 1.7 GHz",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 減衰係数 $b$ の振動子の吸収線の半値全幅が $b$ であることを示し，寿命 $\\tau=1/b$ との関係を述べよ．\n\\item ナトリウム D 線（$589$ nm，寿命 $16$ ns）の自然幅を Hz で求めよ．\n\\item $500$ K のドップラー幅 $\\frac\\nu c\\sqrt{\\frac{8kT\\ln2}m}$ を求め，比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) ローレンツ形 $\\frac{b}{4(\\omega-\\omega_0)^2+b^2}$ の半値全幅 $b$　(2) $\\frac1{2\\pi\\tau}=10$ MHz　(3) $1.7$ GHz で $170$ 倍"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $m=23$ u．"
+   }
+  ],
+  "idea": {
+   "tex": "原題は自然幅の式を求めた．実際の原子で他の広がりと比べた．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "スペクトル線幅",
+   "自然幅",
+   "ドップラー幅"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "QM-12-024",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -6420,6 +6470,679 @@
   }
  },
  {
+  "id": "QM-12-169",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 2,
+  "minutes": 25,
+  "theme": "遠心歪みとKratzerの関係",
+  "topic": "遠心歪みとKratzerの関係",
+  "statement": {
+   "tex": "二原子分子（換算質量 $\\mu$，平衡核間距離 $R_0$，振動角振動数 $\\omega$）の有効エネルギーを\n\\[ E(R,J)=\\frac12\\mu\\omega^2(R-R_0)^2+\\frac{\\hbar^2J(J+1)}{2\\mu R^2} \\]\nとする．回転準位を波数単位で $\\tilde E_J=\\tilde BJ(J+1)-\\tilde DJ^2(J+1)^2+\\cdots$ と書く（$\\tilde B=\\hbar/(4\\pi c\\mu R_0^2)$）．\n\\begin{enumerate}\n\\item $E$ を $R$ について最小化し，$\\tilde D$ を求めよ．さらに $\\tilde\\omega=\\omega/(2\\pi c)$ を用いて $\\tilde D=4\\tilde B^3/\\tilde\\omega^2$ を示せ．\n\\item H$^{35}$Cl の回転スペクトルから $\\tilde B=10.59\\,$cm$^{-1}$，$\\tilde D=5.32\\times10^{-4}\\,$cm$^{-1}$ が得られた．振動スペクトルを見ずに $\\tilde\\omega$ とばね定数 $\\mu\\omega^2$ を推定せよ（$\\mu=0.9796\\,$u）．\n\\item 核間距離の伸び $\\delta R/R_0$ が 1\\% に達する $J$ を見積もれ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $D=\\dfrac{\\hbar^4}{2\\mu^3\\omega^2R_0^6}$（エネルギー），$\\tilde D=4\\tilde B^3/\\tilde\\omega^2$．\n(2) $\\tilde\\omega\\approx2.99\\times10^3\\,$cm$^{-1}$，$\\mu\\omega^2\\approx5.2\\times10^2\\,$N/m．\n(3) $J(J+1)\\approx200$，$J\\approx14$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $L\\equiv\\hbar^2J(J+1)/2\\mu$．$\\partial E/\\partial R=0$ より $\\mu\\omega^2\\delta R=2L/R^3\\simeq2L/R_0^3$，$\\delta R=2L/(\\mu\\omega^2R_0^3)$．代入すると\n\\[ E_{\\min}=\\frac12\\mu\\omega^2\\delta R^2+\\frac{L}{R_0^2}\\left(1-\\frac{2\\delta R}{R_0}\\right)+\\cdots=\\frac{L}{R_0^2}-\\frac{2L^2}{\\mu\\omega^2R_0^6}. \\]\n$2L^2=\\hbar^4J^2(J+1)^2/(2\\mu^2)$ より $D=\\hbar^4/(2\\mu^3\\omega^2R_0^6)$．$B=\\hbar^2/(2\\mu R_0^2)$ とすると $4B^3/(\\hbar\\omega)^2=\\hbar^4/(2\\mu^3R_0^6\\omega^2)=D$．波数単位でも $hc$ で割るだけなので $\\tilde D=4\\tilde B^3/\\tilde\\omega^2$．\n(2) $\\tilde\\omega=2\\sqrt{\\tilde B^3/\\tilde D}=2\\sqrt{1187.7/5.32\\times10^{-4}}=2988\\,$cm$^{-1}$（実測の振動波数約 2990 cm$^{-1}$ とよく合う）．$\\omega=2\\pi c\\tilde\\omega=5.63\\times10^{14}\\,$s$^{-1}$，$\\mu=1.627\\times10^{-27}\\,$kg より $\\mu\\omega^2\\approx515\\,$N/m．\n(3) $\\delta R/R_0=2L/(\\mu\\omega^2R_0^4)=\\hbar^2J(J+1)/(\\mu^2\\omega^2R_0^4)=4\\tilde B^2J(J+1)/\\tilde\\omega^2$．$=0.01$ とおくと $J(J+1)=0.01\\cdot2988^2/(4\\cdot10.59^2)\\approx199$，$J\\approx14$．"
+   }
+  ],
+  "idea": {
+   "tex": "遠心歪み定数と回転定数だけから振動数を逆算する（Kratzer の関係）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Born-Oppenheimer",
+   "回転スペクトル",
+   "遠心歪み",
+   "Kratzer関係",
+   "HCl"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-170",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 2,
+  "minutes": 25,
+  "theme": "荷電振動子の自然放出と古典放射",
+  "topic": "荷電振動子の自然放出と古典放射",
+  "statement": {
+   "tex": "電荷 $q$，質量 $m$ の粒子が角振動数 $\\omega$ の3次元等方調和振動子ポテンシャル中にある．双極子近似の自然放出率（ガウス単位）\n\\[ \\Gamma_{i\\to f}=\\frac{4\\omega_{if}^3}{3\\hbar c^3}\\left|\\langle f|q\\boldsymbol r|i\\rangle\\right|^2 \\]\nを用いる．状態を各方向の量子数 $|n_x,n_y,n_z\\rangle$ で表す．\n\\begin{enumerate}\n\\item $|1,0,0\\rangle\\to|0,0,0\\rangle$ の放出率 $\\Gamma_1$ を $q,m,\\omega,c$ で表せ．\n\\item $|n,0,0\\rangle$ からの1光子放出は $|n-1,0,0\\rangle$ への遷移だけで，その率が $n\\Gamma_1$ であることを示せ．これを用いて，放出が続くときの平均量子数 $\\langle n\\rangle$ の時間変化を求め，古典的な振動子がラーモア放射でエネルギーを失う率と比較せよ．\n\\item 電子で $\\hbar\\omega=1\\ {\\rm eV}$ のとき，$\\Gamma_1$ と寿命 $1/\\Gamma_1$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Gamma_1=\\dfrac{2q^2\\omega^2}{3mc^3}$\n(2) $\\dfrac{d\\langle n\\rangle}{dt}=-\\Gamma_1\\langle n\\rangle$．古典的なエネルギー減衰率 $P/E=2q^2\\omega^2/(3mc^3)$ と厳密に一致する．\n(3) $\\Gamma_1\\simeq1.45\\times10^7\\ {\\rm s^{-1}}$，寿命 $\\simeq69\\ {\\rm ns}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $x=\\sqrt{\\frac{\\hbar}{2m\\omega}}(a_x+a_x^\\dagger)$ より $\\langle000|qx|100\\rangle=q\\sqrt{\\hbar/2m\\omega}$，$y,z$ 成分は 0．$\\omega_{if}=\\omega$ なので\n\\[ \\Gamma_1=\\frac{4\\omega^3}{3\\hbar c^3}\\cdot\\frac{q^2\\hbar}{2m\\omega}=\\frac{2q^2\\omega^2}{3mc^3}. \\]\n\n(2) $q\\boldsymbol r$ は1方向の量子数を1だけ変える．$|n,0,0\\rangle$ から $y,z$ 成分で下がる状態はなく，$x$ 成分は $a_x$ で $|n-1,0,0\\rangle$ へ（エネルギーが下がる遷移だけが放出）．$|\\langle n-1|x|n\\rangle|^2=n\\frac{\\hbar}{2m\\omega}$ より率は $n\\Gamma_1$．\n占有確率 $p_n$ のレート方程式 $\\dot p_n=-n\\Gamma_1p_n+(n+1)\\Gamma_1p_{n+1}$ から\n\\[ \\frac{d\\langle n\\rangle}{dt}=\\Gamma_1\\left[-\\sum n^2p_n+\\sum n(n+1)p_{n+1}\\right]=\\Gamma_1\\left[-\\sum n^2p_n+\\sum(n'-1)n'p_{n'}\\right]=-\\Gamma_1\\langle n\\rangle. \\]\nよって零点を除いたエネルギー $\\hbar\\omega\\langle n\\rangle$ は $e^{-\\Gamma_1t}$ で減衰する．\n古典的には振幅 $A$ の振動 $x=A\\cos\\omega t$ で，ラーモアの式の周期平均は $P=\\frac{2q^2}{3c^3}\\langle\\ddot x^2\\rangle=\\frac{q^2\\omega^4A^2}{3c^3}$，エネルギー $E=\\frac12m\\omega^2A^2$ なので $P/E=\\frac{2q^2\\omega^2}{3mc^3}=\\Gamma_1$．量子論の放出率は $\\hbar$ を含まず，平均エネルギーの減衰は古典論と完全に一致する（調和振動子は線形系であるため）．\n\n(3) $q^2=e^2=\\alpha\\hbar c$ より $\\Gamma_1=\\frac23\\alpha\\,\\omega\\frac{\\hbar\\omega}{mc^2}$．$\\omega=1\\ {\\rm eV}/\\hbar=1.519\\times10^{15}\\ {\\rm s^{-1}}$，$\\hbar\\omega/mc^2=1/(5.11\\times10^5)$ より $\\Gamma_1=\\frac23\\cdot\\frac{1}{137.0}\\cdot1.519\\times10^{15}\\cdot1.957\\times10^{-6}=1.45\\times10^7\\ {\\rm s^{-1}}$，寿命 $69\\ {\\rm ns}$．"
+   }
+  ],
+  "idea": {
+   "tex": "調和振動子では自然放出率がちょうど n 倍になり，平均エネルギーの減衰が古典的なラーモア放射と完全に一致する（対応原理が厳密に成り立つ）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "自然放出",
+   "調和振動子",
+   "双極子遷移",
+   "ラーモア放射",
+   "対応原理"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-171",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 2,
+  "minutes": 25,
+  "theme": "3次元調和振動子の自然放出と古典放射減衰",
+  "topic": "3次元調和振動子の自然放出と古典放射減衰",
+  "statement": {
+   "tex": "電荷 $q$，質量 $m$ の粒子が等方的な3次元調和振動子ポテンシャル（角振動数 $\\omega$）中にあり，電気双極子遷移で光子を自然放出する．状態 $|i\\rangle\\to|f\\rangle$ の自然放出率は\n\\[ \\Gamma_{i\\to f}=\\frac{\\omega_{if}^3\\,|\\langle f|q\\boldsymbol r|i\\rangle|^2}{3\\pi\\varepsilon_0\\hbar c^3}\\qquad(\\hbar\\omega_{if}=E_i-E_f) \\]\nで与えられるとしてよい．\n\\begin{enumerate}\n\\item 状態 $|n_x,n_y,n_z\\rangle$ からの全自然放出率を，$N=n_x+n_y+n_z$ と $\\Gamma_1\\equiv\\dfrac{q^2\\omega^2}{6\\pi\\varepsilon_0mc^3}$ で表せ．\n\\item 粒子が一般の（混合）状態にあるとき，エネルギーの期待値が $\\dfrac{d}{dt}\\langle H\\rangle=-\\Gamma_1\\bigl(\\langle H\\rangle-\\tfrac32\\hbar\\omega\\bigr)$ に従うことを示せ．これを，同じ振動子を古典的に扱ったときのラーモア放射によるエネルギー損失と比較せよ．\n\\item 電子で $\\hbar\\omega=1.00\\ {\\rm eV}$ のとき，$\\Gamma_1$，第1励起状態の寿命，および $\\Gamma_1/\\omega$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Gamma_{\\rm tot}=N\\Gamma_1$．　(2) $\\langle H\\rangle-\\tfrac32\\hbar\\omega$ が古典的な振動エネルギーと同じ率 $\\Gamma_1$ で指数減衰する（零点エネルギーは放射されない）．　(3) $\\Gamma_1\\approx1.45\\times10^{7}\\ {\\rm s^{-1}}$，寿命 $\\approx69\\ {\\rm ns}$，$\\Gamma_1/\\omega\\approx9.5\\times10^{-9}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $q\\boldsymbol r$ の行列要素は1つの軸の量子数を1だけ変えるものに限られ，$\\omega_{if}=\\omega$．$\\langle n_x-1|x|n_x\\rangle=\\sqrt{\\hbar n_x/(2m\\omega)}$ より\n\\[ \\Gamma(n_x\\to n_x-1)=\\frac{\\omega^3q^2}{3\\pi\\varepsilon_0\\hbar c^3}\\cdot\\frac{\\hbar n_x}{2m\\omega}=n_x\\frac{q^2\\omega^2}{6\\pi\\varepsilon_0mc^3}=n_x\\Gamma_1. \\]\n3軸について足して $\\Gamma_{\\rm tot}=(n_x+n_y+n_z)\\Gamma_1=N\\Gamma_1$．\n(2) エネルギー固有状態の占有確率 $p_{\\boldsymbol n}$ はレート方程式に従い，各遷移で $\\hbar\\omega$ が失われるので\n\\[ \\frac{d}{dt}\\langle H\\rangle=-\\hbar\\omega\\sum_{\\boldsymbol n}p_{\\boldsymbol n}\\,N\\Gamma_1=-\\Gamma_1\\hbar\\omega\\langle N\\rangle=-\\Gamma_1\\bigl(\\langle H\\rangle-\\tfrac32\\hbar\\omega\\bigr). \\]\n（エネルギー期待値は対角成分だけで決まるのでコヒーレンスは寄与しない．）\n古典論：1つの軸で $x=A\\cos\\omega t$ なら振動エネルギー $E=\\tfrac12m\\omega^2A^2$，ラーモアの放射率の時間平均は $P=\\dfrac{q^2\\overline{a^2}}{6\\pi\\varepsilon_0c^3}=\\dfrac{q^2\\omega^4A^2/2}{6\\pi\\varepsilon_0c^3}=\\Gamma_1E$．3軸でも同じで $dE/dt=-\\Gamma_1E$．したがって量子論の結果は，古典的エネルギー $E$ を零点エネルギーを差し引いた $\\langle H\\rangle-\\frac32\\hbar\\omega$ に置き換えたものと完全に一致する．\n(3) $\\omega=1.00\\,{\\rm eV}/\\hbar=1.519\\times10^{15}\\ {\\rm s^{-1}}$．\n\\[ \\Gamma_1=\\frac{e^2\\omega^2}{6\\pi\\varepsilon_0m_ec^3}=1.45\\times10^{7}\\ {\\rm s^{-1}},\\qquad \\tau=1/\\Gamma_1=69\\ {\\rm ns},\\qquad \\Gamma_1/\\omega=9.5\\times10^{-9}. \\]\n$\\Gamma_1/\\omega\\ll1$ なので準位幅は振動数に比べて極めて小さく，摂動論の使用が正当化される．"
+   }
+  ],
+  "idea": {
+   "tex": "調和振動子では双極子遷移率が量子数に比例し，平均エネルギーの減衰が古典的放射減衰と一致する（零点エネルギーだけが残る）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "自然放出",
+   "双極子遷移",
+   "調和振動子",
+   "ラーモア公式",
+   "対応原理",
+   "寿命"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-172",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 2,
+  "minutes": 20,
+  "theme": "微細構造分裂と同等の磁場の見積り",
+  "topic": "微細構造分裂と同等の磁場の見積り",
+  "statement": {
+   "tex": "水素様イオン（核電荷 $Ze$）の $n$P 準位の微細構造分裂 $\\Delta E_n=E(n\\mathrm P_{3/2})-E(n\\mathrm P_{1/2})$ を考える．微細構造エネルギーは $E_{nj}=-\\frac{(Z\\alpha)^4mc^2}{2n^4}\\left(\\frac{n}{j+1/2}-\\frac34\\right)$ で与えられる．自由電子（$g=2$）を磁場 $B$ 中に置いたときのスピン準位間隔は $2\\mu_BB$ である．\n\\begin{enumerate}\n\\item $\\Delta E_n$ を $Z,n,\\alpha,mc^2$ で表し，水素の $n=2$ について eV と GHz で数値を求めよ．\n\\item $2\\mu_BB=\\Delta E_n$ となる磁場 $B_n(Z)$ を求め，水素の 2P と He$^+$ の 2P について数値を求めよ．これは $n$P 電子が感じる「内部磁場」の目安である．\n\\item 水素の高励起状態（リュードベリ状態）では $B_n$ はどれだけ小さくなるか．$B_n$ が地磁気程度 $50\\ \\mu$T を下回る最小の $n$ を求めよ．\n\\end{enumerate}\n（$\\alpha=1/137.036$，$mc^2=0.511$ MeV，$\\mu_B=5.788\\times10^{-5}$ eV/T，$h=4.136\\times10^{-15}$ eV s を用いよ．）"
+  },
+  "answer": {
+   "tex": "(1) $\\Delta E_n=(Z\\alpha)^4mc^2/(4n^3)$，水素 2P で $4.53\\times10^{-5}$ eV $=10.9$ GHz．　(2) $B_n=(Z\\alpha)^4mc^2/(8\\mu_Bn^3)$，H 2P: $0.39$ T，He$^+$ 2P: $6.3$ T．　(3) $B_n=3.13\\,\\mathrm{T}/n^3$，$n\\ge40$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $j=3/2$ と $1/2$ の差は\n\\[\\Delta E_n=\\frac{(Z\\alpha)^4mc^2}{2n^4}\\left(\\frac n1-\\frac n2\\right)=\\frac{(Z\\alpha)^4mc^2}{4n^3}.\\]\n水素 $n=2$：$\\alpha^4mc^2=0.511\\times10^6/(137.036)^4\\ \\mathrm{eV}=1.449\\times10^{-3}$ eV なので $\\Delta E_2=1.449\\times10^{-3}/32=4.53\\times10^{-5}$ eV．振動数は $4.53\\times10^{-5}/4.136\\times10^{-15}=1.09\\times10^{10}$ Hz $=10.9$ GHz．\n(2) $B_n(Z)=\\Delta E_n/(2\\mu_B)=\\frac{(Z\\alpha)^4mc^2}{8\\mu_Bn^3}$．水素 2P：$4.53\\times10^{-5}/(2\\times5.788\\times10^{-5})=0.391$ T．He$^+$ は $Z^4=16$ 倍で $6.26$ T．\n(3) 水素では $B_n=\\frac{\\alpha^4mc^2}{8\\mu_B}\\frac1{n^3}=\\frac{3.13\\ \\mathrm{T}}{n^3}$．$3.13/n^3<5\\times10^{-5}$ より $n^3>6.26\\times10^4$，$n>39.7$．よって $n=40$ 以上．このような高リュードベリ状態では地磁気程度の弱い磁場でも強磁場（パッシェン・バック）領域に入る．"
+   }
+  ],
+  "idea": {
+   "tex": "微細構造分裂を「内部磁場」に換算すると $Z^4/n^3$ でスケールし，リュードベリ状態では地磁気でも強磁場領域になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "微細構造",
+   "ゼーマン効果",
+   "内部磁場",
+   "リュードベリ原子",
+   "見積り"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-173",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 2,
+  "minutes": 20,
+  "theme": "黒体輻射中の2準位系の緩和",
+  "topic": "黒体輻射中の2準位系の緩和",
+  "statement": {
+   "tex": "遷移角振動数 $\\omega_0$，自然放出率 $A$ の2準位原子（下準位1，上準位2，縮退なし）が温度 $T$ の黒体輻射中にある．このモードの平均光子数を $\\bar n=1/(e^{\\hbar\\omega_0/k_BT}-1)$ とし，誘導放出率と吸収率はともに $A\\bar n$ で与えられるとする．\n\\begin{enumerate}\n\\item 自然放出率と誘導放出率の比 $r$ を $\\bar n$ で表し，$r=1$ となる温度を $\\hbar\\omega_0/k_B$ を用いて表せ．\n\\item 上準位の占有確率 $p_2(t)$（$p_1+p_2=1$）のレート方程式を立て，定常値と，定常値への緩和率を求めよ．定常値がボルツマン分布と一致することを確かめよ．\n\\item 中性水素の 21 cm 線（$\\nu_0=1420.4\\,\\mathrm{MHz}$，$A=2.87\\times10^{-15}\\,\\mathrm{s^{-1}}$）が宇宙背景放射（$T=2.725\\,\\mathrm K$）だけと相互作用するとき，$\\bar n$ と緩和時間を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $r=1/\\bar n=e^{\\hbar\\omega_0/k_BT}-1$，$T=\\hbar\\omega_0/(k_B\\ln2)$． (2) $p_2^{\\rm st}=\\bar n/(1+2\\bar n)$，緩和率 $A(1+2\\bar n)$． (3) $\\bar n\\approx39.5$，緩和時間 $\\approx4.4\\times10^{12}\\,\\mathrm s\\approx1.4\\times10^5$ 年．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $r=A/(A\\bar n)=1/\\bar n=e^{\\hbar\\omega_0/k_BT}-1$．$r=1$ は $e^{\\hbar\\omega_0/k_BT}=2$，$T=\\hbar\\omega_0/(k_B\\ln 2)$．\n\n(2) $\\dot p_2=-A(1+\\bar n)p_2+A\\bar n\\,p_1=A\\bar n-A(1+2\\bar n)p_2$．解は\n\\[ p_2(t)=\\frac{\\bar n}{1+2\\bar n}+\\Big(p_2(0)-\\frac{\\bar n}{1+2\\bar n}\\Big)e^{-A(1+2\\bar n)t}. \\]\n定常値 $p_2/p_1=\\bar n/(1+\\bar n)=e^{-\\hbar\\omega_0/k_BT}$ でボルツマン分布に一致．緩和率は $A(1+2\\bar n)=A\\coth(\\hbar\\omega_0/2k_BT)$ で，高温では自然放出率の $2\\bar n\\approx 2k_BT/\\hbar\\omega_0$ 倍に速まる．\n\n(3) $h\\nu_0/k_BT=0.02502$ より $\\bar n=39.5$．緩和率 $A(1+2\\bar n)=2.29\\times10^{-13}\\,\\mathrm{s^{-1}}$，緩和時間 $4.4\\times10^{12}\\,\\mathrm s\\approx1.4\\times10^5$ 年．自然放出寿命（約 $10^7$ 年）より80倍速いが，宇宙論的時間に比べれば短い．"
+   }
+  ],
+  "idea": {
+   "tex": "誘導過程を含めた緩和率は A(1+2n̄) で，低周波の線ではCMBによる誘導遷移が自然放出を圧倒する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "自然放出",
+   "誘導放出",
+   "アインシュタイン係数",
+   "21cm線",
+   "黒体輻射"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-174",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 2,
+  "minutes": 25,
+  "theme": "原子核位置の磁場の評価",
+  "topic": "原子核位置の磁場の評価",
+  "statement": {
+   "tex": "水素原子（SI 単位）を考える．$a_0=5.29\\times10^{-11}$ m，$\\mu_B=9.274\\times10^{-24}$ J/T，$\\mu_N=5.051\\times10^{-27}$ J/T，$\\alpha=1/137.036$，$c=2.998\\times10^8$ m/s，$h=6.626\\times10^{-34}$ J s とする．\n\\begin{enumerate}\n\\item 原子単位の電場 $E_A=e/(4\\pi\\varepsilon_0a_0^2)$ と原子単位の磁場 $B_{\\rm au}=\\hbar/(ea_0^2)$ の間に $B_{\\rm au}=E_A/(\\alpha c)$ が成り立つことを示し，両者の数値を求めよ．\n\\item 電子が半径 $a_0$，速さ $\\alpha c$ の円軌道を回るとした古典模型で，原子核の位置の磁場 $B_N$ を $E_A$ で表し数値を求めよ．\n\\item 実際の 1s 状態は軌道角運動量0で軌道電流による磁場はない．代わりに電子スピンの磁化 $\\boldsymbol M=-g_e\\mu_B\\frac{\\boldsymbol S}\\hbar|\\psi(\\boldsymbol r)|^2$ がつくる核位置の磁場（球対称分布の内部場 $\\frac{2\\mu_0}3\\boldsymbol M(0)$）の大きさを求めよ（$g_e\\approx2$，$|S_z|=\\hbar/2$）．さらに陽子の $g_p=5.586$ を用いて，$F=1$ と $F=0$ の超微細分裂の周波数を見積もれ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E_A=5.14\\times10^{11}$ V/m，$B_{\\rm au}=2.35\\times10^5$ T．\n(2) $B_N=\\alpha E_A/c\\approx12.5$ T．\n(3) $B\\approx16.7$ T，$\\Delta\\nu\\approx1.42$ GHz．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $\\dfrac{E_A}{\\alpha c}=\\dfrac{e}{4\\pi\\varepsilon_0a_0^2}\\cdot\\dfrac{4\\pi\\varepsilon_0\\hbar c}{e^2c}=\\dfrac\\hbar{ea_0^2}=B_{\\rm au}$．数値は $E_A=5.14\\times10^{11}$ V/m，$B_{\\rm au}=2.35\\times10^5$ T．（ハートリーエネルギーとボーア磁子が釣り合う磁場 $E_h/\\mu_B=2B_{\\rm au}$ も同程度．）原子単位の磁場は原子内の実際の磁場よりずっと大きい．\n\\textbf{(2)} 円電流 $I=ev/(2\\pi a_0)$ の中心磁場 $B=\\mu_0I/(2a_0)=\\mu_0ev/(4\\pi a_0^2)$．$v=\\alpha c$，$\\mu_0=1/(\\varepsilon_0c^2)$ を用いて\n\\[B_N=\\frac{e\\alpha}{4\\pi\\varepsilon_0a_0^2c}=\\frac{\\alpha E_A}{c}=\\alpha^2B_{\\rm au}\\approx12.5\\ {\\rm T}.\\]\n\\textbf{(3)} $|\\psi(0)|^2=1/(\\pi a_0^3)$，$|M(0)|=g_e\\mu_B\\cdot\\frac12|\\psi(0)|^2=\\mu_B/(\\pi a_0^3)$．\n\\[B=\\frac{2\\mu_0}{3}\\frac{\\mu_B}{\\pi a_0^3}\\approx16.7\\ {\\rm T}\\]\nで，古典的見積もりと同じく $\\alpha^2B_{\\rm au}$ 程度（軌道磁場ではなくスピンの接触場）．\n相互作用 $-\\boldsymbol\\mu_p\\cdot\\boldsymbol B=A\\,\\boldsymbol S\\cdot\\boldsymbol I/\\hbar^2$，$A=\\frac{2\\mu_0}3g_e\\mu_Bg_p\\mu_N|\\psi(0)|^2$．$\\boldsymbol S\\cdot\\boldsymbol I/\\hbar^2$ は $F=1$ で $1/4$，$F=0$ で $-3/4$ なので分裂は $A$：\n\\[\\Delta\\nu=\\frac Ah=\\frac{2\\mu_0}{3h}\\frac{g_eg_p\\mu_B\\mu_N}{\\pi a_0^3}\\approx1.42\\times10^9\\ {\\rm Hz}\\]\n（換算質量補正 $(1+m_e/m_p)^{-3}$ を入れると 1420.5 MHz で，観測値 1420.4 MHz の 21 cm 線に一致）．"
+   }
+  ],
+  "idea": {
+   "tex": "原子単位の磁場は実際の原子内磁場より 1/α^2 倍大きく，核位置の磁場は軌道模型でもスピンの接触場でも α^2 B_au ≈ 10 T 程度で，水素 21 cm 線を与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "原子単位",
+   "超微細構造",
+   "フェルミ接触相互作用",
+   "21cm線"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-175",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 2,
+  "minutes": 25,
+  "theme": "固定周波数光による減速の限界",
+  "topic": "固定周波数光による減速の限界",
+  "statement": {
+   "tex": "静止原子に共鳴する固定周波数の光（強度 $I=5I_{\\rm sat}$，$s=5$）を原子ビームに対向させて照射する．速度 $v$ の原子の減速度は（ドップラーシフト $kv$ を含めて）\n\\[ \\frac{dv}{dt}=-a_{\\max}\\frac{s}{1+s+4k^2v^2/\\gamma^2},\\qquad a_{\\max}=\\frac{\\hbar k\\gamma}{2m} \\]\nである．Na（$m=22.99\\,$u，$\\lambda=589\\,$nm，$\\gamma=2\\pi\\times10\\,$MHz）について考える．\n\\begin{enumerate}\n\\item 初速 $v_0$ から静止するまでの時間 $t_s$ と距離 $x_s$ を $v_0$ の関数として求めよ．\n\\item $v_0=659\\,$m/s のとき $kv_0/\\gamma$，$t_s$，$x_s$ を数値で求め，ゼーマン減速器（約 0.5 m）と比べよ．\n\\item 長さ $1\\,$m の領域で静止させられる最大の初速 $v_{\\max}$ を求めよ．$v_0$ が大きい極限での近似式も示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $t_s=\\dfrac{1}{sa_{\\max}}\\left[(1+s)v_0+\\dfrac{4k^2}{3\\gamma^2}v_0^3\\right]$，$x_s=\\dfrac1{sa_{\\max}}\\left[\\dfrac{(1+s)v_0^2}{2}+\\dfrac{k^2}{\\gamma^2}v_0^4\\right]$\n(2) $kv_0/\\gamma\\approx112$，$t_s\\approx2.4\\,$s，$x_s\\approx1.2\\,$km\n(3) $v_{\\max}\\approx112\\,$m/s；近似 $v_{\\max}\\simeq(sa_{\\max}\\gamma^2x/k^2)^{1/4}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $dt=-\\frac{dv}{sa_{\\max}}(1+s+4k^2v^2/\\gamma^2)$ を $v_0\\to0$ で積分して\n\\[ t_s=\\frac1{sa_{\\max}}\\left[(1+s)v_0+\\frac{4k^2}{3\\gamma^2}v_0^3\\right]. \\]\n$dx=v\\,dt$ より\n\\[ x_s=\\frac1{sa_{\\max}}\\left[\\frac{(1+s)v_0^2}{2}+\\frac{k^2}{\\gamma^2}v_0^4\\right]. \\]\n\n(2) $k=1.067\\times10^7\\,$m$^{-1}$，$\\gamma=6.28\\times10^7\\,$s$^{-1}$ で $kv_0/\\gamma=112$．$a_{\\max}=9.26\\times10^5\\,$m/s$^2$，$sa_{\\max}=4.63\\times10^6$．$t_s$ では第2項 $\\frac43(112)^2v_0=1.10\\times10^7$ が支配し $t_s=2.37\\,$s，$x_s$ では $(112)^2v_0^2=5.43\\times10^9$ が支配し $x_s=1.17\\times10^3\\,$m．減速が進むと共鳴に近づくはずだが，入口では離調が線幅の約 100 倍で散乱率が $\\sim10^{-4}$ に落ちているため，ゼーマン減速器の 0.5 m に対し 1 km 以上必要で実用にならない．ドップラーシフトを補償すること（磁場や周波数掃引）が本質であることが分かる．\n\n(3) $x_s(v_{\\max})=1\\,$m を解く．$v_0^4$ 項が支配的と仮定すると $v_{\\max}\\simeq(sa_{\\max}\\gamma^2x/k^2)^{1/4}=(4.63\\times10^6\\times(6.28\\times10^7)^2/(1.067\\times10^7)^2)^{1/4}=112.6\\,$m/s．第1項を含めて数値的に解くと $v_{\\max}=112.3\\,$m/s（このとき $kv/\\gamma\\approx19$ でやはりドップラー項が支配）．これは出力分布のごく低速側の原子のみで，捕獲速度の目安 $\\gamma\\sqrt{1+s}/2k\\approx7\\,$m/s よりは大きいものの，熱速度 659 m/s には遠く及ばない．"
+   }
+  ],
+  "idea": {
+   "tex": "固定周波数の共鳴光ではドップラー離調のため散乱率が激減し，減速距離は v0^4 で伸びる．ドップラー補償の必要性が定量化される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "レーザー冷却",
+   "ドップラーシフト",
+   "散乱力",
+   "原子ビーム減速",
+   "ナトリウム"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-176",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 2,
+  "minutes": 20,
+  "theme": "チャープ無し減速の停止時間と距離",
+  "topic": "チャープ無し減速の停止時間と距離",
+  "statement": {
+   "tex": "ナトリウム原子（質量 $m=23\\,{\\rm u}$，D 線波長 $\\lambda=589\\ {\\rm nm}$，$k=2\\pi/\\lambda$，自然幅 $\\Gamma=2\\pi\\times10\\ {\\rm MHz}$）を考える．飽和パラメータ $s$ の光による散乱率は，実効離調 $\\delta_{\\rm eff}$ に対し $R=\\frac{\\Gamma}{2}\\frac{s}{1+s+4\\delta_{\\rm eff}^2/\\Gamma^2}$，1 回の散乱あたりの運動量変化は平均 $\\hbar k$ とする．\\\\\n静止原子に共鳴する固定周波数のレーザー（$s=5$）を，速度 $v_0=300\\ {\\rm m/s}$ で飛来する原子に正面から当てる（周波数掃引も磁場補償もしない）．ドップラーシフトのみを考え，実効離調は $\\delta_{\\rm eff}=kv$ とする．\n\\begin{enumerate}\n\\item 原子が止まるまでの時間 $t_s$ と進む距離 $x_s$ を解析的に求め，数値を出せ．\n\\item 同じ $s$ で常に共鳴が保たれた場合（理想的な減速）の停止時間・距離と比べ，それぞれ何倍か．この結果が大きくなる理由を，減速が効率よく働く速度幅を見積もって説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $t_s=\\dfrac{(1+s)v_0+\\frac{4k^2}{3\\Gamma^2}v_0^3}{a_0s}\\approx0.225\\ {\\rm s}$，$x_s=\\dfrac{\\frac{1+s}{2}v_0^2+\\frac{k^2}{\\Gamma^2}v_0^4}{a_0s}\\approx51\\ {\\rm m}$（$a_0=\\hbar k\\Gamma/2m$）．\n(2) 時間で約 580 倍，距離で約 870 倍．効率よく減速されるのは $kv\\lesssim\\frac{\\Gamma}{2}\\sqrt{1+s}$，すなわち $v\\lesssim7\\ {\\rm m/s}$ 程度の原子だけだから．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $a_0=\\hbar k\\Gamma/(2m)=9.25\\times10^5\\ {\\rm m/s^2}$ として運動方程式は\n\\[ \\frac{dv}{dt}=-\\frac{a_0s}{1+s+(2kv/\\Gamma)^2}. \\]\n変数分離して $dt=-\\frac{1+s+4k^2v^2/\\Gamma^2}{a_0s}dv$，$v_0\\to0$ で積分すると\n\\[ t_s=\\frac{1}{a_0s}\\left[(1+s)v_0+\\frac{4k^2}{3\\Gamma^2}v_0^3\\right]. \\]\n同様に $dx=v\\,dt$ より\n\\[ x_s=\\frac{1}{a_0s}\\left[\\frac{1+s}{2}v_0^2+\\frac{k^2}{\\Gamma^2}v_0^4\\right]. \\]\n数値：$k=1.067\\times10^7\\ {\\rm m^{-1}}$，$kv_0/\\Gamma=50.9$ なので第 2 項が圧倒的で，$t_s=0.225\\ {\\rm s}$，$x_s=50.5\\ {\\rm m}$．\\\\\n\\textbf{(2)} 常に共鳴なら減速度 $a_0s/(1+s)$ 一定で $t_{\\rm id}=\\frac{(1+s)v_0}{a_0s}=3.9\\times10^{-4}\\ {\\rm s}$，$x_{\\rm id}=\\frac{(1+s)v_0^2}{2a_0s}=0.058\\ {\\rm m}$．比は\n\\[ \\frac{t_s}{t_{\\rm id}}=1+\\frac{4k^2v_0^2}{3(1+s)\\Gamma^2}\\approx578,\\qquad \\frac{x_s}{x_{\\rm id}}=1+\\frac{2k^2v_0^2}{(1+s)\\Gamma^2}\\approx866. \\]\n散乱力が半分以上残るのは $4k^2v^2/\\Gamma^2\\lesssim1+s$，すなわち $v\\lesssim\\frac{\\Gamma\\sqrt{1+s}}{2k}=7.2\\ {\\rm m/s}$ の狭い速度幅だけである．$v_0=300\\ {\\rm m/s}$ の原子はほとんどの時間を共鳴から $kv\\gg\\Gamma$ 離れた状態で過ごし，力は $(\\Gamma/2kv)^2$ に比例して激減する．このためドップラーシフトの補償（周波数掃引やゼーマン減速器）が不可欠となる．"
+   }
+  ],
+  "idea": {
+   "tex": "補償なしの散乱力減速ではローレンツ型の速度依存性のため停止時間が v0^3 項に支配され，理想減速より桁違いに長くなる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "散乱力",
+   "ドップラーシフト",
+   "原子ビーム減速",
+   "運動方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-177",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 2,
+  "minutes": 20,
+  "theme": "3準位系の反転分布しきい値",
+  "topic": "3準位系の反転分布しきい値",
+  "statement": {
+   "tex": "準位 $0$（基底），$1$，$2$ からなる3準位系を考え，個数密度を $N_0,N_1,N_2$，総数 $N=N_0+N_1+N_2$ を一定とする．光子流束 $\\Phi$ のポンプ光が $0\\leftrightarrow2$ を共鳴的に駆動し，吸収と誘導放出の断面積はともに $\\sigma$ である．準位 $2$ は速度定数 $k_{21}$ で非放射的に $1$ へ，準位 $1$ は速度定数 $k_{10}$ で自然放出により $0$ へ緩和する．$1\\leftrightarrow0$ の誘導過程は無視する．\n\\begin{enumerate}\n\\item 速度方程式を書き，定常状態での $N_1/N_0$ を $\\sigma\\Phi,k_{21},k_{10}$ で表せ．\n\\item 反転分布 $N_1>N_0$ が起こりうるための速度定数の条件と，しきい流束 $\\Phi_{\\rm th}$ を求めよ．\n\\item $\\Phi\\to\\infty$ の極限で準位 $1$ に溜まる割合 $N_1/N$ を求め，$k_{21}=10k_{10}$ のときの値を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{N_1}{N_0}=\\dfrac{k_{21}\\sigma\\Phi}{k_{10}(k_{21}+\\sigma\\Phi)}$．　(2) $k_{21}>k_{10}$ が必要，$\\Phi_{\\rm th}=\\dfrac{k_{10}k_{21}}{\\sigma(k_{21}-k_{10})}$．　(3) $\\dfrac{N_1}{N}=\\dfrac{k_{21}}{2k_{10}+k_{21}}$，$k_{21}=10k_{10}$ で $5/6$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 速度方程式は\n\\[ \\dot N_2=\\sigma\\Phi(N_0-N_2)-k_{21}N_2,\\quad \\dot N_1=k_{21}N_2-k_{10}N_1,\\quad \\dot N_0=-\\sigma\\Phi(N_0-N_2)+k_{10}N_1. \\]\n定常で $N_2=\\dfrac{\\sigma\\Phi}{\\sigma\\Phi+k_{21}}N_0$，$N_1=\\dfrac{k_{21}}{k_{10}}N_2$ より\n\\[ \\frac{N_1}{N_0}=\\frac{k_{21}\\sigma\\Phi}{k_{10}(k_{21}+\\sigma\\Phi)}. \\]\n(2) $N_1>N_0\\iff k_{21}\\sigma\\Phi>k_{10}k_{21}+k_{10}\\sigma\\Phi\\iff\\sigma\\Phi(k_{21}-k_{10})>k_{10}k_{21}$．$k_{21}\\le k_{10}$ では左辺が正にならず，どれだけ強くポンプしても反転しない（上準位 $2$ から速やかに $1$ へ落ち，$1$ がゆっくり抜けることが本質）．$k_{21}>k_{10}$ のとき\n\\[ \\Phi_{\\rm th}=\\frac{k_{10}k_{21}}{\\sigma(k_{21}-k_{10})}. \\]\n(3) $\\Phi\\to\\infty$ で $N_2\\to N_0$，$N_1\\to(k_{21}/k_{10})N_0$．よって\n\\[ \\frac{N_1}{N}=\\frac{k_{21}/k_{10}}{2+k_{21}/k_{10}}=\\frac{k_{21}}{2k_{10}+k_{21}}. \\]\n$k_{21}=10k_{10}$ なら $10/12=5/6$．ポンプ遷移が飽和して $N_2=N_0$ に固定されるため，どれほど強くポンプしても全原子を準位1に集めることはできない．"
+   }
+  ],
+  "idea": {
+   "tex": "ポンプ遷移の誘導放出による飽和（$N_2\\to N_0$）と緩和速度の大小関係が，反転の可否と上限を決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "レート方程式",
+   "3準位レーザー",
+   "反転分布",
+   "飽和",
+   "ポンピング"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-178",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 2,
+  "minutes": 25,
+  "theme": "Na D線の微細構造から有効核電荷",
+  "topic": "Na D線の微細構造から有効核電荷",
+  "statement": {
+   "tex": "ナトリウムの D 線は，波長 $\\lambda_a=588.9950\\,\\mathrm{nm}$ と $\\lambda_b=589.5924\\,\\mathrm{nm}$ の2本からなり，いずれも 3p 準位から基底状態 $3\\,{}^2S_{1/2}$ への遷移である．$hc=1239.842\\,\\mathrm{eV\\,nm}$，$\\alpha=1/137.036$，$\\mathrm{Ry}=13.606\\,\\mathrm{eV}$，$\\mu_B=5.788\\times10^{-5}\\,\\mathrm{eV/T}$ とする．\n\\begin{enumerate}\n\\item 3p 準位の微細構造分裂 $\\Delta E$ を eV と $\\mathrm{cm^{-1}}$ で求めよ．どちらの線が $3\\,{}^2P_{3/2}$ からの遷移か．\n\\item 3p 電子が中心力 $U(r)=-Z_{\\rm eff}e^2/(4\\pi\\varepsilon_0r)$ と水素様の動径波動関数をもつと仮定すると，スピン軌道分裂は $\\Delta E=\\dfrac{Z_{\\rm eff}^4\\alpha^2\\,\\mathrm{Ry}}{n^3\\ell(\\ell+1)}$ となることを示し，(1) から $Z_{\\rm eff}$ を求めよ．$Z_{\\rm eff}$ が1よりかなり大きくなる物理的理由を述べよ．\n\\item 弱い磁場中で各線は何本に分裂するか．各準位のランデの $g_J$ を求めて答えよ．また，$\\mu_BB=\\Delta E$ となる磁場の大きさを求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Delta E\\approx2.13\\times10^{-3}\\,\\mathrm{eV}$，$\\approx17.2\\,\\mathrm{cm^{-1}}$；短波長側 588.9950 nm が ${}^2P_{3/2}$ から　(2) 導出（解説参照），$Z_{\\rm eff}\\approx3.55$；スピン軌道相互作用は核近くで大きく，3p 電子が内殻に侵入して遮蔽の弱い核電荷を感じるため　(3) $g(^2S_{1/2})=2$，$g(^2P_{1/2})=2/3$，$g(^2P_{3/2})=4/3$；長波長線は4本，短波長線は6本；$B\\approx37$ T"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Delta E=hc\\Bigl(\\dfrac1{\\lambda_a}-\\dfrac1{\\lambda_b}\\Bigr)=1239.842\\times\\Bigl(\\dfrac1{588.9950}-\\dfrac1{589.5924}\\Bigr)\\,\\mathrm{eV}\\approx2.133\\times10^{-3}$ eV．波数では $10^7(1/588.9950-1/589.5924)\\approx17.20\\,\\mathrm{cm^{-1}}$．アルカリでは $j=\\ell+1/2$ の準位が高いので，エネルギーの大きい（短波長の）588.9950 nm 線が ${}^2P_{3/2}\\to{}^2S_{1/2}$．\n(2) $H_{\\rm so}=\\dfrac{1}{2m^2c^2}\\dfrac1r\\dfrac{dU}{dr}\\boldsymbol L\\cdot\\boldsymbol S=\\dfrac{Z_{\\rm eff}e^2}{4\\pi\\varepsilon_0}\\dfrac{1}{2m^2c^2r^3}\\boldsymbol L\\cdot\\boldsymbol S$．$\\boldsymbol L\\cdot\\boldsymbol S=\\frac{\\hbar^2}2[j(j+1)-\\ell(\\ell+1)-\\tfrac34]$ は $j=\\ell\\pm\\frac12$ の間で $\\hbar^2(\\ell+\\frac12)$ だけ違う．水素様の $\\langle r^{-3}\\rangle=\\dfrac{Z_{\\rm eff}^3}{a_0^3n^3\\ell(\\ell+\\frac12)(\\ell+1)}$ を使うと\n\\[\\Delta E=\\frac{Z_{\\rm eff}^4e^2\\hbar^2}{4\\pi\\varepsilon_0\\,2m^2c^2a_0^3\\,n^3\\ell(\\ell+1)}=\\frac{Z_{\\rm eff}^4\\alpha^2\\mathrm{Ry}}{n^3\\ell(\\ell+1)}\\]\n（$\\hbar^2/(m^2c^2a_0^2)=\\alpha^2$，$e^2/(4\\pi\\varepsilon_0a_0)=2\\mathrm{Ry}$）．$n=3,\\ell=1$ で $Z_{\\rm eff}^4=\\dfrac{54\\,\\Delta E}{\\alpha^2\\mathrm{Ry}}=\\dfrac{54\\times2.133\\times10^{-3}}{5.325\\times10^{-5}\\times13.606}\\approx159$，$Z_{\\rm eff}\\approx3.55$．\n外から見た核電荷は内殻10個の電子で遮蔽されて1に近いが，$\\langle r^{-1}dU/dr\\rangle$ は $r^{-3}$ の重みで核近くの寄与が支配的である．3p 電子は内殻の内側にも浸み込み，そこでは遮蔽の弱い大きな核電荷（最大 $Z=11$）を感じるため，有効値が1よりずっと大きくなる．\n(3) $g_J=1+\\dfrac{j(j+1)+s(s+1)-\\ell(\\ell+1)}{2j(j+1)}$ より $^2S_{1/2}$：2，$^2P_{1/2}$：$2/3$，$^2P_{3/2}$：$4/3$．遷移エネルギーのずれは $\\mu_BB(g'm_j'-gm_j)$，$\\Delta m_j=0,\\pm1$．\n長波長線（$P_{1/2}\\leftrightarrow S_{1/2}$）：$g'm'-gm$ は $\\pm\\frac43$（$\\Delta m=\\pm1$ 型），$\\pm\\frac23$（$\\Delta m=0$）の4本．短波長線（$P_{3/2}\\leftrightarrow S_{1/2}$）：$\\pm\\frac13,\\pm1,\\pm\\frac53$ の6本（2つの $g$ が異なるので縮退しない）．\n$B=\\Delta E/\\mu_B=2.133\\times10^{-3}/5.788\\times10^{-5}\\approx36.8$ T．これより十分弱い磁場では異常ゼーマン効果，同程度以上ではパッシェン–バック効果になる．"
+   }
+  ],
+  "idea": {
+   "tex": "アルカリのD線分裂から水素様公式で逆算した有効核電荷は，外から見た遮蔽電荷よりずっと大きく，スピン軌道相互作用が核近傍で決まることを示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "微細構造",
+   "スピン軌道相互作用",
+   "ナトリウムD線",
+   "ランデのg因子",
+   "ゼーマン効果"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-179",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 2,
+  "minutes": 25,
+  "theme": "D線の異常ゼーマン分裂と分解能",
+  "topic": "D線の異常ゼーマン分裂と分解能",
+  "statement": {
+   "tex": "一電子原子の ${}^2S_{1/2}$，${}^2P_{1/2}$，${}^2P_{3/2}$ 準位が弱い磁場 $B$ 中に置かれる．エネルギー変化は $\\delta E=g_J\\mu_BBm_j$（$g_s=2$）とする．\n\\begin{enumerate}\n\\item 3つの準位のランデ $g$ 因子を求めよ．\n\\item ${}^2P_{1/2}\\to{}^2S_{1/2}$ 線と ${}^2P_{3/2}\\to{}^2S_{1/2}$ 線は，それぞれ何本に分かれるか．各成分の光子エネルギーのずれを $\\mu_BB$ 単位で求めよ（選択則 $\\Delta m_j=0,\\pm1$）．\n\\item ナトリウムの D$_2$ 線（$\\lambda=588.59$ nm）の成分をすべて分離して観測するには，分解能 $\\lambda/\\Delta\\lambda=1.0\\times10^5$ の分光器でどれだけ以上の磁場が必要か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $g(S_{1/2})=2$，$g(P_{1/2})=2/3$，$g(P_{3/2})=4/3$　(2) $P_{1/2}$：4本，$\\pm\\frac23,\\pm\\frac43$；$P_{3/2}$：6本，$\\pm\\frac13,\\pm1,\\pm\\frac53$　(3) $B\\gtrsim0.55$ T"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $g_J=1+\\dfrac{j(j+1)-\\ell(\\ell+1)+s(s+1)}{2j(j+1)}$．$S_{1/2}$：$1+\\frac{3/4+3/4}{3/2}=2$．$P_{1/2}$：$1+\\frac{3/4-2+3/4}{3/2}=\\frac23$．$P_{3/2}$：$1+\\frac{15/4-2+3/4}{15/2}=\\frac43$．\n(2) ずれは $(g_um_u-g_lm_l)\\mu_BB$．\n$P_{1/2}\\to S_{1/2}$：$m_u,m_l=\\pm\\frac12$ の4通りすべて許容．$\\frac23\\cdot\\frac12-2\\cdot\\frac12=-\\frac23$，$\\frac23\\cdot\\frac12+1=\\frac43$，$-\\frac13-1=-\\frac43$，$-\\frac13+1=\\frac23$．よって4本：$\\pm\\frac23,\\pm\\frac43$．\n$P_{3/2}\\to S_{1/2}$：$\\frac43m_u-2m_l$ で $|m_u-m_l|\\le1$．$(\\frac32,\\frac12)$：$1$；$(\\frac12,\\frac12)$：$-\\frac13$；$(\\frac12,-\\frac12)$：$\\frac53$；$(-\\frac12,\\frac12)$：$-\\frac53$；$(-\\frac12,-\\frac12)$：$\\frac13$；$(-\\frac32,-\\frac12)$：$-1$．よって6本：$\\pm\\frac13,\\pm1,\\pm\\frac53$．\n(3) D$_2$ の隣り合う成分の間隔はすべて $\\frac23\\mu_BB$．分光器で分離できるエネルギー差は $E/\\mathcal R_p$（$E=hc/\\lambda=2.107$ eV）．\n\\[ \\frac23\\mu_BB\\ge\\frac{E}{\\mathcal R_p}\\ \\Rightarrow\\ B\\ge\\frac{3E}{2\\mu_B\\mathcal R_p}=\\frac{3\\times2.107}{2\\times5.788\\times10^{-5}\\times10^5}\\ {\\rm T}\\approx0.55\\ {\\rm T}. \\]\n（このとき $\\mu_BB\\approx3\\times10^{-5}$ eV は微細構造分裂 $\\sim10^{-3}$ eV より十分小さく，弱磁場近似が成り立つ．）"
+   }
+  ],
+  "idea": {
+   "tex": "ランデ因子の違いが異常ゼーマン効果の非等間隔分裂を生む．D2線の成分間隔 (2/3)μB B と分光器の分解能から必要磁場を出す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ゼーマン効果",
+   "ランデのg因子",
+   "選択則",
+   "分解能"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-180",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 2,
+  "minutes": 25,
+  "theme": "横Doppler効果と原子ビーム励起",
+  "topic": "横Doppler効果と原子ビーム励起",
+  "statement": {
+   "tex": "静止した原子の共鳴周波数が $\\nu_0=c/\\lambda_0$（$\\lambda_0=350\\,\\mathrm{nm}$），上準位の自然幅が周波数の半値全幅で $\\Gamma=21.6\\,\\mathrm{MHz}$ の遷移を考える．原子は実験室系で $x$ 軸正方向に速さ $v=550\\,\\mathrm{m/s}$ で運動しており，レーザー光は実験室系で $x$ 軸と角 $\\theta$ をなす向きに進む（$\\theta$ はレーザーの進行方向と原子の速度のなす角）．$\\beta=v/c$，$\\gamma=(1-\\beta^2)^{-1/2}$ とする．\n\\begin{enumerate}\n\\item $\\theta=90^\\circ$ のとき，共鳴させるのに必要なレーザー周波数 $\\nu_L$ と $\\nu_0$ の差 $\\nu_L-\\nu_0$ を求め，$\\Gamma$ との比を評価せよ．\n\\item レーザー周波数を $\\nu_L=\\nu_0$ のまま共鳴させるには，$\\theta$ を $90^\\circ$ からどちら向きに，どれだけ（rad）傾ければよいか．$\\beta$ の最低次で答え，数値も示せ．\n\\item 実際の原子ジェットでは速度の向きが $x$ 軸から角 $\\delta$（$|\\delta|\\ll1$）だけばらつく．$\\theta=90^\\circ$，$\\nu_L=\\nu_0$ で，1次Doppler偏移が $\\Gamma/2$ を超えない条件から許される $|\\delta|$ の上限を求めよ．また，$x$ 方向の幅 $w=2\\,\\mathrm{mm}$ のパルスレーザー光束で，通過するすべての原子に少なくとも1回パルスを当てるのに必要な最小繰り返し周波数を求めよ（パルス幅は無視）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\nu_L-\\nu_0=\\nu_0(1/\\gamma-1)\\approx-\\nu_0\\beta^2/2\\approx-1.44\\,\\mathrm{kHz}$，$\\Gamma$ の約 $6.7\\times10^{-5}$ 倍（無視できる）．　(2) $\\cos\\theta=(1-1/\\gamma)/\\beta\\approx\\beta/2$，すなわち原子の進行方向側へ $\\beta/2\\approx9.2\\times10^{-7}\\,\\mathrm{rad}$ 傾ける．　(3) $|\\delta|\\le\\Gamma\\lambda_0/(2v)\\approx6.9\\times10^{-3}\\,\\mathrm{rad}\\approx0.39^\\circ$，繰り返し周波数 $f\\ge v/w=275\\,\\mathrm{kHz}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "原子の静止系で見た光の周波数はDoppler公式より\n\\[ \\nu'=\\gamma\\nu_L(1-\\beta\\cos\\theta). \\]\n共鳴条件は $\\nu'=\\nu_0$．\n\\begin{enumerate}\n\\item $\\theta=90^\\circ$ では $\\nu'=\\gamma\\nu_L$（時間の遅れによる横Doppler効果）．よって $\\nu_L=\\nu_0/\\gamma$，\n\\[ \\nu_L-\\nu_0=\\nu_0\\left(\\frac1\\gamma-1\\right)\\approx-\\frac{\\nu_0\\beta^2}{2}. \\]\n$\\nu_0=c/\\lambda_0=8.565\\times10^{14}\\,\\mathrm{Hz}$，$\\beta=1.835\\times10^{-6}$ より $\\nu_L-\\nu_0\\approx-1.44\\times10^{3}\\,\\mathrm{Hz}$．$\\Gamma$ との比は $6.7\\times10^{-5}$ で，2次の効果は線幅に比べて完全に無視できる．\n\\item $\\nu_L=\\nu_0$ とおくと $\\gamma(1-\\beta\\cos\\theta)=1$，すなわち\n\\[ \\cos\\theta=\\frac{1-1/\\gamma}{\\beta}\\approx\\frac{\\beta}{2}>0. \\]\n$\\cos\\theta>0$ なのでレーザーは原子の速度方向の成分をもつ向き（原子を追いかける向き）に傾け，$90^\\circ-\\theta\\approx\\beta/2=9.2\\times10^{-7}\\,\\mathrm{rad}$．1次Doppler効果による赤方偏移で時間の遅れによる青方偏移を打ち消す．\n\\item 速度の向きが $\\delta$ ずれると，光の進行方向と速度のなす角は $90^\\circ\\mp\\delta$ となり，1次の偏移は $|\\Delta\\nu|\\approx\\nu_0\\beta|\\sin\\delta|\\approx(v/\\lambda_0)|\\delta|$．$v/\\lambda_0=1.571\\times10^{9}\\,\\mathrm{Hz}$．条件 $|\\Delta\\nu|\\le\\Gamma/2$ より\n\\[ |\\delta|\\le\\frac{\\Gamma\\lambda_0}{2v}=\\frac{21.6\\times10^{6}}{2\\times1.571\\times10^{9}}=6.9\\times10^{-3}\\,\\mathrm{rad}\\approx0.39^\\circ. \\]\n原子が光束を横切る時間は $w/v=3.64\\,\\mu\\mathrm{s}$．この間に必ず1パルス来るには周期 $\\le w/v$，すなわち $f\\ge v/w=275\\,\\mathrm{kHz}$．\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "運動原子の共鳴条件を相対論的Doppler公式で扱い，横Doppler（2次）と角度ずれによる1次偏移の大きさを比較する．直角入射でも打ち消し角が存在することを示す逆問題．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "Doppler効果",
+   "横Doppler効果",
+   "自然幅",
+   "原子ビーム",
+   "レーザー分光"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-181",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 2,
+  "minutes": 25,
+  "theme": "2元素のデータから遮蔽定数を決めるMoseley則",
+  "topic": "2元素のデータから遮蔽定数を決めるMoseley則",
+  "statement": {
+   "tex": "Moseley の法則によれば，K$\\alpha$ 線の波長 $\\lambda$ は $1/\\lambda=C(Z-s)^2$（$C,s$ は定数）に従う．銅（$Z=29$）と モリブデン（$Z=42$）の K$\\alpha$ 線の波長はそれぞれ $0.1541\\,\\mathrm{nm}$，$0.0711\\,\\mathrm{nm}$ である．\n\\begin{enumerate}\n\\item これら 2 つのデータだけから遮蔽定数 $s$ を求めよ．\n\\item 銀（$Z=47$）の K$\\alpha$ 線の波長を予測せよ．\n\\item K$\\alpha$ 線の波長が $0.2290\\,\\mathrm{nm}$ の元素の原子番号を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $s\\approx1.47$　(2) $0.0563\\,\\mathrm{nm}$　(3) $Z=24$（Cr）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\sqrt{1/\\lambda}\\propto Z-s$ より\n\\[ \\sqrt{\\frac{\\lambda_{\\rm Mo}}{\\lambda_{\\rm Cu}}}=\\frac{29-s}{42-s},\\qquad \\sqrt{\\frac{0.0711}{0.1541}}=0.6793. \\]\n$29-s=0.6793(42-s)$ を解いて $s=\\dfrac{29-28.53}{1-0.6793}=1.47$．\n\n(2) $\\lambda_{\\rm Ag}=\\lambda_{\\rm Cu}\\left(\\dfrac{29-s}{47-s}\\right)^2=0.1541\\times\\left(\\dfrac{27.53}{45.53}\\right)^2=0.0563\\,\\mathrm{nm}$．\n\n(3) $Z-s=(29-s)\\sqrt{\\lambda_{\\rm Cu}/\\lambda}=27.53\\times\\sqrt{0.1541/0.2290}=22.58$，$Z=24.05\\approx24$．クロムである．"
+   }
+  ],
+  "idea": {
+   "tex": "√(1/λ) が Z の 1 次関数であることを使えば，2 点から遮蔽定数を決め，未知元素を同定できる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) $Z$：24"
+  },
+  "methods": [],
+  "tags": [
+   "Moseleyの法則",
+   "Kα線",
+   "遮蔽定数",
+   "元素同定"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "QM-12-125",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -8407,6 +9130,1255 @@
   }
  },
  {
+  "id": "QM-12-182",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 3,
+  "minutes": 35,
+  "theme": "スピン軌道相互作用とゼーマン効果の競合",
+  "topic": "スピン軌道相互作用とゼーマン効果の競合",
+  "statement": {
+   "tex": "水素原子の $n=2,\\ l=1$ の6状態 $|m_l,m_s\\rangle$ に，スピン軌道相互作用 $\\beta\\boldsymbol L\\cdot\\boldsymbol S$（$\\beta>0$）と $z$ 方向の磁場によるゼーマン項 $\\frac{\\mu_BB}{\\hbar}(L_z+2S_z)$ が加わる．\n\\begin{enumerate}\n\\item $B=0$ でのエネルギーと縮退度を求めよ．\n\\item $m_j=m_l+m_s=+\\frac12$ の部分空間での $2\\times2$ 行列を書き，エネルギーを任意の $B$ について求めよ．\n\\item (2) の結果を $B\\to0$ で展開し，$j=3/2$ と $j=1/2$ の準位の磁場に対する傾きから，それぞれのランデの $g$ 因子を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $j=3/2$：$\\frac{\\beta\\hbar^2}{2}$（4重），$j=1/2$：$-\\beta\\hbar^2$（2重）．\n(2) $\\begin{pmatrix}-\\frac{\\beta\\hbar^2}2&\\frac{\\beta\\hbar^2}{\\sqrt2}\\\\\\frac{\\beta\\hbar^2}{\\sqrt2}&\\mu_BB\\end{pmatrix}$（基底 $|1,\\downarrow\\rangle,|0,\\uparrow\\rangle$），$E_\\pm=\\frac{\\mu_BB-\\beta\\hbar^2/2}{2}\\pm\\sqrt{\\left(\\frac{\\mu_BB+\\beta\\hbar^2/2}{2}\\right)^2+\\frac{\\beta^2\\hbar^4}{2}}$．\n(3) 傾き $\\frac23\\mu_B$（$j=3/2$），$\\frac13\\mu_B$（$j=1/2$）；$g_{3/2}=\\frac43$，$g_{1/2}=\\frac23$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol L\\cdot\\boldsymbol S=\\frac12(J^2-L^2-S^2)$ より $j=3/2$：$\\frac{\\hbar^2}{2}(\\frac{15}4-2-\\frac34)=\\frac{\\hbar^2}{2}$，$j=1/2$：$\\frac{\\hbar^2}2(\\frac34-2-\\frac34)=-\\hbar^2$．縮退度は $2j+1$ で4と2．\n(2) $\\boldsymbol L\\cdot\\boldsymbol S=L_zS_z+\\frac12(L_+S_-+L_-S_+)$．対角：$\\langle1,\\downarrow|L_zS_z|1,\\downarrow\\rangle=-\\frac{\\hbar^2}2$，$\\langle0,\\uparrow|\\cdot|0,\\uparrow\\rangle=0$．非対角：$\\frac12\\langle0,\\uparrow|L_-S_+|1,\\downarrow\\rangle=\\frac12(\\sqrt2\\hbar)(\\hbar)=\\frac{\\hbar^2}{\\sqrt2}$．ゼーマン項：$|1,\\downarrow\\rangle$ で $\\mu_BB(1-1)=0$，$|0,\\uparrow\\rangle$ で $\\mu_BB$．固有値は答えの通り（$2\\times2$ の公式）．\n(3) $B=0$ で $E_+=\\frac{\\beta\\hbar^2}{2}$（$j=3/2$），$E_-=-\\beta\\hbar^2$（$j=1/2$）．平方根を $S(B)$ とおくと $S(0)=\\frac34\\beta\\hbar^2$，$S'(0)=\\frac{(\\beta\\hbar^2/4)(\\mu_B/2)}{S(0)}=\\frac{\\mu_B}{6}$．よって $E_+'=\\frac{\\mu_B}2+\\frac{\\mu_B}6=\\frac23\\mu_B$，$E_-'=\\frac{\\mu_B}2-\\frac{\\mu_B}6=\\frac13\\mu_B$．$\\Delta E=g_j\\mu_Bm_jB$，$m_j=\\frac12$ より $g_{3/2}=\\frac43$，$g_{1/2}=\\frac23$（ランデの公式 $g_j=1+\\frac{j(j+1)-l(l+1)+s(s+1)}{2j(j+1)}$ と一致）．強磁場では $E_+\\to\\mu_BB$（$|0,\\uparrow\\rangle$），$E_-\\to-\\beta\\hbar^2/2$（$|1,\\downarrow\\rangle$）に近づき，パッシェン・バック領域に移る．"
+   }
+  ],
+  "idea": {
+   "tex": "m_j を保存量として2x2行列に落とせば，弱磁場のランデ g と強磁場のパッシェン・バック効果を1つの式でつなげる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "スピン軌道相互作用",
+   "ゼーマン効果",
+   "ランデのg因子",
+   "パッシェン・バック効果"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-183",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 3,
+  "minutes": 35,
+  "theme": "回転双極子の古典放射とアインシュタインA係数",
+  "topic": "回転双極子の古典放射とアインシュタインA係数",
+  "statement": {
+   "tex": "水素原子の電子が $\\psi(0)=c_g\\phi_{100}+c_e\\phi_{211}$（$|c_g|^2+|c_e|^2=1$）にある．$\\omega=(E_2-E_1)/\\hbar$ とし，行列要素 $\\langle100|x|211\\rangle=-\\frac{128}{243}a_0$，$\\langle100|y|211\\rangle=-\\frac{128i}{243}a_0$，$\\langle100|z|211\\rangle=0$ を用いてよい．\n\\begin{enumerate}\n\\item $\\langle\\boldsymbol r\\rangle(t)$ が $xy$ 面内の等速円運動になることを示し，半径 $R$ と回転の向きを求めよ．\n\\item 電気双極子 $\\boldsymbol p=-e\\langle\\boldsymbol r\\rangle$ の古典的放射パワー（ラーモア公式 $P=|\\ddot{\\boldsymbol p}|^2/(6\\pi\\varepsilon_0c^3)$）を求め，$P/(\\hbar\\omega)=A\\,|c_g|^2|c_e|^2$ と書けることを示せ．ただし $A=\\dfrac{\\omega^3e^2|\\langle100|\\boldsymbol r|211\\rangle|^2}{3\\pi\\varepsilon_0\\hbar c^3}$ は $2p\\to1s$ の自然放出率である．$A$ と寿命 $1/A$ の数値も求めよ．\n\\item 円運動する双極子の放射では，角運動量 $z$ 成分の放出率と放射パワーの比が $1/\\omega$ である．このことから光子1個が持ち去る角運動量 $z$ 成分を求め，状態 $\\phi_{211}\\to\\phi_{100}$ の変化と整合することを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R=\\tfrac{256}{243}|c_gc_e|a_0$，$+z$ から見て反時計回り（角速度 $\\omega$）．\n(2) $P=\\dfrac{e^2R^2\\omega^4}{6\\pi\\varepsilon_0c^3}$，$P/\\hbar\\omega=A|c_g|^2|c_e|^2$．$A\\approx6.27\\times10^8\\ \\mathrm{s^{-1}}$，$1/A\\approx1.6\\ \\mathrm{ns}$．\n(3) 光子1個あたり $+\\hbar$．$L_z$ が $\\hbar\\to0$ に変わることと一致．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $c_g=|c_g|e^{i\\alpha}$，$c_e=|c_e|e^{i\\beta}$，$\\delta=\\beta-\\alpha$，$M=\\tfrac{128}{243}a_0$ とおく．干渉項だけが残り\n\\[ \\langle x\\rangle=2\\mathrm{Re}[c_g^*c_e(-M)e^{-i\\omega t}]=-2|c_gc_e|M\\cos(\\omega t-\\delta), \\]\n\\[ \\langle y\\rangle=2\\mathrm{Re}[c_g^*c_e(-iM)e^{-i\\omega t}]=-2|c_gc_e|M\\sin(\\omega t-\\delta),\\quad\\langle z\\rangle=0. \\]\n半径 $R=2|c_gc_e|M=\\tfrac{256}{243}|c_gc_e|a_0$ の円を角速度 $\\omega$ で $x\\to y$ の向き（$+z$ から見て反時計回り）に回る．\n(2) $|\\ddot{\\boldsymbol p}|^2=e^2R^2\\omega^4$ なので $P=e^2R^2\\omega^4/(6\\pi\\varepsilon_0c^3)$．$|\\langle100|\\boldsymbol r|211\\rangle|^2=|M|^2+|M|^2=2M^2$，$R^2=4|c_gc_e|^2M^2$ より\n\\[ \\frac{P}{\\hbar\\omega}=\\frac{4|c_g|^2|c_e|^2M^2e^2\\omega^3}{6\\pi\\varepsilon_0\\hbar c^3}=|c_g|^2|c_e|^2\\cdot\\frac{2M^2e^2\\omega^3}{3\\pi\\varepsilon_0\\hbar c^3}=A|c_g|^2|c_e|^2. \\]\n数値：$\\hbar\\omega=\\tfrac34\\times13.6\\ \\mathrm{eV}=10.2\\ \\mathrm{eV}$，$\\omega=1.55\\times10^{16}\\ \\mathrm{s^{-1}}$，$2M^2=2(0.527a_0)^2$ を代入して $A\\approx6.27\\times10^8\\ \\mathrm{s^{-1}}$，寿命 $1.6\\ \\mathrm{ns}$．\n半古典描像では，放射は基底と励起の両方の成分があるときだけ起こり，率は $|c_g|^2|c_e|^2$ に比例する．$|c_e|\\approx1$ では放射が始まらないので，自然放出の開始には場の量子化（真空ゆらぎ）が必要であることがわかる．\n(3) $dL_z/dt=P/\\omega$ なので，エネルギー $\\hbar\\omega$ を放出するごとに角運動量 $\\hbar\\omega/\\omega=\\hbar$ が持ち去られる．原子の $L_z$ は $\\hbar$（$m=1$）から $0$（$m=0$）に変わるので，角運動量保存と整合する（右回り円偏光の光子として $+z$ 方向に放出される）．"
+   }
+  ],
+  "idea": {
+   "tex": "重ね合わせ状態の回転する双極子の古典放射は，ちょうど A 係数 × 母集団積を与え，光子が持ち去る角運動量 ħ も再現する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "自然放出",
+   "アインシュタインA係数",
+   "ラーモア公式",
+   "双極子遷移",
+   "角運動量"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-184",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 3,
+  "minutes": 35,
+  "theme": "2p準位の中間磁場ゼーマン効果",
+  "topic": "2p準位の中間磁場ゼーマン効果",
+  "statement": {
+   "tex": "水素の 2p 準位（$\\ell=1$，$s=\\tfrac12$ の6状態）を，スピン軌道相互作用と磁場 $B\\hat z$ を含む\n\\[ H=\\frac{\\xi}{\\hbar^2}\\boldsymbol L\\cdot\\boldsymbol S+\\frac{\\mu_BB}{\\hbar}(L_z+2S_z)\\qquad(\\xi>0) \\]\nで記述する．$b=\\mu_BB$ とし，基底 $|m_\\ell,m_s\\rangle$ を用いる．\n\\begin{enumerate}\n\\item $m_j=m_\\ell+m_s$ が保存することを用いて，6状態のエネルギーを $b$ の任意の大きさについて厳密に求めよ．\n\\item $b\\ll\\xi$ で各準位の $b$ に比例する傾きを求め，$j=\\tfrac32,\\tfrac12$ のランデ $g$ 因子 $g_j=1+\\dfrac{j(j+1)-\\ell(\\ell+1)+\\frac34}{2j(j+1)}$ と一致することを確かめよ．\n\\item $b\\gg\\xi$ での漸近形を求め，$m_\\ell,m_s$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $m_j=\\pm\\tfrac32$：$\\tfrac\\xi2\\pm2b$．$m_j=\\tfrac12$：$\\tfrac b2-\\tfrac\\xi4\\pm\\tfrac14\\sqrt{4b^2+4b\\xi+9\\xi^2}$．$m_j=-\\tfrac12$：$-\\tfrac b2-\\tfrac\\xi4\\pm\\tfrac14\\sqrt{4b^2-4b\\xi+9\\xi^2}$\n(2) $j=\\tfrac32$：傾き $\\tfrac43m_j$；$j=\\tfrac12$：$\\tfrac23m_j$（$g_{3/2}=\\tfrac43$，$g_{1/2}=\\tfrac23$ と一致）\n(3) $E\\to b(m_\\ell+2m_s)+\\xi m_\\ell m_s$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$\\boldsymbol L\\cdot\\boldsymbol S=L_zS_z+\\frac12(L_+S_-+L_-S_+)$ は $m_j$ を保存し，ゼーマン項も対角なので $m_j$ ごとにブロック化できる．$B=0$ では $\\boldsymbol L\\cdot\\boldsymbol S/\\hbar^2=\\frac12[j(j+1)-2-\\frac34]$ より $j=\\frac32$ で $\\xi/2$，$j=\\frac12$ で $-\\xi$．\n\n(1) $m_j=\\frac32$：$|1,\\uparrow\\rangle$ のみ．$\\frac\\xi2+b(1+1)=\\frac\\xi2+2b$．$m_j=-\\frac32$ も同様に $\\frac\\xi2-2b$．\n$m_j=\\frac12$：基底 $|1,\\downarrow\\rangle,|0,\\uparrow\\rangle$．対角は $-\\frac\\xi2+0$，$0+b$．非対角 $\\frac\\xi2\\langle1,\\downarrow|L_+S_-|0,\\uparrow\\rangle/\\hbar^2=\\frac{\\xi}{\\sqrt2}$．\n\\[ \\begin{pmatrix}-\\xi/2&\\xi/\\sqrt2\\\\ \\xi/\\sqrt2&b\\end{pmatrix}\\Rightarrow E=\\frac b2-\\frac\\xi4\\pm\\sqrt{\\left(\\frac b2+\\frac\\xi4\\right)^2+\\frac{\\xi^2}2}=\\frac b2-\\frac\\xi4\\pm\\frac14\\sqrt{4b^2+4b\\xi+9\\xi^2}. \\]\n$m_j=-\\frac12$：基底 $|{-1},\\uparrow\\rangle,|0,\\downarrow\\rangle$，対角 $-\\frac\\xi2+0$，$-b$，非対角 $\\frac\\xi{\\sqrt2}$ で，$b\\to-b$ とした式になる．\n\n(2) $\\sqrt{9\\xi^2+4b\\xi+\\cdots}\\simeq3\\xi+\\frac{2b}{3}$．$m_j=\\frac12$：上 $\\frac\\xi2+\\frac23b$，下 $-\\xi+\\frac13b$．$m_j=-\\frac12$：上 $\\frac\\xi2-\\frac23b$，下 $-\\xi-\\frac13b$．$m_j=\\pm\\frac32$ は $\\pm2b$．よって $j=\\frac32$ 群の傾きは $m_j=\\pm\\frac32,\\pm\\frac12$ に対し $\\pm2b,\\pm\\frac23b$，すなわち $\\frac43m_jb$．$j=\\frac12$ 群は $\\pm\\frac13b=\\frac23m_jb$．ランデの式で $g_{3/2}=1+\\frac{15/4-2+3/4}{15/2}=\\frac43$，$g_{1/2}=1+\\frac{3/4-2+3/4}{3/2}=\\frac23$ と一致．\n\n(3) $b\\gg\\xi$：$\\frac14\\sqrt{4b^2\\pm4b\\xi+9\\xi^2}\\simeq\\frac b2\\pm\\frac\\xi4$．$m_j=\\frac12$：$b$（$=|0,\\uparrow\\rangle$：$m_\\ell+2m_s=1$，$m_\\ell m_s=0$），$-\\frac\\xi2$（$|1,\\downarrow\\rangle$：$0$，$-\\frac12$）．$m_j=-\\frac12$：$-\\frac\\xi2$（$|{-1},\\uparrow\\rangle$），$-b$（$|0,\\downarrow\\rangle$）．$m_j=\\pm\\frac32$ はそのまま．すべて $b(m_\\ell+2m_s)+\\xi m_\\ell m_s$（パッシェン・バック領域）．同じ $m_j$ の準位どうしは交差しない（回避交差）．"
+   }
+  ],
+  "idea": {
+   "tex": "m_j保存で2×2に落とせば弱磁場のランデ因子から強磁場のパッシェン・バック極限まで一つの式でつながる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ゼーマン効果",
+   "ランデのg因子",
+   "パッシェン・バック効果",
+   "スピン軌道相互作用",
+   "回避交差"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-185",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 3,
+  "minutes": 35,
+  "theme": "水素n=3の1次シュタルク効果と永久双極子",
+  "topic": "水素n=3の1次シュタルク効果と永久双極子",
+  "statement": {
+   "tex": "水素原子（スピン・微細構造は無視）に $z$ 方向の電場 $\\varepsilon$ をかけると，電子の摂動は $H_S=e\\varepsilon z$ である．$n=3$ の9状態 $|3\\ell m\\rangle$ について，動径積分\n\\[ \\int_0^\\infty R_{30}R_{31}r^3dr=-9\\sqrt2\\,a_0,\\qquad \\int_0^\\infty R_{31}R_{32}r^3dr=-\\frac{9\\sqrt5}{2}a_0 \\]\nと角度積分 $\\langle\\ell+1,m|\\cos\\theta|\\ell,m\\rangle=\\sqrt{\\dfrac{(\\ell+1)^2-m^2}{(2\\ell+1)(2\\ell+3)}}$ を用いてよい．\n\\begin{enumerate}\n\\item $\\langle3\\ell'm'|z|3\\ell m\\rangle$ の0でない独立な要素をすべて求めよ．\n\\item 1次のエネルギーシフトとその縮退度をすべて求めよ．\n\\item 最もエネルギーが下がる状態を $|3\\ell m\\rangle$ で展開し，その状態の電気双極子モーメント $d_z=\\langle -ez\\rangle$ を求めよ．また $m=0$ でシフトが $0$ の状態を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\langle3s|z|3p_0\\rangle=-3\\sqrt6a_0$，$\\langle3p_0|z|3d_0\\rangle=-3\\sqrt3a_0$，$\\langle3p_{\\pm1}|z|3d_{\\pm1}\\rangle=-\\tfrac92a_0$\n(2) $\\pm9e\\varepsilon a_0$（各1重），$\\pm\\tfrac92e\\varepsilon a_0$（各2重），$0$（3重）\n(3) $\\tfrac1{\\sqrt3}|3s\\rangle+\\tfrac1{\\sqrt2}|3p_0\\rangle+\\tfrac1{\\sqrt6}|3d_0\\rangle$，$d_z=9ea_0$；シフト0の $m=0$ 状態は $-\\tfrac1{\\sqrt3}|3s\\rangle+\\sqrt{\\tfrac23}|3d_0\\rangle$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $z=r\\cos\\theta$ は $\\Delta m=0$，$\\Delta\\ell=\\pm1$ のみをつなぐ（$[L_z,z]=0$ とパリティ）．\n$\\langle3p_0|z|3s\\rangle=(-9\\sqrt2a_0)\\cdot\\frac1{\\sqrt3}=-3\\sqrt6a_0$．\n$\\langle3d_0|z|3p_0\\rangle=(-\\frac{9\\sqrt5}2a_0)\\sqrt{\\frac4{15}}=-3\\sqrt3a_0$．\n$\\langle3d_{\\pm1}|z|3p_{\\pm1}\\rangle=(-\\frac{9\\sqrt5}2a_0)\\sqrt{\\frac3{15}}=-\\frac92a_0$．\n\n(2) $m$ ごとにブロック化．$m=\\pm2$：$3d_{\\pm2}$ のみで $0$．$m=\\pm1$：$\\begin{pmatrix}0&-9/2\\\\-9/2&0\\end{pmatrix}e\\varepsilon a_0$ で $\\pm\\frac92e\\varepsilon a_0$．$m=0$：基底 $(3s,3p_0,3d_0)$ で\n\\[ e\\varepsilon a_0\\begin{pmatrix}0&-3\\sqrt6&0\\\\-3\\sqrt6&0&-3\\sqrt3\\\\0&-3\\sqrt3&0\\end{pmatrix},\\quad\\text{固有値 }0,\\ \\pm\\sqrt{54+27}=\\pm9 . \\]\nまとめて $-9,-\\frac92,0,\\frac92,9$（$\\times e\\varepsilon a_0$），縮退度 $1,2,3,2,1$．（放物座標の公式 $\\frac32n(n_1-n_2)e\\varepsilon a_0$ と一致．）\n\n(3) 固有値 $-9$：$v=(v_s,v_p,v_d)$ で $-3\\sqrt6v_p=-9v_s$，$-3\\sqrt3v_p=-9v_d$ より $v\\propto(\\frac{\\sqrt6}{3},1,\\frac{\\sqrt3}{3})$，規格化して $(\\frac1{\\sqrt3},\\frac1{\\sqrt2},\\frac1{\\sqrt6})$．縮退部分空間内では $\\langle H_S\\rangle=e\\varepsilon\\langle z\\rangle=-9e\\varepsilon a_0$ なので $\\langle z\\rangle=-9a_0$，$d_z=-e\\langle z\\rangle=9ea_0$（電場の向きの永久双極子で，$\\delta E=-d_z\\varepsilon$）．\n固有値 $0$：$v_p=0$，$-3\\sqrt6v_s-3\\sqrt3v_d=0$ より $v\\propto(-1,0,\\sqrt2)$，すなわち $-\\frac1{\\sqrt3}|3s\\rangle+\\sqrt{\\frac23}|3d_0\\rangle$．"
+   }
+  ],
+  "idea": {
+   "tex": "選択則でm別ブロックに分ければ9×9が3×3と2×2に落ち，縮退準位が電場に比例する永久双極子を持つことが分かる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "シュタルク効果",
+   "縮退摂動論",
+   "水素原子",
+   "選択則",
+   "永久双極子"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-186",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 3,
+  "minutes": 30,
+  "theme": "強磁場ゼーマン効果の微細構造補正",
+  "topic": "強磁場ゼーマン効果の微細構造補正",
+  "statement": {
+   "tex": "水素原子で電子スピンを含め，強い磁場のため $|n,l,m_l,m_s\\rangle$ が良い量子数となっている．微細構造の摂動は\n\\[ H_{\\rm fs}=-\\frac{m_ec^2\\alpha^4}{2n^3}\\left[\\frac{1}{\\hat j+1/2}-\\frac{3}{4n}\\right] \\]\n（$\\hat J^2=\\hbar^2\\hat j(\\hat j+1)$）で表せるとする．$l\\ge1$ とする．\n\\begin{enumerate}\n\\item $|l,m_l,m_s=+\\frac12\\rangle$ を $|j,m_j\\rangle$ で展開したとき，$j=l+\\frac12$ である確率が $\\dfrac{l+m_l+1}{2l+1}$ であることを，$\\langle\\boldsymbol J^2\\rangle$ を計算して示せ．\n\\item $\\left\\langle\\frac{1}{\\hat j+1/2}\\right\\rangle=\\dfrac{l(l+1)-m_lm_s}{l(l+\\frac12)(l+1)}$ を示し，1次のエネルギーのずれを書け（$m_s=-\\frac12$ の場合も同じ式になることを認めてよい）．\n\\item 1つの $(n,l)$ に属する $2(2l+1)$ 個の状態について (2) のずれの和をとると，弱磁場での微細構造のずれ（$j$ が良い量子数）の和と一致することを示せ．この一致が成り立つ理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\langle\\boldsymbol J^2\\rangle/\\hbar^2=l(l+1)+\\frac34+m_l$ と $p(l+\\frac12)(l+\\frac32)+(1-p)(l-\\frac12)(l+\\frac12)$ を等置して $p=\\frac{l+m_l+1}{2l+1}$．\n(2) $\\Delta E=-\\dfrac{m_ec^2\\alpha^4}{2n^3}\\left[\\dfrac{l(l+1)-m_lm_s}{l(l+\\frac12)(l+1)}-\\dfrac{3}{4n}\\right]$\n(3) 和はどちらも $-\\dfrac{m_ec^2\\alpha^4}{2n^3}\\left[4-\\dfrac{3(2l+1)}{2n}\\right]$．摂動行列のトレースが基底によらないため．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol J^2=\\boldsymbol L^2+\\boldsymbol S^2+2L_zS_z+L_+S_-+L_-S_+$．$|l,m_l,\\uparrow\\rangle$ では昇降演算子の項の期待値は 0 なので $\\langle\\boldsymbol J^2\\rangle=\\hbar^2[l(l+1)+\\frac34+m_l]$．\n$j=l+\\frac12$ の確率を $p$ とすると $\\langle\\boldsymbol J^2\\rangle/\\hbar^2=p(l+\\frac12)(l+\\frac32)+(1-p)(l-\\frac12)(l+\\frac12)=(l+\\tfrac12)(l-\\tfrac12+2p)$．等置して\n\\[ (l+\\tfrac12)(l-\\tfrac12)+2p(l+\\tfrac12)=l^2+l+\\tfrac34+m_l\\ \\Rightarrow\\ 2p(l+\\tfrac12)=l+1+m_l, \\]\nよって $p=\\frac{l+m_l+1}{2l+1}$．\n\n(2) $\\left\\langle\\frac1{\\hat j+1/2}\\right\\rangle=\\frac{p}{l+1}+\\frac{1-p}{l}=\\frac{(l+m_l+1)l+(l-m_l)(l+1)}{(2l+1)l(l+1)}=\\frac{2l(l+1)-m_l}{(2l+1)l(l+1)}$．$m_s=\\frac12$ では $m_l=2m_lm_s$ なので $=\\frac{2[l(l+1)-m_lm_s]}{(2l+1)l(l+1)}=\\frac{l(l+1)-m_lm_s}{l(l+\\frac12)(l+1)}$．$H_{\\rm fs}$ の期待値は答えの式（よく知られた強磁場での微細構造補正の式）．\n注意：$|n,l,m_l,m_s\\rangle$ はゼーマン項 $\\propto(m_l+2m_s)$ のため異なる $m_l,m_s$ で縮退しうるが，$H_{\\rm fs}$ は $J_z$ と可換で $m_j=m_l+m_s$ を保存する．同じ $m_l+2m_s$ かつ同じ $m_l+m_s$ の状態は同一なので，縮退した状態間に非対角要素はなく，期待値をそのまま使ってよい．\n\n(3) 強磁場：$\\sum_{m_l,m_s}\\left\\langle\\frac1{\\hat j+1/2}\\right\\rangle=\\sum\\frac{l(l+1)-m_lm_s}{l(l+\\frac12)(l+1)}=\\frac{2(2l+1)}{l+\\frac12}=4$（$\\sum m_lm_s=0$）．\n弱磁場：$\\sum_j(2j+1)\\frac{1}{j+1/2}=\\frac{2l+2}{l+1}+\\frac{2l}{l}=4$．\n定数項 $-\\frac{3}{4n}$ の和は両方とも $-\\frac{3}{4n}\\cdot2(2l+1)$．したがって和は一致する．\n理由：$H_{\\rm fs}$ の $2(2l+1)$ 次元部分空間でのトレースは，基底 $|m_l,m_s\\rangle$ でも $|j,m_j\\rangle$ でも同じ（ユニタリ変換で不変）．強磁場の期待値は $|m_l,m_s\\rangle$ 基底での対角要素，弱磁場のずれは固有値なので，どちらの和もトレースに等しい．"
+   }
+  ],
+  "idea": {
+   "tex": "強磁場の微細構造補正は j の混合確率で重みづけた平均であり，準位の和はトレースの不変性によって弱磁場の場合と一致する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ゼーマン効果",
+   "微細構造",
+   "クレブシュ・ゴルダン係数",
+   "トレース和則"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-187",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 3,
+  "minutes": 30,
+  "theme": "Na D線の微細構造と異常ゼーマン効果",
+  "topic": "Na D線の微細構造と異常ゼーマン効果",
+  "statement": {
+   "tex": "ナトリウムの最外殻電子は 3s または 3p 軌道にあり，スピン軌道相互作用 $H_{SO}=\\frac{\\kappa}{\\hbar^2}\\boldsymbol L\\cdot\\boldsymbol S$（$\\kappa>0$）を受ける．3p→3s の発光は波長 $589.0\\,\\mathrm{nm}$ と $589.6\\,\\mathrm{nm}$ の2本に分かれて観測される．$hc=1239.84\\,\\mathrm{eV\\,nm}$，$\\mu_B=5.788\\times10^{-5}\\,\\mathrm{eV/T}$ とする．\n\\begin{enumerate}\n\\item 2本の線の起源を示し，観測値から $\\kappa$ を eV 単位で求めよ．\n\\item 弱い磁場 $B\\hat{\\boldsymbol z}$ をかけると $H_B=\\frac{\\mu_B B}{\\hbar}(L_z+2S_z)$ が加わる．$3s_{1/2},3p_{1/2},3p_{3/2}$ の各準位のランデ $g$ 因子を求め，$\\Delta m_j=0,\\pm1$ の遷移で現れる各線のエネルギーのずれ（$\\mu_B B$ 単位）をすべて求めよ．全部で何本の線に分かれるか．\n\\item 磁場が強くなると (2) の描像は破れる．ゼーマンエネルギーが微細構造分裂と同程度になる磁場の大きさを見積もれ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $3p_{3/2}$ と $3p_{1/2}$ の分裂 $\\frac32\\kappa$ による．$\\Delta E=2.14\\times10^{-3}\\,\\mathrm{eV}$，$\\kappa\\approx1.43\\times10^{-3}\\,\\mathrm{eV}$．　(2) $g(3s_{1/2})=2$，$g(3p_{1/2})=2/3$，$g(3p_{3/2})=4/3$．D$_1$：$\\pm\\frac23,\\pm\\frac43$，D$_2$：$\\pm\\frac13,\\pm1,\\pm\\frac53$（$\\mu_BB$ 単位）．計10本．　(3) $B\\sim\\Delta E/\\mu_B\\approx37\\,\\mathrm{T}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol L\\cdot\\boldsymbol S=\\frac12(\\boldsymbol J^2-\\boldsymbol L^2-\\boldsymbol S^2)$ より，$l=1$ では $j=3/2$ で $+\\frac\\kappa2$，$j=1/2$ で $-\\kappa$ のずれ．3s（$l=0$）はずれない．よって 3p が $\\Delta E=\\frac32\\kappa$ だけ分裂し，短波長側（589.0 nm, D$_2$）が $3p_{3/2}\\to3s$，長波長側（589.6 nm, D$_1$）が $3p_{1/2}\\to3s$．\n\\[ \\Delta E=\\frac{hc}{589.0}-\\frac{hc}{589.6}=2.142\\times10^{-3}\\,\\mathrm{eV},\\qquad \\kappa=\\frac23\\Delta E\\approx1.43\\times10^{-3}\\,\\mathrm{eV}. \\]\n(2) ランデ因子 $g_J=1+\\frac{j(j+1)+s(s+1)-l(l+1)}{2j(j+1)}$ より $3s_{1/2}$：$2$，$3p_{1/2}$：$1+\\frac{3/4+3/4-2}{3/2}=\\frac23$，$3p_{3/2}$：$1+\\frac{15/4+3/4-2}{15/2}=\\frac43$．\n各準位のずれは $g_Jm_j\\mu_BB$．遷移エネルギーのずれは $(g_pm_p-2m_s)\\mu_BB$（$|m_p-m_s|\\le1$）．\nD$_1$（$g_p=2/3$）：$(m_p,m_s)=(\\frac12,\\frac12)\\!:\\!-\\frac23$，$(\\frac12,-\\frac12)\\!:\\!\\frac43$，$(-\\frac12,\\frac12)\\!:\\!-\\frac43$，$(-\\frac12,-\\frac12)\\!:\\!\\frac23$ の4本．\nD$_2$（$g_p=4/3$）：$(\\frac32,\\frac12)\\!:\\!1$，$(\\frac12,\\frac12)\\!:\\!-\\frac13$，$(\\frac12,-\\frac12)\\!:\\!\\frac53$，および符号反転の $-1,\\frac13,-\\frac53$ の6本（$(\\frac32,-\\frac12)$ は $\\Delta m=2$ で禁制）．\n値はすべて異なるので計10本．\n(3) 弱磁場近似は $\\mu_BB\\ll\\frac32\\kappa$ で成り立つ．同程度になるのは $B\\sim\\Delta E/\\mu_B=2.14\\times10^{-3}/5.79\\times10^{-5}\\approx37\\,\\mathrm{T}$．これより強い磁場では $L_z,S_z$ が良い量子数となるパッシェン・バック領域に移る．"
+   }
+  ],
+  "idea": {
+   "tex": "スピン軌道分裂の大きさを観測波長から逆算し，ランデ因子から異常ゼーマン効果の線の本数と位置を数え上げる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "スピン軌道相互作用",
+   "微細構造",
+   "ナトリウムD線",
+   "ランデg因子",
+   "異常ゼーマン効果"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-188",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 3,
+  "minutes": 25,
+  "theme": "極性分子の回転準位と2次シュタルク効果",
+  "topic": "極性分子の回転準位と2次シュタルク効果",
+  "statement": {
+   "tex": "双極子モーメント $d$ をもつ直線分子を剛体回転子 $H_0=B\\,\\boldsymbol{J}^2$（$B$ は回転定数，エネルギー単位）とみなし，一様電場 $\\boldsymbol{E}=E\\hat{z}$ をかける．相互作用は $H'=-dE\\cos\\theta$ で，行列要素は\n\\[ \\langle J+1,M|\\cos\\theta|J,M\\rangle=\\sqrt{\\frac{(J+1)^2-M^2}{(2J+1)(2J+3)}} \\]\nで与えられる．回転の固有状態はパリティの定まった状態なので，$H'$ の対角要素は消える．\n\\begin{enumerate}\n\\item 基底状態 $J=0$ のエネルギーシフトを $E$ の2次まで求め，誘起される双極子期待値 $\\langle d_z\\rangle=-\\partial \\mathcal{E}/\\partial E$ を求めよ．\n\\item HCl について $B=10.6\\ \\mathrm{cm^{-1}}$（すなわち $B=hc\\times 10.6\\ \\mathrm{cm^{-1}}$），$d=0.41\\,ea_0$ とする．(1) の結果を用いて，$\\langle d_z\\rangle=0.1\\,d$ となる電場（V/cm）を求めよ．\n\\item $J=1,\\ M=0$ 状態の2次シフトを求め，符号から，この状態の分子は電場の強い場所と弱い場所のどちらへ押されるか答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Delta\\mathcal{E}_0=-\\dfrac{d^2E^2}{6B}$，$\\langle d_z\\rangle=\\dfrac{d^2E}{3B}$．　(2) $E=0.3B/d\\approx1.8\\times10^{5}\\ \\mathrm{V/cm}$．　(3) $\\Delta\\mathcal{E}=+\\dfrac{d^2E^2}{10B}$（エネルギーが上がるので弱電場側へ押される）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $J=0$ は $J=1,M=0$ とのみ結合し，$|\\langle1,0|\\cos\\theta|0,0\\rangle|^2=1/3$，エネルギー差 $\\mathcal{E}_0-\\mathcal{E}_1=-2B$．よって\n\\[ \\Delta\\mathcal{E}_0=\\frac{d^2E^2\\cdot\\frac13}{-2B}=-\\frac{d^2E^2}{6B},\\qquad \\langle d_z\\rangle=-\\frac{\\partial\\Delta\\mathcal{E}_0}{\\partial E}=\\frac{d^2E}{3B}. \\]\nパリティ固有状態では1次シフトはなく，双極子は電場によって「誘起」されるだけである．\n(2) $\\langle d_z\\rangle/d=dE/(3B)=0.1$ より $E=0.3B/d$．$B=hc\\times1060\\ \\mathrm{m^{-1}}=2.106\\times10^{-21}\\ \\mathrm{J}$，$d=0.41\\times1.602\\times10^{-19}\\times5.292\\times10^{-11}=3.476\\times10^{-30}\\ \\mathrm{C\\,m}$．\n\\[ B/d=6.06\\times10^{8}\\ \\mathrm{V/m}=6.06\\times10^{6}\\ \\mathrm{V/cm},\\quad E=0.3B/d\\approx1.82\\times10^{5}\\ \\mathrm{V/cm}. \\]\n（数値対角化では $\\langle d_z\\rangle/d=0.0989$ で，2次近似がよく成り立つ．）このように，実験室で「永久双極子」として線形シュタルク効果が見えるのは $dE\\gtrsim B$ の領域や近接した反対パリティ準位がある場合であり，非常に大きな電場が必要になる．\n(3) $J=1,M=0$ は $J=0$（$|\\cdot|^2=1/3$，エネルギー差 $+2B$）と $J=2,M=0$（$|\\langle2,0|\\cos\\theta|1,0\\rangle|^2=4/15$，エネルギー差 $-4B$）に結合する：\n\\[ \\Delta\\mathcal{E}_{1,0}=d^2E^2\\left(\\frac{1/3}{2B}-\\frac{4/15}{4B}\\right)=d^2E^2\\left(\\frac16-\\frac1{15}\\right)\\frac1B=\\frac{d^2E^2}{10B}>0. \\]\nエネルギーが電場とともに増すので，この状態の分子は電場の弱い場所へ押される（low-field seeker）．"
+   }
+  ],
+  "idea": {
+   "tex": "回転不変・パリティ固有状態では永久EDMの線形シュタルクは現れず，2次摂動で誘起双極子が出る．J=1,M=0は正のシフトをもつ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "シュタルク効果",
+   "剛体回転子",
+   "パリティ",
+   "電気双極子",
+   "HCl"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-189",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 3,
+  "minutes": 35,
+  "theme": "2S準位の電場消光と例外点",
+  "topic": "2S準位の電場消光と例外点",
+  "statement": {
+   "tex": "水素原子の準安定状態 $|a\\rangle=2S_{1/2}$ と短寿命状態 $|b\\rangle=2P_{1/2}$ の2準位を考える．$|b\\rangle$ の崩壊率を $\\Gamma_b=6.3\\times10^{8}\\ \\mathrm{s^{-1}}$ とし，$|a\\rangle$ 自身の崩壊は無視する．電場 $E$ による結合を $\\hbar V=\\langle b|eEz|a\\rangle$，$|\\langle b|ez|a\\rangle|=3ea_0$ とし，$\\hbar\\omega_0=E_a-E_b$ とする．回転座標で振幅は\n\\[ i\\dot a=V b,\\qquad i\\dot b=V a-\\left(\\omega_0+\\frac{i\\Gamma_b}{2}\\right)b \\]\nにしたがう（$V$ は実数にとる）．解を $e^{-\\mu t}$ の形とし，原子数の崩壊率は $2\\,\\mathrm{Re}\\,\\mu$ である．\n\\begin{enumerate}\n\\item まず $\\omega_0=0$（2S と 2P が縮退）とする．$\\mu$ を求め，2つの固有モードの崩壊率が一致し始める電場（例外点）を V/cm で求めよ．それより強い電場では，2S 的なモードの原子数崩壊率はいくらになるか．\n\\item 弱電場 $V\\ll|\\omega_0+i\\Gamma_b/2|$ のとき，2S 的モードの原子数崩壊率 $\\gamma_a$ を $V,\\omega_0,\\Gamma_b$ で表せ．\n\\item 2S 寿命を $1\\ \\mu\\mathrm{s}$ にする電場を，(i) $\\omega_0=0$ の場合と (ii) 実際のラムシフト $\\omega_0=2\\pi\\times1.06\\ \\mathrm{GHz}$ の場合について，(2) の式で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mu=\\frac{\\Gamma_b}{4}\\pm\\sqrt{\\frac{\\Gamma_b^2}{16}-V^2}$，例外点 $V=\\Gamma_b/4$，$E\\approx6.5\\ \\mathrm{V/cm}$．それ以上では原子数崩壊率は両モードとも $\\Gamma_b/2$ で頭打ち．　(2) $\\gamma_a=\\dfrac{V^2\\Gamma_b}{\\omega_0^2+\\Gamma_b^2/4}$．　(3) (i) $\\approx0.52\\ \\mathrm{V/cm}$，(ii) $\\approx11\\ \\mathrm{V/cm}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $a,b\\propto e^{-\\mu t}$ を代入すると $-i\\mu a=Vb$，$-i\\mu b=Va-\\frac{i\\Gamma_b}{2}b$．第1式から $b=-i\\mu a/V$ を代入して\n\\[ \\mu^2-\\frac{\\Gamma_b}{2}\\mu+V^2=0,\\qquad \\mu=\\frac{\\Gamma_b}{4}\\pm\\sqrt{\\frac{\\Gamma_b^2}{16}-V^2}. \\]\n$V<\\Gamma_b/4$ では2つの実根（崩壊率が異なる），$V=\\Gamma_b/4$ で根が縮退し（例外点），$V>\\Gamma_b/4$ では $\\mathrm{Re}\\,\\mu=\\Gamma_b/4$ が共通で，虚部が分裂（ラビ振動）する．このとき原子数崩壊率は $2\\,\\mathrm{Re}\\,\\mu=\\Gamma_b/2$ で，電場をいくら強くしてもこれ以上速くならない（2S と 2P が完全に混ざり，平均して半分だけ 2P にいる）．\n例外点の電場：$3ea_0E/\\hbar=\\Gamma_b/4$ より\n\\[ E=\\frac{\\hbar\\Gamma_b}{4\\cdot3ea_0}=\\frac{1.055\\times10^{-34}\\times6.3\\times10^8}{12\\times1.602\\times10^{-19}\\times5.29\\times10^{-11}}\\approx6.5\\times10^{2}\\ \\mathrm{V/m}=6.5\\ \\mathrm{V/cm}. \\]\n(2) 一般の $\\omega_0$ では，$-i\\mu a=Vb$，$-i\\mu b=Va-(\\omega_0+\\frac{i\\Gamma_b}2)b$ から $b$ を消去して\n\\[ \\mu^2-\\left(\\frac{\\Gamma_b}{2}-i\\omega_0\\right)\\mu+V^2=0. \\]\n小さい根は $\\mu\\approx\\dfrac{V^2}{\\Gamma_b/2-i\\omega_0}=\\dfrac{V^2(\\Gamma_b/2+i\\omega_0)}{\\omega_0^2+\\Gamma_b^2/4}$．実部の2倍が原子数崩壊率：\n\\[ \\gamma_a=\\frac{V^2\\Gamma_b}{\\omega_0^2+\\Gamma_b^2/4}. \\]\n虚部 $V^2\\omega_0/(\\omega_0^2+\\Gamma_b^2/4)$ は2次シュタルクシフトに対応する．\n(3) $\\gamma_a=10^6\\ \\mathrm{s^{-1}}$．\n(i) $\\omega_0=0$：$4V^2/\\Gamma_b=10^6$ より $V=\\sqrt{10^6\\Gamma_b/4}=1.25\\times10^{7}\\ \\mathrm{s^{-1}}$，$E=\\hbar V/(3ea_0)\\approx0.52\\ \\mathrm{V/cm}$．\n(ii) $\\omega_0=6.66\\times10^{9}\\ \\mathrm{s^{-1}}$：$V=\\sqrt{10^6(\\omega_0^2+\\Gamma_b^2/4)/\\Gamma_b}=2.65\\times10^{8}\\ \\mathrm{s^{-1}}$，$E\\approx11\\ \\mathrm{V/cm}$．\nラムシフトが 2P 線幅（$\\Gamma_b/2\\pi\\approx100$ MHz）より大きいため，2P との混合が抑えられ，必要な電場は約20倍になる．（なお (ii) の $V$ は $\\omega_0$ より十分小さく弱電場近似は妥当．）"
+   }
+  ],
+  "idea": {
+   "tex": "減衰のある2準位の非エルミート行列の固有値を解き，縮退時は例外点で消光率が Γ_b/2 に飽和すること，ラムシフトが必要電場を大きく変えることを見る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "シュタルク消光",
+   "水素2S",
+   "ラムシフト",
+   "非エルミート",
+   "例外点"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-190",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 3,
+  "minutes": 25,
+  "theme": "線幅のあるレーザーによる飽和",
+  "topic": "線幅のあるレーザーによる飽和",
+  "statement": {
+   "tex": "自然幅 $\\Gamma$（FWHM）の二準位原子を，弱い単色光で離調 $\\delta$ で照らすと，励起率は $R(\\delta)=\\dfrac{\\omega_R^2\\Gamma}{\\Gamma^2+4\\delta^2}$ である（$\\omega_R$ はその強度でのラビ周波数）．飽和パラメータを $s=2R/\\Gamma$ と定義する．いま同じ全強度で，中心が共鳴にあり FWHM $\\Gamma_0$ のローレンツ型スペクトル $L_0(\\delta)=\\dfrac{\\Gamma_0/2\\pi}{\\delta^2+\\Gamma_0^2/4}$ をもつレーザーを照射する．\n\\begin{enumerate}\n\\item 励起率 $R_{\\rm bb}=\\int R(\\delta)L_0(\\delta)\\,d\\delta$ を求めよ．\n\\item この光の実効的な飽和強度 $I_{\\rm sat}^{\\rm bb}$ は単色光の $I_{\\rm sat}$ の何倍か．$\\Gamma_0\\ll\\Gamma$ と $\\Gamma_0\\gg\\Gamma$ の極限を論じよ．\n\\item Na（$\\Gamma=2\\pi\\times9.79\\ \\mathrm{MHz}$，$I_{\\rm sat}=6.3\\ \\mathrm{mW/cm^2}$）を線幅 $\\Gamma_0=2\\pi\\times1\\ \\mathrm{GHz}$ のパルス色素レーザーで飽和させるのに必要な強度を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R_{\\rm bb}=\\dfrac{\\omega_R^2}{\\Gamma+\\Gamma_0}$．　(2) $I_{\\rm sat}^{\\rm bb}/I_{\\rm sat}=1+\\Gamma_0/\\Gamma$（$\\Gamma_0\\ll\\Gamma$ で 1，$\\Gamma_0\\gg\\Gamma$ で $\\Gamma_0/\\Gamma$）．　(3) $\\approx0.65\\ \\mathrm{W/cm^2}$（約103倍）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 2つのローレンツ関数の畳み込み．$R(\\delta)=\\dfrac{\\pi\\omega_R^2}{2}\\cdot\\dfrac{\\Gamma/2\\pi}{\\delta^2+\\Gamma^2/4}=\\dfrac{\\pi\\omega_R^2}{2}L_\\Gamma(\\delta)$ と書ける．規格化ローレンツ関数の畳み込みは幅の和をもつローレンツ関数なので\n\\[ R_{\\rm bb}=\\frac{\\pi\\omega_R^2}{2}\\int L_\\Gamma(\\delta)L_{\\Gamma_0}(\\delta)\\,d\\delta=\\frac{\\pi\\omega_R^2}{2}L_{\\Gamma+\\Gamma_0}(0)=\\frac{\\pi\\omega_R^2}{2}\\cdot\\frac{2}{\\pi(\\Gamma+\\Gamma_0)}=\\frac{\\omega_R^2}{\\Gamma+\\Gamma_0}. \\]\n(2) $s=2R_{\\rm bb}/\\Gamma=1$ となる $\\omega_R^2=\\Gamma(\\Gamma+\\Gamma_0)/2$．単色光では $\\omega_R^2=\\Gamma^2/2$．$\\omega_R^2\\propto I$ なので\n\\[ \\frac{I_{\\rm sat}^{\\rm bb}}{I_{\\rm sat}}=1+\\frac{\\Gamma_0}{\\Gamma}. \\]\n$\\Gamma_0\\to0$ で単色光の結果に戻り，$\\Gamma_0\\gg\\Gamma$ では原子の線幅内にある強度の割合 $\\sim\\Gamma/\\Gamma_0$ だけが効くので $\\Gamma_0/\\Gamma$ 倍必要．\n(3) $1+\\Gamma_0/\\Gamma=1+1000/9.79=103$．$I\\approx103\\times6.3\\ \\mathrm{mW/cm^2}\\approx0.65\\ \\mathrm{W/cm^2}$．"
+   }
+  ],
+  "idea": {
+   "tex": "広帯域光の励起率は自然幅とレーザー幅のローレンツ畳み込みで (Γ+Γ0) が分母に入り，飽和強度は 1+Γ0/Γ 倍になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "飽和",
+   "レート方程式",
+   "ローレンツ型",
+   "畳み込み",
+   "広帯域レーザー"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-191",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 3,
+  "minutes": 25,
+  "theme": "フォークト線形の中心と翼",
+  "topic": "フォークト線形の中心と翼",
+  "statement": {
+   "tex": "気体中の原子の吸収線が，FWHM $\\Gamma=2\\pi\\times10\\ \\mathrm{MHz}$ の規格化ローレンツ関数 $L(x)=\\dfrac{\\Gamma/2\\pi}{x^2+\\Gamma^2/4}$（自然幅）と，標準偏差 $\\sigma=2\\pi\\times0.5\\ \\mathrm{GHz}$ の規格化ガウス関数 $G(x)=\\dfrac{e^{-x^2/2\\sigma^2}}{\\sqrt{2\\pi}\\sigma}$（ドップラー幅）の畳み込み $V=L*G$（フォークト関数）で表されるとする（$x$ は角周波数の離調）．\n\\begin{enumerate}\n\\item フーリエ変換を用いて，ローレンツ関数どうしの畳み込みでは FWHM が足し算，ガウス関数どうしでは標準偏差が2乗和になることを示せ．\n\\item $L(x)=G(x)$ となる $|x|=x_c$ を $\\sigma$ 単位で求めよ．また $L$ の面積のうち $|x|>x_c$ にある割合を求めよ．\n\\item 中心値 $V(0)$ と $G(0)$ の比を $\\Gamma/\\sigma$ の1次まで求め，数値を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（解説参照）．　(2) $x_c\\approx3.88\\sigma$，割合 $\\approx1.6\\times10^{-3}$．　(3) $V(0)/G(0)\\approx1-\\dfrac{\\Gamma}{\\sqrt{2\\pi}\\,\\sigma}\\approx0.992$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\tilde f(t)=\\int f(x)e^{-ixt}dx$ とすると $\\tilde L(t)=e^{-\\Gamma|t|/2}$，$\\tilde G(t)=e^{-\\sigma^2t^2/2}$．畳み込みはフーリエ変換の積なので\n\\[ \\tilde L_1\\tilde L_2=e^{-(\\Gamma_1+\\Gamma_2)|t|/2},\\qquad \\tilde G_1\\tilde G_2=e^{-(\\sigma_1^2+\\sigma_2^2)t^2/2}. \\]\nそれぞれ FWHM $\\Gamma_1+\\Gamma_2$ のローレンツ関数，標準偏差 $\\sqrt{\\sigma_1^2+\\sigma_2^2}$ のガウス関数の変換である．\n(2) $\\sigma$ 単位で $\\gamma=\\Gamma/\\sigma=0.02$，$y=x/\\sigma$ として\n\\[ \\frac{\\gamma/2\\pi}{y^2+\\gamma^2/4}=\\frac{e^{-y^2/2}}{\\sqrt{2\\pi}}. \\]\n$y\\gg\\gamma$ では $y^2e^{-y^2/2}=\\gamma/\\sqrt{2\\pi}=7.98\\times10^{-3}$．数値的に解いて $y_c\\approx3.88$．つまり中心から約 $3.9\\sigma$（約 $2\\pi\\times1.9\\ \\mathrm{GHz}$）より外では自然幅の翼が支配する．$L$ の $|x|>x_c$ の面積は\n\\[ 1-\\frac2\\pi\\arctan\\frac{2x_c}{\\Gamma}\\approx\\frac{\\Gamma}{\\pi x_c}=\\frac{0.02}{\\pi\\times3.88}\\approx1.6\\times10^{-3}. \\]\n(3) $V(0)=\\int L(y)G(y)dy$．$G(0)-G(y)$ は $|y|\\lesssim\\sigma$ で小さく，$L$ の大部分の面積は中心近くにあるので，主な補正は $L$ の翼が $G$ の外へはみ出す分である．厳密には $V(0)=\\dfrac{\\mathrm{Re}\\,w(iz)}{\\sqrt{2\\pi}\\sigma}=\\dfrac{e^{z^2}\\mathrm{erfc}\\,z}{\\sqrt{2\\pi}\\sigma}$，$z=\\Gamma/(2\\sqrt2\\sigma)$ で，$e^{z^2}\\mathrm{erfc}\\,z\\approx1-2z/\\sqrt\\pi$．よって\n\\[ \\frac{V(0)}{G(0)}\\approx1-\\frac{2z}{\\sqrt\\pi}=1-\\frac{\\Gamma}{\\sqrt{2\\pi}\\sigma}=1-\\frac{0.02}{2.507}\\approx0.992. \\]\n（厳密値 0.99207．）ドップラー幅が自然幅の50倍あっても，ピーク高さは自然幅に比例して1%近く下がる．"
+   }
+  ],
+  "idea": {
+   "tex": "フォークト関数は中心ではほぼガウス型だが，数σの外側では必ずローレンツ翼が勝つ．その境界とピーク低下を定量化する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "フォークト関数",
+   "ドップラー広がり",
+   "自然幅",
+   "畳み込み",
+   "線形"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-192",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 3,
+  "minutes": 30,
+  "theme": "飽和分光のラムディップ幅とクロスオーバー共鳴",
+  "topic": "飽和分光のラムディップ幅とクロスオーバー共鳴",
+  "statement": {
+   "tex": "ドップラー幅が自然幅 $\\Gamma$ より十分大きい原子気体に，周波数 $\\omega$ の強いポンプ光を $+z$ 方向，同じ周波数の弱いプローブ光を $-z$ 方向に通す（ポンプは弱飽和とする）．速度 $v$ の原子はポンプを $\\omega-kv$，プローブを $\\omega+kv$ と感じ，各遷移の応答はローレンツ型 $\\mathcal{L}(\\Delta)=\\dfrac{1}{1+4\\Delta^2/\\Gamma^2}$ とする．\n\\begin{enumerate}\n\\item 単一遷移（共鳴 $\\omega_0$）について，プローブ吸収のうちポンプによる減少分（ラムディップ）を $\\delta=\\omega-\\omega_0$ の関数として求め，その FWHM を答えよ．速度分布は $\\Gamma/k$ の範囲で一定としてよい．\n\\item 共通の基底準位から共鳴 $\\omega_a$，$\\omega_b$（$\\omega_b-\\omega_a=2\\pi\\Delta\\nu$）の2遷移があるとき，$\\omega_a,\\omega_b$ 以外にディップが現れる周波数と，それに寄与する原子の速度 $|v|$ を求めよ．\n\\item ${}^{87}$Rb の $D_2$ 線（$\\lambda=780.24\\ \\mathrm{nm}$）で $\\Delta\\nu=266.65\\ \\mathrm{MHz}$ の2遷移について，(2) の位置（$\\omega_a$ からの周波数差）と $|v|$ を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) ディップ $\\propto\\int\\mathcal{L}(\\delta-kv)\\mathcal{L}(\\delta+kv)\\,dv\\propto\\dfrac{1}{1+4\\delta^2/\\Gamma^2}$，FWHM $=\\Gamma$．　(2) $\\omega=(\\omega_a+\\omega_b)/2$，$|v|=\\pi\\Delta\\nu/k=\\Delta\\nu\\lambda/2$．　(3) $\\omega_a$ から $133.3\\ \\mathrm{MHz}$，$|v|\\approx104\\ \\mathrm{m/s}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 弱飽和でポンプは速度 $v$ の基底原子を $\\propto\\mathcal{L}(\\delta-kv)$ だけ減らす．プローブ吸収の減少分は\n\\[ S(\\delta)\\propto\\int dv\\,\\mathcal{L}(\\delta-kv)\\,\\mathcal{L}(\\delta+kv). \\]\n$u=kv$ とおくと，$u$ の関数として中心 $\\delta$ と $-\\delta$，FWHM $\\Gamma$ の2つのローレンツの重なり積分である．ローレンツどうしの畳み込みは FWHM が和（$2\\Gamma$）のローレンツなので，中心間隔 $2\\delta$ の関数として\n\\[ S(\\delta)\\propto\\frac{1}{1+4(2\\delta)^2/(2\\Gamma)^2}=\\frac{1}{1+4\\delta^2/\\Gamma^2}. \\]\n半値は $\\delta=\\pm\\Gamma/2$ で FWHM $=\\Gamma$．ドップラー幅に関係なく自然幅で決まる．\n(2) 速度 $v$ の原子に対しポンプが一方の遷移と，プローブが他方の遷移と同時に共鳴すれば，ポンプが減らした共通の基底準位をプローブが見て吸収が減る．$\\omega-kv=\\omega_a$，$\\omega+kv=\\omega_b$（または $a,b$ を入れ替え）より\n\\[ \\omega=\\frac{\\omega_a+\\omega_b}{2},\\qquad k|v|=\\frac{\\omega_b-\\omega_a}{2}=\\pi\\Delta\\nu,\\quad |v|=\\frac{\\pi\\Delta\\nu}{k}=\\frac{\\Delta\\nu\\,\\lambda}{2}. \\]\n$\\pm v$ の2つの速度群が寄与するため，このクロスオーバー共鳴はしばしば本来の共鳴より強い．\n(3) 中点なので $\\omega_a$ から $266.65/2=133.3\\ \\mathrm{MHz}$．$|v|=266.65\\times10^6\\times780.24\\times10^{-9}/2\\approx104\\ \\mathrm{m/s}$（室温の熱速度 $\\sim200\\ \\mathrm{m/s}$ 程度の範囲内で十分存在する）．"
+   }
+  ],
+  "idea": {
+   "tex": "対向ビームで同じ速度群を選ぶため Lamb dip 幅は自然幅に戻り，2遷移の中点には特定速度群によるクロスオーバー共鳴が現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "飽和分光",
+   "ラムディップ",
+   "クロスオーバー共鳴",
+   "ドップラーフリー分光",
+   "ルビジウム"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-193",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 3,
+  "minutes": 30,
+  "theme": "強磁場中の DC シュタルク効果",
+  "topic": "強磁場中の DC シュタルク効果",
+  "statement": {
+   "tex": "スピンをもたない電子の 2 準位模型として，基底状態 $|s\\rangle$（エネルギー 0）と励起状態 $|p,m\\rangle$（$m=0,\\pm1$，ゼロ磁場でのエネルギー $\\hbar\\omega_0$）を考える．$z$ 方向の磁場 $B$ により $|p,m\\rangle$ のエネルギーは $\\hbar\\omega_0 + m\\,b$（$b=\\mu_B B>0$）となる．双極子行列要素は $\\langle p,0|ez|s\\rangle = d$，$\\langle p,\\pm1|ex|s\\rangle = \\mp d/\\sqrt2$（いずれも実数）とし，$b<\\hbar\\omega_0$ とする．\n\\begin{enumerate}\n\\item 一様な静電場 $\\mathcal E$ を $z$ 方向（磁場に平行）にかけた場合と $x$ 方向（磁場に垂直）にかけた場合について，$|s\\rangle$ のエネルギーシフトを $\\mathcal E$ の最低次で求めよ．\n\\item 垂直の場合と平行の場合の分極率の比を $b/\\hbar\\omega_0$ の関数として求め，ゼロ磁場での結果と比較せよ．\n\\item $b\\to\\hbar\\omega_0$ の極限で垂直配置の 2 次摂動は発散する．$b=\\hbar\\omega_0$ ちょうどのとき，$\\mathcal E$ の最低次で基底側の 2 準位の分裂を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 平行：$\\Delta E = -d^2\\mathcal E^2/(\\hbar\\omega_0)$．垂直：$\\Delta E = -d^2\\mathcal E^2\\,\\hbar\\omega_0/[(\\hbar\\omega_0)^2-b^2]$．\n(2) $\\alpha_\\perp/\\alpha_\\parallel = 1/[1-(b/\\hbar\\omega_0)^2]$．ゼロ磁場では 1（等方的）．\n(3) $|s\\rangle$ と $|p,-1\\rangle$ が縮退し，固有値 $\\pm d\\mathcal E/\\sqrt2$（分裂 $\\sqrt2\\,d\\mathcal E$，$\\mathcal E$ に線形）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 平行配置：摂動 $H' = e\\mathcal E z$ は $|s\\rangle$ を $|p,0\\rangle$ のみと結合する（$\\Delta m=0$）．$|p,0\\rangle$ はゼーマンシフトを受けないので\n\\[ \\Delta E_\\parallel = -\\frac{d^2\\mathcal E^2}{\\hbar\\omega_0}. \\]\n垂直配置：$H' = e\\mathcal E x$ は $|p,\\pm1\\rangle$ と結合し，行列要素の二乗は $d^2\\mathcal E^2/2$ ずつ．エネルギー分母はそれぞれ $\\hbar\\omega_0\\pm b$ なので\n\\[ \\Delta E_\\perp = -\\frac{d^2\\mathcal E^2}{2}\\left(\\frac{1}{\\hbar\\omega_0+b}+\\frac{1}{\\hbar\\omega_0-b}\\right) = -\\frac{d^2\\mathcal E^2\\,\\hbar\\omega_0}{(\\hbar\\omega_0)^2-b^2}. \\]\n(2) $\\Delta E = -\\tfrac12\\alpha\\mathcal E^2$ と書くと\n\\[ \\frac{\\alpha_\\perp}{\\alpha_\\parallel} = \\frac{(\\hbar\\omega_0)^2}{(\\hbar\\omega_0)^2-b^2} = \\frac{1}{1-(b/\\hbar\\omega_0)^2} . \\]\n$b=0$ では 1 で分極率は等方的（球対称な $s$ 状態から当然）．磁場が $z$ 軸を特別な方向にするため，垂直方向の分極率が増大する．$b$ の一次の項は $m=\\pm1$ の寄与で相殺し，効果は $b^2$ から始まる．\n(3) $b=\\hbar\\omega_0$ では $|p,-1\\rangle$ のエネルギーが 0 となり $|s\\rangle$ と縮退する．縮退部分空間 $\\{|s\\rangle,|p,-1\\rangle\\}$ で $H'$ の行列は非対角要素 $\\langle p,-1|e\\mathcal E x|s\\rangle = d\\mathcal E/\\sqrt2$ をもつので，縮退のある摂動論により固有値は\n\\[ E_\\pm = \\pm\\frac{d\\mathcal E}{\\sqrt2} \\]\n（$|p,+1\\rangle$，$|p,0\\rangle$ との結合は $\\mathcal E^2$ の補正）．2 次のシュタルク効果が 1 次（線形）に変わる．実際の原子ではこれほどの磁場では反磁性項 $\\propto B^2$ も無視できず，それが強磁場で追加すべき効果である．"
+   }
+  ],
+  "idea": {
+   "tex": "磁場で m 縮退が解けると垂直電場の分極率が $1/(1-b^2/\\hbar^2\\omega_0^2)$ 倍になり，準位交差点で 2 次シュタルクが線形シュタルクに変わる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "シュタルク効果",
+   "ゼーマン効果",
+   "分極率",
+   "縮退のある摂動論",
+   "準位交差"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-194",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ゼーマン減速器の磁場設計と横方向加熱",
+  "topic": "ゼーマン減速器の磁場設計と横方向加熱",
+  "statement": {
+   "tex": "温度 $600\\,$K のオーブンから出た Na 原子（質量 $m=22.99\\,$u）のビームを，対向する共鳴光（波長 $589\\,$nm，自然幅 $\\gamma=2\\pi\\times10\\,$MHz）と軸方向磁場 $B(x)$（$0<x<L$）で減速する．磁場による共鳴シフトは $\\mu B$，$\\mu=2\\pi\\times1.4\\,$MHz/G とし，強度は十分大きく最大減速度は $a_{\\max}=\\hbar k\\gamma/2m$ とする．初速は $v_0=\\sqrt{2k_BT/m}$ とし，終速 0 まで減速する．\n\\begin{enumerate}\n\\item 減速度を $fa_{\\max}$（$0<f<1$）一定にする理想的な磁場分布 $B(x)$ と長さ $L_{\\rm opt}$ を求めよ（定数バイアスは 0 とする）．$f=0.5$ で $L_{\\rm opt}$ と入口の磁場を数値で求めよ．\n\\item 製作の都合で磁場を直線的 $B(x)=B_0(1-x/L)$ にしたい．原子が常に共鳴を保つために必要な減速度を $x$ の関数として求め，それが $fa_{\\max}$ を超えないための最短の $L$ を $L_{\\rm opt}$ と比べよ．\n\\item 減速中に散乱する光子数 $N$ を求めよ．自然放出が等方的なら，減速後の横方向（ビームに垂直な2方向合わせた）速度の rms はいくらか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $B(x)=\\dfrac{kv_0}{\\mu}\\sqrt{1-x/L_{\\rm opt}}$，$L_{\\rm opt}=\\dfrac{v_0^2}{2fa_{\\max}}$；$v_0\\approx659\\,$m/s，$a_{\\max}\\approx9.3\\times10^5\\,$m/s$^2$，$L_{\\rm opt}\\approx0.47\\,$m，$B(0)\\approx800\\,$G\n(2) $|a(x)|=\\dfrac{v_0^2}{L}\\left(1-\\dfrac xL\\right)$（入口で最大）；$L\\ge v_0^2/(fa_{\\max})=2L_{\\rm opt}$\n(3) $N=mv_0/\\hbar k\\approx2.2\\times10^4$，$v_{\\perp,\\rm rms}=\\sqrt{2N/3}\\,\\hbar k/m\\approx3.6\\,$m/s"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 共鳴条件はドップラーシフトとゼーマンシフトのつり合い $kv(x)=\\mu B(x)$（バイアス 0）．一定減速度 $a=fa_{\\max}$ では $v^2=v_0^2-2ax$，$v=0$ になる長さ $L_{\\rm opt}=v_0^2/2fa_{\\max}$，$v(x)=v_0\\sqrt{1-x/L_{\\rm opt}}$．よって $B(x)=(kv_0/\\mu)\\sqrt{1-x/L_{\\rm opt}}$．\n数値：$v_0=\\sqrt{2\\times1.381\\times10^{-23}\\times600/3.817\\times10^{-26}}=659\\,$m/s，$k=1.067\\times10^7\\,$m$^{-1}$，$a_{\\max}=\\hbar k\\gamma/2m=9.26\\times10^5\\,$m/s$^2$．$f=0.5$ で $L_{\\rm opt}=659^2/9.26\\times10^5=0.47\\,$m．入口の磁場 $kv_0/\\mu=1.067\\times10^7\\times659/(2\\pi\\times1.4\\times10^6)=7.99\\times10^2\\,$G．\n\n(2) 共鳴を保つには $v(x)=\\mu B(x)/k=v_0(1-x/L)$．必要な減速度は $a=v\\,dv/dx=-\\frac{v_0^2}{L}(1-x/L)$ で，大きさは入口 $x=0$ で最大 $v_0^2/L$．これが $fa_{\\max}$ 以下である条件は $L\\ge v_0^2/(fa_{\\max})=2L_{\\rm opt}$．直線磁場では出口側で減速能力を使い切れない（必要減速度が 0 に近づく）ため，2倍の長さが必要になる．もし $L<2L_{\\rm opt}$ にすると，入口付近で原子が共鳴から外れて減速されずに通り抜ける．\n\n(3) 1光子吸収で速度は反跳速度 $v_r=\\hbar k/m=2.95\\,$cm/s だけ減る．$N=v_0/v_r=659/0.0295=2.2\\times10^4$．各自然放出で反跳 $\\hbar k$ の向きは等方的にランダムで，ビームに垂直な2方向の成分の2乗平均は1回あたり $(\\hbar k)^2\\cdot\\frac23$．ランダムウォークで $\\langle v_\\perp^2\\rangle=N\\cdot\\frac23v_r^2$，$v_{\\perp,\\rm rms}=\\sqrt{2N/3}\\,v_r=\\sqrt{1.49\\times10^4}\\times0.0295=3.6\\,$m/s．終速近くでは縦速度より横速度が大きくなりうるので，減速器出口でのビームの広がり（横方向冷却の必要性）が問題になる．"
+   }
+  ],
+  "idea": {
+   "tex": "ゼーマン減速器の磁場は一定減速度で√(1-x/L)型が最短で，直線磁場では2倍の長さが要る．数万回の自然放出による横方向加熱は m/s 程度になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ゼーマン減速器",
+   "レーザー冷却",
+   "散乱力",
+   "ナトリウム",
+   "反跳",
+   "運動量拡散"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-195",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 3,
+  "minutes": 30,
+  "theme": "MOT の密度限界と暗状態トラップ",
+  "topic": "MOT の密度限界と暗状態トラップ",
+  "statement": {
+   "tex": "磁気光学トラップ（MOT）では，原子が散乱した光を他の原子が再吸収することによる斥力と，雲による入射光の減衰による圧縮力が働く．強度 $I$ の6本のビームのそれぞれについて，距離 $r$ 離れた2原子の間には再放射光による斥力 $F_R=\\dfrac{\\sigma_L\\sigma_RI}{4\\pi cr^2}$ が働く（$\\sigma_L$：レーザー光の吸収断面積，$\\sigma_R$：再放射光の吸収断面積）．減衰力は $\\sigma_R\\to-\\sigma_L$ と置き換えたものに等しい．トラップの復元力は1原子あたり $F_T=-\\kappa\\boldsymbol r$ である．\n\\begin{enumerate}\n\\item 原子数密度 $n$ の雲で，再放射力と減衰力の和の発散 $\\nabla\\cdot\\boldsymbol F$ を求め，密度の上限 $n_{\\max}$ を求めよ．\n\\item $\\kappa=5.7\\times10^{-20}\\,$N/m，$I=100\\,$W/m$^2$，$\\sigma_L=1.0\\times10^{-14}\\,$m$^2$，$\\sigma_R=1.2\\times10^{-14}\\,$m$^2$ として $n_{\\max}$（cm$^{-3}$）を求めよ．原子数 $10^8$ の雲の半径も求めよ．\n\\item 原子を光と相互作用しない暗状態に（時間平均で）割合 $1-f$ だけ置く（明状態の割合 $f$）．$F_R$，減衰力，トラップ力がそれぞれ $f$ のどのべきに比例するかを考え，$n_{\\max}$ の $f$ 依存性を求めよ．$f=0.01$ での $n_{\\max}$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\nabla\\cdot\\boldsymbol F=\\dfrac{6\\sigma_L(\\sigma_R-\\sigma_L)In}{c}$，$n_{\\max}=\\dfrac{\\kappa c}{2\\sigma_L(\\sigma_R-\\sigma_L)I}$\n(2) $n_{\\max}\\approx4.3\\times10^9\\,$cm$^{-3}$，半径 $\\approx1.8\\,$mm\n(3) $F_R,F_A\\propto f^2$，$F_T\\propto f$，$n_{\\max}\\propto1/f$；$f=0.01$ で $\\approx4.3\\times10^{11}\\,$cm$^{-3}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $F_R$ はクーロン力と同じ逆2乗則で，「電荷」の積 $q^2\\leftrightarrow\\sigma_L\\sigma_RI/(4\\pi c)$ に対応する．ガウスの法則 $\\nabla\\cdot\\boldsymbol E=4\\pi\\rho$ の類推で，1ビームあたり $\\nabla\\cdot\\boldsymbol F_R=4\\pi\\cdot\\frac{\\sigma_L\\sigma_RI}{4\\pi c}n=\\sigma_L\\sigma_RIn/c$．6本で $6\\sigma_L\\sigma_RIn/c$．減衰力は $\\sigma_R\\to-\\sigma_L$ で $-6\\sigma_L^2In/c$．合計\n\\[ \\nabla\\cdot(\\boldsymbol F_R+\\boldsymbol F_A)=\\frac{6\\sigma_L(\\sigma_R-\\sigma_L)In}{c}. \\]\nトラップ力は $\\nabla\\cdot\\boldsymbol F_T=-3\\kappa$．密度が増えて実効的な斥力が復元力と打ち消し合うと（$\\nabla\\cdot\\boldsymbol F_{\\rm tot}=0$）それ以上圧縮されないので\n\\[ n_{\\max}=\\frac{3\\kappa c}{6\\sigma_L(\\sigma_R-\\sigma_L)I}=\\frac{\\kappa c}{2\\sigma_L(\\sigma_R-\\sigma_L)I}. \\]\nこれは原子数によらない一定値で，それ以上原子を入れると密度一定のまま雲が膨らむ．\n\n(2) $n_{\\max}=\\frac{5.7\\times10^{-20}\\times3\\times10^8}{2\\times10^{-14}\\times2\\times10^{-15}\\times100}=4.3\\times10^{15}\\,$m$^{-3}=4.3\\times10^9\\,$cm$^{-3}$．密度一定の球で $N=\\frac43\\pi R^3n$，$R=(3N/4\\pi n)^{1/3}=(3\\times10^8/(4\\pi\\times4.3\\times10^{15}))^{1/3}=1.8\\times10^{-3}\\,$m．\n\n(3) 再放射力：散乱する（光を出す）原子は割合 $f$，それを吸収して力を受けるのも明状態の原子（割合 $f$）なので $\\propto f^2$．減衰力：入射光を吸収して影を作るのが割合 $f$，その影で力の不足を受けるのも明状態の原子で $\\propto f^2$．トラップ力は光の散乱による力なので1原子あたり時間平均で $\\propto f$．よって $\\nabla\\cdot$ のつり合いは $6f^2\\sigma_L(\\sigma_R-\\sigma_L)In/c=3f\\kappa$，\n\\[ n_{\\max}(f)=\\frac{n_{\\max}(1)}{f}. \\]\n$f=0.01$ で $4.3\\times10^{11}\\,$cm$^{-3}$（100倍）．暗状態トラップ（dark SPOT）で密度が大幅に上がるのはこのためである．（トラップ力を $f$ によらないと誤って仮定すると $1/f^2$ と過大評価になる．）"
+   }
+  ],
+  "idea": {
+   "tex": "MOTの密度限界は再放射光の実効クーロン斥力とトラップ力の発散のつり合いで決まり，暗状態の割合を増やすと斥力がf²，トラップ力がfで弱まるため密度は1/fで増える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "MOT",
+   "磁気光学トラップ",
+   "密度限界",
+   "放射トラッピング",
+   "dark SPOT",
+   "ガウスの法則"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-196",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 3,
+  "minutes": 30,
+  "theme": "有限強度でのゼーマン減速器設計",
+  "topic": "有限強度でのゼーマン減速器設計",
+  "statement": {
+   "tex": "ナトリウム原子（質量 $m=23\\,{\\rm u}$，D 線波長 $\\lambda=589\\ {\\rm nm}$，$k=2\\pi/\\lambda$，自然幅 $\\Gamma=2\\pi\\times10\\ {\\rm MHz}$）を考える．飽和パラメータ $s$ の光による散乱率は，実効離調 $\\delta_{\\rm eff}$ に対し $R=\\frac{\\Gamma}{2}\\frac{s}{1+s+4\\delta_{\\rm eff}^2/\\Gamma^2}$，1 回の散乱あたりの運動量変化は平均 $\\hbar k$ とする．\\\\\n固定周波数の減速光（強度 $s=2$）に原子ビームを対向させ，ゼーマン効果で共鳴条件を補償するゼーマン減速器を設計する．遷移周波数のゼーマンシフトは $1.4\\ {\\rm MHz/G}$ とする．\n\\begin{enumerate}\n\\item $s=2$ で到達し得る最大減速度は $a_{\\max}=\\hbar k\\Gamma/(2m)$ の何倍か．設計減速度を $a=f a_{\\max}$（$f=0.5$）とするとき，原子が減速器内で保つべき実効離調の大きさ $|\\delta_{\\rm eff}|/2\\pi$ を求めよ．また初速 $v_0=800\\ {\\rm m/s}$ の原子を止める減速器の長さ $L$ を求めよ．\n\\item 原子の速度が $v(x)=v_0\\sqrt{1-x/L}$ となるための磁場分布 $B(x)$ の形を求め，$x=0$ と $x=L$ での磁場差 $B_0$ を数値で求めよ．また，設計速度よりわずかに速い原子が設計軌道に引き戻される（安定である）ためには，$\\delta_{\\rm eff}$ をローレンツ曲線のどちら側に選ぶべきか説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $s/(1+s)=2/3$ 倍．$|\\delta_{\\rm eff}|/2\\pi=5.0\\ {\\rm MHz}$，$a_{\\max}=9.25\\times10^5\\ {\\rm m/s^2}$ より $L=v_0^2/(2fa_{\\max})\\approx0.69\\ {\\rm m}$．\n(2) $B(x)=B_{\\rm b}+B_0\\sqrt{1-x/L}$，$B_0=kv_0/(2\\pi\\cdot1.4\\ {\\rm MHz/G})\\approx970\\ {\\rm G}$．原子は「速いほど共鳴に近づく」側（共鳴より遅い速度側にずれた点）で走らせる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} 散乱率の上限は $\\delta_{\\rm eff}=0$ での $\\frac{\\Gamma}{2}\\frac{s}{1+s}$ なので，最大減速度は $\\frac{s}{1+s}a_{\\max}=\\frac23a_{\\max}$．$a_{\\max}=\\hbar k\\Gamma/(2m)=9.25\\times10^5\\ {\\rm m/s^2}$．設計減速度 $fa_{\\max}$ を保つには\n\\[ \\frac{s}{1+s+4\\delta_{\\rm eff}^2/\\Gamma^2}=f\\ \\Rightarrow\\ |\\delta_{\\rm eff}|=\\frac{\\Gamma}{2}\\sqrt{\\frac{s}{f}-1-s}=\\frac{\\Gamma}{2}\\sqrt{4-1-2}=\\frac{\\Gamma}{2}, \\]\nすなわち $|\\delta_{\\rm eff}|/2\\pi=5.0\\ {\\rm MHz}$（$f<s/(1+s)$ が必要）．等加速度で $v_0^2=2faL$ より $L=\\frac{v_0^2}{2fa_{\\max}}=\\frac{6.4\\times10^5}{9.25\\times10^5}=0.69\\ {\\rm m}$．\\\\\n\\textbf{(2)} 等減速度運動 $v^2=v_0^2-2ax$ から $v(x)=v_0\\sqrt{1-x/L}$．実効離調は $\\delta_{\\rm eff}=\\delta_L+kv(x)-\\mu' B(x)/\\hbar$（$\\mu'B/h$ がゼーマンシフト，符号は遷移による）の形で，これを一定に保つには\n\\[ B(x)=B_{\\rm b}+B_0\\sqrt{1-x/L},\\qquad B_0=\\frac{kv_0/2\\pi}{1.4\\ {\\rm MHz/G}}=\\frac{1358\\ {\\rm MHz}}{1.4\\ {\\rm MHz/G}}\\approx970\\ {\\rm G}. \\]\n$B_{\\rm b}$ はレーザー離調 $\\delta_L$ と $\\delta_{\\rm eff}$ の選び方で決まる一定のバイアス．安定性：設計速度より速い原子はドップラーシフトが大きく，その分 $\\delta_{\\rm eff}$ が変わる．速い原子ほど共鳴（$\\delta_{\\rm eff}=0$）に近づくように動作点を選べば，速い原子はより強く減速されて設計速度に戻り，遅い原子は共鳴から遠ざかって減速が弱まり設計速度に追いつかれる．したがって動作点は「共鳴速度より $\\Gamma/(2k)$ 程度遅い側」（共鳴が原子の前方の速い速度側にある）に置く．逆側を選ぶと速い原子は共鳴から外れて減速されず，ビームから脱落する．"
+   }
+  ],
+  "idea": {
+   "tex": "有限強度では減速度に上限 s/(1+s) があり，設計減速度との差が原子の保つべき「遅れ離調」を決め，その側の選び方が減速の安定性を決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ゼーマン減速器",
+   "散乱力",
+   "飽和",
+   "レーザー冷却",
+   "安定性"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-197",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 3,
+  "minutes": 25,
+  "theme": "モラセス中の空間拡散と最適離調",
+  "topic": "モラセス中の空間拡散と最適離調",
+  "statement": {
+   "tex": "ナトリウム原子（$m=23\\,{\\rm u}$，$\\lambda=589\\ {\\rm nm}$，$\\Gamma=2\\pi\\times10\\ {\\rm MHz}$）の 1 次元光モラセス（対向 2 ビーム，各ビームの飽和パラメータ $s\\ll1$，離調 $\\delta<0$）を考え，$x=-2\\delta/\\Gamma>0$ とおく．低速度での摩擦係数と到達温度は\n\\[ \\beta=8\\hbar k^2s\\frac{x}{(1+x^2)^2},\\qquad k_BT=\\frac{\\hbar\\Gamma}{4}\\frac{1+x^2}{x} \\]\nで与えられる．原子はモラセス中で過減衰のブラウン運動をするとする．\n\\begin{enumerate}\n\\item 空間拡散係数 $D$ を $\\Gamma,k,s,x$ で表せ．\n\\item 長さ $r$ の領域から拡散で抜け出す時間を $\\tau=r^2/(2D)$ と定義する．$\\tau$ を最大にする $x$ を求め，摩擦係数を最大にする $x$，温度を最小にする $x$ と比べよ．\n\\item $s=0.1$，$r=2\\ {\\rm mm}$ のとき最適離調 $\\delta/2\\pi$，$D$，$\\tau$ を求め，過減衰近似が妥当であることを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $D=\\dfrac{k_BT}{\\beta}=\\dfrac{\\Gamma(1+x^2)^3}{32k^2s\\,x^2}$．\n(2) $x=1/\\sqrt2$（$\\beta$ 最大は $x=1/\\sqrt3$，$T$ 最小は $x=1$）．\n(3) $\\delta/2\\pi\\approx-3.5\\ {\\rm MHz}$，$D\\approx1.2\\times10^{-6}\\ {\\rm m^2/s}$，$\\tau\\approx1.7\\ {\\rm s}$．速度緩和時間 $m/\\beta\\approx13\\ \\mu{\\rm s}\\ll\\tau$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} 過減衰ブラウン運動のアインシュタインの関係 $D=k_BT/\\beta$ より\n\\[ D=\\frac{\\hbar\\Gamma(1+x^2)/(4x)}{8\\hbar k^2s\\,x/(1+x^2)^2}=\\frac{\\Gamma(1+x^2)^3}{32k^2s\\,x^2}. \\]\n\\textbf{(2)} $\\tau\\propto1/D$ なので $g(x)=(1+x^2)^3/x^2$ を最小化する．\n\\[ \\frac{d\\ln g}{dx}=\\frac{6x}{1+x^2}-\\frac{2}{x}=0\\ \\Rightarrow\\ 3x^2=1+x^2\\ \\Rightarrow\\ x=\\frac{1}{\\sqrt2}. \\]\n比較：$\\beta\\propto x/(1+x^2)^2$ は $1+x^2=4x^2$ すなわち $x=1/\\sqrt3$ で最大，$T\\propto(1+x^2)/x$ は $x=1$（$\\delta=-\\Gamma/2$）で最小．拡散時間は「温度」と「摩擦」の兼ね合いで両者の中間の $x=1/\\sqrt2$ で最大になる．\\\\\n\\textbf{(3)} $\\delta=-\\Gamma x/2=-\\Gamma/(2\\sqrt2)$ より $\\delta/2\\pi=-3.54\\ {\\rm MHz}$．$k=1.067\\times10^7\\ {\\rm m^{-1}}$，$g(1/\\sqrt2)=(3/2)^3\\cdot2=6.75$ から\n\\[ D=\\frac{6.28\\times10^7\\times6.75}{32\\times(1.067\\times10^7)^2\\times0.1}=1.16\\times10^{-6}\\ {\\rm m^2/s},\\qquad \\tau=\\frac{(2\\times10^{-3})^2}{2D}=1.7\\ {\\rm s}. \\]\nこのとき $T=255\\ \\mu{\\rm K}$，$\\beta/m=7.9\\times10^4\\ {\\rm s^{-1}}$ で速度緩和時間 $m/\\beta\\approx13\\ \\mu{\\rm s}$ は $\\tau$ より桁違いに短く，過減衰近似は妥当．"
+   }
+  ],
+  "idea": {
+   "tex": "光モラセス中の空間拡散係数 D=k_BT/β は温度と摩擦の比で決まり，閉じ込め時間を最大にする離調は温度最小・摩擦最大のどちらとも異なる δ=-Γ/(2√2) になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "光モラセス",
+   "ドップラー冷却",
+   "拡散係数",
+   "アインシュタインの関係",
+   "最適離調"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-198",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 3,
+  "minutes": 30,
+  "theme": "共鳴双極子相互作用とR^-3からR^-6へ",
+  "topic": "共鳴双極子相互作用とR^-3からR^-6へ",
+  "statement": {
+   "tex": "2 つの二準位原子（基底 $|g\\rangle$，励起 $|e\\rangle$，遷移双極子 $\\boldsymbol d=d\\,\\hat{\\boldsymbol z}$ は実）を $z$ 軸上に距離 $R$ だけ離して置く．双極子間相互作用 $V=[\\boldsymbol d_a\\cdot\\boldsymbol d_b-3(\\boldsymbol d_a\\cdot\\hat{\\boldsymbol R})(\\boldsymbol d_b\\cdot\\hat{\\boldsymbol R})]/R^3$（ガウス単位）を考え，1 原子の自然放出率を $\\Gamma=\\frac{4k^3d^2}{3\\hbar}$（$k=\\omega_0/c$）とする．\n\\begin{enumerate}\n\\item 同種原子のとき，1 励起の部分空間 $\\{|eg\\rangle,|ge\\rangle\\}$ のエネルギー固有値と固有状態を求め，エネルギー分裂を $\\hbar\\Gamma$ と $kR$ で表せ．分裂が $\\hbar\\Gamma$ に等しくなる $R$ を，$\\lambda=589$ nm について求めよ．\n\\item 2 原子の遷移周波数が $\\Delta$（角振動数）だけ異なる場合，固有エネルギーを $R$ の関数として求めよ．遠距離での $|eg\\rangle$ 側の準位のエネルギーシフトの $R$ 依存性を示し，摂動論が破綻する距離 $R_c$ を求めよ．\n\\item $\\Gamma=2\\pi\\times9.8$ MHz，$\\Delta=2\\pi\\times1.0$ GHz，$\\lambda=589$ nm のとき $R_c$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E=\\pm V_0$，$V_0=-\\frac{2d^2}{R^3}=-\\frac32\\frac{\\hbar\\Gamma}{(kR)^3}$，固有状態 $(|eg\\rangle\\pm|ge\\rangle)/\\sqrt2$；分裂 $\\frac{3\\hbar\\Gamma}{(kR)^3}$．分裂$=\\hbar\\Gamma$ は $R=3^{1/3}/k\\approx135$ nm．\n(2) $E_\\pm=\\pm\\sqrt{(\\hbar\\Delta/2)^2+V_0^2}$（平均を 0）．遠距離でシフト $\\pm V_0^2/\\hbar\\Delta\\propto R^{-6}$；$R_c=\\left(\\frac{3\\Gamma}{\\Delta}\\right)^{1/3}\\frac1k$．\n(3) $R_c\\approx29$ nm．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} 双極子が $\\hat{\\boldsymbol R}$ に平行なので $\\langle eg|V|ge\\rangle=\\frac{d^2-3d^2}{R^3}=-\\frac{2d^2}{R^3}\\equiv V_0$．対角成分は 0（$\\langle g|\\boldsymbol d|g\\rangle=0$）．よって $\\begin{pmatrix}0&V_0\\\\V_0&0\\end{pmatrix}$ の固有値 $\\pm V_0$，固有状態は対称・反対称の組合せ．$d^2=\\frac{3\\hbar\\Gamma}{4k^3}$ を代入すると $|V_0|=\\frac32\\frac{\\hbar\\Gamma}{(kR)^3}$，分裂 $2|V_0|=\\frac{3\\hbar\\Gamma}{(kR)^3}$．一方が励起・他方が基底の同種原子では，相互作用が $R^{-3}$ の 1 次で現れるのが特徴（基底状態どうしのファンデルワールス $R^{-6}$ との違い）．$\\Gamma$ と同じ関係から，相互作用の強さと自然放出は同じ双極子行列要素で決まる．分裂 $=\\hbar\\Gamma$：$(kR)^3=3$，$R=3^{1/3}\\lambda/2\\pi=1.442\\times93.7$ nm $\\approx135$ nm．\\\\\n\\textbf{(2)} 対角成分を $\\pm\\hbar\\Delta/2$ とすると $E_\\pm=\\pm\\sqrt{(\\hbar\\Delta/2)^2+V_0^2}$．$|V_0|\\ll\\hbar|\\Delta|/2$ では\n\\[ E_\\pm\\simeq\\pm\\Big(\\frac{\\hbar\\Delta}{2}+\\frac{V_0^2}{\\hbar\\Delta}\\Big), \\]\nすなわち各準位のシフトは $\\pm\\frac{V_0^2}{\\hbar\\Delta}=\\pm\\frac{4d^4}{\\hbar\\Delta R^6}$ で $R^{-6}$ に比例し，2 つの準位は互いに逆符号にずれる（反発）．$|V_0|$ が $\\hbar|\\Delta|/2$ に達すると展開が破綻し，$R^{-3}$ の共鳴的振る舞いに移る：$\\frac32\\frac{\\hbar\\Gamma}{(kR_c)^3}=\\frac{\\hbar\\Delta}2$ より $R_c=(3\\Gamma/\\Delta)^{1/3}/k$．\\\\\n\\textbf{(3)} $3\\Gamma/\\Delta=3\\times9.8\\times10^{-3}=0.0294$，$(0.0294)^{1/3}=0.309$．$1/k=93.7$ nm なので $R_c\\approx29$ nm．（$R=3R_c$ では $V_0^2/\\hbar\\Delta$ と厳密値の差は $0.04\\%$．）"
+   }
+  ],
+  "idea": {
+   "tex": "励起原子と基底原子の相互作用は共鳴なら R^-3 の一次効果で自然放出率と直結するが，わずかな離調があると遠距離では R^-6 の二次効果に移り変わる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "共鳴双極子相互作用",
+   "C3係数",
+   "自然放出",
+   "避けた交差",
+   "ファンデルワールス力"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-199",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 3,
+  "minutes": 30,
+  "theme": "1次元MOTの温度・雲サイズ・減衰領域",
+  "topic": "1次元MOTの温度・雲サイズ・減衰領域",
+  "statement": {
+   "tex": "1 次元の磁気光学トラップ（MOT）中の原子（質量 $M$）の運動を\n\\[ M\\ddot z=-\\beta\\dot z-\\kappa z+\\xi(t),\\qquad \\kappa=\\beta\\,\\frac{\\mu_B b}{\\hbar k} \\]\nで記述する．$b$ は磁場勾配，$k=2\\pi/\\lambda$，$\\xi$ は光子散乱によるランダム力である．減衰率を $\\gamma=\\beta/M$ とし，原子は全体で率 $\\Gamma_{\\mathrm{sc}}$ で光子を散乱するとする．各散乱では，吸収で $z$ 方向に $\\pm\\hbar k$ の反跳を受け，自然放出は等方的に起こる．\n\\begin{enumerate}\n\\item 自然放出が等方的であることを考慮して，平衡状態の 1 次元温度 $T$ を $\\hbar k,\\Gamma_{\\mathrm{sc}},M,\\gamma$ で表せ．\n\\item $^{87}$Rb（$M=87\\,\\mathrm u$，$\\lambda=780\\,\\mathrm{nm}$），$\\gamma^{-1}=200\\,\\mu\\mathrm s$，$\\Gamma_{\\mathrm{sc}}=5\\times10^6\\,\\mathrm s^{-1}$，$b=15\\,\\mathrm{G/cm}$ のとき，$T$，トラップ角振動数 $\\omega=\\sqrt{\\kappa/M}$，雲の rms 半径 $\\sigma_z$ を求めよ．\n\\item この条件で原子の重心運動は過減衰か減衰振動かを判定し，臨界減衰となる磁場勾配 $b_c$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $k_BT=\\dfrac{2}{3}\\dfrac{(\\hbar k)^2\\Gamma_{\\mathrm{sc}}}{M\\gamma}$\n(2) $T\\approx0.24\\,\\mathrm{mK}$，$\\omega\\approx2.86\\times10^3\\,\\mathrm{s^{-1}}$（$2\\pi\\times455\\,\\mathrm{Hz}$），$\\sigma_z\\approx53\\,\\mu\\mathrm m$\n(3) $\\gamma=5.0\\times10^3\\,\\mathrm{s^{-1}}<2\\omega=5.7\\times10^3\\,\\mathrm{s^{-1}}$ なので減衰振動（わずかに不足減衰）．$b_c=\\gamma\\hbar k/(4\\mu_B)\\approx11\\,\\mathrm{G/cm}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 運動量 $p=M\\dot z$ の 2 乗平均の時間変化は，減衰による $-2\\gamma\\langle p^2\\rangle$ と加熱の和である．1 回の散乱で，吸収による $z$ 方向の反跳は $(\\hbar k)^2$，等方的な自然放出による $z$ 成分の分散は $(\\hbar k)^2\\langle\\cos^2\\theta\\rangle=(\\hbar k)^2/3$．よって\n\\[ \\frac{d\\langle p^2\\rangle}{dt}=-2\\gamma\\langle p^2\\rangle+\\frac43(\\hbar k)^2\\Gamma_{\\mathrm{sc}}. \\]\n定常状態で $\\langle p^2\\rangle=\\dfrac{2}{3}\\dfrac{(\\hbar k)^2\\Gamma_{\\mathrm{sc}}}{\\gamma}$，$k_BT=\\langle p^2\\rangle/M=\\dfrac{2(\\hbar k)^2\\Gamma_{\\mathrm{sc}}}{3M\\gamma}$．\n(2) $\\hbar k=h/\\lambda=8.50\\times10^{-28}\\,\\mathrm{kg\\,m/s}$，$M=1.445\\times10^{-25}\\,\\mathrm{kg}$，$\\gamma=5.0\\times10^3\\,\\mathrm{s^{-1}}$．\n\\[ k_BT=\\frac{2(8.50\\times10^{-28})^2\\cdot5\\times10^6}{3\\cdot1.445\\times10^{-25}\\cdot5\\times10^3}=3.33\\times10^{-27}\\,\\mathrm J\\ \\Rightarrow\\ T\\approx0.24\\,\\mathrm{mK}. \\]\n$\\omega^2=\\kappa/M=\\gamma\\mu_Bb/(\\hbar k)$，$b=0.15\\,\\mathrm{T/m}$ で $\\mu_Bb/(\\hbar k)=1.64\\times10^3\\,\\mathrm{s^{-1}}$，$\\omega^2=8.19\\times10^6\\,\\mathrm{s^{-2}}$，$\\omega=2.86\\times10^3\\,\\mathrm{s^{-1}}=2\\pi\\times455\\,\\mathrm{Hz}$．\n等分配 $\\tfrac12\\kappa\\langle z^2\\rangle=\\tfrac12k_BT$ より $\\sigma_z=\\sqrt{k_BT/(M\\omega^2)}=\\sqrt{3.33\\times10^{-27}/(1.445\\times10^{-25}\\cdot8.19\\times10^6)}=53\\,\\mu\\mathrm m$．\n(3) 特性方程式 $s^2+\\gamma s+\\omega^2=0$ の判別式 $\\gamma^2-4\\omega^2=2.5\\times10^7-3.28\\times10^7<0$ なので減衰振動（振動角周波数 $\\sqrt{\\omega^2-\\gamma^2/4}\\approx1.4\\times10^3\\,\\mathrm{s^{-1}}$，振幅の減衰時間 $2/\\gamma=0.4\\,\\mathrm{ms}$）．臨界減衰 $\\gamma=2\\omega$ は $\\gamma\\mu_Bb_c/(\\hbar k)=\\gamma^2/4$，すなわち\n\\[ b_c=\\frac{\\gamma\\hbar k}{4\\mu_B}=\\frac{5\\times10^3\\cdot8.50\\times10^{-28}}{4\\cdot9.27\\times10^{-24}}=0.115\\,\\mathrm{T/m}\\approx11\\,\\mathrm{G/cm}. \\]\n$b>b_c$ では減衰振動，$b<b_c$ では過減衰になる．ばね定数と減衰が同じ散乱過程から生じるため，比 $\\omega^2/\\gamma=\\mu_Bb/(\\hbar k)$ が磁場勾配だけで決まることがポイントである．"
+   }
+  ],
+  "idea": {
+   "tex": "MOT のばねと摩擦は同じ散乱力から生じ ω²/γ=μ_B b/ħk となるので，温度（拡散と摩擦の釣り合い）から雲サイズや減衰領域が磁場勾配だけで決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "MOT",
+   "レーザー冷却",
+   "運動量拡散",
+   "等分配",
+   "減衰振動",
+   "Rb"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-200",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 3,
+  "minutes": 35,
+  "theme": "MOTの密度限界とダークSPOT",
+  "topic": "MOTの密度限界とダークSPOT",
+  "statement": {
+   "tex": "3 次元 MOT では，原子雲中の多重散乱が密度を制限する．各トラップビームの強度を $I$（6 本），レーザー光に対する吸収断面積を $\\sigma_L$，他の原子が再放出した散乱光に対する吸収断面積を $\\sigma_R$，原子数密度を $n$ とする．光子は 2 回までしか散乱されないとし，散乱は等方的とする．トラップ力は $\\boldsymbol F_T=-\\kappa\\boldsymbol r$ である．\n\\begin{enumerate}\n\\item 散乱光による原子間の斥力 $\\boldsymbol F_R$ が $\\nabla\\cdot\\boldsymbol F_R=6\\sigma_L\\sigma_RIn/c$ を満たすことを示せ．また，雲の外縁がビームを減衰させることによる力 $\\boldsymbol F_A$ について $\\nabla\\cdot\\boldsymbol F_A=-6\\sigma_L^2In/c$ を認めて，雲が安定に存在できる最大密度 $n_{\\max}$ を求めよ．\n\\item $\\sigma_L=1.0\\times10^{-14}\\,\\mathrm m^2$，$\\sigma_R=1.2\\sigma_L$，$I=10\\,\\mathrm{W/m^2}$，$^{87}$Rb（$M=87\\,\\mathrm u$）でトラップ角振動数 $2\\pi\\times100\\,\\mathrm{Hz}$ のとき，$n_{\\max}$ を求めよ．さらに温度 $T=100\\,\\mu\\mathrm K$ の熱分布（ガウス分布）のピーク密度が $n_{\\max}$ に達する原子数 $N_c$ を求めよ．\n\\item 原子が時間の割合 $f$ だけトラップ光を吸収できる状態にあり，残りはトラップ光に対して暗い状態にいるとする（ダークSPOT）．$\\boldsymbol F_R,\\boldsymbol F_A,\\boldsymbol F_T$ の $f$ 依存性を述べ，$n_{\\max}$ と（温度一定として）$N_c$ が $f$ にどう依存するか答えよ．$f=0.1$ のとき $N_c$ は何倍になるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $n_{\\max}=\\dfrac{\\kappa c}{2\\sigma_LI(\\sigma_R-\\sigma_L)}$（$\\nabla\\cdot\\boldsymbol F_T=-3\\kappa$ に注意）\n(2) $\\kappa=5.7\\times10^{-20}\\,\\mathrm{N/m}$，$n_{\\max}\\approx4.3\\times10^{16}\\,\\mathrm m^{-3}=4.3\\times10^{10}\\,\\mathrm{cm^{-3}}$，$\\sigma=156\\,\\mu\\mathrm m$，$N_c\\approx2.5\\times10^6$\n(3) $F_R,F_A\\propto f^2$，$F_T\\propto f$；$n_{\\max}\\propto f^{-1}$，$N_c\\propto f^{-5/2}$．$f=0.1$ で $N_c$ は約 316 倍"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 1 個の原子は 6 本のビームから合計強度 $6I$ を受け，パワー $6\\sigma_LI$ を等方的に再放出する．距離 $d$ の別の原子での散乱光強度は $6\\sigma_LI/(4\\pi d^2)$ で，それを断面積 $\\sigma_R$ で吸収すると，向こう向きの運動量流 $\\sigma_R\\cdot6\\sigma_LI/(4\\pi d^2c)$ を受ける．これは逆 2 乗の斥力であり，「電荷」$q_{\\mathrm{eff}}$ の静電気と同じ形 $A/d^2$（$A=6\\sigma_L\\sigma_RI/(4\\pi c)$）なので，ガウスの法則より密度 $n$ の分布に対し $\\nabla\\cdot\\boldsymbol F_R=4\\pi An=6\\sigma_L\\sigma_RIn/c$．\n$\\boldsymbol F_A$ は，外側の原子がビームから取り去った光（$-\\sigma_L$ で「吸収されなかった」分）による不均衡で，符号の逆な同じ構造をもつ．全力の発散は\n\\[ \\nabla\\cdot\\boldsymbol F=\\frac{6\\sigma_LIn}{c}(\\sigma_R-\\sigma_L)-3\\kappa \\]\n（3 次元で $\\nabla\\cdot\\boldsymbol r=3$）．$\\sigma_R>\\sigma_L$ のとき正の項が密度とともに増え，0 となる密度\n\\[ n_{\\max}=\\frac{3\\kappa c}{6\\sigma_LI(\\sigma_R-\\sigma_L)}=\\frac{\\kappa c}{2\\sigma_LI(\\sigma_R-\\sigma_L)} \\]\nを超えると閉じ込めが破れる（密度が一定に飽和し，原子数を増やすと雲が大きくなる）．\n(2) $M=1.445\\times10^{-25}\\,\\mathrm{kg}$，$\\kappa=M\\omega^2=1.445\\times10^{-25}(2\\pi\\cdot100)^2=5.70\\times10^{-20}\\,\\mathrm{N/m}$．\n\\[ n_{\\max}=\\frac{5.70\\times10^{-20}\\cdot3.00\\times10^8}{2\\cdot10^{-14}\\cdot10\\cdot0.2\\times10^{-14}}=4.3\\times10^{16}\\,\\mathrm m^{-3}. \\]\n熱分布の rms 半径 $\\sigma=\\sqrt{k_BT/\\kappa}=\\sqrt{1.38\\times10^{-27}/5.70\\times10^{-20}}=1.56\\times10^{-4}\\,\\mathrm m$，ピーク密度 $n_0=N/[(2\\pi)^{3/2}\\sigma^3]$．$n_0=n_{\\max}$ より\n\\[ N_c=n_{\\max}(2\\pi)^{3/2}\\sigma^3=4.3\\times10^{16}\\cdot15.75\\cdot3.77\\times10^{-12}\\approx2.5\\times10^6. \\]\n(3) トラップ力は原子が光を吸収できる時間の割合に比例し $F_T\\propto f$．$F_R$ は放出する原子（$\\propto f$）と吸収する原子（$\\propto f$）の両方が明るい必要があり $\\propto f^2$．$F_A$ も影を作る原子（$\\propto f$）と力を受ける原子（$\\propto f$）で $\\propto f^2$．よって\n\\[ 3f\\kappa=\\frac{6f^2\\sigma_LIn}{c}(\\sigma_R-\\sigma_L)\\ \\Rightarrow\\ n_{\\max}(f)=\\frac{n_{\\max}(1)}{f}. \\]\n温度一定なら実効ばね定数 $f\\kappa$ により $\\sigma^2\\propto1/f$，$\\sigma^3\\propto f^{-3/2}$．よって $N_c\\propto n_{\\max}\\sigma^3\\propto f^{-5/2}$．$f=0.1$ で $10^{2.5}\\approx316$ 倍．"
+   }
+  ],
+  "idea": {
+   "tex": "多重散乱の斥力は逆2乗則なのでガウスの法則で密度限界が出る．暗状態の割合 f は散乱による力を f²，トラップ力を f で変えるため密度限界は 1/f で上がる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "MOT",
+   "密度限界",
+   "放射捕獲",
+   "ガウスの法則",
+   "ダークSPOT"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-201",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 3,
+  "minutes": 35,
+  "theme": "任意の g 因子と弱磁場・強磁場ゼーマン効果",
+  "topic": "任意の g 因子と弱磁場・強磁場ゼーマン効果",
+  "statement": {
+   "tex": "軌道角運動量 $l=1$，スピン $1/2$ の粒子のハミルトニアンを\n\\[ H=\\beta\\,\\boldsymbol L\\cdot\\boldsymbol S+\\alpha B\\,(L_z+gS_z)/\\hbar \\]\nとする（$\\alpha,\\beta>0$，$g$ は任意の実数のスピン $g$ 因子）．\n\\begin{enumerate}\n\\item 弱磁場 $\\alpha B\\ll\\beta\\hbar^2$ のとき，$j=3/2$ と $j=1/2$ の準位の1次のゼーマン分裂を $g_jm_j\\alpha B$ の形に書き，$g_j$ を $g$ の関数で求めよ．\n\\item $j=1/2$ 準位が1次のゼーマン分裂を示さない $g$ の値を求め，その物理的理由を述べよ．\n\\item 強磁場 $\\alpha B\\gg\\beta\\hbar^2$ で $g=2$ のとき，$|m_l,m_s\\rangle$ 状態のエネルギーを $\\beta$ の1次まで求め，縮退が残る組を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $g_{3/2}=\\dfrac{2+g}{3}$，$g_{1/2}=\\dfrac{4-g}{3}$\n(2) $g=4$（$\\boldsymbol L$ と $g\\boldsymbol S$ の $\\boldsymbol J$ 方向への射影が打ち消し合う）\n(3) $E=\\alpha B(m_l+2m_s)+\\beta\\hbar^2m_lm_s$；$|1,-\\tfrac12\\rangle$ と $|-1,+\\tfrac12\\rangle$ がともに $-\\tfrac12\\beta\\hbar^2$ で縮退"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 射影定理より $\\langle L_z+gS_z\\rangle=m_j\\hbar\\,g_j$，\n\\[ g_j=\\frac{\\langle\\boldsymbol J\\cdot\\boldsymbol L\\rangle+g\\langle\\boldsymbol J\\cdot\\boldsymbol S\\rangle}{\\hbar^2j(j+1)},\\quad\\boldsymbol J\\cdot\\boldsymbol L=\\tfrac12(J^2+L^2-S^2),\\ \\boldsymbol J\\cdot\\boldsymbol S=\\tfrac12(J^2-L^2+S^2). \\]\n$l(l+1)=2$，$s(s+1)=\\frac34$．$j=\\frac32$：$j(j+1)=\\frac{15}4$，$\\boldsymbol J\\cdot\\boldsymbol L=\\frac12(\\frac{15}4+2-\\frac34)=\\frac52$，$\\boldsymbol J\\cdot\\boldsymbol S=\\frac12(\\frac{15}4-2+\\frac34)=\\frac54$ より $g_{3/2}=\\frac{5/2+5g/4}{15/4}=\\frac{2+g}3$．\n$j=\\frac12$：$j(j+1)=\\frac34$，$\\boldsymbol J\\cdot\\boldsymbol L=1$，$\\boldsymbol J\\cdot\\boldsymbol S=-\\frac14$ より $g_{1/2}=\\frac{1-g/4}{3/4}=\\frac{4-g}3$．（$g=2$ で $4/3,\\ 2/3$ の標準値．）\n\n(2) $g_{1/2}=0\\iff g=4$．$j=\\frac12$ では $\\boldsymbol S$ が $\\boldsymbol J$ と反平行気味で $\\langle\\boldsymbol J\\cdot\\boldsymbol S\\rangle<0$，軌道の寄与 $\\langle\\boldsymbol J\\cdot\\boldsymbol L\\rangle=1$ をスピンの寄与 $g\\cdot(-\\frac14)$ がちょうど打ち消すため，磁気モーメントの $\\boldsymbol J$ 方向成分が0になる．\n\n(3) 強磁場では $|m_l,m_s\\rangle$ が0次の固有状態で $E^{(0)}=\\alpha B(m_l+2m_s)$．$\\boldsymbol L\\cdot\\boldsymbol S=L_zS_z+\\frac12(L_+S_-+L_-S_+)$ の対角要素は $\\hbar^2m_lm_s$．0次で縮退するのは $m_l+2m_s=0$ の $|1,-\\frac12\\rangle$ と $|-1,+\\frac12\\rangle$ だが，$L_\\pm S_\\mp$ は $m_l$ を1しか変えないので両者を結ばず，摂動行列は対角．ともに $m_lm_s=-\\frac12$ なので $-\\frac12\\beta\\hbar^2$ で縮退が残る．他は $m_l=\\pm1,m_s=\\pm\\frac12$（同符号）が $\\pm2\\alpha B+\\frac12\\beta\\hbar^2$，$m_l=0$ が $\\pm\\alpha B$（ずれ0）．"
+   }
+  ],
+  "idea": {
+   "tex": "射影定理で任意 g の Landé 因子を出すと g=4 で j=1/2 の磁気モーメントが消える．強磁場では Δm_l=2 の縮退が L·S で解けない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) $g$：4\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ゼーマン効果",
+   "ランデのg因子",
+   "射影定理",
+   "パッシェン・バック効果",
+   "スピン軌道相互作用"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-202",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 3,
+  "minutes": 30,
+  "theme": "無限井戸の自然放出カスケード",
+  "topic": "無限井戸の自然放出カスケード",
+  "statement": {
+   "tex": "幅 $L$ の無限井戸（$0<x<L$）中の質量 $\\mu$，電荷 $e$ の粒子が第 $4$ 準位 $|4\\rangle$ に励起された．双極子近似での自然放出率は $W_{i\\to f}=\\dfrac{4\\omega_{if}^3}{3\\hbar c^3}|d_{fi}|^2$，$d_{fi}=e\\langle f|x|i\\rangle$ とする（ガウス単位系）．\n\\begin{enumerate}\n\\item $\\langle n|x|k\\rangle$ を求め，$|4\\rangle$ と $|3\\rangle$ から許される遷移を答えよ．\n\\item $W_{n\\to k}\\propto\\dfrac{n^2k^2}{n^2-k^2}$ を示し，$|4\\rangle$ から直接 $|1\\rangle$ に落ちる分岐比を求めよ．\n\\item $|4\\rangle$ から基底状態に至るまでに放出される光子数の期待値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $n+k$ 奇：$\\langle n|x|k\\rangle=-\\dfrac{8Lnk}{\\pi^2(n^2-k^2)^2}$，偶：$0$（$n\\ne k$）．$4\\to3,\\ 4\\to1$；$3\\to2$（$3\\to1$ は禁制）．\n(2) $W_{n\\to k}=\\dfrac{32\\pi^2e^2\\hbar^2}{3c^3\\mu^3L^4}\\dfrac{n^2k^2}{n^2-k^2}$．分岐比 $\\frac{7}{142}$．\n(3) $\\dfrac{206}{71}\\approx2.90$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\psi_n=\\sqrt{2/L}\\sin(n\\pi x/L)$．$\\langle n|x|k\\rangle=\\frac2L\\int_0^Lx\\sin\\frac{n\\pi x}{L}\\sin\\frac{k\\pi x}{L}dx$ を積和公式で計算すると，$n+k$ が奇のとき $-\\frac{8Lnk}{\\pi^2(n^2-k^2)^2}$，偶のとき $0$（中心 $x=L/2$ についてのパリティ）．よって $4\\to3$，$4\\to1$ が許され $4\\to2$ は禁制．$3$ からは $3\\to2$ のみ．\n(2) $\\hbar\\omega_{nk}=\\frac{\\pi^2\\hbar^2}{2\\mu L^2}(n^2-k^2)$ を代入して\n\\[ W_{n\\to k}=\\frac{4e^2}{3\\hbar c^3}\\left(\\frac{\\pi^2\\hbar(n^2-k^2)}{2\\mu L^2}\\right)^3\\frac{64L^2n^2k^2}{\\pi^4(n^2-k^2)^4}=\\frac{32\\pi^2e^2\\hbar^2}{3c^3\\mu^3L^4}\\frac{n^2k^2}{n^2-k^2}. \\]\n$W_{4\\to1}:W_{4\\to3}=\\frac{16}{15}:\\frac{144}{7}=7:135$．直接 $|1\\rangle$ へ落ちる分岐比は $\\frac{7}{142}\\approx0.049$．周波数の大きい遷移の方がむしろ遅いのは，$|d|^2\\propto(n^2-k^2)^{-4}$ が $\\omega^3$ に勝つためである．\n(3) $4\\to1$ なら光子1個．$4\\to3$ なら $3\\to2\\to1$ と続き計3個．期待値 $1\\cdot\\frac{7}{142}+3\\cdot\\frac{135}{142}=\\frac{412}{142}=\\frac{206}{71}$．"
+   }
+  ],
+  "idea": {
+   "tex": "双極子行列要素の急速な減衰が ω³ 因子に勝ち，高エネルギーの直接遷移より低エネルギーのカスケードが優勢になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "自然放出",
+   "選択則",
+   "双極子近似",
+   "分岐比",
+   "無限井戸"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-203",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 3,
+  "minutes": 35,
+  "theme": "ラム分裂がある場合のシュタルク効果",
+  "topic": "ラム分裂がある場合のシュタルク効果",
+  "statement": {
+   "tex": "水素原子の $n=2$ 準位のうち，$|2s\\rangle=|2,0,0\\rangle$ と $|2p_0\\rangle=|2,1,0\\rangle$ の2状態だけを考える．簡単のため，$|2s\\rangle$ のエネルギーが $|2p_0\\rangle$ より $\\Delta=4.37\\times10^{-6}\\ \\mathrm{eV}$ だけ高いとする（スピン・微細構造は無視したモデル）．$z$ 方向に静電場 $E$ をかける（摂動 $eEz$）．ボーア半径 $a_0=5.29\\times10^{-11}\\ \\mathrm m$．\n\\begin{enumerate}\n\\item 水素の波動関数 $R_{20}=\\frac{1}{\\sqrt2}a_0^{-3/2}\\left(1-\\frac{r}{2a_0}\\right)e^{-r/2a_0}$，$R_{21}=\\frac{1}{2\\sqrt6}a_0^{-3/2}\\frac{r}{a_0}e^{-r/2a_0}$ を用いて $\\langle2s|z|2p_0\\rangle$ を求めよ．\n\\item 2状態のエネルギーを $E$ の関数として求め，弱電場（2次シュタルク効果）と強電場（1次シュタルク効果）の境目となる電場の大きさ（$3eEa_0=\\Delta/2$）を V/cm 単位で求めよ．\n\\item $2s$ 状態自身はほぼ崩壊しないが，$2p$ 状態は寿命 $1.6\\ \\mathrm{ns}$ で崩壊する．$E=10\\ \\mathrm{V/cm}$ の弱電場下で，$2s$ 的な状態の崩壊率を $2p$ 成分の混合の2乗から見積もり，その寿命を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\langle2s|z|2p_0\\rangle=-3a_0$　(2) $E_\\pm=\\pm\\sqrt{(\\Delta/2)^2+(3eEa_0)^2}$（中点基準）；境目 $E\\approx1.4\\times10^2\\ \\mathrm{V/cm}$　(3) 混合振幅 $\\approx3eEa_0/\\Delta\\approx0.036$，崩壊率 $\\approx8\\times10^5\\ \\mathrm{s^{-1}}$，寿命 $\\approx1.2\\ \\mu\\mathrm s$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $Y_{00}=\\frac{1}{\\sqrt{4\\pi}}$，$Y_{10}=\\sqrt{\\frac{3}{4\\pi}}\\cos\\theta$，$z=r\\cos\\theta$．角度積分 $\\int Y_{00}\\cos\\theta\\,Y_{10}d\\Omega=\\frac{1}{\\sqrt3}$．動径積分（$a_0=1$ 単位）\n\\[ \\int_0^\\infty R_{20}R_{21}r^3dr=\\frac{1}{4\\sqrt3}\\int_0^\\infty\\left(1-\\frac r2\\right)r^4e^{-r}dr=\\frac{1}{4\\sqrt3}(24-60)=-\\frac{9}{\\sqrt3}. \\]\nよって $\\langle2s|z|2p_0\\rangle=\\frac{1}{\\sqrt3}\\cdot\\left(-\\frac{9}{\\sqrt3}\\right)a_0=-3a_0$．\n(2) $n=2$ の中点をエネルギー原点にとると，基底 $(|2s\\rangle,|2p_0\\rangle)$ で\n\\[ H=\\begin{pmatrix}\\Delta/2&-3eEa_0\\\\-3eEa_0&-\\Delta/2\\end{pmatrix},\\qquad E_\\pm=\\pm\\sqrt{\\left(\\frac\\Delta2\\right)^2+(3eEa_0)^2}. \\]\n$3eEa_0\\ll\\Delta/2$ では $E_\\pm\\simeq\\pm\\left(\\frac\\Delta2+\\frac{(3eEa_0)^2}{\\Delta}\\right)$（2次），$3eEa_0\\gg\\Delta/2$ では $E_\\pm\\simeq\\pm3eEa_0$（1次，縮退準位の線形シュタルク効果）．境目 $E=\\frac{\\Delta}{6ea_0}=\\frac{4.37\\times10^{-6}\\ \\mathrm V}{6\\times5.29\\times10^{-11}\\ \\mathrm m}=1.4\\times10^4\\ \\mathrm{V/m}=1.4\\times10^2\\ \\mathrm{V/cm}$．\n(3) 弱電場では上の固有状態は $|2s\\rangle-\\eta|2p_0\\rangle$（$\\eta\\simeq3eEa_0/\\Delta$）．$E=10^3\\ \\mathrm{V/m}$ で $3eEa_0=3\\times10^3\\times5.29\\times10^{-11}\\ \\mathrm{eV}=1.59\\times10^{-7}\\ \\mathrm{eV}$，$\\eta\\simeq0.036$．崩壊率は $\\Gamma\\simeq\\eta^2\\Gamma_{2p}=1.3\\times10^{-3}\\times\\frac{1}{1.6\\times10^{-9}\\ \\mathrm s}\\approx8\\times10^5\\ \\mathrm{s^{-1}}$，寿命 $\\approx1.2\\ \\mu\\mathrm s$．準安定な $2s$ が弱い電場で急速に消光される（電場消光）．"
+   }
+  ],
+  "idea": {
+   "tex": "縮退があれば1次シュタルク効果，わずかな分裂があれば弱電場で2次に変わる．2×2の混合で両者を統一し，準安定2s状態の電場消光まで見積もる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "シュタルク効果",
+   "水素原子",
+   "ラム分裂",
+   "2準位系",
+   "電場消光",
+   "準安定状態"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-204",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 3,
+  "minutes": 30,
+  "theme": "水素原子の反磁性シフトと n=2 準位の分裂",
+  "topic": "水素原子の反磁性シフトと n=2 準位の分裂",
+  "statement": {
+   "tex": "スピンと相対論的補正を無視した水素原子に，$z$ 方向の一様磁場 $B$ をかける（対称ゲージ）．ボーア半径を $a_0$ とする．\n\\begin{enumerate}\n\\item 磁場によるハミルトニアンの追加項を，$B$ の 1 次と 2 次に分けて書け．\n\\item 1s 状態のエネルギー移動を $B^2$ の項まで求め，水素原子気体のモル反磁性磁化率（SI 単位）を数値で求めよ．\n\\item $n=2$ の 4 つの状態（2s，2p$_0$，2p$_{\\pm1}$）のエネルギー移動を $B^2$ の項まで求めよ．$B$ の 1 次では縮退が残る 2s と 2p$_0$ の分裂を $B=10\\ \\mathrm T$ で eV 単位で求め，1 次のゼーマン分裂 $\\mu_BB$ と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $H'=\\dfrac{eB}{2m}L_z+\\dfrac{e^2B^2}{8m}(x^2+y^2)$　(2) $\\Delta E_{1s}=\\dfrac{e^2B^2a_0^2}{4m}$，$\\chi_{\\mathrm{mol}}=-\\dfrac{N_A\\mu_0e^2a_0^2}{2m}\\approx-2.99\\times10^{-11}\\ \\mathrm{m^3/mol}$　(3) $\\Delta E=\\mu_BBm_\\ell+\\dfrac{e^2B^2a_0^2}{8m}\\times\\{28,12,24\\}$（2s，2p$_0$，2p$_{\\pm1}$）；2s–2p$_0$ 分裂 $2e^2B^2a_0^2/m\\approx9.9\\times10^{-8}\\ \\mathrm{eV}$，$\\mu_BB\\approx5.8\\times10^{-4}\\ \\mathrm{eV}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\begin{enumerate}\n\\item 電子の電荷を $-e$，$\\vec A=\\frac12\\vec B\\times\\vec r$ とすると $(\\vec p+e\\vec A)^2/2m$ の展開から\n\\[ H'=\\frac{eB}{2m}L_z+\\frac{e^2B^2}{8m}(x^2+y^2). \\]\n第 2 項は $L_z$ や $\\ell$ と可換な，パリティ偶の演算子．\n\\item 1s では $L_z=0$．$\\langle x^2+y^2\\rangle=\\frac23\\langle r^2\\rangle=\\frac23\\cdot3a_0^2=2a_0^2$ より $\\Delta E=\\frac{e^2B^2a_0^2}{4m}$（$B=1\\ \\mathrm T$ で $1.23\\times10^{-10}\\ \\mathrm{eV}$）．1 原子の磁気モーメント $-\\partial E/\\partial B=-e^2a_0^2B/(2m)$ から\n\\[ \\chi_{\\mathrm{mol}}=-\\frac{N_A\\mu_0e^2a_0^2}{2m}\\approx-2.99\\times10^{-11}\\ \\mathrm{m^3/mol}. \\]\n\\item 2 次の項は $L_z$ と可換でパリティ偶なので，$n=2$ 内では 2s（偶）と 2p$_0$（奇）を混ぜず，異なる $m$ も混ぜない．よって各状態の対角要素がそのまま移動を与える．$\\langle r^2\\rangle_{2s}=42a_0^2$，$\\langle r^2\\rangle_{2p}=30a_0^2$，$\\langle\\sin^2\\theta\\rangle$ は $\\ell=0$ で $2/3$，$Y_1^0$ で $2/5$，$Y_1^{\\pm1}$ で $4/5$．したがって $\\langle x^2+y^2\\rangle=28a_0^2,\\ 12a_0^2,\\ 24a_0^2$ で\n\\[ \\Delta E=\\mu_BBm_\\ell+\\frac{e^2B^2a_0^2}{8m}\\times\\{28,\\,12,\\,24\\}. \\]\n2s と 2p$_0$ の分裂は $\\frac{16e^2B^2a_0^2}{8m}=\\frac{2e^2B^2a_0^2}{m}$，$B=10\\ \\mathrm T$ で $9.85\\times10^{-8}\\ \\mathrm{eV}$．これに対し $\\mu_BB=5.79\\times10^{-4}\\ \\mathrm{eV}$ で約 $6000$ 倍大きい．（実際の原子では微細構造がこれらより大きいが，ここでは無視している．）\n\\end{enumerate}"
+   }
+  ],
+  "idea": {
+   "tex": "反磁性項 (x^2+y^2) の期待値は状態の空間的広がりと形に依存し，常磁性項では縮退が残る 2s と 2p0 を 2 次で分裂させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ゼーマン効果",
+   "反磁性",
+   "水素原子",
+   "摂動論"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-205",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 3,
+  "minutes": 30,
+  "theme": "光モラセスの摩擦と加熱：Doppler冷却限界",
+  "topic": "光モラセスの摩擦と加熱：Doppler冷却限界",
+  "statement": {
+   "tex": "共鳴角振動数 $\\omega_0$，励起状態の崩壊率 $\\gamma$（単位 $\\mathrm{s^{-1}}$）の 2 準位原子に，角振動数 $\\omega_L$（離調 $\\Delta=\\omega_L-\\omega_0$），飽和パラメタ $s_0\\ll1$ のレーザーを当てる．1 本のビームによる光子散乱率は\n\\[ R(\\Delta)=\\frac{\\gamma}{2}\\,\\frac{s_0}{1+4\\Delta^2/\\gamma^2} \\]\nとする．$\\pm x$ 方向に進む同じ強度・振動数の 2 本のビーム（波数 $k$）中を，原子が速度 $v$ で $x$ 方向に動く一次元モデルを考える．\n\\begin{enumerate}\n\\item ドップラー効果を考慮して原子に働く平均力を求め，$|kv|\\ll\\gamma$ で $F=-\\alpha v$ となることを示して $\\alpha$ を求めよ．$\\alpha>0$ となる離調の符号は何か．\n\\item 散乱 1 回ごとに，吸収で $\\pm\\hbar k$，自然放出で $\\pm\\hbar k$ の運動量（符号はそれぞれ独立にランダム）を受けるとする．$v\\approx0$ での全散乱率 $2R(\\Delta)$ による加熱と (1) の摩擦がつり合う定常状態の温度 $k_BT=\\langle p^2\\rangle/m$ を求め，$\\Delta$ について最小化せよ．\n\\item ${}^{87}$Rb（$\\gamma=2\\pi\\times6.0\\,\\mathrm{MHz}$，$\\lambda=780\\,\\mathrm{nm}$，質量 $87\\,\\mathrm{u}$）について，(2) の最低温度，$s_0=0.10$，$\\Delta=-\\gamma/2$ での速度の減衰時間 $m/\\alpha$，および 1 本の強い共鳴ビーム（$s_0\\to\\infty$）による最大加速度を求めよ（重力加速度 $g$ の何倍か）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\alpha=-8\\hbar k^2 s_0\\frac{\\Delta/\\gamma}{(1+4\\Delta^2/\\gamma^2)^2}$，$\\Delta<0$（赤方離調）で $\\alpha>0$．\n(2) $k_BT=\\frac{\\hbar\\gamma}{8}\\frac{1+4\\Delta^2/\\gamma^2}{|\\Delta|/\\gamma}$，最小は $\\Delta=-\\gamma/2$ で $k_BT_D=\\hbar\\gamma/2$．\n(3) $T_D\\approx1.4\\times10^{2}\\,\\mu\\mathrm{K}$，$m/\\alpha\\approx0.21\\,\\mathrm{ms}$，$a_{\\max}=\\hbar k\\gamma/2m\\approx1.1\\times10^{5}\\,\\mathrm{m/s^2}\\approx1.1\\times10^{4}g$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $+x$ 方向のビームは速度 $v$ の原子には $\\omega_L-kv$ に見えるので，離調は $\\Delta-kv$．$-x$ 方向は $\\Delta+kv$．よって\n\\[ F=\\hbar k\\,[R(\\Delta-kv)-R(\\Delta+kv)]. \\]\n$L(\\Delta)=(1+4\\Delta^2/\\gamma^2)^{-1}$ とおくと $L'(\\Delta)=-\\frac{8\\Delta/\\gamma^2}{(1+4\\Delta^2/\\gamma^2)^2}$．$kv$ について 1 次まで展開すると $F=\\hbar k\\frac{\\gamma s_0}{2}(-2kv)L'(\\Delta)$，すなわち\n\\[ F=-\\alpha v,\\qquad \\alpha=-8\\hbar k^2s_0\\frac{\\Delta/\\gamma}{(1+4\\Delta^2/\\gamma^2)^2}. \\]\n$\\Delta<0$（赤方離調）で $\\alpha>0$，すなわち摩擦力（光モラセス）になる．\n(2) 散乱 1 回で $\\langle(\\delta p)^2\\rangle=(\\hbar k)^2+(\\hbar k)^2=2(\\hbar k)^2$．散乱率は $2R$ なので加熱は $\\left.\\frac{d\\langle p^2\\rangle}{dt}\\right|_{\\rm heat}=4R(\\hbar k)^2$．摩擦は $\\dot p=-\\alpha p/m$ より $\\left.\\frac{d\\langle p^2\\rangle}{dt}\\right|_{\\rm fric}=-\\frac{2\\alpha}{m}\\langle p^2\\rangle$．つり合いから\n\\[ k_BT=\\frac{\\langle p^2\\rangle}{m}=\\frac{2R(\\hbar k)^2}{\\alpha}=\\frac{\\gamma s_0L\\,\\hbar^2k^2}{8\\hbar k^2s_0(|\\Delta|/\\gamma)L^2}=\\frac{\\hbar\\gamma}{8}\\,\\frac{1+4x^2}{x},\\quad x=\\frac{|\\Delta|}{\\gamma}. \\]\n$\\frac{d}{dx}\\frac{1+4x^2}{x}=4-\\frac1{x^2}=0$ より $x=1/2$．最小値 $k_BT_D=\\frac{\\hbar\\gamma}{8}\\cdot\\frac{2}{1/2}=\\frac{\\hbar\\gamma}{2}$（$s_0$ によらない Doppler 限界）．\n(3) $\\gamma=3.77\\times10^{7}\\,\\mathrm{s^{-1}}$ より $T_D=\\frac{\\hbar\\gamma}{2k_B}=\\frac{1.055\\times10^{-34}\\times3.77\\times10^{7}}{2\\times1.381\\times10^{-23}}\\approx1.44\\times10^{-4}\\,\\mathrm{K}$．\n$k=2\\pi/\\lambda=8.06\\times10^{6}\\,\\mathrm{m^{-1}}$，$x=1/2$ では $\\alpha=8\\hbar k^2s_0\\cdot\\frac{1/2}{4}=\\hbar k^2s_0=6.8\\times10^{-22}\\,\\mathrm{kg/s}$．$m=87\\times1.661\\times10^{-27}=1.44\\times10^{-25}\\,\\mathrm{kg}$ より $m/\\alpha\\approx2.1\\times10^{-4}\\,\\mathrm{s}$．\n飽和極限では $R\\to\\gamma/2$（原子は半分の時間だけ励起状態にある）なので $F_{\\max}=\\hbar k\\gamma/2=1.6\\times10^{-20}\\,\\mathrm{N}$，$a_{\\max}=1.1\\times10^{5}\\,\\mathrm{m/s^2}\\approx1.1\\times10^{4}g$．"
+   }
+  ],
+  "idea": {
+   "tex": "対向ビームの散乱力の差が速度に比例する摩擦を生み，散乱の量子的反跳による運動量拡散とのつり合いから，離調Δ=−γ/2で最低温度ħγ/2k_B（Doppler限界）が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "レーザー冷却",
+   "光モラセス",
+   "Doppler限界",
+   "散乱力",
+   "揺動散逸"
+  ],
+  "provenance": {
+   "created": "2026-12-01",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "QM-12-163",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -8605,6 +10577,110 @@
   ],
   "provenance": {
    "created": "2026-11-23",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-206",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 4,
+  "minutes": 35,
+  "theme": "加熱下のサイドバンド冷却と線幅最適化",
+  "topic": "加熱下のサイドバンド冷却と線幅最適化",
+  "statement": {
+   "tex": "調和トラップ（角振動数 $\\nu$）中の 1 個のイオンを，自然幅 $\\Gamma$（遷移の実効線幅，可変）の遷移の赤サイドバンド（離調 $\\delta=-\\nu$）で冷却する．ラム・ディッケ・パラメータを $\\eta\\ll1$，駆動のラビ周波数を $\\Omega$ とし，飽和を避けるため比 $\\kappa=\\Omega/\\Gamma\\ (\\ll1)$ を一定に保ったまま $\\Gamma$ を変えられるとする．キャリア励起に伴う加熱は無視し，振動準位の占有確率 $p_n$ は\n\\[ \\dot p_n=nA_+p_{n-1}+(n+1)A_-p_{n+1}-(n+1)A_+p_n-nA_-p_n \\]\nに従うとする．ここで $A_-=\\eta^2\\Omega^2/\\Gamma$（共鳴した赤サイドバンド），$A_+=\\eta^2\\Omega^2\\Gamma/(\\Gamma^2+16\\nu^2)$（$2\\nu$ 離調した青サイドバンド）である．さらにトラップ電場の雑音による一定の加熱率 $R_h$（量子/秒）が $d\\langle n\\rangle/dt$ に加わる．\n\\begin{enumerate}\n\\item $\\langle n\\rangle$ の方程式を導き，$R_h=0$ のときの定常値を求めよ．\n\\item $\\Gamma\\ll\\nu$ の近似で $R_h\\neq0$ の定常値 $\\langle n\\rangle_{\\rm ss}(\\Gamma)$ を書き，それを最小にする $\\Gamma_{\\rm opt}$ と最小値を求めよ．最小点で「残留項」と「加熱項」の比はいくらか．\n\\item ${}^{88}{\\rm Sr}^+$（波長 $674\\ {\\rm nm}$，質量 $88\\,{\\rm u}$），$\\nu=2\\pi\\times5\\ {\\rm MHz}$，$\\eta=k\\sqrt{\\hbar/(2m\\nu)}$，$\\kappa=0.2$，$R_h=20\\ {\\rm s^{-1}}$ のとき，$\\eta$，$\\Gamma_{\\rm opt}/2\\pi$，$\\langle n\\rangle_{\\rm min}$，冷却の時定数を数値で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{d\\langle n\\rangle}{dt}=-(A_--A_+)\\langle n\\rangle+A_++R_h$，$R_h=0$ で $\\langle n\\rangle_{\\rm ss}=\\Gamma^2/(16\\nu^2)$．\n(2) $\\langle n\\rangle_{\\rm ss}\\simeq\\dfrac{\\Gamma^2}{16\\nu^2}+\\dfrac{R_h}{\\eta^2\\kappa^2\\Gamma}$，$\\Gamma_{\\rm opt}=\\left(\\dfrac{8\\nu^2R_h}{\\eta^2\\kappa^2}\\right)^{1/3}$，$\\langle n\\rangle_{\\rm min}=\\dfrac{3\\Gamma_{\\rm opt}^2}{16\\nu^2}$，残留項：加熱項 $=1:2$．\n(3) $\\eta\\approx0.032$，$\\Gamma_{\\rm opt}\\approx2\\pi\\times2.5\\ {\\rm MHz}$，$\\langle n\\rangle_{\\rm min}\\approx0.048$，時定数 $\\approx1.6\\ {\\rm ms}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{(1)} $\\frac{d}{dt}\\langle n\\rangle=\\sum_n n\\dot p_n$．加熱項：$\\sum_n n\\cdot nA_+p_{n-1}-\\sum_n n(n+1)A_+p_n=A_+\\sum_m[(m+1)^2-m(m+1)]p_m=A_+(\\langle n\\rangle+1)$．冷却項：$\\sum_n n(n+1)A_-p_{n+1}-\\sum_n n^2A_-p_n=A_-\\sum_m[(m-1)m-m^2]p_m=-A_-\\langle n\\rangle$．よって\n\\[ \\frac{d\\langle n\\rangle}{dt}=-(A_--A_+)\\langle n\\rangle+A_++R_h. \\]\n$A_->A_+$ なら冷却．$R_h=0$ の定常値は\n\\[ \\langle n\\rangle_{\\rm ss}=\\frac{A_+}{A_--A_+}=\\frac{\\Gamma/(\\Gamma^2+16\\nu^2)}{1/\\Gamma-\\Gamma/(\\Gamma^2+16\\nu^2)}=\\frac{\\Gamma^2}{16\\nu^2}. \\]\n\\textbf{(2)} $\\Gamma\\ll\\nu$ で $A_--A_+\\simeq A_-=\\eta^2\\kappa^2\\Gamma$，$A_+/(A_--A_+)=\\Gamma^2/16\\nu^2$ だから\n\\[ \\langle n\\rangle_{\\rm ss}(\\Gamma)=\\frac{\\Gamma^2}{16\\nu^2}+\\frac{R_h}{\\eta^2\\kappa^2\\Gamma}. \\]\n第 1 項（分解能で決まる残留）は $\\Gamma$ とともに増え，第 2 項（冷却速度が加熱に負ける分）は $\\Gamma$ とともに減る．微分して 0：$\\frac{\\Gamma}{8\\nu^2}=\\frac{R_h}{\\eta^2\\kappa^2\\Gamma^2}$ より\n\\[ \\Gamma_{\\rm opt}^3=\\frac{8\\nu^2R_h}{\\eta^2\\kappa^2}. \\]\nこのとき $\\frac{R_h}{\\eta^2\\kappa^2\\Gamma_{\\rm opt}}=\\frac{\\Gamma_{\\rm opt}^2}{8\\nu^2}$ で第 2 項は第 1 項の 2 倍，$\\langle n\\rangle_{\\rm min}=3\\Gamma_{\\rm opt}^2/(16\\nu^2)$．狭すぎる線幅は冷却が遅すぎて加熱に負けるため，あえて線幅を広げるのが得になる．\\\\\n\\textbf{(3)} $m=88\\times1.661\\times10^{-27}\\ {\\rm kg}$，$k=2\\pi/674\\ {\\rm nm}=9.32\\times10^6\\ {\\rm m^{-1}}$，$\\sqrt{\\hbar/(2m\\nu)}=3.39\\ {\\rm nm}$ より $\\eta=0.0316$．$\\eta^2\\kappa^2=4.0\\times10^{-5}$，$\\nu=3.14\\times10^7\\ {\\rm s^{-1}}$ から $\\Gamma_{\\rm opt}=(8\\nu^2R_h/\\eta^2\\kappa^2)^{1/3}=1.58\\times10^7\\ {\\rm s^{-1}}=2\\pi\\times2.5\\ {\\rm MHz}$（$\\Gamma/\\nu\\approx0.5$）．$\\langle n\\rangle_{\\rm min}=3(0.503)^2/16=0.048$．時定数 $\\tau=1/(A_--A_+)\\simeq1/(\\eta^2\\kappa^2\\Gamma_{\\rm opt})=1.6\\ {\\rm ms}$．なお $\\Gamma\\ll\\nu$ の近似を使わずに $A_--A_+$ を厳密に入れて数値最小化しても $\\Gamma_{\\rm opt}=2\\pi\\times2.50\\ {\\rm MHz}$，$\\langle n\\rangle_{\\rm min}=0.048$ でほぼ変わらない．"
+   }
+  ],
+  "idea": {
+   "tex": "分解サイドバンド冷却の到達温度 (Γ/4ν)^2 と冷却速度 ∝Γ のトレードオフに外部加熱を入れると，最適線幅が R_h^{1/3} 則で決まり，最適点で加熱項が残留項の2倍になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 記述\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "サイドバンド冷却",
+   "ラム・ディッケ領域",
+   "速度方程式",
+   "イオントラップ",
+   "加熱率"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
+   "origin": "derived",
+   "rights": "unverified"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QM-12-207",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QM-121",
+  "level": 4,
+  "minutes": 40,
+  "theme": "水素原子 n=2 の電場・磁場同時印加（パウリの結果）",
+  "topic": "水素原子 n=2 の電場・磁場同時印加（パウリの結果）",
+  "statement": {
+   "tex": "スピンと微細構造を無視した水素原子の $n=2$ の 4 状態 $|2s\\rangle,|2p,m\\rangle$（$m=0,\\pm1$）を考える．一様な静電場 $\\boldsymbol E$ と静磁場 $\\boldsymbol B$ を加えたとき，$n=2$ 準位内の 1 次摂動\n\\[ H'=\\frac{\\mu_B}{\\hbar}\\boldsymbol B\\cdot\\boldsymbol L+e\\boldsymbol E\\cdot\\boldsymbol r \\]\nを考える（反磁性項・$n$ の異なる準位との混合は無視）．必要なら $\\langle2s|z|2p,0\\rangle=-3a_0$，$\\langle2s|x|2p,\\pm1\\rangle=\\pm\\dfrac{3a_0}{\\sqrt2}$，$\\langle 2s|y|2p,\\pm1\\rangle=\\dfrac{3ia_0}{\\sqrt2}$ を用いてよい．$b\\equiv\\mu_BB$，$w\\equiv3ea_0E$ とする．\n\\begin{enumerate}\n\\item $\\boldsymbol E$ と $\\boldsymbol B$ がともに $z$ 方向のとき，エネルギーシフトをすべて求めよ．\n\\item $\\boldsymbol B\\parallel z$，$\\boldsymbol E\\parallel x$ のとき，エネルギーシフトをすべて求めよ．\n\\item 一般の向きのとき，シフトは $\\boldsymbol b=\\mu_B\\boldsymbol B$，$\\boldsymbol w=3ea_0\\boldsymbol E$ を用いて $\\pm\\frac12\\left(|\\boldsymbol b+\\boldsymbol w|+|\\boldsymbol b-\\boldsymbol w|\\right)$，$\\pm\\frac12\\left(|\\boldsymbol b+\\boldsymbol w|-|\\boldsymbol b-\\boldsymbol w|\\right)$ となることが知られている．$|\\boldsymbol b|=|\\boldsymbol w|=\\epsilon$ で両者のなす角が $60^\\circ$ のときのシフトを求め，(1)(2) がこの式の特別な場合になっていることを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\pm w,\\ \\pm b$．　(2) $0$（2 重），$\\pm\\sqrt{b^2+w^2}$．　(3) $\\pm\\frac{\\sqrt3+1}{2}\\epsilon$，$\\pm\\frac{\\sqrt3-1}{2}\\epsilon$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $H'=\\frac{\\mu_B B}{\\hbar}L_z+eEz$．$L_z$ は対角で $2p,\\pm1$ に $\\pm b$，$z$ は $m$ を保存するので $2s$ と $2p,0$ だけを結ぶ．$\\{2s,2p0\\}$ の部分行列は $\\begin{pmatrix}0&-w\\\\-w&0\\end{pmatrix}$ で固有値 $\\pm w$．よってシフトは $\\pm w$（$(2s\\mp2p_0)/\\sqrt2$）と $\\pm b$（$2p,\\pm1$）．\n\n(2) $H'=\\frac{b}{\\hbar}L_z+eEx$．$x$ は $2s$ と $2p,\\pm1$ を結び，$2p,0$ とは結ばない．$2p,0$ は $L_z$ でも 0 なのでシフト 0．残りの基底 $\\{2s,2p{+1},2p{-1}\\}$ で\n\\[ H'=\\begin{pmatrix}0&w/\\sqrt2&-w/\\sqrt2\\\\ w/\\sqrt2&b&0\\\\ -w/\\sqrt2&0&-b\\end{pmatrix}. \\]\n固有方程式は $-\\lambda(\\lambda^2-b^2)+\\lambda w^2=0$，すなわち $\\lambda(\\lambda^2-b^2-w^2)=0$．よってシフトは $0$（合わせて 2 重），$\\pm\\sqrt{b^2+w^2}$．\n\n(3) 背景：$n$ 一定の部分空間ではルンゲ・レンツベクトルを無次元化した $\\boldsymbol K$ を用いて $\\boldsymbol r=-\\frac32na_0\\boldsymbol K$ と書け，$\\boldsymbol J_\\pm=(\\boldsymbol L\\pm\\boldsymbol K)/2$ は互いに可換な 2 つの角運動量（$n=2$ では大きさ $1/2$）になる．すると $H'=(\\boldsymbol b-\\boldsymbol w)\\cdot\\boldsymbol J_+/\\hbar+(\\boldsymbol b+\\boldsymbol w)\\cdot\\boldsymbol J_-/\\hbar$ で，各 $\\boldsymbol J_\\pm$ の射影が $\\pm\\hbar/2$ をとることから与式が出る．\n$|\\boldsymbol b|=|\\boldsymbol w|=\\epsilon$，なす角 $60^\\circ$ では $|\\boldsymbol b+\\boldsymbol w|=\\sqrt{2+2\\cos60^\\circ}\\,\\epsilon=\\sqrt3\\epsilon$，$|\\boldsymbol b-\\boldsymbol w|=\\sqrt{2-1}\\,\\epsilon=\\epsilon$．よってシフトは $\\pm\\frac{\\sqrt3+1}{2}\\epsilon$，$\\pm\\frac{\\sqrt3-1}{2}\\epsilon$．\n特別な場合：平行なら $|\\boldsymbol b\\pm\\boldsymbol w|=b\\pm w$（$b\\ge w$ とする）でシフトは $\\pm b,\\pm w$ となり (1) と一致．直交なら $|\\boldsymbol b+\\boldsymbol w|=|\\boldsymbol b-\\boldsymbol w|=\\sqrt{b^2+w^2}$ でシフトは $\\pm\\sqrt{b^2+w^2}$，$0,0$ となり (2) と一致．"
+   }
+  ],
+  "idea": {
+   "tex": "水素原子の $n$ 準位の隠れた SO(4) 対称性により，電場（シュタルク）と磁場（ゼーマン）は 2 つの独立なスピン 1/2 への有効磁場として働き，任意の向きの組合せでも閉じた形の分裂が得られる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 0 ; {sqrt(b^2+w^2), -sqrt(b^2+w^2)}\n(3) 記述"
+  },
+  "methods": [],
+  "tags": [
+   "ゼーマン効果",
+   "シュタルク効果",
+   "縮退摂動",
+   "ルンゲ・レンツベクトル",
+   "SO(4)"
+  ],
+  "provenance": {
+   "created": "2026-12-12",
    "origin": "derived",
    "rights": "unverified"
   },
