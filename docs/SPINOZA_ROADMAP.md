@@ -27,6 +27,8 @@
 
 ### 1-2 物理の解法カード（M〜L）— 最大の差別化
 
+> **進み具合（2026-12）**：1-0・1-1 は済。1-2 はスキーマ（`tools/schema/techniques.schema.json`）・検査・画面（`js/techcard.js`）と最初の 12 枚（A：運動量保存・エネルギー保存・角運動量保存・ガウスの法則／B：次元解析・極限での検算・対称性で自由度を減らす・境界条件／C：線形化・基準振動・フーリエ解析・ガウス積分）まで。原稿は `tools/cards/first12.py`。全カード `reviewed: false`（人の確認待ち）。結びつき 1,949問（21%）・主な解法あり 1,400問。確認を受けて形と粒度を決めてから残り 24 枚。
+
 既存の仕組み（`content/techniques.json`・`audit_techniques.py`・`mastery.js`・`#techs`/`#tech=`・管理表の「解法」列）に中身を入れる。
 
 1. スキーマ：`lemma.techniques/2` に任意項目（`category`・`meaning`・`conditions`・`notFor`・`steps`・`formulas`・`errors`・`concepts`・`sims`・`see`・`byField`・`level`）を足した `spinoza.techniques/1` を `tools/schema/` に。`audit_techniques.py` に新項目の検査。

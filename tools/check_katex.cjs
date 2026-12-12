@@ -9,9 +9,28 @@ const unesc = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp
 let total = 0, bad = [];
 // 問題の本文（f-*.json）と、解法カード（techniques.json）の文章
 const sources = fs.readdirSync(dir).filter((f) => f.startsWith('f-')).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
+// v0.32〜 の本文の塊（data/b/*.json）。_meta はハッシュなので除く
+const bdir = path.join(dir, 'b');
+if (fs.existsSync(bdir)) {
+  for (const f of fs.readdirSync(bdir).filter((x) => x.endsWith('.json'))) {
+    const d = JSON.parse(fs.readFileSync(path.join(bdir, f), 'utf8'));
+    delete d._meta;
+    sources.push(d);
+  }
+}
 if (fs.existsSync(path.join(dir, 'techniques.json'))) {
   const td = JSON.parse(fs.readFileSync(path.join(dir, 'techniques.json'), 'utf8'));
-  sources.push(Object.fromEntries(td.techniques.map((t) => ['解法:' + t.id, { name: t.name, summary: t.summary, essence: t.essence, when: t.when, cue: t.cue }])));
+  // SPINOZA の項目（spinoza.techniques/1）も：配列・入れ子の文章を平らにし、formulas の tex は表示数式として
+  const flat = (t) => {
+    const o = { name: t.name, summary: t.summary, essence: t.essence, when: t.when, cue: t.cue, caution: t.caution, meaning: t.meaning };
+    ['conditions', 'notFor', 'steps'].forEach((k) => (t[k] || []).forEach((x, i) => { o[`${k}${i}`] = x; }));
+    (t.formulas || []).forEach((f, i) => { o[`formula${i}`] = '\\[' + f.tex + '\\]'; o[`formula${i}means`] = f.means; });
+    (t.errors || []).forEach((e, i) => { o[`error${i}`] = [e.wrong, e.why, e.fix].join(' '); });
+    Object.entries(t.byField || {}).forEach(([k, v]) => { o['byField:' + k] = v.how; });
+    for (const k of Object.keys(o)) if (typeof o[k] !== 'string') delete o[k];
+    return o;
+  };
+  sources.push(Object.fromEntries(td.techniques.map((t) => ['解法:' + t.id, flat(t)])));
 }
 for (const data of sources) {
   for (const [id, b] of Object.entries(data)) {

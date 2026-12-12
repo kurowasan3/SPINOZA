@@ -1,0 +1,337 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "解法カード（spinoza.techniques/1）",
+ "description": "lemma.techniques/2 に任意項目を足したもの。docs/SPINOZA_DATA_MODEL.md §2",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "groups",
+  "techniques",
+  "kinds"
+ ],
+ "properties": {
+  "schema": {
+   "enum": [
+    "spinoza.techniques/1",
+    "lemma.techniques/2"
+   ]
+  },
+  "note": {
+   "type": "string"
+  },
+  "groups": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "name"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "category": {
+      "enum": [
+       "principle",
+       "technique",
+       "math",
+       "domain"
+      ]
+     }
+    }
+   }
+  },
+  "kinds": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "name"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "techniques": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "name",
+     "group",
+     "kind",
+     "summary",
+     "essence",
+     "when",
+     "cue",
+     "caution",
+     "pre",
+     "rec",
+     "rel",
+     "alt",
+     "tags",
+     "reviewed"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "kebab-case。変えない・再利用しない（変えるなら former に旧 ID）"
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "group": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string"
+     },
+     "category": {
+      "enum": [
+       "principle",
+       "technique",
+       "math",
+       "domain"
+      ],
+      "description": "A 法則・原理／B 問題解決／C 数学／D 分野固有"
+     },
+     "level": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4,
+      "description": "初めて学ぶ目安の難易度"
+     },
+     "summary": {
+      "type": "string",
+      "minLength": 1
+     },
+     "essence": {
+      "type": "string",
+      "minLength": 1
+     },
+     "when": {
+      "type": "string",
+      "minLength": 1
+     },
+     "cue": {
+      "type": "string",
+      "minLength": 1
+     },
+     "caution": {
+      "type": "string",
+      "minLength": 1
+     },
+     "meaning": {
+      "type": "string",
+      "minLength": 1
+     },
+     "derivation": {
+      "type": "string",
+      "minLength": 1
+     },
+     "conditions": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "notFor": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "steps": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "formulas": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "tex",
+        "means"
+       ],
+       "properties": {
+        "tex": {
+         "type": "string",
+         "minLength": 1
+        },
+        "means": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     },
+     "errors": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "wrong",
+        "why",
+        "fix"
+       ],
+       "properties": {
+        "wrong": {
+         "type": "string",
+         "minLength": 1
+        },
+        "why": {
+         "type": "string",
+         "minLength": 1
+        },
+        "fix": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     },
+     "examples": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[A-Z]+-\\d{2}-\\d{3,}$"
+      },
+      "uniqueItems": true
+     },
+     "byField": {
+      "type": "object",
+      "propertyNames": {
+       "pattern": "^[A-Z]+(-\\d{2,})?$"
+      },
+      "additionalProperties": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "how"
+       ],
+       "properties": {
+        "how": {
+         "type": "string",
+         "minLength": 1
+        },
+        "examples": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "description": "科目の記号（ME）か分野キー（ME-02）→ その分野での使い方"
+     },
+     "pre": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "uniqueItems": true
+     },
+     "rec": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "uniqueItems": true
+     },
+     "rel": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "uniqueItems": true
+     },
+     "alt": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "uniqueItems": true
+     },
+     "see": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "uniqueItems": true
+     },
+     "concepts": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "uniqueItems": true
+     },
+     "sims": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "uniqueItems": true
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "weak": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "former": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "reviewed": {
+      "type": "boolean",
+      "description": "人が物理・数学の正確さを確認したか。AI の確認だけで true にしない"
+     }
+    }
+   }
+  }
+ }
+}

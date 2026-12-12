@@ -1,0 +1,52 @@
+// 解法カードの SPINOZA の項目（spinoza.techniques/1：docs/SPINOZA_DATA_MODEL.md §2）を HTML にする。
+// どの項目も任意で、無ければ何も出さない（lemma.techniques/2 のカードは今まで通りに表示される）。
+// 文章の中の $…$ は呼び出し側の math()（KaTeX の auto-render）が描く。
+
+const CATEGORY = { principle: '法則・原理', technique: '問題解決', math: '数学的技法', domain: '分野固有' };
+
+// byField のキー（科目の記号 ME か分野キー ME-02）→ 表示名
+function placeName(key, fields) {
+  if (fields[key]) return `${fields[key].subject}・${fields[key].name}`;
+  const f = Object.values(fields).find(x => x && typeof x.key === 'string' && x.key.startsWith(key + '-'));
+  return f ? f.subject : key;
+}
+
+export function categoryName(t) { return CATEGORY[t.category] || ''; }
+
+// 核心・使う場面などの dl に足す行（物理的な意味・使える条件・使えない場合）
+export function techMeaningRows(t, { text, esc }) {
+  const list = (xs) => `<ul class="tech-ul">${xs.map(x => `<li>${text(x)}</li>`).join('')}</ul>`;
+  return [
+    t.meaning ? `<dt>物理的な意味</dt><dd>${text(t.meaning)}</dd>` : '',
+    t.conditions?.length ? `<dt>使える条件</dt><dd>${list(t.conditions)}</dd>` : '',
+    t.notFor?.length ? `<dt>使えない場合</dt><dd>${list(t.notFor)}</dd>` : '',
+  ].join('');
+}
+
+// 手順・主な式・よくある誤り・分野ごとの使い方・例題
+export function techDetailsHTML(t, { text, esc, fields, entryById, resRow }) {
+  const out = [];
+  if (t.steps?.length) {
+    out.push(`<h2>手順</h2><ol class="tech-steps">${t.steps.map(s => `<li>${text(s)}</li>`).join('')}</ol>`);
+  }
+  if (t.formulas?.length) {
+    out.push(`<h2>主な式</h2><div class="tech-formulas">${t.formulas.map(f =>
+      `<div class="tech-formula"><div class="tex">$$${esc(f.tex)}$$</div><div class="muted small">${text(f.means)}</div></div>`).join('')}</div>`);
+  }
+  if (t.errors?.length) {
+    out.push(`<h2>よくある誤り</h2><div class="tech-errors">${t.errors.map(e => `<div class="tech-error">
+      <p class="wrong"><span class="mark" aria-hidden="true">✗</span>${text(e.wrong)}</p>
+      <p class="why"><span class="lbl">なぜ</span>${text(e.why)}</p>
+      <p class="fix"><span class="mark" aria-hidden="true">✓</span>${text(e.fix)}</p></div>`).join('')}</div>`);
+  }
+  const bf = Object.entries(t.byField || {});
+  if (bf.length) {
+    out.push(`<h2>分野ごとの使い方</h2><dl class="tech-dl by-field">${bf.map(([k, v]) =>
+      `<dt>${esc(placeName(k, fields))}</dt><dd>${text(v.how)}</dd>`).join('')}</dl>`);
+  }
+  const ex = (t.examples || []).map(id => entryById.get(id)).filter(Boolean);
+  if (ex.length) {
+    out.push(`<h2>代表的な例題</h2><div class="results">${ex.map(e => resRow(e, '例題')).join('')}</div>`);
+  }
+  return out.join('');
+}

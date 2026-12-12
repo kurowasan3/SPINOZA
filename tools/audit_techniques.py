@@ -91,6 +91,34 @@ def check(root=ROOT):
         for w in t.get('weak', []):
             if w not in t.get('tags', []):
                 E.append(f'{t["id"]}: weak の {w} が tags に無い')
+    # SPINOZA の任意項目（spinoza.techniques/1。形は tools/schema/techniques.schema.json、ここでは参照先と整合）
+    gcat = {g['id']: g.get('category') for g in doc['groups']}
+    tpath = root / 'content' / 'taxonomy.json'
+    tax = json.loads(tpath.read_text(encoding='utf-8')) if tpath.exists() else None
+    places = ({s['id'] for s in tax.get('subjects', [])} | {f['key'] for f in tax['fields']} | {f.get('idPrefix') for f in tax['fields']}) if tax else None
+    pids = {e['id'] for e in index}
+    for t in ts:
+        c = t.get('category')
+        if c and gcat.get(t['group']) and c != gcat[t['group']]:
+            E.append(f'{t["id"]}: category {c} が分類 {t["group"]} の category {gcat[t["group"]]} と違う')
+        for x in t.get('see', []):
+            if x not in idset:
+                E.append(f'{t["id"]}: see の {x} が無い')
+            if x == t['id']:
+                E.append(f'{t["id"]}: see に自分自身')
+        for x in t.get('examples', []):
+            if x not in pids:
+                E.append(f'{t["id"]}: 例題 {x} が問題の索引に無い')
+        for k, v in t.get('byField', {}).items():
+            if places is not None and k not in places:
+                E.append(f'{t["id"]}: byField の {k} が科目・分野に無い')
+            for x in v.get('examples', []):
+                if x not in pids:
+                    E.append(f'{t["id"]}: byField {k} の例題 {x} が問題の索引に無い')
+        if t.get('concepts') or t.get('sims'):
+            W['概念・シミュレーションへの参照（その層ができるまで検査しない）'] += 1
+        if 'steps' not in t:
+            W['手順（steps）の無いカード'] += 1
     if len(set(ids)) != len(ids):
         E.append('解法 ID が重複している')
     cyc = find_cycle({t['id']: t.get('pre', []) + t.get('rec', []) for t in ts})
@@ -107,6 +135,10 @@ def check(root=ROOT):
     dts = {t['id']: t for t in data['techniques']}
     if set(dts) != idset:
         E.append('data/techniques.json が content と合わない → python3 tools/build_app_data.py')
+    for t in ts:
+        loose = [x for x in t.get('examples', []) if t['id'] in dts and x not in dts[t['id']]['ids']]
+        if loose:
+            W['例題なのにその解法に結びついていない問題（タグか管理表の「解法」列で結ぶ）'] += len(loose)
     by_problem = collections.defaultdict(list)
     for t in data['techniques']:
         for pid in t['ids']:

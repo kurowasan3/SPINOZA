@@ -70,6 +70,23 @@ for word in ((NO_MAIN, NO_SUPPORT) if HAS_CARDS else ()):   # SPINOZA：解法�
             shutil.copy(ROOT / 'data' / f, d / 'data' / f)
         E, _, _ = AT.check(d)
         expect(any(word in e for e in E), f'予約語「{word}」をカードの名前に使ったのに検査で誤りにならない')
+# SPINOZA の任意項目（see・examples・byField・category）の参照の誤りを見つける
+BROKEN = [('see', lambda t: t.update(see=['no-such-card']), 'see の no-such-card が無い'),
+          ('examples', lambda t: t.update(examples=['ZZ-99-999']), '例題 ZZ-99-999 が問題の索引に無い'),
+          ('byField', lambda t: t.update(byField={'ZZ': {'how': 'x'}}), 'byField の ZZ が科目・分野に無い'),
+          ('category', lambda t: t.update(category='domain'), 'category domain が分類')]
+for name, brk, msg in (BROKEN if HAS_CARDS else ()):
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        (d / 'content').mkdir(); (d / 'data').mkdir()
+        doc = json.loads((ROOT / 'content/techniques.json').read_text())
+        brk(doc['techniques'][0])
+        (d / 'content/techniques.json').write_text(json.dumps(doc, ensure_ascii=False))
+        shutil.copy(ROOT / 'content/taxonomy.json', d / 'content/taxonomy.json')
+        for f in ('techniques.json', 'index.json'):
+            shutil.copy(ROOT / 'data' / f, d / 'data' / f)
+        E, _, _ = AT.check(d)
+        expect(any(msg in e for e in E), f'{name} の誤りを検査で見つけられない（{E[:2]}）')
 E, _, rep = AT.check(ROOT)
 expect(not E, '解法の検査の誤り：' + '／'.join(E[:3]))
 
@@ -193,7 +210,7 @@ for i, p in probs.items():
 
 # 4. 判定の記録
 n = 0
-for rel in REVIEWS:
+for rel in [r for r in REVIEWS if (ROOT / r).exists()]:   # SPINOZA：受験数学版の記録は無い。物理版の判定記録ができたら足す
     for r in csv.DictReader(open(ROOT / rel, encoding='utf-8-sig')):
         n += 1
         got = (main.get(r['問題ID']) or [None])[0]
@@ -211,7 +228,7 @@ def legacy_of(p):
 
 
 k, recorded = 0, set()
-for rel in SPECS:
+for rel in [r for r in SPECS if (ROOT / r).exists()]:
     for r in csv.DictReader(open(ROOT / rel, encoding='utf-8-sig')):
         k += 1
         i = r['問題ID']
@@ -239,8 +256,8 @@ for t in cards:
     dc = next((c for c in data['techniques'] if c['id'] == t['id']), None)
     expect(dc is not None, f'解法カード {t["id"]} が data/techniques.json に無い（再ビルドが必要）')
     expect(dc is None or set(dc['ids']) == named, f'タグの無い {t["id"]} の結びつきが「主な解法」「補助の解法」の指定と違う')
+# 受験数学版（Lemma）の circle-tangent とその問題の期待値。SPINOZA にはそのカードも問題も無いので、カードがあるときだけ
 ct = next((t for t in cards if t['id'] == 'circle-tangent'), None)
-expect(ct is not None, '解法カード circle-tangent が無い')
 if ct:
     expect(ct['name'] == '円の接線と半径（垂直・接線の長さ）' and ct['group'] == 'geo' and ct['kind'] == 'theorem', 'circle-tangent の名前・分類・種類が違う')
     expect(ct.get('tags') == [] and not ct.get('weak'), 'circle-tangent のタグ・weak は空（タグで自動に結びつけない）')
@@ -248,7 +265,7 @@ if ct:
     for i in ('III-INT-216', 'A-GEO-094', 'II-GEO-010'):
         expect('circle-tangent' not in linked.get(i, []), f'{i} に circle-tangent が結びついている（誤分類）')
 # v0.29.0：主なしのまま、circle-tangent だけを補助に（誤りだった「接線」は外す）。期待はここに直接書く
-for i in ('A-GEO-017', 'I-TRI-081', 'II-GEO-254'):
+for i in (('A-GEO-017', 'I-TRI-081', 'II-GEO-254') if ct else ()):
     expect(not main.get(i) and sorted(linked.get(i, [])) == ['circle-tangent'], f'{i}: 主なし・補助 circle-tangent だけのはず（今は主 {main.get(i)}・{linked.get(i)}）')
     expect(i in data.get('nomain', []) and i in data['manual'], f'{i}: 明示の「主な解法なし」として記録されていない')
 

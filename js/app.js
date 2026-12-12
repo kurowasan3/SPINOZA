@@ -24,6 +24,7 @@ import {
   LEVELS, FIELDS, ENTRIES, META, fieldByKey, entryById, loadCatalog, ensureBodies, getBody,
   subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, pickToday, similarTo, loadTechniques,
 } from './catalog.js';
+import { techMeaningRows, techDetailsHTML, categoryName } from './techcard.js';
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 
 const VERSION = '0.34.0';
@@ -516,7 +517,7 @@ function renderTech(id) {
   view.innerHTML = `
     <div class="fade-in tech-page">
       <a class="back" href="#techs">‹ 解法の一覧</a>
-      <div class="kicker">${esc(group)}・${esc(kind)}</div>
+      <div class="kicker">${categoryName(t) ? esc(categoryName(t)) + '・' : ''}${esc(group)}・${esc(kind)}</div>
       <h1>${techText(t.name)}</h1>
       <p class="lead">${techText(t.summary)}</p>
       <dl class="tech-dl">
@@ -524,8 +525,10 @@ function renderTech(id) {
         <dt>使う場面</dt><dd>${techText(t.when)}</dd>
         <dt>着眼点</dt><dd>${techText(t.cue)}</dd>
         ${t.caution ? `<dt>注意点</dt><dd>${techText(t.caution)}</dd>` : ''}
+        ${techMeaningRows(t, { text: techText, esc })}
       </dl>
       ${t.reviewed ? '' : '<p class="muted small">このカードの説明は、まだ人による確認を受けていません。</p>'}
+      ${techDetailsHTML(t, { text: techText, esc, fields: fieldByKey, entryById, resRow })}
       ${t.pre.length + t.rec.length + next.length + alt.length + rel.length + withData.length ? `
       <h2>解法の位置づけ</h2>
       <dl class="tech-dl rel">
@@ -2773,7 +2776,7 @@ function renderSettings() {
   const newCount = state.log.filter(l => l.t > since).length;
   view.innerHTML = `
     <div class="fade-in">
-      <div class="kicker">SPINOZA v0.9（エンジン v${VERSION}）</div>
+      <div class="kicker">SPINOZA v0.10（エンジン v${VERSION}）</div>
       <h1>設定</h1>
       ${sync ? '<h2>アカウントと同期</h2><div class="panel" id="acct"></div>' : ''}
       <h2>解答の形式</h2>

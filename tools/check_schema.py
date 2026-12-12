@@ -29,6 +29,8 @@ def main():
     errs, n = [], 0
     check(validator('taxonomy'), json.loads((C / 'taxonomy.json').read_text(encoding='utf-8')), 'taxonomy.json', errs)
     check(validator('content-meta'), json.loads((C / 'meta.json').read_text(encoding='utf-8')), 'meta.json', errs)
+    if (C / 'techniques.json').exists():
+        check(validator('techniques'), json.loads((C / 'techniques.json').read_text(encoding='utf-8')), 'techniques.json', errs)
     if (C / 'methods.json').exists():
         check(validator('methods'), json.loads((C / 'methods.json').read_text(encoding='utf-8')), 'methods.json', errs)
     if (C / 'tags.json').exists():
