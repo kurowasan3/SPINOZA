@@ -1,0 +1,191 @@
+{
+ "schema": "spinoza.solutionDrafts/1",
+ "group": "CM-H01",
+ "note": "解説の補完案（試験補完 Phase 1）。Claude が下書きしたもので、人の確認前。問題データ（content/）には入れていない。権利の状態は元の問題のまま（補完しても変わらない）。基準は docs/SPINOZA_SOLUTION_QUALITY.md。",
+ "drafted": {
+  "by": "Claude（AI）",
+  "at": "2026-12-15"
+ },
+ "items": [
+  {
+   "id": "CM-01-051",
+   "flags": [
+    {
+     "kind": "定義の明示",
+     "text": "問題文は「回転」を定義していない。解説では標準的な定義 ω = ½∇×u（反時計回りが正）を使うと明記した。答えの符号はこの定義による。"
+    },
+    {
+     "kind": "アイデア欄",
+     "text": "核となるアイデアの欄が作成時のメモ（「原題は…」）。差し替え案を idea に書いた。"
+    }
+   ],
+   "checks": [
+    "e_xy・ω_z を偏微分から再計算（一致）",
+    "α=β・α=−β・β=0 を代入して答えと一致"
+   ],
+   "solution": "【方針】微小変形では，変位の勾配 $\\partial_ju_i$ を対称部分（ひずみ）と反対称部分（回転）に分ける：\n\\[ \\partial_ju_i=e_{ij}+\\omega_{ij},\\qquad e_{ij}=\\frac12(\\partial_ju_i+\\partial_iu_j),\\quad \\omega_{ij}=\\frac12(\\partial_ju_i-\\partial_iu_j). \\]\n2次元の回転は $\\omega_z=\\frac12\\left(\\partial_xu_y-\\partial_yu_x\\right)$（$\\frac12\\nabla\\times\\boldsymbol u$ の $z$ 成分，反時計回りが正）で表す．\n\n【前提】変位が小さく，勾配の2次の項を無視できる（微小ひずみ）．\n\n(1) 0でない勾配は $\\partial_yu_x=\\alpha$，$\\partial_xu_y=\\beta$ だけなので，\n\\[ e_{xx}=e_{yy}=e_{zz}=0,\\qquad e_{xy}=\\frac12(\\alpha+\\beta),\\qquad \\omega_z=\\frac12(\\beta-\\alpha). \\]\nよって $\\boldsymbol{e_{xy}=\\dfrac{\\alpha+\\beta}{2}}$（ほかの成分は0），$\\boldsymbol{\\omega_z=\\dfrac{\\beta-\\alpha}{2}}$．\n\n(2) $\\alpha=\\beta$ なら $\\omega_z=0$ で，ひずみ $e_{xy}=\\alpha$ だけが残る：回転を含まない純粋なせん断．$\\alpha=-\\beta$ なら $e_{xy}=0$ で，変位 $\\boldsymbol u=\\beta(-y,x,0)$ は角 $\\beta$ の剛体回転（形も体積も変わらない）．\n\n(3) $\\beta=0$ の単純せん断 $\\boldsymbol u=(\\alpha y,0,0)$ は (1) から $e_{xy}=\\boldsymbol{\\dfrac\\alpha2}$，$\\omega_z=\\boldsymbol{-\\dfrac\\alpha2}$．つまり\n\\[ \\begin{pmatrix}0&\\alpha\\\\0&0\\end{pmatrix}=\\underbrace{\\begin{pmatrix}0&\\alpha/2\\\\\\alpha/2&0\\end{pmatrix}}_{\\text{純粋なせん断}}+\\underbrace{\\begin{pmatrix}0&\\alpha/2\\\\-\\alpha/2&0\\end{pmatrix}}_{\\text{時計回りの回転}}. \\]\n\n【検算】$\\alpha=\\beta$ と $\\alpha=-\\beta$ を (1) に入れると，それぞれ回転0・ひずみ0になり (2) と合う．単純せん断で四角形の上辺だけが横にずれる様子は，「対角線方向に伸び縮みする変形」と「時計回りの小さな回転」の和として見える．",
+   "idea": "変位の勾配は，対称部分（ひずみ：形と体積の変化）と反対称部分（剛体回転）に一意に分かれる．単純せん断は純粋なせん断と回転の和である．"
+  },
+  {
+   "id": "CM-01-052",
+   "flags": [
+    {
+     "kind": "問題文の不備",
+     "text": "問題文に鋼の値（E=200 GPa，ν=0.3）が書かれていない（テーマ名にだけある）。また「等方弾性体」の前提も無い。問題文の修正案：冒頭に「等方弾性体のヤング率を E，ポアソン比を ν とする．鋼は E=200 GPa，ν=0.3 とする．」を足す。解説はテーマ名の値を使い、そのことを明記した。"
+    },
+    {
+     "kind": "アイデア欄",
+     "text": "作成時のメモ（「原題は…」）。差し替え案あり。"
+    }
+   ],
+   "checks": [
+    "λ=115.4 GPa，μ=76.9 GPa，K=166.7 GPa を数値計算（一致）",
+    "K=λ+2μ/3=E/(3(1−2ν)) の両方で同じ値"
+   ],
+   "solution": "【方針】等方弾性体のフックの法則を，ヤング率 $E$・ポアソン比 $\\nu$ を使う形と，ラメ定数 $\\lambda,\\mu$ を使う形の2通りに書き，同じ変形で比べる．\n\n【前提】等方的で線形な弾性体．鋼の値は $E=200$ GPa，$\\nu=0.3$ とする（問題文に無いため，テーマの値を使う）．\n\n(1) ラメ定数による形は\n\\[ \\sigma_{ij}=\\lambda\\,e_{kk}\\,\\delta_{ij}+2\\mu\\,e_{ij}. \\]\nせん断（$i\\neq j$）では $\\sigma_{xy}=2\\mu e_{xy}$ で，工学せん断ひずみ $\\gamma=2e_{xy}$ を使えば $\\sigma_{xy}=\\mu\\gamma$．よって $\\mu$ は剛性率 $G$ に等しい．一方 $E,\\nu$ による形は\n\\[ e_{ij}=\\frac{1+\\nu}{E}\\sigma_{ij}-\\frac{\\nu}{E}\\sigma_{kk}\\delta_{ij} \\]\nで，$i\\neq j$ を比べて $\\boldsymbol{\\mu=\\dfrac{E}{2(1+\\nu)}}$．\n一軸応力 $\\sigma_{xx}=\\sigma$（ほかは0）を考えると，$e_{xx}=\\sigma/E$，$e_{yy}=e_{zz}=-\\nu\\sigma/E$．これをラメの式の $\\sigma_{yy}=0$ に入れると\n\\[ 0=\\lambda\\frac{(1-2\\nu)\\sigma}{E}-2\\mu\\frac{\\nu\\sigma}{E}\\ \\Longrightarrow\\ \\lambda=\\frac{2\\mu\\nu}{1-2\\nu}=\\boldsymbol{\\frac{E\\nu}{(1+\\nu)(1-2\\nu)}}. \\]\n\n(2) $\\lambda=\\dfrac{200\\times0.3}{1.3\\times0.4}=\\boldsymbol{115}$ GPa，$\\mu=\\dfrac{200}{2\\times1.3}=\\boldsymbol{76.9}$ GPa．\n\n(3) 静水圧 $\\sigma_{ij}=-p\\,\\delta_{ij}$ では，ラメの式の対角和をとって $-3p=(3\\lambda+2\\mu)e_{kk}$．体積弾性率 $K=-p/e_{kk}$ は\n\\[ K=\\lambda+\\frac23\\mu=\\frac{E}{3(1-2\\nu)}=\\boldsymbol{167}\\ \\text{GPa}. \\]\n\n【検算】2つの式 $\\lambda+\\frac23\\mu=115.4+51.3=166.7$ と $\\frac{200}{3\\times0.4}=166.7$ が一致する．$\\nu\\to\\frac12$ で $\\lambda\\to\\infty$，$K\\to\\infty$（非圧縮）となり，ゴムのような材料の性質と合う．",
+   "idea": "等方弾性体の定数は2つだけで，$(E,\\nu)$・$(\\lambda,\\mu)$・$(K,\\mu)$ は互いに書き換えられる．書き換えは，一軸応力・せん断・静水圧のような単純な変形で両方の式を比べればよい．"
+  },
+  {
+   "id": "CM-01-053",
+   "flags": [
+    {
+     "kind": "問題文の不備",
+     "text": "問題文で E・ν が定義されていない（「等方弾性体のヤング率 E，ポアソン比 ν」を足す案）。"
+    },
+    {
+     "kind": "アイデア欄",
+     "text": "作成時のメモ。差し替え案あり。"
+    }
+   ],
+   "checks": [
+    "一軸応力のひずみから体積ひずみ (1−2ν)σ/E を再計算（一致）"
+   ],
+   "solution": "【方針】一軸応力のときの3方向のひずみを求め，足し合わせて体積ひずみ（相対的な体積変化）$\\Delta V/V=e_{xx}+e_{yy}+e_{zz}$ を出す．\n\n【前提】等方的で線形な弾性体，微小ひずみ（体積変化はひずみの1次で $e_{xx}+e_{yy}+e_{zz}$）．$E$ はヤング率，$\\nu$ はポアソン比．\n\n(1) $x$ 方向の一軸応力 $\\sigma$ では，応力の向きに $e_{xx}=\\sigma/E$ 伸び，横方向にはポアソン比の分だけ縮む：$e_{yy}=e_{zz}=-\\nu\\sigma/E$．よって\n\\[ \\frac{\\Delta V}{V}=\\frac{\\sigma}{E}-2\\frac{\\nu\\sigma}{E}=\\boldsymbol{\\frac{(1-2\\nu)\\sigma}{E}}. \\]\n\n(2) ゴムは $\\nu\\approx\\frac12$ なので $\\Delta V/V\\approx\\boldsymbol0$：押しても体積はほとんど変わらず，その分だけ横に広がる．コルクは $\\nu\\approx0$ なので $\\Delta V/V\\approx\\boldsymbol{\\sigma/E}$：横には広がらず，縦の縮みがそのまま体積の減少になる．\n\n(3) 栓を瓶の口に押し込むと，栓は軸方向に押され，口の壁から半径方向にも押される．ゴム（$\\nu\\approx\\frac12$）は軸方向に押されると横に太ろうとして口の壁を強く押し，摩擦が大きくなって入りにくい．コルクは $\\nu\\approx0$ なので押されても横に太らず，入れやすい（入れたあとは，圧縮された分の弾性で口を押さえる）．\n\n【検算】$\\nu=0$ では横に縮まないので体積変化は縦のひずみ $\\sigma/E$ に等しく，$\\nu=\\frac12$ では体積が変わらない．どちらも (1) の式の両端と合う．符号も，引っ張り（$\\sigma>0$）で体積が増え，$\\nu<\\frac12$ と整合する．",
+   "idea": "一軸応力による体積変化は $(1-2\\nu)\\sigma/E$．ポアソン比は「縦に押したとき横にどれだけ逃げるか」を表し，$\\nu\\approx\\frac12$ のゴムは体積が変わらず横に広がり，$\\nu\\approx0$ のコルクは横に広がらない．"
+  },
+  {
+   "id": "CM-01-073",
+   "flags": [
+    {
+     "kind": "アイデア欄",
+     "text": "作成時のメモ。差し替え案あり。"
+    }
+   ],
+   "checks": [
+    "固有値を数値計算：61.10，10，−31.10 MPa（一致）",
+    "最大せん断応力 46.10 MPa（一致）",
+    "応力ベクトル (46.19, 5.77, 5.77)，法線成分 33.33，接線成分 33.00 MPa（一致）"
+   ],
+   "solution": "【方針】主応力は応力テンソル（対称行列）の固有値，主軸はその固有ベクトルである．最大せん断応力は最大と最小の主応力の差の半分．面にはたらく応力ベクトルはコーシーの式 $t_i=\\sigma_{ij}n_j$ で求める．\n\n(1) $z$ 方向は他の成分と結合していないので，$\\sigma_{zz}=10$ MPa がそのまま主応力の1つになる．残りは $xy$ の $2\\times2$ 部分\n\\[ \\begin{pmatrix}50&30\\\\30&-20\\end{pmatrix} \\]\nの固有値で，特性方程式 $\\lambda^2-30\\lambda-1900=0$ より\n\\[ \\lambda=\\frac{50+(-20)}{2}\\pm\\sqrt{\\left(\\frac{50-(-20)}{2}\\right)^2+30^2}=15\\pm\\sqrt{35^2+30^2}=15\\pm46.1. \\]\nよって主応力は $\\boldsymbol{61.1,\\ 10,\\ -31.1}$ MPa．\n\n(2) 最大せん断応力は，最大と最小の主応力の主軸を含む面で，両者の二等分方向にはたらき\n\\[ \\tau_{\\max}=\\frac{\\sigma_1-\\sigma_3}{2}=\\frac{61.1-(-31.1)}{2}=\\boldsymbol{46.1}\\ \\text{MPa}. \\]\n（モールの円では，$\\sigma_1$ と $\\sigma_3$ を直径の両端とする最大の円の半径．）\n\n(3) $\\boldsymbol n=\\frac1{\\sqrt3}(1,1,1)$ に対し\n\\[ \\boldsymbol t=\\sigma\\boldsymbol n=\\frac1{\\sqrt3}(50+30,\\ 30-20,\\ 10)=\\frac{1}{\\sqrt3}(80,10,10)=\\boldsymbol{(46.2,\\ 5.77,\\ 5.77)}\\ \\text{MPa}. \\]\n法線成分は $\\sigma_n=\\boldsymbol t\\cdot\\boldsymbol n=\\frac{80+10+10}{3}=\\boldsymbol{33.3}$ MPa．接線成分は $|\\boldsymbol t|^2=\\frac{6400+100+100}{3}=2200$ から\n\\[ \\tau=\\sqrt{|\\boldsymbol t|^2-\\sigma_n^2}=\\sqrt{2200-1111}=\\boldsymbol{33.0}\\ \\text{MPa}. \\]\n\n【検算】主応力の和 $61.1+10-31.1=40$ は対角和 $50-20+10=40$ に等しい（第1不変量）．積 $61.1\\times10\\times(-31.1)\\approx-1.90\\times10^4$ は $\\det\\sigma=10\\times(50\\times(-20)-30^2)=-1.90\\times10^4$ に等しい．(3) の接線成分 $33.0$ は (2) の上限 $46.1$ 以下で矛盾しない．",
+   "idea": "主応力は応力テンソルの固有値（座標によらない），最大せん断応力は最大と最小の主応力の差の半分．任意の面の力はコーシーの式 $t_i=\\sigma_{ij}n_j$ で，法線成分と接線成分に分けられる．"
+  },
+  {
+   "id": "CM-01-074",
+   "flags": [
+    {
+     "kind": "アイデア欄",
+     "text": "作成時のメモ。差し替え案あり。"
+    },
+    {
+     "kind": "補足の扱い",
+     "text": "B を決めるには適合条件（またはフックの法則）が要る。問題は求めていないので，解説では「補足」として既知の結果 B=(3+ν)ρω²/8 の出し方だけ書いた。不要なら削る。"
+    }
+   ],
+   "checks": [
+    "σ_r，σ_θ を代入して 3B−C=ρω² を SymPy で再計算（一致）",
+    "A=BR² を縁の条件から確認"
+   ],
+   "solution": "【方針】円板の小さな扇形の要素（半径 $r\\sim r+dr$，角度 $d\\theta$）にはたらく半径方向の力のつりあいを書く．回転座標系で見て，遠心力 $\\rho\\omega^2r$（単位体積あたり）を体積力として加える．\n\n【前提】薄い円板の平面応力（厚さ方向の応力は0），軸対称（応力は $r$ だけの関数で，$\\sigma_{r\\theta}=0$），一定の角速度．\n\n(1) 厚さ $h$ の要素に対し，半径方向の力は\n・内側と外側の面：$\\dfrac{d}{dr}(\\sigma_r\\,r\\,d\\theta\\,h)\\,dr$\n・2つの側面の $\\sigma_\\theta$ が，角度 $d\\theta$ だけ傾くことで生む内向きの合力：$-\\sigma_\\theta\\,dr\\,h\\,d\\theta$\n・遠心力：$\\rho\\omega^2r\\cdot r\\,d\\theta\\,dr\\,h$\n\nの和が0．$r\\,d\\theta\\,dr\\,h$ で割って\n\\[ \\boldsymbol{\\frac{d\\sigma_r}{dr}+\\frac{\\sigma_r-\\sigma_\\theta}{r}+\\rho\\omega^2r=0}. \\]\n\n(2) $\\dfrac{d\\sigma_r}{dr}=-2Br$，$\\dfrac{\\sigma_r-\\sigma_\\theta}{r}=\\dfrac{(-B+C)r^2}{r}=(C-B)r$ を代入すると\n\\[ \\bigl(-2B+C-B+\\rho\\omega^2\\bigr)r=0\\ \\Longrightarrow\\ \\boldsymbol{C=3B-\\rho\\omega^2}\\quad(3B-C=\\rho\\omega^2). \\]\n$r$ によらず成り立つので，これが係数の条件である．\n\n(3) 縁 $r=R$ は自由表面なので $\\sigma_r(R)=A-BR^2=0$，よって $\\boldsymbol{A=BR^2}$．このとき $\\sigma_r=B(R^2-r^2)$ で，中心で最大になる．\n\n【補足】つりあいの式だけでは $B$ は決まらない．フックの法則と適合条件 $\\varepsilon_\\theta=u/r$，$\\varepsilon_r=du/dr$ を使うと $B=\\frac{3+\\nu}{8}\\rho\\omega^2$，$C=\\frac{1+3\\nu}{8}\\rho\\omega^2$ となる（$\\nu$ はポアソン比）．\n\n【検算】次元：$\\sigma$ は圧力の次元，$\\rho\\omega^2r^2$ も $\\text{kg/m}^3\\cdot\\text{s}^{-2}\\cdot\\text{m}^2=\\text{Pa}$ で合う．$\\omega=0$ なら $C=3B$ だが，縁の条件と適合条件から $B=0$ となり応力0：回らない円板に応力は生じない．",
+   "idea": "回転体の応力は，遠心力を体積力として加えた要素のつりあいで決まる．円筒座標では，周方向の応力 $\\sigma_\\theta$ が要素の側面の傾きを通して半径方向の力 $-\\sigma_\\theta/r$ を生む．"
+  },
+  {
+   "id": "CM-01-075",
+   "flags": [
+    {
+     "kind": "テーマ名の数値",
+     "text": "テーマ名に「差は 2×10⁻⁶」とあるが，計算では I₂+I₃ ≈ −2.5×10⁻⁶。テーマ名を「2.5×10⁻⁶」に直す案。"
+    },
+    {
+     "kind": "アイデア欄",
+     "text": "作成時のメモ。差し替え案あり。"
+    }
+   ],
+   "checks": [
+    "I₁=1.5×10⁻³，I₂=−2.5×10⁻⁶，I₃=−1.5×10⁻⁹ を数値計算（一致）",
+    "det(I+e)−1=1.4974985×10⁻³（一致）"
+   ],
+   "solution": "【方針】ひずみテンソル $e$ の3つの不変量（座標によらない量）は，特性多項式 $\\det(e-\\lambda I)$ の係数：\n\\[ I_1=\\operatorname{tr}e,\\qquad I_2=\\text{2次の主小行列式の和},\\qquad I_3=\\det e. \\]\n体積の変化率は，変形勾配 $I+e$ の行列式から1を引いたものに等しい（回転は体積を変えないので，ここでは対称な $e$ だけを考えてよい）．\n\n【前提】$e$ は微小（成分が $10^{-3}$ 程度），変位勾配の反対称部分（回転）は0とする．\n\n(1)\n\\[ I_1=0.002-0.001+0.0005=\\boldsymbol{1.5\\times10^{-3}}, \\]\n\\[ I_2=\\bigl(0.002\\times(-0.001)-0.001^2\\bigr)+0.002\\times0.0005+(-0.001)\\times0.0005=(-3+1-0.5)\\times10^{-6}=\\boldsymbol{-2.5\\times10^{-6}}, \\]\n\\[ I_3=0.0005\\times\\bigl(0.002\\times(-0.001)-0.001^2\\bigr)=\\boldsymbol{-1.5\\times10^{-9}}. \\]\n\n(2) 1次では体積ひずみは対角和に等しい：$\\Delta V/V\\approx I_1=\\boldsymbol{1.5\\times10^{-3}}$．\n\n(3) 行列式を展開すると $\\det(I+e)=1+I_1+I_2+I_3$ なので\n\\[ \\det(I+e)-1=1.5\\times10^{-3}-2.5\\times10^{-6}-1.5\\times10^{-9}=\\boldsymbol{1.4975\\times10^{-3}}. \\]\n1次の近似との差は $I_2+I_3\\approx-2.5\\times10^{-6}$ で，ひずみの2次の量（$10^{-3}$ の2乗の程度）．微小ひずみの理論ではこれを無視する．\n\n【検算】差の比 $2.5\\times10^{-6}/1.5\\times10^{-3}\\approx1.7\\times10^{-3}$ はひずみの大きさ程度で，「相対誤差がひずみの程度」という見積もりと合う．",
+   "idea": "ひずみの不変量は特性多項式の係数で，$\\det(I+e)=1+I_1+I_2+I_3$ が正確な体積比を与える．微小ひずみでは2次以上を捨てて体積ひずみ＝対角和 $I_1$ とする．"
+  },
+  {
+   "id": "CM-01-076",
+   "flags": [
+    {
+     "kind": "前提の明示",
+     "text": "ν の範囲を出すには E>0（引っ張ると伸びる）も使う。問題文には無いので，解説で前提として明記した。"
+    },
+    {
+     "kind": "アイデア欄",
+     "text": "作成時のメモ。差し替え案あり。"
+    }
+   ],
+   "checks": [
+    "静水圧のエネルギー σ²/(2K)=3(1−2ν)σ²/(2E) と比 1/(3(1−2ν)) を再計算（一致）"
+   ],
+   "solution": "【方針】ひずみを，体積だけを変える部分（等方部分）と，体積を変えずに形だけを変える部分（偏差部分）に分けると，弾性エネルギーが2つの独立な2乗の和になる．エネルギーが常に正である（安定な物質）ことから，係数が正でなければならない．\n\n【前提】等方的で線形な弾性体．$E>0$（引っ張ると伸びる）．\n\n(1) 体積ひずみ $e=e_{kk}$ と偏差ひずみ $e'_{ij}=e_{ij}-\\frac e3\\delta_{ij}$（$e'_{kk}=0$）に分ける．弾性エネルギー密度 $W=\\frac12\\sigma_{ij}e_{ij}$ にラメの式 $\\sigma_{ij}=\\lambda e\\delta_{ij}+2\\mu e_{ij}$ を入れると $W=\\frac\\lambda2e^2+\\mu e_{ij}e_{ij}$．ここで $e_{ij}e_{ij}=e'_{ij}e'_{ij}+\\frac{e^2}{3}$（交差項は $e'_{kk}=0$ で消える）なので\n\\[ W=\\Bigl(\\frac\\lambda2+\\frac\\mu3\\Bigr)e^2+\\mu e'_{ij}e'_{ij}=\\boldsymbol{\\frac K2e^2+\\mu\\,e'_{ij}e'_{ij}},\\qquad K=\\lambda+\\frac23\\mu. \\]\n\n(2) $e$ と $e'_{ij}$ は独立に選べるので，$W>0$ がすべての変形で成り立つ条件は $K>0$ かつ $\\mu>0$．$K=\\dfrac{E}{3(1-2\\nu)}$，$\\mu=\\dfrac{E}{2(1+\\nu)}$ と $E>0$ から\n\\[ 1-2\\nu>0,\\quad 1+\\nu>0\\ \\Longrightarrow\\ \\boldsymbol{-1<\\nu<\\frac12}. \\]\n\n(3) 一軸応力 $\\sigma$ では $W=\\frac12\\sigma e_{xx}=\\dfrac{\\sigma^2}{2E}$．静水圧（3方向とも $\\sigma$）では体積ひずみ $e=\\sigma/K$，偏差ひずみ0なので\n\\[ W=\\frac{\\sigma^2}{2K}=\\frac{3(1-2\\nu)\\sigma^2}{2E}. \\]\n比は\n\\[ \\frac{W_{\\text{一軸}}}{W_{\\text{静水圧}}}=\\boldsymbol{\\frac{1}{3(1-2\\nu)}}. \\]\n\n【検算】$\\nu=0$ では比 $\\frac13$：静水圧は3方向に同じ応力をかけるので，横方向に縮まない材料ではエネルギーがちょうど3倍になる．$\\nu\\to\\frac12$ では比が発散する：非圧縮の材料は静水圧ではほとんど変形せず，エネルギーをためない．",
+   "idea": "弾性エネルギーは「体積変化」と「形の変化」の独立な2乗の和 $\\frac K2e^2+\\mu e'_{ij}e'_{ij}$ に分かれる．安定性（エネルギー正）は $K>0,\\mu>0$ を要求し，ポアソン比は $-1<\\nu<\\frac12$ に限られる．"
+  },
+  {
+   "id": "CM-01-079",
+   "flags": [
+    {
+     "kind": "アイデア欄",
+     "text": "作成時のメモ。差し替え案あり。"
+    }
+   ],
+   "checks": [
+    "球座標の基底ベクトルとの内積から各成分を再計算（一致）"
+   ],
+   "solution": "【方針】応力テンソルの成分は，基底ベクトル $\\hat e_a,\\hat e_b$ を使って $\\sigma_{ab}=\\hat e_a\\cdot\\sigma\\,\\hat e_b$ と書ける．一軸応力は $\\sigma=\\sigma_0\\,\\hat z\\hat z^{\\mathsf T}$（$\\hat z$ 方向の射影）なので，\n\\[ \\sigma_{ab}=\\sigma_0\\,(\\hat e_a\\cdot\\hat z)(\\hat e_b\\cdot\\hat z). \\]\nあとは各基底ベクトルの $z$ 成分を調べればよい．\n\n(1) 球座標の基底ベクトルの $z$ 成分は $\\hat r\\cdot\\hat z=\\cos\\theta$，$\\hat\\theta\\cdot\\hat z=-\\sin\\theta$，$\\hat\\phi\\cdot\\hat z=0$．よって\n\\[ \\boldsymbol{\\sigma_{rr}=\\sigma_0\\cos^2\\theta,\\quad \\sigma_{\\theta\\theta}=\\sigma_0\\sin^2\\theta,\\quad \\sigma_{r\\theta}=-\\sigma_0\\sin\\theta\\cos\\theta}, \\]\n$\\phi$ を含む成分はすべて0．\n\n(2) 円筒座標では $\\hat\\rho\\cdot\\hat z=\\hat\\phi\\cdot\\hat z=0$，$\\hat z\\cdot\\hat z=1$ なので，$\\sigma_{zz}=\\sigma_0$ だけが0でない（一軸応力は円筒の軸方向に一致している）．\n\n(3) 球面の外向き法線は $\\hat r$ なので，応力ベクトルは\n\\[ \\boldsymbol t=\\sigma\\hat r=\\sigma_0(\\hat z\\cdot\\hat r)\\hat z=\\boldsymbol{\\sigma_0\\cos\\theta\\,\\hat z}. \\]\nこれを球座標で分けると $t_r=\\sigma_0\\cos^2\\theta=\\sigma_{rr}$，$t_\\theta=-\\sigma_0\\sin\\theta\\cos\\theta=\\sigma_{\\theta r}$ で (1) と合う．\n\n【検算】対角和 $\\sigma_{rr}+\\sigma_{\\theta\\theta}+\\sigma_{\\phi\\phi}=\\sigma_0$ は座標によらず $\\sigma_{zz}=\\sigma_0$ に等しい（第1不変量）．$\\theta=0$（北極）では $\\sigma_{rr}=\\sigma_0$，赤道 $\\theta=\\pi/2$ では $\\sigma_{\\theta\\theta}=\\sigma_0$ となり，どちらも $z$ 方向の成分になっている．",
+   "idea": "テンソルの成分の座標変換は，基底ベクトルとの内積 $\\sigma_{ab}=\\hat e_a\\cdot\\sigma\\,\\hat e_b$ で計算する．一軸応力では各成分が方向余弦の積になる．"
+  },
+  {
+   "id": "CM-01-081",
+   "flags": [
+    {
+     "kind": "答えの不足",
+     "text": "(2) の答え「2kxy（+定数）」は特殊解。適合条件は混合微分しか決めないので，一般には e_xy=2kxy+f(x)+g(y)（f, g は任意関数）。答えを「例えば 2kxy（一般には +f(x)+g(y)）」と直す案。"
+    },
+    {
+     "kind": "アイデア欄",
+     "text": "作成時のメモ。差し替え案あり。"
+    }
+   ],
+   "checks": [
+    "適合条件を変位から再導出",
+    "u=kxy²−cy，v=kx²y+cx から e_xx=ky²，e_yy=kx²，e_xy=2kxy を SymPy で確認（一致）"
+   ],
+   "solution": "【方針】ひずみは変位の微分で決まるので，3つの成分は独立ではない．変位を消去すると，ひずみが満たすべき条件（適合条件）が得られる．条件を満たすひずみからは，積分して変位を復元できる．\n\n【前提】2次元（$xy$ 面内），微小ひずみ，ひずみは $e_{xx}=\\partial_xu$，$e_{yy}=\\partial_yv$，$e_{xy}=\\frac12(\\partial_yu+\\partial_xv)$（テンソルのせん断ひずみ）．領域は単連結とする．\n\n(1) 微分の順序を入れかえると\n\\[ \\partial_y^2e_{xx}+\\partial_x^2e_{yy}=\\partial_x\\partial_y\\,(\\partial_yu+\\partial_xv)=\\boldsymbol{2\\,\\partial_x\\partial_y\\,e_{xy}}. \\]\n\n(2) 左辺は $\\partial_y^2(ky^2)+\\partial_x^2(kx^2)=4k$ なので $\\partial_x\\partial_ye_{xy}=2k$．積分して\n\\[ e_{xy}=\\boldsymbol{2kxy}+f(x)+g(y). \\]\n$f(x)+g(y)$ は混合微分が0なので，適合条件はこの部分を決めない．以下では最も簡単な $e_{xy}=2kxy$ をとる．\n\n(3) $u$ を $x$ で，$v$ を $y$ で積分すると\n\\[ u=kxy^2+a(y),\\qquad v=kx^2y+b(x). \\]\nこれを $e_{xy}=\\frac12(\\partial_yu+\\partial_xv)=2kxy+\\frac12\\bigl(a'(y)+b'(x)\\bigr)$ に入れ，$e_{xy}=2kxy$ と比べると $a'(y)+b'(x)=0$．$x$ だけの関数と $y$ だけの関数の和が0なので，両方とも定数：$a'=-c$，$b'=c$．よって\n\\[ \\boldsymbol{u=kxy^2-cy,\\qquad v=kx^2y+cx} \\]\n（さらに定数の平行移動を加えてよい）．$c$ の項 $(-cy,cx)$ は角 $c$ の剛体回転で，ひずみを生まない．\n\n【検算】得た変位を微分すると $e_{xx}=ky^2$，$e_{yy}=kx^2$，$e_{xy}=\\frac12(2kxy-c+2kxy+c)=2kxy$ で，与えたひずみに戻る．",
+   "idea": "ひずみの3成分は変位の微分なので独立でなく，適合条件 $\\partial_y^2e_{xx}+\\partial_x^2e_{yy}=2\\partial_x\\partial_ye_{xy}$ を満たす必要がある．満たせば積分で変位が復元でき，剛体回転・平行移動の分だけ不定性が残る．"
+  },
+  {
+   "id": "CM-01-140",
+   "flags": [
+    {
+     "kind": "答えの誤り",
+     "text": "(1) の z 軸上の値が誤り。問題文の式に x=y=0，z=r を入れると u_z=P(4−4ν)/(16πμ(1−ν)r)=P/(4πμr)。現在の答え P(1−ν)/(4πμr) は (1−ν) の因子が余分（SymPy で確認）。(2) の比 4(1−ν)/(3−4ν) と 1.5 は正しい。答えの修正案：「(1) 軸上 P/(4πμr)，面内 P(3−4ν)/(16πμ(1−ν)r)」。入力用の答え（自動採点）も直す必要がある。"
+    },
+    {
+     "kind": "アイデア欄",
+     "text": "作成時のメモ。差し替え案あり。"
+    }
+   ],
+   "checks": [
+    "u_z の軸上・面内の値を SymPy で計算（軸上は答えと不一致，面内は一致）",
+    "比 4(1−ν)/(3−4ν)，ν=1/4 で 1.5（一致）"
+   ],
+   "solution": "【方針】与えられたケルビンの解に，それぞれの位置の座標を代入して $u_z$ を比べる．$1/r$ の意味は，応力（変位の微分）が $1/r^2$ で減ることと，点力が任意の球面を通して伝わることを結びつけて考える．\n\n【前提】無限に広い等方弾性体，原点に $z$ 方向の点力 $P$，距離 $r$ は原点から測る．\n\n(1) $u_z$ は $i=z$ の成分：\n\\[ u_z=\\frac{P}{16\\pi\\mu(1-\\nu)r}\\Bigl[(3-4\\nu)+\\frac{z^2}{r^2}\\Bigr]. \\]\n$z$ 軸上（$x=y=0$，$z=r$）では $z^2/r^2=1$ なので\n\\[ u_z=\\frac{P(4-4\\nu)}{16\\pi\\mu(1-\\nu)r}=\\boldsymbol{\\frac{P}{4\\pi\\mu r}}. \\]\n$xy$ 面内（$z=0$）では $z^2/r^2=0$ なので\n\\[ u_z=\\boldsymbol{\\frac{P(3-4\\nu)}{16\\pi\\mu(1-\\nu)r}}. \\]\n\n(2) 比は\n\\[ \\frac{u_z(\\text{軸上})}{u_z(\\text{面内})}=\\boldsymbol{\\frac{4(1-\\nu)}{3-4\\nu}},\\qquad \\nu=\\frac14\\ \\text{で}\\ \\frac{4\\times\\frac34}{2}=\\boldsymbol{1.5}. \\]\n力の向きの前方の方が，横よりも大きく動く．\n\n(3) 変位が $1/r$ なら，ひずみと応力はその微分で $1/r^2$ になる．原点を囲む半径 $r$ の球面全体で応力ベクトルを積分すると，面積 $4\\pi r^2$ と応力 $\\propto1/r^2$ の積は $r$ によらない一定値になり，どの球面を通しても同じ力 $P$ が伝わる（つりあい）．$1/r$ の減り方は，点力が遠くまで同じ大きさで伝わることの表れである（静電場の点電荷で電位が $1/r$，電場が $1/r^2$ になるのと同じ構造）．\n\n【検算】次元：$P/(\\mu r)$ は $\\text{N}/(\\text{Pa}\\cdot\\text{m})=\\text{m}$ で変位の次元．$\\nu=\\frac12$（非圧縮）では面内 $u_z=\\frac{P}{8\\pi\\mu r}$，軸上 $\\frac{P}{4\\pi\\mu r}$ で比は2となり，(2) の式 $\\frac{4\\times\\frac12}{1}=2$ と合う．",
+   "idea": "点力のまわりの変位（ケルビンの解）は $1/r$ で減り，応力は $1/r^2$ で減る．球面を通る力の総和が $r$ によらず $P$ に等しいことが，この減り方を決めている．"
+  }
+ ]
+}
