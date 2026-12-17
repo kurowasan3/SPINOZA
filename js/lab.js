@@ -2,9 +2,10 @@
 //   計算は js/phys/（単体テスト tests/phys.test.mjs）。この画面は入力と表示だけ。
 //   結果の保存はこの端末だけ（別のキー。学習記録 state の形は変えない・同期しない）。
 // 設計：docs/SPINOZA_INTEGRATED_ENV_PLAN.md 5 章
-import { MODELS, modelById, defaults, customModel, cumTrapz } from './phys/models.js';
-import { solve, sample, METHODS } from './phys/ode.js';
-import { fmt, parseUnit } from './phys/units.js';
+import { MODELS, modelById, defaults, customModel } from './phys/models.js';
+import { METHODS } from './phys/ode.js';
+import { runModel, compareMethods, STATUS } from './phys/workbench.js';
+import { fmt } from './phys/units.js';
 import { SeriesPlot } from './phys/plot.js';
 import { ENTRIES } from './catalog.js';
 
@@ -134,8 +135,8 @@ export function renderLab(view, ctx, arg = '') {
     const d = M.dimCheck;
     const cls = { ok: 'lab-ok', mismatch: 'lab-bad', unknown: 'lab-warn', skipped: 'lab-warn', error: 'lab-bad' }[d.status];
     const head = { ok: '次元：整合', mismatch: '次元：不整合', unknown: '次元：判定できない', skipped: '次元：検査しない', error: '次元：エラー' }[d.status];
-    const msg = d.status === 'unknown' ? `単位の決まっていない文字：${d.vars.join('、')}` : d.message;
-    dm.innerHTML = `<p class="${cls}" ${d.status === 'mismatch' ? 'role="alert"' : ''}><b>${head}</b>　${esc(msg || '')}${d.status === 'mismatch' ? '<br>次元の合わない式の結果は、物理の結果として扱えません（数値は参考として計算します）。' : ''}</p>`;
+    const msg = d.message || (d.status === 'unknown' ? `単位の決まっていない文字：${d.vars.join('、')}` : '');
+    dm.innerHTML = `<p class="${cls}" ${d.status === 'mismatch' ? 'role="alert"' : ''}><b>${head}</b>　${esc(msg || '')}${d.status === 'mismatch' ? '<br>次元の合わない式の結果は、物理の結果として扱えません（数値は参考として計算します）。' : ''}${M.blocked ? '<br>' + esc(M.blocked) : ''}${d.status === 'ok' && !M.blocked ? '<br>内部では SI 単位で計算し、表示は入力した単位に直します。' : ''}</p>`;
   }
 
   // ---------------------------------------------------------------- 入力
@@ -173,83 +174,70 @@ export function renderLab(view, ctx, arg = '') {
     math(box);
     M.params.forEach((p, i) => {
       const n = $('#lp' + i), r = box.querySelector(`input[type=range][data-p="${CSS.escape(p.key)}"]`);
-      n.addEventListener('input', () => { if (Number.isFinite(+n.value) && n.value !== '') { S.params[p.key] = +n.value; if (r) r.value = n.value; schedule(); } });
+      n.addEventListener('input', () => { if (n.value !== '') { S.params[p.key] = +n.value; if (r) r.value = n.value; schedule(); } });
       if (r) r.addEventListener('input', () => { S.params[p.key] = +r.value; n.value = r.value; schedule(); });
     });
-    M.state.forEach((s, i) => $('#li' + i).addEventListener('input', (e) => { if (e.target.value !== '' && Number.isFinite(+e.target.value)) { S.init[i] = +e.target.value; schedule(); } }));
-    $('#lt').addEventListener('input', (e) => { if (+e.target.value > 0) { S.tEnd = +e.target.value; schedule(); } });
+    M.state.forEach((s, i) => $('#li' + i).addEventListener('input', (e) => { if (e.target.value !== '') { S.init[i] = +e.target.value; schedule(); } }));
+    $('#lt').addEventListener('input', (e) => { if (e.target.value !== '') { S.tEnd = +e.target.value; schedule(); } });
     $('#lmeth').addEventListener('change', (e) => { S.method = e.target.value; drawInputs(); schedule(); });
     $('#lrtol')?.addEventListener('change', (e) => { S.rtol = +e.target.value; schedule(); });
-    $('#lh')?.addEventListener('input', (e) => { if (+e.target.value > 0) { S.h = +e.target.value; schedule(); } });
+    $('#lh')?.addEventListener('input', (e) => { if (e.target.value !== '') { S.h = +e.target.value; schedule(); } });
     $('#lreset').addEventListener('click', () => { resetValues(); drawInputs(); run(); });
     $('#lsave').addEventListener('click', saveRun);
   }
 
-  // ---------------------------------------------------------------- 計算
+  // ---------------------------------------------------------------- 計算（js/phys/workbench.js）
   let R = null;   // 最後の結果
   function schedule() { clearTimeout(timer); timer = setTimeout(run, 120); }
-  function opts(extra = {}) {
-    const p = S.params, o = { method: S.method, h: S.h, rtol: S.rtol, atol: S.rtol * 1e-3 };
-    if (M.accel) { o.accel = M.accel(p); o.n = M.n; }
-    if (M.ground != null) o.stop = (t, y) => t > 0 && y[M.ground] < 0;
-    // 固定刻みで点が多すぎるときは記録を間引く（計算はすべての歩で行う）
-    if (!METHODS[S.method].adaptive) o.every = Math.max(1, Math.floor(S.tEnd / S.h / 4000));
-    return { ...o, ...extra };
-  }
-  function solveNow(extra) {
-    const s = solve(M.rhs(S.params), 0, S.init, S.tEnd, opts(extra));
-    // 地面で止めた点は、y = 0 の時刻に線形補間で置き換える（刻みの分だけ地面の下に出た点を見せない）
-    if (s.ok && s.stopped && M.ground != null && s.t.length > 1) {
-      const i = s.t.length - 1, g = M.ground, y0 = s.y[i - 1][g], y1 = s.y[i][g], w = y0 / (y0 - y1);
-      s.t[i] = s.t[i - 1] + w * (s.t[i] - s.t[i - 1]);
-      s.y[i] = s.y[i - 1].map((v, k) => v + w * (s.y[i][k] - v));
-    }
-    return s;
-  }
   function run() {
-    if (!M) { $('#lsum').innerHTML = '<p class="lab-bad">式を直してください。</p>'; plot.set([]); return; }
-    const t0 = performance.now();
-    let s;
-    try { s = solveNow(); } catch (e) { s = { ok: false, reason: e.message, t: [], y: [] }; }
-    const A = M.analytic ? M.analytic(S.params, S.init) : null;
-    R = { s, A, ms: performance.now() - t0 };
-    if (s.ok) {
-      // 誤差：解析解（厳密）があればその差、なければ刻みを半分（適応刻みなら許容誤差を 1/100）にした解との差
-      if (A && A.kind === 'exact') {
-        R.err = s.t.map((t, i) => Math.abs(s.y[i][0] - A.f(t)[0]));
-        R.errHow = `厳密解との差（${M.state[0].name}）`;
-      } else {
-        const fine = solveNow(METHODS[S.method].adaptive ? { rtol: S.rtol / 100, atol: S.rtol * 1e-5 } : { h: S.h / 2, every: 1 });
-        if (fine.ok) { R.err = s.t.map((t, i) => Math.abs(s.y[i][0] - sample(fine, t)[0])); R.errHow = METHODS[S.method].adaptive ? '許容誤差を 1/100 にした解との差（見積もり）' : '刻みを半分にした解との差（見積もり）'; }
-      }
-      if (R.err) R.errMax = Math.max(...R.err);
-    }
+    if (!M) { R = null; $('#lsum').innerHTML = '<p class="lab-bad">式を直してください。</p>'; plot.set([]); drawTheory(); return; }
+    R = runModel(M, { params: S.params, init: S.init, tEnd: S.tEnd, method: S.method, h: S.h, rtol: S.rtol });
     drawSummary(); drawPlot(); drawTheory(); drawRelated(); drawSaved(); updateHash();
+    view.querySelectorAll('.lab-param input[type=number]').forEach(el => el.removeAttribute('aria-invalid'));
+    for (const i of R.issues || []) {
+      const pi = M.params.findIndex(q => q.key === i.key), si = M.state.findIndex(st => st.key + '0' === i.key);
+      const el = pi >= 0 ? $('#lp' + pi) : si >= 0 ? $('#li' + si) : i.key === 't' ? $('#lt') : i.key === 'h' ? $('#lh') : null;
+      if (el) el.setAttribute('aria-invalid', 'true');
+    }
   }
+  const okRun = () => R && STATUS[R.status] && STATUS[R.status].ok;
 
   function drawSummary() {
-    const { s, A } = R;
     const box = $('#lsum');
-    if (!s.ok) {
-      box.innerHTML = `<p class="lab-bad" role="alert"><b>計算できませんでした</b>　${esc(s.reason || '')}</p><p class="muted">途中までの値は結果として表示しません。</p>`;
+    const warns = (R.warnings || []).map(w => `<p class="lab-warn" role="status">${esc(w.msg)}</p>`).join('');
+    if (!okRun()) {
+      const head = { invalid: '計算しません：入力が有効範囲の外です', blocked: '計算しません：単位が読めません', unstable: '数値的に不安定：物理の発散ではありません',
+        blowup: '計算できませんでした：解の発散・特異点の可能性', tolerance: '計算できませんでした：許容誤差を満たせません', limit: '計算できませんでした：計算の上限に達しました' }[R.status] || '計算できませんでした';
+      const list = R.issues && R.issues.length ? `<ul class="lab-list">${R.issues.map(i => `<li>${esc(i.msg)}</li>`).join('')}</ul>` : `<p>${esc(R.message || '')}</p>`;
+      box.innerHTML = `<div class="lab-status-row"><span class="chip lab-stop" data-status="${R.status}">${esc(STATUS[R.status]?.label || R.status)}</span></div>
+        <div class="lab-bad" role="alert"><b>${esc(head)}</b>${list}</div>${warns}
+        <p class="muted">途中までの値・グラフは結果として表示しません。</p>`;
       return;
     }
+    const { sol, analytic: A, err } = R;
     const meth = METHODS[S.method];
     const dimBad = M.dimCheck && M.dimCheck.status === 'mismatch';
+    const u0 = M.state[0].unit || '';
+    const evLine = R.event ? `<dt>止めた点</dt><dd>${esc(R.event.label)}：t = ${fmt(R.event.t, 7)}${M.units === 'astronomical' ? ' yr' : M.units === 'dimensionless' ? '' : ' s'}。そこから先は同じ運動方程式の延長として計算しません</dd>` : '';
+    const evErr = err && err.event ? `<dt>止めた点の誤差</dt><dd>時刻 ${fmt(Math.abs(err.event.dt), 2)}・位置 ${fmt(err.event.dx, 2)} ${esc(u0)}（${esc(err.event.how)}）</dd>` : '';
     box.innerHTML = `
       <div class="lab-kinds">
-        <span class="chip lab-k num">${KIND.numeric}</span>
+        <span class="chip lab-k num" data-status="${R.status}">${KIND.numeric}</span>
         ${A ? `<span class="chip lab-k ${A.kind}">${KIND[A.kind]}と比較</span>` : '<span class="chip plain">解析解なし</span>'}
-        ${dimBad ? '<span class="chip lv4">次元が不整合</span>' : ''}
+        ${dimBad ? '<span class="chip lab-stop">次元が不整合</span>' : ''}
+        ${R.event ? `<span class="chip plain">${R.event.kind === 'collision' ? '衝突で停止' : '着地で停止'}</span>` : ''}
       </div>
+      ${warns}
       <dl class="lab-dl">
         <dt>手法</dt><dd>${esc(meth.name)}（${meth.order} 次）</dd>
-        <dt>刻み</dt><dd>${meth.adaptive ? `適応（相対許容誤差 ${S.rtol.toExponential(0)}、刻み ${fmt(s.hmin, 3)}〜${fmt(s.hmax, 3)}、棄却 ${s.rejected} 回）` : `h = ${fmt(S.h, 4)}`}</dd>
-        <dt>歩数・評価</dt><dd>${s.steps.toLocaleString('ja-JP')} 歩・右辺の評価 ${s.nfev.toLocaleString('ja-JP')} 回${s.stopped ? '・地面に着いた時刻で停止' : ''}</dd>
-        <dt>誤差</dt><dd>${R.err ? `最大 ${fmt(R.errMax, 3)} ${esc(M.state[0].unit || '')}（${esc(R.errHow)}）` : '見積もれません'}</dd>
+        <dt>刻み</dt><dd>${meth.adaptive ? `適応（相対許容誤差 ${S.rtol.toExponential(0)}、刻み ${fmt(sol.hmin, 3)}〜${fmt(sol.hmax, 3)}、棄却 ${sol.rejected} 回）` : `h = ${fmt(S.h, 4)}`}</dd>
+        <dt>歩数・評価</dt><dd>${sol.steps.toLocaleString('ja-JP')} 歩・右辺の評価 ${sol.nfev.toLocaleString('ja-JP')} 回</dd>
+        ${evLine}
+        <dt>誤差</dt><dd>${err && err.kind !== 'none' ? `最大 ${fmt(err.max, 3)} ${esc(u0)}（${esc(err.how)}）` : esc(err ? err.how : '見積もれません')}</dd>
+        ${evErr}
       </dl>
       ${A ? `<p class="muted">${esc(A.note)}</p>` : `<p class="muted">解析解：${esc(M.noAnalytic || 'なし')}</p>`}
-      <p class="muted">数値解・図は、上の仮定と数値法のもとでの結果です（厳密な物理的事実ではありません）。</p>`;
+      <p class="muted">数値解・図は、上の仮定と数値法のもとでの結果です（厳密な物理的事実ではありません）。この画面の計算は独立監査（AI）で見つかった不具合を v0.14.1 で直したもので、人の物理の確認はまだです。</p>`;
   }
 
   // ---------------------------------------------------------------- 図
@@ -258,32 +246,34 @@ export function renderLab(view, ctx, arg = '') {
     const phaseBtn = view.querySelector('#ltabs [data-k=phase]');
     if (phaseBtn) phaseBtn.textContent = M && M.trajectory ? '軌道' : '位相空間';
     const errBtn = view.querySelector('#ltabs [data-k=err]');
-    if (errBtn) errBtn.textContent = R && R.A && R.A.kind === 'exact' ? '解析解との差' : '誤差の見積もり';
+    if (errBtn) errBtn.textContent = R && R.analytic && R.analytic.kind === 'exact' ? '解析解との差' : '誤差の見積もり';
     $('#lconv').innerHTML = '';
     $('#lplot').hidden = S.tab === 'conv';
     const note = $('#lnote');
-    if (!R || !R.s.ok) { plot.set([]); note.textContent = ''; return; }
-    const { s, A } = R, n = M.n, unitT = M.units === 'astronomical' ? 'yr' : M.units === 'dimensionless' ? '' : 's';
+    if (S.tab === 'conv') { plot.set([]); note.textContent = ''; drawConvergence(); return; }
+    if (!okRun()) { plot.set([]); note.textContent = ''; return; }
+    const { sol: s, analytic: A } = R, n = M.n, unitT = M.units === 'astronomical' ? 'yr' : M.units === 'dimensionless' ? '' : 's';
     const lab = (st) => `${st.key}${st.unit ? ` [${st.unit}]` : ''}`;
     const tl = `t${unitT ? ` [${unitT}]` : ''}`;
+    const tLast = s.t[s.t.length - 1];
     if (S.tab === 'time') {
       const ser = [];
       for (let i = 0; i < n; i++) {
         ser.push({ x: s.t, y: s.y.map(y => y[i]), color: COL[i], name: `${M.state[i].key}（数値解）` });
         if (A) {
-          const T = linspace(0, s.t[s.t.length - 1], 800);
+          const T = linspace(0, tLast, 800);
           ser.push({ x: T, y: T.map(t => A.f(t)[i]), color: COL[i], dash: true, width: 1.4, name: `${M.state[i].key}（${KIND[A.kind]}）` });
         }
       }
       for (const r of loadSaved().filter(r => S.shown.has(r.id) && r.model === S.id)) ser.push({ x: r.t, y: r.x, color: '#8a8f99', width: 1.2, name: `保存：${r.label}` });
       plot.opts.equal = false;
       plot.set(ser, { xlab: tl, ylab: n === 1 ? lab(M.state[0]) : `位置${M.state[0].unit ? ` [${M.state[0].unit}]` : ''}` });
-      note.textContent = A ? `実線が数値解、破線が${KIND[A.kind]}。${A.kind === 'approx' ? '近似が成り立たない条件では、ずれるのが正しい。' : ''}` : '解析解が無いので、数値解だけを示します。';
+      note.textContent = (A ? `実線が数値解、破線が${KIND[A.kind]}。${A.kind === 'approx' ? '近似が成り立たない条件では、ずれるのが正しい。' : ''}` : '解析解が無いので、数値解だけを示します。') + (R.event ? `${R.event.label}時刻で止めています。` : '');
     } else if (S.tab === 'phase') {
       if (M.trajectory) {
         const [ix, iy] = M.trajectory;
         const ser = [{ x: s.y.map(y => y[ix]), y: s.y.map(y => y[iy]), color: COL[0], name: '数値解', dot: true }];
-        if (A) { const T = linspace(0, s.t[s.t.length - 1], 800); ser.push({ x: T.map(t => A.f(t)[ix]), y: T.map(t => A.f(t)[iy]), color: COL[1], dash: true, width: 1.4, name: KIND[A.kind] }); }
+        if (A) { const T = linspace(0, tLast, 800); ser.push({ x: T.map(t => A.f(t)[ix]), y: T.map(t => A.f(t)[iy]), color: COL[1], dash: true, width: 1.4, name: KIND[A.kind] }); }
         plot.opts.equal = !!M.equal;
         plot.set(ser, { xlab: lab(M.state[ix]), ylab: lab(M.state[iy]) });
         note.textContent = M.id === 'kepler' ? '原点が太陽。閉じた楕円になれば、数値の誤差で軌道がずれていない。' : '点が最後の位置。';
@@ -295,71 +285,63 @@ export function renderLab(view, ctx, arg = '') {
         note.textContent = M.energyExpect === 'const' ? '保存系では閉じた曲線（エネルギー一定の線）になる。オイラー法では外へ広がる（数値誤差）。' : '減衰があれば原点へ巻き込む。強制振動では定常状態の楕円に近づく。';
       }
     } else if (S.tab === 'cons') {
-      if (!M.energy) { plot.set([]); note.textContent = '自分で書いた式では、保存量を自動では決めません。'; return; }
-      const E = M.energy(S.params), Es = s.t.map((t, i) => E(t, s.y[i])), E0 = Es[0];
+      const en = R.energy;
+      if (!en) { plot.set([]); note.textContent = '自分で書いた式では、保存量を自動では決めません。'; return; }
       const ser = [];
-      let txt;
-      if (M.energyExpect === 'const') {
-        ser.push({ x: s.t, y: Es.map(e => (e - E0) / Math.abs(E0 || 1)), color: COL[0], name: '(E − E₀)/|E₀|' });
-        for (const [j, x] of (M.extra || []).entries()) { const f = x.f(S.params), v = s.t.map((t, i) => f(t, s.y[i])); ser.push({ x: s.t, y: v.map(q => (q - v[0]) / Math.abs(v[0] || 1)), color: COL[j + 1], name: `(${x.key} − ${x.key}₀)/|${x.key}₀|` }); }
-        const worst = Math.max(...ser[0].y.map(Math.abs));
-        txt = `物理ではエネルギーは一定（${M.extra ? '角運動量も一定' : '保存量'}）。グラフのずれ（最大 ${fmt(worst, 2)}）は数値誤差で、物理の現象ではない。刻みを小さくすると減る。${S.method === 'verlet' ? '速度ベルレ法ではずれが増え続けない。' : S.method === 'euler' ? 'オイラー法ではずれが増え続ける。' : ''}`;
+      let txt = '';
+      plot.opts.equal = false;
+      if (en.expect === 'const') {
+        ser.push({ x: s.t, y: en.drift, color: COL[0], name: '(E − E₀)/|E₀|' });
+        en.extra.forEach((x, j) => ser.push({ x: s.t, y: x.drift, color: COL[j + 1], name: `(${x.key} − ${x.key}₀)/|${x.key}₀|` }));
+        const bad = R.warnings.some(w => w.kind === 'drift');
+        txt = bad
+          ? `ずれ（最大 ${fmt(en.driftMax, 2)}）が大きく、この数値解は信頼できません。物理ではエネルギーは一定なので、ずれは数値誤差です。刻みを小さくするか適応刻みで解き直し、ずれが減ることを確かめてください。`
+          : `物理ではエネルギーは一定（${M.extra ? '角運動量も一定' : '保存量'}）。グラフのずれ（最大 ${fmt(en.driftMax, 2)}）は数値誤差で、物理の現象ではない。${S.method === 'verlet' ? '速度ベルレ法ではずれが増え続けない。' : S.method === 'euler' ? 'オイラー法ではずれが増え続ける。' : '刻みを小さくすると減る。'}`;
         plot.set(ser, { xlab: tl, ylab: '相対的なずれ', marks: [{ y: 0 }] });
       } else {
-        ser.push({ x: s.t, y: Es, color: COL[0], name: 'E（力学的エネルギー）' });
-        if (M.power) {
-          const Pw = M.power(S.params), W = cumTrapz(s.t, s.t.map((t, i) => Pw(t, s.y[i])));
-          const bal = Es.map((e, i) => e - W[i] - E0);
-          ser.push({ x: s.t, y: bal, color: COL[1], name: 'E − ∫P dt − E₀（収支のずれ）' });
-          txt = `${M.energyExpect === 'decreasing' ? 'エネルギーは抵抗で減る（物理の現象）。' : 'エネルギーは駆動力と抵抗で出入りする。'}${M.powerName} を時間で積分して足し戻すと、収支は 0 になるはず。収支のずれ（最大 ${fmt(Math.max(...bal.map(Math.abs)), 2)}）は数値誤差（数値解と、台形公式の積分の両方）。`;
+        ser.push({ x: s.t, y: en.E, color: COL[0], name: 'E（力学的エネルギー）' });
+        if (en.balance) {
+          ser.push({ x: s.t, y: R.W.map(w => en.E0 + w), color: COL[2], dash: true, name: 'E₀ + ∫P dt（仕事の分を足した値）' });
+          ser.push({ x: s.t, y: en.balance, color: COL[1], name: 'E − (E₀ + ∫P dt)（収支のずれ）' });
+          txt = `${en.expect === 'decreasing' ? 'エネルギーは抵抗で減る（物理の現象）。' : 'エネルギーは駆動力と抵抗で出入りする。'}${M.powerName} の時間積分 ∫P dt を、運動方程式と同じ手法で一緒に解いて足し戻すと、収支は 0 になるはず。収支のずれ（最大 ${fmt(en.balanceMax, 2)}）は数値解の誤差だけで、刻みを小さくすると手法の次数で減る。`;
         }
         plot.set(ser, { xlab: tl, ylab: 'エネルギー', marks: [{ y: 0 }] });
       }
-      note.textContent = txt || '';
+      note.textContent = txt;
     } else if (S.tab === 'err') {
-      if (!R.err) { plot.set([]); note.textContent = '誤差を見積もれません。'; return; }
+      const e = R.err;
+      if (!e || e.kind === 'none') { plot.set([]); note.textContent = e ? e.how : '誤差を見積もれません。'; return; }
       plot.opts.equal = false;
-      plot.set([{ x: s.t.slice(1), y: R.err.slice(1).map(e => Math.log10(Math.max(e, 1e-17))), color: COL[1], name: 'log₁₀|誤差|' }], { xlab: tl, ylab: 'log₁₀|誤差|' });
-      note.textContent = `${R.errHow}。1 目盛りで誤差が 10 倍。${A && A.kind === 'approx' ? '近似解とは比べず、刻みを半分にした解との差で見積もっている。' : ''}`;
-    } else if (S.tab === 'conv') {
-      plot.set([]);
-      drawConvergence();
-      note.textContent = '';
+      plot.set([{ x: e.t.slice(1), y: e.e.slice(1).map(v => Math.log10(Math.max(v, 1e-17))), color: COL[1], name: 'log₁₀|誤差|' }], { xlab: tl, ylab: 'log₁₀|誤差|' });
+      note.textContent = `${e.how}。1 目盛りで誤差が 10 倍。${R.event ? '止めた点は時刻がずれるので、時刻・位置の差を要約に別に示しています。' : ''}`;
     }
   }
 
   function drawConvergence() {
     const box = $('#lconv');
-    const A = R.A && R.A.kind === 'exact' ? R.A : null;
-    const T = S.tEnd;
-    const endVal = (o) => { const s = solveNow({ ...o, every: Infinity }); return s.ok ? { v: s.y[s.y.length - 1][0], t: s.t[s.t.length - 1], steps: s.steps, nfev: s.nfev } : null; };
-    const rows = [];
-    const methods = Object.keys(METHODS).filter(k => !METHODS[k].adaptive && (k !== 'verlet' || M.accel));
-    const hs = [S.h, S.h / 2, S.h / 4].filter(h => T / h <= 200000);
-    for (const k of methods) for (const h of hs) {
-      const r = endVal({ method: k, h });
-      if (!r) { rows.push({ k, h, fail: true }); continue; }
-      const ref = A ? A.f(r.t)[0] : (endVal({ method: 'rk4', h: h / 8 }) || {}).v;
-      rows.push({ k, h, err: Math.abs(r.v - ref), nfev: r.nfev });
-    }
-    for (let i = 1; i < rows.length; i++) if (rows[i].k === rows[i - 1].k && rows[i].err > 0 && rows[i - 1].err > 0) rows[i].ord = Math.log2(rows[i - 1].err / rows[i].err);
-    const ad = [1e-3, 1e-5, 1e-7, 1e-9].map(rt => { const r = endVal({ method: 'dp45', rtol: rt, atol: rt * 1e-3 }); return r && { rt, err: Math.abs(r.v - (A ? A.f(r.t)[0] : NaN)), steps: r.steps, nfev: r.nfev }; });
-    box.innerHTML = `<div class="panel"><h3>刻みと誤差（t = ${fmt(T, 4)} の ${esc(M.state[0].key)}）</h3>
-      <p class="muted">${A ? '厳密解との差。' : '解析解が無いので、RK4 で刻みを 1/8 にした解を基準にした差（見積もり）。'}刻みを半分にしたときの「観測した次数」が、手法の次数に近ければ正しく収束している。</p>
-      <div class="lab-tablewrap"><table class="lab-table"><thead><tr><th>手法</th><th>h</th><th>誤差</th><th>次数（理論）</th><th>評価</th></tr></thead><tbody>
-      ${rows.map(r => `<tr><td>${esc(SHORT[r.k])}</td><td>${fmt(r.h, 3)}</td><td>${r.fail ? '発散' : fmt(r.err, 2)}</td><td>${r.ord != null ? `${r.ord.toFixed(2)}（${METHODS[r.k].order}）` : '—'}</td><td>${r.nfev ? r.nfev.toLocaleString('ja-JP') : '—'}</td></tr>`).join('')}
+    if (!M || R && (R.status === 'invalid' || R.status === 'blocked')) { box.innerHTML = '<div class="panel"><p class="muted">入力が有効範囲の外なので、比較しません。</p></div>'; return; }
+    const c = compareMethods(M, { params: S.params, init: S.init, tEnd: S.tEnd, h: S.h, rtol: S.rtol });
+    if (!c || c.error) { box.innerHTML = `<div class="panel"><p class="lab-bad">${esc(c ? c.error : '比較できません')}</p></div>`; return; }
+    const cell = (r) => r.fail ? '<td colspan="2">計算できない</td>' : r.mismatch ? '<td colspan="2">止める点に達しない</td>' : `<td>${fmt(r.ex, 2)}</td>${c.event ? `<td>${fmt(r.et, 2)}</td>` : ''}`;
+    box.innerHTML = `<div class="panel"><h3>刻みと誤差（${esc(c.quantity)}）</h3>
+      <p class="muted">基準：${esc(c.refHow)}。刻みを半分にしたときの「次数」（位置の誤差の比の log₂）が手法の次数に近ければ、正しく収束している。刻みが粗いと小さく出る。</p>
+      <div class="lab-tablewrap"><table class="lab-table"><thead><tr><th>手法</th><th>h</th><th>位置の誤差</th>${c.event ? '<th>時刻の誤差</th>' : ''}<th>次数（理論）</th><th>評価</th></tr></thead><tbody>
+      ${c.rows.map(r => `<tr><td>${esc(SHORT[r.k])}</td><td>${fmt(r.h, 3)}</td>${cell(r)}<td>${r.ord != null ? `${r.ord.toFixed(2)}（${METHODS[r.k].order}）` : '—'}</td><td>${r.nfev ? r.nfev.toLocaleString('ja-JP') : '—'}</td></tr>`).join('')}
       </tbody></table></div>
-      ${A ? `<h3>適応刻み（ドルマン＝プリンス）</h3><div class="lab-tablewrap"><table class="lab-table"><thead><tr><th>相対許容誤差</th><th>誤差</th><th>歩数</th><th>評価の回数</th></tr></thead><tbody>
-      ${ad.filter(Boolean).map(r => `<tr><td>${r.rt.toExponential(0)}</td><td>${fmt(r.err, 2)}</td><td>${r.steps.toLocaleString('ja-JP')}</td><td>${r.nfev.toLocaleString('ja-JP')}</td></tr>`).join('')}
-      </tbody></table></div>` : ''}</div>`;
+      <h3>適応刻み（ドルマン＝プリンス）</h3><div class="lab-tablewrap"><table class="lab-table"><thead><tr><th>相対許容誤差</th><th>位置の誤差</th>${c.event ? '<th>時刻の誤差</th>' : ''}<th>歩数</th><th>評価</th></tr></thead><tbody>
+      ${c.adaptive.map(r => r.fail ? `<tr><td>${r.rt.toExponential(0)}</td><td colspan="4">計算できない</td></tr>` : `<tr><td>${r.rt.toExponential(0)}</td><td>${fmt(r.ex, 2)}</td>${c.event ? `<td>${fmt(r.et, 2)}</td>` : ''}<td>${r.steps.toLocaleString('ja-JP')}</td><td>${r.nfev.toLocaleString('ja-JP')}</td></tr>`).join('')}
+      </tbody></table></div></div>`;
   }
 
   // ---------------------------------------------------------------- 理論値・関連
   function drawTheory() {
     const box = $('#ltheory');
-    const rows = M.theory ? M.theory(S.params, S.init) : [];
-    const curve = M.curve ? M.curve(S.params) : null;
-    box.innerHTML = `<h3>理論値</h3>${rows.length ? `<dl class="lab-dl">${rows.map(r => `<dt>${esc(r.name)}</dt><dd>${r.text ? esc(r.text) : `${fmt(r.value, 5)} ${esc(r.unit || '')}`}</dd>`).join('')}</dl>
+    if (!M || !R || R.status === 'invalid' || R.status === 'blocked') {
+      box.innerHTML = '<h3>理論値</h3><p class="muted">入力が有効範囲の外なので、理論値も出しません。</p>'; return;
+    }
+    const rows = R.theory || [];
+    const curve = M.curve && S.params.b > 0 ? M.curve(S.params) : null;
+    box.innerHTML = `<h3>理論値</h3>${rows.length ? `<dl class="lab-dl">${rows.map(r => `<dt>${esc(r.name)}</dt><dd${r.warn ? ' class="lab-warn-text"' : ''}>${r.text ? esc(r.text) : `${fmt(r.value, 5)} ${esc(r.unit || '')}`}</dd>`).join('')}</dl>
       <p class="muted">理論値は、上の仮定のもとで式から計算した値（${KIND.theory}）。数値解から読んだ値ではない。</p>` : '<p class="muted">このモデルでは理論値を出していません。</p>'}
       ${curve ? '<div id="lcurve"></div><p class="muted">縦の破線が今の駆動の角振動数。</p>' : ''}`;
     if (curve) { const p2 = new SeriesPlot($('#lcurve'), { height: 200, aria: curve.name, xlab: curve.xlab, ylab: curve.ylab }); p2.set([{ x: curve.x, y: curve.y, color: COL[0], name: curve.name }], { marks: [{ x: curve.mark }] }); }
@@ -375,8 +357,8 @@ export function renderLab(view, ctx, arg = '') {
 
   // ---------------------------------------------------------------- 保存（この端末だけ）
   function saveRun() {
-    if (!R || !R.s.ok) { toast('保存できる結果がありません'); return; }
-    const s = R.s, step = Math.max(1, Math.floor(s.t.length / 400));
+    if (!okRun()) { toast('保存できる結果がありません'); return; }
+    const s = R.sol, step = Math.max(1, Math.floor(s.t.length / 400));
     const idx = s.t.map((_, i) => i).filter(i => i % step === 0 || i === s.t.length - 1);
     const label = `${M.name}・${M.params.map(p => `${p.key}=${+S.params[p.key].toPrecision(3)}`).join(' ')}・${METHODS[S.method].name.replace(/（.*）/, '')}`;
     const runs = [{ id: Date.now().toString(36), model: S.id, label, at: Date.now(), t: idx.map(i => s.t[i]), x: idx.map(i => s.y[i][0]),

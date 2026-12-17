@@ -27,7 +27,7 @@ try {
   // 手法をオイラーに → 保存量のタブで「数値誤差」と説明
   await page.selectOption('#lmeth', 'euler'); await wait(page);
   await page.click('#ltabs [data-k=cons]'); await wait(page);
-  ok(/数値誤差で、物理の現象ではない/.test(await text(page, '#lnote')) && /増え続ける/.test(await text(page, '#lnote')), 'オイラー法：エネルギーのずれを数値誤差として説明');
+  ok(/信頼できません/.test(await text(page, '#lnote')) && /数値誤差/.test(await text(page, '#lnote')) && /信頼できません/.test(await text(page, '#lsum')), 'オイラー法（ずれが大きい）：数値解は信頼できないと警告し、ずれは数値誤差と説明');
   await page.click('#ltabs [data-k=conv]'); await wait(page, 900);
   const conv = await text(page, '#lconv');
   const ords = [...conv.matchAll(/RK4\t[^\n]*?\t(\d\.\d\d)（4）/g)].map(m => +m[1]);
@@ -43,7 +43,7 @@ try {
   // モデルを変える：2 次の抵抗（解析解なし）
   await page.selectOption('#lm', 'drag-quadratic'); await wait(page, 800);
   sum = await text(page, '#lsum');
-  ok(/解析解なし/.test(sum) && /閉じた形/.test(sum) && /地面に着いた時刻で停止/.test(sum) && /刻みを半分にした解との差/.test(sum), '解析解が無いモデル：無いと明記し、誤差は刻み半分の解で見積もる');
+  ok(/解析解なし/.test(sum) && /閉じた形/.test(sum) && /着地で停止/.test(sum) && /地面（y = 0）に着いた/.test(sum) && /高精度の参照解/.test(sum) && /保証された上界ではない/.test(sum), '解析解が無いモデル：無いと明記し、誤差は高精度の参照解で見積もる（上界ではないと明記）');
   ok(await page.locator('#ltabs [data-k=err]').innerText() === '誤差の見積もり', '解析解が無いときはタブの名前も「誤差の見積もり」');
   // 振り子：近似と明記
   await page.selectOption('#lm', 'pendulum'); await wait(page, 800);
@@ -63,6 +63,39 @@ try {
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'スマホ幅で横にはみ出さない');
   ok(page.errors.length === 0, 'ページのエラーなし ' + page.errors.slice(0, 2).join(' / '));
   await ctx.close();
+
+  // ---- v0.14.1：監査の再現入力の画面（状態の表示）
+  {
+    const { ctx: c2, page: q } = await openPage(browser, { viewport: { width: 390, height: 844 } });
+    const go = async (h) => { await q.goto(srv.url + '#lab=' + h); await wait(q, 1300); };
+    await go('sho?m=-1');
+    ok(await q.locator('#lsum [data-status=invalid]').count() === 1 && /有効範囲の外/.test(await text(q, '#lsum')) && !/NaN/.test(await text(q, '#lsum') + await text(q, '#ltheory')), 'M1 画面：m = −1 は「有効範囲の外」、NaN を出さない');
+    ok(await q.locator('#lp0[aria-invalid=true]').count() === 1, 'M1 画面：範囲外の入力欄に印');
+    ok(/理論値も出しません/.test(await text(q, '#ltheory')), 'M1 画面：理論値も出さない');
+    await go('damped?b=-0.4');
+    ok(/負の抵抗/.test(await text(q, '#lsum')) && !/振動しながら減る/.test(await text(q, '#lsum') + await text(q, '#ltheory')), 'M2 画面：負の抵抗を「減る」と説明しない');
+    await go('kepler?v_y0=0');
+    const ks = await text(q, '#lsum');
+    ok(/衝突で停止/.test(ks) && /太陽の表面/.test(ks) && /放射状の軌道/.test(await text(q, '#ltheory')), 'C3 画面：角運動量 0 は衝突で止め、理論値は放射状の軌道');
+    await go('damped?b=20&m=0.1');
+    ok(await q.locator('#lsum [data-status=unstable]').count() === 1 && /物理の発散ではありません/.test(await text(q, '#lsum')), 'M7 画面：数値的な不安定と表示（物理の発散と区別）');
+    await go('drag-linear');
+    await q.click('#ltabs [data-k=conv]'); await wait(q, 1500);
+    const cv = await text(q, '#lconv');
+    const zeros = [...cv.matchAll(/\n(オイラー|改良オイラー|RK4)\t[^\t]+\t0\t/g)].length;
+    ok(/止める点/.test(cv) && /時刻の誤差/.test(cv) && zeros === 0, 'C2 画面：手法の比較が止める点で比べ、誤差が 0 にならない');
+    await go('drag-linear?y0=-1');
+    ok(/地面より下/.test(await text(q, '#lsum')), 'M4 画面：地面より下から始めると拒む');
+    await go('custom');
+    await q.fill('#lacc', '-g'); await q.fill('#lpar', 'g = 9.8 [m/s^2]'); await q.fill('#lxu', 'cm'); await wait(q, 900);
+    await q.fill('#li0', '0'); await q.fill('#li1', '0'); await q.fill('#lt', '1'); await wait(q, 900);
+    const last = await q.evaluate(() => location.hash);
+    ok(/次元：整合/.test(await text(q, '#ldim')) && /SI 単位で計算/.test(await text(q, '#ldim')), `C1 画面：cm で書いた自作の式は整合（${last}）`);
+    await q.fill('#lpar', 'g = 9.8 [furlong/s^2]'); await wait(q, 900);
+    ok(/判定できない/.test(await text(q, '#ldim')) && await q.locator('#lsum [data-status=blocked]').count() === 1, 'C1 画面：読めない単位は「判定できない」で計算しない');
+    ok(q.errors.length === 0, 'v0.14.1 の画面：ページのエラーなし ' + q.errors.slice(0, 2).join(' / '));
+    await c2.close();
+  }
 
   // ---- URL の条件・ダーク・PC 幅（2 列）
   const b = await openPage(browser, { viewport: { width: 1280, height: 900 }, scheme: 'dark' });
