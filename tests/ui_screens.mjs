@@ -67,6 +67,7 @@ export const SCREENS = [
   } },
   { id: 'search', name: '検索', main: true, go: async (p, U) => { await p.goto(U + '#search=ポテンシャル'); await settle(p, 1400); } },
   { id: 'map', name: '定着度', main: true, go: async (p, U) => { await p.goto(U + '#map'); await settle(p, 1400); } },
+  { id: 'lab', name: 'ワークベンチ', main: true, go: async (p, U) => { await p.goto(U + '#lab=driven'); await settle(p, 1600); } },
   { id: 'summary', name: '結果', go: async (p, U) => {
     await p.goto(U + '#today'); await settle(p, 1000); await p.evaluate(() => __lemma.open(['PM-08-002', 'PM-08-003'])); await settle(p, 1000);
     for (let i = 0; i < 2; i++) {

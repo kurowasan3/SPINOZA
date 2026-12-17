@@ -26,6 +26,7 @@ import {
 } from './catalog.js';
 import { techMeaningRows, techDetailsHTML, techStatusHTML, categoryName, diagramHTML } from './techcard.js';
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
+import { renderLab, stopLab, appSwitch } from './lab.js';
 
 const VERSION = '0.34.0';
 const KEY = 'lemma-physics.v1';   // SPINOZAの記録（受験数学版 Lemma の lemma.v2 とは別の名前。同じサイトでも混ざらない）
@@ -376,6 +377,7 @@ let timer = null;
 function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
 function route() {
   stopTimer();
+  stopLab();
   if (!ready) { view.innerHTML = '<p class="muted" style="padding:40px 4px">問題データを読み込んでいます…</p>'; return; }
   let tab = (location.hash || '#today').slice(1);
   let arg = '';
@@ -386,13 +388,14 @@ function route() {
     if (tab === 'set') openCollection(arg); else openIds(arg.split(',').map(x => x.trim()).filter(Boolean));
     return;
   }
-  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets'].includes(tab) ? 'today' : tab)));
+  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets'].includes(tab) ? 'today' : tab === 'lab' ? 'graph' : tab)));
   document.body.dataset.tab = tab;
   clearGraphs();
   document.body.classList.remove('immersive');
   window.scrollTo(0, 0);
   $('#bird')?.classList.remove('talk'); // 画面を移ったら吹き出しは閉じる
   if (tab === 'graph') return renderGraphPage();
+  if (tab === 'lab') return renderLab(view, { esc, tex, math, toast }, arg);
   if (tab === 'map') return renderMap();
   if (tab === 'settings') return renderSettings();
   if (tab === 'practice') return renderPractice(arg);
@@ -2491,7 +2494,7 @@ function migrateVectorGraphs() {
 }
 
 function renderGraphPage() {
-  view.innerHTML = '<div class="graph-page fade-in" id="gwrap"></div>';
+  view.innerHTML = `<div class="fade-in">${appSwitch('graph')}<div class="graph-page" id="gwrap"></div></div>`;
   graphWorkspace($('#gwrap'));
 }
 
