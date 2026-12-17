@@ -1,0 +1,26 @@
+DP45 1 歩の局所誤差 [ '1.15e-6', '1.78e-8', '2.78e-10', '4.34e-12' ] 次数 [ '6.02', '6.00', '6.00' ]
+rk4 T=0.3 h=0.1: ok=true steps=3 最後の t=0.3 (T との差 0.00e+0) hmin=0.09999999999999998
+rk4 T=1 h=0.3: ok=true steps=4 最後の t=1 (T との差 0.00e+0) hmin=0.10000000000000009
+rk4 T=20 h=0.05: ok=true steps=400 最後の t=20 (T との差 0.00e+0) hmin=0.04999999999999716
+rk4 T=1.0000000004 h=0.1: ok=true steps=11 最後の t=1.0000000004 (T との差 0.00e+0) hmin=4.000000330961484e-10
+rk4 T=20 h=30000000000: ok=true steps=0 最後の t=0 (T との差 -2.00e+1) hmin=Infinity
+rk4 T=20 h=Infinity: ok=true steps=0 最後の t=0 (T との差 -2.00e+1) hmin=Infinity
+every=3 の記録時刻 0,0.3,0.6,0.9,1
+every=Infinity の記録時刻 0,1
+stop+every=50: 最後の 2 点の時刻 [ 2, 2.041 ] （間隔 0.0410 ）
+stop+every=Infinity: 記録時刻 [ 0, 2.041 ]
+dp45 h=-0.1: ok= false reason= 刻みが小さくなりすぎました（t = 0）。方程式が特異か、硬い（stiff）可能性があります steps= 0 min t= 0.000 last t 0
+stiff b=20,m=0.1 euler h=0.05: ok=false reason=t = 16.15 で値が発散しました（数でない値・無限大）
+stiff b=20,m=0.1 heun h=0.05: ok=false reason=t = 9.55 で値が発散しました（数でない値・無限大）
+stiff b=20,m=0.1 rk4 h=0.05: ok=false reason=t = 6.25 で値が発散しました（数でない値・無限大）
+同 dp45: ok true steps 1230 rejected 46 x(20) 0.018260673640324465
+dp45 rtol=0.001 T=200: 最大誤差 8.95e-2, steps 437, rej 2
+dp45 rtol=0.000001 T=200: 最大誤差 3.88e-5, steps 2080, rej 580
+dp45 rtol=1e-9 T=200: 最大誤差 3.78e-8, steps 8505, rej 366
+dp45 T=0.001: 最後の t = 0.001 (== T: true) ok=true
+dp45 T=7.3: 最後の t = 7.3 (== T: true) ok=true
+dp45 T=10000: 最後の t = 10000 (== T: true) ok=true
+euler sho h=1: ok true x(20)= -9.65e+6
+verlet は rhs を見ない：減衰の rhs に対し x(10)= 0.4078 （減衰なしの cos20 = 0.4081 ）
+convergence verlet [ undefined, '2.02', '2.00' ]
+euler 半分刻み参照の誤差 / 真の誤差 [ '0.515', '0.507' ]
