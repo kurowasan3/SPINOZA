@@ -52,7 +52,7 @@ try {
   await page.selectOption('#lm', 'custom'); await wait(page, 800);
   ok(/次元：整合/.test(await text(page, '#ldim')), '自作（既定の式）：次元が整合');
   await page.fill('#lacc', '-k x'); await wait(page, 900);
-  ok(/次元：不整合/.test(await text(page, '#ldim')) && await page.locator('#lsum .chip.lv4').count() === 1, '自作：−kx（質量で割り忘れ）は不整合と警告し、結果にも印');
+  ok(/次元：不整合/.test(await text(page, '#ldim')) && await page.locator('#lsum .chip.lab-stop').count() === 1 && /次元が不整合/.test(await text(page, '#lsum')), '自作：−kx（質量で割り忘れ）は不整合と警告し、結果にも印');
   await page.fill('#lacc', '-k x - q'); await wait(page, 900);
   ok(/値の決まっていない文字/.test(await text(page, '#ldim')) && /式を直して/.test(await text(page, '#lsum')), '自作：値の無い文字があれば計算しない');
   await page.fill('#lacc', '-x - x^3'); await page.check('#ldl'); await wait(page, 900);
