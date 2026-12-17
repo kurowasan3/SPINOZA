@@ -269,6 +269,79 @@ export const MODELS = [
   },
 ];
 MODELS.forEach(m => { m.reviewed = false; m.units = m.unitSystem ? 'astronomical' : 'SI'; });
+
+// ---------------------------------------------------------------- パラメータ・初期条件の有効範囲（v0.14.1、監査 M1・M2）
+// 範囲の外では計算も理論値も出さず、理由を表示する（NaN・Infinity・「周期 0 s」を結果として出さない）。
+const need = (ok, key, msg) => ok ? null : { key, msg };
+const posi = (p, k, what) => need(p[k] > 0, k, `${what}は正の値にしてください（いまは ${p[k]}）`);
+const nonneg = (p, k, what, why) => need(p[k] >= 0, k, `${what}は 0 以上にしてください（いまは ${p[k]}）。${why}`);
+const NEG_DAMP = '負の抵抗（エネルギーが外から入り続ける系）は、このモデルの対象外です';
+const CHECKS = {
+  sho: (p) => [posi(p, 'm', '質量 m'), need(p.k > 0, 'k', `ばね定数 k は正の値にしてください（いまは ${p.k}）。k = 0 は力の働かない自由粒子で、単振動のモデルの対象外です`)],
+  damped: (p) => [posi(p, 'm', '質量 m'), posi(p, 'k', 'ばね定数 k'), nonneg(p, 'b', '抵抗の係数 b', NEG_DAMP)],
+  driven: (p) => [posi(p, 'm', '質量 m'), posi(p, 'k', 'ばね定数 k'), nonneg(p, 'b', '抵抗の係数 b', NEG_DAMP), posi(p, 'Ω', '駆動の角振動数 Ω')],
+  pendulum: (p) => [posi(p, 'g', '重力加速度 g'), posi(p, 'L', '糸の長さ L'), posi(p, 'm', '質量 m')],
+  'drag-linear': (p, y) => [posi(p, 'm', '質量 m'), posi(p, 'g', '重力加速度 g'), nonneg(p, 'b', '抵抗の係数 b', NEG_DAMP), ...groundStart(y)],
+  'drag-quadratic': (p, y) => [posi(p, 'm', '質量 m'), posi(p, 'g', '重力加速度 g'), nonneg(p, 'c', '抵抗の係数 c', NEG_DAMP), ...groundStart(y)],
+  kepler: (p, y) => [posi(p, 'GM', 'GM'), posi(p, 'R_c', '衝突とみなす距離 R_c'),
+    need(!(p.R_c > 0) || Math.hypot(y[0], y[1]) > p.R_c, 'x0', `始めの位置が太陽の中（r = ${+Math.hypot(y[0], y[1]).toPrecision(4)} au ≤ R_c）です。太陽の外から始めてください`)],
+  coupled: (p) => [posi(p, 'm', '質量 m'), posi(p, 'k', '両端のばね定数 k'), nonneg(p, 'k_c', '間のばね定数 k_c', '負のばね定数は、このモデルの対象外です')],
+};
+function groundStart(y) {
+  if (y[1] < 0) return [{ key: 'y0', msg: '初期位置が地面より下（y < 0）です。このモデルは地面（y = 0）より上から投げる場合だけを扱います' }];
+  if (y[1] === 0 && !(y[3] > 0)) return [{ key: 'v_y0', msg: '地面（y = 0）から始めるときは、上向きの速度（v_y > 0）が必要です' }];
+  return [];
+}
+// 止める条件（イベント）：g が正から 0 以下に変わったところで止める。その先は同じ運動方程式の延長として扱わない
+const GROUND = { kind: 'ground', label: '地面（y = 0）に着いた', g: (t, y) => y[1], startMsg: '初期位置が地面より下です' };
+// 線形化した系の固有値の大きさ |λ|（固定刻みの安定の目安 |λ|h に使う。M7）。非線形の系は小振幅の線形化
+const EIG = {
+  sho: (p) => Math.sqrt(p.k / p.m),
+  damped: (p) => { const g = p.b / (2 * p.m), w0 = Math.sqrt(p.k / p.m); return g > w0 ? g + Math.sqrt(g * g - w0 * w0) : w0; },
+  pendulum: (p) => Math.sqrt(p.g / p.L),
+  coupled: (p) => Math.sqrt((p.k + 2 * p.k_c) / p.m),
+  'drag-linear': (p) => p.b / p.m,
+};
+EIG.driven = EIG.damped;
+for (const m of MODELS) {
+  const c = CHECKS[m.id];
+  m.check = (p, y) => (c ? c(p, y) : []).filter(Boolean);
+  m.eig = EIG[m.id] || null;
+  if (m.ground != null) { m.event = GROUND; m.eventFor = () => GROUND; }
+}
+// ケプラー問題：太陽の半径を「衝突とみなす距離」として、そこに達したら止める（C3）
+{
+  const k = MODELS.find(m => m.id === 'kepler');
+  k.params.push(P('R_c', '衝突とみなす距離（太陽の半径）', 'au', 0.00465, 0.0001, 0.1, 0.0001));
+  k.assumptions.push('太陽は半径 R_c の球で、中心から R_c の距離に達したら衝突として計算を止める（既定 0.00465 au は太陽の半径 6.96×10⁸ m）');
+  k.event = { kind: 'collision', label: '太陽の表面（r = R_c）に達した（衝突）', startMsg: '始めの位置が太陽の中です' };
+  // cross：1 歩の弦（直線）が太陽の中を通るなら、途中で衝突した疑いとして途中を調べる（1 歩で太陽を飛び越す場合）
+  const chordMin = (a, b) => {
+    const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy;
+    const s = L2 > 0 ? Math.max(0, Math.min(1, -(a[0] * dx + a[1] * dy) / L2)) : 0;
+    return Math.hypot(a[0] + s * dx, a[1] + s * dy);
+  };
+  k.eventFor = (p) => ({ ...k.event, g: (t, y) => Math.hypot(y[0], y[1]) - p.R_c, cross: (a, b) => chordMin(a, b) < p.R_c });
+  const base = k.theory;
+  k.theory = (p, y) => {
+    const rows = base(p, y);
+    const [x, yy, vx, vy] = y, r = Math.hypot(x, yy), E = 0.5 * (vx * vx + vy * vy) - p.GM / r, L = x * vy - yy * vx;
+    const e = Math.sqrt(Math.max(0, 1 + 2 * E * L * L / (p.GM * p.GM)));
+    const rp = L * L / (p.GM * (1 + e));     // 近点距離（L = 0 なら 0）
+    const inward = x * vx + yy * vy < 0;
+    rows.push({ name: '近点距離 r_p = L²/(GM(1+e))', value: rp, unit: 'au' });
+    if (L === 0) rows.push({ name: '軌道', text: '放射状の軌道（角運動量 L = 0）：太陽に向かってまっすぐ落ち、衝突する（楕円・周期の式はこの軌道には当てはまらない）', warn: true });
+    else if (rp < p.R_c && (E < 0 || inward)) rows.push({ name: '衝突', text: `近点距離が太陽の半径 R_c = ${p.R_c} au より小さいので、太陽に衝突する（周期の値は衝突しない場合の仮の値）`, warn: true });
+    return L === 0 ? rows.filter(r => !/^(周期|長半径|軌道$)/.test(r.name) || r.warn) : rows;
+  };
+}
+// 有効範囲の検査をまとめて（自作の式は check が空）
+export function checkInputs(m, p, y) {
+  const issues = m.check ? m.check(p, y) : [];
+  for (const q of m.params) if (!Number.isFinite(p[q.key])) issues.push({ key: q.key, msg: `${q.name}（${q.key}）が数ではありません` });
+  y.forEach((v, i) => { if (!Number.isFinite(v)) issues.push({ key: m.state[i].key + '0', msg: `${m.state[i].name}の初期値が数ではありません` }); });
+  return issues;
+}
 export const modelById = Object.fromEntries(MODELS.map(m => [m.id, m]));
 
 // パラメータの値の表（{ key: value }）
@@ -290,12 +363,18 @@ export function parseParamLines(text) {
     const value = +m[2];
     if (!Number.isFinite(value)) throw new Error(`「${m[1]}」の値が数ではありません`);
     const unit = (m[3] ?? '').trim();
-    try { parseUnit(unit); } catch (e) { throw new Error(`「${m[1]}」の単位：${e.message}`); }
-    out.push({ key: name, name, unit, value });
+    // 単位が読めなくても例外にしない（次元は「判定できない」、計算はしない）。[ ] が無い・空は無次元
+    let u = null, unitError = null;
+    try { u = parseUnit(unit); } catch (e) { unitError = e.message; }
+    out.push({ key: name, name, unit, value, f: u ? u.f : null, d: u ? u.d : null, unitError });
   }
   return out;
 }
 
+// 内部の計算は SI（時間は s）。画面の値（パラメータ・初期条件・結果）は入力した単位のまま。
+//   rhs(p)：p は画面の値。パラメータは p[k]·f_k で SI に、位置は x·f_x・速度は v·f_x で SI にしてから式を計算し、
+//   加速度を f_x で割って画面の単位（[x]/s²）に戻す。次元の検査も同じ parseUnit の次元を使う。
+//   無次元化した式では係数をすべて 1 とし、単位を見ない。
 export function customModel({ accel, params = '', xUnit = 'm', dimensionless = false }) {
   const ast = parse(accel);   // 読めなければ例外（画面で表示）
   const ps = parseParamLines(params);
@@ -303,31 +382,43 @@ export function customModel({ accel, params = '', xUnit = 'm', dimensionless = f
   const free = [...freeVars(ast)];
   const missing = free.filter(v => !['x', 'v', 't'].includes(v) && !names.has(v));
   if (missing.length) throw new Error(`値の決まっていない文字があります：${missing.join('、')}（パラメータの行に「${missing[0]} = 1 [単位]」のように書いてください）`);
-  // 次元の検査：a の次元は [x]/[t]²
-  let dimCheck;
-  if (dimensionless) dimCheck = { status: 'skipped', message: '無次元化した式として扱う（次元の検査の対象外）' };
-  else {
-    const xd = parseUnit(xUnit).d, td = parseUnit('s').d;
-    const env = { x: xd, v: dimDiv(xd, td), t: td };
-    for (const p of ps) env[p.key] = parseUnit(p.unit).d;
-    const want = dimDiv(xd, dimMul(td, td));
-    const r = checkDims(ast, env);
-    if (r.status === 'ok') dimCheck = dimEq(r.dim, want) ? { status: 'ok', message: `加速度の次元（${dimText(want)}）と一致` }
-      : { status: 'mismatch', message: `右辺の次元が ${dimText(r.dim)} で、加速度の次元 ${dimText(want)} と違います` };
-    else dimCheck = r;
+  let dimCheck, blocked = null, fx = 1;
+  const factor = {};
+  if (dimensionless) {
+    dimCheck = { status: 'skipped', message: '無次元化した式として扱う（次元の検査の対象外。単位は使わない）' };
+    for (const p of ps) factor[p.key] = 1;
+  } else {
+    let xu = null;
+    try { xu = parseUnit(xUnit); } catch (e) { /* 下で判定できないとする */ }
+    const badUnits = [...ps.filter(p => p.unitError).map(p => `${p.key}［${p.unit}］`), ...(xu ? [] : [`位置［${xUnit}］`])];
+    if (badUnits.length) {
+      dimCheck = { status: 'unknown', vars: badUnits, message: `単位が読めません：${badUnits.join('、')}` };
+      blocked = `単位が読めないので、換算できず計算しません（${badUnits.join('、')}）`;
+    } else {
+      fx = xu.f;
+      const td = parseUnit('s').d;
+      const env = { x: xu.d, v: dimDiv(xu.d, td), t: td };
+      for (const p of ps) { env[p.key] = p.d; factor[p.key] = p.f; }
+      const want = dimDiv(xu.d, dimMul(td, td));
+      const r = checkDims(ast, env);
+      if (r.status === 'ok') dimCheck = dimEq(r.dim, want) ? { status: 'ok', message: `加速度の次元（${dimText(want)}）と一致` }
+        : { status: 'mismatch', message: `右辺の次元が ${dimText(r.dim)} で、加速度の次元 ${dimText(want)} と違います` };
+      else dimCheck = r;
+    }
   }
   const fn = compile(ast);
   const posOnly = !free.includes('v') && !free.includes('t');
-  const scope = (p, t, x, v) => ({ ...p, x, v, t });
+  const toSI = (p) => { const q = {}; for (const k in factor) q[k] = p[k] * factor[k]; return q; };
+  const aDisp = (q, t, x, v) => fn({ ...q, x: x * fx, v: v * fx, t }) / fx;
   return {
     id: 'custom', name: '自分で書いた運動方程式', group: '自作', custom: true, tags: [],
-    tex: `\\ddot x = ${toTeX(ast)}`, assumptions: ['入力した式のとおり（1 次元）'],
-    params: ps.map(p => ({ ...p, min: null, max: null, step: null })),
+    tex: `\\ddot x = ${toTeX(ast)}`, assumptions: ['入力した式のとおり（1 次元）', '内部の計算は SI 単位で行い、表示は入力した単位に直す'],
+    params: ps.map(p => ({ key: p.key, name: p.name, unit: p.unit, value: p.value, min: null, max: null, step: null })),
     state: [S('x', '位置', dimensionless ? '' : xUnit), S('v', '速度', dimensionless ? '' : `${xUnit}/s`)],
-    init: [1, 0], n: 1, tEnd: 20, h: 0.02, dimCheck, units: dimensionless ? 'dimensionless' : 'SI', reviewed: null,
-    rhs: (p) => (t, [x, v]) => [v, fn(scope(p, t, x, v))],
-    accel: posOnly ? (p) => (t, [x]) => [fn(scope(p, t, x, 0))] : undefined,
+    init: [1, 0], n: 1, tEnd: 20, h: 0.02, dimCheck, blocked, units: dimensionless ? 'dimensionless' : 'SI', reviewed: null, fx,
+    rhs: (p) => { const q = toSI(p); return (t, [x, v]) => [v, aDisp(q, t, x, v)]; },
+    accel: posOnly ? (p) => { const q = toSI(p); return (t, [x]) => [aDisp(q, t, x, 0)]; } : undefined,
     analytic: null, noAnalytic: '自分で書いた方程式なので、解析解との比較はしない（数値解だけ）。',
-    theory: () => [], energy: null,
+    theory: () => [], energy: null, check: () => [],
   };
 }

@@ -60,7 +60,7 @@ for (const [m, p] of [['euler', 1], ['heun', 2], ['rk4', 4]]) {
 }
 {
   const r = solve((t, [y]) => [y * y], 0, [1], 2, { method: 'rk4', h: 0.01 });   // y = 1/(1−t)、t = 1 で発散
-  ok(!r.ok && /発散/.test(r.reason), '発散する解は ok:false と理由を返す');
+  ok(!r.ok && r.status === 'nonfinite' && /数でなくなりました/.test(r.reason), '発散する解は ok:false・status nonfinite と理由を返す');
   const r2 = solve((t, [y]) => [y * y], 0, [1], 2, { method: 'dp45' });
   ok(!r2.ok, '適応刻みでも発散は失敗として返す');
   ok(!solve(decay, 0, [1], 1, { method: 'rk4', h: 0 }).ok && !solve(decay, 1, [1], 0, { method: 'rk4', h: 0.1 }).ok, '刻み 0・時刻の逆転は失敗');
@@ -215,7 +215,8 @@ for (const b of [0.4, 4, 10]) {   // k=4,m=1 → 臨界は b=4
   ok(customModel({ accel: '-x - x^3', params: '', dimensionless: true }).dimCheck.status === 'skipped', '自作：無次元化した式は検査の対象外として扱い、エラーにしない');
   ok(customModel({ accel: '-x - x^3', params: '' }).dimCheck.status === 'mismatch', '自作：次元のある x で x + x³ は不整合');
   ok(throws(() => customModel({ accel: '-k x', params: '' })), '自作：値の決まっていない文字があれば例外');
-  ok(throws(() => parseParamLines('k = abc')) && throws(() => parseParamLines('x = 1 [m]')) && throws(() => parseParamLines('k = 1 [furlong]')), 'パラメータの行の誤りを例外にする');
+  ok(throws(() => parseParamLines('k = abc')) && throws(() => parseParamLines('x = 1 [m]')), 'パラメータの行の誤りを例外にする');
+ok(!throws(() => parseParamLines('k = 1 [furlong]')) && parseParamLines('k = 1 [furlong]')[0].unitError, '読めない単位は例外にせず、unitError を付ける（v0.14.1：次元は判定できない・計算しない）');
   ok(customModel({ accel: '-k x - b v', params: 'k = 1 [1/s^2], b = 1 [1/s]' }).accel === undefined, '自作：速度を含む式では速度ベルレを使えない');
 }
 
