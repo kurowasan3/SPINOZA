@@ -3,7 +3,7 @@
 //   実装（js/phys/）の式をそのまま写して比べることはしない。
 import { customModel, modelById, defaults, MODELS } from '../js/phys/models.js';
 import { solve } from '../js/phys/ode.js';
-import { runModel, compareMethods } from '../js/phys/workbench.js';
+import { runModel, compareMethods, stepGain, stabilityCheck } from '../js/phys/workbench.js';
 
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  FAIL ' + m); } };
@@ -210,7 +210,7 @@ const endX = (c, init, T, h = 1e-3) => { const s = solve(c.rhs(P(c)), 0, init, T
   // 監査の入力：damped b=20, m=0.1、RK4 h=0.05（過減衰。物理では x は 0 へ減るだけ）
   const r = run('damped', { params: { b: 20, m: 0.1 }, method: 'rk4', h: 0.05 });
   ok(r.status === 'unstable' && /数値的な不安定/.test(r.message) && /物理の発散ではありません/.test(r.message) && !r.sol, 'M7 硬い問題の不安定：「数値的に不安定」と区別し、途中の値を結果にしない');
-  ok(run('damped', { params: { b: 20, m: 0.1 }, method: 'rk4', h: 0.001 }).warnings.length === 0 && run('damped', { params: { b: 20, m: 0.1 }, method: 'rk4', h: 0.05 }).warnings.some(w => w.kind === 'stability'), 'M7 安定の目安 |λ|h を超える刻みでは事前に警告する');
+  ok(run('damped', { params: { b: 20, m: 0.1 }, method: 'rk4', h: 0.001 }).warnings.length === 0 && run('damped', { params: { b: 20, m: 0.1 }, method: 'rk4', h: 0.05 }).warnings.some(w => w.kind === 'stability'), 'M7 安定な範囲を超える刻みでは事前に警告する（h = 0.001 では警告なし）');
   ok(run('damped', { params: { b: 20, m: 0.1 }, method: 'dp45' }).status === 'ok', 'M7 同じ条件を適応刻みでは解ける');
   // 解そのものの発散：x'' = x² の…ではなく 1 階に直した x' = v, v' = 2x³（x(0)=1, v(0)=1 → x = 1/(1−t)、t = 1 で発散）
   const c = customModel({ accel: '2 x^3', params: '', dimensionless: true });
@@ -218,6 +218,151 @@ const endX = (c, init, T, h = 1e-3) => { const s = solve(c.rhs(P(c)), 0, init, T
   ok(bl.status === 'blowup' && /発散するか、方程式に特異点/.test(bl.message) && /t ≈ 1/.test(bl.message) && !bl.sol, `M7 解そのものの発散（x = 1/(1−t)）：「数値的な不安定」とは言わない（${bl.message.slice(-60)}）`);
   ok(runModel(c, { params: {}, init: [1, 1], tEnd: 2, method: 'dp45', h: 0.001, rtol: 1e-6 }).status !== 'ok', 'M7 適応刻みでも発散は失敗として返す');
   ok(run('sho', { tEnd: 1e6, h: 1e-3 }).status === 'limit', 'M7 計算の上限');
+}
+
+// ================================================================ M7（v0.14.2）：固定刻みの安定は、複素固有値と安定関数 |R(λh)| で判定する
+//   期待値は手で導いた閉じた式：純虚数 z = iy で
+//     オイラー |R|² = 1 + y²、ホイン |R|² = 1 + y⁴/4（どちらも y > 0 で必ず 1 より大きい）、
+//     RK4 |R|² = 1 − y⁶/72 + y⁸/576（y² ≤ 8 で 1 以下、境界 y = 2√2）、
+//     速度ベルレ（調和振動子の 1 歩の行列の固有値）は ωh ≤ 2 で 1、超えると c + √(c²−1)、c = ((ωh)² − 2)/2
+{
+  for (const y of [1e-3, 0.1, 1, 3]) {
+    ok(Math.abs(stepGain('euler', [0, y]) ** 2 - (1 + y * y)) < 1e-12 * (1 + y * y) && stepGain('euler', [0, y]) > 1, `M7 オイラー z = ${y}i：|R|² = 1 + y²（> 1）`);
+    ok(Math.abs(stepGain('heun', [0, y]) ** 2 - (1 + y ** 4 / 4)) < 1e-12 * (1 + y ** 4) && stepGain('heun', [0, y]) > 1, `M7 ホイン z = ${y}i：|R|² = 1 + y⁴/4（> 1）`);
+    ok(Math.abs(stepGain('rk4', [0, y]) ** 2 - (1 - y ** 6 / 72 + y ** 8 / 576)) < 1e-12 * (1 + y ** 8), `M7 RK4 z = ${y}i：|R|² = 1 − y⁶/72 + y⁸/576`);
+  }
+  ok(Math.abs(stepGain('rk4', [0, 2 * Math.SQRT2]) - 1) < 1e-12 && stepGain('rk4', [0, 2.8]) < 1 && stepGain('rk4', [0, 2.9]) > 1, 'M7 RK4 の虚軸の安定の境界 y = 2√2');
+  // RK4 の実軸の境界（R(x) = 1 の負の根）を二分法で独立に求めて、|R| と比べる
+  { let lo = -3, hi = -2.5; const Rx = (x) => 1 + x + x * x / 2 + x ** 3 / 6 + x ** 4 / 24;
+    for (let i = 0; i < 100; i++) { const m = (lo + hi) / 2; if (Rx(m) > 1) lo = m; else hi = m; }
+    ok(Math.abs(lo + 2.785293563) < 1e-8 && stepGain('rk4', [lo + 0.01, 0]) < 1 && stepGain('rk4', [lo - 0.01, 0]) > 1, `M7 RK4 の実軸の安定の境界 ${lo.toFixed(9)}`); }
+  ok(stepGain('verlet', [0, 1.99]) === 1 && Math.abs(stepGain('verlet', [0, 2.5]) - 4) < 1e-12 && stepGain('verlet', [-0.1, 1]) === null, 'M7 速度ベルレ：ωh ≤ 2 で 1、ωh = 2.5 で 4（c = 2.125）、減衰のある系には使わない');
+  ok(stepGain('euler', [-1.5, 0]) === 0.5 && stepGain('euler', [-2.5, 0]) === 1.5, 'M7 オイラーの実軸：z = −1.5 で 0.5（減る）、−2.5 で 1.5（増える）');
+
+  // 安定関数を一般の複素数 z で：テストの中で別に書いた「1 歩」（y' = λy に各手法を当てはめた複素数の計算）と比べる
+  {
+    const C = (a, b) => [a, b], add = (x, y) => [x[0] + y[0], x[1] + y[1]], mul = (x, y) => [x[0] * y[0] - x[1] * y[1], x[0] * y[1] + x[1] * y[0]], sc = (k, x) => [k * x[0], k * x[1]];
+    const one = { euler: (z, y) => add(y, mul(z, y)),
+      heun: (z, y) => { const k1 = mul(z, y), k2 = mul(z, add(y, k1)); return add(y, sc(0.5, add(k1, k2))); },
+      rk4: (z, y) => { const k1 = mul(z, y), k2 = mul(z, add(y, sc(0.5, k1))), k3 = mul(z, add(y, sc(0.5, k2))), k4 = mul(z, add(y, k3)); return add(y, sc(1 / 6, add(add(k1, sc(2, k2)), add(sc(2, k3), k4)))); } };
+    let worst = 0, seed = 12345;
+    const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+    for (let i = 0; i < 3000; i++) {
+      const z = C((rnd() - 0.7) * 8, (rnd() - 0.5) * 8);
+      for (const k of ['euler', 'heun', 'rk4']) { const y = one[k](z, C(1, 0)); worst = Math.max(worst, Math.abs(stepGain(k, z) - Math.hypot(y[0], y[1])) / Math.max(1, Math.hypot(y[0], y[1]))); }
+    }
+    ok(worst < 1e-13, `M7 安定関数：一般の複素数 z（3000 点）で別実装の 1 歩と一致（相対差 ${worst.toExponential(1)}）`);
+  }
+  // 各モデルの固有値が、右辺のヤコビ行列（テストの中で差分で作る）の特性多項式の根になっている：det(J − λI) = 0
+  {
+    const cdet = (A) => {   // 複素行列の行列式（ガウスの消去法）
+      const n = A.length, M2 = A.map(r => r.map(c => c.slice()));
+      let d = [1, 0];
+      for (let k = 0; k < n; k++) {
+        let piv = k; for (let i = k + 1; i < n; i++) if (Math.hypot(...M2[i][k]) > Math.hypot(...M2[piv][k])) piv = i;
+        if (Math.hypot(...M2[piv][k]) === 0) return [0, 0];
+        if (piv !== k) { [M2[k], M2[piv]] = [M2[piv], M2[k]]; d = [-d[0], -d[1]]; }
+        const a = M2[k][k]; d = [d[0] * a[0] - d[1] * a[1], d[0] * a[1] + d[1] * a[0]];
+        const inv = [a[0] / (a[0] ** 2 + a[1] ** 2), -a[1] / (a[0] ** 2 + a[1] ** 2)];
+        for (let i = k + 1; i < n; i++) {
+          const f = [M2[i][k][0] * inv[0] - M2[i][k][1] * inv[1], M2[i][k][0] * inv[1] + M2[i][k][1] * inv[0]];
+          for (let j = k; j < n; j++) M2[i][j] = [M2[i][j][0] - (f[0] * M2[k][j][0] - f[1] * M2[k][j][1]), M2[i][j][1] - (f[0] * M2[k][j][1] + f[1] * M2[k][j][0])];
+        }
+      }
+      return d;
+    };
+    for (const [id, over] of [['sho', {}], ['damped', {}], ['damped', { b: 4 }], ['damped', { b: 10 }], ['driven', { b: 0 }], ['coupled', {}], ['pendulum', {}], ['drag-linear', {}]]) {
+      const M = modelById[id], p = { ...defaults(M), ...over }, n = M.state.length, f = M.rhs(p), y0 = new Array(n).fill(0), d = 1e-6;
+      const J = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => { const a = y0.slice(), b = y0.slice(); a[j] += d; b[j] -= d; return (f(0, a)[i] - f(0, b)[i]) / (2 * d); }));
+      const scale = Math.max(1, ...J.flat().map(Math.abs)) ** n;
+      const res = M.eigs(p).map(([re, im]) => Math.hypot(...cdet(J.map((r, i) => r.map((v, j) => [v - (i === j ? re : 0), i === j ? -im : 0])))) / scale);
+      ok(res.every(r => r < 1e-6), `M7 ${id} ${JSON.stringify(over)}：固有値が右辺のヤコビ行列の特性多項式の根（残差 ${Math.max(...res).toExponential(1)}）`);
+    }
+  }
+
+  // 予測と実際の一致：正規な系（単振動）では、終わりのエネルギーの比 = (‖G^N‖_Q)²（どの初期条件でも同じ）
+  for (const [meth, h, N] of [['euler', 0.05, 400], ['heun', 0.05, 400], ['rk4', 1.45, 14], ['verlet', 1.05, 19]]) {
+    const M = modelById.sho, p = defaults(M);
+    const o = { method: meth, h }; if (meth === 'verlet') { o.accel = M.accel(p); o.n = 1; }
+    const s = solve(M.rhs(p), 0, [0.3, 1.7], N * h, o);
+    const E = (y) => 0.5 * p.m * y[1] ** 2 + 0.5 * p.k * y[0] ** 2;
+    const measured = E(s.y[s.y.length - 1]) / E(s.y[0]);
+    const st = stabilityCheck(M, p, { method: meth, h, tEnd: N * h });
+    const closed = meth === 'verlet' ? null : (meth === 'euler' ? 1 + (2 * h) ** 2 : meth === 'heun' ? 1 + (2 * h) ** 4 / 4 : 1 - (2 * h) ** 6 / 72 + (2 * h) ** 8 / 576) ** N;
+    ok(meth === 'verlet' ? st.growth >= Math.sqrt(measured) * (1 - 1e-9) : rel(st.growthEnd ** 2, closed) < 1e-6 && rel(measured, closed) < 1e-9,
+      `M7 ${meth} h=${h}：エネルギーの比 ${measured.toPrecision(6)}${closed ? ` = 閉じた式 ${closed.toPrecision(6)} = 予測 ${(st.growthEnd ** 2).toPrecision(6)}` : `、予測 ${st.growth.toPrecision(4)} が振幅の比 ${Math.sqrt(measured).toPrecision(4)} 以上`}`);
+  }
+  // 非正規・ジョルダン形（監査 F1）：予測は実際の増え方を上から押さえる（エネルギーのノルムで、2 つの基底の初期条件の最大）
+  const measuredMax = (id, over, meth, h, T) => {
+    const M = modelById[id], p = { ...defaults(M), ...over }, E = M.energy(p);
+    let worst = 1;
+    for (const y0 of [[1, 0], [0, 1], [1, 1], [1, -1]]) {
+      const s = solve(M.rhs(p), 0, y0, T, { method: meth, h }), E0 = E(0, y0);
+      for (let i = 0; i < s.y.length; i++) worst = Math.max(worst, Math.sqrt(E(0, s.y[i]) / E0));
+    }
+    return worst;
+  };
+  for (const [over, meth, h, T] of [[{ b: 4 }, 'euler', 1.01, 100], [{ b: 4 }, 'euler', 0.9, 100], [{ b: 3.99 }, 'euler', 1, 100], [{ b: 0.5 }, 'rk4', 1.45, 50]]) {
+    const st = stabilityCheck(modelById.damped, { ...defaults(modelById.damped), ...over }, { method: meth, h, tEnd: T });
+    const act = measuredMax('damped', over, meth, h, T);
+    ok(st.growth >= act * (1 - 1e-9), `M7 F1 減衰 ${JSON.stringify(over)} ${meth} h=${h}：予測 ${st.growth.toPrecision(4)} ≥ 実際の最大 ${act.toPrecision(4)}（v0.14.2 の初版は臨界で 7.2 と予測、実際 1964）`);
+  }
+  ok(run('damped', { params: { b: 4 }, method: 'euler', h: 1.01, tEnd: 100 }).status === 'unstable', 'M7 F1 臨界減衰・オイラー h = 1.01・T = 100：結果を出さない（監査時は ok で出していた）');
+
+  // 画面に出す判定
+  const warnOf = (r) => r.warnings.find(w => w.kind === 'stability');
+  const e = run('sho', { method: 'euler', h: 0.05 });
+  ok(e.status === 'ok' && warnOf(e) && /刻みを小さくすると増え方は小さくなりますが、0 にはなりません/.test(warnOf(e).msg) && /物理の現象ではありません/.test(warnOf(e).msg) && /4 次のルンゲ＝クッタ法/.test(warnOf(e).msg), 'M7 単振動・オイラー h = 0.05：警告（刻みを小さくすると増え方が減ることも書き、増幅しない手法を勧める）');
+  ok(!warnOf(run('sho', { method: 'euler', h: 1e-4, tEnd: 1 })), 'M7 F4 単振動・オイラー h = 10⁻⁴・1 s（終わりまでの増幅 1.0002）：警告しない');
+  ok(warnOf(run('sho', { method: 'heun', h: 0.2 })) && !warnOf(run('sho', { method: 'heun', h: 0.05 })), 'M7 ホイン：h = 0.2 で警告、h = 0.05（増幅 1.005）では警告しない');
+  ok(!warnOf(run('sho', { method: 'rk4', h: 0.05 })) && !warnOf(run('sho', { method: 'verlet', h: 0.05 })), 'M7 単振動・RK4 と速度ベルレ h = 0.05：警告なし');
+  ok(warnOf(run('sho', { method: 'rk4', h: 1.45 })) && !warnOf(run('sho', { method: 'rk4', h: 1.4 })), 'M7 RK4：ωh = 2.9 で警告、2.8 で警告なし（境界 2√2）');
+  { const v19 = run('sho', { method: 'verlet', h: 0.95 }), d19 = v19.warnings.find(w => w.kind === 'distortion');
+    // 速度ベルレは ½v² + ½ω²x²(1 − (ωh/2)²) を保つので、本当のエネルギーは最大 1/(1 − (ωh/2)²) 倍（ωh = 1.9 で 10.3 倍、振幅で 3.20 倍）まで揺れるが増え続けない
+    const bound = Math.sqrt(1 / (1 - 0.95 ** 2));
+    ok(!warnOf(v19) && d19 && /増え続けはしません/.test(d19.msg) && v19.stability.growth <= bound * (1 + 1e-6) && v19.stability.growth > 0.9 * bound,
+      `M7 速度ベルレ ωh = 1.9：増幅ではなく有界な歪みと判定（予測 ${v19.stability.growth.toPrecision(4)}、修正エネルギーから導いた上限 ${bound.toPrecision(4)}）`); }
+  ok(run('sho', { method: 'verlet', h: 1.1 }).status === 'unstable', 'M7 速度ベルレ ωh = 2.2：不安定（1 歩 2.43 倍 × 19 歩）');
+  ok(run('sho', { method: 'verlet', h: 1, tEnd: 3000, init: [0, 1] }).status === 'unstable', 'M7 F3 速度ベルレ ωh = 2 ちょうど：振幅が歩数に比例して増えるので不安定（初版は stable と判定）');
+  const f9 = stabilityCheck(modelById.sho, defaults(modelById.sho), { method: 'verlet', h: 1.1, tEnd: 7.700001 });
+  ok(['amplifies'].includes(f9.verdict) && f9.growth < 1e3, `M7 F9 最後の端数の刻みを入れて数える（h = 1.1・tEnd = 7.700001：予測 ${f9.growth.toPrecision(4)}、初版は 1208 で不安定）`);
+  const hb = run('sho', { method: 'heun', h: 0.5, tEnd: 200 });
+  ok(hb.status === 'unstable' && !hb.sol && /物理の発散ではありません/.test(hb.message), 'M7 ホイン h = 0.5・200 s：結果を出さず数値的に不安定と表示');
+  ok(warnOf(run('coupled', { method: 'euler', h: 0.02 })), 'M7 連成振動・オイラー：警告');
+  const pend = run('pendulum', { method: 'verlet', h: 0.65, init: [0.1, 0] });
+  ok(pend.status === 'unstable' && /小振幅で線形化/.test(pend.message) && /倍率は出しません/.test(pend.message) && !/約 [0-9.e+]+ 倍/.test(pend.message), 'M7 F8 振り子：線形化の目安と明記し、倍率を出さない');
+  // 自作の式（F2）
+  const lin = customModel({ accel: '-k x', params: 'k = 4 [1/s^2]' });
+  const rl = runModel(lin, { params: { k: 4 }, init: [1, 0], tEnd: 100, method: 'euler', h: 0.05, rtol: 1e-6 });
+  ok(rl.status === 'unstable' && rl.stability.linear, 'M7 F2 線形の自作の式 −kx・オイラー：判定して結果を出さない（初版は警告 0 件で振幅 1.95×10⁴）');
+  const nl = customModel({ accel: '-sin(x)', params: '', dimensionless: true });
+  ok(runModel(nl, { params: {}, init: [1, 0], tEnd: 10, method: 'euler', h: 0.05, rtol: 1e-6 }).notes.some(n => /事前の安定の判定はしていません/.test(n)), 'M7 F2 非線形の自作の式：事前の判定をしないことを明示');
+  ok(runModel(customModel({ accel: 'x', params: '', dimensionless: true }), { params: {}, init: [1, 0], tEnd: 3, method: 'euler', h: 0.05, rtol: 1e-6 }).notes.some(n => /物理で値が増えうる/.test(n)), 'M7 F2 復元力が逆向きの式（物理で増える）：数値の増幅を区別しないと明示');
+  // 駆動のある系（F5・F6）
+  const dres = run('driven', { params: { b: 0, 'Ω': 2 }, method: 'euler', h: 0.005 });
+  ok(/自由振動（過渡）の成分が/.test(warnOf(dres).msg) && /抵抗なしの共鳴で振幅が時間に比例して増えるのは物理の現象/.test(warnOf(dres).msg), 'M7 F5 共鳴：数値の増幅は自由振動の成分についてと書き、共鳴の増加は物理の現象と並べて書く');
+  ok(run('driven', { method: 'euler', h: 0.05 }).warnings.some(w => w.kind === 'damping-deficit'), 'M7 F6 強制振動の既定値・オイラー：物理では減る過渡成分が残る「減衰の不足」を警告');
+  ok(!run('driven', { method: 'rk4', h: 0.05 }).warnings.some(w => w.kind === 'damping-deficit'), 'M7 F6 RK4 では減衰の不足を警告しない');
+  // 符号の反転（F7）
+  ok(run('drag-linear', { params: { m: 0.1, b: 10 }, method: 'euler', h: 0.019 }).warnings.some(w => w.kind === 'sign-flip') && !run('drag-linear', { params: { m: 0.1, b: 10 }, method: 'rk4', h: 0.019 }).warnings.some(w => w.kind === 'sign-flip'), 'M7 F7 線形抵抗 βh = 1.9・オイラー：速度の符号の反転を警告（RK4 では出ない）');
+  // 勧めの文（F11）
+  const v15 = run('sho', { method: 'verlet', h: 1.5 });
+  ok(!/増幅しない手法：[^。]*速度ベルレ/.test(v15.message) && /どの固定刻みの手法も/.test(v15.message), 'M7 F11 速度ベルレ ωh = 3：同じ手法や不安定な手法を勧めない');
+  ok(/どの固定刻みの手法も/.test(run('coupled', { params: { k_c: 50 }, method: 'rk4', h: 0.4 }).message), 'M7 F11 連成振動 k_c = 50・RK4 h = 0.4：RK4 を勧めない');
+  // 文の正確さ（F12）
+  const d0 = run('damped', { params: { b: 0 }, method: 'euler', h: 0.05 }).warnings.find(w => w.kind === 'energy-up');
+  ok(d0 && /抵抗が 0 なので保存されるはず/.test(d0.msg), 'M7 F12 b = 0 では「抵抗で減るはず」と書かない');
+  // 減衰のある系
+  const d1 = run('damped', { params: { b: 0.01 }, method: 'euler', h: 0.05 });
+  ok(warnOf(d1) && d1.warnings.some(w => w.kind === 'energy-up'), 'M7 減衰振動 b = 0.01・オイラー：事前の警告と、エネルギーが増えた警告（v0.14.1 では何も出なかった）');
+  const stiff = run('damped', { params: { b: 20, m: 0.1 }, method: 'rk4', h: 0.05 });
+  ok(stiff.status === 'unstable' && /安定な範囲を超えて/.test(stiff.message) && /物理の発散ではありません/.test(stiff.message), 'M7 硬い過減衰（監査の再現入力）：事前に不安定と判定');
+  // 固有値の無いモデル
+  for (const id of ['kepler', 'drag-quadratic']) {
+    const r = run(id, { method: 'euler', h: 0.001 });
+    ok(r.stability.verdict === 'none' && r.notes.some(n => /事前の安定の判定はしていません/.test(n)), `M7 ${id}：事前の判定をしないことを明示`);
+  }
+  ok(run('sho', { method: 'rk4', h: 0.001, tEnd: 1000 }).status === 'limit', 'M7 刻みの数が上限を超える入力は、判定の計算をせず上限として返す');
 }
 
 console.log(`phys_regress.test: ${pass} 件 OK${fail ? `、${fail} 件失敗` : ''}`);

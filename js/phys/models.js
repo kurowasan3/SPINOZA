@@ -294,19 +294,33 @@ function groundStart(y) {
 }
 // 止める条件（イベント）：g が正から 0 以下に変わったところで止める。その先は同じ運動方程式の延長として扱わない
 const GROUND = { kind: 'ground', label: '地面（y = 0）に着いた', g: (t, y) => y[1], startMsg: '初期位置が地面より下です' };
-// 線形化した系の固有値の大きさ |λ|（固定刻みの安定の目安 |λ|h に使う。M7）。非線形の系は小振幅の線形化
+// 線形化した系の固有値 λ = re + i·im（複素共役の組は 1 つだけ。im ≥ 0）。固定刻みの安定の判定に使う（M7、v0.14.2）。
+// 大きさ |λ| ではなく複素数のまま持つ：振動の固有値は純虚数で、オイラー法・ホイン法は刻み幅によらず振幅が増えるため。
+// 非線形の系は平衡点のまわりで線形化した値（振り子は小振幅、eigNote に明記）。2 次の抵抗・ケプラー問題は状態で変わるので持たない。
+function dampedEigs(p) {
+  const g = p.b / (2 * p.m), w0 = Math.sqrt(p.k / p.m);
+  if (g < w0) return [[-g, Math.sqrt(w0 * w0 - g * g)]];
+  const s = Math.sqrt(g * g - w0 * w0);
+  return [[-g + s, 0], [-g - s, 0]];
+}
 const EIG = {
-  sho: (p) => Math.sqrt(p.k / p.m),
-  damped: (p) => { const g = p.b / (2 * p.m), w0 = Math.sqrt(p.k / p.m); return g > w0 ? g + Math.sqrt(g * g - w0 * w0) : w0; },
-  pendulum: (p) => Math.sqrt(p.g / p.L),
-  coupled: (p) => Math.sqrt((p.k + 2 * p.k_c) / p.m),
-  'drag-linear': (p) => p.b / p.m,
+  sho: (p) => [[0, Math.sqrt(p.k / p.m)]],
+  damped: dampedEigs,
+  driven: dampedEigs,
+  pendulum: (p) => [[0, Math.sqrt(p.g / p.L)]],
+  coupled: (p) => [[0, Math.sqrt(p.k / p.m)], [0, Math.sqrt((p.k + 2 * p.k_c) / p.m)]],
+  'drag-linear': (p) => [[-p.b / p.m, 0]],
 };
-EIG.driven = EIG.damped;
+const EIG_NOTE = { pendulum: '判定は小振幅で線形化した系によるもので、振れ角が大きいと実際の振動はこれより遅い', driven: '判定は駆動力を除いた同次方程式（自由振動）によるもの' };
 for (const m of MODELS) {
   const c = CHECKS[m.id];
   m.check = (p, y) => (c ? c(p, y) : []).filter(Boolean);
-  m.eig = EIG[m.id] || null;
+  m.eigs = EIG[m.id] || null;
+  // 状態について線形（右辺が y の 1 次式＋時刻だけの項）のモデル。1 歩の行列で安定を判定できる
+  m.linear = ['sho', 'damped', 'driven', 'coupled', 'drag-linear'].includes(m.id);
+  // 線形化して判定する非線形のモデル（平衡点 = 原点のまわり）。倍率は出さない
+  m.linearizeAt = m.id === 'pendulum' ? [0, 0] : null;
+  m.eigNote = EIG_NOTE[m.id] || null;
   if (m.ground != null) { m.event = GROUND; m.eventFor = () => GROUND; }
 }
 // ケプラー問題：太陽の半径を「衝突とみなす距離」として、そこに達したら止める（C3）
