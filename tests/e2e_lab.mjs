@@ -97,6 +97,25 @@ try {
     await c2.close();
   }
 
+  // ---- v0.14.2：固定刻みの安定（複素固有値）の画面
+  {
+    const { ctx: c3, page: q } = await openPage(browser, { viewport: { width: 390, height: 844 } });
+    await q.goto(srv.url + '#lab=sho?method=euler'); await wait(q, 1300);
+    const s1 = await text(q, '#lsum');
+    ok(/刻みを小さくすると増え方は小さくなりますが、0 にはなりません/.test(s1) && /物理の現象ではありません/.test(s1), 'M7 画面：単振動・オイラーで事前に警告（|λ|h = 0.1 でも）');
+    await q.goto(srv.url + '#lab=sho?method=heun&h=0.5&t=200'); await wait(q, 1300);
+    const s2 = await text(q, '#lsum');
+    ok(await q.locator('#lsum [data-status=unstable]').count() === 1 && (s2.match(/数値的な不安定です/g) || []).length === 1, 'M7 画面：増幅が大きいと結果を出さず、説明は 1 回だけ');
+    await q.goto(srv.url + '#lab=sho?method=rk4'); await wait(q, 1300);
+    ok(!/安定な範囲|増え方は小さく|歪みます/.test(await text(q, '#lsum')), 'M7 画面：RK4 の通常の刻みでは警告なし');
+    await q.goto(srv.url + '#lab=sho?method=verlet&h=0.95'); await wait(q, 1300);
+    ok(/増え続けはしません/.test(await text(q, '#lsum')) && !/数値的な不安定です/.test(await text(q, '#lsum')), 'M7 画面：速度ベルレ ωh = 1.9 は有界な歪みとして表示');
+    await q.goto(srv.url + '#lab=kepler?method=euler&h=0.001'); await wait(q, 1500);
+    ok(/安定の判定：/.test(await text(q, '#lsum')) && /事前の安定の判定はしていません/.test(await text(q, '#lsum')), 'M7 画面：事前の判定をしないモデルではそう表示');
+    ok(q.errors.length === 0, 'v0.14.2 の画面：ページのエラーなし');
+    await c3.close();
+  }
+
   // ---- URL の条件・ダーク・PC 幅（2 列）
   const b = await openPage(browser, { viewport: { width: 1280, height: 900 }, scheme: 'dark' });
   await b.page.goto(srv.url + '#lab=kepler?v_y0=6.283185307179586'); await wait(b.page, 1500);

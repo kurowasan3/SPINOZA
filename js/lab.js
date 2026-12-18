@@ -204,7 +204,7 @@ export function renderLab(view, ctx, arg = '') {
 
   function drawSummary() {
     const box = $('#lsum');
-    const warns = (R.warnings || []).map(w => `<p class="lab-warn" role="status">${esc(w.msg)}</p>`).join('');
+    const warns = (R.warnings || []).filter(w => w.msg !== R.message).map(w => `<p class="lab-warn" role="status">${esc(w.msg)}</p>`).join('');
     if (!okRun()) {
       const head = { invalid: '計算しません：入力が有効範囲の外です', blocked: '計算しません：単位が読めません', unstable: '数値的に不安定：物理の発散ではありません',
         blowup: '計算できませんでした：解の発散・特異点の可能性', tolerance: '計算できませんでした：許容誤差を満たせません', limit: '計算できませんでした：計算の上限に達しました' }[R.status] || '計算できませんでした';
@@ -237,6 +237,7 @@ export function renderLab(view, ctx, arg = '') {
         ${evErr}
       </dl>
       ${A ? `<p class="muted">${esc(A.note)}</p>` : `<p class="muted">解析解：${esc(M.noAnalytic || 'なし')}</p>`}
+      ${(R.notes || []).map(n => `<p class="muted">安定の判定：${esc(n)}</p>`).join('')}
       <p class="muted">数値解・図は、上の仮定と数値法のもとでの結果です（厳密な物理的事実ではありません）。この画面の計算は独立監査（AI）で見つかった不具合を v0.14.1 で直したもので、人の物理の確認はまだです。</p>`;
   }
 
