@@ -3,71 +3,293 @@
  "problemId": "PM-03-002",
  "version": 1,
  "title": "強制振動の定常解と共振",
- "review": { "status": "ai-draft", "author": "AI（Claude）", "human": null },
+ "review": {
+  "status": "ai-draft",
+  "author": "AI（Claude）",
+  "human": null
+ },
  "blocks": [
-  { "type": "section", "id": "situation", "title": "状況をつかむ" },
-  { "type": "paragraph", "id": "s1", "text": "抵抗のあるばね振り子を、外から $F\\cos\\omega t$ の力で周期的に押し続けます。押し始めの揺れ（自由振動）は抵抗で $e^{-\\gamma t}$ のように消えていき、十分時間がたつと、外力と同じ角振動数 $\\omega$ で揺れ続ける状態（定常状態）だけが残ります。この問題は、その定常状態の振幅が外力の角振動数 $\\omega$ によってどう変わるか（共鳴曲線）を調べます。" },
-  { "type": "paragraph", "id": "s2", "text": "既知：$m$、$F$、$\\gamma$（減衰率）、$\\omega_0$（抵抗が無いときの固有角振動数）。求めるもの：(1) 定常振幅 $|X|$ を $\\omega$ の関数として、(2) $|X|$ が最大になる $\\omega$、(3) その最大値。条件 $0<\\gamma<\\omega_0/\\sqrt2$ は「抵抗が小さい」ことを表し、(2) で意味を持ちます。" },
-  { "type": "prerequisite", "id": "pre", "items": [
-   { "text": "複素数の絶対値 $|a+ib|=\\sqrt{a^2+b^2}$ と、$\\mathrm{Re}$（実部）" },
-   { "text": "$\\cos\\omega t=\\mathrm{Re}\\,e^{i\\omega t}$（オイラーの公式）" },
-   { "text": "関数の最大・最小は、微分が 0 になる点を調べる" }
-  ] },
-  { "type": "why", "id": "why-complex", "q": "なぜ複素数 $x=\\mathrm{Re}(Xe^{i\\omega t})$ とおくのですか？", "a": "$e^{i\\omega t}$ は微分すると $i\\omega e^{i\\omega t}$ になり、形が変わりません。だから微分が「$i\\omega$ を掛ける」に置き換わり、微分方程式が $X$ の 1 次方程式になります。$\\cos$ と $\\sin$ のまま代入すると、両方の係数を比べる連立方程式になって手間がかかります。方程式が線形で係数が実数なので、複素数の解の実部が、もとの（実数の）方程式の解になります。" },
-
-  { "type": "section", "id": "p1", "part": 1, "title": "定常解の振幅" },
-  { "type": "derivation", "id": "c1", "title": "定常振幅の式を導く", "steps": [
-   { "tex": "\\ddot z+2\\gamma\\dot z+\\omega_0^2z=\\frac{F}{m}e^{i\\omega t}", "reason": "右辺の $\\cos\\omega t$ を $e^{i\\omega t}$ に置き換えた複素数の方程式。この解 $z$ の実部が求める $x$。" },
-   { "tex": "z=Xe^{i\\omega t}\\ \\Rightarrow\\ \\dot z=i\\omega z,\\quad \\ddot z=-\\omega^2z", "reason": "定常解は外力と同じ角振動数で振動するので、この形を仮定する。微分は $i\\omega$ を掛けることになる。" },
-   { "tex": "(-\\omega^2+2i\\gamma\\omega+\\omega_0^2)\\,X=\\frac{F}{m}", "reason": "代入して共通の $e^{i\\omega t}$ で割った。微分方程式が $X$ の 1 次方程式になった。" },
-   { "tex": "X=\\frac{F/m}{(\\omega_0^2-\\omega^2)+2i\\gamma\\omega}", "reason": "$X$ について解いた。分母は実部 $\\omega_0^2-\\omega^2$、虚部 $2\\gamma\\omega$ の複素数。" },
-   { "tex": "|X|=\\frac{F/m}{\\sqrt{(\\omega_0^2-\\omega^2)^2+4\\gamma^2\\omega^2}}", "reason": "商の絶対値は絶対値の商。分母の絶対値は $\\sqrt{(\\text{実部})^2+(\\text{虚部})^2}$。" }
-  ], "result": "$|X|=\\dfrac{F/m}{\\sqrt{(\\omega_0^2-\\omega^2)^2+4\\gamma^2\\omega^2}}$" },
-  { "type": "check", "id": "k-dim", "kind": "dimension", "text": "$F/m$ は加速度（m/s²）、分母の $\\sqrt{\\cdots}$ は（角振動数）²（1/s²）なので、$|X|$ は m（長さ）になり、振幅として正しい次元です。" },
-  { "type": "check", "id": "k-lim", "kind": "limit", "text": "$\\omega\\to0$（ゆっくり押す）では $|X|\\to F/(m\\omega_0^2)=F/k$ で、ばねを力 $F$ で静かに押したときの伸びに一致します。$\\omega\\to\\infty$（速く揺する）では $|X|\\approx F/(m\\omega^2)\\to0$ で、重さのために物体がついてこられません。" },
-
-  { "type": "section", "id": "p2", "part": 2, "title": "振幅が最大になる角振動数" },
-  { "type": "why", "id": "why-u", "q": "なぜ分母の 2 乗の中身を $u=\\omega^2$ の関数として最小にするのですか？", "a": "$|X|$ が最大 ⇔ 分母が最小 ⇔ 分母の 2 乗 $D=(\\omega_0^2-\\omega^2)^2+4\\gamma^2\\omega^2$ が最小（どれも正なので大小が保たれる）。$D$ は $\\omega^2$ だけで書けるので、$u=\\omega^2$ とおくと $u$ の 2 次関数になり、微分が簡単です。" },
-  { "type": "calculation", "id": "c2", "steps": [
-   { "tex": "D(u)=(\\omega_0^2-u)^2+4\\gamma^2u,\\qquad u=\\omega^2>0", "reason": "分母の 2 乗を $u$ で書いた。" },
-   { "tex": "\\frac{dD}{du}=-2(\\omega_0^2-u)+4\\gamma^2=0", "reason": "最小の点では微分が 0。$D$ は $u$ の下に凸な 2 次関数（$u^2$ の係数が正）なので、この点は最小。" },
-   { "tex": "u=\\omega_0^2-2\\gamma^2", "reason": "$u$ について解いた。" },
-   { "tex": "\\omega_r=\\sqrt{\\omega_0^2-2\\gamma^2}", "reason": "$u=\\omega^2>0$ が必要で、それは $\\gamma<\\omega_0/\\sqrt2$ のとき。問題の条件はこのためにある。" }
-  ], "result": "$\\omega_r=\\sqrt{\\omega_0^2-2\\gamma^2}$" },
-  { "type": "why", "id": "why-cond", "q": "$\\gamma\\ge\\omega_0/\\sqrt2$ だとどうなりますか？", "a": "$\\omega_0^2-2\\gamma^2\\le0$ となり、$u>0$ の範囲で $dD/du>0$ が続くので、$D$ は $\\omega$ とともに増え続けます。振幅は $\\omega=0$ で最大で、山（共振のピーク）が現れません。" },
-
-  { "type": "section", "id": "p3", "part": 3, "title": "最大振幅" },
-  { "type": "calculation", "id": "c3", "steps": [
-   { "tex": "D(u_r)=(2\\gamma^2)^2+4\\gamma^2(\\omega_0^2-2\\gamma^2)", "reason": "$\\omega_0^2-u_r=2\\gamma^2$ を代入。" },
-   { "tex": "=4\\gamma^4+4\\gamma^2\\omega_0^2-8\\gamma^4=4\\gamma^2(\\omega_0^2-\\gamma^2)", "reason": "展開して $\\gamma^4$ の項をまとめ、$4\\gamma^2$ でくくった。" },
-   { "tex": "|X|_{\\max}=\\frac{F/m}{\\sqrt{4\\gamma^2(\\omega_0^2-\\gamma^2)}}=\\frac{F}{2m\\gamma\\sqrt{\\omega_0^2-\\gamma^2}}", "reason": "$|X|=(F/m)/\\sqrt D$ に代入。$\\gamma>0$ なので $\\sqrt{4\\gamma^2}=2\\gamma$。" }
-  ], "result": "$|X|_{\\max}=\\dfrac{F}{2m\\gamma\\sqrt{\\omega_0^2-\\gamma^2}}$" },
-  { "type": "graph", "id": "g-res", "alt": "共鳴曲線。横軸は外力の角振動数 ω（ω0 = 1）、縦軸は定常振幅（F/m = 1）。減衰率 γ = 0.1、0.2、0.4 の 3 本で、γ が小さいほど山が高く鋭く、山の位置が ω0 に近い。",
-   "xAxis": { "label": "ω（ω₀ = 1 の単位）", "min": 0, "max": 2 }, "yAxis": { "label": "定常振幅 |X|（F/m = 1 の単位）", "min": 0, "max": 5.5 },
-   "series": [
-    { "name": "γ = 0.1", "fn": "1/sqrt((1-x^2)^2+4 g^2 x^2)", "params": { "g": 0.1 }, "x": [0, 2], "n": 800 },
-    { "name": "γ = 0.2", "fn": "1/sqrt((1-x^2)^2+4 g^2 x^2)", "params": { "g": 0.2 }, "x": [0, 2], "n": 800 },
-    { "name": "γ = 0.4", "fn": "1/sqrt((1-x^2)^2+4 g^2 x^2)", "params": { "g": 0.4 }, "x": [0, 2], "n": 800 }
+  {
+   "type": "section",
+   "id": "situation",
+   "title": "状況をつかむ"
+  },
+  {
+   "type": "paragraph",
+   "id": "s1",
+   "text": "抵抗のあるばね振り子を、外から $F\\cos\\omega t$ の力で周期的に押し続けます。押し始めの揺れ（自由振動）は抵抗で $e^{-\\gamma t}$ のように消えていき、十分時間がたつと、外力と同じ角振動数 $\\omega$ で揺れ続ける状態（定常状態）だけが残ります。この問題は、その定常状態の振幅が外力の角振動数 $\\omega$ によってどう変わるか（共鳴曲線）を調べます。"
+  },
+  {
+   "type": "paragraph",
+   "id": "s2",
+   "text": "既知：$m$、$F$、$\\gamma$（減衰率）、$\\omega_0$（抵抗が無いときの固有角振動数）。求めるもの：(1) 定常振幅 $|X|$ を $\\omega$ の関数として、(2) $|X|$ が最大になる $\\omega$、(3) その最大値。条件 $0<\\gamma<\\omega_0/\\sqrt2$ は「抵抗が小さい」ことを表し、(2) で意味を持ちます。"
+  },
+  {
+   "type": "prerequisite",
+   "id": "pre",
+   "items": [
+    {
+     "text": "複素数の絶対値 $|a+ib|=\\sqrt{a^2+b^2}$ と、$\\mathrm{Re}$（実部）"
+    },
+    {
+     "text": "$\\cos\\omega t=\\mathrm{Re}\\,e^{i\\omega t}$（オイラーの公式）"
+    },
+    {
+     "text": "関数の最大・最小は、微分が 0 になる点を調べる"
+    }
+   ]
+  },
+  {
+   "type": "why",
+   "id": "why-complex",
+   "q": "なぜ複素数 $x=\\mathrm{Re}(Xe^{i\\omega t})$ とおくのですか？",
+   "a": "$e^{i\\omega t}$ は微分すると $i\\omega e^{i\\omega t}$ になり、形が変わりません。だから微分が「$i\\omega$ を掛ける」に置き換わり、微分方程式が $X$ の 1 次方程式になります。$\\cos$ と $\\sin$ のまま代入すると、両方の係数を比べる連立方程式になって手間がかかります。方程式が線形で係数が実数なので、複素数の解の実部が、もとの（実数の）方程式の解になります。"
+  },
+  {
+   "type": "section",
+   "id": "p1",
+   "part": 1,
+   "title": "定常解の振幅"
+  },
+  {
+   "type": "derivation",
+   "id": "c1",
+   "title": "定常振幅の式を導く",
+   "steps": [
+    {
+     "tex": "\\ddot z+2\\gamma\\dot z+\\omega_0^2z=\\frac{F}{m}e^{i\\omega t}",
+     "reason": "右辺の $\\cos\\omega t$ を $e^{i\\omega t}$ に置き換えた複素数の方程式。この解 $z$ の実部が求める $x$。"
+    },
+    {
+     "tex": "z=Xe^{i\\omega t}\\ \\Rightarrow\\ \\dot z=i\\omega z,\\quad \\ddot z=-\\omega^2z",
+     "reason": "定常解は外力と同じ角振動数で振動するので、この形を仮定する。微分は $i\\omega$ を掛けることになる。"
+    },
+    {
+     "tex": "(-\\omega^2+2i\\gamma\\omega+\\omega_0^2)\\,X=\\frac{F}{m}",
+     "reason": "代入して共通の $e^{i\\omega t}$ で割った。微分方程式が $X$ の 1 次方程式になった。"
+    },
+    {
+     "tex": "X=\\frac{F/m}{(\\omega_0^2-\\omega^2)+2i\\gamma\\omega}",
+     "reason": "$X$ について解いた。分母は実部 $\\omega_0^2-\\omega^2$、虚部 $2\\gamma\\omega$ の複素数。"
+    },
+    {
+     "tex": "|X|=\\frac{F/m}{\\sqrt{(\\omega_0^2-\\omega^2)^2+4\\gamma^2\\omega^2}}",
+     "reason": "商の絶対値は絶対値の商。分母の絶対値は $\\sqrt{(\\text{実部})^2+(\\text{虚部})^2}$。"
+    }
    ],
-   "marks": [{ "x": 1, "label": "ω₀" }],
-   "caption": "山の位置 $\\omega_r=\\sqrt{1-2\\gamma^2}$ は $\\omega_0=1$ より少し左にずれ、$\\gamma$ が大きいほど低く・広く・左になる。" },
-  { "type": "table", "id": "t-res", "caption": "$\\omega_0=1$、$F/m=1$ のときの値（式から計算）",
-   "columns": ["減衰率 $\\gamma$", "$\\omega_r=\\sqrt{1-2\\gamma^2}$", "$|X|_{\\max}=1/(2\\gamma\\sqrt{1-\\gamma^2})$"],
-   "rows": [["0.1", "0.98995", "5.0252"], ["0.2", "0.95917", "2.5516"], ["0.4", "0.82462", "1.3639"]] },
-  { "type": "check", "id": "k-sp", "kind": "special-case", "text": "$\\gamma\\to0$ では $\\omega_r\\to\\omega_0$、$|X|_{\\max}\\to\\infty$。抵抗が無いと、固有角振動数で押し続けたとき振幅が限りなく大きくなる（共鳴）ことと一致します。" },
-  { "type": "pitfall", "id": "pf1", "text": "振幅が最大になる角振動数を $\\omega_0$ や、減衰振動の角振動数 $\\sqrt{\\omega_0^2-\\gamma^2}$ と取り違えやすい。3 つは別のもので、$\\gamma>0$ では大小が決まっています。",
+   "result": "$|X|=\\dfrac{F/m}{\\sqrt{(\\omega_0^2-\\omega^2)^2+4\\gamma^2\\omega^2}}$"
+  },
+  {
+   "type": "check",
+   "id": "k-dim",
+   "kind": "dimension",
+   "text": "$F/m$ は加速度（m/s²）、分母の $\\sqrt{\\cdots}$ は（角振動数）²（1/s²）なので、$|X|$ は m（長さ）になり、振幅として正しい次元です。"
+  },
+  {
+   "type": "check",
+   "id": "k-lim",
+   "kind": "limit",
+   "text": "$\\omega\\to0$（ゆっくり押す）では $|X|\\to F/(m\\omega_0^2)=F/k$ で、ばねを力 $F$ で静かに押したときの伸びに一致します。$\\omega\\to\\infty$（速く揺する）では $|X|\\approx F/(m\\omega^2)\\to0$ で、重さのために物体がついてこられません。"
+  },
+  {
+   "type": "section",
+   "id": "p2",
+   "part": 2,
+   "title": "振幅が最大になる角振動数"
+  },
+  {
+   "type": "why",
+   "id": "why-u",
+   "q": "なぜ分母の 2 乗の中身を $u=\\omega^2$ の関数として最小にするのですか？",
+   "a": "$|X|$ が最大 ⇔ 分母が最小 ⇔ 分母の 2 乗 $D=(\\omega_0^2-\\omega^2)^2+4\\gamma^2\\omega^2$ が最小（どれも正なので大小が保たれる）。$D$ は $\\omega^2$ だけで書けるので、$u=\\omega^2$ とおくと $u$ の 2 次関数になり、微分が簡単です。"
+  },
+  {
+   "type": "calculation",
+   "id": "c2",
+   "steps": [
+    {
+     "tex": "\\begin{aligned}D(u)&=(\\omega_0^2-u)^2+4\\gamma^2u\\\\ u&=\\omega^2>0\\end{aligned}",
+     "reason": "分母の 2 乗を $u$ で書いた。"
+    },
+    {
+     "tex": "\\frac{dD}{du}=-2(\\omega_0^2-u)+4\\gamma^2=0",
+     "reason": "最小の点では微分が 0。$D$ は $u$ の下に凸な 2 次関数（$u^2$ の係数が正）なので、この点は最小。"
+    },
+    {
+     "tex": "u=\\omega_0^2-2\\gamma^2",
+     "reason": "$u$ について解いた。"
+    },
+    {
+     "tex": "\\omega_r=\\sqrt{\\omega_0^2-2\\gamma^2}",
+     "reason": "$u=\\omega^2>0$ が必要で、それは $\\gamma<\\omega_0/\\sqrt2$ のとき。問題の条件はこのためにある。"
+    }
+   ],
+   "result": "$\\omega_r=\\sqrt{\\omega_0^2-2\\gamma^2}$"
+  },
+  {
+   "type": "why",
+   "id": "why-cond",
+   "q": "$\\gamma\\ge\\omega_0/\\sqrt2$ だとどうなりますか？",
+   "a": "$\\omega_0^2-2\\gamma^2\\le0$ となり、$u>0$ の範囲で $dD/du>0$ が続くので、$D$ は $\\omega$ とともに増え続けます。振幅は $\\omega=0$ で最大で、山（共振のピーク）が現れません。"
+  },
+  {
+   "type": "section",
+   "id": "p3",
+   "part": 3,
+   "title": "最大振幅"
+  },
+  {
+   "type": "calculation",
+   "id": "c3",
+   "steps": [
+    {
+     "tex": "D(u_r)=(2\\gamma^2)^2+4\\gamma^2(\\omega_0^2-2\\gamma^2)",
+     "reason": "$\\omega_0^2-u_r=2\\gamma^2$ を代入。"
+    },
+    {
+     "tex": "=4\\gamma^4+4\\gamma^2\\omega_0^2-8\\gamma^4=4\\gamma^2(\\omega_0^2-\\gamma^2)",
+     "reason": "展開して $\\gamma^4$ の項をまとめ、$4\\gamma^2$ でくくった。"
+    },
+    {
+     "tex": "\\begin{aligned}|X|_{\\max}&=\\frac{F/m}{\\sqrt{4\\gamma^2(\\omega_0^2-\\gamma^2)}}\\\\ &=\\frac{F}{2m\\gamma\\sqrt{\\omega_0^2-\\gamma^2}}\\end{aligned}",
+     "reason": "$|X|=(F/m)/\\sqrt D$ に代入。$\\gamma>0$ なので $\\sqrt{4\\gamma^2}=2\\gamma$。"
+    }
+   ],
+   "result": "$|X|_{\\max}=\\dfrac{F}{2m\\gamma\\sqrt{\\omega_0^2-\\gamma^2}}$"
+  },
+  {
+   "type": "graph",
+   "id": "g-res",
+   "alt": "共鳴曲線。横軸は外力の角振動数 ω（ω0 = 1）、縦軸は定常振幅（F/m = 1）。減衰率 γ = 0.1、0.2、0.4 の 3 本で、γ が小さいほど山が高く鋭く、山の位置が ω0 に近い。",
+   "xAxis": {
+    "label": "ω（ω₀ = 1 の単位）",
+    "min": 0,
+    "max": 2
+   },
+   "yAxis": {
+    "label": "定常振幅 |X|（F/m = 1 の単位）",
+    "min": 0,
+    "max": 5.5
+   },
+   "series": [
+    {
+     "name": "γ = 0.1",
+     "fn": "1/sqrt((1-x^2)^2+4 g^2 x^2)",
+     "params": {
+      "g": 0.1
+     },
+     "x": [
+      0,
+      2
+     ],
+     "n": 800
+    },
+    {
+     "name": "γ = 0.2",
+     "fn": "1/sqrt((1-x^2)^2+4 g^2 x^2)",
+     "params": {
+      "g": 0.2
+     },
+     "x": [
+      0,
+      2
+     ],
+     "n": 800
+    },
+    {
+     "name": "γ = 0.4",
+     "fn": "1/sqrt((1-x^2)^2+4 g^2 x^2)",
+     "params": {
+      "g": 0.4
+     },
+     "x": [
+      0,
+      2
+     ],
+     "n": 800
+    }
+   ],
+   "marks": [
+    {
+     "x": 1,
+     "label": "ω₀"
+    }
+   ],
+   "caption": "山の位置 $\\omega_r=\\sqrt{1-2\\gamma^2}$ は $\\omega_0=1$ より少し左にずれ、$\\gamma$ が大きいほど低く・広く・左になる。"
+  },
+  {
+   "type": "table",
+   "id": "t-res",
+   "caption": "$\\omega_0=1$、$F/m=1$ のときの値（式から計算）",
+   "columns": [
+    "減衰率 $\\gamma$",
+    "$\\omega_r=\\sqrt{1-2\\gamma^2}$",
+    "$|X|_{\\max}=1/(2\\gamma\\sqrt{1-\\gamma^2})$"
+   ],
+   "rows": [
+    [
+     "0.1",
+     "0.98995",
+     "5.0252"
+    ],
+    [
+     "0.2",
+     "0.95917",
+     "2.5516"
+    ],
+    [
+     "0.4",
+     "0.82462",
+     "1.3639"
+    ]
+   ]
+  },
+  {
+   "type": "check",
+   "id": "k-sp",
+   "kind": "special-case",
+   "text": "$\\gamma\\to0$ では $\\omega_r\\to\\omega_0$、$|X|_{\\max}\\to\\infty$。抵抗が無いと、固有角振動数で押し続けたとき振幅が限りなく大きくなる（共鳴）ことと一致します。"
+  },
+  {
+   "type": "pitfall",
+   "id": "pf1",
+   "text": "振幅が最大になる角振動数を $\\omega_0$ や、減衰振動の角振動数 $\\sqrt{\\omega_0^2-\\gamma^2}$ と取り違えやすい。3 つは別のもので、$\\gamma>0$ では大小が決まっています。",
    "wrong": "$\\omega_r=\\omega_0$（抵抗があっても山はちょうど $\\omega_0$）",
-   "right": "$\\sqrt{\\omega_0^2-2\\gamma^2}<\\sqrt{\\omega_0^2-\\gamma^2}<\\omega_0$。$\\omega_0$ で最大になるのは振幅ではなく速度の振幅（外力がする仕事率の最大）。" },
-  { "type": "simulation", "id": "sim", "model": "driven", "params": { "m": 1, "k": 1, "b": 0.4, "F_0": 1, "Ω": 0.959 }, "init": { "x0": 0, "v0": 0 }, "tEnd": 80, "method": "rk4", "h": 0.02,
-   "text": "ワークベンチの強制振動で $m=1$、$k=1$（$\\omega_0=1$）、$b=2m\\gamma=0.4$（$\\gamma=0.2$）、$F_0=1$、$\\Omega=\\omega_r\\approx0.959$ にしています。押し始めの揺れが消えたあとの振幅が理論値 $2.55$ に近づくこと、理論値の欄の共鳴曲線、$\\Omega$ を変えたときの振幅の変化を確かめてください。" },
-  { "type": "summary", "id": "sum", "points": [
-   "定常解は外力と同じ角振動数で振動する。複素数で書くと微分が $i\\omega$ になり、代数で解ける。",
-   "振幅 $|X|=(F/m)/\\sqrt{(\\omega_0^2-\\omega^2)^2+4\\gamma^2\\omega^2}$。最大は $\\omega_r=\\sqrt{\\omega_0^2-2\\gamma^2}$ で、$|X|_{\\max}=F/(2m\\gamma\\sqrt{\\omega_0^2-\\gamma^2})$。",
-   "抵抗が小さいほど山は高く鋭く、$\\omega_0$ に近い。"
-  ], "criteria": [
-   "外力が $\\cos\\omega t$ や $\\sin\\omega t$ で、方程式が線形なら、複素数 $Xe^{i\\omega t}$ で定常解を求める。",
-   "根号の中の最小を問われたら、2 乗の中身を扱いやすい変数（ここでは $\\omega^2$）の関数にしてから微分する。",
-   "答えを出したら $\\omega\\to0$（静的な伸び）と $\\gamma\\to0$（抵抗なしの共鳴）の極限で確かめる。"
-  ] }
+   "right": "$\\sqrt{\\omega_0^2-2\\gamma^2}<\\sqrt{\\omega_0^2-\\gamma^2}<\\omega_0$。$\\omega_0$ で最大になるのは振幅ではなく速度の振幅（外力がする仕事率の最大）。"
+  },
+  {
+   "type": "simulation",
+   "id": "sim",
+   "model": "driven",
+   "params": {
+    "m": 1,
+    "k": 1,
+    "b": 0.4,
+    "F_0": 1,
+    "Ω": 0.959
+   },
+   "init": {
+    "x0": 0,
+    "v0": 0
+   },
+   "tEnd": 80,
+   "method": "rk4",
+   "h": 0.02,
+   "text": "ワークベンチの強制振動で $m=1$、$k=1$（$\\omega_0=1$）、$b=2m\\gamma=0.4$（$\\gamma=0.2$）、$F_0=1$、$\\Omega=\\omega_r\\approx0.959$ にしています。押し始めの揺れが消えたあとの振幅が理論値 $2.55$ に近づくこと、理論値の欄の共鳴曲線、$\\Omega$ を変えたときの振幅の変化を確かめてください。"
+  },
+  {
+   "type": "summary",
+   "id": "sum",
+   "points": [
+    "定常解は外力と同じ角振動数で振動する。複素数で書くと微分が $i\\omega$ になり、代数で解ける。",
+    "振幅 $|X|=(F/m)/\\sqrt{(\\omega_0^2-\\omega^2)^2+4\\gamma^2\\omega^2}$。最大は $\\omega_r=\\sqrt{\\omega_0^2-2\\gamma^2}$ で、$|X|_{\\max}=F/(2m\\gamma\\sqrt{\\omega_0^2-\\gamma^2})$。",
+    "抵抗が小さいほど山は高く鋭く、$\\omega_0$ に近い。"
+   ],
+   "criteria": [
+    "外力が $\\cos\\omega t$ や $\\sin\\omega t$ で、方程式が線形なら、複素数 $Xe^{i\\omega t}$ で定常解を求める。",
+    "根号の中の最小を問われたら、2 乗の中身を扱いやすい変数（ここでは $\\omega^2$）の関数にしてから微分する。",
+    "答えを出したら $\\omega\\to0$（静的な伸び）と $\\gamma\\to0$（抵抗なしの共鳴）の極限で確かめる。"
+   ]
+  }
  ]
 }

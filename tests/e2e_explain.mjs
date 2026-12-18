@@ -15,7 +15,7 @@ const EX = Object.fromEntries(IDS.map(id => [id, JSON.parse(readFileSync(`conten
 const measure = (page) => page.evaluate(() => ({
   hscroll: document.documentElement.scrollWidth > innerWidth,
   katexErr: document.querySelectorAll('.ex .katex-error').length,
-  mathOver: [...document.querySelectorAll('.ex .katex-display, .ex .ex-result')].filter(e => e.scrollWidth > e.clientWidth + 1).length,
+  mathOver: [...document.querySelectorAll('.ex .katex-display, .ex .ex-result')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => `${e.closest('[id^=ex-]')?.id}:${e.scrollWidth}>${e.clientWidth}`),
   labelsOut: [...document.querySelectorAll('.exfig-label')].filter(l => { const r = l.getBoundingClientRect(), f = l.closest('.exfig-box').getBoundingClientRect(); return r.left < f.left - 1 || r.right > f.right + 1 || r.top < f.top - 1 || r.bottom > f.bottom + 1; }).length,
   labelsEmpty: [...document.querySelectorAll('.exfig-label')].filter(l => !l.querySelector('.katex')).length,
   blocks: [...document.querySelectorAll('.ex [id^="ex-"]')].map(e => e.id),
@@ -28,11 +28,11 @@ try {
   for (const [label, vp, scheme] of [['スマホ', { width: 390, height: 844 }, 'light'], ['スマホ・ダーク', { width: 390, height: 844 }, 'dark'], ['タブレット', { width: 820, height: 1180 }, 'light'], ['PC・ダーク', { width: 1280, height: 900 }, 'dark']]) {
     const { ctx, page } = await openPage(browser, { viewport: vp, scheme });
     for (const id of IDS) {
-      await page.goto(srv.url + '#ex=' + id); await wait(page, 2200);
+      await page.goto(srv.url + '#ex=' + id); await wait(page, 2800);   // 広い式の測り直し（0.8 s・2.0 s）のあと
       const m = await measure(page), ex = EX[id];
       const expectBlocks = ex.blocks.filter(b => b.type !== 'graph').map(b => `ex-${id}-${b.id}`);
       const graphs = ex.blocks.filter(b => b.type === 'graph');
-      ok(!m.hscroll && m.katexErr === 0 && m.mathOver === 0, `${label} ${id}：横にはみ出さず、数式の誤り 0・画面より広い式 0（${JSON.stringify([m.hscroll, m.katexErr, m.mathOver])}）`);
+      ok(!m.hscroll && m.katexErr === 0 && m.mathOver.length === 0, `${label} ${id}：横にはみ出さず、数式の誤り 0・画面より広い式 0（${JSON.stringify([m.hscroll, m.katexErr, m.mathOver])}）`);
       ok(expectBlocks.every(b => m.blocks.includes(b)), `${label} ${id}：全ブロック（${ex.blocks.length}）を描く`);
       ok(m.plots.length === graphs.length && m.plots.every((p, i) => p.canvas && p.n === graphs[i].series.length && p.legend === graphs[i].series.length && p.keys === graphs[i].series.length && p.x === `${graphs[i].xAxis.label}${graphs[i].xAxis.unit ? ` [${graphs[i].xAxis.unit}]` : ''}` && p.y.startsWith(graphs[i].yAxis.label)),
         `${label} ${id}：グラフ ${graphs.length} 枚に代替テキスト・軸の名前と単位・凡例（線種つき）`);
