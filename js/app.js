@@ -22,11 +22,12 @@ import { CARDS, cardById, problemById, unitById, subjectById } from './content.j
 import { review, retrievability, dayKey } from './scheduler.js';
 import {
   LEVELS, FIELDS, ENTRIES, META, fieldByKey, entryById, loadCatalog, ensureBodies, getBody,
-  subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, pickToday, similarTo, loadTechniques, loadDiagrams,
+  subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, pickToday, similarTo, loadTechniques, loadDiagrams, loadExplanations,
 } from './catalog.js';
 import { techMeaningRows, techDetailsHTML, techStatusHTML, categoryName, diagramHTML } from './techcard.js';
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 import { renderLab, stopLab, appSwitch } from './lab.js';
+import { explanationHTML, mountExplanation } from './explain/render.js';
 
 const VERSION = '0.34.0';
 const KEY = 'lemma-physics.v1';   // SPINOZAの記録（受験数学版 Lemma の lemma.v2 とは別の名前。同じサイトでも混ざらない）
@@ -388,7 +389,7 @@ function route() {
     if (tab === 'set') openCollection(arg); else openIds(arg.split(',').map(x => x.trim()).filter(Boolean));
     return;
   }
-  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets'].includes(tab) ? 'today' : tab === 'lab' ? 'graph' : tab)));
+  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets', 'ex'].includes(tab) ? 'today' : tab === 'lab' ? 'graph' : tab)));
   document.body.dataset.tab = tab;
   clearGraphs();
   document.body.classList.remove('immersive');
@@ -396,6 +397,7 @@ function route() {
   $('#bird')?.classList.remove('talk'); // 画面を移ったら吹き出しは閉じる
   if (tab === 'graph') return renderGraphPage();
   if (tab === 'lab') return renderLab(view, { esc, tex, math, toast }, arg);
+  if (tab === 'ex') return renderExplain(arg);
   if (tab === 'map') return renderMap();
   if (tab === 'settings') return renderSettings();
   if (tab === 'practice') return renderPractice(arg);
@@ -435,6 +437,50 @@ function mountProblemDiagrams(pid) {
     box.innerHTML = `<details class="pdiag"><summary>関連する図（${gs.length}）</summary>${gs.map(g => diagramHTML(g, { text: techText, esc })).join('')}</details>`;
     math(box);
   });
+}
+// 構造化解説（あれば）を解説の枠の先頭に出し、旧形式の解説は「これまでの解説」として折りたたむ（旧形式は消さない）
+let exCleanup = null;
+function exCtx() {
+  return { math, tex, fit: fitWideMath, mountDiagram: (ref, el) => loadDiagrams().then(D => { const g = D.list.find(x => x.id === ref); if (g && el.isConnected) { el.innerHTML = diagramHTML(g, { text: techText, esc }); math(el); } }) };
+}
+function mountProblemExplanation(pid) {
+  loadExplanations().then(X => {
+    const ex = X.get(pid), box = $('#solbox');
+    if (!ex || !box || box.dataset.ex) return;
+    box.dataset.ex = '1';
+    const old = box.querySelector('.qhtml.sol');
+    const wrap = document.createElement('div');
+    wrap.className = 'exwrap';
+    wrap.innerHTML = explanationHTML(ex) + `<p class="muted small"><a href="#ex=${esc(pid)}">解説だけを読む画面で開く</a></p>`;
+    box.querySelector('.title').after(wrap);
+    if (old) {
+      const det = document.createElement('details');
+      det.className = 'ex-old';
+      det.innerHTML = '<summary>これまでの解説（旧形式）</summary>';
+      old.replaceWith(det); det.appendChild(old);
+    }
+    if (exCleanup) exCleanup();
+    exCleanup = mountExplanation(wrap, ex, exCtx());
+  });
+}
+// 解説だけを読む画面（#ex=<問題 ID>）：採点も学習記録もしない。ワークベンチから戻る先
+async function renderExplain(pid) {
+  view.innerHTML = '<div class="fade-in ex-page"><p class="muted">読み込み中…</p></div>';
+  const e = entryById.get(pid);
+  const X = await loadExplanations();
+  const ex = X.get(pid);
+  if (!e) { view.innerHTML = `<div class="fade-in ex-page"><h1>解説</h1><p>問題 ${esc(pid)} が見つかりません。</p></div>`; return; }
+  try { await ensureBodies([pid]); } catch (err) { /* オフラインで本文が無いときは解説だけ */ }
+  const b = getBody(pid);
+  view.innerHTML = `<div class="fade-in ex-page">
+    <p class="muted small">${esc(pid)}・${esc(fieldByKey[e.f] ? fieldByKey[e.f].name : e.f)}</p>
+    <h1>${e.th ? esc(e.th) : '解説'}</h1>
+    ${b ? `<div class="question qhtml">${bigOps(b.q)}</div><details class="ex-ans"><summary>答えを見る</summary><div class="qhtml">${b.a}</div></details>` : '<p class="muted">問題文を読み込めませんでした（オフライン）。</p>'}
+    <div class="btn-row"><a class="btn primary" href="#ids=${esc(pid)}">この問題を解く</a></div>
+    <div id="exmain">${ex ? '' : '<p class="muted">この問題には構造化解説がまだありません。</p>'}</div>
+  </div>`;
+  if (ex) { const box = $('#exmain'); box.innerHTML = explanationHTML(ex); if (exCleanup) exCleanup(); exCleanup = mountExplanation(box, ex, exCtx()); }
+  math(view);
 }
 function techChipsHTML(pid) {
   const ts = TECH && TECH.byProblem.get(pid);
@@ -2050,6 +2096,7 @@ function renderWritten(step, e) {
     math(fb);
     mountAnswerFigures(fb);
     mountProblemDiagrams(e.id);
+    mountProblemExplanation(e.id);
     addDisputeButtons();
     $$('#self button').forEach(btn => btn.addEventListener('click', () => grade(btn.dataset.g)));
     if (spec && !selfParts.length) grade(null);
@@ -2164,7 +2211,7 @@ function renderWritten(step, e) {
         ${similarTo(state, e.id, session.steps.map(st => st.pid), TECH && TECH.byProblem) ? `<button class="btn" id="similar">類題を1問追加</button>` : ''}
         <button class="btn primary" id="next">${session.i + 1 < session.steps.length ? '次へ' : '結果を見る'}</button>
       </div>`;
-    math(after); mountAnswerFigures(after); mountProblemDiagrams(e.id);
+    math(after); mountAnswerFigures(after); mountProblemDiagrams(e.id); mountProblemExplanation(e.id);
     $('#similar')?.addEventListener('click', (ev) => addSimilar(e.id, ev.currentTarget));
     bindRecall(e.id, sg);
     $$('#feel button').forEach(btn => btn.addEventListener('click', () => {

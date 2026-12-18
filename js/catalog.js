@@ -394,6 +394,16 @@ export function loadTechniques() {
 
 // ---------- 物理図（data/diagrams.json を初めて使うときに読む。tools/make_diagrams.py が式から生成） ----------
 let diagrams = null;
+// 構造化解説（data/explanations.json。spinoza.explanation/1）。初めて使うときだけ読み込む。無い・読めないときは空
+let explanations = null;
+export function loadExplanations() {
+  if (!explanations) {
+    explanations = fetch('data/explanations.json').then(r => (r.ok ? r.json() : { items: {} }))
+      .then(d => new Map(Object.entries(d.items || {})))
+      .catch(() => { explanations = null; return new Map(); });
+  }
+  return explanations;
+}
 export function loadDiagrams() {
   if (!diagrams) {
     diagrams = fetch('data/diagrams.json').then(r => (r.ok ? r.json() : { diagrams: [] }))

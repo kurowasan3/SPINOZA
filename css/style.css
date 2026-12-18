@@ -1116,3 +1116,90 @@ body.bird-talk.immersive .view { padding-bottom: calc(env(safe-area-inset-bottom
 .lab-status-row { margin-bottom: 8px; }
 .lab-bad ul { margin: 6px 0 0; }
 .chip.lab-stop { background: var(--bad-soft); color: var(--bad-ink); }
+
+/* ---------- 構造化解説（spinoza.explanation/1、v0.15） ---------- */
+.ex { margin: 4px 0 14px; }
+.ex-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.chip.ex-rv.draft { background: var(--warn-soft); color: var(--warn-ink); }
+.chip.ex-rv.ok { background: var(--ok-soft); color: var(--ok-ink); }
+.ex-sec { font-size: 16px; font-weight: 700; margin: 22px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); display: flex; align-items: baseline; gap: 8px; }
+.ex-sec:first-of-type { margin-top: 6px; }
+.ex-part { color: var(--accent); font-variant-numeric: tabular-nums; }
+.ex-p { line-height: 1.85; margin: 8px 0; overflow-wrap: anywhere; }
+.ex-box { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 12px 0; background: var(--surface); line-height: 1.8; }
+.ex-box p { margin: 6px 0; }
+.ex-box ul { margin: 4px 0; padding-left: 1.3em; }
+.ex-tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--ink-2); margin-bottom: 4px; }
+.ex-intuition { border-left: 4px solid var(--accent); }
+.ex-pre { background: var(--surface-2); }
+.ex-formula { border-color: var(--accent); }
+.ex-math { overflow-x: auto; overflow-y: hidden; padding: 2px 0; max-width: 100%; }
+.ex-sym { border-collapse: collapse; width: 100%; font-size: 13.5px; margin: 6px 0; }
+.ex-sym th, .ex-sym td { border-bottom: 1px solid var(--line); padding: 5px 6px; text-align: left; vertical-align: top; }
+.ex-sym th { color: var(--ink-2); font-weight: 700; }
+.ex-cond { font-size: 14px; color: var(--ink-2); }
+.ex-steps { margin: 12px 0; }
+.ex-steps ol { margin: 0; padding-left: 1.6em; }
+.ex-steps li { margin: 6px 0 12px; }
+.ex-steps li::marker { color: var(--ink-2); font-weight: 700; }
+.ex-reason { margin: 0 0 0 2px; font-size: 14px; color: var(--ink-2); line-height: 1.7; }
+.ex-reason::before { content: '根拠：'; font-weight: 700; }
+.ex-result { margin-top: 6px; padding: 8px 12px; border-radius: 10px; background: var(--accent-soft); line-height: 1.8; overflow-x: auto; }
+.ex-why { border: 1px solid var(--line); border-radius: 12px; margin: 12px 0; background: var(--surface); }
+.ex-why summary { cursor: pointer; padding: 10px 14px; min-height: 44px; line-height: 1.7; list-style-position: inside; }
+.ex-why summary .ex-tag { margin-right: 8px; color: var(--accent); }
+.ex-why > p { margin: 0; padding: 0 14px 12px; line-height: 1.85; }
+.ex-check { border-left: 4px solid var(--ok); }
+.ex-check .ex-tag { color: var(--ok-ink); }
+.ex-pitfall { border-left: 4px solid var(--warn); }
+.ex-pitfall .ex-tag { color: var(--warn-ink); }
+.ex-wrong span { color: var(--bad-ink); font-weight: 700; }
+.ex-right span { color: var(--ok-ink); font-weight: 700; }
+.ex-summary { background: var(--accent-soft); border-color: transparent; }
+.ex-crit { margin-top: 8px; }
+.ex-sim .btn { margin-top: 4px; min-height: 44px; text-decoration: none; }
+.ex-ref { font-size: 13px; }
+.ex-unknown { font-size: 13px; }
+.ex-tablewrap { overflow-x: auto; margin: 12px 0; }
+.ex-table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+.ex-table caption { text-align: left; font-size: 13px; color: var(--ink-2); padding-bottom: 6px; }
+.ex-table th, .ex-table td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; white-space: nowrap; }
+.ex-graph { margin: 14px 0; }
+.ex-graph figcaption, .exfig figcaption { font-size: 13.5px; color: var(--ink-2); margin-top: 6px; line-height: 1.7; }
+.exfig { margin: 14px 0; }
+.exfig-box { position: relative; width: 100%; height: 0; background: var(--g-bg); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.exfig-box svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.exfig-labels { position: absolute; inset: 0; pointer-events: none; }
+.exfig-label { position: absolute; transform: translate(-50%, -50%); font-size: clamp(11px, 2.6vw, 15px); white-space: nowrap; color: var(--text); background: color-mix(in srgb, var(--g-bg) 75%, transparent); border-radius: 4px; padding: 0 2px; line-height: 1.2; }
+.exfig .fg { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.exfig .stroke { stroke-width: 3; }
+.exfig .thin { stroke-width: 2; }
+.exfig .axis { stroke-width: 2; }
+.exfig .vec { stroke-width: 3.5; }
+.exfig .tone-ink { stroke: var(--text); }
+.exfig .tone-muted { stroke: var(--g-axis); }
+.exfig .tone-accent { stroke: var(--accent); }
+.exfig .tone-force { stroke: #d9463b; }
+.exfig .tone-velocity { stroke: #2f6fdf; }
+.exfig .tone-accel { stroke: #2e9d5b; }
+.exfig .tone-aux { stroke: #8e4fd6; }
+.exfig .fill.tone-muted { fill: color-mix(in srgb, var(--g-axis) 18%, transparent); stroke: var(--g-axis); stroke-width: 2; }
+.exfig .fill.tone-ink { fill: var(--text); }
+.exfig .fill.tone-accent { fill: var(--accent); stroke: none; }
+.exfig .head.tone-ink { fill: var(--text); stroke: none; }
+.exfig .head.tone-muted { fill: var(--g-axis); stroke: none; }
+.exfig .head.tone-force { fill: #d9463b; stroke: none; }
+.exfig .head.tone-velocity { fill: #2f6fdf; stroke: none; }
+.exfig .head.tone-accel { fill: #2e9d5b; stroke: none; }
+.exfig .head.tone-aux { fill: #8e4fd6; stroke: none; }
+.splot-key { vertical-align: middle; margin-right: 4px; }
+.ex-old { margin: 14px 0 4px; border-top: 1px dashed var(--line); padding-top: 8px; }
+.ex-old summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--ink-2); font-size: 14px; }
+.ex-page .question { margin: 10px 0; }
+.ex-ans { margin: 10px 0; }
+.ex-ans summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--accent); font-weight: 600; }
+.lab-from { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--accent-soft); margin: 0 0 12px; font-size: 14px; line-height: 1.7; }
+.lab-from span { flex: 1 1 240px; }
+.lab-from .btn { min-height: 44px; text-decoration: none; }
+@media (min-width: 900px) { .ex-page { max-width: 820px; } }
+.ex .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }

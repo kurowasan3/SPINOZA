@@ -2,6 +2,21 @@
 //   js/graph.js は「式を描く」部品なので、計算結果の列（時系列・位相空間・誤差）はこちらで描く。
 export const FILE_VERSION = '0.14.0';
 
+// 線種：true（旧）・'dash'・'dot'・'solid'
+export const dashOf = (s) => s.dash === true || s.dash === 'dash' ? [6, 4] : s.dash === 'dot' ? [2, 3] : [];
+function drawMarker(c, m, x, y) {
+  c.beginPath();
+  if (m === 'circle') c.arc(x, y, 3.6, 0, 2 * Math.PI);
+  else if (m === 'square') c.rect(x - 3.4, y - 3.4, 6.8, 6.8);
+  else if (m === 'triangle') { c.moveTo(x, y - 4.4); c.lineTo(x + 4, y + 3); c.lineTo(x - 4, y + 3); c.closePath(); }
+  c.fill();
+}
+function markerSVG(m, x, y, col) {
+  if (m === 'circle') return `<circle cx="${x}" cy="${y}" r="3.4" fill="${col}"/>`;
+  if (m === 'square') return `<rect x="${x - 3.2}" y="${y - 3.2}" width="6.4" height="6.4" fill="${col}"/>`;
+  if (m === 'triangle') return `<polygon points="${x},${y - 4} ${x + 3.8},${y + 3} ${x - 3.8},${y + 3}" fill="${col}"/>`;
+  return '';
+}
 const css = (name, fb) => (getComputedStyle(document.documentElement).getPropertyValue(name) || '').trim() || fb;
 
 function niceStep(span, n = 6) {
@@ -38,15 +53,26 @@ export class SeriesPlot {
   destroy() { this.ro.disconnect(); }
 
   // series：[{ x, y, color, name, dash, width }]、marks：[{ x?, y?, label }]（縦・横の基準線）
-  set(series, { marks = [], keepView = false, xlab, ylab } = {}) {
+  set(series, { marks = [], keepView = false, xlab, ylab, range = null } = {}) {
     this.series = series.filter(s => s && s.x && s.x.length);
     this.marks = marks;
     if (xlab !== undefined) this.opts.xlab = xlab;
     if (ylab !== undefined) this.opts.ylab = ylab;
     this.home = this.bounds();
+    // 軸の範囲の指定（解説のグラフ）：指定された側だけ固定する
+    if (range) {
+      if (range.x && Number.isFinite(range.x[0])) this.home.x0 = range.x[0];
+      if (range.x && Number.isFinite(range.x[1])) this.home.x1 = range.x[1];
+      if (range.y && Number.isFinite(range.y[0])) this.home.y0 = range.y[0];
+      if (range.y && Number.isFinite(range.y[1])) this.home.y1 = range.y[1];
+    }
     if (!keepView || !this.view) this.view = { ...this.home };
-    this.host.querySelector('.splot-legend').innerHTML = this.series.filter(s => s.name).map(s =>
-      `<span><i style="background:${s.color}${s.dash ? ';background:repeating-linear-gradient(90deg,' + s.color + ' 0 5px,transparent 5px 8px)' : ''}"></i>${s.name}</span>`).join('');
+    const legendLine = (s) => {
+      const d = dashOf(s);
+      const line = `<svg class="splot-key" width="30" height="12" aria-hidden="true"><line x1="1" y1="6" x2="29" y2="6" stroke="${s.color}" stroke-width="2.4"${d.length ? ` stroke-dasharray="${d.join(' ')}"` : ''}/>${markerSVG(s.marker, 15, 6, s.color)}</svg>`;
+      return `<span>${line}${s.name}</span>`;
+    };
+    this.host.querySelector('.splot-legend').innerHTML = this.series.filter(s => s.name).map(legendLine).join('');
     this.resize();
   }
   bounds() {
@@ -74,7 +100,8 @@ export class SeriesPlot {
     this.draw();
   }
   // 描く範囲（余白の内側）
-  get box() { return { l: 56, r: this.W - 10, t: 10, b: this.H - 34 }; }
+  // padTop：上に拡大縮小のボタンの場所を空ける（解説のグラフ。印のラベルがボタンに隠れないように）
+  get box() { return { l: 56, r: this.W - 10, t: this.opts.padTop ?? 10, b: this.H - 34 }; }
   eff() {
     const v = this.view, b = this.box;
     if (!this.opts.equal) return v;
@@ -122,7 +149,7 @@ export class SeriesPlot {
       if (m.label) { c.fillStyle = C.label; c.textAlign = 'left'; c.textBaseline = 'top'; c.fillText(m.label, (m.x != null ? this.px(m.x, v) : b.l) + 4, (m.y != null ? this.py(m.y, v) : b.t) + 2); }
     }
     for (const s of this.series) {
-      c.strokeStyle = s.color; c.lineWidth = s.width || 1.8; c.setLineDash(s.dash ? [6, 4] : []);
+      c.strokeStyle = s.color; c.lineWidth = s.width || 1.8; c.setLineDash(dashOf(s));
       c.beginPath();
       let pen = false;
       // 画面の横 1 画素に点が何千もあるときは間引く（形は変えない：各画素で最小・最大を結ぶ）
@@ -146,6 +173,16 @@ export class SeriesPlot {
         if (!pen) { c.moveTo(X, Y); pen = true; } else c.lineTo(X, Y);
       }
       c.stroke();
+      // 記号（色だけに頼らず系列を区別する）：系列を 10 等分した位置に描く
+      if (s.marker && s.marker !== 'none') {
+        c.setLineDash([]); c.fillStyle = s.color; c.strokeStyle = s.color;
+        const N = s.x.length;
+        for (let k = 0; k <= 10; k++) {
+          const i = Math.min(N - 1, Math.round(k * (N - 1) / 10));
+          if (!Number.isFinite(s.x[i]) || !Number.isFinite(s.y[i])) continue;
+          drawMarker(c, s.marker, this.px(s.x[i], v), this.py(s.y[i], v));
+        }
+      }
       if (s.dot) { const i = s.x.length - 1; c.fillStyle = s.color; c.beginPath(); c.arc(this.px(s.x[i], v), this.py(s.y[i], v), 4, 0, 2 * Math.PI); c.fill(); }
     }
     c.setLineDash([]); c.restore();

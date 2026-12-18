@@ -338,6 +338,24 @@ def write_diagrams(content, out, version, pids, tids):
     target.write_text(json.dumps({'dataVersion': version, 'diagrams': items}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 
 
+def write_explanations(content, out, version, pids):
+    """content/explanations/<問題ID>.json（構造化解説 spinoza.explanation/1）→ data/explanations.json
+    中身の検査（スキーマ・意味）は node の tools/check_explanations.mjs（テストに登録）。ここでは形の最低限だけ見て、
+    一覧に無い問題の解説は落とす（一部の問題だけで作るときのため）。問題データ（data/b）には混ぜない。"""
+    src = Path(content) / 'explanations'
+    target = out / 'explanations.json'
+    items = {}
+    if src.is_dir():
+        for f in sorted(src.glob('*.json')):
+            ex = json.loads(f.read_text(encoding='utf-8'))
+            if ex.get('schema') != 'spinoza.explanation/1' or ex.get('problemId') != f.stem:
+                sys.exit(f'{f}: 構造化解説の schema か problemId が違います')
+            if ex['problemId'] in pids:
+                items[ex['problemId']] = ex
+    target.write_text(json.dumps({'dataVersion': version, 'schema': 'spinoza.explanation/1', 'items': items},
+                                 ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+
+
 def build(content=ROOT / 'content', out=ROOT / 'data'):
     content, out = Path(content), Path(out)
     tax, meta, problems, files = load_content(content)
@@ -475,6 +493,7 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
              **({'stale': TR.stale_fields(t)} if TR.stale_fields(t) else {}), 'ids': srt(tech_ids[t['id']]), 'main': srt(tech_main[t['id']]),
              'with': [[b, n] for b, n in sorted(co[t['id']].items(), key=lambda x: -x[1]) if n >= 5][:3]} for t in techs]
     write_diagrams(content, out, version, {e['id'] for e in index}, {t['id'] for t in techs})
+    write_explanations(content, out, version, {e['id'] for e in index})
     (out / 'techniques.json').write_text(json.dumps({'dataVersion': version, 'groups': tdoc['groups'], 'kinds': tdoc.get('kinds', []),
                                                      'manual': sorted(manual), 'nomain': sorted(nomain), 'techniques': tout},
                                                     ensure_ascii=False, separators=(',', ':')), encoding='utf-8')

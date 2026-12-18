@@ -4,7 +4,7 @@
 //   本文の塊用 … spinoza-chunks（data/b/<塊>.json?h=<中身のハッシュ>。URL が中身で決まるので「まずキャッシュ」。
 //                 一覧（data/index.json）を取り直したときに，一覧に無くなった塊・古いハッシュの塊を消す）
 // 本文の塊以外は「まずネットワーク、つながらなければキャッシュ」なので、更新はすぐ反映される。
-const VERSION = 'spinoza-v0.14.2';
+const VERSION = 'spinoza-v0.15.0';
 const FILES = [
   "./",
   "index.html",
@@ -27,6 +27,9 @@ const FILES = [
   "js/sync.js",
   "js/config.js",
   "js/lab.js",
+  "js/explain/validate.js",
+  "js/explain/figure.js",
+  "js/explain/render.js",
   "js/phys/units.js",
   "js/phys/ode.js",
   "js/phys/models.js",
@@ -146,7 +149,10 @@ self.addEventListener('install', (e) => {
       const res = await fetch('data/index.json', { cache: 'no-cache' });
       if (res.ok) {
         const v = (await res.clone().json()).dataVersion;
-        await (await useDataVersion(v)).put('data/index.json', res);
+        const dc = await useDataVersion(v);
+        await dc.put('data/index.json', res);
+        // 構造化解説（小さいうちは 1 ファイル）もオフライン用に入れておく
+        try { const xr = await fetch('data/explanations.json', { cache: 'no-cache' }); if (xr.ok) await dc.put('data/explanations.json', xr); } catch (err) { /* 無くても続ける */ }
       }
     } catch (err) { /* オフラインでのインストールは一覧なしで続ける */ }
     await self.skipWaiting();

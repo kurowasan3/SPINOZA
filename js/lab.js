@@ -33,6 +33,8 @@ export function renderLab(view, ctx, arg = '') {
   stopLab();
   const { esc, tex, math, toast } = ctx;
   const a = parseArg(arg);
+  // 解説（#ex=<問題 ID>）から開いたとき：戻り先。問題 ID の形だけ受け付ける
+  const from = /^[A-Z]{2}-\d{2}-\d{3}$/.test(a.q.from || '') ? a.q.from : null;
   const S = {
     id: a.id, tab: 'time', params: {}, init: [], tEnd: 0, method: 'rk4', h: 0, rtol: 1e-6,
     custom: { accel: '-k/m x - b/m v', params: 'k = 4 [N/m]\nm = 1 [kg]\nb = 0.2 [kg/s]', xUnit: 'm', dimless: false },
@@ -68,6 +70,7 @@ export function renderLab(view, ctx, arg = '') {
   view.innerHTML = `<div class="lab fade-in">
     ${appSwitch('lab')}
     <h1>物理ワークベンチ</h1>
+    ${from ? `<div class="lab-from" role="note"><span>解説（${esc(from)}）から、解説の条件で開きました。破線の解析解・理論値・数値解を、解説の式やグラフと見比べてください。</span><a class="btn" href="#ex=${esc(from)}">解説に戻る</a></div>` : ''}
     <p class="sub">運動方程式を選ぶか書き、数値的に解いて、解析解・理論値・保存量と比べます。</p>
     <div class="lab-grid">
       <section class="lab-left">
@@ -394,7 +397,9 @@ export function renderLab(view, ctx, arg = '') {
     if (S.method !== 'rk4') q.set('method', S.method);
     if (S.h !== M.h) q.set('h', S.h);
     const qs = q.toString();
-    history.replaceState(null, '', `#lab=${S.id}${qs ? '?' + qs : ''}`);
+    if (from) q.set('from', from);
+    const qs2 = q.toString();
+    history.replaceState(null, '', `#lab=${S.id}${qs2 ? '?' + qs2 : ''}`);
   }
 
   $('#lm').addEventListener('change', (e) => { S.id = e.target.value; S.shown.clear(); resetValues(); drawModel(); drawInputs(); run(); });
