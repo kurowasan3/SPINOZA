@@ -110,6 +110,14 @@ export function mountExplanation(root, ex, ctx) {
   }
   ctx.math(root);
   // 広い式を縮める処理は、KaTeX のフォントが読み込まれてから測り直す（読み込み前は幅を小さく見積もり、縮めずに画面からはみ出す）
-  if (ctx.fit && typeof document !== 'undefined' && document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (root.isConnected) ctx.fit(root); });
+  //   fonts.ready は KaTeX のフォントの読み込みが始まる前に済んでしまうことがあるので、loadingdone と少しあとにも測り直す
+  if (ctx.fit && typeof document !== 'undefined') {
+    const refit = () => { if (root.isConnected) ctx.fit(root); };
+    if (document.fonts) {
+      if (document.fonts.ready) document.fonts.ready.then(refit);
+      document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', refit);
+    }
+    setTimeout(refit, 800); setTimeout(refit, 2000);
+  }
   return () => plots.forEach(p => p.destroy());
 }
