@@ -395,14 +395,32 @@ export function loadTechniques() {
 // ---------- 物理図（data/diagrams.json を初めて使うときに読む。tools/make_diagrams.py が式から生成） ----------
 let diagrams = null;
 // 構造化解説（data/explanations.json。spinoza.explanation/1）。初めて使うときだけ読み込む。無い・読めないときは空
-let explanations = null;
-export function loadExplanations() {
-  if (!explanations) {
-    explanations = fetch('data/explanations.json').then(r => (r.ok ? r.json() : { items: {} }))
-      .then(d => new Map(Object.entries(d.items || {})))
-      .catch(() => { explanations = null; return new Map(); });
+// 構造化解説（v0.16〜 問題ごとに分けた形）：一覧 data/x/index.json（問題 ID → 中身のハッシュ）と、解説 1 件ずつの data/x/<問題ID>.json?h=<ハッシュ>。
+// 一覧は小さいので最初に読み、解説の本体は開いた問題の分だけ読む（Service Worker は ?h= つきを「まずキャッシュ」で持つ）
+let explanationIndex = null;
+const explanationCache = new Map();
+export function loadExplanationIndex() {
+  if (!explanationIndex) {
+    explanationIndex = fetch('data/x/index.json').then(r => (r.ok ? r.json() : { items: {} }))
+      .then(d => new Map(Object.entries(d.items || {}).filter(([, h]) => typeof h === 'string' && /^[0-9a-f]{6,40}$/.test(h))))
+      .catch(() => { explanationIndex = null; return new Map(); });
   }
-  return explanations;
+  return explanationIndex;
+}
+// 問題 1 問の構造化解説（無ければ null）。読めなかったとき（オフラインでまだ開いていない等）も null で、旧形式の解説だけになる
+export async function loadExplanation(pid) {
+  const idx = await loadExplanationIndex();
+  const h = idx.get(pid);
+  if (!h) return null;
+  const key = pid + '?h=' + h;
+  if (!explanationCache.has(key)) {
+    explanationCache.set(key, fetch(`data/x/${encodeURIComponent(pid)}.json?h=${h}`)
+      .then(r => (r.ok ? r.json() : null))
+      .then(ex => (ex && ex.problemId === pid ? ex : null))
+      .catch(() => null)
+      .then(ex => { if (!ex) explanationCache.delete(key); return ex; }));
+  }
+  return explanationCache.get(key);
 }
 export function loadDiagrams() {
   if (!diagrams) {

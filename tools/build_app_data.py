@@ -339,21 +339,34 @@ def write_diagrams(content, out, version, pids, tids):
 
 
 def write_explanations(content, out, version, pids):
-    """content/explanations/<問題ID>.json（構造化解説 spinoza.explanation/1）→ data/explanations.json
+    """content/explanations/<問題ID>.json（構造化解説 spinoza.explanation/1）→ data/x/（v0.16〜 問題ごとに分けた形）
+      data/x/index.json      … {dataVersion, schema, layout:'per-problem', items:{問題ID: 中身のハッシュ}}（解説のある問題の一覧）
+      data/x/<問題ID>.json   … 解説 1 件。アプリは data/x/<問題ID>.json?h=<ハッシュ> で読む（URL が中身で決まるので Service Worker は「まずキャッシュ」）
     中身の検査（スキーマ・意味）は node の tools/check_explanations.mjs（テストに登録）。ここでは形の最低限だけ見て、
-    一覧に無い問題の解説は落とす（一部の問題だけで作るときのため）。問題データ（data/b）には混ぜない。"""
+    一覧に無い問題の解説は落とす（一部の問題だけで作るときのため）。問題データ（data/b）には混ぜない。
+    data/x/ はビルドの出力なので、一覧に無くなった古いファイルは消す。v0.15 の 1 ファイルの形（data/explanations.json）も出力から外す。"""
     src = Path(content) / 'explanations'
-    target = out / 'explanations.json'
+    xdir = out / 'x'
+    xdir.mkdir(parents=True, exist_ok=True)
     items = {}
     if src.is_dir():
         for f in sorted(src.glob('*.json')):
             ex = json.loads(f.read_text(encoding='utf-8'))
             if ex.get('schema') != 'spinoza.explanation/1' or ex.get('problemId') != f.stem:
                 sys.exit(f'{f}: 構造化解説の schema か problemId が違います')
-            if ex['problemId'] in pids:
-                items[ex['problemId']] = ex
-    target.write_text(json.dumps({'dataVersion': version, 'schema': 'spinoza.explanation/1', 'items': items},
-                                 ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+            if ex['problemId'] not in pids:
+                continue
+            text = json.dumps(ex, ensure_ascii=False, separators=(',', ':'))
+            (xdir / f'{f.stem}.json').write_text(text, encoding='utf-8')
+            items[ex['problemId']] = hashlib.sha1(text.encode('utf-8')).hexdigest()[:10]
+    for f in xdir.glob('*.json'):
+        if f.name != 'index.json' and f.stem not in items:
+            f.unlink()
+    (xdir / 'index.json').write_text(json.dumps({'dataVersion': version, 'schema': 'spinoza.explanation/1', 'layout': 'per-problem',
+                                                 'items': items}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    legacy = out / 'explanations.json'
+    if legacy.exists():
+        legacy.unlink()
 
 
 def build(content=ROOT / 'content', out=ROOT / 'data'):

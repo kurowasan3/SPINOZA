@@ -3,8 +3,10 @@
 //   データ用  … spinoza-data-<dataVersion>（data/ の中身の版。data/index.json を取り直して版が変わったら、古い問題データを捨てる）
 //   本文の塊用 … spinoza-chunks（data/b/<塊>.json?h=<中身のハッシュ>。URL が中身で決まるので「まずキャッシュ」。
 //                 一覧（data/index.json）を取り直したときに，一覧に無くなった塊・古いハッシュの塊を消す）
+//                 構造化解説（v0.16〜）の data/x/<問題ID>.json?h=<ハッシュ> も同じ置き場で「まずキャッシュ」。
+//                 一覧 data/x/index.json を取り直したときに，一覧に無い・古いハッシュの解説を消し，まだ無い解説を入れる（WARM_MAX 件まで）
 // 本文の塊以外は「まずネットワーク、つながらなければキャッシュ」なので、更新はすぐ反映される。
-const VERSION = 'spinoza-v0.15.0';
+const VERSION = 'spinoza-v0.16.0';
 const FILES = [
   "./",
   "index.html",
@@ -67,7 +69,9 @@ const FILES = [
 const DATA_PREFIX = 'spinoza-data-';   // 同じオリジン（github.io）のほかのアプリのキャッシュと混ざらない名前
 const CHUNK_CACHE = 'spinoza-chunks';
 const isData = (url) => url.pathname.includes('/data/');
-const isChunk = (url) => url.pathname.includes('/data/b/') && url.searchParams.has('h');
+const isChunk = (url) => (url.pathname.includes('/data/b/') || url.pathname.includes('/data/x/')) && url.searchParams.has('h');
+const isExIndex = (url) => url.pathname.endsWith('/data/x/index.json');
+const WARM_MAX = 300;   // 構造化解説をオフライン用にまとめて入れるのはこの件数まで（超えたら開いた分だけ）
 
 // 一覧にある塊（名前 → ハッシュ）だけを残す
 async function pruneChunks(index) {
@@ -76,6 +80,7 @@ async function pruneChunks(index) {
   const c = await caches.open(CHUNK_CACHE);
   for (const req of await c.keys()) {
     const u = new URL(req.url);
+    if (!u.pathname.includes('/data/b/')) continue;   // 構造化解説（data/x）は pruneExplanations で見る
     const key = decodeURIComponent(u.pathname.split('/').pop().replace(/\.json$/, ''));
     if (chunks[key] !== u.searchParams.get('h')) await c.delete(req);
   }
@@ -83,6 +88,25 @@ async function pruneChunks(index) {
   for (const name of (await caches.keys()).filter((k) => k.startsWith(DATA_PREFIX))) {
     const dc = await caches.open(name);
     for (const req of await dc.keys()) if (/\/data\/f-[^/]+\.json$/.test(new URL(req.url).pathname)) await dc.delete(req);
+  }
+}
+// 構造化解説：一覧に無い・古いハッシュのものを消し，まだ無いものを入れる（件数が WARM_MAX 以下のとき）
+async function syncExplanations(xi) {
+  const items = xi && xi.items;
+  if (!items || typeof items !== 'object') return;
+  const c = await caches.open(CHUNK_CACHE);
+  const have = new Set();
+  for (const req of await c.keys()) {
+    const u = new URL(req.url);
+    if (!u.pathname.includes('/data/x/')) continue;
+    const pid = decodeURIComponent(u.pathname.split('/').pop().replace(/\.json$/, ''));
+    if (items[pid] !== u.searchParams.get('h')) await c.delete(req); else have.add(pid);
+  }
+  const ids = Object.keys(items);
+  if (ids.length > WARM_MAX) return;
+  for (const pid of ids) {
+    if (have.has(pid)) continue;
+    try { await chunkFirst(new Request(`data/x/${encodeURIComponent(pid)}.json?h=${items[pid]}`)); } catch (err) { /* オフライン：開いたときに入る */ }
   }
 }
 // 前の版のアプリ（v0.31 まで）が読む分野ごとの本文 data/f-<分野>.json を，塊から組み立てて返す。
@@ -151,8 +175,11 @@ self.addEventListener('install', (e) => {
         const v = (await res.clone().json()).dataVersion;
         const dc = await useDataVersion(v);
         await dc.put('data/index.json', res);
-        // 構造化解説（小さいうちは 1 ファイル）もオフライン用に入れておく
-        try { const xr = await fetch('data/explanations.json', { cache: 'no-cache' }); if (xr.ok) await dc.put('data/explanations.json', xr); } catch (err) { /* 無くても続ける */ }
+        // 構造化解説の一覧と（多すぎなければ）解説そのものもオフライン用に入れておく
+        try {
+          const xr = await fetch('data/x/index.json', { cache: 'no-cache' });
+          if (xr.ok) { const xi = await xr.clone().json(); await dc.put('data/x/index.json', xr); await syncExplanations(xi); }
+        } catch (err) { /* 無くても続ける */ }
       }
     } catch (err) { /* オフラインでのインストールは一覧なしで続ける */ }
     await self.skipWaiting();
@@ -179,6 +206,11 @@ async function keep(req, url, copy) {
     const index = await copy.clone().json();
     (await useDataVersion(index.dataVersion)).put(req, copy);
     await pruneChunks(index).catch(() => {});
+  } else if (isExIndex(url)) {
+    const xi = await copy.clone().json();
+    const name = await currentDataCache();
+    await (await caches.open(name || DATA_PREFIX + 'legacy')).put(req, copy);
+    syncExplanations(xi).catch(() => {});   // 待たない（解説の画面を遅らせない）
   } else {
     const name = await currentDataCache();
     await (await caches.open(name || DATA_PREFIX + 'legacy')).put(req, copy);

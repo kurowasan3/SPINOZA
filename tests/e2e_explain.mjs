@@ -87,7 +87,20 @@ try {
     await ctx.close();
   }
 
-  // ---- オフライン：一度開いたあと、通信なしで解説の画面が出る（Service Worker が data/explanations.json を持つ）
+  // ---- 分けた読み込み（v0.16）：開いた問題の解説だけを取りに行く
+  {
+    const c = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+    const page = await c.newPage(); const reqs = [];
+    page.on('request', r => { const u = new URL(r.url()); if (u.pathname.includes('/data/x/') || u.pathname.endsWith('/explanations.json')) reqs.push(u.pathname.split('/data/')[1] + u.search); });
+    await page.goto(srv.url + '#ex=PM-03-001'); await wait(page, 2000);
+    ok(await page.locator('.ex').count() === 1, '分けた形でも #ex に解説が出る');
+    const body = reqs.filter(r => r.startsWith('x/') && r !== 'x/index.json');
+    ok(reqs.includes('x/index.json') && body.length === 1 && /^x\/PM-03-001\.json\?h=[0-9a-f]{10}$/.test(body[0]), '一覧と、開いた問題の解説 1 件だけを読む（中身のハッシュつき） ' + reqs.join(' '));
+    ok(!reqs.some(r => r.includes('explanations.json')), 'v0.15 の 1 ファイルの形は読まない');
+    await c.close();
+  }
+
+  // ---- オフライン：一度開いたあと、通信なしで解説の画面が出る（Service Worker が一覧と解説を持つ）
   {
     const c = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'allow' });
     const page = await c.newPage(); const errs = [];
@@ -95,8 +108,13 @@ try {
     await page.goto(srv.url + '#today');
     await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 15000 }).catch(() => {});
     await page.reload(); await wait(page, 1500);
-    const cached = await page.evaluate(async () => !!(await caches.match('data/explanations.json')));
-    ok(cached, 'インストール時に data/explanations.json をキャッシュする');
+    const cached = await page.evaluate(async () => {
+      const xi = await caches.match('data/x/index.json'); if (!xi) return 'no index';
+      const items = (await xi.json()).items; const c = await caches.open('spinoza-chunks');
+      for (const [pid, h] of Object.entries(items)) if (!(await c.match(`data/x/${pid}.json?h=${h}`))) return 'missing ' + pid;
+      return 'ok';
+    });
+    ok(cached === 'ok', 'インストール時に構造化解説の一覧と（件数が少ないうちは）全件をキャッシュする ' + cached);
     await page.goto(srv.url + '#ex=PM-03-001'); await wait(page, 2000);
     await c.setOffline(true);
     await page.goto(srv.url + '#ex=ME-01-003'); await page.reload(); await wait(page, 2500);

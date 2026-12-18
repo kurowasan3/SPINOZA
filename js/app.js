@@ -22,7 +22,7 @@ import { CARDS, cardById, problemById, unitById, subjectById } from './content.j
 import { review, retrievability, dayKey } from './scheduler.js';
 import {
   LEVELS, FIELDS, ENTRIES, META, fieldByKey, entryById, loadCatalog, ensureBodies, getBody,
-  subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, pickToday, similarTo, loadTechniques, loadDiagrams, loadExplanations,
+  subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, pickToday, similarTo, loadTechniques, loadDiagrams, loadExplanation,
 } from './catalog.js';
 import { techMeaningRows, techDetailsHTML, techStatusHTML, categoryName, diagramHTML } from './techcard.js';
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
@@ -444,8 +444,8 @@ function exCtx() {
   return { math, tex, fit: fitWideMath, mountDiagram: (ref, el) => loadDiagrams().then(D => { const g = D.list.find(x => x.id === ref); if (g && el.isConnected) { el.innerHTML = diagramHTML(g, { text: techText, esc }); math(el); } }) };
 }
 function mountProblemExplanation(pid) {
-  loadExplanations().then(X => {
-    const ex = X.get(pid), box = $('#solbox');
+  loadExplanation(pid).then(ex => {
+    const box = $('#solbox');
     if (!ex || !box || box.dataset.ex) return;
     box.dataset.ex = '1';
     const old = box.querySelector('.qhtml.sol');
@@ -467,8 +467,7 @@ function mountProblemExplanation(pid) {
 async function renderExplain(pid) {
   view.innerHTML = '<div class="fade-in ex-page"><p class="muted">読み込み中…</p></div>';
   const e = entryById.get(pid);
-  const X = await loadExplanations();
-  const ex = X.get(pid);
+  const ex = await loadExplanation(pid);
   if (!e) { view.innerHTML = `<div class="fade-in ex-page"><h1>解説</h1><p>問題 ${esc(pid)} が見つかりません。</p></div>`; return; }
   try { await ensureBodies([pid]); } catch (err) { /* オフラインで本文が無いときは解説だけ */ }
   const b = getBody(pid);

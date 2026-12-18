@@ -1,7 +1,8 @@
 // 構造化解説（v0.15）の単体テスト：スキーマと不正なデータの検出・新旧の共存・描画（DOM なし）・グラフの数値・図の配置・
 // ワークベンチへの引き継ぎ・解説の数学そのもの（独立の計算で確かめる）
 //   期待値は、解説の式を写すのではなく、運動方程式に数値微分で代入する・テストの中の別の積分で投射体を飛ばす、などで独立に導く。
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateExplanation, validateSchema, KNOWN_BLOCKS } from '../js/explain/validate.js';
@@ -54,8 +55,16 @@ ok(validateSchema({}, ctx.schema).length >= 5, '空のデータは多くの誤�
 
 // ================================================================ 新旧の共存・問題データへの非干渉
 {
-  const built = JSON.parse(readFileSync(join(ROOT, 'data/explanations.json'), 'utf8'));
-  ok(Object.keys(built.items).sort().join() === files.map(f => f.replace('.json', '')).sort().join() && built.schema === 'spinoza.explanation/1', 'ビルドの data/explanations.json に 4 件（問題本文には混ぜない）');
+  // v0.16〜：問題ごとに分けた形（data/x/index.json ＋ data/x/<問題ID>.json）
+  const built = JSON.parse(readFileSync(join(ROOT, 'data/x/index.json'), 'utf8'));
+  ok(Object.keys(built.items).sort().join() === files.map(f => f.replace('.json', '')).sort().join() && built.schema === 'spinoza.explanation/1' && built.layout === 'per-problem', 'ビルドの data/x/index.json に全件の一覧（問題本文には混ぜない）');
+  ok(!existsSync(join(ROOT, 'data/explanations.json')), 'v0.15 の 1 ファイルの形（data/explanations.json）は出力しない');
+  ok(readdirSync(join(ROOT, 'data/x')).filter(f => f !== 'index.json').sort().join() === files.slice().sort().join(), 'data/x には一覧にある解説のファイルだけがある');
+  for (const [id, h] of Object.entries(built.items)) {
+    const text = readFileSync(join(ROOT, 'data/x', id + '.json'), 'utf8');
+    ok(createHash('sha1').update(text).digest('hex').slice(0, 10) === h, `${id}：一覧のハッシュがファイルの中身と合う`);
+    ok(JSON.stringify(JSON.parse(text)) === JSON.stringify(load(id)), `${id}：出力が content/explanations の中身と同じ`);
+  }
   const idx = JSON.parse(readFileSync(join(ROOT, 'data/index.json'), 'utf8'));
   const probs = readdirSync(join(ROOT, 'content/problems')).flatMap(f => JSON.parse(readFileSync(join(ROOT, 'content/problems', f), 'utf8')));
   for (const id of Object.keys(built.items)) {
