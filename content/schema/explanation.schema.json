@@ -365,7 +365,9 @@
           "maxItems": 4
          },
          "aspect": {
-          "type": "number"
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 4
          },
          "items": {
           "type": "array",
@@ -399,7 +401,9 @@
                 "force",
                 "velocity",
                 "accel",
-                "aux"
+                "aux",
+                "pos",
+                "neg"
                ]
               },
               "note": {
@@ -452,7 +456,9 @@
                 "force",
                 "velocity",
                 "accel",
-                "aux"
+                "aux",
+                "pos",
+                "neg"
                ]
               },
               "note": {
@@ -505,7 +511,9 @@
                 "force",
                 "velocity",
                 "accel",
-                "aux"
+                "aux",
+                "pos",
+                "neg"
                ]
               },
               "note": {
@@ -555,7 +563,9 @@
                 "force",
                 "velocity",
                 "accel",
-                "aux"
+                "aux",
+                "pos",
+                "neg"
                ]
               },
               "note": {
@@ -609,7 +619,9 @@
                 "force",
                 "velocity",
                 "accel",
-                "aux"
+                "aux",
+                "pos",
+                "neg"
                ]
               },
               "note": {
@@ -686,7 +698,9 @@
                 "force",
                 "velocity",
                 "accel",
-                "aux"
+                "aux",
+                "pos",
+                "neg"
                ]
               },
               "note": {
@@ -753,7 +767,9 @@
                 "force",
                 "velocity",
                 "accel",
-                "aux"
+                "aux",
+                "pos",
+                "neg"
                ]
               },
               "note": {
@@ -816,7 +832,9 @@
                 "force",
                 "velocity",
                 "accel",
-                "aux"
+                "aux",
+                "pos",
+                "neg"
                ]
               },
               "note": {
@@ -875,7 +893,9 @@
                 "force",
                 "velocity",
                 "accel",
-                "aux"
+                "aux",
+                "pos",
+                "neg"
                ]
               },
               "note": {
@@ -924,7 +944,9 @@
                 "force",
                 "velocity",
                 "accel",
-                "aux"
+                "aux",
+                "pos",
+                "neg"
                ]
               },
               "note": {
@@ -972,6 +994,523 @@
              "required": [
               "kind",
               "at",
+              "q"
+             ],
+             "properties": {
+              "kind": {
+               "const": "charge"
+              },
+              "style": {
+               "enum": [
+                "solid",
+                "dash",
+                "dot"
+               ]
+              },
+              "tone": {
+               "enum": [
+                "ink",
+                "muted",
+                "accent",
+                "force",
+                "velocity",
+                "accel",
+                "aux",
+                "pos",
+                "neg"
+               ]
+              },
+              "note": {
+               "type": "string"
+              },
+              "at": {
+               "type": "array",
+               "items": {
+                "type": "number"
+               },
+               "minItems": 2,
+               "maxItems": 2
+              },
+              "q": {
+               "type": "number"
+              },
+              "r": {
+               "type": "number",
+               "minimum": 0
+              },
+              "label": {
+               "type": "string"
+              },
+              "offset": {
+               "type": "array",
+               "items": {
+                "type": "number"
+               },
+               "minItems": 2,
+               "maxItems": 2
+              }
+             },
+             "additionalProperties": false
+            },
+            {
+             "type": "object",
+             "required": [
+              "kind",
+              "charges"
+             ],
+             "properties": {
+              "kind": {
+               "const": "fieldlines"
+              },
+              "style": {
+               "enum": [
+                "solid",
+                "dash",
+                "dot"
+               ]
+              },
+              "tone": {
+               "enum": [
+                "ink",
+                "muted",
+                "accent",
+                "force",
+                "velocity",
+                "accel",
+                "aux",
+                "pos",
+                "neg"
+               ]
+              },
+              "note": {
+               "type": "string"
+              },
+              "charges": {
+               "type": "array",
+               "minItems": 1,
+               "maxItems": 12,
+               "items": {
+                "type": "object",
+                "required": [
+                 "at",
+                 "q"
+                ],
+                "properties": {
+                 "at": {
+                  "type": "array",
+                  "items": {
+                   "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                 },
+                 "q": {
+                  "type": "number"
+                 }
+                },
+                "additionalProperties": false
+               }
+              },
+              "density": {
+               "type": "number",
+               "minimum": 1,
+               "maximum": 24
+              },
+              "arrows": {
+               "type": "boolean"
+              }
+             },
+             "additionalProperties": false
+            },
+            {
+             "type": "object",
+             "required": [
+              "kind",
+              "charges",
+              "levels"
+             ],
+             "properties": {
+              "kind": {
+               "const": "equipotential"
+              },
+              "style": {
+               "enum": [
+                "solid",
+                "dash",
+                "dot"
+               ]
+              },
+              "tone": {
+               "enum": [
+                "ink",
+                "muted",
+                "accent",
+                "force",
+                "velocity",
+                "accel",
+                "aux",
+                "pos",
+                "neg"
+               ]
+              },
+              "note": {
+               "type": "string"
+              },
+              "charges": {
+               "type": "array",
+               "minItems": 1,
+               "maxItems": 12,
+               "items": {
+                "type": "object",
+                "required": [
+                 "at",
+                 "q"
+                ],
+                "properties": {
+                 "at": {
+                  "type": "array",
+                  "items": {
+                   "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                 },
+                 "q": {
+                  "type": "number"
+                 }
+                },
+                "additionalProperties": false
+               }
+              },
+              "levels": {
+               "type": "array",
+               "minItems": 1,
+               "maxItems": 16,
+               "items": {
+                "type": "number"
+               }
+              },
+              "grid": {
+               "type": "integer",
+               "minimum": 40,
+               "maximum": 400
+              }
+             },
+             "additionalProperties": false
+            },
+            {
+             "type": "object",
+             "required": [
+              "kind",
+              "el",
+              "from",
+              "to"
+             ],
+             "properties": {
+              "kind": {
+               "const": "element"
+              },
+              "style": {
+               "enum": [
+                "solid",
+                "dash",
+                "dot"
+               ]
+              },
+              "tone": {
+               "enum": [
+                "ink",
+                "muted",
+                "accent",
+                "force",
+                "velocity",
+                "accel",
+                "aux",
+                "pos",
+                "neg"
+               ]
+              },
+              "note": {
+               "type": "string"
+              },
+              "el": {
+               "enum": [
+                "resistor",
+                "capacitor",
+                "inductor",
+                "battery",
+                "acsource",
+                "switch"
+               ]
+              },
+              "from": {
+               "type": "array",
+               "items": {
+                "type": "number"
+               },
+               "minItems": 2,
+               "maxItems": 2
+              },
+              "to": {
+               "type": "array",
+               "items": {
+                "type": "number"
+               },
+               "minItems": 2,
+               "maxItems": 2
+              },
+              "size": {
+               "type": "number",
+               "minimum": 0
+              },
+              "shape": {
+               "enum": [
+                "box",
+                "zigzag"
+               ]
+              },
+              "closed": {
+               "type": "boolean"
+              },
+              "label": {
+               "type": "string"
+              },
+              "offset": {
+               "type": "array",
+               "items": {
+                "type": "number"
+               },
+               "minItems": 2,
+               "maxItems": 2
+              }
+             },
+             "additionalProperties": false
+            },
+            {
+             "type": "object",
+             "required": [
+              "kind",
+              "states",
+              "processes"
+             ],
+             "properties": {
+              "kind": {
+               "const": "cycle"
+              },
+              "style": {
+               "enum": [
+                "solid",
+                "dash",
+                "dot"
+               ]
+              },
+              "tone": {
+               "enum": [
+                "ink",
+                "muted",
+                "accent",
+                "force",
+                "velocity",
+                "accel",
+                "aux",
+                "pos",
+                "neg"
+               ]
+              },
+              "note": {
+               "type": "string"
+              },
+              "states": {
+               "type": "array",
+               "minItems": 2,
+               "maxItems": 12,
+               "items": {
+                "type": "array",
+                "items": {
+                 "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+               }
+              },
+              "processes": {
+               "type": "array",
+               "minItems": 1,
+               "maxItems": 12,
+               "items": {
+                "enum": [
+                 "isothermal",
+                 "adiabatic",
+                 "isobaric",
+                 "isochoric",
+                 "line"
+                ]
+               }
+              },
+              "gamma": {
+               "type": "number",
+               "minimum": 1.0001,
+               "maximum": 3
+              },
+              "closed": {
+               "type": "boolean"
+              },
+              "arrows": {
+               "type": "boolean"
+              },
+              "names": {
+               "type": "array",
+               "items": {
+                "type": "string"
+               }
+              }
+             },
+             "additionalProperties": false
+            },
+            {
+             "type": "object",
+             "required": [
+              "kind",
+              "x",
+              "h",
+              "f"
+             ],
+             "properties": {
+              "kind": {
+               "const": "lens"
+              },
+              "style": {
+               "enum": [
+                "solid",
+                "dash",
+                "dot"
+               ]
+              },
+              "tone": {
+               "enum": [
+                "ink",
+                "muted",
+                "accent",
+                "force",
+                "velocity",
+                "accel",
+                "aux",
+                "pos",
+                "neg"
+               ]
+              },
+              "note": {
+               "type": "string"
+              },
+              "x": {
+               "type": "number"
+              },
+              "h": {
+               "type": "number",
+               "minimum": 0
+              },
+              "f": {
+               "type": "number"
+              },
+              "axis": {
+               "type": "number"
+              },
+              "foci": {
+               "type": "boolean"
+              }
+             },
+             "additionalProperties": false
+            },
+            {
+             "type": "object",
+             "required": [
+              "kind",
+              "from",
+              "until"
+             ],
+             "properties": {
+              "kind": {
+               "const": "ray"
+              },
+              "style": {
+               "enum": [
+                "solid",
+                "dash",
+                "dot"
+               ]
+              },
+              "tone": {
+               "enum": [
+                "ink",
+                "muted",
+                "accent",
+                "force",
+                "velocity",
+                "accel",
+                "aux",
+                "pos",
+                "neg"
+               ]
+              },
+              "note": {
+               "type": "string"
+              },
+              "from": {
+               "type": "array",
+               "items": {
+                "type": "number"
+               },
+               "minItems": 2,
+               "maxItems": 2
+              },
+              "slope": {
+               "type": "number"
+              },
+              "through": {
+               "type": "array",
+               "items": {
+                "type": "number"
+               },
+               "minItems": 2,
+               "maxItems": 2
+              },
+              "until": {
+               "type": "number"
+              },
+              "lenses": {
+               "type": "array",
+               "maxItems": 6,
+               "items": {
+                "type": "object",
+                "required": [
+                 "x",
+                 "f"
+                ],
+                "properties": {
+                 "x": {
+                  "type": "number"
+                 },
+                 "f": {
+                  "type": "number"
+                 }
+                },
+                "additionalProperties": false
+               }
+              },
+              "axis": {
+               "type": "number"
+              },
+              "virtual": {
+               "type": "number"
+              }
+             },
+             "additionalProperties": false
+            },
+            {
+             "type": "object",
+             "required": [
+              "kind",
+              "at",
               "tex"
              ],
              "properties": {
@@ -993,7 +1532,9 @@
                 "force",
                 "velocity",
                 "accel",
-                "aux"
+                "aux",
+                "pos",
+                "neg"
                ]
               },
               "note": {

@@ -3,24 +3,28 @@
 //   layoutFigure() は DOM を使わない（テストで座標・ラベルの位置関係を確かめる）。figureHTML() が SVG と KaTeX のラベルの層を作る。
 //   色は CSS 変数（ライト／ダーク）。線の意味は色だけでなく線種（実線・破線・点線）でも区別する。
 import { parse, compile } from '../parser.js';
+import { fieldLines, potentialAt, contourSegments, cycleLegs, legPoints, traceRay } from './physfig.js';
 
-export const FILE_VERSION = '0.15.0';
+export const FILE_VERSION = '0.16.0';
 const W = 1000;   // SVG の viewBox の幅（高さは view の縦横比から）
 const DASH = { solid: '', dash: '14 9', dot: '3 7' };
 const escAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 export function layoutFigure(fig) {
   const [x0, x1, y0, y1] = fig.view;
-  const H = W * (y1 - y0) / (x1 - x0);   // 丸めない（縦横の縮尺をちょうど同じに）
+  // 縦横の縮尺は同じ（丸めない）。aspect（高さ ÷ 幅）を指定したときだけ縦横の縮尺が違ってよい（P-V 図など、軸の単位が違う図）
+  const H = fig.aspect ? W * fig.aspect : W * (y1 - y0) / (x1 - x0);
   const X = (x) => (x - x0) / (x1 - x0) * W, Y = (y) => (y1 - y) / (y1 - y0) * H;
   const P = (p) => [X(p[0]), Y(p[1])];
-  const sx = W / (x1 - x0);   // 物理の長さ 1 が何画素か（縦横同じ縮尺）
-  const out = { W, H, svg: [], labels: [], vectors: [], warnings: [] };
+  const sx = W / (x1 - x0), sy = H / (y1 - y0);   // 物理の長さ 1 が何画素か（aspect が無ければ sx = sy）
+  const out = { W, H, svg: [], labels: [], vectors: [], warnings: [], lines: [], contours: [], legs: [], rays: [] };
+  const f2 = (v) => +v.toFixed(2);
+  const ptsPx = (arr) => arr.map(p => p.map(f2).join(',')).join(' ');
   const cls = (it, base) => `fg ${base} tone-${it.tone || 'ink'}`;
   const dash = (it) => it.style && DASH[it.style] ? ` stroke-dasharray="${DASH[it.style]}"` : '';
   const pts = (arr) => arr.map(p => P(p).map(v => +v.toFixed(2)).join(',')).join(' ');
   const label = (at, tex, anchor = 'c', offset = [0, 0], src = '') => {
-    const [lx, ly] = [X(at[0]) + offset[0] * sx, Y(at[1]) - offset[1] * sx];
+    const [lx, ly] = [X(at[0]) + offset[0] * sx, Y(at[1]) - offset[1] * sy];
     out.labels.push({ x: lx / W * 100, y: ly / H * 100, px: [lx, ly], tex, anchor, src });
   };
   const arrowHead = (a, b, it, size = 18) => {
@@ -107,6 +111,160 @@ export function layoutFigure(fig) {
         if (arr.length >= 2) out.svg.push(`<polyline class="${cls(it, 'stroke')}" points="${pts(arr)}"${dash(it)}/>`);
         else out.warnings.push('曲線の点が足りません');
         out.curves = (out.curves || []).concat([arr]);
+        break;
+      }
+      case 'charge': {
+        const c = P(it.at), r = (it.r || (x1 - x0) * 0.03) * sx, t = { ...it, tone: it.tone || (it.q > 0 ? 'pos' : 'neg') };
+        const g = r * 0.55;
+        out.svg.push(`<circle class="${cls(t, 'fill')}" cx="${f2(c[0])}" cy="${f2(c[1])}" r="${f2(r)}"/>`
+          + `<path class="fg glyph" d="M ${f2(c[0] - g)} ${f2(c[1])} H ${f2(c[0] + g)}${it.q > 0 ? ` M ${f2(c[0])} ${f2(c[1] - g)} V ${f2(c[1] + g)}` : ''}"/>`);
+        if (it.label) label(it.at, it.label, 'c', it.offset || [0, -(it.r || (x1 - x0) * 0.03) * 2.2], 'charge');
+        break;
+      }
+      case 'fieldlines': {
+        const t = { ...it, tone: it.tone || 'accent' };
+        const lines = fieldLines(it.charges, { bounds: fig.view, density: it.density || 8 });
+        for (const L of lines) {
+          const px = L.points.map(P);
+          out.svg.push(`<polyline class="${cls(t, 'stroke thin')}" points="${ptsPx(px)}"${dash(t)}/>`);
+          // 向きの矢印：図の中に見えている部分の、長さの真ん中
+          const inside = px.filter(q => q[0] >= 0 && q[0] <= W && q[1] >= 0 && q[1] <= H);
+          if (it.arrows !== false && inside.length > 4) {
+            let tot = 0; const cum = [0];
+            for (let k = 1; k < inside.length; k++) { tot += Math.hypot(inside[k][0] - inside[k - 1][0], inside[k][1] - inside[k - 1][1]); cum.push(tot); }
+            const k = Math.max(1, cum.findIndex(v => v >= tot * 0.5));
+            const a = inside[k - 1], b = inside[k];
+            const [ua, ub] = L.dir > 0 ? [a, b] : [b, a];
+            if (Math.hypot(b[0] - a[0], b[1] - a[1]) > 0.01) out.svg.push(arrowHead(ua, ub, t, 13));
+          }
+        }
+        out.lines.push(...lines);
+        break;
+      }
+      case 'equipotential': {
+        const t = { ...it, tone: it.tone || 'aux', style: it.style || 'dash' };
+        const rMask = (x1 - x0) * 0.02;
+        const skip = (x, y) => it.charges.some(c => Math.hypot(x - c.at[0], y - c.at[1]) < rMask);
+        for (const lv of it.levels) {
+          const segs = contourSegments((x, y) => potentialAt(it.charges, [x, y]), fig.view, lv, { nx: it.grid || 160, skip });
+          if (!segs.length) { out.warnings.push(`等電位線 V=${lv} が図の中にありません`); continue; }
+          out.svg.push(`<path class="${cls(t, 'stroke thin')}" d="${segs.map(([a, b]) => { const A = P(a), B = P(b); return `M${f2(A[0])} ${f2(A[1])}L${f2(B[0])} ${f2(B[1])}`; }).join('')}"${dash(t)}/>`);
+          out.contours.push({ level: lv, segs });
+        }
+        break;
+      }
+      case 'element': {
+        const a = P(it.from), b = P(it.to), Lp = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        if (!(Lp > 0)) { out.warnings.push('回路の素子の両端が同じ点です'); break; }
+        const u = [(b[0] - a[0]) / Lp, (b[1] - a[1]) / Lp], n = [u[1], -u[0]];   // n は画面での左（物理の座標で from→to の左）
+        const S = Math.min(it.size ? it.size * sx : Math.min(Lp * 0.5, W * 0.13), Lp), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+        const at = (s, h = 0) => [m[0] + u[0] * s + n[0] * h, m[1] + u[1] * s + n[1] * h];
+        const seg = (p, q) => `M ${f2(p[0])} ${f2(p[1])} L ${f2(q[0])} ${f2(q[1])} `;
+        let d = '', extra = '';
+        const lead = (s0, s1) => seg(a, at(-s0)) + seg(at(s1), b);
+        switch (it.el) {
+          case 'resistor':
+            if (it.shape === 'zigzag') {
+              d = lead(S / 2, S / 2) + `M ${at(-S / 2).map(f2).join(' ')} `;
+              for (let k = 1; k <= 6; k++) d += `L ${at(-S / 2 + S * (k - 0.5) / 6, (k % 2 ? 1 : -1) * S * 0.16).map(f2).join(' ')} `;
+              d += `L ${at(S / 2).map(f2).join(' ')}`;
+            } else d = lead(S / 2, S / 2) + `M ${at(-S / 2, S * 0.15).map(f2).join(' ')} L ${at(S / 2, S * 0.15).map(f2).join(' ')} L ${at(S / 2, -S * 0.15).map(f2).join(' ')} L ${at(-S / 2, -S * 0.15).map(f2).join(' ')} Z`;
+            break;
+          case 'capacitor': {
+            const g = S * 0.12;
+            d = lead(g, g) + seg(at(-g, S * 0.4), at(-g, -S * 0.4)) + seg(at(g, S * 0.4), at(g, -S * 0.4));
+            break;
+          }
+          case 'battery': {   // to の側が正極（長い板）
+            const g = S * 0.1;
+            d = lead(g, g) + seg(at(g, S * 0.42), at(g, -S * 0.42));
+            extra = `<path class="${cls(it, 'stroke thick')}" d="${seg(at(-g, S * 0.2), at(-g, -S * 0.2))}"/>`;
+            break;
+          }
+          case 'inductor': {
+            const k = 4, r = S / (2 * k);
+            d = lead(S / 2, S / 2) + `M ${at(-S / 2).map(f2).join(' ')} `;
+            for (let j = 1; j <= k; j++) d += `A ${f2(r)} ${f2(r)} 0 0 ${u[0] >= 0 ? 1 : 0} ${at(-S / 2 + 2 * r * j).map(f2).join(' ')} `;
+            break;
+          }
+          case 'acsource': {
+            const r = S * 0.32, c = at(0);
+            d = lead(r, r);
+            let w = '';
+            for (let k = 0; k <= 24; k++) { const s = -r * 0.6 + 1.2 * r * k / 24; const q = at(s, -Math.sin(2 * Math.PI * k / 24) * r * 0.3); w += `${k ? 'L' : 'M'} ${q.map(f2).join(' ')} `; }
+            extra = `<circle class="${cls(it, 'stroke')}" cx="${f2(c[0])}" cy="${f2(c[1])}" r="${f2(r)}"/><path class="${cls(it, 'stroke thin')}" d="${w}"/>`;
+            break;
+          }
+          case 'switch': {
+            const p0 = at(-S / 2), ang = Math.PI / 6, q = [p0[0] + S * (u[0] * Math.cos(ang) + n[0] * Math.sin(ang)), p0[1] + S * (u[1] * Math.cos(ang) + n[1] * Math.sin(ang))];
+            d = lead(S / 2, S / 2) + (it.closed ? seg(p0, at(S / 2)) : seg(p0, q));
+            extra = [p0, at(S / 2)].map(c => `<circle class="${cls(it, 'stroke')}" cx="${f2(c[0])}" cy="${f2(c[1])}" r="${f2(S * 0.05)}"/>`).join('');
+            break;
+          }
+          default: out.warnings.push(`未対応の回路の素子「${it.el}」`); d = seg(a, b);
+        }
+        out.svg.push(`<path class="${cls(it, 'stroke')}" d="${d}"${dash(it)}/>` + extra);
+        if (it.label) {
+          const mp = [(it.from[0] + it.to[0]) / 2, (it.from[1] + it.to[1]) / 2], up = [(it.to[0] - it.from[0]), (it.to[1] - it.from[1])], ul = Math.hypot(up[0], up[1]);
+          const ext = { resistor: 0.17, capacitor: 0.4, battery: 0.42, inductor: 0.14, acsource: 0.32, switch: 0.5 }[it.el] || 0.3;
+          const h = (ext * S + 26) / sx;   // 素子の左（物理の座標）に、記号の幅＋26px 離して置く
+          label([mp[0] - up[1] / ul * h, mp[1] + up[0] / ul * h], it.label, 'c', it.offset || [0, 0], 'element');
+        }
+        break;
+      }
+      case 'cycle': {
+        const g = it.gamma || 5 / 3, t = { ...it, tone: it.tone || 'accent' };
+        const legs = cycleLegs(it);
+        for (const L of legs) {
+          const pp = legPoints(L, g), px = pp.map(P);
+          out.svg.push(`<polyline class="${cls(t, 'stroke')}" points="${ptsPx(px)}"${dash(t)}/>`);
+          if (it.arrows !== false) {   // 過程の向き：曲線の長さの真ん中
+            let tot = 0; const cum = [0];
+            for (let k = 1; k < px.length; k++) { tot += Math.hypot(px[k][0] - px[k - 1][0], px[k][1] - px[k - 1][1]); cum.push(tot); }
+            const k = Math.max(1, cum.findIndex(v => v >= tot * 0.55));
+            const A = px[k - 1], B = px[k];
+            const dd = Math.hypot(B[0] - A[0], B[1] - A[1]);
+            const back = [B[0] - (B[0] - A[0]) / dd * 10, B[1] - (B[1] - A[1]) / dd * 10];
+            if (dd > 0) out.svg.push(arrowHead(back, B, t, 18));
+          }
+          out.legs.push({ ...L, points: pp });
+        }
+        const cxp = it.states.reduce((s, q) => s + X(q[0]), 0) / it.states.length, cyp = it.states.reduce((s, q) => s + Y(q[1]), 0) / it.states.length;
+        it.states.forEach((q, i) => {
+          const c = P(q);
+          out.svg.push(`<circle class="${cls(t, 'fill')}" cx="${f2(c[0])}" cy="${f2(c[1])}" r="7"/>`);
+          if (it.names && it.names[i]) {   // 重心から外向きに 34px 離す
+            const dx = c[0] - cxp, dy = c[1] - cyp, dn = Math.hypot(dx, dy) || 1;
+            const lp = [c[0] + dx / dn * 34, c[1] + dy / dn * 34];
+            out.labels.push({ x: lp[0] / W * 100, y: lp[1] / H * 100, px: lp, tex: it.names[i], anchor: 'c', src: 'cycle' });
+          }
+        });
+        break;
+      }
+      case 'lens': {
+        const y0 = it.axis || 0, t = { ...it, tone: it.tone || 'ink' };
+        const top = P([it.x, y0 + it.h]), bot = P([it.x, y0 - it.h]);
+        // 凸レンズは外向き、凹レンズは内向きの矢じり（教科書の略記）
+        const tip = (p, q) => it.f > 0 ? arrowHead(q, p, t, 16) : arrowHead([p[0], p[1] - Math.sign(q[1] - p[1]) * 14], p, t, 16);
+        out.svg.push(`<line class="${cls(t, 'stroke thick')}" x1="${f2(top[0])}" y1="${f2(top[1])}" x2="${f2(bot[0])}" y2="${f2(bot[1])}"/>` + tip(top, bot) + tip(bot, top));
+        if (it.foci) for (const s of [-1, 1]) { const c = P([it.x + s * Math.abs(it.f), y0]); out.svg.push(`<circle class="${cls(t, 'fill')}" cx="${f2(c[0])}" cy="${f2(c[1])}" r="6"/>`); }
+        break;
+      }
+      case 'ray': {
+        const t = { ...it, tone: it.tone || 'accent' };
+        const R = traceRay({ from: it.from, slope: it.slope, through: it.through, lenses: it.lenses || [], axis: it.axis || 0, until: it.until });
+        const px = R.points.map(P);
+        out.svg.push(`<polyline class="${cls(t, 'stroke')}" points="${ptsPx(px)}"${dash(t)}/>`);
+        for (let k = 1; k < px.length; k++) {   // 各区間の真ん中に向きの矢じり
+          const A = px[k - 1], B = px[k], M = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], dd = Math.hypot(B[0] - A[0], B[1] - A[1]);
+          if (dd > 40) out.svg.push(arrowHead([M[0] - (B[0] - A[0]) / dd, M[1] - (B[1] - A[1]) / dd], M, t, 14));
+        }
+        if (it.virtual != null) {   // 虚像：最後の区間を x = virtual まで逆にのばす（点線）
+          const last = R.points[R.points.length - 2], q = [it.virtual, last[1] + R.slope * (it.virtual - last[0])];
+          const A = P(last), B = P(q);
+          out.svg.push(`<line class="${cls({ ...t, style: 'dot' }, 'stroke thin')}" x1="${f2(A[0])}" y1="${f2(A[1])}" x2="${f2(B[0])}" y2="${f2(B[1])}" stroke-dasharray="${DASH.dot}"/>`);
+        }
+        out.rays.push(R);
         break;
       }
       case 'label':

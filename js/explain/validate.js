@@ -5,8 +5,10 @@
 //      誤りの場所を正確に言うために使う（標準の検査器は無視する）
 //   2. スキーマでは書けない意味の検査：ID の一意性、確認の状態、式が読めて有限の値を出すこと、参照先（物理図・モデル・問題）の存在
 import { parse, compile, freeVars } from '../parser.js';
+import { cycleProblems } from './physfig.js';
 
-export const FILE_VERSION = '0.15.0';
+export const FILE_VERSION = '0.16.0';
+export const PLACEHOLDER = '【要記入】';
 
 const typeOf = (v) => v === null ? 'null' : Array.isArray(v) ? 'array' : Number.isInteger(v) ? 'integer' : typeof v;
 const typeOk = (v, t) => (Array.isArray(t) ? t : [t]).some(x => x === typeOf(v) || (x === 'number' && typeof v === 'number' && Number.isFinite(v)));
@@ -81,6 +83,11 @@ export function validateSemantics(ex, ctx = {}) {
   const r = ex.review || {};
   if (r.status === 'human-checked' && !r.human) err('$.review', '人の確認の記録（human）が無いのに「human-checked」になっています');
   if (r.status === 'ai-draft' && r.human) err('$.review', '人の確認の記録があるのに「ai-draft」のままです');
+  // テンプレートの「【要記入】」が残っていたら公開しない（制作画面では下書きとしてだけ置ける）
+  const todo = [];
+  const walkStr = (v, p) => { if (typeof v === 'string') { if (v.includes(PLACEHOLDER)) todo.push(p); } else if (Array.isArray(v)) v.forEach((x, k) => walkStr(x, `${p}[${k}]`)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walkStr(x, `${p}.${k}`); };
+  walkStr(ex, '$');
+  for (const p of todo) err(p, `まだ書いていないところ（${PLACEHOLDER}）があります`);
   const seen = new Set();
   ex.blocks.forEach((b, i) => {
     const p = `$.blocks[${i}]`;
@@ -103,6 +110,22 @@ export function validateSemantics(ex, ctx = {}) {
           else if (!it.fn || !it.x) err(q, '曲線には fn と x が必要です');
           else { const m = checkFn(it.fn, it.params, it.x); if (m) err(q, m); }
         }
+        // v0.16 の部品
+        if ((it.kind === 'charge' && it.q === 0) || ((it.kind === 'fieldlines' || it.kind === 'equipotential') && it.charges.some(c => c.q === 0))) err(q, '電荷 q が 0 です');
+        if (it.kind === 'fieldlines' || it.kind === 'equipotential') {
+          const at = it.charges.map(c => c.at.join(','));
+          if (new Set(at).size !== at.length) err(q, '同じ位置に電荷が 2 つあります');
+        }
+        if (it.kind === 'element' && it.from[0] === it.to[0] && it.from[1] === it.to[1]) err(q, '素子の両端（from・to）が同じ点です');
+        if (it.kind === 'cycle') for (const m of cycleProblems(it)) err(q, m);
+        if (it.kind === 'cycle' && it.names && it.names.length !== it.states.length) err(q, `状態の名前（names）は状態と同じ ${it.states.length} 個にしてください`);
+        if (it.kind === 'lens' && it.f === 0) err(q, 'レンズの焦点距離 f が 0 です');
+        if (it.kind === 'ray') {
+          if (it.slope == null && !it.through) err(q, '光線には初めの傾き slope か、通る点 through が必要です');
+          if (it.through && it.through[0] === it.from[0]) err(q, '通る点 through が出発点の真上・真下です（傾きが決まりません）');
+          if (!(it.until > it.from[0])) err(q, '光線は左から右へ：until は出発点の x より大きくしてください');
+          if ((it.lenses || []).some(L => L.f === 0)) err(q, 'レンズの焦点距離 f が 0 です');
+        }
       });
     }
     if (b.type === 'simulation' && ctx.models) {
@@ -124,3 +147,45 @@ export function validateExplanation(ex, schema, ctx = {}) {
 
 // 表示の側で使う：既知のブロックの型（未対応の型は安全に飛ばす）
 export const KNOWN_BLOCKS = new Set(['section', 'paragraph', 'intuition', 'prerequisite', 'formula', 'derivation', 'calculation', 'diagram', 'graph', 'table', 'why', 'check', 'pitfall', 'summary', 'simulation', 'reference']);
+
+// 解説の中の数式をすべて取り出す（[場所, TeX, 表示数式か]）
+export function texOf(ex) {
+  const out = [];
+  const inline = (where, s) => {
+    if (typeof s !== 'string') return;
+    const parts = s.split('$');
+    if (parts.length % 2 === 0) out.push([where, null, false, `「$」の数が奇数です：${s.slice(0, 40)}`]);
+    for (let i = 1; i < parts.length; i += 2) out.push([where, parts[i], false]);
+  };
+  ex.blocks.forEach((b, i) => {
+    const w = `blocks[${i}]<${b.type}:${b.id}>`;
+    for (const k of ['title', 'text', 'q', 'a', 'meaning', 'conditions', 'caption', 'wrong', 'right', 'result', 'name', 'alt']) inline(`${w}.${k}`, b[k]);
+    if (b.tex) out.push([`${w}.tex`, b.tex, true]);
+    (b.steps || []).forEach((s, j) => { out.push([`${w}.steps[${j}].tex`, s.tex, true]); inline(`${w}.steps[${j}].reason`, s.reason); });
+    (b.symbols || []).forEach((s, j) => { out.push([`${w}.symbols[${j}]`, s[0], false]); inline(`${w}.symbols[${j}].meaning`, s[1]); });
+    (b.items || []).forEach((it, j) => inline(`${w}.items[${j}]`, it.text));
+    for (const k of ['points', 'criteria']) (b[k] || []).forEach((t, j) => inline(`${w}.${k}[${j}]`, t));
+    (b.columns || []).forEach((t, j) => inline(`${w}.columns[${j}]`, t));
+    (b.rows || []).forEach((r, j) => r.forEach((t, c) => inline(`${w}.rows[${j}][${c}]`, t)));
+    if (b.figure && Array.isArray(b.figure.items)) b.figure.items.forEach((it, j) => {
+      if (it.kind === 'label') out.push([`${w}.figure.items[${j}]`, it.tex, false]);
+      (it.names || []).forEach((t, k) => out.push([`${w}.figure.items[${j}].names[${k}]`, t, false]));
+      for (const k of ['label', 'xLabel', 'yLabel']) if (it[k]) out.push([`${w}.figure.items[${j}].${k}`, it[k], false]);
+    });
+  });
+  return out;
+}
+
+// 数式を KaTeX で描けるか（katex は vendor/katex.min.js。node でもブラウザでも同じ）→ {count, errors:[{path,msg}]}
+export function texErrors(ex, katex) {
+  const errors = [];
+  let count = 0;
+  if (!ex || !Array.isArray(ex.blocks)) return { count, errors };
+  for (const [where, tex, display, bad] of texOf(ex)) {
+    if (bad) { errors.push({ path: where, msg: bad }); continue; }
+    count++;
+    try { katex.renderToString(tex, { displayMode: display, throwOnError: true, strict: 'ignore' }); }
+    catch (e) { errors.push({ path: where, msg: `数式を描けません：${String(e.message).slice(0, 120)}` }); }
+  }
+  return { count, errors };
+}

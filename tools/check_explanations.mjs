@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { validateExplanation } from '../js/explain/validate.js';
+import { validateExplanation, texOf, texErrors } from '../js/explain/validate.js';
 import { MODELS } from '../js/phys/models.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -23,32 +23,8 @@ export function loadContext() {
   return { schema, problemIds, diagramIds, models };
 }
 
-// 解説の中の数式をすべて取り出す（[場所, TeX, 表示数式か]）
-export function texOf(ex) {
-  const out = [];
-  const inline = (where, s) => {
-    if (typeof s !== 'string') return;
-    const parts = s.split('$');
-    if (parts.length % 2 === 0) out.push([where, null, false, `「$」の数が奇数です：${s.slice(0, 40)}`]);
-    for (let i = 1; i < parts.length; i += 2) out.push([where, parts[i], false]);
-  };
-  ex.blocks.forEach((b, i) => {
-    const w = `blocks[${i}]<${b.type}:${b.id}>`;
-    for (const k of ['title', 'text', 'q', 'a', 'meaning', 'conditions', 'caption', 'wrong', 'right', 'result', 'name', 'alt']) inline(`${w}.${k}`, b[k]);
-    if (b.tex) out.push([`${w}.tex`, b.tex, true]);
-    (b.steps || []).forEach((s, j) => { out.push([`${w}.steps[${j}].tex`, s.tex, true]); inline(`${w}.steps[${j}].reason`, s.reason); });
-    (b.symbols || []).forEach((s, j) => { out.push([`${w}.symbols[${j}]`, s[0], false]); inline(`${w}.symbols[${j}].meaning`, s[1]); });
-    (b.items || []).forEach((it, j) => inline(`${w}.items[${j}]`, it.text));
-    for (const k of ['points', 'criteria']) (b[k] || []).forEach((t, j) => inline(`${w}.${k}[${j}]`, t));
-    (b.columns || []).forEach((t, j) => inline(`${w}.columns[${j}]`, t));
-    (b.rows || []).forEach((r, j) => r.forEach((t, c) => inline(`${w}.rows[${j}][${c}]`, t)));
-    if (b.figure) b.figure.items.forEach((it, j) => {
-      if (it.kind === 'label') out.push([`${w}.figure.items[${j}]`, it.tex, false]);
-      for (const k of ['label', 'xLabel', 'yLabel']) if (it[k]) out.push([`${w}.figure.items[${j}].${k}`, it[k], false]);
-    });
-  });
-  return out;
-}
+// 数式の取り出しと KaTeX での検査は js/explain/validate.js（制作画面と同じもの）
+export { texOf };
 
 export function checkAll(ctx = loadContext()) {
   const dir = join(ROOT, 'content/explanations');
@@ -60,12 +36,9 @@ export function checkAll(ctx = loadContext()) {
     try { ex = JSON.parse(readFileSync(join(dir, f), 'utf8')); } catch (e) { report.push({ file: f, path: '$', msg: `JSON が読めません：${e.message}` }); continue; }
     for (const e of validateExplanation(ex, ctx.schema, { ...ctx, fileName: f })) report.push({ file: f, ...e });
     if (!Array.isArray(ex.blocks)) continue;
-    for (const [where, tex, display, err] of texOf(ex)) {
-      if (err) { report.push({ file: f, path: where, msg: err }); continue; }
-      nTex++;
-      try { katex.renderToString(tex, { displayMode: display, throwOnError: true, strict: 'ignore' }); }
-      catch (e) { report.push({ file: f, path: where, msg: `数式を描けません：${String(e.message).slice(0, 120)}` }); }
-    }
+    const t = texErrors(ex, katex);
+    nTex += t.count;
+    for (const e of t.errors) report.push({ file: f, ...e });
   }
   return { files, report, nTex };
 }
