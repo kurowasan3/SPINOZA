@@ -1,0 +1,47 @@
+/* 構造化解説の制作・確認画面（手元専用）。アプリの css/style.css の上に重ねる */
+body.author { margin: 0; background: var(--bg); color: var(--text); }
+.au-head { padding: 10px 16px 4px; border-bottom: 1px solid var(--line); }
+.au-head h1 { font-size: 18px; margin: 0 0 2px; }
+.au-head p { margin: 0 0 6px; }
+.au-main { display: grid; grid-template-columns: 260px minmax(380px, 1fr) minmax(400px, 1fr); gap: 12px; padding: 12px; align-items: start; }
+@media (max-width: 1100px) { .au-main { grid-template-columns: 1fr; } }
+.au-list, .au-edit, .au-view { min-width: 0; }
+.au-new { display: grid; gap: 6px; margin-bottom: 10px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; }
+.au-new label, .au-review label { display: grid; gap: 2px; font-size: 13px; }
+.au-main input[type=search], .au-main input:not([type]), .au-main select { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card, var(--bg)); color: var(--text); min-height: 36px; }
+#filter { width: 100%; box-sizing: border-box; margin-bottom: 6px; }
+.au-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 70vh; overflow: auto; }
+.au-item { width: 100%; text-align: left; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.au-item.cur { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.au-pid { font-family: ui-monospace, monospace; font-weight: 600; }
+.au-title { flex: 1 1 100%; font-size: 13px; }
+.au-st { font-size: 12px; padding: 1px 7px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.au-st.ok { color: #1f7a45; }
+.au-st.wait { color: #9a6200; }
+.au-st.bad { color: #c0392b; }
+:root[data-theme="dark"] .au-st.ok { color: #6fd39a; }
+:root[data-theme="dark"] .au-st.wait { color: #f0b85a; }
+:root[data-theme="dark"] .au-st.bad { color: #ff8a7a; }
+.au-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+.au-bar .btn { min-height: 36px; padding: 4px 10px; font-size: 14px; }
+.au-msg { min-height: 1.4em; margin: 2px 0 6px; font-size: 13.5px; }
+.au-msg.ok { color: #1f7a45; } .au-msg.bad { color: #c0392b; } .au-msg.warn { color: #9a6200; }
+:root[data-theme="dark"] .au-msg.ok { color: #6fd39a; } :root[data-theme="dark"] .au-msg.bad { color: #ff8a7a; } :root[data-theme="dark"] .au-msg.warn { color: #f0b85a; }
+#src { width: 100%; box-sizing: border-box; height: 46vh; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card, var(--bg)); color: var(--text); tab-size: 1; white-space: pre; }
+.au-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+.au-split h2, .au-review h2 { font-size: 14px; margin: 4px 0; }
+.au-outline, .au-errors { margin: 0; padding: 0; list-style: none; max-height: 34vh; overflow: auto; font-size: 13px; }
+.au-outline li { display: flex; align-items: center; gap: 4px; border-bottom: 1px solid var(--line); }
+.au-outline li.sel { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.au-blk, .au-err { flex: 1; text-align: left; background: none; border: 0; color: inherit; font: inherit; padding: 5px 4px; cursor: pointer; min-height: 32px; }
+.au-type { display: inline-block; min-width: 6.5em; font-weight: 600; }
+.au-ops button { background: none; border: 1px solid var(--line); border-radius: 6px; color: inherit; min-width: 28px; min-height: 28px; cursor: pointer; }
+.au-errors code { font-size: 11.5px; color: var(--ink-2); }
+.au-badge.ok { color: #1f7a45; } .au-badge.bad { color: #c0392b; }
+.au-problem { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 6px; }
+.au-problem summary { cursor: pointer; min-height: 36px; display: flex; align-items: center; }
+.au-frame { max-width: 390px; margin: 0 auto; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; max-height: 72vh; overflow: auto; background: var(--bg); }
+.au-hl { outline: 3px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 3px; border-radius: 6px; }
+.au-review { margin-top: 12px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; display: grid; gap: 6px; }
+.au-review p { margin: 0; }
+.au-confirm { display: flex !important; gap: 8px; align-items: flex-start; }

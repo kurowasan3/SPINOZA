@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>構造化解説の制作・確認（手元専用）— SPINOZA</title>
+<link rel="stylesheet" href="../vendor/katex.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="author.css">
+<script defer src="../vendor/katex.min.js"></script>
+<script defer src="../vendor/auto-render.min.js"></script>
+</head>
+<body class="author">
+<div class="au-head">
+  <h1>構造化解説の制作・確認</h1>
+  <p class="muted small">手元専用（<code>node tools/author_server.mjs</code>）。公開するアプリには入りません。保存できるのは検査に通った解説だけで、確認の状態は「人の確認」の欄からしか変わりません。</p>
+</div>
+<main class="au-main">
+  <section class="au-list" aria-label="解説の一覧">
+    <div class="au-new">
+      <label>問題 ID <input id="newPid" placeholder="EM-01-001" pattern="[A-Z]{2}-\d{2}-\d{3}" autocomplete="off"></label>
+      <label>作成者 <input id="newAuthor" placeholder="例：島田 / AI（Claude）" autocomplete="off"></label>
+      <button id="newBtn" class="btn">骨組みから作る</button>
+    </div>
+    <input id="filter" type="search" placeholder="絞り込み（ID・題）" aria-label="絞り込み">
+    <ul id="items" class="au-items"></ul>
+  </section>
+
+  <section class="au-edit" aria-label="編集">
+    <div class="au-bar">
+      <b id="curPid">（解説を選んでください）</b>
+      <select id="tplSel" aria-label="挿入するテンプレート"></select>
+      <button id="tplBtn" class="btn">選んだブロックの後ろに入れる</button>
+      <button id="fmtBtn" class="btn">整形</button>
+      <button id="saveBtn" class="btn primary">保存</button>
+      <button id="draftBtn" class="btn">下書きとして置く</button>
+    </div>
+    <p id="msg" class="au-msg" role="status" aria-live="polite"></p>
+    <textarea id="src" spellcheck="false" aria-label="解説の JSON" disabled></textarea>
+    <div class="au-split">
+      <div>
+        <h2>ブロック</h2>
+        <ol id="outline" class="au-outline"></ol>
+      </div>
+      <div>
+        <h2>検査 <span id="errCount" class="au-badge"></span></h2>
+        <ul id="errors" class="au-errors"></ul>
+      </div>
+    </div>
+    <details class="au-problem" open>
+      <summary>問題文・答え（読むだけ）</summary>
+      <div id="problem" class="qhtml"></div>
+    </details>
+  </section>
+
+  <section class="au-view" aria-label="プレビューと人の確認">
+    <div class="au-bar">
+      <b>プレビュー</b>
+      <label><input type="radio" name="pw" value="390" checked> スマホ幅</label>
+      <label><input type="radio" name="pw" value="760"> 広い幅</label>
+      <label><input type="checkbox" id="dark"> ダーク</label>
+    </div>
+    <div id="previewFrame" class="au-frame"><div id="preview" class="ex-page"></div></div>
+    <div id="review" class="au-review"></div>
+  </section>
+</main>
+<script type="module" src="author.js"></script>
+</body>
+</html>

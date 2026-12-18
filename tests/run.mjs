@@ -51,6 +51,8 @@ process.exit(ok ? 0 : 1);`]],
   ['物理ワークベンチの回帰テスト（独立監査の再現入力：C1〜C3・M1〜M7）', 'node', ['tests/phys_regress.test.mjs']],
   ['構造化解説の検査（スキーマ・意味・数式）', 'node', ['tools/check_explanations.mjs', '--quiet']],
   ['構造化解説の単体テスト（不正なデータ・新旧の共存・グラフの数値・図の配置・解説の数学）', 'node', ['tests/explain.test.mjs']],
+  ['図の部品の物理（電気力線・等電位線・P-V サイクル・薄いレンズの光線・回路の素子）', 'node', ['tests/physfig.test.mjs']],
+  ['構造化解説の制作・確認環境（確認の状態を守る・テンプレート・配信に入らない）', 'node', ['tests/author.test.mjs']],
   ['品質監査（人の記入の検証・優先順）の単体テスト', py, ['tests/audit_problems_test.py']],
   ['自動検証（verify_math）の単体テスト', py, ['tests/verify_math_test.py']],
   ['答えの照合（crosscheck_answers）の単体テスト', py, ['tests/crosscheck_test.py']],
@@ -75,7 +77,7 @@ process.exit(ok ? 0 : 1);`]],
   ['問題の図（自動で取り出した式・管理表の「図の式」）', 'node', ['tests/figures.test.mjs']],
   ['配信用の dist/（必要なファイルだけ・CSP・配信してはいけないものが無い）', py, ['tools/build_dist.py', path.join(tmp, 'dist')]],
 ];
-if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['確認ワークベンチ（人の名前だけ記録・CSV の往復・ライト／ダーク）', 'node', ['tests/e2e_review.mjs']], ['画面の測定（コントラスト・フォーカス・aria-pressed。自動で測れる範囲だけ）', 'node', ['tests/e2e_ui.mjs']], ['物理ワークベンチの通し操作（#lab）', 'node', ['tests/e2e_lab.mjs']], ['構造化解説の通し操作（画面幅・ダーク・オフライン・ワークベンチへの引き継ぎ・学習記録への非干渉）', 'node', ['tests/e2e_explain.mjs']]);
+if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['確認ワークベンチ（人の名前だけ記録・CSV の往復・ライト／ダーク）', 'node', ['tests/e2e_review.mjs']], ['画面の測定（コントラスト・フォーカス・aria-pressed。自動で測れる範囲だけ）', 'node', ['tests/e2e_ui.mjs']], ['物理ワークベンチの通し操作（#lab）', 'node', ['tests/e2e_lab.mjs']], ['構造化解説の通し操作（画面幅・ダーク・オフライン・分けた読み込み・ワークベンチへの引き継ぎ・学習記録への非干渉）', 'node', ['tests/e2e_explain.mjs']], ['構造化解説の制作・確認画面（テンプレート・プレビュー・人の確認）', 'node', ['tests/e2e_author.mjs']]);
 
 let failed = 0;
 for (const [name, cmd, args] of steps) {
