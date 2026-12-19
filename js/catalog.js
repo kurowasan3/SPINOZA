@@ -407,7 +407,9 @@ export function loadExplanationIndex() {
   }
   return explanationIndex;
 }
-// 問題 1 問の構造化解説（無ければ null）。読めなかったとき（オフラインでまだ開いていない等）も null で、旧形式の解説だけになる
+// 一覧に構造化解説がある問題か（本体を読めるかどうかとは別。オフラインで「無い」と「読めない」を区別する）
+export async function hasExplanation(pid) { return (await loadExplanationIndex()).has(pid); }
+// 問題 1 問の構造化解説（無ければ null）。読めなかったとき（オフラインでまだ開いていない等）も null。区別は hasExplanation で
 export async function loadExplanation(pid) {
   const idx = await loadExplanationIndex();
   const h = idx.get(pid);

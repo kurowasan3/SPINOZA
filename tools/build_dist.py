@@ -165,6 +165,8 @@ def check(out):
     # 一覧の全問の本文が dist にちょうど1つずつあり，塊のハッシュが一覧と合うこと（開発環境では動くのに dist に欠ける，を防ぐ）
     _, _, errs = BA.load_bodies_checked(out / 'data')
     bad += [f'dist/data：{x}' for x in errs]
+    # 構造化解説（v0.17〜）：一覧と各ファイルのハッシュ・ファイルの過不足・content との一致（ずれていたら dist を作らない）
+    bad += [f'dist/data/x：{x}' for x in BA.check_explanations_x(out / 'data', ROOT / 'content')]
     for f in FORBIDDEN:
         if (out / f).exists():
             bad.append(f'配信してはいけない {f} が入っている')

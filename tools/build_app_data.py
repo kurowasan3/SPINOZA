@@ -51,6 +51,63 @@ def nat_key(pid):
     return [int(t) if t.isdigit() else t for t in re.split(r'([0-9]+)', pid)]
 
 
+def check_explanations_x(data, content=None):
+    """data/x/（構造化解説、v0.16〜）の整合を確かめる（v0.17〜。build_dist の検査とテストが使う）。
+      ・一覧 data/x/index.json の各問題に data/x/<問題ID>.json があり、中身の sha1 の先頭 10 文字が一覧のハッシュと合う
+      ・一覧に無い解説のファイルが data/x/ に無い
+      ・一覧の問題が data/index.json の問題にある
+      ・content を渡したら、各ファイルの中身が content/explanations/<問題ID>.json と同じ（ビルドし直し忘れを見つける）。
+        data/index.json にある問題で content に解説があるのに一覧に無いものも誤り
+    戻り値：[問題の説明]（空なら整合している）"""
+    data = Path(data)
+    xdir = data / 'x'
+    errs = []
+    if not (xdir / 'index.json').exists():
+        return ['data/x/index.json がありません'] if (data / 'index.json').exists() else []
+    try:
+        xi = json.loads((xdir / 'index.json').read_text(encoding='utf-8'))
+    except ValueError as e:
+        return [f'data/x/index.json が読めません：{e}']
+    items = xi.get('items')
+    if not isinstance(items, dict):
+        return ['data/x/index.json に items がありません']
+    pids = set()
+    if (data / 'index.json').exists():
+        pids = {p['id'] for p in json.loads((data / 'index.json').read_text(encoding='utf-8')).get('problems', [])}
+    for pid, h in sorted(items.items()):
+        f = xdir / f'{pid}.json'
+        if not f.exists():
+            errs.append(f'{pid}：一覧にあるのに data/x/{pid}.json がありません')
+            continue
+        text = f.read_text(encoding='utf-8')
+        real = hashlib.sha1(text.encode('utf-8')).hexdigest()[:10]
+        if real != h:
+            errs.append(f'{pid}：一覧のハッシュ {h} と中身のハッシュ {real} が違います（中身が書き換えられたか、一覧が古い）')
+        try:
+            ex = json.loads(text)
+        except ValueError as e:
+            errs.append(f'{pid}：data/x/{pid}.json が読めません：{e}')
+            continue
+        if ex.get('problemId') != pid:
+            errs.append(f'{pid}：ファイルの problemId が {ex.get("problemId")} です')
+        if pids and pid not in pids:
+            errs.append(f'{pid}：問題の一覧（data/index.json）に無い問題の解説です')
+        if content is not None:
+            src = Path(content) / 'explanations' / f'{pid}.json'
+            if not src.exists():
+                errs.append(f'{pid}：content/explanations に元のファイルがありません')
+            elif json.loads(src.read_text(encoding='utf-8')) != ex:
+                errs.append(f'{pid}：data/x の中身が content/explanations と違います（python3 tools/build_app_data.py でビルドし直す）')
+    for f in sorted(xdir.glob('*.json')):
+        if f.name != 'index.json' and f.stem not in items:
+            errs.append(f'{f.stem}：一覧に無い解説のファイル data/x/{f.name} があります')
+    if content is not None and (Path(content) / 'explanations').is_dir():
+        for f in sorted((Path(content) / 'explanations').glob('*.json')):
+            if f.stem in pids and f.stem not in items:
+                errs.append(f'{f.stem}：content に解説があるのに data/x の一覧にありません（ビルドし直す）')
+    return errs
+
+
 def load_bodies_checked(data):
     """data/ の一覧と本文を読み，欠け・重複・置き場所・ハッシュを確かめる（監査ツールが一部だけを見て成功しないように）。
     戻り値：(index, {問題ID: (ファイル名, 本文)}, [問題の説明])。説明が空なら，一覧の全問の本文がちょうど1つずつそろっている"""
@@ -517,6 +574,12 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
 
 def main():
     args = sys.argv[1:]
+    if args and args[0] == '--check-x':   # data/x の整合だけを確かめる：--check-x [data] [content]
+        errs = check_explanations_x(args[1] if len(args) > 1 else ROOT / 'data', args[2] if len(args) > 2 else ROOT / 'content')
+        for e in errs:
+            print('✗', e)
+        print('data/x：整合しています' if not errs else f'data/x：{len(errs)} 件の不整合')
+        sys.exit(1 if errs else 0)
     r = build(args[0] if args else ROOT / 'content', args[1] if len(args) > 1 else ROOT / 'data')
     print(f"{r['count']}問を書き出しました（{r['fields']}分野、入力して採点できる問題 {r['auto']}問、"
           f"非表示 {r['hidden']}問、dataVersion {r['dataVersion']}）")

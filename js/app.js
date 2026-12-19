@@ -22,7 +22,7 @@ import { CARDS, cardById, problemById, unitById, subjectById } from './content.j
 import { review, retrievability, dayKey } from './scheduler.js';
 import {
   LEVELS, FIELDS, ENTRIES, META, fieldByKey, entryById, loadCatalog, ensureBodies, getBody,
-  subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, pickToday, similarTo, loadTechniques, loadDiagrams, loadExplanation,
+  subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, pickToday, similarTo, loadTechniques, loadDiagrams, loadExplanation, hasExplanation,
 } from './catalog.js';
 import { techMeaningRows, techDetailsHTML, techStatusHTML, categoryName, diagramHTML } from './techcard.js';
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
@@ -443,10 +443,15 @@ let exCleanup = null;
 function exCtx() {
   return { math, tex, fit: fitWideMath, mountDiagram: (ref, el) => loadDiagrams().then(D => { const g = D.list.find(x => x.id === ref); if (g && el.isConnected) { el.innerHTML = diagramHTML(g, { text: techText, esc }); math(el); } }) };
 }
+const EX_OFFLINE = 'この問題には構造化解説がありますが、通信できないため読み込めませんでした。一度オンラインで開いた解説は、オフラインでも読めます。';
 function mountProblemExplanation(pid) {
-  loadExplanation(pid).then(ex => {
+  Promise.all([loadExplanation(pid), hasExplanation(pid)]).then(([ex, listed]) => {
     const box = $('#solbox');
-    if (!ex || !box || box.dataset.ex) return;
+    if (!box || box.dataset.ex) return;
+    if (!ex) {   // 一覧にはあるが読めない（オフラインでまだ開いていない）：旧形式の解説だけを出し、その旨を書く
+      if (listed && box.querySelector('.title') && !box.querySelector('.ex-unavail')) box.querySelector('.title').insertAdjacentHTML('afterend', `<p class="muted small ex-unavail">${EX_OFFLINE}</p>`);
+      return;
+    }
     box.dataset.ex = '1';
     const old = box.querySelector('.qhtml.sol');
     const wrap = document.createElement('div');
@@ -467,7 +472,7 @@ function mountProblemExplanation(pid) {
 async function renderExplain(pid) {
   view.innerHTML = '<div class="fade-in ex-page"><p class="muted">読み込み中…</p></div>';
   const e = entryById.get(pid);
-  const ex = await loadExplanation(pid);
+  const [ex, listed] = await Promise.all([loadExplanation(pid), hasExplanation(pid)]);
   if (!e) { view.innerHTML = `<div class="fade-in ex-page"><h1>解説</h1><p>問題 ${esc(pid)} が見つかりません。</p></div>`; return; }
   try { await ensureBodies([pid]); } catch (err) { /* オフラインで本文が無いときは解説だけ */ }
   const b = getBody(pid);
@@ -476,7 +481,7 @@ async function renderExplain(pid) {
     <h1>${e.th ? esc(e.th) : '解説'}</h1>
     ${b ? `<div class="question qhtml">${bigOps(b.q)}</div><details class="ex-ans"><summary>答えを見る</summary><div class="qhtml">${b.a}</div></details>` : '<p class="muted">問題文を読み込めませんでした（オフライン）。</p>'}
     <div class="btn-row"><a class="btn primary" href="#ids=${esc(pid)}">この問題を解く</a></div>
-    <div id="exmain">${ex ? '' : '<p class="muted">この問題には構造化解説がまだありません。</p>'}</div>
+    <div id="exmain">${ex ? '' : listed ? `<p class="muted ex-unavail">${EX_OFFLINE}</p>` : '<p class="muted">この問題には構造化解説がまだありません。</p>'}</div>
   </div>`;
   if (ex) { const box = $('#exmain'); box.innerHTML = explanationHTML(ex); if (exCleanup) exCleanup(); exCleanup = mountExplanation(box, ex, exCtx()); }
   math(view);
