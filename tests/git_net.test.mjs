@@ -43,5 +43,16 @@ const repo = (readme) => {
   r.g('remote', 'add', 'spinoza', 'https://github.com/kurowasan3/spinoza.evil');
   ok(r.run('fetch').status === 1, '似た名前の URL（spinoza.evil）も止める');
 }
+// 送信の直前の歯止め（.githooks/pre-push）：送信先の名前と URL の両方を見る（v0.17.1〜）
+{
+  const hook = (name, url) => spawnSync('sh', [join(ROOT, '.githooks/pre-push'), name, url], { cwd: ROOT, encoding: 'utf8', input: '' });
+  ok(hook('spinoza', 'https://github.com/kurowasan3/spinoza').status === 0, '歯止め：spinoza・正しい URL なら通す');
+  ok(hook('spinoza', 'https://github.com/kurowasan3/spinoza.git').status === 0, '歯止め：.git つきの URL も通す');
+  const o = hook('origin', 'https://github.com/kurowasan3/spinoza');
+  ok(o.status === 1 && /git_net\.sh/.test(o.stderr), '歯止め：URL が正しくても、送信先の名前が origin なら止める（ラッパーを通さない送信）');
+  ok(hook('origin', 'https://github.com/kurowasan3/butsuriba').status === 1, '歯止め：origin・butsuriba を止める');
+  ok(hook('spinoza', 'https://github.com/kurowasan3/butsuriba').status === 1, '歯止め：名前が spinoza でも URL が butsuriba なら止める');
+  ok(hook('https://github.com/kurowasan3/spinoza', 'https://github.com/kurowasan3/spinoza').status === 1, '歯止め：URL を直接指定した送信も止める');
+}
 console.log(`git_net: ${pass} 件 OK${fail ? `、${fail} 件失敗` : ''}`);
 process.exit(fail ? 1 : 0);

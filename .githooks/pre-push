@@ -1,9 +1,14 @@
 #!/bin/sh
 # 送信の直前の歯止め：SPINOZA の中身を、kurowasan3/spinoza 以外に送らない（tools/check_repo.sh）
+#   $1 = 送信先の名前、$2 = URL
+#   v0.17.1〜：送信先の名前も spinoza に限る（tools/git_net.sh を通さない `git push origin …` を、URL が合っていても止める。
+#   作業環境が origin を kurowasan3/butsuriba に書き戻すことがあるため、origin は通信に使わない）
+name="$1"
 url="$2"
 case "$url" in
   https://github.com/kurowasan3/spinoza|https://github.com/kurowasan3/spinoza.git) ;;
   *) echo "送信を止めました：送信先 $url は SPINOZA のリポジトリではありません（kurowasan3/spinoza へ送ってください）" >&2; exit 1 ;;
 esac
+[ "$name" = "spinoza" ] || { echo "送信を止めました：送信先の名前が「$name」です。送信は sh tools/git_net.sh push … を通してください（送信先 spinoza）" >&2; exit 1; }
 head -1 README.md | grep -q SPINOZA || { echo '送信を止めました：README が SPINOZA ではありません' >&2; exit 1; }
 exit 0
