@@ -26,7 +26,7 @@ node tools/author_server.mjs --port 9000
 1. **骨組みから作る**：問題 ID と作成者を入れる。AI が書く場合、作成者は「AI（モデル名）」のように書く。骨組みは `private/drafts/explanations/<問題 ID>.json`（公開しない）に置かれる。
 2. 「【要記入】」をすべて書く。図とグラフの見本は形と数値が正しい例なので、問題の数値に合わせて直し、`alt`（図の内容を文で）と `caption` を書く。
 3. 検査の誤りが 0 になったら**保存**。ここではじめて `content/explanations/<問題 ID>.json` に入る（確認待ち）。誤りが残っているうちは「下書きとして置く」で private/ に置ける。
-4. `python3 tools/build_app_data.py` で `data/x/` を作り直し、`node tests/run.mjs` で検査してからコミットする。
+4. `python3 tools/build_app_data.py` で `data/x/` を作り直し、`python3 tools/build_app_data.py --check-x` で整合を確かめ、`node tests/run.mjs` で検査してからコミットする。
 
 ## 人の確認
 
@@ -40,9 +40,9 @@ node tools/author_server.mjs --port 9000
 
 | 要素 | 主な項目 | メモ |
 |---|---|---|
-| `charge` | `at`・`q`・`r`・`label` | 正は赤に「+」、負は青に「−」 |
-| `fieldlines` | `charges`（[{at, q}]）・`density`（電荷 1 あたりの本数）・`arrows` | 多いほうの符号の電荷から出す。平面の断面なので線の密度は 3 次元の場の強さに正確には比例しない |
-| `equipotential` | `charges`・`levels`（電位の値。q/r の単位）・`grid` | 既定は紫の破線 |
+| `charge` | `at`・`q`・`r`・`label`・`ghost` | 正は赤に「+」、負は青に「−」。`ghost: true` は実在しない電荷（鏡像）で破線の円 |
+| `fieldlines` | `charges`（[{at, q}]）・`density`（電荷 1 あたりの本数）・`arrows`・`region`（描く範囲。v0.17） | 多いほうの符号の電荷から出す。平面の断面なので線の密度は 3 次元の場の強さに正確には比例しない |
+| `equipotential` | `charges`・`levels`（電位の値。q/r の単位）・`grid`・`region` | 既定は紫の破線 |
 | `element` | `el`（resistor・capacitor・inductor・battery・acsource・switch）・`from`・`to`・`label`・`size`・`shape`（box／zigzag）・`closed` | 電池は `to` の側が正極。ラベルは from→to の左に置く |
 | `cycle` | `states`（[[V, P], …]）・`processes`（isothermal・adiabatic・isobaric・isochoric・line）・`gamma`・`names`・`closed` | 状態が過程の式（PV 一定・PV^γ 一定・P 一定・V 一定）と合わなければ検査の誤り。図に `aspect` を付けて縦横の縮尺を変える |
 | `lens` | `x`・`h`・`f`（正は凸、負は凹）・`foci` | |
