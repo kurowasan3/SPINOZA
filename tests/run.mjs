@@ -82,19 +82,26 @@ process.exit(ok ? 0 : 1);`]],
 ];
 if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['確認ワークベンチ（人の名前だけ記録・CSV の往復・ライト／ダーク）', 'node', ['tests/e2e_review.mjs']], ['画面の測定（コントラスト・フォーカス・aria-pressed。自動で測れる範囲だけ）', 'node', ['tests/e2e_ui.mjs']], ['物理ワークベンチの通し操作（#lab）', 'node', ['tests/e2e_lab.mjs']], ['構造化解説の通し操作（画面幅・ダーク・オフライン・分けた読み込み・ワークベンチへの引き継ぎ・学習記録への非干渉）', 'node', ['tests/e2e_explain.mjs']], ['構造化解説の制作・確認画面（テンプレート・プレビュー・人の確認）', 'node', ['tests/e2e_author.mjs']], ['制作 → ビルド → アプリの一致と、解説 320 件のときのオフライン', 'node', ['tests/e2e_pipeline.mjs']]);
 
-let failed = 0;
+let failed = 0, checks = 0, counted = 0;
+const uncounted = [];
+// 確認項目の数：各段の出力の「N 件 OK」「N 件合格」（いちばん最後のもの）。出さない段（データの照合など）は数えず、そう表示する
+const countOf = (lines) => { for (let i = lines.length - 1; i >= 0; i--) { const m = /(\d+) 件(?: OK|合格)/.exec(lines[i]); if (m) return +m[1]; } return null; };
 for (const [name, cmd, args] of steps) {
   const t0 = Date.now();
   const r = spawnSync(cmd, args, { cwd: root, encoding: 'utf8' });
   const ok = r.status === 0;
   const out = ((r.stdout || '') + (r.stderr || '')).split('\n')
     .filter(l => l.trim() && !/No character metrics|UserWarning|warn\(msg\)/.test(l));
-  console.log(`${ok ? '✓' : '✗'} ${name}（${((Date.now() - t0) / 1000).toFixed(1)}秒）`);
+  const n = countOf(out);
+  if (n === null) uncounted.push(name); else { counted++; checks += n; }
+  console.log(`${ok ? '✓' : '✗'} ${name}（${n === null ? '' : `確認 ${n} 件・`}${((Date.now() - t0) / 1000).toFixed(1)}秒）`);
   if (!ok) {
     failed++;
     console.log(out.slice(-25).map(l => '    ' + l).join('\n') || `    ${r.error || '終了コード ' + r.status}`);
   }
 }
 fs.rmSync(tmp, { recursive: true, force: true });
-console.log(failed ? `\n${failed} 件失敗しました` : '\nすべて通りました');
+// 数え方（v0.17.1〜）：「検査」＝この一覧の段（1 段 ＝ 1 つのテストファイルかツール）。「確認項目」＝段の中の個々の確認
+console.log(`\n検査 ${steps.length} 段（通過 ${steps.length - failed}・失敗 ${failed}）。確認項目は、件数を出す ${counted} 段で合計 ${checks} 件（件数を出さない ${uncounted.length} 段：データの照合など）`);
+console.log(failed ? `${failed} 段が失敗しました` : 'すべて通りました');
 process.exitCode = failed ? 1 : 0;

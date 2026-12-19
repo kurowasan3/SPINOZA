@@ -15,7 +15,8 @@ await new Promise(r => srv.listen(0, r));
 const U = `http://localhost:${srv.address().port}/`;
 const b = await chromium.launch(); const page = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
 const errs = []; page.on('pageerror', e => errs.push(e.message)); page.on('console', m => m.type() === 'error' && errs.push(m.text()));
-const ok = (c, m) => { if (!c) { failed++; console.log('✗', m); } };
+let passed = 0;
+const ok = (c, m) => { if (c) passed++; else { failed++; console.log('✗', m); } };
 await page.goto(U + '#settings'); await page.waitForTimeout(1200);
 ok(await page.locator('#amode button').count() === 3, '設定に3つの形式');
 ok((await page.locator('#amode button.on').innerText()) === '記述式', '既定は記述式');
@@ -61,5 +62,5 @@ const log = await page.evaluate(() => JSON.parse(localStorage.getItem('lemma-phy
 ok(JSON.stringify(log) === '["choice","self"]', '記録に形式が残る ' + JSON.stringify(log));
 ok(!errs.length, 'エラーなし ' + errs.join(' / '));
 await b.close(); srv.close();
-console.log(failed ? `解答の形式：${failed} 件失敗` : '解答の形式：OK');
+console.log(`解答の形式：${passed} 件 OK` + (failed ? `、${failed} 件失敗` : ''));
 process.exit(failed ? 1 : 0);
