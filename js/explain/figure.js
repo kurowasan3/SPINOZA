@@ -116,18 +116,30 @@ export function layoutFigure(fig) {
       case 'charge': {
         const c = P(it.at), r = (it.r || (x1 - x0) * 0.03) * sx, t = { ...it, tone: it.tone || (it.q > 0 ? 'pos' : 'neg') };
         const g = r * 0.55;
-        out.svg.push(`<circle class="${cls(t, 'fill')}" cx="${f2(c[0])}" cy="${f2(c[1])}" r="${f2(r)}"/>`
-          + `<path class="fg glyph" d="M ${f2(c[0] - g)} ${f2(c[1])} H ${f2(c[0] + g)}${it.q > 0 ? ` M ${f2(c[0])} ${f2(c[1] - g)} V ${f2(c[1] + g)}` : ''}"/>`);
+        const glyph = `M ${f2(c[0] - g)} ${f2(c[1])} H ${f2(c[0] + g)}${it.q > 0 ? ` M ${f2(c[0])} ${f2(c[1] - g)} V ${f2(c[1] + g)}` : ''}`;
+        // ghost：実在しない電荷（鏡像電荷など）。塗らずに破線の円と、色の付いた符号で描く
+        out.svg.push(it.ghost
+          ? `<circle class="${cls({ ...t, style: 'dash' }, 'stroke thin')}" cx="${f2(c[0])}" cy="${f2(c[1])}" r="${f2(r)}" stroke-dasharray="${DASH.dash}"/><path class="${cls(t, 'stroke thin')}" d="${glyph}"/>`
+          : `<circle class="${cls(t, 'fill')}" cx="${f2(c[0])}" cy="${f2(c[1])}" r="${f2(r)}"/><path class="fg glyph" d="${glyph}"/>`);
         if (it.label) label(it.at, it.label, 'c', it.offset || [0, -(it.r || (x1 - x0) * 0.03) * 2.2], 'charge');
         break;
       }
       case 'fieldlines': {
         const t = { ...it, tone: it.tone || 'accent' };
         const lines = fieldLines(it.charges, { bounds: fig.view, density: it.density || 8 });
+        // region：力線を描く範囲（物理の座標 [xmin, xmax, ymin, ymax]）。場はすべての電荷から計算し、描くのはこの中だけ
+        //   （導体の外だけに場があるときなど。導体の中の部分は描かない）
+        const rg = it.region, inR = (q) => !rg || (q[0] >= rg[0] - 1e-9 && q[0] <= rg[1] + 1e-9 && q[1] >= rg[2] - 1e-9 && q[1] <= rg[3] + 1e-9);
         for (const L of lines) {
-          const px = L.points.map(P);
-          out.svg.push(`<polyline class="${cls(t, 'stroke thin')}" points="${ptsPx(px)}"${dash(t)}/>`);
-          // 向きの矢印：図の中に見えている部分の、長さの真ん中
+          const pieces = [];
+          let cur = [];
+          for (const q of L.points) { if (inR(q)) cur.push(q); else if (cur.length) { pieces.push(cur); cur = []; } }
+          if (cur.length) pieces.push(cur);
+          L.visible = pieces;
+          const main = pieces.reduce((a, b) => (b.length > a.length ? b : a), []);
+          for (const pc of pieces) if (pc.length > 1) out.svg.push(`<polyline class="${cls(t, 'stroke thin')}" points="${ptsPx(pc.map(P))}"${dash(t)}/>`);
+          const px = main.map(P);
+          // 向きの矢印：図の中に見えている部分（いちばん長いひと続き）の、長さの真ん中
           const inside = px.filter(q => q[0] >= 0 && q[0] <= W && q[1] >= 0 && q[1] <= H);
           if (it.arrows !== false && inside.length > 4) {
             let tot = 0; const cum = [0];
@@ -144,7 +156,8 @@ export function layoutFigure(fig) {
       case 'equipotential': {
         const t = { ...it, tone: it.tone || 'aux', style: it.style || 'dash' };
         const rMask = (x1 - x0) * 0.02;
-        const skip = (x, y) => it.charges.some(c => Math.hypot(x - c.at[0], y - c.at[1]) < rMask);
+        const rg = it.region;
+        const skip = (x, y) => it.charges.some(c => Math.hypot(x - c.at[0], y - c.at[1]) < rMask) || (rg && (x < rg[0] || x > rg[1] || y < rg[2] || y > rg[3]));
         for (const lv of it.levels) {
           const segs = contourSegments((x, y) => potentialAt(it.charges, [x, y]), fig.view, lv, { nx: it.grid || 160, skip });
           if (!segs.length) { out.warnings.push(`等電位線 V=${lv} が図の中にありません`); continue; }

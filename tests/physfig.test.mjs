@@ -91,6 +91,24 @@ const near = (a, b, tol) => Math.abs(a - b) <= tol * Math.max(1, Math.abs(b));
   }
 }
 
+// ---------------------------------------------------------------- 導体の外だけを描く（region）・鏡像電荷（ghost）（v0.17）
+{
+  // 接地導体平面 y = 0 の上の点電荷：鏡像 −q を置いた 2 電荷の場を、y ≥ 0 だけ描く
+  const ch = [{ at: [0, 1], q: 1 }, { at: [0, -1], q: -1 }];
+  const L = layoutFigure({ view: [-3, 3, -1.2, 2.6], items: [{ kind: 'fieldlines', charges: ch, density: 16, region: [-3, 3, 0, 2.6] }, { kind: 'equipotential', charges: ch, levels: [0.3, 0.8], region: [-3, 3, 0, 2.6] }, { kind: 'charge', at: [0, -1], q: -1, ghost: true }] });
+  const pts = L.lines.flatMap(l => l.visible.flat());
+  ok(pts.length > 100 && pts.every(p => p[1] >= -1e-9), '力線は region（導体の外 y ≥ 0）の中だけを描く');
+  ok(L.contours.every(c => c.segs.flat().every(p => p[1] >= -0.05)), '等電位線も region の中だけ');
+  // 導体面に着く力線は面に垂直（導体の表面の電場は面に垂直）：面の近く（y < 0.02）での向き
+  let worst = 0, n = 0;
+  for (const l of L.lines) {   // 面 y = 0 をまたぐ区間の向き
+    const k = l.points.findIndex(p => p[1] < 0);
+    if (k > 0 && Math.abs(l.points[k][0]) < 2.5) { const a = l.points[k - 1], b = l.points[k]; worst = Math.max(worst, Math.abs(b[0] - a[0]) / Math.hypot(b[0] - a[0], b[1] - a[1])); n++; }
+  }
+  ok(n >= 8 && worst < 0.04, `導体面に着く ${n} 本の力線は面に垂直（面をまたぐ 1 歩の弦の傾きの sin の最大 ${worst.toFixed(4)}。弦なので曲がりの分だけ傾く）`);
+  ok(/stroke-dasharray/.test(L.svg.at(-1)) && !/glyph/.test(L.svg.at(-1)), '鏡像電荷（ghost）は破線の円で、塗らない');
+}
+
 // ---------------------------------------------------------------- 熱力学のサイクル
 {
   // カルノー（理想気体 n R = 1、γ = 1.4）：T_H = 400、T_C = 300、V1 = 1、V2 = 2
@@ -169,6 +187,7 @@ const near = (a, b, tol) => Math.abs(a - b) <= tol * Math.max(1, Math.abs(b));
   ok(/同じ点/.test(errs([{ kind: 'element', el: 'resistor', from: [1, 1], to: [1, 1] }])), '両端が同じ素子');
   ok(/知らない項目|値/.test(errs([{ kind: 'element', el: 'diode', from: [0, 0], to: [1, 0] }])), '未対応の素子はスキーマで止まる');
   ok(/型が違います|以上/.test(errs([{ kind: 'lens', x: 1, h: -1, f: 1 }])), 'レンズの高さは正');
+  ok(/region/.test(errs([{ kind: 'fieldlines', charges: [{ at: [1, 1], q: 1 }], region: [3, 0, 0, 3] }])), '描く範囲の向きが逆');
 }
 
 console.log(`physfig: ${pass} 件 OK${fail ? `、${fail} 件失敗` : ''}`);

@@ -116,6 +116,7 @@ export function validateSemantics(ex, ctx = {}) {
           const at = it.charges.map(c => c.at.join(','));
           if (new Set(at).size !== at.length) err(q, '同じ位置に電荷が 2 つあります');
         }
+        if ((it.kind === 'fieldlines' || it.kind === 'equipotential') && it.region && !(it.region[0] < it.region[1] && it.region[2] < it.region[3])) err(q, '描く範囲 region は [xmin, xmax, ymin, ymax] の順で、min < max にしてください');
         if (it.kind === 'element' && it.from[0] === it.to[0] && it.from[1] === it.to[1]) err(q, '素子の両端（from・to）が同じ点です');
         if (it.kind === 'cycle') for (const m of cycleProblems(it)) err(q, m);
         if (it.kind === 'cycle' && it.names && it.names.length !== it.states.length) err(q, `状態の名前（names）は状態と同じ ${it.states.length} 個にしてください`);
