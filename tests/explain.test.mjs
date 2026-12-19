@@ -21,7 +21,7 @@ const ser = (ex, gid, i) => graphData(blk(ex, gid))[i];
 
 // ================================================================ スキーマ・意味の検査
 const { files, report, nTex } = checkAll(ctx);
-ok(files.length === 4 && report.length === 0, `パイロット ${files.length} 件がスキーマ・意味・数式（${nTex} 個）の検査を通る ${report.map(r => r.file + r.path + r.msg).join(' / ')}`);
+ok(files.length === 9 && report.length === 0, `構造化解説 ${files.length} 件（パイロット 4・v0.17 の 5）がスキーマ・意味・数式（${nTex} 個）の検査を通る ${report.map(r => r.file + r.path + r.msg).join(' / ')}`);
 ok(ctx.schema.$id === 'spinoza.explanation/1' && ctx.schema.properties.schema.const === 'spinoza.explanation/1', 'スキーマの版');
 const blockTypes = ctx.schema.properties.blocks.items.oneOf.map(b => b.properties.type.const);
 ok(blockTypes.length === 16 && blockTypes.every(t => KNOWN_BLOCKS.has(t)) && KNOWN_BLOCKS.size === 16, 'スキーマの 16 種のブロックと、表示の側の既知のブロックが一致');

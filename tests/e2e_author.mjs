@@ -2,7 +2,7 @@
 //   開く・検査・プレビュー（アプリと同じ描画）・テンプレートの挿入（図の見本のラベルが図の中・数式の誤り 0）・
 //   壊れた JSON の表示・保存できない理由・人の確認（印と名前が無ければ押せない）・確認済みの編集で確認が外れる
 import { chromium } from './ui_screens.mjs';
-import { mkdtempSync, cpSync, symlinkSync, mkdirSync, readFileSync } from 'node:fs';
+import { mkdtempSync, cpSync, symlinkSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -27,7 +27,8 @@ try {
   const errs = []; page.on('pageerror', e => errs.push(String(e))); page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource: the server responded with a status of 4\d\d/.test(m.text())) errs.push(m.text()); });   // 4xx は断ったときの API の応答（画面に理由を出す）
   page.on('dialog', d => { errs.push('dialog: ' + d.message()); d.dismiss(); });
   await page.goto(url + '#ME-01-003'); await wait(page, 2500);
-  ok(await page.locator('#items .au-item').count() === 4, '一覧に 4 件');
+  const nEx = readdirSync(join(ROOT, 'content/explanations')).filter(f => f.endsWith('.json')).length;
+  ok(await page.locator('#items .au-item').count() === nEx, `一覧に ${nEx} 件`);
   ok(/0 件/.test(await page.locator('#errCount').innerText()), 'パイロットは検査の誤り 0');
   ok(await page.locator('#preview .ex').count() === 1 && await page.locator('#preview .exfig svg').count() === 1 && await page.locator('#preview .ex-plot canvas').count() >= 1, 'プレビューにアプリと同じ解説（図・グラフ）');
   ok(await page.locator('#preview .katex-error').count() === 0, 'プレビューの数式の誤り 0');

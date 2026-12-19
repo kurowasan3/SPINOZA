@@ -48,6 +48,8 @@ const content = join(tmp, 'content'); mkdirSync(content);
 for (const f of ['schema', 'explanations', 'diagrams.json']) cpSync(join(ROOT, 'content', f), join(content, f), { recursive: true });
 symlinkSync(join(ROOT, 'content/problems'), join(content, 'problems'));
 const priv = join(tmp, 'private');
+const logOf = () => (existsSync(join(ROOT, 'content/explanation_review_log.jsonl')) ? readFileSync(join(ROOT, 'content/explanation_review_log.jsonl'), 'utf8') : '');
+const realLog0 = logOf();
 const srv = createAuthorServer({ content, privateDir: priv });
 await new Promise(r => srv.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${srv.address().port}`;
@@ -60,7 +62,8 @@ const file = (pid) => join(content, 'explanations', pid + '.json');
 const fill = (ex) => JSON.parse(JSON.stringify(ex).replaceAll(PLACEHOLDER, ''));   // 機械的に埋める（テストのためだけ）
 try {
   const L = await call('GET', '/api/explanations');
-  ok(L.items.length === 4 && L.items.every(x => x.status === 'ai-draft' && x.errors === 0), '一覧：パイロット 4 件、確認待ち・誤り 0');
+  const nEx = readdirSync(join(ROOT, 'content/explanations')).filter(f => f.endsWith('.json')).length;
+  ok(L.items.length === nEx && L.items.every(x => x.status === 'ai-draft' && x.errors === 0), `一覧：${nEx} 件、すべて確認待ち・誤り 0`);
   // 静的に出すものの制限
   for (const p of ['/content/explanations/ME-01-003.json', '/private/sources.json', '/author/../content/meta.json', '/tools/author_server.mjs', '/%2e%2e/%2e%2e/etc/passwd'])
     ok((await fetch(base + p)).status === 404, `出さない：${p}`);
@@ -132,7 +135,7 @@ try {
   const log2 = readFileSync(join(content, 'explanation_review_log.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l));
   ok(['create', 'check', 'revoke-by-edit', 'revoke'].every(a => log2.some(r => r.action === a)), '記録：作成・確認・編集による取り消し・取り消し');
   // 本物の content/ は変わっていない
-  ok(JSON.parse(readFileSync(join(ROOT, 'content/explanations/ME-01-003.json'), 'utf8')).review.status === 'ai-draft' && !existsSync(join(ROOT, 'content/explanations/PM-03-006.json')) && !existsSync(join(ROOT, 'content/explanation_review_log.jsonl')), 'テストは本物の content/ を変えない');
+  ok(JSON.parse(readFileSync(join(ROOT, 'content/explanations/ME-01-003.json'), 'utf8')).review.status === 'ai-draft' && !existsSync(join(ROOT, 'content/explanations/PM-03-006.json')) && logOf() === realLog0, 'テストは本物の content/ を変えない（解説・確認の記録）');
 } finally { srv.close(); }
 
 // ---------------------------------------------------------------- 配信に入らない

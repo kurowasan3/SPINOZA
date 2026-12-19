@@ -1,7 +1,7 @@
 // 構造化解説（v0.15）の通し操作：全ブロックの描画・数式・グラフの軸と単位と凡例・図のラベル・スマホ／タブレット／PC・ダーク・
 // オフライン・問題の画面での新旧の共存・ワークベンチへの引き継ぎと戻り・学習記録への非干渉
 import { chromium, startServer, openPage } from './ui_screens.mjs';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 
 const srv = await startServer();
 const browser = await chromium.launch();
@@ -10,7 +10,7 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  FAIL ' + m);
 const wait = (p, ms = 500) => p.waitForTimeout(ms);
 // 解説を出す：入力欄に誤った値を入れて判定し、「答えを見る（あきらめる）」
 const reveal = async (page) => { for (const el of await page.locator('#inputs input').all()) await el.fill('0'); await page.click('#judge'); await wait(page, 500); await page.click('#giveup'); await wait(page, 2200); };
-const IDS = ['ME-01-003', 'PM-03-001', 'PM-03-002', 'WV-01-010'];
+const IDS = readdirSync('content/explanations').filter(f => f.endsWith('.json')).map(f => f.replace('.json', '')).sort();   // v0.17〜：全件（9 問）
 const EX = Object.fromEntries(IDS.map(id => [id, JSON.parse(readFileSync(`content/explanations/${id}.json`, 'utf8'))]));
 const measure = (page) => page.evaluate(() => ({
   hscroll: document.documentElement.scrollWidth > innerWidth,
@@ -36,7 +36,8 @@ try {
       ok(expectBlocks.every(b => m.blocks.includes(b)), `${label} ${id}：全ブロック（${ex.blocks.length}）を描く`);
       ok(m.plots.length === graphs.length && m.plots.every((p, i) => p.canvas && p.n === graphs[i].series.length && p.legend === graphs[i].series.length && p.keys === graphs[i].series.length && p.x === `${graphs[i].xAxis.label}${graphs[i].xAxis.unit ? ` [${graphs[i].xAxis.unit}]` : ''}` && p.y.startsWith(graphs[i].yAxis.label)),
         `${label} ${id}：グラフ ${graphs.length} 枚に代替テキスト・軸の名前と単位・凡例（線種つき）`);
-      if (id === 'ME-01-003') ok(m.figs.length === 1 && m.figs[0] > 40 && m.labelsOut === 0 && m.labelsEmpty === 0, `${label} ${id}：図に代替テキスト、ラベルはすべて KaTeX で描かれ図の中（はみ出し ${m.labelsOut}）`);
+      const nfig = ex.blocks.filter(b => b.type === 'diagram' && b.figure).length;
+      if (nfig) ok(m.figs.length === nfig && m.figs.every(n => n > 40) && m.labelsOut === 0 && m.labelsEmpty === 0, `${label} ${id}：図 ${nfig} 枚に代替テキスト、ラベルはすべて KaTeX で描かれ図の中（はみ出し ${m.labelsOut}）`);
       if (vp.width >= 820) ok(m.plots.every(p => p.w > 600), `${label} ${id}：広い画面ではグラフを広く使う`);
       ok(/AI 作成・人による確認待ち/.test(await page.locator('.ex-head').innerText()), `${label} ${id}：確認の状態を表示`);
     }
