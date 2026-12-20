@@ -81,7 +81,21 @@ for (const f of files) {
   const ex = load(f.replace('.json', ''));
   const html = explanationHTML(ex);
   ok(ex.blocks.every(b => html.includes(`id="ex-${ex.problemId}-${b.id}"`) || (b.type === 'graph' && html.includes(`data-graph="${b.id}"`))), `${ex.problemId}：全ブロックを描く（${ex.blocks.length} 個）`);
-  ok(/AI 作成・人による確認待ち/.test(html) && ex.review.status === 'ai-draft' && ex.review.human === null, `${ex.problemId}：AI 作成・人による確認待ちと表示`);
+  const rv = ex.review;
+  ok(rv.status === 'human-checked'
+     ? html.includes(`人が確認済み（${rv.human.by}・${rv.human.at}）`) && !/AI 作成・人による確認待ち/.test(html)
+     : /AI 作成・人による確認待ち/.test(html) && rv.status === 'ai-draft' && rv.human === null, `${ex.problemId}：確認の状態（${rv.status}）のとおりに表示`);
+}
+// 人が確認済みの解説には、確認の記録（content/explanation_review_log.jsonl の check）が必ずある（記録なしに確認済みにしない。v0.17.3）
+{
+  const logPath = join(ROOT, 'content/explanation_review_log.jsonl');
+  const log = existsSync(logPath) ? readFileSync(logPath, 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l)) : [];
+  const checked = files.map(f => load(f.replace('.json', ''))).filter(ex => ex.review.status === 'human-checked');
+  for (const ex of checked) {
+    const last = log.filter(r => r.pid === ex.problemId && /^(check|revoke|revoke-by-edit)$/.test(r.action)).at(-1);
+    ok(last && last.action === 'check' && last.by === ex.review.human.by && last.at.slice(0, 10) <= new Date().toISOString().slice(0, 10), `${ex.problemId}：人の確認（${ex.review.human.by}・${ex.review.human.at}）に対応する確認の記録がある`);
+  }
+  ok(log.filter(r => r.action === 'check').every(r => typeof r.by === 'string' && r.by.trim() && !/^(ai|claude|gpt)\b/i.test(r.by)), '確認の記録の名前はすべて人の名前（AI の名前で確認していない）');
 }
 {
   const x = JSON.parse(JSON.stringify(base));

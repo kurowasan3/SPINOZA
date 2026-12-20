@@ -39,7 +39,7 @@ try {
       const nfig = ex.blocks.filter(b => b.type === 'diagram' && b.figure).length;
       if (nfig) ok(m.figs.length === nfig && m.figs.every(n => n > 40) && m.labelsOut === 0 && m.labelsEmpty === 0, `${label} ${id}：図 ${nfig} 枚に代替テキスト、ラベルはすべて KaTeX で描かれ図の中（はみ出し ${m.labelsOut}）`);
       if (vp.width >= 820) ok(m.plots.every(p => p.w > 600), `${label} ${id}：広い画面ではグラフを広く使う`);
-      ok(/AI 作成・人による確認待ち/.test(await page.locator('.ex-head').innerText()), `${label} ${id}：確認の状態を表示`);
+      ok(ex.review.status === 'human-checked' ? (await page.locator('.ex-head').innerText()).includes(`人が確認済み（${ex.review.human.by}・${ex.review.human.at}）`) : /AI 作成・人による確認待ち/.test(await page.locator('.ex-head').innerText()), `${label} ${id}：確認の状態（${ex.review.status}）を表示`);
     }
     ok(page.errors.length === 0, `${label}：ページのエラーなし ${page.errors.slice(0, 2).join(' / ')}`);
     await ctx.close();

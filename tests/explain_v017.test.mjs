@@ -20,11 +20,12 @@ const item = (ex, id, kind, k = 0) => block(ex, id).figure.items.filter(i => i.k
 const series = (g, k) => { const s = g.series[k], f = compile(parse(s.fn)); return (x) => f({ ...(s.params || {}), x, t: x }); };
 const simpson = (f, a, b, n = 20000) => { const h = (b - a) / n; let s = f(a) + f(b); for (let k = 1; k < n; k++) s += (k % 2 ? 4 : 2) * f(a + k * h); return s * h / 3; };
 
-// 確認の状態：5 問とも AI 作成・人の確認待ち
+// 確認の状態：5 問とも AI 作成。人の確認は、記録（human）があるものだけ確認済み（v0.17.3 で EM-02-002 を Mitoka さんが確認）
 for (const id of ['EM-02-002', 'EM-04-006', 'WV-06-003', 'TD-01-006', 'TD-01-013']) {
   const r = load(id).review;
-  ok(r.status === 'ai-draft' && r.human === null && /AI/.test(r.author), `${id}：AI 作成・人の確認待ち（確認済みと扱わない）`);
+  ok(/AI/.test(r.author) && (r.status === 'ai-draft' ? r.human === null : r.status === 'human-checked' && r.human && r.human.by && r.human.at), `${id}：AI 作成・確認の状態（${r.status}）と人の記録が一致`);
 }
+ok(['EM-04-006', 'WV-06-003', 'TD-01-006', 'TD-01-013'].every(id => load(id).review.status === 'ai-draft'), '確認していない 4 問は確認待ちのまま');
 
 // ---------------------------------------------------------------- EM-02-002
 {

@@ -63,7 +63,8 @@ const fill = (ex) => JSON.parse(JSON.stringify(ex).replaceAll(PLACEHOLDER, ''));
 try {
   const L = await call('GET', '/api/explanations');
   const nEx = readdirSync(join(ROOT, 'content/explanations')).filter(f => f.endsWith('.json')).length;
-  ok(L.items.length === nEx && L.items.every(x => x.status === 'ai-draft' && x.errors === 0), `一覧：${nEx} 件、すべて確認待ち・誤り 0`);
+  const onDisk = (pid) => JSON.parse(readFileSync(join(ROOT, 'content/explanations', pid + '.json'), 'utf8')).review;
+  ok(L.items.length === nEx && L.items.every(x => x.status === onDisk(x.pid).status && (x.status === 'human-checked') === !!x.human && x.errors === 0), `一覧：${nEx} 件、確認の状態はファイルのとおり・誤り 0`);
   // 静的に出すものの制限
   for (const p of ['/content/explanations/ME-01-003.json', '/private/sources.json', '/author/../content/meta.json', '/tools/author_server.mjs', '/%2e%2e/%2e%2e/etc/passwd'])
     ok((await fetch(base + p)).status === 404, `出さない：${p}`);
