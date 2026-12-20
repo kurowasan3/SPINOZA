@@ -5,7 +5,7 @@
 // 注意：電気力線は「点電荷の置かれた平面での断面」。本数を電荷に比例させて出すのは教科書の描き方で、
 //       平面の断面での線の密度は 3 次元の場の強さに正確には比例しない（図の説明にはそう書く）。
 
-export const FILE_VERSION = '0.16.0';
+export const FILE_VERSION = '0.17.2';
 
 // ---------------------------------------------------------------- 静電場
 export function fieldAt(charges, p) {
@@ -87,8 +87,9 @@ export function contourSegments(f, bounds, level, { nx = 160, ny, skip } = {}) {
   const dx = (x1 - x0) / nx, dy = (y1 - y0) / ny;
   const val = [];
   for (let j = 0; j <= ny; j++) { const row = []; for (let i = 0; i <= nx; i++) row.push(f(x0 + i * dx, y0 + j * dy) - level); val.push(row); }
-  const segs = [];
-  const lerp = (pa, pb, va, vb) => { const t = va / (va - vb); return [pa[0] + t * (pb[0] - pa[0]), pa[1] + t * (pb[1] - pa[1])]; };
+  const segs = [], tiny = 1e-9 * Math.hypot(dx, dy);
+  // 値がちょうど 0 の角は、その角そのものを返す（t = 1 の計算は浮動小数点で角からわずかにずれ、同じ点が 2 つできるため。v0.17.2）
+  const lerp = (pa, pb, va, vb) => { if (va === 0) return pa.slice(); if (vb === 0) return pb.slice(); const t = va / (va - vb); return [pa[0] + t * (pb[0] - pa[0]), pa[1] + t * (pb[1] - pa[1])]; };
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
     const xa = x0 + i * dx, ya = y0 + j * dy;
     if (skip && skip(xa + dx / 2, ya + dy / 2)) continue;
@@ -97,14 +98,49 @@ export function contourSegments(f, bounds, level, { nx = 160, ny, skip } = {}) {
     if (!v.every(Number.isFinite)) continue;
     const cross = [];
     for (let e = 0; e < 4; e++) { const a = v[e], b = v[(e + 1) % 4]; if ((a < 0) !== (b < 0)) cross.push(lerp(c[e], c[(e + 1) % 4], a, b)); }
-    if (cross.length === 2) segs.push([cross[0], cross[1]]);
+    // 等高線が格子の角を（丸めの誤差の範囲で）ちょうど通ると、その角の近くに長さがほぼ 0 の線分ができ、
+    // 角に 4 本の線分が集まる分かれ道になって折れ線をつなぐ邪魔をする。セルの 10⁻⁹ より短い線分は見えないので捨てる（v0.17.2）
+    if (cross.length === 2) { if (Math.hypot(cross[0][0] - cross[1][0], cross[0][1] - cross[1][1]) > tiny) segs.push([cross[0], cross[1]]); }
     else if (cross.length === 4) {   // 鞍点：中心の値で組み合わせを選ぶ
       const mid = (v[0] + v[1] + v[2] + v[3]) / 4;
-      if ((mid < 0) === (v[0] < 0)) { segs.push([cross[0], cross[3]]); segs.push([cross[1], cross[2]]); }
-      else { segs.push([cross[0], cross[1]]); segs.push([cross[2], cross[3]]); }
+      const put = (a, b) => { if (Math.hypot(a[0] - b[0], a[1] - b[1]) > tiny) segs.push([a, b]); };
+      if ((mid < 0) === (v[0] < 0)) { put(cross[0], cross[3]); put(cross[1], cross[2]); }
+      else { put(cross[0], cross[1]); put(cross[2], cross[3]); }
     }
   }
   return segs;
+}
+
+// 等高線の線分（contourSegments の結果）を、端点が重なるものどうしつないで折れ線にする（v0.17.2）
+//   線分のまま 1 本ずつ描くと、SVG の破線（stroke-dasharray）の模様が線分ごとに最初からになり、
+//   線分が模様の 1 周期より短いと破線が実線に見える。つないだ折れ線なら模様が線に沿って続く。
+//   隣り合うセルが同じ辺の上に計算する点は、浮動小数点でわずかにずれうるので、eps の格子に丸めて同じ点とみなす。
+//   戻り値：[[点, 点, …], …]（閉じた線は最初と最後が同じ点）
+export function joinSegments(segs, eps = 1e-9) {
+  const key = (p) => `${Math.round(p[0] / eps)},${Math.round(p[1] / eps)}`;
+  const at = new Map();   // 端点 → その端点をもつ線分の番号
+  const add = (k, i) => { const a = at.get(k); if (a) a.push(i); else at.set(k, [i]); };
+  segs.forEach(([a, b], i) => { add(key(a), i); add(key(b), i); });
+  const used = new Uint8Array(segs.length);
+  const next = (p, from) => { for (const j of at.get(key(p)) || []) if (!used[j] && j !== from) return j; return -1; };
+  const lines = [];
+  for (let i = 0; i < segs.length; i++) {
+    if (used[i]) continue;
+    used[i] = 1;
+    const line = [segs[i][0], segs[i][1]];
+    for (const dir of [1, -1]) {   // 後ろへのばし、次に前へのばす
+      for (;;) {
+        const end = dir > 0 ? line[line.length - 1] : line[0];
+        const j = next(end, -1);
+        if (j < 0) break;
+        used[j] = 1;
+        const [a, b] = segs[j], other = key(a) === key(end) ? b : a;
+        if (dir > 0) line.push(other); else line.unshift(other);
+      }
+    }
+    lines.push(line);
+  }
+  return lines;
 }
 
 // ---------------------------------------------------------------- 熱力学のサイクル（P-V 図）

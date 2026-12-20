@@ -4,10 +4,11 @@
 //     等電位線 … 1 個の点電荷なら半径 q/V の円
 //     サイクル … カルノー効率 1 − T_C/T_H、オットー効率 1 − r^{1−γ}、細かく取った折れ線の面積（靴ひもの公式）
 //     光線     … レンズの式 1/a + 1/b = 1/f と倍率 −b/a、2 枚なら 1 枚目の像を 2 枚目の物体として
-import { fieldAt, potentialAt, traceFieldLine, fieldLines, contourSegments, cycleProblems, cycleWork, cycleLegs, legPoints, traceRay, lensImage } from '../js/explain/physfig.js';
+import { fieldAt, potentialAt, traceFieldLine, fieldLines, contourSegments, joinSegments, cycleProblems, cycleWork, cycleLegs, legPoints, traceRay, lensImage } from '../js/explain/physfig.js';
 import { layoutFigure } from '../js/explain/figure.js';
 import { validateExplanation } from '../js/explain/validate.js';
 import { loadContext } from '../tools/check_explanations.mjs';
+import { readFileSync } from 'node:fs';
 
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  FAIL ' + m); } };
@@ -107,6 +108,55 @@ const near = (a, b, tol) => Math.abs(a - b) <= tol * Math.max(1, Math.abs(b));
   }
   ok(n >= 8 && worst < 0.04, `導体面に着く ${n} 本の力線は面に垂直（面をまたぐ 1 歩の弦の傾きの sin の最大 ${worst.toFixed(4)}。弦なので曲がりの分だけ傾く）`);
   ok(/stroke-dasharray/.test(L.svg.at(-1)) && !/glyph/.test(L.svg.at(-1)), '鏡像電荷（ghost）は破線の円で、塗らない');
+}
+
+// ---------------------------------------------------------------- 等電位線の破線（v0.17.2 の不具合の回帰テスト）
+// 不具合：等電位線を短い線分の集まり（M…L… を線分ごとに）で描いていたため、SVG の破線の模様が線分ごとに最初からになり、
+//         線分が模様の 1 周期（14 + 9 = 23px）より短いと、破線のはずが実線に見えた（EM-02-002 の 2 枚目の図）
+{
+  const key = (p) => p.map(v => v.toFixed(9)).join();
+  const edges = (pls) => pls.flatMap(pl => pl.slice(1).map((q, i) => [key(pl[i]), key(q)].sort().join('|'))).sort();
+  const segEdges = (segs) => segs.map(([a, b]) => [key(a), key(b)].sort().join('|')).sort();
+  // 1. つないでも線分は 1 本も増えず減らない（同じ線分の集まり）
+  const one = [{ at: [0, 0], q: 1 }];
+  const segs = contourSegments((x, y) => potentialAt(one, [x, y]), [-3, 3, -3, 3], 1, { nx: 120, skip: (x, y) => Math.hypot(x, y) < 0.05 });
+  const pls = joinSegments(segs, 6e-9);
+  ok(JSON.stringify(edges(pls)) === JSON.stringify(segEdges(segs)), `つないだ折れ線は元の線分と同じ集まり（${segs.length} 本）`);
+  ok(pls.length === 1 && key(pls[0][0]) === key(pls[0].at(-1)) && pls[0].length === segs.length + 1, '点電荷の等電位線（円）は 1 本の閉じた折れ線');
+  // 2. 線分の順番と向きをばらばらにしても同じ
+  const shuffled = segs.map(([a, b], i) => (i % 3 ? [b, a] : [a, b])).sort((u, v) => Math.sin(u[0][0] * 97) - Math.sin(v[0][0] * 97));
+  const pl2 = joinSegments(shuffled, 6e-9);
+  ok(pl2.length === 1 && JSON.stringify(edges(pl2)) === JSON.stringify(segEdges(segs)), '線分の順番・向きがばらばらでもつながる');
+  // 3. 浮動小数点のわずかなずれ（隣り合うセルの計算の差）は同じ点とみなす。eps より大きく離れた点はつながない
+  const jit = [[[0, 0], [1, 0]], [[1 + 1e-13, 1e-13], [2, 0]], [[2.5, 0], [3, 0]]];
+  const pj = joinSegments(jit, 1e-9);
+  ok(pj.length === 2 && pj.some(p => p.length === 3), 'わずかなずれはつなぎ、離れた線分はつながない');
+  // 4. 図の描画データ：線ごとに 1 つの「M」で始まる折れ線、破線の指定あり、各折れ線は模様の 1 周期より長い
+  const dip = [{ at: [0, 1], q: 1 }, { at: [0, -1], q: -1 }];
+  const levels = [-1.2, -0.5, -0.2, 0, 0.2, 0.5, 1.2];
+  const L = layoutFigure({ view: [-3, 3, -2.3, 2.3], items: [{ kind: 'equipotential', charges: dip, levels }] });
+  const paths = L.svg.filter(x => x.startsWith('<path'));
+  ok(paths.length === levels.length && paths.every(x => /stroke-dasharray="14 9"/.test(x) && /class="[^"]*stroke thin[^"]*tone-aux/.test(x)), '既定は破線（14 9）・紫（tone-aux）・細い線のまま');
+  const nM = paths.map(x => (x.match(/M/g) || []).length), nPl = L.contours.map(c => c.paths.length);
+  ok(JSON.stringify(nM) === JSON.stringify(nPl) && nM.every(n => n <= 2), `各等電位線は 1〜2 本の折れ線で描く（M の数 ${nM.join(',')}。直す前は線分の数 ${L.contours.map(c => c.segs.length).join(',')}）`);
+  const pxLen = (pl) => pl.slice(1).reduce((s, q, i) => s + Math.hypot((q[0] - pl[i][0]) / 6 * 1000, (q[1] - pl[i][1]) / 4.6 * L.H), 0);
+  ok(L.contours.every(c => c.paths.every(pl => pxLen(pl) > 23 * 4)), '各折れ線は破線の模様の 4 周期より長い（破線として見える）');
+  // 5. 実線の指定は破線にしない。描く範囲（region）で切れた線は、範囲の端で止まる開いた折れ線
+  const S = layoutFigure({ view: [-3, 3, -2.3, 2.3], items: [{ kind: 'equipotential', charges: dip, levels: [0.3], style: 'solid' }] });
+  ok(!/stroke-dasharray/.test(S.svg[0]), '実線の指定なら破線にしない');
+  const R = layoutFigure({ view: [-3, 3, -2.3, 2.3], items: [{ kind: 'equipotential', charges: dip, levels: [0.3, 0.8], region: [-3, 3, 0.5, 2.3] }] });
+  const touches = (pl) => pl.some(q => q[1] < 0.56);   // 範囲の端（y = 0.5）に届く折れ線
+  ok(R.contours.every(c => c.paths.every(pl => pl.every(q => q[1] >= 0.45))) && R.contours.flatMap(c => c.paths).filter(touches).length > 0
+     && R.contours.flatMap(c => c.paths).every(pl => !touches(pl) || key(pl[0]) !== key(pl.at(-1))), '描く範囲で切れた等電位線は範囲の中だけで、端に届く線は開いた折れ線（範囲の中で閉じる線は閉じたまま）');
+  // 格子の角をちょうど通る等高線（点電荷・格子 0.05 で半径 1 の円）でも、長さ 0 の線分を作らない
+  ok(segs.every(([a, b]) => Math.hypot(a[0] - b[0], a[1] - b[1]) > 1e-9), '格子の角をちょうど通っても、長さがほぼ 0 の線分を作らない');
+  const deg = new Map(); for (const [a, b] of segs) for (const q of [a, b]) deg.set(key(q), (deg.get(key(q)) || 0) + 1);
+  ok([...deg.values()].every(n => n === 2), '閉じた等高線のどの点にも、ちょうど 2 本の線分が着く（分かれ道ができない）');
+  // 6. 等電位線を使う解説（EM-02-002）とテンプレートも同じ描き方になる
+  const ex = JSON.parse(readFileSync(new URL('../content/explanations/EM-02-002.json', import.meta.url), 'utf8'));
+  const fig = ex.blocks.find(b => b.id === 'fig-image').figure, LE = layoutFigure(fig);
+  const ep = LE.svg.filter(x => /tone-aux/.test(x) && x.startsWith('<path'));
+  ok(ep.length === 7 && ep.every(x => /stroke-dasharray="14 9"/.test(x) && (x.match(/M/g) || []).length <= 2), 'EM-02-002 の 2 枚目の図：7 本の等電位線がそれぞれ 1〜2 本の破線の折れ線');
 }
 
 // ---------------------------------------------------------------- 熱力学のサイクル

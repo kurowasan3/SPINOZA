@@ -3,7 +3,7 @@
 //   layoutFigure() は DOM を使わない（テストで座標・ラベルの位置関係を確かめる）。figureHTML() が SVG と KaTeX のラベルの層を作る。
 //   色は CSS 変数（ライト／ダーク）。線の意味は色だけでなく線種（実線・破線・点線）でも区別する。
 import { parse, compile } from '../parser.js';
-import { fieldLines, potentialAt, contourSegments, cycleLegs, legPoints, traceRay } from './physfig.js';
+import { fieldLines, potentialAt, contourSegments, joinSegments, cycleLegs, legPoints, traceRay } from './physfig.js';
 
 export const FILE_VERSION = '0.16.0';
 const W = 1000;   // SVG の viewBox の幅（高さは view の縦横比から）
@@ -161,8 +161,10 @@ export function layoutFigure(fig) {
         for (const lv of it.levels) {
           const segs = contourSegments((x, y) => potentialAt(it.charges, [x, y]), fig.view, lv, { nx: it.grid || 160, skip });
           if (!segs.length) { out.warnings.push(`等電位線 V=${lv} が図の中にありません`); continue; }
-          out.svg.push(`<path class="${cls(t, 'stroke thin')}" d="${segs.map(([a, b]) => { const A = P(a), B = P(b); return `M${f2(A[0])} ${f2(A[1])}L${f2(B[0])} ${f2(B[1])}`; }).join('')}"${dash(t)}/>`);
-          out.contours.push({ level: lv, segs });
+          // 線分をつないだ折れ線で描く（破線の模様が線分ごとに最初からにならないように。v0.17.2）
+          const span = Math.max(x1 - x0, y1 - y0), paths = joinSegments(segs, span * 1e-9);
+          out.svg.push(`<path class="${cls(t, 'stroke thin')}" d="${paths.map(pl => pl.map((q, k) => { const Q = P(q); return `${k ? 'L' : 'M'}${f2(Q[0])} ${f2(Q[1])}`; }).join('')).join('')}"${dash(t)} stroke-linejoin="round"/>`);
+          out.contours.push({ level: lv, segs, paths });
         }
         break;
       }
