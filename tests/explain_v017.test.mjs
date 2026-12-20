@@ -86,7 +86,13 @@ ok(['EM-04-006', 'WV-06-003', 'TD-01-006', 'TD-01-013'].every(id => load(id).rev
     return (X) => y + m * (X - x);
   };
   const ys = rays.map(track);
-  ok(rays.length === 2 && ys.every(f => near(f(110), 12, 1e-9)), '図の 2 本の光線は x = 110 cm、高さ 12 cm（物体 2 cm の 6 倍・正立）で交わる');
+  ok(rays.length === 3 && ys.every(f => near(f(110), 12, 1e-9)), '図の 3 本の光線は x = 110 cm、高さ 12 cm（物体 2 cm の 6 倍・正立）で交わる');
+  const r3 = rays.find(r => r.through && r.through[0] === -10);
+  const m3 = (r3.through[1] - r3.from[1]) / (r3.through[0] - r3.from[0]), y3 = r3.from[1] + m3 * (0 - r3.from[0]);
+  ok(near(y3, -4, 1e-12) && near(m3 - y3 / 10, 0, 1e-12), '3 本目は前の焦点 F₁（x = −10）を通り、レンズ 1 で高さ −4 に当たって、後ろは光軸に平行（傾き 0）');
+  const labels = block(ex, 'fig-rays').figure.items.filter(i => i.kind === 'label').map(i => [i.tex, i.at[0]]);
+  ok(['F_1', "F_1'", 'F_2', "F_2'"].every((t, k) => labels.some(([tx, x]) => tx === t && Math.abs(x - [-10, 10, 35, 65][k]) <= 2.5)), '焦点のラベル F₁・F₁′・F₂・F₂′ がそれぞれの焦点（x = −10・10・35・65）の近く');
+  ok(labels.some(([t]) => /2\.3 倍/.test(t)) && /2\.3 倍/.test(block(ex, 'fig-rays').caption) && near((1000 * block(ex, 'fig-rays').figure.aspect / 28.5) / (1000 / 140), 2.3, 0.05), '縦の拡大（約 2.3 倍）を図の中とキャプションに書き、図の縮尺と合う');
   ok(rays.every(r => near(traceRay(r).points.at(-1)[1], track(r)(r.until), 1e-9)), '図の部品の光線の計算と、行列での計算が一致');
   const y1 = rays.map(r => { let x = r.from[0], y = r.from[1], m = r.slope != null ? r.slope : (r.through[1] - y) / (r.through[0] - x); y += m * (0 - x); m -= y / 10; return y + m * 30; });
   ok(y1.every(v => near(v, -4, 1e-9)), '像 1 は x = 30 cm、高さ −4 cm（2 倍・倒立）');
