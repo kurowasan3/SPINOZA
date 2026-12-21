@@ -128,6 +128,18 @@ try {
   const s5 = await call('POST', '/api/save', { pid: 'ME-01-003', text: JSON.stringify(edited), base: c1.hash, resetReview: true });
   const after5 = JSON.parse(readFileSync(file('ME-01-003'), 'utf8'));
   ok(s5.status === 200 && after5.review.status === 'ai-draft' && after5.review.human === null && after5.version === 2, '確認を外して保存：ai-draft に戻り、版が上がる');
+  // 確認の途中経過（v0.17.6）：記録に残すだけで、確認の状態もファイルも変えない
+  {
+    const before = readFileSync(file('WV-01-010'), 'utf8'), h0 = (await call('GET', '/api/explanation?pid=WV-01-010')).hash;
+    const pg = (o) => call('POST', '/api/review', { pid: 'WV-01-010', action: 'progress', by: '島田', done: ['図'], pending: ['スマホ幅'], hash: h0, ...o });
+    ok((await pg({ by: '' })).status === 400 && (await pg({ by: 'AI' })).status === 400, '途中経過：名前が要り、AI の名前は断る');
+    ok((await pg({ done: [] })).status === 400 && (await pg({ pending: [] })).status === 400, '途中経過：確かめた項目とまだの項目の両方が要る（全部そろったら check）');
+    ok((await pg({ hash: 'x' })).status === 409, '途中経過：読んだものとファイルが違えば記録しない');
+    const p1 = await pg({ note: 'テスト' });
+    const lg = readFileSync(join(content, 'explanation_review_log.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l)).at(-1);
+    ok(p1.status === 200 && p1.review.status === 'ai-draft' && readFileSync(file('WV-01-010'), 'utf8') === before, '途中経過：確認の状態もファイルも変えない');
+    ok(lg.action === 'progress' && lg.by === '島田' && lg.done.join() === '図' && lg.pending.join() === 'スマホ幅' && lg.version === JSON.parse(before).version, '途中経過：確かめた項目・まだの項目・版を記録に残す');
+  }
   // 確認の取り消し
   const c2 = await call('POST', '/api/review', { pid: 'ME-01-003', action: 'check', by: '島田', confirm: true, hash: s5.hash });
   ok((await call('POST', '/api/review', { pid: 'ME-01-003', action: 'revoke', by: '', hash: c2.hash })).status === 400, '取り消す人の名前が要る');

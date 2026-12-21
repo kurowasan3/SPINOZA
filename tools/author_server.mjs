@@ -9,6 +9,7 @@
 //   ・保存：検査に通ったものだけ content/explanations/<問題ID>.json に書く。通らないものは private/drafts/explanations/ に
 //     「下書き」として置ける（private/ は公開しない）
 //   ・人の確認：人が名前を入れ「全ブロックを読んだ」に印を付けたときだけ human-checked にする。取り消しもできる。
+//     一部の項目だけ確かめたときは、途中経過（progress）として記録に残す（確認の状態は変えない。v0.17.6〜）。
 //     記録は content/explanation_review_log.jsonl に 1 行ずつ足す（消さない）
 //
 // 守ること（サーバーの側で強制する）
@@ -196,13 +197,26 @@ export function createAuthorServer({ root = ROOT, content = join(ROOT, 'content'
         const note = String(d.note || '').trim();
         ex.review = { ...ex.review, status: 'human-checked', human: { by, at: today(), ...(note ? { note } : {}) } };
         log({ pid, action: 'check', by, note, version: ex.version, hash: cur.hash });
+      } else if (d.action === 'progress') {
+        // 確認の途中経過（v0.17.6〜）：確かめた項目と、まだの項目を記録に残すだけ。確認の状態は変えない（ファイルも書かない）。
+        //   全項目を確かめるまでは確認済みにしない、という決まりのため。全部そろったら check で確認済みにする
+        const by = String(d.by || '').trim();
+        if (!by) return [400, { error: '確認した人の名前を入れてください' }];
+        if (/^(ai|claude|gpt|chatgpt|gemini|bot)\b|ＡＩ|（AI|\(AI/i.test(by)) return [400, { error: 'AI の確認を人の確認として記録することはできません' }];
+        const list = (v) => (Array.isArray(v) ? v.map(x => String(x).trim()).filter(Boolean) : []);
+        const done = list(d.done), pending = list(d.pending);
+        if (!done.length) return [400, { error: '確かめた項目（done）を 1 つ以上入れてください' }];
+        if (!pending.length) return [400, { error: 'まだの項目が無いなら、途中経過ではなく確認（check）で記録してください' }];
+        if (ex.review.status === 'human-checked') return [409, { error: 'もう確認済みです' }];
+        log({ pid, action: 'progress', by, done, pending, note: String(d.note || '').trim(), version: ex.version, hash: cur.hash });
+        return [200, { pid, text: cur.text, hash: cur.hash, review: ex.review, progress: { done, pending } }];
       } else if (d.action === 'revoke') {
         if (ex.review.status !== 'human-checked') return [409, { error: '確認済みではありません' }];
         const by = String(d.by || '').trim();
         if (!by) return [400, { error: '取り消す人の名前を入れてください' }];
         log({ pid, action: 'revoke', by, was: ex.review.human, note: String(d.note || '') });
         ex.review = { ...ex.review, status: 'ai-draft', human: null };
-      } else return [400, { error: 'action は check か revoke' }];
+      } else return [400, { error: 'action は check・progress・revoke のどれか' }];
       const text = formatJSON(ex);
       writeFileSync(fileOf(pid), text);
       return [200, { pid, text, hash: hashText(text), review: ex.review }];
