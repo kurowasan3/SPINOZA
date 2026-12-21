@@ -71,7 +71,10 @@ ok(['EM-04-006', 'WV-06-003', 'TD-01-006', 'TD-01-013'].every(id => load(id).rev
   ok(tb.rows.every(([x, q, i]) => near(+q, 1 - Math.exp(-x), 1e-3 / Math.max(1, +q)) && Math.abs(+i - Math.exp(-x)) < 6e-4), '表の Q/CV と I/(V/R) は 3 桁で正しい');
   const ge = block(ex, 'g-energy'), bat = series(ge, 0), ht = series(ge, 1), cap = series(ge, 2);
   ok([0.1, 0.69, 1, 3].every(x => near(ht(x) + cap(x), bat(x), 1e-12)), 'グラフ：熱＋コンデンサ＝電池の仕事（いつでも）');
-  ok(ht(0.5) > cap(0.5), 'グラフの説明：はじめは熱のほうが多い');
+  ok([0.01, 0.1, 0.5, 1, 2, 5, 10].every(x => ht(x) > cap(x)), 'グラフの説明：熱はどの時刻でもコンデンサのエネルギーより大きい（大小は入れ替わらない）');
+  ok(/充電中を通じて/.test(ge.caption) && !/はじめのうちは/.test(ge.caption), 'グラフの説明：「はじめのうちは」（入れ替わりを示唆する言い方）を使わない（v0.17.7）');
+  const fig = block(ex, 'fig').figure.items;
+  ok(fig.some(i => i.kind === 'vector' && i.label === 'I' && i.d[0] > 0) && fig.some(i => i.kind === 'label' && i.tex === '+Q' && i.at[1] > 1.9) && fig.some(i => i.kind === 'label' && i.tex === '-Q' && i.at[1] < 1.9), '回路図：電流 I の矢印（充電の向き）と、上の極板に +Q・下の極板に −Q（v0.17.7）');
 }
 
 // ---------------------------------------------------------------- WV-06-003
