@@ -43,6 +43,28 @@ col = json.loads((ROOT / 'content' / 'collections' / 'col-derivation.json').read
 for x in col['items']:
     if x['id'] not in probs:
         errs.append(f'問題セット：{x["id"]} が無い')
+# アプリ用 data/derivations.json（tools/build_app_data.py が書く）が content と合っている
+dpath = ROOT / 'data' / 'derivations.json'
+if not dpath.exists():
+    errs.append('data/derivations.json が無い → python3 tools/build_app_data.py')
+else:
+    dd = json.loads(dpath.read_text(encoding='utf-8'))
+    idx = json.loads((ROOT / 'data' / 'index.json').read_text(encoding='utf-8'))
+    if dd.get('dataVersion') != idx.get('dataVersion'):
+        errs.append('data/derivations.json の dataVersion が data/index.json と違う')
+    if dd.get('status') != (cat.get('review') or {}).get('status'):
+        errs.append('data/derivations.json の確認の状態が content と違う')
+    src = {it['id']: it for it in cat['items']}
+    for it in dd['items']:
+        c = src.get(it['id'])
+        if not c:
+            errs.append(f'data/derivations.json：{it["id"]} は content に無い')
+            continue
+        for st, ids in it['stages'].items():
+            if not set(ids) <= set(c['stages'].get(st, [])):
+                errs.append(f'data/derivations.json：{it["id"]}.{st} に content に無い問題')
+    if {it['id'] for it in dd['items']} != {it['id'] for it in cat['items']}:
+        errs.append('data/derivations.json の項目が content と違う（公開中の導く問題が無い項目がある？）')
 for e in errs:
     print('✗', e)
 print(f'導出の項目 {len(cat["items"])}・問題セット {len(col["items"])} 問' + ('' if errs else '：整合'))
