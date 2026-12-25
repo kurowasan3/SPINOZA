@@ -14934,5 +14934,59 @@
    },
    "verified": false
   }
+ },
+ {
+  "id": "EM-05-290",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-26",
+  "level": 2,
+  "minutes": 25,
+  "theme": "マクスウェル方程式から電磁波の波動方程式を導く：真空と導体",
+  "topic": "マクスウェル方程式から電磁波の波動方程式を導く：真空と導体",
+  "statement": {
+   "tex": "SI 単位系のマクスウェル方程式\n\\[ \\nabla\\cdot\\boldsymbol E=\\frac{\\rho}{\\varepsilon_0},\\quad \\nabla\\cdot\\boldsymbol B=0,\\quad \\nabla\\times\\boldsymbol E=-\\frac{\\partial\\boldsymbol B}{\\partial t},\\quad \\nabla\\times\\boldsymbol B=\\mu_0\\boldsymbol J+\\mu_0\\varepsilon_0\\frac{\\partial\\boldsymbol E}{\\partial t} \\]\nから出発する．ベクトル解析の恒等式 $\\nabla\\times(\\nabla\\times\\boldsymbol A)=\\nabla(\\nabla\\cdot\\boldsymbol A)-\\nabla^2\\boldsymbol A$ を用いてよい．\n\\begin{enumerate}\n\\item 電荷も電流もない真空（$\\rho=0$，$\\boldsymbol J=\\boldsymbol 0$）で，$\\boldsymbol E$ が波動方程式 $\\nabla^2\\boldsymbol E=\\dfrac{1}{v^2}\\dfrac{\\partial^2\\boldsymbol E}{\\partial t^2}$ を満たすことを導き，$v$ を $\\varepsilon_0,\\mu_0$ で表せ．\n\\item 真空中を $z$ 方向に進む平面波 $\\boldsymbol E=\\boldsymbol E_0\\cos(kz-\\omega t)$（$\\boldsymbol E_0$ は一定のベクトル，$\\omega=ck$，$c$ は (1) の $v$）について，$\\boldsymbol E_0$ の $z$ 成分が $0$ であること（横波であること）を示し，磁場の振幅 $B_0$ を $E_0=|\\boldsymbol E_0|$ と $c$ で表せ．ただし，時間によらない一様な磁場は含まないものとする．\n\\item 一様な導体（電気伝導率 $\\sigma$，$\\boldsymbol J=\\sigma\\boldsymbol E$，誘電率・透磁率は $\\varepsilon_0,\\mu_0$）の内部では $\\rho=0$ としてよい．このとき $\\boldsymbol E$ が満たす方程式を導け．さらに角振動数 $\\omega$ の波 $\\boldsymbol E\\propto e^{i(kz-\\omega t)}$ について，変位電流が無視できる条件を述べ，そのとき振幅が $1/e$ になる距離（表皮深さ）$\\delta$ を $\\mu_0,\\sigma,\\omega$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $v=\\dfrac{1}{\\sqrt{\\varepsilon_0\\mu_0}}$　(2) $E_{0z}=0$，$B_0=\\dfrac{E_0}{c}$　(3) $\\nabla^2\\boldsymbol E=\\mu_0\\sigma\\dfrac{\\partial\\boldsymbol E}{\\partial t}+\\mu_0\\varepsilon_0\\dfrac{\\partial^2\\boldsymbol E}{\\partial t^2}$．条件 $\\sigma\\gg\\varepsilon_0\\omega$ のとき $\\delta=\\sqrt{\\dfrac{2}{\\mu_0\\sigma\\omega}}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "【問題の整理】与えられているのはマクスウェル方程式だけで，「電磁波が存在し，速さ $1/\\sqrt{\\varepsilon_0\\mu_0}$ で進む」ことは結論として導く対象である．(1) 真空での波動方程式，(2) 平面波が横波であることと $E$・$B$ の大きさの関係，(3) 伝導電流があると方程式がどう変わり，波がどれだけ入り込めるか，を求める．\n\n【物理的考察】マクスウェル方程式は $\\boldsymbol E$ と $\\boldsymbol B$ を互いに結びつける 1 階の方程式である．ファラデーの法則は「$\\boldsymbol B$ の時間変化が $\\boldsymbol E$ の回転をつくる」，アンペール＝マクスウェルの法則は「$\\boldsymbol E$ の時間変化（変位電流）が $\\boldsymbol B$ の回転をつくる」．この 2 つを組み合わせると，片方の場だけについての 2 階の方程式が得られるはずである．波が生じるには変位電流の項 $\\mu_0\\varepsilon_0\\partial_t\\boldsymbol E$ が欠かせない（これが無ければ (3) のように拡散型の方程式になる）．\n\n【解法の選択】$\\boldsymbol B$ を消去するために，ファラデーの法則の両辺の回転をとる．左辺は恒等式で $\\nabla^2\\boldsymbol E$ を含む形に，右辺は回転と時間微分の順序を入れ替えて $\\nabla\\times\\boldsymbol B$ を作り，アンペール＝マクスウェルの法則を代入できる．回転と $\\partial_t$ の入れ替えは，場が空間・時間について十分なめらか（2 回連続微分可能）なら許される．\n\n(1) ファラデーの法則の両辺の回転をとる：\n\\[ \\nabla\\times(\\nabla\\times\\boldsymbol E)=-\\nabla\\times\\frac{\\partial\\boldsymbol B}{\\partial t}=-\\frac{\\partial}{\\partial t}(\\nabla\\times\\boldsymbol B). \\]\n左辺は恒等式により $\\nabla(\\nabla\\cdot\\boldsymbol E)-\\nabla^2\\boldsymbol E$ で，$\\rho=0$ なのでガウスの法則から $\\nabla\\cdot\\boldsymbol E=0$，よって左辺 $=-\\nabla^2\\boldsymbol E$．右辺には $\\boldsymbol J=\\boldsymbol 0$ のアンペール＝マクスウェルの法則 $\\nabla\\times\\boldsymbol B=\\mu_0\\varepsilon_0\\partial_t\\boldsymbol E$ を入れて $-\\mu_0\\varepsilon_0\\partial_t^2\\boldsymbol E$．符号をそろえると\n\\[ \\nabla^2\\boldsymbol E=\\mu_0\\varepsilon_0\\frac{\\partial^2\\boldsymbol E}{\\partial t^2}. \\]\nこれは速さ $v$ の波動方程式と同じ形で，$1/v^2=\\mu_0\\varepsilon_0$ から $\\boldsymbol{v=\\dfrac{1}{\\sqrt{\\varepsilon_0\\mu_0}}}$．数値を入れると $v\\approx3.00\\times10^8\\,\\mathrm{m/s}$ で光速に一致する．$\\boldsymbol B$ についても同じ手順（アンペール＝マクスウェルの法則の回転をとり，$\\nabla\\cdot\\boldsymbol B=0$ とファラデーの法則を使う）で同じ方程式が出る．\n\n(2) 横波であること：$\\rho=0$ のガウスの法則 $\\nabla\\cdot\\boldsymbol E=0$ に平面波を入れる．$\\boldsymbol E$ は $z$ と $t$ だけの関数なので $\\nabla\\cdot\\boldsymbol E=\\partial_zE_z=-kE_{0z}\\sin(kz-\\omega t)$．これがすべての $z,t$ で $0$ になるには $E_{0z}=0$．よって $\\boldsymbol E_0$ は進行方向に垂直である．\n\n磁場：ファラデーの法則 $\\partial_t\\boldsymbol B=-\\nabla\\times\\boldsymbol E$ を使う．$\\boldsymbol E=(E_{0x},E_{0y},0)\\cos(kz-\\omega t)$ の回転は\n\\[ \\nabla\\times\\boldsymbol E=(-\\partial_zE_y,\\ \\partial_zE_x,\\ 0)=k\\sin(kz-\\omega t)\\,(E_{0y},\\,-E_{0x},\\,0). \\]\nこれを時間で積分する（$\\int\\sin(kz-\\omega t)\\,dt=\\frac1\\omega\\cos(kz-\\omega t)$）と\n\\[ \\boldsymbol B=\\frac{k}{\\omega}\\cos(kz-\\omega t)\\,(-E_{0y},\\,E_{0x},\\,0)=\\frac{1}{\\omega}\\,\\boldsymbol k\\times\\boldsymbol E,\\qquad \\boldsymbol k=k\\hat{\\boldsymbol z}. \\]\n積分定数は時間によらない一様な磁場で，問題の条件により $0$．大きさは $|\\boldsymbol k\\times\\boldsymbol E_0|=kE_0$（$\\boldsymbol E_0\\perp\\boldsymbol k$ だから）なので $\\boldsymbol{B_0=\\dfrac{k}{\\omega}E_0=\\dfrac{E_0}{c}}$．$\\boldsymbol B$ は $\\boldsymbol E$ とも進行方向とも垂直で，$\\boldsymbol E,\\boldsymbol B,\\boldsymbol k$ は右手系をなす．\n\n(3) なぜ $\\rho=0$ としてよいか：$\\boldsymbol J=\\sigma\\boldsymbol E$ を連続の式 $\\partial_t\\rho+\\nabla\\cdot\\boldsymbol J=0$ に入れ，ガウスの法則 $\\nabla\\cdot\\boldsymbol E=\\rho/\\varepsilon_0$ を使うと $\\partial_t\\rho=-(\\sigma/\\varepsilon_0)\\rho$．内部の電荷は $\\rho\\propto e^{-\\sigma t/\\varepsilon_0}$ で消え，良導体では緩和時間 $\\varepsilon_0/\\sigma$ は（このモデルでは）$10^{-19}\\,\\mathrm{s}$ 程度ときわめて短い．実際の金属では電子の衝突時間（$10^{-14}\\,\\mathrm{s}$ 程度）より短い時間では $\\sigma$ を定数とみなせないが，それでも内部の電荷はきわめて速く消える．\n\n方程式：(1) と同じ手順で，アンペール＝マクスウェルの法則に $\\boldsymbol J=\\sigma\\boldsymbol E$ が加わるので\n\\[ -\\nabla^2\\boldsymbol E=-\\frac{\\partial}{\\partial t}\\left(\\mu_0\\sigma\\boldsymbol E+\\mu_0\\varepsilon_0\\frac{\\partial\\boldsymbol E}{\\partial t}\\right)\\quad\\Longrightarrow\\quad \\boldsymbol{\\nabla^2\\boldsymbol E=\\mu_0\\sigma\\frac{\\partial\\boldsymbol E}{\\partial t}+\\mu_0\\varepsilon_0\\frac{\\partial^2\\boldsymbol E}{\\partial t^2}}. \\]\n（1 階の時間微分の項が加わった「電信方程式」．この項がエネルギーの散逸（ジュール熱）を表す．）\n\n分散関係：$\\boldsymbol E\\propto e^{i(kz-\\omega t)}$ では $\\nabla^2\\to-k^2$，$\\partial_t\\to-i\\omega$ なので\n\\[ -k^2=-i\\omega\\mu_0\\sigma-\\omega^2\\mu_0\\varepsilon_0,\\qquad k^2=\\mu_0\\omega\\,(\\varepsilon_0\\omega+i\\sigma). \\]\n括弧の中で，変位電流の寄与 $\\varepsilon_0\\omega$ と伝導電流の寄与 $\\sigma$ を比べる．$\\boldsymbol{\\sigma\\gg\\varepsilon_0\\omega}$ なら前者を落として $k^2\\approx i\\mu_0\\sigma\\omega$．$\\sqrt i=(1+i)/\\sqrt2$（$e^{i\\pi/4}$ の根を選ぶ．もう一方の根 $-(1+i)/\\sqrt2$ は $-z$ 方向に進む波を表す）より\n\\[ k=(1+i)\\sqrt{\\frac{\\mu_0\\sigma\\omega}{2}}=\\frac{1+i}{\\delta},\\qquad e^{ikz}=e^{iz/\\delta}\\,e^{-z/\\delta}. \\]\n振幅は $e^{-z/\\delta}$ で減るので，$\\boldsymbol{\\delta=\\sqrt{\\dfrac{2}{\\mu_0\\sigma\\omega}}}$．\n\n【検算】次元：$\\varepsilon_0\\mu_0$ の単位は $(\\mathrm{F/m})(\\mathrm{H/m})=\\mathrm{s^2/m^2}$（$LC$ が時間の 2 乗であることから $\\mathrm{F\\,H}=\\mathrm{s^2}$）で，$1/\\sqrt{\\varepsilon_0\\mu_0}$ は速さ．$\\mu_0\\sigma\\omega$ は $(\\mathrm{H/m})(\\mathrm{S/m})(\\mathrm{s^{-1}})=\\mathrm{m^{-2}}$（$\\mathrm{H\\,S}=\\mathrm{s}$）なので $\\delta$ は長さ．数値：銅（$\\sigma\\approx6\\times10^7\\,\\mathrm{S/m}$），$50\\,\\mathrm{Hz}$ で $\\delta\\approx9\\,\\mathrm{mm}$．極限：$\\sigma\\to0$ で (3) の方程式は (1) に戻る．$\\sigma\\to\\infty$ で $\\delta\\to0$ となり，完全導体の内部に場が入らないことと合う．条件の確かめ：銅では $\\sigma/\\varepsilon_0\\approx7\\times10^{18}\\,\\mathrm{s^{-1}}$ で，可視光（$\\omega\\sim3\\times10^{15}\\,\\mathrm{s^{-1}}$）までは $\\sigma\\gg\\varepsilon_0\\omega$ が成り立つ（ただし実際の金属では高い振動数で $\\sigma$ 自身が振動数に依存するので，この単純なモデルは赤外より高い振動数では使えない）．\n\n【一般化】一様な線形媒質（$\\boldsymbol D=\\varepsilon\\boldsymbol E$，$\\boldsymbol B=\\mu\\boldsymbol H$）では同じ導出で速さ $1/\\sqrt{\\varepsilon\\mu}$，屈折率 $n=\\sqrt{\\varepsilon\\mu/\\varepsilon_0\\mu_0}$ になる．媒質が一様でない（$\\varepsilon$ が場所による）と $\\nabla\\cdot\\boldsymbol E\\neq0$ になりうるので，(1) の「左辺の第 1 項を落とす」段階が成り立たない．導出のどの段階でどの仮定（電荷なし・一様・線形・場がなめらか）を使ったかを意識すると，適用範囲がはっきりする．"
+   }
+  ],
+  "idea": {
+   "tex": "ファラデーの法則とアンペール＝マクスウェルの法則を組み合わせて片方の場を消すと波動方程式になる．波が生じるのは変位電流のおかげで，伝導電流が勝つと波は拡散的に減衰する（表皮効果）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) v：1/sqrt(ε_0 μ_0)\n(2) B_0：E_0/c\n(3) δ：sqrt(2/(μ_0 σ ω))"
+  },
+  "methods": [],
+  "tags": [
+   "導出問題",
+   "電磁波",
+   "波動方程式",
+   "マクスウェル方程式",
+   "変位電流",
+   "表皮効果",
+   "横波"
+  ],
+  "provenance": {
+   "created": "2026-12-25",
+   "origin": "original",
+   "rights": "own"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
  }
 ]

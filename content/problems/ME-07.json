@@ -33022,5 +33022,59 @@
    },
    "verified": false
   }
+ },
+ {
+  "id": "ME-01-645",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ME-07",
+  "level": 4,
+  "minutes": 40,
+  "theme": "非線形振動の振幅による振動数のずれ：素朴な摂動の破綻とその修正",
+  "topic": "非線形振動の振幅による振動数のずれ：素朴な摂動の破綻とその修正",
+  "statement": {
+   "tex": "質点の運動方程式が\n\\[ \\ddot x+\\omega_0^2x+\\varepsilon x^3=0,\\qquad x(0)=A,\\quad \\dot x(0)=0 \\]\nで与えられる（$\\omega_0>0$，$|\\varepsilon|A^2\\ll\\omega_0^2$）．\n\\begin{enumerate}\n\\item 解を $x=x_0+\\varepsilon x_1+O(\\varepsilon^2)$ と展開して $x_0$，$x_1$ を順に求めると，$\\varepsilon x_1$ に $t\\sin\\omega_0t$ に比例する項が現れる．その係数を求めよ．また，この展開が近似として使える時間の範囲を $|\\varepsilon|,A,\\omega_0$ で評価し，その理由を述べよ．\n\\item (1) の困難を取り除く方法を考え，振動の角振動数 $\\omega$ を $\\varepsilon$ の 1 次まで求めよ．その方法がなぜ (1) の困難を避けられるのかも説明せよ．\n\\item 単振り子 $\\ddot\\theta+\\omega_0^2\\sin\\theta=0$（振幅 $A$）に (2) を当てはめ，周期の比 $T/T_0$（$T_0=2\\pi/\\omega_0$）を $A$ の 2 次まで求めよ．\n\\item 振幅 $A=\\pi/2$ の単振り子の周期は，数値積分によると $T/T_0\\approx1.1803$ である．(3) の近似式の相対誤差を求めよ．また，(3) の近似式の誤差は $A$ の何次から生じるか答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-\\dfrac{3\\varepsilon A^3}{8\\omega_0}$．$t\\ll\\dfrac{8\\omega_0}{3|\\varepsilon|A^2}$（その程度の時間で永年項が $A$ と同程度になる）　(2) $\\omega=\\omega_0+\\dfrac{3\\varepsilon A^2}{8\\omega_0}$　(3) $T/T_0=1+\\dfrac{A^2}{16}$　(4) 相対誤差 $\\approx0.022$（$2.2\\%$）．誤差は 4 次の項から生じる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "【問題の整理】非線形項 $\\varepsilon x^3$ のある振動子で，振幅 $A$ による振動数のずれを求める．(1) は「素朴な摂動展開がなぜ長時間で破綻するか」，(2) はその修正，(3) は単振り子への応用，(4) は近似の誤差の評価である．問題文は解き方を指定していないので，何が困難の原因かを自分で見つける必要がある．\n\n【物理的考察】非線形項があると，復元力の「ばね定数」が振幅によって実質的に変わり（$\\varepsilon>0$ で硬く，$\\varepsilon<0$ で柔らかく），振動数が $A$ に依存する．ところが $x_0=A\\cos\\omega_0t$ から出発する素朴な展開は，振動数を $\\omega_0$ に固定したまま補正を足していく．振動数がわずかに違う 2 つの振動 $\\cos\\omega t$ と $\\cos\\omega_0t$ の差は，$\\cos(\\omega_0+\\delta)t-\\cos\\omega_0t\\approx-\\delta\\,t\\sin\\omega_0t$ のように時間に比例して大きくなる．(1) の $t\\sin\\omega_0t$ は，この「振動数のずれ」を誤って振幅の増大として表したものである．\n\n【解法の選択】(2) では時間の尺度そのものを振幅に応じて変える（ポアンカレ＝リンドシュテットの方法）．$\\tau=\\omega t$ を新しい時間とし，$\\omega$ も $\\varepsilon$ で展開して，各次で共鳴を起こす項（永年項の源）がちょうど消えるように $\\omega$ の補正を選ぶ．エネルギーが保存して運動は周期的であることが分かっているので，「周期解を探す」という要請が補正を決める条件になる．\n\n(1) 0 次：$\\ddot x_0+\\omega_0^2x_0=0$，$x_0(0)=A$，$\\dot x_0(0)=0$ より $x_0=A\\cos\\omega_0t$．\n\n1 次：$\\ddot x_1+\\omega_0^2x_1=-x_0^3$，初期条件は $x_1(0)=\\dot x_1(0)=0$（$x_0$ がすでに初期条件を満たしている）．$\\cos^3\\theta=\\frac14(3\\cos\\theta+\\cos3\\theta)$ を使うと\n\\[ \\ddot x_1+\\omega_0^2x_1=-\\frac{3A^3}{4}\\cos\\omega_0t-\\frac{A^3}{4}\\cos3\\omega_0t. \\]\n右辺第 1 項は固有角振動数 $\\omega_0$ そのもので振動する外力で，共鳴を起こす．$\\ddot y+\\omega_0^2y=F\\cos\\omega_0t$ の特解は $y=\\dfrac{F}{2\\omega_0}t\\sin\\omega_0t$（代入すると $\\ddot y+\\omega_0^2y=\\frac{F}{2\\omega_0}\\cdot2\\omega_0\\cos\\omega_0t$ で確かめられる）．$F=-3A^3/4$ として，$\\varepsilon x_1$ の永年項は\n\\[ \\varepsilon x_1\\supset-\\frac{3\\varepsilon A^3}{8\\omega_0}\\,t\\sin\\omega_0t,\\qquad \\text{係数}\\ \\boldsymbol{-\\frac{3\\varepsilon A^3}{8\\omega_0}}. \\]\n（第 2 項の特解 $\\frac{A^3}{32\\omega_0^2}\\cos3\\omega_0t$ と，初期条件を合わせる斉次解は有界なので問題にならない．）\n\n使える時間：展開は「補正が主要項より小さい」ときだけ意味をもつ．永年項の大きさは $\\frac{3|\\varepsilon|A^3}{8\\omega_0}t$ で，これが $A$ に比べて小さい必要があるので\n\\[ t\\ll\\frac{8\\omega_0}{3|\\varepsilon|A^2}. \\]\n$|\\varepsilon|A^2\\ll\\omega_0^2$ でも，十分長い時間が経てば必ずこの条件が破れる．実際の解はエネルギー保存により有界なので，振幅が時間とともに増えるのは近似の誤りである．\n\n(2) $\\tau=\\omega t$ とおくと $\\dfrac{d}{dt}=\\omega\\dfrac{d}{d\\tau}$ で，方程式は $\\omega^2x''+\\omega_0^2x+\\varepsilon x^3=0$（$'$ は $\\tau$ 微分）．$x$ を $\\tau$ の周期 $2\\pi$ の関数として探す．$x=x_0+\\varepsilon x_1+\\cdots$，$\\omega=\\omega_0+\\varepsilon\\omega_1+\\cdots$ とし，$\\omega^2=\\omega_0^2+2\\varepsilon\\omega_0\\omega_1+O(\\varepsilon^2)$ を入れて $\\varepsilon$ の次数ごとに分ける．\n\n0 次：$\\omega_0^2(x_0''+x_0)=0$ より $x_0=A\\cos\\tau$．\n\n1 次：$\\omega_0^2(x_1''+x_1)=-2\\omega_0\\omega_1x_0''-x_0^3=2\\omega_0\\omega_1A\\cos\\tau-\\frac{3A^3}{4}\\cos\\tau-\\frac{A^3}{4}\\cos3\\tau$．\n\n$\\cos\\tau$ の項が残ると (1) と同じく $\\tau\\sin\\tau$ が生じ，$x_1$ が周期的でなくなる．周期解であるためにはその係数が $0$：\n\\[ 2\\omega_0\\omega_1A=\\frac{3A^3}{4}\\quad\\Longrightarrow\\quad \\omega_1=\\frac{3A^2}{8\\omega_0},\\qquad \\boldsymbol{\\omega=\\omega_0+\\frac{3\\varepsilon A^2}{8\\omega_0}}. \\]\nなぜ困難が消えるか：素朴な展開では，振動数のずれ $\\varepsilon\\omega_1$ が，$\\cos(\\omega_0+\\varepsilon\\omega_1)t$ をテイラー展開した $-\\varepsilon\\omega_1t\\sin\\omega_0t$ の形でしか現れず，$t$ に比例して大きくなる．時間の尺度を $\\omega$ ごと変えると，振動数のずれは位相 $\\omega t$ の中に吸収され，展開の各項は有界のまま残る．展開の小さいパラメータは $\\varepsilon A^2/\\omega_0^2$ で，時間には依存しない．\n\n(3) $\\sin\\theta=\\theta-\\dfrac{\\theta^3}{6}+O(\\theta^5)$ より，$\\ddot\\theta+\\omega_0^2\\theta-\\dfrac{\\omega_0^2}{6}\\theta^3\\approx0$．(2) で $\\varepsilon=-\\omega_0^2/6$ とおくと $\\omega=\\omega_0\\left(1-\\dfrac{A^2}{16}\\right)$．周期は $T=2\\pi/\\omega$ で，$A$ の 2 次までで\n\\[ \\frac{T}{T_0}=\\frac{1}{1-A^2/16}\\approx\\boldsymbol{1+\\frac{A^2}{16}}. \\]\n$\\varepsilon<0$（柔らかいばね）なので振動数は下がり，周期は延びる．\n\n(4) $A=\\pi/2$ で $1+\\dfrac{(\\pi/2)^2}{16}=1+\\dfrac{2.4674}{16}=1.1542$．相対誤差は $\\dfrac{1.1803-1.1542}{1.1803}\\approx\\boldsymbol{0.022}$（$2.2\\%$）．\n\n誤差の次数：(3) は 2 つの近似を含む．$\\sin\\theta$ を 3 次で打ち切ったこと（無視した $\\theta^5/120$ の寄与は $A^4$ の次数）と，(2) を $\\varepsilon$ の 1 次で止めたこと（$\\varepsilon^2A^4/\\omega_0^4\\sim A^4$）である．どちらも $T/T_0$ に $\\boldsymbol{A^4}$ の次数の補正を与える．実際，厳密な周期の展開は $T/T_0=1+\\frac{A^2}{16}+\\frac{11A^4}{3072}+\\cdots$ で（ME-01-012 と同じ），$A=\\pi/2$ で $A^4$ の項は $0.0218$，これを足すと $1.1760$ で誤差は $0.4\\%$ に減る．残る誤差は $A^6$ の次数で，振幅を大きくすると展開そのものの収束が遅くなる（$A\\to\\pi$ で周期は対数的に発散する）．\n\n【検算】次元：$\\varepsilon x^3$ は $\\omega_0^2x$ と同じ次元なので $\\varepsilon$ は $[\\mathrm{T^{-2}L^{-2}}]$，$\\varepsilon A^2/\\omega_0$ は $[\\mathrm{T^{-1}}]$ で角振動数．別の方法との一致：エネルギー $E=\\frac12\\dot x^2+\\frac12\\omega_0^2x^2+\\frac14\\varepsilon x^4$ から周期を積分で表し，$\\varepsilon$ について 1 次まで展開しても同じ $\\omega_1$ が得られる．また，運動方程式に $x=A\\cos\\omega t$ を入れて $\\cos\\omega t$ の成分だけをつりあわせる（調和バランス法）と $-\\omega^2+\\omega_0^2+\\frac34\\varepsilon A^2=0$，$\\omega\\approx\\omega_0+\\frac{3\\varepsilon A^2}{8\\omega_0}$ で一致する．極限：$A\\to0$ または $\\varepsilon\\to0$ で $\\omega\\to\\omega_0$．\n\n【一般化】同じ考え方は，ファン・デル・ポール振動子の振幅の決定（多重尺度法），量子力学の非調和振動子のエネルギー準位の 1 次の補正（QM-05-009：$\\langle x^4\\rangle$ が古典の $\\frac38A^4$ に対応する），正準摂動論（AM-05-012：作用変数ごとの振動数のずれ）にもつながる．「長時間で発散する補正は，パラメータの再定義（ここでは振動数）で吸収できる」というくり込みの考え方の，最も簡単な例でもある．"
+   }
+  ],
+  "idea": {
+   "tex": "素朴な摂動で現れる $t\\sin\\omega_0t$ は振動数のずれを振幅の増大と取り違えたもの．時間の尺度を $\\omega t$ に変え，共鳴項が消えるように $\\omega$ の補正を選ぶと，誤差は時間によらない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 係数：-3 ε A^3/(8 ω_0)\n(2) ω：ω_0 + 3 ε A^2/(8 ω_0)\n(3) T/T_0：1 + A^2/16\n(4) 相対誤差：≈0.022 (5%) ; 次数：4"
+  },
+  "methods": [],
+  "tags": [
+   "導出問題",
+   "非線形振動",
+   "摂動論",
+   "永年項",
+   "リンドシュテットの方法",
+   "単振り子",
+   "近似の誤差"
+  ],
+  "provenance": {
+   "created": "2026-12-25",
+   "origin": "original",
+   "rights": "own"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
  }
 ]

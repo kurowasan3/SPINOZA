@@ -40707,5 +40707,58 @@
    },
    "verified": false
   }
+ },
+ {
+  "id": "EM-02-793",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EM-23",
+  "level": 3,
+  "minutes": 35,
+  "theme": "積分形から誘電体の境界条件を導き，鏡像電荷を決める",
+  "topic": "積分形から誘電体の境界条件を導き，鏡像電荷を決める",
+  "statement": {
+   "tex": "静電場を考える．物質中のガウスの法則 $\\displaystyle\\oint_S\\boldsymbol D\\cdot d\\boldsymbol A=Q_{\\mathrm f}$（$Q_{\\mathrm f}$ は閉曲面 $S$ の内部の自由電荷）と，$\\displaystyle\\oint_C\\boldsymbol E\\cdot d\\boldsymbol l=0$ から出発する．\n\\begin{enumerate}\n\\item 2 つの媒質 1，2 の境界面に自由電荷の面密度 $\\sigma_{\\mathrm f}$ があるとき，境界面の法線方向（1 から 2 の向きの単位ベクトル $\\boldsymbol n$）の成分について $D_{2n}-D_{1n}=\\sigma_{\\mathrm f}$ を導け．どのような閉曲面をとり，どの寄与をなぜ無視できるかを明記すること．\n\\item 境界面に平行な $\\boldsymbol E$ の成分が連続であることを導け．\n\\item 平面 $z=0$ を境に，$z>0$ は誘電率 $\\varepsilon_1$，$z<0$ は誘電率 $\\varepsilon_2$ の一様な誘電体で，境界面に自由電荷はない．点 $(0,0,d)$ に点電荷 $q$ がある．$z>0$ の電位を「$q$ と点 $(0,0,-d)$ の電荷 $q'$ が誘電率 $\\varepsilon_1$ の一様な空間につくる電位」，$z<0$ の電位を「点 $(0,0,d)$ の電荷 $q''$ が誘電率 $\\varepsilon_2$ の一様な空間につくる電位」と仮定する．境界面上で軸から距離 $s$ の点で (1)(2) の条件を具体的に書き，$q'$ と $q''$ を求めよ．\n\\item (3) で鏡像を $(0,0,-d)$ 以外の点 $(0,0,-d')$（$d'\\neq d$）に置くと，どの $s$ でも条件を満たすことはできない．その理由を述べよ．また，(3) の仮定が正しい解を与えると言える根拠を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 記述（解説を参照）　(2) 記述（解説を参照）　(3) $q'=\\dfrac{\\varepsilon_1-\\varepsilon_2}{\\varepsilon_1+\\varepsilon_2}q$，$q''=\\dfrac{2\\varepsilon_2}{\\varepsilon_1+\\varepsilon_2}q$　(4) 記述（解説を参照）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "【問題の整理】(1)(2) は，積分形の法則から境界面での「場のつながり方」を導く導出問題である．(3) はその条件を実際に使って鏡像電荷を決める応用，(4) は鏡像法がなぜ使えるのかを問う．EM-02-012 では (3) の結果が答えとして与えられていたが，ここでは「どの式からどの式へ」を省かずに追う．\n\n【物理的考察】境界面では誘電率が不連続に変わり，分極電荷が面に現れるので，$\\boldsymbol E$ の法線成分は一般に跳ぶ．一方，$\\boldsymbol D$ の源は自由電荷だけなので，自由電荷のない面では $D_n$ は連続になる．接線成分は「静電場は保存場（周回積分が $0$）」から連続になる．これらはマクスウェル方程式の積分形を，面を挟む非常に薄い領域に当てはめれば出てくる．\n\n【解法の選択】微分形 $\\nabla\\cdot\\boldsymbol D=\\rho_{\\mathrm f}$ は境界面（場が不連続）では直接使えないので，積分形を使う．面の法線成分には「薄い円筒（ピルボックス）」，接線成分には「細長い長方形のループ」を使い，厚さ・幅を $0$ に近づける極限をとる．\n\n(1) 面を貫く，底面積 $\\Delta A$，高さ $h$ の薄い円筒をとる．底面の一方は媒質 1，もう一方は媒質 2 の中にある．ガウスの法則の左辺は，上底・下底・側面からの寄与の和：\n\\[ \\oint\\boldsymbol D\\cdot d\\boldsymbol A=D_{2n}\\,\\Delta A-D_{1n}\\,\\Delta A+(\\text{側面}). \\]\n下底（媒質 1 側）の外向きの法線は $-\\boldsymbol n$ なので符号が負になる．$\\Delta A$ は十分小さくとり，その範囲で $\\boldsymbol D$ は一定とみなす．側面の面積は（周の長さ）$\\times h$ で，$\\boldsymbol D$ が有限なら $h\\to0$ で側面の寄与は $0$ になる．右辺の自由電荷は，面上の $\\sigma_{\\mathrm f}\\Delta A$ と体積に分布した電荷 $\\rho_{\\mathrm f}\\Delta A\\,h$ の和だが，後者は $h\\to0$ で $0$（体積電荷密度が有限なら）．よって $(D_{2n}-D_{1n})\\Delta A=\\sigma_{\\mathrm f}\\Delta A$，すなわち $\\boldsymbol{D_{2n}-D_{1n}=\\sigma_{\\mathrm f}}$．\n\n(2) 面に沿った長さ $\\Delta l$，面に垂直な幅 $h$ の長方形のループをとり，長い辺の一方を媒質 1，他方を媒質 2 に置く．面に平行な単位ベクトルを $\\boldsymbol t$ とすると\n\\[ \\oint\\boldsymbol E\\cdot d\\boldsymbol l=E_{2t}\\Delta l-E_{1t}\\Delta l+(\\text{短い辺})=0. \\]\n短い辺の寄与は $\\boldsymbol E$ が有限なら $h\\to0$ で $0$．よって $\\boldsymbol{E_{1t}=E_{2t}}$（どの向きの $\\boldsymbol t$ でも成り立つので，接線成分のベクトル全体が連続）．静電場でなくても，ループを貫く磁束の時間変化 $-d\\Phi_B/dt$ は面積 $\\Delta l\\,h\\to0$ で $0$ になるので，同じ結論になる．なお，接線成分の連続は，定数の差を除いて「電位が境界で連続」と同値である（面に沿って電位の差をとると $-\\int E_t\\,dl$ で，両側で等しい）．無限遠で両側とも $V\\to0$ とそろえれば，定数の差も $0$ になる．\n\n(3) 境界面上で軸から距離 $s$ の点を P とする．P から $(0,0,\\pm d)$ までの距離はどちらも $R=\\sqrt{s^2+d^2}$ である．\n\n電位の連続（(2) と同値）：\n\\[ \\frac{q+q'}{4\\pi\\varepsilon_1R}=\\frac{q''}{4\\pi\\varepsilon_2R}\\quad\\Longrightarrow\\quad \\frac{q+q'}{\\varepsilon_1}=\\frac{q''}{\\varepsilon_2}. \\]\n$R$ が両辺で約せたので，この条件はどの $s$ でも同じ式になる．\n\n$D_z$ の連続（(1) で $\\sigma_{\\mathrm f}=0$，$\\boldsymbol n=-\\hat{\\boldsymbol z}$ だが，両辺の符号が同時に変わるので $D_{1z}=D_{2z}$ と同じ）．点電荷 $Q$ が位置 $\\boldsymbol r_0$ にあるとき，誘電率 $\\varepsilon$ の空間での電場は $\\dfrac{Q(\\boldsymbol r-\\boldsymbol r_0)}{4\\pi\\varepsilon|\\boldsymbol r-\\boldsymbol r_0|^3}$．P の $z$ 座標は $0$ なので，$z$ 成分の分子は $0-z_0$：\n\\[ D_{1z}=\\varepsilon_1\\left[\\frac{q\\,(0-d)}{4\\pi\\varepsilon_1R^3}+\\frac{q'\\,(0+d)}{4\\pi\\varepsilon_1R^3}\\right]=\\frac{(q'-q)\\,d}{4\\pi R^3},\\qquad D_{2z}=\\varepsilon_2\\,\\frac{q''\\,(0-d)}{4\\pi\\varepsilon_2R^3}=\\frac{-q''d}{4\\pi R^3}. \\]\n$\\boldsymbol D=\\varepsilon\\boldsymbol E$ の $\\varepsilon$ が，電場の式の $1/\\varepsilon$ と打ち消すことに注意する．$D_{1z}=D_{2z}$ から\n\\[ q-q'=q''. \\]\n2 式を連立する：$q''=q-q'$ を第 1 式に入れて $\\varepsilon_2(q+q')=\\varepsilon_1(q-q')$，$q'(\\varepsilon_1+\\varepsilon_2)=q(\\varepsilon_1-\\varepsilon_2)$．よって\n\\[ \\boldsymbol{q'=\\frac{\\varepsilon_1-\\varepsilon_2}{\\varepsilon_1+\\varepsilon_2}\\,q},\\qquad \\boldsymbol{q''=q-q'=\\frac{2\\varepsilon_2}{\\varepsilon_1+\\varepsilon_2}\\,q}. \\]\n\n(4) 鏡像を $(0,0,-d')$ に置くと，電位の連続の条件は\n\\[ \\frac{q}{\\varepsilon_1\\sqrt{s^2+d^2}}+\\frac{q'}{\\varepsilon_1\\sqrt{s^2+d'^2}}=\\frac{q''}{\\varepsilon_2\\sqrt{s^2+d^2}} \\]\nとなる．$q'\\neq0$ なら $1/\\sqrt{s^2+d'^2}$ と $1/\\sqrt{s^2+d^2}$ は $s$ の関数として比例しない（比 $\\sqrt{(s^2+d^2)/(s^2+d'^2)}$ が $s$ によって変わる）ので，定数 $q',q''$ をどう選んでもすべての $s$ で成り立たせることはできない．$q'=0$ とすると，今度は $D_z$ の条件 $q=q''$ と電位の条件 $q/\\varepsilon_1=q''/\\varepsilon_2$ が $\\varepsilon_1\\neq\\varepsilon_2$ では両立しない．面に関して対称な位置だからこそ，どの点 P でも距離が等しくなり，条件が $s$ によらない代数方程式になった．\n\n仮定が正しい根拠は一意性定理である．領域の中の自由電荷（$z>0$ の $q$ だけ）と，境界面での (1)(2) の接続条件，無限遠で $V\\to0$ がすべて満たされれば，静電場の解はただ 1 つに決まる．(3) の電位はラプラス方程式を各領域で満たし（$z>0$ の特異点は実在の $q$ だけ，$q'$ は領域の外 $z<0$ にある．$z<0$ の解の特異点 $q''$ も領域の外 $z>0$ にある），接続条件も満たすので，それが唯一の解である．\n\n【検算】極限：$\\varepsilon_1=\\varepsilon_2$ では $q'=0$，$q''=q$ となり，境界の無い一様な空間に戻る．$\\varepsilon_2\\to\\infty$ では $q'\\to-q$ で，接地導体平面の鏡像（EM-02-002）に一致する（導体の内部の電場は $0$，$D$ は有限で $E_2=D_2/\\varepsilon_2\\to0$）．符号：$\\varepsilon_2>\\varepsilon_1$ なら $q'$ は $q$ と逆符号で，$q$ は境界面に引き寄せられる．分極電荷：境界面の分極電荷の面密度は $\\varepsilon_0(E_{1z}-E_{2z})=\\varepsilon_0D_z\\left(\\frac1{\\varepsilon_1}-\\frac1{\\varepsilon_2}\\right)$ で，面全体で積分すると $\\varepsilon_0q'/\\varepsilon_1$（$\\varepsilon_2>\\varepsilon_1$ なら負，$\\varepsilon_1=\\varepsilon_2$ では $0$）．\n\n【一般化】同じ方法は，誘電体球（EM-02-004），磁性体の平面と直線電流（EM-03-013，$\\mu$ と $B_n$・$H_t$ の連続で同じ形になる），さらに時間変化する場での反射・透過（EM-05-029：電磁波の $E_t,H_t$ の連続からフレネルの式）にそのまま使える．境界条件はどれも「積分形を薄い領域に当てはめて，厚さを $0$ にする」という同じ手順で導かれる．"
+   }
+  ],
+  "idea": {
+   "tex": "境界条件は積分形を薄い円筒と細いループに当てはめて導く．鏡像は「境界上のすべての点で条件が $s$ によらない式になる」位置に置き，一意性定理で正しさを保証する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述：薄い円筒でガウスの法則，側面と体積電荷は h→0 で消える\n(2) 記述：細いループで周回積分，短い辺は h→0 で消える\n(3) q'：(ε_1-ε_2) q/(ε_1+ε_2) ; q''：2 ε_2 q/(ε_1+ε_2)\n(4) 記述：対称な位置でだけ距離が等しく s によらない条件になる．一意性定理"
+  },
+  "methods": [],
+  "tags": [
+   "導出問題",
+   "境界条件",
+   "誘電体",
+   "鏡像法",
+   "ガウスの法則",
+   "一意性定理"
+  ],
+  "provenance": {
+   "created": "2026-12-25",
+   "origin": "original",
+   "rights": "own"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
  }
 ]
