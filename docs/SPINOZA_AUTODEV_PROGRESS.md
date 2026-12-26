@@ -21,33 +21,31 @@
 
 | PR | ブランチ → 向き先 | 内容 | 状態 |
 |---|---|---|---|
-| #11 | v0.18-derivations → main | v0.18.0 導出問題の体系。**新しい 7 問は new/ に置き content からは外した（作業中のコミット，下記）** | CI 通過（外す前） |
+| #11 | v0.18-derivations → main | v0.18.0 導出問題の体系。新しい 7 問は new/ に置き content からは外した | 外した後の CI は未確認 |
 | #12 | v0.18.1-derivation-path → v0.18-derivations | 答えのあとの「導出の道筋」 | #11 の後 |
 | #15 | v0.18.3-text-commands → v0.18.1-derivation-path | \AA の表示・未対応命令のテスト | #12 の後 |
 | #16 | v0.18.4-gap-detect → v0.18.3-text-commands | 解説の行間の候補（tools/audit_gaps.py） | #15 の後 |
 | #13 | v0.18.2-guard-flaky → main | テストの揺らぎ 2 件（テストだけ） | 独立。どの順でも衝突しない |
+| #17 | v0.19.0-quality-audit → v0.18.4-gap-detect | Phase 0 問題の質の全面監査（誤り確定 5 問） | 全体テスト通過。**#16 の後** |
 | #14 | autodev-progress → main | この記録（下書き） | **マージしない** |
 
-- マージの順：#11 → #12 → #15 → #16。#13 はいつでも。
+- マージの順：#11 → #12 → #15 → #16 → #17。#13 はいつでも。
 - data/・変更履歴は衝突しやすいので，data を作り直す変更は最上段に積む。
 
-## いま作業中（2026-12-26 夕方に中断した場合）
+## 状態（2026-12-26 夜）
 
-1. **#11 の訂正は済み**（コミット 8985817，push 済み）：7 問を content から外し new/ のみに。
-2. **#12 への merge が途中**（ブランチ v0.18.1-derivation-path，未コミット）：衝突した data/ は作り直し済み（一時置き場の regen.sh＝make_choices・build_app_data・linkage_verdicts --check・suggestion_eval（包み）・make_review_data・audit_gaps・gen_stats）。tests/derivations_test.py は「アプリに出るのは導く問題が公開中の項目だけ（いま 10 中 4）」に直した。全体テスト → `git commit`（merge のコミット）→ push。続けて #15（v0.18.3-text-commands）・#16（v0.18.4-gap-detect）に同じように merge。
-3. **Phase 0 の監査はほぼ完成（未追跡のまま作業ツリーにある）**：tools/audit_quality.py・docs/SPINOZA_V019_QUALITY_AUDIT.md・docs/audit/v019/（quality_summary.json・quality_by_stratum.csv・sample_review.json（標本 80 問の判定）・verify_results.json（誤りの独立の検算））。#16 の上に `v0.19.0-quality-audit` ブランチを作ってコミットし，`tests/run.mjs` に `['問題の質の監査（docs/audit/v019/quality_*）が今のデータと合っている', py, ['tools/audit_quality.py', '--check']]` を登録，PR を作る。
-   - 監査の結論：院試難関ラベル 20 問中その水準は 5 問。標本 80 問で「発展」以上は 6 問。方針発見（型 A）は 80 問中 1 問。誘導の言い回しは難しいほど多い。院試難関は ME 2.2%・EM 2.4%・WV 2.7%・SR 2.9%（QF 33.6%）。解説の指摘の無い問題は 80 問中 6 問（行間 60・前提の不一致 24・結論だけ 15 など）。
-   - **誤りが確定した 5 問**（別の AI の独立の検算）：X-01-005（解説の途中の符号と $A=4\pi^2n_s$）・ME-05-363（$d_1\ge a$ の条件が抜け，(4) の配置が成り立たない。作り直しは人の判断）・AM-01-039（(2) の仕事の符号）・NU-03-036（質量超過のデータ，AME2020 で取り直し）・TD-04-093（条件は狭義の不等号）。PP-03-083 は言葉のあいまいさ，X-01-001 は誤りではない。直し方の下書きを drafts/ に置く（content は人の確認の後）。
+- 7 問を正規のデータから外す訂正を #11 に入れ，#12・#15・#16 に merge 済み（いずれも push 済み）。アプリに出る導出の道筋は 10 項目中 4。
+- Phase 0 の監査は #17（v0.19.0-quality-audit → v0.18.4-gap-detect）。全体テスト 61 段すべて通過。
+- スタック（#11〜#16）の全体テストは server_guard の既知の揺らぎだけが落ちる（#13 で修正）。
 
 ## 次にすること（上から）
 
-1. 上の「いま作業中」の 2・3 を終える。
-2. 誤りが確定した 5 問の直し方の下書き（drafts/solutions/V019-ERRATA.json），答えを漏らすテーマの全数検査（CM-04-083 の型）。
-3. （済み・コミット前）Phase 0 の報告書 `docs/SPINOZA_V019_QUALITY_AUDIT.md`：機械的な数（科目 × 層）と層化標本の判定（ID と根拠つき）。PR はスタックの最上段（v0.18.4-gap-detect の上）に `v0.19.0-quality-audit` として。`tests/run.mjs` に `python3 tools/audit_quality.py --check` を登録。
-3. Phase 1：難易度体系の再設計（6 層：基礎・標準・応用・発展・院試難関・研究準備，8 観点 0〜3）。既存の level は変えず，`docs/SPINOZA_DIFFICULTY_V2.md` に定義と判定の手順，標本 80 問の判定で較正。ラベルの付け替えは人の判断（提案だけ）。
-4. Phase 2〜4：院試難関が手薄な ME・EM・WV・SR で，誘導の強い院試難関の問題の「誘導を外した版」・条件変更型・逆問題型などを設計。**新しい問題は new/（または drafts/problems/）に置き，content には入れない**。独立した検算（SymPy・数値）を付ける。既存の問題との類似を調べて「何が新しいか」を書く。
-5. 解説の改善：tools/audit_gaps.py の候補（#16）と標本の判定から，改訂の下書きを drafts/solutions/ に。
-6. 後回し：検索の同義語（「ハイゼンベルグ」0 件・「相対性理論」0 件・「キルヒホフ」1 件など。catalog.js の searchProblems で語の言い換えを試す。調べた結果は会話のみで未実装），スマホ幅の図の点検。
+1. **誤り確定 5 問の直し方の下書き**：`drafts/solutions/V019-ERRATA.json`（v0.19.1-errata，#17 の上）。X-01-005（解説の 2 式）・AM-01-039（(2) の符号と説明）・TD-04-093（狭義の不等号）・NU-03-036（AME2020 の値で数値を取り直す。原典は人が確認）・ME-05-363（設定ごと作り直しが要る旨と案。人の判断）。各案に SymPy・数値の独立の検算（tests/ に追加）。content は直さない。根拠は docs/audit/v019/verify_results.json。
+2. **答えを漏らすテーマの全数検査**（CM-04-083 型：テーマの欄に答えの数値・式がある）。tools/ に検出を足して件数と ID。
+3. **Phase 1 難易度体系 v2**：`docs/SPINOZA_DIFFICULTY_V2.md`。6 層（基礎・標準・応用・発展・院試難関・研究準備）× 8 観点（0〜3）の定義と判定の手順，標本 80 問の観点の値（sample_review.json）で較正。level は変えない。付け替えは提案だけ。
+4. **Phase 2〜4**：手薄な ME・EM・WV・SR で「誘導を外した版」と型 A（方針発見）・C（条件変更）・D（逆問題）・F（反例検証）の問題を設計。新しい ID で new/ に置き，content に入れない。既存の問題との類似を調べ「何が新しいか」を書く。独立の検算を付ける。
+5. 解説の改善（前提の不一致・結論だけを優先），audit_gaps の候補の下書き。
+6. 後回し：検索の同義語（「ハイゼンベルグ」0 件・「相対性理論」0 件・「キルヒホフ」1 件など，catalog.js の searchProblems で語の言い換え），スマホ幅の図の点検。
 
 ## 人の確認が要るもの（保留。これを理由に他を止めない）
 
