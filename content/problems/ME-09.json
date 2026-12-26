@@ -17210,58 +17210,5 @@
    },
    "verified": false
   }
- },
- {
-  "id": "ME-03-334",
-  "schema": "lemma.problem/1",
-  "kind": "written",
-  "field": "ME-09",
-  "level": 2,
-  "minutes": 25,
-  "theme": "2 体問題からケプラーの第 3 法則を導く：換算質量による補正",
-  "topic": "2 体問題からケプラーの第 3 法則を導く：換算質量による補正",
-  "statement": {
-   "tex": "質量 $M$ と $m$ の 2 つの天体が，互いの万有引力（万有引力定数 $G$）だけを受けて運動する．天体は球対称で，ほかの天体の影響はないとする．相対位置を $\\boldsymbol r=\\boldsymbol r_m-\\boldsymbol r_M$，$r=|\\boldsymbol r|$ とする．\n\\begin{enumerate}\n\\item $\\boldsymbol r$ が $\\ddot{\\boldsymbol r}=-K\\dfrac{\\boldsymbol r}{r^3}$ を満たすことを導き，$K$ を求めよ．\n\\item 軌道面内の極座標 $(r,\\varphi)$ で $h=r^2\\dot\\varphi$ が一定であることを用い，$u=1/r$ を $\\varphi$ の関数とみて軌道の式を導け．軌道が楕円 $r=\\dfrac{p}{1+e\\cos\\varphi}$（$0\\le e<1$）になるとき，$p$ を $h,K$ で表せ．\n\\item 楕円の長半径を $a$ とする．公転周期 $T$ を $a,G,M,m$ で表せ．楕円の短半径 $b$ について $b^2=ap$ が成り立つことを用いてよい．\n\\item 地球と月（$m/M=0.0123$）について，月の質量を無視して（$m\\to0$ として）(3) の式から求めた周期は，実際の周期の何倍か．\n\\end{enumerate}"
-  },
-  "answer": {
-   "tex": "(1) $K=G(M+m)$　(2) $p=\\dfrac{h^2}{K}$　(3) $T=2\\pi\\sqrt{\\dfrac{a^3}{G(M+m)}}$　(4) $\\sqrt{1+m/M}\\approx1.0061$ 倍"
-  },
-  "solutions": [
-   {
-    "id": "main",
-    "kind": "main",
-    "tex": "【問題の整理】ケプラーの第 3 法則「$T^2\\propto a^3$」を，運動方程式から導く．とくに比例係数に 2 つの天体の質量の和 $M+m$ が入ること（片方を固定した 1 体問題とのちがい）を確かめる．与えられているのは万有引力の法則と，楕円の幾何学的な性質 $b^2=ap$ である．\n\n【物理的考察】2 体の運動方程式は互いに結合しているが，重心の運動と相対運動に分けると，相対運動は「固定された力の中心のまわりの 1 体の運動」と同じ形になる．力は中心力なので角運動量が保存し（面積速度一定＝第 2 法則），周期は「楕円の面積 ÷ 面積速度」で求まる．したがって，面積速度 $h/2$ を楕円の形（$a,b$）と結びつけることが鍵になる．\n\n【解法の選択】(2) で $u=1/r$ を使うのは，中心力の運動方程式が $u(\\varphi)$ についての線形の方程式（ビネの式）になり，楕円解が直接得られるからである．時間 $t$ を消して軌道の形だけを問題にする．\n\n(1) それぞれの運動方程式は\n\\[ m\\ddot{\\boldsymbol r}_m=-\\frac{GMm}{r^3}\\boldsymbol r,\\qquad M\\ddot{\\boldsymbol r}_M=+\\frac{GMm}{r^3}\\boldsymbol r \\]\n（$\\boldsymbol r$ は $M$ から $m$ に向かうので，$m$ が受ける力は $-\\boldsymbol r$ 向き，作用・反作用で $M$ は $+\\boldsymbol r$ 向き）．それぞれ質量で割って引くと\n\\[ \\ddot{\\boldsymbol r}=\\ddot{\\boldsymbol r}_m-\\ddot{\\boldsymbol r}_M=-\\frac{GM}{r^3}\\boldsymbol r-\\frac{Gm}{r^3}\\boldsymbol r=-G(M+m)\\frac{\\boldsymbol r}{r^3}. \\]\nよって $\\boldsymbol{K=G(M+m)}$．換算質量 $\\mu=Mm/(M+m)$ を使えば $\\mu\\ddot{\\boldsymbol r}=-GMm\\,\\boldsymbol r/r^3$ とも書け，「質量 $\\mu$ の粒子が固定された中心から力 $GMm/r^2$ を受ける」問題と同じである．\n\n(2) 力が $\\boldsymbol r$ に平行なので $\\dfrac{d}{dt}(\\boldsymbol r\\times\\dot{\\boldsymbol r})=\\boldsymbol r\\times\\ddot{\\boldsymbol r}=\\boldsymbol 0$．運動は $\\boldsymbol r\\times\\dot{\\boldsymbol r}$ に垂直な一定の平面内にあり，その大きさ $h=r^2\\dot\\varphi$ が一定である．極座標の動径方向の運動方程式は\n\\[ \\ddot r-r\\dot\\varphi^2=-\\frac{K}{r^2}. \\]\n$u=1/r$ と $\\dot\\varphi=hu^2$ を使って時間微分を $\\varphi$ の微分に直す：\n\\[ \\dot r=\\frac{d}{dt}\\frac1u=-\\frac{1}{u^2}\\frac{du}{d\\varphi}\\dot\\varphi=-h\\frac{du}{d\\varphi},\\qquad \\ddot r=-h\\frac{d^2u}{d\\varphi^2}\\dot\\varphi=-h^2u^2\\frac{d^2u}{d\\varphi^2}. \\]\n代入して $-h^2u^2u''-h^2u^3=-Ku^2$，$h^2u^2$ で割ると\n\\[ \\frac{d^2u}{d\\varphi^2}+u=\\frac{K}{h^2}. \\]\n一般解は $u=\\dfrac{K}{h^2}\\bigl(1+e\\cos(\\varphi-\\varphi_0)\\bigr)$．$\\varphi_0=0$ に選ぶ（近点の向きを $\\varphi=0$ にとる）と $r=\\dfrac{h^2/K}{1+e\\cos\\varphi}$ で，$\\boldsymbol{p=\\dfrac{h^2}{K}}$．\n\n(3) 面積速度は $\\dfrac{dA}{dt}=\\dfrac12r^2\\dot\\varphi=\\dfrac h2$（一定）．1 周で掃く面積は楕円の面積 $\\pi ab$ なので\n\\[ T=\\frac{\\pi ab}{h/2}=\\frac{2\\pi ab}{h}. \\]\n$h$ を $a,b$ で表す：(2) より $h=\\sqrt{Kp}$，$b^2=ap$ より $p=b^2/a$ なので $h=b\\sqrt{K/a}$．代入すると $b$ が消えて\n\\[ T=\\frac{2\\pi ab}{b\\sqrt{K/a}}=2\\pi\\sqrt{\\frac{a^3}{K}}=\\boldsymbol{2\\pi\\sqrt{\\frac{a^3}{G(M+m)}}}. \\]\n周期は長半径だけで決まり，離心率や角運動量によらない．\n\n(4) $m\\to0$ とした周期を $T_0=2\\pi\\sqrt{a^3/GM}$ とすると $\\dfrac{T_0}{T}=\\sqrt{\\dfrac{M+m}{M}}=\\sqrt{1+\\dfrac mM}=\\sqrt{1.0123}\\approx\\boldsymbol{1.0061}$．約 $0.6\\%$，周期 $27.3$ 日では約 $4$ 時間のずれになり，月の観測精度では明らかに区別できる．逆にいえば，同じ $a$ と $T$ から求めた「中心の質量」は $M+m$ であり，1 体問題の式で求めると $m$ の分だけ過大になる．\n\n【検算】次元：$a^3/(GM)$ は $\\mathrm{m^3}/(\\mathrm{m^3\\,s^{-2}})=\\mathrm{s^2}$．特別な場合：円軌道（$e=0$，$a=r$）では $r\\dot\\varphi^2=K/r^2$ から直接 $T=2\\pi\\sqrt{r^3/K}$ が出て一致する．極限：$m\\ll M$ で 1 体問題の第 3 法則 $T^2=4\\pi^2a^3/GM$ に戻る．保存則：(2) で使った $h$ 一定は，(1) の力が中心力であることだけから出ており，力の $r$ 依存によらない．\n\n【一般化】太陽系の惑星では $T^2/a^3$ がわずかに惑星ごとに異なり，その差から惑星の質量が分かる（木星で $10^{-3}$ 程度）．分光連星（ME-06-004）では $a$ の代わりに視線速度から質量関数を作るが，そこでも組み合わせは $M+m$ である．力が $1/r^2$ でない場合（例：ME-01-212 の $-a/r+b/r^2$）には，(2) の $u$ の方程式の右辺が変わり，軌道は閉じなくなる（近点移動）．$T$ が $a$ だけで決まるのは逆 2 乗則に特有の性質である．"
-   }
-  ],
-  "idea": {
-   "tex": "相対座標に移ると 2 体問題は係数 $G(M+m)$ の 1 体問題になる．周期は「楕円の面積 ÷ 面積速度」で，ビネの式から得た $p=h^2/K$ と楕円の幾何 $b^2=ap$ を組み合わせると $b$ が消えて $a$ だけが残る．"
-  },
-  "grading": {
-   "format": "lemma-input/1",
-   "spec": "(1) K：G(M+m)\n(2) p：h^2/K\n(3) T：2π sqrt(a^3/(G(M+m)))\n(4) ≈1.0061"
-  },
-  "methods": [],
-  "tags": [
-   "導出問題",
-   "ケプラーの法則",
-   "2体問題",
-   "換算質量",
-   "面積速度",
-   "ビネの式"
-  ],
-  "provenance": {
-   "created": "2026-12-25",
-   "origin": "original",
-   "rights": "own"
-  },
-  "quality": {
-   "status": "published",
-   "checks": {
-    "dual": false,
-    "sympy": true,
-    "human": false
-   },
-   "verified": false
-  }
  }
 ]
