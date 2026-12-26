@@ -31,9 +31,10 @@
 | #19 | v0.18.5-safe-area → main | ホーム画面のアプリで中断の × が上部バーに隠れる不具合（.player-top を sticky に）。実機未確認 | 独立。sw.js の版の 1 行が #11 と衝突（大きい方を残す） |
 | #20 | v0.19.2-difficulty → v0.19.1-errata | Phase 1 難易度体系 v2 の提案（6 層 × 8 観点，較正 68/80 は同じ標本で甘め） | **#18 の後** |
 | #21 | v0.19.3-designs → v0.19.2-difficulty | 新しい問題 6 問（ME 2・WV 1・EM 2・SR 1，型 C・D・F）を new/ に。独立の検算・別の AI の解き直し | **#20 の後** |
+| #22 | v0.19.4-explanations → v0.19.3-designs | 解説の改善の下書き 10 問（drafts/，content 不変）。別の AI の判定 9 採用・1 修正済み | **#21 の後** |
 | #14 | autodev-progress → main | この記録（下書き） | **マージしない** |
 
-- マージの順：#11 → #12 → #15 → #16 → #17 → #18 → #20 → #21。#19 は独立（main から）。#13 はいつでも。
+- マージの順：#11 → #12 → #15 → #16 → #17 → #18 → #20 → #21 → #22。#19 は独立（main から）。#13 はいつでも。
 - data/・変更履歴は衝突しやすいので，data を作り直す変更は最上段に積む。
 
 ## 状態（2026-12-26 夜）
@@ -44,9 +45,10 @@
 
 ## 次にすること（上から）
 
-1. **解説の改善の下書き**：ブランチ v0.19.4-explanations（#21 の上）。標本の判定（docs/audit/v019/sample_review.json）で前提の不一致（premise_mismatch 24）・結論だけ（conclusion_only 15）と指摘された問題から 10 問ほど。drafts/solutions/V019-EXPL.json に「何が足りないか・直した解説」（方針・前提・導出・確認・解釈の形，docs/SPINOZA_DIFFICULTY_V2.md と品質改善計画 Phase 3）。content は変えない。別の AI が元の解説と比べて判定。
+1. **検索の同義語**（アプリの改善，main から独立の小さな PR）：js/catalog.js の searchProblems に，問い合わせ側の言い換えを足す（ハイゼンベルグ↔ハイゼンベルク，ヴァ↔バ，相対性理論→相対論，バネ↔ばね，英語の entropy/adiabatic など→日本語）。表を小さく持ち，tests/catalog.test.mjs に 0 件だった語が見つかる検査を足す。sw.js の版を上げる（#11・#19 と衝突するので PR に書く）。
 2. 院試難関の「誘導を外した版」（sample_review.json の guided_away の問題）を 3 問ほど new/ に（型 A）。
-3. 後回し：検索の同義語（catalog.js の searchProblems：ハイゼンベルグ・相対性理論・キルヒホフ・entropy など），スマホ幅の図の点検。
+3. 解説の改善の下書きの続き（sample_review.json の残り 16 問，audit_gaps の候補）。
+4. 後回し：スマホ幅の図の点検。
 
 ## 人の確認が要るもの（保留。これを理由に他を止めない）
 
@@ -57,6 +59,7 @@
 - drafts/solutions/V019-ERRATA.json の 5 問（NU-03-036 の質量は AME の原典で確認，ME-05-363 は作り直すかの判断）
 - 難易度 v2 の規則と quality.difficulty のスキーマ変更（#20）
 - 新しい問題 6 問を content に入れるか（#21。ME-02-387 は既知のモデル，EM-05-291 は有名な話題）
+- 解説の下書き 10 問を content に反映するか（#22）
 - テーマの答え漏れ 604 問（docs/audit/v019/theme_leak.csv）を直すか
 
 ## テストの状態
