@@ -174,6 +174,8 @@ TEXT_CMDS = {
     # 文字の大きさ・改行位置の指定は使わない
     'small': '', 'scriptsize': '', 'footnotesize': '', 'normalsize': '', 'large': '', 'Large': '', 'tiny': '',
     'allowbreak': '', 'centering': '', 'ast': '∗', 'textasteriskcentered': '∗',
+    # 文章中の単位・記号（数式の外に書かれたもの。数式の中は KaTeX が描く）
+    'AA': 'Å', 'aa': 'å', 'textdegree': '°', 'textmu': 'µ', 'textpm': '±', 'texttimes': '×',
 }
 CIRCLED = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳'
 WRAP_CMDS = {'textbf': 'b', 'bf': 'b', 'emph': 'em', 'textit': 'em', 'underline': 'u', 'textrm': None, 'mbox': None,
