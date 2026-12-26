@@ -32,6 +32,7 @@
 | #20 | v0.19.2-difficulty → v0.19.1-errata | Phase 1 難易度体系 v2 の提案（6 層 × 8 観点，較正 68/80 は同じ標本で甘め） | **#18 の後** |
 | #21 | v0.19.3-designs → v0.19.2-difficulty | 新しい問題 6 問（ME 2・WV 1・EM 2・SR 1，型 C・D・F）を new/ に。独立の検算・別の AI の解き直し | **#20 の後** |
 | #22 | v0.19.4-explanations → v0.19.3-designs | 解説の改善の下書き 10 問（drafts/，content 不変）。別の AI の判定 9 採用・1 修正済み | **#21 の後** |
+| #23 | v0.18.6-search-variants → main | 検索の言い換え（表記の揺れ・かなの種類・英語の物理用語）。索引・データは不変 | 独立。sw.js の版（v0.17.9）が #11・#19 と衝突 |
 | #14 | autodev-progress → main | この記録（下書き） | **マージしない** |
 
 - マージの順：#11 → #12 → #15 → #16 → #17 → #18 → #20 → #21 → #22。#19 は独立（main から）。#13 はいつでも。
@@ -45,8 +46,8 @@
 
 ## 次にすること（上から）
 
-1. **検索の同義語**（アプリの改善，main から独立の小さな PR）：js/catalog.js の searchProblems に，問い合わせ側の言い換えを足す（ハイゼンベルグ↔ハイゼンベルク，ヴァ↔バ，相対性理論→相対論，バネ↔ばね，英語の entropy/adiabatic など→日本語）。表を小さく持ち，tests/catalog.test.mjs に 0 件だった語が見つかる検査を足す。sw.js の版を上げる（#11・#19 と衝突するので PR に書く）。
-2. 院試難関の「誘導を外した版」（sample_review.json の guided_away の問題）を 3 問ほど new/ に（型 A）。
+1. ~~検索の同義語~~（#23 で済み）（旧：アプリの改善，main から独立の小さな PR）：js/catalog.js の searchProblems に，問い合わせ側の言い換えを足す（ハイゼンベルグ↔ハイゼンベルク，ヴァ↔バ，相対性理論→相対論，バネ↔ばね，英語の entropy/adiabatic など→日本語）。表を小さく持ち，tests/catalog.test.mjs に 0 件だった語が見つかる検査を足す。sw.js の版を上げる（#11・#19 と衝突するので PR に書く）。
+2. **作業中**：院試難関の「誘導を外した版」（ブランチ v0.19.5-unguided，#22 の上）（sample_review.json の guided_away の問題）を 3 問ほど new/ に（型 A）。
 3. 解説の改善の下書きの続き（sample_review.json の残り 16 問，audit_gaps の候補）。
 4. 後回し：スマホ幅の図の点検。
 
