@@ -322,6 +322,39 @@ export async function loadSearch() {
 // 科目名・分野名（「数III」「数3」「微分法」など）も語として使える（例「数III 374」「数B 漸化式」）
 // 難易度の絞り込み（levels）：問題番号がそのまま一致した問題は，選んだ難易度の外でも返す（番号で開きたい問題が出ないのを防ぐ）。
 // 絞り込みで外れた問題の数は，返す配列の hiddenByLevel に入れる。問題番号で探したとき（どの語も番号の一部）は番号順に並べる
+// 語の言い換え（問い合わせの側で広げる。データは変えない）：表記の揺れ・ひらがなとカタカナ・英語の物理用語
+// 表は「問い合わせの語（normText 後）→ データで使っている書き方」。0 件だった語を data/search.json で数えて選んだ（v0.17.9）
+const VARIANTS = {
+  'ハイゼンベルグ': ['ハイゼンベルク'], 'ヴァンデルワールス': ['ファンデルワールス'], 'バンデルワールス': ['ファンデルワールス'],
+  'キルヒホフ': ['キルヒホッフ'], 'キルヒホッフ': ['キルヒホフ'], '相対性理論': ['相対論'], 'シュレジンガ': ['シュレディンガ'],
+  'ポワソン': ['ポアソン'], 'ドプラ': ['ドップラ'],
+  entropy: ['エントロピ'], adiabatic: ['断熱'], momentum: ['運動量'], energy: ['エネルギ'], harmonic: ['調和'],
+  oscillator: ['振動子'], spin: ['スピン'], relativity: ['相対論'], lorentz: ['ローレンツ'], fourier: ['フーリエ'],
+  hamiltonian: ['ハミルトニアン'], lagrangian: ['ラグランジアン'], schrodinger: ['シュレディンガ'], schroedinger: ['シュレディンガ'],
+  fermi: ['フェルミ'], bose: ['ボース'], boson: ['ボース'], fermion: ['フェルミ'], wavefunction: ['波動関数'],
+  potential: ['ポテンシャル'], temperature: ['温度'], pressure: ['圧力'], heat: ['熱'], work: ['仕事'],
+  partition: ['分配関数'], perturbation: ['摂動'], tunneling: ['トンネル'], tunnelling: ['トンネル'],
+  diffraction: ['回折'], interference: ['干渉'], capacitor: ['コンデンサ'], inductance: ['インダクタンス'],
+  resistance: ['抵抗'], current: ['電流'], voltage: ['電圧'], magnetic: ['磁'], electric: ['電'],
+  maxwell: ['マクスウェル'], gauss: ['ガウス'], coulomb: ['クーロン'], doppler: ['ドップラ'], carnot: ['カルノ'],
+  boltzmann: ['ボルツマン'], dirac: ['ディラック'], poisson: ['ポアソン'], coriolis: ['コリオリ'], bohr: ['ボア'],
+  angular: ['角運動量'], spring: ['ばね'], pendulum: ['振り子'], wave: ['波'], photon: ['光子'], electron: ['電子'],
+};
+// 表の語も索引と同じ normText で揃える（例「ボース」→「ボス」：長音記号は索引から消えている）
+const VARIANTS_N = Object.entries(VARIANTS).map(([k, vs]) => [normText(k), vs.map(normText)]);
+const kata2hira = (s) => s.replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+const hira2kata = (s) => s.replace(/[\u3041-\u3096]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60));
+const V_ROW = [['ヴァ', 'バ'], ['ヴィ', 'ビ'], ['ヴェ', 'ベ'], ['ヴォ', 'ボ'], ['ヴ', 'ブ']];
+// 1 つの語（normText 済み）の言い換えの候補（元の語を含む）。表は語の一部にも効く（例「ハイゼンベルグ描像」）
+export function termVariants(t) {
+  const out = new Set([t]);
+  for (const [k, vs] of VARIANTS_N) if (t.includes(k)) for (const v of vs) out.add(t.split(k).join(v));
+  for (const x of [...out]) {
+    let y = x; for (const [a, b] of V_ROW) y = y.split(a).join(b);
+    out.add(y); out.add(kata2hira(x)); out.add(hira2kata(x));
+  }
+  return [...out];
+}
 const ROMAN = { i: '1', ii: '2', iii: '3' };
 const fieldText = (f) => {
   if (!f) return '';
@@ -333,6 +366,7 @@ const natId = (a, b) => a.localeCompare(b, 'en', { numeric: true });
 export async function searchProblems(query, { levels = null } = {}) {
   const terms = String(query || '').split(/[\s　]+/).map(normText).filter(Boolean);
   if (!terms.length) return [];
+  const alts = terms.map(termVariants);   // 語ごとの言い換え（どれか 1 つが合えばその語は合う）
   const items = await loadSearch();
   const ls = levels && new Set(levels);
   const out = [];
@@ -342,16 +376,18 @@ export async function searchProblems(query, { levels = null } = {}) {
     const e = entryById.get(id);
     if (!e) continue;
     const ft = fieldText(fieldByKey[e.f]);
-    if (!terms.every(t => text.includes(t) || idn.includes(t) || ft.includes(t))) continue;
+    if (!alts.every(vs => vs.some(t => text.includes(t) || idn.includes(t) || ft.includes(t)))) continue;
     const exact = terms.some(t => t === idn);
     if (ls && !ls.has(e.lv) && !exact) { hidden++; continue; }
     const tags = (e.tg || []).map(normText), theme = normText((e.th || '').replace(/<[^>]+>|\$[^$]*\$/g, ''));
     let score = 0, byId = true;
-    for (const t of terms) {
+    terms.forEach((t, i) => {
       const idHit = idn.includes(t) && (ID_TERM(t) || /^\d+$/.test(t) || !text.includes(t) && !ft.includes(t));
       if (!idHit) byId = false;
-      score += idn === t ? 100 : idn.includes(t) && ID_TERM(t) ? 10 : tags.includes(t) ? 3 : theme.includes(t) ? 2 : tags.some(x => x.includes(t)) ? 1.5 : 1;
-    }
+      // 点数は言い換えのうちいちばん良いもの（問題番号の一致は元の語だけで見る）
+      score += idn === t ? 100 : idn.includes(t) && ID_TERM(t) ? 10
+        : Math.max(...alts[i].map(v => tags.includes(v) ? 3 : theme.includes(v) ? 2 : tags.some(x => x.includes(v)) ? 1.5 : 1));
+    });
     out.push({ e, score, byId });
   }
   out.sort((a, b) => b.score - a.score || (a.byId && b.byId ? natId(a.e.id, b.e.id) : a.e.lv - b.e.lv || (a.e.id < b.e.id ? -1 : 1)));

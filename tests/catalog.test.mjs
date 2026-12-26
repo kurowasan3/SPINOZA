@@ -201,6 +201,19 @@ ok((r1[0].tg || []).includes('ハミルトニアン'), 'タグが一致する問
 const r3 = await CAT.searchProblems('調和振動子 エネルギー', { levels: [0, 1, 2] });
 ok(r3.length > 0 && r3.every(e => e.lv <= 2), `複数語・難易度の絞り込み（${r3.length}問）`);
 ok((await CAT.searchProblems('')).length === 0, '空の検索は0件');
+// 語の言い換え（v0.17.9）：表記の揺れ・ひらがなとカタカナ・英語の物理用語で 0 件にならない
+for (const [q, base] of [['ハイゼンベルグ', 'ハイゼンベルク'], ['ヴァンデルワールス', 'ファンデルワールス'], ['バネ', 'ばね'],
+  ['entropy', 'エントロピー'], ['adiabatic', '断熱'], ['シュレジンガー', 'シュレディンガー'], ['ポワソン', 'ポアソン']]) {
+  const a = await CAT.searchProblems(q), b = await CAT.searchProblems(base);
+  ok(a.length > 0 && a.length >= b.length, `「${q}」でも「${base}」の問題が見つかる（${a.length} 件／${b.length} 件）`);
+}
+ok((await CAT.searchProblems('キルヒホフ')).length > (await CAT.searchProblems('キルヒホッフ')).length - 1, '「キルヒホフ」でも「キルヒホッフ」の問題が見つかる');
+ok(CAT.termVariants(CAT.normText('ばね')).includes('バネ') && CAT.termVariants('ヴィーン'.normalize('NFKC')).includes('ビーン'), '言い換えの候補：ひらがな⇔カタカナ・ヴ行');
+{
+  const id = (await CAT.searchProblems('ハミルトニアン'))[0].id;
+  const r = await CAT.searchProblems(id);
+  ok(r[0].id === id, `問題番号での検索は言い換えの影響を受けない（${id}）`);
+}
 // 問題番号で探す（表記ゆれ：ハイフン・大文字小文字・全角）
 for (const q of ['EM-02-374', 'em-02-374', 'EM02374', 'ＥＭ－０２－３７４']) {
   const r = await CAT.searchProblems(q);
