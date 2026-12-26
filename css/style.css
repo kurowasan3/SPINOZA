@@ -172,7 +172,10 @@ strong { font-weight: 700; }
 .chip.plain { background: transparent; border: 1px solid var(--line); color: var(--ink-2); }
 
 /* ---------- player ---------- */
-.player-top { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+/* 問題を解く画面の上の段（中断 × と進み具合）。ホーム画面に置いたアプリ（standalone）でも上部バー（アプリ名）に隠れないよう，
+   バーのすぐ下に貼り付ける（スクロールしても × を押せる）。背景を付けて下の文字と重ならないようにする */
+.player-top { display: flex; align-items: center; gap: 10px; margin: -8px -16px 18px; padding: 8px 16px;
+  position: sticky; top: calc(var(--appbar-h) + env(safe-area-inset-top)); z-index: 24; background: var(--paper); }
 .progress { flex: 1; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
 .progress > div { height: 100%; background: var(--accent); border-radius: 3px; transition: width .3s; }
 .icon-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; font-size: 18px; line-height: 1; }
