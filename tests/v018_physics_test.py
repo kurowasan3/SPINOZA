@@ -22,10 +22,22 @@ def ok(cond, msg):
 
 
 def problem(pid):
+    """正規のデータ（content/problems）にあればそれ，無ければ確認待ちの new/v018-derivations.json の 1 件を
+    取り込みと同じ変換（xlsx_to_content.to_problem）で問題の形にしたもの（v0.18 の 7 問は人の確認まで content に入れない）"""
     for f in (ROOT / 'content' / 'problems').glob('*.json'):
         for p in json.loads(f.read_text(encoding='utf-8')):
             if p['id'] == pid:
                 return p
+    sys.path.insert(0, str(ROOT / 'tools'))
+    from xlsx_to_content import Taxonomy, to_problem  # noqa: E402
+    tax = Taxonomy(ROOT / 'content' / 'taxonomy.json')
+    for it in json.loads((ROOT / 'new' / 'v018-derivations.json').read_text(encoding='utf-8')):
+        if it.get('id') == pid:   # tools/add_new_problems.py と同じ組み立て
+            rec = {'id': pid, 'tags': it.get('tags'), 'level': it['level'], 'minutes': it.get('minutes'), 'theme': it.get('theme'),
+                   'q': it['q'], 'answer': it['answer'], 'solution': it['solution'], 'idea': it.get('idea'), 'input': it.get('input'),
+                   'date': '2026-12-25', 'v1': None, 'v2': None, 'v3': None, 'verified': None,
+                   '_rights': {'origin': 'original', 'rights': 'own'}}
+            return to_problem(rec, tax.key(it['subject'], it['field']), [])
     return None
 
 
@@ -221,7 +233,7 @@ def inputs_match():
             'ME-01-645': '3 ε A^2/(8 ω_0)', 'AS-02-330': '-(4+3x)/(4+3x/2)', 'SM-02-351': '1/(2 b N)'}
     for pid, frag in want.items():
         p = problem(pid)
-        ok(p is not None and frag in p['grading']['spec'], f'{pid} が content にあり，入力用の答えが検算した式と同じ')
+        ok(p is not None and frag in p['grading']['spec'], f'{pid}（content か確認待ちの new/）の入力用の答えが検算した式と同じ')
 
 
 if __name__ == '__main__':
