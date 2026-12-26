@@ -6,7 +6,7 @@
 //                 構造化解説（v0.16〜）の data/x/<問題ID>.json?h=<ハッシュ> も同じ置き場で「まずキャッシュ」。
 //                 一覧 data/x/index.json を取り直したときに，一覧に無い・古いハッシュの解説を消し，まだ無い解説を入れる（WARM_MAX 件まで）
 // 本文の塊以外は「まずネットワーク、つながらなければキャッシュ」なので、更新はすぐ反映される。
-const VERSION = 'spinoza-v0.17.2';
+const VERSION = 'spinoza-v0.18.0';
 const FILES = [
   "./",
   "index.html",
