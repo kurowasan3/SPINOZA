@@ -18139,58 +18139,5 @@
    },
    "verified": false
   }
- },
- {
-  "id": "SM-02-351",
-  "schema": "lemma.problem/1",
-  "kind": "written",
-  "field": "SM-37",
-  "level": 2,
-  "minutes": 25,
-  "theme": "熱浴と接する系のカノニカル分布を導き，近似の精度を評価する",
-  "topic": "熱浴と接する系のカノニカル分布を導き，近似の精度を評価する",
-  "statement": {
-   "tex": "注目する系 S と，それよりはるかに大きい熱浴 R からなる孤立系を考える．全エネルギーは $E$ に固定され，S と R の相互作用は弱く，エネルギーは $E=\\epsilon+E_R$ と和に分けられる．孤立系は等重率の原理に従う．熱浴の状態数を $\\Omega_R(E_R)$ とする．\n\\begin{enumerate}\n\\item S がエネルギー $\\epsilon_i$ のある 1 つの微視状態 $i$ にある確率 $P_i$ が $\\Omega_R(E-\\epsilon_i)$ に比例することを説明せよ．\n\\item $\\ln\\Omega_R(E-\\epsilon)$ を $\\epsilon$ について展開し，1 次まで残すと $P_i\\propto e^{-\\epsilon_i/k_BT}$ となることを導け．ここで $T$ をどのように定義したかを明記せよ．\n\\item 展開の 2 次の項を，熱浴の熱容量 $C_R=\\left(\\dfrac{\\partial E_R}{\\partial T}\\right)$ を用いて表せ．$\\epsilon=k_BT$ のとき，2 次の項と 1 次の項の大きさの比を $k_B,C_R$ で表せ．\n\\item 熱浴が $\\Omega_R(E_R)\\propto E_R^{bN}$（$N$ は熱浴の粒子数，$b$ は定数）で表されるとき，(3) の比を $b,N$ で表せ．また，カノニカル分布が成り立たなくなるのはどのような場合か，2 つ以上挙げよ．\n\\end{enumerate}"
-  },
-  "answer": {
-   "tex": "(1) 記述（解説を参照）　(2) $\\dfrac{1}{k_BT}=\\dfrac{\\partial\\ln\\Omega_R}{\\partial E_R}$ と定義して $P_i\\propto e^{-\\epsilon_i/k_BT}$　(3) 2 次の項は $-\\dfrac{\\epsilon^2}{2k_BT^2C_R}$，比は $\\dfrac{k_B}{2C_R}$　(4) $\\dfrac{1}{2bN}$．熱浴が小さい・相互作用が強くエネルギーが和に分かれない・長距離力 など"
-  },
-  "solutions": [
-   {
-    "id": "main",
-    "kind": "main",
-    "tex": "【問題の整理】カノニカル分布 $P_i\\propto e^{-\\epsilon_i/k_BT}$ を，孤立系の等重率の原理だけから導く．あわせて，どの近似を使い，その誤差がどれほどかを評価する．出発点は「孤立系では，許されるすべての微視状態が等しい確率で現れる」という原理と，エネルギーの加法性である．\n\n【物理的考察】S が特定の状態 $i$ にあると決めると，熱浴に残るエネルギーは $E-\\epsilon_i$ に決まる．全系の状態はすべて等しい確率なので，「S が $i$ にある」確率は，それと両立する全系の状態の数，すなわち熱浴の状態の数に比例する．熱浴の状態数はエネルギーとともに急激に増えるので，S が少しでもエネルギーを取ると熱浴の状態数は大きく減る．これが指数関数の形を生む．\n\n【解法の選択】$\\Omega_R$ そのものを展開すると，熱浴が大きいほど高次の項が大きくなって展開が意味をなさない（$\\Omega_R\\propto E_R^{bN}$ を見よ）．そこでゆっくり変わる $\\ln\\Omega_R$（示量的な量で，熱浴のエントロピー $S_R=k_B\\ln\\Omega_R$）を展開する．\n\n(1) 等重率の原理により，エネルギー $E$ の全系の微視状態は等確率である．S の状態を $i$ に固定したとき，全系の状態の数は（S の状態の数 $1$）×（熱浴がエネルギー $E-\\epsilon_i$ をもつ状態の数）$=\\Omega_R(E-\\epsilon_i)$ である．相互作用が弱くエネルギーが和に分かれるので，S の状態と R の状態は独立に数えられる．よって $P_i\\propto\\Omega_R(E-\\epsilon_i)$．$P_i$ は 1 つの微視状態の確率で，同じエネルギーの状態が $g$ 個あれば，そのエネルギーをとる確率は $g$ 倍になる．\n\n(2) $\\epsilon\\ll E$ として展開する：\n\\[ \\ln\\Omega_R(E-\\epsilon)=\\ln\\Omega_R(E)-\\epsilon\\,\\frac{\\partial\\ln\\Omega_R}{\\partial E_R}\\bigg|_{E}+\\frac{\\epsilon^2}{2}\\,\\frac{\\partial^2\\ln\\Omega_R}{\\partial E_R^2}\\bigg|_{E}-\\cdots. \\]\n熱浴の温度を $\\boldsymbol{\\dfrac{1}{k_BT}=\\dfrac{\\partial\\ln\\Omega_R}{\\partial E_R}}$ で定義する（エントロピー $S_R=k_B\\ln\\Omega_R$ を使えば熱力学の $1/T=\\partial S/\\partial E$ と同じ）．1 次まで残して指数をとると\n\\[ P_i\\propto\\Omega_R(E)\\,e^{-\\epsilon_i/k_BT}\\propto\\boldsymbol{e^{-\\epsilon_i/k_BT}}. \\]\n$\\Omega_R(E)$ は $i$ によらない定数なので，規格化の定数（$1/Z$）に入る．$T$ は熱浴の性質だけで決まり，S の性質は入っていない．\n\n(3) 2 次の係数は $1/k_BT$ をもう一度微分したもの：\n\\[ \\frac{\\partial^2\\ln\\Omega_R}{\\partial E_R^2}=\\frac{\\partial}{\\partial E_R}\\frac{1}{k_BT}=-\\frac{1}{k_BT^2}\\frac{\\partial T}{\\partial E_R}=-\\frac{1}{k_BT^2C_R}. \\]\nよって 2 次の項は $\\boldsymbol{-\\dfrac{\\epsilon^2}{2k_BT^2C_R}}$．1 次の項 $\\epsilon/k_BT$ との比は $\\dfrac{\\epsilon}{2TC_R}$ で，$\\epsilon=k_BT$ のとき $\\boldsymbol{\\dfrac{k_B}{2C_R}}$．\n\n(4) $\\ln\\Omega_R=bN\\ln E_R+$ 定数 より $\\dfrac{1}{k_BT}=\\dfrac{bN}{E_R}$，$E_R=bNk_BT$，$C_R=bNk_B$．比は $\\dfrac{k_B}{2bNk_B}=\\boldsymbol{\\dfrac{1}{2bN}}$．熱浴の粒子数が $10^{20}$ 程度なら完全に無視できるが，$N$ が小さいと無視できない．実際，この熱浴では展開せずに $P(\\epsilon)\\propto(1-\\epsilon/E)^{bN}$ が厳密に求まり（SM-01-005 と同じ形），$bN\\to\\infty$ で初めて $e^{-\\epsilon/k_BT}$ に近づく．\n\n成り立たなくなる場合：\n・熱浴が小さい（$C_R$ が $k_B$ と同程度）．上の比が無視できない．\n・S と R の相互作用が強く，エネルギーが $\\epsilon+E_R$ と和に分けられない（界面のエネルギーが無視できない小さな系など）．(1) の「独立に数える」が成り立たない．\n・重力のような長距離力の系．エネルギーが示量的でなく，熱容量が負になることもあり，(2)(3) の展開が意味を失う．\n・全系が平衡に達していない（等重率の原理の前提が成り立たない）．\n\n【検算】次元：$\\partial\\ln\\Omega/\\partial E$ は $1/\\mathrm{J}$ なので $k_BT$ はエネルギー．$k_B/C_R$ は無次元．符号：$\\Omega_R$ が $E_R$ の増加関数なら $T>0$．2 次の係数が負（$C_R>0$）であることは，$\\ln\\Omega_R$ が上に凸，すなわち熱浴が熱的に安定であることを表す．特別な場合：S が 2 準位系なら $P_1/P_0=e^{-\\Delta/k_BT}$ で，SM-02-007 の分配関数の出発点と一致する．\n\n【一般化】同じ手順で，粒子もやりとりする熱浴を考えて $\\ln\\Omega_R(E-\\epsilon,N_R-n)$ を展開すれば，化学ポテンシャル $\\mu$ を $-\\mu/k_BT=\\partial\\ln\\Omega_R/\\partial N_R$ で定義して大カノニカル分布 $P\\propto e^{-(\\epsilon-\\mu n)/k_BT}$ が得られる．(3) の 2 次の項の係数 $1/(k_BT^2C_R)$ は，熱浴のエネルギーのゆらぎ $k_BT^2C_R$ の逆数で，熱浴を有限にしたときの補正として現れる．"
-   }
-  ],
-  "idea": {
-   "tex": "等重率の原理で $P_i\\propto\\Omega_R(E-\\epsilon_i)$．示量的な $\\ln\\Omega_R$ を展開すると 1 次の係数が温度を定義し，2 次の項は $k_B/C_R$ 程度で大きな熱浴では無視できる．"
-  },
-  "grading": {
-   "format": "lemma-input/1",
-   "spec": "(1) 記述：全系の状態は等確率で，S を i に固定すると熱浴の状態の数だけ全系の状態がある\n(2) 記述：1/k_BT=∂lnΩ_R/∂E_R と定義すると P_i∝exp(-ε_i/k_BT)\n(3) 比：k_B/(2 C_R)\n(4) 比：1/(2 b N)"
-  },
-  "methods": [],
-  "tags": [
-   "導出問題",
-   "カノニカル分布",
-   "ボルツマン因子",
-   "等重率の原理",
-   "熱浴",
-   "近似の精度"
-  ],
-  "provenance": {
-   "created": "2026-12-25",
-   "origin": "original",
-   "rights": "own"
-  },
-  "quality": {
-   "status": "published",
-   "checks": {
-    "dual": false,
-    "sympy": true,
-    "human": false
-   },
-   "verified": false
-  }
  }
 ]

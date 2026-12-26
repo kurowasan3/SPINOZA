@@ -83,11 +83,19 @@ D = [
       special=['基底状態 a|0⟩=0'],
       stages=dict(derive=['QF-02-001'], apply=['QM-02-001'], extend=['QM-02-009', 'QM-02-152'], limits=['QM-02-088'])),
 ]
-# 問題セット：導く → 使う → 条件を変える の順に並べる（各項目の derive・apply・extend の最初の問題）
+# 問題セット：導く → 使う → 条件を変える の順に並べる（各項目の derive・apply・extend の最初の問題）。
+# 正規のデータ（content/problems）にある問題だけ。v0.18 で AI が作った導出問題 7 問は new/v018-derivations.json に
+# 置いたまま（人の確認の前は正規のデータに入れない）。確認を経て取り込めば，このスクリプトを走らせ直すと入る
+def published():
+    root = Path(__file__).resolve().parent.parent
+    return {p['id'] for f in (root / 'content' / 'problems').glob('*.json') for p in json.loads(f.read_text(encoding='utf-8'))}
+
+
+PUB = published()
 items, seen = [], set()
 for d in D:
     for st in ('derive', 'apply', 'extend'):
-        for pid in d['stages'][st][:2 if st == 'derive' else 1]:
+        for pid in [x for x in d['stages'][st] if x in PUB][:2 if st == 'derive' else 1]:
             if pid not in seen:
                 seen.add(pid)
                 items.append({'id': pid})
@@ -96,7 +104,7 @@ for d in D:
 def main():
     root = Path(__file__).resolve().parent.parent
     cat = {'schema': 'spinoza.derivations/1',
-           'note': '有名な法則・公式を「導く」問題と，それを「使う」問題を結ぶ体系（v0.18）。段：derive 導く → apply 基本に使う → extend 条件を変えて使う → limits 成立条件を検討する。AI（Claude）が問題文を読んで割り当てた。人の確認前。',
+           'note': '有名な法則・公式を「導く」問題と，それを「使う」問題を結ぶ体系（v0.18）。段：derive 導く → apply 基本に使う → extend 条件を変えて使う → limits 成立条件を検討する。AI（Claude）が問題文を読んで割り当てた。人の確認前。段には，人の確認待ちで正規のデータにまだ無い問題（new/v018-derivations.json）の ID も入る。アプリ用のデータ（data/derivations.json）には公開中の問題だけを出し，導く問題が公開されていない項目は出さない。',
            'review': {'status': 'ai-draft', 'by': 'Claude（AI）', 'human': None},
            'items': D}
     (root / 'content' / 'derivations.json').write_text(json.dumps(cat, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
