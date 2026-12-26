@@ -1,0 +1,164 @@
+{
+ "schema": "spinoza.solutionDrafts/1",
+ "group": "V019-ERRATA",
+ "note": "v0.19 監査（docs/SPINOZA_V019_QUALITY_AUDIT.md §7）で，別の AI の独立の検算（docs/audit/v019/verify_results.json）により誤りが確定した 5 問の訂正案．Claude（AI）が下書きしたもので，人の確認前．問題データ（content/）には適用していない．content を直す前に必ず人が確認すること．fix には変わる部分だけを書き，solution の各項目の replaces が置き換える箇所を示す．NU-03-036 のデータは AME の原典との照合，ME-05-363 は問題の作り直しを人が判断する．PP-03-083（言葉のあいまいさ）と X-01-001（誤りではない）は含めない．権利の状態は元の問題のまま．検算は tests/v019_errata_test.py．",
+ "drafted": {
+  "by": "Claude（AI）",
+  "at": "2026-12-26"
+ },
+ "items": [
+  {
+   "id": "X-01-005",
+   "errors": [
+    "解説 (1)：電荷 $-q$ の粒子では運動量は $\\boldsymbol p-(-q)\\boldsymbol A=\\boldsymbol p+q\\boldsymbol A$ なので，$H=[p_x^2+(p_y+qBx)^2]/2m$ が正しい．解説は $(p_y-qBx)^2$ と書き，「符号は $B$ の向きで吸収できる」としているが，問題文で $B$ の向きと $\\boldsymbol A=(0,Bx,0)$ を固定しているので吸収できない．中心座標も $x_0=-\\hbar k_y/(qB)$ になる（解説は $+\\hbar k_y/(qB)$）．",
+    "解説 (2)：$x_0$ の符号が変わるので，$0<x_0<L_x$ を満たす $j$ は負の範囲になる（数える個数は同じで，答えは変わらない）．",
+    "解説 (3) の注：スピンを考えない 2 次元では $n_s=\\pi k_F^2/(2\\pi)^2$ なので $A=\\pi k_F^2=4\\pi^2n_s$．解説の $A=2\\pi^2n_s$ を (4) のオンサーガーの関係に入れると $q/(\\pi\\hbar n_s)$ になり，「同じ結果になる」という文と矛盾する．",
+    "答え（$E_n$，$qB/2\\pi\\hbar$，$q/(2\\pi\\hbar n_s)$，(4)）は正しい．問題文と答えは直さない．"
+   ],
+   "fix": {
+    "solution": [
+     {
+      "replaces": "解説 (1) の最初の文から $x_0$ の式まで",
+      "text": "(1) 電荷が $-q$ なので，運動量は $\\boldsymbol p-(-q)\\boldsymbol A=\\boldsymbol p+q\\boldsymbol A$ の形で入る．$\\boldsymbol A=(0,Bx,0)$ では\n\\[ H=\\frac{1}{2m}\\left[p_x^2+(p_y+qBx)^2\\right]. \\]\n$H$ は $y$ を含まないので $p_y$ は保存し，$\\psi=e^{ik_yy}\\phi(x)$ とおける．$p_y\\to\\hbar k_y$ として平方完成すると $(\\hbar k_y+qBx)^2=q^2B^2(x-x_0)^2$ だから\n\\[ H=\\frac{p_x^2}{2m}+\\frac{1}{2}m\\omega_c^2(x-x_0)^2,\\quad \\omega_c=\\frac{qB}{m},\\quad x_0=-\\frac{\\hbar k_y}{qB} \\]\nで，中心 $x_0$ の調和振動子になる．"
+     },
+     {
+      "replaces": "解説 (2) の最初の文",
+      "text": "(2) 周期境界条件から $k_y=\\frac{2\\pi}{L_y}j$（$j$ は整数）．$x_0=-\\hbar k_y/(qB)$ が $0<x_0<L_x$ を満たすのは $-\\frac{qBL_xL_y}{2\\pi\\hbar}<j<0$ のときで，この範囲の整数は $\\frac{qBL_xL_y}{2\\pi\\hbar}$ 個ある．単位面積あたり $\\boldsymbol{\\frac{qB}{2\\pi\\hbar}}$（磁束量子 $2\\pi\\hbar/q$ 1本あたり1状態）．"
+     },
+     {
+      "replaces": "解説 (3) の最後の注（$A=\\pi k_F^2=2\\pi^2n_s$ の文）",
+      "text": "スピンを考えない2次元では $n_s=\\dfrac{\\pi k_F^2}{(2\\pi)^2}$ なので，フェルミ円の面積は $A=\\pi k_F^2=4\\pi^2n_s$．これを (4) のオンサーガーの関係に入れると $\\Delta(1/B)=\\dfrac{2\\pi q}{\\hbar\\cdot4\\pi^2n_s}=\\dfrac{q}{2\\pi\\hbar n_s}$ で，上の結果と一致する．"
+     }
+    ]
+   },
+   "flags": [],
+   "checks": [
+    "SymPy：$(p+qA)^2/2m$ を $p_y=\\hbar k_y$ で展開し，平方完成の中心 $x_0=-\\hbar k_y/(qB)$ と $\\omega_c=qB/m$ を確認（tests/v019_errata_test.py）",
+    "SymPy：$j$ の範囲の個数と，$A=4\\pi^2n_s$ をオンサーガーの式に入れた周期が (3) の $q/(2\\pi\\hbar n_s)$ に一致し，$2\\pi^2n_s$ では一致しないこと",
+    "docs/audit/v019/verify_results.json の独立の検算と同じ結論"
+   ],
+   "status": "ai-draft"
+  },
+  {
+   "id": "AM-01-039",
+   "errors": [
+    "答え (2)：両端の張力が両おもりにする仕事の和を $+(T_1-T_2)\\delta s$ としているが，$m_1$ が $\\delta s$ 下がる変位では $-T_1\\delta s+T_2\\delta s=-(T_1-T_2)\\delta s$．解説本文は負号で正しく，答えと食い違っている．",
+    "答え・解説 (2) の打ち消しあいの説明：張力の仕事 $-(T_1-T_2)\\delta s$ と摩擦力の仕事 $-(T_1-T_2)\\delta s$ は同符号で打ち消しあわない．おもりにかかる張力（おもりの系）と円柱が糸に及ぼす摩擦力（糸の系）という別の系の量を組み合わせている．正しくは，系全体では重力の仕事 $(m_1-m_2)g\\delta s$ と摩擦力の仕事 $-(T_1-T_2)\\delta s$ が打ち消しあい，質量の無い糸だけを見ると両端の力の仕事 $+(T_1-T_2)\\delta s$ と摩擦力の仕事が打ち消しあう．"
+   ],
+   "fix": {
+    "answer": "(1) $e^{\\mu\\pi}$　(2) 和は $-(T_1-T_2)\\delta s=-(m_1-m_2)g\\,\\delta s$（$m_1$ が下がる向き）．重力の仮想仕事 $(m_1-m_2)g\\,\\delta s$ は0でなく，それを打ち消すのは円柱が糸に及ぼす摩擦力の仕事 $-(T_1-T_2)\\delta s$．なめらかな釘では摩擦が無く，重力の仕事だけで0になる（$m_1=m_2$）．摩擦力は仕事をするので，束縛力として除けない　(3) $e^{(2N+1)\\mu\\pi}$",
+    "solution": [
+     {
+      "replaces": "解説 (2) の全体",
+      "text": "(2) $m_1$ 側が $\\delta s$ 下がり，$m_2$ 側が $\\delta s$ 上がるとする．$m_1$ にはたらく張力（上向き $T_1$）の仕事は $-T_1\\delta s$，$m_2$ にはたらく張力（上向き $T_2$）の仕事は $+T_2\\delta s$ で，つりあいの $T_i=m_ig$ を使うと\n\\[ \\delta W_{\\text{張力}}=-(T_1-T_2)\\delta s=-(m_1-m_2)g\\,\\delta s\\neq0. \\]\nこれは各おもりについて重力の仕事 $\\delta W_{\\text{重力}}=(m_1-m_2)g\\,\\delta s$ と打ち消しあう（おもりごとのつりあい）．\n\n次に，おもり2つと糸を1つの系とみる．張力は内力になり，外力は重力と円柱からの力である．円柱からの垂直抗力は糸の変位（円柱の接線方向）に垂直で仕事をしない．摩擦力は変位と逆向きで，その仕事の合計 $\\delta W_{\\text{摩擦}}$ は，質量の無い糸に加わる力の仕事の和が0であること，すなわち糸の両端がおもりから受ける力の仕事 $+(T_1-T_2)\\delta s$ と $\\delta W_{\\text{摩擦}}$ の和が0であることから $\\delta W_{\\text{摩擦}}=-(T_1-T_2)\\delta s$．よって系全体では\n\\[ \\delta W_{\\text{重力}}+\\delta W_{\\text{摩擦}}=(m_1-m_2)g\\,\\delta s-(T_1-T_2)\\delta s=0. \\]\nなめらかな釘では摩擦が無いので，つりあいの条件は $\\delta W_{\\text{重力}}=0$，すなわち $m_1=m_2$ になる．粗い円柱では重力の仮想仕事が0でなくてもつりあい，その差を摩擦力の仕事が引き受ける．摩擦力は変位に垂直でなく仕事をするので，「束縛力は仕事をしない」という仮想仕事の原理の前提が成り立たない．摩擦力も能動的な力として数えれば，仮想仕事の和は0になる．"
+     }
+    ]
+   },
+   "flags": [],
+   "checks": [
+    "SymPy：変位の向きと張力の向きから張力の仕事の和 $=-(T_1-T_2)\\delta s$ を計算（tests/v019_errata_test.py）",
+    "SymPy：$dT/d\\phi=\\mu T$ を解いて $T_1/T_2=e^{\\mu\\pi}$，系全体の仮想仕事（重力＋摩擦）が0，糸の系（両端＋摩擦）が0になることを確認",
+    "docs/audit/v019/verify_results.json の独立の検算と同じ結論"
+   ],
+   "status": "ai-draft"
+  },
+  {
+   "id": "TD-04-093",
+   "errors": [
+    "答え・解説 (3)：条件を $0<\\varepsilon\\le3\\beta^2/(4\\alpha)$ としているが，等号 $\\varepsilon=3\\beta^2/(4\\alpha)$ では重根 $x=T_m^2=3\\beta/\\alpha$ になり $L=x(\\beta-\\alpha x/3)=0$．このとき $\\mu_X-\\mu_G=-\\frac{\\alpha}{12}(T^2-3\\beta/\\alpha)^2\\le0$ で，2つの $\\mu$ の曲線は接するだけで交わらず，相転移は起こらない．解説自身の「$L>0$ には $x<3\\beta/\\alpha$ が必要」とも合わない．"
+   ],
+   "fix": {
+    "answer": "(1) $\\dfrac{\\alpha T_m^4}{12}-\\dfrac{\\beta T_m^2}{2}+\\varepsilon=0$；$\\varepsilon=0$ で $T_m^2=6\\beta/\\alpha$．\n(2) $L=\\beta T_m^2-\\dfrac{\\alpha T_m^4}{3}$；$\\varepsilon=0$ では $L=-6\\beta^2/\\alpha<0$．\n(3) $T_m^2=\\dfrac{3\\beta-\\sqrt{9\\beta^2-12\\alpha\\varepsilon}}{\\alpha}$，条件 $0<\\varepsilon<\\dfrac{3\\beta^2}{4\\alpha}$（等号では $L=0$ で，$\\mu$ の曲線が接するだけで転移しない）．",
+    "solution": [
+     {
+      "replaces": "解説 (3) の最後の式（$0<\\varepsilon\\le\\frac{3\\beta^2}{4\\alpha}$ を含む式）",
+      "text": "等号 $\\varepsilon=3\\beta^2/(4\\alpha)$ では $x_+=x_-=3\\beta/\\alpha$ の重根になり，$L=x(\\beta-\\alpha x/3)=0$ である．このとき\n\\[ \\mu_X-\\mu_G=-\\left(\\frac{\\alpha T^4}{12}-\\frac{\\beta T^2}{2}+\\varepsilon\\right)=-\\frac{\\alpha}{12}\\left(T^2-\\frac{3\\beta}{\\alpha}\\right)^2\\le0 \\]\nで，2つの曲線は $T^2=3\\beta/\\alpha$ で接するだけで交わらない．結晶がつねに安定で，転移は起こらない．$L>0$ の転移が存在するのは $x_-<3\\beta/\\alpha$ が成り立つ範囲，すなわち判別式が正のときである．したがって\n\\[ T_m^2=\\frac{3\\beta-\\sqrt{9\\beta^2-12\\alpha\\varepsilon}}{\\alpha},\\qquad 0<\\varepsilon<\\frac{3\\beta^2}{4\\alpha}. \\]"
+     }
+    ]
+   },
+   "flags": [],
+   "checks": [
+    "SymPy：$\\varepsilon=3\\beta^2/(4\\alpha)$ で判別式0・重根 $3\\beta/\\alpha$・$L=0$・$\\mu_X-\\mu_G$ が完全平方の負号になることを確認（tests/v019_errata_test.py）",
+    "数値：$\\varepsilon$ が上限より少し小さいとき $L>0$ で $\\mu_X-\\mu_G$ が $T_m$ で符号を変えること，上限では符号を変えないこと",
+    "docs/audit/v019/verify_results.json の独立の検算と同じ結論"
+   ],
+   "status": "ai-draft"
+  },
+  {
+   "id": "NU-03-036",
+   "errors": [
+    "問題文：与えた質量超過のうち ${}^{225}$Ra・${}^{229}$Ac・${}^{229}$Th・${}^{229}$Pa の値が AME2020 の値から 70〜150 $\\mu$u ずれている（He は一致）．解説の計算は与えた値どおりで正しいが，実在の核の値としては誤り．",
+    "その結果，$Q_\\alpha$（5.14 → 5.17 MeV），$T_\\alpha$（5.05 → 5.08 MeV），$Q_{\\beta^-}$（1.07 → 1.10 MeV），$Q_{\\rm EC}$（0.345 → 0.312 MeV）が実際と違う．定性的な結論（Ac は $\\beta^-$，Pa は EC のみ，Th は $\\beta$ 安定）は変わらない．"
+   ],
+   "fix": {
+    "data_micro_u": {
+     "He4": 2603,
+     "Ra225": 23611,
+     "Ac229": 32947,
+     "Th229": 31761,
+     "Pa229": 32096
+    },
+    "data_source": "AME2020（Wang et al., Chinese Physics C 45 (2021) 030003）に基づく値．ただし本下書きでは AME の原典を直接参照しておらず，docs/audit/v019/verify_results.json に記録した AME2020 由来の原子質量（Th-229 229.0317614，Ra-225 225.0236105，Ac-229 229.032947，Pa-229 229.0320956，He-4 4.00260325 u）を 1 μu に丸めたもの．",
+    "statement": "$A=229$ 近傍の原子の質量超過 $\\Delta=M-A$（単位 $10^{-6}\\ \\mathrm{u}$）が次のように与えられている：${}^{4}\\mathrm{He}$：$2603$，${}^{225}_{88}\\mathrm{Ra}$：$23611$，${}^{229}_{89}\\mathrm{Ac}$：$32947$，${}^{229}_{90}\\mathrm{Th}$：$31761$，${}^{229}_{91}\\mathrm{Pa}$：$32096$．$1\\ \\mathrm{u}=931.494\\ \\mathrm{MeV}/c^2$，$m_ec^2=0.511\\ \\mathrm{MeV}$．（以下の小問は元のまま）",
+    "answer": "(1) $Q_\\alpha=5.17\\ \\mathrm{MeV}$，$T_\\alpha=5.08\\ \\mathrm{MeV}$，$T_{\\rm Ra}=0.090\\ \\mathrm{MeV}$　(2) Ac：$\\beta^-$（$Q=1.10\\ \\mathrm{MeV}$），Pa：EC のみ（$Q_{\\rm EC}=0.312\\ \\mathrm{MeV}<1.022\\ \\mathrm{MeV}$）　(3) Th は同重体の質量の極小にある",
+    "solution": [
+     {
+      "replaces": "解説 (1) の数値",
+      "text": "(1) $Q_\\alpha=[\\Delta(\\mathrm{Th})-\\Delta(\\mathrm{Ra})-\\Delta(\\mathrm{He})]c^2=(31761-23611-2603)\\times10^{-6}\\times931.494=5.167\\ \\mathrm{MeV}$（質量数は保存するので質量超過だけで計算できる．電子の数も両辺で等しいので原子質量のままでよい）．\n運動量保存より $T_\\alpha=Q\\dfrac{225}{229}=5.08\\ \\mathrm{MeV}$，$T_{\\rm Ra}=Q\\dfrac{4}{229}=0.090\\ \\mathrm{MeV}$．"
+     },
+     {
+      "replaces": "解説 (2) の数値",
+      "text": "(2) ${}^{229}\\mathrm{Ac}\\to{}^{229}\\mathrm{Th}$：$Q_{\\beta^-}=(32947-31761)\\times10^{-6}\\times931.494=1.10\\ \\mathrm{MeV}>0$ で $\\beta^-$ 崩壊．\n${}^{229}\\mathrm{Pa}\\to{}^{229}\\mathrm{Th}$：$Q_{\\rm EC}=(32096-31761)\\times10^{-6}\\times931.494=0.312\\ \\mathrm{MeV}>0$ で EC は可能．$\\beta^+$ には $Q_{\\rm EC}>2m_ec^2=1.022\\ \\mathrm{MeV}$ が必要なので不可．よって EC のみ．"
+     }
+    ]
+   },
+   "flags": [
+    {
+     "kind": "要人の確認（データ）",
+     "text": "質量超過の値は AME2020 の原典の表（AMDC/IAEA の mass.mas20）と人が照合すること．検算は Wikipedia の同位体の表（AME2020 由来）を通した値で，AMDC/IAEA への直接の取得は失敗している．代わりに「値は架空のもの」と問題文に明記する案もある（その場合は元の値のままでよい）．"
+    }
+   ],
+   "checks": [
+    "Python：drafted の質量超過から $Q_\\alpha,T_\\alpha,T_{\\rm Ra},Q_{\\beta^-},Q_{\\rm EC}$ を計算し直し，答えの数値と照合（tests/v019_errata_test.py）",
+    "Python：verify_results.json の原子質量（u）から質量超過を出し直して，drafted の値と 1 μu 以内で一致すること",
+    "AME の原典との照合は未実施（人の確認待ち）"
+   ],
+   "status": "ai-draft"
+  },
+  {
+   "id": "ME-05-363",
+   "errors": [
+    "(3)：静止状態の条件として三角形の条件 $d_2-d_1\\le2a$ だけを使い $m_1/m_2\\le(L+4a)/L$ としている．球 1 へのひもの長さ $d_1-a$ が負にならない条件 $d_1\\ge a$，すなわち $m_1/m_2\\le(L+a)/a$ が抜けている（例：$L=a$，$m_1/m_2=3$ では $d_1=0.75a<a$ で不可能なのに条件を満たす）．",
+    "(3)：さらに，球 2 へのひも（P から球 2 の表面まで）が球 1 を貫かない条件も要る．頂角 $2\\theta<90^\\circ$ のとき，その条件は $d_1\\sin2\\theta\\ge a$．これを入れると $m_1/m_2$ の上限は $L=0.5a,\\ a,\\ 2a,\\ 3a,\\ 5a,\\ 10a$ で $1.50,\\ 1.92,\\ 1.95,\\ 1.80,\\ 1.57,\\ 1.32$ で，問題の $(L+4a)/L$（$9,5,3,2.33,1.8,1.4$）よりずっと小さい．",
+    "(4)：$L=3a$，$m_1=2m_2$ では球 2 へのひもが球 1 の中心から $0.760a$ のところを通る（$d_1\\sin2\\theta=0.760a<a$）ので，この配置はあり得ない．(4) の答えの数値（$\\cos2\\theta=0.89$ など）は計算としては合っているが，実現しない配置についてのもの．"
+   ],
+   "fix": {
+    "proposal_only": true,
+    "statement": "（(1)(2) は元のまま）\n\\item このような静止状態が存在するための条件を，(i) 球 1 へのひもの長さが負にならない，(ii) 2 球が接する三角形 P$C_1C_2$ が作れる，(iii) 球 2 へのひもが球 1 を貫かない，の 3 つから考える．(i) を $m_1/m_2$ の条件で表し，$2\\theta<90^\\circ$ のとき (iii) が $d_1\\sin2\\theta\\ge a$ となることを示せ．$L=3a$ のとき $m_1/m_2$ の上限を求めよ．\n\\item $L=3a$，$m_1=\\frac32m_2$ のとき，$\\cos2\\theta$，張力 $T$（$m_2g$ 単位），2 球の中心を結ぶ線が水平となす角 $\\alpha$ を求め，(iii) を満たしていることを確かめよ．",
+    "answer": "(3) (i) $d_1\\ge a\\iff\\dfrac{m_1}{m_2}\\le\\dfrac{L+a}{a}$．(ii) $d_2-d_1<2a\\iff\\dfrac{m_1}{m_2}<\\dfrac{L+4a}{L}$．(iii) $2\\theta<90^\\circ$ では球 1 の中心から球 2 へのひもの直線までの距離が $d_1\\sin2\\theta$ なので $d_1\\sin2\\theta\\ge a$．$r=m_1/m_2$，$a=1$ として (iii) の境界は $(L^4+8L^3+20L^2+16L+16)r^2-2L(L+4)(L^2+4L+8)r+L^2(L+4)^2=0$ の大きい根．$L=3a$ では $541r^2-1218r+441=0$ より上限 $\\dfrac{m_1}{m_2}=\\dfrac{609+210\\sqrt3}{541}\\approx1.80$（(iii) が最も厳しい）．$L\\le(\\sqrt3-1)a$ では (i) が上限を決める．\n(4) $d_1=2a$，$d_2=3a$，$\\cos2\\theta=\\dfrac34$，$T=\\dfrac{5}{\\sqrt{14}}m_2g\\approx1.34\\,m_2g$，$\\sin\\alpha=\\dfrac{\\sqrt{14}}{8}$，$\\alpha\\approx27.9^\\circ$．$d_1\\sin2\\theta=\\dfrac{\\sqrt7}{2}a\\approx1.32a\\ge a$ で (iii) を満たす．",
+    "solution": [
+     {
+      "replaces": "解説 (3) の全体（案）",
+      "text": "(3) (i) 球 1 へのひもの長さは $d_1-a\\ge0$．(2) の $d_1=\\dfrac{m_2(L+2a)}{m_1+m_2}$ を入れると $\\dfrac{m_1}{m_2}\\le\\dfrac{L+a}{a}$．\n(ii) 三角形 P$C_1C_2$（$PC_1=d_1$，$PC_2=d_2$，$C_1C_2=2a$）が潰れない条件 $d_2-d_1<2a$ から $\\dfrac{m_1}{m_2}<\\dfrac{L+4a}{L}$．\n(iii) 球 2 へのひもは P から $C_2$ の方向へ長さ $d_2-a$ の線分である．$2\\theta<90^\\circ$ なら $C_1$ から直線 P$C_2$ に下ろした垂線の足 F は P から $d_1\\cos2\\theta>0$ の位置にあり，$C_1F=d_1\\sin2\\theta$．F がひもの上（$d_1\\cos2\\theta\\le d_2-a$）にあれば，ひもが球 1 を貫かない条件は $C_1F\\ge a$．F がひもの先（球 2 の内部）にあるときは，2 球は内部を共有しないので $C_1F\\ge a$ が自動的に成り立ち，ひもの最も近い点（球 2 の表面上の端）も球 1 の外にある．どちらの場合も条件は $d_1\\sin2\\theta\\ge a$ である．余弦定理 $\\cos2\\theta=\\dfrac{d_1^2+d_2^2-4a^2}{2d_1d_2}$ で $\\theta$ を消し，$r=m_1/m_2$ で書くと（$a=1$）\n\\[ (L^4+8L^3+20L^2+16L+16)r^2-2L(L+4)(L^2+4L+8)r+L^2(L+4)^2\\le0. \\]\n$r$ が大きくなると $d_1$ が小さくなって条件が破れるので，上限は左辺の大きい根である．$L=3a$ では $541r^2-1218r+441\\le0$ で，上限は $r=\\dfrac{609+210\\sqrt3}{541}\\approx1.80$．これは (i) の $4$，(ii) の $7/3$ より小さく，(iii) が最も厳しい．（(i) と (iii) の境界が一致するのは $d_1=a$ かつ $2\\theta=90^\\circ$，すなわち $L=(\\sqrt3-1)a$ のときで，それより短い $L$ では $2\\theta\\ge90^\\circ$ となり (i) が上限を決める．）\n各球の接触抗力が正（押しあう向き）であることも確かめておく必要がある（上の範囲では正）．"
+     },
+     {
+      "replaces": "解説 (4) の全体（案）",
+      "text": "(4) $D=L+2a=5a$，$d_1=\\dfrac{m_2D}{m_1+m_2}=2a$，$d_2=3a$．余弦定理\n\\[ \\cos2\\theta=\\frac{d_1^2+d_2^2-4a^2}{2d_1d_2}=\\frac{4+9-4}{12}=\\frac34. \\]\n$\\cos\\theta=\\sqrt{(1+\\cos2\\theta)/2}=\\sqrt{7/8}$．鉛直のつりあい $2T\\cos\\theta=(m_1+m_2)g=\\frac52m_2g$ より $T=\\dfrac{5}{4}\\sqrt{\\dfrac87}\\,m_2g=\\dfrac{5}{\\sqrt{14}}m_2g\\approx1.34\\,m_2g$．\n$C_2-C_1$ の鉛直成分の大きさは $(d_2-d_1)\\cos\\theta$ なので $\\sin\\alpha=\\dfrac{(d_2-d_1)\\cos\\theta}{2a}=\\dfrac{\\sqrt{14}}{8}\\approx0.468$，$\\alpha\\approx27.9^\\circ$（軽い球が下）．\n(iii) の確認：$\\sin2\\theta=\\sqrt{7}/4$ なので $d_1\\sin2\\theta=\\dfrac{\\sqrt7}{2}a\\approx1.32a\\ge a$．$m_1/m_2=3/2$ は (3) の上限 1.80 より小さい．"
+     }
+    ]
+   },
+   "flags": [
+    {
+     "kind": "要人の判断（問題の作り直し）",
+     "text": "(3)(4) は問題の設定そのものが成り立たないので，上の案は作り直しの提案にすぎない．(iii) を入れると (3) の答えが閉じた形にならず難易度と性格が変わる．別案：ひもを球の別の点につなぐ・(3) を「必要条件を挙げよ」に変える・(4) の数値だけ差し替える．どれを採るかは人が決める．"
+    }
+   ],
+   "checks": [
+    "数値（純 Python）：2 球の配置を作り，(i)(ii)(iii) と接触抗力 $N\\ge0$ を満たす $m_1/m_2$ の上限を走査（$L=0.5a\\sim10a$）．verify_results.json の 1.5・1.917・1.953・1.798・1.565・1.315 を再現（tests/v019_errata_test.py）",
+    "SymPy：$d_1^2\\sin^22\\theta-a^2$ の分子が上の 2 次式（の負号）に一致し，$L=3$ で $541r^2-1218r+441$，根 $(609+210\\sqrt3)/541$ になること",
+    "数値：元の (4)（$L=3a$，$m_1=2m_2$）で $d_1\\sin2\\theta=0.760a<a$，案の (4) で $\\cos2\\theta=3/4$，$T=5/\\sqrt{14}$，$\\alpha=27.9^\\circ$，各球の力のつりあいで $T$ が一致し $N>0$"
+   ],
+   "status": "ai-draft"
+  }
+ ]
+}
