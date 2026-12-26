@@ -424,6 +424,29 @@ export async function loadExplanation(pid) {
   }
   return explanationCache.get(key);
 }
+// ---------- 導出の道筋（data/derivations.json，v0.18〜）。答えを見たあとに初めて読む。無い・読めないときは空 ----------
+let derivations = null;
+export const DERIV_STAGES = [['derive', '導く'], ['apply', '基本に使う'], ['extend', '条件を変えて使う'], ['limits', '成立条件を検討する']];
+export function loadDerivations() {
+  if (!derivations) {
+    derivations = fetch('data/derivations.json').then(r => (r.ok ? r.json() : { items: [] }))
+      .then(d => {
+        const byProblem = new Map();
+        for (const it of d.items || []) {
+          for (const [st] of DERIV_STAGES) {
+            for (const pid of (it.stages || {})[st] || []) {
+              if (!byProblem.has(pid)) byProblem.set(pid, []);
+              const list = byProblem.get(pid);
+              if (!list.some(x => x.item === it)) list.push({ item: it, stage: st });
+            }
+          }
+        }
+        return { status: d.status || 'ai-draft', items: d.items || [], byProblem };
+      })
+      .catch(() => { derivations = null; return { status: 'ai-draft', items: [], byProblem: new Map() }; });
+  }
+  return derivations;
+}
 export function loadDiagrams() {
   if (!diagrams) {
     diagrams = fetch('data/diagrams.json').then(r => (r.ok ? r.json() : { diagrams: [] }))

@@ -177,7 +177,7 @@ def load_content(content):
 
 def data_version(files, tax_path):
     h = hashlib.sha256()
-    extra = [tax_path.parent / 'tags.json', tax_path.parent / 'choices.json', tax_path.parent / 'figures.json', tax_path.parent / 'values.json', tax_path.parent / 'techniques.json'] + sorted((tax_path.parent / 'collections').glob('*.json'))
+    extra = [tax_path.parent / 'tags.json', tax_path.parent / 'choices.json', tax_path.parent / 'figures.json', tax_path.parent / 'values.json', tax_path.parent / 'techniques.json', tax_path.parent / 'derivations.json'] + sorted((tax_path.parent / 'collections').glob('*.json'))
     for p in [tax_path] + list(files) + [x for x in extra if x.exists()]:
         h.update(p.name.encode())
         h.update(p.read_bytes())
@@ -395,6 +395,29 @@ def write_diagrams(content, out, version, pids, tids):
     target.write_text(json.dumps({'dataVersion': version, 'diagrams': items}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 
 
+def write_derivations(content, out, version, pids):
+    """content/derivations.json（導出問題の体系 spinoza.derivations/1，v0.18〜）→ data/derivations.json
+    答えを見たあとに「導出の道筋」（導く → 使う → 条件を変える → 成立条件）を出すのに使う。公開中でない問題の ID は落とす。
+    確認の状態（review.status）もそのまま出し，画面で「AI 作成・人の確認前」と示す。"""
+    src = Path(content) / 'derivations.json'
+    target = out / 'derivations.json'
+    if not src.exists():
+        if target.exists():
+            target.unlink()
+        return
+    doc = json.loads(src.read_text(encoding='utf-8'))
+    keep = ('id', 'name', 'subject', 'result', 'start', 'assumptions', 'validity', 'breakdown')
+    items = []
+    for d in doc.get('items', []):
+        stages = {st: [x for x in ids if x in pids] for st, ids in (d.get('stages') or {}).items()}
+        stages = {st: ids for st, ids in stages.items() if ids}
+        if stages.get('derive'):
+            items.append({k: d[k] for k in keep if k in d} | {'stages': stages})
+    status = (doc.get('review') or {}).get('status', 'ai-draft')
+    target.write_text(json.dumps({'dataVersion': version, 'status': status, 'items': items}, ensure_ascii=False,
+                                 separators=(',', ':')), encoding='utf-8')
+
+
 def write_explanations(content, out, version, pids):
     """content/explanations/<問題ID>.json（構造化解説 spinoza.explanation/1）→ data/x/（v0.16〜 問題ごとに分けた形）
       data/x/index.json      … {dataVersion, schema, layout:'per-problem', items:{問題ID: 中身のハッシュ}}（解説のある問題の一覧）
@@ -564,6 +587,7 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
              'with': [[b, n] for b, n in sorted(co[t['id']].items(), key=lambda x: -x[1]) if n >= 5][:3]} for t in techs]
     write_diagrams(content, out, version, {e['id'] for e in index}, {t['id'] for t in techs})
     write_explanations(content, out, version, {e['id'] for e in index})
+    write_derivations(content, out, version, {e['id'] for e in index})
     (out / 'techniques.json').write_text(json.dumps({'dataVersion': version, 'groups': tdoc['groups'], 'kinds': tdoc.get('kinds', []),
                                                      'manual': sorted(manual), 'nomain': sorted(nomain), 'techniques': tout},
                                                     ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
