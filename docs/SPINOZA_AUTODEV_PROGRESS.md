@@ -30,9 +30,10 @@
 | #18 | v0.19.1-errata → v0.19.0-quality-audit | 誤り確定 5 問の直し方の下書き（drafts/，content 不変）・テーマの答え漏れ 604 問の検出 | **#17 の後** |
 | #19 | v0.18.5-safe-area → main | ホーム画面のアプリで中断の × が上部バーに隠れる不具合（.player-top を sticky に）。実機未確認 | 独立。sw.js の版の 1 行が #11 と衝突（大きい方を残す） |
 | #20 | v0.19.2-difficulty → v0.19.1-errata | Phase 1 難易度体系 v2 の提案（6 層 × 8 観点，較正 68/80 は同じ標本で甘め） | **#18 の後** |
+| #21 | v0.19.3-designs → v0.19.2-difficulty | 新しい問題 6 問（ME 2・WV 1・EM 2・SR 1，型 C・D・F）を new/ に。独立の検算・別の AI の解き直し | **#20 の後** |
 | #14 | autodev-progress → main | この記録（下書き） | **マージしない** |
 
-- マージの順：#11 → #12 → #15 → #16 → #17 → #18 → #20。#19 は独立（main から）。#13 はいつでも。
+- マージの順：#11 → #12 → #15 → #16 → #17 → #18 → #20 → #21。#19 は独立（main から）。#13 はいつでも。
 - data/・変更履歴は衝突しやすいので，data を作り直す変更は最上段に積む。
 
 ## 状態（2026-12-26 夜）
@@ -43,9 +44,9 @@
 
 ## 次にすること（上から）
 
-1. **Phase 2〜4 新しい問題の設計**：ブランチ v0.19.3-designs（#20 の上）。手薄な ME・EM・WV・SR で，docs/SPINOZA_DIFFICULTY_V2.md の発展・院試難関の観点の形を目標に，型 A（方針発見）・C（条件変更）・D（逆問題）・F（反例検証）を 1 科目 1〜2 問（計 6 問程度，数より質）。誘導の強い院試難関の問題（sample_review.json で guided_away のもの）の「誘導を外した版」も候補。新しい ID で new/v019-designs.json に置き，content に入れない。各問：既存の問題との類似（tools/audit_quality.py の近い重複の方法）と「何が新しいか」，SymPy・数値の独立の検算（tests/v019_designs_test.py），観点の自己評価（by: ai）。
-2. 解説の改善の下書き：前提の不一致・結論だけを優先（sample_review.json の issues，audit_gaps の候補）。
-3. 後回し：検索の同義語，スマホ幅の図の点検，#19 の実機確認（人）。
+1. **解説の改善の下書き**：ブランチ v0.19.4-explanations（#21 の上）。標本の判定（docs/audit/v019/sample_review.json）で前提の不一致（premise_mismatch 24）・結論だけ（conclusion_only 15）と指摘された問題から 10 問ほど。drafts/solutions/V019-EXPL.json に「何が足りないか・直した解説」（方針・前提・導出・確認・解釈の形，docs/SPINOZA_DIFFICULTY_V2.md と品質改善計画 Phase 3）。content は変えない。別の AI が元の解説と比べて判定。
+2. 院試難関の「誘導を外した版」（sample_review.json の guided_away の問題）を 3 問ほど new/ に（型 A）。
+3. 後回し：検索の同義語（catalog.js の searchProblems：ハイゼンベルグ・相対性理論・キルヒホフ・entropy など），スマホ幅の図の点検。
 
 ## 人の確認が要るもの（保留。これを理由に他を止めない）
 
@@ -55,6 +56,7 @@
 - 難易度ラベルの付け替えの提案（Phase 1 の後）
 - drafts/solutions/V019-ERRATA.json の 5 問（NU-03-036 の質量は AME の原典で確認，ME-05-363 は作り直すかの判断）
 - 難易度 v2 の規則と quality.difficulty のスキーマ変更（#20）
+- 新しい問題 6 問を content に入れるか（#21。ME-02-387 は既知のモデル，EM-05-291 は有名な話題）
 - テーマの答え漏れ 604 問（docs/audit/v019/theme_leak.csv）を直すか
 
 ## テストの状態
