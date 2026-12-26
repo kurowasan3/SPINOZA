@@ -1,0 +1,23 @@
+{
+ "X-01-005": {"verdict":"CONFIRMED_ERROR",
+  "calc":"Charge -q: H=(p-(-q)A)^2/2m=[p_x^2+(p_y+qBx)^2]/2m, x0=-hbar k_y/(qB). Spinless 2D: n_s=pi k_F^2/(2pi)^2 -> k_F^2=4pi n_s, A=4pi^2 n_s; Onsager 2pi q/(hbar*4pi^2 n_s)=q/(2pi hbar n_s) matches (3); A=2pi^2 n_s would give q/(pi hbar n_s), contradicting (3).",
+  "fix":"(1) write (p_y+qBx)^2 and x0=-hbar k_y/(qB) (drop the 'sign absorbed' remark or flip B); (2) degeneracy count unchanged (use k_y<0 range or |x0|); (3) remark: A=pi k_F^2=4pi^2 n_s (spinless). Final answers E_n, qB/2pi hbar, q/(2pi hbar n_s), (4) are correct."},
+ "ME-05-363": {"verdict":"CONFIRMED_ERROR",
+  "calc":"d1=m2(L+2a)/(m1+m2)>=a <=> m1/m2<=(L+a)/a; L=a,r=3: d1=0.75a<a (impossible). Additionally (not in original claim): string 2 (P->sphere 2) must not pass through sphere 1: need dist(C1, segment)>=a. Numerically for L=3a,m1=2m2 (part 4): dist=0.760a <a, so string 2 cuts through sphere 1; the part (4) configuration is impossible. True max m1/m2 (all constraints): L=0.5a:1.5, a:1.917, 2a:1.953, 3a:1.798, 5a:1.565, 10a:1.315 vs claimed (L+4a)/L = 9,5,3,2.33,1.8,1.4. Binding condition d1^2 sin^2(2theta)=a^2, i.e. L^4(r-1)^2+8L^3(r-1)^2+20L^2r^2-48L^2r+16L^2+16Lr^2-64Lr+16r^2=0 (a=1, r=m1/m2).",
+  "fix":"(3) must include d1>=a and the non-intersection condition d1 sin2theta>=a (string 2 clears sphere 1), not only d2-d1<=2a; (4) numbers L=3a, m1=2m2 must be changed (e.g. m1/m2<=1.79 at L=3a, or a larger L with small ratio) and re-verified; or redesign so strings are attached differently. Needs human redesign."},
+ "PP-03-083": {"verdict":"UNCERTAIN",
+  "calc":"p_e/p_mu=69.78/29.79=2.342 (Lorentz-invariant 2-body phase space with constant |M|^2 ∝ p); p^2 dp/dE0 density (Perkins-style) gives 3.49; dropping only m_l^2 from Gamma ∝ m_l^2(m_pi^2-m_l^2)^2 gives 5.487. One factor (m_pi^2-m_l^2) comes from |M|^2, not phase space, so calling 5.5 'phase space only' is imprecise; qualitative answer (>1) is right in every convention.",
+  "fix":"(3) answer: '>1; pure 2-body phase space (constant |M|) gives p_e/p_mu≈2.34 (≈3.5 with p^2dp/dE; ≈5.5 if only the helicity factor m_l^2 is removed)'. State which definition is used."},
+ "AM-01-039": {"verdict":"CONFIRMED_ERROR",
+  "calc":"m1 descends δs: tension work on m1 = -T1 δs, on m2 = +T2 δs, sum = -(T1-T2)δs (solution body gets this). Answer key says +(T1-T2)δs: wrong sign. Cancellation: on the massless string, end forces do +(T1-T2)δs and cylinder friction -(T1-T2)δs (sum 0); for the whole system, gravity (m1-m2)gδs + friction -(T1-T2)δs = 0. Solution's sentence pairs -(T1-T2)δs with friction -(T1-T2)δs, which do not cancel (mixes systems).",
+  "fix":"(2) answer: sum = -(T1-T2)δs = -(m1-m2)gδs. Explanation: the virtual work of gravity (m1-m2)gδs is not zero; it is balanced by the friction on the string, -(T1-T2)δs (equivalently, on the string: +(T1-T2)δs from the ends + friction = 0). Friction is not a workless constraint force, so must be counted."},
+ "NU-03-036": {"verdict":"CONFIRMED_ERROR (data realism; internally consistent)",
+  "calc":"With given Δ: Qα=5521 μu×931.494=5.143 MeV (solution arithmetic correct). Checked vs Wikipedia isotope tables (AME2020-derived; IAEA/AMDC direct fetch failed with HTTP 402): Th-229 229.0317614, Ra-225 225.0236105, Ac-229 229.032947, Pa-229 229.0320956, He-4 4.00260325 u -> Δ = 31761.4, 23610.5, 32947, 32095.6, 2603.25 μu. Real Qα=5.168 MeV, Qβ-(Ac)=1.104 MeV, Q_EC(Pa)=0.311 MeV. Given Th/Ra/Ac/Pa excesses are off by ~70-150 μu. Qualitative conclusions (Ac β-, Pa EC only, Th β-stable) unchanged.",
+  "fix":"Replace data with Th 31761, Ra 23611, Ac 32947, Pa 32096, He 2603 (μu) and answers Qα≈5.17 MeV, Tα≈5.08 MeV, T_Ra≈0.090 MeV, Qβ-≈1.10 MeV, Q_EC≈0.311 MeV; or label values as fictitious. Human should confirm against AME2020 directly."},
+ "TD-04-093": {"verdict":"CONFIRMED_ERROR (minor)",
+  "calc":"At ε=3β^2/(4α) double root x=3β/α, L=x(β-αx/3)=0 and μ curves are tangent (no crossing, no transition). L>0 requires x<3β/α strictly.",
+  "fix":"(3) condition 0<ε<3β^2/(4α) (strict). Everything else (equation, L, root choice) verified."},
+ "X-01-001": {"verdict":"NOT_AN_ERROR",
+  "calc":"Normal Zeeman triplet ω0-ωL, ω0, ω0+ωL with ωL=qB/2m; adjacent spacing Δν=qB/(4πm), Δλ=λ^2Δν/c=qBλ^2/(4πmc). Numeric 500 nm, 1.5 T: 0.0175 nm ≈0.02 nm, as stated. Consistent with ΔE=μ_B B.",
+  "fix":"None (optionally note that the σ+ and σ- components differ by qB/m, i.e. 2Δλ)."}
+}
