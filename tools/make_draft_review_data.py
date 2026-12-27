@@ -9,8 +9,12 @@
   drafts/solutions/V019-ERRATA.json       誤り確定の問題の直し方の下書き（同じ schema。解説の一部を置き換える形）
   drafts/solutions/V019-EXPL-review*.json 別の AI の判定（schema spinoza.draftReview/1）。AI の判定で、人の確認ではない
   content/problems/*.json                 元の問題（問題文・公式の答え・今の解説・テーマ・段階）
+  new/<NEW_FILES>.json                    AI が作った新しい問題（content/ に入っていない。人の確認待ち）
+  drafts/designs/*review*.json            新しい問題への別の AI の判定（schema spinoza.designReview/1）。人の確認ではない
 1 問ごとに：元の問題・下書き・AI の判定（判定のファイルが複数あれば全部）・指紋（digest）。
 指紋は人が判断した下書きの中身（解説・答えの問題点・テーマの案。ERRATA は直し方 fix）の sha256 の先頭 12 文字。
+新しい問題（kind "newproblem"）の指紋は {q, answer, solution, input, level, idea, theme, tags, minutes, field, subject} の sha256 の先頭 12 文字。
+下書き（kind "draft"）の指紋の作り方は変えていない（前の判断が有効なまま）。
 下書きが変わると指紋が変わり、前の判断は画面でも CSV の読み込みでも無効になる。
 文字列はアプリと同じ変換（tools/latex_html.py）で HTML にし、数式は画面で KaTeX が描く。
 時刻は入れない（同じ入力なら同じファイル）。
@@ -18,6 +22,7 @@
 import hashlib
 import html
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -27,6 +32,14 @@ from latex_html import render  # noqa: E402
 from import_reviews import load_problems  # noqa: E402
 
 OUT = ROOT / 'review' / 'drafts.json'
+# AI が作った新しい問題（content/ に入っていない。人の確認待ち）：ファイル → 設計メモ（リンクだけ。中身は載せない）
+NEW_FILES = {
+    'v018-derivations': 'docs/SPINOZA_V018_AUDIT.md',   # v0.18 の設計メモは drafts/designs に無く，監査の §5.3 にある
+    'v019-designs-es': 'drafts/designs/v019-es.md',
+    'v019-designs-mw': 'drafts/designs/v019-mw.md',
+    'v019-unguided': 'drafts/designs/v019-unguided.md',
+    'v019-unguided-2': 'drafts/designs/v019-unguided-2.md',
+}
 LABEL = {'quote': '該当箇所', 'problem': '問題', 'corrected': '直し方', 'claim': '指摘', 'reason': '理由', 'note': '注'}
 
 
@@ -56,6 +69,19 @@ def draft_files(root):
 
 def review_files(root):
     return sorted((root / 'drafts' / 'solutions').glob('V019-EXPL-review*.json'))
+
+
+def design_review_files(root):
+    return sorted((root / 'drafts' / 'designs').glob('*review*.json'))
+
+
+def source_from_note(root, note, pid):
+    """設計メモの見出し「## <ID>　…（元 <元の ID>）」から元の問題の ID を読む"""
+    f = root / note
+    if not f.exists():
+        return None
+    m = re.search(r'^## ' + re.escape(pid) + r'\b.*（元 ([A-Z]+-\d+-\d+)）', f.read_text(encoding='utf-8'), re.M)
+    return m.group(1) if m else None
 
 
 def build(root=ROOT):
@@ -146,20 +172,88 @@ def build(root=ROOT):
             items.append({'id': pid, 'group': g, 'status': it.get('status', ''), 'digest': digest(approved),
                           'original': original, 'draft': draft, 'aiReview': reviews.get(pid, [])})
 
+    # ---------- AI が作った新しい問題 ----------
+    dreviews = {}
+    for f in design_review_files(root):
+        doc = json.loads(f.read_text(encoding='utf-8'))
+        assert doc.get('schema') == 'spinoza.designReview/1', f'{f.name}：schema が spinoza.designReview/1 でない'
+        review_meta.append({'file': f.name, 'reviewer': doc.get('reviewer', ''), 'note': doc.get('note', '')})
+        for r in doc['items']:
+            pid = r['id']
+            hl = lambda xs, pid=pid: [hx(x, pid) for x in xs or []]  # noqa: E731
+            dreviews.setdefault(pid, []).append({
+                'type': 'design', 'file': f'drafts/designs/{f.name}', 'verdict': r.get('verdict'), 'from': r.get('from', ''),
+                'parts': [{'part': str(x.get('part', '')), 'status': x.get('status', ''), 'detail': h(x.get('detail'), pid)} for x in r.get('parts') or []],
+                'wellPosed': r.get('wellPosed'), 'wellPosedNote': h(r.get('wellPosedNote'), pid),
+                'givesAwayKeyIdea': h(r.get('givesAwayKeyIdea'), pid),
+                'rigorIssues': hl(r.get('rigorIssues')), 'mustFix': hl(r.get('mustFix')), 'suggestions': hl(r.get('suggestions')),
+                'axes': r.get('axes') or {}, 'tier': r.get('tier', ''), 'levelHonest': r.get('levelHonest'), 'levelNote': h(r.get('levelNote'), pid),
+                'nearest': r.get('nearest') or [], 'novelty': r.get('novelty', ''), 'improvesOnOriginal': h(r.get('improvesOnOriginal'), pid),
+            })
+    new_groups, in_content, no_source = [], [], []
+    for stem, note in NEW_FILES.items():
+        f = root / 'new' / f'{stem}.json'
+        recs = json.loads(f.read_text(encoding='utf-8'))
+        n_rev = 0
+        for p in recs:
+            pid = p['id']
+            if pid in probs:
+                in_content.append(pid)   # content/ に入ったものはもう確認待ちでない
+                continue
+            revs = dreviews.get(pid, [])
+            n_rev += bool(revs)
+            src_id = next((r['from'] for r in revs if r['from']), None) or source_from_note(root, note, pid)
+            sp = probs.get(src_id) if src_id else None
+            source = None if not src_id else {
+                'id': src_id, 'found': sp is not None,
+                'theme': h(sp.get('theme'), src_id) if sp else '', 'level': sp.get('level') if sp else None,
+                'statement': h(sp['statement']['tex'], src_id) if sp else '', 'answer': h(sp['answer']['tex'], src_id) if sp else '',
+            }
+            tags = p.get('tags') or ''
+            tags = tags if isinstance(tags, list) else [t.strip() for t in tags.split(',') if t.strip()]
+            if src_id is None and '誘導を外した版' in tags:
+                no_source.append(pid)
+            inp = p.get('input') or ''
+            items.append({
+                'id': pid, 'kind': 'newproblem', 'group': stem, 'status': '',
+                # 人が読んで判断する中身をすべて指紋に入れる（着想・テーマもアプリに取り込まれるので，あとで変われば判断をやり直す）
+                'digest': digest({k: p.get(k) for k in ('q', 'answer', 'solution', 'input', 'level', 'idea', 'theme', 'tags', 'minutes', 'field', 'subject')}),
+                'file': f'new/{stem}.json', 'designNote': note,
+                'problem': {
+                    'tid': p.get('tid', ''), 'subject': p.get('subject', ''), 'field': p.get('field', ''),
+                    'level': p.get('level'), 'minutes': p.get('minutes'), 'theme': h(p.get('theme'), pid), 'tags': tags,
+                    'q': h(p.get('q'), pid), 'answer': h(p.get('answer'), pid), 'solution': h(p.get('solution'), pid),
+                    'idea': h(p.get('idea'), pid),
+                    'input': [html.escape(x) for x in (inp if isinstance(inp, list) else inp.split('\n')) if x.strip()],
+                },
+                'source': source, 'aiReview': revs,
+            })
+        new_groups.append({'group': stem, 'file': f'new/{stem}.json', 'designNote': note, 'reviewed': n_rev,
+                           'problems': sum(1 for x in recs if x['id'] not in probs)})
+    for x in items:
+        x.setdefault('kind', 'draft')
+
     ids = [x['id'] for x in items]
     dup = sorted({i for i in ids if ids.count(i) > 1})
     assert not dup, f'下書きの問題 ID が重複：{dup}'
     orphans = sorted(set(reviews) - set(ids), key=nat)
+    design_orphans = sorted(set(dreviews) - set(ids), key=nat)
     groups.sort(key=lambda x: group_key(x['group']))
-    items.sort(key=lambda x: (group_key(x['group']), nat(x['id'])))
+    order = list(NEW_FILES)
+    items.sort(key=lambda x: (0, group_key(x['group']), nat(x['id'])) if x['kind'] == 'draft'
+               else (1, (order.index(x['group']), 0), nat(x['id'])))
     return {
         'schema': 'spinoza.draftReviewData/1',
         'note': '下書きと判定はどれも AI のもの。人の判断はこの画面で端末に保存し、CSV で書き出す。このファイルに人の判断は入らない',
-        'groups': groups, 'reviewFiles': review_meta,
-        'counts': {'items': len(items), 'answerIssue': sum(1 for x in items if x['draft']['answerIssue']),
+        'groups': groups, 'newGroups': new_groups, 'reviewFiles': review_meta,
+        'counts': {'items': len(items), 'drafts': sum(1 for x in items if x['kind'] == 'draft'),
+                   'newProblems': sum(1 for x in items if x['kind'] == 'newproblem'),
+                   'answerIssue': sum(1 for x in items if x['kind'] == 'draft' and x['draft']['answerIssue']),
                    'aiFix': sum(1 for x in items if any(r['verdict'] == 'fix' for r in x['aiReview'])),
                    'aiReviewed': sum(1 for x in items if x['aiReview'])},
         'warnings': {'missingProblems': sorted(set(missing), key=nat), 'reviewsWithoutDraft': orphans,
+                     'designReviewsWithoutProblem': design_orphans, 'newProblemsAlreadyInContent': sorted(in_content, key=nat),
+                     'unguidedWithoutSource': sorted(no_source, key=nat),
                      'unknownCommands': sorted(unknown)},
         'items': items,
     }
@@ -169,6 +263,9 @@ def main():
     doc = build()
     text = json.dumps(doc, ensure_ascii=False, sort_keys=True, separators=(',', ':')) + '\n'
     if '--check' in sys.argv:
+        bad = {k: v for k, v in doc['warnings'].items() if v}
+        if bad:   # 下書きと判定・元の問題の食い違い（落とした問題・元の見つからない版など）はテストで止める
+            sys.exit('review/drafts.json の元のデータに食い違い：' + json.dumps(bad, ensure_ascii=False))
         if not OUT.exists() or OUT.read_text(encoding='utf-8') != text:
             sys.exit('review/drafts.json が古い：python3 tools/make_draft_review_data.py')
         print('review/drafts.json は最新')

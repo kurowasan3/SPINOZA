@@ -112,7 +112,7 @@ def build(out, commercial=False):
     for d in DIRS:
         shutil.copytree(ROOT / d, out / d, ignore=shutil.ignore_patterns('.*', '__pycache__'))
     if not commercial and (ROOT / REVIEW_DIR / 'data.json').exists():
-        # 解説の下書きの確認画面（drafts.*）は配信しない：人の確認前の AI の下書きと答えの直しの案を含むので，手元で開くだけにする
+        # 解説の下書きと新しい問題の確認画面（drafts.*）は配信しない：人の確認前の AI の下書き・答えの直しの案・アプリに入っていない AI 作成の新しい問題を含むので，手元で開くだけにする
         shutil.copytree(ROOT / REVIEW_DIR, out / REVIEW_DIR, ignore=shutil.ignore_patterns('.*', '__pycache__', 'drafts.*'))
     note = None
     if commercial:
