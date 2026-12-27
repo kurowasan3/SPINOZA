@@ -1,0 +1,60 @@
+{
+ "note": "AI（Claude）が機械的に拾った「theme が答えを明かしている」候補（判定ではない）。精度の見積もりも AI の判断：未調整版で seed=19 の 15 件を読み，誤検出の型を除くよう 1 回だけ調整し，調整後に別の seed=2026 の 15 件（調整に使っていない標本）を読んで判定した：14/15（0.93）。詳細は precisionUnseen。人の確認前。",
+ "precisionUnseen": {
+  "judgedBy": "AI（Claude）の判断。人の確認前",
+  "method": "flagged 問題から --sample 15 で無作為抽出し，theme・statement・answer を読んで「解く前に答えの値・式が分かるか」を判定",
+  "tuningSample": {
+   "seed": 19,
+   "sampled": 15,
+   "judgedLeak": 15,
+   "note": "調整前のコード。数値はすべて本物の漏れ。relation の右辺に「数値＋単位」や閉じ括弧が混ざる型を別に見つけ除いた"
+  },
+  "unseenSample": {
+   "seed": 2026,
+   "sampled": 15,
+   "judgedLeak": 14,
+   "precision": 0.93,
+   "falsePositives": [
+    "SM-02-043（F=Nμ−pV は statement の G=F+pV=Nμ の変形で，与えられている）"
+   ]
+  },
+  "knownFalsePositivePatterns": [
+   "relation：statement に同じ式が別の形（移項・別記法）で書かれている",
+   "「〜を導く／示す」型で theme が導く結果を題として掲げている（意図的な題名かもしれない。人の判断が要る）",
+   "number：単位換算した与条件や，有効数字 2 桁の偶然の一致"
+  ]
+ },
+ "problemsScanned": 17974,
+ "flaggedProblems": 604,
+ "flaggedRows": 956,
+ "byReason": {
+  "number": 857,
+  "relation": 99
+ },
+ "byLevel": {
+  "基礎": 83,
+  "標準": 217,
+  "演習": 217,
+  "院試": 80,
+  "院試難関": 7
+ },
+ "bySubject": {
+  "AM": 2,
+  "AS": 12,
+  "CM": 161,
+  "EM": 242,
+  "EX": 7,
+  "GR": 11,
+  "ME": 27,
+  "NU": 6,
+  "PM": 28,
+  "PP": 4,
+  "QM": 19,
+  "RQ": 3,
+  "SM": 24,
+  "SR": 9,
+  "SS": 10,
+  "TD": 21,
+  "WV": 18
+ }
+}
