@@ -44,6 +44,7 @@ process.exit(ok ? 0 : 1);`]],
   ['選択式の選択肢（content/choices.json）が入力用の答えと合っている', 'node', ['tools/make_choices.mjs', 'content', '--check']],
   // SPINOZA：自動の図（make_figures.mjs）は使わないので、figures.json と問題文の照合はしない（tests/figures.test.mjs が空であることを確かめる）
   ['すべての数式を KaTeX で描画できる', 'node', ['tools/check_katex.cjs']],
+  ['数式の外の命令がすべて変換できる（\\AA が「AA」と出ない）', 'python3', ['tests/text_commands_test.py']],
   ['自動採点の回帰テスト', 'node', ['tests/answer.test.mjs']],
   ['catalog.js の単体テスト（getProblem・v0.6 の学習記録）', 'node', ['tests/catalog.test.mjs']],
   ['解法の習熟度（mastery.js）の単体テスト', 'node', ['tests/mastery.test.mjs']],
