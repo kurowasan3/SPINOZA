@@ -7,6 +7,8 @@
 物理の正しさは下書きを書いた AI の検算（checks）と，別の AI の判定（V019-EXPL-review.json があれば）による。人の確認の代わりではない。
 """
 import glob
+import os
+import re
 import json
 import subprocess
 import sys
@@ -24,7 +26,10 @@ def ok(cond, msg):
 
 pids = {p['id'] for f in glob.glob(str(ROOT / 'content' / 'problems' / '*.json'))
         for p in json.load(open(f, encoding='utf-8'))}
-files = sorted(glob.glob(str(ROOT / 'drafts' / 'solutions' / 'V019-EXPL-[0-9].json')))
+# 番号が 2 桁になっても拾う（V019-EXPL-10.json など）。判定のファイル（V019-EXPL-review-*.json）は除く
+files = sorted((f for f in glob.glob(str(ROOT / 'drafts' / 'solutions' / 'V019-EXPL-*.json'))
+                if re.fullmatch(r'V019-EXPL-\d+\.json', os.path.basename(f))),
+               key=lambda f: int(re.search(r'(\d+)\.json$', f).group(1)))
 ok(len(files) >= 1, f'下書きのファイルがある（{len(files)} 個）')
 seen, texts = set(), []
 for f in files:
