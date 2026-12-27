@@ -1,0 +1,175 @@
+{
+  "schema": "spinoza.solutionDrafts/1",
+  "group": "V019-EXPL-5",
+  "note": "AI の下書き。content には未適用。人の確認の後に反映",
+  "drafted": "2026-12-27",
+  "items": [
+    {
+      "id": "GR-02-052",
+      "issuesFound": [
+        {
+          "kind": "gap",
+          "where": "solutions[0] (1)",
+          "detail": "第 1 Bianchi 恒等式 $R_{\\mu[\\nu\\rho\\sigma]}=0$ の独立な条件の数がなぜ $\\binom d4$（完全反対称部分の成分数）になるのかが示されていない．(a) 各組の反対称性と (b) 組の入れ替えの対称性のもとで，巡回和がちょうど $3R_{[\\mu\\nu\\rho\\sigma]}$ に等しいこと（24 個の置換が 3 通りの組分けに 8 個ずつ分かれ，各組で符号付きの値が同じ），および $R\\mapsto R_{[\\mu\\nu\\rho\\sigma]}$ が完全反対称テンソル全体への全射であること（条件が互いに独立）を示した．"
+        },
+        {
+          "kind": "gap",
+          "where": "solutions[0] (1)(3)",
+          "detail": "「$d=3$ で成分数が一致するので Riemann は Ricci で決まる」は論理が足りない（次元が同じでも写像が単射とは限らない）．3 次元で反対称の組を $\\varepsilon_{\\mu\\nu\\alpha}$ でベクトルに写し $R_{\\mu\\nu\\rho\\sigma}=\\varepsilon_{\\mu\\nu\\alpha}\\varepsilon_{\\rho\\sigma\\beta}S^{\\alpha\\beta}$ と書くと $R_{\\nu\\sigma}=s(g_{\\nu\\sigma}S^\\alpha{}_\\alpha-S_{\\nu\\sigma})$ という可逆な線形写像になることを示し，与式もここから出ることを確かめた．"
+        },
+        {
+          "kind": "unstated_assumption",
+          "where": "solutions[0] (2)",
+          "detail": "Riemann・Ricci の符号の約束（球面で $R>0$）と，曲率 2 形式から $K=R_{1212}$ を読み取る添字の段階が省かれていた．構造方程式の符号を明記して $\\Omega^2{}_1\\to R^2{}_{112}\\to K$ を順にたどった．"
+        },
+        {
+          "kind": "unclear_physics",
+          "where": "solutions[0] (3)",
+          "detail": "「曲率が伝播できないので重力波は存在しない」は説明が薄い．Riemann $=0$ ⇔ 局所的に $g=\\eta$ の座標が取れること，および自由度の数 $d(d-3)/2$ が $d=3$ で 0 になることで補った．"
+        }
+      ],
+      "reviewerClaimsRejected": [],
+      "answerIssue": null,
+      "themeProposal": null,
+      "checks": [
+        "手計算：$\\frac{N(N+1)}2-\\binom d4=\\frac{d(d-1)}{24}\\bigl[3(d^2-d+2)-(d^2-5d+6)\\bigr]=\\frac{d^2(d^2-1)}{12}$．Python で $d=2,3,4,5$ について $1,6,20,50$ と一致（Ricci は $3,6,10,15$）",
+        "数値（純 Python）：(a)(b) を満たす乱数テンソル（$d=4$）で巡回和 $=3R_{[\\mu\\nu\\rho\\sigma]}$ を確認（最大誤差 $1.4\\times10^{-17}$）",
+        "数値：3 次元で乱数の対称 $S$ から $R_{\\mu\\nu\\rho\\sigma}=\\varepsilon\\varepsilon S$ を作り，与式（3 次元の分解公式）が成り立つこと，$R_{\\nu\\sigma}=g_{\\nu\\sigma}\\mathrm{tr}S-S_{\\nu\\sigma}$，$R=2\\,\\mathrm{tr}S$ を確認（誤差 $10^{-16}$）",
+        "SymPy：計量 $dr^2+f^2d\\phi^2$ のクリストッフェル記号から $R=-2f''/f$ を独立に計算し，$f=\\sin r,r,\\sinh r$ で $2,0,-2$",
+        "公式の答え (1) $1,6,20$（Ricci $3,6,10$），(2) $R=-2f''/f$；$2,0,-2$ と一致"
+      ],
+      "solution": "【方針】(1) は Riemann テンソルの代数的な対称性を「反対称の添字の組を 1 つの添字とみた対称行列」として数え，そこから第 1 Bianchi 恒等式の独立な条件の数を引く．条件の数が $\\binom d4$ になる理由を示すのが要である．(2) は正規直交フレームの構造方程式で曲率を出す．(3) はまず 3 次元で Ricci から Riemann が一意に決まること（与式の根拠）を示し，それを真空の方程式に使う．\n\n【前提】\n・接続は Levi-Civita（ねじれなし，計量と両立）．符号は $R^\\rho{}_{\\sigma\\mu\\nu}=\\partial_\\mu\\Gamma^\\rho_{\\nu\\sigma}-\\partial_\\nu\\Gamma^\\rho_{\\mu\\sigma}+\\Gamma^\\rho_{\\mu\\lambda}\\Gamma^\\lambda_{\\nu\\sigma}-\\Gamma^\\rho_{\\nu\\lambda}\\Gamma^\\lambda_{\\mu\\sigma}$，$R_{\\sigma\\nu}=R^\\rho{}_{\\sigma\\rho\\nu}$ とし，球面で $R>0$ になる約束を使う．\n・Riemann テンソルの代数的な性質は\n (a) $R_{\\mu\\nu\\rho\\sigma}=-R_{\\nu\\mu\\rho\\sigma}=-R_{\\mu\\nu\\sigma\\rho}$，\n (b) $R_{\\mu\\nu\\rho\\sigma}=R_{\\rho\\sigma\\mu\\nu}$，\n (c) $R_{\\mu\\nu\\rho\\sigma}+R_{\\mu\\rho\\sigma\\nu}+R_{\\mu\\sigma\\nu\\rho}=0$（第 1 Bianchi 恒等式）．\n・(3) の議論は計量の符号（リーマン・ローレンツ）によらない．「局所的に平坦」とは，各点の近傍で $g_{\\mu\\nu}=\\eta_{\\mu\\nu}$（定数）となる座標が取れることをいう．\n\n【導出】\n(1) (a) より $R$ は反対称の組 $[\\mu\\nu]$，$[\\rho\\sigma]$ の関数で，組の数は $N=\\binom d2$ である．(b) より $R$ は組を添字とする $N\\times N$ の対称行列なので，(a)(b) だけなら成分数は $N(N+1)/2$．\n\n次に (c) が何個の独立な条件かを調べる．(a)(b) を満たすテンソルの完全反対称化\n\\[ R_{[\\mu\\nu\\rho\\sigma]}=\\frac1{24}\\sum_{\\pi\\in S_4}\\mathrm{sgn}(\\pi)\\,R_{\\pi(\\mu\\nu\\rho\\sigma)} \\]\nを考える．4 つの添字を 2 つずつの組に分ける仕方は $\\{\\mu\\nu|\\rho\\sigma\\}$，$\\{\\mu\\rho|\\sigma\\nu\\}$，$\\{\\mu\\sigma|\\nu\\rho\\}$ の 3 通りで，24 個の置換は各組分けに 8 個ずつ属する（組の中の入れ替え 2 回分と組どうしの入れ替えで $2\\times2\\times2$）．組の中の入れ替えは奇置換で (a) により $R$ の符号も変わり，組どうしの入れ替えは偶置換で (b) により $R$ は変わらない．したがって同じ組分けの 8 項は $\\mathrm{sgn}(\\pi)R$ がすべて等しく，\n\\[ R_{[\\mu\\nu\\rho\\sigma]}=\\frac{8}{24}\\bigl(R_{\\mu\\nu\\rho\\sigma}+R_{\\mu\\rho\\sigma\\nu}+R_{\\mu\\sigma\\nu\\rho}\\bigr). \\]\nつまり (a)(b) のもとで (c) は「完全反対称部分 $R_{[\\mu\\nu\\rho\\sigma]}$ が 0」と同値である．完全反対称な 4 階テンソルの成分数は $\\binom d4$．さらにこの $\\binom d4$ 個の条件は互いに独立である：任意の完全反対称テンソル $A$ は (a)(b) を満たし $A_{[\\mu\\nu\\rho\\sigma]}=A$ なので，写像 $R\\mapsto R_{[\\mu\\nu\\rho\\sigma]}$ は完全反対称テンソル全体への全射であり，その核（(a)(b)(c) を満たすテンソルの空間）の次元はちょうど\n\\[ \\frac{N(N+1)}2-\\binom d4=\\frac{d(d-1)}{24}\\Bigl[3(d^2-d+2)-(d^2-5d+6)\\Bigr]=\\boldsymbol{\\frac{d^2(d^2-1)}{12}} . \\]\n$d=2,3,4$ で Riemann は $\\boldsymbol{1,\\ 6,\\ 20}$，Ricci は $\\frac{d(d+1)}2=3,\\ 6,\\ 10$．$d=2$ では Riemann の方が少なく（1 成分＝スカラー曲率だけ），$d=3$ で同数，$d=4$ で Riemann が 10 成分多い．ただし成分数が等しいだけでは Ricci が Riemann を決めるとは言えない．それは (3) で示す．\n\n(2) 正規直交コフレーム $e^1=dr$，$e^2=f\\,d\\phi$ をとる．第 1 構造方程式 $de^a=-\\omega^a{}_b\\wedge e^b$（$\\omega_{ab}=-\\omega_{ba}$）で\n\\[ de^1=0,\\qquad de^2=f'\\,dr\\wedge d\\phi=\\frac{f'}{f}\\,e^1\\wedge e^2 . \\]\n$\\omega^2{}_1=f'\\,d\\phi$ とおくと $-\\omega^2{}_1\\wedge e^1=-f'\\,d\\phi\\wedge dr=f'\\,dr\\wedge d\\phi$ で第 2 式を満たし，$-\\omega^1{}_2\\wedge e^2=f'f\\,d\\phi\\wedge d\\phi=0$ で第 1 式も満たす．曲率 2 形式は（2 次元では $\\omega\\wedge\\omega$ の項が消えて）\n\\[ \\Omega^2{}_1=d\\omega^2{}_1=f''\\,dr\\wedge d\\phi=\\frac{f''}{f}\\,e^1\\wedge e^2 . \\]\n$\\Omega^a{}_b=\\frac12R^a{}_{bcd}e^c\\wedge e^d$ と比べて $R^2{}_{112}=f''/f$，よって $R_{1212}=R_{2121}=R^2{}_{121}=-f''/f$．ガウス曲率は $K=R_{1212}=-f''/f$，2 次元ではスカラー曲率は $R=2K$ なので\n\\[ R=\\boldsymbol{-\\frac{2f''}{f}} . \\]\n$f=\\sin r$：$R=\\boldsymbol 2$（単位球面），$f=r$：$R=\\boldsymbol 0$（平面の極座標），$f=\\sinh r$：$R=\\boldsymbol{-2}$（双曲平面）．\n\n(3) まず 3 次元で Riemann が Ricci で決まることを示す．3 次元では反対称の組 $[\\mu\\nu]$ を，Levi-Civita テンソル $\\varepsilon_{\\mu\\nu\\alpha}$（$\\varepsilon_{123}=\\sqrt{|g|}$）で 1 つのベクトルの添字に写せる．(a)(b) を満たすテンソルは対称な $S^{\\alpha\\beta}$ を使って\n\\[ R_{\\mu\\nu\\rho\\sigma}=\\varepsilon_{\\mu\\nu\\alpha}\\,\\varepsilon_{\\rho\\sigma\\beta}\\,S^{\\alpha\\beta} \\]\nと一意に書ける（$S$ は 6 成分．$\\binom34=0$ なので (c) は自動的に満たされる）．縮約の公式 $\\varepsilon_{\\mu\\nu\\alpha}\\varepsilon^{\\mu}{}_{\\sigma\\beta}=s\\,(g_{\\nu\\sigma}g_{\\alpha\\beta}-g_{\\nu\\beta}g_{\\alpha\\sigma})$（リーマン計量で $s=+1$，ローレンツ計量で $s=-1$）から\n\\[ R_{\\nu\\sigma}=g^{\\mu\\rho}R_{\\mu\\nu\\rho\\sigma}=s\\bigl(g_{\\nu\\sigma}\\,S^\\alpha{}_\\alpha-S_{\\nu\\sigma}\\bigr),\\qquad R=2s\\,S^\\alpha{}_\\alpha . \\]\nこれは逆に解けて $S_{\\nu\\sigma}=s\\bigl(\\tfrac R2g_{\\nu\\sigma}-R_{\\nu\\sigma}\\bigr)$．つまり $S\\mapsto\\mathrm{Ric}$ は可逆な線形写像で，Ricci を与えれば $S$ が，したがって Riemann が一意に決まる．$S$ を代入し直したものが問題の与式である（Weyl テンソルが 3 次元では恒等的に 0，と言っても同じ）．\n\n真空 Einstein 方程式（宇宙項なし）$G_{\\mu\\nu}=R_{\\mu\\nu}-\\frac12Rg_{\\mu\\nu}=0$ のトレースをとると，$g^{\\mu\\nu}g_{\\mu\\nu}=3$ より $R-\\frac32R=-\\frac12R=0$，すなわち $R=0$，したがって $R_{\\mu\\nu}=0$．与式の右辺はすべて $R_{\\mu\\nu}$ と $R$ に比例するので\n\\[ R_{\\mu\\nu\\rho\\sigma}=0 \\]\nが真空の領域の各点で成り立つ．Riemann テンソルが開領域で 0 なら，平行移動が経路によらず，各点で正規直交な基底を平行移動して得られるコフレーム $e^a$ は $de^a=0$ を満たすので，局所的に $e^a=dx^a$ となる座標がとれ $g=\\eta_{ab}dx^adx^b$ となる．よって真空解は局所的に平坦（ミンコフスキー）である．\n\n重力波は，物質のない領域を伝わる曲率（潮汐力）の波である．3 次元では真空の領域に曲率が一切ないので，そのような波は存在しない．自由度で言えば，$d$ 次元の重力子の偏極の数は $d(d-3)/2$ で，$d=3$ では $0$，$d=4$ で初めて $2$ になる．物質があっても曲率はその場所だけに生じ，外側は局所的に平坦で，影響は大域的な構造（例えば点粒子の周りの円錐的な欠損角）にしか現れない．\n\n【確認】\n・成分数の公式は $d=2$ で 1：2 次元の曲率はガウス曲率 1 つで決まることと一致する．$d=4$ では $20-10=10$ が Weyl テンソルの成分数で，$d=3$ では $6-6=0$．\n・(2) の 3 つの場合は，単位球面（$K=1$），平面（$K=0$），曲率 $-1$ の双曲平面の既知の値と一致する．$f=r$ は平面の極座標なので $R=0$ は当然である．また $r\\to0$ で $f\\approx r$ となる 3 つとも原点に円錐の特異点はない．\n・(3) の線形写像：トレースで $R=2sS^\\alpha{}_\\alpha$，これを使った逆写像は元に戻る（乱数の $S$ で与式を数値的に確かめた）．\n・次元：Riemann・Ricci・$R$ はどれも長さ$^{-2}$ で，与式の各項の次元はそろっている．\n\n【解釈】曲率の成分のうち Ricci が担う部分は Einstein 方程式で局所的な物質に直接結びつき，残りの Weyl 部分が真空を伝わる重力（潮汐力・重力波）を担う．Weyl の成分数 $\\frac{d^2(d^2-1)}{12}-\\frac{d(d+1)}2$ は $d=3$ で 0 なので，3 次元重力には局所的な自由度がない．2 次元ではさらに Einstein テンソルが恒等的に 0 になり，Einstein 方程式自体が意味をもたない．重力が力学的な自由度（重力波）をもつのは 4 次元以上である．",
+      "status": "ai-draft"
+    },
+    {
+      "id": "GR-02-105",
+      "issuesFound": [
+        {
+          "kind": "gap",
+          "where": "solutions[0] (2)",
+          "detail": "$\\epsilon_{abcd}D(E^c\\wedge E^d)=0$ からねじれ $T^a=0$ を導く段階が主張だけだった．$D(E^c\\wedge E^d)$ を $T$ で書き，3 形式が 0 ⇔ すべての $E^g$ との外積が 0（$E^a$ が非退化）を使って成分の式 $T^g{}_{ab}+\\delta^g_aT^c{}_{bc}-\\delta^g_bT^c{}_{ac}=0$ に直し，トレースから $T^c{}_{bc}=0$，続いて $T=0$ を示した（24 個の未知数に 24 個の独立な式）．"
+        },
+        {
+          "kind": "gap",
+          "where": "solutions[0] (2)",
+          "detail": "$\\omega$ の変分の計算（$\\delta\\Omega^{ab}=D\\delta\\omega^{ab}$，部分積分の符号，$\\epsilon_{abcd}$ のローレンツ不変性 $D\\epsilon=0$，境界項の扱い）が省かれていた．順に書いた．"
+        },
+        {
+          "kind": "unstated_assumption",
+          "where": "solutions[0] (2)",
+          "detail": "$E^a$ が非退化（$\\mathrm{vol}\\ne0$）であること，変分で境界上 $\\delta\\omega=0$（または境界項を落とせる条件）とすることを前提に明記した．"
+        }
+      ],
+      "reviewerClaimsRejected": [],
+      "answerIssue": null,
+      "themeProposal": null,
+      "checks": [
+        "純 Python の外積代数（$\\eta=\\mathrm{diag}(-1,1,1,1)$，$\\epsilon$ は数値記号）：第 1 Bianchi を満たす整数の乱数 Riemann テンソルで $\\epsilon_{abcd}\\Omega^{ab}\\wedge E^c\\wedge E^d=2R\\,\\mathrm{vol}$（$12=2\\times6$），$\\epsilon_{abcd}E^aE^bE^cE^d=24\\,\\mathrm{vol}$，各 $d$ で $\\epsilon_{abcd}E^aE^bE^c=-6\\iota_d\\mathrm{vol}$，$\\epsilon_{abcd}\\Omega^{ab}\\wedge E^c=2G_d{}^g\\iota_g\\mathrm{vol}$（$R^g{}_d=R^{ag}{}_{ad}$）を確認",
+        "SymPy：ねじれ $T^c=\\frac12T^c{}_{ef}E^eE^f$ の 24 成分を未知数として $\\epsilon_{abcd}T^c\\wedge E^d=0$ の係数行列を作り，階数 24（解は $T=0$ のみ）を確認",
+        "手計算：$\\delta^{efg}_{abc}T^c{}_{ef}=2(T^g{}_{ab}+\\delta^g_aT^c{}_{bc}-\\delta^g_bT^c{}_{ac})$，トレースは $2(d-2)T^c{}_{bc}$ で $d=4$ では $4T^c{}_{bc}$（本文では因子 2 を外した式のトレース $(d-2)t_b=2t_b$）",
+        "ド・ジッター：$R^{ab}{}_{cd}=H^2(\\delta^a_c\\delta^b_d-\\delta^a_d\\delta^b_c)$ から $R_{ab}=3H^2\\eta_{ab}$，$R=12H^2$，$G_{ab}=-3H^2\\eta_{ab}$，$\\Lambda=3H^2$，$\\lambda=-H^2/2$ を手で確認．公式の答え（$\\lambda=-\\Lambda/6$，運動方程式，$G_{ab}=6\\lambda\\eta_{ab}$，$\\lambda=-H^2/2$）と一致"
+      ],
+      "solution": "【方針】(1) は $\\Omega^{ab}$ を成分で展開し，4 つの $E$ の外積を $\\epsilon\\,\\mathrm{vol}$ で表して $\\epsilon$ の縮約公式を使う．(2) は $\\omega$ と $E$ を独立に変分する（パラティーニ形式）．$\\omega$ の変分では $\\delta\\Omega=D\\delta\\omega$ と部分積分を使い，出てきた式 $\\epsilon_{abcd}T^c\\wedge E^d=0$ が $T=0$ と同値であることを成分で示す．(3) は与えられた恒等式で 3 形式の方程式をテンソルの方程式に直す．\n\n【前提】\n・$E^a$ は非退化（$\\mathrm{vol}=E^0\\wedge E^1\\wedge E^2\\wedge E^3\\ne0$）で，任意の $p$ 形式は $E^a$ の外積で一意に展開できる．\n・$\\omega_{ab}=\\eta_{ac}\\omega^c{}_b$ は反対称（計量と両立）．添字は $\\eta$ で上げ下げし，$\\epsilon_{abcd}$ は問題文のとおり数値記号として和をとる．このとき $E^a\\wedge E^b\\wedge E^c\\wedge E^d=\\epsilon^{abcd}\\,\\mathrm{vol}$，$\\sum_{c,d}\\epsilon_{abcd}\\epsilon^{efcd}=2(\\delta^e_a\\delta^f_b-\\delta^e_b\\delta^f_a)$，$\\sum\\epsilon_{abcd}\\epsilon^{abcd}=24$，$\\sum_d\\epsilon_{abcd}\\epsilon^{efgd}=\\delta^{efg}_{abc}$（$3\\times3$ のクロネッカーの行列式）．\n・共変外微分は $D X^a=dX^a+\\omega^a{}_b\\wedge X^b$，ねじれは $T^a=DE^a=dE^a+\\omega^a{}_b\\wedge E^b=\\frac12T^a{}_{bc}E^b\\wedge E^c$．\n・変分では境界上で $\\delta\\omega=0$ とし，境界項を落とす．\n・$R^{ab}{}_{cd}$ から $R^b{}_d=R^{ab}{}_{ad}$，$R=R^{ab}{}_{ab}$ とする．\n\n【導出】\n(1) $\\Omega^{ab}\\wedge E^c\\wedge E^d=\\frac12R^{ab}{}_{ef}E^e\\wedge E^f\\wedge E^c\\wedge E^d=\\frac12R^{ab}{}_{ef}\\epsilon^{efcd}\\,\\mathrm{vol}$ なので\n\\[ \\epsilon_{abcd}\\Omega^{ab}\\wedge E^c\\wedge E^d=\\tfrac12R^{ab}{}_{ef}\\cdot2(\\delta^e_a\\delta^f_b-\\delta^e_b\\delta^f_a)\\,\\mathrm{vol}=2R^{ab}{}_{ab}\\,\\mathrm{vol}=2R\\,\\mathrm{vol}. \\]\n同様に $\\epsilon_{abcd}E^a\\wedge E^b\\wedge E^c\\wedge E^d=\\epsilon_{abcd}\\epsilon^{abcd}\\,\\mathrm{vol}=24\\,\\mathrm{vol}$．よって\n\\[ I=\\int(2R+24\\lambda)\\,\\mathrm{vol}=2\\int(R+12\\lambda)\\,\\mathrm{vol}. \\]\nこれが $\\int(R-2\\Lambda)\\mathrm{vol}$ の定数倍（2 倍）となるのは $12\\lambda=-2\\Lambda$，すなわち\n\\[ \\boldsymbol{\\lambda=-\\frac{\\Lambda}{6}} . \\]\n\n(2) $\\omega$ の変分．$\\lambda$ の項は $\\omega$ を含まないので，$\\omega$ の変分は $\\lambda=0$ の場合と全く同じである．\n$\\delta\\Omega^{ab}=d\\delta\\omega^{ab}+\\delta\\omega^a{}_c\\wedge\\omega^{cb}+\\omega^a{}_c\\wedge\\delta\\omega^{cb}=D\\delta\\omega^{ab}$（$\\delta\\omega^{ab}$ は 2 つの添字をもつ 1 形式として共変微分する）．\n$\\epsilon_{abcd}$ はローレンツ変換で不変な記号で，$\\omega^e{}_a\\epsilon_{ebcd}+\\omega^e{}_b\\epsilon_{aecd}+\\omega^e{}_c\\epsilon_{abed}+\\omega^e{}_d\\epsilon_{abce}=\\omega^e{}_e\\epsilon_{abcd}=0$（$\\omega_{ab}$ の反対称性からトレースは 0）なので $D\\epsilon_{abcd}=0$．したがって添字をすべて縮約した 3 形式 $\\epsilon_{abcd}\\,\\delta\\omega^{ab}\\wedge E^c\\wedge E^d$ の外微分は共変外微分に等しく，$\\delta\\omega$ が 1 形式であることから\n\\[ d\\bigl(\\epsilon_{abcd}\\,\\delta\\omega^{ab}\\wedge E^c\\wedge E^d\\bigr)=\\epsilon_{abcd}\\,D\\delta\\omega^{ab}\\wedge E^c\\wedge E^d-\\epsilon_{abcd}\\,\\delta\\omega^{ab}\\wedge D(E^c\\wedge E^d). \\]\nストークスの定理で左辺の積分は境界項になり，$\\delta\\omega|_{\\partial}=0$ で消える．よって\n\\[ \\delta_\\omega I=\\int\\epsilon_{abcd}\\,D\\delta\\omega^{ab}\\wedge E^c\\wedge E^d=\\int\\epsilon_{abcd}\\,\\delta\\omega^{ab}\\wedge D(E^c\\wedge E^d). \\]\n$\\delta\\omega^{ab}$（反対称な $ab$ の 6 組それぞれの任意の 1 形式）について 0 となるには $\\epsilon_{abcd}D(E^c\\wedge E^d)=0$．ここで $D(E^c\\wedge E^d)=T^c\\wedge E^d-E^c\\wedge T^d$，$E^c\\wedge T^d=T^d\\wedge E^c$（1 形式と 2 形式は可換）で，$\\epsilon$ の $c\\leftrightarrow d$ 反対称性から\n\\[ \\epsilon_{abcd}D(E^c\\wedge E^d)=2\\,\\epsilon_{abcd}\\,T^c\\wedge E^d=0 . \\]\n\nこれが $T=0$ と同値であることを示す．$T=0$ なら明らかに成り立つ．逆に，3 形式 $X$ は $E^a$ が非退化なので「すべての $g$ で $X\\wedge E^g=0$」と $X=0$ が同値である．$T^c=\\frac12T^c{}_{ef}E^e\\wedge E^f$ を代入すると\n\\[ \\tfrac12\\epsilon_{abcd}T^c{}_{ef}\\,E^e\\wedge E^f\\wedge E^d\\wedge E^g=\\tfrac12\\epsilon_{abcd}\\epsilon^{efdg}T^c{}_{ef}\\,\\mathrm{vol}=-\\tfrac12\\,\\delta^{efg}_{abc}T^c{}_{ef}\\,\\mathrm{vol}. \\]\n行列式を展開すると（6 項のうち 2 項ずつが等しい）\n\\[ \\delta^{efg}_{abc}T^c{}_{ef}=2\\bigl(T^g{}_{ab}+\\delta^g_a\\,t_b-\\delta^g_b\\,t_a\\bigr),\\qquad t_b\\equiv T^c{}_{bc}. \\]\nよって条件は，すべての $a,b,g$ について $T^g{}_{ab}+\\delta^g_at_b-\\delta^g_bt_a=0$．$g=a$ として和をとると $T^a{}_{ab}=-t_b$，$\\delta^a_a=4$ より\n\\[ -t_b+4t_b-t_b=2t_b=0 . \\]\nしたがって $t_b=0$，それを戻すと $T^g{}_{ab}=0$，つまり $T^a=0$（未知数 $4\\times6=24$ 個に対し独立な式が 24 個ある）．ねじれなしで計量と両立する接続は一意なので，$\\omega$ は $E$ から決まる Levi-Civita 接続になる．これは $\\lambda$ によらない．（$d$ 次元では係数 $2$ が $d-2$ になり，$d\\ge3$ で同じ結論．）\n\n$E$ の変分．$\\Omega^{ab}$ は 2 形式で他の形式と可換である．$\\delta(E^c\\wedge E^d)=\\delta E^c\\wedge E^d+E^c\\wedge\\delta E^d$ で，第 1 項を $-E^d\\wedge\\delta E^c$ と書き $c\\leftrightarrow d$ を入れ替えると $\\epsilon$ の反対称性で第 2 項に等しい．$\\lambda$ の項の 4 つの $E$ も同様に 4 つとも等しく寄与する．よって\n\\[ \\delta_EI=\\int\\epsilon_{abcd}\\bigl(2\\Omega^{ab}\\wedge E^c+4\\lambda E^a\\wedge E^b\\wedge E^c\\bigr)\\wedge\\delta E^d , \\]\n運動方程式は\n\\[ \\boldsymbol{\\epsilon_{abcd}\\bigl(2\\Omega^{ab}\\wedge E^c+4\\lambda\\,E^a\\wedge E^b\\wedge E^c\\bigr)=0}\\quad(d=0,\\dots,3). \\]\n\n(3) 与えられた恒等式を代入すると\n\\[ 2\\cdot2G_d{}^g\\,\\iota_g\\mathrm{vol}+4\\lambda\\cdot(-6)\\,\\iota_d\\mathrm{vol}=0 . \\]\n4 つの $\\iota_g\\mathrm{vol}$ は 3 形式の基底として 1 次独立なので，$G_d{}^g=6\\lambda\\,\\delta_d^g$，添字を下げて\n\\[ \\boldsymbol{G_{ab}=6\\lambda\\,\\eta_{ab}} . \\]\n$G_{ab}+\\Lambda\\eta_{ab}=0$ と比べると $\\Lambda=-6\\lambda$ で，(1) の $\\lambda=-\\Lambda/6$ と一致する．\nド・ジッター時空 $\\Omega^{ab}=H^2E^a\\wedge E^b$ を (2) の方程式に代入すると\n\\[ \\epsilon_{abcd}(2H^2+4\\lambda)\\,E^a\\wedge E^b\\wedge E^c=-6(2H^2+4\\lambda)\\,\\iota_d\\mathrm{vol}=0\\quad\\Rightarrow\\quad\\boldsymbol{\\lambda=-\\frac{H^2}{2}} . \\]\n独立に確かめる：$R^{ab}{}_{cd}=H^2(\\delta^a_c\\delta^b_d-\\delta^a_d\\delta^b_c)$ より $R^b{}_d=3H^2\\delta^b_d$，$R=12H^2$，$G_{ab}=3H^2\\eta_{ab}-6H^2\\eta_{ab}=-3H^2\\eta_{ab}$．よって $\\Lambda=3H^2$ で $\\lambda=-\\Lambda/6=-H^2/2$ と整合する．\n\n【確認】\n・次元：$\\Omega$ は長さ$^{-2}\\times$（$E$ 2 つ分），$\\lambda$ は $H^2$ と同じ長さ$^{-2}$ で，作用の 2 項の次元はそろう．\n・$\\lambda=0$ で通常の真空 Einstein 方程式 $G_{ab}=0$ に戻る．\n・ド・ジッターで $\\Lambda=3H^2>0$，$\\lambda<0$．$H\\to0$ でミンコフスキー（$\\Omega=0$，$\\lambda=0$）．\n・ねじれの式は未知数 24・式 24 で，係数行列の階数が 24（すなわち解は $T=0$ のみ）であることを別に確かめた．\n・恒等式 $2R\\,\\mathrm{vol}$，$24\\,\\mathrm{vol}$，$-6\\iota_d\\mathrm{vol}$，$2G_d{}^g\\iota_g\\mathrm{vol}$ を，Bianchi 恒等式を満たす乱数の曲率で外積代数を直接計算して確かめた．\n\n【解釈】一階形式では接続 $\\omega$ が独立な変数だが，その方程式は代数的（$\\omega$ の微分を含まない形に直せる）で，ねじれなしという拘束条件を与えるだけである．宇宙定数の項 $\\epsilon EEEE$ は体積形式そのもので接続を含まないから，この拘束条件を変えない．宇宙定数は $E$ の方程式に $\\eta_{ab}$ に比例する項として入るだけで，その結果がド・ジッター時空の曲率 $H^2$ に $\\Lambda=3H^2$ として現れる．",
+      "status": "ai-draft"
+    },
+    {
+      "id": "NU-01-072",
+      "issuesFound": [
+        {
+          "kind": "premise_mismatch",
+          "where": "statement (1)",
+          "detail": "「$n$ ループの対抗項 $\\delta_nC_0$」「PDS」の定義と，ループの次数の数え方が問題文にない．解説の前提で，バブル積分の PDS での値，$n$ ループ＝バブル $n$ 個（頂点 $n+1$ 個）の梯子図，$\\delta_nC_0$＝$C_B$ を $C_0(\\mu)$ で展開したときの $C_0^{n+1}$ の項，と定義した．問題文への追記を answerIssue に記した．"
+        },
+        {
+          "kind": "gap",
+          "where": "solutions[0] (1)",
+          "detail": "「同様の相殺は全次数で起きる」が主張だけだった．$C_B=\\sum_n(-x)^nC_0^{n+1}$ を $\\ln\\mu$ で微分し，$n$ 次の陽な $\\mu$ 依存 $n(-x)^nC_0^{n+1}$ と $n-1$ 次の項の暗黙の依存 $-n(-x)^nC_0^{n+1}$ が各次数で打ち消すことを示した（級数の収束条件 $|xC_0|=\\mu/(\\mu+1/|a|)<1$ も確認）．"
+        },
+        {
+          "kind": "unclear_physics",
+          "where": "solutions[0] (3)",
+          "detail": "「PDS 計数と整合する」の意味（$C_0\\sim4\\pi/(M\\mu)$，$C_2\\sim4\\pi/(M\\Lambda\\mu^2)$ の $\\Lambda$ が何か）と，$C_2$ を 1 次で扱う近似の小さいパラメータ・妥当範囲が書かれていなかった．$C_2$ の寄与と $C_0$ の寄与の比 $C_2p^2/C_0\\approx-1.8\\,\\mathrm{fm^2}\\,p^2$ を数値で示し，$\\Lambda\\approx2/r_0\\approx145$ MeV（$\\sim m_\\pi$）と結びつけた．"
+        }
+      ],
+      "reviewerClaimsRejected": [],
+      "answerIssue": {
+        "kind": "statement",
+        "detail": "答えは正しいが，問題文に定義が欠けている（監査の premise_mismatch に同意）．次の追記を提案する：「バブル積分 $I(p)=\\int\\frac{d^3q}{(2\\pi)^3}\\frac{1}{p^2/M-q^2/M+i0}$ は線形発散するので次元正則化する．$D=4$ では有限だが，$D=3$ の極（線形発散に対応）を尺度 $\\mu$ で引き算する（PDS）．このとき $I=-\\frac{M}{4\\pi}(\\mu+ip)$ となり，バブル $n$ 個（頂点 $C_0$ が $n+1$ 個）の梯子図を $n$ ループの図と呼ぶ．$C_B$ を $C_0(\\mu)$ の冪で展開した $C_B=C_0+\\sum_{n\\ge1}\\delta_nC_0$ の $C_0^{n+1}$ の項 $\\delta_nC_0$ を $n$ ループの対抗項という．」答え自体は変更不要．",
+        "sources": [
+          "監査 docs/audit/v019/sample_review.json（premise_mismatch）",
+          "下書きの作成者（AI）"
+        ]
+      },
+      "themeProposal": null,
+      "checks": [
+        "SymPy：$C_0=\\frac{4\\pi}{M}\\frac1{1/a-\\mu}$，$C_2=\\frac{4\\pi}{M}\\frac{r_0/2}{(1/a-\\mu)^2}$ を振幅に入れると有効到達距離展開と恒等的に一致（差 0），$\\mu\\,dC_0/d\\mu=\\frac{M\\mu}{4\\pi}C_0^2$，$\\mu\\,dC_2/d\\mu=\\frac{M\\mu}{2\\pi}C_0C_2$ を確認",
+        "SymPy：$C_0/(1+xC_0)$ の級数が $\\sum(-x)^nC_0^{n+1}$ であること，$C_0^9$ までで打ち切った $dC_B/d\\ln\\mu$ が打ち切りの次数の項 $9x^9C_0^{10}$ だけを残す（それ以下は全て相殺）ことを確認",
+        "数値：$M=4.758$ fm$^{-1}$，$\\mu=0.7074$ fm$^{-1}$，$1/a-\\mu=-0.7496$ fm$^{-1}$ で $C_0=-3.523$ fm$^2$，$C_2=6.416$ fm$^4$（公式の答え $-3.52$，$6.42$ と一致），$C_2/C_0=-1.82$ fm$^2$，$xC_0=-0.944$",
+        "数値：計数の目安 $4\\pi/(M\\mu)=3.73$ fm$^2$（$|C_0|=3.52$），$C_2$ から読む $\\Lambda=4\\pi/(M\\mu^2C_2)=0.82$ fm$^{-1}\\approx162$ MeV，$2/r_0=145$ MeV，$p=m_\\pi$ で $|C_2p^2/C_0|=0.91$，$p=50$ MeV で $0.12$",
+        "別の AI の判定（V019-EXPL-review-3.json）で指摘された 3 か所（用語と冪の数え方）を直した"
+      ],
+      "solution": "【方針】振幅の $\\mu$ 依存は $1/C_0+M\\mu/4\\pi$ の組合せにしか現れないので，それを $\\mu$ によらない量 $1/C_B$ とおけば，展開・$\\beta$ 関数・全次数の相殺がすべて代数的に示せる．(2) は $p^2$ の係数について同じことを行い，有効到達距離展開と係数を比べる．(3) は数値を入れ，得られた大きさを PDS の計数と比べて近似の妥当範囲を確かめる．\n\n【前提】\n・パイオンを含まない理論で，核子は非相対論的（重心系のエネルギー $E=p^2/M$）．振幅の符号は問題の式の約束（木の図で $\\mathcal A=-C_0$）に従う．\n・バブル（2 核子ループ）の積分 $I(p)=\\int\\frac{d^3q}{(2\\pi)^3}\\frac{1}{E-q^2/M+i0}$ は線形発散する．次元正則化（最小引き算 MS）では $D=4$ で有限（$-iMp/4\\pi$，最小引き算 MS の値）だが，PDS ではさらに $D=3$ の極（線形発散に当たる）を引き算し，$I=-\\frac{M}{4\\pi}(\\mu+ip)$ となる．$\\mu$ はそのくりこみの尺度である．\n・梯子図：バブル $n$ 個・頂点 $n+1$ 個の図を $n$ ループと呼ぶ．その寄与は $-C_0^{n+1}I^n$ で，全部足すと $\\mathcal A=-C_0/(1-C_0I)$，すなわち $1/\\mathcal A=-1/C_0+I$ となり問題の式（$C_2=0$）を再現する．\n・$C_2$ は 1 次まで（挿入 1 回）：小さいパラメータは $C_2$ の寄与と $C_0$ の寄与の比 $C_2p^2/C_0$ で，(3) の数値でその大きさを見積もる．\n・$n$ ループの対抗項 $\\delta_nC_0$：$C_B$ を $C_0(\\mu)$ の冪で展開した $C_B=C_0+\\sum_{n\\ge1}\\delta_nC_0$ のうち $C_0^{n+1}$ の項．$n$ ループ図の $\\mu$ 依存を打ち消すために加える項である．\n・有効到達距離展開は $p^4$ 以上（形状パラメータ）を無視する．\n\n【導出】\n(1) $x\\equiv M\\mu/4\\pi$ とおく．$1/C_B=1/C_0+x$ より $C_B=\\dfrac{C_0}{1+xC_0}$ で，$|xC_0|<1$ なら\n\\[ C_B=\\sum_{n=0}^\\infty(-x)^nC_0^{\\,n+1}=C_0-xC_0^2+x^2C_0^3-\\cdots ,\\qquad \\boldsymbol{\\delta_nC_0=\\Bigl(-\\frac{M\\mu}{4\\pi}\\Bigr)^nC_0^{\\,n+1}} . \\]\n$C_B$ を使うと $1/\\mathcal A=-1/C_B-iMp/4\\pi$（$C_2=0$ のとき）で，振幅は $C_B$ を通じてしか結合を含まない．振幅が $\\mu$ によらないので $\\mu\\,dC_B/d\\mu=0$，すなわち\n\\[ \\frac{d}{d\\ln\\mu}\\Bigl(\\frac1{C_0}+x\\Bigr)=-\\frac{\\beta_{C_0}}{C_0^2}+x=0\\quad\\Rightarrow\\quad\\boldsymbol{\\beta_{C_0}=\\frac{M\\mu}{4\\pi}C_0^2} \\]\n（$dx/d\\ln\\mu=x$ を使った）．これは近似なしの式で，$C_0$ の高次の項はない．\n\nループ展開の手続きとの整合を示す．1 ループで打ち切った $C_B=C_0-xC_0^2$ を $\\ln\\mu$ で微分し，陽な $\\mu$ 依存（$x$ の微分）だけを残すと $\\beta-xC_0^2=0$ で，上と同じ $\\beta=xC_0^2$ が得られる．これが高次で壊れないかを，一般の $n$ について調べる．級数を項ごとに微分すると\n\\[ \\frac{dC_B}{d\\ln\\mu}=\\sum_{n\\ge0}\\Bigl[\\underbrace{n(-x)^nC_0^{\\,n+1}}_{\\text{explicit}}+\\underbrace{(n+1)(-x)^nC_0^{\\,n}\\,\\beta}_{\\text{implicit}}\\Bigr]. \\]\n$\\beta=xC_0^2$ を入れると第 2 項は $(n+1)(-x)^nxC_0^{\\,n+2}=-(n+1)(-x)^{n+1}C_0^{\\,n+2}$ で，$m=n+1$ と置き直すと $-m(-x)^mC_0^{\\,m+1}$．これは第 1 項の $n=m$ の項と符号が逆で大きさが等しい．よって $C_0^{m+1}$（$m$ ループ）の陽な $\\mu$ 依存は，$(m-1)$ ループの対抗項が $C_0$ を通じてもつ暗黙の $\\mu$ 依存とちょうど打ち消し合い，すべての次数で $dC_B/d\\ln\\mu=0$ となる．例えば 2 ループでは陽な部分 $+2x^2C_0^3$ と 1 ループの対抗項の暗黙の部分 $-2xC_0\\beta=-2x^2C_0^3$ が相殺する．したがって 1 ループの陽な $\\mu$ 依存だけから求めた $\\beta$ が厳密な $\\beta$ 関数になる．\n級数の収束条件は $|xC_0|<1$．(2) の結果を使うと $xC_0=\\mu/(1/a-\\mu)$ で，$a<0$（${}^1S_0$ のように束縛状態がない場合）なら $|xC_0|=\\mu/(\\mu+1/|a|)<1$ がすべての $\\mu>0$ で成り立つ．\n\n(2) $C_2$ を 1 次まで扱った振幅で，$p^2$ の係数 $C_2/C_0^2$ には $\\mu$ が陽に現れないので，振幅の $\\mu$ 非依存性から $\\dfrac{d}{d\\ln\\mu}\\Bigl(\\dfrac{C_2}{C_0^2}\\Bigr)=0$，すなわち\n\\[ \\boldsymbol{\\beta_{C_2}=2C_2\\frac{\\beta_{C_0}}{C_0}=\\frac{M\\mu}{2\\pi}C_0C_2} . \\]\n有効到達距離展開から $\\dfrac1{\\mathcal A}=\\dfrac{M}{4\\pi}\\Bigl(-\\dfrac1a+\\dfrac{r_0}2p^2-ip\\Bigr)$．問題の式と $p$ の冪ごとに比べると，$ip$ の項は一致し，\n\\[ p^0:\\ -\\frac1{C_0}-\\frac{M\\mu}{4\\pi}=-\\frac{M}{4\\pi a}\\ \\Rightarrow\\ \\boldsymbol{C_0=\\frac{4\\pi}{M}\\frac{1}{1/a-\\mu}},\\qquad p^2:\\ \\frac{C_2}{C_0^2}=\\frac{M}{4\\pi}\\frac{r_0}{2}\\ \\Rightarrow\\ \\boldsymbol{C_2=\\frac{4\\pi}{M}\\frac{r_0/2}{(1/a-\\mu)^2}} . \\]\nこれらを $\\mu$ で微分すると $\\mu\\,dC_0/d\\mu=\\frac{4\\pi}{M}\\frac{\\mu}{(1/a-\\mu)^2}=\\frac{M\\mu}{4\\pi}C_0^2$，$\\mu\\,dC_2/d\\mu=\\frac{4\\pi}{M}\\frac{r_0\\mu}{(1/a-\\mu)^3}=\\frac{M\\mu}{2\\pi}C_0C_2$ となり，上の $\\beta$ 関数を満たす．\n\n(3) $\\hbar=c=1$ の単位で fm に直すと $M=938.9/197.33=4.758$ fm$^{-1}$，$\\mu=139.6/197.33=0.7074$ fm$^{-1}$，$1/a=-0.0422$ fm$^{-1}$，$1/a-\\mu=-0.7496$ fm$^{-1}$．\n\\[ C_0=\\frac{4\\pi}{4.758\\times(-0.7496)}=\\boldsymbol{-3.52\\ \\mathrm{fm}^2},\\qquad C_2=\\frac{4\\pi}{4.758}\\cdot\\frac{1.365}{0.5619}=\\boldsymbol{6.42\\ \\mathrm{fm}^4} . \\]\n\n【確認】\n・次元：$\\hbar=c=1$ で $M$ は fm$^{-1}$，$4\\pi/(M\\cdot\\mathrm{fm^{-1}})$ は fm$^2$，$C_2$ はさらに $r_0/(1/a-\\mu)$ の分で fm$^2$ 多い fm$^4$．\n・$\\mu\\to0$：$C_0\\to4\\pi a/M=-62.6$ fm$^2$ で，最小引き算（MS）の値に戻る（MS ではループが虚部しか与えないので，木のレベルの関係 $C_0=4\\pi a/M$ が全次数で厳密に成り立つ）．このとき $C_B=4\\pi a/M$ で，$C_B$ は「$\\mu=0$ での結合」そのものである．\n・$\\mu\\gg1/|a|$：$C_0\\to-4\\pi/(M\\mu)$，$C_2\\to\\frac{4\\pi}{M}\\frac{r_0}{2\\mu^2}$．$\\mu=m_\\pi$ での目安 $4\\pi/(M\\mu)=3.73$ fm$^2$ は $|C_0|=3.52$ fm$^2$ に近い．\n・$\\beta_{C_0}>0$：$C_0<0$ の結合は $\\mu$ が増えると大きさが減る（$|C_0|\\propto1/\\mu$）．\n・$xC_0=-0.944$ で $|xC_0|<1$，(1) の級数は収束するがゆっくりで，$\\mu\\sim m_\\pi$ ではループを 1 つずつ足す展開は使えず，$C_0$ は全次数で足す必要がある（これが PDS の計数の要点）．\n・$C_2$ を 1 次で扱う近似：$C_2$ の寄与と $C_0$ の寄与の比は $C_2p^2/C_0=-1.82\\,\\mathrm{fm^2}\\times p^2$ で，$p=50$ MeV（$0.253$ fm$^{-1}$）で $0.12$，$p=m_\\pi$ で $0.91$．\n\n【解釈】PDS の計数は $C_{2n}\\sim\\dfrac{4\\pi}{M\\Lambda^n\\mu^{n+1}}$ で，$\\mu\\sim p$ のとき $C_0\\sim1/p$，$C_2p^2\\sim1/\\Lambda$ となり，$C_2$ の寄与は $C_0$ の寄与に比べて $p/\\Lambda$ だけ抑えられる．実際の値から $\\Lambda=4\\pi/(M\\mu^2C_2)\\approx0.82$ fm$^{-1}\\approx160$ MeV と読め，これは $2/r_0\\approx145$ MeV とほぼ同じで，$m_\\pi$ 程度である．有効到達距離 $r_0$ は核力の到達距離（パイオン交換の $1/m_\\pi$）で決まるので，パイオンを含まない理論の展開の破綻の尺度 $\\Lambda$ が $m_\\pi$ になるのは自然である．したがって $C_2$ を 1 次で扱う展開は $p\\ll m_\\pi$（展開パラメータ $p/\\Lambda$）で有効で，$p\\sim m_\\pi$ では $C_2$ の寄与が $C_0$ の寄与と同程度（比 $0.9$）になって展開が使えない．大きな散乱長 $|a|=23.7$ fm（$1/|a|=8$ MeV）は $\\Lambda$ よりずっと小さな尺度で，これを $C_0$ の全次数の足し上げで扱い，$1/a$ と $p$ を同じ大きさとして数えるのが PDS の要点である．",
+      "status": "ai-draft"
+    },
+    {
+      "id": "AS-02-309",
+      "issuesFound": [
+        {
+          "kind": "unclear_physics",
+          "where": "solutions[0] (1)",
+          "detail": "「負の $\\delta$ の領域が数えられないので半分が欠落する」は不正確．欠落するのは，尺度 $M$ では $\\delta<\\delta_c$ だが，より大きな尺度（小さい $S$）では $\\delta_c$ を越えている点（cloud-in-cloud）で，$\\delta(M)$ が正でも負でもありうる．負の $\\delta$ の点の割合がちょうど $1/2$ であることは因子 2 の説明にならず，その数が「越えている点の数」と等しいのは (2) の反射の対称性による．書き直した．"
+        },
+        {
+          "kind": "gap",
+          "where": "solutions[0] (2)",
+          "detail": "反射原理の要となる性質（初通過の「時刻」$S_1$ が停止時刻であり，強マルコフ性により $S_1$ 以降の増分が過去と独立で対称なブラウン運動になること），途中で越えて下に戻った軌跡の扱い，連続性（$\\delta(S)>\\delta_c$ なら必ず先に越えている）が省かれていた．$P(\\delta(S)>\\delta_c\\mid S_1<S)=1/2$ の形で示した．"
+        },
+        {
+          "kind": "unstated_assumption",
+          "where": "statement / solutions[0]",
+          "detail": "線形ゆらぎを現在まで線形に外挿した場で $\\delta_c$（球対称崩壊で $\\approx1.686$）が尺度によらないこと，シャープ $k$ フィルターで質量 $M$ と $S$ の対応にあいまいさがあること，$F(>M)$ が「初通過が $S(M)$ より前」の割合であることを前提に明記した．"
+        }
+      ],
+      "reviewerClaimsRejected": [],
+      "answerIssue": null,
+      "themeProposal": null,
+      "checks": [
+        "数値（Python math）：$\\frac12\\mathrm{erfc}(1/\\sqrt2)=0.15866$，$\\mathrm{erfc}(1/\\sqrt2)=0.31731$（公式の答え $0.159,\\ 0.317$ と一致）",
+        "SymPy nsolve：$\\mathrm{erfc}(\\nu/\\sqrt2)=1/2$ の解 $\\nu=0.67449$，$\\nu^3=0.30685$（公式の答え $0.307M_*$ と一致）",
+        "モンテカルロ（$2\\times10^4$ 本，$S=1$ を 400 歩に分けたガウス歩行，$\\delta_c=1$）：越えた割合 $0.303$，終点が上 $0.157$，越えて下に戻った $0.146$．後の 2 つはほぼ等しく（反射の対称性），越えた割合は理論値 $0.317$ よりやや小さい（離散化で歩の間の通過を見落とす，$O(\\sqrt{\\Delta S})$ の偏り）"
+      ],
+      "solution": "【方針】(1) は平滑化した $\\delta$ がガウス分布であることから直接積分する．(2) は $\\delta$ を「時間」$S$ のブラウン運動とみて，しきい値の初通過の確率を反射原理で求める．反射原理は強マルコフ性と対称性から導く．その過程で，素朴な処方で欠落していたのがどの点か（cloud-in-cloud）がはっきりする．(3) は (2) の式を $1/2$ とおいて解く．\n\n【前提】\n・線形密度ゆらぎは平均 0 のガウス場で，崩壊のしきい値 $\\delta_c$（球対称崩壊では現在に外挿した線形の値で $\\approx1.686$）は尺度によらない定数とする．\n・質量 $M$ が大きいほど $S=\\sigma^2(M)$ は小さく，$M\\to\\infty$ で $S\\to0$，$M\\to0$ で $S\\to\\infty$．$S$ は $M$ の単調減少関数とする．\n・排除集合の処方：質量要素が質量 $M$ 以上のハローに属するのは，その点のまわりで平滑化した $\\delta$ が，$M$ 以上のある尺度（$S'\\le S(M)$）で $\\delta_c$ を越えるとき．したがって $F(>M)$ は初通過の「時刻」$S_1$ が $S(M)$ より前である確率 $P(S_1<S)$ である．\n・シャープ $k$ フィルターは $k$ 空間で $|\\boldsymbol k|<k_s$ のモードだけを残す．これに対応する質量 $M\\propto k_s^{-3}$ の比例係数にはあいまいさがあるが，ここでは $M$ と $S$ の単調な対応だけを使う．\n\n【導出】\n(1) 平滑化した $\\delta$ は分散 $S$ のガウス分布に従うので，$t=\\delta/\\sqrt{2S}$ と置換して\n\\[ F_{\\rm naive}(>M)=P(\\delta>\\delta_c)=\\int_{\\delta_c}^\\infty\\frac{e^{-\\delta^2/2S}}{\\sqrt{2\\pi S}}\\,d\\delta=\\frac1{\\sqrt\\pi}\\int_{\\nu/\\sqrt2}^\\infty e^{-t^2}dt=\\boldsymbol{\\frac12\\mathrm{erfc}\\Bigl(\\frac{\\nu}{\\sqrt2}\\Bigr)} . \\]\n$M\\to0$ で $S\\to\\infty$，$\\nu=\\delta_c/\\sqrt S\\to0$，$\\mathrm{erfc}(0)=1$ より $F_{\\rm naive}\\to\\boldsymbol{1/2}$．十分小さな尺度ではあらゆる質量要素が何らかのハローに入るはずなのに，全質量の半分しか数えられない．\n欠落しているのは，尺度 $M$ で平滑化すると $\\delta<\\delta_c$ なのに，より大きな尺度（$S'<S$）で平滑化すると $\\delta>\\delta_c$ になる点である．そのような点は，それを含むもっと大きな領域が崩壊しているので，実際には $M$ より大きなハローの一部になっている（cloud-in-cloud）．こうした点では $\\delta(M)$ が正のことも負のこともあり，「負の $\\delta$ の点」と同じではない．欠落の量がちょうど数えた量と同じになる理由は (2) で示す．\n\n(2) シャープ $k$ フィルターでは，$k_s$ を増やす（$S$ を増やす）たびに新しいフーリエモードが加わる．ガウス場では異なるモードは独立なので，$\\delta(S)$ は $\\delta(0)=0$ から出発し，増分 $\\delta(S_2)-\\delta(S_1)$ が平均 0・分散 $S_2-S_1$ のガウス分布で過去と独立な，連続なブラウン運動になる．\nしきい値の初通過時刻 $S_1=\\inf\\{S':\\delta(S')=\\delta_c\\}$ を考える．$S_1\\le S$ かどうかは $S$ までの軌跡だけで決まる（停止時刻）．ブラウン運動の強マルコフ性により，$S_1$ の値で条件をつけると，$S'>S_1$ での $W(S')=\\delta(S')-\\delta_c$ は $W(S_1)=0$ から出発し，過去と独立なブラウン運動になる．その分布は $W\\to-W$ で不変なので\n\\[ P\\bigl(\\delta(S)>\\delta_c\\,\\big|\\,S_1<S\\bigr)=P\\bigl(W(S)>0\\,\\big|\\,S_1<S\\bigr)=\\frac12 \\]\n（$\\delta(S)=\\delta_c$ ちょうどの確率は 0）．一方，軌跡は連続で $\\delta(0)=0<\\delta_c$ なので，$\\delta(S)>\\delta_c$ なら必ずそれまでに $\\delta_c$ を通過しており $\\{\\delta(S)>\\delta_c\\}\\subset\\{S_1<S\\}$．よって\n\\[ P(\\delta(S)>\\delta_c)=P(S_1<S)\\cdot\\frac12\\quad\\Rightarrow\\quad F(>M)=P(S_1<S)=2P(\\delta(S)>\\delta_c)=\\boldsymbol{\\mathrm{erfc}\\Bigl(\\frac{\\nu}{\\sqrt2}\\Bigr)} . \\]\n言い換えると，$S_1$ 以降の部分を $\\delta_c$ について折り返す写像は，「越えたのち $S$ で上にいる軌跡」と「越えたのち $S$ で下に戻っている軌跡」の 1 対 1 の対応で，確率を保つ．後者がちょうど (1) で欠落した cloud-in-cloud の点で，その数は前者（素朴な処方で数えた点）と等しい．途中で何度上下しても，折り返すのは最初の通過以降の全体なので対応は崩れない．\n$M\\to0$（$S\\to\\infty$）で $\\mathrm{erfc}(0)=1$，すべての質量がハローに入る．これが Press–Schechter が手で掛けた「因子 2」の根拠である．\n$M=M_*$（$\\nu=1$）では\n\\[ F_{\\rm naive}=\\tfrac12\\mathrm{erfc}(1/\\sqrt2)=\\boldsymbol{0.159},\\qquad F=\\mathrm{erfc}(1/\\sqrt2)=\\boldsymbol{0.317} . \\]\n\n(3) $\\nu=\\delta_c/\\sigma(M)=(M/M_*)^{1/3}$．$\\mathrm{erfc}(\\nu/\\sqrt2)=1/2$ は「標準正規分布で $|Z|>\\nu$ の確率が $1/2$」を意味し，$\\nu=0.6745$（上側 25\\% 点）．よって\n\\[ \\frac{M_{1/2}}{M_*}=\\nu^3=0.6745^3=\\boldsymbol{0.307} . \\]\n\n【確認】\n・極限：$M\\to\\infty$（$\\nu\\to\\infty$）で $F\\to0$，$M\\to0$ で $F\\to1$．$F$ は $M$ について単調減少で，累積の割合として正しい振る舞い．\n・大きい $\\nu$ では $\\mathrm{erfc}(\\nu/\\sqrt2)\\approx\\sqrt{2/\\pi}\\,e^{-\\nu^2/2}/\\nu$ で，排除集合と素朴な処方の比は任意の $\\nu$ でちょうど 2．\n・$\\nu=1$ で $0.317=2\\times0.159$．(3) の $M_{1/2}<M_*$ は，$\\nu=1$ の質量 $M_*$ 以上には全質量の 32\\% しか入らないことと整合する．\n・モンテカルロ（ガウス歩行 $2\\times10^4$ 本）でも，越えたのち上にいる割合 $0.157$ と越えて下に戻った割合 $0.146$ がほぼ等しい．\n\n【解釈】素朴な処方は「各尺度で $\\delta>\\delta_c$ かどうか」を独立に見るので，大きな尺度でもう崩壊している領域の中の点を，その尺度で $\\delta$ が小さいからといって取りこぼす．排除集合の方法は軌跡全体の初通過を数えてこれを正しく扱い，ブラウン運動の対称性から取りこぼしがちょうど数えた量と同じになって因子 2 が出る．この厳密な因子 2 はシャープ $k$ フィルター（独立な増分）に特有で，ガウスやトップハットのフィルターでは軌跡が相関をもち，因子は 2 からずれる．",
+      "status": "ai-draft"
+    },
+    {
+      "id": "AS-04-020",
+      "issuesFound": [
+        {
+          "kind": "gap",
+          "where": "solutions[0] (3)",
+          "detail": "$(\\cos b\\sin(\\ell-33^\\circ),\\sin b)$ を単位ベクトルと呼んでいるが，長さは $\\sqrt{1-\\cos^2b\\cos^2(\\ell-33^\\circ)}\\le1$ で一般には単位ベクトルでない．内積が 1 になる条件の論証があいまいだった．デカルト成分で回転を明示し，(3) は逆回転で直接解き，別解としてコーシー–シュワルツの不等式で正しく論じた．"
+        },
+        {
+          "kind": "unclear_physics",
+          "where": "statement (1) / solutions[0]",
+          "detail": "「ある軸のまわりの回転」の軸と角度が特定されず，解でも使われていなかった．軸は銀河面と天の赤道の交線（昇交点，$\\alpha=282.25^\\circ$・$\\delta=0$，$\\ell=33^\\circ$・$b=0$），回転角は $62.6^\\circ$（両面の傾き）であることを示し，(1)(3) をこの回転で解いた．"
+        },
+        {
+          "kind": "unstated_assumption",
+          "where": "statement",
+          "detail": "変換式の 33° は昇交点の銀経，282.25° は昇交点の赤経であること，銀河座標が 1958 年 IAU の新系（$\\ell=0$ が銀河中心）であることが前提として書かれていない．解釈に記した．"
+        }
+      ],
+      "reviewerClaimsRejected": [],
+      "answerIssue": null,
+      "themeProposal": null,
+      "checks": [
+        "数値（Python math）：回転 $X=R_x(62.6^\\circ)x$ で $(\\ell,b)=(0,90^\\circ)\\to(\\alpha,\\delta)=(192.25^\\circ,27.40^\\circ)$，$(0,0)\\to(265.611^\\circ=17^{\\rm h}42.4^{\\rm m},-28.917^\\circ)$，$(33^\\circ,0)\\to(282.25^\\circ,0)$（軸上の点が動かない）",
+        "数値：逆回転 $x=R_x(-62.6^\\circ)X$ で天の北極 $\\to(\\ell,b)=(123.0^\\circ,27.40^\\circ)$．公式の答え (1)(2)(3) とすべて一致",
+        "手計算：$\\sin33^\\circ=0.5446$，$\\sin62.6^\\circ=0.8878$，$\\cos62.6^\\circ=0.4602$，$\\cos33^\\circ=0.8387$ を使った (2) の値を再計算"
+      ],
+      "solution": "【方針】与えられた 3 式を単位球面上のデカルト成分の間の線形変換として書き直すと，ある軸（$x$ 軸）のまわりの $62.6^\\circ$ の回転であることがわかる．回転の逆は逆向きの回転なので，(3) はそれを使えば (1) と同じ手間で解ける．\n\n【前提】\n・銀河座標と赤道座標（1950 年分点）の単位方向ベクトルを，それぞれ次のデカルト成分で表す：\n\\[ \\boldsymbol x=\\begin{pmatrix}\\cos b\\cos(\\ell-33^\\circ)\\\\ \\cos b\\sin(\\ell-33^\\circ)\\\\ \\sin b\\end{pmatrix},\\qquad \\boldsymbol X=\\begin{pmatrix}\\cos\\delta\\cos(\\alpha-282.25^\\circ)\\\\ \\cos\\delta\\sin(\\alpha-282.25^\\circ)\\\\ \\sin\\delta\\end{pmatrix}. \\]\nどちらも長さ 1 である．\n・角度 $i=62.6^\\circ$ を使い，$\\sin i=0.8878$，$\\cos i=0.4602$．\n・赤経の時への換算は $15^\\circ=1^{\\rm h}$．\n\n【導出】\n変換の 3 式は，成分で書くと\n\\[ X_1=x_1,\\qquad X_2=x_2\\cos i-x_3\\sin i,\\qquad X_3=x_2\\sin i+x_3\\cos i , \\]\nすなわち $\\boldsymbol X=R_1(i)\\,\\boldsymbol x$，$R_1(i)$ は第 1 軸のまわりの角 $i$ の回転行列である．回転軸 $\\boldsymbol x=\\boldsymbol X=(1,0,0)$ は，銀河座標で $(\\ell,b)=(33^\\circ,0)$，赤道座標で $(\\alpha,\\delta)=(282.25^\\circ,0)$ を指す．これは銀河面（$b=0$）と天の赤道（$\\delta=0$）の両方の上にある点，すなわち 2 つの大円の交点（昇交点）である．回転角 $i=62.6^\\circ$ は 2 つの面の傾きで，両者の極どうしの角距離でもある．回転は長さと角度を保つので，逆変換は $\\boldsymbol x=R_1(-i)\\boldsymbol X$：\n\\[ x_1=X_1,\\qquad x_2=X_2\\cos i+X_3\\sin i,\\qquad x_3=-X_2\\sin i+X_3\\cos i . \\]\n\n(1) 北銀極は $\\boldsymbol x=(0,0,1)$．回転すると $\\boldsymbol X=(0,-\\sin i,\\cos i)$．\n$\\sin\\delta=\\cos i=0.4602$ より $\\delta=90^\\circ-i=\\boldsymbol{+27.4^\\circ}$．$\\cos\\delta=\\sin i$ なので $\\cos(\\alpha-282.25^\\circ)=0$，$\\sin(\\alpha-282.25^\\circ)=-1$，すなわち $\\alpha-282.25^\\circ=-90^\\circ$，\n\\[ \\alpha=\\boldsymbol{192.25^\\circ=12^{\\rm h}49^{\\rm m}},\\qquad\\delta=\\boldsymbol{+27.4^\\circ} . \\]\n\n(2) 銀河中心は $\\ell=0,\\ b=0$：$\\boldsymbol x=(\\cos33^\\circ,-\\sin33^\\circ,0)=(0.8387,-0.5446,0)$．回転すると\n\\[ \\boldsymbol X=(0.8387,\\ -0.5446\\times0.4602,\\ -0.5446\\times0.8878)=(0.8387,\\ -0.2506,\\ -0.4835). \\]\n$\\sin\\delta=-0.4835$ より $\\delta=\\boldsymbol{-28.9^\\circ}$．$\\cos(\\alpha-282.25^\\circ)\\propto0.8387>0$，$\\sin(\\alpha-282.25^\\circ)\\propto-0.2506<0$ なので第 4 象限で，$\\alpha-282.25^\\circ=\\arctan(-0.2506/0.8387)=-16.64^\\circ$．\n\\[ \\alpha=265.61^\\circ=\\boldsymbol{17^{\\rm h}42.4^{\\rm m}},\\qquad\\delta=\\boldsymbol{-28.9^\\circ} \\]\n（いて座の方向）．\n\n(3) 天の北極は $\\boldsymbol X=(0,0,1)$．逆回転で\n\\[ \\boldsymbol x=(0,\\ \\sin i,\\ \\cos i). \\]\n$\\sin b=\\cos i$ より $b=90^\\circ-i=\\boldsymbol{+27.4^\\circ}$．$\\cos b=\\sin i>0$ なので $\\cos(\\ell-33^\\circ)=0$，$\\sin(\\ell-33^\\circ)=1$，$\\ell-33^\\circ=90^\\circ$，\n\\[ \\ell=\\boldsymbol{123^\\circ},\\qquad b=\\boldsymbol{+27.4^\\circ} . \\]\n別解（第 1 式だけを使う）：$\\boldsymbol u=(\\sin i,\\cos i)$ は単位ベクトル，$\\boldsymbol v=(x_2,x_3)$ は $|\\boldsymbol v|^2=1-x_1^2\\le1$ なので，コーシー–シュワルツの不等式より $\\sin\\delta=\\boldsymbol u\\cdot\\boldsymbol v\\le|\\boldsymbol v|\\le1$．等号 $\\sin\\delta=1$ には $x_1=0$（$|\\boldsymbol v|=1$）かつ $\\boldsymbol v=\\boldsymbol u$ が必要で，上と同じ結果になる．\n\n【確認】\n・回転なので，天球上の 2 点の角距離は両座標系で等しい．北銀極と天の北極の角距離は，赤道座標で $90^\\circ-27.4^\\circ$，銀河座標でも $90^\\circ-27.4^\\circ$ で，いずれも $i=62.6^\\circ$ に一致する．\n・回転軸上の点 $(\\ell,b)=(33^\\circ,0)$ は変換で $(\\alpha,\\delta)=(282.25^\\circ,0)$ に移り，両方の大円の上にある．\n・(1) と (3) は互いに逆回転の関係で，$b$ と $\\delta$ の値がともに $27.4^\\circ$ になるのは傾き $i$ の対称性による．\n・(2) の $\\boldsymbol X$ の長さは $\\sqrt{0.8387^2+0.2506^2+0.4835^2}=1.000$．\n\n【解釈】銀河座標と赤道座標は，ともに天球上の直交座標で，基準面（銀河面と天の赤道）が $62.6^\\circ$ 傾いているだけである．その変換は 2 つの面の交線のまわりの回転 1 回で，経度の原点のずれ（銀経 $33^\\circ$，赤経 $282.25^\\circ$）を加えれば，オイラー角の 3 つの回転（$z$ まわり・$x$ まわり・$z$ まわり）に当たる．ここで使った系は 1958 年に IAU が定めた銀河座標で，銀経の原点が銀河中心の方向（いて座）にとられている．",
+      "status": "ai-draft"
+    }
+  ]
+}
