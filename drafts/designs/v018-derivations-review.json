@@ -1,0 +1,393 @@
+{
+ "schema": "spinoza.designReview/1",
+ "reviewer": "AI（独立の検算，設計者とは別）",
+ "note": "AI の判定。人の確認前。対象：new/v018-derivations.json の 7 問（v0.18 の導出問題）。各問を解説・tests/v018_physics_test.py を読む前に独立に解き（SymPy・mpmath・自前の RK4），tools/validate_new.py（全 OK）も実行した。",
+ "items": [
+  {
+   "id": "EM-05-290",
+   "verdict": "ok",
+   "parts": [
+    {
+     "part": "1",
+     "status": "agree",
+     "detail": "解説を読む前に独立に導いた．ファラデーの法則の回転＋恒等式＋∇·E=0＋アンペール＝マクスウェル（J=0）で ∇²E=μ0ε0∂t²E，v=1/√(ε0μ0)．一致．"
+    },
+    {
+     "part": "2",
+     "status": "agree",
+     "detail": "∇·E=∂zEz=−kE0z sin(kz−ωt)=0 から E0z=0．∂tB=−∇×E を積分し（一様な定数磁場は除外）B=(k/ω)ẑ×E，B0=E0/c．一致．"
+    },
+    {
+     "part": "3",
+     "status": "agree",
+     "detail": "∇²E=μ0σ∂tE+μ0ε0∂t²E．k²=μ0ω(ε0ω+iσ)，σ≫ε0ω で k=(1+i)/δ，δ=√(2/(μ0σω))．銅・50 Hz で δ≈9.2 mm，σ/ε0≈6.8e18 s⁻¹，ε0/σ≈1.5e−19 s を自前で確認．一致．"
+    }
+   ],
+   "wellPosed": true,
+   "wellPosedNote": "規約（SI，E∝e^{i(kz−ωt)}，振幅が 1/e になる距離）・一様な定数磁場の除外・導体内 ρ=0 がすべて明記され，答えは一意．",
+   "givesAwayKeyIdea": "ベクトル恒等式を与えているので『回転をとって片方の場を消す』方針はほぼ示されている．(3) の条件（変位電流の無視）も問題文が名指ししている．導出の練習としては妥当．",
+   "rigorIssues": [
+    "次元（F·H=s²，H·S=s），極限（σ→0 で (1)，σ→∞ で δ→0），√i の根の選び方，電荷の緩和の議論をすべて独立に確認し正しい．誤りは見つからない．"
+   ],
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 1,
+    "concept_links": 1,
+    "math": 1,
+    "argument_length_rigor": 2,
+    "physical_insight": 1,
+    "approx_bc_handling": 2,
+    "foresight": 1,
+    "T": 8
+   },
+   "tier": "応用",
+   "levelHonest": true,
+   "levelNote": "level 2（演習）に同意．恒等式の提示で方針発見は 1．変位電流を落とす条件を自分で述べるので approx_bc=2．T=8 だが S=1 なので発展の門は満たさず応用．",
+   "nearest": [
+    "EM-05-029"
+   ],
+   "novelty": "derivation",
+   "mustFix": [],
+   "suggestions": []
+  },
+  {
+   "id": "EM-02-793",
+   "verdict": "fix",
+   "parts": [
+    {
+     "part": "1",
+     "status": "agree",
+     "detail": "薄い円筒（側面 ∝h，体積電荷 ρΔAh が h→0 で消える）で D2n−D1n=σf（n は 1→2）．一致．"
+    },
+    {
+     "part": "2",
+     "status": "agree",
+     "detail": "細い長方形ループ（短辺 ∝h が消える）で E1t=E2t．一致．"
+    },
+    {
+     "part": "3",
+     "status": "agree",
+     "detail": "電位連続 (q+q')/ε1=q''/ε2，Dz 連続 q−q'=q''（SymPy で連立）から q'=(ε1−ε2)q/(ε1+ε2)，q''=2ε2q/(ε1+ε2)．一致．分極電荷の総量 ε0q'/ε1 も ∫d/(4πR³)dA=1/2 から独立に確認．"
+    },
+    {
+     "part": "4",
+     "status": "agree",
+     "detail": "1/√(s²+d²) と 1/√(s²+d'²) の一次独立性から q'=0 が必要，すると Dz 条件 q=q'' と電位条件 q/ε1=q''/ε2 が ε1≠ε2 で矛盾．正しさは一意性定理．一致．ただし ε1=ε2 では q'=0 で任意の d' が条件を満たすので，問題文の主張は ε1≠ε2 が必要．"
+    }
+   ],
+   "wellPosed": false,
+   "wellPosedNote": "(4) の『どの $s$ でも条件を満たすことはできない』は ε1=ε2 では偽（q'=0, q''=q で任意の d' に対して成り立つ）．また『どの s でも…できない』は『どの s でも満たせない（個々の s でも不可）』とも読め，それは誤り（特定の s では満たせる）．『ε1≠ε2 のとき，すべての s で同時に』と書くべき．(1)〜(3) は一意．",
+   "givesAwayKeyIdea": "(3) は鏡像の位置と形を与えている（EM-02-012 と同じ ansatz）．(4) で『なぜその位置か』を問うことで ansatz の根拠を考えさせており，導出の意図には合う．",
+   "rigorIssues": [
+    "解説の『EM-02-012 では (3) の結果が答えとして与えられていたが』は不正確．EM-02-012 は鏡像の置き方を与えて q',q'' を『求めさせる』問題で，結果を与えてはいない．",
+    "一意性定理の適用（各領域の特異点が領域外，無限遠で V→0）・極限 ε2→∞ で接地導体（q'→−q）・符号の議論はすべて正しい．"
+   ],
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 1,
+    "argument_length_rigor": 2,
+    "physical_insight": 1,
+    "approx_bc_handling": 2,
+    "foresight": 1,
+    "T": 9
+   },
+   "tier": "応用",
+   "levelHonest": true,
+   "levelNote": "level 3（院試）．v2 の層は応用（S=1：ピルボックスと鏡像の ansatz が定型・提示済み）．旧 level の院試は v2 で応用が多数（§6）なので不整合ではない．",
+   "nearest": [
+    "EM-02-012",
+    "EM-02-002",
+    "EM-05-029"
+   ],
+   "novelty": "derivation（EM-02-012 の境界条件の導出と ansatz の根拠を足した版）",
+   "mustFix": [
+    "q の『（$d'\\neq d$）に置くと，どの $s$ でも条件を満たすことはできない．』→『（$d'\\neq d$）に置くと，$\\varepsilon_1\\neq\\varepsilon_2$ のとき，すべての $s$ で同時に条件を満たすことはできない．』（ε1=ε2 では主張が偽．また『どの s でも』の多義を除く）．"
+   ],
+   "suggestions": [
+    "solution の『EM-02-012 では (3) の結果が答えとして与えられていたが』→『EM-02-012 では鏡像の置き方を与えて $q',q''$ を求めさせるだけだったが』．"
+   ]
+  },
+  {
+   "id": "SR-01-238",
+   "verdict": "ok",
+   "parts": [
+    {
+     "part": "1",
+     "status": "agree",
+     "detail": "x=γ(γ(x−vt)+vt') を解いて t'=γt−(γ²−1)x/(γv)．一致．"
+    },
+    {
+     "part": "2",
+     "status": "agree",
+     "detail": "x=ct, x'=ct' を代入して γ²v²=(γ²−1)c²，γ=1/√(1−v²/c²)（γ>0）．一致．"
+    },
+    {
+     "part": "3",
+     "status": "agree",
+     "detail": "(γ²−1)/(γv)=γv/c² より t'=γ(t−vx/c²)．一致．"
+    },
+    {
+     "part": "4",
+     "status": "agree",
+     "detail": "展開で xt の項が打ち消し不変量を確認．ガリレイ近似は γ≈1（v≪c）と vx/c²≪t（|x|≪c²|t|/v）の両方が要る．GPS の数値例 vx/c²=1.0e−8 s も確認．一致．"
+    }
+   ],
+   "wellPosed": true,
+   "wellPosedNote": "仮定 (A)(B)(C) と γ>0 が明記され，(1)〜(3) は一意．(4) の条件は記述だが答えの形は明確．",
+   "givesAwayKeyIdea": "強い誘導．(1) で x'=γ(x−vt) と逆変換の形そのものを与え，残るのは代数．どの仮定が何を決めるかを追う導出の練習としては目的に合うが，方針発見はほぼ無い．",
+   "rigorIssues": [
+    "解説の論理（γ'=γ を等方性から，tt'≠0 で割る，v→0 で恒等変換につながる根）は正しい．【一般化】の『(C) なしで群の要請から γ=1/√(1−Kv²)』は既知の結果として正しい（出典は記憶による．具体的な文献名は挙げない）．誤りは見つからない．"
+   ],
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 0,
+    "concept_links": 1,
+    "math": 1,
+    "argument_length_rigor": 1,
+    "physical_insight": 1,
+    "approx_bc_handling": 2,
+    "foresight": 0,
+    "T": 5
+   },
+   "tier": "標準",
+   "levelHonest": true,
+   "levelNote": "level 2（演習）．誘導で式の形が与えられるので S=0・foresight=0．(4) で v≪c だけでは足りない条件を自分で述べるので approx_bc=2．T=5 で標準．旧 level の演習は v2 で基礎〜標準が多数（§6）なので不整合ではない．",
+   "nearest": [
+    "SR-01-006",
+    "SR-01-007"
+   ],
+   "novelty": "derivation",
+   "mustFix": [],
+   "suggestions": []
+  },
+  {
+   "id": "ME-03-334",
+   "verdict": "fix",
+   "parts": [
+    {
+     "part": "1",
+     "status": "agree",
+     "detail": "r̈=r̈m−r̈M=−G(M+m)r/r³，K=G(M+m)．一致．"
+    },
+    {
+     "part": "2",
+     "status": "agree",
+     "detail": "ビネの式 u''+u=K/h²，p=h²/K．一致．"
+    },
+    {
+     "part": "3",
+     "status": "agree",
+     "detail": "T=πab/(h/2)，h=√(Kp)，b²=ap で T=2π√(a³/(G(M+m)))．一致．"
+    },
+    {
+     "part": "4",
+     "status": "agree",
+     "detail": "√(1.0123)=1.006131→1.0061．27.3 日の 0.61% ≈ 4.0 時間も確認．一致．"
+    }
+   ],
+   "wellPosed": true,
+   "wellPosedNote": "a は相対軌道の長半径，(4) は同じ a で比べると読める．b²=ap の提示も明記．答えは一意．",
+   "givesAwayKeyIdea": "u=1/r と b²=ap を与えているので方針はほぼ示されている．2 体→相対運動の換算は自分で行う．",
+   "rigorIssues": [
+    "【一般化】の『$T$ が $a$ だけで決まるのは逆 2 乗則に特有の性質である．』は，直前に例として挙げた ME-01-212（V=−a/r+b/r²：束縛運動の動径方向の周期が b によらずエネルギーだけで決まることを示す問題）と矛盾する．逆 2 乗則に特有なのは『動径の周期と公転の周期が一致し軌道が閉じる』ことである．",
+    "同じ文の『(2) の $u$ の方程式の右辺が変わり』は，b/r² の場合は u に比例する項が加わる（左辺の u の係数が変わる）と書く方が正確（軽微）．",
+    "その他（次元・円軌道・m≪M の極限・木星で 10⁻³ 程度の差）は正しい．"
+   ],
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 1,
+    "concept_links": 1,
+    "math": 1,
+    "argument_length_rigor": 2,
+    "physical_insight": 1,
+    "approx_bc_handling": 1,
+    "foresight": 1,
+    "T": 7
+   },
+   "tier": "応用",
+   "levelHonest": true,
+   "levelNote": "level 2（演習）に同意．T=7 だが S=1 なので応用．",
+   "nearest": [
+    "ME-06-004",
+    "ME-01-212"
+   ],
+   "novelty": "derivation",
+   "mustFix": [
+    "solution の『(2) の $u$ の方程式の右辺が変わり，軌道は閉じなくなる（近点移動）．$T$ が $a$ だけで決まるのは逆 2 乗則に特有の性質である．』→『(2) の $u$ の方程式に $u$ に比例する項が加わり（$u''+(1+\\text{定数})u=\\text{定数}$ の形），軌道は閉じなくなる（近点移動）．ただし ME-01-212 のとおり，この場合も動径方向の周期はエネルギーだけで決まる．逆 2 乗則に特有なのは，動径方向の周期と公転の周期が一致して軌道が閉じることである．』（2 つの文は solution 中でそれぞれ一意）．"
+   ],
+   "suggestions": []
+  },
+  {
+   "id": "ME-01-645",
+   "verdict": "fix",
+   "parts": [
+    {
+     "part": "1",
+     "status": "agree",
+     "detail": "SymPy の dsolve（x1(0)=ẋ1(0)=0）で x1 ⊃ −3A³t sin(ω0t)/(8ω0)．係数 −3εA³/(8ω0)，有効時間 t≪8ω0/(3|ε|A²)．一致．"
+    },
+    {
+     "part": "2",
+     "status": "agree",
+     "detail": "ポアンカレ＝リンドシュテットで ω=ω0+3εA²/(8ω0)．自前の RK4 で周期を測り（ω0=A=1）ε=0.03→ω=1.01118（式 1.01125），ε=−0.02→0.99247（式 0.99250），差は O(ε²)．一致．"
+    },
+    {
+     "part": "3",
+     "status": "agree",
+     "detail": "ε=−ω0²/6 で ω=ω0(1−A²/16)，T/T0=1+A²/16．一致．"
+    },
+    {
+     "part": "4",
+     "status": "agree",
+     "detail": "mpmath で 2K(1/2)/π=1.180341，1+π²/64=1.154213，相対誤差 0.02214．A⁴ の係数 11/3072 を足すと 1.17601（誤差 0.36%）．一致．入力の『≈0.022 (5%)』の (5%) は README の許容幅の記法で誤りではない．"
+    }
+   ],
+   "wellPosed": true,
+   "wellPosedNote": "x(0)=A, ẋ(0)=0 と |ε|A²≪ω0² が明記され，永年項の係数は初期条件で一意．(4) の『何次から』は A⁴ で一意．",
+   "givesAwayKeyIdea": "(1) が『t sin ω0t の項が現れる』と素朴な展開の破綻を先に告げているので，『破綻に自分で気づく』部分は問題文が肩代わりしている．(2) は方法名を伏せており，修正の発見は残る．",
+   "rigorIssues": [
+    "idea の『共鳴項が消えるように $\\omega$ の補正を選ぶと，誤差は時間によらない．』は言い過ぎ．ω を ε の 1 次で打ち切ると位相に ω2ε²t 程度の誤差が積もり（自前の数値でも ω の差は ε² に比例），1 次近似が使えるのは t≪ω0³/(ε²A⁴) まで．(1) の t≪ω0/(|ε|A²) より ω0²/(|ε|A²) 倍長いが，無限ではない．(1) が『使える時間の範囲』を問う問題なので，この点は正確に書くべき．",
+    "solution の『展開の小さいパラメータは $\\varepsilon A^2/\\omega_0^2$ で，時間には依存しない．』も同じ理由で補足が要る．",
+    "特解 A³cos3ω0t/(32ω0²)，次元，調和バランス法との一致，QM の ⟨x⁴⟩↔3A⁴/8 の対応は正しい．"
+   ],
+   "axes": {
+    "prereq": 2,
+    "strategy_discovery": 2,
+    "concept_links": 1,
+    "math": 2,
+    "argument_length_rigor": 2,
+    "physical_insight": 2,
+    "approx_bc_handling": 3,
+    "foresight": 1,
+    "T": 11
+   },
+   "tier": "院試難関",
+   "levelHonest": true,
+   "levelNote": "level 4 に同意するが門の境目．S=2（破綻は問題文が告げるので 3 にしない），(4) で誤差の次数を評価するので approx_bc=3，(2) で『なぜ避けられるか』の説明を要求するので physical_insight=2．T=11．リンドシュテット法は力学の標準的な教科書（記憶による）にある定型なので，知っている人には短い．",
+   "nearest": [
+    "ME-01-012",
+    "AM-05-012",
+    "QM-05-009"
+   ],
+   "novelty": "derivation（ME-01-012 の振幅依存性を摂動の破綻と修正から導く版）",
+   "mustFix": [
+    "idea の『共鳴項が消えるように $\\omega$ の補正を選ぶと，誤差は時間によらない．』→『共鳴項が消えるように $\\omega$ の補正を選ぶと，各次の補正は有界に保たれる（1 次で打ち切った近似は，位相の誤差が $\\varepsilon^2t$ 程度で積もるので $t\\ll\\omega_0^3/(\\varepsilon^2A^4)$ まで使える）．』"
+   ],
+   "suggestions": [
+    "solution の『展開の小さいパラメータは $\\varepsilon A^2/\\omega_0^2$ で，時間には依存しない．』→『展開の小さいパラメータは時間を含まない $\\varepsilon A^2/\\omega_0^2$ になる．ただし $\\omega$ を 1 次で打ち切ると位相に $\\varepsilon^2t$ 程度の誤差が残るので，近似が使えるのは $t\\ll\\omega_0^3/(\\varepsilon^2A^4)$ まで（(1) より $\\omega_0^2/(|\\varepsilon|A^2)$ 倍長い）．』"
+   ]
+  },
+  {
+   "id": "AS-02-330",
+   "verdict": "fix",
+   "parts": [
+    {
+     "part": "1",
+     "status": "agree",
+     "detail": "dUγ=−pγdV から dT/T=−(1/3)dV/V，T∝R⁻¹，n=−1．一致．"
+    },
+    {
+     "part": "2",
+     "status": "agree",
+     "detail": "相互作用なし→各モードの占有数保存，ν∝1/R，全 ν でプランク形を保つには hν/kT 一定，T∝1/R．一致．"
+    },
+    {
+     "part": "3",
+     "status": "agree",
+     "detail": "(3/2)NkdT=−(NkT/V)dV，T∝V^{−2/3}∝R⁻²，m=−2．一致．"
+    },
+    {
+     "part": "4",
+     "status": "agree",
+     "detail": "SymPy で d(Uγ+U)=−(pγ+p)dV を解き dlnT/dlnR=−(4+3x)/(4+3x/2)，x→0 で −1−3x/8．一致．x～10⁻⁹ で T∝1/R，放射が温度を決める．（x≈数×10⁻¹⁰ という値はバリオン・光子比の記憶による．問題の『10⁻⁹ 程度』と矛盾しない．）"
+    }
+   ],
+   "wellPosed": true,
+   "wellPosedNote": "状態方程式・断熱・粒子数一定が明記され，n,m,式は一意．(4) の『現在の宇宙で x が 10⁻⁹ 程度』は，今の宇宙では物質と放射が結合していないので，『x は膨張でほぼ一定なので結合していた時期も同程度』と読む必要がある（解説の【一般化】がそれを補っている）．",
+   "givesAwayKeyIdea": "(1) は『第 1 法則から』と方法を指定．(2) は占有数の式と波長の伸びを与えるが『占有数の保存』という鍵は伏せている．",
+   "rigorIssues": [
+    "【一般化】の『$x$ が一定でないことに注意：』の直後に『$x$ はほぼ一定に保たれる』と続き，文面が自己矛盾に読める．意図は『厳密には一定でないが，ほぼ一定』．",
+    "(4) の検算（エントロピー保存からの再導出，x→∞ で −2），(2) のモード密度の不変性は正しい．"
+   ],
+   "axes": {
+    "prereq": 2,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 1,
+    "argument_length_rigor": 2,
+    "physical_insight": 2,
+    "approx_bc_handling": 1,
+    "foresight": 1,
+    "T": 9
+   },
+   "tier": "応用",
+   "levelHonest": true,
+   "levelNote": "level 3（院試）．S=1（(1)(3)(4) は同じ定型の第 1 法則，(2) は材料が与えられる），(4) の解釈で physical_insight=2．T=9 だが S=1 なので応用．",
+   "nearest": [
+    "TD-02-014"
+   ],
+   "novelty": "derivation（熱力学と赤方偏移の 2 つの導出）",
+   "mustFix": [
+    "solution の『$x$ が一定でないことに注意：』→『$x$ は厳密には一定でないことに注意：』（後続の『ほぼ一定に保たれる』と矛盾しないように）．"
+   ],
+   "suggestions": [
+    "q (4) の『現在の宇宙で $x$ が $10^{-9}$ 程度であることから何が言えるか述べよ』の前に『$x$ は膨張の間ほぼ一定に保たれる．』を補うか，解説 (4) にその一文を移す（任意）．"
+   ]
+  },
+  {
+   "id": "SM-02-351",
+   "verdict": "ok",
+   "parts": [
+    {
+     "part": "1",
+     "status": "agree",
+     "detail": "等重率と加法性から P_i∝Ω_R(E−ε_i)．一致．"
+    },
+    {
+     "part": "2",
+     "status": "agree",
+     "detail": "1/kT=∂lnΩ_R/∂E_R と定義して P_i∝e^{−ε_i/kT}．一致．"
+    },
+    {
+     "part": "3",
+     "status": "agree",
+     "detail": "∂²lnΩ_R/∂E²=−1/(kT²C_R)，2 次の項 −ε²/(2kT²C_R)，ε=kT で比 k/(2C_R)．一致．"
+    },
+    {
+     "part": "4",
+     "status": "agree",
+     "detail": "lnΩ=bN lnE，C_R=bNk，比 1/(2bN)（直接 ε/(2E) からも同じ）．破綻の例（小さい熱浴・強い相互作用・長距離力・非平衡）も妥当．一致．"
+    }
+   ],
+   "wellPosed": true,
+   "wellPosedNote": "C_R=(∂E_R/∂T) の添字（何を固定するか）が無いが，この文脈では熱浴の体積・粒子数一定と読め，答えに影響しない．答えは一意．",
+   "givesAwayKeyIdea": "(2) で『ln Ω_R を展開し 1 次まで』と方法を指定．教科書的導出の追体験で，方針発見はほぼ無い．",
+   "rigorIssues": [
+    "2 次の係数と熱浴のエネルギーゆらぎ kT²C_R の対応，SM-01-005 と同じ (1−ε/E)^{bN} の形，負の熱容量の言及は正しい．誤りは見つからない．"
+   ],
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 1,
+    "concept_links": 1,
+    "math": 1,
+    "argument_length_rigor": 2,
+    "physical_insight": 2,
+    "approx_bc_handling": 2,
+    "foresight": 1,
+    "T": 9
+   },
+   "tier": "応用",
+   "levelHonest": true,
+   "levelNote": "level 2（演習）に同意．展開の誤差を自分で評価し（approx_bc=2），破綻の条件を理由つきで挙げる（physical_insight=2）．T=9 だが S=1 なので応用．",
+   "nearest": [
+    "SM-01-005",
+    "SM-02-007"
+   ],
+   "novelty": "derivation",
+   "mustFix": [],
+   "suggestions": []
+  }
+ ]
+}
