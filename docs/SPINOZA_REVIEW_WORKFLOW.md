@@ -145,3 +145,18 @@ CSV の列：`kind, card_id, aspect, result, problem_id, technique_id, decision,
 - ワークベンチの判定は端末ごとで、取り込むまでデータに入らない（サーバーに保存する仕組みは作っていない。人が CSV を渡して取り込む）。
 - 物理図 7 枚の確認は、このワークベンチにはまだ入れていない。
 - 「適切」と取り込んだ既存の結びつきは、アプリ上の見た目は変わらない（確定の印は記録だけ）。
+
+## 8. 解説の下書きの確認画面（review/drafts.html）
+
+AI が書いた解説の下書き（`drafts/solutions/V019-EXPL-<n>.json` の 50 問と、誤り確定の直し方 `V019-ERRATA.json` の 5 問）を、人が元の問題と並べて読み、採るかどうかを決めるための画面。**下書きも、別の AI の判定（`V019-EXPL-review*.json`）も AI のもので、人の確認ではない。** 画面でも「AI の判定（人の確認ではない）」と書いて別の枠に出す。
+
+開く：**手元だけ**。`python3 -m http.server` でリポジトリの直下を配信して `review/drafts.html` を開く。人の確認前の AI の下書きと答えの直しの案を含むので，配信版には入れない（`build_dist.py` が `review/drafts.*` を除き，`tests/data_tools_test.py` と `tests/e2e_drafts.mjs` が確かめる）。確認ワークベンチ（`review/index.html`）からはリンクしていない。アプリからもリンクしない・Service Worker は保存しない・`noindex`。商用版には `review/` ごと入らない。
+
+- データ：`python3 tools/make_draft_review_data.py` が `review/drafts.json` を作る（`--check` は古いかどうかだけ。`tests/run.mjs` に入っている）。下書き・判定・元の問題（`content/problems/`）を読むだけで、どれも書き換えない。
+- 1 問ごとに：元の問題文・公式の答え・今の解説（とテーマ・段階）／下書き（テーマの案・解説・見つかった問題・AI の検算・退けた指摘。ERRATA は置き換える箇所ごとの直し方）／答え・問題文の問題（`answerIssue`。赤い枠で目立たせる）／AI の判定。広い画面では元の問題と下書きを横に並べ、スマホでは縦に並べる。
+- 絞り込み：すべて・答え・問題文に問題あり・AI の判定が「直してから」・未判断。
+- 人の判断：**採用・直してから採用・採用しない・保留**とメモ。確認者が空・AI の名前（解法カードと同じ規則）では記録しない。判断はこの端末（localStorage の `spinoza.review.drafts.v1`）に置く。
+- **指紋（digest）**：判断した下書きの中身（解説・`answerIssue`・テーマの案。ERRATA は `fix`）の sha256 の先頭 12 文字。下書きが変わると前の判断は「下書きが変わった：判断をやり直す」になり、未判断に数える。元の問題の変更は指紋に入れていない。
+- CSV の列：`kind（draft）, problem_id, group, digest, decision（adopt|fix|reject|hold）, reviewer, date, note`（BOM つき UTF-8）。読み込むと別の端末の続きに戻せる。指紋の合わない行・AI の名前の行は入れず、入れなかった行の数（うち下書きが変わった行の数）を出す。
+- **この CSV を content/ に取り込む道具はまだ無い。** 下書きを content/ に反映するのは、人が CSV の判断を見て行う。
+- テスト：`tests/e2e_drafts.mjs`（全件の数式が描ける・幅 375 で横にはみ出さない・絞り込み・AI の名前を拒否・再読み込みで残る・CSV の往復・古い指紋の行を入れない・ダーク）。
