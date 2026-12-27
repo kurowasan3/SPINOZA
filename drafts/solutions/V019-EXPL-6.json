@@ -1,0 +1,189 @@
+{
+  "schema": "spinoza.solutionDrafts/1",
+  "group": "V019-EXPL-6",
+  "note": "AI の下書き。content には未適用。人の確認の後に反映",
+  "drafted": "2026-12-27",
+  "items": [
+    {
+      "id": "CM-01-133",
+      "issuesFound": [
+        {
+          "kind": "gap",
+          "where": "solutions[0] 冒頭",
+          "detail": "「B のねじり定数は $a^4$ に比例」を導出も根拠もなく使っている．円柱の断面のせん断ひずみ $r\\varphi/l$ からモーメント $\\pi Ga^4\\varphi/(2l)$ を導き，$C_B=16C$ を示した．使える条件（ひずみ $a\\varphi/l\\ll1$，$l\\gg a$）も明記した．"
+        },
+        {
+          "kind": "unclear_physics",
+          "where": "statement (3)",
+          "detail": "「並列」に（同じ両端に固定して）の配置が具体的でなく，解説も触れない．中実の 2 本を同じ軸上で並列にするには，A の上端と B の下端を固定し，つなぎ目の剛体（円板）を $\\theta$ 回す配置（ねじれ振り子の上下吊り）が最も素直で，両方が同じ角 $\\theta$ ねじれモーメントが足し合わされる．2 本を横に並べて両端の剛体板に付ける配置では，軸から離れた針金は曲げ・伸びも受けるので，軸からの距離が小さい（または各針金の端が自分の軸で回る）ときに限ることを書いた．問題文に配置を一言書き足すことを勧める（答えは変わらない）．"
+        },
+        {
+          "kind": "missing_check",
+          "where": "solutions[0] (1)(2)",
+          "detail": "つなぎ目の回転角が A のねじれ角に等しい理由（上端固定）や，$U_A+U_B$ が合成定数での $U$ に一致すること，極限（B が非常に硬いとつなぎ目は $\\theta$ 回る）の確認がない．補った．"
+        }
+      ],
+      "reviewerClaimsRejected": [
+        "label_fit「too_high」：解説の改訂の範囲外（難易度ラベルは人の判断）なので扱わない．"
+      ],
+      "answerIssue": null,
+      "themeProposal": null,
+      "checks": [
+        "SymPy：$M=\\int_0^a G\\frac{r\\varphi}{l}\\,r\\cdot2\\pi r\\,dr=\\frac{\\pi Ga^4\\varphi}{2l}$，$a\\to2a$ で比 16 を確認",
+        "SymPy：$C\\varphi_A=16C\\varphi_B$，$\\varphi_A+\\varphi_B=\\theta$ を解いて $\\varphi_A=\\frac{16}{17}\\theta$，$\\varphi_B=\\frac1{17}\\theta$；$U_A+U_B=\\frac{8}{17}C\\theta^2$，$U_A/U_B=16$，並列との比 $289/16$（公式の答えと一致）",
+        "手計算：$U_A=\\frac{128}{289}C\\theta^2$，$U_B=\\frac{8}{289}C\\theta^2$，和 $\\frac{136}{289}=\\frac{8}{17}$"
+      ],
+      "solution": "【方針】まず円柱の針金のねじり定数が半径の 4 乗に比例することを導き，B の定数を $16C$ と決める．直列ではどの断面にも同じモーメントがかかりねじれ角が足し合わされ，並列では同じ角だけねじれてモーメントが足し合わされる．ばねの直列・並列と同じ構造である．\n\n【前提】\n・針金は一様な等方弾性体の円柱で，ずれ弾性率 $G$ は A と B で等しい（同じ材料）．\n・ねじれは小さく，線形弾性の範囲：小さいパラメータは表面のせん断ひずみ $a\\varphi/l$ で，$\\ll1$ とする（例えば $a=0.5$ mm，$l=1$ m なら $\\varphi=1$ rad でも $5\\times10^{-4}$）．\n・$l\\gg a$ とし，端やつなぎ目の近く（長さ $\\sim a$ の範囲）で変形が一様でない効果は無視する．補正の大きさは $a/l$ 程度である．\n・ねじった状態で静止して保つ（運動エネルギーは無い）．\n・(3) の「並列」は，A の上端と B の下端を固定し，両者をつなぐ剛体の円板を角 $\\theta$ 回す配置と読む．A と B は同じ軸上にあり，どちらも一端が固定，他端が円板と一緒に $\\theta$ 回るので「同じ両端」に付いている．2 本を横に並べて上下の剛体板に付ける配置でも，軸からの距離が十分小さいか，各針金の端がそれ自身の軸のまわりに回るようにすれば同じ結果になる（そうでないと曲げ・伸びのエネルギーが加わる）．\n\n【導出】\nねじり定数：長さ $l$，半径 $a$ の円柱の一端を固定し他端を $\\varphi$ ねじる．中心から $r$ の円筒面では，母線が $r\\varphi/l$ だけ傾くので，せん断ひずみは $r\\varphi/l$，せん断応力は $\\tau=Gr\\varphi/l$ である．面積 $2\\pi r\\,dr$ の輪に働くモーメントは $\\tau\\cdot2\\pi r\\,dr\\cdot r$ なので\n\\[ M=\\int_0^a G\\frac{r\\varphi}{l}\\,2\\pi r^2\\,dr=\\frac{\\pi Ga^4}{2l}\\,\\varphi . \\]\nよってねじり定数は $\\dfrac{\\pi Ga^4}{2l}$ で，$a^4$ に比例する（外側ほど応力も腕も大きいので $r^3$ で効く）．A は $C=\\dfrac{\\pi Ga^4}{2l}$，B は半径 $2a$ なので $C_B=2^4C=16C$．\n\n(1) 上端が固定されているので，つなぎ目の回転角は A のねじれ角 $\\varphi_A$ に等しい．どの断面も静止しているので，A と B を通るモーメントは等しい（つなぎ目に働く上下のモーメントのつり合い）：\n\\[ C\\varphi_A=16C\\varphi_B,\\qquad \\varphi_A+\\varphi_B=\\theta . \\]\nよって $\\varphi_B=\\dfrac{\\theta}{17}$，\n\\[ \\boldsymbol{\\varphi_A=\\frac{16}{17}\\theta} . \\]\nこれがつなぎ目の回転角である．\n\n(2) 各部分のエネルギーは $\\frac12(\\text{定数})(\\text{ねじれ角})^2$ なので\n\\[ U_A=\\frac12C\\Bigl(\\frac{16}{17}\\theta\\Bigr)^2=\\frac{128}{289}C\\theta^2,\\qquad U_B=\\frac12\\cdot16C\\Bigl(\\frac{\\theta}{17}\\Bigr)^2=\\frac{8}{289}C\\theta^2 . \\]\n合計は\n\\[ \\boldsymbol{U=\\frac{136}{289}C\\theta^2=\\frac{8}{17}C\\theta^2},\\qquad \\boldsymbol{U_A:U_B=16:1} . \\]\n合成のねじり定数 $C_s$ は $\\dfrac1{C_s}=\\dfrac1C+\\dfrac1{16C}$ より $C_s=\\dfrac{16}{17}C$ で，$\\frac12C_s\\theta^2$ も同じ値になる．\n\n(3) 並列ではどちらも $\\theta$ ねじれ，円板を保つのに必要なモーメントは $C\\theta+16C\\theta$ である．\n\\[ \\boldsymbol{U=\\frac12(C+16C)\\theta^2=\\frac{17}{2}C\\theta^2},\\qquad \\frac{17/2}{8/17}=\\boldsymbol{\\frac{289}{16}\\approx18\\ \\text{倍}} . \\]\n\n【確認】\n・次元：$G$ は $\\mathrm{N/m^2}$ なので $Ga^4/l$ は $\\mathrm{N\\,m}$（モーメント/rad）で，ねじり定数の次元と合う．\n・極限：B が非常に硬い（$C_B\\to\\infty$）なら B はねじれず，つなぎ目は $\\theta$ 回り $U\\to\\frac12C\\theta^2$．式 $\\varphi_A=\\frac{C_B}{C+C_B}\\theta$ もこの極限で $\\theta$ になる．逆に A と B が同じ太さなら $\\varphi_A=\\theta/2$，$U_A=U_B$．\n・$U_A+U_B$ と $\\frac12C_s\\theta^2$ が一致し，計算が整合している．\n・並列のエネルギーは直列より必ず大きい：$\\frac{(C+C_B)^2}{CC_B}\\ge4$ で，等号は $C=C_B$ のとき．ここでは $\\frac{17^2}{16}\\approx18$．\n\n【解釈】ねじり定数が $a^4$ に効くのは，ずれが外側ほど大きく，その応力が大きな腕で効くからで，太さを 2 倍にすると 16 倍硬くなる．直列ではモーメントが共通なので，エネルギー $\\frac{M^2}{2C}$ は柔らかい A に集まり（16:1），全体の硬さはほぼ柔らかい方で決まる．並列では角が共通なので，エネルギー $\\frac12C\\theta^2$ は硬い B に集まる（$16/17$）．同じ $\\theta$ でも，柔らかい A が直列で「逃げ道」になるか，並列で B と一緒にねじられるかで，蓄えられるエネルギーが約 18 倍違う．",
+      "status": "ai-draft"
+    },
+    {
+      "id": "ME-01-415",
+      "issuesFound": [
+        {
+          "kind": "gap",
+          "where": "solutions[0] (2)",
+          "detail": "三角不等式の等号の場合（3 力が共線）と，解の個数（平面内では $\\boldsymbol F$ に関して鏡映の 2 つ，等号では 1 つ，空間では $\\boldsymbol F$ のまわりの回転で無数）の整理がない．$\\cos\\alpha,\\cos\\beta$ が $[-1,1]$ に入る条件が三角不等式と同値であることも示した．"
+        },
+        {
+          "kind": "unclear_physics",
+          "where": "solutions[0] (1)",
+          "detail": "$\\boldsymbol f_2\\perp\\boldsymbol f_1$ で最小になる意味（$\\boldsymbol f_1$ が $\\boldsymbol F$ の自分の向きへの射影をすべて担い，$\\boldsymbol f_2$ は残りの直交成分だけになる）と，$\\alpha\\to0$，$\\alpha\\to\\pi/2$ の極限の確認がない．また $0<\\alpha<\\pi/2$ の条件が何のためか（$\\alpha\\ge\\pi/2$ では $|\\boldsymbol f_1|=0$ が最小で分解にならない）も触れていない．$|\\boldsymbol f_2|^2$ を $|\\boldsymbol f_1|$ の 2 次式として最小化する代数的な導出も加えた．"
+        },
+        {
+          "kind": "gap",
+          "where": "solutions[0] (1)",
+          "detail": "$\\boldsymbol f_2$ の向き（$\\boldsymbol F$ に対して $\\boldsymbol f_1$ と反対側に角 $\\pi/2-\\alpha$）が明示されていない．"
+        }
+      ],
+      "reviewerClaimsRejected": [
+        "label_fit「too_high」：難易度ラベルは解説の改訂の範囲外なので扱わない．"
+      ],
+      "answerIssue": null,
+      "themeProposal": null,
+      "checks": [
+        "SymPy：$|\\boldsymbol f_2|^2=F^2+t^2-2Ft\\cos\\alpha$ を $t$ で微分して $t=F\\cos\\alpha$，最小値 $F\\sin\\alpha$（公式の答えと一致）",
+        "手計算：$\\cos\\alpha\\le1\\iff(F-f_1)^2\\le f_2^2$，$\\cos\\alpha\\ge-1\\iff(F+f_1)^2\\ge f_2^2$．$\\beta$ についても同様で，合わせて $|f_1-f_2|\\le F\\le f_1+f_2$",
+        "数値：$\\arccos0.8=36.87^\\circ$，$\\arccos0.6=53.13^\\circ$（公式の答えと一致），和は $90^\\circ$"
+      ],
+      "solution": "【方針】$\\boldsymbol F=\\boldsymbol f_1+\\boldsymbol f_2$ は，3 つのベクトルが三角形をつくることと同じである．(1) は $\\boldsymbol f_1$ の大きさだけが自由な 1 変数の最小化で，作図では点から直線への垂線になる．(2) は 3 辺が与えられた三角形の角を余弦定理で求める問題で，三角形が存在する条件が分解の可能性の条件になる．\n\n【前提】\n・力はベクトルとして足し合わされる．分解は数学的なもので，物理的には「2 方向の部材（糸・棒）で $\\boldsymbol F$ を支える」などの場面に対応する．\n・分力はすべて $\\boldsymbol F$ を含む平面内で考える（(2) の解の個数の議論で空間の場合にも触れる）．\n・(1) の「向きが指定」は，$\\boldsymbol f_1=t\\,\\boldsymbol e$（$\\boldsymbol e$ は指定された単位ベクトル，$t\\ge0$）の意味とする．\n\n【導出】\n(1) $\\boldsymbol e\\cdot\\boldsymbol F=F\\cos\\alpha$ なので\n\\[ |\\boldsymbol f_2|^2=|\\boldsymbol F-t\\boldsymbol e|^2=F^2-2Ft\\cos\\alpha+t^2=(t-F\\cos\\alpha)^2+F^2\\sin^2\\alpha . \\]\n$0<\\alpha<\\pi/2$ では $F\\cos\\alpha>0$ なので $t\\ge0$ の範囲で最小となり，\n\\[ \\boldsymbol{|\\boldsymbol f_1|=F\\cos\\alpha},\\qquad \\boldsymbol{|\\boldsymbol f_2|_{\\min}=F\\sin\\alpha} . \\]\nこのとき $\\boldsymbol f_2\\cdot\\boldsymbol e=F\\cos\\alpha-t=0$ なので $\\boldsymbol f_2\\perp\\boldsymbol f_1$．$\\boldsymbol f_2$ は $\\boldsymbol F$ に対して $\\boldsymbol f_1$ と反対側にあり，$\\boldsymbol F$ と角 $\\dfrac{\\pi}{2}-\\alpha$ をなす．作図では，$\\boldsymbol f_1$ の終点は $\\boldsymbol F$ の始点から角 $\\alpha$ の半直線上を動き，$|\\boldsymbol f_2|$ は $\\boldsymbol F$ の終点までの距離なので，垂線の足で最小になる．\n（$\\alpha\\ge\\pi/2$ なら最小は $t=0$，すなわち $\\boldsymbol f_1=\\boldsymbol 0$ となり，分解にならない．条件 $0<\\alpha<\\pi/2$ はこれを除くためである．）\n\n(2) 辺 $F,f_1,f_2$ の三角形で，$\\boldsymbol F$ と $\\boldsymbol f_1$ のなす角 $\\alpha$ は辺 $f_2$ の対角になる．余弦定理 $f_2^2=F^2+f_1^2-2Ff_1\\cos\\alpha$，$f_1^2=F^2+f_2^2-2Ff_2\\cos\\beta$ より\n\\[ \\boldsymbol{\\cos\\alpha=\\frac{F^2+f_1^2-f_2^2}{2Ff_1}},\\qquad \\boldsymbol{\\cos\\beta=\\frac{F^2+f_2^2-f_1^2}{2Ff_2}} . \\]\nこれらが実際の角を与えるには $-1\\le\\cos\\alpha\\le1$ などが必要である．$\\cos\\alpha\\le1$ は $(F-f_1)^2\\le f_2^2$，$\\cos\\alpha\\ge-1$ は $(F+f_1)^2\\ge f_2^2$ と同値で，$\\beta$ の条件と合わせると\n\\[ \\boldsymbol{|f_1-f_2|\\le F\\le f_1+f_2} \\]\n（三角不等式）．これが分解できる条件である．\n解の個数：\n・不等号が両方とも厳密に成り立つとき，三角形は平面内で $\\boldsymbol F$ のどちら側にも描けるので，鏡映の関係にある 2 つの分解がある．どちらでも $\\boldsymbol f_1,\\boldsymbol f_2$ は $\\boldsymbol F$ の両側にある．空間で考えると，この三角形を $\\boldsymbol F$ を軸に回したものすべてが解で，無数にある．\n・$F=f_1+f_2$ のときは $\\alpha=\\beta=0$：3 力が同じ向きに並び，分解はただ 1 つ．\n・$F=|f_1-f_2|$（$F>0$）のときは，例えば $f_1>f_2$ なら $\\alpha=0,\\ \\beta=\\pi$：$\\boldsymbol f_1$ が $\\boldsymbol F$ より大きく，$\\boldsymbol f_2$ が逆向きに差し引く．これも 1 つ．\nなお $f_1^2>F^2+f_2^2$ なら $\\beta>\\pi/2$ で，$\\boldsymbol f_2$ は $\\boldsymbol F$ と逆向きの成分をもつ．\n\n(3) $F=10$，$f_1=8$，$f_2=6$（N）は $|8-6|<10<8+6$ を満たす．\n\\[ \\cos\\alpha=\\frac{100+64-36}{160}=0.8,\\qquad \\cos\\beta=\\frac{100+36-64}{120}=0.6 \\]\nより $\\boldsymbol{\\alpha\\approx36.9^\\circ}$，$\\boldsymbol{\\beta\\approx53.1^\\circ}$（$\\boldsymbol F$ の両側；平面内では鏡映の解もある）．\n\n【確認】\n・(1) の極限：$\\alpha\\to0$ では $|\\boldsymbol f_1|\\to F$，$|\\boldsymbol f_2|\\to0$（$\\boldsymbol F$ の向きに分解すれば残りは要らない）．$\\alpha\\to\\pi/2$ では $|\\boldsymbol f_1|\\to0$，$|\\boldsymbol f_2|\\to F$．どちらも妥当．$|\\boldsymbol f_1|^2+|\\boldsymbol f_2|^2=F^2$（直角三角形）も成り立つ．\n・(3) は $6^2+8^2=10^2$ の直角三角形で，$\\alpha+\\beta=90^\\circ$，$\\boldsymbol f_1\\perp\\boldsymbol f_2$．$\\cos\\alpha=8/10$，$\\cos\\beta=6/10$ は直角三角形の辺の比と一致する．これは (1) で $\\alpha=36.9^\\circ$ と指定したときの最小分解（$f_1=10\\cos\\alpha=8$，$f_2=10\\sin\\alpha=6$）そのものでもある．\n・(2) の式で $f_1=f_2$ なら $\\cos\\alpha=\\cos\\beta=F/(2f_1)$，$\\alpha=\\beta$ で対称．\n\n【解釈】$\\boldsymbol F$ のうち $\\boldsymbol f_1$ の向きに沿う成分は $F\\cos\\alpha$ で，これを $\\boldsymbol f_1$ がすべて担ったとき $\\boldsymbol f_2$ は残りの直交成分 $F\\sin\\alpha$ だけで済む．$\\boldsymbol f_1$ を射影より大きくも小さくもすると，$\\boldsymbol f_2$ がその過不足まで担うことになり大きくなる．糸 2 本で重りを支えるとき，一方の向きを決めると，もう一方を直交させたときに張力が最小になるのはこのためである．大きさを 2 つ決めた場合は三角形が決まり，その存在条件（三角不等式）が分解できる条件，等号は 3 力が一直線に並ぶ極端な場合である．",
+      "status": "ai-draft"
+    },
+    {
+      "id": "GR-04-023",
+      "issuesFound": [
+        {
+          "kind": "gap",
+          "where": "solutions[0] (3)",
+          "detail": "「$x_+$ を入れて整理すると」で全増光率の式変形が省略されている．$x_\\pm=(\\theta_\\pm/\\theta_E)^2$ が $x_\\pm=\\frac{(\\sqrt{u^2+4}\\pm u)^2}{4}$ で，$x_++x_-=u^2+2$，$x_+-x_-=u\\sqrt{u^2+4}$ となることから $\\mu_{\\rm tot}=\\frac{x_++x_-}{x_+-x_-}$ を経て導いた．"
+        },
+        {
+          "kind": "missing_check",
+          "where": "solutions[0] (3)",
+          "detail": "$u\\to0$ での発散（$\\mu_{\\rm tot}\\approx1/u$，アインシュタイン・リング）と $u\\to\\infty$ で $1+2/u^4$ に近づく極限，$u=1$ で $3/\\sqrt5\\approx1.34$ の確認がない．加えた．"
+        },
+        {
+          "kind": "unclear_physics",
+          "where": "solutions[0] (2)",
+          "detail": "符号付き増光率の意味（負は像の反転＝パリティ）と，$\\mu_++\\mu_-=1$ が「主像は副像より常にちょうど元の明るさだけ明るい」ことを意味する点を説明していない．また $\\mu=\\frac{\\theta}{\\beta}\\frac{d\\theta}{d\\beta}$ が立体角の比であることも補った．"
+        },
+        {
+          "kind": "gap",
+          "where": "solutions[0] (1)",
+          "detail": "$\\theta_-<0$ の意味（レンズに対して光源と反対側の像）と，$|\\theta_+|>\\theta_E>|\\theta_-|$ の関係に触れていない．"
+        }
+      ],
+      "reviewerClaimsRejected": [
+        "label_fit「too_high」：難易度ラベルは解説の改訂の範囲外なので扱わない．"
+      ],
+      "answerIssue": null,
+      "themeProposal": null,
+      "checks": [
+        "SymPy：$\\theta_\\pm=\\frac{\\theta_E}{2}(u\\pm\\sqrt{u^2+4})$ で $\\mu(\\theta_+)+\\mu(\\theta_-)$ を簡約して 1，$\\mu(\\theta_+)-\\mu(\\theta_-)-\\frac{u^2+2}{u\\sqrt{u^2+4}}=0$ を確認",
+        "SymPy の級数：$u\\to0$ で $\\mu_{\\rm tot}=\\frac1u+\\frac{3u}{8}+\\cdots$，$u\\to\\infty$ で $1+\\frac{2}{u^4}-\\frac{8}{u^6}+\\cdots$",
+        "数値：$u=0.5$ で $\\mu_{\\rm tot}=2.1828$，$\\mu_+=1.5914$，$\\mu_-=-0.5914$（公式の答え 2.18 と一致）；$u=1$ で $1.3416$，$u=2$ で $1.0607$，$u=0.1$ で $10.04$"
+      ],
+      "solution": "【方針】レンズ方程式は $\\theta$ の 2 次方程式なので 2 つの像が得られる．増光率は「像の立体角／光源の立体角」で，軸対称なら動径方向と方位方向の伸びの積 $\\frac{\\theta}{\\beta}\\frac{d\\theta}{d\\beta}$ になる．$\\beta(\\theta)$ が陽に与えられているので，逆数 $\\frac{\\beta}{\\theta}\\frac{d\\beta}{d\\theta}$ を計算するのが近道である．全増光率は 2 像の $|\\mu|$ の和を $u$ で表す．\n\n【前提】\n・薄いレンズ・弱い場・小角の近似の下での点質量レンズで，レンズ方程式は与えられたものを使う（$\\theta_E$ は角度で $10^{-3}$ 秒角程度（銀河系内のマイクロレンズ）から秒角程度（銀河レンズ）なので小角近似は十分よい）．\n・光源は点光源とする．重力レンズは表面輝度を変えないので，明るさの比は立体角の比に等しい．\n・角度は符号付きで，光源の側を正にとる（$\\beta\\ge0$）．$\\theta<0$ の像はレンズをはさんで反対側に見える．\n・2 つの像は分離できない（マイクロレンズ）と考え，観測される明るさは 2 像の和とする．\n\n【導出】\n(1) $\\beta=\\theta-\\theta_E^2/\\theta$ に $\\theta$ を掛けて $\\theta^2-\\beta\\theta-\\theta_E^2=0$．\n\\[ \\boldsymbol{\\theta_\\pm=\\frac{\\beta\\pm\\sqrt{\\beta^2+4\\theta_E^2}}{2}}=\\frac{\\theta_E}{2}\\bigl(u\\pm\\sqrt{u^2+4}\\bigr) . \\]\n解と係数の関係から $\\theta_+\\theta_-=-\\theta_E^2$ なので，$\\theta_+>\\theta_E$（光源と同じ側，リングの外），$-\\theta_E<\\theta_-<0$（反対側，リングの内）．\n\n(2) 光源の微小な面要素 $\\beta\\,d\\beta\\,d\\phi$ は像の面要素 $\\theta\\,d\\theta\\,d\\phi$ に写る（軸対称なので方位角 $\\phi$ は共通）．面積の比が増光率で，\n\\[ \\mu=\\frac{\\theta\\,d\\theta}{\\beta\\,d\\beta}=\\left[\\frac{\\beta}{\\theta}\\frac{d\\beta}{d\\theta}\\right]^{-1} . \\]\nレンズ方程式から $\\dfrac{\\beta}{\\theta}=1-\\dfrac{\\theta_E^2}{\\theta^2}$，$\\dfrac{d\\beta}{d\\theta}=1+\\dfrac{\\theta_E^2}{\\theta^2}$ なので\n\\[ \\boldsymbol{\\mu_\\pm=\\left[1-\\Bigl(\\frac{\\theta_E}{\\theta_\\pm}\\Bigr)^4\\right]^{-1}} . \\]\n$x_\\pm\\equiv(\\theta_\\pm/\\theta_E)^2$ とおくと $\\mu_\\pm=\\dfrac{x_\\pm^2}{x_\\pm^2-1}$ で，$\\theta_+\\theta_-=-\\theta_E^2$ より $x_+x_-=1$．$x_-=1/x_+$ を入れると\n\\[ \\mu_-=\\frac{1/x_+^2}{1/x_+^2-1}=\\frac{1}{1-x_+^2},\\qquad \\mu_++\\mu_-=\\frac{x_+^2}{x_+^2-1}-\\frac{1}{x_+^2-1}=\\boldsymbol{1} . \\]\n$x_+>1$ なので $\\mu_+>1$，$\\mu_-<0$ である．\n\n(3) $\\mu_-<0$ なので $|\\mu_+|+|\\mu_-|=\\mu_+-\\mu_-$．(2) の式から\n\\[ \\mu_+-\\mu_-=\\frac{x_+^2+1}{x_+^2-1}=\\frac{x_++1/x_+}{x_+-1/x_+}=\\frac{x_++x_-}{x_+-x_-} . \\]\n$s\\equiv\\sqrt{u^2+4}$ とおくと $x_\\pm=\\dfrac{(s\\pm u)^2}{4}$（$x_-$ は $\\theta_-^2/\\theta_E^2=(u-s)^2/4$）なので\n\\[ x_++x_-=\\frac{(s+u)^2+(s-u)^2}{4}=\\frac{s^2+u^2}{2}=u^2+2,\\qquad x_+-x_-=\\frac{(s+u)^2-(s-u)^2}{4}=us . \\]\nよって\n\\[ \\boldsymbol{\\mu_{\\rm tot}=\\frac{u^2+2}{u\\sqrt{u^2+4}}} . \\]\n$u=0.5$ では $\\sqrt{4.25}=2.0616$ より $\\mu_{\\rm tot}=\\dfrac{2.25}{0.5\\times2.0616}\\approx\\boldsymbol{2.18}$．各像は $\\mu_\\pm=\\frac{1}{2}(\\pm\\mu_{\\rm tot}+1)$ から $\\mu_+\\approx1.591$，$\\mu_-\\approx-0.591$．\n\n【確認】\n・$u\\to0$（光源がレンズの真後ろ）：$\\mu_{\\rm tot}\\approx\\dfrac1u+\\dfrac{3u}{8}\\to\\infty$．2 像が半径 $\\theta_E$ のアインシュタイン・リングに広がり，点光源では増光率が発散する．実際には光源の大きさ（角半径 $\\rho$）で $\\sim1/\\rho$ 程度に抑えられる．\n・$u\\to\\infty$（遠く離れた光源）：$\\mu_{\\rm tot}=\\Bigl(1+\\dfrac{2}{u^2}\\Bigr)\\Bigl(1+\\dfrac4{u^2}\\Bigr)^{-1/2}=1+\\dfrac{2}{u^4}+\\cdots\\to1$．このとき $\\theta_+\\to\\beta$，$\\mu_+\\to1$，$\\theta_-\\to-\\theta_E^2/\\beta\\to0$，$\\mu_-\\approx-u^{-4}\\to0$ で，レンズが無い場合に戻る．\n・$u=1$（光源が $\\theta_E$ の位置）：$\\mu_{\\rm tot}=3/\\sqrt5\\approx1.34$．マイクロレンズ探索で「$\\theta_E$ 以内を通る」ことの目安に使われる値である．\n・$\\mu_{\\rm tot}$ は $u$ について単調に減り，常に 1 より大きい（$(u^2+2)^2-u^2(u^2+4)=4>0$）．点質量レンズは全体として必ず明るくする．\n・$u=0.5$ で $\\mu_++\\mu_-=1.591-0.591=1$ と数値でも整合する．\n\n【解釈】符号付きの $\\mu$ は写像のヤコビアンで，負の値は像が鏡映（パリティ反転）していることを表す．$\\theta_-$ の像は方位方向が $\\theta/\\beta<0$ で裏返り，向きが反転して写る．$\\mu_++\\mu_-=1$ は $\\mu_+=1+|\\mu_-|$，すなわち「主像は副像よりちょうど元の光源 1 個分だけ明るい」という点質量レンズ特有の恒等式である．観測では 2 像は分離できないので和 $\\mu_{\\rm tot}$ が見え，光源がレンズの背後を通り過ぎるとき，$u(t)$ の変化に伴って対称な増光曲線（最接近の $u$ が小さいほど高い山）が現れる．",
+      "status": "ai-draft"
+    },
+    {
+      "id": "NU-04-116",
+      "issuesFound": [
+        {
+          "kind": "gap",
+          "where": "solutions[0] (1) 末尾",
+          "detail": "与えられた $\\gamma$ が重心速度と重心系での C の速さの比 $v_G/v_C'$ に一致することを示していない．運動量・エネルギー保存から $v_G^2=\\frac{2m_AE_{\\rm rel}}{m_BM}$，$v_C'^2=\\frac{2m_D(E_{\\rm rel}+Q)}{m_CM}$ を出して比が与式になることを示し，速度の合成 $\\boldsymbol v_L=\\boldsymbol v_G+\\boldsymbol v_C'$ から $\\tan\\theta_L$ の式も導いた．"
+        },
+        {
+          "kind": "missing_check",
+          "where": "solutions[0] (2)",
+          "detail": "非相対論近似の妥当性に触れていない．小さいパラメータは入射陽子の $v/c\\approx0.05$（$(v/c)^2\\approx2\\times10^{-3}$）と $|Q|/Mc^2\\approx2\\times10^{-4}$ で，相対論的な閾値の式との差は $10^{-4}$ 程度．質量比を $1:3$ とした近似の誤差（$0.1\\%$ 程度）の方が大きいことも示した．"
+        },
+        {
+          "kind": "missing_check",
+          "where": "solutions[0] (3)",
+          "detail": "$E_{\\rm rel}+Q=0.061$ MeV は大きな数の差なので $Q$ の誤差に敏感である（$Q$ を $\\pm0.001$ MeV 変えると $\\theta_{\\max}$ が約 $\\mp0.7^\\circ$ 動く）ことに触れていない．"
+        },
+        {
+          "kind": "gap",
+          "where": "solutions[0] (1)",
+          "detail": "放出角の上限を幾何学的に（半径 $v_C'$ の速度円への接線として）説明していない．$\\gamma<1$ の場合との対比も補った．"
+        }
+      ],
+      "reviewerClaimsRejected": [],
+      "answerIssue": null,
+      "themeProposal": null,
+      "checks": [
+        "SymPy：$v_G=\\frac{m_Av_A}{M}$，$E_{\\rm rel}=\\frac12\\frac{m_Am_B}{M}v_A^2$，重心系の $m_Cv_C'=m_Dv_D'$，$\\frac12m_Cv_C'^2+\\frac12m_Dv_D'^2=E_{\\rm rel}+Q$ から $v_G^2/v_C'^2=\\frac{m_Am_C}{m_Bm_D}\\frac{E_{\\rm rel}}{E_{\\rm rel}+Q}$（$m_A+m_B=m_C+m_D$ のとき）を確認",
+        "数値：$E_{\\rm th}=\\frac43\\times0.764=1.0187$ MeV，上限 $\\frac43\\cdot\\frac98\\times0.764=1.146$ MeV；$E_{\\rm lab}=1.10$ で $E_{\\rm rel}=0.825$，$E_{\\rm rel}+Q=0.061$，$\\gamma=1.2259$，$\\theta_{\\max}=54.66^\\circ$（公式の答えと一致）",
+        "感度：$|Q|=0.763$ で $\\gamma=1.216,\\ \\theta_{\\max}=55.3^\\circ$；$|Q|=0.765$ で $\\gamma=1.236,\\ \\theta_{\\max}=54.0^\\circ$",
+        "非相対論の妥当性：$E=1.1$ MeV の陽子で $v/c=\\sqrt{2E/m_pc^2}\\approx0.048$．核の質量（p 938.272，${}^3$H 2808.921，n 939.565，${}^3$He 2808.391 MeV，概数）で相対論的な閾値 $|Q|\\frac{M_i+M_f}{2m_t}=1.01797$ MeV と非相対論 $|Q|\\frac{M_i}{m_t}=1.01787$ MeV の差は $10^{-4}$ MeV；質量比 1:3 の近似の値 1.0187 との差は約 0.1%（訂正：別の AI の判定により，質量比 1:3 の近似による閾値の差は，同じ $Q$ で比べると約 $0.0005$ MeV）",
+        "別の AI の判定（V019-EXPL-review-3.json）で指摘された 2 か所（誤差の見積もり）を直した"
+      ],
+      "solution": "【方針】重心系では，反応後の C は反応前のエネルギーと $Q$ だけで決まる一定の速さ $v_C'$ で，あらゆる向きに出る．実験室系の速度はこれに重心速度 $v_G$ を足したもの（ガリレイ変換）なので，$\\gamma=v_G/v_C'$ が 1 より大きいか小さいかで角度の関係が変わる．まず $\\gamma$ がこの比であることを示し，続いて $\\theta_L(\\theta_c)$ の最大値を調べる．\n\n【前提】\n・非相対論的な運動学：小さいパラメータは粒子の速さ $v/c$ と $|Q|/Mc^2$ である．$E_{\\rm lab}\\approx1.1$ MeV の陽子では $v/c=\\sqrt{2E/m_pc^2}\\approx0.05$（$(v/c)^2\\approx2\\times10^{-3}$），$|Q|/Mc^2\\approx0.76/3750\\approx2\\times10^{-4}$ で，十分小さい．\n・$m_A+m_B=m_C+m_D\\equiv M$ とする（質量の変化 $|Q|/c^2$ は $M$ の $2\\times10^{-4}$ 倍で無視）．\n・(2)(3) では質量比を $1:3:1:3$ と近似する．実際の核の質量比 $m_p/m_t\\approx0.334$ との差による誤差は，(2) の閾値・上限では 0.1% 程度である．(3) では $E_{\\rm rel}+Q$ が小さな差なので誤差が拡大され，実際の質量を使うと $\\gamma\\approx1.233$，$\\theta_{\\max}\\approx54.2^\\circ$ となる（$0.5^\\circ$ 程度のずれで，【確認】の感度の見積もりの範囲内）．\n・標的 B は静止，入射 A の速さを $v_A$ とする．\n\n【導出】\n準備（$\\gamma=v_G/v_C'$ と角度の式）：重心速度は $v_G=\\dfrac{m_Av_A}{M}$．相対運動のエネルギーは換算質量 $\\dfrac{m_Am_B}{M}$ を用いて $E_{\\rm rel}=\\dfrac12\\dfrac{m_Am_B}{M}v_A^2$ で，$E_{\\rm lab}=\\frac12m_Av_A^2$ と比べると問題文の $E_{\\rm rel}=\\frac{m_B}{M}E_{\\rm lab}$ になる．よって\n\\[ v_G^2=\\frac{m_A^2}{M^2}\\cdot\\frac{2ME_{\\rm rel}}{m_Am_B}=\\frac{2m_AE_{\\rm rel}}{m_BM} . \\]\n重心系では反応後の運動量の和が 0 なので $m_Cv_C'=m_Dv_D'$，エネルギー保存は $\\frac12m_Cv_C'^2+\\frac12m_Dv_D'^2=E_{\\rm rel}+Q$．$v_D'=\\frac{m_C}{m_D}v_C'$ を代入すると $\\frac12m_Cv_C'^2\\cdot\\frac{M}{m_D}=E_{\\rm rel}+Q$，\n\\[ v_C'^2=\\frac{2m_D(E_{\\rm rel}+Q)}{m_CM},\\qquad \\frac{v_G^2}{v_C'^2}=\\frac{m_Am_C}{m_Bm_D}\\,\\frac{E_{\\rm rel}}{E_{\\rm rel}+Q}=\\gamma^2 . \\]\nすなわち $\\gamma=v_G/v_C'$ である．実験室系の C の速度は $\\boldsymbol v_L=\\boldsymbol v_G+\\boldsymbol v_C'$ で，ビーム方向とそれに垂直な成分は $v_G+v_C'\\cos\\theta_c$，$v_C'\\sin\\theta_c$．比をとって\n\\[ \\tan\\theta_L=\\frac{\\sin\\theta_c}{\\gamma+\\cos\\theta_c} . \\]\n\n(1) $\\gamma>1$ なら $\\gamma+\\cos\\theta_c>0$ なので，$0<\\theta_c<\\pi$ で $\\tan\\theta_L>0$，すなわち $0<\\theta_L<\\pi/2$ で C は必ず前方に出る．微分すると\n\\[ \\frac{d}{d\\theta_c}\\frac{\\sin\\theta_c}{\\gamma+\\cos\\theta_c}=\\frac{1+\\gamma\\cos\\theta_c}{(\\gamma+\\cos\\theta_c)^2} \\]\nで，$\\cos\\theta_c=-1/\\gamma$ を境に正から負に変わる．$\\theta_c=0,\\pi$ で $\\theta_L=0$ なので，そこで最大となり，\n\\[ \\tan\\theta_{\\max}=\\frac{\\sqrt{1-1/\\gamma^2}}{\\gamma-1/\\gamma}=\\frac{1}{\\sqrt{\\gamma^2-1}}\\quad\\Longleftrightarrow\\quad \\boldsymbol{\\sin\\theta_{\\max}=\\frac1\\gamma} . \\]\n$\\theta_c\\in(0,\\arccos(-1/\\gamma))$ では $\\theta_L$ は $0$ から $\\theta_{\\max}$ へ単調に増え，$(\\arccos(-1/\\gamma),\\pi)$ では $\\theta_{\\max}$ から $0$ へ単調に減る．よって $0<\\theta_L<\\theta_{\\max}$ の各方向に $\\theta_c$ が 2 つずつ対応する．\n幾何学的には，$\\boldsymbol v_L$ の終点は，$\\boldsymbol v_G$ の終点を中心とする半径 $v_C'$ の円上にある．$v_G>v_C'$ なら原点はこの円の外にあり，原点から見た円の見込み角の半分が $\\theta_{\\max}$，その正弦は $v_C'/v_G=1/\\gamma$ である．原点からの 1 本の半直線は円と 2 点で交わり，近い方が重心系で後方に出た遅い C，遠い方が前方に出た速い C に当たる．（$\\gamma<1$ なら原点は円の内側にあり，$\\theta_L$ は $0$ から $\\pi$ まで 1 対 1 に対応する．）\n\n(2) 反応には重心系で終状態に正の運動エネルギーが必要で，閾値は $E_{\\rm rel}+Q=0$，すなわち $E_{\\rm rel}=|Q|$：\n\\[ \\boldsymbol{E_{\\rm th}=\\frac{M}{m_{\\rm B}}|Q|=\\frac43\\times0.764\\simeq1.019\\ \\mathrm{MeV}} . \\]\n標的の運動を含めた重心の運動エネルギー $\\frac{m_A}{M}E_{\\rm lab}$ は反応に使えないので，$|Q|$ より $1/3$ 多く要る．\n中性子（C）について $\\frac{m_Am_C}{m_Bm_D}=\\frac{1\\cdot1}{3\\cdot3}=\\frac19$ なので，$\\gamma>1$ は\n\\[ \\frac19E_{\\rm rel}>E_{\\rm rel}+Q=E_{\\rm rel}-|Q|\\quad\\Longleftrightarrow\\quad E_{\\rm rel}<\\frac98|Q|=0.8595\\ \\mathrm{MeV}, \\]\n$E_{\\rm lab}<\\frac43\\times0.8595=1.146$ MeV．閾値と合わせて\n\\[ \\boldsymbol{1.019\\ \\mathrm{MeV}<E_{\\rm lab}<1.146\\ \\mathrm{MeV}} . \\]\n\n(3) $E_{\\rm rel}=\\frac34\\times1.10=0.825$ MeV，$E_{\\rm rel}+Q=0.061$ MeV．\n\\[ \\gamma=\\left[\\frac19\\cdot\\frac{0.825}{0.061}\\right]^{1/2}\\simeq\\boldsymbol{1.226},\\qquad \\theta_{\\max}=\\arcsin\\frac1{1.226}\\simeq\\boldsymbol{54.7^\\circ} . \\]\n\n(4) 等質量の弾性散乱：$\\frac{m_Am_C}{m_Bm_D}=1$，$Q=0$ なので $\\gamma=1$，\n\\[ \\tan\\theta_L=\\frac{\\sin\\theta_c}{1+\\cos\\theta_c}=\\tan\\frac{\\theta_c}{2},\\qquad \\boldsymbol{\\theta_L=\\frac{\\theta_c}{2}}\\ (\\le\\pi/2) . \\]\n$m_B=m_D\\to\\infty$：$\\gamma^2\\propto\\frac{1}{m_Bm_D}\\to0$ なので $\\tan\\theta_L=\\tan\\theta_c$，$\\boldsymbol{\\theta_L=\\theta_c}$．重心が静止した重い標的に一致し，両系が同じになる．\n\n【確認】\n・閾値の極限：$E_{\\rm lab}\\to E_{\\rm th}+0$ で $E_{\\rm rel}+Q\\to0$，$v_C'\\to0$，$\\gamma\\to\\infty$，$\\theta_{\\max}\\to0$．生成物は重心と一緒にビーム方向へ進むだけになる．(2) の上限 $1.146$ MeV で $\\gamma=1$，$\\theta_{\\max}=90^\\circ$ となり，(1) の円錐が半空間に広がる．\n・(3) の値はこの範囲の中（$1.019<1.10<1.146$）にあり，$\\gamma>1$ と整合する．\n・非相対論近似の誤差：相対論的には閾値は $|Q|\\dfrac{M_i+M_f}{2m_B}$（$M_i,M_f$ は始状態・終状態の質量の和）で，核の質量を使うと非相対論の $|Q|\\frac{M_i}{m_B}$ との差は約 $10^{-4}$ MeV（相対差 $10^{-4}$）．質量比 $1:3$ の近似による差（約 $0.0005$ MeV）の方が大きいが，いずれも閾値の有効数字には影響しない．\n・感度：$E_{\\rm rel}+Q=0.061$ MeV は $0.825$ と $0.764$ の差なので $Q$ の誤差が拡大される．$|Q|$ を $0.763$ または $0.765$ MeV にすると $\\theta_{\\max}$ は $55.3^\\circ$ または $54.0^\\circ$ となり，$\\theta_{\\max}$ の値は $1^\\circ$ 程度の精度と見るべきである．\n・(4) の等質量の場合 $\\theta_L\\le90^\\circ$ は，静止した同じ質量の粒子に当てると後方には跳ね返らないというよく知られた結果に一致する．\n\n【解釈】$\\gamma$ は「重心がどれだけ速く運ぶか」と「反応で C がどれだけ速く飛び出すか」の比である．吸熱反応の閾値直上では，重心系で生成物に与えられるエネルギー $E_{\\rm rel}+Q$ がほとんど 0 なので，C は重心の運動に運ばれて必ず前方の細い円錐に入る．各方向に 2 つの速さの粒子が来るので，単色の中性子が欲しいときは角度だけでなくエネルギーも選ぶ必要がある．反応 ${}^3$H(p,n)${}^3$He はこの性質のため，閾値近傍で前方に集中した中性子源として使われる．",
+      "status": "ai-draft"
+    },
+    {
+      "id": "CM-07-014",
+      "issuesFound": [
+        {
+          "kind": "gap",
+          "where": "solutions[0] (1)",
+          "detail": "2 次方程式 $r^2+r-2F_1^2=0$ の負の根（$r<0$）の棄却と，割り算で落とした自明な解 $h_2=h_1$（跳水なし）の扱いが明示されていない．また「$h_2>h_1$ には $F_1>1$」は $\\sqrt{1+8F_1^2}>3$ から一行で示せるのに省略されている．補った．"
+        },
+        {
+          "kind": "gap",
+          "where": "solutions[0] (2)",
+          "detail": "「$q^2$ を入れて整理すると」で因数分解の途中が省略されている．$(h_2-h_1)\\bigl[\\frac{(h_1+h_2)^2}{4h_1h_2}-1\\bigr]$ を経る式変形を示した．"
+        },
+        {
+          "kind": "unclear_physics",
+          "where": "solutions[0] (2)(4)",
+          "detail": "水頭損失は静止した跳水（定常流）の量で，段波（実験室系では非定常）でどう解釈されるかに触れていない．段波とともに動く系で定常となり (2) がそのまま使えること，散逸率 $\\rho gc(h_2-h_1)^3/(4h_2)$ は実験室系でエネルギー収支（流入エネルギー流束−蓄積の増加）を直接計算しても同じ値になる（ガリレイ不変）ことを示した．"
+        },
+        {
+          "kind": "unstated_assumption",
+          "where": "statement / solutions[0]",
+          "detail": "静水圧分布・断面内で一様な流速・底面摩擦の無視（跳水の長さ程度の区間で）を明示していない．摩擦の大きさの目安も加えた．"
+        },
+        {
+          "kind": "missing_check",
+          "where": "solutions[0] (4)",
+          "detail": "$c$ の符号（負根の棄却）と，段波の後ろの水の速さ $c(1-h_1/h_2)$，段波が前方の線形波より速い（$c>\\sqrt{gh_1}$）ことの確認がない．"
+        }
+      ],
+      "reviewerClaimsRejected": [
+        "verdict「発展化」・label_fit：問題の設計変更は解説の改訂の範囲外なので扱わない．"
+      ],
+      "answerIssue": null,
+      "themeProposal": null,
+      "checks": [
+        "SymPy：$h_1-h_2+\\frac{q^2}{2g}\\bigl(\\frac1{h_1^2}-\\frac1{h_2^2}\\bigr)$ に $q^2=\\frac{gh_1h_2(h_1+h_2)}2$ を入れて因数分解し $\\frac{(h_2-h_1)^3}{4h_1h_2}$（公式の答えと一致）",
+        "SymPy：$r^2+r-2F_1^2=0$ の根 $\\frac{-1\\pm\\sqrt{1+8F_1^2}}2$．数値 $F_1=3$ で $r=3.772$，$F_2=0.4095$",
+        "SymPy：実験室系で段波（速さ $c$，後ろの流速 $w=c(1-h_1/h_2)$）の質量・運動量のジャンプ条件が恒等的に成り立ち，散逸率 $\\rho wh_2(\\frac{w^2}2+gh_2)-c(e_2-e_1)$ が段波の系での $\\rho gch_1\\cdot\\frac{(h_2-h_1)^3}{4h_1h_2}$ に一致することを確認",
+        "見積もり：底面摩擦 $\\tau_b\\approx\\rho C_fu_1^2$（$C_f=0.003$），跳水の長さ $6h_2$，$F_1=3$ で $\\tau_bL$ と $\\frac12\\rho gh_2^2$ の比は $0.086$（上流の速さで上から抑えた値）"
+      ],
+      "solution": "【方針】跳水の内部は乱れていて詳しく解けないが，十分前後の 2 断面の間で質量と運動量の収支をとれば $h_1,h_2,u_1,u_2$ の関係が決まる（気体の衝撃波のランキン・ユゴニオ条件と同じ考え方）．エネルギーは保存しないので，(2) はその損失を計算し，その符号から跳水の向きの制限を得る．(4) は段波とともに動く系に移れば (1) の静止した跳水と同じになる．\n\n【前提】\n・跳水から離れた 2 断面では流線が平行で，圧力は静水圧 $p=\\rho g(h-z)$，流速は断面内で一様とする（浅水近似：波長に当たる長さに比べて水深が小さい）．$M$ の第 2 項 $gh^2/2$ はこの静水圧の合力（を $\\rho$ で割ったもの）である．\n・底面と壁の摩擦は跳水の長さ（$h_2$ の数倍）の区間では無視する．目安として，摩擦係数 $C_f\\approx0.003$，跳水の長さ $6h_2$，$F_1=3$ で，底面摩擦力と静水圧の合力 $\\frac12\\rho gh_2^2$ の比は上流の速さで上から見積もっても 0.09 程度である．\n・水は非圧縮で，単位幅あたりで考える．$h_1,h_2>0$，$u_1>0$（上流から下流へ）．\n\n【導出】\n(1) 質量保存 $u_1h_1=u_2h_2=q$ より $u_2=q/h_2$．運動量保存 $q^2/h_1+gh_1^2/2=q^2/h_2+gh_2^2/2$ を整理すると\n\\[ q^2\\frac{h_2-h_1}{h_1h_2}=\\frac g2(h_2-h_1)(h_2+h_1) . \\]\n$h_2=h_1$ は跳水の無い自明な解で，$h_2\\ne h_1$ なら $h_2-h_1$ で割って\n\\[ q^2=\\frac{gh_1h_2(h_1+h_2)}{2} . \\]\n$q^2=u_1^2h_1^2=gh_1^3F_1^2$ と $r=h_2/h_1$ を入れると $2F_1^2=r(1+r)$，すなわち $r^2+r-2F_1^2=0$．根は $r=\\dfrac{-1\\pm\\sqrt{1+8F_1^2}}{2}$ で，負の符号の根は $r<0$（水深が負）なので捨てる：\n\\[ \\boldsymbol{\\frac{h_2}{h_1}=\\frac{\\sqrt{1+8F_1^2}-1}{2}} . \\]\n$r>1\\iff\\sqrt{1+8F_1^2}>3\\iff F_1>1$．跳水で水深が増えるには上流が射流であることが必要である．（$F_1<1$ でもこの式は $r<1$ の解を与えるが，次の (2) で不可能とわかる．）\n\n(2) $H=h+\\dfrac{q^2}{2gh^2}$ なので\n\\[ H_1-H_2=(h_1-h_2)+\\frac{q^2}{2g}\\cdot\\frac{h_2^2-h_1^2}{h_1^2h_2^2}=(h_1-h_2)+\\frac{(h_1+h_2)^2(h_2-h_1)}{4h_1h_2} \\]\n（$q^2$ を代入した）．$h_2-h_1$ でくくると\n\\[ H_1-H_2=(h_2-h_1)\\left[\\frac{(h_1+h_2)^2-4h_1h_2}{4h_1h_2}\\right],\\qquad \\boldsymbol{H_1-H_2=\\frac{(h_2-h_1)^3}{4h_1h_2}} . \\]\nエネルギーは外から供給されないので $H_1-H_2\\ge0$ が必要で，$h_2>h_1$（水深が増える向き）でだけ跳水は起こりうる．水深が減る「逆跳水」はエネルギーが増えることになり起こらない（気体の衝撃波で膨張衝撃波が無いのと同じエントロピー条件）．失われた力学的エネルギーは跳水の中の渦（ローラー）と乱流を通して最後は熱になる．\n\n(3) $u_2=u_1/r$ より $F_2^2=\\dfrac{u_2^2}{gh_2}=\\dfrac{u_1^2}{r^2\\cdot grh_1}=F_1^2r^{-3}$．(1) を代入して\n\\[ \\boldsymbol{F_2=F_1\\left(\\frac{2}{\\sqrt{1+8F_1^2}-1}\\right)^{3/2}} . \\]\n(1) の関係は上流と下流を入れ替えても同じ形（$2F_2^2=r'(1+r')$，$r'=h_1/h_2<1$）なので，$r'<1$ から $F_2<1$：射流から常流に移る．例えば $F_1=3$ で $r=3.77$，$F_2\\approx0.41$．\n\n(4) 静止した水深 $h_1$ の水に向かって段波が速さ $c$ で進むとする．段波とともに動く系では，前方の水は速さ $c$ で段波に流れ込み，段波は静止した跳水になる．流れは定常なので (1) が使え，$q=ch_1$ として\n\\[ c^2h_1^2=\\frac{gh_1h_2(h_1+h_2)}{2},\\qquad \\boldsymbol{c=\\sqrt{\\frac{gh_2(h_1+h_2)}{2h_1}}} \\]\n（$c$ は段波が浅い側へ進む速さとして正にとり，負根は向きを逆にとっただけで同じ解）．段波の後ろの水は，この系で $ch_1/h_2$ で流れ去るので，実験室系では段波と同じ向きに $w=c\\Bigl(1-\\dfrac{h_1}{h_2}\\Bigr)$ で動いている．\n\n段波でのエネルギー損失：段波の系では定常なので (2) がそのまま成り立ち，単位時間・単位幅あたりの散逸は（通過する水の重量流量 $\\rho gq$）$\\times$（水頭損失）\n\\[ D=\\rho g\\,ch_1\\cdot\\frac{(h_2-h_1)^3}{4h_1h_2}=\\frac{\\rho gc(h_2-h_1)^3}{4h_2} . \\]\n実験室系では流れは非定常で「水頭」は保存量の比較には使えないが，エネルギー収支を直接とれる．固定した区間に後ろから流れ込むエネルギー流束は $\\rho wh_2\\bigl(\\frac{w^2}{2}+gh_2\\bigr)$（運動エネルギーと圧力の仕事），区間内のエネルギー（単位長さあたり $e=\\frac12\\rho hu^2+\\frac12\\rho gh^2$）は段波の進行で $c(e_2-e_1)$ の割合で増える．差をとると上の $D$ と恒等的に一致する．散逸（熱の発生）は内部の量なので系によらず，系を変えたときに変わるエネルギー流束の項は質量と運動量の保存によって打ち消し合うからである．\n\n【確認】\n・弱い跳水の極限：$h_2=h_1(1+\\epsilon)$，$\\epsilon\\ll1$ とすると $F_1\\approx1+\\frac34\\epsilon$，損失 $\\approx\\frac{h_1\\epsilon^3}{4}$ は振幅の 3 乗で小さい（気体の弱い衝撃波のエントロピー増加が強さの 3 乗であるのと同じ）．$c\\to\\sqrt{gh_1}\\bigl(1+\\frac34\\epsilon\\bigr)$ で線形浅水波の速さに戻る．\n・強い跳水：$F_1\\gg1$ で $h_2/h_1\\approx\\sqrt2F_1$，$F_2\\approx2^{-3/4}F_1^{-1/2}\\to0$．\n・$c^2-gh_1=\\dfrac{g(h_2-h_1)(2h_1+h_2)}{2h_1}>0$：段波は前方の水の中の線形波より速く，前方の水は段波の到着を事前に知らない（衝撃波の条件）．後ろ側では $c-w=ch_1/h_2$ と $\\sqrt{gh_2}$ を比べて $F_2<1$ なので，後ろからの波は段波に追いつける．\n・次元：$(h_2-h_1)^3/(h_1h_2)$ は長さ，$c$ は $\\sqrt{gh}$ と同じ速さの次元．\n・数値例：$F_1=3$ では $h_2=3.77h_1$，損失 $\\frac{2.77^3}{4\\times3.77}h_1=1.41h_1$ で，上流の水頭 $H_1=h_1(1+F_1^2/2)=5.5h_1$ の約 26％ が失われる．\n\n【解釈】質量と運動量は跳水の中で何が起きても前後で一致しなければならないので，前後の状態はこの 2 つの保存だけで決まり，エネルギーは「余り」として出てくる．その余りが必ず散逸（正）でなければならないという条件が，水深が増える向き・射流から常流へという向きを選ぶ．段波はこの跳水を動く系から見たもので，前方の静かな水を押しのけて進む先端で，河口を遡る潮津波（ボア）がその例である．弱い段波（$F_1$ が 1 に近い）では先端は砕けず波状になり，失われる分の一部は後ろに続く波列が運び去る．",
+      "status": "ai-draft"
+    }
+  ]
+}
