@@ -1,0 +1,2841 @@
+{
+ "note": "層化標本 80 問の判定（AI のサブエージェント 4 体による。人の確認前。種 19，tools/audit_quality.py --sample 1）",
+ "items": [
+  {
+   "id": "AM-01-039",
+   "level": 2,
+   "tier": "標準",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 1,
+    "argument_length_rigor": 1,
+    "physical_insight": 2,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [
+    "C",
+    "G"
+   ],
+   "substitution_only": false,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "premise_mismatch",
+     "quote": "に等しい $(T_1-T_2)\\delta s$",
+     "why": "解答は正、解説はおもりへの仕事を−(T1−T2)δsとし符号が矛盾"
+    },
+    {
+     "kind": "gap",
+     "quote": "の仕事をして全体が打ち消しあう",
+     "why": "おもりへの仕事−ΔTδsと摩擦の−ΔTδsは相殺しない。相殺は糸の両端の+ΔTδsとの間"
+    },
+    {
+     "kind": "gap",
+     "quote": "おもりの静止から $T_i=m_ig$",
+     "why": "(2)で静止時の張力か滑り中の張力かが明示されていない"
+    }
+   ],
+   "correctness": "wrong: (2)の解答の仕事の符号が問いの定義（張力がおもりにする仕事）と逆。定義通りなら−(m1−m2)gδs。相殺の説明も対象系が混同",
+   "verdict": "改訂",
+   "verdict_reason": "(2)の符号と系の取り方の説明を直せば良い概念問題になる。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "AM-01-157",
+   "level": 4,
+   "tier": "院試難関",
+   "axes": {
+    "prereq": 2,
+    "strategy_discovery": 2,
+    "concept_links": 3,
+    "math": 2,
+    "argument_length_rigor": 2,
+    "physical_insight": 2,
+    "approx_bc_handling": 2,
+    "foresight": 1
+   },
+   "design": [
+    "B",
+    "E",
+    "I"
+   ],
+   "substitution_only": false,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "unjustified_approx",
+     "quote": "θ≃θ0 cos ω0t として",
+     "why": "成長する位相が選ばれる理由や位相固定、非線形離調による成長の限界が説明されない"
+    },
+    {
+     "kind": "gap",
+     "quote": "断熱不変量は J=E/ω",
+     "why": "断熱不変量の成立根拠と緩変化の定量条件が示されない"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "維持",
+   "verdict_reason": "拘束力の仕事・断熱不変量・パラメータ共鳴を接続する良問（方針は指示されるが多段で内容がある）。",
+   "label_fit": "match"
+  },
+  {
+   "id": "AM-05-017",
+   "level": 1,
+   "tier": "応用",
+   "axes": {
+    "prereq": 2,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 1,
+    "argument_length_rigor": 1,
+    "physical_insight": 2,
+    "approx_bc_handling": 2,
+    "foresight": 1
+   },
+   "design": [
+    "B",
+    "H",
+    "I"
+   ],
+   "substitution_only": false,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "自由度 $f$ の運動が断熱圧縮される理想気体では",
+     "why": "γ=1+2/f is quoted, not derived or linked to the single-particle argument."
+    },
+    {
+     "kind": "unjustified_approx",
+     "quote": "急な場合は押し込む間に衝突は起こらない",
+     "why": "Imposed by fiat; a particle in the swept region must be hit, so a condition on position/phase is unexplained."
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "維持",
+   "verdict_reason": "Links collisions, action invariant and gas exponent well, although every step is prescribed.",
+   "label_fit": "too_low"
+  },
+  {
+   "id": "AM-05-059",
+   "level": 3,
+   "tier": "応用",
+   "axes": {
+    "prereq": 2,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 2,
+    "argument_length_rigor": 2,
+    "physical_insight": 2,
+    "approx_bc_handling": 0,
+    "foresight": 1
+   },
+   "design": [
+    "I"
+   ],
+   "substitution_only": false,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "与えられた積分から",
+     "why": "要の径方向積分も整数行列変換も問題文で与えられ、縮退変換の選び方が説明されない"
+    },
+    {
+     "kind": "unclear_physics",
+     "quote": "J=M^{\\mathsf T}J'",
+     "why": "作用変数の変換則（母関数）を示さず使っている"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "発展化",
+   "verdict_reason": "計算は正しいが、ユニモジュラ変換を自分で構成させれば院試難関級になる。",
+   "label_fit": "match"
+  },
+  {
+   "id": "AS-02-065",
+   "level": 2,
+   "tier": "標準",
+   "axes": {
+    "prereq": 2,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 2,
+    "argument_length_rigor": 1,
+    "physical_insight": 2,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [
+    "B",
+    "H",
+    "I"
+   ],
+   "substitution_only": false,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "unclear_physics",
+     "quote": "テスト粒子群の運動にすぎず",
+     "why": "双曲面がなぜ一様膨張粒子の固有時一定面かの説明が短い"
+    },
+    {
+     "kind": "gap",
+     "quote": "$k=0$ では $\\dot a=0$",
+     "why": "問いは膨張解だがk=0の非膨張解を併記し整理が曖昧"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "発展化",
+   "verdict_reason": "座標変換を与えず自分で見つけさせれば発展級になる。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "AS-02-288",
+   "level": 3,
+   "tier": "標準",
+   "axes": {
+    "prereq": 2,
+    "strategy_discovery": 0,
+    "concept_links": 1,
+    "math": 1,
+    "argument_length_rigor": 1,
+    "physical_insight": 1,
+    "approx_bc_handling": 1,
+    "foresight": 0
+   },
+   "design": [
+    "D"
+   ],
+   "substitution_only": false,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "unjustified_approx",
+     "quote": "2 次の係数が鍵",
+     "why": "z=0.1で3次項を落とす影響（q0で約0.05）を見積もらずq0を断定"
+    },
+    {
+     "kind": "gap",
+     "quote": "これを反転して",
+     "why": "級数反転の手順が省略されている"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "発展化",
+   "verdict_reason": "教科書的展開なので、打切り誤差の評価やモデル判別を加えれば思考問題になる。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "AS-02-309",
+   "level": 4,
+   "tier": "応用",
+   "axes": {
+    "prereq": 2,
+    "strategy_discovery": 2,
+    "concept_links": 2,
+    "math": 2,
+    "argument_length_rigor": 2,
+    "physical_insight": 2,
+    "approx_bc_handling": 1,
+    "foresight": 0
+   },
+   "design": [
+    "B",
+    "I"
+   ],
+   "substitution_only": false,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "unclear_physics",
+     "quote": "負の δ の領域は，より大きなスケールで崩壊した領域に",
+     "why": "欠落するのは負の δ に限らず、閾値未満だが大スケールで超える点。因子2の原因の説明が不正確"
+    },
+    {
+     "kind": "gap",
+     "quote": "折り返すと…1対1に対応する",
+     "why": "初通過の強マルコフ性と対称性、途中で越えて下に戻る軌跡の扱いが簡略"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "改訂",
+   "verdict_reason": "良い題材だが cloud-in-cloud の物理的説明を正す必要がある。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "AS-04-020",
+   "level": 1,
+   "tier": "標準",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 0,
+    "concept_links": 0,
+    "math": 2,
+    "argument_length_rigor": 1,
+    "physical_insight": 0,
+    "approx_bc_handling": 0,
+    "foresight": 1
+   },
+   "design": [],
+   "substitution_only": true,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "単位ベクトル $(\\cos b\\sin(\\ell-33^\\circ),\\sin b)$",
+     "why": "This 2-vector is not a unit vector in general; the maximisation argument is muddled."
+    },
+    {
+     "kind": "unclear_physics",
+     "quote": "この変換が，ある軸のまわりの回転であることに注意し",
+     "why": "Rotation axis and angle are never identified or used in the solution."
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "改訂",
+   "verdict_reason": "Numbers check out, but part (3) should use the inverse rotation or a clean unit-vector argument.",
+   "label_fit": "match"
+  },
+  {
+   "id": "BP-02-044",
+   "level": 3,
+   "tier": "標準",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 0,
+    "concept_links": 2,
+    "math": 0,
+    "argument_length_rigor": 0,
+    "physical_insight": 1,
+    "approx_bc_handling": 1,
+    "foresight": 0
+   },
+   "design": [],
+   "substitution_only": true,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "境界条件から",
+     "why": "(2)の解説が丸ごと欠落し、(1)も式のみ"
+    },
+    {
+     "kind": "unclear_physics",
+     "quote": "わずかな受容体で十分に吸収できる",
+     "why": "1/s比例と面積比の対比や拡散の再訪という理由が説明されない"
+    },
+    {
+     "kind": "premise_mismatch",
+     "quote": "受容体が N 個あるときは",
+     "why": "κの対応式は受容体の非干渉・一様分布が前提だが根拠も条件も示されない"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "発展化",
+   "verdict_reason": "κを与えず円板の吸収と抵抗の直列から導かせるべきで、現状は代入のみ。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "BP-04-031",
+   "level": 2,
+   "tier": "標準",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 2,
+    "argument_length_rigor": 1,
+    "physical_insight": 1,
+    "approx_bc_handling": 2,
+    "foresight": 1
+   },
+   "design": [
+    "E",
+    "H",
+    "I"
+   ],
+   "substitution_only": false,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "unclear_physics",
+     "quote": "指数積分法（厳密な減衰因子",
+     "why": "格子時刻で判定するままでは指数積分でも間隔6.5 msは改善しないことが解答で不明瞭"
+    },
+    {
+     "kind": "gap",
+     "quote": "誤差をほぼ0にできる",
+     "why": "誤差のΔt依存の次数評価がない"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "発展化",
+   "verdict_reason": "誤差の次数解析やΔt依存の考察を加えれば応用以上になる。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "BP-05-002",
+   "level": 0,
+   "tier": "基礎",
+   "axes": {
+    "prereq": 0,
+    "strategy_discovery": 0,
+    "concept_links": 0,
+    "math": 1,
+    "argument_length_rigor": 0,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [],
+   "substitution_only": true,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "missing_check",
+     "quote": "モル濃度 $c$ は，この細胞あたり平均何個",
+     "why": "Unit consistency of c and V (mol/L vs m^3) is not mentioned in the formula step."
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "維持",
+   "verdict_reason": "Clean introductory problem with a meaningful numerical interpretation.",
+   "label_fit": "match"
+  },
+  {
+   "id": "BP-05-069",
+   "level": 4,
+   "tier": "院試難関",
+   "axes": {
+    "prereq": 2,
+    "strategy_discovery": 2,
+    "concept_links": 2,
+    "math": 3,
+    "argument_length_rigor": 2,
+    "physical_insight": 2,
+    "approx_bc_handling": 2,
+    "foresight": 0
+   },
+   "design": [
+    "B",
+    "E",
+    "I"
+   ],
+   "substitution_only": false,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "分散は分布から数値計算して V≈4.99",
+     "why": "分散の計算式や手順がなく、ファノ1/2の解析的理由も示されない"
+    },
+    {
+     "kind": "gap",
+     "quote": "詳細つり合い kP_{n-1}=g_nP_n",
+     "why": "1ステップ過程の定常で流れがゼロになる根拠が省略"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "維持",
+   "verdict_reason": "モーメント非閉包から厳密解・数値比較まで一貫した良問（数値を再現確認した）。",
+   "label_fit": "match"
+  },
+  {
+   "id": "CM-01-133",
+   "level": 2,
+   "tier": "標準",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 1,
+    "concept_links": 1,
+    "math": 1,
+    "argument_length_rigor": 1,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [
+    "H"
+   ],
+   "substitution_only": true,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "B のねじり定数は $a^4$ に比例",
+     "why": "a^4則を導出も引用根拠も示さず使う"
+    },
+    {
+     "kind": "unclear_physics",
+     "quote": "並列」に（同じ両端に固定して）",
+     "why": "同軸の2本を並列にする配置の実現方法が不明（解説も触れない）"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "改訂",
+   "verdict_reason": "a^4則の導出と並列配置の明確化があれば良い標準問題。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "CM-04-083",
+   "level": 1,
+   "tier": "標準",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 0,
+    "concept_links": 1,
+    "math": 1,
+    "argument_length_rigor": 1,
+    "physical_insight": 1,
+    "approx_bc_handling": 1,
+    "foresight": 0
+   },
+   "design": [],
+   "substitution_only": true,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "conclusion_only",
+     "quote": "(2) 体積保存：放物面の平均高さは中心と縁の中間．",
+     "why": "This single line is the whole solution; (1) and (3) have no derivation at all."
+    },
+    {
+     "kind": "gap",
+     "quote": "放物面の平均高さは中心と縁の中間",
+     "why": "Average-height property is asserted; z0 = h0 - ω²R²/4g is never derived."
+    },
+    {
+     "kind": "premise_mismatch",
+     "quote": "半径 $R$ の円筒容器に深さ $h_0$",
+     "why": "No assumption that the container is tall enough to avoid spilling (rim reaches 2h0)."
+    },
+    {
+     "kind": "premise_mismatch",
+     "quote": "底が見える角速度 378 rpm",
+     "why": "The theme/topic fields expose the final answer of part (3)."
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "改訂",
+   "verdict_reason": "Solution is essentially absent and the title leaks the answer (39.6 rad/s itself is correct).",
+   "label_fit": "match"
+  },
+  {
+   "id": "CM-04-198",
+   "level": 3,
+   "tier": "応用",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 1,
+    "argument_length_rigor": 1,
+    "physical_insight": 2,
+    "approx_bc_handling": 2,
+    "foresight": 1
+   },
+   "design": [
+    "D",
+    "I"
+   ],
+   "substitution_only": false,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "unjustified_approx",
+     "quote": "浅瀬での振幅が 5 m",
+     "why": "水深10mで振幅5mは非線形・砕波域で線形のグリーンの法則が破綻"
+    },
+    {
+     "kind": "premise_mismatch",
+     "quote": "比較的小さな天体でも遠方に危険な津波",
+     "why": "直径70m程度の衝突体が波長50kmの波を作るのは非物理的で、実際は分散と減衰が強い"
+    }
+   ],
+   "correctness": "suspect: 数値計算は正しいが、直径約70mの衝突体で波長50km・無分散という前提と危険性の結論が物理的に疑わしい",
+   "verdict": "改訂",
+   "verdict_reason": "妥当な波源スケールと分散・砕波の限界を扱わないと誤った物理像を与える。",
+   "label_fit": "match"
+  },
+  {
+   "id": "CM-07-014",
+   "level": 4,
+   "tier": "標準",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 1,
+    "concept_links": 1,
+    "math": 1,
+    "argument_length_rigor": 2,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [
+    "B",
+    "C"
+   ],
+   "substitution_only": false,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "unclear_physics",
+     "quote": "失われたエネルギーは跳水の中の乱流で熱になる",
+     "why": "水頭損失が段波系（非定常系）でどう解釈されるかは触れない"
+    },
+    {
+     "kind": "gap",
+     "quote": "h2>h1 には F1>1（射流）が必要",
+     "why": "得た式からの一言のみ。負根の棄却も明示されない"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "発展化",
+   "verdict_reason": "保存量が与えられた教科書標準題。どの量が保存するかを判断させると難度が上がる。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "EM-02-015",
+   "level": 4,
+   "tier": "応用",
+   "axes": {
+    "prereq": 2,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 1,
+    "argument_length_rigor": 1,
+    "physical_insight": 2,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [
+    "H"
+   ],
+   "substitution_only": false,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "役割を入れ替えれば",
+     "why": "(2)の状態IIの電位を明示しない"
+    },
+    {
+     "kind": "unclear_physics",
+     "quote": "近い方の板により多く誘導される",
+     "why": "内外球殻の結果の極限（r→a, b→∞）の解釈や確認がない"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "発展化",
+   "verdict_reason": "定理と補助状態IIが与えられ難所が消えている。補助問題を自分で選ばせるべき。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "EM-02-622",
+   "level": 2,
+   "tier": "応用",
+   "axes": {
+    "prereq": 2,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 2,
+    "argument_length_rigor": 1,
+    "physical_insight": 2,
+    "approx_bc_handling": 1,
+    "foresight": 1
+   },
+   "design": [
+    "B",
+    "I"
+   ],
+   "substitution_only": false,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "premise_mismatch",
+     "quote": "真空中の電荷のない領域なら",
+     "why": "(1)は任意のρを問うのに電荷なし条件の但し書きが混ざり曖昧"
+    },
+    {
+     "kind": "gap",
+     "quote": "相互作用エネルギーの半分",
+     "why": "1/2の根拠が括弧書きの一文のみで仕事積分による導出がない"
+    },
+    {
+     "kind": "gap",
+     "quote": "鏡映の繰り返しで",
+     "why": "鏡像配置が両導体面でV=0を満たすことを確認しない"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "改訂",
+   "verdict_reason": "(1)と(2)(3)が無関係で、分割して鏡像解の正当化を加えるべき。",
+   "label_fit": "match"
+  },
+  {
+   "id": "EM-04-031",
+   "level": 1,
+   "tier": "標準",
+   "axes": {
+    "prereq": 2,
+    "strategy_discovery": 0,
+    "concept_links": 1,
+    "math": 2,
+    "argument_length_rigor": 1,
+    "physical_insight": 1,
+    "approx_bc_handling": 1,
+    "foresight": 0
+   },
+   "design": [],
+   "substitution_only": false,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "外巻線の鎖交磁束も同じ磁束で",
+     "why": "Flux-linkage step N·Φ/I and Ampere's law are compressed."
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "維持",
+   "verdict_reason": "Good leakage-flux problem with informative special cases and limit.",
+   "label_fit": "match"
+  },
+  {
+   "id": "EM-07-237",
+   "level": 3,
+   "tier": "応用",
+   "axes": {
+    "prereq": 2,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 1,
+    "argument_length_rigor": 2,
+    "physical_insight": 2,
+    "approx_bc_handling": 1,
+    "foresight": 1
+   },
+   "design": [
+    "H",
+    "I"
+   ],
+   "substitution_only": false,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "unjustified_approx",
+     "quote": "E がゆっくり変わるとき",
+     "why": "緩変化条件(変化の時間スケール≫1/Ω)を定量化せず、(2)の旋回成分の意味も論じない"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "維持",
+   "verdict_reason": "エネルギー論・厳密解・誘電率を結ぶ良い構成で計算も正しい。",
+   "label_fit": "match"
+  },
+  {
+   "id": "EX-01-005",
+   "level": 4,
+   "tier": "標準",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 1,
+    "concept_links": 1,
+    "math": 1,
+    "argument_length_rigor": 1,
+    "physical_insight": 1,
+    "approx_bc_handling": 1,
+    "foresight": 0
+   },
+   "design": [
+    "E"
+   ],
+   "substitution_only": false,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "量子化誤差は各読みでほぼ独立な一様分布とみなせる",
+     "why": "ディザで平均の偏りが消える（不偏になる）理由が示されず、ばらつきのみ"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "維持",
+   "verdict_reason": "実験の基礎として良いが、公式適用と一言説明の水準。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "EX-05-003",
+   "level": 2,
+   "tier": "基礎",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 0,
+    "concept_links": 0,
+    "math": 1,
+    "argument_length_rigor": 0,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [],
+   "substitution_only": true,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "標本列を与える",
+     "why": "折り返しで位相が反転する場合を含め、同一になる理由の式がない"
+    },
+    {
+     "kind": "conclusion_only",
+     "quote": "これより高い周波数は標本値だけからは区別できない",
+     "why": "ナイキスト周波数の根拠が示されない"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "発展化",
+   "verdict_reason": "定義と代入のみで、観測周波数からの逆推定やフィルタ設計を問うと価値が上がる。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "EX-05-025",
+   "level": 1,
+   "tier": "標準",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 0,
+    "concept_links": 1,
+    "math": 1,
+    "argument_length_rigor": 1,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [
+    "D"
+   ],
+   "substitution_only": true,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "チェレンコフ光が出る条件は $\\beta>1/n$",
+     "why": "Condition is quoted without the phase-velocity reason."
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "維持",
+   "verdict_reason": "Natural detector-design question with correct numbers, though algebraically light.",
+   "label_fit": "match"
+  },
+  {
+   "id": "EX-05-066",
+   "level": 3,
+   "tier": "応用",
+   "axes": {
+    "prereq": 2,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 1,
+    "argument_length_rigor": 1,
+    "physical_insight": 1,
+    "approx_bc_handling": 1,
+    "foresight": 1
+   },
+   "design": [
+    "I"
+   ],
+   "substitution_only": false,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "unjustified_approx",
+     "quote": "静止した自由電子",
+     "why": "束縛エネルギーに比べWが十分大きい条件が解説で確認されない"
+    },
+    {
+     "kind": "gap",
+     "quote": "換算質量 ≈ m のラザフォード断面積",
+     "why": "断面積公式は引用のみで、量子補正の適用範囲に触れない"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "維持",
+   "verdict_reason": "導出と数値例（約8個/µm、平均約1.6keV）が正しく、流れも自然。",
+   "label_fit": "match"
+  },
+  {
+   "id": "GR-02-052",
+   "level": 3,
+   "tier": "応用",
+   "axes": {
+    "prereq": 2,
+    "strategy_discovery": 1,
+    "concept_links": 1,
+    "math": 1,
+    "argument_length_rigor": 2,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 1
+   },
+   "design": [
+    "G"
+   ],
+   "substitution_only": false,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "第1Bianchi恒等式",
+     "why": "Bianchi恒等式の独立な条件が完全反対称部分のみである理由がない"
+    },
+    {
+     "kind": "gap",
+     "quote": "両者が一致するので",
+     "why": "成分数の一致だけではRicciがRiemannを決定する根拠にならない"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "発展化",
+   "verdict_reason": "3次元の分解公式を与えずに導かせれば、核心の論証が解答者に残る。",
+   "label_fit": "match"
+  },
+  {
+   "id": "GR-02-105",
+   "level": 4,
+   "tier": "応用",
+   "axes": {
+    "prereq": 3,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 3,
+    "argument_length_rigor": 2,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [
+    "H"
+   ],
+   "substitution_only": false,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "4 次元で）ねじれ T^a が 0 であることと同値",
+     "why": "D(E∧E)=0 から T=0 を導く要の段階が主張のみ"
+    },
+    {
+     "kind": "gap",
+     "quote": "ω の変分は λ=0 の場合と同じ方程式",
+     "why": "ω の変分計算（部分積分、境界項）が省かれている"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "改訂",
+   "verdict_reason": "恒等式が与えられ代入中心。核心のねじれなし条件を証明させる・示すべき。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "GR-04-016",
+   "level": 1,
+   "tier": "基礎",
+   "axes": {
+    "prereq": 2,
+    "strategy_discovery": 0,
+    "concept_links": 0,
+    "math": 1,
+    "argument_length_rigor": 0,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [],
+   "substitution_only": true,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "固有距離 $\\sqrt{(1+h_{xx})}\\Delta x",
+     "why": "Only x is shown; y, diagonal points and why the figure is an ellipse are omitted."
+    },
+    {
+     "kind": "premise_mismatch",
+     "quote": "$z$ 方向に進む $+$ 偏光の重力波",
+     "why": "Solution uses h≪1 (and fixed TT coordinates) which the statement never states."
+    },
+    {
+     "kind": "unclear_physics",
+     "quote": "輪は「$+$」の向きに楕円になり交互に入れかわる",
+     "why": "Why proper rather than coordinate distance changes is not explained."
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "改訂",
+   "verdict_reason": "Too thin for the topic; needs the free-particle TT argument and the ellipse derivation.",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "GR-04-023",
+   "level": 2,
+   "tier": "標準",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 1,
+    "concept_links": 1,
+    "math": 2,
+    "argument_length_rigor": 1,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [
+    "I"
+   ],
+   "substitution_only": false,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "を入れて整理すると",
+     "why": "全増光率の式変形が省略されている"
+    },
+    {
+     "kind": "missing_check",
+     "quote": "$u=0.5$：",
+     "why": "u→0の発散やu→∞で1になる極限を確認しない"
+    },
+    {
+     "kind": "unclear_physics",
+     "quote": "よって $\\mu_++\\mu_-=1$",
+     "why": "符号付き和が1となる意味を説明しない"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "発展化",
+   "verdict_reason": "レンズ方程式の導出や増光曲線からの逆推定を加えると発展になる。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "ME-01-415",
+   "level": 2,
+   "tier": "基礎",
+   "axes": {
+    "prereq": 0,
+    "strategy_discovery": 1,
+    "concept_links": 0,
+    "math": 1,
+    "argument_length_rigor": 1,
+    "physical_insight": 0,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [],
+   "substitution_only": true,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "（鏡映した解もある）",
+     "why": "三角不等式の等号（共線）の場合と解の個数の整理がない"
+    },
+    {
+     "kind": "unclear_physics",
+     "quote": "そのとき $\\boldsymbol f_1,\\boldsymbol f_2$",
+     "why": "直角分解が最小になる意味や極限の確認が乏しい（(1)のα→0など）"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "改訂",
+   "verdict_reason": "高校程度の余弦定理の作図で、基礎に下げるか条件設定を深める必要がある。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "ME-02-031",
+   "level": 1,
+   "tier": "標準",
+   "axes": {
+    "prereq": 0,
+    "strategy_discovery": 0,
+    "concept_links": 2,
+    "math": 1,
+    "argument_length_rigor": 1,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 1
+   },
+   "design": [
+    "C",
+    "H"
+   ],
+   "substitution_only": false,
+   "guided_away": false,
+   "issues": [],
+   "correctness": "ok",
+   "verdict": "維持",
+   "verdict_reason": "Complete, correct solution with a geometric interpretation of path dependence.",
+   "label_fit": "match"
+  },
+  {
+   "id": "ME-05-014",
+   "level": 4,
+   "tier": "応用",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 2,
+    "concept_links": 1,
+    "math": 2,
+    "argument_length_rigor": 2,
+    "physical_insight": 1,
+    "approx_bc_handling": 1,
+    "foresight": 0
+   },
+   "design": [
+    "B",
+    "I"
+   ],
+   "substitution_only": false,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "エネルギー保存…と回転の運動方程式から",
+     "why": "支点が静止する条件の確認がなく既定のものとして使用"
+    },
+    {
+     "kind": "conclusion_only",
+     "quote": "逆向きの摩擦が足りなくなった所で前向きに滑る",
+     "why": "|F|/N の挙動を示さず結論のみ"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "維持",
+   "verdict_reason": "典型だが滑り条件の非単調性まで問う良い演習。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "ME-05-363",
+   "level": 3,
+   "tier": "応用",
+   "axes": {
+    "prereq": 0,
+    "strategy_discovery": 2,
+    "concept_links": 2,
+    "math": 1,
+    "argument_length_rigor": 2,
+    "physical_insight": 2,
+    "approx_bc_handling": 2,
+    "foresight": 1
+   },
+   "design": [
+    "A",
+    "I"
+   ],
+   "substitution_only": false,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "missing_check",
+     "quote": "三角形の成立条件",
+     "why": "ひも長d1−a≥0を確認せず、L<2aで条件が誤る"
+    }
+   ],
+   "correctness": "wrong: (3)はd1≥a（m1/m2≤(L+a)/a）が抜け、L<2aではこちらが厳しい。例 L=a, m1/m2=3は許容とされるがd1=0.75a<a",
+   "verdict": "改訂",
+   "verdict_reason": "良い問題だが(3)の存在条件を min((L+4a)/L,(L+a)/a) に直す必要がある。",
+   "label_fit": "match"
+  },
+  {
+   "id": "NU-01-059",
+   "level": 3,
+   "tier": "応用",
+   "axes": {
+    "prereq": 2,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 2,
+    "argument_length_rigor": 2,
+    "physical_insight": 2,
+    "approx_bc_handling": 1,
+    "foresight": 1
+   },
+   "design": [
+    "D",
+    "I"
+   ],
+   "substitution_only": false,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "無限遠の表面項は V,∇V→0 で消える",
+     "why": "Coulombの1/rの尾では不十分で、遮蔽因子などの収束処理が必要"
+    },
+    {
+     "kind": "premise_mismatch",
+     "quote": "電荷 Zq が規格化分布",
+     "why": "(3)の全電荷0の中性子はZ倍の枠組み(F(0)=1)に合わず接続説明がない"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "維持",
+   "verdict_reason": "散乱と電荷分布の逆推定がつながる良問で、結果は正しい。",
+   "label_fit": "match"
+  },
+  {
+   "id": "NU-01-072",
+   "level": 4,
+   "tier": "院試難関",
+   "axes": {
+    "prereq": 3,
+    "strategy_discovery": 2,
+    "concept_links": 2,
+    "math": 3,
+    "argument_length_rigor": 2,
+    "physical_insight": 2,
+    "approx_bc_handling": 2,
+    "foresight": 0
+   },
+   "design": [
+    "G",
+    "I"
+   ],
+   "substitution_only": false,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "premise_mismatch",
+     "quote": "n ループの対抗項 δnC0 を求めよ",
+     "why": "対抗項やループ次数、PDSの定義が問題文にない"
+    },
+    {
+     "kind": "gap",
+     "quote": "同様の相殺は全次数で起きる",
+     "why": "全次数の相殺は主張のみ（厳密性は μ dC_B/dμ=0 による）"
+    },
+    {
+     "kind": "unclear_physics",
+     "quote": "C2n∼4π/(MΛ^n μ^{n+1}) と整合する",
+     "why": "計数則の意味や妥当領域、結果の物理的解釈が薄い"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "維持",
+   "verdict_reason": "専門的で多段。定義を少し補えば十分（数値は確認済み）。",
+   "label_fit": "match"
+  },
+  {
+   "id": "NU-03-036",
+   "level": 1,
+   "tier": "標準",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 0,
+    "concept_links": 1,
+    "math": 1,
+    "argument_length_rigor": 1,
+    "physical_insight": 1,
+    "approx_bc_handling": 1,
+    "foresight": 0
+   },
+   "design": [],
+   "substitution_only": true,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "premise_mismatch",
+     "quote": "質量超過 $\\Delta=M-A$",
+     "why": "Listed values appear to differ from evaluated masses (e.g. 229Th about 31762, not 31652)."
+    },
+    {
+     "kind": "gap",
+     "quote": "崩壊は $\\alpha$ 崩壊のみで起こる",
+     "why": "Only β stability was shown; other decay modes are not addressed."
+    }
+   ],
+   "correctness": "suspect: arithmetic matches the given data, but from memory (not looked up) AME values are 225Ra 23612, 229Ac 32956, 229Th 31762, 229Pa 32096, giving Q_alpha 5.17, Q_beta 1.10, Q_EC 0.31 MeV instead of 5.14, 1.07, 0.345; verify against a mass table",
+   "verdict": "改訂",
+   "verdict_reason": "Nuclear data presented as real should be checked against an evaluated mass table.",
+   "label_fit": "match"
+  },
+  {
+   "id": "NU-04-116",
+   "level": 2,
+   "tier": "応用",
+   "axes": {
+    "prereq": 2,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 2,
+    "argument_length_rigor": 1,
+    "physical_insight": 2,
+    "approx_bc_handling": 1,
+    "foresight": 1
+   },
+   "design": [
+    "E",
+    "H",
+    "I"
+   ],
+   "substitution_only": false,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "重心の速度 $v_G$ が重心系での",
+     "why": "与式γがv_G/v_C'に一致することを示さない"
+    },
+    {
+     "kind": "missing_check",
+     "quote": "閾値は $E_{\\mathrm{rel}}+Q=0$",
+     "why": "非相対論近似の妥当性に触れない"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "発展化",
+   "verdict_reason": "γの式を与えず運動学から導出させれば院試級になる。",
+   "label_fit": "match"
+  },
+  {
+   "id": "PM-01-078",
+   "level": 2,
+   "tier": "基礎",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 0,
+    "concept_links": 0,
+    "math": 1,
+    "argument_length_rigor": 1,
+    "physical_insight": 0,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [],
+   "substitution_only": true,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "conclusion_only",
+     "quote": "など，確かに $\\boldsymbol F$",
+     "why": "回転の確認はx成分のみ"
+    },
+    {
+     "kind": "unclear_physics",
+     "quote": "発散が",
+     "why": "公式で発散なしがどこに効くか、ゲージ自由度を説明しない（問題文の公式は与えられたまま）"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "発展化",
+   "verdict_reason": "公式の証明や発散がある場で破れる点を問うべきで、現状は代入のみ。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "PM-02-020",
+   "level": 1,
+   "tier": "基礎",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 0,
+    "concept_links": 0,
+    "math": 1,
+    "argument_length_rigor": 0,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [],
+   "substitution_only": true,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "conclusion_only",
+     "quote": "$5!!=\\boldsymbol{15}$",
+     "why": "No explanation of pair counting."
+    },
+    {
+     "kind": "gap",
+     "quote": "$\\langle e^{i\\phi}\\rangle=e^{-\\sigma^2/2}$ の実部",
+     "why": "The Gaussian average is asserted, not derived."
+    },
+    {
+     "kind": "premise_mismatch",
+     "quote": "の項の数を答えよ",
+     "why": "'Number of terms' is undefined without saying 'in the Wick expansion'."
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "発展化",
+   "verdict_reason": "Three disconnected recall items; restoring the Wick proof or a cumulant derivation would give it substance.",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "PM-03-088",
+   "level": 3,
+   "tier": "標準",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 0,
+    "concept_links": 1,
+    "math": 1,
+    "argument_length_rigor": 0,
+    "physical_insight": 1,
+    "approx_bc_handling": 1,
+    "foresight": 0
+   },
+   "design": [],
+   "substitution_only": true,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "rT=\\pi/2$．",
+     "why": "rT<π/2で全根の実部が負であることも横断性も示さず、安定性喪失を証明していない"
+    },
+    {
+     "kind": "conclusion_only",
+     "quote": "\\lambda=-re^{-\\lambda T}$",
+     "why": "解説がほぼ式の羅列で振動の機構を説明しない"
+    },
+    {
+     "kind": "premise_mismatch",
+     "quote": "原題の常に安定な変形",
+     "why": "ideaに読者に無関係な編集メモが混入"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "改訂",
+   "verdict_reason": "(2)の「示せ」に対する証明が不完全。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "PM-07-014",
+   "level": 4,
+   "tier": "標準",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 1,
+    "concept_links": 1,
+    "math": 2,
+    "argument_length_rigor": 1,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [
+    "H"
+   ],
+   "substitution_only": false,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "右辺は境界値だけで決まる",
+     "why": "∫φ'√(2V)dx が原始関数の端値差になる点と非単調な φ の扱いが一言"
+    },
+    {
+     "kind": "missing_check",
+     "quote": "E=(2√2/3)√λ v^3",
+     "why": "幅とエネルギーの次元・パラメータ依存の確認がない"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "発展化",
+   "verdict_reason": "平方完成まで与えられている。下限の構成を自分で見つけさせ、一般の V へ拡張できる。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "PP-02-038",
+   "level": 2,
+   "tier": "標準",
+   "axes": {
+    "prereq": 2,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 1,
+    "argument_length_rigor": 0,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [
+    "B",
+    "I"
+   ],
+   "substitution_only": false,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "$|I,0\\rangle=\\sum_m",
+     "why": "I3=0成分だけで確認し、他の成分への拡張（回転不変性）を述べない"
+    },
+    {
+     "kind": "unclear_physics",
+     "quote": "強く崩壊するなら",
+     "why": "Gパリティ（タグにある）との関係を説明しない"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "発展化",
+   "verdict_reason": "一般化ボース統計を与えず、許否をC・Gも含め自分で判定させると良い。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "PP-03-083",
+   "level": 3,
+   "tier": "標準",
+   "axes": {
+    "prereq": 2,
+    "strategy_discovery": 0,
+    "concept_links": 2,
+    "math": 1,
+    "argument_length_rigor": 1,
+    "physical_insight": 2,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [
+    "H"
+   ],
+   "substitution_only": true,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "premise_mismatch",
+     "quote": "位相空間だけで考えると",
+     "why": "二体位相空間はpに比例し比は約2.34で、5.49は行列要素の因子を含む"
+    },
+    {
+     "kind": "gap",
+     "quote": "これを位相空間と合わせると",
+     "why": "√(1−β)からm_l²(mπ²−m_l²)²を導く過程がない"
+    }
+   ],
+   "correctness": "wrong: (3)の位相空間のみの比は p_e/p_μ≈2.34 が正しく、約5.5倍ではない",
+   "verdict": "改訂",
+   "verdict_reason": "(3)の答えが誤りで、崩壊幅の式も与えるのでなく導かせたい。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "PP-04-052",
+   "level": 4,
+   "tier": "標準",
+   "axes": {
+    "prereq": 3,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 1,
+    "argument_length_rigor": 1,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [],
+   "substitution_only": true,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "premise_mismatch",
+     "quote": "λij（SU(p) の反対称表現）の電荷を求めよ",
+     "why": "λの正体（閉じ込め後の複合フェルミオン ψχψ）、Weyl性、大域対称性が未定義"
+    },
+    {
+     "kind": "conclusion_only",
+     "quote": "(2) 2(-3)+4=-2",
+     "why": "複合演算子の構成とアノマリー係数の根拠がない"
+    },
+    {
+     "kind": "unclear_physics",
+     "quote": "IR：28×(-8)=-224",
+     "why": "一致が何を意味するか（対称性を保つ閉じ込めの可能性）の説明がない"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "改訂",
+   "verdict_reason": "問題文が文脈を欠き、解説は数値の羅列。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "PP-05-003",
+   "level": 0,
+   "tier": "基礎",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 0,
+    "concept_links": 1,
+    "math": 0,
+    "argument_length_rigor": 0,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [],
+   "substitution_only": true,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "unjustified_approx",
+     "quote": "比は $\\boldsymbol{\\sim\\alpha}$",
+     "why": "Soft-photon infrared divergence/energy cut is ignored for the three-photon rate."
+    },
+    {
+     "kind": "unclear_physics",
+     "quote": "$\\alpha^4\\approx3\\times10^{-9}$ と非常に小さいので",
+     "why": "Cross section is dimensionful; low-energy γγ suppression also comes from (ω/m)^6."
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "維持",
+   "verdict_reason": "Adequate intro to vertex counting; add short caveats on cut and energy dependence.",
+   "label_fit": "match"
+  },
+  {
+   "id": "QF-03-008",
+   "level": 2,
+   "tier": "標準",
+   "axes": {
+    "prereq": 3,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 1,
+    "argument_length_rigor": 0,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [
+    "B"
+   ],
+   "substitution_only": true,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "$(-1)^3\\langle0|T\\,jjj|0\\rangle$",
+     "why": "相互作用理論の真空と力学がC不変であることの確認がない"
+    },
+    {
+     "kind": "premise_mismatch",
+     "quote": "オルトポジトロニウムは $C=(-1)^{0+1}=-1$",
+     "why": "問題文が公式と変換則を与えるため論証がほぼ代入になる（導出なし）"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "発展化",
+   "verdict_reason": "(−1)^{L+S}の導出やループ図での相殺を問えば院試級になるが、現状は与式の適用。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "QF-07-006",
+   "level": 1,
+   "tier": "標準",
+   "axes": {
+    "prereq": 3,
+    "strategy_discovery": 1,
+    "concept_links": 1,
+    "math": 1,
+    "argument_length_rigor": 1,
+    "physical_insight": 2,
+    "approx_bc_handling": 1,
+    "foresight": 0
+   },
+   "design": [
+    "C"
+   ],
+   "substitution_only": true,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "$k^2=0$ に極をもつ（質量ゼロの粒子が中間状態に現れる）",
+     "why": "Link to Schwinger mass and Higgs mechanism is asserted rather than shown."
+    },
+    {
+     "kind": "missing_check",
+     "quote": "留数は $\\boldsymbol{\\dfrac{1}{1-c_0}}$",
+     "why": "Requirement c0≠1 is not mentioned."
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "発展化",
+   "verdict_reason": "Advanced topic reduced to short algebra; ask for the resummation and why Ward identity forbids a mass.",
+   "label_fit": "match"
+  },
+  {
+   "id": "QF-09-064",
+   "level": 3,
+   "tier": "応用",
+   "axes": {
+    "prereq": 3,
+    "strategy_discovery": 0,
+    "concept_links": 2,
+    "math": 1,
+    "argument_length_rigor": 1,
+    "physical_insight": 2,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [
+    "B"
+   ],
+   "substitution_only": false,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "unclear_physics",
+     "quote": "BPS 状態のスペクトルが変わりうる",
+     "why": "最大超対称の1/2 BPSのWは壁越えせず、条件の説明なしでは誤解を招く"
+    },
+    {
+     "kind": "premise_mismatch",
+     "quote": "電荷について線形な",
+     "why": "|x_a−x_b|は電荷に線形ではない"
+    },
+    {
+     "kind": "gap",
+     "quote": "他の対も同様",
+     "why": "弦の張力と質量の関係やブレーン描像は導入なしに持ち出される"
+    }
+   ],
+   "correctness": "suspect: (1)(2)は正しいが、(3)解説のBPSスペクトル変化と「電荷に線形」の記述が疑わしい",
+   "verdict": "改訂",
+   "verdict_reason": "限界安定性の説明を正確にし、(3)を三角不等式以上の問いにすべき。",
+   "label_fit": "match"
+  },
+  {
+   "id": "QF-09-108",
+   "level": 4,
+   "tier": "院試難関",
+   "axes": {
+    "prereq": 3,
+    "strategy_discovery": 2,
+    "concept_links": 2,
+    "math": 2,
+    "argument_length_rigor": 2,
+    "physical_insight": 2,
+    "approx_bc_handling": 2,
+    "foresight": 0
+   },
+   "design": [
+    "B",
+    "H",
+    "I"
+   ],
+   "substitution_only": false,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "ゼロ点エネルギー…ζ 関数正則化",
+     "why": "ボソン24本と光円錐の a=-1 の関係、正則化の妥当性は前提のみ"
+    },
+    {
+     "kind": "unclear_physics",
+     "quote": "(b) d=0：ν=16",
+     "why": "ν=16で質量ゼロになることの物理的意味の説明がない"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "維持",
+   "verdict_reason": "境界条件から質量公式まで多段で整合した良問。",
+   "label_fit": "match"
+  },
+  {
+   "id": "QM-02-020",
+   "level": 1,
+   "tier": "標準",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 0,
+    "concept_links": 1,
+    "math": 2,
+    "argument_length_rigor": 1,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 1
+   },
+   "design": [],
+   "substitution_only": false,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "premise_mismatch",
+     "quote": "固有ベクトルを使わずに",
+     "why": "Solution to (3) goes through eigenvectors' completeness instead of using A²=I (P²=P, AP=-P)."
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "維持",
+   "verdict_reason": "Correct, well-structured spin-1/2 exercise; small fix to (3) recommended.",
+   "label_fit": "match"
+  },
+  {
+   "id": "QM-06-079",
+   "level": 4,
+   "tier": "院試難関",
+   "axes": {
+    "prereq": 3,
+    "strategy_discovery": 2,
+    "concept_links": 3,
+    "math": 3,
+    "argument_length_rigor": 2,
+    "physical_insight": 2,
+    "approx_bc_handling": 2,
+    "foresight": 1
+   },
+   "design": [
+    "B",
+    "H",
+    "I"
+   ],
+   "substitution_only": false,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "標準的な結果…がそのまま使える",
+     "why": "J_r の積分（複素積分など）は引用のみ"
+    },
+    {
+     "kind": "missing_check",
+     "quote": "⟨1/r^2⟩=1/(n^3(l+1/2)a0^2)",
+     "why": "基底状態などでの直接確認がない"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "維持",
+   "verdict_reason": "古典と量子の対応、摂動展開まで接続する非常に良い問題。",
+   "label_fit": "match"
+  },
+  {
+   "id": "QM-08-055",
+   "level": 3,
+   "tier": "応用",
+   "axes": {
+    "prereq": 2,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 2,
+    "argument_length_rigor": 2,
+    "physical_insight": 2,
+    "approx_bc_handling": 0,
+    "foresight": 1
+   },
+   "design": [
+    "H",
+    "I"
+   ],
+   "substitution_only": false,
+   "guided_away": false,
+   "issues": [],
+   "correctness": "ok",
+   "verdict": "維持",
+   "verdict_reason": "展開・再帰・長時間平均と解釈がつながり、解説も計算も十分。",
+   "label_fit": "match"
+  },
+  {
+   "id": "QM-11-116",
+   "level": 2,
+   "tier": "基礎",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 0,
+    "concept_links": 1,
+    "math": 1,
+    "argument_length_rigor": 0,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [
+    "D"
+   ],
+   "substitution_only": true,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "unjustified_approx",
+     "quote": "電子のエネルギーが $\\varepsilon_1$ に達すると",
+     "why": "初期熱エネルギーや弾性衝突損失、高位準位を無視する条件がない"
+    },
+    {
+     "kind": "gap",
+     "quote": "励起できる回数が1回ずつ増える",
+     "why": "複数回励起で急減が周期化する位置の説明が粗い"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "改訂",
+   "verdict_reason": "教科書の事実確認に近く、基礎に下げるか実測データからの推定にする。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "RQ-02-003",
+   "level": 3,
+   "tier": "標準",
+   "axes": {
+    "prereq": 2,
+    "strategy_discovery": 0,
+    "concept_links": 0,
+    "math": 1,
+    "argument_length_rigor": 0,
+    "physical_insight": 0,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [],
+   "substitution_only": true,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "conclusion_only",
+     "quote": "モット散乱のスピン和",
+     "why": "1−β²sin²(θ/2)との関係とヘリシティ的意味を示さず述べるだけ"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "発展化",
+   "verdict_reason": "公式代入のトレース練習なので、モット断面積の導出と解釈まで延ばすとよい。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "RQ-03-007",
+   "level": 0,
+   "tier": "基礎",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 0,
+    "concept_links": 0,
+    "math": 1,
+    "argument_length_rigor": 0,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [],
+   "substitution_only": true,
+   "guided_away": false,
+   "issues": [],
+   "correctness": "ok",
+   "verdict": "維持",
+   "verdict_reason": "Correct short introduction to spinor double-valuedness with observable-level interpretation.",
+   "label_fit": "match"
+  },
+  {
+   "id": "RQ-04-029",
+   "level": 2,
+   "tier": "標準",
+   "axes": {
+    "prereq": 3,
+    "strategy_discovery": 1,
+    "concept_links": 1,
+    "math": 1,
+    "argument_length_rigor": 0,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [],
+   "substitution_only": true,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "conclusion_only",
+     "quote": "横方向の成分だけが残る",
+     "why": "(1)の解説が丸ごと欠落（解説は(2)から始まる）"
+    },
+    {
+     "kind": "premise_mismatch",
+     "quote": "\\xi_\\nu+\\xi'_\\mu k_\\nu",
+     "why": "横波条件を保つk·ξ=0などの制限が与えられず、数え上げが閉じない"
+    },
+    {
+     "kind": "gap",
+     "quote": "トレース $1$",
+     "why": "SO(24)分解と粒子同定の理由がない"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "改訂",
+   "verdict_reason": "(1)の独立成分の数え上げ676−51−49=576を解説に入れる必要がある。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "RQ-04-061",
+   "level": 4,
+   "tier": "応用",
+   "axes": {
+    "prereq": 2,
+    "strategy_discovery": 1,
+    "concept_links": 1,
+    "math": 2,
+    "argument_length_rigor": 1,
+    "physical_insight": 0,
+    "approx_bc_handling": 2,
+    "foresight": 0
+   },
+   "design": [
+    "E"
+   ],
+   "substitution_only": false,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "conclusion_only",
+     "quote": "(2) h0 が大きいと h が 1 を越え，小さいと 0 に戻る",
+     "why": "解法の全体がこの一文で、刻み・初期点・収束判定がない"
+    },
+    {
+     "kind": "conclusion_only",
+     "quote": "(3) 1（N=1）",
+     "why": "f(∞)=1 の論証がなく、(1)の導出も一行"
+    },
+    {
+     "kind": "premise_mismatch",
+     "quote": "(N=1)",
+     "why": "渦糸や巻き数 N、h,f の意味が問題文にない"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "改訂",
+   "verdict_reason": "数値 h0≈0.603 は正しいが解説がほぼ存在せず、問題文に文脈がない。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "SM-02-127",
+   "level": 1,
+   "tier": "応用",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 2,
+    "argument_length_rigor": 1,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 1
+   },
+   "design": [
+    "G",
+    "H",
+    "I"
+   ],
+   "substitution_only": false,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "$p(z)\\propto (h-z)^{-1/2}$",
+     "why": "Equal contribution of ascent and descent and normalisation over a period are left implicit."
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "維持",
+   "verdict_reason": "Good progression from a concrete case to the virial theorem, though the method is given in (3).",
+   "label_fit": "too_low"
+  },
+  {
+   "id": "SM-02-251",
+   "level": 3,
+   "tier": "応用",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 2,
+    "argument_length_rigor": 2,
+    "physical_insight": 2,
+    "approx_bc_handling": 2,
+    "foresight": 1
+   },
+   "design": [
+    "E",
+    "I"
+   ],
+   "substitution_only": false,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "unclear_physics",
+     "quote": "0 から 1 へ跳ぶ",
+     "why": "転移の次数やエネルギー・エントロピーの競合を説明しない"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "維持",
+   "verdict_reason": "有限サイズ幅の見積りまで含み、正しく自然な構成。",
+   "label_fit": "match"
+  },
+  {
+   "id": "SM-03-015",
+   "level": 4,
+   "tier": "標準",
+   "axes": {
+    "prereq": 2,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 1,
+    "argument_length_rigor": 1,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [
+    "B"
+   ],
+   "substitution_only": true,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "missing_check",
+     "quote": "n+ ≈3×10^30 m^-3",
+     "why": "非縮退仮定の自己無撞着性や相対論補正の確認がない"
+    },
+    {
+     "kind": "unclear_physics",
+     "quote": "わずかな過剰電子だけが残った",
+     "why": "凍結・非平衡には触れず平衡式からの結論だけ"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "発展化",
+   "verdict_reason": "与式の積と二次方程式のみ。非縮退条件の吟味や相対論領域へ拡張できる。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "SM-03-028",
+   "level": 2,
+   "tier": "標準",
+   "axes": {
+    "prereq": 2,
+    "strategy_discovery": 1,
+    "concept_links": 1,
+    "math": 2,
+    "argument_length_rigor": 1,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [
+    "G"
+   ],
+   "substitution_only": false,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "$k\\propto T^{1/s}$ で $E\\propto T^{d/s+1}$",
+     "why": "低温で積分上限を無限大にできる条件と収束を述べない"
+    },
+    {
+     "kind": "conclusion_only",
+     "quote": "（ブロッホの法則），$\\boldsymbol T$",
+     "why": "各系のsとdの当てはめや支配モードの説明がない"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "改訂",
+   "verdict_reason": "一般化は良いが(2)は代入で、解説に条件と物理的意味が必要。ideaに『原題』という内部メモも残る。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "SR-01-027",
+   "level": 1,
+   "tier": "標準",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 0,
+    "concept_links": 1,
+    "math": 1,
+    "argument_length_rigor": 1,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [],
+   "substitution_only": false,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "$dx/dt$，$dy/dt$ を計算すれば与式を得る",
+     "why": "The final division step is skipped (minor)."
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "維持",
+   "verdict_reason": "Standard, correct and complete velocity-transformation exercise.",
+   "label_fit": "match"
+  },
+  {
+   "id": "SR-01-126",
+   "level": 3,
+   "tier": "応用",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 1,
+    "argument_length_rigor": 2,
+    "physical_insight": 2,
+    "approx_bc_handling": 0,
+    "foresight": 1
+   },
+   "design": [
+    "H",
+    "I"
+   ],
+   "substitution_only": false,
+   "guided_away": false,
+   "issues": [],
+   "correctness": "ok",
+   "verdict": "維持",
+   "verdict_reason": "光の伝播・時間の遅れ・同時性を整合させる良問で解説も明快。",
+   "label_fit": "match"
+  },
+  {
+   "id": "SR-03-109",
+   "level": 2,
+   "tier": "応用",
+   "axes": {
+    "prereq": 2,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 2,
+    "argument_length_rigor": 1,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 1
+   },
+   "design": [
+    "B",
+    "I"
+   ],
+   "substitution_only": true,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "premise_mismatch",
+     "quote": "中性子1：$\\boldsymbol u'=0.6(\\cos30^\\circ",
+     "why": "中性子1/2が入射側か標的側か定義されていない"
+    },
+    {
+     "kind": "conclusion_only",
+     "quote": "(3) $\\tan12.10^\\circ\\times\\tan71.48^\\circ",
+     "why": "一般の恒等式は数値1点の一致のみで導出がない"
+    },
+    {
+     "kind": "gap",
+     "quote": "横方向速度が $1/\\gamma$ 倍に縮む",
+     "why": "どのγか示さず開き角の縮小を結論している"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "発展化",
+   "verdict_reason": "重心系から2/(γ+1)を一般に導出させれば院試級になる。",
+   "label_fit": "match"
+  },
+  {
+   "id": "SR-04-014",
+   "level": 4,
+   "tier": "応用",
+   "axes": {
+    "prereq": 2,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 2,
+    "argument_length_rigor": 1,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [
+    "I"
+   ],
+   "substitution_only": false,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "conclusion_only",
+     "quote": "粒子は「8の字」軌道を描く",
+     "why": "軌道を導出していない"
+    },
+    {
+     "kind": "missing_check",
+     "quote": "v_d=a0^2 c/(4+a0^2)",
+     "why": "a0の小・大極限の確認がない"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "維持",
+   "verdict_reason": "明快な誘導付き多段題。誘導を減らせば発展級になる。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "SS-01-003",
+   "level": 2,
+   "tier": "基礎",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 0,
+    "concept_links": 0,
+    "math": 1,
+    "argument_length_rigor": 0,
+    "physical_insight": 0,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [],
+   "substitution_only": true,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "conclusion_only",
+     "quote": "混ざっていれば $F=0$",
+     "why": "偶奇混合で指数が打ち消す計算を示さない"
+    },
+    {
+     "kind": "missing_check",
+     "quote": "\\arcsin\\dfrac{\\sqrt3\\lambda}{2a}",
+     "why": "回折が存在する条件（arcsinの引数≤1）に触れない"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "発展化",
+   "verdict_reason": "粉末パターンから格子型と格子定数を逆推定する問題にすると良い。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "SS-06-033",
+   "level": 3,
+   "tier": "標準",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 0,
+    "concept_links": 1,
+    "math": 1,
+    "argument_length_rigor": 1,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [],
+   "substitution_only": true,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "unclear_physics",
+     "quote": "磁場中の転移は一次転移",
+     "why": "潜熱の吸放熱の向きやマイスナー効果との関係を説明しない"
+    },
+    {
+     "kind": "unjustified_approx",
+     "quote": "g_n-g_s=B_c(T)^2/(2\\mu_0)",
+     "why": "反磁場を無視できる試料形状の前提に触れない"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "発展化",
+   "verdict_reason": "定型の熱力学微分なので、中間状態やRutgers則の一般化を加えたい。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "SS-06-093",
+   "level": 4,
+   "tier": "発展",
+   "axes": {
+    "prereq": 3,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 3,
+    "argument_length_rigor": 2,
+    "physical_insight": 2,
+    "approx_bc_handling": 2,
+    "foresight": 0
+   },
+   "design": [
+    "C",
+    "H",
+    "I"
+   ],
+   "substitution_only": false,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "missing_check",
+     "quote": "⟨θ^2⟩ は有限で秩序は安定",
+     "why": "大波数で被積分が定数になり紫外発散する。カットオフに言及がない"
+    },
+    {
+     "kind": "premise_mismatch",
+     "quote": "V(r)=e^2/r",
+     "why": "荷電ボース系の中和背景が述べられていない"
+    },
+    {
+     "kind": "unclear_physics",
+     "quote": "どちらも真の長距離秩序はない",
+     "why": "揺らぎの発散と秩序の消失を結ぶ相関関数の説明がない"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "改訂",
+   "verdict_reason": "良問だが赤外解析と紫外の扱い、背景電荷を明記すべき（係数は確認済み）。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "SS-07-003",
+   "level": 0,
+   "tier": "基礎",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 0,
+    "concept_links": 1,
+    "math": 1,
+    "argument_length_rigor": 0,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [
+    "H"
+   ],
+   "substitution_only": true,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "unjustified_approx",
+     "quote": "同じ電子が電荷とエネルギーを運ぶので",
+     "why": "Equal relaxation time for charge and heat and neglect of phonon conduction are not stated in the solution."
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "維持",
+   "verdict_reason": "Correct with a useful classical/quantum comparison and copper check.",
+   "label_fit": "match"
+  },
+  {
+   "id": "TD-01-123",
+   "level": 2,
+   "tier": "応用",
+   "axes": {
+    "prereq": 2,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 2,
+    "argument_length_rigor": 2,
+    "physical_insight": 1,
+    "approx_bc_handling": 2,
+    "foresight": 0
+   },
+   "design": [
+    "B",
+    "E",
+    "H",
+    "I"
+   ],
+   "substitution_only": false,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "unclear_physics",
+     "quote": "密度の減り方が速いので半減高度が低い",
+     "why": "誤り。密度のスケール高は断熱約11.8 km、等温8.4 kmで断熱の方が緩やか"
+    },
+    {
+     "kind": "unjustified_approx",
+     "quote": "圧力は周囲と同じ",
+     "why": "空気塊の圧力平衡や付加質量・抵抗の無視の条件を述べない"
+    }
+   ],
+   "correctness": "suspect: 数値は正しいが(2)の理由付けが誤り。低温で圧力のスケール高RT/Mgが小さいことが正しい理由",
+   "verdict": "改訂",
+   "verdict_reason": "誤った物理説明を直せば良問。",
+   "label_fit": "match"
+  },
+  {
+   "id": "TD-04-005",
+   "level": 4,
+   "tier": "標準",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 1,
+    "concept_links": 1,
+    "math": 1,
+    "argument_length_rigor": 1,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [],
+   "substitution_only": false,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "転移温度では x>0 で g=0 かつ g'=0",
+     "why": "得た点が大域的最小であること（完全平方）を確認しない"
+    },
+    {
+     "kind": "unclear_physics",
+     "quote": "準安定（過熱）状態として残る",
+     "why": "無秩序相の過冷却限界やヒステリシスに触れない"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "発展化",
+   "verdict_reason": "典型的なランダウ1次転移。スピノーダル、外場、三重臨界点へ広げられる。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "TD-04-008",
+   "level": 0,
+   "tier": "基礎",
+   "axes": {
+    "prereq": 0,
+    "strategy_discovery": 0,
+    "concept_links": 1,
+    "math": 1,
+    "argument_length_rigor": 0,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [],
+   "substitution_only": true,
+   "guided_away": true,
+   "issues": [],
+   "correctness": "ok",
+   "verdict": "維持",
+   "verdict_reason": "Clear basic problem with correct numbers and interpretation.",
+   "label_fit": "match"
+  },
+  {
+   "id": "TD-04-093",
+   "level": 3,
+   "tier": "応用",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 1,
+    "argument_length_rigor": 2,
+    "physical_insight": 2,
+    "approx_bc_handling": 1,
+    "foresight": 1
+   },
+   "design": [
+    "C",
+    "F",
+    "I"
+   ],
+   "substitution_only": false,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "missing_check",
+     "quote": "0<\\varepsilon\\le",
+     "why": "上端ではx=3β/αでL=0となりL>0に反する"
+    },
+    {
+     "kind": "gap",
+     "quote": "なら $T_m^2=6\\beta/\\alpha",
+     "why": "自明解T=0を除く理由を述べない"
+    }
+   ],
+   "correctness": "suspect: (3)はε=3β²/(4α)でL=0のため、L>0なら不等号は厳密(<)であるべき",
+   "verdict": "改訂",
+   "verdict_reason": "矛盾を解消する構成は良いが、端点条件の修正が必要。",
+   "label_fit": "match"
+  },
+  {
+   "id": "WV-03-015",
+   "level": 4,
+   "tier": "標準",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 1,
+    "concept_links": 1,
+    "math": 1,
+    "argument_length_rigor": 1,
+    "physical_insight": 1,
+    "approx_bc_handling": 1,
+    "foresight": 0
+   },
+   "design": [
+    "E"
+   ],
+   "substitution_only": true,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "これは WKB 解…の振幅因子 κ^{-1/2} と同じ",
+     "why": "WKB解もエネルギー流保存も導出せず引用"
+    },
+    {
+     "kind": "unjustified_approx",
+     "quote": "∫κ dx=nπ",
+     "why": "固定端での位相と近似誤差の次数が示されない"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "発展化",
+   "verdict_reason": "流束式と量子化条件が与えられ代入のみ。導出や補正を問うべき（固有値は数値確認）。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "WV-04-123",
+   "level": 3,
+   "tier": "応用",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 1,
+    "argument_length_rigor": 1,
+    "physical_insight": 2,
+    "approx_bc_handling": 1,
+    "foresight": 1
+   },
+   "design": [
+    "C",
+    "H"
+   ],
+   "substitution_only": false,
+   "guided_away": true,
+   "issues": [],
+   "correctness": "ok",
+   "verdict": "維持",
+   "verdict_reason": "位相屈折率と群屈折率の対比が明確で結果も正しい。",
+   "label_fit": "match"
+  },
+  {
+   "id": "WV-06-004",
+   "level": 1,
+   "tier": "標準",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 0,
+    "concept_links": 1,
+    "math": 1,
+    "argument_length_rigor": 1,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [],
+   "substitution_only": true,
+   "guided_away": false,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "$\\tan(\\theta_i+\\theta_t)\\to\\infty$，すなわち",
+     "why": "Why the numerator case (θi=θt) is excluded is not stated."
+    },
+    {
+     "kind": "unclear_physics",
+     "quote": "双極子振動が反射方向に電磁波を出せない",
+     "why": "Dipole-radiation reason is asserted in one line."
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "維持",
+   "verdict_reason": "Standard Fresnel exercise, correct and adequately explained.",
+   "label_fit": "match"
+  },
+  {
+   "id": "WV-06-057",
+   "level": 2,
+   "tier": "応用",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 1,
+    "concept_links": 1,
+    "math": 2,
+    "argument_length_rigor": 2,
+    "physical_insight": 2,
+    "approx_bc_handling": 1,
+    "foresight": 1
+   },
+   "design": [
+    "D",
+    "I"
+   ],
+   "substitution_only": false,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "光線はプリズム内を対称に進むので",
+     "why": "最小偏角の対称性は証明せず前提にしている"
+    },
+    {
+     "kind": "unjustified_approx",
+     "quote": "差がわずかなので",
+     "why": "頂角が上限近くでは線形近似が破れることに触れない"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "維持",
+   "verdict_reason": "停留条件を使う導出、逆算、極限考察が揃っている。",
+   "label_fit": "match"
+  },
+  {
+   "id": "X-01-001",
+   "level": 2,
+   "tier": "標準",
+   "axes": {
+    "prereq": 1,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 1,
+    "argument_length_rigor": 1,
+    "physical_insight": 1,
+    "approx_bc_handling": 1,
+    "foresight": 1
+   },
+   "design": [
+    "B",
+    "H"
+   ],
+   "substitution_only": true,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "-q\\omega rB\\cdot(\\pm 1)",
+     "why": "±1と回転方向の対応が未定義で、素直に読むと符号が逆になる"
+    },
+    {
+     "kind": "premise_mismatch",
+     "quote": "隣り合う成分の波長の差",
+     "why": "xy面内運動だけでは2本(間隔2Δλ)。中央のπ成分を与えるz方向運動がない"
+    },
+    {
+     "kind": "unjustified_approx",
+     "quote": "$qB/m\\ll\\omega_0$ として1次まで",
+     "why": "量子側のスピン無視（正常ゼーマンの条件）を述べない"
+    }
+   ],
+   "correctness": "suspect: (3)は3重線を前提とする値で、問題のxy面内模型では成分は2本、間隔はqBλ²/(2πmc)",
+   "verdict": "改訂",
+   "verdict_reason": "運動を3次元にするか(3)の問いと符号定義を直す必要がある。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "X-01-005",
+   "level": 4,
+   "tier": "標準",
+   "axes": {
+    "prereq": 2,
+    "strategy_discovery": 1,
+    "concept_links": 2,
+    "math": 1,
+    "argument_length_rigor": 0,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [
+    "B"
+   ],
+   "substitution_only": false,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "premise_mismatch",
+     "quote": "(p_y-qBx)^2…B の向きの取り方で吸収できる",
+     "why": "電荷-q、B=+z、指定ゲージでは (p_y+qBx)^2。向きは指定済みで吸収できない"
+    },
+    {
+     "kind": "premise_mismatch",
+     "quote": "A=πk_F^2=2π^2 n_s（スピンなし）",
+     "why": "スピンなしでは A=4π^2 n_s。記載値だと周期が2倍になり(3)と矛盾"
+    },
+    {
+     "kind": "unclear_physics",
+     "quote": "磁化（エネルギー）は 1/B について",
+     "why": "固定密度で磁化が振動する仕組みの説明が一言のみ"
+    }
+   ],
+   "correctness": "wrong",
+   "verdict": "改訂",
+   "verdict_reason": "最終答は正しいが解説に符号誤りと断面積の誤りがある。",
+   "label_fit": "too_high"
+  },
+  {
+   "id": "X-01-013",
+   "level": 0,
+   "tier": "基礎",
+   "axes": {
+    "prereq": 0,
+    "strategy_discovery": 0,
+    "concept_links": 1,
+    "math": 1,
+    "argument_length_rigor": 0,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [],
+   "substitution_only": true,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "原子を絶対零度近く（$\\mathrm{\\mu K}$）まで冷やす",
+     "why": "A Zeeman slower alone does not reach μK; optical molasses and recoil heating are omitted."
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "維持",
+   "verdict_reason": "Correct numbers and nice context; soften the final cooling claim.",
+   "label_fit": "match"
+  },
+  {
+   "id": "X-01-027",
+   "level": 3,
+   "tier": "標準",
+   "axes": {
+    "prereq": 2,
+    "strategy_discovery": 0,
+    "concept_links": 1,
+    "math": 2,
+    "argument_length_rigor": 1,
+    "physical_insight": 1,
+    "approx_bc_handling": 0,
+    "foresight": 0
+   },
+   "design": [],
+   "substitution_only": true,
+   "guided_away": true,
+   "issues": [
+    {
+     "kind": "gap",
+     "quote": "臨界では $df_u+g_v",
+     "why": "不安定条件の由来となる分散関係を導かない"
+    },
+    {
+     "kind": "unclear_physics",
+     "quote": "d\\approx8.6",
+     "why": "拡散比と波長がなぜそうなるかの機構説明が本文にない"
+    },
+    {
+     "kind": "missing_check",
+     "quote": "拡散がないときの安定性には",
+     "why": "trJ<0に触れるだけで、d_c>1などの整合確認がない"
+    }
+   ],
+   "correctness": "ok",
+   "verdict": "発展化",
+   "verdict_reason": "条件式が与えられた代数計算なので、分散関係の導出と一般化を求めたい。",
+   "label_fit": "too_high"
+  }
+ ]
+}
