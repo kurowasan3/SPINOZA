@@ -91,7 +91,7 @@ process.exit(ok ? 0 : 1);`]],
   ['問題の図（自動で取り出した式・管理表の「図の式」）', 'node', ['tests/figures.test.mjs']],
   ['配信用の dist/（必要なファイルだけ・CSP・配信してはいけないものが無い）', py, ['tools/build_dist.py', path.join(tmp, 'dist')]],
 ];
-if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['確認ワークベンチ（人の名前だけ記録・CSV の往復・ライト／ダーク）', 'node', ['tests/e2e_review.mjs']], ['画面の測定（コントラスト・フォーカス・aria-pressed。自動で測れる範囲だけ）', 'node', ['tests/e2e_ui.mjs']], ['物理ワークベンチの通し操作（#lab）', 'node', ['tests/e2e_lab.mjs']], ['構造化解説の通し操作（画面幅・ダーク・オフライン・分けた読み込み・ワークベンチへの引き継ぎ・学習記録への非干渉）', 'node', ['tests/e2e_explain.mjs']], ['構造化解説の制作・確認画面（テンプレート・プレビュー・人の確認）', 'node', ['tests/e2e_author.mjs']], ['制作 → ビルド → アプリの一致と、解説 320 件のときのオフライン', 'node', ['tests/e2e_pipeline.mjs']]);
+if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['確認ワークベンチ（人の名前だけ記録・CSV の往復・ライト／ダーク）', 'node', ['tests/e2e_review.mjs']], ['画面の測定（コントラスト・フォーカス・aria-pressed。自動で測れる範囲だけ）', 'node', ['tests/e2e_ui.mjs']], ['物理ワークベンチの通し操作（#lab）', 'node', ['tests/e2e_lab.mjs']], ['構造化解説の通し操作（画面幅・ダーク・オフライン・分けた読み込み・ワークベンチへの引き継ぎ・学習記録への非干渉）', 'node', ['tests/e2e_explain.mjs']], ['構造化解説の制作・確認画面（テンプレート・プレビュー・人の確認）', 'node', ['tests/e2e_author.mjs']], ['制作 → ビルド → アプリの一致と、解説 320 件のときのオフライン', 'node', ['tests/e2e_pipeline.mjs']], ['ホーム画面のアプリで上部バーが中身を覆わない（問題の画面の × が押せる。上端の余白 0・47・59px）', 'node', ['tests/e2e_safearea.mjs']]);
 
 let failed = 0, checks = 0, counted = 0;
 const uncounted = [];
