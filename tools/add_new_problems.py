@@ -23,6 +23,35 @@ from xlsx_to_content import Taxonomy, to_problem  # noqa: E402
 ROOT = HERE.parent
 
 
+def to_content(it, tax, sympy_ok=False):
+    """new/*.json の 1 問を content/problems の形に直す。戻り値 (分野の key, 問題)。合わなければ ValueError"""
+    pid = it.get('id')
+    if not pid:
+        raise ValueError(f'"id" の無い問題があります（{it.get("tid")}）。ID を明示してください')
+    key = tax.key(it['subject'], it['field'])
+    if not key:
+        raise ValueError(f'{pid}: 分野「{it["subject"]}／{it["field"]}」が taxonomy にありません')
+    prefix = next(f['idPrefix'] for f in tax.data['fields'] if f['key'] == key)
+    if not pid.startswith(prefix + '-'):
+        raise ValueError(f'{pid}: 分野 {key} の ID は {prefix}-… で始まるはずです')
+    rec = {'id': pid, 'tags': it.get('tags'), 'level': it['level'], 'minutes': it.get('minutes'),
+           'theme': it.get('theme'), 'q': it['q'], 'answer': it['answer'], 'solution': it['solution'],
+           'idea': it.get('idea'), 'input': it.get('input'), 'date': it.get('created') or date.today().isoformat(),
+           'v1': None, 'v2': '済' if sympy_ok else None, 'v3': None, 'verified': None,
+           '_rights': {'origin': 'original', 'rights': 'own'}}
+    if 'technique_main' in it:   # 主な解法を明示（管理表の「主な解法」「補助の解法」列と同じ）
+        rec['_tech'] = {'technique_main': it['technique_main'], 'technique_support': it.get('technique_support', [])}
+    return key, to_problem(rec, key, [])
+
+
+def same_problem(old, new):
+    """作った日を除いて同じ中身か（再実行で何もしないための判定）"""
+    a, b = dict(old), dict(new)
+    a['provenance'] = {k: v for k, v in (a.get('provenance') or {}).items() if k != 'created'}
+    b['provenance'] = {k: v for k, v in (b.get('provenance') or {}).items() if k != 'created'}
+    return a == b
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     if not args:
@@ -37,30 +66,13 @@ def main():
     added, same = {}, 0
     for path in args:
         for it in json.loads(Path(path).read_text(encoding='utf-8')):
-            pid = it.get('id')
-            if not pid:
-                sys.exit(f'{path}: "id" の無い問題があります（{it.get("tid")}）。ID を明示してください')
-            key = tax.key(it['subject'], it['field'])
-            if not key:
-                sys.exit(f'{pid}: 分野「{it["subject"]}／{it["field"]}」が taxonomy にありません')
-            prefix = next(f['idPrefix'] for f in tax.data['fields'] if f['key'] == key)
-            if not pid.startswith(prefix + '-'):
-                sys.exit(f'{pid}: 分野 {key} の ID は {prefix}-… で始まるはずです')
-            rec = {'id': pid, 'tags': it.get('tags'), 'level': it['level'], 'minutes': it.get('minutes'),
-                   'theme': it.get('theme'), 'q': it['q'], 'answer': it['answer'], 'solution': it['solution'],
-                   'idea': it.get('idea'), 'input': it.get('input'), 'date': it.get('created') or date.today().isoformat(),
-                   'v1': None, 'v2': '済' if sympy_ok else None, 'v3': None, 'verified': None,
-                   '_rights': {'origin': 'original', 'rights': 'own'}}
-            if 'technique_main' in it:   # 主な解法を明示（管理表の「主な解法」「補助の解法」列と同じ）
-                rec['_tech'] = {'technique_main': it['technique_main'], 'technique_support': it.get('technique_support', [])}
-            p = to_problem(rec, key, [])
+            try:
+                key, p = to_content(it, tax, sympy_ok)
+            except ValueError as e:
+                sys.exit(f'{path}: {e}')
+            pid = p['id']
             if pid in existing:
-                old = dict(existing[pid])
-                old.get('provenance', {}).pop('created', None)
-                cmp = dict(p)
-                cmp['provenance'] = dict(p['provenance'])
-                cmp['provenance'].pop('created', None)
-                if old == cmp:
+                if same_problem(existing[pid], p):
                     same += 1
                     continue
                 sys.exit(f'{pid} は content/ にすでにあり，中身が違います。既存の問題は書き換えません')
