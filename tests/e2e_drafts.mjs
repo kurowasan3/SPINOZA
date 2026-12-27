@@ -1,9 +1,10 @@
 // 解説の下書きの確認画面（review/drafts.html）の通し操作（Playwright・Chromium）。配信用の dist/ を CSP つきで配信して確かめる
 //   node tests/e2e_drafts.mjs
 // 確かめること：
-//   - 下書きが全部並ぶ。全件で数式が KaTeX で描け（.katex-error が無い）、幅 375 で横にはみ出さない
+//   - 下書きと AI が作った新しい問題（new/*.json。content/ に無い）が全部並ぶ。全件で数式が KaTeX で描け（.katex-error が無い）、幅 375 で横にはみ出さない
 //   - AI の判定を「AI の判定（人の確認ではない）」と示す。答え・問題文の問題を目立たせる
-//   - 絞り込み（すべて・答えの問題・AI が「直してから」・未判断）
+//   - 絞り込み（すべて・解説の下書き・新しい問題・答えの問題・AI が「直してから」・未判断）
+//   - 新しい問題は「まだアプリに入っていない」と示し、元にした問題（誘導を外した版）と AI の判定を並べる。判断と CSV の往復（kind newproblem）
 //   - 確認者が空・AI の名前では記録しない。人の名前の判断はこの端末に残り、再読み込みでも残る
 //   - CSV の書き出し → 読み込みの往復。指紋の合わない行は入れず、その数を知らせる
 //   - ダーク。スクリプトの誤り・CSP の違反が無い
@@ -23,6 +24,12 @@ const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'spinoza-drafts-'));
 execFileSync(PY, [path.join(root, 'tools/build_dist.py'), dist], { stdio: 'pipe' });
 const DATA = JSON.parse(fs.readFileSync(path.join(root, 'review/drafts.json'), 'utf8'));
 const N = DATA.items.length;
+const NEW_FILES = ['v018-derivations', 'v019-designs-es', 'v019-designs-mw', 'v019-unguided', 'v019-unguided-2'];
+const newIds = NEW_FILES.flatMap(f => JSON.parse(fs.readFileSync(path.join(root, 'new', f + '.json'), 'utf8')).map(x => x.id));
+const contentIds = new Set(fs.readdirSync(path.join(root, 'content/problems')).filter(f => f.endsWith('.json'))
+  .flatMap(f => JSON.parse(fs.readFileSync(path.join(root, 'content/problems', f), 'utf8')).map(x => x.id)));
+const NP = DATA.items.filter(x => x.kind === 'newproblem');
+const ND = DATA.items.filter(x => x.kind === 'draft').length;
 
 const rules = [];
 let cur = null;
@@ -48,6 +55,13 @@ const U = `http://localhost:${server.address().port}/review/drafts.html`;
 
 let fail = 0, pass = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } };
+
+// データ：種類ごとの数。新しい問題は new/ の 5 ファイルの全問で，どれも content/ に無い
+ok(ND + NP.length === N && ND === DATA.counts.drafts && NP.length === DATA.counts.newProblems, `種類ごとの数（下書き ${ND}・新しい問題 ${NP.length}）`);
+ok(newIds.length === 19 && newIds.every(i => !contentIds.has(i)) && JSON.stringify(NP.map(x => x.id).sort()) === JSON.stringify([...newIds].sort()),
+  `新しい問題 ${newIds.length} 件は new/ の 5 ファイルの全問で content/ に無い`);
+const unguided = NP.filter(x => x.problem.tags.includes('誘導を外した版'));
+ok(unguided.length === 6 && unguided.every(x => x.source?.found), `誘導を外した版 ${unguided.length} 問はすべて元にした問題が見つかる`);
 
 // AI の名前の一覧が tools/techreview.py と同じ（画面と取り込みで同じ名前を拒否する）
 const pyNames = /AI_NAMES = \(([^)]*)\)/.exec(fs.readFileSync(path.join(root, 'tools/techreview.py'), 'utf8'))[1].match(/'[^']+'/g).join(',');
@@ -79,7 +93,7 @@ try {
   watch(page);
   await page.goto(U);
   await page.waitForSelector('.list button');
-  ok(await listCount(page) === N && N >= 50, `下書き ${N} 件が並ぶ`);
+  ok(await listCount(page) === N && N >= 70, `下書きと新しい問題 ${N} 件が並ぶ`);
   ok(await lum(page) > 0.5, 'ライト：地が明るい');
 
   // 全件：数式が描け、幅 375 で横にはみ出さない。AI の判定を AI と示す
@@ -106,7 +120,26 @@ try {
   ok(await page.locator('.dr-issue').count() === 1, `答え・問題文の問題を目立たせる（${withIssue.id}）`);
   ok(await page.locator('.original').count() === 1 && (await page.locator('.original').textContent()).includes('公式の答え'), '元の問題文・公式の答え・今の解説を並べる');
 
+  // 新しい問題：アプリに入っていないと示す・元にした問題・AI の判定・入力の行
+  const npSrc = NP.find(x => x.source), npNoRev = NP.find(x => !x.aiReview.length);
+  await page.goto(U + '#' + npSrc.id); await page.reload();
+  await mathDone(page);
+  ok((await page.locator('.dr-new').textContent()).includes('まだアプリに入っていない'), `新しい問題は「まだアプリに入っていない」と示す（${npSrc.id}）`);
+  ok((await page.locator('.original').textContent()).includes(npSrc.source.id), `元にした問題（${npSrc.source.id}）の問題文を並べる`);
+  const npText = await page.locator('#dpanel').textContent();
+  ok(['問題文', '答え', '解説', '着想', '入力の行', 'テーマ', '小問ごとの独立な検算'].every(w => npText.includes(w)) && await page.locator('ol.dr-input li').count() === npSrc.problem.input.length,
+    '新しい問題：テーマ・問題文・答え・解説・着想・入力の行・AI の判定を出す');
+  if (npNoRev) {
+    await page.goto(U + '#' + npNoRev.id); await page.reload();
+    await mathDone(page);
+    ok((await page.locator('.aibox').textContent()).includes('判定のファイルが drafts/ に無い'), `AI の判定が無い新しい問題はそう示す（${npNoRev.id}）`);
+  }
+
   // 絞り込み
+  await page.selectOption('#dfilt', 'draft');
+  ok(await listCount(page) === ND, `絞り込み：解説の下書き ${ND} 件`);
+  await page.selectOption('#dfilt', 'newproblem');
+  ok(await listCount(page) === NP.length && (await page.locator('#dfilt option[value="newproblem"]').textContent()).startsWith('新しい問題（AI 作成）'), `絞り込み：新しい問題（AI 作成） ${NP.length} 件`);
   await page.selectOption('#dfilt', 'answer');
   ok(await listCount(page) === DATA.counts.answerIssue && DATA.counts.answerIssue > 0, `絞り込み：答え・問題文の問題 ${DATA.counts.answerIssue} 件`);
   await page.selectOption('#dfilt', 'aifix');
@@ -148,12 +181,19 @@ try {
   ok(!(await stored(page))[second.id], '同じボタンをもう一度押すと取り消し');
   await page.locator('.decide button[data-d="fix"]').click();
   ok((await stored(page))[second.id]?.decision === 'fix', '直してから採用を記録');
+  // 新しい問題の判断
+  const np = NP[NP.length - 1];
+  await page.locator(`.list button[data-id="${np.id}"]`).click();
+  await page.locator('#dnote').fill('段階を確かめる');
+  await page.locator('.decide button[data-d="hold"]').click();
+  st = await stored(page);
+  ok(st[np.id]?.decision === 'hold' && st[np.id].kind === 'newproblem' && st[np.id].digest === np.digest && st[np.id].note === '段階を確かめる', `新しい問題の判断を種類・指紋つきで記録（${np.id}）`);
 
   // 再読み込みで残る
   await page.reload();
   await page.waitForSelector('.list button');
   st = await stored(page);
-  ok(st[first.id]?.decision === 'adopt' && st[second.id]?.decision === 'fix' && (await page.inputValue('#reviewer')) === 'テスト確認者', '再読み込みしても判断と確認者が残る');
+  ok(st[first.id]?.decision === 'adopt' && st[second.id]?.decision === 'fix' && st[np.id]?.decision === 'hold' && (await page.inputValue('#reviewer')) === 'テスト確認者', '再読み込みしても判断と確認者が残る');
   await page.locator(`.list button[data-id="${first.id}"]`).click();
   ok((await page.locator('.decide button.on').textContent()) === '採用' && (await page.inputValue('#dnote')).includes('要確認'), '再読み込みのあとも選んだ判断とメモが出る');
 
@@ -163,13 +203,17 @@ try {
   const csv = fs.readFileSync(csvPath, 'utf8');
   ok(csv.startsWith('\ufeffkind,problem_id,group,digest,decision,reviewer,date,note\r\n'), 'CSV：BOM と列名');
   ok(csv.includes(`draft,${first.id},${first.group},${first.digest},adopt,テスト確認者,`) && csv.includes('"式 (3) の符号, ""要確認"""'), 'CSV：行の中身とメモの引用');
-  ok(csv.trim().split('\r\n').length === 3, 'CSV：判断 2 件');
+  ok(csv.includes(`newproblem,${np.id},${np.group},${np.digest},hold,テスト確認者,`), 'CSV：新しい問題の行は kind newproblem');
+  ok(csv.trim().split('\r\n').length === 4, 'CSV：判断 3 件');
 
   // 読み込み（別の端末の続き）：指紋の合わない行・AI の名前の行は入れない
   const third = DATA.items[2];
   const extra = [`draft,${third.id},${third.group},000000000000,adopt,テスト確認者,2026-12-27,古い版`,
     `draft,${DATA.items[3].id},${DATA.items[3].group},${DATA.items[3].digest},adopt,Claude,2026-12-27,AI`,
-    `draft,${DATA.items[4].id},${DATA.items[4].group},${DATA.items[4].digest},constructor,テスト確認者,2026-12-27,継承した名前`].join('\r\n') + '\r\n';
+    `draft,${DATA.items[4].id},${DATA.items[4].group},${DATA.items[4].digest},constructor,テスト確認者,2026-12-27,継承した名前`,
+    `draft,${NP[0].id},${NP[0].group},${NP[0].digest},adopt,テスト確認者,2026-12-27,種類が違う`,
+    `newproblem,${NP[1].id},${NP[1].group},000000000000,adopt,テスト確認者,2026-12-27,古い版`,
+    `newproblem,${NP[2].id},${NP[2].group},${NP[2].digest},adopt,ChatGPT,2026-12-27,AI`].join('\r\n') + '\r\n';
   fs.writeFileSync(path.join(dist, 'more.csv'), csv + extra);
   await page.evaluate(() => localStorage.removeItem('spinoza.review.drafts.v1'));
   await page.reload();
@@ -180,8 +224,10 @@ try {
   st = await stored(page);
   const msg = await page.locator('#pending').textContent();
   ok(st[first.id]?.decision === 'adopt' && st[second.id]?.decision === 'fix' && st[first.id].note.includes('"要確認"'), 'CSV を読み込むと判断が戻る（メモも）');
+  ok(st[np.id]?.decision === 'hold' && st[np.id].kind === 'newproblem' && st[np.id].note === '段階を確かめる', 'CSV を読み込むと新しい問題の判断も戻る');
   ok(!st[third.id] && !st[DATA.items[3].id] && !st[DATA.items[4].id], '指紋の合わない行・AI の名前の行・判断の名前が不明（constructor）の行は入れない');
-  ok(/読み込み 2 件/.test(msg) && /入れなかった行 3 件/.test(msg) && /下書きが変わったもの 1 件/.test(msg), `入れなかった行と、下書きが変わった行の数を知らせる（${msg}）`);
+  ok(!st[NP[0].id] && !st[NP[1].id] && !st[NP[2].id], '新しい問題でも，種類の違う行・指紋の合わない行・AI の名前の行は入れない');
+  ok(/読み込み 3 件/.test(msg) && /入れなかった行 6 件/.test(msg) && /下書きが変わったもの 2 件/.test(msg), `入れなかった行と、下書きが変わった行の数を知らせる（${msg}）`);
 
   // この端末の判断の方が新しければ，古い日付の行で置き換えない
   fs.writeFileSync(path.join(dist, 'old.csv'), '\ufeffkind,problem_id,group,digest,decision,reviewer,date,note\r\n'
@@ -206,7 +252,7 @@ try {
   await page.waitForSelector('.decide');
   ok((await page.locator('.decide').textContent()).includes('下書きが変わった') && await page.locator('.decide button.on').count() === 0, '下書きが変わった判断は無効と示す');
   await page.selectOption('#dfilt', 'undecided');
-  ok(await listCount(page) === N - 1, '下書きが変わった判断は未判断に数える');
+  ok(await listCount(page) === N - 2, '下書きが変わった判断は未判断に数える（判断 3 件のうち 1 件が無効）');
   ok(await overflow(page) <= 1, '幅 375：判断のあとも横にはみ出さない');
   ok(errs.length === 0, `ライト：スクリプトの誤り・CSP の違反なし（${errs.slice(0, 3).join(' / ')}）`);
   await ctx.close();

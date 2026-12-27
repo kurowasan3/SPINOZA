@@ -146,17 +146,18 @@ CSV の列：`kind, card_id, aspect, result, problem_id, technique_id, decision,
 - 物理図 7 枚の確認は、このワークベンチにはまだ入れていない。
 - 「適切」と取り込んだ既存の結びつきは、アプリ上の見た目は変わらない（確定の印は記録だけ）。
 
-## 8. 解説の下書きの確認画面（review/drafts.html）
+## 8. 解説の下書きと新しい問題の確認画面（review/drafts.html）
 
-AI が書いた解説の下書き（`drafts/solutions/V019-EXPL-<n>.json` の 50 問と、誤り確定の直し方 `V019-ERRATA.json` の 5 問）を、人が元の問題と並べて読み、採るかどうかを決めるための画面。**下書きも、別の AI の判定（`V019-EXPL-review*.json`）も AI のもので、人の確認ではない。** 画面でも「AI の判定（人の確認ではない）」と書いて別の枠に出す。
+AI が書いた解説の下書き（`drafts/solutions/V019-EXPL-<n>.json` の 50 問と、誤り確定の直し方 `V019-ERRATA.json` の 5 問）を、人が元の問題と並べて読み、採るかどうかを決めるための画面。v0.19.13 から、**AI が作った新しい問題で content/ にまだ入っていないもの**（`new/v018-derivations.json`・`new/v019-designs-es.json`・`new/v019-designs-mw.json`・`new/v019-unguided.json`・`new/v019-unguided-2.json` の 19 問）も同じ画面で確認する。**下書きも、別の AI の判定（`V019-EXPL-review*.json`）も AI のもので、人の確認ではない。** 画面でも「AI の判定（人の確認ではない）」と書いて別の枠に出す。
 
-開く：**手元だけ**。`python3 -m http.server` でリポジトリの直下を配信して `review/drafts.html` を開く。人の確認前の AI の下書きと答えの直しの案を含むので，配信版には入れない（`build_dist.py` が `review/drafts.*` を除き，`tests/data_tools_test.py` と `tests/e2e_drafts.mjs` が確かめる）。確認ワークベンチ（`review/index.html`）からはリンクしていない。アプリからもリンクしない・Service Worker は保存しない・`noindex`。商用版には `review/` ごと入らない。
+開く：**手元だけ**。`python3 -m http.server` でリポジトリの直下を配信して `review/drafts.html` を開く。人の確認前の AI の下書き・答えの直しの案・アプリに入っていない新しい問題を含むので，配信版には入れない（`build_dist.py` が `review/drafts.*` を除き，`tests/data_tools_test.py` と `tests/e2e_drafts.mjs` が確かめる）。確認ワークベンチ（`review/index.html`）からはリンクしていない。アプリからもリンクしない・Service Worker は保存しない・`noindex`。商用版には `review/` ごと入らない。
 
 - データ：`python3 tools/make_draft_review_data.py` が `review/drafts.json` を作る（`--check` は古いかどうかだけ。`tests/run.mjs` に入っている）。下書き・判定・元の問題（`content/problems/`）を読むだけで、どれも書き換えない。
 - 1 問ごとに：元の問題文・公式の答え・今の解説（とテーマ・段階）／下書き（テーマの案・解説・見つかった問題・AI の検算・退けた指摘。ERRATA は置き換える箇所ごとの直し方）／答え・問題文の問題（`answerIssue`。赤い枠で目立たせる）／AI の判定。広い画面では元の問題と下書きを横に並べ、スマホでは縦に並べる。
-- 絞り込み：すべて・答え・問題文に問題あり・AI の判定が「直してから」・未判断。
+- **新しい問題（kind `newproblem`）**：「この問題はまだアプリに入っていない」と示し、テーマ・科目・分野・段階・目安の時間・タグ・問題文・答え・解説・着想・入力の行（答えの照合用）を出す。誘導を外した版は元にした問題の ID（AI の判定の `from`、無ければ設計メモの見出し「（元 …）」）を読み、content/ にある元の問題文と公式の答えを横に並べる。設計メモ（`drafts/designs/*.md`。v0.18 の 7 問は `docs/SPINOZA_V018_AUDIT.md` §5.3）はパスだけ示す。AI の判定は `drafts/designs/*review*.json`（`spinoza.designReview/1`：小問ごとの独立な検算・必ず直すところ・厳密さの指摘・鍵となる考えを渡していないか・段階・元の問題より良くなったか）を同じ黄色の枠「AI の判定（人の確認ではない）」に出す。**v0.18 の 7 問（`new/v018-derivations.json`）には drafts/ に AI の判定のファイルが無い**（画面にもそう出す。検算は `tests/v018_physics_test.py`）。content/ に入った問題は自動で外れる（`warnings.newProblemsAlreadyInContent`）。
+- 絞り込み：すべて・解説の下書き・新しい問題（AI 作成）・答え・問題文に問題あり・AI の判定が「直してから」（新しい問題の判定も数える）・未判断。
 - 人の判断：**採用・直してから採用・採用しない・保留**とメモ。確認者が空・AI の名前（解法カードと同じ規則）では記録しない。判断はこの端末（localStorage の `spinoza.review.drafts.v1`）に置く。
-- **指紋（digest）**：判断した下書きの中身（解説・`answerIssue`・テーマの案。ERRATA は `fix`）の sha256 の先頭 12 文字。下書きが変わると前の判断は「下書きが変わった：判断をやり直す」になり、未判断に数える。元の問題の変更は指紋に入れていない。
-- CSV の列：`kind（draft）, problem_id, group, digest, decision（adopt|fix|reject|hold）, reviewer, date, note`（BOM つき UTF-8）。読み込むと別の端末の続きに戻せる。指紋の合わない行・AI の名前の行は入れず、入れなかった行の数（うち下書きが変わった行の数）を出す。
-- **この CSV を content/ に取り込む道具はまだ無い。** 下書きを content/ に反映するのは、人が CSV の判断を見て行う。
-- テスト：`tests/e2e_drafts.mjs`（全件の数式が描ける・幅 375 で横にはみ出さない・絞り込み・AI の名前を拒否・再読み込みで残る・CSV の往復・古い指紋の行を入れない・ダーク）。
+- **指紋（digest）**：判断した下書きの中身（解説・`answerIssue`・テーマの案。ERRATA は `fix`）の sha256 の先頭 12 文字。下書きが変わると前の判断は「下書きが変わった：判断をやり直す」になり、未判断に数える。元の問題の変更は指紋に入れていない。新しい問題の指紋は `{q, answer, solution, input, level, idea, theme, tags, minutes, field, subject}` の sha256 の先頭 12 文字（問題が変わると判断をやり直す）。新しい問題を加えたときも、下書きの指紋の作り方は変えていない（前の判断はそのまま有効）。
+- CSV の列：`kind（draft|newproblem）, problem_id, group, digest, decision（adopt|fix|reject|hold）, reviewer, date, note`（BOM つき UTF-8）。読み込むと別の端末の続きに戻せる。指紋の合わない行・AI の名前の行・知らない ID や判断・種類（kind）が項目と合わない行は入れず、この端末の判断の方が新しい日付なら置き換えず、入れなかった行の数（うち下書きが変わった行の数）を出す。
+- **この CSV を content/ に取り込む道具はまだ無い。** 下書きを content/ に反映するのも、新しい問題を content/ に入れる（管理表 → `tools/make_xlsx.py`）のも、人が CSV の判断を見て行う。
+- テスト：`tests/e2e_drafts.mjs`（種類ごとの数と、新しい問題が new/ の 5 ファイルの全問で content/ に無いこと・新しい問題の表示と元にした問題・新しい問題の判断と CSV の往復・全件の数式が描ける・幅 375 で横にはみ出さない・絞り込み・AI の名前を拒否・再読み込みで残る・CSV の往復・古い指紋の行を入れない・ダーク）。
