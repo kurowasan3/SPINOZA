@@ -148,7 +148,7 @@ CSV の列：`kind, card_id, aspect, result, problem_id, technique_id, decision,
 
 ## 8. 解説の下書きと新しい問題の確認画面（review/drafts.html）
 
-AI が書いた解説の下書き（`drafts/solutions/V019-EXPL-<n>.json` の 60 問（v0.19.16 時点）と、誤り確定の直し方 `V019-ERRATA.json` の 5 問）を、人が元の問題と並べて読み、採るかどうかを決めるための画面。v0.19.13 から、**AI が作った新しい問題で content/ にまだ入っていないもの**（`new/v018-derivations.json`・`new/v019-designs-es.json`・`new/v019-designs-mw.json`・`new/v019-unguided.json`・`new/v019-unguided-2.json`・`new/v019-unguided-3.json` の 22 問）も同じ画面で確認する。**下書きも、別の AI の判定（`V019-EXPL-review*.json`）も AI のもので、人の確認ではない。** 画面でも「AI の判定（人の確認ではない）」と書いて別の枠に出す。
+AI が書いた解説の下書き（`drafts/solutions/V019-EXPL-<n>.json` の 60 問（v0.19.16 時点）と、誤り確定の直し方 `V019-ERRATA.json` の 5 問）を、人が元の問題と並べて読み、採るかどうかを決めるための画面。v0.19.13 から、**AI が作った新しい問題で content/ にまだ入っていないもの**（`new/v018-derivations.json`・`new/v019-designs-es.json`・`new/v019-designs-mw.json`・`new/v019-unguided.json`・`new/v019-unguided-2.json`・`new/v019-unguided-3.json`・`new/v019-thin.json` の 25 問）も同じ画面で確認する。**下書きも、別の AI の判定（`V019-EXPL-review*.json`）も AI のもので、人の確認ではない。** 画面でも「AI の判定（人の確認ではない）」と書いて別の枠に出す。
 
 開く：**手元だけ**。`python3 -m http.server` でリポジトリの直下を配信して `review/drafts.html` を開く。人の確認前の AI の下書き・答えの直しの案・アプリに入っていない新しい問題を含むので，配信版には入れない（`build_dist.py` が `review/drafts.*` を除き，`tests/data_tools_test.py` と `tests/e2e_drafts.mjs` が確かめる）。確認ワークベンチ（`review/index.html`）からはリンクしていない。アプリからもリンクしない・Service Worker は保存しない・`noindex`。商用版には `review/` ごと入らない。
 
@@ -161,4 +161,4 @@ AI が書いた解説の下書き（`drafts/solutions/V019-EXPL-<n>.json` の 60
 - CSV の列：`kind（draft|newproblem）, problem_id, group, digest, decision（adopt|fix|reject|hold）, reviewer, date, note`（BOM つき UTF-8）。読み込むと別の端末の続きに戻せる。指紋の合わない行・AI の名前の行・知らない ID や判断・種類（kind）が項目と合わない行は入れず、この端末の判断の方が新しい日付なら置き換えず、入れなかった行の数（うち下書きが変わった行の数）を出す。
 - **取り込み（v0.19.15〜）**：`python3 tools/import_draft_decisions.py FILE.csv [--dry-run]`、そのあと `python3 tools/build_app_data.py` と `python3 tools/make_draft_review_data.py`。採用（adopt）の行だけ content/ に入れる：解説の下書きは主な解説（とテーマの案。unit・topic も作り直す）を置き換え（人の確認の印がある問題は置き換えず「手で」）、新しい問題は `tools/add_new_problems.py` と同じ変換で足す（検証の印は「未」のまま）。答え・問題文の問題（`answerIssue`）がある下書き・誤りの直し方（ERRATA）・直してから採用（fix）は書かず「手で行うこと」に出す（答え・問題文は人が直す）。1 行でも誤り（AI の名前・空の確認者・日付・知らない項目・**指紋が今の中身と合わない**）があれば何も書かない。同じ項目の行が複数なら日付の新しい方。再実行：記録に同じ項目・同じ指紋の採用があれば何もしない（取り込んだあとの人の直しを古い CSV で上書きしない）。
 - **人の確認の印（`quality.checks.human`）は変えない。** 採用は「この解説・問題を使ってよい」という判断で、答えを人が検算したことではないため。判断の記録は `content/draft_decisions_log.jsonl` に足す（誰が・いつ・どの指紋の中身を採ったか。消さない）。管理表に反映するには、管理表のある環境で `tools/make_xlsx.py`。
-- テスト：`tests/import_draft_decisions_test.py`（取り込み）・`tests/e2e_drafts.mjs`（種類ごとの数と、新しい問題が new/ の 6 ファイルの全問で content/ に無いこと・新しい問題の表示と元にした問題・新しい問題の判断と CSV の往復・全件の数式が描ける・幅 375 で横にはみ出さない・絞り込み・AI の名前を拒否・再読み込みで残る・CSV の往復・古い指紋の行を入れない・ダーク）。
+- テスト：`tests/import_draft_decisions_test.py`（取り込み）・`tests/e2e_drafts.mjs`（種類ごとの数と、新しい問題が new/ の 7 ファイルの全問で content/ に無いこと・新しい問題の表示と元にした問題・新しい問題の判断と CSV の往復・全件の数式が描ける・幅 375 で横にはみ出さない・絞り込み・AI の名前を拒否・再読み込みで残る・CSV の往復・古い指紋の行を入れない・ダーク）。

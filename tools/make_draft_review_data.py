@@ -40,6 +40,7 @@ NEW_FILES = {
     'v019-unguided': 'drafts/designs/v019-unguided.md',
     'v019-unguided-2': 'drafts/designs/v019-unguided-2.md',
     'v019-unguided-3': 'drafts/designs/v019-unguided-3.md',
+    'v019-thin': 'drafts/designs/v019-thin.md',
 }
 LABEL = {'quote': '該当箇所', 'problem': '問題', 'corrected': '直し方', 'claim': '指摘', 'reason': '理由', 'note': '注'}
 
