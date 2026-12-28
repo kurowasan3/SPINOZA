@@ -1,0 +1,715 @@
+{
+ "schema": "spinoza.verifyBatch/1",
+ "by": "AI（Claude のサブエージェント 2 つ。問題文から先に解き，そのあと公式の答えと照合）",
+ "note": "AI の独立の検算で，人の確認ではない。content/ は変えていない。",
+ "date": "2026-12-29",
+ "selection": "level 4 の力学(ME)・電磁気(EM)・振動波動(WV)・特殊相対論(SR)で，監査の標本（sample_review.json）に入っておらず SymPy 等の検証の印も無い 65 問から，乱数（seed 20261229）で EM 6・ME 5・WV 5・SR 4 の 20 問",
+ "results": {
+  "EM-03-005": {
+   "verdict": "MINOR",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "3μrB0/(μr+2)",
+     "mine": "3μrB0/(μr+2)",
+     "agree": true,
+     "how": "l=1 Legendre matching by hand"
+    },
+    {
+     "part": "(2)",
+     "official": "3B0/2",
+     "mine": "3B0/2 (equator, tangential)",
+     "agree": true,
+     "how": "D=-b^3H0/2 → H_θ=-(3/2)H0 sinθ"
+    },
+    {
+     "part": "(3)",
+     "official": "9μrB0/[(2μr+1)(μr+2)-2(a/b)^3(μr-1)^2]",
+     "mine": "same",
+     "agree": true,
+     "how": "SymPy solve of 4 boundary eqs; difference simplifies to 0"
+    },
+    {
+     "part": "(4)",
+     "official": "9/(2μr(1-a^3/b^3))",
+     "mine": "same",
+     "agree": true,
+     "how": "SymPy limit μr·B/B0 → 9b^3/(2(b^3-a^3))"
+    }
+   ],
+   "calc": "μr=1000,a/b=0.9: 9/(2000·0.271)=0.0166 ✓ (solution says ≈1.7e-2). a→b gives 1 ✓.",
+   "issue": "Solution (3) remark: 'a→0 で (1) の場に「小さな球形空洞の因子」3μr/(2μr+1) がかかった形' — true only for the H-field (3H0/(μr+2)); (1)'s answer is B, and the cavity B equals (1)'s B times 3/(2μr+1), not 3μr/(2μr+1). Answers themselves are correct.",
+   "fix": "'a→0 で，(1) の球内の H 場 3H_0/(μ_r+2) に小さな球形空洞の因子 3μ_r/(2μ_r+1) がかかった形（B で言えば (1) の B に 3/(2μ_r+1) がかかる）'"
+  },
+  "EM-03-014": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "Br=μ0m1cosθ/(2πr^3), Bθ=μ0m1 sinθ/(4πr^3)",
+     "mine": "same",
+     "agree": true,
+     "how": "SymPy spherical curl of A_φ"
+    },
+    {
+     "part": "(2)",
+     "official": "Ua=-μ0m1m2/(2πr^3), Ub=+μ0m1m2/(4πr^3)",
+     "mine": "same",
+     "agree": true,
+     "how": "θ̂=-ẑ at equator"
+    },
+    {
+     "part": "(3)",
+     "official": "3μ0m1m2/(2πr^4)",
+     "mine": "same",
+     "agree": true,
+     "how": "-dU/dr (attractive)"
+    },
+    {
+     "part": "(4)",
+     "official": "-μ0m1m2√(1+3cos²θ)/(4πr^3)",
+     "mine": "same",
+     "agree": true,
+     "how": "|B| via SymPy = m1√(4-3sin²θ)/r^3"
+    }
+   ],
+   "calc": "",
+   "issue": "",
+   "fix": ""
+  },
+  "EM-03-015": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "2K0a",
+     "mine": "2K0a",
+     "agree": true,
+     "how": "∫_{-π/2}^{π/2}K0 cosφ a dφ"
+    },
+    {
+     "part": "(2)",
+     "official": "μ0K0/2",
+     "mine": "μ0K0/2",
+     "agree": true,
+     "how": "jump -2α=-μ0K0; A=αx → B=(0,-α)"
+    },
+    {
+     "part": "(3)",
+     "official": "μ0K0a²/(2r²)",
+     "mine": "same",
+     "agree": true,
+     "how": "|∇A| of αa²x/r²"
+    },
+    {
+     "part": "(4)",
+     "official": "μ0K0/(2a)",
+     "mine": "μ0K0/(2a)",
+     "agree": true,
+     "how": "β r² cos2φ, jump -4βa=-μ0K0, G=2β"
+    }
+   ],
+   "calc": "",
+   "issue": "",
+   "fix": ""
+  },
+  "EM-04-015": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "μ0NIS/(2x+μ0l/μ)",
+     "mine": "same",
+     "agree": true,
+     "how": "reluctance sum"
+    },
+    {
+     "part": "(2)",
+     "official": "μ0N²S/(2x+μ0l/μ)",
+     "mine": "same",
+     "agree": true,
+     "how": "NΦ/I"
+    },
+    {
+     "part": "(3)",
+     "official": "B²S/μ0",
+     "mine": "B²S/μ0",
+     "agree": true,
+     "how": "F=I²μ0N²S/(2x+μ0l/μ)² = Φ²/(μ0S)"
+    },
+    {
+     "part": "(4)",
+     "official": "μ0N²I²S/(4x²)(1-μ0l/(μx))",
+     "mine": "same",
+     "agree": true,
+     "how": "expand (1+ε/2x)^-2"
+    }
+   ],
+   "calc": "Example μ=2000μ0,l=0.3m,x=1mm: correction 15% ✓; NI=1000A,S=4cm²: leading 125.7 N ×0.865 ≈109 N ('約100 N' ok).",
+   "issue": "",
+   "fix": ""
+  },
+  "EM-05-005": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "nq²/(ε0m)",
+     "mine": "same",
+     "agree": true,
+     "how": "cold-plasma conductivity"
+    },
+    {
+     "part": "(2)",
+     "official": "c√(1-ωp²/ω²)",
+     "mine": "same",
+     "agree": true,
+     "how": "dω/dk"
+    },
+    {
+     "part": "(3)",
+     "official": "(1/c)(1+ωp²/(2ω²))",
+     "mine": "same",
+     "agree": true,
+     "how": "binomial"
+    },
+    {
+     "part": "(4)",
+     "official": "q²N/(8π²ε0mc)(1/f1²-1/f2²)",
+     "mine": "same",
+     "agree": true,
+     "how": "integrate along path, ω=2πf"
+    }
+   ],
+   "calc": "N=9e23 m^-2, 400 vs 1400 MHz: Δt=0.694 s ✓ ('約0.7 s'). Sign of J with e^{-iωt}: J=inq²E/(ωm) ✓.",
+   "issue": "",
+   "fix": ""
+  },
+  "EM-06-014": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "Qzz=4qa²cos²ωt, Qxx=-2qa²cos²ωt",
+     "mine": "same",
+     "agree": true,
+     "how": "direct"
+    },
+    {
+     "part": "(2)",
+     "official": "2ω",
+     "mine": "2ω",
+     "agree": true,
+     "how": "cos²→cos2ωt"
+    },
+    {
+     "part": "(3)",
+     "official": "4q²a⁴ω⁶/(15πε0c⁵)",
+     "mine": "same",
+     "agree": true,
+     "how": "SymPy: <ΣQ⃛²>=192q²a⁴ω⁶; /720π"
+    },
+    {
+     "part": "(4)",
+     "official": "16a²ω²/(5c²)",
+     "mine": "same",
+     "agree": true,
+     "how": "SymPy ratio"
+    }
+   ],
+   "calc": "Formula 1/(720πε0c^5) = Landau 1/(180c^5) Gaussian converted ✓; angular dist sin²θcos²θ ✓.",
+   "issue": "",
+   "fix": ""
+  },
+  "ME-01-005": {
+   "verdict": "MINOR",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "σv/(4ρ)",
+     "mine": "σv/(4ρ)",
+     "agree": true,
+     "how": "dm/dt=πr²σv=4πr²ρ ṙ"
+    },
+    {
+     "part": "(2)",
+     "official": "g/7",
+     "mine": "g/7",
+     "agree": true,
+     "how": "m∝t^6 → 7a=g; own RK4 from r0=1e-4: v/t→1.405 (g/7=1.400)"
+    },
+    {
+     "part": "(3)",
+     "official": "3/7",
+     "mine": "3/7",
+     "agree": true,
+     "how": "W=Cga t^8/8, KE=Ca²t^8/2 → KE/W=4/7; RK4 lost fraction 0.42856"
+    }
+   ],
+   "calc": "Dissipation rate = mgv - d(KE)/dt = 7mva-4mva = 3mva = ½ṁv² exactly.",
+   "issue": "Solution's closing remark says ½ṁv² is the KE of captured mass and 'ほぼ同量が散逸する'; in fact the dissipated power is exactly ½ṁv² (3mva = ½·(6m/t)·(at)²). Purely wording; answers correct.",
+   "fix": "'ほぼ同量' → '同量（ちょうど ½ṁv²）'"
+  },
+  "ME-01-015": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "a+mg/k",
+     "mine": "same",
+     "agree": true,
+     "how": "equilibrium"
+    },
+    {
+     "part": "(2)",
+     "official": "√(k/m), √(g/l)",
+     "mine": "same",
+     "agree": true,
+     "how": "quadratic L"
+    },
+    {
+     "part": "(3)",
+     "official": "3mg/k",
+     "mine": "3mg/k",
+     "agree": true,
+     "how": "k/m=4g/l"
+    },
+    {
+     "part": "(4)",
+     "official": "P=ml, Q=-mg/2",
+     "mine": "same",
+     "agree": true,
+     "how": "cubic terms of (m/2)(l+ξ)²θ̇² and mg(l+ξ)cosθ"
+    }
+   ],
+   "calc": "",
+   "issue": "",
+   "fix": ""
+  },
+  "ME-02-005": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "arctan√(m/M)",
+     "mine": "arctan√(m/M)",
+     "agree": true,
+     "how": "composition of reflections about n=(√M,√m) axis and X axis"
+    },
+    {
+     "part": "(2)",
+     "official": "31",
+     "mine": "31",
+     "agree": true,
+     "how": "exact event-driven simulation"
+    },
+    {
+     "part": "(3)",
+     "official": "314",
+     "mine": "314",
+     "agree": true,
+     "how": "simulation; π/θ=314.16"
+    }
+   ],
+   "calc": "θ(100)=0.09967, π/θ=31.52; θ(1e4)=0.0099997, π/θ=314.16.",
+   "issue": "",
+   "fix": ""
+  },
+  "ME-03-014": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "√(G(M+m)/a³)",
+     "mine": "same",
+     "agree": true,
+     "how": "two-body"
+    },
+    {
+     "part": "(2)",
+     "official": "3GMx/a³",
+     "mine": "same",
+     "agree": true,
+     "how": "expand GM/(a-x)² - ω²(a-x)"
+    },
+    {
+     "part": "(3)",
+     "official": "(m/3M)^{1/3}a",
+     "mine": "same",
+     "agree": true,
+     "how": "balance"
+    },
+    {
+     "part": "(4)",
+     "official": "(GmT²/(12π²))^{1/3}",
+     "mine": "same",
+     "agree": true,
+     "how": "Kepler a³/M=GT²/4π²"
+    }
+   ],
+   "calc": "Sun–Earth: GM_E=3.986e14, T=3.156e7 s → x1=1.50e9 m ✓.",
+   "issue": "",
+   "fix": ""
+  },
+  "ME-03-015": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "(1-e cos psi)sqrt(ma^3/k)",
+     "mine": "same",
+     "agree": true,
+     "how": "energy eq. by hand"
+    },
+    {
+     "part": "(2)",
+     "official": "t=(psi-e sin psi)sqrt(ma^3/k), T=2pi sqrt(ma^3/k)",
+     "mine": "same",
+     "agree": true,
+     "how": "integration; RK4 orbit returns to perihelion at T"
+    },
+    {
+     "part": "(3)",
+     "official": "(pi/2-e)sqrt(ma^3/k)",
+     "mine": "same",
+     "agree": true,
+     "how": "RK4: first r=a crossing 1.69306 vs 1.69303 (m=1.3,k=2.1,a=1.7,e=0.6)"
+    },
+    {
+     "part": "(4)",
+     "official": "1/2-e/pi",
+     "mine": "same",
+     "agree": true,
+     "how": "RK4 time fraction r<a 0.309015 vs 0.309014"
+    }
+   ],
+   "calc": "RK4 Kepler orbit, 2e5 steps/period",
+   "issue": "",
+   "fix": ""
+  },
+  "WV-01-014": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "eps a/2 (1-a^2/4)",
+     "mine": "same",
+     "agree": true,
+     "how": "averaging by hand"
+    },
+    {
+     "part": "(2)",
+     "official": "2",
+     "mine": "same",
+     "agree": true,
+     "how": ""
+    },
+    {
+     "part": "(3)",
+     "official": "2/sqrt(1+(4/a0^2-1)e^{-eps t})",
+     "mine": "same",
+     "agree": true,
+     "how": "RK4 of full vdP eps=0.05,a0=0.5: amp at t=20/40/80 = 0.776/1.164/1.764 vs 0.783/1.149/1.771 (O(eps) wiggle)"
+    },
+    {
+     "part": "(4)",
+     "official": "eps",
+     "mine": "same",
+     "agree": true,
+     "how": "f'(2)=-eps"
+    }
+   ],
+   "calc": "",
+   "issue": "",
+   "fix": ""
+  },
+  "WV-01-015": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "proof",
+     "mine": "verified",
+     "agree": true,
+     "how": "harmonic balance"
+    },
+    {
+     "part": "(2)",
+     "official": "A_max=F/(2m gamma w0), w_p=w0+3beta F^2/(32 m^2 gamma^2 w0^3)",
+     "mine": "same",
+     "agree": true,
+     "how": "backbone"
+    },
+    {
+     "part": "(3)",
+     "official": "sqrt3 gamma",
+     "mine": "same",
+     "agree": true,
+     "how": "disc of g'(u); numeric root count: 1 root max at 0.99 sigma_c, 3 roots at 1.01 sigma_c"
+    },
+    {
+     "part": "(4)",
+     "official": "16 m (gamma w0)^{3/2}/(3^{5/4} sqrt beta)",
+     "mine": "same",
+     "agree": true,
+     "how": "cusp g'=g''=0; numeric lower edge of 3-root window over sigma -> 0.0073993 vs formula 0.0073987 (gamma=0.01,w0=1,beta=0.3,m=1), monotone increasing in sigma"
+    }
+   ],
+   "calc": "",
+   "issue": "",
+   "fix": ""
+  },
+  "WV-02-015": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "(Oa^2+Ob^2)/2 ± sqrt(((Oa^2-Ob^2)/2)^2+c^2)",
+     "mine": "same",
+     "agree": true,
+     "how": "eigvals"
+    },
+    {
+     "part": "(2)",
+     "official": "2c",
+     "mine": "same",
+     "agree": true,
+     "how": ""
+    },
+    {
+     "part": "(3)",
+     "official": "2c/(Ob^2-Oa^2)",
+     "mine": "same",
+     "agree": true,
+     "how": "numpy eigh: 0.68182 both"
+    },
+    {
+     "part": "(4)",
+     "official": "2c/sqrt((Oa^2-Ob^2)^2+4c^2)",
+     "mine": "same",
+     "agree": true,
+     "how": "time series max|y| over t<5000: 0.563337 vs 0.563337"
+    }
+   ],
+   "calc": "",
+   "issue": "(note only) stability c<Oa*Ob implicitly assumed; |y|max is a supremum (attained only for incommensurate freqs) — statement already says 上限",
+   "fix": ""
+  },
+  "WV-04-014": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "2J1(u)/u",
+     "mine": "verified",
+     "agree": true,
+     "how": "mpmath 2D quad at u=2.3: 0.4694544 both"
+    },
+    {
+     "part": "(2)",
+     "official": "1.22",
+     "mine": "1.21967",
+     "agree": true,
+     "how": "mpmath root 3.8317/pi"
+    },
+    {
+     "part": "(3)",
+     "official": "0.838",
+     "mine": "0.83778",
+     "agree": true,
+     "how": "mpmath quad of 2J1^2/u"
+    },
+    {
+     "part": "(4)",
+     "official": "1.22 lambda f/D",
+     "mine": "same",
+     "agree": true,
+     "how": ""
+    }
+   ],
+   "calc": "",
+   "issue": "",
+   "fix": ""
+  },
+  "WV-05-014": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "sqrt((Tk^2+K)/mu)",
+     "mine": "same",
+     "agree": true,
+     "how": ""
+    },
+    {
+     "part": "(2)",
+     "official": "mu w^2 A^2/2",
+     "mine": "same",
+     "agree": true,
+     "how": ""
+    },
+    {
+     "part": "(3)",
+     "official": "S=-T y_x y_t, <S>=T k w A^2/2",
+     "mine": "same",
+     "agree": true,
+     "how": "continuity check by hand"
+    },
+    {
+     "part": "(4)",
+     "official": "Tk/(mu w)=dw/dk",
+     "mine": "same",
+     "agree": true,
+     "how": ""
+    }
+   ],
+   "calc": "",
+   "issue": "",
+   "fix": ""
+  },
+  "SR-01-015": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "lambda=1, cosh phi, -sinh phi",
+     "mine": "same",
+     "agree": true,
+     "how": "numpy/sympy matrix exp phi=0.7"
+    },
+    {
+     "part": "(2)",
+     "official": "-1",
+     "mine": "same",
+     "agree": true,
+     "how": "explicit matrices"
+    },
+    {
+     "part": "(3)",
+     "official": "1",
+     "mine": "same",
+     "agree": true,
+     "how": "explicit"
+    },
+    {
+     "part": "(4)",
+     "official": "theta=-ab",
+     "mine": "same",
+     "agree": true,
+     "how": "exact exp product a=1e-3,b=2e-3: M21/(ab)=-1.0000008, M12/(ab)=+1.0000008 -> e^{-ab Jz}"
+    }
+   ],
+   "calc": "",
+   "issue": "",
+   "fix": ""
+  },
+  "SR-03-005": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "sqrt((E1+mc^2)/(2mc^2))",
+     "mine": "same",
+     "agree": true,
+     "how": "explicit CM boost, E1=2.7"
+    },
+    {
+     "part": "(2)",
+     "official": "2mc^2/(E1+mc^2)",
+     "mine": "same",
+     "agree": true,
+     "how": "numeric for 3 CM angles: 0.540541"
+    },
+    {
+     "part": "(3)",
+     "official": "(E1-mc^2)/(E1+3mc^2)",
+     "mine": "same",
+     "agree": true,
+     "how": "numeric 0.298246"
+    },
+    {
+     "part": "(4)",
+     "official": "arccos(1/5)",
+     "mine": "same",
+     "agree": true,
+     "how": ""
+    }
+   ],
+   "calc": "",
+   "issue": "",
+   "fix": ""
+  },
+  "SR-03-014": {
+   "verdict": "MINOR",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "E/(npc)+(n^2-1)hw/(2npc)",
+     "mine": "same",
+     "agree": true,
+     "how": "4-momentum; numeric conservation residual 4e-16"
+    },
+    {
+     "part": "(2)",
+     "official": "1/(n beta), beta>1/n",
+     "mine": "same",
+     "agree": true,
+     "how": ""
+    },
+    {
+     "part": "(3)",
+     "official": "(n/sqrt(n^2-1)-1)Mc^2, arccos(1/n)",
+     "mine": "same",
+     "agree": true,
+     "how": "water e-: 0.264 MeV, 41.2 deg checked"
+    },
+    {
+     "part": "(4)",
+     "official": "2(npc-E)/(n^2-1)",
+     "mine": "same",
+     "agree": true,
+     "how": "cos theta=1 at this hw numerically"
+    }
+   ],
+   "calc": "",
+   "issue": "Solution (4) commentary: '高エネルギーの光子ほど (2) の角度より少し前方から外れた方向に出る' — recoil term increases cos theta, so higher-energy photons come out at a SMALLER angle (closer to the forward direction); 'from forward deviated' reads as the opposite. Answers are correct.",
+   "fix": "「(2) の角度より少し前方寄り（θ が小さい方向）に出る」に修正"
+  },
+  "SR-03-015": {
+   "verdict": "MINOR",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "(M^2-m^2)c^2/(2m)",
+     "mine": "same",
+     "agree": true,
+     "how": "invariant mass"
+    },
+    {
+     "part": "(2)",
+     "official": "eps1 sqrt((1-b)/(1+b))",
+     "mine": "same",
+     "agree": true,
+     "how": "numeric invariant mass = M"
+    },
+    {
+     "part": "(3)",
+     "official": "Delta/2",
+     "mine": "same",
+     "agree": true,
+     "how": ""
+    },
+    {
+     "part": "(4)",
+     "official": "(sqrt(g^2m^2+M^2-m^2)-gm)c^2/2, shift beta^2/2",
+     "mine": "same",
+     "agree": true,
+     "how": "numeric invariant mass = M; shift at M/m=1.0001,b=1e-3: 4.9995e-7 vs 5e-7 (exact series: beta^2 m/(2M))"
+    }
+   ],
+   "calc": "",
+   "issue": "Solution commentary: for beta=1e-5, beta^2/2=5e-11 vs first-order shift 1e-5 is a factor 2e5 (~5.3 orders), but text says '6 桁も小さい'.",
+   "fix": "「5 桁以上小さい」（約 2×10^5 分の1）に修正"
+  }
+ }
+}

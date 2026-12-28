@@ -6,7 +6,7 @@
 
 読むもの（どれも書き換えない）：
   drafts/solutions/V019-EXPL-<n>.json     AI の解説の下書き（schema spinoza.solutionDrafts/1）
-  drafts/solutions/V019-ERRATA.json       誤り確定の問題の直し方の下書き（同じ schema。解説の一部を置き換える形）
+  drafts/solutions/V019-ERRATA*.json      誤り確定の問題の直し方の下書き（同じ schema。解説の一部を置き換える形）
   drafts/solutions/V019-EXPL-review*.json 別の AI の判定（schema spinoza.draftReview/1）。AI の判定で、人の確認ではない
   content/problems/*.json                 元の問題（問題文・公式の答え・今の解説・テーマ・段階）
   new/<NEW_FILES>.json                    AI が作った新しい問題（content/ に入っていない。人の確認待ち）
@@ -51,9 +51,10 @@ def nat(pid):
 
 
 def group_key(g):
-    """V019-EXPL-1 … V019-EXPL-10、V019-ERRATA の順"""
-    tail = g.rsplit('-', 1)[-1]
-    return (0, int(tail)) if tail.isdigit() else (1, g)
+    """V019-EXPL-1 … V019-EXPL-10、V019-ERRATA、V019-ERRATA-2 … の順"""
+    m = re.fullmatch(r'(.*?)(?:-(\d+))?', g)
+    head, num = m.group(1), int(m.group(2) or 1)
+    return (1 if 'ERRATA' in head else 0, num, g)
 
 
 def digest(obj):
@@ -64,9 +65,9 @@ def digest(obj):
 def draft_files(root):
     d = root / 'drafts' / 'solutions'
     out = [f for f in sorted(d.glob('V019-EXPL-*.json')) if '-review' not in f.name]
-    if (d / 'V019-ERRATA.json').exists():
-        out.append(d / 'V019-ERRATA.json')
-    return out
+    # 誤りの直し方：V019-ERRATA.json（v0.19.1），V019-ERRATA-2.json（v0.19.19，標本の外の検算）…
+    errata = [f for f in d.glob('V019-ERRATA*.json') if re.fullmatch(r'V019-ERRATA(-\d+)?\.json', f.name)]
+    return out + sorted(errata, key=lambda f: group_key(f.stem))
 
 
 def review_files(root):
