@@ -148,7 +148,7 @@ CSV の列：`kind, card_id, aspect, result, problem_id, technique_id, decision,
 
 ## 8. 解説の下書きと新しい問題の確認画面（review/drafts.html）
 
-AI が書いた解説の下書き（`drafts/solutions/V019-EXPL-<n>.json` の 60 問（v0.19.16 時点）と、誤り確定の直し方 `V019-ERRATA.json` の 5 問）を、人が元の問題と並べて読み、採るかどうかを決めるための画面。v0.19.13 から、**AI が作った新しい問題で content/ にまだ入っていないもの**（`new/v018-derivations.json`・`new/v019-designs-es.json`・`new/v019-designs-mw.json`・`new/v019-unguided.json`・`new/v019-unguided-2.json`・`new/v019-unguided-3.json`・`new/v019-thin.json` の 25 問）も同じ画面で確認する。**下書きも、別の AI の判定（`V019-EXPL-review*.json`）も AI のもので、人の確認ではない。** 画面でも「AI の判定（人の確認ではない）」と書いて別の枠に出す。
+AI が書いた解説の下書き（`drafts/solutions/V019-EXPL-<n>.json` の 60 問（v0.19.16 時点）と、誤り確定の直し方 `V019-ERRATA.json` の 5 問と，標本の外の検算で見つかった言い回しの直し方 `V019-ERRATA-2.json` の 4 問）を、人が元の問題と並べて読み、採るかどうかを決めるための画面。v0.19.13 から、**AI が作った新しい問題で content/ にまだ入っていないもの**（`new/v018-derivations.json`・`new/v019-designs-es.json`・`new/v019-designs-mw.json`・`new/v019-unguided.json`・`new/v019-unguided-2.json`・`new/v019-unguided-3.json`・`new/v019-thin.json` の 25 問）も同じ画面で確認する。**下書きも、別の AI の判定（`V019-EXPL-review*.json`）も AI のもので、人の確認ではない。** 画面でも「AI の判定（人の確認ではない）」と書いて別の枠に出す。
 
 開く：**手元だけ**。`python3 -m http.server` でリポジトリの直下を配信して `review/drafts.html` を開く。人の確認前の AI の下書き・答えの直しの案・アプリに入っていない新しい問題を含むので，配信版には入れない（`build_dist.py` が `review/drafts.*` を除き，`tests/data_tools_test.py` と `tests/e2e_drafts.mjs` が確かめる）。確認ワークベンチ（`review/index.html`）からはリンクしていない。アプリからもリンクしない・Service Worker は保存しない・`noindex`。商用版には `review/` ごと入らない。
 
