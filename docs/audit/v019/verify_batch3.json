@@ -1,0 +1,748 @@
+{
+ "schema": "spinoza.verifyBatch/1",
+ "by": "AI（Claude のサブエージェント 2 つ。問題文から先に解き，そのあと公式の答えと照合）",
+ "note": "AI の独立の検算で，人の確認ではない。content/ は変えていない。",
+ "date": "2026-12-30",
+ "selection": "level 4 で，力学・電磁気・振動波動・特殊相対論（verify_batch2 の群）以外の科目のうち，監査の標本・verify_results・verify_batch2 に入っておらず SymPy 等の検証の印も無い 282 問から，乱数（seed 20261230）で単純に 20 問",
+ "results": {
+  "CM-02-007": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "p=k√(c²/v1²−1), s=k√(1−c²/v2²), v1<c<v2",
+     "mine": "same",
+     "agree": true,
+     "how": "wave eq. substitution"
+    },
+    {
+     "part": "(2)",
+     "official": "tan(pH)=μ2 s/(μ1 p)",
+     "mine": "same",
+     "agree": true,
+     "how": "BCs at z=H"
+    },
+    {
+     "part": "(3)",
+     "official": "ω_n=nπv1v2/(H√(v2²−v1²))",
+     "mine": "same",
+     "agree": true,
+     "how": "s→0 ⇒ pH=nπ, k=ω/v2"
+    },
+    {
+     "part": "(4)",
+     "official": "T1=2H√(v2²−v1²)/(v1v2), 2倍",
+     "mine": "same",
+     "agree": true,
+     "how": "direct"
+    }
+   ],
+   "calc": "H=30km,v1=3.5,v2=4.5 → T1=10.8 s (solution '約10 s' ok)",
+   "issue": "",
+   "quote": "",
+   "where": "",
+   "fix": ""
+  },
+  "EX-04-015": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "n/T, (n+1)/T",
+     "mine": "same",
+     "agree": true,
+     "how": "Gamma(n+1,T) posterior"
+    },
+    {
+     "part": "(2)",
+     "official": "(n+1)/T²",
+     "mine": "same",
+     "agree": true,
+     "how": "Gamma variance"
+    },
+    {
+     "part": "(3)",
+     "official": "ln10/T",
+     "mine": "same",
+     "agree": true,
+     "how": "1−e^{−rT}=0.9"
+    },
+    {
+     "part": "(4)",
+     "official": "(n+1/2)/T",
+     "mine": "same",
+     "agree": true,
+     "how": "Gamma(n+1/2,T)"
+    }
+   ],
+   "calc": "n=4,T=100: 0.040/0.050/0.045 ✓",
+   "issue": "",
+   "quote": "",
+   "where": "",
+   "fix": ""
+  },
+  "GR-03-014": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "√(M/r³)",
+     "mine": "same",
+     "agree": true,
+     "how": "sympy"
+    },
+    {
+     "part": "(2)",
+     "official": "M(r−6M)/r⁴",
+     "mine": "same",
+     "agree": true,
+     "how": "sympy V''/2 with circular L², times (dτ/dt)²=(r−3M)/r; diff=0"
+    },
+    {
+     "part": "(3)",
+     "official": "2π(1/√(1−6M/r)−1)",
+     "mine": "same",
+     "agree": true,
+     "how": "2πΩ/ω_r−2π"
+    },
+    {
+     "part": "(4)",
+     "official": "2π(√(5/2)−1)",
+     "mine": "same",
+     "agree": true,
+     "how": "numeric 3.6514 rad both"
+    }
+   ],
+   "calc": "ω_τ²=M(r−6M)/(r³(r−3M)) confirmed; V'(r)=0 and V=E² at circular L²,E² confirmed",
+   "issue": "",
+   "quote": "",
+   "where": "",
+   "fix": ""
+  },
+  "GR-03-015": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "proof",
+     "mine": "TOV residual ~1e-20 at random r, p(R)=0",
+     "agree": true,
+     "how": "sympy numeric substitution"
+    },
+    {
+     "part": "(2)",
+     "official": "(1−√(1−2M/R))/(3√(1−2M/R)−1)",
+     "mine": "same",
+     "agree": true,
+     "how": "y(0)=1"
+    },
+    {
+     "part": "(3)",
+     "official": "R/M>9/4",
+     "mine": "same",
+     "agree": true,
+     "how": "denominator zero"
+    },
+    {
+     "part": "(4)",
+     "official": "z=2",
+     "mine": "same",
+     "agree": true,
+     "how": "1/√(1/9)=3"
+    }
+   ],
+   "calc": "",
+   "issue": "",
+   "quote": "",
+   "where": "",
+   "fix": ""
+  },
+  "NU-02-005": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "ħ²/2J=E2/6, E4=10E2/3",
+     "mine": "same",
+     "agree": true,
+     "how": "I(I+1)"
+    },
+    {
+     "part": "(2)",
+     "official": "a=(100E2−9E4)/420, b=(10E2−3E4)/840, E6=(27E4−55E2)/5",
+     "mine": "same",
+     "agree": true,
+     "how": "sympy solve, diffs 0"
+    },
+    {
+     "part": "(3)",
+     "official": "15ħ²/(2MR²E2)",
+     "mine": "same",
+     "agree": true,
+     "how": "J=3ħ²/E2, J_rig=2MR²/5"
+    }
+   ],
+   "calc": "238U: E2=44.92 → E4 pred 149.7; E6=307.3 keV; ratio 0.530 ✓",
+   "issue": "",
+   "quote": "",
+   "where": "",
+   "fix": ""
+  },
+  "NU-04-005": {
+   "verdict": "MINOR",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "(√E_G k_BT/2)^{2/3}",
+     "mine": "same",
+     "agree": true,
+     "how": "sympy f'=0"
+    },
+    {
+     "part": "(2)",
+     "official": "E_G=2π²α²μc², E0=(π²α²μc²k_B²T²/2)^{1/3}",
+     "mine": "same",
+     "agree": true,
+     "how": "substitution"
+    },
+    {
+     "part": "(3)",
+     "official": "4√(E0k_BT/3)",
+     "mine": "same",
+     "agree": true,
+     "how": "sympy f''(E0)=3/(2E0kT)"
+    },
+    {
+     "part": "(4)",
+     "official": "(π²α²μc²/(2k_BT))^{1/3}−2/3",
+     "mine": "same",
+     "agree": true,
+     "how": "τ/3−2/3; numeric dlnI/dlnT at E_G=1e4,kT=3: 10.248; minus 3/2 = 8.748 vs (τ−2)/3=8.744"
+    }
+   ],
+   "calc": "Sun: E_G≈493 keV, E0≈5.90 keV, Δ≈6.4 keV, ν≈3.90 all ✓",
+   "issue": "Statement says ⟨σv⟩ ∝ ∫exp(...)dE, omitting the T-dependent prefactor (k_BT)^{-3/2} of the Maxwell average. Taken literally, d ln/d ln T of the integral alone is τ/3+5/6 (verified numerically), contradicting the given ν=(τ−2)/3, which (and the solution's T^{-2/3}e^{-τ}) needs the (k_BT)^{-3/2}. Answers are correct.",
+   "quote": "$\\langle\\sigma v\\rangle \\propto \\displaystyle\\int_0^\\infty",
+   "where": "statement",
+   "fix": "$\\langle\\sigma v\\rangle \\propto (k_BT)^{-3/2}\\displaystyle\\int_0^\\infty"
+  },
+  "PM-03-005": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "resonant cos ω0t from cos³",
+     "mine": "same",
+     "agree": true,
+     "how": "identity"
+    },
+    {
+     "part": "(2)",
+     "official": "ω0+3εA²/(8ω0)",
+     "mine": "same",
+     "agree": true,
+     "how": "Lindstedt; RK4 ε=0.01,A=1: ω=1.00374 vs 1.00375"
+    },
+    {
+     "part": "(3)",
+     "official": "1+θ0²/16",
+     "mine": "same",
+     "agree": true,
+     "how": "ε=−ω0²/6; exact K(k) at θ0=0.2: 1.002506 vs 1.0025"
+    }
+   ],
+   "calc": "",
+   "issue": "",
+   "quote": "",
+   "where": "",
+   "fix": ""
+  },
+  "PM-05-014": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "2sin2Nt/(π sin t)",
+     "mine": "same",
+     "agree": true,
+     "how": "telescoping"
+    },
+    {
+     "part": "(2)",
+     "official": "π/(2N)",
+     "mine": "same",
+     "agree": true,
+     "how": "numeric N=200 argmax"
+    },
+    {
+     "part": "(3)",
+     "official": "(2/π)Si(π)≈1.179",
+     "mine": "same",
+     "agree": true,
+     "how": "numeric S_200 max 1.17898"
+    },
+    {
+     "part": "(4)",
+     "official": "≈0.0895 (約9%)",
+     "mine": "same",
+     "agree": true,
+     "how": "0.179/2"
+    }
+   ],
+   "calc": "",
+   "issue": "",
+   "quote": "",
+   "where": "",
+   "fix": ""
+  },
+  "PP-01-015": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "πp/M",
+     "mine": "same",
+     "agree": true,
+     "how": "numeric M=5,m1=1,m2=2"
+    },
+    {
+     "part": "(2)",
+     "official": "pA/(8πM²)",
+     "mine": "same",
+     "agree": true,
+     "how": "factors"
+    },
+    {
+     "part": "(3)",
+     "official": "g²β/(16πM)",
+     "mine": "same",
+     "agree": true,
+     "how": "p=Mβ/2"
+    },
+    {
+     "part": "(4)",
+     "official": "g²β/(32πM)",
+     "mine": "same",
+     "agree": true,
+     "how": "identical-particle 1/2, M=−ig"
+    }
+   ],
+   "calc": "",
+   "issue": "",
+   "quote": "",
+   "where": "",
+   "fix": ""
+  },
+  "QF-04-013": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "[Λ²−M²ln(1+Λ²/M²)]/(32π²)",
+     "mine": "same",
+     "agree": true,
+     "how": "sympy integral, diff 0"
+    },
+    {
+     "part": "(2)",
+     "official": "1/(64π²)",
+     "mine": "same",
+     "agree": true,
+     "how": "∫M²lnM² dM²"
+    },
+    {
+     "part": "(3)",
+     "official": "c=−25/6",
+     "mine": "same",
+     "agree": true,
+     "how": "sympy 4th derivative: 24ℓ+100"
+    },
+    {
+     "part": "(4)",
+     "official": "11/3−32π²/(3λ)",
+     "mine": "same",
+     "agree": true,
+     "how": "V'=0 solved"
+    }
+   ],
+   "calc": "",
+   "issue": "",
+   "quote": "",
+   "where": "",
+   "fix": ""
+  },
+  "QF-04-015": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "3mω²/(2g)",
+     "mine": "3mω²/(2g)",
+     "agree": true,
+     "how": "sympy solve"
+    },
+    {
+     "part": "(2)",
+     "official": "6m³ω⁵/(5g²)",
+     "mine": "6m³ω⁵/(5g²)",
+     "agree": true,
+     "how": "sympy integral, difference=0"
+    },
+    {
+     "part": "(3)",
+     "official": "R_c=3σ/ε, S_B=27π²σ⁴/(2ε³)",
+     "mine": "same",
+     "agree": true,
+     "how": "sympy"
+    },
+    {
+     "part": "(4)",
+     "official": "descriptive",
+     "mine": "negative mode -> factor i/2 -> Im E",
+     "agree": true,
+     "how": "standard Coleman/Callan argument"
+    }
+   ],
+   "calc": "S_B=2mω x_t²·4/15 = 6m³ω⁵/(5g²) checked symbolically; S(R_c)=54-81/2=27/2 π²σ⁴/ε³",
+   "issue": "",
+   "quote": "",
+   "where": "",
+   "fix": ""
+  },
+  "QF-07-013": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "N_c/3",
+     "mine": "N_c/3",
+     "agree": true,
+     "how": "arith"
+    },
+    {
+     "part": "(2)",
+     "official": "G²m³/(64π)",
+     "mine": "G²m³/(64π)",
+     "agree": true,
+     "how": "k1·k2=m²/2, Σ|M|²=G²m⁴/2"
+    },
+    {
+     "part": "(3)",
+     "official": "α²N_c²m³/(576π³f²)",
+     "mine": "same",
+     "agree": true,
+     "how": "substitution; N_c=3 -> α²m³/(64π³f²) textbook"
+    },
+    {
+     "part": "(4)",
+     "official": "1/9",
+     "mine": "1/9",
+     "agree": true,
+     "how": "N_c² scaling"
+    }
+   ],
+   "calc": "Numerics: α=1/137.04,m=134.98MeV,f=92.1MeV -> Γ=7.780 eV, ħ/Γ=8.46e-17 s, Γ/9=0.864 eV — all match solution. Pol sum 2(k1·k2)² checked in rest frame (8E⁴).",
+   "issue": "",
+   "quote": "",
+   "where": "",
+   "fix": ""
+  },
+  "QM-01-005": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "κ(1+tanhκa)=2κ0 / κ(1+cothκa)=2κ0",
+     "mine": "same",
+     "agree": true,
+     "how": "matching at delta"
+    },
+    {
+     "part": "(2)",
+     "official": "α>ħ²/(2ma)",
+     "mine": "κ0a>1/2",
+     "agree": true,
+     "how": "κ->0 limit of odd LHS =1/a"
+    },
+    {
+     "part": "(3)",
+     "official": "2mα²/ħ² e^{-2mαa/ħ²}",
+     "mine": "same",
+     "agree": true,
+     "how": "expansion; mpmath root check"
+    },
+    {
+     "part": "(4)",
+     "official": "πħ³/(2mα²) e^{2mαa/ħ²}",
+     "mine": "πħ/ΔE",
+     "agree": true,
+     "how": "phase π"
+    }
+   ],
+   "calc": "κ0=1,a=4: exact (κ+²-κ-²)/2=6.70932e-4 vs approx 2κ0²e^{-8}=6.70925e-4",
+   "issue": "",
+   "quote": "",
+   "where": "",
+   "fix": ""
+  },
+  "QM-02-005": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "2√(ω0ω1)/(ω0+ω1)",
+     "mine": "same",
+     "agree": true,
+     "how": "Gaussian overlap"
+    },
+    {
+     "part": "(2)",
+     "official": "P1=0, P2=√2/27",
+     "mine": "same",
+     "agree": true,
+     "how": "numerical overlap integrals with Hermite functions: P0=0.942809, P2=0.0523783=√2/27"
+    },
+    {
+     "part": "(3)",
+     "official": "5ħω0/4",
+     "mine": "5ħω0/4",
+     "agree": true,
+     "how": "<p²>/2m+½mω1²<x²>"
+    }
+   ],
+   "calc": "numeric grid overlaps match to 1e-12",
+   "issue": "",
+   "quote": "",
+   "where": "",
+   "fix": ""
+  },
+  "RQ-04-013": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "T²/12",
+     "mine": "T²/12",
+     "agree": true,
+     "how": "(1/2π²)T²·π²/6"
+    },
+    {
+     "part": "(2)",
+     "official": "λT²/24",
+     "mine": "λT²/24",
+     "agree": true,
+     "how": "6 pairings"
+    },
+    {
+     "part": "(3)",
+     "official": "√(6/λ)μ",
+     "mine": "same",
+     "agree": true,
+     "how": "V'=0"
+    },
+    {
+     "part": "(4)",
+     "official": "T_c=√(24/λ)μ, T_c/v=2",
+     "mine": "same",
+     "agree": true,
+     "how": ""
+    }
+   ],
+   "calc": "standard high-T result",
+   "issue": "",
+   "quote": "",
+   "where": "",
+   "fix": ""
+  },
+  "RQ-04-014": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "-M³/3",
+     "mine": "-M³/3",
+     "agree": true,
+     "how": "s=-1/2"
+    },
+    {
+     "part": "(2)",
+     "official": "-π²ħc/(720d³)",
+     "mine": "same",
+     "agree": true,
+     "how": "sympy with ζ(-3)=1/120"
+    },
+    {
+     "part": "(3)",
+     "official": "-π²ħc/(240d⁴)",
+     "mine": "same",
+     "agree": true,
+     "how": "derivative"
+    },
+    {
+     "part": "(4)",
+     "official": "(π²ħc/(240p0))^{1/4}, 16",
+     "mine": "same",
+     "agree": true,
+     "how": ""
+    }
+   ],
+   "calc": "p0=1atm -> d0≈10.6 nm; d=1μm -> 1.3e-3 Pa, consistent with solution's remarks",
+   "issue": "",
+   "quote": "",
+   "where": "",
+   "fix": ""
+  },
+  "SM-05-014": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "γω/(m[(ω0²-ω²)²+γ²ω²])",
+     "mine": "same",
+     "agree": true,
+     "how": "algebra"
+    },
+    {
+     "part": "(2)",
+     "official": "k_BT/(mω0²)",
+     "mine": "same",
+     "agree": true,
+     "how": "mpmath quad: 0.7 vs 0.7"
+    },
+    {
+     "part": "(3)",
+     "official": "ħ/(2mω0) coth(ħω0/2k_BT)",
+     "mine": "same",
+     "agree": true,
+     "how": "mpmath quad with γ=0.002: 0.815149 vs 0.815186"
+    },
+    {
+     "part": "(4)",
+     "official": "ħ/(2mω0)",
+     "mine": "same",
+     "agree": true,
+     "how": "limit"
+    }
+   ],
+   "calc": "numerical full integrals agree with weak-damping formula to O(γ)",
+   "issue": "Not an error, wording nit only: in (3) the solution says 'ωχ'' を ω0²·χ''/ω と見て'; the step actually used is χ''=ω·(χ''/ω)≈|ω0|·χ''/ω near the peaks. Result is right.",
+   "quote": "",
+   "where": "",
+   "fix": ""
+  },
+  "SM-07-013": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "-vτ(1-e^{-t/τ})",
+     "mine": "same",
+     "agree": true,
+     "how": "mean OU eq"
+    },
+    {
+     "part": "(2)",
+     "official": "γv²[t-τ(1-e^{-t/τ})]",
+     "mine": "same",
+     "agree": true,
+     "how": "W=-κv∫y"
+    },
+    {
+     "part": "(3)",
+     "official": "2k_BT·<W>",
+     "mine": "same",
+     "agree": true,
+     "how": "independent: Var W=κ²v²·Var∫δy, stationary OU var k_BT/κ, corr τ -> 2k_BTγv²[t-τ(1-e^{-t/τ})], agrees with Jarzynski"
+    },
+    {
+     "part": "(4)",
+     "official": "γv²",
+     "mine": "γv²",
+     "agree": true,
+     "how": ""
+    }
+   ],
+   "calc": "direct variance calc confirms Jarzynski result",
+   "issue": "",
+   "quote": "",
+   "where": "",
+   "fix": ""
+  },
+  "X-01-007": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "v³/(2c²r)",
+     "mine": "same",
+     "agree": true,
+     "how": "γ²/(γ+1)->1/2"
+    },
+    {
+     "part": "(2)",
+     "official": "Zq²/(4πε0m²c²r³)",
+     "mine": "same",
+     "agree": true,
+     "how": "sign chain re-derived"
+    },
+    {
+     "part": "(3)",
+     "official": "Zq²/(8πε0m²c²r³)",
+     "mine": "same",
+     "agree": true,
+     "how": "Thomas -1/2"
+    },
+    {
+     "part": "(4)",
+     "official": "α⁴mc²/32",
+     "mine": "same",
+     "agree": true,
+     "how": "L·S diff 3ħ²/2"
+    }
+   ],
+   "calc": "α⁴mc²/32=4.53e-5 eV matches solution",
+   "issue": "",
+   "quote": "",
+   "where": "",
+   "fix": ""
+  },
+  "X-01-010": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "μ/a",
+     "mine": "μ/a",
+     "agree": true,
+     "how": ""
+    },
+    {
+     "part": "(2)",
+     "official": "2k0a sinh((μ-Fa)/2k_BT)",
+     "mine": "same",
+     "agree": true,
+     "how": ""
+    },
+    {
+     "part": "(3)",
+     "official": "F=μ/(2a), 1/2",
+     "mine": "same",
+     "agree": true,
+     "how": "maximize F(μ-Fa)"
+    },
+    {
+     "part": "(4)",
+     "official": "nk_BT/a, F_m a/(nk_BT)",
+     "mine": "same",
+     "agree": true,
+     "how": ""
+    }
+   ],
+   "calc": "kinesin: 20·4.11e-21/8e-9=10.3 pN, 6/10≈0.6 consistent",
+   "issue": "",
+   "quote": "",
+   "where": "",
+   "fix": ""
+  }
+ }
+}
