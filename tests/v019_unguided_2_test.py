@@ -75,8 +75,10 @@ def load():
             pre = fld[0]['idPrefix']
             ok(re.fullmatch(re.escape(pre) + r'-\d{3}', pid) is not None, f'{pid}: ID の頭が分野の idPrefix {pre}')
             ok(ORIGINALS[pid].startswith(pre + '-'), f'{pid}: 元の問題 {ORIGINALS[pid]} と同じ分野')
-            nums = [int(i.split('-')[2]) for i in content_ids | new_ids if i and re.fullmatch(re.escape(pre) + r'-\d+', i)]
-            ok(int(pid.split('-')[2]) > max(nums), f'{pid}: 既存の最大番号 {max(nums)} より大きい')
+            # 取り込むときにぶつからないこと：content/ の最大番号より大きい（new/ のほかのファイルとの重複は上で確かめる）。
+            # new/ の後の回の問題まで比べると，後の回が次の番号を使うたびにこの確かめが壊れる
+            nums = [int(i.split('-')[2]) for i in content_ids if i and re.fullmatch(re.escape(pre) + r'-\d+', i)]
+            ok(int(pid.split('-')[2]) > max(nums), f'{pid}: content/ の最大番号 {max(nums)} より大きい')
         tags = it['tags'].split(',')
         ok({'AI作成', '人の確認前', '誘導を外した版', '方針発見'} <= set(tags), f'{pid}: タグに AI作成・人の確認前・誘導を外した版・方針発見')
         ok(it['level'] in (3, 4), f'{pid}: level は 3 か 4')

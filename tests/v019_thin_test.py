@@ -81,8 +81,10 @@ def load():
         if fld:
             pre = fld[0]['idPrefix']
             ok(re.fullmatch(re.escape(pre) + r'-\d{3}', pid) is not None, f'{pid}: ID の頭が分野の idPrefix {pre}')
-            nums = [int(i.split('-')[2]) for i in content_ids | new_ids if i and re.fullmatch(re.escape(pre) + r'-\d+', i)]
-            ok(int(pid.split('-')[2]) == max(nums) + 1, f'{pid}: 既存の最大番号 {max(nums)} の次')
+            # 取り込むときにぶつからないこと：content/ の最大番号より大きい（new/ のほかのファイルとの重複は上で確かめる）。
+            # new/ の後の回の問題まで比べると，後の回が次の番号を使うたびにこの確かめが壊れる
+            nums = [int(i.split('-')[2]) for i in content_ids if i and re.fullmatch(re.escape(pre) + r'-\d+', i)]
+            ok(int(pid.split('-')[2]) > max(nums), f'{pid}: content/ の最大番号 {max(nums)} より大きい')
         tags = it['tags'].split(',')
         ok({'AI作成', '人の確認前'} <= set(tags), f'{pid}: タグに AI作成・人の確認前')
         ok('誘導を外した版' not in tags, f'{pid}: 新しい問題なので「誘導を外した版」のタグは付けない')
