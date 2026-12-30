@@ -14,7 +14,10 @@ content/ に書くのは decision が adopt（採用）の行だけ：
     下書きに答え・問題文の問題（answerIssue）があるものは，答えや問題文を人が直す必要があるので書かず「手で行うこと」に出す。
     content/ の問題に人の確認の印（checks.human・verified）がすでに付いているものも書かず「手で行うこと」に出す
     （その印は今の解説も含めた確認なので，AI の下書きに置き換えると誤りになる。二重解答・SymPy 等は答えの検算なので変わらない）。
-  - kind draft の V019-ERRATA（置き換える箇所を言葉で示した直し方）：機械では置き換えられないので「手で行うこと」に出す。
+  - kind draft の V019-ERRATA*（誤りの直し方）：置き換えの組 [{replaces, text}] だけで書かれ，replaces が今の解説・問題文に
+    ちょうど 1 回あるものは機械で置き換える（v0.19.21〜。V019-ERRATA-2・-3）。置き換える箇所を言葉で示した直し方（V019-ERRATA）・
+    答えの直し・作り直しの提案・元の文が変わっていて当たらないもの・人の確認の印のある問題・答えの検算の印（二重解答・SymPy 等）が
+    ある問題の問題文の直し（印は元の問題文に対するもの）は「手で行うこと」に出す。答えは変えない。
   - kind newproblem（new/*.json の AI 作成の問題）：tools/add_new_problems.py と同じ変換で content/problems/ に足す
     （検証の印は二重解答・SymPy 等・人の確認とも「未」のまま。既存の問題は書き換えない）。
 fix（直してから採用）・reject（採用しない）・hold（保留）は何も書かず，数と「手で行うこと」を出す。
@@ -132,6 +135,58 @@ def write_atomic(f, text):
     os.replace(tmp, f)
 
 
+def errata_applied(p, fix):
+    """誤りの直し方を機械で当てた後の問題（コピー）。当てられなければ (None, 理由)。
+    当てるのは置き換えの組 [{replaces, text}] だけで書かれた直し方：解説（solution）と問題文（statement）。
+    replaces が今の文にちょうど 1 か所（重なりも数える）あるときだけ置き換える（言葉で箇所を示した直し方・答えの直し・
+    作り直しの提案は人が行う）。すでに直してある（replaces が無く text がちょうど 1 か所ある）組はそのまま（再実行で同じ）。
+    replaces・text が空でない文字列で，text が replaces を含まない組だけを扱う（含むと「直してあるか」を決められない）"""
+    if fix.get('proposal_only'):
+        return None, '作り直しの提案だけな'
+    other = [k for k in fix if k not in ('solution', 'statement', 'proposal_only')]
+    if other:
+        return None, f'置き換えの組でない直し（{"・".join(other)}）がある'
+    after = json.loads(json.dumps(p, ensure_ascii=False))
+    st = after.get('statement')
+    targets = {'solution': main_solution(after), 'statement': st if isinstance(st, dict) else None}
+    names = {'solution': '主な解説', 'statement': '問題文'}
+    reps = []
+    for k in ('solution', 'statement'):
+        v = fix.get(k)
+        if v is None:
+            continue
+        if not isinstance(v, list) or not all(isinstance(x, dict) and isinstance(x.get('replaces'), str) and x['replaces']
+                                               and isinstance(x.get('text'), str) and x['text'] for x in v):
+            return None, f'{names[k]}の直しが置き換えの組（空でない replaces・text）の形でない'
+        if any(x['replaces'] in x['text'] for x in v):
+            return None, f'{names[k]}の直しに，直した文が元の文を含む組がある（直してあるかを機械で決められない）'
+        t = targets[k]
+        if t is None or not isinstance(t.get('tex'), str):
+            return None, ('主な解説がちょうど 1 つでない' if k == 'solution' else '問題文が無い')
+        reps += [(k, x) for x in v]
+    if not reps:
+        return None, '置き換えが無い'
+
+    def once(t, s):
+        i = t.find(s)
+        return i >= 0 and t.find(s, i + 1) < 0   # 重なりも数えて 1 か所だけ
+
+    for k, x in reps:
+        t = targets[k]['tex']
+        if x['replaces'] not in t and once(t, x['text']):
+            continue   # すでに直してある
+        if not once(t, x['replaces']):
+            return None, '置き換える箇所が今の文にちょうど 1 回でない（言葉で箇所を示した直し方か，元の文が変わった）'
+        targets[k]['tex'] = t.replace(x['replaces'], x['text'])
+    return after, ''
+
+
+def answer_checked(p):
+    """二重解答・SymPy 等の印（答えをその問題文で検算した印）があるか"""
+    c = (p.get('quality') or {}).get('checks') or {}
+    return bool(c.get('dual') or c.get('sympy'))
+
+
 def main_solution(p):
     """主な解説（solutions の kind main・id main）。ちょうど 1 つでなければ None"""
     sols = [s for s in p.get('solutions') or [] if s.get('kind') == 'main' or s.get('id') == 'main']
@@ -216,8 +271,29 @@ def check_and_apply(header, rows, root=ROOT, write=True, now=None):
                 continue
             added.setdefault(fkey, []).append(p)
         elif it['errata']:
-            count['manual'] += 1
-            manual.append(f'{pid}（{r["group"]}）：誤りの直し方は置き換える箇所を言葉で示しているので，人が content/ を直す（採用：{r["reviewer"]}）')
+            if pid not in where:
+                errs.append(f'{tag}：content/ に {pid} が無い')
+                continue
+            p = next(x for x in files[where[pid]] if x['id'] == pid)
+            after, why = errata_applied(p, raw.get('fix') or {})
+            if after is None:
+                count['manual'] += 1
+                manual.append(f'{pid}（{r["group"]}）：{why}ので，人が content/ を直す（採用：{r["reviewer"]}）')
+                continue
+            if after == p:
+                count['same'] += 1
+                logs.append(log_entry(r, now, 'record-only'))
+                continue
+            if has_marks(p) or ('statement' in (raw.get('fix') or {}) and answer_checked(p)):
+                count['manual'] += 1
+                manual.append(f'{pid}（{r["group"]}）：content/ の問題に検証の印（人の確認，または問題文を直すときは答えの検算）があるので，'
+                              f'直すなら人が印を見直して行う（採用：{r["reviewer"]}）')
+                continue
+            p.clear()
+            p.update(after)
+            changed.add(where[pid])
+            count['applied'] += 1
+            logs.append(log_entry(r, now, 'apply-errata'))
             continue
         else:
             if raw.get('answerIssue'):
