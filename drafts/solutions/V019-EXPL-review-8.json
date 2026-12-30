@@ -1,0 +1,124 @@
+{
+ "schema": "spinoza.draftReview/1",
+ "reviewer": "AI（独立の検算，下書きの作成者とは別）",
+ "note": "AI の判定。人の確認前",
+ "items": [
+  {
+   "id": "BP-05-002",
+   "verdict": "ok",
+   "answersAgree": true,
+   "newErrors": [],
+   "remainingGaps": [],
+   "assumptionConcerns": [],
+   "betterThanOriginal": true,
+   "themeOk": null,
+   "detail": "独立検算：$\\lambda=cVN_A$，$P(0)=e^{-\\lambda}$，変動係数 $1/\\sqrt\\lambda\\le\\epsilon$ から $c_m=1/(\\epsilon^2VN_A)$ で公式と一致．数値は $10^{-9}\\times10^{-15}\\times6.022\\times10^{23}=0.602$，$e^{-0.602}=0.548$（「半分以上」は正しい），$\\epsilon=0.1$ で $c_m=1.66\\times10^{-7}\\,\\mathrm M\\approx170\\,\\mathrm{nM}$．単位の注意（$\\mathrm{mol/L}$ と $\\mathrm L$，$\\mathrm{m^3}$ なら $\\mathrm{mol/m^3}$）と $c_m$ の次元も正しい．監査の単位の指摘は閉じている．"
+  },
+  {
+   "id": "EM-04-031",
+   "verdict": "ok",
+   "answersAgree": true,
+   "newErrors": [],
+   "remainingGaps": [],
+   "assumptionConcerns": [],
+   "betterThanOriginal": true,
+   "themeOk": null,
+   "detail": "独立検算：アンペールの法則で $H=NI/2\\pi R$，$L_1=\\mu N_1^2S_1/2\\pi R$，$M=\\mu N_1N_2S_1/2\\pi R$，$L_2=N_2^2\\{\\mu S_1+\\mu_0(S_2-S_1)\\}/2\\pi R$，$\\kappa^2=\\mu S_1/(\\mu S_1+\\mu_0(S_2-S_1))$；$S_2=2S_1$ で $\\mu/(\\mu+\\mu_0)$，$\\mu=\\mu_0$ で $S_1/S_2$；$N_1=N_2,\\mu\\to\\infty$ で $(L_1+L_2+2M)/L_1\\to4$．すべて公式と一致．空隙を通る閉路が内巻線の電流を正味で囲まない（断面の外側の点では両側の導線を囲むか，どちらも囲まない）ので $H=0$ という説明は正しい．相反性 $M_{12}=M_{21}$ の確認，$1-\\kappa^2\\ge0$，$\\sqrt{1000/1001}=0.9995$ も正しい．監査の鎖交磁束の省略は閉じている．"
+  },
+  {
+   "id": "EX-01-005",
+   "verdict": "fix",
+   "answersAgree": true,
+   "newErrors": [
+    {
+     "quote": "$a\\gtrsim0.5$ で偏りは $0.002\\Delta$ 以下",
+     "problem": "$a=0.5$ での偏りの最大値は $(\\Delta/\\pi)e^{-2\\pi^2a^2}=0.0023\\Delta$（フーリエ級数を全項足して $x$ について最大をとっても $0.00229\\Delta$）で，$0.002\\Delta$ をわずかに超える．下書き自身の checks でも上限式は $0.0023\\Delta$．",
+     "corrected": "$a\\gtrsim0.5$ で偏りは $0.0023\\Delta$ 以下"
+    }
+   ],
+   "remainingGaps": [],
+   "assumptionConcerns": [],
+   "betterThanOriginal": true,
+   "themeOk": null,
+   "detail": "独立検算：(1)〜(3) は公式と一致（$20\\log_{10}2=6.0206$，$10\\log_{10}1.5=1.7609$）．(4) 丸め量子化で $e(y)=Q(y)-y=\\sum_k(-1)^k\\frac{\\Delta}{\\pi k}\\sin\\frac{2\\pi ky}{\\Delta}$（のこぎり波 $u-\\mathrm{round}(u)$ の級数の符号反転）を確認．ガウス雑音の平均で $\\langle\\sin\\rangle$ に $e^{-(2\\pi k a)^2/2}=e^{-2\\pi^2k^2a^2}$ が掛かるのも正しい．NumPy で全項和の $x$ についての最大値を計算：$a=0.3$ で $0.05387\\Delta$，$a=0.5$ で $0.00229\\Delta$，$a=1$ で $8.5\\times10^{-10}\\Delta$ で，いずれも $(\\Delta/\\pi)e^{-2\\pi^2a^2}$ に一致（$a=1$ で「$10^{-9}\\Delta$ 程度」は正しい）．$x=0.3\\Delta$ の偏り $-0.054\\times\\sin(0.6\\pi)=-0.051\\Delta$ も下書きのモンテカルロと整合．分散 $\\Delta^2(a^2+1/12)/M$，$a=2,M=400$ で $0.101\\Delta$ も正しい．監査の「偏りが消える理由」は閉じている．唯一，【確認】の「$0.002\\Delta$ 以下」が $a=0.5$ ではわずかに不正確（$0.0023\\Delta$）．"
+  },
+  {
+   "id": "EX-05-025",
+   "verdict": "fix",
+   "answersAgree": true,
+   "newErrors": [
+    {
+     "quote": "しきいのすぐ上では $\\sin^2\\theta=1-1/(n\\beta)^2$ に比例して光の量が少ないので，実際の窓の端はこの式より少し内側になる．",
+     "problem": "「窓の端が内側になる」は光ることを求める側の端だけに当てはまる．(2) では $\\pi$ のしきい直上で光量が少なく $\\pi$ を取り逃がすので下端は内側（高運動量側）にずれるが，上端の $K$ のしきい直上では $K$ がほとんど光らず「光らない」と判定されやすいので，むしろ外側に広がる（ただし誤認が増える）．(3) の $n$ の範囲も同様で，下限（$K$ が光る）は内側，上限（陽子が光らない）は外側にずれる．両端とも内側というのは過大な主張．",
+     "corrected": "しきいのすぐ上では $\\sin^2\\theta=1-1/(n\\beta)^2$ に比例して光の量が少ない．そのため，光ることを求める側の端（(2) では $\\pi$ のしきい側の下端，(3) では $n$ の下限）は実際にはこの式より少し内側になる．"
+    }
+   ],
+   "remainingGaps": [],
+   "assumptionConcerns": [],
+   "betterThanOriginal": true,
+   "themeOk": null,
+   "detail": "独立検算：$\\beta=P/\\sqrt{P^2+m^2c^2}=1/n$ から $P_{\\rm th}=mc/\\sqrt{n^2-1}$，(2)(3) とも公式と一致．$n=1.030$ で $\\sqrt{n^2-1}=0.2468$，しきいは $\\pi$ $0.566$，$K$ $2.000$，$p$ $3.80\\,\\mathrm{GeV}/c$．$P=2.5\\,\\mathrm{GeV}/c$ の窓 $\\sqrt{1+(0.4937/2.5)^2}=1.0193<n<\\sqrt{1+(0.9383/2.5)^2}=1.0681$ も正しく，エアロゲルで作れる範囲（おおよそ $1.01$〜$1.08$ 程度）に入る．ホイヘンス構成による $\\cos\\theta=1/(n\\beta)$ とその条件，フランク–タムの光量 $\\propto\\sin^2\\theta$ も正しい．監査の「位相速度の理由」は閉じている．問題は最後の一文で，光量不足の影響を両端とも「内側」とした点のみ．"
+  },
+  {
+   "id": "PP-05-003",
+   "verdict": "fix",
+   "answersAgree": true,
+   "newErrors": [
+    {
+     "quote": "ループの電子が実際には生成できないため，$\\gamma\\gamma\\to\\gamma\\gamma$ にはさらに $(\\omega/m_ec^2)^6$ 程度の抑制が掛かる．",
+     "problem": "抑制の理由づけが不正確．ループの電子が仮想的であることだけなら振幅は $\\alpha^2$ 程度の定数で，断面積は $\\alpha^4/\\omega^2$ のようにむしろ低エネルギーで増える．$(\\omega/m_ec^2)^6$ の抑制はゲージ不変性により低エネルギーの有効相互作用が場の強さ $F$（各光子につき $\\omega$ が 1 つ）の 4 次（オイラー–ハイゼンベルク，係数 $\\propto\\alpha^2/m_e^4$）になり，振幅が $\\alpha^2(\\omega/m_ec^2)^4$ に比例することから来る．また数係数 $973/(10125\\pi)\\approx0.03$ も付く．",
+     "corrected": "ゲージ不変性のため，低エネルギーでは光子 4 本の有効相互作用が場の強さの 4 次（オイラー–ハイゼンベルク型，係数 $\\propto\\alpha^2/m_e^4$）になり，振幅が $(\\omega/m_ec^2)^4$ に比例する．そのため $\\gamma\\gamma\\to\\gamma\\gamma$ にはさらに $(\\omega/m_ec^2)^6$ 程度の抑制（数係数 $973/(10125\\pi)\\approx0.03$ も付く）が掛かる．"
+    }
+   ],
+   "remainingGaps": [],
+   "assumptionConcerns": [],
+   "betterThanOriginal": true,
+   "themeOk": null,
+   "detail": "独立検算：各頂点に光子線がちょうど 1 本なので外の光子数が頂点数の下限，(1) $n=2$，(2) $n=3$ で比 $\\sim\\alpha=7.3\\times10^{-3}$，(3) 箱型図 4 頂点，振幅 $e^4$，$k=4$ で公式と一致．数値：$\\alpha^4=2.84\\times10^{-9}$，$\\hbar/m_ec=3.86\\times10^{-13}\\,\\mathrm m$，$\\alpha^2(\\hbar/m_ec)^2=r_e^2=7.94\\times10^{-30}\\,\\mathrm{m^2}$，$\\alpha^4(\\hbar/m_ec)^2=4.2\\times10^{-34}\\,\\mathrm{m^2}$（$\\gamma\\gamma$ 散乱の実際の最大値 $\\sim10^{-34}\\,\\mathrm{m^2}$ 程度と同じオーダー）．可視光 $2\\,\\mathrm{eV}$ で $(2/5.11\\times10^5)^6=3.6\\times10^{-33}$．赤外の注意（3 光子断面積は軟光子のエネルギー下限 $\\to0$ で対数発散し，比は $\\alpha$ に対数因子が掛かる）も正しく，監査の 2 点（赤外のカット，次元と $(\\omega/m)^6$）は閉じている．問題は $(\\omega/m)^6$ 抑制の理由を「電子が生成できないため」とした一文で，正しくはゲージ不変性（低エネルギー定理）による．"
+  },
+  {
+   "id": "SM-02-127",
+   "verdict": "ok",
+   "answersAgree": true,
+   "newErrors": [],
+   "remainingGaps": [],
+   "assumptionConcerns": [],
+   "betterThanOriginal": true,
+   "themeOk": null,
+   "detail": "独立検算：周期 $T=2\\sqrt{2h/g}$，$p(z)=2/(T|v|)=1/(2\\sqrt h\\sqrt{h-z})$，$\\int_0^h p\\,dz=1$，$\\langle z\\rangle=\\frac23h$，$\\langle V\\rangle:\\langle K\\rangle=2:1$．(3) $B(1+\\frac1n,\\frac12)/B(\\frac1n,\\frac12)=2/(n+2)$ を $\\Gamma(s+1)=s\\Gamma(s)$ で確認，$n=0.5,1,2,3$ で $0.8,0.667,0.5,0.4$．$n=1$ と床での反射の鏡像対応，$n\\to0,\\infty$ の極限，ビリアル定理 $2\\langle K\\rangle=n\\langle V\\rangle$ との一致もすべて正しい．監査の「上昇・下降の 2 回分と規格化」は閉じている．"
+  },
+  {
+   "id": "SM-02-251",
+   "verdict": "ok",
+   "answersAgree": true,
+   "newErrors": [],
+   "remainingGaps": [],
+   "assumptionConcerns": [],
+   "betterThanOriginal": true,
+   "themeOk": null,
+   "detail": "独立検算：$Z=\\sum_{n=0}^Nx^n$，$\\langle n\\rangle=x/(1-x)-(N+1)x^{N+1}/(1-x^{N+1})$；$N=200$，$x=1.5$ で $-3+201=198$．$x=e^{y/N}$ として $\\langle n\\rangle/N\\to\\frac1{1-e^{-y}}-\\frac1y=\\frac12+\\frac{y}{12}+O(y^3)$ を確認．mpmath で割合 $0.1$ を与える $y=-9.995$（対称に $0.9$ で $+9.995$），したがって 10–90% 幅は $\\Delta y\\approx20$，$\\delta T\\approx20T_c/(N\\ln G)$．公式の $\\delta T\\sim T_c/(N\\ln G)$ は $N$ 依存と次元が正しいオーダー見積りで，数係数が定義により $O(10)$ 変わるという下書きの但し書きは妥当（公式の答えを誤りとはしていない）．$T_c=\\varepsilon/(k_B\\ln G)$，$f=\\varepsilon-k_BT\\ln G$ の符号による説明，1 結合あたり潜熱 $\\varepsilon=T_c\\cdot k_B\\ln G$ の 1 次転移という解釈も正しい．監査の「0 から 1 へ跳ぶ」の説明不足は閉じている．"
+  },
+  {
+   "id": "SR-01-027",
+   "verdict": "ok",
+   "answersAgree": true,
+   "newErrors": [],
+   "remainingGaps": [],
+   "assumptionConcerns": [],
+   "betterThanOriginal": true,
+   "themeOk": null,
+   "detail": "独立検算：$x=\\gamma(x'+vt')$，$t=\\gamma(t'+vx'/c^2)$ の微分から速度変換則を再導出．$u_x'=0,u_y'=u$ で $u_x=v$，$u_y=u/\\gamma$，$|\\boldsymbol u|^2=v^2+u^2(1-v^2/c^2)$，$\\tan\\alpha=u/(\\gamma v)$，$u=c$ で $|\\boldsymbol u|=c$，$\\tan\\alpha=\\sqrt{c^2-v^2}/v$．すべて公式と一致．$c^2-|\\boldsymbol u|^2=(c^2-v^2)(c^2-u^2)/c^2$ を展開で確認．$c=1,u=0.6,v=0.8$ で $|\\boldsymbol u|=\\sqrt{0.64+0.1296}=0.8773$，$\\tan\\alpha=0.36/0.8=0.45$ も正しい．光時計の解釈も適切．監査の割り算の省略は閉じている．"
+  },
+  {
+   "id": "WV-06-004",
+   "verdict": "ok",
+   "answersAgree": true,
+   "newErrors": [],
+   "remainingGaps": [],
+   "assumptionConcerns": [],
+   "betterThanOriginal": true,
+   "themeOk": null,
+   "detail": "独立検算：$\\theta_i+\\theta_t=90^\\circ$ とスネルの法則から $\\tan\\theta_B=n$，$\\theta_t=\\arctan(1/n)$，垂直入射 $R=((n-1)/(n+1))^2$，$\\sin(\\theta_i-\\theta_t)=-\\cos2\\theta_B=(n^2-1)/(n^2+1)$ で $\\frac12R_s$．$n=1.5$ で $\\theta_B=56.31^\\circ$，$R_s=(1.25/3.25)^2=0.14793$，反射率 $7.40\\%$，垂直入射 $0.04$．分子 $\\theta_i=\\theta_t$ の解の排除（$n>1$ で $\\theta_t<\\theta_i$，$\\theta_i\\to0$ では $r_p\\to(n-1)/(n+1)$）も正しい．双極子の説明：屈折光の電場は入射面内で屈折方向に垂直，反射方向と屈折方向が直交するときこの振動方向が反射方向と平行になり，$\\sin^2\\Theta$ の放射が $0$ になる．s 偏光では振動が入射面に垂直で常に反射方向と直交する．いずれも正しい（表面の双極子を屈折光の場で駆動するという描像は標準的な簡略化）．$n\\to1,\\infty$ の極限と偏光サングラス（水平面の反射は s 偏光＝水平）も正しい．監査の 2 点は閉じている．"
+  }
+ ]
+}

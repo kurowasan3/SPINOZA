@@ -1,0 +1,160 @@
+{
+ "schema": "spinoza.solutionDrafts/1",
+ "group": "V019-EXPL-13",
+ "note": "AI の下書き。content には未適用。人の確認の後に反映",
+ "drafted": "2026-12-30",
+ "items": [
+  {
+   "id": "BP-05-002",
+   "status": "ai-draft",
+   "issuesFound": [
+    {
+     "kind": "missing_check",
+     "where": "solutions[main] (1)",
+     "detail": "$\\lambda=cVN_A$ で $c$ と $V$ の単位をそろえる必要（$c$ が $\\mathrm{mol/L}$ なら $V$ は $\\mathrm L$，$V$ を $\\mathrm{m^3}$ で測るなら $c$ を $\\mathrm{mol/m^3}=10^{-3}\\,\\mathrm{mol/L}$ に直す）を述べていなかった．$\\lambda$ が無次元になることの確認とともに追加した．"
+    },
+    {
+     "kind": "missing_check",
+     "where": "solutions[main] 全体",
+     "detail": "(2)(3) の数値例（$P(0)\\approx0.55$，$\\epsilon=0.1$ で $c_m\\approx170\\,\\mathrm{nM}$）と，$\\lambda\\to\\infty$，$\\lambda\\to0$ の極限での確認がなかった．"
+    }
+   ],
+   "reviewerClaimsRejected": [],
+   "answerIssue": null,
+   "themeProposal": null,
+   "checks": [
+    "$N_A\\times1\\,\\mathrm{nM}\\times10^{-15}\\,\\mathrm L=0.602$，SI（$10^{-6}\\,\\mathrm{mol/m^3}\\times10^{-18}\\,\\mathrm{m^3}$）でも $0.602$",
+    "$e^{-0.602}=0.548$",
+    "$\\epsilon=0.1$：$\\lambda\\ge100$，$c_m=100/(N_A\\cdot10^{-15}\\,\\mathrm L)=1.66\\times10^{-7}\\,\\mathrm M=166\\,\\mathrm{nM}$",
+    "公式の答え (1)(2)(3) はすべて一致"
+   ],
+   "solution": "【方針】平均個数は「物質量 $\\times N_A$」で出す．あとはポアソン分布の $P(0)$ と，分散 $=$ 平均から出る標準偏差を使うだけである．\n\n【前提】\n・モル濃度 $c$ は体積あたりの物質量．$c$ を $\\mathrm{mol/L}$ で与えるなら $V$ も $\\mathrm L$ で測る（$V$ を $\\mathrm{m^3}$ で測るなら $c$ を $\\mathrm{mol/m^3}=10^{-3}\\,\\mathrm{mol/L}$ に直す）．\n・分子は独立に出入りし，個数はポアソン分布（平均 $=$ 分散 $=\\lambda$）に従う．\n\n【導出】\n(1) 細胞内の物質量は $cV$（$\\mathrm{mol}$），1 mol は $N_A$ 個なので\n\\[ \\boldsymbol{\\lambda=cVN_A}. \\]\n大腸菌（$V\\approx1\\,\\mathrm{\\mu m^3}=10^{-15}\\,\\mathrm L$）で $c=1\\,\\mathrm{nM}=10^{-9}\\,\\mathrm{mol/L}$ なら $\\lambda=10^{-9}\\times10^{-15}\\times6.02\\times10^{23}\\approx0.60$．「$1\\,\\mathrm{nM}$ は大腸菌1個あたりおよそ1分子」という目安になる．\n\n(2) $n=0$ を代入すると $\\lambda^0/0!=1$ なので\n\\[ \\boldsymbol{P(0)=e^{-\\lambda}=e^{-cVN_A}}. \\]\n上の例では $e^{-0.60}\\approx0.55$ で，半分以上の細胞にはその分子が1個もない．\n\n(3) 標準偏差は $\\sqrt\\lambda$ なので変動係数は $\\sqrt\\lambda/\\lambda=1/\\sqrt\\lambda$．$1/\\sqrt\\lambda\\le\\epsilon$ は $\\lambda\\ge1/\\epsilon^2$ と同じで，(1) を使うと\n\\[ \\boldsymbol{c_m=\\frac{1}{\\epsilon^2VN_A}}. \\]\n\n【確認】\n・単位：$cVN_A$ は $(\\mathrm{mol/L})\\cdot\\mathrm L\\cdot\\mathrm{mol^{-1}}$ で無次元（個数）．$c_m$ は $1/(\\mathrm L\\cdot\\mathrm{mol^{-1}})=\\mathrm{mol/L}$ で濃度になる．\n・極限：$\\lambda\\to\\infty$ で $P(0)\\to0$，変動係数 $\\to0$（濃度が高ければ平均で語れる）．$\\lambda\\to0$ で $P(0)\\to1$．\n・数値：大腸菌で $\\epsilon=0.1$ なら $\\lambda\\ge100$，$c_m=100/(6.02\\times10^{23}\\times10^{-15}\\,\\mathrm L)\\approx1.7\\times10^{-7}\\,\\mathrm M\\approx170\\,\\mathrm{nM}$．\n\n【解釈】\n・転写因子のように $\\mathrm{nM}$ 程度しかない分子では，細胞ごとに「ある・ない」が分かれ，平均濃度だけで細胞の振る舞いを語れない．\n・ゆらぎは個数の平方根に比例してしか小さくならないので，変動係数を 10 分の 1 にするには濃度を 100 倍にしなければならない．次は，分子の生成と分解を確率過程として扱い，ポアソン分布からのずれ（ファノ因子）を調べる．"
+  },
+  {
+   "id": "EM-04-031",
+   "status": "ai-draft",
+   "issuesFound": [
+    {
+     "kind": "gap",
+     "where": "solutions[main] (1)",
+     "detail": "アンペールの法則で $H$ を出す手順（どの閉路がどれだけの電流を囲むか）と，$L=N\\Phi/I$，$M=N_2\\Phi_1/I_1$ の鎖交磁束の定義が省かれていた．内巻線の電流は外巻線の内側でも内巻線の断面の外（空隙）では $H=0$ になることを明示した．"
+    },
+    {
+     "kind": "gap",
+     "where": "solutions[main] (1)",
+     "detail": "$M$ を $I_2$ から求めても同じ値になること（相反性）の確認がなかった．"
+    },
+    {
+     "kind": "missing_check",
+     "where": "solutions[main] 全体",
+     "detail": "次元，$\\kappa\\le1$，$S_2\\to S_1$ で $\\kappa\\to1$ の確認を追加した．"
+    }
+   ],
+   "reviewerClaimsRejected": [],
+   "answerIssue": null,
+   "themeProposal": null,
+   "checks": [
+    "SymPy：$M^2/(L_1L_2)=\\mu S_1/(\\mu S_1+\\mu_0(S_2-S_1))$．$S_2=2S_1$ で $\\mu/(\\mu+\\mu_0)$，$\\mu=\\mu_0$ で $S_1/S_2$",
+    "SymPy：$N_2=N_1$ で $\\lim_{\\mu\\to\\infty}(L_1+L_2+2M)/L_1=4$",
+    "$\\sqrt{1000/1001}=0.9995$",
+    "$1-\\kappa^2=\\mu_0(S_2-S_1)/(\\mu S_1+\\mu_0(S_2-S_1))\\ge0$",
+    "公式の答え (1)(2)(3) はすべて一致"
+   ],
+   "solution": "【方針】一方の巻線に電流を流し，アンペールの法則で磁界 $H$ を求め，断面で積分した磁束 $\\Phi$ に巻数を掛けた鎖交磁束から $L=N\\Phi/I$，$M=N_2\\Phi_1/I_1$ を出す．$\\kappa$ は漏れ磁束の割合で決まる．\n\n【前提】\n・$R\\gg$ 断面の大きさなので，断面内の $H$ は一様で，周回路の長さを $2\\pi R$ とおく．\n・内巻線の内側は透磁率 $\\mu$ の磁心（断面積 $S_1$），内巻線と外巻線の間（断面積 $S_2-S_1$）は真空．\n・トロイダル巻線の外では磁界は $0$（環の中心軸を回る閉路は，巻線を貫く電流を正味で囲まない）．\n\n【導出】\n(1) 内巻線に $I_1$：磁心内の中心軸を回る半径 $R$ の閉路は電流 $N_1I_1$ を囲むので $H_1\\cdot2\\pi R=N_1I_1$，$H_1=N_1I_1/2\\pi R$．内巻線の断面の外（空隙）を回る閉路は内巻線の電流を囲まないので，そこでは $H=0$．磁束は磁心の中だけで $\\Phi_1=\\mu H_1S_1$．内巻線の各巻きと外巻線の各巻きはどちらもこの $\\Phi_1$ を全部囲むので\n\\[ L_1=\\frac{N_1\\Phi_1}{I_1}=\\boldsymbol{\\frac{\\mu N_1^2S_1}{2\\pi R}},\\qquad M=\\frac{N_2\\Phi_1}{I_1}=\\boldsymbol{\\frac{\\mu N_1N_2S_1}{2\\pi R}}. \\]\n外巻線に $I_2$：同様に外巻線の内側全体で $H_2=N_2I_2/2\\pi R$．磁束は磁心の部分と空隙の部分の和で $\\Phi_2=\\mu H_2S_1+\\mu_0H_2(S_2-S_1)$．よって\n\\[ L_2=\\frac{N_2\\Phi_2}{I_2}=\\boldsymbol{\\frac{N_2^2\\{\\mu S_1+\\mu_0(S_2-S_1)\\}}{2\\pi R}}. \\]\n内巻線が囲むのは $\\Phi_2$ のうち磁心の部分 $\\mu H_2S_1$ だけなので，$M=N_1\\mu H_2S_1/I_2=\\mu N_1N_2S_1/2\\pi R$ となり，上と一致する（相反性）．したがって\n\\[ \\kappa^2=\\frac{M^2}{L_1L_2}=\\frac{\\mu S_1}{\\mu S_1+\\mu_0(S_2-S_1)},\\qquad \\boldsymbol{\\kappa=\\sqrt{\\frac{\\mu S_1}{\\mu S_1+\\mu_0(S_2-S_1)}}}. \\]\n\n(2) $S_2=2S_1$ では $\\boldsymbol{\\kappa=\\sqrt{\\dfrac{\\mu}{\\mu+\\mu_0}}}$（$\\mu=1000\\mu_0$ なら $0.9995$）．$\\mu=\\mu_0$ では $\\boldsymbol{\\kappa=\\sqrt{S_1/S_2}}$（$S_2=2S_1$ なら $1/\\sqrt2\\approx0.71$）．\n\n(3) 強め合う直列接続では，共通の電流 $I$ に対する鎖交磁束が $L_1I+MI$（内巻線）と $L_2I+MI$（外巻線）の和になるので $\\boldsymbol{L=L_1+L_2+2M}$．$N_1=N_2$ で $\\mu\\to\\infty$ とすると $\\mu_0(S_2-S_1)$ が無視でき，$L_2\\to L_1$，$M\\to L_1$．よって $L\\to\\boldsymbol4L_1$．\n\n【確認】\n・次元：$\\mu N^2S/R$ は $(\\mathrm{H/m})\\cdot\\mathrm{m^2}/\\mathrm m=\\mathrm H$．$\\kappa$ は無次元．\n・$1-\\kappa^2=\\dfrac{\\mu_0(S_2-S_1)}{\\mu S_1+\\mu_0(S_2-S_1)}\\ge0$ で $\\kappa\\le1$．等号は $S_2\\to S_1$（空隙なし）または $\\mu/\\mu_0\\to\\infty$．\n・(3) の極限：巻数 $2N_1$ の 1 つのコイルなら $L\\propto(2N_1)^2$ で $4L_1$ となり一致．\n\n【解釈】\n・$\\kappa$ は巻数や $R$ によらず，外巻線だけが囲む空隙の磁束（漏れ磁束）の割合だけで決まる．透磁率の大きい磁心は磁束を内側に集め，漏れを減らして結合を 1 に近づける．変圧器に鉄心を使う理由である．"
+  },
+  {
+   "id": "EX-01-005",
+   "status": "ai-draft",
+   "issuesFound": [
+    {
+     "kind": "gap",
+     "where": "solutions[main] (4)",
+     "detail": "雑音があると平均の偏り（系統誤差）が消える，すなわち読みの期待値が真の電圧に一致する理由が示されず，ばらつきの式だけだった．量子化誤差を周期 $\\Delta$ の関数とみてフーリエ級数で書き，ガウス雑音で平均すると偏りが $\\sim(\\Delta/\\pi)e^{-2\\pi^2a^2}$ に抑えられること（$a=1$ で $10^{-9}\\Delta$ 程度）を示した．"
+    },
+    {
+     "kind": "gap",
+     "where": "solutions[main] (4)",
+     "detail": "1 回の読みの分散を足し算できる理由（雑音と量子化誤差がほぼ無相関）と，分散が $1/M$ になる理由（読みの独立性）を明示した．"
+    },
+    {
+     "kind": "missing_check",
+     "where": "solutions[main] 全体",
+     "detail": "(3) で振幅 $2^{N-1}\\Delta$ の正弦波が範囲いっぱいであることの確認，次元・数値の確認を整理した．"
+    }
+   ],
+   "reviewerClaimsRejected": [],
+   "answerIssue": null,
+   "themeProposal": null,
+   "checks": [
+    "$20\\log_{10}2=6.0206$，$10\\log_{10}1.5=1.7609$，$N=12$ で $74.01\\,\\mathrm{dB}$",
+    "$V_r=2\\,\\mathrm V$，$N=12$：$\\Delta=0.488\\,\\mathrm{mV}$",
+    "$a=2$，$M=400$：$\\sqrt{(4+1/12)/400}=0.101$",
+    "NumPy モンテカルロ（$x=0.3\\Delta$，四捨五入量子化，$2\\times10^6$ 回）：$a=0$ で偏り $-0.30\\Delta$；$a=0.3$ で $-0.052\\Delta$（上限式 $0.054\\Delta$）；$a=0.5$ で $-0.0016\\Delta$（上限式 $0.0023\\Delta$）；$a=1,2$ で統計誤差の範囲で $0$．分散は $a=0.5,1,2$ で $0.336,1.083,4.082$（式 $a^2+1/12$：$0.333,1.083,4.083$）",
+    "公式の答え (1)〜(4) はすべて一致"
+   ],
+   "solution": "【方針】(1)〜(3) は一様分布の分散 $\\Delta^2/12$ と正弦波の実効値から出す．(4) では，雑音を含めた 1 回の読みの (i) 期待値（偏り）と (ii) 分散を分けて考え，平均で減るのは (ii) だけであること，(i) を消すのが雑音の役割であることを示す．\n\n【前提】\n・量子化は最も近い段階への丸めとし，誤差 $e=Q(x)-x$ は $[-\\Delta/2,\\Delta/2]$ にある．\n・(4) の雑音は平均 $0$，標準偏差 $a\\Delta$ のガウス分布で，読みごとに独立．\n\n【導出】\n(1) 範囲 $V_r$ を $2^N$ 等分するので $\\boldsymbol{\\Delta=V_r/2^N}$（$V_r=2\\ \\mathrm V$，$N=12$ なら $0.49\\ \\mathrm{mV}$）．\n\n(2) $[-\\Delta/2,\\Delta/2]$ の一様分布の分散は $\\dfrac1\\Delta\\displaystyle\\int_{-\\Delta/2}^{\\Delta/2}e^2\\,de=\\dfrac{\\Delta^2}{12}$．標準偏差は $\\Delta/\\sqrt{12}=\\boldsymbol{\\dfrac{V_r}{2^N\\sqrt{12}}}$．\n\n(3) 範囲いっぱいの正弦波は振幅 $A=2^N\\Delta/2=2^{N-1}\\Delta$（山から谷まで $2^N\\Delta=V_r$）で，実効値は $A/\\sqrt2$．雑音の実効値 $\\Delta/\\sqrt{12}$ との比は\n\\[ S=\\frac{2^{N-1}\\Delta/\\sqrt2}{\\Delta/\\sqrt{12}}=2^{N-1}\\sqrt6=\\boldsymbol{2^{N}\\sqrt{\\tfrac{3}{2}}}. \\]\n電圧比なので dB は $20\\log_{10}S=20N\\log_{10}2+10\\log_{10}1.5=6.02N+1.76$．\n\n(4) 真の電圧を $x$，雑音を $n$ とすると読みは $Q(x+n)=x+n+e(x+n)$．\n(i) 偏り：$e(y)$ は周期 $\\Delta$ ののこぎり波で，平均 $0$ のフーリエ級数\n\\[ e(y)=\\sum_{k\\ge1}\\frac{(-1)^{k}\\Delta}{\\pi k}\\sin\\frac{2\\pi ky}{\\Delta} \\]\nに展開できる．$n$ についての平均では $\\langle\\sin(2\\pi k(x+n)/\\Delta)\\rangle=e^{-2\\pi^2k^2a^2}\\sin(2\\pi kx/\\Delta)$ となるので，偏り $\\langle e\\rangle$ の大きさは $k=1$ の項が支配し，およそ $(\\Delta/\\pi)e^{-2\\pi^2a^2}$ 以下である．$a=1$ でも $10^{-9}\\Delta$ 程度で，読みの期待値は $x$ に一致するとみなせる．\n(ii) 分散：同じ条件で $e$ は $[-\\Delta/2,\\Delta/2]$ にほぼ一様に分布し，$n$ とほぼ無相関になるので，1 回の読みの分散は $(a\\Delta)^2+\\Delta^2/12$．$M$ 回の独立な読みの平均では分散が $1/M$ になり，標準偏差は\n\\[ \\boldsymbol{\\Delta\\sqrt{\\frac{a^2+1/12}{M}}}. \\]\n$M$ を大きくすれば $\\Delta$ より小さくできる（$a=2$，$M=400$ で約 $0.10\\Delta$）．\n雑音がないと $a=0$ で，同じ $x$ に対して毎回同じコードが出る．誤差 $e(x)$ は $x$ で決まる一定値で，偏り (i) が最大 $\\Delta/2$ のまま残るので，平均しても減らない．わざと雑音を加えて量子化誤差をランダムにし偏りを消す手法をディザリングという．\n\n【確認】\n・次元：(2)(4) の答えは電圧，(3) の $S$ は無次元．\n・数値：$20\\log_{10}2=6.02$，$10\\log_{10}1.5=1.76$．$N=12$ で約 $74\\ \\mathrm{dB}$．\n・(4) の極限：$a=0$ では (ii) の式ではなく (i) の系統誤差が残る．$a\\gtrsim0.5$ で偏りは $0.0023\\Delta$ 以下（数値シミュレーションとも一致）．$M=1$ では 1 回の読みのばらつきに戻る．\n\n【解釈】\n・$1$ ビットで約 $6\\ \\mathrm{dB}$ 改善する．平均で分解能を上げるには，雑音が量子化誤差を「ならす」ことが必要で，その代わりに 1 回のばらつきは増える．分散が $1/M$ でしか減らないので，ビット数を 1 増やすのに相当する（ばらつきを半分にする）には 4 倍の回数が要る．"
+  },
+  {
+   "id": "EX-05-025",
+   "status": "ai-draft",
+   "issuesFound": [
+    {
+     "kind": "gap",
+     "where": "solutions[main] (1)",
+     "detail": "チェレンコフ条件 $\\beta>1/n$ を理由なしに引用していた．媒質中の光の位相速度 $c/n$ より速いと，通過点から出た球面波が重なって円錐状の波面をつくり，$\\cos\\theta=1/(n\\beta)\\le1$ が条件になることを追加した．"
+    },
+    {
+     "kind": "gap",
+     "where": "solutions[main] (2)",
+     "detail": "$\\pi$ だけが光る範囲で区別できる理由（光る＝$\\pi$，光らない＝$K$）と，$\\pi$ のしきい以下ではどちらも光らないので区別できないことを明示した．"
+    },
+    {
+     "kind": "missing_check",
+     "where": "solutions[main] 全体",
+     "detail": "(3) の範囲が空でないこと（$m_2<m_3$），次元，数値例の確認を追加した．"
+    }
+   ],
+   "reviewerClaimsRejected": [],
+   "answerIssue": null,
+   "themeProposal": null,
+   "checks": [
+    "$n=1.030$：$\\sqrt{n^2-1}=0.2468$，しきい $\\pi$ $0.566$，$K$ $2.000$，$p$ $3.80\\,\\mathrm{GeV}/c$（$m=0.1396,0.4937,0.9383\\,\\mathrm{GeV}/c^2$）",
+    "$P=2.5\\,\\mathrm{GeV}/c$：$1.0193<n<1.0681$",
+    "手計算：$\\beta=P/\\sqrt{P^2+m^2c^2}=1/n\\Leftrightarrow P^2(n^2-1)=m^2c^2$",
+    "公式の答え (1)(2)(3) はすべて一致"
+   ],
+   "solution": "【方針】チェレンコフ光が出る条件 $\\beta>1/n$ を運動量で書き直し，しきい運動量を求める．しきい型計数器は「光る・光らない」だけで粒子を見分けるので，(2)(3) はしきいの大小関係で決まる．\n\n【前提】\n・媒質中の光の位相速度は $c/n$．分散（$n$ の波長依存）は無視する．\n・粒子の速さは $\\beta=v/c=\\dfrac{pc}{E}=\\dfrac{P}{\\sqrt{P^2+m^2c^2}}$．\n\n【導出】\n(1) 荷電粒子は通過した各点で媒質を分極させ，そこから光が速さ $c/n$ の球面波として広がる．粒子が $c/n$ より速いと，各点からの球面波が粒子の後ろで重なって円錐状の波面をつくり，打ち消さずに光として出る．時間 $t$ で粒子は $\\beta ct$，光は $(c/n)t$ 進むので，放射角は $\\cos\\theta=\\dfrac{1}{n\\beta}$．これが成り立つ（$\\le1$）条件が $\\beta>1/n$ である．しきい $\\beta=1/n$ を上の $\\beta$ に入れると $n^2P^2=P^2+m^2c^2$，よって\n\\[ P_{\\mathrm{th}}=\\boldsymbol{\\frac{mc}{\\sqrt{n^2-1}}}. \\]\nたとえば $n=1.030$ では $\\sqrt{n^2-1}\\approx0.247$ で，$\\pi$，$K$，$p$ のしきいはそれぞれ約 $0.57$，$2.0$，$3.8\\,\\mathrm{GeV}/c$．\n\n(2) $P_{\\mathrm{th}}\\propto m$ で $m_1<m_2$ なので，$\\pi$ のしきいが低い．同じ運動量 $P$ で，$\\pi$ は光り $K$ は光らない範囲なら，光ったか否かで区別できる：\n\\[ \\boldsymbol{\\frac{m_1 c}{\\sqrt{n^2-1}}<P<\\frac{m_2 c}{\\sqrt{n^2-1}}}. \\]\nこれより低いとどちらも光らず，高いと両方が光るので，しきい型では区別できない．\n\n(3) $K$ が光る：$P>m_2c/\\sqrt{n^2-1}$，すなわち $n^2-1>m_2^2c^2/P^2$．陽子が光らない：$n^2-1<m_3^2c^2/P^2$．$n>1$ なので平方根をとって\n\\[ \\boldsymbol{\\sqrt{1+\\frac{m_2^2c^2}{P^2}}<n<\\sqrt{1+\\frac{m_3^2c^2}{P^2}}}. \\]\n\n【確認】\n・次元：$mc$ は運動量，$n$ は無次元なので $P_{\\mathrm{th}}$ は運動量．(3) の根号の中も無次元．\n・(3) の範囲は $m_2<m_3$ なので空でない．例：$P=2.5\\,\\mathrm{GeV}/c$ で $1.019<n<1.068$（エアロゲルで作れる範囲）．\n・極限：$n\\to1$ で $P_{\\mathrm{th}}\\to\\infty$（真空では光らない）．$m\\to0$ で $P_{\\mathrm{th}}\\to0$．\n\n【解釈】\n・質量の差がしきい運動量の差として現れ，屈折率を選ぶことで見分けたい運動量の窓を動かせる．気体（$n-1\\sim10^{-3}$）と液体・固体（$n\\gtrsim1.3$）の間を埋める $n=1.01$〜$1.1$ がエアロゲルの役割である．しきいのすぐ上では $\\sin^2\\theta=1-1/(n\\beta)^2$ に比例して光の量が少ない．そのため，光ることを求める側の端（(2) では $\\pi$ のしきい側の下端，(3) では $n$ の下限）は実際にはこの式より少し内側になる．"
+  },
+  {
+   "id": "PP-05-003",
+   "status": "ai-draft",
+   "issuesFound": [
+    {
+     "kind": "unjustified_approx",
+     "where": "solutions[main] (2)",
+     "detail": "$\\sigma(\\gamma\\gamma\\gamma)/\\sigma(\\gamma\\gamma)\\sim\\alpha$ について，3 個目の光子のエネルギーが $0$ に近いところで断面積が発散（赤外発散）し，光子のエネルギーの下限（検出のしきい）を決めないと比が決まらないことを述べていなかった．比は $\\alpha$ に下限の取り方による対数因子が掛かったものであると補った．"
+    },
+    {
+     "kind": "unclear_physics",
+     "where": "solutions[main] (3)",
+     "detail": "「$\\alpha^4\\approx3\\times10^{-9}$ と非常に小さい」は断面積（次元をもつ）との比較の基準がなかった．同じエネルギーでの $e^+e^-\\to\\gamma\\gamma$ との比が $\\alpha^2$ 程度であること，さらに低エネルギー（$\\omega\\ll m_ec^2$）では $(\\omega/m_ec^2)^6$ の抑制が加わることを補った．"
+    },
+    {
+     "kind": "gap",
+     "where": "solutions[main] (1)(2)(3)",
+     "detail": "「最小」であることの根拠（各頂点に光子の線はちょうど 1 本なので，外の光子の数だけ頂点が要る）と，頂点 1 つで振幅に $e\\propto\\sqrt\\alpha$ が付き断面積は振幅の 2 乗であることを明示した．"
+    }
+   ],
+   "reviewerClaimsRejected": [],
+   "answerIssue": null,
+   "themeProposal": null,
+   "checks": [
+    "$\\alpha=1/137.036$：$\\alpha=7.30\\times10^{-3}$，$\\alpha^4=2.84\\times10^{-9}$",
+    "$\\hbar/(m_ec)=3.86\\times10^{-13}\\,\\mathrm m$：$\\alpha^2(\\hbar/m_ec)^2=r_e^2=7.9\\times10^{-30}\\,\\mathrm{m^2}$，$\\alpha^4(\\hbar/m_ec)^2=4.2\\times10^{-34}\\,\\mathrm{m^2}$（比 $\\alpha^2$）",
+    "頂点の数え上げ（手）：外の光子 $k$ 本・内部光子線なしの図は頂点 $k$ 個．$\\gamma\\gamma\\to\\gamma\\gamma$ は外の電子線がないので電子線は閉じた輪になり，4 頂点の箱型図が最小",
+    "公式の答え (1)(2)(3) はすべて一致"
+   ],
+   "solution": "【方針】各頂点には光子の線がちょうど 1 本つくので，外から出入りする光子の数だけ頂点が要る．この下限を実際に満たす図を描けば，それが最小の頂点数 $n$ になる．断面積の $\\alpha$ のべきは振幅の 2 乗から決まる．\n\n【前提】\n・頂点 1 つごとに振幅に電荷 $e$ が掛かり，$\\alpha=e^2/(4\\pi\\varepsilon_0\\hbar c)$ なので $e\\propto\\sqrt\\alpha$．断面積は振幅の 2 乗に比例するから，頂点 $n$ 個の図の寄与は $\\alpha^n$．\n・比べるのは同じ始状態・同じエネルギーの反応どうしで，$\\alpha$ 以外の因子（運動学，角度積分）は数倍程度とみなす．\n\n【導出】\n(1) 外の光子が 2 本なので頂点は 2 個以上要る．実際，入ってきた電子が 1 つ目の頂点で光子を出し，（仮想的な）電子として進んで 2 つ目の頂点で陽電子と消えて光子を出す図がある．$\\boldsymbol{n=2}$．\n\n(2) 外の光子が 3 本なので頂点は 3 個以上で，(1) の電子の線の途中からもう 1 本光子を出す図で実現できる．$\\boldsymbol{n=3}$．断面積の比は $\\alpha^3/\\alpha^2$ より $\\boldsymbol{\\sim\\alpha}$（約 $7\\times10^{-3}$）．ただし，3 個目の光子のエネルギーが $0$ に近づくと断面積は発散する（赤外発散）．実際には検出できる光子のエネルギーに下限を設けて数え，比は $\\alpha$ にその下限の取り方による対数の因子が掛かった大きさになる．\n\n(3) 外の電子線がないので，頂点に出入りする電子の線はどこにも抜けられず，閉じた輪（ループ）になる．外の光子が 4 本なので頂点は 4 個以上要り，4 本の光子が電子のループに 1 か所ずつつながる箱型の図で実現できる．頂点は $\\boldsymbol{4}$ 個，振幅 $\\propto e^4\\propto\\alpha^2$，断面積 $\\propto\\alpha^4$ で $\\boldsymbol{k=4}$．\n\n【確認】\n・数値：$\\alpha\\approx7.3\\times10^{-3}$，$\\alpha^4\\approx2.8\\times10^{-9}$．\n・断面積は面積の次元をもつので，$\\alpha^n$ だけでは大小は言えない．電子質量程度のエネルギーでは長さの目安が $\\hbar/(m_ec)\\approx3.9\\times10^{-13}\\,\\mathrm m$ で，$\\sigma(e^+e^-\\to\\gamma\\gamma)\\sim\\alpha^2(\\hbar/m_ec)^2\\approx8\\times10^{-30}\\,\\mathrm{m^2}$，$\\sigma(\\gamma\\gamma\\to\\gamma\\gamma)\\sim\\alpha^4(\\hbar/m_ec)^2\\approx4\\times10^{-34}\\,\\mathrm{m^2}$ で，比は $\\alpha^2$．\n・光子のエネルギー $\\omega$ が $m_ec^2$ よりずっと小さいと，ゲージ不変性のため，低エネルギーでは光子 4 本の有効相互作用が場の強さの 4 次（オイラー–ハイゼンベルク型，係数 $\\propto\\alpha^2/m_e^4$）になり，振幅が $(\\omega/m_ec^2)^4$ に比例する．そのため $\\gamma\\gamma\\to\\gamma\\gamma$ にはさらに $(\\omega/m_ec^2)^6$ 程度の抑制（数係数 $973/(10125\\pi)\\approx0.03$ も付く）が掛かる．可視光（$\\sim2\\,\\mathrm{eV}$）では $10^{-33}$ 程度にもなる．\n\n【解釈】\n・結合定数が小さいときは，頂点の数で反応の起こりやすさの序列がわかる（摂動展開）．\n・光どうしの散乱は $\\alpha^4$ と低エネルギーでの強い抑制が重なるので，真空中で光線どうしはほとんど素通りする．次は，最低次の図から断面積を実際に計算する．"
+  }
+ ]
+}

@@ -3,7 +3,7 @@
 - AI の下書きで content には未適用（status は ai-draft のまま。人の確認済みにしない）
 - 問題 ID が正規のデータにある・重複しない
 - 新しい解説が 方針・前提・導出・確認・解釈 の流れを持つ
-- 数式がすべて KaTeX で描ける
+- 数式がすべて KaTeX で描ける・アプリのデータの変換（tools/latex_html.py）で崩れない（$$ を使わない）
 物理の正しさは下書きを書いた AI の検算（checks）と，別の AI の判定（V019-EXPL-review.json があれば）による。人の確認の代わりではない。
 """
 import glob
@@ -15,6 +15,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'tools'))
+from latex_html import render  # noqa: E402
 bad = []
 
 
@@ -47,6 +49,10 @@ for f in files:
         missing = [w for w in ('方針', '前提', '確認', '解釈') if w not in sol]
         ok(not missing, f'{pid}：解説に 方針・前提・確認・解釈 がある' + (f'（無い：{missing}）' if missing else ''))
         ok(bool(it.get('checks')), f'{pid}：検算の記録がある')
+        # 取り込むとアプリのデータは tools/latex_html.py で作る。$$…$$ は扱えないので \\[…\\] で書く（content に $$ は無い）
+        unk = set()
+        render(sol, {'id': pid, 'unknown': unk})
+        ok('$$' not in sol and not unk, f'{pid}：アプリのデータの変換（latex_html）で数式が崩れない' + (f'（未知の命令 {sorted(unk)[:5]}）' if unk else ''))
         texts.append(sol)
         for k in ('themeProposal',):
             if it.get(k):
