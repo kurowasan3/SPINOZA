@@ -1,0 +1,94 @@
+{
+ "schema": "spinoza.solutionDrafts/1",
+ "group": "V019-GAP-1",
+ "note": "解説の行間の補い：tools/audit_gaps.py が「近似の根拠が無い」と拾った院試難関の候補から乱数で 12 問を選び（docs/audit/v019/gap_review_1.json），別の AI が読んで本当に行間だったものだけに短い書き足しを付けた．答えは変えない．Claude（AI）が下書きしたもので，人の確認前．問題データ（content/）には適用していない．replaces は今の解説の中の置き換える数式・文字列そのもの（1 回だけ現れる）．",
+ "drafted": {
+  "by": "Claude（AI）",
+  "at": "2026-12-30"
+ },
+ "items": [
+  {
+   "id": "QM-02-015",
+   "errors": [
+    "(4) の近似 $\\approx-\\hbar\\lambda^2/(4\\omega)$ が $\\lambda\\ll\\omega$ での展開であることが書かれていない．"
+   ],
+   "fix": {
+    "solution": [
+     {
+      "replaces": "$\\dfrac{\\hbar\\Omega}{2}-\\dfrac{\\hbar\\omega}{2}=\\boldsymbol{\\dfrac{\\hbar}{2}\\left(\\sqrt{\\omega^2-\\lambda^2}-\\omega\\right)}\\approx-\\dfrac{\\hbar\\lambda^2}{4\\omega}$．2次摂動",
+      "text": "$\\dfrac{\\hbar\\Omega}{2}-\\dfrac{\\hbar\\omega}{2}=\\boldsymbol{\\dfrac{\\hbar}{2}\\left(\\sqrt{\\omega^2-\\lambda^2}-\\omega\\right)}\\approx-\\dfrac{\\hbar\\lambda^2}{4\\omega}$（$\\lambda\\ll\\omega$ で $\\lambda/\\omega$ の2次まで展開）．2次摂動"
+     }
+    ]
+   },
+   "checks": [
+    "ω=1, λ=0.1: 厳密 (√(ω²−λ²)−ω)/2=−0.0025063，近似 −λ²/(4ω)=−0.0025000（相対差0.25%）",
+    "2次摂動 |⟨2|H'|0⟩|²/(2ħω)=(ħλ/√2)²/(2ħω)=ħλ²/(4ω) で符号・係数とも一致",
+    "独立の査読（AI）：問題なし"
+   ]
+  },
+  {
+   "id": "QM-07-014",
+   "errors": [
+    "大きな $k$ での近似 $E_k\\approx\\varepsilon_k+gn$ の条件 $\\varepsilon_k\\gg gn$ が明示されていない．"
+   ],
+   "fix": {
+    "solution": [
+     {
+      "replaces": "大きな $k$ では $E_k\\approx\\varepsilon_k+gn$",
+      "text": "大きな $k$（$\\varepsilon_k\\gg gn$）では $E_k\\approx\\varepsilon_k+gn$"
+     }
+    ]
+   },
+   "checks": [
+    "gn=1: ε=10 で E=10.954 vs ε+gn=11；ε=100 で 100.995 vs 101（差≈(gn)²/(2ε)）",
+    "k→0 の E≈√(2gnε_k)=ħk√(gn/m) も確認，答えは正しい",
+    "独立の査読（AI）：問題なし"
+   ]
+  },
+  {
+   "id": "SM-02-349",
+   "errors": [
+    "高温展開で $\\ln Z$ の $k=\\pm1$ 項のみ残し対数を1次展開する理由（$e^{-\\pi^2/x}\\ll1$）が未記載．また続く式で $2\\pi^2/x$ を $(\\pi^2/x)^2$ に対して落とす根拠（$\\pi^2/x\\gg1$）も未記載（同じ段落内の関連箇所なので併せて修正）．"
+   ],
+   "fix": {
+    "solution": [
+     {
+      "replaces": "高温では $\\ln Z\\approx\\tfrac12\\ln(\\pi/x)+2e^{-\\pi^2/x}$．第1項",
+      "text": "高温では $\\ln Z\\approx\\tfrac12\\ln(\\pi/x)+2e^{-\\pi^2/x}$（$x\\ll1$ では $e^{-\\pi^2/x}\\ll1$ なので $k=\\pm1$ の項だけ残し $\\ln(1+y)\\approx y$（$y=2e^{-\\pi^2/x}$）とした．$k=\\pm2$ の項 $e^{-4\\pi^2/x}$ や $y^2$ の項 $\\sim e^{-2\\pi^2/x}$ はさらに指数関数的に小さい）．第1項"
+     },
+     {
+      "replaces": "\\[ \\frac{C-C_0}{Nk_B}=2e^{-\\pi^2/x}\\Big[\\Big(\\frac{\\pi^2}{x}\\Big)^2-\\frac{2\\pi^2}{x}\\Big]\\approx2\\Big(\\frac{\\pi^2}{x}\\Big)^2e^{-\\pi^2/x}. \\]",
+      "text": "\\[ \\frac{C-C_0}{Nk_B}=2e^{-\\pi^2/x}\\Big[\\Big(\\frac{\\pi^2}{x}\\Big)^2-\\frac{2\\pi^2}{x}\\Big]\\approx2\\Big(\\frac{\\pi^2}{x}\\Big)^2e^{-\\pi^2/x} \\]（$x\\ll1$ では $\\pi^2/x\\gg1$ なので $(\\pi^2/x)^2$ に比べ $2\\pi^2/x$ を落とした．）"
+     }
+    ]
+   },
+   "checks": [
+    "C/Nk=x² d²lnZ/dx² を数値和（mpmath）で評価：x=0.5 で C-C0=1.8735e-6，括弧付き式 1.8735e-6（一致），主要項 2(π²/x)²e^{-π²/x}=2.085e-6",
+    "x=1 で厳密 8.033e-3，括弧付き式 8.035e-3，主要項のみ 1.008e-2（25%過大）→ 主要項は x→0 の漸近形として正しい",
+    "k=±2/k=±1 比 e^{-3π²/x}: x=1 で 1.4e-13",
+    "低温: C≈2Nk x² e^{-x} 正しい",
+    "独立の査読（AI）：1つ目の書き足しで $\\ln(1+y)\\approx y$ の $y$ が定義されていない（$y=2e^{-\\pi^2/x}$ と明示すべき）．内容（$k=\\pm2$ 項・$y^2$ 項がさらに指数関数的に小さい）は正しく，数値でも $x=0.3,0.5$ で主要項に近づくことを確認．2つ目の書き足しも正しい．（直した）"
+   ]
+  },
+  {
+   "id": "TD-04-099",
+   "errors": [
+    "$B\\ne0$ の臨界点での2次分散 $\\omega_+\\simeq V_cJk^2/B$ の導出で，展開の有効範囲 $2V_cJk^2\\ll B^2$ が未記載．"
+   ],
+   "fix": {
+    "solution": [
+     {
+      "replaces": "$\\omega_+=\\sqrt{B^2+2V_cJk^2}-B\\simeq\\frac{V_cJ}{B}k^2$．",
+      "text": "$\\omega_+=\\sqrt{B^2+2V_cJk^2}-B\\simeq\\frac{V_cJ}{B}k^2$（$2V_cJk^2\\ll B^2$，すなわち $k\\ll B/\\sqrt{2V_cJ}$ の長波長域で根号を展開；$B\\to0$ ではこの領域が縮み線形分散へクロスオーバーする）．"
+     }
+    ]
+   },
+   "checks": [
+    "行列 [[a-B,-c],[c,-(a+B)]] の固有値 = -B±sqrt(V(V-4Jγ))（sympy）一致",
+    "V_c=4J+sqrt(16J²+B²) で ω+ の k² 係数 = V_cJ/B（sympy で差0を確認）",
+    "B=0: 8J·2Jk²=16J²k² → ω=4J|k| 一致",
+    "独立の査読（AI）：問題なし"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "schema": "spinoza.solutionDrafts/1",
+ "group": "V019-ERRATA-6",
+ "note": "行間の候補を読む作業（V019-GAP-1 と同じ回）で見つかった答えの誤り 1 問の直し方．QM-06-157 の寿命 $\\tau$ が $a^3$（次元が合わない）で，$a^4$ が正しい．あわせて同じ解説の行間の書き足しも入れた．答えの欄を直すので，採用されても取り込みの道具は当てず人が直す．Claude（AI）が下書きしたもので，人の確認前．問題データ（content/）には適用していない．",
+ "drafted": {
+  "by": "Claude（AI）",
+  "at": "2026-12-30"
+ },
+ "items": [
+  {
+   "id": "QM-06-157",
+   "errors": [
+    "(2) の寿命 $\\tau$ の答えと解説の結論が $a^3$ になっているが，$a^4$ が正しい．解説の途中の ${\\rm Im}\\,E\\simeq\\frac{\\hbar^2}{m}\\frac\\pi a\\left(-\\frac{\\pi^2}{\\beta^2a^3}\\right)=-\\frac{\\hbar^2\\pi^3}{m\\beta^2a^4}$ から $\\tau=\\hbar/(2|{\\rm Im}\\,E|)=m\\beta^2a^4/(2\\hbar\\pi^3)$．$a^3$ では次元が時間にならない（$m\\beta^2a^4/\\hbar$ は時間）．",
+    "近似の正当化不足：$\\cot ka\\simeq1/\\epsilon$ と $\\epsilon$ の展開に必要な $|\\epsilon|\\ll1$，$k/\\beta\\ll1$ が $\\beta a\\gg1$ から従うことが明記されていない（fix で追記）．"
+   ],
+   "fix": {
+    "solution": [
+     {
+      "replaces": "とし $\\cot ka\\simeq1/\\epsilon$ とすると",
+      "text": "とし $\\cot ka\\simeq1/\\epsilon$（$\\beta a\\gg1$ より $|\\epsilon|\\ll1$；実際下の結果で $|\\epsilon|\\sim1/(\\beta a)$）とすると"
+     },
+     {
+      "replaces": "$\\epsilon=\\frac{k}{-\\beta+ik}\\simeq-\\frac k\\beta-i\\frac{k^2}{\\beta^2}$，",
+      "text": "$\\epsilon=\\frac{k}{-\\beta+ik}\\simeq-\\frac k\\beta-i\\frac{k^2}{\\beta^2}$（$k/\\beta\\simeq\\pi/(\\beta a)\\ll1$ で展開），"
+     },
+     {
+      "replaces": "$\\tau=\\frac{\\hbar}{2|{\\rm Im}E|}=\\frac{m\\beta^2a^3}{2\\hbar\\pi^3}=\\frac{2m^3\\lambda^2a^3}{\\pi^3\\hbar^5}$",
+      "text": "$\\tau=\\frac{\\hbar}{2|{\\rm Im}E|}=\\frac{m\\beta^2a^4}{2\\hbar\\pi^3}=\\frac{2m^3\\lambda^2a^4}{\\pi^3\\hbar^5}$"
+     }
+    ],
+    "answer": "(1) $R=-\\dfrac{k\\cot ka+\\beta+ik}{k\\cot ka+\\beta-ik}$，$|R|=1$．\n(2) $ka\\simeq\\pi-\\dfrac{\\pi}{\\beta a}-i\\dfrac{\\pi^2}{(\\beta a)^2}$；$\\Delta E\\simeq-\\dfrac{\\pi^2\\hbar^2}{ma^3\\beta}$，$\\tau\\simeq\\dfrac{m\\beta^2a^4}{2\\hbar\\pi^3}=\\dfrac{2m^3\\lambda^2a^4}{\\pi^3\\hbar^5}$．\n(3) $t_W=4\\tau$．"
+   },
+   "checks": [
+    "手元でも確かめた：${\\rm Im}\\,E$ の式から $\\tau=m\\beta^2a^4/(2\\hbar\\pi^3)$，$\\beta=2m\\lambda/\\hbar^2$ で $2m^3\\lambda^2a^4/(\\pi^3\\hbar^5)$．次元：$[m\\beta^2a^4/\\hbar]=\\mathrm{kg\\,m^2/(J\\,s)}=\\mathrm s$",
+    "検算の AI：mpmath（$\\hbar=m=1$，$\\beta a=50$）で極から $\\tau$ を数値で求めると $a=1$ で 43.94，$a=2$ で 175.77（比 4.00＝$a^4$ の比）．$a^4$ の式は 40.31・161.26（$\\beta a=200$ では 658.3 と 645.0 でさらに近づく）．$a^3$ の式なら $a=2$ で 80.63",
+    "mpmath findroot で $k\\cot ka+\\beta-ik=0$ を解いた（$\\hbar=m=1$）：$\\beta a=50,a=1$ で $ka=3.08029-0.003694i$（予測 $3.07876-0.003948i$），$\\beta a=200$ で $3.125968-0.0002430i$（予測 $3.125885-0.0002467i$）→ 極の主要次数は正しい",
+    "$\\tau=1/(2|{\\rm Re}k\\,{\\rm Im}k|)$：$\\beta a=50$ で $a=1$ のとき 43.94，$a=2$ のとき 175.77（比 4.00 で $\\beta a$ 固定なら $\\tau\\propto a^2$，すなわち $\\beta^2a^4$）．式 $\\beta^2a^4/2\\pi^3$ は 40.31/161.26（主要次数で一致，$\\beta a=200$ で 658.3 vs 645.0），$a^3$ 版は $a=2$ で 80.63 と不一致",
+    "$t_W=4\\tau$：$R\\propto(E-E_r-i\\Gamma/2)/(E-E_r+i\\Gamma/2)$ の位相微分は $E_r$ で $2/\\Gamma+2/\\Gamma=4/\\Gamma$ を確認",
+    "$\\cot$ の次項 $-\\epsilon/3$ と $k=(\\pi+\\epsilon)/a$ の補正は ${\\rm Re}\\,\\epsilon$ に $O((\\beta a)^{-2})$，${\\rm Im}\\,\\epsilon$ に $O((\\beta a)^{-3})$ しか寄与せず，主要次数の結果は不変",
+    "独立の査読（AI）：独立に導出：$ka=\\pi+\\epsilon$，$\\epsilon\\simeq-\\pi/(\\beta a)-i\\pi^2/(\\beta a)^2$，${\\rm Im}E=-\\hbar^2\\pi^3/(m\\beta^2a^4)$，$\\tau=m\\beta^2a^4/(2\\hbar\\pi^3)=2m^3\\lambda^2a^4/(\\pi^3\\hbar^5)$．$a^4$ が正しい（mpmath で極を求め，$\\beta a$ 固定で $a$ を2倍にすると $\\tau$ は4倍：$a^3$ 版なら2倍）．answer の修正は $\\tau$ の2か所のみで $\\Delta E$ の $a^3$ は正しく残っている．；書き足し中の $1/\\beta a$，$\\pi/\\beta a$ は $1/(\\beta a)$，$\\pi/(\\beta a)$ と括弧を付けた方が答え欄の表記 $(\\beta a)$ と揃い曖昧さがない．；下書きの errors 3 つ目に「この修正は答えを変えるため fix には含めていない」とあるが，fix.solution と fix.answer に含まれており矛盾（取り込みには影響しないが note/errors を直すべき）．（直した）"
+   ]
+  }
+ ]
+}
