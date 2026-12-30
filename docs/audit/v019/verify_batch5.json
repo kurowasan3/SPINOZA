@@ -1,0 +1,1022 @@
+{
+ "schema": "spinoza.verifyBatch/1",
+ "by": "AI（Claude のサブエージェント 3 つ。問題文から先に解き，そのあと公式の答えと照合）",
+ "note": "AI の独立の検算で，人の確認ではない。content/ は変えていない。",
+ "date": "2026-12-30",
+ "selection": "level 4 で，力学・電磁気・振動波動・特殊相対論以外の科目のうち，監査の標本・verify_results・verify_batch2〜4 に入っておらず SymPy 等の検証の印も無い 262 問から，乱数（seed 20261231）で単純に 30 問",
+ "results": {
+  "AM-02-005": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "m x''+mγx'+kx=0",
+     "mine": "same",
+     "agree": true,
+     "how": "EL eq"
+    },
+    {
+     "part": "(2)",
+     "official": "integrand factor e^{γε}e^{-γε}=1",
+     "mine": "same",
+     "agree": true,
+     "how": "direct substitution"
+    },
+    {
+     "part": "(3)",
+     "official": "Q=e^{γt}(½mv²+½kx²+½mγxv)",
+     "mine": "same",
+     "agree": true,
+     "how": "Noether with δt=ε, δx=-γxε/2; sympy dQ/dt=0 on EOM"
+    },
+    {
+     "part": "(4)",
+     "official": "k'=k-mγ²/4",
+     "mine": "same",
+     "agree": true,
+     "how": "substitute x=e^{-γt/2}y, drop -(mγ/4)d(y²)/dt"
+    }
+   ],
+   "calc": "sympy: dQ/dt=0 on m x''=-mγx'-kx"
+  },
+  "AM-02-015": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "ma^2(n^2π^2-ω^2τ^2)/(4τ)",
+     "mine": "same",
+     "agree": true,
+     "how": "∫η̇²=a²(nπ/τ)²τ/2, ∫η²=a²τ/2"
+    },
+    {
+     "part": "(2)",
+     "official": "π/ω",
+     "mine": "same",
+     "agree": true,
+     "how": "n=1 coefficient positive"
+    },
+    {
+     "part": "(3)",
+     "official": "2",
+     "mine": "same",
+     "agree": true,
+     "how": "nπ<7.5 → n=1,2"
+    },
+    {
+     "part": "(4)",
+     "official": "π²ma²/(4τ)",
+     "mine": "same",
+     "agree": true,
+     "how": "only kinetic quadratic term"
+    }
+   ],
+   "calc": "π=3.14,2π=6.28<7.5<3π=9.42"
+  },
+  "AM-05-015": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "Q=-hbar^2 A''/(2mA)",
+     "mine": "same",
+     "agree": true,
+     "how": "substituted psi=A e^{iS/hbar}, real part"
+    },
+    {
+     "part": "(2)",
+     "official": "nu=-1/2",
+     "mine": "same",
+     "agree": true,
+     "how": "(A^2 p)'=0"
+    },
+    {
+     "part": "(3)",
+     "official": "3^{4/3}",
+     "mine": "same",
+     "agree": true,
+     "how": "oint p dx ∝ E^{3/4} ⇒ E_n∝(n+1/2)^{4/3}"
+    },
+    {
+     "part": "(4)",
+     "official": "2πħ/T",
+     "mine": "same",
+     "agree": true,
+     "how": "dJ/dE=T"
+    }
+   ],
+   "calc": "3^{4/3}=4.3267; exact quartic ratio ≈3.58 as solution states"
+  },
+  "BP-01-013": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "θ=[x(1+x)+Lrx(1+rx)]/Z",
+     "mine": "same",
+     "agree": true,
+     "how": "log-derivative"
+    },
+    {
+     "part": "(2)",
+     "official": "x=(√L-1)/(1-r√L)",
+     "mine": "same",
+     "agree": true,
+     "how": "(1+x)²=L(1+rx)²"
+    },
+    {
+     "part": "(3)",
+     "official": "x=√(1+L), n_H=2√(1+L)/(1+√(1+L))",
+     "mine": "same",
+     "agree": true,
+     "how": "θ/(1-θ)=x(1+x)/(1+x+L)"
+    },
+    {
+     "part": "(4)",
+     "official": "x=3, n_H=3/2",
+     "mine": "same",
+     "agree": true,
+     "how": "L=8"
+    }
+   ],
+   "calc": "L=8: x=3, n_H=1.5"
+  },
+  "BP-01-014": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "π²Nb²kT/(6D²)",
+     "mine": "same",
+     "agree": true,
+     "how": "ground mode decay"
+    },
+    {
+     "part": "(2)",
+     "official": "π²Nb²kT/(3D³)",
+     "mine": "same",
+     "agree": true,
+     "how": "-dΔF/dD"
+    },
+    {
+     "part": "(3)",
+     "official": "j²Nb²kT/(6a²)",
+     "mine": "same",
+     "agree": true,
+     "how": "2D Dirichlet ground state"
+    },
+    {
+     "part": "(4)",
+     "official": "jD/π",
+     "mine": "same",
+     "agree": true,
+     "how": "π²/D²=j²/a²"
+    }
+   ],
+   "calc": "j²/6=0.964; a≈0.766D; example N=160, Nb²=1.6μm², ΔF=2.63kT",
+   "note": "Example remark uses Nb²=1.6μm² vs D²=1μm², so Nb²≫D² only marginally satisfied; harmless."
+  },
+  "BP-02-013": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "(ζn-ζt)ωR sc - U(ζt c^2+ζn s^2)",
+     "mine": "same",
+     "agree": true,
+     "how": "direct projection"
+    },
+    {
+     "part": "(2)",
+     "official": "U=(ζn-ζt)ωR sc/(ζt c^2+ζn s^2)",
+     "mine": "same",
+     "agree": true,
+     "how": "set =0"
+    },
+    {
+     "part": "(3)",
+     "official": "√2/4",
+     "mine": "same",
+     "agree": true,
+     "how": "t/(1+2t^2) max at t=1/√2"
+    },
+    {
+     "part": "(4)",
+     "official": "Λ(...)/(ζb+Λ(...))",
+     "mine": "same",
+     "agree": true,
+     "how": "ΛdF_z/ds-ζbU=0"
+    }
+   ],
+   "calc": "max=0.35355 at θ=35.26°"
+  },
+  "BP-03-013": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "E/(1+e^{βE})",
+     "mine": "same",
+     "agree": true,
+     "how": "E p1"
+    },
+    {
+     "part": "(2)",
+     "official": "-k_BT ln p_i, mean k_BTH",
+     "mine": "same",
+     "agree": true,
+     "how": "free energy change from Z=e^{-βE_i} to full Z"
+    },
+    {
+     "part": "(3)",
+     "official": "x/(1+e^x); ln(1+e^{-x})+x/(1+e^x)",
+     "mine": "same",
+     "agree": true,
+     "how": "H in x"
+    },
+    {
+     "part": "(4)",
+     "official": "x-1",
+     "mine": "same",
+     "agree": true,
+     "how": "e^{-x}=x-1 at optimum"
+    }
+   ],
+   "calc": "x*=1.278465, W_A/kT=0.278465=x*-1"
+  },
+  "BP-07-013": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "a/4 (×3), -3a/4",
+     "mine": "same",
+     "agree": true,
+     "how": "F=1,0 of S1+I"
+    },
+    {
+     "part": "(2)",
+     "official": "5/8+3/8 cos at",
+     "mine": "same",
+     "agree": true,
+     "how": "8-dim numerical propagation of ρ=P_S⊗I/2"
+    },
+    {
+     "part": "(3)",
+     "official": "1/2+1/2 cos(at/2)",
+     "mine": "same",
+     "agree": true,
+     "how": "numerical with H=aS1zIz"
+    },
+    {
+     "part": "(4)",
+     "official": "5/8, 1/2",
+     "mine": "same",
+     "agree": true,
+     "how": "time average"
+    }
+   ],
+   "calc": "numeric P_S(t=1,2,3) zero field 0.8276,0.4689,0.2538 = 5/8+3/8cos t; high field 0.9388,0.7702,0.5354 = (1+cos(t/2))/2; also verified trace formula in (2) gives 1 at t=0"
+  },
+  "CM-05-007": {
+   "verdict": "MINOR",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "A=(Ω2R2²-Ω1R1²)/(R2²-R1²), B=(Ω1-Ω2)R1²R2²/(R2²-R1²)",
+     "mine": "same",
+     "agree": true,
+     "how": "BCs"
+    },
+    {
+     "part": "(2)",
+     "official": "4πμ(Ω1-Ω2)R1²R2²/(R2²-R1²)",
+     "mine": "4πμ|Ω1-Ω2|R1²R2²/(R2²-R1²)",
+     "agree": true,
+     "how": "τ=-2μB/r², torque=4πμ|B|"
+    },
+    {
+     "part": "(3)",
+     "official": "4πμ(Ω1-Ω2)²R1²R2²/(R2²-R1²)",
+     "mine": "same",
+     "agree": true,
+     "how": "N(Ω1-Ω2); also direct dissipation integral"
+    },
+    {
+     "part": "(4)",
+     "official": "R1²/R2²",
+     "mine": "same",
+     "agree": true,
+     "how": "d(rv)²/dr=4Ar·rv, rv>0 ⇒ A>0"
+    }
+   ],
+   "calc": "symbolic only",
+   "issue": "(2) asks for the magnitude ('大きさ') of the torque, and the solution computes 4πμ|B|, but the boxed result is N=4πμB with (Ω1-Ω2), which is negative when Ω2>Ω1 — exactly the Rayleigh-stable regime of (4), which the statement allows (only Ω1,Ω2>0). Use |Ω1-Ω2| (official answer field (2) likewise), or add Ω1>Ω2 to the statement.",
+   "quote": "\\boldsymbol{N=4\\pi\\mu B=\\frac{4\\pi\\mu(\\Omega_1-\\Omega_2)R_1^2R_2^2}{R_2^2-R_1^2}}",
+   "where": "solution",
+   "fix": "\\boldsymbol{N=4\\pi\\mu|B|=\\frac{4\\pi\\mu|\\Omega_1-\\Omega_2|R_1^2R_2^2}{R_2^2-R_1^2}}"
+  },
+  "CM-06-014": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "K=3U/(4a²)",
+     "mine": "same",
+     "agree": true,
+     "how": "u_θ match at r=a: 3U/2 sinθ = 2Ka² sinθ"
+    },
+    {
+     "part": "(2)",
+     "official": "ω=15U r sinθ/(2a²)",
+     "mine": "same",
+     "agree": true,
+     "how": "sympy on given formula"
+    },
+    {
+     "part": "(3)",
+     "official": "Γ=5Ua",
+     "mine": "same",
+     "agree": true,
+     "how": "sympy ∫∫ω r dr dθ"
+    },
+    {
+     "part": "(4)",
+     "official": "5U/2",
+     "mine": "same",
+     "agree": true,
+     "how": "co-moving u_z at r=0 is 3U/2 (+z), add U"
+    }
+   ],
+   "calc": "sympy ω=15Ur sinθ/(2a²), Γ=5Ua",
+   "note": "'渦の中心' read as centre of the sphere (r=0), as the solution does; could conceivably be read as the vortex-core ring (r=a/√2, θ=π/2, stagnant in co-moving frame → lab speed U), but the natural reading matches the official answer."
+  },
+  "EX-04-005": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "e^{-t/τ}/(τ(1-e^{-T/τ}))",
+     "mine": "same",
+     "agree": true,
+     "how": "normalize"
+    },
+    {
+     "part": "(2)",
+     "official": "derivation",
+     "mine": "same",
+     "agree": true,
+     "how": "d lnL/dτ=0"
+    },
+    {
+     "part": "(3)",
+     "official": "2.25 μs",
+     "mine": "same",
+     "agree": true,
+     "how": "mpmath findroot"
+    },
+    {
+     "part": "(4)",
+     "official": "20%",
+     "mine": "same",
+     "agree": true,
+     "how": "(τ-t̄)/τ"
+    }
+   ],
+   "calc": "τ=2.24542 μs; (τ-1.8)/τ=19.84%"
+  },
+  "GR-02-005": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "(Σp-Σp²)/t²",
+     "mine": "same",
+     "agree": true,
+     "how": "sympy Riemann/Ricci with stated conventions"
+    },
+    {
+     "part": "(2)",
+     "official": "p2=p3=2/3",
+     "mine": "same",
+     "agree": true,
+     "how": "double root"
+    },
+    {
+     "part": "(3)",
+     "official": "64/(27t^4)",
+     "mine": "same",
+     "agree": true,
+     "how": "sympy full contraction"
+    }
+   ],
+   "calc": "sympy K=64/(27 t^4); general formula 4Σp_i²(p_i-1)²+4Σ_{i<j}p_i²p_j² over t^4 verified symbolically; -16p1p2p3=64/27"
+  },
+  "PM-06-014": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "x(π-ξ)/π",
+     "mine": "same",
+     "agree": true,
+     "how": "continuity + jump"
+    },
+    {
+     "part": "(2)",
+     "official": "π²/6",
+     "mine": "same",
+     "agree": true,
+     "how": "trace"
+    },
+    {
+     "part": "(3)",
+     "official": "π⁴/90",
+     "mine": "same",
+     "agree": true,
+     "how": "sympy double integral"
+    }
+   ],
+   "calc": "∫G(x,x)=π²/6, ∬G²=π⁴/90 (sympy)"
+  },
+  "PM-07-015": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "n0 cosθ0",
+     "mine": "same",
+     "agree": true,
+     "how": "β at start"
+    },
+    {
+     "part": "(2)",
+     "official": "2π cosθ0/α",
+     "mine": "same",
+     "agree": true,
+     "how": "k=n0α/β=α/cosθ0"
+    },
+    {
+     "part": "(3)",
+     "official": "sinθ0/α",
+     "mine": "same",
+     "agree": true,
+     "how": "n(A)=β"
+    },
+    {
+     "part": "(4)",
+     "official": "n0X(1+cos²θ0)/(2c cosθ0)",
+     "mine": "same",
+     "agree": true,
+     "how": "ct=∫n²/β dx, <y²>=A²/2"
+    }
+   ],
+   "calc": "symbolic; ray eq. exact since n² quadratic"
+  },
+  "PM-08-013": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "N(N-1)/2",
+     "mine": "same",
+     "agree": true,
+     "how": "antisymmetric count"
+    },
+    {
+     "part": "(2)",
+     "official": "N-1",
+     "mine": "same",
+     "agree": true,
+     "how": "difference"
+    },
+    {
+     "part": "(3)",
+     "official": "2λv²",
+     "mine": "same",
+     "agree": true,
+     "how": "V''=λ(3φ²-v²)"
+    },
+    {
+     "part": "(4)",
+     "official": "8",
+     "mine": "same",
+     "agree": true,
+     "how": "16-8"
+    }
+   ],
+   "calc": ""
+  },
+  "PM-08-015": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "m'=m+q",
+     "mine": "same",
+     "agree": true,
+     "how": "commutator"
+    },
+    {
+     "part": "(2)",
+     "official": "2",
+     "mine": "same",
+     "agree": true,
+     "how": "x+iy=-√2 r_{+1}"
+    },
+    {
+     "part": "(3)",
+     "official": "2",
+     "mine": "same",
+     "agree": true,
+     "how": "1/(1/2)"
+    },
+    {
+     "part": "(4)",
+     "official": "4/3",
+     "mine": "same",
+     "agree": true,
+     "how": "(2/3)/(1/2)"
+    }
+   ],
+   "calc": "CG ratios"
+  },
+  "PP-01-014": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "M²+3m²",
+     "mine": "same",
+     "agree": true,
+     "how": "Σs_ij=M²+Σm_i²"
+    },
+    {
+     "part": "(2)",
+     "official": "4m², (M-m)²",
+     "mine": "same",
+     "agree": true,
+     "how": "threshold / E3=m"
+    },
+    {
+     "part": "(3)",
+     "official": "M⁴/2",
+     "mine": "same",
+     "agree": true,
+     "how": "triangle s12,s23≥0, sum≤M²"
+    },
+    {
+     "part": "(4)",
+     "official": "GM/(512π³)",
+     "mine": "same",
+     "agree": true,
+     "how": "G/(256π³M³)·M⁴/2"
+    }
+   ],
+   "calc": "analytic"
+  },
+  "PP-02-005": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "sqrt((4mK²-μ²)/3)",
+     "mine": "same",
+     "agree": true,
+     "how": "GMO"
+    },
+    {
+     "part": "(2)",
+     "official": "derivation",
+     "mine": "same",
+     "agree": true,
+     "how": "m8²=cos²m1²+sin²m2²"
+    },
+    {
+     "part": "(3)",
+     "official": "arctan sqrt((4mK²-μ²-3m1²)/(3m2²-4mK²+μ²))",
+     "mine": "same",
+     "agree": true,
+     "how": "substitute"
+    },
+    {
+     "part": "(4)",
+     "official": "arctan(1/√2)",
+     "mine": "same",
+     "agree": true,
+     "how": "nonstrange coefficient cos/√3 - sin√(2/3)=0"
+    }
+   ],
+   "calc": "θ(4)=35.26°; with physical masses (3) ≈10.6° quadratic, ≈23.9° linear — matches solution remarks"
+  },
+  "PP-05-015": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "3/4",
+     "mine": "same",
+     "agree": true,
+     "how": "(7/3-1/3)/(8/3)"
+    },
+    {
+     "part": "(2)",
+     "official": "(3/4)A_eA_μ",
+     "mine": "same",
+     "agree": true,
+     "how": "sum over ij"
+    },
+    {
+     "part": "(3)",
+     "official": "(1/4-s)/((s-1/2)²+s²)",
+     "mine": "same",
+     "agree": true,
+     "how": "= (1-4s)/(1-4s+8s²)"
+    },
+    {
+     "part": "(4)",
+     "official": "(3/4)A_e²",
+     "mine": "same",
+     "agree": true,
+     "how": ""
+    }
+   ],
+   "calc": "s=0.2315: A_e=0.1472, A_FB=0.01625 (matches solution)"
+  },
+  "QF-03-013": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "2g",
+     "mine": "same",
+     "agree": true,
+     "how": "eigs ω(n+1/2)±g√(n+1), n=0"
+    },
+    {
+     "part": "(2)",
+     "official": "cos²(g√(n+1)t)",
+     "mine": "same",
+     "agree": true,
+     "how": "two-level Rabi"
+    },
+    {
+     "part": "(3)",
+     "official": "√2/g",
+     "mine": "same",
+     "agree": true,
+     "how": "g²t²/2=1"
+    },
+    {
+     "part": "(4)",
+     "official": "2π√N/g",
+     "mine": "same",
+     "agree": true,
+     "how": "phase 2g√(n+1)t, adjacent diff gt/√N=2π"
+    }
+   ],
+   "calc": "analytic; envelope convention consistent with cos(2g√(n+1)t) spread"
+  },
+  "QM-10-014": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "1",
+     "mine": "same",
+     "agree": true,
+     "how": "sin²φ/4·(1/cos²+1/sin²)=1"
+    },
+    {
+     "part": "(2)",
+     "official": "1/√N",
+     "mine": "same",
+     "agree": true,
+     "how": "νF=N"
+    },
+    {
+     "part": "(3)",
+     "official": "1/N",
+     "mine": "same",
+     "agree": true,
+     "how": "F=N²"
+    },
+    {
+     "part": "(4)",
+     "official": "10",
+     "mine": "same",
+     "agree": true,
+     "how": "√100"
+    }
+   ],
+   "calc": ""
+  },
+  "RQ-03-005": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "c4=-(m/2n⁴)(n/(j+½)-3/4)",
+     "mine": "same",
+     "agree": true,
+     "how": "series; mpmath numeric check for (n,j)=(3,3/2),(2,1/2),(4,5/2)"
+    },
+    {
+     "part": "(2)",
+     "official": "mZ⁴α⁴/32",
+     "mine": "same",
+     "agree": true,
+     "how": "sympy series difference"
+    },
+    {
+     "part": "(3)",
+     "official": "ν=mc²α⁴/(32h)",
+     "mine": "same",
+     "agree": true,
+     "how": "≈10.95 GHz"
+    },
+    {
+     "part": "(4)",
+     "official": "略 (2s1/2,2p1/2 degenerate; Lamb shift)",
+     "mine": "same",
+     "agree": true,
+     "how": "E depends on n,j only"
+    }
+   ],
+   "calc": "ν≈1.095e10 Hz (solution says ~11 GHz, ok)",
+   "note": "Answer field for (4) is '略'; the solution text gives the degeneracy/Lamb-shift explanation."
+  },
+  "SM-01-015": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "(L-Na)^N",
+     "mine": "same",
+     "agree": true,
+     "how": "y_j map to ordered points in [0,L-Na]"
+    },
+    {
+     "part": "(2)",
+     "official": "P=NkT/(L-Na)",
+     "mine": "same",
+     "agree": true,
+     "how": "S=k[N ln(L-Na)+N/2 ln E]"
+    },
+    {
+     "part": "(3)",
+     "official": "(L-Na)²/(NkTL)",
+     "mine": "same",
+     "agree": true,
+     "how": "L=Na+NkT/P"
+    },
+    {
+     "part": "(4)",
+     "official": "(P/kT)e^{-Pg/kT}",
+     "mine": "same",
+     "agree": true,
+     "how": "simplex marginal N/L'(1-g/L')^{N-1}→exp"
+    }
+   ],
+   "calc": "analytic"
+  },
+  "SM-02-014": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "(4π)^N (sinhK/K)^{N-1}",
+     "mine": "same",
+     "agree": true,
+     "how": "iterative integration"
+    },
+    {
+     "part": "(2)",
+     "official": "-(N-1)J(cothK-1/K)",
+     "mine": "same",
+     "agree": true,
+     "how": "-J∂lnZ/∂K"
+    },
+    {
+     "part": "(3)",
+     "official": "u^r",
+     "mine": "same",
+     "agree": true,
+     "how": "iterated average"
+    },
+    {
+     "part": "(4)",
+     "official": "ξ=J/k_BT, C=(N-1)k_B",
+     "mine": "same",
+     "agree": true,
+     "how": "u≈1-1/K, E≈-(N-1)(J-k_BT)"
+    }
+   ],
+   "calc": ""
+  },
+  "SM-06-013": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "T_f=(T1+2T2)/3",
+     "mine": "same",
+     "agree": true,
+     "how": "energy conservation by construction of f0"
+    },
+    {
+     "part": "(2)",
+     "official": "T_f+(2/3)(T1-T2)e^{-t/τ}",
+     "mine": "same",
+     "agree": true,
+     "how": "linear relaxation of 2nd moment"
+    },
+    {
+     "part": "(3)",
+     "official": "(3/2)ln T_f-½lnT1-lnT2",
+     "mine": "same",
+     "agree": true,
+     "how": "final isotropic"
+    },
+    {
+     "part": "(4)",
+     "official": "Jensen",
+     "mine": "same",
+     "agree": true,
+     "how": "concavity of ln"
+    }
+   ],
+   "calc": "T1=400,T2=250: Δs/k=0.03848 (solution 0.038)"
+  },
+  "SS-02-015": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "a³kTq_c/(2π²Mv²)",
+     "mine": "same",
+     "agree": true,
+     "how": "(a/2π)³·4πq_c·kT/Mv²"
+    },
+    {
+     "part": "(2)",
+     "official": "a²kT/(2πMv²)",
+     "mine": "same",
+     "agree": true,
+     "how": "(a/2π)²·2π ln(q_cL/2π)"
+    },
+    {
+     "part": "(3)",
+     "official": "akT/(2π²Mv²)",
+     "mine": "same",
+     "agree": true,
+     "how": "both signs of q: (a/2π)·2·L/(2π)"
+    },
+    {
+     "part": "(4)",
+     "official": "a²ħq_c/(4πMv)",
+     "mine": "same",
+     "agree": true,
+     "how": "(a/2π)²·2πq_c·ħ/(2Mv)"
+    }
+   ],
+   "calc": "analytic"
+  },
+  "SS-04-014": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "Eg/2+ħ²k²/2m ± sqrt(Eg²/4+ħ²k²P²/m²)",
+     "mine": "same",
+     "agree": true,
+     "how": "2x2 eigenvalues"
+    },
+    {
+     "part": "(2)",
+     "official": "Eg/(Eg+EP)",
+     "mine": "same",
+     "agree": true,
+     "how": "expand sqrt"
+    },
+    {
+     "part": "(3)",
+     "official": "Eg/(Eg-EP)",
+     "mine": "same",
+     "agree": true,
+     "how": "expand sqrt (negative mass)"
+    },
+    {
+     "part": "(4)",
+     "official": "0.062",
+     "mine": "same",
+     "agree": true,
+     "how": "1.52/24.52"
+    }
+   ],
+   "calc": "0.06199"
+  },
+  "SS-05-014": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "ħ²k²/2m+E_g/2±√(E_g²/4+ħ²k²P²/m²)",
+     "mine": "same",
+     "agree": true,
+     "how": "2x2 eigen"
+    },
+    {
+     "part": "(2)",
+     "official": "m_c=m/(1+2P²/(mE_g))",
+     "mine": "same",
+     "agree": true,
+     "how": "expand"
+    },
+    {
+     "part": "(3)",
+     "official": "m_l=mE_g/(E_P-E_g)",
+     "mine": "same",
+     "agree": true,
+     "how": "expand lower band"
+    },
+    {
+     "part": "(4)",
+     "official": "m_c(1+2ε/E_g)",
+     "mine": "same",
+     "agree": true,
+     "how": "differentiate"
+    }
+   ],
+   "calc": "analytic"
+  },
+  "TD-05-013": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "G(x-x0)-G(x+x0)",
+     "mine": "same",
+     "agree": true,
+     "how": "image"
+    },
+    {
+     "part": "(2)",
+     "official": "x0/√(4πDt³) e^{-x0²/4Dt}",
+     "mine": "same",
+     "agree": true,
+     "how": "D∂p/∂x at 0"
+    },
+    {
+     "part": "(3)",
+     "official": "x0²/(6D)",
+     "mine": "same",
+     "agree": true,
+     "how": "d ln f/dt=0"
+    },
+    {
+     "part": "(4)",
+     "official": "x0/√(πDt); mean time diverges",
+     "mine": "same",
+     "agree": true,
+     "how": "erf small-arg; f~t^{-3/2}"
+    }
+   ],
+   "calc": "analytic"
+  },
+  "TD-05-014": {
+   "verdict": "OK",
+   "parts": [
+    {
+     "part": "(1)",
+     "official": "k|∇T|²/T²",
+     "mine": "same",
+     "agree": true,
+     "how": "J·∇(1/T)"
+    },
+    {
+     "part": "(2)",
+     "official": "k(T1-T2)²/(L T1 T2)",
+     "mine": "same",
+     "agree": true,
+     "how": "integrate with linear T"
+    },
+    {
+     "part": "(3)",
+     "official": "C0 ln((T1+T2)²/(4T1T2))",
+     "mine": "same",
+     "agree": true,
+     "how": "Tf=(T1+T2)/2"
+    },
+    {
+     "part": "(4)",
+     "official": "C0/(2G)",
+     "mine": "same",
+     "agree": true,
+     "how": "d(ΔT)/dt=-2GΔT/C0"
+    }
+   ],
+   "calc": ""
+  }
+ }
+}

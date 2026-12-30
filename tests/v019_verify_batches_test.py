@@ -46,13 +46,17 @@ BATCHES = [
     ('verify_batch4.json', 'V019-ERRATA-4',
      lambda i, prev: unmarked4(i) and i[:2] in ('ME', 'EM', 'WV', 'SR') and i not in sample | earlier | prev,
      'level 4・ME/EM/WV/SR・標本と前の検算の外・SymPy の印なし（全数）'),
+    ('verify_batch5.json', 'V019-ERRATA-5',
+     lambda i, prev: unmarked4(i) and i[:2] not in ('ME', 'EM', 'WV', 'SR') and i not in sample | earlier | prev,
+     'level 4・ほかの科目・標本と前の検算の外・SymPy の印なし'),
 ]
+SIZES = {'verify_batch4.json': 45, 'verify_batch5.json': 30}
 texts, prev = [], set()
 for fname, group, select, rule in BATCHES:
     V = json.load(open(AUD / fname, encoding='utf-8'))
     res = V['results']
     ok(V.get('schema') == 'spinoza.verifyBatch/1' and 'AI' in V.get('by', '') and '人の確認ではない' in V.get('note', ''), f'{fname}：schema と AI の検算である旨')
-    ok(len(res) == (45 if fname == 'verify_batch4.json' else 20), f'{fname}：問題の数（{len(res)}）')
+    ok(len(res) == SIZES.get(fname, 20), f'{fname}：問題の数（{len(res)}）')
     if fname == 'verify_batch4.json':   # 全数：選び方に合う問題がすべて入っている
         pool = {i for i in probs if BATCHES[2][2](i, prev)}
         ok(pool == set(res), f'{fname}：選び方に合う問題をすべて含む（{len(pool)} 問）')
