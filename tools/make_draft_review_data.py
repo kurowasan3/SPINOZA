@@ -53,10 +53,10 @@ def nat(pid):
 
 
 def group_key(g):
-    """V019-EXPL-1 … V019-EXPL-10、V019-ERRATA、V019-ERRATA-2 … の順"""
+    """V019-EXPL-1 … V019-EXPL-10、V019-ERRATA、V019-ERRATA-2 …、V019-GAP-1 … の順"""
     m = re.fullmatch(r'(.*?)(?:-(\d+))?', g)
     head, num = m.group(1), int(m.group(2) or 1)
-    return (1 if 'ERRATA' in head else 0, num, g)
+    return (2 if 'GAP' in head else 1 if 'ERRATA' in head else 0, num, g)
 
 
 def digest(obj):
@@ -69,6 +69,8 @@ def draft_files(root):
     out = [f for f in sorted(d.glob('V019-EXPL-*.json')) if '-review' not in f.name]
     # 誤りの直し方：V019-ERRATA.json（v0.19.1），V019-ERRATA-2.json（v0.19.19，標本の外の検算）…
     errata = [f for f in d.glob('V019-ERRATA*.json') if re.fullmatch(r'V019-ERRATA(-\d+)?\.json', f.name)]
+    # 行間の補い：V019-GAP-1.json（v0.19.27，tools/audit_gaps.py の候補を読んで本当に行間だったものだけ）。形は誤りの直し方と同じ
+    errata += [f for f in d.glob('V019-GAP-*.json') if re.fullmatch(r'V019-GAP-\d+\.json', f.name)]
     return out + sorted(errata, key=lambda f: group_key(f.stem))
 
 
@@ -149,6 +151,7 @@ def build(root=ROOT):
                 approved = fix
                 draft = {
                     'kind': 'errata',
+                    'gap': g.startswith('V019-GAP'),   # 行間の補い（誤りの直しではない）
                     'solution': '',
                     'fixes': [{'replaces': h(x.get('replaces'), pid), 'html': h(x.get('text'), pid)} for x in fix.get('solution') or []],
                     # 問題文の直し：文字列（直した問題文）か，置き換えの組の並び [{replaces, text}]（v0.19.20〜）

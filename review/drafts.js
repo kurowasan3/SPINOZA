@@ -200,7 +200,7 @@ function draftBox(it) {
       ${d.statement ? `<h4>問題文の案</h4>${tex(d.statement)}` : ''}
       ${d.answer ? `<h4>答えの案</h4>${tex(d.answer)}` : ''}
       ${d.extra.map(x => `<h4>${esc(x.key)}</h4>${tex(x.html)}`).join('')}
-      <h4>解説の直し方（置き換える箇所ごと）</h4>
+      <h4>${d.gap ? '解説への書き足し（置き換える箇所ごと）' : '解説の直し方（置き換える箇所ごと）'}</h4>
       ${d.fixes.map(x => `<div class="dr-fix"><div class="count">置き換える箇所：${x.replaces}</div>${tex(x.html)}</div>`).join('')}
       ${d.flags.length ? `<h4>人に任された点</h4><ul class="tex">${d.flags.map(x => `<li>${chip('hold', x.kind)} ${x.detail}</li>`).join('')}</ul>` : ''}`;
   } else {
@@ -208,7 +208,7 @@ function draftBox(it) {
   }
   return `<section class="dr-box draft" aria-label="AI の下書き"><h3>AI の下書き ${chip('ai', 'AI・人の確認前')}</h3>
     ${body}
-    <h4>${d.kind === 'errata' ? '見つかった誤り' : '元の解説で見つかった問題'}</h4>${issues}
+    <h4>${d.gap ? '見つかった行間' : d.kind === 'errata' ? '見つかった誤り' : '元の解説で見つかった問題'}</h4>${issues}
     <h4>AI が行った検算</h4>${list(d.checks)}
     ${d.reviewerClaimsRejected.length ? `<h4>退けた指摘</h4>${list(d.reviewerClaimsRejected)}` : ''}
   </section>`;
@@ -291,7 +291,7 @@ function render() {
           <div class="meta">${esc(x.group)}・${x.aiReview.map(r => `AI：${esc(VERDICT[r.verdict] || r.verdict)}`).join('／') || 'AI の判定なし'}・${stateOf(x) === 'decided' ? `この端末：${esc(DECISION[S.items[x.id].decision] || '')}` : stateOf(x) === 'stale' ? '要やり直し' : '未判断'}</div>
         </button>`).join('') || '<p class="count" style="padding:.6rem">該当なし</p>'}</div>
       <section class="panel" id="dpanel" aria-label="下書きの内容">
-        <h2>${esc(it.id)} <span class="count">${esc(it.group)}・${esc(isNew(it) ? '新しい問題（AI 作成・アプリに未収録）' : it.draft.kind === 'errata' ? '誤りの直し方' : '解説の書き直し')}</span></h2>
+        <h2>${esc(it.id)} <span class="count">${esc(it.group)}・${esc(isNew(it) ? '新しい問題（AI 作成・アプリに未収録）' : it.draft.gap ? '行間の補い' : it.draft.kind === 'errata' ? '誤りの直し方' : '解説の書き直し')}</span></h2>
         ${isNew(it) ? newPanel(it) : `${ai ? `<div class="dr-issue" role="note"><strong>答え・問題文の問題（AI の指摘）</strong> ${chip('ng', KIND[ai.kind] || ai.kind)}${tex(ai.detail)}
           ${ai.sources.length ? `<div class="count">出どころ：${esc(ai.sources.join('、'))}</div>` : ''}</div>` : ''}
         ${decideBox(it)}
