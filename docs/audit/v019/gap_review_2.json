@@ -1,0 +1,212 @@
+{
+ "schema": "spinoza.gapReview/1",
+ "by": "AI（Claude のサブエージェント 3 つ）",
+ "note": "AI の判断で，人の確認ではない。content/ は変えていない。",
+ "date": "2026-12-30",
+ "kind": "integral",
+ "selection": "tools/audit_gaps.py の候補（docs/audit/v018/gap_candidates.csv）のうち level 4・積分（integral）で，下書きの無い・第 1 弾で読んでいない・人の確認の印の無い 91 問から乱数（seed 20261233）で 12 問",
+ "results": {
+  "AM-03-014": {
+   "spots": [
+    {
+     "sentence": 0,
+     "snippet": "(1) $\\int_0^l\\sin\\frac{n\\pi x}{l}\\sin\\frac{n'\\pi x}{l}dx=\\frac l2\\delta_{nn'}$，$\\int_0^l\\c…",
+     "judgement": "not_gap",
+     "reason": "三角関数の直交関係で，物理の院試受験生なら誰でも知る標準積分（しかも直後に「より」で用途が明示）．"
+    },
+    {
+     "sentence": 5,
+     "snippet": "(3) $t=0$ で $q_n=0$，$\\dot q_n(0)=\\dfrac2l\\displaystyle\\int_0^lv_0\\sin\\frac{n\\pi x}{l}dx=\\d…",
+     "judgement": "not_gap",
+     "reason": "$\\int_0^l\\sin(n\\pi x/l)dx=l(1-(-1)^n)/(n\\pi)$ は初等的な原始関数の代入のみで自明．"
+    }
+   ],
+   "checks": [
+    "l=1.3, n,n'=1..4 で sin·sin, cos·cos の積分が (l/2)δ_{nn'} と一致（mpmath quad）",
+    "qdot_n(0)/v0: n=1 → 1.27324=4/π, n=3 → 0.424413=4/(3π), 偶数 n → 0",
+    "Σ_{奇数} 4/(n²π²)=0.5 → 全エネルギー ρlv0²/2 確認"
+   ]
+  },
+  "AS-02-307": {
+   "spots": [
+    {
+     "sentence": 13,
+     "snippet": "放射は $a\\lesssim a_{\\text{eq}}=\\Omega_r/\\Omega_m\\approx3\\times10^{-4}$ でのみ効くが，その寄与は\\[ \\Delta…",
+     "judgement": "not_gap",
+     "reason": "被積分関数は $a^{-1/2}$ と $(\\Omega_ma+\\Omega_r)^{-1/2}$ の差で，原始関数 $\\frac{2}{\\Omega_m}(\\sqrt{\\Omega_ma}-\\sqrt{\\Omega_ma+\\Omega_r})$ が一行で書ける初等積分．方法を明示しなくても大学院受験生は再現できる．η0 の数値積分も「数値積分すると」と明記済み．"
+    }
+   ],
+   "checks": [
+    "mpmath: η0(Ωr=0)=3.2402, z*=3.8248; η0(Ωr=9.2e-5)=3.1800, z*=3.6513（解説の 3.240/3.180, 3.82/3.65 と一致）",
+    "Δη積分 =0.0608994 = 2√Ωr/Ωm（一致，≈0.061）．実際の η0 差 0.0602 とも整合"
+   ]
+  },
+  "BP-04-013": {
+   "spots": [
+    {
+     "sentence": 4,
+     "snippet": "(3) $\\alpha=\\dfrac12\\sum_{\\boldsymbol{q}}q^2\\langle|h_{\\boldsymbol{q}}|^2\\rangle=\\dfrac{k_…",
+     "judgement": "not_gap",
+     "reason": "$\\int q\\,dq/(\\kappa q^2+\\sigma)=\\frac{1}{2\\kappa}\\ln(\\kappa q^2+\\sigma)$ は分母の微分が分子に比例する初等積分で，被積分関数も明示されているため誰でも再現できる．"
+    }
+   ],
+   "checks": [
+    "κ=1.3,σ=0.7,q0=0.4,qc=5: ∫q/(κq²+σ)dq=1.38425414 = ln((κqc²+σ)/(κq0²+σ))/(2κ) 一致",
+    "(2) ∫_{q0}^∞ 2πq/(κq⁴)dq/(4π²)=0.382584 = 1/(4πκq0²) 一致；q0=2π/L で k_BTL²/(16π³κ)",
+    "前因子 kT/(4π) も Σ→L²/(2π)²∫d²q から確認．答え正しい"
+   ]
+  },
+  "GR-02-014": {
+   "spots": [
+    {
+     "sentence": 4,
+     "snippet": "$\\int_{-\\pi/2}^{\\pi/2}\\cos\\theta\\,d\\theta\\cdot2\\pi=\\boldsymbol{4\\pi}$（球面全体の値と同じ）．",
+     "judgement": "not_gap",
+     "reason": "$\\int_{-\\pi/2}^{\\pi/2}\\cos\\theta\\,d\\theta=2$ は自明な初等積分．"
+    }
+   ],
+   "checks": [
+    "∫cosθ dθ(−π/2..π/2)·2π=12.5664=4π",
+    "R=3,r=1 で全トーラスの ∫K dA ≈ −8e−21 ≈ 0（(3)の 0 と一致）"
+   ]
+  },
+  "ME-03-005": {
+   "spots": [
+    {
+     "sentence": 2,
+     "snippet": "(2) 軌道の式 $\\dfrac{d\\varphi}{dr} = \\dfrac{b}{r^2\\sqrt{1 - (b^2+\\alpha/E)/r^2}}$ を積分すると，近点から無…",
+     "judgement": "not_gap",
+     "reason": "$u=r_{\\min}/r$ の置換で $\\int_0^1du/\\sqrt{1-u^2}=\\pi/2$ となる中心力散乱の定番積分（$u=1/r$ 置換は軌道方程式の標準手法）．被積分関数も $r_{\\min}$ で整理された形で示されており再現は容易．"
+    }
+   ],
+   "checks": [
+    "b=0.7, r_min=1.3: 積分 0.8458134 = (b/r_min)π/2（一致）",
+    "α/E=1, b=0.6: 数値微分による (b/sinθ)|db/dθ| =0.3032217 と答えの式 0.3032217 が一致"
+   ]
+  },
+  "NU-03-005": {
+   "spots": [
+    {
+     "sentence": 0,
+     "snippet": "(1) $\\displaystyle\\int_0^Q\\sqrt{T}(Q-T)^2dT = \\frac{16}{105}Q^{7/2}$…",
+     "judgement": "not_gap",
+     "reason": "$(Q-T)^2$ を展開すれば $T^{1/2},T^{3/2},T^{5/2}$ の項別積分（$2/3-4/5+2/7=16/105$）で済む初等的な計算．"
+    },
+    {
+     "sentence": 4,
+     "snippet": "(2) 端点付近では … $\\int_0^\\delta\\sqrt{Q}\\,\\varepsilon^2d\\varepsilon = \\sqrt{Q}\\,\\delta^3/3$",
+     "judgement": "not_gap",
+     "reason": "$\\int\\varepsilon^2 d\\varepsilon$ は自明．"
+    },
+    {
+     "sentence": 7,
+     "snippet": "(3) … $\\int_m^\\delta \\varepsilon\\sqrt{\\varepsilon^2-m^2}\\,d\\varepsilon=(\\delta^2-m^2)^{3/2}/3$",
+     "judgement": "not_gap",
+     "reason": "$\\varepsilon\\,d\\varepsilon=\\frac12 d(\\varepsilon^2-m^2)$ により直ちに積分できる標準的な置換で，大学院入試レベルでは自明．"
+    }
+   ],
+   "checks": [
+    "∫0^1 √T(1-T)²dT=0.152381=16/105，∫0^1 T^{3/2}(1-T)²dT=0.0507937=16/315，比=1/3",
+    "m=0.8,δ=1: ∫ε√(ε²-m²)dε=0.072=(δ²-m²)^{3/2}/3，比0.216≈0.22",
+    "35/16·(1/18600)³=3.40e-13≈3×10⁻¹³"
+   ]
+  },
+  "PM-04-167": {
+   "spots": [
+    {
+     "sentence": 0,
+     "snippet": "(1) $h''=\\int_0^\\infty t^2e^{-xt-t^3/3}dt$ より\\[ h''+xh=\\int_0^\\infty(t^2+x)e^{-xt-t^3/3}dt…",
+     "judgement": "not_gap",
+     "reason": "積分の評価は被積分関数が $-\\frac{d}{dt}e^{-xt-t^3/3}$ であることを括弧で明示しており，方法は書かれている．"
+    },
+    {
+     "sentence": 2,
+     "snippet": "$e^{-t^3/3}=\\sum_k\\frac{(-1)^kt^{3k}}{3^kk!}$ を項別に積分すると $\\int_0^\\infty t^{3k}e^{-xt}dt=(3k…",
+     "judgement": "not_gap",
+     "reason": "$\\int_0^\\infty t^{n}e^{-xt}dt=n!/x^{n+1}$ はガンマ関数積分として院試受験生の標準知識．"
+    }
+   ],
+   "checks": [
+    "x=1.7 で数値微分 h''+xh=1.0000",
+    "x=2 で ∫t^{3k}e^{-xt}dt = (3k)!/x^{3k+1}（k=0..3：0.5, 0.375, 5.625, 354.375 一致）；a_k=1,−2,40,−2240 で漸化式 a_{k+1}=−(3k+1)(3k+2)a_k と一致",
+    "h(10)=0.0998037971，3項 0.099804（本文と一致）",
+    "s=10 で h(−s)/(√π s^{−1/4}e^{2s^{3/2}/3})=1.00338（本文 1.003 と一致）",
+    "h(1.7)=π·Hi(−1.7)=0.4994581（スコーラー関数の関係も確認）"
+   ]
+  },
+  "QM-01-015": {
+   "spots": [
+    {
+     "sentence": 2,
+     "snippet": "(2) $\\langle\\psi_1|x|\\psi_1\\rangle=\\langle\\psi_2|x|\\psi_2\\rangle=L/2$，$\\langle\\psi_1|x|\\ps…",
+     "judgement": "gap",
+     "reason": "$\\int_0^Lx\\sin\\frac{\\pi x}{L}\\sin\\frac{2\\pi x}{L}dx$ は積和公式＋部分積分の複数段階が必要で，値 $-16L/(9\\pi^2)$ だけが示され方法の記載がない．符号・係数を誤りやすく再現の手がかりが欲しい箇所．"
+    }
+   ],
+   "checks": [
+    "L=1: (2/L)∫x sin(πx/L)sin(2πx/L)dx = -0.1801265 = -16/(9π²)（一致）",
+    "補助式 ∫0^L x cos(kπx/L)dx = L²((-1)^k-1)/(k²π²) = -2L²/(k²π²)（k奇数）→ (1/L)(-2L²/π²+2L²/(9π²)) = -16L/(9π²)",
+    "T_rev=2πħ/E1=4mL²/(πħ)，角振動数 3E1/ħ=3π²ħ/(2mL²)，(3)(4) の鏡映議論も確認"
+   ]
+  },
+  "QM-06-160": {
+   "spots": [
+    {
+     "sentence": 1,
+     "snippet": "光学定理 … \\[ \\sigma_{\\rm el}=…",
+     "judgement": "not_gap",
+     "reason": "$c=\\cos\\theta$ への変数変換が式中に明示されており，残りは指数関数 $e^{-4\\beta k^2(1-c)}$ の初等積分．"
+    }
+   ],
+   "checks": [
+    "β=0.3,k=1.7: 2π∫_{-1}^{1}e^{-4βk²(1-c)}dc=1.80999917 = π(1-e^{-8βk²})/(2βk²) 一致",
+    "e^{u²}=1+2u² の根 u*=1.12091，h(u*)=1.56697，√8·h=4.4321≈4.43，k*=u*/√8=0.3963/√β",
+    "高エネルギー比 g(1+α²)/(8βk) も σ_el/σ_tot から確認．答え正しい"
+   ]
+  },
+  "SM-03-059": {
+   "spots": [
+    {
+     "sentence": 0,
+     "snippet": "(1) 3次元で分散 $\\varepsilon=\\hbar ck$ の1分枝の状態密度は $D=\\dfrac{V}{2\\pi^2}k^2\\dfrac{dk}{d\\varepsilo…",
+     "judgement": "not_gap",
+     "reason": "使うボース積分 $\\pi^4/15,\\ 2\\zeta(3),\\ \\pi^2/6$ はすべて問題文で与えられている．状態密度の導出も明記．"
+    }
+   ],
+   "checks": [
+    "∫u³/(e^u−1)=6.49394=π⁴/15, ∫u²/(e^u−1)=2.404114=2ζ(3), ∫u/(e^u−1)=1.644934=π²/6",
+    "U1=π²V(kT)⁴/(30ħ³c³), C1=4U1/T, 2次元線形 C=3ζ(3)Ak³T²/(πħ²c²), 屈曲 D=A/(4πα), C=πAk²T/(12α), T* を手計算で再導出し解答と一致",
+    "r=2 で (3/17)^{1/3}=0.5609（本文 約0.561 と一致）"
+   ]
+  },
+  "SS-06-101": {
+   "spots": [
+    {
+     "sentence": 1,
+     "snippet": "松原和 $T\\sum_n\\frac{1}{\\omega_n^2+E^2}=\\frac{\\tanh(E/2T)}{2E}$ より $1=\\lambda\\int_{-\\omega_D}…",
+     "judgement": "not_gap",
+     "reason": "「松原和」と明示された標準公式（フェルミオン松原和）で，続く ξ 積分は偶関数の折り返しのみ．$\\int\\tanh u/u\\,du$ の漸近形は問題文で与えられている．"
+    }
+   ],
+   "checks": [
+    "T=0.37,E=1.1: 松原和（±2×10^5 項）0.4103067 vs tanh(E/2T)/(2E)=0.4103074（打ち切り誤差内で一致）",
+    "∫dξ/(ω²+ξ²)² (ω=0.8) = 3.0679616 = π/(2ω³)（一致）",
+    "a,b から −a²/(2b)，ΔC=8π²νTc/(7ζ(3))，ΔC/Cn=12/(7ζ(3))=1.4261，Δ係数 √(8π²/(7ζ(3)))=3.063（いずれも一致）"
+   ]
+  },
+  "SS-07-105": {
+   "spots": [
+    {
+     "sentence": 3,
+     "snippet": "全積分：\\[ \\int d^2k\\frac{\\hbar^2v^2|\\Delta|}{2E^3}=\\int_0^\\infty\\frac{\\pi\\hbar^2v^2|\\Delta|\\,k\\,dk}{…}=\\pi",
+     "judgement": "not_gap",
+     "reason": "$x=(\\hbar vk)^2$ の置換で $\\int dx/(x+\\Delta^2)^{3/2}$ となる初等積分（$k\\,dk$ が分子にあり置換が見える形）．(3) の部分積分 $\\pi(1-|\\Delta|/\\mu)$ も同様．"
+    }
+   ],
+   "checks": [
+    "Δ=0.6,ħv=1.4: ∫0^∞ πħ²v²Δk/E³ dk=3.14159265=π",
+    "μ=1.5: ∫0^{kF}=1.88496=π(1-Δ/μ) 一致；σ_xy^K=Δ/(2μ)，2バレーで (e²/h)Δ/μ．答え正しい"
+   ]
+  }
+ }
+}
