@@ -39,6 +39,9 @@ THEME = find(lambda x: x['kind'] == 'draft' and x['draft'].get('kind') != 'errat
 PLAIN = find(lambda x: x['kind'] == 'draft' and x['draft'].get('kind') != 'errata' and not x['draft']['answerIssue'] and not x['draft'].get('themeProposal'))
 ISSUE = find(lambda x: x['kind'] == 'draft' and x['draft']['answerIssue'])
 ERRATA = find(lambda x: x['kind'] == 'draft' and x['draft'].get('kind') == 'errata')
+# 置き換えの組だけで書かれた直し方（解説と問題文）：機械で当てる（v0.19.21〜）
+FIXSOL = find(lambda x: x['kind'] == 'draft' and x['group'] == 'V019-ERRATA-2')
+FIXST = find(lambda x: x['kind'] == 'draft' and x['group'] == 'V019-ERRATA-3')
 NEW = find(lambda x: x['kind'] == 'newproblem')
 NEW2 = find(lambda x: x['kind'] == 'newproblem' and x['id'] != NEW['id'])
 
@@ -59,7 +62,7 @@ def make_root():
     for stem in NEW_FILES:
         shutil.copy(ROOT / 'new' / f'{stem}.json', t / 'new' / f'{stem}.json')
     _, where = ID.load_content(ROOT)
-    for x in (THEME, PLAIN, ISSUE, ERRATA):
+    for x in (THEME, PLAIN, ISSUE, ERRATA, FIXSOL, FIXST):
         f = where[x['id']]
         if not (t / 'content' / 'problems' / f.name).exists():
             shutil.copy(f, t / 'content' / 'problems' / f.name)
@@ -205,7 +208,85 @@ ok(not errs and n['applied'] == 0 and n['notApplied'] == 1 and snapshot(R) == sn
 n, manual, errs = run(R, [row(PLAIN, decision='hold'), row(PLAIN)], write=False)
 ok(n['applied'] == 1, f'同じ日付なら後の行：{n}')
 
+shutil.rmtree(R)
+
+# --- 誤りの直し方：置き換えの組だけのものは機械で当てる（v0.19.21〜） ---
+R = make_root()
+b_sol, b_st = problem(R, FIXSOL['id']), problem(R, FIXST['id'])
+fs, ft = raw_draft(FIXSOL)['fix'], raw_draft(FIXST)['fix']
+n, manual, errs = run(R, [row(FIXSOL), row(FIXST), row(ERRATA)])
+ok(not errs and n['applied'] == 2 and n['manual'] == 1, f'直し方の取り込み：{n} {errs} {manual}')
+a_sol, a_st = problem(R, FIXSOL['id']), problem(R, FIXST['id'])
+ok(all(x['replaces'] not in ID.main_solution(a_sol)['tex'] and ID.main_solution(a_sol)['tex'].count(x['text']) == 1 for x in fs['solution']),
+   f'{FIXSOL["id"]}：解説の置き換え')
+ok(ID.main_solution(a_sol)['tex'] == ID.main_solution(b_sol)['tex'].replace(fs['solution'][0]['replaces'], fs['solution'][0]['text'])
+   if len(fs['solution']) == 1 else True, f'{FIXSOL["id"]}：置き換えた箇所のほかは変わらない')
+ok(all(a_sol.get(k) == b_sol.get(k) for k in ('statement', 'answer', 'idea', 'quality', 'theme')), f'{FIXSOL["id"]}：解説のほかは変わらない')
+ok(a_st['statement']['tex'] == b_st['statement']['tex'].replace(ft['statement'][0]['replaces'], ft['statement'][0]['text']), f'{FIXST["id"]}：問題文の置き換え')
+ok(all(a_st.get(k) == b_st.get(k) for k in ('answer', 'solutions', 'idea', 'quality')), f'{FIXST["id"]}：問題文のほかは変わらない（答えも）')
+ok(any(ERRATA['id'] in m for m in manual), '言葉で箇所を示した直し方は「手で」のまま')
+log = [json.loads(x) for x in (R / 'content' / ID.LOG).read_text(encoding='utf-8').splitlines()]
+ok(sorted(x['action'] for x in log) == ['apply-errata', 'apply-errata'], f'記録：{log}')
+snap = snapshot(R)
+n, manual, errs = run(R, [row(FIXSOL), row(FIXST)])
+ok(not errs and n['applied'] == 0 and n['same'] == 2 and snapshot(R) == snap, f'直し方の再実行：{n}')
+shutil.rmtree(R)
+# 元の文が変わっていて当たらない・人の確認の印がある → 「手で」で何も書かない
+R = make_root()
+_, where = ID.load_content(R)
+f = where[FIXSOL['id']]
+ps = json.loads(f.read_text(encoding='utf-8'))
+q = next(x for x in ps if x['id'] == FIXSOL['id'])
+ID.main_solution(q)['tex'] = ID.main_solution(q)['tex'].replace(fs['solution'][0]['replaces'], '（人が書き直した文）')
+f.write_text(json.dumps(ps, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+f = where[FIXST['id']]
+ps = json.loads(f.read_text(encoding='utf-8'))
+next(x for x in ps if x['id'] == FIXST['id'])['quality']['checks']['human'] = True
+f.write_text(json.dumps(ps, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+snap = snapshot(R)
+n, manual, errs = run(R, [row(FIXSOL), row(FIXST)])
+ok(not errs and n['manual'] == 2 and n['applied'] == 0 and snapshot(R) == snap, f'当たらない・印がある：{n} {manual}')
+ok(any(FIXSOL['id'] in m and 'ちょうど 1 回でない' in m for m in manual) and any(FIXST['id'] in m and '印' in m for m in manual), f'「手で」の理由：{manual}')
+shutil.rmtree(R)
+
+# --- 直し方を当てる関数の端の場合（コードの確かめの指摘から） ---
+def prob(sol='foo A bar', st='問題 A'):
+    return {'id': 'T', 'statement': {'tex': st}, 'solutions': [{'id': 'main', 'kind': 'main', 'tex': sol}], 'quality': {'checks': {}}}
+
+
+EA = ID.errata_applied
+a, why = EA(prob(), {'solution': [{'replaces': 'A', 'text': 'A B'}]})
+ok(a is None and '含む' in why, f'直した文が元の文を含む組は手で（二重に当てない）：{why}')
+for bad_text in ('', None, 3):
+    a, why = EA(prob(), {'solution': [{'replaces': 'A', 'text': bad_text}]})
+    ok(a is None and '形でない' in why, f'text={bad_text!r} は落ちずに手で：{why}')
+a, why = EA({**prob(), 'statement': None}, {'statement': [{'replaces': 'A', 'text': 'C'}]})
+ok(a is None and why == '問題文が無い', f'問題文が無いときの理由：{why}')
+a, why = EA(prob(sol='x aaa y'), {'solution': [{'replaces': 'aa', 'text': 'b'}]})
+ok(a is None and 'ちょうど 1 回でない' in why, f'重なって 2 か所に当たる組は手で：{why}')
+a, why = EA(prob(), {'solution': [{'replaces': 'A', 'text': 'C'}], 'statement': [{'replaces': '問題', 'text': '設問'}]})
+ok(a is not None and a['solutions'][0]['tex'] == 'foo C bar' and a['statement']['tex'] == '設問 A', '解説と問題文を同時に当てる')
+a2, why = EA(a, {'solution': [{'replaces': 'A', 'text': 'C'}], 'statement': [{'replaces': '問題', 'text': '設問'}]})
+ok(a2 == a, f'当てた後にもう一度当てても同じ：{why}')
+a, why = EA(prob(sol='foo C bar A'), {'solution': [{'replaces': 'A', 'text': 'C'}]})
+ok(a is not None and a['solutions'][0]['tex'] == 'foo C bar C', '元の文が 1 か所なら，直した文が別の場所にあっても当てる')
+a2, why = EA(a, {'solution': [{'replaces': 'A', 'text': 'C'}]})
+ok(a2 is None, f'その後は「直してあるか」を決められないので手で（同じ判断の再実行は記録で飛ばす）：{why}')
+ok(ID.answer_checked({'quality': {'checks': {'sympy': True}}}) and not ID.answer_checked(prob()), '答えの検算の印')
+# 答えの検算の印がある問題の問題文の直しは手で（解説だけの直しは当てる）
+R = make_root()
+_, where = ID.load_content(R)
+f = where[FIXST['id']]
+ps = json.loads(f.read_text(encoding='utf-8'))
+next(x for x in ps if x['id'] == FIXST['id'])['quality']['checks']['sympy'] = True
+f.write_text(json.dumps(ps, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+snap = snapshot(R)
+n, manual, errs = run(R, [row(FIXST)])
+ok(not errs and n['manual'] == 1 and snapshot(R) == snap and any('答えの検算' in m for m in manual), f'SymPy の印がある問題の問題文の直し：{n} {manual}')
+shutil.rmtree(R)
+
 # --- コマンドとして：--dry-run は書かない・誤りは終了コード 1 ---
+R = make_root()
 csvf = R / 'd.csv'
 csvf.write_text(csv_text([row(PLAIN, reviewer='AI')]), encoding='utf-8')
 r = subprocess.run([sys.executable, str(ROOT / 'tools' / 'import_draft_decisions.py'), str(csvf), '--dry-run'], capture_output=True, text=True)
