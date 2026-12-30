@@ -24,7 +24,7 @@ const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'spinoza-drafts-'));
 execFileSync(PY, [path.join(root, 'tools/build_dist.py'), dist], { stdio: 'pipe' });
 const DATA = JSON.parse(fs.readFileSync(path.join(root, 'review/drafts.json'), 'utf8'));
 const N = DATA.items.length;
-const NEW_FILES = ['v018-derivations', 'v019-designs-es', 'v019-designs-mw', 'v019-unguided', 'v019-unguided-2', 'v019-unguided-3', 'v019-thin'];
+const NEW_FILES = ['v018-derivations', 'v019-designs-es', 'v019-designs-mw', 'v019-unguided', 'v019-unguided-2', 'v019-unguided-3', 'v019-unguided-4', 'v019-thin'];
 const newIds = NEW_FILES.flatMap(f => JSON.parse(fs.readFileSync(path.join(root, 'new', f + '.json'), 'utf8')).map(x => x.id));
 const contentIds = new Set(fs.readdirSync(path.join(root, 'content/problems')).filter(f => f.endsWith('.json'))
   .flatMap(f => JSON.parse(fs.readFileSync(path.join(root, 'content/problems', f), 'utf8')).map(x => x.id)));
@@ -56,12 +56,12 @@ const U = `http://localhost:${server.address().port}/review/drafts.html`;
 let fail = 0, pass = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } };
 
-// データ：種類ごとの数。新しい問題は new/ の 5 ファイルの全問で，どれも content/ に無い
+// データ：種類ごとの数。新しい問題は new/ の NEW_FILES のファイルの全問で，どれも content/ に無い
 ok(ND + NP.length === N && ND === DATA.counts.drafts && NP.length === DATA.counts.newProblems, `種類ごとの数（下書き ${ND}・新しい問題 ${NP.length}）`);
-ok(newIds.length === 25 && newIds.every(i => !contentIds.has(i)) && JSON.stringify(NP.map(x => x.id).sort()) === JSON.stringify([...newIds].sort()),
-  `新しい問題 ${newIds.length} 件は new/ の 5 ファイルの全問で content/ に無い`);
+ok(newIds.length === 28 && newIds.every(i => !contentIds.has(i)) && JSON.stringify(NP.map(x => x.id).sort()) === JSON.stringify([...newIds].sort()),
+  `新しい問題 ${newIds.length} 件は new/ の ${NEW_FILES.length} ファイルの全問で content/ に無い`);
 const unguided = NP.filter(x => x.problem.tags.includes('誘導を外した版'));
-ok(unguided.length === 9 && unguided.every(x => x.source?.found), `誘導を外した版 ${unguided.length} 問はすべて元にした問題が見つかる`);
+ok(unguided.length === 12 && unguided.every(x => x.source?.found), `誘導を外した版 ${unguided.length} 問はすべて元にした問題が見つかる`);
 
 // AI の名前の一覧が tools/techreview.py と同じ（画面と取り込みで同じ名前を拒否する）
 const pyNames = /AI_NAMES = \(([^)]*)\)/.exec(fs.readFileSync(path.join(root, 'tools/techreview.py'), 'utf8'))[1].match(/'[^']+'/g).join(',');
