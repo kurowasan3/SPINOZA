@@ -149,7 +149,10 @@ def build(root=ROOT):
                     'kind': 'errata',
                     'solution': '',
                     'fixes': [{'replaces': h(x.get('replaces'), pid), 'html': h(x.get('text'), pid)} for x in fix.get('solution') or []],
-                    'statement': h(fix.get('statement'), pid) if isinstance(fix.get('statement'), str) else '',
+                    # 問題文の直し：文字列（直した問題文）か，置き換えの組の並び [{replaces, text}]（v0.19.20〜）
+                    'statement': h(fix.get('statement'), pid) if isinstance(fix.get('statement'), str) else
+                    '<br>'.join(f'<b>{LABEL["quote"]}</b>：{h(x.get("replaces"), pid)}<br><b>{LABEL["corrected"]}</b>：{h(x.get("text"), pid)}'
+                                for x in fix.get('statement') or []),
                     'answer': h(fix.get('answer'), pid) if isinstance(fix.get('answer'), str) else '',
                     'proposalOnly': bool(fix.get('proposal_only')),
                     'extra': [{'key': k, 'html': h(v if isinstance(v, str) else json.dumps(v, ensure_ascii=False), pid)}

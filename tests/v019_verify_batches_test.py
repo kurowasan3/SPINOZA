@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""標本の外の独立の検算（docs/audit/v019/verify_batch2.json）と，そこで見つかった解説の言い回しの直し方
-（drafts/solutions/V019-ERRATA-2.json）の形を確かめる。
+"""標本の外の独立の検算（docs/audit/v019/verify_batch2.json・verify_batch3.json）と，そこで見つかった直し方
+（drafts/solutions/V019-ERRATA-2.json・V019-ERRATA-3.json）の形を確かめる。
 
-- 検算の結果：20 問，選び方（level 4 の ME・EM・WV・SR，標本の外，SymPy 等の印なし）に合う，判定の値
+- 検算の結果：回ごとに 20 問，選び方に合う（前の回・標本と重ならない），判定の値
 - 直し方は AI の下書き（人の確認済みにしない），MINOR の問題とちょうど対応する
-- replaces は今の content/ の主な解説にちょうど 1 回現れる（解説が変わったら直し方を見直す合図）
+- replaces は今の content/ の主な解説（問題文の直しは問題文）にちょうど 1 回現れる（解説が変わったら直し方を見直す合図）
 - 置き換えた後も数式が KaTeX で描ける
 AI の検算と下書きで，人の確認の代わりにはならない。content/ は読むだけ。
 """
@@ -28,34 +28,53 @@ probs = {p['id']: p for f in glob.glob(str(ROOT / 'content' / 'problems' / '*.js
          for p in json.load(open(f, encoding='utf-8'))}
 sample = {x['id'] for x in json.load(open(ROOT / 'docs' / 'audit' / 'v019' / 'sample_review.json', encoding='utf-8'))['items']}
 
-V = json.load(open(ROOT / 'docs' / 'audit' / 'v019' / 'verify_batch2.json', encoding='utf-8'))
-res = V['results']
-ok(V.get('schema') == 'spinoza.verifyBatch/1' and 'AI' in V.get('by', '') and '人の確認ではない' in V.get('note', ''), '検算：schema と AI の検算である旨')
-ok(len(res) == 20, f'検算：20 問（{len(res)}）')
-sel = [i for i in res if i in probs and probs[i].get('level') == 4 and i[:2] in ('ME', 'EM', 'WV', 'SR')
-       and i not in sample and not (probs[i].get('quality') or {}).get('checks', {}).get('sympy')]
-ok(len(sel) == len(res), f'検算：すべて選び方に合う（level 4・4 科目・標本の外・SymPy の印なし）{len(sel)}/{len(res)}')
-ok(all(v.get('verdict') in ('OK', 'MINOR', 'SUSPECTED_ERROR', 'AMBIGUOUS') for v in res.values()), '検算：判定の値')
-ok(all(v.get('parts') and all('agree' in x for x in v['parts']) for v in res.values()), '検算：小問ごとの照合がある')
-minor = {i for i, v in res.items() if v['verdict'] == 'MINOR'}
+AUD = ROOT / 'docs' / 'audit' / 'v019'
+earlier = set(json.load(open(AUD / 'verify_results.json', encoding='utf-8')))
 
-D = json.load(open(ROOT / 'drafts' / 'solutions' / 'V019-ERRATA-2.json', encoding='utf-8'))
-ok(D.get('schema') == 'spinoza.solutionDrafts/1' and D.get('group') == 'V019-ERRATA-2', '直し方：schema と group')
-ok('AI' in D.get('note', '') and '人の確認前' in D.get('note', '') and '適用していない' in D.get('note', ''), '直し方：AI の下書きで未適用と書いてある')
-ids = [it['id'] for it in D['items']]
-ok(set(ids) == minor and len(ids) == len(set(ids)), f'直し方：MINOR の問題とちょうど対応（{sorted(ids)}）')
-texts = []
-for it in D['items']:
-    pid = it['id']
-    ok(bool(it.get('errors')) and bool(it.get('checks')), f'{pid}：誤りと検算の記録がある')
-    main = [s for s in probs[pid]['solutions'] if s.get('id') == 'main' or s.get('kind') == 'main']
-    tex = main[0]['tex'] if len(main) == 1 else ''
-    for r in it['fix']['solution']:
-        n = tex.count(r['replaces'])
-        ok(n == 1, f'{pid}：置き換える文が今の解説にちょうど 1 回ある（{n} 回）')
-        ok(r['text'] != r['replaces'], f'{pid}：置き換えで中身が変わる')
-        texts.append(tex.replace(r['replaces'], r['text']))
-    texts += it['errors'] + it['checks']
+
+def unmarked4(i):
+    return i in probs and probs[i].get('level') == 4 and not (probs[i].get('quality') or {}).get('checks', {}).get('sympy')
+
+
+# 検算の回ごとに：結果のファイル・直し方のファイル・選び方
+BATCHES = [
+    ('verify_batch2.json', 'V019-ERRATA-2',
+     lambda i, prev: unmarked4(i) and i[:2] in ('ME', 'EM', 'WV', 'SR') and i not in sample, 'level 4・ME/EM/WV/SR・標本の外・SymPy の印なし'),
+    ('verify_batch3.json', 'V019-ERRATA-3',
+     lambda i, prev: unmarked4(i) and i[:2] not in ('ME', 'EM', 'WV', 'SR') and i not in sample | earlier | prev,
+     'level 4・ほかの科目・標本と前の検算の外・SymPy の印なし'),
+]
+texts, prev = [], set()
+for fname, group, select, rule in BATCHES:
+    V = json.load(open(AUD / fname, encoding='utf-8'))
+    res = V['results']
+    ok(V.get('schema') == 'spinoza.verifyBatch/1' and 'AI' in V.get('by', '') and '人の確認ではない' in V.get('note', ''), f'{fname}：schema と AI の検算である旨')
+    ok(len(res) == 20, f'{fname}：20 問（{len(res)}）')
+    sel = [i for i in res if select(i, prev)]
+    ok(len(sel) == len(res), f'{fname}：すべて選び方に合う（{rule}）{len(sel)}/{len(res)}')
+    ok(all(v.get('verdict') in ('OK', 'MINOR', 'SUSPECTED_ERROR', 'AMBIGUOUS') for v in res.values()), f'{fname}：判定の値')
+    ok(all(v.get('parts') and all('agree' in x for x in v['parts']) for v in res.values()), f'{fname}：小問ごとの照合がある')
+    minor = {i for i, v in res.items() if v['verdict'] == 'MINOR'}
+    prev |= set(res)
+
+    D = json.load(open(ROOT / 'drafts' / 'solutions' / f'{group}.json', encoding='utf-8'))
+    ok(D.get('schema') == 'spinoza.solutionDrafts/1' and D.get('group') == group, f'{group}：schema と group')
+    ok('AI' in D.get('note', '') and '人の確認前' in D.get('note', '') and '適用していない' in D.get('note', ''), f'{group}：AI の下書きで未適用と書いてある')
+    ids = [it['id'] for it in D['items']]
+    ok(set(ids) == minor and len(ids) == len(set(ids)), f'{group}：MINOR の問題とちょうど対応（{sorted(ids)}）')
+    for it in D['items']:
+        pid = it['id']
+        ok(bool(it.get('errors')) and bool(it.get('checks')), f'{pid}：誤りと検算の記録がある')
+        main = [s for s in probs[pid]['solutions'] if s.get('id') == 'main' or s.get('kind') == 'main']
+        where = {'solution': main[0]['tex'] if len(main) == 1 else '', 'statement': probs[pid]['statement']['tex']}
+        reps = [(k, r) for k in ('solution', 'statement') for r in (it['fix'].get(k) or [])]
+        ok(bool(reps), f'{pid}：直し方に置き換えがある')
+        for k, r in reps:
+            n = where[k].count(r['replaces'])
+            ok(n == 1, f'{pid}：置き換える文字列が今の{"解説" if k == "solution" else "問題文"}にちょうど 1 回ある（{n} 回）')
+            ok(r['text'] != r['replaces'], f'{pid}：置き換えで中身が変わる')
+            texts.append(where[k].replace(r['replaces'], r['text']))
+        texts += it['errors'] + it['checks']
 
 # 置き換えた後の解説と記録の数式が KaTeX で描ける（tests/v019_expl_test.py と同じ確かめ方）
 js = r"""
