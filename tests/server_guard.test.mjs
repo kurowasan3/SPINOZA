@@ -355,13 +355,15 @@ ok(tidy.log.length === S0().log.length && await upd(tidy, 8) === null, '前か�
   const after = (await srv(uid)).state;
   ok(oldDev.sync.status().status === 'ok' && after.log.length === 0 && !after.pstat.q01 && oldDev.get().log.length === 0, `古い端末からの復活を防ぐ（サーバー ${after.log.length}件・古い端末 ${oldDev.get().log.length}件）`);
   // 消した後に解いた記録は残る
-  oldDev.edit(s => { s.log.push(L('q08', Date.now())); });
+  const t08 = Date.now();
+  oldDev.edit(s => { s.log.push(L('q08', t08)); });
   await oldDev.sync.syncNow();
   ok((await srv(uid)).state.log.some(l => l.p === 'q08'), '全消去の後に解いた記録は同期で残る');
 
   // バックアップで置き換え（restoreState replace）→ 同期で通り、サーバーの古い記録は持ち込まない
   const file = { ...ST.freshState(), log: [L('q30', now - 99 * 86400000)], pstat: { q30: review(null, 3, now - 99 * 86400000) } };
-  oldDev.set(ST.restoreState(oldDev.get(), file, 'replace', Date.now()));
+  // 置き換えは q08 を解いた後（同じ ms だと resetAt と同時刻の q08 は「消した後の記録」として残るので，必ず 1 ms 以上後にする）
+  oldDev.set(ST.restoreState(oldDev.get(), file, 'replace', Math.max(Date.now(), t08 + 1)));
   await oldDev.sync.syncNow();
   const rs = (await srv(uid)).state;
   ok(oldDev.sync.status().status === 'ok' && rs.log.map(l => l.p).join() === 'q30' && rs.pstat.q30, `バックアップによる置き換えが同期で通る（${oldDev.sync.status().error || ''}）`);
