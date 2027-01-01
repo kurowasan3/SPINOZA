@@ -149,6 +149,125 @@ export function validateExplanation(ex, schema, ctx = {}) {
 // 表示の側で使う：既知のブロックの型（未対応の型は安全に飛ばす）
 export const KNOWN_BLOCKS = new Set(['section', 'paragraph', 'intuition', 'prerequisite', 'formula', 'derivation', 'calculation', 'diagram', 'graph', 'table', 'why', 'check', 'pitfall', 'summary', 'simulation', 'reference']);
 
+// ---------------------------------------------------------------- 学習コンテンツ（講義・学習カード・導出）のブロック（v0.20.1〜）
+//   構造化解説の 16 種に 9 種を足す（content/schema/learn.schema.json）。構造化解説そのものは 16 種のまま（KNOWN_BLOCKS は変えない）。
+//   calc（計算パネル）はスキーマにはあるが、表示は試作の第 5 段（記号微分）で足す。それまでは「この版では表示できない要素」
+export const LEARN_NEW_BLOCKS = ['definition', 'theorem', 'approximation', 'example', 'aside', 'card', 'quiz', 'plot'];
+export const LEARN_BLOCKS = new Set([...KNOWN_BLOCKS, ...LEARN_NEW_BLOCKS]);
+
+// ブロックの並び（aside の中も）を [ブロック, 場所] の平らな列に
+export function flatBlocks(blocks, base = '$.blocks') {
+  const out = [];
+  (blocks || []).forEach((b, i) => {
+    const p = `${base}[${i}]`;
+    out.push([b, p]);
+    if (b && b.type === 'aside') out.push(...flatBlocks(b.blocks, `${p}.blocks`));
+  });
+  return out;
+}
+
+// 学習コンテンツのブロックの意味の検査。ctx：構造化解説と同じもの＋任意で { cardIds, derivationIds, lectureIds, goalIds: Set, analyze: graph.js の analyzeFlat, parseSpec: answer.js の parseSpec }
+export function validateLearnBlocks(blocks, ctx = {}, base = '$.blocks') {
+  const errs = [];
+  const err = (p, m) => errs.push({ path: p, msg: m });
+  const seen = new Set();
+  for (const [b, p] of flatBlocks(blocks, base)) {
+    if (!b || typeof b !== 'object') continue;
+    if (b.id) { if (seen.has(b.id)) err(`${p}.id`, `ID「${b.id}」が重複しています`); seen.add(b.id); }
+    // 16 種の検査は構造化解説と同じものを使う（場所だけ付け替える）
+    if (KNOWN_BLOCKS.has(b.type)) {
+      const { problemIds, fileName, ...rest } = ctx;
+      for (const e of validateSemantics({ blocks: [b] }, rest)) err(e.path.replace('$.blocks[0]', p), e.msg);
+      continue;
+    }
+    const todo = [];
+    const walkStr = (v, q) => { if (typeof v === 'string') { if (v.includes(PLACEHOLDER)) todo.push(q); } else if (Array.isArray(v)) v.forEach((x, k) => walkStr(x, `${q}[${k}]`)); else if (v && typeof v === 'object' && v !== b.blocks) for (const [k, x] of Object.entries(v)) if (k !== 'blocks') walkStr(x, `${q}.${k}`); };
+    walkStr(b, p);
+    for (const q of todo) err(q, `まだ書いていないところ（${PLACEHOLDER}）があります`);
+    if (b.type === 'aside') (b.blocks || []).forEach((c, j) => { if (c && c.type === 'aside') err(`${p}.blocks[${j}]`, '補足（aside）の中に補足は入れられません'); });
+    if (b.type === 'card' && ctx.cardIds && !ctx.cardIds.has(b.ref)) err(`${p}.ref`, `カード「${b.ref}」がありません`);
+    if (b.type === 'theorem' && b.proof) {
+      if (b.proof.derivation && ctx.derivationIds && !ctx.derivationIds.has(b.proof.derivation)) err(`${p}.proof.derivation`, `導出「${b.proof.derivation}」がありません`);
+      if (b.proof.lecture && ctx.lectureIds && !ctx.lectureIds.has(b.proof.lecture)) err(`${p}.proof.lecture`, `講義「${b.proof.lecture}」がありません`);
+      if (!b.proof.derivation && !b.proof.lecture && !b.proof.text) err(`${p}.proof`, '証明（proof）には derivation・lecture・text のどれかが要ります');
+    }
+    if (b.type === 'quiz') {
+      if (b.goal && ctx.goalIds && !ctx.goalIds.has(b.goal)) err(`${p}.goal`, `学習目標「${b.goal}」がありません`);
+      if (b.form === 'choice') {
+        if (!Array.isArray(b.choices)) err(`${p}.choices`, '4 択などの選択肢（choices）が要ります');
+        else if (!(Number.isInteger(b.answer) && b.answer >= 0 && b.answer < b.choices.length)) err(`${p}.answer`, `答えは選択肢の番号（0〜${b.choices.length - 1}）にしてください`);
+        else if (new Set(b.choices).size !== b.choices.length) err(`${p}.choices`, '同じ選択肢が 2 つあります');
+      } else {
+        if (b.choices) err(`${p}.choices`, `${b.form === 'truefalse' ? '正誤' : '式の入力'}の問いに選択肢は要りません`);
+        if (b.form === 'truefalse' && typeof b.answer !== 'boolean') err(`${p}.answer`, '正誤の問いの答えは true か false にしてください');
+        if (b.form === 'expr') {
+          if (typeof b.answer !== 'string') err(`${p}.answer`, '式の入力の答えは文字列（問題の答えと同じ書き方）にしてください');
+          else if (ctx.parseSpec) {
+            let spec = null; try { spec = ctx.parseSpec(b.answer); } catch (e) { /* 下で誤り */ }
+            const fields = spec ? spec.parts.flatMap(x => x.fields) : [];
+            if (fields.length !== 1 || fields[0].kind === 'self') err(`${p}.answer`, '式の入力の答えは、自動で採点できる答えを 1 つだけにしてください');
+          }
+        }
+      }
+    }
+    if (b.type === 'plot') {
+      const v = b.view || [];
+      if (!(v[1] > v[0] && v[3] > v[2])) err(`${p}.view`, 'view は [xmin, xmax, ymin, ymax] で、xmax > xmin、ymax > ymin にしてください');
+      for (const [k, a] of Object.entries(b.params || {})) {
+        const [val, lo, hi] = a;
+        if (!(hi > lo)) err(`${p}.params.${k}`, `スライダー ${k} の範囲が逆か幅がありません（[値, 最小, 最大(, 刻み)]）`);
+        else if (!(val >= lo && val <= hi)) err(`${p}.params.${k}`, `スライダー ${k} の初めの値が範囲の外です`);
+        if (a.length === 4 && !(a[3] > 0)) err(`${p}.params.${k}`, `スライダー ${k} の刻みは正の数にしてください`);
+      }
+      if (ctx.analyze) {
+        const res = ctx.analyze(b.exprs);
+        const params = new Set();
+        res.forEach((r, j) => {
+          if (r.error || !r.a) err(`${p}.exprs[${j}]`, `式「${b.exprs[j]}」が描けません${r.error ? `：${r.error}` : ''}`);
+          else { if (r.a.kind === 'param') params.add(r.a.name); else for (const q of r.a.params || []) params.add(q); }
+        });
+        const defined = new Set([...Object.keys(b.params || {}), ...res.filter(r => r.a && r.a.kind === 'param').map(r => r.a.name)]);
+        for (const q of params) if (!defined.has(q)) err(`${p}.params`, `式の文字「${q}」にスライダー（params）か「${q}=…」の行がありません`);
+      }
+    }
+    if (b.type === 'calc' && ctx.models && b.model && !ctx.models[b.model]) err(`${p}.model`, `ワークベンチのモデル「${b.model}」がありません`);
+  }
+  return errs;
+}
+
+// 学習コンテンツのブロックの中の数式（texOf と同じ形）。新しい 9 種の項目も拾う
+export function texOfBlocks(blocks, base = 'blocks') {
+  const out = [];
+  const inline = (where, s) => {
+    if (typeof s !== 'string') return;
+    const parts = s.split('$');
+    if (parts.length % 2 === 0) out.push([where, null, false, `「$」の数が奇数です：${s.slice(0, 40)}`]);
+    for (let i = 1; i < parts.length; i += 2) out.push([where, parts[i], false]);
+  };
+  (blocks || []).forEach((b, i) => {
+    const w = `${base}[${i}]<${b.type}:${b.id}>`;
+    if (b.type === 'aside') { inline(`${w}.title`, b.title); out.push(...texOfBlocks(b.blocks, `${w}.blocks`)); return; }
+    for (const [where, tex, display, bad] of texOf({ blocks: [b] })) out.push([where.replace(/^blocks\[0\]<[^>]*>/, w), tex, display, bad]);
+    for (const k of ['term', 'statement', 'what', 'condition', 'validity', 'breakdown', 'prompt', 'explain']) inline(`${w}.${k}`, b[k]);
+    (b.assumptions || []).forEach((t, j) => inline(`${w}.assumptions[${j}]`, t));
+    (b.choices || []).forEach((t, j) => inline(`${w}.choices[${j}]`, t));
+    if (b.proof && b.proof.text) inline(`${w}.proof.text`, b.proof.text);
+  });
+  return out;
+}
+
+export function texErrorsBlocks(blocks, katex) {
+  const errors = [];
+  let count = 0;
+  for (const [where, tex, display, bad] of texOfBlocks(blocks)) {
+    if (bad) { errors.push({ path: where, msg: bad }); continue; }
+    count++;
+    try { katex.renderToString(tex, { displayMode: display, throwOnError: true, strict: 'ignore' }); }
+    catch (e) { errors.push({ path: where, msg: `数式を描けません：${String(e.message).slice(0, 120)}` }); }
+  }
+  return { count, errors };
+}
+
 // 解説の中の数式をすべて取り出す（[場所, TeX, 表示数式か]）
 export function texOf(ex) {
   const out = [];

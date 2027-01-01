@@ -1176,6 +1176,42 @@ body.bird-talk.immersive .view { padding-bottom: calc(env(safe-area-inset-bottom
 .ex-sim .btn { margin-top: 4px; min-height: 44px; text-decoration: none; }
 .ex-ref { font-size: 13px; }
 .ex-unknown { font-size: 13px; }
+/* 学習コンテンツの 8 種のブロック（v0.20.1〜）：定義・定理・近似は枠で強調、補足とカードは畳む */
+.lx-def { border-color: var(--accent); border-left: 4px solid var(--accent); }
+.lx-def .ex-tag, .lx-thm .ex-tag { color: var(--accent); }
+.lx-thm { border-color: var(--accent); }
+.lx-assume b, .lx-concl b, .lx-proof b { font-size: 13px; color: var(--ink-2); }
+.lx-assume ul { margin: 2px 0 6px; }
+.lx-approx { border-left: 4px solid var(--warn); }
+.lx-approx .ex-tag { color: var(--warn-ink); }
+.lx-dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 6px 0 0; font-size: 14px; }
+.lx-dl dt { color: var(--ink-2); font-weight: 700; }
+.lx-dl dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.lx-example { background: var(--surface-2); }
+.lx-counter { border-left: 4px solid var(--bad); }
+.lx-counter .ex-tag { color: var(--bad-ink); }
+.lx-aside, .lx-cardref { border: 1px solid var(--line); border-radius: 12px; margin: 12px 0; background: var(--surface); }
+.lx-aside > summary, .lx-cardref > summary { cursor: pointer; padding: 10px 14px; min-height: 44px; line-height: 1.7; list-style-position: inside; }
+.lx-aside > summary .ex-tag, .lx-cardref > summary .ex-tag { margin-right: 8px; }
+.lx-aside[open] { padding: 0 14px 4px; }
+.lx-aside[open] > summary { padding-left: 0; padding-right: 0; }
+.lx-cardbody { padding: 0 14px 10px; line-height: 1.8; }
+.lx-quiz { border-left: 4px solid var(--accent); }
+.lx-opts { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+.lx-opt { min-height: 44px; text-align: left; white-space: normal; max-width: 100%; }
+.lx-opt.picked { outline: 2px solid var(--accent); outline-offset: 1px; }
+.lx-exprrow { flex-wrap: nowrap; }
+.lx-in { flex: 1; min-width: 0; min-height: 44px; font-size: 16px; }
+.lx-verdict { font-weight: 700; min-height: 1.6em; margin: 4px 0; }
+.lx-verdict.ok { color: var(--ok-ink); }
+.lx-verdict.ng { color: var(--bad-ink); }
+.lx-explain { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 4px; }
+.lx-plot { height: 260px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; touch-action: none; }
+.lx-sliders { display: grid; gap: 6px; margin: 8px 0 0; }
+.lx-slider { display: grid; grid-template-columns: 3em 1fr 4.5em; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; }
+.lx-slider input { width: 100%; min-width: 0; }
+.lx-slider output { font-variant-numeric: tabular-nums; text-align: right; color: var(--ink-2); }
+.lx-sname { font-style: italic; text-align: center; }
 .ex-tablewrap { overflow-x: auto; margin: 12px 0; }
 .ex-table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
 .ex-table caption { text-align: left; font-size: 13px; color: var(--ink-2); padding-bottom: 6px; }
