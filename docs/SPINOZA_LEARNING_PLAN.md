@@ -20,7 +20,7 @@
 | 段 | 中身 | 状態 |
 |---|---|---|
 | 1 | 共通ブロックの拡張（9 種） | v0.20.1 |
-| 2 | 講義 1 本「変分原理からラグランジュ方程式へ」と `#lec=` | 未 |
+| 2 | 講義 1 本「変分原理からラグランジュ方程式へ」と `#lec=` | v0.20.2（講義は AI 作成・人の確認待ち） |
 | 3 | 学習カード 8 枚前後と `#card=`・`#cards=` | 未 |
 | 4 | 導出 1 項目「停留作用の原理からオイラー＝ラグランジュ方程式」と `#der=` | 未 |
 | 5 | 記号微分と計算パネル（`calc`：ラグランジアン → 運動方程式 → ワークベンチ） | 未 |
@@ -48,3 +48,11 @@
 | `calc` | 計算パネル（第 5 段） | op・input・text |
 
 検査：`validateLearnBlocks`（`js/explain/validate.js`）。描画：`blocksHTML`・`mountBlocks`（`js/explain/render.js`）。テスト：`tests/learn_blocks.test.mjs`。
+
+## 講義（v0.20.2）
+
+- データ：`content/lectures/<講義ID>.json`（`spinoza.lecture/1`、スキーマは `learn.schema.json` の `$defs.lecture`）→ `tools/build_app_data.py` の `write_learn` → `data/learn/index.json`（一覧）と `data/learn/lec/<講義ID>.json`（1 本ずつ、`?h=` 付きで読む）。
+- 検査：`tools/check_learn.mjs`（スキーマ・ブロックの意味・数式・学習目標ごとの理解度チェック・分野・関連問題・モデル・確認の状態・data/learn の一致）。
+- 確認の状態：`ai-draft` → `physics-checked`（物理・数学を人が確認）→ `human-checked`（教育も人が確認）。`review.human` の `physics`・`pedagogy` に人の名前と日付。AI は書かない。
+- 画面：`js/learn/lecture.js`（`#lec=<ID>`、`#lec=<ID>/<節ID>`）。入口（「学ぶ」）は第 6 段で作るので、今は URL で開く。
+- 講義の記録はまだ取らない（第 6 段）。理解度チェックに答えても学習記録は変わらない（テストで確かめる）。
