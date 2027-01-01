@@ -1,7 +1,7 @@
 {
  "schema": "spinoza.lecture/1",
  "id": "lec-lagrange-equation",
- "version": 1,
+ "version": 2,
  "title": "変分原理からラグランジュ方程式へ",
  "fields": [
   "AM-17",
@@ -266,6 +266,11 @@
    "text": "$\\partial L/\\partial\\dot x$ の次元はエネルギー÷速度＝運動量で、その時間微分は力。$\\partial L/\\partial x$ もエネルギー÷長さ＝力なので、方程式の両辺の次元がそろっている。"
   },
   {
+   "type": "card",
+   "id": "c-compare",
+   "ref": "newton-vs-lagrange"
+  },
+  {
    "type": "section",
    "id": "s-pend",
    "title": "例：単振り子の運動方程式"
@@ -325,6 +330,11 @@
    "type": "paragraph",
    "id": "p-cov",
    "text": "作用 $S$ は経路に数を対応させるもので、経路をどの座標で表すかによりません。したがって「$S$ が停留する」という条件も座標によらず、どの一般化座標で書いても同じ形 $\\frac{d}{dt}\\frac{\\partial L}{\\partial\\dot q_i}=\\frac{\\partial L}{\\partial q_i}$ になります。ニュートンの運動方程式を極座標に書き直すときのような、遠心力やコリオリ力の項を手で導く手間が要らないのはこのためです（それらの項は $\\partial L/\\partial q_i$ や $\\frac{d}{dt}\\partial L/\\partial\\dot q_i$ の計算から自動的に出てきます）。"
+  },
+  {
+   "type": "card",
+   "id": "c-polar",
+   "ref": "polar-free-particle"
   },
   {
    "type": "section",
@@ -415,6 +425,11 @@
    "type": "paragraph",
    "id": "p-scope",
    "text": "ここで導いた形は、拘束がホロノミックで、力がポテンシャルから導ける場合に使えます（速度によるポテンシャルで書ける電磁場中の荷電粒子も含めて扱えます）。摩擦のような散逸力や、速度の関係でしか書けない拘束（非ホロノミック拘束。例：滑らずに転がる円板の向きの拘束）は、そのままでは含まれず、散逸関数や未定乗数を加えた扱いが要ります。"
+  },
+  {
+   "type": "card",
+   "id": "c-cyclic",
+   "ref": "cyclic-coordinate"
   },
   {
    "type": "section",
@@ -509,7 +524,14 @@
   }
  ],
  "rel": {
-  "teaches": [],
+  "teaches": [
+   "generalized-coordinates",
+   "lagrangian",
+   "action-functional",
+   "stationary-action",
+   "euler-lagrange",
+   "action-not-minimum"
+  ],
   "practice": [
    "AM-01-006",
    "AM-01-007",

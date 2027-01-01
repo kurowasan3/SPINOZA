@@ -100,6 +100,44 @@ try {
     await ctx.close();
   }
 
+  // ---- 学習カード（v0.20.3〜）：全カードの画面・一覧と絞り込み・講義の本文のカードの参照・学習記録への非干渉
+  {
+    const CARDS = JSON.parse(readFileSync('content/cards/AM.json', 'utf8')).cards;
+    for (const [label, vp, scheme] of [['スマホ', { width: 375, height: 812 }, 'light'], ['PC・ダーク', { width: 1280, height: 900 }, 'dark']]) {
+      const { ctx, page } = await openPage(browser, { viewport: vp, scheme });
+      await page.goto(srv.url + '#today'); await wait(page, 1200);
+      const before = await page.evaluate(() => localStorage.getItem('lemma-physics.v1'));
+      for (const c of CARDS) {
+        await page.goto(srv.url + '#card=' + c.id); await wait(page, 1200);
+        const m = await page.evaluate(() => ({ h: document.documentElement.scrollWidth > innerWidth, ke: document.querySelectorAll('.lx-page .katex-error').length, un: document.querySelectorAll('.lx-page .ex-unknown').length, h1: document.querySelector('.lx-page h1')?.innerText, chip: document.querySelector('.lx-page .ex-head')?.innerText || '', quiz: document.querySelectorAll('.lx-quiz').length }));
+        ok(!m.h && m.ke === 0 && m.un === 0 && m.h1 === c.title && /AI 作成・人による確認待ち/.test(m.chip) && m.quiz === (c.checks || []).length, `${label} カード ${c.id}：題・確認の状態・理解度チェック、はみ出し・数式の誤りなし（${JSON.stringify(m)}）`);
+      }
+      // 理解度チェックに答える（カードの画面）
+      await page.goto(srv.url + '#card=euler-lagrange'); await wait(page, 1200);
+      await page.locator('.lx-quiz .lx-in').fill('-g'); await page.locator('.lx-quiz .lx-go').click(); await wait(page, 100);
+      ok((await page.locator('.lx-quiz .lx-verdict').innerText()) === '正解', `${label}：カードの理解度チェック（式の入力）`);
+      ok(await page.locator('.lx-after a[href^="#tech="]').count() === 2 && await page.locator('.lx-after a[href="#lec=lec-lagrange-equation"]').count() === 1, `${label}：カードから解法カード 2 枚と講義へのリンク`);
+      // 一覧と絞り込み
+      await page.goto(srv.url + '#cards=AM-18'); await wait(page, 1200);
+      const n18 = CARDS.filter(c => c.fields.includes('AM-18')).length;
+      ok(await page.locator('.lx-cardlist li[data-k]').count() === n18, `${label}：分野 AM-18 のカード ${n18} 枚`);
+      await page.locator('.lx-filter .chip[data-k="theorem"]').click(); await wait(page, 100);
+      const vis = await page.locator('.lx-cardlist li[data-k]:visible').count();
+      ok(vis === CARDS.filter(c => c.fields.includes('AM-18') && c.kind === 'theorem').length && await page.locator('.lx-filter .chip[aria-pressed="true"]').count() === 1, `${label}：種類で絞り込む（定理 ${vis} 枚）`);
+      await page.goto(srv.url + '#cards=AM'); await wait(page, 1200);
+      ok(await page.locator('.lx-cardlist li[data-k]').count() === CARDS.length, `${label}：科目 AM のカード全部`);
+      // 講義の本文のカードの参照：題が入り、開くと中身（概要と主張の式）が出る
+      await page.goto(srv.url + '#lec=lec-lagrange-equation'); await wait(page, 2500);
+      const ref = page.locator('.lx-cardref[data-card="cyclic-coordinate"]');
+      ok((await ref.locator('.lx-cardtitle').innerText()).includes('循環座標'), `${label}：講義の中のカードの参照に題が入る`);
+      await ref.locator('summary').click(); await wait(page, 400);
+      ok(await ref.locator('.lx-cardbody .katex').count() > 0 && /共役な一般化運動量/.test(await ref.locator('.lx-cardbody').innerText()), `${label}：カードの参照を開くと中身（概要と式）`);
+      ok((await page.evaluate(() => localStorage.getItem('lemma-physics.v1'))) === before, `${label}：カードを読んでチェックに答えても学習記録は変わらない`);
+      ok(page.errors.length === 0, `${label}：カードの画面のエラーなし ${page.errors.slice(0, 2).join(' / ')}`);
+      await ctx.close();
+    }
+  }
+
   // ---- オフライン：一度開いた講義は、通信なしでも読める（Service Worker が持つ）
   {
     const id = 'lec-lagrange-equation';
@@ -115,6 +153,12 @@ try {
     await page.goto(srv.url + '#lec=' + id); await wait(page, 2500);
     const m = await measure(page);
     ok(m.ids.includes(`lx-${id}-t-el`) && m.katexErr === 0, 'オフラインでも一度開いた講義を読める');
+    await c.setOffline(false);
+    await page.goto(srv.url + '#card=stationary-action'); await wait(page, 1500);
+    await c.setOffline(true);
+    await page.goto(srv.url + '#today'); await page.reload(); await wait(page, 1500);
+    await page.goto(srv.url + '#card=stationary-action'); await wait(page, 1500);
+    ok((await page.locator('.lx-page h1').innerText()) === '停留作用の原理', 'オフラインでも一度開いたカードを読める');
     await c.setOffline(false);
     ok(errs.length === 0, 'オフライン：ページのエラーなし ' + errs.slice(0, 2).join(' / '));
     await c.close();

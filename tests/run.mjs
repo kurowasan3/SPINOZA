@@ -54,6 +54,7 @@ process.exit(ok ? 0 : 1);`]],
   ['構造化解説の単体テスト（不正なデータ・新旧の共存・グラフの数値・図の配置・解説の数学）', 'node', ['tests/explain.test.mjs']],
   ['学習コンテンツの共通ブロック（25 種のスキーマが最新・新しい 9 種の検査と描画・理解度チェックの採点）', 'node', ['tests/learn_blocks.test.mjs']],
   ['講義の検査（スキーマ・意味・数式・data/learn の一致）と lec-lagrange-equation の数学の独立の検算（AI の検算）', 'node', ['tests/lec_lagrange.test.mjs']],
+  ['学習カードの検査（解法カードとの ID の名前空間・前提の循環・確認の状態）と解析力学のカード 9 枚の答え・例の数学（AI の検算）', 'node', ['tests/learn_cards.test.mjs']],
   ['図の部品の物理（電気力線・等電位線・P-V サイクル・薄いレンズの光線・回路の素子）', 'node', ['tests/physfig.test.mjs']],
   ['構造化解説の制作・確認環境（確認の状態を守る・テンプレート・配信に入らない）', 'node', ['tests/author.test.mjs']],
   ['v0.17 の構造化解説 5 問の数学（独立の計算：鏡像電荷・RC 回路・2 枚のレンズ・長方形サイクル・ブレイトン）', 'node', ['tests/explain_v017.test.mjs']],
@@ -104,7 +105,7 @@ process.exit(ok ? 0 : 1);`]],
   ['問題の図（自動で取り出した式・管理表の「図の式」）', 'node', ['tests/figures.test.mjs']],
   ['配信用の dist/（必要なファイルだけ・CSP・配信してはいけないものが無い）', py, ['tools/build_dist.py', path.join(tmp, 'dist')]],
 ];
-if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['確認ワークベンチ（人の名前だけ記録・CSV の往復・ライト／ダーク）', 'node', ['tests/e2e_review.mjs']], ['解説の下書きの確認画面（全件の数式・絞り込み・人の名前だけ記録・CSV の往復と古い指紋・幅 375・ダーク）', 'node', ['tests/e2e_drafts.mjs']], ['画面の測定（コントラスト・フォーカス・aria-pressed。自動で測れる範囲だけ）', 'node', ['tests/e2e_ui.mjs']], ['物理ワークベンチの通し操作（#lab）', 'node', ['tests/e2e_lab.mjs']], ['構造化解説の通し操作（画面幅・ダーク・オフライン・分けた読み込み・ワークベンチへの引き継ぎ・学習記録への非干渉）', 'node', ['tests/e2e_explain.mjs']], ['構造化解説の制作・確認画面（テンプレート・プレビュー・人の確認）', 'node', ['tests/e2e_author.mjs']], ['制作 → ビルド → アプリの一致と、解説 320 件のときのオフライン', 'node', ['tests/e2e_pipeline.mjs']], ['ホーム画面のアプリで上部バーが中身を覆わない（問題の画面の × が押せる。上端の余白 0・47・59px）', 'node', ['tests/e2e_safearea.mjs']], ['講義の画面の通し操作（全ブロック・目次・理解度チェック・グラフ・ワークベンチ・スマホ／PC・ダーク・オフライン・学習記録への非干渉）', 'node', ['tests/e2e_learn.mjs']]);
+if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['確認ワークベンチ（人の名前だけ記録・CSV の往復・ライト／ダーク）', 'node', ['tests/e2e_review.mjs']], ['解説の下書きの確認画面（全件の数式・絞り込み・人の名前だけ記録・CSV の往復と古い指紋・幅 375・ダーク）', 'node', ['tests/e2e_drafts.mjs']], ['画面の測定（コントラスト・フォーカス・aria-pressed。自動で測れる範囲だけ）', 'node', ['tests/e2e_ui.mjs']], ['物理ワークベンチの通し操作（#lab）', 'node', ['tests/e2e_lab.mjs']], ['構造化解説の通し操作（画面幅・ダーク・オフライン・分けた読み込み・ワークベンチへの引き継ぎ・学習記録への非干渉）', 'node', ['tests/e2e_explain.mjs']], ['構造化解説の制作・確認画面（テンプレート・プレビュー・人の確認）', 'node', ['tests/e2e_author.mjs']], ['制作 → ビルド → アプリの一致と、解説 320 件のときのオフライン', 'node', ['tests/e2e_pipeline.mjs']], ['ホーム画面のアプリで上部バーが中身を覆わない（問題の画面の × が押せる。上端の余白 0・47・59px）', 'node', ['tests/e2e_safearea.mjs']], ['講義と学習カードの画面の通し操作（全ブロック・目次・理解度チェック・グラフ・ワークベンチ・カードの一覧と絞り込み・講義の中のカード・スマホ／PC・ダーク・オフライン・学習記録への非干渉）', 'node', ['tests/e2e_learn.mjs']]);
 
 let failed = 0, checks = 0, counted = 0;
 const uncounted = [];

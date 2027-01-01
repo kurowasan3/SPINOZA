@@ -29,6 +29,7 @@ import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets,
 import { renderLab, stopLab, appSwitch } from './lab.js';
 import { explanationHTML, mountExplanation } from './explain/render.js';
 import { renderLecture } from './learn/lecture.js';
+import { renderCard, renderCards, cardHTML } from './learn/cards.js';
 
 const VERSION = '0.34.0';
 const KEY = 'lemma-physics.v1';   // SPINOZAの記録（受験数学版 Lemma の lemma.v2 とは別の名前。同じサイトでも混ざらない）
@@ -390,7 +391,7 @@ function route() {
     if (tab === 'set') openCollection(arg); else openIds(arg.split(',').map(x => x.trim()).filter(Boolean));
     return;
   }
-  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets', 'ex', 'lec'].includes(tab) ? 'today' : tab === 'lab' ? 'graph' : tab)));
+  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets', 'ex', 'lec', 'card', 'cards'].includes(tab) ? 'today' : tab === 'lab' ? 'graph' : tab)));
   document.body.dataset.tab = tab;
   clearGraphs();
   document.body.classList.remove('immersive');
@@ -399,7 +400,10 @@ function route() {
   if (tab === 'graph') return renderGraphPage();
   if (tab === 'lab') return renderLab(view, { esc, tex, math, toast }, arg);
   if (tab === 'ex') return renderExplain(arg);
-  if (tab === 'lec') return renderLecture(view, { ...exCtx(), esc, entryById, fieldByKey }, arg);
+  if (tab === 'lec' || tab === 'card' || tab === 'cards') {
+    const lctx = { ...exCtx(), esc, entryById, fieldByKey, techName: (t) => techName(t), cardHTML: cardHTML(esc) };
+    return tab === 'lec' ? renderLecture(view, lctx, arg) : tab === 'card' ? renderCard(view, lctx, arg) : renderCards(view, lctx, arg);
+  }
   if (tab === 'map') return renderMap();
   if (tab === 'settings') return renderSettings();
   if (tab === 'practice') return renderPractice(arg);

@@ -452,6 +452,7 @@ def write_explanations(content, out, version, pids):
 def write_learn(content, out, version):
     """content/lectures/<講義ID>.json（spinoza.lecture/1。v0.20.2〜）→ data/learn/（学習コンテンツ。起動時には読まない）
       data/learn/index.json        … {dataVersion, schema:'spinoza.learn/1', lectures:[{id, title, fields, chapter, order, summary, minutes, status, version, h}]}
+      data/learn/cards/<科目>.json … 学習カード（v0.20.3〜）。index.json の cards（一覧）・cardFiles（科目 → ハッシュ）・teaches（講義 → カード）
       data/learn/lec/<講義ID>.json … 講義 1 本。アプリは ?h=<ハッシュ> を付けて読む（中身で URL が決まるので Service Worker は「まずキャッシュ」）
     中身の検査（スキーマ・意味・数式）は node の tools/check_learn.mjs（テストに登録）。ここでは形の最低限だけ見る。
     data/learn/ はビルドの出力なので、無くなった講義の古いファイルは消す。"""
@@ -473,7 +474,31 @@ def write_learn(content, out, version):
         if f.stem not in keep:
             f.unlink()
     lectures.sort(key=lambda x: (x['chapter']['field'], x['chapter']['no'], x['order'], x['id']))
-    (out / 'learn' / 'index.json').write_text(json.dumps({'dataVersion': version, 'schema': 'spinoza.learn/1', 'lectures': lectures},
+    teaches = {}
+    for f in sorted(src.glob('*.json')) if src.is_dir() else []:
+        lec = json.loads(f.read_text(encoding='utf-8'))
+        teaches[lec['id']] = (lec.get('rel') or {}).get('teaches', [])
+    # 学習カード（v0.20.3〜）：content/cards/<科目>.json（spinoza.cards/1）→ data/learn/cards/<科目>.json（?h= 付きで読む）
+    csrc, cdir = Path(content) / 'cards', out / 'learn' / 'cards'
+    cdir.mkdir(parents=True, exist_ok=True)
+    cards, card_files = [], {}
+    if csrc.is_dir():
+        for f in sorted(csrc.glob('*.json')):
+            doc = json.loads(f.read_text(encoding='utf-8'))
+            if doc.get('schema') != 'spinoza.cards/1' or doc.get('subject') != f.stem:
+                sys.exit(f'{f}: 学習カードの schema か subject が違います')
+            text = json.dumps(doc, ensure_ascii=False, separators=(',', ':'))
+            (cdir / f.name).write_text(text, encoding='utf-8')
+            card_files[f.stem] = hashlib.sha1(text.encode('utf-8')).hexdigest()[:10]
+            for c in doc['cards']:
+                rel = c.get('rel') or {}
+                cards.append({k: c[k] for k in ('id', 'kind', 'title', 'summary', 'fields', 'level')}
+                             | {'subj': f.stem, 'status': c['review']['status'], 'requires': rel.get('requires', []), 'uses': rel.get('uses', [])})
+    for f in cdir.glob('*.json'):
+        if f.stem not in card_files:
+            f.unlink()
+    (out / 'learn' / 'index.json').write_text(json.dumps({'dataVersion': version, 'schema': 'spinoza.learn/1', 'lectures': lectures,
+                                                          'cards': cards, 'cardFiles': card_files, 'teaches': teaches},
                                                          ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 
 
