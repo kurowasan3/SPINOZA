@@ -1,12 +1,13 @@
 // 講義の画面（#lec=<講義ID>、#lec=<講義ID>/<節ID>。v0.20.2〜 試作）
 //   一覧 data/learn/index.json（起動時には読まない）と、講義 1 本ずつの data/learn/lec/<講義ID>.json?h=<ハッシュ>。
 //   本文は学習コンテンツの共通ブロック（js/explain/render.js の blocksHTML・mountBlocks）。採点は問題と同じ answer.js。
-//   学習記録には書かない（講義・カードの記録は試作の第 6 段で、この端末だけのキーに置く）
+//   記録（v0.20.6〜）は、この端末だけのキー spinoza.study.v1（js/learn/study.js）。学習記録の本体（lemma-physics.v1）には書かない
 import { blocksHTML, mountBlocks } from '../explain/render.js';
 import { flatBlocks } from '../explain/validate.js';
 import { parseSpec, checkField } from '../answer.js';
+import { study, lectureProgress } from './study.js';
 
-export const FILE_VERSION = '0.20.2';
+export const FILE_VERSION = '0.20.6';
 
 let learnIndex = null;
 const lectureCache = new Map();
@@ -65,12 +66,18 @@ export async function renderLecture(view, ctx, arg) {
   const same = (idx.lectures || []).filter(x => x.chapter.field === lec.chapter.field);
   const next = same[same.findIndex(x => x.id === lec.id) + 1];
   const pre_ = lec.prerequisites || {};
+  const S = study();
+  const prog0 = lectureProgress(S.get('lec', lec.id), lec);
+  S.seen('lec', lec.id);
+  const lastSec = !sec && prog0.last ? secs.find(s => s.id === prog0.last) : null;
   const practice = ((lec.rel || {}).practice || []).map(pid => ctx.entryById.get(pid)).filter(Boolean);
   view.innerHTML = `<div class="fade-in lx-page">
     <div class="lx-head">
       <p class="muted small">${esc(f0 ? f0.subject : '')}・${esc(f0 ? f0.name : lec.chapter.field)}・第 ${lec.chapter.no} 章 ${esc(lec.chapter.title)}</p>
       <h1>${esc(lec.title)}</h1>
       <div class="ex-head">${reviewChip(lec.review, esc)}<span class="muted small">講義 第 ${lec.version} 版・約 ${lec.minutes} 分</span></div>
+      <p class="muted small lx-prog">${prog0.seen ? `${prog0.done ? '最後まで読んだ' : '読みかけ'}・学習目標 ${prog0.goalsOk}/${prog0.goals} を理解度チェックで確認（この端末の記録）` : 'はじめて開く講義です'}</p>
+      ${lastSec ? `<p><button type="button" class="btn lx-resume" data-sec="${esc(lastSec.id)}">前回の続き：${esc(lastSec.title)}</button></p>` : ''}
       <p class="lx-summary">${esc(lec.summary)}</p>
       <div class="ex-box lx-goals"><div class="ex-tag">この講義の学習目標</div><ol>${lec.goals.map(g => `<li id="${pre}-goal-${esc(g.id)}">${esc(g.text)}</li>`).join('')}</ol></div>
       ${(pre_.text || []).length || (pre_.lectures || []).length ? `<p class="muted small lx-pre">前提：${[...(pre_.lectures || []).map(l => `<a href="#lec=${encodeURIComponent(l)}">${esc(l)}</a>`), ...(pre_.text || []).map(esc)].join('、')}</p>` : ''}
@@ -89,7 +96,7 @@ export async function renderLecture(view, ctx, arg) {
     </div>
   </div>`;
   const body = view.querySelector('.lx-body');
-  cleanup = mountBlocks(body, lec.blocks, { ...ctx, gradeExpr });
+  cleanup = mountBlocks(body, lec.blocks, { ...ctx, gradeExpr, onQuiz: (qid, okv) => S.quiz('lec', lec.id, qid, okv) });
   ctx.math(view.querySelector('.lx-head'));
   const toc = view.querySelector('.lx-toc');
   if (window.matchMedia && matchMedia(WIDE).matches) toc.open = true;
@@ -102,13 +109,20 @@ export async function renderLecture(view, ctx, arg) {
   };
   toc.addEventListener('click', (e) => { const b = e.target.closest('.lx-tocbtn'); if (b) go(`${pre}-${b.dataset.sec}`, b.dataset.sec); });
   view.querySelector('.lx-after').addEventListener('click', (e) => { const b = e.target.closest('.lx-jump'); if (b) go(b.dataset.to); });
+  const rb = view.querySelector('.lx-resume');
+  if (rb) rb.addEventListener('click', () => go(`${pre}-${rb.dataset.sec}`, rb.dataset.sec));
   // 今読んでいる節を目次で強調する
   if ('IntersectionObserver' in window) {
     const btns = new Map([...toc.querySelectorAll('.lx-tocbtn')].map(b => [`${pre}-${b.dataset.sec}`, b]));
     const io = new IntersectionObserver((ents) => {
-      for (const en of ents) if (en.isIntersecting) { btns.forEach(b => b.classList.remove('on')); const b = btns.get(en.target.id); if (b) b.classList.add('on'); }
+      for (const en of ents) if (en.isIntersecting) {
+        btns.forEach(b => b.classList.remove('on')); const b = btns.get(en.target.id); if (b) b.classList.add('on');
+        if (en.target.classList.contains('lx-after')) S.finished(lec.id);
+        else if (b) S.section(lec.id, b.dataset.sec);
+      }
     }, { rootMargin: '0px 0px -70% 0px' });
     for (const s of secs) { const el = document.getElementById(`${pre}-${s.id}`); if (el) io.observe(el); }
+    io.observe(view.querySelector('.lx-after'));
     const prev = cleanup; cleanup = () => { io.disconnect(); prev && prev(); };
   }
   if (sec) requestAnimationFrame(() => go(`${pre}-${sec}`));

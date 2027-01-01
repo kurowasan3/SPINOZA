@@ -2,10 +2,11 @@
 //   流れ：1 目標と出発点 → 2 方針を選ぶ（自動採点）→ 3 紙に導く（ヒントを 1 段ずつ）→ 4 要所の式（自動採点）→
 //         5 途中を自己評価（チェックポイント）→ 6 完全な導出と解釈 → 7 次の問題（使う → 条件を変える → 成立条件）
 //   自動採点（方針・要所の式）と自己評価（チェックポイント）は分けて表示する。「導出できた」は、自動採点の 2 つが正しく、
-//   必須のチェックポイントをすべて自己評価でつけたときだけ。記録は試作の第 6 段（この端末だけ）で足す。今は画面の中だけ
+//   必須のチェックポイントをすべて自己評価でつけたときだけ。記録（v0.20.6〜）は答え合わせのたびに、この端末だけのキー spinoza.study.v1 に
 import { blocksHTML, mountBlocks } from '../explain/render.js';
 import { loadLearnIndex, gradeExpr, reviewChip } from './lecture.js';
 import { KIND_NAME } from './cards.js';
+import { study, derivationProgress } from './study.js';
 
 export const FILE_VERSION = '0.20.4';
 const DLV = ['基礎', '標準', '演習', '院試', '院試難関'];
@@ -95,6 +96,9 @@ export async function renderDerivation(view, ctx, id) {
   </div></div>`;
   const body = view.querySelector('.lx-der');
   const st = { pick: null, key: null, hints: 0, checked: new Set() };
+  const pg0 = derivationProgress(study().get('der', dv.id));
+  study().seen('der', dv.id);
+  if (pg0.tries) body.querySelector('.ex-head').insertAdjacentHTML('afterend', `<p class="muted small lx-prog">これまでの答え合わせ ${pg0.tries} 回${pg0.done ? '・導出できた' : ''}（この端末の記録）</p>`);
   cleanup = mountBlocks(body, [dv.pick, dv.key, ...dv.solution], { ...ctx, gradeExpr, onQuiz: (qid, okv) => { if (qid === dv.pick.id) st.pick = okv; if (qid === dv.key.id) st.key = okv; } });
   ctx.math(view.querySelector('.lx-target'));
   const hintBtn = body.querySelector('.lx-hint');
@@ -116,6 +120,6 @@ export async function renderDerivation(view, ctx, id) {
       <p><b>自動採点</b>　方針 ${st.pick === null ? '未回答' : st.pick ? '○' : '×'}・要所の式 ${st.key === null ? '未回答' : st.key ? '○' : '×'}（${v.nAuto}/2）</p>
       <p><b>自己評価</b>　必須のチェックポイント ${v.nSelf}/${v.nReq}</p>
       <p class="lx-final">${v.done ? '導出できました（自動採点と自己評価の両方がそろった）。' : unanswered ? '方針と要所の式の問いに答えてから、答え合わせをしてください。' : '足りないところがあります。完全な導出と見比べてください。'}${st.hints ? `（ヒント ${st.hints} 段）` : ''}</p>`;
-    if (!unanswered) body.querySelector('.lx-solution').open = true;
+    if (!unanswered) { body.querySelector('.lx-solution').open = true; study().derivation(dv.id, { ...st, done: v.done }); }
   });
 }

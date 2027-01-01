@@ -1,9 +1,10 @@
 // 学習カードの画面（#card=<カードID>・#cards=<分野>。v0.20.3〜 試作）と、講義の本文のカードの参照（cardHTML）
 //   一覧 data/learn/index.json の cards（起動時には読まない）と、科目ごとの data/learn/cards/<科目>.json?h=<ハッシュ>。
 //   解法カード（content/techniques.json、#tech=）とは別のデータで、ID の名前空間は共通（重複しないことを検査する）。
-//   学習記録には書かない（カードの記録は試作の第 6 段）
+//   記録（v0.20.6〜）は、この端末だけのキー spinoza.study.v1。学習記録の本体には書かない
 import { blocksHTML, mountBlocks } from '../explain/render.js';
 import { loadLearnIndex, gradeExpr, reviewChip } from './lecture.js';
+import { study, cardProgress } from './study.js';
 
 export const FILE_VERSION = '0.20.3';
 export const KIND_NAME = { concept: '概念', definition: '定義', formula: '公式', theorem: '定理', law: '法則', caution: '注意', compare: '比較', example: '例題' };
@@ -81,7 +82,8 @@ export async function renderCard(view, ctx, id) {
     </section>
   </div></div>`;
   const body = view.querySelector('.lx-body');
-  cleanup = mountBlocks(body, [...(c.blocks || []), ...(c.checks || [])], { ...ctx, gradeExpr });
+  study().seen('card', c.id);
+  cleanup = mountBlocks(body, [...(c.blocks || []), ...(c.checks || [])], { ...ctx, gradeExpr, onQuiz: (qid, okv) => study().quiz('card', c.id, qid, okv) });
 }
 
 // #cards=<分野キー>（または科目）：講義の章の順に 1 行ずつ。解法カードは「問題での使い方」として下にまとめる
@@ -98,7 +100,7 @@ export async function renderCards(view, ctx, key) {
     <h1>${esc(f0 ? `${f0.name}のカード` : '学習カード')}</h1>
     <p class="muted small">${f0 ? esc(f0.subject) + '・' : ''}${list.length} 枚。すべて AI 作成で、人の確認はまだのものがあります（各カードに表示）。</p>
     ${kinds.length > 1 ? `<div class="lx-filter" role="group" aria-label="種類で絞り込む"><button type="button" class="chip on" data-k="">すべて</button>${kinds.map(k => `<button type="button" class="chip" data-k="${esc(k)}">${KIND_NAME[k]}</button>`).join('')}</div>` : ''}
-    <ul class="lx-cardlist">${list.map(c => `<li data-k="${esc(c.kind)}"><a href="#card=${encodeURIComponent(c.id)}"><span class="chip lx-k-${esc(c.kind)}">${KIND_NAME[c.kind]}</span><b>${esc(c.title)}</b>${c.status === 'ai-draft' ? '<span class="muted small">（確認待ち）</span>' : ''}<span class="lx-csum">${esc(c.summary)}</span></a></li>`).join('') || '<li class="muted">この分野のカードはまだありません。</li>'}</ul>
+    <ul class="lx-cardlist">${list.map(c => { const pg = cardProgress(study().get('card', c.id), (c.checks || []).length, c.checks); return `<li data-k="${esc(c.kind)}"><a href="#card=${encodeURIComponent(c.id)}"><span class="chip lx-k-${esc(c.kind)}">${KIND_NAME[c.kind]}</span><b>${esc(c.title)}</b>${c.status === 'ai-draft' ? '<span class="muted small">（確認待ち）</span>' : ''}${pg.understood ? '<span class="lx-badge ok">理解</span>' : pg.seen ? '<span class="lx-badge">見た</span>' : ''}<span class="lx-csum">${esc(c.summary)}</span></a></li>`; }).join('') || '<li class="muted">この分野のカードはまだありません。</li>'}</ul>
     ${uses.length ? `<h2>問題での使い方（解法カード）</h2><p>${uses.map(t => `<a class="chip tech" href="#tech=${encodeURIComponent(t)}">${esc(ctx.techName ? ctx.techName(t) : t)}</a>`).join('')}</p>` : ''}
   </div></div>`;
   view.querySelectorAll('.lx-filter .chip').forEach(b => b.addEventListener('click', () => {

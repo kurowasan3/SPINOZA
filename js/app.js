@@ -31,6 +31,7 @@ import { explanationHTML, mountExplanation } from './explain/render.js';
 import { renderLecture } from './learn/lecture.js';
 import { renderCard, renderCards, cardHTML } from './learn/cards.js';
 import { renderDerivation } from './learn/derivation.js';
+import { renderLearn } from './learn/hub.js';
 
 const VERSION = '0.34.0';
 const KEY = 'lemma-physics.v1';   // SPINOZAの記録（受験数学版 Lemma の lemma.v2 とは別の名前。同じサイトでも混ざらない）
@@ -392,7 +393,7 @@ function route() {
     if (tab === 'set') openCollection(arg); else openIds(arg.split(',').map(x => x.trim()).filter(Boolean));
     return;
   }
-  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets', 'ex', 'lec', 'card', 'cards', 'der'].includes(tab) ? 'today' : tab === 'lab' ? 'graph' : tab)));
+  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets', 'ex', 'lec', 'card', 'cards', 'der', 'learn'].includes(tab) ? 'today' : tab === 'lab' ? 'graph' : tab)));
   document.body.dataset.tab = tab;
   clearGraphs();
   document.body.classList.remove('immersive');
@@ -401,9 +402,9 @@ function route() {
   if (tab === 'graph') return renderGraphPage();
   if (tab === 'lab') return renderLab(view, { esc, tex, math, toast }, arg);
   if (tab === 'ex') return renderExplain(arg);
-  if (tab === 'lec' || tab === 'card' || tab === 'cards' || tab === 'der') {
+  if (tab === 'lec' || tab === 'card' || tab === 'cards' || tab === 'der' || tab === 'learn') {
     const lctx = { ...exCtx(), esc, entryById, fieldByKey, techName: (t) => techName(t), cardHTML: cardHTML(esc) };
-    return tab === 'lec' ? renderLecture(view, lctx, arg) : tab === 'card' ? renderCard(view, lctx, arg) : tab === 'der' ? renderDerivation(view, lctx, arg) : renderCards(view, lctx, arg);
+    return tab === 'lec' ? renderLecture(view, lctx, arg) : tab === 'card' ? renderCard(view, lctx, arg) : tab === 'der' ? renderDerivation(view, lctx, arg) : tab === 'learn' ? renderLearn(view, lctx, arg) : renderCards(view, lctx, arg);
   }
   if (tab === 'map') return renderMap();
   if (tab === 'settings') return renderSettings();
@@ -941,6 +942,7 @@ function renderToday() {
       }).join('')}</div>
       <div class="c-list home-list" style="margin-top:12px">
         <a class="c-row" href="#techs" id="techlink"><span class="c-row__body"><span class="c-row__title">解法から選ぶ</span><span class="c-row__desc">考え方の型${TECH ? ` ${TECH.list.length}枚` : ''}と、身につき具合</span></span><span class="c-row__chev" aria-hidden="true">›</span></a>
+        <a class="c-row" href="#learn" id="learnlink"><span class="c-row__body"><span class="c-row__title">講義・カード・導出で学ぶ（試作）</span><span class="c-row__desc">解析力学のラグランジュ形式から。AI 作成・人の確認前</span></span><span class="c-row__chev" aria-hidden="true">›</span></a>
       </div>
       <div class="c-section"><h2 class="c-section__title">その他</h2></div>
       <div class="c-list home-list">

@@ -205,6 +205,65 @@ try {
     }
   }
 
+  // ---- 記録と入口（v0.20.6〜）：今日の画面から「学ぶ」・見たと理解を分ける・続きから・この端末だけ・消す
+  {
+    const { ctx, page } = await openPage(browser, { viewport: { width: 390, height: 844 } });
+    const study = () => page.evaluate(() => JSON.parse(localStorage.getItem('spinoza.study.v1') || 'null'));
+    await page.goto(srv.url + '#today'); await wait(page, 1500);
+    const before = await page.evaluate(() => localStorage.getItem('lemma-physics.v1'));
+    ok(await page.locator('#learnlink').count() === 1, '今日の画面に「講義・カード・導出で学ぶ（試作）」');
+    await page.click('#learnlink'); await wait(page, 1200);
+    ok((await page.evaluate(() => location.hash)) === '#learn' && /解析力学/.test(await page.locator('.lx-page').innerText()) && await page.locator('.lx-page a[href="#learn=AM-17"]').count() === 1, '「学ぶ」：内容のある科目と分野を出す');
+    ok(/同期・書き出しの対象ではありません/.test(await page.locator('.lx-page').innerText()), '「学ぶ」：記録はこの端末だけと書く');
+    await page.click('a[href="#learn=AM-17"]'); await wait(page, 1200);
+    const t0 = await page.locator('.lx-page').innerText();
+    ok(/第 1 章/.test(t0) && /変分原理からラグランジュ方程式へ/.test(t0) && /カード \d+ 枚/.test(t0) && /停留作用の原理からオイラー/.test(t0) && !/読みかけ/.test(t0), '分野の画面：章ごとの講義・カード・導出・演習（まだ何もしていない）');
+    // 講義を開き、節へ移り、チェックに 1 つ正解
+    await page.goto(srv.url + '#lec=lec-lagrange-equation'); await wait(page, 2500);
+    ok(/はじめて開く講義/.test(await page.locator('.lx-prog').innerText()), '講義：はじめて開いたとき');
+    await page.click('.lx-toc summary'); await page.click('.lx-tocbtn[data-sec="s-newton"]'); await wait(page, 800);
+    await page.locator('.lx-quiz[data-quiz="q-dof"] .lx-opt[data-i="1"]').click(); await wait(page, 300);
+    let st = await study();
+    const it = st && st.items['lec:lec-lagrange-equation'];
+    ok(it && it.seen && it.sections && it.sections['s-newton'] && it.quiz['q-dof'].ok === true && !it.done, `講義の記録：見た・読んだ節・チェックの正解（最後まではまだ）（${JSON.stringify(it).slice(0, 80)}）`);
+    // 続きから
+    await page.goto(srv.url + '#today'); await wait(page, 800);
+    await page.goto(srv.url + '#lec=lec-lagrange-equation'); await wait(page, 2500);
+    ok(await page.locator('.lx-resume').count() === 1 && /読みかけ・学習目標 1\/5/.test(await page.locator('.lx-prog').innerText()), '講義：もう一度開くと「前回の続き」と進み具合（目標 1/5）');
+    await page.click('.lx-resume'); await wait(page, 600);
+    ok((await page.evaluate(() => location.hash)).includes('/s-'), '「前回の続き」で節へ移る');
+    // 最後まで読む
+    await page.locator('.lx-after').scrollIntoViewIfNeeded(); await page.evaluate(() => window.scrollBy(0, 400)); await wait(page, 800);
+    st = await study();
+    ok(!!st.items['lec:lec-lagrange-equation'].done, '講義の終わりまで読むと「最後まで読んだ」');
+    // カード：正解 → 一覧に「理解」
+    await page.goto(srv.url + '#card=euler-lagrange'); await wait(page, 1200);
+    await page.locator('.lx-quiz .lx-in').fill('-g'); await page.locator('.lx-quiz .lx-go').click(); await wait(page, 300);
+    await page.goto(srv.url + '#card=lagrangian'); await wait(page, 1200);
+    await page.goto(srv.url + '#cards=AM-17'); await wait(page, 1200);
+    ok(await page.locator('.lx-cardlist a[href="#card=euler-lagrange"] .lx-badge.ok').count() === 1 && await page.locator('.lx-cardlist a[href="#card=lagrangian"] .lx-badge:not(.ok)').count() === 1, 'カードの一覧：正解したカードは「理解」、開いただけのカードは「見た」');
+    // 導出：答え合わせを記録
+    await page.goto(srv.url + '#der=euler-lagrange-equation'); await wait(page, 1500);
+    await page.locator('.lx-quiz[data-quiz="pick"] .lx-opt[data-i="0"]').click();
+    await page.locator('.lx-quiz[data-quiz="key"] .lx-opt[data-i="0"]').click();
+    for (const c of await page.locator('.lx-checks input').all()) await c.check();
+    await page.click('.lx-judge'); await wait(page, 300);
+    st = await study();
+    ok(st.items['der:euler-lagrange-equation'].done && st.items['der:euler-lagrange-equation'].tries.length === 1, '導出：答え合わせと「導出できた」を記録');
+    await page.goto(srv.url + '#learn=AM-17'); await wait(page, 1500);
+    const t1 = await page.locator('.lx-page').innerText();
+    ok(/最後まで読んだ/.test(t1) && /目標 1\/5/.test(t1) && /導出できた/.test(t1) && /理解 1\//.test(t1), `分野の画面に進み具合（講義・カード・導出）`);
+    ok((await page.evaluate(() => localStorage.getItem('lemma-physics.v1'))) === before, '講義・カード・導出の記録は、問題の学習記録（lemma-physics.v1）を変えない');
+    // 消す（2 段）
+    await page.goto(srv.url + '#learn'); await wait(page, 1200);
+    await page.click('.lx-clear'); await wait(page, 100);
+    ok(await study() !== null, '1 回押しただけでは消さない');
+    await page.click('.lx-clear2'); await wait(page, 800);
+    ok(await study() === null && (await page.evaluate(() => localStorage.getItem('lemma-physics.v1'))) === before, '「本当に消す」でこの端末の講義・カード・導出の記録だけを消す');
+    ok(page.errors.length === 0, `記録と入口：ページのエラーなし ${page.errors.slice(0, 2).join(' / ')}`);
+    await ctx.close();
+  }
+
   // ---- オフライン：一度開いた講義は、通信なしでも読める（Service Worker が持つ）
   {
     const id = 'lec-lagrange-equation';

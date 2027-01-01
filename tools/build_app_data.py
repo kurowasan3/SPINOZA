@@ -493,7 +493,8 @@ def write_learn(content, out, version):
             for c in doc['cards']:
                 rel = c.get('rel') or {}
                 cards.append({k: c[k] for k in ('id', 'kind', 'title', 'summary', 'fields', 'level')}
-                             | {'subj': f.stem, 'status': c['review']['status'], 'requires': rel.get('requires', []), 'uses': rel.get('uses', [])})
+                             | {'subj': f.stem, 'status': c['review']['status'], 'requires': rel.get('requires', []), 'uses': rel.get('uses', []),
+                                'checks': [q['id'] for q in c.get('checks', [])]})
     for f in cdir.glob('*.json'):
         if f.stem not in card_files:
             f.unlink()
