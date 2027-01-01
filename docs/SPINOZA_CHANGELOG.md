@@ -2,6 +2,20 @@
 
 数値の今は README の表（`python3 tools/gen_stats.py` が実データから書く）。各項目のコミットは `git log` で追える。
 
+## v0.20.1（2027-01-01）試作 第 1 段：学習コンテンツの共通ブロック（9 種）
+
+ユーザーの指示：統合構想の Phase 2（試作）を始める。第 1 段は、講義・学習カード・導出の本文に使う共通ブロック。設計：[SPINOZA_LEARNING_PLAN.md](SPINOZA_LEARNING_PLAN.md)（AI 作成・人の確認前）。
+
+- `content/schema/learn.src.json`（新）：構造化解説に無い 9 種（definition・theorem・approximation・example・aside・card・quiz・plot・calc）の定義。
+- `tools/build_learn_schema.mjs`（新）→ `content/schema/learn.schema.json`（生成物）：構造化解説の 16 種をそのまま写し、9 種を足した 25 種。16 種を手で写さないので食い違わない。
+- `js/explain/validate.js`：`validateLearnBlocks`（16 種は構造化解説と同じ検査、9 種の意味の検査：仮定の無い定理・条件の欠けた近似・答えの合わない理解度チェック・スライダーの無いグラフの文字・補足の入れ子・無いカード／導出／講義の参照・ID の重複・書きかけ）、`texOfBlocks`・`texErrorsBlocks`。`KNOWN_BLOCKS`（構造化解説の 16 種）は変えていない。
+- `js/explain/render.js`：`blocksHTML`（学習コンテンツの本文）、`mountBlocks`（操作できるグラフは `graph.js` の Graph とスライダー、理解度チェックは 4 択・正誤・式の入力。式は問題と同じ `answer.js` で採点）、`gradeQuiz`。構造化解説の表示は、9 問すべてで変更前と 1 文字も変わらないことを確かめた（`explanationHTML` の出力を比較）。
+- `css/style.css`：新しい 8 種の見た目（定義・定理・近似は枠で強調、補足とカードの参照は畳む。タップの大きさ 44px）。
+- `calc` はスキーマにだけ入れた。表示は第 5 段（記号微分）で足す。それまでは「この版では表示できない要素」と出る。
+- 報告書から変えたこと：導出の各段に `by` を足す予定だったが、既存の `reason`（根拠、必須）を使う。
+- テスト：`tests/learn_blocks.test.mjs`（新、48 件）。新しいブロックを画面で動かす通し操作は、それを表示する画面（第 2 段の講義）と一緒に足す。
+- Service Worker の版を v0.20.1 にした。
+
 ## v0.20.0（2027-01-01）v0.18.0〜v0.19.28 の作業を main に入れる
 
 ユーザーの指示：統合構想（講義・学習カード・計算・導出物理）の試作を始める前に、main に入っていなかった v0.18.0〜v0.19.28 を「先に全部 main に入れる」。

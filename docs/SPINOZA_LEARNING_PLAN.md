@@ -1,0 +1,50 @@
+# SPINOZA：講義・学習カード・計算・導出物理の統合（設計の要点と進み具合）
+
+作成：2027-01-01（AI が調査・設計。人の確認前）　対象：main v0.17.10（8bb0274）を調べ、v0.20.0 から実装。
+
+詳しい報告書（15 項目・図 2 枚）は claude.ai のドキュメント「SPINOZA 統合構想 Phase 0・1：現状調査と設計」にある。ここにはリポジトリで作業するときに要る決まりだけを写す。
+
+## 決めたこと
+
+- 新しい 4 機能（学習カード・講義・計算／可視化・導出物理）は、既存の 4 つの基盤を広げて作る：構造化解説のブロック（`js/explain/`）・解法カード（`content/techniques.json`）・物理ワークベンチ（`js/phys/`）・v0.18 の導出体系（`content/derivations.json`）。
+- 問題 17,974 問・問題 ID・分野 ID・学習記録の形（`lemma-physics.v1`、schema 4）は変えない。問題のデータに書き込まない（問題から講義・カードへのリンクは逆向きの索引から作る）。
+- 本文は共通ブロックで書く。構造化解説の 16 種に 9 種を足した 25 種（`content/schema/learn.schema.json`。生成物）。構造化解説そのものは 16 種のまま。
+- 講義の階層：科目 → 分野（既存の 124）→ 章（講義の索引の中の並びだけ。ID を持たない）→ 講義（`lec-…`）→ 講義の中の節（`section` ブロック）。
+- 学習カードは 8 種（concept・definition・formula・theorem・law・caution・compare・example）と属性 2 つ（figure・level）。解法カードと同じ対象のカードは作らず、ID は解法カードと同じ名前空間で重複させない。
+- 導出物理：「導く」問題は通常の問題 ID で、記録は既存の `log`（任意の `dv` を足す）。登録の基準は 3 つ（名前のある法則を導く・出発点と使ってよいものが明示・導く対象そのものを使えない）。途中の論理は自己評価で、自動採点と分けて記録・表示する。
+- 講義・カードの記録は、まずこの端末だけのキー `spinoza.study.v1`。同期（`state.study`、schema 5）は人が決めてから。
+- 確認の状態：AI が書いたものは `ai-draft` で、画面に「AI 作成・人の確認前」と出す。人だけが確認済みにでき、中身を変えると確認は外れる。
+
+## 試作（Phase 2）：解析力学「ラグランジュ形式」（AM-17・AM-18）1 単元
+
+| 段 | 中身 | 状態 |
+|---|---|---|
+| 1 | 共通ブロックの拡張（9 種） | v0.20.1 |
+| 2 | 講義 1 本「変分原理からラグランジュ方程式へ」と `#lec=` | 未 |
+| 3 | 学習カード 8 枚前後と `#card=`・`#cards=` | 未 |
+| 4 | 導出 1 項目「停留作用の原理からオイラー＝ラグランジュ方程式」と `#der=` | 未 |
+| 5 | 記号微分と計算パネル（`calc`：ラグランジアン → 運動方程式 → ワークベンチ） | 未 |
+| 6 | `spinoza.study.v1` と「学ぶ」の入口 | 未 |
+
+完了条件：テストがすべて通り、講義・カード・導出を人が「物理・数学」と「教育」の 2 面で確かめたこと。
+
+## 報告書から変えたこと
+
+- 報告書は導出の各段に `by`（使った法則）を足すとしたが、既存の `derivation` の各段に `reason`（根拠。必須）が既にあるので、それを使い、`by` は足さない。
+- 計算パネル `calc` はスキーマには入れたが、表示は第 5 段で足す（それまでは「この版では表示できない要素」）。
+
+## 新しい 9 種のブロック（v0.20.1）
+
+| 型 | 役割 | 必須 |
+|---|---|---|
+| `definition` | 厳密な定義 | term・text |
+| `theorem` | 定理（仮定・結論・証明への参照を分ける） | name・assumptions（1 つ以上）・statement |
+| `approximation` | 近似 | what・condition・validity・breakdown |
+| `example` | 例・反例（`counter: true`） | title・text |
+| `aside` | 補足・発展（畳む。入れ子は不可） | title・blocks |
+| `card` | 学習カードの参照（本文に丸写ししない） | ref |
+| `quiz` | 理解度チェック（choice・truefalse・expr。expr は問題の答えと同じ書き方で自動採点） | form・prompt・answer・explain |
+| `plot` | 操作できるグラフ（`graph.js` の式とスライダー） | exprs・view・alt |
+| `calc` | 計算パネル（第 5 段） | op・input・text |
+
+検査：`validateLearnBlocks`（`js/explain/validate.js`）。描画：`blocksHTML`・`mountBlocks`（`js/explain/render.js`）。テスト：`tests/learn_blocks.test.mjs`。
