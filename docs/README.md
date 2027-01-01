@@ -7,6 +7,10 @@
 - [SPINOZA_DATA_MODEL.md](SPINOZA_DATA_MODEL.md)：追加するデータの形（既存の形との対応）
 - [SPINOZA_ROADMAP.md](SPINOZA_ROADMAP.md)：PHASE 1〜5 の作業・順序・コスト・完了条件
 
+## v0.18：解説の行間・難易度の幅・導出問題（2026-12-25）
+
+- [SPINOZA_V018_AUDIT.md](SPINOZA_V018_AUDIT.md)：量的監査（`tools/audit_depth.py`）・解説の標本監査・外部調査・難易度の 5 軸・導出問題の体系の設計・人の確認が必要な事項（AI 作成）
+
 ## 解法・関連付け・内容（2026-12-12）
 
 - [SPINOZA_TECHNIQUE_AUDIT.md](SPINOZA_TECHNIQUE_AUDIT.md)：解法カードの評価・確認の状態・不足カード候補・改善結果

@@ -1,0 +1,32 @@
+{
+ "schema": "spinoza.solutionDrafts/1",
+ "group": "V019-ERRATA-5",
+ "note": "標本の外の独立の検算の第 4 弾（docs/audit/v019/verify_batch5.json，ほかの科目の院試難関から乱数で 30 問）で見つかった 1 問の直し方．答え (2) の絶対値の付け忘れで，答えの欄も直すので，採用されても取り込みの道具は当てず人が直す．Claude（AI）が下書きしたもので，人の確認前．問題データ（content/）には適用していない．",
+ "drafted": {
+  "by": "Claude（AI）",
+  "at": "2026-12-30"
+ },
+ "items": [
+  {
+   "id": "CM-05-007",
+   "errors": [
+    "(2) は「トルクの大きさ」を問うが，答えと解説の結論が $N=4\\pi\\mu(\\Omega_1-\\Omega_2)R_1^2R_2^2/(R_2^2-R_1^2)$ で，$\\Omega_2>\\Omega_1$ のとき負になる．問題文は $\\Omega_1,\\Omega_2>0$ しか課さず，(4) の安定な範囲（$\\Omega_2/\\Omega_1>R_1^2/R_2^2$）は $\\Omega_2>\\Omega_1$ を含む．解説の途中は $4\\pi\\mu|B|$ と正しく出している．",
+    "(1)(3)(4) の答えは正しい．"
+   ],
+   "fix": {
+    "answer": "(1) $A=\\dfrac{\\Omega_2R_2^2-\\Omega_1R_1^2}{R_2^2-R_1^2}$，$B=\\dfrac{(\\Omega_1-\\Omega_2)R_1^2R_2^2}{R_2^2-R_1^2}$ (2) $N=\\dfrac{4\\pi\\mu|\\Omega_1-\\Omega_2|R_1^2R_2^2}{R_2^2-R_1^2}$ (3) $\\Phi=\\dfrac{4\\pi\\mu(\\Omega_1-\\Omega_2)^2R_1^2R_2^2}{R_2^2-R_1^2}$ (4) $\\dfrac{R_1^2}{R_2^2}$",
+    "solution": [
+     {
+      "replaces": "\\[ \\boldsymbol{N=4\\pi\\mu B=\\frac{4\\pi\\mu(\\Omega_1-\\Omega_2)R_1^2R_2^2}{R_2^2-R_1^2}}. \\]",
+      "text": "\\[ \\boldsymbol{N=4\\pi\\mu|B|=\\frac{4\\pi\\mu|\\Omega_1-\\Omega_2|R_1^2R_2^2}{R_2^2-R_1^2}}. \\]"
+     }
+    ]
+   },
+   "checks": [
+    "検算の AI：$\\tau_{r\\theta}=-2\\mu B/r^2$，内円筒にかかるトルクの大きさ $2\\pi R_1\\cdot R_1\\cdot2\\mu|B|/R_1^2=4\\pi\\mu|B|$",
+    "(4) の下限 $R_1^2/R_2^2<1$ なので，安定な流れの中に $\\Omega_2>\\Omega_1$（$B<0$）が含まれることを手元で確かめた",
+    "別案：問題文に $\\Omega_1>\\Omega_2$ を加える方法もあるが，(4) の安定な範囲と合わなくなるので採らない"
+   ]
+  }
+ ]
+}

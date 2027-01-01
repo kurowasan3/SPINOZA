@@ -1,0 +1,31 @@
+/* 解説の下書きの確認（review/drafts.html）。review.css に足す分だけ */
+.panel h3 { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: 0 0 .4rem; }
+.panel h4 { font-size: .85rem; color: var(--text-3); margin: .8rem 0 .2rem; font-weight: 600; }
+.dr-box { border: 1px solid var(--line); border-radius: 8px; padding: .6rem .8rem; margin-top: .8rem; min-width: 0; }
+.dr-box.aibox { border-color: var(--ai); background: var(--ai-soft); }
+.dr-box.draft { border-color: var(--ai); }
+.dr-box.decide { border-color: var(--key); }
+.dr-issue { border: 2px solid var(--bad); background: var(--bad-soft); border-radius: 8px; padding: .6rem .8rem; margin: .4rem 0 .2rem; }
+.dr-issue strong { color: var(--bad); }
+.dr-warn { color: var(--warn); background: var(--warn-soft); border-radius: 6px; padding: .3rem .5rem; font-size: .88rem; margin: .3rem 0; }
+.dr-review + .dr-review { border-top: 1px dashed var(--ai); margin-top: .6rem; padding-top: .6rem; }
+.dr-row { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: center; }
+.dr-fix { border-left: 3px solid var(--line-strong); padding-left: .6rem; margin: .5rem 0; }
+.cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; align-items: start; }
+/* 本文（tools/latex_html.py の HTML）：長い式は枠の中で横に送る */
+.tex { overflow-wrap: anywhere; overflow-x: auto; overflow-y: hidden; min-width: 0; }
+.tex .dm { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
+.tex br.p { display: block; content: ''; margin-top: 8px; }
+.tex ol { list-style: none; margin: .2rem 0; padding-left: 0; }
+.tex ul { margin: .2rem 0; padding-left: 1.2rem; }
+.tex .lb { margin-right: .3rem; font-weight: 600; }
+ul.tex { padding-left: 1.2rem; margin: .2rem 0; }
+ul.tex li { margin: .15rem 0; }
+.choices button[aria-pressed="true"] { font-weight: 600; }
+@media (max-width: 1000px) { .cmp { grid-template-columns: 1fr; } }
+/* AI が作った新しい問題（kind newproblem）：アプリに入っていないことを示す */
+.dr-new { border: 2px dashed var(--ai); background: var(--ai-soft); border-radius: 8px; padding: .6rem .8rem; margin: .4rem 0 .2rem; }
+.dr-tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .4rem; }
+ol.dr-input { margin: .2rem 0; padding-left: 1.4rem; }
+ol.dr-input code { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .85rem; }
+.dr-new code { overflow-wrap: anywhere; }

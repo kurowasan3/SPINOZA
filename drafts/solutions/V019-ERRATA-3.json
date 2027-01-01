@@ -1,0 +1,31 @@
+{
+ "schema": "spinoza.solutionDrafts/1",
+ "group": "V019-ERRATA-3",
+ "note": "標本の外の独立の検算の第 2 弾（docs/audit/v019/verify_batch3.json，level 4 のほかの科目から乱数で 20 問）で見つかった問題文の食い違い 1 問の直し方．答えは正しい．Claude（AI）が下書きしたもので，人の確認前．問題データ（content/）には適用していない．replaces は今の問題文の中の置き換える数式そのもの（1 回だけ現れる．画面で描けるように $ で囲まれた数式全体）．",
+ "drafted": {
+  "by": "Claude（AI）",
+  "at": "2026-12-30"
+ },
+ "items": [
+  {
+   "id": "NU-04-005",
+   "errors": [
+    "問題文：$\\langle\\sigma v\\rangle\\propto\\int_0^\\infty\\exp(-E/k_BT-\\sqrt{E_G/E})\\,dE$ と書いているが，マクスウェル分布で平均すると温度に依る因子 $(k_BT)^{-3/2}$ が積分の前に付く．書いてあるとおりに積分だけの温度依存を取ると $d\\ln I/d\\ln T=\\tau/3+5/6$ で，(4) の答え $\\nu=(\\tau-2)/3$ と合わない（解説は $T^{-2/3}e^{-\\tau}$ と因子を入れて計算している）．",
+    "答え（(1)〜(4)）は正しい．答えは直さない．"
+   ],
+   "fix": {
+    "statement": [
+     {
+      "replaces": "$\\langle\\sigma v\\rangle \\propto \\displaystyle\\int_0^\\infty \\exp\\Bigl(-\\frac{E}{k_B T} - \\sqrt{\\frac{E_G}{E}}\\Bigr)dE$",
+      "text": "$\\langle\\sigma v\\rangle \\propto (k_BT)^{-3/2}\\displaystyle\\int_0^\\infty \\exp\\Bigl(-\\frac{E}{k_B T} - \\sqrt{\\frac{E_G}{E}}\\Bigr)dE$"
+     }
+    ]
+   },
+   "checks": [
+    "数値：$E_G=10^4$，$k_BT=3$ で積分 $I$ の $d\\ln I/d\\ln T=10.248$．$3/2$ を引くと $8.748$ で $(\\tau-2)/3=8.744$ と一致（差は鞍点近似の高次）",
+    "記号（作成者の AI の確かめ）：$E_0\\propto T^{2/3}$，$\\Delta\\propto T^{5/6}$，$\\tau\\propto T^{-1/3}$ より $\\ln I\\approx\\ln\\Delta-\\tau$ の対数微分は $5/6+\\tau/3$，$(k_BT)^{-3/2}$ を掛けると $(\\tau-2)/3$",
+    "太陽の中心の値：$E_G\\approx493\\ \\mathrm{keV}$，$E_0\\approx5.90\\ \\mathrm{keV}$，$\\Delta\\approx6.4\\ \\mathrm{keV}$，$\\nu\\approx3.90$（公式の解説と一致）"
+   ]
+  }
+ ]
+}

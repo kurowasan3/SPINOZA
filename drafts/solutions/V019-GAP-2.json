@@ -1,0 +1,31 @@
+{
+ "schema": "spinoza.solutionDrafts/1",
+ "group": "V019-GAP-2",
+ "note": "解説の行間の補い（第 2 弾）：tools/audit_gaps.py が「定積分の求め方が無い」と拾った院試難関の候補から乱数で 12 問を選び（docs/audit/v019/gap_review_2.json），別の AI が読んで本当に行間だったものだけに短い書き足しを付けた．16 か所中 1 か所だけが行間．答えは変えない．Claude（AI）が下書きしたもので，人の確認前．問題データ（content/）には適用していない．",
+ "drafted": {
+  "by": "Claude（AI）",
+  "at": "2026-12-30"
+ },
+ "items": [
+  {
+   "id": "QM-01-015",
+   "errors": [
+    "(2) 行列要素 $\\langle\\psi_1|x|\\psi_2\\rangle$ の積分値 $-16L/(9\\pi^2)$ が方法（積和公式・部分積分）なしに提示されている"
+   ],
+   "fix": {
+    "solution": [
+     {
+      "replaces": "$\\langle\\psi_1|x|\\psi_2\\rangle=\\dfrac{2}{L}\\displaystyle\\int_0^Lx\\sin\\frac{\\pi x}{L}\\sin\\frac{2\\pi x}{L}dx=-\\frac{16L}{9\\pi^2}$．よって",
+      "text": "$\\langle\\psi_1|x|\\psi_2\\rangle=\\dfrac{2}{L}\\displaystyle\\int_0^Lx\\sin\\frac{\\pi x}{L}\\sin\\frac{2\\pi x}{L}dx=-\\frac{16L}{9\\pi^2}$（積和公式で $\\sin\\frac{\\pi x}{L}\\sin\\frac{2\\pi x}{L}=\\frac12\\left(\\cos\\frac{\\pi x}{L}-\\cos\\frac{3\\pi x}{L}\\right)$ とし，部分積分による $\\int_0^Lx\\cos\\frac{k\\pi x}{L}dx=-\\frac{2L^2}{k^2\\pi^2}$（$k$ 奇数）を用いる）．よって"
+     }
+    ]
+   },
+   "checks": [
+    "L=1: (2/L)∫x sin(πx/L)sin(2πx/L)dx = -0.1801265 = -16/(9π²)（一致）",
+    "補助式 ∫0^L x cos(kπx/L)dx = L²((-1)^k-1)/(k²π²) = -2L²/(k²π²)（k奇数）→ (1/L)(-2L²/π²+2L²/(9π²)) = -16L/(9π²)",
+    "T_rev=2πħ/E1=4mL²/(πħ)，角振動数 3E1/ħ=3π²ħ/(2mL²)，(3)(4) の鏡映議論も確認",
+    "手元でも確かめた：$\\int_0^Lx\\cos\\frac{k\\pi x}{L}dx=\\frac{L^2}{k^2\\pi^2}(\\cos k\\pi-1)=-\\frac{2L^2}{k^2\\pi^2}$（$k$ 奇数）で，$\\frac2L\\cdot\\frac12\\left(-\\frac{2L^2}{\\pi^2}+\\frac{2L^2}{9\\pi^2}\\right)=-\\frac{16L}{9\\pi^2}$"
+   ]
+  }
+ ]
+}

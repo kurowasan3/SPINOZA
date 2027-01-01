@@ -1,0 +1,84 @@
+{
+ "schema": "spinoza.draftReview/1",
+ "reviewer": "AI（独立の検算，下書きの作成者とは別）",
+ "note": "AI の判定。人の確認前",
+ "items": [
+  {
+   "id": "WV-03-015",
+   "verdict": "fix",
+   "answersAgree": true,
+   "newErrors": [
+    {
+     "quote": "補正を入れた条件では $n\\ge2$ で誤差が約 $10^{-3}$ に縮む",
+     "problem": "数値の言い過ぎ（軽微）．補正後の条件 $\\frac32\\Omega+\\frac{9}{64\\Omega}=n\\pi$ の根と数値解の相対差は $n=2,3,4$ で $5.6\\times10^{-4},\\,1.3\\times10^{-4},\\,4.5\\times10^{-5}$ で，「約 $10^{-3}$」は $n=2$ にしか当てはまらない．",
+     "corrected": "補正を入れた条件では誤差が $n=2$ で $6\\times10^{-4}$，$n=3$ で $1\\times10^{-4}$ と $n$ とともに急に縮む"
+    }
+   ],
+   "remainingGaps": [],
+   "assumptionConcerns": [],
+   "betterThanOriginal": true,
+   "themeOk": null,
+   "detail": "独立検算：(1) $\\kappa=\\frac{\\omega}{v_0}(1+x/L)$，(2) $A\\propto(T\\mu)^{-1/4}\\propto(1+x/L)^{-1/2}$ で $1/\\sqrt2$，(3) $\\int_0^L\\kappa dx=\\frac{3\\omega L}{2v_0}$ より $\\omega_n=\\frac{2n\\pi v_0}{3L}$，公式と一致．RK4＋二分法で $v_0=L=1$ の固有値 $\\Omega=2.06035,4.16863,6.26905,8.36675$ を再現（下書きと一致）．$(W-g)/g\\cdot n^2=-0.0163,-0.0193,-0.0202,-0.0207\\to-27/(128\\pi^2)=-0.02137$．次の次数：$w=\\kappa^{-1/2}$ で $w''/w=\\frac34(\\kappa'/\\kappa)^2-\\frac12\\kappa''/\\kappa$，$\\int_0^L\\frac{3}{8\\kappa(L+x)^2}dx=\\frac{9}{64}\\frac{v_0}{\\omega L}$（$\\int_1^2s^{-3}ds=3/8$）を手で確認，補正条件の根 $2.04863,4.16629,6.26823,8.36637$ も一致．$\\phi=Ae^{iS}$ の虚部 $(A^2S')'=0$ がエネルギー流 $\\frac12T\\omega S'A^2$ の保存であること，ミルン型の厳密な振幅位相表示で端の位相が正確に $0,n\\pi$ であること（転回点なし）も正しい．$n=1$ で $1/\\Omega=0.477$ の記述も正しい．監査の2点（WKB 解の導出なし，位相と誤差の次数）はともに閉じている．修正は数値の言い回し1か所のみ．"
+  },
+  {
+   "id": "X-01-027",
+   "verdict": "adopt",
+   "answersAgree": true,
+   "newErrors": [],
+   "remainingGaps": [],
+   "assumptionConcerns": [],
+   "betterThanOriginal": true,
+   "themeOk": null,
+   "detail": "独立検算（SymPy）：$J=\\begin{pmatrix}\\frac{b-a}{a+b}&(a+b)^2\\\\-\\frac{2b}{a+b}&-(a+b)^2\\end{pmatrix}$，$\\det J=(a+b)^2$．$s=\\sqrt d$ の2次式 $f_us^2-2(a+b)s-(a+b)^2=0$ の正根から $d_c$ を再導出し公式と一致．$(a,b)=(0.1,0.9)$ で $d_c=8.56763$，残差 $3\\times10^{-16}$，$k_c=0.584500$（下書きの値と一致）．分散関係の議論（$\\tau(k)<0$ なので不安定は $h(k^2)<0$ のみ，実の $\\lambda$ で定常パターン），$q_m>0$ と最小値 $<0$ の条件，$k_c^2=\\sqrt{\\det J/d_c}=(a+b)/\\sqrt{d_c}$，$d_c>-g_v/f_u>1$ の論法，$b\\to a$ の極限はすべて正しい．基質枯渇（$f_v>0,g_u<0$）による長距離抑制の説明も物理的に妥当．監査の3点（分散関係，機構，$d_c>1$ 等の確認）はすべて閉じている．"
+  },
+  {
+   "id": "SR-04-014",
+   "verdict": "adopt",
+   "answersAgree": true,
+   "newErrors": [],
+   "remainingGaps": [],
+   "assumptionConcerns": [],
+   "betterThanOriginal": true,
+   "themeOk": null,
+   "detail": "独立検算：$F^{0i}=-E^i/c$，$F^{ij}=-\\epsilon_{ijk}B^k$ を $A^\\mu=(\\Phi/c,\\boldsymbol A)$ から確認し，$dp^0/d\\tau=q\\gamma E_yv_y/c$，$dp^1/d\\tau=q\\gamma v_yB_z$ の符号も正しい．(1)〜(4) を再導出し公式と一致．SymPy で $x^\\mu(\\varphi)$ から $ct-x=c\\varphi/\\omega$ が恒等的に成り立つこと，$\\gamma_d=\\frac{4+a_0^2}{2\\sqrt2\\sqrt{2+a_0^2}}$，$\\gamma_d(x-v_dt)=-\\frac{c}{\\omega}\\frac{\\sqrt2a_0^2}{8\\sqrt{2+a_0^2}}\\sin2\\varphi$ すなわち $\\ell_x=\\frac{ca_0^2}{4\\sqrt2\\omega\\sqrt{2+a_0^2}}$ を確認（$a_0=0.3,1,3$ で $0.011005,0.102062,0.479702$）．$x'^2=\\frac{4\\ell_x^2}{\\ell_y^4}y'^2(\\ell_y^2-y'^2)$，極限 $\\ell_x/\\ell_y\\to a_0/8$，$1/(4\\sqrt2)$ も正しい．非相対論での $\\langle v_x\\rangle=a_0^2c/4$ もローレンツ力の積分で確認．電子・$0.8\\,\\mu$m・$a_0=1$ の強度 $2.14\\times10^{18}\\,$W/cm$^2$（直線偏光，周期平均）は標準値と一致．放射反作用が $a_0\\sim10^2$ 以上で効く，は光学域の目安として妥当．監査の2点（8 の字の導出，極限）は閉じている．"
+  },
+  {
+   "id": "QM-02-020",
+   "verdict": "adopt",
+   "answersAgree": true,
+   "newErrors": [],
+   "remainingGaps": [],
+   "assumptionConcerns": [],
+   "betterThanOriginal": true,
+   "themeOk": null,
+   "detail": "独立検算：$A^\\dagger=A$，$A^2=I$，固有値 $\\pm1$（$\\mathrm{tr}A=0$ で1つずつ）．$(A+I)\\psi=0$ の第2行から $|\\psi_-\\rangle=(-e^{-i\\phi}\\sin\\frac\\theta2,\\cos\\frac\\theta2)^T$，$|\\psi_-\\rangle\\langle\\psi_-|=(I-A)/2$，$\\langle\\uparrow|P|\\uparrow\\rangle=(1-\\cos\\theta)/2=\\sin^2\\frac\\theta2$，公式と一致．(3) は $P^2=P,P^\\dagger=P,AP=-P$ と固有空間が1次元であることだけから $P=|\\psi_-\\rangle\\langle\\psi_-|$ を導いており，成分を使っていない（監査の premise_mismatch を解消）．$U=\\mathrm{diag}(e^{-i\\phi/2},e^{i\\phi/2})$ で $(UMU^\\dagger)_{12}=e^{-i\\phi}M_{12}$，$U^\\dagger|\\uparrow\\rangle=e^{i\\phi/2}|\\uparrow\\rangle$ も確認．極限と確率の和も正しい．"
+  },
+  {
+   "id": "X-01-013",
+   "verdict": "fix",
+   "answersAgree": true,
+   "newErrors": [
+    {
+     "quote": "$\\approx2.9\\,\\mathrm{cm/s}\\times\\sqrt{\\frac{2\\times10^4}{3}}\\approx2\\,\\mathrm{m/s}$",
+     "problem": "丸めが粗く，下の温度の見積もり（約 10 mK）と checks の値（2.43 m/s，16 mK）が食い違う．$v_r\\sqrt{N/3}=0.02947\\times\\sqrt{6787}=2.43\\,$m/s．",
+     "corrected": "$\\approx2.9\\,\\mathrm{cm/s}\\times\\sqrt{\\frac{2\\times10^4}{3}}\\approx2.4\\,\\mathrm{m/s}$"
+    },
+    {
+     "quote": "約 $10\\,\\mathrm{mK}$ で，減速しただけでは",
+     "problem": "$m\\,\\delta v^2/k_B=3.82\\times10^{-26}\\times2.43^2/1.38\\times10^{-23}=16\\,$mK で，「約 10 mK」は checks（16 mK）とずれる．",
+     "corrected": "約 $20\\,\\mathrm{mK}$（$10\\,\\mathrm{mK}$ の桁）で，減速しただけでは"
+    },
+    {
+     "quote": "長さは $D$ の数倍になる",
+     "problem": "減速度を最大値の $\\eta\\approx0.5$〜$0.7$ 倍で設計すると長さは $D/\\eta\\approx1.5$〜$2$ 倍で，「数倍」は過大．",
+     "corrected": "長さは $D$ の $1.5$〜$2$ 倍程度になる"
+    }
+   ],
+   "remainingGaps": [],
+   "assumptionConcerns": [],
+   "betterThanOriginal": true,
+   "themeOk": null,
+   "detail": "独立検算（CODATA，$m=22.990\\,$u，$\\lambda=589\\,$nm，$\\tau=16.25\\,$ns）：$v_r=2.947\\,$cm/s，$N=2.04\\times10^4$（$v_0=600\\,$m/s），$\\Gamma=3\\times10^7\\,$s$^{-1}$ で $a=8.84\\times10^5\\,$m/s$^2$，$D=0.204\\,$m，$t=0.68\\,$ms．$\\Gamma_{\\rm nat}/2\\pi=9.79\\,$MHz，$\\Gamma_{\\rm nat}/2=3.08\\times10^7\\,$s$^{-1}$，ドップラー限界 $\\hbar\\Gamma/2k_B=235\\,\\mu$K（文献値約 240 μK），反跳温度 $mv_r^2/k_B=2.40\\,\\mu$K（定義に 2 倍の違いがあることも明記されていて正しい），共鳴の速さの幅 $\\lambda\\Gamma_{\\rm nat}/2\\pi=5.77\\,$m/s，ドップラーずれ $1.02\\,$GHz，循環遷移のゼーマン係数 $1.40\\,$MHz/G で約 $730\\,$G $=0.073\\,$T．すべて下書きと一致．偏光勾配冷却で数十 μK（Na で約 40 μK の実測），Na の BEC は μK 程度，も妥当．公式の答え (1)〜(3) と一致．監査の指摘（ゼーマン減速器だけで μK に達するように読める）は段階ごとの記述で解消している．修正はランダム・ウォークの数値の丸め（2 m/s→2.4 m/s，10 mK→約 20 mK）と減速器の長さの「数倍」の2点で，いずれも軽微．"
+  }
+ ]
+}

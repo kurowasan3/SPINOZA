@@ -1,0 +1,189 @@
+{
+ "schema": "spinoza.solutionDrafts/1",
+ "group": "V019-EXPL-12",
+ "note": "AI の下書き。content には未適用。人の確認の後に反映",
+ "drafted": "2026-12-29",
+ "items": [
+  {
+   "id": "QF-09-108",
+   "status": "ai-draft",
+   "issuesFound": [
+    {
+     "kind": "gap",
+     "where": "solutions[main] (2)",
+     "detail": "ゼロ点エネルギーを $\\zeta$ 関数の値で与えるだけで，(i) 発散和をなぜその値に置き換えてよいか，(ii) 横方向 24 本 × $(-\\frac1{24})=-1$ が光円錐ゲージでのローレンツ不変性の要求 $a=-1$（第 1 励起が 24 成分なので質量ゼロ）と一致すること，の説明がなかった．カットオフ $e^{-\\epsilon k}$ による直接計算で発散項 $1/\\epsilon^2$ がモードの付け方によらないこと，ND と NN の差 $\\frac1{16}$ がカットオフに依存しないことを示した．"
+    },
+    {
+     "kind": "gap",
+     "where": "solutions[main] (2)",
+     "detail": "半整数モードの和に Hurwitz ゼータの一般式を引用していた．$\\sum(k+\\frac12)^{-s}=(2^s-1)\\zeta(s)$ から $\\zeta(-1)$ だけで出るように導いた．"
+    },
+    {
+     "kind": "unclear_physics",
+     "where": "solutions[main] (3)(b)",
+     "detail": "$\\nu=16$ の意味（$\\mathrm{D}p$ と $\\mathrm{D}(p+16)$ の配置で，タキオンと有質量の境目）を述べていなかった．"
+    },
+    {
+     "kind": "missing_check",
+     "where": "solutions[main] 全体",
+     "detail": "次元・符号・$\\nu=0,d=0$ でのタキオンと質量ゼロのベクトルへの帰着の確認がなかった．また $X^\\pm$ を NN とする前提，$\\nu\\le23$ を明示した．"
+    }
+   ],
+   "reviewerClaimsRejected": [],
+   "answerIssue": null,
+   "themeProposal": null,
+   "checks": [
+    "mpmath：$\\frac12\\zeta(-1)=-0.0416667$，$\\frac12\\zeta(-1,\\frac12)=0.0208333$，差 $=0.0625=\\frac1{16}$",
+    "SymPy：$\\sum ke^{-\\epsilon k}=\\epsilon^{-2}-\\frac1{12}+\\frac{\\epsilon^2}{240}+\\dots$，$\\sum(k+\\frac12)e^{-\\epsilon(k+\\frac12)}=\\cosh(\\epsilon/2)/(4\\sinh^2(\\epsilon/2))=\\epsilon^{-2}+\\frac1{24}-\\frac{7\\epsilon^2}{1920}+\\dots$（発散部分が共通）",
+    "$a(\\nu)=-(24-\\nu)/24+\\nu/48$：$\\nu=0,8,16$ で $-1,-0.5,0$．(a) $d^2=4\\pi^2\\alpha'$，(b) $\\nu=16$，(c) $d^2=2\\pi^2\\alpha'$ を代入で確認",
+    "手計算：DD 展開で $n,-n$ の項の和がエルミート（$\\sin(-n\\sigma)=-\\sin n\\sigma$ により $i$ は不要），ND 展開は $i$ を付けてエルミート．$\\frac12\\alpha_0^2=d^2/(4\\pi^2\\alpha')$",
+    "公式の答え (1)(2)(3) はすべて一致"
+   ],
+   "solution": "【方針】横方向 24 本のそれぞれについて，境界条件からモード展開を決め，$L_0$ に入る (i) 零モードの部分と (ii) 振動子のゼロ点エネルギーを方向ごとに足して質量公式を作る．ゼロ点エネルギーは $\\zeta$ 関数正則化で出すが，その値を鵜呑みにせず，(a) NN だけのときの合計 $a=-1$ が光円錐ゲージでのローレンツ不変性の要求と一致すること，(b) 整数モードと半整数モードの差がカットオフの入れ方によらない有限量であること，の 2 点で正当化する．\n\n【前提】\n・光円錐ゲージ $X^+=2\\alpha'p^+\\tau$ をとり，$X^\\pm$ の方向は両端 Neumann（両端のブレーンがともに時間方向と $X^1$ 方向に広がる）とする．質量 $M$ はブレーンに共通な NN 方向の観測者が見るもので，$M^2=2p^+p^--\\sum_{i\\in\\mathrm{NN}}p_i^2$．\n・振動子は $[\\alpha_m^i,\\alpha_n^j]=m\\,\\delta^{ij}\\delta_{m+n,0}$，実数条件 $\\alpha_{-n}=\\alpha_n^\\dagger$．\n・$L_0^\\perp=\\frac12\\sum_i\\sum_n\\alpha^i_{-n}\\alpha^i_n$ を正規順序に並べ替えると，正の振動数 $k$ のモードごとに $\\frac12k$ が残る．これがゼロ点エネルギーで，和 $\\frac12\\sum k$ は発散するので正則化が要る．\n・$X^{25}$ は DD なので ND 方向の数は $\\nu\\le23$．$\\alpha'$ は長さの 2 乗の次元をもつ．\n\n【導出】\n(1) 波動方程式 $(\\partial_\\tau^2-\\partial_\\sigma^2)X=0$ の解のうち，$\\frac{d}{\\pi}\\sigma$ は方程式と両端の条件 $X(\\tau,0)=0$，$X(\\tau,\\pi)=d$ を満たす．残りは両端で $0$ になる解なので，$e^{-in\\tau}\\sin n\\sigma$（$n\\ne0$ の整数）で展開できる：\n\\[ X^{25}=\\frac d\\pi\\sigma+\\sqrt{2\\alpha'}\\sum_{n\\ne0}\\frac1n\\alpha_ne^{-in\\tau}\\sin n\\sigma. \\]\n$n$ と $-n$ の項の和は $\\frac1n\\left(\\alpha_ne^{-in\\tau}+\\alpha_n^\\dagger e^{in\\tau}\\right)\\sin n\\sigma$ で，実数条件と合う．$\\sigma$ で微分すると\n\\[ X^{25\\,\\prime}=\\frac d\\pi+\\sqrt{2\\alpha'}\\sum_{n\\ne0}\\alpha_ne^{-in\\tau}\\cos n\\sigma\\equiv\\sqrt{2\\alpha'}\\sum_{n}\\alpha_ne^{-in\\tau}\\cos n\\sigma,\\qquad \\alpha_0\\equiv\\frac{d}{\\pi\\sqrt{2\\alpha'}}. \\]\nNN 方向では $\\dot X=\\sqrt{2\\alpha'}\\sum_n\\alpha_ne^{-in\\tau}\\cos n\\sigma$，$\\alpha_0=\\sqrt{2\\alpha'}\\,p$ であり，DD 方向では $\\dot X$ と $X'$ の役が入れ替わるだけで $L_0$ は同じ形 $\\frac12\\sum_n\\alpha_{-n}\\alpha_n$ になる．その零モード部分は\n\\[ \\frac12\\alpha_0^2=\\frac{d^2}{4\\pi^2\\alpha'}. \\]\n質量殻条件 $2\\alpha'p^+p^-=L_0^\\perp+a$ のうち NN 方向の $\\alpha'p_i^2$ を左辺に移すと\n\\[ \\alpha'M^2=N+a+\\frac{d^2}{4\\pi^2\\alpha'}\\quad\\Longrightarrow\\quad \\Delta M^2=\\frac{d^2}{4\\pi^2\\alpha'^2}=\\left(\\frac{d}{2\\pi\\alpha'}\\right)^2=(Td)^2. \\]\n\n(2) $\\sigma=0$ で Neumann（$X'=0$）なので，振動部分は $\\cos r\\sigma$ だけを含む（$\\sin r\\sigma$ は $X'(0)\\ne0$ を与える）．$\\sigma$ に比例する項も同じ理由で入らない．$\\sigma=\\pi$ で $X=x_0$（定数）が全ての $\\tau$ で成り立つには，$\\tau$ に比例する項がなく，各モードが $\\cos r\\pi=0$，すなわち $r\\in\\mathbb Z+\\frac12$ でなければならない：\n\\[ X=x_0+i\\sqrt{2\\alpha'}\\sum_{r\\in\\mathbb Z+1/2}\\frac1r\\alpha_re^{-ir\\tau}\\cos r\\sigma. \\]\n零モード（運動量）はなく，正の振動数は $r=\\frac12,\\frac32,\\dots$ である．\n\nゼロ点エネルギーを $\\zeta$ 関数正則化で求める．整数モード（NN と DD）では\n\\[ \\frac12\\sum_{k=1}^\\infty k\\ \\to\\ \\frac12\\zeta(-1)=\\frac12\\cdot\\left(-\\frac1{12}\\right)=-\\frac1{24}. \\]\n半整数モードでは，$\\sum_{k\\ge0}(k+\\frac12)^{-s}=2^s\\sum_{k\\ge0}(2k+1)^{-s}=2^s(1-2^{-s})\\zeta(s)=(2^s-1)\\zeta(s)$ を $s=-1$ に解析接続して\n\\[ \\frac12\\sum_{k=0}^\\infty\\left(k+\\frac12\\right)\\ \\to\\ \\frac12\\left(\\frac12-1\\right)\\zeta(-1)=\\frac12\\cdot\\frac1{24}=+\\frac1{48}. \\]\n\n正則化の正当化．\n(a) カットオフ $e^{-\\epsilon k}$ を入れて和を直接計算すると\n\\[ \\sum_{k=1}^\\infty ke^{-\\epsilon k}=\\frac1{\\epsilon^2}-\\frac1{12}+O(\\epsilon^2),\\qquad \\sum_{k=0}^\\infty\\left(k+\\tfrac12\\right)e^{-\\epsilon(k+\\frac12)}=\\frac{\\cosh(\\epsilon/2)}{4\\sinh^2(\\epsilon/2)}=\\frac1{\\epsilon^2}+\\frac1{24}+O(\\epsilon^2). \\]\n発散項 $1/\\epsilon^2$ はモードの付け方によらず同じで，世界面の「宇宙項」にあたる局所的な項として打ち消す（取り除かないと世界面の対称性とローレンツ不変性が保てない）．残る有限部分が $\\zeta$ 関数の値と一致し，とくに ND と NN の差 $\\frac1{48}+\\frac1{24}=\\frac1{16}$ はカットオフに全く依存しない．\n(b) 全方向 NN（$\\nu=0$，$d=0$）なら $a=24\\times(-\\frac1{24})=-1$．一方，第 1 励起 $\\alpha_{-1}^i|0;p\\rangle$ は横方向の添字 $i$ をもつ $D-2=24$ 個の状態しかない．質量をもつベクトルは静止系で $SO(D-1)$ の $D-1$ 成分を要するので，ローレンツ不変性のためにはこれが質量ゼロ，$\\alpha'M^2=1+a=0$，すなわち $a=-1$ でなければならない（光円錐ゲージでのローレンツ代数 $[J^{-i},J^{-j}]=0$ の閉包からも $a=-1$，$D=26$ が出ることが知られている）．横方向のボソン 1 本あたり $-\\frac1{24}$ が 24 本でちょうど $-1$ になり，$\\zeta$ 関数の値がこの要求と一致する．\nよってこの問題の水準では，「NN の場合に $a=-1$ を与える正則化を用い，境界条件の違いはカットオフによらない差として加える」ことが正当化の内容である．\n\n(3) ゼロ点の合計は\n\\[ a=(24-\\nu)\\left(-\\frac1{24}\\right)+\\nu\\cdot\\frac1{48}=-1+\\frac{\\nu}{16}. \\]\nこれに (1) の引き伸ばしの項を足して\n\\[ \\boldsymbol{\\alpha'M^2=N-1+\\frac{\\nu}{16}+\\frac{d^2}{4\\pi^2\\alpha'}}, \\]\n$N=\\sum_{\\mathrm{NN,DD}}\\sum_{n\\ge1}\\alpha_{-n}\\alpha_n+\\sum_{\\mathrm{ND}}\\sum_{r\\ge1/2}\\alpha_{-r}\\alpha_r$ は $\\nu>0$ なら $\\frac12$ 刻みの値をとる．基底状態は $N=0$．\n(a) $\\nu=0$：$\\frac{d^2}{4\\pi^2\\alpha'}=1$ より $\\boldsymbol{d=2\\pi\\sqrt{\\alpha'}}$．\n(b) $d=0$：$-1+\\frac\\nu{16}=0$ より $\\boldsymbol{\\nu=16}$．\n(c) $\\nu=8$：$\\frac{d^2}{4\\pi^2\\alpha'}=\\frac12$ より $\\boldsymbol{d=\\pi\\sqrt{2\\alpha'}}$．\n\n【確認】\n・次元：$\\alpha'$ は長さの 2 乗なので $d^2/\\alpha'$ は無次元，$(d/2\\pi\\alpha')^2$ は（$\\hbar=c=1$ で）質量の 2 乗．\n・$\\nu=0$，$d=0$ では $\\alpha'M^2=-1$（1 枚のブレーン上の開弦のタキオン），$N=1$ で質量ゼロのベクトルとなり，(b) の議論と合う．\n・符号：$d$ を大きくすると $M^2$ は増える（弦が長くなる）．ND 方向は最低モードが $\\frac12$ で零モードがないので，ゼロ点は正になり $M^2$ を上げる．\n・数値（mpmath）：$\\frac12\\zeta(-1)=-0.0416667$，$\\frac12\\zeta(-1,\\frac12)=0.0208333$，差 $0.0625=\\frac1{16}$．$\\nu=0,8,16$ で $a=-1,-\\frac12,0$．\n・カットオフ展開（SymPy）で上の 2 つの級数の有限部分 $-\\frac1{12}$，$\\frac1{24}$ と共通の発散 $1/\\epsilon^2$ を確かめた．\n\n【解釈】\n・質量公式は「ゼロ点エネルギー（負）」「ND 方向による持ち上げ $\\frac1{16}$ ずつ」「弦の張力 × 長さ $Td$」の競合で決まる．\n・(a)：同じ次元の 2 枚のブレーンが $d<2\\pi\\sqrt{\\alpha'}$ まで近づくと，その間に張った弦の基底状態がタキオンになり不安定になる．\n・(b)：$\\nu=16$ は，たとえば $\\mathrm{D}p$ ブレーンが $\\mathrm{D}(p+16)$ ブレーンの中に入っている配置にあたる．ND 方向のゼロ点の持ち上げがちょうど $-1$ を打ち消し，基底状態が質量ゼロになる．$\\nu<16$ ではタキオン，$\\nu>16$ では有質量で，$\\nu=16$ がその境目である（超弦理論の NS セクターでは同じ計算が $a=-\\frac12+\\frac{\\nu}{8}$ を与え，$\\nu=4$ で基底状態が質量ゼロになる）．\n・(c)：ND 方向 8 本の持ち上げ $\\frac12$ では足りない分を，引き離しの $Td$ で補っている．"
+  },
+  {
+   "id": "QM-06-079",
+   "status": "ai-draft",
+   "issuesFound": [
+    {
+     "kind": "gap",
+     "where": "solutions[main] (1)",
+     "detail": "$J_r$ の積分を「標準的な結果」として引用していた．$r=c-h\\cos u$ の置換で $\\int\\sqrt{(r-r_1)(r_2-r)}\\,dr/r=\\pi\\bigl(\\frac{r_1+r_2}2-\\sqrt{r_1r_2}\\bigr)$ を導き，そこから $J_r$ を出した．"
+    },
+    {
+     "kind": "gap",
+     "where": "solutions[main] (3)",
+     "detail": "「動径 1 周期に角が $2\\pi\\nu_\\theta/\\nu_r$ 進む」を述べるだけだった．$\\varphi_{\\text{1周期}}=-\\partial J_r/\\partial L=2\\pi L/L_\\beta$ を直接示した．小さい $\\beta$ の展開の条件 $2\\mu\\beta\\ll L^2$ も明示した．"
+    },
+    {
+     "kind": "gap",
+     "where": "solutions[main] (4)",
+     "detail": "「原点での正則性と無限遠での減衰から」だけで量子化条件を述べていた．$r^{-l'}$ の解を除く理由（運動エネルギーが発散）と，級数が切れる条件 $\\kappa(n_r+l'+1)=\\mu e^2/\\hbar^2$ を示した．"
+    },
+    {
+     "kind": "missing_check",
+     "where": "solutions[main] (5)",
+     "detail": "$\\langle1/r^2\\rangle$ を具体的な波動関数で確かめていなかった．基底状態の直接計算を加えた．また，水素原子の $l$ 縮退がある中でヘルマン・ファインマン（縮退のある 1 次摂動）を使ってよい理由（$1/r^2$ が $nlm$ 基底で対角）を書いた．"
+    }
+   ],
+   "reviewerClaimsRejected": [],
+   "answerIssue": null,
+   "themeProposal": null,
+   "checks": [
+    "数値積分（scipy）：$\\mu=1.3,E=-0.37,L=0.8,\\beta=0.21,e^2=1.1$ で $J_r=2.3180772$，式 $2.3180772$",
+    "同じ値で $2\\int L\\,dr/(r^2p_r)=4.6155931$，$2\\pi L/L_\\beta=4.6155931$．運動方程式の数値積分（solve_ivp）で動径 1 周期後の近点の角 $-1.6671$，式 $-1.6676$",
+    "差分法（$\\hbar=\\mu=e=1,\\beta=0.3$）：$l=0$ で $-0.24742,-0.08527,\\dots$ vs 式 $-0.24729,-0.08524,\\dots$；$l=1,2$ は 5 桁一致",
+    "SymPy（hydrogen.R_nl，$a_0=1$）：$\\langle r^{-2}\\rangle$ が $(1,0)\\,2$，$(2,0)\\,\\frac14$，$(2,1)\\,\\frac1{12}$，$(3,0)\\,\\frac2{27}$，$(3,1)\\,\\frac2{81}$，$(3,2)\\,\\frac2{135}$ で $1/(n^3(l+\\frac12))$ と一致",
+    "SymPy：$\\partial E/\\partial\\epsilon|_{0}$（$n_r=2,l=0$）$=\\frac1{27}$ が $1/(2n^3(l+\\frac12))$ と一致",
+    "公式の答え (1)〜(5) はすべて一致"
+   ],
+   "solution": "【方針】$\\beta/r^2$ の項は遠心力の項 $L^2/(2\\mu r^2)$ と同じ形なので，$L^2$ を $L_\\beta^2\\equiv L^2+2\\mu\\beta$ に置き換えるとクーロン問題に帰着する．(1) では動径の作用積分を実際に計算する．(3) は作用変数による振動数の比と，軌道の直接の角度積分の両方で確かめる．(4) は動径方程式を水素原子と同じ形に直し，(5) はヘルマン・ファインマンの定理で $\\langle1/r^2\\rangle$ を読み取り，具体的な波動関数で検算する．\n\n【前提】\n・$p_r^2=2\\mu\\left(E+\\frac{e^2}{r}\\right)-\\frac{L^2+2\\mu\\beta}{r^2}$（$p_\\theta,p_\\phi$ を消去した後の動径の運動量）．$\\beta>0$ なので $L_\\beta>0$ で，$L=0$ でも粒子は原点に届かない．\n・束縛運動 $E<0$ では $p_r^2=0$ の 2 根 $0<r_1<r_2$ の間を往復し，$J_r=2\\int_{r_1}^{r_2}p_rdr$．\n・量子力学では波動関数 $\\psi=\\frac{u(r)}{r}Y_{lm}$．$\\hbar$ を含む式の小さいパラメータは $\\epsilon\\equiv2\\mu\\beta/\\hbar^2$（(5) で 1 次まで使う），古典の (3) の展開は $2\\mu\\beta\\ll L^2$ で有効．\n\n【導出】\n(1) $A=-2\\mu E>0$，$B=\\mu e^2$，$C=L_\\beta^2$ とおくと $p_r^2=\\frac{-Ar^2+2Br-C}{r^2}=\\frac{A(r-r_1)(r_2-r)}{r^2}$，$r_1+r_2=\\frac{2B}{A}$，$r_1r_2=\\frac CA$．よって\n\\[ J_r=2\\sqrt A\\int_{r_1}^{r_2}\\frac{\\sqrt{(r-r_1)(r_2-r)}}{r}dr. \\]\n$c=\\frac{r_1+r_2}2$，$h=\\frac{r_2-r_1}2$ とし $r=c-h\\cos u$（$u:0\\to\\pi$）とおくと $\\sqrt{(r-r_1)(r_2-r)}=h\\sin u$，$dr=h\\sin u\\,du$．$h^2\\sin^2u=(c-h\\cos u)(c+h\\cos u)-(c^2-h^2)$ と分けると\n\\[ \\int_{r_1}^{r_2}\\frac{\\sqrt{(r-r_1)(r_2-r)}}{r}dr=\\int_0^\\pi(c+h\\cos u)\\,du-(c^2-h^2)\\int_0^\\pi\\frac{du}{c-h\\cos u}=\\pi c-\\pi\\sqrt{c^2-h^2}. \\]\n（$\\int_0^\\pi\\frac{du}{c-h\\cos u}=\\frac{\\pi}{\\sqrt{c^2-h^2}}$，$c>h>0$．）$c^2-h^2=r_1r_2$ なので\n\\[ J_r=2\\pi\\sqrt A\\left(\\frac{B}{A}-\\sqrt{\\frac CA}\\right)=2\\pi\\left(\\frac{B}{\\sqrt A}-\\sqrt C\\right)=\\boldsymbol{2\\pi\\left(-\\sqrt{L^2+2\\mu\\beta}+e^2\\sqrt{\\frac{\\mu}{-2E}}\\right)}. \\]\n\n(2) $E$ について解くと $e^2\\sqrt{\\mu/(-2E)}=\\frac{J_r}{2\\pi}+L_\\beta$ より\n\\[ E=-\\frac{2\\pi^2\\mu e^4}{(J_r+2\\pi L_\\beta)^2},\\qquad 2\\pi L_\\beta=\\sqrt{(J_\\theta+|J_\\phi|)^2+8\\pi^2\\mu\\beta}. \\]\n$\\beta=0$ なら $2\\pi L_\\beta=J_\\theta+|J_\\phi|$ で $E$ は $J_r+J_\\theta+|J_\\phi|$ だけの関数になる．$\\beta\\ne0$ では $E=E\\bigl(J_r,\\,J_\\theta+|J_\\phi|\\bigr)$ と 2 つの組合せに別々に依存する．$J_\\theta+|J_\\phi|$ の形は残る（中心力による回転対称性）が，クーロン場に特有の縮退は解ける．\n\n(3) $D=J_r+2\\pi L_\\beta$ とおく．$\\nu_r=\\frac{\\partial E}{\\partial J_r}=\\frac{4\\pi^2\\mu e^4}{D^3}$．$\\frac{\\partial(2\\pi L_\\beta)}{\\partial J_\\theta}=\\frac{J_\\theta+|J_\\phi|}{2\\pi L_\\beta}=\\frac{L}{L_\\beta}$ より\n\\[ \\nu_\\theta=\\frac{\\partial E}{\\partial J_\\theta}=\\nu_r\\frac{L}{L_\\beta},\\qquad \\frac{\\nu_\\theta}{\\nu_r}=\\frac{L}{\\sqrt{L^2+2\\mu\\beta}}. \\]\n動径の 1 周期 $1/\\nu_r$ の間に軌道面内の角は $2\\pi\\nu_\\theta/\\nu_r$ 進む．これを直接確かめる：$\\dot\\varphi=L/(\\mu r^2)$，$\\dot r=p_r/\\mu$ より\n\\[ \\varphi_{\\text{1周期}}=2\\int_{r_1}^{r_2}\\frac{L\\,dr}{r^2p_r}=-\\frac{\\partial J_r}{\\partial L}=2\\pi\\frac{L}{L_\\beta}. \\]\n（$\\partial p_r/\\partial L=-L/(r^2p_r)$ を使った．）よって近点の回転角は\n\\[ \\Delta\\varphi=2\\pi\\left(\\frac{L}{\\sqrt{L^2+2\\mu\\beta}}-1\\right)\\simeq-\\frac{2\\pi\\mu\\beta}{L^2}\\qquad(2\\mu\\beta\\ll L^2). \\]\n$\\Delta\\varphi<0$ なので，近点は公転と逆向きに後退する．\n\n(4) 動径方程式は\n\\[ -\\frac{\\hbar^2}{2\\mu}u''+\\left[\\frac{\\hbar^2l(l+1)+2\\mu\\beta}{2\\mu r^2}-\\frac{e^2}{r}\\right]u=Eu. \\]\n$l'(l'+1)=l(l+1)+\\epsilon$ の正の根 $l'=-\\frac12+\\sqrt{(l+\\frac12)^2+\\epsilon}$ を使うと，水素原子の式で $l\\to l'$ としたものになる．原点付近の解は $u\\sim r^{l'+1}$ か $u\\sim r^{-l'}$ で，後者は $\\int|u'|^2dr\\propto\\int r^{-2l'-2}dr$ が発散する（運動エネルギーが有限でない）ので除く．$\\kappa=\\sqrt{-2\\mu E}/\\hbar$ として $u=r^{l'+1}e^{-\\kappa r}F(r)$ とおくと，$F$ のべき級数の係数の漸化式は水素原子と同じで，$F$ が $n_r$ 次の多項式で切れること（切れないと $e^{2\\kappa r}$ のように増える）から $\\kappa(n_r+l'+1)=\\mu e^2/\\hbar^2$．よって\n\\[ \\boldsymbol{E_{n_rl}=-\\frac{\\mu e^4}{2\\hbar^2\\left(n_r+\\frac12+\\sqrt{(l+\\frac12)^2+2\\mu\\beta/\\hbar^2}\\right)^2}}. \\]\n$n=n_r+l+1=3$ の 9 状態は $(n_r,l)=(2,0),(1,1),(0,2)$ の 3 準位に分かれ，縮退度は $2l+1=1,3,5$（スピンを除く）．$l'-l=\\sqrt{(l+\\frac12)^2+\\epsilon}-(l+\\frac12)$ は $l$ が小さいほど大きいので，どの準位も上がり，$l=0$ が最も高く $l=2$ が最も低い．\n\n(5) $\\epsilon$ の 1 次で $l'\\simeq l+\\frac{\\epsilon}{2l+1}$，有効な主量子数は $n+\\frac{\\epsilon}{2l+1}$ で\n\\[ E\\simeq-\\frac{\\mu e^4}{2\\hbar^2n^2}\\left(1-\\frac{2\\epsilon}{n(2l+1)}\\right)=-\\frac{\\mu e^4}{2\\hbar^2n^2}+\\frac{\\mu^2e^4\\beta}{\\hbar^4n^3(l+\\frac12)}. \\]\nヘルマン・ファインマンの定理 $\\frac{\\partial E}{\\partial\\beta}=\\left\\langle\\frac{\\partial H}{\\partial\\beta}\\right\\rangle=\\left\\langle\\frac1{r^2}\\right\\rangle$ を $\\beta=0$ で使う．水素原子では異なる $l$ の状態が縮退しているが，$1/r^2$ は $\\boldsymbol L^2$，$L_z$ と交換し $nlm$ の基底で対角なので，縮退した摂動論でも各 $nlm$ 状態のずれはその期待値に等しい．$a_0=\\hbar^2/(\\mu e^2)$ を使って\n\\[ \\boldsymbol{\\left\\langle\\frac1{r^2}\\right\\rangle_{nl}=\\frac{1}{n^3(l+\\frac12)a_0^2}}. \\]\n\n【確認】\n・基底状態 $\\psi=e^{-r/a_0}/\\sqrt{\\pi a_0^3}$ で直接計算：$\\langle1/r^2\\rangle=\\frac{4}{a_0^3}\\int_0^\\infty e^{-2r/a_0}dr=\\frac{2}{a_0^2}$．式では $n=1,l=0$ で $\\frac{1}{\\frac12a_0^2}=\\frac2{a_0^2}$．一致．\n・SymPy の水素の動径関数で $(n,l)=(2,0),(2,1),(3,0),(3,1),(3,2)$ を積分すると $\\frac14,\\frac1{12},\\frac2{27},\\frac2{81},\\frac2{135}$（$a_0=1$）で，すべて式に一致．\n・$\\beta\\to0$ で (2) は $E=-2\\pi^2\\mu e^4/(J_r+J_\\theta+|J_\\phi|)^2$，(3) は $\\Delta\\varphi\\to0$（閉じた楕円），(4) は $-\\mu e^4/(2\\hbar^2n^2)$ に戻る．\n・古典と量子の対応：$J_r=2\\pi\\hbar(n_r+\\frac12)$，$L=\\hbar(l+\\frac12)$ を (2) に入れると (4) が正確に再現される．\n・数値：$\\mu=1.3,E=-0.37,L=0.8,\\beta=0.21,e^2=1.1$ で $J_r$ の数値積分 $2.318077$ と式が一致．同じ値で運動方程式を数値積分すると，動径 1 周期での近点の角は $-1.667$ で，式の $2\\pi(L/L_\\beta-1)=-1.668$ と一致（差は時間刻みによる）．\n・$\\hbar=\\mu=e=1$，$\\beta=0.3$ で動径方程式を差分法で解くと，$l=0,1,2$ の下から 4 つの固有値が (4) と 4 桁で一致．\n\n【解釈】\n・クーロン場では動径と角の振動数が等しく（$\\nu_r=\\nu_\\theta$），軌道が閉じる．これはルンゲ・レンツベクトルの保存によるもので，量子力学では $l$ によらない縮退として現れる．$\\beta/r^2$ はこの対称性を壊し，古典的には近点の後退，量子的には同じ $n$ の中で $l$ ごとの分裂として現れる．\n・$\\beta>0$ は斥力なので原点に近づく状態ほど大きく上がる．$l$ が小さい状態ほど原点付近の確率が大きいので，$l=0$ が最も上がる．$\\langle1/r^2\\rangle\\propto1/(l+\\frac12)$ はこのことを定量的に表す．"
+  },
+  {
+   "id": "WV-06-057",
+   "status": "ai-draft",
+   "issuesFound": [
+    {
+     "kind": "gap",
+     "where": "solutions[main] (1) 冒頭",
+     "detail": "最小偏角で光線が対称に進むことを前提にしていた．$d\\alpha/dr_1=n[f(r_1)-f(r_2)]$，$f=\\cos r/\\cos i$ が単調増加であることから，$r_1=r_2$ がただ一つの最小であることを示した．"
+    },
+    {
+     "kind": "unjustified_approx",
+     "where": "solutions[main] (1)",
+     "detail": "「配置のずれによる偏角の変化は 2 次なので無視できる」の説明が曖昧だった．入射光線を固定して屈折の法則を微分する直接計算と，$\\partial\\alpha/\\partial i_1=0$ による最小値の微分の一致の両方を示した．"
+    },
+    {
+     "kind": "unjustified_approx",
+     "where": "solutions[main] (2)",
+     "detail": "「差がわずかなので」で 1 次近似を使っていた．中点で展開するので誤差は $O(\\Delta n^3)$ であること，有効条件 $\\phi\\tan i\\ll1$，数値の相対誤差（$\\phi=1^\\circ$ で $6\\times10^{-5}$，$\\phi=5^\\circ$ で約 $4\\%$）を示した．"
+    },
+    {
+     "kind": "missing_check",
+     "where": "solutions[main] 全体",
+     "detail": "薄いプリズムの極限 $d\\alpha/dn\\to\\theta$，次元・符号の確認がなかった．(3) の上限の理由（$r_1\\le\\theta_c$ なら $r_2>\\theta_c$）も式で示した．"
+    }
+   ],
+   "reviewerClaimsRejected": [],
+   "answerIssue": null,
+   "themeProposal": null,
+   "checks": [
+    "numpy の光線追跡：$n_1=1.620,n_2=1.632,\\phi=1^\\circ$ で公式の $\\theta=56.0159^\\circ$，$i=49.7790^\\circ$，正確な $\\phi=1.000063^\\circ$",
+    "偏角を $i_1$ で数値最小化：$i_1=49.77893^\\circ$，対称性からの値 $49.77899^\\circ$",
+    "$d\\alpha/dn$：中心差分 $1.4544410$，$2\\sin(\\theta/2)/\\sqrt{1-n^2\\sin^2(\\theta/2)}=1.4544410$，$\\frac2n\\tan i=1.4544410$",
+    "1 次近似の相対誤差：$\\phi=0.5,1,2,3,4,5^\\circ$ で $6.8\\times10^{-6},6.3\\times10^{-5},8.7\\times10^{-4},4.4\\times10^{-3},1.4\\times10^{-2},3.8\\times10^{-2}$；$(\\phi\\tan i)^2$ は $2.7\\times10^{-5},4.3\\times10^{-4},6.8\\times10^{-3},3.4\\times10^{-2},0.11,0.27$（比はおよそ $1/8$）",
+    "$\\phi=10^\\circ,20^\\circ$ では公式の $\\theta$ で $n_2$ 成分が全反射（arcsin が定義域外）",
+    "公式の答え (2)(3) は一致"
+   ],
+   "solution": "【方針】まず最小偏角の配置で光線がプリズム内を対称に進むことを示す．次に，入射光線を固定したまま屈折率だけを変えたときの偏角の変化を，屈折の法則を微分して直接求める（最小偏角の値の変化として求めても同じになる理由も述べる）．(2) は $n$ についての 1 次近似で頂角を逆算し，近似が使える条件を見積もる．\n\n【前提】\n・頂角 $\\theta$，プリズム内の第 1 面・第 2 面での屈折角を $r_1,r_2$，入射角・出射角を $i_1,i_2$ とする．幾何から $r_1+r_2=\\theta$，偏角 $\\alpha=i_1+i_2-\\theta$，屈折の法則 $\\sin i_1=n\\sin r_1$，$\\sin i_2=n\\sin r_2$．\n・$n>1$，空気の屈折率は $1$．光は主断面内を進む．\n・(2) の小さいパラメータは $\\Delta n=n_2-n_1$ と $\\phi$．\n\n【導出】\n(0) 最小偏角の対称性．$i_1$ を変えると $r_1$ が変わり，$dr_2=-dr_1$．$\\cos i\\,di=n\\cos r\\,dr$ より\n\\[ \\frac{d\\alpha}{dr_1}=\\frac{di_1}{dr_1}+\\frac{di_2}{dr_1}=n\\left[f(r_1)-f(r_2)\\right],\\qquad f(r)=\\frac{\\cos r}{\\cos i(r)}=\\sqrt{\\frac{1-\\sin^2r}{1-n^2\\sin^2r}}. \\]\n$\\frac{1-s^2}{1-n^2s^2}=1+\\frac{(n^2-1)s^2}{1-n^2s^2}$ は $s=\\sin r$ について単調増加（$n>1$）なので，$f$ は $r$ について単調増加である．よって $r_1<\\theta/2$（$r_1<r_2$）なら $d\\alpha/dr_1<0$，$r_1>\\theta/2$ なら $>0$ で，$\\alpha$ は $r_1=r_2=\\theta/2$ でただ一つの最小をとる．このとき $i_1=i_2=i$，\n\\[ \\sin i=n\\sin\\frac\\theta2,\\qquad \\alpha_{\\min}=2i-\\theta. \\]\n\n(1) 入射光線（$i_1$）を固定して $n$ を変える．$\\sin i_1=n\\sin r_1$ から $n\\cos r_1\\,dr_1=-\\sin r_1\\,dn$．$\\sin i_2=n\\sin r_2$，$dr_2=-dr_1$ から\n\\[ \\cos i_2\\,di_2=\\sin r_2\\,dn+n\\cos r_2\\,dr_2=\\left(\\sin r_2+\\frac{\\cos r_2\\sin r_1}{\\cos r_1}\\right)dn. \\]\n最小偏角の配置 $r_1=r_2=\\theta/2$，$i_2=i$ では括弧は $2\\sin(\\theta/2)$ で，$d\\alpha=di_2$ なので\n\\[ \\frac{d\\alpha}{dn}=\\frac{2\\sin(\\theta/2)}{\\cos i}=\\frac{2\\sin(\\theta/2)}{\\sqrt{1-n^2\\sin^2(\\theta/2)}}. \\]\n$\\sin(\\theta/2)=\\sin i/n$ を代入すると $\\dfrac{d\\alpha}{dn}=\\dfrac{2}{n}\\tan i$．\nなお，$n$ ごとに最小偏角の配置に置き直した場合の $\\alpha_{\\min}(n)$ の微分も同じ値になる．$\\alpha_{\\min}(n)=\\alpha(i_1^*(n),n)$ で $\\partial\\alpha/\\partial i_1=0$ だから，$\\frac{d\\alpha_{\\min}}{dn}=\\frac{\\partial\\alpha}{\\partial n}\\big|_{i_1}$ である．実際，$\\sin i=n\\sin(\\theta/2)$ を微分しても $2\\,di/dn=2\\sin(\\theta/2)/\\cos i$ が出る．\n\n(2) 光線は平均 $\\bar n=\\frac{n_1+n_2}2$ で最小偏角になる向きに固定されている．2 成分の偏角の差を $\\bar n$ のまわりで展開すると，2 次の項は打ち消し合い\n\\[ \\phi=\\alpha(n_2)-\\alpha(n_1)=\\frac{d\\alpha}{dn}\\Big|_{\\bar n}\\Delta n+O(\\Delta n^3). \\]\n1 次までで $K\\equiv\\frac{\\phi}{\\Delta n}=\\frac{2x}{\\sqrt{1-\\bar n^2x^2}}$，$x=\\sin(\\theta/2)$．2 乗して $x$ について解くと\n\\[ x^2=\\frac{K^2}{4+K^2\\bar n^2}=\\frac{\\phi^2}{4(n_2-n_1)^2+\\phi^2\\bar n^2}, \\]\n\\[ \\boldsymbol{\\theta=2\\arcsin\\frac{\\phi}{\\sqrt{4(n_2-n_1)^2+\\phi^2(n_1+n_2)^2/4}}}. \\]\n例：$n_1=1.620$，$n_2=1.632$，$\\phi=1.0^\\circ$ で $\\theta=56.0^\\circ$，$i=49.8^\\circ$．\n\n1 次近似が使える条件．2 成分の出射角の差 $\\phi$ の間で $\\cos i_2$ が大きく変わらないことが必要で，$\\Delta(\\cos i_2)\\approx-\\sin i\\cdot\\phi$ を $\\cos i$ と比べると\n\\[ \\phi\\tan i\\ll1\\quad\\Longleftrightarrow\\quad \\frac\\pi2-i\\gg\\phi \\]\n（入射がすれすれから $\\phi$ 程度より十分離れている）．数値で正確に光線を追うと，1 次近似で決めた $\\theta$ での実際の $\\phi$ との相対誤差はおよそ $(\\phi\\tan i)^2/8$ 程度で，上の例では $6\\times10^{-5}$（実際の $\\phi=1.00006^\\circ$）．同じ $n_1,n_2$ で $\\phi=5^\\circ$ を狙うと $\\theta=74.7^\\circ$，$i=80.4^\\circ$ で $\\phi\\tan i\\approx0.52$ となり，実際の $\\phi$ は $5.19^\\circ$（約 $4\\%$ のずれ）．さらに大きい $\\phi$ では，求めた $\\theta$ で一方の成分が全反射して出てこないこともある．頂角が上限に近いほど 1 次近似は悪くなる．\n\n(3) $x=\\sin(\\theta/2)$ が増えると $\\frac{2x}{\\sqrt{1-n^2x^2}}$ の分子は増え分母は減るので，$d\\alpha/dn$ は $\\theta$ について単調に増加する．$n\\sin(\\theta/2)\\to1$，すなわち $\\theta\\to2\\arcsin(1/n)$ で $i\\to90^\\circ$（すれすれ入射）となり，$\\tan i\\to\\infty$ で発散する．\n上限の理由：どんな入射でも $r_1\\le\\theta_c$（$\\sin\\theta_c=1/n$，すれすれ入射で等号）．$\\theta>2\\theta_c$ なら $r_2=\\theta-r_1>\\theta_c$ となり第 2 面で全反射するので，光はどう入れても出射できない．$\\theta=2\\theta_c=2\\arcsin(1/n)$ が上限である．\n\n【確認】\n・次元：$d\\alpha/dn$ はラジアン（無次元）で，両辺とも無次元．\n・$\\theta\\to0$（薄いプリズム）：$d\\alpha/dn\\to\\theta$．薄いプリズムの偏角 $\\alpha\\approx(n-1)\\theta$ の微分と一致．\n・符号：$n$ が大きいほど偏角が大きい（$d\\alpha/dn>0$）．$n_2>n_1$ の成分（ふつうは短い波長）がより大きく曲がる．\n・数値（numpy の光線追跡）：$\\bar n=1.626$，$\\theta=56.016^\\circ$ で偏角を $i_1$ について数値的に最小化すると $i_1=49.7789^\\circ$ で，$\\arcsin(\\bar n\\sin(\\theta/2))=49.7790^\\circ$ と一致（対称性の確認）．同じ配置で $d\\alpha/dn$ の差分 $1.454441$ と式 $1.454441$ が一致．\n・上限：$\\bar n=1.626$ で $2\\arcsin(1/\\bar n)=75.9^\\circ$．\n\n【解釈】\n・最小偏角の配置では光線が対称に通るので，入射角 $i$ だけで角分散 $\\frac2n\\tan i$ が決まる．分散を大きくするには入射をすれすれに近づければよいが，そのぶん反射損失が増え，$n$ の小さな差に対する 1 次近似も悪くなる．\n・最小偏角の配置は $\\partial\\alpha/\\partial i_1=0$ なので，入射方向の小さなずれが偏角に 1 次で効かない．分光器でこの配置を使うのはこのためである．"
+  },
+  {
+   "id": "EM-07-237",
+   "status": "ai-draft",
+   "issuesFound": [
+    {
+     "kind": "unjustified_approx",
+     "where": "solutions[main] (1)",
+     "detail": "「ゆっくり変わる」の条件を定量化していなかった．$v_p/v_E=\\dot E/(\\Omega E)$，および一般の $E(t)$ での展開 $v_x=\\frac1{B\\Omega}(\\dot E-\\dddot E/\\Omega^2+\\cdots)$ から，条件 $\\Omega T_E\\gg1$ と補正の大きさ $1/(\\Omega T_E)^2$ を示した．"
+    },
+    {
+     "kind": "unclear_physics",
+     "where": "solutions[main] (2)",
+     "detail": "厳密解の旋回成分の意味を論じていなかった．旋回の速さは $v_p$ と等しく一定で，$t=0$ に $\\dot E$ を急に入れたこと（初速 $0$ とドリフト速度の差）の名残であること，滑らかに立ち上げれば消えること（数値で確認）を示した．"
+    },
+    {
+     "kind": "missing_check",
+     "where": "solutions[main] 全体",
+     "detail": "次元・符号・エネルギー収支の確認と，(3) の適用条件 $\\omega\\ll\\Omega_i$ がなかった．"
+    }
+   ],
+   "reviewerClaimsRejected": [],
+   "answerIssue": null,
+   "themeProposal": null,
+   "checks": [
+    "solve_ivp：$\\Omega=2,B=1.5,\\dot E=0.7$ で $v_x(t)$ の数値解が $\\frac{\\dot E}{B\\Omega}(1-\\cos\\Omega t)$ と 8 桁一致，$10$〜$20$ 周期の平均 $0.2333333$ $=\\dot E/(B\\Omega)$",
+    "$\\dot E$ を $(1-\\cos(\\pi t/T_r))/2$ で滑らかに立ち上げた数値解：旋回の振幅$/v_p$ は $\\Omega T_r=2,20,60$ で $0.909,0.0212,4.2\\times10^{-4}$",
+    "数値：$\\rho=1.6735\\times10^{-8}\\,\\mathrm{kg/m^3}$，$v_A=6.896\\times10^6\\,\\mathrm{m/s}$，$1+\\rho/(\\epsilon_0B^2)=1+c^2/v_A^2=1891.1$，$\\Omega_i=9.58\\times10^7\\,\\mathrm{s^{-1}}$",
+    "公式の答え (1)(2)(3) はすべて一致"
+   ],
+   "solution": "【方針】(1) は $\\boldsymbol E\\times\\boldsymbol B$ ドリフトの運動エネルギーの増え方と，電場がする仕事を比べる．(2) は運動方程式を厳密に解き，解を「ドリフト」と「旋回」に分ける．旋回の大きさと $v_p/v_E$ の比から，「ゆっくり」の意味を $|\\dot E/E|\\ll\\Omega$（変化の時間 $\\gg1/\\Omega$）と定量化する．(3) は分極ドリフトの電流を分極 $\\boldsymbol P$ の時間微分とみなして誘電率を読む．\n\n【前提】\n・非相対論，$\\boldsymbol E=E(t)\\hat{\\boldsymbol x}$ は空間的に一様，$\\boldsymbol B=B\\hat{\\boldsymbol z}$ は一定．$\\Omega=qB/m>0$．\n・運動方程式 $m\\dot{\\boldsymbol v}=q(\\boldsymbol E+\\boldsymbol v\\times\\boldsymbol B)$ を成分で書くと $\\dot v_x=\\frac qmE+\\Omega v_y$，$\\dot v_y=-\\Omega v_x$．\n・(1) の「ゆっくり」は，$E$ の変化の時間 $T_E\\sim|E/\\dot E|$ が旋回周期より十分長い，$\\Omega T_E\\gg1$ のこと（(2) の後で確かめる）．\n・(3) は衝突のない冷たいプラズマで，周波数 $\\omega$ がイオンのサイクロトロン角振動数 $\\Omega_i$ より十分小さい場合．電荷は全体で中性．\n\n【導出】\n(1) $\\boldsymbol E\\times\\boldsymbol B$ ドリフトは $\\boldsymbol v_E=\\boldsymbol E\\times\\boldsymbol B/B^2=-\\frac EB\\hat{\\boldsymbol y}$，運動エネルギーの増え方は\n\\[ \\frac{d}{dt}\\left(\\frac12mv_E^2\\right)=\\frac{mE}{B^2}\\frac{dE}{dt}. \\]\n磁場は仕事をせず，$\\boldsymbol v_E\\perp\\boldsymbol E$ なので $\\boldsymbol v_E$ に対しては電場も仕事をしない．エネルギーを供給できるのは $\\boldsymbol E$ 方向の速度成分 $v_p$ に対する仕事率 $qEv_p$ だけで，これを等しいとおくと\n\\[ \\boldsymbol{v_p=\\frac{m}{qB^2}\\frac{dE}{dt}=\\frac{1}{\\Omega B}\\frac{dE}{dt}}. \\]\n大きさの比は $\\dfrac{v_p}{v_E}=\\dfrac{1}{\\Omega}\\dfrac{\\dot E}{E}\\sim\\dfrac{1}{\\Omega T_E}$ で，ゆっくりな変化では $v_p$ は $v_E$ に比べて小さい補正である．\n\n(2) $\\dot E$ 一定，$v_x(0)=v_y(0)=0$．$v_x=A(1-\\cos\\Omega t)$ と置くと $\\dot v_y=-\\Omega v_x$ から $v_y=-A\\Omega t+A\\sin\\Omega t$．これを $\\dot v_x=\\frac qm\\dot Et+\\Omega v_y$ に入れると，$A\\Omega\\sin\\Omega t=\\frac qm\\dot Et-A\\Omega^2t+A\\Omega\\sin\\Omega t$ より $A=\\frac{q\\dot E}{m\\Omega^2}=\\frac{\\dot E}{B\\Omega}$．よって\n\\[ \\boldsymbol{v_x=\\frac{\\dot E}{B\\Omega}(1-\\cos\\Omega t)},\\qquad v_y=-\\frac{\\dot E}{B}t+\\frac{\\dot E}{B\\Omega}\\sin\\Omega t. \\]\nこれをドリフトと旋回に分けると\n\\[ \\boldsymbol v=\\underbrace{\\left(\\frac{\\dot E}{B\\Omega},\\ -\\frac{E(t)}{B}\\right)}_{v_p\\ \\text{と}\\ v_E}+\\underbrace{\\frac{\\dot E}{B\\Omega}\\left(-\\cos\\Omega t,\\ \\sin\\Omega t\\right)}_{\\text{旋回}}. \\]\n旋回の部分は 1 周期で平均すると $0$ なので，$v_x$ の時間平均は $\\dot E/(B\\Omega)$ で，(1) の $v_p$ に一致する．$v_y$ の平均は $-E/B$ で $\\boldsymbol E\\times\\boldsymbol B$ ドリフトである．\n\n旋回の成分の意味．旋回の速さは $v_p$ と同じ大きさ $\\dot E/(B\\Omega)$ で，一定のまま残る．$t=0$ で粒子は静止しているが，ドリフトの速度 $(v_p,0)$ は $0$ でないので，その差がラーマー旋回として残るのである．つまり $\\dot E$ を $t=0$ で急に（$1/\\Omega$ より短い時間で）入れたことの名残で，$E$ がゆっくり変わることとは関係がない．$v_E$ に対する比は $v_p/v_E=1/(\\Omega t)$ で，$\\Omega t\\gg1$ では無視できる．$\\dot E$ を時間 $T_r$ かけて滑らかに（たとえば $\\dot E(t)=\\dot E\\cdot\\frac12\\bigl(1-\\cos(\\pi t/T_r)\\bigr)$，$0\\le t\\le T_r$ の形で）立ち上げると，旋回の振幅は $\\Omega T_r$ が大きいほど急に小さくなる（この形での数値例：$\\Omega T_r=2,20,60$ で $v_p$ に対する比が $0.91,\\ 0.021,\\ 4\\times10^{-4}$．角のある直線的な立ち上げでは減り方がずっと遅い）．断熱的に入れればドリフトだけが残る．\n\n一般の $E(t)$ での緩変化の条件．運動方程式から $v_y$ を消すと $\\ddot v_x+\\Omega^2v_x=\\frac qm\\dot E$．旋回を含まない解を $1/\\Omega$ のべきで求めると\n\\[ v_x=\\frac{1}{B\\Omega}\\left(\\dot E-\\frac{\\dddot E}{\\Omega^2}+\\cdots\\right), \\]\nとなり，$v_p$ は第 1 項である．補正は $\\dddot E/(\\Omega^2\\dot E)\\sim1/(\\Omega T_E)^2$ の大きさなので，$\\Omega T_E\\gg1$ が (1) の近似の条件である．$\\dot E$ 一定の (2) では補正が厳密に $0$ で，(1) は旋回平均として厳密に成り立つ．\n\n(3) 種類 $s$（電子と陽子）ごとに $\\boldsymbol v_{p,s}=\\frac{m_s}{q_sB^2}\\dot{\\boldsymbol E}$ なので，電流\n\\[ \\boldsymbol J_p=\\sum_sn q_s\\boldsymbol v_{p,s}=\\frac{n(m_i+m_e)}{B^2}\\dot{\\boldsymbol E}=\\frac{\\rho}{B^2}\\dot{\\boldsymbol E} \\]\nは電荷の符号によらず足し合わさり，質量の大きいイオンが支配する．$\\boldsymbol E\\times\\boldsymbol B$ ドリフトは両者で同じ速度なので電流を作らない．$\\boldsymbol J_p=\\partial\\boldsymbol P/\\partial t$ とみると $\\boldsymbol P=\\frac{\\rho}{B^2}\\boldsymbol E=\\epsilon_0\\chi\\boldsymbol E$，$\\chi=\\frac{\\rho}{\\epsilon_0B^2}$．$\\mu_0\\epsilon_0=1/c^2$ と $v_A^2=B^2/(\\mu_0\\rho)$ から\n\\[ \\boldsymbol{\\varepsilon_\\perp=1+\\frac{\\rho}{\\epsilon_0B^2}=1+\\frac{c^2}{v_A^2}}. \\]\n数値：$\\rho=10^{19}\\times(1.6726\\times10^{-27}+9.11\\times10^{-31})\\approx1.67\\times10^{-8}\\ \\mathrm{kg/m^3}$，$v_A=1/\\sqrt{4\\pi\\times10^{-7}\\times1.67\\times10^{-8}}\\approx6.9\\times10^6\\ \\mathrm{m/s}$，\n\\[ \\varepsilon_\\perp\\approx1+\\left(\\frac{3.0\\times10^8}{6.9\\times10^6}\\right)^2\\approx\\boldsymbol{1.9\\times10^3}. \\]\n適用の条件：イオンのサイクロトロン角振動数 $\\Omega_i=eB/m_p\\approx9.6\\times10^7\\ \\mathrm{s^{-1}}$ に対して $\\omega\\ll\\Omega_i$（これがイオンにとっての緩変化の条件）．\n\n【確認】\n・次元：$\\frac{m}{qB^2}\\frac{dE}{dt}$ は $\\frac{\\mathrm{kg}}{\\mathrm{C\\,T^2}}\\cdot\\frac{\\mathrm{V/m}}{\\mathrm s}$．$\\mathrm T=\\mathrm{V\\,s/m^2}$ を使うと $\\mathrm{m/s}$．$\\rho/(\\epsilon_0B^2)$ は無次元．\n・符号：$q>0$，$\\dot E>0$ で $v_p>0$（電場の向き）．電場が増えるときに正電荷が電場の向きにずれるのは，誘電体の分極と同じ向きである．電子では $q<0$ で逆向きだが，電流 $qv_p$ は同じ向き．\n・エネルギー：(2) の厳密解で，旋回の項を周期平均した電場の仕事率 $qE\\langle v_x\\rangle=qE\\dot E/(B\\Omega)=\\frac{mE\\dot E}{B^2}$ は $\\frac{d}{dt}(\\frac12mv_E^2)$ に等しい．\n・数値（scipy の solve_ivp）：$\\Omega=2,B=1.5,\\dot E=0.7$ で $v_x$ の数値解が式と 8 桁一致．$10$〜$20$ 周期の平均 $0.233333$ が $\\dot E/(B\\Omega)=0.233333$ と一致．\n・$\\varepsilon_\\perp\\gg1$ なので，この周波数域でプラズマ中の電磁波の速さは $c/\\sqrt{\\varepsilon_\\perp}\\approx v_A$ になる（アルヴェン波）．\n\n【解釈】\n・分極ドリフトは，ドリフトの運動エネルギーを増やすために粒子が電場の向きに少しずれる動きで，その大きさは質量に比例する．プラズマ全体では誘電体の分極電流と同じ働きをし，低周波では真空の $10^3$ 倍程度の大きな誘電率を与える．\n・$\\varepsilon_\\perp=1+c^2/v_A^2$ から，磁場が強いほど，密度が低いほど誘電率は $1$ に近づく．"
+  },
+  {
+   "id": "SS-07-003",
+   "status": "ai-draft",
+   "issuesFound": [
+    {
+     "kind": "unjustified_approx",
+     "where": "solutions[main] 全体",
+     "detail": "$\\sigma$ と $\\kappa$ に同じ $\\tau$ を使う仮定（運動量とエネルギーの緩和時間が等しい）を述べていなかった．散乱が弾性的（エネルギーの変化 $\\ll k_BT$）なら成り立ち，低温の不純物散乱と $T\\gtrsim\\Theta_D$ のフォノン散乱で有効，中間の温度では小角の非弾性散乱で $L$ が小さくなり破れることを書いた．"
+    },
+    {
+     "kind": "unjustified_approx",
+     "where": "solutions[main] 全体",
+     "detail": "格子振動による熱伝導の無視と，フェルミ縮退 $k_BT\\ll E_F$ の前提を明示していなかった．"
+    },
+    {
+     "kind": "unclear_physics",
+     "where": "solutions[main] (2)",
+     "detail": "「比熱を約 $E_F/k_BT\\sim100$ 倍過大に，$v^2$ を同じくらい過小に」は粗かった．銅で比熱 $3E_F/(\\pi^2k_BT)\\approx85$ 倍，$v^2$ $2E_F/(3k_BT)\\approx180$ 倍で，残る比が $\\frac{\\pi^2/3}{3/2}\\approx2.2$ であることを示した．"
+    },
+    {
+     "kind": "missing_check",
+     "where": "solutions[main] 全体",
+     "detail": "次元の確認がなかった．"
+    }
+   ],
+   "reviewerClaimsRejected": [],
+   "answerIssue": null,
+   "themeProposal": null,
+   "checks": [
+    "数値：$L=\\pi^2k_B^2/(3e^2)=2.4430\\times10^{-8}\\,\\mathrm{W\\Omega/K^2}$，$L_c=1.5k_B^2/e^2=1.1139\\times10^{-8}$，比 $2.193$",
+    "銅：$L\\cdot293\\cdot5.9\\times10^7=422.3\\,\\mathrm{W/(mK)}$",
+    "$E_F=7.0\\,\\mathrm{eV}$，$T=293\\,\\mathrm K$：$E_F/k_BT=277$，比熱の過大 $84.3$ 倍，$v^2$ の過小 $184.8$ 倍",
+    "手計算：$\\kappa=\\pi^2nk_B^2T\\tau/(3m)$ で $E_F$ が消えることを確認",
+    "公式の答え (1)(2)(3) はすべて一致"
+   ],
+   "solution": "【方針】与えられた $\\sigma$ と $\\kappa$ の式の比をとると $n,m,\\tau$ が消える．ただし $\\tau$ が消えるのは，電荷の流れとエネルギーの流れの緩和時間が同じと置いたからである．その仮定がいつ成り立ち，いつ破れるかを散乱の種類（弾性・非弾性）から述べ，熱伝導率の他の寄与（格子振動）についても条件を明示する．\n\n【前提】\n・電子はフェルミ縮退している（$k_BT\\ll E_F$）．$\\kappa$ の式は，フェルミ面近く（幅 $\\sim k_BT$）の電子がエネルギーを運ぶとしたもの．\n・$\\sigma$ に入る $\\tau$ は運動量（電流）の緩和時間，$\\kappa$ に入る $\\tau$ はエネルギー（熱流）の緩和時間で，本来は別のものである．この問題は両者を等しいとする．これは散乱が弾性的なとき，すなわち 1 回の散乱でのエネルギーの変化が $k_BT$ より十分小さいときに成り立つ（下で説明）．\n・$\\kappa$ は電子による部分だけ（格子振動の寄与 $\\kappa_{\\mathrm{ph}}$ を無視）．また $\\kappa$ は電流が流れない条件で測るものだが，その補正は $(k_BT/E_F)^2$ 程度で無視する．\n\n【導出】\n(1) $v_F^2=2E_F/m$ を使うと\n\\[ \\kappa=\\frac13\\cdot\\frac{\\pi^2}{2}nk_B\\frac{k_BT}{E_F}\\cdot\\frac{2E_F}{m}\\tau=\\frac{\\pi^2nk_B^2T\\tau}{3m}. \\]\n$E_F$ が打ち消すことに注意する．$\\sigma T=\\frac{nq^2\\tau T}{m}$ で割ると $n,\\tau,m$ が消えて\n\\[ \\boldsymbol{L=\\frac{\\kappa}{\\sigma T}=\\frac{\\pi^2k_B^2}{3q^2}}\\approx2.44\\times10^{-8}\\ \\mathrm{W\\,\\Omega/K^2}. \\]\n\n(2) $\\kappa_c=\\frac13\\cdot\\frac32nk_B\\cdot\\frac{3k_BT}{m}\\tau=\\frac{3nk_B^2T\\tau}{2m}$ より\n\\[ \\boldsymbol{L_c=\\frac{3k_B^2}{2q^2}}\\approx1.11\\times10^{-8}\\ \\mathrm{W\\,\\Omega/K^2}. \\]\n古典論は比熱を $\\frac{3/2}{(\\pi^2/2)(k_BT/E_F)}=\\frac{3E_F}{\\pi^2k_BT}$ 倍過大に，速度の 2 乗を $\\frac{v_F^2}{3k_BT/m}=\\frac{2E_F}{3k_BT}$ 倍過小に見積もる．銅（$E_F\\approx7\\ \\mathrm{eV}$，$T=293\\ \\mathrm K$，$E_F/k_BT\\approx280$）ではそれぞれ約 $85$ 倍と約 $180$ 倍で，積では $E_F/k_BT$ が打ち消し，比は $\\frac{\\pi^2/3}{3/2}\\approx2.2$ だけ残る．古典論の $L_c$ が大きさとしてはそれほど外れなかったのはこのためである．\n\n(3) (1) より\n\\[ \\boldsymbol{\\kappa=LT\\sigma=\\frac{\\pi^2k_B^2T\\sigma}{3q^2}}. \\]\n銅（$293\\ \\mathrm K$，$\\sigma\\approx5.9\\times10^7\\ \\mathrm{S/m}$）では $\\kappa\\approx2.44\\times10^{-8}\\times293\\times5.9\\times10^7\\approx4.2\\times10^2\\ \\mathrm{W/(m\\,K)}$ で，実測の約 $4.0\\times10^2\\ \\mathrm{W/(m\\,K)}$ と合う．\n\n緩和時間を等しくおけるのはいつか．\n・電流は，電子の分布がフェルミ球ごと少しずれたもので，これを緩和させるには電子の運動量の向きを大きく変える散乱（大角散乱）が要る．\n・熱流は，フェルミ面の外側（エネルギーが高い）電子と内側の電子が逆向きに流れるもので，運動量の向きを変える散乱でも，エネルギーを $k_BT$ 程度変えて外側の電子を内側に移す散乱でも緩和する．\n・散乱が弾性的（エネルギーの変化 $\\ll k_BT$）なら，どちらも同じ大角散乱で緩和するので緩和時間が等しい．これは (a) 不純物や欠陥による散乱が支配する低温，(b) デバイ温度 $\\Theta_D$ 以上でフォノン散乱が支配する高温（フォノンのエネルギー $\\lesssim k_B\\Theta_D\\lesssim k_BT$ なので準弾性）で成り立つ．\n・中間の温度（おおよそ $\\Theta_D$ の数分の 1 程度）では，波数の小さなフォノンによる散乱が電子の向きをあまり変えずにエネルギーを $k_BT$ 程度変える．この散乱は熱流だけを効率よく緩和するので，熱の緩和時間が短くなり $L<\\pi^2k_B^2/(3q^2)$ となる．ヴィーデマン＝フランツ則はここで破れる．\n・格子振動による熱伝導 $\\kappa_{\\mathrm{ph}}$ は，良導体の純金属では電子の寄与に比べて小さい（数 % 程度）が，合金や電子密度の小さい金属，半金属では無視できず，測った $\\kappa/(\\sigma T)$ は $L$ より大きくなる．\n\n【確認】\n・次元：$k_B^2/q^2$ は $(\\mathrm{J/K})^2/\\mathrm C^2=\\mathrm{V^2/K^2}=\\mathrm{W\\,\\Omega/K^2}$．$\\kappa=LT\\sigma$ は $\\mathrm{W\\,\\Omega/K^2}\\cdot\\mathrm K\\cdot\\mathrm{S/m}=\\mathrm{W/(m\\,K)}$．\n・数値：$L=\\pi^2k_B^2/(3e^2)=2.443\\times10^{-8}$，$L_c=1.114\\times10^{-8}$（$\\mathrm{W\\,\\Omega/K^2}$），比 $2.19$．銅で $\\kappa=422\\ \\mathrm{W/(m\\,K)}$．\n・$L$ は $n,m,\\tau,E_F$ によらない．$T$ にもよらないので，$\\kappa/\\sigma\\propto T$ となる．\n・極限：$T\\to0$ では不純物散乱（弾性）が支配し，法則は再び成り立つ．\n\n【解釈】\n・電気をよく通す金属ほど熱もよく通すのは，同じ電子が電荷とエネルギーの両方を運び，同じ散乱で緩和されるからである．$L$ が普遍定数になるのは，フェルミ縮退により比熱に入る $k_BT/E_F$ と速度の 2 乗に入る $E_F$ が打ち消すためで，量子統計の帰結である．\n・この法則からのずれは，散乱の非弾性の度合いや格子の熱伝導を調べる手がかりになる．分布関数のずれをボルツマン方程式で扱うと，二つの緩和時間を別々に定義できる．"
+  }
+ ]
+}

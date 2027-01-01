@@ -1,0 +1,222 @@
+{
+ "schema": "spinoza.gapReview/1",
+ "by": "AI（Claude のサブエージェント 3 つ）",
+ "note": "AI の判断で，人の確認ではない。content/ は変えていない。",
+ "date": "2026-12-30",
+ "selection": "tools/audit_gaps.py の候補（docs/audit/v018/gap_candidates.csv）のうち level 4・近似（approx）で，下書きの無い・人の確認の印の無い 167 問から乱数（seed 20261232）で 12 問",
+ "results": {
+  "CM-02-021": {
+   "spots": [
+    {
+     "sentence": 13,
+     "snippet": "$u_1=\\alpha k\\left(1-\\dfrac{2p_1p_2}{k^2+p_2^2}\\right)$，$u_3=-i\\alpha p_1\\left(1-\\dfrac{2k…",
+     "judgement": "not_gap",
+     "reason": "境界条件 $\beta=2kp_1\u0007lpha/(k^2+p_2^2)$ を代入しただけの厳密式で，近似は含まれない（≃ は使われていない）．"
+    },
+    {
+     "sentence": 21,
+     "snippet": "これが 0 となるのは\\[ d=\\frac{\\ln\\{(k^2+p_2^2)/2p_1p_2\\}}{p_1-p_2}=…",
+     "judgement": "not_gap",
+     "reason": "$d$ は厳密に求まっており，$\\simeq$ は $1.209/k$，$0.192\\Lambda$ への数値丸めのみ．"
+    }
+   ],
+   "checks": [
+    "xi=2-2/√3=0.84530, c_R/c_t=0.91940, (2-ξ)^2=4p1p2/k^2=4/3 で2乗前の式も満たす",
+    "2p1p2/(k^2+p2^2)=0.57735=1/√3 を数値確認",
+    "|u3/u1|=√(3-ξ)=1.46789",
+    "dk=ln√3/(√(1-ξ/3)-√(1-ξ))=1.20948, d/Λ=0.19249 → 0.192 と一致"
+   ]
+  },
+  "QM-02-015": {
+   "spots": [
+    {
+     "sentence": 12,
+     "snippet": "(4) $\\dfrac{\\hbar\\Omega}{2}-\\dfrac{\\hbar\\omega}{2}=\\boldsymbol{\\dfrac{\\hbar}{2}\\left(\\sqrt…",
+     "judgement": "gap",
+     "reason": "厳密解の後に $\\approx-\\hbar\\lambda^2/(4\\omega)$ と展開しているが，$\\lambda\\ll\\omega$ で展開したことが明記されていない（題意は $0<\\lambda<\\omega$ のみ）．摂動論との比較から推測はできるが一言必要．"
+    }
+   ],
+   "checks": [
+    "ω=1, λ=0.1: 厳密 (√(ω²−λ²)−ω)/2=−0.0025063，近似 −λ²/(4ω)=−0.0025000（相対差0.25%）",
+    "2次摂動 |⟨2|H'|0⟩|²/(2ħω)=(ħλ/√2)²/(2ħω)=ħλ²/(4ω) で符号・係数とも一致"
+   ]
+  },
+  "QM-04-015": {
+   "spots": [
+    {
+     "sentence": 3,
+     "snippet": "(2) $\\hbar\\omega=13.6\\left(1-\\dfrac14\\right)=10.2\\,\\mathrm{eV}$ より…",
+     "judgement": "not_gap",
+     "reason": "ボーア準位 $E_n=-13.6/n^2$ をそのまま使っただけで，近似は数値の丸めのみ（微細構造等は問題設定の範囲外で自明）．"
+    },
+    {
+     "sentence": 5,
+     "snippet": "$\\tau=1/\\Gamma\\approx\\boldsymbol{1.60\\times10^{-9}\\,\\mathrm{s}}$（実測 $1.6\\,\\mathrm{ns}$）．",
+     "judgement": "not_gap",
+     "reason": "$1/\\Gamma$ の数値丸めのみで物理的近似はない．"
+    }
+   ],
+   "checks": [
+    "∫r^4 e^{-3r/2a}dr = 256a^5/81（sympy）一致",
+    "ω=10.2 eV/ħ=1.549e16 s^-1",
+    "Γ（丸めなし）=6.24e8 s^-1，τ=1.603 ns；解説の6.27e8は1.55e16・0.745aへの丸めによる差（0.5%），答え1.60 ns は正しい"
+   ]
+  },
+  "QM-06-157": {
+   "spots": [
+    {
+     "sentence": 5,
+     "snippet": "$ka=\\pi+\\epsilon$ とし $\\cot ka\\simeq1/\\epsilon$ とすると $\\epsilon=\\frac{k}{-\\beta+ik}\\simeq-\\frac k\\beta-i\\frac{k^2}{\\beta^2}$…",
+     "judgement": "gap",
+     "reason": "$\\cot ka\\simeq1/\\epsilon$ は $|\\epsilon|\\ll1$，$\frac{k}{-\beta+ik}$ の展開は $k/\beta\\ll1$ を要するが，いずれも $\beta a\\gg1$ からどう従うか（$|\\epsilon|\\sim1/\beta a$，$k/\beta\\simeq\\pi/\beta a$）が書かれていない．"
+    },
+    {
+     "sentence": 6,
+     "snippet": "$E=\\hbar^2k^2/2m$ より\\[ {\\rm Re}\\,E\\simeq\\frac{\\hbar^2\\pi^2}{2ma^2}\\left(1-\\frac{2}{\\beta a}\\right)…",
+     "judgement": "not_gap",
+     "reason": "$k^2$ を $1/\beta a$ の主要次数で展開しているだけで，問題文が「$1/(\beta a)$ の主要次数まで」と指定している．（ただし $\tau$ の式に次元の誤りあり，errors 参照）"
+    }
+   ],
+   "checks": [
+    "mpmath findroot で $k\\cot ka+\\beta-ik=0$ を解いた（$\\hbar=m=1$）：$\\beta a=50,a=1$ で $ka=3.08029-0.003694i$（予測 $3.07876-0.003948i$），$\\beta a=200$ で $3.125968-0.0002430i$（予測 $3.125885-0.0002467i$）→ 極の主要次数は正しい",
+    "$\\tau=1/(2|{\\rm Re}k\\,{\\rm Im}k|)$：$\\beta a=50$ で $a=1$ のとき 43.94，$a=2$ のとき 175.77（比 4.00 で $\\beta a$ 固定なら $\\tau\\propto a^2$，すなわち $\\beta^2a^4$）．式 $\\beta^2a^4/2\\pi^3$ は 40.31/161.26（主要次数で一致，$\\beta a=200$ で 658.3 vs 645.0），$a^3$ 版は $a=2$ で 80.63 と不一致",
+    "$t_W=4\\tau$：$R\\propto(E-E_r-i\\Gamma/2)/(E-E_r+i\\Gamma/2)$ の位相微分は $E_r$ で $2/\\Gamma+2/\\Gamma=4/\\Gamma$ を確認",
+    "$\\cot$ の次項 $-\\epsilon/3$ と $k=(\\pi+\\epsilon)/a$ の補正は ${\\rm Re}\\,\\epsilon$ に $O((\\beta a)^{-2})$，${\\rm Im}\\,\\epsilon$ に $O((\\beta a)^{-3})$ しか寄与せず，主要次数の結果は不変"
+   ]
+  },
+  "QM-07-014": {
+   "spots": [
+    {
+     "sentence": 7,
+     "snippet": "大きな $k$ では $E_k\\approx\\varepsilon_k+gn$ で自由粒子に戻る．",
+     "judgement": "gap",
+     "reason": "「大きな $k$」が何と比べて大きいか（$\\varepsilon_k\\gg gn$）が書かれていない．$\\sqrt{\\varepsilon_k^2+2gn\\varepsilon_k}=\\varepsilon_k+gn-(gn)^2/(2\\varepsilon_k)+\\cdots$ なので条件は $\\varepsilon_k\\gg gn$．"
+    }
+   ],
+   "checks": [
+    "gn=1: ε=10 で E=10.954 vs ε+gn=11；ε=100 で 100.995 vs 101（差≈(gn)²/(2ε)）",
+    "k→0 の E≈√(2gnε_k)=ħk√(gn/m) も確認，答えは正しい"
+   ]
+  },
+  "RQ-04-015": {
+   "spots": [
+    {
+     "sentence": 4,
+     "snippet": "(2) $D=\\dfrac{m}{4\\pi^2r}K_1(mr)\\approx…",
+     "judgement": "not_gap",
+     "reason": "$K_1$ の漸近形と適用条件 $mr\\gg1$ が問題文に明示されており，それを代入しただけ．"
+    }
+   ],
+   "checks": [
+    "m/(4π²r)·sqrt(π/(2mr)) = sqrt(m) r^{-3/2}/(4√2 π^{3/2}) を手計算で確認，C=1/[2(2π)^{3/2}] と一致"
+   ]
+  },
+  "SM-02-015": {
+   "spots": [
+    {
+     "sentence": 12,
+     "snippet": "比は $\\dfrac{1/\\sqrt{12}}{1.2254/3.6256}=\\dfrac{0.2887}{0.3380}\\approx\\boldsymbol{0.854}$．",
+     "judgement": "not_gap",
+     "reason": "厳密値と変分値の比の数値計算で，$\u0007pprox$ は数値丸めのみ．物理的近似は含まない．"
+    }
+   ],
+   "checks": [
+    "(F_var-F)/k_BT = ln(Γ(1/4)/2) - ln(√(2π)/12^{1/4}) - 1/4 = 0.04716 → 0.047 と一致",
+    "比 (1/√12)/(Γ(3/4)/Γ(1/4)) = 0.85410 → 0.854 と一致"
+   ]
+  },
+  "SM-02-124": {
+   "spots": [
+    {
+     "sentence": 3,
+     "snippet": "(2) $\\eta=3/2$：$\\Gamma(-1/2)=-2\\sqrt\\pi$，$1/(\\eta-1)=2$ より $a\\simeq\\left(\\dfrac{3\\zeta(3/2…",
+     "judgement": "not_gap",
+     "reason": "(1) の主要項に代入しただけで，近似は (1) で $\\delta\\ll1$（題意）と与えられた漸近形に基づく．"
+    },
+    {
+     "sentence": 4,
+     "snippet": "$\\mu=-ak_{\\rm B}T\\simeq-ak_{\\rm B}T_0$ で与式を得る．",
+     "judgement": "not_gap",
+     "reason": "$T=T_0(1+\\delta)$ で題意の $\\delta\\ll1$ から直ちに従う（補正は $\\delta^3$ で主要項に寄与しない）．"
+    }
+   ],
+   "checks": [
+    "Γ(−1/2)=−3.5449=−2√π を確認；a=(ηζδ/|Γ|)²=(3ζδ/(4√π))²=9ζ²δ²/(16π) 一致",
+    "C_V 式 dU/dT=(η+1)U/T−AΓ(η+1)(kT)^{η+1}g_η da/dT を確認",
+    "(4) 12ζ(4)/ζ(3)=10.805，9ζ(3)/ζ(2)=6.577，差 4.228 で答え一致"
+   ]
+  },
+  "SM-02-349": {
+   "spots": [
+    {
+     "sentence": 3,
+     "snippet": "高温では $\\ln Z\\approx\\tfrac12\\ln(\\pi/x)+2e^{-\\pi^2/x}$．",
+     "judgement": "gap",
+     "reason": "$x\\ll1$ は明示されているが，$k=\\pm1$ 以外の項を捨て $\\ln(1+y)\\approx y$ とする根拠（$e^{-\\pi^2/x}\\ll1$，$k=\\pm2$ は $e^{-4\\pi^2/x}$）が書かれていない．"
+    }
+   ],
+   "checks": [
+    "C/Nk=x² d²lnZ/dx² を数値和（mpmath）で評価：x=0.5 で C-C0=1.8735e-6，括弧付き式 1.8735e-6（一致），主要項 2(π²/x)²e^{-π²/x}=2.085e-6",
+    "x=1 で厳密 8.033e-3，括弧付き式 8.035e-3，主要項のみ 1.008e-2（25%過大）→ 主要項は x→0 の漸近形として正しい",
+    "k=±2/k=±1 比 e^{-3π²/x}: x=1 で 1.4e-13",
+    "低温: C≈2Nk x² e^{-x} 正しい"
+   ]
+  },
+  "SM-07-086": {
+   "spots": [
+    {
+     "sentence": 1,
+     "snippet": "(2) $\\ln(1+sg)\\approx sg-\\frac{s^2g^2}2$．",
+     "judgement": "not_gap",
+     "reason": "小さい $s$ での展開は問題文で明示的に指定されている．（なお平均をとって $\\langle g\rangle=0,\\ \\langle g^2\rangle=1$ から $\\lambda\u0007pprox-s^2/2$ を導く最後の一歩が解説に書かれていないのは近似の正当化とは別の記述不足．また $g=-1/s$ で対数が特異なので展開は漸近的だが，その寄与は $e^{-1/2s^2}$ 程度で主要項に影響しない．）"
+    }
+   ],
+   "checks": [
+    "数値積分 λ(s)=⟨ln|1+sg|⟩：s=0.1 で -0.005078（-s²/2=-0.005），s=0.2 で -0.02141（-0.02）→ 小さい s で -s²/2 に漸近",
+    "λ(1)=-0.2085, λ(2)=0.1779 → 解説の -0.21, 0.18 と一致",
+    "λ=0 の根 s_c=1.55604 → 1.556 と一致"
+   ]
+  },
+  "TD-03-079": {
+   "spots": [
+    {
+     "sentence": 12,
+     "snippet": "数値的に等面積則を解くと $t=0.99$ で $L/(RT_c)\\approx0.597$（近似式 $0.600$），$t=0.999$ で $0.1896$（近似式 $0.18…",
+     "judgement": "not_gap",
+     "reason": "厳密な数値解と近似式の比較（数値の丸め）であり，近似の正当化は (1) の $\\phi\\sim\\varepsilon^{1/2}$ の次数評価と題意の $\\varepsilon\\ll1$ で与えられている．"
+    }
+   ],
+   "checks": [
+    "換算 vdW の等面積則を mpmath で厳密に解き L/(RT_c)=(3/8)t(v_g−v_l)dp_s/dt を計算：t=0.99 で 0.59724（近似 0.600），t=0.999 で 0.18965（近似 0.18974）— 本文の数値と一致",
+    "t=0.99: v_l=0.8309, v_g=1.2430, p_s=0.96048（近似 1±0.2, 0.96）"
+   ]
+  },
+  "TD-04-099": {
+   "spots": [
+    {
+     "sentence": 2,
+     "snippet": "$\\langle S^z\\rangle\\simeq|\\phi|^2-|\\tilde\\phi|^2$，…",
+     "judgement": "not_gap",
+     "reason": "直前で「規格化の補正は2次の項では効かない」と述べ，(1)が2次までのラグランジアンを求める設問なので $\\simeq$ は2次までの意味で明確．"
+    },
+    {
+     "sentence": 3,
+     "snippet": "$S^+|0\\rangle=\\sqrt2|{+1}\\rangle$，…より $\\langle S^+\\rangle\\simeq\\sqrt2(\\phi^*+\\tilde\\phi)$",
+     "judgement": "not_gap",
+     "reason": "同上（場の1次の主要項，規格化補正は3次以上）．計算も正しい．"
+    },
+    {
+     "sentence": 14,
+     "snippet": "$\\omega_+=\\sqrt{B^2+2V_cJk^2}-B\\simeq\\frac{V_cJ}{B}k^2$",
+     "judgement": "gap",
+     "reason": "根号の展開に必要な条件 $2V_cJk^2\\ll B^2$（$k\\ll B/\\sqrt{2V_cJ}$）が書かれていない．$B\\to0$ でこの領域が消え $B=0$ の線形分散とつながる点でも重要．"
+    }
+   ],
+   "checks": [
+    "行列 [[a-B,-c],[c,-(a+B)]] の固有値 = -B±sqrt(V(V-4Jγ))（sympy）一致",
+    "V_c=4J+sqrt(16J²+B²) で ω+ の k² 係数 = V_cJ/B（sympy で差0を確認）",
+    "B=0: 8J·2Jk²=16J²k² → ω=4J|k| 一致"
+   ]
+  }
+ }
+}

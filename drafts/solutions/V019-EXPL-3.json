@@ -1,0 +1,194 @@
+{
+  "schema": "spinoza.solutionDrafts/1",
+  "group": "V019-EXPL-3",
+  "note": "AI の下書き。content には未適用。人の確認の後に反映",
+  "drafted": "2026-12-27",
+  "items": [
+    {
+      "id": "X-01-001",
+      "issuesFound": [
+        {
+          "kind": "gap",
+          "where": "solutions[0] (1)",
+          "detail": "運動方程式 $m\\omega^2r=m\\omega_0^2r-q\\omega rB\\cdot(\\pm1)$ の $\\pm1$ と回転の向きの対応が定義されておらず，ローレンツ力の向きも導いていない．負電荷では $+z$ から見て反時計回りでローレンツ力が中心向きになり速くなる．符号付きの角速度で導き直した．"
+        },
+        {
+          "kind": "premise_mismatch",
+          "where": "statement (3)",
+          "detail": "(1) は $xy$ 面内の円運動だけを扱うので，それだけなら成分は 2 本で間隔は $qB\\lambda^2/(2\\pi mc)$．公式の答え $qB\\lambda^2/(4\\pi mc)$ は，等方的な復元力による $z$ 方向の振動（磁場の影響を受けず $\\omega_0$ のまま）を含めた 3 本（正常ゼーマンの 3 重線）の隣り合う間隔である．(2) で $m_l$ が 1 違う準位の差を問うていることとも整合する．解説の前提で $z$ 方向の振動を明記し，3 重線として扱った．問題文に「$z$ 方向の振動も含めた 3 本の成分」と書き足すことが必要（answerIssue）．"
+        },
+        {
+          "kind": "unstated_assumption",
+          "where": "statement (2)",
+          "detail": "$\\mu_BBm_l$ はスピンを無視した軌道だけのずれで，正常ゼーマン効果（スピン 0 の準位間の遷移）に限られることを述べていない．前提に明記した．"
+        },
+        {
+          "kind": "unjustified_approx",
+          "where": "solutions[0] (1)",
+          "detail": "1 次で打ち切る根拠（小さいパラメータ $qB/m\\omega_0$ の大きさ，2 次の項の係数）が無い．可視光・1.5 T で $7\\times10^{-5}$ と見積もり，2 つの $|\\omega|$ の差は厳密に $qB/m$ であることも示した．"
+        }
+      ],
+      "reviewerClaimsRejected": [
+        "correctness「(3) は問題の $xy$ 面内模型では成分 2 本で間隔 $qB\\lambda^2/(2\\pi mc)$」：答えの誤りとはしない．復元力 $-m\\omega_0^2\\boldsymbol r$ は等方的なので電子は $z$ 方向にも振動でき，(3) は「スペクトル線を観測」して「隣り合う成分」を問うので 3 重線（$\\omega_0,\\ \\omega_0\\pm qB/2m$）と読むのが自然で，(2) の $\\Delta m_l=1$ とも一致する．ただし問題文が曖昧なのは確かなので premise_mismatch として残した（磁場に平行に観測すると中央の成分は見えず，間隔は $2\\Delta\\lambda$ になる，と解説に書いた）．",
+        "「素直に読むと符号が逆になる」：$\\pm1$ が未定義なので「逆」とも言えないが，答えの 2 つの角振動数の組は向きの対応に依らず正しい．指摘は gap として採用した．"
+      ],
+      "answerIssue": {
+        "kind": "statement",
+        "detail": "問題文 (3) を文字どおり読むと (1) の xy 面内の円運動だけで成分は 2 本，間隔は qBλ²/(2πmc)。公式の答え qBλ²/(4πmc) は，問題文に書かれていない z 方向の振動を含めた 3 本（正常ゼーマン効果の 3 重線）の隣どうしの間隔。答えを保つなら問題文に「z 方向の振動も含めた 3 本の成分」と書き足す必要がある（どちらに直すかは人の判断）。",
+        "sources": [
+          "下書きの作成者（AI）",
+          "別の AI の判定 V019-EXPL-review-2.json"
+        ]
+      },
+      "themeProposal": null,
+      "checks": [
+        "SymPy：$\\omega^2-(qB/m)\\omega-\\omega_0^2=0$ の解 $\\omega=qB/2m\\pm\\sqrt{\\omega_0^2+(qB/2m)^2}$ を展開して $|\\omega|=\\omega_0\\pm qB/2m+(qB/m)^2/8\\omega_0+\\cdots$ を確認（2 次の項は両方に同じ符号で入り，差は厳密に $qB/m$）",
+        "ベクトル計算 $(\\hat z\\times\\boldsymbol r)\\times\\hat z=\\boldsymbol r$ より，電荷 $-q$ のローレンツ力は $-q\\omega B\\boldsymbol r$（$\\omega>0$ で中心向き）",
+        "数値：$\\lambda=500$ nm，$B=1.5$ T で $\\Delta\\lambda=1.75\\times10^{-11}$ m $\\approx0.02$ nm（公式の解説の値と一致），$qB/(m\\omega_0)=7.0\\times10^{-5}$"
+      ],
+      "solution": "【方針】電子に働く力は復元力とローレンツ力で，円運動ではどちらも動径方向を向く．向心方向の運動方程式を立てれば角振動数が決まる．ローレンツ力の向きは回転の向きで変わるので，角速度を符号付きの量として扱い，向きの取り違えを防ぐ．(2) は量子論の準位差と (1) のずれを比べ，(3) は角振動数のずれを波長のずれに直す．\n\n【前提】\n・電子の電荷は $-q$（$q>0$），磁場は $\\boldsymbol B=B\\hat z$（$B>0$）．角速度 $\\omega$ は，$+z$ 側から見て反時計回りを正とする符号付きの量とする．\n・弱い磁場：小さいパラメータは $\\epsilon=qB/(m\\omega_0)$ である．可視光（$\\lambda=500$ nm，$\\omega_0=2\\pi c/\\lambda\\approx3.8\\times10^{15}\\ \\mathrm{s^{-1}}$）と $B=1.5$ T では $qB/m\\approx2.6\\times10^{11}\\ \\mathrm{s^{-1}}$，$\\epsilon\\approx7\\times10^{-5}$ で，下で見るように 2 次の補正は $\\omega_0$ の $\\epsilon^2/8\\sim10^{-9}$ 倍にすぎない．\n・問題文にない仮定：復元力 $-m\\omega_0^2\\boldsymbol r$ は等方的なので，電子は $xy$ 面内の回転とは別に $z$ 方向にも角振動数 $\\omega_0$ で振動しうる．$z$ 方向の速度は $\\boldsymbol B$ に平行でローレンツ力を受けないので，この振動数は磁場で変わらない．(3) ではこの成分も含めて考える．\n・(2) の $\\mu_BBm_l$ は軌道角運動量によるずれだけで，電子スピンを無視している．これはスピンの合計が 0 の準位どうしの遷移，すなわち正常ゼーマン効果に当てはまる．\n・放射による減衰は無視する．\n\n【導出】\n(1) 半径 $r$，符号付き角速度 $\\omega$ の等速円運動では，速度は $\\boldsymbol v=\\omega\\,\\hat z\\times\\boldsymbol r$ である．$\\boldsymbol r$ は $xy$ 面内にあるので\n\\[ \\boldsymbol v\\times\\boldsymbol B=\\omega B\\,(\\hat z\\times\\boldsymbol r)\\times\\hat z=\\omega B\\,\\boldsymbol r, \\]\nよってローレンツ力は $\\boldsymbol F_L=-q\\,\\boldsymbol v\\times\\boldsymbol B=-q\\omega B\\,\\boldsymbol r$．$\\omega>0$（反時計回り）なら中心向き，$\\omega<0$（時計回り）なら外向きである．等速円運動の加速度は $-\\omega^2\\boldsymbol r$ なので\n\\[ -m\\omega^2\\boldsymbol r=-m\\omega_0^2\\boldsymbol r-q\\omega B\\,\\boldsymbol r\n\\quad\\Longrightarrow\\quad \\omega^2-\\frac{qB}{m}\\,\\omega-\\omega_0^2=0 . \\]\n2 つの解は\n\\[ \\omega=\\frac{qB}{2m}\\pm\\sqrt{\\omega_0^2+\\Bigl(\\frac{qB}{2m}\\Bigr)^2},\\qquad\n\\sqrt{\\omega_0^2+\\Bigl(\\frac{qB}{2m}\\Bigr)^2}=\\omega_0\\Bigl(1+\\frac{\\epsilon^2}{8}+\\cdots\\Bigr). \\]\n$\\epsilon$ の 1 次までとると，回転の速さ $|\\omega|$ は\n\\[ \\text{反時計回り}:\\ \\boldsymbol{\\omega_0+\\frac{qB}{2m}},\\qquad \\text{時計回り}:\\ \\boldsymbol{\\omega_0-\\frac{qB}{2m}} . \\]\n$\\omega_L=\\dfrac{qB}{2m}$ はラーモア角振動数である．2 つの $|\\omega|$ の差は展開しなくても厳密に $qB/m=2\\omega_L$ で，2 次の補正 $\\omega_0\\epsilon^2/8$ は両方を同じだけずらすだけである．\n\n(2) $m_l$ が 1 違う準位の差は\n\\[ \\Delta E=\\mu_BB=\\boldsymbol{\\frac{q\\hbar B}{2m}} . \\]\n(1) の角振動数のずれは $\\Delta\\omega=\\omega_L=\\dfrac{qB}{2m}$ なので，$\\hbar\\Delta\\omega=\\dfrac{q\\hbar B}{2m}=\\Delta E$ となり一致する．古典模型の 2 つの回転の向きが $\\Delta m_l=\\pm1$ の遷移（円偏光の $\\sigma$ 成分）に，$z$ 方向の振動が $\\Delta m_l=0$ の遷移（$\\pi$ 成分）に対応する．\n\n(3) 前提のとおり $z$ 方向の振動も含めると，放射される角振動数は $\\omega_0-\\omega_L,\\ \\omega_0,\\ \\omega_0+\\omega_L$ の 3 つ（正常ゼーマンの 3 重線）で，隣り合う成分の差は $\\Delta\\omega=\\omega_L$，振動数では $\\Delta\\nu=\\dfrac{qB}{4\\pi m}$ である．$\\lambda=c/\\nu$ より $|d\\lambda|=\\dfrac{\\lambda^2}{c}|d\\nu|$（$\\Delta\\nu/\\nu\\sim\\epsilon/2$ が小さいので 1 次で十分）だから\n\\[ \\Delta\\lambda=\\frac{\\lambda^2}{c}\\cdot\\frac{qB}{4\\pi m}=\\boldsymbol{\\frac{qB\\lambda^2}{4\\pi mc}} . \\]\n$\\lambda=500$ nm，$B=1.5$ T では $\\Delta\\lambda\\approx1.8\\times10^{-11}$ m，すなわち約 $0.02$ nm である．\n\n【結果と確認】\n・次元：$qB/m$ は $\\mathrm{C\\cdot kg\\,C^{-1}s^{-1}/kg}=\\mathrm{s^{-1}}$ で角振動数．$\\Delta\\lambda$ は $\\mathrm{s^{-1}\\cdot m^2/(m\\,s^{-1})}=\\mathrm m$．\n・$B\\to0$ で 2 つの角振動数は $\\omega_0$ に戻り，分裂は消える．\n・分裂の大きさは $\\omega_0$ に依らない（$\\omega_L$ は $q,B,m$ だけで決まる）．\n・向きの確認：負電荷の反時計回りの回転は，$z$ 軸の正の向きの磁場の中ではローレンツ力が向心力を助けるので速くなる．\n・観測の向きによる違い：磁場に平行な向きから見ると $z$ 方向の振動は光を出さないので，見えるのは 2 本で間隔は $2\\Delta\\lambda=qB\\lambda^2/(2\\pi mc)$ になる．磁場に垂直な向きから見ると 3 本が見え，隣り合う間隔は $\\Delta\\lambda$ である．\n・$0.02$ nm は可視光の波長の $4\\times10^{-5}$ 程度で，分解能の高い分光器が必要な大きさである．\n\n【解釈】磁場は電子の運動を角振動数 $\\omega_L=qB/2m$ でゆっくり回転させる（ラーモアの定理）．回転系から見れば磁場の効果は弱い磁場の 1 次で消えるので，元の系では右回り・左回りの運動の角振動数がちょうど $\\pm\\omega_L$ ずれ，磁場に平行な振動はずれない．量子論でこれに当たるのが軌道の磁気モーメント $-\\mu_B m_l$ と磁場のエネルギー $\\mu_BBm_l$ で，$\\hbar$ が両辺で打ち消すので古典論と同じ分裂が得られる．スピンが関わる準位（異常ゼーマン効果）では，スピンの $g$ 因子が 2 であるためこの一致は成り立たない．",
+      "status": "ai-draft"
+    },
+    {
+      "id": "AM-01-157",
+      "issuesFound": [
+        {
+          "kind": "gap",
+          "where": "solutions[0] (2)",
+          "detail": "断熱不変量 $E/\\omega$ を何の量として使うのか（$\\theta$ を正準座標，$p_\\theta=ml^2\\dot\\theta$ とした位相空間の楕円の面積 $J=\\oint p_\\theta d\\theta=2\\pi E_{\\rm osc}/\\omega$）と，緩やかさの定量的な条件（$|\\dot l|/(l\\omega)\\ll1$）が書かれていない．全エネルギー $E$ には $\\theta$ によらない $\\frac12m\\dot l^2-mgl$ が含まれ，それは $J$ に入らないことも説明が要る．"
+        },
+        {
+          "kind": "unjustified_approx",
+          "where": "solutions[0] (3)",
+          "detail": "$\\theta\\simeq\\theta_0\\cos\\omega_0t$ という位相の選び方の根拠が無い．位相を $\\phi$ ずらすと平均仕事率は $\\frac34mg\\varepsilon\\omega_0\\theta_0^2\\cos2\\phi$ で，$\\sin\\omega_0t$ の位相では減衰する．平均化法で $\\theta=a\\cos\\omega_0t+b\\sin\\omega_0t$ とおくと $\\dot a=\\sigma a,\\ \\dot b=-\\sigma b$ となり，どの初期条件からも $\\cos$ の成分が残って成長することを示した．"
+        },
+        {
+          "kind": "gap",
+          "where": "solutions[0] (3)(4)",
+          "detail": "成長率の式が成り立つ範囲（$\\varepsilon/l_0\\ll1$ の 1 次，微小振幅）と，振幅が大きくなると振り子の振動数が下がって共鳴から外れ成長が止まることが述べられていない．数値計算で確認して解説に加えた．"
+        },
+        {
+          "kind": "gap",
+          "where": "solutions[0] (3)",
+          "detail": "$\\langle dE/dt\\rangle$（全エネルギー）を振動エネルギー $E_{\\rm osc}=\\frac12mgl_0\\theta_0^2$ の変化に読み替える根拠（残りの部分は周期的で平均の変化率が 0）が省かれている．"
+        }
+      ],
+      "reviewerClaimsRejected": [],
+      "answerIssue": null,
+      "themeProposal": null,
+      "checks": [
+        "ラグランジアン $\\frac m2(\\dot r^2+r^2\\dot\\theta^2)+mgr\\cos\\theta-\\lambda(r-l)$ から $\\dot E=-\\lambda\\dot l$ を手計算で再導出（$\\theta$ の方程式の項は打ち消し，$r$ の方程式の項だけ残る）",
+        "SymPy：位相 $\\phi$ をつけた $\\theta=\\theta_0\\cos(\\omega_0t+\\phi)$ で $-\\lambda\\dot l$ の周期平均を $\\varepsilon$ の 1 次まで計算し $\\frac34mg\\varepsilon\\omega_0\\theta_0^2\\cos2\\phi$",
+        "SymPy の平均化：$\\ddot\\theta+\\omega_0^2\\theta=-4\\delta\\omega_0\\cos(2\\omega_0t)\\dot\\theta+\\delta\\omega_0^2\\sin(2\\omega_0t)\\theta$（$\\delta=\\varepsilon/l_0$）から $\\dot a=\\frac34\\delta\\omega_0a$，$\\dot b=-\\frac34\\delta\\omega_0b$",
+        "数値（RK4，$g=9.8$，$l_0=1$）：線形方程式のフロケ乗数から $\\sigma=0.023480$（$\\varepsilon=0.01$；予測 $0.023479$），$\\sigma=0.046964$（$\\varepsilon=0.02$；予測 $0.046957$）．成長する固有モードは $\\dot\\theta(0)=0$，すなわち $\\cos\\omega_0t$ 型",
+        "数値：$l$ を 400 s かけて 1→2 m（1 周期あたりの変化 0.5%）で振幅 $0.01\\to0.00597$，$2^{-3/4}$ 倍の予測 $0.00595$ と一致",
+        "数値：$\\sin\\theta$ のままの非線形方程式，$\\varepsilon/l_0=0.02$ では振幅は約 0.69 rad で頭打ち"
+      ],
+      "solution": "【方針】支点からの距離を拘束条件 $r=l(t)$ として未定乗数で扱えば，$\\lambda$ は糸（棒）の張力になり，その仕事がエネルギーの出入りを決める．(2) は $l$ がゆっくり変わるときの作用変数（位相空間の軌道の面積）の保存を使う．(3) は $l$ を振動の 2 倍の振動数で変えるパラメータ共鳴で，張力の仕事を 1 周期で平均して振動エネルギーの増加率を求める．位相の選び方は平均化法で正当化する．\n\n【前提】\n・おもりは質点，棒の質量・空気抵抗・支点の摩擦は無視する．$\\theta$ は鉛直下向きから測り，鉛直下向きに重力がかかる．\n・(1)(2) の「微小振動」は $|\\theta|\\ll1$ で，$\\sin\\theta\\simeq\\theta$，$\\cos\\theta\\simeq1-\\theta^2/2$ の相対誤差は $O(\\theta^2)$．\n・(2) の緩やかさの条件：小さいパラメータは $\\eta=|\\dot l|/(l\\omega)$（1 振動の間の $l$ の相対変化の $1/2\\pi$）で，$\\eta\\ll1$ とする．\n・(3)(4)：小さいパラメータは $\\delta=\\varepsilon/l_0$ と振幅 $\\theta_0$ の 2 つで，$\\delta$ の 1 次，$\\theta_0^2$ の最低次まで扱う．振幅の変化は 1 周期では小さい（$\\sigma T=\\frac32\\pi\\delta\\ll1$）とする．\n\n【導出】\n(1) 極座標 $(r,\\theta)$ で，拘束 $r-l(t)=0$ を未定乗数 $\\lambda$ で加えたラグランジアンは\n\\[ L=\\frac m2\\bigl(\\dot r^2+r^2\\dot\\theta^2\\bigr)+mgr\\cos\\theta-\\lambda\\bigl(r-l(t)\\bigr). \\]\nオイラー＝ラグランジュ方程式は\n\\[ r:\\ m\\ddot r=mr\\dot\\theta^2+mg\\cos\\theta-\\lambda,\\qquad \\theta:\\ \\frac{d}{dt}\\bigl(mr^2\\dot\\theta\\bigr)=-mgr\\sin\\theta . \\]\n$r$ の式から $\\lambda=mg\\cos\\theta+mr\\dot\\theta^2-m\\ddot r$ で，これは動径内向きの力すなわち張力である．$r=l$ を代入すると $\\theta$ の運動方程式は $\\dfrac{d}{dt}(ml^2\\dot\\theta)=-mgl\\sin\\theta$，微小振動では\n\\[ \\frac{d}{dt}\\bigl(l^2\\dot\\theta\\bigr)+gl\\theta=0 . \\]\n力学的エネルギー $E=\\frac m2(\\dot r^2+r^2\\dot\\theta^2)-mgr\\cos\\theta$ を微分する．$\\frac{d}{dt}\\bigl(\\frac12mr^2\\dot\\theta^2\\bigr)=\\dot\\theta\\frac{d}{dt}(mr^2\\dot\\theta)-mr\\dot r\\dot\\theta^2$ を使ってまとめると\n\\[ \\frac{dE}{dt}=\\dot r\\bigl(m\\ddot r-mr\\dot\\theta^2-mg\\cos\\theta\\bigr)+\\dot\\theta\\Bigl(\\frac{d}{dt}(mr^2\\dot\\theta)+mgr\\sin\\theta\\Bigr)=-\\lambda\\dot r=\\boldsymbol{-\\lambda\\dot l} . \\]\n張力（内向き）がかかったまま糸を引き込む（$\\dot l<0$）と正の仕事をする．\n\n(2) 微小振動の $\\theta$ の部分だけを取り出すと，ラグランジアンは $L_\\theta=\\frac12ml^2\\dot\\theta^2-\\frac12mgl\\theta^2$（残りの $\\frac12m\\dot l^2+mgl$ は $\\theta$ によらない時間の関数で，運動に効かない）．$\\theta$ に共役な運動量は $p=ml^2\\dot\\theta$，ハミルトニアンは\n\\[ H_\\theta=\\frac{p^2}{2ml^2}+\\frac12mgl\\theta^2 , \\]\n$l$ を止めれば角振動数 $\\omega=\\sqrt{g/l}$ の調和振動子である．振幅 $\\theta_0$ の軌道は位相空間 $(\\theta,p)$ の楕円で，半軸は $\\theta_0$ と $ml^2\\omega\\theta_0$．その面積（作用変数）は\n\\[ J=\\oint p\\,d\\theta=\\pi ml^2\\omega\\theta_0^2=\\frac{2\\pi E_{\\rm osc}}{\\omega},\\qquad E_{\\rm osc}=\\frac12mgl\\theta_0^2 . \\]\n断熱定理：パラメータが 1 周期の間にわずかしか変わらない（$\\eta\\ll1$）とき，$J$ は一定に保たれ，ずれは $\\eta$ とともに 0 に近づく（$l$ が滑らかに単調に変わるなら，変化の前後の $J$ の差は $\\eta$ のどんなべきよりも速く小さくなる）．\n$J\\propto l^2\\cdot l^{-1/2}\\theta_0^2=l^{3/2}\\theta_0^2$ が一定なので\n\\[ \\theta_0\\propto l^{-3/4},\\qquad \\boldsymbol{p=-\\frac34} . \\]\n振れ幅の長さ $l\\theta_0$ は $l^{1/4}$ に比例し，振動エネルギーは $E_{\\rm osc}=J\\omega/2\\pi\\propto l^{-1/2}$．\n\n(3) 張力を微小振動の最低次まで展開する（$\\cos\\theta\\simeq1-\\theta^2/2$，$r=l$）：\n\\[ \\frac{dE}{dt}=-\\lambda\\dot l=-mg\\dot l+\\frac{mg}{2}\\theta^2\\dot l-ml\\dot\\theta^2\\dot l+ml\\dot l\\ddot l . \\]\n$\\dot l=2\\varepsilon\\omega_0\\cos2\\omega_0t$ である．位相が選ばれる理由を見るため，まず $\\theta=\\theta_0\\cos(\\omega_0t+\\phi)$ として振動 1 周期で平均する．$\\langle\\dot l\\rangle=0$，$\\langle l\\dot l\\ddot l\\rangle$ は $\\theta$ によらず $\\varepsilon$ の 1 次では 0（$l_0\\langle\\dot l\\ddot l\\rangle=\\frac{l_0}{2}\\langle\\frac{d}{dt}\\dot l^2\\rangle=0$）．残りは\n\\[ \\Bigl\\langle\\theta^2\\dot l\\Bigr\\rangle=\\frac12\\varepsilon\\omega_0\\theta_0^2\\cos2\\phi,\\qquad\n\\Bigl\\langle\\dot\\theta^2\\dot l\\Bigr\\rangle=-\\frac12\\varepsilon\\omega_0^3\\theta_0^2\\cos2\\phi \\]\nで，$l\\simeq l_0$，$g=l_0\\omega_0^2$ を使うと\n\\[ \\Bigl\\langle\\frac{dE}{dt}\\Bigr\\rangle=\\Bigl(\\frac14+\\frac12\\Bigr)mg\\varepsilon\\omega_0\\theta_0^2\\cos2\\phi=\\frac34mg\\varepsilon\\omega_0\\theta_0^2\\cos2\\phi . \\]\n$\\phi=0$ で最大，$\\phi=\\pi/2$（$\\theta\\propto\\sin\\omega_0t$）では負になる．実際にどの位相が残るかは平均化法でわかる．運動方程式を $\\omega_0^2(1+\\delta\\sin2\\omega_0t)$ の 1 次まで展開すると\n\\[ \\ddot\\theta+\\omega_0^2\\theta=-4\\delta\\omega_0\\cos(2\\omega_0t)\\,\\dot\\theta+\\delta\\omega_0^2\\sin(2\\omega_0t)\\,\\theta \\]\n（左辺の $2\\dot l/l$ と $g/l$ を $\\delta$ の 1 次で展開した）．$\\theta=a\\cos\\omega_0t+b\\sin\\omega_0t$ とおき，$a,b$ が 1 周期ではほとんど変わらないとして右辺を周期平均すると\n\\[ \\dot a=\\frac34\\delta\\omega_0\\,a,\\qquad \\dot b=-\\frac34\\delta\\omega_0\\,b . \\]\nどんな初期条件でも $\\sin$ の成分は減衰し $\\cos$ の成分が指数関数的に成長するので，しばらくたった後の振動は $\\theta\\simeq\\theta_0\\cos\\omega_0t$ で，これが問題文の仮定の根拠である．このとき\n\\[ \\Bigl\\langle\\frac{dE}{dt}\\Bigr\\rangle=\\boldsymbol{\\frac34mg\\varepsilon\\omega_0\\theta_0^2} . \\]\n全エネルギー $E$ のうち $\\theta$ によらない部分 $\\frac12m\\dot l^2-mgl$ は周期関数なので平均の変化率は 0 で，$\\langle dE/dt\\rangle$ はそのまま振動エネルギー $E_{\\rm osc}=\\frac12mgl_0\\theta_0^2$ の増加率である．したがって\n\\[ mgl_0\\,\\theta_0\\frac{d\\theta_0}{dt}=\\frac34mg\\varepsilon\\omega_0\\theta_0^2\n\\quad\\Longrightarrow\\quad \\boldsymbol{\\sigma=\\frac34\\frac{\\varepsilon}{l_0}\\,\\omega_0} \\]\nで，平均化法の $\\dot a$ の係数と一致する．\n内訳：$\\frac14$ は $g/l$ が振動することによる通常のパラメータ励振（マシュー型）の寄与，$\\frac12$ は $\\dot l$ に比例する項（角運動量 $ml^2\\dot\\theta$ を保ったまま $l$ を縮めると $\\dot\\theta$ が増える効果）の寄与である．$\\theta=\\theta_0\\cos\\omega_0t$ では，最下点を通る時刻（$\\omega_0t=\\pi/2$ など：$\\dot\\theta^2$ 最大で張力最大）に $\\dot l=-2\\varepsilon\\omega_0$ で最も速く縮み（立ち上がり），振れの端（$\\dot\\theta=0$：張力最小）で最も速く伸びる（しゃがむ）．張力が大きいときに引き込み，小さいときに戻すので，1 周期で正味に正の仕事をする．\n\n(4) 1 周期 $T=2\\pi/\\omega_0$ で振幅は $e^{\\sigma T}=e^{\\frac32\\pi\\varepsilon/l_0}$ 倍になる．$e^{N\\sigma T}=2$ より\n\\[ \\boldsymbol{N=\\frac{\\ln2}{\\sigma T}=\\frac{2l_0\\ln2}{3\\pi\\varepsilon}} . \\]\n\n【結果と確認】\n・$\\varepsilon\\to0$ で $\\sigma\\to0$，$N\\to\\infty$．次元：$\\sigma$ は $\\omega_0$ と同じ $\\mathrm{s^{-1}}$，$N$ は無次元．\n・数値例：$\\varepsilon/l_0=0.05$（2 m のブランコで 10 cm）なら $N\\approx2.9$ 周期．このとき $\\sigma T\\approx0.24$ で，1 周期の変化が小さいという前提はおおむね満たされる．\n・数値計算（$g=9.8$，$l_0=1$）による確認：線形の方程式のフロケ乗数から求めた成長率は $\\varepsilon=0.01$ で $0.023480\\ \\mathrm{s^{-1}}$（式では $0.023479$），成長するモードは $\\dot\\theta(0)=0$ の $\\cos$ 型．(2) は $l$ を 1 m から 2 m に 400 s かけて伸ばすと振幅が $2^{-3/4}$ 倍になることを確かめた（誤差 0.4%）．\n・成長の限界：振幅が大きくなると振り子の振動数は $\\omega_0(1-\\theta_0^2/16)$ 程度に下がり，$2\\omega_0$ の駆動との共鳴から外れる．振動数のずれ $\\omega_0\\theta_0^2/16$ が成長率 $\\sigma$ と同程度になると成長は止まり，振幅はおよそ $\\sqrt{\\varepsilon/l_0}$ に数倍を掛けた程度で頭打ちになる（$\\varepsilon/l_0=0.02$ の数値計算で約 0.7 rad）．実際のブランコでは漕ぐ人がタイミングを合わせ直してこの限界を越える．\n\n【解釈】$l$ を変える仕事は張力 $\\times$ 引き込み量で，張力は振動とともに 2 倍の振動数で変わる．ゆっくり単調に変えるときは張力の振動成分の寄与が平均で打ち消し，作用変数だけが保たれる（断熱不変量）ので，縮めれば振幅は $l^{-3/4}$ で増えるが，戻せば元に戻る．一方，張力の振動と同じ $2\\omega_0$ で $l$ を変え，張力が大きいときに縮め小さいときに伸ばすと，1 周期ごとに正味の仕事が入り振幅は指数関数的に増える．ブランコの立ち漕ぎはこの位相の合わせ方そのものである．",
+      "status": "ai-draft"
+    },
+    {
+      "id": "AM-05-017",
+      "issuesFound": [
+        {
+          "kind": "gap",
+          "where": "solutions[0] (3)",
+          "detail": "$\\gamma=1+2/f$ を引用するだけで導いていない．$PV=\\frac2fU$ と $dU=-PdV$ から導き，1 粒子の場合の $\\bar fL=2\\cdot\\frac12mv^2$（$f=1$）と結びつけた．また 3 次元で $5/3$ になるには，向きの間でエネルギーが分け合われる（分子どうしの衝突など）ことが必要である点も補った．"
+        },
+        {
+          "kind": "premise_mismatch",
+          "where": "statement (4)",
+          "detail": "「急な場合は押し込む間に衝突は起こらない」は粒子の位置についての条件である．速い壁が掃く右半分に粒子がいれば必ず当たり，速さは壁の速さの 2 倍程度に跳ね上がる．押し込み始めに粒子が左半分にいる場合に限る，と前提で明記した．"
+        },
+        {
+          "kind": "unjustified_approx",
+          "where": "solutions[0] (1)(2)",
+          "detail": "離散的な衝突を連続な $dv/dt$ に置き換える根拠（1 往復の間の $L$ と $v$ の相対変化が $2|u|/v\\ll1$）と，(2) で動く壁の力積 $2m(v-u)$ を $2mv$ とする誤差 $O(u/v)$ が述べられていない．"
+        },
+        {
+          "kind": "answer_leak",
+          "where": "theme/topic",
+          "detail": "theme と topic「壁の衝突から導く1次元気体の断熱指数3」に (3) の答え $\\gamma=3$ が出ている（theme_leak.csv には載っていないが同じ種類の漏れ）．"
+        }
+      ],
+      "reviewerClaimsRejected": [],
+      "answerIssue": null,
+      "themeProposal": "動く壁との弾性衝突：作用変数の断熱不変性と1次元気体の断熱指数",
+      "checks": [
+        "壁の系で速度を反転させて元の系に戻す計算から $v\\to v-2u$",
+        "数値：衝突を 1 回ずつ追う計算（$u/v=-0.002$，$L$ を 1 から 0.5 へ）で $vL$ は $1\\to0.9996$（ずれは $O(u/v)$）",
+        "SymPy 不要の代数：$\\bar f\\propto v^2/L\\propto L^{-3}$；$U=\\frac f2PV$ と $dU=-PdV$ から $PV^{1+2/f}=$ 一定",
+        "(4)：$v\\propto1/L$ で $L\\to L/2$ なら運動エネルギー 4 倍，衝突なしなら 1 倍．答えと一致"
+      ],
+      "solution": "【方針】動く壁との 1 回の衝突を壁と一緒に動く系で考えると，ただの弾性衝突（相対速度の反転）になる．1 回あたりの速さの変化に単位時間あたりの衝突回数を掛けて平均すれば $v$ の微分方程式が得られる．(2) は壁が受ける平均の力と仕事のエネルギー収支から同じ結論を確かめる．(3) は気体の言葉に翻訳し，(4) は「ゆっくり」と「急」で何が違うかを比べる．\n\n【前提】\n・左の壁は静止，右の壁の速度を $u=dL/dt$ とする（$L$ が増える向きを正．押し込むときは $u<0$）．粒子は壁とだけ衝突する．\n・小さいパラメータは $|u|/v$ である．1 往復（時間 $2L/v$）の間に $L$ が変わる割合は $|u|(2L/v)/L=2|u|/v$，速さが変わる割合 $2|u|/v$ も同じ大きさなので，どちらも 1 往復ではほとんど変わらない．このとき衝突ごとの階段状の変化を滑らかな変化に置き換えてよく，誤差は相対的に $O(u/v)$ である．\n・(4) の「急」の場合：押し込みにかかる時間を $\\tau$（$\\tau\\ll2L/v$）とすると，その間に粒子が動く距離は $v\\tau\\ll L$ である．問題文の「押し込む間に衝突は起こらない」は，押し込み始めに粒子が左半分 $x<L/2$（壁の通り道から $v\\tau$ 以上離れたところ）にいることを意味する．粒子が右半分にいると，速さ $U\\approx L/2\\tau\\gg v$ の壁に必ず当たり，速さは $2U-v$ 程度まで跳ね上がる．以下は前者の場合を扱う（粒子の位置が箱の中で一様にばらついていれば，その確率はおよそ $1/2$）．\n\n【導出】\n(1) 壁と一緒に動く系では，壁に向かう粒子の速度は $v-u$ で，弾性衝突で $-(v-u)$ になる．元の系に戻すと速度は $-(v-u)+u=-(v-2u)$，すなわち速さは\n\\[ v\\ \\to\\ v-2u,\\qquad \\Delta v=-2u . \\]\n壁が近づく（$u<0$）と速さは $2|u|$ 増え，遠ざかると減る．右の壁への衝突は往復時間 $2L/v$ に 1 回，すなわち単位時間に $v/2L$ 回起こるので\n\\[ \\frac{dv}{dt}=(-2u)\\cdot\\frac{v}{2L}=-\\frac{uv}{L}=-\\frac{v}{L}\\frac{dL}{dt}\n\\quad\\Longrightarrow\\quad \\frac{1}{vL}\\frac{d(vL)}{dt}=\\frac1v\\frac{dv}{dt}+\\frac1L\\frac{dL}{dt}=0 . \\]\nよって $vL$ は（$|u|\\ll v$ のもとで）一定，断熱不変量である．\n作用変数との関係：壁を止めたときの位相空間 $(q,p)$ の軌道は，$0<q<L$ で $p=+mv$ の行きと $p=-mv$ の帰りからなる長方形である．その面積は\n\\[ J=\\oint p\\,dq=mvL+mvL=2mvL \\]\nで，$vL$ が一定であることは「パラメータ（ここでは $L$）をゆっくり変えると作用変数 $J$ が保たれる」という断熱定理のこの系での具体例になっている．\n\n(2) 壁を止めて考えると，1 回の衝突で壁が受ける力積は $2mv$，回数は単位時間に $v/2L$ なので\n\\[ \\bar f=2mv\\cdot\\frac{v}{2L}=\\frac{mv^2}{L} \\]\n（壁が速さ $u$ で動く補正は相対的に $O(u/v)$）．壁を $dL$ だけ動かすとき粒子が壁にする仕事は $\\bar f\\,dL$ で，粒子の運動エネルギーはその分だけ減る：\n\\[ d\\Bigl(\\frac12mv^2\\Bigr)=mv\\,dv=-\\bar f\\,dL=-\\frac{mv^2}{L}dL\n\\quad\\Longrightarrow\\quad \\frac{dv}{v}=-\\frac{dL}{L}, \\]\n積分して $vL=$ 一定．(1) と同じ結論である．\n\n(3) $v\\propto L^{-1}$ を $\\bar f=mv^2/L$ に入れると $\\bar f\\propto L^{-2}\\cdot L^{-1}=L^{-3}$．よって $\\bar fL^3=$ 一定で\n\\[ \\boldsymbol{\\gamma=3} . \\]\n自由度との関係を導く．粒子の運動エネルギーを $U=\\frac12mv^2$ とすると，(2) より $\\bar fL=mv^2=2U$．一般に，エネルギーが $f$ 個の並進の自由度に等しく分けられた理想気体では，圧力に効くのは壁に垂直な 1 方向の運動だけなので $PV=\\frac2fU$（3 次元単原子なら $PV=Nm\\langle v_x^2\\rangle=\\frac23U$）．断熱変化では $dU=-P\\,dV$ だから\n\\[ \\frac f2\\,(P\\,dV+V\\,dP)=-P\\,dV\\quad\\Longrightarrow\\quad \\frac{dP}{P}=-\\Bigl(1+\\frac2f\\Bigr)\\frac{dV}{V},\\qquad \\gamma=1+\\frac2f . \\]\n1 次元の粒子は $f=1$ で $\\gamma=3$，3 次元単原子気体は $f=3$ で $\\gamma=5/3$ である．\n\n(4) ゆっくり押し込む場合：$vL$ が一定なので $L\\to L/2$ で $v\\to2v$，運動エネルギーは $\\boldsymbol{4}$ 倍．\n急に押し込む場合：前提のとおり粒子は壁に当たらないので速さは変わらず，押し込んだ後は壁が止まるので以後も変わらない．運動エネルギーは $\\boldsymbol{1}$ 倍．\n比は（ゆっくり）：（急）$=4:1$ である．\n\n【結果と確認】\n・$u\\to0$ で $dv/dt\\to0$．$u$ の符号で増減が逆になる（近づく壁で速くなる）．\n・数値で確認：衝突を 1 回ずつ追う計算（$u/v=-0.002$，$L$ を 1 から 0.5 まで）で $vL$ は $1$ から $0.9996$ にしか変わらない（ずれは $O(u/v)$）．\n・(3) の $\\gamma=3$ は (1) の $v\\propto1/L$ と (2) の $\\bar f\\propto v^2/L$ の組み合わせで，$\\gamma=1+2/f$ に $f=1$ を入れたものと一致する．\n・(4) の急な場合，粒子が右半分にいれば逆に運動エネルギーは大きく増える．「急なら変わらない」は粒子の位置しだいの結論である．\n\n【解釈】ゆっくりした変化では，粒子は壁が少し動くたびに何度も往復して壁と仕事をやりとりするので，その結果は作用変数 $J=2mvL$ の保存という形にまとまる．気体として見れば，これは準静的な断熱圧縮で，熱を出し入れせずに体積を変えると温度（運動エネルギー）が上がることに当たる．$\\gamma$ の値は，仕事として入ったエネルギーを何個の自由度で分け合うかで決まる．1 次元ではすべてが壁に垂直な運動に入るので温度の上がり方が大きく $\\gamma=3$，3 次元では分子どうしの衝突で 3 方向に分け合われるので $\\gamma=5/3$ になる（衝突のない 3 次元の粒子を 1 方向だけ押し込むと，その方向の運動だけが $\\gamma=3$ のように振る舞う）．急な変化では粒子が壁に触れないので仕事がなされず，断熱不変量の保存は成り立たない．",
+      "status": "ai-draft"
+    },
+    {
+      "id": "AS-02-288",
+      "issuesFound": [
+        {
+          "kind": "gap",
+          "where": "solutions[0] (1)",
+          "detail": "$1+z=1/a$ の展開と，それを $H_0\\Delta$ について解く級数の反転の手順が省略されている．未定係数で反転を示した．"
+        },
+        {
+          "kind": "unjustified_approx",
+          "where": "solutions[0] (2)",
+          "detail": "$z=0.1$ で 3 次の項を捨てた影響を見積もらずに $q_0\\approx-0.53$ と断定している．厳密な距離の式で比べると，単一流体のモデルでは $q_0=-0.551$，平坦 ΛCDM では $-0.580$ で，打ち切りによる系統誤差は $0.02$–$0.05$ 程度．結果の数値は答えのまま（2 次の式から求める値）とし，誤差の見積もりを加えた．"
+        },
+        {
+          "kind": "gap",
+          "where": "solutions[0] (3)",
+          "detail": "「1% 未満の精度」の根拠が示されていない．$\\partial q_0/\\partial(H_0d_L/c)=-2/z^2=-200$ から，$d_L$（または $H_0$）の 1% の誤差で $q_0$ が 0.22 動くことと，加速（$q_0<0$）と言えるには $d_L$ が 2.5% 以内で正しい必要があることを示した．"
+        },
+        {
+          "kind": "gap",
+          "where": "solutions[0] (3)",
+          "detail": "$q=(1+3w)/2$ をフリードマン方程式から導いていない．"
+        }
+      ],
+      "reviewerClaimsRejected": [],
+      "answerIssue": null,
+      "themeProposal": null,
+      "checks": [
+        "SymPy：$a=1-H_0\\Delta-\\frac12q_0H_0^2\\Delta^2$ から $1+z=1+x+(1+q_0/2)x^2$，反転 $x=z-(1+q_0/2)z^2$，$H_0\\chi/c=z-\\frac{1+q_0}{2}z^2$，$H_0d_L/c=z+\\frac{1-q_0}{2}z^2$ を確認",
+        "数値：$c/H_0=4282.75$ Mpc，$H_0d_L/c=0.107641$，$q_0=-0.528$，$w=-0.685$（答えの $-0.53$，$-0.69$ と一致）",
+        "打ち切り誤差：$E(z)=(1+z)^{3(1+w)/2}$ の厳密な $d_L(0.1)=461$ Mpc を満たす $w=-0.700$，$q_0=-0.551$；平坦 ΛCDM なら $\\Omega_m=0.280$，$q_0=-0.580$",
+        "感度：$\\partial q_0/\\partial y=-2/z^2=-200$，$d_L$ の 1% で $\\Delta q_0=0.215$；$q_0=0$ となるのは $y=0.105$，測定値から 2.5% 小さい場合",
+        "別の AI の判定で意味の通らない 1 文（打ち切り誤差）を指摘され，直した"
+      ],
+      "solution": "【方針】スケール因子 $a(t)$ を現在 $t_0$ のまわりでテイラー展開すると，係数は $H_0$ と $q_0$ で表せる．これを使って赤方偏移 $z$ と経過時間 $\\Delta=t_0-t$ の関係を求め，級数を逆に解いて $\\Delta$ を $z$ で表す．共動距離の積分も $\\Delta$ で展開して代入すれば $d_L$ の $z$ 展開が得られる．(2) は 2 次式を $q_0$ について解き，捨てた 3 次の項と測定誤差がどれだけ効くかを見積もる．\n\n【前提】\n・空間は平坦で，光は $a(t)$ の宇宙をまっすぐ進む．$z\\ll1$ として $z^3$ 以上の項を捨てる（$z=0.1$ での影響は (2) で見積もる）．\n・$a(t_0)=1$，$\\dot a(t_0)=H_0$，$q_0$ の定義から $\\ddot a(t_0)=-q_0H_0^2$．\n・(2) では $c=2.998\\times10^5$ km/s とし，$H_0$ は誤差なく知られているとする．\n・(3) の単一流体の $w$ は時間によらない定数とする．\n\n【導出】\n(1) $x\\equiv H_0\\Delta$ とおく．テイラー展開\n\\[ a(t_0-\\Delta)=1-H_0\\Delta-\\frac12q_0H_0^2\\Delta^2+O(\\Delta^3)=1-\\Bigl(x+\\frac{q_0}{2}x^2\\Bigr)+O(x^3) . \\]\n$\\frac1{1-\\epsilon}=1+\\epsilon+\\epsilon^2+\\cdots$ に $\\epsilon=x+\\frac{q_0}2x^2$（$\\epsilon^2=x^2+O(x^3)$）を入れると\n\\[ 1+z=\\frac1a=1+x+\\Bigl(1+\\frac{q_0}{2}\\Bigr)x^2+O(x^3),\\qquad z=x+\\Bigl(1+\\frac{q_0}{2}\\Bigr)x^2+O(x^3) . \\]\nこれを $x$ について解く．$x=z+bz^2+O(z^3)$ とおいて代入すると $z=z+bz^2+\\bigl(1+\\frac{q_0}2\\bigr)z^2+O(z^3)$ なので $b=-\\bigl(1+\\frac{q_0}2\\bigr)$：\n\\[ H_0\\Delta=z-\\Bigl(1+\\frac{q_0}{2}\\Bigr)z^2+O(z^3) . \\]\n共動距離 $\\chi=c\\int_t^{t_0}\\frac{dt'}{a(t')}$ は，$\\Delta'=t_0-t'$ として $1/a=1+H_0\\Delta'+O(\\Delta'^2)$ を積分し\n\\[ \\chi=c\\Bigl[\\Delta+\\frac12H_0\\Delta^2+O(\\Delta^3)\\Bigr],\\qquad \\frac{H_0\\chi}{c}=x+\\frac12x^2+O(x^3) . \\]\n$x$ の式を代入すると（$x^2=z^2+O(z^3)$）\n\\[ \\frac{H_0\\chi}{c}=z-\\Bigl(1+\\frac{q_0}{2}\\Bigr)z^2+\\frac12z^2=z-\\frac{1+q_0}{2}z^2+O(z^3) . \\]\n最後に $(1+z)$ を掛けて\n\\[ d_L=(1+z)\\chi=\\frac{c}{H_0}\\Bigl[z+\\Bigl(1-\\frac{1+q_0}{2}\\Bigr)z^2\\Bigr]+O(z^3)=\\frac{c}{H_0}\\Bigl[z+\\frac{1-q_0}{2}z^2\\Bigr]+O(z^3) . \\]\n$z^3$ の係数には $a$ の 3 階微分（ジャーク）が入るので，$H_0$ と $q_0$ だけで書けるのは 2 次までである．\n\n(2) $c/H_0=2.998\\times10^5/70\\ \\mathrm{Mpc}=4283$ Mpc．$y\\equiv H_0d_L/c=461/4283=0.10764$．2 次の式を $q_0$ について解くと\n\\[ q_0=1-\\frac{2(y-z)}{z^2}=1-\\frac{2\\times0.00764}{0.01}\\approx\\boldsymbol{-0.53} . \\]\n$q_0<0$，すなわち $\\ddot a>0$ で加速膨張である．\nこの値の信頼性を 2 つの面から見積もる．\n・打ち切り誤差：3 次の項は 2 次の項の $z$ 倍程度なので，$q_0$ には $0.1$ 程度までのずれが入りうる．具体的に，厳密な $d_L$ の式で同じ $d_L=461$ Mpc を再現させると，$w$ 一定の単一流体では $q_0=-0.55$，平坦 ΛCDM（物質＋宇宙定数）では $q_0=-0.58$ になる．したがって 2 次で打ち切った $-0.53$ には $0.02$–$0.05$ 程度の系統誤差があり，その大きさはモデル（ジャーク）による．\n・測定誤差：$\\partial q_0/\\partial y=-2/z^2=-200$ なので，$d_L$ に 1% の誤差（$\\Delta y=0.0011$）があると $q_0$ は約 $0.22$ 動く．$H_0$ の 1% の誤差も同じだけ効く．$q_0=0$ となるのは $y=z+z^2/2=0.105$ で，測定値より 2.5% 小さいだけである．\n\n(3) 平坦な宇宙のフリードマン方程式 $H^2=\\frac{8\\pi G}{3}\\rho$ と加速の式 $\\frac{\\ddot a}{a}=-\\frac{4\\pi G}{3}(\\rho+3P)$ から\n\\[ q=-\\frac{\\ddot a}{aH^2}=\\frac{\\rho+3P}{2\\rho}=\\frac{1+3w}{2},\\qquad w=\\frac{2q_0-1}{3}=\\frac{2\\times(-0.528)-1}{3}\\approx\\boldsymbol{-0.69} . \\]\n（打ち切りをしない単一流体のモデルでは $w=-0.70$ で，上の系統誤差の範囲で一致する．）加速には $w<-1/3$ が必要で，通常の物質（$w=0$）や放射（$w=1/3$）では説明できない．\n2 次の係数が鍵になる理由：1 次の項 $d_L=cz/H_0$ はハッブルの法則そのもので，現在の膨張の速さ $H_0$ しか含まない．$H_0$ が同じなら，減速していても加速していても 1 次の項は同じである．膨張の加速・減速は $a$ の 2 階微分 $\\ddot a$ であり，展開では $z^2$ の項に初めて現れる．$z=0.1$ ではこの項は 1 次の項の $\\frac{1-q_0}2z\\approx8\\%$ にすぎず，$q_0$ を $\\pm0.1$ で決めるには距離と $H_0$ を約 0.5% の精度で知る必要がある．\n\n【結果と確認】\n・$q_0=1$（減速が大きい）なら 2 次の項が消え，$q_0<1$ ほど遠くの天体は暗く（$d_L$ が大きく）見える．加速膨張の宇宙で超新星が予想より暗く見えるのはこのためである．\n・物質だけの平坦な宇宙（$w=0$）では $q_0=1/2$．このとき $d_L=4283\\times(0.1+0.0025)=439$ Mpc で，測定値 461 Mpc より 5% 小さい．\n・次元：$c/H_0$ は長さ，$[\\cdots]$ は無次元．\n・展開の自己整合：$y-z=0.0076$ は $z^2=0.01$ と同じ程度で，3 次の項（$\\sim z^3=0.001$）より 1 桁大きいので 2 次で打ち切った見積もりは意味をもつ．\n\n【解釈】光度距離は「光が出た時刻から今までの膨張の歴史」を積分したもので，$z$ が小さいときはその歴史を現在のまわりの展開で表せる．1 次の係数は現在の膨張率，2 次の係数は膨張率の変化（加速度）を測る．加速膨張の検出は，近くの宇宙でのハッブルの法則からのわずかなずれ（$z=0.1$ で数 %）を測ることであり，距離の測定精度と，より大きい $z$ での 3 次以上の項の扱いが結論を左右する．",
+      "status": "ai-draft"
+    },
+    {
+      "id": "BP-02-044",
+      "issuesFound": [
+        {
+          "kind": "gap",
+          "where": "solutions[0]",
+          "detail": "(2) の解説が無く，(1) も境界条件から $A$ を求める計算と $J$ の定義（全表面の流束）が省かれている．"
+        },
+        {
+          "kind": "premise_mismatch",
+          "where": "statement (2)",
+          "detail": "$\\kappa=NsD/\\pi R^2$ は，孤立した吸収円板が反射面の上で吸収する率 $4Dsc$ を表面全体に平均したもので，受容体どうしが十分離れていて（間隔 $\\gg s$）一様に分布しているという前提がある．問題文にも解説にも書かれていない．前提として明記し，(3) の値で間隔 63 nm $\\gg s=1$ nm であることを確かめた．"
+        },
+        {
+          "kind": "unclear_physics",
+          "where": "solutions[0] (3)",
+          "detail": "「わずかな受容体で十分に吸収できる」理由（受容体 1 個の吸収が面積 $s^2$ でなく半径 $s$ に比例するので必要数は $R/s$，面積比は $s/R$）が説明されていない．拡散抵抗の直列による導き直しとあわせて解説した．"
+        }
+      ],
+      "reviewerClaimsRejected": [],
+      "answerIssue": null,
+      "themeProposal": null,
+      "checks": [
+        "SymPy：境界条件 $Dc_0A/R^2=\\kappa c_0(1-A/R)$ から $A=\\kappa R^2/(D+\\kappa R)$，$J=4\\pi DRc_0\\,\\kappa R/(D+\\kappa R)$",
+        "SymPy：$\\kappa=NsD/\\pi R^2$ を代入して $J=4\\pi DRc_0\\,Ns/(Ns+\\pi R)$；直列抵抗 $1/(4\\pi DR)+1/(4DsN)$ による式と差が 0",
+        "数値：$N=\\pi R/s=3142$，面積比 $\\pi s/4R=7.85\\times10^{-4}\\approx0.08\\%$，受容体の間隔 $2\\sqrt{Rs}=63$ nm"
+      ],
+      "solution": "【方針】定常な拡散では濃度は球対称のラプラス方程式を満たすので，無限遠の条件を満たす一般解 $c=c_0(1-A/r)$ を書き，表面の境界条件で $A$ を決める．吸収率は表面を通る全流束である．(2) では受容体を表面の平均の吸収係数 $\\kappa$ に置き換えることの意味を確かめ，同じ結果を「拡散の抵抗の直列」として導き直して確認する．\n\n【前提】\n・定常状態（$\\partial c/\\partial t=0$）．細胞は静止した半径 $R$ の球，拡散係数 $D$ は一定で，分子は細胞の外では反応しない．$J$ は単位時間に細胞が吸収する分子の数．\n・(1) の境界条件 $Dc'(R)=\\kappa c(R)$ は，表面に向かって流れ込む拡散流束 $Dc'(R)$（濃度は外向きに増えるので $c'>0$）が，表面の濃度に比例する吸収 $\\kappa c(R)$ に等しいという意味である．$\\kappa\\to\\infty$ が完全吸収（$c(R)=0$），$\\kappa=0$ が完全な反射．\n・(2) の $\\kappa$ の式の前提（問題文には書かれていない）：(a) 受容体は半径 $s$ の完全吸収の円板で，それ以外の表面は分子を反射する．(b) 受容体どうしは十分離れていて（間隔 $\\gg s$），1 個のまわりの濃度のくぼみ（大きさ $\\sim s$）が隣に届かない．(c) 受容体は表面に一様に散らばっていて，間隔は $R$ より十分小さい．\n・(b)(c) のもとで，平らな反射面の上の孤立した吸収円板が，まわりの濃度 $c_s$ から分子を吸収する率は $4Dsc_s$ である（静電気の円板のキャパシタンスとの類比で得られる結果で，ここでは引用する）．$N$ 個の分を表面積 $4\\pi R^2$ にならすと，単位面積あたりの吸収は $\\frac{4DsN}{4\\pi R^2}c_s=\\frac{NsD}{\\pi R^2}c_s$ で，$c_s$ を表面のすぐ外の（くぼみを平均した）濃度 $c(R)$ とみなせば $\\kappa=\\frac{NsD}{\\pi R^2}$ に当たる．\n\n【導出】\n(1) 球対称の定常拡散方程式 $\\frac{1}{r^2}\\frac{d}{dr}\\Bigl(r^2\\frac{dc}{dr}\\Bigr)=0$ の解で $c(\\infty)=c_0$ を満たすものは $c=c_0(1-A/r)$．$c'(R)=c_0A/R^2$ なので，境界条件は\n\\[ D\\,\\frac{c_0A}{R^2}=\\kappa c_0\\Bigl(1-\\frac AR\\Bigr)\\quad\\Longrightarrow\\quad A\\,(D+\\kappa R)=\\kappa R^2,\\qquad A=\\frac{\\kappa R^2}{D+\\kappa R} . \\]\n半径 $r$ の球面を内向きに通る分子の数は $4\\pi r^2Dc'(r)=4\\pi Dc_0A$ で $r$ によらない（定常なので途中で分子がたまらない）．これが吸収率で\n\\[ J=4\\pi Dc_0A=\\boldsymbol{4\\pi DRc_0\\,\\frac{\\kappa R}{D+\\kappa R}} . \\]\n\n(2) $\\kappa R=\\dfrac{NsD}{\\pi R}$ を代入し，分子と分母を $D$ で割ると\n\\[ \\frac{\\kappa R}{D+\\kappa R}=\\frac{Ns/\\pi R}{1+Ns/\\pi R}=\\frac{Ns}{Ns+\\pi R},\\qquad J=4\\pi DRc_0\\,\\frac{Ns}{Ns+\\pi R} . \\]\n別の見方で確かめる．拡散では「流れ＝濃度差／抵抗」と書ける．無限遠から細胞の表面まで運ぶ抵抗は，(1) で $\\kappa\\to\\infty$ とした $J=4\\pi DRc_0$ から $\\mathcal R_{\\rm cell}=1/(4\\pi DR)$．表面から受容体に取り込む抵抗は，1 個あたり $1/(4Ds)$ の $N$ 個の並列で $\\mathcal R_{\\rm rec}=1/(4DsN)$．分子は両方を順に通るので直列で\n\\[ J=\\frac{c_0}{\\mathcal R_{\\rm cell}+\\mathcal R_{\\rm rec}}=\\frac{c_0}{\\frac{1}{4\\pi DR}+\\frac{1}{4DsN}}=4\\pi DRc_0\\,\\frac{Ns}{Ns+\\pi R} \\]\nとなり，同じ式が得られる．\n\n(3) 完全吸収の半分になるのは 2 つの抵抗が等しいとき，すなわち $Ns=\\pi R$：\n\\[ N=\\frac{\\pi R}{s}=\\frac{\\pi\\times10^{-6}}{10^{-9}}\\approx3.1\\times10^3\\approx\\boldsymbol{3100} . \\]\n受容体が覆う面積の割合は\n\\[ \\frac{N\\pi s^2}{4\\pi R^2}=\\frac{Ns^2}{4R^2}=\\frac{\\pi s}{4R}=7.9\\times10^{-4}\\approx\\boldsymbol{0.08\\%} . \\]\n前提の確認：1 個あたりの表面積は $4\\pi R^2/N=4Rs$，受容体の間隔はおよそ $2\\sqrt{Rs}=63$ nm で，$s=1$ nm より十分大きく $R=1\\ \\mu$m より十分小さい．(b)(c) はよく満たされ，受容体の干渉による補正は数 % 以下と見込まれる．\n\n【結果と確認】\n・$\\kappa\\to\\infty$（$N\\to\\infty$）で $J\\to4\\pi DRc_0$（スモルコフスキーの拡散律速の吸収率）．\n・$\\kappa\\to0$ で $J\\simeq4\\pi R^2\\kappa c_0$：表面の濃度はほぼ $c_0$ のままで，吸収の速さ（反応）が律速になる．\n・次元：$\\kappa$ は $D/R$ と同じ $\\mathrm{m/s}$．$Ns/\\pi R$ は無次元．\n・$N$ を増やすと $J$ は単調に増え，$Ns\\gg\\pi R$ で飽和する．半分から 9 割にするには $N$ を 9 倍（約 28000 個，面積の 0.7%）にすればよい．\n\n【解釈】受容体 1 個が分子を捕まえる率は面積 $s^2$ ではなく半径 $s$ に比例する．細胞の表面に近づいた分子は，すぐには遠くへ逃げずに表面のそばを拡散しながら何度も表面に戻ってくるので，小さな的でも表面全体をくまなく探される．このため必要な受容体の数は $R/s$ に比例し，覆う面積の割合は $s/R$ に比例して小さくなる．細胞は表面の 0.1% 足らずを 1 種類の受容体に割くだけで拡散律速に近い吸収ができ，残りの表面を多くの種類の受容体に使える（バーグとパーセルの議論）．",
+      "status": "ai-draft"
+    }
+  ]
+}

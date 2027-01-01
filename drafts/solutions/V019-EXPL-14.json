@@ -1,0 +1,146 @@
+{
+ "schema": "spinoza.solutionDrafts/1",
+ "group": "V019-EXPL-14",
+ "note": "AI の下書き。content には未適用。人の確認の後に反映",
+ "drafted": "2026-12-30",
+ "items": [
+  {
+   "id": "SM-02-127",
+   "status": "ai-draft",
+   "issuesFound": [
+    {
+     "kind": "gap",
+     "where": "solutions[main] (1)",
+     "detail": "$p(z)\\propto(h-z)^{-1/2}$ とだけ書き，上昇と下降の 2 回分の滞在時間を足すこと，周期 $T$ で割って規格化すること（撮影時刻が 1 周期で一様という前提）を明示していなかった．周期 $T=2\\sqrt{2h/g}$ から直接 $p(z)$ を作り，規格化と一致することを示した．"
+    },
+    {
+     "kind": "gap",
+     "where": "solutions[main] (1)",
+     "detail": "設問の「最も見つかりやすい高さ」に明示的に答えていなかった（発散するとだけ述べていた）．"
+    },
+    {
+     "kind": "gap",
+     "where": "solutions[main] (3)",
+     "detail": "$n=1$ と床ではね返る運動の対応（鏡像）が括弧書きの一言だけだった．$x\\ge0$ の半分に限ってよい理由（対称性）と $x_0$ や比例係数が比で消えることも補った．"
+    },
+    {
+     "kind": "missing_check",
+     "where": "solutions[main] 全体",
+     "detail": "次元・規格化・数値・$n\\to0,\\infty$ の極限の確認がなかった．"
+    }
+   ],
+   "reviewerClaimsRejected": [],
+   "answerIssue": null,
+   "themeProposal": null,
+   "checks": [
+    "SymPy：$\\int_0^hp\\,dz=1$，$\\int_0^hz\\,p\\,dz=\\frac23h$",
+    "数値：$g=9.8,h=1$ で $z(t)$ を 1 周期で 2,000,000 点平均すると $\\langle z\\rangle/h=0.6666667$",
+    "mpmath：(3) の比を数値積分，$n=1,2,3,0.5$ で $0.666667,0.5,0.4,0.8$（$2/(n+2)$ に一致）",
+    "公式の答え (1)(2)(3) はすべて一致"
+   ],
+   "solution": "【方針】ランダムな時刻に撮影するので，高さ $z$ に見つかる確率は，1 周期のうち $z$ 付近に滞在する時間の割合に等しい．滞在時間は $dz/|v|$ なので，速さ $|v(z)|$ が分かれば $p(z)$ が決まる．(2) はこの密度で平均をとり，(3) は同じ考えを一般のべきポテンシャルに広げる．\n\n【前提】\n・弾性衝突なので力学的エネルギー $E=mgh$ は保存し，運動は周期 $T=2\\sqrt{2h/g}$ の周期運動（上昇と下降の繰り返し）．\n・撮影時刻は 1 周期の中で一様に分布するとみなす（時間平均＝撮影の平均）．\n・床での衝突は瞬間的で，滞在時間に寄与しない．\n\n【導出】\n(1) 高さ $z$ での速さは $|v|=\\sqrt{2g(h-z)}$．1 周期の中で高さ $[z,z+dz]$ を通るのは上昇時と下降時の 2 回で，速さは同じなので滞在時間は $2\\,dz/|v|$．周期で割ると\n\\[p(z)\\,dz=\\frac{2\\,dz}{T\\,|v|}=\\frac{2}{2\\sqrt{2h/g}}\\cdot\\frac{dz}{\\sqrt{2g(h-z)}}=\\frac{dz}{2\\sqrt h\\sqrt{h-z}}.\\]\nよって $\\boldsymbol{p(z)=\\dfrac{1}{2\\sqrt h\\sqrt{h-z}}}$．これは $\\int_0^h(h-z)^{-1/2}dz=2\\sqrt h$ により規格化されており，周期の式から作った $p$ と規格化から決めた $p$ が一致することも確かめられる．$z\\to h$ で速さが $0$ になるので密度は発散し（積分は有限），最高点 $z=h$ 付近で最も見つかりやすい．\n\n(2) $w=h-z$ とおくと\n\\[\\langle z\\rangle=\\frac{1}{2\\sqrt h}\\int_0^h\\frac{h-w}{\\sqrt w}\\,dw=\\frac{1}{2\\sqrt h}\\left(2h^{3/2}-\\frac23h^{3/2}\\right)=\\boldsymbol{\\frac23h}.\\]\n$\\langle V\\rangle=mg\\langle z\\rangle=\\frac23mgh=\\frac23E$，エネルギー保存 $K+V=E$ を時間平均して $\\langle K\\rangle=E-\\langle V\\rangle=\\frac13E$．よって $\\boldsymbol{\\langle V\\rangle:\\langle K\\rangle=2:1}$．\n\n(3) 運動は $x=0$ について対称なので $x\\ge0$ の半分だけ考えればよい．転回点を $x_0=(E/c)^{1/n}$，$t=x/x_0$ とおくと $|v|=\\sqrt{2(E-V)/m}\\propto\\sqrt{1-t^n}$．$p\\propto1/|v|$ で平均をとると（比例係数と $x_0$ は分子・分母で消える）\n\\[\\frac{\\langle V\\rangle}{E}=\\frac{\\int_0^1t^n(1-t^n)^{-1/2}dt}{\\int_0^1(1-t^n)^{-1/2}dt}.\\]\n$y=t^n$ と置換すると $\\int_0^1t^a(1-t^n)^{-1/2}dt=\\frac1nB\\!\\left(\\frac{a+1}{n},\\frac12\\right)$ だから，$\\Gamma(s+1)=s\\Gamma(s)$ を使って\n\\[\\frac{\\langle V\\rangle}{E}=\\frac{B(1+\\frac1n,\\frac12)}{B(\\frac1n,\\frac12)}=\\frac{\\Gamma(1+\\frac1n)\\,\\Gamma(\\frac12+\\frac1n)}{\\Gamma(\\frac1n)\\,\\Gamma(\\frac32+\\frac1n)}=\\frac{1/n}{1/2+1/n}=\\boldsymbol{\\frac{2}{n+2}}.\\]\n・$n=1$：床ではね返る運動は，$z<0$ 側を鏡に映して $V=mg|z|$ の V 字ポテンシャル中の往復運動とみなせる（床での速度の反転は，鏡像側へ通り抜ける運動と同じ $|z|$ の時間変化を与える）．$2/3$ となり (2) と一致．\n・$n=2$（調和振動子）：$1/2$，すなわち $\\langle V\\rangle=\\langle K\\rangle$．\n\n【確認】\n・次元：$p(z)$ は $1/$長さ，$\\langle z\\rangle$ は長さ．\n・規格化：$\\int_0^hp\\,dz=1$（SymPy でも確認）．\n・数値：$g=9.8$，$h=1$ として $z(t)=\\sqrt{2gh}\\,t-\\frac12gt^2$ を 1 周期にわたり等間隔の時刻で平均すると $\\langle z\\rangle/h=0.66667$．\n・(3) の比を数値積分すると $n=0.5,1,2,3$ で $0.8,0.6667,0.5,0.4$ となり，$2/(n+2)$ に一致．\n・極限：$n\\to\\infty$（箱型の井戸）で $\\langle V\\rangle/E\\to0$（粒子はほぼ常に底で自由運動），$n\\to0$ で $\\to1$．\n\n【解釈】\n・粒子は遅いところに長くとどまる．投げ上げでは最高点付近で遅いので，「上の方で見つかりやすい」．\n・(3) の結果は時間平均に対するビリアル定理 $2\\langle K\\rangle=\\langle xV'(x)\\rangle=n\\langle V\\rangle$ と同じ内容で，これと $\\langle K\\rangle+\\langle V\\rangle=E$ を連立しても $\\langle V\\rangle/E=2/(n+2)$ が出る．ポテンシャルの壁が急なほど（$n$ が大きいほど）運動エネルギーの割合が大きい．"
+  },
+  {
+   "id": "SM-02-251",
+   "status": "ai-draft",
+   "issuesFound": [
+    {
+     "kind": "unclear_physics",
+     "where": "solutions[main] (2)(3)",
+     "detail": "割合が $0$ から $1$ へ跳ぶと述べるだけで，結合 1 個あたりのエネルギー $\\varepsilon$ とエントロピー $k_B\\ln G$ の競合（$f=\\varepsilon-k_BT\\ln G$ の符号）や，転移が潜熱をもつ 1 次転移であることを説明していなかった．"
+    },
+    {
+     "kind": "gap",
+     "where": "solutions[main] (3)",
+     "detail": "「$N|\\ln x|\\lesssim1$ の範囲でぼやける」の根拠がなかった．$\\langle n\\rangle/N$ が $y=N\\ln x$ だけの関数 $\\frac1{1-e^{-y}}-\\frac1y$ に近づくことを示し，数係数は定義によることを明記した．"
+    },
+    {
+     "kind": "gap",
+     "where": "solutions[main] (1)",
+     "detail": "$x=1$ で $Z=N+1$ となることを補った．"
+    },
+    {
+     "kind": "missing_check",
+     "where": "solutions[main] 全体",
+     "detail": "$N=1$，$G=1$ の極限，数値の直接和，次元の確認がなかった．"
+    }
+   ],
+   "reviewerClaimsRejected": [],
+   "answerIssue": null,
+   "themeProposal": null,
+   "checks": [
+    "数値：$N=200$ の直接和で $x=0.5,1,1.5$ に対し $\\langle n\\rangle=1.0000,100.0,198.0$（式 $1,100,198$）",
+    "SymPy：$\\frac1{1-e^{-y}}-\\frac1y=\\frac12+\\frac{y}{12}+O(y^3)$",
+    "mpmath：割合 $0.1$ と $0.9$ を与える $y$ は $\\mp9.995$（幅 $\\delta(N\\ln x)\\approx20$）",
+    "公式の答え (1)(2)(3) はすべて一致（(3) はオーダーの見積り）"
+   ],
+   "solution": "【方針】「第 $j$ 結合は手前がすべて開いているときだけ開ける」という制約から，許される状態は「最初の $n$ 個が開，残りが閉」（$n=0,1,\\dots,N$）だけになる．各 $n$ のボルツマン因子と縮退度を足せば $Z$ は等比級数になる．(2) は $N\\to\\infty$ で $x$ と $1$ の大小により級数の振る舞いが変わること，(3) は有限 $N$ で $x^N$ が $1$ 程度になる範囲を転移の幅とみなすことで見積もる．\n\n【前提】\n・開いた結合 1 個はエネルギー $\\varepsilon$，縮退度 $G$．$n$ 個開いた状態は $G^n$ 通りあり，エネルギーは $n\\varepsilon$．\n・$x\\equiv Ge^{-\\varepsilon/k_BT}$ は「結合 1 個を余分に開くときのボルツマン重み×縮退度」で，自由エネルギーで書くと $x=e^{-f/k_BT}$，$f=\\varepsilon-k_BT\\ln G$．\n・$\\langle n\\rangle=x\\,\\partial\\ln Z/\\partial x$（$Z=\\sum_n x^n$ を微分すると $\\sum_n nx^n$ が出る）．\n\n【導出】\n(1) \n\\[Z=\\sum_{n=0}^{N}G^ne^{-n\\varepsilon/k_BT}=\\sum_{n=0}^{N}x^n=\\boldsymbol{\\frac{1-x^{N+1}}{1-x}}\\qquad(x\\ne1;\\ x=1\\text{ では }Z=N+1).\\]\n\n(2) \n\\[\\langle n\\rangle=x\\frac{\\partial\\ln Z}{\\partial x}=\\frac{x}{1-x}-\\frac{(N+1)x^{N+1}}{1-x^{N+1}}.\\]\n・$x<1$：$N\\to\\infty$ で $(N+1)x^{N+1}\\to0$ なので $\\boldsymbol{\\langle n\\rangle=\\dfrac{x}{1-x}}$．$N$ によらない有限値で，ジッパーはほとんど閉じている．\n・$x=1$：すべての $n$ が等しい重みをもつので $\\langle n\\rangle=\\frac{1}{N+1}\\sum_{n=0}^Nn=\\boldsymbol{\\dfrac N2}$．\n・$x>1$：閉じた結合の数 $m=N-n$ を使うと重みは $x^n=x^N(1/x)^m$ で，$1/x<1$ の等比分布になる．$N\\to\\infty$ で $\\langle m\\rangle\\to\\frac{1/x}{1-1/x}=\\frac{1}{x-1}$，よって $\\boldsymbol{\\langle n\\rangle\\simeq N-\\dfrac{1}{x-1}}$（ほぼ全開）．\n開いた割合 $\\langle n\\rangle/N$ は $N\\to\\infty$ で $x<1$ では $0$，$x>1$ では $1$ となり，$x=1$ で不連続に跳ぶ．\n\n(3) 転移点は $x=1$：$Ge^{-\\varepsilon/k_BT_c}=1$ より $\\boldsymbol{T_c=\\dfrac{\\varepsilon}{k_B\\ln G}}$．\n有限 $N$ では，$\\langle n\\rangle/N$ は $y\\equiv N\\ln x$ の関数として\n\\[\\frac{\\langle n\\rangle}{N}\\simeq\\frac{1}{1-e^{-y}}-\\frac1y=\\frac12+\\frac{y}{12}+\\cdots\\]\nに近づき（$N\\gg1$ で $\\ln x$ が小さい範囲），割合が $0$ から $1$ へ移るのは $|y|=N|\\ln x|$ が $1$ の程度（定数倍を含めて $\\lesssim10$）の範囲である．$\\ln x=\\ln G-\\frac{\\varepsilon}{k_BT}$ より $\\frac{d\\ln x}{dT}=\\frac{\\varepsilon}{k_BT^2}$，$T_c$ では $\\frac{\\ln G}{T_c}$．よって $N|\\ln x|\\sim1$ となる温度幅は\n\\[\\boldsymbol{\\delta T\\sim\\frac{T_c}{N\\ln G}}.\\]\n\n【確認】\n・極限：$N=1$ で $Z=1+x$（1 個の結合の 2 状態）．$G=1$ では $T_c=\\infty$ となり，有限温度で転移は起こらない（開く得が無い）．\n・数値：$N=200$ で直接和をとると $x=0.5$ で $\\langle n\\rangle=1.000$（式 $1$），$x=1$ で $100$（式 $N/2$），$x=1.5$ で $198.0$（式 $N-2$）．\n・$f(y)=\\frac1{1-e^{-y}}-\\frac1y$ の展開は $\\frac12+\\frac{y}{12}+O(y^3)$．割合が $0.1$ から $0.9$ に変わるのは $y\\approx-10$ から $+10$ で，幅は $\\delta(\\ln x)\\approx20/N$，$\\delta T\\approx20\\,T_c/(N\\ln G)$．数係数は幅の定義によるが，$N$ 依存は $1/N$．\n・次元：$\\varepsilon/k_B$ は温度，$\\ln G$ は無次元．\n\n【解釈】\n・エネルギーとエントロピーの競合：結合を 1 個開くとエネルギーは $\\varepsilon$ 上がるが，エントロピーは $k_B\\ln G$ 増える．1 個あたりの自由エネルギー変化 $f=\\varepsilon-k_BT\\ln G$ が正（$T<T_c$）なら閉じた方が得，負（$T>T_c$）なら開いた方が得で，その符号が $T_c$ で変わる．\n・ジッパーの状態は $n$ という 1 つの変数で決まり，自由エネルギーは $nf$ と $n$ に比例するので，$f$ の符号が変わると最適な $n$ が $0$ から $N$ へ一気に移る．$N\\to\\infty$ では開いた割合（秩序変数）とエネルギー $\\langle n\\rangle\\varepsilon/N$ が不連続に変わるので，潜熱 $\\varepsilon$（1 結合あたり）をもつ 1 次転移である．\n・1 次元系の短距離相互作用では相転移は起こらないが，ここでは「手前がすべて開いている」という系全体にわたる制約のため鋭い転移が生じる．有限 $N$ ではその鋭さが $1/N$ でぼやける．"
+  },
+  {
+   "id": "SR-01-027",
+   "status": "ai-draft",
+   "issuesFound": [
+    {
+     "kind": "gap",
+     "where": "solutions[main] (1)",
+     "detail": "「$dx/dt$，$dy/dt$ を計算すれば与式を得る」として，$dt'$ で割って $\\gamma$ が約分される最後の割り算を省いていた．"
+    },
+    {
+     "kind": "gap",
+     "where": "solutions[main] 前提",
+     "detail": "使ったローレンツ変換が S$'$→S の向き（S$'$ が $+x$ に速さ $v$）であることを明示していなかった．"
+    },
+    {
+     "kind": "missing_check",
+     "where": "solutions[main] 全体",
+     "detail": "非相対論の極限，$|\\boldsymbol u|<c$ となること（$c^2-|\\boldsymbol u|^2=(c^2-v^2)(c^2-u^2)/c^2$），数値例の確認がなかった．"
+    }
+   ],
+   "reviewerClaimsRejected": [],
+   "answerIssue": null,
+   "themeProposal": null,
+   "checks": [
+    "数値（$c=1$）：$u=0.6,v=0.8$ で $|\\boldsymbol u|=0.877268$（直接 $\\sqrt{u_x^2+u_y^2}$ と式が一致），$\\tan\\alpha=0.45=u/(\\gamma v)$",
+    "数値：$u=1,v=0.8$ で $|\\boldsymbol u|=1.000000$，$\\tan\\alpha=0.75=\\sqrt{1-v^2}/v$",
+    "手計算：$c^2-|\\boldsymbol u|^2=(c^2-v^2)(c^2-u^2)/c^2$ を展開して確認",
+    "公式の答え (1)〜(4) はすべて一致"
+   ],
+   "solution": "【方針】速度は座標の微分の比 $u_x=dx/dt$，$u_y=dy/dt$ なので，ローレンツ変換を微分して $dx,dy,dt$ を $dx',dy',dt'$ で表し，割り算すればよい．(2)〜(4) は $u_x'=0$，$u_y'=u$ を代入するだけである．\n\n【前提】\n・S$'$ は S に対して $x$ 方向に速さ $v$ で動き，$t=t'=0$ で原点が一致する．S$'$ から S への変換は $x=\\gamma(x'+vt')$，$y=y'$，$t=\\gamma(t'+vx'/c^2)$．\n・S$'$ での速度は $u_x'=dx'/dt'$，$u_y'=dy'/dt'$．投げた直後だけを考え，重力は無視するので速度は一定．\n・$0\\le u<c$（ボール），$u=c$（光），$0<v<c$．\n\n【導出】\n(1) 変換を微分すると\n\\[dx=\\gamma(dx'+v\\,dt'),\\qquad dy=dy',\\qquad dt=\\gamma\\left(dt'+\\frac{v}{c^2}dx'\\right).\\]\n各式を $dt'$ で割ると $dx=\\gamma(u_x'+v)\\,dt'$，$dy=u_y'\\,dt'$，$dt=\\gamma(1+vu_x'/c^2)\\,dt'$．よって\n\\[u_x=\\frac{dx}{dt}=\\frac{\\gamma(u_x'+v)}{\\gamma(1+vu_x'/c^2)}=\\frac{u_x'+v}{1+vu_x'/c^2},\\qquad u_y=\\frac{dy}{dt}=\\frac{u_y'}{\\gamma(1+vu_x'/c^2)}.\\]\n$y$ 方向の長さは変わらない（$dy=dy'$）が，$dt$ が $dt'$ と異なるので，横方向の速度も変わる．\n\n(2) $u_x'=0$，$u_y'=u$ を代入すると分母は $1$ と $\\gamma$ になり\n\\[u_x=\\boldsymbol v,\\qquad u_y=\\boldsymbol{\\frac u\\gamma},\\qquad |\\boldsymbol u|=\\sqrt{v^2+\\frac{u^2}{\\gamma^2}}=\\boldsymbol{\\sqrt{v^2+u^2\\left(1-\\frac{v^2}{c^2}\\right)}}.\\]\n\n(3) $\\tan\\alpha=\\dfrac{u_y}{u_x}=\\boldsymbol{\\dfrac{u}{\\gamma v}}$．\n\n(4) $u=c$ とおくと $|\\boldsymbol u|^2=v^2+c^2-v^2=c^2$ で，地上でも光の速さは $c$．\n\\[\\tan\\alpha=\\frac{c}{\\gamma v}=\\frac{c\\sqrt{1-v^2/c^2}}{v}=\\boldsymbol{\\frac{\\sqrt{c^2-v^2}}{v}}.\\]\n\n【確認】\n・非相対論の極限 $v,u\\ll c$：$\\gamma\\to1$ で $u_y\\to u$，$|\\boldsymbol u|\\to\\sqrt{v^2+u^2}$，$\\tan\\alpha\\to u/v$ となり，ガリレイの速度の合成に戻る．\n・光速を超えない：$c^2-|\\boldsymbol u|^2=c^2-v^2-u^2+\\frac{u^2v^2}{c^2}=\\frac{(c^2-v^2)(c^2-u^2)}{c^2}\\ge0$ で，$u<c$ なら $|\\boldsymbol u|<c$，$u=c$ なら等号（(4) と整合）．\n・数値（$c=1$）：$u=0.6$，$v=0.8$ で $\\gamma=5/3$，$u_y=0.36$，$|\\boldsymbol u|=0.8773$（$<1$），$\\tan\\alpha=0.45$（ガリレイなら $0.75$）．$u=1$，$v=0.8$ では $|\\boldsymbol u|=1$，$\\tan\\alpha=0.75=\\sqrt{1-0.64}/0.8$．\n・次元：$\\tan\\alpha$ は速さの比で無次元．\n\n【解釈】\n・横方向の距離は同じでも，地上から見ると列車内の時計は $1/\\gamma$ 倍に遅れて進むので，鉛直方向の速さが $u/\\gamma$ に減る．そのため地上での向きはニュートン力学の $u/v$ より寝る．\n・(4) は光時計そのものである．列車内で鉛直に往復する光は，地上では斜めに速さ $c$ で進み，鉛直成分は $c/\\gamma$．同じ高さを往復するのに $\\gamma$ 倍の時間がかかることが，時間の遅れの導出になっている．"
+  },
+  {
+   "id": "WV-06-004",
+   "status": "ai-draft",
+   "issuesFound": [
+    {
+     "kind": "gap",
+     "where": "solutions[main] (1)",
+     "detail": "$r_p=0$ の候補のうち分子 $\\tan(\\theta_i-\\theta_t)=0$（$\\theta_i=\\theta_t$）を除く理由が書かれていなかった．$n>1$ では $\\theta_i>0$ で $\\theta_t<\\theta_i$ となり，$\\theta_i=0$ でも $r_p\\to(n-1)/(n+1)\\ne0$ であることを示した．"
+    },
+    {
+     "kind": "unclear_physics",
+     "where": "solutions[main] (1)",
+     "detail": "双極子放射による説明が 1 行の断定だった．双極子が軸方向に放射しないこと，p 偏光での振動方向が $\\theta_i+\\theta_t=90^\\circ$ でちょうど反射方向を向くこと，s 偏光では起こらないことを【解釈】で説明した．"
+    },
+    {
+     "kind": "gap",
+     "where": "solutions[main] (3)",
+     "detail": "$r_p$ も同じ大きさになることを結果だけ述べていた．小角の極限を示し，垂直入射で s と p の区別が無いことと符号は向きの取り方によることを補った．"
+    },
+    {
+     "kind": "missing_check",
+     "where": "solutions[main] 全体",
+     "detail": "$n=1.5$ の数値，$n\\to1$ と $n\\to\\infty$ の極限の確認がなかった．"
+    }
+   ],
+   "reviewerClaimsRejected": [],
+   "answerIssue": null,
+   "themeProposal": null,
+   "checks": [
+    "数値（$n=1.5$）：$\\theta_B=56.30993^\\circ$，$\\theta_i+\\theta_t=90.000^\\circ$，フレネルの式で $r_p=2.55\\times10^{-17}$，$R_s=0.147929=(1.25/3.25)^2$，$R_s/2=0.073964$",
+    "数値：$\\theta_i=10^{-6}$ で $r_s=-0.2000$，$r_p=0.2000$，$R=0.04=((n-1)/(n+1))^2$",
+    "公式の答え (1)〜(4) はすべて一致"
+   ],
+   "solution": "【方針】$r_p$ は $\\tan$ の比なので，$0$ になるのは分子が $0$ か分母が発散するときである．物理的に意味のある方を選び，スネルの法則と組み合わせて $\\theta_B$ を出す．(3) は小角近似，(4) は $\\theta_i+\\theta_t=90^\\circ$ の関係を $R_s$ に入れる．\n\n【前提】\n・ガラスは $n>1$（$n=1$ なら境界は無く反射も無い）．スネルの法則 $\\sin\\theta_i=n\\sin\\theta_t$ より $0<\\theta_i<90^\\circ$ では $\\theta_t<\\theta_i$．\n・角度は $0\\le\\theta_t<\\theta_i<90^\\circ$ の範囲なので $0<\\theta_i+\\theta_t<180^\\circ$．\n・強度反射率 $R=r^2$（同じ媒質（空気）側に戻る光なので，振幅比の 2 乗がそのままエネルギーの比）．自然光は s と p を等しい強度で含み，両者は互いに干渉しない．\n\n【導出】\n(1) $r_p=0$ となる候補は (i) 分子 $\\tan(\\theta_i-\\theta_t)=0$ と (ii) 分母 $\\tan(\\theta_i+\\theta_t)\\to\\infty$．(i) は $\\theta_i=\\theta_t$ を要するが，$n>1$ では $\\theta_i>0$ で常に $\\theta_t<\\theta_i$ なので，$\\theta_i=0$ 以外に解がない．しかも $\\theta_i\\to0$ では分母も $0$ になり $r_p\\to\\frac{n-1}{n+1}\\ne0$（(3) 参照）である．よって (ii)：$0<\\theta_i+\\theta_t<180^\\circ$ の範囲で $\\theta_i+\\theta_t=90^\\circ$．このとき $\\sin\\theta_t=\\sin(90^\\circ-\\theta_i)=\\cos\\theta_i$ なので，スネルの法則は $\\sin\\theta_i=n\\cos\\theta_i$，すなわち\n\\[\\boldsymbol{\\tan\\theta_B=n}.\\]\n\n(2) $0<\\theta_B<90^\\circ$ なので $\\boldsymbol{\\theta_B=\\arctan n}$．$\\theta_t=90^\\circ-\\theta_B$ より $\\tan\\theta_t=\\cot\\theta_B=1/n$，すなわち $\\boldsymbol{\\theta_t=\\arctan(1/n)}$．\n\n(3) $\\theta_i\\to0$ では $\\sin x\\simeq x$，$\\tan x\\simeq x$，$\\theta_i\\simeq n\\theta_t$ なので\n\\[r_s\\to-\\frac{\\theta_i-\\theta_t}{\\theta_i+\\theta_t}=-\\frac{n-1}{n+1},\\qquad r_p\\to\\frac{n-1}{n+1}.\\]\n大きさは同じ（垂直入射では入射面が決まらず s と p の区別が無いので当然である．符号の違いは $r_p$ の向きの取り方による）．よって\n\\[\\boldsymbol{R=\\left(\\frac{n-1}{n+1}\\right)^2}.\\]\n\n(4) ブリュースター角では $R_p=0$．$\\theta_t=90^\\circ-\\theta_i$ より $\\sin(\\theta_i+\\theta_t)=1$，\n\\[\\sin(\\theta_i-\\theta_t)=\\sin(2\\theta_i-90^\\circ)=-\\cos2\\theta_i=\\frac{\\tan^2\\theta_i-1}{\\tan^2\\theta_i+1}=\\frac{n^2-1}{n^2+1}\\]\n（$\\cos2\\theta=\\frac{1-\\tan^2\\theta}{1+\\tan^2\\theta}$ と $\\tan\\theta_i=n$ を使った）．よって $R_s=\\left(\\frac{n^2-1}{n^2+1}\\right)^2$．入射光の強度 $I_0$ のうち s 成分は $I_0/2$ なので\n\\[\\frac{I_r}{I_0}=\\frac12R_s+\\frac12R_p=\\boldsymbol{\\frac12\\left(\\frac{n^2-1}{n^2+1}\\right)^2}.\\]\n\n【確認】\n・数値（$n=1.5$）：$\\theta_B=56.31^\\circ$，$\\theta_t=33.69^\\circ$．フレネルの式に直接代入すると $r_p=2.6\\times10^{-17}$（$0$），$R_s=0.14793$ で $\\left(\\frac{1.25}{3.25}\\right)^2=0.14793$ と一致．反射光は入射光の $7.4\\,\\%$．垂直入射では $r_s=-0.2$，$r_p=0.2$，$R=0.04$．\n・極限：$n\\to1$ で (3)(4) とも $0$（境界が無い），$\\theta_B\\to45^\\circ$．$n\\to\\infty$（完全反射体）で (3) は $1$，(4) は $\\frac12$（s 成分は全反射，p 成分は $0$）．\n・(4) $\\le$ $\\frac12$ で，次元はすべて無次元．\n\n【解釈】\n・反射光は，屈折光の電場によってガラス表面付近で強制振動させられた電子（双極子）が出す光である．双極子は振動方向（双極子軸）に沿った向きには電磁波を出さない（放射強度 $\\propto\\sin^2\\Theta$，$\\Theta$ は軸からの角）．\n・p 偏光では屈折光中の電場が入射面内で屈折光の進行方向に垂直に振動する．$\\theta_i+\\theta_t=90^\\circ$ のとき反射方向と屈折方向は直交するので，この振動方向がちょうど反射方向を向き，双極子は反射方向へ光を出せない．これが $r_p=0$ の理由である．s 偏光の振動は入射面に垂直で常に反射方向と直交するので，このような消失は起こらない．\n・そのためブリュースター角で反射した光は完全な s 偏光になる．偏光サングラスが水面やガラスからの反射（主に s 偏光，偏光は水平）を抑えるのはこの性質による．"
+  }
+ ]
+}

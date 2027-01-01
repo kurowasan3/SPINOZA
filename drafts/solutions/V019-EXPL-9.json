@@ -1,0 +1,203 @@
+{
+  "schema": "spinoza.solutionDrafts/1",
+  "group": "V019-EXPL-9",
+  "note": "AI の下書き。content には未適用。人の確認の後に反映",
+  "drafted": "2026-12-27",
+  "items": [
+    {
+      "id": "EM-02-015",
+      "status": "ai-draft",
+      "issuesFound": [
+        {
+          "kind": "gap",
+          "where": "solutions[0] (2)",
+          "detail": "「役割を入れ替えれば」だけで，(2) で使う状態 II（A 接地，B の電位 $V_0$）とその電位 $V^{\\rm II}(x)=V_0x/d$ を書いていなかった．明示して相反定理の各項を書いた．"
+        },
+        {
+          "kind": "gap",
+          "where": "solutions[0] (1)",
+          "detail": "相反定理の和のどの項が 0 になるか（状態 I の導体電位 0，状態 II の点電荷 0）を項ごとに示した．状態 II の点電荷の位置での電位がラプラス方程式の 1 次元解であることも書いた．"
+        },
+        {
+          "kind": "unclear_physics",
+          "where": "solutions[0] (2)(4)",
+          "detail": "「近い方の板により多く誘導される」の確認と，球殻の結果の極限（$r\\to a$，$r\\to b$，$b\\to\\infty$ で接地球 1 個の鏡像電荷 $-qa/r$ に一致）を【確認】に加えた．"
+        },
+        {
+          "kind": "unstated_assumption",
+          "where": "solutions[0] 全体",
+          "detail": "無限に広い板では状態 II の板の電荷が発散するが，状態 I の電位 0 と掛かるので積が 0 になること，状態 I の場が板の横方向に指数関数的に減衰するので無限遠の面の寄与が無いこと，誘導電荷は板の内側の面にのみあることを【前提】に書いた．"
+        },
+        {
+          "kind": "missing_check",
+          "where": "solutions[0]",
+          "detail": "相反定理を使わない独立な確認（点電荷を板に平行に平均して一様な面電荷にする，球では球面上で平均して一様な球殻にする）を加えた．"
+        }
+      ],
+      "reviewerClaimsRejected": [],
+      "answerIssue": null,
+      "themeProposal": null,
+      "checks": [
+        "SymPy：状態 II の電位 $V_0(d-z)/d$，$V_0z/d$ から $Q_A=-q(d-x)/d$，$Q_B=-qx/d$（公式の (1)(2) と一致）",
+        "SymPy：$C_1+C_2/\\rho$ を境界条件で解き，内球 $V_0$ で $V=V_0a(b-r)/(r(b-a))$，外球 $V_0$ で $V=V_0b(r-a)/(r(b-a))$．$Q_a,Q_b$ は公式の (3)(4) と一致，$Q_a+Q_b=-q$",
+        "SymPy（独立な方法）：半径 $r$ の一様な球殻電荷 $q$ を接地した 2 球殻の間に置いてラプラス方程式を解き，$Q_a=a^2E(a)$，$Q_b=-b^2E(b)$（$1/4\\pi\\varepsilon_0=1$）が (3)(4) と一致",
+        "SymPy：極限 $r\\to a$：$(Q_a,Q_b)\\to(-q,0)$，$r\\to b$：$(0,-q)$，$b\\to\\infty$：$Q_a\\to-qa/r$（接地球の鏡像電荷），$Q_b\\to-q(r-a)/r$",
+        "手計算：板を平均化した 1 次元問題（面電荷 $\\sigma$ を接地した 2 枚の板の間に置く）で $\\sigma_A=-\\sigma(d-x)/d$ となり (1) と一致"
+      ],
+      "solution": "【方針】求めたいのは，点電荷 $q$ があるとき（状態 I）に接地導体に誘導される全電荷である．状態 I の電位分布そのものは鏡像電荷の無限級数が必要で面倒なので，同じ導体配置で点電荷のない簡単な補助状態 II を選び，相反定理で「状態 I の誘導電荷」を「状態 II の点電荷の位置での電位」に結びつける．補助状態は「調べたい導体だけを電位 $V_0$，他は接地」とするのがこつである．こうすると相反定理の和の中で未知量が 1 つだけ残る．\n\n【前提】\n・電位の基準は無限遠（板の場合は接地した導体）とし，$V_i$ は導体 $i$ の電位，点電荷については点電荷の位置での（状態 II の）電位を表す．\n・状態 I：導体はすべて接地（$V^{\\rm I}=0$），点電荷 $q$ あり．状態 II：点電荷なし（$q^{\\rm II}=0$），導体の電位を指定．\n・相反定理は電荷の積と電位の積の和を入れ替えたものであり，導出で無限遠の面積分が消えることを使う．無限に広い板では，状態 II の板の電荷 $Q^{\\rm II}$ は面積に比例して発散するが，掛かる相手は $V^{\\rm I}=0$ なので積は 0 である．また状態 I の場は接地した 2 枚の板の間では横方向に $e^{-\\pi\\rho/d}$ 程度で減衰する（$\\rho$ は点電荷からの横方向の距離）ので，横の無限遠の寄与は無い．面積 $S$ の有限な板で $S\\gg d^2$ として極限をとった，と考えてもよい．\n・接地した板の外側（間でない側）には電場が無いので，誘導電荷は板の内側の面だけにある．$Q_A$ などは板全体の電荷である．\n\n【導出】\n(1) 状態 II：A の電位 $V_0$，B 接地，点電荷なし．板の間の電位は 1 次元のラプラス方程式 $V''=0$ の解なので，A からの距離を $z$ として\n\\[ V^{\\rm II}(z)=V_0\\frac{d-z}{d}. \\]\n相反定理 $\\sum_iQ_i^{\\rm I}V_i^{\\rm II}=\\sum_iQ_i^{\\rm II}V_i^{\\rm I}$ の各項は\n・左辺：$Q_A\\cdot V_0+Q_B\\cdot0+q\\cdot V^{\\rm II}(x)$．\n・右辺：導体の項は $V^{\\rm I}=0$ で 0，点電荷の項は $q^{\\rm II}=0$ で 0．\nよって\n\\[ Q_AV_0+qV_0\\frac{d-x}{d}=0\\quad\\Rightarrow\\quad \\boldsymbol{Q_A=-\\frac{(d-x)q}{d}}. \\]\n\n(2) 状態 II を「A 接地，B の電位 $V_0$，点電荷なし」に取り替える．このとき $V^{\\rm II}(z)=V_0\\dfrac{z}{d}$ で，点電荷の位置では $V_0x/d$．相反定理は\n\\[ Q_A\\cdot0+Q_BV_0+qV_0\\frac xd=0\\quad\\Rightarrow\\quad \\boldsymbol{Q_B=-\\frac{qx}{d}}. \\]\n\n(3) 状態 II：内球 $V_0$，外球接地，点電荷なし．球対称なラプラス方程式の解は $V=C_1+C_2/\\rho$ で，$V(a)=V_0$，$V(b)=0$ から\n\\[ V^{\\rm II}(\\rho)=V_0\\frac{a(b-\\rho)}{\\rho(b-a)}. \\]\n相反定理 $Q_aV_0+Q_b\\cdot0+qV^{\\rm II}(r)=0$ より\n\\[ \\boldsymbol{Q_a=-\\frac{qa(b-r)}{r(b-a)}}. \\]\n誘導電荷は点電荷の方向に偏って分布するが，全電荷は点電荷の方向によらず $r$ だけで決まる．相反定理はこの全電荷だけを与える．\n\n(4) 状態 II：内球接地，外球 $V_0$．$V(a)=0$，$V(b)=V_0$ から $V^{\\rm II}(\\rho)=V_0\\dfrac{b(\\rho-a)}{\\rho(b-a)}$．$Q_a\\cdot0+Q_bV_0+qV^{\\rm II}(r)=0$ より\n\\[ \\boldsymbol{Q_b=-\\frac{qb(r-a)}{r(b-a)}}. \\]\n\n【確認】\n・電荷の和：$Q_A+Q_B=-q$，$Q_a+Q_b=-q\\dfrac{a(b-r)+b(r-a)}{r(b-a)}=-q$．点電荷から出る電気力線はすべてどちらかの導体に入る（板の外側・外球の外には場が無い）ので，ガウスの法則と合う．\n・近い方に多く誘導される：$|Q_A|/|Q_B|=(d-x)/x$ で，$x<d/2$（A に近い）なら $|Q_A|>|Q_B|$．$x\\to0$ で $Q_A\\to-q$，$Q_B\\to0$．\n・球殻の極限：$r\\to a$ で $(Q_a,Q_b)\\to(-q,0)$，$r\\to b$ で $(0,-q)$．$b\\to\\infty$ では $Q_a\\to-qa/r$ となり，接地した球 1 個の外の点電荷に対する鏡像電荷 $-qa/r$ と一致する（このとき残りの $-q(r-a)/r$ は無限遠に行った外球にある）．$a\\to0$ では $Q_a\\to0$（点の導体には誘導されない）．\n・相反定理を使わない確認：全誘導電荷は点電荷の位置について線形なので，点電荷を板に平行な面内で一様に平均しても変わらない．平均すると面電荷 $\\sigma$ の 1 次元問題になり，接地した 2 枚の板の間で電場は $E_1=\\sigma(d-x)/(\\varepsilon_0d)$（A 側），$E_2=\\sigma x/(\\varepsilon_0d)$（B 側）．よって A の面電荷は $-\\sigma(d-x)/d$ で (1) と一致する．球でも点電荷を半径 $r$ の球面上で平均した一様な球殻の問題をラプラス方程式で解くと (3)(4) と一致した（SymPy）．\n\n【解釈】相反定理は「導体 $i$ だけを単位電位にしたときの電位分布 $\\psi_i(\\boldsymbol r)$」を重みとして，任意の位置の電荷が導体 $i$ に誘導する全電荷が $-q\\,\\psi_i(\\boldsymbol r)$ になることを言っている．板の場合 $\\psi_A=(d-z)/d$ は A からの距離に線形なので，誘導電荷は距離の比で分けられる．球殻では $\\psi_a=a(b-r)/(r(b-a))$ が $1/r$ を含むので，同じ中点でも内球のほうが少なくなる．鏡像電荷の無限級数（板）や 2 球殻の鏡像の無限列を足し上げる方法と比べ，必要な全電荷だけを 1 行で得られるのが利点である．"
+    },
+    {
+      "id": "PM-01-078",
+      "status": "ai-draft",
+      "issuesFound": [
+        {
+          "kind": "conclusion_only",
+          "where": "solutions[0] (2)",
+          "detail": "$\\nabla\\times\\boldsymbol A$ の確認が $x$ 成分だけで「など」としていた．3 成分すべてを書いた．"
+        },
+        {
+          "kind": "unclear_physics",
+          "where": "solutions[0] 全体",
+          "detail": "公式のどこで $\\nabla\\cdot\\boldsymbol F=0$ が効くかを示していなかった．一般の $\\boldsymbol F$ で $\\nabla\\times\\boldsymbol A=\\boldsymbol F-\\int_0^1t^2(\\nabla\\cdot\\boldsymbol F)(t\\boldsymbol x)\\,\\boldsymbol x\\,dt$ となることを導き，発散のある場 $\\boldsymbol F=(x,0,0)$，$(x,y,z)$ で公式が破れる例を付けた．"
+        },
+        {
+          "kind": "unclear_physics",
+          "where": "solutions[0] 全体",
+          "detail": "ゲージの自由度を述べていなかった．この公式の $\\boldsymbol A$ は $\\boldsymbol x\\cdot\\boldsymbol A=0$（放射状ゲージ）をみたす特定の選び方であること，(1) ではランダウゲージ $(0,Bx,0)$ と $\\nabla(Bxy/2)$ だけ違うこと，(2) の $\\boldsymbol A$ はクーロンゲージではなく $\\chi=(x^3+y^3+z^3)/18$ を足すとクーロンゲージになることを加えた．"
+        },
+        {
+          "kind": "unstated_assumption",
+          "where": "solutions[0] 全体",
+          "detail": "公式は原点と $\\boldsymbol x$ を結ぶ線分上で $\\boldsymbol F$ が滑らかであること（星形領域）が必要．単極子の場 $\\boldsymbol x/|\\boldsymbol x|^3$ では成り立たないことを書いた．"
+        }
+      ],
+      "reviewerClaimsRejected": [],
+      "answerIssue": null,
+      "themeProposal": null,
+      "checks": [
+        "SymPy：公式の積分を実行し (1) $\\tfrac12B(-y,x,0)$，(2) $\\tfrac13(z^2-xy,x^2-yz,y^2-zx)$ を得た（公式の答えと一致）",
+        "SymPy：(2) の $\\nabla\\times\\boldsymbol A=(y,z,x)$ を 3 成分とも確認．$\\nabla\\cdot\\boldsymbol A=-(x+y+z)/3$，$\\boldsymbol x\\cdot\\boldsymbol A=0$",
+        "SymPy：発散のある $\\boldsymbol F=(x,0,0)$ で $\\nabla\\times\\boldsymbol A=(2x/3,-y/3,-z/3)=\\boldsymbol F-\\tfrac13\\boldsymbol x$，$\\boldsymbol F=(x,y,z)$ で $\\boldsymbol A=0$．一般式 $\\nabla\\times\\boldsymbol A=\\boldsymbol F-\\int_0^1t^2(\\nabla\\cdot\\boldsymbol F)(t\\boldsymbol x)\\boldsymbol x\\,dt$ と一致",
+        "手計算：$\\nabla\\times(\\boldsymbol G\\times\\boldsymbol u)$ の公式で一般式を導出．$\\chi=(x^3+y^3+z^3)/18$ で $\\nabla^2\\chi=(x+y+z)/3$"
+      ],
+      "solution": "【方針】与えられた公式 $\\boldsymbol A(\\boldsymbol x)=\\int_0^1\\boldsymbol F(t\\boldsymbol x)\\times(t\\boldsymbol x)\\,dt$ に代入して積分し，回転を 3 成分とも計算して確かめる．あわせて，公式のどこで $\\nabla\\cdot\\boldsymbol F=0$ を使うか，得られる $\\boldsymbol A$ がどのゲージにあたるかを調べる．\n\n【前提】\n・右手系の直交座標 $\\boldsymbol x=(x,y,z)$ を使う．$\\boldsymbol F$ は原点と $\\boldsymbol x$ を結ぶ線分上で滑らか（全空間で定義された多項式の場なのでみたされる）．\n・ベクトルポテンシャルは一意ではなく，$\\boldsymbol A\\to\\boldsymbol A+\\nabla\\chi$ としても $\\nabla\\times\\boldsymbol A$ は変わらない（$\\nabla\\times\\nabla\\chi=0$）．公式はその中の 1 つを選ぶ．\n\n【導出】\n公式の根拠．$\\boldsymbol G=\\boldsymbol F(t\\boldsymbol x)$，$\\boldsymbol u=t\\boldsymbol x$ とおき，$\\nabla\\times(\\boldsymbol G\\times\\boldsymbol u)=\\boldsymbol G(\\nabla\\cdot\\boldsymbol u)-\\boldsymbol u(\\nabla\\cdot\\boldsymbol G)+(\\boldsymbol u\\cdot\\nabla)\\boldsymbol G-(\\boldsymbol G\\cdot\\nabla)\\boldsymbol u$ を使う．$\\nabla\\cdot\\boldsymbol u=3t$，$(\\boldsymbol G\\cdot\\nabla)\\boldsymbol u=t\\boldsymbol G$，$\\nabla\\cdot\\boldsymbol G=t(\\nabla\\cdot\\boldsymbol F)(t\\boldsymbol x)$，$(\\boldsymbol u\\cdot\\nabla)\\boldsymbol G=t^2\\dfrac{d}{dt}\\boldsymbol F(t\\boldsymbol x)$ なので\n\\[ \\nabla\\times\\bigl(\\boldsymbol F(t\\boldsymbol x)\\times t\\boldsymbol x\\bigr)=\\frac{d}{dt}\\bigl[t^2\\boldsymbol F(t\\boldsymbol x)\\bigr]-t^2(\\nabla\\cdot\\boldsymbol F)(t\\boldsymbol x)\\,\\boldsymbol x. \\]\n$t$ について $0$ から $1$ まで積分すると\n\\[ \\nabla\\times\\boldsymbol A=\\boldsymbol F(\\boldsymbol x)-\\boldsymbol x\\int_0^1t^2(\\nabla\\cdot\\boldsymbol F)(t\\boldsymbol x)\\,dt. \\]\n$\\nabla\\cdot\\boldsymbol F=0$ は第 2 項を消すところだけで使われる．\n\n(1) $\\boldsymbol F(t\\boldsymbol x)\\times t\\boldsymbol x=tB\\,\\hat z\\times(x,y,z)=tB(-y,x,0)$．$\\int_0^1t\\,dt=\\frac12$ より\n\\[ \\boldsymbol A=\\boldsymbol{\\tfrac12B(-y,x,0)}. \\]\n確認：$\\nabla\\times\\boldsymbol A=\\bigl(0,0,\\partial_x(\\tfrac12Bx)-\\partial_y(-\\tfrac12By)\\bigr)=(0,0,B)$．\n\n(2) $\\nabla\\cdot\\boldsymbol F=\\partial_xy+\\partial_yz+\\partial_zx=0$ なので公式が使える．$\\boldsymbol F(t\\boldsymbol x)\\times t\\boldsymbol x=t^2(y,z,x)\\times(x,y,z)=t^2(z^2-xy,\\ x^2-yz,\\ y^2-zx)$，$\\int_0^1t^2dt=\\frac13$ より\n\\[ \\boldsymbol A=\\boldsymbol{\\tfrac13(z^2-xy,\\ x^2-yz,\\ y^2-zx)}. \\]\n回転を 3 成分とも計算する：\n\\[ (\\nabla\\times\\boldsymbol A)_x=\\partial_yA_z-\\partial_zA_y=\\tfrac13(2y)-\\tfrac13(-y)=y, \\]\n\\[ (\\nabla\\times\\boldsymbol A)_y=\\partial_zA_x-\\partial_xA_z=\\tfrac13(2z)-\\tfrac13(-z)=z, \\]\n\\[ (\\nabla\\times\\boldsymbol A)_z=\\partial_xA_y-\\partial_yA_x=\\tfrac13(2x)-\\tfrac13(-x)=x. \\]\nよって $\\nabla\\times\\boldsymbol A=(y,z,x)=\\boldsymbol F$．\n\n【確認】\n・ゲージ：公式の被積分関数は $\\boldsymbol x$ と直交するので，いつも $\\boldsymbol x\\cdot\\boldsymbol A=0$（放射状ゲージ，ポアンカレゲージとも呼ぶ）．(1)(2) とも $\\boldsymbol x\\cdot\\boldsymbol A=0$ を確かめた．(1) はよく使う対称ゲージで，ランダウゲージ $(0,Bx,0)$ とは $\\nabla(\\tfrac12Bxy)$ だけ違う．(2) の $\\boldsymbol A$ は $\\nabla\\cdot\\boldsymbol A=-\\tfrac13(x+y+z)\\ne0$ でクーロンゲージではない．$\\nabla^2\\chi=\\tfrac13(x+y+z)$ をみたす $\\chi=\\tfrac1{18}(x^3+y^3+z^3)$ を足した $\\boldsymbol A+\\nabla\\chi$ は回転を変えずに $\\nabla\\cdot\\boldsymbol A=0$ になる．\n・発散がある場で公式が破れる例：$\\boldsymbol F=(x,y,z)$（$\\nabla\\cdot\\boldsymbol F=3$）では被積分関数が $\\boldsymbol x\\times\\boldsymbol x=0$ で $\\boldsymbol A=0$，回転は $0\\ne\\boldsymbol F$．一般式の第 2 項 $-\\boldsymbol x\\int_0^13t^2dt=-\\boldsymbol x$ がちょうど $\\boldsymbol F$ を打ち消す．$\\boldsymbol F=(x,0,0)$ では $\\nabla\\times\\boldsymbol A=(2x/3,-y/3,-z/3)=\\boldsymbol F-\\tfrac13\\boldsymbol x$ で，これも一般式と一致する（SymPy）．そもそも $\\nabla\\cdot(\\nabla\\times\\boldsymbol A)=0$ なので，発散のある場はどんな $\\boldsymbol A$ の回転にもならない．\n・定義域：単極子の場 $\\boldsymbol x/|\\boldsymbol x|^3$ は原点以外で発散 0 だが，線分が原点の特異点を通るので公式は使えない（実際 $\\boldsymbol A=0$ になる）．公式は原点から見て星形の領域で成り立つ．\n・次元：$\\boldsymbol A$ は $\\boldsymbol F\\times$ 長さ の次元をもつ．(1) では $B\\times$ 長さ，(2) では $\\boldsymbol F$ が長さの 1 次なので $\\boldsymbol A$ は 2 次式で，どちらも合う．\n\n【解釈】この公式は微分形式のポアンカレの補題（閉形式は星形領域で完全形式）の 3 次元の場合で，$\\boldsymbol F$ を原点からの放射状の線分に沿って「掃く」ことで $\\boldsymbol A$ を作る．発散 0 の条件は可積分条件にあたり，それが無いと第 2 項が残る．得られる $\\boldsymbol A$ は放射状ゲージという特定のゲージにあり，物理的に意味をもつのは $\\boldsymbol F=\\nabla\\times\\boldsymbol A$ のほうである．一様磁場の対称ゲージが原点のまわりの回転に対して対称な形になるのは，この構成が原点を特別な点として選ぶからである．"
+    },
+    {
+      "id": "PM-07-014",
+      "status": "ai-draft",
+      "issuesFound": [
+        {
+          "kind": "gap",
+          "where": "solutions[0] (4)",
+          "detail": "「右辺は境界値だけで決まる」の理由が無かった．$W(\\phi)=\\int_0^\\phi\\sqrt{2V(s)}\\,ds$ を導入し，連鎖律で $\\int\\phi'\\sqrt{2V}dx=W(\\phi(\\infty))-W(\\phi(-\\infty))$ となること，$\\phi$ が単調でなくても（行きつ戻りつする部分は打ち消し合う）成り立つこと，$|\\phi|>v$ の区間でも $\\sqrt{2V}=\\sqrt{\\lambda/2}\\,|v^2-\\phi^2|\\ge0$ で議論が変わらないことを書いた．"
+        },
+        {
+          "kind": "gap",
+          "where": "solutions[0] (1)",
+          "detail": "$x\\to\\pm\\infty$ で $\\phi'\\to0$ となる根拠（エネルギー有限）と，第一積分の符号の取り方（$\\phi'>0$）を明記した．"
+        },
+        {
+          "kind": "missing_check",
+          "where": "solutions[0] (2)(3)",
+          "detail": "幅とエネルギーの次元・パラメータ依存の確認が無かった．無次元化 $\\phi=vf$，$x=\\xi/(v\\sqrt\\lambda)$ で $E\\propto\\sqrt\\lambda v^3$ が決まること，幅 $w=\\sqrt2/(v\\sqrt\\lambda)$，$E\\sim V(0)w$ の見積もり，勾配と位置エネルギーの等分配，小さな振動の質量 $m$ を使った $E=m^3/(3\\lambda)$ を加えた．"
+        },
+        {
+          "kind": "missing_check",
+          "where": "solutions[0] (4)",
+          "detail": "等号条件の解が並進の自由度を除いて (2) の解に限ること，および数値で他の試行関数のエネルギーが下限より大きいことを確認した．"
+        }
+      ],
+      "reviewerClaimsRejected": [],
+      "answerIssue": null,
+      "themeProposal": null,
+      "checks": [
+        "SymPy：$\\phi=v\\tanh(\\sqrt{\\lambda/2}vx)$ が $\\phi'=\\sqrt{\\lambda/2}(v^2-\\phi^2)$ と $\\phi''=\\lambda\\phi(\\phi^2-v^2)$ をみたす",
+        "SymPy：$E=\\int(\\tfrac12\\phi'^2+V)dx=\\tfrac{2\\sqrt2}{3}\\sqrt\\lambda v^3$（公式の (3) と一致）",
+        "数値（mpmath，$\\lambda=0.7$，$v=1.3$）：キンクの $E=1.733017$ が公式値 $1.733017$ と一致．（訂正前の記録：次の関数は実は単調だった）試行関数 $v\\tanh(kx)+0.5e^{-x^2}$ は $1.7787$，幅が半分の $v\\tanh(2kx)$ は $2.1663$ で，ともに下限より大きい",
+        "手計算：$m^2=V''(v)=2\\lambda v^2$ から $E=m^3/(3\\lambda)$，$E\\cdot w=4v^2/3$",
+        "別の AI の判定（V019-EXPL-review-5.json）で「単調でない」とした試行関数が実は単調だと指摘され，途中で減少する関数に替えた（数値で $\\phi'$ の最小 $-0.246$，最大値 $1.392>v$，$E=2.96405$ を確認）"
+      ],
+      "solution": "【方針】静的な 1 次元の場の方程式は，$x$ を時間，$\\phi$ を粒子の位置とみた力学の問題に読み替えられるので，エネルギー保存にあたる第一積分で 1 階の方程式に落とす．(4) ではエネルギー密度を平方完成し，残る項が $\\phi$ のある関数 $W(\\phi)$ の全微分になることを使って，境界値だけで決まる下限を得る．\n\n【前提】\n・$\\lambda,v>0$．$V(\\phi)=\\frac\\lambda4(\\phi^2-v^2)^2\\ge0$ で，最小値 0 をとるのは $\\phi=\\pm v$（2 つの真空）．\n・エネルギーが有限な配位だけを考える．すると $x\\to\\pm\\infty$ で被積分関数が 0 に近づくので $\\phi\\to\\pm v$，$\\phi'\\to0$．\n・$\\sqrt{2V}=\\sqrt{\\lambda/2}\\,|v^2-\\phi^2|$ は非負とする（絶対値が付くことに注意）．\n・単位は問わない．エネルギー汎関数そのものの形だけで議論する．\n\n【導出】\n(1) オイラー＝ラグランジュ方程式は $\\phi''=V'(\\phi)$．両辺に $\\phi'$ を掛けると $\\dfrac{d}{dx}\\Bigl(\\dfrac12\\phi'^2-V\\Bigr)=0$ なので $\\dfrac12\\phi'^2-V=C$（一定）．これは「位置 $\\phi$ の粒子がポテンシャル $-V$ の中を運動するときのエネルギー保存」にあたる．$x\\to\\pm\\infty$ で $\\phi'\\to0$，$V\\to0$ なので $C=0$，すなわち $\\phi'^2=2V$．境界条件 $-v\\to v$ に向かう解で $\\phi'>0$ をとると，$|\\phi|<v$ の範囲で\n\\[ \\phi'=\\sqrt{2V}=\\boldsymbol{\\sqrt{\\frac\\lambda2}\\,(v^2-\\phi^2)}. \\]\n（$\\phi'<0$ をとると $v\\to-v$ の反キンクになる．）\n\n(2) 変数分離して $\\displaystyle\\int_0^\\phi\\frac{ds}{v^2-s^2}=\\frac1v\\,\\mathrm{artanh}\\frac\\phi v=\\sqrt{\\frac\\lambda2}\\,x$（$\\phi(0)=0$ を使った）．よって\n\\[ \\boldsymbol{\\phi(x)=v\\tanh\\Bigl(\\sqrt{\\frac\\lambda2}\\,v\\,x\\Bigr)}. \\]\n幅（$\\tanh$ の引数が 1 になる距離）は $w=\\dfrac{1}{v\\sqrt{\\lambda/2}}=\\dfrac{\\sqrt2}{v\\sqrt\\lambda}$．\n\n(3) 解では $\\frac12\\phi'^2=V$ なので被積分関数は $\\phi'^2$．$dx=d\\phi/\\phi'$ と置換すると，$\\phi$ は $-v$ から $v$ まで単調に動くので\n\\[ E=\\int_{-\\infty}^\\infty\\phi'^2dx=\\int_{-v}^{v}\\phi'\\,d\\phi=\\sqrt{\\frac\\lambda2}\\int_{-v}^{v}(v^2-\\phi^2)\\,d\\phi=\\sqrt{\\frac\\lambda2}\\cdot\\frac{4v^3}{3}=\\boldsymbol{\\frac{2\\sqrt2}{3}\\sqrt\\lambda\\,v^3}. \\]\n\n(4) 与えられた恒等式を積分すると，境界条件をみたす任意の（有限エネルギーの）$\\phi$ について\n\\[ E[\\phi]=\\int\\frac12\\bigl(\\phi'-\\sqrt{2V(\\phi)}\\bigr)^2dx+\\int\\phi'\\sqrt{2V(\\phi)}\\,dx. \\]\n第 2 項を処理するため $W(\\phi)=\\displaystyle\\int_0^\\phi\\sqrt{2V(s)}\\,ds$ を定義する．$W'(\\phi)=\\sqrt{2V(\\phi)}$ なので，連鎖律から $\\phi'\\sqrt{2V(\\phi)}=\\dfrac{d}{dx}W(\\phi(x))$．したがって\n\\[ \\int_{-\\infty}^\\infty\\phi'\\sqrt{2V}\\,dx=W(\\phi(+\\infty))-W(\\phi(-\\infty))=W(v)-W(-v)=\\int_{-v}^{v}\\sqrt{2V}\\,d\\phi. \\]\nこの変形は $\\phi(x)$ が単調でなくても成り立つ．$\\phi$ が途中で行きつ戻りつしても，$W$ は $\\phi$ の 1 価関数なので，往復した部分の寄与は打ち消し合う．$\\phi$ が一時的に $|\\phi|>v$ に出ても $\\sqrt{2V}\\ge0$ の定義はそのままで，結論は変わらない．第 1 項は 0 以上なので\n\\[ E[\\phi]\\ge\\int_{-v}^{v}\\sqrt{2V}\\,d\\phi=\\frac{2\\sqrt2}{3}\\sqrt\\lambda\\,v^3. \\]\n等号は $\\phi'=\\sqrt{2V}$ が全域で成り立つときで，これは (1) の 1 階方程式そのものである．その解は (2) の解を平行移動した $v\\tanh(\\sqrt{\\lambda/2}\\,v(x-x_0))$ だけで，$\\phi(0)=0$ で $x_0=0$ に決まる．\n\n【確認】\n・解の検算：$\\phi=v\\tanh(kx)$，$k=\\sqrt{\\lambda/2}\\,v$ は $\\phi''=\\lambda\\phi(\\phi^2-v^2)=V'(\\phi)$ をみたし，$x\\to\\pm\\infty$ で $\\pm v$ に近づく（SymPy）．\n・次元とパラメータ依存：$\\phi=vf$，$x=\\xi/(v\\sqrt\\lambda)$ とおくと $E=\\sqrt\\lambda\\,v^3\\displaystyle\\int\\Bigl[\\frac12f_\\xi^2+\\frac14(f^2-1)^2\\Bigr]d\\xi$ となるので，どんな単位系でも $E\\propto\\sqrt\\lambda v^3$，幅 $\\propto1/(v\\sqrt\\lambda)$ は無次元化だけで決まる．残る数係数が $2\\sqrt2/3$ である．\n・大きさの見積もり：壁の中心での位置エネルギー密度 $V(0)=\\lambda v^4/4$ に幅 $w$ を掛けると $\\frac{\\sqrt2}{4}\\sqrt\\lambda v^3$ で，係数を除いて $E$ と一致する．$E\\cdot w=\\frac43v^2$．解では $\\frac12\\phi'^2=V$ なので，勾配のエネルギーと位置エネルギーはちょうど半分ずつ（等分配）．\n・真空のまわりの小さな振動の質量 $m^2=V''(v)=2\\lambda v^2$ を使うと $E=\\dfrac{m^3}{3\\lambda}$．量子論に移すとき $E/m=m^2/(3\\lambda)=\\frac23v^2$ が大きいこと，すなわち結合 $\\lambda/m^2$ が小さいことが，キンクを古典解として扱える条件になる（この部分は量子論への読み替えで，本問の範囲外の補足）．\n・数値：$\\lambda=0.7$，$v=1.3$ でキンクの $E=1.73302$ は公式値と一致した．単調でない試行関数 $v\\tanh(kx)+1.5\\,xe^{-x^2}$（途中で減少し，$\\phi>v$ にもはみ出す）は $2.9641$，幅が半分の $v\\tanh(2kx)$ は $2.1663$ で，いずれも下限より大きい．\n\n【解釈】下限 $W(v)-W(-v)$ は配位の細部によらず，両端でどの真空にいるかだけで決まる．$-v$ から $v$ への配位は，エネルギーを有限に保ったまま連続変形で一様な真空に戻せない（無限遠の値を変えるには無限のエネルギーが要る）ので，この量はトポロジカルな電荷にあたる．その電荷をもつ配位の中で最小のエネルギーを与えるのが 1 階の BPS 方程式 $\\phi'=\\sqrt{2V}$ の解で，2 階の方程式を解かずに済む．幅は勾配のエネルギー（狭いほど大きい）と位置エネルギー（広いほど大きい）のつり合いで決まる．キンクは磁性体のドメイン壁やポリアセチレンのソリトンのモデルとして使われる．"
+    },
+    {
+      "id": "PP-02-038",
+      "status": "ai-draft",
+      "issuesFound": [
+        {
+          "kind": "gap",
+          "where": "solutions[0] (2)",
+          "detail": "入れ替え対称性 $(-1)^I$ を $I_3=0$ の成分だけで確かめていた．入れ替え演算子が全アイソスピン演算子と可換であるため多重項全体が同じ固有値をもつこと，およびクレブシュ＝ゴルダン係数の対称性 $\\langle j_1m_1;j_2m_2|JM\\rangle=(-1)^{j_1+j_2-J}\\langle j_2m_2;j_1m_1|JM\\rangle$ を書いた．全成分を SymPy で確認した．"
+        },
+        {
+          "kind": "unclear_physics",
+          "where": "solutions[0] 全体",
+          "detail": "タグにある G パリティとの関係を説明していなかった．$G=Ce^{i\\pi I_2}$，$G_\\pi=-1$，中性の $\\pi^+\\pi^-$ の $C=(-1)^l$ から $G(\\pi\\pi)=(-1)^{l+I}=+1$ が (2) と同じ内容であることを示し，$\\rho_3$ の $G=+1$，$C=-1$ を導いた．"
+        },
+        {
+          "kind": "gap",
+          "where": "solutions[0] (3)",
+          "detail": "$\\pi^0\\pi^0$ の禁止を，ボース統計（あらゆる相互作用で禁止），アイソスピン（強い相互作用），$C$（強い・電磁相互作用）の 3 通りで示し，それぞれの適用範囲を区別した．"
+        },
+        {
+          "kind": "unstated_assumption",
+          "where": "solutions[0] 全体",
+          "detail": "一般化ボース統計はアイソスピン対称性を前提にすること，強い崩壊で $J$，$P$，$I$ が保存することを【前提】に書いた．"
+        }
+      ],
+      "reviewerClaimsRejected": [],
+      "answerIssue": null,
+      "themeProposal": null,
+      "checks": [
+        "SymPy：$I=0,1,2$ のすべての $M$ と $m_1$ について $\\langle1m_1;1m_2|IM\\rangle=(-1)^I\\langle1m_2;1m_1|IM\\rangle$",
+        "SymPy：$\\langle10;10|10\\rangle=0$，$\\langle10;10|00\\rangle=-1/\\sqrt3$，$\\langle10;10|20\\rangle=\\sqrt{2/3}$．解説の係数表と一致",
+        "手計算：$G(\\pi^+\\pi^-)=C\\cdot(-1)^I=(-1)^{l+I}$ が $G_\\pi^2=+1$ と矛盾しない条件が (2) と同じになる",
+        "答え：$\\rho_3^0\\to\\pi^+\\pi^-$ 許容（$l=3$），$\\rho_3^0\\to\\pi^0\\pi^0$ 禁止（公式の答えと一致）"
+      ],
+      "solution": "【方針】2 個の $\\pi$ の状態の入れ替え対称性を，空間（軌道角運動量 $l$）とアイソスピン（合成 $I$）に分けて求め，同種ボソンの全体が入れ替えで対称という条件から $l$ と $I$ の関係を出す．崩壊の許否は，崩壊前後で $J$，$P$，$I$（と，その組み合わせである $G$ パリティ）が保存するかで判定する．\n\n【前提】\n・$\\pi$ はスピン 0，固有パリティ $-1$，アイソスピン $I=1$（$\\pi^+,\\pi^0,\\pi^-$ が $I_3=+1,0,-1$）．\n・強い相互作用は $J$，$P$，$C$，アイソスピン $I$ を保存する．アイソスピン対称性は $u,d$ クォークの質量差と電磁相互作用で破れるが，その大きさは数％以下（概数）で，ここでは厳密とみなす．\n・一般化ボース統計：アイソスピン対称性のもとで $\\pi^+,\\pi^0,\\pi^-$ を「同じ粒子の 3 つの荷電状態」とみなし，2 個の $\\pi$ の波動関数は（空間）×（アイソスピン）の入れ替えで対称とする．\n・2 粒子の静止系で相対座標 $\\boldsymbol r=\\boldsymbol r_1-\\boldsymbol r_2$ を使う．入れ替えは $\\boldsymbol r\\to-\\boldsymbol r$ で，$Y_{lm}(-\\hat r)=(-1)^lY_{lm}(\\hat r)$ より空間部分は $(-1)^l$ を得る．\n\n【導出】\n(1) 2 個の $\\pi^0$ は本当に同種のボソンなので，波動関数は入れ替えで対称．スピンは 0 でスピン部分は自明に対称，アイソスピン部分も $|1,0\\rangle|1,0\\rangle$ で対称．よって空間部分 $(-1)^l=+1$，すなわち $l$ は偶数．全角運動量はスピンが 0 なので $J=l$，パリティは $P=(-1)(-1)(-1)^l=(-1)^l=+1$．強い（電磁でも）崩壊では $J,P$ が保存するので，$\\pi^0\\pi^0$ に崩壊できる中性中間子は $J^P=0^+,2^+,4^+,\\dots$ に限られる．\n\n(2) まず入れ替えに対するアイソスピン部分の符号を，すべての $I_3$ について求める．2 個の $I=1$ の合成状態は\n\\[ |I,M\\rangle=\\sum_{m_1+m_2=M}\\langle1m_1;1m_2|IM\\rangle\\,|m_1\\rangle_1|m_2\\rangle_2 \\]\nで，入れ替え $P_{12}$ は $|m_1\\rangle_1|m_2\\rangle_2\\to|m_2\\rangle_1|m_1\\rangle_2$．クレブシュ＝ゴルダン係数の対称性\n\\[ \\langle j_1m_1;j_2m_2|JM\\rangle=(-1)^{j_1+j_2-J}\\langle j_2m_2;j_1m_1|JM\\rangle \\]\nで $j_1=j_2=1$ とすると $(-1)^{2-I}=(-1)^I$ なので，$P_{12}|I,M\\rangle=(-1)^I|I,M\\rangle$ がすべての $M$ で成り立つ．\n別の見方：全アイソスピン $\\boldsymbol I=\\boldsymbol I^{(1)}+\\boldsymbol I^{(2)}$ は 2 粒子について対称なので $P_{12}$ と可換．$M=I$ の最高状態の符号が決まれば，昇降演算子 $I_\\pm$ で作る同じ多重項の他の成分も同じ符号をもつ（アイソスピン空間の回転で入れ替え対称性は変わらない）．例として $M=0$ の成分を書くと，$(m_1,m_2)=(-1,1),(0,0),(1,-1)$ の係数は\n\\[ I=0:\\ \\tfrac1{\\sqrt3}(1,-1,1),\\quad I=1:\\ \\tfrac1{\\sqrt2}(-1,0,1),\\quad I=2:\\ \\tfrac1{\\sqrt6}(1,2,1) \\]\nで，$m\\leftrightarrow-m$ に対し $I=0,2$ は対称，$I=1$ は反対称．\n一般化ボース統計により全体の符号は $(-1)^l(-1)^I=+1$，すなわち $l+I$ は偶数．$I=1$ なら $\\boldsymbol{l}$ は奇数．したがって $I=1$ の中間子が 2 個の $\\pi$ に強く崩壊するなら $J=l$ は奇数，$P=(-1)^l=-1$ で，$J^P=1^-,3^-,\\dots$ に限られる（$\\rho(770)$ がその例）．\n\n$G$ パリティとの関係．$G=C\\,e^{i\\pi I_2}$（荷電共役のあとアイソスピン空間で $y$ 軸まわりに $\\pi$ 回転）は強い相互作用で保存し，$\\pi$ の 3 成分すべてに対し $G=-1$ なので $n$ 個の $\\pi$ の状態は $G=(-1)^n$．2 個なら $G=+1$．一方，中性の $\\pi^+\\pi^-$ 状態では $C$ が $\\pi^+\\leftrightarrow\\pi^-$ を入れ替えるので，これは空間の入れ替えと同じく $C=(-1)^l$．多重項の中性成分では $G=C(-1)^I$ なので\n\\[ G(\\pi\\pi)=(-1)^{l+I}. \\]\nこれが $+1$ という条件は (2) の $(-1)^{l+I}=+1$ と同じ内容である．すなわち一般化ボース統計と「$2\\pi$ は $G=+1$」は同じことを別の言葉で言っている．\n\n(3) $\\rho_3$ は $J^P=3^-$，$I=1$．\n・$\\rho_3^0\\to\\pi^+\\pi^-$：$l=3$ とすると $J=3$，$P=(-1)^3=-1$，$l+I=4$ は偶数で (2) と整合．$I=1$，$M=0$ の状態は $\\frac1{\\sqrt2}(|{+}\\rangle|{-}\\rangle-|{-}\\rangle|{+}\\rangle)$ で $\\pi^+\\pi^-$ 成分をもつ．よって $\\boldsymbol{\\text{許される}}$．$G$ パリティで言えば，$2\\pi$ への崩壊が許されるので $\\rho_3$ は $G=+1$，$C=G(-1)^I=-1$（$I^G(J^{PC})=1^+(3^{--})$ という既知の割り当てと合う；記憶による，要確認）．\n・$\\rho_3^0\\to\\pi^0\\pi^0$：次の 3 つのどれからも禁止される．\n　(a) ボース統計：(1) より $\\pi^0\\pi^0$ は $l$ 偶数だけで，$J=3$ を作れない．これは相互作用の種類によらないので，弱い相互作用でも禁止．\n　(b) アイソスピン：$\\langle10;10|10\\rangle=0$ なので $I=1$ の状態は $\\pi^0\\pi^0$ 成分をもたない（強い相互作用での禁止）．\n　(c) $C$：$\\pi^0$ は $C=+1$ なので $\\pi^0\\pi^0$ は $C=+1$，$\\rho_3^0$ は $C=-1$（強い・電磁相互作用での禁止）．\nよって $\\boldsymbol{\\rho_3^0\\to\\pi^0\\pi^0}$ は禁止．\n\n【確認】\n・CG 係数の対称性を $I=0,1,2$ のすべての $M$ で SymPy で確かめた．$\\langle10;10|10\\rangle=0$，$\\langle10;10|00\\rangle=-1/\\sqrt3$，$\\langle10;10|20\\rangle=\\sqrt{2/3}$ で，上の係数表と一致．\n・(1) と (2) の整合：$\\pi^0\\pi^0$ は $I=0$ と $I=2$ の成分だけをもつ（$I=1$ の係数が 0）．どちらも $I$ が偶数なので $l$ は偶数で，(1) の結論と一致する．\n・既知の例：$\\rho(770)$ は $1^-$，$I=1$ で $\\pi^+\\pi^-$ にほぼ 100％ 崩壊し，$\\pi^0\\pi^0$ への崩壊は観測されない（記憶による，要確認）．$f_2(1270)$（$2^+$，$I=0$）は $\\pi^+\\pi^-$ と $\\pi^0\\pi^0$ の両方に崩壊する．どちらも本問の規則と合う．\n・位相の約束（$\\pi^+$ に $-1$ を付ける約束など）は各成分の全体の符号を変えるだけで，入れ替えの固有値 $(-1)^I$ には影響しない．\n\n【解釈】$\\pi^+,\\pi^0,\\pi^-$ を 1 つの粒子の 3 状態とみなすと，ボース統計はアイソスピンも含めた入れ替えで対称という条件になり，$(-1)^{l+I}=+1$ が導かれる．これは $2\\pi$ の $G$ パリティが $+1$ であることと同値で，$\\pi\\pi$ に崩壊する中間子の量子数を $I=1$ なら $1^-,3^-,\\dots$，$I=0,2$ なら $0^+,2^+,\\dots$ に制限する．$\\rho_3^0\\to\\pi^0\\pi^0$ の禁止はボース統計だけでも出るので，アイソスピンの破れがあっても破れない強い選択則である．"
+    },
+    {
+      "id": "QF-07-006",
+      "status": "ai-draft",
+      "issuesFound": [
+        {
+          "kind": "gap",
+          "where": "solutions[0] (3)",
+          "detail": "「$\\Pi$ が $k^2=0$ に極をもつと質量が生じ，ヒッグス機構と同じ構造」が主張だけだった．ゴールドストーン場 $\\theta$ をもつ模型で，直接の項 $im^2g^{\\mu\\nu}$ と $\\theta$ の交換 $-im^2k^\\mu k^\\nu/k^2$ を足すと $i\\Pi^{\\mu\\nu}=i(k^2g^{\\mu\\nu}-k^\\mu k^\\nu)\\,m^2/k^2$，すなわち $\\Pi=m^2/k^2$ となることを示した．シュウィンガー模型の極の起源は定性的に述べ，要確認とした．"
+        },
+        {
+          "kind": "missing_check",
+          "where": "solutions[0] (2)",
+          "detail": "留数 $1/(1-c_0)$ には $c_0\\ne1$ が必要であることを書いた．摂動論では $c_0=O(q^2)$ で小さいこと，$c_0=1$ では $k^2=0$ の単純な極にならないことを加えた．"
+        },
+        {
+          "kind": "gap",
+          "where": "solutions[0] (2)",
+          "detail": "足し上げ（幾何級数）の手順と，$k^\\mu k^\\nu$ の項が $\\Pi$ によらず残ることを示した．横波の射影 $P^{\\mu\\nu}=g^{\\mu\\nu}-k^\\mu k^\\nu/k^2$ を使った．"
+        },
+        {
+          "kind": "unstated_assumption",
+          "where": "solutions[0] 全体",
+          "detail": "計量の符号 $(+,-,-,-)$ と，自己エネルギーの挿入を $+i\\Pi^{\\mu\\nu}$ とする約束（問題文の伝播関数と整合する約束）を明記した．"
+        }
+      ],
+      "reviewerClaimsRejected": [],
+      "answerIssue": {
+        "kind": "imprecise",
+        "detail": "(2) の留数 $\\dfrac1{1-c_0}$ は $c_0\\ne1$ のときにだけ意味をもつが，問題文・答えにその条件が無い．摂動論では $c_0=O(q^2)$ で問題は起きないので答えの値は正しい．修正案：問題文の (2) に「（$c_0\\ne1$ とする）」を加える．監査の指摘と一致．",
+        "sources": [
+          "(2) の幾何級数の足し上げ（本解説）",
+          "SymPy：$\\lim_{k^2\\to0}k^2/[k^2(1-c_0-c_1k^2)]=1/(1-c_0)$"
+        ]
+      },
+      "themeProposal": null,
+      "checks": [
+        "手計算：$k_\\mu\\Pi^{\\mu\\nu}=(A+Bk^2)k^\\nu$ から $A=-k^2B$，$\\Pi=-B$（公式の (1) と一致）",
+        "SymPy（4 次元の行列で添字を縮約）：$D=D_0(1-i\\Pi D_0)^{-1}$，$D_0=-ig/k^2$，$i\\Pi^{\\mu\\nu}=i(k^2g^{\\mu\\nu}-k^\\mu k^\\nu)\\Pi$ が $-i(g-kk/k^2)/[k^2(1-\\Pi)]-ik k/k^4$ に厳密に一致",
+        "SymPy：留数 $\\lim_{k^2\\to0}k^2\\cdot\\frac{1}{k^2(1-c_0-c_1k^2)}=\\frac1{1-c_0}$（公式の (2) と一致）",
+        "手計算：ゴールドストーン模型 $\\frac12(\\partial\\theta-mA)^2$ で直接項と $\\theta$ 交換の和が $\\Pi=m^2/k^2$．質量項だけの挿入 $im^2g$ の足し上げが $-ig/(k^2-m^2)$ になることも確認",
+        "手計算：(3) $k^2-q^2/\\pi=0$ から $m=q/\\sqrt\\pi$（公式の (3) と一致）．2 次元で $q$ は質量の次元をもつので次元も合う"
+      ],
+      "solution": "【方針】(1) ワード恒等式を一般形に当てはめる．(2) 自己エネルギーの挿入を幾何級数として足し上げ，横波の部分の分母 $k^2(1-\\Pi(k^2))$ の零点を調べる．$\\Pi$ が $k^2=0$ で正則なら $k^2$ の因子が残って極は動かない．(3) 逆に $\\Pi\\propto1/k^2$ なら分母は $k^2-m^2$ になり質量が生じる．この $1/k^2$ の極が何を意味するかを，ヒッグス機構の簡単な模型で具体的に確かめる．\n\n【前提】\n・計量は $(+,-,-,-)$（2 次元では $(+,-)$），$k^2=m^2$ が質量 $m$ の粒子の質量殻．\n・裸の光子の伝播関数（ファインマンゲージ）を $D_0^{\\mu\\nu}=-ig^{\\mu\\nu}/k^2$，自己エネルギーの挿入を $i\\Pi^{\\mu\\nu}$ とする．問題文の伝播関数 $-ig_{\\mu\\nu}/[k^2(1-\\Pi)]$ はこの約束に対応する．\n・$\\Pi^{\\mu\\nu}$ は 1 粒子既約な部分（1 本の光子線を切って分かれない図）の和．\n\n【導出】\n(1) $k_\\mu\\Pi^{\\mu\\nu}=Ak^\\nu+Bk^2k^\\nu=(A+Bk^2)k^\\nu=0$ が任意の $k$ で成り立つので $\\boldsymbol{A=-k^2B}$．このとき $\\Pi^{\\mu\\nu}=-B(k^2g^{\\mu\\nu}-k^\\mu k^\\nu)$ で，$\\Pi(k^2)=-B(k^2)$．\n\n(2) 足し上げ．横波の射影 $P^{\\mu\\nu}=g^{\\mu\\nu}-k^\\mu k^\\nu/k^2$（$P^\\mu{}_\\lambda P^{\\lambda\\nu}=P^{\\mu\\nu}$，$k_\\mu P^{\\mu\\nu}=0$）を使うと $i\\Pi^{\\mu\\nu}=ik^2\\Pi\\,P^{\\mu\\nu}$．挿入を $n$ 個つないだ項は\n\\[ D_0(i\\Pi D_0)^n=\\frac{-i}{k^2}\\Bigl[(ik^2\\Pi)\\frac{-i}{k^2}\\Bigr]^nP=\\frac{-i}{k^2}\\Pi^nP\\quad(n\\ge1) \\]\nとなり，縦の部分 $k^\\mu k^\\nu$ には何も足されない．$|\\Pi|<1$ で和をとり解析接続すると\n\\[ D^{\\mu\\nu}=\\frac{-i\\,P^{\\mu\\nu}}{k^2\\bigl(1-\\Pi(k^2)\\bigr)}+\\frac{-i\\,k^\\mu k^\\nu}{k^4}. \\]\n第 2 項はゲージに依存し物理的な振幅には効かない（保存カレントに掛かると消える）ので，問題文の形 $\\dfrac{-ig_{\\mu\\nu}}{k^2(1-\\Pi)}$ が得られる．\n\n$\\Pi=c_0+c_1k^2+\\cdots$ が $k^2=0$ で正則なら，分母は $k^2(1-c_0-c_1k^2-\\cdots)$ で $k^2=0$ に零点をもつ．$c_0\\ne1$ なら単純な極で，その位置は $\\boldsymbol{k^2=0}$（質量 0 のまま），留数は\n\\[ \\lim_{k^2\\to0}\\frac{k^2}{k^2(1-c_0-c_1k^2-\\cdots)}=\\boldsymbol{\\frac{1}{1-c_0}}\\qquad(c_0\\ne1). \\]\nこれは光子の場のくりこみ定数 $Z_3$ にあたり，物理的な電荷は $q^2\\to q^2/(1-c_0)$ と読み替えられる．摂動論では $c_0=O(q^2)$ で小さいので $c_0\\ne1$ は自動的にみたされる．（$c_0=1$ なら $k^2=0$ に単純な極は無く，この留数は定義できない．）\nポイントは，ワード恒等式のため $\\Pi^{\\mu\\nu}$ 全体が $k^2$ か $k^\\mu k^\\nu$ に比例し，$k\\to0$ で残る $g^{\\mu\\nu}$ に比例した定数（質量項 $m^2g^{\\mu\\nu}$）が現れないことである．\n\n(3) $\\Pi=\\dfrac{q^2}{\\pi k^2}$ を代入すると分母は $k^2\\Bigl(1-\\dfrac{q^2}{\\pi k^2}\\Bigr)=k^2-\\dfrac{q^2}{\\pi}$．極は $k^2=q^2/\\pi$ に移るので，光子の質量は\n\\[ m^2=\\frac{q^2}{\\pi},\\qquad m=\\boldsymbol{\\frac{q}{\\sqrt\\pi}}. \\]\nこのとき $\\Pi^{\\mu\\nu}=\\dfrac{q^2}{\\pi}\\Bigl(g^{\\mu\\nu}-\\dfrac{k^\\mu k^\\nu}{k^2}\\Bigr)$ で，ワード恒等式（横波性）を保ったまま $g^{\\mu\\nu}$ に比例した定数項 $\\frac{q^2}{\\pi}g^{\\mu\\nu}$ が現れている．その代償が $k^\\mu k^\\nu/k^2$ の極である．\n\nヒッグス機構との比較．位相 $\\theta$ だけが残った荷電スカラー場（ゴールドストーン場）とゲージ場の結合を $\\mathcal L=\\frac12(\\partial_\\mu\\theta-mA_\\mu)^2$ とすると，展開して $\\frac{m^2}2A_\\mu A^\\mu-mA^\\mu\\partial_\\mu\\theta+\\frac12(\\partial\\theta)^2$．光子の自己エネルギーへの寄与は\n・直接の項：$im^2g^{\\mu\\nu}$．\n・$\\theta$ の交換：頂点 $\\mp mk^\\mu$ を 2 つと $\\theta$ の伝播関数 $i/k^2$ をつないで $-im^2\\dfrac{k^\\mu k^\\nu}{k^2}$．\n足すと $i\\Pi^{\\mu\\nu}=im^2\\Bigl(g^{\\mu\\nu}-\\dfrac{k^\\mu k^\\nu}{k^2}\\Bigr)=i(k^2g^{\\mu\\nu}-k^\\mu k^\\nu)\\dfrac{m^2}{k^2}$，すなわち $\\Pi(k^2)=m^2/k^2$ で，(3) と同じ形になる．$1/k^2$ の極は質量 0 のゴールドストーン粒子の伝播で，これが光子の縦の成分として吸収される．シュウィンガー模型では，2 次元の質量 0 のフェルミオンとその反粒子が同じ向きに光速で走る対が質量 0 の束縛状態のようにふるまい（ボソン化ではカレントが質量 0 のスカラー場で書ける），その極が同じ役割を果たす（記憶による，要確認）．\n\n【確認】\n・(1)：$A=-k^2B$ を戻すと $k_\\mu\\Pi^{\\mu\\nu}=-k^2Bk^\\nu+Bk^2k^\\nu=0$．\n・(2) の足し上げを，4×4 の行列で添字を縮約して SymPy で計算し，上の $D^{\\mu\\nu}$ と厳密に一致することを確かめた．$\\Pi\\to0$ で裸の伝播関数に戻る．\n・質量項だけの挿入 $im^2g^{\\mu\\nu}$ を同じ方法で足し上げると $-ig/(k^2-m^2)$（質量 $m$ のベクトル粒子）となり，(3) の分母と同じ $k^2-m^2$ を与える．\n・次元：2 次元では作用 $\\int d^2x\\,\\frac14F^2$ が無次元なので $A$ は無次元，$q$ は質量の次元をもつ．$m=q/\\sqrt\\pi$ は次元が合う．$q\\to0$ で $m\\to0$．\n・4 次元の QED では電子が質量をもつので $\\Pi$ は $k^2=4m_e^2$ より下で正則で，(2) が当てはまる．フェルミオンが質量 0 でも 4 次元では $\\Pi\\sim\\log(-k^2)$ 程度の特異性で，$k^2\\log k^2\\to0$ なので極は $k^2=0$ に留まる．$1/k^2$ という強い特異性が要ることがわかる．\n\n【解釈】ゲージ不変性（ワード恒等式）は「光子に質量を与えてはいけない」とは言っていない．言っているのは，質量を与えるには $\\Pi^{\\mu\\nu}$ が $g^{\\mu\\nu}-k^\\mu k^\\nu/k^2$ の形，すなわち $k^2=0$ の極をもたねばならない，ということである．その極は質量 0 の粒子（ゴールドストーン粒子，またはシュウィンガー模型の質量 0 のフェルミオン対）が光子と混ざることを表し，その自由度が光子の縦の成分になって質量のあるベクトル粒子ができる．通常の QED ではそのような質量 0 の状態が無いので，光子は質量 0 のまま，くりこみで電荷の大きさだけが $1/(1-c_0)$ 倍に変わる．"
+    }
+  ]
+}

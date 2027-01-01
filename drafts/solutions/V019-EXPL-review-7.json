@@ -1,0 +1,74 @@
+{
+ "schema": "spinoza.draftReview/1",
+ "reviewer": "AI（独立の検算，下書きの作成者とは別）",
+ "note": "AI の判定。人の確認前",
+ "items": [
+  {
+   "id": "QF-09-108",
+   "verdict": "fix",
+   "answersAgree": true,
+   "newErrors": [
+    {
+     "quote": "（超弦理論で ND 方向が 8 本の配置が特別になることのボソン弦版）",
+     "problem": "超弦理論との対応づけが不正確．超弦理論の NS セクターでは 1 方向あたりのゼロ点が NN/DD で $-\\frac1{24}-\\frac1{48}=-\\frac1{16}$，ND で $+\\frac1{48}+\\frac1{24}=+\\frac1{16}$ なので $a_{\\rm NS}=-\\frac12+\\frac{\\nu}{8}$ となり，基底状態がちょうど質量ゼロになる（ボソン弦の $\\nu=16$ に対応する）のは $\\nu=4$ である．$\\nu=8$（D0–D8 など）は別の理由で特別（$a_{\\rm NS}=+\\frac12$，超対称性が残る条件 $\\nu\\equiv0\\pmod 4$ の一つ）なので，「そのボソン弦版」という対応には根拠がない．",
+     "corrected": "（超弦理論の NS セクターでは同じ計算が $a=-\\frac12+\\frac{\\nu}{8}$ を与え，$\\nu=4$ で基底状態が質量ゼロになる）"
+    }
+   ],
+   "remainingGaps": [],
+   "assumptionConcerns": [],
+   "betterThanOriginal": true,
+   "themeOk": null,
+   "detail": "独立検算：mpmath で $\\frac12\\zeta(-1)=-0.041667$，$\\frac12\\zeta(-1,\\frac12)=+0.020833$，$a(\\nu)=-1+\\nu/16$．SymPy で $\\alpha'M^2=N-1+\\nu/16+d^2/(4\\pi^2\\alpha')$ を解き (a) $d=2\\pi\\sqrt{\\alpha'}$，(b) $\\nu=16$，(c) $d=\\pi\\sqrt{2\\alpha'}$ で公式と一致．下書きの $\\alpha_0=d/(\\pi\\sqrt{2\\alpha'})$，$\\frac12\\alpha_0^2=d^2/(4\\pi^2\\alpha')$，$(2^s-1)\\zeta(s)$ による半整数和，カットオフ展開 $\\epsilon^{-2}-\\frac1{12}$ と $\\epsilon^{-2}+\\frac1{24}$（発散部が共通）はいずれも正しい．$a=-1$ を第 1 励起ベクトル（24 成分）のローレンツ不変性から正当化する議論も標準的で正しい．監査の 2 点（正則化の正当化と $a=-1$ の関係，$\\nu=16$ の意味）はともに閉じている．唯一の問題は (b) の解釈の括弧書きで，超弦理論で対応するのは $\\nu=4$（NS セクター $a=-\\frac12+\\nu/8$）であり「ND 8 本」との対応は誤り．差し替えれば採用可．"
+  },
+  {
+   "id": "QM-06-079",
+   "verdict": "adopt",
+   "answersAgree": true,
+   "newErrors": [],
+   "remainingGaps": [],
+   "assumptionConcerns": [],
+   "betterThanOriginal": true,
+   "themeOk": null,
+   "detail": "独立検算：$\\mu=1.3,E=-0.37,L=0.8,\\beta=0.21,e^2=1.1$ で $J_r$ の数値積分 2.318077 が式 $2\\pi(-L_\\beta+e^2\\sqrt{\\mu/(-2E)})$ と一致（下書きの数値と同じ），$2\\pi(L/L_\\beta-1)=-1.6676$．SymPy で $\\Delta\\varphi$ の展開 $-2\\pi\\mu\\beta/L^2+O(\\beta^2)$，$\\partial E/\\partial\\beta|_{\\beta=0}\\cdot a_0^2n^3(l+\\frac12)=1$ を確認し (5) が公式と一致．$r=c-h\\cos u$ 置換による $\\int\\sqrt{(r-r_1)(r_2-r)}/r\\,dr=\\pi(c-\\sqrt{r_1r_2})$，$-\\partial J_r/\\partial L=2\\pi L/L_\\beta$，$l'\\simeq l+\\epsilon/(2l+1)$ と 1 次のエネルギー $\\mu^2e^4\\beta/(\\hbar^4n^3(l+\\frac12))$，水素の $\\langle1/r^2\\rangle$ の値 1/4, 1/12, 2/27, 2/81, 2/135 もすべて正しい．$r^{-l'}$ 解の排除（$\\beta>0$ で $l'>0$ なので運動エネルギー積分が発散）も正しい．縮退摂動で HF を使える理由（$1/r^2$ が $nlm$ 基底で対角）も適切．監査の 2 点（$J_r$ の積分の引用，$\\langle1/r^2\\rangle$ の直接確認）はともに閉じている．"
+  },
+  {
+   "id": "WV-06-057",
+   "verdict": "adopt",
+   "answersAgree": true,
+   "newErrors": [],
+   "remainingGaps": [],
+   "assumptionConcerns": [],
+   "betterThanOriginal": true,
+   "themeOk": null,
+   "detail": "独立検算：SymPy で $\\alpha=2\\arcsin(n\\sin\\frac\\theta2)-\\theta$ の $n$ 微分が $2\\sin(\\theta/2)/\\sqrt{1-n^2\\sin^2(\\theta/2)}$ に一致．(2) は線形近似から公式の $\\theta$ を再導出．光線追跡（入射角を $\\bar n$ の最小偏角に固定）で $n_1=1.620,n_2=1.632$：$\\phi=1^\\circ$ で $\\theta=56.016^\\circ$，$i=49.779^\\circ$，実際の $\\phi=1.000063^\\circ$（相対誤差 $6.3\\times10^{-5}$）；$\\phi=5^\\circ$ で $\\theta=74.66^\\circ$，$i=80.40^\\circ$，実際 $5.190^\\circ$（3.8%）．$2\\arcsin(1/1.626)=75.90^\\circ$，$d\\alpha/dn=1.45445$．下書きの数値はすべて一致．(0) の $d\\alpha/dr_1=n[f(r_1)-f(r_2)]$ と $f$ の単調性による対称性の証明，入射を固定した微分と $\\partial\\alpha/\\partial i_1=0$ による一致の説明，中点展開で誤差 $O(\\Delta n^3)$，上限の理由（$r_1\\le\\theta_c$）も正しい．誤差の目安 $(\\phi\\tan i)^2/8$ は 5.3e-5／3.3% で実際の 6.3e-5／3.8% と「程度」として妥当．監査の 2 点（対称性の前提，線形近似の破れ）はともに閉じている．"
+  },
+  {
+   "id": "EM-07-237",
+   "verdict": "fix",
+   "answersAgree": true,
+   "newErrors": [],
+   "remainingGaps": [
+    {
+     "quote": "$\\dot E$ を時間 $T_r$ かけて滑らかに立ち上げると，旋回の振幅は $\\Omega T_r$ が大きいほど急に小さくなる（数値例：$\\Omega T_r=2,20,60$ で $v_p$ に対する比が $0.91,\\ 0.021,\\ 4\\times10^{-4}$）．",
+     "problem": "立ち上げの関数形を示していない．旋回の残り振幅は形に強く依存する：$\\dot E$ を直線的に（一定の傾きで）立ち上げると $\\Omega T_r=2,20,60$ で $0.84,\\ 0.054,\\ 0.033$ とゆっくりしか減らない．0.91, 0.021, $4\\times10^{-4}$ は $\\dot E$ を $\\frac12(1-\\cos(\\pi t/T_r))$ の形で立ち上げた場合の値（mpmath で再現）．形を明記しないと数値が検証できず，「急に小さくなる」も一般には言えない．",
+     "corrected": "$\\dot E$ を時間 $T_r$ かけて滑らかに（たとえば $\\dot E(t)=\\dot E\\cdot\\frac12\\bigl(1-\\cos(\\pi t/T_r)\\bigr)$，$0\\le t\\le T_r$ の形で）立ち上げると，旋回の振幅は $\\Omega T_r$ が大きいほど急に小さくなる（この形での数値例：$\\Omega T_r=2,20,60$ で $v_p$ に対する比が $0.91,\\ 0.021,\\ 4\\times10^{-4}$．角のある直線的な立ち上げでは減り方がずっと遅い）．"
+    }
+   ],
+   "assumptionConcerns": [],
+   "betterThanOriginal": true,
+   "themeOk": null,
+   "detail": "独立検算：SymPy dsolve で $v_x=\\frac{m\\dot E}{qB^2}(1-\\cos\\Omega t)$，$v_y=\\frac{\\dot E}{qB^2}(m\\sin\\Omega t-qBt)$ を得て公式と一致（平均 $\\dot E/(B\\Omega)$）．$\\varepsilon_\\perp=1+\\rho/(\\epsilon_0B^2)$ は $\\rho=n(m_p+m_e)$ で 1891（$m_p$ のみで 1890）$\\approx1.9\\times10^3$，$v_A=6.9\\times10^6$ m/s，$\\Omega_i=9.6\\times10^7\\,\\mathrm{s^{-1}}$ も一致．一般の $E(t)$ の非旋回解 $v_x=\\frac1{B\\Omega}(\\dot E-\\dddot E/\\Omega^2+\\cdots)$（$\\ddot v_x+\\Omega^2v_x=q\\dot E/m$ から）と，旋回の大きさ $=v_p$，$v_p/v_E=1/(\\Omega t)$，エネルギー収支も正しい．監査の指摘（緩変化条件の定量化と旋回成分の意味）は閉じている．滑らかな立ち上げの数値例は $\\frac12(1-\\cos)$ 型の立ち上げなら再現できるが，関数形が書かれていないので明記が必要（直線的立ち上げでは 0.84, 0.054, 0.033）．軽微な修正で採用可．"
+  },
+  {
+   "id": "SS-07-003",
+   "verdict": "adopt",
+   "answersAgree": true,
+   "newErrors": [],
+   "remainingGaps": [],
+   "assumptionConcerns": [],
+   "betterThanOriginal": true,
+   "themeOk": null,
+   "detail": "独立検算：$v_F^2=2E_F/m$ で $\\kappa=\\pi^2nk_B^2T\\tau/(3m)$，$L=\\pi^2k_B^2/(3q^2)=2.443\\times10^{-8}$，$L_c=3k_B^2/(2q^2)=1.114\\times10^{-8}\\ \\mathrm{W\\,\\Omega/K^2}$，比 2.19 で公式と一致．銅 $E_F=7$ eV，293 K で $E_F/k_BT\\approx277$，比熱の過大 $3E_F/(\\pi^2k_BT)\\approx84$，$v^2$ の過小 $2E_F/(3k_BT)\\approx185$（下書きの 85, 180 と整合），$\\kappa=2.443\\times10^{-8}\\times293\\times5.9\\times10^7\\approx422$ W/(m K)（実測約 400）．同じ $\\tau$ を使える条件（弾性散乱：低温の不純物散乱，$T\\gtrsim\\Theta_D$ の準弾性フォノン散乱），中間温度での小角非弾性散乱による $L$ の減少，$\\kappa_{\\rm ph}$ による測定値の増加，電流ゼロ条件の補正 $(k_BT/E_F)^2$ はいずれも標準的な議論（Ashcroft–Mermin）で正しい．監査の指摘（緩和時間の同一性と格子熱伝導の無視）は閉じている．"
+  }
+ ]
+}

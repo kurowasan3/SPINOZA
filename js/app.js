@@ -438,6 +438,32 @@ function mountProblemDiagrams(pid) {
     math(box);
   });
 }
+// 答えを見たあと：この問題が入っている「導出の道筋」（data/derivations.json）。導く → 使う → 条件を変える → 成立条件の順に問題を並べる
+function mountDerivationPath(pid) {
+  M_CAT.loadDerivations().then(D => {
+    const box = $('#pderiv'), hits = D.byProblem.get(pid) || [];
+    if (!box || !hits.length || box.dataset.done) return;
+    box.dataset.done = '1';
+    const label = Object.fromEntries(M_CAT.DERIV_STAGES);
+    const one = ({ item: it, stage }) => {
+      const rows = M_CAT.DERIV_STAGES.map(([st, name]) => {
+        const ids = ((it.stages || {})[st] || []).filter(id => entryById.has(id));
+        if (!ids.length) return '';
+        return `<li><div class="dv-st">${name}</div>${ids.map(id => id === pid
+          ? `<div class="dv-here">この問題（${esc(id)}）</div>`
+          : resRow(entryById.get(id))).join('')}</li>`;
+      }).join('');
+      const facts = [['仮定', it.assumptions], ['成り立つ範囲', it.validity], ['破綻する場合', it.breakdown]]
+        .filter(([, v]) => v && v.length).map(([k, v]) => `<div><b>${k}</b>：${esc(Array.isArray(v) ? v.join('・') : v)}</div>`).join('');
+      return `<details class="pderiv"><summary>導出の道筋：${esc(it.name)}（この問題は「${label[stage]}」）</summary>
+        <div class="dv-result">$${esc(it.result || '')}$</div><div class="dv-facts small">${facts}</div>
+        <ol class="dv-stages">${rows}</ol></details>`;
+    };
+    box.innerHTML = hits.map(one).join('') + `<p class="muted small">導出の道筋は ${D.status === 'human-checked' ? '人が確認済み' : 'AI 作成・人の確認前'}です。</p>`;
+    math(box);
+    $$('.res-row', box).forEach(b => b.addEventListener('click', () => openIds([b.dataset.pid])));
+  });
+}
 // 構造化解説（あれば）を解説の枠の先頭に出し、旧形式の解説は「これまでの解説」として折りたたむ（旧形式は消さない）
 let exCleanup = null;
 function exCtx() {
@@ -2100,6 +2126,7 @@ function renderWritten(step, e) {
     math(fb);
     mountAnswerFigures(fb);
     mountProblemDiagrams(e.id);
+    mountDerivationPath(e.id);
     mountProblemExplanation(e.id);
     addDisputeButtons();
     $$('#self button').forEach(btn => btn.addEventListener('click', () => grade(btn.dataset.g)));
@@ -2112,7 +2139,7 @@ function renderWritten(step, e) {
         <div class="qhtml sol">${solutionSections(formatSolution(b.s)) || '（解説なし）'}</div>
         ${b.af ? answerFigureHTML(b.af) : ''}
         ${b.k ? `<div class="keypoint"><b>核となるアイデア</b>${b.k}</div>` : ''}
-        ${techChipsHTML(e.id)}<div id="pdiag"></div>
+        ${techChipsHTML(e.id)}<div id="pdiag"></div><div id="pderiv"></div>
         ${e.th || e.tg ? `<div class="methods">${e.th ? `<span class="chip plain">${e.th}</span>` : ''}${(e.tg || []).map(t => `<span class="chip plain">${esc(t)}</span>`).join('')}</div>` : ''}
         ${glossaryHTML(b.q + b.s + b.k)}
       </div>`;
@@ -2215,7 +2242,7 @@ function renderWritten(step, e) {
         ${similarTo(state, e.id, session.steps.map(st => st.pid), TECH && TECH.byProblem) ? `<button class="btn" id="similar">類題を1問追加</button>` : ''}
         <button class="btn primary" id="next">${session.i + 1 < session.steps.length ? '次へ' : '結果を見る'}</button>
       </div>`;
-    math(after); mountAnswerFigures(after); mountProblemDiagrams(e.id); mountProblemExplanation(e.id);
+    math(after); mountAnswerFigures(after); mountProblemDiagrams(e.id); mountDerivationPath(e.id); mountProblemExplanation(e.id);
     $('#similar')?.addEventListener('click', (ev) => addSimilar(e.id, ev.currentTarget));
     bindRecall(e.id, sg);
     $$('#feel button').forEach(btn => btn.addEventListener('click', () => {

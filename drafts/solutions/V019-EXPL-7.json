@@ -1,0 +1,202 @@
+{
+  "schema": "spinoza.solutionDrafts/1",
+  "group": "V019-EXPL-7",
+  "note": "AI の下書き。content には未適用。人の確認の後に反映",
+  "drafted": "2026-12-27",
+  "items": [
+    {
+      "id": "PP-03-083",
+      "status": "ai-draft",
+      "issuesFound": [
+        {
+          "kind": "wrong_value",
+          "where": "answer (3), solutions[0] (3)",
+          "detail": "「位相空間だけ」の比を 5.5 倍としているが，純粋な二体位相空間は $\\Gamma\\propto p/m_\\pi^2$ で比は $p_e/p_\\mu=2.34$．$5.49$ は $|\\mathcal M|^2$ から $m_\\ell^2$ だけを外した（擬スカラー型の結合に相当する）比である．2 通りを区別して書いた．1 より大きいという結論はどちらでも同じ．"
+        },
+        {
+          "kind": "gap",
+          "where": "solutions[0] (2)",
+          "detail": "「振幅が $\\sqrt{1-\\beta}$ に比例」から $\\Gamma\\propto m_\\ell^2(m_\\pi^2-m_\\ell^2)^2$ への段階が無かった．振幅の重み $\\sqrt{E_\\ell-p}$ と $E_\\ell-p=m_\\ell^2/m_\\pi$ から $|\\mathcal M|^2\\propto m_\\ell^2(m_\\pi^2-m_\\ell^2)$ を出し，二体位相空間 $\\int d\\Phi_2=p/(4\\pi m_\\pi)$ を導いて掛けた．トレースによる別の導出も付けた．"
+        },
+        {
+          "kind": "gap",
+          "where": "solutions[0] (2)",
+          "detail": "角運動量の議論で軌道角運動量の $z$ 成分が 0 になる理由と，スピンの向き・ヘリシティの符号の約束を明記した．"
+        },
+        {
+          "kind": "unstated_assumption",
+          "where": "solutions[0] 全体",
+          "detail": "4点相互作用近似，$f_\\pi$ などが比で消えること（レプトン普遍性），放射補正の無視を【前提】に書いた．"
+        }
+      ],
+      "reviewerClaimsRejected": [],
+      "answerIssue": {
+        "kind": "wrong_value",
+        "detail": "(3) の公式の答え「1より大きい（約5.5倍）」の数値は，問題文の「位相空間だけで考えると」を文字どおり読むと誤り．純粋な二体位相空間の比は $p_e/p_\\mu=2.34$．$5.49=(m_\\pi^2-m_e^2)^2/(m_\\pi^2-m_\\mu^2)^2$ は $m_\\ell^2$ の因子だけを外した比．修正案：答えを「1より大きい（二体位相空間の比は $p_e/p_\\mu\\approx2.3$；$m_\\ell^2$ の因子だけを除くと約 5.5）」とするか，問題文を「ヘリシティ抑制の因子 $m_\\ell^2$ が無いとすると」に変える．定性的な結論（1より大きい）は正しい．監査の指摘と一致．",
+        "sources": [
+          "二体崩壊幅 $\\Gamma=p|\\mathcal M|^2/(8\\pi m_\\pi^2)$ の手での導出（本解説の (2)）",
+          "数値：$p_e/p_\\mu=2.3425$，$(m_\\pi^2-m_e^2)^2/(m_\\pi^2-m_\\mu^2)^2=5.4872$"
+        ]
+      },
+      "themeProposal": null,
+      "checks": [
+        "数値（Python）：$p_e=69.784$，$1-\\beta_e=2.681\\times10^{-5}$，$p_\\mu=29.791$，$1-\\beta_\\mu=0.7286\\,\\mathrm{MeV}$ 単位で公式の (1) と一致．$E_\\ell-p=m_\\ell^2/m_\\pi$ も数値で一致（$e$：$1.871\\times10^{-3}$，$\\mu$：$79.99$）",
+        "数値：$\\Gamma_e/\\Gamma_\\mu=2.3389\\times10^{-5}\\times5.4872=1.2834\\times10^{-4}$．公式の (2) $1.28\\times10^{-4}$ と一致",
+        "数値（numpy，ディラック表示の $\\gamma$ 行列）：$\\mathrm{tr}[\\not p_\\nu\\not P(1-\\gamma_5)(\\not p_\\ell-m_\\ell)(1+\\gamma_5)\\not P]$ が $4m_\\ell^2(m_\\pi^2-m_\\ell^2)$ に一致（$e$：$20346.05$，$\\mu$：$3.7135\\times10^8$，相対誤差 $10^{-12}$ 以下）",
+        "数値：擬スカラー型 $\\bar u_\\nu(1+\\gamma_5)v_\\ell$ のトレースに $p$ を掛けた比が $5.4872$ となり，5.49 が「$m_\\ell^2$ を外した比」であることを確認",
+        "手計算：$\\int d\\Phi_2=p/(4\\pi m_\\pi)$（$d(E_\\ell+E_\\nu)/dp=pm_\\pi/(E_\\ell E_\\nu)$）",
+        "(3)：純粋な位相空間の比 $p_e/p_\\mu=2.3425$．公式の「約5.5倍」とは不一致（answerIssue）"
+      ],
+      "solution": "【方針】(1) は二体崩壊の運動学で決まる．(2) はまず角運動量保存で $\\ell^+$ のヘリシティを決める．次に $V-A$ の流れが「逆のヘリシティ」の $\\ell^+$ と結合する振幅が $\\sqrt{E_\\ell-p}=\\sqrt{E_\\ell(1-\\beta_\\ell)}$ に比例することから行列要素 $|\\mathcal M|^2$ を求め，二体の位相空間の因子を掛けて崩壊幅を導く．(3) は「位相空間だけ」が何を指すかを区別して答える．\n\n【前提】\n・$c=\\hbar=1$．$\\pi^+$ の静止系で $\\ell^+$ は $+z$ 向き，$\\nu_\\ell$ は $-z$ 向きに飛ぶとする．ヘリシティはスピンの運動方向成分の符号で表し，右巻きを $+\\frac12$，左巻きを $-\\frac12$ とする．\n・弱い相互作用は $V-A$ 型の4点相互作用で近似する（$W$ の運動量依存は $m_\\pi^2/m_W^2\\sim3\\times10^{-6}$ 程度で無視できる；概数）．$\\pi^+$ 側の行列要素は $\\langle0|A^\\mu|\\pi^+(P)\\rangle\\propto f_\\pi P^\\mu$（$f_\\pi$ は崩壊定数）で，ベクトル部分は $\\pi$ のパリティにより寄与しない．$G_F$，$|V_{ud}|$，$f_\\pi$ は $e$ と $\\mu$ で共通（レプトン普遍性）なので，比では消える．\n・放射補正（実光子・仮想光子）は無視する．これによる比の補正は数％程度（概数，要確認）．\n・ニュートリノは質量 0 で，左巻きの状態だけが作られる．\n\n【導出】\n(1) 運動量保存で $|\\vec p_\\ell|=|\\vec p_\\nu|=p$，エネルギー保存 $m_\\pi=\\sqrt{p^2+m_\\ell^2}+p$ を解いて\n\\[ p=\\frac{m_\\pi^2-m_\\ell^2}{2m_\\pi},\\qquad E_\\ell=\\frac{m_\\pi^2+m_\\ell^2}{2m_\\pi},\\qquad \\beta_\\ell=\\frac p{E_\\ell}=\\frac{m_\\pi^2-m_\\ell^2}{m_\\pi^2+m_\\ell^2},\\qquad 1-\\beta_\\ell=\\frac{2m_\\ell^2}{m_\\pi^2+m_\\ell^2}. \\]\n数値は $e$：$p=69.78\\,\\mathrm{MeV}$，$1-\\beta_e=2.68\\times10^{-5}$．$\\mu$：$p=29.79\\,\\mathrm{MeV}$，$1-\\beta_\\mu=0.729$．後で使う量として $E_\\ell-p=\\dfrac{m_\\ell^2}{m_\\pi}$ も得る．\n\n(2) 角運動量．終状態の2粒子は $z$ 軸に沿って運動するので，軌道角運動量 $\\vec L=\\vec r\\times\\vec p$ の $z$ 成分は 0 である．$\\pi$ のスピンは 0 なので，スピンの $z$ 成分の和も 0：$s_z(\\ell^+)+s_z(\\nu)=0$．$\\nu$ は $-z$ 向きに走る左巻きなので $s_z(\\nu)=+\\frac12$，よって $s_z(\\ell^+)=-\\frac12$．$\\ell^+$ は $+z$ 向きに走るので，そのヘリシティは $-\\frac12$（左巻き）である．\n\n一方，$V-A$ の流れ $\\bar u_\\nu\\gamma^\\mu(1-\\gamma_5)v_\\ell$ は，$\\ell^+$ の左手カイラリティ射影のうち反粒子として右巻きに対応する成分としか結合しない．質量 0 の反レプトンならヘリシティ $+\\frac12$（右巻き）だけが作られる．これが「本来の弱い相互作用が好む」向きで，角運動量保存が要求する $-\\frac12$ とは逆である．\n\n振幅の大きさ．質量 $m_\\ell$ のスピノルをカイラル表示で書くと（規格化 $\\bar vv=-2m_\\ell$），ヘリシティの固有状態は2つのカイラル成分を重み $\\sqrt{E_\\ell+p}$ と $\\sqrt{E_\\ell-p}$ で含む．$V-A$ が結合するカイラル成分は，好むヘリシティでは重み $\\sqrt{E_\\ell+p}$，逆のヘリシティでは重み $\\sqrt{E_\\ell-p}=\\sqrt{E_\\ell}\\sqrt{1-\\beta_\\ell}$ をもつ．$\\pi$ 側は $P^\\mu=(m_\\pi,\\vec 0)$ で時間成分だけが効き，ニュートリノのスピノルは $\\sqrt{2E_\\nu}=\\sqrt{2p}$ の重みをもつので\n\\[ |\\mathcal M|^2\\propto m_\\pi^2\\cdot E_\\nu\\cdot(E_\\ell-p)=m_\\pi^2\\cdot p\\cdot\\frac{m_\\ell^2}{m_\\pi}=\\frac12\\,m_\\ell^2\\,(m_\\pi^2-m_\\ell^2). \\]\n同じ結果はスピン和のトレースからも出る：$f_\\pi P_\\mu\\bar u_\\nu\\gamma^\\mu(1-\\gamma_5)v_\\ell$ でディラック方程式 $\\bar u_\\nu\\not p_\\nu=0$，$\\not p_\\ell v_\\ell=-m_\\ell v_\\ell$ と $P=p_\\ell+p_\\nu$ を使うと $P_\\mu\\bar u_\\nu\\gamma^\\mu(1-\\gamma_5)v_\\ell=-m_\\ell\\,\\bar u_\\nu(1+\\gamma_5)v_\\ell$ となり，振幅に $m_\\ell$ が直接現れて\n\\[ \\sum_{\\rm spin}|\\mathcal M|^2\\propto m_\\ell^2\\,\\mathrm{tr}\\bigl[\\not p_\\nu(1+\\gamma_5)(\\not p_\\ell-m_\\ell)(1-\\gamma_5)\\bigr]=8m_\\ell^2\\,(p_\\nu\\cdot p_\\ell)=4m_\\ell^2(m_\\pi^2-m_\\ell^2). \\]\n\n位相空間．静止した質量 $m_\\pi$ の粒子の二体崩壊幅は\n\\[ \\Gamma=\\frac1{2m_\\pi}\\int|\\mathcal M|^2d\\Phi_2,\\qquad \\int d\\Phi_2=\\int\\frac{d^3p}{(2\\pi)^3\\,2E_\\ell\\,2E_\\nu}\\,2\\pi\\,\\delta(m_\\pi-E_\\ell-E_\\nu)=\\frac{p}{4\\pi m_\\pi} \\]\n（$d(E_\\ell+E_\\nu)/dp=pm_\\pi/(E_\\ell E_\\nu)$ を使った）．$|\\mathcal M|^2$ は等方的なので $\\Gamma=\\dfrac{p\\,|\\mathcal M|^2}{8\\pi m_\\pi^2}$．以上から\n\\[ \\Gamma_\\ell\\propto p\\cdot m_\\ell^2(m_\\pi^2-m_\\ell^2)\\propto\\frac{m_\\ell^2(m_\\pi^2-m_\\ell^2)^2}{m_\\pi^3}. \\]\n比は（$G_F,|V_{ud}|,f_\\pi,m_\\pi$ が消えて）\n\\[ \\frac{\\Gamma_e}{\\Gamma_\\mu}=\\frac{m_e^2}{m_\\mu^2}\\left(\\frac{m_\\pi^2-m_e^2}{m_\\pi^2-m_\\mu^2}\\right)^2=2.339\\times10^{-5}\\times5.487=\\boldsymbol{1.28\\times10^{-4}}. \\]\n\n(3) 「位相空間だけ」の意味で答えが変わるので2通りを区別する．\n・文字どおり $|\\mathcal M|^2$ を定数とみる（純粋な二体位相空間）：$\\Gamma_\\ell\\propto p_\\ell/m_\\pi^2$ なので $\\Gamma_e/\\Gamma_\\mu=p_e/p_\\mu=69.78/29.79=\\boldsymbol{2.34}$．\n・ヘリシティ抑制の因子 $m_\\ell^2$ だけを外す：$\\Gamma_\\ell\\propto(m_\\pi^2-m_\\ell^2)^2$ で比は $5.49$．これは $\\pi$ が擬スカラー型の結合 $\\bar u_\\nu(1+\\gamma_5)v_\\ell$（係数がレプトンの質量によらないもの）で崩壊すると仮定した場合の比に当たる．\nどちらの意味でも $\\boldsymbol{\\Gamma_e/\\Gamma_\\mu>1}$ で，電子のほうが運動量が大きく崩壊しやすいはずである．実際の値 $1.28\\times10^{-4}$ はそれより 4 桁ほど小さく，運動学ではなく相互作用の構造（$V-A$ とヘリシティ）で決まっている．\n\n【確認】\n・$m_\\ell\\to0$ で $\\Gamma_\\ell\\to0$（ヘリシティ抑制が完全になる），$m_\\ell\\to m_\\pi$ で $\\Gamma_\\ell\\to0$（位相空間が閉じる）．両端で 0 になる形は物理的に正しい．\n・$1-\\beta_\\ell=2m_\\ell^2/(m_\\pi^2+m_\\ell^2)$ は $m_\\ell\\to0$ で 0，$m_\\ell\\to m_\\pi$ で 1（$\\ell$ が静止）．\n・振幅の2つの方法（ヘリシティの重み $\\sqrt{E_\\ell-p}$ と，トレース $4m_\\ell^2(m_\\pi^2-m_\\ell^2)$）が同じ $m_\\ell$ 依存を与える．数値でもディラック行列を使ったトレースが $4m_\\ell^2(m_\\pi^2-m_\\ell^2)$ と一致した．\n・次元：$\\Gamma\\propto G_F^2f_\\pi^2\\,m_\\ell^2(m_\\pi^2-m_\\ell^2)^2/m_\\pi^3$ で $G_F^2$ が $[\\mathrm{質量}]^{-4}$，$f_\\pi^2$ が $[\\mathrm{質量}]^2$ なので全体は $[\\mathrm{質量}]^1$．\n・放射補正を含めた理論値・実験値はおよそ $1.23\\times10^{-4}$（概数，要確認）で，木の近似 $1.28\\times10^{-4}$ と数％で合う．\n\n【解釈】電子は $1-\\beta_e\\approx3\\times10^{-5}$ とほぼ光速で，ヘリシティがほぼカイラリティに等しい．そのため角運動量保存が要求する「逆の」ヘリシティの振幅は $\\sqrt{1-\\beta_e}\\sim5\\times10^{-3}$ 程度に抑えられ，崩壊幅は $10^{-5}$ 程度抑制される．ミューオンは $\\beta_\\mu\\approx0.27$ と遅く，ほとんど抑制されない．位相空間の直感（$\\Gamma_e/\\Gamma_\\mu>1$）と逆の結果は，$\\pi$ が軸性ベクトルの流れ（$V-A$ の $A$）を通して崩壊することの直接の証拠であり，比の精密な測定はレプトン普遍性の検証にも使われる．"
+    },
+    {
+      "id": "QF-09-064",
+      "status": "ai-draft",
+      "issuesFound": [
+        {
+          "kind": "premise_mismatch",
+          "where": "solutions[0] (3)",
+          "detail": "「BPS 質量は電荷について線形な $|\\vec x_a-\\vec x_b|$」は誤り．電荷に線形なのは中心電荷のベクトル $\\vec Z_{ab}=\\vec x_a-\\vec x_b$ で，質量 $|\\vec Z|$ は線形でない．その差が三角不等式であると書き直した．"
+        },
+        {
+          "kind": "unclear_physics",
+          "where": "solutions[0] (3)",
+          "detail": "「等号の配置で BPS 状態のスペクトルが変わりうる」は，最大超対称な理論の $\\frac12$ BPS の $W$ には当てはまらない．$W$ は模空間のどこでも存在し，閾値でスペクトルは変わらないことを明記した．"
+        },
+        {
+          "kind": "gap",
+          "where": "solutions[0] (1)(3)",
+          "detail": "生成子の規格化と質量項の符号の約束，対角・非対角以外の対が混ざらないこと，ゴールドストーン成分が吸収されることを補った．弦の描像は「導出しない標準的な対応」と断ってから使った．"
+        },
+        {
+          "kind": "imprecise",
+          "where": "answer (3), solutions[0] (3)",
+          "detail": "等号の条件「3点が一直線上」は不十分で，$\\vec x_2$ が線分 $\\vec x_1\\vec x_3$ の上にある必要がある．反例を付けた．"
+        },
+        {
+          "kind": "unstated_assumption",
+          "where": "solutions[0] (3)",
+          "detail": "BPS の議論は与えられたボース的なラグランジアンだけでは定義できず，$\\mathcal N=4$ 超対称理論のボース部分とみなす必要があることを【前提】に書いた．"
+        }
+      ],
+      "reviewerClaimsRejected": [],
+      "answerIssue": {
+        "kind": "imprecise",
+        "detail": "(3) の公式の答え「等号は3点が一直線上で」は不正確．三角不等式の等号は $\\vec x_2$ が $\\vec x_1$ と $\\vec x_3$ を結ぶ線分の上にあるときに限る（例：$x_1=0,x_3=1,x_2=2$ は一直線上だが $1<3$）．修正案：「等号は $\\vec x_2$ が線分 $\\vec x_1\\vec x_3$ 上にあるとき；$W^{13}$ が $W^{12}+W^{23}$ の閾値にある限界安定性」．(1)(2) の答えは正しい．",
+        "sources": [
+          "三角不等式の等号条件（手での確認）"
+        ]
+      },
+      "themeProposal": null,
+      "checks": [
+        "SymPy：$A=A_1T^1+A_2T^2$，$X=\\mathrm{diag}(x_1,x_2,x_3)$ で $-\\mathrm{tr}([A,X]^2)=\\frac12(x_1-x_2)^2(A_1^2+A_2^2)$．$\\mathrm{tr}(T^1T^1)=\\frac12$，$\\mathrm{tr}(T^1T^2)=0$",
+        "手計算：$[A,X]_{ab}=A_{ab}(x_b-x_a)$ から $\\mathcal L_{\\rm mass}=2\\sum_{a<b}|\\vec x_a-\\vec x_b|^2|A_{ab}|^2$，$m_{ab}=|\\vec x_a-\\vec x_b|$．公式の (1) と一致",
+        "数値：$(0,0),(3,0),(0,4)$ の距離 $m_{12}=3$，$m_{13}=4$，$m_{23}=5$．公式の (2)（質量ゼロ 3，有質量 6）と一致",
+        "三角不等式の等号条件：反例 $x_1=0,x_2=2,x_3=1$ で $m_{13}=1<3$ を確認（answerIssue）"
+      ],
+      "solution": "【方針】(1) は対角の真空期待値のまわりで $X^i$ の運動項に現れる $[A_\\mu,X^i]^2$ を計算し，ゲージ場の運動項の規格化と比べて質量を読む．(2) は $U(3)$ の生成子を対角と非対角に分けて数える．(3) は $W^{ab}$ の質量が6次元のベクトル $\\vec Z_{ab}=\\vec x_a-\\vec x_b$ の長さであることに注目する．ベクトル $\\vec Z$ は電荷について線形だが，質量 $|\\vec Z|$ は線形でない．この差が三角不等式で，等号が限界安定性に当たる．\n\n【前提】\n・ゲージ結合定数は 1 に吸収されている（一般には $m_{ab}=g|\\vec x_a-\\vec x_b|$）．エルミートな生成子 $T^A$（$A=1,\\dots,9$）を $\\mathrm{tr}(T^AT^B)=\\frac12\\delta^{AB}$ で規格化し，$A_\\mu=A^A_\\mu T^A$ と書く．このとき $-\\frac12\\mathrm{tr}F_{\\mu\\nu}F^{\\mu\\nu}=-\\frac14F^A_{\\mu\\nu}F^{A\\mu\\nu}$ で，ゲージ場は標準的に規格化されている．\n・計量 $(+,-,-,-)$ では，質量 $m$ の実ベクトル場のラグランジアンは $-\\frac14F^2+\\frac12m^2A_\\mu A^\\mu$ である．\n・$\\vec x_a$ は時空によらない定数とする．超対称な理論ではスカラーのポテンシャル $\\propto\\sum_{i<j}\\mathrm{tr}[X^i,X^j]^2$ があるが，対角行列どうしは可換なので，対角の期待値はその谷（平坦方向）にあり，(1)(2) の結果は変わらない．\n・(3) の BPS 状態の議論は，与えられたラグランジアンを最大超対称（$\\mathcal N=4$）な $U(3)$ ゲージ理論のボース部分とみなしたときのものである．ボース部分だけでは「BPS」は定義されない．\n\n【導出】\n(1) 対角の $X^i=\\mathrm{diag}(x^i_1,x^i_2,x^i_3)$ と任意の行列 $A$ について\n\\[ [A,X^i]_{ab}=A_{ab}\\,(x^i_b-x^i_a). \\]\n$D_\\mu X^i\\supset-i[A_\\mu,X^i]$ なので，運動項から $A$ の2次の項\n\\[ \\mathrm{tr}\\bigl((-i[A_\\mu,X^i])(-i[A^\\mu,X^i])\\bigr)=-\\sum_{a,b}[A_\\mu,X^i]_{ab}[A^\\mu,X^i]_{ba}=\\sum_{a,b}(x^i_a-x^i_b)^2A_{\\mu,ab}A^\\mu_{ba} \\]\nが出る．$A$ はエルミートで $A_{ba}=A_{ab}^*$ なので，$i$ について和をとると\n\\[ \\mathcal L_{\\rm mass}=2\\sum_{a<b}|\\vec x_a-\\vec x_b|^2\\,A_{\\mu,ab}A^{\\mu*}_{ab}. \\]\n対角成分 $A_{aa}$ は現れない．異なる対 $(ab)$ の間の混ざりもない．$(1,2)$ の成分を実の生成子 $T^1=\\frac12(E_{12}+E_{21})$，$T^2=\\frac12(-iE_{12}+iE_{21})$ で $A_{\\mu,12}=\\frac12(A^1_\\mu-iA^2_\\mu)$ と書くと $2|A_{12}|^2=\\frac12\\bigl((A^1)^2+(A^2)^2\\bigr)$ なので\n\\[ \\mathcal L_{\\rm mass}\\supset\\frac12|\\vec x_1-\\vec x_2|^2\\bigl(A^1_\\mu A^{1\\mu}+A^2_\\mu A^{2\\mu}\\bigr). \\]\n規格化した $-\\frac14F^AF^A$ と比べて $m_{12}=|\\vec x_1-\\vec x_2|$．$(1,3)$，$(2,3)$ も添字を付け替えるだけで同じ計算になり，$m_{ab}=|\\vec x_a-\\vec x_b|$．符号も正しい：空間成分では $A_\\mu A^\\mu=-|\\vec A|^2$ なのでエネルギーは正になる．\n\n$D_\\mu X$ の交差項 $\\partial_\\mu X\\cdot[A^\\mu,X]$ は，非対角のスカラー $X^i_{ab}$ のうち $\\vec x_a-\\vec x_b$ の方向の成分（南部–ゴールドストーン成分）と $W^{ab}$ の混合である．ユニタリーゲージでこの成分を 0 にでき，それが $W^{ab}$ の縦偏極として吸収される（ヒッグス機構）．質量の値は変わらない．\n\n(2) $U(3)$ の生成子は 9 個．\n・対角の 3 個：質量項に現れないので質量ゼロ．3点が互いに異なるので，残るゲージ群は $U(1)^3$ である．\n・非対角の 6 個（実の場 6 本＝複素の $W^{12},W^{13},W^{23}$ 3本）：\n\\[ m_{12}=|(3,0)|=3,\\qquad m_{13}=|(0,4)|=4,\\qquad m_{23}=|(-3,4)|=\\sqrt{9+16}=5. \\]\n質量ゼロ 3 本，有質量 6 本（複素 3 本）で，質量は $3,4,5$．\n\n(3) $\\vec x_a$ は6次元ユークリッド空間の点なので，三角不等式\n\\[ m_{13}=|\\vec x_1-\\vec x_3|=|(\\vec x_1-\\vec x_2)+(\\vec x_2-\\vec x_3)|\\le|\\vec x_1-\\vec x_2|+|\\vec x_2-\\vec x_3|=m_{12}+m_{23}. \\]\n等号はベクトル $\\vec x_1-\\vec x_2$ と $\\vec x_2-\\vec x_3$ が同じ向きのとき，つまり $\\vec x_2$ が $\\vec x_1$ と $\\vec x_3$ を結ぶ線分の上にあるときに限る．3点が一直線上でも $\\vec x_2$ が線分の外にあれば等号にならない（例：$x_1=0,\\ x_3=1,\\ x_2=2$ で $m_{13}=1<m_{12}+m_{23}=3$）．(2) の配置は直角三角形で $4<3+5$ なので等号ではない．\n\n電荷との関係．対角の $U(1)^3$ のもとで $W^{ab}$ の電荷は $\\vec e_a-\\vec e_b$ である（$\\vec e_a$ は3次元の単位ベクトル）．電荷は $\\vec e_1-\\vec e_3=(\\vec e_1-\\vec e_2)+(\\vec e_2-\\vec e_3)$ と足し算に従い，$W^{13}$ は $W^{12}$ と $W^{23}$ を合わせた系と同じ電荷をもつ．各状態に付く6次元のベクトル $\\vec Z_{ab}=\\vec x_a-\\vec x_b$（超対称性の代数の中心電荷に当たる）は電荷について線形で $\\vec Z_{13}=\\vec Z_{12}+\\vec Z_{23}$ を満たす．一方，質量はその長さ $|\\vec Z|$ で，電荷について線形ではない．そのため一般には $m_{13}<m_{12}+m_{23}$ で，$W^{13}$ は $W^{12}+W^{23}$ へエネルギー的に崩壊できない．等号のとき $W^{13}$ は2粒子の閾値にちょうど乗り，崩壊できるかどうかの境目にある（限界安定性）．\n\n弦の描像（ここでは導出しない標準的な対応）．この理論を平行な D3 ブレーン 3 枚の上の理論とみると，$\\vec x_a$ は（$2\\pi\\alpha'$ 倍して）ブレーン $a$ の横方向の位置を表し，$W^{ab}$ はブレーン $a$ と $b$ を結ぶ開弦である．弦の質量は張力×長さで，$m_{ab}=|\\vec x_a-\\vec x_b|$ はこの「長さ」に当たる．等号の配置では，ブレーン 1 から 3 へ張った弦がちょうどブレーン 2 を通り，そこで2本に切れてもエネルギーが変わらない．\n\n注意．最大超対称な理論の $W$ は $\\frac12$ BPS 状態で，模空間のどこでも存在する基本的な場である．等号の配置を越えても $W^{13}$ は消えず，$\\frac12$ BPS 状態のスペクトルはこの閾値で変わらない．スペクトルが壁を越えて飛ぶ現象（限界安定性の壁）は，$\\frac14$ BPS 状態や $\\mathcal N=2$ の理論などで起こるもので，ここでの $W$ には当てはまらない（一般に知られた事実で，ここでは導出しない）．\n\n【確認】\n・3点が一致する極限 $\\vec x_1=\\vec x_2=\\vec x_3$ で全ての $m_{ab}=0$ となり，9本すべて質量ゼロ（$U(3)$ が回復）．2点だけ一致すれば $U(2)\\times U(1)$ が残り，質量ゼロは 5 本になる．\n・自由度の数：有質量の $W$ 1本（実）は偏極 3 で，質量ゼロのベクトル（偏極 2）より 1 つ多い．その 1 つは非対角スカラーの 1 成分から来るので，全自由度は保存する．\n・(2) の三角形の他の不等式も成り立つ：$5\\le3+4$，$3\\le4+5$．\n・SymPy で $-\\mathrm{tr}([A,X]^2)$ を計算し，$\\frac12(x_1-x_2)^2\\bigl((A^1)^2+(A^2)^2\\bigr)$ を得た．\n\n【解釈】随伴表現のスカラーが対角の期待値をもつと，ゲージ群 $U(3)$ は $U(1)^3$ に破れ，非対角のゲージ場は「点 $a$ と点 $b$ の距離」を質量にもつ．質量が距離なので三角不等式が自動的に成り立ち，電荷が保存しても重い $W^{13}$ は軽い2つに崩壊できない．$\\vec x_2$ が線分 $\\vec x_1\\vec x_3$ の上に来たときだけ $W^{13}$ は閾値にあり，ブレーンの描像では弦が途中のブレーンで切れる配置に当たる．"
+    },
+    {
+      "id": "QM-11-116",
+      "status": "ai-draft",
+      "issuesFound": [
+        {
+          "kind": "unjustified_approx",
+          "where": "solutions[0] (1)",
+          "detail": "電子の初速の熱エネルギー，弾性衝突のエネルギー損失，高い準位の励起を無視する条件が無かった．それぞれ小さいパラメータ（$k_BT/\\varepsilon_1\\sim0.02$，1回あたり $2m_e/M\\approx5\\times10^{-6}$，次の衝突までに得るエネルギーと準位差の比）を挙げて【前提】に書いた．数値のうち陰極温度，水銀の質量，準位の間隔は概数と明記した．"
+        },
+        {
+          "kind": "gap",
+          "where": "solutions[0] (1)",
+          "detail": "「励起できる回数が1回ずつ増える」だけでは急減の位置が周期的になる理由が粗い．残りのエネルギー $K_{\\rm res}=K_g-n\\varepsilon_1$ ののこぎり波と陽極に届く条件 $K_{\\rm res}>qV_r$ から $V_n=V_c+n\\varepsilon_1/q$ を導いた．"
+        },
+        {
+          "kind": "unstated_assumption",
+          "where": "solutions[0] (2)",
+          "detail": "$V_c$ の符号の約束と，求めた $V_c$ が $V_r$ や初速による一定のずれも含む実効値であることを書いた．"
+        }
+      ],
+      "reviewerClaimsRejected": [],
+      "answerIssue": null,
+      "themeProposal": null,
+      "checks": [
+        "手計算：$K_{\\rm res}=K_g-\\lfloor K_g/\\varepsilon_1\\rfloor\\varepsilon_1$ から $V_n=V_c+n\\varepsilon_1/q$，間隔 $\\varepsilon_1/q$．公式の (1)(2) と一致",
+        "数値（Python）：$1240/4.9=253.06\\,\\mathrm{nm}$．公式の (4) $\\approx253\\,\\mathrm{nm}$ と一致",
+        "数値：弾性衝突の損失 $2m_e/M=2/(1836.15\\times200.6)=5.43\\times10^{-6}$（質量比は概数）",
+        "公式の (3) $hc/\\varepsilon_1$，(5) の記述と一致．反跳の補正 $\\varepsilon_1/(2Mc^2)\\sim10^{-11}$",
+        "別の AI の判定（V019-EXPL-review-4.json）で次の準位までの差の数値の誤りを指摘され，直した"
+      ],
+      "solution": "【方針】電子は格子に向かって加速されるあいだ，運動エネルギーが $\\varepsilon_1$ を少し越えるとすぐ水銀原子を励起して，ほぼすべてのエネルギーを失うとみなす．格子に着いた時点で残っているエネルギーが減速電圧を越えられるかどうかで陽極電流が決まる．この「励起の回数」と「残りのエネルギー」を電圧の関数として数えれば，急減の位置と間隔が出る．\n\n【前提】\n・符号：$q>0$ は電気素量の大きさ．$V>0$ は電子を格子に向けて加速する向き，接触電位差 $V_c>0$ は電子を減速する向き，格子と陽極の間の減速電圧を $V_r>0$ とする．電子が格子に着くときの運動エネルギーは $K_g=q(V-V_c)$．\n・陰極から出る電子の初速のエネルギーは熱エネルギー程度で，陰極が 1000 K 程度なら $k_BT\\approx0.1\\,\\mathrm{eV}$（概数）．$\\varepsilon_1\\approx4.9\\,\\mathrm{eV}$ に比べて小さい（小さいパラメータ $k_BT/\\varepsilon_1\\sim0.02$）ので無視する．この分は全ての急減の位置を同じだけずらすだけで，間隔には効かない．\n・水銀原子との弾性衝突で電子が失うエネルギーの割合は1回あたり最大 $4m_e/M\\approx1\\times10^{-5}$，角度で平均して $2m_e/M\\approx5\\times10^{-6}$ である（水銀の質量 $M\\approx200.6\\,\\mathrm u$，$M/m_e\\approx3.7\\times10^5$；概数）．弾性衝突の回数 $N$ が $N\\cdot2m_e/M\\ll1$（$N\\ll10^5$ 程度）なら無視できる．\n・高い準位の励起は無視する．蒸気の密度が十分高く，電子が $\\varepsilon_1$ を越えてから次の衝突までに得るエネルギーが，次の準位までの差（水銀では 6³P₁（4.89 eV）と 6³P₂（5.46 eV）の差で 0.6 eV 程度；概数，要確認）より十分小さいとする．このとき電子は $\\varepsilon_1$ を越えた直後に最低励起を起こし，高い準位に届く前にエネルギーを失う．\n・減速電圧は小さい：$qV_r\\ll\\varepsilon_1$．\n\n【導出】\n(1) 電子は一様な電場で加速され，運動エネルギーは陰極からの距離に比例して増える．運動エネルギーが $\\varepsilon_1$ に達した点のすぐ先で非弾性衝突が起こり，電子はほぼ静止してからまた加速される．格子までに得る全エネルギーが $K_g$ なら，励起の回数は $n=\\lfloor K_g/\\varepsilon_1\\rfloor$ で，格子に着いたときの残りのエネルギーは\n\\[ K_{\\rm res}=K_g-n\\varepsilon_1\\qquad(0\\le K_{\\rm res}<\\varepsilon_1). \\]\n陽極に届くのは $K_{\\rm res}>qV_r$ の電子だけである．$K_g$ を増やすと $K_{\\rm res}$ は $0$ から $\\varepsilon_1$ まで増えては $0$ に戻る「のこぎり波」になる．$K_g$ が $n\\varepsilon_1$ をちょうど越えると $K_{\\rm res}$ が 0 近くに落ち，電子は陽極に届かなくなって電流が急減する．つまり $n$ 回目の急減は\n\\[ q(V_n-V_c)=n\\varepsilon_1\\quad\\Longrightarrow\\quad V_n=V_c+n\\frac{\\varepsilon_1}{q}\\qquad(n=1,2,\\dots) \\]\nの少し上（幅 $V_r$ 程度の範囲）で起こる．$n$ によらない同じずれなので，間隔は\n\\[ \\Delta V=V_{n+1}-V_n=\\boldsymbol{\\frac{\\varepsilon_1}{q}}. \\]\n電圧が $\\varepsilon_1/q$ 増えるごとに，格子までに「$\\varepsilon_1$ まで加速される区間」が1つ増え，励起の回数が1回増える．これが急減の周期性の理由である．\n\n(2) $n=1$ のとき $V_1=V_c+\\dfrac{\\varepsilon_1}q=V_c+\\Delta V$．よって $V_c=\\boldsymbol{V_1-\\Delta V}$．$V_c>0$ なら減速，$V_c<0$ なら実は加速する向きの電位差である．急減の位置には $V_r$ 程度の一定のずれや初速の分も含まれるので，こうして求めた $V_c$ はそれらを含む「実効的な」ずれである．一方，間隔 $\\Delta V$ にはこれらが入らないので，励起エネルギーは間隔から決める．\n\n(3) 励起された原子が基底状態に戻るときのエネルギー保存 $h\\nu=\\varepsilon_1$ と $\\lambda=c/\\nu$ より $\\lambda=\\boldsymbol{\\dfrac{hc}{\\varepsilon_1}}$．原子の反跳エネルギーは $\\varepsilon_1^2/(2Mc^2)$ で，$Mc^2\\approx1.9\\times10^{11}\\,\\mathrm{eV}$（概数）に対し $\\varepsilon_1$ の $10^{-11}$ 程度なので無視できる．\n\n(4) $\\varepsilon_1=q\\Delta V=4.9\\,\\mathrm{eV}$ だから\n\\[ \\lambda=\\frac{1240\\,\\mathrm{eV\\cdot nm}}{4.9\\,\\mathrm{eV}}=253.1\\,\\mathrm{nm}\\approx\\boldsymbol{253\\,\\mathrm{nm}}\\ (\\text{紫外線}). \\]\n$\\Delta V$ は有効数字 2 桁なので，$\\lambda$ も実質 $2.5\\times10^2\\,\\mathrm{nm}$ の精度である．水銀の紫外の輝線 253.7 nm（概数，要確認）と合う．\n\n(5) 励起を起こしてエネルギーをほとんど失った電子（$K_{\\rm res}<qV_r$）は，小さな減速電圧を越えられず陽極に届かない．そのため励起が起こり始める電圧で陽極電流が急減する．減速電圧がなければ，エネルギーを失った電子も陽極に集まり，「励起したかどうか」が電流に表れず，変化がはっきりしない．\n\n【確認】\n・$V_c=0$ なら $V_1=\\Delta V$ で，最初の急減は $\\varepsilon_1/q$ で起こる．\n・単位：$[\\varepsilon_1/q]=\\mathrm{J/C}=\\mathrm V$，$[hc/\\varepsilon_1]=\\mathrm m$．\n・数値：$1240/4.9=253.06$．$2m_e/M=2/(1836.15\\times200.6)=5.4\\times10^{-6}$．\n・$V_r\\to0$ の極限では急減の幅が 0 に近づき，ほぼ全ての電子が陽極に届くので急減が見えなくなる．(5) の主張と整合する．\n\n【解釈】電子が原子にエネルギーを渡せるのは $\\varepsilon_1$ の単位だけである．電流の急減が等間隔 $\\varepsilon_1/q$ で並ぶのはそのためで，原子のエネルギーが離散的であることを電子の衝突だけで示している．さらに管から出る光の波長 $hc/\\varepsilon_1$ が同じ $\\varepsilon_1$ を与え，衝突と分光という独立な2つの方法で同じ準位が確かめられる．間隔をとることで接触電位差や初速などの一定のずれが消える点が，測定法としての要である．"
+    },
+    {
+      "id": "SM-03-028",
+      "status": "ai-draft",
+      "issuesFound": [
+        {
+          "kind": "gap",
+          "where": "solutions[0] (1)",
+          "detail": "積分上限を無限大にできる条件（$T\\ll\\Theta=\\hbar\\alpha k_{\\max}^s/k_B$，誤差は指数関数的に小さい）と，$x\\to0$ での収束（$d/s>0$），分散のずれによるべきの補正を書いた．"
+        },
+        {
+          "kind": "conclusion_only",
+          "where": "solutions[0] (2)",
+          "detail": "各系の $d$ と $s$ の当てはめ，そのモードが低温を支配するか（マグノン対フォノン，たわみ振動対面内フォノン，ウィグナー結晶の横振動 $T^2$ が縦振動 $T^4$ より支配的であること）と，ギャップ・張力による適用範囲を書いた．"
+        },
+        {
+          "kind": "internal_note",
+          "where": "idea",
+          "detail": "idea に「原題の1つの例を一般の式にし」という内部メモが残っている．解説には影響しないが，idea から削除することを提案する（content は変更していない）．"
+        }
+      ],
+      "reviewerClaimsRejected": [],
+      "answerIssue": null,
+      "themeProposal": null,
+      "checks": [
+        "手計算：$x=\\hbar\\alpha k^s/k_BT$ の変数変換で $E\\propto T^{d/s+1}\\int_0^{\\Theta/T}x^{d/s}/(e^x-1)dx$．公式の (1) と一致",
+        "SymPy/mpmath：$\\Gamma(d/s+1)\\zeta(d/s+1)$ が $(3,2)$：$1.7833$，$(2,2)$：$1.6449$，$(2,\\frac12)$：$24.886$ と有限",
+        "数値（mpmath，上限付きの直接積分と数値微分）：$\\log_2[C(2T)/C(T)]$ が $(3,2)$：$1.5000$，$(2,2)$：$1.0000$，$(2,\\frac12)$：$4.0000$．公式の (2) $T^{3/2},T,T^4$ と一致",
+        "物理の補足（ウィグナー結晶の横振動が $s=1$，グラフェンの面内フォノンが $s=1$）は標準的な分散の形として述べたもので，文献での確認はしていない"
+      ],
+      "solution": "【方針】ボース励起の内部エネルギーを波数の積分で書き，無次元変数 $x=\\hbar\\omega/k_BT$ に変えて温度依存性を積分の外に出す．そのためには積分の上限を無限大にしてよいこと（低温の条件）と，積分が収束することを確かめる必要がある．(2) では各系の $d$ と $s$ を読み取り，その系で低温を支配するモードかどうかも述べる．\n\n【前提】\n・励起はボース粒子で，数が保存しないので化学ポテンシャルは 0．占有数は $n(\\omega)=1/(e^{\\hbar\\omega/k_BT}-1)$．\n・分散 $\\omega=\\alpha k^s$（$\\alpha>0$，$s>0$）はギャップが無く，長波長（小さい $k$）で成り立つ形とする．$k$ には上限 $k_{\\max}$（ブリルアン帯の端，または分散がこの形から外れる波数）があり，$k_B\\Theta\\equiv\\hbar\\alpha k_{\\max}^s$ とおく．\n・低温 $T\\ll\\Theta$ を仮定する．小さいパラメータは $T/\\Theta$．\n・同じ分散の分枝が $g$ 本あっても係数が変わるだけである．比熱は体積一定で考える．\n\n【導出】\n(1) 体積 $L^d$ の系の内部エネルギー（零点エネルギーは温度によらないので除く）は\n\\[ E=g\\,L^d\\int_{k<k_{\\max}}\\frac{d^dk}{(2\\pi)^d}\\,\\frac{\\hbar\\omega_k}{e^{\\hbar\\omega_k/k_BT}-1}=g\\,L^d\\frac{S_d}{(2\\pi)^d}\\int_0^{k_{\\max}}k^{d-1}dk\\,\\frac{\\hbar\\alpha k^s}{e^{\\hbar\\alpha k^s/k_BT}-1}, \\]\n$S_d=2\\pi^{d/2}/\\Gamma(d/2)$ は単位球面の面積．$x=\\hbar\\alpha k^s/k_BT$ とおくと $k=(k_BTx/\\hbar\\alpha)^{1/s}$，$k^{d-1}dk=\\frac1s\\bigl(\\frac{k_BT}{\\hbar\\alpha}\\bigr)^{d/s}x^{d/s-1}dx$ なので\n\\[ E=g\\,L^d\\frac{S_d}{s(2\\pi)^d}\\Bigl(\\frac{k_BT}{\\hbar\\alpha}\\Bigr)^{d/s}k_BT\\int_0^{\\Theta/T}\\frac{x^{d/s}}{e^x-1}\\,dx. \\]\n\n上限と収束．被積分関数は $x\\to0$ で $x^{d/s-1}$ のようにふるまい，$d/s>0$ なので可積分である．$x\\to\\infty$ では $x^{d/s}e^{-x}$ で指数関数的に小さい．したがって $T\\ll\\Theta$ では上限 $\\Theta/T$ を $\\infty$ に置き換えてよく，その誤差は $(\\Theta/T)^{d/s}e^{-\\Theta/T}$ 程度で指数関数的に小さい．積分は定数\n\\[ I_{d/s}=\\int_0^\\infty\\frac{x^{d/s}}{e^x-1}dx=\\Gamma\\Bigl(\\frac ds+1\\Bigr)\\zeta\\Bigl(\\frac ds+1\\Bigr) \\]\nになる．ただし分散が $k_{\\max}$ より手前で $\\alpha k^s$ から少しずれる（例えば $\\alpha k^s(1+bk^2)$）なら，補正は $T^{2/s}$ に比例する相対的なべきの補正になる．以上から $E\\propto T^{d/s+1}$ で\n\\[ C=\\frac{\\partial E}{\\partial T}=\\Bigl(\\frac ds+1\\Bigr)\\frac ET\\ \\propto\\ \\boldsymbol{T^{d/s}}.\\qquad\\square \\]\n物理的には，熱的に励起されるのは $\\hbar\\omega\\lesssim k_BT$ のモード，つまり $k\\lesssim k_T\\propto T^{1/s}$ のモードで，その数は $k_T^d\\propto T^{d/s}$，1つあたり $k_BT$ 程度のエネルギーをもつ．\n\n(2) $C\\propto T^{d/s}$ に代入する．各系で $d$，$s$ と，そのモードが低温を支配するかを確かめる．\n・3次元の強磁性体のスピン波（マグノン）：$d=3$，$s=2$（$\\hbar\\omega=Dk^2$，ギャップ無し）．$C\\propto\\boldsymbol{T^{3/2}}$（ブロッホの $T^{3/2}$ 則）．同じ物質の音響フォノンは $s=1$ で $T^3$ なので，十分低温ではマグノンが支配する．磁気異方性でギャップ $\\Delta$ があると，$k_BT\\ll\\Delta$ では指数関数的に小さくなる．\n・グラフェンの面外振動（たわみ振動）：$d=2$，$s=2$（$\\omega=\\sqrt{\\kappa/\\rho}\\,k^2$，曲げ剛性 $\\kappa$，面密度 $\\rho$）．$C\\propto\\boldsymbol T$．面内の音響フォノンは $s=1$ で $T^2$ なので，低温では面外振動が支配する．張力がかかると最小の $k$ で $\\omega\\propto k$ に変わるので，この結果は張力の無い自由な膜を仮定している．\n・2次元のウィグナー結晶の縦振動：$d=2$，$s=\\frac12$．長距離のクーロン力のため縦波は $\\omega\\propto\\sqrt k$（2次元のプラズマ振動と同じ形）．縦振動の寄与は $C\\propto\\boldsymbol{T^4}$．ただし横振動は $s=1$ で $T^2$ を与え，低温では横振動の寄与の方が大きい．問われているのは縦振動の寄与だけである．\n\n【確認】\n・$d=3$，$s=1$ でデバイの $T^3$ 則，$d=3$，$s=2$ でブロッホの $T^{3/2}$ 則が再現される．\n・数値：$E(T)$ を上限 $k_{\\max}$ 付きで数値積分し，$C(2T)/C(T)$ の対数の比から指数を求めると，$(d,s)=(3,2),(2,2),(2,\\frac12)$ で $1.5000$，$1.0000$，$4.0000$（$T/\\Theta=10^{-3}$ と $10^{-2}$ で同じ）．\n・$s$ が小さいほど（$\\omega$ が小さい $k$ で急に立ち上がるほど）低エネルギーの状態が少なく，比熱は高いべきで小さくなる．$s=\\frac12$ の $T^4$ はこれと整合する．\n\n【解釈】低温の比熱のべきは「熱的に励起できるモードの数」が $T$ とともにどう増えるかだけで決まり，それは次元 $d$ と分散のべき $s$ の比 $d/s$ で表される．物質の詳細は係数 $\\alpha$ にしか入らない．複数の分枝がある系では，最も小さい $d/s$ をもつ分枝が十分低温の比熱を支配する．比熱の温度依存性を測れば，低エネルギー励起の分散の形を推定できる．"
+    },
+    {
+      "id": "SS-06-093",
+      "status": "ai-draft",
+      "issuesFound": [
+        {
+          "kind": "missing_check",
+          "where": "solutions[0] (2)",
+          "detail": "大きい $q$ で $\\langle|\\theta_q|^2\\rangle\\to1/(4n)$ と定数になり $\\int d^2q$ が紫外発散することに触れていなかった．流体力学的な記述の適用範囲 $q<\\Lambda\\sim n^{1/d}$ で切ると $L$ によらない有限の定数になり，秩序の判定は赤外部分で決まることを書いた．"
+        },
+        {
+          "kind": "premise_mismatch",
+          "where": "statement (2), solutions[0] (2)",
+          "detail": "荷電ボース系の一様な中和背景電荷（$V_{q=0}$ を打ち消し $\\boldsymbol q=0$ を除く）を【前提】に明記した．"
+        },
+        {
+          "kind": "unclear_physics",
+          "where": "solutions[0] (2)(3)",
+          "detail": "揺らぎの発散と秩序の有無を結ぶ1体密度行列 $g_1(r)\\simeq n\\exp[-\\frac12\\langle(\\theta(r)-\\theta(0))^2\\rangle]$ を導入し，$\\langle\\theta^2\\rangle$ の有限・発散が $g_1(\\infty)>0$・$=0$ に対応することを示した．1次元の $g_1$ の減衰の形（べき対 $\\exp[-C\\ln^{3/2}x]$）も書いた．"
+        },
+        {
+          "kind": "unjustified_approx",
+          "where": "solutions[0] (2)(3)",
+          "detail": "小さい $q$ の近似の条件（(2) は $q^3\\ll8\\pi mne^2$，(3) は $V_q\\gg q^2/4mn$）と，(3) の IR カットオフの取り方が係数に効かないことを書いた．"
+        }
+      ],
+      "reviewerClaimsRejected": [],
+      "answerIssue": null,
+      "themeProposal": null,
+      "checks": [
+        "SymPy：$\\frac{nq^2}m(g+\\frac{q^2}{4mn})-\\varepsilon_q(\\varepsilon_q+2ng)=0$；$\\lim_{q\\to0}\\omega_q^2/q=2\\pi ne^2/m$；$\\lim_{q\\to\\infty}m\\omega_q/(2nq^2)=1/(4n)$（紫外で定数）",
+        "SymPy：$m\\omega_q/(2nq^2)$ が (3) で $\\sqrt{me^2/2n}\\sqrt{\\ln(1/qa)}/q$ に一致，$\\int_0^{\\ln(L/a)}\\sqrt u\\,du=\\frac23(\\ln\\frac La)^{3/2}$",
+        "SymPy：$2\\pi\\int_0^\\infty J_0(qr)dr=2\\pi/q$（2次元のフーリエ変換 $V_q$）",
+        "数値（mpmath）：$\\frac1\\pi\\int_{1/L}^1\\sqrt{\\ln(1/q)}dq/q$ が $L=10^4,10^8,10^{16}$ で $5.93161,16.7771,47.4529$，$\\frac2{3\\pi}(\\ln L)^{3/2}$ と 16 桁一致",
+        "公式の答え (1) $\\omega_q^2=\\varepsilon_q(\\varepsilon_q+2nV_q)$，$m\\omega_q/(2nq^2)$，(2) $\\sqrt{2\\pi ne^2q/m}$・安定，(3) $\\frac2{3\\pi}\\sqrt{me^2/2n}(\\ln L/a)^{3/2}$ とすべて一致",
+        "有限温度の注意（$\\langle|\\theta_q|^2\\rangle\\to mk_BT/(nq^2)$）は $\\coth(\\omega/2k_BT)$ を掛けた手計算による補足",
+        "別の AI の判定（V019-EXPL-review-4.json）で赤外の収束の比較の向きが逆だと指摘され，直した"
+      ],
+      "solution": "【方針】各 $\\boldsymbol q$ ごとのハミルトニアンは，$\\theta_{\\boldsymbol q}$ を座標，$\\delta n_{\\boldsymbol q}$ を運動量とする調和振動子である．その振動数と基底状態の $\\langle|\\theta_{\\boldsymbol q}|^2\\rangle$ を出し，相互作用 $V_q$ の形で小さい $q$ のふるまいがどう変わるかを見る．秩序の有無は，位相の相関関数（1体密度行列）が遠方で 0 にならないかで判定する．それは $\\langle\\theta^2\\rangle$ の赤外（$q\\to0$）部分が有限かどうかに帰着する．大きい $q$ の発散（紫外発散）は記述の適用範囲の問題で，判定には効かないことも確かめる．\n\n【前提】\n・$\\hbar=1$．$\\theta_{\\boldsymbol q}$ と $\\delta n_{\\boldsymbol q}$ は正準共役で，$\\theta_{-\\boldsymbol q}=\\theta_{\\boldsymbol q}^*$ などの実条件を満たす．与えられた調和近似（位相と密度の揺らぎの2次まで）を使う．\n・荷電ボース粒子では，一様な中和背景電荷（逆符号の電荷が一様に分布したもの）があるとする．これが無いと全エネルギーが体積より速く発散する．背景は $V_{q=0}$ の項を打ち消すので，和・積分から $\\boldsymbol q=0$ を除く．\n・(2) は3次元のクーロン力 $e^2/r$ が2次元の面内で働く場合で，2次元のフーリエ変換 $\\int d^2r\\,e^{-i\\boldsymbol q\\cdot\\boldsymbol r}/r=2\\pi/q$ を使う．\n・位相・密度の記述（流体力学的な記述）は $q$ が粒子間隔の逆数程度の $\\Lambda$（$\\sim n^{1/d}$）より小さいときにだけ正しい．したがって $q$ 積分は上限 $\\Lambda$ で切る．\n・系の大きさ $L$ は最小の波数 $q_{\\min}\\sim1/L$ を与える．\n\n【導出】\n(1) $\\boldsymbol q$ と $-\\boldsymbol q$ をまとめて実部・虚部に分けると，各成分は $H=\\frac A2p^2+\\frac B2x^2$（$x=\\theta$，$p=\\delta n$，$A=K_q$，$B=nq^2/m$）の振動子になる．運動方程式 $\\dot x=Ap$，$\\dot p=-Bx$ から $\\omega=\\sqrt{AB}$，基底状態で $\\langle x^2\\rangle=\\frac12\\sqrt{A/B}=\\frac{\\omega}{2B}$．よって\n\\[ \\omega_q^2=\\frac{nq^2}{m}\\Bigl(V_q+\\frac{q^2}{4mn}\\Bigr)=\\varepsilon_q(\\varepsilon_q+2nV_q),\\qquad \\varepsilon_q=\\frac{q^2}{2m}, \\]\n\\[ \\langle|\\theta_{\\boldsymbol q}|^2\\rangle=\\frac{m\\,\\omega_q}{2nq^2}. \\]\n接触相互作用 $V(\\boldsymbol r)=g\\,\\delta(\\boldsymbol r)$ なら $V_q=g$ で，$\\omega_q=\\sqrt{\\varepsilon_q(\\varepsilon_q+2ng)}$ はボゴリューボフ分散そのもの（小さい $q$ で音速 $c=\\sqrt{ng/m}$ の音波）．$K_q$ の $q^2/(4mn)$ は量子圧の項である．\n\n秩序の判定．ボース場を $\\psi=\\sqrt{n+\\delta n}\\,e^{i\\theta}$ と書き，ガウス揺らぎで近似すると，1体密度行列は\n\\[ g_1(\\boldsymbol r)=\\langle\\psi^\\dagger(\\boldsymbol r)\\psi(0)\\rangle\\simeq n\\exp\\Bigl[-\\tfrac12\\langle(\\theta(\\boldsymbol r)-\\theta(0))^2\\rangle\\Bigr],\\qquad \\langle(\\theta(\\boldsymbol r)-\\theta(0))^2\\rangle=2\\int\\frac{d^dq}{(2\\pi)^d}(1-\\cos\\boldsymbol q\\cdot\\boldsymbol r)\\langle|\\theta_{\\boldsymbol q}|^2\\rangle. \\]\n$r\\to\\infty$ で $\\cos$ の項は振動して消え，$\\langle(\\theta(\\boldsymbol r)-\\theta(0))^2\\rangle\\to2\\langle\\theta^2\\rangle$．したがって「$\\langle\\theta^2\\rangle$ が有限 ⇔ $g_1(\\infty)=ne^{-\\langle\\theta^2\\rangle}>0$（非対角長距離秩序がある）」，「$\\langle\\theta^2\\rangle$ が $L\\to\\infty$ で発散 ⇔ $g_1(r)\\to0$（真の長距離秩序が無い）」となる．\n\n紫外の扱い．大きい $q$ では $\\omega_q\\to\\varepsilon_q$ となり $\\langle|\\theta_{\\boldsymbol q}|^2\\rangle\\to\\frac1{4n}$ と定数になるので，$\\int d^dq$ は上端で $\\Lambda^d$ のように発散する．これは流体力学的な記述を $q\\gtrsim\\Lambda$ まで使った誤りで，上限 $\\Lambda$ で切ると $L$ によらない有限の定数 $\\sim\\Lambda^d/n\\sim O(1)$ を与える．この部分は凝縮の量を減らす（量子的な枯渇）だけで，$L\\to\\infty$ の振る舞いを決めるのは $q\\to0$ の部分である．以下では赤外部分を調べる．\n\n(2) $V_q=2\\pi e^2/q$ のとき\n\\[ \\omega_q^2=\\frac{nq^2}{m}\\Bigl(\\frac{2\\pi e^2}q+\\frac{q^2}{4mn}\\Bigr)\\simeq\\frac{2\\pi ne^2}{m}\\,q\\qquad\\Bigl(q^3\\ll8\\pi mne^2\\Bigr), \\]\n$\\omega_q\\simeq\\boldsymbol{\\sqrt{2\\pi ne^2q/m}}$（2次元のプラズモン，$\\omega\\propto\\sqrt q$）．小さいパラメータは $q^3/(8\\pi mne^2)$ で，$q\\to0$ でいくらでも小さい．このとき\n\\[ \\langle|\\theta_{\\boldsymbol q}|^2\\rangle=\\frac{m\\omega_q}{2nq^2}=\\frac12\\sqrt{\\frac{2\\pi me^2}{n}}\\,q^{-3/2}, \\]\n$d^2q=2\\pi q\\,dq$ を掛けると被積分は $q^{-1/2}dq$ で，$q\\to0$ で可積分．赤外部分は $\\int_{1/L}q^{-1/2}dq$ が $L\\to\\infty$ で有限の値に収束する．紫外部分は上の注意どおり $\\Lambda$ で切って有限．よって $\\langle\\theta^2\\rangle$ は有限で，$T=0$ で非対角長距離秩序があり，超流動秩序は安定．短距離相互作用の2次元系（$\\omega=cq$）でも被積分は $q^0dq$ で $T=0$ では有限であり，長距離斥力の場合は被積分が $q^{-1/2}$ と弱く発散して赤外の収束はむしろ悪くなるが，可積分なので有限である．\n\n(3) $V_q\\simeq2e^2\\ln\\frac1{qa}$ は $qa\\ll1$ で $\\frac{q^2}{4mn}$ より十分大きいとする．\n\\[ \\omega_q\\simeq q\\sqrt{\\frac{2ne^2}{m}\\ln\\frac1{qa}},\\qquad \\langle|\\theta_q|^2\\rangle=\\frac{m\\omega_q}{2nq^2}=\\sqrt{\\frac{me^2}{2n}}\\,\\frac{\\sqrt{\\ln(1/qa)}}{q}. \\]\n1次元の積分 $\\int\\frac{dq}{2\\pi}$ は $\\pm q$ の寄与が等しいので $\\frac1\\pi\\int_{1/L}^{1/a}dq$ とする（上限は対数の近似が使える範囲の端 $1/a$ で，その先の寄与は $L$ によらない）．$u=\\ln\\frac1{qa}$，$du=-dq/q$ とおくと $q=1/L$ で $u=\\ln\\frac La$，$q=1/a$ で $u=0$ なので\n\\[ \\langle\\theta^2\\rangle\\simeq\\frac1\\pi\\sqrt{\\frac{me^2}{2n}}\\int_0^{\\ln(L/a)}\\sqrt u\\,du=\\boldsymbol{\\frac{2}{3\\pi}\\sqrt{\\frac{me^2}{2n}}\\Bigl(\\ln\\frac La\\Bigr)^{3/2}}. \\]\n最小波数を $1/L$ と $2\\pi/L$ のどちらにとっても $\\ln(L/a)$ が定数だけずれるだけで，変わるのは $(\\ln L)^{1/2}$ 以下の項である．したがって $(\\ln L)^{3/2}$ の係数は確定する．\n\n短距離相互作用の1次元系では $V_q=g$ で $\\omega=cq$，$\\langle|\\theta_q|^2\\rangle=\\frac{mc}{2nq}$ なので\n\\[ \\langle\\theta^2\\rangle\\simeq\\frac1\\pi\\int_{1/L}^{\\Lambda}\\frac{mc}{2nq}dq=\\frac{mc}{2\\pi n}\\ln(L\\Lambda). \\]\nどちらも $L\\to\\infty$ で発散するが，長距離斥力の方が $(\\ln L)^{3/2}$ と強く発散する．\n\n【確認】\n・$V_q=g$ でボゴリューボフ分散，$q\\to\\infty$ で自由粒子 $\\omega\\to\\varepsilon_q$ になる（SymPy で $\\omega_q^2-\\varepsilon_q(\\varepsilon_q+2ng)=0$ を確認）．\n・(3) の積分を数値で直接計算した：$\\frac1\\pi\\int_{1/L}^1\\sqrt{\\ln(1/q)}\\,\\frac{dq}q$（$a=1$）は $L=10^4,10^8,10^{16}$ で $5.9316$，$16.777$，$47.453$ で，$\\frac2{3\\pi}(\\ln L)^{3/2}$ と一致．\n・次元：$\\hbar=1$ で $e^2$ は［エネルギー×長さ］，$m$ は［エネルギー$^{-1}$×長さ$^{-2}$］なので $me^2$ は［長さ$^{-1}$］，1次元の $n$ も［長さ$^{-1}$］で，$\\sqrt{me^2/n}$ は無次元．$\\langle\\theta^2\\rangle$ は無次元で整合する．\n・(2) で $e\\to0$ にすると $\\omega_q\\to\\varepsilon_q$（自由粒子）となり，小さい $q$ で $\\langle|\\theta_q|^2\\rangle\\to1/(4n)$ と有限．(2) の結果は $e^2\\ne0$ のときの小さい $q$ の振る舞いに限られる．\n\n【解釈】$\\langle|\\theta_{\\boldsymbol q}|^2\\rangle=\\frac12\\sqrt{K_q/B_q}$ なので，密度を硬くする（$K_q$ を大きくする）相互作用は，共役な位相の零点揺らぎをむしろ増やす．長距離斥力は小さい $q$ で $K_q$ を発散させるので，位相の揺らぎは短距離の場合より強くなる．2次元ではそれでも赤外で可積分で秩序が残るが，1次元では $(\\ln L)^{3/2}$ の発散になる．相関関数で言えば，短距離の1次元系では $g_1(x)\\propto x^{-mc/(2\\pi n)}$ のべき減衰（準長距離秩序）であるのに対し，長距離斥力の1次元系では $g_1(x)\\sim\\exp[-C(\\ln x)^{3/2}]$ と，どのべきよりも速く減衰する．どちらも $g_1(\\infty)=0$ で真の長距離秩序（凝縮）は無いが，長距離斥力は位相の秩序をより強く壊す．なお有限温度では低い $q$ のモードが古典的に励起され（$\\langle|\\theta_q|^2\\rangle\\to mk_BT/(nq^2)$），2次元でも対数発散になるので，(2) の「安定」は $T=0$ に限った結論である．"
+    }
+  ]
+}
