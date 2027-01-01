@@ -26,6 +26,7 @@ export function buildLearnSchema() {
       id: ex.$defs.id,
       block: { 'x-discriminator': 'type', oneOf: [...base, ...src.newBlocks] },
       blocks: { type: 'array', minItems: 1, items: { $ref: '#/$defs/block' } },
+      ...(src.defs || {}),
     },
   };
 }
