@@ -108,6 +108,13 @@ function learnBlockHTML(b, id, pre, pid) {
       return `<div class="ex-box lx-quiz" id="${id}" data-quiz="${esc(b.id)}"><div class="ex-tag">理解度チェック</div><p>${txt(b.prompt)}</p>
       <div class="lx-opts${b.form === 'expr' ? ' lx-exprrow' : ''}">${opts}</div><p class="lx-verdict" aria-live="polite"></p><div class="lx-explain" hidden><p>${txt(b.explain)}</p></div></div>`;
     }
+    case 'calc': return `<div class="ex-box lx-calc" id="${id}" data-calc="${esc(b.id)}"><div class="ex-tag">計算：ラグランジアンから運動方程式（記号計算）</div><p>${txt(b.text)}</p>
+      <label class="lx-cfield"><span>ラグランジアン L =</span><input class="lx-cin" type="text" value="${esc(b.input.replace(/^\s*L\s*=\s*/, ''))}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="ラグランジアン"></label>
+      <label class="lx-cfield"><span>一般化座標（1 文字、カンマ区切り）</span><input class="lx-cvars" type="text" value="${esc((b.vars || []).join(', '))}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="一般化座標"></label>
+      <p class="muted small">速度は ' を付けて書く（θ の速度は θ'）。theta・phi などの名前でも書ける。係数の文字は何でもよい。</p>
+      <p><button type="button" class="btn primary lx-cgo">運動方程式を出す</button></p>
+      <div class="lx-cout" aria-live="polite"></div>
+      ${b.model ? `<p class="muted small lx-cmodel">この系を数値的に解くには：<a href="#lab=${encodeURIComponent(b.model)}">物理ワークベンチで開く（数値計算）</a></p>` : ''}</div>`;
     case 'plot': return `<figure class="ex-graph lx-plotfig" id="${id}"><div class="lx-plot" data-plot="${esc(b.id)}" role="img" aria-label="${esc(b.alt)}"></div><div class="lx-sliders"></div>${b.caption ? `<figcaption>${txt(b.caption)}</figcaption>` : ''}</figure>`;
   }
   return unknownHTML(b);
@@ -156,6 +163,7 @@ export function mountBlocks(root, blocks, ctx) {
     if (b.type === 'plot') plots.push(mountPlot(root, b));
     if (b.type === 'quiz') mountQuiz(root, b, ctx);
     if (b.type === 'card' && ctx.cardHTML) mountCard(root, b, ctx);
+    if (b.type === 'calc') mountCalc(root, b, ctx);
     if (b.type === 'graph') {
       const host = root.querySelector(`.ex-plot[data-graph="${CSS.escape(b.id)}"]`);
       if (!host) continue;
@@ -226,6 +234,35 @@ function mountQuiz(root, b, ctx) {
     inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') run(); });
   }
 }
+
+// 計算パネル：記号微分は開いたときに読み込む（js/calc/diff.js）。結果は数値微分と照合し、一致したときだけ出す
+function mountCalc(root, b, ctx) {
+  const box = root.querySelector(`.lx-calc[data-calc="${CSS.escape(b.id)}"]`);
+  if (!box) return;
+  const out = box.querySelector('.lx-cout');
+  const run = async () => {
+    const D = await import('../calc/diff.js');
+    const src = box.querySelector('.lx-cin').value;
+    const coords = box.querySelector('.lx-cvars').value.split(/[,、\s]+/).map(x => x.trim()).filter(Boolean).map(x => GREEK_NAME[x] || x);
+    let res;
+    try { res = D.eomFromLagrangian(src, coords); }
+    catch (e) { out.innerHTML = `<p class="lx-cerr">${esc(e instanceof D.Unsupported ? e.message : `式が読めません：${e.message}`)}</p>`; return; }
+    const ck = D.checkAgainstNumeric(res);
+    if (!ck.ok) { out.innerHTML = '<p class="lx-cerr">記号計算の結果が数値微分と一致しなかったので、結果を出しません（この式はまだ扱えません）。</p>'; return; }
+    const T = D.texDots, dot = (q) => D.texDots({ t: 'var', n: q + "'" }), dd = (q) => D.texDots({ t: 'var', n: q + "''" }), qq = (q) => D.texDots({ t: 'var', n: q });
+    out.innerHTML = `<p class="lx-ckind"><span class="chip ex-rv ok">記号計算（厳密）・数値微分と照合済み</span></p>
+      <div class="ex-math">\\[L=${T(res.L)}\\]</div>
+      ${res.rows.map(r => `<div class="ex-math">\\[\\frac{\\partial L}{\\partial ${dot(r.q)}}=${T(r.p)},\\qquad \\frac{\\partial L}{\\partial ${qq(r.q)}}=${T(r.f)}\\]</div>
+        <div class="ex-math lx-ceq">\\[${T(r.eq)}=0\\]</div>`).join('')}
+      ${res.accel ? `<div class="ex-result"><b>運動方程式</b>\\[${dd(res.coords[0])}=${T(res.accel)}\\]</div>` : res.rows.length > 1 ? '<p class="muted small">自由度が 2 以上のときは、連立の方程式をそのまま出します（加速度について解くのは試作では 1 自由度だけ）。</p>' : ''}
+      <p class="muted small">係数の文字：${res.params.map(esc).join('、') || 'なし'}</p>`;
+    ctx.math(out);
+    if (ctx.fit) ctx.fit(out);
+  };
+  box.querySelector('.lx-cgo').addEventListener('click', run);
+  box.querySelectorAll('input').forEach(i => i.addEventListener('keydown', (e) => { if (e.key === 'Enter') run(); }));
+}
+const GREEK_NAME = { theta: 'θ', phi: 'φ', psi: 'ψ', alpha: 'α', beta: 'β', omega: 'ω', chi: 'χ', xi: 'ξ', eta: 'η', rho: 'ρ', varphi: 'φ' };
 
 function mountCard(root, b, ctx) {
   const el = root.querySelector(`.lx-cardref[data-card="${CSS.escape(b.ref)}"]`);

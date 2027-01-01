@@ -10,6 +10,7 @@ import { buildLearnSchema } from '../tools/build_learn_schema.mjs';
 import { analyzeFlat } from '../js/graph.js';
 import { parseSpec, checkField } from '../js/answer.js';
 import { loadContext } from '../tools/check_explanations.mjs';
+import { eomFromLagrangian, checkAgainstNumeric } from '../js/calc/diff.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
@@ -25,11 +26,11 @@ const types = schema.$defs.block.oneOf.map(b => b.properties.type.const);
 const exTypes = exSchema.properties.blocks.items.oneOf.map(b => b.properties.type.const);
 ok(types.length === 25 && exTypes.length === 16 && exTypes.every(t => types.includes(t)), `学習のブロックは構造化解説の 16 種＋9 種＝25 種（${types.length}）`);
 ok(JSON.stringify(schema.$defs.block.oneOf.slice(0, 16)) === JSON.stringify(exSchema.properties.blocks.items.oneOf), '16 種の定義は構造化解説と同一（写し間違いが無い）');
-ok(KNOWN_BLOCKS.size === 16 && LEARN_BLOCKS.size === 24 && LEARN_NEW_BLOCKS.length === 8, '構造化解説の表示は 16 種のまま、学習コンテンツは 24 種を表示（calc は第 5 段まで未表示）');
-ok(types.filter(t => !LEARN_BLOCKS.has(t)).join() === 'calc', 'スキーマにあって表示しない型は calc だけ');
+ok(KNOWN_BLOCKS.size === 16 && LEARN_BLOCKS.size === 25 && LEARN_NEW_BLOCKS.length === 9, '構造化解説の表示は 16 種のまま、学習コンテンツは 25 種すべてを表示（calc は v0.20.5 から）');
+ok(types.every(t => LEARN_BLOCKS.has(t)), 'スキーマの型はすべて表示できる');
 
 // ================================================================ 正しい例（新しい 9 種すべて）
-const ctx = { ...loadContext(), analyze: analyzeFlat, parseSpec, cardIds: new Set(['stationary-action']), derivationIds: new Set(['euler-lagrange-equation']), lectureIds: new Set(['lec-lagrange-equation']), goalIds: new Set(['g1']) };
+const ctx = { ...loadContext(), analyze: analyzeFlat, parseSpec, eom: eomFromLagrangian, eomCheck: checkAgainstNumeric, cardIds: new Set(['stationary-action']), derivationIds: new Set(['euler-lagrange-equation']), lectureIds: new Set(['lec-lagrange-equation']), goalIds: new Set(['g1']) };
 delete ctx.problemIds;
 const sample = () => [
   { type: 'section', id: 's1', title: '作用と停留' },
@@ -44,7 +45,7 @@ const sample = () => [
   { type: 'quiz', id: 'q2', form: 'truefalse', prompt: '作用はいつも最小になる。', answer: false, explain: '停留であって最小とは限らない。' },
   { type: 'quiz', id: 'q3', form: 'expr', prompt: '$L=\\frac12 m\\dot x^2-\\frac12 kx^2$ のとき $\\partial L/\\partial \\dot x$ は？（$\\dot x$ は v と書く）', answer: 'm v', explain: '$m\\dot x$（運動量）。' },
   { type: 'plot', id: 'p1', exprs: ['y=A*sin(k*x)'], params: { A: [1, 0, 2], k: [1, 0.5, 4, 0.5] }, view: [-6, 6, -2.5, 2.5], alt: '正弦波', caption: '$A$ と $k$ を動かす' },
-  { type: 'calc', id: 'k1', op: 'eom-from-lagrangian', input: 'L = m*l^2*dth^2/2 + m*g*l*cos(th)', vars: ['th'], text: 'ラグランジアンから運動方程式を出す', model: 'pendulum' },
+  { type: 'calc', id: 'k1', op: 'eom-from-lagrangian', input: "L = m l^2 θ'^2/2 + m g l cos θ", vars: ['θ'], text: 'ラグランジアンから運動方程式を出す', model: 'pendulum' },
 ];
 const check = (blocks) => [...validateSchema(blocks, schema.$defs.blocks, schema, '$.blocks'), ...validateLearnBlocks(blocks, ctx)];
 const good = sample();
@@ -77,12 +78,14 @@ ok(has(broken(x => { by('x1')(x).blocks[0].id = 'd1'; }), /「d1」が重複/), 
 ok(has(broken(x => { by('c1')(x).ref = 'no-such-card'; }), /カード「no-such-card」がありません/), '無いカードの参照');
 ok(has(broken(x => { by('d1')(x).text = '【要記入】'; }), /まだ書いていない/), '書きかけ（【要記入】）');
 ok(has(broken(x => { by('k1')(x).model = 'no-model'; }), /モデル「no-model」/), '計算パネルの無いモデル');
+ok(has(broken(x => { by('k1')(x).input = "L = m x^2"; by('k1')(x).vars = ['x']; }), /計算できません/), '計算パネル：速度の 2 次の項が無いラグランジアンは計算できない');
+ok(has(broken(x => { by('k1')(x).vars = ['th']; }), /計算できません/), '計算パネル：座標は 1 文字');
 ok(has(broken(x => { x.push({ type: 'simulation', id: 'sm', model: 'pendulum', text: 't', params: { zzz: 1 } }); }), /パラメータ「zzz」/), '16 種の検査（シミュレーションのパラメータ）も学習コンテンツで効く');
 ok(has(broken(x => { x.push({ type: 'hologram', id: 'h' }); }), /未対応のブロック「hologram」/), '未対応のブロック');
 
 // ================================================================ 描画（DOM なし）
 const html = blocksHTML(good, 'lx-test');
-ok(!/ex-unknown" data-type="(?!calc)/.test(html) && /data-type="calc"/.test(html), '新しい 8 種はすべて描け、calc だけ「この版では表示できない要素」');
+ok(!html.includes('ex-unknown') && html.includes('class="ex-box lx-calc"') && html.includes('value="m l^2 θ&#39;^2/2 + m g l cos θ"') || html.includes("value=\"m l^2 θ'^2/2 + m g l cos θ\""), '新しい 9 種はすべて描ける（計算パネルは入力欄に式を入れておく）');
 for (const [cls, what] of [['lx-def', '定義'], ['lx-thm', '定理'], ['lx-approx', '近似'], ['lx-example', '例'], ['lx-counter', '反例'], ['lx-aside', '補足'], ['lx-cardref', 'カードの参照'], ['lx-quiz', '理解度チェック'], ['lx-plot', '操作できるグラフ']]) ok(html.includes(`class="${cls}`) || html.includes(` ${cls}`), `${what}（${cls}）を描く`);
 ok(html.includes('id="lx-test-x1p"') && html.includes('id="lx-test-d1"'), '要素 ID は渡した頭＋ブロック ID（補足の中も）');
 ok(html.includes('href="#der=euler-lagrange-equation"') && html.includes('href="#card=stationary-action"'), '定理の証明は導出へ、カードはカードの画面へのリンク');

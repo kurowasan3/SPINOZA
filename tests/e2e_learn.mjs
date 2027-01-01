@@ -100,6 +100,31 @@ try {
     await ctx.close();
   }
 
+  // ---- 計算パネル（v0.20.5〜）：記号計算の結果・書き換え・扱えない式・はみ出し
+  for (const [label, vp] of [['スマホ', { width: 375, height: 812 }], ['PC', { width: 1280, height: 900 }]]) {
+    const { ctx, page } = await openPage(browser, { viewport: vp });
+    await page.goto(srv.url + '#lec=lec-lagrange-equation/s-pend'); await wait(page, 2500);
+    const box = page.locator('.lx-calc[data-calc="k-pend"]');
+    await box.locator('.lx-cgo').click(); await wait(page, 1200);
+    const r1 = await box.evaluate(b => ({ chip: b.querySelector('.lx-ckind')?.innerText || '', katex: b.querySelectorAll('.lx-cout .katex').length, err: b.querySelectorAll('.lx-cout .katex-error').length, res: b.querySelector('.ex-result')?.innerText || '' }));
+    ok(/記号計算（厳密）・数値微分と照合済み/.test(r1.chip) && r1.katex >= 4 && r1.err === 0 && /運動方程式/.test(r1.res), `${label}：振り子の運動方程式を記号計算で出す（${JSON.stringify(r1).slice(0, 90)}）`);
+    // 書き換え：ばね（theta の名前でも書ける）
+    await box.locator('.lx-cin').fill("m x'^2/2 - k x^2/2"); await box.locator('.lx-cvars').fill('x'); await box.locator('.lx-cin').press('Enter'); await wait(page, 800);
+    const tex = await box.evaluate(b => [...b.querySelectorAll('.ex-result annotation')].map(a => a.textContent).join(' '));
+    ok(/\\ddot\{x\}=-\\frac\{kx\}\{m\}/.test(tex.replace(/\s+/g, '')), `${label}：書き換えたラグランジアン（ばね）の運動方程式 ẍ = −kx/m（${tex.slice(0, 60)}）`);
+    await box.locator('.lx-cin').fill("m l^2 theta'^2/2 + m g l cos(theta)"); await box.locator('.lx-cvars').fill('theta'); await box.locator('.lx-cgo').click(); await wait(page, 800);
+    ok(/記号計算（厳密）/.test(await box.locator('.lx-ckind').innerText()), `${label}：座標を theta の名前で書いても計算できる`);
+    // 扱えない式：理由を出し、結果を出さない
+    await box.locator('.lx-cin').fill("m x^2 + x'"); await box.locator('.lx-cvars').fill('x'); await box.locator('.lx-cgo').click(); await wait(page, 500);
+    ok(/2 次の項を含まない/.test(await box.locator('.lx-cerr').innerText()) && await box.locator('.ex-result').count() === 0, `${label}：解けないラグランジアンは理由だけを出す`);
+    await box.locator('.lx-cin').fill("m x'^2/2 - (k"); await box.locator('.lx-cgo').click(); await wait(page, 500);
+    ok(/式が読めません/.test(await box.locator('.lx-cerr').innerText()), `${label}：読めない式`);
+    ok(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), `${label}：計算パネルで横にはみ出さない`);
+    ok(await box.locator('.lx-cmodel a[href="#lab=pendulum"]').count() === 1, `${label}：数値計算（ワークベンチ）へのリンクは記号計算と分けて置く`);
+    ok(page.errors.length === 0, `${label}：計算パネルのエラーなし ${page.errors.slice(0, 2).join(' / ')}`);
+    await ctx.close();
+  }
+
   // ---- 学習カード（v0.20.3〜）：全カードの画面・一覧と絞り込み・講義の本文のカードの参照・学習記録への非干渉
   {
     const CARDS = JSON.parse(readFileSync('content/cards/AM.json', 'utf8')).cards;

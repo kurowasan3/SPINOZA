@@ -10,6 +10,7 @@ import { createHash } from 'node:crypto';
 import { validateSchema, validateLearnBlocks, texErrorsBlocks, flatBlocks } from '../js/explain/validate.js';
 import { analyzeFlat } from '../js/graph.js';
 import { parseSpec } from '../js/answer.js';
+import { eomFromLagrangian, checkAgainstNumeric } from '../js/calc/diff.js';
 import { loadContext } from './check_explanations.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -34,7 +35,7 @@ export function learnContext() {
   const derivationIds = new Set(derivationFiles.map(f => f.replace(/\.json$/, '')));
   const v18 = existsSync(join(ROOT, 'content/derivations.json')) ? JSON.parse(readFileSync(join(ROOT, 'content/derivations.json'), 'utf8')) : { items: [] };
   const v18Ids = new Set((v18.items || []).map(x => x.id));
-  return { ...base, learnSchema: schema, fieldKeys: new Set(tax.fields.map(f => f.key)), lectureFiles, lectureIds, cardFiles, cardDocs, cardIds, techIds, techAll, derivationFiles, derivationIds, v18Ids, analyze: analyzeFlat, parseSpec };
+  return { ...base, learnSchema: schema, fieldKeys: new Set(tax.fields.map(f => f.key)), lectureFiles, lectureIds, cardFiles, cardDocs, cardIds, techIds, techAll, derivationFiles, derivationIds, v18Ids, analyze: analyzeFlat, parseSpec, eom: eomFromLagrangian, eomCheck: checkAgainstNumeric };
 }
 
 const review = (r, err, p) => {

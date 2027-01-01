@@ -151,8 +151,8 @@ export const KNOWN_BLOCKS = new Set(['section', 'paragraph', 'intuition', 'prere
 
 // ---------------------------------------------------------------- 学習コンテンツ（講義・学習カード・導出）のブロック（v0.20.1〜）
 //   構造化解説の 16 種に 9 種を足す（content/schema/learn.schema.json）。構造化解説そのものは 16 種のまま（KNOWN_BLOCKS は変えない）。
-//   calc（計算パネル）はスキーマにはあるが、表示は試作の第 5 段（記号微分）で足す。それまでは「この版では表示できない要素」
-export const LEARN_NEW_BLOCKS = ['definition', 'theorem', 'approximation', 'example', 'aside', 'card', 'quiz', 'plot'];
+//   calc（計算パネル）は v0.20.5 から表示する（記号微分 js/calc/diff.js）
+export const LEARN_NEW_BLOCKS = ['definition', 'theorem', 'approximation', 'example', 'aside', 'card', 'quiz', 'plot', 'calc'];
 export const LEARN_BLOCKS = new Set([...KNOWN_BLOCKS, ...LEARN_NEW_BLOCKS]);
 
 // ブロックの並び（aside の中も）を [ブロック, 場所] の平らな列に
@@ -231,6 +231,10 @@ export function validateLearnBlocks(blocks, ctx = {}, base = '$.blocks') {
       }
     }
     if (b.type === 'calc' && ctx.models && b.model && !ctx.models[b.model]) err(`${p}.model`, `ワークベンチのモデル「${b.model}」がありません`);
+    if (b.type === 'calc' && ctx.eom) {
+      try { const r = ctx.eom(b.input, b.vars || []); if (!ctx.eomCheck(r).ok) err(`${p}.input`, '記号計算の結果が数値微分と一致しません'); }
+      catch (e) { err(`${p}.input`, `計算できません：${e.message}`); }
+    }
   }
   return errs;
 }
