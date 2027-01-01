@@ -1,0 +1,127 @@
+// 講義の画面（#lec=、v0.20.2〜 試作）の通し操作：全ブロックの描画・数式・目次・理解度チェック・操作できるグラフ・
+// ワークベンチへの引き継ぎ・スマホ／PC・ダーク・オフライン・学習記録への非干渉
+import { chromium, startServer, openPage } from './ui_screens.mjs';
+import { readFileSync, readdirSync } from 'node:fs';
+
+const srv = await startServer();
+const browser = await chromium.launch();
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  FAIL ' + m); } };
+const wait = (p, ms = 500) => p.waitForTimeout(ms);
+const IDS = readdirSync('content/lectures').filter(f => f.endsWith('.json')).map(f => f.replace('.json', '')).sort();
+const LEC = Object.fromEntries(IDS.map(id => [id, JSON.parse(readFileSync(`content/lectures/${id}.json`, 'utf8'))]));
+const flat = (bs) => bs.flatMap(b => b.type === 'aside' ? [b, ...flat(b.blocks)] : [b]);
+const measure = (page) => page.evaluate(() => ({
+  hscroll: document.documentElement.scrollWidth > innerWidth,
+  katexErr: document.querySelectorAll('.lx-page .katex-error').length,
+  mathOver: [...document.querySelectorAll('.lx-body .katex-display, .lx-body .ex-result')].filter(e => e.scrollWidth > e.clientWidth + 1 && !e.closest('.ex-math')).length,
+  ids: [...document.querySelectorAll('.lx-body [id^="lx-"]')].map(e => e.id),
+  unknown: [...document.querySelectorAll('.lx-body .ex-unknown')].map(e => e.dataset.type),
+  canvases: document.querySelectorAll('.lx-plot canvas').length,
+  sliders: document.querySelectorAll('.lx-slider input[type=range]').length,
+  chip: document.querySelector('.lx-head .ex-head')?.innerText || '',
+  toc: document.querySelectorAll('.lx-tocbtn').length,
+  tocOpen: document.querySelector('.lx-toc')?.open,
+  bodyW: document.querySelector('.lx-body')?.getBoundingClientRect().width,
+}));
+
+try {
+  for (const [label, vp, scheme] of [['スマホ', { width: 375, height: 812 }, 'light'], ['スマホ・ダーク', { width: 390, height: 844 }, 'dark'], ['PC', { width: 1280, height: 900 }, 'light']]) {
+    const { ctx, page } = await openPage(browser, { viewport: vp, scheme });
+    for (const id of IDS) {
+      const lec = LEC[id];
+      await page.goto(srv.url + '#lec=' + id); await wait(page, 2800);
+      const m = await measure(page);
+      const want = flat(lec.blocks).filter(b => b.type !== 'plot').map(b => `lx-${id}-${b.id}`);
+      ok(!m.hscroll && m.katexErr === 0, `${label} ${id}：横にはみ出さず、数式の誤り 0（${JSON.stringify([m.hscroll, m.katexErr])}）`);
+      ok(want.every(x => m.ids.includes(x)), `${label} ${id}：全ブロック（${want.length}）を描く（無いもの：${want.filter(x => !m.ids.includes(x)).slice(0, 3).join(',')}）`);
+      ok(m.unknown.length === 0, `${label} ${id}：表示できない要素が無い（${m.unknown.join(',')}）`);
+      const plots = flat(lec.blocks).filter(b => b.type === 'plot');
+      ok(m.canvases === plots.length && m.sliders === plots.reduce((a, b) => a + Object.keys(b.params || {}).length, 0), `${label} ${id}：操作できるグラフ ${plots.length} 枚とスライダー`);
+      ok(/AI 作成・人による確認待ち/.test(m.chip) && lec.review.status === 'ai-draft', `${label} ${id}：確認の状態（AI 作成・確認待ち）を表示`);
+      ok(m.toc === lec.blocks.filter(b => b.type === 'section').length, `${label} ${id}：目次に節がすべて並ぶ`);
+      ok(vp.width >= 900 ? m.tocOpen === true : m.tocOpen === false, `${label} ${id}：目次は広い画面では開き、スマホでは畳む`);
+      if (vp.width >= 900) ok(m.bodyW <= 700, `${label} ${id}：本文の幅は読みやすい幅に抑える（${Math.round(m.bodyW)}px）`);
+    }
+    ok(page.errors.length === 0, `${label}：ページのエラーなし ${page.errors.slice(0, 2).join(' / ')}`);
+    await ctx.close();
+  }
+
+  // ---- 操作：目次・理解度チェック・グラフのスライダー・ワークベンチ・学習記録への非干渉・節への直接のリンク
+  {
+    const id = 'lec-lagrange-equation', lec = LEC[id];
+    const { ctx, page } = await openPage(browser, { viewport: { width: 390, height: 844 } });
+    await page.goto(srv.url + '#today'); await wait(page, 1500);
+    const before = await page.evaluate(() => localStorage.getItem('lemma-physics.v1'));
+    await page.goto(srv.url + '#lec=' + id); await wait(page, 2500);
+    // 目次：節へ移り、URL の節が変わる（画面は作り直さない）
+    await page.click('.lx-toc summary'); await wait(page, 200);
+    await page.click('.lx-tocbtn[data-sec="s-pend"]'); await wait(page, 600);
+    const top = await page.evaluate(() => document.getElementById('lx-lec-lagrange-equation-s-pend').getBoundingClientRect().top);
+    ok(top >= 0 && top < 200 && (await page.evaluate(() => location.hash)).endsWith('/s-pend'), `目次で単振り子の節へ（上端 ${Math.round(top)}px・URL の節）`);
+    // 4 択：誤り → 違います・解説、正解 → 正解
+    const q = (qid) => page.locator(`.lx-quiz[data-quiz="${qid}"]`);
+    await q('q-dof').locator('.lx-opt[data-i="0"]').click(); await wait(page, 100);
+    ok((await q('q-dof').locator('.lx-verdict').innerText()) === '違います' && await q('q-dof').locator('.lx-explain').isVisible(), '4 択：誤りは「違います」と解説');
+    await q('q-dof').locator('.lx-opt[data-i="1"]').click(); await wait(page, 100);
+    ok((await q('q-dof').locator('.lx-verdict').innerText()) === '正解', '4 択：正解');
+    await q('q-min').locator('.lx-opt[data-i="false"]').click(); await wait(page, 100);
+    ok((await q('q-min').locator('.lx-verdict').innerText()) === '正解', '正誤：正解');
+    // 式の入力：書き方が違っても同じなら正解。読めない式は解説を出さない
+    await q('q-pend').locator('.lx-in').fill('-g/l*sin(theta)'); await q('q-pend').locator('.lx-go').click(); await wait(page, 100);
+    ok((await q('q-pend').locator('.lx-verdict').innerText()) === '正解', '式の入力：-g/l*sin(theta) は正解');
+    await q('q-dldx').locator('.lx-in').fill('-k*('); await q('q-dldx').locator('.lx-in').press('Enter'); await wait(page, 100);
+    ok(!(await q('q-dldx').locator('.lx-explain').isVisible()) && (await q('q-dldx').locator('.lx-verdict').innerText()) !== '正解', '式の入力：読めない式では解説を出さない（答えを漏らさない）');
+    // グラフのスライダーを動かすと値が変わる
+    const sl = page.locator('.lx-slider input[type=range]').first();
+    await sl.fill('2.5'); await wait(page, 100);
+    ok((await page.locator('.lx-slider output').first().innerText()) === '2.5', 'グラフのスライダーを動かすと値が変わる');
+    // 学習目標の「チェックへ」
+    await page.locator('.lx-jump').first().click(); await wait(page, 500);
+    const qtop = await page.evaluate(() => document.getElementById('lx-lec-lagrange-equation-q-dof').getBoundingClientRect().top);
+    ok(qtop >= 0 && qtop < 300, '学習目標から理解度チェックへ移る');
+    // 関連問題のリンクは存在する問題だけ
+    ok(await page.locator('.lx-practice a').count() === lec.rel.practice.length, '関連問題のリンク');
+    // ワークベンチへ
+    await page.click('.ex-simlink'); await wait(page, 2200);
+    const h = decodeURIComponent(await page.evaluate(() => location.hash));
+    ok(h.startsWith('#lab=pendulum?') && h.includes('θ0=0.3'), `シミュレーションの条件を引き継いでワークベンチへ（${h.slice(0, 60)}）`);
+    const after = await page.evaluate(() => localStorage.getItem('lemma-physics.v1'));
+    ok(before === after, '講義を読んで理解度チェックに答えても、学習記録（lemma-physics.v1）は変わらない');
+    // 節を指定した URL で直接開く
+    await page.goto(srv.url + '#lec=' + id + '/s-notmin'); await wait(page, 2500);
+    const t2 = await page.evaluate(() => document.getElementById('lx-lec-lagrange-equation-s-notmin').getBoundingClientRect().top);
+    ok(t2 >= 0 && t2 < 200, `#lec=…/s-notmin で節から開く（上端 ${Math.round(t2)}px）`);
+    // 無い講義
+    await page.goto(srv.url + '#lec=lec-no-such'); await wait(page, 1200);
+    ok(/見つかりません/.test(await page.locator('.lx-page').innerText()), '無い講義は「見つかりません」');
+    ok(page.errors.length === 0, `操作：ページのエラーなし ${page.errors.slice(0, 2).join(' / ')}`);
+
+    await ctx.close();
+  }
+
+  // ---- オフライン：一度開いた講義は、通信なしでも読める（Service Worker が持つ）
+  {
+    const id = 'lec-lagrange-equation';
+    const c = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'allow' });
+    const page = await c.newPage(); const errs = [];
+    page.on('pageerror', e => errs.push(String(e)));
+    await page.goto(srv.url + '#today');
+    await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 15000 }).catch(() => {});
+    await page.reload(); await wait(page, 1500);
+    await page.goto(srv.url + '#lec=' + id); await wait(page, 2500);
+    await c.setOffline(true);
+    await page.goto(srv.url + '#today'); await page.reload(); await wait(page, 1500);
+    await page.goto(srv.url + '#lec=' + id); await wait(page, 2500);
+    const m = await measure(page);
+    ok(m.ids.includes(`lx-${id}-t-el`) && m.katexErr === 0, 'オフラインでも一度開いた講義を読める');
+    await c.setOffline(false);
+    ok(errs.length === 0, 'オフライン：ページのエラーなし ' + errs.slice(0, 2).join(' / '));
+    await c.close();
+  }
+} finally {
+  await browser.close();
+  srv.close();
+}
+console.log(`e2e_learn: ${pass} 件 OK${fail ? `、${fail} 件失敗` : ''}`);
+if (fail) process.exit(1);

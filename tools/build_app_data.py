@@ -449,6 +449,34 @@ def write_explanations(content, out, version, pids):
         legacy.unlink()
 
 
+def write_learn(content, out, version):
+    """content/lectures/<講義ID>.json（spinoza.lecture/1。v0.20.2〜）→ data/learn/（学習コンテンツ。起動時には読まない）
+      data/learn/index.json        … {dataVersion, schema:'spinoza.learn/1', lectures:[{id, title, fields, chapter, order, summary, minutes, status, version, h}]}
+      data/learn/lec/<講義ID>.json … 講義 1 本。アプリは ?h=<ハッシュ> を付けて読む（中身で URL が決まるので Service Worker は「まずキャッシュ」）
+    中身の検査（スキーマ・意味・数式）は node の tools/check_learn.mjs（テストに登録）。ここでは形の最低限だけ見る。
+    data/learn/ はビルドの出力なので、無くなった講義の古いファイルは消す。"""
+    src = Path(content) / 'lectures'
+    ldir = out / 'learn' / 'lec'
+    ldir.mkdir(parents=True, exist_ok=True)
+    lectures = []
+    if src.is_dir():
+        for f in sorted(src.glob('*.json')):
+            lec = json.loads(f.read_text(encoding='utf-8'))
+            if lec.get('schema') != 'spinoza.lecture/1' or lec.get('id') != f.stem:
+                sys.exit(f'{f}: 講義の schema か id が違います')
+            text = json.dumps(lec, ensure_ascii=False, separators=(',', ':'))
+            (ldir / f'{f.stem}.json').write_text(text, encoding='utf-8')
+            lectures.append({k: lec[k] for k in ('id', 'title', 'fields', 'chapter', 'order', 'summary', 'minutes', 'version')}
+                            | {'status': lec['review']['status'], 'h': hashlib.sha1(text.encode('utf-8')).hexdigest()[:10]})
+    keep = {x['id'] for x in lectures}
+    for f in ldir.glob('*.json'):
+        if f.stem not in keep:
+            f.unlink()
+    lectures.sort(key=lambda x: (x['chapter']['field'], x['chapter']['no'], x['order'], x['id']))
+    (out / 'learn' / 'index.json').write_text(json.dumps({'dataVersion': version, 'schema': 'spinoza.learn/1', 'lectures': lectures},
+                                                         ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+
+
 def build(content=ROOT / 'content', out=ROOT / 'data'):
     content, out = Path(content), Path(out)
     tax, meta, problems, files = load_content(content)
@@ -587,6 +615,7 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
              'with': [[b, n] for b, n in sorted(co[t['id']].items(), key=lambda x: -x[1]) if n >= 5][:3]} for t in techs]
     write_diagrams(content, out, version, {e['id'] for e in index}, {t['id'] for t in techs})
     write_explanations(content, out, version, {e['id'] for e in index})
+    write_learn(content, out, version)
     write_derivations(content, out, version, {e['id'] for e in index})
     (out / 'techniques.json').write_text(json.dumps({'dataVersion': version, 'groups': tdoc['groups'], 'kinds': tdoc.get('kinds', []),
                                                      'manual': sorted(manual), 'nomain': sorted(nomain), 'techniques': tout},

@@ -1,67 +1,671 @@
 {
-  "$comment": "学習コンテンツ（講義・学習カード・導出）の共通ブロックのうち、構造化解説に無い 9 種の定義。learn.schema.json は tools/build_learn_schema.mjs がこれと explanation.schema.json の 16 種から作る（手で編集しない）。設計：docs/SPINOZA_LEARNING_PLAN.md",
-  "newBlocks": [
-    { "type": "object", "required": ["type", "id", "term", "text"],
-      "properties": { "type": { "const": "definition" }, "id": { "$ref": "#/$defs/id" },
-        "term": { "type": "string", "minLength": 1 }, "text": { "type": "string", "minLength": 1 },
-        "tex": { "type": "string", "minLength": 1 },
-        "symbols": { "type": "array", "items": { "type": "array", "items": { "type": "string" }, "minItems": 2, "maxItems": 3 } } },
-      "additionalProperties": false },
-    { "type": "object", "required": ["type", "id", "name", "assumptions", "statement"],
-      "properties": { "type": { "const": "theorem" }, "id": { "$ref": "#/$defs/id" },
-        "name": { "type": "string", "minLength": 1 },
-        "assumptions": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
-        "statement": { "type": "string", "minLength": 1 }, "tex": { "type": "string", "minLength": 1 },
-        "proof": { "type": "object", "properties": {
-          "derivation": { "type": "string", "minLength": 1 }, "lecture": { "type": "string", "minLength": 1 }, "text": { "type": "string", "minLength": 1 } },
-          "additionalProperties": false } },
-      "additionalProperties": false },
-    { "type": "object", "required": ["type", "id", "what", "condition", "validity", "breakdown"],
-      "properties": { "type": { "const": "approximation" }, "id": { "$ref": "#/$defs/id" },
-        "what": { "type": "string", "minLength": 1 }, "tex": { "type": "string", "minLength": 1 },
-        "condition": { "type": "string", "minLength": 1 }, "validity": { "type": "string", "minLength": 1 },
-        "breakdown": { "type": "string", "minLength": 1 } },
-      "additionalProperties": false },
-    { "type": "object", "required": ["type", "id", "title", "text"],
-      "properties": { "type": { "const": "example" }, "id": { "$ref": "#/$defs/id" },
-        "title": { "type": "string", "minLength": 1 }, "text": { "type": "string", "minLength": 1 },
-        "counter": { "type": "boolean" },
-        "steps": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["tex", "reason"],
-          "properties": { "tex": { "type": "string", "minLength": 1 }, "reason": { "type": "string", "minLength": 1 } }, "additionalProperties": false } } },
-      "additionalProperties": false },
-    { "type": "object", "required": ["type", "id", "title", "blocks"],
-      "properties": { "type": { "const": "aside" }, "id": { "$ref": "#/$defs/id" },
-        "title": { "type": "string", "minLength": 1 },
-        "blocks": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/block" } } },
-      "additionalProperties": false },
-    { "type": "object", "required": ["type", "id", "ref"],
-      "properties": { "type": { "const": "card" }, "id": { "$ref": "#/$defs/id" },
-        "ref": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" } },
-      "additionalProperties": false },
-    { "type": "object", "required": ["type", "id", "form", "prompt", "answer", "explain"],
-      "properties": { "type": { "const": "quiz" }, "id": { "$ref": "#/$defs/id" },
-        "form": { "enum": ["choice", "truefalse", "expr"] },
-        "prompt": { "type": "string", "minLength": 1 },
-        "choices": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 2, "maxItems": 6 },
-        "answer": { "type": ["integer", "boolean", "string"] },
-        "explain": { "type": "string", "minLength": 1 },
-        "goal": { "$ref": "#/$defs/id" } },
-      "additionalProperties": false },
-    { "type": "object", "required": ["type", "id", "exprs", "view", "alt"],
-      "properties": { "type": { "const": "plot" }, "id": { "$ref": "#/$defs/id" },
-        "exprs": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "maxItems": 6 },
-        "params": { "type": "object", "additionalProperties": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 4 } },
-        "view": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
-        "caption": { "type": "string", "minLength": 1 }, "alt": { "type": "string", "minLength": 1 } },
-      "additionalProperties": false },
-    { "type": "object", "required": ["type", "id", "op", "input", "text"],
-      "properties": { "type": { "const": "calc" }, "id": { "$ref": "#/$defs/id" },
-        "op": { "enum": ["eom-from-lagrangian"] },
-        "input": { "type": "string", "minLength": 1 },
-        "vars": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
-        "params": { "type": "array", "items": { "type": "string", "minLength": 1 } },
-        "text": { "type": "string", "minLength": 1 },
-        "model": { "type": "string", "minLength": 1 } },
-      "additionalProperties": false }
-  ]
+ "$comment": "学習コンテンツ（講義・学習カード・導出）の共通ブロックのうち、構造化解説に無い 9 種の定義。learn.schema.json は tools/build_learn_schema.mjs がこれと explanation.schema.json の 16 種から作る（手で編集しない）。設計：docs/SPINOZA_LEARNING_PLAN.md",
+ "newBlocks": [
+  {
+   "type": "object",
+   "required": [
+    "type",
+    "id",
+    "term",
+    "text"
+   ],
+   "properties": {
+    "type": {
+     "const": "definition"
+    },
+    "id": {
+     "$ref": "#/$defs/id"
+    },
+    "term": {
+     "type": "string",
+     "minLength": 1
+    },
+    "text": {
+     "type": "string",
+     "minLength": 1
+    },
+    "tex": {
+     "type": "string",
+     "minLength": 1
+    },
+    "symbols": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "minItems": 2,
+      "maxItems": 3
+     }
+    }
+   },
+   "additionalProperties": false
+  },
+  {
+   "type": "object",
+   "required": [
+    "type",
+    "id",
+    "name",
+    "assumptions",
+    "statement"
+   ],
+   "properties": {
+    "type": {
+     "const": "theorem"
+    },
+    "id": {
+     "$ref": "#/$defs/id"
+    },
+    "name": {
+     "type": "string",
+     "minLength": 1
+    },
+    "assumptions": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "minItems": 1
+    },
+    "statement": {
+     "type": "string",
+     "minLength": 1
+    },
+    "tex": {
+     "type": "string",
+     "minLength": 1
+    },
+    "proof": {
+     "type": "object",
+     "properties": {
+      "derivation": {
+       "type": "string",
+       "minLength": 1
+      },
+      "lecture": {
+       "type": "string",
+       "minLength": 1
+      },
+      "text": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "additionalProperties": false
+    }
+   },
+   "additionalProperties": false
+  },
+  {
+   "type": "object",
+   "required": [
+    "type",
+    "id",
+    "what",
+    "condition",
+    "validity",
+    "breakdown"
+   ],
+   "properties": {
+    "type": {
+     "const": "approximation"
+    },
+    "id": {
+     "$ref": "#/$defs/id"
+    },
+    "what": {
+     "type": "string",
+     "minLength": 1
+    },
+    "tex": {
+     "type": "string",
+     "minLength": 1
+    },
+    "condition": {
+     "type": "string",
+     "minLength": 1
+    },
+    "validity": {
+     "type": "string",
+     "minLength": 1
+    },
+    "breakdown": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "additionalProperties": false
+  },
+  {
+   "type": "object",
+   "required": [
+    "type",
+    "id",
+    "title",
+    "text"
+   ],
+   "properties": {
+    "type": {
+     "const": "example"
+    },
+    "id": {
+     "$ref": "#/$defs/id"
+    },
+    "title": {
+     "type": "string",
+     "minLength": 1
+    },
+    "text": {
+     "type": "string",
+     "minLength": 1
+    },
+    "counter": {
+     "type": "boolean"
+    },
+    "steps": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "tex",
+       "reason"
+      ],
+      "properties": {
+       "tex": {
+        "type": "string",
+        "minLength": 1
+       },
+       "reason": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "additionalProperties": false
+     }
+    }
+   },
+   "additionalProperties": false
+  },
+  {
+   "type": "object",
+   "required": [
+    "type",
+    "id",
+    "title",
+    "blocks"
+   ],
+   "properties": {
+    "type": {
+     "const": "aside"
+    },
+    "id": {
+     "$ref": "#/$defs/id"
+    },
+    "title": {
+     "type": "string",
+     "minLength": 1
+    },
+    "blocks": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/block"
+     }
+    }
+   },
+   "additionalProperties": false
+  },
+  {
+   "type": "object",
+   "required": [
+    "type",
+    "id",
+    "ref"
+   ],
+   "properties": {
+    "type": {
+     "const": "card"
+    },
+    "id": {
+     "$ref": "#/$defs/id"
+    },
+    "ref": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9-]*$"
+    }
+   },
+   "additionalProperties": false
+  },
+  {
+   "type": "object",
+   "required": [
+    "type",
+    "id",
+    "form",
+    "prompt",
+    "answer",
+    "explain"
+   ],
+   "properties": {
+    "type": {
+     "const": "quiz"
+    },
+    "id": {
+     "$ref": "#/$defs/id"
+    },
+    "form": {
+     "enum": [
+      "choice",
+      "truefalse",
+      "expr"
+     ]
+    },
+    "prompt": {
+     "type": "string",
+     "minLength": 1
+    },
+    "choices": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "minItems": 2,
+     "maxItems": 6
+    },
+    "answer": {
+     "type": [
+      "integer",
+      "boolean",
+      "string"
+     ]
+    },
+    "explain": {
+     "type": "string",
+     "minLength": 1
+    },
+    "goal": {
+     "$ref": "#/$defs/id"
+    }
+   },
+   "additionalProperties": false
+  },
+  {
+   "type": "object",
+   "required": [
+    "type",
+    "id",
+    "exprs",
+    "view",
+    "alt"
+   ],
+   "properties": {
+    "type": {
+     "const": "plot"
+    },
+    "id": {
+     "$ref": "#/$defs/id"
+    },
+    "exprs": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "minItems": 1,
+     "maxItems": 6
+    },
+    "params": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 4
+     }
+    },
+    "view": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 4,
+     "maxItems": 4
+    },
+    "caption": {
+     "type": "string",
+     "minLength": 1
+    },
+    "alt": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "additionalProperties": false
+  },
+  {
+   "type": "object",
+   "required": [
+    "type",
+    "id",
+    "op",
+    "input",
+    "text"
+   ],
+   "properties": {
+    "type": {
+     "const": "calc"
+    },
+    "id": {
+     "$ref": "#/$defs/id"
+    },
+    "op": {
+     "enum": [
+      "eom-from-lagrangian"
+     ]
+    },
+    "input": {
+     "type": "string",
+     "minLength": 1
+    },
+    "vars": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "minItems": 1
+    },
+    "params": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "text": {
+     "type": "string",
+     "minLength": 1
+    },
+    "model": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "additionalProperties": false
+  }
+ ],
+ "defs": {
+  "review": {
+   "type": "object",
+   "required": [
+    "status",
+    "author",
+    "human"
+   ],
+   "properties": {
+    "status": {
+     "enum": [
+      "ai-draft",
+      "physics-checked",
+      "human-checked"
+     ]
+    },
+    "author": {
+     "type": "string",
+     "minLength": 1
+    },
+    "human": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "properties": {
+        "physics": {
+         "oneOf": [
+          {
+           "type": "null"
+          },
+          {
+           "type": "object",
+           "required": [
+            "by",
+            "at"
+           ],
+           "properties": {
+            "by": {
+             "type": "string",
+             "minLength": 1
+            },
+            "at": {
+             "type": "string",
+             "minLength": 1
+            },
+            "note": {
+             "type": "string"
+            }
+           },
+           "additionalProperties": false
+          }
+         ]
+        },
+        "pedagogy": {
+         "oneOf": [
+          {
+           "type": "null"
+          },
+          {
+           "type": "object",
+           "required": [
+            "by",
+            "at"
+           ],
+           "properties": {
+            "by": {
+             "type": "string",
+             "minLength": 1
+            },
+            "at": {
+             "type": "string",
+             "minLength": 1
+            },
+            "note": {
+             "type": "string"
+            }
+           },
+           "additionalProperties": false
+          }
+         ]
+        }
+       },
+       "additionalProperties": false
+      }
+     ]
+    },
+    "checks": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    }
+   },
+   "additionalProperties": false
+  },
+  "lecture": {
+   "type": "object",
+   "required": [
+    "schema",
+    "id",
+    "version",
+    "title",
+    "fields",
+    "chapter",
+    "order",
+    "summary",
+    "minutes",
+    "goals",
+    "blocks",
+    "review"
+   ],
+   "properties": {
+    "schema": {
+     "const": "spinoza.lecture/1"
+    },
+    "id": {
+     "type": "string",
+     "pattern": "^lec-[a-z0-9][a-z0-9-]*$"
+    },
+    "version": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "title": {
+     "type": "string",
+     "minLength": 1
+    },
+    "fields": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Z]{1,2}-\\d{2,3}$"
+     }
+    },
+    "chapter": {
+     "type": "object",
+     "required": [
+      "field",
+      "no",
+      "title"
+     ],
+     "properties": {
+      "field": {
+       "type": "string",
+       "pattern": "^[A-Z]{1,2}-\\d{2,3}$"
+      },
+      "no": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "title": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "additionalProperties": false
+    },
+    "order": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "summary": {
+     "type": "string",
+     "minLength": 1
+    },
+    "minutes": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "goals": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "text"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "#/$defs/id"
+       },
+       "text": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    "prerequisites": {
+     "type": "object",
+     "properties": {
+      "lectures": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "cards": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "text": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     },
+     "additionalProperties": false
+    },
+    "blocks": {
+     "$ref": "#/$defs/blocks"
+    },
+    "rel": {
+     "type": "object",
+     "properties": {
+      "teaches": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "practice": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[A-Z]{1,2}-\\d{2}-\\d{3}$"
+       }
+      },
+      "derivations": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "models": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "additionalProperties": false
+    },
+    "references": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "review": {
+     "$ref": "#/$defs/review"
+    }
+   },
+   "additionalProperties": false
+  }
+ }
 }

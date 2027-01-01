@@ -8,7 +8,7 @@
 リポジトリを非公開にしたあとは、GitHub Pages（リポジトリ全体が配信される）ではなく、
 この dist/ だけを Cloudflare Pages などに置く。content/（正規データ）・tools/・tests/・docs/・supabase/ は配信しない。
 
-入れるもの：index.html・privacy.html・terms.html・manifest.webmanifest・sw.js・css/・js/・vendor/・icons/・data/*.json・data/b/*.json・data/x/*.json
+入れるもの：index.html・privacy.html・terms.html・manifest.webmanifest・sw.js・css/・js/・vendor/・icons/・data/*.json・data/b/*.json・data/x/*.json・data/learn/**/*.json
 足すもの　：_headers（セキュリティヘッダー。Cloudflare Pages・Netlify の書式）・robots.txt（検索・収集ツールに読ませない）
 確かめること：sw.js の FILES がすべて揃っている、data/index.json の全問の本文がちょうど1つずつある（塊のハッシュも一致・前の形のファイルが残っていない）、配信してはいけないものが無い。
 """
@@ -126,9 +126,9 @@ def build(out, commercial=False):
         (out / 'data').mkdir()
         for f in sorted((ROOT / 'data').glob('*.json')):
             shutil.copy2(f, out / 'data' / f.name)
-        for sub in ('b', 'x'):   # 本文の塊（v0.32〜）・構造化解説（v0.16〜、問題ごと）
+        for sub in ('b', 'x', 'learn', 'learn/lec'):   # 本文の塊（v0.32〜）・構造化解説（v0.16〜、問題ごと）・講義（v0.20.2〜）
             if (ROOT / 'data' / sub).is_dir():
-                (out / 'data' / sub).mkdir()
+                (out / 'data' / sub).mkdir(parents=True)
                 for f in sorted((ROOT / 'data' / sub).glob('*.json')):
                     shutil.copy2(f, out / 'data' / sub / f.name)
     (out / '_headers').write_text(headers_text(), encoding='utf-8')

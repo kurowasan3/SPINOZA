@@ -28,6 +28,7 @@ import { techMeaningRows, techDetailsHTML, techStatusHTML, categoryName, diagram
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 import { renderLab, stopLab, appSwitch } from './lab.js';
 import { explanationHTML, mountExplanation } from './explain/render.js';
+import { renderLecture } from './learn/lecture.js';
 
 const VERSION = '0.34.0';
 const KEY = 'lemma-physics.v1';   // SPINOZAの記録（受験数学版 Lemma の lemma.v2 とは別の名前。同じサイトでも混ざらない）
@@ -389,7 +390,7 @@ function route() {
     if (tab === 'set') openCollection(arg); else openIds(arg.split(',').map(x => x.trim()).filter(Boolean));
     return;
   }
-  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets', 'ex'].includes(tab) ? 'today' : tab === 'lab' ? 'graph' : tab)));
+  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets', 'ex', 'lec'].includes(tab) ? 'today' : tab === 'lab' ? 'graph' : tab)));
   document.body.dataset.tab = tab;
   clearGraphs();
   document.body.classList.remove('immersive');
@@ -398,6 +399,7 @@ function route() {
   if (tab === 'graph') return renderGraphPage();
   if (tab === 'lab') return renderLab(view, { esc, tex, math, toast }, arg);
   if (tab === 'ex') return renderExplain(arg);
+  if (tab === 'lec') return renderLecture(view, { ...exCtx(), esc, entryById, fieldByKey }, arg);
   if (tab === 'map') return renderMap();
   if (tab === 'settings') return renderSettings();
   if (tab === 'practice') return renderPractice(arg);

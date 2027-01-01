@@ -2383,6 +2383,271 @@
    "items": {
     "$ref": "#/$defs/block"
    }
+  },
+  "review": {
+   "type": "object",
+   "required": [
+    "status",
+    "author",
+    "human"
+   ],
+   "properties": {
+    "status": {
+     "enum": [
+      "ai-draft",
+      "physics-checked",
+      "human-checked"
+     ]
+    },
+    "author": {
+     "type": "string",
+     "minLength": 1
+    },
+    "human": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "properties": {
+        "physics": {
+         "oneOf": [
+          {
+           "type": "null"
+          },
+          {
+           "type": "object",
+           "required": [
+            "by",
+            "at"
+           ],
+           "properties": {
+            "by": {
+             "type": "string",
+             "minLength": 1
+            },
+            "at": {
+             "type": "string",
+             "minLength": 1
+            },
+            "note": {
+             "type": "string"
+            }
+           },
+           "additionalProperties": false
+          }
+         ]
+        },
+        "pedagogy": {
+         "oneOf": [
+          {
+           "type": "null"
+          },
+          {
+           "type": "object",
+           "required": [
+            "by",
+            "at"
+           ],
+           "properties": {
+            "by": {
+             "type": "string",
+             "minLength": 1
+            },
+            "at": {
+             "type": "string",
+             "minLength": 1
+            },
+            "note": {
+             "type": "string"
+            }
+           },
+           "additionalProperties": false
+          }
+         ]
+        }
+       },
+       "additionalProperties": false
+      }
+     ]
+    },
+    "checks": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    }
+   },
+   "additionalProperties": false
+  },
+  "lecture": {
+   "type": "object",
+   "required": [
+    "schema",
+    "id",
+    "version",
+    "title",
+    "fields",
+    "chapter",
+    "order",
+    "summary",
+    "minutes",
+    "goals",
+    "blocks",
+    "review"
+   ],
+   "properties": {
+    "schema": {
+     "const": "spinoza.lecture/1"
+    },
+    "id": {
+     "type": "string",
+     "pattern": "^lec-[a-z0-9][a-z0-9-]*$"
+    },
+    "version": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "title": {
+     "type": "string",
+     "minLength": 1
+    },
+    "fields": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Z]{1,2}-\\d{2,3}$"
+     }
+    },
+    "chapter": {
+     "type": "object",
+     "required": [
+      "field",
+      "no",
+      "title"
+     ],
+     "properties": {
+      "field": {
+       "type": "string",
+       "pattern": "^[A-Z]{1,2}-\\d{2,3}$"
+      },
+      "no": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "title": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "additionalProperties": false
+    },
+    "order": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "summary": {
+     "type": "string",
+     "minLength": 1
+    },
+    "minutes": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "goals": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "text"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "#/$defs/id"
+       },
+       "text": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    "prerequisites": {
+     "type": "object",
+     "properties": {
+      "lectures": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "cards": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "text": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     },
+     "additionalProperties": false
+    },
+    "blocks": {
+     "$ref": "#/$defs/blocks"
+    },
+    "rel": {
+     "type": "object",
+     "properties": {
+      "teaches": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "practice": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[A-Z]{1,2}-\\d{2}-\\d{3}$"
+       }
+      },
+      "derivations": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "models": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "additionalProperties": false
+    },
+    "references": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "review": {
+     "$ref": "#/$defs/review"
+    }
+   },
+   "additionalProperties": false
   }
  }
 }

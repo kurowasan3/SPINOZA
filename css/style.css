@@ -1268,3 +1268,28 @@ body.bird-talk.immersive .view { padding-bottom: calc(env(safe-area-inset-bottom
 .lab-from .btn { min-height: 44px; text-decoration: none; }
 @media (min-width: 900px) { .ex-page { max-width: 820px; } }
 .ex .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+
+/* 講義の画面（#lec=、v0.20.2〜）：本文は 1 行 35〜40 字ほど。幅 900px 以上では目次を左に固定 */
+.lx-page { max-width: 1040px; margin: 0 auto; }
+.lx-head { max-width: 42em; }
+.lx-head h1 { margin: 4px 0 8px; }
+.lx-summary { line-height: 1.85; }
+.lx-goals ol { margin: 4px 0; padding-left: 1.4em; }
+.lx-body { max-width: 42em; min-width: 0; font-size: 16px; }
+.lx-body .ex-math { font-size: 1.06em; margin: 6px 0; }
+.lx-toc { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); margin: 12px 0; }
+.lx-toc > summary { cursor: pointer; padding: 10px 14px; min-height: 44px; font-weight: 700; list-style-position: inside; }
+.lx-toc ol { margin: 0; padding: 0 10px 10px 2em; }
+.lx-tocbtn { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 8px 4px; min-height: 44px; color: var(--ink); font: inherit; cursor: pointer; border-radius: 8px; }
+.lx-tocbtn.on { color: var(--accent); font-weight: 700; }
+.lx-after { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 8px; }
+.lx-after h2 { font-size: 16px; margin: 18px 0 8px; }
+.lx-goalcheck li, .lx-practice li { margin: 6px 0; line-height: 1.7; }
+.lx-jump { min-height: 32px; margin-left: 6px; }
+.lx-practice a { display: inline-block; min-height: 32px; padding: 4px 0; }
+@media (min-width: 900px) {
+  .lx-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; align-items: start; }
+  .lx-toc { position: sticky; top: calc(var(--appbar-h, 56px) + env(safe-area-inset-top, 0px) + 12px); max-height: calc(100vh - 120px); overflow: auto; margin-top: 12px; }
+  .lx-toc > summary { pointer-events: none; list-style: none; }
+}
+.lx-page [id] { scroll-margin-top: calc(var(--appbar-h) + env(safe-area-inset-top) + 12px); }
