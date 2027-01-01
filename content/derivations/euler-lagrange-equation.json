@@ -1,0 +1,170 @@
+{
+ "schema": "spinoza.derivation/2",
+ "id": "euler-lagrange-equation",
+ "version": 1,
+ "name": "停留作用の原理からオイラー＝ラグランジュ方程式を導く",
+ "result": "\\frac{d}{dt}\\frac{\\partial L}{\\partial\\dot q}-\\frac{\\partial L}{\\partial q}=0",
+ "fields": [
+  "AM-17",
+  "AM-18"
+ ],
+ "dlv": 2,
+ "task": "自由度 1 の系で、ラグランジアン $L(q,\\dot q,t)$ から作る作用 $S[q]=\\int_{t_1}^{t_2}L\\,dt$ を考える。両端の配置 $q(t_1)$、$q(t_2)$ を固定した経路のうち、$S$ が停留する経路 $q(t)$ が満たす微分方程式を導け。途中の式変形には、それぞれ何を使ったかを書くこと。",
+ "start": "停留作用の原理（両端の配置を固定した変分で、作用の 1 次の変化が 0）",
+ "startCards": [
+  "stationary-action",
+  "action-functional"
+ ],
+ "allowed": [
+  "偏微分と連鎖律",
+  "積分と微分の入れ替え（L が十分なめらかなとき）",
+  "部分積分",
+  "変分法の基本補題（証明なしで使ってよい）"
+ ],
+ "forbidden": [
+  "オイラー＝ラグランジュ方程式そのもの",
+  "ニュートンの運動方程式（L の形を T − V に限らないので使えない）"
+ ],
+ "tools": [
+  "1 変数の微分（ε についての微分）",
+  "部分積分"
+ ],
+ "assumptions": [
+  "両端の配置を固定する（η(t₁) = η(t₂) = 0）",
+  "L と経路が 2 回連続微分可能"
+ ],
+ "validity": "ホロノミック拘束を消去した独立な座標で書けて、力がポテンシャル（速度によるものを含む）から導ける系",
+ "breakdown": [
+  "非ホロノミック拘束（座標の変分を独立に選べない）",
+  "摩擦などの散逸力（そのままでは作用に入らない）",
+  "端点を固定しない変分（境界の項が残る：自然境界条件）"
+ ],
+ "special": [
+  "$L=\\frac12 m\\dot x^2-V(x)$ ではニュートンの運動方程式 $m\\ddot x=-V^{\\prime}(x)$ になる",
+  "多自由度では、座標が独立なら各座標について同じ形の式が 1 本ずつ出る"
+ ],
+ "pick": {
+  "type": "quiz",
+  "id": "pick",
+  "form": "choice",
+  "prompt": "最初に何をしますか。",
+  "choices": [
+   "実際の経路 $q(t)$ に、両端で 0 になる $\\varepsilon\\eta(t)$ を足した経路の族を作り、作用を $\\varepsilon$ の関数とみる",
+   "ニュートンの運動方程式に L を代入する",
+   "$L$ を $\\dot q$ で積分して作用を求める",
+   "$\\eta$ として両端で 0 にならない関数もとり、端点も動かす"
+  ],
+  "answer": 0,
+  "explain": "停留とは「どの方向に少しずらしても 1 次の変化が 0」。ずらし方を関数 $\\eta$ で表し、大きさを $\\varepsilon$ にすると、$\\Phi(\\varepsilon)=S[q+\\varepsilon\\eta]$ の $\\Phi^{\\prime}(0)=0$ として扱える。端点は固定なので $\\eta(t_1)=\\eta(t_2)=0$。"
+ },
+ "key": {
+  "type": "quiz",
+  "id": "key",
+  "form": "choice",
+  "prompt": "部分積分のあと $\\Phi^{\\prime}(0)=\\int_{t_1}^{t_2}\\bigl(\\ \\square\\ \\bigr)\\,\\eta\\,dt$ の形になります。$\\square$ に入るのはどれですか。",
+  "choices": [
+   "$\\dfrac{\\partial L}{\\partial q}-\\dfrac{d}{dt}\\dfrac{\\partial L}{\\partial\\dot q}$",
+   "$\\dfrac{\\partial L}{\\partial q}+\\dfrac{d}{dt}\\dfrac{\\partial L}{\\partial\\dot q}$",
+   "$\\dfrac{\\partial L}{\\partial\\dot q}-\\dfrac{d}{dt}\\dfrac{\\partial L}{\\partial q}$",
+   "$\\dfrac{d}{dt}\\!\\left(\\dfrac{\\partial L}{\\partial\\dot q}\\,\\eta\\right)$"
+  ],
+  "answer": 0,
+  "explain": "$\\int\\frac{\\partial L}{\\partial\\dot q}\\dot\\eta\\,dt=\\bigl[\\frac{\\partial L}{\\partial\\dot q}\\eta\\bigr]-\\int\\frac{d}{dt}\\frac{\\partial L}{\\partial\\dot q}\\,\\eta\\,dt$ なので、部分積分で符号が反転する。境界の項は $\\eta$ が両端で 0 なので消える。"
+ },
+ "hints": [
+  "$\\Phi(\\varepsilon)=S[q+\\varepsilon\\eta]$ を作り、$\\Phi^{\\prime}(0)=0$ を使う。積分の中で $\\varepsilon$ について微分すると、連鎖律で $\\eta$ と $\\dot\\eta$ が出る。",
+  "$\\dot\\eta$ を含む項を部分積分して、$\\eta$ だけを含む形にそろえる。",
+  "境界の項は $\\eta(t_1)=\\eta(t_2)=0$ で消える。残った $\\int(\\cdots)\\eta\\,dt=0$ が任意の $\\eta$ で成り立つので、変分法の基本補題を使う。"
+ ],
+ "checkpoints": [
+  {
+   "id": "c1",
+   "text": "端点を固定した変分であること（η(t₁) = η(t₂) = 0）を明示した",
+   "required": true
+  },
+  {
+   "id": "c2",
+   "text": "ε で微分して、∂L/∂q·η と ∂L/∂q̇·η̇ の 2 つの項を出した（連鎖律）",
+   "required": true
+  },
+  {
+   "id": "c3",
+   "text": "η̇ を含む項を部分積分して、η だけを含む形にした（符号の反転を含めて）",
+   "required": true
+  },
+  {
+   "id": "c4",
+   "text": "境界の項が消える理由（端点の固定）を書いた",
+   "required": true
+  },
+  {
+   "id": "c5",
+   "text": "変分法の基本補題を使うこと（と、被積分関数が連続であること）を書いた",
+   "required": true
+  },
+  {
+   "id": "c6",
+   "text": "多自由度なら座標が独立であることが要る、と気づいた",
+   "required": false
+  }
+ ],
+ "solution": [
+  {
+   "type": "derivation",
+   "id": "s1",
+   "title": "導出",
+   "steps": [
+    {
+     "tex": "\\Phi(\\varepsilon)=\\int_{t_1}^{t_2}L\\bigl(q+\\varepsilon\\eta,\\ \\dot q+\\varepsilon\\dot\\eta,\\ t\\bigr)\\,dt,\\qquad\\eta(t_1)=\\eta(t_2)=0",
+     "reason": "端点を固定して経路をずらす。停留とは、すべての η について Φ′(0) = 0"
+    },
+    {
+     "tex": "\\Phi^{\\prime}(0)=\\int_{t_1}^{t_2}\\left(\\frac{\\partial L}{\\partial q}\\,\\eta+\\frac{\\partial L}{\\partial\\dot q}\\,\\dot\\eta\\right)dt",
+     "reason": "積分の中で ε について微分する（L がなめらかなので入れ替えてよい）。連鎖律"
+    },
+    {
+     "tex": "=\\left[\\frac{\\partial L}{\\partial\\dot q}\\,\\eta\\right]_{t_1}^{t_2}+\\int_{t_1}^{t_2}\\left(\\frac{\\partial L}{\\partial q}-\\frac{d}{dt}\\frac{\\partial L}{\\partial\\dot q}\\right)\\eta\\,dt",
+     "reason": "第 2 項を部分積分する（∂L/∂q̇ が時間で微分できることが要る）"
+    },
+    {
+     "tex": "\\int_{t_1}^{t_2}\\left(\\frac{\\partial L}{\\partial q}-\\frac{d}{dt}\\frac{\\partial L}{\\partial\\dot q}\\right)\\eta\\,dt=0\\quad(\\text{すべての }\\eta)",
+     "reason": "η(t₁) = η(t₂) = 0 なので境界の項は 0"
+    },
+    {
+     "tex": "\\frac{d}{dt}\\frac{\\partial L}{\\partial\\dot q}-\\frac{\\partial L}{\\partial q}=0",
+     "reason": "かっこの中は連続なので、変分法の基本補題から各時刻で 0"
+    }
+   ],
+   "result": "オイラー＝ラグランジュ方程式"
+  }
+ ],
+ "interpretation": "運動を決める条件が「各時刻の力のつり合い」から「経路全体の作用の停留」に置き換わった。$\\partial L/\\partial\\dot q$ は一般化運動量、$\\partial L/\\partial q$ は一般化力にあたり、ニュートンの「運動量の変化率＝力」と同じ形をしている。",
+ "stages": {
+  "derive": [],
+  "apply": [
+   "AM-01-006",
+   "AM-01-007",
+   "PM-07-001"
+  ],
+  "extend": [
+   "AM-02-009"
+  ],
+  "limits": [],
+  "newProblem": "この項目の「導く」問題は、人の確認が済むまで正規の問題データに入れない（v0.18 の決まり）。それまではこの画面の課題文で導く"
+ },
+ "rel": {
+  "cards": [
+   "euler-lagrange",
+   "stationary-action",
+   "action-functional"
+  ],
+  "lectures": [
+   "lec-lagrange-equation"
+  ]
+ },
+ "review": {
+  "status": "ai-draft",
+  "author": "AI（Claude）",
+  "human": null
+ }
+}

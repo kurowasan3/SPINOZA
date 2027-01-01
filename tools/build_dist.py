@@ -126,7 +126,7 @@ def build(out, commercial=False):
         (out / 'data').mkdir()
         for f in sorted((ROOT / 'data').glob('*.json')):
             shutil.copy2(f, out / 'data' / f.name)
-        for sub in ('b', 'x', 'learn', 'learn/lec', 'learn/cards'):   # 本文の塊（v0.32〜）・構造化解説（v0.16〜、問題ごと）・講義（v0.20.2〜）
+        for sub in ('b', 'x', 'learn', 'learn/lec', 'learn/cards', 'learn/der'):   # 本文の塊（v0.32〜）・構造化解説（v0.16〜、問題ごと）・講義（v0.20.2〜）
             if (ROOT / 'data' / sub).is_dir():
                 (out / 'data' / sub).mkdir(parents=True)
                 for f in sorted((ROOT / 'data' / sub).glob('*.json')):

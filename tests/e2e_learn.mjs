@@ -138,6 +138,48 @@ try {
     }
   }
 
+  // ---- 導出物理（v0.20.4〜）：7 段の流れ・自動採点と自己評価を分ける・講義の定理から開く・学習記録への非干渉
+  {
+    const DV = JSON.parse(readFileSync('content/derivations/euler-lagrange-equation.json', 'utf8'));
+    for (const [label, vp, scheme] of [['スマホ', { width: 375, height: 812 }, 'light'], ['PC・ダーク', { width: 1280, height: 900 }, 'dark']]) {
+      const { ctx, page } = await openPage(browser, { viewport: vp, scheme });
+      await page.goto(srv.url + '#today'); await wait(page, 1200);
+      const before = await page.evaluate(() => localStorage.getItem('lemma-physics.v1'));
+      // 講義の定理の「導出物理で自分で導く」から開く
+      await page.goto(srv.url + '#lec=lec-lagrange-equation/s-derive'); await wait(page, 2500);
+      await page.click('.lx-thm .lx-proof a'); await wait(page, 1800);
+      ok((await page.evaluate(() => location.hash)) === '#der=euler-lagrange-equation' && (await page.locator('.lx-page h1').innerText()) === DV.name, `${label}：講義の定理から導出物理へ`);
+      const m = await page.evaluate(() => ({ h: document.documentElement.scrollWidth > innerWidth, ke: document.querySelectorAll('.lx-page .katex-error').length, un: document.querySelectorAll('.lx-page .ex-unknown').length, steps: document.querySelectorAll('.lx-der h2 .lx-step, .lx-solution .lx-step').length, optOver: [...document.querySelectorAll('.lx-opt')].filter(b => { const r = b.getBoundingClientRect(); return [...b.querySelectorAll('.katex')].some(q => { const k = q.getBoundingClientRect(); return k.top < r.top - 1 || k.bottom > r.bottom + 1; }); }).length, chip: document.querySelector('.lx-page .ex-head')?.innerText || '', sol: document.querySelector('.lx-solution').open }));
+      ok(!m.h && m.ke === 0 && m.un === 0 && m.optOver === 0 && m.steps === 7 && /AI 作成・人による確認待ち/.test(m.chip) && m.sol === false, `${label}：7 段・確認の状態・はみ出し／数式の誤りなし・完全な導出は最初は畳む（${JSON.stringify(m)}）`);
+      // 答え合わせ：未回答のうちは「答えてから」
+      await page.click('.lx-judge'); await wait(page, 100);
+      ok(/答えてから/.test(await page.locator('.lx-verdictbox').innerText()), `${label}：未回答で答え合わせすると「答えてから」`);
+      // ヒントは 1 段ずつ
+      await page.click('.lx-hint'); await wait(page, 100);
+      ok(await page.locator('.lx-hints li:visible').count() === 1 && (await page.locator('.lx-hleft').innerText()) === String(DV.hints.length - 1), `${label}：ヒントを 1 段だけ開く`);
+      // 方針は正しく、要所の式は誤り → 自己評価を満点にしても「導出できた」にならない
+      await page.locator(`.lx-quiz[data-quiz="pick"] .lx-opt[data-i="${DV.pick.answer}"]`).click();
+      await page.locator('.lx-quiz[data-quiz="key"] .lx-opt[data-i="1"]').click();
+      for (const c of await page.locator('.lx-checks input').all()) await c.check();
+      await page.click('.lx-judge'); await wait(page, 200);
+      let t = await page.locator('.lx-verdictbox').innerText();
+      ok(/方針 ○・要所の式 ×（1\/2）/.test(t) && /足りないところ/.test(t) && await page.locator('.lx-solution').evaluate(d => d.open), `${label}：要所の式が誤りなら、自己評価が満点でも「導出できた」にしない。完全な導出を開く`);
+      // 要所の式を正しく、必須を 1 つ外す → まだ
+      await page.locator(`.lx-quiz[data-quiz="key"] .lx-opt[data-i="${DV.key.answer}"]`).click();
+      await page.locator('.lx-checks input[data-ck="c3"]').uncheck();
+      await page.click('.lx-judge'); await wait(page, 200);
+      t = await page.locator('.lx-verdictbox').innerText();
+      ok(/（2\/2）/.test(t) && /必須のチェックポイント 4\/5/.test(t) && !/導出できました/.test(t), `${label}：必須を 1 つ欠くと「導出できた」にしない（自動 2/2・自己 4/5）`);
+      await page.locator('.lx-checks input[data-ck="c3"]').check();
+      await page.click('.lx-judge'); await wait(page, 200);
+      ok(/導出できました/.test(await page.locator('.lx-verdictbox').innerText()), `${label}：自動採点と自己評価がそろうと「導出できた」`);
+      ok(await page.locator('.lx-after a[href^="#ids="]').count() === DV.stages.apply.length + DV.stages.extend.length && await page.locator('.lx-after a[href^="#card="]').count() === DV.rel.cards.length, `${label}：次に解く問題（使う・条件を変える）とカード`);
+      ok((await page.evaluate(() => localStorage.getItem('lemma-physics.v1'))) === before, `${label}：導出に取り組んでも学習記録は変わらない（記録は第 6 段）`);
+      ok(page.errors.length === 0, `${label}：導出の画面のエラーなし ${page.errors.slice(0, 2).join(' / ')}`);
+      await ctx.close();
+    }
+  }
+
   // ---- オフライン：一度開いた講義は、通信なしでも読める（Service Worker が持つ）
   {
     const id = 'lec-lagrange-equation';
@@ -159,6 +201,12 @@ try {
     await page.goto(srv.url + '#today'); await page.reload(); await wait(page, 1500);
     await page.goto(srv.url + '#card=stationary-action'); await wait(page, 1500);
     ok((await page.locator('.lx-page h1').innerText()) === '停留作用の原理', 'オフラインでも一度開いたカードを読める');
+    await c.setOffline(false);
+    await page.goto(srv.url + '#der=euler-lagrange-equation'); await wait(page, 1500);
+    await c.setOffline(true);
+    await page.goto(srv.url + '#today'); await page.reload(); await wait(page, 1500);
+    await page.goto(srv.url + '#der=euler-lagrange-equation'); await wait(page, 1500);
+    ok(await page.locator('.lx-der .lx-step').count() === 7, 'オフラインでも一度開いた導出を読める');
     await c.setOffline(false);
     ok(errs.length === 0, 'オフライン：ページのエラーなし ' + errs.slice(0, 2).join(' / '));
     await c.close();

@@ -497,8 +497,25 @@ def write_learn(content, out, version):
     for f in cdir.glob('*.json'):
         if f.stem not in card_files:
             f.unlink()
+    # 導出物理（v0.20.4〜）：content/derivations/<導出ID>.json（spinoza.derivation/2）→ data/learn/der/<導出ID>.json（?h= 付き）
+    #   v0.18 の content/derivations.json（spinoza.derivations/1、10 項目）はそのまま（write_derivations が data/derivations.json に書く）
+    dsrc, ddir = Path(content) / 'derivations', out / 'learn' / 'der'
+    ddir.mkdir(parents=True, exist_ok=True)
+    ders = []
+    if dsrc.is_dir():
+        for f in sorted(dsrc.glob('*.json')):
+            dv = json.loads(f.read_text(encoding='utf-8'))
+            if dv.get('schema') != 'spinoza.derivation/2' or dv.get('id') != f.stem:
+                sys.exit(f'{f}: 導出の schema か id が違います')
+            text = json.dumps(dv, ensure_ascii=False, separators=(',', ':'))
+            (ddir / f.name).write_text(text, encoding='utf-8')
+            ders.append({k: dv[k] for k in ('id', 'name', 'fields', 'dlv', 'version')}
+                        | {'status': dv['review']['status'], 'h': hashlib.sha1(text.encode('utf-8')).hexdigest()[:10]})
+    for f in ddir.glob('*.json'):
+        if f.stem not in {x['id'] for x in ders}:
+            f.unlink()
     (out / 'learn' / 'index.json').write_text(json.dumps({'dataVersion': version, 'schema': 'spinoza.learn/1', 'lectures': lectures,
-                                                          'cards': cards, 'cardFiles': card_files, 'teaches': teaches},
+                                                          'cards': cards, 'cardFiles': card_files, 'teaches': teaches, 'derivations': ders},
                                                          ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 
 

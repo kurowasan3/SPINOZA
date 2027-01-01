@@ -6,7 +6,7 @@
 //                 構造化解説（v0.16〜）の data/x/<問題ID>.json?h=<ハッシュ> も同じ置き場で「まずキャッシュ」。
 //                 一覧 data/x/index.json を取り直したときに，一覧に無い・古いハッシュの解説を消し，まだ無い解説を入れる（WARM_MAX 件まで）
 // 本文の塊以外は「まずネットワーク、つながらなければキャッシュ」なので、更新はすぐ反映される。
-const VERSION = 'spinoza-v0.20.3';
+const VERSION = 'spinoza-v0.20.4';
 const FILES = [
   "./",
   "index.html",
@@ -27,6 +27,7 @@ const FILES = [
   "js/techcard.js",
   "js/learn/lecture.js",
   "js/learn/cards.js",
+  "js/learn/derivation.js",
   "js/store.js",
   "js/sync.js",
   "js/config.js",
@@ -71,7 +72,7 @@ const FILES = [
 const DATA_PREFIX = 'spinoza-data-';   // 同じオリジン（github.io）のほかのアプリのキャッシュと混ざらない名前
 const CHUNK_CACHE = 'spinoza-chunks';
 const isData = (url) => url.pathname.includes('/data/');
-const isChunk = (url) => (url.pathname.includes('/data/b/') || url.pathname.includes('/data/x/') || (url.pathname.includes('/data/learn/lec/') || url.pathname.includes('/data/learn/cards/'))) && url.searchParams.has('h');   // 講義（v0.20.2〜）・学習カード（v0.20.3〜）も中身で URL が決まる
+const isChunk = (url) => (url.pathname.includes('/data/b/') || url.pathname.includes('/data/x/') || (url.pathname.includes('/data/learn/lec/') || url.pathname.includes('/data/learn/cards/') || url.pathname.includes('/data/learn/der/'))) && url.searchParams.has('h');   // 講義（v0.20.2〜）・学習カード（v0.20.3〜）も中身で URL が決まる
 const isExIndex = (url) => url.pathname.endsWith('/data/x/index.json');
 const WARM_MAX = 300;   // 構造化解説をオフライン用にまとめて入れるのはこの件数まで（超えたら開いた分だけ）
 

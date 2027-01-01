@@ -1,4 +1,4 @@
-// 学習コンテンツ（講義 v0.20.2〜・学習カード v0.20.3〜。導出は試作の第 4 段で足す）の検査
+// 学習コンテンツ（講義 v0.20.2〜・学習カード v0.20.3〜・導出物理 v0.20.4〜）の検査
 //   スキーマ（content/schema/learn.schema.json の $defs.lecture）・ブロックの意味（validateLearnBlocks）・数式（KaTeX）・
 //   講義の意味：ファイル名と ID、確認の状態と記録の食い違い、学習目標ごとの理解度チェック、分野・章・関連問題・モデルの存在、data/learn/ の一致
 //   node tools/check_learn.mjs     … 誤りがあれば一覧を出して終了コード 1
@@ -29,7 +29,12 @@ export function learnContext() {
   const tdoc = JSON.parse(readFileSync(join(ROOT, 'content/techniques.json'), 'utf8'));
   const techIds = new Set(tdoc.techniques.map(t => t.id));
   const techAll = new Set([...techIds, ...tdoc.techniques.flatMap(t => t.former || [])]);
-  return { ...base, learnSchema: schema, fieldKeys: new Set(tax.fields.map(f => f.key)), lectureFiles, lectureIds, cardFiles, cardDocs, cardIds, techIds, techAll, analyze: analyzeFlat, parseSpec };
+  const ddir = join(ROOT, 'content/derivations');
+  const derivationFiles = existsSync(ddir) ? readdirSync(ddir).filter(f => f.endsWith('.json')).sort() : [];
+  const derivationIds = new Set(derivationFiles.map(f => f.replace(/\.json$/, '')));
+  const v18 = existsSync(join(ROOT, 'content/derivations.json')) ? JSON.parse(readFileSync(join(ROOT, 'content/derivations.json'), 'utf8')) : { items: [] };
+  const v18Ids = new Set((v18.items || []).map(x => x.id));
+  return { ...base, learnSchema: schema, fieldKeys: new Set(tax.fields.map(f => f.key)), lectureFiles, lectureIds, cardFiles, cardDocs, cardIds, techIds, techAll, derivationFiles, derivationIds, v18Ids, analyze: analyzeFlat, parseSpec };
 }
 
 const review = (r, err, p) => {
@@ -70,7 +75,38 @@ export function validateCardFile(doc, ctx, fileName, seenIds = new Set()) {
     for (const x of rel.practice || []) if (!ctx.problemIds.has(x)) err(`${p}.rel.practice`, `問題「${x}」がありません`);
     for (const x of rel.lectures || []) if (!ctx.lectureIds.has(x)) err(`${p}.rel.lectures`, `講義「${x}」がありません`);
     for (const x of rel.models || []) if (!ctx.models[x]) err(`${p}.rel.models`, `ワークベンチのモデル「${x}」がありません`);
+    for (const x of rel.derivations || []) if (!ctx.derivationIds.has(x)) err(`${p}.rel.derivations`, `導出「${x}」がありません`);
   });
+  return errs;
+}
+
+// 導出物理の項目 1 つ（spinoza.derivation/2）の検査 → [{path, msg}]
+export function validateDerivation(dv, ctx, fileName) {
+  const errs = validateSchema(dv, ctx.learnSchema.$defs.derivation, ctx.learnSchema, '$');
+  if (errs.length) return errs;
+  const err = (p, m) => errs.push({ path: p, msg: m });
+  if (fileName && fileName !== `${dv.id}.json`) err('$.id', `ファイル名（${fileName}）と導出 ID が合いません`);
+  if (ctx.v18Ids.has(dv.id)) err('$.id', `導出 ID「${dv.id}」は v0.18 の導出体系（content/derivations.json）と同じです`);
+  review(dv.review, err, '$.review');
+  for (const [i, f] of dv.fields.entries()) if (!ctx.fieldKeys.has(f)) err(`$.fields[${i}]`, `分野「${f}」がありません`);
+  if (/\$/.test(dv.name)) err('$.name', '題には数式を書かない（一覧で数式を描かないため）');
+  for (const k of ['pick', 'key']) { const q = dv[k]; if (q.type !== 'quiz') err(`$.${k}`, `${k} は理解度チェック（quiz）にしてください`); if (q.goal) err(`$.${k}.goal`, '導出の問いに学習目標（goal）は付けない'); }
+  const ck = new Set();
+  for (const [i, c] of dv.checkpoints.entries()) { if (ck.has(c.id)) err(`$.checkpoints[${i}].id`, `チェックポイントの ID「${c.id}」が重複しています`); ck.add(c.id); }
+  if (!dv.checkpoints.some(c => c.required)) err('$.checkpoints', '必須のチェックポイントが 1 つも無い（途中の論理を評価できない）');
+  if (!dv.solution.some(b => b.type === 'derivation')) err('$.solution', '完全な導出（derivation ブロック）が要ります');
+  const blocks = [dv.pick, dv.key, ...dv.solution];
+  for (const e of validateLearnBlocks(blocks, { ...ctx, goalIds: new Set() }, '$.pick+key+solution')) errs.push(e);
+  const katex = require(join(ROOT, 'vendor/katex.min.js'));
+  for (const e of texErrorsBlocks(blocks, katex).errors) errs.push(e);
+  try { katex.renderToString(dv.result, { displayMode: true, throwOnError: true, strict: 'ignore' }); } catch (e) { err('$.result', `数式を描けません：${String(e.message).slice(0, 100)}`); }
+  for (const k of ['task', 'start', 'validity', 'interpretation']) if (typeof dv[k] === 'string' && dv[k].split('$').length % 2 === 0) err(`$.${k}`, '「$」の数が奇数です');
+  for (const k of ['hints', 'special', 'allowed', 'forbidden', 'breakdown']) for (const [i, t] of (dv[k] || []).entries()) if (t.split('$').length % 2 === 0) err(`$.${k}[${i}]`, '「$」の数が奇数です');
+  for (const x of dv.startCards || []) if (!ctx.cardIds.has(x)) err('$.startCards', `カード「${x}」がありません`);
+  for (const st of ['derive', 'apply', 'extend', 'limits']) for (const p of dv.stages[st]) if (!ctx.problemIds.has(p)) err(`$.stages.${st}`, `問題「${p}」がありません（人の確認前の新しい問題は new/ にあり、ここには書けない）`);
+  if (!dv.stages.derive.length && !dv.stages.newProblem) err('$.stages', '「導く」問題が無いときは、その理由（newProblem）を書いてください');
+  for (const x of (dv.rel || {}).cards || []) if (!ctx.cardIds.has(x)) err('$.rel.cards', `カード「${x}」がありません`);
+  for (const x of (dv.rel || {}).lectures || []) if (!ctx.lectureIds.has(x)) err('$.rel.lectures', `講義「${x}」がありません`);
   return errs;
 }
 
@@ -113,6 +149,7 @@ export function validateLecture(lec, ctx, fileName) {
   // 関連
   const rel = lec.rel || {};
   for (const [i, p] of (rel.practice || []).entries()) if (!ctx.problemIds.has(p)) err(`$.rel.practice[${i}]`, `問題「${p}」がありません`);
+  for (const [i, d] of (rel.derivations || []).entries()) if (!ctx.derivationIds.has(d)) err(`$.rel.derivations[${i}]`, `導出「${d}」がありません`);
   for (const [i, c] of (rel.teaches || []).entries()) if (!ctx.cardIds.has(c)) err(`$.rel.teaches[${i}]`, `カード「${c}」がありません`);
   for (const [i, m] of (rel.models || []).entries()) if (!ctx.models[m]) err(`$.rel.models[${i}]`, `ワークベンチのモデル「${m}」がありません`);
   for (const [i, l] of ((lec.prerequisites || {}).lectures || []).entries()) if (!ctx.lectureIds.has(l)) err(`$.prerequisites.lectures[${i}]`, `講義「${l}」がありません`);
@@ -146,6 +183,16 @@ export function learnDataProblems() {
     const p = join(ROOT, 'data/learn/cards', f);
     if ((idx.cardFiles || {})[f.replace('.json', '')] !== h || !existsSync(p) || readFileSync(p, 'utf8') !== text) out.push(`data/learn のカード ${f} が古い（python3 tools/build_app_data.py）`);
   }
+  const ddir = join(ROOT, 'content/derivations');
+  const dfiles = existsSync(ddir) ? readdirSync(ddir).filter(f => f.endsWith('.json')) : [];
+  if ((idx.derivations || []).length !== dfiles.length) out.push(`data/learn/index.json の導出 ${(idx.derivations || []).length} 項目と content/derivations の ${dfiles.length} 項目が合いません`);
+  for (const f of dfiles) {
+    const text = JSON.stringify(JSON.parse(readFileSync(join(ddir, f), 'utf8')));
+    const h = createHash('sha1').update(text).digest('hex').slice(0, 10);
+    const row = (idx.derivations || []).find(x => x.id === f.replace('.json', ''));
+    const p = join(ROOT, 'data/learn/der', f);
+    if (!row || row.h !== h || !existsSync(p) || readFileSync(p, 'utf8') !== text) out.push(`data/learn の導出 ${f} が古い（python3 tools/build_app_data.py）`);
+  }
   return out;
 }
 
@@ -157,14 +204,18 @@ export function checkLearn(ctx = learnContext()) {
   }
   const seen = new Set();
   for (const [f, doc] of ctx.cardDocs) for (const e of validateCardFile(doc, ctx, f, seen)) report.push({ file: `cards/${f}`, ...e });
+  for (const f of ctx.derivationFiles) {
+    const dv = JSON.parse(readFileSync(join(ROOT, 'content/derivations', f), 'utf8'));
+    for (const e of validateDerivation(dv, ctx, f)) report.push({ file: `derivations/${f}`, ...e });
+  }
   for (const c of requiresCycles(ctx.cardDocs.flatMap(([, d]) => d.cards || []))) report.push({ file: 'cards', path: '', msg: `前提（requires）が循環しています：${c}` });
   for (const m of learnDataProblems()) report.push({ file: 'data/learn', path: '', msg: m });
-  return { report, lectures: ctx.lectureFiles.length, cards: ctx.cardIds.size };
+  return { report, lectures: ctx.lectureFiles.length, cards: ctx.cardIds.size, derivations: ctx.derivationFiles.length };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const { report, lectures, cards } = checkLearn();
+  const { report, lectures, cards, derivations } = checkLearn();
   for (const r of report) console.log(`${r.file} ${r.path}：${r.msg}`);
-  console.log(`講義 ${lectures} 本・カード ${cards} 枚・誤り ${report.length} 件`);
+  console.log(`講義 ${lectures} 本・カード ${cards} 枚・導出 ${derivations} 項目・誤り ${report.length} 件`);
   if (report.length) process.exit(1);
 }
