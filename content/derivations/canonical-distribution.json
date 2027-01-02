@@ -1,0 +1,174 @@
+{
+ "schema": "spinoza.derivation/2",
+ "id": "canonical-distribution",
+ "version": 1,
+ "v18": true,
+ "name": "等重率の原理からカノニカル分布（ボルツマン因子）を導く",
+ "result": "P_i=\\frac{e^{-\\epsilon_i/k_BT}}{Z},\\qquad \\frac{1}{k_BT}=\\frac{\\partial\\ln\\Omega_R}{\\partial E_R}",
+ "fields": [
+  "SM-37",
+  "SM-36"
+ ],
+ "dlv": 2,
+ "task": "注目する系 S が、十分大きな熱浴 R と弱く接していて、全体は全エネルギー $E$ の孤立系である。S がエネルギー $\\epsilon_i$ の 1 つの微視的状態 $i$ にある確率 $P_i$ を、熱浴のエネルギーが $E_R$ のときの状態数 $\\Omega_R(E_R)$ を使って表し、熱浴が大きい極限で $P_i$ が $\\epsilon_i$ にどう依存するかを導け。どこでどんな近似をしたかを、それぞれ書くこと。",
+ "start": "等重率の原理（孤立系では、同じエネルギーの微視的状態はどれも同じ確率で現れる）",
+ "startCards": [
+  "equal-a-priori"
+ ],
+ "allowed": [
+  "等重率の原理（孤立系の全体に使う）",
+  "エネルギーの加法性 $E=\\epsilon_i+E_R$（相互作用が弱い）",
+  "ボルツマンのエントロピー $S_R=k_B\\ln\\Omega_R$ と温度の定義 $\\frac1T=\\frac{\\partial S_R}{\\partial E_R}$",
+  "テイラー展開"
+ ],
+ "forbidden": [
+  "カノニカル分布（ボルツマン因子 $e^{-\\epsilon/k_BT}$）そのもの",
+  "マクスウェル＝ボルツマンの速度分布など、ボルツマン因子を含む結果から推すこと"
+ ],
+ "tools": [
+  "対数のテイラー展開",
+  "大きさの見積もり（熱浴が大きいとき何が小さいか）"
+ ],
+ "assumptions": [
+  "熱浴が十分大きい",
+  "系と熱浴の相互作用が弱い"
+ ],
+ "validity": "熱浴の熱容量 C_R ≫ k_B",
+ "breakdown": [
+  "有限の熱浴（補正は k_B/2C_R 程度）",
+  "長距離力の系",
+  "強い相互作用"
+ ],
+ "special": [
+  "2 準位系で P1/P0=e^{−Δ/kT}",
+  "$\\ln\\Omega_R$ ではなく $\\Omega_R$ そのものを展開すると、熱浴が大きい極限で 1 次の項が収束しない（展開の順序が大事）"
+ ],
+ "pick": {
+  "type": "quiz",
+  "id": "pick",
+  "form": "choice",
+  "prompt": "最初に何をしますか。",
+  "choices": [
+   "系と熱浴を合わせた孤立系に等重率の原理を使い、S が状態 $i$ にある確率は、そのときの熱浴の状態数 $\\Omega_R(E-\\epsilon_i)$ に比例するとする",
+   "系 S だけに等重率の原理を使い、どの状態 $i$ も同じ確率とする",
+   "エネルギーの平均が一定という条件で、エントロピーを最大にする分布を探す",
+   "理想気体の速度分布から出発する"
+  ],
+  "answer": 0,
+  "explain": "等重率の原理が使えるのは孤立系（全体）。S のエネルギーは一定でないので、S だけに使うのは誤り。最大エントロピーの方法は別の導き方で、ここでは等重率の原理から出発する。"
+ },
+ "key": {
+  "type": "quiz",
+  "id": "key",
+  "form": "choice",
+  "prompt": "$\\epsilon_i\\ll E$ として何をテイラー展開しますか。",
+  "choices": [
+   "$\\ln\\Omega_R(E-\\epsilon_i)$ を $\\epsilon_i$ の 1 次まで",
+   "$\\Omega_R(E-\\epsilon_i)$ を $\\epsilon_i$ の 1 次まで",
+   "$P_i$ を $\\epsilon_i$ の 1 次まで",
+   "$\\Omega_R$ を $E$ の 1 次まで"
+  ],
+  "answer": 0,
+  "explain": "状態数は $E_R$ に対して非常に急に（べきの指数が粒子数の程度で）増えるので、そのものを展開すると 1 次の項がすぐに大きくなる。対数はゆるやかで、1 次の係数が $1/k_BT$、2 次の項は熱浴が大きいと無視できる。"
+ },
+ "hints": [
+  "全体は孤立系。S の状態を 1 つに決めると、残る自由度は熱浴だけで、その状態数は $\\Omega_R(E-\\epsilon_i)$。",
+  "状態数は急に変わるので、対数 $\\ln\\Omega_R$ を展開する。1 次の係数は熱浴の温度と結びつく。",
+  "2 次の項は $\\frac{\\epsilon_i^2}{2}\\frac{\\partial}{\\partial E_R}\\frac{1}{k_BT}=-\\frac{\\epsilon_i^2}{2k_BT^2C_R}$。熱浴の熱容量 $C_R$ が大きいと無視できる。"
+ ],
+ "checkpoints": [
+  {
+   "id": "c1",
+   "text": "等重率の原理を、系だけでなく系と熱浴を合わせた孤立系に使った",
+   "required": true
+  },
+  {
+   "id": "c2",
+   "text": "P_i ∝ Ω_R(E − ε_i) とした（系の状態を 1 つに決めたときの熱浴の状態数）",
+   "required": true
+  },
+  {
+   "id": "c3",
+   "text": "Ω_R そのものではなく ln Ω_R を展開する理由を書いた",
+   "required": true
+  },
+  {
+   "id": "c4",
+   "text": "1 次の係数 ∂ln Ω_R/∂E_R を 1/k_BT と結びつけた（S = k_B ln Ω と温度の定義）",
+   "required": true
+  },
+  {
+   "id": "c5",
+   "text": "2 次の項が熱浴の熱容量が大きいと無視できることを見積もった",
+   "required": true
+  },
+  {
+   "id": "c6",
+   "text": "規格化して分配関数 Z を導入した",
+   "required": false
+  }
+ ],
+ "solution": [
+  {
+   "type": "derivation",
+   "id": "s1",
+   "title": "導出",
+   "steps": [
+    {
+     "tex": "P_i\\propto\\Omega_R(E-\\epsilon_i)",
+     "reason": "系と熱浴を合わせた孤立系に等重率の原理。エネルギーの加法性（相互作用が弱い）で、系が状態 i のとき熱浴のエネルギーは E − ε_i"
+    },
+    {
+     "tex": "\\ln\\Omega_R(E-\\epsilon_i)=\\ln\\Omega_R(E)-\\epsilon_i\\frac{\\partial\\ln\\Omega_R}{\\partial E_R}+\\frac{\\epsilon_i^2}{2}\\frac{\\partial^2\\ln\\Omega_R}{\\partial E_R^2}-\\cdots",
+     "reason": "対数を ε_i ≪ E として展開する（Ω_R そのものは急に変わるので対数を展開する）"
+    },
+    {
+     "tex": "\\frac{\\partial\\ln\\Omega_R}{\\partial E_R}=\\frac{1}{k_B}\\frac{\\partial S_R}{\\partial E_R}=\\frac{1}{k_BT}",
+     "reason": "ボルツマンのエントロピー S_R = k_B ln Ω_R と温度の定義 1/T = ∂S_R/∂E_R"
+    },
+    {
+     "tex": "\\frac{\\epsilon_i^2}{2}\\frac{\\partial}{\\partial E_R}\\frac{1}{k_BT}=-\\frac{\\epsilon_i^2}{2k_BT^2C_R}\\ \\to\\ 0",
+     "reason": "dT/dE_R = 1/C_R（熱浴の熱容量）。ε_i が k_BT の程度なら、この項は k_B/(2C_R) の程度で、熱浴が大きいと無視できる"
+    },
+    {
+     "tex": "P_i\\propto e^{-\\epsilon_i/k_BT}",
+     "reason": "ln Ω_R(E) は i によらない定数なので比例係数に入る"
+    },
+    {
+     "tex": "P_i=\\frac{e^{-\\epsilon_i/k_BT}}{Z},\\qquad Z=\\sum_i e^{-\\epsilon_i/k_BT}",
+     "reason": "確率の和を 1 にする（規格化）"
+    }
+   ],
+   "result": "カノニカル分布（ボルツマン因子）"
+  }
+ ],
+ "interpretation": "系がエネルギー $\\epsilon_i$ を持つと、その分だけ熱浴のエネルギーが減り、熱浴の状態数が $e^{-\\epsilon_i/k_BT}$ 倍に減る。ボルツマン因子は「熱浴の状態数の減り方」で、温度は熱浴の $\\ln\\Omega$ の傾きとして現れる。系そのものの性質（粒子数の大小）にはよらず、小さな系（1 つの分子）にも使える。",
+ "stages": {
+  "derive": [
+   "SM-01-005"
+  ],
+  "apply": [
+   "SM-02-006",
+   "SM-02-007"
+  ],
+  "extend": [
+   "SM-02-001",
+   "SM-02-003"
+  ],
+  "limits": [
+   "SM-01-005"
+  ]
+ },
+ "rel": {
+  "cards": [
+   "canonical-distribution-law",
+   "equal-a-priori"
+  ],
+  "lectures": []
+ },
+ "review": {
+  "status": "ai-draft",
+  "author": "AI（Claude）",
+  "human": null
+ }
+}

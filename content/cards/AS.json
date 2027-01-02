@@ -1,0 +1,81 @@
+{
+ "schema": "spinoza.cards/1",
+ "subject": "AS",
+ "note": "天体物理学・宇宙論の学習カード（v0.22.4〜、導出物理の対象）。AI 作成・人の確認前。形は content/schema/learn.schema.json の $defs.cardFile",
+ "cards": [
+  {
+   "id": "radiation-temperature-scaling",
+   "kind": "law",
+   "title": "膨張する宇宙の放射の温度",
+   "level": 2,
+   "fields": [
+    "AS-75"
+   ],
+   "summary": "一様に膨張する空間の中の熱放射は、断熱的に冷え、温度は空間の大きさの尺度に反比例する。黒体のスペクトルの形は保たれる。",
+   "statement": {
+    "tex": "T\\propto V^{-1/3}\\propto R^{-1}",
+    "assumptions": [
+     "準静的・断熱（一様な膨張）",
+     "放射が支配的（物質との熱のやりとりを無視）"
+    ],
+    "scope": "放射が支配的な系",
+    "breakdown": [
+     "物質の熱容量が無視できないとき"
+    ]
+   },
+   "meaning": "赤方偏移 $z$ の時代の宇宙背景放射の温度は $T=(1+z)\\,T_0$（$T_0\\approx2.7\\,\\mathrm K$）。物質（非相対論的な理想気体）だけなら $T\\propto R^{-2}$ で、より速く冷える。",
+   "checks": [
+    {
+     "type": "quiz",
+     "id": "q1",
+     "form": "choice",
+     "prompt": "宇宙の大きさの尺度が今の 1/10 だったころ、宇宙背景放射の温度は？",
+     "choices": [
+      "約 27 K",
+      "約 0.27 K",
+      "約 2.7 K",
+      "約 270 K"
+     ],
+     "answer": 0,
+     "explain": "$T\\propto1/R$ なので 10 倍。"
+    },
+    {
+     "type": "quiz",
+     "id": "q2",
+     "form": "choice",
+     "prompt": "放射が断熱膨張するとき、一定に保たれる量は？",
+     "choices": [
+      "$VT^3$",
+      "$VT^4$",
+      "$T$",
+      "$V/T$"
+     ],
+     "answer": 0,
+     "explain": "エントロピー $\\frac43aVT^3$ が一定。"
+    }
+   ],
+   "rel": {
+    "requires": [
+     "radiation-thermodynamics"
+    ],
+    "practice": [
+     "TD-02-014"
+    ],
+    "derivations": [
+     "radiation-adiabatic"
+    ]
+   },
+   "tags": [
+    "宇宙背景放射",
+    "断熱膨張",
+    "宇宙論"
+   ],
+   "version": 1,
+   "review": {
+    "status": "ai-draft",
+    "author": "AI（Claude）",
+    "human": null
+   }
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "schema": "spinoza.derivation/2",
+ "id": "radiation-adiabatic",
+ "version": 1,
+ "v18": true,
+ "name": "熱力学第 1 法則と放射の状態方程式から、断熱膨張する熱放射の温度を導く",
+ "result": "T\\propto V^{-1/3}\\propto R^{-1}",
+ "fields": [
+  "AS-75",
+  "TD-32"
+ ],
+ "dlv": 1,
+ "task": "一様に膨張する容器（大きさの尺度 $R$、体積 $V\\propto R^3$）の中に、熱平衡にある電磁放射だけがある。放射の内部エネルギーは $U=aVT^4$、圧力は $p=U/(3V)$（$a$ は定数）である。膨張が準静的で断熱的なとき、放射の温度 $T$ が $V$（または $R$）とともにどう変わるかを導け。途中の式変形には、それぞれ何を使ったかを書くこと。",
+ "start": "熱力学第 1 法則（断熱なら $dU=-p\\,dV$）と放射の状態方程式",
+ "startCards": [
+  "radiation-thermodynamics"
+ ],
+ "allowed": [
+  "熱力学第 1 法則 $dU=d^\\prime Q-p\\,dV$（準静的・断熱なら $d^\\prime Q=0$）",
+  "放射の状態方程式 $U=aVT^4$、$p=U/(3V)$",
+  "一様な膨張で $V\\propto R^3$"
+ ],
+ "forbidden": [
+  "結果 $T\\propto1/R$ そのもの",
+  "光の波長が $R$ に比例して伸びること（宇宙論的赤方偏移）と、ウィーンの変位則から推すこと（特別な場合の確かめにだけ使う）",
+  "放射のエントロピー $S=\\frac43aVT^3$ を既知として使うこと"
+ ],
+ "tools": [
+  "微分（積の微分）",
+  "変数分離の積分（$dT/T$ と $dV/V$）"
+ ],
+ "assumptions": [
+  "準静的・断熱（一様性）",
+  "放射と物質（容器の壁を含む）の間で熱のやりとりがない",
+  "放射の状態方程式 $p=U/(3V)$ が成り立つ（等方的な光子の気体）"
+ ],
+ "validity": "放射が支配的な系",
+ "breakdown": [
+  "物質の熱容量が無視できないとき（x が大きい）"
+ ],
+ "special": [
+  "物質だけなら T∝R^{−2}",
+  "宇宙背景放射：宇宙の大きさが今の $1/1100$ 倍のころ、温度は約 $1100\\times2.7\\,\\mathrm K\\approx3000\\,\\mathrm K$",
+  "ウィーンの変位則 $\\lambda_{\\max}T=$ 一定と、波長が $R$ に比例して伸びることからも同じ $T\\propto1/R$ が出る"
+ ],
+ "pick": {
+  "type": "quiz",
+  "id": "pick",
+  "form": "choice",
+  "prompt": "最初に何をしますか。",
+  "choices": [
+   "断熱なので第 1 法則を $dU=-p\\,dV$ と書き、$U=aVT^4$ と $p=\\frac13aT^4$ を代入して $dT$ と $dV$ の関係を作る",
+   "理想気体の断熱変化 $TV^{\\gamma-1}=$ 一定（$\\gamma=5/3$）を使う",
+   "エネルギーが保存するので $U=aVT^4$ を一定とおく",
+   "温度は体積によらないとする（熱平衡なので）"
+  ],
+  "answer": 0,
+  "explain": "放射は膨張するとき外に仕事をするので、$U$ は一定ではなく $-p\\,dV$ だけ減る。単原子理想気体の $\\gamma=5/3$ は放射には当てはまらない（放射では実質 $\\gamma=4/3$）。"
+ },
+ "key": {
+  "type": "quiz",
+  "id": "key",
+  "form": "choice",
+  "prompt": "$d(aVT^4)=-\\frac13aT^4\\,dV$ を整理すると、どうなりますか。",
+  "choices": [
+   "$\\dfrac{dT}{T}=-\\dfrac13\\dfrac{dV}{V}$",
+   "$\\dfrac{dT}{T}=-\\dfrac14\\dfrac{dV}{V}$",
+   "$\\dfrac{dT}{T}=-\\dfrac43\\dfrac{dV}{V}$",
+   "$\\dfrac{dT}{T}=-\\dfrac23\\dfrac{dV}{V}$"
+  ],
+  "answer": 0,
+  "explain": "左辺は $aT^4dV+4aVT^3dT$。$4aVT^3dT=-\\frac43aT^4dV$ を $4aVT^4$ で割る。"
+ },
+ "hints": [
+  "断熱・準静的なので $dU=-p\\,dV$。放射は膨張で外に仕事をする。",
+  "$U=aVT^4$ の微分は $aT^4dV+4aVT^3dT$（積の微分）。",
+  "$dT/T$ と $dV/V$ の関係にして積分する。最後に $V\\propto R^3$。"
+ ],
+ "checkpoints": [
+  {
+   "id": "c1",
+   "text": "準静的・断熱なので dU = −p dV と書いた",
+   "required": true
+  },
+  {
+   "id": "c2",
+   "text": "U = aVT⁴ を積の微分で展開した（V も T も変わる）",
+   "required": true
+  },
+  {
+   "id": "c3",
+   "text": "p = U/3V = aT⁴/3 を代入して dT/T = −(1/3) dV/V にした",
+   "required": true
+  },
+  {
+   "id": "c4",
+   "text": "積分して T ∝ V^(−1/3) とし、V ∝ R³ で T ∝ 1/R にした",
+   "required": true
+  },
+  {
+   "id": "c5",
+   "text": "エントロピー (4/3)aVT³ が一定になることで確かめた",
+   "required": false
+  }
+ ],
+ "solution": [
+  {
+   "type": "derivation",
+   "id": "s1",
+   "title": "導出",
+   "steps": [
+    {
+     "tex": "dU=-p\\,dV",
+     "reason": "熱力学第 1 法則で、準静的・断熱なので d′Q = 0"
+    },
+    {
+     "tex": "dU=d(aVT^4)=aT^4\\,dV+4aVT^3\\,dT",
+     "reason": "放射の内部エネルギー U = aVT⁴ を微分する（積の微分）"
+    },
+    {
+     "tex": "aT^4\\,dV+4aVT^3\\,dT=-\\frac13aT^4\\,dV",
+     "reason": "放射の状態方程式 p = U/(3V) = aT⁴/3 を代入する"
+    },
+    {
+     "tex": "\\frac{dT}{T}=-\\frac13\\frac{dV}{V}",
+     "reason": "4aVT³ dT = −(4/3) aT⁴ dV を 4aVT⁴ で割る"
+    },
+    {
+     "tex": "\\ln T=-\\frac13\\ln V+\\text{定数}\\quad\\Longrightarrow\\quad T\\propto V^{-1/3}",
+     "reason": "両辺を積分する"
+    },
+    {
+     "tex": "T\\propto V^{-1/3}\\propto R^{-1}",
+     "reason": "一様な膨張で V ∝ R³"
+    }
+   ],
+   "result": "断熱膨張する熱放射の温度 T ∝ 1/R"
+  }
+ ],
+ "interpretation": "放射は膨張しながら外に仕事をし、その分だけエネルギーを失って冷える。$VT^3$（エントロピーに比例）が一定に保たれるので、温度は大きさの尺度に反比例する。宇宙が膨張するにつれて宇宙背景放射が冷えてきたのはこのためで、黒体のスペクトルの形は保たれる。",
+ "stages": {
+  "derive": [],
+  "apply": [
+   "TD-02-014"
+  ],
+  "extend": [],
+  "limits": [],
+  "newProblem": "v0.18 の「導く」問題 AS-02-330（「条件を変えて使う」「成立条件を検討する」にも入る）は人の確認待ちで、正規の問題データにまだ無い（v0.18 の決まり）。それまではこの画面の課題文で導く"
+ },
+ "rel": {
+  "cards": [
+   "radiation-temperature-scaling",
+   "radiation-thermodynamics"
+  ],
+  "lectures": []
+ },
+ "review": {
+  "status": "ai-draft",
+  "author": "AI（Claude）",
+  "human": null
+ }
+}
