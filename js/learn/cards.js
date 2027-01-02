@@ -98,7 +98,7 @@ export async function renderCards(view, ctx, key) {
   const uses = [...new Set(list.flatMap(c => c.uses || []))];
   view.innerHTML = `<div class="fade-in lx-page"><div class="lx-body">
     <h1>${esc(f0 ? `${f0.name}のカード` : '学習カード')}</h1>
-    <p class="muted small">${f0 ? esc(f0.subject) + '・' : ''}${list.length} 枚。すべて AI 作成で、人の確認はまだのものがあります（各カードに表示）。</p>
+    <p class="muted small">${f0 ? esc(f0.subject) + '・' : ''}${list.length} 枚。すべて AI 作成です。${list.some(c => c.status === 'ai-draft') ? '人の確認がまだのものがあります（各カードに表示）。' : '人が確認しています（確認した人と版は各カードに表示）。'}</p>
     ${kinds.length > 1 ? `<div class="lx-filter" role="group" aria-label="種類で絞り込む"><button type="button" class="chip on" data-k="">すべて</button>${kinds.map(k => `<button type="button" class="chip" data-k="${esc(k)}">${KIND_NAME[k]}</button>`).join('')}</div>` : ''}
     <ul class="lx-cardlist">${list.map(c => { const pg = cardProgress(study().get('card', c.id), (c.checks || []).length, c.checks); return `<li data-k="${esc(c.kind)}"><a href="#card=${encodeURIComponent(c.id)}"><span class="chip lx-k-${esc(c.kind)}">${KIND_NAME[c.kind]}</span><b>${esc(c.title)}</b>${c.status === 'ai-draft' ? '<span class="muted small">（確認待ち）</span>' : ''}${pg.understood ? '<span class="lx-badge ok">理解</span>' : pg.seen ? '<span class="lx-badge">見た</span>' : ''}<span class="lx-csum">${esc(c.summary)}</span></a></li>`; }).join('') || '<li class="muted">この分野のカードはまだありません。</li>'}</ul>
     ${uses.length ? `<h2>問題での使い方（解法カード）</h2><p>${uses.map(t => `<a class="chip tech" href="#tech=${encodeURIComponent(t)}">${esc(ctx.techName ? ctx.techName(t) : t)}</a>`).join('')}</p>` : ''}

@@ -13,7 +13,7 @@ const D = (id) => JSON.parse(readFileSync(join(ROOT, `content/derivations/${id}.
 // ---------------------------------------------------------------- 弦の波動方程式
 {
   const dv = D('string-wave-equation');
-  ok(dv.review.status === 'ai-draft' && !dv.v18, '弦の波動方程式：新規・AI 作成・人の確認前');
+  ok(dv.review.status === 'human-checked' && dv.review.human.physics.by === 'Mitoka' && dv.review.human.pedagogy.by === 'Mitoka' && !dv.v18, '弦の波動方程式：新規・人が確認済み（Mitoka・2027-01-02）');
   // N 個の質点（間隔 h、質量 σh）を、2 次元で張力 T の糸でつなぐ。張力は「糸の長さ L0 で T」の伸びない近似の代わりに、
   // 各区間の張力をその方向に T（一定の大きさ）とする：完全に柔らかい弦で、近似 sinθ≈tanθ は使わない
   const speed = (amp) => {
@@ -52,7 +52,7 @@ const D = (id) => JSON.parse(readFileSync(join(ROOT, `content/derivations/${id}.
 {
   const dv = D('amplitude-dependent-frequency');
   const v18 = JSON.parse(readFileSync(join(ROOT, 'content/derivations.json'), 'utf8')).items.find(x => x.id === dv.id);
-  ok(dv.v18 === true && dv.result === v18.result && dv.review.status === 'ai-draft', '振動数の振幅依存：v0.18 の書き直し・結果の式が同じ・AI 作成・人の確認前');
+  ok(dv.v18 === true && dv.result === v18.result && dv.review.status === 'human-checked' && dv.review.human.physics.by === 'Mitoka' && dv.review.human.pedagogy.by === 'Mitoka', '振動数の振幅依存：v0.18 の書き直し・結果の式が同じ・人が確認済み（Mitoka・2027-01-02）');
   const period = (w0, eps, A) => {
     const f = ([x, v]) => [v, -w0 * w0 * x - eps * x ** 3];
     let s = [A, 0], t = 0; const h = 2e-4; let prev = s;

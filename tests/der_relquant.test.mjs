@@ -14,7 +14,7 @@ const D = (id) => JSON.parse(readFileSync(join(ROOT, `content/derivations/${id}.
 const V18 = JSON.parse(readFileSync(join(ROOT, 'content/derivations.json'), 'utf8')).items;
 for (const id of ['lorentz-transformation', 'ladder-operators']) {
   const dv = D(id), old = V18.find(x => x.id === id);
-  ok(dv.v18 === true && dv.result === old.result && dv.review.status === 'ai-draft', `${id}：v0.18 の書き直し・結果の式が同じ・AI 作成・人の確認前`);
+  ok(dv.v18 === true && dv.result === old.result && dv.review.status === 'human-checked' && dv.review.human.physics.by === 'Mitoka' && dv.review.human.pedagogy.by === 'Mitoka', `${id}：v0.18 の書き直し・結果の式が同じ・人が確認済み（Mitoka・2027-01-02）`);
 }
 
 // ---------------------------------------------------------------- ローレンツ変換（c = 1）

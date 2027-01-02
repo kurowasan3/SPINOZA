@@ -15,7 +15,7 @@ let seed = 12345; const rnd = () => ((seed = (seed * 1103515245 + 12345) % 21474
 // ---------------------------------------------------------------- 平行軸の定理
 {
   const dv = D('parallel-axis-theorem');
-  ok(dv.result === 'I=I_{\\mathrm G}+Md^2' && dv.review.status === 'ai-draft', '平行軸の定理：結果の式・AI 作成・人の確認前');
+  ok(dv.result === 'I=I_{\\mathrm G}+Md^2' && dv.review.status === 'human-checked' && dv.review.human.physics.by === 'Mitoka' && dv.review.human.pedagogy.by === 'Mitoka', '平行軸の定理：結果の式・人が確認済み（Mitoka・2027-01-02）');
   let worst = 0, cross = 0;
   for (let trial = 0; trial < 50; trial++) {
     const n = 3 + Math.floor(rnd() * 20);
@@ -41,7 +41,7 @@ let seed = 12345; const rnd = () => ((seed = (seed * 1103515245 + 12345) % 21474
 {
   const dv = D('kepler-third-law');
   const v18 = JSON.parse(readFileSync(join(ROOT, 'content/derivations.json'), 'utf8')).items.find(x => x.id === 'kepler-third-law');
-  ok(dv.v18 === true && dv.result === v18.result && dv.review.status === 'ai-draft', 'ケプラー：v0.18 の項目の書き直し・結果の式が同じ・AI 作成・人の確認前');
+  ok(dv.v18 === true && dv.result === v18.result && dv.review.status === 'human-checked' && dv.review.human.physics.by === 'Mitoka' && dv.review.human.pedagogy.by === 'Mitoka', 'ケプラー：v0.18 の項目の書き直し・結果の式が同じ・人が確認済み（Mitoka・2027-01-02）');
   // 2 体を別々に数値積分（RK4）。G = 1、M = 3、m = 1、近点から出発
   const Gc = 1, Mb = 3, mb = 1, mu = Gc * (Mb + mb);
   const a = 1.7, e = 0.6, rp = a * (1 - e), vp = Math.sqrt(mu * (1 + e) / rp);   // 近点の相対速度（vis-viva）

@@ -48,7 +48,7 @@ const refs = lec.blocks.filter(b => b.type === 'card').map(b => b.ref);
 ok(refs.length === 3 && refs.every(r => card(r)), `講義の本文のカードの参照 ${refs.length} つがすべて存在する`);
 ok(lec.rel.teaches.length === 6 && lec.rel.teaches.every(r => card(r)), '講義が扱うカード（teaches）はすべて存在する');
 const idx = JSON.parse(readFileSync(join(ROOT, 'data/learn/index.json'), 'utf8'));
-ok(idx.cards.length === nCards && idx.cards.filter(c => PILOT.includes(c.id)).length === 9 && idx.cards.filter(c => PILOT.includes(c.id)).every(c => c.status === 'human-checked') && idx.cards.filter(c => !PILOT.includes(c.id)).every(c => c.status === 'ai-draft') && /^[0-9a-f]{10}$/.test(idx.cardFiles.AM) && idx.teaches['lec-lagrange-equation'].length === 6, '配信の一覧（cards・cardFiles・teaches）');
+ok(idx.cards.length === nCards && idx.cards.filter(c => PILOT.includes(c.id)).length === 9 && idx.cards.filter(c => PILOT.includes(c.id)).every(c => c.status === 'human-checked') && idx.cards.filter(c => !PILOT.includes(c.id)).every(c => c.status === 'human-checked') && /^[0-9a-f]{10}$/.test(idx.cardFiles.AM) && idx.teaches['lec-lagrange-equation'].length === 6, '配信の一覧（cards・cardFiles・teaches）');
 
 // ---------------------------------------------------------------- 理解度チェックの答え
 const gradeExpr = (spec, text) => checkField(parseSpec(spec).parts[0].fields[0], { mode: 'plain', text });
