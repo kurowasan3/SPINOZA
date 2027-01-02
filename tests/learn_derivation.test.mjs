@@ -15,7 +15,8 @@ const dv = JSON.parse(readFileSync(join(ROOT, 'content/derivations/euler-lagrang
 
 // ---------------------------------------------------------------- 検査器
 const { report, derivations } = checkLearn();
-ok(report.length === 0 && derivations === 1, `導出 ${derivations} 項目と講義・カードが検査を通る ${report.map(r => r.file + r.path + r.msg).join(' / ')}`);
+const nDer = (await import('node:fs')).readdirSync(join(ROOT, 'content/derivations')).filter(f => f.endsWith('.json')).length;
+ok(report.length === 0 && derivations === nDer, `導出 ${derivations} 項目と講義・カードが検査を通る ${report.map(r => r.file + r.path + r.msg).join(' / ')}`);
 ok(dv.review.status === 'human-checked' && dv.review.human.physics.by === 'Mitoka' && dv.review.human.pedagogy.by === 'Mitoka' && /確認済み・問題なし/.test(dv.review.human.physics.note), '試作の導出は人が確認済み（2027-01-02、Mitoka の回答を記録）。AI の判定で確認済みにしていない');
 ok(dv.stages.derive.length === 0 && /人の確認が済むまで/.test(dv.stages.newProblem), '「導く」問題は正規のデータに入れていない（v0.18 の決まり）。理由を書いている');
 const ctx = learnContext();
