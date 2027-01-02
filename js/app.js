@@ -2736,6 +2736,25 @@ function trendHTML(now = Date.now()) {
   return `<p class="trend">完答率：直近2週間 <b>${Math.round(a * 100)}%</b>（${recent.length}回）／それ以前 ${Math.round(b * 100)}%（${before.length}回）${Math.abs(d) < 5 ? '　ほぼ同じ' : d > 0 ? `　<span class="up">+${d}</span>` : `　<span class="down">${d}</span>`}<br><span class="muted small">解く問題の難易度が変わると完答率も変わります。目安として見てください。</span></p>`;
 }
 
+// 学習履歴の統合（v0.23.1〜、Phase 5）：講義・カード・導出の進み具合を、問題の演習とは別の欄・別の行として出す
+//   記録はこの端末だけ（spinoza.study.v1）。同期・書き出しの対象にせず、定着度・完答率・習得の判定（mastery.js）には入れない
+function mountLearnSummary() {
+  Promise.all([import('./learn/lecture.js').then(m => m.loadLearnIndex()), import('./learn/summary.js'), import('./learn/study.js')]).then(([idx, M, St]) => {
+    const box = $('#learnsum');
+    if (!box || !(location.hash || '#').startsWith('#map')) return;
+    if (idx.offline) { box.innerHTML = '<h2>講義・カード・導出</h2><p class="muted">通信できないため一覧を読み込めませんでした。一度オンラインで開くと、オフラインでも出ます。</p>'; return; }
+    const S = St.study(), r = M.learnSummary(idx, S.get);
+    box.innerHTML = `<h2>講義・カード・導出</h2>
+      <p class="muted small">問題の演習とは別に数えます。読了は最後まで読んだ講義、理解は理解度チェックにすべて正解したカード、導出できたは自動採点と自己評価がそろった導出で、開いただけは数えません。この端末だけの記録で、同期・書き出しの対象ではなく、上の進み具合・完答率・習得の判定には入りません。</p>
+      <div class="calib lsum-stats">
+        <div class="stat"><b>${r.total.lec.done}/${r.total.lec.n}</b><span>講義を読了</span></div>
+        <div class="stat"><b>${r.total.card.understood}/${r.total.card.n}</b><span>カードを理解</span></div>
+        <div class="stat"><b>${r.total.der.done}/${r.total.der.n}</b><span>導出できた</span></div>
+      </div>
+      <p class="muted small">${r.any ? `開いたもの：講義 ${r.total.lec.seen}・カード ${r.total.card.seen}・導出 ${r.total.der.seen}` : 'まだ記録がありません。'}　<a href="#learn">学ぶ（一覧）へ</a></p>`;
+    $$('.lsum[data-lf]').forEach(el => { const s = r.byField.get(el.dataset.lf); if (s) { el.textContent = M.summaryText(s); el.hidden = false; } });
+  }).catch(() => {});
+}
 function renderMap() {
   if (!TECH) loadTechniques().then(t => { TECH = t; if (location.hash.startsWith('#map')) renderMap(); }).catch(() => {});
   const withConf = state.log.filter(l => l.c);
@@ -2756,6 +2775,7 @@ function renderMap() {
       ${nextActionsHTML()}
       ${strengthHTML()}
       ${techStrengthHTML()}
+      <div id="learnsum"></div>
       <h2>自信と結果のズレ</h2>
       <div class="calib">
         <div class="stat"><b>${pct(over, high.length)}</b><span>「確実」で完答できず（過信）</span></div>
@@ -2769,12 +2789,13 @@ function renderMap() {
           const rate = st.tried ? st.full / st.tried : 0;
           return `<button class="card-row" data-f="${esc(f.key)}">
             <span><span class="nm">${esc(f.name)}</span><br>
-              <span class="muted">解いた ${st.solved} / ${st.total}問・完答率 ${pct(st.full, st.tried)}${st.due ? `・復習待ち ${st.due}問` : ''}</span></span>
+              <span class="muted">解いた ${st.solved} / ${st.total}問・完答率 ${pct(st.full, st.tried)}${st.due ? `・復習待ち ${st.due}問` : ''}</span><span class="muted lsum" data-lf="${esc(f.key)}" hidden></span></span>
             <span class="chip ${st.due ? 'st-due' : st.tried ? 'st-learning' : 'st-new'}">${st.due ? '復習' : st.tried ? '学習中' : '未着手'}</span>
             <span class="bar"><div style="width:${Math.round(st.solved / Math.max(1, st.total) * 100)}%;background:${rate >= 0.7 ? 'var(--good)' : 'var(--accent)'}"></div></span>
           </button>`;
         }).join('')}`).join('')}
     </div>`;
+  mountLearnSummary();
   $$('.card-row, .tile').forEach(b => b.addEventListener('click', () => {
     const f = b.dataset.f;
     const rev = pickReview(state, { fields: [f], size: state.practice.size });
