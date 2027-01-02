@@ -1,0 +1,180 @@
+{
+ "schema": "spinoza.derivation/2",
+ "id": "ladder-operators",
+ "version": 1,
+ "v18": true,
+ "name": "正準交換関係から生成・消滅演算子と調和振動子のエネルギー準位を導く",
+ "result": "E_n=\\hbar\\omega\\left(n+\\tfrac12\\right),\\quad [a,a^\\dagger]=1",
+ "fields": [
+  "QM-42"
+ ],
+ "dlv": 2,
+ "task": "1 次元調和振動子 $H=\\frac{p^2}{2m}+\\frac12m\\omega^2x^2$ を考える。$a=\\sqrt{\\frac{m\\omega}{2\\hbar}}\\left(x+\\frac{ip}{m\\omega}\\right)$ とおき、正準交換関係 $[x,p]=i\\hbar$ だけを使って $[a,a^\\dagger]$ と、$H$ を $a$、$a^\\dagger$ で表した式を求めよ。さらに、$H$ の固有値がとりうる値をすべて求めよ。波動関数（微分方程式）は使わないこと。途中の式変形には、それぞれ何を使ったかを書くこと。",
+ "start": "交換関係 $[x,p]=i\\hbar$",
+ "startCards": [
+  "canonical-commutation"
+ ],
+ "allowed": [
+  "正準交換関係 $[x,p]=i\\hbar$",
+  "交換子の性質 $[A,BC]=[A,B]C+B[A,C]$、$[A,B]=-[B,A]$",
+  "$x$・$p$ がエルミート演算子であること（$a^\\dagger$ は $a$ のエルミート共役）",
+  "状態のノルムは負にならないこと $\\langle\\psi|\\psi\\rangle\\ge0$（0 になるのは零ベクトルだけ）"
+ ],
+ "forbidden": [
+  "エネルギー準位の公式 $E_n=\\hbar\\omega(n+\\frac12)$ そのもの",
+  "エルミート多項式や、シュレーディンガー方程式の解の既知の形を使うこと",
+  "$a|n\\rangle=\\sqrt n|n-1\\rangle$ を既知として使うこと"
+ ],
+ "tools": [
+  "交換子の計算",
+  "固有値・固有ベクトル",
+  "ノルムの正値性による議論"
+ ],
+ "assumptions": [
+  "ノルムが非負（N=a†a≥0）",
+  "$H$ の固有状態が存在し、規格化できる"
+ ],
+ "validity": "調和ポテンシャル",
+ "breakdown": [
+  "非調和項（摂動で補正）"
+ ],
+ "special": [
+  "基底状態 a|0⟩=0",
+  "基底状態のエネルギー $\\frac12\\hbar\\omega$（零点エネルギー）は 0 にならない：$x$ と $p$ を同時に 0 にできない（不確定性関係）"
+ ],
+ "pick": {
+  "type": "quiz",
+  "id": "pick",
+  "form": "choice",
+  "prompt": "$[a,a^\\dagger]$ を求めたあと、固有値を決めるために何をしますか。",
+  "choices": [
+   "$N=a^\\dagger a$ とおき、$[N,a]=-a$ から $a$ が $N$ の固有値を 1 下げることと、$N$ の固有値がノルムとして 0 以上であることを組み合わせる",
+   "$H$ を位置表示の微分方程式に直して、べき級数で解く",
+   "古典的な調和振動子のエネルギー $\\frac12m\\omega^2A^2$ を量子化する",
+   "ボーアの量子化条件 $\\oint p\\,dx=nh$ を使う"
+  ],
+  "answer": 0,
+  "explain": "演算子の代数だけで決めるのが課題。固有値を 1 ずつ下げ続けると負になるはずだが、ノルムは負になれないので、どこかで $a|\\nu_0\\rangle=0$ となって止まる。これが固有値を整数に限る。微分方程式やボーアの条件は課題で使わない道具。"
+ },
+ "key": {
+  "type": "quiz",
+  "id": "key",
+  "form": "choice",
+  "prompt": "$H$ を $a$、$a^\\dagger$ で表すとどうなりますか。",
+  "choices": [
+   "$\\hbar\\omega\\left(a^\\dagger a+\\dfrac12\\right)$",
+   "$\\hbar\\omega\\,a^\\dagger a$",
+   "$\\hbar\\omega\\left(aa^\\dagger+\\dfrac12\\right)$",
+   "$\\dfrac12\\hbar\\omega\\,(a+a^\\dagger)^2$"
+  ],
+  "answer": 0,
+  "explain": "$a^\\dagger a=\\frac{m\\omega}{2\\hbar}\\left(x^2+\\frac{p^2}{m^2\\omega^2}\\right)+\\frac{i}{2\\hbar}[x,p]=\\frac{H}{\\hbar\\omega}-\\frac12$。交換子の項が $\\frac12$ を生む。"
+ },
+ "hints": [
+  "$a^\\dagger=\\sqrt{\\frac{m\\omega}{2\\hbar}}\\left(x-\\frac{ip}{m\\omega}\\right)$。$[a,a^\\dagger]$ は $[x,p]$ の項だけが残る。",
+  "$a^\\dagger a$ を展開すると、$x^2$・$p^2$ の項と交換子 $[x,p]$ の項が出る。",
+  "$N=a^\\dagger a$ の固有値 $\\nu$ は $\\nu=\\|a|\\nu\\rangle\\|^2\\ge0$。$a|\\nu\\rangle$ は固有値 $\\nu-1$ の固有状態（0 でなければ）。下げ続けて止まる条件を考える。"
+ ],
+ "checkpoints": [
+  {
+   "id": "c1",
+   "text": "[a, a†] = 1 を、[x, p] = iħ だけから計算した",
+   "required": true
+  },
+  {
+   "id": "c2",
+   "text": "H = ħω(a†a + 1/2) を出し、1/2 が交換子から来ることを示した",
+   "required": true
+  },
+  {
+   "id": "c3",
+   "text": "[N, a] = −a、[N, a†] = a† から、a・a† が固有値を 1 ずつ下げ・上げることを示した",
+   "required": true
+  },
+  {
+   "id": "c4",
+   "text": "ν = ‖a|ν⟩‖² ≥ 0 を使い、固有値が負にならないことを示した",
+   "required": true
+  },
+  {
+   "id": "c5",
+   "text": "下げる操作が a|ν₀⟩ = 0 で止まるしかなく、そのとき ν₀ = 0 で、固有値が 0 以上の整数に限られることを示した",
+   "required": true
+  },
+  {
+   "id": "c6",
+   "text": "a† で上げ続けても状態が 0 にならないこと（‖a†|n⟩‖² = n + 1 > 0）を確かめ、すべての整数が現れると述べた",
+   "required": false
+  }
+ ],
+ "solution": [
+  {
+   "type": "derivation",
+   "id": "s1",
+   "title": "導出",
+   "steps": [
+    {
+     "tex": "[a,a^\\dagger]=\\frac{m\\omega}{2\\hbar}\\Bigl[x+\\frac{ip}{m\\omega},\\ x-\\frac{ip}{m\\omega}\\Bigr]=\\frac{m\\omega}{2\\hbar}\\cdot\\frac{-i[x,p]+i[p,x]}{m\\omega}=\\frac{m\\omega}{2\\hbar}\\cdot\\frac{2\\hbar}{m\\omega}=1",
+     "reason": "[x, x] = [p, p] = 0。正準交換関係 [x, p] = iħ、[p, x] = −iħ"
+    },
+    {
+     "tex": "a^\\dagger a=\\frac{m\\omega}{2\\hbar}\\Bigl(x^2+\\frac{p^2}{m^2\\omega^2}\\Bigr)+\\frac{i}{2\\hbar}[x,p]=\\frac{H}{\\hbar\\omega}-\\frac12",
+     "reason": "展開する。交差項は (i/mω)(xp − px) = (i/mω)[x, p] にまとまり、[x, p] = iħ で −1/2"
+    },
+    {
+     "tex": "H=\\hbar\\omega\\Bigl(N+\\frac12\\Bigr),\\qquad N=a^\\dagger a",
+     "reason": "前の段を H について解く"
+    },
+    {
+     "tex": "[N,a]=[a^\\dagger,a]\\,a=-a,\\qquad [N,a^\\dagger]=a^\\dagger[a,a^\\dagger]=a^\\dagger",
+     "reason": "交換子の性質 [AB, C] = A[B, C] + [A, C]B と [a, a†] = 1"
+    },
+    {
+     "tex": "N|\\nu\\rangle=\\nu|\\nu\\rangle\\ \\Longrightarrow\\ N\\bigl(a|\\nu\\rangle\\bigr)=(\\nu-1)\\,a|\\nu\\rangle,\\qquad N\\bigl(a^\\dagger|\\nu\\rangle\\bigr)=(\\nu+1)\\,a^\\dagger|\\nu\\rangle",
+     "reason": "Na = aN − a、Na† = a†N + a† を固有状態に作用させる"
+    },
+    {
+     "tex": "\\nu=\\langle\\nu|a^\\dagger a|\\nu\\rangle=\\bigl\\|a|\\nu\\rangle\\bigr\\|^2\\ge0,\\qquad \\nu=0\\iff a|\\nu\\rangle=0",
+     "reason": "規格化した固有状態で、ノルムは負にならない（0 になるのは零ベクトルだけ）"
+    },
+    {
+     "tex": "\\nu\\in\\{0,1,2,\\dots\\}",
+     "reason": "a を繰り返し作用させると固有値が 1 ずつ下がる。負の固有値は許されないので、どこかで a|ν₀⟩ = 0 となって止まり、そのとき ν₀ = 0。ν が整数でなければ止まらずに負になるので矛盾。逆に ‖a†|n⟩‖² = n + 1 > 0 なので、上には限りなく続く"
+    },
+    {
+     "tex": "E_n=\\hbar\\omega\\Bigl(n+\\frac12\\Bigr)\\quad(n=0,1,2,\\dots)",
+     "reason": "H = ħω(N + 1/2) に N の固有値を入れる"
+    }
+   ],
+   "result": "調和振動子のエネルギー準位と [a, a†] = 1"
+  }
+ ],
+ "interpretation": "エネルギー準位が等間隔 $\\hbar\\omega$ で並ぶのは、$a^\\dagger$ が $N$ を 1 ずつ上げる「はしご」だから。基底状態のエネルギーが $\\frac12\\hbar\\omega$ で 0 にならないのは、$H$ を $a^\\dagger a$ で書き直すときに交換子 $[x,p]=i\\hbar$ から出る項で、位置と運動量を同時に確定できないことの表れ。",
+ "stages": {
+  "derive": [
+   "QF-02-001"
+  ],
+  "apply": [
+   "QM-02-001"
+  ],
+  "extend": [
+   "QM-02-009",
+   "QM-02-152"
+  ],
+  "limits": [
+   "QM-02-088"
+  ]
+ },
+ "rel": {
+  "cards": [
+   "harmonic-oscillator-levels",
+   "canonical-commutation"
+  ],
+  "lectures": []
+ },
+ "review": {
+  "status": "ai-draft",
+  "author": "AI（Claude）",
+  "human": null
+ }
+}

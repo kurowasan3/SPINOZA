@@ -1,0 +1,135 @@
+{
+ "schema": "spinoza.cards/1",
+ "subject": "SR",
+ "note": "特殊相対論の学習カード（v0.22.5〜、導出物理の対象と出発点）。AI 作成・人の確認前。形は content/schema/learn.schema.json の $defs.cardFile",
+ "cards": [
+  {
+   "id": "relativity-postulates",
+   "kind": "law",
+   "title": "特殊相対論の 2 つの原理",
+   "level": 1,
+   "fields": [
+    "SR-28"
+   ],
+   "summary": "物理法則はすべての慣性系で同じ形をもつ（相対性原理）。光の速さはどの慣性系で測っても同じ c（光速不変の原理）。",
+   "statement": {
+    "tex": "c=\\text{どの慣性系でも同じ},\\qquad \\text{物理法則の形はどの慣性系でも同じ}",
+    "assumptions": [
+     "慣性系どうしの比較",
+     "時空は一様で、空間は等方的"
+    ],
+    "scope": "重力が無視できる慣性系"
+   },
+   "meaning": "2 つを合わせると、ガリレイ変換（$t'=t$）は使えなくなる。時間と空間を一緒に変換するローレンツ変換が必要になり、同時刻の相対性・時間の遅れ・長さの縮みが出る。",
+   "checks": [
+    {
+     "type": "quiz",
+     "id": "q1",
+     "form": "choice",
+     "prompt": "速さ $v$ で進むロケットの前方に光を出した。地上で測る光の速さは？",
+     "choices": [
+      "$c$",
+      "$c+v$",
+      "$c-v$",
+      "$\\sqrt{c^2+v^2}$"
+     ],
+     "answer": 0,
+     "explain": "光速不変の原理。速さの単純な足し算はガリレイ変換のもとでだけ成り立つ。"
+    }
+   ],
+   "rel": {
+    "derivations": [
+     "lorentz-transformation"
+    ]
+   },
+   "tags": [
+    "相対性原理",
+    "光速不変"
+   ],
+   "version": 1,
+   "review": {
+    "status": "ai-draft",
+    "author": "AI（Claude）",
+    "human": null
+   }
+  },
+  {
+   "id": "lorentz-transformation-law",
+   "kind": "law",
+   "title": "ローレンツ変換",
+   "level": 1,
+   "fields": [
+    "SR-28"
+   ],
+   "summary": "速さ v で動く慣性系への座標の変換。時間と空間が混ざり、v が光の速さに比べて小さいとガリレイ変換に戻る。",
+   "statement": {
+    "tex": "x'=\\gamma(x-vt),\\quad t'=\\gamma\\left(t-\\frac{vx}{c^2}\\right),\\quad \\gamma=\\frac{1}{\\sqrt{1-v^2/c^2}}",
+    "assumptions": [
+     "S′ は S に対して $x$ 方向に速さ $v$ で動く",
+     "時刻 0 に原点が一致",
+     "$|v|<c$"
+    ],
+    "scope": "慣性系どうし",
+    "breakdown": [
+     "加速度系・重力場（一般相対論）"
+    ]
+   },
+   "meaning": "世界間隔 $c^2t^2-x^2$ を変えない。$t'$ の $vx/c^2$ の項のため、S で同時の 2 つの事象は、離れていれば S′ では同時でない。",
+   "checks": [
+    {
+     "type": "quiz",
+     "id": "q1",
+     "form": "choice",
+     "prompt": "$v=0.6c$ のとき $\\gamma$ は？",
+     "choices": [
+      "$1.25$",
+      "$1.6$",
+      "$0.8$",
+      "$1.67$"
+     ],
+     "answer": 0,
+     "explain": "$1/\\sqrt{1-0.36}=1/0.8$。"
+    },
+    {
+     "type": "quiz",
+     "id": "q2",
+     "form": "choice",
+     "prompt": "S で同時刻に $x=0$ と $x=L$ で起きた 2 つの事象は、S′ ではどちらが先？（$v>0$）",
+     "choices": [
+      "$x=L$ のほう",
+      "$x=0$ のほう",
+      "同時",
+      "$L$ の大きさによる"
+     ],
+     "answer": 0,
+     "explain": "$t'=\\gamma(t-vx/c^2)$ なので $x$ が大きいほど $t'$ が小さい。"
+    }
+   ],
+   "rel": {
+    "requires": [
+     "relativity-postulates"
+    ],
+    "uses": [
+     "lorentz-invariants"
+    ],
+    "practice": [
+     "SR-01-006",
+     "SR-01-007"
+    ],
+    "derivations": [
+     "lorentz-transformation"
+    ]
+   },
+   "tags": [
+    "ローレンツ変換",
+    "同時刻の相対性"
+   ],
+   "version": 1,
+   "review": {
+    "status": "ai-draft",
+    "author": "AI（Claude）",
+    "human": null
+   }
+  }
+ ]
+}
