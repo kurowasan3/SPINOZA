@@ -414,10 +414,11 @@ function texName(k) {
   return (G[b] || b) + (sub ? `_{${G[sub] || (sub.length > 1 ? `\\mathrm{${sub}}` : sub)}}` : '');
 }
 
-// グラフのタブの上の切り替え（グラフ電卓・物理ワークベンチ）
+// グラフのタブの上の切り替え（グラフ電卓・物理ワークベンチ・計算パネル（v0.21.1〜））
 export function appSwitch(on) {
   return `<nav class="segment app-switch" aria-label="グラフのタブの切り替え">
     <a href="#graph" class="${on === 'graph' ? 'on' : ''}" ${on === 'graph' ? 'aria-current="page"' : ''}>グラフ電卓</a>
     <a href="#lab" class="${on === 'lab' ? 'on' : ''}" ${on === 'lab' ? 'aria-current="page"' : ''}>物理ワークベンチ</a>
+    <a href="#calc" class="${on === 'calc' ? 'on' : ''}" ${on === 'calc' ? 'aria-current="page"' : ''}>計算パネル</a>
   </nav>`;
 }

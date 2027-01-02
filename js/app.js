@@ -393,7 +393,7 @@ function route() {
     if (tab === 'set') openCollection(arg); else openIds(arg.split(',').map(x => x.trim()).filter(Boolean));
     return;
   }
-  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets', 'ex', 'lec', 'card', 'cards', 'der', 'learn'].includes(tab) ? 'today' : tab === 'lab' ? 'graph' : tab)));
+  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets', 'ex', 'lec', 'card', 'cards', 'der', 'learn'].includes(tab) ? 'today' : tab === 'lab' || tab === 'calc' ? 'graph' : tab)));
   document.body.dataset.tab = tab;
   clearGraphs();
   document.body.classList.remove('immersive');
@@ -401,6 +401,7 @@ function route() {
   $('#bird')?.classList.remove('talk'); // 画面を移ったら吹き出しは閉じる
   if (tab === 'graph') return renderGraphPage();
   if (tab === 'lab') return renderLab(view, { esc, tex, math, toast }, arg);
+  if (tab === 'calc') return import('./learn/calcpanel.js').then(m => { if ((location.hash || '').startsWith('#calc')) m.renderCalcPanel(view, { ...exCtx(), esc }); });
   if (tab === 'ex') return renderExplain(arg);
   if (tab === 'lec' || tab === 'card' || tab === 'cards' || tab === 'der' || tab === 'learn') {
     const lctx = { ...exCtx(), esc, entryById, fieldByKey, techName: (t) => techName(t), cardHTML: cardHTML(esc) };

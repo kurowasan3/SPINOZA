@@ -6,7 +6,7 @@
 //                 構造化解説（v0.16〜）の data/x/<問題ID>.json?h=<ハッシュ> も同じ置き場で「まずキャッシュ」。
 //                 一覧 data/x/index.json を取り直したときに，一覧に無い・古いハッシュの解説を消し，まだ無い解説を入れる（WARM_MAX 件まで）
 // 本文の塊以外は「まずネットワーク、つながらなければキャッシュ」なので、更新はすぐ反映される。
-const VERSION = 'spinoza-v0.21.0';
+const VERSION = 'spinoza-v0.21.1';
 const FILES = [
   "./",
   "index.html",
@@ -30,8 +30,11 @@ const FILES = [
   "js/learn/derivation.js",
   "js/calc/diff.js",
   "js/calc/quad.js",
+  "js/calc/linalg.js",
+  "js/calc/panel.js",
   "js/learn/study.js",
   "js/learn/hub.js",
+  "js/learn/calcpanel.js",
   "js/store.js",
   "js/sync.js",
   "js/config.js",

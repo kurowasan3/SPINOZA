@@ -7,7 +7,7 @@ import { parse, compile } from '../parser.js';
 import { figureHTML } from './figure.js';
 import { SeriesPlot } from '../phys/plot.js';
 import { Graph } from '../graph.js';
-import { KNOWN_BLOCKS, LEARN_BLOCKS } from './validate.js';
+import { KNOWN_BLOCKS, LEARN_BLOCKS, splitIntegral } from './validate.js';
 
 export const FILE_VERSION = '0.20.1';
 export const COLORS = ['#2f6fdf', '#d9463b', '#2e9d5b', '#8e4fd6'];
@@ -108,13 +108,7 @@ function learnBlockHTML(b, id, pre, pid) {
       return `<div class="ex-box lx-quiz" id="${id}" data-quiz="${esc(b.id)}"><div class="ex-tag">理解度チェック</div><p>${txt(b.prompt)}</p>
       <div class="lx-opts${b.form === 'expr' ? ' lx-exprrow' : ''}">${opts}</div><p class="lx-verdict" aria-live="polite"></p><div class="lx-explain" hidden><p>${txt(b.explain)}</p></div></div>`;
     }
-    case 'calc': return `<div class="ex-box lx-calc" id="${id}" data-calc="${esc(b.id)}"><div class="ex-tag">計算：ラグランジアンから運動方程式（記号計算）</div><p>${txt(b.text)}</p>
-      <label class="lx-cfield"><span>ラグランジアン L =</span><input class="lx-cin" type="text" value="${esc(b.input.replace(/^\s*L\s*=\s*/, ''))}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="ラグランジアン"></label>
-      <label class="lx-cfield"><span>一般化座標（1 文字、カンマ区切り）</span><input class="lx-cvars" type="text" value="${esc((b.vars || []).join(', '))}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="一般化座標"></label>
-      <p class="muted small">速度は ' を付けて書く（θ の速度は θ'）。theta・phi などの名前でも書ける。係数の文字は何でもよい。</p>
-      <p><button type="button" class="btn primary lx-cgo">運動方程式を出す</button></p>
-      <div class="lx-cout" aria-live="polite"></div>
-      ${b.model ? `<p class="muted small lx-cmodel">この系を数値的に解くには：<a href="#lab=${encodeURIComponent(b.model)}">物理ワークベンチで開く（数値計算）</a></p>` : ''}</div>`;
+    case 'calc': return calcHTML(b, id);
     case 'plot': return `<figure class="ex-graph lx-plotfig" id="${id}"><div class="lx-plot" data-plot="${esc(b.id)}" role="img" aria-label="${esc(b.alt)}"></div><div class="lx-sliders"></div>${b.caption ? `<figcaption>${txt(b.caption)}</figcaption>` : ''}</figure>`;
   }
   return unknownHTML(b);
@@ -235,30 +229,84 @@ function mountQuiz(root, b, ctx) {
   }
 }
 
-// 計算パネル：記号微分は開いたときに読み込む（js/calc/diff.js）。結果は数値微分と照合し、一致したときだけ出す
+// 計算パネルの 3 種（v0.21.1〜）：運動方程式（記号計算）・定積分（数値計算）・行列の固有値（数値計算）
+const CALC_TAG = { 'eom-from-lagrangian': '計算：ラグランジアンから運動方程式（記号計算）', integrate: '計算：定積分（数値計算）', eigen: '計算：行列の固有値と固有ベクトル（数値計算）' };
+const CIN = 'autocomplete="off" autocapitalize="off" spellcheck="false"';
+function calcHTML(b, id) {
+  const op = b.op || 'eom-from-lagrangian';
+  const head = `<div class="ex-box lx-calc" id="${id}" data-calc="${esc(b.id)}" data-op="${esc(op)}"><div class="ex-tag">${CALC_TAG[op]}</div><p>${txt(b.text)}</p>`;
+  const tail = `<div class="lx-cout" aria-live="polite"></div>${b.model ? `<p class="muted small lx-cmodel">この系を数値的に解くには：<a href="#lab=${encodeURIComponent(b.model)}">物理ワークベンチで開く（数値計算）</a></p>` : ''}</div>`;
+  if (op === 'integrate') {
+    const s = splitIntegral(b.input) || { f: String(b.input || ''), lo: '', hi: '' };
+    return `${head}
+      <label class="lx-cfield"><span>被積分関数 f(x) =</span><input class="lx-cin" type="text" value="${esc(s.f)}" ${CIN} aria-label="被積分関数"></label>
+      <div class="lx-crange"><label class="lx-cfield"><span>下端 a</span><input class="lx-clo" type="text" value="${esc(s.lo)}" ${CIN} aria-label="下端"></label>
+      <label class="lx-cfield"><span>上端 b</span><input class="lx-chi" type="text" value="${esc(s.hi)}" ${CIN} aria-label="上端"></label></div>
+      <p class="muted small">x の関数を書く。端には pi・sqrt(2) などの式も書ける。係数の文字は使えない（数で書く）。</p>
+      <p><button type="button" class="btn primary lx-cgo">積分する</button></p>${tail}`;
+  }
+  if (op === 'eigen') {
+    return `${head}
+      <label class="lx-cfield"><span>行列（行は「;」か改行で区切る）</span><textarea class="lx-cin lx-cmat" rows="3" ${CIN} aria-label="行列">${esc(b.input)}</textarea></label>
+      <p class="muted small">例：<code>2 -1; -1 2</code>。要素には sqrt(2) などの式も書ける。10×10 まで。</p>
+      <p><button type="button" class="btn primary lx-cgo">固有値を出す</button></p>${tail}`;
+  }
+  return `${head}
+      <label class="lx-cfield"><span>ラグランジアン L =</span><input class="lx-cin" type="text" value="${esc(b.input.replace(/^\s*L\s*=\s*/, ''))}" ${CIN} aria-label="ラグランジアン"></label>
+      <label class="lx-cfield"><span>一般化座標（1 文字、カンマ区切り）</span><input class="lx-cvars" type="text" value="${esc((b.vars || []).join(', '))}" ${CIN} aria-label="一般化座標"></label>
+      <p class="muted small">速度は ' を付けて書く（θ の速度は θ'）。theta・phi などの名前でも書ける。係数の文字は何でもよい。</p>
+      <p><button type="button" class="btn primary lx-cgo">運動方程式を出す</button></p>${tail}`;
+}
+
+// 計算パネル：計算の部品は開いたときに読み込む（記号微分 js/calc/diff.js、数値計算 js/calc/panel.js）
+//   記号計算の結果は数値微分と照合し、一致したときだけ出す。数値計算の結果には手法と誤差の目安を添える
 function mountCalc(root, b, ctx) {
   const box = root.querySelector(`.lx-calc[data-calc="${CSS.escape(b.id)}"]`);
   if (!box) return;
   const out = box.querySelector('.lx-cout');
-  const run = async () => {
+  const op = b.op || 'eom-from-lagrangian';
+  const show = (html) => { out.innerHTML = html; ctx.math(out); if (ctx.fit) ctx.fit(out); };
+  const fail = (msg) => { out.innerHTML = `<p class="lx-cerr">${esc(msg)}</p>`; };
+  const NUM = '<p class="lx-ckind"><span class="chip ex-rv">数値計算（近似）</span></p>';
+  const runInt = async () => {
+    const P = await import('../calc/panel.js');
+    let r;
+    try { r = P.integrateExpr(box.querySelector('.lx-cin').value, box.querySelector('.lx-clo').value, box.querySelector('.lx-chi').value); }
+    catch (e) { fail(e.message); return; }
+    if (!r.ok) { fail(`積分の値を出せません：${r.reason || ''}`); return; }
+    show(`${NUM}<div class="ex-result">\\[\\int_{${r.tex.lo}}^{${r.tex.hi}} ${r.tex.f}\\,dx \\approx ${P.texNum(r.value)}\\]</div>
+      <p class="muted small">手法：${esc(r.method)}。誤差の見積もり ${esc(P.fmt(r.error, 2))}（関数を ${r.evals} 回計算）。${r.reason ? esc(r.reason) : ''}</p>`);
+  };
+  const runEig = async () => {
+    const P = await import('../calc/panel.js');
+    let r;
+    try { r = P.eigenOf(box.querySelector('.lx-cin').value); }
+    catch (e) { fail(e.message); return; }
+    const vals = r.values.map((v, k) => `\\lambda_{${k + 1}} &\\approx ${P.texC(v)}`).join('\\\\');
+    const vecs = r.vectors ? `<div class="ex-math">\\[${r.vectors.map((v, k) => `\\boldsymbol v_{${k + 1}}\\approx${P.matTeX(v.map(x => [x]))}`).join(',\\quad ')}\\]</div>
+      <p class="muted small">固有ベクトルは長さ 1 にそろえ、最初の 0 でない成分を正にしている（向きと大きさは定数倍の自由がある）。</p>` : '';
+    show(`${NUM}<div class="ex-math">\\[A=${P.matTeX(r.A)}\\]</div>
+      <div class="ex-result">\\[\\begin{aligned}${vals}\\end{aligned}\\]</div>${vecs}
+      <p class="muted small">手法：${esc(r.method)}。${r.symmetric ? `残差 |Av − λv| の最大 ${esc(P.fmt(r.residual, 2))}。` : `固有ベクトルは出さない（対称でない行列は試作では固有値だけ）。固有値の和・積とトレース・行列式の食い違い ${esc(P.fmt(r.check, 2))}。`}トレース ${esc(P.fmt(r.trace))}・行列式 ${esc(P.fmt(r.det))}。</p>`);
+  };
+  const runEom = async () => {
     const D = await import('../calc/diff.js');
     const src = box.querySelector('.lx-cin').value;
     const coords = box.querySelector('.lx-cvars').value.split(/[,、\s]+/).map(x => x.trim()).filter(Boolean).map(x => GREEK_NAME[x] || x);
     let res;
     try { res = D.eomFromLagrangian(src, coords); }
-    catch (e) { out.innerHTML = `<p class="lx-cerr">${esc(e instanceof D.Unsupported ? e.message : `式が読めません：${e.message}`)}</p>`; return; }
+    catch (e) { fail(e instanceof D.Unsupported ? e.message : `式が読めません：${e.message}`); return; }
     const ck = D.checkAgainstNumeric(res);
-    if (!ck.ok) { out.innerHTML = '<p class="lx-cerr">記号計算の結果が数値微分と一致しなかったので、結果を出しません（この式はまだ扱えません）。</p>'; return; }
+    if (!ck.ok) { fail('記号計算の結果が数値微分と一致しなかったので、結果を出しません（この式はまだ扱えません）。'); return; }
     const T = D.texDots, dot = (q) => D.texDots({ t: 'var', n: q + "'" }), dd = (q) => D.texDots({ t: 'var', n: q + "''" }), qq = (q) => D.texDots({ t: 'var', n: q });
-    out.innerHTML = `<p class="lx-ckind"><span class="chip ex-rv ok">記号計算（厳密）・数値微分と照合済み</span></p>
+    show(`<p class="lx-ckind"><span class="chip ex-rv ok">記号計算（厳密）・数値微分と照合済み</span></p>
       <div class="ex-math">\\[L=${T(res.L)}\\]</div>
       ${res.rows.map(r => `<div class="ex-math">\\[\\frac{\\partial L}{\\partial ${dot(r.q)}}=${T(r.p)},\\qquad \\frac{\\partial L}{\\partial ${qq(r.q)}}=${T(r.f)}\\]</div>
         <div class="ex-math lx-ceq">\\[${T(r.eq)}=0\\]</div>`).join('')}
       ${res.accel ? `<div class="ex-result"><b>運動方程式</b>\\[${dd(res.coords[0])}=${T(res.accel)}\\]</div>` : res.rows.length > 1 ? '<p class="muted small">自由度が 2 以上のときは、連立の方程式をそのまま出します（加速度について解くのは試作では 1 自由度だけ）。</p>' : ''}
-      <p class="muted small">係数の文字：${res.params.map(esc).join('、') || 'なし'}</p>`;
-    ctx.math(out);
-    if (ctx.fit) ctx.fit(out);
+      <p class="muted small">係数の文字：${res.params.map(esc).join('、') || 'なし'}</p>`);
   };
+  const run = op === 'integrate' ? runInt : op === 'eigen' ? runEig : runEom;
   box.querySelector('.lx-cgo').addEventListener('click', run);
   box.querySelectorAll('input').forEach(i => i.addEventListener('keydown', (e) => { if (e.key === 'Enter') run(); }));
 }

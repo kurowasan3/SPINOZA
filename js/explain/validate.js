@@ -231,12 +231,29 @@ export function validateLearnBlocks(blocks, ctx = {}, base = '$.blocks') {
       }
     }
     if (b.type === 'calc' && ctx.models && b.model && !ctx.models[b.model]) err(`${p}.model`, `ワークベンチのモデル「${b.model}」がありません`);
-    if (b.type === 'calc' && ctx.eom) {
+    if (b.type === 'calc' && b.op === 'integrate') {
+      const s = splitIntegral(b.input);
+      if (!s) err(`${p}.input`, '定積分は「f(x) @ a..b」の形で書きます');
+      else if (ctx.integrate) {
+        try { const r = ctx.integrate(s.f, s.lo, s.hi); if (!r.ok) err(`${p}.input`, `積分の値を出せません：${r.reason || ''}`); }
+        catch (e) { err(`${p}.input`, `計算できません：${e.message}`); }
+      }
+    }
+    if (b.type === 'calc' && b.op === 'eigen' && ctx.eigen) {
+      try { ctx.eigen(b.input); } catch (e) { err(`${p}.input`, `計算できません：${e.message}`); }
+    }
+    if (b.type === 'calc' && (b.op || 'eom-from-lagrangian') === 'eom-from-lagrangian' && ctx.eom) {
       try { const r = ctx.eom(b.input, b.vars || []); if (!ctx.eomCheck(r).ok) err(`${p}.input`, '記号計算の結果が数値微分と一致しません'); }
       catch (e) { err(`${p}.input`, `計算できません：${e.message}`); }
     }
   }
   return errs;
+}
+
+// 計算パネルの定積分の入力「f(x) @ a..b」を分ける（グラフの「面積:」の行と同じ書き方）。形が違えば null
+export function splitIntegral(src) {
+  const m = String(src || '').match(/^\s*(.+?)\s*[@＠]\s*(.+?)\s*(?:\.\.|〜|~)\s*(.+?)\s*$/);
+  return m ? { f: m[1], lo: m[2], hi: m[3] } : null;
 }
 
 // 学習コンテンツのブロックの中の数式（texOf と同じ形）。新しい 9 種の項目も拾う
