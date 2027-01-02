@@ -7,9 +7,10 @@ import { METHODS } from './phys/ode.js';
 import { runModel, compareMethods, STATUS } from './phys/workbench.js';
 import { fmt } from './phys/units.js';
 import { SeriesPlot } from './phys/plot.js';
+import { Player } from './phys/anim.js';
 import { ENTRIES } from './catalog.js';
 
-export const FILE_VERSION = '0.14.0';
+export const FILE_VERSION = '0.21.2';
 const SAVE_KEY = 'spinoza.lab.v1';
 const COL = ['#2f6fdf', '#d9463b', '#2e9d5b', '#8e4fd6'];
 const TABS = [['time', '時間変化'], ['phase', '位相空間'], ['cons', '保存量'], ['err', '解析解との差'], ['conv', '手法の比較']];
@@ -26,8 +27,8 @@ function parseArg(arg) {
   return { id: modelById[id] ? id : (id === 'custom' ? 'custom' : 'sho'), q: Object.fromEntries(sp.entries()) };
 }
 
-let plot = null, timer = null;
-export function stopLab() { if (plot) { plot.destroy(); plot = null; } clearTimeout(timer); }
+let plot = null, timer = null, player = null;
+export function stopLab() { if (plot) { plot.destroy(); plot = null; } if (player) { player.destroy(); player = null; } clearTimeout(timer); }
 
 export function renderLab(view, ctx, arg = '') {
   stopLab();
@@ -83,6 +84,7 @@ export function renderLab(view, ctx, arg = '') {
         <div class="segment lab-tabs" id="ltabs" role="group" aria-label="表示">${TABS.map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="${k === S.tab}" class="${k === S.tab ? 'on' : ''}">${n}</button>`).join('')}</div>
         <div id="lplot"></div>
         <div class="lab-note muted" id="lnote"></div>
+        <div class="panel lab-anim" id="lanim" hidden></div>
         <div id="lconv"></div>
         <div class="panel" id="ltheory"></div>
         <div class="panel" id="lsaved"></div>
@@ -92,6 +94,7 @@ export function renderLab(view, ctx, arg = '') {
   </div>`;
   const $ = (s) => view.querySelector(s);
   plot = new SeriesPlot($('#lplot'), { height: 260, aria: '計算結果のグラフ' });
+  player = new Player($('#lanim'), { esc });
 
   // ---------------------------------------------------------------- モデルの説明
   function drawModel() {
@@ -195,7 +198,7 @@ export function renderLab(view, ctx, arg = '') {
   function run() {
     if (!M) { R = null; $('#lsum').innerHTML = '<p class="lab-bad">式を直してください。</p>'; plot.set([]); drawTheory(); return; }
     R = runModel(M, { params: S.params, init: S.init, tEnd: S.tEnd, method: S.method, h: S.h, rtol: S.rtol });
-    drawSummary(); drawPlot(); drawTheory(); drawRelated(); drawSaved(); updateHash();
+    drawSummary(); drawPlot(); drawAnim(); drawTheory(); drawRelated(); drawSaved(); updateHash();
     view.querySelectorAll('.lab-param input[type=number]').forEach(el => el.removeAttribute('aria-invalid'));
     for (const i of R.issues || []) {
       const pi = M.params.findIndex(q => q.key === i.key), si = M.state.findIndex(st => st.key + '0' === i.key);
@@ -245,6 +248,13 @@ export function renderLab(view, ctx, arg = '') {
   }
 
   // ---------------------------------------------------------------- 図
+  // 動きの再生（v0.21.2〜）：計算できたときだけ。数値解をそのまま補間して動かす（解き直さない）
+  function drawAnim() {
+    const box = $('#lanim');
+    if (!okRun() || !R.sol || R.sol.t.length < 2) { player.pause(); box.hidden = true; return; }
+    box.hidden = false;
+    player.set(M, R, S.params);
+  }
   function drawPlot() {
     view.querySelectorAll('#ltabs button').forEach(b => { b.classList.toggle('on', b.dataset.k === S.tab); b.setAttribute('aria-pressed', b.dataset.k === S.tab); });
     const phaseBtn = view.querySelector('#ltabs [data-k=phase]');
