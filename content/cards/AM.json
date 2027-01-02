@@ -661,6 +661,130 @@
      }
     }
    }
+  },
+  {
+   "id": "anharmonic-frequency-shift",
+   "kind": "formula",
+   "title": "非線形振動の振動数のずれ",
+   "level": 3,
+   "fields": [
+    "AM-90"
+   ],
+   "summary": "復元力に小さな 3 次の項があると、振動数が振幅の 2 乗に比例してずれる。ばねが硬くなるなら速く、柔らかくなるなら遅くなる。",
+   "statement": {
+    "tex": "\\ddot x+\\omega_0^2x+\\varepsilon x^3=0\\quad\\Longrightarrow\\quad \\omega=\\omega_0+\\frac{3\\varepsilon A^2}{8\\omega_0}+O(\\varepsilon^2)",
+    "assumptions": [
+     "$|\\varepsilon|A^2\\ll\\omega_0^2$（弱い非線形）",
+     "散逸なし"
+    ],
+    "scope": "振幅が小さい弱非線形の振動"
+   },
+   "meaning": "単振り子は $\\varepsilon=-\\omega_0^2/6$ にあたり、$T/T_0\\approx1+A^2/16$（振れ角 $A$ はラジアン）。線形の振動では振動数が振幅によらない（等時性）が、非線形では崩れる。",
+   "checks": [
+    {
+     "type": "quiz",
+     "id": "q1",
+     "form": "choice",
+     "prompt": "$\\varepsilon>0$ のとき、振幅を大きくすると周期はどうなりますか。",
+     "choices": [
+      "短くなる",
+      "長くなる",
+      "変わらない",
+      "振幅の 1 乗に比例して長くなる"
+     ],
+     "answer": 0,
+     "explain": "$\\omega$ が大きくなるので周期 $2\\pi/\\omega$ は短くなる（硬くなるばね）。"
+    },
+    {
+     "type": "quiz",
+     "id": "q2",
+     "form": "choice",
+     "prompt": "単振り子を振れ角 $0.4$ rad で振らせると、周期は微小振動のときより約何 % 長くなりますか。",
+     "choices": [
+      "約 1 %",
+      "約 4 %",
+      "約 0.1 %",
+      "約 16 %"
+     ],
+     "answer": 0,
+     "explain": "$A^2/16=0.16/16=0.01$。"
+    }
+   ],
+   "rel": {
+    "requires": [
+     "secular-term"
+    ],
+    "uses": [
+     "perturbation"
+    ],
+    "practice": [
+     "ME-01-012",
+     "AM-05-012"
+    ],
+    "models": [
+     "pendulum"
+    ],
+    "derivations": [
+     "amplitude-dependent-frequency"
+    ]
+   },
+   "tags": [
+    "非線形振動",
+    "摂動",
+    "振り子"
+   ],
+   "version": 1,
+   "review": {
+    "status": "ai-draft",
+    "author": "AI（Claude）",
+    "human": null
+   }
+  },
+  {
+   "id": "secular-term",
+   "kind": "caution",
+   "title": "永年項：素朴な摂動展開の破綻",
+   "level": 3,
+   "fields": [
+    "AM-90"
+   ],
+   "summary": "振動の問題で解だけを摂動展開すると、時間に比例して大きくなる項が出て、長い時間では展開が使えなくなる。振動数も展開すると避けられる。",
+   "meaning": "$\\ddot x+\\omega_0^2x=\\cos\\omega_0t$ の特解は $\\frac{t}{2\\omega_0}\\sin\\omega_0t$（共鳴）。摂動の右辺に基本の振動数の成分が残ると、この形の項（永年項）が出る。実際の解は有界なので、永年項は「振動数のずれ」を $\\cos(\\omega_0+\\delta)t\\approx\\cos\\omega_0t-\\delta t\\sin\\omega_0t$ と展開したものにあたる。",
+   "checks": [
+    {
+     "type": "quiz",
+     "id": "q1",
+     "form": "choice",
+     "prompt": "解だけを展開したとき、1 次の補正に $\\varepsilon\\,\\omega_0t\\,\\sin\\omega_0t$ の形の項（$\\varepsilon$ は無次元の小さな数）が現れました。展開が使えなくなるのはおよそいつですか。",
+     "choices": [
+      "$\\varepsilon\\,\\omega_0t$ が 1 の程度になるころ",
+      "最初の 1 周期の間",
+      "$t\\to\\infty$ でも使える",
+      "$\\varepsilon$ の値によらず常に使えない"
+     ],
+     "answer": 0,
+     "explain": "補正が 0 次の項と同じ大きさになると、展開の前提（補正が小さい）が崩れる。"
+    }
+   ],
+   "rel": {
+    "uses": [
+     "perturbation"
+    ],
+    "derivations": [
+     "amplitude-dependent-frequency"
+    ]
+   },
+   "tags": [
+    "永年項",
+    "摂動",
+    "共鳴"
+   ],
+   "version": 1,
+   "review": {
+    "status": "ai-draft",
+    "author": "AI（Claude）",
+    "human": null
+   }
   }
  ]
 }

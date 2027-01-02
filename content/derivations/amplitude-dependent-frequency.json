@@ -1,0 +1,172 @@
+{
+ "schema": "spinoza.derivation/2",
+ "id": "amplitude-dependent-frequency",
+ "version": 1,
+ "v18": true,
+ "name": "運動方程式と摂動展開から非線形振動の振動数の振幅依存を導く",
+ "result": "\\omega=\\omega_0+\\frac{3\\varepsilon A^2}{8\\omega_0}+O(\\varepsilon^2)\\quad(\\ddot x+\\omega_0^2x+\\varepsilon x^3=0)",
+ "fields": [
+  "AM-90",
+  "WV-12"
+ ],
+ "dlv": 3,
+ "task": "運動方程式 $\\ddot x+\\omega_0^2x+\\varepsilon x^3=0$（$\\varepsilon$ は小さい定数）に従う振動を、振幅 $A$ で考える（$|\\varepsilon|A^2\\ll\\omega_0^2$）。振動の角振動数 $\\omega$ を $\\varepsilon$ の 1 次まで求めよ。解が周期的であることを、どこでどう使ったかを書くこと。",
+ "start": "運動方程式と、$\\varepsilon$ についての摂動展開（振動数も展開する）",
+ "startCards": [
+  "secular-term"
+ ],
+ "allowed": [
+  "解と角振動数を $\\varepsilon$ のべきで展開すること（$x=x_0+\\varepsilon x_1+\\cdots$、$\\omega=\\omega_0+\\varepsilon\\omega_1+\\cdots$）",
+  "時間の尺度を $\\tau=\\omega t$ に取り替えること",
+  "三角関数の公式 $\\cos^3\\tau=\\frac34\\cos\\tau+\\frac14\\cos3\\tau$",
+  "共鳴：$y^{\\prime\\prime}+y=\\cos\\tau$ の特解は $\\frac12\\tau\\sin\\tau$ で、時間とともに大きくなること"
+ ],
+ "forbidden": [
+  "振動数の振幅依存の式そのもの",
+  "単振り子の周期の展開 $T/T_0\\approx1+A^2/16$ から逆算すること",
+  "正準摂動論（作用・角変数）の結果を使うこと"
+ ],
+ "tools": [
+  "2 階線形常微分方程式 $y^{\\prime\\prime}+y=f(\\tau)$ の解",
+  "べき級数の係数の比較"
+ ],
+ "assumptions": [
+  "$|\\varepsilon|A^2\\ll\\omega_0^2$（弱い非線形）",
+  "散逸なし（エネルギーが保存し、解は周期的）",
+  "初期条件 $x(0)=A$、$\\dot x(0)=0$（時間の原点を振れの端にとる）"
+ ],
+ "validity": "振幅が小さい弱非線形の範囲。2 次以降の補正は $\\varepsilon^2A^4/\\omega_0^3$ の程度",
+ "breakdown": [
+  "振動数を展開しない素朴な摂動では、$t\\sim\\omega_0/(|\\varepsilon|A^2)$ で永年項が大きくなって破綻する",
+  "振幅が大きい（振り子で $A\\to\\pi$、周期が発散する）",
+  "散逸や外力がある（周期解でなくなる）"
+ ],
+ "special": [
+  "単振り子：$\\sin x\\approx x-x^3/6$ なので $\\varepsilon=-\\omega_0^2/6$、$\\omega\\approx\\omega_0(1-A^2/16)$、$T/T_0\\approx1+A^2/16$",
+  "$\\varepsilon\\to0$ で調和振動（振動数は振幅によらない）"
+ ],
+ "pick": {
+  "type": "quiz",
+  "id": "pick",
+  "form": "choice",
+  "prompt": "最初に何をしますか。",
+  "choices": [
+   "$\\tau=\\omega t$ とおいて方程式を $\\omega^2x^{\\prime\\prime}+\\omega_0^2x+\\varepsilon x^3=0$ に書き直し、$x$ と $\\omega$ の両方を $\\varepsilon$ で展開する",
+   "$x=x_0+\\varepsilon x_1$ とだけ展開し、角振動数は $\\omega_0$ のままにする",
+   "$x^3$ の項を $A^2x$ で置き換えて、線形の方程式として解く",
+   "エネルギー保存の式から、$\\omega$ を振幅の関数として直接読み取る"
+  ],
+  "answer": 0,
+  "explain": "振動数が $\\varepsilon$ でずれるので、それも展開しないと、ずれが $t\\sin\\omega_0t$ のような永年項として現れて摂動が破綻する。$x^3\\to A^2x$ は係数を誤る（正しくは $\\frac34A^2x$ の平均の効果）。"
+ },
+ "key": {
+  "type": "quiz",
+  "id": "key",
+  "form": "choice",
+  "prompt": "$\\varepsilon$ の 1 次の式は $\\omega_0^2\\,(x_1^{\\prime\\prime}+x_1)=\\bigl(2\\omega_0\\omega_1A-\\square\\bigr)\\cos\\tau-\\frac14A^3\\cos3\\tau$ になります。$\\square$ に入るのはどれですか。",
+  "choices": [
+   "$\\dfrac34A^3$",
+   "$A^3$",
+   "$\\dfrac14A^3$",
+   "$\\dfrac38A^3$"
+  ],
+  "answer": 0,
+  "explain": "$x_0=A\\cos\\tau$ から $-x_0^3=-A^3\\cos^3\\tau=-\\frac34A^3\\cos\\tau-\\frac14A^3\\cos3\\tau$。$\\cos\\tau$ の係数が 0（永年項なし）から $\\omega_1=\\frac{3A^2}{8\\omega_0}$。"
+ },
+ "hints": [
+  "振動数のずれも $\\varepsilon$ で展開する。$\\tau=\\omega t$ とすると、周期は $\\tau$ で $2\\pi$ に固定される。",
+  "0 次は $x_0=A\\cos\\tau$。1 次の式の右辺を $\\cos\\tau$ と $\\cos3\\tau$ に分ける。",
+  "右辺に $\\cos\\tau$ が残ると、$x_1$ に $\\tau\\sin\\tau$ が出て周期的でなくなる。その係数が 0 になるように $\\omega_1$ を選ぶ。"
+ ],
+ "checkpoints": [
+  {
+   "id": "c1",
+   "text": "τ = ωt に取り替え、x と ω の両方を ε で展開した",
+   "required": true
+  },
+  {
+   "id": "c2",
+   "text": "0 次の解を x₀ = A cos τ とした（初期条件で位相を決めた）",
+   "required": true
+  },
+  {
+   "id": "c3",
+   "text": "1 次の式の右辺を、cos³τ の公式で cos τ と cos 3τ に分けた",
+   "required": true
+  },
+  {
+   "id": "c4",
+   "text": "cos τ の項が共鳴で永年項（τ sin τ）を作ることを述べ、その係数を 0 にした",
+   "required": true
+  },
+  {
+   "id": "c5",
+   "text": "ω₁ = 3A²/(8ω₀) を出し、単振り子の場合（ε = −ω₀²/6）で確かめた",
+   "required": false
+  }
+ ],
+ "solution": [
+  {
+   "type": "derivation",
+   "id": "s1",
+   "title": "導出",
+   "steps": [
+    {
+     "tex": "\\tau=\\omega t:\\qquad \\omega^2x^{\\prime\\prime}+\\omega_0^2x+\\varepsilon x^3=0\\quad({}^{\\prime}=d/d\\tau)",
+     "reason": "時間の尺度を取り替える。解が周期的なら、τ について周期 2π"
+    },
+    {
+     "tex": "x=x_0+\\varepsilon x_1+\\cdots,\\qquad \\omega=\\omega_0+\\varepsilon\\omega_1+\\cdots,\\qquad \\omega^2=\\omega_0^2+2\\varepsilon\\omega_0\\omega_1+\\cdots",
+     "reason": "解と角振動数を ε のべきで展開する"
+    },
+    {
+     "tex": "\\varepsilon^0:\\ \\ \\omega_0^2\\,(x_0^{\\prime\\prime}+x_0)=0\\quad\\Longrightarrow\\quad x_0=A\\cos\\tau",
+     "reason": "代入して ε の 0 次の係数を比べる。初期条件 x(0) = A、ẋ(0) = 0"
+    },
+    {
+     "tex": "\\varepsilon^1:\\ \\ \\omega_0^2\\,(x_1^{\\prime\\prime}+x_1)=-2\\omega_0\\omega_1x_0^{\\prime\\prime}-x_0^3=2\\omega_0\\omega_1A\\cos\\tau-A^3\\cos^3\\tau",
+     "reason": "ε の 1 次の係数を比べる。x₀″ = −A cos τ"
+    },
+    {
+     "tex": "=\\Bigl(2\\omega_0\\omega_1A-\\frac34A^3\\Bigr)\\cos\\tau-\\frac14A^3\\cos3\\tau",
+     "reason": "cos³τ = (3/4) cos τ + (1/4) cos 3τ"
+    },
+    {
+     "tex": "2\\omega_0\\omega_1A-\\frac34A^3=0\\quad\\Longrightarrow\\quad \\omega_1=\\frac{3A^2}{8\\omega_0}",
+     "reason": "cos τ の項は x₁″ + x₁ と共鳴し、x₁ に τ sin τ（永年項）を作って周期性を壊す。その係数を 0 にする"
+    },
+    {
+     "tex": "\\omega=\\omega_0+\\frac{3\\varepsilon A^2}{8\\omega_0}+O(\\varepsilon^2)",
+     "reason": "ω = ω₀ + εω₁ に戻す"
+    }
+   ],
+   "result": "振動数の振幅依存（リンドシュテット＝ポアンカレの方法）"
+  }
+ ],
+ "interpretation": "$\\varepsilon>0$（ばねが伸びるほど硬くなる）では振幅が大きいほど速く、$\\varepsilon<0$（振り子のように柔らかくなる）では遅く振動する。振動数の補正は、非線形の力 $\\varepsilon x^3$ のうち、基本の振動 $\\cos\\tau$ と同じ成分（係数 $\\frac34A^2$）が、実効的なばね定数を変える効果として現れる。",
+ "stages": {
+  "derive": [],
+  "apply": [
+   "ME-01-012",
+   "ME-01-011"
+  ],
+  "extend": [
+   "AM-05-012",
+   "QM-05-009"
+  ],
+  "limits": [],
+  "newProblem": "v0.18 の「導く」問題 ME-01-645（「成立条件を検討する」にも入る）は人の確認待ちで、正規の問題データにまだ無い（v0.18 の決まり）。それまではこの画面の課題文で導く"
+ },
+ "rel": {
+  "cards": [
+   "anharmonic-frequency-shift",
+   "secular-term"
+  ],
+  "lectures": []
+ },
+ "review": {
+  "status": "ai-draft",
+  "author": "AI（Claude）",
+  "human": null
+ }
+}

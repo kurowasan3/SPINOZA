@@ -13,13 +13,15 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  FAIL ' + m);
 const near = (a, b, tol) => Math.abs(a - b) <= tol * Math.max(1, Math.abs(b));
 const doc = JSON.parse(readFileSync(join(ROOT, 'content/cards/AM.json'), 'utf8'));
 const card = (id) => doc.cards.find(c => c.id === id);
+const PILOT = ['generalized-coordinates', 'lagrangian', 'action-functional', 'stationary-action', 'euler-lagrange', 'cyclic-coordinate', 'action-not-minimum', 'newton-vs-lagrange', 'polar-free-particle'];   // 試作（v0.20.3）の 9 枚
+const pilot = doc.cards.filter(c => PILOT.includes(c.id));
 
 // ---------------------------------------------------------------- 検査器
 const { report, cards } = checkLearn();
 const nCards = (await import('node:fs')).readdirSync(join(ROOT, 'content/cards')).filter(f => f.endsWith('.json')).reduce((s, f) => s + JSON.parse(readFileSync(join(ROOT, 'content/cards', f), 'utf8')).cards.length, 0);
 ok(report.length === 0 && cards === nCards && nCards >= 9, `カード ${cards} 枚と講義が検査を通る ${report.map(r => r.file + r.path + r.msg).join(' / ')}`);
-ok(doc.cards.every(c => c.review.status === 'human-checked' && c.review.human.physics.by === 'Mitoka' && c.review.human.pedagogy.by === 'Mitoka'), '試作のカード 9 枚は人が確認済み（2027-01-02、Mitoka の回答を記録）');
-ok(new Set(doc.cards.map(c => c.kind)).size === 8 - 1 && !doc.cards.some(c => c.kind === 'formula'), '試作のカードは公式以外の 7 種を使う');
+ok(pilot.length === 9 && pilot.every(c => c.review.status === 'human-checked' && c.review.human.physics.by === 'Mitoka' && c.review.human.pedagogy.by === 'Mitoka'), '試作のカード 9 枚は人が確認済み（2027-01-02、Mitoka の回答を記録）');
+ok(new Set(pilot.map(c => c.kind)).size === 8 - 1 && !pilot.some(c => c.kind === 'formula'), '試作のカードは公式以外の 7 種を使う');
 const ctx = learnContext();
 const broken = (f) => { const x = JSON.parse(JSON.stringify(doc)); f(x); return validateCardFile(x, ctx, 'AM.json'); };
 const has = (errs, re) => errs.some(e => re.test(e.msg));
@@ -46,7 +48,7 @@ const refs = lec.blocks.filter(b => b.type === 'card').map(b => b.ref);
 ok(refs.length === 3 && refs.every(r => card(r)), `講義の本文のカードの参照 ${refs.length} つがすべて存在する`);
 ok(lec.rel.teaches.length === 6 && lec.rel.teaches.every(r => card(r)), '講義が扱うカード（teaches）はすべて存在する');
 const idx = JSON.parse(readFileSync(join(ROOT, 'data/learn/index.json'), 'utf8'));
-ok(idx.cards.length === nCards && idx.cards.filter(c => c.subj === 'AM').length === 9 && idx.cards.filter(c => c.subj === 'AM').every(c => c.status === 'human-checked') && idx.cards.filter(c => c.subj !== 'AM').every(c => c.status === 'ai-draft') && /^[0-9a-f]{10}$/.test(idx.cardFiles.AM) && idx.teaches['lec-lagrange-equation'].length === 6, '配信の一覧（cards・cardFiles・teaches）');
+ok(idx.cards.length === nCards && idx.cards.filter(c => PILOT.includes(c.id)).length === 9 && idx.cards.filter(c => PILOT.includes(c.id)).every(c => c.status === 'human-checked') && idx.cards.filter(c => !PILOT.includes(c.id)).every(c => c.status === 'ai-draft') && /^[0-9a-f]{10}$/.test(idx.cardFiles.AM) && idx.teaches['lec-lagrange-equation'].length === 6, '配信の一覧（cards・cardFiles・teaches）');
 
 // ---------------------------------------------------------------- 理解度チェックの答え
 const gradeExpr = (spec, text) => checkField(parseSpec(spec).parts[0].fields[0], { mode: 'plain', text });
