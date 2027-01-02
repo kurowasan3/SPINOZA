@@ -82,5 +82,21 @@ export const SCREENS = [
   { id: 'settings', name: '設定', go: async (p, U) => { await p.goto(U + '#settings'); await settle(p, 1200); } },
   { id: 'graph', name: 'グラフ', go: async (p, U) => { await p.goto(U + '#graph'); await settle(p, 1400); } },
   { id: 'drill', name: '計算', go: async (p, U) => { await p.goto(U + '#drill'); await settle(p, 1200); } },
+  // v0.24.0〜（Phase 6）：講義・カード・導出・計算パネル・学ぶ の画面も、コントラスト・フォーカスの測定に入れる（main：失敗を検査の失敗にする）
+  { id: 'learn', name: '学ぶ', main: true, go: async (p, U) => { await p.goto(U + '#learn=AM-17'); await settle(p, 1600); } },
+  { id: 'lecture', name: '講義', main: true, go: async (p, U) => { await p.goto(U + '#lec=lec-lagrange-equation'); await settle(p, 2400); } },
+  { id: 'card', name: '学習カード', main: true, go: async (p, U) => {
+    await p.goto(U + '#card=parallel-axis'); await settle(p, 1400);
+    await p.locator('.lx-quiz[data-quiz="q1"] .lx-opt').first().click(); await p.locator('.lx-quiz[data-quiz="q2"] .lx-opt').nth(1).click(); await settle(p, 300);   // 正解と誤りの表示も測る
+  } },
+  { id: 'derivation', name: '導出物理', main: true, go: async (p, U) => {
+    await p.goto(U + '#der=kepler-third-law'); await settle(p, 1400);
+    await p.click('.lx-hint'); await p.locator('.lx-quiz[data-quiz="pick"] .lx-opt').first().click(); await p.click('.lx-judge'); await settle(p, 400);   // ヒント・答え合わせ・完全な導出の表示も測る
+  } },
+  { id: 'calcpanel', name: '計算パネル', main: true, go: async (p, U) => {
+    await p.goto(U + '#calc'); await settle(p, 1200);
+    for (const id of ['cp-eom', 'cp-int', 'cp-eig']) await p.click(`.lx-calc[data-calc="${id}"] .lx-cgo`);
+    await settle(p, 1200);
+  } },
 ];
 export { quit, reveal };

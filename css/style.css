@@ -248,7 +248,7 @@ textarea.explain:focus { border-color: var(--accent); }
 .graph-tools svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 .graph-page .graph-host { height: min(56dvh, 520px); }
-.expr-list { margin-top: 12px; display: grid; gap: 8px; }
+.expr-list { margin-top: 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }   /* v0.24.0：幅 320 で 2px はみ出していた */
 .expr { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 6px 8px; }
 .expr .dot { width: 22px; height: 22px; border-radius: 50%; flex: none; border: 2px solid; }
 .expr .dot.off { background: transparent !important; }
@@ -1065,8 +1065,8 @@ body.bird-talk.immersive .view { padding-bottom: calc(env(safe-area-inset-bottom
 .pderiv .dv-here { font-size: 13.5px; padding: 8px 10px; border-radius: 10px; border: 1.5px dashed var(--line); }
 
 /* ---------- 物理ワークベンチ（#lab、v0.14） ---------- */
-.app-switch { grid-template-columns: repeat(2, 1fr); margin-bottom: 14px; }
-.app-switch a { display: flex; align-items: center; justify-content: center; min-height: 42px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface); font-size: 14px; font-weight: 600; color: var(--ink-2); text-decoration: none; }
+.app-switch { grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }   /* v0.24.0：3 つ目（計算パネル）が 2 行目に落ちていたのを直した */
+.app-switch a { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 44px; padding: 4px 6px; line-height: 1.3; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface); font-size: 13px; font-weight: 600; color: var(--ink-2); text-decoration: none; }
 .app-switch a.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 .lab h3 { font-size: 13px; font-weight: 700; color: var(--ink-2); margin: 14px 0 8px; letter-spacing: .04em; }
 .lab h3:first-child { margin-top: 0; }
@@ -1206,7 +1206,7 @@ body.bird-talk.immersive .view { padding-bottom: calc(env(safe-area-inset-bottom
 .lx-cardbody { padding: 0 14px 10px; line-height: 1.8; }
 .lx-quiz { border-left: 4px solid var(--accent); }
 .lx-opts { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0; align-items: stretch; }
-.lx-opt { min-height: 44px; height: auto; padding: 10px 14px; line-height: 1.5; text-align: left; white-space: normal; max-width: 100%; }
+.lx-opt { display: block; min-height: 44px; height: auto; padding: 10px 14px; line-height: 1.5; text-align: left; white-space: normal; max-width: 100%; }   /* v0.24.0：.btn の inline-flex では文と式が別々の並びになり、狭い画面で式が折り返せずにはみ出していた */
 .lx-opt .katex { line-height: 1.2; }
 .lx-opt.picked { outline: 2px solid var(--accent); outline-offset: 1px; }
 .lx-exprrow { flex-wrap: nowrap; }

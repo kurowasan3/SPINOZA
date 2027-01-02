@@ -28,10 +28,6 @@ import { techMeaningRows, techDetailsHTML, techStatusHTML, categoryName, diagram
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 import { renderLab, stopLab, appSwitch } from './lab.js';
 import { explanationHTML, mountExplanation } from './explain/render.js';
-import { renderLecture } from './learn/lecture.js';
-import { renderCard, renderCards, cardHTML } from './learn/cards.js';
-import { renderDerivation } from './learn/derivation.js';
-import { renderLearn } from './learn/hub.js';
 
 const VERSION = '0.34.0';
 const KEY = 'lemma-physics.v1';   // SPINOZAの記録（受験数学版 Lemma の lemma.v2 とは別の名前。同じサイトでも混ざらない）
@@ -404,8 +400,13 @@ function route() {
   if (tab === 'calc') return import('./learn/calcpanel.js').then(m => { if ((location.hash || '').startsWith('#calc')) m.renderCalcPanel(view, { ...exCtx(), esc }); });
   if (tab === 'ex') return renderExplain(arg);
   if (tab === 'lec' || tab === 'card' || tab === 'cards' || tab === 'der' || tab === 'learn') {
-    const lctx = { ...exCtx(), esc, entryById, fieldByKey, techName: (t) => techName(t), cardHTML: cardHTML(esc) };
-    return tab === 'lec' ? renderLecture(view, lctx, arg) : tab === 'card' ? renderCard(view, lctx, arg) : tab === 'der' ? renderDerivation(view, lctx, arg) : tab === 'learn' ? renderLearn(view, lctx, arg) : renderCards(view, lctx, arg);
+    // v0.24.0〜：講義・カード・導出・学ぶ の画面の部品は、開いたときに読む（起動時には読まない。Service Worker が持つのでオフラインでも開ける）
+    const want = location.hash;
+    return Promise.all([import('./learn/lecture.js'), import('./learn/cards.js'), import('./learn/derivation.js'), import('./learn/hub.js')]).then(([L, C, D, Hb]) => {
+      if (location.hash !== want) return;   // 読み込む間に別の画面へ移った
+      const lctx = { ...exCtx(), esc, entryById, fieldByKey, techName: (t) => techName(t), cardHTML: C.cardHTML(esc) };
+      return tab === 'lec' ? L.renderLecture(view, lctx, arg) : tab === 'card' ? C.renderCard(view, lctx, arg) : tab === 'der' ? D.renderDerivation(view, lctx, arg) : tab === 'learn' ? Hb.renderLearn(view, lctx, arg) : C.renderCards(view, lctx, arg);
+    });
   }
   if (tab === 'map') return renderMap();
   if (tab === 'settings') return renderSettings();
@@ -946,7 +947,7 @@ function renderToday() {
       }).join('')}</div>
       <div class="c-list home-list" style="margin-top:12px">
         <a class="c-row" href="#techs" id="techlink"><span class="c-row__body"><span class="c-row__title">解法から選ぶ</span><span class="c-row__desc">考え方の型${TECH ? ` ${TECH.list.length}枚` : ''}と、身につき具合</span></span><span class="c-row__chev" aria-hidden="true">›</span></a>
-        <a class="c-row" href="#learn" id="learnlink"><span class="c-row__body"><span class="c-row__title">講義・カード・導出で学ぶ（試作）</span><span class="c-row__desc">解析力学のラグランジュ形式から。AI 作成・人の確認前</span></span><span class="c-row__chev" aria-hidden="true">›</span></a>
+        <a class="c-row" href="#learn" id="learnlink"><span class="c-row__body"><span class="c-row__title">講義・カード・導出で学ぶ</span><span class="c-row__desc">解析力学の講義と、力学・電磁気・熱統計・相対論・量子の導出物理と学習カード</span></span><span class="c-row__chev" aria-hidden="true">›</span></a>
       </div>
       <div class="c-section"><h2 class="c-section__title">その他</h2></div>
       <div class="c-list home-list">

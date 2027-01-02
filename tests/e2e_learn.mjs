@@ -211,7 +211,7 @@ try {
     const study = () => page.evaluate(() => JSON.parse(localStorage.getItem('spinoza.study.v1') || 'null'));
     await page.goto(srv.url + '#today'); await wait(page, 1500);
     const before = await page.evaluate(() => localStorage.getItem('lemma-physics.v1'));
-    ok(await page.locator('#learnlink').count() === 1, '今日の画面に「講義・カード・導出で学ぶ（試作）」');
+    ok(await page.locator('#learnlink').count() === 1, '今日の画面に「講義・カード・導出で学ぶ」');
     await page.click('#learnlink'); await wait(page, 1200);
     ok((await page.evaluate(() => location.hash)) === '#learn' && /解析力学/.test(await page.locator('.lx-page').innerText()) && await page.locator('.lx-page a[href="#learn=AM-17"]').count() === 1, '「学ぶ」：内容のある科目と分野を出す');
     ok(/同期・書き出しの対象ではありません/.test(await page.locator('.lx-page').innerText()), '「学ぶ」：記録はこの端末だけと書く');
