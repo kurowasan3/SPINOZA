@@ -5,6 +5,7 @@
 
 import { parse, compile, splitRelation, freeVars } from './parser.js';
 import { analyzePlane, solveRoots, fmtComplex, fmtNum, holds as holdsEq } from './plane.js';
+import { integrate, deriv, fmt as fmtSig } from './calc/quad.js';
 
 export const FILE_VERSION = '0.34.0';
 export const COLORS = ['#2f6fdf', '#d9463b', '#2e9d5b', '#8e4fd6', '#e08a1e', '#1a9aa8'];
@@ -34,9 +35,43 @@ function splitTopComma(src) {
   out.push(src.slice(last).trim());
   return out.filter(Boolean);
 }
+// 接線・面積の対象：x の関数（「y=…」でも式だけでも）
+function analyzeCurveX(src) {
+  const a = analyze(src);
+  if (a.kind !== 'fx') throw new Error('接線・法線・面積は y = f(x) の形の関数に使えます');
+  return a;
+}
+// 接線・面積の数値（描画と行の下の表示で共通）
+export function tangentAt(a, s) {
+  const x0 = a.at(s);
+  const g = (x) => a.f({ ...s, x });
+  const y0 = g(x0), d = deriv(g, x0);
+  return { x0, y0, m: d.value, ok: Number.isFinite(x0) && Number.isFinite(y0) && d.ok, d };
+}
+export function areaOf(a, s) {
+  const lo = a.lo(s), hi = a.hi(s);
+  return { lo, hi, ...integrate((x) => a.f({ ...s, x }), lo, hi, { tol: 1e-9 }) };
+}
+
 export function analyze(raw) {
   let src = String(raw || '').trim();
   if (!src) return { kind: 'empty', params: new Set() };
+  // 接線・法線・面積（v0.21.0〜）：「接線: sin(x) @ a」「法線: x^2 @ 1」「面積: x^2 @ 0..a」。数値微分・数値積分（記号計算ではない）
+  const tm = src.match(/^(接線|法線|tangent|normal)\s*[:：]\s*(.+?)\s*[@＠]\s*(.+)$/i);
+  if (tm) {
+    const cur = analyzeCurveX(tm[2]);
+    const pa = parse(tm[3]);
+    if (freeVars(pa).has('x') || freeVars(pa).has('y')) throw new Error('「@」のあとには接点の x 座標（数かスライダーの文字）を書きます');
+    return { kind: 'tangent', normal: /法線|normal/i.test(tm[1]), f: cur.f, at: compile(pa), params: new Set([...cur.params, ...paramsOf(pa)]) };
+  }
+  const am = src.match(/^(面積|積分|area|integral)\s*[:：]\s*(.+?)\s*[@＠]\s*(.+?)\s*(?:\.\.|〜|~)\s*(.+)$/i);
+  if (am) {
+    const cur = analyzeCurveX(am[2]);
+    const pa = parse(am[3]), pb = parse(am[4]);
+    for (const q of [pa, pb]) if (freeVars(q).has('x') || freeVars(q).has('y')) throw new Error('範囲（a..b）には数かスライダーの文字を書きます');
+    return { kind: 'area', f: cur.f, lo: compile(pa), hi: compile(pb), params: new Set([...cur.params, ...paramsOf(pa, pb)]) };
+  }
+
   let trange = null;
   const m = src.match(/^(.*?)[\s;]+t\s*:\s*(.+?)\s*(?:\.\.|〜|~)\s*(.+)$/);
   if (m) { src = m[1]; trange = [constValue(m[2]), constValue(m[3])]; }
@@ -272,6 +307,17 @@ export class Graph {
 
   // 式の行の横に出す値（ベクトルの内積など、描かずに値だけ見せるもの）
   noteOf(it) {
+    if (it && it.a && it.a.kind === 'tangent') {
+      const t = tangentAt(it.a, { ...this.params });
+      if (!Number.isFinite(t.m)) return 'この点では傾きを求められません';
+      const k = it.a.normal ? (Math.abs(t.m) < 1e-12 ? null : -1 / t.m) : t.m;
+      return `接点 (${fmtSig(t.x0, 4)}, ${fmtSig(t.y0, 4)})・${it.a.normal ? '法線の傾き ' + (k === null ? '（鉛直）' : fmtSig(k, 6)) : '傾き ' + fmtSig(t.m, 6)}（数値微分）${t.d.ok ? '' : '。' + t.d.reason}`;
+    }
+    if (it && it.a && it.a.kind === 'area') {
+      const r = areaOf(it.a, { ...this.params });
+      if (!Number.isFinite(r.value)) return r.reason || '積分の値を求められません';
+      return `∫ = ${fmtSig(r.value, 8)}（数値積分・誤差の見積もり ${fmtSig(r.error, 2)}。x 軸より下は負）${r.ok ? '' : '。' + r.reason}`;
+    }
     if (!it || !it.a || it.a.kind !== 'note') return '';
     try { const v = it.a.f({ ...this.params }); return Array.isArray(v) ? '' : `= ${this.mode === 'complex' ? fmtComplex(v.re, v.im) : fmtNum(v.re)}`; }
     catch (e) { return ''; }
@@ -567,6 +613,28 @@ export class Graph {
     switch (a.kind) {
       case 'fx': this.pathFx(a.f, s); this.strokePath(it.color); break;
       case 'fy': this.pathFy(a.f, s); this.strokePath(it.color); break;
+      case 'tangent': {
+        this.pathFx(a.f, s); this.strokePath(it.color, false, 1.5);      // もとの曲線は細く
+        const t = tangentAt(a, s);
+        if (!Number.isFinite(t.x0) || !Number.isFinite(t.y0) || !Number.isFinite(t.m)) break;
+        if (a.normal && Math.abs(t.m) < 1e-12) { this.pathFy(() => t.x0, s); this.strokePath(it.color, true); }
+        else { const k = a.normal ? -1 / t.m : t.m; this.pathFx((q) => t.y0 + k * (q.x - t.x0), s); this.strokePath(it.color, !t.d.ok); }
+        ctx.fillStyle = it.color; ctx.beginPath(); ctx.arc(this.sx(t.x0), this.sy(t.y0), 4.5, 0, TAU); ctx.fill();
+        break;
+      }
+      case 'area': {
+        const lo = a.lo(s), hi = a.hi(s);
+        if (Number.isFinite(lo) && Number.isFinite(hi) && lo !== hi) {
+          const [l, r] = lo < hi ? [lo, hi] : [hi, lo];
+          const n = Math.max(2, Math.min(800, Math.ceil(Math.abs(this.sx(r) - this.sx(l)))));
+          ctx.save(); ctx.globalAlpha = 0.22; ctx.fillStyle = it.color; ctx.beginPath();
+          ctx.moveTo(this.sx(l), this.sy(0));
+          for (let k = 0; k <= n; k++) { const x = l + (r - l) * k / n; let y; try { y = a.f({ ...s, x }); } catch (e) { y = NaN; } ctx.lineTo(this.sx(x), this.sy(Number.isFinite(y) ? Math.max(this.wy(this.H) - 1e3, Math.min(this.wy(0) + 1e3, y)) : 0)); }
+          ctx.lineTo(this.sx(r), this.sy(0)); ctx.closePath(); ctx.fill(); ctx.restore();
+        }
+        this.pathFx(a.f, s); this.strokePath(it.color);
+        break;
+      }
       case 'implicit': this.pathImplicit(a.g, s); this.strokePath(it.color); break;
       case 'region':
         this.fillRegion(a.conds, s, it.color);
