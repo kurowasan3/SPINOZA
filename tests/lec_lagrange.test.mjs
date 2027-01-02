@@ -23,7 +23,7 @@ const d = (f, x, h = 1e-5) => (f(x + h) - f(x - h)) / (2 * h);
 // ---------------------------------------------------------------- 検査器を通る
 const { report } = checkLearn();
 ok(report.length === 0, `講義が検査（スキーマ・意味・数式・data/learn の一致）を通る ${report.map(r => r.path + r.msg).join(' / ')}`);
-ok(lec.review.status === 'ai-draft' && lec.review.human === null, '講義は AI 作成・人の確認前のまま（確認済みにしていない）');
+ok(lec.review.status === 'human-checked' && lec.review.human.physics.by === 'Mitoka' && lec.review.human.pedagogy.by === 'Mitoka' && /version 4/.test(lec.review.human.physics.note) && lec.version === 4, '講義は人が確認済み（2027-01-02、Mitoka の回答を記録、確認した版 4 のまま）');
 
 // ---------------------------------------------------------------- 単振り子：L = ½ml²θ̇² + mgl cosθ から θ̈ = −(g/l) sinθ
 {

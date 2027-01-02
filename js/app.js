@@ -448,8 +448,11 @@ function mountProblemDiagrams(pid) {
   });
 }
 // 答えを見たあと：この問題が入っている「導出の道筋」（data/derivations.json）。導く → 使う → 条件を変える → 成立条件の順に問題を並べる
+//   v0.22.0〜：同じ ID の導出物理（data/learn/index.json の derivations）があれば、その画面（#der=）への入口を出す
 function mountDerivationPath(pid) {
-  M_CAT.loadDerivations().then(D => {
+  const learnIdx = import('./learn/lecture.js').then(m => m.loadLearnIndex()).catch(() => ({}));
+  Promise.all([M_CAT.loadDerivations(), learnIdx]).then(([D, L]) => {
+    const der = new Map(((L && L.derivations) || []).map(d => [d.id, d]));
     const box = $('#pderiv'), hits = D.byProblem.get(pid) || [];
     if (!box || !hits.length || box.dataset.done) return;
     box.dataset.done = '1';
@@ -466,7 +469,7 @@ function mountDerivationPath(pid) {
         .filter(([, v]) => v && v.length).map(([k, v]) => `<div><b>${k}</b>：${esc(Array.isArray(v) ? v.join('・') : v)}</div>`).join('');
       return `<details class="pderiv"><summary>導出の道筋：${esc(it.name)}（この問題は「${label[stage]}」）</summary>
         <div class="dv-result">$${esc(it.result || '')}$</div><div class="dv-facts small">${facts}</div>
-        <ol class="dv-stages">${rows}</ol></details>`;
+        <ol class="dv-stages">${rows}</ol>${der.has(it.id) ? `<p class="dv-try"><a href="#der=${encodeURIComponent(it.id)}">この法則を自分で導く（導出物理）</a>${der.get(it.id).status === 'human-checked' ? '' : '<span class="muted small">（AI 作成・人の確認前）</span>'}</p>` : ''}</details>`;
     };
     box.innerHTML = hits.map(one).join('') + `<p class="muted small">導出の道筋は ${D.status === 'human-checked' ? '人が確認済み' : 'AI 作成・人の確認前'}です。</p>`;
     math(box);

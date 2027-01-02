@@ -4,7 +4,7 @@ import { loadLearnIndex, loadLecture } from './lecture.js';
 import { KIND_NAME } from './cards.js';
 import { study, lectureProgress, cardProgress, derivationProgress } from './study.js';
 
-export const FILE_VERSION = '0.20.6';
+export const FILE_VERSION = '0.22.0';
 const DLV = ['基礎', '標準', '演習', '院試', '院試難関'];
 
 export async function renderLearn(view, ctx, key) {
@@ -16,7 +16,7 @@ export async function renderLearn(view, ctx, key) {
   const S = study();
   const fieldsWith = new Set([...lectures.flatMap(l => l.fields), ...cards.flatMap(c => c.fields), ...ders.flatMap(d => d.fields)]);
   const warn = S.warning ? `<p class="lx-cerr small">${esc(S.warning)}</p>` : '';
-  const note = `<p class="muted small">試作です。講義・カード・導出はすべて AI が作成し、人の確認はまだです（各画面に表示）。ここでの記録はこの端末だけに残り、同期・書き出しの対象ではありません。問題の学習記録には入らず、設定の「記録をすべて消す」でも消えません。</p>`;
+  const note = `<p class="muted small">講義・カード・導出はすべて AI が作成しています。人が確認したものと確認待ちのものがあり、一覧と各画面に表示します。ここでの記録はこの端末だけに残り、同期・書き出しの対象ではありません。問題の学習記録には入らず、設定の「記録をすべて消す」でも消えません。</p>`;
   if (!key) {
     // 科目 → 分野（内容のある分野だけ）
     const bySubj = new Map();

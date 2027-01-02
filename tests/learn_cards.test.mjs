@@ -17,7 +17,7 @@ const card = (id) => doc.cards.find(c => c.id === id);
 // ---------------------------------------------------------------- 検査器
 const { report, cards } = checkLearn();
 ok(report.length === 0 && cards === 9, `カード ${cards} 枚と講義が検査を通る ${report.map(r => r.file + r.path + r.msg).join(' / ')}`);
-ok(doc.cards.every(c => c.review.status === 'ai-draft' && c.review.human === null), 'カードはすべて AI 作成・人の確認前のまま');
+ok(doc.cards.every(c => c.review.status === 'human-checked' && c.review.human.physics.by === 'Mitoka' && c.review.human.pedagogy.by === 'Mitoka'), '試作のカード 9 枚は人が確認済み（2027-01-02、Mitoka の回答を記録）');
 ok(new Set(doc.cards.map(c => c.kind)).size === 8 - 1 && !doc.cards.some(c => c.kind === 'formula'), '試作のカードは公式以外の 7 種を使う');
 const ctx = learnContext();
 const broken = (f) => { const x = JSON.parse(JSON.stringify(doc)); f(x); return validateCardFile(x, ctx, 'AM.json'); };
@@ -35,7 +35,7 @@ ok(has(broken(x => { by(x, 'lagrangian').rel.practice = ['AM-99-999']; }), /問�
 ok(has(broken(x => { by(x, 'lagrangian').fields = ['ME-07']; }), /科目 AM のものではありません/), 'ほかの科目の分野');
 ok(has(broken(x => { by(x, 'lagrangian').title = '$L$'; }), /数式を書かない/), '題に数式を書かない');
 ok(has(broken(x => { by(x, 'lagrangian').review = { status: 'human-checked', author: 'AI', human: { physics: { by: 'x', at: '2027-01-01' }, pedagogy: null } }; }), /両方の確認の記録/), '教育の確認なしに human-checked にできない');
-ok(has(broken(x => { by(x, 'lagrangian').review.human = { physics: { by: 'x', at: '2027-01-01' }, pedagogy: null }; }), /ai-draft」のまま/), '人の記録があるのに ai-draft は誤り');
+ok(has(broken(x => { by(x, 'lagrangian').review = { status: 'ai-draft', author: 'AI', human: { physics: { by: 'x', at: '2027-01-01' }, pedagogy: null } }; }), /ai-draft」のまま/), '人の記録があるのに ai-draft は誤り');
 ok(has(broken(x => { by(x, 'euler-lagrange').checks[0].answer = '証明'; }), /自動で採点できる答え/), 'カードの中のブロックの意味の検査（式の答え）');
 ok(requiresCycles([{ id: 'a', rel: { requires: ['b'] } }, { id: 'b', rel: { requires: ['c'] } }, { id: 'c', rel: { requires: ['a'] } }]).length === 1 && requiresCycles(doc.cards).length === 0, '前提の循環を見つける（今のカードには無い）');
 
@@ -45,7 +45,7 @@ const refs = lec.blocks.filter(b => b.type === 'card').map(b => b.ref);
 ok(refs.length === 3 && refs.every(r => card(r)), `講義の本文のカードの参照 ${refs.length} つがすべて存在する`);
 ok(lec.rel.teaches.length === 6 && lec.rel.teaches.every(r => card(r)), '講義が扱うカード（teaches）はすべて存在する');
 const idx = JSON.parse(readFileSync(join(ROOT, 'data/learn/index.json'), 'utf8'));
-ok(idx.cards.length === 9 && idx.cards.every(c => c.subj === 'AM' && c.status === 'ai-draft') && /^[0-9a-f]{10}$/.test(idx.cardFiles.AM) && idx.teaches['lec-lagrange-equation'].length === 6, '配信の一覧（cards・cardFiles・teaches）');
+ok(idx.cards.length === 9 && idx.cards.every(c => c.subj === 'AM' && c.status === 'human-checked') && /^[0-9a-f]{10}$/.test(idx.cardFiles.AM) && idx.teaches['lec-lagrange-equation'].length === 6, '配信の一覧（cards・cardFiles・teaches）');
 
 // ---------------------------------------------------------------- 理解度チェックの答え
 const gradeExpr = (spec, text) => checkField(parseSpec(spec).parts[0].fields[0], { mode: 'plain', text });

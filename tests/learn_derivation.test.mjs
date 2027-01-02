@@ -16,7 +16,7 @@ const dv = JSON.parse(readFileSync(join(ROOT, 'content/derivations/euler-lagrang
 // ---------------------------------------------------------------- 検査器
 const { report, derivations } = checkLearn();
 ok(report.length === 0 && derivations === 1, `導出 ${derivations} 項目と講義・カードが検査を通る ${report.map(r => r.file + r.path + r.msg).join(' / ')}`);
-ok(dv.review.status === 'ai-draft' && dv.review.human === null, '導出は AI 作成・人の確認前のまま');
+ok(dv.review.status === 'human-checked' && dv.review.human.physics.by === 'Mitoka' && dv.review.human.pedagogy.by === 'Mitoka' && /確認済み・問題なし/.test(dv.review.human.physics.note), '試作の導出は人が確認済み（2027-01-02、Mitoka の回答を記録）。AI の判定で確認済みにしていない');
 ok(dv.stages.derive.length === 0 && /人の確認が済むまで/.test(dv.stages.newProblem), '「導く」問題は正規のデータに入れていない（v0.18 の決まり）。理由を書いている');
 const ctx = learnContext();
 const broken = (f) => { const x = JSON.parse(JSON.stringify(dv)); f(x); return validateDerivation(x, ctx, 'euler-lagrange-equation.json'); };
@@ -25,7 +25,20 @@ ok(has(broken(x => { x.forbidden = []; }), /1 個以上必要/), '「使って�
 ok(has(broken(x => { x.checkpoints.forEach(c => { c.required = false; }); }), /必須のチェックポイントが 1 つも無い/), '必須のチェックポイントが無い');
 ok(has(broken(x => { x.checkpoints[1].id = x.checkpoints[0].id; }), /重複/), 'チェックポイントの ID の重複');
 ok(has(broken(x => { x.solution = [{ type: 'paragraph', id: 'p', text: 'x' }]; }), /derivation ブロック/), '完全な導出が無い');
-ok(has(broken(x => { x.id = 'kepler-third-law'; }), /v0\.18 の導出体系/), 'v0.18 の導出体系の ID と重ならない');
+ok(has(broken(x => { x.id = 'kepler-third-law'; }), /v0\.18 の導出体系.*"v18": true/), 'v0.18 の導出体系と同じ ID は「書き直し」の印が無ければ誤り');
+ok(has(broken(x => { x.v18 = true; }), /v0\.18 の導出体系に「euler-lagrange-equation」がありません/), 'v0.18 に無い ID に「書き直し」の印は付けられない');
+ok(has(broken(x => { x.rel = {}; }), /境界の条件 1/), '境界の条件 1：対象の出てくるカード・講義が無い');
+ok(has(broken(x => { x.allowed = []; }), /1 個以上必要|境界の条件 2/), '境界の条件 2：使ってよいものが空');
+{
+  // v0.18 の項目との一致（結果の式・段の公開中の問題）
+  const { v18Mismatch } = await import('../tools/check_learn.mjs');
+  const old = { result: 'T^2\\propto a^3', stages: { derive: ['AM-01-006', 'NEW-1'], apply: ['AM-01-007'], extend: [], limits: [] } };
+  const pids = new Set(['AM-01-006', 'AM-01-007']);
+  const same = { result: old.result, stages: { derive: ['AM-01-006'], apply: ['AM-01-007'], extend: [], limits: [] } };
+  ok(v18Mismatch(same, old, pids).length === 0, 'v0.18 と同じ式・公開中の問題だけの段なら一致（new/ の問題は数えない）');
+  ok(v18Mismatch({ ...same, result: 'T^2=a^3' }, old, pids).some(e => e.path === '$.result'), '結果の式が違えば誤り');
+  ok(v18Mismatch({ ...same, stages: { ...same.stages, apply: [] } }, old, pids).some(e => e.path === '$.stages.apply'), '段の問題が違えば誤り');
+}
 ok(has(broken(x => { x.stages.apply = ['AM-99-999']; }), /問題「AM-99-999」/), '無い問題');
 ok(has(broken(x => { x.stages.newProblem = undefined; delete x.stages.newProblem; }), /理由（newProblem）/), '「導く」問題が無く理由も無い');
 ok(has(broken(x => { x.startCards = ['no-card']; }), /カード「no-card」/), '無い出発点のカード');

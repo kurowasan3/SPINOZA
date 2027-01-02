@@ -36,7 +36,8 @@ export function learnContext() {
   const derivationIds = new Set(derivationFiles.map(f => f.replace(/\.json$/, '')));
   const v18 = existsSync(join(ROOT, 'content/derivations.json')) ? JSON.parse(readFileSync(join(ROOT, 'content/derivations.json'), 'utf8')) : { items: [] };
   const v18Ids = new Set((v18.items || []).map(x => x.id));
-  return { ...base, learnSchema: schema, fieldKeys: new Set(tax.fields.map(f => f.key)), lectureFiles, lectureIds, cardFiles, cardDocs, cardIds, techIds, techAll, derivationFiles, derivationIds, v18Ids, analyze: analyzeFlat, parseSpec, eom: eomFromLagrangian, eomCheck: checkAgainstNumeric, integrate: integrateExpr, eigen: eigenOf };
+  const v18ById = new Map((v18.items || []).map(x => [x.id, x]));
+  return { ...base, learnSchema: schema, fieldKeys: new Set(tax.fields.map(f => f.key)), lectureFiles, lectureIds, cardFiles, cardDocs, cardIds, techIds, techAll, derivationFiles, derivationIds, v18Ids, v18ById, analyze: analyzeFlat, parseSpec, eom: eomFromLagrangian, eomCheck: checkAgainstNumeric, integrate: integrateExpr, eigen: eigenOf };
 }
 
 const review = (r, err, p) => {
@@ -88,7 +89,12 @@ export function validateDerivation(dv, ctx, fileName) {
   if (errs.length) return errs;
   const err = (p, m) => errs.push({ path: p, msg: m });
   if (fileName && fileName !== `${dv.id}.json`) err('$.id', `ファイル名（${fileName}）と導出 ID が合いません`);
-  if (ctx.v18Ids.has(dv.id)) err('$.id', `導出 ID「${dv.id}」は v0.18 の導出体系（content/derivations.json）と同じです`);
+  // v0.18 の導出体系（spinoza.derivations/1）との対応（v0.22.0〜）：同じ ID は「書き直し」（v18: true）のときだけ。結果の式と段の問題を v0.18 と一致させる
+  if (ctx.v18Ids.has(dv.id) && dv.v18 !== true) err('$.id', `導出 ID「${dv.id}」は v0.18 の導出体系（content/derivations.json）と同じです。書き直しなら "v18": true を付けてください`);
+  if (dv.v18 === true && !ctx.v18Ids.has(dv.id)) err('$.v18', `v0.18 の導出体系に「${dv.id}」がありません`);
+  if (dv.v18 === true && ctx.v18ById && ctx.v18ById.has(dv.id)) for (const e of v18Mismatch(dv, ctx.v18ById.get(dv.id), ctx.problemIds)) err(e.path, e.msg);
+  // 通常問題との境界（報告書 §8 の 3 条件のうち、機械で確かめられる部分）
+  for (const e of boundaryProblems(dv)) err(e.path, e.msg);
   review(dv.review, err, '$.review');
   for (const [i, f] of dv.fields.entries()) if (!ctx.fieldKeys.has(f)) err(`$.fields[${i}]`, `分野「${f}」がありません`);
   if (/\$/.test(dv.name)) err('$.name', '題には数式を書かない（一覧で数式を描かないため）');
@@ -110,6 +116,27 @@ export function validateDerivation(dv, ctx, fileName) {
   for (const x of (dv.rel || {}).cards || []) if (!ctx.cardIds.has(x)) err('$.rel.cards', `カード「${x}」がありません`);
   for (const x of (dv.rel || {}).lectures || []) if (!ctx.lectureIds.has(x)) err('$.rel.lectures', `講義「${x}」がありません`);
   return errs;
+}
+
+// v0.18 の項目と書き直した項目の食い違い → [{path, msg}]。結果の式は同じ文字列、段の問題は「v0.18 の段のうち公開中の問題」と同じ集合
+export function v18Mismatch(dv, old, problemIds) {
+  const out = [];
+  if (dv.result !== old.result) out.push({ path: '$.result', msg: 'v0.18 の結果の式（content/derivations.json）と違います。直すなら両方を同じに直してください' });
+  for (const st of ['derive', 'apply', 'extend', 'limits']) {
+    const want = [...new Set((old.stages[st] || []).filter(p => problemIds.has(p)))].sort().join(','), got = [...new Set(dv.stages[st] || [])].sort().join(',');
+    if (want !== got) out.push({ path: `$.stages.${st}`, msg: `v0.18 の段「${st}」の公開中の問題（${want || 'なし'}）と違います（${got || 'なし'}）` });
+  }
+  return out;
+}
+
+// 通常問題との境界（§8）：1 導く対象が学習カードか講義に登場する／2 出発点と使ってよいものが明示されている／3 導く対象と同等なものの使用禁止が明示されている
+//   機械で確かめるのは「書かれているか」まで。対象が本当にそのカード・講義に出ているか、禁止が十分かは人が確かめる
+export function boundaryProblems(dv) {
+  const out = [], rel = dv.rel || {};
+  if (!(rel.cards || []).length && !(rel.lectures || []).length) out.push({ path: '$.rel', msg: '境界の条件 1：導く対象が出てくる学習カードか講義（rel.cards・rel.lectures）を書いてください' });
+  if (!String(dv.start || '').trim() || !(dv.allowed || []).length) out.push({ path: '$.start', msg: '境界の条件 2：出発点（start）と使ってよい法則・道具（allowed）を書いてください' });
+  if (!(dv.forbidden || []).length) out.push({ path: '$.forbidden', msg: '境界の条件 3：導く対象そのもの（と同等なもの）を使ってはいけないこと（forbidden）を書いてください' });
+  return out;
 }
 
 // 前提（requires）の循環

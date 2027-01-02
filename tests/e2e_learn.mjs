@@ -38,7 +38,7 @@ try {
       ok(m.unknown.length === 0, `${label} ${id}：表示できない要素が無い（${m.unknown.join(',')}）`);
       const plots = flat(lec.blocks).filter(b => b.type === 'plot');
       ok(m.canvases === plots.length && m.sliders === plots.reduce((a, b) => a + Object.keys(b.params || {}).length, 0), `${label} ${id}：操作できるグラフ ${plots.length} 枚とスライダー`);
-      ok(/AI 作成・人による確認待ち/.test(m.chip) && lec.review.status === 'ai-draft', `${label} ${id}：確認の状態（AI 作成・確認待ち）を表示`);
+      ok(lec.review.status === 'human-checked' ? /人が確認済み（物理・数学：Mitoka・教育：Mitoka）/.test(m.chip) : /AI 作成・人による確認待ち/.test(m.chip) && lec.review.status === 'ai-draft', `${label} ${id}：確認の状態（${lec.review.status}）のとおりに表示`);
       ok(m.toc === lec.blocks.filter(b => b.type === 'section').length, `${label} ${id}：目次に節がすべて並ぶ`);
       ok(vp.width >= 900 ? m.tocOpen === true : m.tocOpen === false, `${label} ${id}：目次は広い画面では開き、スマホでは畳む`);
       if (vp.width >= 900) ok(m.bodyW <= 700, `${label} ${id}：本文の幅は読みやすい幅に抑える（${Math.round(m.bodyW)}px）`);
@@ -135,7 +135,7 @@ try {
       for (const c of CARDS) {
         await page.goto(srv.url + '#card=' + c.id); await wait(page, 1200);
         const m = await page.evaluate(() => ({ h: document.documentElement.scrollWidth > innerWidth, ke: document.querySelectorAll('.lx-page .katex-error').length, un: document.querySelectorAll('.lx-page .ex-unknown').length, h1: document.querySelector('.lx-page h1')?.innerText, chip: document.querySelector('.lx-page .ex-head')?.innerText || '', quiz: document.querySelectorAll('.lx-quiz').length }));
-        ok(!m.h && m.ke === 0 && m.un === 0 && m.h1 === c.title && /AI 作成・人による確認待ち/.test(m.chip) && m.quiz === (c.checks || []).length, `${label} カード ${c.id}：題・確認の状態・理解度チェック、はみ出し・数式の誤りなし（${JSON.stringify(m)}）`);
+        ok(!m.h && m.ke === 0 && m.un === 0 && m.h1 === c.title && (c.review.status === 'human-checked' ? /人が確認済み/.test(m.chip) : /AI 作成・人による確認待ち/.test(m.chip)) && m.quiz === (c.checks || []).length, `${label} カード ${c.id}：題・確認の状態・理解度チェック、はみ出し・数式の誤りなし（${JSON.stringify(m)}）`);
       }
       // 理解度チェックに答える（カードの画面）
       await page.goto(srv.url + '#card=euler-lagrange'); await wait(page, 1200);
@@ -175,7 +175,7 @@ try {
       await page.click('.lx-thm .lx-proof a'); await wait(page, 1800);
       ok((await page.evaluate(() => location.hash)) === '#der=euler-lagrange-equation' && (await page.locator('.lx-page h1').innerText()) === DV.name, `${label}：講義の定理から導出物理へ`);
       const m = await page.evaluate(() => ({ h: document.documentElement.scrollWidth > innerWidth, ke: document.querySelectorAll('.lx-page .katex-error').length, un: document.querySelectorAll('.lx-page .ex-unknown').length, steps: document.querySelectorAll('.lx-der h2 .lx-step, .lx-solution .lx-step').length, optOver: [...document.querySelectorAll('.lx-opt')].filter(b => { const r = b.getBoundingClientRect(); return [...b.querySelectorAll('.katex')].some(q => { const k = q.getBoundingClientRect(); return k.top < r.top - 1 || k.bottom > r.bottom + 1; }); }).length, chip: document.querySelector('.lx-page .ex-head')?.innerText || '', sol: document.querySelector('.lx-solution').open }));
-      ok(!m.h && m.ke === 0 && m.un === 0 && m.optOver === 0 && m.steps === 7 && /AI 作成・人による確認待ち/.test(m.chip) && m.sol === false, `${label}：7 段・確認の状態・はみ出し／数式の誤りなし・完全な導出は最初は畳む（${JSON.stringify(m)}）`);
+      ok(!m.h && m.ke === 0 && m.un === 0 && m.optOver === 0 && m.steps === 7 && (DV.review.status === 'human-checked' ? /人が確認済み/.test(m.chip) : /AI 作成・人による確認待ち/.test(m.chip)) && m.sol === false, `${label}：7 段・確認の状態・はみ出し／数式の誤りなし・完全な導出は最初は畳む（${JSON.stringify(m)}）`);
       // 答え合わせ：未回答のうちは「答えてから」
       await page.click('.lx-judge'); await wait(page, 100);
       ok(/答えてから/.test(await page.locator('.lx-verdictbox').innerText()), `${label}：未回答で答え合わせすると「答えてから」`);
