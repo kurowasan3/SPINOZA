@@ -1,0 +1,310 @@
+{
+ "schema": "spinoza.cards/1",
+ "subject": "EM",
+ "note": "電磁気学の学習カード（v0.22.3〜、導出物理の対象と出発点）。AI 作成・人の確認前。形は content/schema/learn.schema.json の $defs.cardFile",
+ "cards": [
+  {
+   "id": "maxwell-equations",
+   "kind": "law",
+   "title": "マクスウェル方程式（微分形）",
+   "level": 2,
+   "fields": [
+    "EM-26"
+   ],
+   "summary": "電場と磁場のふるまいを決める 4 本の方程式。電荷と電流が場を作り、時間変化する磁場が電場を、時間変化する電場が磁場を作る。",
+   "statement": {
+    "tex": "\\nabla\\cdot\\boldsymbol D=\\rho_{\\mathrm f},\\quad \\nabla\\cdot\\boldsymbol B=0,\\quad \\nabla\\times\\boldsymbol E=-\\frac{\\partial\\boldsymbol B}{\\partial t},\\quad \\nabla\\times\\boldsymbol H=\\boldsymbol J_{\\mathrm f}+\\frac{\\partial\\boldsymbol D}{\\partial t}",
+    "assumptions": [
+     "場が微分できる（境界では積分形を使う）",
+     "$\\rho_{\\mathrm f}$・$\\boldsymbol J_{\\mathrm f}$ は自由電荷・自由電流（分極・磁化の分は $\\boldsymbol D$・$\\boldsymbol H$ に入れる）"
+    ],
+    "scope": "古典電磁気学のすべての現象（媒質の性質は $\\boldsymbol D(\\boldsymbol E)$・$\\boldsymbol B(\\boldsymbol H)$ の関係で別に与える）"
+   },
+   "meaning": "真空では $\\boldsymbol D=\\varepsilon_0\\boldsymbol E$、$\\boldsymbol B=\\mu_0\\boldsymbol H$。第 4 式の $\\partial\\boldsymbol D/\\partial t$（変位電流）がないと、電荷の保存と矛盾し、電磁波も導けない。",
+   "checks": [
+    {
+     "type": "quiz",
+     "id": "q1",
+     "form": "choice",
+     "prompt": "$\\nabla\\times\\boldsymbol H=\\boldsymbol J+\\partial\\boldsymbol D/\\partial t$ の両辺の発散をとると、何が導かれますか。",
+     "choices": [
+      "電荷の保存 $\\partial\\rho/\\partial t+\\nabla\\cdot\\boldsymbol J=0$",
+      "磁荷がないこと $\\nabla\\cdot\\boldsymbol B=0$",
+      "ファラデーの法則",
+      "クーロンの法則"
+     ],
+     "answer": 0,
+     "explain": "回転の発散は 0。$0=\\nabla\\cdot\\boldsymbol J+\\partial(\\nabla\\cdot\\boldsymbol D)/\\partial t=\\nabla\\cdot\\boldsymbol J+\\partial\\rho/\\partial t$。"
+    }
+   ],
+   "rel": {
+    "uses": [
+     "faraday-law",
+     "gauss-law"
+    ],
+    "practice": [
+     "EM-05-156"
+    ],
+    "derivations": [
+     "em-wave-equation",
+     "poynting-theorem"
+    ]
+   },
+   "tags": [
+    "マクスウェル方程式",
+    "変位電流"
+   ],
+   "version": 1,
+   "review": {
+    "status": "ai-draft",
+    "author": "AI（Claude）",
+    "human": null
+   }
+  },
+  {
+   "id": "vacuum-em-wave",
+   "kind": "law",
+   "title": "真空中の電磁波の波動方程式",
+   "level": 2,
+   "fields": [
+    "EM-26"
+   ],
+   "summary": "電荷も電流もない真空では、電場と磁場の各成分が、速さ c の波動方程式に従う。c は電気と磁気の定数だけで決まる。",
+   "statement": {
+    "tex": "\\nabla^2\\boldsymbol E=\\frac{1}{c^2}\\frac{\\partial^2\\boldsymbol E}{\\partial t^2},\\qquad c=\\frac{1}{\\sqrt{\\varepsilon_0\\mu_0}}",
+    "assumptions": [
+     "電荷・電流がない",
+     "真空（または一様・線形な媒質で $\\varepsilon_0\\mu_0\\to\\varepsilon\\mu$）"
+    ],
+    "scope": "電荷・電流のない一様な線形媒質の中",
+    "breakdown": [
+     "導体の中（伝導電流で減衰の項が加わる）",
+     "不均一な媒質・非線形な媒質"
+    ]
+   },
+   "meaning": "$\\boldsymbol B$ も同じ方程式に従う。ただし 6 つの成分は独立ではなく、マクスウェル方程式が平面波を横波にし、$|\\boldsymbol B|=|\\boldsymbol E|/c$ と、$\\boldsymbol E$・$\\boldsymbol B$・進む向きが互いに垂直であることを決める。",
+   "checks": [
+    {
+     "type": "quiz",
+     "id": "q1",
+     "form": "choice",
+     "prompt": "$z$ 向きに進む真空中の平面波で、電場が $x$ 向きのとき、磁場の向きは？",
+     "choices": [
+      "$\\pm y$ 向き（$\\boldsymbol E\\times\\boldsymbol B$ が $+z$ になる向き）",
+      "$\\pm x$ 向き",
+      "$\\pm z$ 向き",
+      "電場と無関係に決まる"
+     ],
+     "answer": 0,
+     "explain": "$\\nabla\\cdot\\boldsymbol B=0$ で $B_z=0$、ファラデーの法則で $\\boldsymbol B=\\hat{\\boldsymbol z}\\times\\boldsymbol E/c$。"
+    },
+    {
+     "type": "quiz",
+     "id": "q2",
+     "form": "choice",
+     "prompt": "比誘電率 $4$、比透磁率 $1$ の一様な媒質の中での電磁波の速さは？",
+     "choices": [
+      "$c/2$",
+      "$c/4$",
+      "$2c$",
+      "$c$"
+     ],
+     "answer": 0,
+     "explain": "$1/\\sqrt{\\varepsilon\\mu}=c/\\sqrt{4\\cdot1}$。"
+    }
+   ],
+   "rel": {
+    "requires": [
+     "maxwell-equations"
+    ],
+    "practice": [
+     "EM-05-025",
+     "EM-05-151"
+    ],
+    "derivations": [
+     "em-wave-equation"
+    ]
+   },
+   "tags": [
+    "電磁波",
+    "波動方程式",
+    "光速"
+   ],
+   "version": 1,
+   "review": {
+    "status": "ai-draft",
+    "author": "AI（Claude）",
+    "human": null
+   }
+  },
+  {
+   "id": "em-boundary-conditions",
+   "kind": "law",
+   "title": "電磁場の境界条件",
+   "level": 2,
+   "fields": [
+    "EM-23"
+   ],
+   "summary": "2 つの媒質の境界では、電束密度の法線成分は面電荷の分だけ跳び、電場の接線成分はつながる。磁場でも、磁束密度の法線成分はつながり、磁場の接線成分は面電流の分だけ跳ぶ。",
+   "statement": {
+    "tex": "D_{2n}-D_{1n}=\\sigma_{\\mathrm f},\\quad E_{1t}=E_{2t},\\qquad B_{1n}=B_{2n},\\quad \\hat{\\boldsymbol n}\\times(\\boldsymbol H_2-\\boldsymbol H_1)=\\boldsymbol K_{\\mathrm f}",
+    "assumptions": [
+     "法線 $\\hat{\\boldsymbol n}$ は媒質 1 から 2 の向き",
+     "場は境界の両側で有限",
+     "$\\sigma_{\\mathrm f}$・$\\boldsymbol K_{\\mathrm f}$ は境界の面電荷・面電流（自由電荷・自由電流）"
+    ],
+    "scope": "静的な場でも、時間変化する場でも"
+   },
+   "meaning": "法線成分の条件はガウスの法則（発散の式）を薄い円筒に、接線成分の条件は回転の式を細い長方形の周に使うと出る。面電荷・面電流がなければ、$D_n$・$E_t$・$B_n$・$H_t$ がすべてつながる。",
+   "checks": [
+    {
+     "type": "quiz",
+     "id": "q1",
+     "form": "choice",
+     "prompt": "面電荷のない誘電体の境界（誘電率 $\\varepsilon_1$ → $\\varepsilon_2$）で、電場の法線成分の比 $E_{2n}/E_{1n}$ は？",
+     "choices": [
+      "$\\varepsilon_1/\\varepsilon_2$",
+      "$\\varepsilon_2/\\varepsilon_1$",
+      "$1$",
+      "$\\sqrt{\\varepsilon_1/\\varepsilon_2}$"
+     ],
+     "answer": 0,
+     "explain": "$D_n=\\varepsilon E_n$ がつながるので $\\varepsilon_1E_{1n}=\\varepsilon_2E_{2n}$。"
+    }
+   ],
+   "rel": {
+    "uses": [
+     "gauss-law",
+     "boundary-conditions"
+    ],
+    "practice": [
+     "EM-02-012",
+     "EM-02-004"
+    ],
+    "derivations": [
+     "interface-conditions"
+    ]
+   },
+   "tags": [
+    "境界条件",
+    "誘電体",
+    "磁性体"
+   ],
+   "version": 1,
+   "review": {
+    "status": "ai-draft",
+    "author": "AI（Claude）",
+    "human": null
+   }
+  },
+  {
+   "id": "pillbox-and-loop",
+   "kind": "concept",
+   "title": "薄い円筒と細い長方形（境界での積分形の使い方）",
+   "level": 2,
+   "fields": [
+    "EM-23"
+   ],
+   "summary": "境界をはさむ薄い円筒（ガウス面）や細い長方形（周回の経路）を考え、厚さを 0 に近づけると、側面や短い辺の寄与が消えて、法線成分・接線成分の跳びだけが残る。",
+   "meaning": "厚さ $h\\to0$ で消えるのは、有限な場の側面の流束（$\\propto h$）と、有限な体積電荷・有限な $\\partial\\boldsymbol B/\\partial t$ の寄与（$\\propto h$）。面電荷・面電流のように厚さ 0 に集中した量は $h$ によらず残る。",
+   "checks": [
+    {
+     "type": "quiz",
+     "id": "q1",
+     "form": "choice",
+     "prompt": "細い長方形の経路に $\\oint\\boldsymbol E\\cdot d\\boldsymbol l=-\\frac{d}{dt}\\int\\boldsymbol B\\cdot d\\boldsymbol A$ を使うとき、厚さ $h\\to0$ で右辺が 0 になる理由は？",
+     "choices": [
+      "$\\boldsymbol B$ が有限なので、囲む面積 $\\Delta l\\,h$ とともに 0 になる",
+      "境界では $\\boldsymbol B=0$ だから",
+      "電場が静的だから",
+      "長方形が閉じていないから"
+     ],
+     "answer": 0,
+     "explain": "時間変化する場でも、有限な $\\partial\\boldsymbol B/\\partial t$ と面積 $\\Delta l\\,h$ の積は $h\\to0$ で消える。"
+    }
+   ],
+   "rel": {
+    "uses": [
+     "gauss-law",
+     "integral-theorems"
+    ],
+    "derivations": [
+     "interface-conditions"
+    ]
+   },
+   "tags": [
+    "境界条件",
+    "ガウスの法則",
+    "ストークスの定理"
+   ],
+   "version": 1,
+   "review": {
+    "status": "ai-draft",
+    "author": "AI（Claude）",
+    "human": null
+   }
+  },
+  {
+   "id": "poynting-vector",
+   "kind": "theorem",
+   "title": "ポインティングの定理と電磁場のエネルギーの流れ",
+   "level": 2,
+   "fields": [
+    "EM-26"
+   ],
+   "summary": "電磁場のエネルギーは、場所ごとのエネルギー密度と、その流れ（ポインティングベクトル）で表され、電流にする仕事の分だけ減る。",
+   "statement": {
+    "tex": "\\frac{\\partial u}{\\partial t}+\\nabla\\cdot\\boldsymbol S=-\\boldsymbol J\\cdot\\boldsymbol E,\\qquad u=\\frac12(\\boldsymbol E\\cdot\\boldsymbol D+\\boldsymbol B\\cdot\\boldsymbol H),\\quad \\boldsymbol S=\\boldsymbol E\\times\\boldsymbol H",
+    "assumptions": [
+     "線形で分散のない媒質（$\\boldsymbol D=\\varepsilon\\boldsymbol E$、$\\boldsymbol B=\\mu\\boldsymbol H$、$\\varepsilon$・$\\mu$ が時間によらない）"
+    ],
+    "scope": "線形媒質の中の電磁場",
+    "breakdown": [
+     "分散のある媒質（エネルギー密度の定義が変わる）"
+    ]
+   },
+   "meaning": "右辺の $-\\boldsymbol J\\cdot\\boldsymbol E$ は、場が電荷にする仕事（抵抗ではジュール熱）。直流回路でも、エネルギーは導線の中ではなく周りの空間を $\\boldsymbol S$ として流れて負荷に入る。",
+   "checks": [
+    {
+     "type": "quiz",
+     "id": "q1",
+     "form": "choice",
+     "prompt": "真空中の平面波で、ポインティングベクトルの大きさ $S$ とエネルギー密度 $u$ の関係は？",
+     "choices": [
+      "$S=cu$",
+      "$S=u/c$",
+      "$S=u$",
+      "$S=c^2u$"
+     ],
+     "answer": 0,
+     "explain": "$B=E/c$ なので $u=\\varepsilon_0E^2$、$S=EB/\\mu_0=\\varepsilon_0cE^2=cu$。エネルギーが速さ $c$ で運ばれる。"
+    }
+   ],
+   "rel": {
+    "requires": [
+     "maxwell-equations"
+    ],
+    "uses": [
+     "energy-conservation"
+    ],
+    "practice": [
+     "EM-05-028",
+     "EM-02-532"
+    ],
+    "derivations": [
+     "poynting-theorem"
+    ]
+   },
+   "tags": [
+    "ポインティングベクトル",
+    "電磁場のエネルギー"
+   ],
+   "version": 1,
+   "review": {
+    "status": "ai-draft",
+    "author": "AI（Claude）",
+    "human": null
+   }
+  }
+ ]
+}

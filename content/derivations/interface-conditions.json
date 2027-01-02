@@ -1,0 +1,163 @@
+{
+ "schema": "spinoza.derivation/2",
+ "id": "interface-conditions",
+ "version": 1,
+ "v18": true,
+ "name": "ガウスの法則と周回積分から電磁場の境界条件を導く",
+ "result": "D_{2n}-D_{1n}=\\sigma_{\\mathrm f},\\qquad E_{1t}=E_{2t}",
+ "fields": [
+  "EM-23"
+ ],
+ "dlv": 1,
+ "task": "媒質 1 と媒質 2 の境界に、面密度 $\\sigma_{\\mathrm f}$ の自由電荷がある。境界の法線の向きを媒質 1 から 2 へとり、電束密度の法線成分 $D_n$ と電場の接線成分 $E_t$ が境界の両側でどう関係するかを、マクスウェル方程式の積分形から導け。場は時間変化してもよい。途中の式変形には、それぞれ何を使ったかを書くこと。",
+ "start": "ガウスの法則 $\\oint\\boldsymbol D\\cdot d\\boldsymbol A=Q_{\\mathrm f}$ と、ファラデーの法則の積分形 $\\oint\\boldsymbol E\\cdot d\\boldsymbol l=-\\frac{d}{dt}\\int\\boldsymbol B\\cdot d\\boldsymbol A$",
+ "startCards": [
+  "pillbox-and-loop"
+ ],
+ "allowed": [
+  "ガウスの法則の積分形（自由電荷と $\\boldsymbol D$）",
+  "ファラデーの法則の積分形",
+  "小さな面・短い辺の上では場をほぼ一定とみなすこと"
+ ],
+ "forbidden": [
+  "境界条件そのもの（$D_n$ の跳び・$E_t$ の連続）",
+  "鏡像法などで、境界条件を満たす解を先に知っていること",
+  "静電場に限って $\\nabla\\times\\boldsymbol E=\\boldsymbol 0$ を使うこと（時間変化する場でも成り立つことを示す）"
+ ],
+ "tools": [
+  "面積分・線積分",
+  "極限（厚さ $h\\to0$）"
+ ],
+ "assumptions": [
+  "場が境界の両側で有限",
+  "体積電荷密度が有限（面電荷は別に数える）"
+ ],
+ "validity": "静電場・時間変化する場のどちらでも（接線成分は磁束の時間変化が面積 0 で消えるため）",
+ "breakdown": [
+  "表面に面電流・面電荷が集中する理想化（完全導体）では跳びが生じる"
+ ],
+ "special": [
+  "面電荷がなく線形な誘電体なら $\\varepsilon_1E_{1n}=\\varepsilon_2E_{2n}$、電気力線が境界で屈折する（$\\tan\\theta_1/\\tan\\theta_2=\\varepsilon_1/\\varepsilon_2$）",
+  "$\\varepsilon_1=\\varepsilon_2$ で、面電荷もなければ境界がないのと同じ"
+ ],
+ "pick": {
+  "type": "quiz",
+  "id": "pick",
+  "form": "choice",
+  "prompt": "$D_n$ の関係を出すには、どんな面にガウスの法則を使いますか。",
+  "choices": [
+   "境界をはさむ、底面積 $\\Delta S$・厚さ $h$ の薄い円筒（$h\\to0$）",
+   "境界の片側だけを囲む大きな球",
+   "境界面そのもの（閉じていない面）",
+   "境界に垂直な細い長方形の周"
+  ],
+  "answer": 0,
+  "explain": "両側の底面で $D_n$ を拾い、側面の寄与を $h\\to0$ で消す。長方形の周は、接線成分（ファラデーの法則）に使う。"
+ },
+ "key": {
+  "type": "quiz",
+  "id": "key",
+  "form": "choice",
+  "prompt": "薄い円筒で $h\\to0$ とすると、ガウスの法則はどうなりますか（$\\hat{\\boldsymbol n}$ は 1 から 2 の向き）。",
+  "choices": [
+   "$(D_{2n}-D_{1n})\\,\\Delta S=\\sigma_{\\mathrm f}\\,\\Delta S$",
+   "$(D_{2n}+D_{1n})\\,\\Delta S=\\sigma_{\\mathrm f}\\,\\Delta S$",
+   "$(D_{2n}-D_{1n})\\,\\Delta S=0$",
+   "$(D_{2n}-D_{1n})\\,\\Delta S=\\rho\\,h\\,\\Delta S$"
+  ],
+  "answer": 0,
+  "explain": "媒質 2 側の底面の外向き法線は $+\\hat{\\boldsymbol n}$、媒質 1 側は $-\\hat{\\boldsymbol n}$。側面の流束と体積電荷 $\\rho h\\Delta S$ は $h\\to0$ で 0 になり、面電荷 $\\sigma_{\\mathrm f}\\Delta S$ だけが残る。"
+ },
+ "hints": [
+  "法線成分には薄い円筒（ガウス面）、接線成分には細い長方形（周回の経路）を、境界をはさんで置く。",
+  "厚さ $h\\to0$ で、側面の流束・短い辺の線積分・囲む面積に比例する量は消える。面電荷のように厚さ 0 に集中した量は残る。",
+  "ファラデーの法則の右辺 $-\\frac{d}{dt}\\int\\boldsymbol B\\cdot d\\boldsymbol A$ は、$\\boldsymbol B$ が有限なら面積 $\\Delta l\\,h$ とともに 0。"
+ ],
+ "checkpoints": [
+  {
+   "id": "c1",
+   "text": "境界をはさむ薄い円筒にガウスの法則を使い、底面の外向き法線の向きに注意して D₂ₙ − D₁ₙ を出した",
+   "required": true
+  },
+  {
+   "id": "c2",
+   "text": "側面の流束と体積電荷の寄与が h → 0 で消える理由（場・体積電荷密度が有限）を書いた",
+   "required": true
+  },
+  {
+   "id": "c3",
+   "text": "境界をはさむ細い長方形の周にファラデーの法則を使った",
+   "required": true
+  },
+  {
+   "id": "c4",
+   "text": "磁束の時間変化の項が h → 0 で消えるので、時間変化する場でも E の接線成分がつながると示した",
+   "required": true
+  },
+  {
+   "id": "c5",
+   "text": "同じ方法で B の法線成分・H の接線成分の条件も出せると気づいた",
+   "required": false
+  }
+ ],
+ "solution": [
+  {
+   "type": "derivation",
+   "id": "s1",
+   "title": "導出",
+   "steps": [
+    {
+     "tex": "\\oint\\boldsymbol D\\cdot d\\boldsymbol A=D_{2n}\\,\\Delta S-D_{1n}\\,\\Delta S+(\\text{側面})=\\sigma_{\\mathrm f}\\,\\Delta S+\\rho\\,h\\,\\Delta S",
+     "reason": "境界をはさむ底面積 ΔS・厚さ h の薄い円筒にガウスの法則。媒質 2 側の底面の外向き法線は +n̂、媒質 1 側は −n̂"
+    },
+    {
+     "tex": "h\\to0:\\quad (\\text{側面})\\to0,\\quad \\rho\\,h\\,\\Delta S\\to0",
+     "reason": "側面の面積は h に比例し、D は有限。体積電荷密度 ρ も有限"
+    },
+    {
+     "tex": "D_{2n}-D_{1n}=\\sigma_{\\mathrm f}",
+     "reason": "ΔS で割る"
+    },
+    {
+     "tex": "\\oint\\boldsymbol E\\cdot d\\boldsymbol l=E_{2t}\\,\\Delta l-E_{1t}\\,\\Delta l+(\\text{短い辺})=-\\frac{d}{dt}\\int\\boldsymbol B\\cdot d\\boldsymbol A",
+     "reason": "境界をはさむ長さ Δl・幅 h の細い長方形の周に、ファラデーの法則の積分形。長い辺は境界に平行で、向きが逆"
+    },
+    {
+     "tex": "h\\to0:\\quad (\\text{短い辺})\\to0,\\quad \\frac{d}{dt}\\int\\boldsymbol B\\cdot d\\boldsymbol A\\approx\\frac{\\partial B_\\perp}{\\partial t}\\,\\Delta l\\,h\\to0",
+     "reason": "E は有限。囲む面積 Δl h が 0 になり、∂B/∂t も有限"
+    },
+    {
+     "tex": "E_{1t}=E_{2t}",
+     "reason": "Δl で割る。長方形の向きは境界に平行なら何でもよいので、接線成分のすべてがつながる"
+    }
+   ],
+   "result": "電磁場の境界条件（D の法線成分・E の接線成分）"
+  }
+ ],
+ "interpretation": "微分形のマクスウェル方程式は、場が跳ぶ境界では使えないが、積分形は使える。薄い面・細い経路の極限で、発散の式（ガウス）は法線成分の跳びを面電荷に、回転の式（ファラデー）は $\\boldsymbol E$ の接線成分の跳びを「磁荷の面電流」に結びつける。そのようなものは存在しないので $E_t$ はつながる。磁場では、同じ回転の式（アンペール＝マクスウェル）に面電流があるので $H_t$ は跳びうる。",
+ "stages": {
+  "derive": [],
+  "apply": [
+   "EM-02-012",
+   "EM-05-029"
+  ],
+  "extend": [
+   "EM-02-004",
+   "EM-03-013"
+  ],
+  "limits": [],
+  "newProblem": "v0.18 の「導く」問題 EM-02-793（「成立条件を検討する」にも入る）は人の確認待ちで、正規の問題データにまだ無い（v0.18 の決まり）。それまではこの画面の課題文で導く"
+ },
+ "rel": {
+  "cards": [
+   "em-boundary-conditions",
+   "pillbox-and-loop"
+  ],
+  "lectures": []
+ },
+ "review": {
+  "status": "ai-draft",
+  "author": "AI（Claude）",
+  "human": null
+ }
+}
